@@ -24,8 +24,10 @@
 
 ;{price {rule squad} {members 520.15} {cost 520}}
 ("squad_7" side(ger2) name(elites_para) member1(ost_fallschirm_sl:1) member2(ost_fallschirm_sl_asst_fg_44:1) member3(ost_fallschirm_sniper:1) member4(ost_fallschirm_grenadier:2) member5(ost_fallschirm_pzfst_fg:1) member6(ost_fallschirm_mg:2) member7(ost_fallschirm_mg_asst:2) charge(0) tags(all inf_only 44 45) group(squad_6) button(squad1) level(1) cost(374) fore(1.0))
+("card_price" side(ger2) name(elites_para) rule(squad) scale(0.8) percent(100) add() add_price(0))
 
 ("unit_vehicles1_crews3_sided" side(ger2) name(storm_mech_ost) vehicle1(sdkfz250_1) crew1(3) crew2(1) crew3(2) charge(1) tags(all 44 45 inf_only) group(squad_7) button(squad1) level(12) cost(182) fore(-159.0))
+("card_price" side(ger2) name(storm_mech_ost) rule(squad) scale(0.9) percent(100) add(250) add_price(50))
 
 
 

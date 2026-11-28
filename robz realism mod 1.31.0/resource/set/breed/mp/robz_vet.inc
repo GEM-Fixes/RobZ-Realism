@@ -18,15 +18,15 @@
 ;   combine is not verified [I].
 ;
 ; Tables: score for lvl_1..lvl_5, (mod "mp") set, breeds using it
-;   vet_standard          24   60  108  168  240   mp same    713 breeds
-;   vet_from2_standard   -1    0   48  120  192   no mp set   26 breeds
+;   vet_standard          24   60  108  168  240   mp same    634 breeds
+;   vet_from2_standard   -1    0   48  120  192   no mp set   30 breeds
 ;   vet_from3_standard   -1   -1    0   72  144   no mp set   33 breeds
-;   vet_elite             60  132  216  312  420   mp same    188 breeds
-;   vet_from2_elite      -1    0   84  180  288   no mp set   18 breeds
+;   vet_elite             60  132  216  312  420   mp same    273 breeds
+;   vet_from2_elite      -1    0   84  180  288   no mp set   14 breeds
 ;   vet_from5            -1   -1   -1   -1    0   no mp set   65 breeds
 ;   vet_crew             600  900 1200 1500 1800   mp same    117 breeds
 ;   vet_from3_crew       -1   -1    0   96  204   mp -1/-1/0/180/360   2 breeds
-;   vet_ss          0   84  180  288  384   no mp set   7 breeds (ger_ss only)
+;   vet_ss                0   84  180  288  384   no mp set   0 breeds (unused since 2026-11-28; defined in ger_ss)
 ;   vet_from3_ss         -1   -1    0  108  180   no mp set   18 breeds (ger_ss only)
 ;   vet_standard_old      48   96  288  576  960   mp 24/60/108/168/240   unused (axis_minor, ger, ger_ss, jap only)
 ;   veterancy_1 = vet_standard, kept for vanilla breeds the mod does not replace
@@ -42,7 +42,7 @@
 ;   lvl_5    0.50      0.25     0.30      0.50  0.25     0.25    0.25    0.25        3
 
 ; ---- start rank: ("breed_vet" table(T) start(N)) calls vet_start_N, which picks the table ----
-;   start(1) -> vet_<table>          the plain table
+;   start(1) -> vet_<table>          the plain table: no rank yet, for every table
 ;   start(2) -> vet_from2_<table>    rank 2 from the start (standard, elite)
 ;   start(3) -> vet_from3_<table>    rank 3 from the start (standard, crew; ss in ger_ss)
 ;   start(5) -> vet_from5            top rank from the start; the table word is not used
@@ -53,8 +53,8 @@
 (define "vet_start_3" ("vet_from3_%table"))
 (define "vet_start_5" ("vet_from5"))
 
-; vet_standard: score table of 713 breeds
-;   breeds per side: axis_minor 75, eng 74, ger 140, ger2 25, ger_ss 112, jap 103, rus 90, rus_guard 6, usa 88
+; vet_standard: score table of 634 breeds
+;   breeds per side: axis_minor 55, eng 70, ger 120, ger2 24, ger_ss 96, jap 97, rus 84, rus_guard 6, usa 82
 ;   base table
 ;   (mod "mp") set: the same numbers
 ;   e.g. ("vet_standard")   from a breed: ("breed_vet" table(standard) start(1))
@@ -87,8 +87,8 @@
 ;   e.g. ("veterancy_1")
 (define "veterancy_1" ("vet_standard"))
 
-; vet_from2_standard: score table of 26 breeds
-;   breeds per side: ger2 13, ger_ss 13
+; vet_from2_standard: score table of 30 breeds
+;   breeds per side: ger2 19, ger_ss 11
 ;   vet_standard, soldier starts at rank 2
 ;   vet_standard minus 60 would be 0/48/108/180 from rank 2, this has 0/48/120/192
 ;   no (mod "mp") set: the same numbers in every game
@@ -125,8 +125,8 @@
 	}
 )
 
-; vet_elite: score table of 188 breeds
-;   breeds per side: eng 42, ger 43, ger2 1, ger_ss 6, jap 34, rus 6, usa 56
+; vet_elite: score table of 273 breeds
+;   breeds per side: axis_minor 21, eng 46, ger 63, ger2 2, ger_ss 29, jap 38, rus 12, usa 62
 ;   base table
 ;   (mod "mp") set: the same numbers
 ;   e.g. ("vet_elite")   from a breed: ("breed_vet" table(elite) start(1))
@@ -155,8 +155,8 @@
 	)
 )
 
-; vet_from2_elite: score table of 18 breeds
-;   breeds per side: ger2 18
+; vet_from2_elite: score table of 14 breeds
+;   breeds per side: ger2 12, ger_ss 2
 ;   vet_elite, soldier starts at rank 2
 ;   numbers = vet_elite minus 132
 ;   no (mod "mp") set: the same numbers in every game

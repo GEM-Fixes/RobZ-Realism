@@ -59,6 +59,33 @@ None of the cases below has been applied. Each one needs a yes or no from you.
 - The editor build rewrote `options.set` on exit (dropped `ui_scale_*` and the chat wheel block); restored from a backup.
 - Logs: `E:\arsenal-tmp\robz-macrostd\boot\`.
 
+## Price inputs (2026-11-28): `card_price`, `card_price_bare`
+- Defines at the end of `set/multiplayer/units/_macros.inc` (lines 2564, 2579), headers in the standard form. Design:
+  `E:\arsenal-tmp\robz-ger-price\modplan\spec.md` section 1.
+- What it is: one extra call right under a buy card, holding the card's pricing inputs for the GUI, the price calculator and a
+  later as64 engine function: `{pricing {rule} {scale} {percent} {add} {add_price}}`. Same-name items merge, so the block adds
+  to the card above it [V dda-syntax]; none of the 2,377 card calls changes.
+- The body sits in `(mod "price" ...)`. No exe sets that mod name today, so both exes skip it at parse time [V as64 source,
+  modweb/sdl/reader]; retail behaviour [T]. Do not put a card_price call inside another `(mod ...)`: nested mod is fatal (SDL-24).
+- Call forms, one line each, values without `)`:
+  - plain squad `("card_price" side(ger2) name(riflemans) rule(squad) scale(1) percent(100) add() add_price(0))`
+  - scaling `... rule(squad) scale(0.9) percent(100) add() add_price(0)`
+  - sequence step `... rule(sequence) scale(0.88) percent(80) add() add_price(0)` (percent of the first card of the same group+icon)
+  - transport `... rule(squad) scale(0.9) percent(100) add(250) add_price(50)`
+  - bare-name cards (`unit_vehicle_supporters` and the other `"%name"` cards): `card_price_bare` with the same arguments
+    (side is passed but not used in the key).
+- Key: `card_price` writes `"%name(%side)"`, the same key the `*_sided` and `squad_*` card macros write; pass the card's own
+  `side()` and `name()` values unchanged.
+- Parameter names: `%add` is a prefix of `%add_price`. The reader replaces parameters in descending name order
+  (`add_price` before `add`, modweb/sdl/macros [V]), so `%add_price` is never cut. The macrostd expander gives
+  `{add "250"} {add_price 50}` for the sample [V]. Names kept as in the spec.
+- Sample lines (boot-test coverage): `ger2/squads.set:27` elites_para, `:30` storm_mech_ost, `rus/squads_43-45.set:17` smgsv4.
+- macrostd verify: SAME on every root but the 3 that load these files (`units_43.set`, `units_44-45.set`, `units_45.set`),
+  where the only change is the added `(mod price ...)` blocks (approved with `--allow`). sdlx reports `MOD_NAME` for "price"
+  once per root: expected, a silent class.
+- Cost stays the literal `cost(N)`; the `;{price ...}` comment stays the calculator's output.
+- Not run in the game [T]: both exes must boot a 1v1 with the same buy menu and no new log lines.
+
 ## Cases
 
 ### Indent

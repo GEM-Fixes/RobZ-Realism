@@ -1,9 +1,9 @@
 ; veterancy_generic.inc (ger_ss): includes /set/breed/mp/robz_vet.inc (shared tables), plus 3 own tables below.
 ;   Keep it under this name: breed_vet include it from the breed's folder.
 (include "/set/breed/mp/robz_vet.inc")
-; vet_ss: score table of 7 breeds
-;   breeds per side: ger_ss 7
-;   soldier starts at rank 1
+; vet_ss: UNUSED since 2026-11-28 (owner: SS get no default veterancy bonus over ger; its 7 breeds moved to standard/elite start 1). Kept defined so no call can break.
+;   breeds per side: none (was ger_ss 7)
+;   a breed on it would start at rank 1 (lvl_1 = 0)
 ;   matches no base table
 ;   vet_elite minus 60 would be 0/72/156/252/360 from rank 1, this has 0/84/180/288/384
 ;   no (mod "mp") set: the same numbers in every game

@@ -319,6 +319,10 @@
 ;   rifle_mauzer_s_vet         mauzer_s_vet         mauser_clip       60      5     ger ger2 ger_ss             standard
 ;   rifle_johnson_m1941_rifle  johnson_m1941_rifle  m1941lmg_mag      240     4     usa                         standard
 ;   rifle_m1903a4              m1903a4              springfield_clip  100     4     usa                         standard
+;   rifle_mosin_fin_vet        mosin_fin_vet        7x53              120     4     axis_minor                  standard (vet, 2026-11-28)
+;   rifle_type2rifle_vet       type2rifle_vet       arisaka7-7_clip   100     6     jap                         standard (vet, 2026-11-28)
+;   rifle_type99rifle_vet      type99rifle_vet      arisaka7-7_clip   60      6     jap                         standard (vet, 2026-11-28)
+;   rifle_type99rifle_bayonet_vet type99rifle_bayonet_vet arisaka7-7_clip  60      4     jap                         standard (vet, 2026-11-28)
 ;   kit_rifle: 76 other loads (40 weapons)
 
 ; rifle_mauzer: item "mauzer" filled + 60 "ammo mauser_clip" (standard, 106 uses)
@@ -501,6 +505,34 @@
 (define "rifle_m1903a4"
 	{item "m1903a4" filled}
 	{item "ammo springfield_clip" 100}
+)
+
+; rifle_mosin_fin_vet: item "mosin_fin_vet" filled + 120 "ammo 7x53" (standard, 4 uses)
+;   e.g. ("rifle_mosin_fin_vet")
+(define "rifle_mosin_fin_vet"
+	{item "mosin_fin_vet" filled}
+	{item "ammo 7x53" 120}
+)
+
+; rifle_type2rifle_vet: item "type2rifle_vet" filled + 100 "ammo arisaka7-7_clip" (standard, 6 uses)
+;   e.g. ("rifle_type2rifle_vet")
+(define "rifle_type2rifle_vet"
+	{item "type2rifle_vet" filled}
+	{item "ammo arisaka7-7_clip" 100}
+)
+
+; rifle_type99rifle_vet: item "type99rifle_vet" filled + 60 "ammo arisaka7-7_clip" (standard, 6 uses)
+;   e.g. ("rifle_type99rifle_vet")
+(define "rifle_type99rifle_vet"
+	{item "type99rifle_vet" filled}
+	{item "ammo arisaka7-7_clip" 60}
+)
+
+; rifle_type99rifle_bayonet_vet: item "type99rifle_bayonet_vet" filled + 60 "ammo arisaka7-7_clip" (standard, 4 uses)
+;   e.g. ("rifle_type99rifle_bayonet_vet")
+(define "rifle_type99rifle_bayonet_vet"
+	{item "type99rifle_bayonet_vet" filled}
+	{item "ammo arisaka7-7_clip" 60}
 )
 
 ; kit_rifle: a rifle weapon filled + one ammo line, for loads used under 4 times

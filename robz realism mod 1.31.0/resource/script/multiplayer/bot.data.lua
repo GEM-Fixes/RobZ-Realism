@@ -270,7 +270,7 @@ SplitTestUnits = {
   ["ger"] = { "home_guards(ger)", "grenadiers_40(ger)", "grenadiers_43(ger)", "grenadiers_42(ger)", "fusiliers_40(ger)", "fusiliers_43(ger)", "fusiliers_42(ger)", "jagers_44(ger)" },
   ["ger_ss"] = { "ssvts_41(ger_ss)", "grenadiers_41(ger_ss)", "grenadiers_42(ger_ss)", "grenadiers_43(ger_ss)", "pzgrens_41(ger_ss)", "pzgrens_42(ger_ss)", "pzgrens_43(ger_ss)", "sturmpios(ger_ss)" },
   ["ger2"] = { "elites(ger2)", "stormtroopers(ger2)", "elites_para(ger2)" },
-  ["jap"] = { "riflemans_t96_4(jap)", "riflemans_4(jap)" },
+  ["jap"] = { "type89_section(jap)" },
   ["rus"] = { "conscripts(rus)", "home_guards_41(rus)", "smgsv4(rus)", "smgsv5(rus)", "smgsv3(rus)", "smgsv2(rus)", "smgs(rus)", "smgs_mot(rus)" },
   ["rus_guard"] = { "specialinf_smg(rus_guard)", "elite_guards_smg(rus_guard)" },
   ["usa"] = { "mech_armor_rifles(usa)" },
@@ -324,7 +324,7 @@ BotGuide = {
       ["chi-nu"] = 2.2, ["chi-to"] = 2.2, ["chi-ha120"] = 2.0,
     },
     must = {
-      { names = { "type89mortarinf(jap)", "type89mortarinfx2(jap)" }, after = 120, count = 1 },   -- a mortar every game
+      { names = { "type89mortarinf(jap)", "type89mortarinfx2(jap)", "type89mortarinfx3(jap)", "type89mortarinfx4(jap)", "type89mortarinfx5(jap)" }, after = 120, count = 1 },   -- a mortar every game
       { names = { "t90_75m", "t90_75m_towed(jap)", "pak47" }, after = 420, count = 1 },          -- AT gun: first big mid-game buy
     },
   },
@@ -335,7 +335,7 @@ BotGuide = {
       ["home_guards(rus)"] = 0.4, ["home_guards_41(rus)"] = 0.4, ["home_guards_42(rus)"] = 0.4, ["conscripts(rus)"] = 0.4,
       ["smgs(rus)"] = 0.8, ["smgsv2(rus)"] = 0.8, ["smgsv3(rus)"] = 0.8, ["smgsv4(rus)"] = 0.8, ["smgsv5(rus)"] = 0.8,
       ["elites(rus)"] = 1.6, ["elites_40(rus)"] = 1.6, ["elites_42(rus)"] = 1.6, ["smg3(rus)"] = 1.4, ["shock(rus)"] = 1.2,
-      ["at_rifles(rus)"] = 1.6, ["at_riflesv2(rus)"] = 1.6, ["bazookers(rus)"] = 1.8,
+      ["at_rifles(rus)"] = 1.6, ["at_riflesv2(rus)"] = 1.6, ["at_riflesv3(rus)"] = 1.6, ["at_riflesv4(rus)"] = 1.6, ["at_riflesv5(rus)"] = 1.6, ["bazookers(rus)"] = 1.8,
       ["maxim_1910_30"] = 1.8, ["maxim_1910_30_seq(rus)"] = 1.8, ["maxim_1910_30_seqx2(rus)"] = 1.8, ["dshk_stank"] = 1.6, ["dshk_zenit"] = 1.6,
       ["bm_37"] = 1.3, ["t60"] = 2.5, ["bt7_37_1"] = 1.6, ["bt7a"] = 1.4,
       ["t34_42"] = 2.8, ["t34_0"] = 2.8, ["t34_41"] = 2.8, ["t34_1"] = 2.8, ["kv1s"] = 1.6, ["kv85"] = 1.6, ["kv1"] = 1.4, ["su76"] = 0.3,
@@ -345,7 +345,7 @@ BotGuide = {
       -- open with two rifle squads (one leads, one follows), then an MG for the line and something against vehicles
       { names = { "riflemans_42(rus)", "riflemans_41(rus)", "riflemansv4(rus)", "riflemansv5(rus)", "riflemans(rus)", "riflemansv2(rus)", "riflemansv3(rus)" }, after = 0, count = 2 },
       { names = { "maxim_1910_30", "maxim_1910_30_seq(rus)", "mgs2(rus)", "mgs2_41(rus)" }, after = 60, count = 1 },
-      { names = { "at_riflesv2(rus)", "at_rifles(rus)", "bazookers(rus)" }, after = 90, count = 1 },
+      { names = { "at_riflesv2(rus)", "at_riflesv3(rus)", "at_riflesv4(rus)", "at_riflesv5(rus)", "at_rifles(rus)", "bazookers(rus)" }, after = 90, count = 1 },
     },
     comp = { inf = 1.2, tank = 1.4, td = 0.45 },   -- cheap, big squads: lean on numbers; T-34/76s over SU-76s
   },

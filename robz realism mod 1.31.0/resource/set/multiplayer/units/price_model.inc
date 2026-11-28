@@ -111,6 +111,7 @@
 				"em2_vet"	; [I] stuff rifle/sniper/em2_vet; the only tier of the sheet class
 				"g43_scope"	; [I] stuff rifle/g43_scope (scoped name); the only tier of the sheet class
 				"m1903a4"	; [I] stuff rifle/sniper/m1903a4; the only tier of the sheet class
+				"m1903a4_vet"	; [I] stuff rifle/sniper/m1903a4_vet; the only tier of the sheet class (next to its base item)
 				"mauzer_s"	; [I] stuff rifle/sniper/mauzer_s; the only tier of the sheet class
 				"mauzer_s_vet"	; [I] stuff rifle/sniper/mauzer_s_vet; the only tier of the sheet class
 				"mosin_s"	; [I] stuff rifle/sniper/mosin_s; the only tier of the sheet class
@@ -234,8 +235,8 @@
 			{mp 25 35 40 55 60 62.5 65 67.5 70 72.5}
 			{cp 0.58 0.87 1.32 1.81 2.34 2.91 3.51 4.14 4.8 5.47}
 			{items
-				"mg42_inf"	; [I] sheet mg high "mg42"
-				"mg42_inf_250"	; [I] sheet mg high "mg42"
+				"mg42_inf"	; owner ruling 2026-11-28: MG42 is high (sheet mg high "mg42")
+				"mg42_inf_250"	; owner ruling 2026-11-28: MG42 is high (sheet mg high "mg42")
 			}
 		}
 		{tier "undetermined" {as "medium"}
@@ -298,8 +299,14 @@
 			{cp 0.58 0.7 1.11 1.56 2.05 2.56 3.09 3.64 4.22 4.81}
 			{items
 				"bar_rifle"	; [I] stuff rifle/bar_rifle (automatic rifle (BAR / FG42 / Johnson LMG)); the only tier of the sheet class
-				"fg42_rifle"	; [I] stuff rifle/fg42_rifle (automatic rifle (BAR / FG42 / Johnson LMG)); the only tier of the sheet class
-				"fg42_sc"	; owner 2026-11-19: an auto rifle (scoped FG42), not a sniper rifle
+			}
+		}
+		{tier "high" {label "High (owner ruling 2026-11-28: FG42 is a high tier auto rifle) [I] no sheet table: medium x carbines high/medium ratio, owner confirmed 2026-11-28"}
+			{mp -1 -1 23 27 31 35 39.5 43.5 47.5 51.5}
+			{cp 0.84 1.22 1.81 2.23 2.73 3.28 3.83 4.43 5.07 5.73}
+			{items
+				"fg42_rifle"	; owner ruling 2026-11-28: FG42 is a high tier auto rifle (stuff rifle/fg42_rifle)
+				"fg42_sc"	; owner 2026-11-19: an auto rifle (scoped FG42), not a sniper rifle; owner ruling 2026-11-28: high tier
 			}
 		}
 		{tier "undetermined" {as "medium"}
@@ -329,9 +336,9 @@
 			{mp 12 12 16 18 20 22 24 26 28 30}
 			{cp 0.58 0.7 1.11 1.56 2.05 2.56 3.09 3.64 4.22 4.81}
 			{items
-				"mkb42"	; [I] sheet carbines high "stg"
-				"mp43"	; [I] sheet carbines high "stg"
-				"sg44"	; [I] sheet carbines high "stg"
+				"mkb42"	; owner ruling 2026-11-28: Stg is carbine high (sheet carbines high "stg")
+				"mp43"	; owner ruling 2026-11-28: Stg is carbine high (sheet carbines high "stg")
+				"sg44"	; owner ruling 2026-11-28: Stg is carbine high (sheet carbines high "stg")
 			}
 		}
 		{tier "special" {label "Special (owner 2026-11-19: M3 carbine is a special carbine) [I] tables = its earlier sniper tables until the owner sets them"}
@@ -452,6 +459,13 @@
 				"em3_vet"	; [I] sheet rifles medium "lee enfield", name ends _vet -> vet rifles
 				"mauzer_vet"	; [I] sheet rifles low "kar98", name ends _vet -> vet rifles
 				"mosin_vet"	; [I] sheet rifles low "mosin", name ends _vet -> vet rifles
+				"mosin_fin_vet"	; name ends _vet -> vet rifles; owner ruling 2026-11-28: skill 6+ bolt rifles are veteran rifles
+				"type2rifle_vet"	; name ends _vet -> vet rifles; owner ruling 2026-11-28: skill 6+ bolt rifles are veteran rifles
+				"type38rifle_vet"	; name ends _vet -> vet rifles; owner ruling 2026-11-28: skill 6+ bolt rifles are veteran rifles
+				"type38rifle_bayonet_vet"	; name ends _vet -> vet rifles; owner ruling 2026-11-28: skill 6+ bolt rifles are veteran rifles
+				"m1903_vet"	; name ends _vet -> vet rifles; owner ruling 2026-11-28: skill 6+ bolt rifles are veteran rifles
+				"type99rifle_vet"	; name ends _vet -> vet rifles; owner ruling 2026-11-28: skill 6+ bolt rifles are veteran rifles
+				"type99rifle_bayonet_vet"	; name ends _vet -> vet rifles; owner ruling 2026-11-28: skill 6+ bolt rifles are veteran rifles
 			}
 		}
 		{tier "undetermined" {as "medium"}
@@ -481,7 +495,7 @@
 	}
 	{weapon_group "pzf" {label "pzf"} {skill "rocketlauncher"} {addon 1}
 		{tier "low" {label "Low"}
-			{mp 3 6 7 8 8 8 8 8 8 8}
+			{mp 0.75 1.5 1.75 2 2 2 2 2 2 2}
 			{cp 0.4 0.4 0.7 1.14 1.61 2.11 2.63 3.17 3.73 4.3}
 			{items
 				"faustpatrone_30 weapon"	; [I] sheet pzf low "faust"
@@ -489,14 +503,14 @@
 			}
 		}
 		{tier "medium" {label "Medium"}
-			{mp 4 7 8 9 10 10 10 10 10 10}
+			{mp 1 1.75 2 2.25 2.5 2.5 2.5 2.5 2.5 2.5}
 			{cp 0.4 0.4 0.7 1.14 1.61 2.11 2.63 3.17 3.73 4.3}
 			{items
 				"panzerfaust_60 weapon"	; [I] sheet pzf medium "60"
 			}
 		}
 		{tier "high" {label "High"}
-			{mp 5 9 11 13 15 15 15 15 15 15}
+			{mp 1.25 2.25 2.75 3.25 3.75 3.75 3.75 3.75 3.75 3.75}
 			{cp 0.4 0.4 0.7 1.14 1.61 2.11 2.63 3.17 3.73 4.3}
 			{items
 				"panzerfaust weapon"	; owner 2026-11-19: Panzerfaust 100 (stuff bazooka/panzerfaust, entity panzerfaust100) = pzf high
@@ -991,6 +1005,12 @@
 			"rus/rus_officer"
 			"rus_guard/guard_officer"
 			"usa/usa_officer"
+			"eng/oficer"	; years_soldiers.set:238, card eng/squads_40-41.set:94 cost 200: officer with no {special} -> priced as a pistol (0.25)
+			"ger/oficer"	; years_soldiers.set:335, cards ger/squads_40.set:88, squads_41.set:152, squads_42.set:180 ...: same
+			"ger_ss/oficer"	; years_soldiers.set:388, cards ger/squads_40.set:90, squads_41.set:154 ...: same
+			"jap/oficer"	; years_soldiers.set:443: same
+			"rus/oficer"	; years_soldiers.set:486: same
+			"usa/oficer"	; years_soldiers.set:525: same
 		}
 	}
 	{special "officer_1500" {label "officer [I] mod rows level_1_v2"} {mp 1500} {cp -15} {cw 100}
@@ -1054,20 +1074,28 @@
 		{addon "251" {price 50} {match "251" "sdkfz_?251" "sd_kfz_251"}}	; sheet "Sdfkz 251" [I] vehicle name patterns
 		{addon "truck" {price 16} {match "truck" "opel" "blitz" "gaz" "zis" "studebaker" "bedford" "gmc" "isuzu" "dodge"}}	; sheet "Truck" [I] vehicle name patterns
 		{addon "para" {price 50} {match "airborne" "para" "spawner"}}	; sheet "Para" [I] vehicle name patterns
+		{addon "250" {price 50} {match "sdkfz_?250" "sd_kfz_250"}}	; [I] no sheet column: priced as "251" (owner 2026-11-28: the 250 costs as the 251)
 		{single "at_launcher" {classes "at"} {mult 2}}
 		{single "sniper_flame_at_rifle" {classes "snipers" "flame" "at_rifles"} {mult 1.5}}
 		{single "elite" {classes "*"} {min_level 6} {mult 1.3}}	; [I] elite = breed skill level 6+
 		{single "regular" {classes "*"} {mult 1.15}}
-		{sequence "infantry" {percent 100 90 90 80 70}}	; [I] sheet "Sov Inf Seq" 100. ,90. 90. 80. 70, applied to every sequence card until split per family
-		{modifier {side "rus"} {card "partisans"} {factor 0.88}}
-		{modifier {side "rus"} {card "smg squad"} {factor 0.88}}
-		{modifier {side "rus"} {card "sapper squad"} {factor 1.2}}
-		{modifier {side "rus"} {card "rifle squad"} {factor 0.88}}
-		{modifier {side "rus"} {card "assualt rifle"} {factor 0.88}}
-		{modifier {side "rus_guard"} {card "sapper"} {factor 1.2}}
-		{modifier {side "jap"} {card "knee mortar seq"} {factor 0.5}}
-		{modifier {side "ger2"} {card "elite jager"} {factor 0.9}}
-		{modifier {side "ger2"} {card "elite fallschirm"} {factor 0.9}}
-		{modifier {side "ger2"} {card "mech gebirgs"} {factor 0.9}}
+		{card_macros "^squad" "^unit_vehicles1_crews[0-9]+_sided$"}
+		{sequence "hero_banzai" {cards "^hero_banzai_"} {unpriced 1}}	; jap SP chain hero_banzai_1..31
+		{sequence "smoke_seq" {cards "^smoke_seq"} {unpriced 1}}	; eng SP chain smoke_seq1..6 (unit_tank_sequence)
+		{sequence "rus_smg" {sides "rus"} {cards "^smgs(v[2-5])?$"} {average 0.88}}	; list 100 88 88 82 82 (average 0.88); [I] sheet smg squad 0.88
+		{sequence "rus_rifle" {sides "rus"} {cards "^riflemans(v[2-5])?$"} {average 0.88}}	; list 100 88 88 82 82 (average 0.88); [I] sheet rifle squad 0.88
+		{sequence "rus_assault" {sides "rus"} {cards "^riflemans_rifle(v[2-5])?$"} {average 0.88}}	; list 100 88 88 82 82 (average 0.88); [I] sheet assualt rifle 0.88
+		{sequence "jap_knee" {sides "jap"} {cards "^type89mortarinf"} {average 0.5}}	; list 100 50 50 25 25 (average 0.5); [I] sheet knee mortar seq 0.5; owner 2026-11-28 first: 10 should be 40 and 40 you get 2 in 2nd buy, then: average discount across 5 buys in all cases
+		{sequence "infantry" {percent 100 90 90 80 70}}	; [I] model default list (average 0.86) for every other infantry sequence (jap rifle sequences too)
+		{modifier "rus_partisans" {label "partisans"} {sides "rus"} {cards "^home_guards(_4[12])?$"} {scale 0.88}}	; sheet "partisans" 0.88
+		{modifier "rus_smg" {label "smg squad"} {sides "rus"} {cards "^smgs(v[2-5])?$" "^smgs_mot$"} {scale 0.88} {on_sequence "percent"}}	; sheet "smg squad" 0.88
+		{modifier "rus_sapper" {label "sapper squad"} {sides "rus"} {cards "^sapper_squad$"} {scale 1.2}}	; sheet "sapper squad" 1.2
+		{modifier "rus_rifle" {label "rifle squad"} {sides "rus"} {cards "^riflemans(v[2-5])?$" "^riflemans_4[12]$"} {scale 0.88} {on_sequence "percent"}}	; sheet "rifle squad" 0.88
+		{modifier "rus_assault" {label "assualt rifle"} {sides "rus"} {cards "^riflemans_rifle(v[2-5])?$" "^riflemans_rifle_mot$"} {scale 0.88} {on_sequence "percent"}}	; sheet "assualt rifle" 0.88
+		{modifier "rus_guard_sapper" {label "sapper"} {sides "rus_guard"} {cards "^sapper_squad$"} {scale 1.2}}	; sheet "sapper" 1.2
+		; {modifier "jap_knee"} not written (sheet "knee mortar seq" 0.5): the knee mortar is an infantry sequence: its 0.5 is the jap_knee {average}
+		{modifier "ger2_elites" {label "elite jager"} {sides "ger2"} {cards "^elites$"} {scale 0.8}}	; sheet "elite jager" 0.9 (rules scale wins); owner 2026-11-28: 0.8
+		{modifier "ger2_elites_para" {label "elite fallschirm"} {sides "ger2"} {cards "^elites_para$"} {scale 0.8}}	; sheet "elite fallschirm" 0.9 (rules scale wins); owner 2026-11-28: 0.8
+		{modifier "ger2_mech_gebirgs" {label "mech gebirgs"} {sides "ger2"} {cards "^storm_mech_ost$"} {scale 0.9}}	; sheet "mech gebirgs" 0.9
 	}
 }

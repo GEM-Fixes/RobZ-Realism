@@ -16,8 +16,14 @@
 ; -- group soldier_89 --
 ; [new] card "type89mortarinf(jap)" cost 40 lvl 1 | soldiers jap_light_mortar | tags infantry all inf_only 42 43 44 45 | units/jap/squads_44-45.set:73
 {"type89mortarinf(jap)" "<c(FF5733)>Type 89 Mortar team"}
-; [new] card "type89mortarinfx2(jap)" cost 40 lvl 1 | soldiers jap_light_mortar x2 | tags infantry all inf_only 42 43 44 45 | units/jap/squads_44-45.set:74
-{"type89mortarinfx2(jap)" "<c(00ff04)>2x Type 89 Mortar team"}
+; [new] card "type89mortarinfx2(jap)" cost 20 lvl 1 | soldiers jap_light_mortar | tags infantry all inf_only 42 43 44 45 | units/jap/squads_44-45.set:74
+{"type89mortarinfx2(jap)" "<c(00ff04)>Type 89 Mortar team"}
+; [new] card "type89mortarinfx3(jap)" cost 20 lvl 1 | soldiers jap_light_mortar | tags infantry all inf_only 42 43 44 45 | units/jap/squads_44-45.set | added 2026-11-28
+{"type89mortarinfx3(jap)" "<c(00ff04)>Type 89 Mortar team"}
+; [new] card "type89mortarinfx4(jap)" cost 10 lvl 1 | soldiers jap_light_mortar | tags infantry all inf_only 42 43 44 45 | units/jap/squads_44-45.set | added 2026-11-28
+{"type89mortarinfx4(jap)" "<c(00ff04)>Type 89 Mortar team"}
+; [new] card "type89mortarinfx5(jap)" cost 10 lvl 1 | soldiers jap_light_mortar | tags infantry all inf_only 42 43 44 45 | units/jap/squads_44-45.set | added 2026-11-28
+{"type89mortarinfx5(jap)" "<c(00ff04)>Type 89 Mortar team"}
 ; -- group soldier_5 --
 ; [new] card "kamikaze(jap)" cost 50 lvl 1 | soldiers jap_kamikaze x2 | tags infantry all inf_only 42 43 44 45 | units/jap/squads_44-45.set:76
 {"kamikaze(jap)" "Kamikaze infantry"}

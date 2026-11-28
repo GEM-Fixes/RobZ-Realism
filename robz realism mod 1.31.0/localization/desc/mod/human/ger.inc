@@ -173,7 +173,10 @@
 ; [new] first in card "grenadier_stg_42(ger)" ger/squad2 cost 16 | units/ger/squads_42.set:85
 {"grenadier_stg_42" "<c(c3baae)>Grenadier"}
 ; [new] first in card "grenadier_stg_43(ger)" ger/squad2 cost 16 | units/ger/squads_43.set:89
-{"grenadier_stg_43" "<c(c3baae)>Grenadier"}
+{"43"
+	{"grenadier_stg_43" "<c(c3baae)>Grenadier"}
+	{"jager_rifle" "<c(c3baae)>Jäger"}
+}
 ; [new] first in card "grenadier_stg(ger)" ger/squad2 cost 21 | units/ger/squads_44.set:121
 {"ger_grenadier_stg" "<c(c3baae)>Grenadier"}
 ; [new] first in card "home_guards(ger)" ger/squad1 cost 84 | units/ger/squads_44.set:4
@@ -191,7 +194,9 @@
 ; [new] first in card "jagers_44(ger)" ger/squad1 cost 197 | units/ger/squads_44.set:40
 {"ger_jager_pzfst" "<c(c3baae)>Jäger"}
 ; [new] first in card "jagers_43(ger)" ger/squad1 cost 201 | units/ger/squads_43.set:21 | in 2 cards
-{"jager_rifle" "<c(c3baae)>Jäger"}
+{"42"
+	{"jager_rifle" "<c(c3baae)>Jäger"}
+}
 ; [new] first in card "jagers_44(ger)" ger/squad1 cost 197 | units/ger/squads_44.set:40
 {"ger_jager_sa" "<c(c3baae)>Jäger"}
 ; [new] first in card "jagers_42(ger)" ger/squad1 cost 202 | units/ger/squads_42.set:21

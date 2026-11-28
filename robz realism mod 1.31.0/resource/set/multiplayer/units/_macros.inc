@@ -2551,3 +2551,33 @@
 		{fore %fore}
 	}
 )
+
+; card_price: price inputs of a buy card {"%name(%side)" {pricing ...}} inside (mod "price"): read only when SDL mod "price" is on; the retail exe skips it. One call right under its card, merged by name
+;   side - army side folder: ger, eng, rus, usa, jap, ger_ss, ger2, rus_guard, axis_minor
+;   name - card name without (side)
+;   rule - squad | single | sequence | hand
+;   scale - card scaling (sheet "Other Modifier"; 1 = none)
+;   percent - sequence step: percent of the first card of the same group+icon (100 = not a step)
+;   add - transport add-on id from the model (empty = none)
+;   add_price - MP of the add-on (written by the tool from the model; 0 = none). %add_price is replaced before %add (descending name order), so the prefix is safe
+;   e.g. ("card_price" side(ger2) name(elites_para) rule(squad) scale(0.9) percent(100) add() add_price(0))
+(define "card_price"
+	(mod "price"
+		{"%name(%side)" {pricing {rule %rule} {scale %scale} {percent %percent} {add "%add"} {add_price %add_price}}}
+	)
+)
+
+; card_price_bare: price inputs of a bare-name buy card {"%name" {pricing ...}} (unit_vehicle_supporters and the other "%name" cards) inside (mod "price"); same as card_price
+;   side - army side folder (not in the key; passed so both forms take the same arguments)
+;   name - card name as the card writes it (no side)
+;   rule - squad | single | sequence | hand
+;   scale - card scaling (sheet "Other Modifier"; 1 = none)
+;   percent - sequence step: percent of the first card of the same group+icon (100 = not a step)
+;   add - transport add-on id from the model (empty = none)
+;   add_price - MP of the add-on (written by the tool from the model; 0 = none)
+;   e.g. ("card_price_bare" side(axis_minor) name(as423) rule(squad) scale(1) percent(100) add() add_price(0))
+(define "card_price_bare"
+	(mod "price"
+		{"%name" {pricing {rule %rule} {scale %scale} {percent %percent} {add "%add"} {add_price %add_price}}}
+	)
+)

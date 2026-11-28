@@ -11,20 +11,26 @@
 ; -- group squad_3 --
 ; [new] card "riflemans_t96(jap)" cost 163 lvl 1 | soldiers jap_squadleader, jap_rifle x3, jap_rifleb x4, jap_smgb x2, jap_mgun2, mgun2_asst, mgun2_ammo x3, jap_rifle_grenadier | tags infantry all inf_only 44 45 | units/jap/squads_44-45.set:14
 {"riflemans_t96(jap)" "A squad of 16 skill-2 soldiers, adept at both defense and assault. Their MG team carries the less effective Type 96 LMG."}
-; [new] card "riflemans_t96_2(jap)" cost 145 lvl 1 | soldiers jap_squadleader, jap_rifle x3, jap_rifleb x4, jap_smgb x2, jap_mgun2, mgun2_asst, mgun2_ammo x3, jap_rifle_grenadier | tags infantry all inf_only 44 45 | units/jap/squads_44-45.set:15
+; [new] card "riflemans_t96_2(jap)" cost 147 lvl 1 | soldiers jap_squadleader, jap_rifle x3, jap_rifleb x4, jap_smgb x2, jap_mgun2, mgun2_asst, mgun2_ammo x3, jap_rifle_grenadier | tags infantry all inf_only 44 45 | units/jap/squads_44-45.set:15
 {"riflemans_t96_2(jap)" "A balanced squad of 16 skill-2 soldiers with rifles, small arms and a light machine gun. It can attack but often serves better in defense, as a solid backbone for any force."}
-; [new] card "riflemans_t96_3(jap)" cost 145 lvl 1 | soldiers jap_squadleader, jap_rifle x3, jap_rifleb x4, jap_smgb x2, jap_mgun2, mgun2_asst, mgun2_ammo x3, jap_rifle_grenadier | tags infantry all inf_only 44 45 | units/jap/squads_44-45.set:16
+; [new] card "riflemans_t96_3(jap)" cost 147 lvl 1 | soldiers jap_squadleader, jap_rifle x3, jap_rifleb x4, jap_smgb x2, jap_mgun2, mgun2_asst, mgun2_ammo x3, jap_rifle_grenadier | tags infantry all inf_only 44 45 | units/jap/squads_44-45.set:16
 {"riflemans_t96_3(jap)" "A balanced squad of 16 skill-2 soldiers with rifles, small arms and a light machine gun. It can attack but often serves better in defense, as a solid backbone for any force."}
-; [new] card "riflemans_t96_4(jap)" cost 100 lvl 1 | soldiers jap_squadleader, jap_light_mortar x3, light_mortar_asst x6 | tags infantry all inf_only 44 45 | units/jap/squads_44-45.set:17
-{"riflemans_t96_4(jap)" "Standard Japanese infantry Type 89 discharger section."}
+; [new] card "riflemans_t96_4(jap)" cost 130 lvl 1 | soldiers jap_squadleader, jap_rifle x3, jap_rifleb x4, jap_smgb x2, jap_mgun2, mgun2_asst, mgun2_ammo x3, jap_rifle_grenadier | tags infantry all inf_only 44 45 | units/jap/squads_44-45.set:17 | 2026-11-28: was the light mortar squad, now buy 1 content
+{"riflemans_t96_4(jap)" "A balanced squad of 16 skill-2 soldiers with rifles, small arms and a light machine gun. It can attack but often serves better in defense, as a solid backbone for any force."}
+; [new] card "riflemans_t96_5(jap)" cost 114 lvl 1 | soldiers jap_squadleader, jap_rifle x3, jap_rifleb x4, jap_smgb x2, jap_mgun2, mgun2_asst, mgun2_ammo x3, jap_rifle_grenadier | tags infantry all inf_only 44 45 | units/jap/squads_44-45.set | added 2026-11-28
+{"riflemans_t96_5(jap)" "A balanced squad of 16 skill-2 soldiers with rifles, small arms and a light machine gun. It can attack but often serves better in defense, as a solid backbone for any force."}
 ; [changed] card "riflemans(jap)" cost 163 lvl 1 | soldiers jap_squadleader, jap_rifle x3, jap_rifleb x4, jap_smgb x2, jap_mgun2, mgun2_asst, mgun2_ammo x3, jap_rifle_grenadier | tags infantry all inf_only 44 45 | units/jap/squads_44-45.set:21
 {"riflemans(jap)" "A balanced squad of 16 skill-2 soldiers with rifles, small arms and a light machine gun. It can attack but often serves better in defense, as a solid backbone for any force."}
-; [new] card "riflemans_2(jap)" cost 145 lvl 1 | soldiers jap_squadleader, jap_rifle x3, jap_rifleb x4, jap_smgb x2, jap_mgun2, mgun2_asst, mgun2_ammo x3, jap_rifle_grenadier | tags infantry all inf_only 44 45 | units/jap/squads_44-45.set:22
+; [new] card "riflemans_2(jap)" cost 147 lvl 1 | soldiers jap_squadleader, jap_rifle x3, jap_rifleb x4, jap_smgb x2, jap_mgun2, mgun2_asst, mgun2_ammo x3, jap_rifle_grenadier | tags infantry all inf_only 44 45 | units/jap/squads_44-45.set:22
 {"riflemans_2(jap)" "A balanced squad of 16 skill-2 soldiers with rifles, small arms and a light machine gun. It can attack but often serves better in defense, as a solid backbone for any force."}
-; [new] card "riflemans_3(jap)" cost 145 lvl 1 | soldiers jap_squadleader, jap_rifle x3, jap_rifleb x4, jap_smgb x2, jap_mgun2, mgun2_asst, mgun2_ammo x3, jap_rifle_grenadier | tags infantry all inf_only 44 45 | units/jap/squads_44-45.set:23
+; [new] card "riflemans_3(jap)" cost 147 lvl 1 | soldiers jap_squadleader, jap_rifle x3, jap_rifleb x4, jap_smgb x2, jap_mgun2, mgun2_asst, mgun2_ammo x3, jap_rifle_grenadier | tags infantry all inf_only 44 45 | units/jap/squads_44-45.set:23
 {"riflemans_3(jap)" "A balanced squad of 16 skill-2 soldiers with rifles, small arms and a light machine gun. It can attack but often serves better in defense, as a solid backbone for any force."}
-; [new] card "riflemans_4(jap)" cost 100 lvl 1 | soldiers jap_squadleader, jap_light_mortar x3, jap_light_mortar_asst x6 | tags infantry all inf_only 44 45 | units/jap/squads_44-45.set:24
-{"riflemans_4(jap)" "Standard Japanese infantry Type 89 discharger section."}
+; [new] card "riflemans_4(jap)" cost 130 lvl 1 | soldiers jap_squadleader, jap_rifle x3, jap_rifleb x4, jap_smgb x2, jap_mgun2, mgun2_asst, mgun2_ammo x3, jap_rifle_grenadier | tags infantry all inf_only 44 45 | units/jap/squads_44-45.set:24 | 2026-11-28: was the light mortar squad, now buy 1 content
+{"riflemans_4(jap)" "A balanced squad of 16 skill-2 soldiers with rifles, small arms and a light machine gun. It can attack but often serves better in defense, as a solid backbone for any force."}
+; [new] card "riflemans_5(jap)" cost 114 lvl 1 | soldiers jap_squadleader, jap_rifle x3, jap_rifleb x4, jap_smgb x2, jap_mgun2, mgun2_asst, mgun2_ammo x3, jap_rifle_grenadier | tags infantry all inf_only 44 45 | units/jap/squads_44-45.set | added 2026-11-28
+{"riflemans_5(jap)" "A balanced squad of 16 skill-2 soldiers with rifles, small arms and a light machine gun. It can attack but often serves better in defense, as a solid backbone for any force."}
+; [new] card "type89_section(jap)" cost 100 lvl 1 | soldiers jap_squadleader, jap_light_mortar x3, light_mortar_asst x6 | tags infantry all inf_only 44 45 | units/jap/squads_44-45.set | stand-alone 2026-11-28 (was steps riflemans_t96_4 / riflemans_4)
+{"type89_section(jap)" "Standard Japanese infantry Type 89 discharger section."}
 ; -- group squad_55 --
 ; [new] card "elites_ig(jap)" cost 252 lvl 1 | soldiers jap_kanoeshidan_rifle_apminer x7, jap_kanoeshidan_type38rifle x2, jap_kanoeshidan_mg x2, jap_kanoeshidan_type100_44 x2, jap_kanoeshidan_at, jap_kanoeshidan_type99rifle | tags infantry all inf_only 44 45 | units/jap/squads_44-45.set:30
 {"elites_ig(jap)" "A squad of 15 skill-5 imperial guardsmen, adept at defense and assault in any terrain and better equipped for defensive operations. They come with 2 Type 99 LMG teams."}

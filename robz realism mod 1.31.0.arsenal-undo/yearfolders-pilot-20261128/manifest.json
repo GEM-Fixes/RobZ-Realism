@@ -1,0 +1,371 @@
+{
+ "tool": "breedmove",
+ "tag": "yearfolders-pilot-20261128",
+ "version": 2,
+ "steps": [
+  {
+   "time": "2026-11-28T09:43:19.214Z",
+   "map": [
+    [
+     "mp/ger/grenadier_stg_43",
+     "mp/ger/43/grenadier_stg_43"
+    ]
+   ],
+   "changed": {
+    "resource/set/multiplayer/units/years_soldiers.set": [
+     {
+      "pre": [
+       "{\"mp/ger/grenadier_smg\" \t(\"vet_4\" side(ger))}\r\n",
+       "{\"mp/ger/grenadier_stg_42\" \t(\"vet_4\" side(ger))}\r\n"
+      ],
+      "old": [
+       "{\"mp/ger/grenadier_stg_43\" \t(\"vet_4\" side(ger))}\r\n"
+      ],
+      "neu": [
+       "{\"mp/ger/43/grenadier_stg_43\" \t(\"vet_4\" side(ger))}\r\n"
+      ],
+      "post": [
+       "{\"mp/ger/jager_mg\"\t\t\t(\"vet_5\" side(ger))}\r\n",
+       "{\"mp/ger/jager_mg_asst\"\t\t(\"vet_5\" side(ger))}\r\n"
+      ],
+      "at": 325
+     }
+    ],
+    "resource/set/multiplayer/units/ger/squads_43.set": [
+     {
+      "pre": [
+       "(\"squad_1\" side(ger) name(smgs2_40) member1(grenadier_smg:1) charge(10) tags(all inf_only 40 41 42 43 44 45) group(soldier_2) button(squad2) level(1) cost(12) fore(1.0))\r\n",
+       ";{price {rule single} {members 18.21} {mult 1.15} {cost 21}}\r\n"
+      ],
+      "old": [
+       "(\"squad_1\" side(ger) name(grenadier_stg_43) member1(grenadier_stg_43:1) charge(30) tags(43) group(soldier_stg) button(squad2) level(1) cost(16) fore(1.0))\r\n"
+      ],
+      "neu": [
+       "(\"squad_1\" side(ger) name(grenadier_stg_43) member1(43/grenadier_stg_43:1) charge(30) tags(43) group(soldier_stg) button(squad2) level(1) cost(16) fore(1.0))\r\n"
+      ],
+      "post": [
+       "\r\n",
+       ";------------------------------AT rifles and bazookas || vet 2--------------------------------------------------\r\n"
+      ],
+      "at": 121
+     }
+    ],
+    "localization/desc/mod/human/ger.inc": [
+     {
+      "pre": [
+       "{\"grenadier_stg_42\" \"<c(c3baae)>Grenadier\"}\r\n",
+       "; [new] first in card \"grenadier_stg_43(ger)\" ger/squad2 cost 16 | units/ger/squads_43.set:89\r\n"
+      ],
+      "old": [
+       "{\"grenadier_stg_43\" \"<c(c3baae)>Grenadier\"}\r\n"
+      ],
+      "neu": [
+       "{\"43\"\r\n",
+       "\t{\"grenadier_stg_43\" \"<c(c3baae)>Grenadier\"}\r\n",
+       "}\r\n"
+      ],
+      "post": [
+       "; [new] first in card \"grenadier_stg(ger)\" ger/squad2 cost 21 | units/ger/squads_44.set:121\r\n",
+       "{\"ger_grenadier_stg\" \"<c(c3baae)>Grenadier\"}\r\n"
+      ],
+      "at": 175
+     }
+    ]
+   },
+   "created": [
+    "resource/set/breed/mp/ger/43/grenadier_stg_43.set",
+    "resource/set/breed/mp/ger/43/veterancy_generic.inc"
+   ],
+   "removed": [
+    "resource/set/breed/mp/ger/grenadier_stg_43.set"
+   ],
+   "dirs": [
+    "resource/set/breed/mp/ger/43"
+   ],
+   "copies": "files"
+  },
+  {
+   "time": "2026-11-28T10:01:20.422Z",
+   "map": [
+    [
+     "mp/ger/jager_rifle",
+     "mp/ger/42/jager_rifle",
+     "mp/ger/43/jager_rifle"
+    ]
+   ],
+   "changed": {
+    "resource/map/single/01_usa-skirmish/02_usa-carentan/0.mi": [
+     {
+      "pre": [
+       "\t\t{LastItem \"mauzer_vet\"}\r\n",
+       "\t}\r\n"
+      ],
+      "old": [
+       "\t{Human \"mp/ger/jager_rifle\" 0xf054\r\n"
+      ],
+      "neu": [
+       "\t{Human \"mp/ger/42/jager_rifle\" 0xf054\r\n"
+      ],
+      "post": [
+       "\t\t{Position -1649.22 680.3}\r\n",
+       "\t\t{xform zl 129.26 y 1.71 zw -53.27}\r\n"
+      ],
+      "at": 2262
+     },
+     {
+      "pre": [
+       "\t\t{LastItem \"mauzer\"}\r\n",
+       "\t}\r\n"
+      ],
+      "old": [
+       "\t{Human \"mp/ger/jager_rifle\" 0xf055\r\n"
+      ],
+      "neu": [
+       "\t{Human \"mp/ger/42/jager_rifle\" 0xf055\r\n"
+      ],
+      "post": [
+       "\t\t{Position -1629.46 692.98}\r\n",
+       "\t\t{xform zl 129.26 y 1.71 zw -53.27}\r\n"
+      ],
+      "at": 2271
+     },
+     {
+      "pre": [
+       "\t\t{MID 489}\r\n",
+       "\t}\r\n"
+      ],
+      "old": [
+       "\t{Human \"mp/ger/jager_rifle\" 0x8242\r\n"
+      ],
+      "neu": [
+       "\t{Human \"mp/ger/42/jager_rifle\" 0x8242\r\n"
+      ],
+      "post": [
+       "\t\t{Position -509.62 518.33}\r\n",
+       "\t\t{xform zl 180 y 2.2 zw -90.53}\r\n"
+      ],
+      "at": 2459
+     },
+     {
+      "pre": [
+       "\t\t{LastItem \"mauzer\"}\r\n",
+       "\t}\r\n"
+      ],
+      "old": [
+       "\t{Human \"mp/ger/jager_rifle\" 0x8244\r\n"
+      ],
+      "neu": [
+       "\t{Human \"mp/ger/42/jager_rifle\" 0x8244\r\n"
+      ],
+      "post": [
+       "\t\t{Position -525.88 501.42}\r\n",
+       "\t\t{xform zl 180 y 2.2 zw -90.53}\r\n"
+      ],
+      "at": 2468
+     },
+     {
+      "pre": [
+       "\t\t{FsmState \"stand\"}\r\n",
+       "\t}\r\n"
+      ],
+      "old": [
+       "\t{Human \"mp/ger/jager_rifle\" 0x9002\r\n"
+      ],
+      "neu": [
+       "\t{Human \"mp/ger/42/jager_rifle\" 0x9002\r\n"
+      ],
+      "post": [
+       "\t\t{Position -2370.25 -5971.78}\r\n",
+       "\t\t{xform zl 94.49}\r\n"
+      ],
+      "at": 6453
+     },
+     {
+      "pre": [
+       "\t\t{FsmState \"stand\"}\r\n",
+       "\t}\r\n"
+      ],
+      "old": [
+       "\t{Human \"mp/ger/jager_rifle\" 0x9006\r\n"
+      ],
+      "neu": [
+       "\t{Human \"mp/ger/42/jager_rifle\" 0x9006\r\n"
+      ],
+      "post": [
+       "\t\t{Position -2392.26 -5970.44}\r\n",
+       "\t\t{xform zl 94.49}\r\n"
+      ],
+      "at": 6464
+     },
+     {
+      "pre": [
+       "\t\t{FsmState \"stand\"}\r\n",
+       "\t}\r\n"
+      ],
+      "old": [
+       "\t{Human \"mp/ger/jager_rifle\" 0x9026\r\n"
+      ],
+      "neu": [
+       "\t{Human \"mp/ger/42/jager_rifle\" 0x9026\r\n"
+      ],
+      "post": [
+       "\t\t{Position -2365.33 -6057.9}\r\n",
+       "\t\t{xform zl 94.49}\r\n"
+      ],
+      "at": 6528
+     },
+     {
+      "pre": [
+       "\t\t{FsmState \"stand\"}\r\n",
+       "\t}\r\n"
+      ],
+      "old": [
+       "\t{Human \"mp/ger/jager_rifle\" 0x9028\r\n"
+      ],
+      "neu": [
+       "\t{Human \"mp/ger/42/jager_rifle\" 0x9028\r\n"
+      ],
+      "post": [
+       "\t\t{Position -2387.58 -6058.4}\r\n",
+       "\t\t{xform zl 94.49}\r\n"
+      ],
+      "at": 6539
+     },
+     {
+      "pre": [
+       "\t\t{FsmState \"stand\"}\r\n",
+       "\t}\r\n"
+      ],
+      "old": [
+       "\t{Human \"mp/ger/jager_rifle\" 0x902c\r\n"
+      ],
+      "neu": [
+       "\t{Human \"mp/ger/42/jager_rifle\" 0x902c\r\n"
+      ],
+      "post": [
+       "\t\t{Position -2364.4 -6093.51}\r\n",
+       "\t\t{xform zl 94.49}\r\n"
+      ],
+      "at": 6561
+     }
+    ],
+    "resource/set/multiplayer/units/years_soldiers.set": [
+     {
+      "pre": [
+       "{\"mp/ger/jager_mg\"\t\t\t(\"vet_5\" side(ger))}\r\n",
+       "{\"mp/ger/jager_mg_asst\"\t\t(\"vet_5\" side(ger))}\r\n"
+      ],
+      "old": [
+       "{\"mp/ger/jager_rifle\"\t\t(\"vet_5\" side(ger))}\r\n"
+      ],
+      "neu": [
+       "{\"mp/ger/42/jager_rifle\"\t\t(\"vet_5\" side(ger))}\r\n",
+       "{\"mp/ger/43/jager_rifle\"\t\t(\"vet_5\" side(ger))}\r\n"
+      ],
+      "post": [
+       "{\"mp/ger/jager_sa\"\t\t\t(\"vet_5\" side(ger))}\r\n",
+       "{\"mp/ger/jager_sa_41\"\t\t(\"vet_5\" side(ger))}\r\n"
+      ],
+      "at": 328
+     }
+    ],
+    "resource/set/multiplayer/units/ger/squads_42.set": [
+     {
+      "pre": [
+       "\r\n",
+       ";{price {rule squad} {members 183.27} {cost 183}}\r\n"
+      ],
+      "old": [
+       "(\"squad_6\" side(ger) name(jagers_42) member1(jager_sl_smg:1) member2(jager_sl_smg_asst:1) member3(jager_sa_41:2) member4(jager_rifle:5) member5(jager_mg:1) member6(jager_mg_asst:1) charge(0) tags(42) group(squad_3) button(squad1) level(1) cost(202) fore(1.0))\r\n"
+      ],
+      "neu": [
+       "(\"squad_6\" side(ger) name(jagers_42) member1(jager_sl_smg:1) member2(jager_sl_smg_asst:1) member3(jager_sa_41:2) member4(42/jager_rifle:5) member5(jager_mg:1) member6(jager_mg_asst:1) charge(0) tags(42) group(squad_3) button(squad1) level(1) cost(202) fore(1.0))\r\n"
+      ],
+      "post": [
+       "\r\n",
+       ";------------------------------german panzergrenadiere ||| vet 5------------------------------------------------\r\n"
+      ],
+      "at": 26
+     }
+    ],
+    "resource/set/multiplayer/units/ger/squads_43.set": [
+     {
+      "pre": [
+       "\r\n",
+       ";{price {rule squad} {members 190.42} {cost 190}}\r\n"
+      ],
+      "old": [
+       "(\"squad_7\" side(ger) name(jagers_43) member1(jager_sl_smg:1) member2(jager_sl_smg_asst:1) member3(jager_smg:3) member4(jager_sa:1) member5(jager_rifle:3) member6(jager_mg:1) member7(jager_mg_asst:1) charge(0) tags(43) group(squad_3) button(squad1) level(1) cost(201) fore(1.0))\r\n"
+      ],
+      "neu": [
+       "(\"squad_7\" side(ger) name(jagers_43) member1(jager_sl_smg:1) member2(jager_sl_smg_asst:1) member3(jager_smg:3) member4(jager_sa:1) member5(43/jager_rifle:3) member6(jager_mg:1) member7(jager_mg_asst:1) charge(0) tags(43) group(squad_3) button(squad1) level(1) cost(201) fore(1.0))\r\n"
+      ],
+      "post": [
+       "\r\n",
+       ";------------------------------german panzergrenadiere ||| vet 5------------------------------------------------\r\n"
+      ],
+      "at": 26
+     }
+    ],
+    "localization/desc/mod/human/ger.inc": [
+     {
+      "pre": [
+       "{\"43\"\r\n",
+       "\t{\"grenadier_stg_43\" \"<c(c3baae)>Grenadier\"}\r\n"
+      ],
+      "old": [],
+      "neu": [
+       "\t{\"jager_rifle\" \"<c(c3baae)>JÃ¤ger\"}\r\n"
+      ],
+      "post": [
+       "}\r\n",
+       "; [new] first in card \"grenadier_stg(ger)\" ger/squad2 cost 21 | units/ger/squads_44.set:121\r\n"
+      ],
+      "at": 177
+     },
+     {
+      "pre": [
+       "{\"ger_jager_pzfst\" \"<c(c3baae)>JÃ¤ger\"}\r\n",
+       "; [new] first in card \"jagers_43(ger)\" ger/squad1 cost 201 | units/ger/squads_43.set:21 | in 2 cards\r\n"
+      ],
+      "old": [
+       "{\"jager_rifle\" \"<c(c3baae)>JÃ¤ger\"}\r\n"
+      ],
+      "neu": [
+       "{\"42\"\r\n",
+       "\t{\"jager_rifle\" \"<c(c3baae)>JÃ¤ger\"}\r\n",
+       "}\r\n"
+      ],
+      "post": [
+       "; [new] first in card \"jagers_44(ger)\" ger/squad1 cost 197 | units/ger/squads_44.set:40\r\n",
+       "{\"ger_jager_sa\" \"<c(c3baae)>JÃ¤ger\"}\r\n"
+      ],
+      "at": 195
+     }
+    ]
+   },
+   "created": [
+    "resource/set/breed/mp/ger/_body/jager_rifle.inc",
+    "resource/set/breed/mp/ger/42/jager_rifle.set",
+    "resource/set/breed/mp/ger/43/jager_rifle.set",
+    "resource/set/breed/mp/ger/42/veterancy_generic.inc"
+   ],
+   "removed": [
+    "resource/set/breed/mp/ger/jager_rifle.set"
+   ],
+   "dirs": [
+    "resource/set/breed/mp/ger/_body",
+    "resource/set/breed/mp/ger/42"
+   ],
+   "copies": "s1",
+   "hashes": {
+    "resource/map/single/01_usa-skirmish/02_usa-carentan/0.mi": "7907bdef0a0b74ca48b1b669d25b4b6bd1b7d312",
+    "resource/set/multiplayer/units/years_soldiers.set": "6f6a2f610da53c72e53b628956448213df28a1bf",
+    "resource/set/multiplayer/units/ger/squads_42.set": "6959f8e173b5fe75a2384fddc9a1d9187f54b69a",
+    "resource/set/multiplayer/units/ger/squads_43.set": "69d17c0867f053928ce685bc65baa12e460eb0dc",
+    "localization/desc/mod/human/ger.inc": "08b09dcefc6fedabd6ef35721d6227e80863acf2",
+    "resource/set/breed/mp/ger/jager_rifle.set": "963ba9fc4c1d150bde44c69ef1bd54e50cb552e3"
+   }
+  }
+ ]
+}

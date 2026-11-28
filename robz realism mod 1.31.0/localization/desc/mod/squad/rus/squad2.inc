@@ -12,8 +12,14 @@
 ; -- group soldier_4 --
 ; [changed] card "at_rifles(rus)" cost 70 lvl 1 | soldiers rus_at_rifle, rus_at_rifleassist | tags infantry all inf_only 41 42 43 44 45 | units/rus/squads_43-45.set:84
 {"at_rifles(rus)" "PTRD AT-Rifle team"}
-; [new] card "at_riflesv2(rus)" cost 42 lvl 1 | soldiers rus_at_rifle, rus_at_rifleassist | tags infantry all inf_only 41 42 43 44 45 | units/rus/squads_43-45.set:85
+; [new] card "at_riflesv2(rus)" cost 63 lvl 1 | soldiers rus_at_rifle, rus_at_rifleassist | tags infantry all inf_only 41 42 43 44 45 | units/rus/squads_43-45.set:85
 {"at_riflesv2(rus)" "<c(00ff04)>PTRD AT-Rifle team"}
+; [new] card "at_riflesv3(rus)" cost 63 lvl 1 | soldiers rus_at_rifle, rus_at_rifleassist | tags infantry all inf_only 41 42 43 44 45 | units/rus/squads_43-45.set | added 2026-11-28
+{"at_riflesv3(rus)" "<c(00ff04)>PTRD AT-Rifle team"}
+; [new] card "at_riflesv4(rus)" cost 56 lvl 1 | soldiers rus_at_rifle, rus_at_rifleassist | tags infantry all inf_only 41 42 43 44 45 | units/rus/squads_43-45.set | added 2026-11-28
+{"at_riflesv4(rus)" "<c(00ff04)>PTRD AT-Rifle team"}
+; [new] card "at_riflesv5(rus)" cost 49 lvl 1 | soldiers rus_at_rifle, rus_at_rifleassist | tags infantry all inf_only 41 42 43 44 45 | units/rus/squads_43-45.set | added 2026-11-28
+{"at_riflesv5(rus)" "<c(00ff04)>PTRD AT-Rifle team"}
 ; -- group soldier_5 --
 ; [changed] card "bazookers(rus)" cost 47 lvl 1 | soldiers rus_bazooker, rus_bazookerassist | tags infantry all inf_only 42 43 44 45 | units/rus/squads_43-45.set:87
 {"bazookers(rus)" "Bazooka team"}

@@ -24,7 +24,7 @@
 ("squad_6" side(ger) name(fusiliers_42) member1(fusilier_sl:1) member2(fusilier_sl_asst:1) member3(fusilier_sa_41:2) member4(fusilier_rifle:4) member5(fusilier_mg:1) member6(fusilier_mg_asst:1) charge(0) tags(42) group(squad_3) button(squad1) level(1) cost(188) fore(1.0))
 
 ;{price {rule squad} {members 183.27} {cost 183}}
-("squad_6" side(ger) name(jagers_42) member1(jager_sl_smg:1) member2(jager_sl_smg_asst:1) member3(jager_sa_41:2) member4(jager_rifle:5) member5(jager_mg:1) member6(jager_mg_asst:1) charge(0) tags(42) group(squad_3) button(squad1) level(1) cost(202) fore(1.0))
+("squad_6" side(ger) name(jagers_42) member1(jager_sl_smg:1) member2(jager_sl_smg_asst:1) member3(jager_sa_41:2) member4(42/jager_rifle:5) member5(jager_mg:1) member6(jager_mg_asst:1) charge(0) tags(42) group(squad_3) button(squad1) level(1) cost(202) fore(1.0))
 
 ;------------------------------german panzergrenadiere ||| vet 5------------------------------------------------
 
@@ -177,9 +177,9 @@
 ("squad_1" side(ger_ss) name(sniper3) member1(sniper3:1) charge(150) tags(all sniper inf_only 43 44 45) group(soldier_9) button(squad2) level(1) cost(90) fore(0))
 
 ;{price {rule single} {members 0.25} {mult 1.15} {cost 0}}
-("squad_1" side(ger) name(officers) member1(oficer:1) charge(150) tags(all officer inf_only 39 40 41 42 43 44 45) group(soldier_10) button(squad2) level(1) cost(200) fore(0))
+("squad_1" side(ger) name(officers) member1(oficer:1) charge(150) tags(all officer inf_only 39 40 41 42 43 44 45) group(soldier_10) button(squad2) level(1) cost(0) fore(0))
 ;{price {rule single} {members 0.25} {mult 1.15} {cost 0}}
-("squad_1" side(ger_ss) name(officers) member1(oficer:1) charge(150) tags(all officer inf_only 39 40 41 42 43 44 45) group(soldier_10) button(squad2) level(1) cost(200) fore(0))
+("squad_1" side(ger_ss) name(officers) member1(oficer:1) charge(150) tags(all officer inf_only 39 40 41 42 43 44 45) group(soldier_10) button(squad2) level(1) cost(0) fore(0))
 
 ;{price {rule single} {members 70} {mult 1.5} {cost 105}}
 ("squad_1" side(ger) name(snipers_d) member1(sniper:1) charge(0) tags(sniper_duell) group(soldier_12) button(squad2) level(1) cost(100) fore(0))

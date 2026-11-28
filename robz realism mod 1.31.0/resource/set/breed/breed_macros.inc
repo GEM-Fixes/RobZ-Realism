@@ -50,9 +50,10 @@
 )
 
 ; breed_vet: the soldier's veterancy: which score table, and the rank he starts at
-;   table - standard (soldiers up to level 5), elite (level 6 and 7), crew (vehicle and gun crews), ss (ger_ss only)
-;   start - rank he has when bought: 1 = none yet (the plain table), 2, 3, or 5 (top rank from the start)
-;   tables that exist: standard 1 2 3 5, elite 1 2 5, crew 1 3, ss 1 3. Any other pair is an undefined macro (fatal).
+;   table - standard (soldiers up to level 5), elite (level 6 and 7), crew (vehicle and gun crews), ss (ger_ss only, start 3 only)
+;   start - rank he has when bought: 1 = no rank yet (the plain table, for every table), 2, 3, or 5 (top rank from the start)
+;   tables that exist: standard 1 2 3 5, elite 1 2 5, crew 1 3, ss 3. Any other pair is an undefined macro (fatal).
+;     ss 1 (vet_ss) is still defined but unused since 2026-11-28 (owner: SS get no default bonus over ger; those 7 breeds moved to standard/elite start 1)
 ;   numbers and rank effects: top of set/breed/mp/robz_vet.inc
 ;   e.g. ("breed_vet" table(standard) start(1))    ("breed_vet" table(elite) start(2))
 (define "breed_vet"
