@@ -1,6 +1,14 @@
 {from "155mm_m114"		; "155mm_m114"
 	("range_heavy_howitzer_us_vet")
-	{range 500 500}
+	; SKYFIX 2026-11-28 (shells are removed above 204.8 m of world height; owner: launch below 45 deg only for units that hit the sky box): default aim range 500 -> 565, max range stays 500.
+	; SKYFIX: the engine launches at 45 deg x distance / aim range, so the far shots leave at 39.8 deg instead of 45.
+	; SKYFIX REVERT: delete every SKYFIX line and put {range 500 500} back. List of all: notes/robz-skyfix-revert.md
+	{range 565 500}	; SKYFIX
+	{parameters "fg" {aimRange 500}}	; SKYFIX pin: range marks, AI range and damage falloff keep 500
+	{parameters "wp" {aimRange 500}}	; SKYFIX pin: range marks, AI range and damage falloff keep 500
+	{parameters "aphe" {aimRange 500}}	; SKYFIX pin: range marks, AI range and damage falloff keep 500
+	{parameters "aphebc" {aimRange 500}}	; SKYFIX pin: range marks, AI range and damage falloff keep 500
+	{parameters "sm" {aimRange 500}}	; SKYFIX pin: range marks, AI range and damage falloff keep 500
 	{recoveryTime 12}
 	{rechargeTime 12}
 }

@@ -1,4 +1,4 @@
-Last updated: 2026-11-19
+Last updated: 2026-11-28
 
 This file is a short summary of all work on RobZ Realism 1.31.0 since the import of the original mod; it is kept up to date with every change to the mod.
 
@@ -6,6 +6,48 @@ This file is a short summary of all work on RobZ Realism 1.31.0 since the import
 
 Baseline: the imported mod (git "Start (part N/28)"). Covered: 2026-11-16 to 2026-11-19, up to commit 2566d233a, plus the not yet committed work of 2026-11-19 evening (small shovel for every breed, 60 mm call-in price).
 Every balance and gameplay value is listed in BALANCE.md. Nothing has been tested in the game yet.
+
+## Weapon scales by class, scale groups and scale macros (2026-11-28, not run in the game)
+- Every weapon file (635) was put in a class and compared with real data: notes/robz-weapon-scales.md (13 groups, how each sets its range, speed and gravity, and every exception with its reason), data in notes/robz-weapon-scales-real.tsv.
+- The groups are now a file in the mod that anyone can edit: `resource/properties/robz/range_scale.rules.inc` (no game exe reads it). Tool: tools/rangescale (`groups`, `calc`, `check`, `set`, `apply`, `doc`, `undo`), also as a card in the ARSENAL GUI and as MCP tools.
+- New macros in `resource/properties/robz/range_scale.inc` (generated from the rules, included by the gun and reactive `.presets`): `("scale_barrage" real_m(13290) mps(680))` gives range, speed and the gravity that reaches the range at 45 degrees; `scale_howitzer`, `scale_infantry_gun`, `scale_mortar_heavy`, `scale_rocket` take the real max range.
+- No weapon value changed, so BALANCE.md has no new entry. No weapon file calls the new macros yet. MACROS.md was made again.
+- Two barrage files are used by no unit and were left alone: 90mm_m90_53_2 (gravity not fitted) and 155mm_long.
+- Undo tag rangescale-20261128 (the two `.presets` lines are marked `RANGESCALE`).
+
+## Launch below 45 degrees for the units that hit the sky box (2026-11-28, not run in the game)
+- Owner decision: "launch angle below 45 degrees only for sky box hitting units". The engine removes a shell above 204.8 m of world height, and gravity cannot lower an arc launched at 45 degrees (its top is a quarter of the range).
+- Cause of the lost shells: near a 45 degree launch part of the spread rolls leave at 54 to 55 degrees and top out about 30% higher than the aimed arc. 20 howitzer places lost shells on the worst roll with the gun on ground up to 40 m (8 of them on ground at height 0).
+- Howitzers: 18 weapon files in `set/stuff/gun` got a larger default aim range (`{range A R}`, max range unchanged), from the Long Tom (760 -> 1040) down to the 155 mm M114 (500 -> 565). The engine then fires the far shots at 32 to 40 degrees instead of 45. Per-ammo lines keep the old aim range for range marks, AI and damage falloff.
+- Direct barrage guns: 128mm_pak44_2 gravity 8 -> 9.51 (max range at 31.13 degrees), 75mm_type90_2 gravity 10 -> 10.25 (max range at 43.39 degrees). This is the largest launch angle that keeps the worst roll under the ceiling.
+- After the change the rescan finds no place that loses a shell. Five maps have ground above 40 m and are not covered.
+- Every changed line is marked `SKYFIX`; revert list: notes/robz-skyfix-revert.md; values: BALANCE.md topic 0s; undo tag skyfix-20261128.
+
+## Gravity of the direct barrage guns (2026-11-28, not run in the game)
+- Owner ruling: a gun reaches its max range at 45 degrees, max ranges do not increase, only gravity is adjusted.
+- 19 direct barrage weapons (`gun1_2`) got a fitted gravity, one marked line per file (`GRAVFIT`): for example ZiS-3 10 -> 11.66, Sherman 75 mm 6 -> 6.99, 88 mm Flak 12 -> 15.23, su122 8 -> 7.54. Range and launch speed are unchanged. Values: BALANCE.md topic 0g; revert list: notes/robz-gravfit-revert.md; undo tag gravfit-20261128.
+- Two more guns would go over the shell ceiling at 45 degrees and were fitted below it (entry above).
+
+## Gun aim chain audit and vehicle quirks (2026-11-28, audit only, not run in the game)
+- Every weapon place on the vehicles, cannons, MG tripods and mortars (1196 places of 562 defs) was measured against the Panther G: aim bone, joints, tilt, limits, range. List: notes/robz-gunaxis.md, tables notes/robz-gunaxis.tsv, notes/robz-gunaxis-arty.tsv and notes/robz-vehicle-quirks.tsv.
+- Owner rule (2026-11-28): max range is the scaled range at a 45 degree launch, reached by gun elevation plus tilt of the whole unit; short elevation limits are historical and by design. Against that rule: 41 places, mostly the `gun1_2` barrage guns, have a range of 71 to 92% of their 45 degree range (su122: 106%); 39 arc places and 15 flame throwers need tilt or cannot reach their range on level ground (by design for the guns).
+- Shell ceiling: the engine removes a shell above 204.8 m of world height. The aimed arcs of the Long Tom (760 and 790 m) and the 17 cm Kanone (760 m) topped out 5 to 13 m under it on ground at height 0; with spread they went over it (entries above).
+- Also found: all four gun patterns use an aiming tolerance of 0.1 degrees (the game uses 2); 63 places have a tilted aim chain the game does not have; 12 MG places name a foresight bone the model lacks; 15 places take their foresight from another weapon. The 17 cm Kanone shares its model with the 21 cm; three small things are out of line on it (a 0.066 degree yaw between barrel and shot line = 0.87 m at 760 m, a fixed 0.5 degree upward spread tilt on all howitzer presets, and a recoil animation that moves the cradle off the bore). They show only as drift at long range. Not fixed.
+- Barrage guns against real data: range and muzzle velocity mostly are the real ones at a scale of 1/30; what is off for the direct barrage guns is gravity (range reached at 25 to 30 degrees, not 45). A few ranges and velocities differ. Per case: note, Finding 5, and notes/robz-barrage-real.tsv. Gravity was fitted (entry above); the ranges and velocities were not changed.
+- Shots more than 2 degrees off the aim: causes are in the note, Finding 6.
+- The gravity fit and the lower launch for the sky box units were applied (entries above). Other choices are in the note.
+
+## Owner rulings of 2026-11-28: prices, veteran rifles, sequences, year folders (not committed, not run in the game)
+- Price model: Panzerfaust add-on prices quartered; StG 44 family in carbines high; MG 42 in MG high; FG 42 in a new high auto rifle tier (owner confirmed); 7 new veteran rifles and the 1940-43 officers added. The model file is read by no game exe.
+- Card rules in the model: scalings per card (ger2 elite Jaeger and elite Fallschirmjaeger 0.8, mechanized Gebirgsjaeger 0.9 with the Sd.Kfz. 250 add-on at the 251 price, Soviet partisans 0.88, sappers 1.2), buy sequences as percent of buy 1, one-man multipliers unchanged.
+- New macros card_price / card_price_bare (units/_macros.inc): a card's pricing inputs inside (mod "price" ...), for the GUI and a later engine function. Three sample lines (elites_para, storm_mech_ost, smgsv4). No gameplay change intended; both exes must skip them [T].
+- Veteran rifles: every bolt-action main weapon on a breed that starts at rank 2, 3 or 5, or has rifle skill 6 or higher, is the veteran rifle (17 + 48 breeds). 7 new veteran rifles. Each veteran rifle has one bolt class. svt40_s_vet made faster than its base.
+- SS: the 7 breeds that had a free rank 1 (table ss, start 1) moved to the standard or elite table; higher start ranks kept.
+- Infantry buy sequences: all 7 are now 5 buys of buy 1's squad, discount averaged over the 5. 9 new cards. The Type 89 discharger section is a stand-alone card. Texts and bot lists updated.
+- 1940-43 officer cards cost 0 (were 200).
+- soldiers.set: 21 duplicate price rows removed (first of each pair); prices unchanged.
+- Year folders pilot: mp/ger/grenadier_stg_43 moved to mp/ger/43/; mp/ger/jager_rifle copied into mp/ger/42/ and mp/ger/43/ from a shared body. The full move is planned, not applied.
+- Every value is in BALANCE.md, topic 0.
 
 ## Veteran and elite vehicles and cannons (2026-11-19)
 - 16 veteran and elite tanks and cannons now follow the owner's rules: faster reload, start and turn, better gears, turret speeds.
@@ -48,6 +90,8 @@ Every balance and gameplay value is listed in BALANCE.md. Nothing has been teste
 - Some card titles fixed, for example "Guards Bazooka team".
 
 ## Open
+- Gravity fit and lower launch for the sky box units: not run in the game; to check, fire a ZiS-3 barrage at max range from a slope, and a Long Tom at max range from high ground while watching for lost shells. Open owner points for the guns: the few ranges and velocities off the real values, the three 17 cm fixes, ground height to design for (40 m used).
+- Nothing of 2026-11-28 has been loaded in the game: starting the game from the tools was switched off. Open owner points: percent-list rule for sequences, 1940-43 officer cooldown and CP, type89_section cost, knee mortar first buy 40 against model 20, em3_vet priced below em3, split of shared card files per year.
 - Nothing is verified in the game yet.
 - Some effects are not determined (ricochet tables, map look, unit limit, two old prices, bolt tags). See BALANCE.md, "Not determined".
 - One paratrooper breed (usa_elite_101st_para4) has a full kit, so its new shovel may be dropped in the game; this needs a test.

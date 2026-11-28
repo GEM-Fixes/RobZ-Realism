@@ -1,0 +1,25 @@
+class	group	rows	with_real_data	how_range_set	real_quantity_range_stands_for	range_scale_min	range_scale_median	range_scale_max	speed_scale_min	speed_scale_median	speed_scale_max	gravity_values	file_range_values
+aa_autocannon	G5_aa_autocannon	25	7	range_zenite / range_zenite_long (160/170, fg -10), gravity 1.5	none: fixed tier	1/55.9	1/36.1	1/26.0	0.966	0.976	1.000	1.5	130,150,160,170,180
+assault_rifle	G9_small_arms	6	4	smg/rifle pattern, 90-120	none	1/6.7	1/3.2	1/2.5	1.000	1.000	1.070		90,100,120
+at_launcher	G10_at_launcher	11	8	per file range 30-90	about the real effective range in m (scale near 1)	1/5.0	1/1.7	1.00	0.667	1.000	1.296	0.8,1,2,3	30,45,60,75,80,90,120
+at_rifle	G9_small_arms	5	5	at_rifle.pattern 120	none	1/16.7	1/2.5	1.32	0.947	0.998	1.183		120
+auto_rifle	G9_small_arms	4	0	rifle pattern 120-130	none								120,130
+barrage_lowarc	G1_barrage45_direct	22	22	{range R R} via range_arty_lowarc(_low); aim direct; speed_lowarc = 0.33*mps; gravity fitted so v^2/(9.81g)=R	real max range at 45 deg (HE)	1/35.5	1/30.2	1/23.4	0.309	0.330	0.330	5.17..15.78 (13 values)	300..800 (11 values)
+direct_hv	G4_direct_hv	134	107	range_minimum..maximum tier presets (170-250), gravity 1.5, speed = AP MV per file	none: tier by calibre x MV, not by real range	1/93.9	1/42.8	1/9.4	0.964	1.000	1.429	1.5	150..260 (11 values)
+direct_lowvel	G6_direct_lowvel	58	52	range_light_howitzer / range_grazing_howitzer (180/200), gravity 4, speed = HE MV	weak link to real max range (calibre tier)	1/141.0	1/58.6	1/10.2	0.830	1.000	1.719	1,4,6,8	180,190,200,210,220,240
+flame_portable	G12_flame	6	5	range 35-40, gravity 35	real flame reach, scale about 1.0	1.09	1.60	1.60				35	35,40
+flame_vehicle	G12_flame	10	5	range 70-75, gravity 35	real flame reach 60-130 m, scale about 0.6-1.0	1/1.0	1.27	1.71				35	70,75
+grenade_smoke	G11_thrown_and_grenade_launch	4	0	{throw {range}}	none								22,25,26,32
+grenade_thrown	G11_thrown_and_grenade_launch	17	0	{throw {range}} per item	none: throw distance								6,14,19,22,24,27,30
+howitzer_adaptive	G2_howitzer_adaptive	35	33	range_medium/heavy_howitzer preset (adaptive, speed 450, gravity 5); per file {range aim max}	real max range (HE); file speed ignored by adaptive aim	1/39.0	1/29.9	1/13.9	0.486	0.799	1.286	5	310..790 (18 values)
+infgun_barrage	G3_infgun_adaptive	6	6	_2 barrage file, adaptive, own speed and gravity	real max range, about 1/15 (not 1/30)	1/28.0	1/16.8	1/14.2	0.602	1.000	1.000	5,6	250,265,280,290
+mg_bipod	G9_small_arms	46	12	mgun.pattern 130	none	1/10.8	1/2.3	1/1.5	1.000	1.000	1.000		120,130
+mg_mounted	G9_small_arms	40	21	mounted MG 150	none	1/18.0	1/9.3	1/1.3	0.962	1.000	1.005		150
+mortar	G7_mortar	26	26	curved aim, speed 220, gravity 10 (light 6, items speed 75), {range aim max} per file	real max range: linear 226.5+12.33/km heavy; light band 100-150	1/20.0	1/9.4	1/3.5	0.667	1.014	2.933	1,2,6,10	80..300 (13 values)
+other	none	46	0	not a ranged class (melee, flare, charges, smoke dischargers)	n/a							0,1,3,4,5	1.5..250 (22 values)
+pistol	G9_small_arms	16	4	pistol.pattern 55, speed 250 unless file sets MV	none: class constant	1.10	1.10	1.20	0.595	0.730	0.988		50,55
+rifle	G9_small_arms	44	13	rifle.pattern 100 (carbine 95)	none	1/5.0	1/5.0	1/3.2	0.972	0.983	1.012		50,90,95,100
+rifle_grenade	G11_thrown_and_grenade_launch	4	4	rifle_grenade.pattern 95, gravity 2, curved	none	1/3.2	1/1.1	1.50				2	65,75,95
+rocket	G8_rocket	21	21	heavy_artillery preset (250, gravity 3), speed 100 per file	real max range: linear 204+14.6/km	1/31.4	1/15.4	1/7.7	0.282	0.385	0.870	1.25,1.5,2.5,3,3.5	180,250,255,280,295,300,310,315,330
+smg	G9_small_arms	32	7	smg.pattern 70	none: class constant	1/2.1	1/1.4	1.17	0.950	1.000	1.004		70
+sniper	G9_small_arms	17	10	sniper_rifle.pattern 140 (vet 150)	none	1/19.6	1/5.7	1/3.7	0.980	0.983	1.002		140,150

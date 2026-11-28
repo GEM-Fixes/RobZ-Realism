@@ -1,4 +1,4 @@
-Last updated: 2026-11-19
+Last updated: 2026-11-28
 
 This file lists every change to RobZ Realism 1.31.0 that affects balance or gameplay since the import of the original mod; it is kept up to date with every change to the mod.
 
@@ -15,6 +15,9 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 
 ## Topics (newest first)
 
+0s. Launch below 45 degrees for the units that hit the sky box (2026-11-28)
+0g. Gravity of the direct barrage guns (2026-11-28)
+0. Owner rulings of 2026-11-28: prices, veteran rifles, SS ranks, sequences, officer cards, year folder pilot
 1. Veteran and elite vehicles and cannons (2026-11-19)
 2. Sniper rifles (2026-11-19)
 3. Price model (2026-11-19): calculator model, small shovel for every priced breed, 60 mm mortar call-in price
@@ -23,6 +26,115 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0s. Launch below 45 degrees for the units that hit the sky box
+
+Owner decision of 2026-11-28: "launch angle below 45 degrees only for sky box hitting units". The engine removes a shell above 204.8 m of world height; at a 45 degree launch the top of the arc is a quarter of the range whatever the gravity, so these units reach their max range below 45 degrees. No max range was changed. Not loaded in the game. Undo tag: skyfix-20261128. Every changed line is marked `SKYFIX`; revert list: `notes/robz-skyfix-revert.md`; reasons and numbers: `notes/robz-gunaxis.md`, Finding 2b.
+
+| unit (weapon file) | field | old -> new | why | undo tag |
+|---|---|---|---|---|
+| Long Tom (`set/stuff/gun/155mm_longtom`) | default aim range (first number of `range`); max range stays 760 | 760 -> 1040 | launch angle at max range 45 -> 32.88 deg, so the worst spread roll stays under the shell ceiling | skyfix-20261128 |
+| Long Tom (vet) (`set/stuff/gun/155mm_longtom_vet`) | default aim range (first number of `range`); max range stays 790 | 790 -> 1105 | launch angle at max range 45 -> 32.17 deg, so the worst spread roll stays under the shell ceiling | skyfix-20261128 |
+| 17 cm Kanone 18 (`set/stuff/gun/170mm_kanone_18`) | default aim range (first number of `range`); max range stays 760 | 760 -> 1040 | launch angle at max range 45 -> 32.88 deg, so the worst spread roll stays under the shell ceiling | skyfix-20261128 |
+| m149 and m149_vet (149mm_obice_vet follows) (`set/stuff/gun/149mm_obice`) | default aim range (first number of `range`); max range stays 710 | 710 -> 945 | launch angle at max range 45 -> 33.81 deg, so the worst spread roll stays under the shell ceiling | skyfix-20261128 |
+| Type 89 15 cm (`set/stuff/gun/150mm_type_89`) | default aim range (first number of `range`); max range stays 670 | 670 -> 870 | launch angle at max range 45 -> 34.66 deg, so the worst spread roll stays under the shell ceiling | skyfix-20261128 |
+| M12 GMC (`set/stuff/gun/155mm_m12`) | default aim range (first number of `range`); max range stays 650 | 650 -> 840 | launch angle at max range 45 -> 34.82 deg, so the worst spread roll stays under the shell ceiling | skyfix-20261128 |
+| M12 GMC (vet) (`set/stuff/gun/155mm_m12_vet`) | default aim range (first number of `range`); max range stays 650 | 650 -> 840 | launch angle at max range 45 -> 34.82 deg, so the worst spread roll stays under the shell ceiling | skyfix-20261128 |
+| B-4 203 mm (`set/stuff/gun/203mm_gun`) | default aim range (first number of `range`); max range stays 600 | 600 -> 770 | launch angle at max range 45 -> 35.06 deg, so the worst spread roll stays under the shell ceiling | skyfix-20261128 |
+| BL 4.5 inch (`set/stuff/gun/114mm_bl45`) | default aim range (first number of `range`); max range stays 600 | 600 -> 770 | launch angle at max range 45 -> 35.06 deg, so the worst spread roll stays under the shell ceiling | skyfix-20261128 |
+| BL 7.2 inch (`set/stuff/gun/183mm_bl72`) | default aim range (first number of `range`); max range stays 600 | 600 -> 770 | launch angle at max range 45 -> 35.06 deg, so the worst spread roll stays under the shell ceiling | skyfix-20261128 |
+| ML-20 (np_ml20) (`set/stuff/gun/152mm_ml20`) | default aim range (first number of `range`); max range stays 580 | 580 -> 740 | launch angle at max range 45 -> 35.27 deg, so the worst spread roll stays under the shell ceiling | skyfix-20261128 |
+| M115 203 mm (`set/stuff/gun/203mm_m115`) | default aim range (first number of `range`); max range stays 560 | 560 -> 630 | launch angle at max range 45 -> 40 deg, so the worst spread roll stays under the shell ceiling | skyfix-20261128 |
+| M115 203 mm (vet) (`set/stuff/gun/203mm_m115_vet`) | default aim range (first number of `range`); max range stays 560 | 560 -> 630 | launch angle at max range 45 -> 40 deg, so the worst spread roll stays under the shell ceiling | skyfix-20261128 |
+| 21 cm Moerser 18 (`set/stuff/gun/210mm_mrs18`) | default aim range (first number of `range`); max range stays 560 | 560 -> 630 | launch angle at max range 45 -> 40 deg, so the worst spread roll stays under the shell ceiling | skyfix-20261128 |
+| obice210 and obice14940 (`set/stuff/gun/210mm_gun`) | default aim range (first number of `range`); max range stays 560 | 560 -> 630 | launch angle at max range 45 -> 40 deg, so the worst spread roll stays under the shell ceiling | skyfix-20261128 |
+| 155 mm GPF (`set/stuff/gun/155mm_gpf`) | default aim range (first number of `range`); max range stays 500 | 500 -> 565 | launch angle at max range 45 -> 39.82 deg, so the worst spread roll stays under the shell ceiling | skyfix-20261128 |
+| M114 155 mm (`set/stuff/gun/155mm_m114`) | default aim range (first number of `range`); max range stays 500 | 500 -> 565 | launch angle at max range 45 -> 39.82 deg, so the worst spread roll stays under the shell ceiling | skyfix-20261128 |
+| M114 155 mm (vet) (`set/stuff/gun/155mm_m114_vet`) | default aim range (first number of `range`); max range stays 500 | 500 -> 565 | launch angle at max range 45 -> 39.82 deg, so the worst spread roll stays under the shell ceiling | skyfix-20261128 |
+| the same 18 files | per-ammo aim range (`{parameters "<tag>" {aimRange R}}`) | none -> the old aim range | range marks, AI range and damage falloff keep the old value; only the launch angle follows the new default | skyfix-20261128 |
+| pak44,jagdtiger,jagdtiger_ger2 (`set/stuff/gun/128mm_pak44_2`) | gravity; max range stays 800 | 8 -> 9.51 | launch angle at max range 24.1 -> 31.13 deg: the largest that keeps the worst spread roll under the shell ceiling (the 45 degree fit would be 10.74) | skyfix-20261128 |
+| t90_75m (`set/stuff/gun/75mm_type90_2`) | gravity; max range stays 500 | 10 -> 10.25 | launch angle at max range 38.5 -> 43.39 deg: the largest that keeps the worst spread roll under the shell ceiling (the 45 degree fit would be 10.26) | skyfix-20261128 |
+
+Effect in play [I]: the howitzers fire flatter at every distance (angle x old / new aim range), shells land at 32 to 40 degrees instead of 45 and fly a little faster (Long Tom at 760 m: 193 -> 202 m/s). Max range, reload, spread table and damage are unchanged. pak44 and jagdtiger fire their barrage higher than before (24.1 -> 31.13 degrees at 800 m); the jagdtiger needs more slope for the far end. Design values behind the numbers: ground under the gun up to 40 m plus 5 m of safety (my assumption); five maps have higher ground.
+
+## 0g. Gravity of the direct barrage guns
+
+Owner ruling of 2026-11-28: a gun reaches its max range at 45 degrees, max ranges do not increase, only gravity is adjusted. Not loaded in the game. Undo tag: gravfit-20261128. Each changed file has one added line marked `GRAVFIT`; revert list: `notes/robz-gravfit-revert.md`; reasons: `notes/robz-gunaxis.md`, Finding 5.
+
+| weapon (units) | field | old -> new | why | undo tag |
+|---|---|---|---|---|
+| 152mm_ml20a_2 (isu152,su152) | gravity | 8 -> 8.21 | max range 580 m is reached at 45 degrees (the 45 degree range was 595.3 m) | gravfit-20261128 |
+| 152mm_ml20a_2_vet (isu152_guard) | gravity | 8 -> 8.21 | max range 580 m is reached at 45 degrees (the 45 degree range was 595.3 m) | gravfit-20261128 |
+| 90mm_m3_m36_2 (m36,m36b1) | gravity | 10 -> 12.86 | max range 580 m is reached at 45 degrees (the 45 degree range was 746.4 m) | gravfit-20261128 |
+| 90mm_m3_m36_2_vet (m36_vet) | gravity | 10 -> 12.86 | max range 580 m is reached at 45 degrees (the 45 degree range was 746.4 m) | gravfit-20261128 |
+| 88mm_flak36_2 (np_sdkfz8_flak,flak36a,flak36a_fin) | gravity | 12 -> 15.23 | max range 490 m is reached at 45 degrees (the 45 degree range was 622 m) | gravfit-20261128 |
+| 88mm_flak37_2 (sdkfz8) | gravity | 12 -> 15.23 | max range 490 m is reached at 45 degrees (the 45 degree range was 622 m) | gravfit-20261128 |
+| 88mm_flak18_2 (flak18a) | gravity | 12 -> 15.23 | max range 490 m is reached at 45 degrees (the 45 degree range was 622 m) | gravfit-20261128 |
+| 88mm_flak36_2_vet (flak36a_vet) | gravity | 12 -> 15.23 | max range 490 m is reached at 45 degrees (the 45 degree range was 622 m) | gravfit-20261128 |
+| 76mm_m1a2_2 (m18,m4a1_76w,m4a1_76w_eng,m4a2_76w,m4a3e8,m4a3e8_fury) | gravity | 12 -> 15.78 | max range 450 m is reached at 45 degrees (the 45 degree range was 592 m) | gravfit-20261128 |
+| 76mm_m7_2 (m10wolverine,m10wolverine_42,m10wolverine_eng) | gravity | 12 -> 15.78 | max range 450 m is reached at 45 degrees (the 45 degree range was 592 m) | gravfit-20261128 |
+| 75mm_dt_2_elite (elite_resita) | gravity | 10 -> 11.66 | max range 440 m is reached at 45 degrees (the 45 degree range was 513.3 m) | gravfit-20261128 |
+| 75mm_dt_2 (resita) | gravity | 10 -> 11.66 | max range 440 m is reached at 45 degrees (the 45 degree range was 513.3 m) | gravfit-20261128 |
+| 76mm_zis3_2 (zis3,zis3_41,zis3_42,su76) | gravity | 10 -> 11.66 | max range 440 m is reached at 45 degrees (the 45 degree range was 513.3 m) | gravfit-20261128 |
+| 76mm_zis3_2_vet (zis3_guard,su76_guard) | gravity | 10 -> 11.66 | max range 440 m is reached at 45 degrees (the 45 degree range was 513.3 m) | gravfit-20261128 |
+| 122mm_m30s_2 (su122) | gravity | 8 -> 7.54 | max range 390 m is reached at 45 degrees (the 45 degree range was 368 m) | gravfit-20261128 |
+| 105mm_m4a3_2 (m4a3_105) | gravity | 6 -> 6.5 | max range 380 m is reached at 45 degrees (the 45 degree range was 412.2 m) | gravfit-20261128 |
+| 75mm_m3_2 (m4sherman,m4a1,m4a1_eng,m4a2,m4a3_75,m4a3_zippo,m4a4,m4a4_tulip) | gravity | 6 -> 6.99 | max range 340 m is reached at 45 degrees (the 45 degree range was 396.6 m) | gravfit-20261128 |
+| 75mm_m2_2 (m8_howitzer,lvt4,m8) | gravity | 5 -> 5.17 | max range 310 m is reached at 45 degrees (the 45 degree range was 320.6 m) | gravfit-20261128 |
+| 75mm_type41_2 (type41_mountaingun) | gravity | 5 -> 7 | max range 300 m is reached at 45 degrees (the 45 degree range was 420.1 m) | gravfit-20261128 |
+
+Effect in play [I]: range, launch speed, spread and damage are unchanged. Shots at the same distance fly a little higher and slower to land; the far end of the range needs a 45 degree launch, so a unit with a lower elevation limit has to stand on a slope (Sherman about 29 degrees, ZiS-3 34). su122 now reaches its full 390 m (was 368 m).
+
+Not fitted to 45 degrees: 128mm_pak44_2 and 75mm_type90_2 (topic 0s: fitted below 45 because of the shell ceiling); 290mm_mortar (spigot mortar fired direct at 80 m, not a barrage gun, not changed).
+
+## 0. Owner rulings of 2026-11-28
+
+Nothing here has been loaded in the game. Undo tags (folders under `robz realism mod 1.31.0.arsenal-undo/`): pricemodel-20261128, modifiers-20261128 (price_model.inc), vetrifles-20261128, vetcycle-20261128, officers-dups-20261128, cardprice-macro-20261128, seq5-20261128, yearfolders-pilot-20261128.
+
+### 0a. Game data (changes what the game does)
+
+| unit, card or weapon | field | old -> new | why | undo tag |
+|---|---|---|---|---|
+| 5 SS breeds: ss_pzgren_mg, _mg_asst, _pzfst, _pzfst_sa, _stg | veterancy table | ss start 1 -> standard start 1 (no free rank 1) | owner: SS get no default veterancy bonus; higher start ranks kept | vetrifles-20261128 |
+| ss_pzgren_sl_asst_pzfst, ss_pzgren_sl_stg | veterancy table | ss start 1 -> elite start 1 | same | vetrifles-20261128 |
+| 17 breeds starting at rank 2, 3 or 5 with a bolt-action main weapon (ger gd_pzgren_mg_asst x2; ger2 ost_mgun_asst, ost_rifle_pzfst, ost_rifle_single, ost_fallschirm_sniper; rus_guard guard_sapper_rifle1-5, vehicle_supporter, vehicle_supporter_single; ger_ss dr_pzgren_sl_asst, ss_tk_pzgren_sl_asst, lssah_pzgren_sl_asst, tk_pzgren_sl_asst) | main rifle | base -> _vet (1.40 s -> 1.05 s per shot) | owner: every bolt-action soldier with a weapon skill pip carries the veteran rifle; vehicle supporters keep it (owner) | vetrifles-20261128 |
+| 48 breeds with rifle skill 6 or higher (axis_minor 5, eng 4, ger 10, ger_ss 4, jap 19, rus 3, usa 3) | main rifle | base -> _vet | owner: skill 6 or higher also carry veteran rifles; rifle skill decides, level 6 with rifle skill 5 stays regular (owner) | vetcycle-20261128 |
+| mauzer_vet, mosin_vet, mauzer_s_vet, mosin_s_vet, m1903a4_vet | bolt tags | base r140 + r105 -> r105 only | one bolt class per veteran rifle | vetcycle-20261128 |
+| em3_vet, em2_vet | bolt tags | r100 + r075 -> r075 only | same | vetcycle-20261128 |
+| mosin_s_elite | bolt tags | r140 + r084 -> r084 only | same | vetcycle-20261128 |
+| svt40_s_vet | recoveryTime | 0.4 (inherited) -> 0.3 | veteran = base x 0.75; semi-auto, flagged to the owner | vetcycle-20261128 |
+| type99rifle_vet, type99rifle_bayonet_vet | new weapon | from base, recoveryTime 1.05, tag r105 | veteran rifles for the skill 6 rule | vetcycle-20261128 |
+| mosin_fin_vet, type2rifle_vet, type38rifle_vet, type38rifle_bayonet_vet, m1903_vet | new weapon | from base, recoveryTime 2.20 -> 1.65, bolt class r140 (no 1.65 s class exists) | same | vetcycle-20261128 |
+| officers(<side>) cards of 1940-43: eng 40-41, ger and ger_ss 40-43, jap 42-43, rus 41-42, usa 42 (12 cards) | cost | 200 -> 0 | owner: they go to 0, as the 1944-45 officers | officers-dups-20261128 |
+| soldiers.set, 21 breeds priced twice | price row | first row of each pair removed; score, cp, cw unchanged (the later row already decided) | owner: fix duplicates | officers-dups-20261128 |
+| rus smgs..smgsv5 | cost | 120/106/106/96/96 -> 120/106/106/98/98 | owner: 5 buys, discount averaged over the 5, own list per squad (100/88/88/82/82, factor 0.88) | seq5-20261128 |
+| rus riflemans..v5 | cost | 142/138/138/124/124 -> 142/125/125/116/116 | same | seq5-20261128 |
+| rus riflemans_rifle..v5 | cost | 132/115/115/103/103 -> 132/116/116/108/108 | same | seq5-20261128 |
+| rus at_rifles..v5 (v3-v5 new) | cost | 70/42 -> 70/63/63/56/49 | same; no sheet factor, default list 100/90/90/80/70 | seq5-20261128 |
+| jap riflemans_t96.._5 and riflemans.._5 (_5 new; _4 was the mortar squad) | cost and content | 163/145/145/100 -> 163/147/147/130/114, every buy = buy 1's squad | same | seq5-20261128 |
+| jap type89mortarinf, x2..x5 (x3-x5 new) | cost and content | 40/40 (second buy 2 men) -> 40/20/20/10/10, one man each | same; factor 0.5, list 100/50/50/25/25 | seq5-20261128 |
+| jap type89_section (new stand-alone card) | card | the 10-man Type 89 discharger section, cost 100, out of both rifle sequences; uses light_mortar_asst in place of the missing jap_light_mortar_asst | keep the unit buyable | seq5-20261128 |
+| mp/ger/grenadier_stg_43 | breed id | -> mp/ger/43/grenadier_stg_43 (row, card, text follow) | year folder pilot | yearfolders-pilot-20261128 |
+| mp/ger/jager_rifle | breed id | -> mp/ger/42/jager_rifle and mp/ger/43/jager_rifle, shared body mp/ger/_body/jager_rifle.inc; 9 refs in map 02_usa-carentan point at the 42 copy | year folder pilot, copy form | yearfolders-pilot-20261128 |
+| card_price, card_price_bare (units/_macros.inc) + 3 call lines | new macro | pricing inputs inside (mod "price" ...); both exes should skip them [T] | owner: macros for a later engine function and the GUI | cardprice-macro-20261128 |
+
+### 0b. Price model only (price_model.inc, read by no game exe)
+
+| item | field | old -> new | why |
+|---|---|---|---|
+| Panzerfaust add-on, tiers low / medium / high | MP tables | quartered (low 0.75..2, medium 1..2.5, high 1.25..3.75) | owner: quarter the Panzerfaust cost |
+| fg42_rifle, fg42_sc | tier | auto rifle medium -> new auto rifle high (mp 23..51.5 at skill 3..10) | owner: FG 42 is a high tier auto rifle; table confirmed |
+| sg44, mkb42, mp43 | tier | carbines high | owner |
+| mg42_inf, mg42_inf_250 | tier | MG high | owner |
+| 7 new _vet rifles, m1903a4_vet | tier | added to rifles vet / snipers | new items |
+| eng, ger, ger_ss, jap, rus, usa oficer | special | added to officer_1000 | owner: 1940-43 officer cards go to 0 |
+| elites, elites_para (ger2) | scale | 0.9 -> 0.8 | owner |
+| storm_mech_ost (ger2) | scale and add-on | 0.9, Sd.Kfz. 250 add-on 50 (the 251 price) | owner |
+| Soviet partisans and twins | scale | 0.88 | sheet; twins take it (owner) |
+| infantry sequences | percent of buy 1 | own list per squad from the sheet factor: buy 1 100, buys 2-3 at the factor, buys 4-5 at 1.5 times the discount [I, rule by Claude, owner to confirm] | owner: own list per squad |
+| one-man cards | multiplier | radioman 1.15, tank crew 1.15, elite 1.3 (unchanged) | owner |
+| score | rule | score = cost except officer cards; no card call has a score argument today | owner |
+
 
 ## 1. Veteran and elite vehicles and cannons
 
@@ -1618,3 +1730,6 @@ Nothing in this file has been loaded or tested in the game. No game.log was read
 | small shovel in a full kit (topic 3a) [T] | usa_elite_101st_para4 fills its 60 cells, so the shovel is likely dropped silently unless the random wp round count is 0; the fit was worked out from engine code and stuff sizes, not seen in the game | spawn the breed several times and open its inventory |
 | level_93 CP (topic 3b) | the model now says CP 5 for the 60 mm call-in; the breed's real CP is still 2.0 | owner: should the game value become 5 too |
 | give_chance `-1 2` (pre-existing, not changed) | the 12% kit chance draws a negative count for about 37% of soldiers; what the game does then | in-game spawn test |
+| everything in topic 0 (2026-11-28) | not loaded in the game on either exe; the year folder ids and the (mod "price") lines have never run on retail | boot both exes, buy the pilot cards, a sequence six times, an officer card; time a regular against a veteran K98 |
+| 1940-43 officer cards at cost 0 | only limit is charge 150, no fore delay, oficer cp -20 against -10 for 1944-45 | owner: bring cooldown, fore and CP in line with 1944-45 or leave |
+| type89_section cost 100; knee mortar buy 1 at 40; em3_vet | model says 143; model says 20; em3_vet prices below em3 (16.4 against 18.4) | owner ruling per item |

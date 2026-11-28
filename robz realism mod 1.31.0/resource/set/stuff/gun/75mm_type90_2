@@ -11,4 +11,5 @@
 	{range 500 500}
 	{burst {min 6} {noaiming}}
 	("zeroing_6")
+	{gravity 10.25}	; SKYFIX 2026-11-28: gravity was 10. Max range 500 m is reached at 43.4 deg (was 38.5), not at 45 (that would be gravity 10.26): the largest launch angle whose worst spread roll stays under the shell ceiling. REVERT: delete this line.
 }

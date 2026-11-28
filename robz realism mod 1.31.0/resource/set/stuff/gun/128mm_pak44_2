@@ -9,4 +9,5 @@
 	{range 800 800}
 	{burst {min 3} {noaiming}}
 	("zeroing_3")
+	{gravity 9.51}	; SKYFIX 2026-11-28: gravity was 8. Max range 800 m is reached at 31.1 deg (was 24.1), not at 45 (that would be gravity 10.74): the largest launch angle whose worst spread roll stays under the shell ceiling. REVERT: delete this line.
 }

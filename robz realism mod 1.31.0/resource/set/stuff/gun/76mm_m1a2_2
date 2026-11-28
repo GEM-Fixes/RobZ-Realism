@@ -11,4 +11,5 @@
 	{range 450 450}
 	{burst {min 6} {noaiming}}
 	("zeroing_6")
+	{gravity 15.78}	; GRAVFIT 2026-11-28: max range 450 m is reached at 45 deg; gravity was 12. REVERT: delete this line.
 }
