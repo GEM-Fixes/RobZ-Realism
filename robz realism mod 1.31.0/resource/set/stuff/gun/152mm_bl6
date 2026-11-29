@@ -3,5 +3,9 @@
 	{fireSound "gun/howitzer/152mm_ml20"}
 	{reloadSound "gun_r04"}
 	("range_heavy_howitzer")
+	; DIRECT 2026-11-28 (owner: adaptive aim -> direct, group howitzer): was adaptive {range 350 350}, speed 450 (unused), gravity 5. Undo tag howdirect-20261128
+	{aimtype direct}
 	{range 350 350}
+	{speed 141.57}	; speed 0.33 x real MV 429 m/s
+	{gravity 5.83127}	; fitted: range 350 m reached at 45 deg (9.82)
 }

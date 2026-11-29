@@ -1,6 +1,10 @@
 {from "105mm_m2a1"		; "m7_priest"
 	("range_medium_howitzer_us_vet")
+	; DIRECT 2026-11-28 (owner: adaptive aim -> direct, group howitzer): was adaptive {range 380 380}, speed 450 (unused), gravity 5. Undo tag howdirect-20261128
+	{aimtype direct}
 	{range 380 380}
+	{speed 155.76}	; speed 0.33 x real MV 472 m/s
+	{gravity 6.50155}	; fitted: range 380 m reached at 45 deg (9.82)
 	{recoveryTime 7.2}
 	{rechargeTime 7.2}
 }

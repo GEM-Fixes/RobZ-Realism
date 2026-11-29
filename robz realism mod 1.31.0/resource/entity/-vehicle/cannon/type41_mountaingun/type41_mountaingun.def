@@ -93,7 +93,7 @@
 		}
 		{move {obstacle "close"}}
 		{attack {obstacle "open"}}
-		(mod "mp" {rotate_ik_Limit 15})
+		(mod "mp" {rotate_ik_Limit 0})	; cannonarc2-20261128: carriage (basis) locked in mp, the arc is on bone traverse (was 15 on basis)
 	}
 	{bone "basis"
 		{speed 0.0007}
@@ -105,6 +105,10 @@
 		{limits -40 18}
 		{speed 0.0005}
 	}
+	{bone "traverse"	; cannonarc2-20261128: shield + cradle traverse joint (new in gun42.mdl), as leFH 18 turret
+		{limits -15 15}	; cannonarc2-20261128: fixed arc +-15 deg (the arc the gun had on basis)
+		{speed 0.0007}	; cannonarc2-20261128: the speed this def gives turret
+	}	; cannonarc2-20261128
 
 	{Chassis "track"
 		("car_trace" fx("tracewheel05") step(0.07) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))

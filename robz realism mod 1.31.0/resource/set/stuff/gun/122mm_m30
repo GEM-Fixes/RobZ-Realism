@@ -8,5 +8,9 @@
 	("caliber_maximum")
 	{rechargeTime 16}
 	{recoveryTime 16}
+	; DIRECT 2026-11-28 (owner: adaptive aim -> direct, group howitzer): was adaptive {range 390 390}, speed 450 (unused), gravity 5. Undo tag howdirect-20261128
+	{aimtype direct}
 	{range 390 390}
+	{speed 169.95}	; speed 0.33 x real MV 515 m/s
+	{gravity 7.54165}	; fitted: range 390 m reached at 45 deg (9.82)
 }

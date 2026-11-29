@@ -4,6 +4,9 @@
 	{reloadSound "gun_r04"}
 	("range_heavy_howitzer")
 	{rechargeTime 20}
+	; DIRECT 2026-11-28 (owner: adaptive aim -> direct, group infantry_gun): was adaptive {range 290 290}, speed 290 (unused), gravity 5. Undo tag howdirect-20261128
+	{aimtype direct}
 	{range 290 290}
-	{speed 290}
+	{speed 290}	; speed 1 x real MV 290 m/s
+	{gravity 29.5316}	; fitted: range 290 m reached at 45 deg (9.82)
 }

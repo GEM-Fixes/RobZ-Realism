@@ -3,11 +3,11 @@
 	{fireSound "gun/howitzer/203mm"}
 	{reloadSound "tankgun_r02"}
 	("range_heavy_howitzer")
-	; SKYFIX 2026-11-28 (shells are removed above 204.8 m of world height; owner: launch below 45 deg only for units that hit the sky box): default aim range 600 -> 770, max range stays 600.
-	; SKYFIX: the engine launches at 45 deg x distance / aim range, so the far shots leave at 35.1 deg instead of 45.
-	; SKYFIX REVERT: delete every SKYFIX line and put {range 600 600} back. List of all: notes/robz-skyfix-revert.md
-	{range 770 600}	; SKYFIX
-	{parameters "fg" {aimRange 600}}	; SKYFIX pin: range marks, AI range and damage falloff keep 600
+	; DIRECT 2026-11-28 (owner: adaptive aim -> direct, group howitzer): was adaptive {range 770 600}, speed 450 (unused), gravity 5. Undo tag howdirect-20261128
+	{aimtype direct}
+	{range 600 600}
+	{speed 200.31}	; speed 0.33 x real MV 607 m/s
+	{gravity 6.80993}	; fitted: range 600 m reached at 45 deg (9.82)
 	{projectileDamage 1000}
 	{burst {min 1} {noaiming}}
 	{recoveryTime 90}

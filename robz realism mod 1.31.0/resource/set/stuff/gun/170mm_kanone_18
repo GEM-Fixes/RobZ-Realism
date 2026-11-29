@@ -6,11 +6,11 @@
 	{projectileDamage 1000}
 	{cursor "cannon_on_fg"}
 	{cursorReloading "cannon_reload_fg"}
-	; SKYFIX 2026-11-28 (shells are removed above 204.8 m of world height; owner: launch below 45 deg only for units that hit the sky box): default aim range 760 -> 1040, max range stays 760.
-	; SKYFIX: the engine launches at 45 deg x distance / aim range, so the far shots leave at 32.9 deg instead of 45.
-	; SKYFIX REVERT: delete every SKYFIX line and put {range 760 760} back. List of all: notes/robz-skyfix-revert.md
-	{range 1040 760}	; SKYFIX
-	{parameters "fg" {aimRange 760}}	; SKYFIX pin: range marks, AI range and damage falloff keep 760
+	; DIRECT 2026-11-28 (owner: adaptive aim -> direct, group howitzer): was adaptive {range 1040 760}, speed 450 (unused), gravity 5. Undo tag howdirect-20261128
+	{aimtype direct}
+	{range 760 760}
+	{speed 305.25}	; speed 0.33 x real MV 925 m/s
+	{gravity 11.502}	; SKYFIX direct: gravity lowered so the worst spread roll stays under the 204.8 m shell ceiling; range reached at 33.49 deg
 	{burst {min 1} {noaiming}}
 	{recoveryTime 30}
 	{rechargeTime 30}

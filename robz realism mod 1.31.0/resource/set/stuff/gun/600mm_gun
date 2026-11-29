@@ -8,16 +8,17 @@
 
 	{DisableRicochet}
 
+	; DIRECT 2026-11-28 (owner: adaptive aim -> direct, group howitzer): was adaptive {range 310 310}, speed 283 (unused), gravity 5. Undo tag howdirect-20261128
+	{aimtype direct}
 	{range 310 310}
-	{aimtype adaptive}
+	{speed 72.6}	; speed 0.33 x real MV 220 m/s
+	{gravity 1.73141}	; fitted: range 310 m reached at 45 deg (9.82)
 
 	{RelaxationTime 2}
 
 	{cursor "cannon_on_fg"}
 	{cursorReloading "cannon_reload_fg"}
 
-	{speed 283}
-	{gravity 5}
 	{bullet_view "shell_ap_600"
 		{tail "shell_tail" "root"}
 	}

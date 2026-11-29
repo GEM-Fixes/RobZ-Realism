@@ -7,10 +7,12 @@
 	{rechargeTime 8}
 	{burst {min 6} {noaiming}}
 
-	("speed" s(210))
 	("caliber_large")
+	; DIRECT 2026-11-28 (owner: adaptive aim -> direct, group infantry_gun): was adaptive {range 250 250}, speed 210 (unused), gravity 6. Undo tag howdirect-20261128
+	{aimtype direct}
 	{range 250 250}
-	{gravity 6}
+	{speed 349}	; speed 1 x real MV 349 m/s
+	{gravity 49.6134}	; fitted: range 250 m reached at 45 deg (9.82)
 	("zeroing_6")
 }
 

@@ -1,0 +1,15 @@
+{from "pattern gun_art"      ; bl45
+	{filling "bullet114 eng" 4}
+	{fireSound "gun/howitzer/105mm_m2a1"}
+	{reloadSound "tankgun_r04"}
+	("range_medium_howitzer")
+	("caliber_maximum")
+	{recoveryTime 14}
+	{rechargeTime 14}
+	; anti-personel
+	; SKYFIX 2026-11-28 (shells are removed above 204.8 m of world height; owner: launch below 45 deg only for units that hit the sky box): default aim range 600 -> 770, max range stays 600.
+	; SKYFIX: the engine launches at 45 deg x distance / aim range, so the far shots leave at 35.1 deg instead of 45.
+	; SKYFIX REVERT: delete every SKYFIX line and put {range 600 600} back. List of all: notes/robz-skyfix-revert.md
+	{range 770 600}	; SKYFIX
+	{parameters "fg" {aimRange 600}}	; SKYFIX pin: range marks, AI range and damage falloff keep 600
+}

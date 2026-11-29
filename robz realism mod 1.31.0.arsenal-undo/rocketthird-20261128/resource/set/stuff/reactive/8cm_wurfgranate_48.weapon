@@ -1,0 +1,26 @@
+{weapon_bullet
+	{tag "gun"}
+	{filling "ammo 8cm_wurfgranate" 48}
+	{fillingVisible "rocket"}
+	{fireSound "reactive/katyusha_burst"}
+	("heavy_artillery")
+
+	{recoveryTime 0.35}
+	{aimtype direct}
+
+	{gravity 25.23}	; keeps the arc of speed 100 gravity 3
+	{speed 290}	; real muzzle velocity, m/s (was 100 from the pattern)
+	{burst {min 16} {noaiming}}
+	{spreading
+		{SpreadRadius 22}
+		{SpreadPower 1}
+		{radiusFunction
+			0.0		0.1
+			0.2		0.3
+			0.5		0.6
+			0.8		1
+			1.00		1.2
+		}
+	}
+	{range 300 300}
+}

@@ -1,0 +1,16 @@
+{weapon_bullet
+	{tag "gun"}
+	{filling "ammo katusha" 16}
+	{fireSound "reactive/katyusha_real"}
+	("heavy_artillery")
+
+	{range 330 330}
+	{recoveryTime 0.35}
+	{aimtype direct}
+	{gravity 37.8075}	; keeps the arc of speed 100 gravity 3
+	{speed 355}	; real muzzle velocity, m/s (was 100 from the pattern)
+	{burst {min 16} {noaiming}}
+	{spreading
+		{SpreadRadius 24}
+	}
+}

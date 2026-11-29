@@ -99,69 +99,79 @@
 						-40.511	0.0332126	5.16718
 					}
 					{VolumeView "stand.ply"}
-					{bone "gun_stand"
-						{parameters "ID=body;"}
-						{Matrix34
-							0.999241	0.0389468	0
-							0	0	-1
-							-0.0389468	0.999241	0
-							18.6506	15.1205	-0.0153821
-						}
-						{VolumeView "gun_stand.ply"}
-						{bone revolute "gun_rot"
-							{parameters "ID=gun;"}
-							{limits -6 70}
-							{Matrix34
-								0.999241	0	-0.0389468
-								0.0389468	0	0.999241
-								0	-1	0
-								-0.0772781	-0.064146	7.6627
-							}
-							{VolumeView "gun_rot.ply"}
-							{bone "gun"
+					{bone revolute "traverse"	; cannonarc2-20261128: new traverse joint: turns the gun about a vertical axis, the carriage stays still
+						{limits -10 10}	; cannonarc2-20261128: arc, the def sets the same
+						{speed 0.0005}	; cannonarc2-20261128: turn speed, the def sets the same
+						{Matrix34	; cannonarc2-20261128: pivot -1.087 -0.001 1.468 m, Z axis vertical
+							1	0	0	; cannonarc2-20261128: new bone matrix
+							0	0	-1	; cannonarc2-20261128: new bone matrix
+							0	1	0	; cannonarc2-20261128: new bone matrix
+							18.6506	15.1205	-0.0153821	; cannonarc2-20261128: new bone matrix
+						}	; cannonarc2-20261128: end of new bone matrix
+						{bone "gun_stand"	; cannonarc2-20261128: moved under the traverse bone (block indented one step)
+							{parameters "ID=body;"}
+							{Matrix34	; cannonarc2-20261128: local matrix re-based on the new traverse bone (world pose unchanged)
+								0.999241	0	0.0389468	; cannonarc2-20261128: re-based on the traverse bone
+								0	1	0	; cannonarc2-20261128: re-based on the traverse bone
+								-0.0389468	0	0.999241	; cannonarc2-20261128: re-based on the traverse bone
+								0	0	0	; cannonarc2-20261128: re-based on the traverse bone
+							}	; cannonarc2-20261128: end of re-based matrix
+							{VolumeView "gun_stand.ply"}
+							{bone revolute "gun_rot"
 								{parameters "ID=gun;"}
-								{animation
-									{sequence "repair" {file "gun_r.anm"} {speed 0.4}}
-								}
+								{limits -6 70}
 								{Matrix34
-									1	0	0
-									0	0	-1
-									0	1	0
-									67.574691	4.96858	0.250617
+									0.999241	0	-0.0389468
+									0.0389468	0	0.999241
+									0	-1	0
+									-0.0772781	-0.064146	7.6627
 								}
-								{VolumeView "gun.ply"}
-								{bone "foresight1"
-									{Matrix34
-										0.999999	0	0
-										0	0.999999	0
-										0	0	1
-										61.477443	-0.004544	-0.058342
+								{VolumeView "gun_rot.ply"}
+								{bone "gun"
+									{parameters "ID=gun;"}
+									{animation
+										{sequence "repair" {file "gun_r.anm"} {speed 0.4}}
 									}
-								}
-								{bone "fx_210invers"
 									{Matrix34
-										0.999999	0	0
-										0	0.999999	0
-										0	0	1
-										-85.564749	0.218207	-0.197945
+										1	0	0
+										0	0	-1
+										0	1	0
+										67.574691	4.96858	0.250617
 									}
-								}
-								{bone "visor"
-									{Matrix34
-										0.999999	0	0
-										0	0.999999	0
-										0	0	1
-										16.186939	0.09223	5.50912
+									{VolumeView "gun.ply"}
+									{bone "foresight1"
+										{Matrix34
+											0.999999	0	0
+											0	0.999999	0
+											0	0	1
+											61.477443	-0.004544	-0.058342
+										}
+									}
+									{bone "fx_210invers"
+										{Matrix34
+											0.999999	0	0
+											0	0.999999	0
+											0	0	1
+											-85.564749	0.218207	-0.197945
+										}
+									}
+									{bone "visor"
+										{Matrix34
+											0.999999	0	0
+											0	0.999999	0
+											0	0	1
+											16.186939	0.09223	5.50912
+										}
 									}
 								}
 							}
+							{bone "gun_rot1"
+								{parameters "ID=gun;"}
+								{Position 27.6555	0.100176	-1.07791}
+								{VolumeView "gun_rot1.ply"}
+							}
 						}
-						{bone "gun_rot1"
-							{parameters "ID=gun;"}
-							{Position 27.6555	0.100176	-1.07791}
-							{VolumeView "gun_rot1.ply"}
-						}
-					}
+					}	; cannonarc2-20261128: end of traverse bone
 					{bone "support_back"
 						{parameters "ID=body;"}
 						{Matrix34

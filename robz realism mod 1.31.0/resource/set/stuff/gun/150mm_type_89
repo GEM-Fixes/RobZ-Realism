@@ -3,10 +3,9 @@
 	{fireSound "gun/howitzer/155mm_gpf"}
 	{reloadSound "gun_r04"}
 	("range_heavy_howitzer")
-	; SKYFIX 2026-11-28 (shells are removed above 204.8 m of world height; owner: launch below 45 deg only for units that hit the sky box): default aim range 670 -> 870, max range stays 670.
-	; SKYFIX: the engine launches at 45 deg x distance / aim range, so the far shots leave at 34.7 deg instead of 45.
-	; SKYFIX REVERT: delete every SKYFIX line and put {range 670 670} back. List of all: notes/robz-skyfix-revert.md
-	{range 870 670}	; SKYFIX
-	{parameters "fg" {aimRange 670}}	; SKYFIX pin: range marks, AI range and damage falloff keep 670
-	{parameters "wp" {aimRange 670}}	; SKYFIX pin: range marks, AI range and damage falloff keep 670
+	; DIRECT 2026-11-28 (owner: adaptive aim -> direct, group howitzer): was adaptive {range 870 670}, speed 450 (unused), gravity 5. Undo tag howdirect-20261128
+	{aimtype direct}
+	{range 670 670}
+	{speed 242.55}	; speed 0.33 x real MV 735 m/s
+	{gravity 8.418}	; SKYFIX direct: gravity lowered so the worst spread roll stays under the 204.8 m shell ceiling; range reached at 35.07 deg
 }

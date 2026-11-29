@@ -3,8 +3,11 @@
 	{fireSound "gun/howitzer/203mm"}
 	{reloadSound "tankgun_r02"}
 	("range_heavy_howitzer")
-	{speed 420}
+	; DIRECT 2026-11-28 (owner: adaptive aim -> direct, group howitzer): was adaptive {range 370 370}, speed 420 (unused), gravity 5. Undo tag howdirect-20261128
+	{aimtype direct}
 	{range 370 370}
+	{speed 117.48}	; speed 0.33 x real MV 356 m/s
+	{gravity 3.79852}	; fitted: range 370 m reached at 45 deg (9.82)
 	{projectileDamage 1000}
 	{burst {min 1} {noaiming}}
 	{recoveryTime 120}

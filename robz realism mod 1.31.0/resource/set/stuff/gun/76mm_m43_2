@@ -7,13 +7,15 @@
 	{rechargeTime 7}
 	{burst {min 6} {noaiming}}
 
-	("speed" s(262))
 	("caliber_large")
 	{parameters "heat"
 		("damage_heat" damage(87) max(265))
 	}
+	; DIRECT 2026-11-28 (owner: adaptive aim -> direct, group infantry_gun): was adaptive {range 265 265}, speed 262 (unused), gravity 6. Undo tag howdirect-20261128
+	{aimtype direct}
 	{range 265 265}
-	{gravity 6}
+	{speed 262}	; speed 1 x real MV 262 m/s
+	{gravity 26.3782}	; fitted: range 265 m reached at 45 deg (9.82)
 	("zeroing_6")
 }
 

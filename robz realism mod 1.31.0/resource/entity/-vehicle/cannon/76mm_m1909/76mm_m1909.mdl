@@ -53,75 +53,94 @@
 				{parameters "ID=body;"}
 				{Position -0.916734	0.00804043	0.647022}
 				{VolumeView "turret.ply"}
-				{bone "shield"
-					{Matrix34
-						-1	0	0
-						0	0	1
-						0	1	0
-						0.920196	-11.7638	2.89851
-					}
-					{VolumeView "shield.ply"}
-					{bone revolute "shield2"
-						{parameters "ID=shield;"}
-						{Matrix34
-							-1	0	0
-							0	1	0
-							0	0	-1
-							-10.0516	-2.20448	2.75102
-						}
-						{VolumeView "shield2.ply"}
-					}
-					{bone revolute "shield1"
-						{parameters "ID=shield;"}
-						{Position -1.73978	9.95418	16.4924}
-						{VolumeView "shield1.ply"}
-					}
-				}
-				{bone revolute "gun_rot"
-					{parameters "ID=gun;"}
-					{limits -6 28}
-					{speed 0.005}
-					{Matrix34
-						1	0	0
-						0	0	1
-						0	-1	0
-						1.1891	-0.00804037	7.94221
-					}
-					{VolumeView "gun_rot.ply"}
-					{bone "gun"
-						{Matrix34
-							0	0	-1
-							0	1	0
-							1	0	0
-							-9.9314	3.19556	-0.0256405
-						}
-						{VolumeView "gun.ply"}
-						{bone "visor2"
+				{bone revolute "traverse"	; cannonarc2-20261128: new traverse joint: turns the gun about a vertical axis, the carriage stays still
+					{limits -12 12}	; cannonarc2-20261128: arc, the def sets the same
+					{speed 0.0005}	; cannonarc2-20261128: turn speed, the def sets the same
+					{Matrix34	; cannonarc2-20261128: pivot 0.014 -0.000 0.689 m, Z axis vertical
+						1	0	0	; cannonarc2-20261128: new bone matrix
+						0	1	0	; cannonarc2-20261128: new bone matrix
+						0	0	1	; cannonarc2-20261128: new bone matrix
+						1.1891	-0.00804037	7.94221	; cannonarc2-20261128: new bone matrix
+					}	; cannonarc2-20261128: end of new bone matrix
+					{bone "shield"	; cannonarc2-20261128: moved under the traverse bone (block indented one step)
+						{Matrix34	; cannonarc2-20261128: local matrix re-based on the new traverse bone (world pose unchanged)
+							-1	0	0	; cannonarc2-20261128: re-based on the traverse bone
+							0	0	1	; cannonarc2-20261128: re-based on the traverse bone
+							0	1	0	; cannonarc2-20261128: re-based on the traverse bone
+							-0.268904	-11.75576	-5.0437	; cannonarc2-20261128: re-based on the traverse bone
+						}	; cannonarc2-20261128: end of re-based matrix
+						{VolumeView "shield.ply"}
+						{bone revolute "shield2"
+							{parameters "ID=shield;"}
 							{Matrix34
-								0	0	1
-								0	1	0
 								-1	0	0
-								-0.0256399	2.42164	10.7457
-							}
-						}
-						{bone "foresight1"
-							{Matrix34
-								0	0	1
 								0	1	0
-								-1	0	0
-								-0.0256405	-0.0253372	26.8353
+								0	0	-1
+								-10.0516	-2.20448	2.75102
 							}
+							{VolumeView "shield2.ply"}
 						}
-						{bone "fx_invers"
+						{bone revolute "shield1"
+							{parameters "ID=shield;"}
+							{Position -1.73978	9.95418	16.4924}
+							{VolumeView "shield1.ply"}
+						}
+					}
+					{bone revolute "gun_rot"	; cannonarc2-20261128: moved under the traverse bone (block indented one step)
+						{parameters "ID=gun;"}
+						{limits -6 28}
+						{speed 0.005}
+						{Matrix34	; cannonarc2-20261128: local matrix re-based on the new traverse bone (world pose unchanged)
+							1	0	0	; cannonarc2-20261128: re-based on the traverse bone
+							0	0	1	; cannonarc2-20261128: re-based on the traverse bone
+							0	-1	0	; cannonarc2-20261128: re-based on the traverse bone
+							0	0	0	; cannonarc2-20261128: re-based on the traverse bone
+						}	; cannonarc2-20261128: end of re-based matrix
+						{VolumeView "gun_rot.ply"}
+						{bone "gun"
 							{Matrix34
-								-0.00480383	0	-0.999988
+								0	0	-1
 								0	1	0
-								0.999988	0	-0.00480383
-								-0.0256405	-0.242649	0.759761
+								1	0	0
+								-9.9314	3.19556	-0.0256405
+							}
+							{VolumeView "gun.ply"}
+							{bone "visor2"
+								{Matrix34
+									0	0	1
+									0	1	0
+									-1	0	0
+									-0.0256399	2.42164	10.7457
+								}
+							}
+							{bone "foresight1"
+								{Matrix34
+									0	0	1
+									0	1	0
+									-1	0	0
+									-0.0256405	-0.0253372	26.8353
+								}
+							}
+							{bone "fx_invers"
+								{Matrix34
+									-0.00480383	0	-0.999988
+									0	1	0
+									0.999988	0	-0.00480383
+									-0.0256405	-0.242649	0.759761
+								}
 							}
 						}
 					}
-				}
+					{bone "pricel"	; cannonarc2-20261128: moved under the traverse bone (block indented one step)
+						{Matrix34	; cannonarc2-20261128: local matrix re-based on the new traverse bone (world pose unchanged)
+							-1	0	0	; cannonarc2-20261128: re-based on the traverse bone
+							0	0	1	; cannonarc2-20261128: re-based on the traverse bone
+							0	1	0	; cannonarc2-20261128: re-based on the traverse bone
+							-0.04851	4.51409	0.03723	; cannonarc2-20261128: re-based on the traverse bone
+						}	; cannonarc2-20261128: end of re-based matrix
+						{VolumeView "pricel.ply"}
+					}
+				}	; cannonarc2-20261128: end of traverse bone
 				{bone "pravilo"
 					{Matrix34
 						0	-1	0
@@ -139,15 +158,6 @@
 						-7.1042	-3.82764	4.80711
 					}
 					{VolumeView "stopor.ply"}
-				}
-				{bone "pricel"
-					{Matrix34
-						-1	0	0
-						0	0	1
-						0	1	0
-						1.14059	4.50605	7.97944
-					}
-					{VolumeView "pricel.ply"}
 				}
 				{bone "gunner"
 					{Position -24.2584	8.15562	-5.84225}

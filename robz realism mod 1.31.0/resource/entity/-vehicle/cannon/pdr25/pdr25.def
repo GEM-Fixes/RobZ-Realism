@@ -91,6 +91,7 @@
 		{move {obstacle "close"}}
 		{attack {obstacle "open"}}
 		{rotate_bone "turret"}
+		(mod "mp" {rotate_ik_Limit 10})	; cannonarc-20261128: fixed arc +-10 deg on turret in mp (was free)
 	}
 
 	{Chassis "track"

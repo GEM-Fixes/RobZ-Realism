@@ -39,9 +39,9 @@ Range scales (how a real range becomes a game range). Only artillery is scaled f
 - Tank guns and anti-tank guns in direct fire: 170 to 250 m, in steps by calibre and muzzle velocity (37 mm 170, PaK 40 200, 17-pounder and 88 mm L/56 230, 88 mm L/71 250). That is roughly 1/8 of the real effective direct fire range. Veteran crews get +10 m, elite crews +20 m. Shells fly at the real muzzle velocity.
 - Low velocity guns and howitzers in direct fire: 180 to 210 m. Anti-aircraft autocannons: 160 to 180 m. Both are effective ranges, the autocannon one against ground and low air targets.
 - Mortars: effective range against an area target. Medium and heavy mortars 245 to 300 m (81 mm about 265, 120 mm about 300), light mortars 100 to 150 m. A mortar with a longer real range gets a longer game range, but in much smaller steps than artillery.
-- Rocket launchers: 180 to 330 m, the effective range against an area target (Katyusha 330). Ordered by the real range like the mortars. Rockets fly at their real muzzle velocity (Katyusha 355 m/s).
+- Rocket launchers: 180 to 330 m, the effective range against an area target (Katyusha 330). Ordered by the real range like the mortars. Rockets fly at one third of their real muzzle velocity, as the barrage shells of the field guns (Katyusha 117 m/s, real 355 m/s): the same arc, the flight takes about three times as long.
 - Small arms: pistol 55, SMG 70, assault rifle 90, rifle 100, automatic rifle 120, LMG 130, sniper 140, mounted MG 150. Roughly 1/5 of the real effective range against a man for a rifle, closer to the real effective range for pistols and SMGs.
-- Anti-tank launchers: Panzerfaust 30, 45 and 60 m, bazooka and Panzerschreck 75 to 80 m (about half of the real effective range against a tank), recoilless rifle 90 m. Their rockets fly at the real muzzle velocity too (bazooka 81 m/s, Panzerschreck 110 m/s, PIAT 76 m/s).
+- Anti-tank launchers: Panzerfaust 30, 45 and 60 m, bazooka and Panzerschreck 75 to 80 m (about half of the real effective range against a tank), recoilless rifle 90 m. Their rockets fly at the real muzzle velocity (bazooka 81 m/s, Panzerschreck 110 m/s, PIAT 76 m/s).
 - Flamethrowers 35 to 40 m (on vehicles 70 to 75 m), hand grenades up to 30 m.
 
 This mod has no missions in it, but if you want to make missions with the mod you're free to do so.

@@ -45,69 +45,84 @@
 				0.152497	-0.449015	8.66369
 			}
 			{VolumeView "body.ply"}
-			{bone "turret"
-				{parameters "id=turret;"}
-				;{animation
-				;	{sequence "repair" {file "turret_r.anm"} {speed 0.6}}
-				;}
-				{Position 10.0649	0.201273	2.82634}
-				{VolumeView "turret.ply"}
-				{bone revolute "gun_rot"
-					{parameters "ID=gun;"}
+			{bone revolute "traverse"	; cannonarc2-20261128: new traverse joint: turns the gun about a vertical axis, the carriage stays still
+				{limits -12 12}	; cannonarc2-20261128: arc, the def sets the same
+				{speed 0.0005}	; cannonarc2-20261128: turn speed, the def sets the same
+				{Matrix34	; cannonarc2-20261128: pivot -0.016 -0.013 0.640 m, Z axis vertical
+					0.9945219	0	-0.104528	; cannonarc2-20261128: new bone matrix
+					0	1	0	; cannonarc2-20261128: new bone matrix
+					0.104528	0	0.9945219	; cannonarc2-20261128: new bone matrix
+					-0.0335	0.703727	4.16554	; cannonarc2-20261128: new bone matrix
+				}	; cannonarc2-20261128: end of new bone matrix
+				{bone "turret"	; cannonarc2-20261128: moved under the traverse bone (block indented one step)
+					{parameters "id=turret;"}
 					;{animation
-					;	{sequence "repair" {file "gunrot_r.anm"} {speed 0.6}}
+					;	{sequence "repair" {file "turret_r.anm"} {speed 0.6}}
 					;}
-					{limits -73 10}
-					{speed 0.08}
-					{Matrix34
-						1	0	0
-						0	0	-1
-						0	1	0
-						-10.0984	0.502454	1.3392
-					}
-					{VolumeView "gun_rot.ply"}
-					{bone "gun"
+					{Matrix34	; cannonarc2-20261128: local matrix re-based on the new traverse bone (world pose unchanged)
+						0.994522	0	0.104528	; cannonarc2-20261128: re-based on the traverse bone
+						0	1	0	; cannonarc2-20261128: re-based on the traverse bone
+						-0.104528	0	0.994522	; cannonarc2-20261128: re-based on the traverse bone
+						10.18306	-0.502454	-0.2762983	; cannonarc2-20261128: re-based on the traverse bone
+					}	; cannonarc2-20261128: end of re-based matrix
+					{VolumeView "turret.ply"}
+					{bone revolute "gun_rot"
 						{parameters "ID=gun;"}
-						{Position -3.41521	-1.80891	-0.538579}
-						{VolumeView "gun.ply"}
-						{bone "foresight1"
-							{parameters "Vis;"}
-							{Matrix34
-								1	0	0
-								0	0	-1
-								0	1	0
-								18.9571	-1.15409	0.601604
-							}
+						;{animation
+						;	{sequence "repair" {file "gunrot_r.anm"} {speed 0.6}}
+						;}
+						{limits -73 10}
+						{speed 0.08}
+						{Matrix34
+							1	0	0
+							0	0	-1
+							0	1	0
+							-10.0984	0.502454	1.3392
 						}
-						{bone "visor"
-							{parameters "Vis;"}
-							{Matrix34
-								1	0	0
-								0	0	-1
-								0	1	0
-								8.68178	-9.71202	0.080791
+						{VolumeView "gun_rot.ply"}
+						{bone "gun"
+							{parameters "ID=gun;"}
+							{Position -3.41521	-1.80891	-0.538579}
+							{VolumeView "gun.ply"}
+							{bone "foresight1"
+								{parameters "Vis;"}
+								{Matrix34
+									1	0	0
+									0	0	-1
+									0	1	0
+									18.9571	-1.15409	0.601604
+								}
 							}
-						}
-						{bone "fx_invers"
-							{Matrix34
-								-1	0	0
-								0	-1	0
-								0	0	1
-								-1.28294	1.11926	0.642699
+							{bone "visor"
+								{parameters "Vis;"}
+								{Matrix34
+									1	0	0
+									0	0	-1
+									0	1	0
+									8.68178	-9.71202	0.080791
+								}
 							}
-						}
-						{bone "visor2"
-							{parameters "Vis;"}
-							{Matrix34
-								1	0	0
-								0	0	-1
-								0	1	0
-								5.24809	-13.4268	-13.0043
+							{bone "fx_invers"
+								{Matrix34
+									-1	0	0
+									0	-1	0
+									0	0	1
+									-1.28294	1.11926	0.642699
+								}
+							}
+							{bone "visor2"
+								{parameters "Vis;"}
+								{Matrix34
+									1	0	0
+									0	0	-1
+									0	1	0
+									5.24809	-13.4268	-13.0043
+								}
 							}
 						}
 					}
 				}
-			}
+			}	; cannonarc2-20261128: end of traverse bone
 			{bone "support1"
 				{Matrix34
 					0.999999	0	0.00145143

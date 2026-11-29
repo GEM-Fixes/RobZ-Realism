@@ -7,6 +7,30 @@ This file is a short summary of all work on RobZ Realism 1.31.0 since the import
 Baseline: the imported mod (git "Start (part N/28)"). Covered: 2026-11-16 to 2026-11-19, up to commit 2566d233a, plus the not yet committed work of 2026-11-19 evening (small shovel for every breed, 60 mm call-in price).
 Every balance and gameplay value is listed in BALANCE.md. Nothing has been tested in the game yet.
 
+## Every adaptive-aim weapon now on direct aim (2026-11-28, loose tree only, not run in the game)
+- Owner: "make all of the adaptive aim howitzers direct"; infantry guns and the Type 4 30 cm mortar: "Yes they should be direct as well".
+- 34 howitzer files: direct aim, `speed` 0.33 x the real muzzle velocity, `gravity` fitted so the range is reached at 45 deg (as the barrage group); seven sky box guns reach their range at 32.9 to 35.3 deg. Range unchanged.
+- 6 infantry gun files: direct aim, speed 1 x real muzzle velocity kept, gravity fitted to 45 deg. Type 4 30 cm mortar: new group `mortar_direct`, range 265 and speed 100 kept.
+- Rules: groups `howitzer` and `infantry_gun` on direct aim, new group `mortar_direct`, macros regenerated; the five howitzer presets now `{aimtype direct}`. Adaptive-aim files left: 0.
+- Five units cannot elevate to the 43.71 deg the full range needs (worst: Skoda 75 mm, 250 -> about 192 m; 76 mm M43, 265 -> about 220 m), computed.
+- Every value: BALANCE.md section 0x. Undo tag howdirect-20261128.
+
+## Rocket artillery at one third of the real muzzle velocity (2026-11-28, loose tree only, not run in the game)
+- Owner: "the rocket artillery feels really fast" and "Okay set them to 1/3 for the rocket artillery". Now in line with the barrage mode of the field guns (0.33 x real muzzle velocity).
+- 19 rocket launcher files: `speed` 0.33 x the real muzzle velocity (47.85 to 117.15 m/s, was 145 to 355); `gravity` multiplied by 0.33 squared, so range, launch angle and the top of the arc stay and the flight takes about 3 times as long (Katyusha at 330 m: 1.18 -> 3.58 s, computed).
+- Rules: group `rocket` `speed_scale` 1 -> 0.33; `scale_rocket` regenerated. AT launchers not changed.
+- Every value: BALANCE.md section 0w. Undo tag rocketthird-20261128.
+
+## Cannons hold a fixed traverse arc (2026-11-28, loose tree only, not run in the game)
+- Rule (owner): no cannon turns in place on its own; each holds a fixed arc, set up like its related guns.
+- 20 defs changed, traverse only: 21 cm Moerser 18 and 17 cm Kanone 18 (+-10 deg), 25-pdr and veteran (+-10 deg), Land Mattress (+-30 deg), Nebelwerfer 42 and sWG 41 (+-27 deg), Type 4 20 cm and elite (+-30 deg), Brixia 45 mm mortar (+-25 deg, every mode); carriage locked, own turret arc kept: Nebelwerfer 41 (2 defs), Raketenwerfer 43, Solothurn, 37 mm Bofors AT; carriage locked, mount keeps 360 deg or its model arc: 40 mm Bofors, 3.7 cm Flak 36, Breda 35, 2 cm Flak 38 on wheels, Type 98/2.
+- Moerser, 17 cm and Land Mattress also got `{Rotate}` on the place `gun`, so the crew re-lays past the arc by itself as on the related guns.
+- Still turning in place in single player and coop: 76 cannons whose lock is multiplayer only, as in the stock game. Owner decision 2026-11-28: the lock stays multiplayer only.
+- Table in BALANCE.md (0v); survey and engine reading in notes/robz-cannon-traverse.md. Undo tag cannonarc-20261128.
+- Second pass, same day (undo tag cannonarc2-20261128): owner "Make the model changes required. Light mortars can rotate 360." Seven models got a new vertical bone `traverse` above the carriage, so the carriage stays still in multiplayer and only the gun or launch frame turns: 21 cm Moerser 18 and 17 cm Kanone 18 (+-10 deg), 7.5 cm leIG 18 (+-12), Type 41 mountain gun (+-15), 76 mm M1909 (+-12, had no traverse before), Land Mattress (+-30), Nebelwerfer 42 (+-27), sWG 41 (+-27). Six animations re-based so their motion is unchanged; no mesh edited.
+- Brixia 45 mm mortar: the +-25 deg lock of the first pass was taken out again (360 deg).
+- Not changed: Skoda 75 mm Gebirgskanone (needs a mesh split) and Type 4 20 cm (needs two animations rebuilt); both keep their arc on the whole carriage. Open owner call: sWG 41, the real frame had no traverse.
+
 ## Hero cards: named after their titles, price lines above the squad heroes (2026-11-28, loose tree only, not run in the game)
 - Rename: 161 of 171 hero cards are now `<title>_hero(<side>)`, e.g. `hero_tiger_ace(ger_ss)` -> `tiger_ace_hero(ger_ss)`, `hero1(usa)` -> `paradropped_m8_howitzer_hero(usa)`. The 31 Banzai cards share one title: `banzai_hero(jap)`, `banzai_2_hero(jap)` to `banzai_31_hero(jap)`. 10 cards named after an entity model are left.
 - With the names: the text keys in `localization/desc/mod/hero` and `localization/info/mod/hero`, 591 picture files (moved, none copied), the Banzai pattern in `price_model.inc`, card names in comments. No value of a card changed. Undo tag heronames-20261128.

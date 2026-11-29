@@ -15,11 +15,11 @@
 	}
 
 	{range 180 180}
-	{gravity 9.375}	; keeps the arc of speed 100 gravity 1.5
+	{gravity 1.02094}	; keeps the arc of speed 100 gravity 1.5 (was 9.375 at speed 250)
 	{rechargeTime 180}
 	{RelaxationTime 1.5}
 
-	{speed 250}	; real muzzle velocity, m/s (was 100)
+	{speed 82.5}	; one third of the real muzzle velocity 250 m/s (0.33 x MV, as the barrage guns; was 250)
 	{AimingTolerance 0.1}
 	{cursor "cannon_on_fg"}
 	{cursorReloading "cannon_reload_fg"}

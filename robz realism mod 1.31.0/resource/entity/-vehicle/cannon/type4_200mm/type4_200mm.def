@@ -54,6 +54,7 @@
 		}
 		{move {obstacle "close"}}
 		{attack {obstacle "open"}}
+		(mod "mp" {rotate_ik_Limit 30})	; cannonarc-20261128: fixed arc +-30 deg on basis in mp (was free in fire mode)
 	}
 
 	{Chassis "human_carrier"

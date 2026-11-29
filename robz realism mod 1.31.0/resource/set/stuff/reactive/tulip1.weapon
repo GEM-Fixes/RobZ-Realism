@@ -5,10 +5,10 @@
 	{recoveryTime 0.50}
 
 	{aimtype direct}
-	{gravity 3.9675}	; keeps the arc of speed 200 gravity 3
+	{gravity 0.432061}	; keeps the arc of speed 200 gravity 3 (was 3.9675 at speed 230)
 	{range 180 180}
 	{rechargeTime 120}
-	{speed 230}	; real muzzle velocity, m/s (was 200)
+	{speed 75.9}	; one third of the real muzzle velocity 230 m/s (0.33 x MV, as the barrage guns; was 230)
 	{spreading
 		{SpreadRadius 2.5}
 		{SpreadPower 1}

@@ -1,0 +1,16 @@
+{from "pattern gun_art"		; "155mm_gpf"
+	{filling "bullet155 us" 3}
+	{fireSound "gun/howitzer/155mm_gpf"}
+	{reloadSound "gun_r04"}
+	("range_heavy_howitzer")
+	; SKYFIX 2026-11-28 (shells are removed above 204.8 m of world height; owner: launch below 45 deg only for units that hit the sky box): default aim range 760 -> 1040, max range stays 760.
+	; SKYFIX: the engine launches at 45 deg x distance / aim range, so the far shots leave at 32.9 deg instead of 45.
+	; SKYFIX REVERT: delete every SKYFIX line and put {range 760 760} back. List of all: notes/robz-skyfix-revert.md
+	{range 1040 760}	; SKYFIX
+	{parameters "fg" {aimRange 760}}	; SKYFIX pin: range marks, AI range and damage falloff keep 760
+	{parameters "wp" {aimRange 760}}	; SKYFIX pin: range marks, AI range and damage falloff keep 760
+	{parameters "aphe" {aimRange 760}}	; SKYFIX pin: range marks, AI range and damage falloff keep 760
+	{parameters "aphebc" {aimRange 760}}	; SKYFIX pin: range marks, AI range and damage falloff keep 760
+	{parameters "sm" {aimRange 760}}	; SKYFIX pin: range marks, AI range and damage falloff keep 760
+	{projectileDamage 150}
+}

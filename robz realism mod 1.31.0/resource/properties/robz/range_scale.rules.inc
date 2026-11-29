@@ -69,11 +69,13 @@
 		{exception "76mm_m7_2" {why "range 1/32.7, MV basis 800 not 853 [V]"}}
 	}
 
-	; howitzers with adaptive ("curved") aim: launch angle = 45 deg x distance / default aim range
+	; howitzers and heavy guns with direct aim since 2026-11-28 (were adaptive): speed 0.33 x MV, gravity fitted to 45 deg as the barrage group
 	{group "howitzer"
-		{title "real max range at 45 deg, adaptive-aim howitzers"}
-		{aim adaptive}
+		{title "real max range at 45 deg, howitzers and heavy guns (direct aim)"}
+		{aim direct}
 		{range_scale 0.033333}		; 1/30
+		{speed_scale 0.33}
+		{gravity fit45}
 		{round 10}
 		{reference "155mm_m114"}
 		; range_light_howitzer and range_grazing_howitzer are direct-aim presets (tank and assault guns): group direct_lowvel
@@ -83,44 +85,36 @@
 			 "155mm_longtom" "155mm_longtom_vet" "155mm_m114" "155mm_m114_vet" "155mm_m12" "155mm_m12_vet" "170mm_kanone_18" "183mm_bl72"
 			 "203mm_gun" "203mm_m115" "203mm_m115_vet" "210mm_gun" "210mm_mrs18" "280mm_gun" "600mm_gun" "88mm_oqfmk2" "88mm_oqfmk2_vet"
 			 "m149_40"}
-		{note "range 1/30 of the real max range, rounded to 10 m; the engine solves the launch speed [V]"}
-		{exception "114mm_bl45" {why "sky box"}}
-		{exception "149mm_obice" {why "sky box; range 710 = 1/33 of 23.7 km (group 790); aim 945 > max 710 (flatter arc) [V values, I reason]"}}
-		{exception "149mm_obice_vet" {why "same as 149mm_obice: file range 710 vs group 790 [V values, I reason]"}}
-		{exception "150mm_type_89" {why "sky box; range 1/27.0: file range 670 vs group 600"}}
-		{exception "152mm_ml20" {why "sky box"}}
-		{exception "155mm_gpf" {why "sky box; range 500 = 1/39 of 19.5 km (group 650); 155mm_m12 (same gun) has 650 [I: inconsistent pair or towed-vs-SP balance]"}}
-		{exception "155mm_longtom" {why "sky box"}}
-		{exception "155mm_longtom_vet" {why "sky box"}}
-		{exception "155mm_m114" {why "sky box"}}
-		{exception "155mm_m114_vet" {why "sky box"}}
-		{exception "155mm_m12" {why "sky box"}}
-		{exception "155mm_m12_vet" {why "sky box"}}
-		{exception "170mm_kanone_18" {why "sky box; range 760 = 1/39 of 29.6 km (group 990), capped like the Long Tom at 760 [I: map-size cap]"}}
-		{exception "183mm_bl72" {why "sky box; range 1/25.8: file range 600 vs group 520"}}
-		{exception "203mm_gun" {why "sky box"}}
-		{exception "203mm_m115" {why "sky box"}}
-		{exception "203mm_m115_vet" {why "sky box"}}
-		{exception "210mm_gun" {why "sky box"}}
-		{exception "210mm_mrs18" {why "sky box"}}
-		{exception "600mm_gun" {why "Karl: range 310 = 1/21 of 6.6 km (group 140); speed 283 from the light shell [I: playable floor]"}}
+		{note "range 1/30 of the real max range, rounded to 10 m; speed 0.33 x MV (as the barrage group), gravity fitted so the range is reached at 45 deg; a sky box gun gets a lower gravity and reaches its range below 45 deg [V numbers, T in game]"}
+		{exception "149mm_obice" {why "sky box: gravity 9.336 (fit45 9.996), range 710 reached at 34.5 deg; range 710 = 1/33 of 23.7 km (group 790) [V values, I reason]"}}
+		{exception "149mm_obice_vet" {why "same as 149mm_obice (inherits its values) [V values, I reason]"}}
+		{exception "150mm_type_89" {why "sky box: gravity 8.418 (fit45 8.942), range 670 reached at 35.1 deg; range 1/27.0: file range 670 vs group 600"}}
+		{exception "155mm_gpf" {why "range 500 = 1/39 of 19.5 km (group 650); 155mm_m12 (same gun) has 650 [I: inconsistent pair or towed-vs-SP balance]"}}
+		{exception "155mm_longtom" {why "sky box: gravity 9.781 (fit45 10.617), range 760 reached at 33.5 deg; range capped at 760 (group 770)"}}
+		{exception "155mm_longtom_vet" {why "sky box: gravity 9.318 (fit45 10.214), range 790 reached at 32.9 deg"}}
+		{exception "155mm_m12" {why "sky box: gravity 8.701 (fit45 9.217), range 650 reached at 35.3 deg"}}
+		{exception "155mm_m12_vet" {why "sky box: gravity 8.701 (fit45 9.217), range 650 reached at 35.3 deg"}}
+		{exception "170mm_kanone_18" {why "sky box: gravity 11.502 (fit45 12.485), range 760 reached at 33.5 deg; range 760 = 1/39 of 29.6 km (group 990), capped like the Long Tom [I: map-size cap]"}}
+		{exception "183mm_bl72" {why "range 1/25.8: file range 600 vs group 520"}}
+		{exception "600mm_gun" {why "Karl: range 310 = 1/21 of 4.3 km (group 140); speed 0.33 x 220 m/s, the heavy shell that gives the 4.3 km [I: playable floor]"}}
 	}
 
-	; infantry guns in barrage mode, adaptive aim
+	; infantry guns in barrage mode, direct aim since 2026-11-28 (were adaptive): speed 1 x MV, gravity fitted to 45 deg
 	{group "infantry_gun"
-		{title "real max range at 45 deg, infantry guns in barrage mode (adaptive aim)"}
-		{aim adaptive}
+		{title "real max range at 45 deg, infantry guns in barrage mode (direct aim)"}
+		{aim direct}
 		{range_scale 0.066667}		; 1/15 (survey median 1/16.8; its rule uses 1/15)
 		{speed_scale 1}
+		{gravity fit45}
 		{round 5}
 		{reference "75mm_leig18_2"}
 		{members "150mm_sig33_2" "150mm_sig33a" "150mm_type38_2" "75mm_leig18_2" "76mm_m43_2" "skoda_75mm_gebirgskanone_2"}
-		{note "range 1/15 of the real max range, rounded to 5 m [V numbers]; one group for all infantry guns [I]"}
+		{note "range 1/15 of the real max range, rounded to 5 m [V numbers]; speed 1 x MV, gravity fitted so the range is reached at 45 deg; one group for all infantry guns [I]"}
 		{exception "150mm_sig33_2" {why "file range 280 vs group 315"}}
 		{exception "150mm_sig33a" {why "file range 280 vs group 315"}}
 		{exception "150mm_type38_2" {why "range 290 = 1/24.8 (a 7.2 km howitzer): file range 290 vs group 480 [I]"}}
 		{exception "75mm_leig18_2" {why "range 1/14.2 vs class median 1/16.8"}}
-		{exception "skoda_75mm_gebirgskanone_2" {why "copied leIG 18 barrage block: speed 210, range 250 (real 349 m/s, 7-8.25 km), group 465 [I copy]"}}
+		{exception "skoda_75mm_gebirgskanone_2" {why "copied leIG 18 barrage block: range 250 (real 349 m/s, 7-8.25 km), group 465 [I copy]"}}
 	}
 
 	; crew mortars on the heavy line: 226.5 m + 12.33 m per real km
@@ -134,25 +128,37 @@
 		{round 5}
 		{reference "81mm_m1"}
 		{members "12cm_sgrw42" "12cm_sgrw42_vet" "3_inch_mortar" "4_2_inch_m2" "4_2_inch_mortar" "60mm_m2" "81mm_m1" "8cm_sgrw34"
-			 "8cm_sgrw34_vet" "90mm_type97" "bm37" "bm37_vet" "mortar150" "pm38" "pm38_vet" "t4_30cm"}
+			 "8cm_sgrw34_vet" "90mm_type97" "bm37" "bm37_vet" "mortar150" "pm38" "pm38_vet"}
 		{note "range 226.5 + 12.33 per real km, speed 220, gravity 10, rounded to 5 m [I: a line fitted to V data]"}
 		{exception "3_inch_mortar" {why "fits only with the 2560 m charge [I]"}}
 		{exception "60mm_m2" {speed 250} {gravity 6} {why "speed 250 gravity 6, range 245 on the heavy-mortar line [V]"}}
-		{exception "t4_30cm" {speed 100} {gravity 1} {why "adaptive aim, speed 100, gravity 1, range 265 on the heavy line [V]"}}
 	}
 
-	; rocket launchers: 204 m + 14.6 m per real km
+	; the Type 4 Ha-To 30 cm mortar: direct aim since 2026-11-28 (was adaptive, speed 100 gravity 1, in mortar_heavy); range 265 kept
+	{group "mortar_direct"
+		{title "effective range of the Type 4 Ha-To 30 cm mortar against an area target (direct aim), the file's range kept"}
+		{aim direct}
+		{range_scale 0.088333}		; 265 m of the real 3000 m (the file's range, not a class rule)
+		{speed 100}			; the file's speed; the arc at full range is the one the adaptive aim flew (45 deg, top = range / 4)
+		{gravity fit45}
+		{round 5}
+		{reference "t4_30cm"}
+		{members "t4_30cm"}
+		{note "range 265 kept from the file (real 3 km, Type 3 300 mm mortar, 150 m/s); speed 100 kept; gravity fitted so 265 m is reached at 45 deg [I]"}
+	}
+
+	; rocket launchers: 204 m + 14.6 m per real km; speed one third of the real muzzle velocity, gravity keeps each weapon's arc
 	{group "rocket"
 		{title "effective range of rocket launchers against an area target, set from the real max range on the rocket line"}
 		{aim direct}
 		{range_offset 204}
 		{range_scale 0.0146}		; 14.6 game m per real km
-		{speed_scale 1}
+		{speed_scale 0.33}		; one third of the real MV, as the barrage group (owner 2026-11-28: rockets felt too fast)
 		{gravity arc 100 3}
 		{round 5}
 		{reference "katusha"}
 		{members "380mm_rw61" "380mm_rw61_2" "8cm_wurfgranate_48" "bm31" "bm8" "bm8_48" "calliope" "katusha" "lm" "nebel" "nebel41" "nebel42" "panzerwerfer42" "swg41" "t4_20cm" "t4_20cm_elite" "tulip" "tulip1" "wurfrahmen40"}
-		{note "range 204 + 14.6 per real km, rounded to 5 m; speed = the real muzzle velocity; gravity keeps the arc that speed 100 with gravity 3 flew [I]"}
+		{note "range 204 + 14.6 per real km, rounded to 5 m; speed = 0.33 x the real muzzle velocity (one third, as the barrage group); gravity keeps the arc that speed 100 with gravity 3 flew, so range, launch angle and arc top stay and the flight time is 3 times the real-MV one [I]"}
 		{exception "380mm_rw61" {gravity arc 100 1.5} {why "file range 180 vs group 285; arc of speed 100 gravity 1.5"}}
 		{exception "nebel42" {why "21 cm NbW 42 real 7.85 km but range 250 like the 28/32 cm frame (group 320) [I balance]"}}
 		{exception "t4_20cm" {gravity arc 60 1.25} {why "arc of speed 60 gravity 1.25 (the file's old values)"}}

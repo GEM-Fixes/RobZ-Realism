@@ -1,0 +1,17 @@
+{from "pattern gun_art"		; "170mm Kanone"
+	{filling "bullet170"}
+	{fireSound "gun/howitzer/203mm"}
+	{reloadSound "tankgun_r02"}
+	("range_heavy_howitzer")
+	{projectileDamage 1000}
+	{cursor "cannon_on_fg"}
+	{cursorReloading "cannon_reload_fg"}
+	; SKYFIX 2026-11-28 (shells are removed above 204.8 m of world height; owner: launch below 45 deg only for units that hit the sky box): default aim range 760 -> 1040, max range stays 760.
+	; SKYFIX: the engine launches at 45 deg x distance / aim range, so the far shots leave at 32.9 deg instead of 45.
+	; SKYFIX REVERT: delete every SKYFIX line and put {range 760 760} back. List of all: notes/robz-skyfix-revert.md
+	{range 1040 760}	; SKYFIX
+	{parameters "fg" {aimRange 760}}	; SKYFIX pin: range marks, AI range and damage falloff keep 760
+	{burst {min 1} {noaiming}}
+	{recoveryTime 30}
+	{rechargeTime 30}
+}

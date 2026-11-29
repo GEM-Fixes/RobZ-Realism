@@ -8,7 +8,11 @@
 	{burst {min 6} {noaiming}}
 
 	("caliber_large")
+	; DIRECT 2026-11-28 (owner: adaptive aim -> direct, group howitzer): was adaptive {range 410 410}, speed 450 (unused), gravity 5. Undo tag howdirect-20261128
+	{aimtype direct}
 	{range 410 410}
+	{speed 175.56}	; speed 0.33 x real MV 532 m/s
+	{gravity 7.65519}	; fitted: range 410 m reached at 45 deg (9.82)
 	("zeroing_6")
 }
 

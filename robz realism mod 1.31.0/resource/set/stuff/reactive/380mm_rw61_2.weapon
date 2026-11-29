@@ -8,8 +8,8 @@
 	("heavy_artillery")
 
 	{range 310 310}
-	{gravity 18.75}	; keeps the arc of speed 100 gravity 3
-	{speed 250}	; real muzzle velocity, m/s (was 100 from the pattern)
+	{gravity 2.04187}	; keeps the arc of speed 100 gravity 3 (was 18.75 at speed 250)
+	{speed 82.5}	; one third of the real muzzle velocity 250 m/s (0.33 x MV, as the barrage guns; was 250)
 	{rechargeTime 180}
 	{aimtype direct}
 	{RelaxationTime 1.5}

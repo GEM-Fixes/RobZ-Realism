@@ -49,6 +49,7 @@
 		}
 		{move {obstacle "close"}}
 		{attack {obstacle "open"}}
+		{rotate_ik_Limit 0}	; cannonarc-20261128: carriage locked, all modes; mount turret keeps 360 deg
 	}
 	{Chassis "track"
 		("car_trace" fx("tracewheel02a") step(0.08) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))

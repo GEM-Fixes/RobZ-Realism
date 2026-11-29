@@ -1,7 +1,7 @@
 # Weapon scales by class and the exceptions
 
 Rules file: resource/properties/robz/range_scale.rules.inc, version 2. Tolerance 10% (a weapon within it counts as on the rule).
-Mod: the mod folder; real data: notes/robz-weapon-scales-real.tsv. Weapons in a group: 586 (ok 508, exception 71, off 4, noreal 3).
+Mod: the mod folder; real data: notes/robz-weapon-scales-real.tsv. Weapons in a group: 586 (ok 518, exception 61, off 4, noreal 3).
 
 Tags: [V] checked against the game files or in game, [I] inferred from the data, [T] needs an in-game test.
 
@@ -10,10 +10,11 @@ Tags: [V] checked against the game files or in game, [I] inferred from the data,
 | group | how the range is set | what the range stands for | range scale | speed scale | gravity | weapons | real scale min / median / max | tag |
 |---|---|---|---|---|---|---|---|---|
 | barrage | direct aim, range = 1/30 x real, rounded to 10 m | real max range at 45 deg, barrage mode of field and AA guns (direct aim) | 1/30 | 0.33 x MV | fitted to 45 deg | 21 | 1/23.4 / 1/30.2 / 1/32.7 | [V] |
-| howitzer | adaptive aim, range = 1/30 x real, rounded to 10 m | real max range at 45 deg, adaptive-aim howitzers | 1/30 | engine solves it | file gravity | 34 | 1/13.9 / 1/29.9 / 1/39 | [V] |
-| infantry_gun | adaptive aim, range = 1/15 x real, rounded to 5 m | real max range at 45 deg, infantry guns in barrage mode (adaptive aim) | 1/15 | 1 x MV | file gravity | 6 | 1/14.2 / 1/16.8 / 1/28 | [I] |
-| mortar_heavy | curved aim, range = 226.5 + 0.01233 x real, rounded to 5 m | effective range of crew mortars (curved aim) against an area target, set from the real max range on the heavy-mortar line | 0.01233 | fixed 220 | 10 | 16 | 1/5.6 / 1/12.5 / 1/20 | - |
-| rocket | direct aim, range = 204 + 0.0146 x real, rounded to 5 m | effective range of rocket launchers against an area target, set from the real max range on the rocket line | 0.0146 | 1 x MV | arc of speed 100 gravity 3 (3 x (speed / 100)^2) | 19 | 1/7.7 / 1/17.7 / 1/31.4 | [I] |
+| howitzer | direct aim, range = 1/30 x real, rounded to 10 m | real max range at 45 deg, howitzers and heavy guns (direct aim) | 1/30 | 0.33 x MV | fitted to 45 deg | 34 | 1/13.9 / 1/29.9 / 1/39 | - |
+| infantry_gun | direct aim, range = 1/15 x real, rounded to 5 m | real max range at 45 deg, infantry guns in barrage mode (direct aim) | 1/15 | 1 x MV | fitted to 45 deg | 6 | 1/14.2 / 1/16.8 / 1/28 | [I] |
+| mortar_heavy | curved aim, range = 226.5 + 0.01233 x real, rounded to 5 m | effective range of crew mortars (curved aim) against an area target, set from the real max range on the heavy-mortar line | 0.01233 | fixed 220 | 10 | 15 | 1/5.6 / 1/13.8 / 1/20 | - |
+| mortar_direct | direct aim, range = 0.08833 x real, rounded to 5 m | effective range of the Type 4 Ha-To 30 cm mortar against an area target (direct aim), the file's range kept | 0.08833 | fixed 100 | fitted to 45 deg | 1 | 1/11.3 / 1/11.3 / 1/11.3 | [I] |
+| rocket | direct aim, range = 204 + 0.0146 x real, rounded to 5 m | effective range of rocket launchers against an area target, set from the real max range on the rocket line | 0.0146 | 0.33 x MV | arc of speed 100 gravity 3 (3 x (speed / 100)^2) | 19 | 1/7.7 / 1/17.7 / 1/31.4 | [I] |
 | direct_hv | fixed tiers (5) | effective direct fire range against armour, high-velocity guns (a preset tier, about 1/8 of the real effective range) | - | - | - | 134 | 1/9.4 / 1/42.8 / 1/93.9 | [I] |
 | aa_autocannon | fixed tiers (4) | effective range against ground and low air targets, AA guns and autocannons (a preset tier) | - | - | - | 25 | 1/26 / 1/36.1 / 1/55.9 | [V] |
 | direct_lowvel | fixed tiers (4) | effective direct fire range of low-velocity guns and direct-aim howitzer files (a preset tier) | - | - | - | 58 | 1/10.2 / 1/57.6 / 1/141 | [I] |
@@ -44,9 +45,9 @@ Exceptions:
 
 Without real data: none.
 
-## howitzer: real max range at 45 deg, adaptive-aim howitzers
+## howitzer: real max range at 45 deg, howitzers and heavy guns (direct aim)
 
-range 1/30 of the real max range, rounded to 10 m; the engine solves the launch speed [V]
+range 1/30 of the real max range, rounded to 10 m; speed 0.33 x MV (as the barrage group), gravity fitted so the range is reached at 45 deg; a sky box gun gets a lower gravity and reaches its range below 45 deg [V numbers, T in game]
 
 Reference weapon: 155mm_m114.
 
@@ -54,32 +55,23 @@ Exceptions:
 
 | weapon | file values | group values | off | why |
 |---|---|---|---|---|
-| 114mm_bl45 | range 770 600 | range 799.9 620 | 3.7% | sky box |
-| 149mm_obice | range 945 710 | range 1102.5 790 | 14.3% | sky box; range 710 = 1/33 of 23.7 km (group 790); aim 945 > max 710 (flatter arc) [V values, I reason] |
-| 149mm_obice_vet | range 945 710 | range 1102.5 790 | 14.3% | same as 149mm_obice: file range 710 vs group 790 [V values, I reason] |
-| 150mm_type_89 | range 870 670 | range 769.8 600 | 11.7% | sky box; range 1/27.0: file range 670 vs group 600 |
-| 152mm_ml20 | range 740 580 | range 733.2 570 | 1.8% | sky box |
-| 155mm_gpf | range 565 500 | range 837.7 650 | 32.6% | sky box; range 500 = 1/39 of 19.5 km (group 650); 155mm_m12 (same gun) has 650 [I: inconsistent pair or towed-vs-SP balance] |
-| 155mm_longtom | range 1040 760 | range 1068 770 | 2.6% | sky box |
-| 155mm_longtom_vet | range 1105 790 | range 1068 770 | 2.6% | sky box |
-| 155mm_m114 | range 565 500 | range 510.7 500 | 0% | sky box |
-| 155mm_m114_vet | range 565 500 | range 510.7 500 | 0% | sky box |
-| 155mm_m12 | range 840 650 | range 782.2 610 | 6.6% | sky box |
-| 155mm_m12_vet | range 840 650 | range 782.2 610 | 6.6% | sky box |
-| 170mm_kanone_18 | range 1040 760 | range 1586.3 990 | 34.4% | sky box; range 760 = 1/39 of 29.6 km (group 990), capped like the Long Tom at 760 [I: map-size cap] |
-| 183mm_bl72 | range 770 600 | range 528.9 520 | 15.4% | sky box; range 1/25.8: file range 600 vs group 520 |
-| 203mm_gun | range 770 600 | range 760.5 600 | 0% | sky box |
-| 203mm_m115 | range 630 560 | range 572.4 560 | 0% | sky box |
-| 203mm_m115_vet | range 630 560 | range 572.4 560 | 0% | sky box |
-| 210mm_gun | range 630 560 | range 525.8 510 | 9.8% | sky box |
-| 210mm_mrs18 | range 630 560 | range 569.1 560 | 0% | sky box |
-| 600mm_gun | range 310 310 | range 140 | 121.4% | Karl: range 310 = 1/21 of 6.6 km (group 140); speed 283 from the light shell [I: playable floor] |
+| 149mm_obice | range 710 710, speed 264, gravity 9.336 | range 790, speed 264, gravity 8.196 | 13.9% | sky box: gravity 9.336 (fit45 9.996), range 710 reached at 34.5 deg; range 710 = 1/33 of 23.7 km (group 790) [V values, I reason] |
+| 149mm_obice_vet | range 710 710, speed 264, gravity 9.336 | range 790, speed 264, gravity 8.196 | 13.9% | same as 149mm_obice (inherits its values) [V values, I reason] |
+| 150mm_type_89 | range 670 670, speed 242.55, gravity 8.418 | range 600, speed 242.55, gravity 9.985 | 15.7% | sky box: gravity 8.418 (fit45 8.942), range 670 reached at 35.1 deg; range 1/27.0: file range 670 vs group 600 |
+| 155mm_gpf | range 500 500, speed 242.55, gravity 11.9818 | range 650, speed 242.55, gravity 8.701 | 37.7% | range 500 = 1/39 of 19.5 km (group 650); 155mm_m12 (same gun) has 650 [I: inconsistent pair or towed-vs-SP balance] |
+| 155mm_longtom | range 760 760, speed 281.49, gravity 9.781 | range 770, speed 281.49, gravity 9.562 | 2.3% | sky box: gravity 9.781 (fit45 10.617), range 760 reached at 33.5 deg; range capped at 760 (group 770) |
+| 155mm_longtom_vet | range 790 790, speed 281.49, gravity 9.318 | range 770, speed 281.49, gravity 9.562 | 2.6% | sky box: gravity 9.318 (fit45 10.214), range 790 reached at 32.9 deg |
+| 155mm_m12 | range 650 650, speed 242.55, gravity 8.701 | range 610, speed 242.55, gravity 9.821 | 11.4% | sky box: gravity 8.701 (fit45 9.217), range 650 reached at 35.3 deg |
+| 155mm_m12_vet | range 650 650, speed 242.55, gravity 8.701 | range 610, speed 242.55, gravity 9.821 | 11.4% | sky box: gravity 8.701 (fit45 9.217), range 650 reached at 35.3 deg |
+| 170mm_kanone_18 | range 760 760, speed 305.25, gravity 11.502 | range 990, speed 305.25, gravity 8.12 | 41.7% | sky box: gravity 11.502 (fit45 12.485), range 760 reached at 33.5 deg; range 760 = 1/39 of 29.6 km (group 990), capped like the Long Tom [I: map-size cap] |
+| 183mm_bl72 | range 600 600, speed 170.94, gravity 4.95935 | range 520, speed 170.94, gravity 5.722 | 15.4% | range 1/25.8: file range 600 vs group 520 |
+| 600mm_gun | range 310 310, speed 72.6, gravity 1.73141 | range 140, speed 72.6, gravity 3.834 | 121.4% | Karl: range 310 = 1/21 of 4.3 km (group 140); speed 0.33 x 220 m/s, the heavy shell that gives the 4.3 km [I: playable floor] |
 
 Without real data (1): m149_40.
 
-## infantry_gun: real max range at 45 deg, infantry guns in barrage mode (adaptive aim)
+## infantry_gun: real max range at 45 deg, infantry guns in barrage mode (direct aim)
 
-range 1/15 of the real max range, rounded to 5 m [V numbers]; one group for all infantry guns [I]
+range 1/15 of the real max range, rounded to 5 m [V numbers]; speed 1 x MV, gravity fitted so the range is reached at 45 deg; one group for all infantry guns [I]
 
 Reference weapon: 75mm_leig18_2.
 
@@ -87,11 +79,11 @@ Exceptions:
 
 | weapon | file values | group values | off | why |
 |---|---|---|---|---|
-| 150mm_sig33_2 | range 280 280 | range 315 | 11.1% | file range 280 vs group 315 |
-| 150mm_sig33a | range 280 280 | range 315 | 11.1% | file range 280 vs group 315 |
-| 150mm_type38_2 | range 290 290 | range 492.1 480 | 41.1% | range 290 = 1/24.8 (a 7.2 km howitzer): file range 290 vs group 480 [I] |
-| 75mm_leig18_2 | range 250 250 | range 235 | 6.4% | range 1/14.2 vs class median 1/16.8 |
-| skoda_75mm_gebirgskanone_2 | range 250 250 | range 465 | 46.2% | copied leIG 18 barrage block: speed 210, range 250 (real 349 m/s, 7-8.25 km), group 465 [I copy] |
+| 150mm_sig33_2 | range 280 280, speed 240, gravity 20.9485 | range 315, speed 240, gravity 18.621 | 12.5% | file range 280 vs group 315 |
+| 150mm_sig33a | range 280 280, speed 240, gravity 20.9485 | range 315, speed 240, gravity 18.621 | 12.5% | file range 280 vs group 315 |
+| 150mm_type38_2 | range 290 290, speed 290, gravity 29.5316 | range 480, speed 290, gravity 17.842 | 65.5% | range 290 = 1/24.8 (a 7.2 km howitzer): file range 290 vs group 480 [I] |
+| 75mm_leig18_2 | range 250 250, speed 210, gravity 17.9633 | range 235, speed 210, gravity 19.11 | 6.4% | range 1/14.2 vs class median 1/16.8 |
+| skoda_75mm_gebirgskanone_2 | range 250 250, speed 349, gravity 49.6134 | range 465, speed 349, gravity 26.674 | 86% | copied leIG 18 barrage block: range 250 (real 349 m/s, 7-8.25 km), group 465 [I copy] |
 
 Without real data: none.
 
@@ -107,13 +99,22 @@ Exceptions:
 |---|---|---|---|---|
 | 3_inch_mortar | range 260 260, speed 220, gravity 10 | range 245, speed 220, gravity 10 | 6.1% | fits only with the 2560 m charge [I] |
 | 60mm_m2 | range 245 245, speed 250, gravity 6 | range 250, speed 250, gravity 6 | 2% | speed 250 gravity 6, range 245 on the heavy-mortar line [V] |
-| t4_30cm | range 265 265, speed 100, gravity 1 | range 265, speed 100, gravity 1 | 0% | adaptive aim, speed 100, gravity 1, range 265 on the heavy line [V] |
+
+Without real data: none.
+
+## mortar_direct: effective range of the Type 4 Ha-To 30 cm mortar against an area target (direct aim), the file's range kept
+
+range 265 kept from the file (real 3 km, Type 3 300 mm mortar, 150 m/s); speed 100 kept; gravity fitted so 265 m is reached at 45 deg [I]
+
+Reference weapon: t4_30cm.
+
+Exceptions: none.
 
 Without real data: none.
 
 ## rocket: effective range of rocket launchers against an area target, set from the real max range on the rocket line
 
-range 204 + 14.6 per real km, rounded to 5 m; speed = the real muzzle velocity; gravity keeps the arc that speed 100 with gravity 3 flew [I]
+range 204 + 14.6 per real km, rounded to 5 m; speed = 0.33 x the real muzzle velocity (one third, as the barrage group); gravity keeps the arc that speed 100 with gravity 3 flew, so range, launch angle and arc top stay and the flight time is 3 times the real-MV one [I]
 
 Reference weapon: katusha.
 
@@ -121,12 +122,12 @@ Exceptions:
 
 | weapon | file values | group values | off | why |
 |---|---|---|---|---|
-| 380mm_rw61 | range 180 180, speed 250, gravity 9.375 | range 285, speed 250, gravity 9.375 | 36.8% | file range 180 vs group 285; arc of speed 100 gravity 1.5 |
-| nebel42 | range 250 250, speed 320, gravity 30.72 | range 320, speed 320, gravity 30.72 | 21.9% | 21 cm NbW 42 real 7.85 km but range 250 like the 28/32 cm frame (group 320) [I balance] |
-| t4_20cm | range 255 255, speed 175, gravity 10.6337 | range 240, speed 175, gravity 10.634 | 6.3% | arc of speed 60 gravity 1.25 (the file's old values) |
-| t4_20cm_elite | range 255 255, speed 175, gravity 10.6337 | range 240, speed 175, gravity 10.634 | 6.3% | arc of speed 60 gravity 1.25 (the file's old values) |
-| tulip | range 180 180, speed 230, gravity 3.9675 | range 225, speed 230, gravity 3.967 | 20% | RP-3 rails: range 180 (group 225), arc of speed 200 gravity 3 [V file, I reason] |
-| tulip1 | range 180 180, speed 230, gravity 3.9675 | range 225, speed 230, gravity 3.967 | 20% | RP-3 rails: range 180 (group 225), arc of speed 200 gravity 3 [V file, I reason] |
+| 380mm_rw61 | range 180 180, speed 82.5, gravity 1.02094 | range 285, speed 82.5, gravity 1.021 | 36.8% | file range 180 vs group 285; arc of speed 100 gravity 1.5 |
+| nebel42 | range 250 250, speed 105.6, gravity 3.34541 | range 320, speed 105.6, gravity 3.345 | 21.9% | 21 cm NbW 42 real 7.85 km but range 250 like the 28/32 cm frame (group 320) [I balance] |
+| t4_20cm | range 255 255, speed 57.75, gravity 1.15801 | range 240, speed 57.75, gravity 1.158 | 6.3% | arc of speed 60 gravity 1.25 (the file's old values) |
+| t4_20cm_elite | range 255 255, speed 57.75, gravity 1.15801 | range 240, speed 57.75, gravity 1.158 | 6.3% | arc of speed 60 gravity 1.25 (the file's old values) |
+| tulip | range 180 180, speed 75.9, gravity 0.432061 | range 225, speed 75.9, gravity 0.432 | 20% | RP-3 rails: range 180 (group 225), arc of speed 200 gravity 3 [V file, I reason] |
+| tulip1 | range 180 180, speed 75.9, gravity 0.432061 | range 225, speed 75.9, gravity 0.432 | 20% | RP-3 rails: range 180 (group 225), arc of speed 200 gravity 3 [V file, I reason] |
 
 Without real data: none.
 
@@ -337,21 +338,29 @@ A new group needs: a name (a-z 0-9 _), an aim (direct, adaptive, curved or prese
 
 - This page is generated: `node tools/rangescale/rangescale.js doc "<mod folder>" --real notes/robz-weapon-scales-real.tsv --out notes/robz-weapon-scales.md`. This section is added by hand after it; keep it when the page is made again.
 - Real data per weapon (velocity, max range, source, the scale each file has): notes/robz-weapon-scales-real.tsv (632 weapon files). One row per class: notes/robz-weapon-scales-classes.tsv.
-- In the mod: `resource/properties/robz/range_scale.rules.inc` (the groups; no game exe reads it), `resource/properties/robz/range_scale.inc` (generated macros `scale_barrage`, `scale_howitzer`, `scale_infantry_gun`, `scale_mortar_heavy`, `scale_rocket`) and one include line in `resource/set/stuff/gun/.presets` and `resource/set/stuff/reactive/.presets` (marked `RANGESCALE`). Undo tag rangescale-20261128.
-- No weapon file calls the macros, so `macrostd lint` lists the five as never called (DEFINE_DEAD); leave them out of a macrostd `dead` step.
+- In the mod: `resource/properties/robz/range_scale.rules.inc` (the groups; no game exe reads it), `resource/properties/robz/range_scale.inc` (generated macros `scale_barrage`, `scale_howitzer`, `scale_infantry_gun`, `scale_mortar_heavy`, `scale_mortar_direct`, `scale_rocket`) and one include line in `resource/set/stuff/gun/.presets` and `resource/set/stuff/reactive/.presets` (marked `RANGESCALE`). Undo tag rangescale-20261128.
+- No weapon file calls the macros, so `macrostd lint` lists the six as never called (DEFINE_DEAD); leave them out of a macrostd `dead` step.
 - [T] Nothing here has been loaded in the game: the include line, the macros, and the weapon values changed on 2026-11-28. The macro arithmetic rules are read from the engine code (limits SDL-15, SDL-26 to SDL-28, SDL-50).
 - What a game range stands for (owner, 2026-11-28): outside artillery every range is the effective range against the weapon's typical target, not its maximum range. Tank and AT guns: against armour. Small arms: against a man (an MG against an area target). AT launchers: against a tank. Mortars and rockets: against an area target. The group titles in the rules file say this.
-- What is scaled from the real maximum range: only `barrage` and `howitzer` (1/30 of the real max range at 45 degrees, owner rule). `infantry_gun` (1/15) is a fit to the files [I]. `mortar_heavy` and `rocket` take the real max range as their input, but only to order the weapons on a line with a large offset (a fit to the files [I]); the result is an effective range, not a share of the maximum range. The other eight groups are fixed tiers.
+- What is scaled from the real maximum range: only `barrage` and `howitzer` (1/30 of the real max range at 45 degrees, owner rule). `infantry_gun` (1/15) is a fit to the files [I]. `mortar_direct` holds one file's range (t4_30cm, 265 m). `mortar_heavy` and `rocket` take the real max range as their input, but only to order the weapons on a line with a large offset (a fit to the files [I]); the result is an effective range, not a share of the maximum range. The other eight groups are fixed tiers. Aim (2026-11-28): no group and no weapon file uses adaptive aim any more.
 - A macro gives the exact value (ZiS-3: 13290 m gives 443 m); the hand values in the files are rounded to 10 m (440). `apply --plain` writes the rounded value as plain keys.
-- Sky box: a macro cannot test the shell ceiling. The tool tests it for each weapon (worst spread roll, ground 40 m + 5 m) and, only for a weapon that would cross it, writes marked override lines. The 20 weapons already changed are named exceptions with the reason "sky box" (notes/robz-skyfix-revert.md).
+- Sky box: a macro cannot test the shell ceiling. The tool tests it for each weapon (worst spread roll, ground 40 m + 5 m) and, only for a weapon that would cross it, writes marked override lines. Since the direct-aim change of 2026-11-28 the sky box guns of the `howitzer` group carry a "SKYFIX direct" gravity (below the 45 deg fit, range reached at 32.9 to 35.3 deg) and their exception reason gives it; nine former sky box exceptions now fit at 45 deg and are on the rule. notes/robz-skyfix-revert.md describes the old adaptive-aim pins and is out of date for these guns.
 - Dropped from the mod on 2026-11-28 (owner: drop the unused), copies under undo tag unused-20261128: the barrage files `90mm_m90_53_2` and `155mm_long` (no file under resource/entity or resource/set named them) and the rocket files `nebel2.weapon` and `nebel3.weapon` (named only in two commented-out places of `np_sdkfz251_1w.def`).
 - Owner order of 2026-11-28, done (every value in BALANCE.md section 0r, undo tag rocketmv-20261128):
-  - Rockets fly at their real muzzle velocity. Group `rocket`: `speed_scale 1`, `gravity arc 100 3`. That is: gravity = 3 x (speed / 100) squared, which keeps the arc that speed 100 with gravity 3 flew (range at 45 degrees 339 m). The range, the launch angle to every distance and the top of the arc are unchanged; only the flight time is shorter. Three per-weapon arcs are kept as exceptions: Sturmtiger first file (arc of 100 / 1.5), Type 4 20 cm (60 / 1.25), Tulip (200 / 3).
+  - Rockets fly at their real muzzle velocity (changed later the same day to one third of it, see the next order). Group `rocket`: `speed_scale 1`, `gravity arc 100 3`. That is: gravity = 3 x (speed / 100) squared, which keeps the arc that speed 100 with gravity 3 flew (range at 45 degrees 339 m). The range, the launch angle to every distance and the top of the arc are unchanged; only the flight time is shorter. Three per-weapon arcs are kept as exceptions: Sturmtiger first file (arc of 100 / 1.5), Type 4 20 cm (60 / 1.25), Tulip (200 / 3).
   - The other choice would have been gravity fitted so each launcher reaches its range exactly at 45 degrees, as the barrage guns do. It was not taken: it changes every launch angle (now 16 to 38 degrees) and with them what a launcher with a limited elevation can reach.
   - AT launchers (a tier group, the rules file does not rule their speed): speed is the real muzzle velocity, gravity scaled the same way. Bazooka 81, Panzerschreck 110, Raketenwerfer 43 140, Type 4 160, Faustpatrone 28. Panzerfaust 30 / 60 / 100 (30 / 45 / 60) and the M18 (370) already had it.
   - PIAT: new file `set/stuff/bazooka/piatrocket.weapon` in the mod (the stock file was used before): gravity 2.5 -> 1.5246. Launch angle at 75 m: 9.29 degrees before, bazooka 1.92, now 5.60 (the middle).
   - calliope and nebel: gravity put on the group value 3 (was 2.5 and 3.5), then scaled. Ranges 280 and 250 stay.
   - 105mm_40_43m (Zrinyi II): the file was `105mm_k18` with another range (speed 835, 206 mm at 20 m). Now range 190 190, speed 448 (source: 105 mm MAVAG 40/43M, L/20.5, 448 m/s, 10.4 km), damage values of `105mm_stuh42` [I: no source gives the penetration of the Hungarian shells]. The unit price was not changed.
+- Owner order of 2026-11-28, later ("the rocket artillery feels really fast", "Okay set them to 1/3 for the rocket artillery"), done (every value in BALANCE.md section 0w, undo tag rocketthird-20261128): group `rocket` `speed_scale 1` -> `0.33`, the value of the barrage group. The 19 rocket files fly at one third of the real muzzle velocity (47.85 to 117.15 m/s); gravity keeps each weapon's arc (x 0.33 squared), so range, launch angle and the top of the arc stay and the flight takes about 3 times as long [computed, not run in the game]. The AT launchers keep the real muzzle velocity.
+- Owner order of 2026-11-28, later ("make all of the adaptive aim howitzers direct"; infantry guns and the Type 4 30 cm mortar: "Yes they should be direct as well"), done (every value in BALANCE.md section 0x, undo tag howdirect-20261128) [computed, not run in the game]:
+  - `howitzer` (34 files): direct aim, `speed_scale 0.33`, `gravity fit45`, as `barrage`. Range unchanged; 7 sky box guns reach their range at 32.9 to 35.3 deg, the others at 43.71 deg (fit uses 9.82).
+  - `infantry_gun` (6 files): direct aim, speed 1 x MV kept, `gravity fit45` (gravities 17.96 to 49.61, flights 1 to 1.7 s).
+  - `t4_30cm`: out of `mortar_heavy` into the new group `mortar_direct` (direct aim, range 265 and speed 100 kept, gravity fitted to 45 deg).
+  - The five howitzer presets in `set/stuff/gun/.presets` are `{aimtype direct}`; per-ammo aimRange pins removed (only the adaptive angle used them). No unit file changed: the definition side does not read the aim type.
+  - Short shots land flatter: 7.23 / 14.98 / 43.71 deg at 25 / 50 / 100 % of the range (adaptive was 11.25 / 22.5 / 45).
+  - Five units cannot elevate to full range (M7 105 mm, Hummel, sdkfz138_1 sIG 33, M43 76 mm about 220 of 265 m, Skoda 75 mm about 192 of 250 m); none lost reach against adaptive aim.
 - Sources of the real velocities added in this round: Bazooka 265 ft/s (https://en.wikipedia.org/wiki/Bazooka), Raketenwerfer 43 140 m/s, effective 230 m against a moving target (https://en.wikipedia.org/wiki/8.8_cm_Raketenwerfer_43), Panzerschreck 110 m/s (https://en.wikipedia.org/wiki/Panzerschreck), Faustpatrone 28 m/s and Panzerfaust 30 30 m/s by the table of https://en.wikipedia.org/wiki/Panzerfaust (the text of the same page says 45 m/s for the Panzerfaust 30), PIAT 76 m/s (https://en.wikipedia.org/wiki/PIAT), M-8 rocket 315 m/s (https://ru.wikipedia.org/wiki/%D0%91%D0%9C-8-48), M-31 rocket 245 m/s (https://en.missilery.info/node/13310; weak: no better source found), M8 rocket 270 m/s (https://en.wikipedia.org/wiki/M8_(rocket)), 28/32 cm Wurfkoerper 145 m/s (https://en.wikipedia.org/wiki/28/32_cm_Nebelwerfer_41).
 - Still off the rule, an owner call:
   - raketenwerfer43 (range 120, group cap 90): keep 120 and name a tier for the carriage launcher, or lower it. Real effective range 230 m against 150 m for the Panzerschreck (game 75), so 120 keeps the same half scale.

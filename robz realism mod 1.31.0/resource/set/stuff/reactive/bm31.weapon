@@ -7,8 +7,8 @@
 	{range 280 280}
 	{recoveryTime 0.5}
 	{aimtype direct}
-	{gravity 18.0075}	; keeps the arc of speed 100 gravity 3
-	{speed 245}	; real muzzle velocity, m/s (was 100 from the pattern)
+	{gravity 1.96102}	; keeps the arc of speed 100 gravity 3 (was 18.0075 at speed 245)
+	{speed 80.85}	; one third of the real muzzle velocity 245 m/s (0.33 x MV, as the barrage guns; was 245)
 	{burst {min 12} {noaiming}}
 	{spreading
 		{SpreadRadius 28}

@@ -72,6 +72,7 @@
 		}
 		{move {obstacle "close"}}
 		{attack {obstacle "open"}}
+		(mod "mp" {rotate_ik_Limit 0})	; cannonarc2-20261128: carriage locked in mp, bone traverse turns +-27 deg (was +-27 deg on basis)
 	}
 
 	{mass 230}		;110kg mount + 6x 20kg frame
@@ -91,6 +92,9 @@
 		{speed 0.001}
 	}
 	{bone "turret"
+		{speed 0.001}
+	}
+	{bone "traverse"	; cannonarc2-20261128: speed of the new yaw joint, as the turret of nebelwerfer41
 		{speed 0.001}
 	}
 }

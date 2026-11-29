@@ -3,5 +3,9 @@
 	{fireSound "gun/105mm_type91"}
 	{reloadSound "tankgun_r04"}
 	("range_medium_howitzer")
+	; DIRECT 2026-11-28 (owner: adaptive aim -> direct, group howitzer): was adaptive {range 360 360}, speed 450 (unused), gravity 5. Undo tag howdirect-20261128
+	{aimtype direct}
 	{range 360 360}
+	{speed 179.85}	; speed 0.33 x real MV 545 m/s
+	{gravity 9.1497}	; fitted: range 360 m reached at 45 deg (9.82)
 }

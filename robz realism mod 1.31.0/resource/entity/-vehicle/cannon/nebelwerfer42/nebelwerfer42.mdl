@@ -38,145 +38,150 @@
 			{parameters "ID=body;"}
 			{Position 1.55063	0.201504	8.90051}
 			{VolumeView "body.ply"}
-			{bone revolute "turret"
-				{parameters "ID=body;"}
-				{limits -2 60}
+			{bone revolute "traverse"	; cannonarc2-20261128: yaw joint, carriage stays, launch frame turns -27..+27 deg
+				{limits -27 27}
 				{speed 0.01}
-				{Matrix34
-					0.984808	0	0.173649
-					-0.173649	0	0.984808
-					0	-1	0
-					-6.97864	0.227705	2.7142
-				}
-				{VolumeView "turret.ply"}
-				{bone "gun"
-					{parameters "ID=gun;"}
-					{VolumeView "gun.ply"}
-					{bone "shooter05"
-						{Matrix34
-							-1	0	0
-							0	-1	0
-							0	0	1
-							11.1509	13.5377	7.85472
-						}
-						{bone "rocket05"
-							{Matrix34
-								0	1	0
-								-1	0	0
-								0	0	1
-								0	0	0
-							}
-							{VolumeView "rocket05.ply"}
-						}
-					}
-					{bone "shooter00"
-						{Matrix34
-							-1	0	0
-							0	-1	0
-							0	0	1
-							11.1509	13.5377	0.31251
-						}
-						{bone "rocket00"
-							{Orientation
-								0	1	0
-								-1	0	0
-								0	0	1
-							}
-							{VolumeView "rocket05.ply"}
-						}
-					}
-					{bone "shooter01"
-						{Matrix34
-							-1	0	0
-							0	-1	0
-							0	0	1
-							11.1509	13.5377	-7.60863
-						}
-						{bone "rocket01"
-							{Matrix34
-								0	1	0
-								-1	0	0
-								0	0	1
-								0	0	0
-							}
-							{VolumeView "rocket05.ply"}
-						}
-					}
-					{bone "shooter02"
-						{Matrix34
-							-1	0	0
-							0	-1	0
-							0	0	1
-							11.0304	3.98432	-7.62567
-						}
-						{bone "rocket02"
-							{Matrix34
-								0	1	0
-								-1	0	0
-								0	0	1
-								0	0	0
-							}
-							{VolumeView "rocket05.ply"}
-						}
-					}
-					{bone "shooter03"
-						{Matrix34
-							-1	0	0
-							0	-1	0
-							0	0	1
-							11.0304	3.98432	0.25178
-						}
-						{bone "rocket03"
-							{Orientation
-								0	1	0
-								-1	0	0
-								0	0	1
-							}
-							{VolumeView "rocket05.ply"}
-						}
-					}
-					{bone "shooter04"
-						{Matrix34
-							-1	0	0
-							0	-1	0
-							0	0	1
-							11.0304	3.98432	7.85472
-						}
-						{bone "rocket04"
-							{Orientation
-								0	1	0
-								-1	0	0
-								0	0	1
-							}
-							{VolumeView "rocket05.ply"}
-						}
-					}
-					{bone revolute "foresight"
-						{Position 22.4781	12.1165	-0.218782}
-					}
-				}
-				{bone "fxsmoke1"
+				{Position -6.97864	0.227705	2.7142}
+				{bone revolute "turret"
+					{parameters "ID=body;"}
+					{limits -2 60}
+					{speed 0.01}
 					{Matrix34
-						0	0	1
-						1	0	0
-						0	1	0
-						20.3867	10.0509	1.27548
-					}
-				}
-				{bone "visor"
-					{Matrix34
-						1	0	0
-						0	0	1
+						0.984808	0	0.173649
+						-0.173649	0	0.984808
 						0	-1	0
-						13.968	9.91084	4.57253
+						0	0	0	; cannonarc2-20261128: offset moved to bone traverse (was -6.97864 0.227705 2.7142)
 					}
-				}
-				{bone "visor2"
-					{Matrix34
-						0.984808	-0.173648	0
-						0	0	1
-						-0.173648	-0.984808	0
-						6.5087	20.1198	14.8092
+					{VolumeView "turret.ply"}
+					{bone "gun"
+						{parameters "ID=gun;"}
+						{VolumeView "gun.ply"}
+						{bone "shooter05"
+							{Matrix34
+								-1	0	0
+								0	-1	0
+								0	0	1
+								11.1509	13.5377	7.85472
+							}
+							{bone "rocket05"
+								{Matrix34
+									0	1	0
+									-1	0	0
+									0	0	1
+									0	0	0
+								}
+								{VolumeView "rocket05.ply"}
+							}
+						}
+						{bone "shooter00"
+							{Matrix34
+								-1	0	0
+								0	-1	0
+								0	0	1
+								11.1509	13.5377	0.31251
+							}
+							{bone "rocket00"
+								{Orientation
+									0	1	0
+									-1	0	0
+									0	0	1
+								}
+								{VolumeView "rocket05.ply"}
+							}
+						}
+						{bone "shooter01"
+							{Matrix34
+								-1	0	0
+								0	-1	0
+								0	0	1
+								11.1509	13.5377	-7.60863
+							}
+							{bone "rocket01"
+								{Matrix34
+									0	1	0
+									-1	0	0
+									0	0	1
+									0	0	0
+								}
+								{VolumeView "rocket05.ply"}
+							}
+						}
+						{bone "shooter02"
+							{Matrix34
+								-1	0	0
+								0	-1	0
+								0	0	1
+								11.0304	3.98432	-7.62567
+							}
+							{bone "rocket02"
+								{Matrix34
+									0	1	0
+									-1	0	0
+									0	0	1
+									0	0	0
+								}
+								{VolumeView "rocket05.ply"}
+							}
+						}
+						{bone "shooter03"
+							{Matrix34
+								-1	0	0
+								0	-1	0
+								0	0	1
+								11.0304	3.98432	0.25178
+							}
+							{bone "rocket03"
+								{Orientation
+									0	1	0
+									-1	0	0
+									0	0	1
+								}
+								{VolumeView "rocket05.ply"}
+							}
+						}
+						{bone "shooter04"
+							{Matrix34
+								-1	0	0
+								0	-1	0
+								0	0	1
+								11.0304	3.98432	7.85472
+							}
+							{bone "rocket04"
+								{Orientation
+									0	1	0
+									-1	0	0
+									0	0	1
+								}
+								{VolumeView "rocket05.ply"}
+							}
+						}
+						{bone revolute "foresight"
+							{Position 22.4781	12.1165	-0.218782}
+						}
+					}
+					{bone "fxsmoke1"
+						{Matrix34
+							0	0	1
+							1	0	0
+							0	1	0
+							20.3867	10.0509	1.27548
+						}
+					}
+					{bone "visor"
+						{Matrix34
+							1	0	0
+							0	0	1
+							0	-1	0
+							13.968	9.91084	4.57253
+						}
+					}
+					{bone "visor2"
+						{Matrix34
+							0.984808	-0.173648	0
+							0	0	1
+							-0.173648	-0.984808	0
+							6.5087	20.1198	14.8092
+						}
 					}
 				}
 			}

@@ -106,5 +106,9 @@
 {bone "gun_rot"
 	{speed 0.006}
 }
+{bone "traverse"	; cannonarc2-20261128: shield + cradle traverse joint (new in 76mm_m1909.mdl), as leFH 18 turret
+	{limits -12 12}	; cannonarc2-20261128: fixed arc +-12 deg, from the Skoda 75 mm M.15 mountain gun in this mod
+	{speed 0.0005}	; cannonarc2-20261128: as leFH 18 / sFH 18 turret
+}	; cannonarc2-20261128
 
 {Texmod "bo4"}

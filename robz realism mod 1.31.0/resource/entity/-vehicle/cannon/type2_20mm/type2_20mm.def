@@ -61,6 +61,7 @@
 		{move {workers "driver"} {obstacle "close"}}
 		{attack {workers "gunner"} {obstacle "open"}}
 	;(mod "mp" {rotate_ik_Limit 0})
+		{rotate_ik_Limit 0}	; cannonarc-20261128: carriage locked, all modes; turret +-30 deg (model)
 	}
 	{Chassis "track"
 		("car_trace" fx("tracewheel02a") step(0.08) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))
