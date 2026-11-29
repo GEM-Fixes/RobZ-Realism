@@ -87,9 +87,10 @@
 
 ;°°°Button Hero°°°
 
-("unit_infantry_sided" side(ger_ss) name(hero_ss_sniper) member1(sniper2_early:1) charge(120) tags(all hero 41 42 43 44 45) group(h1) button(hero) level(1) cost(1.0) fore(-0.5))
-("unit_vehicle_pair_sided" side(ger_ss) name(hero_ss_2cmflak) vehicle1(np_sdkfz251_1) vehicle2(2cm_flak38) member1(vehicle_supporter:4) member2(vehicle_supporter:0) charge(120) tags(all hero 41 42 43 44 45) group(h1) button(hero) level(1) cost(2.0) fore(-0.5))
+;{price {rule hero_squad} {paid "sp"} {cost 1} {members 72.5}}
+("unit_infantry_sided" side(ger_ss) name(veteran_sniper_hero) member1(sniper2_early:1) charge(120) tags(all hero 41 42 43 44 45) group(h1) button(hero) level(1) cost(1.0) fore(-0.5))
+("unit_vehicle_pair_sided" side(ger_ss) name(mechanized_20mm_flak_38_hero) vehicle1(np_sdkfz251_1) vehicle2(2cm_flak38) member1(vehicle_supporter:4) member2(vehicle_supporter:0) charge(120) tags(all hero 41 42 43 44 45) group(h1) button(hero) level(1) cost(2.0) fore(-0.5))
 
-("unit_vehicle_members_sided" side(ger_ss) name(hero_ss_stuka) vehicle1(np_sdkfz251_1w) member1(vehicle_supporter:3) member2(tankman2:0) charge(800) tags(all hero artillery rocket 41 42 43 44 45) group(h8) button(hero) level(1) cost(15.0) fore(-0.5))
+("unit_vehicle_members_sided" side(ger_ss) name(sdkfz_251_1_wurfrahmen_40_stuka_zu_fuss_hero) vehicle1(np_sdkfz251_1w) member1(vehicle_supporter:3) member2(tankman2:0) charge(800) tags(all hero artillery rocket 41 42 43 44 45) group(h8) button(hero) level(1) cost(15.0) fore(-0.5))
 
-("unit_two_vehicles_members_sided" side(ger_ss) name(hero_ss_lefh18) vehicle1(lefh18) member1(vehicle_supporter:2) member2(tankman2:0) charge(650) tags(all hero artillery 39 40 41 42 43 44 45) group(h12) button(hero) level(1) cost(10.0) fore(-0.5))
+("unit_two_vehicles_members_sided" side(ger_ss) name(dual_lefh_18_howitzers_w_sdkfz_8s_hero) vehicle1(lefh18) member1(vehicle_supporter:2) member2(tankman2:0) charge(650) tags(all hero artillery 39 40 41 42 43 44 45) group(h12) button(hero) level(1) cost(10.0) fore(-0.5))

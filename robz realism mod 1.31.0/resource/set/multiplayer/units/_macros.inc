@@ -158,7 +158,7 @@
 ;   level - unlock level
 ;   cost - price, points
 ;   fore - fore value
-;   e.g. ("unit_vehicle_members_sided" side(axis_minor) name(hero_vet_td) vehicle1(m9053_vet) member1(axm_ita_vettankman:3) member2(axm_ita_vettankcommander:1) charge(540) tags(all hero 44 45) group(h15) button(hero) level(1) cost(8.0) fore(-1.92))
+;   e.g. ("unit_vehicle_members_sided" side(axis_minor) name(veteran_m9053_hero) vehicle1(m9053_vet) member1(axm_ita_vettankman:3) member2(axm_ita_vettankcommander:1) charge(540) tags(all hero 44 45) group(h15) button(hero) level(1) cost(8.0) fore(-1.92))
 (define "unit_vehicle_members_sided"
 	{"%name(%side)"
 		{charge %charge}
@@ -325,7 +325,7 @@
 ;   level - unlock level
 ;   cost - price, points
 ;   fore - fore value
-;   e.g. ("unit_two_vehicles_members_sided" side(eng) name(hero7) vehicle1(pdr25_vet) member1(vehicle_supporter:2) member2(tankman2:0) charge(720) tags(hero artillery 40) group(h6) button(hero) level(1) cost(9.0) fore(-0.5))
+;   e.g. ("unit_two_vehicles_members_sided" side(eng) name(royal_artillery_hero) vehicle1(pdr25_vet) member1(vehicle_supporter:2) member2(tankman2:0) charge(720) tags(hero artillery 40) group(h6) button(hero) level(1) cost(9.0) fore(-0.5))
 (define "unit_two_vehicles_members_sided"
 	{"%name(%side)"
 		{charge %charge}
@@ -641,7 +641,7 @@
 ;   level - unlock level
 ;   cost - price, points
 ;   fore - fore value
-;   e.g. ("unit_vehicle_pair_sided" side(eng) name(hero7) vehicle1(m3_eng) vehicle2(pdr25_vet) member1(vehicle_supporter:2) member2(vehicle_supporter:2) charge(720) tags(all hero artillery 40 41 42 43 44 45) group(h6) button(hero) level(1) cost(3.0) fore(-0.5))
+;   e.g. ("unit_vehicle_pair_sided" side(eng) name(royal_artillery_hero) vehicle1(m3_eng) vehicle2(pdr25_vet) member1(vehicle_supporter:2) member2(vehicle_supporter:2) charge(720) tags(all hero artillery 40 41 42 43 44 45) group(h6) button(hero) level(1) cost(3.0) fore(-0.5))
 (define "unit_vehicle_pair_sided"
 	{"%name(%side)"
 		{charge %charge}
@@ -875,7 +875,7 @@
 ;   level - unlock level
 ;   cost - price, points
 ;   fore - fore value
-;   e.g. ("unit_infantry_sided" side(eng) name(hero_airstrike) member1(eng_radioman_airstrike:1) charge(400) tags(all hero 44 45) group(h1) button(hero) level(1) cost(4.0) fore(-0.5))
+;   e.g. ("unit_infantry_sided" side(eng) name(raf_hawker_typhoon_airstrike_forward_air_controller_hero) member1(eng_radioman_airstrike:1) charge(400) tags(all hero 44 45) group(h1) button(hero) level(1) cost(4.0) fore(-0.5))
 (define "unit_infantry_sided"
 	{"%name(%side)"
 		{charge %charge}
@@ -1117,7 +1117,7 @@
 ;   level - unlock level
 ;   cost - price, points
 ;   fore - fore value
-;   e.g. ("unit_vehicles1_members1_sided" side(ger) name(hero3) vehicle1(sdkfz303) member(vehicle_supporter:1) charge(120) tags(all hero 44) group(h1321) button(hero) level(1) cost(2.0) fore(-0.5))
+;   e.g. ("unit_vehicles1_members1_sided" side(ger) name(goliath_hero) vehicle1(sdkfz303) member(vehicle_supporter:1) charge(120) tags(all hero 44) group(h1321) button(hero) level(1) cost(2.0) fore(-0.5))
 (define "unit_vehicles1_members1_sided"
 	{"%name(%side)"
 		{charge %charge}
@@ -1171,7 +1171,7 @@
 ;   level - unlock level
 ;   cost - price, points
 ;   fore - fore value
-;   e.g. ("unit_infantry_sided_members2" side(ger2) name(hero2_ost) member1(ost_panzershreck:2) member2(ost_panzershreckassist:2) charge(120) tags(all 44 45 hero) group(h2) button(hero) level(1) cost(1.0) fore(-0.5))
+;   e.g. ("unit_infantry_sided_members2" side(ger2) name(panzerschreck_squad_hero) member1(ost_panzershreck:2) member2(ost_panzershreckassist:2) charge(120) tags(all 44 45 hero) group(h2) button(hero) level(1) cost(1.0) fore(-0.5))
 (define "unit_infantry_sided_members2"
 	{"%name(%side)"
 		{charge %charge}
@@ -1278,7 +1278,7 @@
 ;   level - unlock level
 ;   cost - price, points
 ;   fore - fore value
-;   e.g. ("unit_vehicles2_members1_sided" side(ger) name(hero_flak18_hero) vehicle1(np_sdkfz8) vehicle2(flak18a) member1(vehicle_supporter:2) charge(600) tags(all hero artillery 44) group(h8) button(hero) level(1) cost(7.0) fore(-0.5))
+;   e.g. ("unit_vehicles2_members1_sided" side(ger) name(two_flak_18_artillery_guns_hero) vehicle1(np_sdkfz8) vehicle2(flak18a) member1(vehicle_supporter:2) charge(600) tags(all hero artillery 44) group(h8) button(hero) level(1) cost(7.0) fore(-0.5))
 (define "unit_vehicles2_members1_sided"
 	{"%name(%side)"
 		{charge %charge}
@@ -1401,7 +1401,7 @@
 ;   level - unlock level
 ;   cost - price, points
 ;   fore - fore value
-;   e.g. ("unit_vehicles2_members1_sided_2" side(ger_ss) name(hero_ss_pak40) vehicle1(np_sdkfz8) vehicle2(pak40) member(vehicle_supporter:2) charge(600) tags(all hero 42 43 44 45) group(h11) button(hero) level(1) cost(12.0) fore(-0.5))
+;   e.g. ("unit_vehicles2_members1_sided_2" side(ger_ss) name(mechanized_75mm_pak_40_platoon_hero) vehicle1(np_sdkfz8) vehicle2(pak40) member(vehicle_supporter:2) charge(600) tags(all hero 42 43 44 45) group(h11) button(hero) level(1) cost(12.0) fore(-0.5))
 (define "unit_vehicles2_members1_sided_2"
 	{"%name(%side)"
 		{charge %charge}
@@ -1428,7 +1428,7 @@
 ;   level - unlock level
 ;   cost - price, points
 ;   fore - fore value
-;   e.g. ("unit_vehicles1_members2_sided" side(rus) name(hero_t34platoon) vehicle1(t34_2) member1(tankman:3) member2(tankman:1) charge(400) tags(hero 43) group(h9) button(hero) level(1) cost(8.0) fore(-0.5))
+;   e.g. ("unit_vehicles1_members2_sided" side(rus) name(t_34_76_platoon_hero) vehicle1(t34_2) member1(tankman:3) member2(tankman:1) charge(400) tags(hero 43) group(h9) button(hero) level(1) cost(8.0) fore(-0.5))
 (define "unit_vehicles1_members2_sided"
 	{"%name(%side)"
 		{charge %charge}
@@ -1654,7 +1654,7 @@
 ;   level - unlock level
 ;   cost - price, points
 ;   fore - fore value
-;   e.g. ("unit_vehicles3_members1_sided" side(usa) name(hero10) vehicle1(81mm_brandt_usa) vehicle2(m1_57mm) vehicle3(30_browning_m1919a4) member1(vehicle_supporter:2) charge(450) tags(all 42 hero) group(h7) button(hero) level(1) cost(6.0) fore(-0.5))
+;   e.g. ("unit_vehicles3_members1_sided" side(usa) name(support_weapon_platoon_hero) vehicle1(81mm_brandt_usa) vehicle2(m1_57mm) vehicle3(30_browning_m1919a4) member1(vehicle_supporter:2) charge(450) tags(all 42 hero) group(h7) button(hero) level(1) cost(6.0) fore(-0.5))
 (define "unit_vehicles3_members1_sided"
 	{"%name(%side)"
 		{charge %charge}
@@ -1684,7 +1684,7 @@
 ;   level - unlock level
 ;   cost - price, points
 ;   fore - fore value
-;   e.g. ("unit_infantry_sided_members6" side(jap) name(hero_ki-gata_koho) member1(ki_sl:1) member2(ki_sa:1) member3(ki_smoke:4) member4(ki_at_grenade:2) member5(ki_at_stick:2) member6(ki_rifle:5) charge(30) tags(all 44 45 hero) group(h1222) button(hero) level(1) cost(2.0) fore(-2.0))
+;   e.g. ("unit_infantry_sided_members6" side(jap) name(ki_gata_koho_hero) member1(ki_sl:1) member2(ki_sa:1) member3(ki_smoke:4) member4(ki_at_grenade:2) member5(ki_at_stick:2) member6(ki_rifle:5) charge(30) tags(all 44 45 hero) group(h1222) button(hero) level(1) cost(2.0) fore(-2.0))
 (define "unit_infantry_sided_members6"
 	{"%name(%side)"
 		{charge %charge}
@@ -1711,7 +1711,7 @@
 ;   level - unlock level
 ;   cost - price, points
 ;   fore - fore value
-;   e.g. ("unit_infantry_sided_members3" side(ger2) name(hero4_ost) member1(ost_straf_ppsh:6) member2(ost_straf_mauzer:18) member3(ost_straf_mp28:6) charge(240) tags(all 44 45 hero) group(h3) button(hero) level(1) cost(2.0) fore(-0.5))
+;   e.g. ("unit_infantry_sided_members3" side(ger2) name(strafbataillon_hero) member1(ost_straf_ppsh:6) member2(ost_straf_mauzer:18) member3(ost_straf_mp28:6) charge(240) tags(all 44 45 hero) group(h3) button(hero) level(1) cost(2.0) fore(-0.5))
 (define "unit_infantry_sided_members3"
 	{"%name(%side)"
 		{charge %charge}
@@ -1847,7 +1847,7 @@
 ;   level - unlock level
 ;   cost - price, points
 ;   fore - fore value
-;   e.g. ("squad_14" side(ger) name(hero_ger_volks) member01(ger_volksgren_sl_stg:2) member02(ger_volksgren_sl_smg:1) member03(ger_volksgren_sl_asst:3) member04(ger_volksgren_stg44:5) member05(ger_volksgren_pzfst2:2) member06(ger_volksgren_smg:1) member07(ger_volksgren_sa:3) member08(ger_volksgren_rifle:6) member09(ger_volksgren_mg:2) member10(ger_volksgren_mg_asst:1) member11(ger_volksgren_mg_asst3:1) member12(ger_volksgren_grenadier:3) member13(volksgren_at:1) member14(volksgren_at2:1) charge(200) tags(all hero 44 45) group(h22) button(hero) level(1) cost(3) fore(-0.5))
+;   e.g. ("squad_14" side(ger) name(volksgrenadier_sturm_platoon_hero) member01(ger_volksgren_sl_stg:2) member02(ger_volksgren_sl_smg:1) member03(ger_volksgren_sl_asst:3) member04(ger_volksgren_stg44:5) member05(ger_volksgren_pzfst2:2) member06(ger_volksgren_smg:1) member07(ger_volksgren_sa:3) member08(ger_volksgren_rifle:6) member09(ger_volksgren_mg:2) member10(ger_volksgren_mg_asst:1) member11(ger_volksgren_mg_asst3:1) member12(ger_volksgren_grenadier:3) member13(volksgren_at:1) member14(volksgren_at2:1) charge(200) tags(all hero 44 45) group(h22) button(hero) level(1) cost(3) fore(-0.5))
 (define "squad_14"
 	{"%name(%side)"
 		{charge %charge}
@@ -1958,7 +1958,7 @@
 ;   level - unlock level
 ;   cost - price, points
 ;   fore - fore value
-;   e.g. ("unit_vehicles4_members12_sided" side(usa) name(hero8) vehicle1(m4a3e2_jumbo_76_vet) vehicle2(np_willys50) vehicle3(np_willys50) vehicle4(np_willysat) member01(vet_tankman2:1) member02(elite_101st_para3_asst:1) member03(vet_tankman:4) member04(vehicle_supporter:2) member05(vehicle_supporter:0) member06(vehicle_supporter:0) member07(vehicle_supporter:2) member08(vehicle_supporter:0) member09(vehicle_supporter:0) member10(vehicle_supporter:2) member11(vehicle_supporter:0) member12(vehicle_supporter:0) charge(750) tags(all 45 hero) group(h10) button(hero) level(1) cost(10.0) fore(-1.0))
+;   e.g. ("unit_vehicles4_members12_sided" side(usa) name(veteran_m4a3e2_76_w_jumbo_hero) vehicle1(m4a3e2_jumbo_76_vet) vehicle2(np_willys50) vehicle3(np_willys50) vehicle4(np_willysat) member01(vet_tankman2:1) member02(elite_101st_para3_asst:1) member03(vet_tankman:4) member04(vehicle_supporter:2) member05(vehicle_supporter:0) member06(vehicle_supporter:0) member07(vehicle_supporter:2) member08(vehicle_supporter:0) member09(vehicle_supporter:0) member10(vehicle_supporter:2) member11(vehicle_supporter:0) member12(vehicle_supporter:0) charge(750) tags(all 45 hero) group(h10) button(hero) level(1) cost(10.0) fore(-1.0))
 (define "unit_vehicles4_members12_sided"
 	{"%name(%side)"
 		{charge %charge}
@@ -1986,7 +1986,7 @@
 ;   level - unlock level
 ;   cost - price, points
 ;   fore - fore value
-;   e.g. ("unit_vehicles3_members1_sided_2" side(axis_minor) name(hero_guard_the_flanks) vehicle1(Resita) vehicle2(bredasafat77_stan) vehicle3(sgrw_42) member1(axm_rom_vehicle_supporter:2) charge(540) tags(all hero 44 45) group(h15) button(hero) level(1) cost(10.0) fore(-0.111))
+;   e.g. ("unit_vehicles3_members1_sided_2" side(axis_minor) name(static_defence_hero) vehicle1(Resita) vehicle2(bredasafat77_stan) vehicle3(sgrw_42) member1(axm_rom_vehicle_supporter:2) charge(540) tags(all hero 44 45) group(h15) button(hero) level(1) cost(10.0) fore(-0.111))
 (define "unit_vehicles3_members1_sided_2"
 	{"%name(%side)"
 		{charge %charge}
@@ -2014,7 +2014,7 @@
 ;   level - unlock level
 ;   cost - price, points
 ;   fore - fore value
-;   e.g. ("unit_vehicles3_members1_sided_3" side(usa) name(hero_log) vehicle1(gmc_art) vehicle2(gmc_inf) vehicle3(ammo_box_us_special) member1(vehicle_supporter:2) charge(180) tags(all 42 43 44 45 hero) group(h1) button(hero) level(1) cost(1.0) fore(-0.5))
+;   e.g. ("unit_vehicles3_members1_sided_3" side(usa) name(red_ball_express_hero) vehicle1(gmc_art) vehicle2(gmc_inf) vehicle3(ammo_box_us_special) member1(vehicle_supporter:2) charge(180) tags(all 42 43 44 45 hero) group(h1) button(hero) level(1) cost(1.0) fore(-0.5))
 (define "unit_vehicles3_members1_sided_3"
 	{"%name(%side)"
 		{charge %charge}
@@ -2040,7 +2040,7 @@
 ;   level - unlock level
 ;   cost - price, points
 ;   fore - fore value
-;   e.g. ("unit_vehicle_members_sided_vehicles1_members1" side(usa) name(hero1) vehicle1(m8_howitzer) member1(elite:2) charge(120) tags(all 42 hero) group(h1) button(hero) level(1) cost(2.0) fore(-0.5))
+;   e.g. ("unit_vehicle_members_sided_vehicles1_members1" side(usa) name(paradropped_m8_howitzer_hero) vehicle1(m8_howitzer) member1(elite:2) charge(120) tags(all 42 hero) group(h1) button(hero) level(1) cost(2.0) fore(-0.5))
 (define "unit_vehicle_members_sided_vehicles1_members1"
 	{"%name(%side)"
 		{charge %charge}
@@ -2098,7 +2098,7 @@
 ;   level - unlock level
 ;   cost - price, points
 ;   fore - fore value
-;   e.g. ("unit_vehicles3_members2_sided" side(eng) name(hero_churchill) vehicle1(churchill_mk_vii) vehicle2(churchill_mk_vii) vehicle3(churchill_mk_v_cs) member1(tankman:3) member2(vet_tankman2:1) charge(700) tags(all 44 45 hero) group(h10) button(hero) level(1) cost(10.0) fore(-0.90))
+;   e.g. ("unit_vehicles3_members2_sided" side(eng) name(three_heavy_infantry_tanks_hero) vehicle1(churchill_mk_vii) vehicle2(churchill_mk_vii) vehicle3(churchill_mk_v_cs) member1(tankman:3) member2(vet_tankman2:1) charge(700) tags(all 44 45 hero) group(h10) button(hero) level(1) cost(10.0) fore(-0.90))
 (define "unit_vehicles3_members2_sided"
 	{"%name(%side)"
 		{charge %charge}
@@ -2126,7 +2126,7 @@
 ;   level - unlock level
 ;   cost - price, points
 ;   fore - fore value
-;   e.g. ("unit_vehicle_pair_sided_vehicles2_members2" side(rus) name(hero_stalins_gamble) vehicle1(t60) vehicle2(t70) member1(tankman:1) member2(tankman2:1) charge(360) tags(all hero 44 45) group(h1416) button(hero) level(1) cost(4.0) fore(0.0))
+;   e.g. ("unit_vehicle_pair_sided_vehicles2_members2" side(rus) name(stalins_gamble_hero) vehicle1(t60) vehicle2(t70) member1(tankman:1) member2(tankman2:1) charge(360) tags(all hero 44 45) group(h1416) button(hero) level(1) cost(4.0) fore(0.0))
 (define "unit_vehicle_pair_sided_vehicles2_members2"
 	{"%name(%side)"
 		{charge %charge}
@@ -2154,7 +2154,7 @@
 ;   level - unlock level
 ;   cost - price, points
 ;   fore - fore value
-;   e.g. ("unit_vehicles1_members3_sided" side(rus) name(hero7) vehicle1(ot34_2) member1(tankman:3) member2(tankman:1) member3(rus_shock_smg:4) charge(750) tags(all hero 44 45 flamethrower) group(h7) button(hero) level(1) cost(5.0) fore(0))
+;   e.g. ("unit_vehicles1_members3_sided" side(rus) name(dual_ot_34s_w_tank_riders_hero) vehicle1(ot34_2) member1(tankman:3) member2(tankman:1) member3(rus_shock_smg:4) charge(750) tags(all hero 44 45 flamethrower) group(h7) button(hero) level(1) cost(5.0) fore(0))
 (define "unit_vehicles1_members3_sided"
 	{"%name(%side)"
 		{charge %charge}
@@ -2182,7 +2182,7 @@
 ;   level - unlock level
 ;   cost - price, points
 ;   fore - fore value
-;   e.g. ("unit_vehicles1_members3_sided_2" side(ger2) name(hero8_ost) vehicle1(t34_3_ger2) member1(tankman:3) member2(tankman2:1) member3(ost_rifle:4) charge(600) tags(all 44 45 hero) group(h9) button(hero) level(1) cost(4.0) fore(-1.0))
+;   e.g. ("unit_vehicles1_members3_sided_2" side(ger2) name(beutepanzer_t_34_85_hero) vehicle1(t34_3_ger2) member1(tankman:3) member2(tankman2:1) member3(ost_rifle:4) charge(600) tags(all 44 45 hero) group(h9) button(hero) level(1) cost(4.0) fore(-1.0))
 (define "unit_vehicles1_members3_sided_2"
 	{"%name(%side)"
 		{charge %charge}
@@ -2211,7 +2211,7 @@
 ;   level - unlock level
 ;   cost - price, points
 ;   fore - fore value
-;   e.g. ("unit_vehicles1_members4_sided_2" side(ger2) name(hero5_ost) vehicle1(sdkfz250_11) member1(ost_pzgren_sg44_pzfuast:2) member2(ost_pzgren_g43_pzfaust:2) member3(ost_pzgren_smg_pzfaust:1) member4(ost_pzgren_mg34:1) charge(180) tags(all 44 45 hero) group(h6) button(hero) level(1) cost(3.0) fore(-0.5))
+;   e.g. ("unit_vehicles1_members4_sided_2" side(ger2) name(stosstrupp_hero) vehicle1(sdkfz250_11) member1(ost_pzgren_sg44_pzfuast:2) member2(ost_pzgren_g43_pzfaust:2) member3(ost_pzgren_smg_pzfaust:1) member4(ost_pzgren_mg34:1) charge(180) tags(all 44 45 hero) group(h6) button(hero) level(1) cost(3.0) fore(-0.5))
 (define "unit_vehicles1_members4_sided_2"
 	{"%name(%side)"
 		{charge %charge}
@@ -2244,7 +2244,7 @@
 ;   level - unlock level
 ;   cost - price, points
 ;   fore - fore value
-;   e.g. ("unit_vehicles1_members8_sided" side(usa) name(hero_raiders) vehicle1(lvt4) member1(tankman:3) member2(tankman2:1) member3(usa_raiderchad:1) member4(usa_raider:3) member5(usa_raidergren:1) member6(usa_raiderbar:3) member7(usa_raiderasst:3) member8(usa_raiderdemo:1) charge(700) tags(all 44 45 hero) group(h5516) button(hero) level(1) cost(7.0) fore(0.0))
+;   e.g. ("unit_vehicles1_members8_sided" side(usa) name(mechanized_marine_raiders_hero) vehicle1(lvt4) member1(tankman:3) member2(tankman2:1) member3(usa_raiderchad:1) member4(usa_raider:3) member5(usa_raidergren:1) member6(usa_raiderbar:3) member7(usa_raiderasst:3) member8(usa_raiderdemo:1) charge(700) tags(all 44 45 hero) group(h5516) button(hero) level(1) cost(7.0) fore(0.0))
 (define "unit_vehicles1_members8_sided"
 	{"%name(%side)"
 		{charge %charge}
@@ -2278,7 +2278,7 @@
 ;   level - unlock level
 ;   cost - price, points
 ;   fore - fore value
-;   e.g. ("unit_vehicles1_members9_sided" side(ger_ss) name(hero_ss_das_reich) vehicle1(np_sdkfz251_1_late) member1(dr_pzgren_sl:1) member2(dr_pzgren_sl_asst:1) member3(dr_pzgren_pzfst_stg:1) member4(dr_pzgren_sa:1) member5(dr_pzgren_pzfst60_sa:1) member6(dr_pzgren_pzfst:1) member7(dr_pzgren_rifle:1) member8(dr_pzgren_mg:2) member9(dr_pzgren_mg_asst:2) charge(480) tags(all hero 44 45) group(h99) button(hero) level(1) cost(3.0) fore(0.0))
+;   e.g. ("unit_vehicles1_members9_sided" side(ger_ss) name(mechanized_veteran_panzergrenadiers_das_reich_hero) vehicle1(np_sdkfz251_1_late) member1(dr_pzgren_sl:1) member2(dr_pzgren_sl_asst:1) member3(dr_pzgren_pzfst_stg:1) member4(dr_pzgren_sa:1) member5(dr_pzgren_pzfst60_sa:1) member6(dr_pzgren_pzfst:1) member7(dr_pzgren_rifle:1) member8(dr_pzgren_mg:2) member9(dr_pzgren_mg_asst:2) charge(480) tags(all hero 44 45) group(h99) button(hero) level(1) cost(3.0) fore(0.0))
 (define "unit_vehicles1_members9_sided"
 	{"%name(%side)"
 		{charge %charge}
@@ -2306,7 +2306,7 @@
 ;   level - unlock level
 ;   cost - price, points
 ;   fore - fore value
-;   e.g. ("unit_vehicles2_members2_sided" side(axis_minor) name(hero_recon_in_force) vehicle1(csaba39m) vehicle2(csaba40m) member1(axm_hun_tankman:3) member2(axm_hun_tankcommander:1) charge(320) tags(all hero 44 45) group(h15) button(hero) level(1) cost(3.0) fore(-0.125))
+;   e.g. ("unit_vehicles2_members2_sided" side(axis_minor) name(hungarian_recon_hero) vehicle1(csaba39m) vehicle2(csaba40m) member1(axm_hun_tankman:3) member2(axm_hun_tankcommander:1) charge(320) tags(all hero 44 45) group(h15) button(hero) level(1) cost(3.0) fore(-0.125))
 (define "unit_vehicles2_members2_sided"
 	{"%name(%side)"
 		{charge %charge}
@@ -2338,7 +2338,7 @@
 ;   level - unlock level
 ;   cost - price, points
 ;   fore - fore value
-;   e.g. ("unit_vehicles2_members6_sided" side(axis_minor) name(hero_hungarian_mobile_unit) vehicle1(turan3) vehicle2(botond) member1(axm_hun_tankman:4) member2(axm_hun_tankcommander:1) member3(axm_hun_assualt_rifle:4) member4(axm_hun_assualt_pzf:3) member5(axm_hun_assualt_squadleader:1) member6(axm_hun_assualt_mgun:2) charge(180) tags(all hero 44 45) group(h15) button(hero) level(1) cost(12.0) fore(-3.65))
+;   e.g. ("unit_vehicles2_members6_sided" side(axis_minor) name(hungarian_mobile_unit_hero) vehicle1(turan3) vehicle2(botond) member1(axm_hun_tankman:4) member2(axm_hun_tankcommander:1) member3(axm_hun_assualt_rifle:4) member4(axm_hun_assualt_pzf:3) member5(axm_hun_assualt_squadleader:1) member6(axm_hun_assualt_mgun:2) charge(180) tags(all hero 44 45) group(h15) button(hero) level(1) cost(12.0) fore(-3.65))
 (define "unit_vehicles2_members6_sided"
 	{"%name(%side)"
 		{charge %charge}
@@ -2393,7 +2393,7 @@
 ;   level - unlock level
 ;   cost - price, points
 ;   fore - fore value
-;   e.g. ("unit_vehicles1_crews2_sided" side(jap) name(hero6) vehicle1(chi-he) crew1(3) crew2(1) charge(400) tags(all hero 43 44 45) group(h7) button(hero) level(1) cost(5.0) fore(-1))
+;   e.g. ("unit_vehicles1_crews2_sided" side(jap) name(medium_tank_platoon_hero) vehicle1(chi-he) crew1(3) crew2(1) charge(400) tags(all hero 43 44 45) group(h7) button(hero) level(1) cost(5.0) fore(-1))
 (define "unit_vehicles1_crews2_sided"
 	{"%name(%side)"
 		{charge %charge}
@@ -2421,7 +2421,7 @@
 ;   level - unlock level
 ;   cost - price, points
 ;   fore - fore value
-;   e.g. ("unit_vehicles2_crews2_sided" side(usa) name(hero7) vehicle1(m4a3_75) vehicle2(m4a3e8) crew1(4) crew2(1) charge(900) tags(all 44 45 hero) group(h8) button(hero) level(1) cost(7.0) fore(-0.5))
+;   e.g. ("unit_vehicles2_crews2_sided" side(usa) name(sherman_battlegroup_hero) vehicle1(m4a3_75) vehicle2(m4a3e8) crew1(4) crew2(1) charge(900) tags(all 44 45 hero) group(h8) button(hero) level(1) cost(7.0) fore(-0.5))
 (define "unit_vehicles2_crews2_sided"
 	{"%name(%side)"
 		{charge %charge}
@@ -2480,7 +2480,7 @@
 ;   level - unlock level
 ;   cost - price, points
 ;   fore - fore value
-;   e.g. ("unit_vehicles1_members6_sided" side(rus_guard) name(hero_guard_mech) vehicle1(m3_rus) member1(guard_sl:1) member2(guard_smg:2) member3(guard_smg2:1) member4(guard_sa:1) member5(guard_mg:2) member6(guard_mg_asst:2) charge(270) tags(all hero 44 45) group(h4) button(hero) level(1) cost(5.0) fore(-0.5))
+;   e.g. ("unit_vehicles1_members6_sided" side(rus_guard) name(mechanized_guards_squads_hero) vehicle1(m3_rus) member1(guard_sl:1) member2(guard_smg:2) member3(guard_smg2:1) member4(guard_sa:1) member5(guard_mg:2) member6(guard_mg_asst:2) charge(270) tags(all hero 44 45) group(h4) button(hero) level(1) cost(5.0) fore(-0.5))
 (define "unit_vehicles1_members6_sided"
 	{"%name(%side)"
 		{charge %charge}
@@ -2538,7 +2538,7 @@
 ;   level - unlock level
 ;   cost - price, points
 ;   fore - fore value
-;   e.g. ("unit_infantry_sided_members8" side(eng) name(hero3) member1(eng_anzac_sl:1) member2(eng_anzac_mg:2) member3(eng_anzac_mg_assist:2) member4(eng_anzac_smg:2) member5(eng_anzac_rifle:1) member6(eng_anzac_at_rifle:1) member7(eng_anzac_rifle_grenadier:1) member8(eng_anzac_smg_thompson:2) charge(90) tags(all hero 44 45) group(h10) button(hero) level(1) cost(2.0) fore(-0.5))
+;   e.g. ("unit_infantry_sided_members8" side(eng) name(9th_division_squad_hero) member1(eng_anzac_sl:1) member2(eng_anzac_mg:2) member3(eng_anzac_mg_assist:2) member4(eng_anzac_smg:2) member5(eng_anzac_rifle:1) member6(eng_anzac_at_rifle:1) member7(eng_anzac_rifle_grenadier:1) member8(eng_anzac_smg_thompson:2) charge(90) tags(all hero 44 45) group(h10) button(hero) level(1) cost(2.0) fore(-0.5))
 (define "unit_infantry_sided_members8"
 	{"%name(%side)"
 		{charge %charge}

@@ -1080,7 +1080,7 @@
 		{single "elite" {classes "*"} {min_level 6} {mult 1.3}}	; [I] elite = breed skill level 6+
 		{single "regular" {classes "*"} {mult 1.15}}
 		{card_macros "^squad" "^unit_vehicles1_crews[0-9]+_sided$"}
-		{sequence "hero_banzai" {cards "^hero_banzai_"} {unpriced 1}}	; jap SP chain hero_banzai_1..31
+		{sequence "hero_banzai" {cards "^banzai_([0-9]+_)?hero$"} {unpriced 1}}	; jap SP chain banzai_hero, banzai_2_hero .. banzai_31_hero (were hero_banzai_1..31)
 		{sequence "smoke_seq" {cards "^smoke_seq"} {unpriced 1}}	; eng SP chain smoke_seq1..6 (unit_tank_sequence)
 		{sequence "rus_smg" {sides "rus"} {cards "^smgs(v[2-5])?$"} {average 0.88}}	; list 100 88 88 82 82 (average 0.88); [I] sheet smg squad 0.88
 		{sequence "rus_rifle" {sides "rus"} {cards "^riflemans(v[2-5])?$"} {average 0.88}}	; list 100 88 88 82 82 (average 0.88); [I] sheet rifle squad 0.88

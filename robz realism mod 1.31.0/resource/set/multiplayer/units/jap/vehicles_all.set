@@ -95,70 +95,107 @@
 ;   Button Hero
 
 
-("unit_infantry_sided_members2" side(jap) name(hero1) member1(jap__type99_at:4) member2(jap_rifle:8) charge(30) tags(all 44 45 hero) group(h1) button(hero) level(1) cost(1.0) fore(-2.0))
-("unit_infantry_sided" side(jap) name(hero2) member1(jap_kamikaze:6) charge(30) tags(all 44 45 hero) group(h1) button(hero) level(1) cost(1.0) fore(-3.0))
+;{price {rule hero_squad} {paid "sp"} {cost 1} {members 72.4} {note "no breed file, not in the sum: jap/jap__type99_at"}}
+("unit_infantry_sided_members2" side(jap) name(at_riflegrenade_squad_hero) member1(jap__type99_at:4) member2(jap_rifle:8) charge(30) tags(all 44 45 hero) group(h1) button(hero) level(1) cost(1.0) fore(-2.0))
+;{price {rule hero_squad} {paid "sp"} {cost 1} {members 36}}
+("unit_infantry_sided" side(jap) name(kamikaze_hero) member1(jap_kamikaze:6) charge(30) tags(all 44 45 hero) group(h1) button(hero) level(1) cost(1.0) fore(-3.0))
 
 ;banzai sequence
-("i_seq_with3types" side(jap) name(hero_banzai_1) c(30) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(5) f(0.0))	;30 sec (its based on cooldown only for seq, for startup cooldown)
+;{price {rule hero_squad} {paid "sp"} {cost 5} {members 105.75}}
+("i_seq_with3types" side(jap) name(banzai_hero) c(30) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(5) f(0.0))	;30 sec (its based on cooldown only for seq, for startup cooldown)
 
-("i_seq_with3types" side(jap) name(hero_banzai_2) c(900) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-89.0))	;15 mins
-("i_seq_with3types" side(jap) name(hero_banzai_3) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-89.0))	;15 mins
+;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
+("i_seq_with3types" side(jap) name(banzai_2_hero) c(900) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-89.0))	;15 mins
+;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
+("i_seq_with3types" side(jap) name(banzai_3_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-89.0))	;15 mins
 
-("i_seq_with3types" side(jap) name(hero_banzai_4) c(900) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-179.0))	;30 mins
-("i_seq_with3types" side(jap) name(hero_banzai_5) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-179.0))	;30 mins
-("i_seq_with3types" side(jap) name(hero_banzai_6) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-179.0))	;30 mins
-("i_seq_with3types" side(jap) name(hero_banzai_7) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-179.0))	;30 mins
+;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
+("i_seq_with3types" side(jap) name(banzai_4_hero) c(900) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-179.0))	;30 mins
+;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
+("i_seq_with3types" side(jap) name(banzai_5_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-179.0))	;30 mins
+;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
+("i_seq_with3types" side(jap) name(banzai_6_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-179.0))	;30 mins
+;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
+("i_seq_with3types" side(jap) name(banzai_7_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-179.0))	;30 mins
 
-("i_seq_with3types" side(jap) name(hero_banzai_8) c(900) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-269.0))	;45 mins
-("i_seq_with3types" side(jap) name(hero_banzai_9) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-269.0))	;45 mins
-("i_seq_with3types" side(jap) name(hero_banzai_10) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-269.0))	;45 mins
-("i_seq_with3types" side(jap) name(hero_banzai_11) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-269.0))	;45 mins
-("i_seq_with3types" side(jap) name(hero_banzai_12) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-269.0))	;45 mins
-("i_seq_with3types" side(jap) name(hero_banzai_13) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-269.0))	;45 mins
-("i_seq_with3types" side(jap) name(hero_banzai_14) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-269.0))	;45 mins
-("i_seq_with3types" side(jap) name(hero_banzai_15) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-269.0))	;45 mins
+;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
+("i_seq_with3types" side(jap) name(banzai_8_hero) c(900) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-269.0))	;45 mins
+;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
+("i_seq_with3types" side(jap) name(banzai_9_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-269.0))	;45 mins
+;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
+("i_seq_with3types" side(jap) name(banzai_10_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-269.0))	;45 mins
+;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
+("i_seq_with3types" side(jap) name(banzai_11_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-269.0))	;45 mins
+;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
+("i_seq_with3types" side(jap) name(banzai_12_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-269.0))	;45 mins
+;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
+("i_seq_with3types" side(jap) name(banzai_13_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-269.0))	;45 mins
+;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
+("i_seq_with3types" side(jap) name(banzai_14_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-269.0))	;45 mins
+;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
+("i_seq_with3types" side(jap) name(banzai_15_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-269.0))	;45 mins
 
-("i_seq_with3types" side(jap) name(hero_banzai_16) c(900) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins
-("i_seq_with3types" side(jap) name(hero_banzai_17) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins
-("i_seq_with3types" side(jap) name(hero_banzai_18) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins
-("i_seq_with3types" side(jap) name(hero_banzai_19) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins
-("i_seq_with3types" side(jap) name(hero_banzai_20) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins
-("i_seq_with3types" side(jap) name(hero_banzai_21) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins
-("i_seq_with3types" side(jap) name(hero_banzai_22) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins
-("i_seq_with3types" side(jap) name(hero_banzai_23) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins
-("i_seq_with3types" side(jap) name(hero_banzai_24) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins
-("i_seq_with3types" side(jap) name(hero_banzai_25) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins
-("i_seq_with3types" side(jap) name(hero_banzai_26) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins
-("i_seq_with3types" side(jap) name(hero_banzai_27) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins
-("i_seq_with3types" side(jap) name(hero_banzai_28) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins
-("i_seq_with3types" side(jap) name(hero_banzai_29) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins
-("i_seq_with3types" side(jap) name(hero_banzai_30) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins
-("i_seq_with3types" side(jap) name(hero_banzai_31) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins
+;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
+("i_seq_with3types" side(jap) name(banzai_16_hero) c(900) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins
+;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
+("i_seq_with3types" side(jap) name(banzai_17_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins
+;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
+("i_seq_with3types" side(jap) name(banzai_18_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins
+;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
+("i_seq_with3types" side(jap) name(banzai_19_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins
+;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
+("i_seq_with3types" side(jap) name(banzai_20_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins
+;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
+("i_seq_with3types" side(jap) name(banzai_21_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins
+;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
+("i_seq_with3types" side(jap) name(banzai_22_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins
+;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
+("i_seq_with3types" side(jap) name(banzai_23_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins
+;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
+("i_seq_with3types" side(jap) name(banzai_24_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins
+;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
+("i_seq_with3types" side(jap) name(banzai_25_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins
+;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
+("i_seq_with3types" side(jap) name(banzai_26_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins
+;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
+("i_seq_with3types" side(jap) name(banzai_27_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins
+;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
+("i_seq_with3types" side(jap) name(banzai_28_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins
+;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
+("i_seq_with3types" side(jap) name(banzai_29_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins
+;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
+("i_seq_with3types" side(jap) name(banzai_30_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins
+;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
+("i_seq_with3types" side(jap) name(banzai_31_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins
 
 ;else
 
-{"hero_otsu-gata_koho(jap)"        ("i5" c(120)		t(all 44 45 hero) s(jap) n1(otsu_sl:1) n2(otsu_sa:1) n2(otsu_mg:1) n3(otsu_mg_asst:1) n4(otsu_mg_ammo:3) n5(otsu_rifle:3) g(h111) b(hero)) {level 1} {cost 3.0} {fore -2.0}}
-("unit_infantry_sided_members6" side(jap) name(hero_ki-gata_koho) member1(ki_sl:1) member2(ki_sa:1) member3(ki_smoke:4) member4(ki_at_grenade:2) member5(ki_at_stick:2) member6(ki_rifle:5) charge(30) tags(all 44 45 hero) group(h1222) button(hero) level(1) cost(2.0) fore(-2.0))
+;{price {rule hero_squad} {paid "sp"} {cost 3} {members 190}}
+{"otsu_gata_koho_hero(jap)"        ("i5" c(120)		t(all 44 45 hero) s(jap) n1(otsu_sl:1) n2(otsu_sa:1) n2(otsu_mg:1) n3(otsu_mg_asst:1) n4(otsu_mg_ammo:3) n5(otsu_rifle:3) g(h111) b(hero)) {level 1} {cost 3.0} {fore -2.0}}
+;{price {rule hero_squad} {paid "sp"} {cost 2} {members 166.05}}
+("unit_infantry_sided_members6" side(jap) name(ki_gata_koho_hero) member1(ki_sl:1) member2(ki_sa:1) member3(ki_smoke:4) member4(ki_at_grenade:2) member5(ki_at_stick:2) member6(ki_rifle:5) charge(30) tags(all 44 45 hero) group(h1222) button(hero) level(1) cost(2.0) fore(-2.0))
 
-("unit_infantry_sided" side(jap) name(hero_super_officer) member1(super_officer:4) charge(10) tags(all 44 45 hero officer super_officer) group(h12222) button(hero) level(1) cost(3.0) fore(-179.0));	30 minutes
+;{price {rule hero_squad} {paid "sp"} {cost 3} {members 6000}}
+("unit_infantry_sided" side(jap) name(rikugun_shosho_hero) member1(super_officer:4) charge(10) tags(all 44 45 hero officer super_officer) group(h12222) button(hero) level(1) cost(3.0) fore(-179.0));	30 minutes
 
-("unit_vehicle_members_sided" side(jap) name(heronew1) vehicle1(ss-d) member1(tankman:3) member2(tankman2:1) charge(360) tags(all 44 45 hero) group(h1) button(hero) level(1) cost(2.0) fore(0.0))
+("unit_vehicle_members_sided" side(jap) name(ss_bo_gata_flame_tank_hero) vehicle1(ss-d) member1(tankman:3) member2(tankman2:1) charge(360) tags(all 44 45 hero) group(h1) button(hero) level(1) cost(2.0) fore(0.0))
 
-("squad_with6types" side(jap) name(hero_jap_guard) c(300) g(h2) c1(elite_ig1h:6) c3(jap_kanoeshidan_mg:3) c4(jap_kanoeshidan_type100_44:2) c5(jap_kanoeshidan_at:2) c6(jap_kanoeshidan_type99rifle:2) b(hero) t(all 44 45 hero) level(1) cost(3) f(0.0))
+;{price {rule hero_squad} {paid "sp"} {cost 3} {members 332.85} {note "no price row: jap/elite_ig1h"}}
+("squad_with6types" side(jap) name(imperial_guard_defensive_squad_hero) c(300) g(h2) c1(elite_ig1h:6) c3(jap_kanoeshidan_mg:3) c4(jap_kanoeshidan_type100_44:2) c5(jap_kanoeshidan_at:2) c6(jap_kanoeshidan_type99rifle:2) b(hero) t(all 44 45 hero) level(1) cost(3) f(0.0))
 
-("unit_vehicle_members_sided" side(jap) name(heronew3) vehicle1(type_97_150mm) member1(vehicle_supporter:2) member2(tankman2:0) charge(360) tags(all hero 42 43 44 45 mortar) group(h4) button(hero) level(1) cost(4.0) fore(-0.5))
+("unit_vehicle_members_sided" side(jap) name(type_97_mortar_hero) vehicle1(type_97_150mm) member1(vehicle_supporter:2) member2(tankman2:0) charge(360) tags(all hero 42 43 44 45 mortar) group(h4) button(hero) level(1) cost(4.0) fore(-0.5))
 
-("unit_two_vehicles_members_sided" side(jap) name(hero_dual_type41) vehicle1(type41_mountaingun) member1(vehicle_supporter:2) member2(tankman2:0) charge(180) tags(all hero 42 43 44 45) group(h10) button(hero) level(1) cost(4.0) fore(0))
+("unit_two_vehicles_members_sided" side(jap) name(pack_artillery_detachment_hero) vehicle1(type41_mountaingun) member1(vehicle_supporter:2) member2(tankman2:0) charge(180) tags(all hero 42 43 44 45) group(h10) button(hero) level(1) cost(4.0) fore(0))
 
-("unit_vehicle_members_sided" side(jap) name(heronew2) vehicle1(ho-ni_3) member1(tankman:3) member2(tankman2:1) charge(240) tags(all hero 44 45) group(h3) button(hero) level(1) cost(3.0) fore(-1.625)) 		;690sec
-("unit_vehicle_members_sided" side(jap) name(hero8) vehicle1(chi-ha120) member1(tankman:4) member2(tankman2:1) charge(480) tags(all hero 44 45) group(h6) button(hero) level(1) cost(4.0) fore(-0.4375))		;690sec
+("unit_vehicle_members_sided" side(jap) name(ho_ni_3_hero) vehicle1(ho-ni_3) member1(tankman:3) member2(tankman2:1) charge(240) tags(all hero 44 45) group(h3) button(hero) level(1) cost(3.0) fore(-1.625)) 		;690sec
+("unit_vehicle_members_sided" side(jap) name(marine_tank_hero) vehicle1(chi-ha120) member1(tankman:4) member2(tankman2:1) charge(480) tags(all hero 44 45) group(h6) button(hero) level(1) cost(4.0) fore(-0.4375))		;690sec
 
-("unit_vehicles1_crews2_sided" side(jap) name(hero6) vehicle1(chi-he) crew1(3) crew2(1) charge(400) tags(all hero 43 44 45) group(h7) button(hero) level(1) cost(5.0) fore(-1))		;800secc
+("unit_vehicles1_crews2_sided" side(jap) name(medium_tank_platoon_hero) vehicle1(chi-he) crew1(3) crew2(1) charge(400) tags(all hero 43 44 45) group(h7) button(hero) level(1) cost(5.0) fore(-1))		;800secc
 
-("unit_vehicle_pair_sided" side(jap) name(hero7) vehicle1(ho-ha3mgun) vehicle2(type4_200mm_elite) member1(vehicle_supporter:2) member2(jap_elite_vehicle_supporter:2) charge(540) tags(all hero artillery 43 44 45) group(h8) button(hero) level(1) cost(5.0) fore(0.0))
+("unit_vehicle_pair_sided" side(jap) name(elite_200mm_rocket_hero) vehicle1(ho-ha3mgun) vehicle2(type4_200mm_elite) member1(vehicle_supporter:2) member2(jap_elite_vehicle_supporter:2) charge(540) tags(all hero artillery 43 44 45) group(h8) button(hero) level(1) cost(5.0) fore(0.0))
 
-("unit_vehicle_members_sided" side(jap) name(hero_chi_to) vehicle1(chi-ri_2) member1(tankman:4) member2(tankman2:1) charge(720) tags(all hero 44 45) group(h10) button(hero) level(1) cost(8.0) fore(-1.083))		;1500sec
+("unit_vehicle_members_sided" side(jap) name(chi_ri_with_experimental_ammo_hero) vehicle1(chi-ri_2) member1(tankman:4) member2(tankman2:1) charge(720) tags(all hero 44 45) group(h10) button(hero) level(1) cost(8.0) fore(-1.083))		;1500sec
 
-("unit_vehicles2_members1_sided" side(jap) name(hero_elite_aa) vehicle1(ss-ki) vehicle2(type4_75mm_elite) member1(jap_elite_vehicle_supporter:2) charge(800) tags(all hero 44 45) group(h5) button(hero) level(1) cost(10.0) fore(-0.5))
+("unit_vehicles2_members1_sided" side(jap) name(2x_elite_type_4_75mm_aa_gun_crews_hero) vehicle1(ss-ki) vehicle2(type4_75mm_elite) member1(jap_elite_vehicle_supporter:2) charge(800) tags(all hero 44 45) group(h5) button(hero) level(1) cost(10.0) fore(-0.5))
 
-("unit_vehicle_members_sided" side(jap) name(hero9) vehicle1(ho-ri_1) member1(tankman:3) member2(tankman2:1) charge(1200) tags(all hero 44 45 sheavy) group(h9) button(hero) level(1) cost(12.0) fore(-0.567))		;1880sec
+("unit_vehicle_members_sided" side(jap) name(ho_ri_1_hero) vehicle1(ho-ri_1) member1(tankman:3) member2(tankman2:1) charge(1200) tags(all hero 44 45 sheavy) group(h9) button(hero) level(1) cost(12.0) fore(-0.567))		;1880sec

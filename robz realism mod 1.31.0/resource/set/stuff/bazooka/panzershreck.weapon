@@ -3,6 +3,7 @@
 	{entity "panzershreck"}
 	{projectileDamageTable {0 160} {75 160} {80 0}}
 	{fireSound "reactive/bazooka_launch/"}
-	("speed" s(130))
+	("speed" s(110))	; real muzzle velocity, m/s (was 130)
+	{gravity 0.716}	; keeps the arc of speed 130 gravity 1 (the pattern value)
 }
 

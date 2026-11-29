@@ -1,0 +1,32 @@
+; info.lng mod part: info/squad/* keys of cards under the hero button "Choose your special unit!", side rus
+; mod part, buy-list order (units read order); above each key: [new|changed] card, cost, contents, tags, units file:line, notes
+; -- button hero, group h1 --
+; [new] card "hero3(rus)" cost 1 lvl 1 | soldiers rus_vetsniper x2, tankman2 | vehicles gaz67 | tags all hero 44 45 sniper_h_g 43 | units/rus/vehicles_44-45.set:122
+{"hero3(rus)" "Two Guards Snipers with a GAZ-67, trained to hunt enemy sharpshooters, officers and weapon crews. Stealthy when needed; weaken key targets so your forces can overrun the enemy."}
+; -- button hero, group h9 --
+; [new] card "hero_at_squad(rus)" cost 1 lvl 1 | soldiers rus_at_rifle, rus_at_rifleassist, rus_at_rifle_ptrs x2 | tags all hero 44 45 | units/rus/vehicles_44-45.set:124
+{"hero_at_squad(rus)" "4-man PTR anti-tank rifle detachment with 2 veterans armed with PTRS rifles, a regular with a PTRD and an assistant."}
+; -- button hero, group h2 --
+; [new] card "hero5(rus)" cost 3 lvl 1 | soldiers rus_squadleader_smg x3, rus_rifle_sa x6, rus_rifle x6, rus_smg x9, rus_mgun_asst x3, rus_mgun x3 | tags all hero 44 45 43 42 41 | units/rus/vehicles_44-45.set:126
+{"hero5(rus)" "The Charge! attack is a 30-man wave of riflemen, SMG troops and MG teams that tries to overwhelm the enemy by sheer numbers."}
+; -- button hero, group h1416 --
+; [new] card "hero_stalins_gamble(rus)" cost 4 lvl 1 | soldiers tankman x2, tankman2 x2 | vehicles t60, t70 | tags all hero 44 45 | units/rus/vehicles_44-45.set:128
+{"hero_stalins_gamble(rus)" "Recon section of a T-60 and a T-70 light tank, rushed forward at top speed for shock and awe on first contact."}
+; -- button hero, group h6 --
+; [new] card "hero_t34platoon(rus)" cost 6 lvl 1 | soldiers tankman x9, tankman2 x3 | vehicles t34_2 x3 | tags all hero 44 45 43 | units/rus/vehicles_44-45.set:130
+{"hero_t34platoon(rus)" "The T-34-76 Platoon consists of three T-34-76 mod. 1943 medium tanks."}
+; -- button hero, group h10 --
+; [new] card "hero_orgel(rus)" cost 7 lvl 1 | soldiers vehicle_supporter x2 | vehicles bm13 | tags all hero artillery rocket 44 45 43 42 41 | units/rus/vehicles_44-45.set:134 | copy of bm13 (with crew)
+{"hero_orgel(rus)" "The Stalin's Organ consists of a BM-13 Katyusha rocket truck."}
+; -- button hero, group h4 --
+; [new] card "heronew2(rus)" cost 7 lvl 1 | soldiers vehicle_supporter x4 | vehicles t34m, bs3 | tags all hero 44 45 | units/rus/vehicles_44-45.set:136
+{"heronew2(rus)" "BS-3 100mm anti-tank gun, the heaviest in the Soviet Army, with a T-34M and 4 crew. Penetrates the toughest armor and gives infantry excellent fire support."}
+; -- button hero, group h7 --
+; [new] card "hero7(rus)" cost 5 lvl 1 | soldiers tankman x8, rus_shock_smg x8 | vehicles ot34_2 x2 | tags all hero 44 45 flamethrower | units/rus/vehicles_44-45.set:138
+{"hero7(rus)" "Two OT-34 flamethrower tanks carrying 8 assault troops with SMGs, who stay aboard until fired on. The infantry screens the tanks from enemy infantry while the tanks fight armor."}
+; -- button hero, group h5 --
+; [new] card "hero_isu152(rus)" cost 8 lvl 1 | soldiers tankman x3, tankman2 | vehicles isu122 | tags all hero 44 45 sheavy 43 | units/rus/vehicles_44-45.set:140 | copy of isu122 (with crew)
+{"hero_isu152(rus)" "ISU-122 tank destroyer with a 122mm gun and a crew of 4, well armored and able to destroy all but the heaviest targets. Its approach leaves most enemies only retreat."}
+; -- button hero, group h11 --
+; [new] card "hero9(rus)" cost 17 lvl 1 | soldiers vehicle_supporter x4, tankman2 | vehicles 203b4 x2 | tags all hero artillery heavyart 44 45 43 42 41 | units/rus/vehicles_44-45.set:146
+{"hero9(rus)" "The Stalin's Sledgehammers are two 203mm B-4M super-heavy howitzers with 5 crew, able to crush almost any unit and the heaviest defenses. Keep them safely out of the line of fire."}

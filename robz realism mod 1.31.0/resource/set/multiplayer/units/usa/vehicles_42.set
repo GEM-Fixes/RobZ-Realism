@@ -73,7 +73,8 @@
 
 ;°°°Button Hero°°°
 
-("unit_vehicle_members_sided_vehicles1_members1" side(usa) name(hero1) vehicle1(m8_howitzer) member1(elite:2) charge(120) tags(all 42 hero) group(h1) button(hero) level(1) cost(2.0) fore(-0.5))
+;{price {rule hero_squad} {paid "sp"} {cost 2} {members 32.86} {note "vehicle not in the sum: m8_howitzer"}}
+("unit_vehicle_members_sided_vehicles1_members1" side(usa) name(paradropped_m8_howitzer_hero) vehicle1(m8_howitzer) member1(elite:2) charge(120) tags(all 42 hero) group(h1) button(hero) level(1) cost(2.0) fore(-0.5))
 ; [removed - unit not in 1.30.10] {"hero11_usa"	    ("i4" c(400)			t(all 42 hero) s(usa) n1(rifle:24) n2(rifle_grenadier:3) n3(mgun:6) n4(squadleader:3) g(h5) b(hero)) {level 1} {cost 4.0} {fore -0.5}}
-("unit_vehicles3_members1_sided" side(usa) name(hero10) vehicle1(81mm_brandt_usa) vehicle2(m1_57mm) vehicle3(30_browning_m1919a4) member1(vehicle_supporter:2) charge(450) tags(all 42 hero) group(h7) button(hero) level(1) cost(6.0) fore(-0.5))
-("unit_two_vehicles_members_sided" side(usa) name(hero_m7_hero) vehicle1(m7) member1(tankman:4) member2(tankman2:0) charge(760) tags(all artillery 42 hero) group(h9) button(hero) level(1) cost(13.0) fore(-0.5))
+("unit_vehicles3_members1_sided" side(usa) name(support_weapon_platoon_hero) vehicle1(81mm_brandt_usa) vehicle2(m1_57mm) vehicle3(30_browning_m1919a4) member1(vehicle_supporter:2) charge(450) tags(all 42 hero) group(h7) button(hero) level(1) cost(6.0) fore(-0.5))
+("unit_two_vehicles_members_sided" side(usa) name(two_m7_priest_artillery_tanks_hero) vehicle1(m7) member1(tankman:4) member2(tankman2:0) charge(760) tags(all artillery 42 hero) group(h9) button(hero) level(1) cost(13.0) fore(-0.5))

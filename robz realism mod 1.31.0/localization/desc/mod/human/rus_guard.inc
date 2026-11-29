@@ -54,9 +54,9 @@
 {"guard_bazookerassist" "<c(c3baae)>Gvardeehc Bazooka Broneboyshik asst."}
 ; [new] first in card "bazookers_piat(rus_guard)" rus_guard/squad2 cost 129 | units/rus_guard/squads_43-45.set:70
 {"guard_piatassist" "<c(c3baae)>Gvardeehc PIAT Broneboyshik asst."}
-; [new] first in card "hero_guard_t34_3(rus_guard)" rus_guard/hero cost 9 | units/rus_guard/vehicles_43-45.set:113 | in 2 cards
+; [new] first in card "elite_t_34_85_hero(rus_guard)" rus_guard/hero cost 9 | units/rus_guard/vehicles_43-45.set:113 | in 2 cards
 {"elite_tankman" "<c(c3baae)>Gvardeehc Tankist [Elite]"}
-; [new] first in card "hero_guard_t34_3(rus_guard)" rus_guard/hero cost 9 | units/rus_guard/vehicles_43-45.set:113 | in 2 cards
+; [new] first in card "elite_t_34_85_hero(rus_guard)" rus_guard/hero cost 9 | units/rus_guard/vehicles_43-45.set:113 | in 2 cards
 {"elite_tankman2" "<c(c3baae)>Gvardeehc Tankist Komandir [Senior Lieutenant] [Elite]"}
 ; [new] not in any buy-list card
 {"flamer" "<c(c3baae)>Gvardeehc Ognemetchik"}
@@ -134,7 +134,7 @@
 {"scout" "<c(c3baae)>Osnaz"}
 ; [new] first in card "snipers(rus_guard)" rus_guard/squad2 cost 210 | units/rus_guard/squads_43-45.set:78
 {"guard_sniper_mosin" "<c(c3baae)>Gvardeehc Snayper"}
-; [new] first in card "hero_guard1(rus_guard)" rus_guard/hero cost 3 | units/rus_guard/vehicles_43-45.set:105
+; [new] first in card "guards_elite_sniper_team_hero(rus_guard)" rus_guard/hero cost 3 | units/rus_guard/vehicles_43-45.set:105
 {"guard_sniper_elite" "<c(c3baae)>Gvardeehc Snayper [Ace]"}
 ; [new] first in card "snipers3(rus_guard)" rus_guard/squad2 cost 210 | units/rus_guard/squads_43-45.set:79
 {"guard_sniper_svtscope" "<c(c3baae)>Gvardeehc Snayper"}

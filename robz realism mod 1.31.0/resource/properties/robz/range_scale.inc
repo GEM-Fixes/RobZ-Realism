@@ -25,7 +25,7 @@
 	{range (* 0.066667 %real_m) (* 0.066667 %real_m)}
 )
 
-; scale_mortar_heavy: {range} of a curved-aim weapon (85 -> 50 deg launch) of group mortar_heavy from its real max range (real max range, crew mortars (curved aim) on the heavy-mortar line); the launch angle runs 85 -> 50 deg with the speed and gravity below
+; scale_mortar_heavy: {range} of a curved-aim weapon (85 -> 50 deg launch) of group mortar_heavy from its real max range (effective range of crew mortars (curved aim) against an area target, set from the real max range on the heavy-mortar line); the launch angle runs 85 -> 50 deg with the speed and gravity below
 ;   real_m - real max range at 45 deg, m (game aim and max range = 226.5 + 0.01233 x real_m) (the mod's hand values are rounded to 5 m; the macro is exact)
 ;   e.g. ("scale_mortar_heavy" real_m(14600))
 (define "scale_mortar_heavy"
@@ -34,11 +34,12 @@
 	{gravity 10}
 )
 
-; scale_rocket: {range} {speed} {gravity} of a direct-aim gun of group rocket from its real data (real max range, rocket launchers on the rocket line)
+; scale_rocket: {range} {speed} {gravity} of a direct-aim gun of group rocket from its real data (effective range of rocket launchers against an area target, set from the real max range on the rocket line)
 ;   real_m - real max range at 45 deg, m (game range = 204 + 0.0146 x real_m) (the mod's hand values are rounded to 5 m; the macro is exact)
-;   e.g. ("scale_rocket" real_m(5000))   speed fixed at 100
+;   mps - real muzzle velocity, m/s (game speed = 1 x mps)
+;   e.g. ("scale_rocket" real_m(13290) mps(680))
 (define "scale_rocket"
 	{range (+ 204 (* 0.0146 %real_m)) (+ 204 (* 0.0146 %real_m))}
-	{speed 100}
-	{gravity 3}
+	{speed (* 1 %mps)}
+	{gravity (* 3 (/ (* (* 1 %mps) (* 1 %mps)) (* 100 100)))}	; the arc of speed 100 with gravity 3: gravity x (speed / 100)^2
 )

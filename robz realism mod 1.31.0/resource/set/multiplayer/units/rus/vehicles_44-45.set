@@ -119,28 +119,32 @@
 
 
 ;   Button Hero
-("unit_vehicle_members_sided" side(rus) name(hero3) vehicle1(gaz67) member1(rus_vetsniper:2) member2(tankman2:0) charge(240) tags(all hero 44 45 sniper_h_g) group(h1) button(hero) level(1) cost(1.0) fore(-0.5))
+;{price {rule hero_squad} {paid "sp"} {cost 1} {add "truck"} {add_price 16} {members 140} {note "member count 0: tankman2"}}
+("unit_vehicle_members_sided" side(rus) name(veteran_sniper_hero) vehicle1(gaz67) member1(rus_vetsniper:2) member2(tankman2:0) charge(240) tags(all hero 44 45 sniper_h_g) group(h1) button(hero) level(1) cost(1.0) fore(-0.5))
 
-("unit_infantry_sided_members3" side(rus) name(hero_at_squad) member1(rus_at_rifle:1) member2(rus_at_rifleassist:1) member3(rus_at_rifle_ptrs:2) charge(120) tags(all hero 44 45) group(h9) button(hero) level(1) cost(1.0) fore(-1.5))
+;{price {rule hero_squad} {paid "sp"} {cost 1} {members 44.25} {note "no breed file, not in the sum: rus/rus_at_rifle_ptrs"}}
+("unit_infantry_sided_members3" side(rus) name(ptr_anti_tank_detachment_hero) member1(rus_at_rifle:1) member2(rus_at_rifleassist:1) member3(rus_at_rifle_ptrs:2) charge(120) tags(all hero 44 45) group(h9) button(hero) level(1) cost(1.0) fore(-1.5))
 
-("unit_infantry_sided_members6" side(rus) name(hero5) member1(rus_squadleader_smg:3) member2(rus_rifle_sa:6) member3(rus_rifle:6) member4(rus_smg:9) member5(rus_mgun_asst:3) member6(rus_mgun:3) charge(120) tags(all hero 44 45) group(h2) button(hero) level(1) cost(3.0) fore(-0.5))
+;{price {rule hero_squad} {paid "sp"} {cost 3} {members 395.37}}
+("unit_infantry_sided_members6" side(rus) name(rifle_platoon_hero) member1(rus_squadleader_smg:3) member2(rus_rifle_sa:6) member3(rus_rifle:6) member4(rus_smg:9) member5(rus_mgun_asst:3) member6(rus_mgun:3) charge(120) tags(all hero 44 45) group(h2) button(hero) level(1) cost(3.0) fore(-0.5))
 
-("unit_vehicle_pair_sided_vehicles2_members2" side(rus) name(hero_stalins_gamble) vehicle1(t60) vehicle2(t70) member1(tankman:1) member2(tankman2:1) charge(360) tags(all hero 44 45) group(h1416) button(hero) level(1) cost(4.0) fore(0.0)) ;360 sec
+("unit_vehicle_pair_sided_vehicles2_members2" side(rus) name(stalins_gamble_hero) vehicle1(t60) vehicle2(t70) member1(tankman:1) member2(tankman2:1) charge(360) tags(all hero 44 45) group(h1416) button(hero) level(1) cost(4.0) fore(0.0)) ;360 sec
 
-("unit_vehicles1_members2_sided" side(rus) name(hero_t34platoon) vehicle1(t34_2) member1(tankman:3) member2(tankman2:1) charge(400) tags(all hero 44 45) group(h6) button(hero) level(1) cost(6.0) fore(-0.875)) ;750 sec
+("unit_vehicles1_members2_sided" side(rus) name(t_34_76_platoon_hero) vehicle1(t34_2) member1(tankman:3) member2(tankman2:1) charge(400) tags(all hero 44 45) group(h6) button(hero) level(1) cost(6.0) fore(-0.875)) ;750 sec
 
-("unit_vehicle_members_sided" side(rus) name(hero_t34) vehicle1(t34_3) member1(tankman:3) member2(tankman2:1) charge(750) tags(all hero 44 45) group(h3) button(hero) level(1) cost(4.0) fore(-0.4)) ;1050sec
+("unit_vehicle_members_sided" side(rus) name(t_34_85_hero) vehicle1(t34_3) member1(tankman:3) member2(tankman2:1) charge(750) tags(all hero 44 45) group(h3) button(hero) level(1) cost(4.0) fore(-0.4)) ;1050sec
 
-("unit_vehicle_members_sided" side(rus) name(hero_orgel) vehicle1(bm13) member1(vehicle_supporter:2) member2(vehicle_supporter:0) charge(600) tags(all hero artillery rocket 44 45) group(h10) button(hero) level(1) cost(7.0) fore(-1.2)) ;1200 sec
+("unit_vehicle_members_sided" side(rus) name(stalins_organ_hero) vehicle1(bm13) member1(vehicle_supporter:2) member2(vehicle_supporter:0) charge(600) tags(all hero artillery rocket 44 45) group(h10) button(hero) level(1) cost(7.0) fore(-1.2)) ;1200 sec
 
-("unit_vehicle_pair_sided" side(rus) name(heronew2) vehicle1(t34m) vehicle2(bs3) member1(vehicle_supporter:2) member2(vehicle_supporter:2) charge(900) tags(all hero 44 45) group(h4) button(hero) level(1) cost(7.0) fore(-0.5))
+("unit_vehicle_pair_sided" side(rus) name(bs_3_w_t34m_hero) vehicle1(t34m) vehicle2(bs3) member1(vehicle_supporter:2) member2(vehicle_supporter:2) charge(900) tags(all hero 44 45) group(h4) button(hero) level(1) cost(7.0) fore(-0.5))
 
-("unit_vehicles1_members3_sided" side(rus) name(hero7) vehicle1(ot34_2) member1(tankman:3) member2(tankman:1) member3(rus_shock_smg:4) charge(750) tags(all hero 44 45 flamethrower) group(h7) button(hero) level(1) cost(5.0) fore(0))
+;{price {rule hero_squad} {paid "sp"} {cost 5} {members 97.68} {note "vehicle not in the sum: ot34_2 x2"}}
+("unit_vehicles1_members3_sided" side(rus) name(dual_ot_34s_w_tank_riders_hero) vehicle1(ot34_2) member1(tankman:3) member2(tankman:1) member3(rus_shock_smg:4) charge(750) tags(all hero 44 45 flamethrower) group(h7) button(hero) level(1) cost(5.0) fore(0))
 
-("unit_vehicle_members_sided" side(rus) name(hero_isu152) vehicle1(isu122) member1(tankman:3) member2(tankman2:1) charge(800) tags(all hero 44 45 sheavy) group(h5) button(hero) level(1) cost(8.0) fore(-1.5)) ;2000 sec
+("unit_vehicle_members_sided" side(rus) name(isu_122_hero) vehicle1(isu122) member1(tankman:3) member2(tankman2:1) charge(800) tags(all hero 44 45 sheavy) group(h5) button(hero) level(1) cost(8.0) fore(-1.5)) ;2000 sec
 
-("unit_vehicles2_members1_sided" side(rus) name(hero_d1) vehicle1(d1) vehicle2(t34m) member1(vehicle_supporter:2) charge(800) tags(all hero 44 45) group(h8) button(hero) level(1) cost(12.0) fore(-0.5))
+("unit_vehicles2_members1_sided" side(rus) name(dual_d_1_152mm_artillery_w_t34ms_hero) vehicle1(d1) vehicle2(t34m) member1(vehicle_supporter:2) charge(800) tags(all hero 44 45) group(h8) button(hero) level(1) cost(12.0) fore(-0.5))
 
-("unit_two_vehicles_members_sided" side(rus) name(hero_is1) vehicle1(is1) member1(tankman:3) member2(tankman2:1) charge(800) tags(all hero 44 45) group(h9) button(hero) level(1) cost(12.0) fore(-0.8)) ;1440 sec
+("unit_two_vehicles_members_sided" side(rus) name(dual_is_1_heavy_tanks_hero) vehicle1(is1) member1(tankman:3) member2(tankman2:1) charge(800) tags(all hero 44 45) group(h9) button(hero) level(1) cost(12.0) fore(-0.8)) ;1440 sec
 
-("unit_two_vehicles_members_sided" side(rus) name(hero9) vehicle1(203b4) member1(vehicle_supporter:2) member2(tankman2:0) charge(1200) tags(all hero artillery heavyart 44 45) group(h11) button(hero) level(1) cost(17.0) fore(-0.5))
+("unit_two_vehicles_members_sided" side(rus) name(stalins_sledgehammers_hero) vehicle1(203b4) member1(vehicle_supporter:2) member2(tankman2:0) charge(1200) tags(all hero artillery heavyart 44 45) group(h11) button(hero) level(1) cost(17.0) fore(-0.5))

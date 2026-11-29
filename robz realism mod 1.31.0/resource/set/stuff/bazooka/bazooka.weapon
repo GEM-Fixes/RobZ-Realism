@@ -3,7 +3,8 @@
 	{entity "bazooka"}
 	{projectileDamageTable {0 100} {75 100} {80 0}}
 	{fireSound "reactive/bazooka_launch/"}
-	("speed" s(105))
+	("speed" s(81))	; real muzzle velocity, m/s (was 105)
+	{gravity 0.5951}	; keeps the arc of speed 105 gravity 1 (the pattern value)
 	{parameters "wp"
 		{cursor "cannon_on_sm"}
 		{cursorReloading "cannon_reload_wp"}

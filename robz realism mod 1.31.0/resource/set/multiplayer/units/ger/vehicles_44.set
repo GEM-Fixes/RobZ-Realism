@@ -146,29 +146,31 @@
 
 ;   Button Hero
 
-{"hero_mg42(ger)"        ("v1" c(120) c1(mg42_lafette_vet)		t(all hero 44) s(ger) n1(vet_vehicle_supporter:2) g(h1) b(hero)) {level 1} {cost 1.0} {fore -0.5}}
+{"veteran_mg42_lafette_hero(ger)"        ("v1" c(120) c1(mg42_lafette_vet)		t(all hero 44) s(ger) n1(vet_vehicle_supporter:2) g(h1) b(hero)) {level 1} {cost 1.0} {fore -0.5}}
 ("unit_vehicle_pair" side(ger) name(pak38_elite) vehicle1(pak38_elite) vehicle2(ammo_box_ger_art) member1(elite_vehicle_supporter:2) member2(vehicle_supporter:2) charge(200) tags(all hero 41 42 43 44) group(pak38_elite) button(hero) level(1) cost(3.0) fore(-0.5)) ;300sec
-("unit_vehicles1_members1_sided" side(ger) name(hero3) vehicle1(sdkfz303) member(vehicle_supporter:1) charge(120) tags(all hero 44) group(h1321) button(hero) level(1) cost(2.0) fore(-0.5))
+("unit_vehicles1_members1_sided" side(ger) name(goliath_hero) vehicle1(sdkfz303) member(vehicle_supporter:1) charge(120) tags(all hero 44) group(h1321) button(hero) level(1) cost(2.0) fore(-0.5))
 
 
 ("unit_vehicle_members" side(ger) name(kblitz) vehicle1(kblitz) member1(tankman:3) member2(tankman2:1) charge(345) tags(all hero 44) group(kblitz) button(hero) level(1) cost(4.0) fore(-0.65)) ;570sec
 
 
 
-("squad_14" side(ger) name(hero_ger_volks) member01(ger_volksgren_sl_stg:2) member02(ger_volksgren_sl_smg:1) member03(ger_volksgren_sl_asst:3) member04(ger_volksgren_stg44:5) member05(ger_volksgren_pzfst2:2) member06(ger_volksgren_smg:1) member07(ger_volksgren_sa:3) member08(ger_volksgren_rifle:6) member09(ger_volksgren_mg:2) member10(ger_volksgren_mg_asst:1) member11(ger_volksgren_mg_asst3:1) member12(ger_volksgren_grenadier:3) member13(volksgren_at:1) member14(volksgren_at2:1) charge(200) tags(all hero 44 45) group(h22) button(hero) level(1) cost(3) fore(-0.5))
+;{price {rule hero_squad} {paid "sp"} {cost 3} {members 377.19} {note "no breed file, not in the sum: ger/volksgren_at, ger/volksgren_at2"}}
+("squad_14" side(ger) name(volksgrenadier_sturm_platoon_hero) member01(ger_volksgren_sl_stg:2) member02(ger_volksgren_sl_smg:1) member03(ger_volksgren_sl_asst:3) member04(ger_volksgren_stg44:5) member05(ger_volksgren_pzfst2:2) member06(ger_volksgren_smg:1) member07(ger_volksgren_sa:3) member08(ger_volksgren_rifle:6) member09(ger_volksgren_mg:2) member10(ger_volksgren_mg_asst:1) member11(ger_volksgren_mg_asst3:1) member12(ger_volksgren_grenadier:3) member13(volksgren_at:1) member14(volksgren_at2:1) charge(200) tags(all hero 44 45) group(h22) button(hero) level(1) cost(3) fore(-0.5))
 
 
-("unit_vehicle_members_sided" side(ger) name(heronew2) vehicle1(marder_3m) member1(tankman:3) member2(tankman2:1) charge(345) tags(all hero 44) group(h2) button(hero) level(1) cost(4.0) fore(-0.65)) ;690sec
+("unit_vehicle_members_sided" side(ger) name(marder_iii_ausf_m_hero) vehicle1(marder_3m) member1(tankman:3) member2(tankman2:1) charge(345) tags(all hero 44) group(h2) button(hero) level(1) cost(4.0) fore(-0.65)) ;690sec
 
-("unit_vehicle_members_sided" side(ger) name(hero6) vehicle1(stuh42) member1(tankman:4) member2(tankman2:1) charge(880) tags(all hero 44) group(h5) button(hero) level(1) cost(5.0) fore(0.0)) ;880sec
-("unit_two_vehicles_members_sided" side(ger) name(hero10) vehicle1(pz4h) member1(tankman:4) member2(tankman2:1) charge(633) tags(all hero 44) group(h6) button(hero) level(1) cost(6.0) fore(-0.5)) ;950sec
+("unit_vehicle_members_sided" side(ger) name(stuh_42_hero) vehicle1(stuh42) member1(tankman:4) member2(tankman2:1) charge(880) tags(all hero 44) group(h5) button(hero) level(1) cost(5.0) fore(0.0)) ;880sec
+("unit_two_vehicles_members_sided" side(ger) name(dual_pzkpfw_ivh_hero) vehicle1(pz4h) member1(tankman:4) member2(tankman2:1) charge(633) tags(all hero 44) group(h6) button(hero) level(1) cost(6.0) fore(-0.5)) ;950sec
 
-("unit_vehicles2_members1_sided" side(ger) name(hero_flak18_hero) vehicle1(np_sdkfz8) vehicle2(flak18a) member1(vehicle_supporter:2) charge(600) tags(all hero artillery 44) group(h8) button(hero) level(1) cost(7.0) fore(-0.5))
-("unit_vehicle_pair_sided" side(ger) name(heronew3) vehicle1(np_sdkfz8) vehicle2(pak44) member1(vehicle_supporter:2) member2(vehicle_supporter:2) charge(900) tags(all hero 44) group(h7) button(hero) level(1) cost(9.0) fore(-0.5))
+("unit_vehicles2_members1_sided" side(ger) name(two_flak_18_artillery_guns_hero) vehicle1(np_sdkfz8) vehicle2(flak18a) member1(vehicle_supporter:2) charge(600) tags(all hero artillery 44) group(h8) button(hero) level(1) cost(7.0) fore(-0.5))
+("unit_vehicle_pair_sided" side(ger) name(pak_44_w_sdkfz_8_hero) vehicle1(np_sdkfz8) vehicle2(pak44) member1(vehicle_supporter:2) member2(vehicle_supporter:2) charge(900) tags(all hero 44) group(h7) button(hero) level(1) cost(9.0) fore(-0.5))
 
-{"hero7(ger)"        ("v229" c(540) c1(nebelwerfer41_2) c2(sdkfz251_1_late) n1(vehicle_supporter:2) n2(ger_pzgren_pio_sl) n3(ger_pzgren_pio1) n4(ger_pzgren_pio2) n5(ger_pzgren_pio3) n6(ger_pzgren_pio_flamer) n7(ger_pzgren_pio_mg:2) n8(ger_pzgren_pio_mg_asst) n9(ger_pzgren_pio_at)	t(all hero artillery rocket 44) s(ger) g(h4) b(hero)) {level 1} {cost 6.0} {fore -0.5}}
+;{price {rule hero_squad} {paid "sp"} {cost 6} {add "251+251"} {add_price 100} {members 471.5} {note "vehicle not in the sum: nebelwerfer41_2 x2"}}
+{"sturmkampfgruppe_hero(ger)"        ("v229" c(540) c1(nebelwerfer41_2) c2(sdkfz251_1_late) n1(vehicle_supporter:2) n2(ger_pzgren_pio_sl) n3(ger_pzgren_pio1) n4(ger_pzgren_pio2) n5(ger_pzgren_pio3) n6(ger_pzgren_pio_flamer) n7(ger_pzgren_pio_mg:2) n8(ger_pzgren_pio_mg_asst) n9(ger_pzgren_pio_at)	t(all hero artillery rocket 44) s(ger) g(h4) b(hero)) {level 1} {cost 6.0} {fore -0.5}}
 
-("unit_vehicle_members_sided" side(ger) name(hero8) vehicle1(veteran_tiger) member1(vet_tankman:4) member2(vet_tankman2:1) charge(950) tags(hero 44) group(h10) button(hero) level(1) cost(14.0) fore(-0.99)) ;1890sec
-("unit_vehicle_members_sided" side(ger) name(hero_panther_hero) vehicle1(pz5g_veteran) member1(vet_tankman:4) member2(vet_tankman2:1) charge(1100) tags(hero 44) group(h11) button(hero) level(1) cost(14.0) fore(-0.718)) ;1890sec
-("unit_vehicle_members_sided" side(ger) name(hero9) vehicle1(sturmtiger) member1(tankman:3) member2(tankman2:1) charge(1000) tags(artillery hero 44) group(h12) button(hero) level(1) cost(14.0) fore(-0.5)) ;1890sec
-("unit_vehicle_members_sided" side(ger) name(hero_tiger2_ace) vehicle1(pz6bh_ace) member1(elite_tankman:4) member2(elite_tankman2:1) charge(1600) tags(sheavy hero 44) group(h13) button(hero) level(1) cost(20.0) fore(-0.35)) ;2160sec
+("unit_vehicle_members_sided" side(ger) name(veteran_tiger_hero) vehicle1(veteran_tiger) member1(vet_tankman:4) member2(vet_tankman2:1) charge(950) tags(hero 44) group(h10) button(hero) level(1) cost(14.0) fore(-0.99)) ;1890sec
+("unit_vehicle_members_sided" side(ger) name(veteran_panther_hero) vehicle1(pz5g_veteran) member1(vet_tankman:4) member2(vet_tankman2:1) charge(1100) tags(hero 44) group(h11) button(hero) level(1) cost(14.0) fore(-0.718)) ;1890sec
+("unit_vehicle_members_sided" side(ger) name(sturmtiger_hero) vehicle1(sturmtiger) member1(tankman:3) member2(tankman2:1) charge(1000) tags(artillery hero 44) group(h12) button(hero) level(1) cost(14.0) fore(-0.5)) ;1890sec
+("unit_vehicle_members_sided" side(ger) name(tiger_ii_ace_hero) vehicle1(pz6bh_ace) member1(elite_tankman:4) member2(elite_tankman2:1) charge(1600) tags(sheavy hero 44) group(h13) button(hero) level(1) cost(20.0) fore(-0.35)) ;2160sec

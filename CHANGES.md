@@ -7,13 +7,49 @@ This file is a short summary of all work on RobZ Realism 1.31.0 since the import
 Baseline: the imported mod (git "Start (part N/28)"). Covered: 2026-11-16 to 2026-11-19, up to commit 2566d233a, plus the not yet committed work of 2026-11-19 evening (small shovel for every breed, 60 mm call-in price).
 Every balance and gameplay value is listed in BALANCE.md. Nothing has been tested in the game yet.
 
+## Hero cards: named after their titles, price lines above the squad heroes (2026-11-28, loose tree only, not run in the game)
+- Rename: 161 of 171 hero cards are now `<title>_hero(<side>)`, e.g. `hero_tiger_ace(ger_ss)` -> `tiger_ace_hero(ger_ss)`, `hero1(usa)` -> `paradropped_m8_howitzer_hero(usa)`. The 31 Banzai cards share one title: `banzai_hero(jap)`, `banzai_2_hero(jap)` to `banzai_31_hero(jap)`. 10 cards named after an entity model are left.
+- With the names: the text keys in `localization/desc/mod/hero` and `localization/info/mod/hero`, 591 picture files (moved, none copied), the Banzai pattern in `price_model.inc`, card names in comments. No value of a card changed. Undo tag heronames-20261128.
+- Price lines: 84 `;{price {rule hero_squad} ...}` comment lines above the squad-based hero cards in the vehicles files (member sum from the breed prices; the cost stays in special points and is not compared). 19 lines carry a note on what is missing: breeds without a file, a breed without a price, vehicles outside the sum, member slots with count 0. Comments only. Undo tag heroprice-20261128.
+- Full lists: notes/robz-hero-names.md.
+
+## Buy card pictures: renamed cards find their picture again (2026-11-28, loose tree only, not run in the game by the tools)
+- Fault: the cards renamed to `<name>(<side>)` (and `hero_...`) asked for a picture under the new name; the pictures were still under the old names, so 138 cards showed the stub picture. Seen by the owner in the SS hero menu.
+- Fix: 582 picture files added to `interface/scene/unit_icon/` under the new card names for 147 cards (390 files copied inside the mod, 192 from the stock game). Old files kept. No card value changed.
+- 9 of the 147 showed the stub before the rename too: a picture made for them sat under a name the card never used.
+- 13 cards still have no picture; they had none before either. Full lists: notes/robz-card-pictures.md.
+- Undo tag cardicons-20261128.
+
+## 17 cm Kanone and 21 cm Moerser: barrel tube in line with the shot (2026-11-28, not run in the game)
+- `entity/-vehicle/cannon/morser18/morser.mdl`: the `gun` bone held a yaw of 0.066 deg that its child bones undid, so the front tube pointed 0.87 m to the side of the shot line at 760 m. The bone is square now; the shot line and the volumes did not move. `recoil.anm` and `gun_r.anm` re-keyed to match. BALANCE.md section 0u.
+- Undo tag gunline-20261128.
+
+## Howitzer presets: the fixed upward tilt of every shot removed (2026-11-28, not run in the game)
+- `set/stuff/gun/.presets`: `SpreadYadjust` 0.5 -> 0 in the five `range_*_howitzer` presets (38 weapons). The key tilted every shot up by 0.5 degrees on top of the aim solution, so shells landed long (17 cm Kanone: about 6 m at 760 m, about 10 m at 380 m). BALANCE.md section 0t.
+- The random spread is unchanged.
+- Undo tag spreadtilt-20261128.
+
+## Rockets and launchers at their real muzzle velocity, three weapon fixes, PIAT arc (2026-11-28, not run in the game)
+- Owner order: fix the three off weapons, drop the unused, give rockets their real muzzle velocity and adjust gravity to keep the scale, lower the PIAT arc by half the difference to the bazooka. Every value: BALANCE.md section 0r.
+- 19 rocket launcher files: `speed` is the real muzzle velocity (145 to 355 m/s, was 100, 60 or 200); `gravity` multiplied by (new speed / old speed) squared, so range, launch angle and the top of the arc stay and only the flight time gets shorter. calliope and nebel were first put on the group gravity 3.
+- 5 anti-tank launcher files the same way: bazooka 105 -> 81 (bazooka_m9 and doublebazooka follow), Panzerschreck 130 -> 110, Raketenwerfer 43 130 -> 140, Type 4 120 -> 160, Faustpatrone 30 -> 28.
+- PIAT: new file `set/stuff/bazooka/piatrocket.weapon` (the mod had none, the stock file was used): gravity 2.5 -> 1.5246, launch angle at 75 m 9.29 -> 5.60 degrees.
+- Zrinyi II gun `105mm_40_43m`: range 220 240 -> 190 190, speed 835 -> 448, damage values of the StuH 42 in place of those of the 10.5 cm K 18.
+- Dropped: `nebel2.weapon`, `nebel3.weapon` (no unit fires them; undo tag unused-20261128).
+- Rules: group `rocket` in `range_scale.rules.inc` now reads speed = real muzzle velocity, gravity = the arc of speed 100 with gravity 3 (`scale_rocket` takes the real range and the velocity). Tool: tools/rangescale, gravity mode `arc`.
+- Undo tag rocketmv-20261128.
+
 ## Weapon scales by class, scale groups and scale macros (2026-11-28, not run in the game)
-- Every weapon file (635) was put in a class and compared with real data: notes/robz-weapon-scales.md (13 groups, how each sets its range, speed and gravity, and every exception with its reason), data in notes/robz-weapon-scales-real.tsv.
+- Every weapon file (635, now 633) was put in a class and compared with real data: notes/robz-weapon-scales.md (13 groups, how each sets its range, speed and gravity, and every exception with its reason), data in notes/robz-weapon-scales-real.tsv.
 - The groups are now a file in the mod that anyone can edit: `resource/properties/robz/range_scale.rules.inc` (no game exe reads it). Tool: tools/rangescale (`groups`, `calc`, `check`, `set`, `apply`, `doc`, `undo`), also as a card in the ARSENAL GUI and as MCP tools.
 - New macros in `resource/properties/robz/range_scale.inc` (generated from the rules, included by the gun and reactive `.presets`): `("scale_barrage" real_m(13290) mps(680))` gives range, speed and the gravity that reaches the range at 45 degrees; `scale_howitzer`, `scale_infantry_gun`, `scale_mortar_heavy`, `scale_rocket` take the real max range.
 - No weapon value changed, so BALANCE.md has no new entry. No weapon file calls the new macros yet. MACROS.md was made again.
-- Two barrage files are used by no unit and were left alone: 90mm_m90_53_2 (gravity not fitted) and 155mm_long.
+- Two barrage files that no unit used were dropped from the mod (owner: drop the unused): `set/stuff/gun/90mm_m90_53_2` and `set/stuff/gun/155mm_long`. Undo tag unused-20261128.
+- README.md (the Workshop page text) has a new block "Range scales": artillery 1/30 of the real max range at 45 degrees, tank and anti-tank guns about 1/8 of the real effective direct fire range, mortars about 1/10, rockets about 1/15, small arms and launchers by class.
+- Four weapons are off their group rule and not changed yet (raketenwerfer43, 105mm_40_43m, calliope, nebel); proposed fixes are in notes/robz-weapon-scales.md.
 - Undo tag rangescale-20261128 (the two `.presets` lines are marked `RANGESCALE`).
+- Wording (owner, 2026-11-28): outside artillery a game range stands for the effective range against the weapon's typical target, not its maximum range. The group titles in `range_scale.rules.inc`, the Range scales block of README.md and notes/robz-weapon-scales.md say this now. No weapon value changed.
+- Real data read from sources for 105mm_40_43m (448 m/s, 10.4 km; the file carries the values of the 10.5 cm K 18), calliope (M8 rocket, 3.7 to 4.2 km, 270 m/s) and nebel (28/32 cm rocket, 1.9 to 2.2 km, 145 m/s): notes/robz-weapon-scales.md, section State. The fixes are proposed there, not applied.
 
 ## Launch below 45 degrees for the units that hit the sky box (2026-11-28, not run in the game)
 - Owner decision: "launch angle below 45 degrees only for sky box hitting units". The engine removes a shell above 204.8 m of world height, and gravity cannot lower an arc launched at 45 degrees (its top is a quarter of the range).

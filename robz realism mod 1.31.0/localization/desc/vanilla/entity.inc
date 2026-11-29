@@ -2,9 +2,9 @@
 ; vanilla part: do not edit
 ; [vanilla] card "m3_usa" cost 200 lvl 1 | soldiers vehicle_supporter x2 | tags all 42 | units/vehicles_x.set:11 | also under usa/squad1, usa/v2, usa/v22; cards m3_usa, mech_armor_rifles(usa), storm_mech(usa), bofors_towed +3
 {"m3_usa" "M3A1"}
-; [vanilla] card "hero7(usa)" cost 7 lvl 1 | soldiers tankman x20, tankman2 x5 | vehicles m4a3_75 x3, m4a3e8 x2 | tags all 44 45 hero | units/usa/vehicles_43-45.set:139 | in {content} of card "hero7(usa)"; also under usa/v4; cards m4a3_75_seq(usa), m4a3_75_seqx2(usa), hero7(usa)
+; [vanilla] card "sherman_battlegroup_hero(usa)" cost 7 lvl 1 | soldiers tankman x20, tankman2 x5 | vehicles m4a3_75 x3, m4a3e8 x2 | tags all 44 45 hero | units/usa/vehicles_43-45.set:139 | in {content} of card "sherman_battlegroup_hero(usa)"; also under usa/v4; cards m4a3_75_seq(usa), m4a3_75_seqx2(usa), hero7(usa)
 {"m4a3_75" "M4A3 Sherman"}
-; [vanilla] card "hero7(usa)" cost 7 lvl 1 | soldiers tankman x20, tankman2 x5 | vehicles m4a3_75 x3, m4a3e8 x2 | tags all 44 45 hero | units/usa/vehicles_43-45.set:139 | in {content} of card "hero7(usa)"; also under usa/v4; cards m4a3e8_seq(usa), m4a3e8_seqx2(usa), hero7(usa)
+; [vanilla] card "sherman_battlegroup_hero(usa)" cost 7 lvl 1 | soldiers tankman x20, tankman2 x5 | vehicles m4a3_75 x3, m4a3e8 x2 | tags all 44 45 hero | units/usa/vehicles_43-45.set:139 | in {content} of card "sherman_battlegroup_hero(usa)"; also under usa/v4; cards m4a3e8_seq(usa), m4a3e8_seqx2(usa), hero7(usa)
 {"m4a3e8" "M4A3E8(76)W Sherman"}
 ; [vanilla] card "zis3" cost 255 lvl 1 | soldiers vehicle_supporter x2 | tags artillery 43 | units/vehicles_x.set:33 | cards zis3, zis3_seq(rus), zis3_seqx2(rus), zis3_towed
 {"zis3" "ZiS-3"}
@@ -40,13 +40,13 @@
 {"sdkfz234_ger2" "SdKfz 234 Puma"}
 ; [vanilla] card "sdkfz234_1" cost 250 lvl 1 | soldiers tankman x2, tankman2 | tags all 44 45 light | units/ger2/vehicles_all.set:71
 {"sdkfz234_1" "SdKfz 234/1"}
-; [vanilla] card "hero3_ost(ger2)" cost 3 lvl 1 | soldiers tankman x2, tankman2 | vehicles sdkfz234_3 | tags all 44 45 hero | units/ger2/vehicles_all.set:133 | in {content} of card "hero3_ost(ger2)"; also under ger2/v3; cards sdkfz234_3, hero3_ost(ger2); copy of sdkfz234_3 (with crew)
+; [vanilla] card "sdkfz_234_3_hero(ger2)" cost 3 lvl 1 | soldiers tankman x2, tankman2 | vehicles sdkfz234_3 | tags all 44 45 hero | units/ger2/vehicles_all.set:133 | in {content} of card "sdkfz_234_3_hero(ger2)"; also under ger2/v3; cards sdkfz234_3, hero3_ost(ger2); copy of sdkfz234_3 (with crew)
 {"sdkfz234_3" "SdKfz 234/3"}
-; [vanilla] card "hero6_ost(ger2)" cost 5 lvl 1 | soldiers tankman x2, tankman2 | vehicles sdkfz234_4 | tags all 45 hero | units/ger2/vehicles_all.set:135 | in {content} of card "hero6_ost(ger2)"; copy of sdkfz234_4 (with crew)
+; [vanilla] card "sdkfz_234_4_hero(ger2)" cost 5 lvl 1 | soldiers tankman x2, tankman2 | vehicles sdkfz234_4 | tags all 45 hero | units/ger2/vehicles_all.set:135 | in {content} of card "sdkfz_234_4_hero(ger2)"; copy of sdkfz234_4 (with crew)
 {"sdkfz234_4" "SdKfz 234/4"}
 ; [vanilla] card "storm_mech_ost(ger2)" cost 182 lvl 12 | soldiers ost_jager_sa x3, ost_jager_stg, ost_jager_smg x2 | vehicles sdkfz250_1 | tags all 44 45 inf_only | units/ger2/squads.set:21 | in {content} of card "storm_mech_ost(ger2)"
 {"sdkfz250_1" "SdKfz 250/1"}
-; [vanilla] card "hero5_ost(ger2)" cost 3 lvl 1 | soldiers ost_pzgren_sg44_pzfuast x4, ost_pzgren_g43_pzfaust x4, ost_pzgren_smg_pzfaust x2, ost_pzgren_mg34 x2 | vehicles sdkfz250_11 x2 | tags all 44 45 hero | units/ger2/vehicles_all.set:131 | in {content} of card "hero5_ost(ger2)"
+; [vanilla] card "stosstrupp_hero(ger2)" cost 3 lvl 1 | soldiers ost_pzgren_sg44_pzfuast x4, ost_pzgren_g43_pzfaust x4, ost_pzgren_smg_pzfaust x2, ost_pzgren_mg34 x2 | vehicles sdkfz250_11 x2 | tags all 44 45 hero | units/ger2/vehicles_all.set:131 | in {content} of card "stosstrupp_hero(ger2)"
 {"sdkfz250_11" "SdKfz 250/11"}
 ; [vanilla] card "sdkfz251_1_stuka" cost 1500 lvl 1 | soldiers vehicle_supporter x2 | tags all 44 45 artillery heavyart | units/ger2/vehicles_all.set:62
 {"sdkfz251_1_stuka" "SdKfz 251/1 'Stuka zu Fuss'"}
@@ -54,7 +54,7 @@
 {"sdkfz7" "SdKfz 7"}
 ; [vanilla] card "sdkfz7_2" cost 275 lvl 1 | soldiers tankman x3, tankman2 | tags all 44 45 light | units/ger2/vehicles_all.set:76
 {"sdkfz7_2" "SdKfz 7/2"}
-; [vanilla] card "hero10_ost(ger2)" cost 8 lvl 1 | soldiers tankman x3, tankman2 | vehicles sdkfz8 | tags all 44 45 hero | units/ger2/vehicles_all.set:139 | in {content} of card "hero10_ost(ger2)"; copy of sdkfz8 (with crew)
+; [vanilla] card "sdkfz_8_flak_37_hero(ger2)" cost 8 lvl 1 | soldiers tankman x3, tankman2 | vehicles sdkfz8 | tags all 44 45 hero | units/ger2/vehicles_all.set:139 | in {content} of card "sdkfz_8_flak_37_hero(ger2)"; copy of sdkfz8 (with crew)
 {"sdkfz8" "SdKfz 8 Flak 37"}
 ; [vanilla] card "sfh18_towed_ger2" cost 790 lvl 1 | soldiers vehicle_supporter x4 | vehicles np_sdkfz8, sfh18_ger2 | tags all 44 45 artillery heavyart | units/ger2/vehicles_all.set:58 | in {content} of card "sfh18_towed_ger2"
 {"sfh18_ger2" "sFH 18"}
@@ -62,7 +62,7 @@
 {"sgrw42_ger2" "sGrW 34 mortar"}
 ; [vanilla] no buy-list card names this key
 {"sig33" "siG 33"}
-; [vanilla] card "hero9_ost(ger2)" cost 13 lvl 1 | soldiers ost_support x4 | vehicles np_sdkfz8, swg41 | tags all 44 45 artillery hero | units/ger2/vehicles_all.set:143 | in {content} of card "hero9_ost(ger2)"
+; [vanilla] card "schweres_wurfgerat_41_hero(ger2)" cost 13 lvl 1 | soldiers ost_support x4 | vehicles np_sdkfz8, swg41 | tags all 44 45 artillery hero | units/ger2/vehicles_all.set:143 | in {content} of card "schweres_wurfgerat_41_hero(ger2)"
 {"swg41" "Schweres Wurfgerät 41"}
 ; [vanilla] card "wespe_ger2" cost 750 lvl 1 | soldiers tankman x3, tankman2 | tags all 44 45 artillery | units/ger2/vehicles_all.set:60
 {"wespe_ger2" "Wespe"}
@@ -128,7 +128,7 @@
 {"browning_stan" "Heavy MG"}
 ; [vanilla] no buy-list card names this key
 {"browning_stan_fix" "Heavy MG"}
-; [vanilla] card "heronew2(rus)" cost 7 lvl 1 | soldiers vehicle_supporter x4 | vehicles t34m, bs3 | tags all hero 44 45 | units/rus/vehicles_44-45.set:136 | in {content} of card "heronew2(rus)"; also under rus/v2; cards bs3_towed, heronew2(rus)
+; [vanilla] card "bs_3_w_t34m_hero(rus)" cost 7 lvl 1 | soldiers vehicle_supporter x4 | vehicles t34m, bs3 | tags all hero 44 45 | units/rus/vehicles_44-45.set:136 | in {content} of card "bs_3_w_t34m_hero(rus)"; also under rus/v2; cards bs3_towed, heronew2(rus)
 {"bs3" "BS-3"}
 ; [vanilla] card "bt7a" cost 300 lvl 1 | soldiers tankman x2, tankman2 | tags all 44 45 43 42 41 | units/rus/vehicles_44-45.set:86
 {"bt7a" "BT-7a"}
@@ -136,7 +136,7 @@
 {"centurion" "Centurion Mk.II"}
 ; [vanilla] no buy-list card names this key
 {"chicken" "Chicken"}
-; [vanilla] card "hero6(jap)" cost 5 lvl 1 | soldiers tankman x15, tankman2 x5 | vehicles chi-he x5 | tags all hero 43 44 45 | units/jap/vehicles_all.set:156 | in {content} of card "hero6(jap)"; also under jap/v4; cards chi-he, hero6(jap)
+; [vanilla] card "medium_tank_platoon_hero(jap)" cost 5 lvl 1 | soldiers tankman x15, tankman2 x5 | vehicles chi-he x5 | tags all hero 43 44 45 | units/jap/vehicles_all.set:156 | in {content} of card "medium_tank_platoon_hero(jap)"; also under jap/v4; cards chi-he, hero6(jap)
 {"chi-he" "Chi-He"}
 ; [vanilla] card "chi-nu" cost 340 lvl 1 | soldiers tankman x3, tankman2 | tags all medium 44 45 | units/jap/vehicles_all.set:79
 {"chi-nu" "Chi-Nu"}
@@ -144,9 +144,9 @@
 {"chi-ri" "Chi-Ri"}
 ; [vanilla] card "chi-to" cost 675 lvl 1 | soldiers tankman x4, tankman2 | tags all medium 44 45 | units/jap/vehicles_all.set:83
 {"chi-to" "Chi-To"}
-; [vanilla] card "hero8(eng)" cost 4 lvl 1 | soldiers tankman x3, vet_tankman2 | vehicles churchill_avre | tags all hero 44 45 | units/eng/vehicles_43-44.set:156 | in {content} of card "hero8(eng)"; also under eng/v4; cards churchill_avre, hero8(eng); copy of churchill_avre (with crew)
+; [vanilla] card "churchill_avre_hero(eng)" cost 4 lvl 1 | soldiers tankman x3, vet_tankman2 | vehicles churchill_avre | tags all hero 44 45 | units/eng/vehicles_43-44.set:156 | in {content} of card "churchill_avre_hero(eng)"; also under eng/v4; cards churchill_avre, hero8(eng); copy of churchill_avre (with crew)
 {"churchill_avre" "Churchill AVRE"}
-; [vanilla] card "hero6(eng)" cost 5 lvl 1 | soldiers tankman x3, vet_tankman2 | vehicles churchill_crocodile | tags all hero 44 45 flamethrower | units/eng/vehicles_43-44.set:160 | in {content} of card "hero6(eng)"; also under eng/v4; cards churchill_crocodile, hero6(eng); copy of churchill_crocodile (with crew)
+; [vanilla] card "churchill_crocodile_hero(eng)" cost 5 lvl 1 | soldiers tankman x3, vet_tankman2 | vehicles churchill_crocodile | tags all hero 44 45 flamethrower | units/eng/vehicles_43-44.set:160 | in {content} of card "churchill_crocodile_hero(eng)"; also under eng/v4; cards churchill_crocodile, hero6(eng); copy of churchill_crocodile (with crew)
 {"churchill_crocodile" "Churchill Crocodile"}
 ; [vanilla] no buy-list card names this key
 {"cistern" "Tank wagon"}
@@ -162,7 +162,7 @@
 {"crane_m" "Crane"}
 ; [vanilla] card "crusaderaa1" cost 300 lvl 1 | soldiers tankman x3, tankman2 | tags all 43 44 45 42 | units/eng/vehicles_43-44.set:80
 {"crusaderaa1" "Crusader AA"}
-; [vanilla] card "hero_d1(rus)" cost 12 lvl 1 | soldiers vehicle_supporter x8 | vehicles d1 x2, t34m x2 | tags all hero 44 45 | units/rus/vehicles_44-45.set:142 | in {content} of card "hero_d1(rus)"; also under rus/v22, rus_guard/v22; cards how_a(rus), d1_towed, hero_d1(rus), d1_towed_guard
+; [vanilla] card "dual_d_1_152mm_artillery_w_t34ms_hero(rus)" cost 12 lvl 1 | soldiers vehicle_supporter x8 | vehicles d1 x2, t34m x2 | tags all hero 44 45 | units/rus/vehicles_44-45.set:142 | in {content} of card "dual_d_1_152mm_artillery_w_t34ms_hero(rus)"; also under rus/v22, rus_guard/v22; cards how_a(rus), d1_towed, hero_d1(rus), d1_towed_guard
 {"d1" "D1"}
 ; [vanilla] no buy-list card names this key | only on card "degtyarev_stan" without a buy button (units/vehicles_xnotanks.set:21), not in any buy list
 {"degtyarev_stan" "Heavy MG"}
@@ -170,11 +170,11 @@
 {"degtyarev_stan_fix" "Heavy MG"}
 ; [vanilla] no buy-list card names this key
 {"destroyer_k" "Ship"}
-; [vanilla] card "hero2(eng)" cost 1 lvl 1 | soldiers eng_saper2 x6 | vehicles dodge | tags all hero 41 42 43 44 45 | units/eng/vehicles_43-44.set:131 | in {content} of card "hero2(eng)"
+; [vanilla] card "royal_engineers_hero(eng)" cost 1 lvl 1 | soldiers eng_saper2 x6 | vehicles dodge | tags all hero 41 42 43 44 45 | units/eng/vehicles_43-44.set:131 | in {content} of card "royal_engineers_hero(eng)"
 {"dodge" "Dodge WC-56"}
 ; [vanilla] card "dodgewc55" cost 225 lvl 1 | soldiers vehicle_supporter x4 | tags all 41 42 43 44 45 | units/eng/vehicles_43-44.set:6
 {"dodgewc55" "Dodge WC-55"}
-; [vanilla] card "hero3(rus)" cost 1 lvl 1 | soldiers rus_vetsniper x2, tankman2 | vehicles gaz67 | tags all hero 44 45 sniper_h_g 43 | units/rus/vehicles_44-45.set:122 | in {content} of card "hero3(rus)"; also under rus_guard/hero; cards hero3(rus), hero_guard1(rus_guard)
+; [vanilla] card "veteran_sniper_hero(rus)" cost 1 lvl 1 | soldiers rus_vetsniper x2, tankman2 | vehicles gaz67 | tags all hero 44 45 sniper_h_g 43 | units/rus/vehicles_44-45.set:122 | in {content} of card "veteran_sniper_hero(rus)"; also under rus_guard/hero; cards hero3(rus), hero_guard1(rus_guard)
 {"gaz67" "GAZ-67"}
 ; [vanilla] card "gaz67b" cost 105 lvl 1 | soldiers vehicle_supporter x3 | tags all 44 45 43 inf_only | units/rus/vehicles_44-45.set:7 | also under rus_guard/v1; cards gaz67b, gaz67b_guard(rus_guard)
 {"gaz67b" "GAZ-67B"}
@@ -198,7 +198,7 @@
 {"horch" "Horch"}
 ; [vanilla] no buy-list card names this key
 {"how_a(eng)" "BL 6\\26 cwt"}
-; [vanilla] card "hero7(jap)" cost 5 lvl 1 | soldiers vehicle_supporter x2, jap_elite_vehicle_supporter x2 | vehicles ho-ha3mgun, type4_200mm_elite | tags all hero artillery 43 44 45 | units/jap/vehicles_all.set:158 | in {content} of card "hero7(jap)"; also under jap/v2, jap/v22; cards t90_75m_towed, type4_200mm_towed, t91_105mm_towed, hero7(jap)
+; [vanilla] card "elite_200mm_rocket_hero(jap)" cost 5 lvl 1 | soldiers vehicle_supporter x2, jap_elite_vehicle_supporter x2 | vehicles ho-ha3mgun, type4_200mm_elite | tags all hero artillery 43 44 45 | units/jap/vehicles_all.set:158 | in {content} of card "elite_200mm_rocket_hero(jap)"; also under jap/v2, jap/v22; cards t90_75m_towed, type4_200mm_towed, t91_105mm_towed, hero7(jap)
 {"ho-ha3mgun" "Ho-Ha"}
 ; [vanilla] card "ho-i" cost 300 lvl 1 | soldiers tankman x3, tankman2 | tags all medium 42 43 44 45 | units/jap/vehicles_all.set:78
 {"ho-i" "Ho-I"}
@@ -206,11 +206,11 @@
 {"ho-ni1" "Ho-Ni 1"}
 ; [vanilla] card "ho-ni2" cost 780 lvl 1 | soldiers tankman x2, tankman2 | tags all artillery 43 44 45 | units/jap/vehicles_all.set:55
 {"ho-ni2" "Ho-Ni 2"}
-; [vanilla] card "heronew2(jap)" cost 3 lvl 1 | soldiers tankman x3, tankman2 | vehicles ho-ni_3 | tags all hero 44 45 | units/jap/vehicles_all.set:153 | in {content} of card "heronew2(jap)"; also under jap/v5; cards ho-ni_3, heronew2(jap); copy of ho-ni_3 (with crew)
+; [vanilla] card "ho_ni_3_hero(jap)" cost 3 lvl 1 | soldiers tankman x3, tankman2 | vehicles ho-ni_3 | tags all hero 44 45 | units/jap/vehicles_all.set:153 | in {content} of card "ho_ni_3_hero(jap)"; also under jap/v5; cards ho-ni_3, heronew2(jap); copy of ho-ni_3 (with crew)
 {"ho-ni_3" "Ho-Ni 3"}
 ; [vanilla] no buy-list card names this key
 {"ho-ri" "Ho-Ri 2"}
-; [vanilla] card "hero9(jap)" cost 12 lvl 1 | soldiers tankman x3, tankman2 | vehicles ho-ri_1 | tags all hero 44 45 sheavy | units/jap/vehicles_all.set:164 | in {content} of card "hero9(jap)"; copy of ho-ri_1 (with crew)
+; [vanilla] card "ho_ri_1_hero(jap)" cost 12 lvl 1 | soldiers tankman x3, tankman2 | vehicles ho-ri_1 | tags all hero 44 45 sheavy | units/jap/vehicles_all.set:164 | in {content} of card "ho_ri_1_hero(jap)"; copy of ho-ri_1 (with crew)
 {"ho-ri_1" "Ho-Ri 1"}
 ; [vanilla] card "ho-ro" cost 960 lvl 1 | soldiers tankman x2, tankman2 | tags all artillery heavyart 43 44 45 | units/jap/vehicles_all.set:56
 {"ho-ro" "Ho-Ro"}
@@ -218,11 +218,11 @@
 {"hummel" "Hummel"}
 ; [vanilla] no buy-list card names this key
 {"il-2" "IL-2"}
-; [vanilla] card "hero_is1(rus)" cost 12 lvl 1 | soldiers tankman x6, tankman2 x2 | vehicles is1 x2 | tags all hero 44 45 | units/rus/vehicles_44-45.set:144 | in {content} of card "hero_is1(rus)"; also under rus/v4; cards is1, hero_is1(rus)
+; [vanilla] card "dual_is_1_heavy_tanks_hero(rus)" cost 12 lvl 1 | soldiers tankman x6, tankman2 x2 | vehicles is1 x2 | tags all hero 44 45 | units/rus/vehicles_44-45.set:144 | in {content} of card "dual_is_1_heavy_tanks_hero(rus)"; also under rus/v4; cards is1, hero_is1(rus)
 {"is1" "IS-1"}
 ; [vanilla] no buy-list card names this key
 {"is3" "IS-3"}
-; [vanilla] card "hero_isu152(rus)" cost 8 lvl 1 | soldiers tankman x3, tankman2 | vehicles isu122 | tags all hero 44 45 sheavy 43 | units/rus/vehicles_44-45.set:140 | in {content} of card "hero_isu152(rus)"; also under rus/v5; cards isu122, hero_isu152(rus); copy of isu122 (with crew)
+; [vanilla] card "isu_122_hero(rus)" cost 8 lvl 1 | soldiers tankman x3, tankman2 | vehicles isu122 | tags all hero 44 45 sheavy 43 | units/rus/vehicles_44-45.set:140 | in {content} of card "isu_122_hero(rus)"; also under rus/v5; cards isu122, hero_isu152(rus); copy of isu122 (with crew)
 {"isu122" "ISU-122"}
 ; [vanilla] card "isu152" cost 900 lvl 1 | soldiers tankman x4, tankman2 | tags artillery all heavy 44 45 43 | units/rus/vehicles_44-45.set:50
 {"isu152" "ISU-152"}
@@ -264,7 +264,7 @@
 {"lci(l)" "LCI(L)"}
 ; [vanilla] no buy-list card names this key
 {"lcvp" "Landing craft"}
-; [vanilla] card "hero_raiders(usa)" cost 7 lvl 1 | soldiers tankman x6, tankman2 x2, usa_raiderchad x2, usa_raider x6, usa_raidergren x2, usa_raiderbar x6, usa_raiderasst x6, usa_raiderdemo x2 | vehicles lvt4 x2 | tags all 44 45 hero | units/usa/vehicles_43-45.set:137 | in {content} of card "hero_raiders(usa)"
+; [vanilla] card "mechanized_marine_raiders_hero(usa)" cost 7 lvl 1 | soldiers tankman x6, tankman2 x2, usa_raiderchad x2, usa_raider x6, usa_raidergren x2, usa_raiderbar x6, usa_raiderasst x6, usa_raiderdemo x2 | vehicles lvt4 x2 | tags all 44 45 hero | units/usa/vehicles_43-45.set:137 | in {content} of card "mechanized_marine_raiders_hero(usa)"
 {"lvt4" "LVT(A)-4"}
 ; [vanilla] card "marder_3h" cost 525 lvl 1 | soldiers tankman x3, tankman2 | tags medium 43 42 | units/ger/vehicles_43.set:110 | also under ger_ss/v5; cards marder_3h, marder_3h_ss(ger_ss)
 {"marder_3h" "Marder III Ausf. H"}
@@ -274,7 +274,7 @@
 {"m19" "M19"}
 ; [vanilla] no buy-list card names this key | only on card "m1mortar" without a buy button (units/vehicles_xnotanks.set:30), not in any buy list
 {"m1mortar" "M1 mortar"}
-; [vanilla] card "hero10(usa)" cost 8 lvl 1 | soldiers vehicle_supporter x10 | vehicles 81mm_brandt_usa x2, m1_57mm x2, 30_browning_m1919a4 | tags all 42 43 44 45 hero | units/usa/vehicles_43-45.set:135 | in {content} of card "hero10(usa)"; also under usa/v2; cards m1_57mm, hero10(usa)
+; [vanilla] card "support_weapon_platoon_hero(usa)" cost 8 lvl 1 | soldiers vehicle_supporter x10 | vehicles 81mm_brandt_usa x2, m1_57mm x2, 30_browning_m1919a4 | tags all 42 43 44 45 hero | units/usa/vehicles_43-45.set:135 | in {content} of card "support_weapon_platoon_hero(usa)"; also under usa/v2; cards m1_57mm, hero10(usa)
 {"m1_57mm" "M1 AT gun"}
 ; [vanilla] card "m24" cost 320 lvl 1 | soldiers tankman x3, tankman2 | tags all 44 45 | units/usa/vehicles_43-45.set:91
 {"m24" "M24 Chaffee"}
@@ -284,7 +284,7 @@
 {"m2a1l" "M2A1 L"}
 ; [vanilla] card "m3" cost 200 lvl 1 | soldiers vehicle_supporter x2 | tags 43 42 41 | units/rus/vehicles_43.set:10 | also under rus/squad1; cards m3, shock_assault_mech(rus)
 {"m3" "M5A1"}
-; [vanilla] card "hero7(eng)" cost 3 lvl 1 | soldiers vehicle_supporter x4 | vehicles m3_eng, pdr25_vet | tags all hero artillery 40 41 42 43 44 45 | units/eng/vehicles_43-44.set:164 | in {content} of card "hero7(eng)"; also under eng/v1, eng/squad1, eng/v2, eng/v22; cards m3_eng, mech_rifles(eng), qf17_towed, 25-pdr_towed +3
+; [vanilla] card "royal_artillery_hero(eng)" cost 3 lvl 1 | soldiers vehicle_supporter x4 | vehicles m3_eng, pdr25_vet | tags all hero artillery 40 41 42 43 44 45 | units/eng/vehicles_43-44.set:164 | in {content} of card "royal_artillery_hero(eng)"; also under eng/v1, eng/squad1, eng/v2, eng/v22; cards m3_eng, mech_rifles(eng), qf17_towed, 25-pdr_towed +3
 {"m3_eng" "M5A1"}
 ; [vanilla] card "m30_1938" cost 500 lvl 1 | soldiers vehicle_supporter x2 | tags artillery 43 44 45 | units/rus/vehicles_44-45.set:59 | also under rus_guard/v22; cards m30_1938, m30_1938_guard(rus_guard), how_b(rus), m30_1938_towed +1
 {"m30_1938" "M-30"}
@@ -304,7 +304,7 @@
 {"m5" "M5 AT gun"}
 ; [vanilla] card "m5a1" cost 270 lvl 1 | soldiers tankman x3, tankman2 | tags all 42 43 44 45 | units/usa/vehicles_43-45.set:87
 {"m5a1" "M5A1 Stuart"}
-; [vanilla] card "hero_m7_hero(usa)" cost 14 lvl 1 | soldiers tankman x8, tankman2 | vehicles m7 x2 | tags all artillery 42 43 44 45 hero | units/usa/vehicles_43-45.set:144 | in {content} of card "hero_m7_hero(usa)"; also under usa/v22; cards m7, hero_m7_hero(usa)
+; [vanilla] card "two_m7_priest_artillery_tanks_hero(usa)" cost 14 lvl 1 | soldiers tankman x8, tankman2 | vehicles m7 x2 | tags all artillery 42 43 44 45 hero | units/usa/vehicles_43-45.set:144 | in {content} of card "two_m7_priest_artillery_tanks_hero(usa)"; also under usa/v22; cards m7, hero_m7_hero(usa)
 {"m7" "M7 Priest"}
 ; [vanilla] card "m72" cost 95 lvl 1 | soldiers vehicle_supporter x2 | tags all 44 45 43 42 | units/rus/vehicles_44-45.set:6 | also under rus_guard/v1; cards m72, m72_guard(rus_guard)
 {"m72" "M-72"}
@@ -382,9 +382,9 @@
 {"sdkfz223" "SdKfz 223"}
 ; [vanilla] no buy-list card names this key
 {"sdkfz232" "SdKfz 232"}
-; [vanilla] card "hero_ss_2cmflak(ger_ss)" cost 2 lvl 1 | soldiers ss_support x4 | vehicles sdkfz251_1, 2cm_flak38 | tags all hero 41 42 43 44 45 | units/ger_ss/vehicles_44.set:166 | in {content} of card "hero_ss_2cmflak(ger_ss)"; also under ger/v1; cards sdkfz251_1, hero_ss_2cmflak(ger_ss)
+; [vanilla] card "mechanized_20mm_flak_38_hero(ger_ss)" cost 2 lvl 1 | soldiers ss_support x4 | vehicles sdkfz251_1, 2cm_flak38 | tags all hero 41 42 43 44 45 | units/ger_ss/vehicles_44.set:166 | in {content} of card "mechanized_20mm_flak_38_hero(ger_ss)"; also under ger/v1; cards sdkfz251_1, hero_ss_2cmflak(ger_ss)
 {"sdkfz251_1" "SdKfz 251/1"}
-; [vanilla] card "hero3(ger)" cost 2 lvl 1 | soldiers vehicle_supporter x3 | vehicles sdkfz303 x3 | tags all hero 44 45 43 42 | units/ger/vehicles_44.set:150 | in {content} of card "hero3(ger)"
+; [vanilla] card "goliath_hero(ger)" cost 2 lvl 1 | soldiers vehicle_supporter x3 | vehicles sdkfz303 x3 | tags all hero 44 45 43 42 | units/ger/vehicles_44.set:150 | in {content} of card "goliath_hero(ger)"
 {"sdkfz303" "SdKfz 303 'Goliath'"}
 ; [vanilla] card "sdkfz4" cost 650 lvl 1 | soldiers tankman x2, tankman2 | tags artillery heavyart rocket 44 45 | units/ger/vehicles_44.set:87 | also under ger_ss/v22; cards sdkfz4, sdkfz4_ss(ger_ss)
 {"sdkfz4" "Panzerwerfer"}
@@ -392,9 +392,9 @@
 {"sgrw42" "sGrW 34 mortar"}
 ; [vanilla] no buy-list card names this key
 {"steam_locomotive" "Locomotive"}
-; [vanilla] card "hero6(ger)" cost 5 lvl 1 | soldiers tankman x4, tankman2 | vehicles stuh42 | tags all hero 44 45 43 | units/ger/vehicles_44.set:164 | in {content} of card "hero6(ger)"; also under ger/v2, ger_ss/v2; cards stuh42, stuh42_ss(ger_ss), hero6(ger); copy of stuh42 (with crew)
+; [vanilla] card "stuh_42_hero(ger)" cost 5 lvl 1 | soldiers tankman x4, tankman2 | vehicles stuh42 | tags all hero 44 45 43 | units/ger/vehicles_44.set:164 | in {content} of card "stuh_42_hero(ger)"; also under ger/v2, ger_ss/v2; cards stuh42, stuh42_ss(ger_ss), hero6(ger); copy of stuh42 (with crew)
 {"stuh42" "StuH 42"}
-; [vanilla] card "hero9(ger)" cost 14 lvl 1 | soldiers tankman x3, tankman2 | vehicles sturmtiger | tags artillery hero 44 45 | units/ger/vehicles_44.set:174 | in {content} of card "hero9(ger)"; copy of sturmtiger (with crew)
+; [vanilla] card "sturmtiger_hero(ger)" cost 14 lvl 1 | soldiers tankman x3, tankman2 | vehicles sturmtiger | tags artillery hero 44 45 | units/ger/vehicles_44.set:174 | in {content} of card "sturmtiger_hero(ger)"; copy of sturmtiger (with crew)
 {"sturmtiger" "Sturmtiger"}
 ; [vanilla] card "su122" cost 550 lvl 1 | soldiers tankman x3, tankman2 | tags artillery all 44 45 43 42 | units/rus/vehicles_44-45.set:47 | also under rus_guard/v2; cards su122, su122_guard(rus_guard)
 {"su122" "SU-122"}
@@ -410,9 +410,9 @@
 {"t26" "T-26"}
 ; [vanilla] no buy-list card names this key
 {"t29" "T29"}
-; [vanilla] card "hero_stalins_gamble(rus)" cost 4 lvl 1 | soldiers tankman x2, tankman2 x2 | vehicles t60, t70 | tags all hero 44 45 | units/rus/vehicles_44-45.set:128 | in {content} of card "hero_stalins_gamble(rus)"; also under rus/v3, rus_guard/v3; cards t60, t60_guard(rus_guard), hero_stalins_gamble(rus)
+; [vanilla] card "stalins_gamble_hero(rus)" cost 4 lvl 1 | soldiers tankman x2, tankman2 x2 | vehicles t60, t70 | tags all hero 44 45 | units/rus/vehicles_44-45.set:128 | in {content} of card "stalins_gamble_hero(rus)"; also under rus/v3, rus_guard/v3; cards t60, t60_guard(rus_guard), hero_stalins_gamble(rus)
 {"t60" "T-60"}
-; [vanilla] card "hero_stalins_gamble(rus)" cost 4 lvl 1 | soldiers tankman x2, tankman2 x2 | vehicles t60, t70 | tags all hero 44 45 | units/rus/vehicles_44-45.set:128 | in {content} of card "hero_stalins_gamble(rus)"; also under rus/v3; cards t70, hero_stalins_gamble(rus)
+; [vanilla] card "stalins_gamble_hero(rus)" cost 4 lvl 1 | soldiers tankman x2, tankman2 x2 | vehicles t60, t70 | tags all hero 44 45 | units/rus/vehicles_44-45.set:128 | in {content} of card "stalins_gamble_hero(rus)"; also under rus/v3; cards t70, hero_stalins_gamble(rus)
 {"t70" "T-70"}
 ; [vanilla] card "t90_75m" cost 270 lvl 1 | soldiers vehicle_supporter x2 | tags all canonn heavycan 42 43 44 45 | units/jap/vehicles_all.set:33 | cards t90_75m, t90_75m_towed
 {"t90_75m" "75mm Type 90"}
@@ -452,7 +452,7 @@
 {"type94" "Type 94 mortar"}
 ; [vanilla] card "type97" cost 65 lvl 1 | soldiers vehicle_supporter x2 | tags all 42 43 44 45 inf_only | units/jap/vehicles_all.set:8
 {"type97" "Type 97"}
-; [vanilla] card "heronew3(jap)" cost 4 lvl 1 | soldiers vehicle_supporter x2, tankman2 | vehicles type_97_150mm | tags all hero 42 43 44 45 mortar | units/jap/vehicles_all.set:149 | in {content} of card "heronew3(jap)"; also under jap/v22; cards type_97_150mm, heronew3(jap); copy of type_97_150mm (with crew)
+; [vanilla] card "type_97_mortar_hero(jap)" cost 4 lvl 1 | soldiers vehicle_supporter x2, tankman2 | vehicles type_97_150mm | tags all hero 42 43 44 45 mortar | units/jap/vehicles_all.set:149 | in {content} of card "type_97_mortar_hero(jap)"; also under jap/v22; cards type_97_150mm, heronew3(jap); copy of type_97_150mm (with crew)
 {"type_97_150mm" "150mm Type 97 mortar"}
 ; [vanilla] no buy-list card names this key
 {"universal" "Universal-1"}

@@ -129,24 +129,26 @@
 
 ;°°°Button Hero°°°
 
-("unit_vehicle_members_sided" side(eng) name(hero2) vehicle1(dodge) member1(saper2:3) member2(saper3:3) charge(120) tags(all hero 41 42 43 44 45) group(h1) button(hero) level(1) cost(1.0) fore(-0.5))
-("unit_vehicle_members_sided" side(eng) name(hero_wasp) vehicle1(wasp) member1(vehicle_supporter:2) member2(saper3:0) charge(120) tags(all hero 41 42 43 44 45) group(h2) button(hero) level(1) cost(2.0) fore(-0.5))
+;{price {rule hero_squad} {paid "sp"} {cost 1} {add "truck"} {add_price 16} {members 114}}
+("unit_vehicle_members_sided" side(eng) name(royal_engineers_hero) vehicle1(dodge) member1(saper2:3) member2(saper3:3) charge(120) tags(all hero 41 42 43 44 45) group(h1) button(hero) level(1) cost(1.0) fore(-0.5))
+("unit_vehicle_members_sided" side(eng) name(universal_carrier_wasp_hero) vehicle1(wasp) member1(vehicle_supporter:2) member2(saper3:0) charge(120) tags(all hero 41 42 43 44 45) group(h2) button(hero) level(1) cost(2.0) fore(-0.5))
 
-("unit_vehicle_members_sided" side(eng) name(hero_staghound_e1) vehicle1(staghound_e1) member1(tankman:3) member2(tankman2:1) charge(300) tags(all hero 44 45) group(h22) button(hero) level(1) cost(4.0) fore(-0.5))
+("unit_vehicle_members_sided" side(eng) name(staghound_mk_iii_hero) vehicle1(staghound_e1) member1(tankman:3) member2(tankman2:1) charge(300) tags(all hero 44 45) group(h22) button(hero) level(1) cost(4.0) fore(-0.5))
 ; [removed - unit not in 1.30.10] {"heronew3_eng"	    ("v1" c(600) c1(m4a4_tulip)	t(all hero 45) s(eng) n1(tankman:4) n2(tankman2:1) g(h5) b(hero)) {level 1} {cost 5.0} {fore -0.5}}
-("unit_vehicle_members_sided" side(eng) name(heronew2) vehicle1(cromwell_mk_vi) member1(tankman:3) member2(tankman2:1) charge(480) tags(all hero 44 45) group(h23) button(hero) level(1) cost(4.0) fore(-0.5))
-("unit_vehicle_members_sided" side(eng) name(hero8) vehicle1(churchill_avre) member1(tankman:3) member2(tankman2:1) charge(720) tags(all hero 44 45) group(h7) button(hero) level(1) cost(5.0) fore(-0.5))
-("squad_5" side(eng) name(hero_eng_para) member1(para_cpl:3) member2(para_2ic:3) member3(para2:9) member4(para4:12) member5(para5:3) charge(330) tags(all hero 40 41 42 43 44 45) group(h3) button(hero) level(1) cost(6) fore(-0.5))
-("unit_vehicle_members_sided" side(eng) name(hero6) vehicle1(churchill_crocodile) member1(tankman:3) member2(tankman2:1) charge(600) tags(all hero 44 45) group(h4) button(hero) level(1) cost(7.0) fore(-0.5))
+("unit_vehicle_members_sided" side(eng) name(cromwell_mk_vi_hero) vehicle1(cromwell_mk_vi) member1(tankman:3) member2(tankman2:1) charge(480) tags(all hero 44 45) group(h23) button(hero) level(1) cost(4.0) fore(-0.5))
+("unit_vehicle_members_sided" side(eng) name(churchill_avre_hero) vehicle1(churchill_avre) member1(tankman:3) member2(tankman2:1) charge(720) tags(all hero 44 45) group(h7) button(hero) level(1) cost(5.0) fore(-0.5))
+;{price {rule hero_squad} {paid "sp"} {cost 6} {members 666.36} {note "no breed file, not in the sum: eng/para5"}}
+("squad_5" side(eng) name(paratrooper_platoon_hero) member1(para_cpl:3) member2(para_2ic:3) member3(para2:9) member4(para4:12) member5(para5:3) charge(330) tags(all hero 40 41 42 43 44 45) group(h3) button(hero) level(1) cost(6) fore(-0.5))
+("unit_vehicle_members_sided" side(eng) name(churchill_crocodile_hero) vehicle1(churchill_crocodile) member1(tankman:3) member2(tankman2:1) charge(600) tags(all hero 44 45) group(h4) button(hero) level(1) cost(7.0) fore(-0.5))
 
 
-("unit_two_vehicles_members_sided" side(eng) name(hero7) vehicle1(pdr25_vet) member1(vehicle_supporter:2) member2(tankman2:0) charge(720) tags(all hero artillery 40 41 42 43 44 45) group(h6) button(hero) level(1) cost(7.0) fore(-0.5))
-("unit_vehicle_members_sided" side(eng) name(hero_firefly) vehicle1(m4a4_firefly_tulip) member1(vet_tankman:4) member2(vet_tankman2:1) charge(720) tags(all hero 44 45) group(h9) button(hero) level(1) cost(10.0) fore(-0.5))
+("unit_two_vehicles_members_sided" side(eng) name(royal_artillery_hero) vehicle1(pdr25_vet) member1(vehicle_supporter:2) member2(tankman2:0) charge(720) tags(all hero artillery 40 41 42 43 44 45) group(h6) button(hero) level(1) cost(7.0) fore(-0.5))
+("unit_vehicle_members_sided" side(eng) name(veteran_m4a4_firefly_hero) vehicle1(m4a4_firefly_tulip) member1(vet_tankman:4) member2(vet_tankman2:1) charge(720) tags(all hero 44 45) group(h9) button(hero) level(1) cost(10.0) fore(-0.5))
 ; [removed - unit not in 1.30.10] {"hero9_eng"        ("v1" c(1080) c1(black_prince)  t(all postwar hero) s(eng) n1(tankman:3) n2(tankman2:1) g(h8) b(hero)) {level 1} {cost 14.0} {fore -0.5}}
-("unit_two_vehicles_members_sided" side(eng) name(hero_churchill) vehicle1(churchill_mk_vii) member1(tankman:3) member2(tankman2:1) charge(650) tags(all 44 45 hero) group(h10) button(hero) level(1) cost(11.0) fore(-0.5))
+("unit_two_vehicles_members_sided" side(eng) name(three_heavy_infantry_tanks_hero) vehicle1(churchill_mk_vii) member1(tankman:3) member2(tankman2:1) charge(650) tags(all 44 45 hero) group(h10) button(hero) level(1) cost(11.0) fore(-0.5))
 
-;{"hero1(eng)"       ("i1" c(120)		t(all hero) s(eng) n1(scout:1) g(h1) b(hero)) {level 1} {cost 1.0} {fore -0.5}}
-;{"heronew1(eng)"    ("i3" c(120)		t(all hero) s(eng) n1(rifle3:4) n2(smg3:3) n3(mgun2:1) g(h1) b(hero)) {level 1} {cost 1.0} {fore -0.5}}
-;{"hero3(eng)"       ("i3" c(240)		t(all hero) s(eng) n1(elite4:4) n2(elite5:5) n3(elite6:1) g(h2) b(hero)) {level 1} {cost 2.0} {fore -0.5}}
-;{"hero4(eng)"       ("v4" c(360) c1(m3_eng) 	t(all hero) s(eng) n1(elite:5) n2(elite2:2) n3(elite3:2) n4(elite_at:1) g(h2) b(hero)) {level 1} {cost 3.0} {fore -0.5}}
-;{"hero5(eng)"       ("i2" c(480)		t(all hero) s(eng) n1(radioman:1) n2(smg:2) g(h3) b(hero)) {level 1} {cost 4.0} {fore -0.5}}
+;{"canadian_scout_sniper_hero(eng)"       ("i1" c(120)		t(all hero) s(eng) n1(scout:1) g(h1) b(hero)) {level 1} {cost 1.0} {fore -0.5}}
+;{"black_watch_hero(eng)"    ("i3" c(120)		t(all hero) s(eng) n1(rifle3:4) n2(smg3:3) n3(mgun2:1) g(h1) b(hero)) {level 1} {cost 1.0} {fore -0.5}}
+;{"9th_division_squad_hero(eng)"       ("i3" c(240)		t(all hero) s(eng) n1(elite4:4) n2(elite5:5) n3(elite6:1) g(h2) b(hero)) {level 1} {cost 2.0} {fore -0.5}}
+;{"royal_commandos_hero(eng)"       ("v4" c(360) c1(m3_eng) 	t(all hero) s(eng) n1(elite:5) n2(elite2:2) n3(elite3:2) n4(elite_at:1) g(h2) b(hero)) {level 1} {cost 3.0} {fore -0.5}}
+;{"radio_operator_hero(eng)"       ("i2" c(480)		t(all hero) s(eng) n1(radioman:1) n2(smg:2) g(h3) b(hero)) {level 1} {cost 4.0} {fore -0.5}}

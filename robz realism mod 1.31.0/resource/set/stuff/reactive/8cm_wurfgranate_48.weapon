@@ -8,7 +8,8 @@
 	{recoveryTime 0.35}
 	{aimtype direct}
 
-	{gravity 3}
+	{gravity 25.23}	; keeps the arc of speed 100 gravity 3
+	{speed 290}	; real muzzle velocity, m/s (was 100 from the pattern)
 	{burst {min 16} {noaiming}}
 	{spreading
 		{SpreadRadius 22}

@@ -1645,7 +1645,7 @@
 (define "range_small_howitzer"
 	{spreading 1
 		{SpreadPower	1}
-		{SpreadYadjust	0.5}
+		{SpreadYadjust	0}	; was 0.5: tilted every shot up by 0.5 degrees (2026-11-28)
 	}
 	("accuracy_howitzer")
 	("caliber_howitzer")
@@ -1681,7 +1681,7 @@
 (define "range_medium_howitzer"
 	{spreading 1
 		{SpreadPower	1}
-		{SpreadYadjust	0.5}
+		{SpreadYadjust	0}	; was 0.5: tilted every shot up by 0.5 degrees (2026-11-28)
 	}
 	("accuracy_howitzer")
 	("caliber_howitzer")
@@ -1716,7 +1716,7 @@
 (define "range_medium_howitzer_us_vet"
 	{spreading 1
 		{SpreadPower	0.9}
-		{SpreadYadjust	0.5}
+		{SpreadYadjust	0}	; was 0.5: tilted every shot up by 0.5 degrees (2026-11-28)
 	}
 	("accuracy_howitzer")
 	("caliber_howitzer")
@@ -1751,7 +1751,7 @@
 (define "range_heavy_howitzer"
 	{spreading 1
 		{SpreadPower	1}
-		{SpreadYadjust	0.5}
+		{SpreadYadjust	0}	; was 0.5: tilted every shot up by 0.5 degrees (2026-11-28)
 	}
 	("accuracy_howitzer")
 	("caliber_howitzer")
@@ -1813,7 +1813,7 @@
 (define "range_heavy_howitzer_us_vet"
 	{spreading 1
 		{SpreadPower	0.9}
-		{SpreadYadjust	0.5}
+		{SpreadYadjust	0}	; was 0.5: tilted every shot up by 0.5 degrees (2026-11-28)
 	}
 	("accuracy_howitzer")
 	("caliber_howitzer")

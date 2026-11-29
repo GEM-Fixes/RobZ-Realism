@@ -15,6 +15,9 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 
 ## Topics (newest first)
 
+0u. 17 cm Kanone and 21 cm Moerser: barrel tube in line with the shot (2026-11-28)
+0t. Howitzer presets: the fixed upward tilt of every shot removed (2026-11-28)
+0r. Rockets and launchers at their real muzzle velocity, three weapon fixes, PIAT arc (2026-11-28)
 0s. Launch below 45 degrees for the units that hit the sky box (2026-11-28)
 0g. Gravity of the direct barrage guns (2026-11-28)
 0. Owner rulings of 2026-11-28: prices, veteran rifles, SS ranks, sequences, officer cards, year folder pilot
@@ -26,6 +29,134 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0u. 17 cm Kanone and 21 cm Moerser: barrel tube in line with the shot
+
+Owner order of 2026-11-28: "fix 1 and 2"; this is cause 1 of notes/robz-gunaxis.md, section "The 17 cm Kanone on the Moerser model". A change to how the model looks, no value of a weapon changed. Not run in the game.
+
+| unit (file) | field | old -> new | why | undo tag |
+|---|---|---|---|---|
+| 17 cm Kanone 18 and 21 cm Moerser 18, shared model (`entity/-vehicle/cannon/morser18/morser.mdl`) | `gun` bone matrix; its children `foresight1`, `fx_210invers`, `visor`; volumes `gun2`, `gun`, `gunback` | yaw of 0.00115 rad (0.066 deg) in `gun`, undone by the children -> `gun` square, children without the counter turn, positions recomputed | Measured on the mesh: the front tube pointed 0.0659 deg (+-0.0001) to the side of the shot line, 0.44 m at 380 m and 0.87 m at 760 m. After the change 0.0001 deg. The shot line (`foresight1` in the world) and every volume stay where they were (moved less than 5e-7 units). | gunline-20261128 |
+| same model (`recoil.anm`, `gun_r.anm`) | keys of the `gun` bone (17 and 6) | re-keyed with the same correction | Without it the tube would jump by 0.066 deg when the animation plays. Every other bone and every volume stays within 3.4e-5 units through all frames. The files grew (954 -> 1134 and 314 -> 362 bytes): every `gun` key now carries its rotation. | gunline-20261128 |
+
+Trade-off: the rear jacket of `gun.ply` was exported square and now sits 0.066 deg off in yaw; the kink between jacket and tube is the same size as before and now sits on the rear part. The cradle keeps a pitch of 0.066 deg.
+Check: tools/gunaxis shows miss 0 and the same flags for both weapons of both defs before and after.
+
+## 0t. Howitzer presets: the fixed upward tilt of every shot removed
+
+Owner order of 2026-11-28: "fix 1 and 2" of the three causes in notes/robz-gunaxis.md, section "The 17 cm Kanone on the Moerser model". This is cause 2. Not run in the game.
+
+| unit (weapon file) | field | old -> new | why | undo tag |
+|---|---|---|---|---|
+| 38 weapons on the five presets `range_small_howitzer`, `range_medium_howitzer`, `range_medium_howitzer_us_vet`, `range_heavy_howitzer`, `range_heavy_howitzer_us_vet` (`set/stuff/gun/.presets`) | `SpreadYadjust` in `{spreading}` | 0.5 -> 0 | The engine tilts every shot up by this angle on top of the aim solution (game/entity/eWeaponShooterBullet.cpp:441); it is a constant offset, not a random one, so every shell landed long of the aim point. The stock game has the same 0.5 in its two howitzer presets. | spreadtilt-20261128 |
+
+Size of the old offset on flat ground, from range proportional to sin(2 x launch angle) [computed, not measured]: 17 cm Kanone 5.8 m long at 760 m (launch 32.9 deg) and 10 m long at 380 m (16.5 deg); 21 cm Moerser 1.6 m long at 560 m (40.1 deg) and 5.8 m long at 280 m (20.0 deg). The lower the launch angle, the larger the offset; at exactly 45 degrees it is nil.
+
+Weapons on these presets: 105mm_l31, 105mm_m2a1, 105mm_m2a1_vet, 105mm_type91, 114mm_bl45, 122mm_m30, 149mm_obice, 150mm_sfh18, 150mm_sig33a, 150mm_sig33_2, 150mm_type38_2, 150mm_type96, 150mm_type_89, 152mm_bl6, 152mm_d1, 152mm_ml20, 155mm_c17s, 155mm_gpf, 155mm_longtom, 155mm_longtom_vet, 155mm_m114, 155mm_m114_vet, 155mm_m12, 155mm_m12_vet, 170mm_kanone_18, 183mm_bl72, 203mm_gun, 203mm_m115, 203mm_m115_vet, 210mm_gun, 210mm_mrs18, 280mm_gun, 600mm_gun, 75mm_leig18_2, 76mm_m43_2, 88mm_oqfmk2, m149_40, skoda_75mm_gebirgskanone_2.
+
+Not changed: the size and shape of the random spread (`SpreadPower`, the accuracy curves). No weapon in the mod sets `SpreadXYRatio`, so the pattern stays round.
+
+## 0r. Rockets and launchers at their real muzzle velocity, three weapon fixes, PIAT arc
+
+Owner order of 2026-11-28: "Fix the 3. Drop the unused. Give rockets their real muzzle velocity speed, adjust gravity as needed to keep the scale. Except reduce the piat arc by say half the difference in arc between it and the bazooka". Not run in the game.
+
+How the gravity was set: the range at 45 degrees is speed x speed / (9.82 x gravity). With gravity multiplied by (new speed / old speed) squared that range, the launch angle to every distance and the top of the arc stay exactly what they were; only the flight time changes (a Katyusha salvo now lands after about 1.2 s, before about 4.2 s). No `range` value changed for a rocket or a launcher.
+
+### Rocket launchers (group `rocket`)
+
+| unit (weapon file) | field | old -> new | why | undo tag |
+|---|---|---|---|---|
+| Sturmtiger 38 cm RW 61 (`set/stuff/reactive/380mm_rw61.weapon`) | speed | 100 -> 250 | real muzzle velocity | rocketmv-20261128 |
+| Sturmtiger 38 cm RW 61 (`set/stuff/reactive/380mm_rw61.weapon`) | gravity | 1.5 -> 9.375 | scaled by (new speed / old speed)^2, same arc | rocketmv-20261128 |
+| Sturmtiger 38 cm RW 61 (second file) (`set/stuff/reactive/380mm_rw61_2.weapon`) | speed | 100 -> 250 | real muzzle velocity | rocketmv-20261128 |
+| Sturmtiger 38 cm RW 61 (second file) (`set/stuff/reactive/380mm_rw61_2.weapon`) | gravity | 3 -> 18.75 | scaled by (new speed / old speed)^2, same arc | rocketmv-20261128 |
+| 8 cm Raketen-Vielfachwerfer (`set/stuff/reactive/8cm_wurfgranate_48.weapon`) | speed | 100 -> 290 | real muzzle velocity | rocketmv-20261128 |
+| 8 cm Raketen-Vielfachwerfer (`set/stuff/reactive/8cm_wurfgranate_48.weapon`) | gravity | 3 -> 25.23 | scaled by (new speed / old speed)^2, same arc | rocketmv-20261128 |
+| BM-31-12 (`set/stuff/reactive/bm31.weapon`) | speed | 100 -> 245 | real muzzle velocity | rocketmv-20261128 |
+| BM-31-12 (`set/stuff/reactive/bm31.weapon`) | gravity | 3 -> 18.0075 | scaled by (new speed / old speed)^2, same arc | rocketmv-20261128 |
+| BM-8-24 (`set/stuff/reactive/bm8.weapon`) | speed | 100 -> 315 | real muzzle velocity | rocketmv-20261128 |
+| BM-8-24 (`set/stuff/reactive/bm8.weapon`) | gravity | 3 -> 29.7675 | scaled by (new speed / old speed)^2, same arc | rocketmv-20261128 |
+| BM-8-48 (`set/stuff/reactive/bm8_48.weapon`) | speed | 100 -> 315 | real muzzle velocity | rocketmv-20261128 |
+| BM-8-48 (`set/stuff/reactive/bm8_48.weapon`) | gravity | 3 -> 29.7675 | scaled by (new speed / old speed)^2, same arc | rocketmv-20261128 |
+| T34 Calliope (`set/stuff/reactive/calliope.weapon`) | speed | 100 -> 270 | real muzzle velocity | rocketmv-20261128 |
+| T34 Calliope (`set/stuff/reactive/calliope.weapon`) | gravity | 2.5 -> 21.87 | group value 3, then scaled to keep the arc | rocketmv-20261128 |
+| BM-13 Katyusha (`set/stuff/reactive/katusha.weapon`) | speed | 100 -> 355 | real muzzle velocity | rocketmv-20261128 |
+| BM-13 Katyusha (`set/stuff/reactive/katusha.weapon`) | gravity | 3 -> 37.8075 | scaled by (new speed / old speed)^2, same arc | rocketmv-20261128 |
+| Land Mattress (`set/stuff/reactive/lm.weapon`) | speed | 100 -> 353 | real muzzle velocity | rocketmv-20261128 |
+| Land Mattress (`set/stuff/reactive/lm.weapon`) | gravity | 3 -> 37.3827 | scaled by (new speed / old speed)^2, same arc | rocketmv-20261128 |
+| Wurfrahmen 40 on np_sdkfz251_1w (`set/stuff/reactive/nebel.weapon`) | speed | 100 -> 145 | real muzzle velocity | rocketmv-20261128 |
+| Wurfrahmen 40 on np_sdkfz251_1w (`set/stuff/reactive/nebel.weapon`) | gravity | 3.5 -> 6.3075 | group value 3, then scaled to keep the arc | rocketmv-20261128 |
+| 15 cm Nebelwerfer 41 (`set/stuff/reactive/nebel41.weapon`) | speed | 100 -> 342 | real muzzle velocity | rocketmv-20261128 |
+| 15 cm Nebelwerfer 41 (`set/stuff/reactive/nebel41.weapon`) | gravity | 3 -> 35.0892 | scaled by (new speed / old speed)^2, same arc | rocketmv-20261128 |
+| 21 cm Nebelwerfer 42 (`set/stuff/reactive/nebel42.weapon`) | speed | 100 -> 320 | real muzzle velocity | rocketmv-20261128 |
+| 21 cm Nebelwerfer 42 (`set/stuff/reactive/nebel42.weapon`) | gravity | 3 -> 30.72 | scaled by (new speed / old speed)^2, same arc | rocketmv-20261128 |
+| Panzerwerfer 42 (`set/stuff/reactive/panzerwerfer42.weapon`) | speed | 100 -> 342 | real muzzle velocity | rocketmv-20261128 |
+| Panzerwerfer 42 (`set/stuff/reactive/panzerwerfer42.weapon`) | gravity | 3 -> 35.0892 | scaled by (new speed / old speed)^2, same arc | rocketmv-20261128 |
+| schweres Wurfgeraet 41 (`set/stuff/reactive/swg41.weapon`) | speed | 100 -> 145 | real muzzle velocity | rocketmv-20261128 |
+| schweres Wurfgeraet 41 (`set/stuff/reactive/swg41.weapon`) | gravity | 3 -> 6.3075 | scaled by (new speed / old speed)^2, same arc | rocketmv-20261128 |
+| Wurfrahmen 40 (sdkfz251_1_stuka) (`set/stuff/reactive/wurfrahmen40.weapon`) | speed | 100 -> 145 | real muzzle velocity | rocketmv-20261128 |
+| Wurfrahmen 40 (sdkfz251_1_stuka) (`set/stuff/reactive/wurfrahmen40.weapon`) | gravity | 3 -> 6.3075 | scaled by (new speed / old speed)^2, same arc | rocketmv-20261128 |
+| Type 4 20 cm rocket (`set/stuff/reactive/t4_20cm.weapon`) | speed | 60 -> 175 | real muzzle velocity | rocketmv-20261128 |
+| Type 4 20 cm rocket (`set/stuff/reactive/t4_20cm.weapon`) | gravity | 1.25 -> 10.6337 | scaled by (new speed / old speed)^2, same arc | rocketmv-20261128 |
+| Type 4 20 cm rocket (elite) (`set/stuff/reactive/t4_20cm_elite.weapon`) | speed | 60 -> 175 | real muzzle velocity | rocketmv-20261128 |
+| Type 4 20 cm rocket (elite) (`set/stuff/reactive/t4_20cm_elite.weapon`) | gravity | 1.25 -> 10.6337 | scaled by (new speed / old speed)^2, same arc | rocketmv-20261128 |
+| Tulip rockets (RP-3) (`set/stuff/reactive/tulip.weapon`) | speed | 200 -> 230 | real muzzle velocity | rocketmv-20261128 |
+| Tulip rockets (RP-3) (`set/stuff/reactive/tulip.weapon`) | gravity | 3 -> 3.9675 | scaled by (new speed / old speed)^2, same arc | rocketmv-20261128 |
+| Tulip rockets (RP-3), second file (`set/stuff/reactive/tulip1.weapon`) | speed | 200 -> 230 | real muzzle velocity | rocketmv-20261128 |
+| Tulip rockets (RP-3), second file (`set/stuff/reactive/tulip1.weapon`) | gravity | 3 -> 3.9675 | scaled by (new speed / old speed)^2, same arc | rocketmv-20261128 |
+
+calliope and nebel had a gravity off the group value (2.5 and 3.5 against 3); they were first put on 3 and then scaled like the others. Both ranges stay (280 and 250).
+
+### Anti-tank launchers (group `at_launcher`)
+
+| unit (weapon file) | field | old -> new | why | undo tag |
+|---|---|---|---|---|
+| Bazooka (bazooka_m9 and doublebazooka follow) (`set/stuff/bazooka/bazooka.weapon`) | speed | 105 -> 81 | real muzzle velocity | rocketmv-20261128 |
+| Bazooka (bazooka_m9 and doublebazooka follow) (`set/stuff/bazooka/bazooka.weapon`) | gravity | 1 -> 0.5951 | scaled by (new speed / old speed)^2, same arc | rocketmv-20261128 |
+| Panzerschreck (`set/stuff/bazooka/panzershreck.weapon`) | speed | 130 -> 110 | real muzzle velocity | rocketmv-20261128 |
+| Panzerschreck (`set/stuff/bazooka/panzershreck.weapon`) | gravity | 1 -> 0.716 | scaled by (new speed / old speed)^2, same arc | rocketmv-20261128 |
+| Raketenwerfer 43 (`set/stuff/bazooka/raketenwerfer43.weapon`) | speed | 130 -> 140 | real muzzle velocity | rocketmv-20261128 |
+| Raketenwerfer 43 (`set/stuff/bazooka/raketenwerfer43.weapon`) | gravity | 1 -> 1.1598 | scaled by (new speed / old speed)^2, same arc | rocketmv-20261128 |
+| Type 4 70 mm AT launcher (`set/stuff/bazooka/type_4at.weapon`) | speed | 120 -> 160 | real muzzle velocity | rocketmv-20261128 |
+| Type 4 70 mm AT launcher (`set/stuff/bazooka/type_4at.weapon`) | gravity | 1 -> 1.7778 | scaled by (new speed / old speed)^2, same arc | rocketmv-20261128 |
+| Faustpatrone 30 (`set/stuff/bazooka/faustpatrone_30.weapon`) | speed | 30 -> 28 | real muzzle velocity | rocketmv-20261128 |
+| Faustpatrone 30 (`set/stuff/bazooka/faustpatrone_30.weapon`) | gravity | 0.8 -> 0.6969 | scaled by (new speed / old speed)^2, same arc | rocketmv-20261128 |
+| PIAT, a new file in the mod, a copy of the stock file (`set/stuff/bazooka/piatrocket.weapon`) | gravity | 2.5 -> 1.5246 | arc lowered by half the difference to the bazooka | none: delete the new file (the stock file then loads again) |
+
+Not changed, the speed already is the real value: panzerfaust_30 (30), panzerfaust_60 (45), panzerfaust (60), m18recoilless (370).
+PIAT: the mod had no file for it, the game loaded the stock `piatrocket.weapon` (speed 76, the real value, gravity 2.5) on top of the mod's `rpg_weapon.pattern` (range 75). Its launch angle at 75 m was 9.29 degrees against 1.92 for the bazooka; the new gravity gives 5.60 degrees, the middle of the two. The top of the arc at 75 m goes from 3.1 m to 1.8 m.
+
+### Zrinyi II gun
+
+| unit (weapon file) | field | old -> new | why | undo tag |
+|---|---|---|---|---|
+| Zrinyi II gun (`set/stuff/gun/105mm_40_43m`) | range | 220 240 -> 190 190 | the file was the 10.5 cm K 18; real howitzer 448 m/s | rocketmv-20261128 |
+| Zrinyi II gun (`set/stuff/gun/105mm_40_43m`) | speed | 835 -> 448 | the file was the 10.5 cm K 18; real howitzer 448 m/s | rocketmv-20261128 |
+| Zrinyi II gun (`set/stuff/gun/105mm_40_43m`) | projectileDamage | 150 -> 78 | the file was the 10.5 cm K 18; real howitzer 448 m/s | rocketmv-20261128 |
+| Zrinyi II gun (`set/stuff/gun/105mm_40_43m`) | armour piercing table | damage_215 at20(206) at100(179) at170(156) at215(136) at250(118) -> damage a(78) b(73) c(67) d(62) e(57) | the file was the 10.5 cm K 18; real howitzer 448 m/s | rocketmv-20261128 |
+| Zrinyi II gun (`set/stuff/gun/105mm_40_43m`) | apcr | damage a(91) b(77) c(66) d(55) e(46) -> range 140 140, base table | the file was the 10.5 cm K 18; real howitzer 448 m/s | rocketmv-20261128 |
+| Zrinyi II gun (`set/stuff/gun/105mm_40_43m`) | heat | damage 110 to 200 m, range 200 200 -> damage 110 to 190 m | the file was the 10.5 cm K 18; real howitzer 448 m/s | rocketmv-20261128 |
+| Zrinyi II gun (`set/stuff/gun/105mm_40_43m`) | fg | range 200 200 -> range 190 (base), gravity 10 from the accuracy preset | the file was the 10.5 cm K 18; real howitzer 448 m/s | rocketmv-20261128 |
+| Zrinyi II gun (`set/stuff/gun/105mm_40_43m`) | accuracy | accuracy_maximum -> accuracy_grazinghowitzer_high_anti_far | the file was the 10.5 cm K 18; real howitzer 448 m/s | rocketmv-20261128 |
+
+The file was a copy of `105mm_k18` (the 10.5 cm K 18 long gun: speed 835, 206 mm at 20 m). The real 105 mm MAVAG 40/43M is an L/20.5 howitzer at 448 m/s. The vehicle carries only high explosive (26) and HEAT (10) rounds, so the armour piercing rows matter only if another ammo is added. The damage values are those of `105mm_stuh42` [inferred: no source gives the penetration of the Hungarian shells]. The price of the Zrinyi II was not changed and may need a look.
+
+### Dropped
+
+- `set/stuff/reactive/nebel2.weapon`, `set/stuff/reactive/nebel3.weapon`: named only in two commented-out places of `np_sdkfz251_1w.def`, no unit fires them. Copies: undo tag unused-20261128.
+
+Sources:
+- 105 mm MAVAG 40/43M 448 m/s: https://en.wikipedia.org/wiki/105_mm_M%C3%81VAG_40/43M
+- M8 rocket (Calliope) 270 m/s: https://en.wikipedia.org/wiki/M8_(rocket)
+- 28/32 cm Wurfkoerper 145 m/s: https://en.wikipedia.org/wiki/28/32_cm_Nebelwerfer_41
+- M-8 rocket 315 m/s: https://ru.wikipedia.org/wiki/%D0%91%D0%9C-8-48
+- M-31 rocket 245 m/s: https://en.missilery.info/node/13310
+- Bazooka 265 ft/s (81 m/s): https://en.wikipedia.org/wiki/Bazooka
+- Raketenwerfer 43 140 m/s: https://en.wikipedia.org/wiki/8.8_cm_Raketenwerfer_43
+- Panzerschreck 110 m/s: https://en.wikipedia.org/wiki/Panzerschreck
+- Faustpatrone 28 m/s, Panzerfaust 30/60/100 at 30/45/60 m/s: https://en.wikipedia.org/wiki/Panzerfaust
+- PIAT 76 m/s: https://en.wikipedia.org/wiki/PIAT
+- the other rocket values: notes/robz-weapon-scales-real.tsv, column source
 
 ## 0s. Launch below 45 degrees for the units that hit the sky box
 

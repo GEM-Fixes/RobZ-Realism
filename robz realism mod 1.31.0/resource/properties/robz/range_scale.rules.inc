@@ -59,7 +59,7 @@
 		{uses "range_arty_lowarc_low" "range_arty_lowarc"}
 		{members "105mm_m4a3_2" "122mm_m30s_2" "128mm_pak44_2" "152mm_ml20a_2" "152mm_ml20a_2_vet" "75mm_dt_2" "75mm_dt_2_elite"
 			 "75mm_m2_2" "75mm_m3_2" "75mm_type41_2" "75mm_type90_2" "76mm_m1a2_2" "76mm_m7_2" "76mm_zis3_2" "76mm_zis3_2_vet"
-			 "88mm_flak18_2" "88mm_flak36_2" "88mm_flak36_2_vet" "88mm_flak37_2" "90mm_m3_m36_2" "90mm_m3_m36_2_vet" "90mm_m90_53_2"}
+			 "88mm_flak18_2" "88mm_flak36_2" "88mm_flak36_2_vet" "88mm_flak37_2" "90mm_m3_m36_2" "90mm_m3_m36_2_vet"}
 		{note "range 1/30 of the real max range, speed 0.33 x MV, gravity fitted to 45 deg, rounded to 10 m [V]"}
 		{exception "128mm_pak44_2" {why "sky box; gravity not fitted: 45-deg range 904 m vs file 800, range capped at 800 [V]; cap reason [I]"}}
 		{exception "75mm_dt_2" {why "range 1/25.9 vs class median 1/30.2: file range 440 vs group 380; speed_lowarc fed 680 (ZiS-3 HE) while the direct file uses 792; Resita HE MV not found [I]"}}
@@ -67,7 +67,6 @@
 		{exception "75mm_type41_2" {why "range 300 = 1/23.4 of 7022 m (1/30 would be 234); floor for a mountain gun or older data [I]"}}
 		{exception "75mm_type90_2" {why "sky box"}}
 		{exception "76mm_m7_2" {why "range 1/32.7, MV basis 800 not 853 [V]"}}
-		{exception "90mm_m90_53_2" {why "range 1/35.5: file range 490 vs group 580; gravity 12 not fitted (45-deg range 622 m vs file 490) [V values, I reason]"}}
 	}
 
 	; howitzers with adaptive ("curved") aim: launch angle = 45 deg x distance / default aim range
@@ -80,7 +79,7 @@
 		; range_light_howitzer and range_grazing_howitzer are direct-aim presets (tank and assault guns): group direct_lowvel
 		{uses "range_small_howitzer" "range_medium_howitzer" "range_medium_howitzer_us_vet" "range_heavy_howitzer" "range_heavy_howitzer_us_vet"}
 		{members "105mm_l31" "105mm_m2a1" "105mm_m2a1_vet" "105mm_type91" "114mm_bl45" "122mm_m30" "149mm_obice" "149mm_obice_vet"
-			 "150mm_sfh18" "150mm_type96" "150mm_type_89" "152mm_bl6" "152mm_d1" "152mm_ml20" "155mm_c17s" "155mm_gpf" "155mm_long"
+			 "150mm_sfh18" "150mm_type96" "150mm_type_89" "152mm_bl6" "152mm_d1" "152mm_ml20" "155mm_c17s" "155mm_gpf"
 			 "155mm_longtom" "155mm_longtom_vet" "155mm_m114" "155mm_m114_vet" "155mm_m12" "155mm_m12_vet" "170mm_kanone_18" "183mm_bl72"
 			 "203mm_gun" "203mm_m115" "203mm_m115_vet" "210mm_gun" "210mm_mrs18" "280mm_gun" "600mm_gun" "88mm_oqfmk2" "88mm_oqfmk2_vet"
 			 "m149_40"}
@@ -126,7 +125,7 @@
 
 	; crew mortars on the heavy line: 226.5 m + 12.33 m per real km
 	{group "mortar_heavy"
-		{title "real max range, crew mortars (curved aim) on the heavy-mortar line"}
+		{title "effective range of crew mortars (curved aim) against an area target, set from the real max range on the heavy-mortar line"}
 		{aim curved}
 		{range_offset 226.5}
 		{range_scale 0.01233}		; 12.33 game m per real km
@@ -144,29 +143,28 @@
 
 	; rocket launchers: 204 m + 14.6 m per real km
 	{group "rocket"
-		{title "real max range, rocket launchers on the rocket line"}
+		{title "effective range of rocket launchers against an area target, set from the real max range on the rocket line"}
 		{aim direct}
 		{range_offset 204}
 		{range_scale 0.0146}		; 14.6 game m per real km
-		{speed 100}
-		{gravity 3}
+		{speed_scale 1}
+		{gravity arc 100 3}
 		{round 5}
 		{reference "katusha"}
-		{members "380mm_rw61" "380mm_rw61_2" "8cm_wurfgranate_48" "bm31" "bm8" "bm8_48" "calliope" "katusha" "lm" "nebel" "nebel2"
-			 "nebel3" "nebel41" "nebel42" "panzerwerfer42" "swg41" "t4_20cm" "t4_20cm_elite" "tulip" "tulip1" "wurfrahmen40"}
-		{note "range 204 + 14.6 per real km, speed 100, gravity 3, rounded to 5 m [I]"}
-		{exception "380mm_rw61" {why "file range 180 vs group 285"}}
+		{members "380mm_rw61" "380mm_rw61_2" "8cm_wurfgranate_48" "bm31" "bm8" "bm8_48" "calliope" "katusha" "lm" "nebel" "nebel41" "nebel42" "panzerwerfer42" "swg41" "t4_20cm" "t4_20cm_elite" "tulip" "tulip1" "wurfrahmen40"}
+		{note "range 204 + 14.6 per real km, rounded to 5 m; speed = the real muzzle velocity; gravity keeps the arc that speed 100 with gravity 3 flew [I]"}
+		{exception "380mm_rw61" {gravity arc 100 1.5} {why "file range 180 vs group 285; arc of speed 100 gravity 1.5"}}
 		{exception "nebel42" {why "21 cm NbW 42 real 7.85 km but range 250 like the 28/32 cm frame (group 320) [I balance]"}}
-		{exception "t4_20cm" {why "file speed 60 vs group 100"}}
-		{exception "t4_20cm_elite" {why "file speed 60 vs group 100"}}
-		{exception "tulip" {why "RP-3 rails: speed 200, range 180 (group 100, 225) [V file, I reason]"}}
-		{exception "tulip1" {why "as tulip: speed 200, range 180 [V file, I reason]"}}
+		{exception "t4_20cm" {gravity arc 60 1.25} {why "arc of speed 60 gravity 1.25 (the file's old values)"}}
+		{exception "t4_20cm_elite" {gravity arc 60 1.25} {why "arc of speed 60 gravity 1.25 (the file's old values)"}}
+		{exception "tulip" {gravity arc 200 3} {why "RP-3 rails: range 180 (group 225), arc of speed 200 gravity 3 [V file, I reason]"}}
+		{exception "tulip1" {gravity arc 200 3} {why "RP-3 rails: range 180 (group 225), arc of speed 200 gravity 3 [V file, I reason]"}}
 	}
 
 	; ---------------------------------------------------------------- preset groups (fixed game ranges, no macro)
 
 	{group "direct_hv"
-		{title "direct fire range of high-velocity guns (a preset tier, not the real range)"}
+		{title "effective direct fire range against armour, high-velocity guns (a preset tier, about 1/8 of the real effective range)"}
 		{aim preset}
 		{tier "minimum" 170 "range_minimum"}
 		{tier "short" 190 "range_short"}
@@ -197,7 +195,7 @@
 	}
 
 	{group "aa_autocannon"
-		{title "AA and autocannon fire range (a preset tier)"}
+		{title "effective range against ground and low air targets, AA guns and autocannons (a preset tier)"}
 		{aim preset}
 		{tier "zenite" 160 "range_zenite"}
 		{tier "zenite long" 170 "range_zenite_long"}
@@ -212,7 +210,7 @@
 	}
 
 	{group "direct_lowvel"
-		{title "direct fire range of low-velocity guns and direct-aim howitzer files (a preset tier)"}
+		{title "effective direct fire range of low-velocity guns and direct-aim howitzer files (a preset tier)"}
 		{aim preset}
 		{tier "light howitzer" 180 "range_light_howitzer"}
 		{tier "grazing howitzer" 200 "range_grazing_howitzer"}
@@ -241,7 +239,7 @@
 	}
 
 	{group "mortar_light"
-		{title "fire range of light mortars and grenade-launcher items (a preset band)"}
+		{title "effective range of light mortars and grenade-launcher items (a preset band)"}
 		{aim preset}
 		{tier "crew light mortar (speed 220, gravity 6)" 130}
 		{tier "light items (speed 75)" 100 150}
@@ -256,7 +254,7 @@
 	}
 
 	{group "small_arms"
-		{title "small arms fire range by class (a preset tier)"}
+		{title "effective range against the typical target (a man, for an MG an area target), small arms by class (a preset tier)"}
 		{aim preset}
 		{tier "pistol" 55}
 		{tier "smg" 70}
@@ -304,24 +302,19 @@
 	}
 
 	{group "at_launcher"
-		{title "fire range of AT launchers (a preset tier)"}
+		{title "effective range against a tank, AT launchers (a preset tier)"}
 		{aim preset}
 		{tier "panzerfaust 30" 30}
 		{tier "panzerfaust 45" 45}
 		{tier "panzerfaust 60" 60}
 		{tier "launcher" 75}
 		{tier "launcher or recoilless (cap)" 90}
-		{members "bazooka" "bazooka_m9" "doublebazooka" "faustpatrone_30" "m18recoilless" "panzerfaust" "panzerfaust_30"
-			 "panzerfaust_60" "panzershreck" "raketenwerfer43" "type_4at"}
-		{note "panzerfaust 30/45/60, launchers 75, 90 the cap [I]"}
-		{exception "bazooka_m9" {why "speed 105 vs 81 (speed scale 1.30 vs class median 1.00) [I balance]"}}
-		{exception "panzerfaust_30" {why "speed 30 vs 45 (speed scale 0.67) [W disagree]"}}
-		{exception "panzershreck" {why "speed 130 vs 110 (speed scale 1.18) [I]"}}
-		{exception "type_4at" {why "speed 120 vs 160 (speed scale 0.75) [W thin]"}}
+		{members "bazooka" "bazooka_m9" "doublebazooka" "faustpatrone_30" "m18recoilless" "panzerfaust" "panzerfaust_30" "panzerfaust_60" "panzershreck" "piatrocket" "raketenwerfer43" "type_4at"}
+		{note "panzerfaust 30/45/60, launchers 75, 90 the cap; speed = the real muzzle velocity, gravity scaled by (new speed / old speed)^2 so the arc stays [I]"}
 	}
 
 	{group "grenade"
-		{title "throw or launch range of grenades (per item)"}
+		{title "effective throw or launch range of grenades (per item)"}
 		{aim preset}
 		{tier "thrown (per item)" 6 30}
 		{tier "smoke" 22 32}
@@ -334,7 +327,7 @@
 	}
 
 	{group "flame"
-		{title "fire range of flamethrowers"}
+		{title "effective fire range of flamethrowers"}
 		{aim preset}
 		{tier "portable" 35 40}
 		{tier "vehicle" 70 75}

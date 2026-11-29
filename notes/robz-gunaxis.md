@@ -271,6 +271,39 @@ Foresight found outside the place's link bone, so the place aims with another we
 | 2 | `{SpreadYadjust 0.5}` in `range_heavy_howitzer` (`set/stuff/gun/.presets`) lifts every shot by 0.5 deg. All 40 weapons on the `range_*_howitzer` presets have it; the game's own howitzers too. | 0.5 deg | lands 7.2 m long at 200 m, 4.1 m long at 560 m, 0.15 m short at 760 m | set `SpreadYadjust 0` in the presets (changes all 40 weapons) |
 | 3 | `recoil.anm` slides `gun_stand` (the parent of the elevation bone) 0.635 m straight back and `gun` 0.568 m along the bore. With the gun raised the two do not cancel: the cradle sits off the bore line during recoil. | 0.45 m at 45 deg, 0.35 m at 33 deg, 0.07 m at 6 deg | seen as a jump of the barrel, gone at the end of the animation | remove the `gun_stand` track from `recoil.anm` |
 
+State 2026-11-28: cause 2 is fixed (`SpreadYadjust` 0 in the five presets, BALANCE.md section 0t, undo tag spreadtilt-20261128, not run in the game). Causes 1 and 3 are not applied.
+
+What each cause does to the shell: only cause 2 moves the point of impact. Cause 1 does not: the aim bone `foresight1` undoes the yaw of `gun`, and the trial shots of tools/gunaxis land with a miss of 0 at 20, 380 and 760 m; the 0.87 m is where the barrel mesh points, not where the shell goes (0.066 deg is 8 mm over a 7 m barrel). Cause 3 is seen only while the recoil animation plays, after the shell has left.
+
+The figures of cause 2 in the table are from before the sky box workaround. With the far shots at 32.9 deg the old offset was, on flat ground [computed]: 5.8 m long at 760 m, 10 m long at 380 m (21 cm: 1.6 m at 560 m, 5.8 m at 280 m).
+
+State 2026-11-28, later: cause 1 is fixed too (BALANCE.md section 0u, undo tag gunline-20261128, not run in the game). The sentence above that cause 1 is not applied is out of date. Measured on `gun.ply` with circle fits of the tube rings: front tube 0.0659 deg (+-0.0001) off the shot line in yaw before, 0.0001 after; pitch 0.007 (+-0.0075). The gap does not change with elevation (the elevation axis is square to the shot line). The `barrelDeg` field of tools/gunaxis (1.51, now 1.49) is a fitting artefact: its fit takes in the recuperator and the breech.
+
+### What else separates cursor, barrel and shell (engine read 2026-11-28, sizes computed, not run in the game)
+
+The owner sees the difference between where the mouse aims and where the gun points. Apart from the 0.066 deg above there is no fixed offset in the chain. What the engine does:
+
+| What | Between | Size for the 17 cm | Code | Data key |
+|---|---|---|---|---|
+| Random spread: a point in a disk around the target, square to the arrival direction; the shell is launched through it, the barrel stays on the aim line | shell and barrel | typical 3 deg, worst 4.6 deg at 760 m (3.8 at 380 m) | game/entity/eWeaponShooterBullet.cpp:361-425 | radius table of `accuracy_howitzer` (22 m at 380 m, 26.5 m at 760 m), `zeroing_3` (x1 down to x0.6 after about 15 shots) |
+| The disk on the ground is stretched along the range by 1 / sin(descent angle). The sky box workaround flattened the shots | shell and aim point | 3.5 times at 380 m, 1.84 times at 760 m (1.41 at 45 deg) | :389 | `{range 1040 760}` |
+| Joint speed: the barrel lags the cursor; `{RestoreIKAfterAim}` puts the gun back to rest after aiming | barrel and cursor | carriage 5.7 deg/s, elevation 2.0 deg/s: about 16 s from rest to 32.9 deg | gem/anim/eBoneIK.cpp:439 | def `{bone "basis" {speed 0.002}}`, `gun_rot` 0.0007 |
+| Fire gate: fires when the barrel is within the tolerance and RelaxationTime has run; the residual does not reach the shell | barrel and cursor | 0.1 deg, 1.3 m at 760 m | game/entity/eWeaponAimer.cpp:164-181 | `AimingTolerance 0.1`, `RelaxationTime 2` |
+| Cursor pick in direct control: first hit of the camera ray (ground, tree, house, unit) | cursor and ground point | depends on the map | game/eGameControl.cpp:599-654 | none |
+| `hit.anm` rolls `stand` by up to 0.87 deg for 11 frames | barrel and cursor | up to 0.5 deg sideways at 32.9 deg elevation | gem/anim/eBone.cpp:653-661 | the animation |
+
+Ruled out in the code: a second pitch formula (barrel and shell share one solve, 45 deg x distance / the first `range` value; `{parameters "fg" {aimRange 760}}` does not reach it), the mirrored `basis` bone, a slope under the gun, a turn tolerance of the carriage. Needs a game run: while a burst is pending an AI range probe may overwrite the aim point (eWeaponAimer.cpp:703-705).
+
+### The green aim dot in direct control (engine read 2026-11-28, not run in the game)
+
+Owner, 2026-11-28: "when I'm aiming stationary the green dot for where the gun aims and the white dot where my mouse is are off".
+
+- The dot is the ground hit of a trial shot: `eAimState::Update` (game/entity/eAimState.cpp:99) calls `eBulletShooter::Shoot` (game/entity/eWeaponShooterBullet.cpp:264-278), which traces from the aim bone's position along the aim bone's world X axis at the aimer's launch speed and gravity; the trace is the exact parabola (game/entity/eAimTrace.cpp:150-154), cast in chords that stray at most 0.1 m. The dot is drawn at the 0.15 s average of that point (game/control/eGC_Manual.cpp:494-510). No spread and no `SpreadYadjust` enter it. The weapon is the one of the current place (game/entity/eActorWeaponry.cpp:159).
+- The aim solve for `aimtype adaptive` (game/entity/eWeaponAimers.cpp:234-258) takes the same origin, picks the pitch 45 deg x distance / first `range` value and solves the speed in closed form (`SolveThrow`, :713), with exact trigonometry (gem/math/eFastMath.h). The joints move at their speed and snap onto the solution (gem/anim/eBoneIK.cpp:537-548).
+- So once the joints have arrived the dot is on the aim point: the code and the model leave no fixed offset [V code, T game]. A gap that stays while the mouse holds still is not explained by what was read. A gap that closes slowly is the joint speed: `gun_rot` 2.0 deg/s needs 16 s from rest to 32.9 deg, the yaw is paced to arrive together with it (ik_syncJoints, eBoneIK.cpp:268-290), and `{RestoreIKAfterAim}` puts the gun back to rest after aiming.
+- A shot fired while the barrel is more than 1 deg off the solve flies along the barrel, to the green dot (eWeaponShooterBullet.cpp:326-340); within 1 deg it is solved through the aim point.
+- To see it in the game: console variable `v_aimTraces` draws the trial path (eAimState.cpp:114).
+
 Also on the shared model, short lived: `hit.anm` leans `stand` by 0.87 deg, `body_r.anm` and `gun_r.anm` start 2.9 and 3.9 deg off, and `gun_rot1` hangs on `gun_stand` and does not follow the elevation.
 
 The earlier figure of a barrel 1.5 deg off the shot line was an artefact of fitting the barrel mesh and is withdrawn.
@@ -515,3 +548,29 @@ Which of these the owner saw needs the unit and the range [T].
 - The mod's `1.pat` was probably not applied by the quirk census.
 - Checker limits met in the census: donorfit could not judge 243 defs (variant defs with no `{game_entity}`, or a model only in the game paks); firecheck reads the def's own text, not its includes; the unit size checker judged no unit and was replaced by a simple size comparison.
 
+
+### Green dot against the mouse on the 17 cm: open (2026-11-28, code read, not run in the game)
+
+Owner: with the mouse held still in direct control the green aim dot and the white dot at the mouse are apart, seen at very long range; "it is something in the way the model is set up". Not found. No file of the mod was changed for this. State of the search, so it is not done twice:
+
+How the model differs from the other cannons (read from the files):
+- `basis` is the only yaw joint and has no limits. Same in 5 other cannon models: 75mm_leig18, 76mm_m1909, land_mattress, skoda_75mm_gebirgskanone, type4_200mm. 203b4 and 280br5 have `basis {limits 0 0}`; every other cannon has a revolute `turret`.
+- Both defs have no `rotate_ik_Limit` in the extender, so the engine takes the limits off `basis` in fire mode (game/entity/eCannonExtender.cpp:582): the whole carriage, wheels and trail included, turns under the aim like a turntable at 5.7 deg/s. 80 cannon defs have `rotate_ik_Limit 0` (carriage locked, the crew turns the gun).
+- The extender has no move workers, so the mode cannot be switched by order (eCannonExtender.cpp:414).
+- `turret` and `stand` are plain bones. The aim bone `foresight1` sits about 150 units (7.5 m) from the yaw axis.
+- The howitzer place has `{RestoreIKAfterAim}` and no `{Rotate}`; the direct place `gun1_2` has `{rotate}`. Both places drive the same two joints; the mode script enables one.
+
+Read in the engine and found exact, so not the cause by the code:
+- The aim direction is taken from the aim bone itself (game/entity/eWeaponAimers.cpp:197-262), so the 7.5 m lever and the 0.25 m bore offset give no parallax once the joints have arrived. The launch speed is solved for the exact curve through the aim point.
+- The joint solve uses the current local matrix of every bone between the joints (gem/anim/eBoneIK.cpp:142-160): an animation pose or a tilt of the carriage is inside the solve. The ground tilt is on the unit, above `basis`.
+- The trial shot behind the dot (game/entity/eAimTrace.cpp): no spread; the 50 m ceiling skip stays on the true curve; landing good to centimetres at 20 ms steps.
+- Not involved: the hold-back copy of the model (soldiers only), `ResetIdleAims` (never called), `m_flightTime` (set, never read), point blank (under 4 m), `{noaiming}` (over 30 gun files have it), the joint pacing `ik_syncJoints`.
+
+Still open, each needs the game: which way the dot is off (sideways or short/long), in which fire mode, how far, whether the 21 cm shows it, whether it stays on flat ground. Edge case found: on the direct place, once `basis` has turned past half a circle from rest the engine asks the chassis to turn (aim state 7, game/entity/eWeaponAimer.cpp:246) and the chassis of this unit turns slowly (`loco_nomove`, TurnTime 120: about 3 deg/s, inferred).
+Test that would settle the model question: a copy of the unit with the usual setup (`turret` as the traverse joint, `rotate_ik_Limit 0`). If the gap is gone there, it is the root yaw joint.
+
+Owner retest 2026-11-28 (packed copy in the game): "Seems to be fixed now with the 17cm." So the gap between the green dot and the mouse is gone with the three changes in place:
+- far shots at 32.9 degrees in place of 45 (`{range 1040 760}`, undo tag skyfix-20261128);
+- `SpreadYadjust` 0 in the howitzer presets (undo tag spreadtilt-20261128);
+- the `gun` bone squared (undo tag gunline-20261128).
+Which of the three did it is not established: they went into the game together. The search state above stays as a record; the "still open" list is closed unless the gap comes back.
