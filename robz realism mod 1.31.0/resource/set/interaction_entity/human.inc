@@ -174,6 +174,7 @@
 		}
 	}
 	{on bullet_hit
+		{call "bleed_quiet_reset"}	; bleedfix-20261128: a bullet hit restarts the bleeding quiet time
 		{kill_flags reset}
 		;{spawn "ex_bul_sm"}		; to generate hit signal
 		{if stuff "shell fg"
@@ -625,27 +626,91 @@
 			}
 		}
 	}
+	; bleedfix-20261128: bleeding rebuilt (owner approved 2026-11-28).
+	; "bleeding" starts the loop only once (guard tag human_bleed_loop), so later bleed rolls
+	; no longer push back the pending 5 s tick. Report and voice now come at the hit.
+	; It also takes 7 HP at the start so a man at full health is under the 95 % Heal gate at once
+	; (7 is the smallest that stays under 95 % until the first tick, with regen 0.25 HP/s).
+	; Drain is unchanged: 10 HP every 5 s in "bleed_tick".
+	; Every way out goes through "bleed_end": bandage (start_healing), self-stop
+	; (bleed_quiet_check), death, vehicle, AI control. AI men and men in vehicles do not bleed.
 	{on "bleeding"
 		{if user_control
 			{if not linked "vehicle"
-				{delay 5
-					{if not dead
-						{if tagged "human_bleeding"
-							("health_damage" c(10))
-							{damage_report "body" "<c(dd0000)>bleeding"}
-							{talk "injuring"}
-							{call "bleeding"}
-						}
-					}
+				{if not tagged "human_bleed_loop"
+					{tags add "human_bleed_loop"}
+					{damage_report "body" "<c(dd0000)>bleeding"}
+					{talk "injuring"}
+					{con "robz_bleed start"}
+					{call "bleed_quiet_reset"}
+					{call "bleed_tick"}
+					("health_damage" c(7))
 				}
 				else
-				{tags remove "human_bleeding"}
+				{call "bleed_end"}
 			}
 			else
-			{tags remove "human_bleeding"}
+			{call "bleed_end"}
 		}
 	}
+	; bleedfix-20261128: one bleed tick every 5 s, 10 HP. Named delay so "bleed_end" can kill it.
+	; The loop ends when the man is dead, no longer tagged, AI-controlled or in a vehicle.
+	{on "bleed_tick"
+		{delay 5 "bleed_tick_timer"
+			{if dead
+				{con "robz_bleed died"}
+				{call "bleed_end"}
+				else not tagged "human_bleeding"
+				{call "bleed_end"}
+				else not user_control
+				{call "bleed_end"}
+				else linked "vehicle"
+				{call "bleed_end"}
+				else
+				("health_damage" c(10))
+				{damage_report "body" "<c(dd0000)>bleeding"}
+				{call "bleed_tick"}
+			}
+		}
+	}
+	; bleedfix-20261128: self-stop, the owner's rule. Bleeding stops by itself when the man has
+	; been still (any stance), has not fired and has not been hit, all for the quiet time.
+	; Every bullet hit, blast hit, own shot, move start and move stop calls "bleed_quiet_reset",
+	; which restarts this one named delay. No bandage is used and no health comes back.
+	; QUIET TIME = 6 seconds. To change it, change the 6 after "delay" below (the only place).
+	{on "bleed_quiet_reset"
+		{if tagged "human_bleed_loop"
+			{delay 6 "bleed_quiet_timer"
+				{call "bleed_quiet_check"}
+			}
+		}
+	}
+	; bleedfix-20261128: the quiet time is over. Still moving (faster than 0.5 km/h, or tagged
+	; "moving" by {on move on}) -> wait one more quiet time. Else stop and tell the player why.
+	{on "bleed_quiet_check"
+		{if tagged "human_bleed_loop"
+			{if not dead
+				{if velocity 0.5
+					{call "bleed_quiet_reset"}
+					else tagged "moving"
+					{call "bleed_quiet_reset"}
+					else
+					{damage_report "body" "<c(00aa00)>bleeding stopped - kept still"}
+					{con "robz_bleed quiet"}
+					{call "bleed_end"}
+				}
+			}
+		}
+	}
+	; bleedfix-20261128: the one way out of bleeding; leaves no tag and no timer behind.
+	{on "bleed_end"
+		{tags remove "human_bleeding"}
+		{tags remove "human_bleed_loop"}
+		{kill_delay "bleed_tick_timer"}
+		{kill_delay "bleed_quiet_timer"}
+	}
 	{on blast_hit overload
+		{call "bleed_quiet_reset"}	; bleedfix-20261128: a blast hit restarts the bleeding quiet time
 		{if rand 0.1
 			{tags add "human_bleeding"}
 			{call "bleeding"}
@@ -850,12 +915,15 @@
 	}
 
 	{on "knock_down"
+		{if tagged "jam_working" {call "jam_ani_stop"}}	; jamweapon-20261128: knocked down: jam work pauses
 		{if not water_level -0.1
 			{knockdown 12 3}
 		}
 	}
 
 	{on "die"
+		{if tagged "jam_working" {call "jam_ani_stop"}}	; jamweapon-20261128: death: jam animation off
+		{call "bleed_end"}	; bleedfix-20261128: death ends bleeding at once (bleed_tick also checks dead)
 		{if not dead
 			{spawn "bloodsparks_small"}
 			{if linked
@@ -1337,7 +1405,7 @@
 
 		;HangFire
 		{set "hangfire" 1} ;randomly forces a delay to gunfire, could be potentially dangerous, as the surplus ammo could damage the barrel doing damage to the soldier's hands.
-		{set "cant_move" 1} ;stops the unit from moving to prevent the animation from conflicting with the movement. I MUST FIX THIS X_x.
+		{set "jam_loop_animation" 1} ;jamweapon-20261128: 1 = the clearing animation keeps going while he works on the gun (the script starts the one-shot again, no engine loop); 0 = one-shot. Takes the place of cant_move (was 1: legs locked while clearing), which nothing reads now, so the flag count stays the same.
 		{set "jam_fix_animations" 1} ;units get a reloading animation when trying to fix the weapon jam.
 		{if "winter_season" {if rand 0.0065 {tags add "js"}{tags add "winterjam"} }}
 		{if "siberia_winter_season" {if rand 0.0155 {tags add "js"}{tags add "winterjam"} }}
@@ -1436,12 +1504,13 @@
 			{add_view "shell_mgun" "shell" "fxshell"}
 
 			else stuff "flame_thrower"
-			{tags add "mgunw"} ("tags_remove" iftag("flamew") tagrem("mgunw pistolw smgw riflew sniperw shotgunw")) ;;;;;;;;;;;NOTJAMMABLE;;;;;;;;;;;
+			{tags remove "jammable pistolw smgw riflew sniperw shotgunw mgunw"} ;;;;;;;;;;;NOTJAMMABLE;;;;;;;;;;; jamweapon-20261128: was add mgunw + a remove keyed on flamew (never set), so a flamethrower kept the last gun's jammable tag
 			{add_view "flamer_fire" "flame" "foresight3"}
 			{add_view "flamer_fire_barrel" "fire" "foresight3"}
 			{view show "fire"}
 			{view start "fire"}
 			else
+			{tags remove "jammable pistolw smgw riflew sniperw shotgunw mgunw"}	; jamweapon-20261128: not a gun that jams; was left with the last gun's tags
 			{view hide "flashbarrel"}
 			{view pause "flashbarrel"}
 			{view pause "flame"}
@@ -1472,6 +1541,14 @@
 			else stuff "bolt_r280"
 			{tags add "bolt_r280"}
 		}
+		; jamweapon-20261128: which gun model is in hand now, and is it jammed? jam_cur sets
+		; cur_<model> (human_jam_models.inc), jam_recheck switches hand_right off for a
+		; jammed model and on for any other. Work and its animation stop on a gun change;
+		; drawing a jammed gun shows "jammed" at once.
+		{call "jam_cur"}
+		{if tagged "jam_working" {call "jam_ani_stop"}}
+		{call "jam_recheck"}
+		{if tagged "jam_held" {call "jam_tick_arm"}{damage_report "body" "<c(9e8af6)>jammed"}{tags remove "jw1 jw2"}}
 	}
 
 
@@ -1490,30 +1567,295 @@
 	{on "mgunjam"{if "gun_jamming_enabled" {if bone "foresight3" {if rand 0.001 {tags add "js"} }}}}
 	;;;;;;;;;;;;;;;;;;;;;;;;;;; ;;;;;;;;;;;;;;;;;;;;;;; ;;;;;;;;;;;;;;;;;;;;;;;;
 	;;;;;;;;;;;;;;;;;;;;;;;;;; ;;;;;;;;;;;;;;;;;;;;;; ;;;;;;;;;;;;;;;;;;;;;;;;;
-	{on "manual_fix_timer" ;minimum 3.7 max:mugen(infinity) set_manualtimer ;MANUAL TIMER
-		{if not "random_fix_timer" {delay 15 {tags add "fixed"}{call "jam_fix"}}}}
+	; =============================================================================
+	; jamweapon-20261128: WEAPON JAM, gun-only block (owner approved 2026-11-28)
+	; =============================================================================
+	; Why: a jam used to lock the legs (chassis_work 0) and play a looping animation
+	; for 3.7-15 s, so a jammed man stood still under fire and died. Now only the
+	; jammed gun MODEL is blocked: he can move, go prone, take cover, throw grenades,
+	; draw another gun, board vehicles. Clearing is worked off in 1 s steps, only
+	; while he stands still with that gun in hand; steps already done are kept when
+	; he moves or is knocked out, and go on from there when he is free again.
+	; Tags on the soldier (strings, not set-flags, so the 128-flag table is untouched):
+	;   cur_<model>  the gun model in hand now (human_jam_models.inc, from link_weapon)
+	;   jam_<model>  that model is jammed (kept on the soldier, not on the gun item)
+	;   jam_held     the gun in hand is jammed: hand_right is switched off
+	;   jam_some     at least one model is still jammed: the 1 s tick keeps running
+	;   jam_ticking  the 1 s tick is armed (guard: never two ticks)
+	;   jam_free     this second he may work: jammed gun in hand, not moving, not
+	;                knocked out, not in a vehicle or gun seat, not swimming
+	;   jam_count    a clearing countdown runs; jr15 ... jr1 = work seconds left
+	;   jam_working  he is working on the gun now ("clearing jam" shown when it starts)
+	;   jam_anim     the clearing animation runs; jam_ani2 = 1 s of it gone (restart
+	;                next second); jam_a_lie / jam_a_sq / jam_a_st = the stance it fits
+	;   jw1 jw2      seconds since the last "keep still" reminder (every 3 s)
+	; What the player sees: "jammed" + a dry click at the moment of the jam and when
+	; he draws a jammed gun; "jammed - keep still to clear" every 3 s while the
+	; jammed gun is in hand and he cannot work; "clearing jam" when work starts or
+	; resumes; the clearing animation while he works; "jam fixed" at the end.
+	; Switch jam_loop_animation (mod menu): 1 = the animation keeps going while he
+	; works, 0 = one-shot per work spell (as first built).
+	; The animation never holds him: a script ani_play is a free animator the soldier
+	; logic does not wait for (engine gem/anim/eBoneAnimationSystem.cpp:105,
+	; game/entity/eHumanFsm.cpp:181). It is still never an engine loop: the script
+	; starts the 1.6 s one-shot again every 2 work seconds and stops it at once on
+	; move, gun change, seat, knock-down, death and when the jam is cleared.
+	; Limits (mod only, no engine change): the jam sits on soldier + model, not on
+	; the item. A dropped jammed gun works for the next man; a second gun of the
+	; same model is blocked too; two jammed models share one countdown.
+	; After clearing the gun fires again at once, but a fire order that failed
+	; during the jam is not given back: AI men pick targets again by themselves, a
+	; player may have to give an attack order again.
+	; =============================================================================
+	(include "human_jam_models.inc")
 
+	; jamweapon-20261128: jam_start - this shot rolled a jam (tag js). Chances per shot are
+	; unchanged: pistol/smg 0.0007, rifle/sniper 0.0009, shotgun/mgun 0.001, plus the
+	; prone terrain extras. Marks the model in hand as jammed, picks the clearing
+	; time, switches the hand off at once, arms the 1 s tick. The legs stay free.
+	{on "jam_start"
+		{tags remove "js"}
+		{tags remove "fixed jam"}	; tags of the old jam script, in case a save from before holds them
+		{damage_report "body" "<c(9e8af6)>jammed"}{start_sound "gui/misc_gui_select"}	; at once: text + dry click
+		{tags remove "jw1 jw2"}
+		{call "jam_mark"}
+		{call "jam_need"}
+		{call "jam_recheck"}
+		{call "jam_tick_arm"}
+	}
+
+	; jamweapon-20261128: jam_need - start a clearing countdown if none runs yet.
+	; random_fix_timer 1 (default): the old random fix timers with the same chances
+	; and the same order of rand calls, now as WORK seconds: 15 (10 %), 6, 7, 8, 9, 10,
+	; 4, 4, 15 (the old 3.7 s rounds to 4). Mean about 8.6 s, as before.
+	; random_fix_timer 0: manual_fix_timer gives 15 work seconds.
+	{on "jam_need"
+		{if not tagged "jam_count"
+			{tags add "jam_count"}
+			{if "random_fix_timer"
+				{if rand 0.1
+					{tags add "jr15"}
+					else rand 0.2
+					{tags add "jr6"}
+					else rand 0.3
+					{tags add "jr7"}
+					else rand 0.4
+					{tags add "jr8"}
+					else rand 0.5
+					{tags add "jr9"}
+					else rand 0.6
+					{tags add "jr10"}
+					else rand 0.3
+					{tags add "jr4"}	; was 3.7 s
+					else rand 0.2
+					{tags add "jr4"}
+					else
+					{tags add "jr15"}
+				}
+				else
+				{call "manual_fix_timer"}
+			}
+		}
+	}
+	{on "manual_fix_timer" ;MANUAL TIMER set_manualtimer - jamweapon-20261128: was a 15 s delay, now 15 work seconds
+		{tags add "jr15"}
+	}
+
+	; jamweapon-20261128: jam_recheck - is the gun in hand jammed? hand_right off if yes,
+	; on if no. Both ways on every call: the on/off state belongs to the hand, not to
+	; the gun, and stays across weapon switches. While a hangfire runs (it may hold
+	; the hand off for 0.1-0.5 s) the hand is left off; hangfire_pt2 calls this again.
+	{on "jam_recheck"
+		{tags remove "jam_held"}
+		{call "jam_held_find"}
+		{if tagged "jam_held"
+			{weapon_work "hand_right" 0}
+			else not tagged "hangfire"
+			{weapon_work "hand_right" 1}
+		}
+	}
+
+	; jamweapon-20261128: jam_tick_arm - arm the 1 s tick unless it is armed already. The
+	; delay below is the only tick timer (the engine keys a timer by its action), so
+	; calling this again can never start a second tick.
+	{on "jam_tick_arm"
+		{if not tagged "jam_ticking"
+			{tags add "jam_ticking"}
+			{delay 1 "jam_tick" {call "jam_tick"}}
+		}
+	}
+
+	; jamweapon-20261128: jam_tick - once a second while any model is jammed.
+	; Work (one second off the countdown) only while free: jammed gun in hand, not
+	; moving, not knocked out, not in a vehicle or gun seat, not swimming. Otherwise it
+	; pauses and nothing is lost: the next free second goes on from the same jr tag
+	; (resume). Seats are tested by the host tag vehicle / car / cannon, not plain linked,
+	; so a man inside a house (if a house counts as boarded) can still clear his gun.
+	; Dead: the tick stops; his tags stay on the body (harmless).
+	{on "jam_tick"
+		{tags remove "jam_ticking"}
+		{if not dead
+			{call "jam_recheck"}
+			{tags remove "jam_free"}
+			{if tagged "jam_held" {if not tagged "moving" {if not senseless {if not linked "vehicle" {if not linked "car" {if not linked "cannon" {if not swimming
+				{tags add "jam_free"}
+			}}}}}}}
+			{if tagged "jam_free"
+				{call "jam_need"}	; a second jammed model may need a new countdown
+				{call "jam_work_fx"}
+				{call "jam_step"}
+				else
+				{if tagged "jam_working" {call "jam_ani_stop"}}
+				{if tagged "jam_held"
+					{if not senseless {if not linked "vehicle" {if not linked "car" {if not linked "cannon" {call "jam_wait_note"}}}}}
+					else
+					{tags remove "jw1 jw2"}
+				}
+			}
+			{tags remove "jam_some"}
+			{call "jam_some_find"}
+			{if tagged "jam_some" {call "jam_tick_arm"}}
+		}
+	}
+
+	; jamweapon-20261128: jam_step - one work second off the countdown; jr1 = cleared.
+	{on "jam_step"
+		{if tagged "jr1"
+			{tags remove "jr1 jam_count"}{call "jam_fix"}
+			else tagged "jr2"
+			{tags remove "jr2"}{tags add "jr1"}
+			else tagged "jr3"
+			{tags remove "jr3"}{tags add "jr2"}
+			else tagged "jr4"
+			{tags remove "jr4"}{tags add "jr3"}
+			else tagged "jr5"
+			{tags remove "jr5"}{tags add "jr4"}
+			else tagged "jr6"
+			{tags remove "jr6"}{tags add "jr5"}
+			else tagged "jr7"
+			{tags remove "jr7"}{tags add "jr6"}
+			else tagged "jr8"
+			{tags remove "jr8"}{tags add "jr7"}
+			else tagged "jr9"
+			{tags remove "jr9"}{tags add "jr8"}
+			else tagged "jr10"
+			{tags remove "jr10"}{tags add "jr9"}
+			else tagged "jr11"
+			{tags remove "jr11"}{tags add "jr10"}
+			else tagged "jr12"
+			{tags remove "jr12"}{tags add "jr11"}
+			else tagged "jr13"
+			{tags remove "jr13"}{tags add "jr12"}
+			else tagged "jr14"
+			{tags remove "jr14"}{tags add "jr13"}
+			else tagged "jr15"
+			{tags remove "jr15"}{tags add "jr14"}
+			else
+			{tags remove "jam_count"}	; no jr tag left (should not happen): the next work second starts a new countdown
+		}
+	}
+
+	; jamweapon-20261128: jam_work_fx - what the player sees in a work second.
+	; "clearing jam" when work starts or resumes. jam_fix_animations 1 (default):
+	; the clearing animation that fits the stance (prone, cover, standing).
+	; jam_loop_animation 1 (default): it keeps going while he works - the one-shot
+	; (81 frames at 50 per s = 1.6 s) is started again every 2 work seconds, and at
+	; once in the fitting form when his stance changed. 0: one-shot per work spell.
+	; Reload sound on 30 % of the work seconds, as the old script did.
+	{on "jam_work_fx"
+		{if not tagged "jam_working"
+			{tags add "jam_working"}
+			{damage_report "body" "<c(9e8af6)>clearing jam"}
+		}
+		{tags remove "jw1 jw2"}
+		{if "jam_fix_animations"
+			{if tagged "jam_anim"
+				{if "jam_loop_animation" {call "jam_ani_again"}{call "jam_ani_check"}}
+				else
+				{tags add "jam_anim"}
+				{call "jam_ani_play"}
+			}
+		}
+		{if rand 0.3 {start_sound "weapon/reload"}}
+	}
+	; jamweapon-20261128: jam_ani_play - (re)start the clearing one-shot that fits the stance.
+	{on "jam_ani_play"
+		{ani_stop "stand_reload_piat"}
+		{ani_stop "squat_reload_piat"}
+		{ani_stop "lie_reload_piat"}
+		{tags remove "jam_ani2 jam_a_lie jam_a_sq jam_a_st"}
+		{if lying
+			{ani_play "lie_reload_piat" 1.0}{tags add "jam_a_lie"}
+			else tagged "cover_stand"
+			{ani_play "squat_reload_piat" 1.0}{tags add "jam_a_sq"}
+			else
+			{ani_play "stand_reload_piat" 1.0}{tags add "jam_a_st"}
+		}
+	}
+	; jamweapon-20261128: jam_ani_again - every 2nd work second the one-shot starts again.
+	{on "jam_ani_again"
+		{if tagged "jam_ani2"
+			{call "jam_ani_play"}
+			else
+			{tags add "jam_ani2"}
+		}
+	}
+	; jamweapon-20261128: jam_ani_check - stance changed since the start: the fitting one now.
+	{on "jam_ani_check"
+		{if lying
+			{if not tagged "jam_a_lie" {call "jam_ani_play"}}
+			else tagged "cover_stand"
+			{if not tagged "jam_a_sq" {call "jam_ani_play"}}
+			else
+			{if not tagged "jam_a_st" {call "jam_ani_play"}}
+		}
+	}
+	; jamweapon-20261128: jam_ani_stop - work stops: animation off at once, "clearing jam"
+	; is shown again when work resumes.
+	{on "jam_ani_stop"
+		{tags remove "jam_working jam_anim jam_ani2 jam_a_lie jam_a_sq jam_a_st"}
+		{ani_stop "stand_reload_piat"}
+		{ani_stop "squat_reload_piat"}
+		{ani_stop "lie_reload_piat"}
+	}
+	; jamweapon-20261128: jam_wait_note - jammed gun in hand, he cannot work (moving,
+	; swimming): a reminder every 3 s, never every second.
+	{on "jam_wait_note"
+		{if tagged "jw2"
+			{tags remove "jw2"}
+			{damage_report "body" "<c(9e8af6)>jammed - keep still to clear"}
+			else tagged "jw1"
+			{tags remove "jw1"}{tags add "jw2"}
+			else
+			{tags add "jw1"}
+		}
+	}
+
+	; jamweapon-20261128: jam_fix - the countdown reached 0: the model in hand is cleared.
+	; Always restores: there is no fixed or jam tag any more that could stay stuck.
+	; The jam tag of that model goes, the hand comes on again (jam_recheck). The old
+	; attack_save / attack_load are dropped: they only move the kill-credit record,
+	; not orders. ingame_jam_modifiers as before: 10 % jamca (fewer jams), else 10 %
+	; jamre (more jams), else 5 % jamfi (this soldier never jams again).
 	{on "jam_fix" ;FIXING THE JAM
-		{if tagged "fixed"
-			{if tagged "jam"
-				{tags remove "jam"}
-				{tags remove "fixed"}
-				{call "spawn_shell"}{start_sound "weapon/reload"} ;the evil shell has been removed.
-				{weapon_work "hand_right" 1}{if "cant_move"{chassis_work 1}} ;reenables the weapon
-				{if not dead {if able "select" {if not senseless ;so the knocked out and dead wont be able to fix it they will restart
-							{damage_report "body" "<c(00ff00)>jam fixed"}}}} ;just think about it, it doesn't make sense lol.
-				{talk "jubilation"} ;soldier "get ready for medals!"
-				{ani_stop "squat_reload_piat"}{ani_stop "lie_reload_piat"}
-				{if "cant_move"{chassis_work 1}}
-				{if not dead {if able "select" {if not senseless
-							{if "ingame_jam_modifiers"
-								{if rand 0.1
-									{attack_save}{damage_report "body" "<c(00ff00)>gun fixed: less jam"}{tags add "jamca"} ;jamca as in cautious
-									else rand 0.1
-									{attack_load}{damage_report "body" "<c(dd0000)>gun damaged: increased jam"}{tags add "jamre"} ;jamre as in reckless,
-									else rand 0.05
-									{attack_save}{damage_report "body" "<c(00ff00)>gun repaired: no more jamming at all"}{tags add "jamfi"} ;yay no more jamming!
-				}}}}} }}}
+		{call "jam_unmark"}
+		{call "jam_ani_stop"}
+		{call "jam_recheck"}
+		{call "spawn_shell"}{start_sound "weapon/reload"} ;the evil shell has been removed.
+		{talk "jubilation"} ;soldier "get ready for medals!"
+		{if not dead {if able "select" {if not senseless
+			{damage_report "body" "<c(00ff00)>jam fixed"}
+			{if "ingame_jam_modifiers"
+				{if rand 0.1
+					{damage_report "body" "<c(00ff00)>gun fixed: less jam"}{tags add "jamca"} ;jamca as in cautious
+					else rand 0.1
+					{damage_report "body" "<c(dd0000)>gun damaged: increased jam"}{tags add "jamre"} ;jamre as in reckless,
+					else rand 0.05
+					{damage_report "body" "<c(00ff00)>gun repaired: no more jamming at all"}{tags add "jamfi"} ;yay no more jamming!
+				}
+			}
+		}}}
+	}
 	{on "hangfire" ;zik
 		{tags add "hangfire"}
 		{if rand 0.5 {weapon_work "hand_right" 0}} ;due to surplus ammo the gun will click but have a delay before firing, this could be potentially dangerous
@@ -1528,7 +1870,7 @@
 		{if tagged "hfixed"
 			{tags remove "hangfire"}
 			{tags remove "hfixed"}
-			{weapon_work "hand_right" 1}
+			{call "jam_recheck"}	; jamweapon-20261128: was weapon_work hand_right 1; stays off if the gun in hand is jammed
 			{call "hand_right"} }
 	}
 	{on "hangfire_chance"
@@ -1553,6 +1895,7 @@
 	}}
 
 	{on fire "hand_right"
+		{call "bleed_quiet_reset"}	; bleedfix-20261128: firing restarts the bleeding quiet time (keep this line at the top)
 		; bolt-action cycling (from Bolt-Action Animation mod), speed matched to each rifle's recoveryTime
 		; animation length at 30 fps: standing 1.90s, prone 1.37s; speed = length / (recoveryTime - 0.2)
 		{if tagged "bolt_r075"	; recoveryTime 0.75s
@@ -1746,7 +2089,7 @@
 			}
 		}
 
-		{if tagged "jam" {start_sound "gui/misc_gui_select"}}
+		; jamweapon-20261128: dropped the trigger click on tag jam: a jammed gun is switched off now and cannot fire
 		{if tagged "jammable" ;only jammable weapons are to be jammed.
 
 
@@ -1772,66 +2115,25 @@
 			;LET THE RUSTLING BEGIN JAMMING BEGINS HERE
 			;{delay 0.0001
 			{if not tagged "hangfire"
-				{if not tagged "jamfi" {if not tagged "fixed" {if tagged "js"
-							{tags remove "js"} ;so the weapon can be jammed again some time later if not tagged jamfi
-							{weapon_work "hand_right" 0} ;stops the weapon from firing
-							{if "cant_move"{chassis_work 0}} ;stops the soldier from moving while fixing the jam
-							{tags add "jam"}
+				{if not tagged "jamfi" {if tagged "js"	; jamweapon-20261128: the fixed guard is gone (it could stay stuck and stop all later jams)
+							{call "jam_start"}	; jamweapon-20261128: mark the model, gun off, start the countdown; legs stay free
+							; the clicks and the talk below are kept as they were; the "jammed" text is in jam_start now
 							{delay 0.3 {if able "select" {if rand 0.5 {start_sound "gui/misc_gui_select"}}}} ;Put able select so the dead won't try to fix their pb and jam in the morning, ahem I meant weapon jam.
 							{delay 0.6 {if able "select" {if rand 0.5 {start_sound "gui/misc_gui_select"}}}} ;also the sound is the soldier trying to pull the trigger and failing to shoot. For AS1 and 2, for mow you'll have to make your own trigger sound.
 							{delay 0.8 {if able "select" {if rand 0.5 {start_sound "gui/misc_gui_select"}}}} ;the soldier repeats pulling the trigger, thinking he/she may have a fatigued finger, giving as much force the next time.
 							{delay 1.4 {if able "select" {if rand 0.5 {start_sound "gui/misc_gui_select"}}}}
-							{delay 1.6 {damage_report "body" "<c(9e8af6)>jammed"}{delay 5 1 {if tagged "jamca" {if rand 0.1 {damage_report "body" "<c(9e8af6)>it still jammed!?"}} {tags remove "jamca"}}{if tagged "jamre" {if rand 0.1 {damage_report "body" "<c(9e8af6)>jammed again huh"}} {tags remove "jamre"}}}}
+							; jamweapon-20261128: "jammed" is shown at once in jam_start now (it was here, 1.6 s late)
+							{delay 1.6 {delay 5 1 {if tagged "jamca" {if rand 0.1 {damage_report "body" "<c(9e8af6)>it still jammed!?"}} {tags remove "jamca"}}{if tagged "jamre" {if rand 0.1 {damage_report "body" "<c(9e8af6)>jammed again huh"}} {tags remove "jamre"}}}}
 							{delay 2.0 {talk "injuring"}} ;Jimmies have been rustled.
 							{delay 2.1 {if able "select" {if rand 0.8 {start_sound "gui/misc_gui_select"}}}}
 							{delay 2.2 {if able "select" {if rand 0.7 {start_sound "gui/misc_gui_select"}}}}
 							{delay 2.3 {if able "select" {if rand 0.6 {start_sound "gui/misc_gui_select"}}}}
 							{delay 2.4 {if able "select" {if rand 1.0 {if tagged "winterjam" {damage_report "body" "<c(9eccff)>by the winter"}{talk "injuring"}{if "winter_sound" {start_sound "world/winter/04"}{tags remove "winterjam"}}}}}}
 							{delay 3.4 {if able "select" {if rand 0.5 {start_sound "gui/misc_gui_select"}{delay 3.5 {talk "things_look_blue"}}}}} ;RUSTLED JIMMIES CONFIRMED
-							{delay 3.5 {if "jam_fix_animations"{if able "select" {tags add "jam"} {if rand 0.7 {ani_play "squat_reload_piat" 1.0 loop} else {ani_play "lie_reload_piat" 1.0 loop}}}}} ;animations of fixing the weapon}
-							;Fixing the Jam ;get rid of the shell that jammed your weapon, the immersion is real.
-							{delay 3.6 {if able "select" {if rand 0.3 {if tagged "jam" {start_sound "weapon/reload"}}}}}{delay 3.51 {if tagged "jam"{if not able "select" {tags remove "jam"}{throw_on_ground}{delay 0.01 {ani_stop "squat_reload_piat"}{delay 0.012{ani_stop "lie_reload_piat"}}} }} }{delay 3.61 {if tagged "jam"{if not able "select" {tags remove "jam"}{throw_on_ground}{delay 0.01 {ani_stop "squat_reload_piat"}{delay 0.012{ani_stop "lie_reload_piat"}}} }} }
-							{delay 3.7 {if able "select" {if rand 0.3 {if tagged "jam" {start_sound "weapon/reload"}}}}}{delay 3.71{if tagged "jam" {if not able "select" {tags remove "jam"}{throw_on_ground}{delay 0.01 {ani_stop "squat_reload_piat"}{delay 0.012{ani_stop "lie_reload_piat"}}} }} }
-							{delay 3.8 {if able "select" {if rand 0.3 {if tagged "jam" {start_sound "weapon/reload"}}}}}{delay 3.81{if tagged "jam" {if not able "select" {tags remove "jam"}{throw_on_ground}{delay 0.01 {ani_stop "squat_reload_piat"}{delay 0.012{ani_stop "lie_reload_piat"}}} }} }
-							{delay 4.4 {if able "select" {if rand 0.3 {if tagged "jam" {start_sound "weapon/reload"}}}}}{delay 4.41{if tagged "jam" {if not able "select" {tags remove "jam"}{throw_on_ground}{delay 0.01 {ani_stop "squat_reload_piat"}{delay 0.012{ani_stop "lie_reload_piat"}}} }} }
-							{delay 5.3 {if able "select" {if rand 0.3 {if tagged "jam" {start_sound "weapon/reload"}}}}}{delay 5.31{if tagged "jam" {if not able "select" {tags remove "jam"}{throw_on_ground}{delay 0.01 {ani_stop "squat_reload_piat"}{delay 0.012{ani_stop "lie_reload_piat"}}} }} }
-							{delay 6.6 {if able "select" {if rand 0.3 {if tagged "jam" {start_sound "weapon/reload"}}}}}{delay 6.61{if tagged "jam" {if not able "select" {tags remove "jam"}{throw_on_ground}{delay 0.01 {ani_stop "squat_reload_piat"}{delay 0.012{ani_stop "lie_reload_piat"}}} }} }
-							{delay 7.8 {if able "select" {if rand 0.3 {if tagged "jam" {start_sound "weapon/reload"}}}}}{delay 7.81{if tagged "jam" {if not able "select" {tags remove "jam"}{throw_on_ground}{delay 0.01 {ani_stop "squat_reload_piat"}{delay 0.012{ani_stop "lie_reload_piat"}}} }} }
-							{delay 8.4 {if able "select" {if rand 0.3 {if tagged "jam" {start_sound "weapon/reload"}}}}}{delay 8.41{if tagged "jam" {if not able "select" {tags remove "jam"}{throw_on_ground}{delay 0.01 {ani_stop "squat_reload_piat"}{delay 0.012{ani_stop "lie_reload_piat"}}} }} }
-							{delay 9.3 {if able "select" {if rand 0.3 {if tagged "jam" {start_sound "weapon/reload"}}}}}{delay 9.31{if tagged "jam" {if not able "select" {tags remove "jam"}{throw_on_ground}{delay 0.01 {ani_stop "squat_reload_piat"}{delay 0.012{ani_stop "lie_reload_piat"}}} }} }
-							{delay 10.6 {if able "select" {if rand 0.3 {if tagged "jam" {start_sound "weapon/reload"}}}}}{delay 10.61{if tagged "jam" {if not able "select" {tags remove "jam"}{throw_on_ground}{delay 0.01 {ani_stop "squat_reload_piat"}{delay 0.012{ani_stop "lie_reload_piat"}}} }} }
-							{delay 11.8 {if able "select" {if rand 0.3 {if tagged "jam" {start_sound "weapon/reload"}}}}}{delay 11.81{if tagged "jam" {if not able "select" {tags remove "jam"}{throw_on_ground}{delay 0.01 {ani_stop "squat_reload_piat"}{delay 0.012{ani_stop "lie_reload_piat"}}} }} }
-							{delay 12.4 {if able "select" {if rand 0.3 {if tagged "jam" {start_sound "weapon/reload"}}}}}{delay 12.41{if tagged "jam" {if not able "select" {tags remove "jam"}{throw_on_ground}{delay 0.01 {ani_stop "squat_reload_piat"}{delay 0.012{ani_stop "lie_reload_piat"}}} }} }
-							{delay 13.4 {if able "select" {if rand 0.3 {if tagged "jam" {start_sound "weapon/reload"}}}}}{delay 13.41{if tagged "jam" {if not able "select" {tags remove "jam"}{throw_on_ground}{delay 0.01 {ani_stop "squat_reload_piat"}{delay 0.012{ani_stop "lie_reload_piat"}}} }} }
-							{delay 14.4 {if able "select" {if rand 0.3 {if tagged "jam" {start_sound "weapon/reload"}}}}}{delay 14.41{if tagged "jam" {if not able "select" {tags remove "jam"}{throw_on_ground}{delay 0.01 {ani_stop "squat_reload_piat"}{delay 0.012{ani_stop "lie_reload_piat"}}} }} }
-							{delay 15.4 {if able "select" {if rand 0.3 {if tagged "jam" {start_sound "weapon/reload"}}}}}{delay 15.41{if tagged "jam" {if not able "select" {tags remove "jam"}{throw_on_ground}{delay 0.01 {ani_stop "squat_reload_piat"}{delay 0.012{ani_stop "lie_reload_piat"}}} }} }
-
-
-							{if "random_fix_timer" ;Random Jam fix timers
-								{if rand 0.1
-									{delay 15 {tags add "fixed"}{call "jam_fix"}}
-									else rand 0.2
-									{delay 6 {tags add "fixed"}{call "jam_fix"}}
-									else rand 0.3
-									{delay 7 {tags add "fixed"}{call "jam_fix"}}
-									else rand 0.4
-									{delay 8 {tags add "fixed"}{call "jam_fix"}}
-									else rand 0.5
-									{delay 9 {tags add "fixed"}{call "jam_fix"}}
-									else rand 0.6
-									{delay 10 {tags add "fixed"}{call "jam_fix"}}
-									else rand 0.3
-									{delay 3.7 {tags add "fixed"}{call "jam_fix"}}
-									else rand 0.2
-									{delay 4 {tags add "fixed"}{call "jam_fix"}}
-									else
-									{delay 15 {tags add "fixed"}{call "jam_fix"} }}
-								else
-								{call "manual_fix_timer"} ;Manually set timer (go to menu to change)
-							}
-
-
-					}} } }};}
+							; jamweapon-20261128: removed here: the looping clearing animation at 3.5 s, the 14 checks
+							; that ended it without giving the gun and legs back, and the random fix
+							; timers. Clearing is now counted in jam_tick / jam_step (see jam_start).
+					} } }};}
 
 		{view show "flashbarrel"}
 		{view start "flashbarrel"}
@@ -1849,7 +2151,7 @@
 			{view pause "flame"}
 		}
 		{spawn "bazooka_shot" "fxshot" x}
-		{if not tagged "ptrw" {if bone "foresight3" {if not tagged "jam"{if tagged "smgw"{call "spawn_shell"}} {if tagged "mgunw"{call "spawn_shell"}} {if tagged "riflew"{call "spawn_shell"}} {if tagged "pistolw"{call "spawn_shell"}} {if tagged "sniperw"{call "spawn_shell"}} {if tagged "shotgunw"{call "spawn_shell"}}}}}
+		{if not tagged "ptrw" {if bone "foresight3" {if not tagged "jam_held"{if tagged "smgw"{call "spawn_shell"}} {if tagged "mgunw"{call "spawn_shell"}} {if tagged "riflew"{call "spawn_shell"}} {if tagged "pistolw"{call "spawn_shell"}} {if tagged "sniperw"{call "spawn_shell"}} {if tagged "shotgunw"{call "spawn_shell"}}}}}
 	}
 
 
@@ -1899,10 +2201,12 @@
 		{kill_delay "start_bolt"}
 	}
 	{on move on
+		{call "bleed_quiet_reset"}	; bleedfix-20261128: moving restarts the bleeding quiet time
 		{ani_stop "bolt_gun"}
 		{ani_stop "bolt_gun_lie"}
 		{kill_delay "reset_recoil_ani"}
 		{tags add "moving"}
+		{if tagged "jam_working" {call "jam_ani_stop"}}	; jamweapon-20261128: moving pauses jam clearing; its animation stops at once
 		{if swimming
 			{view start "swim_move"}
 		}
@@ -1940,6 +2244,7 @@
 		}
 	}
 	{on move off
+		{call "bleed_quiet_reset"}	; bleedfix-20261128: the quiet time counts from when he stops
 		{tags remove "moving"}
 		{view pause "swim_move"}
 		{call "stop_move_sounds"}
@@ -1960,6 +2265,8 @@
 		}
 	}
 	{on board in
+		{if tagged "jam_working" {call "jam_ani_stop"}}	; jamweapon-20261128: seat taken: jam work pauses (inside a house it resumes the next second)
+		{if linked "vehicle" {call "bleed_end"}}	; bleedfix-20261128: boarding a vehicle ends bleeding at once (bleed_tick also checks)
 		{view pause "swim"}
 	}
 	{on board out
@@ -1971,13 +2278,15 @@
 			}
 		}
 	}
+	; bleedfix-20261128: any heal that starts stops the bleeding at once. Was {delay 5}, which
+	; gave one more tick and also wiped a new wound taken inside those 5 s.
 	{on "start_healing"
 		{view start "marker_healing"}
-		{if tagged "human_bleeding"
-			{delay 5
-				{tags remove "human_bleeding"}
-			}
+		{if tagged "human_bleed_loop"
+			{damage_report "body" "<c(00aa00)>bleeding stopped - bandaged"}
+			{con "robz_bleed bandaged"}
 		}
+		{call "bleed_end"}
 	}
 	{on "stop_healing"
 		{view pause "marker_healing"}

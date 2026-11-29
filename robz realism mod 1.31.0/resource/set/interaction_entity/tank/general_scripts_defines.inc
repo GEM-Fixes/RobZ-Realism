@@ -338,15 +338,26 @@
 			}
             {delay %crew_shock_time
                 {if not tagged "gun_brake"
-					{if "gun_mode_unit"
+					; gunmodefix-20261128: was {if "gun_mode_unit"}, a variable test that is never true (it is a tag),
+					; so after crew shock the gun always came back on "gun". Now a tag test, plus the
+					; gun_mode_unit_art branch for SP guns, the same as tank.inc.
+					{if tagged "gun_mode_unit"
 						{if not tagged "gun_changing"
 							{if "gun_mode"
 								{weapon_work "gun1_2" 1}
-							else
+								else
 								{weapon_work "gun" 1}
 							}
 						}
-					else
+						else tagged "gun_mode_unit_art"
+						{if not tagged "gun_changing"
+							{if "gun_mode"
+								{weapon_work "gun1_2" 1}
+								else
+								{weapon_work "gun" 1}
+							}
+						}
+						else
 						{weapon_work "gun" 1}
 					}
                 }
