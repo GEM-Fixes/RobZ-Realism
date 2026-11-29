@@ -14,8 +14,9 @@ Every balance and gameplay value is listed in BALANCE.md. Nothing has been teste
   and Finnish units use the Valour mod's picture (9 folders copied unchanged), 96 got a generated picture.
 - Left as before: 29 props and spawners (ammo boxes, crates, kitchen, trailer, airdrops, off-map smoke,
   303_bren_tripod_aa with no unit file);
-  besa_stan and zb53_stan (the generator drew no parts; they keep the mg42 tripod picture); type92_stan
-  (its old 24-bit scheme.bmp still wins over the new picture: owner call).
+  besa_stan and zb53_stan (the generator drew no parts; they keep the mg42 tripod picture).
+- type92_stan: the old 24-bit scheme.bmp (no part mask, it won over any .tga) is deleted and a generated
+  picture with body and shield parts takes its place (owner's order, 2026-11-29).
 - Some parts on 22 generated units still never light (listed in the note).
 - Details, scores and lists: notes\robz-structure-scheme-fill.md.
 

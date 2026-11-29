@@ -269,7 +269,11 @@ zb53_stan    0 parts drawn, scheme.tga only (lint NO_MASK)             folder re
 type92_stan  new scheme.tga shadowed by tracked scheme.bmp (bmp wins)  new files removed; still NO_ALPHA, owner call
 
 besa_stan and zb53_stan now borrow the regenerated mg42_lafette picture (lint BORROWED, info only).
-type92_stan needs the owner: delete scheme.bmp so a generated .tga wins, or redraw it as a 32-bit tga.
+type92_stan needed the owner: delete scheme.bmp so a generated .tga wins, or redraw it as a 32-bit tga.
+
+Done 2026-11-29 on the owner's order: scheme.bmp deleted, scheme.tga + body.mtl + shield.mtl generated
+(structgen, default rules). Lint: 0 findings (info STRUCT_FOOTPRINT only: the picture is 1.46 times as
+long for its width as the model from above). Generated total is now 97 units. Not run in the game [T].
 
 ### Not generated (no damage parts, by design)
 
