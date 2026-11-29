@@ -15,7 +15,7 @@
 {"77mm_hv" "77mm HV<c(ffffff)>\n Range - <c(78ff02)>220 m<c(ffffff)>\n Penetration APCBC - <c(c3ff00)>147 - 106 mm<c(ffffff)>\n Muzzle velocity - 785 m/s\n Accuracy - <c(c3ff00)>Very high"}
 ; [changed] stuff gun/88mm_oqfmk2 | cal 88mm | takes bullet88.eng.ap, bullet88.eng.fg, bullet88.eng.sm
 {"88mm_oqfmk2" "88mm OQF Mk. II<c(ffffff)>\n Range - <c(ffaf00)>410 m<c(ffffff)>\n Barrage - <c(00ff04)>6 shells<c(ffffff)>\n Muzzle velocity - 532 m/s\n Accuracy - <c(ff5a00)>Low"}
-; [changed] stuff gun/93mm_vickers | cal 93mm | takes bullet94.eng.ap, bullet94.eng.apcbc, bullet94.eng.apds, bullet94.eng.fg
+; [changed] stuff gun/93mm_vickers | cal 93mm | takes bullet94.eng.ap, bullet94.eng.aphe, bullet94.eng.apds, bullet94.eng.fg
 {"93mm_vickers" "93mm 32pdr<c(ffffff)>\n Range - <c(78ff02)>230 m<c(ffffff)>\n Penetration APCBC - <c(78ff02)>151 - 115 mm<c(ffffff)>\n Muzzle velocity - 793 m/s\n Accuracy - <c(c3ff00)>Very high"}
 ; [changed] stuff gun/95mm_oqf | cal 95mm | takes bullet95.eng.fg, bullet95.eng.heat
 {"95mm_oqf" "95mm OQF<c(ffffff)>\n Range - <c(ffaf00)>190 m<c(ffffff)>\n Penetration HEAT - <c(ffaf00)>110 mm<c(ffffff)>\n Muzzle velocity - 330 m/s\n Accuracy - <c(ff5a00)>Low"}
@@ -32,3 +32,5 @@
 {"114mm_bl45_2" "BL 4.5 inch<c(ffffff)>\n Range - <c(ffaf00)>200 m<c(ffffff)>\n Muzzle velocity - 686 m/s\n Accuracy - <c(ff5a00)>Low"}
 ; [new] stuff gun/152mm_bl6_2 | cal 152mm | takes bullet152.eng.fg
 {"152mm_bl6_2" "152mm BL 26cwt<c(ffffff)>\n Range - <c(ffaf00)>200 m<c(ffffff)>\n Muzzle velocity - 430 m/s\n Accuracy - <c(ff5a00)>Low"}
+; [new] gun 40mm_oqf2pdr_lj | mk2daimler_lj (rounds audit 2026-11-29)
+{"40mm_oqf2pdr_lj" "40mm QF 2pdr Littlejohn<c(ffffff)>\n Range - <c(ff5a00)>170 m<c(ffffff)>\n Penetration APSV - <c(ff0000)>124 - 59 mm<c(ffffff)>\n Muzzle velocity - 1189 m/s\n APSV only, no HE\n Accuracy - <c(ff0000)>Very low"}

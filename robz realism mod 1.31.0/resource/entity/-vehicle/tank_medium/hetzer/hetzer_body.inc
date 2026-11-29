@@ -8,11 +8,40 @@
 }
 
 ("vol_body_plate_component_first" name(body1) mm(60))
-("vol_body_plate_component_first" name(body2) mm(60))
+; 2026-11-29 (owner: "split them", "Assume goh is right"): body2 = lower hull, own plates from Gates of Hell hetzer.ext (real mm 1:1);
+;   was ("vol_body_plate_component_first" name(body2) mm(60)), every slot 60 and hidden by the area 60 15 15 6
+{volume "body2" {component "body"} {tags "body"}
+	{thickness 16.1	; sides: cast: nominal 20 mm x 0.8063 (Gates of Hell cast-steel factor, owner: "Build the cast factor in but comment it") = 16.1, GoH body2 :40,:47
+		{front	60}	; lower front 44 deg + upper 59 deg, rolled, GoH body1 :35-36
+		{top	6}	; hidden join under body, kept at today's 6
+		{rear	20}	; hull rear, rolled, GoH engine1 base :71
+		{bottom	8.1}	; belly: cast: nominal 10 mm x 0.8063 (Gates of Hell cast-steel factor, owner: "Build the cast factor in but comment it") = 8.1, GoH body2 :44,:47
+	}
+}
 
-("armor_spa_light"  armor(60 15 15 6))
-("armor_mantlet" t(60))
-("shield" args 10)
+; 2026-11-29 (owner: "split them", "Assume goh is right"): body area values all 0 so the own slot values of body, body2, body3 count
+;   (eGameEntityArmor.cpp:135 "if (area != 0.0f)"); was armor(60 15 15 6)
+("armor_spa_light"  armor(0 0 0 0))
+; 2026-11-29 (owner: "split them", "Assume goh is right"): body = superstructure, own plates from Gates of Hell hetzer.ext; was none (area counted)
+;   body.vol re-tagged (form b, vol.volSides): triangles 4,5 (engine deck slope 67 deg) top -> free rear slot
+{volume "body"
+	{thickness 16.1	; sides 39-41 deg: cast: nominal 20 mm x 0.8063 (Gates of Hell cast-steel factor, owner: "Build the cast factor in but comment it") = 16.1, GoH body4 :57,:64 (engine part rolled 20 shares the slot)
+		{front	60}	; upper glacis 60 deg, rolled, GoH body3 :51
+		{top	6.5}	; flat roof: cast: nominal 8 mm x 0.8063 (Gates of Hell cast-steel factor, owner: "Build the cast factor in but comment it") = 6.5, GoH body4 :59,:64
+		{rear	8}	; engine deck slope (rear slot after the re-tag), rolled, GoH engine2 top :81
+		{bottom	6}	; hidden join over body2, kept at today's 6
+	}
+}
+; 2026-11-29 (owner: "split them", "Assume goh is right"): body3 = gun mount behind the mantlet; was none (area counted)
+{volume "body3"
+	{thickness 48.4	; cast: nominal 60 mm x 0.8063 (Gates of Hell cast-steel factor, owner: "Build the cast factor in but comment it") = 48.4, GoH body5 "Structure behind mantlet (Cast Armor)" :66-68
+		{rear	15}	; hidden join with body (faces down and back), kept at today's 15
+	}
+}
+; 2026-11-29 (owner: "split them", "Assume goh is right"): mantlet cast: nominal 60 mm x 0.8063 (Gates of Hell cast-steel factor, owner: "Build the cast factor in but comment it") = 48.4, GoH mantlet1-4 :86-109; was t(60)
+("armor_mantlet" t(48.4))
+; 2026-11-29 (owner: "split them", "Assume goh is right"): skirts (spaced plates, own shield* volumes) 5 mm, GoH hetzer.ext:11-16 "Schurzen"; was 10
+("shield" args 5)
 ("ger_5x8_sight")
 
 {extender "shield"
@@ -29,7 +58,7 @@
 {Volume "mantlet"
 	{tags "gun"}
 	{component "gun"}
-	{thickness 60}
+	{thickness 48.4}	; 2026-11-29 (owner: "split them", "Assume goh is right"): cast: nominal 60 mm x 0.8063 (Gates of Hell cast-steel factor, owner: "Build the cast factor in but comment it") = 48.4, as the area; was 60
 }
 
 ("crew_3_human")

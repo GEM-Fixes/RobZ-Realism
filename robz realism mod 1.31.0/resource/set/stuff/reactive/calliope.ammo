@@ -1,15 +1,16 @@
 {bullet
 	{tag "small_deep_fx size_small small shell fg"}
+	{tag "shell_verybig"}	; 2026-11-29 (owner: "Rockets are added to the classrrs"): shell_verybig, as the 114-128 mm HE shells (bullet114.eng.fg, bullet122.rus.fg); was no class
 	{entity "calliope_ammo"}
 	{inventory
 		{size 4 1}
 		{weight 50}
 	}
-	{mass 20.3}
+	{mass 18.143}	; 2026-11-29 (owner: "Correct wrong shell masses"): complete round, GoH base reactive/114mm_m8; was 20.3
 	{view "calliope_ammo"
 		{tail "rocket_smoke_norm" "tail"}
 	}
 	{detonationThickness 1}
 	{applyProjectile}
-	("fg_rocket_medium" args 5.0)
+	("fg_rocket_medium" args 5.9)	; 4.5-in M8A3, 2.31 kg filler (was 5.0 = plain M8, 1.95 kg)
 }

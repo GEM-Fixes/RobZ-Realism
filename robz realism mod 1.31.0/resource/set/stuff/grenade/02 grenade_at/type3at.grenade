@@ -1,0 +1,25 @@
+{from "pattern throwable"
+	{mass 1.27}	; 2026-11-29 (owner: "3 handle ALL weapon and ammo masses to the best of your ability"): complete grenade / charge, Type 3 AT grenade about 1.27 kg [I]; was 1 inherited from throwable.pattern
+	{tag "ap big cumulative"}
+	{special
+		{PrepareTime 4.5}
+		{PrepareCursor "grenade"}
+		{mode detonate}
+	}
+	{inventory {size 2 2}}
+	{entity "grenade_type3at"}
+	{throw
+		{range 10}
+		{startAngle 40}		
+	}
+	; 2026-11-29: mod copy of the base game file; core 16 -> 5.0, the value of the other model type3at_a (pattern grenade_at): 0.69 kg vs 0.853 kg, one grenade
+	{damage blastwave
+		{energy 5.0} ; kg
+		{area 1 1.5} ; m
+	}
+	{damage add blastwave
+		{energy 1} ; kg
+		{area 8 12} ; m
+	}
+	{possibleDamageRadius 5}
+}

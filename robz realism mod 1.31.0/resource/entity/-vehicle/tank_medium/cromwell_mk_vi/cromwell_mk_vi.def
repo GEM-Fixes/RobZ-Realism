@@ -156,7 +156,8 @@
 
 	{extender "inventory"
 		{box
-			{item "ammo bullet95 eng fg" 54}
+			{item "ammo bullet95 eng fg" 27}	; was 54; half goes to smoke (rounds audit N4, GoH churchill_mk5 23 he : 23 sm) 2026-11-29
+			{item "ammo bullet95 eng sm" 27}	; 95 mm smoke added (CS tanks fired mostly smoke) 2026-11-29
 			{item "ammo bullet95 eng heat" 6}
 			{item "ammo mg_mauser belt red" 3150}
 		}

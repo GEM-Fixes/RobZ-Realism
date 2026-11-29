@@ -5,7 +5,7 @@
 		{size 3 1}
 		{block 5}
 	}
-	{mass 1.2}
+	{mass 2.08}	; 2026-11-29 (owner: "Correct wrong shell masses"): complete round, GoH base shell/bullet_40x331_auto.eng.apbc [I]; was 1.2
 	{entity "hun_shell_40x311r_aa"}
 	{trace
 		{view "/texture/fx/trace_zenite2"
@@ -14,8 +14,9 @@
 		}
 		{length 6}
 	}
-	{damage blastwave
-		{energy 0.5}
-		{area 3 4}
-	}
+	; 2026-11-29 (merge A1): solid AP shot, no live blast, as bullet40.us.zenite.ap; was live {energy 0.5} {area 3 4}
+;{damage blastwave
+;	{energy 0.5}
+;	{area 3 4}
+;}
 }

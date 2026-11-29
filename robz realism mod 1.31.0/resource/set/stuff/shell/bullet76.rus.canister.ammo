@@ -1,0 +1,12 @@
+; bullet76.rus.canister.ammo: Soviet Shch-350 canister, 76 mm (round UShch-354, 549 lead balls) (canister build 2026-11-29).
+; Item "bullet76 rus canister"; the fillings "bullet76 rus" of the ZiS-3, F-32, F-34, L-11 (and ZiS-5 by {from}) take it.
+; Range, speed, pierce and the carrier tail are in each gun's {parameters "canister"} block.
+{bullet
+	{tag "ammo small stackable shell_minimum"}	; as bullet37.canister.ammo
+	{inventory
+		{size 5 1}	; as the 76 mm HE round (bullet76.rus.fg.art.ammo)
+	}
+	{mass 8.2}	; 2026-11-29 (owner: "3 handle ALL weapon and ammo masses to the best of your ability"): complete round, Sh-350 canister: as the 76 mm HE round (GoH bulletrus_76.he) [I]; was 13
+	{entity "shell_fg_76_zis3"}	; inventory look: the 76 mm HE round
+	{detonationThickness 1}	; bursts at the first sheet or wall it strikes (study 9.3)
+}

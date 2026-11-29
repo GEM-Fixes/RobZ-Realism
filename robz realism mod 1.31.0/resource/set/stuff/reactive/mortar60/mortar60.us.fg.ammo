@@ -3,17 +3,18 @@
 	{inventory
 		{size 2 1}
 		{weight 40}
-	}	{mass 2}
+	}	{mass 1.33}	; 2026-11-29 (owner: "Correct wrong shell masses"): complete round, GoH base mortar/mortarusa_60.he; was 2
 	{entity "ammo_mortar60_fg"}
 	{view "ammo_mortar60_fg"}
 	{detonationThickness 1}
 
+	; 2026-11-29: M49A2 0.15 kg (GoH mortarusa_60) -> areas of the 82 mm O-832 (0.41 kg, fg_minimum 2.9) x cube root (0.15/0.41); was 2.5-5.5 and 6.5
 	{damage blastwave
 		{energy 1.2}
-		{area 2.5 5.5}
+		{area 2.8 5.1}
 	}
 	{damage add blastwave
 		{energy 0.1}
-		{area 6.5 6.5}
+		{area 6.2 6.2}
 	}
 }

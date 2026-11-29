@@ -88,7 +88,8 @@
 		{tags remove "1_dam 29_dam"}
 		{tags add "30_dam"}
 		else
-		{damage_report "penetration" "<c(FF1F00)>ERROR 3: Report<c(FFFFFF)>"}
+		{damage_report "penetration" "<c(FF1F00)>Damage Counter: No Row For This Total<c(FFFFFF)>"}	; 2026-11-29 (owner: "3 yes but give them more appropriate names"): renamed, was "ERROR 3: Report" (ERROR 3); notes/robz-script-alerts.md
+		{con "ROBZ-ALERT robz_damage_counter_no_row: the damage counter step found no row for the vehicle total: the first counted hit of this step, or a total past 30, in damage_counter.inc 1_dam_add"}	; ALERT robz_damage_counter_no_row 2026-11-29 (owner: "3 yes but give them more appropriate names"): game.log line for the report above, was ERROR 3
 	}
 	{call "combat_capable_check"}
 }
@@ -184,7 +185,8 @@
 		{tags remove "2_dam 29_dam"}
 		{tags add "31_dam"}
 		else
-		{damage_report "penetration" "<c(FF1F00)>ERROR 3: Report<c(FFFFFF)>"}
+		{damage_report "penetration" "<c(FF1F00)>Damage Counter: No Row For This Total<c(FFFFFF)>"}	; 2026-11-29 (owner: "3 yes but give them more appropriate names"): renamed, was "ERROR 3: Report" (ERROR 3); notes/robz-script-alerts.md
+		{con "ROBZ-ALERT robz_damage_counter_no_row: the damage counter step found no row for the vehicle total: the first counted hit of this step, or a total past 30, in damage_counter.inc 2_dam_add"}	; ALERT robz_damage_counter_no_row 2026-11-29 (owner: "3 yes but give them more appropriate names"): game.log line for the report above, was ERROR 3
 	}
 	{call "combat_capable_check"}
 }
@@ -273,7 +275,8 @@
 		{tags remove "3_dam 27_dam"}
 		{tags add "30_dam"}
 		else
-		{damage_report "penetration" "<c(FF1F00)>ERROR 3: Report<c(FFFFFF)>"}
+		{damage_report "penetration" "<c(FF1F00)>Damage Counter: No Row For This Total<c(FFFFFF)>"}	; 2026-11-29 (owner: "3 yes but give them more appropriate names"): renamed, was "ERROR 3: Report" (ERROR 3); notes/robz-script-alerts.md
+		{con "ROBZ-ALERT robz_damage_counter_no_row: the damage counter step found no row for the vehicle total: the first counted hit of this step, or a total past 30, in damage_counter.inc 3_dam_add"}	; ALERT robz_damage_counter_no_row 2026-11-29 (owner: "3 yes but give them more appropriate names"): game.log line for the report above, was ERROR 3
 	}
 	{call "combat_capable_check"}
 }
@@ -359,7 +362,8 @@
 		{tags remove "4_dam 26_dam"}
 		{tags add "30_dam"}
 		else
-		{damage_report "penetration" "<c(FF1F00)>ERROR 3: Report<c(FFFFFF)>"}
+		{damage_report "penetration" "<c(FF1F00)>Damage Counter: No Row For This Total<c(FFFFFF)>"}	; 2026-11-29 (owner: "3 yes but give them more appropriate names"): renamed, was "ERROR 3: Report" (ERROR 3); notes/robz-script-alerts.md
+		{con "ROBZ-ALERT robz_damage_counter_no_row: the damage counter step found no row for the vehicle total: the first counted hit of this step, or a total past 30, in damage_counter.inc 4_dam_add"}	; ALERT robz_damage_counter_no_row 2026-11-29 (owner: "3 yes but give them more appropriate names"): game.log line for the report above, was ERROR 3
 	}
 	{call "combat_capable_check"}
 }
@@ -442,7 +446,8 @@
 		{tags remove "5_dam 25_dam"}
 		{tags add "30_dam"}
 		else
-		{damage_report "penetration" "<c(FF1F00)>ERROR 3: Report<c(FFFFFF)>"}
+		{damage_report "penetration" "<c(FF1F00)>Damage Counter: No Row For This Total<c(FFFFFF)>"}	; 2026-11-29 (owner: "3 yes but give them more appropriate names"): renamed, was "ERROR 3: Report" (ERROR 3); notes/robz-script-alerts.md
+		{con "ROBZ-ALERT robz_damage_counter_no_row: the damage counter step found no row for the vehicle total: the first counted hit of this step, or a total past 30, in damage_counter.inc 5_dam_add"}	; ALERT robz_damage_counter_no_row 2026-11-29 (owner: "3 yes but give them more appropriate names"): game.log line for the report above, was ERROR 3
 	}
 	{call "combat_capable_check"}
 }
@@ -522,7 +527,8 @@
 		{tags remove "6_dam 24_dam"}
 		{tags add "30_dam"}
 		else
-		{damage_report "penetration" "<c(FF1F00)>ERROR 3: Report<c(FFFFFF)>"}
+		{damage_report "penetration" "<c(FF1F00)>Damage Counter: No Row For This Total<c(FFFFFF)>"}	; 2026-11-29 (owner: "3 yes but give them more appropriate names"): renamed, was "ERROR 3: Report" (ERROR 3); notes/robz-script-alerts.md
+		{con "ROBZ-ALERT robz_damage_counter_no_row: the damage counter step found no row for the vehicle total: the first counted hit of this step, or a total past 30, in damage_counter.inc 6_dam_add"}	; ALERT robz_damage_counter_no_row 2026-11-29 (owner: "3 yes but give them more appropriate names"): game.log line for the report above, was ERROR 3
 	}
 	{call "combat_capable_check"}
 }
@@ -599,7 +605,8 @@
 		{tags remove "7_dam 23_dam"}
 		{tags add "30_dam"}
 		else
-		{damage_report "penetration" "<c(FF1F00)>ERROR 3: Report<c(FFFFFF)>"}
+		{damage_report "penetration" "<c(FF1F00)>Damage Counter: No Row For This Total<c(FFFFFF)>"}	; 2026-11-29 (owner: "3 yes but give them more appropriate names"): renamed, was "ERROR 3: Report" (ERROR 3); notes/robz-script-alerts.md
+		{con "ROBZ-ALERT robz_damage_counter_no_row: the damage counter step found no row for the vehicle total: the first counted hit of this step, or a total past 30, in damage_counter.inc 7_dam_add"}	; ALERT robz_damage_counter_no_row 2026-11-29 (owner: "3 yes but give them more appropriate names"): game.log line for the report above, was ERROR 3
 	}
 	{call "combat_capable_check"}
 }
@@ -673,7 +680,8 @@
 		{tags remove "8_dam 22_dam"}
 		{tags add "30_dam"}
 		else
-		{damage_report "penetration" "<c(FF1F00)>ERROR 3: Report<c(FFFFFF)>"}
+		{damage_report "penetration" "<c(FF1F00)>Damage Counter: No Row For This Total<c(FFFFFF)>"}	; 2026-11-29 (owner: "3 yes but give them more appropriate names"): renamed, was "ERROR 3: Report" (ERROR 3); notes/robz-script-alerts.md
+		{con "ROBZ-ALERT robz_damage_counter_no_row: the damage counter step found no row for the vehicle total: the first counted hit of this step, or a total past 30, in damage_counter.inc 8_dam_add"}	; ALERT robz_damage_counter_no_row 2026-11-29 (owner: "3 yes but give them more appropriate names"): game.log line for the report above, was ERROR 3
 	}
 	{call "combat_capable_check"}
 }
@@ -744,7 +752,8 @@
 		{tags remove "9_dam 21_dam"}
 		{tags add "30_dam"}
 		else
-		{damage_report "penetration" "<c(FF1F00)>ERROR 3: Report<c(FFFFFF)>"}
+		{damage_report "penetration" "<c(FF1F00)>Damage Counter: No Row For This Total<c(FFFFFF)>"}	; 2026-11-29 (owner: "3 yes but give them more appropriate names"): renamed, was "ERROR 3: Report" (ERROR 3); notes/robz-script-alerts.md
+		{con "ROBZ-ALERT robz_damage_counter_no_row: the damage counter step found no row for the vehicle total: the first counted hit of this step, or a total past 30, in damage_counter.inc 9_dam_add"}	; ALERT robz_damage_counter_no_row 2026-11-29 (owner: "3 yes but give them more appropriate names"): game.log line for the report above, was ERROR 3
 	}
 	{call "combat_capable_check"}
 }
@@ -812,7 +821,8 @@
 		{tags remove "10_dam 20_dam"}
 		{tags add "30_dam"}
 		else
-		{damage_report "penetration" "<c(FF1F00)>ERROR 3: Report<c(FFFFFF)>"}
+		{damage_report "penetration" "<c(FF1F00)>Damage Counter: No Row For This Total<c(FFFFFF)>"}	; 2026-11-29 (owner: "3 yes but give them more appropriate names"): renamed, was "ERROR 3: Report" (ERROR 3); notes/robz-script-alerts.md
+		{con "ROBZ-ALERT robz_damage_counter_no_row: the damage counter step found no row for the vehicle total: the first counted hit of this step, or a total past 30, in damage_counter.inc 10_dam_add"}	; ALERT robz_damage_counter_no_row 2026-11-29 (owner: "3 yes but give them more appropriate names"): game.log line for the report above, was ERROR 3
 	}
 	{call "combat_capable_check"}
 }

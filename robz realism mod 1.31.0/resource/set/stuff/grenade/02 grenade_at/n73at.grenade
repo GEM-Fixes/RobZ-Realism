@@ -1,6 +1,12 @@
 {from "pattern grenade_at"
+	{mass 2}	; 2026-11-29 (owner: "3 handle ALL weapon and ammo masses to the best of your ability"): complete grenade / charge, GoH no73 2.0; was 1 inherited from throwable.pattern
 	{inventory {size 2 1}}
 	{entity "grenade_n73at"}
+	; 2026-11-29: No. 73 is a 1.6 kg nitrogelatine blast grenade -> 16 on the charge rule (10 per kg); replaces the pattern's 5.0 core, area kept
+	{damage blastwave
+		{energy 16}
+		{area 0.2 0.4}
+	}
 	{damage cumulative
 		{damage 51}
 		{distance 0.5}

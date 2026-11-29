@@ -1,0 +1,27 @@
+; 40mm QF 2-pdr with the Littlejohn squeeze-bore adaptor (Daimler armoured car, 1944-45). rounds audit, 2026-11-29.
+; Copy of 40mm_oqf2pdr with the APSV values as its base values and no {parameters} blocks.
+; Fires only "bullet40lj eng" (filling): no HE, no plain AP, as the adaptor (it had to be taken off to fire them).
+;
+; Placed with the RobZ rules (owner 2026-11-29: "goh used its own scales"):
+;   range  - rules group direct_hv (range_scale.rules.inc), tier "minimum" 170 by ("range_minimum"), as the plain 2-pdr:
+;            about 1/8 of the 2-pdr's real effective range of 1400 m (robz-weapon-scales-real.tsv); no hand-set {range}.
+;   speed  - direct_hv rule: speed = the real AP muzzle velocity: APSV Mk II 1189 m/s (3900 ft/s; Wikipedia
+;            "Ordnance QF 2-pounder"; GoH 40mm_qf2_littlejohn passes the same real figure to its 0.75 speed scale).
+;   damage - the mod's damage_170: at20/at100/at170/at215/at250 = real 10/500/1000/1500/2000 m (gun/.presets "IRL range").
+;            Real APSV Mk II penetration, flat RHA: 120/103/86/71/59 mm at 100/500/1000/1500/2000 m (GoH 40mm_qf2_littlejohn
+;            a..e; GoH a..e are real 100/500/1000/1500/2000 m: its 88 mm KwK 36 row is the known 30-degree table x 1.35 at
+;            every point); 10 m = 124, the 100-500 m line carried back [I]. No historical table for Mk II was found
+;            (Wikipedia gives only Mk I: 88 mm at 450 m, 30 degrees).
+{from "pattern gun"		; "mk2daimler_lj"
+	{filling "bullet40lj eng"}
+	{fireSound "gun/45mm_oqf2pdr"}
+	{reloadSound "pak35"}
+	{rechargeTime 5}
+	("range_minimum")	; range 170 (direct_hv tier "minimum") 2026-11-29
+
+	("speed" s(1189))	; real APSV Mk II muzzle velocity, direct_hv speed = real MV 2026-11-29
+	("caliber_minimum")
+	{projectileDamage 76}
+	("damage_170" at20(124) at100(103) at170(86) at215(71) at250(59) max(170))	; real 10/500/1000/1500/2000 m, see header 2026-11-29
+	("accuracy_minimum")
+}

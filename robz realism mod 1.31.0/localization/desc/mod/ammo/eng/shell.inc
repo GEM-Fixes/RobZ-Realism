@@ -37,7 +37,7 @@
 ; [new] stuff shell/bullet95.eng.fg.ammo | weight 19 | used by 95mm_oqf
 {"bullet95_eng fg" "HE 95mm"}
 ; [new] stuff shell/bullet76.us3inch.fg.ammo | weight 13 | used by 76mm_kt26, 76mm_m7, 76mm_m7_2
-{"bullet76 us3inch fg" 		"76mm HE M42A1 Shell (3-inch M7)"}
+{"bullet76 us3inch fg" 		"76mm HE M42A1 Shell (3-inch M5/M7)"}
 ; [new] stuff shell/bullet20.eng.zenite.ap.ammo | cal 20mm | weight 25 | used by 20mm_flak38_x4, 20mm_oerlikon, 20mm_oerlikon_x2, 20mm_type2
 {"bullet20 eng zenite ap" 	"20mm AP Shot Mk.IX.T"}
 ; [new] stuff shell/bullet20.eng.zenite.fg.ammo | weight 25 | used by 20mm_flak38_x4, 20mm_oerlikon, 20mm_oerlikon_x2, 20mm_type2
@@ -84,8 +84,8 @@
 {"bullet88 eng sm"              "25-pdr HE Shell Mk.I.D"}
 ; [new] stuff shell/bullet94.eng.ap.ammo | weight 17 | used by 93mm_vickers
 {"bullet94 eng ap"		"3.7-inch AP Shot Mk.III"}
-; [new] stuff shell/bullet94.eng.apcbc.ammo | weight 17 | used by 93mm_vickers
-{"bullet94 eng apcbc"		"3.7-inch APCBC Shot Mk.IX"}
+; [new] stuff shell/bullet94.eng.aphe.ammo | weight 22.68 | used by 93mm_vickers (2026-11-29 (merge, owner "3.7-inch APCBC to solid and semi then"))
+{"bullet94 eng aphe"		"3.7-inch SAP Shell (semi-AP)"}
 ; [new] stuff shell/bullet94.eng.apds.ammo | weight 16.5 | used by 93mm_vickers
 {"bullet94 eng apds"		"3.7-inch APDS Shot Mk.I"}
 ; [new] stuff shell/bullet94.eng.fg.ammo | weight 18 | used by 93mm_vickers
@@ -98,3 +98,9 @@
 {"bullet114 eng fg" 		"4.5-inch HE Mk.I.D"}
 ; [new] stuff shell/bullet152.eng.fg.ammo | weight 38 | used by 152mm_bl6, 152mm_bl6_2
 {"bullet152 eng fg"		"6-inch HE Shell Mk.II.D"}
+; [new] stuff shell/bullet40.eng.fg.ammo | weight 4 | used by 40mm_oqf2pdr (rounds audit N5 2026-11-29)
+{"bullet40 eng fg"		"2-pdr HE/T Shell Mk.II"}
+; [new] stuff shell/bullet95.eng.sm.ammo | weight 19 | used by 95mm_oqf (rounds audit N4 2026-11-29)
+{"bullet95 eng sm"		"95mm Smoke Shell B.E."}
+; [new] stuff shell/bullet40lj.eng.apcr.ammo | used by 40mm_oqf2pdr_lj (Littlejohn, rounds audit 2026-11-29)
+{"bullet40lj eng apcr"		"2-pdr APSV Shot Mk.II (Littlejohn)"}

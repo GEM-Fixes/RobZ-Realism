@@ -1,0 +1,113 @@
+{
+ "tool": "spmis",
+ "v": 1,
+ "mission": "blast_range",
+ "campaign": "robz_blast_test",
+ "title": "Blast test range",
+ "map": "map/multi/robz_blast_range",
+ "exe": "mowas_2",
+ "spec": {
+  "name": "blast_range",
+  "campaign": "robz_blast_test",
+  "campaignTitle": "RobZ blast test range",
+  "title": "Blast test range",
+  "briefing": "Test range for the RobZ blast notes (2026-11-29). Gun line in the south, targets in four rows to the north. Pick a gun, load HE, order attack ground on a marker post, then read which targets broke. Restart the mission between tiers. Lane plan: README.md of the sub-mod.",
+  "date": "2026-11-29",
+  "place": "Test range",
+  "won": "Range time is over.",
+  "lost": "All own soldiers are dead. Restart the mission.",
+  "map": "map/multi/robz_blast_range",
+  "player": {
+   "army": "ger",
+   "start": [
+    0,
+    -3800
+   ],
+   "units": [
+    {
+     "name": "placeholder",
+     "def": "pak36",
+     "count": 1,
+     "at": [
+      0,
+      -3800
+     ],
+     "crew": {
+      "def": "mp/ger/rifle",
+      "count": 2
+     }
+    }
+   ]
+  },
+  "enemy": {
+   "army": "rus",
+   "defenders": [
+    {
+     "name": "placeholder_enemy",
+     "def": "pz4h",
+     "count": 1,
+     "at": [
+      0,
+      -1800
+     ]
+    }
+   ]
+  },
+  "objectives": [
+   {
+    "id": "range",
+    "type": "survive",
+    "minutes": 600,
+    "text": "Fire one tier, read the targets, restart"
+   }
+  ],
+  "lose": {
+   "allDead": true
+  }
+ },
+ "written": [
+  "resource/map/single/robz_blast_test/blast_range/map",
+  "resource/map/single/robz_blast_test/blast_range/map.net",
+  "resource/map/single/robz_blast_test/blast_range/map.ply",
+  "resource/map/single/robz_blast_test/blast_range/mtl0.mtl",
+  "resource/map/single/robz_blast_test/blast_range/0.mi",
+  "resource/map/single/robz_blast_test/blast_range/interface.set",
+  "resource/map/single/robz_blast_test/interface.set",
+  "localization/mission/single/robz_blast_test/campaign.lng",
+  "localization/mission/single/robz_blast_test/blast_range.lng",
+  "sound/mission/single/robz_blast_test/blast_range/story.wav",
+  "sound/mission/single/robz_blast_test/blast_range/start.wav",
+  "sound/mission/single/robz_blast_test/blast_range/outro_completed.wav",
+  "sound/mission/single/robz_blast_test/blast_range/outro_failed.wav"
+ ],
+ "created": [
+  "localization/mission/single/robz_blast_test/blast_range.lng",
+  "localization/mission/single/robz_blast_test/campaign.lng",
+  "resource/map/single/robz_blast_test/blast_range/0.mi",
+  "resource/map/single/robz_blast_test/blast_range/interface.set",
+  "resource/map/single/robz_blast_test/blast_range/map",
+  "resource/map/single/robz_blast_test/blast_range/map.net",
+  "resource/map/single/robz_blast_test/blast_range/map.ply",
+  "resource/map/single/robz_blast_test/blast_range/mtl0.mtl",
+  "resource/map/single/robz_blast_test/blast_range/spmis.json",
+  "resource/map/single/robz_blast_test/interface.set",
+  "sound/mission/single/robz_blast_test/blast_range/outro_completed.wav",
+  "sound/mission/single/robz_blast_test/blast_range/outro_failed.wav",
+  "sound/mission/single/robz_blast_test/blast_range/start.wav",
+  "sound/mission/single/robz_blast_test/blast_range/story.wav"
+ ],
+ "dirs": [
+  "localization",
+  "localization/mission",
+  "localization/mission/single",
+  "localization/mission/single/robz_blast_test",
+  "resource/map/single",
+  "resource/map/single/robz_blast_test",
+  "resource/map/single/robz_blast_test/blast_range",
+  "sound",
+  "sound/mission",
+  "sound/mission/single",
+  "sound/mission/single/robz_blast_test",
+  "sound/mission/single/robz_blast_test/blast_range"
+ ]
+}

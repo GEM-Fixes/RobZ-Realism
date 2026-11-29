@@ -5,11 +5,13 @@
 	{foresight "foresight1"}
 	; DIRECT 2026-11-28 (owner: adaptive aim -> direct, group mortar_direct): was adaptive {range 265 265}, speed 100 (unused), gravity 1. Undo tag howdirect-20261128
 	{aimtype direct}
-	{range 265 265}
-	{speed 100}	; speed 100 kept from the file
-	{gravity 3.84275}	; fitted: range 265 m reached at 45 deg (9.82)
+	; REAL 2026-11-29 (owner: Type 3 30 cm heavy mortar, MV 189.3 m/s, max range 3000-3145 m): was speed 100, gravity 3.84275, fireSound reactive/katyusha_burst
+	; names t4_30cm and 30cm_rocket are historical (a heavy mortar, not a rocket); kept because the entity, resupply and maps refer to them
+	{range 265 265}	; heavy-mortar line: 226.5 + 12.33 per real km of 3145 m = 265.3, rounded to 5 m
+	{speed 62.469}	; speed 0.33 x real MV 189.3 m/s
+	{gravity 1.49959}	; fitted: range 265 m reached at 45 deg (9.82)
 
-	{fireSound "reactive/katyusha_burst"}
+	{fireSound "reactive/mortar_heavy"}	; the heavy mortar shot of the 15 cm Type 97 (mortar150)
 	{spreading
 		{SpreadRadius 14.0}
 	}

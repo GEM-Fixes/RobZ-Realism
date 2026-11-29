@@ -66,7 +66,7 @@
 
 	{extender "inventory"
 		{box
-			{item "ammo bullet76 rus fg" 75}
+			{item "ammo bullet76 rusreg fg" 75}	; 2026-11-29 (merge, owner "it probably had its own rounds check goh"): KT-28 regimental round; was "ammo bullet76 rus fg"
 			{item "ammo dt29_mag" 2400}
 		}
 	}
@@ -74,7 +74,7 @@
 		("restore_ik_time")
 		{place "gun"
 			{RestoreIKAfterAim}
-			{weapon "76mm_kt26" filling "ammo bullet76 rus fg" 1}
+			{weapon "76mm_kt26" filling "ammo bullet76 rusreg fg" 1}	; 2026-11-29 (merge, owner "it probably had its own rounds check goh"): was "ammo bullet76 rus fg"
 			{charger "gunner"}
 			("abm_low_v4")
 		}

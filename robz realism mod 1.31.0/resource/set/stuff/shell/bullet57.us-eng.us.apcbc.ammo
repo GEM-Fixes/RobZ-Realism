@@ -1,9 +1,9 @@
 {from "pattern apcbc"
-	{tag "size_minimum" "shell_small" "pierce"}
+	{tag "size_minimum" "shell_small_no_filler" "pierce"}	; 2026-11-29: M86 APC is a solid shot (GoH tag without _he_filler), as the 57 mm eng ap/apc/apcbc and us ap files; was shell_small
 	{inventory
 		{size 4 1}
 	}
-	{mass 7}
+	{mass 6.23}	; 2026-11-29 (owner: "Correct wrong shell masses"): complete round, GoH base shell/bullet_57x441.usa.apcbche; was 7
 	("us" args 0.5)
 	{entity "shell_us_apcbc_57"}
 }

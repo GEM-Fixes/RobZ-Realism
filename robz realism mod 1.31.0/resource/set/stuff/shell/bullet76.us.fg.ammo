@@ -3,8 +3,8 @@
 	{inventory
 		{size 5 1}
 	}
-	("fg_minimum_low" args 3.0)
+	("fg_minimum" args 2.0)	; 2026-11-29 (owner Q4): M42A1 0.39 kg, the author's own row "76mm HE M42A1 = 0.39kg 2.0 fg_min", same as bullet76.us3inch.fg; was fg_minimum_low 3.0
 	("us_he" args 0.8)
-	{mass 13}
+	{mass 10.03}	; 2026-11-29 (owner: "Correct wrong shell masses"): complete round, GoH base shell/bulletusa_76x539.he; was 13
 	{entity "shell_fg_76"}
 }

@@ -33,7 +33,8 @@
 	{tags remove "4_dam_b 11_dam_b"}
 	{tags add "15_dam_b"}
 	else
-	{damage_report "body" "<c(FF1F00)>ERROR 3: Report<c(FFFFFF)>"}
+	{damage_report "body" "<c(FF1F00)>Damage Counter: No Row For This Total<c(FFFFFF)>"}	; 2026-11-29 (owner: "3 yes but give them more appropriate names"): renamed, was "ERROR 3: Report" (ERROR 3); notes/robz-script-alerts.md
+	{con "ROBZ-ALERT robz_damage_counter_no_row: the blast counter step +4 found no row for the vehicle blast total: the first counted blast of this step, or a total past the table, in damage_counter_blast_add4.inc, included in tank.inc blast_hit"}	; ALERT robz_damage_counter_no_row 2026-11-29 (owner: "3 yes but give them more appropriate names"): game.log line for the report above, was ERROR 3
 }
 {delay 0.01
 	("delay_tag" a(combat_capable_check_blast))

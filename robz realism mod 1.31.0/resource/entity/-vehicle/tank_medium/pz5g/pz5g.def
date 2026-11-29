@@ -17,8 +17,10 @@
 			{front	82}	;влд
 			;	{rear	40}
 			{top	0.1}	;внутренн€€ стенка
-			{bottom	30}
-			{right	62}	;нлд
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): body1 bottom = belly, 25 [G] panzer5g.ext:46 (front hull; rear belly 16 at :65 shares this slot); was 30 (hidden, read 17)
+			{bottom	25}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): body1 right = lower glacis, 52 [G] panzer5g.ext:43 (body1 front "Lower Nose"); was 62 (hidden by the macro, read 50)
+			{right	52}	;нлд
 		}
 	}
 	{volume "body2"	;верхн€€ часть корпуса
@@ -37,7 +39,8 @@
 		{thickness 50	;G - 50мм/30град, D - 40мм/40град
 			{front	0.1}	;внутренн€€ стенка
 			{rear	40}
-			{top	17}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): body3 top = engine deck roof, 16 [G] panzer5g.ext:71; was 17 (hidden, read 25)
+			{top	16}
 			{bottom	17}
 		}
 	}
@@ -74,13 +77,16 @@
 		{thickness 10}
 	}
 	; --- end Godny hitbox armor ---
-	("armor_heavy_advanced" turret(100 45 45 30) body_mm(82 50 40 17) body2(82 40 40 17) body3(62 40 40 25))
+	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): side (and body1, body3 top) args 0 so the own {thickness} slots above are used (eGameEntityArmor.cpp:135); body1 lower side 40 [G] :42, body2 upper side 50 [G] :50, body3 side 50 [G] :69; was body_mm(82 50 40 17) body2(82 40 40 17) body3(62 40 40 25)
+	("armor_heavy_advanced" turret(100 45 45 30) body_mm(82 0 40 0) body2(82 0 40 17) body3(62 0 40 0))
 	("armor_engine"  t(40 50 40 17))
-	("armor_mantlet" t(110))
+	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"; "Build the cast factor in but comment it"): mantlet, cast: nominal 110 mm x 0.8063 (Gates of Hell cast-steel factor, panzer5g.ext:89-90) = 88.7; was 110
+	("armor_mantlet" t(88.7))
 	("ger_2-5x_sight")
 	("ger_5x_sight")
 
-	("shield" args 8)
+	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"; "Spaced plates are their own thing"): Schuerzen and fenders, own shield* volumes, 5 [G] panzer5g.ext:7,15-26; was 8
+	("shield" args 5)
 	{extender "shield"
 		{on}
 	}

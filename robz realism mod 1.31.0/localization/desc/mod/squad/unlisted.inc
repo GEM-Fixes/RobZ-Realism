@@ -268,8 +268,8 @@
 {"flak18a_ss(ger_ss)" "88mm FlaK 18"}
 ; [new] no buy-list card names this key
 {"nebelwerfer41_ss(ger_ss)" "150mm Nebelwerfer 41"}
-; [new] no buy-list card names this key
-{"nebelwerfer42_ss(ger_ss)" "280/320mm Nebelwerfer 41"}
+; [new] no buy-list card names this key | 2026-11-29 owner: the 28/32 cm Nebelwerfer 41 (was "280/320mm Nebelwerfer 41"); key name historical
+{"nebelwerfer42_ss(ger_ss)" "28/32 cm Nebelwerfer 41"}
 ; [new] no buy-list card names this key
 {"np_sdkfz251_1w_ss(ger_ss)" "SdKfz 251/1 Wurfrahmen 40 'Stuka zu fuss'"}
 ; [new] no buy-list card names this key

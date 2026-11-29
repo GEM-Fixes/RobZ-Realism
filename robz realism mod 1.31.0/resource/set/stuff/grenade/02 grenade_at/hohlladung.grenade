@@ -1,7 +1,9 @@
 {from "pattern throwable"
+	{mass 3}	; 2026-11-29 (owner: "3 handle ALL weapon and ammo masses to the best of your ability"): complete grenade / charge, GoH hafthohlladung 3; was 1 inherited from throwable.pattern
 	{tag "ap big cumulative pierce grenade"}
+	; 2026-11-29: 1.5 kg shaped charge -> 6.3 = the RPG-40 point (0.76 kg, 5.0) x cube root (1.5/0.76); was 4.0, below the 0.5-0.85 kg grenades
 	{damage blastwave
-		{energy 4.0}
+		{energy 6.3}
 		{area 0.4 0.8}
 	}
 	{damage add blastwave

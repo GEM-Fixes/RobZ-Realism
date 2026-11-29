@@ -7,6 +7,167 @@ This file is a short summary of all work on RobZ Realism 1.31.0 since the import
 Baseline: the imported mod (git "Start (part N/28)"). Covered: 2026-11-16 to 2026-11-19, up to commit 2566d233a, plus the not yet committed work of 2026-11-19 evening (small shovel for every breed, 60 mm call-in price).
 Every balance and gameplay value is listed in BALANCE.md. Nothing has been tested in the game yet.
 
+## Class tags for the classless rounds, big HE, HE rockets, AZh ampoule (2026-11-29, loose tree only, not run in the game)
+- Owner: "2 yes" (class tags for the classless rounds); then "Big he set / 1 Add as needed / 2 it's fire only".
+- 3.7-inch APDS now carries shell_big_apcr; 30 mm, 37 mm German and 2-pdr Littlejohn APCR carry shell_minimum (each
+  had a class name nothing read).
+- 21 cm Italian, 28 cm F-674 / F-674K and 60 cm heavy shells get the HE type tag fg; every HE shell of 183 mm and up
+  (7.2-inch, 203 mm B-4 and M1, 21 cm German and Italian, 28 cm Br-5 both, 290 mm petard, 60 cm Karl both) carries
+  shell_maximum, as the 150-170 mm HE: a direct hit on a vehicle does what a 15 cm HE hit does.
+- AZh ampoule: fire only; it never pierces now and bursts into fire where it hits (no class).
+- 120 mm Soviet incendiary bomb unchanged (incendiary type, its tag is incendiary_med).
+- HE rockets carry damage classes like the HE shells (owner: "Rockets are added to the classrrs"): shell_maximum for
+  the Type 4 20 cm, Type 3 30 cm, M-31, 28 cm and 21 cm Nebelwerfer, 15 cm Nebelwerfer and Panzerwerfer, Sturmtiger;
+  shell_verybig for the Calliope 4.5-inch M8 and the M-13 Katyusha. Kept: RS-82, Land Mattress, RP-3 Tulip, 32 cm
+  incendiary rocket.
+- Details: BALANCE.md topic 0zs.
+
+## Named error alerts in scripts (2026-11-29, loose tree only, not run in the game)
+- Owner: "Also add to rules and for this to add error alerts to any scripts where something unexpected could
+  happened. All named and described, be thorough."
+- Standing rule: error alerts in every RobZ script, named and described; rule, mechanism, naming, tester use and the
+  list in notes\robz-script-alerts.md (new). Mechanism: `{con "ROBZ-ALERT <name>: ..."}`, a game.log line, no flag name.
+- Run-time alerts: robz_canister_ring_no_band (human.inc), robz_pierce_class_missing (penetration_safety.inc, logs the
+  ERROR 2), robz_spallgate_no_volume (tank.inc spall gate). Static checks: 8 rounds without a penetration class found.
+- Second pass, low-cost alerts (owner: "1 yes"): robz_canister_carrier_not_deleted, robz_canister_ring_with_source,
+  robz_canister_ring_code_above_band, robz_ring_guard_sourced (8 guards), robz_pierce_class_both_big.
+- Damage-check reports renamed (owner: "3 yes but give them more appropriate names") and logged: ERROR 1 -> "Damage
+  Check: No Total Damage Tag" (robz_damage_check_no_total), ERROR 2 -> "Hit Check: Round Has No Damage Class",
+  ERROR 3 -> "Damage Counter: No Row For This Total" (robz_damage_counter_no_row, 30 places in 12 files).
+- Details: BALANCE.md topic 0zr.
+
+## Spall limited to body, turret and engine hits (2026-11-29, loose tree only, not run in the game)
+- Owner: "Spall should be limited to body, engine, and turret hits"; then "For the mantlet set / 1 yes" (a mantlet
+  hit counts as a turret hit).
+- Tank damage: spall and the crew kills of non-penetrating shell hits (including the HE seat kills) now happen only on
+  hull (body), turret and engine hits; a hit on the gun mantlet counts as a turret hit. Tracks, wheels, gun, skirts
+  and spaced plates no longer kill crew this way. Chances unchanged. One gate block in tank.inc (entity tag
+  "spall_zone", no flag name).
+- Owner: "The mantlet is not excluded it should be always considered the turret". The older turret spall rows now
+  also run on every mantlet hit, not only on the 13 units whose mantlet is tagged turret. Chances unchanged.
+- Details: BALANCE.md topic 0zq.
+
+## Canister rounds (2026-11-29, loose tree only, not run in the game)
+- Canister for the US 37 mm M3 / M5 / M6 and the Soviet 45 mm and 76 mm guns (design C): a real bullet plus one
+  invisible carrier that fires timed chance rings sized to the real ball pattern, ending at 78 / 87 / 95 m.
+- Taken from the HE count of each unit that carries it (totals kept); resupply rows; localization; range-scale group "canister".
+- Targeting: kept against men in the open or in bushes, HE for men in cover, AP / HE for vehicles; never loaded by
+  itself, bots never use it.
+- Ring-energy guards in blast_safety, fortify, cannon, dummy and flora. Rings duck tank commanders and break windows
+  on purpose (owner), no guard there.
+- Details: BALANCE.md topic 0zp.
+
+## Masses of shells, ammunition and weapons (2026-11-29, loose tree only, not run in the game)
+- Owner: "Use the 100 kg Goliath load", "Fill correct shell masses"; then "3 handle ALL weapon and ammo masses to the
+  best of your ability through the established pipe".
+- Goliath blast from the spec curve for the 100 kg charge (63.5 / 28.6), soldier kill radius held at 31.1 m.
+- Ammunition: 225 shell, mortar and rocket masses, then 213 items in a second pass, set to the complete round / one
+  cartridge / the grenade as thrown; hand grenades get their own line instead of the pattern's 1 kg. Several heavy
+  rounds now over 110 kg (no pickup by one man).
+- Weapons: 173 items carry their real empty mass; mounted weapons left (no effect). 44 breed sets cross a stamina band.
+- Tables: notes\robz-shell-masses.tsv, notes\robz-weapon-masses.tsv. Details: BALANCE.md topic 0zo.
+
+## Duplicate rounds merged, AA speeds, short Soviet 76 mm and 3.7-inch rounds (2026-11-29, loose tree only, not run in the game)
+- Owner: "Merge the rounds if they are the exact same gun and rounds"; then "it probably had its own rounds check
+  goh"; "3.7-inch APCBC to solid and semi then".
+- 5 duplicate round files folded into their twins (pz1 and one ground model repointed); towed 3-inch M5 fires the
+  3-inch rounds; one real-based M93 HVAP row; Nimrod 36M speed 881; ammo strings of the BT-7A, T48 GMC and 155 mm GPF
+  narrowed.
+- AA speeds at the real AP muzzle velocity: Flak 38 (and quad) 800, Type 2 830, Scotti quad 830.
+- KT-28 (BT-7A) and the 1943 regimental gun fire their own 76.2x167R rounds (new tag rusreg, HE and HEAT).
+- QF 3.7-inch: the APCBC round (no source) replaced by the solid AP shot and a new SAP round; loads and resupply split.
+- Details: BALANCE.md topic 0zn.
+
+## Big-calibre no-filler class (2026-11-29, loose tree only, not run in the game)
+- Owner: "Add the big caliber no filler and fit it in design".
+- New class tag `shell_big_no_filler` (85-105 mm solid shot): pierce odds in the four tank files, safety counter step
+  6, treated like shell_big by the size readers. The 25-pdr AP and the 3.7-inch AP shot carry it.
+- Details: BALANCE.md topic 0zm.
+
+## Rounds audit follow-up (2026-11-29, loose tree only, not run in the game)
+- Owner: "Add a new little John armored car"; "yes and add a duplicate for 44 with slightly adjusted pricing"; "For
+  the little John and other remember goh used its own scales".
+- Littlejohn Daimler (mk2daimler_lj, 1944-45): APSV Mk II only (52), cost 210 / 250, gun on the RobZ scales (range
+  tier 170, 1189 m/s, 124 / 103 / 86 / 71 / 59). Hero cards isu_122_hero and elite_is_2_hero 1945 only; new 1944
+  copies isu_122_hero_44 (7.0 SP) and elite_is_2_hero_44 (19.0 SP) with BR-471.
+- Italian 75 mm EP 70 mm on every 75 mm gun (75/34 was 72); 7.5 cm smoke for the KwK 37 / StuK 37 / K51 on six units;
+  t34_3_fin_vet ammo strings fixed; 57mm_type2 in the range scale rules (exception).
+- Details: BALANCE.md topic 0zl.
+
+## Blast test range and notes (2026-11-29, no mod data changed, not run in the game)
+- New sub-mod `robz blast test range`: one single-player mission on a flat map, lanes of targets and a gun line per tier.
+- Notes: blast redesign spec (notes\robz-blast-redesign-spec.md, plan only, being revised); canister study (notes\robz-canister-study.md).
+- Details: BALANCE.md topic 0zk.
+
+## Captured equipment: one rare round (2026-11-29, loose tree only, not run in the game)
+- Owner: "Limit all captured equipment to 50 percent chance of one rare round."
+- Captured equipment (TACAM T-60, TACAM R-2, Finnish T-34-85 and its veteran) carries one rare round instead of
+  five; the four rounds went to plain AP (totals kept). New shared macro `properties/robz/captured.inc`
+  (`captured_rare`).
+- The owner's 50 % chance is not possible in the engine; only the one-round limit is in.
+- Details: BALANCE.md topic 0zj.
+
+## Rounds audit, Axis side (2026-11-29, loose tree only, not run in the game)
+- Owner: "Add the other shells. Gates of hell base is a great reference to what shells were available at what time.
+  If there are differences then split the model by year."
+- 20 mm HE for the Italian, Hungarian and Polish 20 mm guns; Italian EP hollow charge for the 47/32, 47/40, 75/18,
+  75/32 and 75/34 (the 75/34 EP that the P40 already loaded now exists); BT-42 HEAT; I Gr 39 Hl/A on both Grille;
+  Finnish 37 mm Bofors loses its APCR; nation tags on four gun fillings; 1941 PaK 36 card (pak36_41) without the
+  Stielgranate 41.
+- Details: BALANCE.md topic 0zi. Audit: notes\robz-rounds-audit-axis.md.
+
+## Rounds audit, Allied side (2026-11-29, loose tree only, not run in the game)
+- Owner: "Add the other shells. Gates of hell base is a great reference to what shells were available at what time.
+  If there are differences then split the model by year." Then: "Do the 2lb he then"
+- M61 on eight 75 mm units, M62 on two 76 mm units, 95 mm smoke on three CS tanks, 2-pdr APCBC + HE from 1943 (new
+  mk2daimler_43, mk7_43; mk3_43 APCBC only), no M112 on the M114 howitzer, no HEAT on the 1942 ZiS-3.
+- New units split by year: 1942 KV-1 / KV-1S, 1944 IS-2 / ISU-122 (BR-471) and 1941-42 M-30 without the later
+  rounds. Totals kept.
+- Details: BALANCE.md topic 0zh.
+
+## Nebelwerfer 41 (28/32 cm) and Ha-To muzzle blast (2026-11-29, loose tree only, not run in the game)
+- Owner: "Nebelwerfer 42 is actually the 28/32 so change it and its name and local as such." Ha-To: "Muzzle blast
+  no smoke"; "Correct wrong shell masses".
+- nebel42 weapon (unit nebelwerfer42) is now the 28/32 cm Nebelwerfer 41: speed 47.85, gravity 0.686887, range 230
+  (was 105.6 / 3.34541 / 250); names "28/32 cm Nebelwerfer 41" on the unit, SS card and weapon; new info text; rocket
+  rule exception removed. Identifiers stay.
+- Ha-To: heavy-mortar muzzle blast (muzzle_maximum_nodust) instead of rocket launch smoke, death blast kept; 30 cm
+  bomb mass 170 kg (was 60).
+- Details: BALANCE.md topic 0zg.
+
+## Blast values by filler (2026-11-29, loose tree only, not run in the game)
+- Owner: answers to the blast proposals ("Change the Goliath to 47 and such.", "Adjust", "12 per item"), then "For
+  sturmtiger and others adjust to fit cubic then".
+- Filler fixes from robz-blast-proposals.md sections 2-6: 8 cm R-Sprgr, Tulip, 32 cm Flamm (burster only), Goliath
+  47 / 18.6; tier fixes for 13 small-calibre files and 114 mm fin, 100 mm and 95 mm; value fixes 76 mm (US both 2.0,
+  Soviet art 3.4), 50 mm, 47 mm Type 1, 75 mm Type 5, Stielgranate ring, 75 mm HEAT, 85 mm, 15 cm Gr 19, 120 mm
+  F-843, BL 4.5, leFH 18, 122 / 120 mm HEAT; small mortars ordered by filler.
+- Grenades OTO, Breda, Hungarian, Kasapanos 2 / 4 kg, No. 73, Type 3, Hafthohlladung; mod copies of base
+  antitank.mine (40) and type3at.grenade (5.0); OF-843A ring now "add"; dead apcr layers removed; dated notes under
+  the design tables; house comments corrected.
+- Large blast blocks on the cube-root curve from the 28 cm block: Sturmtiger, 60 cm Karl light and heavy, M-31,
+  Type 4 20 cm, 210 mm ita, 290 mm Petard, off-map 240 mm. The Type 4 20 cm rocket and the 210 mm ita were first set
+  by the filler lines (13 and 24.7), then refitted to the cube root (27.5 and 27.2) the same day.
+- Details: BALANCE.md topic 0zf.
+
+## Ha-To: real muzzle velocity and range, heavy mortar (2026-11-29, loose tree only, not run in the game)
+- Owner: "Also update the hato with the following real information to be converted - Muzzle Velocity. 189.3 m/s
+  (621 ft/s) - Maximum Range. 3,000-3,145 meters. It was also a heavy mortar not a rocket"
+- Type 4 Ha-To 30 cm mortar: speed 100 -> 62.469 (0.33 x 189.3 m/s), gravity 3.84275 -> 1.49959 (265 m at 45 deg).
+  Range stays 265 m, now from the heavy-mortar line (226.5 + 12.33 per real km of 3145 m).
+- Heavy mortar, not rocket: fire sound katyusha_burst -> mortar_heavy, no rocket smoke trail on the bomb, names
+  "300mm Type 3 heavy mortar" and "300mm Type 3 mortar bomb", class line and card text say mortar.
+- File and key names (t4_30cm, 30cm_rocket) are historical and kept. Mass, tags and the def prop are left (reasons in
+  the balance file).
+- Details: BALANCE.md topic 0ze.
+
+## Calliope rocket and Ha-To filler (2026-11-29, loose tree only, not run in the game)
+- Owner: "use the heavier rocket for the calliope. Ha-to is to be 50kg of filler."
+- Calliope 4.5-in rocket: blast value 5.0 -> 5.9 (M8A3 with 2.31 kg of filler in place of the plain M8 with 1.95 kg).
+- Type 4 Ha-To 30 cm: blast energies 35 -> 40 and 16 -> 18 (50 kg of filler, the mod's own figures for the
+  28 cm rocket with 49.9 kg). Radii unchanged.
+- Details: BALANCE.md topic 0zd. Audit that found both: notes\robz-filler-audit-other.md.
+
 ## Vehicle damage schemes filled in (2026-11-29, loose tree only, not run in the game)
 - Owner: "Copy near identical units in robz. Check valour for axis minors missing structs. Generate the rest."
 - Of 168 units with no damage picture under the unit card (or a broken one), 136 now have a working one:

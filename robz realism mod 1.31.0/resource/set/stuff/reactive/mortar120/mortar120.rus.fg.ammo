@@ -3,11 +3,11 @@
 	{inventory
 		{size 3 1}
 		{weight 70}
-	}	{mass 2}
+	}	{mass 16}	; 2026-11-29 (owner: "Correct wrong shell masses"): complete round, GoH base mortar/mortarrus_120.he; was 2
 	{entity "ammo_mortar120_f843"}
 	{view "ammo_mortar120_f843"}
 	{detonationThickness 1}
 
-	("fg_medium_v3" args 7.7)
+	("fg_medium_v3" args 6.8)	; 2026-11-29: F-843 2.789 kg (GoH; sources 2.68-3.0) -> 6.85 on the fg_medium line, = 12 cm Wgr 42 (6.8); was 7.7 (the table's 3.9 kg)
 
 }

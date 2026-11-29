@@ -1,0 +1,11 @@
+; bullet94.eng.aphe - QF 3.7-inch SAP (semi-armour-piercing) round with a burster, fired by 93mm_vickers
+; 2026-11-29 (merge, owner "3.7-inch APCBC to solid and semi then"): replaces bullet94.eng.apcbc (no source for a 3.7-inch APCBC); GoH base has AP shot (filler 0) and SAP (filler 254 g)
+{from "pattern aphe"
+	{tag "big" "size_small" "highvel_medium" "shell_big" "pierce"}	; large shell WITH filler: the normal shell_big path (spec section 7); no burster blast block, as the other large aphe files
+	{inventory
+		{size 5 1}
+	}
+	("us" args 1)
+	{mass 22.68}	; complete round, GoH base shell/bulleteng_94_l50.aphe; burster 0.254 kg (GoH gun/94mm_qf3_7_aa filler(254))
+	{entity "shell_ap_93"}
+}

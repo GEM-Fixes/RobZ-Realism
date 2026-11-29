@@ -16,7 +16,8 @@
 	("armor_mantlet"  t(13))
 	{extender "inventory"
 		{box
-			{item "ammo bullet114_fin fg"  24}
+			{item "ammo bullet114_fin fg"  21}	; 2026-11-29 (rounds-axis N10): 24 -> 21 + HEAT 3 (GoH bt42 6 of 49 = 12 %), total kept
+			{item "ammo bullet114_fin heat" 3}
 		;{item "ammo bullet114_fin sr"  10}
 		}
 	}

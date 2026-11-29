@@ -38,16 +38,16 @@
 	("us_5x_sight_no_visor1")
 	{extender "inventory"
 		{box
-			{item "bullet76 us ap" 4}
-			{item "bullet76 us apcbc" 4}
-			{item "bullet76 us fg" 5}
+			{item "bullet76 us3inch ap" 4}	; 2026-11-29 (merge): 3-inch M5 round (76x585R); was "bullet76 us ap"
+			{item "bullet76 us3inch apcbc" 4}	; 2026-11-29 (merge): 3-inch M5 round (76x585R); was "bullet76 us apcbc"
+			{item "bullet76 us3inch fg" 5}	; 2026-11-29 (merge): 3-inch M5 round (76x585R); was "bullet76 us fg"
 			{item "sandbag_kit2"}
 		}
 	}
 	{Weaponry
 
 		{place "gun"
-			{weapon "76mm_m5" filling "bullet76 us apcbc" 1}
+			{weapon "76mm_m5" filling "bullet76 us3inch apcbc" 1}	; 2026-11-29 (merge): was "bullet76 us apcbc"
 
 			{Rotate}
 			("abm_field_gun")

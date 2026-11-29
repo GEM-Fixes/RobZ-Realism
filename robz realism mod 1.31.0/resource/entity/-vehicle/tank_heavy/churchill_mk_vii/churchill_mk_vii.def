@@ -3,7 +3,8 @@
 	(include "churchill_mk_vii.inc")
 	{extender "inventory"
 		{box
-			{item "ammo bullet75 us ap" 30}
+			{item "ammo bullet75 us eng apcbc" 22}	; M61 APC added (rounds audit N1, GoH Shermans/Churchill/Cromwell carry M61; M61:M72 = 28:10 as on m4a3_75) 2026-11-29
+			{item "ammo bullet75 us ap" 8}	; M72 AP, was 30 (total kept) 2026-11-29
 			{item "ammo bullet75 us fg" 54}
 			{item "ammo mg_mauser belt red" 3475}
 		}

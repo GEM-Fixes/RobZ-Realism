@@ -679,7 +679,8 @@
 		("delay_tag" a(cumulative_damage_blast_to_armor))
 	}
 	else
-	{damage_report "body" "<c(FF1F00)>ERROR 1: Report<c(FFFFFF)>"}
+	{damage_report "body" "<c(FF1F00)>Damage Check: No Total Damage Tag<c(FFFFFF)>"}	; 2026-11-29 (owner: "3 yes but give them more appropriate names"): renamed, was "ERROR 1: Report" (ERROR 1); notes/robz-script-alerts.md
+	{con "ROBZ-ALERT robz_damage_check_no_total: the blast combat check found no blast-total tag 1_dam_b to 22_dam_b on the vehicle, in combat_capable_check_blast.inc, included in tank.inc blast_hit"}	; ALERT robz_damage_check_no_total 2026-11-29 (owner: "3 yes but give them more appropriate names"): game.log line for the report above, was ERROR 1
 }
 {delay 0.2
 	{tags remove "blasted_body_front blasted_body_back blasted_body_left blasted_body_right blasted_body_top blasted_turret_front blasted_turret_back blasted_turret_left blasted_turret_right blasted_turret_top blasted_engine_front blasted_engine_back blasted_engine_left blasted_engine_right blasted_engine_top"}

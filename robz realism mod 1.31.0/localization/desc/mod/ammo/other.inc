@@ -12,6 +12,8 @@
 {"smokecaller" "Smoke caller"}
 ; [new] stuff shell/bullet20_pol.zenite.ammo | cal 20mm | weight 25 | used by 20mm_fka_wz
 {"bullet20_pol zenite" "AP PZS 20mm"}
+; [new] stuff shell/bullet20_pol.zenite.fg.ammo | cal 20mm | weight 25 | used by 20mm_fka_wz (rounds-axis S15, 2026-11-29)
+{"bullet20_pol zenite fg" "HE 20mm"}
 ; [new] stuff missile/buzoganyveto215.ammo | weight 100 | used by buzoganyveto, buzoganyveto2
 {"buzoganyveto215" "HEAT \"Buzogány\""}
 ; [new] stuff rifle/carcano_m91 | takes 6x52

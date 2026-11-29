@@ -108,6 +108,8 @@
 			{components "body" break}
 			else stuff "shell_big"
 			{components "body" break}
+			else stuff "shell_big_no_filler"	; 2026-11-29 (owner: "Add the big caliber no filler and fit it in design"): as shell_big
+			{components "body" break}
 			else stuff "shell"
 			{if rand 0.4
 				{components "body" break}

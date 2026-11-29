@@ -1,0 +1,27 @@
+{
+  "name": "blast_range",
+  "campaign": "robz_blast_test",
+  "campaignTitle": "RobZ blast test range",
+  "title": "Blast test range",
+  "briefing": "Test range for the RobZ blast notes (2026-11-29). Gun line in the south, targets in four rows to the north. Pick a gun, load HE, order attack ground on a marker post, then read which targets broke. Restart the mission between tiers. Lane plan: README.md of the sub-mod.",
+  "date": "2026-11-29",
+  "place": "Test range",
+  "won": "Range time is over.",
+  "lost": "All own soldiers are dead. Restart the mission.",
+  "map": "map/multi/robz_blast_range",
+  "player": {
+    "army": "ger",
+    "start": [0, -3800],
+    "units": [
+      { "name": "placeholder", "def": "pak36", "count": 1, "at": [0, -3800], "crew": { "def": "mp/ger/rifle", "count": 2 } }
+    ]
+  },
+  "enemy": {
+    "army": "rus",
+    "defenders": [
+      { "name": "placeholder_enemy", "def": "pz4h", "count": 1, "at": [0, -1800] }
+    ]
+  },
+  "objectives": [ { "id": "range", "type": "survive", "minutes": 600, "text": "Fire one tier, read the targets, restart" } ],
+  "lose": { "allDead": true }
+}

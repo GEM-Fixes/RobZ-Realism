@@ -39,3 +39,5 @@
 ; -- button hero, group h11 --
 ; [new] card "stalins_sledgehammers_hero(rus)" cost 17 lvl 1 | soldiers vehicle_supporter x4, tankman2 | vehicles 203b4 x2 | tags all hero artillery heavyart 44 45 43 42 41 | units/rus/vehicles_44-45.set:146
 {"stalins_sledgehammers_hero(rus)" "Stalin's Sledgehammers"}
+; [new] card "isu_122_hero_44(rus)" cost 7 lvl 1 | soldiers tankman x3, tankman2 | vehicles isu122_44 | tags hero 44 sheavy | units/rus/vehicles_44-45.set | 1944 copy of isu_122_hero (BR-471), rounds audit 2026-11-29
+{"isu_122_hero_44(rus)" "ISU-122"}

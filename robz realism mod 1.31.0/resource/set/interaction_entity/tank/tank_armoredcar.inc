@@ -670,6 +670,70 @@
 		pierce_turret__kill_commander(0.75)
 		pierce_turret__kill_gunner2(0.75)
 	)
+	;///////////////////////////////////////////////////////// 85to105 no HE filler
+	; 2026-11-29 (owner: "Add the big caliber no filler and fit it in design"): solid shot of the big class (25-pdr AP, 3.7-inch AP).
+	; Odds = the 85to105 block x the 75-76 step of this file (shell_medium_no_filler / shell_medium); ratio above 1
+	; kept at 1, turret tear 0 as in every no-filler block. Not run in the game [T]. robz-blast-redesign-spec.md 7.
+	("damage_process_pierce"
+		staff(shell_big_no_filler)
+
+		;Probability component brake\destroy (Name_of_Event__Consequences) for this stuff=========
+		pierce_gun_main(1)
+		pierce_front_back_track(0.5)
+		pierce_left_right_track(0.4)
+		pierce_inventory__explosive(0)
+
+		pierce_crew_bail(0)
+		pierce_internal_damage(0.71)
+		pierce_body__ammo_fire(0.22)
+		pierce_turret__ammo_fire(0.16)
+
+		pierce_transmission_break(0)
+		pierce_turret_drive_break(0)
+		pierce_gun_drive_break(0)
+		pierce_gun_breech(0)
+		;--------------------------
+		pierce_body__burn(0)
+		pierce_body__body_brake(0.5)
+		pierce_body__body_destroy(0.8)
+		;--------------------------
+		crew_shock_time(5)
+		;--------------------------
+		pierce_turret__explosive(0)
+		pierce_turret__tear(0)
+		pierce_turret__turret_destroy(0.14)
+
+		pierce_mantlet__gun_destroy(0.45)
+		pierce_turret__gun_destroy(0.35)
+
+		pierce_turret_front__turret_brake(0.56)
+		pierce_turret_back__turret_brake(0.56)
+		pierce_turret_left_right__turret_brake(0.56)
+
+		pierce_turret_front__gun_brake(0.56) pierce_mantlet__gun_brake(0.56)
+		pierce_turret_back__gun_brake(0.67)
+		pierce_turret_left_right__gun_brake(0.57)
+
+		;---------------------------
+		pierce_engine__engine_brake(1)
+		pierce_engine__engine_burn(0.17)
+		pierce_engine__fuel_leak(0.22)
+		shell_shatter(0.025)
+
+		;Probability crew die
+		;--------------------------
+		pierce_body__kill_charger(0.34)
+		pierce_body__kill_gunner_main(0.19)
+		pierce_body__kill_driver(0.5)
+		pierce_body__kill_commander(0.19)
+		pierce_body__kill_gunner2(0.19)
+		;--------------------------
+		pierce_turret__kill_charger(0.25)
+		pierce_turret__kill_gunner_main(0.75)
+		pierce_turret__kill_driver(0.25)
+		pierce_turret__kill_commander(0.34)
+		pierce_turret__kill_gunner2(0.23)
+	)
 	;///////////////////////////////////////////////////////// 85to105 APCR/HVAP/APDS
 	("damage_process_pierce"
 		staff(shell_big_apcr)

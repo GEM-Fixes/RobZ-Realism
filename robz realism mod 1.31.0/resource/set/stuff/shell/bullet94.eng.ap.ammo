@@ -1,9 +1,9 @@
 {from "pattern ap"
-	{tag "big" "size_small" "shell_big" "pierce"}
+	{tag "big" "size_small" "shell_big_no_filler" "pierce"}	; 2026-11-29 (owner: "Add the big caliber no filler and fit it in design"): QF 3.7-inch AP shot, no filler: GoH base gun/94mm_qf3_7_aa shell(ap) filler(0); was "shell_big"
 	{inventory
 		{size 5 1}
 	}
 	("us" args 1)
-	{mass 17}
+	{mass 22.68}	; 2026-11-29 (owner: "Correct wrong shell masses"): complete round, GoH base shell/bulleteng_94_l50.ap; was 17
 	{entity "shell_ap_93"}
 }

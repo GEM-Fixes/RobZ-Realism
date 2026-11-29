@@ -8,10 +8,13 @@
 	{range 200 200}
 	{projectileDamage 56}
 	("damage" a(56) b(44) c(33) d(25) e(19))
-	{parameters "cu"
+	{parameters "cu"	; 2026-11-29 (rounds-axis N7): EP round now exists (bullet47_ita.cu); author values 450 / 60 kept,
+						; damage made flat with range (was a(60) b(0): nothing past 100 m)
+						; 2026-11-29 (rounds-axis-2): no Italian figure found; 60 kept between 55 (wwiitanks calc, Bohler HEAT)
+						; and 112 (Panzergranate table, unsourced; above 2 calibres, not likely for a 1.23 kg shell)
 		("speed" s(450))
 		{projectileDamage 60}
-		("damage" a(60) b(0) c(0) d(0) e(0))
+		("damage_heat" damage(60) max(200))
 	}
 	{parameters "apbc"
 		("damage" a(57) b(49) c(41) d(35) e(29))

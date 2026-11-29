@@ -1,4 +1,5 @@
 {from "pattern grenade_ap"
+	{mass 0.21}	; 2026-11-29 (owner: "3 handle ALL weapon and ammo masses to the best of your ability"): complete grenade / charge, OTO Mod. 35 about 0.21 kg [I]; was 1 inherited from throwable.pattern
 
 
 	{tag "fg"}
@@ -13,7 +14,7 @@
 		{spreading 3.5}
 	}
 	{damage blastwave
-		{energy 1.3} ; kg
+		{energy 1.0} ; kg	; 2026-11-29: 36 g TNT -> 0.93 on the author's grenade table, floor 1.0; was 1.3 (M24 copy)
 		{area 2 4.5}
 	}
 	{damage add blastwave

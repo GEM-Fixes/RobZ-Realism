@@ -36,3 +36,5 @@
 ; -- button hero, group h12 --
 ; [new] card "elite_is_2_hero(rus_guard)" cost 20 lvl 1 | soldiers elite_tankman x4, elite_tankman2 | vehicles is2_elite | tags all hero 44 45 sheavy | units/rus_guard/vehicles_43-45.set:123 | copy of is2_elite (with crew)
 {"elite_is_2_hero(rus_guard)" "Elite IS-2"}
+; [new] card "elite_is_2_hero_44(rus_guard)" cost 19 lvl 1 | soldiers elite_tankman x4, elite_tankman2 | vehicles is2_elite_44 | tags hero 44 sheavy | units/rus_guard/vehicles_43-45.set | 1944 copy (BR-471), rounds audit 2026-11-29
+{"elite_is_2_hero_44(rus_guard)" "Elite IS-2"}

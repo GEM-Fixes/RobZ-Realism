@@ -11,17 +11,33 @@
 
 	("vol_body_part_lower" name(body1))
 	("vol_body_part_lower" name(body2))
-	("vol_body_part_lower" name(body3))
+	; 2026-11-29 (owner: "3 split them", veteran and ace armour split; "Assume goh is right"): body3 (nose) own slots so the belly can differ from the roof (the macro top value feeds top and bottom);
+	;   tags and component as the macro vol_body_part_lower (properties/robz/volumes.inc) gave; faces of pz6bh_vet.mdl mapped
+	;   (E:/arsenal-tmp/wave6/armour/panther/faces.txt): body3 bottom = belly 25 [G] tiger2h.ext:48 (engine1 :66 also 25);
+	;   body3 top hidden, 40 = today; front 100 [G] :45 (the area front 100 is used); was ("vol_body_part_lower" name(body3))
+	{volume "body3"
+		{tags "body"}
+		{component "body"}
+		{thickness 80
+			{front	100}
+			{top	40}
+			{bottom	25}
+		}
+	}
 
-	("armor_heavy_advanced" turret(185 80 80 40) body_mm(150 80 80 40) body2(150 80 80 40) body3(100 80 80 40))
-	("armor_mantlet" t(150))
+	; 2026-11-29 (owner: "3 split them", veteran and ace armour split; "Assume goh is right"): body3 top arg 0 so the own top and bottom slots of body3 above are used (eGameEntityArmor.cpp:135);
+	;   every other slot already matches Gates of Hell tiger2h.ext (glacis 150, lower nose 100, sides 80, rear 80, roof 40, turret 185 / 80 / 40); was body3(100 80 80 40)
+	("armor_heavy_advanced" turret(185 80 80 40) body_mm(150 80 80 40) body2(150 80 80 40) body3(100 80 80 0))
+	; 2026-11-29 (owner: "The mantlet should assume the full thickness over both sections"; "Build the cast factor in but comment it"): mantlet takes the full thickness over both sections (owner 2026-11-29, so HEAT does not over perform): Gates of Hell base 110, full 200 [G] tiger2h.ext:96-102; entered 161.3 (cast: nominal 200 mm x 0.8063 (Gates of Hell cast-steel factor, tiger2h.ext:101) = 161.3); was 150
+	("armor_mantlet" t(161.3))
 	("armor_engine"  t(40 80 80 40))
 	("ger_2-5x_sight")
 	("ger_5x_sight")
 
 
 
-	("shield" args 8)
+	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"; "Spaced plates are their own thing"): skirts and fenders, own shield* volumes, 5 [G] tiger2h.ext:7,20-29; was 8
+	("shield" args 5)
 	{extender "shield"
 		{on}
 	}

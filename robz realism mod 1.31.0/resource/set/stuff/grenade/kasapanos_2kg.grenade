@@ -1,3 +1,31 @@
-{from "grenade rpg40"
+{from "pattern throwable"
+	{mass 2.5}	; 2026-11-29 (owner: "3 handle ALL weapon and ammo masses to the best of your ability"): complete grenade / charge, 2 kg charge plus case and fuse [I]; was 1 inherited from throwable.pattern
+	; 2026-11-29: own blast block (was {from "grenade rpg40"}, which gave a 2 kg charge the 0.76 kg RPG-40 blast 5.0 and its 2.0 @2-8 ring)
+	; non-blast keys below are the RPG-40 ones as resolved (pattern grenade_at + rpg40.grenade), so throw and shaped charge do not change
+	{tag "ap big cumulative pierce grenade at_grenade"}
+	{inventory {size 2 1}}
 	{entity "kasapanos_2kg"}
+	; 2 kg charge -> 20 on the charge rule (10 per kg, = satchel 2 kg); shaped like kasapanos_4kg, ring x cube root (2/4) of its 4-7 m
+	{damage blastwave
+		{energy 20}
+		{area 0.4 0.4}
+	}
+	{damage add blastwave
+		{energy 1}
+		{area 3.2 5.6}
+	}
+	{throw
+		{range 14}
+		{startAngle 40}
+		{spreading 0.2}
+		{constantSpeed 10.5}
+		{spreading
+			{radiusTable {0 0} {7 0} {15 0} {25 0}}
+		}
+	}
+	{damage cumulative
+		{damage 25}
+		{distance 0.5}
+	}
+	{possibleDamageRadius 5}
 }

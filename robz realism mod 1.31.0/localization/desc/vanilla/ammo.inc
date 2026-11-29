@@ -162,8 +162,6 @@
 {"bullet305" "305mm round"}
 ; [vanilla] stuff reactive/20cm_rocket.ammo | weight 60 | used by t4_20cm, t4_20cm_elite
 {"20cm_rocket" "200mm Type 4 rocket"}
-; [vanilla] stuff reactive/30cm_rocket.ammo | weight 80 | used by t4_30cm
-{"30cm_rocket" "300mm Type 4 rocket"}
 ; [vanilla] stuff bombing/air_bomb_il2.ammo | used by bomb_dropper_il2
 {"air_bomb_il2" "Bomb"}
 ; [vanilla] stuff bombing/air_bomb.stuff.ammo | weight 100 | used by bomb_dropper

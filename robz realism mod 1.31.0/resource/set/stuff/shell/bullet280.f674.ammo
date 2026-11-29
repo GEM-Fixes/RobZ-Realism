@@ -1,10 +1,11 @@
 {bullet
-	{tag "ammo itemin2hands no_ricochet shell big size_maximum f674"}
+	{tag "ammo itemin2hands no_ricochet shell big size_maximum f674 fg"}	; 2026-11-29 (owner: "2 yes", class tags for the 8 classless rounds): HE type tag fg, as bullet203 / bullet210 (no class tag, as they); was no fg
+	{tag "shell_maximum"}	; 2026-11-29 (owner: "Add as needed", top damage class for HE of 183 mm and up): shell_maximum, as the 150-170 mm HE rounds; was no class
 	{inventory
 		{size 4 2}
 		{weight 150}
 	}
-	{mass 50}
+	{mass 270}	; 2026-11-29 (owner: "3 handle ALL weapon and ammo masses to the best of your ability"): complete round, Br-5: F-674 shell about 246 kg + charge about 24 (GoH 446 is a copy of its 305) [I]; was 50
 	{entity "mortar_shell"}
 
 	{detonationThickness 1}

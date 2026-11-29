@@ -1,0 +1,472 @@
+# RobZ Realism: ammunition masses ({mass} of the stuff files under resource/set/stuff/: shell, reactive, ammo, grenade, explosive, missile, capacity, special, bombing).
+# Convention: ammunition = the complete round (projectile + case + charge); for magazine, clip and belt items one inventory unit
+#   is one cartridge in the game (box {weight} / item {weight} = rounds per cell), so mass = one complete cartridge, magazine body not
+#   included; grenades and charges = the item as thrown or placed; launchers in missile/ = the tube as carried, empty.
+# Columns: file (under resource/set/stuff/) | calibre mm | round name | mass before (kg, before the 2026-11-29 passes; empty = inherited)
+#   | mass after (kg, effective now) | filler kg | filler type | metal kg (projectile - filler) | source | tag (V read in a file,
+#   K known from a named document, I inferred) | note (pass 2 = second pass 2026-11-29) | projectile kg.
+# Mass is read by the engine as load (stamina bands human.ext {load 0 10 30 75}) and vehicle body mass; not used by ballistics.
+file	calibre mm	round name	mass before	mass after	filler kg	filler type	metal kg (projectile - filler)	source	tag	note	projectile kg
+ammo/10x20.ammo		10.35x20R Glisenti revolver cartridge about 16 g	0.008	0.016				10.35x20R Glisenti revolver cartridge about 16 g	I	pass 2 (2026-11-29, set): 10.35x20R Glisenti revolver cartridge about 16 g	
+ammo/13x96.ammo		13.2x96 Hotchkiss cartridge about 0.12 kg	0.14	0.12				13.2x96 Hotchkiss cartridge about 0.12 kg	I	pass 2 (2026-11-29, set): 13.2x96 Hotchkiss cartridge about 0.12 kg	
+ammo/6_5mgun.ammo		6.5 mm rifle cartridge about 21 g	0.015	0.021				6.5 mm rifle cartridge about 21 g (no weapon names it)	I	pass 2 (2026-11-29, set): 6.5 mm rifle cartridge about 21 g (no weapon names it)	
+ammo/6_5rifle.ammo		6.5 mm rifle cartridge about 21 g	0.015	0.021				6.5 mm rifle cartridge about 21 g (no weapon names it)	I	pass 2 (2026-11-29, set): 6.5 mm rifle cartridge about 21 g (no weapon names it)	
+ammo/6x52.ammo		6.5x52 Carcano cartridge about 22 g	0.010	0.022				6.5x52 Carcano cartridge about 22 g	I	pass 2 (2026-11-29, set): 6.5x52 Carcano cartridge about 22 g	
+ammo/7,5x54.ammo		7.5x54 MAS cartridge about 23 g	0.015	0.023				7.5x54 MAS cartridge about 23 g	I	pass 2 (2026-11-29, set): 7.5x54 MAS cartridge about 23 g	
+ammo/7x51.ammo		7.35x51 Carcano cartridge about 22 g	0.010	0.022				7.35x51 Carcano cartridge about 22 g	I	pass 2 (2026-11-29, set): 7.35x51 Carcano cartridge about 22 g	
+ammo/7x53.ammo		7.62x53R cartridge about 24 g	0.011	0.024				7.62x53R cartridge about 24 g	I	pass 2 (2026-11-29, set): 7.62x53R cartridge about 24 g	
+ammo/7x56.ammo		7.62 mm rifle cartridge about 24 g	0.0097	0.024				7.62 mm rifle cartridge about 24 g (no weapon names it)	I	pass 2 (2026-11-29, set): 7.62 mm rifle cartridge about 24 g (no weapon names it)	
+ammo/7x57.ammo		7.92x57 cartridge about 27 g	0.015	0.027				7.92x57 cartridge about 27 g (MG 13, ZB 24, FEG 43M)	I	pass 2 (2026-11-29, set): 7.92x57 cartridge about 27 g (MG 13, ZB 24, FEG 43M)	
+ammo/8x50.ammo		8x50R Lebel / Mannlicher cartridge about 29 g	0.011	0.029				8x50R Lebel / Mannlicher cartridge about 29 g	I	pass 2 (2026-11-29, set): 8x50R Lebel / Mannlicher cartridge about 29 g	
+ammo/8x56.ammo		8x56R cartridge about 29 g	0.011	0.029				8x56R cartridge about 29 g	I	pass 2 (2026-11-29, set): 8x56R cartridge about 29 g	
+ammo/8x59.ammo		8x59 Breda cartridge about 31 g	0.011	0.031				8x59 Breda cartridge about 31 g	I	pass 2 (2026-11-29, set): 8x59 Breda cartridge about 31 g	
+ammo/9x17.ammo		9x17	0.008	0.0095				9x17 (.380) cartridge about 9.5 g	I	pass 2 (2026-11-29, set): 9x17 (.380) cartridge about 9.5 g	
+ammo/9x19.ammo		9x19 cartridge about 12 g	0.013	0.012				9x19 cartridge about 12 g	I	pass 2 (2026-11-29, set): 9x19 cartridge about 12 g	
+ammo/9x19c.ammo		9x19 Glisenti cartridge about 12 g	0.008	0.012				9x19 Glisenti cartridge about 12 g	I	pass 2 (2026-11-29, set): 9x19 Glisenti cartridge about 12 g	
+ammo/9x25.ammo		9x25 Mauser about 13 g	0.013	0.013				9x25 Mauser about 13 g	I	pass 2 (2026-11-29, keep): 9x25 Mauser about 13 g	
+ammo/brixia45.fg.ammo	45	no source fg	0.025	0.465				Brixia M35 45 mm bomb about 0.465 kg	I	pass 2 (2026-11-29, set): Brixia M35 45 mm bomb about 0.465 kg	
+ammo/bullet15.ammo		15 mm BESA cartridge about 0.15 kg	0.150	0.150				15 mm BESA cartridge about 0.15 kg	I	pass 2 (2026-11-29, keep): 15 mm BESA cartridge about 0.15 kg	
+ammo/bullet_azh1.ammo		AZh-2 / AZh-1 tin ampoule with KS liquid about 1.5 kg	12	1.5				AZh-2 / AZh-1 tin ampoule with KS liquid about 1.5 kg (was 12)	I	pass 2 (2026-11-29, set): AZh-2 / AZh-1 tin ampoule with KS liquid about 1.5 kg (was 12)	
+ammo/carbine.ammo		.30 Carbine cartridge about 12.6 g	0.015	0.0126				.30 Carbine cartridge about 12.6 g	I	pass 2 (2026-11-29, set): .30 Carbine cartridge about 12.6 g	
+ammo/dshk_belt.ammo		12.7x108 cartridge about 0.135 kg	0.120	0.135				12.7x108 cartridge about 0.135 kg	I	pass 2 (2026-11-29, set): 12.7x108 cartridge about 0.135 kg	
+ammo/dshk_belt.ap.ammo		12.7x108 cartridge about 0.135 kg	0.120	0.135				12.7x108 cartridge about 0.135 kg	I	pass 2 (2026-11-29, set): 12.7x108 cartridge about 0.135 kg	
+ammo/hmgun.ammo		.50 BMG cartridge about 0.115 kg	0.120	0.120				.50 BMG cartridge about 0.115 kg	I	pass 2 (2026-11-29, keep): .50 BMG cartridge about 0.115 kg	
+ammo/hmgun.ap.ammo		.50 BMG cartridge about 0.115 kg	0.120	0.120				.50 BMG cartridge about 0.115 kg	I	pass 2 (2026-11-29, keep): .50 BMG cartridge about 0.115 kg	
+ammo/hmgun.inc.ammo		.50 BMG cartridge about 0.115 kg	0.120	0.120				.50 BMG cartridge about 0.115 kg	I	pass 2 (2026-11-29, keep): .50 BMG cartridge about 0.115 kg	
+ammo/k98_grenade.ap.ammo	98	rifle grenade ap	0.025	0.25				Gewehrpanzergranate 30 (small) about 0.25 kg	I	pass 2 (2026-11-29, set): Gewehrpanzergranate 30 (small) about 0.25 kg	
+ammo/k98_grenade.ap2.ammo	98	rifle grenade ap2	0.025	0.26				Gewehrpanzergranate 40 about 0.26 kg	I	pass 2 (2026-11-29, set): Gewehrpanzergranate 40 about 0.26 kg	
+ammo/k98_grenade.ap3.ammo	98	rifle grenade ap3	0.025	0.38				grosse Gewehrpanzergranate about 0.38 kg	I	pass 2 (2026-11-29, set): grosse Gewehrpanzergranate about 0.38 kg	
+ammo/k98_grenade.fg.ammo	98	rifle grenade carried by soldiers fg	0.025	0.26				Gewehrsprenggranate 30 mm about 0.26 kg	I	pass 2 (2026-11-29, set): Gewehrsprenggranate 30 mm about 0.26 kg	
+ammo/m1garand_grenade.ap.ammo	1	rifle grenade ap	0.025	0.59				M9A1 rifle grenade about 0.59 kg	I	pass 2 (2026-11-29, set): M9A1 rifle grenade about 0.59 kg	
+ammo/m1garand_grenade.fg.ammo	1	rifle grenade fg	0.025	0.71				M17 rifle grenade (Mk 2 on adapter) about 0.71 kg	I	pass 2 (2026-11-29, set): M17 rifle grenade (Mk 2 on adapter) about 0.71 kg	
+ammo/m1garand_grenade.wp.ammo	1	rifle grenade wp	0.025	0.68				M19A1 WP rifle grenade about 0.68 kg	I	pass 2 (2026-11-29, set): M19A1 WP rifle grenade about 0.68 kg	
+ammo/magazines/LSM26_mag.ammo		7.62x53R about 24 g	0.0097	0.024				7.62x53R about 24 g (Lahti-Saloranta)	I	pass 2 (2026-11-29, set): 7.62x53R about 24 g (Lahti-Saloranta)	
+ammo/magazines/breda_mag.ammo		6.5x52 Carcano about 22 g	0.010	0.022				6.5x52 Carcano about 22 g (Breda 30)	I	pass 2 (2026-11-29, set): 6.5x52 Carcano about 22 g (Breda 30)	
+ammo/magazines/bredam38_belt.ammo		8x59 Breda about 31 g	0.011	0.031				8x59 Breda about 31 g	I	pass 2 (2026-11-29, set): 8x59 Breda about 31 g	
+ammo/magazines/bredasafat_belt.ammo		7.7 mm	0.0097	0.025				7.7 mm (.303) about 25 g	I	pass 2 (2026-11-29, set): 7.7 mm (.303) about 25 g	
+ammo/magazines/gabauer_belt.ammo		8x56R about 29 g	0.011	0.029				8x56R about 29 g (Gebauer)	I	pass 2 (2026-11-29, set): 8x56R about 29 g (Gebauer)	
+ammo/magazines/hdm_mag.ammo		High Standard HD .22 LR about 3.5 g	0.013	0.0035				High Standard HD .22 LR about 3.5 g	I	pass 2 (2026-11-29, set): High Standard HD .22 LR about 3.5 g	
+ammo/magazines/m50reising_mag.ammo		.45 ACP about 21 g	0.013	0.021				.45 ACP about 21 g	I	pass 2 (2026-11-29, set): .45 ACP about 21 g	
+ammo/magazines/mab_38a_mag.ammo		9x19 about 12 g	0.013	0.012				9x19 about 12 g	I	pass 2 (2026-11-29, set): 9x19 about 12 g	
+ammo/magazines/mp28_50_mag.ammo		9x19 about 12 g	0.013	0.012				9x19 about 12 g	I	pass 2 (2026-11-29, set): 9x19 about 12 g	
+ammo/magazines/mp28_mag.ammo		9x19 about 12 g	0.013	0.012				9x19 about 12 g	I	pass 2 (2026-11-29, set): 9x19 about 12 g	
+ammo/magazines/mp40_mag.ammo		9x19 about 12 g	0.013	0.012				9x19 about 12 g	I	pass 2 (2026-11-29, set): 9x19 about 12 g	
+ammo/magazines/nambu_mag.ammo		8x22 Nambu about 11 g	0.013	0.011				8x22 Nambu about 11 g	I	pass 2 (2026-11-29, set): 8x22 Nambu about 11 g	
+ammo/magazines/owen_mag.ammo		9x19 about 12 g	0.013	0.012				9x19 about 12 g	I	pass 2 (2026-11-29, set): 9x19 about 12 g	
+ammo/magazines/ppd40_mag.ppsh_ammo.ammo		7.62x25 about 11 g	0.013	0.011				7.62x25 about 11 g	I	pass 2 (2026-11-29, set): 7.62x25 about 11 g	
+ammo/magazines/pps43_mag.ammo		7.62x25 about 11 g	0.013	0.011				7.62x25 about 11 g	I	pass 2 (2026-11-29, set): 7.62x25 about 11 g	
+ammo/magazines/ppsh41_mag.ammo		7.62x25 about 11 g	0.013	0.011				7.62x25 about 11 g	I	pass 2 (2026-11-29, set): 7.62x25 about 11 g	
+ammo/magazines/ppsh_mag.ppsh_ammo.ammo		7.62x25 about 11 g	0.013	0.011				7.62x25 about 11 g	I	pass 2 (2026-11-29, set): 7.62x25 about 11 g	
+ammo/magazines/ravelli_belt.ammo		6.5x52 Carcano about 22 g	0.010	0.022				6.5x52 Carcano about 22 g (Fiat-Revelli)	I	pass 2 (2026-11-29, set): 6.5x52 Carcano about 22 g (Fiat-Revelli)	
+ammo/magazines/reibel_belt.ammo		7.5x54 MAS about 23 g	0.015	0.023				7.5x54 MAS about 23 g	I	pass 2 (2026-11-29, set): 7.5x54 MAS about 23 g	
+ammo/magazines/solothurn31m_mag.ammo		8x56R about 29 g	0.05	0.029				8x56R about 29 g (31M)	I	pass 2 (2026-11-29, set): 8x56R about 29 g (31M)	
+ammo/magazines/sten_mag.ammo		9x19 about 12 g	0.013	0.012				9x19 about 12 g	I	pass 2 (2026-11-29, set): 9x19 about 12 g	
+ammo/magazines/tt_mag.ammo		7.62x25 about 11 g	0.013	0.011				7.62x25 about 11 g	I	pass 2 (2026-11-29, set): 7.62x25 about 11 g	
+ammo/magazines/type100_mag.ammo		8x22 Nambu about 11 g	0.013	0.011				8x22 Nambu about 11 g	I	pass 2 (2026-11-29, set): 8x22 Nambu about 11 g	
+ammo/magazines/type2_mag.ammo		8x22 Nambu about 11 g	0.013	0.011				8x22 Nambu about 11 g	I	pass 2 (2026-11-29, set): 8x22 Nambu about 11 g	
+ammo/magazines/type97at_mag.ammo		20x124 Type 97 AT rifle round about 0.27 kg	0.013	0.27				20x124 Type 97 AT rifle round about 0.27 kg	I	pass 2 (2026-11-29, set): 20x124 Type 97 AT rifle round about 0.27 kg	
+ammo/magazines/walther_mag.ammo		9x19 about 12 g	0.013	0.012				9x19 about 12 g	I	pass 2 (2026-11-29, set): 9x19 about 12 g	
+ammo/magazines/webley_clip.ammo		.455 Webley about 24 g	0.020	0.024				.455 Webley about 24 g	I	pass 2 (2026-11-29, set): .455 Webley about 24 g	
+ammo/magazines/welrod_mag.ammo		9x19 about 12 g	0.013	0.012				9x19 about 12 g	I	pass 2 (2026-11-29, set): 9x19 about 12 g	
+ammo/magazines/zb_vz26_mag.ammo		7.92x57 about 27 g	0.015	0.027				7.92x57 about 27 g	I	pass 2 (2026-11-29, set): 7.92x57 about 27 g	
+ammo/mgun.ammo		MG belt round, 7.92x57	0.015	0.027				MG belt round, 7.92x57 (mg37, zb53)	I	pass 2 (2026-11-29, set): MG belt round, 7.92x57 (mg37, zb53)	
+ammo/mgun.green.ammo		as mgun.ammo	0.015	0.027				as mgun.ammo	I	pass 2 (2026-11-29, set): as mgun.ammo	
+ammo/mgun.red.ammo		as mgun.ammo	0.015	0.027				as mgun.ammo	I	pass 2 (2026-11-29, set): as mgun.ammo	
+ammo/pistol.ammo		generic pistol round = 9x19	0.013	0.012				generic pistol round = 9x19	I	pass 2 (2026-11-29, set): generic pistol round = 9x19	
+ammo/ptr.ammo		14.5x114	0.1	0.2				14.5x114 (PTRS) cartridge about 0.2 kg; also fired by the Boys and Type 97 rifles	I	pass 2 (2026-11-29, set): 14.5x114 (PTRS) cartridge about 0.2 kg; also fired by the Boys and Type 97 rifles	
+ammo/ptr.fg.ammo		as ptr.ammo	0.1	0.2				as ptr.ammo	I	pass 2 (2026-11-29, set): as ptr.ammo	
+ammo/rifle.ammo		only De Lisle fires it	0.015	0.021				only De Lisle fires it: .45 ACP about 21 g	I	pass 2 (2026-11-29, set): only De Lisle fires it: .45 ACP about 21 g	
+ammo/rifle_grenade.ammo		rifle_grenade	0.025	0.4				generic rifle grenade, mean of the frag rifle grenades	I	pass 2 (2026-11-29, set): generic rifle grenade, mean of the frag rifle grenades	
+ammo/rifle_grenade_at.ammo		rifle_grenade_at	0.025	0.5				generic AT rifle grenade, mean of the HEAT rifle grenades	I	pass 2 (2026-11-29, set): generic AT rifle grenade, mean of the HEAT rifle grenades	
+ammo/stg.ammo		7.92x33 cartridge about 17 g	0.013	0.017				7.92x33 cartridge about 17 g	I	pass 2 (2026-11-29, set): 7.92x33 cartridge about 17 g	
+explosive/antitank.mine		carried by engineers antitank	8	8				GoH tmd_44 / m39 / antitank.pattern 8	V	pass 2 (2026-11-29, keep): GoH tmd_44 / m39 / antitank.pattern 8	
+explosive/dynamite		carried dynamite	2	2				GoH tnt_eng 2	V	pass 2 (2026-11-29, keep): GoH tnt_eng 2	
+explosive/dynamite_ladung		carried dynamite_ladung	3	3				GoH m24_geballteladung 3	V	pass 2 (2026-11-29, keep): GoH m24_geballteladung 3	
+explosive/s_mine.antipersonnel.mine		carried by engineers antipersonnel	1.5	4				GoH s.mine 4 (S-mine 35 about 4.1 kg)	V	pass 2 (2026-11-29, set): GoH s.mine 4 (S-mine 35 about 4.1 kg)	
+grenade/00 grenade_smoke/ccm34smoke.grenade		small smoke grenade about 0.3 kg	0.3	0.3				small smoke grenade about 0.3 kg	I	pass 2 (2026-11-29, keep): small smoke grenade about 0.3 kg	
+grenade/00 grenade_smoke/m15_smoke.grenade		GoH m15 smoke grenade 0.88	0.3	0.88				GoH m15 smoke grenade 0.88	V	pass 2 (2026-11-29, set): GoH m15 smoke grenade 0.88	
+grenade/00 grenade_smoke/n77_smoke.grenade		GoH no77 WP grenade 0.38	0.3	0.38				GoH no77 WP grenade 0.38	V	pass 2 (2026-11-29, set): GoH no77 WP grenade 0.38	
+grenade/00 grenade_smoke/smoke.grenade		generic smoke hand grenade	0.3	0.6				generic smoke hand grenade (NbHgr 39 0.5 to AN-M8 0.7)	I	pass 2 (2026-11-29, set): generic smoke hand grenade (NbHgr 39 0.5 to AN-M8 0.7)	
+grenade/00 grenade_smoke/smoke_candle.grenade		Nebelkerze 39 smoke candle about 1.5 kg	0.3	1.5				Nebelkerze 39 smoke candle about 1.5 kg	I	pass 2 (2026-11-29, set): Nebelkerze 39 smoke candle about 1.5 kg	
+grenade/01 grenade_ap/breda35.grenade		Breda Mod. 35 about 0.2 kg		0.2				Breda Mod. 35 about 0.2 kg	I	pass 2 (2026-11-29, line added, inherited 1 from throwable.pattern): Breda Mod. 35 about 0.2 kg	
+grenade/01 grenade_ap/f1.grenade		F1 about 0.6 kg		0.6				F1 about 0.6 kg	I	pass 2 (2026-11-29, line added, inherited 1 from throwable.pattern): F1 about 0.6 kg	
+grenade/01 grenade_ap/hungarian_36m.grenade		36M stick grenade about 0.4 kg		0.4				36M stick grenade about 0.4 kg	I	pass 2 (2026-11-29, line added, inherited 1 from throwable.pattern): 36M stick grenade about 0.4 kg	
+grenade/01 grenade_ap/hungarian_42m.grenade		42M stick grenade about 0.4 kg		0.4				42M stick grenade about 0.4 kg	I	pass 2 (2026-11-29, line added, inherited 1 from throwable.pattern): 42M stick grenade about 0.4 kg	
+grenade/01 grenade_ap/m24.grenade		Stielhandgranate 24 about 0.6 kg		0.6				Stielhandgranate 24 about 0.6 kg	I	pass 2 (2026-11-29, line added, inherited 1 from throwable.pattern): Stielhandgranate 24 about 0.6 kg	
+grenade/01 grenade_ap/m39.grenade		Eihandgranate 39 about 0.23 kg		0.23				Eihandgranate 39 about 0.23 kg	I	pass 2 (2026-11-29, line added, inherited 1 from throwable.pattern): Eihandgranate 39 about 0.23 kg	
+grenade/01 grenade_ap/m61.grenade		defensive frag class about 0.6 kg		0.6				defensive frag class about 0.6 kg	I	pass 2 (2026-11-29, line added, inherited 1 from throwable.pattern): defensive frag class about 0.6 kg	
+grenade/01 grenade_ap/mk1.grenade		Mk 2 / No 36 Mills class about 0.6-0.77 kg		0.6				Mk 2 / No 36 Mills class about 0.6-0.77 kg	I	pass 2 (2026-11-29, line added, inherited 1 from throwable.pattern): Mk 2 / No 36 Mills class about 0.6-0.77 kg	
+grenade/01 grenade_ap/oto_mod35.grenade		OTO Mod. 35 about 0.21 kg		0.21				OTO Mod. 35 about 0.21 kg	I	pass 2 (2026-11-29, line added, inherited 1 from throwable.pattern): OTO Mod. 35 about 0.21 kg	
+grenade/01 grenade_ap/satchel.grenade		carried satchel	(inherits)	3				GoH m32_satchel 3	V	pass 2 (2026-11-29, line added, inherited 1 from throwable.pattern): GoH m32_satchel 3	
+grenade/01 grenade_ap/type97.grenade		Type 97 about 0.45 kg		0.45				Type 97 about 0.45 kg	I	pass 2 (2026-11-29, line added, inherited 1 from throwable.pattern): Type 97 about 0.45 kg	
+grenade/01 grenade_ap/type99.grenade		Type 99 about 0.3 kg		0.3				Type 99 about 0.3 kg	I	pass 2 (2026-11-29, line added, inherited 1 from throwable.pattern): Type 99 about 0.3 kg	
+grenade/02 grenade_at/hohlladung.grenade		carried hohlladung	(inherits)	3				GoH hafthohlladung 3	V	pass 2 (2026-11-29, line added, inherited 1 from throwable.pattern): GoH hafthohlladung 3	
+grenade/02 grenade_at/kasapanos.grenade		2 kg charge plus case and fuse		2.5				2 kg charge plus case and fuse (as kasapanos_2kg)	I	pass 2 (2026-11-29, line added, inherited 1 from throwable.pattern): 2 kg charge plus case and fuse (as kasapanos_2kg)	
+grenade/02 grenade_at/m24x5.grenade		geballte Ladung class about 3 kg		3				geballte Ladung class about 3 kg (GoH m24_geballteladung 3)	I	pass 2 (2026-11-29, line added, inherited 1 from throwable.pattern): geballte Ladung class about 3 kg (GoH m24_geballteladung 3)	
+grenade/02 grenade_at/n73at.grenade		GoH no73 2.0		2				GoH no73 2.0	V	pass 2 (2026-11-29, line added, inherited 1 from throwable.pattern): GoH no73 2.0	
+grenade/02 grenade_at/pwm1.grenade		GoH pwm1 1.36		1.36				GoH pwm1 1.36	V	pass 2 (2026-11-29, line added, inherited 1 from throwable.pattern): GoH pwm1 1.36	
+grenade/02 grenade_at/rg42x3.grenade		three RG-42		1.3				three RG-42 (0.42 kg) tied together	I	pass 2 (2026-11-29, line added, inherited 1 from throwable.pattern): three RG-42 (0.42 kg) tied together	
+grenade/02 grenade_at/rpg40.grenade		GoH rpg40 1.22		1.22				GoH rpg40 1.22 (breda42at inherits it)	V	pass 2 (2026-11-29, line added, inherited 1 from throwable.pattern): GoH rpg40 1.22 (breda42at inherits it)	
+grenade/02 grenade_at/rpg43.grenade		GoH rpg43 1.25		1.25				GoH rpg43 1.25	V	pass 2 (2026-11-29, line added, inherited 1 from throwable.pattern): GoH rpg43 1.25	
+grenade/02 grenade_at/type3at.grenade		Type 3 AT grenade about 1.27 kg		1.27				Type 3 AT grenade about 1.27 kg	I	pass 2 (2026-11-29, line added, inherited 1 from throwable.pattern): Type 3 AT grenade about 1.27 kg	
+grenade/02 grenade_at/type99at.grenade	99	carried type99at	15	1.25				Type 99 magnetic mine about 1.25 kg (was 15)	I	pass 2 (2026-11-29, set): Type 99 magnetic mine about 1.25 kg (was 15)	
+grenade/kasapanos_2kg.grenade	2	carried kasapanos_2kg	(inherits)	2.5				2 kg charge plus case and fuse	I	pass 2 (2026-11-29, line added, inherited 1 from throwable.pattern): 2 kg charge plus case and fuse	
+grenade/kasapanos_4kg.grenade	4	carried kasapanos_4kg	(inherits)	4.5				4 kg charge plus case and fuse	I	pass 2 (2026-11-29, line added, inherited 1 from throwable.pattern): 4 kg charge plus case and fuse	
+missile/buzoganyveto.weapon		44M launcher tube about 10 kg		10				44M launcher tube about 10 kg (inherited 6.1)	I	pass 2 (2026-11-29, line added, inherited 6.1 from missile/missile_weapon.pattern): 44M launcher tube about 10 kg (inherited 6.1)	
+missile/buzoganyveto2.weapon		as buzoganyveto.weapon		10				as buzoganyveto.weapon	I	pass 2 (2026-11-29, line added, inherited 6.1 from missile/missile_weapon.pattern): as buzoganyveto.weapon	
+missile/buzoganyveto215.ammo		44M rocket with 215 mm head about 4.2 kg	30	4.2				44M rocket with 215 mm head about 4.2 kg (was 30)	I	pass 2 (2026-11-29, set): 44M rocket with 215 mm head about 4.2 kg (was 30)	
+reactive/(broken)brixia45.fg.ammo	45	disabled file fg	2	0.465				Brixia M35 45 mm bomb about 0.465 kg	I	pass 2 (2026-11-29, set): Brixia M35 45 mm bomb about 0.465 kg	
+reactive/20cm_rocket.ammo	20	Type 4 20 cm rocket: total mass not read from a source 20cm_rocket	10	92				Wikipedia Type 4 20 cm rocket launcher: 92 kg (Ness 2014), 90.8-92.6 (Chamberlain & Gander)	K	pass 2 (2026-11-29, set): Wikipedia Type 4 20 cm rocket launcher: 92 kg (Ness 2014), 90.8-92.6 (Chamberlain & Gander)	
+reactive/30cm_rocket.ammo	30	170 set earlier today 30cm_rocket	170	170				170 kg Type 3 300 mm mortar bomb (set earlier today)	I	pass 2 (2026-11-29, keep): 170 kg Type 3 300 mm mortar bomb (set earlier today)	
+reactive/5cm_grenade.fg.ammo	5	knee mortar round carried by soldiers fg	2	0.8				Type 89 grenade discharger shell about 0.8 kg (Type 91 hand grenade 0.53 kg + propellant cup)	I	pass 2 (2026-11-29, set): Type 89 grenade discharger shell about 0.8 kg (Type 91 hand grenade 0.53 kg + propellant cup)	
+reactive/5cm_grenade_brixia.fg.ammo	5	no source for the Brixia bomb fg	2	0.465				Brixia M35 45 mm bomb about 0.465 kg	I	pass 2 (2026-11-29, set): Brixia M35 45 mm bomb about 0.465 kg	
+reactive/8cm_wurfgranate.ammo	8	8 cm R-Sprgr total mass not read from a source 8cm_wurfgranate	20.3	6.9				Wikipedia 8 cm Raketen-Vielfachwerfer: shell weight 6.9 kg	K	pass 2 (2026-11-29, set): Wikipedia 8 cm Raketen-Vielfachwerfer: shell weight 6.9 kg	
+reactive/8cm_wurfgranate.sm.ammo	8	no source sm	3	6.9				same rocket body as the 8 cm R-Sprgr (6.9 kg)	I	pass 2 (2026-11-29, set): same rocket body as the 8 cm R-Sprgr (6.9 kg)	
+reactive/bm8.ammo	8	RS-82 bm8	36.05	6.8	0.64	HE, type not given in GoH	6.16	GoH base reactive/82mm_bm8.ammo	V	RS-82	6.8
+reactive/calliope.ammo		4.5 inch M8 calliope	20.3	18.143	2.31	HE, type not given in GoH	15.833	GoH base reactive/114mm_m8.ammo	V	4.5 inch M8	18.143
+reactive/goliath.ammo		100 kg charge load goliath	100	100				100 kg charge, GoH goliath.100kg 100	V	pass 2 (2026-11-29, keep): 100 kg charge, GoH goliath.100kg 100	
+reactive/katusha.ammo		already the GoH 42 katusha	42	42				GoH 132mm_bm13 42	V	pass 2 (2026-11-29, keep): GoH 132mm_bm13 42	
+reactive/lm_ammo.ammo		Land Mattress lm_ammo	36.05	29.14	2.67	HE, type not given in GoH	12.86	GoH base reactive/76mm_landmattress.ammo	V	Land Mattress	15.53
+reactive/m31.ammo	31	M-31 300 mm m31	42	94.8	28.9	HE, type not given in GoH	65.9	GoH 300mm_bm30	V	pass 2 (2026-11-29, set): GoH 300mm_bm30	94.8
+reactive/mortar107/mortar107.eng.fg.ammo	107	ML 4.2 inch eng fg	2	9.1	3.64	HE, type not given in GoH	7.47	GoH base mortar/mortareng_107.he.ammo	V	ML 4.2 inch	11.11
+reactive/mortar107/mortar107.eng.sm.ammo	107	ML 4.2 inch eng sm	2	10.2				GoH base mortar/mortareng_107.sm.ammo	V	ML 4.2 inch	
+reactive/mortar107/mortar107.eng.wp.ammo	107	ML 4.2 inch eng wp	2	11.38				GoH base mortar/mortareng_107.wp.ammo	V	ML 4.2 inch	
+reactive/mortar107/mortar107.us.fg.ammo	107	M2 4.2 inch us fg	2	11.11	3.64	HE, type not given in GoH	7.47	GoH base mortar/mortarusa_107.he.ammo	V	M2 4.2 inch	11.11
+reactive/mortar107/mortar107.us.sm.ammo	107	M2 4.2 inch us sm	2	11.38				GoH base mortar/mortarusa_107.sm.ammo	V	M2 4.2 inch	
+reactive/mortar107/mortar107.us.wp.ammo	107	M2 4.2 inch us wp	2	11.38				GoH base mortar/mortarusa_107.wp.ammo	V	M2 4.2 inch	
+reactive/mortar120/mortar120.fg.ammo	120	fg	2	15.6	2.789	HE, type not given in GoH	13.011	GoH base mortar/mortarger_120.he.ammo	I	generic 12 cm file; Gr.W. 42 bomb taken	15.8
+reactive/mortar120/mortar120.ger.fg.ammo	120	Gr.W. 42 ger fg	2	15.6	2.789	HE, type not given in GoH	13.011	GoH base mortar/mortarger_120.he.ammo	V	Gr.W. 42	15.8
+reactive/mortar120/mortar120.ger.sm.ammo	120	GoH has no German 12 cm smoke ger sm	2	16				GoH base mortar/mortarrus_120.sm.ammo	I	GoH has no German 12 cm smoke; PM-38 smoke taken (same bomb)	
+reactive/mortar120/mortar120.rus.fg.ammo	120	PM-38 rus fg	2	16	2.789	HE, type not given in GoH	13.011	GoH base mortar/mortarrus_120.he.ammo	V	PM-38	15.8
+reactive/mortar120/mortar120.rus.hefg.ammo	120	PM-38, second HE bomb rus hefg	2	16	2.789	HE, type not given in GoH	13.011	GoH base mortar/mortarrus_120.he.ammo	I	PM-38, second HE bomb	15.8
+reactive/mortar120/mortar120.rus.inc.ammo	120	PM-38 rus inc	2	16				GoH base mortar/mortarrus_120.ic.ammo	V	PM-38	
+reactive/mortar120/mortar120.rus.wp.ammo	120	PM-38 rus wp	2	16				GoH base mortar/mortarrus_120.sm.ammo	I	PM-38; GoH smoke bomb taken	
+reactive/mortar120/mortar120.s843.ammo	120	Soviet OF-843 family s843	2	16	2.789	HE, type not given in GoH	13.011	GoH base mortar/mortarrus_120.he.ammo	I	Soviet OF-843 family	15.8
+reactive/mortar120/mortar120.tr843.ammo	120	Soviet OF-843 family tr843	2	16	2.789	HE, type not given in GoH	13.011	GoH base mortar/mortarrus_120.he.ammo	I	Soviet OF-843 family	15.8
+reactive/mortar120/mortar120.wgr42.ammo	120	12 cm Wgr 42 wgr42	2	15.6	2.789	HE, type not given in GoH	13.011	GoH base mortar/mortarger_120.he.ammo	I	12 cm Wgr 42	15.8
+reactive/mortar150.fg.ammo	150	15 cm Type 97 bomb: no source fg	2	25.8				Type 97 15 cm mortar bomb about 25.8 kg (same class as GoH mortarger_200.he 21.27 scaled)	I	pass 2 (2026-11-29, set): Type 97 15 cm mortar bomb about 25.8 kg (same class as GoH mortarger_200.he 21.27 scaled)	
+reactive/mortar50/mortar50.eng.fg.ammo	50	2 inch bomb carried by soldiers eng fg	2	1.02				GoH mortareng_50.he	V	pass 2 (2026-11-29, set): GoH mortareng_50.he	
+reactive/mortar50/mortar50.eng.sm.ammo	50	carried by soldiers eng sm	2	0.91				GoH mortareng_50.sm	V	pass 2 (2026-11-29, set): GoH mortareng_50.sm	
+reactive/mortar50/mortar50.eng.wp.ammo	50	carried by soldiers eng wp	2	0.91				GoH mortareng_50.wp	V	pass 2 (2026-11-29, set): GoH mortareng_50.wp	
+reactive/mortar50/mortar50.fg.ammo	50	fg	2	1				GoH mortarrus_50.he (generic 50 mm bomb)	I	pass 2 (2026-11-29, set): GoH mortarrus_50.he (generic 50 mm bomb)	
+reactive/mortar50/mortar50.ger.fg.ammo	50	5 cm leGrW 36 bomb carried by soldiers ger fg	2	0.91				5 cm Wgr 36 bomb 0.91 kg	I	pass 2 (2026-11-29, set): 5 cm Wgr 36 bomb 0.91 kg	
+reactive/mortar60/mortar60.fg.ammo	60	fg	2	1.33	0.15	HE, type not given in GoH	1.18	GoH base mortar/mortarusa_60.he.ammo	I	generic 60 file; M2 60 mm bomb taken	1.33
+reactive/mortar60/mortar60.us.fg.ammo	60	M2 60 mm us fg	2	1.33	0.15	HE, type not given in GoH	1.18	GoH base mortar/mortarusa_60.he.ammo	V	M2 60 mm (gun entity; no breed hands it out)	1.33
+reactive/mortar60/mortar60.us.wp.ammo	60	M2 60 mm us wp	2	1.8				GoH base mortar/mortarusa_60.wp.ammo	V	M2 60 mm	
+reactive/mortar76/mortar76.fg.ammo	76	no weapon fires it fg	2	3.2				no weapon fires it; 3 inch class bomb, GoH mortareng_81.he 3.2	I	pass 2 (2026-11-29, set): no weapon fires it; 3 inch class bomb, GoH mortareng_81.he 3.2	
+reactive/mortar76/mortar76.wp.ammo	76	no weapon fires it wp	2	3.2				no weapon fires it; as mortar76.fg	I	pass 2 (2026-11-29, set): no weapon fires it; as mortar76.fg	
+reactive/mortar81/mortar81.d832.ammo	81	Soviet O-832D bomb d832	2	3.05	0.41	HE, type not given in GoH	2.74	GoH base mortar/mortarrus_82.he.ammo	I	Soviet O-832D bomb	3.15
+reactive/mortar81/mortar81.eng.fg.ammo	81	ML 3 inch eng fg	2	3.2	0.55	HE, type not given in GoH	2.65	GoH base mortar/mortareng_81.he.ammo	V	ML 3 inch	3.2
+reactive/mortar81/mortar81.eng.sm.ammo	81	ML 3 inch eng sm	2	5.44				GoH base mortar/mortareng_81.sm.ammo	V	ML 3 inch	
+reactive/mortar81/mortar81.eng.wp.ammo	81	ML 3 inch eng wp	2	5.21				GoH base mortar/mortareng_81.wp.ammo	V	ML 3 inch	
+reactive/mortar81/mortar81.fg.ammo	81	fg	2	3.2	0.55	HE, type not given in GoH	2.65	GoH base mortar/mortarusa_81.he.ammo	I	generic 81 file; M1 81 mm bomb taken	3.2
+reactive/mortar81/mortar81.ger.fg.ammo	81	sGrW 34 ger fg	2	3.5	0.503	HE, type not given in GoH	2.997	GoH base mortar/mortarger_80.he.ammo	V	sGrW 34	3.5
+reactive/mortar81/mortar81.ger.sm.ammo	81	sGrW 34 ger sm	2	3.5				GoH base mortar/mortarger_80.sm.ammo	V	sGrW 34	
+reactive/mortar81/mortar81.us.fg.heavy.ammo	81	M1 81 mm M56 heavy us fg heavy	2	4.88	1.95	HE, type not given in GoH	2.93	GoH base mortar/mortarusa_81.he2.ammo	V	M1 81 mm M56 heavy	4.88
+reactive/mortar81/mortar81.us.fg.light.ammo	81	M1 81 mm M43 light us fg light	2	3.2	0.55	HE, type not given in GoH	2.65	GoH base mortar/mortarusa_81.he.ammo	V	M1 81 mm M43 light	3.2
+reactive/mortar81/mortar81.us.sm.ammo	81	M1 81 mm us sm	2	5.44				GoH base mortar/mortarusa_81.sm.ammo	V	M1 81 mm	
+reactive/mortar81/mortar81.us.wp.ammo	81	M1 81 mm us wp	2	5.21				GoH base mortar/mortarusa_81.wp.ammo	V	M1 81 mm	
+reactive/mortar81/mortar81.wgr38deut.ammo	81	8 cm Wgr 38 Deut wgr38deut	2	3.5	0.503	HE, type not given in GoH	2.997	GoH base mortar/mortarger_80.he.ammo	I	8 cm Wgr 38 Deut	3.5
+reactive/mortar81/mortar82.rus.fg.ammo	82	BM-37 rus fg	2	3.05	0.41	HE, type not given in GoH	2.74	GoH base mortar/mortarrus_82.he.ammo	V	BM-37	3.15
+reactive/mortar81/mortar82.rus.wp.ammo	82	BM-37 rus wp	2	3.05				GoH base mortar/mortarrus_82.sm.ammo	I	BM-37; GoH smoke bomb taken	
+reactive/mortar90/mortar90.fg.ammo	90	Type 97 90 mm bomb: no source fg	2	5.2				Type 94 / 97 90 mm mortar bomb about 5.2 kg	I	pass 2 (2026-11-29, set): Type 94 / 97 90 mm mortar bomb about 5.2 kg	
+reactive/nebel.fg.ammo		28 cm Wurfkoerper Spreng fg	83	82	50	HE, type not given in GoH	32	GoH 280mm_nebelwerfer	V	pass 2 (2026-11-29, set): GoH 280mm_nebelwerfer	82
+reactive/nebel.incendiary.ammo		32 cm Wurfkoerper Flamm: GoH has none incendiary	83	79				32 cm Wurfkoerper Flamm about 79 kg (not on the Wikipedia page; same body class as GoH 280mm 82)	I	pass 2 (2026-11-29, set): 32 cm Wurfkoerper Flamm about 79 kg (not on the Wikipedia page; same body class as GoH 280mm 82)	
+reactive/nebel41.fg.ammo	41	15 cm Wurfgranate 41 fg	36.05	31.75	2.5	HE, type not given in GoH	29.3	GoH base reactive/150mm_nebelwerfer.ammo	V	15 cm Wurfgranate 41	31.8
+reactive/nebel41.sm.ammo	41	GoH has no 15 cm smoke rocket sm	36.05	35.5				15 cm Wurfgranate 41 smoke about 35.5 kg (HE GoH 31.75; smoke head heavier)	I	pass 2 (2026-11-29, set): 15 cm Wurfgranate 41 smoke about 35.5 kg (HE GoH 31.75; smoke head heavier)	
+reactive/nebel42.ammo	42	21 cm Wurfgranate 42 nebel42	36.05	109.6	10.17	HE, type not given in GoH	99.43	GoH 210mm_nebelwerfer	V	pass 2 (2026-11-29, set): GoH 210mm_nebelwerfer	109.6
+reactive/panzerwerfer42.ammo	42	15 cm Wurfgranate 41 panzerwerfer42	36.05	31.75	2.5	HE, type not given in GoH	29.3	GoH base reactive/150mm_nebelwerfer.ammo	V	15 cm Wurfgranate 41	31.8
+reactive/sturmtiger.ammo		38 cm R Sprgr 4581 sturmtiger	150	376	125	HE, type not given in GoH	220	Wikipedia Sturmtiger: rounds "up to 376 kg", 125 kg filling; GoH 380mm_rw61 376 (345 kg often quoted is the rocket without fuze / other round)	K	pass 2 (2026-11-29, keep): Wikipedia Sturmtiger: rounds "up to 376 kg", 125 kg filling; GoH 380mm_rw61 376 (345 kg often quoted is the rocket without fuze / other round)	345
+reactive/tulip.ammo		RP-3 60 lb tulip	27	44.6	6	HE, type not given in GoH	21.4	GoH base reactive/76mm_rp3.he.ammo	V	RP-3 60 lb	27.4
+shell/bullet100.rus.aphe.ammo	100	D-10 rus aphe	19	30				GoH base shell/bulletrus_100.aphe.ammo	V	D-10	
+shell/bullet100.rus.aphebc.ammo	100	D-10 rus aphebc	19	30				GoH base shell/bulletrus_100.aphebc.ammo	V	D-10	
+shell/bullet100.rus.fg.ammo	100	D-10 rus fg	20	30	2.16	HE, type not given in GoH	13.74	GoH base shell/bulletrus_100.he.ammo	V	D-10	15.9
+shell/bullet105.ger.apc.ammo	105	leFH 18 / StuH 42 / K18 ger apc	19	15.19				GoH base shell/bulletger_105.aphe.ammo	V	leFH 18 / StuH 42 / K18	
+shell/bullet105.ger.fg.ammo	105	leFH 18 / StuH 42 / K18 ger fg	21	15.3	1.474	HE, type not given in GoH	13.526	GoH base shell/bulletger_105.he.ammo	V	leFH 18 / StuH 42 / K18	15
+shell/bullet105.ger.heat.ammo	105	leFH 18 / StuH 42 ger heat	19	13.37	2.359	HE, type not given in GoH	9.641	GoH base shell/bulletger_105.heat.ammo	V	leFH 18 / StuH 42	12
+shell/bullet105.ger.sm.ammo	105	GoH has no German 105 smoke round ger sm	19	15.3				rule: smoke round = HE of the same gun (GoH bulletger_105.he 15.3)	I	pass 2 (2026-11-29, set): rule: smoke round = HE of the same gun (GoH bulletger_105.he 15.3)	
+shell/bullet105.jap.fg.ammo	105	Type 91: projectile 14.97 jap fg	21	20.1				Type 91: projectile 15.7 x 1.28 (complete / projectile of GoH bulletusa_105.he)	I	pass 2 (2026-11-29, set): Type 91: projectile 15.7 x 1.28 (complete / projectile of GoH bulletusa_105.he)	
+shell/bullet105.jap.heat.ammo	105	no source for the Type 91 HEAT round jap heat	19	17.6				Type 91 HEAT: 20.1 x 0.876 (US 105 HEAT / HE)	I	pass 2 (2026-11-29, set): Type 91 HEAT: 20.1 x 0.876 (US 105 HEAT / HE)	
+shell/bullet105.japl.aphe.ammo	105	Type 92 / Type 6: projectile 14.97 only japl aphe	19	21				Type 92 10 cm gun: projectile 15.76 + separate charge about 5	I	pass 2 (2026-11-29, set): Type 92 10 cm gun: projectile 15.76 + separate charge about 5	
+shell/bullet105.japl.fg.ammo	105	Type 92 / Type 6: projectile 14.97 only japl fg	21	21						pass 2 (2026-11-29, same): Type 92 10 cm gun: projectile 15.76 + separate charge about 5	
+shell/bullet105.us.fg.ammo	105	M2A1 us fg	21	19.08	2.09	HE, type not given in GoH	12.86	GoH base shell/bulletusa_105.he.ammo	V	M2A1	14.95
+shell/bullet105.us.heat.ammo	105	M2A1 us heat	19	16.71	1.768	HE, type not given in GoH	11.482	GoH base shell/bulletusa_105.heat.ammo	V	M2A1	13.25
+shell/bullet105.us.sm.ammo	105	M2A1 us sm	19	13.37				GoH base shell/bulletusa_105.sm.ammo	V	M2A1	
+shell/bullet105.us.wp.ammo	105	M2A1 us wp	21	13.37				GoH base shell/bulletusa_105.wp.ammo	V	M2A1	
+shell/bullet105_hun.fg.ammo	105	no source for the Hungarian 40/43M round fg	21	15.3				40/43M 10.5 cm howitzer = leFH 18 class (GoH bulletger_105.he)	I	pass 2 (2026-11-29, set): 40/43M 10.5 cm howitzer = leFH 18 class (GoH bulletger_105.he)	
+shell/bullet105_hun.heat.ammo	105	no source for the Hungarian 40/43M round heat	19	13.37				as bullet105_hun.fg (GoH bulletger_105.heat)	I	pass 2 (2026-11-29, set): as bullet105_hun.fg (GoH bulletger_105.heat)	
+shell/bullet114.eng.fg.ammo	114	BL 4.5 inch eng fg	37	29.87	1.8	HE, type not given in GoH	23.14	GoH base shell/bulleteng_114.he.ammo	V	BL 4.5 inch	24.94
+shell/bullet114_fin.fg.ammo	114	QF 4.5 inch howitzer fg	37	29.87	1.8	HE, type not given in GoH	23.14	GoH base shell/bullet_114x86.fin.he.ammo	V	QF 4.5 inch howitzer	24.94
+shell/bullet114_fin.heat.ammo	114	already the GoH 12.79 heat	12.79	12.79				GoH bullet_114x86.fin.heat 12.79	V	pass 2 (2026-11-29, keep): GoH bullet_114x86.fin.heat 12.79	
+shell/bullet120.fg.ammo	120	file not in the loose tree fg								not in the tree: file not in the loose tree (spec row)	
+shell/bullet120.jap.fg.ammo	120	Type 38 120 mm: no source jap fg	24	22				12 cm Type 38 / short naval gun: projectile about 20.4 + charge	I	pass 2 (2026-11-29, set): 12 cm Type 38 / short naval gun: projectile about 20.4 + charge	
+shell/bullet120.jap.heat.ammo	120	Type 38 120 mm: no source jap heat	22	20				as bullet120.jap.fg, HEAT body lighter	I	pass 2 (2026-11-29, set): as bullet120.jap.fg, HEAT body lighter	
+shell/bullet122.rus.fg.ammo	122	M-30 rus fg	24	25.58	4.812	HE, type not given in GoH	17.688	GoH base shell/bullet_122x159.rus.he.ammo	V	M-30	22.5
+shell/bullet122.rus.heat.ammo	122	M-30 BP-460A rus heat	22	17.04	1.682	HE, type not given in GoH	11.518	GoH base shell/bulletrus_122_l22.heat.ammo	V	M-30 BP-460A	13.2
+shell/bullet122.rus.wp.ammo	122	M-30 rus wp	24	24.6				GoH bullet_122x159.rus.wp	V	pass 2 (2026-11-29, set): GoH bullet_122x159.rus.wp	
+shell/bullet122.rusl.aphe.ammo	122	A-19 rusl aphe	22	39.32				GoH base shell/bulletrus_122_l48.aphe.ammo	V	A-19	
+shell/bullet122.rusl.aphebc.ammo	122	A-19 rusl aphebc	22	39.32				GoH base shell/bulletrus_122_l48.aphebc.ammo	V	A-19	
+shell/bullet122.rusl.fg.ammo	122	A-19 rusl fg	24	40.78	3.605	HE, type not given in GoH	21.925	GoH base shell/bulletrus_122_l48.he.ammo	V	A-19	25.53
+shell/bullet128.ger.apc.ammo	128	only one 12.8 cm AP round in GoH ger apc	24	39.2				GoH base shell/bulletger_128.apcbche.ammo	I	only one 12.8 cm AP round in GoH	
+shell/bullet128.ger.apcbc.ammo	128	PaK 44 / KwK 44 ger apcbc	24	39.2				GoH base shell/bulletger_128.apcbche.ammo	V	PaK 44 / KwK 44	
+shell/bullet128.ger.fg.ammo	128	PaK 44 / KwK 44 ger fg	25	36.9	3.083	HE, type not given in GoH	22.917	GoH base shell/bulletger_128.he.ammo	V	PaK 44 / KwK 44	26
+shell/bullet149_ita.fg.ammo	149	no source for the 149/40 round fg	37	50				149/40: projectile about 46 + charge	I	pass 2 (2026-11-29, set): 149/40: projectile about 46 + charge	
+shell/bullet150.fg.ammo	150	fg	37	44.62				generic 15 cm file; sFH 18 round (GoH bulletger_150_l30.he)	I	pass 2 (2026-11-29, set): generic 15 cm file; sFH 18 round (GoH bulletger_150_l30.he)	
+shell/bullet150.ger.fg.ammo	150	sFH 18 ger fg	37	44.62	4.29	HE, type not given in GoH	39.11	GoH base shell/bulletger_150_l30.he.ammo	V	sFH 18	43.4
+shell/bullet150.ger.sm.ammo	150	GoH has no sFH 18 smoke round ger sm	40	44.62				rule: smoke round = HE of the same gun (sFH 18)	I	pass 2 (2026-11-29, set): rule: smoke round = HE of the same gun (sFH 18)	
+shell/bullet150.gers.fg.ammo	150	sIG 33 gers fg	37	38.41	8.28	HE, type not given in GoH	29.64	GoH bulletger_150_l11.he	V	pass 2 (2026-11-29, set): GoH bulletger_150_l11.he	37.92
+shell/bullet150.gers.heat.ammo	150	GoH puts its only 15 cm HEAT under the sFH 18 gers heat	32.1	25.71				GoH base shell/bulletger_150_l30.heat.ammo	I	GoH puts its only 15 cm HEAT under the sFH 18	
+shell/bullet150.gers.sm.ammo	150	GoH has no sIG 33 smoke round gers sm	40	38.41				rule: smoke round = HE of the same gun (sIG 33)	I	pass 2 (2026-11-29, set): rule: smoke round = HE of the same gun (sIG 33)	
+shell/bullet150.jap.fg.ammo	150	Type 96 / 38 / 89: projectile 36.3 only jap fg	37	40				Type 96 / 38 / 89 15 cm: projectile 36.3 + separate charge	I	pass 2 (2026-11-29, set): Type 96 / 38 / 89 15 cm: projectile 36.3 + separate charge	
+shell/bullet150.jap.wp.ammo	150	no source jap wp	40	40						pass 2 (2026-11-29, same): rule: smoke round = HE of the same gun	
+shell/bullet152.eng.fg.ammo	152	BL 6 inch eng fg	38	41.14	4.9	HE, type not given in GoH	34.1	GoH base shell/bulleteng_152.he.ammo	V	BL 6 inch	39
+shell/bullet152.rus.ap.ammo	152	GoH has no AP round for the 152 L/24 rus ap	36	47.2				M-10 concrete-piercing = HE body (GoH bulletrus_152_l24.he)	I	pass 2 (2026-11-29, set): M-10 concrete-piercing = HE body (GoH bulletrus_152_l24.he)	
+shell/bullet152.rus.fg.ammo	152	M-10T rus fg	38	47.2	6.95	HE, type not given in GoH	33.05	GoH base shell/bulletrus_152_l24.he.ammo	V	M-10T	40
+shell/bullet152.rusd.fg.ammo	152	D-1 fires the same OF-530 as the M-10 rusd fg	38	47.2	6.95	HE, type not given in GoH	33.05	GoH base shell/bulletrus_152_l24.he.ammo	I	D-1 fires the same OF-530 as the M-10	40
+shell/bullet152.rusl.aphebc.ammo	152	ML-20 rusl aphebc	36	61.78				GoH base shell/bulletrus_152.aphebc.ammo	V	ML-20	
+shell/bullet152.rusl.fg.ammo	152	ML-20 rusl fg	38	59.88	6.25	HE, type not given in GoH	37.31	GoH base shell/bulletrus_152.he.ammo	V	ML-20	43.56
+shell/bullet152.rusl.heat.ammo	152	GoH has no ML-20 HEAT round rusl heat	38	44				ML-20 BP-540: projectile 27.7 + charge and case 16.3 (GoH ML-20 he 59.88 - 43.56)	I	pass 2 (2026-11-29, set): ML-20 BP-540: projectile 27.7 + charge and case 16.3 (GoH ML-20 he 59.88 - 43.56)	
+shell/bullet155.fg.ammo	155	fg	40	44	6.35	HE, type not given in GoH	37.25	GoH base shell/bullet_155_l15.usa.he.ammo	I	generic 15.5 cm file; Schneider round taken	43.6
+shell/bullet155.us.aphe.ammo	155	shared by Long Tom, GPF, M12 and M114 us aphe	45	59.28				GoH base shell/bullet_155.usa.aphebc.ammo	I	shared by Long Tom, GPF, M12 and M114; gun round taken	
+shell/bullet155.us.fg.ammo	155	shared by Long Tom, GPF, M12 and M114 us fg	40	56.88	6.42	HE, type not given in GoH	36.54	GoH base shell/bullet_155.usa.he.ammo	I	shared by Long Tom, GPF, M12 and M114 (M114: 49.27); gun round taken	42.96
+shell/bullet155.us.sm.ammo	155	us sm	37	59.06				GoH base shell/bullet_155.usa.sm.ammo	I	as bullet155.us.fg	
+shell/bullet155.us.wp.ammo	155	us wp	40	58.45				GoH base shell/bullet_155.usa.wp.ammo	I	as bullet155.us.fg	
+shell/bullet155_fra.fg.ammo	155	155 C mle 1917 Schneider fg	40	44	6.35	HE, type not given in GoH	37.25	GoH base shell/bullet_155_l15.usa.he.ammo	V	155 C mle 1917 Schneider	43.6
+shell/bullet170.ger.fg.ammo	170	K18 17 cm ger fg	63	84	7.33	HE, type not given in GoH	60.67	GoH bulletger_170.he	V	pass 2 (2026-11-29, set): GoH bulletger_170.he	68
+shell/bullet183.ammo	183	BL 7.2 inch bullet183	50	102.39	12.64	HE, type not given in GoH	78.53	GoH bulleteng_183.he	V	pass 2 (2026-11-29, set): GoH bulleteng_183.he	91.17
+shell/bullet20.eng.zenite.ap.ammo	20	Oerlikon, per round eng zenite ap	1.2	0.237				GoH base shell/bulleteng_20_auto.ap.ammo	V	Oerlikon, per round	
+shell/bullet20.eng.zenite.fg.ammo	20	Oerlikon, per round eng zenite fg	1.2	0.238				GoH base shell/bulleteng_20_auto.he.ammo	V	Oerlikon, per round	
+shell/bullet20.ger.zenite.ap.ammo	20	Flak 38 / KwK 30, per round ger zenite ap	1.2	0.32				GoH base shell/bulletger_20_auto.ap.ammo	V	Flak 38 / KwK 30, per round	
+shell/bullet20.ger.zenite.apcr.ammo	20	Flak 38 / KwK 30, per round ger zenite apcr	1.2	0.275				GoH base shell/bulletger_20_auto.apcr.ammo	V	Flak 38 / KwK 30, per round	
+shell/bullet20.ger.zenite.fg.ammo	20	Flak 38 / KwK 30, per round ger zenite fg	1.2	0.303				GoH base shell/bulletger_20_auto.he.ammo	V	Flak 38 / KwK 30, per round	
+shell/bullet20.jap.zenite.ap.ammo	20	no source for the Type 98 / Type 2 round jap zenite ap	1.2	0.27				20x124 Type 98 / Type 2 round about 0.27 kg	I	pass 2 (2026-11-29, set): 20x124 Type 98 / Type 2 round about 0.27 kg	
+shell/bullet20.jap.zenite.fg.ammo	20	no source for the Type 98 / Type 2 round jap zenite fg	1.2	0.27				20x124 Type 98 / Type 2 round about 0.27 kg	I	pass 2 (2026-11-29, set): 20x124 Type 98 / Type 2 round about 0.27 kg	
+shell/bullet20.rus.zenite.ap.ammo	20	TNSh, per round rus zenite ap	1.2	0.18				GoH base shell/bulletrus_20_auto.ap.ammo	V	TNSh, per round	
+shell/bullet20.rus.zenite.fg.ammo	20	TNSh, per round rus zenite fg	1.2	0.174				GoH base shell/bulletrus_20_auto.he.ammo	V	TNSh, per round	
+shell/bullet203.ammo	203	B-4 bullet203	50	115.5	15.36	HE, type not given in GoH	84.64	GoH bulletrus_203.he (B-4)	V	pass 2 (2026-11-29, set): GoH bulletrus_203.he (B-4)	100
+shell/bullet203.us.ammo	203	M115 us	50	104.26	16.66	HE, type not given in GoH	74.04	GoH bulletusa_203.he	V	pass 2 (2026-11-29, set): GoH bulletusa_203.he	90.7
+shell/bullet20_hun.zenite.ammo	20	Solothurn 20x138B = German Flak round zenite	1.2	0.32				GoH base shell/bulletger_20_auto.ap.ammo	I	Solothurn 20x138B = German Flak round	
+shell/bullet20_hun.zenite.fg.ammo	20	Solothurn 20x138B = German Flak round zenite fg	1.2	0.303				GoH base shell/bulletger_20_auto.he.ammo	I	Solothurn 20x138B = German Flak round	
+shell/bullet20_ita.zenite.ammo	20	Breda / Scotti 20x138B = German Flak round zenite	1.2	0.32				GoH base shell/bulletger_20_auto.ap.ammo	I	Breda / Scotti 20x138B = German Flak round	
+shell/bullet20_ita.zenite.fg.ammo	20	Breda / Scotti 20x138B = German Flak round zenite fg	1.2	0.303				GoH base shell/bulletger_20_auto.he.ammo	I	Breda / Scotti 20x138B = German Flak round	
+shell/bullet20_pol.zenite.ammo	20	FK-A wz.38 20x138B = German Flak round zenite	1.2	0.32				GoH base shell/bulletger_20_auto.ap.ammo	I	FK-A wz.38 20x138B = German Flak round	
+shell/bullet20_pol.zenite.fg.ammo	20	FK-A wz.38 20x138B = German Flak round zenite fg	1.2	0.303				GoH base shell/bulletger_20_auto.he.ammo	I	FK-A wz.38 20x138B = German Flak round	
+shell/bullet20x105b_hun.ap.ammo	20	no source for the 20x105B round ap	1.6	0.21				Solothurn S-18/100 20x105B round about 0.21 kg	I	pass 2 (2026-11-29, set): Solothurn S-18/100 20x105B round about 0.21 kg	
+shell/bullet20x105b_hun.fg.ammo	20	no source for the 20x105B round fg	1.6	0.21				Solothurn S-18/100 20x105B round about 0.21 kg	I	pass 2 (2026-11-29, set): Solothurn S-18/100 20x105B round about 0.21 kg	
+shell/bullet210.ammo	210	21 cm Mrs 18 bullet210	50	118.01	17.35	HE, type not given in GoH	95.59	GoH bulletger_210.he	V	pass 2 (2026-11-29, set): GoH bulletger_210.he	112.94
+shell/bullet210_ita.ammo	210	no source for the Italian 210 round bullet210_ita	50	110				210/22 howitzer: projectile about 101 + charge	I	pass 2 (2026-11-29, set): 210/22 howitzer: projectile about 101 + charge	
+shell/bullet25.zenite.ap.ammo	25	72-K, per round zenite ap	1.2	0.6				GoH base shell/bulletrus_25_auto.apbc.ammo	V	72-K, per round	
+shell/bullet25.zenite.fg.ammo	25	72-K, per round zenite fg	1.2	0.57				GoH base shell/bulletrus_25_auto.he.ammo	V	72-K, per round	
+shell/bullet25_fra.ap.ammo	25	Hotchkiss 25 mm ap	1.6	0.7				25x193R Hotchkiss: GoH 0.32 is the shot only; shot + case + charge about 0.7	I	pass 2 (2026-11-29, set): 25x193R Hotchkiss: GoH 0.32 is the shot only; shot + case + charge about 0.7	
+shell/bullet25_fra.fg.ammo	25	GoH has no 25 mm Hotchkiss HE round fg	1.7	0.7				as bullet25_fra.ap	I	pass 2 (2026-11-29, set): as bullet25_fra.ap	
+shell/bullet28.apcr.ammo	28	sPzB 41 apcr	1.2	0.63				GoH base shell/bulletger_28.apcr.ammo	V	sPzB 41	
+shell/bullet28.fg.ammo	28	sPzB 41 fg	1.2	0.577				GoH base shell/bulletger_28.he.ammo	V	sPzB 41	
+shell/bullet280.f674.ammo	280	Br-5: GoH mass 446 equals its 305 mass f674	50	270				Br-5: F-674 shell about 246 kg + charge about 24 (GoH 446 is a copy of its 305)	I	pass 2 (2026-11-29, set): Br-5: F-674 shell about 246 kg + charge about 24 (GoH 446 is a copy of its 305)	
+shell/bullet280.f674k.ammo	280	f674k	50	270				as bullet280.f674	I	pass 2 (2026-11-29, set): as bullet280.f674	
+shell/bullet290.ammo	290	AVRE petard 'Flying Dustbin' 40 lb bullet290	120	18.14	12.7	HE, type not given in GoH	5.44	GoH bulleteng_230.he, AVRE petard 40 lb	V	pass 2 (2026-11-29, set): GoH bulleteng_230.he, AVRE petard 40 lb	18.14
+shell/bullet30.ger.zenite.ap.ammo	30	GoH has no MK 103 AP round ger zenite ap	1.2	0.69				MK 103 round, as the GoH apcr 0.69	I	pass 2 (2026-11-29, set): MK 103 round, as the GoH apcr 0.69	
+shell/bullet30.ger.zenite.apcr.ammo	30	MK 103, per round ger zenite apcr	1.2	0.69				GoH base shell/bulletger_30_auto.apcr.ammo	V	MK 103, per round	
+shell/bullet30.ger.zenite.fg.ammo	30	MK 103, per round ger zenite fg	1.2	0.65	0.115	HE, type not given in GoH	0.215	GoH base shell/bulletger_30_auto.he.ammo	V	MK 103, per round	0.33
+shell/bullet305.ammo	305	file not in the loose tree bullet305								not in the tree: file not in the loose tree (spec row)	
+shell/bullet37.ap.ammo	37	ap	3.6	1.31				GoH base shell/bulletger_37.aphe.ammo	I	generic 37 file; PaK 36 round taken	
+shell/bullet37.canister.ammo	37	canister file canister	4	1.58				M2 canister: US 37 complete round class (GoH bulletusa_37.apcbc 1.58)	I	pass 2 (2026-11-29, set): M2 canister: US 37 complete round class (GoH bulletusa_37.apcbc 1.58)	
+shell/bullet37.fg.ammo	37	fg	4	1.31	0.075	HE, type not given in GoH	0.585	GoH base shell/bulletger_37.he.ammo	I	generic 37 file; PaK 36 round taken	0.66
+shell/bullet37.ger.ap.ammo	37	PaK 36 / KwK 38 ger ap	3.6	1.31				GoH base shell/bulletger_37.aphe.ammo	V	PaK 36 / KwK 38(t)	
+shell/bullet37.ger.apcbc.ammo	37	only one 3.7 cm AP round in GoH ger apcbc	3.6	1.31				GoH base shell/bulletger_37.aphe.ammo	I	only one 3.7 cm AP round in GoH	
+shell/bullet37.ger.apcr.ammo	37	PaK 36 ger apcr	3.6	0.95				GoH base shell/bulletger_37.apcr.ammo	V	PaK 36	
+shell/bullet37.ger.fg.ammo	37	PaK 36 ger fg	4	1.31	0.075	HE, type not given in GoH	0.585	GoH base shell/bulletger_37.he.ammo	V	PaK 36	0.66
+shell/bullet37.ger.heat.ammo	37	Stielgranate 41 ger heat	3.6	8.6				GoH base shell/bulletger_37.heat.ammo	V	Stielgranate 41	
+shell/bullet37.ger.zenite.aphe.ammo	37	Flak 43, per round ger zenite aphe	1.2	1.57				GoH base shell/bulletger_37_auto.ap.ammo	V	Flak 43, per round	
+shell/bullet37.ger.zenite.fg.ammo	37	Flak 43, per round ger zenite fg	1.2	1.5	0.04	HE, type not given in GoH	0.66	GoH base shell/bulletger_37_auto.he.ammo	V	Flak 43, per round	0.7
+shell/bullet37.jap.aphe.ammo	37	Type 94: projectile 0.69 only jap aphe	3.6	1.35				Type 94: projectile 0.69 x 1.98 (GoH 37 PaK complete / projectile)	I	pass 2 (2026-11-29, set): Type 94: projectile 0.69 x 1.98 (GoH 37 PaK complete / projectile)	
+shell/bullet37.jap.fg.ammo	37	Type 94: projectile 0.69 only jap fg	4	1.35				as bullet37.jap.aphe	I	pass 2 (2026-11-29, set): as bullet37.jap.aphe	
+shell/bullet37.rus.zenite.ap.ammo	37	61-K, per round rus zenite ap	1.2	1.47				GoH base shell/bulletrus_37_auto.ap.ammo	V	61-K, per round	
+shell/bullet37.rus.zenite.fg.ammo	37	61-K, per round rus zenite fg	1.2	1.47	0.035	HE, type not given in GoH	0.695	GoH base shell/bulletrus_37_auto.he.ammo	V	61-K, per round	0.73
+shell/bullet37.us.ap.ammo	37	M3 / M5 us ap	3.6	1.51				GoH base shell/bulletusa_37.ap.ammo	V	M3 / M5	
+shell/bullet37.us.fg.ammo	37	M3 / M5 us fg	4	1.42	0.039	HE, type not given in GoH	0.691	GoH base shell/bulletusa_37.he.ammo	V	M3 / M5	0.73
+shell/bullet37.us.zenite.ap.ammo	37	M1A2, per round us zenite ap	1.2	1.44				GoH base shell/bulletusa_37_auto.apc.ammo	V	M1A2, per round	
+shell/bullet37.us.zenite.fg.ammo	37	M1A2, per round us zenite fg	1.2	1.21				GoH bulletusa_37_auto.he	V	pass 2 (2026-11-29, set): GoH bulletusa_37_auto.he	
+shell/bullet37.zenite.ammo	37	no gun file names it zenite	1.2	1.5				no gun names it; 37 mm auto round (GoH bulletger_37_auto.he)	I	pass 2 (2026-11-29, set): no gun names it; 37 mm auto round (GoH bulletger_37_auto.he)	
+shell/bullet37.zenite.fg.ammo	37	part merge moves it zenite fg								not in the tree: part merge moves it (gone from the tree)	
+shell/bullet37_fin.ap.ammo	37	Bofors 37 ap	3.6	1.31				GoH base shell/bullet_37x257.fin.ap.ammo	V	Bofors 37	
+shell/bullet37_fin.apcr.ammo	37	GoH has no Bofors 37 APCR round apcr	3.6	0.95				as GoH bulletger_37.apcr 0.95 (same 37 AT class)	I	pass 2 (2026-11-29, set): as GoH bulletger_37.apcr 0.95 (same 37 AT class)	
+shell/bullet37_fin.fg.ammo	37	Bofors 37 fg	4	1.31	0.095	HE, type not given in GoH	0.585	GoH base shell/bullet_37x257.fin.he.ammo	V	Bofors 37	0.68
+shell/bullet37_ita.ap.ammo	37	no source for the Italian 37/40 round ap	3.6	1.3				37/40: 37 mm AT class round (GoH 37x257 1.31)	I	pass 2 (2026-11-29, set): 37/40: 37 mm AT class round (GoH 37x257 1.31)	
+shell/bullet37_ita.fg.ammo	37	no source for the Italian 37/40 round fg	4	1.3				as bullet37_ita.ap	I	pass 2 (2026-11-29, set): as bullet37_ita.ap	
+shell/bullet40.eng.ap.ammo	40	QF 2 pdr eng ap	3.6	2.04				GoH base shell/bulleteng_40.ap.ammo	V	QF 2 pdr	
+shell/bullet40.eng.apcbc.ammo	40	QF 2 pdr eng apcbc	3.6	2.22				GoH base shell/bulleteng_40.apcbc.ammo	V	QF 2 pdr	
+shell/bullet40.eng.fg.ammo	40	QF 2 pdr eng fg	4	1.86	0.074	HE, type not given in GoH	1.003	GoH base shell/bulleteng_40.he.ammo	V	QF 2 pdr	1.077
+shell/bullet40.fg.ammo	40	fg	4	1.86	0.074	HE, type not given in GoH	1.003	GoH base shell/bulleteng_40.he.ammo	I	generic 40 file; 2 pdr round taken	1.077
+shell/bullet40.us.zenite.ap.ammo	40	Bofors M1 us zenite ap	1.2	2.08				GoH base shell/bullet_40x331_auto.usa.apbc.ammo	V	Bofors M1 (M19), per round	
+shell/bullet40.us.zenite.fg.ammo	40	Bofors M1 us zenite fg	1.2	2.15				GoH base shell/bullet_40x331_auto.usa.he.ammo	V	Bofors M1 (M19), per round	
+shell/bullet40_hun.ap.ammo	40	part merge edits it ap	3.6							pass 2 (2026-11-29, left): part merge owns it	
+shell/bullet40_hun.apcr.ammo	40	part merge edits it apcr	3.6							pass 2 (2026-11-29, left): part merge owns it	
+shell/bullet40_hun.fg.ammo	40	no source for the 40 mm 41M round fg	4	2.08				40 mm 41M fires the 40 mm Bofors rounds (GoH 40x331 he)	I	pass 2 (2026-11-29, set): 40 mm 41M fires the 40 mm Bofors rounds (GoH 40x331 he)	
+shell/bullet40_hun.zenite.ammo	40	Bofors 36M = 40x311R Bofors round zenite	1.2	2.08				GoH base shell/bullet_40x331_auto.eng.apbc.ammo	I	Bofors 36M = 40x311R Bofors round	
+shell/bullet40_hun.zenite.fg.ammo	40	Bofors 36M = 40x311R Bofors round zenite fg	1.2	2.08	0.068	HE, type not given in GoH	0.812	GoH base shell/bullet_40x331_auto.eng.he.ammo	I	Bofors 36M = 40x311R Bofors round	0.88
+shell/bullet40_hun.zenite.heat.ammo	40	no source for a Bofors HEAT round zenite heat	3.6	2.1				Bofors class HEAT round	I	pass 2 (2026-11-29, set): Bofors class HEAT round	
+shell/bullet40lj.eng.apcr.ammo	40	2 pdr Littlejohn APSV Mk II eng apcr	3.6	1.56				GoH base shell/bulleteng_40.littlejohn.apcr2.ammo	V	2 pdr Littlejohn APSV Mk II (as part rounds-allies-2)	
+shell/bullet45.fg.ammo	45	fg	6	2.8	0.1	HE, type not given in GoH	2	GoH base shell/bulletrus_45.he.ammo	I	generic 45 file; Soviet 45 round taken	2.1
+shell/bullet45.rus.apcr.ammo	45	20-K / M-42 rus apcr	5.4	1.86				GoH base shell/bulletrus_45.apcr.ammo	V	20-K / M-42	
+shell/bullet45.rus.aphebc.ammo	45	20-K / M-42 rus aphebc	5.4	2.42				GoH base shell/bulletrus_45.aphebc.ammo	V	20-K / M-42	
+shell/bullet45.rus.canister.ammo	45	Shch-240 canister	6	2.8				Shch-240 canister: as the 45 mm HE round (GoH bulletrus_45.he)	I	pass 2 (2026-11-29, set): Shch-240 canister: as the 45 mm HE round (GoH bulletrus_45.he)	
+shell/bullet45.rus.fg.ammo	45	20-K / M-42 rus fg	6	2.8	0.1	HE, type not given in GoH	2	GoH base shell/bulletrus_45.he.ammo	V	20-K / M-42	2.1
+shell/bullet47.fg.ammo	47	Type 1 47 mm HE fg	7	2.4	0.091	picric+TNT	1.309	Wikipedia Type 1 47 mm AT gun	V	Type 1 47 mm HE (Wikipedia Type 1 47 mm AT gun)	1.40
+shell/bullet47.jap.aphe.ammo	47	Type 1 47 mm APHE jap aphe	5.4	2.8	0.018	picric	1.512	Wikipedia Type 1 47 mm AT gun	V	Type 1 47 mm APHE (Wikipedia Type 1 47 mm AT gun)	1.53
+shell/bullet47.jap.fg.ammo	47	Type 1 47 mm HE jap fg	7	2.4	0.091	picric+TNT	1.309	Wikipedia Type 1 47 mm AT gun	V	Type 1 47 mm HE (Wikipedia Type 1 47 mm AT gun)	1.40
+shell/bullet47_ita.ap.ammo	47	no source for the 47/32 round ap	6.5	2.9				47/32: shot 1.44 + case and charge (GoH 47x195 he 2.8)	I	pass 2 (2026-11-29, set): 47/32: shot 1.44 + case and charge (GoH 47x195 he 2.8)	
+shell/bullet47_ita.cu.ammo	47	no source for the 47/32 round cu	6.5	2.8				47/32 HEAT (GoH 47x195 he 2.8)	I	pass 2 (2026-11-29, set): 47/32 HEAT (GoH 47x195 he 2.8)	
+shell/bullet47_ita.fg.ammo	47	no source for the 47/32 round fg	7	2.8				GoH bullet_47x195.fin.he (the 47/32 cartridge)	I	pass 2 (2026-11-29, set): GoH bullet_47x195.fin.he (the 47/32 cartridge)	
+shell/bullet50.fg.ammo	50	fg	7	3.1	0.166	HE, type not given in GoH	1.714	GoH base shell/bulletger_50_l60.he.ammo	I	generic 50 file; PaK 38 round taken	1.88
+shell/bullet50.ger.apc.ammo	50	KwK 38 L/42 ger apc	6.5	3.45				GoH base shell/bulletger_50_l42.apche.ammo	V	KwK 38 L/42	
+shell/bullet50.ger.apcr.ammo	50	KwK 38 L/42 ger apcr	6.5	2.65				GoH base shell/bulletger_50_l42.apcr.ammo	V	KwK 38 L/42	
+shell/bullet50.ger.fg.ammo	50	KwK 38 L/42 ger fg	7	3.05	0.166	HE, type not given in GoH	1.714	GoH base shell/bulletger_50_l42.he.ammo	V	KwK 38 L/42	1.88
+shell/bullet50.gerl.apc.ammo	50	PaK 38 L/60 gerl apc	6.5	3.49				GoH base shell/bulletger_50_l60.apche.ammo	V	PaK 38 L/60	
+shell/bullet50.gerl.apcr.ammo	50	PaK 38 L/60 gerl apcr	6.5	2.7				GoH base shell/bulletger_50_l60.apcr.ammo	V	PaK 38 L/60	
+shell/bullet50.gerl.fg.ammo	50	PaK 38 L/60 gerl fg	7	3.1	0.166	HE, type not given in GoH	1.714	GoH base shell/bulletger_50_l60.he.ammo	V	PaK 38 L/60	1.88
+shell/bullet50.gerl.heat.ammo	50	Stielgranate 41 gerl heat	7	8.6				GoH base shell/bulletger_50_l60.heat.ammo	V	Stielgranate 41 (PaK 38)	
+shell/bullet57.fg.ammo	57	fired by the Japanese 57 mm Type 2 only: projectile 1.80 only fg	8	2.35				Type 97 / Type 2 57 mm: projectile 1.80 x 1.3 (short gun)	I	pass 2 (2026-11-29, set): Type 97 / Type 2 57 mm: projectile 1.80 x 1.3 (short gun)	
+shell/bullet57.jap.aphe.ammo	57	Type 97 57 mm: projectile 1.80 only jap aphe	6.5	2.35				as bullet57.fg	I	pass 2 (2026-11-29, set): as bullet57.fg	
+shell/bullet57.jap.fg.ammo	57	Type 97 57 mm: projectile 1.80 only jap fg	8	2.35				as bullet57.fg	I	pass 2 (2026-11-29, set): as bullet57.fg	
+shell/bullet57.jap.heat.ammo	57	no source jap heat	6.5	2.3				as bullet57.fg	I	pass 2 (2026-11-29, set): as bullet57.fg	
+shell/bullet57.rus.apcr.ammo	57	ZiS-2 rus apcr	7	5.39				GoH base shell/bulletrus_57.apcr.ammo	V	ZiS-2	
+shell/bullet57.rus.aphebc.ammo	57	ZiS-2 rus aphebc	7	6.5				GoH base shell/bulletrus_57.aphebc.ammo	V	ZiS-2	
+shell/bullet57.rus.fg.ammo	57	ZiS-2 rus fg	8	6.29	0.2	HE, type not given in GoH	3.55	GoH base shell/bulletrus_57.he.ammo	V	ZiS-2	3.75
+shell/bullet57.us-eng.eng.ap.ammo	57	QF 6 pdr us-eng eng ap	7	5.84				GoH base shell/bullet_57x441.eng.ap.ammo	V	QF 6 pdr	
+shell/bullet57.us-eng.eng.apc.ammo	57	QF 6 pdr us-eng eng apc	7	5.87				GoH base shell/bullet_57x441.eng.apc.ammo	V	QF 6 pdr	
+shell/bullet57.us-eng.eng.apcbc.ammo	57	QF 6 pdr us-eng eng apcbc	7	6.23				GoH base shell/bullet_57x441.eng.apcbc.ammo	V	QF 6 pdr	
+shell/bullet57.us-eng.eng.apcr.ammo	57	QF 6 pdr us-eng eng apcr	7	4.9				GoH base shell/bullet_57x441.eng.apcr.ammo	V	QF 6 pdr	
+shell/bullet57.us-eng.eng.apds.ammo	57	QF 6 pdr us-eng eng apds	7	4.42				GoH base shell/bullet_57x441.eng.apds.ammo	V	QF 6 pdr	
+shell/bullet57.us-eng.eng.fg.ammo	57	QF 6 pdr us-eng eng fg	8	5.93	0.22	HE, type not given in GoH	2.78	GoH base shell/bullet_57x441.eng.he.ammo	V	QF 6 pdr	3
+shell/bullet57.us-eng.us.ap.ammo	57	57 mm M1 us-eng us ap	7	5.86				GoH base shell/bullet_57x441.usa.ap.ammo	V	57 mm M1	
+shell/bullet57.us-eng.us.apcbc.ammo	57	57 mm M1 us-eng us apcbc	7	6.23				GoH base shell/bullet_57x441.usa.apcbche.ammo	V	57 mm M1	
+shell/bullet57.us-eng.us.fg.ammo	57	57 mm M1 us-eng us fg	8	5.92	0.17	HE, type not given in GoH	2.82	GoH base shell/bullet_57x441.usa.he.ammo	V	57 mm M1	2.99
+shell/bullet600.60cm_heavy.ammo	600	Karl 60 cm heavy shell 60cm_heavy	1500	2170	289	HE, type not given in GoH	1881	GoH base shell/bulletger_600.he.ammo	V	Karl 60 cm heavy shell	2170
+shell/bullet600.60cm_light.ammo	600	Karl 60 cm light shell 60cm_light	1500	1700	220	HE, type not given in GoH	1480	GoH base shell/bulletger_600.he2.ammo	V	Karl 60 cm light shell	1700
+shell/bullet75.fg.ammo	75	fg	12	8.71	0.619	HE, type not given in GoH	5.121	GoH base shell/bulletger_75_l43.he.ammo	I	generic 75 file; KwK 40 round taken	5.74
+shell/bullet75.ger.apcbc.ammo	75	KwK 40 / PaK 39 ger apcbc	11.9	11.52				GoH bulletger_75_l43.apcbc	V	pass 2 (2026-11-29, set): GoH bulletger_75_l43.apcbc	
+shell/bullet75.ger.apcr.ammo	75	KwK 40 / PaK 39 ger apcr	11.9	8.61				GoH base shell/bulletger_75_l43.apcr.ammo	V	KwK 40 / PaK 39	
+shell/bullet75.ger.fg.ammo	75	KwK 40 / PaK 39 ger fg	12	8.71	0.619	HE, type not given in GoH	5.121	GoH base shell/bulletger_75_l43.he.ammo	V	KwK 40 / PaK 39	5.74
+shell/bullet75.ger.heatb.ammo	75	KwK 40 / PaK 39 ger heatb	11.9	7.63	0.894	HE, type not given in GoH	3.776	GoH base shell/bulletger_75_l43.heatb.ammo	V	KwK 40 / PaK 39	4.67
+shell/bullet75.ger.heatc.ammo	75	KwK 40 / PaK 39 ger heatc	11.9	7.96	0.536	HE, type not given in GoH	4.464	GoH base shell/bulletger_75_l43.heatc.ammo	V	KwK 40 / PaK 39	5
+shell/bullet75.gerl.apcbc.ammo	75	KwK 42 gerl apcbc	11.9	14.3				GoH base shell/bulletger_75_l70.apcbche.ammo	V	KwK 42	
+shell/bullet75.gerl.apcr.ammo	75	KwK 42 gerl apcr	11.9	11.55				GoH bulletger_75_l70.apcr	V	pass 2 (2026-11-29, set): GoH bulletger_75_l70.apcr	
+shell/bullet75.gerl.fg.ammo	75	KwK 42 gerl fg	12	11.14	0.546	HE, type not given in GoH	5.194	GoH base shell/bulletger_75_l70.he.ammo	V	KwK 42	5.74
+shell/bullet75.gerlg.fg.ammo	75	leIG 18 / Skoda mountain gun gerlg fg	12	5.55	0.740	HE, type not given in GoH	4.81	GoH base shell/bullet_75x241.ger.he.ammo	I	leIG 18 / Skoda mountain gun; GoH 75x241 round	5.55
+shell/bullet75.gerlg.heat.ammo	75	no source for the leIG 18 HEAT round gerlg heat	11.9	5.55				leIG 18 HEAT = GoH 75x241 he body	I	pass 2 (2026-11-29, set): leIG 18 HEAT = GoH 75x241 he body	
+shell/bullet75.gerlg.heata.ammo	75	no source for the leIG 18 HEAT round gerlg heata	11.9	5.55				as bullet75.gerlg.heat	I	pass 2 (2026-11-29, set): as bullet75.gerlg.heat	
+shell/bullet75.gerlg.heatb.ammo	75	no source for the leIG 18 HEAT round gerlg heatb	11.9	5.55				as bullet75.gerlg.heat	I	pass 2 (2026-11-29, set): as bullet75.gerlg.heat	
+shell/bullet75.gerlg.heatc.ammo	75	no source for the leIG 18 HEAT round gerlg heatc	11.9	5.55				as bullet75.gerlg.heat	I	pass 2 (2026-11-29, set): as bullet75.gerlg.heat	
+shell/bullet75.gerp.apcbc.ammo	75	PaK 40 gerp apcbc	11.9	11.52				GoH bulletger_75_l43.apcbc	V	pass 2 (2026-11-29, set): GoH bulletger_75_l43.apcbc	
+shell/bullet75.gerp.apcr.ammo	75	PaK 40 gerp apcr	11.9	8.61				GoH base shell/bulletger_75_l43.apcr.ammo	V	PaK 40	
+shell/bullet75.gerp.fg.ammo	75	PaK 40 gerp fg	12	8.71	0.619	HE, type not given in GoH	5.121	GoH base shell/bulletger_75_l43.he.ammo	V	PaK 40	5.74
+shell/bullet75.gerp.heatb.ammo	75	PaK 40 gerp heatb	11.9	7.63	0.894	HE, type not given in GoH	3.776	GoH base shell/bulletger_75_l43.heatb.ammo	V	PaK 40	4.67
+shell/bullet75.gerp.heatc.ammo	75	PaK 40 gerp heatc	11.9	7.96	0.536	HE, type not given in GoH	4.464	GoH base shell/bulletger_75_l43.heatc.ammo	V	PaK 40	5
+shell/bullet75.gers.apc.ammo	75	KwK 37 gers apc	11.9	6.98				GoH base shell/bulletger_75_l24.apcbche.ammo	V	KwK 37	
+shell/bullet75.gers.fg.ammo	75	KwK 37 gers fg	12	5.71	0.773	HE, type not given in GoH	4.967	GoH base shell/bulletger_75_l24.he.ammo	V	KwK 37	5.74
+shell/bullet75.gers.heat.ammo	75	KwK 37 gers heat	11.9	5.86	0.735	HE, type not given in GoH	3.685	GoH base shell/bulletger_75_l24.heat.ammo	V	KwK 37	4.42
+shell/bullet75.gers.heata.ammo	75	KwK 37 gers heata	11.9	5.84	0.754	HE, type not given in GoH	3.646	GoH base shell/bulletger_75_l24.heata.ammo	V	KwK 37	4.4
+shell/bullet75.gers.heatb.ammo	75	KwK 37 gers heatb	11.9	6.11	0.894	HE, type not given in GoH	3.776	GoH base shell/bulletger_75_l24.heatb.ammo	V	KwK 37	4.67
+shell/bullet75.gers.heatc.ammo	75	KwK 37 gers heatc	11.9	6.44	0.536	HE, type not given in GoH	4.464	GoH base shell/bulletger_75_l24.heatc.ammo	V	KwK 37	5
+shell/bullet75.gers.sm.ammo	75	already the GoH 6.16 gers sm	6.16	6.16				GoH bulletger_75_l24.sm 6.16	V	pass 2 (2026-11-29, keep): GoH bulletger_75_l24.sm 6.16	
+shell/bullet75.jap.aphe.ammo	75	Type 90: projectile 6.56 only jap aphe	11.9	9				Type 90 / Type 3: projectile 6.56 x 1.37 (Type 88 AA 8.55 / 6.35, Wikipedia)	I	pass 2 (2026-11-29, set): Type 90 / Type 3: projectile 6.56 x 1.37 (Type 88 AA 8.55 / 6.35, Wikipedia)	
+shell/bullet75.jap.aphe2.ammo	75	Type 90: projectile 6.56 only jap aphe2	11.9	9				as bullet75.jap.aphe	I	pass 2 (2026-11-29, set): as bullet75.jap.aphe	
+shell/bullet75.jap.fg.ammo	75	Type 90: projectile 6.56 only jap fg	12	9				as bullet75.jap.aphe	I	pass 2 (2026-11-29, set): as bullet75.jap.aphe	
+shell/bullet75.japl.aphe.ammo	75	Type 5 75 mm: no complete round japl aphe	11.9	9				Type 5 long 75: Type 88 AA class round (8.55-8.94, Wikipedia)	I	pass 2 (2026-11-29, set): Type 5 long 75: Type 88 AA class round (8.55-8.94, Wikipedia)	
+shell/bullet75.japl.aphe2.ammo	75	Type 5 75 mm: no complete round japl aphe2	11.9	9				as bullet75.japl.aphe	I	pass 2 (2026-11-29, set): as bullet75.japl.aphe	
+shell/bullet75.japl.aphe3.ammo	75	Type 5 75 mm: no complete round japl aphe3	11.9	9				as bullet75.japl.aphe	I	pass 2 (2026-11-29, set): as bullet75.japl.aphe	
+shell/bullet75.japl.fg.ammo	75	Type 5 75 mm: no complete round japl fg	12	9				as bullet75.japl.aphe	I	pass 2 (2026-11-29, set): as bullet75.japl.aphe	
+shell/bullet75.japs.aphe.ammo	75	Type 41 / 99: projectile 5.90 only japs aphe	11.9	7.4				Type 41 / 99 short: projectile 5.90 x 1.25 (GoH 75x272 complete / projectile)	I	pass 2 (2026-11-29, set): Type 41 / 99 short: projectile 5.90 x 1.25 (GoH 75x272 complete / projectile)	
+shell/bullet75.japs.fg.ammo	75	Type 41 / 99: projectile 5.90 only japs fg	12	7.4				as bullet75.japs.aphe	I	pass 2 (2026-11-29, set): as bullet75.japs.aphe	
+shell/bullet75.japs.heat.ammo	75	no source japs heat	11.9	7.4				as bullet75.japs.aphe	I	pass 2 (2026-11-29, set): as bullet75.japs.aphe	
+shell/bullet75.japs.wp.ammo	75	no source japs wp	12	7.4				as bullet75.japs.aphe	I	pass 2 (2026-11-29, set): as bullet75.japs.aphe	
+shell/bullet75.us.ap.ammo	75	M3 / M1897 / Mk 5 us ap	11.9	8.53				GoH base shell/bulletusa_75x350.ap.ammo	V	M3 / M1897 / Mk 5	
+shell/bullet75.us.apcbc.ammo	75	M3 / M1897 / Mk 5 us apcbc	11.9	9.03				GoH base shell/bulletusa_75x350.apcbc.ammo	V	M3 / M1897 / Mk 5	
+shell/bullet75.us.eng.apcbc.ammo	75	75 mm M3 round in British use us eng apcbc	11.9	9.03				GoH base shell/bulletusa_75x350.apcbc.ammo	V	75 mm M3 round in British use	
+shell/bullet75.us.fg.art.ammo	75	M3 us fg art	12	8.87	0.676	HE, type not given in GoH	5.944	GoH base shell/bulletusa_75x350.he.ammo	V	M3	6.62
+shell/bullet75.us.wp.art.ammo	75	M3 us wp art	12	9.16				GoH base shell/bulletusa_75x350.wp.ammo	V	M3	
+shell/bullet75.usm8.fg.art.ammo	75	M2 / M3 howitzer usm8 fg art	12	8.27	0.676	HE, type not given in GoH	5.944	GoH base shell/bulletusa_75x272.he.ammo	V	M2 / M3 howitzer (M8)	6.62
+shell/bullet75.usm8.heat.ammo	75	M2 / M3 howitzer usm8 heat	11.9	7.39	0.4788	HE, type not given in GoH	5.461	GoH base shell/bulletusa_75x272.heat.ammo	V	M2 / M3 howitzer (M8)	5.94
+shell/bullet75.usm8.wp.art.ammo	75	M2 / M3 howitzer usm8 wp art	12	8.56				GoH base shell/bulletusa_75x272.wp.ammo	V	M2 / M3 howitzer (M8)	
+shell/bullet75_hun.ap.ammo	75	no source for the Hungarian 41M / 43M round ap	6.8	11.52				41M / 43M: German 75 L/43 class (GoH bulletger_75_l43.apcbc)	I	pass 2 (2026-11-29, set): 41M / 43M: German 75 L/43 class (GoH bulletger_75_l43.apcbc)	
+shell/bullet75_hun.apcr.ammo	75	no source for the Hungarian 41M / 43M round apcr	11.9	8.61				as bullet75_hun.ap (GoH l43 apcr)	I	pass 2 (2026-11-29, set): as bullet75_hun.ap (GoH l43 apcr)	
+shell/bullet75_hun.fg.ammo	75	no source for the Hungarian 41M / 43M round fg	12	8.71				as bullet75_hun.ap (GoH l43 he)	I	pass 2 (2026-11-29, set): as bullet75_hun.ap (GoH l43 he)	
+shell/bullet75_ita.ap.ammo	75	no source for the 75/18, 75/27, 75/32 rounds ap	11.9	8				75/18, 75/27, 75/32: projectile about 6.3 + case and charge	I	pass 2 (2026-11-29, set): 75/18, 75/27, 75/32: projectile about 6.3 + case and charge	
+shell/bullet75_ita.cu.ammo	75	no source cu	11.9	7.5				as bullet75_ita.ap, HEAT body lighter	I	pass 2 (2026-11-29, set): as bullet75_ita.ap, HEAT body lighter	
+shell/bullet75_ita.fg.ammo	75	no source for the 75/18, 75/27, 75/32 rounds fg	12	8				as bullet75_ita.ap	I	pass 2 (2026-11-29, set): as bullet75_ita.ap	
+shell/bullet76.eng.ap.ammo	76	17 pdr eng ap	12.2	17				GoH base shell/bulleteng_76.ap.ammo	V	17 pdr	
+shell/bullet76.eng.apc.ammo	76	17 pdr eng apc	12.2	17				GoH base shell/bulleteng_76.apc.ammo	V	17 pdr	
+shell/bullet76.eng.apcbc.ammo	76	17 pdr eng apcbc	12.2	17				GoH base shell/bulleteng_76.apcbc.ammo	V	17 pdr	
+shell/bullet76.eng.apds.ammo	76	17 pdr eng apds	12.2	11.4				GoH base shell/bulleteng_76.apds.ammo	V	17 pdr	
+shell/bullet76.eng.fg.ammo	76	17 pdr eng fg	13	11.9	0.48	HE, type not given in GoH	5.57	GoH base shell/bulleteng_76.he.ammo	V	17 pdr	6.05
+shell/bullet76.engs.fg.ammo	76	QF 13 pdr: no source engs fg	13	7.9				QF 13 pdr: shell 5.67 + case and charge	I	pass 2 (2026-11-29, set): QF 13 pdr: shell 5.67 + case and charge	
+shell/bullet76.rus.apcr.ammo	76	F-34 / ZiS-3 rus apcr	12.2	6.05				GoH base shell/bulletrus_76.apcr.ammo	V	F-34 / ZiS-3	
+shell/bullet76.rus.br350a.ammo	76	F-34 / ZiS-3 rus br350a	12.2	8.2				GoH base shell/bulletrus_76.aphebc.ammo	V	F-34 / ZiS-3	
+shell/bullet76.rus.br350b.ammo	76	F-34 / ZiS-3 rus br350b	12.2	8.2				GoH base shell/bulletrus_76.aphebc2.ammo	V	F-34 / ZiS-3	
+shell/bullet76.rus.br350sp.ammo	76	solid BR-350SP rus br350sp	12.2	8.2				GoH base shell/bulletrus_76.aphebc.ammo	I	solid BR-350SP; GoH aphebc taken	
+shell/bullet76.rus.canister.ammo	76	Sh-350 canister	13	8.2				Sh-350 canister: as the 76 mm HE round (GoH bulletrus_76.he)	I	pass 2 (2026-11-29, set): Sh-350 canister: as the 76 mm HE round (GoH bulletrus_76.he)	
+shell/bullet76.rus.fg.art.ammo	76	ZiS-3 rus fg art	13	8.2	0.621	HE, type not given in GoH	5.599	GoH base shell/bulletrus_76.he.ammo	V	ZiS-3	6.22
+shell/bullet76.rus.heat.ammo	76	F-34 / ZiS-3 rus heat	13	5.72	0.699	HE, type not given in GoH	4.601	GoH base shell/bulletrus_76.heat.ammo	V	F-34 / ZiS-3	5.3
+shell/bullet76.rus.wp.art.ammo	76	GoH has no Soviet 76 WP round rus wp art	12	8.2				rule: smoke round = HE of the same gun (GoH bulletrus_76.he)	I	pass 2 (2026-11-29, set): rule: smoke round = HE of the same gun (GoH bulletrus_76.he)	
+shell/bullet76.rusreg.fg.ammo	76	KT-28 / regimental rusreg fg		8.2	0.621	HE, type not given in GoH	5.599	GoH base shell/bulletrus_76.he.ammo	I	GoH fires the regimental guns from bulletrus_76; real short-case round lighter, not found	6.22
+shell/bullet76.rusreg.heat.ammo	76	KT-28 / regimental rusreg heat		5.72	0.699	HE, type not given in GoH	4.601	GoH base shell/bulletrus_76.heat.ammo	I	GoH fires the regimental guns from bulletrus_76	5.3
+shell/bullet76.us.ap.ammo	76	M1A2 us ap	12.2	11				GoH base shell/bulletusa_76x539.ap.ammo	V	M1A2	
+shell/bullet76.us.apcbc.ammo	76	M1A2 us apcbc	12.2	11.14				GoH base shell/bulletusa_76x539.apcbche.ammo	V	M1A2	
+shell/bullet76.us.fg.ammo	76	M1A2 us fg	13	10.03	0.39	HE, type not given in GoH	5.28	GoH base shell/bulletusa_76x539.he.ammo	V	M1A2	5.67
+shell/bullet76.us.hvap.ammo	76	M1A2 us hvap	12.2	7.6				GoH base shell/bulletusa_76x539.hvap.ammo	V	M1A2	
+shell/bullet76.us.sm.ammo	76	M1A2 us sm	12	6.09				GoH base shell/bulletusa_76x539.sm.ammo	V	M1A2	
+shell/bullet76.us.wp.ammo	76	GoH has no US 76 WP round us wp	12	6.09				as the US 76 smoke round (GoH bulletusa_76x539.sm)	I	pass 2 (2026-11-29, set): as the US 76 smoke round (GoH bulletusa_76x539.sm)	
+shell/bullet76.us3inch.ap.ammo	76	3 inch M7 / M5 us3inch ap	12.2	11				GoH base shell/bulletusa_76x585.ap.ammo	V	3 inch M7 / M5	
+shell/bullet76.us3inch.apcbc.ammo	76	3 inch M7 / M5 us3inch apcbc	12.2	11.14				GoH base shell/bulletusa_76x585.apcbche.ammo	V	3 inch M7 / M5	
+shell/bullet76.us3inch.fg.ammo	76	3 inch M7 / M5 us3inch fg	13	10.03	0.39	HE, type not given in GoH	5.28	GoH base shell/bulletusa_76x585.he.ammo	V	3 inch M7 / M5	5.67
+shell/bullet76.us3inch.hvap.ammo	76	3 inch M7 / M5 us3inch hvap	12.2	7.6				GoH base shell/bulletusa_76x585.hvap.ammo	V	3 inch M7 / M5	
+shell/bullet76_rus.ap.ammo	76	M1909 / F-22 fire the 76x385R round ap	12.2	8.2				GoH base shell/bulletrus_76.aphebc.ammo	I	M1909 / F-22 fire the 76x385R round	
+shell/bullet76_rus.apbc.ammo	76	M1909 / F-22 fire the 76x385R round apbc	12.2	8.2				GoH base shell/bulletrus_76.aphebc.ammo	I	M1909 / F-22 fire the 76x385R round	
+shell/bullet76_rus.fg.ammo	76	M1909 / F-22 fire the 76x385R round fg	13	8.2	0.621	HE, type not given in GoH	5.599	GoH base shell/bulletrus_76.he.ammo	I	M1909 / F-22 fire the 76x385R round	6.22
+shell/bullet77.eng.apcbc.ammo	77	77 mm HV eng apcbc	12.2	14.4				GoH base shell/bulleteng_77.apcbc.ammo	V	77 mm HV	
+shell/bullet77.eng.apds.ammo	77	77 mm HV eng apds	12.2	9.25				GoH base shell/bulleteng_77.apds.ammo	V	77 mm HV	
+shell/bullet77.eng.fg.ammo	77	77 mm HV eng fg	13	10.2	0.48	HE, type not given in GoH	5.57	GoH base shell/bulleteng_77.he.ammo	V	77 mm HV	6.05
+shell/bullet77.fg.ammo	77	fg	13	10.2	0.48	HE, type not given in GoH	5.57	GoH base shell/bulleteng_77.he.ammo	I	generic 77 file; 77 mm HV round taken	6.05
+shell/bullet85.fg.ammo	85	fg	15	15.1	0.78	HE, type not given in GoH	8.8	GoH bulletrus_85.he (generic 85 file)	I	pass 2 (2026-11-29, set): GoH bulletrus_85.he (generic 85 file)	9.58
+shell/bullet85.rus.apcr.ammo	85	ZiS-S-53 rus apcr	14.5	11.63				GoH base shell/bulletrus_85.apcr.ammo	V	ZiS-S-53	
+shell/bullet85.rus.aphe.ammo	85	ZiS-S-53 rus aphe	14.5	15.87				GoH base shell/bulletrus_85.aphe.ammo	V	ZiS-S-53	
+shell/bullet85.rus.aphebc.ammo	85	ZiS-S-53 rus aphebc	14.5	15.87				GoH base shell/bulletrus_85.aphebc.ammo	V	ZiS-S-53	
+shell/bullet85.rus.fg.ammo	85	ZiS-S-53 rus fg	15	15.1	0.78	HE, type not given in GoH	8.8	GoH bulletrus_85.he	V	pass 2 (2026-11-29, set): GoH bulletrus_85.he	9.58
+shell/bullet88.eng.ap.ammo	88	25 pdr eng ap	16.5	10.76				GoH base shell/bulleteng_88.ap.ammo	V	25 pdr	
+shell/bullet88.eng.fg.ammo	88	25 pdr eng fg	16	12.55	0.825	HE, type not given in GoH	10.505	GoH base shell/bulleteng_88.he.ammo	V	25 pdr	11.33
+shell/bullet88.eng.sm.ammo	88	25 pdr eng sm	16	11.11				GoH base shell/bulleteng_88.sm.ammo	V	25 pdr	
+shell/bullet88.fg.ammo	88	fg	16	19.96				generic 88 file; 8.8 cm L/56 round (GoH bulletger_88_l56.he)	I	pass 2 (2026-11-29, set): generic 88 file; 8.8 cm L/56 round (GoH bulletger_88_l56.he)	
+shell/bullet88.ger.apcbc.ammo	88	Flak 37 / KwK 36 ger apcbc	15.5	20.86				GoH base shell/bulletger_88_l56.apcbche.ammo	V	Flak 37 / KwK 36	
+shell/bullet88.ger.apcr.ammo	88	Flak 37 / KwK 36 ger apcr	15.5	17.96				GoH base shell/bulletger_88_l56.apcr.ammo	V	Flak 37 / KwK 36	
+shell/bullet88.ger.fg.ammo	88	Flak 18 / 36 / 37 / KwK 36 ger fg	16	19.96	0.825	HE, type not given in GoH	8.405	GoH base shell/bulletger_88_l56.he.ammo	V	Flak 18 / 36 / 37 / KwK 36	9.23
+shell/bullet88.ger.heat.ammo	88	Flak 37 / KwK 36 ger heat	15.5	18.31	1.43	HE, type not given in GoH	6.22	GoH base shell/bulletger_88_l56.heat.ammo	V	Flak 37 / KwK 36	7.65
+shell/bullet88.gerl.apcbc.ammo	88	KwK 43 gerl apcbc	15.5	23.35				GoH base shell/bulletger_88_l71.apcbche.ammo	V	KwK 43	
+shell/bullet88.gerl.apcr.ammo	88	GoH has no L/71 APCR round gerl apcr	15.5	20.1				L/71 APCBC 23.35 x 0.86 (L/56 APCR / APCBC)	I	pass 2 (2026-11-29, set): L/71 APCBC 23.35 x 0.86 (L/56 APCR / APCBC)	
+shell/bullet88.gerl.fg.ammo	88	KwK 43 gerl fg	16	22.47	0.928	HE, type not given in GoH	8.592	GoH base shell/bulletger_88_l71.he.ammo	V	KwK 43	9.52
+shell/bullet88.gerl.heat.ammo	88	GoH has no L/71 HEAT round gerl heat	15.5	20.5				L/71 APCBC 23.35 x 0.878 (L/56 HEAT / APCBC)	I	pass 2 (2026-11-29, set): L/71 APCBC 23.35 x 0.878 (L/56 HEAT / APCBC)	
+shell/bullet88.jap.aphe.ammo	88	Type 99 88 mm: projectile 10.0 only jap aphe	15.5	16				Type 99 88 mm: projectile 10.0 x 1.6	I	pass 2 (2026-11-29, set): Type 99 88 mm: projectile 10.0 x 1.6	
+shell/bullet88.jap.fg.ammo	88	Type 99 88 mm: projectile 9.0 only jap fg	16	14.4				Type 99 88 mm: projectile 9.0 x 1.6	I	pass 2 (2026-11-29, set): Type 99 88 mm: projectile 9.0 x 1.6	
+shell/bullet89.fg.ammo	89	no gun or source fg	16							pass 2 (2026-11-29, left): no gun fires it; left at 16	
+shell/bullet90.fg.ammo	90	fg	17	19.06	0.975	HE, type not given in GoH	9.585	GoH base shell/bulletusa_90x600.he.ammo	I	generic 90 file; M3 round taken	10.56
+shell/bullet90.us.apcbc.ammo	90	90 mm M3 us apcbc	16.5	19.91				GoH base shell/bulletusa_90x600.apcbche.ammo	V	90 mm M3	
+shell/bullet90.us.fg.ammo	90	90 mm M3 us fg	17	19.06	0.975	HE, type not given in GoH	9.585	GoH base shell/bulletusa_90x600.he.ammo	V	90 mm M3	10.56
+shell/bullet90.us.hvap.ammo	90	90 mm M3 us hvap	16.5	16.33				GoH bulletusa_90x600.hvap	V	pass 2 (2026-11-29, set): GoH bulletusa_90x600.hvap	
+shell/bullet90.usl.apcbc.ammo	90	T15 / M15 long 90 usl apcbc	16.5	23.5				GoH base shell/bulletusa_90x1270.apcbche.ammo	V	T15 / M15 long 90	
+shell/bullet90.usl.fg.ammo	90	T15 / M15 long 90 usl fg	17	22.9	0.925	HE, type not given in GoH	9.675	GoH base shell/bulletusa_90x1270.he.ammo	V	T15 / M15 long 90	10.6
+shell/bullet90.usl.hvap.ammo	90	T15 / M15 long 90 usl hvap	16.5	20				GoH base shell/bulletusa_90x1270.hvap.ammo	V	T15 / M15 long 90	
+shell/bullet90_ita.ap.ammo	90	no source for the 90/53 round ap	16.5	18				90/53: projectile about 10.1 + case and charge (US 90 M3 class 19)	I	pass 2 (2026-11-29, set): 90/53: projectile about 10.1 + case and charge (US 90 M3 class 19)	
+shell/bullet90_ita.fg.ammo	90	no source for the 90/53 round fg	17	18				as bullet90_ita.ap	I	pass 2 (2026-11-29, set): as bullet90_ita.ap	
+shell/bullet93.fg.ammo	93	no gun or source fg	18							pass 2 (2026-11-29, left): no gun fires it; left at 18	
+shell/bullet94.eng.ap.ammo	94	3.7 inch AA eng ap	17	22.68				GoH base shell/bulleteng_94_l50.ap.ammo	V	3.7 inch AA	
+shell/bullet94.eng.apcbc.ammo	94	3.7 inch AA eng apcbc	17	22.68				GoH base shell/bulleteng_94_l50.aphe.ammo	I	3.7 inch AA; GoH aphe taken	
+shell/bullet94.eng.apds.ammo	94	GoH has no 3.7 inch APDS round eng apds	16.5	22.68				3.7 inch AA round (GoH bulleteng_94_l50 22.68)	I	pass 2 (2026-11-29, set): 3.7 inch AA round (GoH bulleteng_94_l50 22.68)	
+shell/bullet94.eng.aphe.ammo	94	3.7 inch AA eng aphe (SAP)		22.68	0.254	SAP burster, type not given in GoH		GoH base shell/bulleteng_94_l50.aphe.ammo; filler gun/94mm_qf3_7_aa filler(254)	V	3.7 inch AA; replaces bullet94.eng.apcbc (merge 2026-11-29)	
+shell/bullet94.eng.fg.ammo	94	3.7 inch AA eng fg	18	22.68	0.57	HE, type not given in GoH	12.13	GoH base shell/bulleteng_94_l50.he.ammo	V	3.7 inch AA	12.7
+shell/bullet95.eng.fg.ammo	95	95 mm howitzer eng fg	19	13.33	1.7	HE, type not given in GoH	9.63	GoH base shell/bulleteng_95.he.ammo	V	95 mm howitzer	11.33
+shell/bullet95.eng.heat.ammo	95	95 mm howitzer eng heat	19	8.35				GoH base shell/bulleteng_95.heat.ammo	V	95 mm howitzer	
+shell/bullet95.eng.sm.ammo	95	95 mm howitzer eng sm	19	8.35				GoH base shell/bulleteng_95.sm.ammo	V	95 mm howitzer	
+shell/bullet95.fg.ammo	95	fg	19	13.33	1.7	HE, type not given in GoH	9.63	GoH base shell/bulleteng_95.he.ammo	I	generic 95 file; 95 mm howitzer round taken	11.33
+special/binocular		Dienstglas 6x30 class field glasses about 0.6 kg	1.5	0.6				Dienstglas 6x30 class field glasses about 0.6 kg (was 1.5)	I	pass 2 (2026-11-29, set): Dienstglas 6x30 class field glasses about 0.6 kg (was 1.5)	
+special/spider_hole_spade		as trench_spade	5	2				as trench_spade	I	pass 2 (2026-11-29, set): as trench_spade	
+special/trench_spade		full-size shovel about 2 kg	5	2				full-size shovel about 2 kg (was 5)	I	pass 2 (2026-11-29, set): full-size shovel about 2 kg (was 5)	
+special/tunnel_spade		as trench_spade	5	2				as trench_spade	I	pass 2 (2026-11-29, set): as trench_spade	

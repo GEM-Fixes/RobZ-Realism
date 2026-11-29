@@ -1,0 +1,12 @@
+; bullet76.rusreg.fg - OF-350 HE in the 76.2x167R regimental round: KT-28 tank gun (76mm_kt26), 1943 regimental gun (76mm_m43)
+; 2026-11-29 (merge, owner "it probably had its own rounds check goh"): own tag rusreg, regimental 76.2x167R round: divisional rounds do not chamber (Wikipedia "76 mm regimental gun M1927"); same shell as bullet76.rus.fg.art
+{from "pattern fg"
+	{tag "size_small"}
+	{inventory
+		{size 5 1}
+	}
+	("fg_minimum" args 3.4)	; OF-350 0.621 kg filler, as bullet76.rus.fg.art
+	("rus_he" args 0.8)
+	{mass 8.2}	; complete round: GoH base fires these guns from shell/bulletrus_76.he (8.2); the real short-case round is lighter, figure not found
+	{entity "shell_fg_76_zis3"}
+}

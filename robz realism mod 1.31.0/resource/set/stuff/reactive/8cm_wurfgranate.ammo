@@ -5,11 +5,11 @@
 		{weight 100}
 	}
 	{entity "8cm_wurfgranate_ammo"}
-	{mass 20.3}
+	{mass 6.9}	; 2026-11-29 (owner: "3 handle ALL weapon and ammo masses to the best of your ability"): complete round, Wikipedia 8 cm Raketen-Vielfachwerfer: shell weight 6.9 kg [K]; was 20.3
 	{view "8cm_wurfgranate_ammo"
 		{tail "rocket_smoke_norm" "tail"}
 	}
 	{detonationThickness 1}
 	{applyProjectile}
-	("fg_rocket_medium" args 5.0)
+	("fg_minimum" args 3.2)	; 2026-11-29: 8 cm R-Sprgr 0.6 kg filler -> 3.2 (M-8 point of the rocket table, 3.78 x cube root of kg); was fg_rocket_medium 5.0, a copy of the Calliope
 }

@@ -10,6 +10,8 @@
 {"bullet37 us ap" 		"37mm AP M74 Shot"}
 ; [new] stuff shell/bullet37.us.fg.ammo | weight 4 | used by 37mm_m3, 37mm_m5
 {"bullet37 us fg" 		"37mm HE M63 Shell"}
+; [new] stuff shell/bullet37.canister.ammo | weight 4 | used by 37mm_m3, 37mm_m5, 37mm_m6 (canister build 2026-11-29)
+{"bullet37 canister" 		"37mm Canister M2"}
 ; [new] stuff shell/bullet40.us.zenite.ap.ammo | weight 25 | used by 40mm_bofors, 40mm_m19
 {"bullet40 us zenite ap"	"40mm AP M18A1 Shot"}
 ; [new] stuff shell/bullet40.us.zenite.fg.ammo | weight 25 | used by 40mm_bofors, 40mm_m19
@@ -31,15 +33,15 @@
 ; [new] stuff shell/bullet75.us.wp.art.ammo | weight 12 | used by 75mm_lg40, 75mm_m1897a4, 75mm_m3, 75mm_m3_2 +1 more
 {"bullet75 us wp art" 		"75mm WP M64 Shell (White phosphorous)"}
 ; [new] stuff shell/bullet76.us.ap.ammo | weight 12.2 | used by 76mm_m5
-{"bullet76 us ap" 		"76mm AP M79 Shot (M1A2/M5)"}
+{"bullet76 us ap" 		"76mm AP M79 Shot (76mm M1)"}
 ; [new] stuff shell/bullet76.us.apcbc.ammo | weight 12.2 | used by 76mm_m5
-{"bullet76 us apcbc" 	"76mm APC M62 Shell (M1A2/M5)"}
+{"bullet76 us apcbc" 	"76mm APC M62 Shell (76mm M1)"}
 ; [new] stuff shell/bullet76.us.hvap.ammo | weight 12.2 | used by 76mm_m5
-{"bullet76 us hvap" 	"76mm HVAP T4 Shot (M1A2/M5)"}
+{"bullet76 us hvap" 	"76mm HVAP M93 Shot (76mm M1)"}
 ; [new] stuff shell/bullet76.us.fg.ammo | weight 13 | used by 76mm_kt26, 76mm_m1a2_2, 76mm_m5
-{"bullet76 us fg" 		"76mm HE M42A1 Shell (M1A2/M5)"}
+{"bullet76 us fg" 		"76mm HE M42A1 Shell (76mm M1)"}
 ; [new] stuff shell/bullet76.us.sm.ammo | weight 100 | used by 76mm_m5
-{"bullet76 us sm" 		"76mm Smoke M88 Shell (M1A2/M5)"}
+{"bullet76 us sm" 		"76mm Smoke M88 Shell (76mm M1)"}
 ; [new] stuff shell/bullet76.us.wp.ammo | weight 12 | used by 76mm_m5
 {"bullet76 us wp" 		"76mm WP Shell (White phosphorous)"}
 ; [new] stuff shell/bullet90.us.apcbc.ammo | weight 16.5 | used by 90mm_m3
@@ -66,7 +68,3 @@
 {"bullet155 us sm" 		"155mm FS M104 Shell (Smoke)"}
 ; [new] stuff shell/bullet203.us.ammo | weight 150 | used by 203mm_gun, 203mm_gun_2, 203mm_m115, 203mm_m115_2 +2 more
 {"bullet203 us fg"		"203mm HE shell"}
-; [new] stuff shell/bullet40.zenite.ap.ammo | weight 25 | used by 40mm_bofors
-{"bullet40 zenite ap" "AP 40mm FlaK rounds"}
-; [new] stuff shell/bullet40.zenite.fg.ammo | weight 25 | used by 40mm_bofors
-{"bullet40 zenite fg" "HE 40mm FlaK rounds"}

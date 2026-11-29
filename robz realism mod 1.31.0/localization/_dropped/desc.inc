@@ -2089,6 +2089,12 @@
 {"universal_carrier_at" "Universal Carrier w/ Boys AT"}
 }
 {"ammo"
+{"bullet94 eng apcbc" "3.7-inch APCBC Shot Mk.IX"}
+{"bullet37 zenite fg" "HE 37mm FlaK rounds"}
+{"bullet20 zenite ap" "AP 20mm Zenite"}
+{"bullet20 zenite fg" "HE 20mm Zenite"}
+{"bullet40 zenite ap" "AP 40mm FlaK rounds"}
+{"bullet40 zenite fg" "HE 40mm FlaK rounds"}
 {"nebel ic" "32cm Wurfkoerper MF1 50 Flamm"}
 {"sprenggranate" "Sprenggranate"}
 {"nbk39s" "NbK 39S"}
@@ -2225,10 +2231,8 @@
 {"bullet105_ita ap" "AP 10.5cm"}
 {"bullet105_ita cu" "HEAT 10.5cm"}
 {"bullet105_ita fg" "HE 10.5cm"}
-{"bullet47_ita cu" "EP HEAT 4.7cm"}
 {"bullet65_ita ap" "AP 6.5cm"}
 {"bullet65_ita fg" "HE 6.5cm"}
-{"bullet75_ita cu" "EP HEAT 7.5cm"}
 {"bullet90_ita cu" "EP HEAT 9cm"}
 {"bullet105_jap ap" "Type APHE 105mm"}
 {"bullet105_jap apcr" "Type APCR 105mm"}

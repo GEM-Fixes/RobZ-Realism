@@ -1,4 +1,5 @@
 (include "/properties/robz/volumes.inc")
+(include "/properties/robz/captured.inc")
 {game_entity
 	(include "/properties/tank.ext")
 	(include "/properties/selection/vehicle.inc"  scale(1.2))
@@ -56,9 +57,9 @@
 	("seat_human" place(seat4) bone(seat04) door(emit6)  animation(armor3))
 	{extender "inventory"
 		{box
-			{item "ammo bullet85_rus ap" 30}
-			{item "ammo bullet85_rus fg" 26}
-			{item "ammo bullet85_rus apcr" 5}
+			{item "ammo bullet85 rus aphebc" 34}	; 2026-11-29 (rounds-axis-2): tag was bullet85_rus ap (no such file), now the APBC of t34_3_fin; CAPTURED 2026-11-29: was 30, +4 from the rare round (stowage total kept)
+			{item "ammo bullet85 rus fg" 26}	; 2026-11-29 (rounds-axis-2): tag was bullet85_rus fg (no such file)
+			("captured_rare" ammo("ammo bullet85 rus apcr"))	; 2026-11-29 (rounds-axis-2): tag was bullet85_rus apcr (no such file); CAPTURED 2026-11-29 (owner: captured kit, one rare round; Finnish captured T-34-85 (veteran)): was 5, 4 moved to AP. Chance not possible, see properties/robz/captured.inc
 			{item "ammo dt29_mag" 1890}
 		}
 	}
@@ -66,7 +67,7 @@
 		("restore_ik_time")
 		{place "gun"
 			{RestoreIKAfterAim}
-			{weapon "85mm_zis53_vet" filling "ammo bullet85_rus ap" 1}
+			{weapon "85mm_zis53_vet" filling "ammo bullet85 rus aphebc" 1}	; 2026-11-29 (rounds-axis-2): was bullet85_rus ap
 			("abm_veteran")
 		}
 		{place "mgun1"

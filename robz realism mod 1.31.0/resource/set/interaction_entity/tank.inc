@@ -628,6 +628,8 @@
 				{if component "armor_hull"
 					{if stuff "shell_big"
 						("cut_shield_part" args "armor_hull")
+						else stuff "shell_big_no_filler"	; 2026-11-29 (owner: "Add the big caliber no filler and fit it in design"): as shell_big
+						("cut_shield_part" args "armor_hull")
 						else stuff "size_big"
 						("cut_shield_part" args "armor_hull")
 					}
@@ -635,12 +637,31 @@
 				{if component "armor_turret"
 					{if stuff "shell_big"
 						("cut_shield_part" args "armor_turret")
+						else stuff "shell_big_no_filler"	; 2026-11-29 (owner: "Add the big caliber no filler and fit it in design"): as shell_big
+						("cut_shield_part" args "armor_turret")
 						else stuff "size_big"
 						("cut_shield_part" args "armor_turret")
 					}
 				}
 				{if component "shield"
 					{if stuff "shell_big"
+						("cut_shield_part" args "shieldr1")
+						("cut_shield_part" args "shieldr2")
+						("cut_shield_part" args "shieldr3")
+						("cut_shield_part" args "shieldr4")
+						("cut_shield_part" args "shieldr5")
+						("cut_shield_part" args "shieldr6")
+						("cut_shield_part" args "shieldr7")
+						("cut_shield_part" args "shieldr8")
+						("cut_shield_part" args "shieldr9")
+						("cut_shield_part" args "shieldl1")
+						("cut_shield_part" args "shieldl2")
+						("cut_shield_part" args "shieldl3")
+						("cut_shield_part" args "shieldl4")
+						("cut_shield_part" args "shieldl5")
+						("cut_shield_part" args "shieldl6")
+						("cut_shield_part" args "shieldl8")
+						else stuff "shell_big_no_filler"	; 2026-11-29 (owner: "Add the big caliber no filler and fit it in design"): as shell_big
 						("cut_shield_part" args "shieldr1")
 						("cut_shield_part" args "shieldr2")
 						("cut_shield_part" args "shieldr3")
@@ -948,7 +969,18 @@
 						else {if rand 0.15 ("armor_spall")("crew_shock" crew_shock_time(8))}
 					}
 				}
-				{if volume "turret"
+				; 2026-11-29 (owner: "The mantlet is not excluded it should be always considered the turret"): these turret spall rows
+				; also run on a mantlet hit (mantlet, mantlet2, mantled, mantlet holes hole_man); was: volume "turret" only, so only
+				; the 13 defs whose mantlet is tagged turret. Chances unchanged. Entity tag "spall_turret" (not a flag), set and cleared here.
+				{if volume "turret" {tags add "spall_turret"}
+					else volume "mantlet" {tags add "spall_turret"}
+					else volume "mantlet2" {tags add "spall_turret"}
+					else volume "mantled" {tags add "spall_turret"}
+					else volume "hole_man" {tags add "spall_turret"}
+					else {tags remove "spall_turret"}
+				}
+				{if tagged "spall_turret"
+					{tags remove "spall_turret"}
 					{if "light_tank" {if rand 0.4 ("turret_armor_spall")("crew_shock" crew_shock_time(10))}
 						else "medium_tank" {if rand 0.2 ("turret_armor_spall")("crew_shock" crew_shock_time(8))}
 						else "heavy_tank" {if rand 0.03 ("turret_armor_spall")("crew_shock" crew_shock_time(6))}
@@ -984,7 +1016,18 @@
 						else {if rand 0.2 ("armor_spall")("crew_shock" crew_shock_time(9))}
 					}
 				}
-				{if volume "turret"
+				; 2026-11-29 (owner: "The mantlet is not excluded it should be always considered the turret"): these turret spall rows
+				; also run on a mantlet hit (mantlet, mantlet2, mantled, mantlet holes hole_man); was: volume "turret" only, so only
+				; the 13 defs whose mantlet is tagged turret. Chances unchanged. Entity tag "spall_turret" (not a flag), set and cleared here.
+				{if volume "turret" {tags add "spall_turret"}
+					else volume "mantlet" {tags add "spall_turret"}
+					else volume "mantlet2" {tags add "spall_turret"}
+					else volume "mantled" {tags add "spall_turret"}
+					else volume "hole_man" {tags add "spall_turret"}
+					else {tags remove "spall_turret"}
+				}
+				{if tagged "spall_turret"
+					{tags remove "spall_turret"}
 					{if "light_tank" {if rand 0.5 ("turret_armor_spall")("crew_shock" crew_shock_time(11))}
 						else "medium_tank" {if rand 0.3 ("turret_armor_spall")("crew_shock" crew_shock_time(9))}
 						else "heavy_tank" {if rand 0.15 ("turret_armor_spall")("crew_shock" crew_shock_time(7))}
@@ -1005,7 +1048,18 @@
 						else {if rand 0.3 ("armor_spall")("crew_shock" crew_shock_time(10))}
 					}
 				}
-				{if volume "turret"
+				; 2026-11-29 (owner: "The mantlet is not excluded it should be always considered the turret"): these turret spall rows
+				; also run on a mantlet hit (mantlet, mantlet2, mantled, mantlet holes hole_man); was: volume "turret" only, so only
+				; the 13 defs whose mantlet is tagged turret. Chances unchanged. Entity tag "spall_turret" (not a flag), set and cleared here.
+				{if volume "turret" {tags add "spall_turret"}
+					else volume "mantlet" {tags add "spall_turret"}
+					else volume "mantlet2" {tags add "spall_turret"}
+					else volume "mantled" {tags add "spall_turret"}
+					else volume "hole_man" {tags add "spall_turret"}
+					else {tags remove "spall_turret"}
+				}
+				{if tagged "spall_turret"
+					{tags remove "spall_turret"}
 					{if "light_tank" {if rand 0.7 ("turret_armor_spall")("crew_shock" crew_shock_time(12))}
 						else "medium_tank" {if rand 0.4 ("turret_armor_spall")("crew_shock" crew_shock_time(10))}
 						else "heavy_tank" {if rand 0.25 ("turret_armor_spall")("crew_shock" crew_shock_time(8))}
@@ -1017,6 +1071,32 @@
 		}
 		{if stuff "%staff"
 			{impulse dir %imp}
+			; 2026-11-29 spallgate (owner: "Spall should be limited to body, engine, and turret hits"): the fg seat kills and the
+			; "Internal spalling" rows below run only when the hit volume is body, turret or engine (its tags, which hold its name,
+			; else its component). Gun, tracks, wheels, skirts and inner volumes: no spall, no crew kill here.
+			; 2026-11-29 (owner: "For the mantlet set 1 yes", a mantlet hit counts as a turret hit): mantlet, mantlet2, mantled and
+			; the mantlet holes (hole_man) count, whatever their own tag is; before, they were left out even when tagged turret.
+			; Chances unchanged. State: entity tag "spall_zone" (not a flag; flag table at 127 of 128), set and cleared in this call.
+			{if volume "mantlet" {tags add "spall_zone"}
+				else volume "mantlet2" {tags add "spall_zone"}
+				else volume "mantled" {tags add "spall_zone"}
+				else volume "hole_man" {tags add "spall_zone"}
+				else volume "body" {tags add "spall_zone"}
+				else volume "turret" {tags add "spall_zone"}
+				else volume "engine" {tags add "spall_zone"}
+				else component "body" {tags add "spall_zone"}
+				else component "turret" {tags add "spall_zone"}
+				else component "engine" {tags add "spall_zone"}
+				; ALERT robz_spallgate_no_volume (2026-11-29, notes/robz-script-alerts.md): damage_process_bullet_hit ran with no hit volume;
+				;   bullet_hit always passes one (engine eBullet.cpp:815-834), so this branch should never run.
+				;   Test: volume_bone_level 0 is false only without a volume. Costs nothing on the normal path (one test, only when no gate above holds).
+				else not volume_bone_level 0
+					{tags remove "spall_zone"}
+					{con "ROBZ-ALERT robz_spallgate_no_volume: a shell hit reached the spall gate with no hit volume, in tank.inc damage_process_bullet_hit"}
+				else {tags remove "spall_zone"}	; any other volume (tracks, wheels, gun, skirts, inner volumes): expected, no spall
+			}
+			{if tagged "spall_zone"
+			{tags remove "spall_zone"}
 			{if stuff "fg"
 				{if rand (* %hit_tank__kill_charger 0.7){kill_crew "charger"}}
 				{if rand (* %hit_tank__kill_gunner 0.7) {kill_crew "gunner"}}
@@ -1277,6 +1357,7 @@
 					}
 				}
 			}
+			}	; 2026-11-29 spallgate: end of the body / turret / engine gate
 			{if volume "body"
 				{if rand %hit_body__explosive
 					{call "explosion"}
@@ -3711,6 +3792,32 @@
 {"ha-to tank"
 	("ho-ri_sound")
 	("burn_by_engine" args 0.3)
+	; FX 2026-11-29: the death blast of prop "nebelwerfer" (cannon.inc), which the Ha-To had until then; its "startsmoke" on firing is left out
+	; (the def now has "muzzle_maximum_nodust"): a big blast and crater when explosive_amount 50 or more is aboard
+	{on "__explosion"
+		{set "big_explosion" 0}
+		{if explosive_amount 50
+			{blastwave c4 10 r0 10 r1 25}
+			{blastwave c4 10 r0 10 r1 25}
+			{spawn "train_die" "basis"}
+			{set "big_explosion" 1}
+		}
+	}
+	{on "spawn_shellhole"
+		{if "big_explosion"
+			{spawn "crater_extra_big" "basis" terrain_texmod}
+			{spawn "shellhole_big_dead" "basis"}
+		}
+	}
+	{on blast
+		{if volume "body"
+			{if min_energy 4
+				{delay 0.1
+					{call "explosion"}
+				}
+			}
+		}
+	}
 }
 
 ; cometa34_sound: {on "add_movement_sound" {link_sound}}

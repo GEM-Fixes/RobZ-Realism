@@ -1,0 +1,14 @@
+; 95 mm howitzer smoke shell (QF 95 mm tank howitzer, Cromwell VI/VIII, Churchill V). rounds audit N4, 2026-11-29.
+; GoH base bulleteng_95.sm on churchill_mk5; made in the style of bullet88.eng.sm (25-pdr smoke).
+; mass 8.35 = complete round of GoH base bulleteng_95.sm (2026-11-29, was 19); loads through filling "bullet95 eng" (95mm_oqf).
+{bullet
+	{tag "itemin2hands no_ricochet big_smoke"}
+	{detonationThickness 2}
+	{inventory
+		{size 5 1}
+		{weight 100}
+		{fsm "stuff"}
+	}
+	{mass 8.35}	; 2026-11-29 (owner: "Correct wrong shell masses"): complete round, GoH base shell/bulleteng_95.sm; was 19
+	{entity "shell_sm_105"}
+}

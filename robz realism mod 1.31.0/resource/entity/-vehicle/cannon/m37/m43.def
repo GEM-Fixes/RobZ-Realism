@@ -34,13 +34,13 @@
 
 	{extender "inventory"
 		{box
-			{item "ammo bullet76 rus fg" 6}
-			{item "ammo bullet76 rus heat" 5}
+			{item "ammo bullet76 rusreg fg" 6}	; 2026-11-29 (merge, owner "it probably had its own rounds check goh"): regimental round; was "ammo bullet76 rus fg"
+			{item "ammo bullet76 rusreg heat" 5}	; 2026-11-29 (merge, owner "it probably had its own rounds check goh"): regimental round; was "ammo bullet76 rus heat"
 		}
 	}
 	{Weaponry
 		{place "gun"
-			{weapon "76mm_m43" filling "ammo bullet76 rus fg" 1}
+			{weapon "76mm_m43" filling "ammo bullet76 rusreg fg" 1}	; 2026-11-29 (merge, owner "it probably had its own rounds check goh"): was "ammo bullet76 rus fg"
 			{Rotate}
 			("abm_field_gun")
 		}

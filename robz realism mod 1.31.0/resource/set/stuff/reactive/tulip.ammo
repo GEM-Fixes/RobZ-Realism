@@ -5,14 +5,15 @@
 		{size 6 1}
 		{weight 50}
 	}
-	{mass 27}
+	{mass 44.6}	; 2026-11-29 (owner: "Correct wrong shell masses"): complete round, GoH base reactive/76mm_rp3.he; was 27
 	{view "tulip_ammo"
 		{tail "rocket_smoke_norm" "tail"}
 	}
 	{detonationThickness 1}
 	{applyProjectile}
+	; 2026-11-29: RP-3 60 lb head 5.45 kg -> 13.1 (M-13 point of the rocket table, 2.41 per kg); was 9
 	{damage blastwave
-		{energy 9}
+		{energy 13.1}
 		{area 1 2.5}
 	}
 	{damage add blastwave

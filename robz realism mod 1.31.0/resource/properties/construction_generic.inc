@@ -71,10 +71,10 @@
 	{armor
 		{setting "body"
 			{threshold
-				{blast {value 2.5}}	; 57mm fg protection
+				{blast {value 2.5}}	; = blast energy 0.5 (armour sees 5 x E): any frag ring passes, no 57mm protection (comment fixed 2026-11-29)
 			}
 			{durability
-				{blast {value 15}}	; will broke down after 2-3 hits by 75mm fg
+				{blast {value 15}}	; one direct 75mm fg_minimum hit (core 4.0 -> 20) breaks it; a near miss in the 1.2 ring (6) needs 3 (comment fixed 2026-11-29)
 				{pierce {value 350}}
 			}
 		}
@@ -96,10 +96,10 @@
 	{armor
 		{setting "body"
 			{threshold
-				{blast {value 6}}	; 57mm fg protection
+				{blast {value 6}}	; = blast energy 1.2: stops the 57mm frag ring (1.0) but not a direct 57mm hit (core 1.9 -> 9.6) (comment fixed 2026-11-29)
 			}
 			{durability
-				{blast {value 20}}	; will broke down after 3-4 hits by 75mm fg
+				{blast {value 20}}	; one direct 75mm fg_minimum hit (core 4.03 -> 20.1) just breaks it; a near miss in the 1.2 ring (6) needs 4 (comment fixed 2026-11-29)
 				{pierce {value 800}}
 			}
 		}

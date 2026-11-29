@@ -17,8 +17,10 @@
 			{front	80}	;влд
 			;	{rear	40}
 			{top	0.1}	;внутренн€€ стенка
-			{bottom	30}
-			{right	60}	;нлд
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): body1 bottom = belly, 25 [G] jagdpanther.ext:43 (front hull; rear belly 16 at :63 shares this slot); was 30 (hidden, read 25)
+			{bottom	25}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): body1 right = lower glacis, 50 [G] jagdpanther.ext:40 (body1 front "Lower Nose"); was 60 (hidden by the macro, read 50)
+			{right	50}	;нлд
 		}
 	}
 	{volume "body2"	;верхн€€ часть корпуса - рубка
@@ -39,7 +41,8 @@
 		{thickness 50
 			{front	10}	;внутренн€€ стенка
 			{rear	40}
-			{top	17}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): body3 top = engine deck roof, 25 [G] jagdpanther.ext:69; was 17 (hidden, read 25)
+			{top	25}
 			{bottom	17}
 		}
 	}
@@ -54,9 +57,12 @@
 		{thickness 10}
 	}
 	; --- end Godny hitbox armor ---
-	("armor_spa_heavy" armor(80 50 40 25))
-	("armor_mantlet" t(100))
-	("shield" args 10)
+	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): side and top args 0 so the own {thickness} slots above are used (eGameEntityArmor.cpp:135); body1 lower side 40 [G] :39, body2 casemate side 50 [G] :47, body2 roof 25 [G] :56, body3 side 50 [G] :67; was armor(80 50 40 25)
+	("armor_spa_heavy" armor(80 0 40 0))
+	; 2026-11-29 (owner: "The mantlet should assume the full thickness over both sections"): mantlet takes the full thickness over both sections (owner 2026-11-29, so HEAT does not over perform): Gates of Hell base 120, full 250 [G] jagdpanther.ext:73-77 (thickness 120, front 250, no CastSteel, rolled); entered 250; was 100
+	("armor_mantlet" t(250))
+	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"; "Spaced plates are their own thing"): Schuerzen, own shield* volumes, 5 [G] jagdpanther.ext:7,14-23; was 10
+	("shield" args 5)
 	("ger_5x8_sight")
 
 	{extender "shield"

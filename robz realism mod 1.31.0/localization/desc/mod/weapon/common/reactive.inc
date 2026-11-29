@@ -3,12 +3,14 @@
 ; changed from vanilla
 ; [changed] stuff reactive/380mm_rw61.weapon | cal 380mm | takes sturmtiger
 {"380mm_rw61" "380mm RW61<c(ffffff)>\n Range - <c(ffaf00)>180 m<c(ffffff)>\n Muzzle velocity - 250 m/s\n Accuracy - <c(ff5a00)>Low"}
-; [changed] stuff reactive/nebel42.ammo | weight 100
-{"nebel42" "280/320mm Nebelwerfer 41 rockets"}
+; [changed] stuff reactive/nebel42.weapon | takes nebel.fg, nebel.incendiary | 2026-11-29 owner: the 28/32 cm Nebelwerfer 41 (was "280/320mm Nebelwerfer 41 rockets"); key name historical
+{"nebel42" "28/32 cm Nebelwerfer 41 rockets"}
 ; [changed] stuff reactive/swg41.ammo | weight 100
 {"swg41" "280/320mm Schweres Wurfgerät 41 rockets"}
 ; [changed] stuff reactive/wurfrahmen40.weapon | takes nebel.fg, nebel.incendiary
 {"wurfrahmen40" "280/320mm Wurfrahmen 40 rockets"}
+; [changed] stuff reactive/t4_30cm.weapon | takes 30cm_rocket | the Ha-To's heavy mortar, not a rocket (was "300mm Type 4 rocket")
+{"t4_30cm" "300mm Type 3 heavy mortar"}
 ; new
 ; [new] stuff reactive/8cm_wurfgranate_48.weapon | takes 8cm_wurfgranate, 8cm_wurfgranate.sm
 {"8cm_wurfgranate_48" "8cm wurfgranate"}

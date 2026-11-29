@@ -3,9 +3,9 @@
 	{inventory
 		{size 6 1}
 	}
-	("fg" args 6.5)
+	("fg_medium" args 6.3)	; 2026-11-29: OF-412 2.16 kg is the fg_medium tier -> 6.35 on the fg_medium line 4.64 + 0.79 x kg; was fg 6.5 (under a 1.38 kg 105 mm)
 	("rus_he" args 1.1)
-	{mass 20}
+	{mass 30}	; 2026-11-29 (owner: "Correct wrong shell masses"): complete round, GoH base shell/bulletrus_100.he; was 20
 
 	; anti-apc
 	{damage add blastwave

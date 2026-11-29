@@ -1,0 +1,11 @@
+; bullet76.rusreg.heat - BP-350M HEAT in the 76.2x167R regimental round (issued from 1943): 76mm_kt26, 76mm_m43
+; 2026-11-29 (merge, owner "it probably had its own rounds check goh"): own tag rusreg, regimental 76.2x167R round: divisional rounds do not chamber (Wikipedia "76 mm regimental gun M1927"); same shell as bullet76.rus.heat
+{from "pattern heat"
+	{tag "big" "size_small" "heat_small"}
+	{inventory
+		{size 5 1}
+	}
+	{mass 5.72}	; complete round: GoH base fires these guns from shell/bulletrus_76.heat (5.72)
+	{entity "shell_heat_76_obr27"}
+	("heat_dmg" args 3.5)
+}

@@ -3,8 +3,8 @@
 	{inventory
 		{size 5 1}
 	}
-	("fg" args 6.0)
-	{mass 19}
+	("fg_medium" args 6.0)	; 2026-11-29: 95 mm 1.7 kg (GoH eng_95) -> 5.98 on the fg_medium line (6.03 between the tier ends); was fg 6.0
+	{mass 13.33}	; 2026-11-29 (owner: "Correct wrong shell masses"): complete round, GoH base shell/bulleteng_95.he; was 19
 
 	; anti-apc
 	{damage add blastwave

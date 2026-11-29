@@ -5,23 +5,17 @@
 		{weight 100}
 	}
 	{entity "nebel_incendiary_ammo"}
-	{mass 83}
+	{mass 79}	; 2026-11-29 (owner: "3 handle ALL weapon and ammo masses to the best of your ability"): complete round, 32 cm Wurfkoerper Flamm about 79 kg (not on the Wikipedia page; same body class as GoH 280mm 82) [I]; was 83
 	{view "nebel_ammo"
 		{tail "rocket_smoke" "tail"}
 	}
 	{detonationThickness 1}
 	{applyProjectile}
+	; 2026-11-29: burster only, as the 120 mm incendiary bomb (mortar120.rus.inc 1.2 @4-8): the 45 kg (50 l) filling is oil, not explosive
+	; was 25 @1.5-4, 15.5 @4-8 and 1.2 @12-18 (the design table counted the oil as filler); real burster mass not found [I]; fire blocks unchanged
 	{damage blastwave
-		{energy 25}
-		{area 1.5 4}
-	}
-	{damage add blastwave
-		{energy 15.5}
-		{area 4 8}
-	}
-	{damage add blastwave
 		{energy 1.2}
-		{area 12 18}
+		{area 4 8}
 	}
 	{damage fire
 		{radius 20}

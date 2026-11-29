@@ -1,0 +1,15 @@
+; 2026-11-29 (rounds-axis N7): 47 mm EP hollow charge of the 47/32 and 47/40.
+; Modelled on bullet57.jap.heat (the nearest mod HEAT; its value is the 57 mm HE value), here the 47/32 HE value 2.2
+; of bullet47_ita.fg. Penetration on the gun's {parameters "cu"}. Model shell_cu_47 (the mod's 47 mm "cu" shell).
+; Basis: Valour bullet47_ita.heat [V]; miniatures.de Italian anti-tank table, 47/32 and 47/40 EP [web].
+; 2026-11-29 (rounds-axis-2): EP shell 1.23 kg, base fuze E.P. M41 (ww2data blog) -> 1941-42 [I]; EPS nose fuze I.E.P.M.
+{from "pattern heat"
+	{tag "size_minimum" "shell_minimum" "heat_small" "pierce" "no_ricochet"}
+	{inventory
+		{weight 50}
+		{size 4 1}
+	}
+	{mass 2.8}	; 2026-11-29 (owner: "3 handle ALL weapon and ammo masses to the best of your ability"): complete round, 47/32 HEAT (GoH 47x195 he 2.8) [I]; was 6.5
+	{entity "shell_cu_47"}
+	("heat_dmg" args 2.2)
+}

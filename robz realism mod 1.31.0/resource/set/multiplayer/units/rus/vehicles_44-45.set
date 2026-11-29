@@ -105,14 +105,16 @@
 
 ("unit_tank" side(rus) name(kv85) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(300) tags(all heavy 44 45) group(e12) button(v4) score(750) weight(0) points(25) level(1) cost(750) fore(-3.13))	;1240sec
 ("unit_tank" side(rus) name(is1) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(540) tags(all heavy 44 45) group(e13) button(v4) score(900) weight(0) points(25) level(1) cost(900) fore(-1.77))	;1500sec
-("unit_tank" side(rus) name(is2) breed1(tankman) breed2(tankman2) crew1(4) crew2(1) charge(850) tags(all sheavy 44 45) group(e14) button(v4) score(1800) weight(0) points(25) level(1) cost(1800) fore(-1.54))	;2160sec
+("unit_tank" side(rus) name(is2) breed1(tankman) breed2(tankman2) crew1(4) crew2(1) charge(850) tags(all sheavy 45) group(e14) button(v4) score(1800) weight(0) points(25) level(1) cost(1800) fore(-1.54))	;2160sec	; 1945 only; 1944 card is is2_44 (BR-471B from 1945, rounds audit X10) 2026-11-29
+("unit_tank" side(rus) name(is2_44) breed1(tankman) breed2(tankman2) crew1(4) crew2(1) charge(850) tags(sheavy 44) group(e14) button(v4) score(1800) weight(0) points(25) level(1) cost(1800) fore(-1.54))	;2160sec	; 1944 card: BR-471 in place of BR-471B (rounds audit X10) 2026-11-29
 
 ;   Button 5
 
 ("unit_tank" side(rus) name(su76) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(10) tags(all medium 44 45) group(f1) button(v5) score(280) weight(0) points(5) level(1) cost(280) fore(-57.0))	;580		;750
 ("unit_tank" side(rus) name(su85) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(60) tags(all medium 44 45) group(f3) button(v5) score(500) weight(0) points(10) level(1) cost(500) fore(-15.33))	;980
 
-("unit_tank" side(rus) name(isu122) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(800) tags(all heavy 44 45) group(f4) button(v5) score(1300) weight(0) points(25) level(1) cost(1300) fore(-1.5))	;2000
+("unit_tank" side(rus) name(isu122) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(800) tags(all heavy 45) group(f4) button(v5) score(1300) weight(0) points(25) level(1) cost(1300) fore(-1.5))	;2000	; 1945 only; 1944 card is isu122_44 (BR-471B from 1945, rounds audit X10) 2026-11-29
+("unit_tank" side(rus) name(isu122_44) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(800) tags(heavy 44) group(f4) button(v5) score(1300) weight(0) points(25) level(1) cost(1300) fore(-1.5))	;2000	; 1944 card: BR-471 in place of BR-471B (rounds audit X10) 2026-11-29
 ("unit_tank" side(rus) name(su100) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(850) tags(all heavy 44 45) group(f5) button(v5) score(1500) weight(0) points(25) level(1) cost(1500) fore(-1.505))	;2130
 
 
@@ -141,7 +143,8 @@
 ;{price {rule hero_squad} {paid "sp"} {cost 5} {members 97.68} {note "vehicle not in the sum: ot34_2 x2"}}
 ("unit_vehicles1_members3_sided" side(rus) name(dual_ot_34s_w_tank_riders_hero) vehicle1(ot34_2) member1(tankman:3) member2(tankman:1) member3(rus_shock_smg:4) charge(750) tags(all hero 44 45 flamethrower) group(h7) button(hero) level(1) cost(5.0) fore(0))
 
-("unit_vehicle_members_sided" side(rus) name(isu_122_hero) vehicle1(isu122) member1(tankman:3) member2(tankman2:1) charge(800) tags(all hero 44 45 sheavy) group(h5) button(hero) level(1) cost(8.0) fore(-1.5)) ;2000 sec
+("unit_vehicle_members_sided" side(rus) name(isu_122_hero) vehicle1(isu122) member1(tankman:3) member2(tankman2:1) charge(800) tags(all hero 45 sheavy) group(h5) button(hero) level(1) cost(8.0) fore(-1.5)) ;2000 sec	; 1945 only, BR-471B; 1944 card is isu_122_hero_44 (rounds audit X10) 2026-11-29
+("unit_vehicle_members_sided" side(rus) name(isu_122_hero_44) vehicle1(isu122_44) member1(tankman:3) member2(tankman2:1) charge(800) tags(hero 44 sheavy) group(h5) button(hero) level(1) cost(7.0) fore(-1.5)) ;2000 sec	; 1944 card: BR-471 in place of BR-471B, cost 8.0 -> 7.0 (rounds audit X10, owner) 2026-11-29
 
 ("unit_vehicles2_members1_sided" side(rus) name(dual_d_1_152mm_artillery_w_t34ms_hero) vehicle1(d1) vehicle2(t34m) member1(vehicle_supporter:2) charge(800) tags(all hero 44 45) group(h8) button(hero) level(1) cost(12.0) fore(-0.5))
 

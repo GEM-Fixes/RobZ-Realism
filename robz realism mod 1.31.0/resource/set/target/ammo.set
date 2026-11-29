@@ -418,6 +418,17 @@
 		{"shell fg" 					{ground}							{charging}}
 		{"shell fg"								 							{charging}}
 
+		; canister 2026-11-29 (owner: "Do all for the canister also needs worked into the targeting system"): kept only once loaded.
+		; ready 75 / charging 74 beat HE not loaded (71: open, in a bush) and lose to HE in cover (79, the in_cover block),
+		; so a gun keeps canister against men in the open and in bushes, swaps to HE for men in cover, and to AP / HE for
+		; every other target class (no canister rule there: catch-all priority -1, eTargetSelectAmmo.cpp:174-182).
+		; No plain {"canister"} rule: the vehicle brain picks ammo with no per-ammo range test (eVehicleBrain.cpp:375-428),
+		; so a plain rule would load canister for men far beyond its 78-95 m range and the gun would wait there. Range and
+		; group size cannot be said in this file (rule fields: eTargetSelectAmmo.cpp:142-168); AS64 engine work, study note.
+		; ALERT-TODO canister_beyond_range: canister loaded, the chosen man is beyond the canister range, the gun waits instead of firing (no data hook here; engine log or the alerts part)
+		{"canister"																{ready_for_shot}}	; 2026-11-29 canister targeting
+		{"canister"																{charging}}	; 2026-11-29 canister targeting
+
 		{"shell wp"						{ground}}
 		{"shell wp"}
 

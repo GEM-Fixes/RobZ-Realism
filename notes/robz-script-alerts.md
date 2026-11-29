@@ -1,0 +1,204 @@
+# RobZ Realism: error alerts in scripts (rule, mechanism, naming, list)
+
+Written 2026-11-29 (wave 3, part `alerts`); extended the same night (wave 4, part `alerts2`: alerts that cost a
+little, the owner's ERROR 1 / 2 / 3 renamed and logged, static check S4). Loose tree `robz realism mod 1.31.0` only.
+Nothing here has run in the game: every "a tester sees" line below is [T] until a run shows a `ROBZ-ALERT` line in
+game.log.
+Tags: [V] read in a file or the engine source, [I] inferred, [T] needs a game run.
+
+## 1. The rule
+
+The owner, 2026-11-29, word for word:
+
+    "Also add to rules and for this to add error alerts to any scripts where something unexpected could
+    happened. All named and described, be thorough."
+
+and, asked whether alerts may cost a small test or one timer per shot: "1 yes".
+
+As a standing rule for every script written or changed for RobZ Realism:
+
+- Every place where something unexpected could happen gets an alert: a branch that should never be reached, a value
+  outside its expected band, a missing tag or entity, two handlers that disagree on a state.
+- Each alert has one name and a description, and is listed in section 6 of this note.
+- An alert never adds a flag name. The flag table is at 127 of 128 (ialint STATS "127 flag"); a 129th name stops the
+  game from loading (`Number of tagged flags overflow (128 is maximum)`, limits INT-10).
+- Cost rule (from 2026-11-29, owner "1 yes"): an alert may cost a little: at most ONE small test (one condition) or
+  ONE timer per shot or per hit. Never per-frame work, never a loop, never a tag or a flag, and never a change to
+  what the script does: the alert branch holds only the `con` line. Free alerts (in a branch that is already the
+  unexpected one, such as the final `else` of a chain) are still the first choice.
+- Each alert row in section 6.1 states its cost: none / one test / one timer.
+- Where even that cost would be needed on every frame, or no script runs at the place, the check becomes a static
+  check (section 6.2, run before a release) or is listed in section 7 with the reason.
+- If this note did not exist when a script was written, the place is marked `; ALERT-TODO <name>: <description>` and
+  turned into a real alert here later.
+
+## 2. How a script can raise an alert (what the engine offers)
+
+### 2.1 Interaction scripts (`resource/set/interaction_entity/**`)
+
+| action / means          | what it does, where it shows                                          | engine (AS64 src)                                   | original game (mowas_2.exe)                               | MP safe | cost | flag name |
+|-------------------------|-----------------------------------------------------------------------|-----------------------------------------------------|-----------------------------------------------------------|---------|------|-----------|
+| `{con "<text>"}`        | one line of text. Always to game.log (con_file default 1); on the console only with `con_debugs 1` (default 0). No entity, no values in the line | eIA_Generic.cpp:223-234 (eCon); gem/core/eConsoleWriter.cpp:19-23, :84-113 | known: vanilla gamelogic.pak set/interaction_entity/car.inc:391 `{con "big explosive"}` loads [V]; same console vars in the exe strings (con_file con_debugs ...) [V]; their defaults there [I] | yes: writes text only, no game state [V code] | one string + one flushed log write per call | none |
+| `{damage_report "<part>" "<text>"}` | floating text over a vehicle or soldier, only for the actor's own local player, only with the option "show damage messages" on; never in game.log. A later report on the same entity and part within 1 s replaces the text. The text goes through the localization lookup; a text that is no key is shown as written | eIA_Actor.cpp:970-992; gui/ui_damage_report.cpp:144-172; gem/core/TextLocalization.cpp:81-95 | known: the owner's damage-check reports use it (section 6.1, was ERROR 1 / 2 / 3) [V] | yes: UI only, reads the local side [V code] | one UI message | none |
+| `{log "<text>"}`        | NOTHING: reads the text and does nothing (ialint INT_LOG_NOOP)        | eIA_Generic.cpp:58-67                               | same keyword                                              | -       | -    | none |
+| `{tags add "alert_x"}`  | a tag on the entity; other scripts can test it with `tagged`          | eIA_GameEntity.cpp:755-781                          | known                                                     | yes (all clients run it) | changes entity state | none, but it IS state: not used for alerts |
+| `{spawn "<fx>"}`, `{play_sound}` | a visible effect or a sound at the entity                    | eIA_Generic.cpp:236-535                             | known                                                     | yes     | an entity / sound | none: not used (noise for players) |
+| `{rtfunc ...}`          | only a warning "Interaction rt_func does not work"                    | eIA_Generic.cpp:86-101                              | same                                                      | -       | -    | do not use |
+| an action name the exe does not know | FATAL at load: `unknown action '<x>'`, the game ends     | eIA_Generic.cpp:538-549 (CreateAction, ERROR_MSG)   | the same string "Unknown action" in the exe [V]           | -       | -    | never: a new action would stop the original game loading the mod |
+
+Result: the data CAN write to the log on both games. `con` is the alert action; `damage_report` is the owner's
+existing on-screen form and is kept where it already is, with a `con` line next to each one.
+
+### 2.2 Mission scripts (`.mi`) and bot Lua
+
+| kind          | form                                              | where it shows                                    | source |
+|---------------|---------------------------------------------------|---------------------------------------------------|--------|
+| mission `.mi` | `{actions {"con" {text "ROBZ-ALERT <name>: <desc>"}}}` | game.log (as64 run, modweb mission/mi-forms) [V]; the original exe has "con" in its mission action set (es_actionstd strings) [V] | modweb/mission/mi-forms.md:10 |
+| bot Lua       | `print("ROBZ-ALERT <name>: <desc>")`               | game.log as `[LUA] ...` on as64 (dev_luaPrintTarget = debugger + log file, gem/script/eLua.cpp:22) [V]; host only; the original exe has print / log / dev_luaPrintTarget [V], its prefix [I] | modweb/mission/bot-lua.md:3 |
+
+Bot Lua runs on the host only, so a print never desyncs. Nothing in this work changed a mission or the bot Lua.
+
+### 2.3 What `con` cannot do (limits on both games)
+
+- The line carries only the fixed text: no entity name, no energy, no ammo, no player. The alert name and the file /
+  handler in the text are what a tester has.
+- No rate limit: an alert in a per-ring or per-pellet branch can write many lines in one second.
+- On screen only with `con_debugs 1` (console: `con_debugs 1`); players never see it by default.
+
+### 2.4 The engine action that would do it properly (AS64 only, described, NOT to be built for now)
+
+The owner dropped the AS64 engine changes for RobZ ("Also drop the as64 engine changes"); this stays a description.
+No new action word would be needed (a new word is fatal on the original game). Instead the existing `con` would be
+extended:
+- where: `game/interaction/eIA_Generic.cpp` eCon::Execute (:224-232).
+- what: when the text starts with `ROBZ-ALERT ` or any text containing `$` tokens, expand `$entity` (desc name + id),
+  `$energy` (command energy), `$stuff` (the command's ammo tags), `$player`, `$handler`; write the line once per
+  text per 5 s (a small map text -> last time), and count the repeats into the next line.
+- original game: reads the same `{con "<text>"}` and prints the tokens as plain text: it keeps loading, the line is
+  only less detailed. No flag name, no new keyword, no change to sim state (log only), so no desync.
+
+## 3. The pattern to copy
+
+Free form, at the end of a chain that should never fall through:
+
+    {if min_energy 0.0001925 {...}
+        else min_energy 0.0001025 {...}
+        else	; ALERT robz_<system>_<what> (2026-11-29, notes/robz-script-alerts.md): <why this branch is unexpected>
+        {con "ROBZ-ALERT robz_<system>_<what>: <what happened>, in <file> <handler>"}
+    }
+
+One-test form (one condition on a path that runs once per shot or hit; the branch holds only the `con`):
+
+    {if stuff "canister" {if not min_energy 0.0002 {con "ROBZ-ALERT robz_<system>_<what>: ..."}}}	; ALERT ...
+
+One-timer form (one timer per spawned entity; it dies with the entity, so it fires only if the entity outlived its
+own end):
+
+    {delay 1.5 {con "ROBZ-ALERT robz_<system>_<what>: ... still alive 1.5 s after its spawn ..."}}	; ALERT ...
+
+- One dated comment per alert, on the `else` line or the `con` line, naming this note.
+- The text: `ROBZ-ALERT ` + the name + `: ` + one short plain sentence + `, in <file> <handler>`. ASCII only.
+- Where the owner shows an on-screen damage-check report, the `con` line goes right after it (same branch).
+- Mission: `{"con" {text "ROBZ-ALERT robz_<system>_<what>: ..."}}`. Lua: `print("ROBZ-ALERT robz_<system>_<what>: ...")`.
+
+## 4. Naming scheme
+
+`robz_<system>_<what_went_wrong>`, lower case ASCII, words joined by `_`, stable (never renamed once shipped; a
+retired alert keeps its row with status "retired").
+- `<system>`: canister, pierce, spall, spallgate, blast, ring, damage, crew, fire, injury, bleed, bot, mission ...
+- `<what_went_wrong>`: what was found, not what to do: `no_band`, `class_missing`, `class_both_big`, `not_deleted`.
+- Static checks (run by a tool, not in the game) start `robz_static_`.
+
+## 5. How a tester sees alerts, and release
+
+- After a run: search game.log for `ROBZ-ALERT` (`mow_game_log`, or any text search). Each line names the alert;
+  look the name up in section 6.
+- During a run: open the console and type `con_debugs 1`; alert lines then show on the console as they happen.
+- The owner's on-screen damage-check reports (red text: "Damage Check: No Total Damage Tag", "Hit Check: Round Has
+  No Damage Class", "Damage Counter: No Row For This Total"; were ERROR 1 / 2 / 3) show over one's own vehicles when
+  "show damage messages" is on. Each now has a game.log line too (section 6.1).
+- Release: alerts stay in. They cost at most one test or one timer per shot or hit, players do not see them
+  (con_debugs 0), and a line in a player's game.log makes a bug report useful. `con_file 0` would silence them but
+  also the whole game.log: do not ship that. To strip them anyway, every alert is one line holding `{con "ROBZ-ALERT`.
+- Static checks: `node E:\arsenal-tmp\wave3\alerts\static.js [<mod resource dir>] [<vanilla pattern dir>]` (to be
+  moved into the tools repo; see section 8).
+
+## 6. THE LIST
+
+### 6.1 Alerts in the scripts (run in the game)
+
+Paths are under `set/interaction_entity/`. Cost: what the alert adds to the normal path.
+
+| name                                   | file and handler | what unexpected thing it catches | what it means and what to check | cost | severity |
+|----------------------------------------|------------------|----------------------------------|---------------------------------|------|----------|
+| robz_canister_ring_no_band             | human.inc {on "canister_ring"}, final `else` | a sourceless blast of energy 0.0001-0.0001025 on a man: inside the dispatcher's ring band but below the lowest ring code 0.000105 | a carrier code was changed below 0.000105, or a man stood in the 1 cm falloff edge (r0..r1) of a 0.000105 layer, or a scripted sourceless blast falls off through the band. Check the carrier codes (robz_static_canister_code_off_band); a few lines per match are the falloff edge, many lines mean a wrong code | none | low |
+| robz_canister_ring_code_above_band     | human.inc {on "canister_ring"}, top band (`min_energy 0.0001925`), inner test `min_energy 0.0001975` | a sourceless blast of 0.0001975-0.0002 on a man: above the top ring code 0.000195 | the top band takes it as p 0.95 (code 0.000195), so a code set above 0.000195 is silently capped. A ring's falloff only lowers its energy, so a real ring never reaches this. Check the carrier codes (robz_static_canister_code_off_band). The kill roll is unchanged | one test per top-band ring hit | medium |
+| robz_canister_ring_with_source         | human.inc {on blast_hit} dispatcher, `stuff ""` branch (sourced blasts) | a blast of 0.0002 or less on a man that carries the canister round (tag "canister") as its source | rings are sourceless on both games (eInflictor.cpp:38-70) [V code]: a ring with a source goes to blast_hit_main and kills nobody. The canister rounds have no blast of their own (no `blast` / `damage` in bullet37.canister, bullet45.rus.canister, bullet76.rus.canister) [V], so this is quiet on the normal path [I]. Check the carrier (an engine or data change gave it a source) | one test per sourced blast on a man | high |
+| robz_ring_guard_sourced                | the 8 ring-energy guards `{if min_energy 0.0002 ...}`: cannon.inc longtom_script blast_hit; dummy.inc flesh part blast, small part blast_hit, medium part blast_hit; flora.inc tree blast, cabbage blast_hit; fortify.inc trench blast_hit; tank/safeties/blast_safety.inc blast_hit. New `else stuff "canister"` before the guard's end | a canister-tagged blast of 0.0002 or less at a guard | the same finding as robz_canister_ring_with_source, seen on an object instead of a man: rings should carry no source. The guard's skip is unchanged | one test per weak blast (0.0002 or less) on these objects | high |
+| robz_canister_carrier_not_deleted      | dummy.inc canister_carrier_37 / _45 / _76, on spawn: `{delay 1.5 {con ...}}` | the carrier still lives 1.5 s after its spawn, past its own end (0.833 / 0.917 / 1.000 s, the `{delay {delete}}` and the tail lifetime) | the carrier's end delete did not run: it would keep spawning nothing more but stays as an entity (a leak per shot). The timer dies with the carrier, so it fires only in the fault case. Check the end delay of the block and robz_static_canister_chain | one timer per shot | medium |
+| robz_pierce_class_missing              | tank/safeties/penetration_safety.inc {on pierce}, final `else` (with the on-screen "Hit Check: Round Has No Damage Class", was ERROR 2) | a round pierced a vehicle with none of the 23 class tags of the chain (bullet ... cumulative_big) | the round gets no damage counter step and, in the tank class files, no pierce odds at all: the hit does nothing beyond the engine's own damage. KNOWN CASE (part classtags, [T]): a pierce by any classless HE, mortar or incendiary round (the `fg`, `hefg`, `sm` / smoke, `wp`, `incendiary`, `incendiary_med`, `ic` types that robz_static_pierce_class_none leaves out) reaches this else and fires it, as the old ERROR 2 did. No quiet branch is added for them: whether the big HE rounds get a class is with the owner. Any other round in this line: give it its class tag (robz_static_pierce_class_none) | none | high |
+| robz_pierce_class_both_big             | tank/safeties/penetration_safety.inc {on pierce}, inside the `else stuff "shell_big_no_filler"` branch: `{if stuff "shell_big" ...}` | a round with both shell_big and shell_big_no_filler pierced a vehicle | the class files run one independent block per class (tank.inc damage_process_pierce), so this round rolls both odds blocks (two crew-kill rolls per seat) while the counter takes the no-filler step. Remove one tag (robz_static_pierce_class_both) | one test per no-filler big pierce | high |
+| robz_damage_check_no_total             | tank/safeties/combat_capable_check.inc, tank/safeties/combat_capable_check_blast.inc (included in tank.inc blast_hit), fortify/combat_capable_check_fortify.inc: final `else` (with the on-screen "Damage Check: No Total Damage Tag", was ERROR 1) | the combat check found no total-damage tag (0_dam to 30_dam; blast: 1_dam_b to 22_dam_b) on the vehicle or structure | the counter did not leave a total before the check ran, or the total is past the table: the vehicle gets no combat-capable decision from this hit. Check the counter chain order in tank.inc and the damage_counter rows [I] | none | high |
+| robz_damage_counter_no_row             | tank/safeties/damage_counter.inc (10 sections 1_dam_add .. 10_dam_add), fortify/damage_counter_fortify.inc (10), tank/safeties/damage_counter_blast_add1..10.inc (1 each, included in tank.inc blast_hit): final `else` (with the on-screen "Damage Counter: No Row For This Total", was ERROR 3) | the counter step found no row for the current total | TWO cases. (a) EXPECTED, read in the files [V]: on the first counted hit of a step only the new `N_dam` (blast: `N_dam_b`) tag is present, no row matches, and the final else runs; on screen the later "penetration" report replaces the text within 1 s, but the game.log line stays. So one line per vehicle per first hit of each step is normal. (b) a total past 30 (blast: past the table): the total is lost. Many lines for one vehicle = case (b) | none | low for (a), high for (b) |
+| robz_spallgate_no_volume               | tank.inc damage_process_bullet_hit, spall gate, `else not volume_bone_level 0` (added by the coordinator with the spall gate) | a shell hit on a vehicle arrived at the spall gate without a hit volume | the engine passes a volume with every bullet_hit (eBullet.cpp:815-834), so this means the handler was called from somewhere else (a `call` from a blast or a mission script) or the engine changed. The hit gets no spall and no crew kill from the gated rows. Find the caller | none | medium |
+
+The owner's three on-screen reports, renamed 2026-11-29 (owner: "3 yes but give them more appropriate names"). The
+old number stays findable: each changed line carries the comment `was "ERROR n: Report" (ERROR n)`.
+
+| was     | on-screen text now (red)                    | game.log alert                | files |
+|---------|---------------------------------------------|-------------------------------|-------|
+| ERROR 1 | Damage Check: No Total Damage Tag           | robz_damage_check_no_total    | combat_capable_check.inc, combat_capable_check_blast.inc, combat_capable_check_fortify.inc |
+| ERROR 2 | Hit Check: Round Has No Damage Class        | robz_pierce_class_missing (from wave 3; its text still ends ", ERROR 2") | penetration_safety.inc |
+| ERROR 3 | Damage Counter: No Row For This Total       | robz_damage_counter_no_row    | damage_counter.inc, damage_counter_fortify.inc, damage_counter_blast_add1..10.inc |
+
+The texts were inline strings, not localization keys: no `.lng` file holds "ERROR 1/2/3: Report", and an unknown
+key is shown as written (TextLocalization.cpp:81-95) [V], so the rename needs no text file.
+
+### 6.2 Static checks (a tool reads the data; run before every release)
+
+| name                              | what it reads                                   | what it catches | result 2026-11-29 (wave 4) | severity |
+|-----------------------------------|-------------------------------------------------|-----------------|-------------------|----------|
+| robz_static_canister_code_off_band | dummy.inc, every `blastwave c4` in a `canister_carrier_*` block | a ring code that is not one of the 19 codes 0.0001 x (1 + p), p = 0.05..0.95: a code above 0.000195 is capped at p 0.95 (and raises robz_canister_ring_code_above_band above 0.0001975), one below 0.000105 raises robz_canister_ring_no_band | 104 blastwaves, 0 off band [V] | high |
+| robz_static_pierce_class_both     | every set/stuff/**/*.ammo with its pattern's tags | a round with a filled class and its no-filler class (shell_small / _medium / _big + _no_filler): it rolls BOTH odds blocks in the class files (tank.inc damage_process_pierce), while penetration_safety.inc takes only the no-filler step | 487 ammo files, 0 found [V] | high |
+| robz_static_pierce_class_none     | the same files                                   | a round tagged "shell" with none of the 23 classes that is not a non-piercing type. Non-piercing types left out: fg, hefg, sm, smoke, medium_smoke, wp, incendiary, incendiary_med, ic (`incendiary_med` and `ic` added in wave 4 for mortar120.rus.inc, an incendiary bomb). Such a round reaches robz_pierce_class_missing on every vehicle pierce | 487 ammo files, 323 tagged shell, 0 found [V] (wave 3: 8; part classtags gave 7 of them their tags, the 8th is the incendiary bomb above) | high |
+| robz_static_canister_chain        | every set/stuff/gun/** with a `{tail "canister_*"}`, its entity/fx/weapon/<tail>.def, the `{entity}` it names, entity/service/slicer/<entity>.def, the dummy.inc block of that name | a missing fx def, carrier def or dummy.inc block; a carrier block with no ring blastwave or no timed `{delete}`; a tail lifetime that differs from the carrier's delete time (covers "carrier spawned with no ring" and "tail with no carrier", where no script runs) | 287 gun files, 8 canister tails, 0 faults [V]: 37mm_m3, 37mm_m5 (canister_tail_37 -> carrier_37, 0.833 s); 45mm_20k, 45mm_m42 (0.917 s); 76mm_f32, 76mm_f34, 76mm_l11, 76mm_zis3 (1 s) | high |
+
+How the tags are read [I]: the file-name tokens, the file's own `{tag}` lines and the tags of its
+`{from "pattern X"}` (eStuffs.cpp:85-109, :195). The pattern is looked up in the mod's set/stuff first, then in the
+vanilla patterns extracted from gamelogic.pak (default folder `E:\arsenal-tmp\wave4\classtags\vpat`, 23 patterns,
+second argument). Wave 4 run: 22 rounds took their tags from a vanilla pattern; 4 files have a `{from}` that is not a
+pattern (set/stuff/bombing explosions) and are read with their own tags only.
+Known gaps: the vanilla patterns are a copy: if the game's gamelogic.pak changes, extract them again; a pattern that
+itself has a `{from}` is read one level deep only.
+
+### 6.3 Spall gate alerts
+
+The spall gate in tank.inc (gate: mantlet, mantlet2, mantled, hole_man count as turret; entity tag `spall_turret`)
+was built by the coordinator. Its alert is robz_spallgate_no_volume (section 6.1). The gate lines and the
+`spall_turret` blocks were left as they are by part alerts2 (owner's order: no alert inside them). Its `else` (a
+volume that is not body / turret / engine) is the expected no-spall path and gets no alert. Still to do: the census
+"every def keeps at least one gated volume" as the static check robz_static_spall_no_gated_volume.
+
+## 7. Checked and not alerted, with the reason
+
+| case (where)                                   | why there is no alert |
+|------------------------------------------------|-----------------------|
+| a carrier spawned with no ring; a tail fx with no carrier | no script runs at that place (an fx or an empty block raises nothing). Covered by robz_static_canister_chain |
+| a sourceless blast below 0.0001 (dispatcher's last `else`) | normal: the falloff of any scripted sourceless blastwave. The dispatcher has no unexpected branch |
+| a sourced blast of any energy on a man that is not the canister round | normal: a shell's own blast reaches men at every energy down to 0 at its edge |
+| a ring call on an entity that is not a living soldier | canister_ring exists only in human.inc, so only soldiers run it; a corpse in the pattern is normal, and 500 damage on a dead man does nothing [I] |
+| the short 76 mm and 3.7-inch round paths | no script branches on them (no tag or name of theirs in set/interaction_entity) [V grep]; their class tags are covered by the static checks |
+| the spall gate lines and the `spall_turret` blocks of tank.inc | left as built by the coordinator (owner's order); robz_spallgate_no_volume is the gate's alert |
+| a round with both small or both medium classes at run time | covered by robz_static_pierce_class_both; only the big pair has a run-time alert (the branch that a no-filler big round already takes) |
+| the old ball dummy "canister" (dummy.inc, AP mine fx) | not dead code: the AP mine fx spawns it (entity/fx/detonation/ex_mine_ap.def:1054, :1072). The study's "no ammo uses it" holds for ammo only |
+
+## 8. Places that should get alerts later (systems not built yet)
+
+| system (plan)                                   | alert to add when it is built |
+|-------------------------------------------------|-------------------------------|
+| crew injury abstraction (finding 1)             | robz_injury_state_unknown: an injury tag outside the known set; robz_injury_on_dead: an injury roll on a dead seat |
+| far fragment ring as chance dummies (finding 4) | the same set as the canister: robz_ring_no_band, robz_static_ring_code_off_band, robz_ring_carrier_not_deleted (one timer per shot) |
+| fire by ammunition stowage and origin (finding 2) | robz_fire_stowage_missing: a vehicle with no stowage tag reaching the fire roll (final `else` of the stowage chain) |
+| thick-armour HE wear (r 0.2-0.35)               | robz_blast_wear_class_missing: a blast class with no wear row (final `else` of the class chain) |
+| the damage counter's first counted hit          | if the owner wants it: an explicit first-hit branch so robz_damage_counter_no_row logs only case (b) (open question) |
+| static checks in the tools repo                 | move static.js into `C:\dev\as64\src\tools` (a `robz` check group) so the mod checker runs it |

@@ -1,0 +1,11 @@
+; 2-pdr HE/T Mk II, the British name for bullet40.fg: same values, own file so the 2-pdr (filling "bullet40 eng") can load it.
+; rounds audit N5, 2026-11-29. bullet40.fg itself is not renamed (no gun fills "bullet40 fg"; resupply line 2687 names it).
+{from "pattern fg"
+	{tag "size_minimum"}
+	{inventory
+		{size 3 1}
+	}
+	("fg_minimum_low" args 1.9)
+	{mass 1.86}	; 2026-11-29 (owner: "Correct wrong shell masses"): complete round, GoH base shell/bulleteng_40.he; was 4
+	{entity "shell_fg_40"}
+}

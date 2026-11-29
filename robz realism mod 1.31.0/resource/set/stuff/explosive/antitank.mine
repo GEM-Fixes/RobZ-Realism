@@ -1,0 +1,20 @@
+{item
+	{tag "itemin2hands dropboxed"}
+	{entity "mine_antitank"}
+	{inventory
+		{weight 100}
+		{fsm "stuff"}
+	}
+	{mass 8}
+
+	; 2026-11-29: mod copy of the base game file; 6.1 -> 40 on the charge rule (10 per kg) for a generic AT mine of about 4 kg TNT
+	; (Teller 5.5, TM-41 about 4, M1A1 2.7, TM-35 2.8 kg); was below a 2 kg dynamite bundle (20). Area and ring kept
+	{damage blastwave
+		{energy 40}
+		{area 0.5 0.51}
+	}
+	{damage add blastwave
+		{energy 1}
+		{area 3 6}
+	}
+}

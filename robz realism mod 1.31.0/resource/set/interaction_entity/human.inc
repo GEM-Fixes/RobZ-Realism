@@ -709,7 +709,51 @@
 		{kill_delay "bleed_tick_timer"}
 		{kill_delay "bleed_quiet_timer"}
 	}
+	; canister build 2026-11-29: blast_hit dispatcher. A blast with any source (shell, grenade, mine, bomb: stuff "" is true
+	; whenever there is a source, eTags.cpp:29-32, eIA_If.cpp:332-345 [V]) or of energy 0.0002 and up goes to the old
+	; handler "blast_hit_main", unchanged. A sourceless blast of energy 0.0001-0.0002 is a ring of a canister carrier
+	; (dummy.inc canister_carrier_*): it rolls a kill with the chance coded in its energy and does nothing else [I, T].
 	{on blast_hit overload
+		{if stuff ""	{call "blast_hit_main"}	; any blast with a source: as before 2026-11-29
+				{if stuff "canister" {if not min_energy 0.0002 {con "ROBZ-ALERT robz_canister_ring_with_source: a blast of 0.0002 or less carrying the canister round as its source reached a man: a ring with a source goes to blast_hit_main and kills nobody, in human.inc blast_hit"}}}	; ALERT robz_canister_ring_with_source 2026-11-29 (owner: "1 yes", alerts that cost a small test or one timer per shot), notes/robz-script-alerts.md: the canister round has no blast of its own, so a canister-tagged blast here is a ring that carries a source. One test per sourced blast; runs after the call, changes nothing
+			else min_energy 0.0002	{call "blast_hit_main"}	; sourceless, stronger than any ring code: as before 2026-11-29
+			else min_energy 0.0001	{call "canister_ring"}	; ring codes 0.000105-0.000195 2026-11-29
+			else	{call "blast_hit_main"}	; weaker than any ring code: as before 2026-11-29
+		}
+	}
+	; canister ring bands (2026-11-29): code E = 0.0001 x (1 + p), p = 0.05-0.95 in steps of 0.05; each threshold sits
+	; halfway between two codes. One roll per layer that holds the man (ringcalc.js).
+	{on "canister_ring"
+		{if min_energy 0.0001925 {if min_energy 0.0001975 {con "ROBZ-ALERT robz_canister_ring_code_above_band: sourceless blast of 0.0001975-0.0002 on a man, above the top ring code 0.000195, taken as p 0.95, in human.inc canister_ring"}} {if rand 0.95 {call "canister_kill"}}	; code 0.000195 = p 0.95. ALERT robz_canister_ring_code_above_band 2026-11-29 (owner: "1 yes", alerts that cost a small test or one timer per shot), notes/robz-script-alerts.md: one min_energy test per top-band hit, before the roll (min_energy draws no random number)
+			else min_energy 0.0001875 {if rand 0.90 {call "canister_kill"}}	; code 0.00019 = p 0.90
+			else min_energy 0.0001825 {if rand 0.85 {call "canister_kill"}}	; code 0.000185 = p 0.85
+			else min_energy 0.0001775 {if rand 0.80 {call "canister_kill"}}	; code 0.00018 = p 0.80
+			else min_energy 0.0001725 {if rand 0.75 {call "canister_kill"}}	; code 0.000175 = p 0.75
+			else min_energy 0.0001675 {if rand 0.70 {call "canister_kill"}}	; code 0.00017 = p 0.70
+			else min_energy 0.0001625 {if rand 0.65 {call "canister_kill"}}	; code 0.000165 = p 0.65
+			else min_energy 0.0001575 {if rand 0.60 {call "canister_kill"}}	; code 0.00016 = p 0.60
+			else min_energy 0.0001525 {if rand 0.55 {call "canister_kill"}}	; code 0.000155 = p 0.55
+			else min_energy 0.0001475 {if rand 0.50 {call "canister_kill"}}	; code 0.00015 = p 0.50
+			else min_energy 0.0001425 {if rand 0.45 {call "canister_kill"}}	; code 0.000145 = p 0.45
+			else min_energy 0.0001375 {if rand 0.40 {call "canister_kill"}}	; code 0.00014 = p 0.40
+			else min_energy 0.0001325 {if rand 0.35 {call "canister_kill"}}	; code 0.000135 = p 0.35
+			else min_energy 0.0001275 {if rand 0.30 {call "canister_kill"}}	; code 0.00013 = p 0.30
+			else min_energy 0.0001225 {if rand 0.25 {call "canister_kill"}}	; code 0.000125 = p 0.25
+			else min_energy 0.0001175 {if rand 0.20 {call "canister_kill"}}	; code 0.00012 = p 0.20
+			else min_energy 0.0001125 {if rand 0.15 {call "canister_kill"}}	; code 0.000115 = p 0.15
+			else min_energy 0.0001075 {if rand 0.10 {call "canister_kill"}}	; code 0.00011 = p 0.10
+			else min_energy 0.0001025 {if rand 0.05 {call "canister_kill"}}	; code 0.000105 = p 0.05
+			else	; ALERT robz_canister_ring_no_band (2026-11-29, notes/robz-script-alerts.md): energy 0.0001-0.0001025, below the lowest ring code; reached only when no band above holds
+			{con "ROBZ-ALERT robz_canister_ring_no_band: sourceless blast of 0.0001-0.0001025 on a man matches no ring band, in human.inc canister_ring"}
+		}
+	}
+	; one ring kill (2026-11-29): the same damage as a canister ball strike (effector "canister" in process_bullet_hit above)
+	{on "canister_kill"
+		{health_damage_count 500
+			{effects "" "hit" "hit" "die" "die"}
+		}
+	}
+	{on "blast_hit_main"	; was {on blast_hit overload}; now called by the dispatcher above (canister build 2026-11-29)
 		{call "bleed_quiet_reset"}	; bleedfix-20261128: a blast hit restarts the bleeding quiet time
 		{if rand 0.1
 			{tags add "human_bleeding"}

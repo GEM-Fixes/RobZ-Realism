@@ -15,6 +15,9 @@
 ; -- group cc5 --
 ; [new] card "nebelwerfer41" cost 450 lvl 1 | soldiers vehicle_supporter x2 | tags artillery rocket 44 45 43 42 41 | units/ger/vehicles_44.set:80 | also under ger_ss/v22; cards nebelwerfer41, nebelwerfer41_ss(ger_ss)
 {"nebelwerfer41" "The 150mm Nebelwerfer 41 is a German multiple rocket launcher for saturating fire. Its heavy launch smoke means it must relocate quickly to escape counter-artillery."}
+; -- group cc6 --
+; [changed] card "nebelwerfer42" cost 1300 lvl 1 | soldiers vehicle_supporter x2 | tags artillery heavyart rocket 44 45 43 42 | units/ger/vehicles_44.set:83 | also under ger_ss/v22; cards nebelwerfer42, nebelwerfer42_ss(ger_ss) | 2026-11-29 owner: the 28/32 cm Nebelwerfer 41 (was the vanilla text of a 300mm launcher of June 1944); key name historical
+{"nebelwerfer42" "The 28/32 cm Nebelwerfer 41 is a German six-frame rocket launcher on a wheeled carriage, firing 28 cm HE or 32 cm incendiary rockets. It wrecks positions and infantry, but is short-ranged and its launch smoke gives it away."}
 ; -- group cc7 --
 ; [new] card "np_sdkfz251_1w" cost 1500 lvl 1 | soldiers vehicle_supporter x3 | tags artillery heavyart rocket 44 45 43 42 41 | units/ger/vehicles_44.set:86 | also under ger_ss/v22; cards np_sdkfz251_1w, np_sdkfz251_1w_ss(ger_ss)
 {"np_sdkfz251_1w" "The SdKfz 251 Stuka zu Fuss is a half-track with a Wurfrahmen 40 rocket launch frame. It is more mobile and better protected than the towed Nebelwerfer."}

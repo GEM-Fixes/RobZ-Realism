@@ -54,6 +54,8 @@
 {"bullet45 rus fg" 		"45-mm OF-240 (HE)"}
 ; [new] stuff shell/bullet45.rus.apcr.ammo | weight 50 | used by 45mm_20k, 45mm_m42
 {"bullet45 rus apcr" 		"45-mm BR-240P (APCR)"}
+; [new] stuff shell/bullet45.rus.canister.ammo | weight 6 | used by 45mm_20k, 45mm_m42 (canister build 2026-11-29)
+{"bullet45 rus canister" 	"45-mm Shch-240 (CANISTER)"}
 ; [new] stuff shell/bullet57.rus.aphebc.ammo | weight 7 | used by 57mm_type1, 57mm_zis2
 {"bullet57 rus aphebc" 		"57-mm BR-271A (APHEBC)"}
 ; [new] stuff shell/bullet57.rus.fg.ammo | weight 8 | used by 57mm_type1, 57mm_zis2
@@ -74,6 +76,12 @@
 {"bullet76 rus apcr" 		"76,2-mm BR-350P (APCR)"}
 ; [new] stuff shell/bullet76.rus.heat.ammo | weight 13 | used by 76mm_f32, 76mm_f34, 76mm_l11, 76mm_m43 +1 more
 {"bullet76 rus heat" 		"76,2-mm BP-350A (HEAT)"}
+; [new] stuff shell/bullet76.rusreg.fg.ammo | weight 8.2 | used by 76mm_kt26, 76mm_m43, 76mm_m43_2 (2026-11-29 (merge, owner "it probably had its own rounds check goh"))
+{"bullet76 rusreg fg" 		"76,2-mm OF-350 (HE, regimental)"}
+; [new] stuff shell/bullet76.rusreg.heat.ammo | weight 5.72 | used by 76mm_kt26, 76mm_m43 (2026-11-29 (merge, owner "it probably had its own rounds check goh"))
+{"bullet76 rusreg heat" 		"76,2-mm BP-350M (HEAT, regimental)"}
+; [new] stuff shell/bullet76.rus.canister.ammo | weight 13 | used by 76mm_zis3, 76mm_f32, 76mm_f34, 76mm_l11 (canister build 2026-11-29)
+{"bullet76 rus canister" 	"76,2-mm Shch-350 (CANISTER)"}
 ; [new] stuff shell/bullet85.rus.aphe.ammo | weight 14.5 | used by 85mm_zis53
 {"bullet85 rus aphe" 		"85-mm BR-365K (APHE)"}
 ; [new] stuff shell/bullet85.rus.aphebc.ammo | weight 14.5 | used by 85mm_zis53

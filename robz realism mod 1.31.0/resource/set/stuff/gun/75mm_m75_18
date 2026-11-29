@@ -17,6 +17,11 @@
 	{parameters "fg"
 		{range 180 180}
 	}
+	{parameters "cu"	; 2026-11-29 (rounds-axis N8): 75/18 EP; 70 mm (Cappellano citing Pignato, the one measured figure;
+						; tables give 80-120), the value the author set on the 75/32; flat to the gun range 190
+		{projectileDamage 70}
+		("damage_heat" damage(70) max(190))
+	}
 	("accuracy_high")
 
 

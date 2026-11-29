@@ -1,4 +1,5 @@
 (include "/properties/robz/volumes.inc")
+(include "/properties/robz/captured.inc")
 {game_entity
 	(include "/properties/tank.ext")
 	(include "/properties/selection/vehicle.inc"  scale(1.2))
@@ -57,9 +58,9 @@
 	{extender "inventory"
 		{box
 			;{item "ammo bullet85 rus aphe" 14}
-			{item "ammo bullet85 rus aphebc" 14}
+			{item "ammo bullet85 rus aphebc" 18}	; CAPTURED 2026-11-29: was 14, +4 from the rare round (stowage total kept)
 			{item "ammo bullet85 rus fg" 36}
-			{item "ammo bullet85 rus apcr" 5}
+			("captured_rare" ammo("ammo bullet85 rus apcr"))	; CAPTURED 2026-11-29 (owner: captured kit, one rare round; Finnish captured T-34-85): was 5, 4 moved to AP. Chance not possible, see properties/robz/captured.inc
 			{item "ammo dt29_mag" 1980}
 		}
 	}

@@ -8,43 +8,55 @@
 	{extender "enumerator"}
 
 	; --- Godny hitbox armor (ported from GodnyMod: t34_2.def) ---
+	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): the armour macro sides are 0, so the own plates below are read
+	;   (eGameEntityArmor.cpp:135). Figures: Gates of Hell t3476_42 (T-34/76 1942), real nominal mm; its cast parts
+	;   (CastSteel 0.8063) entered x 0.8063. Mantlet stays on armor_mantlet 45 ([G] t3476_42.ext:101-102, rolled).
 	{volume "body1"	;нижн€€ часть корпуса
 		{component "body"}
 		{tags "body"}
 		{thickness 45	;нижний борт 45мм
 			;	{front	45}
-			;	{rear	45}
+			{rear	40}	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): hull rear plates 40, [G] Gates of Hell t3476_42.ext:70; was 45 (body area)
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): top is an inner wall, now read (body top side 0); was 20 (body area)
 			{top	0.1}	;внутренн€€ стенка
 			{bottom	20}
-			{right	100}	;передн€€ балка между нлд и влд
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): nose beam, cast: nominal 100 mm x 0.8063 (Gates of Hell cast-steel factor) = 80.6, owner: "Build the cast factor in but comment it", [G] Gates of Hell t3476_42.ext:49,53; was 100 own, read 45 (body area)
+			{right	80.6}	;передн€€ балка между нлд и влд
 		}
 	}
 	{volume "body2"	;верхн€€ часть корпуса, бо
 		{component "body"}
 		{tags "body"}
 		{able {holed}}
+		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): upper hull side 40 now read, [G] Gates of Hell t3476_42.ext:39; was 45 (body area)
 		{thickness 40	;верхний борт 40мм
 			{front	45}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): inner bulkhead 10 now read, [G] Gates of Hell t3476_42.ext:42; was 45 (body area)
 			{rear	10}	;стенка мто
-			{top	20}
-			{bottom	20}
+			{top	16}	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): hull roof, [G] Gates of Hell t3476_42.ext:41; was 20
+			{bottom	16}	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): inner floor of the superstructure, [G] Gates of Hell t3476_42.ext:43; was 20
 		}
 	}
 	{volume "body3"	;моторное верх
 		{tags "body"}
 		{component "body"}
+		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): engine bay side 40 now read, [G] Gates of Hell t3476_42.ext:76; was 45 (body area)
 		{thickness 40
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): inner bulkhead 10 now read, [G] Gates of Hell t3476_42.ext:69,77; was 45 (body area)
 			{front	10}	;стенка мто
-			{rear	45}
-			{top	20}	;мто
-			{bottom	20}
+			{rear	40}	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): upper rear plate, [G] Gates of Hell t3476_42.ext:70; was 45
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): engine deck, [G] Gates of Hell t3476_42.ext:78; was 20
+			{top	16}	;мто
+			{bottom	13}	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): inner floor of the engine bay, [G] Gates of Hell t3476_42.ext:79; was 20
 		}
 	}
 	{volume "body4"	;люк мехвода
 		{tags "body"}
 		{component "body"}
-		{thickness 75
+		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): driver hatch, cast: nominal 75 mm x 0.8063 (Gates of Hell cast-steel factor) = 60.5, owner: "Build the cast factor in but comment it", [G] Gates of Hell t3476_42.ext:63-65; was 75 own, read 45 front / 20 top (body area)
+		{thickness 60.5
 			;	{front	75}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): inner wall kept 0.1 (Gates of Hell has no inner wall here); was 45 (body area)
 			{rear	0.1}	;внутренн€€ стенка
 		}
 	}
@@ -52,21 +64,24 @@
 		{tags "turret"}
 		{component "turret"}
 		{able {holed}}
-		{thickness 52
+		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): cast turret (Gates of Hell marks it cast, t3476_42.ext:94), cast: nominal 53 mm x 0.8063 (Gates of Hell cast-steel factor) = 42.7, owner: "Build the cast factor in but comment it", [G] Gates of Hell t3476_42.ext:89; was read 70 front / 52 sides and rear (turret area)
+		{thickness 42.7
 			;	{front	52}
 			;	{rear	52}
-			{top	20}
-			{bottom	20}
+			{top	12.1}	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): turret roof, cast: nominal 15 mm x 0.8063 (Gates of Hell cast-steel factor) = 12.1, owner: "Build the cast factor in but comment it", [G] Gates of Hell t3476_42.ext:90; was 20
+			{bottom	42.7}	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): turret floor at the ring, cast: nominal 53 mm x 0.8063 (Gates of Hell cast-steel factor) = 42.7, owner: "Build the cast factor in but comment it", [G] Gates of Hell t3476_42.ext:91; was 20
 		}
 	}
 	{volume "turret1"
 		{tags "turret"}
 		{component "turret"}
-		{thickness 52
+		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): turret ring band, cast: nominal 53 mm x 0.8063 (Gates of Hell cast-steel factor) = 42.7, owner: "Build the cast factor in but comment it", [G] Gates of Hell t3476_42.ext:83-86; was read 70 front / 52 sides and rear (turret area)
+		{thickness 42.7
 			;	{front	52}
 			;	{rear	52}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): top is an inner wall, now read (turret top side 0); was 20 (turret area)
 			{top	0.1}	;внутренн€€ стенка
-			{bottom	20}
+			{bottom	42.7}	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): ring, cast: nominal 53 mm x 0.8063 (Gates of Hell cast-steel factor) = 42.7, owner: "Build the cast factor in but comment it", [G] Gates of Hell t3476_42.ext:84; was 20
 		}
 	}
 	("vol_body_hole_only" name(hole_bod))
@@ -96,8 +111,21 @@
 		{thickness 30}
 	}
 	("vol_turret_part_component_first" name(turret2))
+	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): turret2 (no shape in the model) and turret_drive (module box,
+	;   properties/new_components_vol.ext) are in the turret area; with its sides 0 they need own values: same as the
+	;   turret shell (cast: nominal 53 mm x 0.8063 (Gates of Hell cast-steel factor) = 42.7, owner: "Build the cast factor in but comment it"; roof 12.1); was read 70 front / 52 sides and rear / 20 top (turret area)
+	{volume "turret2"
+		{thickness 42.7
+			{top	12.1}
+		}
+	}
+	{volume "turret_drive"
+		{thickness 42.7
+			{top	12.1}
+		}
+	}
 
-	("armor_medium" turret(70 52 52 20) body(45 45 45 20))
+	("armor_medium" turret(0 0 0 0) body(0 0 0 0))	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): sides 0, own plates read; was turret(70 52 52 20) body(45 45 45 20)
 	("armor_mantlet" t(45))
 	("armor_engine"  t(45 45 45 20))
 	("rus_2-5x_sight")
@@ -143,7 +171,8 @@
 		{box
 			{item "ammo bullet76 rus br350b" 20}
 			{item "ammo bullet76 rus br350sp" 5}
-			{item "ammo bullet76 rus fg" 65}
+			{item "ammo bullet76 rus fg" 61}	; was 65; 4 moved to canister, total kept (canister build 2026-11-29)
+			{item "ammo bullet76 rus canister" 4}	; canister round: Soviet tank 1942 on, 2-4 rounds (study 10) 2026-11-29
 			{item "ammo bullet76 rus apcr" 4}
 			{item "ammo bullet76 rus heat" 5}
 			{item "ammo dt29_mag" 2400}

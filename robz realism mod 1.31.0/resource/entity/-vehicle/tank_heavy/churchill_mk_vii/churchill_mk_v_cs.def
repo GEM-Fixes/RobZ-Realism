@@ -2,7 +2,8 @@
 	(include "churchill_mk_vii.inc")
 	{extender "inventory"
 		{box
-			{item "ammo bullet95 eng fg" 41}
+			{item "ammo bullet95 eng fg" 21}	; was 41; half goes to smoke (rounds audit N4, GoH churchill_mk5 23 he : 23 sm) 2026-11-29
+			{item "ammo bullet95 eng sm" 20}	; 95 mm smoke added (CS tanks fired mostly smoke) 2026-11-29
 			{item "ammo bullet95 eng heat" 6}
 			{item "ammo mg_mauser belt red" 3475}
 			{item "besa" filled {user "mgun"}}

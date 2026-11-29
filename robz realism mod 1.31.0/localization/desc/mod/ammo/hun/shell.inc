@@ -6,6 +6,8 @@
 {"bullet105_hun fg" "HE 105mm"}
 ; [new] stuff shell/bullet20_hun.zenite.ammo | cal 20mm | weight 25 | used by 20mm_solothurn
 {"bullet20_hun zenite" "AP 20mm AA"}
+; [new] stuff shell/bullet20_hun.zenite.fg.ammo | cal 20mm | weight 25 | used by 20mm_solothurn (rounds-axis N6, 2026-11-29)
+{"bullet20_hun zenite fg" "HE 20mm AA"}
 ; [new] stuff shell/bullet20x105b_hun.ap.ammo | cal 20x105 | weight 20 | used by 20mm_s18_100
 {"bullet20x105b_hun ap" "AP 20mm"}
 ; [new] stuff shell/bullet20x105b_hun.fg.ammo | cal 20x105 | weight 20 | used by 20mm_s18_100

@@ -58,3 +58,5 @@
 ; -- group e8 --
 ; [new] card "mk4_42" cost 700 lvl 1 | soldiers tankman x3, tankman2 | tags 42 | units/eng/vehicles_42.set:72
 {"mk4_42" "Churchill Mk.IV"}
+; [new] card "mk3_43" cost 220 lvl 1 | tags all 43 44 45 | units/eng/vehicles_43-44.set, vehicles_45.set | also under eng/v3 | year split of the rounds audit 2026-11-29
+{"mk3_43" "Valentine Mk.III"}

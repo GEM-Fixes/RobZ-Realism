@@ -1,28 +1,31 @@
 {bullet
-	{tag "ammo shell itemin2hands 203to600 60cm_heavy"}
+	{tag "ammo shell itemin2hands 203to600 60cm_heavy fg"}	; 2026-11-29 (owner: "2 yes", class tags for the 8 classless rounds): HE type tag fg, as bullet600.60cm_light (pattern fg; no class tag, as it); was no fg
+	{tag "shell_maximum"}	; 2026-11-29 (owner: "Add as needed", top damage class for HE of 183 mm and up): shell_maximum, as the 150-170 mm HE rounds; was no class
 	{inventory
 		{size 6 3}
 		{weight 150}
 	}
-	{mass 1500}
+	{mass 2170}	; 2026-11-29 (owner: "Correct wrong shell masses"): complete round, GoH base shell/bulletger_600.he; was 1500
 	{entity "shell_ap_600"}
 	{detonationThickness 2}
 
-	{damage blastwave
-		{energy 65}
-		{area 18 25}
+	; 2026-11-29 (owner: "adjust to fit cubic"): 60 cm heavy shell, 289 kg (GoH ger_600 he; author row 280); f = (kg/50)^(1/3) = 1.795 from the 28 cm block (50 kg: 40 @3-8, 18 @8-15, 1.2 @25-35, 0.1 @40)
+	; was 65@18-25, 20@30-38, 1.5@85-100, 0.1@120-120; soldier kill radius 94.1 -> 54.1 m (fit 7.97 x kg^(1/3) = 52.7 m)
+	{damage blastwave	; anti-tank
+		{energy 71.8}
+		{area 5.5 14.5}
 	}
 	{damage add blastwave	; anti-building
-		{energy 20}
-		{area 30 38}
+		{energy 32.3}
+		{area 14.5 27}
 	}
 	{damage add blastwave	; anti-infantry
-		{energy 1.5}
-		{area 85 100}
+		{energy 1.2}
+		{area 45 63}
 	}
 	{damage add blastwave	; anti-infantry
 		{energy 0.1}
-		{area 120 120}
+		{area 72 72}
 	}
 ;{damage fire
 ;	{radius 20}

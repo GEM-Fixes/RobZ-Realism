@@ -3,8 +3,8 @@
 	{inventory
 		{size 5 1}
 	}
-	("fg_minimum" args 3.5)
+	("fg_minimum" args 3.1)	; 2026-11-29: Type 5 75 mm HE 0.49 kg (MACE) -> 3.11 on the fg_minimum line; was 3.5 (field-gun copy)
 	("jap_he" args 0.78)
-	{mass 12}
+	{mass 9}	; 2026-11-29 (owner: "3 handle ALL weapon and ammo masses to the best of your ability"): complete round, as bullet75.japl.aphe [I]; was 12
 	{entity "shell_fg_75"}
 }

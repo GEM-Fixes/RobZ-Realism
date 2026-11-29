@@ -3,7 +3,7 @@
 	{inventory
 		{size 3 1}
 	}
-	("fg" args 1.8)
-	{mass 4}
+	("fg_minimum_low" args 1.8)	; 2026-11-29: 37 mm in the 20-57 mm tier (was "fg"); value kept (GoH 0.095 kg would give 2.1 on the fitted line: open)
+	{mass 1.31}	; 2026-11-29 (owner: "Correct wrong shell masses"): complete round, GoH base shell/bullet_37x257.fin.he; was 4
 	{entity "fin_shell_37x257r_fg"}
 }

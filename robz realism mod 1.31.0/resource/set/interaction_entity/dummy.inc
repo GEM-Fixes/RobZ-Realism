@@ -244,6 +244,7 @@
 		{delay 300 240 {hide 1}}
 	}
 	{on blast
+		{if min_energy 0.0002	; ring-energy guard 2026-11-29: canister rings (energy codes 0.000105-0.000195, dummy.inc canister_carrier_*) skip this handler: volumes off 3 s and five blood rolls per ring on a flesh part (review cost line). min_energy is strictly greater (eIA_If.cpp:406), the same line as the human.inc dispatcher; no new flag name (review R1)
 		{delay 0.01 {volumes disable bullet contact blast touch}}
 		{delay 3 {volumes enable bullet contact blast touch}}
 		{if rand 0.1 {spawn "ground_blood_big"}}
@@ -251,6 +252,9 @@
 		{if rand 0.15 {spawn "ground_blood01"}}
 		{if rand 0.1 {spawn "ground_blood02"}}
 		{if rand 0.1 {spawn "ground_blood03"}}
+			else stuff "canister"	; ALERT robz_ring_guard_sourced 2026-11-29 (owner: "1 yes", alerts that cost a small test or one timer per shot), notes/robz-script-alerts.md: rings have no source, so a canister-tagged blast of 0.0002 or less here is a ring that carries one. One test per weak blast; the guard's skip is unchanged
+			{con "ROBZ-ALERT robz_ring_guard_sourced: a canister-tagged blast of 0.0002 or less reached the ring-energy guard, in dummy.inc flesh part blast"}
+		}	; end of the ring-energy guard 2026-11-29
 	}
 	{on blast_hit
 		{if min_energy 0.3
@@ -296,12 +300,16 @@
 		{delay 25 15 {hide 10}}
 	}
 	{on blast_hit
+		{if min_energy 0.0002	; ring-energy guard 2026-11-29: canister rings (energy codes 0.000105-0.000195, dummy.inc canister_carrier_*) skip this handler: on a "small part" each ring below 0.5 gives an impulse up 3 dir 2, so debris jumps once per ring. min_energy is strictly greater (eIA_If.cpp:406), the same line as the human.inc dispatcher; no new flag name (review R1)
 		;		{con "blast small part"}
 		{if min_energy 0.5
 			{hide 1}
 			else
 			{impulse up 3 1 dir 2 1}
 		}
+			else stuff "canister"	; ALERT robz_ring_guard_sourced 2026-11-29 (owner: "1 yes", alerts that cost a small test or one timer per shot), notes/robz-script-alerts.md: rings have no source, so a canister-tagged blast of 0.0002 or less here is a ring that carries one. One test per weak blast; the guard's skip is unchanged
+			{con "ROBZ-ALERT robz_ring_guard_sourced: a canister-tagged blast of 0.0002 or less reached the ring-energy guard, in dummy.inc small part blast_hit"}
+		}	; end of the ring-energy guard 2026-11-29
 	}
 	{on bullet_hit
 		;		{con "bullet small part"}
@@ -336,11 +344,15 @@
 		{delay 2 {volumes enable bullet contact blast}}
 	}
 	{on blast_hit
+		{if min_energy 0.0002	; ring-energy guard 2026-11-29: canister rings (energy codes 0.000105-0.000195, dummy.inc canister_carrier_*) skip this handler: on a "medium part" each ring below 1.0 gives an impulse up 1 dir 2, so debris jumps once per ring. min_energy is strictly greater (eIA_If.cpp:406), the same line as the human.inc dispatcher; no new flag name (review R1)
 		{if min_energy 1.0
 			{hide 1}
 			else
 			{impulse up 1 1 dir 2 1}
 		}
+			else stuff "canister"	; ALERT robz_ring_guard_sourced 2026-11-29 (owner: "1 yes", alerts that cost a small test or one timer per shot), notes/robz-script-alerts.md: rings have no source, so a canister-tagged blast of 0.0002 or less here is a ring that carries one. One test per weak blast; the guard's skip is unchanged
+			{con "ROBZ-ALERT robz_ring_guard_sourced: a canister-tagged blast of 0.0002 or less reached the ring-energy guard, in dummy.inc medium part blast_hit"}
+		}	; end of the ring-energy guard 2026-11-29
 	}
 	{on bullet_hit
 		{if stuff "bullet"
@@ -436,6 +448,288 @@
 		{delay 0.1
 			{delete}
 		}
+	}
+}
+
+; ---------------------------------------------------------------- canister carriers, design C (canister build 2026-11-29)
+; Rings: ringcalc.js (E:\arsenal-tmp\wave1\canister\ringcalc.js); notes/robz-canister-study.md 12.3, 12.4 and "Built 2026-11-29".
+; The ball block "canister" above is the old dummy and is left as it was (no ammo uses it).
+; canister_carrier_37: 37 mm canister carrier (design C, 2026-11-29). Spawned by the tail fx canister_tail_37 of the
+; canister shell; flies the bore line at 100 m/s with no gravity and fires 19 timed rings of two layers. Each layer is a
+; blastwave of constant energy E = 0.0001 x (1 + p) inside r0 (r1 = r0 + 0.01 m); human.inc blast_hit reads p back and rolls
+; a kill with chance p. Ring k sits at d_k game m (t = d / 100); radii = 0.9..0.7 w inner, 1.6 w outer, w = 0.0875 x d;
+; chances = the real pattern at real d / 0.3917 (game range 78.3 m = real 200 m). Source: E:\arsenal-tmp\wave1\canister\ringcalc.js [I/T]
+{"canister_carrier_37"
+	{on spawn
+		{gravity 0}			; flies level (eIA_GameEntity.cpp:281-294) [T]
+		{delay 1.5	; ALERT robz_canister_carrier_not_deleted 2026-11-29 (owner: "1 yes", alerts that cost a small test or one timer per shot), notes/robz-script-alerts.md: the carrier deletes itself at 0.833 s (end delay below, and the tail's lifetime); this timer dies with it, so it runs only if the carrier still lives at 1.5 s. Alert only: no delete, nothing else changed
+			{con "ROBZ-ALERT robz_canister_carrier_not_deleted: canister_carrier_37 still alive 1.5 s after its spawn, past its 0.833 s end, in dummy.inc canister_carrier_37 on spawn"}
+		}
+		{delay 0.080		; ring 1: 8.0 m game = real 20.4 m
+			{blastwave c4 0.000195 r0 0.63 r1 0.64}	; inner 0.90 w, p 0.95
+			{blastwave c4 0.00013 r0 1.12 r1 1.13}	; outer 1.6 w, p 0.30
+		}
+		{delay 0.091		; ring 2: 9.1 m game = real 23.2 m
+			{blastwave c4 0.000195 r0 0.71 r1 0.72}	; inner 0.89 w, p 0.95
+			{blastwave c4 0.000135 r0 1.27 r1 1.28}	; outer 1.6 w, p 0.35
+		}
+		{delay 0.103		; ring 3: 10.3 m game = real 26.3 m
+			{blastwave c4 0.000195 r0 0.79 r1 0.80}	; inner 0.88 w, p 0.95
+			{blastwave c4 0.000145 r0 1.44 r1 1.45}	; outer 1.6 w, p 0.45
+		}
+		{delay 0.117		; ring 4: 11.7 m game = real 29.9 m
+			{blastwave c4 0.000195 r0 0.89 r1 0.90}	; inner 0.87 w, p 0.95
+			{blastwave c4 0.00014 r0 1.64 r1 1.65}	; outer 1.6 w, p 0.40
+		}
+		{delay 0.133		; ring 5: 13.3 m game = real 33.9 m
+			{blastwave c4 0.000185 r0 0.99 r1 1.00}	; inner 0.86 w, p 0.85
+			{blastwave c4 0.000145 r0 1.86 r1 1.87}	; outer 1.6 w, p 0.45
+		}
+		{delay 0.151		; ring 6: 15.1 m game = real 38.5 m
+			{blastwave c4 0.00018 r0 1.11 r1 1.12}	; inner 0.84 w, p 0.80
+			{blastwave c4 0.000135 r0 2.11 r1 2.12}	; outer 1.6 w, p 0.35
+		}
+		{delay 0.171		; ring 7: 17.1 m game = real 43.7 m
+			{blastwave c4 0.00018 r0 1.25 r1 1.26}	; inner 0.83 w, p 0.80
+			{blastwave c4 0.000135 r0 2.40 r1 2.41}	; outer 1.6 w, p 0.35
+		}
+		{delay 0.194		; ring 8: 19.4 m game = real 49.6 m
+			{blastwave c4 0.00017 r0 1.40 r1 1.41}	; inner 0.82 w, p 0.70
+			{blastwave c4 0.00013 r0 2.72 r1 2.73}	; outer 1.6 w, p 0.30
+		}
+		{delay 0.221		; ring 9: 22.1 m game = real 56.3 m
+			{blastwave c4 0.00017 r0 1.57 r1 1.58}	; inner 0.81 w, p 0.70
+			{blastwave c4 0.000125 r0 3.09 r1 3.10}	; outer 1.6 w, p 0.25
+		}
+		{delay 0.250		; ring 10: 25.0 m game = real 63.9 m
+			{blastwave c4 0.000165 r0 1.75 r1 1.76}	; inner 0.80 w, p 0.65
+			{blastwave c4 0.000125 r0 3.50 r1 3.51}	; outer 1.6 w, p 0.25
+		}
+		{delay 0.284		; ring 11: 28.4 m game = real 72.6 m
+			{blastwave c4 0.00016 r0 1.96 r1 1.97}	; inner 0.79 w, p 0.60
+			{blastwave c4 0.00012 r0 3.98 r1 3.99}	; outer 1.6 w, p 0.20
+		}
+		{delay 0.323		; ring 12: 32.3 m game = real 82.4 m
+			{blastwave c4 0.00015 r0 2.20 r1 2.21}	; inner 0.78 w, p 0.50
+			{blastwave c4 0.000115 r0 4.52 r1 4.53}	; outer 1.6 w, p 0.15
+		}
+		{delay 0.366		; ring 13: 36.6 m game = real 93.5 m
+			{blastwave c4 0.00014 r0 2.46 r1 2.47}	; inner 0.77 w, p 0.40
+			{blastwave c4 0.000115 r0 5.13 r1 5.14}	; outer 1.6 w, p 0.15
+		}
+		{delay 0.416		; ring 14: 41.6 m game = real 106.1 m
+			{blastwave c4 0.00013 r0 2.75 r1 2.76}	; inner 0.76 w, p 0.30
+			{blastwave c4 0.00011 r0 5.82 r1 5.83}	; outer 1.6 w, p 0.10
+		}
+		{delay 0.472		; ring 15: 47.2 m game = real 120.5 m
+			{blastwave c4 0.000125 r0 3.07 r1 3.08}	; inner 0.74 w, p 0.25
+			{blastwave c4 0.00011 r0 6.61 r1 6.62}	; outer 1.6 w, p 0.10
+		}
+		{delay 0.536		; ring 16: 53.6 m game = real 136.7 m
+			{blastwave c4 0.00012 r0 3.44 r1 3.45}	; inner 0.73 w, p 0.20
+			{blastwave c4 0.000105 r0 7.50 r1 7.51}	; outer 1.6 w, p 0.05
+		}
+		{delay 0.608		; ring 17: 60.8 m game = real 155.2 m
+			{blastwave c4 0.00012 r0 3.84 r1 3.85}	; inner 0.72 w, p 0.20
+			{blastwave c4 0.000105 r0 8.51 r1 8.52}	; outer 1.6 w, p 0.05
+		}
+		{delay 0.690		; ring 18: 69.0 m game = real 176.2 m
+			{blastwave c4 0.00011 r0 4.29 r1 4.30}	; inner 0.71 w, p 0.10
+			{blastwave c4 0.000105 r0 9.66 r1 9.67}	; outer 1.6 w, p 0.05
+		}
+		{delay 0.783		; ring 19: 78.3 m game = real 200.0 m
+			{blastwave c4 0.00011 r0 4.80 r1 4.81}	; inner 0.70 w, p 0.10
+			{blastwave c4 0.000105 r0 10.97 r1 10.98}	; outer 1.6 w, p 0.05
+		}
+		{delay 0.833		; end of the scaled range + 0.05 s
+			{delete}
+		}
+	}
+	{on contact			; a wall, sandbag, vehicle, gun or tree (collider "stuff"): the rest of the pattern is stopped
+		{delete}
+	}
+	{on ground_hit
+		{delete}
+	}
+}
+
+; canister_carrier_45: 45 mm canister carrier (design C, 2026-11-29). Spawned by the tail fx canister_tail_45 of the
+; canister shell; flies the bore line at 100 m/s with no gravity and fires 18 timed rings of two layers. Each layer is a
+; blastwave of constant energy E = 0.0001 x (1 + p) inside r0 (r1 = r0 + 0.01 m); human.inc blast_hit reads p back and rolls
+; a kill with chance p. Ring k sits at d_k game m (t = d / 100); radii = 0.9..0.7 w inner, 1.6 w outer, w = 0.0965 x d;
+; chances = the real pattern at real d / 0.3467 (game range 86.7 m = real 250 m). Source: E:\arsenal-tmp\wave1\canister\ringcalc.js [I/T]
+{"canister_carrier_45"
+	{on spawn
+		{gravity 0}			; flies level (eIA_GameEntity.cpp:281-294) [T]
+		{delay 1.5	; ALERT robz_canister_carrier_not_deleted 2026-11-29 (owner: "1 yes", alerts that cost a small test or one timer per shot), notes/robz-script-alerts.md: the carrier deletes itself at 0.917 s (end delay below, and the tail's lifetime); this timer dies with it, so it runs only if the carrier still lives at 1.5 s. Alert only: no delete, nothing else changed
+			{con "ROBZ-ALERT robz_canister_carrier_not_deleted: canister_carrier_45 still alive 1.5 s after its spawn, past its 0.917 s end, in dummy.inc canister_carrier_45 on spawn"}
+		}
+		{delay 0.080		; ring 1: 8.0 m game = real 23.1 m
+			{blastwave c4 0.000195 r0 0.69 r1 0.70}	; inner 0.90 w, p 0.95
+			{blastwave c4 0.00015 r0 1.24 r1 1.25}	; outer 1.6 w, p 0.50
+		}
+		{delay 0.092		; ring 2: 9.2 m game = real 26.5 m
+			{blastwave c4 0.000195 r0 0.79 r1 0.80}	; inner 0.89 w, p 0.95
+			{blastwave c4 0.00013 r0 1.42 r1 1.43}	; outer 1.6 w, p 0.30
+		}
+		{delay 0.106		; ring 3: 10.6 m game = real 30.5 m
+			{blastwave c4 0.00019 r0 0.90 r1 0.91}	; inner 0.88 w, p 0.90
+			{blastwave c4 0.00015 r0 1.63 r1 1.64}	; outer 1.6 w, p 0.50
+		}
+		{delay 0.122		; ring 4: 12.2 m game = real 35.1 m
+			{blastwave c4 0.000185 r0 1.02 r1 1.03}	; inner 0.86 w, p 0.85
+			{blastwave c4 0.000135 r0 1.88 r1 1.89}	; outer 1.6 w, p 0.35
+		}
+		{delay 0.140		; ring 5: 14.0 m game = real 40.4 m
+			{blastwave c4 0.00018 r0 1.15 r1 1.16}	; inner 0.85 w, p 0.80
+			{blastwave c4 0.00013 r0 2.16 r1 2.17}	; outer 1.6 w, p 0.30
+		}
+		{delay 0.161		; ring 6: 16.1 m game = real 46.5 m
+			{blastwave c4 0.00017 r0 1.31 r1 1.32}	; inner 0.84 w, p 0.70
+			{blastwave c4 0.000135 r0 2.49 r1 2.50}	; outer 1.6 w, p 0.35
+		}
+		{delay 0.185		; ring 7: 18.5 m game = real 53.5 m
+			{blastwave c4 0.000165 r0 1.48 r1 1.49}	; inner 0.83 w, p 0.65
+			{blastwave c4 0.000125 r0 2.86 r1 2.87}	; outer 1.6 w, p 0.25
+		}
+		{delay 0.213		; ring 8: 21.3 m game = real 61.6 m
+			{blastwave c4 0.000155 r0 1.68 r1 1.69}	; inner 0.82 w, p 0.55
+			{blastwave c4 0.000125 r0 3.29 r1 3.30}	; outer 1.6 w, p 0.25
+		}
+		{delay 0.245		; ring 9: 24.5 m game = real 70.8 m
+			{blastwave c4 0.00015 r0 1.91 r1 1.92}	; inner 0.81 w, p 0.50
+			{blastwave c4 0.000115 r0 3.79 r1 3.80}	; outer 1.6 w, p 0.15
+		}
+		{delay 0.282		; ring 10: 28.2 m game = real 81.5 m
+			{blastwave c4 0.00015 r0 2.16 r1 2.17}	; inner 0.79 w, p 0.50
+			{blastwave c4 0.000115 r0 4.36 r1 4.37}	; outer 1.6 w, p 0.15
+		}
+		{delay 0.325		; ring 11: 32.5 m game = real 93.7 m
+			{blastwave c4 0.00014 r0 2.45 r1 2.46}	; inner 0.78 w, p 0.40
+			{blastwave c4 0.00011 r0 5.02 r1 5.03}	; outer 1.6 w, p 0.10
+		}
+		{delay 0.374		; ring 12: 37.4 m game = real 107.8 m
+			{blastwave c4 0.00013 r0 2.78 r1 2.79}	; inner 0.77 w, p 0.30
+			{blastwave c4 0.00011 r0 5.77 r1 5.78}	; outer 1.6 w, p 0.10
+		}
+		{delay 0.430		; ring 13: 43.0 m game = real 124.1 m
+			{blastwave c4 0.00012 r0 3.15 r1 3.16}	; inner 0.76 w, p 0.20
+			{blastwave c4 0.00011 r0 6.64 r1 6.65}	; outer 1.6 w, p 0.10
+		}
+		{delay 0.495		; ring 14: 49.5 m game = real 142.7 m
+			{blastwave c4 0.000115 r0 3.57 r1 3.58}	; inner 0.75 w, p 0.15
+			{blastwave c4 0.000105 r0 7.64 r1 7.65}	; outer 1.6 w, p 0.05
+		}
+		{delay 0.569		; ring 15: 56.9 m game = real 164.2 m
+			{blastwave c4 0.000115 r0 4.04 r1 4.05}	; inner 0.74 w, p 0.15
+			{blastwave c4 0.000105 r0 8.79 r1 8.80}	; outer 1.6 w, p 0.05
+		}
+		{delay 0.655		; ring 16: 65.5 m game = real 188.9 m
+			{blastwave c4 0.00011 r0 4.57 r1 4.58}	; inner 0.72 w, p 0.10
+		}
+		{delay 0.753		; ring 17: 75.3 m game = real 217.3 m
+			{blastwave c4 0.00011 r0 5.17 r1 5.18}	; inner 0.71 w, p 0.10
+			{blastwave c4 0.000105 r0 11.63 r1 11.64}	; outer 1.6 w, p 0.05
+		}
+		{delay 0.867		; ring 18: 86.7 m game = real 250.0 m
+			{blastwave c4 0.000105 r0 5.85 r1 5.86}	; inner 0.70 w, p 0.05
+		}
+		{delay 0.917		; end of the scaled range + 0.05 s
+			{delete}
+		}
+	}
+	{on contact			; a wall, sandbag, vehicle, gun or tree (collider "stuff"): the rest of the pattern is stopped
+		{delete}
+	}
+	{on ground_hit
+		{delete}
+	}
+}
+
+; canister_carrier_76: 76 mm canister carrier (design C, 2026-11-29). Spawned by the tail fx canister_tail_76 of the
+; canister shell; flies the bore line at 100 m/s with no gravity and fires 16 timed rings of two layers. Each layer is a
+; blastwave of constant energy E = 0.0001 x (1 + p) inside r0 (r1 = r0 + 0.01 m); human.inc blast_hit reads p back and rolls
+; a kill with chance p. Ring k sits at d_k game m (t = d / 100); radii = 0.9..0.7 w inner, 1.6 w outer, w = 0.116 x d;
+; chances = the real pattern at real d / 0.3167 (game range 95.0 m = real 300 m). Source: E:\arsenal-tmp\wave1\canister\ringcalc.js [I/T]
+{"canister_carrier_76"
+	{on spawn
+		{gravity 0}			; flies level (eIA_GameEntity.cpp:281-294) [T]
+		{delay 1.5	; ALERT robz_canister_carrier_not_deleted 2026-11-29 (owner: "1 yes", alerts that cost a small test or one timer per shot), notes/robz-script-alerts.md: the carrier deletes itself at 1.000 s (end delay below, and the tail's lifetime); this timer dies with it, so it runs only if the carrier still lives at 1.5 s. Alert only: no delete, nothing else changed
+			{con "ROBZ-ALERT robz_canister_carrier_not_deleted: canister_carrier_76 still alive 1.5 s after its spawn, past its 1.000 s end, in dummy.inc canister_carrier_76 on spawn"}
+		}
+		{delay 0.080		; ring 1: 8.0 m game = real 25.3 m
+			{blastwave c4 0.000195 r0 0.84 r1 0.85}	; inner 0.90 w, p 0.95
+			{blastwave c4 0.00015 r0 1.48 r1 1.49}	; outer 1.6 w, p 0.50
+		}
+		{delay 0.094		; ring 2: 9.4 m game = real 29.8 m
+			{blastwave c4 0.000195 r0 0.97 r1 0.98}	; inner 0.89 w, p 0.95
+			{blastwave c4 0.00013 r0 1.75 r1 1.76}	; outer 1.6 w, p 0.30
+		}
+		{delay 0.111		; ring 3: 11.1 m game = real 35.1 m
+			{blastwave c4 0.000195 r0 1.13 r1 1.14}	; inner 0.87 w, p 0.95
+			{blastwave c4 0.00015 r0 2.07 r1 2.08}	; outer 1.6 w, p 0.50
+		}
+		{delay 0.131		; ring 4: 13.1 m game = real 41.4 m
+			{blastwave c4 0.000195 r0 1.31 r1 1.32}	; inner 0.86 w, p 0.95
+			{blastwave c4 0.000145 r0 2.44 r1 2.45}	; outer 1.6 w, p 0.45
+		}
+		{delay 0.155		; ring 5: 15.5 m game = real 48.9 m
+			{blastwave c4 0.00019 r0 1.52 r1 1.53}	; inner 0.85 w, p 0.90
+			{blastwave c4 0.00014 r0 2.87 r1 2.88}	; outer 1.6 w, p 0.40
+		}
+		{delay 0.183		; ring 6: 18.3 m game = real 57.6 m
+			{blastwave c4 0.000185 r0 1.76 r1 1.77}	; inner 0.83 w, p 0.85
+			{blastwave c4 0.00014 r0 3.39 r1 3.40}	; outer 1.6 w, p 0.40
+		}
+		{delay 0.215		; ring 7: 21.5 m game = real 68.0 m
+			{blastwave c4 0.00018 r0 2.05 r1 2.06}	; inner 0.82 w, p 0.80
+			{blastwave c4 0.000135 r0 4.00 r1 4.01}	; outer 1.6 w, p 0.35
+		}
+		{delay 0.254		; ring 8: 25.4 m game = real 80.2 m
+			{blastwave c4 0.000175 r0 2.38 r1 2.39}	; inner 0.81 w, p 0.75
+			{blastwave c4 0.00013 r0 4.71 r1 4.72}	; outer 1.6 w, p 0.30
+		}
+		{delay 0.299		; ring 9: 29.9 m game = real 94.5 m
+			{blastwave c4 0.000175 r0 2.76 r1 2.77}	; inner 0.79 w, p 0.75
+			{blastwave c4 0.000125 r0 5.56 r1 5.57}	; outer 1.6 w, p 0.25
+		}
+		{delay 0.353		; ring 10: 35.3 m game = real 111.5 m
+			{blastwave c4 0.000165 r0 3.19 r1 3.20}	; inner 0.78 w, p 0.65
+			{blastwave c4 0.00012 r0 6.55 r1 6.56}	; outer 1.6 w, p 0.20
+		}
+		{delay 0.416		; ring 11: 41.6 m game = real 131.5 m
+			{blastwave c4 0.00015 r0 3.70 r1 3.71}	; inner 0.77 w, p 0.50
+			{blastwave c4 0.000115 r0 7.73 r1 7.74}	; outer 1.6 w, p 0.15
+		}
+		{delay 0.491		; ring 12: 49.1 m game = real 155.1 m
+			{blastwave c4 0.00014 r0 4.29 r1 4.30}	; inner 0.75 w, p 0.40
+			{blastwave c4 0.00011 r0 9.11 r1 9.12}	; outer 1.6 w, p 0.10
+		}
+		{delay 0.579		; ring 13: 57.9 m game = real 182.9 m
+			{blastwave c4 0.00013 r0 4.97 r1 4.98}	; inner 0.74 w, p 0.30
+			{blastwave c4 0.00011 r0 10.75 r1 10.76}	; outer 1.6 w, p 0.10
+		}
+		{delay 0.683		; ring 14: 68.3 m game = real 215.7 m
+			{blastwave c4 0.000125 r0 5.76 r1 5.77}	; inner 0.73 w, p 0.25
+			{blastwave c4 0.000105 r0 12.68 r1 12.69}	; outer 1.6 w, p 0.05
+		}
+		{delay 0.806		; ring 15: 80.6 m game = real 254.4 m
+			{blastwave c4 0.000115 r0 6.67 r1 6.68}	; inner 0.71 w, p 0.15
+			{blastwave c4 0.000105 r0 14.95 r1 14.96}	; outer 1.6 w, p 0.05
+		}
+		{delay 0.950		; ring 16: 95.0 m game = real 300.0 m
+			{blastwave c4 0.00011 r0 7.71 r1 7.72}	; inner 0.70 w, p 0.10
+			{blastwave c4 0.000105 r0 17.63 r1 17.64}	; outer 1.6 w, p 0.05
+		}
+		{delay 1.000		; end of the scaled range + 0.05 s
+			{delete}
+		}
+	}
+	{on contact			; a wall, sandbag, vehicle, gun or tree (collider "stuff"): the rest of the pattern is stopped
+		{delete}
+	}
+	{on ground_hit
+		{delete}
 	}
 }
 

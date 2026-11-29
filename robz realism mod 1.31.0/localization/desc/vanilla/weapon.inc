@@ -134,8 +134,6 @@
 {"svt40" "SVT-40"}
 ; [vanilla] stuff reactive/t4_20cm.weapon | takes 20cm_rocket
 {"t4_20cm" "200mm Type 4 rocket"}
-; [vanilla] stuff reactive/t4_30cm.weapon | takes 30cm_rocket
-{"t4_30cm" "300mm Type 4 rocket"}
 ; [vanilla] no stuff file gives this key
 {"t94" "Type 94"}
 ; [vanilla] stuff smg/thompson_m1928 | takes pistol

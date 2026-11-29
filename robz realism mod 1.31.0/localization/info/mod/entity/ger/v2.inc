@@ -2,6 +2,8 @@
 ; mod part, buy-list order (units read order); above each key: [new|changed] card, cost, contents, tags, units file:line, notes
 ; -- group c3 --
 ; [new] card "2cm_flak38" cost 200 lvl 1 | soldiers vehicle_supporter x2 | tags 44 45 43 42 41 | units/ger/vehicles_44.set:32
+; [new] card "pak36_41" cost 125 lvl 1 | soldiers vehicle_supporter x2 | tags 41 | units/ger/vehicles_41.set:34 | copy of pak36 (rounds-axis X7, 2026-11-29)
+{"pak36_41" "The PaK 36 is a small-calibre anti-tank gun, effective against the most common light tanks but inadequate against Allied medium and heavy tanks."}
 {"2cm_flak38" "The FlaK 38 is Germany's most numerous light anti-aircraft gun and devastating against infantry and light targets. It lacks the fire rate and payload to be effective against aircraft."}
 ; -- group c4 --
 ; [new] card "2cm_flakvierling38" cost 250 lvl 1 | soldiers vehicle_supporter x4 | tags 44 45 43 42 41 | units/ger/vehicles_44.set:34

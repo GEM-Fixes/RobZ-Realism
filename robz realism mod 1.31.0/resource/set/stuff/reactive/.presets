@@ -18,6 +18,7 @@
 ; 150mm type 97 = 4.07kg	7.9	9,03 - 14,19	fg_med
 ; 200mm rocket = 16,2kg		25	19,25- 28,5	custom			12,5	 7,4 - 12,5
 ; 300mm rocket = ~30kg?		35	26,0 - 36,0	custom			16,0	10,0 - 17,0
+; 2026-11-29: data departs from rows 120mm F-843 (6.8 for 2.789 kg), 200mm rocket (27.5 / 12.4 for 16.2 kg, cube root from the 28cm row), 300mm rocket (Ha-To 40 / 18 for 50 kg)
 
 ; ---- design table (author, "tings to do.txt" lines 678-691): rocket fillers: kg, fg value, damage distances, fg define, mid/max damage and distances, copied as written ----
 ;rocket damage overall less than compareable shells due to less "material" for fragments
@@ -34,6 +35,7 @@
 ; 				1,2	20,0 -  30,0
 ; 32cm wurfköpr MF1 50 = 39,8kg	25	1,5  -  4,0	custom			15,5	  4,0 - 8,0
 ; 				1,2	12,0 -  18,0
+; 2026-11-29: data departs from rows 82-mm M-8 (bm8 3.5 for 0.64 kg), 4.5-in M8 (5.9, M8A3 2.31 kg), M-31 (33.3 / 15, cube root from the 28cm row), 28cm (1.2 ring 25-35), 32cm MF1 50 (burster 1.2 @4-8 only)
 
 ; fg_v2: HE blast: blastwave damage layers (anti-tank, anti-personnel) scaled by the filler value
 ;   args 0 (positional %0) - filler value (explosive energy): anti-tank energy and anti-personnel area scale with it

@@ -59,6 +59,7 @@
 
 			{item "bullet75" "gers" "apc" "ammo" 2 {max 50}{value 3}}
 			{item "bullet75" "gers" "fg" "ammo" 2 {max 50}{value 3}}
+			{item "bullet75" "gers" "sm" "ammo" 1 {max 6}{value 3}}	; 2026-11-29 (rounds-axis-2): KwK 37 smoke
 
 			{item "bullet75" "ger" "apcbc" "ammo" 2 {max 50}{value 4}}
 			{item "bullet75" "ger" "fg" "ammo" 2 {max 50}{value 4}}
@@ -928,6 +929,7 @@
 
 			{item "bullet37" "us" "ap" "ammo" 3 {max 100}{value 3}}
 			{item "bullet37" "us" "fg" "ammo" 3 {max 100}{value 3}}
+			{item "bullet37" "us" "canister" "ammo" 1 {max 10}{value 3}}	; canister round, few per load (study 10) (canister build 2026-11-29)
 
 			{item "bullet57" "us-eng" "us" "ap" "ammo" 3 {max 100}{value 3}}
 			{item "bullet57" "us-eng" "us" "apcbc" "ammo" 3 {max 100}{value 3}}
@@ -1045,6 +1047,7 @@
 
 			{item "bullet37" "us" "ap" "ammo" 3 {max 10}{value 3}}
 			{item "bullet37" "us" "fg" "ammo" 3 {max 10}{value 3}}
+			{item "bullet37" "us" "canister" "ammo" 1 {max 2}{value 3}}	; canister round, few per load (study 10) (canister build 2026-11-29)
 
 			{item "bullet57" "us" "ap" "ammo" 3 {max 8}{value 3}}
 			{item "bullet57" "us" "apcbc" "ammo" 3 {max 8}{value 3}}
@@ -1131,6 +1134,7 @@
 			{item "hmgun" "inc" "ammo" 30 {max 800}{value 2}}
 			{item "bullet37" "us" "ap" "ammo" 3 {max 100}{value 3}}
 			{item "bullet37" "us" "fg" "ammo" 3 {max 100}{value 3}}
+			{item "bullet37" "us" "canister" "ammo" 1 {max 10}{value 3}}	; canister round, few per load (study 10) (canister build 2026-11-29)
 		}
 		{radius 			10}		;resupply radius in meter
 		{resupplyPeriod 	5}		;resupply period in seconds
@@ -1184,6 +1188,7 @@
 			{item "hmgun" "inc" "ammo" 30 {max 800}{value 2}}
 			{item "bullet37" "us" "ap" "ammo" 3 {max 10}{value 3}}
 			{item "bullet37" "us" "fg" "ammo" 3 {max 10}{value 3}}
+			{item "bullet37" "us" "canister" "ammo" 1 {max 2}{value 3}}	; canister round, few per load (study 10) (canister build 2026-11-29)
 		}
 		{radius 			8}		;resupply radius in meter
 		{resupplyPeriod 	5}		;resupply period in seconds
@@ -1279,6 +1284,10 @@
 			{item "bullet76" "us" "ap" "ammo" 1 {max 7}{value 1}}
 			{item "bullet76" "us" "apcbc" "ammo" 1 {max 7}{value 1}}
 			{item "bullet76" "us" "fg" "ammo" 1 {max 7}{value 1}}
+			; 2026-11-29 (merge): the towed 3-inch M5 (np_m5cannon) now carries the 3-inch family; same counts as the 76 mm M1 rows
+			{item "bullet76" "us3inch" "ap" "ammo" 1 {max 7}{value 1}}
+			{item "bullet76" "us3inch" "apcbc" "ammo" 1 {max 7}{value 1}}
+			{item "bullet76" "us3inch" "fg" "ammo" 1 {max 7}{value 1}}
 		}
 		{radius 			6}		;resupply radius in meter
 		{resupplyPeriod 	5}		;resupply period in seconds
@@ -1332,6 +1341,7 @@
 			{item "hmgun" "inc" "ammo" 30 {max 800}{value 2}}
 			{item "bullet37" "us" "ap" "ammo" 3 {max 10}{value 3}}
 			{item "bullet37" "us" "fg" "ammo" 3 {max 10}{value 3}}
+			{item "bullet37" "us" "canister" "ammo" 1 {max 2}{value 3}}	; canister round, few per load (study 10) (canister build 2026-11-29)
 		}
 		{radius 			6}		;resupply radius in meter
 		{resupplyPeriod 	5}		;resupply period in seconds
@@ -1399,6 +1409,8 @@
 
 			{item "bullet40" "eng" "ap" "ammo" 3 {max 100}{value 3}}
 			{item "bullet40" "eng" "apcbc" "ammo" 3 {max 100}{value 3}}
+			{item "bullet40lj" "eng" "apcr" "ammo" 3 {max 100}{value 3}}	; Littlejohn APSV, as the APCBC line (rounds audit 2026-11-29)
+			{item "bullet40" "eng" "fg" "ammo" 3 {max 100}{value 3}}	; 2-pdr HE, as the APCBC line (rounds audit N5 2026-11-29)
 
 			{item "bullet57" "us-eng" "eng" "ap" "ammo" 3 {max 100}{value 3}}
 			{item "bullet57" "us-eng" "eng" "apc" "ammo" 3 {max 100}{value 3}}
@@ -1430,10 +1442,12 @@
 			{item "bullet88" "eng" "ap" "ammo" 2 {max 30}{value 5}}
 			{item "bullet88" "eng" "fg" "ammo" 2 {max 30}{value 5}}
 
-			{item "bullet94" "eng" "apcbc" "ammo" 2 {max 40}{value 6}}
+			{item "bullet94" "eng" "ap" "ammo" 1 {max 20}{value 6}}	; 2026-11-29 (merge, owner "3.7-inch APCBC to solid and semi then"): was apcbc 2 {max 40}, split shot / SAP
+			{item "bullet94" "eng" "aphe" "ammo" 1 {max 20}{value 6}}	; 2026-11-29 (merge, owner "3.7-inch APCBC to solid and semi then"): SAP
 			{item "bullet94" "eng" "fg" "ammo" 2 {max 40}{value 6}}
 
 			{item "bullet95" "eng" "fg" "ammo" 2 {max 40}{value 6}}
+			{item "bullet95" "eng" "sm" "ammo" 2 {max 40}{value 6}}	; 95 mm smoke, as the HE line (rounds audit N4 2026-11-29)
 			;
 			{item "bullet105" "us" "fg" "ammo" 1 {max 45}{value 6}}
 			{item "bullet114" "eng" "fg" "ammo" 1 {max 8}{value 10}}
@@ -1518,6 +1532,8 @@
 
 			{item "bullet40" "eng" "ap" "ammo" 3 {max 10}{value 3}}
 			{item "bullet40" "eng" "apcbc" "ammo" 3 {max 10}{value 3}}
+			{item "bullet40lj" "eng" "apcr" "ammo" 3 {max 10}{value 3}}	; Littlejohn APSV, as the APCBC line (rounds audit 2026-11-29)
+			{item "bullet40" "eng" "fg" "ammo" 3 {max 10}{value 3}}	; 2-pdr HE, as the APCBC line (rounds audit N5 2026-11-29)
 
 			{item "bullet57" "us-eng" "eng" "ap" "ammo" 3 {max 8}{value 3}}
 			{item "bullet57" "us-eng" "eng" "apc" "ammo" 3 {max 8}{value 3}}
@@ -1549,10 +1565,12 @@
 			{item "bullet88" "eng" "ap" "ammo" 2 {max 7}{value 5}}
 			{item "bullet88" "eng" "fg" "ammo" 2 {max 7}{value 5}}
 
-			{item "bullet94" "eng" "apcbc" "ammo" 2 {max 7}{value 6}}
+			{item "bullet94" "eng" "ap" "ammo" 1 {max 4}{value 6}}	; 2026-11-29 (merge, owner "3.7-inch APCBC to solid and semi then"): was apcbc 2 {max 7}, split shot / SAP
+			{item "bullet94" "eng" "aphe" "ammo" 1 {max 3}{value 6}}	; 2026-11-29 (merge, owner "3.7-inch APCBC to solid and semi then"): SAP
 			{item "bullet94" "eng" "fg" "ammo" 2 {max 7}{value 6}}
 
 			{item "bullet95" "eng" "fg" "ammo" 2 {max 7}{value 6}}
+			{item "bullet95" "eng" "sm" "ammo" 2 {max 7}{value 6}}	; 95 mm smoke, as the HE line (rounds audit N4 2026-11-29)
 			;
 			{item "bullet105" "us" "fg" "ammo" 1 {max 6}{value 6}}
 			{item "bullet114" "eng" "fg" "ammo" 1 {max 6}{value 10}}
@@ -1614,6 +1632,8 @@
 			{item "mortar81" "eng" "sm" "ammo" 2 {max 100}{value 3}}
 			{item "bullet40" "eng" "ap" "ammo" 3 {max 100}{value 3}}
 			{item "bullet40" "eng" "apcbc" "ammo" 3 {max 100}{value 3}}
+			{item "bullet40lj" "eng" "apcr" "ammo" 3 {max 100}{value 3}}	; Littlejohn APSV, as the APCBC line (rounds audit 2026-11-29)
+			{item "bullet40" "eng" "fg" "ammo" 3 {max 100}{value 3}}	; 2-pdr HE, as the APCBC line (rounds audit N5 2026-11-29)
 		}
 		{radius 			10}		;resupply radius in meter
 		{resupplyPeriod 	5}		;resupply period in seconds
@@ -1663,6 +1683,8 @@
 			{item "mortar81" "eng" "sm" "ammo" 2 {max 10}{value 3}}
 			{item "bullet40" "eng" "ap" "ammo" 3 {max 10}{value 3}}
 			{item "bullet40" "eng" "apcbc" "ammo" 3 {max 10}{value 3}}
+			{item "bullet40lj" "eng" "apcr" "ammo" 3 {max 10}{value 3}}	; Littlejohn APSV, as the APCBC line (rounds audit 2026-11-29)
+			{item "bullet40" "eng" "fg" "ammo" 3 {max 10}{value 3}}	; 2-pdr HE, as the APCBC line (rounds audit N5 2026-11-29)
 		}
 		{radius 			8}		;resupply radius in meter
 		{resupplyPeriod 	5}		;resupply period in seconds
@@ -1806,6 +1828,8 @@
 			{item "mortar81" "eng" "sm" "ammo" 2 {max 10}{value 3}}
 			{item "bullet40" "eng" "ap" "ammo" 3 {max 10}{value 3}}
 			{item "bullet40" "eng" "apcbc" "ammo" 3 {max 10}{value 3}}
+			{item "bullet40lj" "eng" "apcr" "ammo" 3 {max 10}{value 3}}	; Littlejohn APSV, as the APCBC line (rounds audit 2026-11-29)
+			{item "bullet40" "eng" "fg" "ammo" 3 {max 10}{value 3}}	; 2-pdr HE, as the APCBC line (rounds audit N5 2026-11-29)
 		}
 		{radius 			6}		;resupply radius in meter
 		{resupplyPeriod 	5}		;resupply period in seconds
@@ -1862,6 +1886,7 @@
 
 			{item "bullet45" "rus" "aphebc" "ammo" 3 {max 100}{value 3}}
 			{item "bullet45" "rus" "fg" "ammo" 3 {max 100}{value 3}}
+			{item "bullet45" "rus" "canister" "ammo" 1 {max 10}{value 3}}	; canister round, few per load (study 10) (canister build 2026-11-29)
 
 			{item "bullet57" "rus" "aphebc" "ammo" 3 {max 100}{value 3}}
 			{item "bullet57" "rus" "fg" "ammo" 3 {max 100}{value 3}}
@@ -1870,6 +1895,8 @@
 			{item "bullet76" "rus" "br350b" "ammo" 2 {max 50}{value 4}}
 			{item "bullet76" "rus" "br350sp" "ammo" 2 {max 50}{value 4}}
 			{item "bullet76" "rus" "fg" "ammo" 2 {max 64}{value 4}}
+			{item "bullet76" "rusreg" "fg" "ammo" 2 {max 64}{value 4}}	; 2026-11-29 (merge, owner "it probably had its own rounds check goh"): regimental round of 76mm_kt26 / 76mm_m43, as the row above
+			{item "bullet76" "rus" "canister" "ammo" 1 {max 10}{value 4}}	; canister round, few per load (study 10) (canister build 2026-11-29)
 
 			{item "bullet85" "rus" "aphe" "ammo" 2 {max 50}{value 5}}
 			{item "bullet85" "rus" "aphebc" "ammo" 2 {max 50}{value 5}}
@@ -1931,6 +1958,7 @@
 			{item "bullet76" "rus" "wp" "ammo" 1 {max 10}{value 7}}
 			{item "bullet76" "rus" "apcr" "ammo" 1 {max 10}{value 6}}
 			{item "bullet76" "rus" "heat" "ammo" 1 {max 10}{value 6}}
+			{item "bullet76" "rusreg" "heat" "ammo" 1 {max 10}{value 6}}	; 2026-11-29 (merge, owner "it probably had its own rounds check goh"): regimental round of 76mm_kt26 / 76mm_m43, as the row above
 
 			{item "bullet85" "rus" "apcr" "ammo" 1 {max 10}{value 7}}
 
@@ -1970,6 +1998,7 @@
 
 			{item "bullet45" "rus" "aphebc" "ammo" 3 {max 10}{value 3}}
 			{item "bullet45" "rus" "fg" "ammo" 3 {max 10}{value 3}}
+			{item "bullet45" "rus" "canister" "ammo" 1 {max 2}{value 3}}	; canister round, few per load (study 10) (canister build 2026-11-29)
 
 			{item "bullet57" "rus" "aphebc" "ammo" 3 {max 8}{value 3}}
 			{item "bullet57" "rus" "fg" "ammo" 3 {max 8}{value 3}}
@@ -1978,6 +2007,8 @@
 			{item "bullet76" "rus" "br350b" "ammo" 2 {max 7}{value 4}}
 			{item "bullet76" "rus" "br350sp" "ammo" 2 {max 7}{value 4}}
 			{item "bullet76" "rus" "fg" "ammo" 2 {max 7}{value 4}}
+			{item "bullet76" "rusreg" "fg" "ammo" 2 {max 7}{value 4}}	; 2026-11-29 (merge, owner "it probably had its own rounds check goh"): regimental round of 76mm_kt26 / 76mm_m43, as the row above
+			{item "bullet76" "rus" "canister" "ammo" 1 {max 2}{value 4}}	; canister round, few per load (study 10) (canister build 2026-11-29)
 
 			{item "bullet85" "rus" "aphe" "ammo" 2 {max 7}{value 5}}
 			{item "bullet85" "rus" "aphebc" "ammo" 2 {max 7}{value 5}}
@@ -2052,6 +2083,7 @@
 			{item "dshk_belt" "ap" "ammo" 30 {max 300}{value 2}}
 			{item "bullet45" "rus" "aphebc" "ammo" 3 {max 100}{value 3}}
 			{item "bullet45" "rus" "fg" "ammo" 3 {max 100}{value 3}}
+			{item "bullet45" "rus" "canister" "ammo" 1 {max 10}{value 3}}	; canister round, few per load (study 10) (canister build 2026-11-29)
 		}
 		{radius 			10}		;resupply radius in meter
 		{resupplyPeriod 	5}		;resupply period in seconds
@@ -2095,6 +2127,7 @@
 			{item "dshk_belt" "ap" "ammo" 30 {max 300}{value 2}}
 			{item "bullet45" "rus" "aphebc" "ammo" 3 {max 10}{value 3}}
 			{item "bullet45" "rus" "fg" "ammo" 3 {max 10}{value 3}}
+			{item "bullet45" "rus" "canister" "ammo" 1 {max 2}{value 3}}	; canister round, few per load (study 10) (canister build 2026-11-29)
 		}
 		{radius 			8}		;resupply radius in meter
 		{resupplyPeriod 	5}		;resupply period in seconds
@@ -2179,6 +2212,7 @@
 			{item "dshk_belt" "ap" "ammo" 30 {max 300}{value 2}}
 			{item "bullet45" "rus" "aphebc" "ammo" 3 {max 10}{value 3}}
 			{item "bullet45" "rus" "fg" "ammo" 3 {max 10}{value 3}}
+			{item "bullet45" "rus" "canister" "ammo" 1 {max 2}{value 3}}	; canister round, few per load (study 10) (canister build 2026-11-29)
 		}
 		{radius 			6}		;resupply radius in meter
 		{resupplyPeriod 	5}		;resupply period in seconds
@@ -2264,6 +2298,7 @@
 			{item "bullet76" "rus" "br350b" "ammo" 2 {max 50}{value 4}}
 			{item "bullet76" "rus" "br350sp" "ammo" 2 {max 50}{value 4}}
 			{item "bullet76" "rus" "fg" "ammo" 2 {max 64}{value 4}}
+			{item "bullet76" "rusreg" "fg" "ammo" 2 {max 64}{value 4}}	; 2026-11-29 (merge, owner "it probably had its own rounds check goh"): regimental round of 76mm_kt26 / 76mm_m43, as the row above
 
 			{item "bullet600" "60cm_light" "ammo" 1 {max 30}{value 75}}
 			{item "bullet600" "60cm_heavy" "ammo" 1 {max 30}{value 100}}
@@ -2356,6 +2391,7 @@
 			{item "bullet76" "rus" "br350b" "ammo" 2 {max 50}{value 4}}
 			{item "bullet76" "rus" "br350sp" "ammo" 2 {max 50}{value 4}}
 			{item "bullet76" "rus" "fg" "ammo" 2 {max 64}{value 4}}
+			{item "bullet76" "rusreg" "fg" "ammo" 2 {max 64}{value 4}}	; 2026-11-29 (merge, owner "it probably had its own rounds check goh"): regimental round of 76mm_kt26 / 76mm_m43, as the row above
 
 			{item "bullet37_fin" "ap" "ammo" 3 {max 30}{value 2}}
 			{item "bullet37_fin" "fg" "ammo" 3 {max 25}{value 2}}

@@ -30,3 +30,5 @@
 ; -- button hero, group h11 --
 ; [new] card "stalins_sledgehammers_hero(rus)" cost 17 lvl 1 | soldiers vehicle_supporter x4, tankman2 | vehicles 203b4 x2 | tags all hero artillery heavyart 44 45 43 42 41 | units/rus/vehicles_44-45.set:146
 {"stalins_sledgehammers_hero(rus)" "The Stalin's Sledgehammers are two 203mm B-4M super-heavy howitzers with 5 crew, able to crush almost any unit and the heaviest defenses. Keep them safely out of the line of fire."}
+; [new] card "isu_122_hero_44(rus)" | 1944 copy of isu_122_hero, rounds audit 2026-11-29
+{"isu_122_hero_44(rus)" "ISU-122 tank destroyer with a 122mm gun and a crew of 4, well armored and able to destroy all but the heaviest targets. Its approach leaves most enemies only retreat."}

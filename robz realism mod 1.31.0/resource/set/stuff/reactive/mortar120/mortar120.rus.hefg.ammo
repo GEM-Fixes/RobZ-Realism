@@ -3,13 +3,14 @@
 	{inventory
 		{size 3 1}
 		{weight 70}
-	}	{mass 2}
+	}	{mass 16}	; 2026-11-29 (owner: "Correct wrong shell masses"): complete round, GoH base mortar/mortarrus_120.he [I]; was 2
 	{entity "ammo_mortar120_of843a"}
 	{view "ammo_mortar120_of843a"}
 	{detonationThickness 1}
 
 	("fg_minimum" args 4.0)
-	{damage blastwave
+	; 2026-11-29: "add", so the ring no longer replaces the anti-tank layer of fg_minimum (DMG-13); ring itself unchanged (kills to about 14 m: open point)
+	{damage add blastwave
 		{energy 1}
 		{area 12 17}
 	}

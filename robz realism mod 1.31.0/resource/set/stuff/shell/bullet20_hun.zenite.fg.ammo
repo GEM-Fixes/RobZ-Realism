@@ -1,0 +1,28 @@
+; 2026-11-29 (rounds-axis N6/S15): Hungarian 20 mm HE round, 20x138B Solothurn 36M. Copy of the mod's 20x138B HE
+; (bullet20.ger.zenite.fg.ammo): same inline blast as every other 20 mm HE, the mod has no mass scale for 20 mm.
+; Basis: GoH base Finnish 20 ItK/35 Breda and ford_3ton_breda carry ap + he; Valour 20mm_m35 / scotti_x4 ap + he.
+{from "pattern fg"
+	{tag "ammo small stackable size_minimum"}
+	{inventory
+		{weight 25}
+		{size 2 1}
+		{block 5}
+	}
+	{mass 0.303}	; 2026-11-29 (owner: "Correct wrong shell masses"): complete round, GoH base shell/bulletger_20_auto.he [I]; was 1.2
+	{entity "shell_fg_20x138b"}
+	{damage blastwave
+		{energy 0.8}
+		{area 0.1 0.2}
+	}
+	{damage add blastwave
+		{energy 0.2}
+		{area 1.5 2.5}
+	}
+	{trace
+		{view "/texture/fx/trace_zenite1"
+			{ScaleY 0.30}
+			{Light 2}
+		}
+		{length 5}
+	}
+}

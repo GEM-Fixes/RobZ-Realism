@@ -23,4 +23,4 @@
 {"ho-ro" "Ho-Ro SP howitzer - 150mm HE hammer. Devastating vs infantry and emplacements; paper-thin protection."}
 ; -- group 13 --
 ; [new] card "ha-to" cost 1100 lvl 1 | soldiers vehicle_supporter x5 | tags all artillery heavyart 43 44 45 | units/jap/vehicles_all.set:57
-{"ha-to" "Ha-To rocket artillery - heavy rocket system. Extreme area damage; keep far from the front and hidden."}
+{"ha-to" "Ha-To heavy mortar carrier - 300mm self-propelled mortar. Extreme area damage; keep far from the front and hidden."}

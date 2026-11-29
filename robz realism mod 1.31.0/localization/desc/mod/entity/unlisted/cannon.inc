@@ -38,3 +38,5 @@
 {"searchlight" "Searchlight"}
 ; [changed] no buy-list card names this key
 {"searchlight2" "Searchlight"}
+; [new] entity m30_1938_41: howitzer of the how_b card in 1941-42 (year split, rounds audit 2026-11-29)
+{"m30_1938_41" "M-30"}

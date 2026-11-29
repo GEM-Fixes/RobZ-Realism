@@ -16,8 +16,13 @@
 	{parameters "fg"
 		{range 160 160}
 	}
-	{parameters "canister"
-		{range 100 100}
+	{parameters "canister"	; US Canister M2, 37 mm (122 steel balls), design C: the shell is a real bullet, its tail spawns the ring carrier (canister build 2026-11-29)
+		("scale_canister" real_m(200))	; range 78.3 m = 45 + 200 / 6 (range_scale group canister; real effective range 200 m) 2026-11-29
+		{speed 762}	; ball v0 762 m/s (study 9.1) [I] 2026-11-29
+		{healthDamage 500}	; the man the shell itself strikes dies 2026-11-29
+		{projectileDamage 4}	; pierce at the muzzle, mm (study 9.3) 2026-11-29
+		{projectileDamageTable {0 4} {20 2} {39 1}}	; study 9.3 real 0 / 50 / 100 m x k 0.3917 (game m per real m) 2026-11-29
+		{bullet_view "howitzer_shell" {tail "canister_tail_37" "basis"}}	; the tail fx emits canister_carrier_37 2026-11-29
 	}
 	("accuracy_low")
 }

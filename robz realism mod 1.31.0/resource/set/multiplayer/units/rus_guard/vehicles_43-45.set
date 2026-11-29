@@ -83,14 +83,16 @@
 
 ("unit_tank" side(rus_guard) name(kv85_guard) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(320) tags(all heavy 43 44 45) group(e7) button(v4) score(850) weight(0) points(30) level(1) cost(850) fore(-2.85))	;1240sec
 ("unit_tank" side(rus_guard) name(is1_guard) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(630) tags(all heavy 43 44 45) group(e8) button(v4) score(1050) weight(0) points(30) level(1) cost(1050) fore(-1.49))	;1570sec
-("unit_tank" side(rus_guard) name(is2_guard) breed1(tankman) breed2(tankman2) crew1(4) crew2(1) charge(910) tags(all sheavy 44 45) group(e10) button(v4) score(2100) weight(0) points(30) level(1) cost(2100) fore(-1.37))	;2160sec
+("unit_tank" side(rus_guard) name(is2_guard) breed1(tankman) breed2(tankman2) crew1(4) crew2(1) charge(910) tags(all sheavy 45) group(e10) button(v4) score(2100) weight(0) points(30) level(1) cost(2100) fore(-1.37))	;2160sec	; 1945 only; 1944 card is is2_guard_44 (BR-471B from 1945, rounds audit X10) 2026-11-29
+("unit_tank" side(rus_guard) name(is2_guard_44) breed1(tankman) breed2(tankman2) crew1(4) crew2(1) charge(910) tags(sheavy 44) group(e10) button(v4) score(2100) weight(0) points(30) level(1) cost(2100) fore(-1.37))	;2160sec	; 1944 card: BR-471 in place of BR-471B (rounds audit X10) 2026-11-29
 
 ;   Button 5
 
 ("unit_tank" side(rus_guard) name(su76_guard) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(10) tags(all medium 44 45) group(f1) button(v5) score(330) weight(0) points(10) level(1) cost(330) fore(-57.0))	;580
 ("unit_tank" side(rus_guard) name(su85_guard) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(60) tags(all medium 44 45) group(f2) button(v5) score(700) weight(0) points(15) level(1) cost(700) fore(-15.33))	;980
 
-("unit_tank" side(rus_guard) name(isu122_guard) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(850) tags(all heavy 44 45) group(f3) button(v5) score(1500) weight(0) points(30) level(1) cost(1500) fore(-1.35))	;2000
+("unit_tank" side(rus_guard) name(isu122_guard) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(850) tags(all heavy 45) group(f3) button(v5) score(1500) weight(0) points(30) level(1) cost(1500) fore(-1.35))	;2000	; 1945 only; 1944 card is isu122_guard_44 (BR-471B from 1945, rounds audit X10) 2026-11-29
+("unit_tank" side(rus_guard) name(isu122_guard_44) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(850) tags(heavy 44) group(f3) button(v5) score(1500) weight(0) points(30) level(1) cost(1500) fore(-1.35))	;2000	; 1944 card: BR-471 in place of BR-471B (rounds audit X10) 2026-11-29
 ("unit_tank" side(rus_guard) name(su100_guard) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(900) tags(all heavy 44 45) group(f4) button(v5) score(1700) weight(0) points(30) level(1) cost(1700) fore(-1.367))	;2130
 
 
@@ -123,4 +125,5 @@
 
 ("unit_vehicle_members_sided" side(rus_guard) name(bm_31_12_heavy_rocket_artillery_hero) vehicle1(np_bm31) member1(vehicle_supporter:2) member2(vehicle_supporter:0) charge(900) tags(all hero artillery rocket 44 45) group(h7) button(hero) level(1) cost(13.0) fore(-0.5))
 
-("unit_vehicle_members_sided" side(rus_guard) name(elite_is_2_hero) vehicle1(is2_elite) member1(elite_tankman:4) member2(elite_tankman2:1) charge(1500) tags(all hero 44 45 sheavy) group(h12) button(hero) level(1) cost(20.0) fore(-0.44)) ;2160sec
+("unit_vehicle_members_sided" side(rus_guard) name(elite_is_2_hero) vehicle1(is2_elite) member1(elite_tankman:4) member2(elite_tankman2:1) charge(1500) tags(all hero 45 sheavy) group(h12) button(hero) level(1) cost(20.0) fore(-0.44)) ;2160sec	; 1945 only, BR-471B; 1944 card is elite_is_2_hero_44 (rounds audit X10) 2026-11-29
+("unit_vehicle_members_sided" side(rus_guard) name(elite_is_2_hero_44) vehicle1(is2_elite_44) member1(elite_tankman:4) member2(elite_tankman2:1) charge(1500) tags(hero 44 sheavy) group(h12) button(hero) level(1) cost(19.0) fore(-0.44)) ;2160sec	; 1944 card: BR-471 in place of BR-471B, cost 20.0 -> 19.0 (rounds audit X10, owner) 2026-11-29

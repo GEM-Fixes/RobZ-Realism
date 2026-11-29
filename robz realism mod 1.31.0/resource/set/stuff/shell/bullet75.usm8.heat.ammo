@@ -3,7 +3,7 @@
 	{inventory
 		{size 5 1}
 	}
-	{mass 11.9}
+	{mass 7.39}	; 2026-11-29 (owner: "Correct wrong shell masses"): complete round, GoH base shell/bulletusa_75x272.heat; was 11.9
 	{entity "shell_heat_75"}
-	("heat_dmg" args 3.5)
+	("heat_dmg" args 3.1)	; 2026-11-29: M66 HEAT 0.4788 kg (GoH) -> 3.09 on the fg_minimum line [I: HEAT has no own rule]; was 3.5 (HE copy)
 }

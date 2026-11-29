@@ -1,0 +1,14 @@
+; 2026-11-29 (rounds-axis N8/N9): 75 mm EP hollow charge of the 75/18, 75/27, 75/32 and 75/34 (EP, then EPS M42).
+; Modelled on bullet75.gers.heat (heat_dmg 3.5, the value of every 75 mm HEAT in the mod); file name "cu" as the
+; mod's model ita_shell_75x246r_heat and p40.def name it. Penetration on the guns' {parameters "cu"}.
+; Basis: Valour bullet75_ita.heat (EPS M42) [V]; US TTT No. 18, Feb 1943: EP for 75/18, 75/27, 100/17 [web].
+; 2026-11-29 (rounds-axis-2): penetration 70 mm on every 75 mm gun (Pignato via Cappellano). EP from 1941-42, EPS M42 1942 [I].
+{from "pattern heat"
+	{tag "big" "size_small" "heat_small"}
+	{inventory
+		{size 5 1}
+	}
+	{mass 7.5}	; 2026-11-29 (owner: "3 handle ALL weapon and ammo masses to the best of your ability"): complete round, as bullet75_ita.ap, HEAT body lighter [I]; was 11.9
+	{entity "ita_shell_75x246r_heat"}
+	("heat_dmg" args 3.5)
+}

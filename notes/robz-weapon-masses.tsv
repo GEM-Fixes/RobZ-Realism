@@ -1,0 +1,596 @@
+# robz-weapon-masses.tsv - real mass of each weapon item in resource/set/stuff (pistol rifle smg mgun bazooka flame smokegun gun packs)
+# 2026-11-29, owner: "handle ALL weapon and ammo masses to the best of your ability through the established pipe". Loose tree only, not run in the game.
+# Columns (tab separated, padded with spaces):
+#   item file    = path under resource/set/stuff
+#   kind         = folder, plus "mounted" (only in vehicle or gun Weaponry places), "ammo", "container" or "pattern"
+#   mass before  = effective {mass} in kg before this pass (own line or inherited through {from})
+#   mass after   = effective {mass} in kg after this pass
+#   real figure  = the real mass the value stands for
+#   basis        = where the figure comes from, or why the file was left
+#   tag          = V read in a Gates of Hell base file; K standard published figure, recalled, not opened this session; I inferred, rule in basis
+# Convention: weapon as carried, empty, no magazine or ammunition, with what is fixed to it (bipod, sight, shield); tripod or
+#   mount only when the item is the mounted weapon. Rocket ammo in bazooka/: one projectile as carried.
+# {mass} of a weapon item: soldier load and stamina band (eGameEntity.cpp:850, eActorVitality.cpp:372-376), mass of the dropped item
+#   (eEntityStuff.cpp:264), 110 kg pickup line (eInventoryOperationsStd.cpp:31,735), vehicle load when it lies in a vehicle box.
+#   A weapon in a vehicle or gun Weaponry place is made outside any box (eWeaponPlace.cpp:491) and adds nothing.
+item file                         	kind            	mass before	mass after	real figure   	basis	tag
+pistol/airstrike_rp3_flaregun     	pistol          	1          	1         	              	left right: signal pistol about 1 kg (Leuchtpistole 42 about 1.1)	I
+pistol/artillery_105_flaregun     	pistol          	1          	1         	              	left right: signal pistol about 1 kg (Leuchtpistole 42 about 1.1)	I
+pistol/artillery_155_flaregun     	pistol          	1          	1         	              	left right: signal pistol about 1 kg (Leuchtpistole 42 about 1.1)	I
+pistol/artillery_240_flaregun     	pistol          	1          	1         	              	left right: signal pistol about 1 kg (Leuchtpistole 42 about 1.1)	I
+pistol/beretta_m1934              	pistol          	1.075      	0.66      	0.66 kg       	line set: Beretta M1934 empty	K
+pistol/Bodeo_m1889                	pistol          	1.075      	0.91      	0.91 kg       	line set: Bodeo M1889 revolver empty	K
+pistol/colt                       	pistol          	1          	1.1       	1.1 kg        	line added: M1911A1 empty; GoH base m1911 1.1	V
+pistol/frommer_37m                	pistol          	1          	0.77      	0.77 kg       	line added: FEG 37M empty	K
+pistol/glisenti                   	pistol          	2.65       	0.82      	0.82 kg       	line set: Glisenti M1910 empty	K
+pistol/hdm                        	pistol          	2.5        	1.3       	1.3 kg        	line set: High Standard HD-MS with silencer; GoH base hdm 1.3	V
+pistol/kampfpistole.weapon        	pistol          	0          	0         	              	unknown or not a real weapon: no mass line and no from: mass 0 (eStuff.cpp:98); not referenced; left
+pistol/kampfpistole_z             	pistol          	2.65       	1.5       	about 1.5 kg  	line set: Walther Kampfpistole 0.8 kg + Anschlagschaft and sight, same family scaled	I
+pistol/luger                      	pistol          	1          	0.87      	0.87 kg       	line added: P08 empty; GoH base luger 0.87	V
+pistol/mortar_60_flaregun         	pistol          	1          	1         	              	left right: signal pistol about 1 kg (Leuchtpistole 42 about 1.1)	I
+pistol/mortar_flaergun            	pistol          	1          	1         	              	left right: signal pistol about 1 kg (Leuchtpistole 42 about 1.1)	I
+pistol/mortar_flaergun_tank       	pistol mounted  	1          	1         	              	no effect, left: Weaponry place only (eWeaponPlace.cpp:491)
+pistol/nagan                      	pistol          	1          	0.8       	0.8 kg        	line added: Nagant M1895 empty; GoH base nagant_revolver 0.8	V
+pistol/nagan_pb                   	pistol          	2.5        	1.2       	1.2 kg        	line set: Nagant with BraMit silencer; GoH base nagant_silencer 1.2	V
+pistol/nambu                      	pistol          	1          	0.9       	0.9 kg        	line added: Type 14 Nambu empty	K
+pistol/pistol.pattern             	pattern         	1          	1         	              	pattern, not an item; every carried child has its own line
+pistol/steyer_pistol_1912         	pistol          	2.65       	1.02      	1.02 kg       	line set: Steyr M1912 empty	K
+pistol/tt                         	pistol          	1          	0.85      	0.85 kg       	line added: TT-33 empty; GoH base tt33 0.85	V
+pistol/valter                     	pistol          	1          	0.8       	0.8 kg        	line added: Walther P38 empty (GoH p38 0.98 is loaded)	K
+pistol/webley                     	pistol          	1          	0.77      	0.77 kg       	line added: Enfield No.2 Mk I (model mki_revolver); GoH base enfield_no2_mk1 0.765	V
+pistol/welrod                     	pistol          	2.5        	1.09      	1.09 kg       	line set: Welrod Mk II empty	K
+rifle/bar_rifle                   	rifle           	9          	7.25      	7.25 kg       	line set: M1918 BAR, no bipod	K
+rifle/brixia45_m35                	rifle           	6          	15.5      	15.5 kg       	line set: Brixia M35 45 mm mortar complete	K
+rifle/carcano_m91                 	rifle           	4.5        	3.9       	3.9 kg        	line added: Carcano M1891 long rifle	K
+rifle/de_lisle                    	rifle           	4.5        	3.74      	3.74 kg       	line added: De Lisle carbine; GoH base de_lisle_carbine 3.74	V
+rifle/em3                         	rifle           	4.5        	3.96      	3.96 kg       	line added: Lee-Enfield No.1 Mk III; GoH base enfield_no1_mk3 3.96	V
+rifle/em3_mark1                   	rifle           	6          	4.4       	about 4.4 kg  	line set: No.1 Mk III 3.96 + No.1 cup discharger about 0.45	I
+rifle/em3_vet                     	rifle           	4.5        	3.96      	              	follows em3 (inherited, no line of its own)
+rifle/feg_35m                     	rifle           	4.5        	4         	4.0 kg        	line added: Hungarian 35M rifle	K
+rifle/feg_43m                     	rifle           	4.5        	4         	about 4.0 kg  	line added: Hungarian 43M, same action as 35M	I
+rifle/fg42_rifle                  	rifle           	4.5        	4.2       	4.2 kg        	line added: FG 42; GoH base fg42 4.2	V
+rifle/fg42_sc                     	rifle           	4.5        	4.8       	about 4.8 kg  	line added: FG 42 4.2 + ZFG 42 scope and mount about 0.6	I
+rifle/g41                         	rifle           	4.5        	4.9       	4.9 kg        	line added: G41(W); GoH base g41 4.9	V
+rifle/g41b                        	rifle           	4.5        	4.4       	4.4 kg        	line added: model g43: G43; GoH base g43 4.4	V
+rifle/g43                         	rifle           	4.5        	4.4       	4.4 kg        	line added: G43; GoH base g43 4.4	V
+rifle/g43_scope                   	rifle           	4.5        	4.9       	about 4.9 kg  	line added: G43 4.4 + ZF 4 scope and mount about 0.5	I
+rifle/garand                      	rifle           	4.5        	4.31      	4.31 kg       	line added: M1 Garand 9.5 lb	K
+rifle/garand_grenade              	rifle           	4          	4.5       	about 4.5 kg  	line set: M1 Garand 4.31 + M7 launcher 0.23	I
+rifle/johnson                     	rifle           	4.5        	4.3       	4.3 kg        	line added: Johnson M1941 rifle 9.5 lb	K
+rifle/johnson_m1941_rifle         	rifle           	6          	5.6       	5.6 kg        	line set: model m1941lmg: Johnson M1941 LMG 12.3 lb	K
+rifle/k98_gewehrgranat            	rifle           	4          	4.7       	about 4.7 kg  	line set: Kar 98k 3.9 + Schiessbecher about 0.8	I
+rifle/m12_shotgun                 	rifle           	5          	3.6       	3.6 kg        	line set: Winchester M12 trench gun	K
+rifle/m1903                       	rifle           	4.5        	3.94      	3.94 kg       	line added: M1903 8.7 lb	K
+rifle/m1903_vet                   	rifle           	4.5        	3.94      	              	follows m1903 (inherited, no line of its own)
+rifle/m1a1_carbine                	rifle           	4.5        	2.53      	2.53 kg       	line added: M1A1 carbine, folding stock	K
+rifle/m1_carbine                  	rifle           	4.5        	2.36      	2.36 kg       	line added: M1 carbine 5.2 lb	K
+rifle/m2_carbine                  	rifle           	4.5        	2.36      	2.36 kg       	line added: M2 carbine	K
+rifle/m38_carcano                 	rifle           	4.5        	3.4       	3.4 kg        	line added: Carcano M38 short rifle	K
+rifle/m9138_carcano               	rifle           	4.5        	3.4       	3.4 kg        	line added: Carcano M91/38 short rifle	K
+rifle/m91_carcano                 	rifle           	4.5        	3.9       	3.9 kg        	line added: Carcano M1891 long rifle	K
+rifle/mannlicher_m1895            	rifle           	4.5        	3.78      	3.78 kg       	line added: Steyr M95 rifle	K
+rifle/mauzer                      	rifle           	4.5        	3.9       	3.9 kg        	line added: Kar 98k; GoH base k98 3.9	V
+rifle/mauzer_vet                  	rifle           	4.5        	3.9       	              	follows mauzer (inherited, no line of its own)
+rifle/mosin                       	rifle           	4.5        	4         	4.0 kg        	line added: Mosin M91/30; GoH base mosin 4	V
+rifle/mosin_fin                   	rifle           	4.5        	4.1       	4.1 kg        	line added: Mosin M/39; GoH base mosin_m39 4.1	V
+rifle/mosin_fin_vet               	rifle           	4.5        	4.1       	              	follows mosin_fin (inherited, no line of its own)
+rifle/mosin_vet                   	rifle           	4.5        	4         	              	follows mosin (inherited, no line of its own)
+rifle/ptr/at_rifle.pattern        	pattern         	18         	18        	              	pattern, not an item; every carried child has its own line
+rifle/ptr/boyes                   	rifle           	18         	16.3      	16.3 kg       	line added: Boys Mk I 36 lb	K
+rifle/ptr/ptrd                    	rifle           	18         	17.3      	17.3 kg       	line added: PTRD-41; GoH base ptrd 17.3	V
+rifle/ptr/ptrs                    	rifle           	18         	20.9      	20.9 kg       	line added: PTRS-41 (GoH ptrs 17.3 copies PTRD)	K
+rifle/ptr/pzb39                   	rifle           	18         	12.6      	12.6 kg       	line added: PzB 39 (GoH pzb_39 11.6)	K
+rifle/ptr/type_97_antitank        	rifle           	18         	59        	59 kg         	line added: Type 97 20 mm AT rifle with bipod and shield	K
+rifle/rifle.pattern               	pattern         	4.5        	4.5       	              	pattern, not an item; every carried child has its own line
+rifle/rifle_grenade.pattern       	pattern         	4          	4         	              	pattern, not an item; every carried child has its own line
+rifle/scottix                     	rifle           	4.5        	4.5       	              	unknown or not a real weapon: Scotti semi-automatic rifle: no figure found; 4.5 kept
+rifle/sks                         	rifle           	4.5        	3.85      	3.85 kg       	line added: SKS-45	K
+rifle/sniper/carcano_m91_scoped   	rifle           	4.5        	4.4       	about 4.4 kg  	line added: Carcano M91 3.9 + scope and mount about 0.5	I
+rifle/sniper/em2                  	rifle           	4.5        	4.93      	4.93 kg       	line added: No.1 Mk III T sniper; GoH base enfield_no1_mk3t 4.93	V
+rifle/sniper/em2_vet              	rifle           	4.5        	4.93      	              	follows em2 (inherited, no line of its own)
+rifle/sniper/m1903a4              	rifle           	4.5        	4.2       	about 4.2 kg  	line added: M1903A4 3.94 + M73B1 scope and mount about 0.3	I
+rifle/sniper/m1903a4_vet          	rifle           	4.5        	4.2       	              	follows m1903a4 (inherited, no line of its own)
+rifle/sniper/m3_carbine           	rifle           	16         	16        	              	unknown or not a real weapon: M3 carbine with infrared sniperscope: the item mass 16 may hold the battery pack; no figure found for the carried set
+rifle/sniper/mauzer_s             	rifle           	4.5        	4.4       	about 4.4 kg  	line added: Kar 98k 3.9 + ZF 39 scope and mount about 0.5	I
+rifle/sniper/mauzer_s_vet         	rifle           	4.5        	4.4       	              	follows mauzer_s (inherited, no line of its own)
+rifle/sniper/mosin_s              	rifle           	4.5        	4.3       	about 4.3 kg  	line added: M91/30 4.0 + PU scope and mount about 0.3	I
+rifle/sniper/mosin_s_elite        	rifle           	4.5        	4.3       	              	follows mosin_s (inherited, no line of its own)
+rifle/sniper/mosin_s_fin          	rifle           	4.5        	4.2       	4.2 kg        	line added: Mosin M/27 scoped; GoH base mosin_m27_scope 4.2	V
+rifle/sniper/mosin_s_vet          	rifle           	4.5        	4.3       	              	follows mosin_s (inherited, no line of its own)
+rifle/sniper/sniper_rifle.pattern 	pattern         	4.5        	4.5       	              	pattern, not an item; every carried child has its own line
+rifle/sniper/type97sniper         	rifle           	4.5        	5.1       	5.1 kg        	line added: Type 97 sniper rifle with scope and monopod	K
+rifle/sniper/type99sniper         	rifle           	4.5        	4.4       	about 4.4 kg  	line added: Type 99 long 4.1 + scope about 0.3	I
+rifle/sniper/zb24_s               	rifle           	4.5        	4.6       	about 4.6 kg  	line added: vz. 24 4.2 + scope and mount about 0.4	I
+rifle/svt40                       	rifle           	4.5        	3.85      	3.85 kg       	line added: SVT-40; GoH base svt40 3.85	V
+rifle/svt40_s                     	rifle           	4.5        	4.2       	about 4.2 kg  	line added: SVT-40 3.85 + PU scope and mount about 0.35	I
+rifle/svt40_s_vet                 	rifle           	4.5        	4.2       	              	follows svt40_s (inherited, no line of its own)
+rifle/throwable_gun               	rifle           	4.5        	4.5       	              	unknown or not a real weapon: dummy grenade thrower, not a real weapon: kept
+rifle/type2rifle                  	rifle           	4.5        	4.05      	4.05 kg       	line added: Type 2 paratroop rifle	K
+rifle/type2rifle_vet              	rifle           	4.5        	4.05      	              	follows type2rifle (inherited, no line of its own)
+rifle/type38rifle                 	rifle           	4.5        	3.95      	3.95 kg       	line added: Arisaka Type 38 rifle	K
+rifle/type38rifle_bayonet         	rifle           	4.5        	4.45      	about 4.45 kg 	line added: Type 38 3.95 + Type 30 bayonet about 0.5	I
+rifle/type38rifle_bayonet_vet     	rifle           	4.5        	4.45      	              	follows type38rifle_bayonet (inherited, no line of its own)
+rifle/type38rifle_vet             	rifle           	4.5        	3.95      	              	follows type38rifle (inherited, no line of its own)
+rifle/type44_carbine              	rifle           	4.5        	4         	4.0 kg        	line added: Arisaka Type 44 carbine	K
+rifle/type89_grenadelauncher      	rifle           	6          	4.7       	4.7 kg        	line set: Type 89 grenade discharger	K
+rifle/type99rifle                 	rifle           	4.5        	3.8       	3.8 kg        	line added: Arisaka Type 99 short rifle	K
+rifle/type99rifle_at              	rifle           	6          	4.4       	about 4.4 kg  	line set: Type 99 3.8 + Type 2 grenade launcher about 0.6	I
+rifle/type99rifle_bayonet         	rifle           	4.5        	4.3       	about 4.3 kg  	line added: Type 99 3.8 + Type 30 bayonet about 0.5	I
+rifle/type99rifle_bayonet_vet     	rifle           	4.5        	4.3       	              	follows type99rifle_bayonet (inherited, no line of its own)
+rifle/type99rifle_vet             	rifle           	4.5        	3.8       	              	follows type99rifle (inherited, no line of its own)
+rifle/type_4_rifle                	rifle           	4.5        	4.1       	about 4.1 kg  	line added: Type 4 (Japanese Garand copy), M1 4.31 scaled to the shorter barrel	I
+rifle/vsg                         	rifle           	4.5        	4.52      	4.52 kg       	line added: Volkssturmgewehr VG 1-5	K
+rifle/zb_24rifle                  	rifle           	4.5        	4.2       	4.2 kg        	line added: vz. 24	K
+smg/beam_rifle                    	smg             	5          	5         	              	unknown or not a real weapon: fictional weapon: 5 kept
+smg/danuvia_39m                   	smg             	4          	3.7       	3.7 kg        	line added: Danuvia 39M	K
+smg/danuvia_43m                   	smg             	4          	3.6       	about 3.6 kg  	line added: Danuvia 43M, 39M with folding stock	I
+smg/Fnab_m1943                    	smg             	4          	3.25      	3.25 kg       	line added: FNAB-43	K
+smg/m3a                           	smg             	4          	3.7       	3.7 kg        	line added: M3 grease gun; GoH base m3_grease 3.7	V
+smg/m50reising                    	smg             	4          	3.1       	3.1 kg        	line added: Reising M50 6.75 lb	K
+smg/mab_38a                       	smg             	4          	4.2       	4.2 kg        	line added: Beretta MAB 38A	K
+smg/mkb42                         	smg             	5          	4.9       	4.9 kg        	line set: MKb 42(H); GoH base mkb42h 4.9	V
+smg/mp28                          	smg             	4          	4         	4.0 kg        	left right: MP 28/II	K
+smg/mp28_50                       	smg             	4          	4         	4.0 kg        	left right: MP 28/II	K
+smg/mp3008                        	smg             	4          	3.2       	3.2 kg        	line added: MP 3008	K
+smg/mp38                          	smg             	4          	4.1       	4.1 kg        	line added: MP 38	K
+smg/mp40                          	smg             	4          	3.97      	3.97 kg       	line added: MP 40; GoH base mp40_unfolded 3.97	V
+smg/mp41                          	smg             	4          	3.87      	3.87 kg       	line added: MP 41	K
+smg/mp43                          	smg             	5          	4.6       	4.6 kg        	line set: MP 43 / StG 44; GoH base stg44 4.6	V
+smg/orita                         	smg             	4          	3.45      	3.45 kg       	line added: Orita M1941	K
+smg/owen_gun                      	smg             	4          	4.22      	4.22 kg       	line added: Owen Mk I	K
+smg/ppd40                         	smg             	4          	3.63      	3.63 kg       	line added: PPD-40	K
+smg/pps43                         	smg             	4          	3.04      	3.04 kg       	line added: PPS-43; GoH base pps43 3.04	V
+smg/ppsh                          	smg             	4          	3.63      	3.63 kg       	line added: PPSh-41; GoH base ppsh41_drum 3.63	V
+smg/ppsh41                        	smg             	4          	3.63      	3.63 kg       	line added: PPSh-41; GoH base ppsh41_stick 3.63	V
+smg/sg44                          	smg             	5          	4.6       	4.6 kg        	line set: StG 44; GoH base stg44 4.6	V
+smg/sg44b                         	smg             	5          	5.1       	              	follows sg44_scope (inherited, no line of its own)
+smg/sg44_scope                    	smg             	5          	5.1       	about 5.1 kg  	line set: StG 44 4.6 + ZF 4 scope and mount about 0.5	I
+smg/smg.pattern                   	pattern         	4          	4         	              	pattern, not an item; every carried child has its own line
+smg/sten                          	smg             	4          	3.18      	3.18 kg       	line added: Sten Mk III; GoH base sten_mk3 3.18	V
+smg/sten_mk2                      	smg             	4          	3.2       	3.2 kg        	line added: Sten Mk II; GoH base sten_mk2 3.2	V
+smg/sten_v                        	smg             	4          	3.86      	3.86 kg       	line added: Sten Mk V (GoH sten_mk5 3.4)	K
+smg/sten_v_silencer               	smg             	4          	4.5       	4.5 kg        	line added: Sten Mk VI (silenced)	K
+smg/suomi_m31                     	smg             	4          	4.6       	4.6 kg        	line added: Suomi KP/-31 (GoH suomi_m31 4.72)	K
+smg/suomi_m31r                    	smg             	4          	4.6       	4.6 kg        	line added: Suomi KP/-31	K
+smg/thompson                      	smg             	4          	4.8       	4.8 kg        	line added: Thompson M1A1 10.6 lb	K
+smg/thompson_30                   	smg             	4          	4.8       	              	follows thompson (inherited, no line of its own)
+smg/thompson_50                   	smg             	4          	4.9       	4.9 kg        	line added: Thompson M1928A1; GoH base thompson_m1928a1_50 4.9	V
+smg/type100smg                    	smg             	4          	3.83      	3.83 kg       	line added: Type 100 (1940)	K
+smg/type100smg_bayonet            	smg             	4          	4.33      	about 4.33 kg 	line added: Type 100 3.83 + Type 30 bayonet about 0.5	I
+smg/type100_44                    	smg             	4          	3.8       	about 3.8 kg  	line added: Type 100 (1944), same family as 1940	I
+smg/type100_44_bayonet            	smg             	4          	4.3       	about 4.3 kg  	line added: Type 100 (1944) 3.8 + bayonet about 0.5	I
+smg/type2smg                      	smg             	4          	3.8       	about 3.8 kg  	line added: Type 2, same family as Type 100	I
+mgun/12,7mm_dshk                  	mgun mounted    	34         	34        	              	no effect, left: Weaponry place only (eWeaponPlace.cpp:491)
+mgun/bar                          	mgun            	9          	8.8       	8.8 kg        	line set: M1918A2 BAR with bipod; GoH base bar_bipod 8.8	V
+mgun/besa                         	mgun            	14         	21.5      	21.5 kg       	line added: BESA 7.92 mm 47 lb (GoH besa 12.1)	K
+mgun/besa_mount                   	mgun mounted    	14         	14        	              	no effect, left: Weaponry place only (eWeaponPlace.cpp:491)
+mgun/besa_optic                   	mgun            	14         	21.5      	21.5 kg       	line added: BESA 7.92 mm 47 lb	K
+mgun/breda                        	mgun            	12         	19.4      	19.4 kg       	line added: Breda M37 gun without tripod	K
+mgun/breda_30                     	mgun            	10         	10.24     	10.24 kg      	line set: Breda 30	K
+mgun/breda_37                     	mgun            	10         	19.4      	19.4 kg       	line set: Breda M37 gun without tripod	K
+mgun/breda_37_x2                  	mgun            	10         	19.4      	              	follows breda_37 (inherited, no line of its own)
+mgun/breda_38                     	mgun            	12         	15.4      	about 15.4 kg 	line added: Breda M38 vehicle MG, M37 lightened	I
+mgun/breda_38_optic               	mgun mounted    	12         	12        	              	no effect, left: Weaponry place only (eWeaponPlace.cpp:491)
+mgun/breda_38_x2                  	mgun mounted    	12         	15.4      	              	no effect, left: Weaponry place only (eWeaponPlace.cpp:491)
+mgun/breda_safat88                	mgun            	12         	12        	              	unknown or not a real weapon: Breda-SAFAT MG nest item, calibre not settled (7.7 or 12.7 mm): 12 kept
+mgun/bren                         	mgun            	10         	10.3      	10.3 kg       	line set: Bren Mk I/II; GoH base bren_mk2 10.3	V
+mgun/bren_mount                   	mgun mounted    	10         	10.3      	              	no effect, left: Weaponry place only (eWeaponPlace.cpp:491)
+mgun/browning                     	mgun            	34         	38.1      	38.1 kg       	line set: Browning M2HB 84 lb, gun only; GoH base browning_m2 38	K
+mgun/browning_an_m2               	mgun mounted    	34         	34        	              	no effect, left: Weaponry place only (eWeaponPlace.cpp:491)
+mgun/browning_m19                 	mgun            	14         	14        	14.1 kg       	left right: M1919A4 31 lb; GoH base browning_m19a4 14	V
+mgun/browning_m1919a4             	mgun            	14         	14        	14.1 kg       	left right: M1919A4 31 lb, inherits browning_m19_mount 14; GoH base browning_m19a4 14	V
+mgun/browning_m19a6               	mgun            	14         	14.7      	14.7 kg       	line set: M1919A6 with bipod and stock 32.5 lb	K
+mgun/browning_m19_hull            	mgun            	14         	14        	              	not referenced as an item, left (inherits browning_m19)
+mgun/browning_m19_mount           	mgun mounted    	14         	14        	              	no effect, left: Weaponry place only (eWeaponPlace.cpp:491)
+mgun/browning_m19_optic           	mgun mounted    	14         	14        	              	no effect, left: Weaponry place only (eWeaponPlace.cpp:491)
+mgun/browning_m2hb                	mgun            	34         	38.1      	              	follows browning (inherited, no line of its own)
+mgun/dp                           	mgun            	9          	9.12      	9.12 kg       	line set: DP-27 with bipod; GoH base dp_bipod 9.12	V
+mgun/ds                           	mgun            	14         	14.3      	14.3 kg       	line set: DS-39 gun body; GoH base ds39 14.3	V
+mgun/dshk                         	mgun mounted    	34         	34        	              	no effect, left: Weaponry place only (eWeaponPlace.cpp:491)
+mgun/ds_mount                     	mgun mounted    	14         	14.3      	              	no effect, left: Weaponry place only (eWeaponPlace.cpp:491)
+mgun/dt                           	mgun            	9          	10.35     	about 10.35 kg	line set: DT gun empty (12.7 loaded minus the 63-round drum)	I
+mgun/dt_mount                     	mgun            	9          	10.35     	              	follows dt (inherited, no line of its own)
+mgun/dt_optic                     	mgun mounted    	9          	9         	              	no effect, left: Weaponry place only (eWeaponPlace.cpp:491)
+mgun/fg42                         	mgun            	4          	4.2       	4.2 kg        	line set: FG 42; GoH base fg42 4.2	V
+mgun/fiat_14                      	mgun mounted    	12         	18.1      	              	no effect, left: Weaponry place only (eWeaponPlace.cpp:491)
+mgun/fiat_65                      	mgun            	12         	18.1      	18.1 kg       	line added: Fiat-Revelli M1935 gun without tripod	K
+mgun/gebauer                      	mgun            	12         	12        	              	unknown or not a real weapon: Gebauer 34/40M twin MG: no figure found; 12 kept
+mgun/gebauer_optic                	mgun mounted    	12         	12        	              	no effect, left: Weaponry place only (eWeaponPlace.cpp:491)
+mgun/hotchkiss1914                	mgun            	12         	23.6      	23.6 kg       	line added: Hotchkiss M1914 gun without tripod	K
+mgun/hotchkiss1914t               	mgun            	12         	23.6      	              	follows hotchkiss1914 (inherited, no line of its own)
+mgun/hotchkiss1914t_pol           	mgun            	12         	23.6      	              	follows hotchkiss1914 (inherited, no line of its own)
+mgun/hotchkiss_132                	mgun            	34         	37.5      	37.5 kg       	line added: Hotchkiss 13.2 mm gun without mount	K
+mgun/johnson_m1941                	mgun            	6          	5.6       	5.6 kg        	line set: Johnson M1941 LMG 12.3 lb	K
+mgun/lewis_gun                    	mgun            	12         	13        	13 kg         	line added: Lewis gun; GoH base lewis_gun 13	V
+mgun/lsm26                        	mgun            	12         	9.3       	9.3 kg        	line added: Lahti-Saloranta M/26; GoH base m26 9.3	V
+mgun/maxim                        	mgun            	12         	20.3      	20.3 kg       	line added: Maxim M1910 gun without mount and coolant	K
+mgun/maxim_inv                    	mgun mounted    	12         	12        	              	no effect, left: Weaponry place only (eWeaponPlace.cpp:491)
+mgun/maxim_mount                  	mgun            	12         	20.3      	              	follows maxim (inherited, no line of its own)
+mgun/maxim_quad                   	mgun mounted    	12         	12        	              	no effect, left: Weaponry place only (eWeaponPlace.cpp:491)
+mgun/mg13                         	mgun            	13         	13.3      	13.3 kg       	line set: MG 13; GoH base mg13_no_bipod 13.3	V
+mgun/mg13_x2                      	mgun mounted    	12         	12        	              	no effect, left: Weaponry place only (eWeaponPlace.cpp:491)
+mgun/mg34                         	mgun            	12         	12.1      	12.1 kg       	line added: MG 34 with bipod; GoH base mg34_belt 12.1	V
+mgun/mg34_mount_optic             	mgun mounted    	12         	12        	              	no effect, left: Weaponry place only (eWeaponPlace.cpp:491)
+mgun/mg34_optic                   	mgun mounted    	12         	12        	              	no effect, left: Weaponry place only (eWeaponPlace.cpp:491)
+mgun/mg34_stan                    	mgun            	12         	12.1      	12.1 kg       	line added: model mg34_st (bipod): MG 34; GoH base mg34_belt 12.1	V
+mgun/mg34_x2                      	mgun mounted    	12         	12        	              	no effect, left: Weaponry place only (eWeaponPlace.cpp:491)
+mgun/mg37                         	mgun            	14         	18.6      	18.6 kg       	line added: ZB vz. 37 gun without tripod	K
+mgun/mg42                         	mgun            	11.5       	11.57     	11.57 kg      	line set: MG 42 with bipod; GoH base mg42_belt 11.57	V
+mgun/mg42_120                     	mgun            	11.5       	11.57     	              	follows mg42 (inherited, no line of its own)
+mgun/mg42_inf                     	mgun            	11.5       	11.57     	11.57 kg      	line set: MG 42 with bipod; GoH base mg42_belt 11.57	V
+mgun/mg42_inf_250                 	mgun            	11.5       	11.57     	11.57 kg      	line set: MG 42 with bipod; GoH base mg42_belt 11.57	V
+mgun/mg42_mount_optic             	mgun mounted    	11.5       	11.57     	              	no effect, left: Weaponry place only (eWeaponPlace.cpp:491)
+mgun/mg42_mount_optic_vet         	mgun mounted    	11.5       	11.57     	              	no effect, left: Weaponry place only (eWeaponPlace.cpp:491)
+mgun/mg42_optic                   	mgun mounted    	11.5       	11.57     	              	no effect, left: Weaponry place only (eWeaponPlace.cpp:491)
+mgun/mgun.pattern                 	pattern         	12         	12        	              	pattern, not an item; every carried child has its own line
+mgun/Reibel                       	mgun            	12         	11.2      	about 11.2 kg 	line added: MAC 31 Reibel gun	I
+mgun/reibel_optic                 	mgun mounted    	12         	12        	              	no effect, left: Weaponry place only (eWeaponPlace.cpp:491)
+mgun/rus_maxim_1910_30            	mgun            	12         	20.3      	20.3 kg       	line added: Maxim M1910/30 gun without mount and coolant	K
+mgun/sg_43                        	mgun            	14         	13.8      	13.8 kg       	line set: SG-43 gun body; GoH base sg43 13.8	V
+mgun/sg_43_mount                  	mgun mounted    	14         	14        	              	no effect, left: Weaponry place only (eWeaponPlace.cpp:491)
+mgun/solothurn_31m                	mgun            	12         	8         	about 8 kg    	line added: Hungarian 31M (Solothurn MG 30 family 7.7)	I
+mgun/type11_mg                    	mgun            	12         	10.2      	10.2 kg       	line added: Type 11 LMG	K
+mgun/type1hmg                     	mgun mounted    	12         	12        	              	no effect, left: Weaponry place only (eWeaponPlace.cpp:491)
+mgun/type92_hmg                   	mgun mounted    	12         	12        	              	no effect, left: Weaponry place only (eWeaponPlace.cpp:491)
+mgun/type96_mg                    	mgun            	12         	9         	9.0 kg        	line added: Type 96 LMG	K
+mgun/type96_mg_bayonet            	mgun            	12         	9         	              	follows type96_mg (inherited, no line of its own)
+mgun/type97_mg                    	mgun            	12         	11.3      	about 11.3 kg 	line added: Type 97 vehicle MG used dismounted with bipod	I
+mgun/type97_mg_optic              	mgun            	12         	11.3      	about 11.3 kg 	line added: Type 97 vehicle MG	I
+mgun/type99lmg                    	mgun            	12         	10.4      	              	follows type99_mg (inherited, no line of its own)
+mgun/type99rifle_bayonet_melee    	mgun            	4.5        	4.3       	about 4.3 kg  	line added: Type 99 3.8 + Type 30 bayonet about 0.5	I
+mgun/type99_mg                    	mgun            	12         	10.4      	10.4 kg       	line added: Type 99 LMG	K
+mgun/type99_mg_scoped             	mgun            	12         	10.8      	about 10.8 kg 	line added: Type 99 LMG 10.4 + scope about 0.4	I
+mgun/vickers_k                    	mgun mounted    	12         	12        	              	no effect, left: Weaponry place only (eWeaponPlace.cpp:491)
+mgun/vickers_mgun                 	mgun            	12         	15        	about 15 kg   	line added: Vickers .303 gun, dry, without tripod	I
+mgun/vickers_mki                  	mgun            	12         	15        	about 15 kg   	line added: Vickers .303 gun, dry, without tripod	I
+mgun/vickers_mkiv                 	mgun            	12         	15        	about 15 kg   	line added: Vickers .303 gun, dry, without tripod	I
+mgun/zb30                         	mgun            	9          	9.1       	about 9.1 kg  	line set: ZB vz. 30, vz. 26 family	I
+mgun/zb53                         	mgun            	12         	18.6      	18.6 kg       	line added: ZB-53 = vz. 37 gun without tripod	K
+mgun/zb_30lmg                     	mgun            	9          	9.1       	about 9.1 kg  	line set: ZB vz. 30, vz. 26 family	I
+mgun/zb_vz26                      	mgun            	12         	8.9       	8.9 kg        	line added: ZB vz. 26	K
+bazooka/bazooka.ammo              	bazooka ammo    	2.75       	1.59      	1.59 kg       	line added: M6A1 rocket; GoH base bazooka.heat 1.59	V
+bazooka/bazooka.weapon            	bazooka         	6.1        	6         	6.0 kg        	line added: M1A1 bazooka 13.25 lb; GoH base bazooka_m1a1 6	V
+bazooka/bazooka.wp.ammo           	bazooka ammo    	2.75       	1.59      	1.59 kg       	line set: M10 WP rocket; GoH base bazooka.wp 1.59	V
+bazooka/bazooka_m9.weapon         	bazooka         	6.1        	7.2       	7.2 kg        	line added: M9A1 bazooka 15.9 lb; GoH base bazooka_m9a1 7.2	V
+bazooka/boom.ammo                 	bazooka ammo    	0.015      	0.015     	              	unknown or not a real weapon: lunge mine charge token: left
+bazooka/doublebazooka.weapon      	bazooka         	15         	15        	              	unknown or not a real weapon: built-in double launcher {inventory {noView}}, not referenced: left
+bazooka/faustpatrone_30.weapon    	bazooka         	6          	1.4       	about 1.4 kg  	line set: Panzerfaust 30 klein complete 3.2 - own warhead about 1.8; carries the shared 3.0 warhead	I
+bazooka/lunge_mine.weapon         	bazooka         	5          	5         	              	unknown or not a real weapon: lunge mine: published figures disagree; 5 kept
+bazooka/m18recoilless.ammo        	bazooka ammo    	2.75       	2.4       	2.4 kg        	line added: 57 mm M18 complete round; GoH base recoilless.heat 2.4	V
+bazooka/m18recoilless.fg.ammo     	bazooka ammo    	2.75       	2.4       	2.4 kg        	line set: 57 mm M306 HE complete round; GoH base recoilless.he 2.4	V
+bazooka/m18recoilless.weapon      	bazooka         	6.1        	20.2      	20.2 kg       	line added: M18 57 mm recoilless rifle 44.5 lb; GoH base recoilless_m18 20.1	K
+bazooka/m18recoilless.wp.ammo     	bazooka ammo    	2.75       	2.4       	2.4 kg        	line set: 57 mm M308 WP complete round; GoH base recoilless.wp 2.4	V
+bazooka/panzerfaust.ammo          	bazooka ammo    	2.75       	3         	3.0 kg        	line added: Panzerfaust warhead with tail boom (30/60/100 share it in the mod)	K
+bazooka/panzerfaust.weapon        	bazooka         	6          	3.8       	about 3.8 kg  	line set: model panzerfaust100: complete 6.8 - shared warhead 3.0	I
+bazooka/panzerfaust_30.weapon     	bazooka         	6          	2.1       	about 2.1 kg  	line set: Panzerfaust 30 complete 5.1 - shared warhead 3.0	I
+bazooka/panzerfaust_60.weapon     	bazooka         	6          	3.1       	about 3.1 kg  	line set: Panzerfaust 60 complete 6.1 - shared warhead 3.0	I
+bazooka/panzershreck.ammo         	bazooka ammo    	2.75       	3.25      	3.25 kg       	line added: RPzB Gr 4322; GoH base panzershreck 3.3	K
+bazooka/panzershreck.weapon       	bazooka         	6.1        	11        	11 kg         	line added: RPzB 54 with shield; GoH base panzershreck_54 11	V
+bazooka/piatrocket.ammo           	bazooka ammo    	2.75       	1.18      	1.18 kg       	line added: PIAT bomb 2.6 lb (GoH piat_bomb 1.1)	K
+bazooka/piatrocket.weapon         	bazooka         	6          	14.5      	14.5 kg       	line set: PIAT 32 lb (GoH piat 15)	K
+bazooka/raketenwerfer43.weapon    	bazooka mounted 	15         	15        	              	no effect, left: Weaponry place only (eWeaponPlace.cpp:491)
+bazooka/rpg_ammo.pattern          	pattern         	2.75       	2.75      	              	pattern, not an item; every carried child has its own line
+bazooka/rpg_weapon.pattern        	pattern         	6.1        	6.1       	              	pattern, not an item; every carried child has its own line
+bazooka/rpg_weapon_buildin.pattern	pattern         	6.1        	6.1       	              	pattern, not an item; every carried child has its own line
+bazooka/type_4.ammo               	bazooka ammo    	2.75       	4.1       	about 4.1 kg  	line added: Type 4 70 mm rocket	I
+bazooka/type_4at.weapon           	bazooka         	6.1        	8         	about 8 kg    	line added: Type 4 70 mm rocket launcher with bipod	I
+flame/balloon                     	flame container 	14         	14        	              	left right: tank or lance in the range of the real sets (fuel is a separate filling, 0.8 kg per unit)	I
+flame/balloon_g                   	flame container 	14         	14        	              	left right: tank or lance in the range of the real sets (fuel is a separate filling, 0.8 kg per unit)	I
+flame/balloon_ita                 	flame container 	14         	14        	              	left right: tank or lance in the range of the real sets (fuel is a separate filling, 0.8 kg per unit)	I
+flame/balloon_roks_2              	flame container 	14         	14        	              	left right: tank or lance in the range of the real sets (fuel is a separate filling, 0.8 kg per unit)	I
+flame/balloon_roks_3              	flame container 	14         	14        	              	left right: tank or lance in the range of the real sets (fuel is a separate filling, 0.8 kg per unit)	I
+flame/flamer_t_ger                	flame mounted   	100        	100       	              	no effect, left: Weaponry place only (eWeaponPlace.cpp:491)
+flame/flamer_t_ger2               	flame           	100        	100       	              	left right: tank or lance in the range of the real sets (fuel is a separate filling, 0.8 kg per unit)	I
+flame/flamer_t_ks_25              	flame           	100        	100       	              	left right: tank or lance in the range of the real sets (fuel is a separate filling, 0.8 kg per unit)	I
+flame/flamer_t_rus                	flame mounted   	100        	100       	              	no effect, left: Weaponry place only (eWeaponPlace.cpp:491)
+flame/flamer_t_uk                 	flame mounted   	100        	100       	              	no effect, left: Weaponry place only (eWeaponPlace.cpp:491)
+flame/flamer_t_us                 	flame           	100        	100       	              	left right: tank or lance in the range of the real sets (fuel is a separate filling, 0.8 kg per unit)	I
+flame/flame_thrower               	flame           	2          	2         	              	left right: tank or lance in the range of the real sets (fuel is a separate filling, 0.8 kg per unit)	I
+flame/flame_thrower_g             	flame           	2          	2         	              	left right: tank or lance in the range of the real sets (fuel is a separate filling, 0.8 kg per unit)	I
+flame/flame_thrower_ssd           	flame mounted   	100        	100       	              	no effect, left: Weaponry place only (eWeaponPlace.cpp:491)
+flame/flame_thrower_tank          	flame mounted   	100        	100       	              	no effect, left: Weaponry place only (eWeaponPlace.cpp:491)
+flame/flame_thrower_tank_ita      	flame           	100        	100       	              	left right: tank or lance in the range of the real sets (fuel is a separate filling, 0.8 kg per unit)	I
+flame/flammenwerfer_14            	flame           	30         	30        	              	left right: tank or lance in the range of the real sets (fuel is a separate filling, 0.8 kg per unit)	I
+flame/l335f_flame                 	flame mounted   	100        	100       	              	no effect, left: Weaponry place only (eWeaponPlace.cpp:491)
+flame/roks-2                      	flame           	2          	2         	              	left right: tank or lance in the range of the real sets (fuel is a separate filling, 0.8 kg per unit)	I
+flame/roks-3                      	flame           	2          	2         	              	left right: tank or lance in the range of the real sets (fuel is a separate filling, 0.8 kg per unit)	I
+flame/ronson_flamethrower         	flame           	100        	100       	              	left right: tank or lance in the range of the real sets (fuel is a separate filling, 0.8 kg per unit)	I
+flame/tank_balloon                	flame container 	40         	40        	              	left right: tank or lance in the range of the real sets (fuel is a separate filling, 0.8 kg per unit)	I
+smokegun/1xsmokegun               	smokegun mounted	10         	10        	              	no effect, left: Weaponry place only (eWeaponPlace.cpp:491)
+smokegun/2xsmokegun               	smokegun        	10         	10        	              	unknown, left: vehicle smoke discharger, no figure found
+smokegun/3xsmokegun               	smokegun        	10         	10        	              	unknown, left: vehicle smoke discharger, no figure found
+smokegun/smoke.ammo               	smokegun ammo   	1.5        	1.5       	              	unknown, left: vehicle smoke discharger, no figure found
+smokegun/smoke1.pattern           	pattern         	10         	10        	              	pattern, not an item; every carried child has its own line
+smokegun/smokecaller              	smokegun        	50         	50        	              	unknown, left: vehicle smoke discharger, no figure found
+smokegun/smokecaller.ammo         	smokegun ammo   	0          	0         	              	unknown or not a real weapon: no mass line: 0; vehicle smoke round: left
+gun/100mm_d10c                    	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/100mm_d10c_vet                	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/105mm_40_43m                  	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/105mm_k18                     	gun             	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/105mm_l31                     	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/105mm_l31_2                   	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/105mm_m2a1                    	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/105mm_m2a1_2                  	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/105mm_m2a1_2_vet              	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/105mm_m2a1_vet                	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/105mm_m4a3                    	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/105mm_m4a3_2                  	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/105mm_stuh42                  	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/105mm_stuh42_vet              	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/105mm_type6                   	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/105mm_type91                  	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/105mm_type91_2                	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/114mm_bl45                    	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/114mm_bl45_2                  	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/120mm_type97                  	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/122mm_a19s                    	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/122mm_a19s_vet                	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/122mm_d25                     	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/122mm_d25_elite               	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/122mm_d25_vet                 	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/122mm_m30                     	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/122mm_m30s                    	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/122mm_m30s_2                  	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/122mm_m30_2                   	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/125mm_ampulomet               	gun             	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/128mm_kwk44                   	gun             	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/128mm_l61                     	gun             	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/128mm_pak44                   	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/128mm_pak44_2                 	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/128mm_pak44_vet               	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/12mm_vickers50                	gun mounted     	255        	255       	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/149mm_obice                   	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/149mm_obice_vet               	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/150mm_sfh18                   	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/150mm_sfh18_2                 	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/150mm_sig33                   	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/150mm_sig33a                  	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/150mm_sig33a_2                	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/150mm_sig33b                  	gun             	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/150mm_sig33_2                 	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/150mm_stuh43                  	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/150mm_type38                  	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/150mm_type38_2                	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/150mm_type96                  	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/150mm_type96_2                	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/150mm_type_89                 	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/150mm_type_89_2               	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/152mm_bl6                     	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/152mm_bl6_2                   	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/152mm_d1                      	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/152mm_d1_2                    	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/152mm_m10t                    	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/152mm_ml20                    	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/152mm_ml20a                   	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/152mm_ml20a_2                 	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/152mm_ml20a_2_vet             	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/152mm_ml20a_vet               	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/152mm_ml20_2                  	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/155mm_c17s                    	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/155mm_gpf                     	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/155mm_longtom                 	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/155mm_longtom_2               	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/155mm_longtom_2_vet           	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/155mm_longtom_vet             	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/155mm_m114                    	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/155mm_m114_2                  	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/155mm_m114_2_vet              	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/155mm_m114_vet                	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/155mm_m12                     	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/155mm_m12_2                   	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/155mm_m12_2_vet               	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/155mm_m12_vet                 	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/15mm_besa                     	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/170mm_kanone_18               	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/170mm_kanone_18_2             	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/183mm_bl72                    	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/183mm_bl72_2                  	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/203mm_gun                     	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/203mm_gun_2                   	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/203mm_m115                    	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/203mm_m115_2                  	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/203mm_m115_2_vet              	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/203mm_m115_vet                	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/20mm_breda_m35                	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/20mm_fka_wz                   	gun             	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/20mm_flak38                   	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/20mm_flak38_x4                	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/20mm_kwk30                    	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/20mm_kwk38(l55)               	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/20mm_m35                      	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/20mm_oerlikon                 	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/20mm_s18_100                  	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/20mm_Scotti                   	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/20mm_scotti_x4                	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/20mm_solothurn                	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/20mm_tns                      	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/20mm_type2                    	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/210mm_gun                     	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/210mm_mrs18                   	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/210mm_mrs18_2                 	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/25mm_1934                     	gun             	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/25mm_sa35                     	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/280mm_gun                     	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/280mm_gun_2                   	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/28mm_spzb41                   	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/290mm_mortar                  	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/30mm_mk103x2                  	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/37mm_61-k                     	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/37mm_bofors                   	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/37mm_flak43                   	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/37mm_flak_36                  	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/37mm_hori                     	gun mounted     	0          	0         	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/37mm_kwk36                    	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/37mm_kwk38t                   	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/37mm_l40                      	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/37mm_m1a2                     	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/37mm_m3                       	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/37mm_m5                       	gun mounted     	0          	0         	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/37mm_m6                       	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/37mm_pak35                    	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/37mm_pak36                    	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/37mm_type38                   	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/40mm_41M                      	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/40mm_42M                      	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/40mm_bofors                   	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/40mm_bofors_36m               	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/40mm_m19                      	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/40mm_oqf2pdr                  	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/40mm_oqf2pdr_at               	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/40mm_oqf2pdr_lj               	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/45mm_20k                      	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/45mm_20k_at                   	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/45mm_20k_vet                  	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/45mm_m42                      	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/45mm_m42_vet                  	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/47mm_m47_32                   	gun             	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/47mm_m47_40                   	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/47mm_type1                    	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/50mm_kwk38                    	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/50mm_kwk39                    	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/50mm_pak38                    	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/50mm_pak38_elite              	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/50mm_pak38_vet                	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/57mm_m1                       	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/57mm_oqf                      	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/57mm_oqf_at                   	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/57mm_type2                    	gun mounted     	0          	0         	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/57mm_type97                   	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/57mm_zis2                     	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/57mm_zis2_vet                 	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/57mm_zis4                     	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/600mm_gun                     	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/75mm_41m                      	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/75mm_41m_vet                  	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/75mm_43m                      	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/75mm_43m_vet                  	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/75mm_dt                       	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/75mm_dt_2                     	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/75mm_dt_2_elite               	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/75mm_dt_elite                 	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/75mm_kwk37                    	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/75mm_kwk37_2                  	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/75mm_kwk40                    	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/75mm_kwk40(l48)               	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/75mm_kwk40(l48)_vet           	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/75mm_kwk40_vet                	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/75mm_kwk42                    	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/75mm_kwk42_ace                	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/75mm_kwk42_veteran            	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/75mm_leig18                   	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/75mm_leig18_2                 	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/75mm_m1897a4                  	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/75mm_m2                       	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/75mm_m2a                      	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/75mm_m2_2                     	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/75mm_m3                       	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/75mm_m3_2                     	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/75mm_m75_18                   	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/75mm_m75_27                   	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/75mm_m75_32                   	gun             	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/75mm_m75_34                   	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/75mm_mk5                      	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/75mm_pak39                    	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/75mm_pak39_vet                	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/75mm_pak40                    	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/75mm_pak40_vet                	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/75mm_stuk37                   	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/75mm_stuk40                   	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/75mm_stuk40_ace               	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/75mm_stuk40_l43               	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/75mm_stuk40_vet               	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/75mm_stuk42                   	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/75mm_stuk42_vet               	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/75mm_type3                    	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/75mm_type41                   	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/75mm_type41_2                 	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/75mm_type5                    	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/75mm_type5a                   	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/75mm_type5_elite              	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/75mm_type90                   	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/75mm_type90_2                 	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/75mm_type99                   	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/76mm_1909                     	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/76mm_f32                      	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/76mm_f34                      	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/76mm_f34_vet                  	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/76mm_kt26                     	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/76mm_l11                      	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/76mm_m1a2                     	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/76mm_m1a2_2                   	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/76mm_m1a2_fury                	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/76mm_m1a2_vet                 	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/76mm_m43                      	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/76mm_m43_2                    	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/76mm_m5                       	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/76mm_m7                       	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/76mm_m7_2                     	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/76mm_mk4                      	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/76mm_mk4_2                    	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/76mm_mk4_2elite               	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/76mm_mk4_elite                	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/76mm_mk4_vet                  	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/76mm_qf13                     	gun             	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/76mm_qf3                      	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/76mm_zis3                     	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/76mm_zis3_2                   	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/76mm_zis3_2_vet               	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/76mm_zis3_vet                 	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/76mm_zis5_vet                 	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/77mm_hv                       	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/77mm_hv_elite                 	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/85mm_52k                      	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/85mm_52k_vet                  	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/85mm_d5s_vet                  	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/85mm_d5t_vet                  	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/85mm_zis53                    	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/85mm_zis53_elite              	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/85mm_zis53_vet                	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/88mm_flak18                   	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/88mm_flak18_2                 	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/88mm_flak36                   	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/88mm_flak36_2                 	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/88mm_flak36_2_vet             	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/88mm_flak36_vet               	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/88mm_flak37                   	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/88mm_flak37_2                 	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/88mm_kwk36                    	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/88mm_kwk36_ace                	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/88mm_kwk36_veteran            	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/88mm_kwk43                    	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/88mm_kwk43_ace                	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/88mm_kwk43_vet                	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/88mm_oqfmk2                   	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/88mm_oqfmk2_2                 	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/88mm_oqfmk2_2_vet             	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/88mm_oqfmk2_vet               	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/88mm_pak43                    	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/88mm_pak43_vet                	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/88mm_pak43_vet_at             	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/88mm_type99                   	gun             	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/90mm_m15                      	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/90mm_m15_ace                  	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/90mm_m3                       	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/90mm_m3_m36                   	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/90mm_m3_m36_2                 	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/90mm_m3_m36_2_vet             	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/90mm_m3_m36_vet               	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/90mm_m3_vet                   	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/90mm_m90_53                   	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/90mm_m90_53_vet               	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/93mm_vickers                  	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/95mm_oqf                      	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/gun.pattern                   	pattern         	1000       	1000      	              	pattern, not an item; every carried child has its own line
+gun/gun2.pattern                  	pattern         	1000       	1000      	              	pattern, not an item; every carried child has its own line
+gun/gun2_art.pattern              	pattern         	1000       	1000      	              	pattern, not an item; every carried child has its own line
+gun/gun_art.pattern               	pattern         	1000       	1000      	              	pattern, not an item; every carried child has its own line
+gun/m149_40                       	gun             	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/np_76mm_f22                   	gun             	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/qf45                          	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/skoda_75mm_gebirgskanone      	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+gun/skoda_75mm_gebirgskanone_2    	gun mounted     	1000       	1000      	              	no effect, left: vehicle or gun Weaponry weapon, its item is in no inventory box (eWeaponPlace.cpp:491); only the Library page prints it (eGUI_Library.cpp:641)
+packs/ita_pack1                   	packs container 	3          	3         	              	left right: empty pack about 2-3 kg	I
+packs/ita_pack2                   	packs container 	3          	3         	              	left right: empty pack about 2-3 kg	I
+packs/med_backpack                	packs container 	3          	3         	              	left right: empty pack about 2-3 kg	I
+packs/mg_backpack                 	packs container 	3          	3         	              	left right: empty pack about 2-3 kg	I
+packs/packs.pattern               	pattern         	3          	3         	              	pattern, not an item; every carried child has its own line

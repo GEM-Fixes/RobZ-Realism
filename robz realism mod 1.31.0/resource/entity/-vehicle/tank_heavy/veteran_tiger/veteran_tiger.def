@@ -13,27 +13,34 @@
 	{volume "body1"	;нижн€€ часть корпуса и гласис
 		{tags "body"}
 		{component "body"}
+		; 2026-11-29 (owner: "split them", "Assume goh is right", armour split): body1 left, lower hull side + glacis, base 62
+		;   (tiger1e.ext:42-44), was 82 from the macro; right, lower nose plate, 82 (tiger1h.ext:44 "Lower Nose": a
+		;   different version, Tiger H; tiger1e has no own slot for it, its nose slot 102 covers it); was own right 80
 		{thickness 62	;борта и верхний гласис
 			{front	100}
 			{rear	82}
 			{top	0.1}	;внутренн€€ стенка
 			{bottom	28}
-			{right	80}	;нижний гласис
+			{right	82}	;нижний гласис
 		}
 	}
 	{volume "body2"	;верхн€€ лобова€ деталь корпуса
 		{tags "body"}
 		{component "body"}
 		{thickness 82
-			{front	100}
+			; 2026-11-29 (owner: "split them", "Assume goh is right", armour split): body2 front, driver plate, 102; sides base 82;
+			;   top, hull roof, 26; bottom 25 (tiger1e.ext:49-54); was macro 62 / 62 / 25, own 100 / 82 / 28 / 28
+			{front	102}
 			{rear	0.1}	;внутренн€€ стенка
-			{top	28}
-			{bottom	28}
+			{top	26}
+			{bottom	25}
 		}
 	}
 	{volume "body3"	;верхн€€ часть корпуса
 		{tags "body"}
 		{component "body"}
+		; 2026-11-29 (owner: "split them", "Assume goh is right", armour split): body3 left/right, upper hull side, base 82 now shown
+		;   (tiger1e.ext:50); was 62 from the macro
 		{thickness 82
 			{front	0.1}	;внутренн€€ стенка
 			{rear	10}	;внутренн€€ стенка
@@ -47,7 +54,8 @@
 		{thickness 82
 			{front	10}	;внутренн€€ стенка
 			{rear	82}
-			{top	20}
+			; 2026-11-29 (owner: "split them", "Assume goh is right", armour split): body4 top, hull roof, 26 (tiger1e.ext:68); was 20
+			{top	26}
 			{bottom	28}
 		}
 	}
@@ -55,12 +63,15 @@
 		{tags "turret"}
 		{component "turret"}
 		{able {holed}}
+		; 2026-11-29 (owner: "split them", "Assume goh is right", armour split): turret front 100, sides base 82, roof 40 and front
+		;   roof (right slot) 40 (tiger1e.ext:72-75, late Tiger E roof), bottom 25; was macro 102 / 82 / 25, own
+		;   top 28, bottom 20, right 80
 		{thickness 82
 			{front	100}
 			{rear	82}
-			{top	28}
-			{bottom	20}
-			{right	80}	;лобовой скос башни
+			{top	40}
+			{bottom	25}
+			{right	40}	;лобовой скос башни
 		}
 	}
 	("vol_turret_hole_only" name(hole_man))
@@ -86,14 +97,33 @@
 	{Volume "trackright"
 	}
 
-	("armor_heavy_advanced" turret(102 82 82 25) body_mm(102 82 82 25) body2(62 62 82 25) body3(102 62 82 25))
+	; 2026-11-29 (owner: "split them", "Assume goh is right", armour split): macro sides set to 0 so the volumes' own
+	;   slots show (engine: area 0 = own slot, eGameEntityArmor.cpp:135-137): turret front, sides, top/bottom; body1
+	;   sides; body2 front, sides, top/bottom; body3 sides. Own values above, from Gates of Hell tiger1e.ext:41-79;
+	;   was turret(102 82 82 25) body_mm(102 82 82 25) body2(62 62 82 25) body3(102 62 82 25)
+	("armor_heavy_advanced" turret(0 0 82 0) body_mm(102 0 82 25) body2(0 0 82 0) body3(102 0 82 25))
 	("armor_engine"  t(10 82 82 25))
-	("armor_mantlet" t(130))
+	; 2026-11-29 (owner: "Assume goh is right", "Build the cast factor in but comment it"): mantlet
+	;   cast: nominal 130 mm x 0.8063 (Gates of Hell cast-steel factor) = 104.8
+	;   source tiger1e.ext:82-83 (one mantlet figure, 130, no larger face: the full-thickness rule changes nothing); was 130
+	("armor_mantlet" t(104.8))
+	; 2026-11-29 (owner: "split them", armour split): turret_drive, the internal 0.5 m box of "new_components", falls
+	;   in the turret area ("turret*") and has no own thickness, so with the turret macro sides at 0 it would read 0;
+	;   it keeps today's values here (owner question: 0 like the other internal modules?); was the macro 102 / 82 / 82 / 25
+	{volume "turret_drive"
+		{thickness 82
+			{front	102}
+			{top	25}
+			{bottom	25}
+		}
+	}
 	("ger_2-5x_sight")
 	("ger_5x_sight")
 
 
-	("shield" args 8)
+	; 2026-11-29 (owner: "Assume goh is right"): mud guards 4 mm (Gates of Hell tiger1e.ext:7 "mud guards 4mm",
+	;   shield_tear args 4); was 8
+	("shield" args 4)
 	{extender "shield"
 		{on}
 	}

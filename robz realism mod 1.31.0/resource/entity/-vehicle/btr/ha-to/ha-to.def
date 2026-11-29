@@ -2,7 +2,9 @@
 	(include "/properties/tank.ext")
 	(include "/properties/selection/vehicle.inc" scale(1.2))
 	(include "/properties/car_crew.ext")
-	{props "medium" "-turret" "opened" "nebelwerfer" "vision_vehicle_high"}
+	; FX 2026-11-29 (owner: "Muzzle blast no smoke"): muzzle_maximum_nodust, the heavy-mortar muzzle blast of the Karl (flash, dust, heavy shot sound),
+	; was "nebelwerfer" (rocket launch smoke "startsmoke" on firing); its death blast moved to the "ha-to tank" block of interaction_entity/tank.inc
+	{props "medium" "-turret" "opened" "muzzle_maximum_nodust" "vision_vehicle_high"}
 
 	{extender "enumerator"}
 

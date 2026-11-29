@@ -1,4 +1,5 @@
 {on blast_hit
+	{if min_energy 0.0002	; ring-energy guard 2026-11-29: canister rings (energy codes 0.000105-0.000195, dummy.inc canister_carrier_*) skip this handler: they set the blasted_* locks below before any energy test, so real HE that follows would not count (review R3). min_energy is strictly greater (eIA_If.cpp:406), the same line as the human.inc dispatcher; no new flag name (review R1)
 	{if volume "body"
 		{if hit_side front
 			{if tagged "10_dam_b_body_front"
@@ -3080,6 +3081,9 @@
 			}
 		}
 	}
+		else stuff "canister"	; ALERT robz_ring_guard_sourced 2026-11-29 (owner: "1 yes", alerts that cost a small test or one timer per shot), notes/robz-script-alerts.md: rings have no source, so a canister-tagged blast of 0.0002 or less here is a ring that carries one. One test per weak blast; the guard's skip is unchanged
+		{con "ROBZ-ALERT robz_ring_guard_sourced: a canister-tagged blast of 0.0002 or less reached the ring-energy guard, in blast_safety.inc blast_hit"}
+	}	; end of the ring-energy guard 2026-11-29
 }
 
 

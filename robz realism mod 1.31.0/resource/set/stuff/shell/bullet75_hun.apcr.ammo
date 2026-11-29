@@ -1,9 +1,9 @@
 {from "pattern apcr"
-	{tag "big" "size_small" "shell_medium" "pierce"}
+	{tag "big" "size_small" "shell_medium_apcr" "pierce"}	; 2026-11-29: APCR class, as bullet75.ger/gerl/gerp.apcr and bullet76.rus.apcr; was shell_medium (the HE-filler class)
 	{inventory
 		{size 5 1}
 	}
-	{mass 11.9}
+	{mass 8.61}	; 2026-11-29 (owner: "3 handle ALL weapon and ammo masses to the best of your ability"): complete round, as bullet75_hun.ap (GoH l43 apcr) [I]; was 11.9
 	("apcr" args 0.78)
 	{entity "hun_shell_75_aprc"}
 }

@@ -106,6 +106,8 @@
 {"bullet75 gers heatb" 		"75mm Gr.38 Hl/B (HEAT) (KwK.37)"}
 ; [new] stuff shell/bullet75.gers.heatc.ammo | weight 11.9 | used by 75mm_kwk37, 75mm_lg40
 {"bullet75 gers heatc" 		"75mm Gr.38 Hl/C (HEAT) (KwK.37)"}
+; [new] stuff shell/bullet75.gers.sm.ammo | weight 6.16 | used by 75mm_kwk37, 75mm_kwk37_2, 75mm_stuk37, 75mm_k51(l24) (rounds-axis-2, 2026-11-29)
+{"bullet75 gers sm" 		"75mm Nbgr. (Smoke) (KwK.37)"}
 ; [new] stuff shell/bullet75.ger.apcbc.ammo | weight 11.9 | used by 75mm_dt, 75mm_dt_2, 75mm_dt_elite, 75mm_kwk40 +2 more
 {"bullet75 ger apcbc" 		"75mm PzGr.39 (APCBC-HE) (KwK.40)"}
 ; [new] stuff shell/bullet75.ger.apcr.ammo | weight 11.9 | used by 75mm_dt, 75mm_dt_2, 75mm_dt_elite, 75mm_kwk40 +2 more
@@ -188,12 +190,6 @@
 {"bullet75 usm8 heat" 		"75mm HEAT M66 Shell (M8)"}
 ; [new] stuff shell/bullet75.usm8.wp.art.ammo | weight 12 | used by 75mm_lg40, 75mm_m2, 75mm_m2_2, 75mm_m2a
 {"bullet75 usm8 wp art" 	"75mm WP M64 Shell (White phosphorous)(M8)"}
-; [new] stuff shell/bullet20.zenite.ap.ammo | cal 20mm | weight 25 | used by 20mm_flak38_x4, 20mm_oerlikon_x2, 20mm_type2
-{"bullet20 zenite ap" "AP 20mm Zenite"}
-; [new] stuff shell/bullet20.zenite.fg.ammo | weight 25 | used by 20mm_flak38_x4, 20mm_oerlikon_x2, 20mm_type2
-{"bullet20 zenite fg" "HE 20mm Zenite"}
-; [new] stuff shell/bullet37.zenite.fg.ammo | weight 25 | used by 37mm_flak36
-{"bullet37 zenite fg" "HE 37mm FlaK rounds"}
 ; [new] stuff shell/bullet75.ger.heatb.ammo | weight 11.9 | used by 75mm_dt, 75mm_dt_2, 75mm_dt_elite, 75mm_kwk40 +2 more
 {"bullet75 heat" "HEAT 75mm"}
 ; [new] stuff shell/bullet105.ger.heat.ammo | weight 19 | used by 105mm_k18, 105mm_l31, 105mm_l31_2, 105mm_stuh42

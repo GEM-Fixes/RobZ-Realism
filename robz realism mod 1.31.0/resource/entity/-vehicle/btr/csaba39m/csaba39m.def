@@ -46,7 +46,8 @@
 	("armor_medium" args 1.1)
 	{extender "inventory"
 		{box
-			{item "ammo bullet20_hun zenite" 1350}
+			{item "ammo bullet20_hun zenite" 675}	; 2026-11-29 (rounds-axis N6): HE added, AP 1350 -> 675 + HE 675 (GoH Breda units about 1:1), total kept
+			{item "ammo bullet20_hun zenite fg" 675}
 			{item "ammo gabauer_belt" 700}
 		}
 	}

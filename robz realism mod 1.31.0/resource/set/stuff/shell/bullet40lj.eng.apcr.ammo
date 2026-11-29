@@ -1,0 +1,13 @@
+; 2-pdr APSV Shot Mk II for the Littlejohn adaptor (May 1944). rounds audit, 2026-11-29.
+; GoH base bulleteng_40.littlejohn.apcr2; loads only through the Littlejohn gun 40mm_oqf2pdr_lj (filling "bullet40lj eng").
+; size and weight as the mod's other 40 mm shells; mass 1.56 = complete round of GoH base bulleteng_40.littlejohn.apcr2 (2026-11-29, was 3.6).
+{from "pattern apcr"
+	{tag "size_minimum" "shell_minimum" "pierce"}	; 2026-11-29 (owner: "2 yes", class tags for the classless rounds; same defect found after the 8): shell_minimum, as bullet40_hun.apcr; was shell_minimum_apcr
+	{inventory
+		{weight 40}
+		{size 3 1}
+	}
+	("us_apcr" args 0.27)
+	{mass 1.56}	; 2026-11-29 (owner: "Correct wrong shell masses"): complete round, GoH base shell/bulleteng_40.littlejohn.apcr2; was 3.6
+	{entity "shell_eng_apcbc_40"}
+}

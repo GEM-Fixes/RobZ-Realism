@@ -7,10 +7,12 @@
 	{recoveryTime 1}
 	{AimingTolerance 0.1}
 	{foresight "foresight"}
-	{gravity 3.34541}	; keeps the arc of speed 100 gravity 3 (was 30.72 at speed 320)
-	{speed 105.6}	; one third of the real muzzle velocity 320 m/s (0.33 x MV, as the barrage guns; was 320)
+	; REAL 2026-11-29 (owner: "Nebelwerfer 42 is actually the 28/32"): the 28/32 cm Nebelwerfer 41, six frames, 28 cm Spreng and 32 cm Flamm (ammo nebel)
+	; the name nebel42 is historical (it once stood for the 21 cm NbW 42); kept because units, sets and maps refer to it
+	{gravity 0.686887}	; keeps the arc of speed 100 gravity 3, as wurfrahmen40 (was 3.34541 at speed 105.6)
+	{speed 47.85}	; 0.33 x real MV 145 m/s of the 28/32 cm Wurfkoerper (was 105.6 = 0.33 x 320 m/s of the 21 cm rocket)
 	{burst {min 6} {noaiming}}
-	{range 250 250}
+	{range 230 230}	; rocket line 204 + 14.6 per real km of 1925 m (28 cm Spreng, as wurfrahmen40) = 232.1, rounded to 5 m; was 250 (never raised)
 	{rechargeTime 250}
 	{spreading
 		{SpreadRadius 25}

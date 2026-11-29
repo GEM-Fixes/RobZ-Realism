@@ -3,6 +3,7 @@
 ; changed from vanilla
 {"vickers_stan" "<c(c3baae)>machine gun</c>"}
 {"isu122" "<c(c3baae)>heavy self-propelled gun</c>"}
+{"ha-to" "<c(c3baae)>heavy self-propelled mortar</c>"}
 {"m4a3m" "<c(c3baae)>minesweeper prime mover</c>"}
 {"t34m" "<c(c3baae)>minesweeper prime mover</c>"}
 {"zis2" "<c(c3baae)>light AT gun</c>"}
@@ -137,6 +138,7 @@
 {"m36_vet" "<c(c3baae)>heavy tank destroyer</c>"}
 {"nebelwerfer41_2" "<c(c3baae)>rocket artillery</c>"}
 {"pak36_ger2" "<c(c3baae)>light AT gun</c>"}
+{"pak36_41" "<c(c3baae)>light AT gun</c>"}
 {"pak38_ger2" "<c(c3baae)>medium AT gun</c>"}
 {"np_pak40" "<c(c3baae)>heavy AT gun</c>"}
 {"pak40_ger2" "<c(c3baae)>heavy AT gun</c>"}
@@ -147,3 +149,11 @@
 {"su76_guard" "<c(c3baae)>light tank destroyer</c>"}
 {"su85_guard" "<c(c3baae)>medium tank destroyer</c>"}
 {"type4_75mm_elite" "<c(c3baae)>AA gun</c>"}
+; year splits of the rounds audit 2026-11-29: same line as the parent unit
+{"isu122_44" "<c(c3baae)>heavy self-propelled gun</c>"}
+{"isu122_guard_44" "<c(c3baae)>heavy self-propelled gun</c>"}
+{"mk7_43" "<c(c3baae)>airborne tank</c>"}
+{"mk2daimler_43" "<c(c3baae)>armoured car</c>"}
+{"m30_1938_41" "<c(c3baae)>medium field howitzer</c>"}
+; Littlejohn Daimler and 1944 hero vehicle, rounds audit 2026-11-29
+{"mk2daimler_lj" "<c(c3baae)>armoured car</c>"}

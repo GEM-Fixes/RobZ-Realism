@@ -3,8 +3,8 @@
 	{inventory
 		{size 5 1}
 	}
-	("fg_minimum" args 3.8)
+	("fg_minimum" args 3.4)	; 2026-11-29: OF-350 0.621 kg (GoH bulletrus_76.he) -> 3.38 on the fg_minimum line 2.10 + 2.06 x kg; was 3.8
 	("rus_he" args 0.8)
-	{mass 13}
+	{mass 8.2}	; 2026-11-29 (owner: "Correct wrong shell masses"): complete round, GoH base shell/bulletrus_76.he; was 13
 	{entity "shell_fg_76_zis3"}
 }

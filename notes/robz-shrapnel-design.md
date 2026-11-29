@@ -1,0 +1,466 @@
+# RobZ Realism: shrapnel shell design and the missing rounds (2026-11-29)
+
+Status: DESIGN ONLY. No game file, tool or other note was changed. Nothing here was run in the game.
+Owner's words (2026-11-29): "Also start designing the shrapnel shells based on the canister rounds and figure
+out which ones we are missing".
+Tags: [V] read in data or code (path:line), [I] inferred, [T] needs a game run, [R] read in a source today
+(title or URL), [K] recalled from memory (work and confidence).
+Mod root below = `robz realism mod 1.31.0/resource/`. Engine paths are under the as64 source tree.
+Scratch (models and listings): `E:\arsenal-tmp\wave5\shrapnel\`: census.js / census.out.txt (gun files and
+the units that mount them), zone.js / zone.out.txt (ring model), goh\ (unpacked base Gates of Hell
+gamelogic.pak, read only).
+
+
+## 1. What a shrapnel shell is
+
+1. A thin steel case full of lead balls over a small black-powder charge and a time fuze in the nose.
+   Soviet 76 mm Sh-354: 260 balls of 12.7 mm, 11 g each, 85 g of powder [R ww2data.blogspot.com 2015/08,
+   "76mm Artillery and Tank Gun Projectiles"].
+2. The gunner sets the fuze so the shell bursts in the air a little short of the target and above it.
+3. The charge blows the balls out of the nose. They go on FORWARD in a cone at the shell's speed plus about
+   150 ft/s [R en.wikipedia "Shrapnel shell"] and beat a long, narrow strip of ground.
+4. Balls stay lethal about 300 yards past the burst for field guns, over 400 yards for heavy guns [R same].
+5. Canister is the same idea with no fuze: the case breaks at the muzzle and the cone starts at the gun.
+   Shrapnel with the fuze set to zero ("on canister") serves as canister in close defence [K Soviet gun
+   manuals, medium confidence].
+6. HE throws fragments all round from the point of burst, mostly on impact; shrapnel throws them forward only.
+7. Shrapnel is good against men standing or moving in the open, poor against men in trenches, behind walls or
+   under roofs: the balls come in at a shallow angle and the charge has no blast.
+8. Set "on impact" the shell is a weak AP stand-in: the Soviets fired it so at tanks in 1941 when AP was short.
+   Base Gates of Hell does exactly this for the KT-28 (section 5.1) [V].
+9. Most armies replaced it with time-fuzed HE between the wars. In WWII the Soviet Union, Japan and Italy still
+   issued it; the US and Britain kept old stocks; Germany had dropped it for its field guns [K, medium].
+10. The game has no time or proximity fuze. Owner: "no timed or proximity air burst yet exists so it's by
+    chance".
+
+
+## 2. What the mod has today
+
+No shrapnel at all. Details:
+
+| item looked for                       | where                          | found                                       |
+|---------------------------------------|--------------------------------|---------------------------------------------|
+| round file named shrapnel             | set/stuff/shell (297 entries)  | none [V file list]                          |
+| the word shrapnel anywhere            | set/stuff, properties, locale  | none [V grep]                               |
+| shell kinds (by file suffix)          | set/stuff/shell                | no shrapnel kind [V]; list below            |
+| forward-cone system                   | canister design C              | the only one; built, not run in the game    |
+| "zenite" rounds                       | bullet20..40 *zenite*          | small AA rounds, impact fuzed [V]           |
+| "cu" rounds                           | bullet47_ita.cu, bullet75_ita  | Italian EP hollow charge [V header]         |
+| the open owner question               | robz-open-items.md:60 Q-23     | "BT-7A shrapnel round" [V]                  |
+
+Shell kinds in the mod [V `ls | uniq -c`]: fg 99, ap 32, heat 22, apcr 20, apcbc 18, aphe 14, sm 9, apc 7,
+wp 6, art 6, aphebc 6, zenite 5, hvap 4, heatc 4, heatb 4, apds 4, canister 3, heata 2, cu 2.
+Canister parts (all [V]):
+- rounds set/stuff/shell/bullet37.canister, bullet45.rus.canister, bullet76.rus.canister .ammo;
+- carriers entity/service/slicer/canister_carrier_{37,45,76}.def;
+- tails entity/fx/weapon/canister_tail_{37,45,76}.def;
+- carrier script set/interaction_entity/dummy.inc:649-720 (76 mm); dispatcher human.inc:712-755.
+
+Where Q-23 came from: the short Soviet 76 mm pass (BALANCE.md section 0zn, line 562) moved 76mm_kt26 (BT-7A)
+and 76mm_m43 (OB-25) to their own regimental rounds "bullet76 rusreg" (fg and heat only). Base Gates of Hell
+gives the KT-28 a third round labelled as the shrapnel shell (5.1). BALANCE.md:665 "No shrapnel round for the
+BT-7A (owner has not decided)", :674 "BT-7A: a shrapnel round for the KT-28?" [V].
+
+
+## 3. What the game can do without engine changes
+
+### 3.1 Engine facts that decide it (all [V])
+
+| fact                                                                  | cite                                |
+|-----------------------------------------------------------------------|-------------------------------------|
+| a shell past its max distance vanishes; it does not burst             | game/entity/eBullet.cpp:542-545     |
+| bullet-tagged rounds get maxDistance (3.2 - r^2) x aim range          | eBullet.cpp:324-329                 |
+| a shell bursts only on a hit (ground, wall, sheet, script detonate)   | canister study 8.1                  |
+| the burst spawns the ammo damage effects at the hit, along the flight | eBullet.cpp:436-457                 |
+| tail views are copied onto the tracer, which rides the real arc       | eBullet.cpp:332-347, 518-531        |
+| no drag: drop = 1/2 g t^2, g = g_gravity x the weapon's gravity       | eBullet.cpp:303-311, 491-523        |
+| view `Delay` counts down only for sprite views of an FX entity        | game/entity/eEntityFX.cpp:62-73     |
+| entity generator: first entity on the first tick, cannot be held     | eParticleGeneratorEntity.cpp:60-134 |
+| back; each emission picks a random entity kind                        | (same)                              |
+| particleview `Offset` moves the emit point in WORLD axes (z up)       | eParticleView.cpp:136-140           |
+| `Psi` / `Theta` with no spread tilt the emit axis by a fixed angle    | eParticleGenerator.cpp:319-339      |
+| the particle generator reads a `Color` key                            | eParticleGenerator.cpp:44           |
+| script blastwave takes `offset x y z`, world axes with no bone        | eIA_GameEntity.cpp:315-347          |
+| a spawned entity can run `{delay t ...}`, `{gravity}`, `{delete}`     | dummy.inc:649-720; act-entity.md:13 |
+| ring blasts have no source: they hurt every side and credit nobody    | canister study, Review R15          |
+| the vehicle brain weighs at most 4 ammo types per gun row             | eVehicleBrain.cpp:375-428 (`i < 4`) |
+
+So no data path gives a burst that depends on the distance to the target. What data CAN do: start the rings
+at a FIXED time (so a fixed distance) after the shot, on a carrier that leaves the muzzle with the shell.
+
+### 3.2 The options
+
+Cost basis: canister design C = 1 carrier entity + 32-38 small sourceless blasts per shot [V study, Built].
+MP: every option below that uses a carrier syncs as canister does (generator, delays and rand run in the game
+tick on shared random) [V study 12.2].
+
+| #  | option                         | per shot          | verdict                                          |
+|----|--------------------------------|-------------------|--------------------------------------------------|
+| O1 | fixed-fuze line carrier        | 1 + 34-38 blasts  | RECOMMENDED for direct-fire guns                 |
+| O2 | O1 with 2-3 fuze settings      | as O1             | costs items and AI slots; later if needed        |
+| O3 | fuze zero ("on canister")      | as O1             | FALLBACK; canister with the shrapnel numbers     |
+| O4 | cone thrown from first contact | 1 + rings         | rejected: cone starts at the target, into ground |
+| O5 | arc carrier (rides the shell)  | 1 + rings         | second step, howitzers (S4)                      |
+| O6 | timed tail on the true arc     | -                 | not possible [V 3.1]                             |
+| O7 | chance burst on obstacles      | 0                 | that is today's "by chance": HE-like, no cone    |
+
+O1 fixed-fuze line carrier. How: canister parts as built; the carrier script holds its rings until
+t_b = d_b / 100 s, then fires a forward cone of rings from d_b on, raised by `offset 0 0 h`.
+Limits: one burst distance d_b per round, whatever the target range; men nearer than d_b get only the shell's
+own hit; the carrier flies the launch line (gravity 0), not the arc: fine for direct fire (drop under 1 m at
+180 m game [I]), wrong for howitzer arcs. Player sees: tracer to the aim point, an air puff at d_b (3.3).
+
+O2 several settings. Two or three round files per gun ("short", "long"). One inventory item and one ammo
+button each; the brain sees only 4 ammo types per gun [V]; resupply rows double. The player picks the setting
+by the round's name.
+
+O3 fuze zero. O1 with d_b = 10-20 m: in effect canister with the shrapnel cone and ball count. No reach beyond
+the canister range; duplicates canister on guns that have it.
+
+O4 first contact. The shell's burst effect carries an fx whose entity generator throws a carrier forward from
+the hit point. The cone starts AT the target and goes past it; from a ground hit it points into the ground and
+contact_ground deletes the carrier at once. Real percussion shrapnel was weak for the same reason.
+
+O5 arc carrier. The tail emits the carrier at the shell's own game speed; the carrier script sets the shell's
+gravity (g x the weapon gravity factor), so with no drag on either it flies the same parabola [I]. Still a
+fixed time, so on a howitzer the burst lands somewhere else for every elevation. Ring points quantise by one
+tick of travel: 170 m/s x 65 ms = 11 m. The carrier speed after the engine's speed scaling is [T].
+
+O6 timed tail. Not possible: `Delay` is sprite-and-FX-entity only, and a generator's first emission cannot be
+held back [V 3.1].
+
+O7 chance burst. The shell bursts where it strikes trees or roofs (detonationThickness) as any shell does: the
+owner's "by chance". It gives an HE-like burst, not a forward cone.
+
+Recommendation: O1, one fuze setting per round (d_b fixed for that gun and named on the round), direct-fire
+guns only. Fallback: O3 (fuze zero) if the delayed carrier does not hold its line or timing in the test; it is
+the canister system with other numbers and the same test. O5 for howitzers is a second step (S4).
+
+### 3.3 What the player sees
+- The tracer flies to the aim point as any shell; the head strikes the man or ground it reaches.
+- At t_b a white puff in the air: a second, plain particle view in the tail whose one particle flies at
+  100 m/s and stays transparent until t_b by its `Color` key, then shows [I, T]. Render only, no game cost.
+- No dust per ball; the ring hits play the soldier's own hit effects.
+
+
+## 4. The design (O1)
+
+### 4.1 Parts
+
+| part              | reused as is                                         | new                                     |
+|-------------------|------------------------------------------------------|-----------------------------------------|
+| dispatcher        | human.inc:712-723: sourceless 0.0001-0.0002 blasts   | nothing                                 |
+|                   | go to "canister_ring"                                |                                         |
+| bands             | human.inc: 19 codes E = 0.0001 x (1 + p), p .05-.95  | nothing                                 |
+| kill              | "canister_kill": health_damage_count 500             | nothing                                 |
+| carrier .def      | canister_carrier_76.def body: piece.ext, collider    | entity/service/slicer/                  |
+|                   | "stuff", simulatorId "grenade", sphere 0.1           | shrapnel_carrier_NN.def                 |
+| tail fx           | canister_tail pattern: 1 entity, alpha 0, 100 m/s,   | entity/fx/weapon/shrapnel_tail_NN.def   |
+|                   | timetolive 0.05                                      | + the puff view (3.3)                   |
+| carrier script    | canister block shape: gravity 0, timed delays, two   | {"shrapnel_carrier_NN"} in dummy.inc;   |
+|                   | blastwaves per ring, delete on contact / ground hit  | first ring at t_b, `offset 0 0 1`       |
+| round file        | the canister .ammo shape                             | set/stuff/shell/bullet76.rus.shrapnel   |
+|                   |                                                      | .ammo etc. (tags below)                 |
+| gun block         | the {parameters "canister"} shape                    | {parameters "shrapnel"} in each ADD     |
+|                   |                                                      | gun's direct file                       |
+| targeting         | set/target/ammo.set:421-430 canister rules           | two "shrapnel" rules (4.6)              |
+| range             | none: the round keeps the gun's own HE range         | a "shrapnel" group in                   |
+|                   | (no range is raised)                                 | range_scale.rules.inc, zone rule (S5)   |
+
+Tags: item "bullet76 rus shrapnel" with "ammo small stackable shell_minimum", as the canister round. It must
+NOT hold the words "canister", "fg" or "art": then the canister rules and range group do not take it, and the
+barrage `_2` files (filling "... art" / "... fg") cannot load it [V fillings in census.out.txt].
+Own files for the other fillings: "bullet76 rusreg shrapnel" (76mm_kt26, 76mm_m43), "bullet76_rus shrapnel"
+(76mm_1909, np_76mm_f22), "bullet75_ita shrapnel" (75/27), "bullet75 jap shrapnel" (Type 90).
+No flag name (the scripts set none; 127 of 128 stays). No collider name (reuses "stuff"; 29 of 32 stays).
+
+### 4.2 Geometry and the range scale
+- Zone depth from the real lethal depth D past the burst, on the canister's small-arms line:
+  game zone Z = 45 + D / 6, k = Z / D game m per real m (range_scale.rules.inc, group "canister") [V].
+  Field guns D = 275 m (300 yd): Z = 90.8 m, k 0.330. Heavy guns D = 365 m (400 yd): Z = 105.8 m, k 0.290 [R].
+- Burst point d_b = R - Z, R = the gun's own HE (fg) game range: the zone then ends at the gun's HE reach, so
+  nothing reaches beyond a range the gun already has. ZiS-3 and 75/27: R 180 [V gun files, {parameters "fg"}].
+- Cone half angle 8 deg (76 / 75 mm), 9 deg (122 mm) [K Soviet and French gunnery texts, low; no source found
+  today]; kept in game metres as the canister keeps its cone: half width w(x) = 0.5 + tan(a) x, x = game m
+  past the burst.
+- Chances: real mean hits on a standing man (0.5 m2) at real X = x / k: m = N x 0.5 / (pi (X tan a)^2), centre
+  1.5 m, edge 0.5 m; P = 1 - exp(-hits). Layers inner 0.8 w, outer 1.6 w; rings every 0.6 x the outer radius
+  (canister 0.5); rings end where the real centre chance falls under 0.10 [I, model zone.js].
+- Burst height: rings raised 1 m over the carrier line (`offset 0 0 1`), about 2-2.5 m over the ground for a
+  towed gun [I]. Higher rays reach men in trenches more than real balls did; lower rays stop on parapets [T].
+- Carrier speed 100 m/s as the canister: one MP tick (20-65 ms) moves a ring 2-6.5 m, the same on every PC
+  [V study].
+
+### 4.3 Worked numbers (zone.out.txt) [I]
+
+| round                  | balls                   | R   | d_b, t_b         | rings | P centre >= .5 | last ring, life |
+|------------------------|-------------------------|-----|------------------|-------|----------------|-----------------|
+| 76 mm Sh-354, ZiS-3    | 260 x 11 g [R ww2data]  | 180 | 89.2 m, 0.892 s  | 19/38 | 89-111 m       | 139.8 m, 1.45 s |
+| 75 mm 75/27 a pallette | 260 x 12 g [R difesa]   | 180 | 89.2 m, 0.892 s  | 19/38 | 89-111 m       | 139.8 m, 1.45 s |
+| 122 mm Sh-460          | 478, 8.75 kg [R ww2data]| 230 | 124.2 m, 1.242 s | 18/36 | 124-149 m      | 178.2 m, 1.83 s |
+
+rings = rings / blasts. The 122 mm R 230 is a direct-lay illustration only (S4). The 75/27 sheet also gives
+360 x 9 g; the model uses 260 for both. Life = last ring time + 0.05 s.
+
+76 mm rings (game m from the gun; inner radius m / p; outer radius m / p):
+
+| ring | at m  | inner     | outer      | ring | at m  | inner     | outer      |
+|------|-------|-----------|------------|------|-------|-----------|------------|
+| 1    | 91.2  | 0.62 .95  | 1.25 .95   | 11   | 105.3 | 2.22 .35  | 4.43 .10   |
+| 2    | 91.9  | 0.71 .95  | 1.42 .95   | 12   | 108.0 | 2.51 .25  | 5.03 .10   |
+| 3    | 92.8  | 0.80 .95  | 1.61 .90   | 13   | 111.0 | 2.85 .20  | 5.71 .05   |
+| 4    | 93.7  | 0.91 .95  | 1.83 .80   | 14   | 114.4 | 3.24 .15  | 6.48 .05   |
+| 5    | 94.8  | 1.04 .95  | 2.07 .65   | 15   | 118.3 | 3.68 .10  | 7.35 .05   |
+| 6    | 96.1  | 1.18 .90  | 2.35 .50   | 16   | 122.7 | 4.17 .10  | 8.34 .05   |
+| 7    | 97.5  | 1.34 .80  | 2.67 .40   | 17   | 127.7 | 4.73 .05  | 9.47 .05   |
+| 8    | 99.1  | 1.52 .65  | 3.03 .30   | 18   | 133.4 | 5.37 .05  | 10.75 .05  |
+| 9    | 100.9 | 1.72 .55  | 3.44 .20   | 19   | 139.8 | 6.10 .05  | 12.20 .05  |
+| 10   | 103.0 | 1.95 .45  | 3.90 .15   |      |       |           |            |
+
+Ring times t = d / 100 s from the carrier's spawn; energy codes from the existing bands (p .95 = 0.000195).
+The 122 mm table is in zone.out.txt.
+Plainly: the lethal part is short in game terms (about 20-25 m past the burst) and the tail is thin, as the
+cone model gives; a real beaten zone is deeper. The tail rings (p .05) cost blasts for little: cut to 14 rings
+/ 28 blasts if the cost test (7.2) shows strain.
+
+### 4.4 Cover, vehicles, guns
+- Open ground, standing or moving: rolled by every ring whose sphere holds the man (one roll per layer, R20)
+  [V study].
+- Prone: only the blast's own shield factors; no separate prone chance (as canister) [I] (S3).
+- Trench: the fortify.inc trench guard skips rings (min_energy 0.0002, Review R3) [V study]; a man is reached
+  only by rays that clear the parapet; raised rings reach a little in, as real balls did [I, T].
+- Behind a wall, sandbag, gun shield or hull: rays stop at the volume [V study 8.1]. The carrier itself stops
+  at walls, sandbags, trees, guns and vehicles (collider "stuff") and fires no later rings [I, T].
+- Under a roof: roof volumes block the rays [I, T]; real shrapnel did not go through roofs either.
+- Open-topped vehicles: a crewman is rolled only if a ray reaches him past the hull volumes [I, T]. The planned
+  open-top overpressure system (wave 3) is separate; shrapnel does not depend on it.
+- Vehicles and guns: ring energy 0.0002 at most = nothing on armour (5E) [V study 8.3].
+- The shell head may pierce sheet: give {parameters "shrapnel"} a pierce of 0.77 x the gun's own AP values.
+  0.77 is the ratio of base GoH's shrapnel row to its BR-350A row on the same gun (76mm_kt26: a(27) against
+  a(35), both in GoH's own scale) [V goh set/stuff/gun/76mm_kt26:21-25]. Ratio only, no value copied.
+  healthDamage 500 on the man the head strikes.
+- No blastwave on the round (the 85 g charge only opens the case) [I].
+- Inherited from the rings (owner ruling): windows break, tank commanders duck, no owner, no credit, every side
+  is hurt (own men inside the zone die).
+
+### 4.5 One shot, step by step
+1. The gun fires the shrapnel round: a bullet at the gun's HE speed and range (ZiS-3 680 m/s; Sh-354 "up to
+   680" [R en.wikipedia "76 mm divisional gun M1942 (ZiS-3)"]).
+2. The tail spawns shrapnel_carrier_76 at the muzzle, 100 m/s down the launch line, gravity 0.
+3. Up to t_b: nothing; the carrier passes men and is deleted if it meets a wall or the ground.
+4. At t_b: the puff shows; ring 1 fires; then ring k at its time, two blastwaves each, 1 m above the line.
+5. Each man inside a layer: dispatcher -> canister_ring -> one roll -> canister_kill (500).
+6. After the last ring: `{delete}`; an alert timer as the canister has (7.3).
+
+### 4.6 AI and the player
+- set/target/ammo.set, plain human block, after the canister rules: `{"shrapnel" {ready_for_shot}}` and
+  `{"shrapnel" {charging}}`. Same reading as canister [V ammo.set:421-430; study Wave 3]: a gun never loads it
+  by itself; once loaded by hand it keeps firing it at men in the open and in bushes, swaps to HE for men in
+  cover, and to AP / HE for vehicles, guns and planes.
+- No plain rule: the brain has no per-ammo distance test, so it would fire it at men nearer than d_b, where
+  only the head can hit (S2).
+- The player loads it with the ammo button and aims at men moving in the open beyond d_b. The round's name
+  says the fuze, e.g. "Sh-354 shrapnel (bursts at 90 m)", in localization/desc/mod/ammo/<side>/shell.inc.
+- Guns with 6 ammo types (ZiS-3: fg, br350b, apbc, apcr, heat, canister) get a seventh. Harmless while
+  shrapnel is manual only, but which 4 types the brain weighs is [T].
+
+
+## 5. Which rounds are missing
+
+### 5.1 Base Gates of Hell, read today [V]
+- Base GoH (gamelogic.pak, about 312 shell entries) has NO shrapnel round and no canister round: no file name
+  and no text match for shrapnel in set/ shells or guns. Its shell kinds are he, ap, apcr, heat, aphe and so on.
+  The only file named shrapnel is a mine, set/stuff/explosive/ap_shrapnel_mk1.mine.
+- The one trace: `set/stuff/gun/76mm_kt26` (BT-7A, T-28) fires the shared "aphebc" round (BR-350A file) as
+  "SH-353 ... Pen data for shrapnel shell" (lines 21-25); the real BR-350A line is commented out "not issued
+  to T-28".
+- Loads: BT-7A 19 aphebc + 30 he (-vehicle/ussr/tank_light/bt7a/bt7a.def:54-55); T-28 25 + 44; T-28 1938
+  34 + 35. BT-7A is in the early, mid and late unit lists, the T-28 in early and mid
+  (set/multiplayer/units/*/units_rus.set). GoH gives periods, no calendar years.
+- So the GoH-by-year rule cannot date shrapnel for any gun but the KT-28 (S1).
+
+### 5.2 Table per gun family
+Units = .def files under entity/-vehicle naming the gun file (census.out.txt; units given the gun by an include
+are not counted, e.g. kv1, kv1s). Src = source of the real-round column. GoH = base GoH gives the gun a
+shrapnel round. Mod = the mod has one today (none does). Verdict: ADD (historical, missing), ALREADY THERE,
+NOT HISTORICAL, UNSURE.
+
+| #  | nat | gun file(s) in set/stuff/gun               | u  | real shrapnel round               | src | GoH | verdict |
+|----|-----|--------------------------------------------|----|-----------------------------------|-----|-----|---------|
+| 1  | SU  | 76mm_zis3, _vet                            | 8  | Sh-354 / -T / -G, 260 x 11 g      | R   | no  | ADD     |
+| 2  | SU  | 76mm_f34, _vet, 76mm_zis5_vet              | 9  | USh-353D / USh-354G (F-34, ZiS-5) | R   | no  | ADD     |
+| 3  | SU  | 76mm_f32 (kv1_41)                          | 1  | USh-353D (F-32)                   | R   | no  | ADD     |
+| 4  | SU  | 76mm_l11 (kv1_40, t34_0)                   | 2  | USh-353D (L-11)                   | R   | no  | ADD     |
+| 5  | SU  | 76mm_kt26 (bt7a; KT-28 = M1927/32)         | 1  | USh-353D (M1927/32)               | R   | yes | ADD     |
+| 6  | SU  | 76mm_m43 (OB-25)                           | 1  | USh-344 (regimental M1943)        | R   | no  | ADD     |
+| 7  | SU  | np_76mm_f22                                | 0  | USh-353D (F-22)                   | R   | no  | ADD *   |
+| 8  | SU  | 45mm_20k, _at, _vet, 45mm_m42, _vet        | 18+| none (frag and canister only)     | K   | no  | NOT H.  |
+| 9  | SU  | 57mm_zis2, _vet, 57mm_zis4                 | 4  | none (AT gun)                     | K   | no  | NOT H.  |
+| 10 | SU  | 85mm_zis53 family, 85mm_d5s / d5t_vet      | 12 | none in tank loads                | K   | no  | NOT H.  |
+| 11 | SU  | 85mm_52k, _vet (AA gun, ground use)        | 3  | not found                         | K   | no  | UNSURE  |
+| 12 | SU  | 100mm_d10c, _vet                           | 4  | none                              | K   | no  | NOT H.  |
+| 13 | SU  | 122mm_m30 (towed M-30)                     | 2  | Sh-460 listed, M-30 not shown     | R   | no  | UNSURE  |
+| 14 | SU  | 122mm_m30s (SU-122)                        | 1  | as row 13                         | R   | no  | UNSURE  |
+| 15 | SU  | 122mm_a19s, 122mm_d25 families             | 10 | none in tank / SPG loads          | K   | no  | NOT H.  |
+| 16 | SU  | 152mm_ml20*, 152mm_d1*, 152mm_m10t         | 7  | not found                         | K   | no  | UNSURE  |
+| 17 | SU  | 37mm_61-k                                  | -  | none (AA)                         | K   | no  | NOT H.  |
+| 18 | FIN | 76mm_1909 (76mm_m1909_fin)                 | 1  | USh-352 (mountain gun M1909)      | R   | no  | ADD     |
+| 19 | FIN | qf45 (BT-42, British 4.5-in howitzer)      | 1  | UK used it in WWII; FIN unknown   | R/K | no  | UNSURE  |
+| 20 | US  | 75mm_m1897a4                               | 0  | Shrapnel Mk I, fuze M1907M        | R   | no  | ADD *   |
+| 21 | US  | 75mm_m3 (Sherman, Lee)                     | 11 | no source puts Mk I in tank loads | K   | no  | UNSURE  |
+| 22 | US  | 75mm_m2, _m2a (pack howitzer, M8, LVT(A)4) | 3  | not confirmed                     | K   | no  | UNSURE  |
+| 23 | US  | 37 / 57 / 76 / 90 / 105 / 155 mm others    | many | none issued in WWII             | K   | no  | NOT H.  |
+| 24 | UK  | 88mm_oqfmk2 (25-pdr)                       | 2  | none (HE, smoke, AP, star)        | K   | no  | NOT H.  |
+| 25 | UK  | 76mm_qf3 / qf13 (3-in howitzer), 95mm_oqf  | 4  | none                              | K   | no  | NOT H.  |
+| 26 | UK  | 152mm_bl6 (BL 6-in 26 cwt)                 | 1  | WWI shrapnel; WWII use not found  | K   | no  | UNSURE  |
+| 27 | UK  | 2-, 6-, 17-pdr, 77 mm, 4.5-in, 7.2-in, 93  | many | none                            | K   | no  | NOT H.  |
+| 28 | GER | every German gun                           | many | dropped between the wars        | K   | no  | NOT H.  |
+| 29 | GER | skoda_75mm_gebirgskanone (Skoda M15)       | 1  | WWI shrapnel; WWII use not found  | K   | no  | UNSURE  |
+| 30 | ITA | 75mm_m75_27 (cannone7527)                  | 1  | 260 x 12 g or 360 x 9 g           | R   | no  | ADD     |
+| 31 | ITA | 75mm_m75_18 (75/18 howitzer)               | 1  | not found                         | K   | no  | UNSURE  |
+| 32 | ITA | 75mm_m75_32 / _34, 47mm_m47_*, 90mm_m90_53 | 6  | none (AT / tank / AA)             | K   | no  | NOT H.  |
+| 33 | ITA | m149_40                                    | 0  | not found                         | K   | no  | UNSURE  |
+| 34 | HUN | 75mm_41m / 43m, 105mm_40_43m, 40 mm        | 7  | none                              | K   | no  | NOT H.  |
+| 35 | ROM | 75mm_dt (Resita)                           | 2  | none                              | K   | no  | NOT H.  |
+| 36 | FRA | 155mm_c17s (155 C Mle 1917)                | 1  | not found                         | K   | no  | UNSURE  |
+| 37 | JAP | 75mm_type90 (t90_75m, ho-ni1)              | 2  | listed for the Model 90 75 mm gun | R   | no  | ADD     |
+| 38 | JAP | 75mm_type41 (mountain / regimental gun)    | 1  | not in the chapter read           | K   | no  | UNSURE  |
+| 39 | JAP | 75mm_type3 (Chi-Nu, Ho-Ni III)             | 2  | tank loads not found              | K   | no  | UNSURE  |
+| 40 | JAP | 75mm_type99 / type5*, 47mm, 57mm, 105_type6| 13 | none (tank / AT)                  | K   | no  | NOT H.  |
+| 41 | JAP | 105mm_type91 (t91_105m, ho-ni2)            | 2  | listed: Model 91 105 mm howitzer  | R   | no  | ADD **  |
+| 42 | JAP | 150mm_type96 (type96_150mm)                | 1  | listed: Model 96 150 mm howitzer  | R   | no  | ADD **  |
+| 43 | JAP | 150mm_type_89 (type_89)                    | 1  | listed: Model 89 150 mm gun       | R   | no  | ADD **  |
+| 44 | JAP | 150mm_type38 (Ho-Ro)                       | 1  | not listed (the Model 4 how. is)  | R   | no  | UNSURE  |
+| 45 | JAP | 120mm_type97 (Chi-Ha 120)                  | 1  | not found                         | K   | no  | UNSURE  |
+
+u = units. NOT H. = NOT HISTORICAL. * no unit carries the gun. ** howitzer or heavy gun: second step (S4).
+Row 5 GoH "yes": the aphebc slot labelled SH-353, impact use only (5.1). Row 1 units: zis3, zis3_41,
+zis3_42, su76, tacam_r2, tacam_t60, zis3_guard, su76_guard. Row 2: the T-34 family, t34_2_guard, kv1_guard,
+kv1s_guard. Years: Soviet rows by the gun's own service years (ZiS-3 1942-45, F-34 1940-45, L-11 1938-41,
+F-32 1939-41, M1943 1943-45); issue dates of each round were not found [K for the years].
+
+Sources of the [R] rows:
+- ww2data.blogspot.com 2015/08 "76mm Artillery and Tank Gun Projectiles": USh-344 (M1943), USh-352 (M1909),
+  USh-353D fired by the M1927, M1902/30, F-22, USV, ZiS-3, M1927/32 (KT-28), L-11, F-32, F-34, ZiS-5, SU-76;
+  USh-354G. No burst distance given.
+- en.wikipedia "76 mm divisional gun M1942 (ZiS-3)": Sh-354 6.5 kg, -T 6.66, -G 6.58, Sh-361 6.61, 85 g.
+- en.wikipedia "Shrapnel shell": lethal depth, burst speed added, British 18-pdr and 4.5-in early WWII.
+- ww2data 122 mm page (via a search summary): VSh-462, Sh-460, 478 balls, 8.75 kg, M1910/30 and M1909/37.
+- difesa.it 75/27 Mod 1911 sheet (via a search summary): 360 x 9 g or 260 x 12 g.
+- lonesentry.com, TM-E 30-480 (Sept 1944), field artillery chapter: shrapnel for the Model 94, 38 improved,
+  90 and 95 75 mm guns, the Model 91 105 mm and Model 4 and 96 150 mm howitzers, the Model 89 150 mm gun;
+  not for the Model 38 or the Model 92 105 mm gun.
+- TR 1355-75A and a firing-table record (via search summaries): Shrapnel Mk I authorized for the 75 mm gun,
+  21-sec fuze M1907M. bulletpicker.com refused a direct fetch (HTTP 403); not worked around.
+
+Counts: 45 families covering every gun file of 37 mm and up in the mod. ADD 14 (rows 1-7, 18, 20, 30, 37,
+41-43; 2 of them have no unit, 3 are second step), ALREADY THERE 0, NOT HISTORICAL 15, UNSURE 16.
+By nation: Germany had dropped shrapnel (row 28); the US and Britain kept it only for old guns (rows 20, 26);
+Hungary and Romania field no gun in the mod that fired it; the Soviet Union, Japan, Italy and Finland did.
+
+### 5.3 Second list: guns that really had canister and lack it
+Canister today: 37mm_m3 / m5 / m6, 45mm_20k / m42, 76mm_zis3 / f32 / l11 / f34 [V study section 10, Built].
+
+| gun file      | unit           | real canister                               | src                 | note            |
+|---------------|----------------|---------------------------------------------|---------------------|-----------------|
+| 76mm_kt26     | bt7a           | Shch-350 fired by the M1927/32 tank gun     | V web, study 10.2   | Q-20; rusreg    |
+| np_76mm_f22   | none           | Shch-350 listed for the F-22                | V web, study 10.2   | no unit         |
+| 76mm_m43      | m43 (OB-25)    | not shown                                   | study 10.2          | stays none      |
+| 76mm_1909     | 76mm_m1909_fin | not found for the mountain gun              | K                   | UNSURE          |
+| _vet files    | guard units    | as their parents                            | V census            | see below       |
+
+The _vet files (76mm_zis3_vet, 76mm_f34_vet, 76mm_zis5_vet, 45 mm vets) take {from} the parent but list their
+own parameter blocks without "canister" (census.out.txt) [V]. Whether the parent's canister block is inherited
+is [I, T]; if not, the guard units lack canister and need the block added.
+
+
+## 6. Per-unit loads (proposal only, all [I])
+
+Rule as the canister pass: shrapnel comes out of the HE count, so each unit keeps its total. Less shrapnel in
+later years (Soviet stocks were pre-war; HE replaced it) [K]. Direct-fire units of the ADD rows only; counts
+from the canister loads list (E:\arsenal-tmp\wave1\canister\loads.out.txt) or the def.
+
+| unit (def)                           | year    | HE now (after canister) | shrapnel | HE after     |
+|--------------------------------------|---------|-------------------------|----------|--------------|
+| zis3_41                              | 1941    | 3                       | 2        | 1            |
+| zis3, zis3_42, zis3_guard            | 1942-43 | 3 / 6 / 3               | 1        | 2 / 5 / 2    |
+| su76, su76_guard                     | 1942-43 | 22                      | 3        | 19           |
+| t34_0, t34_41                        | 1940-41 | 55                      | 4        | 51           |
+| t34_42, t34_42m                      | 1942    | 71                      | 2        | 69           |
+| t34_2, t34_2_guard, ot34_2           | 1943    | 61 (guard: read def)    | 1        | 60           |
+| kv1_40, kv1_41                       | 1940-41 | 78                      | 4        | 74           |
+| kv1, kv1_42, kv1s (+ guards)         | 1941-42 | 77                      | 2        | 75           |
+| bt7a                                 | one     | 75 rusreg fg            | 10       | 65           |
+| m43                                  | 1943    | 6 rusreg fg             | 2        | 4            |
+| 76mm_m1909_fin                       | one     | load not in the def     | 2        | -            |
+| cannone7527                          | one     | in the gun's include    | 2        | -            |
+| t90_75m                              | one     | not read                | 2        | -            |
+| ho-ni1                               | one     | 25                      | 3        | 22           |
+| tacam_r2, tacam_t60, t34_2_ger       | -       | -                       | 0        | captured     |
+
+Captured units get none, as with canister. Resupply: one row per new item under the matching HE row in
+properties/resupply_generic.inc (Soviet 76 rus, rusreg, Finnish 76_rus, Italian 75, Japanese 75), as the
+canister pass did.
+
+
+## 7. Risks, tests, alerts, engine ideas
+
+### 7.1 Risks
+- Fixed burst distance: men nearer than d_b are hit only by the head; men beyond the zone not at all.
+- The carrier flies the launch line: on a slope or a downhill shot it can meet the ground before t_b and fire
+  nothing [I, T]; uphill it passes over the target.
+- Cost: 34-38 small blasts per shot; a volley of 10 guns = 380 blasts in about 1.5 s, as canister [T].
+- Friendly fire: own men inside the zone die (no owner) [V study R15].
+- Raised rings reach trench men more than real balls [I, T]; a man in front shields the man behind (R14).
+- The vehicle brain's 4-type cap with 6-7 ammo kinds on one gun [T].
+- The puff is render only; it may look different per PC, nothing synced depends on it [I].
+
+### 7.2 Test list for a game run (a copy of the blast test range mission, not the mod)
+1. ZiS-3 with men at 85-145 m: 10 shrapnel shots; deaths by distance against 4.3 (P centre >= .5 from 89 to
+   111 m), within 0.15.
+2. Men at 30-80 m: only the head's hits expected.
+3. The puff appears at 89 m, 0.9 s after the shot.
+4. A wall row at 60 m: the carrier stops there, no rings beyond; men behind the wall live.
+5. Men in a trench at 95 m: fewer deaths than in the open (record the rate for S3).
+6. Downhill and uphill shots: where the carrier ends (a debug fx on the carrier, test copy only).
+7. A volley of 10 guns: frame time and game.log.
+8. MP: two PCs, 20 shots, no desync.
+9. AI: a gun loaded by hand with shrapnel keeps it on men in the open, swaps to HE in cover, AP on a tank.
+10. game.log after each run: "collider profile ... not found", script errors, every ROBZ-ALERT line.
+11. The _vet guns: does a guard ZiS-3 show the canister and shrapnel buttons (5.3)?
+
+### 7.3 Alerts the scripts would need (names only; robz-script-alerts.md not edited)
+- ALERT-TODO robz_shrapnel_carrier_not_deleted: a shrapnel carrier is still alive 0.5 s past its last ring
+  time; dummy.inc shrapnel_carrier_NN, one timer per shot as the canister alert.
+- ALERT-TODO robz_shrapnel_carrier_stopped_before_burst: the carrier met a wall or the ground before t_b, so
+  the shot fired no ring; one `{con}` in on contact / on ground_hit before `{delete}`, guarded by a tag
+  "shr_burst" that the first ring sets (a tag, not a flag).
+- ALERT-TODO robz_shrapnel_ring_with_source: a sourced low blast from a shrapnel carrier reached the
+  dispatcher; covered if the existing robz_canister_ring_with_source test in human.inc:712-723 is widened from
+  stuff "canister" to "canister" or "shrapnel".
+- ALERT-TODO robz_shrapnel_round_without_block: a shrapnel round is in the filling of a gun with no
+  {parameters "shrapnel"} block (no carrier, head only); a static check of fillings against blocks, no script.
+
+### 7.4 Engine ideas (not planned)
+- A bullet time fuze: burst in the air at the aim range minus a set distance; the carrier then starts at the
+  true burst point and the fuze follows the target.
+- A per-ammo minimum and maximum range in the vehicle brain, so the AI fires shrapnel only between d_b and
+  the zone end.
+
+
+## 8. Open questions for the owner
+
+S1. Base Gates of Hell has no shrapnel round for any gun (only the KT-28 fires its shrapnel as an AP stand-in),
+    so the GoH-by-year rule cannot date them: follow real history by year, as for canister? Recommend yes.
+S2. One fixed fuze per round, set so the zone ends at the gun's HE range (76 / 75 mm bursts at about 90 m),
+    with no second "on canister" round for now? Recommend yes.
+S3. Prone men: keep only the blast's shield factor, as canister does? Recommend yes, keep.
+S4. Leave the howitzers (Japanese Type 91, Type 96, Type 89; Soviet M-30 if confirmed) for a second step with
+    the arc carrier (O5)? Recommend yes, second step.
+S5. Add a "shrapnel" group to range_scale.rules.inc (and the tools seed) that holds the zone rule 45 + D / 6
+    for the check tool, with no range of its own? Recommend yes.
+S6. BT-7A (Q-23): 10 shrapnel of its 75 rounds, plus the KT-28 canister of Q-20 from the same rusreg files?
+    Recommend yes.
+S7. Skip the rounds for guns no unit carries (np_76mm_f22, 75mm_m1897a4) until a unit uses them? Recommend
+    skip.
+S8. Use 0.77 x the gun's own AP pierce for the shrapnel head, from base GoH's own ratio? Recommend yes.

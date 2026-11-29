@@ -3,6 +3,8 @@
 ; changed from vanilla
 ; [changed] stuff reactive/nebel42.ammo | weight 100
 {"nebel42" "280mm Nebelwerfer 42 rocket"}
+; [changed] stuff reactive/30cm_rocket.ammo | weight 80 | used by t4_30cm | key name historical: a mortar bomb, not a rocket (was "300mm Type 4 rocket")
+{"30cm_rocket" "300mm Type 3 mortar bomb"}
 ; new
 ; [new] stuff reactive/8cm_wurfgranate_48.weapon | takes 8cm_wurfgranate, 8cm_wurfgranate.sm
 {"8cm_wurfgranate_48" "8cm wurfgranate"}

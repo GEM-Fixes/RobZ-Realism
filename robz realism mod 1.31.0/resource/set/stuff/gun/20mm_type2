@@ -1,11 +1,11 @@
 {from "pattern gun"		; "type2"
-	{filling "bullet20 zenite" 30}
+	{filling "bullet20 jap zenite" 30}	; 2026-11-29 (rounds-axis X5): was "bullet20 zenite" (any nation's 20 mm)
 	{fireSound "gun/zenite/20mm_burst/"}
 	{reloadSound "flak38"}
 	{rechargeTime 6}
 	("range_zenite")
 
-	("speed" s(829))
+	("speed" s(830))	; 2026-11-29 (merge, owner "whatever actual"): same barrel and 20x142 rounds as the Type 98 (Taki, AA Weapons); Type 98 MV 830 m/s (Johnson 1944, via Wikipedia), Type 100 HE-T 890; Taki 950 has no round named; was 829
 	("caliber_zenite")
 	("recoveryTime" r(300))
 	{projectileDamage 46}

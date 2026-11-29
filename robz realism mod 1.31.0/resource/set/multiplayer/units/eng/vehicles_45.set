@@ -65,15 +65,16 @@
 
 ;°°°Button 3°°°
 
-("unit_tank" side(eng) name(mk7) breed1(tankman) breed2(tankman2) crew1(2) crew2(1) charge(10) tags(all 43 44 45) group(d1) button(v3) score(230) weight(0) points(5) level(1) cost(230) fore(-31.0))	;320sec
+("unit_tank" side(eng) name(mk7_43) breed1(tankman) breed2(tankman2) crew1(2) crew2(1) charge(10) tags(all 43 44 45) group(d1) button(v3) score(230) weight(0) points(5) level(1) cost(230) fore(-31.0))	;320sec	; mk7_43: 2-pdr APCBC + HE from 1943 (rounds audit N5, GoH late war) 2026-11-29
 ("unit_tank" side(eng) name(humber) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(10) tags(all 43 44 45) group(d2) button(v3) score(240) weight(0) points(5) level(1) cost(240) fore(-37.0))	;380sec
-("unit_tank" side(eng) name(mk2daimler) breed1(tankman) breed2(tankman2) crew1(2) crew2(1) charge(10) tags(all 43 44 45) group(d3) button(v3) score(240) weight(0) points(5) level(1) cost(240) fore(-41.0))	;420sec
+("unit_tank" side(eng) name(mk2daimler_43) breed1(tankman) breed2(tankman2) crew1(2) crew2(1) charge(10) tags(all 43 44 45) group(d3) button(v3) score(240) weight(0) points(5) level(1) cost(240) fore(-41.0))	;420sec	; mk2daimler_43: 2-pdr APCBC + HE from 1943 (rounds audit N5, GoH late war) 2026-11-29
+("unit_tank" side(eng) name(mk2daimler_lj) breed1(tankman) breed2(tankman2) crew1(2) crew2(1) charge(10) tags(all 44 45) group(d3) button(v3) score(250) weight(0) points(5) level(1) cost(250) fore(-41.0))	;420sec	; mk2daimler_lj: Littlejohn APSV only, 1944-45; cost 240 of mk2daimler_43 +10 (AT punch, no HE) (rounds audit) 2026-11-29
 ("unit_tank" side(eng) name(staghound) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(10) tags(all 42 43 44 45) group(d31) button(v3) score(300) weight(0) points(5) level(1) cost(300) fore(-41.0))	;420sec
 ("unit_tank" side(eng) name(staghound_mk3) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(10) tags(all 45) group(d32) button(v3) score(350) weight(0) points(5) level(1) cost(350) fore(-45.0))	;460sec
 ; [removed - unit not in 1.30.10] {"cruisermk1"       ("v" c(10) t(all) 		s(eng) n1(3) n2(1) g(d4) sc(16.00) b(v3) cw(0) cp(5)) {level 1} {cost 320} {fore -45.0}}	;460sec
 ; [removed - unit not in 1.30.10] {"cruisermk3"       ("v" c(10) t(all) 		s(eng) n1(2) n2(1) g(d5) sc(17.50) b(v3) cw(0) cp(5)) {level 1} {cost 350} {fore -45.0}}	;460sec
 ("unit_tank" side(eng) name(matildamk1) breed1(tankman) breed2(tankman2) crew1(1) crew2(1) charge(10) tags(all) group(d6) button(v3) score(300) weight(0) points(5) level(1) cost(300) fore(-49.0))	;500sec
-("unit_tank" side(eng) name(mk3) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(10) tags(all 43 44 45) group(d7) button(v3) score(370) weight(0) points(5) level(1) cost(370) fore(-53.0))	;540sec
+("unit_tank" side(eng) name(mk3_43) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(10) tags(all 43 44 45) group(d7) button(v3) score(370) weight(0) points(5) level(1) cost(370) fore(-53.0))	;540sec	; mk3_43: 2-pdr APCBC from 1943 (rounds audit N5, GoH late war) 2026-11-29
 
 ("unit_tank" side(eng) name(m3stuart_eng) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(10) tags(all 43 44 45) group(d8) button(v3) score(280) weight(0) points(5) level(1) cost(280) fore(-45.0))	;460sec
 ("unit_tank" side(eng) name(m5a1_eng) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(10) tags(all 43 44 45) group(d9) button(v3) score(300) weight(0) points(5) level(1) cost(300) fore(-45.0))	;460sec

@@ -24,3 +24,9 @@
 ; -- group d12 --
 ; [changed] card "m4a3m_eng" cost 250 lvl 1 | soldiers tankman, tankman2 | tags deminer | units/eng/vehicles_45.set:81
 {"m4a3m_eng" "M4A3M"}
+; [new] card "mk7_43" cost 200 lvl 1 | tags all 43 44 45 | units/eng/vehicles_43-44.set, vehicles_45.set | year split of the rounds audit 2026-11-29
+{"mk7_43" "Mk.VII Tetrarch"}
+; [new] card "mk2daimler_43" cost 200 lvl 1 | tags all 43 44 45 | units/eng/vehicles_43-44.set, vehicles_45.set | year split of the rounds audit 2026-11-29
+{"mk2daimler_43" "Daimler AC Mk.I"}
+; [new] card "mk2daimler_lj" cost 210 lvl 1 | tags all 44 45 | units/eng/vehicles_43-44.set, vehicles_45.set (250) | Littlejohn variant, rounds audit 2026-11-29
+{"mk2daimler_lj" "Daimler AC Mk.II Littlejohn"}

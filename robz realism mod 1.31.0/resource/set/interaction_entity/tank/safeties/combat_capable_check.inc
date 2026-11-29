@@ -95,7 +95,8 @@
 		else tagged "30_dam"
 		{call "cumulative_damage_knockout"}
 		else
-		{damage_report "penetration" "<c(FF1F00)>ERROR 1: Report<c(FFFFFF)>"}
+		{damage_report "penetration" "<c(FF1F00)>Damage Check: No Total Damage Tag<c(FFFFFF)>"}	; 2026-11-29 (owner: "3 yes but give them more appropriate names"): renamed, was "ERROR 1: Report" (ERROR 1); notes/robz-script-alerts.md
+		{con "ROBZ-ALERT robz_damage_check_no_total: the combat check found no total-damage tag 0_dam to 30_dam on the vehicle, in combat_capable_check.inc combat_capable_check"}	; ALERT robz_damage_check_no_total 2026-11-29 (owner: "3 yes but give them more appropriate names"): game.log line for the report above, was ERROR 1
 	}
 	{delay 0.25
 		{tags remove "pierced_cumulative"}

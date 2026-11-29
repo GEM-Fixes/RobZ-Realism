@@ -1,10 +1,10 @@
 {from "pattern apcr"
-	{tag "size_minimum" "shell_minimum_apcr" "pierce"}
+	{tag "size_minimum" "shell_minimum" "pierce"}	; 2026-11-29 (owner: "2 yes", class tags for the classless rounds; same defect found after the 8): shell_minimum, as bullet37_fin.apcr; was shell_minimum_apcr
 	{inventory
 		{weight 40}
 		{size 3 1}
 	}
 	("ger_apcr" args 0.27)
-	{mass 3.6}
+	{mass 0.95}	; 2026-11-29 (owner: "Correct wrong shell masses"): complete round, GoH base shell/bulletger_37.apcr; was 3.6
 	{entity "shell_apcr_37_pak35"}
 }

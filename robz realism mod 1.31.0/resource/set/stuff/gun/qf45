@@ -9,4 +9,7 @@
 	("speed" s(370))
 	; anti-personel
 	{range 180 180}
+	{parameters "heat"	; 2026-11-29 (rounds-axis N10): GoH 114mm_psvh18 heat 115 mm flat, speed as the HE
+		("damage_heat" damage(115) max(180))
+	}
 }

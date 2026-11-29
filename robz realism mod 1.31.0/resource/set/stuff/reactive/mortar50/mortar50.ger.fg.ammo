@@ -3,18 +3,19 @@
 	{inventory
 		{size 2 1}
 		{weight 40}
-	}	{mass 2}
+	}	{mass 0.91}	; 2026-11-29 (owner: "3 handle ALL weapon and ammo masses to the best of your ability"): complete round, 5 cm Wgr 36 bomb 0.91 kg [I]; was 2
 	{entity "ammo_mortar50_wgr36"}
 	{view "ammo_mortar50_wgr36"}
 	{detonationThickness 1}
 
+	; 2026-11-29: Wgr 36 0.1 kg (GoH mortarrus_50 class) -> areas of the 82 mm O-832 (0.41 kg, fg_minimum 2.9) x cube root (0.1/0.41); was 2-4.5 and 5.5
 	{damage blastwave
 		{energy 1.2}
-		{area 2 4.5}
+		{area 2.5 4.6}
 	}
 	{damage add blastwave
 		{energy 0.1}
-		{area 5.5 5.5}
+		{area 5.6 5.6}
 	}
 
 }

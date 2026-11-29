@@ -1,11 +1,11 @@
 {bullet
-	{tag "ammo small stackable shell_minimum_apcr pierce shell"}
+	{tag "ammo small stackable shell_minimum pierce shell"}	; 2026-11-29 (owner: "2 yes", class tags for the 8 classless rounds): shell_minimum, as bullet30.ger.zenite.ap and the 37-45 mm APCR (bullet37_fin, bullet40_hun, bullet45.rus); was "shell_minimum_apcr" (no reader in the mod)
 	{inventory
 		{weight 25}
 		{size 3 1}
 		{block 5}
 	}
-	{mass 1.2}
+	{mass 0.69}	; 2026-11-29 (owner: "Correct wrong shell masses"): complete round, GoH base shell/bulletger_30_auto.apcr; was 1.2
 	{entity "shell_apcr_20x138b"}
 	{trace
 		{view "/texture/fx/trace_apcr"

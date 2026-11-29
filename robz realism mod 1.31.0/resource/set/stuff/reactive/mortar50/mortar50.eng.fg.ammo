@@ -3,18 +3,19 @@
 	{inventory
 		{size 2 1}
 		{weight 40}
-	}	{mass 2}
+	}	{mass 1.02}	; 2026-11-29 (owner: "3 handle ALL weapon and ammo masses to the best of your ability"): complete round, GoH mortareng_50.he; was 2
 	{entity "ammo_mortar50_2inchhe"}
 	{view "ammo_mortar50_2inchhe"}
 	{detonationThickness 1}
 
+	; 2026-11-29: 2 inch HE 0.3 kg (GoH mortareng_50) -> areas of the 82 mm O-832 (0.41 kg, fg_minimum 2.9) x cube root (0.3/0.41); was 2-4.5 and 5.5, equal to the 0.1 kg Wgr 36
 	{damage blastwave
 		{energy 1.2}
-		{area 2 4.5}
+		{area 3.6 6.4}
 	}
 	{damage add blastwave
 		{energy 0.1}
-		{area 5.5 5.5}
+		{area 7.8 7.8}
 	}
 
 }

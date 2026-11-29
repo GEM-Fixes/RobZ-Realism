@@ -1,0 +1,24 @@
+; bullet37.us.g1test.ammo: TEST ONLY, G1 variant of the 37 mm canister (study 8.3), blast test range (2026-11-29).
+; Item "bullet37 us g1test". The shell bursts at the first man, wall or ground it strikes; its blast has three layers
+; of constant energy (r0 = r1 - 0.01) whose codes human.inc (sub-mod copy) reads back as kill chances.
+{bullet
+	{tag "ammo small stackable shell_minimum bazooka"}	; bazooka: human.inc on bullet_hit calls bullet_detonate
+	{inventory
+		{size 3 1}
+	}
+	{mass 4}
+	{entity "shell_canister_37"}
+	{detonationThickness 1}
+	{damage blastwave	; layer 1: radius 2 m, chance 0.67
+		{energy 0.00101}
+		{area 1.99 2}
+	}
+	{damage add blastwave	; layer 2: radius 4 m, chance 0.5
+		{energy 0.00102}
+		{area 3.99 4}
+	}
+	{damage add blastwave	; layer 3: radius 7 m, chance 0.4
+		{energy 0.00103}
+		{area 6.99 7}
+	}
+}

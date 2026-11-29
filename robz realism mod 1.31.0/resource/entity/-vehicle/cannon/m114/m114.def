@@ -34,10 +34,10 @@
 
 	{extender "inventory"
 		{box
-			{item "bullet155 us fg" 6}
+			{item "bullet155 us fg" 9}	; was 6, +3 from the removed M112 (total kept) 2026-11-29
 			{item "ammo bullet155 us wp" 3}
 			{item "ammo bullet155 us sm" 3}
-			{item "ammo bullet155 us aphe" 3}
+			;{item "ammo bullet155 us aphe" 3}	; removed: AP M112 is the 155 mm gun M1 (Long Tom) shell, the M114 howitzer had no AP (rounds audit X1; GoH 155mm_m1 he/wp/sm) 2026-11-29
 			{item "sandbag_kit2"}
 		}
 	}

@@ -1,0 +1,23 @@
+; canister_tail_45.def: tail fx of the Soviet Shch-240, 45 mm (137 lead balls) canister round (canister build 2026-11-29).
+; Named in the gun's {parameters "canister"} bullet_view tail. Emits one canister_carrier_45 straight ahead
+; (alpha 0) at 100 m/s; the carrier deletes itself after 0.917 s = the end of the scaled range 86.7 m + 0.05 s.
+; Engine: eStuffBullet.cpp:27-46, eParticleGeneratorEntity.cpp:60-134 [V]; the flight itself [T].
+{fx
+	{particleview "carrier"
+		{entitygenerator
+			{emissionarea
+				{alpha0 0}	; along the shell's line
+				{alpha1 0}
+				{speed 0}
+			}
+			{particleinit
+				{speed 100}	; m/s; ring times in dummy.inc are game m / 100
+				{lifetime 0.917}	; life of the carrier, s
+			}
+			{entity "canister_carrier_45"}
+			{totalparticles 1}	; one carrier per shot
+			{particlesinblock 1}
+			{timetolive 0.05}	; emits at the muzzle only
+		}
+	}
+}

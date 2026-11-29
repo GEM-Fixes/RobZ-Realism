@@ -1,3 +1,4 @@
+(include "/properties/robz/captured.inc")
 {entity
 	(include "/properties/tank.ext")
 	(include "/properties/selection/vehicle.inc" scale(1.2))
@@ -30,9 +31,9 @@
 	{component "shieldr1" {tags "shield"}}
 	{extender "inventory"
 		{box
-			{item "bullet76 rus br350b" 27}
+			{item "bullet76 rus br350b" 31}	; CAPTURED 2026-11-29: was 27, +4 from the rare round (stowage total kept)
 			{item "bullet76 rus fg" 32}
-			{item "bullet76 rus apcr" 5}
+			("captured_rare" ammo("bullet76 rus apcr"))	; CAPTURED 2026-11-29 (owner: captured kit, one rare round; Romanian TACAM T-60, captured Soviet 76 mm (F-22 / ZiS-3 in the mod)): was 5, 4 moved to AP. Chance not possible, see properties/robz/captured.inc
 		}
 	}
 	{Weaponry

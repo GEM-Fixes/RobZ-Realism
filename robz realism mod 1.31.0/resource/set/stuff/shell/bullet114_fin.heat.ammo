@@ -1,0 +1,13 @@
+; 2026-11-29 (rounds-axis N10): Finnish 114 mm hollow charge of the BT-42 (copy of a German design; 500
+; delivered in 1944). Modelled on bullet105.ger.heat (heat_dmg 6.5; GoH 114 heat blast 6.5). Mass 12.79 kg as GoH.
+; Model: the mod has no 114 mm HEAT model; fin_shell_114_fg is the same 114 mm shell. Penetration on qf45.
+; Basis: GoH base bullet_114x86.fin.heat and bt42.def [V]; Project Realism bullet_114x86.fin.heat [V]; Wikipedia BT-42 [web].
+{from "pattern heat"
+	{tag "big" "size_medium" "heat_medium"}
+	{inventory
+		{size 3 3}
+	}
+	{mass 12.79}
+	{entity "fin_shell_114_fg"}
+	("heat_dmg" args 6.5)
+}

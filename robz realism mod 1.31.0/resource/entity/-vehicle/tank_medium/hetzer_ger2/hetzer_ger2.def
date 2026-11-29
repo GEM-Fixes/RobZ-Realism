@@ -8,37 +8,39 @@
 		{digit_folder "ger"}
 	}
 
-	("armor_spa_light"  armor(60 15 15 6))
+	; 2026-11-29 (owner: "split them", "Assume goh is right"): body area values all 0 so the own slot values (Godny block below, set from Gates of Hell
+	;   hetzer.ext, real mm 1:1) count (eGameEntityArmor.cpp:135); was armor(60 15 15 6)
+	("armor_spa_light"  armor(0 0 0 0))
 
 	; --- Godny hitbox armor (ported from GodnyMod: hetzer_ger2.def) ---
 	{volume "body1"	;нижн€€ часть корпуса
 		{component "body"}
 		{tags "body"}
-		{thickness 20
+		{thickness 16.1	; 2026-11-29 (owner: "split them", "Assume goh is right"): lower hull sides cast: nominal 20 mm x 0.8063 (Gates of Hell cast-steel factor, owner: "Build the cast factor in but comment it") = 16.1, GoH body2 :40,:47; was 20
 			{front	60}
 			{rear	20}
-			{top	0.1}	;стык body1 и body2
-			{bottom	10}
+			{top	6}	; hidden join under body2, kept at today's 6; was 0.1	;стык body1 и body2
+			{bottom	8.1}	; belly cast: nominal 10 mm x 0.8063 (Gates of Hell cast-steel factor, owner: "Build the cast factor in but comment it") = 8.1, GoH body2 :44,:47; was 10
 		}
 	}
 	{volume "body2"	;верхн€€ часть корпуса, рубка
 		{component "body"}
 		{tags "body"}
 		{able {holed}}
-		{thickness 20
+		{thickness 16.1	; 2026-11-29 (owner: "split them", "Assume goh is right"): superstructure sides cast: nominal 20 mm x 0.8063 (Gates of Hell cast-steel factor, owner: "Build the cast factor in but comment it") = 16.1, GoH body4 :57,:64; was 20
 			{front	60}
 			{rear	8}	;моторное
-			{top	8}
-			{bottom	10}
+			{top	6.5}	; flat roof cast: nominal 8 mm x 0.8063 (Gates of Hell cast-steel factor, owner: "Build the cast factor in but comment it") = 6.5, GoH body4 :59,:64; was 8 (rear 8 = engine deck slope, GoH engine2 :81)
+			{bottom	6}	; hidden join over body1, kept at today's 6; was 10
 		}
 	}
 	{volume "body3"	;бронировка оруди€
 		{component "body"}
 		{tags "body"}
 		{able {holed}}
-		{thickness 60
+		{thickness 48.4	; 2026-11-29 (owner: "split them", "Assume goh is right"): gun mount cast: nominal 60 mm x 0.8063 (Gates of Hell cast-steel factor, owner: "Build the cast factor in but comment it") = 48.4, GoH body5 :66-68; was 60
 			;	{front	60}
-			{rear	0.1}	;стык body3 и body2
+			{rear	15}	; hidden join, kept at today's 15; was 0.1	;стык body3 и body2
 		;	{top	20}
 		;	{bottom	20}
 		}
@@ -48,9 +50,12 @@
 		{thickness 10}
 	}
 	{volume "mantlet"
-		{thickness 70
+		{thickness 48.4	; 2026-11-29 (owner: "split them", "Assume goh is right"): mantlet cast: nominal 60 mm x 0.8063 (Gates of Hell cast-steel factor, owner: "Build the cast factor in but comment it") = 48.4, GoH mantlet1-4 :86-109; was 70
 			;	{front	70}
-			{rear	15}	;орудие дает небольшую броню
+			; 2026-11-29 (owner: "The mantlet should assume the full thickness over both sections"): mantlet takes the
+			;   full thickness over both sections (so HEAT does not over perform): Gates of Hell one figure 60, cast x 0.8063;
+			;   entered 48.4 on every slot, rear included; was 15
+			{rear	48.4}	;орудие дает небольшую броню
 		}
 	}
 	{volume "shieldl1"

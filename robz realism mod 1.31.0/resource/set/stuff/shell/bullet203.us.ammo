@@ -1,12 +1,13 @@
 {from "pattern ap"
 	{tag "big" "size_maximum" "fg"}
+	{tag "shell_maximum"}	; 2026-11-29 (owner: "Add as needed", top damage class for HE of 183 mm and up): shell_maximum, as the 150-170 mm HE rounds; was no class
 	{tag "itemin2hands"}
 	{tag "no_ricochet"}
 	{inventory
 		{size 4 2}
 		{weight 150}
 	}
-	{mass 50}
+	{mass 104.26}	; 2026-11-29 (owner: "3 handle ALL weapon and ammo masses to the best of your ability"): complete round, GoH bulletusa_203.he; was 50
 	{entity "mortar_shell"}
 
 	{detonationThickness 1}

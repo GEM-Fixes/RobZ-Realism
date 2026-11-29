@@ -8,9 +8,10 @@
 	("caliber_medium")
 	{projectileDamage 86}
 	("damage" a(86) b(72) c(64) d(56) e(33))
-	{parameters "cu"
+	{parameters "cu"	; 2026-11-29 (rounds-axis N9): EP round now exists (bullet75_ita.cu); author value 70 kept, flat with range
+						; 2026-11-29 (rounds-axis-2): 70 confirmed, Pignato via Cappellano (the one Italian-sourced figure)
 		{projectileDamage 70}
-		("damage" a(70) b(0) c(0) d(0) e(0))
+		("damage_heat" damage(70) max(200))
 	}
 	("accuracy_medium")
 }

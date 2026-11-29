@@ -1,9 +1,12 @@
 {from "pattern gun"		; "bt7a"
-	{filling "bullet76 fg"}
+	{filling "bullet76 rusreg"}	; 2026-11-29 (merge, owner "it probably had its own rounds check goh"): KT-28 = tank form of the 1927 regimental gun, regimental 76.2x167R round: divisional rounds do not chamber (Wikipedia "76 mm regimental gun M1927"); was "bullet76 rus" (F1, earlier "bullet76 fg")
 	{fireSound "gun/50to76_cal/76mm_kt26"}
 	{reloadSound "gun_r03"}
 	("range_light_howitzer")
 
 	("caliber_medium")
 	("speed" s(370))
+	{parameters "heat"	; 2026-11-29 (merge, owner "it probably had its own rounds check goh"): BP-350M from 1943, the HEAT block of 76mm_m43 (same barrel class)
+		("damage_heat" damage(87) max(180))
+	}
 }

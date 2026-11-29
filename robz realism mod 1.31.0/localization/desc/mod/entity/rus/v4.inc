@@ -30,3 +30,9 @@
 ; -- group e8 --
 ; [new] card "kv1_41" cost 600 lvl 1 | soldiers tankman_41 x3, tankman2_41 | tags heavy 42 41 | units/rus/vehicles_42.set:76
 {"kv1_41" "KV-1 mod. 1940"}
+; [new] card "kv1_42" cost 700 lvl 1 | tags heavy 42 | units/rus/vehicles_42.set | year split of the rounds audit 2026-11-29
+{"kv1_42" "KV-1"}
+; [new] card "kv1s_42" cost 700 lvl 1 | tags heavy 42 | units/rus/vehicles_42.set | year split of the rounds audit 2026-11-29
+{"kv1s_42" "KV-1s"}
+; [new] card "is2_44" cost 1800 lvl 1 | tags sheavy 44 | units/rus/vehicles_44-45.set | year split of the rounds audit 2026-11-29
+{"is2_44" "IS-2 mod. 1944"}

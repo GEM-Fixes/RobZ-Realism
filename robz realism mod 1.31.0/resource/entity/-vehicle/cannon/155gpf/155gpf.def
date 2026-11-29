@@ -34,12 +34,12 @@
 
 	{extender "inventory"
 		{box
-			{item "bullet155 fg" 6}
+			{item "bullet155 us fg" 6}	; 2026-11-29 (merge F3): was "bullet155 fg" (also the generic file); 155mm_gpf takes only "bullet155 us"
 		}
 	}
 	{Weaponry
 		{place "gun"
-			{weapon "155mm_gpf" filling "bullet155 fg" 3}
+			{weapon "155mm_gpf" filling "bullet155 us fg" 3}	; 2026-11-29 (merge F3): was "bullet155 fg"
 			{Rotate}
 			("abm_howitzer")
 		}

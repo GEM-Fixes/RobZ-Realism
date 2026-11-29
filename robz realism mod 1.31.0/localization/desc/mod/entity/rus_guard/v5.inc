@@ -12,3 +12,5 @@
 ; -- group f4 --
 ; [new] card "su100_guard" cost 1700 lvl 1 | soldiers tankman x3, tankman2 | tags all heavy 44 45 | units/rus_guard/vehicles_43-45.set:94
 {"su100_guard" "SU-100 [Veteran]"}
+; [new] card "isu122_guard_44" cost 1500 lvl 1 | tags heavy 44 | units/rus_guard/vehicles_43-45.set | year split of the rounds audit 2026-11-29
+{"isu122_guard_44" "ISU-122 [Veteran]"}

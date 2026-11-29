@@ -1,4 +1,5 @@
 {from "76mm_m5"		; "M4A3E8 Fury"
+	{filling "bullet76 us"}	; 2026-11-29 (merge): 76 mm M1 family (76x539R); the parent 76mm_m5 now takes the 3-inch family
 	{rechargeTime 5.95}
 
 	{range 220 220}
@@ -8,6 +9,6 @@
 		("damage_215" at20(122) at100(115) at170(106) at215(98) at250(91) max(220))
 	}
 	{parameters "hvap" ;using the T4 HVAP ammunition
-		("damage_215" at20(223) at100(182) at170(149) at215(122) at250(99) max(220))
+		("damage_215" at20(239) at100(208) at170(175) at215(147) at250(124) max(220))	; 2026-11-29 (merge): real M93 HVAP (1036 m/s), RHA at 0 deg, US/UK 50 pct, at 100/500/1000/1500/2000 m (Wikipedia 3-inch gun M5 table), on the same cells as this mod's M79 row (155 133 110 90 74 = real 154 131 107 88 72); was the T4 table 223 182 149 122 99
 	}
 }

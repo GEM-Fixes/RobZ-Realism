@@ -105,6 +105,9 @@
 					else stuff "shell shell_big_apcr"
 					{spawn "metal_hit_br_big_apcr"}
 					{blastwave c4 1 r0 4 r1 6}
+					else stuff "shell shell_big_no_filler"	; 2026-11-29 (owner: "Add the big caliber no filler and fit it in design"): same hit as shell_big, as medium no-filler keeps the shell_medium blast
+					{spawn "metal_hit_br_big"}
+					{blastwave c4 1 r0 4 r1 6}
 					else stuff "shell shell_big"
 					{spawn "metal_hit_br_big"}
 					{blastwave c4 1 r0 4 r1 6}

@@ -18,3 +18,5 @@
 ; -- group e10 --
 ; [new] card "is2_guard" cost 2100 lvl 1 | soldiers tankman x4, tankman2 | tags all sheavy 44 45 | units/rus_guard/vehicles_43-45.set:86
 {"is2_guard" "IS-2 mod. 1944 [Veteran]"}
+; [new] card "is2_guard_44" cost 2100 lvl 1 | tags sheavy 44 | units/rus_guard/vehicles_43-45.set | year split of the rounds audit 2026-11-29
+{"is2_guard_44" "IS-2 mod. 1944 [Veteran]"}

@@ -100,14 +100,18 @@ BotUnits = {
     {n="stormtroopers(eng)", r="inf", c=297, y={}},
     {n="pioneers(eng)", r="inf", c=306, y={}},
     {n="mk7", r="light", c=230, y={41}},
+    {n="mk7_43", r="light", c=230, y={}}, -- year split of mk7 (rounds audit 2026-11-29)
     {n="humber", r="light", c=240, y={41}},
     {n="mk2daimler", r="light", c=240, y={41}},
+    {n="mk2daimler_43", r="light", c=240, y={}}, -- year split of mk2daimler (rounds audit 2026-11-29)
+    {n="mk2daimler_lj", r="light", c=250, y={}}, -- Littlejohn Daimler 1944-45 (rounds audit 2026-11-29)
     {n="m4a3m_eng", r="light", c=250, y={}},
     {n="matildamk1", r="light", c=270, y={}},
     {n="m3stuart_eng", r="light", c=280, y={42}},
     {n="m5a1_eng", r="light", c=300, y={42}},
     {n="staghound_mk3", r="light", c=370, y={}},
     {n="mk3", r="light", c=450, y={41}},
+    {n="mk3_43", r="light", c=450, y={}}, -- year split of mk3 (rounds audit 2026-11-29)
     {n="snipers(eng)", r="sniper", c=81, y={}},
     {n="snipers_d(eng)", r="sniper", c=100, y={}},
     {n="smgs2_40(eng)", r="support", c=9, y={}},
@@ -149,6 +153,7 @@ BotUnits = {
   },
   ["ger"] = {
     {n="pak36", r="atgun", c=125, y={41}},
+    {n="pak36_41", r="atgun", c=125, y={41}},  -- 2026-11-29 (rounds-axis X7): 1941 card of the PaK 36 without Stielgranate 41
     {n="pak38", r="atgun", c=250, y={41}},
     {n="np_pak40_seq(ger)", r="atgun", c=400, y={}},
     {n="np_pak40_towed(ger)", r="atgun", c=475, y={}},
@@ -583,19 +588,23 @@ BotUnits = {
     {n="ot34_2", r="tank", c=520, y={}},
     {n="kv8_41", r="tank", c=600, y={}},
     {n="kv1", r="tank", c=700, y={}},
+    {n="kv1_42", r="tank", c=700, y={}}, -- year split of kv1 (rounds audit 2026-11-29)
     {n="t34_0", r="tank", c=700, y={}},
     {n="kv1s", r="tank", c=700, y={}},
+    {n="kv1s_42", r="tank", c=700, y={}}, -- year split of kv1s (rounds audit 2026-11-29)
     {n="t34_41", r="tank", c=725, y={}},
     {n="t34_1", r="tank", c=750, y={}},
     {n="kv85", r="tank", c=900, y={}},
     {n="is1", r="tank", c=1150, y={}},
     {n="kv1_41", r="tank", c=1250, y={}},
     {n="is2", r="tank", c=1800, y={}},
+    {n="is2_44", r="tank", c=1800, y={}}, -- year split of is2 (rounds audit 2026-11-29)
     {n="is122", r="tank", c=1900, y={}},
     {n="su76", r="td", c=325, y={}},
     {n="zis_30", r="td", c=450, y={}},
     {n="su85", r="td", c=600, y={}},
     {n="isu122", r="td", c=1300, y={}},
+    {n="isu122_44", r="td", c=1300, y={}}, -- year split of isu122 (rounds audit 2026-11-29)
     {n="su100", r="td", c=1500, y={}},
   },
   ["rus_guard"] = {
@@ -641,9 +650,11 @@ BotUnits = {
     {n="kv85_guard", r="tank", c=850, y={}},
     {n="is1_guard", r="tank", c=1050, y={}},
     {n="is2_guard", r="tank", c=2100, y={}},
+    {n="is2_guard_44", r="tank", c=2100, y={}}, -- year split of is2_guard (rounds audit 2026-11-29)
     {n="su76_guard", r="td", c=330, y={}},
     {n="su85_guard", r="td", c=700, y={}},
     {n="isu122_guard", r="td", c=1500, y={}},
+    {n="isu122_guard_44", r="td", c=1500, y={}}, -- year split of isu122_guard (rounds audit 2026-11-29)
     {n="su100_guard", r="td", c=1700, y={}},
   },
   ["usa"] = {

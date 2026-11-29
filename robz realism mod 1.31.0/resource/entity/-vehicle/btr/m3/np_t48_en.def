@@ -35,14 +35,14 @@
 	("tracks")
 	{extender "inventory"
 		{box
-			{item "ammo bullet57 ap" 50}
-			{item "ammo bullet57 fg" 5}
-			{item "ammo bullet57 apcr" 5}
+			{item "ammo bullet57 us-eng eng ap" 50}	; 2026-11-29 (merge F2): was "ammo bullet57 ap" (any nation's 57 mm; 57mm_oqf takes only "bullet57 us-eng")
+			{item "ammo bullet57 us-eng eng fg" 5}	; 2026-11-29 (merge F2): was "ammo bullet57 fg" (any nation's 57 mm; 57mm_oqf takes only "bullet57 us-eng")
+			{item "ammo bullet57 us-eng eng apcr" 5}	; 2026-11-29 (merge F2): was "ammo bullet57 apcr" (any nation's 57 mm; 57mm_oqf takes only "bullet57 us-eng")
 		}
 	}
 	{Weaponry
 		{place "gun"
-			{weapon "57mm_oqf" filling "ammo bullet57 ap" 1}
+			{weapon "57mm_oqf" filling "ammo bullet57 us-eng eng ap" 1}	; 2026-11-29 (merge F2): was "ammo bullet57 ap"
 			{RestoreIKAfterAim}
 		}
 	}

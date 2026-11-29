@@ -34,7 +34,6 @@
 {"gmc_art" "<c(c3baae)>supply truck</c>"}
 {"gmc_eng" "<c(c3baae)>engineer truck</c>"}
 {"gmc_inf" "<c(c3baae)>supply truck</c>"}
-{"ha-to" "<c(c3baae)>heavy rocket artillery</c>"}
 {"hetzer" "<c(c3baae)>medium tank destroyer</c>"}
 {"ho-ni1" "<c(c3baae)>light tank destroyer</c>"}
 {"ho-ni2" "<c(c3baae)>medium self-propelled howitzer</c>"}

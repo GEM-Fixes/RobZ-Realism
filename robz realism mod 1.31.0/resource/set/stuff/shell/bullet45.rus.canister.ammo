@@ -1,0 +1,12 @@
+; bullet45.rus.canister.ammo: Soviet Shch-240 canister, 45 mm (round UShch-243, 137 lead balls) (canister build 2026-11-29).
+; Item "bullet45 rus canister"; the fillings "bullet45 rus" of 45mm_20k / 45mm_m42 take it (eInventoryItem.cpp:78).
+; Range, speed, pierce and the carrier tail are in each gun's {parameters "canister"} block.
+{bullet
+	{tag "ammo small stackable shell_minimum"}	; as bullet37.canister.ammo
+	{inventory
+		{size 3 1}	; as the 45 mm HE round (bullet45.rus.fg.ammo)
+	}
+	{mass 2.8}	; 2026-11-29 (owner: "3 handle ALL weapon and ammo masses to the best of your ability"): complete round, Shch-240 canister: as the 45 mm HE round (GoH bulletrus_45.he) [I]; was 6
+	{entity "shell_fg_45_53k"}	; inventory look: the 45 mm HE round (study 10.2)
+	{detonationThickness 1}	; bursts at the first sheet or wall it strikes (study 9.3)
+}

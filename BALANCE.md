@@ -1,4 +1,4 @@
-Last updated: 2026-11-28
+Last updated: 2026-11-29
 
 This file lists every change to RobZ Realism 1.31.0 that affects balance or gameplay since the import of the original mod; it is kept up to date with every change to the mod.
 
@@ -15,6 +15,22 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 
 ## Topics (newest first)
 
+0zs. Class tags for the classless rounds; HE of 183 mm and up and HE rockets get classes; AZh ampoule fire only (2026-11-29)
+0zr. Named error alerts in scripts: three run-time ROBZ-ALERT lines, static checks, a standing rule (2026-11-29)
+0zq. Spall and shell-hit crew kills only on body, turret and engine hits; the mantlet counts as turret (2026-11-29)
+0zp. Canister rounds, US 37 mm and Soviet 45 / 76 mm: carrier and chance rings, loads, targeting (2026-11-29)
+0zo. Masses of shells, ammunition and weapons at real values; Goliath 100 kg blast, kill radius held (2026-11-29)
+0zn. Duplicate rounds merged, AA speeds, short Soviet 76 mm own rounds, QF 3.7-inch solid shot and SAP (2026-11-29)
+0zm. Big-calibre solid shot: new class shell_big_no_filler for the 25-pdr and 3.7-inch AP shot (2026-11-29)
+0zl. Rounds audit follow-up: Littlejohn Daimler, 1944 hero cards, Italian EP 70 mm, KwK 37 smoke, GoH scales (2026-11-29)
+0zk. Blast test range sub-mod (untested), blast redesign spec and canister study: no mod data changed (2026-11-29)
+0zj. Captured equipment: one rare round in place of five; the 50 % chance is not possible in the engine (2026-11-29)
+0zi. Rounds audit, Axis side: 20 mm HE, Italian EP HEAT, BT-42 HEAT, 1941 PaK 36 card (2026-11-29)
+0zh. Rounds audit, Allied side: M61 / M62, 95 mm smoke, 2-pdr HE from 1943, units split by year (2026-11-29)
+0zg. "Nebelwerfer 42" is the 28/32 cm Nebelwerfer 41; Ha-To muzzle blast, bomb mass 60 -> 170 kg (2026-11-29)
+0zf. Blast values by filler: proposal and tier fixes, grenades, large blocks on the cube-root curve (2026-11-29)
+0ze. Type 4 Ha-To: real muzzle velocity and range, heavy mortar instead of rocket (2026-11-29)
+0zd. Blast values: Calliope rocket 5.0 -> 5.9 (M8A3), Type 4 Ha-To 30 cm at 50 kg of filler (2026-11-29)
 0zc. Weapon jam: only the jammed gun model is blocked, legs free, clearing progress kept (2026-11-28)
 0zb. Every breed carries at least 5 bandages: 697 breeds raised or given a new line (2026-11-28)
 0za. Bleeding stops after 6 s still, not firing, not hit; shows at once; fire mode kept after crew shock (2026-11-28)
@@ -37,6 +53,1255 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zs. Class tags for the classless rounds; HE of 183 mm and up and HE rockets get classes; AZh ampoule fire only
+
+Owner, 2026-11-29: "2 yes" (to "Give the 8 classless rounds their proper class tags?"). Then, word for word: "Big he
+set / 1 Add as needed / 2 it's fire only". Rockets pass: "Rockets are added to the classrrs" (classes).
+Status: loose tree only, not run in the game. What each round does after a pierce, and what the classes do on a
+rocket hit, is [T]. Final state below; the
+AZh ampoule got shell_minimum first and lost it again the same day.
+
+Rule read from the mod's own data (tab of 301 shell-tagged ammo files, E:\arsenal-tmp\wave4\classtags\tab.tsv):
+
+| round type         | calibre | class (files)                                                            |
+|--------------------|---------|--------------------------------------------------------------------------|
+| AP / APC / APHE    | 20      | 20mm (7)                                                                 |
+| AP / APC / APHE    | 20-47   | shell_minimum (22)                                                       |
+| AP / APC / APHE    | 50-57   | shell_small (4), solid shot shell_small_no_filler (5)                    |
+| AP / APC / APHE    | 75-77   | shell_medium (19), solid shot shell_medium_no_filler (9)                 |
+| AP / APC / APHE    | 85-105  | shell_big (13), solid shot shell_big_no_filler (2)                       |
+| AP / APC / APHE    | 122-128 | shell_verybig (4)                                                        |
+| AP / APC / APHE    | 152-155 | shell_maximum (3)                                                        |
+| APCR / APDS / HVAP | 20-28   | 20mm (2)                                                                 |
+| APCR / APDS / HVAP | 37-45   | shell_minimum (3); 2 carry shell_minimum_apcr, a name nothing reads      |
+| APCR / APDS / HVAP | 50-57   | shell_small_apcr (5)                                                     |
+| APCR / APDS / HVAP | 75-77   | shell_medium_apcr (9)                                                    |
+| APCR / APDS / HVAP | 85-90   | shell_big_apcr (5)                                                       |
+| HE (fg)            | <85     | none (78), a few heat / cumulative                                       |
+| HE (fg)            | 85-170  | none (21), shell_big (10), shell_verybig (5), shell_maximum (13)         |
+| HE (fg)            | >=180   | none (6 of 6: 183, 203, 203.us, 210, 290, 600 light) (before this topic) |
+
+Sub-calibre is not uniform at the smallest size (3 files shell_minimum, 2 plus bullet30 an unread name); the working
+majority, shell_minimum, is followed.
+
+### 1. The classless rounds and two more APCR rounds
+
+| file                                     | key   | before                                        | after                                        | basis                                                      |
+|------------------------------------------|-------|-----------------------------------------------|----------------------------------------------|------------------------------------------------------------|
+| set/stuff/shell/bullet94.eng.apds.ammo   | {tag} | "big" "size_small" "shell_big_apds" "pierce"  | "big" "size_small" "shell_big_apcr" "pierce" | 3.7-inch APDS; 85-90 mm sub-calibre class; old name unread |
+| set/stuff/shell/bullet30.ger.zenite.apcr | {tag} | ... stackable shell_minimum_apcr pierce shell | ... stackable shell_minimum pierce shell     | 30 mm APCR; as bullet30 ap and 37-45 mm APCR; unread name  |
+| set/stuff/shell/bullet37.ger.apcr.ammo   | {tag} | "size_minimum" "shell_minimum_apcr" "pierce"  | "size_minimum" "shell_minimum" "pierce"      | 37 mm Pak 35/36 APCR; as bullet37_fin.apcr (addendum)      |
+| set/stuff/shell/bullet40lj.eng.apcr.ammo | {tag} | "size_minimum" "shell_minimum_apcr" "pierce"  | "size_minimum" "shell_minimum" "pierce"      | 2-pdr Littlejohn APCR; as bullet40_hun.apcr (addendum)     |
+| set/stuff/shell/bullet210_ita.ammo       | {tag} | "big" "size_maximum"                          | "big" "size_maximum" "fg"                    | 210/22 HE; HE type tag as bullet210 and all 183-290 mm HE  |
+| set/stuff/shell/bullet280.f674.ammo      | {tag} | "... shell big size_maximum f674"             | "... shell big size_maximum f674 fg"         | Br-5 F-674 HE; as bullet203 / bullet210                    |
+| set/stuff/shell/bullet280.f674k.ammo     | {tag} | "... shell big size_maximum f674k"            | "... shell big size_maximum f674k fg"        | Br-5 F-674K HE; as bullet203 / bullet210                   |
+| set/stuff/shell/bullet600.60cm_heavy     | {tag} | "ammo shell itemin2hands 203to600 60cm_heavy" | "... 203to600 60cm_heavy fg"                 | Karl heavy shell; as bullet600.60cm_light (pattern fg)     |
+
+The addendum (coordinator follow-up under the owner's "2 yes"): bullet37.ger.apcr and bullet40lj.eng.apcr carried the
+unread name shell_minimum_apcr; their pattern apcr resolves only to vanilla gamelogic.pak set/stuff/shell/apcr.pattern
+("ammo shell apcr itemin2hands", no chain class), so they reached the no-class report on a pierce. The static check
+missed them for that reason.
+
+What each round now does after penetrating [T]:
+- bullet94.eng.apds: the shell_big_apcr pierce block of each tank file, plus its generic.inc metal-hit effect.
+- bullet30.ger.zenite.apcr, bullet37.ger.apcr, bullet40lj.eng.apcr: the shell_minimum pierce block, as the other
+  37-45 mm sub-calibre rounds.
+- bullet210_ita, bullet280.f674 / f674k, bullet600.60cm_heavy: treated as HE (fg) like their siblings: HE terrain
+  effects, AI picks them as "shell fg", the spall gate's fg crew kills; and the top class below.
+
+### 2. Top damage class for HE of 183 mm and up (owner: "1 Add as needed")
+
+What shell_maximum switches on for an HE (fg) round [V read, effects T]:
+- tank/tank_{armoredcar,light,medium,heavy}.inc:1423/1429 staff(shell_maximum fg) direct-hit block: armoured car and
+  light tank body destroy 1 and tank destroy 1 (light also turret destroy 0.8); medium tank spall 0.9, crew kill 0.4
+  each, engine burn 0.3, ammo fire 0.165 / 0.132, turret brake 0.6; heavy tank spall 0.75, crew 0.3, engine burn 0.66,
+  ammo fire 0.099 / 0.066, turret brake 0.462.
+- tank.inc:1040 shell_maximum armour-spall / crew-shock rows; tank.inc:1133, 1145, 1217, 1229, 1301, 1313 ammo cook-off
+  in the spall gate (medium and heavy tanks only cook off from verybig / maximum).
+- tank/safeties/penetration_safety.inc:479 the chain row shell_maximum (a pierce no longer reaches the no-class report).
+- tank_*.inc:1044 staff(shell_maximum) pierce block; cannon.inc:152-176 turret tear 0.8 on pierce;
+  new/tank_sounds_year.inc:105 body break on pierce for that unit.
+- set/target/ammo.set (24 rows, e.g. 939, 1215, 1489): the AI prefers "shell_maximum fg" against armoured cars and tanks.
+- Nothing in car.inc, buildings or fortify reads the class.
+
+| file                                 | key           | before   | after                 | basis                                |
+|--------------------------------------|---------------|----------|-----------------------|--------------------------------------|
+| set/stuff/shell/bullet183.ammo       | {tag} (added) | no class | {tag "shell_maximum"} | 7.2-inch HE; as the 150-170 mm HE    |
+| set/stuff/shell/bullet203.ammo       | {tag} (added) | no class | {tag "shell_maximum"} | B-4 203 mm HE                        |
+| set/stuff/shell/bullet203.us.ammo    | {tag} (added) | no class | {tag "shell_maximum"} | 8-inch M1 HE                         |
+| set/stuff/shell/bullet210.ammo       | {tag} (added) | no class | {tag "shell_maximum"} | 21 cm Mrs 18 HE                      |
+| set/stuff/shell/bullet210_ita.ammo   | {tag} (added) | no class | {tag "shell_maximum"} | 210/22 HE                            |
+| set/stuff/shell/bullet280.f674.ammo  | {tag} (added) | no class | {tag "shell_maximum"} | Br-5 F-674 HE                        |
+| set/stuff/shell/bullet280.f674k.ammo | {tag} (added) | no class | {tag "shell_maximum"} | Br-5 F-674K HE                       |
+| set/stuff/shell/bullet290.ammo       | {tag} (added) | no class | {tag "shell_maximum"} | AVRE 290 mm petard (spigot-fired HE) |
+| set/stuff/shell/bullet600.60cm_light | {tag} (added) | no class | {tag "shell_maximum"} | Karl 60 cm light shell               |
+| set/stuff/shell/bullet600.60cm_heavy | {tag} (added) | no class | {tag "shell_maximum"} | Karl 60 cm heavy shell               |
+
+### 3. AZh ampoule: fire only (owner: "2 it's fire only")
+
+| file                       | key                   | before                                                                                      | after                   | basis                                              |
+|----------------------------|-----------------------|---------------------------------------------------------------------------------------------|-------------------------|----------------------------------------------------|
+| set/stuff/ammo/bullet_azh1 | {tag}                 | "ammo shell mortar_flame itemin2hands ic ap" (then "... ic ap shell_minimum" earlier today) | "... ic ap no_ricochet" | class taken out; burst where it hits               |
+| set/stuff/ammo/bullet_azh1 | {detonationThickness} | 2                                                                                           | 0                       | any pierced plate stops it before the pierce event |
+
+How: in eBullet.cpp:879-887 a round whose consumed energy reaches detonationThickness is "stopped": no pierce event,
+and no wound without applyProjectile. With 0 every pierced plate stops it, so the pierce chain never runs. With
+no_ricochet (eBullet.cpp:737, 913) it bursts at the plate or the ground instead of bouncing on, so its {damage fire}
+lands where it hits. Kept: tag ap (the only target rows that pick it are "shell ap" for car / cannon / armoredcar /
+light_tank / tank / airborne in set/target/ammo.set; "mortar ic" needs the tag mortar it lacks), the gun
+125mm_ampulomet and its projectileDamage 27 (unchanged; with no pierce event it only feeds the engine's own hit test).
+No reader of no_ricochet in set/ or properties/ outside set/stuff.
+
+### 4. HE rockets (owner: "Rockets are added to the classrrs")
+
+Rule, as for the HE shells: 150 mm and up = shell_maximum; below 150 mm the class HE shells of that calibre carry
+today (76-94 mm: none, 95-105: shell_big, 114-128: shell_verybig). Every rocket below already carries fg, so no fg
+was added.
+
+Census (set/stuff/reactive, launcher rockets and rocket-assisted heavy rounds):
+
+| file                | round                         | calibre | type tags           | class before  | class after   |
+|---------------------|-------------------------------|---------|---------------------|---------------|---------------|
+| 20cm_rocket.ammo    | Type 4 20 cm rocket           | 203     | shell fg bomb       | none          | shell_maximum |
+| 30cm_rocket.ammo    | Type 3 300 mm mortar bomb     | 300     | shell fg bomb       | none          | shell_maximum |
+| m31.ammo            | M-31                          | 300     | shell fg            | none          | shell_maximum |
+| nebel.fg.ammo       | 28 cm Wurfkoerper Spreng      | 280     | shell fg            | none          | shell_maximum |
+| nebel41.fg.ammo     | 15 cm Wurfgranate 41          | 158     | shell fg            | none          | shell_maximum |
+| nebel42.ammo        | 21 cm Wurfgranate 42          | 210     | shell fg            | none          | shell_maximum |
+| panzerwerfer42.ammo | 15 cm Wgr 41 (Panzerwerfer)   | 158     | shell fg bomb nebel | none          | shell_maximum |
+| sturmtiger.ammo     | 38 cm R Sprgr 4581            | 380     | shell fg bomb       | none          | shell_maximum |
+| calliope.ammo       | 4.5-inch M8                   | 114     | shell fg            | none          | shell_verybig |
+| katusha.ammo        | M-13                          | 132     | shell fg bomb       | none          | shell_verybig |
+| bm8.ammo            | RS-82                         | 82      | shell fg            | none          | none (kept)   |
+| lm_ammo.ammo        | Land Mattress 3-inch          | 76      | shell fg            | none          | none (kept)   |
+| tulip.ammo          | RP-3 60 lb                    | 76/152  | shell fg            | shell_verybig | shell_verybig |
+| nebel.incendiary    | 32 cm Wurfkoerper Flamm (oil) | 320     | shell incendiary    | none          | none (not HE) |
+
+| file                                   | key           | before   | after                 | basis                               |
+|----------------------------------------|---------------|----------|-----------------------|-------------------------------------|
+| set/stuff/reactive/20cm_rocket.ammo    | {tag} (added) | no class | {tag "shell_maximum"} | 203 mm; HE shells of 150 mm and up  |
+| set/stuff/reactive/30cm_rocket.ammo    | {tag} (added) | no class | {tag "shell_maximum"} | 300 mm                              |
+| set/stuff/reactive/m31.ammo            | {tag} (added) | no class | {tag "shell_maximum"} | 300 mm                              |
+| set/stuff/reactive/nebel.fg.ammo       | {tag} (added) | no class | {tag "shell_maximum"} | 280 mm                              |
+| set/stuff/reactive/nebel41.fg.ammo     | {tag} (added) | no class | {tag "shell_maximum"} | 158 mm                              |
+| set/stuff/reactive/nebel42.ammo        | {tag} (added) | no class | {tag "shell_maximum"} | 210 mm                              |
+| set/stuff/reactive/panzerwerfer42.ammo | {tag} (added) | no class | {tag "shell_maximum"} | 158 mm                              |
+| set/stuff/reactive/sturmtiger.ammo     | {tag} (added) | no class | {tag "shell_maximum"} | 380 mm                              |
+| set/stuff/reactive/calliope.ammo       | {tag} (added) | no class | {tag "shell_verybig"} | 114 mm; as bullet114.eng.fg         |
+| set/stuff/reactive/katusha.ammo        | {tag} (added) | no class | {tag "shell_verybig"} | 132 mm; as the 122-128 mm HE shells |
+
+What the classes switch on for a rocket. Rockets are {bullet} stuff fired by bullet launchers, so they take the same
+tag-keyed handlers as shells [I]:
+- Direct hit: staff(shell_maximum fg) at tank_armoredcar.inc:1423 and tank_light / medium / heavy.inc:1429 (armoured
+  car and light tank destroyed; medium and heavy tanks: spall, crew, engine burn, ammo fire, turret brake);
+  staff(shell_verybig fg) at tank_armoredcar.inc:1452 and tank_light / medium / heavy.inc:1458; tank.inc:982 and 1040
+  spall rows; the spall gate's cook-off rows at tank.inc:1094-1313.
+- Pierce: penetration_safety.inc:423 / 479, tank_*.inc pierce blocks, cannon.inc:152-176 turret tear,
+  new/tank_sounds_year.inc:105. With detonationThickness 1 (nebel41.fg: 2) a rocket that pierces a plate is stopped
+  before the pierce event (eBullet.cpp:879-887), so these almost never run for rockets [I].
+- AI (set/target/ammo.set): before, rockets matched only the last row "shell fg" in armoredcar / light_tank / tank
+  (1052, 1321, 1638). Now they match the "shell_maximum fg" / "shell_verybig fg" rows at the top of those sections
+  (939-945, 1215-1219, 1489-1492, 980...), above "shell ap" (1521). A unit with both a gun and rockets (the Calliope
+  Sherman) may now open on tanks with the rocket salvo before its AP [T]. Single-weapon launchers just rank vehicles
+  higher as targets. The human / car / cannon rows are unchanged.
+
+Not in the rockets pass: bm8 and lm_ammo (the 76-94 mm HE shells carry no class), tulip (already had a class), the
+Goliath, nebel41.sm (smoke), the bazooka / PIAT HEAT rockets and the airstrike flare.
+Checks: static.js "S2/S3 ammo files read: 487, tagged shell: 323, both: 0, none: 0, from not resolved: 4, from a
+vanilla pattern: 22" (same before and after); ialint STATS "102 flag names, 6 able names, 338 handler names", 32
+findings, same before and after; git w/crlf on all 10 files.
+
+What it does to play: the 3.7-inch APDS and four small APCR rounds now use their proper pierce odds instead of the
+no-class report; the heaviest HE shells (183 mm to 60 cm) hit vehicles like a 15 cm HE does and the AI prefers them
+against armour; HE rockets hit vehicles like an HE shell of their calibre; the AZh ampoule bursts and burns where it hits (radius 2, heating 0.5, 0.5 s), no penetration, no
+class odds [T]; its direct-hit projectile damage on soldiers may also be gone [T].
+
+Left, and why:
+- mortar120.rus.inc.ammo: unchanged. It is an incendiary bomb; its type tag is "incendiary_med" (read by terrain and
+  entity interactions), which the static check does not list. Its siblings (the PM-38 and 12 cm Gr.W. 42 HE rounds)
+  carry no chain class. Adding "incendiary" would make it match the resupply item "nebel incendiary ammo" and the
+  "nebel incendiary" effect branches (it already carries "nebel").
+- The Goliath charge: not a fired round; its own blast blocks do the job. (The rockets, first left out here, have
+  their classes since the rockets pass, section 4.)
+- Still carried, read by no chain row (no change; terrain effects read shell_big_mortar): shell_big_mortar (7 mortar
+  HE files: mortar107 eng/us fg, mortar120 / ger / rus fg, mortar150.fg, mortar81.us.fg.heavy), shell_verybigfg
+  (shell/bullet114_fin.fg).
+
+Open questions for the owner:
+- The Calliope Sherman (gun and rockets) may now open on tanks with the rocket salvo before its AP [T]: accepted?
+- A direct shell_maximum rocket hit now destroys an armoured car or a light tank outright, as a 15 cm HE shell does
+  [T]: accepted for rockets too?
+
+## 0zr. Named error alerts in scripts
+
+Owner, 2026-11-29: "Also add to rules and for this to add error alerts to any scripts where something unexpected
+could happened. All named and described, be thorough."
+Status: loose tree only, not run in the game. Every alert is [T] until a run shows its ROBZ-ALERT line in game.log.
+
+No number changed. The alerts sit only in branches that the expected cases never reach; what the scripts do in the
+expected cases is unchanged. No flag name added (ialint STATS: 127 flag, unchanged).
+Paths under resource/set/interaction_entity/.
+
+| file                                 | key                                      | before                                               | after                                                                                                | basis                                                                                       |
+|--------------------------------------|------------------------------------------|------------------------------------------------------|------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------|
+| human.inc                            | {on "canister_ring"} final else          | none (energy 0.0001-0.0001025 fell through silently) | else {con "ROBZ-ALERT robz_canister_ring_no_band: ..."}                                              | eIA_Generic.cpp:223-234 (con), eConsoleWriter.cpp:19, :91-92 (game.log)                     |
+| tank/safeties/penetration_safety.inc | {on pierce} final else (was ERROR 2)     | on-screen ERROR 2 only                               | on screen "Hit Check: Round Has No Damage Class" + {con "ROBZ-ALERT robz_pierce_class_missing: ..."} | the same; the report shows only to the vehicle's own player (eIA_Actor.cpp:987-991)         |
+| tank.inc (spall gate, 0zq)           | damage_process_bullet_hit, no hit volume | none                                                 | {con "ROBZ-ALERT robz_spallgate_no_volume: ..."}                                                     | added after the spall limit landed; bullet_hit always passes a volume (eBullet.cpp:815-834) |
+
+- Mechanism: `{con "ROBZ-ALERT <name>: ..."}` writes a game.log line on both games (vanilla car.inc uses con), shows on
+  the console with `con_debugs 1`, costs nothing on the normal path, no desync, no flag name.
+- Rule, mechanism, naming, tester use and the full list: notes/robz-script-alerts.md (new; later updated with the
+  cost rule, the rename table and the planned alerts).
+
+Second pass (wave 4, alerts2). Owner: "1 yes" (alerts that cost a little) and "3 yes but give them more appropriate
+names" (the damage-check reports). No game behaviour changed: every addition is a con line, a test or a timer
+around it, or an on-screen text rename; no chance, damage, range or price changed.
+
+| file                                                         | alert or report                                                                           | cost                                | what it catches                                                                             |
+|--------------------------------------------------------------|-------------------------------------------------------------------------------------------|-------------------------------------|---------------------------------------------------------------------------------------------|
+| dummy.inc (3 carriers)                                       | robz_canister_carrier_not_deleted                                                         | one timer per shot                  | a canister carrier that does not delete itself                                              |
+| human.inc (blast_hit dispatcher)                             | robz_canister_ring_with_source                                                            | one test per sourced blast on a man | a ring-coded blast that has a source                                                        |
+| human.inc (canister_ring top band)                           | robz_canister_ring_code_above_band                                                        | one test per top-band hit           | a ring energy above the top band                                                            |
+| cannon, dummy x3, flora x2, fortify, blast_safety (8 guards) | robz_ring_guard_sourced                                                                   | one test per weak blast             | a sourced blast inside the ring-energy guard                                                |
+| tank/safeties/penetration_safety.inc                         | robz_pierce_class_both_big                                                                | one test per no-filler big pierce   | a round with both shell_big and shell_big_no_filler                                         |
+| combat_capable_check.inc and 2 more files                    | ERROR 1 -> "Damage Check: No Total Damage Tag" + robz_damage_check_no_total               | none (final else)                   | no total-damage tag 0_dam to 30_dam on the vehicle                                          |
+| tank/safeties/penetration_safety.inc                         | ERROR 2 -> "Hit Check: Round Has No Damage Class" (log robz_pierce_class_missing, wave 3) | none (final else)                   | a piercing round with no class                                                              |
+| 30 places in 12 files                                        | ERROR 3 -> "Damage Counter: No Row For This Total" + robz_damage_counter_no_row           | none (final else)                   | a counter total with no row                                                                 |
+| E:\arsenal-tmp\wave3\alerts\static.js                        | robz_static_canister_chain (S4, new)                                                      | static                              | path arguments, vanilla patterns as fallback, incendiary_med and ic counted as non-piercing |
+
+- robz_damage_counter_no_row also fires on the first counted hit of every counter step (the design reaches the final
+  else then) [V read]: one game.log line per vehicle per first hit is expected.
+- Each renamed report line keeps `was "ERROR n: Report" (ERROR n)` in its comment.
+
+Alert names now in the scripts (10): robz_canister_ring_no_band, robz_canister_ring_with_source,
+robz_canister_ring_code_above_band, robz_canister_carrier_not_deleted, robz_ring_guard_sourced,
+robz_pierce_class_missing, robz_pierce_class_both_big, robz_damage_check_no_total, robz_damage_counter_no_row,
+robz_spallgate_no_volume; static checks (4): robz_static_canister_code_off_band, robz_static_pierce_class_both,
+robz_static_pierce_class_none, robz_static_canister_chain (S4, new). Still to do: the static check
+robz_static_spall_no_gated_volume (the spall census).
+Planned for systems not built yet (notes section 8, not in any script): robz_injury_state_unknown,
+robz_injury_on_dead, robz_ring_no_band, robz_static_ring_code_off_band, robz_ring_carrier_not_deleted,
+robz_fire_stowage_missing, robz_blast_wear_class_missing.
+
+Static checks (E:\arsenal-tmp\wave3\alerts\static.js, read-only), results 2026-11-29:
+
+| name                               | result                                                                                                                                                                                              |
+|------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| robz_static_canister_code_off_band | 104 carrier blastwaves, 0 off the 19 ring codes                                                                                                                                                     |
+| robz_static_pierce_class_both      | 487 ammo files, 0 with a class and its no-filler class                                                                                                                                              |
+| robz_static_pierce_class_none      | 8 rounds with no class: bullet94.eng.apds, bullet30.ger.zenite.apcr, bullet210_ita, bullet280.f674, bullet280.f674k, bullet600.60cm_heavy, bullet_azh1, mortar120.rus.inc (fixed in 0zs, except mortar120.rus.inc) |
+
+Left, and why (details in notes/robz-script-alerts.md section 7, revised): the first pass left sourced ring energy,
+the top ring band, both big classes at run time, a carrier that does not delete itself and the ring-energy guards;
+the second pass covers each of them with a low-cost alert (table above). Section 2.4 (AS64 engine alerts) is marked
+not to be built: the AS64 engine changes are dropped and rings are sourceless on both games.
+
+## 0zq. Spall and shell-hit crew kills only on body, turret and engine hits
+
+Owner (2026-11-29): "Spall should be limited to body, engine, and turret hits". Later the same day: "For the mantlet
+set / 1 yes", answering "Should a hit on the gun mantlet count as a turret hit for spall? ... I recommend counting it
+as turret, since it is the turret's front armour. Choices: count as turret, or keep excluded everywhere." Then (wave 4):
+"The mantlet is not excluded it should be always considered the turret"
+Status: loose tree only, not run in the game. Final state below: a mantlet hit counts as a turret hit, for the gated
+rows and for the older turret spall rows.
+
+| file                                     | key                                                                                                                                              | before                                                                      | after                                                           | basis                               |
+|------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------|-----------------------------------------------------------------|-------------------------------------|
+| resource/set/interaction_entity/tank.inc | damage_process_bullet_hit: fg seat kills (0.7 x rate)                                                                                            | any hit of the row's class, any volume                                      | only on a body / turret (mantlet included) / engine volume      | owner                               |
+| resource/set/interaction_entity/tank.inc | damage_process_bullet_hit: "Internal spalling" (front x0.7, rear x1.2, other x1.0) with its crew kills, ammo rolls, crew shock, fg "Knocked out" | any hit of the row's class, any volume                                      | only on a body / turret (mantlet included) / engine volume      | owner                               |
+| same                                     | spall gate: mantlet, mantlet2, mantled, hole_man                                                                                                 | left out even when tagged turret (earlier the same day)                     | count, whatever their own tag is                                | owner "For the mantlet set / 1 yes" |
+| resource/set/interaction_entity/tank.inc | damage_process_bullet_hit: "turret_armor_spall" rows, 3 classes (the older pool rows, with their crew shock)                                     | on volume "turret" only (a mantlet only where it is tagged turret: 13 defs) | on turret, mantlet, mantlet2, mantled, hole_man (every mantlet) | owner (wave 4)                      |
+| same                                     | chances                                                                                                                                          | unchanged                                                                   | unchanged                                                       | brief                               |
+
+The gate (one block around the rows, entity tag "spall_zone", no flag name):
+- counts: the mantlet volumes mantlet, mantlet2, mantled and hole_man (mantlet holes), whatever their own tag is (a
+  mantlet hit is a turret hit); volume tagged or named body / turret / engine; else a volume whose component is body /
+  turret / engine (KV-1 family body2 and body3, M19 turret1-8, hull and turret holes hole_bod / hole_tur, Ho-Ro crew
+  and inventory).
+- does not count: gun, tracks, wheels, skirts (shieldl / shieldr), spaced plates (armor_hull / armor_turret of the
+  Pz III), IS-1 armorf, inner volumes (inbody, inturret, incasemate), inventory.
+- census over 301 tank-class defs (6132 volumes): every def keeps at least one gated volume.
+- a hit with no volume at all logs the alert robz_spallgate_no_volume (0zr).
+
+What it does to play: tracks, wheels, gun, skirts and spaced plates no longer kill crew through spall or the HE seat
+kills; hull, turret (mantlet included) and engine hits do, at the same chances as before. A mantlet hit now gets every
+spall row a turret hit gets.
+
+Left as it was, and why:
+- the per-class "armor_spall" pool rows (highvel_big, shell_verybig, shell_maximum) stay gated by volume body. The
+  three "turret_armor_spall" blocks now run on every mantlet (entity tag "spall_turret", set and cleared there), not
+  only on the 13 defs whose mantlet is tagged turret (wave 4); chances unchanged.
+- not changed on a mantlet hit: the hit report and the gun and mantlet damage rows.
+- ricochets and non-penetrations on a body / turret / engine plate still roll spall: bullet_hit runs before the armour
+  test (engine eBullet.cpp:834 vs :876), so the script cannot tell a ricochet there. Needs the tag-capture design (C1).
+- fg seat kills not removed or re-rated (finding 1: wait for the injury design).
+- tank/safeties/blast_safety.inc not touched.
+
+In-game test (not run): blast test range or any skirmish map with -console; target crewed, enemy side, not moving.
+1. 152 mm HE (shell_maximum, e.g. ISU-152) at a Pz IV H: 10 hits on the tracks only: no "Internal spalling", no crew
+   deaths, no "Knocked out", "Hit: Track left/right" shown; 10 hits on the mantlet: "Internal spalling" and the
+   turret spall rows (with their crew shock) may show, on every tank, tagged or not; 10 hits on the gun barrel: no
+   "Internal spalling"; 10 hits on the hull front: spalling and crew deaths at about
+   today's rate (about 2 of 5 crew per hit).
+2. 37 mm AP (highvel_small) at a kv1_41 lower hull (body2): spall can still appear.
+3. Same AP at Sherman skirts / Pz III N spaced plate (armor_hull): no "Internal spalling".
+4. game.log after: no "unknown condition", no error near tank.inc; 127 flag names unchanged (ialint).
+
+## 0zp. Canister rounds: US 37 mm, Soviet 45 mm and 76 mm (design C: carrier and chance rings)
+
+Owner (2026-11-29): the first words are under 0zk (canister study); targeting: "Do all for the canister also needs
+worked into the targeting system" (quoted in the set/target/ammo.set comment); decision: canister rings duck tank
+commanders and break windows on purpose; no guard there.
+Status: loose tree only, not run in the game. Every behaviour is [T] until the blast test range lanes pass.
+
+How it works: the shell is a real bullet (pierce 3-4 mm, kills the man it strikes); its tail spawns one invisible
+carrier that flies the bore line and fires timed two-layer chance rings sized to the real ball pattern, ending at the
+canister range. Walls, sandbags, trees and vehicles stop the carrier.
+
+| item / key                       | value                                                                        | basis                                                                                                           |
+|----------------------------------|------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------|
+| game range, 37 mm Canister M2    | 78.3 m (real 200 m)                                                          | range_scale group "canister": 45 + real / 6, the small-arms line (smg 70 = real 150, carbine 95 = real 300) [I] |
+| game range, 45 mm Shch-240       | 86.7 m (real 250 m)                                                          | same line; real 200-300 m, 250 taken (study 5.1) [I]                                                            |
+| game range, 76 mm Shch-350       | 95 m (real 300 m)                                                            | same line; "not over 300 m" (study 5.1) [I]                                                                     |
+| real m -> game m along the shot  | x 0.3917 / 0.3467 / 0.3167                                                   | game range / real range; the rings end at the game range                                                        |
+| speed                            | 762 / 550 / 550 m/s                                                          | 37 mm ball v0 762 (study 9.1); 45 / 76 assumed, MV not documented [I]                                           |
+| pierce (projectileDamage, table) | 37: 4, {0 4}{20 2}{39 1}; 45: 3, {0 3}{17 2}{35 1}; 76: 3, {0 3}{16 2}{32 1} | study 9.3 real 0/50/100 m x the mapping                                                                         |
+| shell direct hit on a man        | healthDamage 500                                                             | one ball strike = a kill (human.inc effector canister 500)                                                      |
+| ring kill                        | health_damage_count 500                                                      | the same as a ball strike                                                                                       |
+| rings per shot                   | 37: 19 rings (38 blasts), 45: 18 (36), 76: 16 (32)                           | ringcalc.js: first ring 8 game m, spacing 0.5, inner 0.9 -> 0.7 w, outer 1.6 w                                  |
+
+Hit chance c / e at real 25 / 50 / 100 m (ringcalc.js fit to study 12.4 [I]; real figures in brackets):
+
+| gun   | 25 m                  | 50 m                  | 100 m                 |
+|-------|-----------------------|-----------------------|-----------------------|
+| 37 mm | 0.98/0.64 (1.00/0.98) | 0.84/0.84 (0.95/0.63) | 0.46/0.23 (0.53/0.22) |
+| 45 mm | 1.00/0.65 (1.00/0.97) | 0.95/0.51 (0.94/0.60) | 0.66/0.19 (0.50/0.21) |
+| 76 mm | 0.98/0.98 (1.00/1.00) | 0.96/0.96 (1.00/0.92) | 0.85/0.40 (0.85/0.47) |
+
+A man outside the pattern (1.5 w), 37 mm: 0.45 / 0.30 / 0.10 at real 25 / 50 / 100 m (real 0) [I]: the outer layer
+is 1.6 w.
+
+Unit loads (canister taken out of the HE count; every total kept):
+
+| unit (entity/-vehicle/...)                         | HE before -> after                            | canister |
+|----------------------------------------------------|-----------------------------------------------|----------|
+| cannon/m3cannon                                    | 5 -> 4                                        | 1        |
+| tank_light/m5a1, m5a1_eng                          | 68 -> 54                                      | 14       |
+| car/dodgewc55                                      | 60 -> 52                                      | 8        |
+| btr/m8grayhound                                    | 40 -> 32                                      | 8        |
+| tank_medium/m3grant (37 mm)                        | 27 -> 21                                      | 6        |
+| tank_light/t26                                     | 30 -> 27                                      | 3        |
+| tank_light/t70, t70_guard                          | 45 -> 42                                      | 3        |
+| btr/ba11, tank_heavy/kv8_41                        | 50 -> 47                                      | 3        |
+| tank_light/bt5                                     | 65 -> 62                                      | 3        |
+| tank_light/bt7_35 / bt7_35k / bt7_37_0 / bt7_37_1  | 92 -> 89 / 78 -> 75 / 108 -> 105 / 108 -> 105 | 3        |
+| cannon/m37, m42, m42_guard                         | 5 -> 3                                        | 2        |
+| cannon/zis3, zis3_41, zis3_guard                   | 6 -> 3                                        | 3        |
+| cannon/zis3_42                                     | 9 -> 6                                        | 3        |
+| tank_light/su76, su76_guard                        | 25 -> 22                                      | 3        |
+| t34_0, t34_41 / kv1_40, kv1_41                     | 57 -> 55 / 80 -> 78                           | 2        |
+| t34_42, t34_42m / t34_2, ot34_2 / t34_2_guard      | 75 -> 71 / 65 -> 61 / 61 -> 57                | 4        |
+| kv1, kv1_42, kv1s, kv1s_42 / kv1_guard, kv1s_guard | 81 -> 77 / 77 -> 73                           | 4        |
+
+Left without the round: 76mm_m43 (OB-25 gun, m43.def), bt7a (76mm_kt26; both now fire the regimental rounds, 0zn),
+t34_2_ger, tacam_r2, tacam_t60, staghound, staghound_e1, np_sdkfz250_10, np_sdkfz251_10 (both trees), 37mm_l40
+(Italian; its old "canister" block kept).
+
+Resupply (properties/resupply_generic.inc): one canister row under the HE row of its calibre: trucks {max 10}, boxes
+and halftracks {max 2}, value as the HE row.
+- US 37 mm: truck_ammo_us_art, box_ammo_us_art, truck_ammo_us_inf, halftrack_ammo_us_inf, box_ammo_us_inf.
+- Soviet 45 mm: truck_ammo_rus_art, box_ammo_rus_art, truck_ammo_rus_inf, halftrack_ammo_rus_inf, box_ammo_rus_inf.
+- Soviet 76 mm: truck_ammo_rus_art, box_ammo_rus_art. Not added: eng and axm tables (no listed unit draws from them).
+
+Files: new entity/service/slicer/canister_carrier_{37,45,76}.def, entity/fx/weapon/canister_tail_{37,45,76}.def,
+set/stuff/shell/bullet45.rus.canister.ammo, bullet76.rus.canister.ammo. Changed: bullet37.canister.ammo (+ us tag,
+detonationThickness 1), {parameters "canister"} in 37mm_m3 (replaces the old 100 m dummy), 37mm_m5, 45mm_20k,
+45mm_m42, 76mm_zis3, 76mm_f32, 76mm_l11, 76mm_f34 (vet guns, 37mm_m6, 45mm_20k_at and the base ZiS-5 inherit by
+{from}). human.inc: blast_hit is now a dispatcher; the old handler is "blast_hit_main", unchanged for every blast with
+a source; new handlers "canister_ring" (19 energy bands = kill chances) and "canister_kill". dummy.inc: the three
+carrier scripts. Range scale: per-ammo group "canister" in range_scale.rules.inc and the tools seed, macro
+scale_canister in range_scale.inc, 8 "@canister" rows in notes/robz-weapon-scales-real.tsv.
+
+Ring-energy guard (review 2026-11-29): `{if min_energy 0.0002 ... }` around the whole handler, so rings skip it:
+tank/safeties/blast_safety.inc {on blast_hit} (the blasted_* locks), fortify.inc "trench" {on blast_hit}, cannon.inc
+longtom_script {on blast_hit}, dummy.inc "flesh part" {on blast}, "small part" and "medium part" {on blast_hit},
+flora.inc "tree" {on blast} (crown) and "cabbage" {on blast_hit}. No new flag name. No guard for tank commanders or
+windows: rings duck commanders and break windows on purpose (owner).
+
+Targeting (set/target/ammo.set, plain {human} block): {"canister" {ready_for_shot}} (priority 75) and {"canister"
+{charging}} (74) after {"shell fg" {charging}}. A gun with canister loaded keeps it against men in the open or in
+bushes, swaps to HE for men in cover and to AP / HE for any vehicle. It never loads canister by itself; bots never
+use it. With canister loaded and men only beyond canister range, the gun waits [T] (engine gap: no per-ammo range
+test in the vehicle brain; ALERT-TODO canister_beyond_range in the comment).
+
+What it does to play: a short-range anti-infantry round for these guns, a few per load; it kills men in the real ball
+pattern along the line of fire up to 78 / 87 / 95 m.
+
+Known limits: ring kills credit nobody (no veterancy); ring kills hit own men too (sourceless blast, no side) [T];
+men behind another man on a ray are shielded (accepted); ring blasts nudge debris along the line [T].
+Test: blast test range README "Canister lanes" (25 / 50 / 100 m real, brick-wall case, friendly fire at 5, 15 and
+30 m, targeting lane c25 plus a light vehicle).
+AS64 engine change (ring owner / kill credit, per-ammo range test): NOT in the engine. Owner: "drop the as64 engine
+changes. Only describe them broadly for jow". Canister rings are sourceless on both games; the ideas are described
+broadly in notes/robz-as64-engine-ideas.md.
+
+
+## 0zo. Masses of shells, ammunition and weapons; Goliath 100 kg blast
+
+Owner: "Use the 100 kg Goliath load", "Fill correct shell masses" (earlier: "Correct wrong shell masses").
+Owner (2026-11-29), word for word: "3 handle ALL weapon and ammo masses to the best of your ability through the
+established pipe". Goliath kill radius: owner 2026-11-29 "1 yes" to holding it until the blast rework.
+Status: loose tree only, not run in the game.
+
+What {mass} does [V]: inventory load (soldier stamina bands, human.ext {load 0 10 30 75}), vehicle and gun body mass,
+the mass of a dropped item, and the 110 kg ground-pickup limit (eInventoryOperationsStd.cpp:31, check at :735). An
+item's mass is (stuff mass + filling count x filling mass) x stack count (eStuffObject.cpp:82-90); a box's mass is
+the sum of its items (eInventoryBox.cpp:148). It does not set ballistics, how many rounds fit ({inventory {weight}} =
+cell room, eInventoryBox.cpp:200, not changed) or throw range. Mounted weapons [V]: a {weapon} in a vehicle or gun
+Weaponry place has no box (eWeaponPlace.cpp:486-494), so its mass adds to nothing; only the Library text shows it.
+
+Convention [I]: {mass} = the complete round as carried (as GoH and the engine load use it); magazine / clip / belt
+items = one inventory unit = one cartridge; grenades and charges as thrown; launchers and weapons empty as carried,
+with what is fixed to them (bipod, sight, shield).
+
+Counts:
+| pass                                 | files                | lines                 | tags                                                         |
+|--------------------------------------|----------------------|-----------------------|--------------------------------------------------------------|
+| 1, shells, mortars, rockets (masses) | 225 {mass} lines set | -                     | GoH base, Wikipedia for the Japanese 47 mm; [I] where marked |
+| 2, all ammunition (masses-ammo)      | 213                  | 188 changed, 25 added | V 29, K 2, I 182                                             |
+| 3, weapons (masses-weapons)          | 173                  | 47 set, 126 added     | 53 [V], 77 [K], 43 [I]                                       |
+Tags of pass 3: [V] read in a Gates of Hell base file; [K] the standard published service figure, recalled, not opened
+this session (check against a manual before relying on it); [I] inferred, rule in the basis.
+Every row with its basis: notes/robz-shell-masses.tsv (ammunition) and notes/robz-weapon-masses.tsv (weapons).
+One file is in two passes: shell/bullet25_fra.ap.ammo 1.6 -> 0.32 (pass 1) -> 0.7 (pass 2: GoH 0.32 is the shot
+only).
+
+Goliath: soldier kill radius (E > 0.59, linear falloff) held at 31.1 m. Layers 3 and 4 keep their earlier values; the
+cubic rule would have given 1.2@39.5-55.5 and 0.1@63.5 = 47.6 m.
+
+| file                  | key           | before                              | after                                     | basis                                                     |
+|-----------------------|---------------|-------------------------------------|-------------------------------------------|-----------------------------------------------------------|
+| reactive/goliath.ammo | blastwave 1-4 | 47@5-10 18.6@15-20 1.5@25-35 0.1@45 | 63.5@5-12.5 28.6@12.5-24 1.5@25-35 0.1@45 | spec curve 100 kg K 2 (spec 12.6) [I]; cubic rule f 1.587 |
+| reactive/goliath.ammo | mass          | 100                                 | 100 (kept)                                | 100 kg charge, GoH goliath.100kg 100                      |
+
+The largest corrections (paths under resource/set/stuff/):
+
+| file                                                                      | key  | before       | after  | basis                                                                                           |
+|---------------------------------------------------------------------------|------|--------------|--------|-------------------------------------------------------------------------------------------------|
+| shell/bullet600.60cm_heavy.ammo                                           | mass | 1500         | 2170   | GoH bulletger_600.he                                                                            |
+| shell/bullet600.60cm_light.ammo                                           | mass | 1500         | 1700   | GoH bulletger_600.he2                                                                           |
+| reactive/sturmtiger.ammo                                                  | mass | 150          | 376    | GoH 380mm_rw61; Wikipedia Sturmtiger: rounds "up to 376 kg", 125 kg filling                     |
+| shell/bullet280.f674.ammo, f674k                                          | mass | 50           | 270    | [I] Br-5: F-674 shell about 246 kg + charge about 24 (GoH 446 is a copy of its 305)             |
+| shell/bullet290.ammo                                                      | mass | 120          | 18.14  | [V] GoH bulleteng_230.he, AVRE petard 40 lb                                                     |
+| reactive/20cm_rocket.ammo                                                 | mass | 10           | 92     | [K] Wikipedia Type 4 20 cm rocket launcher: 92 kg (Ness 2014), 90.8-92.6 (Chamberlain & Gander) |
+| reactive/nebel42.ammo                                                     | mass | 36.05        | 109.6  | [V] GoH 210mm_nebelwerfer                                                                       |
+| shell/bullet210.ammo                                                      | mass | 50           | 118.01 | [V] GoH bulletger_210.he                                                                        |
+| shell/bullet203.ammo                                                      | mass | 50           | 115.5  | [V] GoH bulletrus_203.he (B-4)                                                                  |
+| shell/bullet210_ita.ammo                                                  | mass | 50           | 110    | [I] 210/22 howitzer: projectile about 101 + charge                                              |
+| shell/bullet203.us.ammo                                                   | mass | 50           | 104.26 | [V] GoH bulletusa_203.he                                                                        |
+| reactive/m31.ammo                                                         | mass | 42           | 94.8   | [V] GoH 300mm_bm30                                                                              |
+| shell/bullet183.ammo                                                      | mass | 50           | 102.39 | [V] GoH bulleteng_183.he                                                                        |
+| shell/bullet170.ger.fg.ammo                                               | mass | 63           | 84     | [V] GoH bulletger_170.he                                                                        |
+| rifle/ptr/type_97_antitank                                                | mass | 18           | 59     | added line; Type 97 20 mm AT rifle with bipod and shield [K]                                    |
+| reactive/bm8.ammo                                                         | mass | 36.05        | 6.8    | GoH 82mm_bm8                                                                                    |
+| missile/buzoganyveto215.ammo                                              | mass | 30           | 4.2    | [I] 44M rocket with 215 mm head about 4.2 kg (was 30)                                           |
+| shell/bullet152.rusl.aphebc.ammo                                          | mass | 36           | 61.78  | GoH bulletrus_152.aphebc                                                                        |
+| shell/bullet152.rusl.fg.ammo                                              | mass | 38           | 59.88  | GoH bulletrus_152.he                                                                            |
+| reactive/mortar150.fg.ammo                                                | mass | 2            | 25.8   | [I] Type 97 15 cm mortar bomb about 25.8 kg (same class as GoH mortarger_200.he 21.27 scaled)   |
+| shell/bullet155.us.sm.ammo                                                | mass | 37           | 59.06  | GoH bullet_155.usa.sm [I]                                                                       |
+| reactive/tulip.ammo                                                       | mass | 27           | 44.6   | GoH 76mm_rp3.he                                                                                 |
+| shell/bullet122.rusl.aphe.ammo, aphebc                                    | mass | 22           | 39.32  | GoH bulletrus_122_l48.aphe / .aphebc                                                            |
+| shell/bullet128.ger.apc.ammo, apcbc                                       | mass | 24           | 39.2   | GoH bulletger_128.apcbche ([I] on apc)                                                          |
+| shell/bullet100.rus.aphe, aphebc, fg                                      | mass | 19 / 19 / 20 | 30     | GoH bulletrus_100.aphe / .aphebc / .he                                                          |
+| bazooka/m18recoilless.weapon                                              | mass | 6.1          | 20.2   | added line; M18 57 mm recoilless rifle 44.5 lb; GoH base recoilless_m18 20.1 [K]                |
+| reactive/mortar120/ (7 files: rus fg, hefg, inc, wp, ger sm, s843, tr843) | mass | 2            | 16     | GoH mortarrus_120.he / .ic / .sm ([I] on 5)                                                     |
+| grenade/02 grenade_at/type99at.grenade                                    | mass | 15           | 1.25   | [I] Type 99 magnetic mine about 1.25 kg (was 15)                                                |
+
+What it does to play (side effects, numbers from the records):
+- 110 kg pickup line crossed (one man can no longer lift the round from the ground): bullet203 115.5, bullet210
+  118.01, bullet280 f674 / f674k 270, bullet210_ita 110 (at the line), sturmtiger 376 (already). 80-110 now: bullet170
+  84, bullet183 102.39, bullet203.us 104.26, m31 94.8, nebel42 109.6, 20cm_rocket 92. No weapon crosses it alone; the
+  dropped Type 97 AT rifle (59 kg) can no longer be picked up by a soldier who already carries more than 51 kg.
+- Stamina 10 kg band, one round: 75 mm Japanese / Italian / Hungarian rounds 11.9-12 -> 7.4-9 (below),
+  bullet75_hun.ap 6.8 -> 11.52 (above), 76 mm wp / canister rounds 12-13 -> 6.1-8.2, type99at 15 -> 1.25, bullet_azh1
+  12 -> 1.5, mortar150 2 -> 25.8, 8cm rocket 20.3 -> 6.9. Soldier-carried: mortar50 bombs 2 -> 0.91-1.02, 5cm_grenade
+  -> 0.8, rifle grenades -> 0.25-0.71, hand grenades 1 -> 0.2-0.6 (they had the pattern's 1 kg; 25 files got a line).
+- Weapons over 1187 breed sets (kit macros expanded): 1155 sets change load; 44 cross a stamina band: 14 up (10 -> 30:
+  10 sets, Japanese Type 4 and AT squads, Romanian bazooker, panzershreck assistant, guard AT rifle; 0 -> 10: 4
+  leaders), 30 down (30 -> 10: 13 sets, US / Soviet bazooka men, PIAT, Boys and PzB 39 men; 10 -> 0: 17 rifle and SMG
+  men just over 10 kg). Largest: Japanese Type 97 AT rifle men 33 -> 74 kg (just under the 75 band); M18 recoilless
+  crews +10 kg. Already over 75 kg before and after: rus/flamer3 81.5, five AT miner sets 76.7 to 84.6.
+- Vehicle loads (resupply_generic.inc max counts): nebel42 x30 +2.2 t, 20cm_rocket x10 +0.82 t, bullet280 f674 + f674k
+  3+3 +1.32 t, bullet210 x3 +0.2 t, bullet203 x3 +0.2 t, bullet290 (AVRE) -0.1 t per round; mission 0.mi stocks
+  20cm_rocket x8 +0.66 t (05_jap-skirmish). Weapons in vehicle boxes: 224 entity files, largest +9 kg (sdkfz301wanze,
+  body 3500 kg), all < 1 %.
+- reactive/nebel42.ammo is the orphan 21 cm rocket (see 0zg); its new mass counts only in the resupply loads.
+
+Left as they are, and why (full lists in the two tables):
+- Kept as right: katusha 42, 30cm_rocket 170 (0zg), goliath 100, bullet114_fin.heat 12.79, bullet75.gers.sm 6.16,
+  sturmtiger 376, antitank.mine 8, dynamite 2, dynamite_ladung 3, .50 BMG and 15 mm BESA cartridges, magazines already
+  one real cartridge.
+- No gun fires them: bullet89.fg 16, bullet93.fg 18. Owned by other parts: bullet40_hun.ap / apcr (merge),
+  bullet76.rusreg.* (merge, 0zn).
+- Not real objects or no effect: flare / beam / helper items, bombing/* (off-map), capacity/ammo_box_small_* 50
+  (contents not defined, no breed carries them: open point), gun/ (287 files) and vehicle-only mgun / flame / smokegun
+  items (mounted: no effect), patterns (no item reaches them now).
+- Unknown, kept: rifle/sniper/m3_carbine 16 (infrared set, battery pack in or out not settled), rifle/scottix 4.5,
+  mgun/gebauer 12, mgun/breda_safat88 12, bazooka/lunge_mine.weapon 5, smokegun/*.
+- flame/ tanks (balloon 14) and lances: in the range of the real sets [I]; fuel is a filling of 0.8 kg per unit, so a
+  filled tank weighs 14 + 0.8 x fuel. packs/ 3 kg and signal pistols 1 kg [I].
+
+Checks (pass 2, real output): verify2.js "files 216, unbalanced 0, bare LF 0, lines added 25, mass not at target 0";
+mod checker same codes and counts as before (68 groups).
+
+Open questions for the owner:
+- capacity/ammo_box_small_* (50 kg, contents not defined): set a mass or leave?
+- The heavy rounds over 110 kg can no longer be lifted by one man: accepted?
+
+## 0zn. Duplicate rounds merged, AA speeds, short Soviet 76 mm own rounds, QF 3.7-inch solid shot and SAP
+
+Owner (2026-11-29): "Merge the rounds if they are the exact same gun and rounds"; "Is there no reason to merge the
+m42a1 shells?"; "No continue the mod wide search"; "Do as suggested for the guns changes ... the gun changes were the
+shell mergers and such"; "For the little John and other remember goh used its own scales". Then: "1 whatever actual /
+2 it probably had its own rounds check goh / 3 whatever actual"; then "3.7-inch APCBC to solid and semi then".
+Status: loose tree only, not run in the game. Scripts (preview first, then --write) in E:\arsenal-tmp\wave1\merge\.
+Removed files are moved (not deleted) to E:\arsenal-tmp\wave1\merge\removed\. Plan and evidence:
+notes/robz-duplicate-rounds.md. Paths under resource/set/stuff/ or entity/ (defs).
+
+### Duplicate rounds and ammo strings
+
+| file                                        | key                       | before                         | after                                          | basis                                                              |
+|---------------------------------------------|---------------------------|--------------------------------|------------------------------------------------|--------------------------------------------------------------------|
+| shell/bullet40.zenite.ap.ammo               | file                      | present                        | removed (twin bullet40.us.zenite.ap)           | same Bofors L/60 shot, no unit carried it                          |
+| shell/bullet40.zenite.fg.ammo               | file                      | present                        | removed (twin bullet40.us.zenite.fg)           | byte-identical twin                                                |
+| shell/bullet20.zenite.ap.ammo               | file                      | present                        | removed (twin bullet20.ger.zenite.ap)          | same 20x138B Flak 38 round, no gun fired it                        |
+| shell/bullet20.zenite.fg.ammo               | file                      | present                        | removed (twin bullet20.ger.zenite.fg)          | same                                                               |
+| shell/bullet37.zenite.fg.ammo               | file                      | present                        | removed (twin bullet37.ger.zenite.fg)          | same values as the Flak 36 HE, no gun fired it                     |
+| pz1.def:76                                  | {item}                    | "bullet20 zenite" 320          | "bullet20 ger zenite" 320                      | 20mm_flak38 takes only "bullet20 ger zenite"                       |
+| fg_20mm_zenite.def:5                        | {item}                    | "bullet20 zenite fg"           | "bullet20 ger zenite fg"                       | pick-up item of the ground model                                   |
+| loc ammo usa/ger shell.inc                  | 5 keys (20/40/37 zenite)  | present                        | parked in _dropped/desc.inc                    | localization README "Dropped keys"                                 |
+| gun/40mm_bofors_36m                         | ("speed" s())             | 1150                           | 881                                            | 36M = licence L/60, real MV 850-880 m/s (Wikipedia), = 40mm_bofors |
+| shell/bullet40_hun.zenite.ammo              | {damage blastwave}        | energy 0.5, area 3 4           | commented out                                  | solid AP shot, as bullet40.us.zenite.ap                            |
+| gun/76mm_m5 (towed 3-inch M5)               | {filling}                 | "bullet76 us"                  | "bullet76 us3inch"                             | 76x585R case, the M7 family                                        |
+| gun/76mm_m1a2, 76mm_m1a2_fury               | {filling}                 | (from 76mm_m5)                 | "bullet76 us" set in the file                  | 76 mm M1 keeps its 76x539R family                                  |
+| np_m5cannon.def, _43.def                    | {item} / {weapon} filling | bullet76 us ap/apcbc/fg/hvap   | bullet76 us3inch ...                           | same counts; all four us3inch files exist                          |
+| resupply_generic.inc box_ammo_small_us_76mm | resupply rows             | us ap/apcbc/fg                 | + us3inch ap/apcbc/fg                          | same counts ({max 7}{value 1})                                     |
+| loc usa/common/eng shell.inc                | card text                 | "(M1A2/M5)", "(3-inch M7)", T4 | "(76mm M1)", "(3-inch M5/M7)", M93             | names follow the guns                                              |
+| gun/76mm_m5 hvap (M1 family via from)       | damage_170 at20..at250    | 223 182 149 122 99 (T4)        | 239 208 175 147 124                            | real M93 RHA 0 deg at 100/500/1000/1500/2000 m                     |
+| gun/76mm_m1a2_vet hvap                      | damage_170 ... max(210)   | 223 182 149 122 99             | 239 208 175 147 124                            | same                                                               |
+| gun/76mm_m1a2_fury hvap                     | damage_215 ... max(220)   | 223 182 149 122 99             | 239 208 175 147 124                            | same                                                               |
+| gun/76mm_m7 hvap                            | damage_170 ... max(200)   | 239 208 175 147 124            | unchanged, basis comment added                 | same                                                               |
+| gun/76mm_kt26                               | {filling}                 | "bullet76 fg"                  | "bullet76 rus" (then "bullet76 rusreg", below) | BT-7A carries "bullet76 rus fg"                                    |
+| np_t48_en.def / np_t48_us.def               | {item} / {weapon} filling | "ammo bullet57 ap/fg/apcr"     | "ammo bullet57 us-eng eng|us X"                | 57mm_oqf takes only "bullet57 us-eng"                              |
+| 155gpf.def                                  | {item} / {weapon} filling | "bullet155 fg"                 | "bullet155 us fg"                              | 155mm_gpf takes only "bullet155 us"                                |
+
+M93 row, how it is placed (GoH-scales rule): this mod's 76 mm rows hold the real 0 deg RHA figures at 100 / 500 /
+1000 / 1500 / 2000 m in the cells at20 / at100 / at170 / at215 / at250 (M79: mod 155 133 110 90 74, real 154 131 107
+88 72; Wikipedia "3-inch gun M5", US/UK 50 pct criteria). The real M93 (1036 m/s) on the same table: 239 227 208 191
+175 160 147 135 124 at 100..2000 m, so the row is 239 208 175 147 124; muzzle cell at20 = 239. The numbers equal the
+old GoH-copied row; the basis is now the real table.
+
+### AA speeds at the real AP muzzle velocity
+
+| file                              | key           | before                                       | after                                                | basis                                                                                                        |
+|-----------------------------------|---------------|----------------------------------------------|------------------------------------------------------|--------------------------------------------------------------------------------------------------------------|
+| gun/20mm_flak38                   | ("speed" s()) | 780                                          | 800                                                  | real AP-T MV 800 m/s, 148 g, 20x138B (Wikipedia 2 cm Flak 30/38); AA group v = AP MV                         |
+| gun/20mm_flak38_x4                | speed (from)  | 780                                          | 800                                                  | follows 20mm_flak38                                                                                          |
+| gun/20mm_type2                    | ("speed" s()) | 829                                          | 830                                                  | same barrel and 20x142 rounds as the Type 98 (Taki, AA Weapons); Type 98 MV 830 (Johnson 1944 via Wikipedia) |
+| gun/20mm_scotti_x4                | ("speed" s()) | 780 (from 20mm_flak38)                       | 830                                                  | Scotti 20/77 MV 830 m/s (Wikipedia; 125 g HE, no AP figure), as 20mm_Scotti                                  |
+| notes/robz-weapon-scales-real.tsv | 5 rows        | type2, 36M, scotti_x4 empty; flak38 file 780 | real rows filled, file_speed and speed_scale updated | sources in the rows                                                                                          |
+
+- Type 2: Taki gives 950 m/s for both the Type 98 and Type 2 without naming the round; Wikipedia (Type 98, Johnson
+  1944) gives 830 m/s and 890 m/s for the Type 100 HE-T. The AA group takes the AP MV, so 830 [I].
+- 20mm_kwk30 (780) fires the same 20x138B rounds; not asked, not changed (real AP 800 would apply).
+
+### Short Soviet 76 mm: own regimental rounds (tag rusreg)
+
+| file                                     | key                   | before                    | after                                                             | basis                                                                                                |
+|------------------------------------------|-----------------------|---------------------------|-------------------------------------------------------------------|------------------------------------------------------------------------------------------------------|
+| shell/bullet76.rusreg.fg.ammo            | new file              | -                         | OF-350 HE, mass 8.2                                               | 76.2x167R regimental round (Wikipedia M1927); shell as bullet76.rus.fg.art; mass GoH bulletrus_76.he |
+| shell/bullet76.rusreg.heat.ammo          | new file              | -                         | BP-350M HEAT, mass 5.72                                           | same; shell as bullet76.rus.heat; mass GoH bulletrus_76.heat                                         |
+| gun/76mm_kt26                            | {filling}             | "bullet76 rus"            | "bullet76 rusreg"                                                 | KT-28 = tank form of the 1927 regimental gun                                                         |
+| gun/76mm_kt26                            | {parameters "heat"}   | none                      | damage_heat 87 max(180)                                           | the HEAT block of 76mm_m43                                                                           |
+| gun/76mm_m43                             | {filling}             | "bullet76 rus"            | "bullet76 rusreg"                                                 | 1943 regimental gun, same rounds                                                                     |
+| gun/76mm_m43_2                           | {filling}             | "bullet76 rus fg" 6       | "bullet76 rusreg fg" 6                                            | same                                                                                                 |
+| tank_light/bt7a/bt7a.def                 | item / weapon filling | "ammo bullet76 rus fg" 75 | "ammo bullet76 rusreg fg" 75                                      | count kept                                                                                           |
+| cannon/m37/m43.def                       | items / filling       | rus fg 6, rus heat 5      | rusreg fg 6, rusreg heat 5                                        | counts kept                                                                                          |
+| properties/resupply_generic.inc          | 5 rows added          | -                         | rusreg fg under 4 rus fg rows, rusreg heat under the rus heat row | same counts                                                                                          |
+| localization/desc/mod/ammo/rus/shell.inc | 2 keys added          | -                         | "bullet76 rusreg fg", "bullet76 rusreg heat"                      | -                                                                                                    |
+| notes/robz-shell-masses.tsv              | 2 rows added          | -                         | rusreg fg 8.2, heat 5.72                                          | tag I                                                                                                |
+
+Matching round files now: 76mm_kt26 and 76mm_m43 "bullet76 rusreg" -> bullet76.rusreg.fg, bullet76.rusreg.heat;
+76mm_m43_2 "bullet76 rusreg fg" -> bullet76.rusreg.fg. Neither gun matches bullet76.rus.canister or a divisional
+file: they no longer take divisional AP, APCR, WP or canister rounds.
+
+### QF 3.7-inch: APCBC replaced by the solid AP shot and a SAP round
+
+| file                                  | key                  | before                       | after                                                                | basis                                                             |
+|---------------------------------------|----------------------|------------------------------|----------------------------------------------------------------------|-------------------------------------------------------------------|
+| shell/bullet94.eng.apcbc.ammo         | file                 | present                      | removed (merge\removed\)                                             | no source for a 3.7-inch APCBC                                    |
+| shell/bullet94.eng.aphe.ammo          | new file             | -                            | SAP, tags big size_small highvel_medium shell_big pierce, mass 22.68 | GoH bulleteng_94_l50.aphe mass, burster 254 g (GoH gun filler)    |
+| gun/93mm_vickers                      | projectileDamage     | 151                          | 150                                                                  | real AP shot at 100 m                                             |
+| gun/93mm_vickers                      | damage_215 (AP shot) | 151 143 134 125 115          | 150 137 123 109 97                                                   | wwiitanks.co.uk I=26, 0 deg, at real 100/500/1000/1500/2000 m [K] |
+| gun/93mm_vickers                      | {parameters "aphe"}  | none                         | 135 117 101 87 77                                                    | no real SAP figure: shot x GoH SAP/AP ratio per cell [I]          |
+| cannon/vickers/vickers.def            | load                 | apcbc 5                      | ap 3 + aphe 2                                                        | no document: half and half, odd round to the shot                 |
+| resupply_generic.inc (2 tables)       | rows                 | apcbc 2 {max 40} / 2 {max 7} | ap 1 {max 20} + aphe 1 {max 20} / ap 1 {max 4} + aphe 1 {max 3}      | totals kept                                                       |
+| loc eng/shell.inc, weapon/eng/gun.inc | key / comment        | bullet94 eng apcbc           | bullet94 eng aphe "3.7-inch SAP Shell (semi-AP)"                     | -                                                                 |
+| _dropped/desc.inc, dead-keys.tsv      | bullet94 eng apcbc   | kept                         | parked, dead                                                         | -                                                                 |
+| notes/robz-shell-masses.tsv           | row                  | -                            | bullet94.eng.aphe 22.68, filler 0.254                                | GoH                                                               |
+
+What it does to play: no duplicate round files; the towed 3-inch M5 fires the 3-inch rounds; the KT-28 and the 1943
+regimental gun fire only short-case HE and HEAT; the 3.7-inch AA gun has a solid shot at the real figures and a
+weaker SAP with a burster; Flak 38 and Japanese / Italian 20 mm AA at the real speed.
+
+Left and why:
+- US 76 mm M1 (bullet76.us) and 3-inch M7 (bullet76.us3inch): two families stay (other cartridge case).
+- Not narrowed: 203mm_gun "bullet203" / 203b4 "ammo bullet203" (no tag set separates them from bullet203.us);
+  37mm_m3/m5/m6 "bullet37 us" handed to the canister part (0zp). ap_37mm_zenite.def keeps "bullet37 zenite" (the
+  base-game AP file).
+- No BR-350A regimental file: no unit carries one (GoH: "not issued to T-28"; the M1927 late load and this mod's
+  M1943 load are HE + HEAT), and no real regimental penetration row was sourced.
+- No shrapnel round for the BT-7A (owner has not decided). No canister round for bt7a or m43.
+- Speeds kept: 76mm_kt26 370 for all rounds (no sourced KT-28 MV); 76mm_m43 262 / heat 311 (Wikipedia M1927).
+- Complete-round masses of the rusreg rounds are GoH's single bulletrus_76 values; the real short-case round is
+  lighter (not found). Pick-up models of the new rounds are the divisional ones (shell_fg_76_zis3,
+  shell_heat_76_obr27) [T].
+- 3.7-inch: speed (793) and ranges unchanged, so no range-scale change. The old masses row of bullet94.eng.apcbc is
+  left for the masses job (file now removed).
+
+Open questions for the owner:
+- BT-7A: a shrapnel round for the KT-28?
+
+## 0zm. Big-calibre solid shot: class tag shell_big_no_filler
+
+Owner, 2026-11-29: "Add the big caliber no filler and fit it in design".
+Status: loose tree only, not run in the game. The odds are [T].
+
+New class `shell_big_no_filler` for 85-105 mm solid shot. Its odds are the 85-105 block of each tank file times that
+file's own 75-76 no-filler step. The safety counter goes one step below the filled class (7 -> 6), the same way the
+small (4 -> 3) and medium (5 -> 4) classes do.
+
+Medium tank (tank_medium.inc), filled -> no filler:
+
+| file                   | key                       | before (shell_big) | after (shell_big_no_filler) | basis                         |
+|------------------------|---------------------------|--------------------|-----------------------------|-------------------------------|
+| tank_medium.inc        | pierce_internal_damage    | 0.75               | 0.68                        | x 0.90 (75-76 step 0.45/0.50) |
+| tank_medium.inc        | pierce_crew_bail          | 0.75               | 0.69                        | x 0.92 (0.55/0.60)            |
+| tank_medium.inc        | pierce_body__ammo_fire    | 0.18               | 0.14                        | x 0.77 (0.10/0.13)            |
+| tank_medium.inc        | pierce_body__body_destroy | 0.15               | 0.075                       | x 0.50 (0.05/0.10)            |
+| tank_medium.inc        | pierce_engine__fuel_leak  | 0.90               | 0.64                        | x 0.71 (0.50/0.70)            |
+| tank_medium.inc        | pierce_turret__tear       | 0.10               | 0                           | 0 in every no-filler block    |
+| penetration_safety.inc | counter step              | 7                  | 6                           | small 4 -> 3, medium 5 -> 4   |
+
+The armoured-car, light-tank and heavy-tank blocks follow the same rule; the list is in
+E:\arsenal-tmp\wave1\nofiller\odds_big_nf.json. The hit effect goes in generic.inc; the size readers (turret tear in
+cannon.inc, cut_shield_part in tank.inc, pierce body break in new/tank_sounds_year.inc) treat it like shell_big.
+
+Rounds that change class:
+
+| file                                 | key   | before                                  | after                                             | basis                                             |
+|--------------------------------------|-------|-----------------------------------------|---------------------------------------------------|---------------------------------------------------|
+| set/stuff/shell/bullet88.eng.ap.ammo | {tag} | "big" "size_small" "shell_big" "pierce" | "big" "size_small" "shell_big_no_filler" "pierce" | 25-pdr AP shot; GoH base 88mm_qf25_mk1 filler 0   |
+| set/stuff/shell/bullet94.eng.ap.ammo | {tag} | "big" "size_small" "shell_big" "pierce" | "big" "size_small" "shell_big_no_filler" "pierce" | 3.7-inch AP shot; GoH base 94mm_qf3_7_aa filler 0 |
+
+What it does to play: the 25-pdr and 3.7-inch AP shot cause less internal damage, fewer fires and bail-outs and no
+turret tear after a pierce than the filled 85-105 mm rounds.
+
+Left, and why:
+- bullet94.eng.apcbc: no mod and no GoH file has an APCBC for the 3.7-inch. Later the same day the file was removed
+  and its SAP successor bullet94.eng.aphe (burster 254 g) carries shell_big (0zn).
+- 10 other files keep shell_big because their filler is confirmed or the round is APHE by name: 85 rus aphe/aphebc,
+  88 ger/gerl apcbc, 88 jap aphe, 90 us/usl apcbc, 90_ita ap (an Italian mod gives 0.180 kg), 100 rus aphe/aphebc,
+  105 ger apc, 105 japl aphe.
+- No verybig or maximum no-filler tag was added, because no solid shot is confirmed in those classes (152.rus.ap is
+  still to check).
+
+## 0zl. Rounds audit follow-up: Littlejohn Daimler, 1944 hero cards, Italian EP, KwK 37 smoke, Gates of Hell scales
+
+Owner's words (2026-11-29), Allied side: on the Littlejohn "Add a new little John armored car"; on the hero cards
+that still carried BR-471B in 1944 "yes and add a duplicate for 44 with slightly adjusted pricing". Axis side: on the
+75/18 EP value "check historical"; on KwK 37 smoke "add"; on the broken t34_3_fin_vet "fix"; captured = "only if it
+uses historically enemy ammunition like the ost t34". Both sides, third round: "For the little John and other
+remember goh used its own scales".
+Status: loose tree only, not run in the game. Follows 0zh (Allied side) and 0zi (Axis side).
+
+### Allied side: Littlejohn Daimler and the 1944 hero cards
+
+| file                                           | key                      | before     | after                                                                       | basis                                   |
+|------------------------------------------------|--------------------------|------------|-----------------------------------------------------------------------------|-----------------------------------------|
+| entity btr/mk2daimler/mk2daimler_lj.def (new)  | 2-pdr load               | -          | APSV Mk II 52 (Daimler total), no HE, no AP                                 | GoH daimler_mk2_lj: apcr2 only (51 + 1) |
+| set/stuff/gun/40mm_oqf2pdr_lj (new)            | speed / damage_170       | -          | 1189 m/s; 124 / 103 / 86 / 71 / 59 at 20..250 m (at20 first 120, see below) | GoH 40mm_qf2_littlejohn APSV Mk II row  |
+| set/stuff/shell/bullet40lj.eng.apcr.ammo (new) | APSV Mk II shot          | -          | pattern apcr, mass 3.6 as the mod's 40 mm shells                            | GoH bulleteng_40.littlejohn.apcr2       |
+| eng/vehicles_43-44.set, vehicles_45.set        | card mk2daimler_lj       | -          | tags(all 44 45), cost 210 / 250                                             | mk2daimler_43 200 / 240 + 10            |
+| rus/vehicles_44-45.set                         | isu_122_hero             | tags 44 45 | tags 45 (BR-471B)                                                           | BR-471B from 1945                       |
+| rus/vehicles_44-45.set                         | isu_122_hero_44 (new)    | -          | vehicle isu122_44 (BR-471, same count), cost 7.0                            | 8.0 - 1.0 SP                            |
+| rus_guard/vehicles_43-45.set                   | elite_is_2_hero          | tags 44 45 | tags 45 (BR-471B)                                                           | BR-471B from 1945                       |
+| rus_guard/vehicles_43-45.set                   | elite_is_2_hero_44 (new) | -          | vehicle is2_elite_44 (BR-471 9), cost 19.0                                  | 20.0 - 1.0 SP                           |
+| properties/resupply_generic.inc                | restock                  | -          | +5 "bullet40lj" "eng" "apcr" lines                                          | as the 2-pdr APCBC lines                |
+
+- "No HE, no plain AP" is made by the filling: the Littlejohn gun fills "bullet40lj eng" and the plain 2-pdr fills
+  "bullet40 eng", so neither loads the other's rounds. Wikipedia "Littlejohn adaptor" gives APSV Mk II 1,143 m/s and
+  Mk I 88 mm at 450 m / 30 degrees.
+- Prices: the price tool prices these vehicle and hero cards by hand (rule "hand"), so it gives no difference for a
+  round. Chosen by hand in the mod's own steps: vehicle cards step 10 (Littlejohn +10: much more armour piercing, no
+  HE); hero cards step 1.0 SP (1944 copies -1.0: the weaker AP). Hero limits, groups, charge, crews and fore unchanged.
+- New supporting lines: unit.reg structure (mk2daimler_lj -> mk2daimler, is2_elite_44 -> is2), icons, wreck defs,
+  vehicles_x extra line for is2_elite_44, bot.units.lua line for mk2daimler_lj, desc / info texts.
+
+### Allied side, third round: the Littlejohn 2-pdr on the RobZ scales
+
+The two scales:
+- Gates of Hell (gamelogic.pak set/stuff/gun/.presets): `penetration_short/medium/long` put a..e at game 30 / 100 /
+  155 / 205 / 250 m; the comment on `penetration` says game 250 m stands for 2 km real ("1/8th ish Scale"). The a..e
+  values are real penetration at 100 / 500 / 1000 / 1500 / 2000 m, flat RHA (88 mm KwK 36 row 162/151/138/126/116 =
+  the 30-degree table 120/110/100/91/84 x 1.35-1.38) [V numbers, I reading]. `mps()` takes the real muzzle velocity;
+  the game speed is 0.75 x that ("global velocity"). Gun ranges are fixed presets (range_160 ... range_220).
+- RobZ: damage_170 / damage_100 / damage_215 put at20 / at100 / at170 / at215 / at250 at game 20 / 100 / 170 / 215 /
+  250 m, standing for real 10 / 500 / 1000 / 1500 / 2000 m (gun/.presets "IRL range"). Direct-fire guns are in rules
+  group direct_hv (range_scale.rules.inc), a preset tier group, about 1/8 of the real effective range: minimum 170,
+  short 190, medium 200, long 230, maximum 250. Speed = the real AP muzzle velocity (speed scale 1). Gravity 1.5.
+
+Is the plain 2-pdr a match? Real AP Mk I at 30 degrees is 53 / 47 / 40 / 34 mm at 91 / 460 / 910 / 1400 m (Wikipedia
+"Ordnance QF 2-pounder"; the table is tagged "failed verification").
+
+| source      | real distances (m)             | AP penetration (mm)    |
+|-------------|--------------------------------|------------------------|
+| GoH AP Mk I | 100 / 500 / 1000 / 1500 / 2000 | 70 / 59 / 45 / 34 / 26 |
+| GoH APHV    | 100 / 500 / 1000 / 1500 / 2000 | 74 / 64 / 50 / 38 / 29 |
+| RobZ AP     | 10 / 500 / 1000 / 1500 / 2000  | 82 / 63 / 46 / 34 / 24 |
+
+At 500-2000 m the rows stand for the same real distances and agree within 4 mm. The first point differs (GoH 100 m,
+RobZ 10 m); the RobZ APCR row 101/78/55/39/26 against GoH 99/75/54/38/27 is the same case. What does not match is the
+game placement: GoH puts 1000 m at game 155 m, RobZ at 170 m.
+
+| file                                     | key               | before               | after                               | basis                                   |
+|------------------------------------------|-------------------|----------------------|-------------------------------------|-----------------------------------------|
+| set/stuff/gun/40mm_oqf2pdr_lj            | {range}           | hand {range 170 170} | none: ("range_minimum") tier 170    | direct_hv, as the plain 2-pdr           |
+| set/stuff/gun/40mm_oqf2pdr_lj            | speed             | 1189 (GoH)           | 1189 real APSV Mk II                | Wikipedia QF 2-pdr 1189 m/s = GoH input |
+| set/stuff/gun/40mm_oqf2pdr_lj            | damage_170 at20   | 120 (GoH a = 100 m)  | 124 (10 m, 100-500 m line back) [I] | RobZ at20 = real 10 m                   |
+| set/stuff/gun/40mm_oqf2pdr_lj            | at100..at250      | 103 / 86 / 71 / 59   | same                                | GoH b..e = real 500..2000 m             |
+| properties/robz/range_scale.rules.inc    | direct_hv members | -                    | + 40mm_oqf2pdr_lj, 2 comment lines  | rangescale rule                         |
+| tools/rangescale/rules/robz.seed.inc     | direct_hv members | -                    | the same line                       | seed kept in line                       |
+| notes/robz-weapon-scales-real.tsv        | row               | -                    | 40mm_oqf2pdr_lj, MV 1189            | real data                               |
+| localization/desc/mod/weapon/eng/gun.inc | 40mm_oqf2pdr_lj   | "120 - 59 mm"        | "124 - 59 mm"                       | the new at20                            |
+
+Max range 170 does not exceed the scaled real figure: 1/8 of the 2-pdr's 1400 m real effective range is 175. The
+calibre x MV fit would give 190; it is not used.
+
+Audit of the numbers rounds 1 and 2 took over that a scale touches (Allied side):
+
+| file                         | key                 | value written                           | came from              | scale-safe |
+|------------------------------|---------------------|-----------------------------------------|------------------------|------------|
+| 40mm_oqf2pdr_lj              | range               | 170                                     | GoH range_170          | no, fixed  |
+| 40mm_oqf2pdr_lj              | speed               | 1189                                    | GoH mps (a real input) | yes        |
+| 40mm_oqf2pdr_lj              | damage at20         | 120                                     | GoH a (100 m)          | no, fixed  |
+| 40mm_oqf2pdr_lj              | damage at100..at250 | 103/86/71/59                            | GoH b..e               | yes        |
+| bullet40.eng.fg.ammo         | 2-pdr HE            | copy of the mod's bullet40.fg           | the mod                | yes        |
+| bullet95.eng.sm.ammo         | 95 mm smoke         | the mod's 95 mm style, no speed / range | the mod                | yes        |
+| bullet40lj.eng.apcr.ammo     | APSV shell          | mod 40 mm style                         | the mod                | yes        |
+| M61 / M62 / BR-471 / BR-471B | rounds              | existing mod ammo files, counts only    | the mod                | yes        |
+
+### Axis side: Italian EP, KwK 37 smoke, t34_3_fin_vet
+
+| file                                 | key                          | before                  | after                       | basis                                                              |
+|--------------------------------------|------------------------------|-------------------------|-----------------------------|--------------------------------------------------------------------|
+| gun/75mm_m75_34                      | "cu" (EP) penetration        | 72 flat to 200 m        | 70 flat to 200 m            | Pignato via Cappellano 70 mm (the one Italian-sourced figure)      |
+| gun/75mm_m75_32                      | "cu" (EP) penetration        | 70                      | 70 (comment only)           | same                                                               |
+| gun/75mm_m75_18                      | "cu" (EP) penetration        | 70                      | 70 (unchanged)              | same                                                               |
+| gun/47mm_m47_32 (47/40 inherits)     | "cu" (EP) penetration        | 60                      | 60 (comment only)           | no Italian figure; 55 calc (wwiitanks) / 112 table (unsourced)     |
+| shell/bullet75.gers.sm.ammo (new)    | 7.5 cm Nbgr KwK smoke        | -                       | medium_smoke, 6.16 kg       | GoH base bulletger_75_l24.sm                                       |
+| pz3n_body.inc (pz3n, pz3n_ss)        | HE / smoke                   | 31 / 0                  | 28 / 3                      | GoH panzer3n sm 4 of 79                                            |
+| pz3n_42.def                          | HE / smoke                   | 31 / 0                  | 28 / 3                      | same                                                               |
+| pz4d.def                             | HE / smoke                   | 40 / 0                  | 36 / 4                      | GoH panzer4d sm 4 of 79                                            |
+| pz4e.def                             | HE / smoke                   | 40 / 0                  | 36 / 4                      | same                                                               |
+| stug3e.def                           | HE / smoke                   | 24 / 0                  | 20 / 4                      | GoH stug3a sm 4 of 43                                              |
+| sdkfz234_3.def                       | HE / smoke                   | 50 / 0                  | 44 / 6                      | GoH sdkfz234_3 sm 5 of 49                                          |
+| resupply_generic.inc (first ger box) | bullet75 gers sm             | -                       | 1 per step, max 6           | as the 105 smoke row                                               |
+| t34_3_fin_vet.def                    | AP / HE / rare / gun filling | bullet85_rus ap/fg/apcr | bullet85 rus aphebc/fg/apcr | no shell file carries bullet85_rus; tags as t34_3_fin; counts kept |
+
+### Axis side, third round: Gates of Hell scales audit, 57mm_type2 in the range rules
+
+What the Gates of Hell scales stand for [V]:
+- GoH `gl/set/stuff/gun/.presets`, define "penetration": breakpoints 10/30/100/155/205/250 game m; its comment says
+  250 m = 2 km real, about 1/8. So 30 = ~240 m, 100 = ~800 m, 155 = ~1240 m, 205 = ~1640 m real.
+- GoH "global velocity" (.presets:7) = `{speed (* 0.75 %gv)}`: real m/s written, played at 0.75 x.
+- Mod "damage" define (resource/set/stuff/gun/.presets:84): 20/100/170/215/250, also 1/8 with 250 = 2 km; direct_hv
+  speed = 1 x real AP muzzle velocity. The breakpoints differ, so a GoH table or GoH speed can not be copied 1:1;
+  flat values (damage_heat) have no breakpoints.
+
+| file                         | key                 | value written | came from                                   | scale-safe                  |
+|------------------------------|---------------------|---------------|---------------------------------------------|-----------------------------|
+| gun/47mm_m47_32 (cu)         | damage_heat / max   | 60 / 200      | author value; max = gun range 200           | yes                         |
+| gun/47mm_m47_32 (cu)         | speed               | 450 (kept)    | pre-existing author value                   | unverified                  |
+| gun/75mm_m75_18 (cu)         | damage_heat / max   | 70 / 190      | Pignato; max = gun range 190                | yes                         |
+| gun/75mm_m75_32 (cu)         | damage_heat / max   | 70 / 200      | Pignato; max = gun range 200                | yes                         |
+| gun/75mm_m75_34 (cu)         | damage_heat / max   | 70 / 200      | Pignato; max = gun range 200                | yes                         |
+| gun/qf45 (heat)              | damage_heat / max   | 115 / 180     | GoH flat mm value; max = mod range, not 170 | yes                         |
+| gun/qf45 (heat)              | speed               | gun speed 370 | mod exception; GoH heat 280 not copied      | yes                         |
+| bullet114_fin.heat.ammo      | heat_dmg / mass     | 6.5 / 12.79   | mod sister blast; GoH mass (allowed)        | yes                         |
+| Grille, sdkfz138_1, bt42     | load counts         | -             | no scale key                                | yes                         |
+| 20 mm HE, X5 fills, 75 smoke | no range/speed keys | -             | blast copies only                           | yes                         |
+| gun/57mm_type2               | range / speed       | 190 / 900     | inherited base AS2 57mm_type1, not GoH      | was in no rule; fixed below |
+
+| file                                           | key                  | before        | after                         | basis                            |
+|------------------------------------------------|----------------------|---------------|-------------------------------|----------------------------------|
+| resource/properties/robz/range_scale.rules.inc | direct_hv members    | no 57mm_type2 | 57mm_type2 added              | tier rule, 830 m/s gives 190 [I] |
+| resource/properties/robz/range_scale.rules.inc | exception 57mm_type2 | none          | exception line with why       | no real MV or range found        |
+| tools/rangescale/rules/robz.seed.inc (C:\dev)  | same two lines       | none          | same as above                 | seed mirrors rules               |
+| notes/robz-weapon-scales-real.tsv              | 57mm_type2 row       | none          | row 190/190, 900, gravity 1.5 | base AS2 values [V]              |
+
+No game value changed in the Axis third round.
+
+What it does to play: a Littlejohn Daimler for 1944-45 with a strong AP shot and no HE; the 1944 hero IS-2 and
+ISU-122 one SP cheaper with BR-471; Italian 75/34 EP 2 mm weaker; German short 75 mm tanks carry 3-6 smoke rounds in
+place of HE.
+
+Left, and why:
+- Tetrarch Mk VII with Littlejohn (GoH tetrarch_mk7_littlejohn, APSV Mk II 50, 1944 airborne) is a clear second case;
+  not built (reported only).
+- The Littlejohn Daimler uses the plain Daimler model; the adaptor is not shown [T]. The real APSV shot mass is not
+  in the source read; the mod's 40 mm value 3.6 is kept [I]. The Mk II penetration has no historical table; the GoH
+  data row is used [I].
+- 47 mm EP figure: no Italian source found; the author's 60 is kept. 47mm_m47_32 cu speed 450: real EP muzzle
+  velocity not found; author value kept.
+- Years: EP base fuze M41 -> 1941-42 [I]; EPS M42 1942 [I]; no dated issue order found. One file per calibre, no year
+  split.
+- t34_3_fin_vet is in no units set (t34_3_fin's card is commented out in axis_minor/vehicles.set:90).
+- Some web pages refused the fetch (Battlefront forum 403), so that source was not read.
+- 57mm_type2: no real MV or range found for the experimental Type 2; base values stay, exception documents it.
+- qf45 heat 115 mm is a GoH flat figure taken as mm armour [I]; mod 105 mm heat sister is 110.
+- 150mm_sig33a (barrage) has no heat block, same as the towed sig33; pre-existing.
+
+Open questions for the owner:
+- Build the Tetrarch Mk VII with the Littlejohn adaptor as well?
+
+## 0zk. Blast test range sub-mod, blast redesign spec and canister study (no mod data changed)
+
+Followed by 0zp (2026-11-29): the canister rounds are built (design C) after this study.
+
+Owner (2026-11-29, answers to the blast proposals): "For the redesign 1-4 make sense" / "Think further on how to
+handle the fragmentation question in 5" / "8 yes" (the blast test range). Canister: "Not sure how to add canister to
+mowas2 without tanking performance. Although hortens mod had it working good in gates of hell. Would also add the
+effect to the shotgun, 45 Russian and 76 Russian scaled appropriately. Think about if it's translate able."
+Status: no RobZ data file changed. The test range is a new sub-mod beside the mod, untested (not run in the game).
+
+| file                                                                       | key                   | before | after                                              | basis                                  |
+|----------------------------------------------------------------------------|-----------------------|--------|----------------------------------------------------|----------------------------------------|
+| robz blast test range/mod.info                                             | Mod                   | none   | 3.262-3.262, Require robz realism mod 1.31.0       | skill mow-robz submod rules            |
+| robz blast test range/resource/map/multi/robz_blast_range/                 | flat 500 m map        | none   | tools/testmap output                               | testmap map loads in game [V tool]     |
+| robz blast test range/resource/map/single/robz_blast_test/blast_range/0.mi | units, start trigger  | none   | 118 units, crews board, HE added, hold fire, Fog 0 | spmis scaffold + build/post.js         |
+| robz blast test range/resource/map/single/robz_blast_test/blast_range/map  | static props          | none   | 22 targets, 571 props incl. distance ladders       | notes robz-blast-units s5-6, -world s8 |
+| robz blast test range/README.md                                            | how to use, lane plan | none   | tier table with blank column "seen"                | the three blast notes                  |
+
+- Test range (`E:\RobZ Realism\robz blast test range\`): one single-player mission on a tool-made flat map. Lanes of
+  soldiers (player and AI, plain and elite, 2-30 m), vehicles, world objects and crewed guns with distance ladders; a
+  player gun line with one gun per tier (37, 75, 88, 105, 150, 203 mm, 12 cm mortar, 28 cm rocket) and pioneers with
+  grenades and satchels. The README has the expected break distances from the blast notes.
+- Left out of the range: no scripted "spawn this ammo's blast" trigger (the AS2 mission commands have none [V engine];
+  actor_fire {attack position} fires the loaded round only); delivery is manual attack ground [T]. No respawn: restart
+  the mission between tiers. No 150 mm v14 / v18 shells: no gun on the gun line carries them (sFH 18 with v12 only).
+- Redesign spec: `notes/robz-blast-redesign-spec.md`, plan only, being revised after the owner's third answers
+  (D1-D9). No mod data and no tool code changed.
+- Canister study: `notes/robz-canister-study.md`, read-only study and design proposal; nothing changed.
+
+Open questions for the owner:
+- Range: is manual attack ground enough to deliver each tier, or is a scripted delivery wanted later?
+
+## 0zj. Captured equipment: one rare round
+
+Corrected by 0zl: in t34_3_fin_vet the strings "bullet85_rus ..." are now "bullet85 rus aphebc / fg / apcr" (no shell
+file carried bullet85_rus); counts kept.
+
+Owner (2026-11-29): "Limit all captured equipment to 50 percent chance of one rare round."
+Status: loose tree only, not run in the game.
+
+Done: the safe half. Every captured unit that carried a rare round now carries ONE, through one shared macro
+(`properties/robz/captured.inc`, define `captured_rare`). The rounds taken off went to the unit's plain AP count,
+so each stowage total is unchanged. The 50 % chance is NOT in: the engine has no way to give or take one item of
+a vehicle's load by chance (no chance field on an inventory item, no script action that adds or removes one item,
+no random pick in the MP unit sets). The reasons and code lines are in the include's header.
+
+Rule used: a unit is captured when its GUN is enemy-built and taken by capture. A captured gun on a home or bought
+chassis counts (TACAM R-2); a home gun on a captured chassis does not (PzKpfw 756(r)). Lend-lease, licence builds,
+purchases and supply between allies do not count.
+
+| file (entity/-vehicle/...)              | key                      | before | after | basis                                      |
+|-----------------------------------------|--------------------------|--------|-------|--------------------------------------------|
+| tank_light/tacam_t60/tacam_t60.def      | bullet76 rus apcr        | 5      | 1     | captured Soviet 76 mm, Romanian TACAM T-60 |
+| tank_light/tacam_t60/tacam_t60.def      | bullet76 rus br350b      | 27     | 31    | +4 from the rare round, total 64 kept      |
+| tank_light/tacam_r2/tacam_r2.def        | bullet76 rus apcr        | 5      | 1     | captured Soviet ZiS-3 on the R-2 chassis   |
+| tank_light/tacam_r2/tacam_r2.def        | bullet76 rus br350b      | 27     | 31    | +4, total 64 kept                          |
+| tank_medium/t34_3_fin/t34_3_fin.def     | ammo bullet85 rus apcr   | 5      | 1     | Finnish captured T-34-85                   |
+| tank_medium/t34_3_fin/t34_3_fin.def     | ammo bullet85 rus aphebc | 14     | 18    | +4, total 55 kept                          |
+| tank_medium/t34_3_fin/t34_3_fin_vet.def | ammo bullet85_rus apcr   | 5      | 1     | Finnish captured T-34-85, veteran          |
+| tank_medium/t34_3_fin/t34_3_fin_vet.def | ammo bullet85_rus ap     | 30     | 34    | +4, total 61 kept                          |
+| properties/robz/captured.inc (new)      | captured_rare count      | -      | 1     | one place to change the count              |
+
+Captured and already without a rare round (no change): t34_2_ger, t34_3_ger2 (Beutepanzer T-34/85 hero),
+76mm_m1909_fin (76 K/02).
+
+Left, and why:
+- The 50 % chance: no engine mechanism (see the include). A later engine-side action, or two defs plus a picker,
+  would be needed.
+- pzkpfw756 (KV-1 with a German 7.5 cm KwK 40, apcr 4): German gun, so not counted.
+- bt42 (QF 4.5 in howitzer bought from Britain, on a captured BT-7): not counted; it has no rare round anyway.
+- skoda_75mm_gebirgskanone (Italian, WWI reparation, heat 5): not counted; owner's call.
+- 37mm_bofors (Finnish, bought, apcr 5), 155mm_mle1917 (bought / aid): not captured.
+- t34_3_fin and t34_3_fin_vet are in no MP unit set now (the line in axis_minor/vehicles.set:90 is commented out);
+  they were changed anyway for maps and later use.
+- Resupply: a supply truck fills a vehicle's main gun up to the def's own count, so it gives back at most the one
+  round [V code, T in a match]. A player can still drag rare rounds by hand from a crate or another vehicle [I].
+
+Open questions for the owner:
+- The 50 % chance: wait for an engine-side action, or make two defs per unit plus a picker?
+- Does the Skoda 75 mm mountain gun (WWI reparation, heat 5) count as captured?
+
+## 0zi. Rounds audit, Axis side: missing rounds added, early rounds taken out, units split by year
+
+Corrected by 0zl: 75mm_m75_34 EP 72 -> 70; KwK 37 smoke now added on six units; 57mm_type2 now in the range scale rules.
+
+Owner (2026-11-29): "Add the other shells. Gates of hell base is a great reference to what shells were available at
+what time. If there are differences then split the model by year." / "Nimrod had a heat round" (kept as it was).
+Status: loose tree only, not run in the game.
+Reference table: E:\arsenal-tmp\wave1\rounds-axis\reference-table.md. Audit: notes/robz-rounds-audit-axis.md.
+Paths under resource/set/stuff/ or resource/entity/ (defs).
+
+| file                                        | key                           | before                | after                  | basis                                                        |
+|---------------------------------------------|-------------------------------|-----------------------|------------------------|--------------------------------------------------------------|
+| shell/bullet20_ita.zenite.fg.ammo           | new 20 mm HE (Breda / Scotti) | -                     | copy of 20x138B HE     | GoH Finnish 20 ItK/35 Breda ap+he; Valour 20mm_m35 ap+he     |
+| shell/bullet20_hun.zenite.fg.ammo           | new 20 mm HE (Solothurn 36M)  | -                     | copy of 20x138B HE     | same cartridge [I]; coordinator S15                          |
+| shell/bullet20_pol.zenite.fg.ammo           | new 20 mm HE (FK-A wz.38)     | -                     | copy of 20x138B HE     | coordinator S15; no unit carries it                          |
+| 20mm_breda_1935.def                         | AP / HE                       | 150 / 0               | 75 / 75                | GoH Breda units about 1:1                                    |
+| ab41.def                                    | AP / HE                       | 456 / 0               | 228 / 228              | same                                                         |
+| 22.def (Scotti 20 mm)                       | AP / HE                       | 108 / 0               | 54 / 54                | same                                                         |
+| fiataa35.def                                | AP / HE                       | 480 / 0               | 240 / 240              | same                                                         |
+| m15_contraereo.def                          | AP / HE                       | 1600 ("bullet20_ita") | 800 / 800              | same                                                         |
+| csaba39m.def                                | AP / HE                       | 1350 / 0              | 675 / 675              | same                                                         |
+| l335c.def                                   | AP / HE                       | 400 / 0               | 200 / 200              | same                                                         |
+| toldi1.def                                  | AP / HE                       | 320 / 0               | 160 / 160              | same                                                         |
+| shell/bullet47_ita.cu.ammo                  | new 47 mm EP HEAT             | -                     | heat_dmg 2.2, 6.5 kg   | Valour bullet47_ita.heat; miniatures.de table                |
+| shell/bullet75_ita.cu.ammo                  | new 75 mm EP HEAT             | - (p40 loaded it)     | heat_dmg 3.5, 11.9 kg  | Valour EPS M42; US TTT Feb 1943                              |
+| gun/47mm_m47_32 (47/40 inherits)            | "cu" penetration              | 60 at 0-100 m, then 0 | 60 flat to 200 m       | author value; HEAT is flat with range                        |
+| gun/75mm_m75_32                             | "cu" penetration              | 70 at 0-100 m, then 0 | 70 flat to 200 m       | author value                                                 |
+| gun/75mm_m75_34                             | "cu" penetration              | 72 at 0-100 m, then 0 | 72 flat to 200 m       | author value                                                 |
+| gun/75mm_m75_18                             | "cu" penetration              | none                  | 70 flat to 190 m       | Pignato 70 mm; Valour 100, table 120 (lower one taken)       |
+| m7518.def (Semovente 75/18)                 | AP / EP / HE                  | 16 / 0 / 20           | 11 / 5 / 20            | stug3e HEAT share 14 %                                       |
+| as423.def (AS42 47/40)                      | AP / EP / HE                  | 20 / 0 / 20           | 18 / 2 / 20            | GoH pak36_late HEAT share 5 %                                |
+| p40.def                                     | EP                            | 6 (no file)           | 6 (file now exists)    | unchanged                                                    |
+| shell/bullet114_fin.heat.ammo               | new 114 mm HEAT (BT-42)       | -                     | heat_dmg 6.5, 12.79 kg | GoH bt42 heat; Project Realism; 1944                         |
+| gun/qf45                                    | "heat" penetration            | none                  | 115 flat to 180 m      | GoH 114mm_psvh18 heat 115                                    |
+| bt42.def                                    | HE / HEAT                     | 24 / 0                | 21 / 3                 | GoH bt42 6 of 49                                             |
+| grille.def                                  | HE / HEAT / smoke             | 9 / 0 / 6             | 6 / 3 / 6              | sig33b HEAT share; I Gr 39 Hl/A 1943 [I]                     |
+| sdkfz138_1.def (Grille M)                   | HE / HEAT / smoke             | 9 / 0 / 6             | 6 / 3 / 6              | same                                                         |
+| 37mm_bofors.def (Finnish)                   | AP / HE / APCR                | 42 / 58 / 5           | 47 / 58 / 0            | GoH base, Project Realism, Horten: AP + HE only              |
+| gun/20mm_flak38_x4                          | filling                       | "bullet20 zenite"     | "bullet20 ger zenite"  | X5: any nation's 20 mm could be reloaded                     |
+| gun/20mm_type2                              | filling                       | "bullet20 zenite"     | "bullet20 jap zenite"  | X5                                                           |
+| gun/47mm_type1                              | filling                       | "bullet47"            | "bullet47 jap"         | X5                                                           |
+| gun/57mm_type2 (new mod file)               | filling                       | base "bullet57"       | "bullet57 jap"         | X5 (base file copied as a from-line + filling)               |
+| cannon/pak36/pak36_41.def (new)             | AP / HE / APCR / Stielgr. 41  | (pak36) 6 / 5 / 5 / 5 | 11 / 5 / 5 / 0         | X7: Stielgranate 41 issued 1942; GoH heat only on pak36_late |
+| ger/vehicles_41.set, ger_ss/vehicles_41.set | 1941 PaK 36 card / vehicle    | pak36                 | pak36_41               | X7; 1942 cards keep pak36                                    |
+
+Left, and why:
+- X4 (37 mm PaK / KwK filling "bullet37 ger" also takes the Flak 37x263B rounds): no tag change possible without
+  renaming files; every item already resolves to the PaK file by read order. Only box reloads can pick a Flak round.
+- X6 (Brixia infantry round): no soldier carries brixia45_m35; left.
+- N12 (sFH 18 Gr 39 Hl/A): no troop use found; GoH has it in the gun list only, no GoH unit loads it.
+- Open: PaK 38 HEAT date, leFH 18 PzGr, Hungarian 40 mm and 75 mm rows (Valour only), Japanese 90 mm mortar smoke
+  (MACE only), KwK 37 smoke (GoH yes, no mod file), prototypes, captured units (part "captured", 0zj).
+- vehicles_40.set (included by no units list) still names pak36.
+
+Open questions for the owner:
+- PaK 38 HEAT date, leFH 18 PzGr, Hungarian 40 mm and 75 mm rows, Japanese 90 mm mortar smoke, KwK 37 smoke: which
+  source settles them, as GoH does not?
+- Should vehicles_40.set (included by no units list) move to pak36_41 as well?
+
+## 0zh. Rounds audit, Allied side: missing rounds added, early rounds taken out, units split by year
+
+Corrected by 0zl: the Littlejohn Daimler is built (mk2daimler_lj); isu_122_hero and elite_is_2_hero are 1945 only,
+with new 1944 copies on BR-471.
+
+Owner (2026-11-29): "Add the other shells. Gates of hell base is a great reference to what shells were available at
+what time. If there are differences then split the model by year." "Did these small guns have the he?" "Do the 2lb he
+then"
+Status: loose tree only, not run in the game.
+
+Load counts keep each unit's total. Splits use the mod's own ratio on a sister unit (m4a3_75 28 M61 : 10 M72,
+m4a3e2_jumbo_76 32 M62 : 10 M79), GoH churchill_mk5 (23 HE : 23 smoke) or the author's commented 2-pdr line (AP : 27 HE).
+Reference table: E:\arsenal-tmp\wave1\rounds-allies\reference-table.md.
+
+| file (entity/-vehicle/...)               | key                              | before                | after                                       | basis                                                      |
+|------------------------------------------|----------------------------------|-----------------------|---------------------------------------------|------------------------------------------------------------|
+| cromwell_mk_vii/cromwell_mk_iv.def       | 75 mm AP                         | M72 29                | M61 21 + M72 8                              | N1, GoH M61 1942, m4a3_75 ratio                            |
+| churchill_mk_vii/churchill_mk_vii.def    | 75 mm AP                         | M72 30                | M61 22 + M72 8                              | N1                                                         |
+| churchill_crocodile.def                  | 75 mm AP                         | M72 30                | M61 22 + M72 8                              | N1                                                         |
+| staghound_mk3.def                        | 75 mm AP                         | M72 39                | M61 29 + M72 10                             | N1                                                         |
+| m4a1_eng.def                             | 75 mm AP                         | M72 37                | M61 27 + M72 10                             | N1                                                         |
+| m4a2.def                                 | 75 mm AP                         | M72 52                | M61 38 + M72 14                             | N1                                                         |
+| m4/m4sherman.def                         | 75 mm AP                         | M72 36                | M61 27 + M72 9                              | N1                                                         |
+| m4a1.def                                 | 75 mm AP                         | M72 37                | M61 27 + M72 10                             | N1                                                         |
+| m4a1_76w_eng.def, m4a2_76w.def           | 76 mm AP                         | M79 28                | M62 21 + M79 7                              | N2, jumbo_76 ratio                                         |
+| cromwell_mk_vi.def, cromwell_mk_viii.def | 95 mm HE                         | HE 54                 | HE 27 + smoke 27                            | N4, GoH churchill_mk5                                      |
+| churchill_mk_v_cs.def                    | 95 mm HE                         | HE 41                 | HE 21 + smoke 20                            | N4                                                         |
+| m114.def, m114_vet.def                   | 155 mm                           | M112 AP 3, HE 6       | no AP, HE 9                                 | X1, M112 is the Long Tom shell                             |
+| zis3_42.def                              | 76 mm (1942 set)                 | HEAT 5, AP 6, HE 6    | no HEAT, AP 8, HE 9                         | X8, BP-350M May 1943                                       |
+| kv1_42.def, kv1s_42.def (new, 1942)      | 76 mm                            | APCR 4, HEAT 5, AP 18 | AP 27                                       | X9, GoH kv1_42                                             |
+| is2_44, is2_guard_44 (new, 1944)         | 122 mm AP                        | BR-471B               | BR-471 (same count)                         | X10, BR-471B 1945 (source over GoH)                        |
+| isu122_44, isu122_guard_44 (new, 1944)   | 122 mm AP                        | BR-471B               | BR-471 (same count)                         | X10                                                        |
+| m30_1938_41 (new, 1941-42 how_b card)    | 122 mm                           | HEAT 4, HE 8          | no HEAT, HE 12                              | X11, BP-460A 1943                                          |
+| mk2daimler_43 (new, 1943-45)             | 2-pdr                            | AP 52                 | APCBC 34 + HE 18                            | N5, GoH daimler_mk2 late war                               |
+| mk7_43 (new, 1943-45)                    | 2-pdr                            | AP 50                 | APCBC 32 + HE 18                            | N5, GoH tetrarch_mk7 late war                              |
+| mk3_43 (new, 1943-45)                    | 2-pdr                            | AP 61                 | APCBC 61, no HE                             | N5, GoH valentine7                                         |
+| set/stuff/shell (new files)              | bullet40.eng.fg, bullet95.eng.sm | -                     | 2-pdr HE (copy of bullet40.fg), 95 mm smoke | the 2-pdr filling "bullet40 eng" does not load bullet40.fg |
+| properties/resupply_generic.inc          | restock lines                    | -                     | +5 2-pdr HE, +2 95 mm smoke                 | same values as the sister line                             |
+
+Card lines: rus 41/42 how_b -> m30_1938_41; rus 42 kv1/kv1s -> *_42; rus 44-45 and rus_guard 43-45 is2 / isu122
+(and _guard) -> old line 1945 only, new *_44 line for 1944; eng 43-44 and 45 mk7 / mk2daimler / mk3 -> *_43. The 1941-42
+cards keep the old units. New units carry unit.reg structure lines, icons (.ebm frames of the parent; is2_44 uses the
+vanilla is2_44 icon), wreck defs, bot.units.lua lines and desc / special texts.
+
+Left, and why:
+- Littlejohn: it fired only its own APCNR (no HE, no plain AP), so it needs its own unit; not made (owner's call).
+- Captured units: rare rounds are part `captured`'s work (0zj); no Allied captured unit found in this part.
+- Matilda APCBC, 6-pdr HE 1942, 17-pdr HE, 105 mm M67, M10 (eng) M62, 57 mm APDS, BR-412B, 57 / 45 mm APCR dates,
+  203 / 280 mm concrete rounds, 3.7 in APDS, qf2 towed 2-pdr HE, 37 mm M51: GoH does not settle them; open.
+- Hero cards isu_122_hero and elite_is_2_hero keep BR-471B in 1944 (hero units, not split).
+- M114 can still restock M112 from the boxes (filling "bullet155 us"); Soviet boxes hold no US 75 / 76 mm rounds for the
+  lend-lease M4A2 (this was so before).
+- info/entity long texts for the new units are not written (zis3_42 has none either); bot.units.lua is generated by
+  gen_botdata.ps1, so the next run must keep the new lines.
+
+Open questions for the owner:
+- Littlejohn: make its own unit with the APCNR only?
+- The rows GoH does not settle (Matilda APCBC to 37 mm M51, listed above): which source decides them?
+- Should the hero cards isu_122_hero and elite_is_2_hero be split by year as well?
+
+## 0zg. "Nebelwerfer 42" is the 28/32 cm Nebelwerfer 41; Ha-To muzzle blast and bomb mass
+
+Owner (2026-11-29): "Nebelwerfer 42 is actually the 28/32 so change it and its name and local as such." For the
+Ha-To: "Muzzle blast no smoke"; "Correct wrong shell masses".
+Status: loose tree only, not run in the game.
+
+| file                                              | key                       | before                            | after                                   | basis                                                      |
+|---------------------------------------------------|---------------------------|-----------------------------------|-----------------------------------------|------------------------------------------------------------|
+| set/stuff/reactive/nebel42.weapon                 | speed                     | 105.6                             | 47.85                                   | 0.33 x real MV 145 m/s of the 28/32 cm Wurfkoerper         |
+| set/stuff/reactive/nebel42.weapon                 | gravity                   | 3.34541                           | 0.686887                                | rocket group arc 100 3: 3 x (47.85/100)^2, as wurfrahmen40 |
+| set/stuff/reactive/nebel42.weapon                 | range                     | 250 250                           | 230 230                                 | rocket line 204 + 14.6 x 1.925 km = 232.1, round 5; < 250  |
+| properties/robz/range_scale.rules.inc             | rocket exception nebel42  | 21 cm NbW 42, 7.85 km, range 250  | (none; comment line)                    | now on the group values                                    |
+| tools/rangescale/rules/robz.seed.inc (tools repo) | rocket exception nebel42  | as above                          | (none; comment line)                    | seed kept in line                                          |
+| notes/robz-weapon-scales-real.tsv                 | nebel42 row               | 21 cm NbW 42, 320 m/s, 7850 m     | 28/32 cm NbW 41, 145 m/s, 1925 m        | Wikipedia 28/32 cm Nebelwerfer 41                          |
+| localization desc/mod/entity/ger/v22.inc          | nebelwerfer42             | 280/320mm Nebelwerfer 41          | 28/32 cm Nebelwerfer 41                 | owner                                                      |
+| localization desc/mod/squad/unlisted.inc          | nebelwerfer42_ss(ger_ss)  | 280/320mm Nebelwerfer 41          | 28/32 cm Nebelwerfer 41                 | owner                                                      |
+| localization desc/mod/weapon/common/reactive.inc  | nebel42                   | 280/320mm Nebelwerfer 41 rockets  | 28/32 cm Nebelwerfer 41 rockets         | owner                                                      |
+| localization info (vanilla -> mod ger/v22)        | info/entity/nebelwerfer42 | vanilla text: 300mm rockets, 1944 | 28/32 cm NbW 41 text (2 sentences)      | vanilla text described another launcher                    |
+| entity/-vehicle/btr/ha-to/ha-to.def               | props                     | ... "nebelwerfer" ...             | ... "muzzle_maximum_nodust" ...         | the Karl's heavy-mortar muzzle blast; no startsmoke        |
+| set/interaction_entity/tank.inc                   | "ha-to tank" block        | sound + burn only                 | + death blast handlers of "nebelwerfer" | death blast kept (explosive 50: 2 blastwaves, crater)      |
+| set/stuff/reactive/30cm_rocket.ammo               | mass                      | 60                                | 170                                     | 170 kg bomb of the Type 3 300 mm mortar                    |
+
+- The rocket group uses 1925 m (28 cm Spreng) for the Wurfrahmen 40, swg41 and nebel; nebel42 follows it (32 cm Flamm
+  2200 m would give 236.1 -> 235). Identifiers and file names stay (nebel42, nebelwerfer42); comments say they are
+  historical.
+- Ha-To load check: box 8 x 10 cells, cell weight 15000 (tank_unarmed.ext); bomb inventory size 6 2, weight 80; ammo
+  stacks (same stuff), so 9 bombs fit in one stack (room 187). Load 9 x 170 = 1530 kg (was 540) on mass 24000. A
+  vehicle's load only enters the push ratio (eChassisVehicle.cpp:648, 1079); there is no load limit and no slow-down
+  when not pushing.
+
+Left, and why:
+- wurfrahmen40, nebel, swg41 keep range 250 (rule 230, inside the 10 % tolerance). Same rounds as nebel42 at 230 now.
+- nebelwerfer42.def: mass 800 kg vs real 1130 kg empty; crew 2 (real crew not on the source page); rechargeTime 250
+  (real reload not on the page). Not changed: not clear-cut. Barrels 6 = six frames, matches.
+- reactive/nebel42.ammo (21 cm rocket) and panzerwerfer42.ammo: no weapon fires them in the mod (vanilla nebel42.weapon
+  and panzerwerfer42.weapon did); still listed in resupply_generic.inc (nebel42 lines 97, 325, 2738; panzerwerfer42 line
+  2736) and in base gamelogic.pak resupply_generic.inc 145/147. Not in any def, set or map (mod, base map paks). Kept.
+- desc/ammo/nebel42 "280mm Nebelwerfer 42 rocket" (the orphan ammo) left as is.
+- Ha-To: bomb weight 80 and the blast block and view line of 30cm_rocket.ammo untouched; Ha-To def mass 24000 vs real
+  14.3 t.
+
+Open questions for the owner:
+- Should wurfrahmen40, nebel and swg41 also go from 250 to the rule's 230, as nebel42 did?
+- nebelwerfer42.def: set mass 1130 kg, and which crew and reload, from which source?
+- Ha-To def mass 24000 against the real 14.3 t: change it?
+
+## 0zf. Blast values by filler: proposal fixes, tier fixes, grenades, large blocks on the cube-root curve
+
+Corrected by 0zo: goliath.ammo layers 1-2 are now 63.5@5-12.5 / 28.6@12.5-24 (100 kg charge); layers 3-4 kept, soldier
+kill radius held at 31.1 m.
+
+Owner (2026-11-29): "The lunge mine should only have its anti infantry blast. 30 seems wrong give. The size of the
+heat warhead. Recoiless also seems high." / "Change the Goliath to 47 and such." / "I don't understand why the storm
+tiger question is a thing." / "I don't understand the m42a1 question" / "The bursting charge is mostly used for
+internal damage odds" / "Adjust" (marginal rows) / "12 per item". Later the same day: "For sturmtiger and others
+adjust to fit cubic then".
+Status: loose tree only, not run in the game. Source: notes/robz-blast-proposals.md sections 2-6 and the filler
+audit notes. Lines: fg_minimum 2.10 + 2.06 x kg, fg_minimum_low 1.59 + 5.34 x kg, fg 3.58 + 2.11 x kg,
+fg_medium 4.64 + 0.79 x kg, fg_heavy 3.31 + 1.72 x kg, fg_maximum between the author's points, 1.06-2.03 kg gap
+along the tier ends (5.7 - 6.2); charges 10 per kg; values in 0.1 steps.
+Paths under resource/set/stuff/ unless given.
+
+| file                                           | key           | before                                       | after                                                    | basis                                                                                                   |
+|------------------------------------------------|---------------|----------------------------------------------|----------------------------------------------------------|---------------------------------------------------------------------------------------------------------|
+| reactive/8cm_wurfgranate.ammo                  | blast macro   | fg_rocket_medium 5.0                         | fg_minimum 3.2                                           | R1: 0.6 kg, M-8 point (3.78 x cube root kg)                                                             |
+| reactive/tulip.ammo                            | first energy  | 9                                            | 13.1                                                     | R2: 5.45 kg x 2.41 (M-13 point)                                                                         |
+| reactive/nebel.incendiary.ammo                 | blast layers  | 25@1.5-4, 15.5@4-8, 1.2@12-18                | 1.2@4-8 (burster only)                                   | R3: oil is not explosive; shape of mortar120.rus.inc; fire kept                                         |
+| reactive/20cm_rocket.ammo                      | 4 layers      | 25 / 12.5@7.4-12.5 / 1.2@19.25-28.5 / 0.1@35 | 27.5@2-5.5, 12.4@5.5-10.5, 1.2@17-24, 0.1@27.5           | R4: first set to 13 / 6.5@4.4-7.5 / 1.2@11.6-17.1 / 0.1@21, then refitted to the cube root the same day |
+| reactive/goliath.ammo                          | layers 1, 2   | 30, 15                                       | 47, 18.6                                                 | R6 / owner Q1; outer layers kept (still wider)                                                          |
+| shell/bullet20x105b_hun.fg, bullet25_fra.fg    | macro         | fg 0.8 / 0.9                                 | fg_minimum_low 0.8 / 0.9                                 | S1                                                                                                      |
+| shell/bullet37_fin, 37_ita, 40_hun, 47_ita .fg | macro         | fg 1.8/1.8/1.9/2.2                           | fg_minimum_low, values kept                              | S2                                                                                                      |
+| shell/bullet75_hun, 75_ita, 76_rus .fg         | macro         | fg 3.5/3.5/3.8                               | fg_minimum, values kept                                  | S3 (macro only)                                                                                         |
+| shell/bullet76.us.fg                           | macro, value  | fg_minimum_low 3.0                           | fg_minimum 2.0                                           | S4 / owner Q4: author's row M42A1 0.39 kg 2.0                                                           |
+| shell/bullet76.us3inch.fg                      | value         | fg_minimum 2.0                               | 2.0 (comment only)                                       | S6 / owner Q4                                                                                           |
+| shell/bullet76.rus.fg.art                      | value         | fg_minimum 3.8                               | 3.4                                                      | S5: 0.621 kg -> 3.38                                                                                    |
+| shell/bullet50.ger, 50.gerl, 50 .fg            | value         | fg_minimum_low 2.2                           | 2.5                                                      | S7: 0.166 kg = 0.17 kg anchor (line 2.48)                                                               |
+| shell/bullet47.jap.fg, bullet47.fg             | value         | fg_minimum_low 2.1                           | 2.5                                                      | S8: 0.18 kg at the anchor (line 2.55)                                                                   |
+| shell/bullet75.japl.fg                         | value         | fg_minimum 3.5                               | 3.1                                                      | S9: 0.49 kg -> 3.11                                                                                     |
+| shell/bullet37.ger.heat                        | blast ring    | 1.2@4-6                                      | 1.2@4.6-9.3                                              | S10: 2.42 kg -> 6.6 (fg_medium); heat_dmg area ring only, no core                                       |
+| shell/bullet75.usm8.heat                       | heat_dmg      | 3.5                                          | 3.1                                                      | S11: 0.4788 kg -> 3.09 [I]                                                                              |
+| shell/bullet75.ger/gerlg/gerp/gers.heatb       | heat_dmg      | 3.5                                          | 3.9                                                      | S12: 0.894 kg -> 3.94 [I]                                                                               |
+| shell/bullet57.us-eng.us.apcbc                 | tag           | shell_small                                  | shell_small_no_filler                                    | S13: solid shot, as the other 57 mm eng/us shot                                                         |
+| shell/bullet75_hun.apcr                        | tag           | shell_medium                                 | shell_medium_apcr                                        | S14: as bullet75.ger/gerl/gerp.apcr, 76.rus.apcr                                                        |
+| shell/bullet85.rus.fg                          | fg            | 4.5                                          | 5.2                                                      | L1: author's row 0.78 kg 5.2                                                                            |
+| shell/bullet150.ger.fg                         | fg_heavy      | 12                                           | 10.7                                                     | L2: 4.29 kg -> 10.71                                                                                    |
+| shell/bullet210_ita                            | layers        | 1@12-18 then 16@7-12                         | 27.2@2-5.5, 12.2@5.5-10, 1.2@17-24                       | L4: first set to 24.7@1-2, 16@7-12, 1@12-18, then refitted to the cube root the same day                |
+| reactive/mortar120/mortar120.rus.fg            | fg_medium_v3  | 7.7                                          | 6.8                                                      | L5: 2.789 kg -> 6.85 (proposal 6.9 recomputed)                                                          |
+| shell/bullet114.eng.fg                         | fg_medium     | 6.8                                          | 6.1                                                      | L6 / owner "Adjust": 1.8 kg -> 6.08                                                                     |
+| shell/bullet105.ger.fg                         | fg_medium     | 6.5                                          | 5.9                                                      | L7 / owner "Adjust": 1.38 kg -> 5.87                                                                    |
+| shell/bullet114_fin.fg                         | macro         | fg_heavy 6.5                                 | fg_medium 6.5                                            | L8 (value within 5 % of the line's 6.2)                                                                 |
+| shell/bullet122.rus.heat                       | heat_dmg      | 7.5                                          | 6.0                                                      | L9: 1.682 kg -> 6.02                                                                                    |
+| shell/bullet120.jap.heat                       | heat_dmg      | 7.3                                          | 6.5                                                      | L10: 2.4 kg -> 6.54                                                                                     |
+| reactive/mortar50/mortar50.eng.fg              | areas         | 1.2@2-4.5, 0.1@5.5                           | 1.2@3.6-6.4, 0.1@7.8                                     | L11: 0.3 kg; O-832 0.41 kg areas x cube root                                                            |
+| reactive/mortar60/mortar60.us.fg               | areas         | 1.2@2.5-5.5, 0.1@6.5                         | 1.2@2.8-5.1, 0.1@6.2                                     | L11: 0.15 kg                                                                                            |
+| reactive/mortar50/mortar50.ger.fg              | areas         | 1.2@2-4.5, 0.1@5.5                           | 1.2@2.5-4.6, 0.1@5.6                                     | L11: 0.1 kg                                                                                             |
+| grenade/01 grenade_ap/oto_mod35, breda35       | first energy  | 1.3                                          | 1.0                                                      | G1, G2: 36 g / 63 g on the author's grenade table                                                       |
+| grenade/01 grenade_ap/hungarian_36m, _42m      | first energy  | 1.3                                          | 1.1                                                      | G3: 85 g                                                                                                |
+| grenade/kasapanos_2kg.grenade                  | whole file    | from "grenade rpg40" (5.0 + 2.0@2-8)         | own: 20@0.4, 1@3.2-5.6, RPG-40 throw and cumulative kept | G4: 2 kg x 10                                                                                           |
+| grenade/kasapanos_4kg.grenade                  | first energy  | 20                                           | 40                                                       | G5: 4 kg x 10                                                                                           |
+| grenade/02 grenade_at/n73at                    | core layer    | 5.0 (pattern)                                | 16@0.2-0.4                                               | G6: 1.6 kg x 10                                                                                         |
+| grenade/02 grenade_at/type3at (new mod copy)   | core energy   | 16 (base game)                               | 5.0                                                      | G7: one value with type3at_a                                                                            |
+| grenade/02 grenade_at/hohlladung               | first energy  | 4.0                                          | 6.3                                                      | G8: RPG-40 0.76 kg 5.0 x cube root (1.5/0.76)                                                           |
+| explosive/antitank.mine (new mod copy)         | first energy  | 6.1 (base game)                              | 40                                                       | G11: about 4 kg TNT x 10 (inside 28-55)                                                                 |
+| reactive/mortar120/mortar120.rus.hefg          | ring block    | damage blastwave                             | damage add blastwave                                     | M1: no longer replaces the AT layer                                                                     |
+| shell/bullet100.rus.fg                         | macro, value  | fg 6.5                                       | fg_medium 6.3                                            | M2: 2.16 kg -> 6.35                                                                                     |
+| shell/bullet95.eng.fg, bullet95.fg             | macro         | fg 6.0                                       | fg_medium 6.0                                            | M2: 1.7 kg -> 5.98                                                                                      |
+| shell/.presets us/rus/ger_apcr                 | first layer   | v@0-0 (replaced by next)                     | deleted                                                  | M4: no effect (DMG-13)                                                                                  |
+| shell/.presets, reactive/.presets              | design tables | -                                            | one dated line under each                                | M5                                                                                                      |
+| properties/construction_generic.inc            | 4 comments    | "57mm fg protection", "2-3 / 3-4 hits"       | real energies and hits                                   | M6 (comments only)                                                                                      |
+
+Large hand-set blocks on the cube-root curve (owner: "adjust to fit cubic then"), from the 28 cm block (50 kg: 40 @3-8,
+18 @8-15, 1.2 @25-35, 0.1 @40): energies of the two inner layers x f, every radius x f, f = (kg/50)^(1/3); ring energy
+1.2 as in the anchor; energies 0.1 steps, radii 0.5 m. The 20 cm rocket (R4) and 210 mm ita (L4) rows above carry the
+same final values; R7 (Sturmtiger) and R9 (240 mm) are set here only. Soldier kill radius = player soldier
+(E > 0.59), checked against the fit 7.97 x kg^(1/3).
+
+| file                                 | kg    | before (E@r0-r1)                                         | after                                          | kill before -> after (fit) | change |
+|--------------------------------------|-------|----------------------------------------------------------|------------------------------------------------|----------------------------|--------|
+| reactive/sturmtiger.ammo             | 125   | 50@8-12, 18.9@16-25, 1.5@45-60, 0.1@80                   | 54.3@4-11, 24.4@11-20.5, 1.2@34-47.5, 0.1@54.5 | 54.1 -> 40.9 m (39.9)      | -24 %  |
+| shell/bullet600.60cm_light.ammo      | 220   | 60@14-18, 20@22-30, 1.5@70-85, 0.1@105                   | 65.5@5-13, 29.5@13-24.5, 1.2@41-57.5, 0.1@65.5 | 79.1 -> 49.4 m (48.1)      | -38 %  |
+| shell/bullet600.60cm_heavy.ammo      | 289   | 65@18-25, 20@30-38, 1.5@85-100, 0.1@120                  | 71.8@5.5-14.5, 32.3@14.5-27, 1.2@45-63, 0.1@72 | 94.1 -> 54.1 m (52.7)      | -42 %  |
+| reactive/m31.ammo                    | 28.9  | 23@3-8, 10@8-12, 1.2@15-25, 0.1@30                       | 33.3@2.5-6.5, 15@6.5-12.5, 1.2@21-29, 0.1@33.5 | 20.1 -> 25.1 m (24.5)      | +25 %  |
+| reactive/20cm_rocket.ammo            | 16.2  | HEAD 25@1.875-2.5, 12.5@7.4-12.5, 1.2@19.25-28.5, 0.1@35 | 27.5@2-5.5, 12.4@5.5-10.5, 1.2@17-24, 0.1@27.5 | 24.0 -> 20.6 m (20.2)      | -14 %  |
+| shell/bullet210_ita.ammo             | 15.7  | HEAD 1@12-18, 16@7-12 (no near layer)                    | 27.2@2-5.5, 12.2@5.5-10, 1.2@17-24             | 14.5 -> 20.6 m (20.0)      | +42 %  |
+| shell/bullet290.ammo (Petard)        | 12    | 25@1-2, 10@7-12, 1@15-20                                 | 24.9@2-5, 11.2@5-9.5, 1.2@15.5-22              | 17.1 -> 18.8 m (18.2)      | +10 %  |
+| bombing/artillery_explosion_240.ammo | 24.52 | 16@2-3, 16@8-13, 1.5@16-22                               | 31.5@2.5-6.5, 14.2@6.5-12, 1.2@19.5-27.5       | 19.6 -> 23.6 m (23.2)      | +20 %  |
+
+- Over 30 %: both 60 cm Karl shells (-38 %, -42 %) and the 210 mm ita (+42 %), applied as ordered.
+- Left by the cubic rule: nebel*, 30cm_rocket (anchor), goliath (47 / 18.6 as ordered), tulip (5.45 kg, a 60 lb head,
+  not a large charge), small charges 2-4 kg (satchel, dynamite, Geballte Ladung, Kasapanos: they keep 10 per kg).
+- Large blocks left because the filler is not known: bombing/artillery_explosion_mega.ammo (15),
+  missile/buzoganyveto215.ammo (HEAT, 15), base game dynamite_clockwork (50, orphan), mine_antitank_jap (50 + 50, orphan).
+
+Left, and why:
+- R5 M18 HE: real round M306, 0.27 kg TNT (GoH, Wikipedia). Rules disagree: 57 mm calibre step 2.4, fitted low
+  line 3.0 (25 %). The raw layer 1@3.5-7 already kills to about 3.5 m, more than fg_minimum_low at 3.0 (2.8 m); it
+  lacks only an AT core. No change.
+- R7, R9: in the cube-root table above. R8, R10: given to the Nebelwerfer part; 0zg does not change them.
+- The two US 76 mm HE files stay two files (76 mm M1 and 3-inch M7 cartridge families), both fg_minimum 2.0.
+- L3 Type 89 gun: the gun fires "bullet150 jap" by filling (prefix), shared with both howitzers and with unit boxes;
+  a new file needs a new filling or def change, both out of bounds. Left at 11.9 (its 6.285 kg gives 14.1).
+- L12 (AP bursters) and M3, M7, M8: redesign wave. G9 Lunge mine: unchanged. G10 RG-42 x3: rules disagree.
+  G12 orphans: unchanged. M4 ap/us/rus/ger/jap 2v@0-0 and bullet75.gerl.fg 1.5@0-0: kept (see the open questions).
+
+Open questions for the owner:
+- R5 M18 recoilless HE: keep the raw layer as it is, or give it an AT core?
+- L3 Type 89 15 cm: a new filling or def change so it can carry its own 14.1?
+- G10 RG-42: which of the disagreeing rules counts?
+- The four large blocks with no known filler (mega, Buzogany 215, dynamite_clockwork, mine_antitank_jap): filler
+  figures, or leave them?
+- M4: remove the dead 0-0 layers of ap/us/rus/ger/jap and bullet75.gerl.fg as well?
+
+## 0ze. Type 4 Ha-To: real muzzle velocity and range, heavy mortar instead of rocket
+
+Owner (2026-11-29): "Also update the hato with the following real information to be converted
+- Muzzle Velocity. 189.3 m/s (621 ft/s) - Maximum Range. 3,000-3,145 meters. It was also a heavy mortar not a rocket"
+Status: loose tree only, not run in the game.
+
+| File                                   | Key                         | Before                           | After                          | Basis                                                          |
+|----------------------------------------|-----------------------------|----------------------------------|--------------------------------|----------------------------------------------------------------|
+| set/stuff/reactive/t4_30cm.weapon      | {range}                     | 265 265                          | 265 265                        | heavy-mortar line: 226.5 + 12.33 x 3.145 km = 265.3, round 5 m |
+| set/stuff/reactive/t4_30cm.weapon      | {speed}                     | 100                              | 62.469                         | 0.33 x real MV 189.3 m/s, as the Karl mortar and howitzers     |
+| set/stuff/reactive/t4_30cm.weapon      | {gravity}                   | 3.84275                          | 1.49959                        | fit45: 265 m reached at 45 deg (9.82)                          |
+| set/stuff/reactive/t4_30cm.weapon      | {fireSound}                 | reactive/katyusha_burst          | reactive/mortar_heavy          | heavy mortar shot of the 15 cm Type 97 (mortar150)             |
+| set/stuff/reactive/30cm_rocket.ammo    | {view} child                | {tail "rocket_smoke_st" "tail"}  | none                           | mortar bombs carry no trail (the 120 and 150 mm bombs)         |
+| properties/robz/range_scale.rules.inc  | mortar_direct range         | x 0.088333 (file range kept)     | 226.5 + 0.01233 x real m       | the heavy-mortar line of group mortar_heavy                    |
+| properties/robz/range_scale.rules.inc  | mortar_direct speed         | 100 (fixed)                      | speed_scale 0.33               | as the barrage, howitzer and rocket groups                     |
+| properties/robz/range_scale.inc        | macro scale_mortar_direct   | range from real_m, speed 100     | range, speed, gravity          | regenerated by tools/rangescale                                |
+| notes/robz-weapon-scales-real.tsv      | t4_30cm real MV, max range  | 150 m/s, 3000 m                  | 189.3 m/s, 3145 m              | owner's figures                                                |
+| localization desc/weapon/t4_30cm       | name                        | 300mm Type 4 rocket              | 300mm Type 3 heavy mortar      | a mortar, not a rocket                                         |
+| localization desc/ammo/30cm_rocket     | name                        | 300mm Type 4 rocket              | 300mm Type 3 mortar bomb       | same                                                           |
+| localization info/special/ha-to        | class line                  | heavy rocket artillery           | heavy self-propelled mortar    | same                                                           |
+| localization info/squad/ha-to          | card text, first part       | Ha-To rocket artillery - heavy rocket system | Ha-To heavy mortar carrier - 300mm self-propelled mortar | same |
+
+- Range: unchanged at 265 m. The owner's rule is that max ranges never increase; 265 is what the heavy-mortar line gives
+  for the real 3145 m (the top of the 3000-3145 m span), so the group now has a class rule in place of "the file's range".
+- Flight: launch 45 deg at full range, arc top about 66 m (range / 4), the same arc shape as before, so no new sky box
+  risk (rangescale calc: worst spread roll top 108.2 m, margin 91.6 m under 204.8 - 5). Flight time at full range
+  about 3.7 s -> about 5.9 s.
+- The weapon carries hand values with a comment (as the Karl `600mm_gun`), not the macro call.
+- Names `t4_30cm`, `30cm_rocket`, `30cm_rocket_ammo` are historical and kept: the entity, resupply and maps refer to them.
+- Texts: the mod has one language (English); the four keys above moved from the vanilla parts to the mod parts
+  (`localization/desc/mod/weapon/common/reactive.inc`, `desc/mod/ammo/common/reactive.inc`, `info/mod/special.inc`,
+  `info/mod/squad/jap/v22.inc`).
+
+Left as they were, and why:
+- Weapon tag `mrl`: every crew mortar of the mod and of vanilla carries `{tag "mrl gun"}` (mortar150, 12 cm, 81 mm and
+  the rest), so it is the mortar tag as much as the rocket one. The only reader found is the vanilla
+  `set/registry/hitpoints.reg` AI threat row `"weapon mrl"` {Human 1} {Tank 1}; the Ha-To also has `weapon` and `gun`,
+  so the row `"weapon gun"` above it fits as well [I which row the engine takes]. No script, bot file, sound or
+  interface file reads it.
+- `{fillingVisible "rocket"}`: the model part name; every mortar of the mod uses the same name.
+- `{mass 60}` (real bomb about 170 kg): mass is carried load (inventory mass of the vehicle or of a soldier who holds a
+  round: vehicle physics, soldier stamina, the load shown in the panel), not flight. The mod's large rounds are not
+  consistent (21 cm 50 for 113 kg real, Sturmtiger 150, 28 cm Wurfkoerper 83, 60 cm 1500), so it is left for an owner pick.
+  Since 2026-11-29 (later): mass 170 (the real bomb); see 0zg.
+- Ammo tags `big size_maximum shell fg bomb`: they choose the impact effect (the terrain scripts take the first match,
+  "shell size_maximum"); the Sturmtiger round carries the same; nothing in them is rocket-only.
+- Def prop `nebelwerfer` (entity/-vehicle/btr/ha-to/ha-to.def): on firing it spawns "startsmoke", the same effect as the
+  mod's `truck_mortar` prop of the 15 cm Type 97 mortar, and a big blast on death with 50 or more of explosive aboard.
+  The Karl uses `muzzle_maximum_nodust` (cannon flash, distant cannon sound, muzzle blast) instead: an owner pick.
+  Since 2026-11-29 (later): the def uses `muzzle_maximum_nodust`; the death blast is kept in tank.inc; see 0zg.
+- Interaction block `"ha-to tank"` (set/interaction_entity/tank.inc): movement sound and engine fire only. Reload
+  (rechargeTime 150), crew animation, `abm_howitzer` and the brain are not rocket-like.
+
+## 0zd. Blast values of two rockets: Calliope on the heavier rocket, Ha-To at 50 kg of filler
+
+Owner: "use the heavier rocket for the calliope. Ha-to is to be 50kg of filler."
+Status: loose tree only, not run in the game. Found by the filler audit of 2026-11-29 (notes\robz-filler-audit-other.md).
+
+| Weapon                      | File (set/stuff/reactive) | Line                        | Before | After | Basis                                                        |
+|-----------------------------|---------------------------|-----------------------------|--------|-------|--------------------------------------------------------------|
+| T34 Calliope, 4.5-in rocket | calliope.ammo             | "fg_rocket_medium" value    | 5.0    | 5.9   | M8A3 with 2.31 kg of filler; 5.0 was the plain M8, 1.95 kg   |
+| Type 4 Ha-To, 30 cm         | 30cm_rocket.ammo          | anti-tank layer energy      | 35     | 40    | 50 kg of filler: the author's own point for 49.9 kg (28 cm)  |
+| Type 4 Ha-To, 30 cm         | 30cm_rocket.ammo          | anti-building layer energy  | 16     | 18    | same point (28 cm Wurfkoerper: 40 and 18)                    |
+
+- Calliope: the value follows the mod's own rate for this macro (about 2.56 per kg: 1.95 kg = 5.0, so 2.31 kg = 5.9).
+  With "fg_rocket_medium" the outer rings grow with the value, so the rocket's reach against soldiers grows by about 9 %.
+  `{mass 20.3}` is unchanged.
+- Ha-To: only the two energies changed. The four radii (3-3.5, 10-17, 26-36, 45) are as before; they were already as
+  large as those of the 28 cm rocket, which has the same filler. Whether they should grow as well is left to the
+  blast zone assessment (notes\robz-blast-structure.md, when written).
+- The author's design tables in `set/stuff/reactive/.presets` (copied as written) still say "4.5-in HE M8 = 1,95kg 5.0"
+  and "300mm rocket = ~30kg? 35"; the two ammo files carry a comment with the new basis.
+- Not changed: `8cm_wurfgranate.ammo`, which is a copy of the old Calliope line (5.0) for a 0.6 kg rocket; it is on
+  the audit's off list.
 
 ## 0zc. Weapon jam blocks only the jammed gun model; legs stay free; clearing keeps its progress
 
@@ -257,6 +1522,7 @@ What changed: 41 weapon files left adaptive aim (launch angle = 45 deg x distanc
 - `howitzer` (34 files): aim direct, `speed_scale` 0.33 x the real muzzle velocity, gravity fitted so the range is reached at 45 deg. The range of every file stays as it was.
 - `infantry_gun` (6 files): aim direct, speed stays 1 x the real muzzle velocity, gravity fitted to 45 deg. Range scale stays 1/15.
 - `mortar_direct` (new group, 1 file): the Type 4 Ha-To 30 cm mortar (`t4_30cm`), out of `mortar_heavy` (curved aim). Range 265 and speed 100 kept, gravity fitted to 45 deg, so at full range it flies the same 45 deg arc (top = range / 4) the adaptive aim gave it.
+  Since 2026-11-29: speed 62.469 (0.33 x the real 189.3 m/s), gravity 1.49959, the heavy-mortar range line; see 0ze.
 - `scale_howitzer`, `scale_infantry_gun` and the new `scale_mortar_direct` in `range_scale.inc` regenerated. The five howitzer presets in `set/stuff/gun/.presets`: `{aimtype adaptive}` -> `{aimtype direct}` (every caller is direct now; each file sets its own speed and gravity).
 - Each weapon file: the old `{range A R}`, `{speed}`, `{gravity}`, `("speed" s(N))`, `{aimtype adaptive}`, the old SKYFIX comment lines and the SKYFIX per-ammo aimRange pins removed; one block written in their place: a "DIRECT 2026-11-28" comment with the old values, `{aimtype direct}`, `{range R R}`, `{speed}`, `{gravity}`.
 - Left as they were: range, elevation limits, damage, spread, price. Adaptive-aim weapon files left in the mod: 0 (tools/rangescale check: 0 of 586; tools/gunaxis: 0 adaptive).
@@ -356,6 +1622,9 @@ How the gravity was set: the same rule as in 0r. The range at 45 degrees is spee
 | Wurfrahmen 40 (sdkfz251_1_stuka) (`set/stuff/reactive/wurfrahmen40.weapon`)     | speed; gravity | speed 145 -> 47.85 m/s; gravity 6.3075 -> 0.686887  | 0.33 x real MV; arc of 100 / 3 kept: range 250 m, 23.685 deg, top 27.42 m; flight 1.88 -> 5.71 s   | rocketthird-20261128 |
 
 Proof per weapon (range, speed, gravity, launch angle, arc top and flight time before and after): computed by a script, the table is not kept in the mod. tools/rangescale check after the change: every member on its group speed and gravity (diff 0), 0 findings.
+
+Since 2026-11-29: the 21 cm Nebelwerfer 42 row is now the 28/32 cm Nebelwerfer 41 (speed 47.85, gravity 0.686887,
+range 230); see 0zg.
 
 ## 0v. Cannons: a fixed traverse arc, no carriage turning in place
 

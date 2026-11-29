@@ -145,7 +145,8 @@
 {extender "inventory"
 	{box
 		{item "ammo bullet75 gers apc" 24}
-		{item "ammo bullet75 gers fg" 31}
+		{item "ammo bullet75 gers fg" 28}	; 2026-11-29 (rounds-axis-2): HE 31 -> 28 + smoke 3 (GoH panzer3n 4 of 79), total kept
+		{item "ammo bullet75 gers sm" 3}
 		{item "ammo bullet75 gers heatc" 8}
 		{item "ammo mg_mauser belt" 2250}
 	}

@@ -1,9 +1,9 @@
 {from "pattern apds"
-	{tag "big" "size_small" "shell_big_apds" "pierce"}
+	{tag "big" "size_small" "shell_big_apcr" "pierce"}	; 2026-11-29 (owner: "2 yes", class tags for the 8 classless rounds): shell_big_apcr, as the 85-90 mm sub-calibre rounds (bullet88.ger.apcr, bullet90.us.hvap); was "shell_big_apds" (no reader in the mod)
 	{inventory
 		{size 5 1}
 	}
-	{mass 16.5}
+	{mass 22.68}	; 2026-11-29 (owner: "3 handle ALL weapon and ammo masses to the best of your ability"): complete round, 3.7 inch AA round (GoH bulleteng_94_l50 22.68) [I]; was 16.5
 	("us_apcr" args 0.95)
 	{entity "shell_apcr_93"}
 }

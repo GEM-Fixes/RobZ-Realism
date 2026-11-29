@@ -30,6 +30,8 @@
 ;     {tier "name" M ["macro"]}   preset groups: one tier (a fixed game range; the preset macro that sets it, when there is one)
 ;     {tier "name" M1 M2}         preset groups: a band (per-item values from M1 to M2)
 ;     {reference "weapon"}        its pattern and spread table are used when a new weapon has no file yet
+;     {ammo "tag"}                per-ammo group (2026-11-29): only {range}, set by scale_<group> inside the weapon's
+;                                 {parameters "tag"} block (aim adaptive); the gun keeps its own weapon group
 ;     {members "weapon" ...}      weapons in the group by name
 ;     {uses "macro" ...}          weapons whose own file calls one of these macros are in the group (a weapon whose {from} parent is
 ;                                 in a group is in it too)
@@ -134,17 +136,19 @@
 		{exception "60mm_m2" {speed 250} {gravity 6} {why "speed 250 gravity 6, range 245 on the heavy-mortar line [V]"}}
 	}
 
-	; the Type 4 Ha-To 30 cm mortar: direct aim since 2026-11-28 (was adaptive, speed 100 gravity 1, in mortar_heavy); range 265 kept
+	; the Type 4 Ha-To 30 cm heavy mortar: direct aim since 2026-11-28 (was adaptive, speed 100 gravity 1, in mortar_heavy);
+	; since 2026-11-29 on the heavy-mortar line (range) with speed 0.33 x the real muzzle velocity (owner's figures)
 	{group "mortar_direct"
-		{title "effective range of the Type 4 Ha-To 30 cm mortar against an area target (direct aim), the file's range kept"}
+		{title "effective range of the Type 4 Ha-To 30 cm heavy mortar against an area target (direct aim), set from the real max range on the heavy-mortar line"}
 		{aim direct}
-		{range_scale 0.088333}		; 265 m of the real 3000 m (the file's range, not a class rule)
-		{speed 100}			; the file's speed; the arc at full range is the one the adaptive aim flew (45 deg, top = range / 4)
+		{range_offset 226.5}
+		{range_scale 0.01233}		; 12.33 game m per real km, the heavy-mortar line
+		{speed_scale 0.33}		; one third of the real muzzle velocity, as the barrage, howitzer and rocket groups
 		{gravity fit45}
 		{round 5}
 		{reference "t4_30cm"}
 		{members "t4_30cm"}
-		{note "range 265 kept from the file (real 3 km, Type 3 300 mm mortar, 150 m/s); speed 100 kept; gravity fitted so 265 m is reached at 45 deg [I]"}
+		{note "owner 2026-11-29: real MV 189.3 m/s (621 ft/s), real max range 3000-3145 m; range 226.5 + 12.33 per real km of 3145 m = 265.3, rounded to 265; speed 0.33 x 189.3 = 62.469; gravity fitted so 265 m is reached at 45 deg [I]"}
 	}
 
 	; rocket launchers: 204 m + 14.6 m per real km; speed one third of the real muzzle velocity, gravity keeps each weapon's arc
@@ -160,11 +164,22 @@
 		{members "380mm_rw61" "380mm_rw61_2" "8cm_wurfgranate_48" "bm31" "bm8" "bm8_48" "calliope" "katusha" "lm" "nebel" "nebel41" "nebel42" "panzerwerfer42" "swg41" "t4_20cm" "t4_20cm_elite" "tulip" "tulip1" "wurfrahmen40"}
 		{note "range 204 + 14.6 per real km, rounded to 5 m; speed = 0.33 x the real muzzle velocity (one third, as the barrage group); gravity keeps the arc that speed 100 with gravity 3 flew, so range, launch angle and arc top stay and the flight time is 3 times the real-MV one [I]"}
 		{exception "380mm_rw61" {gravity arc 100 1.5} {why "file range 180 vs group 285; arc of speed 100 gravity 1.5"}}
-		{exception "nebel42" {why "21 cm NbW 42 real 7.85 km but range 250 like the 28/32 cm frame (group 320) [I balance]"}}
+		; nebel42 = the 28/32 cm Nebelwerfer 41 since 2026-11-29 (owner): no exception; real 1925 m / 145 m/s as wurfrahmen40, range 230 (was exception, 21 cm NbW 42 7.85 km, range 250)
 		{exception "t4_20cm" {gravity arc 60 1.25} {why "arc of speed 60 gravity 1.25 (the file's old values)"}}
 		{exception "t4_20cm_elite" {gravity arc 60 1.25} {why "arc of speed 60 gravity 1.25 (the file's old values)"}}
 		{exception "tulip" {gravity arc 200 3} {why "RP-3 rails: range 180 (group 225), arc of speed 200 gravity 3 [V file, I reason]"}}
 		{exception "tulip1" {gravity arc 200 3} {why "RP-3 rails: range 180 (group 225), arc of speed 200 gravity 3 [V file, I reason]"}}
+	}
+
+	; canister rounds: a per-ammo range in each gun's {parameters "canister"} block (canister build 2026-11-29)
+	{group "canister"
+		{title "effective range of canister rounds against men, on the small-arms line (real effective canister range)"}
+		{aim adaptive}
+		{ammo "canister"}
+		{range_offset 45}		; the small_arms line through smg 70 (real 150 m) and carbine 95 (real 300 m): 45 + real / 6
+		{range_scale 0.166667}		; 1/6
+		{reference "37mm_m3"}
+		{note "game range = 45 + real effective canister range / 6: canister is a short-range load against men like small arms, so it sits on their line; no rounding, never above the line. Real: 37 mm M2 200 m, 45 mm Shch-240 250 m, 76 mm Shch-350 300 m (robz-weapon-scales-real.tsv) -> 78.3, 86.7, 95 m. The carrier's rings end at this range (notes/robz-canister-study.md, Built 2026-11-29) [I, T in game]"}
 	}
 
 	; ---------------------------------------------------------------- preset groups (fixed game ranges, no macro)
@@ -180,9 +195,9 @@
 		{members "100mm_d10c" "100mm_d10c_vet" "105mm_k18" "105mm_type6" "122mm_a19s" "122mm_a19s_vet" "122mm_d25" "122mm_d25_elite"
 			 "122mm_d25_vet" "128mm_kwk44" "128mm_l61" "128mm_pak44" "128mm_pak44_vet" "25mm_1934" "25mm_sa35" "28mm_spzb41" "37mm_hori"
 			 "37mm_kwk36" "37mm_kwk38t" "37mm_l40" "37mm_m3" "37mm_m5" "37mm_m6" "37mm_pak35" "37mm_pak36" "37mm_type38" "40mm_41m"
-			 "40mm_42m" "40mm_oqf2pdr" "40mm_oqf2pdr_at" "45mm_20k" "45mm_20k_at" "45mm_20k_vet" "45mm_m42" "45mm_m42_vet" "47mm_m47_32"
+			 "40mm_42m" "40mm_oqf2pdr" "40mm_oqf2pdr_at" "40mm_oqf2pdr_lj" "45mm_20k" "45mm_20k_at" "45mm_20k_vet" "45mm_m42" "45mm_m42_vet" "47mm_m47_32"
 			 "47mm_m47_40" "47mm_type1" "50mm_kwk38" "50mm_kwk39" "50mm_pak38" "50mm_pak38_elite" "50mm_pak38_vet" "57mm_m1" "57mm_oqf"
-			 "57mm_oqf_at" "57mm_type97" "57mm_zis2" "57mm_zis2_vet" "57mm_zis4" "75mm_41m_vet" "75mm_43m" "75mm_43m_vet" "75mm_dt"
+			 "57mm_oqf_at" "57mm_type2" "57mm_type97" "57mm_zis2" "57mm_zis2_vet" "57mm_zis4" "75mm_41m_vet" "75mm_43m" "75mm_43m_vet" "75mm_dt"
 			 "75mm_dt_elite" "75mm_kwk40" "75mm_kwk40(l48)" "75mm_kwk40(l48)_vet" "75mm_kwk40_vet" "75mm_kwk42" "75mm_kwk42_ace"
 			 "75mm_kwk42_veteran" "75mm_m1897a4" "75mm_m3" "75mm_m75_18" "75mm_m75_27" "75mm_m75_32" "75mm_m75_34" "75mm_mk5" "75mm_pak39"
 			 "75mm_pak39_vet" "75mm_pak40" "75mm_pak40_vet" "75mm_stuk40" "75mm_stuk40_ace" "75mm_stuk40_l43" "75mm_stuk40_vet"
@@ -193,10 +208,13 @@
 			 "88mm_flak36" "88mm_flak36_vet" "88mm_flak37" "88mm_kwk36" "88mm_kwk36_ace" "88mm_kwk36_veteran" "88mm_kwk43" "88mm_kwk43_ace"
 			 "88mm_kwk43_vet" "88mm_pak43" "88mm_pak43_vet" "88mm_pak43_vet_at" "88mm_type99" "90mm_m15" "90mm_m15_ace" "90mm_m3"
 			 "90mm_m3_m36" "90mm_m3_m36_vet" "90mm_m3_vet" "90mm_m90_53" "90mm_m90_53_vet" "93mm_vickers" "np_76mm_f22"}
+		; 40mm_oqf2pdr_lj (Littlejohn 2-pdr, rounds audit 2026-11-29): tier minimum 170 as the plain 2-pdr (1/8 of 1400 m real effective);
+		; speed = real APSV Mk II MV 1189 m/s; the calibre x MV fit would give 190, too long for a 1400 m gun [V numbers, I reason]
 		{note "tiers 170-250 by calibre and MV, +10 veteran, +20 elite; speed = the AP muzzle velocity; gravity 1.5 [I]"}
 		{exception "28mm_spzb41" {why "squeeze-bore 1400 m/s: range_minimum 150 [V]; the calibre x MV fit overshoots (tier 190)"}}
 		{exception "47mm_m47_32" {why "speed scale 1.43 vs class median 1.00"}}
 		{exception "57mm_type97" {why "speed 355 = the real low-velocity 57 mm [V]; range 180, a range_minimum tier inside the HV group"}}
+		{exception "57mm_type2" {why "2026-11-29 rounds-axis: mod copy of base 57mm_type1 (pak57, experimental Type 2 57 mm AT gun); no real MV or range found [web]; file keeps the base range_short 190 and speed 900; the tier rule with the Type 1 47 mm MV 830 [V web] gives 190 [I]"}}
 		{exception "90mm_m90_53_vet" {why "speed scale 1.18 vs class median 1.00"}}
 	}
 

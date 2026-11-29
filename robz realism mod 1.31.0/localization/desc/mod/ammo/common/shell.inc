@@ -57,11 +57,11 @@
 ; [new] stuff shell/bullet280.f674.ammo | weight 150 | used by 280mm_gun, 280mm_gun_2
 {"bullet280 f674"		"280-mm F-674 (Heavy HE)"}
 ; [new] stuff shell/bullet76.us3inch.ap.ammo | weight 12.2 | used by 76mm_m7
-{"bullet76 us3inch ap" 		"76mm AP M79 Shot (3-inch M7)"}
+{"bullet76 us3inch ap" 		"76mm AP M79 Shot (3-inch M5/M7)"}
 ; [new] stuff shell/bullet76.us3inch.apcbc.ammo | weight 12.2 | used by 76mm_m7
-{"bullet76 us3inch apcbc" 	"76mm APC M62 Shell (3-inch M7)"}
+{"bullet76 us3inch apcbc" 	"76mm APC M62 Shell (3-inch M5/M7)"}
 ; [new] stuff shell/bullet76.us3inch.hvap.ammo | weight 12.2 | used by 76mm_m7
-{"bullet76 us3inch hvap" 	"76mm HVAP M93 Shot (3-inch M7)"}
+{"bullet76 us3inch hvap" 	"76mm HVAP M93 Shot (3-inch M5/M7)"}
 ; [new] stuff shell/bullet90.usl.apcbc.ammo | weight 16.5 | used by 90mm_m15
 {"bullet90 usl apcbc" 		"90mm APCBC T41 Shell (T15)"}
 ; [new] stuff shell/bullet90.usl.hvap.ammo | weight 16.5 | used by 90mm_m15

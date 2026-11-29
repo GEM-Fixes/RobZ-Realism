@@ -1,0 +1,38 @@
+; TEST COPY of RobZ set/stuff/gun/37mm_m3 + {parameters "g1test"} (blast test range, 2026-11-29)
+{from "pattern gun"		; "m3cannon"
+	{filling "bullet37 us"}
+	{fireSound "gun/37mm_m6"}
+	{reloadSound "gun_r02"}
+	{rechargeTime 3.5}
+	("range_minimum")
+
+	{range 180 180}
+	("speed_all" speed(883) apcr(883) fg(807) heat(807))
+	("caliber_minimum")
+	{projectileDamage 82}
+	("damage_170" at20(78) at100(69) at170(59) at215(51) at250(43) max(180))
+	{parameters "apcr"
+		("damage_170" at20(107) at100(82) at170(59) at215(41) at250(27) max(180))
+	}
+	{parameters "fg"
+		{range 160 160}
+	}
+	{parameters "canister"	; US Canister M2, 37 mm (122 steel balls), design C: the shell is a real bullet, its tail spawns the ring carrier (canister build 2026-11-29)
+		("scale_canister" real_m(200))	; range 78.3 m = 45 + 200 / 6 (range_scale group canister; real effective range 200 m) 2026-11-29
+		{speed 762}	; ball v0 762 m/s (study 9.1) [I] 2026-11-29
+		{healthDamage 500}	; the man the shell itself strikes dies 2026-11-29
+		{projectileDamage 4}	; pierce at the muzzle, mm (study 9.3) 2026-11-29
+		{projectileDamageTable {0 4} {20 2} {39 1}}	; study 9.3 real 0 / 50 / 100 m x k 0.3917 (game m per real m) 2026-11-29
+		{bullet_view "howitzer_shell" {tail "canister_tail_37" "basis"}}	; the tail fx emits canister_carrier_37 2026-11-29
+	}
+	{parameters "g1test"	; TEST ONLY: G1 canister, as the canister block without the carrier tail (2026-11-29)
+		("scale_canister" real_m(200))
+		{speed 762}
+		{healthDamage 500}
+		{projectileDamage 4}
+		{projectileDamageTable {0 4} {20 2} {39 1}}
+		{bullet_view "howitzer_shell"}
+	}
+	("accuracy_low")
+}
+

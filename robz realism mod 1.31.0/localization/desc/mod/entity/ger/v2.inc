@@ -33,3 +33,5 @@
 ; -- group c8 --
 ; [changed] card "pak36" cost 125 lvl 1 | soldiers vehicle_supporter x2 | tags 42 41 | units/ger/vehicles_42.set:40 | also under ger_ss/v2; cards pak36, pak36_ss(ger_ss)
 {"pak36" "37mm PaK 36"}
+; [new] card "pak36_41" cost 125 lvl 1 | soldiers vehicle_supporter x2 | tags 41 | units/ger/vehicles_41.set:34 | also vehicle of ger_ss pak36_ss in ger_ss/vehicles_41.set; copy of pak36 without Stielgranate 41 (rounds-axis X7, 2026-11-29)
+{"pak36_41" "37mm PaK 36"}

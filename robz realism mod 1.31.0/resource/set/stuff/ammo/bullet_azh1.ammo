@@ -1,12 +1,12 @@
 {bullet
-	{tag "ammo shell mortar_flame itemin2hands ic ap"}
-	{detonationThickness 2}
+	{tag "ammo shell mortar_flame itemin2hands ic ap no_ricochet"}	; 2026-11-29 (owner: "it's fire only"): no_ricochet, so it bursts into its fire where it hits (plate or ground) instead of bouncing on (eBullet.cpp:737, 913); the shell_minimum added earlier today is taken back out; was "ammo shell mortar_flame itemin2hands ic ap"
+	{detonationThickness 0}	; 2026-11-29 (owner: "it's fire only"): any plate it pierces now stops it before the pierce event (eBullet.cpp:879-887), so it never runs the pierce chain; no applyProjectile, so no wound; with no_ricochet it bursts there into its fire damage; was 2
 	{inventory
 		{size 1 1}
 		{weight 100}
 		{fsm "hand-only"}
 	}
-	{mass 12}
+	{mass 1.5}	; 2026-11-29 (owner: "3 handle ALL weapon and ammo masses to the best of your ability"): complete round, AZh-2 / AZh-1 tin ampoule with KS liquid about 1.5 kg (was 12) [I]; was 12
 	{entity "rus_ampula_azh-1"}
 	{damage fire
 		{radius 2}

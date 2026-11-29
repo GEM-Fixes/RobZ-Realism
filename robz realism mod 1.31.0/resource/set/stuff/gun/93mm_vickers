@@ -8,8 +8,11 @@
 	{range 230 230}
 	("speed" s(793))
 	("caliber_large")
-	{projectileDamage 151}
-	("damage_215" at20(151) at100(143) at170(134) at215(125) at250(115) max(230))
+	{projectileDamage 150}	; 2026-11-29 (merge, owner "3.7-inch APCBC to solid and semi then"): real AP shot at 100 m; was 151
+	("damage_215" at20(150) at100(137) at170(123) at215(109) at250(97) max(230))	; 2026-11-29 (merge, owner "3.7-inch APCBC to solid and semi then"): solid AP shot, wwiitanks.co.uk gun data I=26 (3.7inch AA AP, 792 m/s, 0 deg: 150@100 140@400 128@800 117@1200 106@1600 97@2000 m), at real 100/500/1000/1500/2000 m (interpolated) as this mod's 76 mm rows; was 151 143 134 125 115 (the APCBC-era row, no source)
+	{parameters "aphe"	; 2026-11-29 (merge, owner "3.7-inch APCBC to solid and semi then"): SAP, no real figure found [I]: shot row x the SAP/AP ratio of GoH 94mm_qf3_7_aa per cell (0.90 0.855 0.82 0.80 0.79); a ratio, no GoH cell copied
+		("damage_215" at20(135) at100(117) at170(101) at215(87) at250(77) max(230))
+	}
 	{parameters "apds"
 		("damage_215" at20(176) at100(163) at170(149) at215(135) at250(120) max(230))
 	}

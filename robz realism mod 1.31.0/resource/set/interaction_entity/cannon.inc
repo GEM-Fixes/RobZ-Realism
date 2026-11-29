@@ -147,26 +147,31 @@
 		;}
 		{if volume "turret"
 			{if stuff "shell_big" {if rand 0.3 ("tear_bone" bone(turret))}
+				else stuff "shell_big_no_filler" {if rand 0.3 ("tear_bone" bone(turret))}	; 2026-11-29 (owner: "Add the big caliber no filler and fit it in design"): as shell_big
 				else stuff "shell_verybig" {if rand 0.5 ("tear_bone" bone(turret))}
 				else stuff "shell_maximum" {if rand 0.8 ("tear_bone" bone(turret))}}
 		}
 		{if volume "turret1"
 			{if stuff "shell_big" {if rand 0.3 ("tear_bone" bone(turret1))}
+				else stuff "shell_big_no_filler" {if rand 0.3 ("tear_bone" bone(turret1))}	; 2026-11-29 (owner: "Add the big caliber no filler and fit it in design"): as shell_big
 				else stuff "shell_verybig" {if rand 0.5 ("tear_bone" bone(turret1))}
 				else stuff "shell_maximum" {if rand 0.8 ("tear_bone" bone(turret1))}}
 		}
 		{if volume "turret2"
 			{if stuff "shell_big" {if rand 0.3 ("tear_bone" bone(turret2))}
+				else stuff "shell_big_no_filler" {if rand 0.3 ("tear_bone" bone(turret2))}	; 2026-11-29 (owner: "Add the big caliber no filler and fit it in design"): as shell_big
 				else stuff "shell_verybig" {if rand 0.5 ("tear_bone" bone(turret2))}
 				else stuff "shell_maximum" {if rand 0.8 ("tear_bone" bone(turret2))}}
 		}
 		{if volume "turret3"
 			{if stuff "shell_big" {if rand 0.3 ("tear_bone" bone(turret3))}
+				else stuff "shell_big_no_filler" {if rand 0.3 ("tear_bone" bone(turret3))}	; 2026-11-29 (owner: "Add the big caliber no filler and fit it in design"): as shell_big
 				else stuff "shell_verybig" {if rand 0.5 ("tear_bone" bone(turret3))}
 				else stuff "shell_maximum" {if rand 0.8 ("tear_bone" bone(turret3))}}
 		}
 		{if volume "turret4"
 			{if stuff "shell_big" {if rand 0.3 ("tear_bone" bone(turret4))}
+				else stuff "shell_big_no_filler" {if rand 0.3 ("tear_bone" bone(turret4))}	; 2026-11-29 (owner: "Add the big caliber no filler and fit it in design"): as shell_big
 				else stuff "shell_verybig" {if rand 0.5 ("tear_bone" bone(turret4))}
 				else stuff "shell_maximum" {if rand 0.8 ("tear_bone" bone(turret4))}}
 		}
@@ -529,6 +534,7 @@
 		}
 	}
 	{on blast_hit
+		{if min_energy 0.0002	; ring-energy guard 2026-11-29: canister rings (energy codes 0.000105-0.000195, dummy.inc canister_carrier_*) skip this handler: two delays per ring per gun for nothing (review cost line). min_energy is strictly greater (eIA_If.cpp:406), the same line as the human.inc dispatcher; no new flag name (review R1)
 		{if volume "wheel"
 			{delay 0.5
 				{if not destroyed "wheel" 2
@@ -552,6 +558,9 @@
 				}
 			}
 		}
+			else stuff "canister"	; ALERT robz_ring_guard_sourced 2026-11-29 (owner: "1 yes", alerts that cost a small test or one timer per shot), notes/robz-script-alerts.md: rings have no source, so a canister-tagged blast of 0.0002 or less here is a ring that carries one. One test per weak blast; the guard's skip is unchanged
+			{con "ROBZ-ALERT robz_ring_guard_sourced: a canister-tagged blast of 0.0002 or less reached the ring-energy guard, in cannon.inc longtom_script blast_hit"}
+		}	; end of the ring-energy guard 2026-11-29
 	}
 	{on "tear_wheel"
 		{delay 0.5

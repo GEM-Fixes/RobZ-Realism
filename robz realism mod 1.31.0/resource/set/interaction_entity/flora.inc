@@ -56,11 +56,15 @@
 		}
 	}
 	{on blast
+		{if min_energy 0.0002	; ring-energy guard 2026-11-29: canister rings (energy codes 0.000105-0.000195, dummy.inc canister_carrier_*) skip this handler: a tree crown in a ring sphere would play the push/tree_crown sound once per ring. min_energy is strictly greater (eIA_If.cpp:406), the same line as the human.inc dispatcher; no new flag name (review R1)
 		{if volume "crown"
 			{call "stir"}
 			else min_energy 2
 			{call "start_fall"}
 		}
+			else stuff "canister"	; ALERT robz_ring_guard_sourced 2026-11-29 (owner: "1 yes", alerts that cost a small test or one timer per shot), notes/robz-script-alerts.md: rings have no source, so a canister-tagged blast of 0.0002 or less here is a ring that carries one. One test per weak blast; the guard's skip is unchanged
+			{con "ROBZ-ALERT robz_ring_guard_sourced: a canister-tagged blast of 0.0002 or less reached the ring-energy guard, in flora.inc tree blast"}
+		}	; end of the ring-energy guard 2026-11-29
 	}
 	{on contact
 		{call "stir"}
@@ -304,11 +308,15 @@
 		}
 	}
 	{on blast_hit
+		{if min_energy 0.0002	; ring-energy guard 2026-11-29: canister rings (energy codes 0.000105-0.000195, dummy.inc canister_carrier_*) skip this handler: on a "cabbage" each ring below 1 gives an impulse up 2 dir 2. min_energy is strictly greater (eIA_If.cpp:406), the same line as the human.inc dispatcher; no new flag name (review R1)
 		{if min_energy 1
 			{call "crush"}
 			else
 			{impulse up 2 1 dir 2 1}
 		}
+			else stuff "canister"	; ALERT robz_ring_guard_sourced 2026-11-29 (owner: "1 yes", alerts that cost a small test or one timer per shot), notes/robz-script-alerts.md: rings have no source, so a canister-tagged blast of 0.0002 or less here is a ring that carries one. One test per weak blast; the guard's skip is unchanged
+			{con "ROBZ-ALERT robz_ring_guard_sourced: a canister-tagged blast of 0.0002 or less reached the ring-energy guard, in flora.inc cabbage blast_hit"}
+		}	; end of the ring-energy guard 2026-11-29
 	}
 	{on contact
 		{if effector "human"

@@ -3,10 +3,12 @@
 	{inventory
 		{size 3 2}
 	}
-	{mass 3.6}
+	{mass 8.6}	; 2026-11-29 (owner: "Correct wrong shell masses"): complete round, GoH base shell/bulletger_37.heat; was 3.6
 	{entity "mortar_ammo"}
+	; 2026-11-29: Stielgranate 41, 2.42 kg TNT -> 6.6 on the fg_medium line; only the area ring of heat_dmg 6.6 (0.4 and 0.8 x (6.6+5)), no core layer:
+	; the armour effect stays the HEAT jet (cumulative from pattern heat, gun damage_heat 180). Was 1.2 @4-6
 	{damage blastwave
 		{energy 1.2}
-		{area 4 6}
+		{area 4.6 9.3}
 	}
 }

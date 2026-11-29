@@ -1,11 +1,12 @@
 {bullet
 	{tag "size_maximum big shell fg"}
+	{tag "shell_maximum"}	; 2026-11-29 (owner: "Rockets are added to the classrrs"): shell_maximum, as the HE shells of 150 mm and up; was no class
 	{inventory
 		{size 5 1}
 		{weight 100}
 	}
 	{entity "nebel_ammo"}
-	{mass 83}
+	{mass 82}	; 2026-11-29 (owner: "3 handle ALL weapon and ammo masses to the best of your ability"): complete round, GoH 280mm_nebelwerfer; was 83
 	{view "nebel_ammo"
 		{tail "rocket_smoke" "tail"}
 	}
