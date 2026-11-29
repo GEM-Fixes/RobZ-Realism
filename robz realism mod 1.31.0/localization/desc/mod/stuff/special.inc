@@ -10,5 +10,7 @@
 {"tunnel_spade" "Tunnel shovel"}
 ; [new] stuff special/spider_hole_spade | weight 100
 {"spider_spade" "Spider-Hole shovel"}
+; [new] stuff special/small_shovel | weight 100 | mass 1 kg | used by interface/action/scrape.set
+{"small_shovel" "Small shovel<c(ffffff)>\n Infantry entrenching tool, 1 kg. Digs a shallow scrape to lie in."}
 ; [new] stuff special/tree | weight 100
 {"tree" "Camouflaged Platform"}

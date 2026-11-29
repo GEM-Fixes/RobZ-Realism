@@ -1,0 +1,74 @@
+; shovel-20261128: spade model "inf_spade_rus" from GodnyMod (author Igetfer), file names as exported
+;Exported by: Igetfer
+;Date:        Wed Apr 05 21:28:10 2023
+;File:        D:\-Projects-\-3DWork-\entity\inventory\infantry_spade_work\inf_spade_rus.max
+{Skeleton
+	{bone "infantry_spade"
+		{Orientation
+			1	0	0
+			0	-1	0
+			0	0	1
+		}
+		{VolumeView "infantry_spade.ply"}
+		{bone "handle"
+			{Matrix34
+				0	0	-1
+				0	-1	0
+				-1	0	0
+				0.984252	0.393701	0.984244
+			}
+		}
+	}
+}
+{Volume "body"
+	{Box 3.54331 10.2362 0.782974}
+	{Bone "infantry_spade"}
+	{Position 0.984252	1.9685	-0.00245455}
+}
+{Volume "select"
+	{Box 5.90551 15.748 1.5748}
+	{Bone "infantry_spade"}
+	{Position 0.984252	1.9685	0}
+}
+{Extender "preview"
+	{"Stuff"
+		{camera
+			{origin 0.984252	-1.82731	14.148}
+			{lookat 0.984252	-1.9685	0.0680975}
+			{fov 16.3298}
+		}
+		{lights
+			{"0"
+				{type directional}
+				{direction 0	0.145682	-0.478306}
+			}
+		}
+	}
+	{"Stuff_primary"
+		{camera
+			{origin 5.94728	-1.16254	14.6659}
+			{lookat 0.866919	-1.7659	0.0607008}
+			{fov 42.3592}
+			{horizon 0.0197823}
+		}
+		{lights
+			{"0"
+				{type directional}
+				{direction -0.0872086	0.00546664	-0.492306}
+			}
+		}
+	}
+	{"Stuff_secondary"
+		{camera
+			{origin 5.37998	0.649058	14.6733}
+			{lookat 0.984252	-1.9685	0.0680975}
+			{fov 42.3592}
+		}
+		{lights
+			{"0"
+				{type directional}
+				{direction -0.0818925	-0.0304769	-0.492306}
+			}
+		}
+	}
+}

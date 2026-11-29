@@ -1,9 +1,9 @@
 {actor
 	(include "/properties/stuff_small.ext")
 	{extender "stuff"
-		{item "small_inf_shovel"}
+		{item "small_shovel"}	; shovel-20261128: the item the breeds carry (was small_inf_shovel, no such item)
 	}
-	{Extension "sandbag_kit.mdl"}
+	{Extension "small_shovel.mdl"}	; shovel-20261128: spade model from GodnyMod (was sandbag_kit.mdl)
 	{volume "body"
 	}
 }

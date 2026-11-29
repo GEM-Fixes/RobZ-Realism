@@ -88,6 +88,7 @@
 		{speed 0.0007}
 	}
 	{bone "gun_rot"
+		{limits -45 15}	; elevhist-20261128: historical limit -10/+50; + on this joint = gun down, barrel built 5 deg up (was -20 20 from the mdl = -15/+25)
 		{speed 0.0005}
 	}
 

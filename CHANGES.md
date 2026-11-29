@@ -7,6 +7,21 @@ This file is a short summary of all work on RobZ Realism 1.31.0 since the import
 Baseline: the imported mod (git "Start (part N/28)"). Covered: 2026-11-16 to 2026-11-19, up to commit 2566d233a, plus the not yet committed work of 2026-11-19 evening (small shovel for every breed, 60 mm call-in price).
 Every balance and gameplay value is listed in BALANCE.md. Nothing has been tested in the game yet.
 
+## Small shovel: name, mass and model (2026-11-28, loose tree only, not run in the game)
+- Owner: "replace the small_shovel entity with this model, localize it, set mass to 1kg."
+- The small shovel now has a name in the inventory, "Small shovel", with a second tooltip line ("Infantry entrenching tool, 1 kg. Digs a shallow scrape to lie in."). Before, the game had no text for it and showed the raw key.
+- It weighs 1 kg instead of 16 kg; each of the 844 breed files that carries it is 15 kg lighter. No price changed (the shovel is free).
+- Model: the shovel is now a spade on its own, the model `inf_spade_rus` of GodnyMod (author Igetfer), in place of the vanilla shovel-and-sandbags kit. The item now points at the `small_shovel` entity and the entity at the item, so the model shows in the inventory, on the ground and in the hand. The eight files of the old kit copy were removed from the entity folder.
+- Every value and file: BALANCE.md section 0z. Undo tag shovel-20261128.
+
+## Gun elevation at the real limits of the gun on its mount (2026-11-28, loose tree only, not run in the game)
+- Owner: "Yes, all four". Only elevation limits changed; ranges, speeds, gravity and traverse are as they were.
+- M7 Priest (both entities): barrel -5/+50 -> -5/+35 (Mount M4); the aim bone `foresight1`, which added +-15 deg to the shot, fixed at 0. Shot -20/+65 -> -5/+35.
+- Grille SdKfz 138/1: -3/+42 -> 0/+73. Grille Ausf. M (`tank_light/grille`, not one of the four, same vehicle and gun; owner: "Keep it"): -5/+60 -> 0/+73.
+- 76 mm M1943: -8/+28 -> -8/+25. Skoda 75 mm M.15: -15/+25 -> -10/+50 (the first line had the wrong sign and was corrected the same day).
+- Reach: the M7 howitzer mode no longer reaches 380 m without 8.7 deg of hull tilt (about 357 m on flat ground); M1943 about 203 of 265 m. The SdKfz 138/1 and the Skoda now reach their file range.
+- Every value: BALANCE.md section 0y; sources: notes/robz-elevation-history.md. Undo tag elevhist-20261128.
+
 ## Every adaptive-aim weapon now on direct aim (2026-11-28, loose tree only, not run in the game)
 - Owner: "make all of the adaptive aim howitzers direct"; infantry guns and the Type 4 30 cm mortar: "Yes they should be direct as well".
 - 34 howitzer files: direct aim, `speed` 0.33 x the real muzzle velocity, `gravity` fitted so the range is reached at 45 deg (as the barrage group); seven sky box guns reach their range at 32.9 to 35.3 deg. Range unchanged.

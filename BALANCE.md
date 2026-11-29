@@ -15,6 +15,8 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 
 ## Topics (newest first)
 
+0z. Small shovel: name, tooltip line and mass 16 -> 1 kg (2026-11-28)
+0y. Gun elevation at the real limits: M7, both Grilles, 76 mm M1943, Skoda 75 mm (2026-11-28)
 0x. Every adaptive-aim weapon now on direct aim: howitzers, infantry guns, Type 4 30 cm mortar (2026-11-28)
 0w. Rocket artillery at one third of the real muzzle velocity (2026-11-28)
 0v. Cannons: a fixed traverse arc, no carriage turning in place (2026-11-28)
@@ -32,6 +34,70 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0z. Small shovel: name, tooltip line and mass
+
+Owner, 2026-11-28: "replace the small_shovel entity with this model, localize it, set mass to 1kg." Text, mass and model are done. The model is the spade `inf_spade_rus` of GodnyMod (author Igetfer), which the owner pointed at: `mods/godnymod/resource/entity/entity.pak`, `inventory/inf_spade_rus/`. Not run in the game.
+
+| unit (file)                                                                               | field                                        | old -> new                                                    | why                                                                                    | undo tag        |
+|-------------------------------------------------------------------------------------------|----------------------------------------------|---------------------------------------------------------------|----------------------------------------------------------------------------------------|-----------------|
+| small shovel (`set/stuff/special/small_shovel`, line 8)                                   | `{mass}` in kg (added to the soldier's load) | 16 -> 1                                                       | owner: "set mass to 1kg"; 16 was copied from the vanilla sandbag kit (shovel and bags) | shovel-20261128 |
+| small shovel (`localization/desc/mod/stuff/special.inc`, line 13; path from the mod root) | text key `desc/stuff/small_shovel`           | none (raw key on screen) -> "Small shovel" + one tooltip line | owner: "localize it"                                                                   | shovel-20261128 |
+
+- What the mass does: the stuff `{mass}` is added to the soldier's carried load, which sets the stamina band. `{inventory {weight 100}}` is not a mass: it is the stack size per cell (100 = one per cell). Left at 100.
+- Effect: each of the 844 breed files that carries the shovel is 15 kg lighter.
+- Price: none changed. The shovel is free in the price model (group `scrape_shovel`, price 0) and nothing in the calculator reads an item's mass.
+- Which item: the breeds and the scrape action use the stuff `small_shovel`. Its model was the vanilla `sandbag_kit2` (shovel and sandbags); the entity folder `entity/inventory/-equipment/tools/small_shovel` held a copy of that kit model and pointed at an item `small_inf_shovel` that does not exist, so it never showed.
+- Model swap (same undo tag; no balance value changes, listed so the undo is complete):
+
+| file                                                            | old -> new                                                                                                             |
+|-----------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------|
+| `set/stuff/special/small_shovel`, `{entity}`                    | `sandbag_kit2` -> `small_shovel`                                                                                       |
+| `entity/inventory/-equipment/tools/small_shovel/small_shovel.def` | `{Extension "sandbag_kit.mdl"}` -> `"small_shovel.mdl"`; `{item "small_inf_shovel"}` -> `"small_shovel"`             |
+| same folder, new files                                          | `small_shovel.mdl` (was `inf_spade_rus.mdl`, one comment line added), `infantry_spade.ply`, `base.mtl`, `spade_inv.dds` |
+| same folder, removed files                                      | `sandbag_kit.mdl`, `sandbag_kit.mtl`, `sandbag_kit.ply`, `sandbag_kit_lod1.ply`, `basis.mtl`, `saper.dds`, `shovel.dds`, `shovel_sp.dds` |
+
+  The new model has the root bone `infantry_spade`, the child bone `handle` (for the hand), the volumes `body` and `select`, and its own preview cameras; 48 faces, one mesh, no LOD. The texture `spade_inv.dds` sits in the entity folder (GodnyMod kept it under `texture/common/inventory/`), so `base.mtl` now names it without a path. Model tool: every file it names is found.
+- One breed, `set/breed/mp/axis_minor/axm_fin_sissi_squadleader.set:18`, carries `small_inf_shovel` (gives nothing). Not changed.
+- Tooltip text: "Small shovel" and, on a second line, "Infantry entrenching tool, 1 kg. Digs a shallow scrape to lie in." English only, as every RobZ item. Whether the two-line form looks right in the inventory tooltip is not seen yet [T].
+
+## 0y. Gun elevation at the real limits of the gun on its mount: M7, Grille (two entities), 76 mm M1943, Skoda 75 mm
+
+Owner, 2026-11-28: "Yes, all four" (set the M7, the Grille, the 76 mm M1943 and the Skoda 75 mm to their historical elevation limits). The second Grille entity (`tank_light/grille`, "Grille Ausf. M" in the game) was not one of the four; it is the same vehicle and gun, was found in the same check and was set the same way; owner, same day, asked whether it stays: "Keep it". Computed with the gun-axis tool, not run in the game.
+
+What changed: only gun elevation limits (`{limits}` in the def's bone blocks). No range, speed, gravity, damage, spread, price or traverse change. Elevation = the whole aim chain (barrel plus aim bone), in degrees, + = up. Paths in the table are relative to `robz realism mod 1.31.0/resource/entity/-vehicle/`.
+
+| unit (file under entity/-vehicle/)                                                 | field                        | old -> new                                       | why (source)                                                                                                | undo tag          |
+|------------------------------------------------------------------------------------|------------------------------|--------------------------------------------------|-------------------------------------------------------------------------------------------------------------|-------------------|
+| M7 Priest (tank_medium/m7/m7.def:232, m7_eng.def:231)                              | gun_rot limits (barrel)      | -5 50 -> -5 35 (barrel -5/+50 -> -5/+35)         | 105 mm M2A1 on Mount M4: -5/+35 (afvdatabase.com, Wikipedia, army.mil)                                      | elevhist-20261128 |
+| M7 Priest (tank_medium/m7/m7.def:228, m7_eng.def:227)                              | foresight1 limits (aim bone) | -15 15 -> 0 0 (shot -20/+65 -> -5/+35)           | the aim bone turned on the barrel's axis and added +-15 deg to the shot; now fixed                          | elevhist-20261128 |
+| Grille, SdKfz 138/1 (tank_medium/sdkfz138_1/sdkfz138_1.def:194)                    | gun_rot limits, new line     | -3 42 (mdl) -> 0 73                              | Grille Ausf. M/K: 0/+73 (Quartermaster Section; sIG 33 0/+73, Wikipedia)                                    | elevhist-20261128 |
+| Grille Ausf. M (tank_light/grille/grille.def:93)                                   | gun_rot limits, new line     | -60 5 (mdl) -> -73 0 (shot -5/+60 -> 0/+73)      | same gun and mount as above; sign flipped on this model; not one of the four named, found in the same check | elevhist-20261128 |
+| 76 mm regimental gun M1943 (cannon/m37/m43.def:83)                                 | gun_rot limits               | -28 8 -> -25 8 (shot -8/+28 -> -8/+25)           | OB-25: -8/+25 (Wikipedia, Quartermaster Section); sign flipped on this model                                | elevhist-20261128 |
+| Skoda 75 mm M.15 (cannon/skoda_75mm_gebirgskanone/skoda_75mm_gebirgskanone.def:91) | gun_rot limits, new line     | -20 20 (mdl) -> -45 15 (shot -15/+25 -> -10/+50) | M.15: -10/+50 (Wikipedia, bulgarianartillery.it); + on this joint = gun down, barrel built 5 deg up         | elevhist-20261128 |
+
+Skoda: the first line written was `{limits -15 45}`, which gave -40/+20 on the shot (on this model + on the joint lowers the gun). Corrected the same day to `{limits -45 15}`; the gun-axis tool then reads -10/+50.
+
+Reach at the file range (flat ground, launch height ignored; reachable = 45 deg range x sin(2 x top elevation)):
+
+| unit        | place  | file range | launch angle needed | top elevation before | top elevation after | reaches      |   reachable | hull tilt needed |
+|-------------|--------|-----------:|--------------------:|---------------------:|--------------------:|--------------|------------:|-----------------:|
+| M7, M7 eng  | gun    |      380 m |            43.7 deg |               65 deg |              35 deg | no (was yes) | about 357 m |          8.7 deg |
+| M7, M7 eng  | gun1_2 |      190 m |             1.0 deg |               65 deg |              35 deg | yes          |       190 m |                0 |
+| SdKfz 138/1 | gun    |      280 m |            43.7 deg |               42 deg |              73 deg | yes (was no) |       280 m |                0 |
+| SdKfz 138/1 | gun1_2 |      190 m |             3.7 deg |               42 deg |              73 deg | yes          |       190 m |                0 |
+| Grille      | gun    |      280 m |            43.7 deg |               60 deg |              73 deg | yes          |       280 m |                0 |
+| Grille      | gun1_2 |      190 m |             3.7 deg |               60 deg |              73 deg | yes          |       190 m |                0 |
+| M1943       | gun    |      180 m |             3.0 deg |               28 deg |              25 deg | yes          |       180 m |                0 |
+| M1943       | gun1_2 |      265 m |            43.7 deg |               28 deg |              25 deg | no (was no)  | about 203 m |         18.7 deg |
+| Skoda M.15  | gun    |      180 m |             1.4 deg |               25 deg |              50 deg | yes          |       180 m |                0 |
+| Skoda M.15  | gun1_2 |      250 m |            43.7 deg |               25 deg |              50 deg | yes (was no) |       250 m |                0 |
+
+This replaces the list "Units that cannot reach full range" in 0x. As it stands now: M7 and M7 eng (35 deg, about 357 of 380 m; 8.7 deg of hull tilt gives the rest), 76 mm M1943 (25 deg, about 203 of 265 m), Hummel (42 deg, about 438 of 440 m, not changed: its -3/+42 is the real limit). The SdKfz 138/1 and the Skoda now reach their file range. Ranges were left as they are (owner rule: limits historical, range = the 45 deg range including tilting the vehicle).
+
+Depression is now 0 deg on both Grilles: a target at 20 m that needs -0.8 to -3.2 deg is out of reach (the real limit).
+
+Not looked at: whether a barrel mesh clips the hull or the trail at the new top angles (Grilles +73, Skoda +50). Sources and the full check: `notes/robz-elevation-history.md`.
 
 ## 0x. Every adaptive-aim weapon now on direct aim (howitzers, infantry guns, Type 4 30 cm mortar)
 
@@ -61,6 +127,7 @@ Units that cannot reach full range with their elevation limit (direct needs 43.7
 - 76 mm M43 (`76mm_m43_2`) on cannon/m37/m43: limit 28 deg, about 265 -> 220 m (the adaptive aim reached only about 165 m).
 - Skoda 75 mm Gebirgskanone (`skoda_75mm_gebirgskanone_2`): limit 25 deg, about 250 -> 192 m.
 Direct aim never needs more elevation than adaptive aim at the same distance, so no unit lost reach.
+Later the same day four of these units got their historical elevation limits; the list as it stands now is in 0y. The "42.75 deg" of the M7 above was the window of its aim bone only; the shot could reach +65.
 
 Gaps: `m149_40` has no row in the real-data table; its muzzle velocity 800 m/s is taken from the 149 mm obice row (same gun, Cannone da 149/40) [I]; no unit fires it. The elevation limit of the Ha-To (`t4_30cm`) was not read [T]. The infantry guns keep 1 x MV, so their gravities are high (17.96 to 49.61) and their flights short (1 to 1.7 s at full range).
 
