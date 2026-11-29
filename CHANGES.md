@@ -1,4 +1,4 @@
-Last updated: 2026-11-28
+Last updated: 2026-11-29
 
 This file is a short summary of all work on RobZ Realism 1.31.0 since the import of the original mod; it is kept up to date with every change to the mod.
 
@@ -6,6 +6,18 @@ This file is a short summary of all work on RobZ Realism 1.31.0 since the import
 
 Baseline: the imported mod (git "Start (part N/28)"). Covered: 2026-11-16 to 2026-11-19, up to commit 2566d233a, plus the not yet committed work of 2026-11-19 evening (small shovel for every breed, 60 mm call-in price).
 Every balance and gameplay value is listed in BALANCE.md. Nothing has been tested in the game yet.
+
+## Vehicle damage schemes filled in (2026-11-29, loose tree only, not run in the game)
+- Owner: "Copy near identical units in robz. Check valour for axis minors missing structs. Generate the rest."
+- Of 168 units with no damage picture under the unit card (or a broken one), 136 now have a working one:
+  24 use the picture of the same vehicle in RobZ (registry line only), 16 Italian, Hungarian, Bulgarian
+  and Finnish units use the Valour mod's picture (9 folders copied unchanged), 96 got a generated picture.
+- Left as before: 29 props and spawners (ammo boxes, crates, kitchen, trailer, airdrops, off-map smoke,
+  303_bren_tripod_aa with no unit file);
+  besa_stan and zb53_stan (the generator drew no parts; they keep the mg42 tripod picture); type92_stan
+  (its old 24-bit scheme.bmp still wins over the new picture: owner call).
+- Some parts on 22 generated units still never light (listed in the note).
+- Details, scores and lists: notes\robz-structure-scheme-fill.md.
 
 ## Weapon jam: gun only, legs free (2026-11-28, loose tree only, not run in the game)
 - Owner: "Allow soldiers to do things but prevent them from firing that exact weapon until it's fixed resume from where they left off." Resume: "Both". Then: "per gun model, only still with jammed gun in hand".
