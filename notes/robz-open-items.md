@@ -106,6 +106,7 @@ keep their numbers. New set numbers:
   Set 56 Odd damage models: written to 9 defs, not run in the game (Q-77)
   Set 57 Damage model left-overs: written to 7 files, not run in the game (Q-78)
   Set 58 Shell left-overs: closed (58.1 a; 58.2 Skoda back on its rule, 349 m/s) (Q-79)
+  Set 59 Rifle-calibre bullets against vehicles: 8 questions (open: Q-80)
 
 ### 1.1 Asked, no answer yet
 
@@ -664,6 +665,25 @@ Q-79  Set 58, left-overs of the shell job (asked 2026-11-30):
       direct mode HE 380 -> 349 with gravity fg 10 -> 8.434972, wp 4 -> 3.373988 (same
       range). The direct mode part is Claude's reading of "the skoda" as the whole gun.
       Rule file exception text updated; BALANCE 0zzl and CHANGES carry the note. CLOSED.
+Q-80  Set 59, asked 2026-11-30: rifle-calibre bullets against vehicles (from the audit, N-55).
+      Note: notes/robz-small-arms-vs-armour.md section 9. Claude's pick first in each line.
+      59.1  Which way: b  real plates on soft parts + a bullet branch in the scripts + rifle
+            calibre no longer wears truck bodies; a  script branch only, plates stay;
+            c  plates only (trucks would die in seconds, not advised).
+      59.2  Rifle hits on truck bodies: a  no wear at all (only 12 mm calibre and up wears
+            the body); b  keep the wear, but a worn-out body no longer loses the truck.
+      59.3  A bullet that goes through a truck engine stops it: a  5 times in 100;
+            b  10 in 100; c  never by chance, only by wear. (Today 30 in 100, with fire.)
+      59.4  MG 42 AP goes through 8 mm at every range past 150 m: a  let it fall to 4 mm
+            at 400 m; b  keep.
+      59.5  Tracks, raised from 6 mm to 15 / 20 / 30 mm in 1.31.0 (about 410 rows):
+            a  keep (close to real track steel); b  back to 6 mm.
+      59.6  MG tripod and DShK stand bodies, 10 mm: a  3 mm; b  keep.
+      59.7  Gun shields: a  the real value per gun (the Pak 40 shield is 4 mm, the real
+            one two spaced 4 mm plates); b  one value per preset as today.
+      59.8  Values of Sets 56 / 57 that followed the raised plates (GAZ-AA pedestal 8 mm,
+            Sd.Kfz. 251/16 flame shields 15 mm, DShK barrel 7 mm, AS.42 deck 15 mm):
+            a  redo them with 59.1; b  keep.
 ----------------------------------------------------------------------------------------------------------------
 
 ## 2. Decided, not built yet
@@ -2291,6 +2311,49 @@ N-55  Owner 2026-11-30: "the old robz damage script system was not setup to hand
       where armour was raised (table by unit), design options, a pilot on a copy for a
       truck, a half-track and a shielded gun. Note to come:
       notes/robz-small-arms-vs-armour.md. Questions to the owner follow the hand-back.
+      Job back 2026-11-30: note written (405 lines), nothing else in the mod changed, pilot
+      on a copy only (E:/arsenal-tmp/wave13/smallarms/). Seen by Claude: the note's format,
+      the engine calibre gate (eGameEntityArmor.cpp:156-157), the 30 in 100 roll in car.inc
+      {on pierce}. The rest is the job's reading [V agent] or [I] / [T] as tagged there.
+      What it found, in short:
+      - The statement holds for soft vehicles, but most of the extra plate is base-game
+        data RobZ kept (truck bodies 7 to 8 mm, engines 10, cabins and wheels 5; real sheet
+        about 1 to 2 mm). Only 21 of 1040 car rows are thicker than the base game.
+      - What RobZ changed: the rifle / MG table went from 5 mm at 50 m to 8 mm at 50 m and
+        reaches 250 m; the truck engine roll on any round that goes through went from 15
+        to 30 in 100 (engine breaks and burns, truck lost). The thick soft plates are what
+        keep rifles away from that roll.
+      - Clear RobZ raises: tracks 6 -> 15 / 20 / 30 mm (about 410 rows, new in 1.31.0),
+        MG tripod and DShK stand bodies 1 -> 10 mm, a few armoured car parts (raised.tsv).
+      - Scripts treat a bullet like a shell in most places (car.inc engine and fuel tank
+        rolls; tank family crew and engine rows; AI-owned units lose crew when a body
+        plate wears through). moto.inc and cannon.inc ignore bullets.
+      - The engine has a data-only gate: an area {threshold {pierce {calibre X}}} makes
+        rounds below that calibre add no wear. Rifles and MGs are 7.92, HMG 12, AT rifles
+        14 in the data.
+      - Odd points: AT rifles are tagged zenite, so car.inc treats them as 20 mm; every
+        DShK round is tagged incendiary; a plate at or below its area threshold breaks on
+        the first hit [I][T]; the Pak 40 shield is too thin (4 mm), not too thick.
+      - Pilot of option B on the copy (Blitz body 8 -> 4, engine 10 -> 6; Pak 40 shield
+        4 -> 8; bullet branch in car.inc; calibre 12 gate): lint unchanged (28 findings,
+        flag table 120 of 128). Not run in the game.
+      Asked as Set 59 (Q-80).
+N-56  Safety stage 2, packages W9 (open tops and hatches) and W7 (fire). Owner 2026-11-30,
+      asked "should I start the safety packages that do not wait on your blast test now?
+      a yes: fire and open tops (W7, W9) go now, crew injuries (W6) follow the Set 59
+      answer / b wait":
+      "A".
+      Job started 2026-11-30 (writes to the mod: tank.inc, NEW safety_open.inc and
+      safety_fire.inc, alert rows). Limits set by Claude in the brief, recorded as such:
+      - W9 needs W6 for its wounds and W6 is not built: every wound outcome goes through
+        one named call that W6 takes over later; until then a stand-in from what the mod
+        does to crew today. The stand-in is to be told to the owner at the hand-back.
+      - W7 needs the unit tags of W13 for the full version: built with the class fallback;
+        safetygen --write is not run.
+      - HELD: no blast size is changed anywhere. "The explosion grows with the load
+        carried" (W7) waits for W12, after the blast rework is in the main mod.
+      Still not built after this job: W6, W11, W12, W13; W8 and W10 are in the blast test
+      range only (N-50).
 ----------------------------------------------------------------------------------------------------------------
 
 ## 3. Built, not run in the game
@@ -2914,6 +2977,10 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
             close-up working views of the first batches (E:/arsenal-tmp/wave8/boxes/*/look); Claude's
             choice, told to the owner. Commit and push of the RobZ repo: Claude read "commit and push"
             as the RobZ repo only; the tools repo is not committed.
+2026-11-30  Owner asked "Was the blast system overhaul and safety system completed? What's our status
+            and direction". Answered: neither is complete (blast rework in the test range only;
+            safety W1 to W5 in the mod). To the follow-up question the owner answered "A": the
+            safety packages that do not wait on the blast range test start now (N-56).
 2026-11-30  Owner: "Remove the windows hidden attribute." Done: 796 files and folders in the mod tree
             carried it (a block of half-track and armoured car folders, shell.def), not only
             panhard_rom.def; all cleared. List: E:/arsenal-tmp/wave13/hidden-list-20261130.txt. The
