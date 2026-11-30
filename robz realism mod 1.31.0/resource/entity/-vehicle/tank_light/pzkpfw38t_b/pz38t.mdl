@@ -707,3 +707,14 @@
 		-0.680503	-4.24775	0.695313
 	}
 }
+; 2026-11-29 wave8 boxes (owner: "if they can stop an he shell or affect pen keep them"): new box cupola on bone turret, 12.4 x 12.4 x 4.33 units, sized on the RobZ mesh (commander cupola, pz38t_f.ext:89-93); thickness in the def; was: no volume
+{Volume "cupola"
+	{Box 12.4 12.4 4.33}
+	{Bone "turret"}
+	{Matrix34
+		1	0.0071	0
+		-0.0071	1	0.0015
+		0	-0.0015	1
+		-1.2909	2.5914	12.1879
+	}
+}

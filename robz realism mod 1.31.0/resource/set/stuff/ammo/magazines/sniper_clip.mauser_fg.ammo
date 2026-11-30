@@ -1,0 +1,11 @@
+{bullet	; 2026-11-30 owner: "50.1 a" - renamed from ammo/magazines/mauser_clip.mauser.mauser_rifle.fg.ammo
+	{tag "bullet stackable pierce rifle_fg mauser mauser_rifle fg"}	; 2026-11-30 owner: "50.1 a" - tag mauser_clip dropped so the plain clip line no longer counts it, mauser mauser_rifle fg kept for in-game loading
+	{inventory
+		{weight 10}
+		{block 10}
+		{size 1 1}
+		{fsm "belt"}
+	}
+	{mass 0.027}
+	{entity "rifle_cartridge_fg"}
+}

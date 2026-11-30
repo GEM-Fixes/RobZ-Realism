@@ -1,0 +1,23 @@
+{bullet	; 2026-11-30 owner: "50.2 a" - renamed from reactive/8cm_wurfgranate.ammo
+	{tag "small_deep_fx size_small small shell fg"}
+	{inventory
+		{size 4 1}
+		{weight 100}
+	}
+	{entity "8cm_wurfgranate_ammo"}
+	{mass 6.9}	; 2026-11-29 (owner: "3 handle ALL weapon and ammo masses to the best of your ability"): complete round, Wikipedia 8 cm Raketen-Vielfachwerfer: shell weight 6.9 kg [K]; was 20.3
+	{view "8cm_wurfgranate_ammo"
+		{tail "rocket_smoke_norm" "tail"}
+	}
+	{detonationThickness 1}
+	{applyProjectile}
+	; F ladder, blast rework 2026-11-30 (owner: "Begin implementing the now current version of the blast rework";
+	; F-long chosen, owner "A"): flat 0.006 to the core edge c 2.88 m, linear to 0 at 17.50 m.
+	; human.inc reads the kill chance from the energy (one shared table). Round mortar 81/82 mm family, nearest family by calibre [I].
+	; Listed first so its blast_hit comes before the strong layers of the same burst [I].
+	{damage blastwave
+		{energy 0.006}
+		{area 2.88 17.50}
+	}
+	("fg_minimum_f" args 3.2)	; 2026-11-29: 8 cm R-Sprgr 0.6 kg filler -> 3.2 (M-8 point of the rocket table, 3.78 x cube root of kg); was fg_rocket_medium 5.0, a copy of the Calliope	; was ("fg_minimum" args 3.2) (blast rework 2026-11-30)
+}

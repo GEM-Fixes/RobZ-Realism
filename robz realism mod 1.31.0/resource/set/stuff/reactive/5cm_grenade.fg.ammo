@@ -9,9 +9,14 @@
 	{view "5cm_grenade_type89"}
 	{detonationThickness 1}
 
+	; 2026-11-29 (owner: "yes", fragment inputs 21.1): Model 89 HE 0.141 kg (ww2sources JapaneseMortarsAndGrenadeDischargers1944; was 0.25) -> areas of the 82 mm O-832 (0.41 kg, fg_minimum 2.9) x cube root (0.141/0.41) = 0.70, as mortar60.us; was 1.0@3.0-6.0, no outer layer
 	{damage blastwave
-		{energy 1.0}
-		{area 3.0 6.0}
+		{energy 1.2}
+		{area 2.8 5.0}
+	}
+	{damage add blastwave
+		{energy 0.1}
+		{area 6.1 6.1}
 	}
 
 }

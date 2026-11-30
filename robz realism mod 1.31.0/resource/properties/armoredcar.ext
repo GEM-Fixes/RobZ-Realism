@@ -44,6 +44,25 @@ actor
 		disorder_time(1.2) order_time(2)
 	)
 )
+; 2026-11-30 owner: "44.2 down to tank settings" tank ladder rungs abm_low_v4 and abm_medium for car guns, same numbers as tank_unarmed.ext
+; abm_low_v4: calls "accuracy_by_motion"
+;   e.g. ("abm_low_v4")
+(define "abm_low_v4"
+	("accuracy_by_motion"
+		max_linear(7) accuracy_by_linear(0.3)
+		max_angular(4) accuracy_by_angular(0.4)
+		disorder_time(1.0) order_time(2.0)
+	)
+)
+; abm_medium: calls "accuracy_by_motion"
+;   e.g. ("abm_medium")
+(define "abm_medium"
+	("accuracy_by_motion"
+		max_linear(8) accuracy_by_linear(0.35)
+		max_angular(4) accuracy_by_angular(0.4)
+		disorder_time(1.0) order_time(2.0)
+	)
+)
 
 
 {hearingBias 4.5} ; in meters

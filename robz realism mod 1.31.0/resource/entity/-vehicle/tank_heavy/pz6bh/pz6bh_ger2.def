@@ -68,18 +68,25 @@
 	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): turret_drive, the internal 10 x 10 x 10 box of tank_unarmed.ext:252, falls in the turret area ("turret*")
 	;   and has no own thickness, so with the turret macro side at 0 it would read 0 on left and right;
 	;   it keeps the values it read before the split here (185 / 40 / 80 / 80 / 80 / 40); was the macro, no own block
-	{volume "turret_drive"
-		{thickness 80
-			{front	185}
-			{top	40}
-			{bottom	40}
-		}
-	}
+	; 2026-11-29 (owner, asked "The turret drive is an internal box that reads turret armour (up to 102). Set it to 0 like other internal modules?": "3.2 0"): turret_drive own slots 0, so it reads 0 like internal_components / transmission
+	;   (no own value, no area) wherever its turret area side is 0; was own 80, front 185, top 40, bottom 40
+	;   front / top / rear / bottom still read the turret area (185 / 40 / 80 / 40): the area wins over the own slot
+	;   (eGameEntityArmor.cpp:135-137) and is picked by the name "turret*" (:477-487); a def cannot make them 0
+	{volume "turret_drive"	{thickness 0}}	; was 80, front 185, top 40, bottom 40; internal part, owner 2026-11-29: "0 for now store otherwise"
 	; --- end Godny hitbox armor ---
 	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): turret side and body1 side and top args 0 so the own {thickness} slots above are used (eGameEntityArmor.cpp:135); turret right = turret front roof 40 [G] tiger2h.ext:82, turret side 80 [G] :80, body1 lower side 80 [G] :44; was turret(185 80 80 40) body_mm(150 80 80 40)
 	("armor_heavy_advanced" turret(185 0 80 40) body_mm(150 0 80 0) body2(150 80 80 40) body3(100 80 80 40))
-	; 2026-11-29 (owner: "The mantlet should assume the full thickness over both sections"; "Build the cast factor in but comment it"): mantlet takes the full thickness over both sections (owner 2026-11-29, so HEAT does not over perform): Gates of Hell base 110, full 200 [G] tiger2h.ext:96-102; entered 161.3 (cast: nominal 200 mm x 0.8063 (Gates of Hell cast-steel factor, tiger2h.ext:101) = 161.3); was 150
-	("armor_mantlet" t(161.3))
+; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"); "Build the cast factor in but comment it": mantlet,
+;   layered: mantlet 105.9 in front of turret 185 (owner 2026-11-29: "use layered plates");
+;   cast: nominal 110 mm x 0.9626 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 110, capped at 1; owner 2026-11-29 "As recommended") = 105.9,
+;   base [G] tiger2h.ext:96-102 (CastSteel :101;
+;   its face figure 200 is not used: the plate behind takes the shell next, eBullet.cpp:696-720, :893); was 161.3 (full-thickness rule, replaced)
+	("armor_mantlet" t(105.9))
+	; 2026-11-29 (owner: "move the mantlet to gun group , remove it from the spalling"): mantlet has a plate behind it
+	;   (turret front 185; model ray check E:/arsenal-tmp/wave6/mantlet/behind/), so it is part of the gun: the volume tag "mantlet_gun"
+	;   takes it out of the spall rows and the turret hit rows (tank.inc damage_process_bullet_hit); a pierce runs the mantlet = gun
+	;   branch only (damage_process_pierce); "-turret" drops a turret tag if one is set; was: counted as turret (BALANCE.md 0zq)
+	{volume "mantlet" {tags "-turret mantlet_gun"}}
 	("armor_engine"  t(40 80 80 40))
 	("ger_2-5x_sight")
 	("ger_5x_sight")
@@ -87,6 +94,10 @@
 
 
 	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"; "Spaced plates are their own thing"): skirts and fenders, own shield* volumes, 5 [G] tiger2h.ext:7,20-29; was 8
+	; 2026-11-29 wave7 boxes (owner: "5.1 if they can stop an he shell or affect pen keep them"): new volume "cupola" (a box on the turret
+	;   bone, added to the .mdl), the commander cupola; tag turret (study open point 5: a cupola hit counts as a turret hit);
+	;   the name falls in no armour area, so these own slots are what it reads. Source Gates of Hell tiger2h.ext:103-110: cupola 150, top 40, bottom 25, cast: 150 x 1 (capped) = 150.0, top 40 x 0.8506 = 34.0, bottom 25 x 0.8266 = 20.7 (cast formula (0.8063 - 0.0197) + 0.0016 x mm, capped at 1; owner 2026-11-29 "As recommended"); was: no volume
+	{volume "cupola" {tags "turret"} {thickness 150.0 {top 34.0} {bottom 20.7}}}
 	("shield" args 5)
 	{extender "shield"
 		{on}

@@ -11,28 +11,28 @@
 {"kv8_41" "KV-8"}
 ; -- group e14 --
 ; [changed] card "is2" cost 1800 lvl 1 | soldiers tankman x4, tankman2 | tags all sheavy 44 45 | units/rus/vehicles_44-45.set:108
-{"is2" "IS-2 mod. 1944"}
+{"is2" "IS-2 Mod. 1944"}
 ; -- group e3 --
 ; [new] card "t34_41" cost 360 lvl 1 | soldiers tankman x3, tankman2 | tags medium 43 42 41 | units/rus/vehicles_43.set:75
-{"t34_41" "T-34-76 mod. 1941"}
+{"t34_41" "T-34-76 Mod. 1941"}
 ; -- group e4 --
 ; [new] card "t34_42" cost 360 lvl 1 | soldiers tankman x3, tankman2 | tags medium 43 42 | units/rus/vehicles_43.set:76
-{"t34_42" "T-34-76 mod. 1942"}
+{"t34_42" "T-34-76 Mod. 1942"}
 ; -- group e10 --
 ; [new] card "kv1s" cost 625 lvl 1 | soldiers tankman x3, tankman2 | tags heavy 43 42 | units/rus/vehicles_43.set:83
 {"kv1s" "KV-1s"}
 ; -- group e14 --
 ; [new] card "is122" cost 1900 lvl 1 | soldiers tankman x3, tankman2 | tags heavy 43 | units/rus/vehicles_43.set:88
-{"is122" "IS-2 mod. 1943"}
+{"is122" "IS-2 Mod. 1943"}
 ; -- group e2 --
 ; [changed] card "t34_0" cost 450 lvl 1 | soldiers tankman_41 x3, tankman2_41 | tags medium 42 41 | units/rus/vehicles_42.set:70
-{"t34_0" "T-34-76 mod. 1940"}
+{"t34_0" "T-34-76 Mod. 1940"}
 ; -- group e8 --
 ; [new] card "kv1_41" cost 600 lvl 1 | soldiers tankman_41 x3, tankman2_41 | tags heavy 42 41 | units/rus/vehicles_42.set:76
-{"kv1_41" "KV-1 mod. 1940"}
+{"kv1_41" "KV-1 Mod. 1940"}
 ; [new] card "kv1_42" cost 700 lvl 1 | tags heavy 42 | units/rus/vehicles_42.set | year split of the rounds audit 2026-11-29
 {"kv1_42" "KV-1"}
 ; [new] card "kv1s_42" cost 700 lvl 1 | tags heavy 42 | units/rus/vehicles_42.set | year split of the rounds audit 2026-11-29
 {"kv1s_42" "KV-1s"}
 ; [new] card "is2_44" cost 1800 lvl 1 | tags sheavy 44 | units/rus/vehicles_44-45.set | year split of the rounds audit 2026-11-29
-{"is2_44" "IS-2 mod. 1944"}
+{"is2_44" "IS-2 Mod. 1944"}

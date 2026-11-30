@@ -8,13 +8,13 @@
 {"ss-ki_single" "SS-Ki"}
 ; -- group b5 --
 ; [changed] card "isuzutx40art" cost 300 lvl 1 | soldiers vehicle_supporter x2 | tags all supply 42 43 44 45 | units/jap/vehicles_all.set:15
-{"isuzutx40art" "Isuzu Heavy ammo truck"}
+{"isuzutx40art" "Isuzu Heavy Ammo Truck"}
 ; -- group b7 --
 ; [new] card "ammo_box_jap_inf" cost 30 lvl 1 | soldiers vehicle_supporter x2 | tags all 39 40 41 42 43 44 45 | units/jap/vehicles_all.set:17
-{"ammo_box_jap_inf" "Infantry ammunition crate (Japan)"}
+{"ammo_box_jap_inf" "Infantry Ammunition Crate (Japan)"}
 ; -- group b8 --
 ; [new] card "ammo_box_jap_art" cost 75 lvl 1 | soldiers vehicle_supporter x2 | tags all 39 40 41 42 43 44 45 | units/jap/vehicles_all.set:18
-{"ammo_box_jap_art" "Heavy ammunition crate (Japan)"}
+{"ammo_box_jap_art" "Heavy Ammunition Crate (Japan)"}
 ; -- group b9 --
 ; [new] card "ammo_box_jap_special" cost 150 lvl 1 | soldiers vehicle_supporter x2 | tags all 39 40 41 42 43 44 45 | units/jap/vehicles_all.set:19
-{"ammo_box_jap_special" "Special-shell ammunition crate (Japan)"}
+{"ammo_box_jap_special" "Special-Shell Ammunition Crate (Japan)"}

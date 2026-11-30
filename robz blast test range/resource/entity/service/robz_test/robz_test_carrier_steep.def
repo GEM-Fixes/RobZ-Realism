@@ -1,0 +1,19 @@
+; robz_test_carrier_steep.def: TEST ONLY T2 carrier (owner 30.3 "build the test set", 2026-11-29). No stuff; its ground_hit spawns the pointer.
+{game_entity
+	{extension "/properties/piece.ext"}	; basis bone only, as the slicer pieces
+	{simulation {able 1} {state 1}}
+	{constrain none}
+	{obstacleID "nothing"}
+	{collider "stuff"}	; reused, no new collider name
+	{simulatorId "grenade"}
+	{volume "body"
+		{sphere 0.1}
+		{able clear {contact 1} {contact_ground 1}}
+		{bone "basis"}
+		{material "dummy"}
+	}
+	{body
+		{proper body}
+		{permit body}
+	}
+}

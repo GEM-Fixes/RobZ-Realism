@@ -1,0 +1,35 @@
+{from "pattern fg"
+	{tag "ammo small stackable size_minimum"}
+	{inventory
+		{weight 25}
+		{size 3 1}
+		{block 5}
+	}
+	{mass 0.65}	; 2026-11-29 (owner: "Correct wrong shell masses"): complete round, GoH base shell/bulletger_30_auto.he; was 1.2
+	{entity "shell_fg_37_flak36"}
+	; F ladder, blast rework 2026-11-30 (owner: "Begin implementing the now current version of the blast rework";
+	; F-long chosen, owner "A"): flat 0.006 to the core edge c 0.79 m, linear to 0 at 2.03 m.
+	; 20-30 mm core 2026-11-30 (owner: "Give 20mm itd own sure kill zone based on those around it"):
+	; c fitted on the rounds around it and capped at 0.49 x R (fcore.js); rz kept as without a core.
+	; human.inc reads the kill chance from the energy (one shared table). Round 20 mm family, nearest family by calibre [I].
+	; Listed first so its blast_hit comes before the strong layers of the same burst [I].
+	{damage blastwave
+		{energy 0.006}
+		{area 0.79 2.03}
+	}
+	{damage add blastwave
+		{energy 1.1}
+		{area 0.2 0.35}
+	}
+	{damage add blastwave
+		{energy 0.2}
+		{area 2.3 3.8}
+	}
+	{trace
+		{view "/texture/fx/trace_apcr"
+			{ScaleY 0.35}
+			{Light 2}
+		}
+		{length 14}
+	}
+}

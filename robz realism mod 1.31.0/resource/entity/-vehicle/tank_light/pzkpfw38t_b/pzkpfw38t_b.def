@@ -12,12 +12,36 @@
 		{digit_folder "ger2"}
 	}
 
-	("vol_body_part_lower" name(body1))
-	("vol_body_part_lower" name(body2))
-	("vol_body_part_lower" name(body3))
-	("vol_body_part_lower" name(body4))
+	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): body1 = superstructure, top and bottom
+	;   now own (body top side 0): roof 8, inner floor 8, [G] Gates of Hell pz38t_a.ext:38-39 (body2 top 8, bottom 8); was 8 / 8 (body area)
+	{volume "body1" {tags "body"} {component "body"} {thickness 15 {top 8} {bottom 8}}}
+	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): body2 = lower hull. Glacis (74 deg)
+	;   re-tagged front -> top (body2.vol tris 0,1, form b): 12, [G] Gates of Hell pz38t_a.ext:30 (body1 top "Glacis"); was 30 (front slot).
+	;   Belly front (71 deg) re-tagged front -> bottom (tris 8,9): 8, belly 8, [G] Gates of Hell pz38t_a.ext:32; was 30 / 8.
+	;   The hull top under the superstructure and engine deck (inner face) reads the 12 of the glacis; was 8
+	{volume "body2" {tags "body"} {component "body"} {thickness 15 {top 12} {bottom 8}}}
+	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): body3, body4 are not in pz38t.mdl;
+	;   own top / bottom 8 (what they read before) so none reads 0 under the zeroed body top side; was 8 (body area)
+	{volume "body3" {tags "body"} {component "body"} {thickness 15 {top 8} {bottom 8}}}
+	{volume "body4" {tags "body"} {component "body"} {thickness 15 {top 8} {bottom 8}}}
+	; 2026-11-29 wave8 boxes (owner: "if they can stop an he shell or affect pen keep them"): new volume "cupola" (a box on the turret bone, added
+	;   to pz38t.mdl), the commander cupola; tag turret (owner: "yes" (a new cupola box counts as turret)); the name falls in no armour area,
+	;   so these own slots are what it reads. Gates of Hell pz38t_a.ext:83-87 cupola 15, top 8 (same in pz38t_f.ext:89-93),
+	;   rolled (no CastSteel line), taken as they are; was: no volume
+	{volume "cupola" {tags "turret"} {thickness 15 {top 8}}}
 
-	("armor_light" turret(25 15 15 10) body(30 15 15 8))
+	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): nose and superstructure front 25,
+	;   [G] Gates of Hell pz38t_a.ext:29, :37; was 30. Sides 15 :28, :36 (base); hull rear 15 (engine1 base :43); body top side 0 (own
+	;   top / bottom on body1, body2 above). Turret roof 8, [G] Gates of Hell pz38t_a.ext:59, :65, :73; was 10. Turret front 25 :58, side 15,
+	;   rear 15 (turret2 base :71) kept
+	;   version note: figures from the Gates of Hell 38(t) Ausf A (pz38t_a.ext, same plates as the Ausf B); its
+	;   Ausf F (pz38t_f.ext:28-82) has front 50 (25+25), upper side 30, turret front 50, roof 12 (later version)
+	("armor_light" turret(25 15 15 8) body(25 15 15 0))
+	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): engine compartment, front (inner
+	;   bulkhead) 8, sides 15, rear 15, deck 10 (also the floor under it), [G] Gates of Hell pz38t_a.ext:42-55 (engine1, engine2);
+	;   was 12 on every side (armor_light en(12)). Same-named setting: only the thickness is replaced
+	;   (eGameEntityArmor.cpp:314-329), the threshold and durability of armor_tank stay
+	("armor_engine" t(8 15 15 10))
 
 	("crew_4_human_extended")
 	("seat_4_human")
@@ -119,7 +143,16 @@
 	{Volume "gun"
 	}
 	{Volume "mantlet"
+		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): mantlet 25, [G] Gates of Hell pz38t_a.ext:77-82
+		;   (mantlet1, mantlet2, one figure; the 25 mm turret front plate sits behind it, not added); was none (read 0)
+		; layered: mantlet 25 in front of turret 25 (owner 2026-11-29: "use layered plates")
+		{thickness 25}
 	}
+	; 2026-11-29 (owner: "move the mantlet to gun group , remove it from the spalling"): mantlet has a plate behind it
+	;   (turret front 25; model ray check E:/arsenal-tmp/wave6/mantlet/behind/), so it is part of the gun: the volume tag "mantlet_gun"
+	;   takes it out of the spall rows and the turret hit rows (tank.inc damage_process_bullet_hit); a pierce runs the mantlet = gun
+	;   branch only (damage_process_pierce); "-turret" drops a turret tag if one is set; was: counted as turret (BALANCE.md 0zq)
+	{volume "mantlet" {tags "-turret mantlet_gun"}}
 	{Volume "turret"
 	}
 }

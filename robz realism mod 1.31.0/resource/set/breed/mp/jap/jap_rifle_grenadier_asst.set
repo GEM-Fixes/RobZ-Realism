@@ -1,0 +1,21 @@
+(include "/set/breed/breed_macros.inc")
+{breed
+	("breed_look" skin(jap_army_rifle) portrait(jap_soldier2) icon(rifleman) priority(1) nation(jap))
+	("breed_armor" head(jap_army_helmet6))
+	{perks
+		("soldier_rifle_3" rocket(1) body(hardy) sight(soldier))
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("rifle_type99rifle")
+		{item "ammo type99_mag" 30}
+		{item "ammo rifle_grenade_at" 6}	; 2026-11-29 cardfix pass2, owner: "it should just be rifle men, riflegrenadiers, and the rifle grenadier assts. I dont know the specifics" - was copy of jap_rifle.set + 6 spare AT rifle grenades for the grenadier [I]
+		{item "bandage" 5}
+		("give" item(grenade type97) count(1))
+		;{item "grenade type3at" 1}
+		{item "sandbag_kit" 1}
+		("give" item(mine antipersonnel) count(2))
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

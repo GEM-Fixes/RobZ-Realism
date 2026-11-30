@@ -1,0 +1,25 @@
+{from "pattern fg"
+	{tag "size_small"}
+	{inventory
+		{size 5 1}
+	}
+	; F ladder, blast rework 2026-11-30 (owner: "Begin implementing the now current version of the blast rework";
+	; F-long chosen, owner "A"): flat 0.006 to the core edge c 2.98 m, linear to 0 at 17.47 m.
+	; human.inc reads the kill chance from the energy (one shared table). Round 75 mm M48.
+	; Listed first so its blast_hit comes before the strong layers of the same burst [I].
+	{damage blastwave
+		{energy 0.006}
+		{area 2.98 17.47}
+	}
+	("fg_minimum_f" args 3.5)	; was ("fg_minimum" args 3.5) (blast rework 2026-11-30)
+	;("ger_he" args 0.78)
+	{mass 5.71}	; 2026-11-29 (owner: "Correct wrong shell masses"): complete round, GoH base shell/bulletger_75_l24.he; was 12
+	{entity "shell_fg_75kwk37"}
+	{trace
+		{view "/texture/fx/trace"
+			{Light 0}
+			{ScaleY 0}
+		}
+		{length 0}
+	}
+}

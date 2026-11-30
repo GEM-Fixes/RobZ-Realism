@@ -717,3 +717,25 @@
 	{Bone "engine"}
 	{Position 4.0	0.0	-4.6}
 }
+; 2026-11-29 wave8 boxes allied (owner: "keep the shields" / "Gates of Hell is taken as right"): new box armor1 on bone body, 46.1 x 1.2 x 6.07 units, sized on the RobZ mesh: left engine-deck side plate, an oriented box on the sloped face of body6 (face (y -22.57, z 27.20) .. (y -20.28, z 30.27), 37 deg from vertical), outer face 0.2 outside body6, 1.0 inside, z 25.4 .. 30.27, x -52.35 .. -6.25; Gates of Hell cromwell6.ext:115-121 / cromwell7.ext:123-129 armor1 25, front 14, bottom 32; thickness in the def; was: no volume
+{Volume "armor1"
+	{Box 46.1 1.2 6.07}
+	{Bone "body"}
+	{Matrix34
+		1	0	0
+		0	0.802	0.598
+		0	-0.598	0.802
+		-29.4071	21.2801	8.4617
+	}
+}
+; 2026-11-29 wave8 boxes allied (owner: "keep the shields" / "Gates of Hell is taken as right"): new box armor2 on bone body, 46.1 x 1.2 x 6.07 units, sized on the RobZ mesh: right engine-deck side plate, mirror of armor1 about body6's own centre line (y -0.295); Gates of Hell cromwell6.ext:122-128 / cromwell7.ext:130-136 armor2 25, front 14, bottom 32; thickness in the def; was: no volume
+{Volume "armor2"
+	{Box 46.1 1.2 6.07}
+	{Bone "body"}
+	{Matrix34
+		1	0	0
+		0	0.802	-0.598
+		0	0.598	0.802
+		-29.4071	-21.6799	8.4617
+	}
+}

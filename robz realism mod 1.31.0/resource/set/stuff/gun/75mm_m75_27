@@ -20,4 +20,13 @@
 
 
 	("accuracy_medium")
+	{parameters "shrapnel"	; granata a pallette, fixed time fuze: bursts at 89.17 m game, zone ends at 180 m = HE range 180 - nothing raised (shrapnel build 2026-11-29).
+		{range 180 180}	; = this gun's HE {parameters "fg"} range: no range raised 2026-11-29
+		{speed 502}	; = this gun's HE speed 2026-11-29
+		{gravity 1.5}	; = this gun's HE gravity (range_short); was 10, a shrapnel build error fixed 2026-11-29 (KT-28 follow-up); the carrier keeps this arc
+		{healthDamage 500}	; the man the head itself strikes dies, as the canister round 2026-11-29
+		{projectileDamage 3}	; head pierce, mm: the 76 mm canister ball pierce (owner S8 "use the penetration you made for the canister balls") 2026-11-29
+		{projectileDamageTable {0 3} {16 2} {32 1}}	; as the 76 mm canister block (study 9.3 real 0 / 50 / 100 m x k) 2026-11-29
+		{bullet_view "howitzer_shell" {tail "shrapnel_tail_75ita" "basis"}}	; the tail fx emits shrapnel_carrier_75ita 2026-11-29
+	}
 }

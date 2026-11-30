@@ -1006,3 +1006,21 @@
 		1.23474	0	7.12371
 	}
 }
+; 2026-11-29 wave8 boxes (owner: "if they can stop an he shell or affect pen keep them"): new box cupola on bone turret, 13.4 x 13.4 x 5.7 units, sized on the RobZ mesh (commander cupola; Gates of Hell panzer3m.ext:82-86 cupola 50, top 10); thickness in the def; was: no volume
+{Volume "cupola"
+	{Box 13.4 13.4 5.7}
+	{Bone "turret"}
+	{Position -8.911	0	15.5842}
+}
+; 2026-11-29 wave8 boxes (owner: "if they can stop an he shell or affect pen keep them"): new box zip1 on bone turret, 13.8 x 18.7 x 8.46 units, sized on the RobZ mesh (turret stowage bin; Gates of Hell panzer3m.ext:87-89 basket 5); thickness in the def; was: no volume
+{Volume "zip1"
+	{Box 13.8 18.7 8.46}
+	{Bone "turret"}
+	{Position -20.071	0	8.7142}
+}
+; 2026-11-29 wave8 boxes (owner: "if they can stop an he shell or affect pen keep them"): new box detail6 on bone detail6, 35 x 1.02 x 7 units, copied from pz3n.mdl Volume detail6 (Box 35.0 1.02 7.0, Bone detail6, Position 0 -0.6 0); the bone detail6 is the same in both models (nose spare track over its mesh detail6.ply; Gates of Hell panzer3m.ext:13 shield_track shield4 20, half value 10 in the def); was: mesh, no volume
+{Volume "detail6"
+	{Box 35 1.02 7}
+	{Bone "detail6"}
+	{Position 0	-0.6	0}
+}

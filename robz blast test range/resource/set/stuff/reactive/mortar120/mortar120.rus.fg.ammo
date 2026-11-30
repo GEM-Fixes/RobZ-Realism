@@ -1,0 +1,21 @@
+{bullet
+	{tag "size_small small shell fg shell_big_mortar"}
+	{inventory
+		{size 3 1}
+		{weight 70}
+	}	{mass 16}	; 2026-11-29 (owner: "Correct wrong shell masses"): complete round, GoH base mortar/mortarrus_120.he; was 2
+	{entity "ammo_mortar120_f843"}
+	{view "ammo_mortar120_f843"}
+	{detonationThickness 1}
+
+	; F ladder, blast rework 2026-11-30 (owner: "Begin implementing the now current version of the blast rework";
+	; F-long chosen, owner "A"): flat 0.006 to the core edge c 5.56 m, linear to 0 at 30.05 m.
+	; human.inc reads the kill chance from the energy (one shared table). Round mortar 120 mm.
+	; Listed first so its blast_hit comes before the strong layers of the same burst [I].
+	{damage blastwave
+		{energy 0.006}
+		{area 5.56 30.05}
+	}
+	("fg_medium_v3_f" args 6.8)	; 2026-11-29: F-843 2.789 kg (GoH; sources 2.68-3.0) -> 6.85 on the fg_medium line, = 12 cm Wgr 42 (6.8); was 7.7 (the table's 3.9 kg)	; was ("fg_medium_v3" args 6.8) (blast rework 2026-11-30)
+
+}

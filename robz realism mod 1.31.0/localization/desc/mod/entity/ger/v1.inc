@@ -17,16 +17,16 @@
 {"np_sdkfz8_single" "SdKfz 8"}
 ; -- group b8 --
 ; [changed] card "blitz3_6art" cost 300 lvl 1 | soldiers vehicle_supporter x2 | tags 44 45 43 42 41 | units/ger/vehicles_44.set:13 | also under ger_ss/v1; cards blitz3_6art, blitz3_6art_ss(ger_ss)
-{"blitz3_6art" "Opel Blitz 3.6 Heavy ammo truck"}
+{"blitz3_6art" "Opel Blitz 3.6 Heavy Ammo Truck"}
 ; -- group b10 --
 ; [new] card "ammo_box_ger_inf" cost 30 lvl 1 | soldiers vehicle_supporter x2 | tags 44 45 43 42 41 | units/ger/vehicles_44.set:16 | also under ger_ss/v1, ger2/v1; cards ammo_box_ger_inf, ammo_box_ger_inf_ss(ger_ss), ammo_box_ger_inf_ger2
-{"ammo_box_ger_inf" "Infantry ammunition crate (German)"}
+{"ammo_box_ger_inf" "Infantry Ammunition Crate (German)"}
 ; -- group b12 --
 ; [new] card "ammo_box_ger_special" cost 150 lvl 1 | soldiers vehicle_supporter x2 | tags 44 45 43 42 41 | units/ger/vehicles_44.set:18 | also under ger_ss/v1, ger2/v1; cards ammo_box_ger_special, ammo_box_ger_special_ss(ger_ss), ammo_box_ger_special_ger2
-{"ammo_box_ger_special" "Special-shell ammunition crate (German)"}
+{"ammo_box_ger_special" "Special-Shell Ammunition Crate (German)"}
 ; -- group a1 --
 ; [changed] card "blitz3_6inf" cost 50 lvl 1 | soldiers vehicle_supporter x2 | tags inf_only | units/ger/vehicles_45.set:9
-{"blitz3_6inf" "Opel Blitz 3.6 Infantry ammo truck"}
+{"blitz3_6inf" "Opel Blitz 3.6 Infantry Ammo Truck"}
 ; -- group b1 --
 ; [new] card "r12_34" cost 100 lvl 1 | soldiers vehicle_supporter x2 | tags 45 43 42 41 | units/ger/vehicles_45.set:16 | also under ger_ss/v1; cards r12_34, r12_34_ss(ger_ss)
 {"r12_34" "BMW R12 'MG-34'"}

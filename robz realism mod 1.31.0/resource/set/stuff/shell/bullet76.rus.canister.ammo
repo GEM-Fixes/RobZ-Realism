@@ -1,5 +1,7 @@
 ; bullet76.rus.canister.ammo: Soviet Shch-350 canister, 76 mm (round UShch-354, 549 lead balls) (canister build 2026-11-29).
 ; Item "bullet76 rus canister"; the fillings "bullet76 rus" of the ZiS-3, F-32, F-34, L-11 (and ZiS-5 by {from}) take it.
+; Set 32 2026-11-29: owner 32.1 "drop canister off of it" (M1943), 32.2 "drop the zis then" (ZiS-3): the ZiS-3 has no canister block and no canister load now; its filling still takes the item, so a supply zone
+;   can still hand it canister (eSupplyZoneExtender.cpp:330-335, matched by filling tags) [I, open item].
 ; Range, speed, pierce and the carrier tail are in each gun's {parameters "canister"} block.
 {bullet
 	{tag "ammo small stackable shell_minimum"}	; as bullet37.canister.ammo

@@ -16,9 +16,9 @@
 ; [new] card "static_defence_hero(axis_minor)" cost 10 lvl 1 | soldiers axm_rom_vehicle_supporter x10 | vehicles resita x2, bredasafat77_stan x2, sgrw_42 | tags all hero 44 45 | units/axis_minor/vehicles.set:145
 {"static_defence_hero(axis_minor)" "Static Defence"}
 ; [new] card "veteran_m9053_hero(axis_minor)" cost 8 lvl 1 | soldiers axm_ita_vettankman x3, axm_ita_vettankcommander | vehicles m9053_vet | tags all hero 44 45 | units/axis_minor/vehicles.set:147 | copy of m9053_vet (with crew)
-{"veteran_m9053_hero(axis_minor)" "Veteran m9053"}
+{"veteran_m9053_hero(axis_minor)" "Veteran M9053"}
 ; [new] card "m149_hero(axis_minor)" cost 8 lvl 1 | soldiers axm_ita_tankman x3, axm_ita_tankcommander | vehicles m149_vet | tags all hero 44 45 | units/axis_minor/vehicles.set:150 | copy of m149_vet (with crew)
-{"m149_hero(axis_minor)" "m149"}
+{"m149_hero(axis_minor)" "Veteran Semovente Da 149/40"}
 ; -- button hero, group h14 --
 ; [new] card "hungarian_tiger_ace_hero(axis_minor)" cost 16 lvl 1 | soldiers axm_hun_elite_tankman x4, axm_hun_elite_tankcommander | vehicles pz6e_ace | tags all hero 44 45 | units/axis_minor/vehicles.set:152 | copy of pz6e_ace (with crew)
 {"hungarian_tiger_ace_hero(axis_minor)" "Hungarian Tiger Ace"}

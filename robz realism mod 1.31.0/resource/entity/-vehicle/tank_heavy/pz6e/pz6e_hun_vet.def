@@ -7,28 +7,57 @@
 	{extender "enumerator"
 		{digit_folder "ger"}
 	}
-	("vol_body_part" name(body1))
-	("vol_body_part" name(body2))
-	("vol_body_part" name(body3))
+	; 2026-11-29 (owner: "40.1 approved", armour split; "Assume goh is right"): each hull volume gets the real Tiger I E plates, the same
+	;   figures as pz6e / pz6e_hungarian (T-12, Gates of Hell tiger1e.ext:41-79); this model (pz6e_hun.mdl) has its own 3 hull
+	;   volumes. The macro top / bottom value is 0 below, so the own top and bottom here are read (eGameEntityArmor.cpp:135-137).
+	;   Inner walls (against another volume) are 0.1. Hungarian Tiger E = German Tiger E plates (no Hungarian change known).
+	;   body1 superstructure: driver plate 102, upper side 82 (macro), roof 26, floor over the tracks 25, rear inner 0.1;
+	;   was no own value, read 100 / 80 / 80 / 25 / 25
+	{Volume "body1" {tags "body"} {component "body"} {thickness 82 {front 102} {rear 0.1} {top 26} {bottom 25}}}
+	;   body2 upper hull between the tracks: glacis 62 (front slot, the plate ahead of the driver plate), lower side 62,
+	;   lower rear 82 (macro); top and bottom inner 0.1; was no own value, read 60 / 80 / 80 / 25 / 25
+	{Volume "body2" {tags "body"} {component "body"} {thickness 62 {front 62} {rear 82} {top 0.1} {bottom 0.1}}}
+	;   body3 lower hull: nose plate 102, lower side 62, lower rear 82 (macro), belly 25, top inner 0.1;
+	;   was no own value, read 100 / 80 / 80 / 25 / 25
+	{Volume "body3" {tags "body"} {component "body"} {thickness 62 {front 102} {rear 82} {top 0.1} {bottom 25}}}
 	("vol_gun_part" name(gun))
 	{Volume "mantlet"
 		{tags "mantlet"}
 		{component "mantlet"}
 	}
-	("vol_turret_part" name(turret1))
-	("vol_turret_part" name(turret2))
+	; 2026-11-29 (owner: "40.1 approved", armour split; "Assume goh is right"): turret1 roof 40 (tiger1e.ext:75, late E roof, as pz6e), floor 25;
+	;   front 100, sides and rear 82 from the macro; was no own value, read 25 / 25
+	{Volume "turret1" {tags "turret"} {component "turret"} {thickness 82 {top 40} {bottom 25}}}
+	;   turret2 is the turret stowage bin (Gates of Hell tiger1e.ext:97 basket 5), but it carries the turret tag and component:
+	;   it keeps the turret values it read (front 100, sides 82, rear 82, top / bottom 25), owner to decide (see records)
+	{Volume "turret2" {tags "turret"} {component "turret"} {thickness 82 {top 25} {bottom 25}}}
 	{volume "engine"
 		{tags "engine"}
 		{component "engine"}
+		; 2026-11-29 (owner: "40.1 approved", armour split; "Assume goh is right"): engine bay (outer volume on this model): deck 26 (tiger1e.ext:68),
+		;   floor over the tracks 25; front (firewall) 10, sides 82, rear 82 from the macro; was no own value, read 25 / 25
+		{thickness 82 {top 26} {bottom 25}}
 	}
 	{Volume "trackleft"
 	}
 	{Volume "trackright"
 	}
-	("armor_heavy_advanced" turret(100 80 80 25) body_mm(100 80 80 25) body2(60 80 80 25) body3(100 80 80 25))
-	("armor_engine"  t(10 80 80 25))
-	("armor_mantlet" t(120))
-	("shield" args 8)
+	; 2026-11-29 (owner: "40.1 approved", armour split; "Assume goh is right"): macro values front / sides / rear from tiger1e.ext:41-79 (T-12 figures),
+	;   top 0 so each volume own top and bottom above are read; body_mm rear 0 (inner wall, own 0.1);
+	;   was turret(100 80 80 25) body_mm(100 80 80 25) body2(60 80 80 25) body3(100 80 80 25), engine t(10 80 80 25)
+	("armor_heavy_advanced" turret(100 82 82 0) body_mm(102 82 0 0) body2(62 62 82 0) body3(102 62 82 0))
+	("armor_engine"  t(10 82 82 0))
+	; 2026-11-29 (owner: "yes", Hungarian Tiger E in line with the other Tiger E defs; "Assume goh is right", "Build the cast factor in but comment it"): mantlet
+	;   cast: nominal 130 mm x 0.9946 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 130, capped at 1; owner 2026-11-29 "As recommended") = 129.3
+	;   source tiger1e.ext:82-83 (one mantlet figure, 130), the value pz6e.def carries; was 120
+	("armor_mantlet" t(129.3))
+	; 2026-11-29 (owner: "move the mantlet to gun group , remove it from the spalling"): mantlet has a plate behind it
+	;   (turret1 front 100; model ray check E:/arsenal-tmp/wave6/mantlet/behind/), so it is part of the gun: the volume tag "mantlet_gun"
+	;   takes it out of the spall rows and the turret hit rows (tank.inc damage_process_bullet_hit); a pierce runs the mantlet = gun
+	;   branch only (damage_process_pierce); "-turret" drops a turret tag if one is set; was: counted as turret (BALANCE.md 0zq)
+	{volume "mantlet" {tags "-turret mantlet_gun"}}
+	; 2026-11-29 (owner: "40.1 approved", armour split; "Assume goh is right"): mud guards 4 (tiger1e.ext:7 "mud guards 4mm", as pz6e); was 8
+	("shield" args 4)
 	{extender "shield"
 		{on}
 	}

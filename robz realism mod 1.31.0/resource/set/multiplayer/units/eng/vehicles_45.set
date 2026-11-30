@@ -68,7 +68,7 @@
 ("unit_tank" side(eng) name(mk7_43) breed1(tankman) breed2(tankman2) crew1(2) crew2(1) charge(10) tags(all 43 44 45) group(d1) button(v3) score(230) weight(0) points(5) level(1) cost(230) fore(-31.0))	;320sec	; mk7_43: 2-pdr APCBC + HE from 1943 (rounds audit N5, GoH late war) 2026-11-29
 ("unit_tank" side(eng) name(humber) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(10) tags(all 43 44 45) group(d2) button(v3) score(240) weight(0) points(5) level(1) cost(240) fore(-37.0))	;380sec
 ("unit_tank" side(eng) name(mk2daimler_43) breed1(tankman) breed2(tankman2) crew1(2) crew2(1) charge(10) tags(all 43 44 45) group(d3) button(v3) score(240) weight(0) points(5) level(1) cost(240) fore(-41.0))	;420sec	; mk2daimler_43: 2-pdr APCBC + HE from 1943 (rounds audit N5, GoH late war) 2026-11-29
-("unit_tank" side(eng) name(mk2daimler_lj) breed1(tankman) breed2(tankman2) crew1(2) crew2(1) charge(10) tags(all 44 45) group(d3) button(v3) score(250) weight(0) points(5) level(1) cost(250) fore(-41.0))	;420sec	; mk2daimler_lj: Littlejohn APSV only, 1944-45; cost 240 of mk2daimler_43 +10 (AT punch, no HE) (rounds audit) 2026-11-29
+("unit_tank" side(eng) name(mk2daimler_lj) breed1(tankman) breed2(tankman2) crew1(2) crew2(1) charge(10) tags(all 44 45) group(d3) button(v3) score(300) weight(0) points(5) level(1) cost(300) fore(-41.0))	;420sec	; mk2daimler_lj: Littlejohn APSV only, 1944-45; 2026-11-29 (owner "match its price to staghound 1"): cost 300 = staghound (Staghound I) in this list; was 250 (mk2daimler_43 240 +10)
 ("unit_tank" side(eng) name(staghound) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(10) tags(all 42 43 44 45) group(d31) button(v3) score(300) weight(0) points(5) level(1) cost(300) fore(-41.0))	;420sec
 ("unit_tank" side(eng) name(staghound_mk3) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(10) tags(all 45) group(d32) button(v3) score(350) weight(0) points(5) level(1) cost(350) fore(-45.0))	;460sec
 ; [removed - unit not in 1.30.10] {"cruisermk1"       ("v" c(10) t(all) 		s(eng) n1(3) n2(1) g(d4) sc(16.00) b(v3) cw(0) cp(5)) {level 1} {cost 320} {fore -45.0}}	;460sec
@@ -132,14 +132,14 @@
 
 ;{price {rule hero_squad} {paid "sp"} {cost 1} {add "truck"} {add_price 16} {members 114}}
 ("unit_vehicle_members_sided" side(eng) name(royal_engineers_hero) vehicle1(dodge) member1(saper2:3) member2(saper3:3) charge(120) tags(all hero 41 42 43 44 45) group(h1) button(hero) level(1) cost(1.0) fore(-0.5))
-("unit_vehicle_members_sided" side(eng) name(universal_carrier_wasp_hero) vehicle1(wasp) member1(vehicle_supporter:2) member2(saper3:0) charge(120) tags(all hero 41 42 43 44 45) group(h2) button(hero) level(1) cost(2.0) fore(-0.5))
+("unit_vehicle_members_sided_vehicles1_members1" side(eng) name(universal_carrier_wasp_hero) vehicle1(wasp) member1(vehicle_supporter:2) charge(120) tags(all hero 41 42 43 44 45) group(h2) button(hero) level(1) cost(2.0) fore(-0.5))	; 2026-11-29 cardfix pass2, owner: "wasp should just have to the two tank crew" - was unit_vehicle_members_sided ... member2(saper3:0) (count 0)
 
 ("unit_vehicle_members_sided" side(eng) name(staghound_mk_iii_hero) vehicle1(staghound_e1) member1(tankman:3) member2(tankman2:1) charge(300) tags(all hero 44 45) group(h22) button(hero) level(1) cost(4.0) fore(-0.5))
 ; [removed - unit not in 1.30.10] {"heronew3_eng"	    ("v1" c(600) c1(m4a4_tulip)	t(all hero 45) s(eng) n1(tankman:4) n2(tankman2:1) g(h5) b(hero)) {level 1} {cost 5.0} {fore -0.5}}
 ("unit_vehicle_members_sided" side(eng) name(cromwell_mk_vi_hero) vehicle1(cromwell_mk_vi) member1(tankman:3) member2(tankman2:1) charge(480) tags(all hero 44 45) group(h23) button(hero) level(1) cost(4.0) fore(-0.5))
 ("unit_vehicle_members_sided" side(eng) name(churchill_avre_hero) vehicle1(churchill_avre) member1(tankman:3) member2(tankman2:1) charge(720) tags(all hero 44 45) group(h7) button(hero) level(1) cost(5.0) fore(-0.5))
 ;{price {rule hero_squad} {paid "sp"} {cost 6} {members 666.36} {note "no breed file, not in the sum: eng/para5"}}
-("squad_5" side(eng) name(paratrooper_platoon_hero) member1(para_cpl:3) member2(para_2ic:3) member3(para2:9) member4(para4:12) member5(para5:3) charge(330) tags(all hero 40 41 42 43 44 45) group(h3) button(hero) level(1) cost(6) fore(-0.5))
+("squad_5" side(eng) name(paratrooper_platoon_hero) member1(para_cpl:4) member2(para_2ic:3) member3(para2:4) member4(para4:20) member5(para_mortar:3) charge(330) tags(all hero 40 41 42 43 44 45) group(h3) button(hero) level(1) cost(7) fore(-0.5))	; 2026-11-29 cardfix pass2, owner: "27.1 go with 34 men, increase its price by 1" - 34 = 3 sections of 10 + HQ 4, org battleorder.org/uk-paras-1944 (one site) [I], no officer file so a sergeant leads - was para_cpl:3 para_2ic:3 para2:9 para4:12 para5:3 (no file) cost(6)
 ("unit_vehicle_members_sided" side(eng) name(churchill_crocodile_hero) vehicle1(churchill_crocodile) member1(tankman:3) member2(tankman2:1) charge(600) tags(all hero 44 45) group(h4) button(hero) level(1) cost(7.0) fore(-0.5))
 
 

@@ -2,6 +2,10 @@
 
 {units
 	(include "soldiers.set")
+	; 2026-11-29 audit F3: two soldier types whose entry is only in years_soldiers.set, which this list does not include.
+	; Fields = the years_soldiers.set macros "flamer" and "vehicle_supporter" written out: the figures units_41-45 read.
+	{"mp/ger/flamer"               {tags "flamer ger spec infantry man"}    {cp 1.0}  {score 1.00} {basic} {breed} {cw 1.0}}
+	{"mp/ger_ss/vehicle_supporter" {tags "supporter ger_ss infantry man"}   {cp 0.50} {score 2.00} {basic} {breed} {cw 0.25}}
 	(include "squads.set")
 	(include "vehicles.set")
 	(include "_macros.inc")

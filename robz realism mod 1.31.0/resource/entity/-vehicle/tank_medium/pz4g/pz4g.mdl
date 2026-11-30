@@ -841,3 +841,15 @@
 	{Bone "engine"}
 	{Position 2.0	0.0	-12.8}
 }
+; 2026-11-29 wave8 boxes (owner: "if they can stop an he shell or affect pen keep them"): new box cupola on bone turret, 13.1 x 13.1 x 5.68 units, sized on the RobZ mesh (commander cupola, Gates of Hell panzer4g.ext:65-70); thickness in the def
+{Volume "cupola"
+	{Box 13.1 13.1 5.68}
+	{Bone "turret"}
+	{Position -11.1052	0.0045	15.3635}
+}
+; 2026-11-29 wave8 boxes (owner: "if they can stop an he shell or affect pen keep them"): new box detail4 on bone detail4, 18.6 x 4.27 x 9.57 units, sized on the RobZ mesh detail4.ply (spare road wheels on the left fender; same part as on pz4h; Gates of Hell panzer4g has no volume for it; figure taken from panzer4h.ext:11-12 [I]; decided by Claude, 2026-11-29); thickness in the def
+{Volume "detail4"
+	{Box 18.6 4.27 9.57}
+	{Bone "detail4"}
+	{Position 0.0019	-0.0007	0.0014}
+}

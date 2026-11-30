@@ -151,6 +151,10 @@
 	("wheel" args "wheelleft1")
 	("wheel" args "wheelright2")
 	("wheel" args "wheelleft2")
+	; 2026-11-30 owner: "56.3 a"
+	; damage audit: engine2 / engine3 (engine doors, engine area) named parts that do not exist (base game fault)
+	{volume "engine2" {component "engine"}}
+	{volume "engine3" {component "engine"}}
 	("wheel" args "wheelright3")
 	("wheel" args "wheelleft3")
 	{mass 3500}

@@ -10,67 +10,110 @@
 	{volume "body1"	;низ корпуса
 		{component "body"}
 		{tags "body"}
-		{thickness 40	;40мм борт + 25мм экран
-			{front	78}
-			{rear	55}
+		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): lower hull (brit armour split); lower side behind the skirts (base, left),
+		;   cast: nominal 40 mm x 0.8506 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 40, capped at 1; owner 2026-11-29 "As recommended") = 34.0, [G] matilda2_mk3.ext:23,28;
+		;   nose cast: nominal 78 mm x 0.9114 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 78, capped at 1; owner 2026-11-29 "As recommended") = 71.1, [G] matilda2_mk3.ext:24;
+		;   glacis (right) cast: nominal 47 mm x 0.8618 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 47, capped at 1; owner 2026-11-29 "As recommended") = 40.5, [G] matilda2_mk3.ext:25;
+		;   rear slot = front part of the side (angled,
+		;   cast: nominal 70 mm x 0.8986 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 70, capped at 1; owner 2026-11-29 "As recommended") = 62.9,
+		;   [G] matilda2_mk3.ext:40,46 / :61,67) and the lower
+		;   rear plate (55, [G] matilda2_mk3.ext:57, not cast) in one slot: 62.9 entered (rear plate +7.9, no re-tag needed);
+		;   belly cast: nominal 20 mm x 0.8186 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 20, capped at 1; owner 2026-11-29 "As recommended") = 16.4,
+		;   [G] matilda2_mk3.ext:34,37 (body1 belly front 22 :26 not split); top 0.1 joint kept;
+		;   was base 40 / 78 / 47 / 55 / 20 own, read 70 / 78 / 70 / 55 / 22 (body area, macro now 0)
+		{thickness 34.0	;40мм борт + 25мм экран
+			{front	71.1}
+			{rear	62.9}
 			{top	0.1}	;стык body1 и body2
-			{bottom	20}
-			{right	47}	;гласис
+			{bottom	16.4}
+			{right	40.5}	;гласис
 		}
 	}
 	{volume "body2"	;средн€€ часть корпуса
 		{component "body"}
 		{tags "body"}
-		{thickness 40	;40мм борт + 25мм экран
-			{front	75}
+		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): middle hull; sides (base, left) cast: nominal 40 mm x 0.8506 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 40, capped at 1; owner 2026-11-29 "As recommended") = 34.0, [G] matilda2_mk3.ext:31,37;
+		;   front cast: nominal 75 mm x 0.9066 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 75, capped at 1; owner 2026-11-29 "As recommended") = 68.0, [G] matilda2_mk3.ext:32;
+		;   rear 55 (hull rear, [G] matilda2_mk3.ext:57, not cast); rear deck slope (top) 20, [G] matilda2_mk3.ext:71 (engine3, not cast);
+		;   front cheek bevels (right) cast: nominal 70 mm x 0.8986 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 70, capped at 1; owner 2026-11-29 "As recommended") = 62.9 (front part of the side,
+		;   [G] matilda2_mk3.ext:40); bottom 0.1 joints kept;
+		;   was base 40 / 75 / 12 / 55 own, read 70 / 78 / 22 / 70 (body area)
+		{thickness 34.0	;40мм борт + 25мм экран
+			{front	68.0}
 			{rear	55}
-			{top	12}	;мто
+			{top	20}	;мто
 			{bottom	0.1}	;стык body1 и body2
-			{right	55}	;скосы-скулы
+			{right	62.9}	;скосы-скулы
 		}
 	}
 	{volume "body3"	;верхн€€ часть корпуса
 		{component "body"}
 		{tags "body"}
-		{thickness 70
-			{front	75}
+		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): upper hull; upper sides (base, left/right) cast: nominal 70 mm x 0.8986 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 70, capped at 1; owner 2026-11-29 "As recommended") = 62.9,
+		;   [G] matilda2_mk3.ext:40,46; front cast: nominal 75 mm x 0.9066 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 75, capped at 1; owner 2026-11-29 "As recommended") = 68.0,
+		;   [G] matilda2_mk3.ext:41; roof cast: nominal 20 mm x 0.8186 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 20, capped at 1; owner 2026-11-29 "As recommended") = 16.4, [G] matilda2_mk3.ext:42;
+		;   pannier underside / joint (bottom) cast: nominal 20 mm x 0.8186 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 20, capped at 1; owner 2026-11-29 "As recommended") = 16.4,
+		;   [G] matilda2_mk3.ext:44; rear deck 55 kept ([G] matilda2_mk3.ext:70, engine3 base 55, not cast);
+		;   was base 70 / 75 / 12 / 10 own, read 70 / 78 / 22 / 22 (body area)
+		{thickness 62.9
+			{front	68.0}
 			{rear	55}
-			{top	12}	;мто
-			{bottom	10}
+			{top	16.4}	;мто
+			{bottom	16.4}
 		}
 	}
 	{Volume "turret"
 		{component "turret"}
 		{tags "turret"}
 		{able {holed}}
-		{thickness 75
+		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): turret; front, sides,
+		;   rear (base) cast: nominal 75 mm x 0.9066 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 75, capped at 1; owner 2026-11-29 "As recommended") = 68.0,
+		;   [G] matilda2_mk3.ext:75-79 (turret1);
+		;   roof cast: nominal 18 mm x 0.8154 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 18, capped at 1; owner 2026-11-29 "As recommended") = 14.7,
+		;   [G] matilda2_mk3.ext:77; bottom 10 kept (inner floor over the ring, see turret1);
+		;   was read 75 / 75 / 75 / 20 / 20 (turret area, macro now 0), top 20 own
+		{thickness 68.0
 			;	{front	75}
 			;	{rear	75}
-			{top	20}
+			{top	14.7}
 			{bottom	10}
 		}
 	}
 	{Volume "turret1"
 		{component "turret"}
 		{tags "turret"}
-		{thickness 65
+		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): turret ring (cylinder);
+		;   cast: nominal 60 mm x 0.8826 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 60, capped at 1; owner 2026-11-29 "As recommended") = 53.0, [G] matilda2_mk3.ext:81-85 (turret2 bottom 60);
+		;   top 0.1 inner wall and
+		;   bottom 10 kept; was 65 own, read 75 / 75 / 75 / 20 (turret area)
+		{thickness 53.0
 			{top	0.1}	;внутренн€€ стенка
 			{bottom	10}
 		}
 	}
 	("vol_turret_hole_only" name(hole_man))
 	{volume "mantlet"
-		{thickness 75
+		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): mantlet, [G] matilda2_mk3.ext:93-96 (turret4 "mantlet part", {CastSteel 0.8063});
+		;   cast: nominal 75 mm x 0.9066 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 75, capped at 1; owner 2026-11-29 "As recommended") = 68.0;
+		;   one mantlet figure (75, no larger face figure: the full-thickness rule changes nothing); the turret front
+		;   (75 cast, turret3 :87-91) behind it is not added; rear 10 (gun) kept; was 75 own
+		{thickness 68.0
 			;	{front	75}
 			{rear	10}	;орудие дает небольшую броню
 		}
 	}
+	; 2026-11-29 (owner: "move the mantlet to gun group , remove it from the spalling"): mantlet has a plate behind it
+	;   (turret front 68.0; model ray check E:/arsenal-tmp/wave6/mantlet/behind/), so it is part of the gun: the volume tag "mantlet_gun"
+	;   takes it out of the spall rows and the turret hit rows (tank.inc damage_process_bullet_hit); a pierce runs the mantlet = gun
+	;   branch only (damage_process_pierce); "-turret" drops a turret tag if one is set; was: counted as turret (BALANCE.md 0zq)
+	{volume "mantlet" {tags "-turret mantlet_gun"}}
 	{volume "engine"
 		{thickness 10}
 	}
 	{volume "shield1"	;права€ передн€€ часть корпуса - экран
 		{component "shield1"}
-		{thickness 22
+		; 2026-11-29 (owner: "if they have a hit box and or armor then they need to be in the split"): shield1 front hull side screen = Gates of Hell shield 25 (plain, not cast), [G] matilda2_mk3.ext:9; was 22
+		{thickness 25
 			;	{front	22}
 			{rear	0.1}	;стык body1 и body4
 			{top	0.1}	;стык body4 и body6
@@ -78,7 +121,8 @@
 	}
 	{volume "shield2"	;лева€ передн€€ часть корпуса - экран
 		{component "shield2"}
-		{thickness 22
+		; 2026-11-29 (owner: "if they have a hit box and or armor then they need to be in the split"): shield2 front hull side screen = Gates of Hell shield 25 (plain, not cast), [G] matilda2_mk3.ext:10; was 22
+		{thickness 25
 			;	{front	22}
 			{rear	0.1}	;стык body1 и body5
 			{top	0.1}	;стык body5 и body7
@@ -105,17 +149,32 @@
 	{volume "shieldl1"
 		{component "shieldl1"}
 		{tags "shieldl1"}
-		{thickness 25
+		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): left side skirt (spaced plate, own volume);
+		;   edges (base) cast: nominal 22 mm x 0.8218 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 22, capped at 1; owner 2026-11-29 "As recommended") = 18.1, outer face (left)
+		;   cast: nominal 40 mm x 0.8506 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 40, capped at 1; owner 2026-11-29 "As recommended") = 34.0,
+		;   [G] matilda2_mk3.ext:111-116 (armor1); inner face 0.1 kept; was 25 own
+		{thickness 18.1
+			{left	34.0}
 			{right	0.1}	;внутренн€€ стенка
 		}
 	}
 	{volume "shieldr1"
 		{component "shieldr1"}
 		{tags "shieldr1"}
-		{thickness 25
+		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): right side skirt (spaced plate, own volume);
+		;   edges (base) cast: nominal 22 mm x 0.8218 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 22, capped at 1; owner 2026-11-29 "As recommended") = 18.1, outer face (left)
+		;   cast: nominal 40 mm x 0.8506 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 40, capped at 1; owner 2026-11-29 "As recommended") = 34.0,
+		;   [G] matilda2_mk3.ext:117-122 (armor2); inner face 0.1 kept; was 25 own
+		{thickness 18.1
+			{left	34.0}
 			{right	0.1}	;внутренн€€ стенка
 		}
 	}
+	; 2026-11-29 wave8 boxes allied (owner: "if they can stop an he shell or affect pen keep them"; cupola tag turret, owner: "yes"): new volume "cupola", a box on
+	;   the turret bone added to mk2a.mdl (side 0.886 x ring diameter); a cupola hit counts as a turret hit; no area, own slots.
+	;   Gates of Hell matilda2_mk3.ext:105-110 cupola 75, top 18, CastSteel: cast: nominal 75 mm x 0.9066 (Gates of Hell
+	;   cast-steel factor) = 68.0; top cast: nominal 18 mm x 0.8154 (Gates of Hell cast-steel factor) = 14.7; was: no volume
+	{volume "cupola" {tags "turret"} {thickness 68.0 {top 14.7}}}
 	; --- end Godny hitbox armor ---
 	{Volume "engine1"
 		{tags "engine"}
@@ -126,7 +185,16 @@
 		{component "engine"}
 	}
 
-	("armor_medium" turret(75 75 75 20) body(78 70 55 22))
+	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): macro sides set to 0 so the volumes' own slots show
+	;   (engine: area 0 = own slot, eGameEntityArmor.cpp:135-137, proof E:\arsenal-tmp\wave5\armour\MACRO0.md);
+	;   own values above from Gates of Hell matilda2_mk3.ext:22-122; was turret(75 75 75 20) body(78 70 55 22)
+	("armor_medium" turret(0 0 0 0) body(0 0 0 0))
+	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): turret_drive, the internal box of "new_components", falls
+	;   in the turret area ("turret*") and has no own thickness, so with the turret macro sides at 0 it would read 0;
+	;   it keeps today's values here; was the macro 75 / 75 / 75 / 20
+	; 2026-11-29 (owner, asked "The turret drive is an internal box that reads turret armour (up to 102). Set it to 0 like other internal modules?": "3.2 0"): turret_drive own slots 0, so it reads 0 like internal_components / transmission
+	;   (no own value, no area) wherever its turret area side is 0; was own 75, top 20, bottom 20
+	{volume "turret_drive"	{thickness 0}}	; was 75, top 20, bottom 20; internal part, owner 2026-11-29: "0 for now store otherwise"
 	("armor_engine"  t(30 70 55 22))
 	("eng_1-9x_sight")
 

@@ -1,0 +1,25 @@
+{bullet	; 2026-11-30 owner: "50.1 a", "Set 53 default" - renamed from ammo/ptr.fg.ammo
+	{tag "small zenite pierce fg ptr20"}	; 2026-11-30 owner: "50.1 a", "Set 53 default" - tag ptr dropped so the plain ptr line no longer counts it, ptr20 = the Type 97 word
+	{inventory
+		{size 2 1 }
+		{weight 20}
+		{block 5}
+	}
+	{damage blastwave
+		{energy 0.8}
+		{area 0.1 0.2}
+	}
+	{damage add blastwave
+		{energy 0.2}
+		{area 1.5 2.5}
+	}
+	{mass 0.2}	; 2026-11-29 (owner: "3 handle ALL weapon and ammo masses to the best of your ability"): one inventory unit = one cartridge, as ptr.ammo [I]; was 0.1
+	;{trace
+	;	{view "/texture/fx/trace4"
+	;		{ScaleY 0.28}
+	;		{Light 2}
+	;	}
+	;	{length 8.0}
+	;}
+	{entity "ptr_ammo"}
+}

@@ -79,14 +79,29 @@
 	; --- end Godny hitbox armor ---
 	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): side (and body1, body3 top) args 0 so the own {thickness} slots above are used (eGameEntityArmor.cpp:135); body1 lower side 40 [G] :42, body2 upper side 50 [G] :50, body3 side 50 [G] :69; was body_mm(82 50 40 17) body2(82 40 40 17) body3(62 40 40 25)
 	("armor_heavy_advanced" turret(100 45 45 30) body_mm(82 0 40 0) body2(82 0 40 17) body3(62 0 40 0))
+	; 2026-11-29 (owner: "yes", per-unit track figure; "5.2 change to gates", "Assume goh is right"): tracks 20, [G] panzer5g.ext:28; was 30
+	;   (class macro armor_heavy_advanced, properties/tank_unarmed.ext). The own slot of trackleft / trackright is hidden while the
+	;   area is non-zero (eGameEntityArmor.cpp:135-137), so the "track" area is named again here: same-name settings merge
+	;   and the later {thickness} wins (eGameEntityArmor.cpp:316-329, :433-448); patterns, durability, threshold stay.
+	{armor {setting "track" {thickness 20}}}
 	("armor_engine"  t(40 50 40 17))
-	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"; "Build the cast factor in but comment it"): mantlet, cast: nominal 110 mm x 0.8063 (Gates of Hell cast-steel factor, panzer5g.ext:89-90) = 88.7; was 110
-	("armor_mantlet" t(88.7))
+	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"; "Build the cast factor in but comment it"): mantlet,
+	;   cast: nominal 110 mm x 0.9626 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 110, capped at 1; owner 2026-11-29 "As recommended"; panzer5g.ext:89-90) = 105.9; was 110
+	("armor_mantlet" t(105.9))
+	; 2026-11-29 (owner: "move the mantlet to gun group , remove it from the spalling"): mantlet has a plate behind it
+	;   (turret2 front 100; model ray check E:/arsenal-tmp/wave6/mantlet/behind/), so it is part of the gun: the volume tag "mantlet_gun"
+	;   takes it out of the spall rows and the turret hit rows (tank.inc damage_process_bullet_hit); a pierce runs the mantlet = gun
+	;   branch only (damage_process_pierce); "-turret" drops a turret tag if one is set; was: counted as turret (BALANCE.md 0zq)
+	{volume "mantlet" {tags "-turret mantlet_gun"}}
 	("ger_2-5x_sight")
 	("ger_5x_sight")
 
 
 	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"; "Spaced plates are their own thing"): Schuerzen and fenders, own shield* volumes, 5 [G] panzer5g.ext:7,15-26; was 8
+	; 2026-11-29 wave7 boxes (owner: "5.1 if they can stop an he shell or affect pen keep them"): new volume "cupola" (a box on the turret
+	;   bone, added to the .mdl), the commander cupola; tag turret (study open point 5: a cupola hit counts as a turret hit);
+	;   the name falls in no armour area, so these own slots are what it reads. Source Gates of Hell panzer5g.ext:100-104: cupola 80, top 16, rolled (no CastSteel line), taken as they are; was: no volume
+	{volume "cupola" {tags "turret"} {thickness 80 {top 16}}}
 	("shield" args 5)
 	{extender "shield"
 		{on}

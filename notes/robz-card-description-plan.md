@@ -672,3 +672,18 @@ C7. Translation mods: build any now, or English only until a translator asks? Re
 Side finding for the open-items list (not changed here): `volksgrenadier_sturm_platoon_hero(ger)`
 (`units/ger/vehicles_44.set:159`) names breeds `mp/ger/volksgren_at` and `mp/ger/volksgren_at2`, and no file of that
 name exists under `set/breed/mp/` [V]; what the game spawns for them [T].
+
+## 11. Owner answers to section 10 (2026-11-29; their words in quotes, readings are Claude's)
+
+C1 "yes"         Layout B, labelled lines, no colours until a game shot.
+C2 "yes"         Present texts become flavour; fact sentences are listed for the owner, then dropped.
+C3 "card split"  Year copies become their own cards. This replaces 5.5: no "1942:" line. The preview tool lists
+                 every card whose content differs by year; the split (new card names, bots follow) is a build
+                 after the owner has seen that list.
+C4 "raw levels, remember you are using final level post vet"
+                 No skill words. The level is shown as a number, and the number is the final level after
+                 veterancy: breed level for the main weapon class plus what the card's start rank adds. This
+                 replaces the word list in 5.3 and the "Skill 3 Regular" form in 4.1 and section 8.
+C5 "yes"         The 240-character rule is lifted for generated keys; flavour keys keep it.
+C6 "yes"         Chance items as "37%" (one carrier) and "~N" (several).
+C7 "yes"         English only for now.

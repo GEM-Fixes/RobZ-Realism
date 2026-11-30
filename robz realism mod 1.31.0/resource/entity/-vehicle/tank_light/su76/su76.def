@@ -23,6 +23,11 @@
 	("vol_body_plate_component_first" name(body9) mm(15))
 
 	("armor_spa_light" armor(30 15 15 7))
+	; 2026-11-29 (owner: "yes", per-unit track figure; "5.2 change to gates", "Assume goh is right"): tracks 15, [G] su76.ext:15; was 20
+	;   (class macro armor_spa_light, properties/tank_unarmed.ext). The own slot of trackleft / trackright is hidden while the
+	;   area is non-zero (eGameEntityArmor.cpp:135-137), so the "track" area is named again here: same-name settings merge
+	;   and the later {thickness} wins (eGameEntityArmor.cpp:316-329, :433-448); patterns, durability, threshold stay.
+	{armor {setting "track" {thickness 15}}}
 	("armor_engine"  t(10 15 15 7))
 	("armor_mantlet" t(10))
 	("rus_2-5x_sight")
@@ -81,8 +86,8 @@
 	{extender "inventory"
 		{box
 			{item "bullet76 rus br350b" 15}
-			{item "bullet76 rus fg" 22}	; was 25; 3 moved to canister, total kept (canister build 2026-11-29)
-			{item "bullet76 rus canister" 3}	; canister round: Soviet SPG, 2-4 rounds (study 10) 2026-11-29
+			{item "bullet76 rus fg" 22} ; was 19; 3 back from canister, total kept (owner 32.2 "drop the zis then": no canister for the ZiS-3, 2026-11-29) | before: was 22; 3 moved to shrapnel, total kept (shrapnel build 2026-11-29, year 1942-43, owner S1 "yes": by year) | before: was 25; 3 moved to canister, total kept (canister build 2026-11-29)
+			{item "bullet76 rus shrapnel" 3} ; shrapnel round, fixed fuze, bursts at 89 m (shrapnel build 2026-11-29)
 			{item "bullet76 rus wp" 6}
 			{item "bullet76 rus apcr" 8}
 			{item "bullet76 rus heat" 5}

@@ -1,3 +1,4 @@
+; retired 2026-11-29, see notes/robz-safety-redesign-plan.md Part 4 W1 (not included anywhere since W1)
 {on blast_hit
 	{if min_energy 0.0002	; ring-energy guard 2026-11-29: canister rings (energy codes 0.000105-0.000195, dummy.inc canister_carrier_*) skip this handler: they set the blasted_* locks below before any energy test, so real HE that follows would not count (review R3). min_energy is strictly greater (eIA_If.cpp:406), the same line as the human.inc dispatcher; no new flag name (review R1)
 	{if volume "body"

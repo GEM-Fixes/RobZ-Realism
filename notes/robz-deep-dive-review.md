@@ -43,6 +43,8 @@ The ten findings that would change play the most:
    invisible to blast handlers of gun-fired rounds.
 6. The interaction flag table is at 127 of 128 names. One more flag name and the game does not start. All new
    state (canister, open-top, direct-hit, spall) must be entity tags.
+   Flag table now (2026-11-29, after W5, BALANCE 0zzd): 120 of 128 (check: ialint <mod> --game <AS2 install>; it warns
+   at 126-127 and fails at 128); mod-only ialint STATS 95 flag names, 6 able names.
 7. Welds, bolts, the bow MG ball, hatches, cupolas and the turret ring failed in trials at a blast ratio of about
    0.25-0.5, where the design says "nothing structural". A 122 mm HE on a Tiger II front burst a seam and the MG
    ball and started a fire [S].
@@ -288,6 +290,9 @@ both = data now plus an AS64 part. dec = design decision touched ("-" = none).
 | C46 | towed guns  | nothing until the pool (S10) -> tyre, sight,  | [K] low; [N]     | data | light-open C8,   | S10   |
 |     |             | recuperator rungs; front-arc shield volume    |                  |      | C9               |       |
 
+Flag table now (2026-11-29, after W5, BALANCE 0zzd): 120 of 128 (check: ialint <mod> --game <AS2 install>; it warns at
+126-127 and fails at 128); mod-only ialint STATS 95 flag names, 6 able names.
+
 ----------------------------------------------------------------------------------------------------
 
 ## 3. Conflicts
@@ -318,6 +323,10 @@ K2. Fragment exponent: design 0.441, the spec's "real 0.24", review about 0.35.
 - Recommendation: 0.35 for gun shells, mortars keep their Q; grenades and 20 mm get their own radius or exponent.
   Reason: it ends the 20 mm / 37 mm inversion (3.26 against 2.53 m) and the heavy-end over-reach (Karl 89 -> 60 m)
   while artillery stays near today (105 mm 10.1 -> 10.6 m).
+  Corrected 2026-11-29, owner: "the amount of metal should make the chance of damage/kill rings larger. The overall kill
+  range was supposed to stay about the same as when filler was just being factored in". The metal figure is the reach of
+  the chance rings, not the kill radius; the blast rework waits for the owner's choice of option (robz-open-items.md
+  N-42).
 
 K3. Fragment tail ring: chance or fixed health loss. The reviews disagree here.
 - Design (spec 12.8): E 0.30 from 1.15 to 2.0 r_k "with the human.inc chance gate".
@@ -646,6 +655,9 @@ Ranked by effect on play. Paths are as the reviews give them.
 |    | the part's first tag (redteam)                     |                              |                          |
 | 27 | saves do not carry across mod versions (pending    | eInteractionEntity.cpp:      | note in CHANGES.md       |
 |    | delays saved by action index) (redteam)            | 290-320                      |                          |
+
+Flag table now (2026-11-29, after W5, BALANCE 0zzd): 120 of 128 (check: ialint <mod> --game <AS2 install>; it warns at
+126-127 and fails at 128); mod-only ialint STATS 95 flag names, 6 able names.
 
 ----------------------------------------------------------------------------------------------------
 

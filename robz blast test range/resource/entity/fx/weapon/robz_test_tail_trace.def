@@ -1,0 +1,24 @@
+; robz_test_tail_trace.def: TEST ONLY (blast test range, owner 30.3 "build the test set", 2026-11-29). Emits one robz_test_carrier_trace along
+; the launch line at 100 m/s, with a smoke trail so its flight can be seen. Form of the stage-1 shrapnel tails.
+{fx
+	{particleview "carrier"
+		{entitygenerator
+			{emissionarea
+				{alpha0 0}
+				{alpha1 0}
+				{radius 0.01}	; 2026-11-29 fix: start on the line of the shell. The default radius is 1 m, a random 1 m offset (eParticleGenerator.h:35). 0.01 and not 0: a radius of 0 is guarded in AS64 only [T on the 32-bit game]
+				; 2026-11-29 fix: no {speed} here. The default (-1) emits one carrier and stops. Was {speed 0}: rate 0 never ends the emit loop (eParticleGeneratorEntity.cpp:128-131), an endless spawn on the first shot [I, not run in the game]
+			}
+			{particleinit
+				{speed 100}	; m/s
+				{lifetime 2.5}	; s
+			}
+			{entity "robz_test_carrier_trace"
+				{fx "rocket_smoke_rp3"}	; visible trail (as canister_tail_37 of this sub-mod)
+			}
+			{totalparticles 1}
+			{particlesinblock 1}
+			{timetolive 0.05}
+		}
+	}
+}

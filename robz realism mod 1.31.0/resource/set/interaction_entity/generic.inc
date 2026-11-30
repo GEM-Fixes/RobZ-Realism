@@ -92,28 +92,28 @@
 					{spawn "metal_hit_fg"}
 					else stuff "shell size_minimum"
 					{spawn "metal_hit_br_small_ap"}
-					{blastwave c4 1 r0 1.5 r1 3}
+					;{blastwave c4 1 r0 1.5 r1 3}	; 2026-11-30 owner: "54.4 b": moved to {on pierce} below
 					else stuff "shell shell_medium_apcr"
 					{spawn "metal_hit_br_apcr"}
-					{blastwave c4 1 r0 3 r1 5}
+					;{blastwave c4 1 r0 3 r1 5}	; 2026-11-30 owner: "54.4 b": moved to {on pierce} below
 					else stuff "shell shell_medium_no_filler"
 					{spawn "metal_hit_br_ap"}
-					{blastwave c4 1 r0 3 r1 5}
+					;{blastwave c4 1 r0 3 r1 5}	; 2026-11-30 owner: "54.4 b": moved to {on pierce} below
 					else stuff "shell shell_medium"
 					{spawn "metal_hit_br"}
-					{blastwave c4 1 r0 3 r1 5}
+					;{blastwave c4 1 r0 3 r1 5}	; 2026-11-30 owner: "54.4 b": moved to {on pierce} below
 					else stuff "shell shell_big_apcr"
 					{spawn "metal_hit_br_big_apcr"}
-					{blastwave c4 1 r0 4 r1 6}
+					;{blastwave c4 1 r0 4 r1 6}	; 2026-11-30 owner: "54.4 b": moved to {on pierce} below
 					else stuff "shell shell_big_no_filler"	; 2026-11-29 (owner: "Add the big caliber no filler and fit it in design"): same hit as shell_big, as medium no-filler keeps the shell_medium blast
 					{spawn "metal_hit_br_big"}
-					{blastwave c4 1 r0 4 r1 6}
+					;{blastwave c4 1 r0 4 r1 6}	; 2026-11-30 owner: "54.4 b": moved to {on pierce} below
 					else stuff "shell shell_big"
 					{spawn "metal_hit_br_big"}
-					{blastwave c4 1 r0 4 r1 6}
+					;{blastwave c4 1 r0 4 r1 6}	; 2026-11-30 owner: "54.4 b": moved to {on pierce} below
 					else stuff "shell"
 					{spawn "metal_hit_br_max"}
-					{blastwave c4 1 r0 6 r1 9}
+					;{blastwave c4 1 r0 6 r1 9}	; 2026-11-30 owner: "54.4 b": moved to {on pierce} below
 				}
 				else material "steelball"
 				{spawn "metal_hit_bul"}
@@ -233,6 +233,62 @@
 					{spawn "ex_mort_sm_snow"}
 					else
 					{spawn "snow_hit_small"}
+				}
+			}
+		}
+	}
+	; 2026-11-30 owner: "54.4 b": the spall blast of AP-type rounds on steel, moved here from {on bullet_hit} above.
+	; {on pierce} runs once for each plate the round goes through (eBullet.cpp:888-891); a hit that does not
+	; go through, and the strikes before and after a ricochet, give no spall blast now. Same class order and
+	; blast sizes as the bullet_hit steel chain; classes without a blast keep an empty branch so they never
+	; fall through to the "shell" catch-all (eIA_If.cpp:146-167 and eIA_Generic.cpp:559-567: empty is allowed).
+	{on pierce
+		{if not under_water
+			{if material "steel"
+				{if stuff "plasma"
+				else stuff "beam"
+				else stuff "wp_small"
+				else stuff "wp_medium"
+				else stuff "wp ammo big"
+				else stuff "wp ammo"
+				else stuff "bullet hmgun inc"
+				else stuff "bullet hmgun"
+				else stuff "rifle_fg"
+				else stuff "bullet"
+				else stuff "mortar"
+				else stuff "zenite"
+				else stuff "rocketlauncher"
+				else stuff "size4"
+				else stuff "heat_small"
+				else stuff "heat_medium"
+				else stuff "heat_big"
+				else stuff "shell size_minimum fg"
+				else stuff "shell size_small fg"
+				else stuff "shell size_medium fg"
+				else stuff "shell size_big fg"
+				else stuff "shell size_maximum fg"
+				else stuff "shell shell_small_apcr"
+				else stuff "shell shell_small_no_filler"
+				else stuff "shell shell_small"
+				else stuff "shell fg"
+				else stuff "shell size_minimum"
+				{blastwave c4 1 r0 1.5 r1 3}
+				else stuff "shell shell_medium_apcr"
+				{blastwave c4 1 r0 3 r1 5}
+				else stuff "shell shell_medium_no_filler"
+				{blastwave c4 1 r0 3 r1 5}
+				else stuff "shell shell_medium"
+				{blastwave c4 1 r0 3 r1 5}
+				else stuff "shell shell_big_apcr"
+				{blastwave c4 1 r0 4 r1 6}
+				else stuff "shell shell_big_no_filler"
+				{blastwave c4 1 r0 4 r1 6}
+				else stuff "shell shell_big"
+				{blastwave c4 1 r0 4 r1 6}
+				else stuff "shell"
+				{blastwave c4 1 r0 6 r1 9}
+				; ALERT robz_ap_steel_blast_smoke_round (notes/robz-script-alerts.md): one test, on this rare path only
+				{if stuff "sm" {con "ROBZ-ALERT robz_ap_steel_blast_smoke_round: a smoke round went through steel and got the catch-all spall blast (6-9 m), in generic.inc on pierce"}}
 				}
 			}
 		}

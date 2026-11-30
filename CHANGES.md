@@ -1,4 +1,4 @@
-Last updated: 2026-11-29
+Last updated: 2026-11-30
 
 This file is a short summary of all work on RobZ Realism 1.31.0 since the import of the original mod; it is kept up to date with every change to the mod.
 
@@ -6,6 +6,448 @@ This file is a short summary of all work on RobZ Realism 1.31.0 since the import
 
 Baseline: the imported mod (git "Start (part N/28)"). Covered: 2026-11-16 to 2026-11-19, up to commit 2566d233a, plus the not yet committed work of 2026-11-19 evening (small shovel for every breed, 60 mm call-in price).
 Every balance and gameplay value is listed in BALANCE.md. Nothing has been tested in the game yet.
+
+## Armour sheet pictures in the repo (2026-11-30, reference only, no game file)
+- Owner: "Put all the armor split images you generated in a the high level folder if the robz repo."
+- New folder armour-sheets at the repo root: 164 pictures of the armour volumes and plate values on the tank
+  models, with a README. shown (59, as sent to the owner), first-30 (26), sheet-fixes (15), splits (64, before and
+  after per split job).
+- Not copied: the close-up working views of the first batches.
+
+## Blast rework F-long in the blast test range (2026-11-30, blast test range only, not run in the game)
+- Built ONLY in the sub-mod "robz blast test range": the RobZ mod's blast files are untouched. Sub-mod files:
+  resource/properties/robz/weapon.inc, resource/set/interaction_entity/human.inc, 174 ammo files, build/blast_f/ (tool
+  copies), README.md (F section and test plan); 4 alert rows in notes/robz-script-alerts.md. Static check only
+  (fcheck.js ALL PASS). [T]
+- Each round gets one ladder layer listed first; one shared table of 32 rungs decides one roll per man per burst (lock
+  tag blast_f_lock, 0.05 s); strong events still go to blast_hit_main as today (owner "51.1 a", W2 on).
+- 20-30 mm rounds get their own sure-kill core (owner: "Give 20mm itd own sure kill zone based on those around it"):
+  0.79 m for all 13 rounds of the class, from a calibre fit of the 37-57 mm shells capped by the neighbours' core /
+  radius ratio.
+- Main mod: patch-mod.js only run on a copy (176 patched, 0 refused, fcheck ALL PASS); re-hashed after the plan 50
+  renames, and the sub-mod copies of ptr.fg, 8cm_wurfgranate and bullet37.us.zenite.fg removed for the new names.
+- Details: BALANCE.md topic 0zzn.
+
+## Damage model fixes on nine vehicles (2026-11-30, loose tree only, not run in the game)
+- Owner: "56.1 sure / 56.2 a / 56.3 a". Nine def files, lines added only. [T]
+- GAZ-AA quad Maxim: the invisible 0 mm sideboard volume no longer takes shots (shots above the bed used to knock the
+  truck out); the gun pedestal is an 8 mm body plate (was 0 mm, no part); the rear-rear wheels count as rear wheels.
+- Wheels that could not be broken can now be shot out: Panhard (panhard_rom), Dodge WC-55, BA-11 (two wheels),
+  Sd.Kfz. 250/7 (front wheels).
+- Engine pierces now damage the engine: Pz.Kpfw. 756 (second engine volume), Type 93 scout car (engine doors).
+- Breda 20 mm stand: the invisible 0 mm MG volume beside the gun no longer takes shots. Sd.Kfz. 251/16: flamethrower
+  shields 0 -> 15 mm.
+- Still open (model work or owner choice): as423 body plate, DShK stand barrel, long gun volumes, Fiat 35 engines,
+  Isuzu and Daimler Mk II rear wheels, hull meshes with no volume.
+- Details: BALANCE.md topic 0zzm.
+
+## Shells: bouncing rounds, HE speeds, AP spall blast (2026-11-30, loose tree only, not run in the game)
+- Owner: "54.1 default / 54.2 drop this question / 54.3 as suggested / 54.4 b". 23 places in 11 files. [T]
+- 54.1: the Soviet 120 mm HE and fire bombs and the German fire rockets burst once where they land (tag fg on
+  mortar120.rus.hefg, no_ricochet on mortar120.rus.inc and nebel.incendiary); the 120 mm HE bomb now bursts on a man
+  or on water too.
+- 54.2: dropped, no change.
+- 54.3: HE of the KwK 37 / StuK 37 (570 -> 420 m/s), leIG 18 (380 -> 221), 4.5 inch howitzer (370 -> 308) and the
+  Italian 47/32 AP (900 -> 630) at their real speed, gravity lowered so the longest range is kept; Skoda mountain gun
+  arty mode 349 -> 115.17 m/s, gravity 49.6134 -> 5.40290, range 250 kept.
+- 54.4 b: generic.inc: the AP spall blast on steel moved from {on bullet_hit} to a new {on pierce} block; a shell that
+  bounces off no longer hurts men beside the tank. New alert robz_ap_steel_blast_smoke_round.
+- 2026-11-30, tool file read by no game exe: resource/properties/robz/range_scale.rules.inc line 119, the why-text of
+  the infantry_gun exception for skoda_75mm_gebirgskanone_2 now states the owner 54.3 change (speed_lowarc 115.17 m/s,
+  gravity 5.4029, range 250, direct aim kept).
+- Details: BALANCE.md topic 0zzl.
+
+## Resupply: missing ammo, captured ammo, limits (2026-11-30, loose tree only, not run in the game)
+- Owner: Set 45 "45.1 a" (captured or lend-lease ammo at 10 x the cost), "45.2 raise or lower", "45.3 yes"; Set 49
+  "49.1 normal", "49.2 cap to load", "49.3 a", "49.4 a"; Set 50 "50.1 a", "50.2 a", "50.4 fix", 50.3 "yes raise the
+  limit"; "52.1 a"; "Set 53 default". Checked with the resupply simulator only. [T]
+- Ammo trucks and boxes now refill 112 ammo types that no supply vehicle gave before (124 were missing). Infantry
+  included: Italian tank crew pistols, Breda MG, German rifle grenades AP2 / AP3, Japanese Type 99 HE grenade, radio
+  operator flares on every side.
+- German trucks and boxes refill captured Soviet weapons (Kosaken and Ost troops: DP-27, Mosin, PPSh; captured
+  T-34/76 and T-34/85 shells, DT drums). Soviet trucks and boxes refill captured German weapons (partisans and home
+  guard: MG drums, MP40, Mauser) and lend-lease US / British kit (Grant, Sherman M4A2 and M4A2 76 shells, Browning
+  belts, PIAT). US boxes refill the Boys rifle and the 76 mm smoke shell. Axis minor boxes refill Italian / Hungarian
+  AA rounds, the 37 mm and 25 mm French gun of the Panhard, the Reibel MG and the special AP / HEAT rounds of Turan,
+  Zrinyi, Semovente, BT-42.
+- Captured and lend-lease ammo costs 10 x the home price; its lines stop at the largest start load of the units of
+  that side that carry the round (60 lines, Set 49.2; each says its old limit in the comment). Axis minor German ammo
+  lines (flare mortar, MG belt, Walther) stay at the normal price ("49.1 normal").
+- Fixed 13 supply lines that gave nothing because of misspelt ammo names (axis minor KwK 37 short 75 mm, Soviet 20 mm
+  and 85 mm, the APCBC line of the Resita gun).
+- US bazooka supply lines ask for the bazooka AP rocket by name; before, they could pick the Italian Brixia mortar
+  round first. Same for the small US ammo box (no rostered unit carries it).
+- Box or truck limits raised where a unit could never get back to its start load: Obice 210 shells, Crusader AA,
+  German 20 mm HE (Wirbelwind, Flakvierling, Sd.Kfz. 251/17, Pz I flak), Chi-Ri HE, Isuzu AA truck, T-60, Type 41
+  mountain gun HE, DShK AP belts on IS-2 / ISU-152, M18 recoilless (Set 45). Set 49.4: Italian 20 mm AA plain 200 ->
+  1720 (2 lines; 100 before Set 45), Hungarian 20 mm AA plain 200 -> 1354 (2 lines; 100 before Set 45), Japanese 75
+  mm aphe3 10 -> 48, US art box 37 mm AP 10 -> 79 and HE 10 -> 55. Set 50.3, special ammo boxes: German HEAT 150 mm
+  3 -> 9, Soviet WP 76 mm 10 -> 12, US WP 75 mm 10 -> 16, US WP 75 mm (M8) 10 -> 16. Set 52.1: Long Tom APHE 155 mm 3
+  -> 6 in the US artillery box and the GMC artillery truck.
+- Set 50.1 / 50.2 / 53 (patch50.js, 37 files, each re-read right before its write): 9 ammo files renamed with git mv
+  (sniper_clip.mauser_fg, sniper_clip.mosin_fg, ptr_fg, bullet20_ita.zenite.ap, bullet20_hun.zenite.ap,
+  bullet40_hun.zenite.ap, 8cm_wurfgranate.fg, bullet37.us_aa.zenite.ap, bullet37.us_aa.zenite.fg); 13 ammo file
+  lines, 2 fillings, 13 kits, 3 price words, 11 mission lines, 18 text lines, 3 np_m15a1 def lines, 4 resupply word
+  lines, 19 new resupply lines. Snipers and AT riflemen (held in Sets 45 and 49) now get their special rounds back;
+  G41 and the other AT rifles no longer load them; Grant, Stuart and M3 37 mm guns no longer load US AA rounds; the
+  Hungarian 40 mm round gains the ap tag [I]; old saves lose renamed stacks [I]. Comment notes that name the old files
+  are not updated.
+- Blast test range sub-mod still holds ptr.fg, 8cm_wurfgranate and bullet37.us.zenite.fg under the old names (to be
+  rebuilt).
+- Not changed: main guns end one loaded magazine short after a refill (39 rows, "Set 53 default": they stay); pak44
+  (game test first), nebel41 (vanilla file), Goliath, 16 supply lines whose meant ammo can not be told.
+- Details: BALANCE.md topic 0zzk.
+
+## Accuracy on the move: class blocks, car guns, 20 mm guns (2026-11-30, loose tree only, not run in the game)
+- Owner: "44.1 block of class", "44.2 down to tank settings", "44.3 b"; Set 48 "As suggested except / 48.5 the pz 2
+  should probably be as no? / 48.6 the number was given worse abm on purpose / 48.13 fix the t19 to gun equivalent";
+  Set 55 "55.1 a / 55.2 a". [T]
+- Every gun now has the moving-accuracy block of its class (44.1). Guns that had no moving penalty now get one:
+  Crusader AA 40 mm, T48 57 mm GMC (3 versions), T12 75 mm GMC, T19 105 mm HMC, Japanese towed 47 mm, 57 mm, Type 4
+  75 mm (and elite).
+- KV-1 1940, KV-1 1941, KV-1S, KV-1S 1942 main guns used the machine-gun block; now the KV-1 tank block. L3/35 C 20 mm
+  and M15 Contraereo quad 20 mm used machine-gun blocks; now the anti-aircraft block.
+- Same gun, same block: Jagdpanther (and SS) and Nashorn (and SS) as Elefant; SU-152 as ISU-152; Sd.Kfz.138/1 direct
+  fire as Grille; Achilles as Archer; Ho-Ni III as Chi-Nu; Chi-He as Chi-Ha 47; Churchill V CS as the Cromwell 95 mm;
+  TACAM T-60 as the SU-76 (48.1); Cromwell IV and VII as the Churchill VII (48.2); Hungarian Tiger as the German Tiger
+  (48.3); Hungarian Panther as the Panther G (48.4).
+- Guard, veteran and elite copies one step above their base: IS-1 guard, IS-122 guard, KV-85 guard, KV-1S guard,
+  M90/53 veteran, PaK 38 elite, 25 pdr veteran, Resita elite. The Hungarian veteran Tiger stays one step up.
+- Vehicle machine guns that had no moving penalty now have the machine-gun block: StuG III G (base, vet, ace), StuG
+  IV (base, vet), StuH 42 (base, vet), sIG 33 B, M3 Grant, M4A1 76 W (and eng), M4A3E8, LCVP, M4 half-track,
+  Sd.Kfz.250/1 and 251/1 W copies, AS 42, Schwimmwagen, M15A1 twin .50.
+- Big guns on cars and half-tracks moved from the loose car block to the tank ladder (44.2): BA-11, M8, Daimler (3),
+  Sd.Kfz.234/3, 234/4 (and copies), Sd.Kfz.250/10 and 251/10 copies, Sd.Kfz.8 88 mm, T19 direct fire, Staghound (3),
+  Sd.Kfz.234/2 (2), 251/9 and Sd.Kfz.8 Flak copies; Sd.Kfz.250/11 28 mm too (48.7). armoredcar.ext gains the tank
+  blocks abm_low_v4 and abm_medium.
+- Towed anti-aircraft guns use the vehicle anti-aircraft figures while moving or traversing (44.3 b); the towed 40 mm
+  Bofors and 37 mm 61-K join them (48.9).
+- 20 mm guns: Set 44 put the Pz II L and the Sd.Kfz.234/1 (and its np copy) on the low tank block of the Pz 38(t)
+  Aufklaerer and T-60; Set 48.5 took the Pz II L back to the anti-aircraft block, and Set 55.2 moved the Aufklaerer,
+  T-60, 234/1 and its np copy there too. Every 20 mm gun on tanks and armoured cars is now on the AA block (tanks
+  through tank_unarmed.ext, cars through armoredcar.ext); fiataa35 and isuzutx40_aa keep their own blocks.
+- T19 (48.13): direct fire uses the direct howitzer block of the self-propelled 105 / 150 mm carriers (copied into the
+  T19 file, since the car files have none); indirect keeps the howitzer block, as on the M7. The unused abm_medium_v2
+  stays defined in the T19 file.
+- 203 mm B-4 and 280 mm Br-5: the direct-fire place uses the howitzer block of the indirect place (48.8).
+- No change: Humber 15 mm Besa (48.6), 48.10-48.12, 37 mm Bofors and Hungarian 20 mm Solothurn (anti-tank guns, 55.1
+  a), 88 mm Flak 18 / 36.
+- Details: BALANCE.md topic 0zzj.
+
+## Canister and shrapnel carrier tails fixed (2026-11-29, loose tree only, not run in the game)
+- Found by the canister grid job, fixed by Claude (T-49). The 11 tail files of the mod (fx/weapon/canister_tail_37 /
+  45 / 76, shrapnel_tail_* x8) and 4 test range tails had {speed 0} in the emission area and no radius: rate 0 may
+  never end the emit loop (an endless spawn, a freeze, on the first canister or shrapnel shot) [I], and the default
+  radius 1 m started the carrier 1 m off the shell's line, often in the ground.
+- Fix: {speed 0} removed (one carrier, then stop), {radius 0.01} added (0 is guarded in AS64 only). Generators
+  wave1/canister/build.js and wave7/shrapnel/build.js patched; script E:/arsenal-tmp/wave10/grid/rate0fix.js,
+  originals rate0fix_orig. First game test: one shot, watch for a freeze and where the carrier starts. [T]
+- Details: BALANCE.md topic 0zzi.
+
+## Armour split, more tanks; IS-2 nose (2026-11-29 / 2026-11-30, loose tree only, not run in the game)
+- Owner: "40.1 approved"; "Assume goh is right"; IS-2 nose "46.1 a" (2026-11-30). Gates of Hell figures, cast
+  formula, inner faces 0.1, layered mantlets; every changed line has a dated comment with the old value. [T]
+- Panzer III J, L and Flammpanzer III split: glacis 25, roof and deck 16, belly and overhang floor 15 (J) / 16 (L,
+  flame), inner faces 0.1; Flammpanzer nose 50 -> 80 (50 + 30 welded on); Panzer III L spaced front plates 30 -> 20;
+  flame skirts 8 -> 5. New cupola (50, top 10), turret bin zip1 (5) and nose spare track detail6 (10) boxes on all
+  three. 3 .mdl (3 volumes each), 6 .vol (8 SIDE bytes each).
+- Panzer III M (pz3_m_body.inc) split as the J / flamer: glacis 30 -> 25, overhang floor 16, inner faces 22 -> 0.1;
+  pz3_m__body1/2.vol 8 SIDE bytes each (now the same files as the flamer's).
+- Jagdpanzer IV L/48 (both defs, body .inc): early 60 mm figures; lower nose 50, gun housing 75, mantlet 80 -> 68.0
+  (cast, layered), casemate rear 30, engine rear 22, roof and belly 20, skirts 5.
+- Hungarian Tiger I E (and veteran): the pz6e figures: driver plate and nose 102, glacis 62, sides 82 / lower 62,
+  roof 26, turret roof 40, mud guards 4.
+- Pz 38(t) Aufklaerer: hull as the 38(t) Ausf G (glacis 12, lower side 15, rear 15 / 8, roof and belly 8, engine
+  8 / 15 / 15 / 10); body2.vol 4 bytes re-tagged; mantlet stays 0 (inside the turret).
+- IS-1 and IS-122 (and guard): driver plate 60 -> 117.4, glacis 90 -> 53.0, lower nose 120 -> 94.7, cast turret 94.7
+  all round, mantlet layered at 100.
+- ISU-152 (and guard): split as the ISU-122 (upper nose 60, roof strip 30, sides 90, superstructure nose 65), mantlet
+  60 -> 94.7; isu152/body2.vol 2 faces re-tagged. ISU-152 and ISU-122 (6 defs): macro front 90 -> 0, so the gun
+  housing reads 65 (was 90) and the engine bulkhead 20.
+- IS-2 (6 defs): upper nose 117.4 -> 94.7, the straight-nose glacis at cast 100 ("46.1 a"; the first check of
+  2026-11-29 had kept 117.4).
+- Details: BALANCE.md topic 0zzh.
+
+## Armour sheet fixes: IS-122, Hetzer tracks, Aufklaerer barrel (2026-11-29, loose tree only, not run in the game)
+- IS-122 (owner: "is122 ... is all messed up on the armor views"): the armour boxes of the hull, turret and gun shield
+  now sit on the tank as on the IS-1 (5 volume transforms in is122.mdl, no .vol written); before, the hull armour was
+  upside down and back to front (front read 60 mm, rear 120 mm) and the turret armour floated above it. Its gun barrel
+  volume moved 6.5 units back onto the barrel, length unchanged (owner: "you arent lenthening it, just moving it to the
+  right place"). IS-122 guard uses the same model.
+- Hetzer, Hetzer SS, Flammpanzer 38, Hetzer ger2 (owner: "hetzer tracks look off"): the track hit areas follow the
+  shape of the track instead of a square block (4 new .vol outlines, 2 .mdl); shells under the nose and behind the
+  rear wheels no longer hit a track that is not there.
+- Aufklaerungspanzer 38(t) (owner: "the aufk is missing its gun"): the 2 cm barrel can be hit now. Its barrel hit
+  volume was a short stub hidden inside the turret; it now has the barrel volume of the Sd.Kfz. 234/1, whose turret it
+  carries.
+- Sweeps for the owner (list only): shared .vol placements (47 wrong by a box test) and 25 sheets with square track
+  blocks. [T]
+- Details: BALANCE.md topic 0zzg.
+
+## Canister grid test round, design D (2026-11-29, blast test range only, not run in the game)
+- Test range: a second 37 mm canister round "cgrid" (design D): 5 carriers on a level fan that grow their catch box
+  with set_skeleton at 15, 30 and 50 m and delete on the first thing they touch; kills stay as chance discs through
+  the unchanged human.inc canister_ring dispatcher. Two new lanes: dhouse (house corner) and dhull (Pz II F hull).
+  Every 37 mm lane gun carries 10 cgrid beside 10 canister. The mod itself is unchanged.
+- Found on the way, for the owner: C's tails use emissionarea {speed 0} (possible endless emission) and no
+  {radius 0} (the carrier starts up to 1 m off the line). D's tail avoids both. Study section 13. Fixed in the mod
+  the same day (block "Canister and shrapnel carrier tails fixed").
+- Details: notes/robz-canister-study.md section 13; test steps: notes/robz-shrapnel-fuze-test.md section 8. No BALANCE
+  topic: nothing in the mod changes.
+
+## Blast scale write taken back (2026-11-29, loose tree only, not run in the game)
+- W10 blastscale: written into the RobZ mod on 2026-11-29 (run1, run2, run3) and taken back the same day; blast files =
+  originals. Undo sets kept: robz realism mod 1.31.0.arsenal-undo/blastscale-20261129-run{1,2,3}. No BALANCE topic.
+
+## HE wear breaks parts; burst inside the plate (2026-11-29, loose tree only, not run in the game)
+- HE hits that wear the armour can now also damage parts, with a report line for each: fittings (vision blocks,
+  periscopes, hatches), the turret ring (jammed or bent), the gun barrel, the gun sight, the transmission, the
+  torsion bars and the engine. Bent rings, barrels, transmissions and engines lost this way are not repaired by a
+  repair truck. Chances other than the fittings are the job's own [I], for the owner to check.
+- A heavy HE shell that bursts inside the plate no longer adds spall on top of its own heavy wear.
+- Set 41 (owner "41.1 raise it / 41.2 take them"): a near miss by a medium or large HE shell no longer wears a tank
+  through its outer ring; only the core of the burst does (wear pool guard 3.5 -> 3.6). The module chances stand for
+  the first game runs.
+- Details: BALANCE.md topic 0zzf.
+
+## HE wear pool replaces the old blast counter (2026-11-29, loose tree only, not run in the game)
+- Armour wear (HE): the old blast counter and blast safety are replaced by a hidden wear pool, one for the
+  front and one for the rear of each vehicle. Hits from the side, roof or rear wear the rear pool. A vehicle
+  worn through is knocked out: the crew bails out and the vehicle is destroyed ("Knocked Out From Armor Wear"). [T]
+- Knocked Out From Total Damage (pierce counter) now also destroys the vehicle after the crew has left. [T]
+- Until the unit rung tags arrive (W13) every tank uses the median armour of its class.
+- The two blast counter fixes of BALANCE.md topic 0zzb stay in the retired files but no longer run; the old
+  "Armor Fatigue" knock-out is gone with the counter.
+- Shell shatter: the Cromwell engine-deck side plates armor1 / armor2 are named on the no-roll side of rule R1
+  (they already got no roll).
+- Five new named alerts (robz_pool_*, robz_blast_counter_retired_call, robz_pierce_ko_twice).
+- Details: BALANCE.md topic 0zze.
+
+## Spall only from hits that do not go through (2026-11-29, loose tree only, not run in the game)
+- Owner: "31.4 drop" and "31.1 keep".
+- Tank damage: a shell that goes through the armour no longer rolls spall, HE seat kills or the spall knock-out on
+  top of its own penetration damage. Spall and its crew losses come only from hits that stay outside. [T]
+- The old armour-hit steps are gone (1st hit a report, 2nd a hull or turret break, 3rd the tank dead), with their
+  extra spall rolls for 100 mm and bigger shells. The penetration counter and early bailing are unchanged.
+- A shell that shatters (BALANCE.md topic 0zzb) went through, so it gives no spall either.
+- Frees 7 script flag names (flag table 120 of 128). Four new named alerts (robz_spall_*).
+- Details: BALANCE.md topic 0zzd.
+
+## Multiplayer set-up audit fixes (2026-11-29, loose tree only, not run in the game)
+- Names: 147 soldier types on buyable cards got a name line (audit F1); wording from the same role on the same side,
+  every word capitalised; 5 are guessed [I]. Files: localization/desc/mod/human/<side>.inc.
+- Names: 4 vehicle names added (audit F2): mg42_lafette_ss, mg34_lafette_ger2, mg42_lafette_ger2, m149_vet (the
+  last guessed [I]).
+- Set-up: 4 misspelt soldier roster names corrected in soldiers.set (eng_elite_tankman,
+  jap_elite_vehicle_supporter, axm_rom_vet_tankman2_single, axm_hun_tankmancommander_single); the
+  years_soldiers.set copy of mp/eng/elite_tankman commented out (same macro, figures unchanged).
+- Set-up: 6 soldier entries added in soldiers.set (rus_guard/elite_tankman, elite_tankman2, usa/elite_tankman,
+  elite_tankman2, rus/rus_tankman2_single, jap/elite_ig1h); ger/flamer and ger_ss/vehicle_supporter written into
+  units_44-45.set (that list does not read years_soldiers.set).
+- Set-up: 10 vehicle entries added (vehicles_x.set 6, rus/vehicles_43 2, rus/vehicles_44-45 1, ger/vehicles_44 and
+  _45 1 each) with the twin figures; 3 twins guessed [I].
+- Capitals (F5): Botond, Resita, axm_ita_tankCommander (4 lines), ger_pzgren_mg42Assist lowercased so card CP and
+  score totals find them (the engine compares exactly). No file rename needed. [T]
+- Details: BALANCE.md topic 0zzc.
+
+## Name texts: capitals, one spelling per thing, variants, layout (2026-11-29, loose tree only, not run in the game)
+- Case pass: capital on every word of 1170 name lines in desc/human, desc/entity and desc/squad (owner 36.1 a, link
+  words too: W/, Di, De, Zu, Of, With). Units, calibres, model codes (sFH, leFH, sIG) and (t) / (r) suffixes kept.
+  Check: verify, 4885 keys kept, 0 lost.
+- Forms pass: one spelling per thing on 210 lines (owner 36.2): SdKfz, PzKpfw, "Ausf. X", 75mm / 15cm, 2x for Dual,
+  "Mod. 1943", 'Nickname', "W/ X", typos (Ammunition, Gvardeets, sIG, D.Kfz. -> SdKfz). [T] in game.
+- Variant words (owner 36.3 a): units "X [Veteran]" / [Elite] / [Ace], cards "Veteran X"; 37 lines, incl. the 15
+  ger2 Fallschirmjaeger soldiers. [T] in game.
+- 293 name lines moved from vanilla parts to their mod parts (text now differs from the game); 2 mod lines moved to
+  vanilla parts (text now equals the game). Context line [vanilla] -> [changed]. Check: lnglayout 24 = 24.
+- New parts with include lines in desc.lng: desc/mod/human/special.inc, desc/mod/entity/unlisted/inventory.inc,
+  desc/mod/entity/unlisted/marine.inc. Check: verify.
+- Layout: role groups in human parts, side blocks in desc.lng human/mp, side groups in squad/unlisted.inc and
+  entity/unlisted/*.inc. Buy-list parts kept. Check: layout re-run = no change.
+- Texts only; no gameplay value changed, no BALANCE topic. Tools, lists and undo: E:\arsenal-tmp\wave9\names\
+  (node apply.js --undo undo/layout2, then undo/forms, then undo/case, in that order).
+
+## Blast counter typos fixed, shell shatter only on main plates (2026-11-29, loose tree only, not run in the game)
+- Blast counter (owner: "fix"): the +1 step no longer leaves a stray total 3 on the vehicle (a wrong tag name in the
+  remove), and the step for a second 8-class blast on the same face now finds its row (the test named a tag nothing
+  adds): 8 + 8 = 16, past 10, so a medium tank is knocked out by armour fatigue instead of staying at 80 %. [T]
+  Later the same day the whole blast counter was retired for the wear pool (W12, BALANCE.md topic 0zze): these two
+  fixes stay in the retired files but no longer run.
+- Shell shatter (owner: "the shatter chance only happens to uncapped, and only thick plates"; "28.1 do R1 for now is
+  fine"): uncapped rounds now roll shatter only on the main plates (hull body, turret, mantlet volumes). Skirts,
+  spare tracks, stowage bins, MG shields, cupolas, tracks, engine decks, gun barrels and all other volumes cost
+  only their millimetres. R2 (thickness by round class through per-face tags) is the later rule. [T]
+- Details: BALANCE.md topic 0zzb.
+
+## Japanese HE rifle grenade (2026-11-29, loose tree only, not run in the game)
+- Owner: "use mace as reference". New Type 99 HE rifle grenade (Type 99 hand grenade, 300 g, 58 g picric) and a
+  new launcher, Type 99 rifle with the Type 100 grenade discharger: range 95 m (real max on the Type 99 rifle),
+  blast of the Type 99 hand grenade. Names in the English desc parts; range scale group "grenade". [T]
+- Carriers: a new HE rifle grenadier (6 rounds) replaces one rifleman in the two 1942-43 Japanese rifle squads;
+  squad size 15 and cost 160 unchanged. The 1944-45 squads keep the Type 2 HEAT grenadier for now. [T]
+- Details: BALANCE.md topic 0zza.
+
+## Blast values after corrected fillers, three mod fillers (2026-11-29, loose tree only, not run in the game)
+- Owner: "yes" / "one ring" / "take the mods" (fragment inputs 21.1 to 21.3).
+- Blast values recomputed by the mod's filler lines: Japanese 12 cm 7.3 -> 6.7, Japanese 15 cm 11.9 -> 14.2,
+  Japanese 37 mm 1.8 -> 1.9, Soviet 120 mm OF-843A 4.0 -> 6.8, 5 cm Type 89 grenade 1.0@3-6 -> 1.2@2.8-5.0 with
+  a 0.1 outer layer. Two {mass} comments now name the projectile of the fragment seed. [T]
+- Fillers from MACE (Gates of Hell mod): Japanese 105 mm Ho-Ri 2.3 -> 2.52 kg (6.5 -> 6.6), 90 mm mortar 1.0 ->
+  1.5 kg (5.7 -> 5.9), 15 cm mortar 4.07 -> 7.0 kg (7.9 -> 10.2). [T]
+- Japanese 37 mm HE takes the 0.058 kg filler of the second MACE file: 0.537 kg of metal, one fragment ring in the
+  rules seed (the fragment system is not built). Ranges unchanged.
+- Details: BALANCE.md topic 0zz.
+
+## 3.7-inch rows, KwK 30 speed, two masses, Littlejohn price (2026-11-29, loose tree only, not run in the game)
+- Owner: "use gohs" / "yes" / "set 1130", "Keep" / "match its price to staghound 1".
+- QF 3.7-inch AA: AP shot and SAP penetration now the Gates of Hell figures: shot 170/159/143/126/110 mm
+  (was 150/137/123/109/97), SAP 153/136/117/101/87 mm (was 135/117/101/87/77); shot damage 150 -> 170.
+- 20 mm KwK 30 (defs pz2f, sdkfz222, np_sdkfz231, np_sdkfz250_9; also the KwK 38 L/55 that inherits it: pz2l,
+  pzkpfw38t_aufk, sdkfz234_1, np_sdkfz234_1): muzzle velocity 780 -> 800 m/s, as the Flak 38.
+- 28/32 cm Nebelwerfer 41 launcher: mass 800 -> 1130 kg (real empty weight); crew and reload kept.
+- Type 4 Ha-To: mass 24 t -> 14.3 t (real).
+- Daimler Littlejohn: price as the Staghound I, 210 -> 250 (1943-44) and 250 -> 300 (1945).
+- Details: BALANCE.md topic 0zy.
+
+## Small armour plates: study fixes and new hit boxes (2026-11-29, loose tree only, not run in the game)
+- Owner: "if they have a hit box and or armor then they need to be in the split"; new boxes (def comments): "if they
+  can stop an he shell or affect pen keep them"; cupolas count as turret: "yes". Figures from Gates of Hell; spare
+  tracks at half the steel value; cast parts by the cast formula ("4.1 As recommended"). [T]
+- List A fixes (21 files, 26 replacements, each with a dated comment): StuG III G (3 defs) and StuH 42 (2) nose spare
+  track detail7 0 -> 10 (it had no armour entry); Panzer IV H and G (6) turret bin zip1 6 -> 5; T-34/76 (3) detail5
+  15 -> 10; Panzer III N (3) and J (2) zip1 6 -> 5, detail6 7.5 -> 10; Valentine III (2) zipr1 6 -> 4; Matilda II
+  shield1 / shield2 22 -> 25. Cromwell track-guard ends stay 10.
+- Cast values the formula pass missed: T-34/76 turret2 top 12.1 -> 12.2 (3 defs); Hetzer (ger2) mantlet rear 48.4
+  -> 53.0.
+- New hit boxes (.mdl box + def line; no .vol written): cupolas on Tiger I E and H (73.2), Tiger II H (150.0),
+  Panther G (80), Panzer III J / N / M (50), StuG III G / StuH 42 (30, counted as body), Panzer IV H / G (50), Panzer
+  II F and 38(t) B (15), IS-2 (83.8), Matilda II (68.0); Tiger I exhaust guards and Tiger I H front / rear mud guard
+  pieces (4); T-34/76 and OT-34 fenders and fuel tanks (5); IS-2 and ISU-122 fuel tanks (5), ISU-122 front mud guards
+  (4); Cromwell IV / VI / VII / VIII engine side plates (25, front 14, bottom 32); Tetrarch tail fuel tank (4);
+  Panzer IV H and both Brummbar models spare road wheels (20); spare tracks on Panzer I B (7.5), Panzer III M (10),
+  Jagdpanther both sides (10), Hetzer ger2 (7.5), Brummbar early nose (7.5); Luchs front spaced plate (20); Hetzer
+  family roof MG shield (10); Panzer III M turret bin (5).
+- Fixed volumes: Tiger I E bin zip1 6 -> 5; Tiger I H turret2 box renamed zip1 (bin, 5 all, no longer a turret hit),
+  shieldl4 on its own bone (was hung on shieldr4); Tetrarch track guards zipl1 / zipr1 6 -> 4.
+- Files per pass (.mdl / .def / .inc; some files in more than one pass): List A 21 (+ 4 follow-up), pilot 23,
+  Panzer III 16, Panzer IV 10, light 12, Allied 23, last group 14. CRLF and cp1251 bytes kept, braces balanced.
+  Static proof only: armour tables (0 unexpected), ray tests, looked-at sheets, ialint unchanged.
+- Details: BALANCE.md topic 0zx.
+
+## Card data faults fixed, six hero cards rebuilt (2026-11-29, loose tree only, not run in the game)
+- Owner: "Just fix the mod data reader and we will regenerate them later". 91 card faults, all in the data (the game
+  builds the same broken name); 84 fixed in the first pass, the held cards settled in a second pass with the owner's
+  answers. Every changed line carries a dated comment with the owner's words and the old text.
+- Phantom members dropped: 14 card lines (31 Banzai steps in one row) moved to the macro with one slot less, so no
+  "mp/<side>/NNN" entity is asked for; the same men spawn. [T]
+- Misspelt breed names fixed (side prefix added or removed, one candidate each): usa radioman_105 / radioman_155
+  (1942 cards that spawned nobody), the Jumbo hero's para3 assistant, a Bersaglieri MG slot (count 0), the eng elite
+  tankman on the Cometa and Achilles elite cards, the jap elite vehicle supporter on two hero guns. [I] by name. [T]
+- Typo fix: define v229 "%9" -> "%n9" and a count on the Sturmkampfgruppe's Panzerschreck pioneer: each halftrack
+  now carries one. [T]
+- Second pass (owner answers): Volksgrenadier Sturm platoon gets a Panzerschreck pair ("its multiple volks grens plus
+  a pznershreck"); Beutepanzer T-34/85 crew only ("they should be tank crew"); Wasp 2 crew in both year files ("wasp
+  should just have to the two tank crew"); AT rifle grenade squad 4 grenadiers + 4 assistants + 4 riflemen ("it
+  should just be rifle men, riflegrenadiers, and the rifle grenadier assts. I dont know the specifics"); PTR
+  detachment 1 PTRS + 2 PTRD + 3 assistants ("it should be one with a ptrs, 2 with a ptrd, and 3 assistants");
+  Paratrooper platoon 34 men in both year files, 1945 card cost 6 -> 7 ("27.1 go with 34 men, increase its price by
+  1"; "29.1 yes"). [T]
+- New breeds: rus_at_rifle_ptrs (PTRS) and jap_rifle_grenadier_asst, with roster keys and name texts; no price line
+  yet [I].
+- Held: 47 defines that glue ")" to the last member (game run of sturmkampfgruppe_hero first); imperial guard c2
+  question. Hero card price comments are stale until pricecalc is run again.
+- Details: BALANCE.md topic 0zw.
+
+## Shrapnel rounds, KT-28 speeds, canister follow-ups (2026-11-29, loose tree only, not run in the game)
+- New shrapnel rounds with a fixed time fuze (burst 89 m, zone to 180 m), stage 1: Soviet 76 mm divisional, tank and
+  regimental guns, Finnish 76 K/02, Italian 75/27, Japanese Type 90 75 mm and Type 91 105 mm direct fire (owner D
+  "yes"). New set/stuff/shell bullet76.rus / bullet76.rusreg / bullet76_rus / bullet75_ita / bullet75.jap /
+  bullet105.jap .shrapnel.ammo (6); carriers entity/service/slicer/shrapnel_carrier_{76,76l11,76reg,76reg43,76mtn,
+  75ita,75jap,105jap}.def and tails entity/fx/weapon/shrapnel_tail_*.def (8 each). [T]
+- set/interaction_entity/dummy.inc: 8 carrier scripts {"shrapnel_carrier_*"} (19 rings x 2 layers, end 1.45 s);
+  human.inc:719 alert robz_shrapnel_ring_with_source in the blast_hit dispatcher. [T]
+- set/stuff/gun: {parameters "shrapnel"} in 76mm_zis3, _zis3_vet, _f32, _f34, _f34_vet, _zis5_vet, _l11, _kt26,
+  _m43, _1909, 75mm_m75_27, 75mm_type90, 105mm_type91_2 (13), range / speed / gravity = the gun's HE values.
+- Fix: shrapnel block gravity is the HE gravity of the gun's preset (1.5 or 4; was 10) and the carrier arcs follow.
+- Fix: shrapnel rings burst 1 m (0.5 m regimental KT-28 / 105 mm) over the carrier line, not 5 cm (offset in engine
+  units, 266 ring lines).
+- Unit loads, shrapnel out of HE by year (owner S1 "yes"), totals kept: 29 defs (ZiS-3 x4, SU-76 x2, T-34 x7, KV-1
+  x8, BT-7A 10, M1943, 76 K/02, 75/27, Type 90, Ho-Ni I, Ho-Ni II, Type 91 105 mm).
+- properties/resupply_generic.inc: 12 rows (rus / rusreg shrapnel, rusreg canister, ita, jap 75 and 105 shrapnel);
+  properties/robz/range_scale.rules.inc: group "shrapnel" {aim zone}; set/target/ammo.set:433-434 shrapnel kept
+  against men once loaded by hand.
+- Text: localization/desc/mod/ammo rus/shell.inc (3 shrapnel keys + "bullet76 rusreg canister"), ita (1), jap (2).
+- KT-28 (76mm_kt26) speeds from Gates of Hell (owner "use goh"): HE 390, HEAT 290 m/s (was 370 for all), shrapnel
+  370; gravity 4.4441 / heat 2.4573 keep the 45 degree range; range 180 kept.
+- Regimental canister (owner "add canister data"): new bullet76.rusreg.canister.ammo; KT-28 block at 390 m/s, 95 m;
+  KT-28 tank now carries 4 canister rounds (taken from HE, owner 30.4 "as reccomended").
+- Soviet 76 mm tank and divisional guns: canister muzzle speed raised to the HE speed (680, L-11 615; was 550); the
+  F-34 and ZiS-5 veteran guns now carry the parent's canister block (they had range 200 and the AP table).
+- Canister removed from the ZiS-3 (and SU-76), M1943 regimental gun and Italian 37/40 (owner Set 32), rounds back to
+  HE; 45 mm canister faster (20-K 640, M-42 735 m/s; was 550).
+- Fix: US 37 mm guns (M3, Stuart, Grant, Greyhound, WC-55) get canister from supply again
+  (bullet37.canister.ammo renamed bullet37.us.canister.ammo, text key "bullet37 us canister").
+- Horten's canister speed not applied (owner "use hortens speed"): no usable muzzle velocity in it.
+- Blast test range sub-mod only: fuze test set (build\fuze_test.js, robz_test_fuze.inc, 4 test rounds on 37mm_m3,
+  test sheet notes/robz-shrapnel-fuze-test.md). No RobZ file.
+- Tools repo tools/rangescale: new aim "zone" (lib.js, rangescale.js, seed group, test section 11).
+- Details: BALANCE.md topic 0zv.
+
+## Calliope rocket below its AP, Goliath charge class (2026-11-29, loose tree only, not run in the game)
+- Calliope rocket ranked below its 75 mm AP against tanks, light tanks and armoured cars (owner: "lower calliope
+  rocket below its ap specifically"): a {disable} row sends it out of each class block, a one-row block at the end
+  gives it priority 0. The Sherman Calliope now fires AP (and HE) at armour first; the rockets when the gun has no
+  usable round or is busy. Other rockets, and the Calliope against men, cars and guns, are unchanged. [T]
+- Goliath charge gets the class shell_maximum (owner: "fit it into where it would fit"): 100 kg charge, the top HE
+  class. Its direct hit on a vehicle now runs the shell_maximum fg blocks (armoured car and light tank destroyed,
+  medium / heavy tank spall, crew, fire rolls), tank.inc spall cook-off rows, cannon.inc turret tear; the AI ranks it
+  with "shell_maximum fg" against armour. Blast and mass unchanged. [T]
+- Details: BALANCE.md topic 0zu.
+
+## Armour split into real plates, cast factor, mantlets, gun barrels, tracks (2026-11-29, loose tree only, not run in the game)
+- Owner: "split them"; "Assume goh is right"; "If versions are different and the only option in robz then just
+  bring the info over and note it"; "Spaced plates are their own thing."; "Build the cast factor in but comment it".
+- Armour split, form (a) data only, some form (b) .vol re-tags: the class macro's side (and top) argument set to 0 in
+  the def so each volume's own plate values are read (proof: E:\arsenal-tmp\wave5\armour\MACRO0.md), those values
+  set to the Gates of Hell figures of the same tank or a named other version. Tanks: Panther G, Jagdpanther, Tiger II
+  H (with veteran and ace), Tiger I E and H, T-34/76 1942, Panzer IV H and G, Hetzer, Jagdpanzer IV, Panzer II F and
+  Luchs, M5A1 Stuart, Tetrarch, StuG III G, StuH 42, Valentine III, Matilda II, Panzer I B and I, Cromwell IV / VI /
+  VII / VIII, Brummbar (both models), 38(t) B, T-60, Panzer III N / M / J, IS-2, ISU-122.
+- Cast parts: first nominal x 0.8063 (Cromwell: the volume's own factor); then the Gates of Hell cast formula at a
+  75 mm shell on 43 split defs / incs (owner "As recommended"): heavy cast plates go up (130 mm 104.8 -> 129.3,
+  120 mm 96.8 -> 117.4), thin ones barely move (8 mm 6.5 -> 6.4).
+- Roofs, bellies, engine decks and inner walls mostly go down; some fronts and sides go up (pz6e driver plate 62 ->
+  102, M5A1 lower front 29 -> 63.5); skirts and mud guards mostly 8 or 10 -> 5 (Tiger I 4). turret_drive first pinned
+  at its old values, then set to 0 on 38 split defs / incs ("3.2 0"; old value kept on the line, "0 for now store
+  otherwise"); pz4g / pz4h x6, pz6e x5, pz6h, pz6bh x2 still read some turret area sides.
+- Mantlets: "The mantlet should assume the full thickness over both sections ..." gave Jagdpanther 250 and Tiger II
+  161.3 (200 cast); superseded the same day by the layered rule ("... there is a plate behind the mantlet then use
+  layered plates ..."): Panzer III 50 -> 30, IS-2 100, ISU-122 80.6 (94.7 by the cast formula). Mantlet job:
+  mantlets with a plate behind them use layered armour: Jagdpanther 250 -> 120 mm, Tiger II 161.3 -> 88.7 mm (105.9
+  by the cast formula), StuG III G / StuH 42 80 -> 50 mm (the plate behind still counts). Brummbar mantlet (both
+  defs) 88.7 -> 250.0, the Gates of Hell nominal 250 ("3.3 as the rules declared").
+- A pierced mantlet on these tanks (Tiger E/H, Panther G, Pz IV G/H, Pz III, Hetzer, T-34, IS-2, ISU-122, Brummbar,
+  Jagdpanzer IV, and others) damages the gun only: no internal spalling, no crew loss, no turret break. Mantlets with
+  no plate behind: "3.1 it should be treated as turret", decided, not built yet.
+- Gun barrel pass (owner: "4 change it"): 12 class macro lines in properties/tank_unarmed.ext, gun barrel to the
+  Gates of Hell figure (most classes 35 -> 25 or 45 -> 30, Sturmtiger 45 -> 80), each with a dated comment.
+- TRACKS ON EVERY TANK: track thickness 6 -> 15 / 20 / 30 per class macro in properties/tank_unarmed.ext ("5.2 change
+  to gates"): 15 light, 20 medium and most assault guns, 30 heavy and heavy tank destroyers; every tank in the mod.
+- T-60 hull rear 25 -> 15 ("5.5 rec"). 17 hidden inner faces to 0.1 (Brummbar 14, Panzer IV G x3 body1 top) ("5.9
+  remove inner wall if pen is the same").
+- Left: form b / c work (new or re-tagged volumes) listed per tank; shared engine values unchanged.
+- Later the same day (Wave 7b; owner "3.1 it should be treated as turret", "3.2 0", "2.3 yes"): mantlets with no armour
+  plate behind them now count as turret: a pierce can hurt turret crew, start a fire, tear or break the turret, and
+  counts toward the vehicle's damage total. The internal turret drive box no longer carries turret armour (0 mm on every
+  tank). The damage counter no longer logs "No Row For This Total" on a vehicle's first counted hit.
+- Later the same day (mantletB; owner "fix it", "yes"): four tanks (OT-34, Panzer III J, Panzer III L, Panzer III M
+  flame) had a mantlet with no armour; it now has its real thickness (45 / 30 mm) and a pierce damages the gun only, as
+  on the other layered mantlets. The Hungarian Tiger E mantlet is 129.3 mm like the other Tiger E (was 120). Tracks
+  follow Gates of Hell per vehicle where it differs from the class: 15 mm on the M5A1, M24, Marders, Hetzer, SU-76 and
+  Wespe; 20 mm on the KV family, the Panthers and the Jumbos; 30 mm on the ISU-122, ISU-152, SU-152 and Elefant.
+- Later (wave 11, owner "40.1 approved"; "46.1 a"): Panzer III M glacis 30 -> 25 and inner faces 0.1; IS-2 upper nose
+  117.4 -> 94.7; ISU-122 macro front 90 -> 0 (gun housing 65). See the block "Armour split, more tanks; IS-2 nose".
+- Details: BALANCE.md topic 0zt (tracks: section 17; later pass: section 18; Wave 7b and mantletB: section 19).
 
 ## Class tags for the classless rounds, big HE, HE rockets, AZh ampoule (2026-11-29, loose tree only, not run in the game)
 - Owner: "2 yes" (class tags for the classless rounds); then "Big he set / 1 Add as needed / 2 it's fire only".

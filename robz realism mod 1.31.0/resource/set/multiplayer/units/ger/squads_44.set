@@ -106,7 +106,7 @@
 ;{price {rule squad} {members 268.3} {cost 268}}
 ("squad_6" side(ger_ss) name(elites_44) member1(ss_fallschirm_sl:1) member2(ss_fallschirm_sl_asst_smg:1) member3(ss_fallschirm_smg:2) member4(ss_fallschirm_rifle:4) member5(ss_fallschirm_mg:2) member6(ss_fallschirm_mg_asst:2) charge(60) tags(all inf_only 44 45) group(squad_6) button(squad1) level(1) cost(246) fore(0.5))
 ;{price {rule squad} {add "para"} {members 268.3} {cost 318}}
-("squad_with7types_vehicle" side(ger_ss) name(elites_44_drop) c(900) g(squad_6) v1(airborne_spawner) c1(ss_fallschirm_sl:1) c2(ss_fallschirm_sl_asst_smg:1) c3(ss_fallschirm_smg:2) c4(ss_fallschirm_rifle:4) c5(ss_fallschirm_mg:2) c6(ss_fallschirm_mg_asst:2) b(squad1) t(all inf_only 44 45 only-one) level(1) cost(296) f(0.0))
+("squad_with6types_vehicle" side(ger_ss) name(elites_44_drop) c(900) g(squad_6) v1(airborne_spawner) c1(ss_fallschirm_sl:1) c2(ss_fallschirm_sl_asst_smg:1) c3(ss_fallschirm_smg:2) c4(ss_fallschirm_rifle:4) c5(ss_fallschirm_mg:2) c6(ss_fallschirm_mg_asst:2) b(squad1) t(all inf_only 44 45 only-one) level(1) cost(296) f(0.0)) ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was squad_with7types_vehicle (c7 unset: mp/ger_ss/9007)
 
 ;{price {rule squad} {add "para"} {members 395.95} {cost 446}}
 ("squad_7_vehicle" side(ger) name(elites_44_drop) vehicle1(airborne_spawner) member1(ger_fallschirm_sl:1) member2(ger_fallschirm_sl_asst_fg_44:1) member3(ger_fallschirm_sniper:1) member4(ger_fallschirm_grenadier:2) member5(ger_fallschirm_pzfst_stg:1) member6(ger_fallschirm_mg:2) member7(ger_fallschirm_mg_asst:2) charge(900) tags(all inf_only 44 45 only-one) group(squad_5) button(squad1) level(1) cost(423) fore(0.0))
@@ -219,7 +219,8 @@
 ("squad_2" side(ger) name(stormtrooper6_39) member1(ger_pzgren_mg34:1) member2(ger_pzgren_mg34assist:2) charge(60) tags(all inf_only 39 40 41 42 43 44 45) group(squad_4) button(squad2) level(1) cost(81) fore(1.0))
 
 ;{price {rule squad} {members 78.4} {cost 78}}
-("squad_2" side(ger) name(stormtrooper6) member1(ger_pzgren_mg42:1) member2(ger_pzgren_mg42Assist:2) charge(60) tags(all inf_only 42 43 44 45) group(squad_4) button(squad2) level(1) cost(81) fore(1.0))
+; 2026-11-29 audit F5: member2(ger_pzgren_mg42Assist:2) -> member2(ger_pzgren_mg42assist:2) in the card below (card CP and score totals match members case-sensitively)
+("squad_2" side(ger) name(stormtrooper6) member1(ger_pzgren_mg42:1) member2(ger_pzgren_mg42assist:2) charge(60) tags(all inf_only 42 43 44 45) group(squad_4) button(squad2) level(1) cost(81) fore(1.0))
 
 ;{price {rule squad} {members 89.9} {cost 90}}
 ("squad_2" side(ger) name(gd_pzgren_mg) member1(ger_gd_pzgren_mg:1) member2(ger_gd_pzgren_mg_asst:2) charge(60) tags(all inf_only 43 44 45) group(squad_4) button(squad2) level(1) cost(140) fore(1.0))

@@ -5,25 +5,49 @@
 
 {extender "enumerator"}
 
-("vol_body_plate" name(body1) mm(40))
-("vol_body_plate" name(body2) mm(40))
-("vol_body_plate" name(body3) mm(40))
-("vol_body_plate" name(body4) mm(40))
-("vol_body_plate" name(body5) mm(40))
+; 2026-11-29 (owner: "40.1 approved", armour split; "Assume goh is right"): each body volume gets the real plates.
+;   Version: early Jagdpanzer IV (60 mm front, Gates of Hell jagdpanzer4_l48_early.ext; 80 mm from about May 1944). The unit is sold
+;   from the 1944 sets (ger and ger_ss vehicles_44 / vehicles_45) beside jagdpanzer_iv, which carries the late 80 mm
+;   figures (T-15); this model is the early series, so it keeps the early 60. The macro top / bottom value is 0 below,
+;   so the own top and bottom here are read (eGameEntityArmor.cpp:135-137); front, sides, rear come from the macro.
+;   Inner walls (faces inside the hull, against another volume) are 0.1 as on the split jagdpanzer_iv.
+;   body1 casemate: front 60, sides 40, rear 30, roof 20, floor over the tracks 20 (jagdpanzer4_l48_early.ext:31-55); was own 40, read 60 / 40 / 20 / 22 / 22
+{Volume "body1" {tags "body"} {component "body"} {thickness 40 {front 60} {rear 30} {top 20} {bottom 20}}}
+;   body2 thin strip under the casemate: front 60 (casemate front plate strip), sides 30, top and bottom inner 0.1; was own 40, read 60 / 30 / 22 / 22
+{Volume "body2" {tags "body"} {component "body"} {thickness 30 {front 60} {top 0.1} {bottom 0.1}}}
+;   body3 upper hull: upper nose plate 60, sides 30, hull roof ahead of the casemate 20, bottom inner 0.1; was own 40, read 60 / 30 / 22 / 22
+{Volume "body3" {tags "body"} {component "body"} {thickness 30 {front 60} {top 20} {bottom 0.1}}}
+;   body4 lower hull: lower nose plate 50 (jagdpanzer4_l48_early.ext:35 rear slot "front lower plate"), sides 30, belly 20, top and rear inner 0.1;
+;   was own 40, read 60 / 30 / 20 / 22 / 22
+{Volume "body4" {tags "body"} {component "body"} {thickness 30 {front 50} {rear 0.1} {top 0.1} {bottom 20}}}
+;   body5 gun housing (all its faces carry the front slot): 75 (jagdpanzer4_l48_early.ext body4 "gun tower"); was own 40, read 60
+{Volume "body5" {tags "body"} {component "body"} {thickness 75}}
 {Volume "engine1"
 	{tags "engine"}
 	{component "engine"}
-	{thickness 40}
+	; 2026-11-29 (owner: "40.1 approved", armour split; "Assume goh is right"): engine bay upper part: engine deck 20 (jagdpanzer4_l48_early.ext engine2 top),
+	;   floor over the tracks 20 (engine1 bottom); front, sides, rear from the macro below; was own 40, read 22 top and bottom
+	{thickness 30 {top 20} {bottom 20}}
 }
 {Volume "engine2"
 	{tags "engine"}
 	{component "engine"}
-	{thickness 40}
+	; 2026-11-29 (owner: "40.1 approved", armour split; "Assume goh is right"): engine bay lower part: belly 20 (jagdpanzer4_l48_early.ext engine1 bottom),
+	;   top inner 0.1 (under engine1 and body2); was own 40, read 22 top and bottom
+	{thickness 30 {top 0.1} {bottom 20}}
 }
 
-("armor_jagdpanzer" body_mm(60 40 20 22) body2(60 30 20 22) body3(60 30 20 22) body4(60 30 20 22) body5(60 30 20 22))
-("armor_mantlet" t(80))
-("armor_engine"  t(30 40 40 22))
+; 2026-11-29 (owner: "40.1 approved", armour split; "Assume goh is right"): macro values front / sides / rear per body area from jagdpanzer4_l48_early.ext:31-62;
+;   top 0 everywhere so the own top and bottom above are read; body4 rear 0 (inner wall, own 0.1); body5 only front (own 75).
+;   was body_mm(60 40 20 22) body2(60 30 20 22) body3(60 30 20 22) body4(60 30 20 22) body5(60 30 20 22)
+("armor_jagdpanzer" body_mm(60 40 30 0) body2(60 30 30 0) body3(60 30 30 0) body4(50 30 0 0) body5(75 0 0 0))
+; 2026-11-29 (owner: "40.1 approved", armour split; "Assume goh is right"): gun mantlet,
+;   cast: nominal 75 mm x 0.9066 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 75, capped at 1; owner 2026-11-29 "As recommended") = 68.0,
+;   jagdpanzer4_l48_early.ext mantlet 75 CastSteel; the gun housing (body5) and the casemate front sit behind it and are not added in; was 80
+("armor_mantlet" t(68.0))
+; 2026-11-29 (owner: "40.1 approved", armour split; "Assume goh is right"): engine bay front wall 10 (inner), sides 30, rear plates 22, top 0 so the own deck / belly
+;   values of engine1 / engine2 are read (jagdpanzer4_l48_early.ext engine1 / engine2); was t(30 40 40 22)
+("armor_engine"  t(10 30 22 0))
 ("ger_5x8_sight")
 
 {Volume "mantlet"
@@ -31,10 +55,15 @@
 	{component "gun"}
 	{thickness 80}
 }
+; 2026-11-29 (owner: "40.1 approved", armour split; "Assume goh is right"): the mantlet has a plate behind it (gun housing body5 75 and the casemate
+;   front 60), so it is part of the gun as on the other split tanks (T-27): the tag "mantlet_gun" takes it out of the spall and
+;   turret hit rows (tank.inc), "-turret" drops the turret tag armor_mantlet sets; was: tags "mantlet turret gun"
+{volume "mantlet" {tags "-turret mantlet_gun"}}
 
 ("crew_4_human")
 
-("shield" args 10)
+; 2026-11-29 (owner: "40.1 approved", armour split; "Assume goh is right"): side skirts 5 (jagdpanzer4_l48_early.ext:11-17, "schurzen 5mm"); was 10
+("shield" args 5)
 
 {extender "shield"
 	{on}

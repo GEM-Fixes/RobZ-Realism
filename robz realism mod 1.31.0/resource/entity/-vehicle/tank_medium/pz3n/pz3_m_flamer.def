@@ -8,13 +8,69 @@
 		{digit_folder "ger"}
 	}
 
-	("vol_body_part_lower" name(body1))
-	("vol_body_part_lower" name(body2))
+	; 2026-11-29 armour split (owner: "40.1 approved"; "split them"; "Assume goh is right"): own plates per hull part, read because the body
+	;   macro below now has front, side and top 0 (eGameEntityArmor.cpp:135; E:/arsenal-tmp/wave5/armour/MACRO0.md).
+	;   In pz3_m_flamer.mdl body1 is the upper hull (superstructure) and body2 the lower hull. Form b on pz3_m_flamer__body1.vol / __body2.vol
+	;   (E:/arsenal-tmp/wave11/splits/pz3/apply_vol.js): both side walls on the left slot; body1 right = floor of the
+	;   rear overhang, body2 right = glacis. Gates of Hell body1 "Hull" = RobZ body2, its body2 "Superstructure" = RobZ body1.
+	;   Was ("vol_body_part_lower" name(body1)) and (... name(body2)): every slot from the body area 50 30 50 22.
+	{volume "body1"	; upper hull (superstructure)
+		{tags "body"}
+		{component "body"}
+		{thickness 30	; side walls (left slot, both sides), [G] Gates of Hell panzer3_flamm.ext:30-36 base 30; was 30 (body area)
+			{front	50}	; driver plate, [G] Gates of Hell panzer3_flamm.ext:32; was 50 (body area)
+			{top	16}	; hull roof, engine deck and its rear slope, [G] Gates of Hell panzer3_flamm.ext:33, :40; was 22 (body area)
+			{right	16}	; floor of the rear overhang (form b, own slot), [G] Gates of Hell panzer3_flamm.ext:42 (engine bottom); was 22 (body area, bottom slot)
+			{rear	50}	; upper rear plate and rear deck slope, [G] Gates of Hell panzer3_flamm.ext:41 (engine rear 50); was 50 (body area)
+			{bottom	0.1}	; inner face over body2 (not exposed), as the Godny inner walls of pz3.def; was 22 (body area)
+		}
+	}
+	{volume "body2"	; lower hull
+		{tags "body"}
+		{component "body"}
+		{thickness 30	; side walls (left slot, both sides), [G] Gates of Hell panzer3_flamm.ext:22-29 base 30; was 30 (body area)
+			{front	80}	; upper and lower nose, 50 + 30 welded-on plate = 80, [G] Gates of Hell panzer3_flamm.ext:24 (Hull front 80); was 50 (body area)
+			{top	0.1}	; inner face under body1 (not exposed); was 22 (body area)
+			{right	25}	; glacis (form b, own slot), [G] Gates of Hell panzer3_flamm.ext:25 (top 25 "Glacis"); was 30 (body area, left slot)
+			{rear	50}	; lower rear plate, [G] Gates of Hell panzer3_flamm.ext:41 (engine rear 50); was 50 (body area)
+			{bottom	16}	; belly, [G] Gates of Hell panzer3_flamm.ext:27; was 22 (body area)
+		}
+	}
 
-	("armor_medium" turret(50 30 30 10) body(50 30 50 22))
+	; 2026-11-29 armour split (owner: "40.1 approved"; "split them"; "Assume goh is right"): body front, side and top 0 so the own plates of body1 and
+	;   body2 above are read. Rear 50 stays on the area. Turret 50 30 30 10 = [G] Gates of Hell panzer3_flamm.ext turret (front 50, base 30, top 10), not changed.
+	("armor_medium" turret(50 30 30 10) body(0 0 50 0))	; was body(50 30 50 22)
 	("armor_engine"  t(30 30 50 20))
 	("armor_mantlet" t(50))
-	("shield" args 8)
+	; 2026-11-29 (owner: "fix it"; "Assume goh is right"): pz3_m_flamer.mdl names its mantlet "mantled", which the "mantlet*" area does not
+	;   cover (its first tag is the model name "mantled"): it read 0 on every slot. Own figure 30 on every slot (layered,
+	;   owner: "use layered plates"), [G] Gates of Hell panzer3_flamm.ext:54-60 (mantlet1 base 30, front 50 where it lies over the turret front plate), not cast; as the sister pz3_m_body.inc; was 0.
+	;   armor_mantlet t(50) above is left as it is: the model has no "mantlet" volume, so it covers nothing.
+	{volume "mantled"
+		{tags "mantlet"}
+		{component "mantlet"}
+		{thickness 30}
+	}
+	; 2026-11-29 (owner: "fix it"; "move the mantlet to gun group , remove it from the spalling"): mantled has a plate behind it
+	;   (turret front 50, 49 of 49 rays; model ray check E:/arsenal-tmp/wave8/mantletB/behind/), so it is part of the gun: the volume tag "mantlet_gun"
+	;   takes it out of the spall rows and the turret hit rows (tank.inc damage_process_bullet_hit); a pierce runs the mantlet = gun
+	;   branch only (damage_process_pierce); "-turret" drops a turret tag if one is set; was: no armour and no mantlet tag
+	{volume "mantled" {tags "-turret mantlet mantlet_gun"}}
+	; 2026-11-29 armour split (owner: "40.1 approved"; "split them"; "Assume goh is right"; box pass as T-45): new volume "cupola" (box on the turret bone, added to
+	;   pz3_m_flamer.mdl), the commander cupola; tag turret (owner: "yes" (new cupola boxes count as turret)); no armour area covers
+	;   the name, so these own slots are read. [G] Gates of Hell panzer3_flamm.ext:61-65 cupola 50, top 10, rolled; was: no volume
+	{volume "cupola" {tags "turret"} {thickness 50 {top 10}}}
+	; 2026-11-29 armour split (owner: "40.1 approved"; "split them"; "Assume goh is right"): new volume "zip1" (the turret stowage bin, added to pz3_m_flamer.mdl),
+	;   [G] Gates of Hell panzer3_flamm.ext:66-68 basket 5 on every side (no slot under 1 mm, as pz3_m_body.inc); was: no volume
+	{volume "zip1" {component "zip1"} {thickness 5}}
+	; 2026-11-29 armour split (owner: "40.1 approved"; "split them"; "Assume goh is right"): new volume "detail6" (the nose spare track, added to pz3_m_flamer.mdl):
+	;   10 = Gates of Hell shield_track 20 x 0.5 (half value for track links, as pz3.def and pz3_m_body.inc detail6),
+	;   [G] Gates of Hell panzer3_flamm.ext:10-11; was: mesh, no volume
+	{volume "detail6" {tags "detail6"} {component "detail6"} {thickness 10}}
+	("shield" args 5)	; 2026-11-29 armour split (owner: "40.1 approved"; "split them"; "Assume goh is right"): hull and turret skirts (shieldl1-l7, shieldr1-r6) 5 mm. Gates of Hell
+	;   panzer3_flamm.ext has no skirts; the RobZ model has them, so the Ausf M figure is brought over ("If versions are
+	;   different and the only option in robz then just bring the info over and note it"): [G] panzer3m.ext:14-32 skirts 5,
+	;   as pz3_m_body.inc. shieldl8, shieldr7, shieldr9 (small front pieces) share this area and go 8 -> 5 too; was 8
 
 	{volume "armor_turret"
 		{thickness 20}

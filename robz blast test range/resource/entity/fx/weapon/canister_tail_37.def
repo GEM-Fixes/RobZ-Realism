@@ -9,7 +9,8 @@
 			{emissionarea
 				{alpha0 0}	; along the shell's line
 				{alpha1 0}
-				{speed 0}
+				{radius 0.01}	; 2026-11-29 fix: start on the line of the shell. The default radius is 1 m, a random 1 m offset (eParticleGenerator.h:35). 0.01 and not 0: a radius of 0 is guarded in AS64 only [T on the 32-bit game]
+				; 2026-11-29 fix: no {speed} here. The default (-1) emits one carrier and stops. Was {speed 0}: rate 0 never ends the emit loop (eParticleGeneratorEntity.cpp:128-131), an endless spawn on the first shot [I, not run in the game]
 			}
 			{particleinit
 				{speed 100}	; m/s; ring times in dummy.inc are game m / 100

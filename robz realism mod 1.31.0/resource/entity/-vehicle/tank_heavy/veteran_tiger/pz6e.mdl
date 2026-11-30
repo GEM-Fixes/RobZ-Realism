@@ -920,3 +920,31 @@
 	{Bone "engine"}
 	{Position 4.0	0.0	-12.0}
 }
+; 2026-11-29 wave7 boxes (owner: "5.1 if they can stop an he shell or affect pen keep them"): new box cupola on bone turret, 14.2 x 14.2 x 4.7 units, sized on the RobZ mesh (commander cupola, tiger1e.ext:87-92); thickness in the def
+{Volume "cupola"
+	{Box 14.2 14.2 4.7}
+	{Bone "turret"}
+	{Position -7.8691	10.7515	7.5296}
+}
+; 2026-11-29 wave7 boxes (owner: "5.1 if they can stop an he shell or affect pen keep them"): new box shieldl7 on bone body, 7 x 8.2 x 23 units, sized on the RobZ mesh (exhaust guard, tiger1e.ext:23-37 / tiger1h.ext:23-37 (shieldl7 "Mud Guard" over the exhaust)); thickness in the def
+{Volume "shieldl7"
+	{Box 7 8.2 23}
+	{Bone "body"}
+	{Matrix34
+		0.9952	0	0.0982
+		0	1	0
+		-0.0982	0	0.9952
+		-57.572	7.4126	0.9939
+	}
+}
+; 2026-11-29 wave7 boxes (owner: "5.1 if they can stop an he shell or affect pen keep them"): new box shieldr7 on bone body, 7 x 8.2 x 23 units, sized on the RobZ mesh (exhaust guard, tiger1e.ext:23-37 / tiger1h.ext:23-37 (shieldr7 "Mud Guard" over the exhaust)); thickness in the def
+{Volume "shieldr7"
+	{Box 7 8.2 23}
+	{Bone "body"}
+	{Matrix34
+		0.9952	0	0.0982
+		0	1	0
+		-0.0982	0	0.9952
+		-57.572	-7.5874	0.9939
+	}
+}

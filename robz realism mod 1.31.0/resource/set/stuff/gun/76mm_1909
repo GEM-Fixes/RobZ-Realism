@@ -8,4 +8,13 @@
 	("accuracy_low")
 	("damage" a(34) b(31) c(28) d(26) e(24))
 	{gravity 1.0}
+	{parameters "shrapnel"	; Sh-354 (USh-352), fixed time fuze: bursts at 89.17 m game, zone ends at 180 m = HE range 180 - nothing raised (shrapnel build 2026-11-29).
+		{range 180 180}	; = this gun's HE {parameters "fg"} range: no range raised 2026-11-29
+		{speed 385}	; = this gun's HE speed 2026-11-29
+		{gravity 1}	; = this gun's HE gravity; the carrier keeps this arc 2026-11-29
+		{healthDamage 500}	; the man the head itself strikes dies, as the canister round 2026-11-29
+		{projectileDamage 3}	; head pierce, mm: the 76 mm canister ball pierce (owner S8 "use the penetration you made for the canister balls") 2026-11-29
+		{projectileDamageTable {0 3} {16 2} {32 1}}	; as the 76 mm canister block (study 9.3 real 0 / 50 / 100 m x k) 2026-11-29
+		{bullet_view "howitzer_shell" {tail "shrapnel_tail_76mtn" "basis"}}	; the tail fx emits shrapnel_carrier_76mtn 2026-11-29
+	}
 }

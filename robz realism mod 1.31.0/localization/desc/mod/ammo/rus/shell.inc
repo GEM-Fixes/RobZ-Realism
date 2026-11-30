@@ -34,6 +34,8 @@
 {"bullet76_rus apcr" "BR-350P APCR 76mm"}
 ; [new] stuff shell/bullet76_rus.fg.ammo | weight 13 | used by 76mm_1909, np_76mm_f22
 {"bullet76_rus fg" "O-350A HE 76mm"}
+; [new] stuff shell/bullet76_rus.shrapnel.ammo | weight 8.2 | used by 76mm_1909 (shrapnel build 2026-11-29)
+{"bullet76_rus shrapnel" "Sh-354 SHRAPNEL 76mm (bursts at 89 m)"}
 ; [new] stuff shell/bullet85.rus.apcr.ammo | weight 14.5 | used by 85mm_zis53
 {"bullet85_rus apcr" "BR-365P APCR 85mm"}
 ; [new] stuff shell/bullet85.rus.fg.ammo | weight 15 | used by 85mm_zis53
@@ -80,8 +82,14 @@
 {"bullet76 rusreg fg" 		"76,2-mm OF-350 (HE, regimental)"}
 ; [new] stuff shell/bullet76.rusreg.heat.ammo | weight 5.72 | used by 76mm_kt26, 76mm_m43 (2026-11-29 (merge, owner "it probably had its own rounds check goh"))
 {"bullet76 rusreg heat" 		"76,2-mm BP-350M (HEAT, regimental)"}
-; [new] stuff shell/bullet76.rus.canister.ammo | weight 13 | used by 76mm_zis3, 76mm_f32, 76mm_f34, 76mm_l11 (canister build 2026-11-29)
+; [new] stuff shell/bullet76.rus.canister.ammo | weight 13 | used by 76mm_f32, 76mm_f34, 76mm_l11 (canister build 2026-11-29); 76mm_zis3 dropped (Set 32 2026-11-29: owner 32.1 "drop canister off of it" (M1943), 32.2 "drop the zis then" (ZiS-3))
 {"bullet76 rus canister" 	"76,2-mm Shch-350 (CANISTER)"}
+; [new] stuff shell/bullet76.rus.shrapnel.ammo | weight 8.2 | used by 76mm_zis3, 76mm_f32, 76mm_f34, 76mm_l11 (shrapnel build 2026-11-29)
+{"bullet76 rus shrapnel" 	"76,2-mm Sh-354 (SHRAPNEL, bursts at 89 m)"}
+; [new] stuff shell/bullet76.rusreg.shrapnel.ammo | weight 8.2 | used by 76mm_kt26, 76mm_m43 (shrapnel build 2026-11-29)
+{"bullet76 rusreg shrapnel" 	"76,2-mm Sh-354 (SHRAPNEL, regimental, bursts at 89 m)"}
+; [new] stuff shell/bullet76.rusreg.canister.ammo | weight 8.2 | used by 76mm_kt26 (owner "add canister data", 2026-11-29); 76mm_m43 dropped (Set 32 2026-11-29: owner 32.1 "drop canister off of it" (M1943), 32.2 "drop the zis then" (ZiS-3))
+{"bullet76 rusreg canister" 	"76,2-mm Shch-350 (CANISTER, regimental)"}
 ; [new] stuff shell/bullet85.rus.aphe.ammo | weight 14.5 | used by 85mm_zis53
 {"bullet85 rus aphe" 		"85-mm BR-365K (APHE)"}
 ; [new] stuff shell/bullet85.rus.aphebc.ammo | weight 14.5 | used by 85mm_zis53

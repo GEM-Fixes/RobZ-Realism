@@ -63,13 +63,11 @@
 	; 2026-11-29 (owner: "split them", armour split): turret_drive, the internal box of "new_components"
 	;   (tank_unarmed.ext:252), falls in the turret area ("turret*") and has no own thickness, so with the turret
 	;   top argument at 0 it would read 0 on top / bottom; it keeps what it read before; was the macro 50 / 30 / 30 / 10
-	{volume "turret_drive"
-		{thickness 30
-			{front	50}
-			{top	10}
-			{bottom	10}
-		}
-	}
+	; 2026-11-29 (owner, asked "The turret drive is an internal box that reads turret armour (up to 102). Set it to 0 like other internal modules?": "3.2 0"): turret_drive own slots 0, so it reads 0 like internal_components / transmission
+	;   (no own value, no area) wherever its turret area side is 0; was own 30, front 50, top 10, bottom 10
+	;   front / left / right / rear still read the turret area (50 / 30 / 30 / 30): the area wins over the own slot
+	;   (eGameEntityArmor.cpp:135-137) and is picked by the name "turret*" (:477-487); a def cannot make them 0
+	{volume "turret_drive"	{thickness 0}}	; was 30, front 50, top 10, bottom 10; internal part, owner 2026-11-29: "0 for now store otherwise"
 	{Volume "turret1"
 		{component "turret"}
 		{tags "turret"}
@@ -92,12 +90,23 @@
 		{thickness 10}
 	}
 	{volume "zip1"
-		{thickness 6}
+		; 2026-11-29 (owner: "if they have a hit box and or armor then they need to be in the split"): zip1 turret bin = Gates of Hell basket 5, [G] panzer4h.ext:97-98; was 6
+		{thickness 5}
 	}
 	{volume "detail7"
 		{component "detail7"}
 		{thickness 7.5}
 	}
+	; 2026-11-29 wave8 boxes (owner: "if they can stop an he shell or affect pen keep them"): new volume "cupola" (a box on the turret bone, added to pz4h.mdl), the
+	;   commander cupola; tag turret (owner: "yes", a cupola hit counts as a turret hit); the name falls in no armour area,
+	;   so these own slots are what it reads. Source Gates of Hell panzer4h.ext:93-97 cupola 50, top 8; rolled (no CastSteel
+	;   line), taken as it is; was: no volume
+	{volume "cupola" {tags "turret"} {thickness 50 {top 8}}}
+	; 2026-11-29 wave8 boxes (owner: "if they can stop an he shell or affect pen keep them"): new volume "detail4" (a box on its own bone detail4, added to pz4h.mdl),
+	;   the two spare road wheels on the left fender behind the skirts; Gates of Hell panzer4h.ext:11-12 ("shield" args
+	;   "shield1" 20, "shield2" 20; two wheel cylinders in panzer4h.mdl, the file's note says "spare tracks 20mm"), plain
+	;   "shield" macro, no CastSteel, so 20 as it is; own name (no armour area), no "shield" tag (as detail7); was: no volume
+	{volume "detail4" {component "detail4"} {thickness 20}}
 	; --- end Godny hitbox armor ---
 	{volume "shieldl61"
 		{tags "shield"}
@@ -115,6 +124,11 @@
 	("armor_medium" turret(50 30 30 0) body(80 0 20 0))
 	("armor_engine"  t(30 30 20 22))
 	("armor_mantlet" t(50))
+	; 2026-11-29 (owner: "move the mantlet to gun group , remove it from the spalling"): mantlet has a plate behind it
+	;   (turret1 and turret front 50; model ray check E:/arsenal-tmp/wave6/mantlet/behind/), so it is part of the gun: the volume tag "mantlet_gun"
+	;   takes it out of the spall rows and the turret hit rows (tank.inc damage_process_bullet_hit); a pierce runs the mantlet = gun
+	;   branch only (damage_process_pierce); "-turret" drops a turret tag if one is set; was: counted as turret (BALANCE.md 0zq)
+	{volume "mantlet" {tags "-turret mantlet_gun"}}
 	; 2026-11-29 (owner: "split them", "Assume goh is right"): skirts (spaced plates, own shield* volumes) 5 mm, GoH panzer4h.ext:7,14-23 (turret skirts shieldt* 5 too); was 10
 	("shield" args 5)
 

@@ -19,7 +19,7 @@
 ("squad_3_sequence" side(rus) name(smgsv5) member1(rus_squadleader2_43:1) member2(rus_smg2_43:1) member3(rus_smg2:8) charge(0) tags(all inf_only 43 44 45) group(squad_2) button(squad1) icon(7) level(1) cost(98) fore(1.0))
 
 ;{price {rule squad} {add "truck"} {members 123.15} {cost 139}}
-("squad_with4types_vehicle" side(rus) name(smgs_mot) c(60) g(squad_2) v1(zis5) c1(rus_squadleader2_43:1) c2(rus_smg2_43:1) c3(rus_smg2:8) b(squad1) t(all inf_only 43 44 45) level(1) cost(137) f(-1.0))
+("squad_with3types_vehicle" side(rus) name(smgs_mot) c(60) g(squad_2) v1(zis5) c1(rus_squadleader2_43:1) c2(rus_smg2_43:1) c3(rus_smg2:8) b(squad1) t(all inf_only 43 44 45) level(1) cost(137) f(-1.0)) ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was squad_with4types_vehicle (c4 unset: mp/rus/604)
 
 ;{price {rule squad} {members 145.6} {cost 146}}
 ("squad_7" side(rus) name(sapper_squad) member1(rus_sapper_sl:1) member2(rus_sapper_smg:1) member3(rus_sapper_smg2:2) member4(rus_sapper_rifle1:1) member5(rus_sapper_rifle2:1) member6(rus_sapper_rifle3:1) member7(rus_sapper_rifle4:2) charge(0) tags(all inf_only 43 44 45) group(squad_2) button(squad1) level(1) cost(172) fore(1.0))
@@ -50,7 +50,7 @@
 ("squad_6_sequence" side(rus) name(riflemans_riflev5) member1(rus_squadleader_smg:1) member2(rus_smg:1) member3(rus_rifle_sa:1) member4(rus_rifle:6) member5(rus_mgun:1) member6(rus_mgun_asst:1) charge(0) tags(all inf_only 43 44 45) group(squad_2) button(squad1) icon(9) level(1) cost(108) fore(1.0))
 
 ;{price {rule squad} {add "truck"} {members 130.77} {cost 147}}
-("squad_with7types_vehicle" side(rus) name(riflemans_rifle_mot) c(60) g(squad_2) v1(zis5) c1(rus_squadleader_smg:1) c2(rus_smg:1) c3(rus_rifle_sa:1) c4(rus_rifle:6) c5(rus_mgun:1) c6(rus_mgun_asst:1) b(squad1) t(all inf_only 43 44 45) level(1) cost(167) f(-1.0))
+("squad_with6types_vehicle" side(rus) name(riflemans_rifle_mot) c(60) g(squad_2) v1(zis5) c1(rus_squadleader_smg:1) c2(rus_smg:1) c3(rus_rifle_sa:1) c4(rus_rifle:6) c5(rus_mgun:1) c6(rus_mgun_asst:1) b(squad1) t(all inf_only 43 44 45) level(1) cost(167) f(-1.0)) ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was squad_with7types_vehicle (c7 unset: mp/rus/607)
 
 ;------------------------------shock troops ||| vet 4-----------------------------------------------------------
 
@@ -58,7 +58,7 @@
 ("squad_5" side(rus) name(shock_assault) member1(rus_shock_sl_smg:1) member2(rus_shock_smg:3) member3(rus_shock_smg2:2) member4(rus_shock_smg3:2) member5(rus_shock_flame:1) charge(20) tags(all inf_only 42 43 44 45) group(squad_3) button(squad1) level(1) cost(138) fore(1.0))
 
 ;{price {rule squad} {add "halftrack"} {members 141.68} {cost 200}}
-("squad_with6types_vehicle" side(rus) name(shock_assault_mech) c(60) g(squad_3) v1(m3) c1(rus_shock_sl_smg:1) c2(rus_shock_smg:3) c3(rus_shock_smg2:2) c4(rus_shock_smg3:2) c5(rus_shock_flame:1) b(squad1) t(all inf_only 42 43 44 45) level(1) cost(196) f(-3.0))
+("squad_with5types_vehicle" side(rus) name(shock_assault_mech) c(60) g(squad_3) v1(m3) c1(rus_shock_sl_smg:1) c2(rus_shock_smg:3) c3(rus_shock_smg2:2) c4(rus_shock_smg3:2) c5(rus_shock_flame:1) b(squad1) t(all inf_only 42 43 44 45) level(1) cost(196) f(-3.0)) ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was squad_with6types_vehicle (c6 unset: mp/rus/606)
 
 ;{price {rule squad} {members 123.67} {cost 124}}
 ("squad_6" side(rus) name(shock) member1(rus_shock_sl:1) member2(rus_shock_smg2:2) member3(rus_shock_sa:2) member4(rus_shock_rifle:2) member5(rus_shock_mg:1) member6(rus_shock_mg_asst:1) charge(20) tags(all inf_only 42 43 44 45) group(squad_3) button(squad1) level(1) cost(121) fore(1.0))
@@ -74,9 +74,9 @@
 ;------------------------------paratroopers |||| vet 7---------------------------------------------------------
 
 ;{price {rule squad} {members 283.4} {cost 283}}
-("squad_with7types" side(rus) name(paras) c(360) g(squad_5) c1(rus_para_sl:1) c2(rus_para_smg3:2) c3(rus_para_sa:2) c4(rus_para_rifle:2) c5(rus_para_mg:2) c6(rus_para_mg_asst:2) b(squad1) t(all inf_only 44 45) level(1) cost(266) f(1.0))
+("squad_with6types" side(rus) name(paras) c(360) g(squad_5) c1(rus_para_sl:1) c2(rus_para_smg3:2) c3(rus_para_sa:2) c4(rus_para_rifle:2) c5(rus_para_mg:2) c6(rus_para_mg_asst:2) b(squad1) t(all inf_only 44 45) level(1) cost(266) f(1.0)) ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was squad_with7types (c7 unset: mp/rus/3607)
 ;{price {rule squad} {add "para"} {members 283.4} {cost 333}}
-("squad_with7types_vehicle" side(rus) name(paras_drop) c(900) g(squad_55) v1(airborne_spawner) c1(rus_para_sl:1) c2(rus_para_smg3:2) c3(rus_para_sa:2) c4(rus_para_rifle:2) c5(rus_para_mg:2) c6(rus_para_mg_asst:2) b(squad1) t(all inf_only 44 45 only-one) level(1) cost(316) f(1.0))
+("squad_with6types_vehicle" side(rus) name(paras_drop) c(900) g(squad_55) v1(airborne_spawner) c1(rus_para_sl:1) c2(rus_para_smg3:2) c3(rus_para_sa:2) c4(rus_para_rifle:2) c5(rus_para_mg:2) c6(rus_para_mg_asst:2) b(squad1) t(all inf_only 44 45 only-one) level(1) cost(316) f(1.0)) ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was squad_with7types_vehicle (c7 unset: mp/rus/9007)
 
 ;------------------------------AP and AT miners, sappers || vet 2-----------------------------------------------
 

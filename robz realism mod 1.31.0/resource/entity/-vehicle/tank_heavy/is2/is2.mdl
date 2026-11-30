@@ -727,3 +727,33 @@
 	{Bone "engine"}
 	{Position -6.0	0.0	2.0}
 }
+; 2026-11-29 wave8 boxes allied (owner: "if they can stop an he shell or affect pen keep them"): new box detail5 on bone detail5, 20.06 x 6.3 x 7.26 units, sized on the RobZ mesh: right rear external fuel tank (detail5 mesh x -56.05..-35.99, y 25.36..31.66, z 26.16..33.42); Gates of Hell is2_43.ext:9 detail5 5; thickness in the def; was: no volume
+{Volume "detail5"
+	{Box 20.06 6.3 7.26}
+	{Bone "detail5"}
+	{Position -11.4295	-28.51	0.0025}
+}
+; 2026-11-29 wave8 boxes allied (owner: "if they can stop an he shell or affect pen keep them"): new box detail6 on bone detail5, 20.06 x 6.3 x 7.26 units, sized on the RobZ mesh: right front external fuel tank (detail5 mesh x -33.19..-13.13, y 25.36..31.66); Gates of Hell is2_43.ext:10 detail6 5; thickness in the def; was: no volume
+{Volume "detail6"
+	{Box 20.06 6.3 7.26}
+	{Bone "detail5"}
+	{Position 11.4305	-28.51	0.0025}
+}
+; 2026-11-29 wave8 boxes allied (owner: "if they can stop an he shell or affect pen keep them"): new box detail7 on bone detail5, 20.06 x 6.3 x 7.26 units, sized on the RobZ mesh: left front external fuel tank (detail5 mesh x -33.19..-13.13, y -31.66..-25.36); Gates of Hell is2_43.ext:11 detail7 5; thickness in the def; was: no volume
+{Volume "detail7"
+	{Box 20.06 6.3 7.26}
+	{Bone "detail5"}
+	{Position 11.4305	28.51	0.0025}
+}
+; 2026-11-29 wave8 boxes allied (owner: "if they can stop an he shell or affect pen keep them"): new box detail2_1 on bone detail5, 20.06 x 6.3 x 7.26 units, sized on the RobZ mesh: left rear external fuel tank (detail5 mesh x -56.05..-35.99, y -31.66..-25.36); Gates of Hell is2_43.ext:12 detail8 5; thickness in the def; was: no volume
+{Volume "detail2_1"
+	{Box 20.06 6.3 7.26}
+	{Bone "detail5"}
+	{Position -11.4295	28.51	0.0025}
+}
+; 2026-11-29 wave8 boxes allied (owner: "if they can stop an he shell or affect pen keep them"): new box cupola on bone turret, 14.6 x 14.6 x 6.6 units, sized on the RobZ mesh: commander cupola (ring centre x 0, y -7.0, diameter ~16.5, side 0.886 x 16.5 = 14.6; z 46.1 turret roof volume top .. 52.7 over the hatch); Gates of Hell is2_43.ext:81-87 cupola 90 / top 30 CastSteel; thickness in the def; was: no volume
+{Volume "cupola"
+	{Box 14.6 14.6 6.6}
+	{Bone "turret"}
+	{Position -13.1703	7	15.9332}
+}

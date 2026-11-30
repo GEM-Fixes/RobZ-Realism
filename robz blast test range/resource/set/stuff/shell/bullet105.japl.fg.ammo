@@ -1,0 +1,31 @@
+{from "pattern fg"
+	{tag "big" "size_medium" "shell_big"}
+	{inventory
+		{size 5 1}
+	}
+	; F ladder, blast rework 2026-11-30 (owner: "Begin implementing the now current version of the blast rework";
+	; F-long chosen, owner "A"): flat 0.006 to the core edge c 5.46 m, linear to 0 at 27.28 m.
+	; human.inc reads the kill chance from the energy (one shared table). Round 105 mm M1.
+	; Listed first so its blast_hit comes before the strong layers of the same burst [I].
+	{damage blastwave
+		{energy 0.006}
+		{area 5.46 27.28}
+	}
+	("fg_medium_f" args 6.6)	; 2026-11-29 (owner: "take the mods", fragment inputs 21.3): filler 2.52 kg (MACE bulletjap_105.he; was 2.3) -> 4.64 + 0.79 x 2.52 = 6.63 on the fg_medium line; was 6.5	; was ("fg_medium" args 6.6) (blast rework 2026-11-30)
+	("jap_he" args 1.1)
+	{mass 21}
+
+	; anti-apc
+	{damage add blastwave
+		{energy 3.5}
+		{area 4 5}
+	}
+	{entity "shell_fg_105"}
+	{trace
+		{view "/texture/fx/trace"
+			{Light 0}
+			{ScaleY 0}
+		}
+		{length 0}
+	}
+}

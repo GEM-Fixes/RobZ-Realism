@@ -65,7 +65,7 @@
 ; [new] stuff rifle/m91_carcano | takes 6x52
 {"m91_carcano" "Carcano Modello 1891"}
 ; [new] stuff rifle/brixia45_m35 | weight 10 | takes brixia45.fg
-{"brixia45_m35" "Brixia 45mm Mortar"}
+{"brixia45_m35" "45mm Brixia Modello 35"}
 ; [new] stuff rifle/feg_35m | takes 8x56
 {"feg_35m" "FEG 35M"}
 ; [new] stuff rifle/feg_43m | takes 7x57
@@ -118,6 +118,8 @@
 {"type44_carbine"	"Type 44 Carbine"}
 ; [new] stuff rifle/type99rifle_bayonet | takes arisaka7-7_clip
 {"type99rifle_bayonet"	"Type 99 Arisaka w/ bayonet"}
+; [new] stuff rifle/type99rifle_he | weight 10 | takes type99_grenade.fg
+{"type99rifle_he" "Type 99 Arisaka w/ Type 100 Grenade Discharger"}
 ; [new] stuff rifle/sniper/type97sniper | takes arisaka6-5_clip
 {"type97sniper" 	"Type 97 Arisaka w/ 2.5x Scope"}
 ; [new] stuff rifle/sniper/type99sniper | takes arisaka7-7_clip

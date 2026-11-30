@@ -125,7 +125,7 @@
 ("unit_vehicle_members_sided" side(rus) name(veteran_sniper_hero) vehicle1(gaz67) member1(rus_vetsniper:2) member2(tankman2:0) charge(240) tags(all hero 44 45 sniper_h_g) group(h1) button(hero) level(1) cost(1.0) fore(-0.5))
 
 ;{price {rule hero_squad} {paid "sp"} {cost 1} {members 44.25} {note "no breed file, not in the sum: rus/rus_at_rifle_ptrs"}}
-("unit_infantry_sided_members3" side(rus) name(ptr_anti_tank_detachment_hero) member1(rus_at_rifle:1) member2(rus_at_rifleassist:1) member3(rus_at_rifle_ptrs:2) charge(120) tags(all hero 44 45) group(h9) button(hero) level(1) cost(1.0) fore(-1.5))
+("unit_infantry_sided_members3" side(rus) name(ptr_anti_tank_detachment_hero) member1(rus_at_rifle:2) member2(rus_at_rifleassist:3) member3(rus_at_rifle_ptrs:1) charge(120) tags(all hero 44 45) group(h9) button(hero) level(1) cost(1.0) fore(-1.5))	; 2026-11-29 cardfix pass2, owner: "it should be one with a ptrs, 2 with a ptrd, and 3 assistants" - was member1(rus_at_rifle:1) member2(rus_at_rifleassist:1) member3(rus_at_rifle_ptrs:2) (no breed file)
 
 ;{price {rule hero_squad} {paid "sp"} {cost 3} {members 395.37}}
 ("unit_infantry_sided_members6" side(rus) name(rifle_platoon_hero) member1(rus_squadleader_smg:3) member2(rus_rifle_sa:6) member3(rus_rifle:6) member4(rus_smg:9) member5(rus_mgun_asst:3) member6(rus_mgun:3) charge(120) tags(all hero 44 45) group(h2) button(hero) level(1) cost(3.0) fore(-0.5))
@@ -151,3 +151,6 @@
 ("unit_two_vehicles_members_sided" side(rus) name(dual_is_1_heavy_tanks_hero) vehicle1(is1) member1(tankman:3) member2(tankman2:1) charge(800) tags(all hero 44 45) group(h9) button(hero) level(1) cost(12.0) fore(-0.8)) ;1440 sec
 
 ("unit_two_vehicles_members_sided" side(rus) name(stalins_sledgehammers_hero) vehicle1(203b4) member1(vehicle_supporter:2) member2(tankman2:0) charge(1200) tags(all hero artillery heavyart 44 45) group(h11) button(hero) level(1) cost(17.0) fore(-0.5))
+
+; 2026-11-29 audit F4: set-up entry only (no card) for a vehicle that cards of this list spawn; figures of the same vehicle's card in rus/vehicles_43.set
+{"m3"                    ("extra" t() sc(200) cw(0) cp(0))}	; twin m3 card (rus/vehicles_43.set:10)

@@ -1,0 +1,27 @@
+{bullet
+	{tag "ammo ap shell dropboxed cumulative_tiny pierce rocketlauncher bazooka"}
+	{entity "gewehrpanzergranate"}
+	{tag "pierce"}
+
+	{view "gewehrpanzergranate"
+	;{tail "grenade_tail" "tail"}
+	}
+	; F ladder, blast rework 2026-11-30 (owner: "Begin implementing the now current version of the blast rework";
+	; F-long chosen, owner "A"): flat 0.006 to the core edge c 1.91 m, linear to 0 at 8.73 m.
+	; human.inc reads the kill chance from the energy (one shared table). Round M24 stick family, nearest family by today T [I].
+	; Listed first so its blast_hit comes before the strong layers of the same burst [I].
+	{damage blastwave
+		{energy 0.006}
+		{area 1.91 8.73}
+	}
+	{damage add blastwave
+		{energy 1.0}
+		{area 3 5}
+	}
+	{inventory
+		{weight 20}
+		{size 2 1}
+	}
+	{mass 0.465}	; 2026-11-29 (owner: "3 handle ALL weapon and ammo masses to the best of your ability"): complete round, Brixia M35 45 mm bomb about 0.465 kg [I]; was 0.025
+	{cumulative 1}
+}

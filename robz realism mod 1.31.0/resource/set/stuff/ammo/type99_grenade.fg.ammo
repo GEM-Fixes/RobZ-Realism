@@ -1,0 +1,26 @@
+; type99_grenade.fg.ammo: Japanese Type 99 ("Kiska") hand grenade fired as an HE rifle grenade from the Type 100
+;   grenade discharger (rifle/type99rifle_he). One inventory unit = one grenade.
+; Sources: MACE (Gates of Hell Workshop 2905667604, read only, nothing copied) ammo/type99_grenade.he.ammo and
+;   rifle/grenade/type38_grenade_launcher (Type 99 HE from the Type 100 launcher, 15 per regular rifle grenadier);
+;   Wikipedia "Type 99 grenade" (300 g, 58 g cast picric acid, 1939); TM-E 30-480 via lonesentry.com (about 10 oz).
+; Peers: ammo/k98_grenade.fg.ammo, ammo/m1garand_grenade.fg.ammo (file form). Blast = the hand grenade it is built on
+;   (grenade/01 grenade_ap/type99.grenade 1.0 @3.3-6.3, filler rule of notes/robz-filler-audit-grenades.md).
+; Fragments: mass 0.30 - filler 0.058 = 0.242 kg metal, under the 0.5 kg ring floor: no ring (notes/robz-fragment-inputs.md).
+; Look: em_mk3_ammo reused (generic frag rifle grenade, as m1garand_grenade.fg) [I]. Date 2026-11-29. Not run in the game.
+{from "pattern riflegrenade_ammo"
+	{entity "em_mk3_ammo"}
+	{tag "fg grenade"}
+
+	{view "em_mk3_ammo"
+	;{tail "grenade_tail" "tail"}
+	}
+	{damage blastwave
+		{energy 1.0}
+		{area 3.3 6.3}
+	}
+	{inventory
+		{weight 20}
+		{size 2 1}
+	}
+	{mass 0.3}	; 2026-11-29: complete round = Type 99 hand grenade 0.30 kg (Wikipedia 300 g; TM-E 30-480 about 10 oz) [V]
+}

@@ -4,41 +4,20 @@
 		(include "desc/vanilla/human.inc")
 		{"special"
 			(include "desc/vanilla/human/special.inc")
+			(include "desc/mod/human/special.inc")
 		}
 		{"mp"
-			{"axis_minor"
-				(include "desc/mod/human/axis_minor.inc")
-			}
-			{"rus"
-				(include "desc/vanilla/human/mp/rus.inc")
-				(include "desc/mod/human/rus.inc")
-			}
-			{"rus_guard"
-				(include "desc/mod/human/rus_guard.inc")
-			}
-			{"hun"
-				(include "desc/mod/human/hun.inc")
-			}
 			{"usa"
 				(include "desc/vanilla/human/mp/usa.inc")
 				(include "desc/mod/human/usa.inc")
 			}
-			{"usmc"
-				(include "desc/mod/human/usmc.inc")
-			}
-			{"fra"
-				(include "desc/mod/human/fra.inc")
-			}
-			{"ger_ss"
-				(include "desc/mod/human/ger_ss.inc")
-			}
-			{"ger2"
-				(include "desc/vanilla/human/mp/ger2.inc")
-				(include "desc/mod/human/ger2.inc")
-			}
 			{"ger"
 				(include "desc/vanilla/human/mp/ger.inc")
 				(include "desc/mod/human/ger.inc")
+			}
+			{"rus"
+				(include "desc/vanilla/human/mp/rus.inc")
+				(include "desc/mod/human/rus.inc")
 			}
 			{"eng"
 				(include "desc/vanilla/human/mp/eng.inc")
@@ -47,6 +26,28 @@
 			{"jap"
 				(include "desc/vanilla/human/mp/jap.inc")
 				(include "desc/mod/human/jap.inc")
+			}
+			{"ger2"
+				(include "desc/vanilla/human/mp/ger2.inc")
+				(include "desc/mod/human/ger2.inc")
+			}
+			{"axis_minor"
+				(include "desc/mod/human/axis_minor.inc")
+			}
+			{"ger_ss"
+				(include "desc/mod/human/ger_ss.inc")
+			}
+			{"rus_guard"
+				(include "desc/mod/human/rus_guard.inc")
+			}
+			{"usmc"
+				(include "desc/mod/human/usmc.inc")
+			}
+			{"fra"
+				(include "desc/mod/human/fra.inc")
+			}
+			{"hun"
+				(include "desc/mod/human/hun.inc")
 			}
 		}
 		{"civilian"
@@ -173,6 +174,8 @@
 		(include "desc/mod/entity/unlisted/btr.inc")
 		(include "desc/mod/entity/unlisted/cannon.inc")
 		(include "desc/mod/entity/unlisted/car.inc")
+		(include "desc/mod/entity/unlisted/inventory.inc")
+		(include "desc/mod/entity/unlisted/marine.inc")
 		(include "desc/mod/entity/unlisted/mg_tripods.inc")
 		(include "desc/mod/entity/unlisted/misc.inc")
 		(include "desc/mod/entity/unlisted/mortars.inc")

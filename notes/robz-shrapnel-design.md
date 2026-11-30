@@ -158,7 +158,7 @@ the canister system with other numbers and the same test. O5 for howitzers is a 
 | tail fx           | canister_tail pattern: 1 entity, alpha 0, 100 m/s,   | entity/fx/weapon/shrapnel_tail_NN.def   |
 |                   | timetolive 0.05                                      | + the puff view (3.3)                   |
 | carrier script    | canister block shape: gravity 0, timed delays, two   | {"shrapnel_carrier_NN"} in dummy.inc;   |
-|                   | blastwaves per ring, delete on contact / ground hit  | first ring at t_b, `offset 0 0 1`       |
+|                   | blastwaves per ring, delete on contact / ground hit  | first ring at t_b, `offset 0 0 20`      |
 | round file        | the canister .ammo shape                             | set/stuff/shell/bullet76.rus.shrapnel   |
 |                   |                                                      | .ammo etc. (tags below)                 |
 | gun block         | the {parameters "canister"} shape                    | {parameters "shrapnel"} in each ADD     |
@@ -173,6 +173,8 @@ barrage `_2` files (filling "... art" / "... fg") cannot load it [V fillings in 
 Own files for the other fillings: "bullet76 rusreg shrapnel" (76mm_kt26, 76mm_m43), "bullet76_rus shrapnel"
 (76mm_1909, np_76mm_f22), "bullet75_ita shrapnel" (75/27), "bullet75 jap shrapnel" (Type 90).
 No flag name (the scripts set none; 127 of 128 stays). No collider name (reuses "stuff"; 29 of 32 stays).
+Flag table now (2026-11-29, after W5, BALANCE 0zzd): 120 of 128 (check: ialint <mod> --game <AS2 install>; it warns at
+126-127 and fails at 128); mod-only ialint STATS 95 flag names, 6 able names.
 
 ### 4.2 Geometry and the range scale
 - Zone depth from the real lethal depth D past the burst, on the canister's small-arms line:
@@ -186,8 +188,10 @@ No flag name (the scripts set none; 127 of 128 stays). No collider name (reuses 
 - Chances: real mean hits on a standing man (0.5 m2) at real X = x / k: m = N x 0.5 / (pi (X tan a)^2), centre
   1.5 m, edge 0.5 m; P = 1 - exp(-hits). Layers inner 0.8 w, outer 1.6 w; rings every 0.6 x the outer radius
   (canister 0.5); rings end where the real centre chance falls under 0.10 [I, model zone.js].
-- Burst height: rings raised 1 m over the carrier line (`offset 0 0 1`), about 2-2.5 m over the ground for a
-  towed gun [I]. Higher rays reach men in trenches more than real balls did; lower rays stop on parapets [T].
+- Burst height: rings raised 1 m over the carrier line (`offset 0 0 20`), about 2-2.5 m over the ground for a
+  towed gun [I]. The blastwave offset is in engine units of 1/20 m (eIA_GameEntity.cpp:362-365): the first
+  build wrote `offset 0 0 1` (5 cm) and `0 0 0.5` (2.5 cm); fixed to 20 and 10 on 2026-11-29.
+  Higher rays reach men in trenches more than real balls did; lower rays stop on parapets [T].
 - Carrier speed 100 m/s as the canister: one MP tick (20-65 ms) moves a ring 2-6.5 m, the same on every PC
   [V study].
 
@@ -464,3 +468,140 @@ S6. BT-7A (Q-23): 10 shrapnel of its 75 rounds, plus the KT-28 canister of Q-20 
 S7. Skip the rounds for guns no unit carries (np_76mm_f22, 75mm_m1897a4) until a unit uses them? Recommend
     skip.
 S8. Use 0.77 x the gun's own AP pierce for the shrapnel head, from base GoH's own ratio? Recommend yes.
+
+## 9. Historical fuze settings (owner S2: "note historical settings")
+
+The build gives each round one fixed fuze time (section 10). What the real crews had, per shell, as far as a source
+says it. "not documented" = no source read today gives it; nothing is filled in from memory.
+
+Per shell:
+- Sh-354, -T, -G, 76 mm (ZiS-3, F-22, USV, F-32, F-34, L-11, ZiS-5, SU-76): fuzes 22-sec, 22P, 22PG, T-6, D [R 1].
+  Running time: the 22-sec fuze up to 22 s by its name; the setting table is not documented. T-6: set for time,
+  impact, or "on canister" (bursts at the muzzle) [R 2]. How the crew set it: not documented. Typical burst height
+  and distance short of the target in Soviet practice: not documented.
+- Sh-354 in the USh-352 round (mountain gun M1909): the round only [R 1]; fuze, setting and burst not documented.
+- Regimental 76 mm (M1927/32 = KT-28, M1943): rounds USh-353D and USh-344 [R 1]; fuze, setting and burst not
+  documented.
+- 75/27 granata a pallette (Italy): fuze, setting and burst not documented.
+- Japanese 75 mm shrapnel (Model 90 gun): listed as issued [R 4]; fuze, setting and burst not documented.
+
+General practice (any army, the only figures found) [R 3]:
+- Burst height: about 30 ft (9 m) over the target in a 1917 account.
+- Lethal depth past the burst: about 300 yd (275 m) for field guns, 400 yd and more (365 m) for heavy guns; the
+  build's zone depth comes from these (section 4.2).
+- The burst adds about 150 ft/s (46 m/s) to the balls' speed.
+- British 18-pdr fuzes of 1914 could not be set under 1,000 yd; shrapnel worked best at 1,800-2,400 yd.
+- British crews set the running time with a fuze indicator at each gun, from the range ordered.
+
+What the build does with it: one fixed time per round (burst 89 m game, zone to 180 m), the T-6 "on canister"
+setting is not built (O3, the canister rounds cover that use), and no second setting (O2). Real settings would
+follow the range; the build's fixed time is the S2 simplification.
+
+Sources:
+1. ww2data.blogspot.com, 2015/08, "76mm Artillery and Tank Gun Projectiles": Sh-354 6.5 kg, about 260 balls of
+   12.7 mm, 11 g, 85 g charge; fuzes 22-sec, 22P, 22PG, T-6, D; rounds USh-344, USh-352, USh-353D, USh-354G
+   (complete round 9.05 kg). No running times or settings.
+2. metis.fenixinsight.com, "T-6 PTT TSQ fuze" (via a web search summary): powder-train time and super-quick fuze,
+   set to act at the muzzle (canister effect), on time, or on impact; for spin-stabilised shells 76-152 mm incl.
+   shrapnel. No running time given.
+3. en.wikipedia.org "Shrapnel shell": burst height, lethal depths, the added speed, the 18-pdr limits, fuze
+   indicators.
+4. lonesentry.com, TM-E 30-480 (Sept 1944): shrapnel listed for the Model 90 75 mm gun (section 5.2).
+Not read: the Soviet manual "Boepripasy artillerii" (1947, bulletpicker.com PDF, found by search; bulletpicker
+refused a direct fetch earlier, HTTP 403, not worked around), which may give the 22-sec and T-6 tables.
+
+
+## 10. As built (2026-11-29, stage 1; not run in the game)
+
+- Rounds (set/stuff/shell): bullet76.rus.shrapnel, bullet76.rusreg.shrapnel, bullet76_rus.shrapnel,
+  bullet75_ita.shrapnel, bullet75.jap.shrapnel (.ammo). Mass = the filling's HE round; no "canister", "fg", "art".
+- Change from design O1: the carrier is not level (gravity 0). Each carrier flies the shell's own arc (O5 for all):
+  100 m/s, script gravity G = 9.81 x HE gravity x (100 / HE speed)^2. Seven carriers, one per launch speed:
+  shrapnel_carrier_76 (680 m/s, G 2.1215: ZiS-3, F-32, F-34, ZiS-5, vets), _76l11 (615, 2.5937), _76reg (KT-28 370,
+  7.1658), _76reg43 (M1943 262, 14.2911), _76mtn (M1909 385 at gravity 1, 0.6618), _75ita (502, 3.8928), _75jap
+  (680, 2.1215). Ring raise: 1 m, 0.5 m for _76reg, none for _76reg43 (the high arc is already over the line) [I].
+- Rings: 19 x 2 blastwaves, burst 89.17 m game (0.892 s), last ring 139.8 m (1.398 s), delete at 1.45 s; zone to
+  180 m = the HE range of every stage-1 gun. Scripts in set/interaction_entity/dummy.inc after canister_carrier_76.
+- Gun blocks {parameters "shrapnel"} at the end of 76mm_zis3, _zis3_vet, _f32, _f34, _f34_vet, _zis5_vet, _l11,
+  _kt26, _m43, _1909, 75mm_m75_27, _type90: range = HE range (180; vets 190), HE speed and gravity, pierce 3 mm
+  {0 3} {16 2} {32 1} (owner S8, the 76 mm canister ball; the 75 mm rounds take the same, no 75 mm canister).
+- Loads per section 6 (25 unit defs); t34_2.def and t34_2_guard.def held (other jobs' edits open).
+- Resupply rows (Soviet rus and rusreg, Italian, Japanese art trucks and boxes); no Finnish rows (none exist for
+  bullet76_rus). Texts in localization/desc/mod/ammo rus, ita, jap. Targeting: two "shrapnel" rules in ammo.set.
+- Range rules: group "shrapnel" {aim zone} in properties/robz/range_scale.rules.inc and the tools seed.
+- Alerts: robz_shrapnel_carrier_not_deleted, robz_shrapnel_carrier_stopped_before_burst (dummy.inc, per
+  carrier), robz_shrapnel_ring_with_source (human.inc blast_hit), static robz_shrapnel_round_without_block
+  (E:\arsenal-tmp\wave7\shrapnel\check.js: 75mm_m75_18, _m75_32, _m75_34, 75mm_type3, np_76mm_f22 load a round
+  with no block, head only).
+- Stage 2 (howitzers): not built. The barrage files fly fitted 45-degree arcs over 360-670 m game; one fixed fuze
+  time bursts on the arc only for aims in roughly the last tenth of the range (150mm_type96: a burst set for 400 m
+  lands the carrier before the fuze time at any aim under about 355 m). 105mm_type91's barrage filling holds "fg",
+  so a loadable round would need the word fg. The direct-fire 105mm_type91_2 could take the stage-1 build: owner
+  question in the hand-back.
+
+### 10.1 Follow-up 2026-11-29 (owner answers A-F; not run in the game)
+
+- Shrapnel gravity: every shrapnel block had {gravity 10}, a build error. It is now the gun's HE gravity (1.5, or 4
+  for the light howitzer preset), and each carrier's script gravity follows (G = 9.81 x g x (100 / v)^2). KT-28:
+  GoH speeds he 390, heat 290, shrapnel 370 (real m/s), gravity scaled so the 45 degree range stays at 3489 m.
+- 105mm_type91_2 (owner D "yes"): stage-1 round bullet105.jap.shrapnel.ammo, carrier and tail _105jap (546 m/s,
+  gravity 4, G 1.3163, raised 0.5 m), the stage-1 ring set (burst 89.17 m, zone to 180 m, inside the HE range 190).
+  Loads: ho-ni2 30 HE -> 27 + 3 shrapnel, t91_105m 8 -> 6 + 2. Ball count not found: 260 assumed [I].
+- Regimental canister (owner A): bullet76.rusreg.canister.ammo and {parameters "canister"} in 76mm_kt26 (390 m/s)
+  and 76mm_m43 (262 m/s), range 95, pierce 3 / 2 / 1 mm, tail canister_tail_76. Speed = each gun's HE speed [I].
+
+### 10.2 Stage 2: pseudo time fuze by tracing back the flight vector (owner E, F): finding, not built
+
+Can data do it? Every step exists in the engine at the code level; two steps have no safe data form yet.
+
+1. The carrier flies the shell's own arc (as stage 1).
+2. On ground_hit the carrier's velocity is still the one before the impact. eBodyImpact::Finish runs at
+   eBodySimulator.cpp:125, before the contacts at :126-141; the grenade simulator damps velocity only in
+   AddContact (:219-241) [V code]. The ground_hit command carries no position (value and volume only).
+3. {spawn "<pointer>" dir_velocity} turns the spawned entity's X axis along that velocity
+   (eIA_Generic.cpp:302-307); actions nested in the spawn run on the spawned entity (:313-318) [V code].
+4. From the pointer, a nested {spawn ... local_offset -d 0 0} lands at m_localOffset x the pointer transform
+   (eIA_Generic.cpp:264) = L - d u, the traced-back burst point B. A {blastwave ... bone "basis" offset -d 0 0}
+   is placed in the bone frame the same way (eIA_GameEntity.cpp:323-331); both offsets are in engine units,
+   d m = 20 d (eLightView.cpp:399-404, eIA_GameEntity.cpp:362-365) [V code; that the transform holds the
+   rotation at once is I; the behaviour is T].
+5. The pierce entity: {stuff_detonate} (eIA_Actor.cpp:1150-1158) calls eStuffExtender::Detonate
+   (eEntityStuff.cpp:106-120). Each {damage} effect of the entity's stuff fires at the entity position, along the
+   entity velocity when it is simulated; an entity at rest fires along the command direction or straight up.
+   The only effect that makes a bullet is "cumulative" (eDamageCumulative.cpp:32-57): one bullet of the stuff
+   tagged "cumulative_charge", with the params of the stuff tagged "cumulative_launcher" (aimRange = distance,
+   projectileDamage = damage), launched at 50 x the direction.
+
+What is missing or unsafe:
+
+- a. No action makes an entity at B that already moves along u. A spawn gives a position, or a bone and its
+  orientation, but no speed. A nested dir_velocity reads the pointer's velocity, which is zero
+  (eIA_Generic.cpp:303). Workaround: spawn the pierce entity at L along u, set gravity 0 and
+  {impulse forward -V com}. After d / V, apply {impulse forward 2V com} and then {stuff_detonate}. Two impulses
+  and a flight back up the line: [I, T].
+- b. One cumulative effect is one bullet along the axis B -> L. It strikes only what lies on that line, which is
+  what the shell itself strikes at L. An 8 degree ball cone needs N entities in a cone (an entitygenerator at B,
+  alpha 0 to 8 deg), each with its own detonate: N extra entities per shot.
+- c. The jet bullet's owner is the stuff's inflictor (eDamageCumulative.cpp:41). A script-spawned entity has none
+  (only the entitygenerator sets it, eParticleGeneratorEntity.cpp:96-103). The result is a bullet with no owner,
+  which no AS2 data uses [I, crash risk].
+- d. Neither "cumulative_launcher" nor "cumulative_charge" exists in the mod or in the AS2 data. GetStuff returns
+  null and eDamageCumulative.cpp:37-39 dereferences it: a crash unless both stuffs are defined. Defining them adds
+  two stuff types that AS64 data has never used. Spawn returns no value (the C4716 note at :29-31); Detonate drops
+  it (eEntityStuff.cpp:118), so that part is harmless.
+
+Nearest workable form: steps 1-4 only. The human rings sit on the ground footprint around L, an ellipse of about
+d tan 8 deg / sin(fall) along by d tan 8 deg across, and there is no armour pierce (stage 1 has none past the head
+either). This is a weaker form than the brief asks for, so it is not built. It waits for an in-game probe of steps 3,
+4 and 5 (one test carrier, one pointer, one pierce entity with the two stuffs) and an owner answer.
+
+Stage 1 pierce entity (owner F): it is the same mechanism and simpler. At the 89 m burst the carrier is still
+flying, so {stuff_detonate} on a carrier that carries the pierce stuff fires the jet along its own velocity with no
+trace back. The carrier comes from the tail entitygenerator, so its inflictor is set (c does not apply) [V code].
+Steps b and d still apply: one jet only, and two new stuff types with a crash if they fail to load. Not safe
+before a probe, so it is not built.
+
+Historical burst settings for the trace-back distance [I: the common gunnery rule from memory, not fetched]: field
+shrapnel burst about 50 m (real) short of the target, at a height of about 3 thousandths of the range. Howitzer
+shrapnel bursts with a shorter interval because the fall is steeper. Trace-back d (real) = interval / cos(fall
+angle); in game metres, times k = 0.33 (zone 90.83 game m / 275 real m). Per-round values wait for the build.

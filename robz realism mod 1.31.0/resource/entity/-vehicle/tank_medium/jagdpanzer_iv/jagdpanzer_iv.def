@@ -9,11 +9,17 @@
 	}
 
 	; --- Godny hitbox armor (ported from GodnyMod: jagdpanzer_iv.def) ---
+	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): the body sides of the armour macro are 0, so the own
+	;   plates of body1-body7 below are read (eGameEntityArmor.cpp:135-137; proof E:\arsenal-tmp\wave5\armour\MACRO0.md).
+	;   Version note: figures from Gates of Hell jagdpanzer4_l48 (late, 80 mm front, jagdpanzer4_l48.ext:40-87); the
+	;   early vehicle (jagdpanzer4_l48_early.ext:31-36) had 60 front. Real nominal mm; slope is the model geometry.
 	{Volume "body1"	;рубка верхн€€ часть
 		{tags "body"}
 		{component "body"}
 		{able {holed}}
-		{thickness 30
+		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): casemate upper part, sides 40 (base 30 -> 40), [G] jagdpanzer4_l48.ext:55 (body3 "middle part Top" base 40); front 80 :56,
+		;   rear 30 :57, roof 20 :58 now read; was base 30 own, read 80 front / 40 sides / 20 rear / 22 top and bottom (body area)
+		{thickness 40
 			{front	80}	;60 дл€ L48
 			{rear	30}
 			{top	20}
@@ -24,6 +30,8 @@
 		{tags "body"}
 		{component "body"}
 		;	{able {holed}}
+		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): casemate lower strip, own plates now read: sides 30, [G] jagdpanzer4_l48.ext:49 (body2 base 30), front 80 :50;
+		;   top and bottom are inner walls, Godny 0.1 kept; was read 80 front / 40 sides / 20 rear / 22 top and bottom (body area)
 		{thickness 30
 			{front	80}
 			{rear	30}
@@ -34,8 +42,11 @@
 	{Volume "body3"	;верхн€€ часть корпуса и гласис
 		{tags "body"}
 		{component "body"}
+		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): upper hull, own plates now read: sides 30, [G] jagdpanzer4_l48.ext:41 (body1 base 30), hull top in front of the
+		;   casemate 20 :43; was read 40 sides / 22 top (body area)
 		{thickness 30
-			{front	60}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): upper nose plate, 80, [G] jagdpanzer4_l48.ext:42 (late L/48; the early vehicle, jagdpanzer4_l48_early.ext:33, had 60); was 60 own, read 80 (body area)
+			{front	80}
 			{rear	22}
 			{top	20}	;гласис
 			{bottom	20}
@@ -44,6 +55,8 @@
 	{Volume "body4"	;нижн€€ часть корпуса
 		{tags "body"}
 		{component "body"}
+		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): lower hull, own plates now read: lower nose plate 50, [G] jagdpanzer4_l48.ext:44 (rear slot of body1); sides 30 :41;
+		;   belly 20 :45; was read 80 front / 40 sides / 22 bottom (body area)
 		{thickness 30
 			{front	50}
 			{rear	22}
@@ -54,7 +67,9 @@
 	{Volume "body5"	;прилив пушки
 		{tags "body"}
 		{component "body"}
-		{thickness 80
+		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): gun housing on the casemate front (all its faces carry the front slot), 75, [G] jagdpanzer4_l48.ext:62-63
+		;   (body4 "gun tower", not cast); was 80 own, read 80 front (body area)
+		{thickness 75
 			{rear	0.1}	;внутренн€€ стенка
 		;	{right	15}	;орудие дает небольшую броню
 		}
@@ -62,21 +77,27 @@
 	{Volume "body6"	;моторное верх
 		{tags "body"}
 		{component "body"}
+		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): engine bay upper part, own plates now read: sides 30, [G] jagdpanzer4_l48.ext:77 (engine2 base 30), rear 22 :80;
+		;   was read 40 sides / 20 rear (body area)
 		{thickness 30
 			{front	10}
 			{rear	22}
-			{top	10}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): engine deck, 20, [G] jagdpanzer4_l48.ext:79; was 10 own, read 22 (body area)
+			{top	20}
 			{bottom	10}
 		}
 	}
 	{Volume "body7"	;моторное низ
 		{tags "body"}
 		{component "body"}
+		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): engine bay lower part, own plates now read: sides 30, [G] jagdpanzer4_l48.ext:70 (engine1 base 30), rear 22 :72;
+		;   was read 40 sides / 20 rear (body area)
 		{thickness 30
 			{front	10}
 			{rear	22}
 			{top	20}
-			{bottom	10}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): belly under the engine, 20, [G] jagdpanzer4_l48.ext:73; was 10 own, read 22 (body area)
+			{bottom	20}
 		}
 	}
 	("vol_body_hole_only" name(hole_man))
@@ -101,14 +122,27 @@
 		{thickness 40}
 	}
 
-	("armor_spa_heavy" armor(80 40 20 22) armor2(80 30 20 22) armor3(80 30 20 22) armor4(80 30 20 22) armor5(80 30 20 22))
-	("armor_mantlet" t(80))
+	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): body area sides 0, own plates read; was armor(80 40 20 22)
+	;   (armor2-armor5 are not used by this macro, tank_unarmed.ext:1156-1242; left as they were)
+	("armor_spa_heavy" armor(0 0 0 0) armor2(80 30 20 22) armor3(80 30 20 22) armor4(80 30 20 22) armor5(80 30 20 22))
+	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): gun mantlet,
+	;   cast: nominal 75 mm x 0.9066 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 75, capped at 1; owner 2026-11-29 "As recommended") = 68.0,
+	;   [G] jagdpanzer4_l48.ext:83-85; one mantlet figure there, the gun housing (body5) and the casemate front sit behind it and are
+	;   not added in; was 80
+	("armor_mantlet" t(68.0))
+	; 2026-11-29 (owner: "move the mantlet to gun group , remove it from the spalling"): mantlet has a plate behind it
+	;   (body5 gun housing front 75; model ray check E:/arsenal-tmp/wave6/mantlet/behind/), so it is part of the gun: the volume tag "mantlet_gun"
+	;   takes it out of the spall rows and the turret hit rows (tank.inc damage_process_bullet_hit); a pierce runs the mantlet = gun
+	;   branch only (damage_process_pierce); "-turret" drops a turret tag if one is set; was: counted as turret (BALANCE.md 0zq)
+	{volume "mantlet" {tags "-turret mantlet_gun"}}
 	("armor_engine"  t(30 40 40 22))
 	("ger_5x8_sight")
 
 	("crew_4_human")
 
-	("shield" args 10)
+	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): side skirts, own volumes shieldl1-4 / shieldr1-4 in the model, 5,
+	;   [G] jagdpanzer4_l48.ext:11-26 ("schurzen 5mm" :7); was 10
+	("shield" args 5)
 
 	{extender "shield"
 		{on}

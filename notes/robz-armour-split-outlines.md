@@ -1499,3 +1499,24 @@ not added up; that case is an open question (open items Q-18).
 
 Also decided the same day: the Tiger II veteran and ace are split too ("3 split them"); the gun barrel value in
 the shared class macros goes to the Gates of Hell figure ("4 change it").
+
+### 6.8 Owner rule on layered mantlets (2026-11-29, later; it changes 6.7 where a plate sits behind the mantlet)
+
+Background: an engine read showed that every volume a shell meets is tested, nearest first, each costing energy,
+HEAT included (eBullet.cpp:696-720, :800-806, :893). A mantlet and the plate behind it already count one after
+the other.
+
+Owner: "Okay if heat is not an issue  and there is a plate behind the mantlet then use layered plates and move the
+mantlet to gun group , remove it from the spalling."
+
+Coordinator's reading:
+- Mantlet WITH a plate behind it (turret front, casemate front, gun housing): layered plates. The mantlet takes
+  its own Gates of Hell base figure (cast factor if cast), not the full figure of 6.7 and not a sum. It counts as
+  gun, not turret, in the damage scripts and is left out of the spalling. Data comment:
+  `layered: mantlet N in front of <volume> M (owner 2026-11-29: "use layered plates")`.
+  So: Jagdpanther 250 -> 120, Tiger II 161.3 -> 88.7 (110 x 0.8063), IS-2 stays 100, ISU-122 80.6.
+- Mantlet with NO plate behind it: 6.7 stays (full figure on the whole mantlet); it stays turret and stays in
+  the spalling.
+- This replaces, for the first group only, the earlier rule that the mantlet always counts as the turret
+  (BALANCE.md topic 0zq).
+The table of models (plate behind yes / no, figure, group) comes from the mantlet job: open items N-21.

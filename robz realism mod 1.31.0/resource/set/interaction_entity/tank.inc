@@ -17,49 +17,26 @@
 		}
 	)
 
+	; 2026-11-29 W1 (owner: "31.4 drop"; settled O3: the old blast counter goes off as the wear pool arrives):
+	;   the old chain is out: 10 damage_counter_blast_add includes, combat_capable_check_blast and the
+	;   Knocked Out From Armor Fatigue branch. Only the retired files called this handler (by the define
+	;   delay_tag above). The new pool: tank/safeties/safety_pool.inc. Old chain: E:/arsenal-tmp/wave9/w12/orig.
+	; ALERT robz_blast_counter_retired_call (2026-11-29): something still calls delay_tag, which only the retired
+	;   blast counter did: a retired file is back in use or a new caller came in. Costs nothing unless called.
 	{on "delay_tag"
-		{if tagged "damage_counter_blast_add1"
-			(include "tank/safeties/damage_counter_blast_add1.inc")
-			else tagged "damage_counter_blast_add2"
-			(include "tank/safeties/damage_counter_blast_add2.inc")
-			else tagged "damage_counter_blast_add3"
-			(include "tank/safeties/damage_counter_blast_add3.inc")
-			else tagged "damage_counter_blast_add4"
-			(include "tank/safeties/damage_counter_blast_add4.inc")
-			else tagged "damage_counter_blast_add5"
-			(include "tank/safeties/damage_counter_blast_add5.inc")
-			else tagged "damage_counter_blast_add6"
-			(include "tank/safeties/damage_counter_blast_add6.inc")
-			else tagged "damage_counter_blast_add7"
-			(include "tank/safeties/damage_counter_blast_add7.inc")
-			else tagged "damage_counter_blast_add8"
-			(include "tank/safeties/damage_counter_blast_add8.inc")
-			else tagged "damage_counter_blast_add9"
-			(include "tank/safeties/damage_counter_blast_add9.inc")
-			else tagged "damage_counter_blast_add10"
-			(include "tank/safeties/damage_counter_blast_add10.inc")
-			else tagged "combat_capable_check_blast"
-			(include "tank/safeties/combat_capable_check_blast.inc")
-			else tagged "cumulative_damage_blast_to_armor"
-			{damage_report "body" "<c(FF1F00)>Knocked Out From Armor Fatigue<c(FFFFFF)>"}
-			{reset_manual_control}
-			{able select 0}
-			{able repaired 0}
-			{call "notify_break"}
-			{tags add "destroyed"}
-			{delay 3 1
-				{call "engine stop view"}
-				{crew_emit}
-				{delay 2
-					{crew_emit}
-				}
-				{delay 4
-					{crew_emit}
-				}
-				{delay 6
-					{crew_emit}
-				}
-			}
+		{con "ROBZ-ALERT robz_blast_counter_retired_call: delay_tag was called but the old blast counter is retired, in tank.inc delay_tag"}
+	}
+
+	; 2026-11-29 W5 robz_spall_watch (owner: "31.4 drop"; plan W5): called by every spall capture of
+	;   damage_process_bullet_hit. One delay for all calls, so it runs 1 s after the last capture: it clears the sp_*
+	;   tags of the spall roll. Tags, not flags.
+	;   ALERT robz_spall_pend_stuck: sp_due is still set, so the {delay 0} roll of the last capture never ran.
+	;   Costs one tag test per second of hits.
+	{on "robz_spall_watch"
+		{delay 1
+			{tags remove "sp_lodged sg_hd"}	; 2026-11-29 W4
+			{if tagged "sp_due" {con "ROBZ-ALERT robz_spall_pend_stuck: sp_due still set 1 s after the last spall capture, the delay 0 roll did not run, in tank.inc robz_spall_watch"}}
+			{tags remove "sp_pend sp_due sp_v_body sp_v_turret sp_v_engine sp_v_ok sp_c_maximum sp_c_verybig sp_c_big sp_c_hv_verybig sp_c_hv_big sp_c_hv_medium sp_c_hv_small sp_c_fg sp_c_ok sp_f_front sp_f_back sp_f_left sp_f_right sp_f_top sp_f_bottom sp_f_ok"}
 		}
 	}
 
@@ -67,9 +44,12 @@
 	(include "tank/safeties/damage_counter.inc")
 	(include "tank/safeties/combat_capable_check.inc")
 
-	(include "tank/safeties/blast_safety.inc")
-
-	(include "tank/safeties/contact_safety.inc")
+	; 2026-11-29 W1 + W2 (owner: "31.4 drop"; O1 two pools, O3, O4): blast_safety.inc and the empty
+	;   contact_safety.inc are out; the blast_hit feed is now the wear pool. Rung table first, the pool uses it.
+	; 2026-11-29 W3 (owner: plan P3.2 item 4, parts that stay broken): module rules, called by the pool, so first.
+	(include "tank/safeties/safety_modules.inc")
+	(include "tank/safeties/safety_rungs.inc")
+	(include "tank/safeties/safety_pool.inc")
 
 	(include "tank/general_scripts_defines.inc")
 
@@ -119,22 +99,226 @@
 	;   pierce_engine__engine_brake - {if}, [?]
 	;   pierce_engine__engine_burn - {if}, [?]
 	;   e.g. ("damage_process_pierce" staff(bullet)  pierce_gun_main(0) pierce_front_back_track(0) pierce_left_right_track(0) pierce_inventory__explosive(0) pierce_crew_bail(0) pierce_internal_damage(0) pierce_body__ammo_fire(0) pierce_turret__ammo_fire(0) pierce_transmission_break(0) pierce_turret_drive_break(0) pierce_gun_drive_break(0) pierce_gun_breech(0)  pierce_body__burn(0) pierce_body__body_brake(0) pierce_body__body_destroy(0)  crew_shock_time(0)  pierce_turret__explosive(0) pierce_turret__tear(0) pierce_turret__turret_destroy(0) pierce_mantlet__gun_destroy(0) pierce_turret__gun_destroy(0) pierce_turret_front__turret_brake(0) pierce_turret_back__turret_brake(0) pierce_turret_left_right__turret_brake(0) pierce_turret_front__gun_brake(0.30) pierce_mantlet__gun_brake(0.30) pierce_turret_back__gun_brake(0.10) pierce_turret_left_right__gun_brake(0.10)  pierce_engine__engine_brake(1.00) pierce_engine__engine_burn(0.10) pierce_engine__fuel_leak(0) shell_shatter(0)   pierce_body__kill_charger(0.20) pierce_body__kill_gunner_main(0) pierce_body__kill_driver(0.20) pierce_body__kill_commander(0) pierce_body__kill_gunner2(0)  pierce_turret__kill_charger(0) pierce_turret__kill_gunner_main(0.20) pierce_turret__kill_driver(0) pierce_turret__kill_commander(0.20) pierce_turret__kill_gunner2(0.20))
+	; 2026-11-29 (owner: "the shatter chance only happens to uncapped, and only thick plates"): the shell shatter roll of
+	;   damage_process_pierce, moved here unchanged so the volume chain below can call it from more than one branch.
+	; robz_shatter_roll: {if rand} shell shatter roll on a main plate
+	;   chance - {if rand}, 0..1
+	;   e.g. ("robz_shatter_roll" chance(%shell_shatter))
+	(define "robz_shatter_roll"
+		{if rand %chance
+			{tags add "shell_shattered"}
+			{bullet_detonate}
+			{damage_report "body" "component/shell_shatter"}
+			{delay 0.1
+				{tags remove "shell_shattered"}
+			}
+			else
+			{set "penetrated" 1}
+			{delay 0.2
+				{set "penetrated" 0}
+			}
+		}
+	)
+	; 2026-11-29 (owner: "do R1 for now is fine"): robz_shatter_none = the else part of the roll above, for the volumes that get no roll, so
+	;   "penetrated" is set exactly as the old roll did on a miss: also when a shell_shattered tag of an earlier shatter
+	;   on this vehicle is still on, which skips the later set in damage_process_pierce. Was: the empty no-roll branches
+	;   of the first pass and the macro robz_shatter_roll_unlisted with the alert robz_shatter_volume_no_rule, withdrawn:
+	;   a volume on neither list is now simply not a main plate, which is the rule.
+	; robz_shatter_none: {set} "penetrated" 1, back to 0 after 0.2 s, no roll
+	;   e.g. ("robz_shatter_none")
+	(define "robz_shatter_none"
+		{set "penetrated" 1}
+		{delay 0.2
+			{set "penetrated" 0}
+		}
+	)
 	(define "damage_process_pierce"
 		;=================================
+		; 2026-11-29 W5 (owner: "31.4 drop"; plan W5 and A6 step 2): a shell that went through removes the spall mark sp_pend
+		;   that its bullet_hit set, so the {delay 0} spall roll of damage_process_bullet_hit skips it. Before the class test
+		;   and the shatter roll, so a shattered shell gets no spall either. pc_once marks for one tick that a pierce
+		;   removed it, for the alert robz_spall_after_pierce. Only the first of the class calls finds sp_pend.
+		{if tagged "sp_pend"
+			{tags remove "sp_pend"}
+			{tags add "pc_once"}
+			{delay 0 {tags remove "pc_once"}}
+		}
 		{if stuff "%staff"
 			{if not stuff "capped"
-				{if rand %shell_shatter
-					{tags add "shell_shattered"}
-					{bullet_detonate}
-					{damage_report "body" "component/shell_shatter"}
-					{delay 0.1
-						{tags remove "shell_shattered"}
-					}
-					else
-					{set "penetrated" 1}
-					{delay 0.2
-						{set "penetrated" 0}
-					}
+				; 2026-11-29 (owner: "the shatter chance only happens to uncapped, and only thick plates"): was: {if rand
+				;   %shell_shatter ...} on every pierced volume. Step c: small plates and tracks get no roll, so a small plate only
+				;   costs millimetres: a volume named or tagged shield, a part tagged shield, and the spare track, stowage bin,
+				;   skirt, MG shield, cupola and track volume names of the vehicle models of the mod. Small first, so a cupola
+				;   tagged turret or a shield tagged body still counts as small.
+				; 2026-11-29 (owner: "do R1 for now is fine"): the thick rule R1: the roll runs only on the main plate volumes body, body2,
+				;   body3, turret, mantlet, mantlet_gun, mantled. Engine, gun and every other volume: no roll. Was: engine and gun
+				;   rolled, and any other volume rolled with the alert robz_shatter_volume_no_rule. "For now": the later rule is R2,
+				;   thickness by round class through per-face volume tags. The condition words see the tags of the volume, its
+				;   name is its first tag, and the tags of its part, never its thickness or the calibre: eIA_If.cpp:202-216,
+				;   :281-296, eGameEntityVolume.cpp:44-50. Records: E:/arsenal-tmp/wave8/shatter.records.md
+				{if volume "shield"
+					("robz_shatter_none")
+					else component "shield"
+					("robz_shatter_none")
+					else volume "shield01"
+					("robz_shatter_none")
+					else volume "shield1"
+					("robz_shatter_none")
+					else volume "shield2"
+					("robz_shatter_none")
+					else volume "shield3"
+					("robz_shatter_none")
+					else volume "shield4"
+					("robz_shatter_none")
+					else volume "shield5"
+					("robz_shatter_none")
+					else volume "shield6"
+					("robz_shatter_none")
+					else volume "shield7"
+					("robz_shatter_none")
+					else volume "shield8"
+					("robz_shatter_none")
+					else volume "shield9"
+					("robz_shatter_none")
+					else volume "shield10"
+					("robz_shatter_none")
+					else volume "shield11"
+					("robz_shatter_none")
+					else volume "shield12"
+					("robz_shatter_none")
+					else volume "shield13"
+					("robz_shatter_none")
+					else volume "shield21"
+					("robz_shatter_none")
+					else volume "shield31"
+					("robz_shatter_none")
+					else volume "shield_flamml"
+					("robz_shatter_none")
+					else volume "shield_flammr"
+					("robz_shatter_none")
+					else volume "shield_front"
+					("robz_shatter_none")
+					else volume "shield_left"
+					("robz_shatter_none")
+					else volume "shield_right"
+					("robz_shatter_none")
+					else volume "shieldl1"
+					("robz_shatter_none")
+					else volume "shieldl2"
+					("robz_shatter_none")
+					else volume "shieldl3"
+					("robz_shatter_none")
+					else volume "shieldl4"
+					("robz_shatter_none")
+					else volume "shieldl5"
+					("robz_shatter_none")
+					else volume "shieldl6"
+					("robz_shatter_none")
+					else volume "shieldl7"
+					("robz_shatter_none")
+					else volume "shieldl8"
+					("robz_shatter_none")
+					else volume "shieldl9"
+					("robz_shatter_none")
+					else volume "shieldl10"
+					("robz_shatter_none")
+					else volume "shieldr1"
+					("robz_shatter_none")
+					else volume "shieldr2"
+					("robz_shatter_none")
+					else volume "shieldr3"
+					("robz_shatter_none")
+					else volume "shieldr4"
+					("robz_shatter_none")
+					else volume "shieldr5"
+					("robz_shatter_none")
+					else volume "shieldr6"
+					("robz_shatter_none")
+					else volume "shieldr7"
+					("robz_shatter_none")
+					else volume "shieldr8"
+					("robz_shatter_none")
+					else volume "shieldr9"
+					("robz_shatter_none")
+					else volume "shieldr10"
+					("robz_shatter_none")
+					else volume "mgun_shield"
+					("robz_shatter_none")
+					else volume "mgun_shield1"
+					("robz_shatter_none")
+					else volume "mgun_shield2"
+					("robz_shatter_none")
+					else volume "detail1"
+					("robz_shatter_none")
+					else volume "detail2"
+					("robz_shatter_none")
+					else volume "detail2_1"
+					("robz_shatter_none")
+					else volume "detail2_2"
+					("robz_shatter_none")
+					else volume "detail3"
+					("robz_shatter_none")
+					else volume "detail4"
+					("robz_shatter_none")
+					else volume "detail5"
+					("robz_shatter_none")
+					else volume "detail6"
+					("robz_shatter_none")
+					else volume "detail7"
+					("robz_shatter_none")
+					else volume "zip1"
+					("robz_shatter_none")
+					else volume "zip2"
+					("robz_shatter_none")
+					else volume "zipl1"
+					("robz_shatter_none")
+					else volume "zipl2"
+					("robz_shatter_none")
+					else volume "zipl3"
+					("robz_shatter_none")
+					else volume "zipr1"
+					("robz_shatter_none")
+					else volume "zipr2"
+					("robz_shatter_none")
+					else volume "zipr3"
+					("robz_shatter_none")
+					else volume "cupola"
+					("robz_shatter_none")
+					; 2026-11-29 (owner: "do R1 for now is fine"; box pass): armor1 / armor2 are the added 25 mm engine-deck side
+					;   plates of the Cromwell IV / VI / VII / VIII, not main plates: no shatter roll. Was: not named; they fell to
+					;   the final else, which also gives no roll; named here so a later body tag on them cannot make them roll.
+					else volume "armor1"
+					("robz_shatter_none")
+					else volume "armor2"
+					("robz_shatter_none")
+					else volume "track"
+					("robz_shatter_none")
+					else volume "trackleft"
+					("robz_shatter_none")
+					else volume "trackright"
+					("robz_shatter_none")
+					else volume "trackl"
+					("robz_shatter_none")
+					else volume "trackr"
+					("robz_shatter_none")
+					else volume "tracklright"
+					("robz_shatter_none")
+					else volume "body"
+					("robz_shatter_roll" chance(%shell_shatter))
+					else volume "body2"
+					("robz_shatter_roll" chance(%shell_shatter))
+					else volume "body3"
+					("robz_shatter_roll" chance(%shell_shatter))
+					else volume "turret"
+					("robz_shatter_roll" chance(%shell_shatter))
+					else volume "mantlet"
+					("robz_shatter_roll" chance(%shell_shatter))
+					else volume "mantlet_gun"
+					("robz_shatter_roll" chance(%shell_shatter))
+					else volume "mantled"
+					("robz_shatter_roll" chance(%shell_shatter))
+					else	; 2026-11-29 (owner: "do R1 for now is fine"): engine, gun and every other volume, no roll; was a roll (engine, gun) or a roll + alert
+					("robz_shatter_none")
 				}
 			}
 			{if not tagged "shell_shattered"
@@ -263,7 +447,7 @@
 							{unlink_trailer}
 							{call "stat_body_break"}
 							{damage_report "body" "component/body_break"}
-							{set "armor_heavydamage" 1}
+							; 2026-11-29 W5 (owner: "31.4 drop", its flag names are freed): was {set "armor_heavydamage" 1}, read only by the old ladder
 							{delay 2
 								{crew_emit}
 							}
@@ -468,7 +652,7 @@
 					}
 					{if rand %pierce_turret__turret_destroy
 						{call "turret_destroyed"}
-						{set "turretarmor_spall" 1}
+						; 2026-11-29 W5 (owner: "31.4 drop", its flag names are freed): was {set "turretarmor_spall" 1}, read only by the old ladder
 					}
 					;{if rand (* %pierce_turret__gun_destroy 0.75)
 					;	{if not "gun_destroyed"
@@ -486,7 +670,7 @@
 						}
 						{if rand (* %pierce_turret_front__turret_brake 0.5)
 							{components "turret" break}
-							{set "turretarmor_heavydamage" 1}
+							; 2026-11-29 W5 (owner: "31.4 drop", its flag names are freed): was {set "turretarmor_heavydamage" 1}, read only by the old ladder
 							{ik_enable "turret" 0}
 						}
 						else hit_side back
@@ -498,7 +682,7 @@
 						}
 						{if rand (* %pierce_turret_back__turret_brake 0.6)
 							{components "turret" break}
-							{set "turretarmor_heavydamage" 1}
+							; 2026-11-29 W5 (owner: "31.4 drop", its flag names are freed): was {set "turretarmor_heavydamage" 1}, read only by the old ladder
 							{ik_enable "turret" 0}
 						}
 						else
@@ -510,7 +694,7 @@
 						}
 						{if rand (* %pierce_turret_left_right__turret_brake 0.6)
 							{components "turret" break}
-							{set "turretarmor_heavydamage" 1}
+							; 2026-11-29 W5 (owner: "31.4 drop", its flag names are freed): was {set "turretarmor_heavydamage" 1}, read only by the old ladder
 							{ik_enable "turret" 0}
 						}
 					}
@@ -746,93 +930,14 @@
 	;   e.g. ("damage_process_bullet_hit" staff(highvel_medium) hit_body__explosive(0) hit_body__engine_burn(0) hit_body__body_destroy(0) hit_body__body_brake(0) hit_tank__inter_spall(0.075) hit_tank__kill_charger(0.1) hit_tank__kill_gunner(0.1) hit_tank__kill_driver(0.1) hit_tank__kill_commander(0.1) hit_tank__kill_gunner2(0.1) hit_body__ammo_fire(0.0132) hit_turret__ammo_fire(0.0066)  hit_body__engine_brake(0) crew_shock_time(6)  hit_turret__explosive(0) hit_turret_front__gun_brake(0) hit_turret__turret_destroy(0) hit_turret__turret_brake(0) imp(0) hit_tank__tank_destroy(0) hit_engine__engine_brake(0))
 	(define "damage_process_bullet_hit"
 		;====================================
-		(define "armor_spall"
-			{if not "armor_hit"
-				{if "armor_spall"
-					{if rand 0.3 {kill_crew "charger"}}
-					{if rand 0.3 {kill_crew "driver"}}
-					{if rand 0.3 {kill_crew "gunner"}}
-					{if rand 0.3 {kill_crew "commander"}}
-					{if rand 0.3 {kill_crew "gunner2"}}
-					{tags remove "ammo_overload"}
-					{tags remove "ammo_normal_load"}
-					{if stuff "%staff"
-						{if "light_tank"
-							("ammunition_loads" rand(%hit_body__ammo_fire) ammo(250))
-							else "medium_tank"
-							("ammunition_loads" rand(%hit_body__ammo_fire) ammo(290))
-							else "heavy_tank"
-							("ammunition_loads" rand(%hit_body__ammo_fire) ammo(340))
-							else
-							("ammunition_loads" rand(%hit_body__ammo_fire) ammo(250))
-						}
-					}
-					else "armor_heavydamage"
-					{delay 0.01 {damage_report "body" "component/armor_spall"}}
-					{set "armor_spall" 1}
-					{call "mp_destroy"}
-					else "armor_damage"
-					{set "armor_heavydamage" 1}
-					{delay 0.01 {damage_report "body" "component/armor_heavydamage"}}
-					{components "body" break}
-					{unlink_trailer}
-					{call "stat_body_break"}
-					{reset_manual_control}
-					{able select 0}
-					{crew_emit}
-					{delay 2{crew_emit}}
-					{delay 4{crew_emit}}
-					{delay 6{crew_emit}}
-					else
-					{set "armor_damage" 1}
-					{damage_report "body" "component/armor_damage"}
-				}
-			}
-			{if not "penetrated"
-				{set "armor_hit" 1}
-				{delay 0.2 {set "armor_hit" 0}}
-			}
-		)
-		(define "turret_armor_spall"
-			{if not "armor_hit"
-				{if "turretarmor_spall"
-					{if rand 0.3 {kill_crew "charger"}}
-					{if rand 0.3 {kill_crew "driver"}}
-					{if rand 0.3 {kill_crew "gunner"}}
-					{if rand 0.3 {kill_crew "commander"}}
-					{if rand 0.3 {kill_crew "gunner2"}}
-					{tags remove "ammo_overload"}
-					{tags remove "ammo_normal_load"}
-					{if stuff "%staff"
-						{if "light_tank"
-							("ammunition_loads" rand(%hit_turret__ammo_fire) ammo(250))
-							else "medium_tank"
-							("ammunition_loads" rand(%hit_turret__ammo_fire) ammo(290))
-							else "heavy_tank"
-							("ammunition_loads" rand(%hit_turret__ammo_fire) ammo(340))
-							else
-							("ammunition_loads" rand(%hit_turret__ammo_fire) ammo(250))
-						}
-					}
-					else "turretarmor_heavydamage"
-					{delay 0.01 {damage_report "body" "component/turretarmor_spall"}}
-					{set "turretarmor_spall" 1}
-					{components "turret" destroy}
-					else "turretarmor_damage"
-					{set "turretarmor_heavydamage" 1}
-					{delay 0.01 {damage_report "body" "component/turretarmor_heavydamage"}}
-					{components "turret" break}
-
-					else
-					{set "turretarmor_damage" 1}
-					{damage_report "body" "component/turretarmor_damage"}
-				}
-			}
-			{if not "penetrated"
-				{set "armor_hit" 1}
-				{delay 0.2 {set "armor_hit" 0}}
-			}
-		)
+		; 2026-11-29 W5, owner: "31.4 drop": the old armour-hit ladder in tank.inc, 1st hit report, 2nd body break, 3rd
+		;   dead, goes with the old spall rows; penetrations follow only the new rules; its flag names are freed.
+		;   the macros "armor_spall" and "turret_armor_spall" are removed. Was: per hit of the pool rows, by flags
+		;   armor_damage, armor_heavydamage, armor_spall / turretarmor_*: report, then body break or turret break, then
+		;   seat kills, ammo roll and mp_destroy or turret destroy; armor_hit blocked a second step for 0.2 s.
+		;   Freed flag names: armor_damage armor_heavydamage armor_spall turretarmor_damage turretarmor_heavydamage
+		;   turretarmor_spall armor_hit. Owner "31.1 keep": the pierce counter penetration_safety and damage_counter
+		;   is not touched. Original: E:/arsenal-tmp/wave9/w5/orig/tank.inc lines 937-1023.
 		;=========================================================
 		{if stuff "shell"
 			{if volume "engine"
@@ -960,35 +1065,10 @@
 				}
 			}
 			{if stuff "fg" {spawn "dust_tank_hit" 	"basis"}}
-			{if not "armor_hit"
-				{if volume "body"
-					{if "light_tank" {if rand 0.3 ("armor_spall")("crew_shock" crew_shock_time(10))}
-						else "medium_tank" {if rand 0.15 ("armor_spall")("crew_shock" crew_shock_time(8))}
-						else "heavy_tank" {if rand 0.05 ("armor_spall")("crew_shock" crew_shock_time(6))}
-						else "super_heavy_tank" {if rand 0.01 ("armor_spall")("crew_shock" crew_shock_time(4))}
-						else {if rand 0.15 ("armor_spall")("crew_shock" crew_shock_time(8))}
-					}
-				}
-				; 2026-11-29 (owner: "The mantlet is not excluded it should be always considered the turret"): these turret spall rows
-				; also run on a mantlet hit (mantlet, mantlet2, mantled, mantlet holes hole_man); was: volume "turret" only, so only
-				; the 13 defs whose mantlet is tagged turret. Chances unchanged. Entity tag "spall_turret" (not a flag), set and cleared here.
-				{if volume "turret" {tags add "spall_turret"}
-					else volume "mantlet" {tags add "spall_turret"}
-					else volume "mantlet2" {tags add "spall_turret"}
-					else volume "mantled" {tags add "spall_turret"}
-					else volume "hole_man" {tags add "spall_turret"}
-					else {tags remove "spall_turret"}
-				}
-				{if tagged "spall_turret"
-					{tags remove "spall_turret"}
-					{if "light_tank" {if rand 0.4 ("turret_armor_spall")("crew_shock" crew_shock_time(10))}
-						else "medium_tank" {if rand 0.2 ("turret_armor_spall")("crew_shock" crew_shock_time(8))}
-						else "heavy_tank" {if rand 0.03 ("turret_armor_spall")("crew_shock" crew_shock_time(6))}
-						else "super_heavy_tank" {if rand 0.01 ("turret_armor_spall")("crew_shock" crew_shock_time(4))}
-						else {if rand 0.2 ("turret_armor_spall")("crew_shock" crew_shock_time(8))}
-					}
-				}
-			}
+			; 2026-11-29 W5 (owner: "31.4 drop", the old armour-hit ladder goes with the old spall rows): highvel_big pool rows removed.
+			;   Was: {if not "armor_hit"} by class light / medium / heavy / super_heavy / other, a body roll and a turret
+			;   or mantlet roll into "armor_spall" / "turret_armor_spall" with crew_shock; they rolled before the armour test.
+			;   The original is in E:/arsenal-tmp/wave9/w5/orig/tank.inc. Spall now: the sp_pend roll further down.
 		}
 		{if stuff "shell_verybig"
 			{if not stuff "heat_shell"
@@ -1007,67 +1087,17 @@
 				}
 			}
 			{if stuff "fg" {spawn "dust_tank_hit" 	"basis"}}
-			{if not "armor_hit"
-				{if volume "body"
-					{if "light_tank" {if rand 0.4 ("armor_spall")("crew_shock" crew_shock_time(11))}
-						else "medium_tank" {if rand 0.2 ("armor_spall")("crew_shock" crew_shock_time(9))}
-						else "heavy_tank" {if rand 0.1 ("armor_spall")("crew_shock" crew_shock_time(7))}
-						else "super_heavy_tank" {if rand 0.05 ("armor_spall")("crew_shock" crew_shock_time(5))}
-						else {if rand 0.2 ("armor_spall")("crew_shock" crew_shock_time(9))}
-					}
-				}
-				; 2026-11-29 (owner: "The mantlet is not excluded it should be always considered the turret"): these turret spall rows
-				; also run on a mantlet hit (mantlet, mantlet2, mantled, mantlet holes hole_man); was: volume "turret" only, so only
-				; the 13 defs whose mantlet is tagged turret. Chances unchanged. Entity tag "spall_turret" (not a flag), set and cleared here.
-				{if volume "turret" {tags add "spall_turret"}
-					else volume "mantlet" {tags add "spall_turret"}
-					else volume "mantlet2" {tags add "spall_turret"}
-					else volume "mantled" {tags add "spall_turret"}
-					else volume "hole_man" {tags add "spall_turret"}
-					else {tags remove "spall_turret"}
-				}
-				{if tagged "spall_turret"
-					{tags remove "spall_turret"}
-					{if "light_tank" {if rand 0.5 ("turret_armor_spall")("crew_shock" crew_shock_time(11))}
-						else "medium_tank" {if rand 0.3 ("turret_armor_spall")("crew_shock" crew_shock_time(9))}
-						else "heavy_tank" {if rand 0.15 ("turret_armor_spall")("crew_shock" crew_shock_time(7))}
-						else "super_heavy_tank" {if rand 0.07 ("turret_armor_spall")("crew_shock" crew_shock_time(5))}
-						else {if rand 0.3 ("turret_armor_spall")("crew_shock" crew_shock_time(9))}
-					}
-				}
-			}
+			; 2026-11-29 W5 (owner: "31.4 drop", the old armour-hit ladder goes with the old spall rows): shell_verybig pool rows removed.
+			;   Was: {if not "armor_hit"} by class light / medium / heavy / super_heavy / other, a body roll and a turret
+			;   or mantlet roll into "armor_spall" / "turret_armor_spall" with crew_shock; they rolled before the armour test.
+			;   The original is in E:/arsenal-tmp/wave9/w5/orig/tank.inc. Spall now: the sp_pend roll further down.
 		}
 		{if stuff "shell_maximum"
 			{if stuff "fg" {spawn "dust_tank_hit" 	"basis"}}
-			{if not "armor_hit"
-				{if volume "body"
-					{if "light_tank" {if rand 0.6 ("armor_spall")("crew_shock" crew_shock_time(12))}
-						else "medium_tank" {if rand 0.3 ("armor_spall")("crew_shock" crew_shock_time(10))}
-						else "heavy_tank" {if rand 0.2 ("armor_spall")("crew_shock" crew_shock_time(8))}
-						else "super_heavy_tank" {if rand 0.05 ("armor_spall")("crew_shock" crew_shock_time(6))}
-						else {if rand 0.3 ("armor_spall")("crew_shock" crew_shock_time(10))}
-					}
-				}
-				; 2026-11-29 (owner: "The mantlet is not excluded it should be always considered the turret"): these turret spall rows
-				; also run on a mantlet hit (mantlet, mantlet2, mantled, mantlet holes hole_man); was: volume "turret" only, so only
-				; the 13 defs whose mantlet is tagged turret. Chances unchanged. Entity tag "spall_turret" (not a flag), set and cleared here.
-				{if volume "turret" {tags add "spall_turret"}
-					else volume "mantlet" {tags add "spall_turret"}
-					else volume "mantlet2" {tags add "spall_turret"}
-					else volume "mantled" {tags add "spall_turret"}
-					else volume "hole_man" {tags add "spall_turret"}
-					else {tags remove "spall_turret"}
-				}
-				{if tagged "spall_turret"
-					{tags remove "spall_turret"}
-					{if "light_tank" {if rand 0.7 ("turret_armor_spall")("crew_shock" crew_shock_time(12))}
-						else "medium_tank" {if rand 0.4 ("turret_armor_spall")("crew_shock" crew_shock_time(10))}
-						else "heavy_tank" {if rand 0.25 ("turret_armor_spall")("crew_shock" crew_shock_time(8))}
-						else "super_heavy_tank" {if rand 0.07 ("turret_armor_spall")("crew_shock" crew_shock_time(6))}
-						else {if rand 0.4 ("turret_armor_spall")("crew_shock" crew_shock_time(10))}
-					}
-				}
-			}
+			; 2026-11-29 W5 (owner: "31.4 drop", the old armour-hit ladder goes with the old spall rows): shell_maximum pool rows removed.
+			;   Was: {if not "armor_hit"} by class light / medium / heavy / super_heavy / other, a body roll and a turret
+			;   or mantlet roll into "armor_spall" / "turret_armor_spall" with crew_shock; they rolled before the armour test.
+			;   The original is in E:/arsenal-tmp/wave9/w5/orig/tank.inc. Spall now: the sp_pend roll further down.
 		}
 		{if stuff "%staff"
 			{impulse dir %imp}
@@ -1077,7 +1107,17 @@
 			; 2026-11-29 (owner: "For the mantlet set 1 yes", a mantlet hit counts as a turret hit): mantlet, mantlet2, mantled and
 			; the mantlet holes (hole_man) count, whatever their own tag is; before, they were left out even when tagged turret.
 			; Chances unchanged. State: entity tag "spall_zone" (not a flag; flag table at 127 of 128), set and cleared in this call.
-			{if volume "mantlet" {tags add "spall_zone"}
+			; 2026-11-29 (owner: "move the mantlet to gun group , remove it from the spalling"): a mantlet with a plate behind it
+			;   (volume tag "mantlet_gun", set per def) is part of the gun and leaves the spall gate: no fg seat kills, no "Internal
+			;   spalling" rows; every other mantlet still counts as turret (0zq). Tag, not a flag: flag table stays at 127 of 128.
+			{if volume "mantlet_gun" {tags remove "spall_zone"}
+				; ALERT robz_mantlet_gun_turret_tag (2026-11-29): a mantlet_gun volume that still carries the turret tag also runs the
+				;   turret pierce, tear and damage-counter rows (tank.inc, cannon.inc, penetration_safety.inc). Costs one test per mantlet_gun hit.
+				{if volume "turret" {con "ROBZ-ALERT robz_mantlet_gun_turret_tag: a mantlet tagged mantlet_gun still carries the turret tag, so turret rows still run on it; check the def tag block -turret mantlet_gun, in tank.inc damage_process_bullet_hit"}}
+				; ALERT robz_mantlet_gun_no_mantlet_tag (2026-11-29): a mantlet_gun volume without the mantlet tag misses the gun branch of
+				;   damage_process_pierce and the gun-only row below (a pierce then does nothing to the gun). Costs one test per mantlet_gun hit.
+				{if not volume "mantlet" {con "ROBZ-ALERT robz_mantlet_gun_no_mantlet_tag: a volume tagged mantlet_gun has no mantlet tag, so a pierce misses the gun branch; add mantlet to its def tag block, in tank.inc damage_process_bullet_hit"}}
+				else volume "mantlet" {tags add "spall_zone"}
 				else volume "mantlet2" {tags add "spall_zone"}
 				else volume "mantled" {tags add "spall_zone"}
 				else volume "hole_man" {tags add "spall_zone"}
@@ -1097,266 +1137,341 @@
 			}
 			{if tagged "spall_zone"
 			{tags remove "spall_zone"}
-			{if stuff "fg"
-				{if rand (* %hit_tank__kill_charger 0.7){kill_crew "charger"}}
-				{if rand (* %hit_tank__kill_gunner 0.7) {kill_crew "gunner"}}
-				{if rand (* %hit_tank__kill_driver 0.7) {kill_crew "driver"}}
-				{if rand (* %hit_tank__kill_commander 0.7) {kill_crew "commander"}}
-				{if rand (* %hit_tank__kill_gunner2 0.7) {kill_crew "gunner2"}}
+			; 2026-11-29 W5 (owner: "31.4 drop", the old armour-hit ladder goes with the old spall rows; plan W5 and A6):
+			;   spall rolls only on hits that do not go through. bullet_hit runs BEFORE the armour test
+			;   [V eBullet.cpp:835 before :876] and pierce fires only for a shell that went through [V eBullet.cpp:888-890],
+			;   so this hit only marks itself here with entity tags sp_*, and the roll waits for {delay 0}: the pierce
+			;   macro damage_process_pierce removes sp_pend first, so a penetration rolls no spall on top of its own kill odds.
+			;   A delay runs with an empty command [V eInteractionEntity.cpp:166-168]: no stuff, volume or hit_side in it,
+			;   so the class, face and volume of the hit travel as tags. Was: every row below rolled at once, pierced or not.
+			;   Tags, not flags: the flag table does not grow. Chances, seats and the Knocked out row unchanged.
+			;   A shattered shell went through the plate, so its pierce removed sp_pend: no spall (A6 skip row, plan :1292).
+			;   Several class lines of one vehicle can match one shell; each keeps its own roll as before, so the rolls
+			;   do not clear the tags: the next capture and robz_spall_watch, 1 s after the last capture, clear them.
+			{tags remove "sp_pend sp_due sp_v_body sp_v_turret sp_v_engine sp_v_ok sp_c_maximum sp_c_verybig sp_c_big sp_c_hv_verybig sp_c_hv_big sp_c_hv_medium sp_c_hv_small sp_c_fg sp_c_ok sp_f_front sp_f_back sp_f_left sp_f_right sp_f_top sp_f_bottom sp_f_ok"}
+			{tags remove "sp_lodged"}	; 2026-11-29 W4
+			{tags add "sp_pend sp_due"}
+			{if volume "mantlet" {tags add "sp_v_turret sp_v_ok"}
+				else volume "mantlet2" {tags add "sp_v_turret sp_v_ok"}
+				else volume "mantled" {tags add "sp_v_turret sp_v_ok"}
+				else volume "hole_man" {tags add "sp_v_turret sp_v_ok"}
+				else volume "body" {tags add "sp_v_body sp_v_ok"}
+				else volume "turret" {tags add "sp_v_turret sp_v_ok"}
+				else volume "engine" {tags add "sp_v_engine sp_v_ok"}
+				else component "body" {tags add "sp_v_body sp_v_ok"}
+				else component "turret" {tags add "sp_v_turret sp_v_ok"}
+				else component "engine" {tags add "sp_v_engine sp_v_ok"}
 			}
-			{if hit_side front
-				{if rand (* %hit_tank__inter_spall 0.7)
-					{damage_report "spall" "Internal spalling"}
-					{if rand %hit_tank__kill_charger {kill_crew "charger"}}
-					{if rand %hit_tank__kill_gunner {kill_crew "gunner"}}
-					{if rand %hit_tank__kill_driver {kill_crew "driver"}}
-					{if rand %hit_tank__kill_commander {kill_crew "commander"}}
-					{if rand %hit_tank__kill_gunner2 {kill_crew "gunner2"}}
-					{if "light_tank"
-						{if "ammo_cooked"
-							{if rand %hit_body__ammo_fire
-								{tags remove "ammo_overload"}
-								{tags remove "ammo_normal_load"}
-								{call "explosion"}
-							}
-						}
-						("crew_shock" crew_shock_time(%crew_shock_time))
-						("ammunition_loads_spall" rand(%hit_body__ammo_fire) ammo(250))
-						else "medium_tank"
-						{if "ammo_cooked"
-							{if stuff "shell_verybig"
-								{if rand %hit_body__ammo_fire
-									{tags remove "ammo_overload"}
-									{tags remove "ammo_normal_load"}
-									{call "explosion"}
-								}
-								else stuff "shell_maximum"
-								{if rand %hit_body__ammo_fire
-									{tags remove "ammo_overload"}
-									{tags remove "ammo_normal_load"}
-									{call "explosion"}
-								}
-							}
-						}
-						("crew_shock" crew_shock_time(%crew_shock_time))
-						("ammunition_loads_spall" rand(%hit_body__ammo_fire) ammo(300))
-						else "heavy_tank"
-						{if "ammo_cooked"
-							{if stuff "shell_maximum"
-								{if rand %hit_body__ammo_fire
-									{tags remove "ammo_overload"}
-									{tags remove "ammo_normal_load"}
-									{call "explosion"}
-								}
-							}
-						}
-						("crew_shock" crew_shock_time(%crew_shock_time))
-						("ammunition_loads_spall" rand(%hit_body__ammo_fire) ammo(360))
-						else "super_heavy_tank"
-						("crew_shock" crew_shock_time(%crew_shock_time))
-						{if rand 0.5 ("ammunition_loads_spall" rand(%hit_body__ammo_fire) ammo(450))}
-						else
-						{if "ammo_cooked"
-							{if rand %hit_body__ammo_fire
-								{tags remove "ammo_overload"}
-								{tags remove "ammo_normal_load"}
-								{call "explosion"}
-							}
-						}
-						("crew_shock" crew_shock_time(%crew_shock_time))
-						("ammunition_loads_spall" rand(%hit_body__ammo_fire) ammo(250))
-					}
-					{if stuff "fg"
-						{if rand (* %hit_tank__inter_spall 0.3)
-							{if not "internal_damage"
-								{set "internal_damage" 1}
-								;{components "internal_components" break}
-								{reset_manual_control}
-								{able select 0}
-								{able repaired 0}
-								{call "notify_break"}
-								{tags add "destroyed"}
-								{damage_report "internal" "<c(FF1F00)>Knocked out<c(FFFFFF)>"}
-								{delay 3 1
-									{call "engine stop view"}
-									{crew_emit}
-									{delay 2{crew_emit}}
-									{delay 4{crew_emit}}
-									{delay 6{crew_emit}}
-								}
-							}
-						}
-					}
-				}
-				else hit_side back
-				{if rand (* %hit_tank__inter_spall 1.2)
-					{damage_report "spall" "Internal spalling"}
-					{if rand %hit_tank__kill_charger {kill_crew "charger"}}
-					{if rand %hit_tank__kill_gunner {kill_crew "gunner"}}
-					{if rand %hit_tank__kill_driver {kill_crew "driver"}}
-					{if rand %hit_tank__kill_commander {kill_crew "commander"}}
-					{if rand %hit_tank__kill_gunner2 {kill_crew "gunner2"}}
-					{if "light_tank"
-						{if "ammo_cooked"
-							{if rand %hit_body__ammo_fire
-								{tags remove "ammo_overload"}
-								{tags remove "ammo_normal_load"}
-								{call "explosion"}
-							}
-						}
-						("crew_shock" crew_shock_time(%crew_shock_time))
-						("ammunition_loads_spall" rand(%hit_body__ammo_fire) ammo(250))
-						else "medium_tank"
-						{if "ammo_cooked"
-							{if stuff "shell_verybig"
-								{if rand %hit_body__ammo_fire
-									{tags remove "ammo_overload"}
-									{tags remove "ammo_normal_load"}
-									{call "explosion"}
-								}
-								else stuff "shell_maximum"
-								{if rand %hit_body__ammo_fire
-									{tags remove "ammo_overload"}
-									{tags remove "ammo_normal_load"}
-									{call "explosion"}
-								}
-							}
-						}
-						("crew_shock" crew_shock_time(%crew_shock_time))
-						("ammunition_loads_spall" rand(%hit_body__ammo_fire) ammo(300))
-						else "heavy_tank"
-						{if "ammo_cooked"
-							{if stuff "shell_maximum"
-								{if rand %hit_body__ammo_fire
-									{tags remove "ammo_overload"}
-									{tags remove "ammo_normal_load"}
-									{call "explosion"}
-								}
-							}
-						}
-						("crew_shock" crew_shock_time(%crew_shock_time))
-						("ammunition_loads_spall" rand(%hit_body__ammo_fire) ammo(360))
-						else "super_heavy_tank"
-						("crew_shock" crew_shock_time(%crew_shock_time))
-						{if rand 0.5 ("ammunition_loads_spall" rand(%hit_body__ammo_fire) ammo(450))}
-						else
-						{if "ammo_cooked"
-							{if rand %hit_body__ammo_fire
-								{tags remove "ammo_overload"}
-								{tags remove "ammo_normal_load"}
-								{call "explosion"}
-							}
-						}
-						("crew_shock" crew_shock_time(%crew_shock_time))
-						("ammunition_loads_spall" rand(%hit_body__ammo_fire) ammo(250))
-					}
-					{if stuff "fg"
-						{if rand (* %hit_tank__inter_spall 0.3)
-							{if not "internal_damage"
-								{set "internal_damage" 1}
-								;{components "internal_components" break}
-								{reset_manual_control}
-								{able select 0}
-								{able repaired 0}
-								{call "notify_break"}
-								{tags add "destroyed"}
-								{damage_report "internal" "<c(FF1F00)>Knocked out<c(FFFFFF)>"}
-								{delay 3 1
-									{call "engine stop view"}
-									{crew_emit}
-									{delay 2{crew_emit}}
-									{delay 4{crew_emit}}
-									{delay 6{crew_emit}}
-								}
-							}
-						}
-					}
-				}
-				else
-				{if rand (* %hit_tank__inter_spall 1.0)
-					{damage_report "spall" "Internal spalling"}
-					{if rand %hit_tank__kill_charger {kill_crew "charger"}}
-					{if rand %hit_tank__kill_gunner {kill_crew "gunner"}}
-					{if rand %hit_tank__kill_driver {kill_crew "driver"}}
-					{if rand %hit_tank__kill_commander {kill_crew "commander"}}
-					{if rand %hit_tank__kill_gunner2 {kill_crew "gunner2"}}
-					{if "light_tank"
-						{if "ammo_cooked"
-							{if rand %hit_body__ammo_fire
-								{tags remove "ammo_overload"}
-								{tags remove "ammo_normal_load"}
-								{call "explosion"}
-							}
-						}
-						("crew_shock" crew_shock_time(%crew_shock_time))
-						("ammunition_loads_spall" rand(%hit_body__ammo_fire) ammo(250))
-						else "medium_tank"
-						{if "ammo_cooked"
-							{if stuff "shell_verybig"
-								{if rand %hit_body__ammo_fire
-									{tags remove "ammo_overload"}
-									{tags remove "ammo_normal_load"}
-									{call "explosion"}
-								}
-								else stuff "shell_maximum"
-								{if rand %hit_body__ammo_fire
-									{tags remove "ammo_overload"}
-									{tags remove "ammo_normal_load"}
-									{call "explosion"}
-								}
-							}
-						}
-						("crew_shock" crew_shock_time(%crew_shock_time))
-						("ammunition_loads_spall" rand(%hit_body__ammo_fire) ammo(300))
-						else "heavy_tank"
-						{if "ammo_cooked"
-							{if stuff "shell_maximum"
-								{if rand %hit_body__ammo_fire
-									{tags remove "ammo_overload"}
-									{tags remove "ammo_normal_load"}
-									{call "explosion"}
-								}
-							}
-						}
-						("crew_shock" crew_shock_time(%crew_shock_time))
-						("ammunition_loads_spall" rand(%hit_body__ammo_fire) ammo(360))
-						else "super_heavy_tank"
-						("crew_shock" crew_shock_time(%crew_shock_time))
-						{if rand 0.5 ("ammunition_loads_spall" rand(%hit_body__ammo_fire) ammo(450))}
-						else
-						{if "ammo_cooked"
-							{if rand %hit_body__ammo_fire
-								{tags remove "ammo_overload"}
-								{tags remove "ammo_normal_load"}
-								{call "explosion"}
-							}
-						}
-						("crew_shock" crew_shock_time(%crew_shock_time))
-						("ammunition_loads_spall" rand(%hit_body__ammo_fire) ammo(250))
-					}
-					{if stuff "fg"
-						{if rand (* %hit_tank__inter_spall 0.3)
-							{if not "internal_damage"
-								{set "internal_damage" 1}
-								;{components "internal_components" break}
-								{reset_manual_control}
-								{able select 0}
-								{able repaired 0}
-								{call "notify_break"}
-								{tags add "destroyed"}
-								{damage_report "internal" "<c(FF1F00)>Knocked out<c(FFFFFF)>"}
-								{delay 3 1
-									{call "engine stop view"}
-									{crew_emit}
-									{delay 2{crew_emit}}
-									{delay 4{crew_emit}}
-									{delay 6{crew_emit}}
-								}
-							}
-						}
-					}
-				}
+			{if stuff "shell_maximum" {tags add "sp_c_maximum sp_c_ok"}
+				else stuff "shell_verybig" {tags add "sp_c_verybig sp_c_ok"}
+				else stuff "shell_big" {tags add "sp_c_big sp_c_ok"}
+				else stuff "highvel_verybig" {tags add "sp_c_hv_verybig sp_c_ok"}
+				else stuff "highvel_big" {tags add "sp_c_hv_big sp_c_ok"}
+				else stuff "highvel_medium" {tags add "sp_c_hv_medium sp_c_ok"}
+				else stuff "highvel_small" {tags add "sp_c_hv_small sp_c_ok"}
 			}
+			{if stuff "fg" {tags add "sp_c_fg"}}
+			{if hit_side front {tags add "sp_f_front sp_f_ok"}
+				else hit_side back {tags add "sp_f_back sp_f_ok"}
+				else hit_side left {tags add "sp_f_left sp_f_ok"}
+				else hit_side right {tags add "sp_f_right sp_f_ok"}
+				else hit_side top {tags add "sp_f_top sp_f_ok"}
+				else hit_side bottom {tags add "sp_f_bottom sp_f_ok"}
+			}
+			{call "robz_spall_watch"}
+			; 2026-11-29 W5: the roll. Rows as before, only the command tests read the tags now: stuff "fg" -> tagged sp_c_fg,
+			;   hit_side front / back -> tagged sp_f_front / sp_f_back, stuff "shell_verybig" / "shell_maximum" -> tagged
+			;   sp_c_verybig / sp_c_maximum. Was: the same rows at the hit, before the armour test.
+			{delay 0
+				{tags remove "sp_due"}
+				{if tagged "sp_pend"
+					; ALERT robz_spall_after_pierce (2026-11-29): a pierce removed sp_pend in this tick, yet sp_pend is set again:
+					;   two shells in one tick, one through and one not, or the pierce removal failed. Costs one tag test per roll.
+					{if tagged "pc_once" {con "ROBZ-ALERT robz_spall_after_pierce: a spall roll runs although a pierce removed sp_pend in the same tick, in tank.inc damage_process_bullet_hit"}}
+					; ALERT robz_spall_no_class (2026-11-29): the hit left no class tag sp_c_ok or no face tag sp_f_ok: a class line
+					;   was added to a tank class file without a capture row here, or the hit had no side. Costs two tag tests per roll.
+					{if not tagged "sp_c_ok" {con "ROBZ-ALERT robz_spall_no_class: a spall roll has no class tag sp_c_*, add the class to the capture chain in tank.inc damage_process_bullet_hit"}
+						else not tagged "sp_f_ok" {con "ROBZ-ALERT robz_spall_no_class: a spall roll has no face tag sp_f_*, the hit gave no side, in tank.inc damage_process_bullet_hit"}
+					}
+					; ALERT robz_spall_wrong_volume (2026-11-29): the spall gate let in a volume that is not body, turret, mantlet or
+					;   engine by name or part: the gate chain above and the sp_v capture chain disagree. Costs one tag test per roll.
+					{if not tagged "sp_v_ok" {con "ROBZ-ALERT robz_spall_wrong_volume: a spall roll runs for a volume outside body, turret, mantlet, engine, in tank.inc damage_process_bullet_hit"}}
+					; 2026-11-29 W4 (owner 14.2; plan P3.2 item 7 and A6 step 4): a burst inside the plate. An HE hit in band h or d
+					;   (sg_hd, set by safety_pool.inc robz_pool_mark_hd) that no pierce followed got into the plate and burst
+					;   there [V eBullet.cpp:879-886: stopped, no pierce call]. It already had its one heavy roll in the pool: no
+					;   spall rows on top. Tag sp_lodged, cleared with the sp_* tags. Rows below unchanged, one level deeper only
+					;   in meaning (indent kept).
+					; ALERT robz_hew_lodged_no_half (2026-11-29): a lodged burst has no face tag sp_f_*, so its half is unknown.
+					;   Costs nothing on the normal path (final else, lodged hits only).
+					{if tagged "sp_c_fg" {if tagged "sg_hd" {tags add "sp_lodged"}}}
+					{if tagged "sp_lodged"
+						{if tagged "sp_f_ok"
+							else {con "ROBZ-ALERT robz_hew_lodged_no_half: a burst inside the plate has no face tag, in tank.inc damage_process_bullet_hit"}
+						}
+					else
+					{if tagged "sp_c_fg"
+						{if rand (* %hit_tank__kill_charger 0.7){kill_crew "charger"}}
+						{if rand (* %hit_tank__kill_gunner 0.7) {kill_crew "gunner"}}
+						{if rand (* %hit_tank__kill_driver 0.7) {kill_crew "driver"}}
+						{if rand (* %hit_tank__kill_commander 0.7) {kill_crew "commander"}}
+						{if rand (* %hit_tank__kill_gunner2 0.7) {kill_crew "gunner2"}}
+					}
+					{if tagged "sp_f_front"
+						{if rand (* %hit_tank__inter_spall 0.7)
+							{damage_report "spall" "Internal spalling"}
+							{if rand %hit_tank__kill_charger {kill_crew "charger"}}
+							{if rand %hit_tank__kill_gunner {kill_crew "gunner"}}
+							{if rand %hit_tank__kill_driver {kill_crew "driver"}}
+							{if rand %hit_tank__kill_commander {kill_crew "commander"}}
+							{if rand %hit_tank__kill_gunner2 {kill_crew "gunner2"}}
+							{if "light_tank"
+								{if "ammo_cooked"
+									{if rand %hit_body__ammo_fire
+										{tags remove "ammo_overload"}
+										{tags remove "ammo_normal_load"}
+										{call "explosion"}
+									}
+								}
+								("crew_shock" crew_shock_time(%crew_shock_time))
+								("ammunition_loads_spall" rand(%hit_body__ammo_fire) ammo(250))
+								else "medium_tank"
+								{if "ammo_cooked"
+									{if tagged "sp_c_verybig"
+										{if rand %hit_body__ammo_fire
+											{tags remove "ammo_overload"}
+											{tags remove "ammo_normal_load"}
+											{call "explosion"}
+										}
+										else tagged "sp_c_maximum"
+										{if rand %hit_body__ammo_fire
+											{tags remove "ammo_overload"}
+											{tags remove "ammo_normal_load"}
+											{call "explosion"}
+										}
+									}
+								}
+								("crew_shock" crew_shock_time(%crew_shock_time))
+								("ammunition_loads_spall" rand(%hit_body__ammo_fire) ammo(300))
+								else "heavy_tank"
+								{if "ammo_cooked"
+									{if tagged "sp_c_maximum"
+										{if rand %hit_body__ammo_fire
+											{tags remove "ammo_overload"}
+											{tags remove "ammo_normal_load"}
+											{call "explosion"}
+										}
+									}
+								}
+								("crew_shock" crew_shock_time(%crew_shock_time))
+								("ammunition_loads_spall" rand(%hit_body__ammo_fire) ammo(360))
+								else "super_heavy_tank"
+								("crew_shock" crew_shock_time(%crew_shock_time))
+								{if rand 0.5 ("ammunition_loads_spall" rand(%hit_body__ammo_fire) ammo(450))}
+								else
+								{if "ammo_cooked"
+									{if rand %hit_body__ammo_fire
+										{tags remove "ammo_overload"}
+										{tags remove "ammo_normal_load"}
+										{call "explosion"}
+									}
+								}
+								("crew_shock" crew_shock_time(%crew_shock_time))
+								("ammunition_loads_spall" rand(%hit_body__ammo_fire) ammo(250))
+							}
+							{if tagged "sp_c_fg"
+								{if rand (* %hit_tank__inter_spall 0.3)
+									{if not "internal_damage"
+										{set "internal_damage" 1}
+										;{components "internal_components" break}
+										{reset_manual_control}
+										{able select 0}
+										{able repaired 0}
+										{call "notify_break"}
+										{tags add "destroyed"}
+										{damage_report "internal" "<c(FF1F00)>Knocked out<c(FFFFFF)>"}
+										{delay 3 1
+											{call "engine stop view"}
+											{crew_emit}
+											{delay 2{crew_emit}}
+											{delay 4{crew_emit}}
+											{delay 6{crew_emit}}
+										}
+									}
+								}
+							}
+						}
+						else tagged "sp_f_back"
+						{if rand (* %hit_tank__inter_spall 1.2)
+							{damage_report "spall" "Internal spalling"}
+							{if rand %hit_tank__kill_charger {kill_crew "charger"}}
+							{if rand %hit_tank__kill_gunner {kill_crew "gunner"}}
+							{if rand %hit_tank__kill_driver {kill_crew "driver"}}
+							{if rand %hit_tank__kill_commander {kill_crew "commander"}}
+							{if rand %hit_tank__kill_gunner2 {kill_crew "gunner2"}}
+							{if "light_tank"
+								{if "ammo_cooked"
+									{if rand %hit_body__ammo_fire
+										{tags remove "ammo_overload"}
+										{tags remove "ammo_normal_load"}
+										{call "explosion"}
+									}
+								}
+								("crew_shock" crew_shock_time(%crew_shock_time))
+								("ammunition_loads_spall" rand(%hit_body__ammo_fire) ammo(250))
+								else "medium_tank"
+								{if "ammo_cooked"
+									{if tagged "sp_c_verybig"
+										{if rand %hit_body__ammo_fire
+											{tags remove "ammo_overload"}
+											{tags remove "ammo_normal_load"}
+											{call "explosion"}
+										}
+										else tagged "sp_c_maximum"
+										{if rand %hit_body__ammo_fire
+											{tags remove "ammo_overload"}
+											{tags remove "ammo_normal_load"}
+											{call "explosion"}
+										}
+									}
+								}
+								("crew_shock" crew_shock_time(%crew_shock_time))
+								("ammunition_loads_spall" rand(%hit_body__ammo_fire) ammo(300))
+								else "heavy_tank"
+								{if "ammo_cooked"
+									{if tagged "sp_c_maximum"
+										{if rand %hit_body__ammo_fire
+											{tags remove "ammo_overload"}
+											{tags remove "ammo_normal_load"}
+											{call "explosion"}
+										}
+									}
+								}
+								("crew_shock" crew_shock_time(%crew_shock_time))
+								("ammunition_loads_spall" rand(%hit_body__ammo_fire) ammo(360))
+								else "super_heavy_tank"
+								("crew_shock" crew_shock_time(%crew_shock_time))
+								{if rand 0.5 ("ammunition_loads_spall" rand(%hit_body__ammo_fire) ammo(450))}
+								else
+								{if "ammo_cooked"
+									{if rand %hit_body__ammo_fire
+										{tags remove "ammo_overload"}
+										{tags remove "ammo_normal_load"}
+										{call "explosion"}
+									}
+								}
+								("crew_shock" crew_shock_time(%crew_shock_time))
+								("ammunition_loads_spall" rand(%hit_body__ammo_fire) ammo(250))
+							}
+							{if tagged "sp_c_fg"
+								{if rand (* %hit_tank__inter_spall 0.3)
+									{if not "internal_damage"
+										{set "internal_damage" 1}
+										;{components "internal_components" break}
+										{reset_manual_control}
+										{able select 0}
+										{able repaired 0}
+										{call "notify_break"}
+										{tags add "destroyed"}
+										{damage_report "internal" "<c(FF1F00)>Knocked out<c(FFFFFF)>"}
+										{delay 3 1
+											{call "engine stop view"}
+											{crew_emit}
+											{delay 2{crew_emit}}
+											{delay 4{crew_emit}}
+											{delay 6{crew_emit}}
+										}
+									}
+								}
+							}
+						}
+						else
+						{if rand (* %hit_tank__inter_spall 1.0)
+							{damage_report "spall" "Internal spalling"}
+							{if rand %hit_tank__kill_charger {kill_crew "charger"}}
+							{if rand %hit_tank__kill_gunner {kill_crew "gunner"}}
+							{if rand %hit_tank__kill_driver {kill_crew "driver"}}
+							{if rand %hit_tank__kill_commander {kill_crew "commander"}}
+							{if rand %hit_tank__kill_gunner2 {kill_crew "gunner2"}}
+							{if "light_tank"
+								{if "ammo_cooked"
+									{if rand %hit_body__ammo_fire
+										{tags remove "ammo_overload"}
+										{tags remove "ammo_normal_load"}
+										{call "explosion"}
+									}
+								}
+								("crew_shock" crew_shock_time(%crew_shock_time))
+								("ammunition_loads_spall" rand(%hit_body__ammo_fire) ammo(250))
+								else "medium_tank"
+								{if "ammo_cooked"
+									{if tagged "sp_c_verybig"
+										{if rand %hit_body__ammo_fire
+											{tags remove "ammo_overload"}
+											{tags remove "ammo_normal_load"}
+											{call "explosion"}
+										}
+										else tagged "sp_c_maximum"
+										{if rand %hit_body__ammo_fire
+											{tags remove "ammo_overload"}
+											{tags remove "ammo_normal_load"}
+											{call "explosion"}
+										}
+									}
+								}
+								("crew_shock" crew_shock_time(%crew_shock_time))
+								("ammunition_loads_spall" rand(%hit_body__ammo_fire) ammo(300))
+								else "heavy_tank"
+								{if "ammo_cooked"
+									{if tagged "sp_c_maximum"
+										{if rand %hit_body__ammo_fire
+											{tags remove "ammo_overload"}
+											{tags remove "ammo_normal_load"}
+											{call "explosion"}
+										}
+									}
+								}
+								("crew_shock" crew_shock_time(%crew_shock_time))
+								("ammunition_loads_spall" rand(%hit_body__ammo_fire) ammo(360))
+								else "super_heavy_tank"
+								("crew_shock" crew_shock_time(%crew_shock_time))
+								{if rand 0.5 ("ammunition_loads_spall" rand(%hit_body__ammo_fire) ammo(450))}
+								else
+								{if "ammo_cooked"
+									{if rand %hit_body__ammo_fire
+										{tags remove "ammo_overload"}
+										{tags remove "ammo_normal_load"}
+										{call "explosion"}
+									}
+								}
+								("crew_shock" crew_shock_time(%crew_shock_time))
+								("ammunition_loads_spall" rand(%hit_body__ammo_fire) ammo(250))
+							}
+							{if tagged "sp_c_fg"
+								{if rand (* %hit_tank__inter_spall 0.3)
+									{if not "internal_damage"
+										{set "internal_damage" 1}
+										;{components "internal_components" break}
+										{reset_manual_control}
+										{able select 0}
+										{able repaired 0}
+										{call "notify_break"}
+										{tags add "destroyed"}
+										{damage_report "internal" "<c(FF1F00)>Knocked out<c(FFFFFF)>"}
+										{delay 3 1
+											{call "engine stop view"}
+											{crew_emit}
+											{delay 2{crew_emit}}
+											{delay 4{crew_emit}}
+											{delay 6{crew_emit}}
+										}
+									}
+								}
+							}
+						}
+					}
+					}	; 2026-11-29 W4: end of the not-lodged rows
+				}	; 2026-11-29 W5: end of the sp_pend roll
+			}	; 2026-11-29 W5: end of the delay 0
 			}	; 2026-11-29 spallgate: end of the body / turret / engine gate
 			{if volume "body"
 				{if rand %hit_body__explosive
@@ -1368,10 +1483,10 @@
 					}
 				}
 				{if rand %hit_body__body_destroy
-					{set "armor_spall" 1}
+					; 2026-11-29 W5 (owner: "31.4 drop", its flag names are freed): was {set "armor_spall" 1}, read only by the old ladder
 					{call "mp_destroy"}
 					else rand %hit_body__body_brake
-					{set "armor_heavydamage" 1}
+					; 2026-11-29 W5 (owner: "31.4 drop", its flag names are freed): was {set "armor_heavydamage" 1}, read only by the old ladder
 					{components "body" break}
 					{damage_report "body" "component/body_break"}
 				}
@@ -1402,11 +1517,20 @@
 					}
 				}
 				{if rand %hit_turret__turret_destroy
-					{set "turretarmor_spall" 1}
+					; 2026-11-29 W5 (owner: "31.4 drop", its flag names are freed): was {set "turretarmor_spall" 1}, read only by the old ladder
 					{components "turret" destroy}
 					else rand %hit_turret__turret_brake
-					{set "turretarmor_heavydamage" 1}
+					; 2026-11-29 W5 (owner: "31.4 drop", its flag names are freed): was {set "turretarmor_heavydamage" 1}, read only by the old ladder
 					{components "turret" break}
+				}
+				; 2026-11-29 (owner: "move the mantlet to gun group , remove it from the spalling"): a mantlet with a plate behind it
+				;   (volume tag "mantlet_gun") rolls the gun break only; no turret explosive, turret destroy or turret break row; was: the mantlet row below
+				else volume "mantlet_gun"
+				{if rand %hit_turret_front__gun_brake
+					{if work "gun"
+						{components "gun" break}
+						{damage_report "gun" "component/gun_broken"}
+					}
 				}
 				else volume "mantlet"
 				{if rand %hit_turret__explosive
@@ -1523,9 +1647,20 @@
 		}
 
 	)
+	(define "robz_module_repaired_alert"
+		{con "ROBZ-ALERT robz_module_destroyed_repaired: a part destroyed for good by the wear rules is being repaired, in tank.inc repair"}
+	)
 	;MEGA BUILDING END =============================================================================================================================================================================
 
+	; 2026-11-29 W3 ALERT robz_module_destroyed_repaired (plan W3): a part the wear rules destroyed for good is
+	;   being repaired. The engine repairs only broken parts [V eRepair.cpp:272, :811], so this should never run.
+	;   Costs one part test and one flag or tag test per repaired part.
 	{on repair
+		{if component "transmission" {if "transmission_destroyed" ("robz_module_repaired_alert")}
+			else component "turret_drive" {if "turret_drive_destroyed" ("robz_module_repaired_alert")}
+			else component "gun" {if "gun_destroyed" ("robz_module_repaired_alert")}
+			else component "engine" {if tagged "mod_engine_gone" ("robz_module_repaired_alert")}
+		}
 		{if component "turret"
 			{view stop "smoke3"}
 			{call "update_turret"}

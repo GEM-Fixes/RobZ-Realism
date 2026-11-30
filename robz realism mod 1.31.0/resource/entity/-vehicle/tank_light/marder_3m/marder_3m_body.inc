@@ -17,6 +17,11 @@
 
 
 ("armor_medium_custom" turret(11 11 0 0) body(50 15 15 10))
+; 2026-11-29 (owner: "yes", per-unit track figure; "5.2 change to gates", "Assume goh is right"): tracks 15, [G] marder3m.ext:22 (marder2.ext:19 also 15); was 20
+;   (class macro armor_medium_custom, properties/tank_unarmed.ext). The own slot of trackleft / trackright is hidden while the
+;   area is non-zero (eGameEntityArmor.cpp:135-137), so the "track" area is named again here: same-name settings merge
+;   and the later {thickness} wins (eGameEntityArmor.cpp:316-329, :433-448); patterns, durability, threshold stay.
+{armor {setting "track" {thickness 15}}}
 ("armor_engine"  t(10))
 ("ger_5x8_sight")
 

@@ -684,27 +684,39 @@
 {Volume "body1"
 	{Polyhedron "body1.vol"}
 	{Bone "body"}
+	; 2026-11-29 (owner: "is122 ... is all messed up on the armor views"): placed like the IS-1 (is1.mdl) hull volume, moved onto this hull mesh; the .vol is the
+	;   IS-1 one (lower hull, floor z 0.8) and this body bone sits mid-hull, so it is lowered 13 and y is mirrored
+	;   back to the IS-1 frame. was: Matrix34 -1 0 0 / 0 1 0 / 0 0 -1 / -10.0894 0 10.3564 (upside down, back to front)
 	{Matrix34
-		-1	0	0
-		0	1	0
-		0	0	-1
-		-10.0894	0	10.3564
+		1	0	0
+		0	-1	0
+		0	0	1
+		0.6	0	-13
 	}
 }
 {Volume "body2"
 	{Polyhedron "body2.vol"}
 	{Bone "body"}
+	; 2026-11-29 (owner: "is122 ... is all messed up on the armor views"): same placement as body1 (upper front hull),
+	;   was: Matrix34 -1 0 0 / 0 1 0 / 0 0 -1 / -1.21121 0 3.95528 (lay under the hull floor)
 	{Matrix34
-		-1	0	0
-		0	1	0
-		0	0	-1
-		-1.21121	0	3.95528
+		1	0	0
+		0	-1	0
+		0	0	1
+		0.6	0	-13
 	}
 }
 {Volume "body3"
 	{Polyhedron "body3.vol"}
 	{Bone "body"}
-	{Position -3.10993	0	-11.9641}
+	; 2026-11-29 (owner: "is122 ... is all messed up on the armor views"): same placement as body1 (engine deck),
+	;   was: Position -3.10993 0 -11.9641
+	{Matrix34
+		1	0	0
+		0	-1	0
+		0	0	1
+		0.6	0	-13
+	}
 }
 {Volume "engine"
 	{Box 16.7323 27.5591 13.7795}
@@ -719,7 +731,15 @@
 {Volume "mantlet"
 	{Polyhedron "mantlet.vol"}
 	{Bone "gun_rot"}
-	{Position 1.11324	0.203152	0}
+	; 2026-11-29 (owner: "is122 ... is all messed up on the armor views"): the .vol is the IS-1 one, made in the turret frame
+	;   (front +x, up +z); turned into this gun_rot frame (up = +y) and moved onto gun_rot1.ply.
+	;   was: Position 1.11324 0.203152 0 (stood on its side 1 m ahead of the turret)
+	{Matrix34
+		1	0	0
+		0	0	1
+		0	1	0
+		-19.45	-7.6	-0.2
+	}
 }
 {Volume "tools_box1"
 	{Box 24.6063 4.25197 3.74016}
@@ -744,7 +764,15 @@
 {Volume "turret"
 	{Polyhedron "turret.vol"}
 	{Bone "turret"}
-	{Position 0	-0.476866	-3.52702}
+	; 2026-11-29 (owner: "is122 ... is all messed up on the armor views"): the .vol is the IS-1 one (turret ring at z 0); this
+	;   turret bone sits mid-turret, so it is lowered 11.1 onto is122__turret.ply, y mirrored back to the IS-1 frame.
+	;   was: Position 0 -0.476866 -3.52702 (floated 0.34 m above the hull)
+	{Matrix34
+		1	0	0
+		0	-1	0
+		0	0	1
+		0.6	0	-11.1
+	}
 }
 {Volume "wingleft1"
 	{Box 6.88976 14.1732 0.787402}
@@ -797,13 +825,16 @@
 	{Position 0.230992	0	2.81962}
 }
 {Volume "gun"
+	; 2026-11-29 (owner: "gun barrel on the is122 is off the turret still" / "you arent lenthening it, just moving it
+	;   to the right place"): moved 6.5 back along the barrel so it starts at the rear end of gun1.ply, inside the
+	;   mantlet volume; it began 0.22 m ahead of the mantlet. Length unchanged. was: 38 0 0
 	{Cylinder 1.9 68}
 	{Bone "gun"}
 	{Matrix34
 		0	0	-1
 		0	-1	0
 		1	0	0
-		38	0	0
+		31.5	0	0
 	}
 }
 {Volume "ram"

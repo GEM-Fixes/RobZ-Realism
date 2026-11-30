@@ -63,7 +63,7 @@
 ; [new] stuff mgun/lsm26 | takes lsm26_mag
 {"lsm26" "Lahti-Saloranta M/26"}
 ; [new] stuff mgun/zb_vz26 | takes zb_vz26_mag
-{"zb_vz26" "ZB vz26"}
+{"zb_vz26" "ZB vz. 26"}
 ; [new] stuff mgun/ds_mount
 {"ds_mount" "DS-39 mounted"}
 ; [new] stuff mgun/12,7mm_dshk | cal 12,7mm

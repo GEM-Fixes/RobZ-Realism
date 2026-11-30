@@ -1,4 +1,11 @@
+; 2026-11-29 W2 (owner: "31.4 drop"; O4 knocked out = crew bails as today and the vehicle is dead): mp_destroy
+;   after the last crew_emit. Was: tag-only knock-out, the hull stayed a live target.
+; ALERT robz_pierce_ko_twice (2026-11-29): the pierce knock-out ran on a vehicle already tagged destroyed - the
+;   wear pool or another knock-out came first. It still runs as before; the alert only says so.
 {on "cumulative_damage_knockout"
+	{if tagged "destroyed"
+		{con "ROBZ-ALERT robz_pierce_ko_twice: the pierce knock-out ran on a vehicle already knocked out, in combat_capable_check.inc cumulative_damage_knockout"}
+	}
 	{damage_report "penetration" "<c(FF1F00)>Knocked Out From Total Damage<c(FFFFFF)>"}
 	{reset_manual_control}
 	{able select 0}
@@ -17,6 +24,7 @@
 		{delay 6
 			{crew_emit}
 		}
+		{delay 7 {call "mp_destroy"}}	; W2 O4: after the last crew_emit [T]
 	}
 }
 

@@ -625,7 +625,7 @@
 	{group "ammo_ptr" {label "AT rifle ammunition"} {price 0}
 		{items
 			"ammo ptr"	; [I] stuff ammo/ptr.ammo
-			"ammo ptr fg"	; [I] stuff ammo/ptr.fg.ammo
+			"ammo ptr_fg"	; [I] stuff ammo/ptr_fg.ammo ; 2026-11-30 owner: "50.1 a" - was "ammo ptr fg", price unchanged
 		}
 	}
 	{group "ammo_small_arms" {label "small-arms ammunition (magazines, clips, belts)"} {price 0}
@@ -661,12 +661,12 @@
 			"ammo m50reising_mag"	; [I] stuff ammo/magazines/m50reising_mag.ammo
 			"ammo mab_38a_mag"	; [I] stuff ammo/magazines/mab_38a_mag.ammo
 			"ammo mauser_clip"	; [I] stuff ammo/magazines/mauser_clip.mauser.mauser_rifle.ammo
-			"ammo mauser_clip fg"	; [I] stuff ammo/magazines/mauser_clip.mauser.mauser_rifle.fg.ammo
+			"ammo sniper_clip mauser_fg"	; [I] stuff ammo/magazines/sniper_clip.mauser_fg.ammo ; 2026-11-30 owner: "50.1 a" - was "ammo mauser_clip fg", price unchanged
 			"ammo mauser_rifle mauser"	; [I] no stuff file found; group by name
 			"ammo mg_mauser belt"	; [I] stuff ammo/magazines/mg_mauser.belt.ammo
 			"ammo mg_mauser drum"	; [I] stuff ammo/magazines/mg_mauser.drum.ammo
 			"ammo mosin_clip"	; [I] stuff ammo/magazines/mosin_clip.mosin54r.mosin_rifle.ammo
-			"ammo mosin_clip fg"	; [I] stuff ammo/magazines/mosin_clip.mosin54r.mosin_rifle.fg.ammo
+			"ammo sniper_clip mosin_fg"	; [I] stuff ammo/magazines/sniper_clip.mosin_fg.ammo ; 2026-11-30 owner: "50.1 a" - was "ammo mosin_clip fg", price unchanged
 			"ammo mp28_mag"	; [I] stuff ammo/magazines/mp28_mag.ammo
 			"ammo mp40_mag"	; [I] stuff ammo/magazines/mp40_mag.ammo
 			"ammo nagant_clip"	; [I] stuff ammo/magazines/nagant_clip.ammo

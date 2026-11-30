@@ -1,0 +1,34 @@
+{from "pattern fg"
+	{tag "ammo small stackable size_minimum"}
+	{inventory
+		{weight 25}
+		{size 3 1}
+		{block 5}
+	}
+	{mass 2.08}	; 2026-11-29 (owner: "Correct wrong shell masses"): complete round, GoH base shell/bullet_40x331_auto.eng.he [I]; was 1.2
+	{entity "hun_shell_40x311r_fg"}
+	; F ladder, blast rework 2026-11-30 (owner: "Begin implementing the now current version of the blast rework";
+	; F-long chosen, owner "A"): flat 0.006 to the core edge c 0.15 m, linear to 0 at 2.89 m.
+	; human.inc reads the kill chance from the energy (one shared table). Round 37 mm family, nearest family by calibre [I].
+	; Listed first so its blast_hit comes before the strong layers of the same burst [I].
+	{damage blastwave
+		{energy 0.006}
+		{area 0.15 2.89}
+	}
+	{damage add blastwave
+		{energy 1.2}
+		{area 0.2 0.4}
+	}
+	{damage add blastwave
+		{energy 0.2}
+		{area 2.8 4.5}
+	}
+
+	{trace
+		{view "/texture/fx/trace_zenite2"
+			{ScaleY 0.40}
+			{Light 2}
+		}
+		{length 6}
+	}
+}

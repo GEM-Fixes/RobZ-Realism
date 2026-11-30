@@ -1,0 +1,23 @@
+; robz_test_pierce_ent.def: TEST ONLY pierce entity (owner 30.3 "build the test set", 2026-11-29). Carries the stuff robz_test_pierce. No ground
+; contact, so it can be spawned on the ground at the landing point and fly back up the line.
+{game_entity
+	{extension "/properties/piece.ext"}	; basis bone only, as the slicer pieces
+	{simulation {able 1} {state 1}}
+	{constrain none}
+	{obstacleID "nothing"}
+	{collider "stuff"}	; reused, no new collider name
+	{simulatorId "grenade"}
+	{volume "body"
+		{sphere 0.1}
+		{able clear {contact 1}}
+		{bone "basis"}
+		{material "dummy"}
+	}
+	{body
+		{proper body}
+		{permit body}
+	}
+	{extender "stuff"	; as chicken.def / air_bomb_stuff.def: {item "<stuff tags>"}
+		{item "robz_test_pierce"}
+	}
+}

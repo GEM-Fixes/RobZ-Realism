@@ -1,0 +1,38 @@
+{bullet
+	{tag "big size_maximum shell fg bomb"}
+	{tag "shell_maximum"}	; 2026-11-29 (owner: "Rockets are added to the classrrs"): shell_maximum, as the HE shells of 150 mm and up; was no class
+	{inventory
+		{size 5 1}
+		{weight 60}
+	}
+	{mass 92}	; 2026-11-29 (owner: "3 handle ALL weapon and ammo masses to the best of your ability"): complete round, Wikipedia Type 4 20 cm rocket launcher: 92 kg (Ness 2014), 90.8-92.6 (Chamberlain & Gander) [K]; was 10
+	{entity "20cm_rocket_ammo"}
+	{view "20cm_rocket_ammo"
+		{tail "rocket_smoke" "tail"}
+	}
+	{detonationThickness 1}
+	{applyProjectile}
+	; 2026-11-29 (owner: "adjust to fit cubic"): Type 4 20 cm, 16.2 kg (author row; Wikipedia 16.2-16.5); f = (kg/50)^(1/3) = 0.687 from the 28 cm block (50 kg: 40 @3-8, 18 @8-15, 1.2 @25-35, 0.1 @40)
+	; was 13@1.875-2.5, 6.5@4.4-7.5, 1.2@11.6-17.1, 0.1@21-21; soldier kill radius 14.4 -> 20.6 m (fit 7.97 x kg^(1/3) = 20.2 m)
+	; F ladder, blast rework 2026-11-30 (owner: "Begin implementing the now current version of the blast rework";
+	; F-long chosen, owner "A"): flat 0.006 to the core edge c 10.28 m, linear to 0 at 40.68 m.
+	; human.inc reads the kill chance from the energy (one shared table). Round 152/155 mm family, nearest family by today T [I].
+	; Listed first so its blast_hit comes before the strong layers of the same burst [I].
+	{damage blastwave
+		{energy 0.006}
+		{area 10.28 40.68}
+	}
+	{damage add blastwave	; anti-tank
+		{energy 27.5}
+		{area 2 5.5}
+	}
+	{damage add blastwave	; anti-building
+		{energy 12.4}
+		{area 5.5 10.5}
+	}
+	{damage add blastwave	; anti-infantry
+		{energy 1.2}
+		{area 17 24}
+	}
+	; flat 0.1 ring cut (blast rework 2026-11-30): the F ladder replaces it
+}

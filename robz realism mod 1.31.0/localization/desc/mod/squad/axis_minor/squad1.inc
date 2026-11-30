@@ -11,7 +11,7 @@
 {"romanian_rifle_squad(axis_minor)" "Romanian Rifle Squad"}
 ; -- group squad_3 --
 ; [new] card "fin_pioneer(axis_minor)" cost 220 lvl 1 | soldiers axm_fin_pio_squadleader, axm_fin_pio_mgun, axm_fin_pio_rifle_dynamite, axm_fin_pio_smg x2, axm_fin_pio_rifle x4, axm_fin_pio_flamer | tags infantry all inf_only 44 45 | units/axis_minor/squads.set:14
-{"fin_pioneer(axis_minor)" "finnish pioneers"}
+{"fin_pioneer(axis_minor)" "Finnish Pioneers"}
 ; -- group squad_5 --
 ; [new] card "fin_kaukopartio(axis_minor)" cost 148 lvl 1 | soldiers axm_fin_kaukopartio_squadleader, axm_fin_kaukopartio_mgun, axm_fin_kaukopartio_mgun_assist, axm_fin_kaukopartio_smg x2, axm_fin_kaukopartio_rifle x4 | tags infantry all inf_only 44 45 | units/axis_minor/squads.set:18
 {"fin_kaukopartio(axis_minor)" "Kaukopartio"}
@@ -32,11 +32,11 @@
 {"paracadutisti(axis_minor)" "Paracadutisti"}
 ; -- group squad_14 --
 ; [new] card "tankcrew(axis_minor)" cost 70 lvl 1 | soldiers axm_hun_tankman_single x4, axm_hun_tankcommander_single | tags infantry all inf_only 44 45 | units/axis_minor/squads.set:36
-{"tankcrew(axis_minor)" "Tank crew"}
+{"tankcrew(axis_minor)" "Tank Crew"}
 ; -- group squad_15 --
 ; [new] card "vet_tankcrew(axis_minor)" cost 100 lvl 1 | soldiers axm_rom_vet_tankcommander_single | tags infantry all inf_only 44 45 | units/axis_minor/squads.set:38
-{"vet_tankcrew(axis_minor)" "Veteran tank crew"}
+{"vet_tankcrew(axis_minor)" "Veteran Tank Crew"}
 ; [new] card "sappers(axis_minor)" cost 70 lvl 1 | soldiers axm_rom_minedisposal x2 | tags infantry all inf_only 44 45 | units/axis_minor/squads.set:40
-{"sappers(axis_minor)" "sappers"}
+{"sappers(axis_minor)" "Sappers"}
 ; [new] card "vehic_supporter(axis_minor)" cost 25 lvl 1 | soldiers axm_bul_vehicle_supporter_single x2 | tags infantry all inf_only 42 43 44 45 | units/axis_minor/squads.set:42
 {"vehic_supporter(axis_minor)" "Vehicle Supporter"}

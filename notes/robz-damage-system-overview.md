@@ -101,6 +101,10 @@ band of a hit:          r = t_def / plate          bands start at r 0.15
 ammunition fire:        p = 0.85 x stowage x share of hits that find rounds (by load)
 fragment rings:         M_c = projectile - filler kg;  r_k = 3.188 x M_c^0.441 m;  rings 1.15-3 r_k, cut at 30 m
 ```
+Corrected 2026-11-29, owner: "the amount of metal should make the chance of damage/kill rings larger. The overall kill
+range was supposed to stay about the same as when filler was just being factored in". The metal figure is the reach of
+the chance rings, not the kill radius; the blast rework waits for the owner's choice of option (robz-open-items.md
+N-42).
 
 ## 4. What is built today
 

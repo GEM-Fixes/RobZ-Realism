@@ -1,0 +1,26 @@
+{from "pattern fg"
+	{tag "big" "size_big" "shell_verybig"}
+	{inventory
+		{size 5 1}
+	}
+	{mass 29.87}	; 2026-11-29 (owner: "Correct wrong shell masses"): complete round, GoH base shell/bulleteng_114.he; was 37
+
+	; F ladder, blast rework 2026-11-30 (owner: "Begin implementing the now current version of the blast rework";
+	; F-long chosen, owner "A"): flat 0.006 to the core edge c 5.23 m, linear to 0 at 26.91 m.
+	; human.inc reads the kill chance from the energy (one shared table). Round 105 mm M1 family, nearest family by calibre [I].
+	; Listed first so its blast_hit comes before the strong layers of the same burst [I].
+	{damage blastwave
+		{energy 0.006}
+		{area 5.23 26.91}
+	}
+	("fg_medium_f" args 6.1)	; 2026-11-29 (owner Q11 "Adjust"): BL 4.5 in 1.8 kg (GoH; 3.9 lb) -> 6.08 between the tier ends (1.06 kg 5.7, 2.03 kg 6.2); was 6.8	; was ("fg_medium" args 6.1) (blast rework 2026-11-30)
+
+	{trace
+		{view "/texture/fx/trace"
+			{Light 0}
+			{ScaleY 0}
+		}
+		{length 0}
+	}
+	{entity "shell_fg_114"}
+}

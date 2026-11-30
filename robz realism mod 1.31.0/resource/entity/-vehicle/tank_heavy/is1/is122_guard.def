@@ -6,9 +6,77 @@
 	{props "heavy" "turret_rotator" "vision_vehicle_maximum" "muzzle_maximum_sides" "is122"}
 	{tag "diesel_exhaust"}
 
-	("vol_body_part_lower" name(body1))
-	("vol_body_part_lower" name(body2))
-	("vol_body_part_lower" name(body3))
+	; 2026-11-29 (owner: "40.1 approved", armour split; "Assume goh is right"): body1, body2, body3 and the turret
+	;   get own thickness slots (was: the vol_body_part_lower macro, no own values, every slot read the macro);
+	;   the same .vol files and plates as the IS-1 (is1.def), Gates of Hell is2_43.ext:26-69 (IS-2 1943, the stepped-nose
+	;   hull of this model; hull and turret plates = is1_43.ext)
+	{volume "body1"
+		{tags "body"}
+		{component "body"}
+		; 2026-11-29 (owner: "40.1 approved", armour split; "Assume goh is right"): body1, lower hull; the body1 macro front, sides
+		;   and top/bottom are 0 now, so the own slots show: lower side (base) 83.8, lower nose (front) 94.7, belly (bottom)
+		;   16.4, upper glacis (right slot, the 4 faces at 72 deg in front of the driver plate) 53.0; top 0.1 stays (inner face
+		;   under body2 / body3); rear stays the macro 60; [G] is2_43.ext:26-35 (body1 90, front 100, top 60
+		;   "Glacis", bottom 20, CastSteel); the upper glacis is 60 in Gates of Hell, in the Godny comment of is1.def ("glacis, to
+		;   21.12.43 60 mm") and on the real stepped nose; the 120 plate is the driver plate (body2 front)
+		;   was macro 120 / 90 / 60 / 30 (front / sides / rear / top), no own values
+		; cast: nominal 90 mm x 0.9306 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 90, capped at 1; owner 2026-11-29 "As recommended") = 83.8
+		{thickness 83.8
+			; cast: nominal 100 mm x 0.9466 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 100, capped at 1; owner 2026-11-29 "As recommended") = 94.7
+			{front	94.7}
+			{rear	60}
+			{top	0.1}
+			; cast: nominal 20 mm x 0.8186 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 20, capped at 1; owner 2026-11-29 "As recommended") = 16.4
+			{bottom	16.4}
+			; cast: nominal 60 mm x 0.8826 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 60, capped at 1; owner 2026-11-29 "As recommended") = 53.0
+			{right	53.0}
+		}
+	}
+	{volume "body2"
+		{tags "body"}
+		{component "body"}
+		; 2026-11-29 (owner: "40.1 approved", armour split; "Assume goh is right"): body2, upper hull (fighting compartment);
+		;   body2 macro all 0 now: driver plate (front, 30 deg) 117.4, upper sides (base: left, right) 117.4, roof 25.0, floor
+		;   over the tracks 20.7, rear 0.1 (inner wall against body3; the 20 mm bulkhead is on the body3 front, as on the IS-2);
+		;   [G] is2_43.ext:36-44 (body2 120, top 30, bottom 25, CastSteel; upper side 120 DECIDED by the owner for the IS-2)
+		;   was macro 60 / 90 / 60 / 30 (front / sides / rear / top), no own values
+		; cast: nominal 120 mm x 0.9786 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 120, capped at 1; owner 2026-11-29 "As recommended") = 117.4
+		{thickness 117.4
+			; cast: nominal 120 mm x 0.9786 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 120, capped at 1; owner 2026-11-29 "As recommended") = 117.4
+			{front	117.4}
+			{rear	0.1}
+			; cast: nominal 30 mm x 0.8346 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 30, capped at 1; owner 2026-11-29 "As recommended") = 25.0
+			{top	25.0}
+			; cast: nominal 25 mm x 0.8266 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 25, capped at 1; owner 2026-11-29 "As recommended") = 20.7
+			{bottom	20.7}
+		}
+	}
+	{volume "body3"
+		{tags "body"}
+		{component "body"}
+		; 2026-11-29 (owner: "40.1 approved", armour split; "Assume goh is right"): body3 (engine deck) front, inner
+		;   bulkhead, 20 ([G] is2_43.ext:54-62 engine2 front 20, not cast); body3 macro front, sides, top/bottom are 0 now, so
+		;   the own sides 90, roof 30, floor 25 show ([G] engine2 90 / top 30 / bottom 25); rear stays the macro 60
+		;   was macro 100 / 90 / 60 / 30 (front / sides / rear / top), no own values
+		{thickness 90
+			{front	20}
+			{rear	60}
+			{top	30}
+			{bottom	25}
+		}
+	}
+	{volume "turret"
+		; 2026-11-29 (owner: "40.1 approved", armour split; "Assume goh is right"): turret, own slots now shown (turret macro
+		;   0): base 94.7 (front, sides, rear, ring floor), roof 25.0; [G] is2_43.ext:63-69 (turret1 100, top 30, CastSteel)
+		;   was macro 100 / 90 / 90 / 30, no own values (tags, component and abilities of the turret are not touched)
+		; cast: nominal 100 mm x 0.9466 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 100, capped at 1; owner 2026-11-29 "As recommended") = 94.7
+		{thickness 94.7
+			; cast: nominal 30 mm x 0.8346 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 30, capped at 1; owner 2026-11-29 "As recommended") = 25.0
+			{top	25.0}
+			; cast: nominal 100 mm x 0.9466 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 100, capped at 1; owner 2026-11-29 "As recommended") = 94.7
+			{bottom	94.7}
+		}
+	}
 	{Volume "armorf"
 		{thickness 10}
 	}
@@ -60,9 +128,24 @@
 		{thickness 4}
 		{component "shield"}
 	}
-	("armor_heavy_advanced" turret(100 90 90 30) body_mm(120 90 60 30) body2(60 90 60 30) body3(100 90 60 30))
+	; 2026-11-29 (owner: "40.1 approved", armour split; "Assume goh is right"): macro sides set to 0 so the volumes own
+	;   slots show (engine: area 0 = own slot, eGameEntityArmor.cpp:135-137; proof E:\arsenal-tmp\wave5\armour\MACRO0.md):
+	;   turret all; body1 and body3 front, sides, top/bottom (rear 60 stays = [G] is2_43.ext:49,58 engine rear 60); body2
+	;   all. Own values above, from Gates of Hell is2_43.ext:26-69 (= is1_43.ext, the same hull and turret); was
+	;   turret(100 90 90 30) body_mm(120 90 60 30) body2(60 90 60 30) body3(100 90 60 30): the driver plate read 60 and the
+	;   upper glacis 90
+	("armor_heavy_advanced" turret(0 0 0 0) body_mm(0 0 60 0) body2(0 0 0 0) body3(0 0 60 0))
 	("armor_engine"  t(20 20 20 30))
+	; 2026-11-29 (owner: "40.1 approved", armour split; "Assume goh is right"): mantlet, Gates of Hell turret3 base 100
+	;   (is2_43.ext:75-80; its face 110 is not used under the layered rule, not cast); the turret front (94.7, cast 100) sits behind it
+	;   (ray check E:/arsenal-tmp/wave11/splits/is/behind.txt: plate behind on 49 of 49 rays), so the base figure is entered:
+	;   layered: mantlet 100 in front of turret 94.7 (owner 2026-11-29: "use layered plates"); value unchanged, was 100
 	("armor_mantlet" t(100))
+	; 2026-11-29 (owner: "40.1 approved"; "move the mantlet to gun group , remove it from the spalling"): the mantlet
+	;   has a plate behind it (turret front), so it is part of the gun: the volume tag "mantlet_gun" takes it out of the
+	;   spall rows and the turret hit rows (tank.inc damage_process_bullet_hit); a pierce runs the mantlet = gun branch
+	;   only (damage_process_pierce); "-turret" drops the turret tag set by armor_mantlet; was: counted as turret
+	{volume "mantlet" {tags "-turret mantlet_gun"}}
 	("rus_4x_sight")
 
 	{extender "enumerator"}
@@ -137,7 +220,8 @@
 		{place "gun"
 			{RestoreIKAfterAim}
 			{weapon "122mm_d25_vet" filling "ammo bullet122 rusl aphe" 1}
-			("abm_medium")
+			; 2026-11-30 owner: "44.1 block of class" gun abm_medium to abm_veteran
+			("abm_veteran")
 		}
 		{place "mgun3"
 			{type "mgun_hull"}

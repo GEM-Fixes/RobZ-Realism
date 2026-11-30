@@ -9,6 +9,10 @@
 | engine  | pointers are relative to C:\dev\as64\src (game\ or gem\)                                   |
 
 Owner (2026-11-29): "Also drop the as64 engine changes. Only describe them broadly for jow" (for now).
+Owner again (2026-11-29, after a design job found that the turned-out man's view cannot be switched in data):
+"Add to notes no writing engine work for now."
+Rule: no engine work is written for RobZ for now. That means no engine code, no patch, no engine build. A wish
+that needs the engine gets one broad entry below and its data-only fallback; the mod keeps what the data can do.
 
 So the mod keeps one data set that runs on the original game and on AS64. Every design note works on its data-only
 path. The only engine change that had been written (canister ring owner) was taken out of the engine tree again;
@@ -69,5 +73,18 @@ Each entry: what it would give in play, what the mod does without it, rough size
 14. Count boarded men's kit in the explosive total (A2.7).
    Gives: grenades, mines and satchels of passengers go up with the vehicle.
    Without: not counted. Size: small. Touches: A2 (explosion size).
+15. Switch one seat view by script (owner 2026-11-29: the turned-out man's view should go when he goes down).
+   Gives: the top MG man's 90 degree view only while he is up; buttoned-up tanks see less.
+   Without: the view is on whenever the seat is filled, hatch up or down. Size: small.
+16. A time fuze on a shell, and per-ammo range limits in the vehicle brain (shrapnel build 2026-11-29).
+   Gives: a shrapnel round bursts on its own flight after a fuze time, either one fixed per ammo or set from the
+   aim range when the gun fires; the brain also takes a minimum and maximum range per ammo, so the AI loads
+   shrapnel only when the target sits inside its zone. Howitzer shrapnel becomes possible, because the burst
+   follows the aim on any arc and at any range.
+   Without: a ring carrier flies the shell's arc and lays fixed-time rings (data only, scripts in dummy.inc);
+   one fixed fuze per round bursts at 89 m game; howitzers get no shrapnel (stage 2 not built); the AI keeps
+   the round only after a man loads it by hand.
+   Replaces: the ring carrier, its rings and the fixed fuze time.
+   Size: medium. Touches: shrapnel design sections 9 and 10, S2 (one fixed fuze), S4 (howitzers), canister.
 
 Not run in the game.

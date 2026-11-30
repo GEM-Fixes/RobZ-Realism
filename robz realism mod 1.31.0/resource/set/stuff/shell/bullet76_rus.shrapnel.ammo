@@ -1,0 +1,13 @@
+; bullet76_rus.shrapnel.ammo: Russian Sh-354 shrapnel of the 76 mm mountain gun M1909 (round USh-352, ww2data); fixed time fuze, bursts at 89 m game (shrapnel build 2026-11-29).
+; Item "bullet76_rus shrapnel"; the filling "bullet76_rus" of the 76mm_1909 (and np_76mm_f22, no block: no unit carries it, S7) take it.
+; Range, speed, gravity, pierce and the carrier tail are in each gun's {parameters "shrapnel"} block; the rings are in
+; set/interaction_entity/dummy.inc {"shrapnel_carrier_76mtn"}. No tag "canister", "fg" or "art" (design 4.1).
+{bullet
+	{tag "ammo small stackable shell_minimum"}	; as the canister rounds
+	{inventory
+		{size 5 1}	; as the HE round of this filling (bullet76_rus.fg.ammo)
+	}
+	{mass 8.2}	; complete round: as the HE round of this filling (bullet76_rus.fg.ammo) [I]
+	{entity "rus_shell_76x385r_354_fg"}	; inventory look: the HE round of this filling
+	{detonationThickness 1}	; the head stops at the first sheet or wall it strikes, as the canister rounds
+}

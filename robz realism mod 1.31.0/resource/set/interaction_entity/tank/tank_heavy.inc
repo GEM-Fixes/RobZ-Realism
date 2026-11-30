@@ -1411,6 +1411,9 @@
 }; end of pierce
 ;=================================================================================================================================================
 {on bullet_hit
+	; 2026-11-29 W2 (owner: "31.4 drop"; O1 two pools): the direct HE feed of the wear pool, safety_pool.inc. Here and
+	;   not in the tank block: that block has {on bullet_hit} from com_mode already. Runs on HE only (stuff fg).
+	("robz_pool_direct")
 	;{if stuff "size_minimum"
 	;    ("blind" args 1)
 	;else stuff "size_small"

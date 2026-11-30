@@ -881,3 +881,25 @@
 	{Bone "engine"}
 	{Position 10.0	-7.0	-5.0}
 }
+; 2026-11-29 wave8 boxes (owner: "if they can stop an he shell or affect pen keep them"): new box detail1 on bone body, 41.49 x 6.48 x 1.17 units, sized on the RobZ mesh (left spare tracks (3 runs) on the sloped rear hull side, jagdpanther.ext:11); thickness in the def; was: no volume
+{Volume "detail1"
+	{Box 41.49 6.48 1.17}
+	{Bone "body"}
+	{Matrix34
+		1	0	0
+		0	-0.8601	-0.5101
+		0	0.5101	-0.8601
+		-37.4983	22.7021	-28.0561
+	}
+}
+; 2026-11-29 wave8 boxes (owner: "if they can stop an he shell or affect pen keep them"): new box detail2 on bone body, 27.49 x 6.48 x 1.17 units, sized on the RobZ mesh (right spare tracks (2 runs) on the sloped rear hull side, jagdpanther.ext:12); thickness in the def; was: no volume
+{Volume "detail2"
+	{Box 27.49 6.48 1.17}
+	{Bone "body"}
+	{Matrix34
+		1	0	0
+		0	0.8601	-0.5101
+		0	0.5101	0.8601
+		-44.4983	22.7021	28.2939
+	}
+}

@@ -3,7 +3,7 @@
 	{inventory
 		{size 3 1}
 	}
-	("fg_minimum_low" args 1.8)
+	("fg_minimum_low" args 1.9)	; 2026-11-29 (owner: "yes" 21.1, "one ring" 21.2): filler 0.058 kg (MACE bulletjap_37.he2; bulletjap_37.he says 0.1), projectile 0.595 -> metal 0.537 kg (one ring; 0.1 gives 0.495, none) -> 1.59 + 5.34 x 0.058 = 1.90 on the fg_minimum_low line; was 1.8 (set from 0.075)
 	("jap_he" args 0.27)
 	{mass 1.35}	; 2026-11-29 (owner: "3 handle ALL weapon and ammo masses to the best of your ability"): complete round, as bullet37.jap.aphe [I]; was 4
 	{entity "shell_fg_37"}

@@ -431,6 +431,27 @@ actor
 		}
 		{volumes "body5"}
 	}
+	; 2026-11-29 (owner: "3.2 0", "0 for now store otherwise"): the turret drive box reads 0 on every tank. turret_drive
+	;   (internal box of "new_components", this file) matched "turret*" below and read the turret area thickness, because a
+	;   non-zero area value wins over the own slot (eGameEntityArmor.cpp:135-137). This area comes first (GetArea :477-487 takes
+	;   the first area whose pattern matches the volume name; areas are kept in the order first named, :314-328), names only
+	;   turret_drive and has thickness 0, so the own slot shows (0 on all 241 defs with the box). Durability and threshold copy
+	;   "turret" below. Was: the turret area value, e.g. is1 100 / 30 / 90 / 90 / 90 / 30, churchill_mk_ix 152 / 20 / 95 / 95 /
+	;   95 / 20 (every def: E:/arsenal-tmp/wave7/mantlet31/tdold.txt)
+	{setting "turret_drive"
+		{durability
+			{pierce
+				{value 99999}
+			}
+		}
+		{threshold
+			{pierce
+				{value 40}
+			}
+		}
+		{thickness 0}
+		{volumes "turret_drive"}
+	}
 	{setting "turret"
 		{durability
 			{pierce
@@ -524,7 +545,11 @@ actor
 ;   e.g. ("armor_mantlet" t(50))
 (define "armor_mantlet"
 	{volume "mantlet"
-		{tags "mantlet"}
+		; 2026-11-29 (owner: "3.1 it should be treated as turret"): a mantlet with no plate behind it counts as turret
+		;   everywhere (hit report, crew hit, cook-off, turret damage rows; spall as before). The gun-group defs remove the tag
+		;   again with their own {volume "<vol>" {tags "-turret mantlet_gun"}} block, read after this macro (eTags.cpp Apply;
+		;   order proof E:/arsenal-tmp/wave7/mantlet31/order.txt); was {tags "mantlet"}
+		{tags "mantlet turret"}
 		{component "mantlet"}
 	}
 	{armor
@@ -550,7 +575,11 @@ actor
 ;   e.g. none (not called)
 (define "armor_spa_mantlet"
 	{volume "mantlet"
-		{tags "mantlet"}
+		; 2026-11-29 (owner: "3.1 it should be treated as turret"): a mantlet with no plate behind it counts as turret
+		;   everywhere (hit report, crew hit, cook-off, turret damage rows; spall as before). The gun-group defs remove the tag
+		;   again with their own {volume "<vol>" {tags "-turret mantlet_gun"}} block, read after this macro (eTags.cpp Apply;
+		;   order proof E:/arsenal-tmp/wave7/mantlet31/order.txt); was {tags "mantlet"}
+		{tags "mantlet turret"}
 		{component "mantlet"}
 	}
 	{armor
@@ -886,7 +915,8 @@ actor
 ;   turret - {thickness}, mm via "armor_tank"
 ;   e.g. ("armor_light" args 0.5)
 (define "armor_light"
-	("armor_tank" track_mm(6) track_b(15) bod(%body) tur(%turret) en(12) gun(15) dur(1) thr(1) pierce_dur(99999))
+	; 2026-11-29 (owner: "5.2 change to gates", track pass; "Assume goh is right"): tracks 15, [G] t60.ext:9, t70.ext:14, panzer1b.ext:11, panzer2f.ext:14, panzer2l.ext:12, pz38t_f.ext:17, tetrarch_mk7.ext:16, bt7.ext:20; was 6
+	("armor_tank" track_mm(15) track_b(15) bod(%body) tur(%turret) en(12) gun(15) dur(1) thr(1) pierce_dur(99999))
 	("components_tank" repair(1.5))
 	("new_components")
 
@@ -905,7 +935,8 @@ actor
 ;   turret - {thickness}, mm via "armor_tank"
 ;   e.g. ("armor_light_custom" turret(10 10) body(30 15 15 7))
 (define "armor_light_custom"
-	("armor_tank" track_mm(6) track_b(15) bod(%body) tur(%turret) en(12) gun(15) dur(1) thr(1) pierce_dur(99999))
+	; 2026-11-29 (owner: "5.2 change to gates", track pass; "Assume goh is right"): tracks 15, [G] zis30.ext:11; was 6
+	("armor_tank" track_mm(15) track_b(15) bod(%body) tur(%turret) en(12) gun(25) dur(1) thr(1) pierce_dur(99999))	; 2026-11-29 (owner: "change it", gun barrel pass; "Assume goh is right"): gun barrel 25, [G] zis30.ext:12; was 15
 	("components_tank" repair(1.5))
 	(mod "mp" ("new_components"))
 
@@ -925,7 +956,8 @@ actor
 ;   turret - {thickness}, mm via "armor_tank"
 ;   e.g. ("armor_medium" args 1.0)
 (define "armor_medium"
-	("armor_tank" track_mm(6) track_b(18) bod(%body) tur(%turret) en(25) gun(35) dur(1.5) thr(1.1) pierce_dur(99999))
+	; 2026-11-29 (owner: "5.2 change to gates", track pass; "Assume goh is right"): tracks 20, [G] t3476_42.ext:17, panzer4h.ext:37, panzer4g.ext:10, panzer3n.ext:37, cromwell6.ext:9 (15: m5a1_stuart.ext:16, m24_chaffee.ext:20, vickers_mk6.ext:11 (mk6), matilda1.ext:12 (matildamk1), lvt4.ext:12); was 6
+	("armor_tank" track_mm(20) track_b(18) bod(%body) tur(%turret) en(25) gun(25) dur(1.5) thr(1.1) pierce_dur(99999))	; 2026-11-29 (owner: "change it", gun barrel pass; "Assume goh is right"): gun barrel 25, [G] t3476_42.ext:18, panzer4h.ext:38, panzer4g.ext:11, panzer3n.ext:38, cromwell6.ext:10, cromwell7.ext:10 (20: panzer3m, panzer3j, m5a1_stuart, valentine_mk3, matilda2_mk3); was 35
 	("components_tank" repair(2.5))
 	("new_components")
 
@@ -946,7 +978,8 @@ actor
 ;   turret - {thickness}, mm via "armor_tank_advanced"
 ;   e.g. ("armor_medium_advanced" turret(35 25 25 19) body(38 19 20 22) body2(51 25 20 22))
 (define "armor_medium_advanced"
-	("armor_tank_advanced" track_mm(6) track_b(18) body_mm(%body) bod2(%body2) bod3(%body3) tur(%turret) en(25) gun(35) dur(1.5) thr(1.1) pierce_dur(99999))
+	; 2026-11-29 (owner: "5.2 change to gates", track pass; "Assume goh is right"): tracks 20, [G] m4a3_75w.ext:9, m4a3_76w.ext:9, m10_gmc.ext:11, m36_gmc.ext:20, achilles_mk2.ext:12; was 6
+	("armor_tank_advanced" track_mm(20) track_b(18) body_mm(%body) bod2(%body2) bod3(%body3) tur(%turret) en(25) gun(25) dur(1.5) thr(1.1) pierce_dur(99999))	; 2026-11-29 (owner: "change it", gun barrel pass; "Assume goh is right"): gun barrel 25, [G] m4a3_75w.ext:10, m4a3_76w.ext:10, m4a3_105.ext:10, m10_gmc.ext:12, achilles_mk2.ext:13 (30: m36_gmc); was 35
 	("components_tank" repair(2.5))
 	("new_components")
 
@@ -966,7 +999,8 @@ actor
 ;   turret - {thickness}, mm via "armor_tank"
 ;   e.g. ("armor_medium_custom" turret(11 11 0 0) body(50 15 15 10))
 (define "armor_medium_custom"
-	("armor_tank" track_mm(6) track_b(18) bod(%body) tur(%turret) en(25) gun(35) dur(1.5) thr(1.1) pierce_dur(99999))
+	; 2026-11-29 (owner: "5.2 change to gates", track pass; "Assume goh is right"): tracks 20, [G] grant.ext:22, m3_lee.ext:9 (15: marder3m.ext:22 (marder_3h, marder_3m_body)); was 6
+	("armor_tank" track_mm(20) track_b(18) bod(%body) tur(%turret) en(25) gun(20) dur(1.5) thr(1.1) pierce_dur(99999))	; 2026-11-29 (owner: "change it", gun barrel pass; "Assume goh is right"): gun barrel 20, [G] grant.ext:23, m3_lee.ext:10 (25: marder3m); was 35
 	("components_tank" repair(2.5))
 	(mod "mp" ("new_components"))
 
@@ -986,7 +1020,8 @@ actor
 ;   turret - {thickness}, mm via "armor_tank"
 ;   e.g. ("armor_heavy" args 0.8)
 (define "armor_heavy"
-	("armor_tank" track_mm(6) track_b(20) bod(%body) tur(%turret) en(40) gun(45) dur(2) thr(1.5) pierce_dur(99999))
+	; 2026-11-29 (owner: "5.2 change to gates", track pass; "Assume goh is right"): tracks 30, [G] is2_43.ext:14, kv85.ext:10, churchill_mk7.ext:31, m26_pershing.ext:19 (20: kv1_41.ext:28, kv2_40.ext:9, kv8.ext:10 (kv1 family, kv2, kv8_41), pz756r.ext:12 (pzkpfw756)); was 6
+	("armor_tank" track_mm(30) track_b(20) bod(%body) tur(%turret) en(40) gun(30) dur(2) thr(1.5) pierce_dur(99999))	; 2026-11-29 (owner: "change it", gun barrel pass; "Assume goh is right"): gun barrel 30, [G] is2_43.ext:15; was 45
 	("components_tank" repair(3))
 	("new_components")
 
@@ -1007,7 +1042,8 @@ actor
 ;   turret - {thickness}, mm via "armor_tank_advanced"
 ;   e.g. ("armor_heavy_advanced" turret(100 45 45 30) body_mm(82 50 40 17) body2(82 40 40 17) body3(62 40 40 25))
 (define "armor_heavy_advanced"
-	("armor_tank_advanced" track_mm(6) track_b(20) body_mm(%body_mm) bod2(%body2) bod3(%body3) tur(%turret) en(40) gun(45) dur(2) thr(1.5) pierce_dur(99999))
+	; 2026-11-29 (owner: "5.2 change to gates", track pass; "Assume goh is right"): tracks 30, [G] tiger1e.ext:11, tiger2h.ext:31, is1_43.ext:14 (20: panzer5g.ext:28 (pz5 family), m4a3e2_75.ext:9 (m4a3e2_jumbo family)); was 6
+	("armor_tank_advanced" track_mm(30) track_b(20) body_mm(%body_mm) bod2(%body2) bod3(%body3) tur(%turret) en(40) gun(30) dur(2) thr(1.5) pierce_dur(99999))	; 2026-11-29 (owner: "change it", gun barrel pass; "Assume goh is right"): gun barrel 30, [G] tiger1e.ext:12, tiger1h.ext:11, tiger2h.ext:32 (25: panzer5g); was 45
 	("components_tank" repair(3))
 	("new_components")
 
@@ -1026,7 +1062,8 @@ actor
 ;   turret - {thickness}, mm via "armor_tank"
 ;   e.g. ("armor_heavy_custom" turret(152 95 95 20) body(102 76 64 20) body2(57 76 51 20) body3(102 76 51 25))
 (define "armor_heavy_custom"
-	("armor_tank" track_mm(6) track_b(20) bod(%body) tur(%turret) en(40) gun(45) dur(2) thr(1.5) pierce_dur(99999))
+	; 2026-11-29 (owner: "5.2 change to gates", track pass; "Assume goh is right"): tracks 30, [G] churchill_mk7.ext:31 (Mk VII for the Mk IX); was 6
+	("armor_tank" track_mm(30) track_b(20) bod(%body) tur(%turret) en(40) gun(25) dur(2) thr(1.5) pierce_dur(99999))	; 2026-11-29 (owner: "change it", gun barrel pass; "Assume goh is right"): gun barrel 25, [G] churchill_mk7.ext:32 (a different version: Mk VII for the Mk IX); was 45
 	("components_tank" repair(3))
 
 	{sensor
@@ -1051,8 +1088,9 @@ actor
 	("components_tank" repair(2.5))
 	(mod "mp" ("new_components"))
 	{armor
+		; 2026-11-29 (owner: "5.2 change to gates", track pass; "Assume goh is right"): tracks 20, [G] stug3g.ext:23, stuh42.ext:13, su85.ext:20, su100.ext:20, archer.ext:35 (15: hetzer.ext:24 (hetzer_body, hetzer_ger2), su76.ext:15, wespe.ext:19); was 6
 		{setting "track"
-			{thickness 6}
+			{thickness 20}
 			{whole_wound}
 			{durability
 				{blast
@@ -1101,7 +1139,7 @@ actor
 			{volumes "engine*"}
 		}
 		{setting "gun"
-			{thickness 35}
+			{thickness 25}	; 2026-11-29 (owner: "change it", gun barrel pass; "Assume goh is right"): gun barrel 25, [G] stug3g.ext:24, hetzer.ext:25 (30: stuh42); was 35
 			{durability
 				{blast  {koef 3}}
 				{pierce  {koef 3}}
@@ -1162,8 +1200,9 @@ actor
 	("components_tank" repair(3))
 	(mod "mp" ("new_components"))
 	{armor
+		; 2026-11-29 (owner: "5.2 change to gates", track pass; "Assume goh is right"): tracks 20, [G] jagdpanther.ext:25, jagdpanzer4_l48.ext:28, hummel.ext:24, nashorn.ext:27, m7_hmc.ext:15 (30: isu122s.ext:11, isu152.ext:18, su152.ext:15, ferdinand.ext:9 (elefant); 15: sig33b.ext:8); was 6
 		{setting "track"
-			{thickness 6}
+			{thickness 20}
 			{whole_wound}
 			{durability
 				{blast
@@ -1213,7 +1252,7 @@ actor
 			{volumes "engine*"}
 		}
 		{setting "gun"
-			{thickness 45}
+			{thickness 30}	; 2026-11-29 (owner: "change it", gun barrel pass; "Assume goh is right"): gun barrel 30, [G] sturmpanzer4.ext:25, jagdpanther.ext:26, isu122s.ext:12 (25: jagdpanzer4_l48); was 45
 			{durability
 				{blast  {koef 3}}
 				{pierce  {koef 3}}
@@ -1254,8 +1293,9 @@ actor
 	("components_tank" repair(3))
 	(mod "mp" ("new_components"))
 	{armor
+		; 2026-11-29 (owner: "5.2 change to gates", track pass; "Assume goh is right"): tracks 30, [G] jagdtiger.ext:35; was 6
 		{setting "track"
-			{thickness 6}
+			{thickness 30}
 			{whole_wound}
 			{durability
 				{blast
@@ -1339,7 +1379,7 @@ actor
 			{volumes "engine*"}
 		}
 		{setting "gun"
-			{thickness 45}
+			{thickness 35}	; 2026-11-29 (owner: "change it", gun barrel pass; "Assume goh is right"): gun barrel 35, [G] jagdtiger.ext:36; was 45
 			{durability
 				{blast  {koef 3}}
 				{pierce  {koef 3}}
@@ -1381,8 +1421,9 @@ actor
 	("components_tank" repair(3))
 	(mod "mp" ("new_components"))
 	{armor
+		; 2026-11-29 (owner: "5.2 change to gates", track pass; "Assume goh is right"): tracks 30, [G] sturmtiger.ext:19; was 6
 		{setting "track"
-			{thickness 6}
+			{thickness 30}
 			{whole_wound}
 			{durability
 				{blast
@@ -1483,7 +1524,7 @@ actor
 			{volumes "engine*"}
 		}
 		{setting "gun"
-			{thickness 45}
+			{thickness 80}	; 2026-11-29 (owner: "change it", gun barrel pass; "Assume goh is right"): gun barrel 80, [G] sturmtiger.ext:20; was 45
 			{durability
 				{blast  {koef 3}}
 				{pierce  {koef 3}}
@@ -1559,8 +1600,9 @@ actor
 	(mod "mp" ("new_components"))
 	{armor
 		{setting "track"
-			{thickness 6}
-			(mod not "mp" {thickness 6})
+			; 2026-11-29 (owner: "5.2 change to gates", track pass; "Assume goh is right"): tracks 20, [G] jagdpanzer4_l48.ext:28; was 6
+			{thickness 20}
+			(mod not "mp" {thickness 20})
 			{whole_wound}
 			{durability
 				{blast
@@ -1618,7 +1660,7 @@ actor
 			{volumes "engine*"}
 		}
 		{setting "gun"
-			{thickness 35}
+			{thickness 25}	; 2026-11-29 (owner: "change it", gun barrel pass; "Assume goh is right"): gun barrel 25, [G] jagdpanzer4_l48.ext:29; was 35
 			{durability
 				{blast  {koef 3}}
 				{pierce  {koef 3}}

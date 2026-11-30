@@ -8,9 +8,29 @@
 		{digit_folder "ger"}
 	}
 
-	("vol_body_plate_lower" name(body1) mm(30))
-	("vol_body_plate_lower" name(body2) mm(30))
-	("shield" args 10)
+	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): body1 = lower hull, own plates from Gates of Hell sturmpanzer4.ext (real mm 1:1); body1.vol re-tagged (form b, vol.volSides):
+	;   triangles 4-7 (right hull side) right -> left, 12,13 (glacis 73 deg) front -> right, 18,19 (lower nose 66 deg)
+	;   bottom -> front; was ("vol_body_plate_lower" name(body1) mm(30)), every slot hidden by the area 100 50 30 10
+	{volume "body1" {tags "body"} {component "body"}
+		{thickness 30	; hull sides, [G] body1 base 30 :34
+			{front	80}	; nose 80 [G] :35, with the lower nose ([G] 60 on its own slot :37, no free slot here)
+			{right	20}	; glacis 20 [G] body1 top "Glacis" :36
+			{top	10}	; engine deck behind the casemate 10 [G] engine2 top :68, the rest is the hidden join under body2
+			{rear	20}	; hull rear 20 [G] engine1 rear :61
+			{bottom	10}	; belly 10 [G] :39
+		}
+	}
+	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): body2 = casemate, own plates from Gates of Hell sturmpanzer4.ext; was ("vol_body_plate_lower" name(body2) mm(30))
+	{volume "body2" {tags "body"} {component "body"}
+		{thickness 50	; casemate sides, [G] body2 base 50 :43 (front cheeks 60 [G] :45 share the side slots, left at 50)
+			{front	100}	; casemate front 100 [G] :44
+			{top	20}	; roof 20 [G] :46
+			{rear	30}	; rear 30 [G] :47
+			{bottom	25}	; floor over the tracks 25 [G] :48 (the middle is the hidden join over body1)
+		}
+	}
+	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): skirts (spaced plates, own shield* volumes) 5 mm, [G] sturmpanzer4.ext:6, :13-22 "schuerzen 5mm"; was 10
+	("shield" args 5)
 
 	{extender "shield"
 		{on}
@@ -25,10 +45,38 @@
 	{component "shieldr3" {tags "shield"}}
 	{component "shieldr4" {tags "shield"}}
 	{component "shieldr5" {tags "shield"}}
+	; 2026-11-29 wave8 boxes last (owner: "keep the shields"; "if they can stop an he shell or affect pen keep them"): new volumes detail5 (left, bone detail8) and detail7
+	;   (right, bone detail7), the two spare road wheels on the rear plate, boxes on their own bones added to brummbar.mdl, as
+	;   tank_heavy/brummbar detail1 / detail2 (coordinator: follow the later Brummbar, its rear wheels count as the shields):
+	;   Gates of Hell sturmpanzer4.ext:10-11 "shield" shield1 / shield2 20 (no shape in GoH; panzer4h.ext:11-12 the same lines
+	;   are its spare road wheels), plain shield macro, no CastSteel: 20; detail5 names component detail8 so a cut hits its own
+	;   wheel (detail8 is not on the tank.inc no-shatter list); was: no volume
+	{volume "detail5"	{component "detail8"} {thickness 20}}
+	{volume "detail7"	{thickness 20}}
+	; 2026-11-29 wave8 boxes last (owner: "if they have a hit box and or armor then they need to be in the split"; "if they can stop an he shell or affect pen keep them"):
+	;   new volume detail4, the spare track on the nose plate (detail4 mesh), a box on its own bone added to brummbar.mdl; no
+	;   Gates of Hell row (sturmpanzer4.ext has no nose track): 7.5 as the same part on tank_heavy/brummbar (detail4 7.5);
+	;   no area, own slots; was: no volume
+	{volume "detail4"	{thickness 7.5}}
 
-	("armor_spa_heavy" armor(100 50 30 10))
-	("armor_mantlet" t(110))
-	("armor_engine"  t(10 45 45 20))
+	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): body area values all 0 so the own slots of body1, body2 count (MACRO0,
+	;   eGameEntityArmor.cpp:135); was armor(100 50 30 10)
+	("armor_spa_heavy" armor(0 0 0 0))
+	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): layered: mantlet 250.0 in front of the casemate front (body2 / body4 front) 100 (owner 2026-11-29: "use layered plates");
+	; 2026-11-29 (owner, asked "Keep 88.7, or 250 x 0.8063 = 201.6?": "3.3 as the rules declared"; coordinator's reading: the rules are
+	;   "Assume goh is right" + the cast factor + layered): nominal 250, the one Gates of Hell mantlet figure, [G] sturmpanzer4.ext:73-75
+	;   ({CastSteel 0.8063}); was RobZ's nominal 110 (outlines note 3, 6.5), entered t(88.7);
+	;   entered cast: nominal 250 mm x 1 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 250, capped at 1; owner 2026-11-29 "As recommended") = 250.0;
+	;   was t(110) before the split
+	("armor_mantlet" t(250.0))
+	; 2026-11-29 (owner: "move the mantlet to gun group , remove it from the spalling"): mantlet has a plate behind it
+	;   (body2 casemate front 100; model ray check E:/arsenal-tmp/wave6/mantlet/behind/), so it is part of the gun: the volume tag "mantlet_gun"
+	;   takes it out of the spall rows and the turret hit rows (tank.inc damage_process_bullet_hit); a pierce runs the mantlet = gun
+	;   branch only (damage_process_pierce); "-turret" drops a turret tag if one is set; was: counted as turret (BALANCE.md 0zq)
+	{volume "mantlet" {tags "-turret mantlet_gun"}}
+	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): engine box roof (its side slots, the box is turned) 10, [G] sturmpanzer4.ext:68 engine2
+	;   top 10 (sloped rear deck 15 :60 not split); front 10, rear 45, sides 20 unchanged; was t(10 45 45 20)
+	("armor_engine"  t(10 10 45 20))
 
 	("crew_4_human")
 	{boarder

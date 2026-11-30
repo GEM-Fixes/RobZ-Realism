@@ -1,0 +1,12 @@
+; bullet37.us.canister.ammo: US Canister M2, 37 mm (canister build 2026-11-29). Item "bullet37 us canister".
+; Renamed from bullet37.canister.ammo: the name words now hold "us", so supply zones refill the US 37 mm guns; supply zones match the file-name words (eSupplyZoneExtender.cpp:330/391, eStuffs.cpp:192-196), 2026-11-29.
+; Range, speed, pierce and the carrier tail are in each gun's {parameters "canister"} block.
+{bullet
+	{tag "ammo small stackable shell_minimum us"}	; + us: the US 37 mm fillings "bullet37 us" take it (eInventoryItem.cpp:78) 2026-11-29; "us" is in the file name too since 2026-11-29
+	{inventory
+		{size 3 1}
+	}
+	{mass 1.58}	; 2026-11-29 (owner: "3 handle ALL weapon and ammo masses to the best of your ability"): complete round, M2 canister: US 37 complete round class (GoH bulletusa_37.apcbc 1.58) [I]; was 4
+	{entity "shell_canister_37"}
+	{detonationThickness 1}	; bursts at the first sheet or wall it strikes (study 9.3, as Horten) 2026-11-29
+}

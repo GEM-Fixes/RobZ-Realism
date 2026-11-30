@@ -1,0 +1,23 @@
+; rifle_grenadier_he.set: Japanese rifle grenadier with the Type 100 grenade discharger, 6 Type 99 HE grenades.
+; 2026-11-29, owner: "use mace as reference". Sources: MACE (GoH Workshop 2905667604) breed mp/jap/late/norm_riflegren (HE rifle
+;   grenadier of the regular rifle squad, reference only); peers jap_rifle_grenadier.set, rifle.set,
+;   ger/grenadier_rifle_grenadier.set (6 fg). Count 6 = RobZ peer, MACE 15 [I]. Records: E:/arsenal-tmp/wave8/jgrenade.records.md
+(include "/set/breed/breed_macros.inc")
+{breed
+	("breed_look" skin(jap_army_rifle) portrait(jap_soldier2) icon(rifleman) priority(1) nation(jap))
+	("breed_armor" head(jap_army_helmet6))
+	{perks
+		("soldier_rifle_3" rocket(1) body(hardy) sight(soldier))
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("rifle_type99rifle")
+		{item "ammo type99_mag" 30}
+		("kit_rifle" gun(type99rifle_he) ammo(type99_grenade fg) rounds(6))
+		{item "bandage" 5}
+		("give" item(grenade type97) count(1))
+		{item "sandbag_kit" 1}
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

@@ -19,6 +19,8 @@
 ; [new] card "static_defence_hero(axis_minor)" cost 10 lvl 1 | soldiers axm_rom_vehicle_supporter x10 | vehicles resita x2, bredasafat77_stan x2, sgrw_42 | tags all hero 44 45 | units/axis_minor/vehicles.set:145 | in {content} of card "static_defence_hero(axis_minor)"; also under axis_minor/v2; cards resita_seq, resita_seqx2, hero_guard_the_flanks(axis_minor)
 {"resita" "75mm Resita"}
 ; [new] card "veteran_m9053_hero(axis_minor)" cost 8 lvl 1 | soldiers axm_ita_vettankman x3, axm_ita_vettankcommander | vehicles m9053_vet | tags all hero 44 45 | units/axis_minor/vehicles.set:147 | in {content} of card "veteran_m9053_hero(axis_minor)"; copy of m9053_vet (with crew)
-{"m9053_vet" "Semovente m41 da 90/53[Veteran]"}
+{"m9053_vet" "Semovente M41 Da 90/53 [Veteran]"}
+; [new] 2026-11-29 name added (audit F2) | entity of card "m149_hero(axis_minor)" | units/axis_minor/vehicles.set | wording from m149 (entity/axis_minor/v2.inc) + [Veteran] as the other _vet guns [I]
+{"m149_vet" "Semovente Da 149/40 [Veteran]"}
 ; [changed] card "karlthor" cost 12 lvl 1 | soldiers axm_ger_vehicle_supporter x5, axm_ita_tankcommander | vehicles karlthor | tags sheavy hero 44 artillery heavyart heavy 45 ger 43 42 41 | units/axis_minor/vehicles.set:155 | also under ger/v22
 {"karlthor" "Karl Gerat 'Thor'"}

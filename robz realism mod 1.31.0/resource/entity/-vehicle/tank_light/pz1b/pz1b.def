@@ -11,66 +11,106 @@
 	{volume "body1"	;нижн€€ часть корпуса
 		{tags "body"}
 		{component "body"}
+		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): lower hull side 13 (base) now read, [G] Gates of Hell panzer1b.ext:17; was 10 (body area); nose front 13 (base) as before, [G] Gates of Hell panzer1b.ext:17
 		{thickness 13
 			;	{front	13}	;нлд-14, гласис-8, влд-18
-			;	{rear	13}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): rear is the inner wall to the engine bay (body4 front carries the firewall), Godny inner-wall value; was 10 (body area)
+			{rear	0.1}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): top is an inner wall, now read (body top side 0); was 6 (body area)
 			{top	0.1}	;внутренн€€ стенка
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): belly 5 now read, [G] Gates of Hell panzer1b.ext:20; was 6 (body area)
 			{bottom	5}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): glacis (72 deg) 8 now read, [G] Gates of Hell panzer1b.ext:18; was 10 (body area)
 			{right	8}	;гласис
 		}
 	}
 	{volume "body2"	;бо
 		{tags "body"}
 		{component "body"}
+		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): superstructure sides 13 (base) now read, [G] Gates of Hell panzer1b.ext:24; was 10 (body area)
 		{thickness 13
-			{front	18}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): superstructure front plate, [G] Gates of Hell panzer1b.ext:24 (body1 base 13); was own 18, read 13 (body area)
+			{front	13}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): rear is an inner wall, now read; was 10 (body area)
 			{rear	0.1}	;внутренн€€ стенка
-			{top	7}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): superstructure roof, [G] Gates of Hell panzer1b.ext:25; was own 7, read 6 (body area)
+			{top	5}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): underside of the superstructure over the tracks (hidden) 5 now read, [G] Gates of Hell panzer1b.ext:27; was 6 (body area)
 			{bottom	5}
 		}
 	}
 	{volume "body3"	;средн€€ часть, скосы консолей левой и правой
 		{tags "body"}
 		{component "body"}
+		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): small side faces 13 (base) now read, [G] Gates of Hell panzer1b.ext:31; was 10 (body area); top has no faces
 		{thickness 13
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): upper glacis (72 deg) 8 now read, [G] Gates of Hell panzer1b.ext:32 (body2 front); was 13 (body area)
 			{front	8}	;гласис
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): rear is an inner wall, now read; was 10 (body area)
 			{rear	0.1}	;внутренн€€ стенка
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): underside over the tracks (hidden) 5 now read, [G] Gates of Hell panzer1b.ext:34; was 6 (body area)
 			{bottom	5}
 		}
 	}
 	{volume "body4"	;мто
 		{tags "body"}
 		{component "body"}
+		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): engine bay sides 13 (base) now read, [G] Gates of Hell panzer1b.ext:38 (engine1); was 10 (body area)
 		{thickness 13
-			{front	10}
-			;	{rear	13}
-			{top	5}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): front is the firewall to the crew space, [G] Gates of Hell panzer1b.ext:39 (engine1 front 5); was own 10, read 13 (body area)
+			{front	5}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): hull rear plates 13, [G] Gates of Hell panzer1b.ext:38 (engine1 base 13); was 10 (body area)
+			{rear	13}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): engine deck, [G] Gates of Hell panzer1b.ext:47 (engine2 top 8); was own 5, read 6 (body area)
+			{top	8}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): belly 5 now read, [G] Gates of Hell panzer1b.ext:41; was 6 (body area)
 			{bottom	5}
 		}
 	}
 	{volume "body5"	;задн€€ часть бо
 		{tags "body"}
 		{component "body"}
+		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): rear superstructure sides 13 (base) now read, [G] Gates of Hell panzer1b.ext:24; was 10 (body area)
 		{thickness 13
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): front is an inner wall, now read; was 13 (body area)
 			{front	0.1}	;внутренн€€ стенка
-			;	{rear	13}
-			{top	7}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): superstructure rear wall over the engine deck, [G] Gates of Hell panzer1b.ext:26 (body1 rear 8); was 10 (body area)
+			{rear	8}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): superstructure roof, [G] Gates of Hell panzer1b.ext:25; was own 7, read 6 (body area)
+			{top	5}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): bottom is an inner wall, now read; was 6 (body area)
 			{bottom	0.1}	;внутренн€€ стенка
 		}
 	}
 	{Volume "turret"
+		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): turret sides and rear 13 (base) now read, [G] Gates of Hell panzer1b.ext:52; was 15 (turret area)
 		{thickness 13
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): turret front slot = mantlet and turret front plate one behind the other (no mantlet volume in the model): Gates of Hell mantlet 15 (panzer1b.ext:59, its larger figure; rear face 5 :60), turret front plate 14 (:53) not added; entered 15, not cast; was 15 (turret area)
 			{front	15}
 			;	{rear	13}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): turret roof 8 now read, [G] Gates of Hell panzer1b.ext:54; was 15 (turret area)
 			{top	8}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): turret floor at the ring 5 now read, [G] Gates of Hell panzer1b.ext:55; was 15 (turret area)
 			{bottom	5}
 		}
 	}
 	{volume "engine"
 		{thickness 10}
 	}
+	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): turret_drive (module box, properties/new_components) is in the turret area; with the turret
+	;   sides 0 it needs an own value: kept at what it read before; was 15 (turret area)
+	; 2026-11-29 (owner, asked "The turret drive is an internal box that reads turret armour (up to 102). Set it to 0 like other internal modules?": "3.2 0"): turret_drive own slots 0, so it reads 0 like internal_components / transmission
+	;   (no own value, no area) wherever its turret area side is 0; was own 15
+	{volume "turret_drive"	{thickness 0}}	; was 15; internal part, owner 2026-11-29: "0 for now store otherwise"
+	; 2026-11-29 wave8 boxes (owner: "if they can stop an he shell or affect pen keep them"): new volume "detail1" (a box on the body bone, added to
+	;   pz1b.mdl), the spare track lying across the upper glacis (one band of links on the RobZ mesh; Gates of Hell has
+	;   two rows, shield1 / shield2). Gates of Hell panzer1b.ext:9-10 ("shield_track" args "shield1" 15), shield_track =
+	;   CastSteel 0.5, so 15 x 0.5 = 7.5 (as stug3g detail7); name in the tank.inc pierce list, no armour area; was: no volume
+	{volume "detail1" {thickness 7.5}}
 	; --- end Godny hitbox armor ---
-	("armor_light" turret(15) body(13 10 10 6))
+	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): the armour macro sides are 0, so the own plates above are read (eGameEntityArmor.cpp:135,
+	;   E:\arsenal-tmp\wave5\armour\MACRO0.md). Figures: Gates of Hell panzer1b (Panzer I B), real nominal mm, no cast parts.
+	("armor_light" turret(0) body(0 0 0 0))	; was turret(15) body(13 10 10 6)
 	("armor_engine"  t(5 10 10 6))
 
 	("crew_2_human_inside_left")

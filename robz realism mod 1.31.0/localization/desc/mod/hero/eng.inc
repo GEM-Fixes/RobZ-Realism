@@ -20,13 +20,13 @@
 {"churchill_avre_hero(eng)" "Churchill AVRE"}
 ; -- button hero, group h1 --
 ; [new] card "raf_hawker_typhoon_airstrike_forward_air_controller_hero(eng)" cost 4 lvl 1 | soldiers eng_radioman_airstrike | tags all hero 44 45 | units/eng/vehicles_43-44.set:158
-{"raf_hawker_typhoon_airstrike_forward_air_controller_hero(eng)" "RAF Hawker Typhoon airstrike 'Forward Air Controller'"}
+{"raf_hawker_typhoon_airstrike_forward_air_controller_hero(eng)" "RAF Hawker Typhoon Airstrike 'Forward Air Controller'"}
 ; -- button hero, group h4 --
 ; [new] card "churchill_crocodile_hero(eng)" cost 5 lvl 1 | soldiers tankman x3, vet_tankman2 | vehicles churchill_crocodile | tags all hero 44 45 flamethrower | units/eng/vehicles_43-44.set:160 | copy of churchill_crocodile (with crew)
 {"churchill_crocodile_hero(eng)" "Churchill Crocodile"}
 ; -- button hero, group h3 --
 ; [new] card "paratrooper_platoon_hero(eng)" cost 7 lvl 1 | soldiers eng_paratrooper_cpl_smg x3, eng_paratrooper_sic x3, eng_paratrooper_bren x9, eng_paratrooper_carbine x12, eng_paratroopr_em2 x3 | tags infantry all hero 40 41 42 43 44 45 | units/eng/vehicles_43-44.set:162
-{"paratrooper_platoon_hero(eng)" "Paratrooper platoon"}
+{"paratrooper_platoon_hero(eng)" "Paratrooper Platoon"}
 ; -- button hero, group h6 --
 ; [new] card "royal_artillery_hero(eng)" cost 3 lvl 1 | soldiers vehicle_supporter x4 | vehicles m3_eng, pdr25_vet | tags all hero artillery 40 41 42 43 44 45 | units/eng/vehicles_43-44.set:164
 {"royal_artillery_hero(eng)" "Royal Artillery"}

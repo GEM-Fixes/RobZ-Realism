@@ -55,7 +55,8 @@
 	)
 	{extender "inventory"
 		{box
-			{item "bullet76_rus fg" 100}
+			{item "bullet76_rus fg" 98} ; was 100; 2 moved to shrapnel, total kept (shrapnel build 2026-11-29, one unit, design 6)
+			{item "bullet76_rus shrapnel" 2} ; shrapnel round, fixed fuze, bursts at 89 m (shrapnel build 2026-11-29)
 			{item "sandbag_kit2"}
 		}
 	}

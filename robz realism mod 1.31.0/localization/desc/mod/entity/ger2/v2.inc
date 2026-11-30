@@ -15,3 +15,8 @@
 ; -- group c144 --
 ; [new] card "stuh42_vet" cost 700 lvl 1 | soldiers tankman x4, tankman2 | tags all medium 44 45 | units/ger2/vehicles_all.set:46
 {"stuh42_vet" "StuH 42 [Veteran]"}
+; -- 2026-11-29 names added (audit F2): entities of the ger2 MG lafette cards; wording from the ger and ger_ss twins --
+; [new] 2026-11-29 name added (audit F2) | entity of card "mg34_lafette_ger2" | units/ger2/vehicles_all.set:26 | wording from mg34_lafette (entity/ger/v2.inc)
+{"mg34_lafette_ger2" "MG 34 Lafette"}
+; [new] 2026-11-29 name added (audit F2) | entity of card "mg42_lafette_ger2" | units/ger2/vehicles_all.set:27 | wording from mg42_lafette (entity/ger_ss/v2.inc)
+{"mg42_lafette_ger2" "MG 42 Lafette"}

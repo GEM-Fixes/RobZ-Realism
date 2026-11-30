@@ -243,3 +243,12 @@
 {"cannone9053"  		("extra" t() sc(750) cw(0) cp(10))}
 {"obice210"  			("extra" t() sc(900) cw(0) cp(25))}
 {"flak36a_fin"  		("extra" t() sc(700) cw(0) cp(15))}
+
+;----- 2026-11-29 audit F4: vehicles and guns on buyable cards with no set-up entry in any year list -----
+; figures (score, capture weight, command points) of the twin named at the end of each line; [I] = guessed twin
+{"fiat35"                ("extra" t() sc(100) cw(0) cp(8))}	; twin fiat626_inf (axis_minor/vehicles.set:9, same side and maker, infantry transport) [I]
+{"guzzi-sa500"           ("extra" t() sc(105) cw(0) cp(2))}	; twin r12 (ger/vehicles_44.set:6, axis motorcycle of the same years) [I]
+{"k50_tractor"           ("extra" t() sc(100) cw(0) cp(3))}	; twin ss-ki (vehicles_x.set, gun tractor) [I]
+{"gmc_inf"               ("extra" t() sc(50) cw(0) cp(0))}	; twin gmc (usa/vehicles_43-45.set:12, same truck)
+{"pak40"                 ("extra" t() sc(400) cw(2) cp(10))}	; twin np_pak40 (vehicles_x.set, same gun)
+{"type4_200mm_elite"     ("extra" t() sc(600) cw(0) cp(15))}	; twin type4_200mm (jap/vehicles_all.set:46, same launcher)

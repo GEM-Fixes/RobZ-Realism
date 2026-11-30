@@ -145,3 +145,6 @@
 ("unit_vehicle_members_sided" side(ger) name(veteran_panther_hero) vehicle1(pz5g_veteran) member1(vet_tankman:4) member2(vet_tankman2:1) charge(1200) tags(hero 45) group(h11) button(hero) level(1) cost(16.0) fore(-0.5))
 ("unit_vehicle_members_sided" side(ger) name(sturmtiger_hero) vehicle1(sturmtiger) member1(tankman:3) member2(tankman2:1) charge(1000) tags(hero 45) group(h12) button(hero) level(1) cost(16.0) fore(-0.5))
 ("unit_vehicle_members_sided" side(ger) name(tiger_ii_ace_hero) vehicle1(pz6bh_ace) member1(elite_tankman:4) member2(elite_tankman2:1) charge(1500) tags(hero 44) group(h13) button(hero) level(1) cost(20.0) fore(-0.5))
+
+; 2026-11-29 audit F4: set-up entry only (no card) for the half-track of mechanized_20mm_flak_38_hero(ger_ss); figures of the sdkfz251_1 card in ger/vehicles_43.set
+{"sdkfz251_1"            ("extra" t() sc(150) cw(0) cp(0))}	; twin sdkfz251_1 card (ger/vehicles_43.set:14)

@@ -37,11 +37,12 @@ actor
 
 ; abm_zenite: calls "accuracy_by_motion"
 ;   e.g. ("abm_zenite")
+; 2026-11-30 owner: "44.3 b" towed anti-aircraft guns as on vehicles, was 10 / 0.9 / 4 / 0.8 / 1.6 / 1
 (define "abm_zenite"
 	("accuracy_by_motion"
-		max_linear(10) accuracy_by_linear(0.9)
+		max_linear(15) accuracy_by_linear(0.3)
 		max_angular(4) accuracy_by_angular(0.8)
-		disorder_time(1.6) order_time(1)
+		disorder_time(1.2) order_time(1.4)
 	)
 )
 

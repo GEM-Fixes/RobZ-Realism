@@ -1,0 +1,34 @@
+{from "pattern grenade_ap"
+	{mass 0.4}	; 2026-11-29 (owner: "3 handle ALL weapon and ammo masses to the best of your ability"): complete grenade / charge, 42M stick grenade about 0.4 kg [I]; was 1 inherited from throwable.pattern
+
+	{tag "fg"}
+	{special
+		{PrepareTime 4.5}
+		{PrepareCursor "grenade"}
+		{mode detonate}
+	}
+	{throw
+		{range 27}
+		{startAngle 40}
+		{spreading 3.5}
+	}
+	; F ladder, blast rework 2026-11-30 (owner: "Begin implementing the now current version of the blast rework";
+	; F-long chosen, owner "A"): flat 0.006 to the core edge c 1.92 m, linear to 0 at 8.80 m.
+	; human.inc reads the kill chance from the energy (one shared table). Round M24 stick family, nearest family by today T [I].
+	; Listed first so its blast_hit comes before the strong layers of the same burst [I].
+	{damage blastwave
+		{energy 0.006}
+		{area 1.92 8.80}
+	}
+	{damage add blastwave
+		{energy 1.1} ; kg	; 2026-11-29: 85 g (Valour-GoH) -> 1.08 on the author's grenade table; was 1.3 (M24 copy)
+		{area 2 4.5}
+	}
+	{damage add blastwave
+		{energy 0.5}
+		{area 3.5 8.5}
+	}
+	{inventory {size 2 1}}
+
+	{entity "grenade_hungarian_42m"}
+}

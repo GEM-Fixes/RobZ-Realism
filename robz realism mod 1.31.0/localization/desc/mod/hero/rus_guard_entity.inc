@@ -2,7 +2,7 @@
 ; mod part, buy-list order (units read order); above each key: [new|changed] card, cost, contents, tags, units file:line, notes
 ; -- button hero, group h3 --
 ; [new] card "lend_lease_apc_hero(rus_guard)" cost 1 lvl 1 | soldiers vehicle_supporter x2, tankman | vehicles universal_carrier_ptrs | tags all hero 44 45 | units/rus_guard/vehicles_43-45.set:103 | in {content} of card "lend_lease_apc_hero(rus_guard)"; copy of universal_carrier_ptrs (with crew)
-{"universal_carrier_ptrs" "Universal Carrier w/ PTRS AT"}
+{"universal_carrier_ptrs" "Universal Carrier W/ PTRS AT"}
 ; [new] card "sg_43_mg_platoon_hero(rus_guard)" cost 3 lvl 1 | soldiers vehicle_supporter x4, tankman | vehicles sg43_goryunov x2 | tags all hero 44 45 | units/rus_guard/vehicles_43-45.set:107 | in {content} of card "sg_43_mg_platoon_hero(rus_guard)"; also under rus_guard/v2, rus/v2; cards sg43_goryunov_guard(rus_guard), sg43_goryunov, hero_guard_sg43(rus_guard)
 {"sg43_goryunov" "SG-43 Goryunov"}
 ; -- button hero, group h4 --
@@ -16,7 +16,7 @@
 {"t34_3_elite" "T-34-85 [Elite]"}
 ; -- button hero, group h5 --
 ; [new] card "defensive_weapons_platoon_hero(rus_guard)" cost 8 lvl 1 | soldiers vehicle_supporter x8 | vehicles zis2_guard x2, dshk_stank x2 | tags all hero 44 45 | units/rus_guard/vehicles_43-45.set:115 | in {content} of card "defensive_weapons_platoon_hero(rus_guard)"; also under rus/v2, rus_guard/v2; cards dshk_stank, dshk_stank_guard(rus_guard), hero_guard_defensive(rus_guard)
-{"dshk_stank" "DShK wheel-mount"}
+{"dshk_stank" "DShK Wheel-Mount"}
 ; [new] card "defensive_weapons_platoon_hero(rus_guard)" cost 8 lvl 1 | soldiers vehicle_supporter x8 | vehicles zis2_guard x2, dshk_stank x2 | tags all hero 44 45 | units/rus_guard/vehicles_43-45.set:115 | in {content} of card "defensive_weapons_platoon_hero(rus_guard)"; also under rus_guard/v2; cards zis2_guard, zis2_towed_guard, hero_guard_defensive(rus_guard)
 {"zis2_guard" "ZIS-2 [Veteran]"}
 ; -- button hero, group h11 --
@@ -30,6 +30,6 @@
 {"np_bm31" "BM-31-12"}
 ; -- button hero, group h12 --
 ; [new] card "elite_is_2_hero(rus_guard)" cost 20 lvl 1 | soldiers elite_tankman x4, elite_tankman2 | vehicles is2_elite | tags all hero 44 45 sheavy | units/rus_guard/vehicles_43-45.set:123 | in {content} of card "elite_is_2_hero(rus_guard)"; copy of is2_elite (with crew)
-{"is2_elite" "IS-2 mod. 1944 [Ace]"}
+{"is2_elite" "IS-2 Mod. 1944 [Ace]"}
 ; [new] entity is2_elite_44 | in {content} of card "elite_is_2_hero_44(rus_guard)", rounds audit 2026-11-29
-{"is2_elite_44" "IS-2 mod. 1944 [Ace]"}
+{"is2_elite_44" "IS-2 Mod. 1944 [Ace]"}

@@ -13,18 +13,25 @@
 	{volume "body1"	;боевое отделение
 		{component "body"}
 		{tags "body"}
-		{thickness 60
+		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): fighting compartment (brit armour split); hull sides 50 (base, left/right), [G] valentine_mk3.ext:31-32 (body3 base 50);
+		;   roof 20 [G] valentine_mk3.ext:34; belly 20 [G] valentine_mk3.ext:36; front 0.1 is the joint to body2/body3 and rear 10 the
+		;   bulkhead to the engine bay (Godny inner faces, kept; Gates of Hell engine1 front 20 :41 not entered);
+		;   was base 60 / top 10 / bottom 7 own, read 60 / 22 / 22 (body area, macro now 0)
+		{thickness 50
 			{front	0.1}	;стык body1 и body2
 			{rear	10}	;стенка с мто
-			{top	10}
-			{bottom	7}
+			{top	20}
+			{bottom	20}
 		}
 	}
 	{volume "body2"	;каморка мехвода
 		{component "body"}
 		{tags "body"}
-		{thickness 60	;нижние борта
-			;	{front	60}
+		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): driver compartment; lower sides 50 (base, left), [G] valentine_mk3.ext:23-24 (body2 base 50); driver front plate 60
+		;   [G] valentine_mk3.ext:25 (now written, was the base); upper sloped sides 30 (right) [G] valentine_mk3.ext:27; roof 20 [G] valentine_mk3.ext:26;
+		;   rear 0.1 joint kept; no bottom faces in body2.vol; was base 60 own, read 60 / 60 / 22 (body area)
+		{thickness 50	;нижние борта
+			{front	60}
 			{rear	0.1}	;стык body1 и body2
 			{right	30}	;верхние наклонные борта, боковые скосы крыши
 			{top	20}	;крыша
@@ -34,7 +41,10 @@
 	{volume "body3"	;передняя часть и гласис
 		{component "body"}
 		{tags "body"}
-		{thickness 60
+		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): nose and glacis; nose sides 50 (base, left/right), [G] valentine_mk3.ext:16-17 (body1 base 50); lower nose 60
+		;   [G] valentine_mk3.ext:18; glacis 30 (top) [G] valentine_mk3.ext:19; belly front 20 [G] valentine_mk3.ext:20; rear 0.1 joint kept;
+		;   was base 60 own, read 60 / 22 / 22 (body area)
+		{thickness 50
 			{front	60}
 			{rear	0.1}	;стык body2 и body3
 			{top	30}
@@ -44,12 +54,17 @@
 	{volume "body4"	;моторное
 		{component "body"}
 		{tags "body"}
-		{thickness 60	;нижний и задний борта
+		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): engine bay; sides 50 (base, left), [G] valentine_mk3.ext:40,48 (engine1/2 base 50); the vertical lower rear plate
+		;   (60, [G] valentine_mk3.ext:50) is on the same left slot in body4.vol and reads 50 (no free slot: form c, left);
+		;   upper rear 17 [G] valentine_mk3.ext:58; upper sloped sides 30 (right) [G] valentine_mk3.ext:43; engine deck 20 [G] valentine_mk3.ext:42,57;
+		;   belly 20 [G] valentine_mk3.ext:44,51; front 10 bulkhead kept (Godny inner face);
+		;   was base 60 / top 10 / bottom 7 own, read 60 / 22 / 22 (body area)
+		{thickness 50	;нижний и задний борта
 			{front	10}	;стенка с бо
 			{rear	17}
 			{right	30}	;верхний наклонный борт
-			{top	10}
-			{bottom	7}
+			{top	20}
+			{bottom	20}
 		}
 	}
 	{volume "body5"	;правый угол бо
@@ -76,11 +91,14 @@
 		{tags "turret"}
 		{component "turret"}
 		{able {holed}}
+		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): turret shell; sides 60 (base) and front 65 [G] valentine_mk3.ext:61-63 (turret1, NOT marked cast in Gates of Hell);
+		;   rear 65 [G] valentine_mk3.ext:75-76 (turret3); roof 15 [G] valentine_mk3.ext:64; floor 16 [G] valentine_mk3.ext:65; right 0.1 inner wall
+		;   of the bustle kept; was read 65 / 60 / 65 / 20 / 20 (turret area, macro now 0), top 20 and bottom 12 own
 		{thickness 60
 			{front	65}
 			{rear	65}
-			{top	20}
-			{bottom	12}
+			{top	15}
+			{bottom	16}
 			{right	0.1}	;внутреняя стенка задней ниши башни
 		}
 	}
@@ -88,19 +106,31 @@
 		{tags "turret"}
 		{component "turret"}
 		{able {holed}}
+		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): turret bustle; sides and rear 65 (base), [G] valentine_mk3.ext:75-86 (turret3, turret5); roof 15 [G] valentine_mk3.ext:77,85;
+		;   bottom 20 kept (Gates of Hell gives no own figure there); front 0.1 inner wall kept;
+		;   was read 65 / 60 / 65 / 20 (turret area), top 20 own
 		{thickness 65
 			{front	0.1}	;внутреняя стенка задней ниши башни
 			;	{rear	65}
-			{top	20}
+			{top	15}
 			{bottom	20}
 		}
 	}
 	{volume "mantlet"
-		{thickness 65
+		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): mantlet / turret front piece, [G] valentine_mk3.ext:68-73 (turret2 "Turret front/mantlet", {CastSteel 0.8063});
+		;   cast: nominal 65 mm x 0.8906 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 65, capped at 1; owner 2026-11-29 "As recommended") = 57.9;
+		;   one mantlet figure (65, no larger face figure: the full-thickness rule changes nothing); the turret front
+		;   plate behind it (65, turret1 :63) is not added; rear 10 (gun) kept; was 65 own
+		{thickness 57.9
 			;	{front	65}
 			{rear	10}	;орудие дает небольшую броню
 		}
 	}
+	; 2026-11-29 (owner: "move the mantlet to gun group , remove it from the spalling"): mantlet has a plate behind it
+	;   (turret front 65; model ray check E:/arsenal-tmp/wave6/mantlet/behind/), so it is part of the gun: the volume tag "mantlet_gun"
+	;   takes it out of the spall rows and the turret hit rows (tank.inc damage_process_bullet_hit); a pierce runs the mantlet = gun
+	;   branch only (damage_process_pierce); "-turret" drops a turret tag if one is set; was: counted as turret (BALANCE.md 0zq)
+	{volume "mantlet" {tags "-turret mantlet_gun"}}
 	("vol_turret_hole_only" name(hole_man))
 	{volume "engine"
 		{thickness 10}
@@ -111,10 +141,20 @@
 	}
 	{volume "zipr1"
 		{component "zipr1"}
-		{thickness 6}
+		; 2026-11-29 (owner: "if they have a hit box and or armor then they need to be in the split"): zipr1 turret bin = Gates of Hell basket 4, [G] valentine_mk3.ext:95-96; was 6
+		{thickness 4}
 	}
 	; --- end Godny hitbox armor ---
-	("armor_medium" turret(65 60 65 20) body(60 60 60 22))
+	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): macro sides set to 0 so the volumes' own slots show
+	;   (engine: area 0 = own slot, eGameEntityArmor.cpp:135-137, proof E:\arsenal-tmp\wave5\armour\MACRO0.md);
+	;   own values above from Gates of Hell valentine_mk3.ext:16-93; was turret(65 60 65 20) body(60 60 60 22)
+	("armor_medium" turret(0 0 0 0) body(0 0 0 0))
+	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): turret_drive, the internal box of "new_components", falls
+	;   in the turret area ("turret*") and has no own thickness, so with the turret macro sides at 0 it would read 0;
+	;   it keeps today's values here; was the macro 65 / 60 / 65 / 20
+	; 2026-11-29 (owner, asked "The turret drive is an internal box that reads turret armour (up to 102). Set it to 0 like other internal modules?": "3.2 0"): turret_drive own slots 0, so it reads 0 like internal_components / transmission
+	;   (no own value, no area) wherever its turret area side is 0; was own 60, front 65, rear 65, top 20, bottom 20
+	{volume "turret_drive"	{thickness 0}}	; was 60, front 65, rear 65, top 20, bottom 20; internal part, owner 2026-11-29: "0 for now store otherwise"
 	("eng_1-9x_sight")
 
 	("crew_4_human")

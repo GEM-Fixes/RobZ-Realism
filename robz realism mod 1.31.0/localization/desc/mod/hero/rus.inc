@@ -23,19 +23,19 @@
 {"stalins_organ_hero(rus)" "Stalin's Organ"}
 ; -- button hero, group h4 --
 ; [new] card "bs_3_w_t34m_hero(rus)" cost 7 lvl 1 | soldiers vehicle_supporter x4 | vehicles t34m, bs3 | tags all hero 44 45 | units/rus/vehicles_44-45.set:136
-{"bs_3_w_t34m_hero(rus)" "BS-3 w/ T34M"}
+{"bs_3_w_t34m_hero(rus)" "BS-3 W/ T34M"}
 ; -- button hero, group h7 --
 ; [new] card "dual_ot_34s_w_tank_riders_hero(rus)" cost 5 lvl 1 | soldiers tankman x8, rus_shock_smg x8 | vehicles ot34_2 x2 | tags all hero 44 45 flamethrower | units/rus/vehicles_44-45.set:138
-{"dual_ot_34s_w_tank_riders_hero(rus)" "Dual OT-34s w/ Tank Riders"}
+{"dual_ot_34s_w_tank_riders_hero(rus)" "2x OT-34s W/ Tank Riders"}
 ; -- button hero, group h5 --
 ; [new] card "isu_122_hero(rus)" cost 8 lvl 1 | soldiers tankman x3, tankman2 | vehicles isu122 | tags all hero 44 45 sheavy 43 | units/rus/vehicles_44-45.set:140 | copy of isu122 (with crew)
 {"isu_122_hero(rus)" "ISU-122"}
 ; -- button hero, group h8 --
 ; [new] card "dual_d_1_152mm_artillery_w_t34ms_hero(rus)" cost 12 lvl 1 | soldiers vehicle_supporter x8 | vehicles d1 x2, t34m x2 | tags all hero 44 45 | units/rus/vehicles_44-45.set:142
-{"dual_d_1_152mm_artillery_w_t34ms_hero(rus)" "Dual D-1 152mm Artillery w/ T34Ms"}
+{"dual_d_1_152mm_artillery_w_t34ms_hero(rus)" "2x D-1 152mm Artillery W/ T34Ms"}
 ; -- button hero, group h9 --
 ; [new] card "dual_is_1_heavy_tanks_hero(rus)" cost 12 lvl 1 | soldiers tankman x6, tankman2 x2 | vehicles is1 x2 | tags all hero 44 45 | units/rus/vehicles_44-45.set:144
-{"dual_is_1_heavy_tanks_hero(rus)" "Dual IS-1 Heavy Tanks"}
+{"dual_is_1_heavy_tanks_hero(rus)" "2x IS-1 Heavy Tanks"}
 ; -- button hero, group h11 --
 ; [new] card "stalins_sledgehammers_hero(rus)" cost 17 lvl 1 | soldiers vehicle_supporter x4, tankman2 | vehicles 203b4 x2 | tags all hero artillery heavyart 44 45 43 42 41 | units/rus/vehicles_44-45.set:146
 {"stalins_sledgehammers_hero(rus)" "Stalin's Sledgehammers"}

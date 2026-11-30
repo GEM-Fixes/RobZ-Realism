@@ -5,7 +5,7 @@
 {"m4a2" "M4A2 Sherman 'Emcha'"}
 ; -- group e3 --
 ; [new] card "t34_2_guard" cost 430 lvl 1 | soldiers tankman x3, tankman2 | tags all medium 43 44 45 | units/rus_guard/vehicles_43-45.set:78
-{"t34_2_guard" "T-34-76 mod. 1943 [Veteran]"}
+{"t34_2_guard" "T-34-76 Mod. 1943 [Veteran]"}
 ; -- group e4 --
 ; [new] card "t34_3_guard" cost 750 lvl 1 | soldiers tankman x3, tankman2 | tags all medium 44 45 | units/rus_guard/vehicles_43-45.set:80
 {"t34_3_guard" "T-34-85 [Veteran]"}
@@ -17,6 +17,6 @@
 {"is1_guard" "IS-1 [Veteran]"}
 ; -- group e10 --
 ; [new] card "is2_guard" cost 2100 lvl 1 | soldiers tankman x4, tankman2 | tags all sheavy 44 45 | units/rus_guard/vehicles_43-45.set:86
-{"is2_guard" "IS-2 mod. 1944 [Veteran]"}
+{"is2_guard" "IS-2 Mod. 1944 [Veteran]"}
 ; [new] card "is2_guard_44" cost 2100 lvl 1 | tags sheavy 44 | units/rus_guard/vehicles_43-45.set | year split of the rounds audit 2026-11-29
-{"is2_guard_44" "IS-2 mod. 1944 [Veteran]"}
+{"is2_guard_44" "IS-2 Mod. 1944 [Veteran]"}

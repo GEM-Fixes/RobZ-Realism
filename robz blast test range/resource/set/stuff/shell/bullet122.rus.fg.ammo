@@ -1,0 +1,30 @@
+{from "pattern fg"
+	{tag "big" "size_big" "shell_verybig"}
+	{inventory
+		{size 6 1}
+	}
+	; F ladder, blast rework 2026-11-30 (owner: "Begin implementing the now current version of the blast rework";
+	; F-long chosen, owner "A"): flat 0.006 to the core edge c 5.89 m, linear to 0 at 28.52 m.
+	; human.inc reads the kill chance from the energy (one shared table). Round 122 mm OF-462.
+	; Listed first so its blast_hit comes before the strong layers of the same burst [I].
+	{damage blastwave
+		{energy 0.006}
+		{area 5.89 28.52}
+	}
+	("fg_medium_f" args 7.5)	; was ("fg_medium" args 7.5) (blast rework 2026-11-30)
+	{mass 25.58}	; 2026-11-29 (owner: "Correct wrong shell masses"): complete round, GoH base shell/bullet_122x159.rus.he; was 24
+
+	; anti-apc
+	{damage add blastwave
+		{energy 3.5}
+		{area 4 5}
+	}
+	{entity "shell_fg_122"}
+	{trace
+		{view "/texture/fx/trace"
+			{Light 0}
+			{ScaleY 0}
+		}
+		{length 0}
+	}
+}

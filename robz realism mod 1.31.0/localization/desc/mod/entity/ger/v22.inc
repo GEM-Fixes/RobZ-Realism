@@ -14,7 +14,7 @@
 {"nebelwerfer41" "150mm Nebelwerfer 41"}
 ; -- group cc6 --
 ; [changed] card "nebelwerfer42" cost 1300 lvl 1 | soldiers vehicle_supporter x2 | tags artillery heavyart rocket 44 45 43 42 | units/ger/vehicles_44.set:83 | also under ger_ss/v22; cards nebelwerfer42, nebelwerfer42_ss(ger_ss), nebelwerfer42_towed, nebelwerfer42_towed_ss | 2026-11-29 owner: the 28/32 cm Nebelwerfer 41 (was "280/320mm Nebelwerfer 41"); key name historical
-{"nebelwerfer42" "28/32 cm Nebelwerfer 41"}
+{"nebelwerfer42" "28/32cm Nebelwerfer 41"}
 ; -- group cc3 --
 ; [changed] card "how_a(ger)" cost 750 lvl 1 | soldiers vehicle_supporter x2 | vehicles sfh18 | tags artillery heavyart heavy 45 43 42 41 | units/ger/vehicles_45.set:67 | {info sfh18}; also under ger_ss/v22; cards how_a(ger), how_a(ger_ss), sfh18_towed, sfh18_towed_ss; copy of sfh18 (with crew)
 {"sfh18" "150mm sFH 18"}

@@ -1,0 +1,25 @@
+{from "pattern fg"
+	{tag "big" "size_big" "shell_maximum"}
+	{inventory
+		{size 6 1}
+	}
+	; F ladder, blast rework 2026-11-30 (owner: "Begin implementing the now current version of the blast rework";
+	; F-long chosen, owner "A"): flat 0.006 to the core edge c 7.39 m, linear to 0 at 33.73 m.
+	; human.inc reads the kill chance from the energy (one shared table). Round 152/155 mm family, nearest family by calibre [I].
+	; Listed first so its blast_hit comes before the strong layers of the same burst [I].
+	{damage blastwave
+		{energy 0.006}
+		{area 7.39 33.73}
+	}
+	("fg_heavy_f" args 10.7)	; 2026-11-29: Gr 19 4.29 kg (GoH, 3 mods, ww2data 9.46 lb) -> 10.71 on the fg_heavy line 3.31 + 1.72 x kg; was 12 (the table's 5.1 kg)	; was ("fg_heavy" args 10.7) (blast rework 2026-11-30)
+	{mass 44.62}	; 2026-11-29 (owner: "Correct wrong shell masses"): complete round, GoH base shell/bulletger_150_l30.he; was 37
+
+	{trace
+		{view "/texture/fx/trace"
+			{Light 0}
+			{ScaleY 0}
+		}
+		{length 0}
+	}
+	{entity "shell_fg_150"}
+}

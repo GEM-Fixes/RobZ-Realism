@@ -128,11 +128,11 @@
 ("squad_2" side(usa) name(marine_nightfighters_hero) member1(usa_nightfighter_leader:3) member2(usa_nightfighter_carbine:6) charge(720) tags(all inf_only 39 40 41 42 43 44 45) group(h2561) button(hero) level(1) cost(2) fore(0.0))
 
 ;{price {rule hero_squad} {paid "sp"} {cost 2} {add "para"} {add_price 50} {members 32.86}}
-{"paradropped_m8_howitzer_hero(usa)"        ("v1" c(120) c1(airborne_spawner_m8_howitzer) 	t(all 42 43 44 45 hero) s(usa) n1(usa_82ndairborne_carbine:2) g(h1654) b(hero)) {level 1} {cost 2.0} {fore -0.5}}
+{"paradropped_m8_howitzer_hero(usa)"        ("v0" c(120) c1(airborne_spawner_m8_howitzer) 	t(all 42 43 44 45 hero) s(usa) n1(usa_82ndairborne_carbine:2) g(h1654) b(hero)) {level 1} {cost 2.0} {fore -0.5}} ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was v1 (n2 unset: mp/usa/%n2)
 
 ;{"m8drop_hero(usa)"        ("v1" c(0) c1(airborne_spawner_m8_howitzer) 	t(all 42 43 44 45 hero) s(usa) n1(usa_elite_101st_para:2) g(h133) b(hero)) {level 1} {cost 2.0} {fore -0.5}}
 ;{price {rule hero_squad} {paid "sp"} {cost 3} {add "para"} {add_price 50} {members 32.86}}
-{"paradropped_m1_57mm_at_gun_hero(usa)"        ("v1" c(360) c1(airborne_spawner_m1_57mm) 	t(all 42 43 44 45 hero) s(usa) n1(usa_82ndairborne_carbine:2) g(h1222) b(hero)) {level 1} {cost 3.0} {fore -0.5}}
+{"paradropped_m1_57mm_at_gun_hero(usa)"        ("v0" c(360) c1(airborne_spawner_m1_57mm) 	t(all 42 43 44 45 hero) s(usa) n1(usa_82ndairborne_carbine:2) g(h1222) b(hero)) {level 1} {cost 3.0} {fore -0.5}} ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was v1 (n2 unset: mp/usa/%n2)
 
 ("unit_vehicle_members_sided" side(usa) name(m4a3r2_croc_hero) vehicle1(m4a3_zippo) member1(tankman:4) member2(tankman2:1) charge(450) tags(all 44 45 hero flamethrower) group(h3) button(hero) level(1) cost(4.0) fore(-0.84)) ;830sec
 
@@ -144,7 +144,7 @@
 ("unit_vehicles2_crews2_sided" side(usa) name(sherman_battlegroup_hero) vehicle1(m4a3_75) vehicle2(m4a3e8) crew1(4) crew2(1) charge(900) tags(all 44 45 hero) group(h8) button(hero) level(1) cost(7.0) fore(-0.5))
 ("unit_vehicle_members_sided" side(usa) name(m4a3e8_76_w_fury_hero) vehicle1(m4a3e8_fury) member1(elite_tankman:4) member2(elite_tankman2:1) charge(900) tags(all 44 45 hero) group(h88) button(hero) level(1) cost(8.0) fore(-0.37)) ;1350sec
 ;{price {rule hero_squad} {paid "sp"} {cost 10} {members 74} {note "no breed file, not in the sum: usa/elite_101st_para3_asst; vehicle not in the sum: m4a3e2_jumbo_76_vet, np_willys50 x2, np_willysat; member count 0: vehicle_supporter"}}
-("unit_vehicles4_members12_sided" side(usa) name(veteran_m4a3e2_76_w_jumbo_hero) vehicle1(m4a3e2_jumbo_76_vet) vehicle2(np_willys50) vehicle3(np_willys50) vehicle4(np_willysat) member01(vet_tankman2:1) member02(elite_101st_para3_asst:1) member03(vet_tankman:4) member04(vehicle_supporter:2) member05(vehicle_supporter:0) member06(vehicle_supporter:0) member07(vehicle_supporter:2) member08(vehicle_supporter:0) member09(vehicle_supporter:0) member10(vehicle_supporter:2) member11(vehicle_supporter:0) member12(vehicle_supporter:0) charge(750) tags(all 45 hero) group(h10) button(hero) level(1) cost(10.0) fore(-1.0)) ;1500sec
+("unit_vehicles4_members12_sided" side(usa) name(veteran_m4a3e2_76_w_jumbo_hero) vehicle1(m4a3e2_jumbo_76_vet) vehicle2(np_willys50) vehicle3(np_willys50) vehicle4(np_willysat) member01(vet_tankman2:1) member02(usa_elite_101st_para3_asst:1) member03(vet_tankman:4) member04(vehicle_supporter:2) member05(vehicle_supporter:0) member06(vehicle_supporter:0) member07(vehicle_supporter:2) member08(vehicle_supporter:0) member09(vehicle_supporter:0) member10(vehicle_supporter:2) member11(vehicle_supporter:0) member12(vehicle_supporter:0) charge(750) tags(all 45 hero) group(h10) button(hero) level(1) cost(10.0) fore(-1.0)) ;1500sec ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was elite_101st_para3_asst (no breed file)
 ("unit_vehicle_members_sided" side(usa) name(veteran_90mm_gmc_m36_slugger_hero) vehicle1(m36_vet) member1(vet_tankman:4) member2(vet_tankman2:1) charge(825) tags(all 44 45 hero) group(h111) button(hero) level(1) cost(12.0) fore(-1.0)) ;1650sec
 
 ("unit_two_vehicles_members_sided" side(usa) name(two_m7_priest_artillery_tanks_hero) vehicle1(m7) member1(tankman:4) member2(tankman2:0) charge(900) tags(all artillery 42 43 44 45 hero) group(h9) button(hero) level(1) cost(14.0) fore(-0.5))

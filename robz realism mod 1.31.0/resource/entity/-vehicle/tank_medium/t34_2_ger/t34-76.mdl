@@ -643,3 +643,45 @@
 	{Bone "engine"}
 	{Position 2.0	0.0	6.0}
 }
+; 2026-11-29 wave8 boxes allied (owner: "if they can stop an he shell or affect pen keep them"): new box shieldl1 on bone body, 17.6 x 11.7 x 4.5 units, sized on the RobZ mesh: left front fender (mesh x 42.9..60.6, |y| 17.65..29.37, top z 23.4); Gates of Hell t3476_42.ext:9-12 shield 5; thickness in the def; was: no volume
+{Volume "shieldl1"
+	{Box 17.6 11.7 4.5}
+	{Bone "body"}
+	{Position 51.9161	23.55	0.7374}
+}
+; 2026-11-29 wave8 boxes allied (owner: "if they can stop an he shell or affect pen keep them"): new box shieldr1 on bone body, 17.6 x 11.7 x 4.5 units, sized on the RobZ mesh: right front fender (mesh x 42.9..60.6, |y| 17.65..29.37, top z 23.4); Gates of Hell t3476_42.ext:9-12 shield 5; thickness in the def; was: no volume
+{Volume "shieldr1"
+	{Box 17.6 11.7 4.5}
+	{Bone "body"}
+	{Position 51.9161	-23.55	0.7374}
+}
+; 2026-11-29 wave8 boxes allied (owner: "if they can stop an he shell or affect pen keep them"): new box shieldl2 on bone body, 8.8 x 11.7 x 4.8 units, sized on the RobZ mesh: left rear fender (mesh x -59.7..-50.8, z 19..23.8); Gates of Hell t3476_42.ext:9-12 shield 5; thickness in the def; was: no volume
+{Volume "shieldl2"
+	{Box 8.8 11.7 4.8}
+	{Bone "body"}
+	{Position -55.2839	23.55	0.8874}
+}
+; 2026-11-29 wave8 boxes allied (owner: "if they can stop an he shell or affect pen keep them"): new box shieldr2 on bone body, 8.8 x 11.7 x 4.8 units, sized on the RobZ mesh: right rear fender (mesh x -59.7..-50.8, z 19..23.8); Gates of Hell t3476_42.ext:9-12 shield 5; thickness in the def; was: no volume
+{Volume "shieldr2"
+	{Box 8.8 11.7 4.8}
+	{Bone "body"}
+	{Position -55.2839	-23.55	0.8874}
+}
+; 2026-11-29 wave8 boxes allied (owner: "if they can stop an he shell or affect pen keep them"): new box detail6 on bone detail4, 19.41 x 7.85 x 7.99 units, sized on the RobZ mesh: right front external fuel tank (detail4 mesh x -26.03..-6.62, y 21.05..28.90, z 24.90..32.89); Gates of Hell t3476_42.ext:15 detail6 5; thickness in the def; was: no volume
+{Volume "detail6"
+	{Box 19.41 7.85 7.99}
+	{Bone "detail4"}
+	{Position 10.1984	-24.975	-0.0012}
+}
+; 2026-11-29 wave8 boxes allied (owner: "if they can stop an he shell or affect pen keep them"): new box detail7 on bone detail4, 19.41 x 7.85 x 7.99 units, sized on the RobZ mesh: right rear external fuel tank (detail4 mesh x -46.43..-27.02, y 21.05..28.90, z 24.90..32.89); Gates of Hell t3476_42.ext:14 detail5 5; thickness in the def; was: no volume
+{Volume "detail7"
+	{Box 19.41 7.85 7.99}
+	{Bone "detail4"}
+	{Position -10.2016	-24.975	-0.0012}
+}
+; 2026-11-29 wave8 boxes allied (owner: "if they can stop an he shell or affect pen keep them"): new box detail2_1 on bone detail4, 19.41 x 7.85 x 7.99 units, sized on the RobZ mesh: left external fuel tank (detail4 mesh x -46.43..-27.02, y -28.90..-21.05, z 24.90..32.89); Gates of Hell t3476_42.ext:13 detail3 5; thickness in the def; was: no volume
+{Volume "detail2_1"
+	{Box 19.41 7.85 7.99}
+	{Bone "detail4"}
+	{Position -10.2016	24.975	-0.0012}
+}

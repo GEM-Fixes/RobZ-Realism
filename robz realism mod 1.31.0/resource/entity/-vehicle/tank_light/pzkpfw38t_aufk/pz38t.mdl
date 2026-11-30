@@ -569,13 +569,17 @@
     {Position 1.34335	-0.0197795	-3.87628}
 }
 {Volume "gun"
-    {Cylinder 1.05 20}
+    ; 2026-11-29 (owner: "the aufk is missing its gun. Its just from the 234/1 20mm puma"): the barrel volume of
+    ;   btr/sdkfz234_1/sdkfz234_1.mdl, same turret and same gun bones. The old one was a stub hidden inside the turret,
+    ;   so the 20 mm barrel could not be hit. was: Cylinder 1.05 20, Matrix34 0.00713087 -0.999973 -0.00145839 /
+    ;   0 -0.00145839 0.999999 / -0.999975 -0.00713086 -1.05564e-05 / -0.275996 0.0234464 0.0503972
+    {Cylinder 0.658719 41.2458}
     {Bone "gun"}
     {Matrix34
-        0.00713087	-0.999973	-0.00145839
-        0	-0.00145839	0.999999
-        -0.999975	-0.00713086	-1.05564e-05
-        -0.275996	0.0234464	0.0503972
+        0	1	0
+        0	0	1
+        1	0	0
+        17.7961	-0.0174211	0.0284005
     }
 }
 {Volume "inventory"

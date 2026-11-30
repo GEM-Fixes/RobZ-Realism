@@ -1,0 +1,17 @@
+{from "pattern fg"
+	{tag "big" "size_small" "shell_big"}
+	{inventory
+		{size 6 1}
+	}
+	; F ladder, blast rework 2026-11-30 (owner: "Begin implementing the now current version of the blast rework";
+	; F-long chosen, owner "A"): flat 0.006 to the core edge c 3.58 m, linear to 0 at 19.82 m.
+	; human.inc reads the kill chance from the energy (one shared table). Round 88 mm Sprgr family, nearest family by calibre [I].
+	; Listed first so its blast_hit comes before the strong layers of the same burst [I].
+	{damage blastwave
+		{energy 0.006}
+		{area 3.58 19.82}
+	}
+	("fg_f" args 5.2)	; was ("fg" args 5.2) (blast rework 2026-11-30)
+	{mass 18}	; 2026-11-29 (owner: "3 handle ALL weapon and ammo masses to the best of your ability"): complete round, as bullet90_ita.ap [I]; was 17
+	{entity "ita_shell_90x570r_fg"}
+}

@@ -17,9 +17,9 @@
 {"pz6e" "PzKpfw VI Tiger Ausf. E"}
 ; -- group e19 --
 ; [new] card "sdkfz182b" cost 2200 lvl 1 | soldiers tankman x4, tankman2 | tags 44 sheavy 45 | units/ger/vehicles_44.set:123 | also under ger2/v4; cards sdkfz182b, sdkfz182b_ger2
-{"sdkfz182b" "PzKpfw VI Tiger Ausf. B 'Porsche turret'"}
+{"sdkfz182b" "PzKpfw VI Tiger Ausf. B 'Porsche Turret'"}
 ; [changed] card "pz6bh" cost 2350 lvl 1 | soldiers tankman x4, tankman2 | tags 44 sheavy 45 | units/ger/vehicles_44.set:124
-{"pz6bh" "PzKpfw VI Tiger Ausf. B 'Henschel turret'"}
+{"pz6bh" "PzKpfw VI Tiger Ausf. B 'Henschel Turret'"}
 ; -- group e5 --
 ; [new] card "pz3_l" cost 370 lvl 1 | soldiers tankman x3, tankman2 | tags medium 43 42 | units/vehicles_x.set:98 | also under ger_ss/v4; cards pz3_l, pz3_l_ss(ger_ss)
 {"pz3_l" "PzKpfw III Ausf. L"}

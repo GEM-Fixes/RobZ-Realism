@@ -18,8 +18,8 @@
 {"mortar50 fg" "Mortar shell"}
 ; [new] stuff reactive/mortar120/mortar120.fg.ammo | weight 70
 {"mortar120 fg" "120mm mortar shell"}
-; [new] stuff reactive/8cm_wurfgranate.ammo | weight 100 | used by 8cm_wurfgranate_48
-{"8cm_wurfgranate" "8cm Wurfgranate rocket"}
+; [new] stuff reactive/8cm_wurfgranate.fg.ammo | weight 100 | used by 8cm_wurfgranate_48 ; 2026-11-30 owner: "50.2 a" - renamed
+{"8cm_wurfgranate fg" "8cm Wurfgranate rocket"}	; 2026-11-30 owner: "50.2 a" - key was "8cm_wurfgranate"
 ; [new] stuff reactive/mortar60/mortar60.fg.ammo | weight 40
 {"mortar60 fg" "60mm HE M49A2 shell"}
 ; [new] stuff reactive/mortar81/mortar81.fg.ammo | weight 70

@@ -3,7 +3,7 @@
 	{fireSound "gun/47mm_type97"}
 	{reloadSound "gun_r02"}
 	{rechargeTime 4.5}
-	("speed" s(900))
+	("speed" s(630))	; 2026-11-30 owner: "54.3 as suggested": AP 1 x real MV 630 (was 900 = 1.43 x); HE pinned below
 	("caliber_minimum")
 	{range 200 200}
 	{projectileDamage 56}
@@ -20,4 +20,9 @@
 		("damage" a(57) b(49) c(41) d(35) e(29))
 	}
 	("accuracy_medium")
+	; 2026-11-30 owner: "54.3 as suggested": keep the 45 deg range of every round as before the AP speed change
+	{parameters "ap"	{gravity 0.49}}	; AP: 1 x (630 / 900)^2, 45 deg range 82484.7 m kept
+	{parameters "apbc"	{gravity 0.49}}	; APBC block (no round loads it now) keeps its range the same way
+	{parameters "fg"	{speed 900}}	; HE held at 900: its real MV is not in the notes
+	{parameters "wp"	{speed 900}}	; WP block held at 900 (no round loads it)
 }

@@ -1,0 +1,26 @@
+{bullet
+	{tag " grenade big shell hefg mortar_fg_medium fg"}	; 2026-11-30 owner: "54.1 default": fg added, the bomb bursts where it lands; ground fx stays mortar_fg_medium
+	{inventory
+		{size 3 1}
+		{weight 70}
+	}	{mass 16}	; 2026-11-29 (owner: "Correct wrong shell masses"): complete round, GoH base mortar/mortarrus_120.he [I]; was 2
+	{entity "ammo_mortar120_of843a"}
+	{view "ammo_mortar120_of843a"}
+	{detonationThickness 1}
+
+	; F ladder, blast rework 2026-11-30 (owner: "Begin implementing the now current version of the blast rework";
+	; F-long chosen, owner "A"): flat 0.006 to the core edge c 7.02 m, linear to 0 at 32.27 m.
+	; human.inc reads the kill chance from the energy (one shared table). Round mortar 120 mm.
+	; Listed first so its blast_hit comes before the strong layers of the same burst [I].
+	{damage blastwave
+		{energy 0.006}
+		{area 7.02 32.27}
+	}
+	("fg_minimum_f" args 6.8)	; 2026-11-29 (owner: "yes", fragment inputs 21.1): OF-843A filler 2.789 kg (GoH mortarrus_120.he; was 1.58, author table) -> 4.64 + 0.79 x 2.789 = 6.84 on the fg_medium line, = mortar120.rus.fg 6.8; macro kept; was 4.0	; was ("fg_minimum" args 6.8) (blast rework 2026-11-30)
+	; 2026-11-29: "add", so the ring no longer replaces the anti-tank layer of fg_minimum (DMG-13); ring itself unchanged (kills to about 14 m: open point)
+	{damage add blastwave
+		{energy 1}
+		{area 12 17}
+	}
+
+}

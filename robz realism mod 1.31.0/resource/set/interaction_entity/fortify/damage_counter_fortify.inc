@@ -87,9 +87,23 @@
 		else tagged "29_dam"
 		{tags remove "1_dam 29_dam"}
 		{tags add "30_dam"}
+		; 2026-11-29 (owner: "2.3 yes"): case (b) of robz_damage_counter_no_row, the total is lost: a total with no row in this
+		;   step, or this step's double tag left over (no row took it). The tag "dam_no_row" carries it to the alert below.
+		else tagged "30_dam"
+		{tags add "dam_no_row"}
+		else tagged "31_dam"
+		{tags add "dam_no_row"}
+		else tagged "1_2_dam"
+		{tags add "dam_no_row"}
 		else
+		; 2026-11-29 (owner: "2.3 yes"): case (a), the first counted hit: only the new 1_dam tag is present, no row is
+		;   due and the total becomes 1. Quiet; was: the report and the alert below on every such hit (open item E-03).
+	}
+	; 2026-11-29 (owner: "2.3 yes"): the report and the alert of the old final else, now for case (b) only.
+	{if tagged "dam_no_row"
+		{tags remove "dam_no_row"}
 		{damage_report "penetration" "<c(FF1F00)>Damage Counter: No Row For This Total<c(FFFFFF)>"}	; 2026-11-29 (owner: "3 yes but give them more appropriate names"): renamed, was "ERROR 3: Report" (ERROR 3); notes/robz-script-alerts.md
-		{con "ROBZ-ALERT robz_damage_counter_no_row: the damage counter step found no row for the structure total: the first counted hit of this step, or a total past 30, in damage_counter_fortify.inc 1_dam_add"}	; ALERT robz_damage_counter_no_row 2026-11-29 (owner: "3 yes but give them more appropriate names"): game.log line for the report above, was ERROR 3
+		{con "ROBZ-ALERT robz_damage_counter_no_row: the damage counter step found no row for the structure total: a total past 30 or a left-over double tag (case b; the first counted hit has its own quiet branch since 2026-11-29), in damage_counter_fortify.inc 1_dam_add"}	; ALERT robz_damage_counter_no_row 2026-11-29 (owner: "3 yes but give them more appropriate names"): game.log line for the report above, was ERROR 3
 	}
 	{call "combat_capable_check"}
 }
@@ -184,9 +198,23 @@
 		else tagged "29_dam"
 		{tags remove "2_dam 29_dam"}
 		{tags add "31_dam"}
+		; 2026-11-29 (owner: "2.3 yes"): case (b) of robz_damage_counter_no_row, the total is lost: a total with no row in this
+		;   step, or this step's double tag left over (no row took it). The tag "dam_no_row" carries it to the alert below.
+		else tagged "30_dam"
+		{tags add "dam_no_row"}
+		else tagged "31_dam"
+		{tags add "dam_no_row"}
+		else tagged "2_2_dam"
+		{tags add "dam_no_row"}
 		else
+		; 2026-11-29 (owner: "2.3 yes"): case (a), the first counted hit: only the new 2_dam tag is present, no row is
+		;   due and the total becomes 2. Quiet; was: the report and the alert below on every such hit (open item E-03).
+	}
+	; 2026-11-29 (owner: "2.3 yes"): the report and the alert of the old final else, now for case (b) only.
+	{if tagged "dam_no_row"
+		{tags remove "dam_no_row"}
 		{damage_report "penetration" "<c(FF1F00)>Damage Counter: No Row For This Total<c(FFFFFF)>"}	; 2026-11-29 (owner: "3 yes but give them more appropriate names"): renamed, was "ERROR 3: Report" (ERROR 3); notes/robz-script-alerts.md
-		{con "ROBZ-ALERT robz_damage_counter_no_row: the damage counter step found no row for the structure total: the first counted hit of this step, or a total past 30, in damage_counter_fortify.inc 2_dam_add"}	; ALERT robz_damage_counter_no_row 2026-11-29 (owner: "3 yes but give them more appropriate names"): game.log line for the report above, was ERROR 3
+		{con "ROBZ-ALERT robz_damage_counter_no_row: the damage counter step found no row for the structure total: a total past 30 or a left-over double tag (case b; the first counted hit has its own quiet branch since 2026-11-29), in damage_counter_fortify.inc 2_dam_add"}	; ALERT robz_damage_counter_no_row 2026-11-29 (owner: "3 yes but give them more appropriate names"): game.log line for the report above, was ERROR 3
 	}
 	{call "combat_capable_check"}
 }
@@ -274,9 +302,27 @@
 		else tagged "27_dam"
 		{tags remove "3_dam 27_dam"}
 		{tags add "30_dam"}
+		; 2026-11-29 (owner: "2.3 yes"): case (b) of robz_damage_counter_no_row, the total is lost: a total with no row in this
+		;   step, or this step's double tag left over (no row took it). The tag "dam_no_row" carries it to the alert below.
+		else tagged "28_dam"
+		{tags add "dam_no_row"}
+		else tagged "29_dam"
+		{tags add "dam_no_row"}
+		else tagged "30_dam"
+		{tags add "dam_no_row"}
+		else tagged "31_dam"
+		{tags add "dam_no_row"}
+		else tagged "3_2_dam"
+		{tags add "dam_no_row"}
 		else
+		; 2026-11-29 (owner: "2.3 yes"): case (a), the first counted hit: only the new 3_dam tag is present, no row is
+		;   due and the total becomes 3. Quiet; was: the report and the alert below on every such hit (open item E-03).
+	}
+	; 2026-11-29 (owner: "2.3 yes"): the report and the alert of the old final else, now for case (b) only.
+	{if tagged "dam_no_row"
+		{tags remove "dam_no_row"}
 		{damage_report "penetration" "<c(FF1F00)>Damage Counter: No Row For This Total<c(FFFFFF)>"}	; 2026-11-29 (owner: "3 yes but give them more appropriate names"): renamed, was "ERROR 3: Report" (ERROR 3); notes/robz-script-alerts.md
-		{con "ROBZ-ALERT robz_damage_counter_no_row: the damage counter step found no row for the structure total: the first counted hit of this step, or a total past 30, in damage_counter_fortify.inc 3_dam_add"}	; ALERT robz_damage_counter_no_row 2026-11-29 (owner: "3 yes but give them more appropriate names"): game.log line for the report above, was ERROR 3
+		{con "ROBZ-ALERT robz_damage_counter_no_row: the damage counter step found no row for the structure total: a total past 30 or a left-over double tag (case b; the first counted hit has its own quiet branch since 2026-11-29), in damage_counter_fortify.inc 3_dam_add"}	; ALERT robz_damage_counter_no_row 2026-11-29 (owner: "3 yes but give them more appropriate names"): game.log line for the report above, was ERROR 3
 	}
 	{call "combat_capable_check"}
 }
@@ -361,9 +407,29 @@
 		else tagged "26_dam"
 		{tags remove "4_dam 26_dam"}
 		{tags add "30_dam"}
+		; 2026-11-29 (owner: "2.3 yes"): case (b) of robz_damage_counter_no_row, the total is lost: a total with no row in this
+		;   step, or this step's double tag left over (no row took it). The tag "dam_no_row" carries it to the alert below.
+		else tagged "27_dam"
+		{tags add "dam_no_row"}
+		else tagged "28_dam"
+		{tags add "dam_no_row"}
+		else tagged "29_dam"
+		{tags add "dam_no_row"}
+		else tagged "30_dam"
+		{tags add "dam_no_row"}
+		else tagged "31_dam"
+		{tags add "dam_no_row"}
+		else tagged "4_2_dam"
+		{tags add "dam_no_row"}
 		else
+		; 2026-11-29 (owner: "2.3 yes"): case (a), the first counted hit: only the new 4_dam tag is present, no row is
+		;   due and the total becomes 4. Quiet; was: the report and the alert below on every such hit (open item E-03).
+	}
+	; 2026-11-29 (owner: "2.3 yes"): the report and the alert of the old final else, now for case (b) only.
+	{if tagged "dam_no_row"
+		{tags remove "dam_no_row"}
 		{damage_report "penetration" "<c(FF1F00)>Damage Counter: No Row For This Total<c(FFFFFF)>"}	; 2026-11-29 (owner: "3 yes but give them more appropriate names"): renamed, was "ERROR 3: Report" (ERROR 3); notes/robz-script-alerts.md
-		{con "ROBZ-ALERT robz_damage_counter_no_row: the damage counter step found no row for the structure total: the first counted hit of this step, or a total past 30, in damage_counter_fortify.inc 4_dam_add"}	; ALERT robz_damage_counter_no_row 2026-11-29 (owner: "3 yes but give them more appropriate names"): game.log line for the report above, was ERROR 3
+		{con "ROBZ-ALERT robz_damage_counter_no_row: the damage counter step found no row for the structure total: a total past 30 or a left-over double tag (case b; the first counted hit has its own quiet branch since 2026-11-29), in damage_counter_fortify.inc 4_dam_add"}	; ALERT robz_damage_counter_no_row 2026-11-29 (owner: "3 yes but give them more appropriate names"): game.log line for the report above, was ERROR 3
 	}
 	{call "combat_capable_check"}
 }
@@ -445,9 +511,31 @@
 		else tagged "25_dam"
 		{tags remove "5_dam 25_dam"}
 		{tags add "30_dam"}
+		; 2026-11-29 (owner: "2.3 yes"): case (b) of robz_damage_counter_no_row, the total is lost: a total with no row in this
+		;   step, or this step's double tag left over (no row took it). The tag "dam_no_row" carries it to the alert below.
+		else tagged "26_dam"
+		{tags add "dam_no_row"}
+		else tagged "27_dam"
+		{tags add "dam_no_row"}
+		else tagged "28_dam"
+		{tags add "dam_no_row"}
+		else tagged "29_dam"
+		{tags add "dam_no_row"}
+		else tagged "30_dam"
+		{tags add "dam_no_row"}
+		else tagged "31_dam"
+		{tags add "dam_no_row"}
+		else tagged "5_2_dam"
+		{tags add "dam_no_row"}
 		else
+		; 2026-11-29 (owner: "2.3 yes"): case (a), the first counted hit: only the new 5_dam tag is present, no row is
+		;   due and the total becomes 5. Quiet; was: the report and the alert below on every such hit (open item E-03).
+	}
+	; 2026-11-29 (owner: "2.3 yes"): the report and the alert of the old final else, now for case (b) only.
+	{if tagged "dam_no_row"
+		{tags remove "dam_no_row"}
 		{damage_report "penetration" "<c(FF1F00)>Damage Counter: No Row For This Total<c(FFFFFF)>"}	; 2026-11-29 (owner: "3 yes but give them more appropriate names"): renamed, was "ERROR 3: Report" (ERROR 3); notes/robz-script-alerts.md
-		{con "ROBZ-ALERT robz_damage_counter_no_row: the damage counter step found no row for the structure total: the first counted hit of this step, or a total past 30, in damage_counter_fortify.inc 5_dam_add"}	; ALERT robz_damage_counter_no_row 2026-11-29 (owner: "3 yes but give them more appropriate names"): game.log line for the report above, was ERROR 3
+		{con "ROBZ-ALERT robz_damage_counter_no_row: the damage counter step found no row for the structure total: a total past 30 or a left-over double tag (case b; the first counted hit has its own quiet branch since 2026-11-29), in damage_counter_fortify.inc 5_dam_add"}	; ALERT robz_damage_counter_no_row 2026-11-29 (owner: "3 yes but give them more appropriate names"): game.log line for the report above, was ERROR 3
 	}
 	{call "combat_capable_check"}
 }
@@ -526,9 +614,33 @@
 		else tagged "24_dam"
 		{tags remove "6_dam 24_dam"}
 		{tags add "30_dam"}
+		; 2026-11-29 (owner: "2.3 yes"): case (b) of robz_damage_counter_no_row, the total is lost: a total with no row in this
+		;   step, or this step's double tag left over (no row took it). The tag "dam_no_row" carries it to the alert below.
+		else tagged "25_dam"
+		{tags add "dam_no_row"}
+		else tagged "26_dam"
+		{tags add "dam_no_row"}
+		else tagged "27_dam"
+		{tags add "dam_no_row"}
+		else tagged "28_dam"
+		{tags add "dam_no_row"}
+		else tagged "29_dam"
+		{tags add "dam_no_row"}
+		else tagged "30_dam"
+		{tags add "dam_no_row"}
+		else tagged "31_dam"
+		{tags add "dam_no_row"}
+		else tagged "6_2_dam"
+		{tags add "dam_no_row"}
 		else
+		; 2026-11-29 (owner: "2.3 yes"): case (a), the first counted hit: only the new 6_dam tag is present, no row is
+		;   due and the total becomes 6. Quiet; was: the report and the alert below on every such hit (open item E-03).
+	}
+	; 2026-11-29 (owner: "2.3 yes"): the report and the alert of the old final else, now for case (b) only.
+	{if tagged "dam_no_row"
+		{tags remove "dam_no_row"}
 		{damage_report "penetration" "<c(FF1F00)>Damage Counter: No Row For This Total<c(FFFFFF)>"}	; 2026-11-29 (owner: "3 yes but give them more appropriate names"): renamed, was "ERROR 3: Report" (ERROR 3); notes/robz-script-alerts.md
-		{con "ROBZ-ALERT robz_damage_counter_no_row: the damage counter step found no row for the structure total: the first counted hit of this step, or a total past 30, in damage_counter_fortify.inc 6_dam_add"}	; ALERT robz_damage_counter_no_row 2026-11-29 (owner: "3 yes but give them more appropriate names"): game.log line for the report above, was ERROR 3
+		{con "ROBZ-ALERT robz_damage_counter_no_row: the damage counter step found no row for the structure total: a total past 30 or a left-over double tag (case b; the first counted hit has its own quiet branch since 2026-11-29), in damage_counter_fortify.inc 6_dam_add"}	; ALERT robz_damage_counter_no_row 2026-11-29 (owner: "3 yes but give them more appropriate names"): game.log line for the report above, was ERROR 3
 	}
 	{call "combat_capable_check"}
 }
@@ -604,9 +716,35 @@
 		else tagged "23_dam"
 		{tags remove "7_dam 23_dam"}
 		{tags add "30_dam"}
+		; 2026-11-29 (owner: "2.3 yes"): case (b) of robz_damage_counter_no_row, the total is lost: a total with no row in this
+		;   step, or this step's double tag left over (no row took it). The tag "dam_no_row" carries it to the alert below.
+		else tagged "24_dam"
+		{tags add "dam_no_row"}
+		else tagged "25_dam"
+		{tags add "dam_no_row"}
+		else tagged "26_dam"
+		{tags add "dam_no_row"}
+		else tagged "27_dam"
+		{tags add "dam_no_row"}
+		else tagged "28_dam"
+		{tags add "dam_no_row"}
+		else tagged "29_dam"
+		{tags add "dam_no_row"}
+		else tagged "30_dam"
+		{tags add "dam_no_row"}
+		else tagged "31_dam"
+		{tags add "dam_no_row"}
+		else tagged "7_2_dam"
+		{tags add "dam_no_row"}
 		else
+		; 2026-11-29 (owner: "2.3 yes"): case (a), the first counted hit: only the new 7_dam tag is present, no row is
+		;   due and the total becomes 7. Quiet; was: the report and the alert below on every such hit (open item E-03).
+	}
+	; 2026-11-29 (owner: "2.3 yes"): the report and the alert of the old final else, now for case (b) only.
+	{if tagged "dam_no_row"
+		{tags remove "dam_no_row"}
 		{damage_report "penetration" "<c(FF1F00)>Damage Counter: No Row For This Total<c(FFFFFF)>"}	; 2026-11-29 (owner: "3 yes but give them more appropriate names"): renamed, was "ERROR 3: Report" (ERROR 3); notes/robz-script-alerts.md
-		{con "ROBZ-ALERT robz_damage_counter_no_row: the damage counter step found no row for the structure total: the first counted hit of this step, or a total past 30, in damage_counter_fortify.inc 7_dam_add"}	; ALERT robz_damage_counter_no_row 2026-11-29 (owner: "3 yes but give them more appropriate names"): game.log line for the report above, was ERROR 3
+		{con "ROBZ-ALERT robz_damage_counter_no_row: the damage counter step found no row for the structure total: a total past 30 or a left-over double tag (case b; the first counted hit has its own quiet branch since 2026-11-29), in damage_counter_fortify.inc 7_dam_add"}	; ALERT robz_damage_counter_no_row 2026-11-29 (owner: "3 yes but give them more appropriate names"): game.log line for the report above, was ERROR 3
 	}
 	{call "combat_capable_check"}
 }
@@ -679,9 +817,37 @@
 		else tagged "22_dam"
 		{tags remove "8_dam 22_dam"}
 		{tags add "30_dam"}
+		; 2026-11-29 (owner: "2.3 yes"): case (b) of robz_damage_counter_no_row, the total is lost: a total with no row in this
+		;   step, or this step's double tag left over (no row took it). The tag "dam_no_row" carries it to the alert below.
+		else tagged "23_dam"
+		{tags add "dam_no_row"}
+		else tagged "24_dam"
+		{tags add "dam_no_row"}
+		else tagged "25_dam"
+		{tags add "dam_no_row"}
+		else tagged "26_dam"
+		{tags add "dam_no_row"}
+		else tagged "27_dam"
+		{tags add "dam_no_row"}
+		else tagged "28_dam"
+		{tags add "dam_no_row"}
+		else tagged "29_dam"
+		{tags add "dam_no_row"}
+		else tagged "30_dam"
+		{tags add "dam_no_row"}
+		else tagged "31_dam"
+		{tags add "dam_no_row"}
+		else tagged "8_2_dam"
+		{tags add "dam_no_row"}
 		else
+		; 2026-11-29 (owner: "2.3 yes"): case (a), the first counted hit: only the new 8_dam tag is present, no row is
+		;   due and the total becomes 8. Quiet; was: the report and the alert below on every such hit (open item E-03).
+	}
+	; 2026-11-29 (owner: "2.3 yes"): the report and the alert of the old final else, now for case (b) only.
+	{if tagged "dam_no_row"
+		{tags remove "dam_no_row"}
 		{damage_report "penetration" "<c(FF1F00)>Damage Counter: No Row For This Total<c(FFFFFF)>"}	; 2026-11-29 (owner: "3 yes but give them more appropriate names"): renamed, was "ERROR 3: Report" (ERROR 3); notes/robz-script-alerts.md
-		{con "ROBZ-ALERT robz_damage_counter_no_row: the damage counter step found no row for the structure total: the first counted hit of this step, or a total past 30, in damage_counter_fortify.inc 8_dam_add"}	; ALERT robz_damage_counter_no_row 2026-11-29 (owner: "3 yes but give them more appropriate names"): game.log line for the report above, was ERROR 3
+		{con "ROBZ-ALERT robz_damage_counter_no_row: the damage counter step found no row for the structure total: a total past 30 or a left-over double tag (case b; the first counted hit has its own quiet branch since 2026-11-29), in damage_counter_fortify.inc 8_dam_add"}	; ALERT robz_damage_counter_no_row 2026-11-29 (owner: "3 yes but give them more appropriate names"): game.log line for the report above, was ERROR 3
 	}
 	{call "combat_capable_check"}
 }
@@ -751,9 +917,39 @@
 		else tagged "21_dam"
 		{tags remove "9_dam 21_dam"}
 		{tags add "30_dam"}
+		; 2026-11-29 (owner: "2.3 yes"): case (b) of robz_damage_counter_no_row, the total is lost: a total with no row in this
+		;   step, or this step's double tag left over (no row took it). The tag "dam_no_row" carries it to the alert below.
+		else tagged "22_dam"
+		{tags add "dam_no_row"}
+		else tagged "23_dam"
+		{tags add "dam_no_row"}
+		else tagged "24_dam"
+		{tags add "dam_no_row"}
+		else tagged "25_dam"
+		{tags add "dam_no_row"}
+		else tagged "26_dam"
+		{tags add "dam_no_row"}
+		else tagged "27_dam"
+		{tags add "dam_no_row"}
+		else tagged "28_dam"
+		{tags add "dam_no_row"}
+		else tagged "29_dam"
+		{tags add "dam_no_row"}
+		else tagged "30_dam"
+		{tags add "dam_no_row"}
+		else tagged "31_dam"
+		{tags add "dam_no_row"}
+		else tagged "9_2_dam"
+		{tags add "dam_no_row"}
 		else
+		; 2026-11-29 (owner: "2.3 yes"): case (a), the first counted hit: only the new 9_dam tag is present, no row is
+		;   due and the total becomes 9. Quiet; was: the report and the alert below on every such hit (open item E-03).
+	}
+	; 2026-11-29 (owner: "2.3 yes"): the report and the alert of the old final else, now for case (b) only.
+	{if tagged "dam_no_row"
+		{tags remove "dam_no_row"}
 		{damage_report "penetration" "<c(FF1F00)>Damage Counter: No Row For This Total<c(FFFFFF)>"}	; 2026-11-29 (owner: "3 yes but give them more appropriate names"): renamed, was "ERROR 3: Report" (ERROR 3); notes/robz-script-alerts.md
-		{con "ROBZ-ALERT robz_damage_counter_no_row: the damage counter step found no row for the structure total: the first counted hit of this step, or a total past 30, in damage_counter_fortify.inc 9_dam_add"}	; ALERT robz_damage_counter_no_row 2026-11-29 (owner: "3 yes but give them more appropriate names"): game.log line for the report above, was ERROR 3
+		{con "ROBZ-ALERT robz_damage_counter_no_row: the damage counter step found no row for the structure total: a total past 30 or a left-over double tag (case b; the first counted hit has its own quiet branch since 2026-11-29), in damage_counter_fortify.inc 9_dam_add"}	; ALERT robz_damage_counter_no_row 2026-11-29 (owner: "3 yes but give them more appropriate names"): game.log line for the report above, was ERROR 3
 	}
 	{call "combat_capable_check"}
 }
@@ -820,9 +1016,41 @@
 		else tagged "20_dam"
 		{tags remove "10_dam 20_dam"}
 		{tags add "30_dam"}
+		; 2026-11-29 (owner: "2.3 yes"): case (b) of robz_damage_counter_no_row, the total is lost: a total with no row in this
+		;   step, or this step's double tag left over (no row took it). The tag "dam_no_row" carries it to the alert below.
+		else tagged "21_dam"
+		{tags add "dam_no_row"}
+		else tagged "22_dam"
+		{tags add "dam_no_row"}
+		else tagged "23_dam"
+		{tags add "dam_no_row"}
+		else tagged "24_dam"
+		{tags add "dam_no_row"}
+		else tagged "25_dam"
+		{tags add "dam_no_row"}
+		else tagged "26_dam"
+		{tags add "dam_no_row"}
+		else tagged "27_dam"
+		{tags add "dam_no_row"}
+		else tagged "28_dam"
+		{tags add "dam_no_row"}
+		else tagged "29_dam"
+		{tags add "dam_no_row"}
+		else tagged "30_dam"
+		{tags add "dam_no_row"}
+		else tagged "31_dam"
+		{tags add "dam_no_row"}
+		else tagged "10_2_dam"
+		{tags add "dam_no_row"}
 		else
+		; 2026-11-29 (owner: "2.3 yes"): case (a), the first counted hit: only the new 10_dam tag is present, no row is
+		;   due and the total becomes 10. Quiet; was: the report and the alert below on every such hit (open item E-03).
+	}
+	; 2026-11-29 (owner: "2.3 yes"): the report and the alert of the old final else, now for case (b) only.
+	{if tagged "dam_no_row"
+		{tags remove "dam_no_row"}
 		{damage_report "penetration" "<c(FF1F00)>Damage Counter: No Row For This Total<c(FFFFFF)>"}	; 2026-11-29 (owner: "3 yes but give them more appropriate names"): renamed, was "ERROR 3: Report" (ERROR 3); notes/robz-script-alerts.md
-		{con "ROBZ-ALERT robz_damage_counter_no_row: the damage counter step found no row for the structure total: the first counted hit of this step, or a total past 30, in damage_counter_fortify.inc 10_dam_add"}	; ALERT robz_damage_counter_no_row 2026-11-29 (owner: "3 yes but give them more appropriate names"): game.log line for the report above, was ERROR 3
+		{con "ROBZ-ALERT robz_damage_counter_no_row: the damage counter step found no row for the structure total: a total past 30 or a left-over double tag (case b; the first counted hit has its own quiet branch since 2026-11-29), in damage_counter_fortify.inc 10_dam_add"}	; ALERT robz_damage_counter_no_row 2026-11-29 (owner: "3 yes but give them more appropriate names"): game.log line for the report above, was ERROR 3
 	}
 	{call "combat_capable_check"}
 }

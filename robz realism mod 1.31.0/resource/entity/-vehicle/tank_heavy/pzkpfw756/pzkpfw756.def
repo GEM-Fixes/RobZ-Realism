@@ -25,6 +25,9 @@
 	("armor_engine"  t(40 75 60 40))
 	("armor_mantlet" t(90))
 	("shield" args 25)
+	; 2026-11-30 owner: "56.3 a"
+	; damage audit: engine2 sits on the engine bone in the engine area but named a part that does not exist
+	{volume "engine2" {component "engine"}}
 
 
 	{extender "enumerator"

@@ -12,6 +12,7 @@
 	{extender "supply_zone"
 		{resupply
 			{item "mauser_clip" "mauser" "ammo" 20 {max 60}}
+			{item "sniper_clip" "mauser_fg" "ammo" 20 {max 20}}	; 2026-11-30 owner: "50.1 a" - new line: the special round has its own words now, served up to the kit count
 			{item "g43_mag" "mauser" "ammo" 20 {max 80}}
 			{item "fg42_mag" "ammo" 20 {max 160}}
 			{item "walther_mag" "ammo" 32 {max 32}}
@@ -41,7 +42,7 @@
 			{item "mortar120" "ger" "sm" "ammo" 1 {max 100}{value 6}}
 			;
 			{item "bullet20" "ger" "zenite" "ap" "ammo" 10 {max 1000}{value 2}}
-			{item "bullet20" "ger" "zenite" "fg" "ammo" 10 {max 1000}{value 2}}
+			{item "bullet20" "ger" "zenite" "fg" "ammo" 10 {max 1600}{value 2}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 1000}
 
 			{item "bullet37" "ger" "zenite" "aphe" "ammo" 10 {max 1000}{value 2}}
 			{item "bullet37" "ger" "zenite" "fg" "ammo" 10 {max 1000}{value 2}}
@@ -104,6 +105,25 @@
 			{item "sturmtiger" "ammo" 1 {max 30}{value 50}}
 			{item "bullet600" "60cm_light" "ammo" 1 {max 30}{value 75}}
 			{item "bullet600" "60cm_heavy" "ammo" 1 {max 30}{value 100}}
+
+			; 2026-11-30 owner: "45.1 a but make captured or lend lease stuff 10x as expensive and comment it"
+			; added lines for ammo with no line on this side; captured or lend-lease ammo at 10 x the home value
+			{item "bullet30" "ger" "zenite" "ap" "ammo" 10 {max 1000}{value 2}}
+			{item "bullet30" "ger" "zenite" "fg" "ammo" 10 {max 1000}{value 2}}
+			{item "bullet37" "ger" "apcbc" "ammo" 3 {max 100}{value 3}}
+			{item "bullet28" "apcr" "ammo" 3 {max 100}{value 3}}
+			{item "bullet28" "fg" "ammo" 3 {max 100}{value 3}}
+			{item "k98_grenade" "ap2" "ammo" 1 {max 5}{value 2}}
+			{item "k98_grenade" "ap3" "ammo" 1 {max 5}{value 2}}
+			{item "dp27_mag" "ammo" 94 {max 235}{value 10}}	; captured: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 1504
+			{item "mosin_clip" "ammo" 20 {max 60}{value 10}}	; captured: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 40
+			{item "ppsh41_mag" "ammo" 70 {max 140}{value 10}}	; captured: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 210
+			{item "ppsh_mag" "ammo" 71 {max 213}{value 10}}	; captured: value 10 x 1
+			{item "dt29_mag" "ammo" 120 {max 2460}{value 10}}	; captured: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 1560
+			{item "bullet76" "rus" "br350b" "ammo" 2 {max 42}{value 40}}	; captured: value 10 x 4; 2026-11-30 owner: "49.2 cap to load" - max was 50
+			{item "bullet76" "rus" "fg" "ammo" 2 {max 46}{value 40}}	; captured: value 10 x 4; 2026-11-30 owner: "49.2 cap to load" - max was 64
+			{item "bullet85" "rus" "aphebc" "ammo" 2 {max 20}{value 50}}	; captured: value 10 x 5; 2026-11-30 owner: "49.2 cap to load" - max was 50
+			{item "bullet85" "rus" "fg" "ammo" 2 {max 37}{value 50}}	; captured: value 10 x 5; 2026-11-30 owner: "49.2 cap to load" - max was 50
 		}
 		{radius 			10}
 		{resupplyPeriod 	5}
@@ -241,7 +261,11 @@
 
 			{item "bullet105" "ger" "heat" "ammo" 1 {max 6}{value 8}}
 
-			{item "bullet150" "gers" "heat" "ammo" 1 {max 3}{value 15}}
+			{item "bullet150" "gers" "heat" "ammo" 1 {max 9}{value 15}}	; 2026-11-30 owner: "50.3 ... yes raise the limit" - max was 3
+
+			; 2026-11-30 owner: "45.1 a but make captured or lend lease stuff 10x as expensive and comment it"
+			; added lines for ammo with no line on this side; captured or lend-lease ammo at 10 x the home value
+			{item "bullet30" "ger" "zenite" "apcr" "ammo" 20 {max 80}{value 2}}
 		}
 		{radius 			6}
 		{resupplyPeriod 	5}
@@ -269,7 +293,7 @@
 			{item "mortar_flaer" "ammo" 1 {max 5}{value 15}}
 			;
 			{item "bullet20" "ger" "zenite" "ap" "ammo" 10 {max 100}{value 2}}
-			{item "bullet20" "ger" "zenite" "fg" "ammo" 10 {max 100}{value 2}}
+			{item "bullet20" "ger" "zenite" "fg" "ammo" 10 {max 1600}{value 2}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 100}
 
 			{item "bullet37" "ger" "zenite" "aphe" "ammo" 10 {max 100}{value 2}}
 			{item "bullet37" "ger" "zenite" "fg" "ammo" 10 {max 100}{value 2}}
@@ -326,6 +350,18 @@
 			{item "nebel42" "ammo" 1 {max 20}{value 15}}
 			{item "nebel" "fg" "ammo" 1 {max 20}{value 25}}
 			{item "nebel" "incendiary" "ammo" 1 {max 20}{value 25}}
+
+			; 2026-11-30 owner: "45.1 a but make captured or lend lease stuff 10x as expensive and comment it"
+			; added lines for ammo with no line on this side; captured or lend-lease ammo at 10 x the home value
+			{item "bullet30" "ger" "zenite" "ap" "ammo" 10 {max 200}{value 2}}
+			{item "bullet30" "ger" "zenite" "fg" "ammo" 10 {max 800}{value 2}}
+			{item "bullet37" "ger" "apcbc" "ammo" 3 {max 10}{value 3}}
+			{item "bullet28" "apcr" "ammo" 3 {max 10}{value 3}}
+			{item "bullet28" "fg" "ammo" 3 {max 10}{value 3}}
+			{item "bullet76" "rus" "br350b" "ammo" 2 {max 42}{value 40}}	; captured: value 10 x 4; 2026-11-30 owner: "49.2 cap to load" - max was 7
+			{item "bullet76" "rus" "fg" "ammo" 2 {max 46}{value 40}}	; captured: value 10 x 4; 2026-11-30 owner: "49.2 cap to load" - max was 7
+			{item "bullet85" "rus" "aphebc" "ammo" 2 {max 20}{value 50}}	; captured: value 10 x 5; 2026-11-30 owner: "49.2 cap to load" - max was 7
+			{item "bullet85" "rus" "fg" "ammo" 2 {max 37}{value 50}}	; captured: value 10 x 5; 2026-11-30 owner: "49.2 cap to load" - max was 7
 		}
 		{radius 			6}
 		{resupplyPeriod 	5}
@@ -346,6 +382,7 @@
 	{extender "supply_zone"
 		{resupply
 			{item "mauser_clip" "mauser" "ammo" 20 {max 60}}
+			{item "sniper_clip" "mauser_fg" "ammo" 20 {max 20}}	; 2026-11-30 owner: "50.1 a" - new line: the special round has its own words now, served up to the kit count
 			{item "g43_mag" "mauser" "ammo" 20 {max 80}}
 			{item "fg42_mag" "ammo" 20 {max 160}}
 			{item "walther_mag" "ammo" 32 {max 32}}
@@ -372,6 +409,18 @@
 			{item "mortar81" "ger" "sm" "ammo" 2 {max 100}{value 3}}
 			{item "bullet37" "ger" "ap" "ammo" 3 {max 100}{value 3}}
 			{item "bullet37" "ger" "fg" "ammo" 3 {max 100}{value 3}}
+
+			; 2026-11-30 owner: "45.1 a but make captured or lend lease stuff 10x as expensive and comment it"
+			; added lines for ammo with no line on this side; captured or lend-lease ammo at 10 x the home value
+			{item "flaer" "ammo" 5 {max 50}{value 15}}
+			{item "bullet37" "ger" "apcbc" "ammo" 3 {max 100}{value 3}}
+			{item "k98_grenade" "ap2" "ammo" 1 {max 5}{value 2}}
+			{item "k98_grenade" "ap3" "ammo" 1 {max 5}{value 2}}
+			{item "dp27_mag" "ammo" 94 {max 235}{value 10}}	; captured: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 1034
+			{item "mosin_clip" "ammo" 20 {max 60}{value 10}}	; captured: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 40
+			{item "ppsh41_mag" "ammo" 70 {max 140}{value 10}}	; captured: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 210
+			{item "ppsh_mag" "ammo" 71 {max 213}{value 10}}	; captured: value 10 x 1
+			{item "dt29_mag" "ammo" 120 {max 2460}{value 10}}	; captured: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 1080
 		}
 		{radius 			10}		;resupply radius in meter
 		{resupplyPeriod 	5}		;resupply period in seconds
@@ -392,6 +441,7 @@
 	{extender "supply_zone"
 		{resupply
 			{item "mauser_clip" "mauser" "ammo" 20 {max 60}}
+			{item "sniper_clip" "mauser_fg" "ammo" 20 {max 20}}	; 2026-11-30 owner: "50.1 a" - new line: the special round has its own words now, served up to the kit count
 			{item "g43_mag" "mauser" "ammo" 20 {max 80}}
 			{item "fg42_mag" "ammo" 20 {max 160}}
 			{item "walther_mag" "ammo" 32 {max 32}}
@@ -438,6 +488,7 @@
 	{extender "supply_zone"
 		{resupply
 			{item "mauser_clip" "mauser" "ammo" 20 {max 60}}
+			{item "sniper_clip" "mauser_fg" "ammo" 20 {max 20}}	; 2026-11-30 owner: "50.1 a" - new line: the special round has its own words now, served up to the kit count
 			{item "g43_mag" "mauser" "ammo" 20 {max 80}}
 			{item "fg42_mag" "ammo" 20 {max 160}}
 			{item "walther_mag" "ammo" 32 {max 32}}
@@ -482,6 +533,7 @@
 	{extender "supply_zone"
 		{resupply
 			{item "mauser_clip" "mauser" "ammo" 20 {max 60}}
+			{item "sniper_clip" "mauser_fg" "ammo" 20 {max 20}}	; 2026-11-30 owner: "50.1 a" - new line: the special round has its own words now, served up to the kit count
 			{item "g43_mag" "mauser" "ammo" 20 {max 80}}
 			{item "fg42_mag" "ammo" 20 {max 160}}
 			{item "walther_mag" "ammo" 32 {max 32}}
@@ -508,6 +560,18 @@
 			{item "mortar81" "ger" "sm" "ammo" 2 {max 10}{value 3}}
 			{item "bullet37" "ger" "ap" "ammo" 3 {max 10}{value 3}}
 			{item "bullet37" "ger" "fg" "ammo" 3 {max 10}{value 3}}
+
+			; 2026-11-30 owner: "45.1 a but make captured or lend lease stuff 10x as expensive and comment it"
+			; added lines for ammo with no line on this side; captured or lend-lease ammo at 10 x the home value
+			{item "flaer" "ammo" 5 {max 50}{value 15}}
+			{item "bullet37" "ger" "apcbc" "ammo" 3 {max 10}{value 3}}
+			{item "k98_grenade" "ap2" "ammo" 1 {max 5}{value 5}}
+			{item "k98_grenade" "ap3" "ammo" 1 {max 5}{value 5}}
+			{item "dp27_mag" "ammo" 47 {max 235}{value 10}}	; captured: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 141
+			{item "mosin_clip" "ammo" 20 {max 60}{value 10}}	; captured: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 40
+			{item "ppsh41_mag" "ammo" 70 {max 140}{value 10}}	; captured: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 210
+			{item "ppsh_mag" "ammo" 71 {max 213}{value 10}}	; captured: value 10 x 1
+			{item "dt29_mag" "ammo" 60 {max 2460}{value 10}}	; captured: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 240
 		}
 		{radius 			6}		;resupply radius in meter
 		{resupplyPeriod 	5}		;resupply period in seconds
@@ -547,6 +611,7 @@
 			{item "6_5mgun" "ammo" 90 {max 180}}
 			{item "bandage"	1 {max 3}}
 			{item "ptr" "ammo" 5 {max 20}}
+			{item "ptr_fg" "ammo" 5 {max 20}}	; 2026-11-30 owner: "50.1 a" - new line: the special round has its own words now, served up to the kit count
 			{item "type_4" "ammo" 1	{max 6}}
 			{item "rifle_grenade_at" "ammo" 1 {max 5}{value 2}}
 			{item "5cm_grenade" "fg" "ammo" 2 {max 8}{value 2}}
@@ -573,6 +638,7 @@
 			{item "bullet75" "jap" "aphe" "ammo" 2 {max 50}{value 4}}
 			{item "bullet75" "jap" "aphe2" "ammo" 2 {max 50}{value 4}}
 			{item "bullet75" "jap" "fg" "ammo" 2 {max 50}{value 4}}
+			{item "bullet75" "jap" "shrapnel" "ammo" 1 {max 10}{value 4}}	; shrapnel round, few per load (shrapnel build 2026-11-29)
 
 			;{item "bullet75" "japl" "ap" "ammo" 2 {max 50}{value 5}}
 			{item "bullet75" "japl" "aphe" "ammo" 2 {max 50}{value 5}}
@@ -584,6 +650,7 @@
 			{item "bullet88" "jap" "fg" "ammo" 2 {max 50}{value 5}}
 
 			{item "bullet105" "jap" "fg" "ammo" 1 {max 10}{value 6}}
+			{item "bullet105" "jap" "shrapnel" "ammo" 1 {max 10}{value 6}}	; shrapnel round, few per load (shrapnel stage 1 for 105mm_type91_2, owner "yes", 2026-11-29)
 
 			{item "bullet105" "japl" "aphe" "ammo" 1 {max 30}{value 6}}
 			{item "bullet105" "japl" "fg" "ammo" 1 {max 30}{value 6}}
@@ -595,6 +662,10 @@
 			{item "20cm_rocket" "ammo" 1 {max 10}{value 20}}
 			;
 			{item "30cm_rocket" "ammo" 1 {max 10}{value 30}}
+
+			; 2026-11-30 owner: "45.1 a but make captured or lend lease stuff 10x as expensive and comment it"
+			; added lines for ammo with no line on this side; captured or lend-lease ammo at 10 x the home value
+			{item "type99_grenade" "fg" "ammo" 1 {max 5}{value 2}}
 		}
 		{radius 			10}
 		{resupplyPeriod 	5}
@@ -619,7 +690,7 @@
 			{item "bullet75" "japs" "heat" "ammo" 1 {max 10}{value 5}}
 			{item "bullet75" "japs" "wp" "ammo" 1 {max 10}{value 5}}
 
-			{item "bullet75" "japl" "aphe3" "ammo" 1 {max 10}{value 5}}
+			{item "bullet75" "japl" "aphe3" "ammo" 1 {max 48}{value 5}}	; 2026-11-30 owner: "49.4 a" - max was 10, raised to the start load
 
 			{item "bullet105" "jap" "heat" "ammo" 1 {max 6}{value 8}}
 
@@ -650,7 +721,7 @@
 			{item "mortar150" "fg" "ammo" 1 {max 10}{value 7}}
 			;
 			{item "bullet20" "jap" "zenite" "ap" "ammo" 10 {max 100}{value 2}}
-			{item "bullet20" "jap" "zenite" "fg" "ammo" 10 {max 100}{value 2}}
+			{item "bullet20" "jap" "zenite" "fg" "ammo" 10 {max 200}{value 2}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 100}
 
 			{item "bullet37" "jap" "aphe" "ammo" 3 {max 10}{value 3}}
 			{item "bullet37" "jap" "fg" "ammo" 3 {max 10}{value 3}}
@@ -663,23 +734,25 @@
 			{item "bullet57" "jap" "fg" "ammo" 3 {max 8}{value 3}}
 
 			{item "bullet75" "japs" "aphe" "ammo" 2 {max 7}{value 3}}
-			{item "bullet75" "japs" "fg" "ammo" 2 {max 7}{value 3}}
+			{item "bullet75" "japs" "fg" "ammo" 2 {max 12}{value 3}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 7}
 
 			;{item "bullet75" "jap" "ap" "ammo" 2 {max 7}{value 4}}
 			{item "bullet75" "jap" "aphe" "ammo" 2 {max 7}{value 4}}
 			{item "bullet75" "jap" "aphe2" "ammo" 2 {max 7}{value 4}}
 			{item "bullet75" "jap" "fg" "ammo" 2 {max 7}{value 4}}
+			{item "bullet75" "jap" "shrapnel" "ammo" 1 {max 2}{value 4}}	; shrapnel round, few per load (shrapnel build 2026-11-29)
 
 			;{item "bullet75" "japl" "ap" "ammo" 2 {max 7}{value 5}}
 			{item "bullet75" "japl" "aphe" "ammo" 2 {max 7}{value 5}}
 			{item "bullet75" "japl" "aphe2" "ammo" 2 {max 7}{value 5}}
-			{item "bullet75" "japl" "fg" "ammo" 2 {max 7}{value 5}}
+			{item "bullet75" "japl" "fg" "ammo" 2 {max 32}{value 5}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 7}
 
 			;{item "bullet88" "jap" "ap" "ammo" 2 {max 7}{value 5}}
 			{item "bullet88" "jap" "aphe" "ammo" 2 {max 7}{value 5}}
 			{item "bullet88" "jap" "fg" "ammo" 2 {max 7}{value 5}}
 
 			{item "bullet105" "jap" "fg" "ammo" 1 {max 6}{value 6}}
+			{item "bullet105" "jap" "shrapnel" "ammo" 1 {max 2}{value 6}}	; shrapnel round, few per load (shrapnel stage 1 for 105mm_type91_2, owner "yes", 2026-11-29)
 
 			{item "bullet105" "japl" "aphe" "ammo" 1 {max 6}{value 6}}
 			{item "bullet105" "japl" "fg" "ammo" 1 {max 6}{value 6}}
@@ -727,12 +800,18 @@
 			{item "6_5mgun" "ammo" 90 {max 180}}
 			{item "bandage"	1 {max 3}}
 			{item "ptr" "ammo" 5 {max 20}}
+			{item "ptr_fg" "ammo" 5 {max 20}}	; 2026-11-30 owner: "50.1 a" - new line: the special round has its own words now, served up to the kit count
 			{item "type_4" "ammo" 1	{max 6}}
 			{item "rifle_grenade_at" "ammo" 1 {max 5}{value 2}}
 			{item "5cm_grenade" "fg" "ammo" 2 {max 16}{value 2}}
 			{item "mortar90" "fg" "ammo" 2 {max 100}{value 3}}
 			{item "bullet37" "jap" "aphe" "ammo" 3 {max 100}{value 3}}
 			{item "bullet37" "jap" "fg" "ammo" 3 {max 100}{value 3}}
+
+			; 2026-11-30 owner: "45.1 a but make captured or lend lease stuff 10x as expensive and comment it"
+			; added lines for ammo with no line on this side; captured or lend-lease ammo at 10 x the home value
+			{item "flaer" "ammo" 5 {max 50}{value 15}}
+			{item "type99_grenade" "fg" "ammo" 1 {max 5}{value 2}}
 		}
 		{radius 			10}		;resupply radius in meter
 		{resupplyPeriod 	5}		;resupply period in seconds
@@ -769,6 +848,7 @@
 			{item "6_5mgun" "ammo" 90 {max 180}}
 			{item "bandage"	1 {max 3}}
 			{item "ptr" "ammo" 5 {max 20}}
+			{item "ptr_fg" "ammo" 5 {max 20}}	; 2026-11-30 owner: "50.1 a" - new line: the special round has its own words now, served up to the kit count
 			{item "type_4" "ammo" 1	{max 6}}
 			{item "rifle_grenade_at" "ammo" 1 {max 5}{value 2}}
 			{item "5cm_grenade" "fg" "ammo" 2 {max 16}{value 2}}
@@ -811,6 +891,7 @@
 			{item "6_5mgun" "ammo" 90 {max 180}}
 			{item "bandage"	1 {max 3}}
 			{item "ptr" "ammo" 5 {max 20}}
+			{item "ptr_fg" "ammo" 5 {max 20}}	; 2026-11-30 owner: "50.1 a" - new line: the special round has its own words now, served up to the kit count
 			{item "type_4" "ammo" 1	{max 6}}
 			{item "rifle_grenade_at" "ammo" 1 {max 5}{value 5}}
 			{item "5cm_grenade" "fg" "ammo" 2 {max 16}{value 2}}
@@ -851,12 +932,18 @@
 			{item "6_5mgun" "ammo" 90 {max 180}}
 			{item "bandage"	1 {max 3}}
 			{item "ptr" "ammo" 5 {max 20}}
+			{item "ptr_fg" "ammo" 5 {max 20}}	; 2026-11-30 owner: "50.1 a" - new line: the special round has its own words now, served up to the kit count
 			{item "type_4" "ammo" 1	{max 6}}
 			{item "rifle_grenade_at" "ammo" 1 {max 5}{value 5}}
 			{item "5cm_grenade" "fg" "ammo" 2 {max 16}{value 2}}
 			{item "mortar90" "fg" "ammo" 2 {max 10}{value 3}}
 			{item "bullet37" "jap" "aphe" "ammo" 3 {max 10}{value 3}}
 			{item "bullet37" "jap" "fg" "ammo" 3 {max 10}{value 3}}
+
+			; 2026-11-30 owner: "45.1 a but make captured or lend lease stuff 10x as expensive and comment it"
+			; added lines for ammo with no line on this side; captured or lend-lease ammo at 10 x the home value
+			{item "flaer" "ammo" 5 {max 50}{value 15}}
+			{item "type99_grenade" "fg" "ammo" 1 {max 5}{value 5}}
 		}
 		{radius 			6}		;resupply radius in meter
 		{resupplyPeriod 	5}		;resupply period in seconds
@@ -907,9 +994,9 @@
 			{item "carbine" "ammo" 30 {max 90}}
 			{item "mgun" "red" "ammo" 100	{max 250}}
 			{item "bandage"	1 {max 3}}
-			{item "bazooka" "ammo" 1 {max 6}}
-			{item "m18recoilless" "ammo" 1 {max 6}}
-			{item "m18recoilless" "fg" "ammo" 1 {max 6}}
+			{item "bazooka" "ap" "cumulative_small" "ammo" 1 {max 6}}	; 2026-11-30 owner: "45.3 yes" - was "bazooka" "ammo"
+			{item "m18recoilless" "ammo" 1 {max 11}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 6}
+			{item "m18recoilless" "fg" "ammo" 1 {max 3}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 6}
 			{item "shotgun" "ammo" 3 {max 20}}
 			{item "hmgun" "ammo" 30 {max 400}{value 2}}
 			{item "hmgun" "ap" "ammo" 30 {max 400}{value 2}}
@@ -921,8 +1008,8 @@
 			{item "mortar107" "us" "sm" "ammo" 1 {max 100}{value 5}}
 			{item "mortar107" "us" "fg" "ammo" 1 {max 100}{value 5}}
 			;
-			{item "bullet37" "us" "zenite" "ap" "ammo" 10 {max 1000}{value 2}}
-			{item "bullet37" "us" "zenite" "fg" "ammo" 10 {max 1000}{value 2}}
+			{item "bullet37" "us_aa" "zenite" "ap" "ammo" 10 {max 1000}{value 2}}	; 2026-11-30 owner: "Set 53 default" - was "bullet37" "us" "zenite"
+			{item "bullet37" "us_aa" "zenite" "fg" "ammo" 10 {max 1000}{value 2}}	; 2026-11-30 owner: "Set 53 default" - was "bullet37" "us" "zenite"
 
 			{item "bullet40" "us" "zenite" "ap" "ammo" 10 {max 1000}{value 2}}
 			{item "bullet40" "us" "zenite" "fg" "ammo" 10 {max 1000}{value 2}}
@@ -958,11 +1045,16 @@
 			{item "bullet105" "us" "fg" "ammo" 1 {max 45}{value 10}}
 			{item "bullet105" "us" "sm" "ammo" 1 {max 9}{value 10}}
 			{item "bullet155" "us" "fg" "ammo" 1 {max 7}{value 15}}
-			{item "bullet155" "us" "aphe" "ammo" 1 {max 3}{value 15}}
+			{item "bullet155" "us" "aphe" "ammo" 1 {max 6}{value 15}}	; 2026-11-30 owner: "52.1 a" - max was 3
 			{item "bullet155" "us" "sm" "ammo" 1 {max 6}{value 15}}
 			{item "bullet203" "us" "ammo" 1 {max 3}{value 40}}
 			;
 			{item "calliope" "ammo" 4 {max 120}{value 10}}
+
+			; 2026-11-30 owner: "45.1 a but make captured or lend lease stuff 10x as expensive and comment it"
+			; added lines for ammo with no line on this side; captured or lend-lease ammo at 10 x the home value
+			{item "ptr" "ammo" 5 {max 15}{value 10}}	; lend-lease: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 25
+			{item "bullet76" "us" "sm" "ammo" 1 {max 6}{value 4}}
 		}
 		{radius 			10}
 		{resupplyPeriod 	5}
@@ -992,9 +1084,9 @@
 			{item "bullet57" "eng" "apds" "ammo" 1 {max 10}{value 4}}
 
 			{item "bullet75" "usm8" "heat" "ammo" 1 {max 10}{value 5}}
-			{item "bullet75" "usm8" "wp" "ammo" 1 {max 10}{value 6}}
+			{item "bullet75" "usm8" "wp" "ammo" 1 {max 16}{value 6}}	; 2026-11-30 owner: "50.3 ... yes raise the limit" - max was 10
 
-			{item "bullet75" "us" "wp" "ammo" 1 {max 10}{value 7}}
+			{item "bullet75" "us" "wp" "ammo" 1 {max 16}{value 7}}	; 2026-11-30 owner: "50.3 ... yes raise the limit" - max was 10
 
 			{item "bullet76" "us3inch" "hvap" "ammo" 1 {max 10}{value 6}}
 
@@ -1008,6 +1100,10 @@
 			{item "bullet105" "us" "wp" "ammo" 1 {max 6}{value 10}}
 
 			{item "bullet155" "us" "wp" "ammo" 1 {max 4}{value 16}}
+
+			; 2026-11-30 owner: "45.1 a but make captured or lend lease stuff 10x as expensive and comment it"
+			; added lines for ammo with no line on this side; captured or lend-lease ammo at 10 x the home value
+			{item "bazooka" "wp" "ammo" 1 {max 3}}
 		}
 		{radius 			6}
 		{resupplyPeriod 	5}
@@ -1039,14 +1135,14 @@
 			{item "artillery_155_flare" "ammo" 1 {max 5}{value 75}}
 			{item "artillery_240_flare" "ammo" 1 {max 5}{value 150}}
 			;
-			{item "bullet37" "us" "zenite" "ap" "ammo" 10 {max 100}{value 2}}
-			{item "bullet37" "us" "zenite" "fg" "ammo" 10 {max 100}{value 2}}
+			{item "bullet37" "us_aa" "zenite" "ap" "ammo" 10 {max 100}{value 2}}	; 2026-11-30 owner: "Set 53 default" - was "bullet37" "us" "zenite"
+			{item "bullet37" "us_aa" "zenite" "fg" "ammo" 10 {max 100}{value 2}}	; 2026-11-30 owner: "Set 53 default" - was "bullet37" "us" "zenite"
 
 			{item "bullet40" "us" "zenite" "ap" "ammo" 10 {max 100}{value 2}}
 			{item "bullet40" "us" "zenite" "fg" "ammo" 10 {max 100}{value 2}}
 
-			{item "bullet37" "us" "ap" "ammo" 3 {max 10}{value 3}}
-			{item "bullet37" "us" "fg" "ammo" 3 {max 10}{value 3}}
+			{item "bullet37" "us" "ap" "ammo" 3 {max 79}{value 3}}	; 2026-11-30 owner: "49.4 a" - max was 10, raised to the start load
+			{item "bullet37" "us" "fg" "ammo" 3 {max 55}{value 3}}	; 2026-11-30 owner: "49.4 a" - max was 10, raised to the start load
 			{item "bullet37" "us" "canister" "ammo" 1 {max 2}{value 3}}	; canister round, few per load (study 10) (canister build 2026-11-29)
 
 			{item "bullet57" "us" "ap" "ammo" 3 {max 8}{value 3}}
@@ -1076,11 +1172,15 @@
 			{item "bullet105" "us" "fg" "ammo" 1 {max 6}{value 8}}
 			{item "bullet105" "us" "sm" "ammo" 1 {max 6}{value 8}}
 			{item "bullet155" "us" "fg" "ammo" 1 {max 5}{value 15}}
-			{item "bullet155" "us" "aphe" "ammo" 1 {max 3}{value 15}}
+			{item "bullet155" "us" "aphe" "ammo" 1 {max 6}{value 15}}	; 2026-11-30 owner: "52.1 a" - max was 3
 			{item "bullet155" "us" "sm" "ammo" 1 {max 5}{value 15}}
 			{item "bullet203" "us" "ammo" 1 {max 3}{value 40}}
 			;
 			{item "calliope" "ammo" 4 {max 120}{value 10}}
+
+			; 2026-11-30 owner: "45.1 a but make captured or lend lease stuff 10x as expensive and comment it"
+			; added lines for ammo with no line on this side; captured or lend-lease ammo at 10 x the home value
+			{item "bullet76" "us" "sm" "ammo" 1 {max 6}{value 4}}
 		}
 		{radius 			6}
 		{resupplyPeriod 	5}
@@ -1122,9 +1222,9 @@
 			{item "carbine" "ammo" 30 {max 90}}
 			{item "mgun" "red" "ammo" 100	{max 250}}
 			{item "bandage"	1 {max 3}}
-			{item "bazooka" "ammo" 1 {max 6}}
-			{item "m18recoilless" "ammo" 1 {max 6}}
-			{item "m18recoilless" "fg" "ammo" 1 {max 6}}
+			{item "bazooka" "ap" "cumulative_small" "ammo" 1 {max 6}}	; 2026-11-30 owner: "45.3 yes" - was "bazooka" "ammo"
+			{item "m18recoilless" "ammo" 1 {max 11}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 6}
+			{item "m18recoilless" "fg" "ammo" 1 {max 3}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 6}
 			{item "shotgun" "ammo" 3 {max 20}}
 			{item "mortar60" "us" "fg" "ammo" 2 {max 100}{value 2}}
 			{item "mortar81" "us" "fg" "light" "ammo" 2 {max 100}{value 3}}
@@ -1135,6 +1235,11 @@
 			{item "bullet37" "us" "ap" "ammo" 3 {max 100}{value 3}}
 			{item "bullet37" "us" "fg" "ammo" 3 {max 100}{value 3}}
 			{item "bullet37" "us" "canister" "ammo" 1 {max 10}{value 3}}	; canister round, few per load (study 10) (canister build 2026-11-29)
+
+			; 2026-11-30 owner: "45.1 a but make captured or lend lease stuff 10x as expensive and comment it"
+			; added lines for ammo with no line on this side; captured or lend-lease ammo at 10 x the home value
+			{item "ptr" "ammo" 5 {max 15}{value 10}}	; lend-lease: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 25
+			{item "flaer" "ammo" 5 {max 50}{value 15}}
 		}
 		{radius 			10}		;resupply radius in meter
 		{resupplyPeriod 	5}		;resupply period in seconds
@@ -1176,9 +1281,9 @@
 			{item "carbine" "ammo" 30 {max 90}}
 			{item "mgun" "red" "ammo" 100	{max 250}}
 			{item "bandage"	1 {max 3}}
-			{item "bazooka" "ammo" 1 {max 6}}
-			{item "m18recoilless" "ammo" 1 {max 6}}
-			{item "m18recoilless" "fg" "ammo" 1 {max 6}}
+			{item "bazooka" "ap" "cumulative_small" "ammo" 1 {max 6}}	; 2026-11-30 owner: "45.3 yes" - was "bazooka" "ammo"
+			{item "m18recoilless" "ammo" 1 {max 11}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 6}
+			{item "m18recoilless" "fg" "ammo" 1 {max 3}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 6}
 			{item "shotgun" "ammo" 3 {max 20}}
 			{item "mortar60" "us" "fg" "ammo" 2 {max 10}{value 2}}
 			{item "mortar81" "us" "fg" "light" "ammo" 2 {max 10}{value 3}}
@@ -1230,9 +1335,9 @@
 			{item "carbine" "ammo" 30 {max 90}}
 			{item "mgun" "red" "ammo" 100	{max 250}}
 			{item "bandage"	1 {max 3}}
-			{item "bazooka" "ammo" 1 {max 6}}
-			{item "m18recoilless" "ammo" 1 {max 6}}
-			{item "m18recoilless" "fg" "ammo" 1 {max 6}}
+			{item "bazooka" "ap" "cumulative_small" "ammo" 1 {max 6}}	; 2026-11-30 owner: "45.3 yes" - was "bazooka" "ammo"
+			{item "m18recoilless" "ammo" 1 {max 11}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 6}
+			{item "m18recoilless" "fg" "ammo" 1 {max 3}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 6}
 			{item "shotgun" "ammo" 3 {max 20}}
 			{item "mortar60" "us" "fg" "ammo" 2 {max 10}{value 2}}
 			{item "mortar81" "us" "fg" "light" "ammo" 2 {max 10}{value 3}}
@@ -1329,9 +1434,9 @@
 			{item "carbine" "ammo" 30 {max 90}}
 			{item "mgun" "red" "ammo" 100	{max 250}}
 			{item "bandage"	1 {max 3}}
-			{item "bazooka" "ammo" 1 {max 6}}
-			{item "m18recoilless" "ammo" 1 {max 6}}
-			{item "m18recoilless" "fg" "ammo" 1 {max 6}}
+			{item "bazooka" "ap" "cumulative_small" "ammo" 1 {max 6}}	; 2026-11-30 owner: "45.3 yes" - was "bazooka" "ammo"
+			{item "m18recoilless" "ammo" 1 {max 11}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 6}
+			{item "m18recoilless" "fg" "ammo" 1 {max 3}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 6}
 			{item "shotgun" "ammo" 3 {max 20}}
 			{item "mortar60" "us" "fg" "ammo" 2 {max 10}{value 2}}
 			{item "mortar81" "us" "fg" "light" "ammo" 2 {max 10}{value 3}}
@@ -1342,6 +1447,11 @@
 			{item "bullet37" "us" "ap" "ammo" 3 {max 10}{value 3}}
 			{item "bullet37" "us" "fg" "ammo" 3 {max 10}{value 3}}
 			{item "bullet37" "us" "canister" "ammo" 1 {max 2}{value 3}}	; canister round, few per load (study 10) (canister build 2026-11-29)
+
+			; 2026-11-30 owner: "45.1 a but make captured or lend lease stuff 10x as expensive and comment it"
+			; added lines for ammo with no line on this side; captured or lend-lease ammo at 10 x the home value
+			{item "ptr" "ammo" 5 {max 15}{value 10}}	; lend-lease: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 25
+			{item "flaer" "ammo" 5 {max 50}{value 15}}
 		}
 		{radius 			6}		;resupply radius in meter
 		{resupplyPeriod 	5}		;resupply period in seconds
@@ -1460,6 +1570,11 @@
 			{item "lm_ammo" "ammo" 4 {max 64}{value 15}}
 			{item "bullet290" "ammo" 1 {max 20}{value 15}}
 			{item "tulip" "ammo" 1 {max 6}{value 10}}
+
+			; 2026-11-30 owner: "45.1 a but make captured or lend lease stuff 10x as expensive and comment it"
+			; added lines for ammo with no line on this side; captured or lend-lease ammo at 10 x the home value
+			{item "bullet37" "us" "canister" "ammo" 1 {max 15}{value 30}}	; lend-lease: value 10 x 3; 2026-11-30 owner: "49.2 cap to load" - max was 10
+			{item "bullet88" "eng" "sm" "ammo" 2 {max 30}{value 5}}
 		}
 		{radius 			10}
 		{resupplyPeriod 	5}
@@ -1522,7 +1637,7 @@
 			{item "mortar107" "eng" "fg" "ammo" 1 {max 10}{value 5}}
 			;
 			{item "bullet20" "eng" "zenite" "ap" "ammo" 10 {max 100}{value 2}}
-			{item "bullet20" "eng" "zenite" "fg" "ammo" 10 {max 100}{value 2}}
+			{item "bullet20" "eng" "zenite" "fg" "ammo" 10 {max 500}{value 2}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 100}
 
 			{item "bullet37" "us" "ap" "ammo" 3 {max 10}{value 3}}
 			{item "bullet37" "us" "fg" "ammo" 3 {max 10}{value 3}}
@@ -1583,6 +1698,11 @@
 			{item "lm_ammo" "ammo" 4 {max 64}{value 15}}
 			{item "bullet290" "ammo" 1 {max 20}{value 15}}
 			{item "tulip" "ammo" 1 {max 6}{value 10}}
+
+			; 2026-11-30 owner: "45.1 a but make captured or lend lease stuff 10x as expensive and comment it"
+			; added lines for ammo with no line on this side; captured or lend-lease ammo at 10 x the home value
+			{item "bullet37" "us" "canister" "ammo" 1 {max 15}{value 30}}	; lend-lease: value 10 x 3; 2026-11-30 owner: "49.2 cap to load" - max was 2
+			{item "bullet88" "eng" "sm" "ammo" 2 {max 7}{value 5}}
 		}
 		{radius 			6}
 		{resupplyPeriod 	5}
@@ -1634,6 +1754,10 @@
 			{item "bullet40" "eng" "apcbc" "ammo" 3 {max 100}{value 3}}
 			{item "bullet40lj" "eng" "apcr" "ammo" 3 {max 100}{value 3}}	; Littlejohn APSV, as the APCBC line (rounds audit 2026-11-29)
 			{item "bullet40" "eng" "fg" "ammo" 3 {max 100}{value 3}}	; 2-pdr HE, as the APCBC line (rounds audit N5 2026-11-29)
+
+			; 2026-11-30 owner: "45.1 a but make captured or lend lease stuff 10x as expensive and comment it"
+			; added lines for ammo with no line on this side; captured or lend-lease ammo at 10 x the home value
+			{item "flaer" "ammo" 5 {max 50}{value 15}}
 		}
 		{radius 			10}		;resupply radius in meter
 		{resupplyPeriod 	5}		;resupply period in seconds
@@ -1830,6 +1954,10 @@
 			{item "bullet40" "eng" "apcbc" "ammo" 3 {max 10}{value 3}}
 			{item "bullet40lj" "eng" "apcr" "ammo" 3 {max 10}{value 3}}	; Littlejohn APSV, as the APCBC line (rounds audit 2026-11-29)
 			{item "bullet40" "eng" "fg" "ammo" 3 {max 10}{value 3}}	; 2-pdr HE, as the APCBC line (rounds audit N5 2026-11-29)
+
+			; 2026-11-30 owner: "45.1 a but make captured or lend lease stuff 10x as expensive and comment it"
+			; added lines for ammo with no line on this side; captured or lend-lease ammo at 10 x the home value
+			{item "flaer" "ammo" 5 {max 50}{value 15}}
 		}
 		{radius 			6}		;resupply radius in meter
 		{resupplyPeriod 	5}		;resupply period in seconds
@@ -1853,6 +1981,7 @@
 	{extender "supply_zone"
 		{resupply
 			{item "mosin_clip" "ammo" 20 {max 40}}
+			{item "sniper_clip" "mosin_fg" "ammo" 20 {max 120}}	; 2026-11-30 owner: "50.1 a" - new line: the special round has its own words now, served up to the kit count
 			{item "dp27_mag" "ammo" 94 {max 1504}}
 			{item "dt29_mag" "ammo" 120 {max 1560}}
 			{item "nagant_clip" "ammo" 28 {max 28}}
@@ -1872,7 +2001,7 @@
 			{item "ptr" "ammo" 5 {max 20}}
 			{item "hmgun" "ammo" 30 {max 300}{value 2}}
 			{item "dshk_belt" "ammo" 30 {max 300}{value 2}}
-			{item "dshk_belt" "ap" "ammo" 30 {max 300}{value 2}}
+			{item "dshk_belt" "ap" "ammo" 30 {max 1000}{value 2}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 300}
 			{item "mortar82" "rus" "fg" "ammo" 2 {max 100}{value 3}}
 			{item "mortar120" "rus" "fg" "ammo" 1 {max 100}{value 6}}
 			{item "mortar120" "rus" "hefg" "ammo" 1 {max 100}{value 6}}
@@ -1897,6 +2026,9 @@
 			{item "bullet76" "rus" "fg" "ammo" 2 {max 64}{value 4}}
 			{item "bullet76" "rusreg" "fg" "ammo" 2 {max 64}{value 4}}	; 2026-11-29 (merge, owner "it probably had its own rounds check goh"): regimental round of 76mm_kt26 / 76mm_m43, as the row above
 			{item "bullet76" "rus" "canister" "ammo" 1 {max 10}{value 4}}	; canister round, few per load (study 10) (canister build 2026-11-29)
+			{item "bullet76" "rus" "shrapnel" "ammo" 1 {max 10}{value 4}}	; shrapnel round, few per load (shrapnel build 2026-11-29)
+			{item "bullet76" "rusreg" "shrapnel" "ammo" 1 {max 10}{value 4}}	; regimental shrapnel round, few per load (shrapnel build 2026-11-29)
+			{item "bullet76" "rusreg" "canister" "ammo" 1 {max 10}{value 4}}	; regimental canister round, few per load, as the rus canister row (owner "add canister data", 2026-11-29)
 
 			{item "bullet85" "rus" "aphe" "ammo" 2 {max 50}{value 5}}
 			{item "bullet85" "rus" "aphebc" "ammo" 2 {max 50}{value 5}}
@@ -1928,6 +2060,22 @@
 			{item "bm8" "ammo" 4 {max 48}{value 10}}
 			{item "katusha" "ammo" 2 {max 32}{value 20}}
 			{item "m31" "ammo" 1 {max 24}{value 20}}
+
+			; 2026-11-30 owner: "45.1 a but make captured or lend lease stuff 10x as expensive and comment it"
+			; added lines for ammo with no line on this side; captured or lend-lease ammo at 10 x the home value
+			{item "mg_mauser" "drum" "ammo" 100 {max 300}{value 10}}	; captured: value 10 x 1
+			{item "mp40_mag" "ammo" 96 {max 96}{value 10}}	; captured: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 192
+			{item "mauser_clip" "mauser" "ammo" 20 {max 30}{value 10}}	; captured: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 60
+			{item "bullet37" "us" "ap" "ammo" 3 {max 31}{value 30}}	; lend-lease: value 10 x 3; 2026-11-30 owner: "49.2 cap to load" - max was 100
+			{item "bullet37" "us" "fg" "ammo" 3 {max 28}{value 30}}	; lend-lease: value 10 x 3; 2026-11-30 owner: "49.2 cap to load" - max was 100
+			{item "bullet75" "us" "ap" "ammo" 2 {max 51}{value 40}}	; lend-lease: value 10 x 4; 2026-11-30 owner: "49.2 cap to load" - max was 50
+			{item "bullet75" "us" "fg" "ammo" 2 {max 51}{value 40}}	; lend-lease: value 10 x 4; 2026-11-30 owner: "49.2 cap to load" - max was 50
+			{item "bullet75" "us" "apcbc" "ammo" 2 {max 39}{value 40}}	; lend-lease: value 10 x 4; 2026-11-30 owner: "49.2 cap to load" - max was 50
+			{item "bullet76" "us" "apcbc" "ammo" 2 {max 22}{value 40}}	; lend-lease: value 10 x 4; 2026-11-30 owner: "49.2 cap to load" - max was 50
+			{item "bullet76" "us" "ap" "ammo" 2 {max 8}{value 40}}	; lend-lease: value 10 x 4; 2026-11-30 owner: "49.2 cap to load" - max was 50
+			{item "bullet76" "us" "fg" "ammo" 2 {max 45}{value 40}}	; lend-lease: value 10 x 4; 2026-11-30 owner: "49.2 cap to load" - max was 40
+			{item "springfield_belt" "ammo" 100 {max 2650}{value 10}}	; lend-lease: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 1500
+			{item "piatrocket" "ammo" 1 {max 7}{value 10}}	; lend-lease: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 6
 		}
 		{radius 			10}
 		{resupplyPeriod 	5}
@@ -1955,7 +2103,7 @@
 
 			{item "bullet57" "rus" "apcr" "ammo" 1 {max 10}{value 4}}
 
-			{item "bullet76" "rus" "wp" "ammo" 1 {max 10}{value 7}}
+			{item "bullet76" "rus" "wp" "ammo" 1 {max 12}{value 7}}	; 2026-11-30 owner: "50.3 ... yes raise the limit" - max was 10
 			{item "bullet76" "rus" "apcr" "ammo" 1 {max 10}{value 6}}
 			{item "bullet76" "rus" "heat" "ammo" 1 {max 10}{value 6}}
 			{item "bullet76" "rusreg" "heat" "ammo" 1 {max 10}{value 6}}	; 2026-11-29 (merge, owner "it probably had its own rounds check goh"): regimental round of 76mm_kt26 / 76mm_m43, as the row above
@@ -1991,7 +2139,7 @@
 			{item "mortar_flaer" "ammo" 1 {max 5}{value 15}}
 			;
 			{item "bullet20" "rus" "zenite" "ap" "ammo" 10 {max 100}{value 2}}
-			{item "bullet20" "rus" "zenite" "fg" "ammo" 10 {max 100}{value 2}}
+			{item "bullet20" "rus" "zenite" "fg" "ammo" 10 {max 200}{value 2}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 100}
 
 			{item "bullet37" "rus" "zenite" "ap" "ammo" 10 {max 100}{value 2}}
 			{item "bullet37" "rus" "zenite" "fg" "ammo" 10 {max 100}{value 2}}
@@ -2009,6 +2157,9 @@
 			{item "bullet76" "rus" "fg" "ammo" 2 {max 7}{value 4}}
 			{item "bullet76" "rusreg" "fg" "ammo" 2 {max 7}{value 4}}	; 2026-11-29 (merge, owner "it probably had its own rounds check goh"): regimental round of 76mm_kt26 / 76mm_m43, as the row above
 			{item "bullet76" "rus" "canister" "ammo" 1 {max 2}{value 4}}	; canister round, few per load (study 10) (canister build 2026-11-29)
+			{item "bullet76" "rus" "shrapnel" "ammo" 1 {max 2}{value 4}}	; shrapnel round, few per load (shrapnel build 2026-11-29)
+			{item "bullet76" "rusreg" "shrapnel" "ammo" 1 {max 2}{value 4}}	; regimental shrapnel round, few per load (shrapnel build 2026-11-29)
+			{item "bullet76" "rusreg" "canister" "ammo" 1 {max 2}{value 4}}	; regimental canister round, few per load, as the rus canister row (owner "add canister data", 2026-11-29)
 
 			{item "bullet85" "rus" "aphe" "ammo" 2 {max 7}{value 5}}
 			{item "bullet85" "rus" "aphebc" "ammo" 2 {max 7}{value 5}}
@@ -2040,6 +2191,17 @@
 			{item "bm8" "ammo" 4 {max 48}{value 10}}
 			{item "katusha" "ammo" 2 {max 32}{value 20}}
 			{item "m31" "ammo" 1 {max 24}{value 20}}
+
+			; 2026-11-30 owner: "45.1 a but make captured or lend lease stuff 10x as expensive and comment it"
+			; added lines for ammo with no line on this side; captured or lend-lease ammo at 10 x the home value
+			{item "bullet37" "us" "ap" "ammo" 3 {max 31}{value 30}}	; lend-lease: value 10 x 3; 2026-11-30 owner: "49.2 cap to load" - max was 10
+			{item "bullet37" "us" "fg" "ammo" 3 {max 28}{value 30}}	; lend-lease: value 10 x 3; 2026-11-30 owner: "49.2 cap to load" - max was 10
+			{item "bullet75" "us" "ap" "ammo" 2 {max 51}{value 40}}	; lend-lease: value 10 x 4; 2026-11-30 owner: "49.2 cap to load" - max was 7
+			{item "bullet75" "us" "fg" "ammo" 2 {max 51}{value 40}}	; lend-lease: value 10 x 4; 2026-11-30 owner: "49.2 cap to load" - max was 7
+			{item "bullet75" "us" "apcbc" "ammo" 2 {max 39}{value 40}}	; lend-lease: value 10 x 4; 2026-11-30 owner: "49.2 cap to load" - max was 7
+			{item "bullet76" "us" "apcbc" "ammo" 2 {max 22}{value 40}}	; lend-lease: value 10 x 4; 2026-11-30 owner: "49.2 cap to load" - max was 7
+			{item "bullet76" "us" "ap" "ammo" 2 {max 8}{value 40}}	; lend-lease: value 10 x 4; 2026-11-30 owner: "49.2 cap to load" - max was 7
+			{item "bullet76" "us" "fg" "ammo" 2 {max 45}{value 40}}	; lend-lease: value 10 x 4; 2026-11-30 owner: "49.2 cap to load" - max was 7
 		}
 		{radius 			6}
 		{resupplyPeriod 	5}
@@ -2060,6 +2222,7 @@
 	{extender "supply_zone"
 		{resupply
 			{item "mosin_clip" "ammo" 20 {max 40}}
+			{item "sniper_clip" "mosin_fg" "ammo" 20 {max 120}}	; 2026-11-30 owner: "50.1 a" - new line: the special round has its own words now, served up to the kit count
 			{item "dp27_mag" "ammo" 94 {max 1034}}
 			{item "dt29_mag" "ammo" 120 {max 1080}}
 			{item "nagant_clip" "ammo" 28 {max 28}}
@@ -2080,10 +2243,19 @@
 			{item "mortar82" "rus" "fg" "ammo" 2 {max 100}{value 3}}
 			{item "hmgun" "ammo" 30 {max 300}{value 2}}
 			{item "dshk_belt" "ammo" 30 {max 300}{value 2}}
-			{item "dshk_belt" "ap" "ammo" 30 {max 300}{value 2}}
+			{item "dshk_belt" "ap" "ammo" 30 {max 1000}{value 2}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 300}
 			{item "bullet45" "rus" "aphebc" "ammo" 3 {max 100}{value 3}}
 			{item "bullet45" "rus" "fg" "ammo" 3 {max 100}{value 3}}
 			{item "bullet45" "rus" "canister" "ammo" 1 {max 10}{value 3}}	; canister round, few per load (study 10) (canister build 2026-11-29)
+
+			; 2026-11-30 owner: "45.1 a but make captured or lend lease stuff 10x as expensive and comment it"
+			; added lines for ammo with no line on this side; captured or lend-lease ammo at 10 x the home value
+			{item "mg_mauser" "drum" "ammo" 100 {max 300}{value 10}}	; captured: value 10 x 1
+			{item "mp40_mag" "ammo" 96 {max 96}{value 10}}	; captured: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 192
+			{item "mauser_clip" "mauser" "ammo" 20 {max 30}{value 10}}	; captured: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 60
+			{item "flaer" "ammo" 5 {max 50}{value 15}}
+			{item "springfield_belt" "ammo" 100 {max 2650}{value 10}}	; lend-lease: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 1000
+			{item "piatrocket" "ammo" 1 {max 7}{value 10}}	; lend-lease: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 6
 		}
 		{radius 			10}		;resupply radius in meter
 		{resupplyPeriod 	5}		;resupply period in seconds
@@ -2104,6 +2276,7 @@
 	{extender "supply_zone"
 		{resupply
 			{item "mosin_clip" "ammo" 20 {max 40}}
+			{item "sniper_clip" "mosin_fg" "ammo" 20 {max 120}}	; 2026-11-30 owner: "50.1 a" - new line: the special round has its own words now, served up to the kit count
 			{item "dp27_mag" "ammo" 47 {max 141}}
 			{item "dt29_mag" "ammo" 60 {max 240}}
 			{item "nagant_clip" "ammo" 28 {max 28}}
@@ -2124,7 +2297,7 @@
 			{item "mortar82" "rus" "fg" "ammo" 2 {max 30}{value 3}}
 			{item "hmgun" "ammo" 30 {max 300}{value 2}}
 			{item "dshk_belt" "ammo" 30 {max 300}{value 2}}
-			{item "dshk_belt" "ap" "ammo" 30 {max 300}{value 2}}
+			{item "dshk_belt" "ap" "ammo" 30 {max 1000}{value 2}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 300}
 			{item "bullet45" "rus" "aphebc" "ammo" 3 {max 10}{value 3}}
 			{item "bullet45" "rus" "fg" "ammo" 3 {max 10}{value 3}}
 			{item "bullet45" "rus" "canister" "ammo" 1 {max 2}{value 3}}	; canister round, few per load (study 10) (canister build 2026-11-29)
@@ -2148,6 +2321,7 @@
 	{extender "supply_zone"
 		{resupply
 			{item "mosin_clip" "ammo" 20 {max 40}}
+			{item "sniper_clip" "mosin_fg" "ammo" 20 {max 120}}	; 2026-11-30 owner: "50.1 a" - new line: the special round has its own words now, served up to the kit count
 			{item "dp27_mag" "ammo" 47 {max 141}}
 			{item "dt29_mag" "ammo" 60 {max 240}}
 			{item "nagant_clip" "ammo" 28 {max 28}}
@@ -2189,6 +2363,7 @@
 	{extender "supply_zone"
 		{resupply
 			{item "mosin_clip" "ammo" 20 {max 40}}
+			{item "sniper_clip" "mosin_fg" "ammo" 20 {max 120}}	; 2026-11-30 owner: "50.1 a" - new line: the special round has its own words now, served up to the kit count
 			{item "dp27_mag" "ammo" 47 {max 141}}
 			{item "dt29_mag" "ammo" 60 {max 240}}
 			{item "nagant_clip" "ammo" 28 {max 28}}
@@ -2209,10 +2384,19 @@
 			{item "mortar82" "rus" "fg" "ammo" 2 {max 30}{value 3}}
 			{item "hmgun" "ammo" 30 {max 300}{value 2}}
 			{item "dshk_belt" "ammo" 30 {max 300}{value 2}}
-			{item "dshk_belt" "ap" "ammo" 30 {max 300}{value 2}}
+			{item "dshk_belt" "ap" "ammo" 30 {max 1000}{value 2}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 300}
 			{item "bullet45" "rus" "aphebc" "ammo" 3 {max 10}{value 3}}
 			{item "bullet45" "rus" "fg" "ammo" 3 {max 10}{value 3}}
 			{item "bullet45" "rus" "canister" "ammo" 1 {max 2}{value 3}}	; canister round, few per load (study 10) (canister build 2026-11-29)
+
+			; 2026-11-30 owner: "45.1 a but make captured or lend lease stuff 10x as expensive and comment it"
+			; added lines for ammo with no line on this side; captured or lend-lease ammo at 10 x the home value
+			{item "mg_mauser" "drum" "ammo" 50 {max 300}{value 10}}	; captured: value 10 x 1
+			{item "mp40_mag" "ammo" 96 {max 96}{value 10}}	; captured: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 192
+			{item "mauser_clip" "mauser" "ammo" 20 {max 30}{value 10}}	; captured: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 60
+			{item "flaer" "ammo" 5 {max 50}{value 15}}
+			{item "springfield_belt" "ammo" 50 {max 2650}{value 10}}	; lend-lease: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 250
+			{item "piatrocket" "ammo" 1 {max 7}{value 10}}	; lend-lease: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 6
 		}
 		{radius 			6}		;resupply radius in meter
 		{resupplyPeriod 	5}		;resupply period in seconds
@@ -2242,8 +2426,8 @@
 			{item "mortar81" "ger" "sm" "ammo" 2 {max 100}{value 3}}
 			{item "mortar120" "ger" "fg" "ammo" 1 {max 100}{value 6}}
 			{item "mortar120" "ger" "sm" "ammo" 1 {max 100}{value 6}}
-			{item "bullet75_kwk37_ger" "ap" "ammo" 2 {max 20}{value 2}}
-			{item "bullet75_kwk37_ger" "fg" "ammo" 2 {max 15}{value 2}}
+			{item "bullet75" "gers" "apc" "ammo" 2 {max 20}{value 2}}	; 2026-11-30 owner: "45.3 yes" - was "bullet75_kwk37_ger" "ap"
+			{item "bullet75" "gers" "fg" "ammo" 2 {max 15}{value 2}}	; 2026-11-30 owner: "45.3 yes" - was "bullet75_kwk37_ger" "fg"
 			{item "bullet75_350r_ger" "cu" "ammo" 2 {max 20}{value 2}}
 			{item "bullet75_350r_ger" "fg" "ammo" 2 {max 20}{value 2}}
 			{item "bullet76_ger" "fg" "ammo" 2 {max 15}{value 2}}
@@ -2251,13 +2435,14 @@
 
 			{item "bullet75_ita" "ap" "ammo" 2 {max 20}{value 2}}
 			{item "bullet75_ita" "fg" "ammo" 2 {max 15}{value 2}}
+			{item "bullet75_ita" "shrapnel" "ammo" 1 {max 3}{value 2}}	; shrapnel round, few per load (shrapnel build 2026-11-29)
 			{item "bullet90_ita" "ap" "ammo" 2 {max 20}{value 2}}
 			{item "bullet90_ita" "fg" "ammo" 2 {max 15}{value 2}}
-			{item "bullet20_ita" "zenite" "ammo" 10 {max 100}{value 2}}
+			{item "bullet20_ita" "zenite" "ammo" 10 {max 1720}{value 2}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 100}; 2026-11-30 owner: "49.4 a" - max was 200, raised to the start load
 			{item "bullet47_ita" "ap" "ammo" 3 {max 30}{value 2}}
 			{item "bullet47_ita" "fg" "ammo" 3 {max 25}{value 2}}
 			{item "bullet149_ita" "fg" "ammo" 1 {max 10}{value 5}}
-			{item "bullet210_ita" "ammo" 1 {max 10}{value 5}}
+			{item "bullet210_ita" "ammo" 1 {max 18}{value 5}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 10}
 
 
 			{item "5cm_grenade_brixia" "fg" "ammo" 4 {max 8}{value 2}}
@@ -2266,7 +2451,7 @@
 
 			{item "bullet40_hun" "ap" "ammo" 3 {max 30}{value 2}}
 			{item "bullet40_hun" "fg" "ammo" 3 {max 25}{value 2}}
-			{item "bullet40_hun" "zenite" "ammo" 10 {max 100}{value 2}}
+			{item "bullet40_hun" "zenite" "ammo" 10 {max 200}{value 2}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 100}
 			{item "bullet75_hun" "ap" "ammo" 2 {max 20}{value 2}}
 			{item "bullet75_hun" "fg" "ammo" 2 {max 15}{value 2}}
 			{item "bullet105_hun" "fg" "ammo" 1 {max 10}{value 5}}
@@ -2274,9 +2459,9 @@
 			{item "8x56" "ammo" 100 {max 2500}}
 			;{item "bullet40_hun" "ap" "ammo" 3 {max 30}{value 2}}
 			;{item "bullet40_hun" "fg" "ammo" 3 {max 25}{value 2}}
-			{item "bullet40_hun" "zenite" "ammo" 10 {max 100}{value 2}}
+			{item "bullet40_hun" "zenite" "ammo" 10 {max 200}{value 2}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 100}
 
-			{item "bullet20_rus" "zenite" "ammo" 10 {max 100}{value 2}}
+			{item "bullet20" "rus" "zenite" "ap" "ammo" 10 {max 100}{value 2}}	; 2026-11-30 owner: "45.3 yes" - was "bullet20_rus" "zenite"
 			{item "bullet45" "rus" "aphebc" "ammo" 3 {max 10}{value 3}}
 			{item "bullet45" "rus" "fg" "ammo" 3 {max 10}{value 3}}
 			{item "bullet20x105b_hun" "fg" "ammo" 2 {max 40}{value 5}}
@@ -2290,8 +2475,8 @@
 			{item "bullet75_ger" "apcbc" "ammo" 3 {max 30}{value 2}}
 			{item "bullet75_ger" "fg" "ammo" 3 {max 30}{value 2}}
 			{item "bullet75_ger" "apcr" "ammo" 3 {max 30}{value 2}}
-			{item "bullet85_rus" "aphebc" "ammo"   3 {max 30}{value 2}}
-			{item "bullet85_rus" "fg" "ammo"   3 {max 30}{value 2}}
+			{item "bullet85" "rus" "aphebc" "ammo"   3 {max 30}{value 2}}	; 2026-11-30 owner: "45.3 yes" - was "bullet85_rus" "aphebc"
+			{item "bullet85" "rus" "fg" "ammo"   3 {max 30}{value 2}}	; 2026-11-30 owner: "45.3 yes" - was "bullet85_rus" "fg"
 			{item "bullet88" "ger" "apcbc" "ammo" 2 {max 50}{value 5}}
 			{item "bullet88" "ger" "fg" "ammo" 2 {max 40}{value 5}}
 			{item "bullet76" "rus" "br350a" "ammo" 2 {max 50}{value 4}}
@@ -2305,12 +2490,26 @@
 			{item "bullet114_fin" "fg" "ammo" 2 {max 40}{value 5}}
 
 			{item "bullet75" "ger" "fg" "ammo" 2 {max 40}{value 5}}
-			{item "bullet75" "ger" "apcb" "ammo" 2 {max 40}{value 5}}
+			{item "bullet75" "ger" "apcbc" "ammo" 2 {max 40}{value 5}}	; 2026-11-30 owner: "45.3 yes" - was "apcb"
 			{item "bullet75" "ger" "apcr" "ammo" 2 {max 40}{value 5}}
 			{item "bullet75" "gerl" "apcbc" "ammo" 2 {max 50}{value 5}}
 			{item "bullet75" "gerl" "fg" "ammo" 2 {max 50}{value 5}}
 			{item "bullet88" "gerl" "apcbc" "ammo" 2 {max 50}{value 5}}
 			{item "bullet88" "gerl" "fg" "ammo" 2 {max 40}{value 5}}
+
+			; 2026-11-30 owner: "45.1 a but make captured or lend lease stuff 10x as expensive and comment it"
+			; added lines for ammo with no line on this side; captured or lend-lease ammo at 10 x the home value
+			{item "bullet20_ita" "zenite" "fg" "ammo" 10 {max 100}{value 2}}
+			{item "bullet20_hun" "zenite" "ap" "ammo" 10 {max 1354}{value 2}}	; 2026-11-30 owner: "49.4 a" - max was 200, raised to the start load
+			{item "bullet20_hun" "zenite" "fg" "ammo" 10 {max 100}{value 2}}
+			{item "bullet40_hun" "zenite" "fg" "ammo" 10 {max 100}{value 2}}
+			{item "bullet37_ita" "ap" "ammo" 3 {max 30}{value 2}}
+			{item "bullet37_ita" "fg" "ammo" 3 {max 25}{value 2}}
+			{item "bullet25_fra" "ap" "ammo" 3 {max 401}{value 20}}	; captured: value 10 x 2; 2026-11-30 owner: "49.2 cap to load" - max was 30
+			{item "bullet25_fra" "fg" "ammo" 3 {max 101}{value 20}}	; captured: value 10 x 2; 2026-11-30 owner: "49.2 cap to load" - max was 25
+			{item "reibel_belt" "ammo" 100 {max 2900}{value 10}}	; captured: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 2500
+			{item "mortar_flaer" "ammo" 1 {max 5}{value 15}}
+			{item "mg_mauser" "belt" "ammo" 100 {max 1500}}
 
 
 
@@ -2351,8 +2550,8 @@
 			{item "mortar81" "ger" "sm" "ammo" 2 {max 100}{value 3}}
 			{item "mortar120" "ger" "fg" "ammo" 1 {max 100}{value 6}}
 			{item "mortar120" "ger" "sm" "ammo" 1 {max 100}{value 6}}
-			{item "bullet75_kwk37_ger" "ap" "ammo" 2 {max 20}{value 2}}
-			{item "bullet75_kwk37_ger" "fg" "ammo" 2 {max 15}{value 2}}
+			{item "bullet75" "gers" "apc" "ammo" 2 {max 20}{value 2}}	; 2026-11-30 owner: "45.3 yes" - was "bullet75_kwk37_ger" "ap"
+			{item "bullet75" "gers" "fg" "ammo" 2 {max 15}{value 2}}	; 2026-11-30 owner: "45.3 yes" - was "bullet75_kwk37_ger" "fg"
 			{item "bullet75_350r_ger" "cu" "ammo" 2 {max 20}{value 2}}
 			{item "bullet75_350r_ger" "fg" "ammo" 2 {max 20}{value 2}}
 			{item "bullet76_ger" "fg" "ammo" 2 {max 15}{value 2}}
@@ -2361,20 +2560,21 @@
 
 			{item "bullet75_ita" "ap" "ammo" 2 {max 20}{value 2}}
 			{item "bullet75_ita" "fg" "ammo" 2 {max 15}{value 2}}
+			{item "bullet75_ita" "shrapnel" "ammo" 1 {max 3}{value 2}}	; shrapnel round, few per load (shrapnel build 2026-11-29)
 			{item "bullet90_ita" "ap" "ammo" 2 {max 20}{value 2}}
 			{item "bullet90_ita" "fg" "ammo" 2 {max 15}{value 2}}
-			{item "bullet20_ita" "zenite" "ammo" 10 {max 100}{value 2}}
+			{item "bullet20_ita" "zenite" "ammo" 10 {max 1720}{value 2}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 100}; 2026-11-30 owner: "49.4 a" - max was 200, raised to the start load
 			{item "bullet47_ita" "ap" "ammo" 3 {max 30}{value 2}}
 			{item "bullet47_ita" "fg" "ammo" 3 {max 25}{value 2}}
 			{item "bullet149_ita" "fg" "ammo" 1 {max 10}{value 5}}
-			{item "bullet210_ita" "ammo" 1 {max 10}{value 5}}
+			{item "bullet210_ita" "ammo" 1 {max 18}{value 5}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 10}
 			{item "brixia45" "fg" "ammo" 4 {max 8}{value 2}}
 			{item "13x96" "ammo" 100 {max 200}}
 			{item "8x59" "ammo" 25 {max 2400}}
 
 			{item "bullet40_hun" "ap" "ammo" 3 {max 30}{value 2}}
 			{item "bullet40_hun" "fg" "ammo" 3 {max 25}{value 2}}
-			{item "bullet40_hun" "zenite" "ammo" 10 {max 100}{value 2}}
+			{item "bullet40_hun" "zenite" "ammo" 10 {max 200}{value 2}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 100}
 			{item "bullet75_hun" "ap" "ammo" 2 {max 20}{value 2}}
 			{item "bullet75_hun" "fg" "ammo" 2 {max 15}{value 2}}
 			{item "bullet105_hun" "fg" "ammo" 1 {max 10}{value 5}}
@@ -2382,9 +2582,9 @@
 			{item "8x56" "ammo" 100 {max 2500}}
 			;{item "bullet40_hun" "ap" "ammo" 3 {max 30}{value 2}}
 			;{item "bullet40_hun" "fg" "ammo" 3 {max 25}{value 2}}
-			{item "bullet40_hun" "zenite" "ammo" 10 {max 100}{value 2}}
+			{item "bullet40_hun" "zenite" "ammo" 10 {max 200}{value 2}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 100}
 
-			{item "bullet20_rus" "zenite" "ammo" 10 {max 100}{value 2}}
+			{item "bullet20" "rus" "zenite" "ap" "ammo" 10 {max 100}{value 2}}	; 2026-11-30 owner: "45.3 yes" - was "bullet20_rus" "zenite"
 			{item "bullet45" "rus" "aphebc" "ammo" 3 {max 10}{value 3}}
 			{item "bullet45" "rus" "fg" "ammo" 3 {max 10}{value 3}}
 			{item "bullet76" "rus" "br350a" "ammo" 2 {max 50}{value 4}}
@@ -2402,9 +2602,9 @@
 			{item "bullet75" "gerl" "apcbc" "ammo" 2 {max 50}{value 5}}
 
 			{item "bullet75" "gerl" "fg" "ammo" 2 {max 50}{value 5}}
-			{item "bullet85_rus" "aphebc" "ammo"   3 {max 30}{value 2}}
-			{item "bullet85_rus" "fg" "ammo"   3 {max 30}{value 2}}
-			{item "bullet85_rus" "apcr" "ammo"  3 {max 30}{value 2}}
+			{item "bullet85" "rus" "aphebc" "ammo"   3 {max 30}{value 2}}	; 2026-11-30 owner: "45.3 yes" - was "bullet85_rus" "aphebc"
+			{item "bullet85" "rus" "fg" "ammo"   3 {max 30}{value 2}}	; 2026-11-30 owner: "45.3 yes" - was "bullet85_rus" "fg"
+			{item "bullet85" "rus" "apcr" "ammo"  3 {max 30}{value 2}}	; 2026-11-30 owner: "45.3 yes" - was "bullet85_rus" "apcr"
 			{item "bullet88" "ger" "apcbc" "ammo" 2 {max 50}{value 5}}
 			{item "bullet88" "ger" "fg" "ammo" 2 {max 40}{value 5}}
 			{item "bullet88" "gerl" "apcbc" "ammo" 2 {max 50}{value 5}}
@@ -2415,8 +2615,21 @@
 
 
 			{item "bullet75" "ger" "fg" "ammo" 2 {max 40}{value 5}}
-			{item "bullet75" "ger" "apcb" "ammo" 2 {max 40}{value 5}}
+			{item "bullet75" "ger" "apcbc" "ammo" 2 {max 40}{value 5}}	; 2026-11-30 owner: "45.3 yes" - was "apcb"
 			{item "bullet75" "ger" "apcr" "ammo" 2 {max 40}{value 5}}
+
+			; 2026-11-30 owner: "45.1 a but make captured or lend lease stuff 10x as expensive and comment it"
+			; added lines for ammo with no line on this side; captured or lend-lease ammo at 10 x the home value
+			{item "bullet20_ita" "zenite" "fg" "ammo" 10 {max 100}{value 2}}
+			{item "bullet20_hun" "zenite" "ap" "ammo" 10 {max 1354}{value 2}}	; 2026-11-30 owner: "49.4 a" - max was 200, raised to the start load
+			{item "bullet20_hun" "zenite" "fg" "ammo" 10 {max 100}{value 2}}
+			{item "bullet40_hun" "zenite" "fg" "ammo" 10 {max 100}{value 2}}
+			{item "bullet37_ita" "ap" "ammo" 3 {max 30}{value 2}}
+			{item "bullet37_ita" "fg" "ammo" 3 {max 25}{value 2}}
+			{item "bullet25_fra" "ap" "ammo" 3 {max 401}{value 20}}	; captured: value 10 x 2; 2026-11-30 owner: "49.2 cap to load" - max was 30
+			{item "bullet25_fra" "fg" "ammo" 3 {max 101}{value 20}}	; captured: value 10 x 2; 2026-11-30 owner: "49.2 cap to load" - max was 25
+			{item "reibel_belt" "ammo" 100 {max 2900}{value 10}}	; captured: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 2500
+			{item "mortar_flaer" "ammo" 1 {max 5}{value 15}}
 
 
 
@@ -2474,8 +2687,10 @@
 			{item "ptr" "ammo" 5 {max 20}}
 			{item "panzershreck" "ammo" 1 {max 6}}
 			{item "mauser_clip" "mauser" "ammo" 20 {max 60}}
+			{item "sniper_clip" "mauser_fg" "ammo" 20 {max 20}}	; 2026-11-30 owner: "50.1 a" - new line: the special round has its own words now, served up to the kit count
 			{item "ppsh_mag" "ammo" 71 {max 213}}
 			{item "mauser_clip" "mauser" "ammo" 20 {max 60}}
+			{item "sniper_clip" "mosin_fg" "ammo" 20 {max 120}}	; 2026-11-30 owner: "50.1 a" - new line: the special round has its own words now, served up to the kit count
 
 			{item "mp40_mag" "ammo" 32 {max 200}}
 			{item "solothurn31m_mag" "ammo" 30 {max 200}}
@@ -2491,6 +2706,13 @@
 			{item "mab_38a_mag" "ammo" 40 {max 200}}
 			{item "zb30_mag" "ammo" 40 {max 200}}
 			{item "dt29_mag" "ammo" 1 {max 200}}
+
+			; 2026-11-30 owner: "45.1 a but make captured or lend lease stuff 10x as expensive and comment it"
+			; added lines for ammo with no line on this side; captured or lend-lease ammo at 10 x the home value
+			{item "walther_mag" "ammo" 32 {max 32}}
+			{item "mg_mauser" "belt" "ammo" 100 {max 1000}}
+			{item "9x19c" "ammo" 40 {max 200}}
+			{item "bredasafat_belt" "ammo" 100 {max 200}}
 
 
 
@@ -2541,8 +2763,10 @@
 			{item "ptr" "ammo" 5 {max 20}}
 			{item "panzershreck" "ammo" 1 {max 6}}
 			{item "mauser_clip" "mauser" "ammo" 20 {max 60}}
+			{item "sniper_clip" "mauser_fg" "ammo" 20 {max 20}}	; 2026-11-30 owner: "50.1 a" - new line: the special round has its own words now, served up to the kit count
 			{item "ppsh_mag" "ammo" 71 {max 213}}
 			{item "mauser_clip" "mauser" "ammo" 20 {max 60}}
+			{item "sniper_clip" "mosin_fg" "ammo" 20 {max 120}}	; 2026-11-30 owner: "50.1 a" - new line: the special round has its own words now, served up to the kit count
 
 			{item "mp40_mag" "ammo" 32 {max 200}}
 			{item "solothurn31m_mag" "ammo" 30 {max 200}}
@@ -2561,6 +2785,13 @@
 			{item "mab_38a_mag" "ammo" 40 {max 200}}
 
 			{item "dt29_mag" "ammo" 1 {max 200}}
+
+			; 2026-11-30 owner: "45.1 a but make captured or lend lease stuff 10x as expensive and comment it"
+			; added lines for ammo with no line on this side; captured or lend-lease ammo at 10 x the home value
+			{item "walther_mag" "ammo" 32 {max 32}}
+			{item "mg_mauser" "belt" "ammo" 50 {max 300}}
+			{item "9x19c" "ammo" 40 {max 200}}
+			{item "bredasafat_belt" "ammo" 100 {max 200}}
 
 
 
@@ -2599,6 +2830,15 @@
 			{item "bullet88" "gerl" "apcr" "ammo" 1 {max 10}{value 7}}
 			{item "bullet88" "gerl" "heat" "ammo" 1 {max 10}{value 7}}
 			{item "bullet75" "gerl" "apcr" "ammo" 1 {max 10}{value 6}}
+
+			; 2026-11-30 owner: "45.1 a but make captured or lend lease stuff 10x as expensive and comment it"
+			; added lines for ammo with no line on this side; captured or lend-lease ammo at 10 x the home value
+			{item "bullet47_ita" "cu" "ammo" 1 {max 10}{value 5}}
+			{item "bullet75_ita" "cu" "ammo" 1 {max 10}{value 5}}
+			{item "bullet114_fin" "heat" "ammo" 1 {max 10}{value 5}}
+			{item "bullet40_hun" "apcr" "ammo" 1 {max 10}{value 5}}
+			{item "bullet75_hun" "apcr" "ammo" 1 {max 10}{value 5}}
+			{item "bullet76" "rus" "apcr" "ammo" 1 {max 2}{value 60}}	; captured: value 10 x 6; 2026-11-30 owner: "49.2 cap to load" - max was 10
 
 
 

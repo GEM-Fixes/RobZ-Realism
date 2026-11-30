@@ -1,0 +1,32 @@
+{bullet
+	{tag "small_deep_fx size_small small shell fg"}
+	{tag "shell_maximum"}	; 2026-11-29 (owner: "Rockets are added to the classrrs"): shell_maximum, as the HE shells of 150 mm and up; was no class
+	{inventory
+		{size 5 1}
+		{weight 100}
+	}
+	{entity "nebelwerfer41_ammo"}
+	{mass 31.75}	; 2026-11-29 (owner: "Correct wrong shell masses"): complete round, GoH base reactive/150mm_nebelwerfer; was 36.05
+	{view "nebelwerfer41_ammo"
+		{tail "rocket_smoke_norm" "tail"}
+	}
+	{detonationThickness 2}
+	{applyProjectile}
+	; F ladder, blast rework 2026-11-30 (owner: "Begin implementing the now current version of the blast rework";
+	; F-long chosen, owner "A"): flat 0.006 to the core edge c 7.07 m, linear to 0 at 35.24 m.
+	; human.inc reads the kill chance from the energy (one shared table). Round 122 mm OF-462 family, nearest family by today T [I].
+	; Listed first so its blast_hit comes before the strong layers of the same burst [I].
+	{damage blastwave
+		{energy 0.006}
+		{area 7.07 35.24}
+	}
+	("fg_rocket_medium_f_r" args 6.5)	; was ("fg_rocket_medium" args 6.5) (blast rework 2026-11-30)
+	{damage add blastwave
+		{energy 1}
+		{area 10 15}
+	}
+	{damage add blastwave	; anti-infantry
+		{energy 0.5}
+		{area 14 18}
+	}
+}

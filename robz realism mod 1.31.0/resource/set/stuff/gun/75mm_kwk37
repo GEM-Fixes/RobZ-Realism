@@ -4,7 +4,7 @@
 	{reloadSound "gun_r03"}
 	("range_light_howitzer")
 	("caliber_medium")
-	("speed_all" speed(440) apcr(440) fg(570) heat(450))
+	("speed_all" speed(440) apcr(440) fg(420) heat(450))	; 2026-11-30 owner: "54.3 as suggested": HE 1 x real MV 420, was fg(570)
 
 	{projectileDamage 52}
 	("damage_170" at20(52) at100(48) at170(44) at215(40) at250(37) max(180))
@@ -23,4 +23,7 @@
 	{parameters "heatc"
 		("damage_heat" damage(100) max(180))
 	}
+	; 2026-11-30 owner: "54.3 as suggested": gravity x (420 / 570)^2, rounded down, so the 45 deg range stays (fg 3308.55 m, wp 8271.38 m)
+	{parameters "fg"	{gravity 5.429362}}	; was 10
+	{parameters "wp"	{gravity 2.171745}}	; was 4 (speed_all gives wp the fg speed)
 }

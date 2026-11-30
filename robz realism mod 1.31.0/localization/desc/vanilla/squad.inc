@@ -1,39 +1,5 @@
 ; desc/squad/* : keys identical to vanilla (same key and text)
 ; vanilla part: do not edit
-; [vanilla] card "tankmans(ger)" cost 70 lvl 1 | soldiers ger_tankman2_single, ger_tankman_single x4 | tags infantry all inf_only tankmans 39 40 41 42 43 44 45 | units/ger/squads_44.set:100
-{"tankmans(ger)" "Tank crew"}
-; [vanilla] card "tankmans(usa)" cost 70 lvl 1 | soldiers usa_tankman2_single, usa_tankman_single x4 | tags infantry all inf_only tankmans 39 40 41 42 43 44 45 | units/usa/squads_43-45.set:65
-{"tankmans(usa)" "Tank crew"}
-; [vanilla] card "tankmans(rus)" cost 70 lvl 1 | soldiers rus_tankman2_single, rus_tankman_single x4 | tags infantry all inf_only tankmans 39 40 41 42 43 44 45 | units/rus/squads_43-45.set:66
-{"tankmans(rus)" "Tank crew"}
-; [vanilla] card "tankmans(eng)" cost 70 lvl 1 | soldiers eng_tankman2_single, eng_tankman_single x4 | tags infantry all inf_only tankmans 39 40 41 42 43 44 45 | units/eng/squads_42-45.set:45
-{"tankmans(eng)" "Tank crew"}
-; [vanilla] card "tankmans(jap)" cost 70 lvl 1 | soldiers jap_tankman2_single, jap_tankman_single x4 | tags infantry all inf_only tankmans 39 40 41 42 43 44 45 | units/jap/squads_44-45.set:58
-{"tankmans(jap)" "Tank crew"}
-; [vanilla] card "ap_miners(eng)" cost 100 lvl 20 | soldiers eng_ap_miner x4 | tags infantry all inf_only engineers mines 39 40 41 42 43 44 45 | units/eng/squads_42-45.set:35
-{"ap_miners(eng)" "Combat engineers (AP mines)"}
-; [vanilla] card "ap_miners(ger2)" cost 150 lvl 11 | soldiers ost_ap_miner x4 | tags infantry all 44 45 inf_only engineers mines | units/ger2/squads.set:27
-{"ap_miners(ger2)" "Combat engineers (AP mines)"}
-; [vanilla] card "ap_miners(ger)" cost 100 lvl 20 | soldiers ger_ap_miner x4 | tags infantry all inf_only engineers mines 39 40 41 42 43 44 45 | units/ger/squads_44.set:86
-{"ap_miners(ger)" "Combat engineers (AP mines)"}
-; [vanilla] card "ap_miners(jap)" cost 100 lvl 20 | soldiers jap_ap_miner x6 | tags infantry all inf_only engineers mines 39 40 41 42 43 44 45 | units/jap/squads_44-45.set:48
-{"ap_miners(jap)" "Combat engineers (AP mines)"}
-; [vanilla] card "ap_miners(rus)" cost 100 lvl 20 | soldiers rus_ap_miner x4 | tags infantry all inf_only engineers mines 39 40 41 42 43 44 45 | units/rus/squads_43-45.set:56
-{"ap_miners(rus)" "Combat engineers (AP mines)"}
-; [vanilla] card "ap_miners(usa)" cost 100 lvl 20 | soldiers usa_ap_miner x4 | tags infantry all inf_only engineers mines 39 40 41 42 43 44 45 | units/usa/squads_43-45.set:55
-{"ap_miners(usa)" "Combat engineers (AP mines)"}
-; [vanilla] card "at_miners(eng)" cost 150 lvl 25 | soldiers eng_at_miner x4 | tags infantry all inf_only engineers mines 39 40 41 42 43 44 45 | units/eng/squads_42-45.set:37
-{"at_miners(eng)" "Combat engineers (AT mines)"}
-; [vanilla] card "at_miners(ger2)" cost 200 lvl 14 | soldiers ost_at_miner x4 | tags infantry all 44 45 inf_only engineers mines | units/ger2/squads.set:29
-{"at_miners(ger2)" "Combat engineers (AT mines)"}
-; [vanilla] card "at_miners(ger)" cost 150 lvl 25 | soldiers ger_at_miner x4 | tags infantry all inf_only engineers mines 39 40 41 42 43 44 45 | units/ger/squads_44.set:89
-{"at_miners(ger)" "Combat engineers (AT mines)"}
-; [vanilla] card "at_miners(jap)" cost 150 lvl 25 | soldiers jap_at_miner x6 | tags infantry all inf_only engineers mines 39 40 41 42 43 44 45 | units/jap/squads_44-45.set:50
-{"at_miners(jap)" "Combat engineers (AT mines)"}
-; [vanilla] card "at_miners(rus)" cost 150 lvl 25 | soldiers rus_at_miner x4 | tags infantry all inf_only engineers mines 39 40 41 42 43 44 45 | units/rus/squads_43-45.set:58
-{"at_miners(rus)" "Combat engineers (AT mines)"}
-; [vanilla] card "at_miners(usa)" cost 150 lvl 25 | soldiers usa_at_miner x4 | tags infantry all inf_only engineers mines 39 40 41 42 43 44 45 | units/usa/squads_43-45.set:57
-{"at_miners(usa)" "Combat engineers (AT mines)"}
 ; [vanilla] no buy-list card names this key
 {"elites(ger)" "Paratroopers"}
 ; [vanilla] no buy-list card names this key
@@ -52,20 +18,6 @@
 {"officers(usa)" "Officer"}
 ; [vanilla] card "officers(ger2)" cost 0 lvl 1 | soldiers ost_officer x4 | tags infantry all officer inf_only 39 40 41 42 43 44 45 | units/ger2/squads.set:61
 {"officers(ger2)" "Officer"}
-; [vanilla] no buy-list card names this key
-{"riflemans(ger)" "Regular infantry"}
-; [vanilla] card "sappers(eng)" cost 70 lvl 1 | soldiers eng_saper x2 | tags infantry all inf_only engineers 39 40 41 42 43 44 45 | units/eng/squads_42-45.set:39
-{"sappers(eng)" "Mine disposal experts"}
-; [vanilla] card "sappers(ger)" cost 70 lvl 1 | soldiers ger_saper x2 | tags infantry all inf_only engineers 39 40 41 42 43 44 45 | units/ger/squads_44.set:92
-{"sappers(ger)" "Mine disposal experts"}
-; [vanilla] card "sappers(jap)" cost 70 lvl 1 | soldiers jap_saper x2 | tags infantry all inf_only engineers 39 40 41 42 43 44 45 | units/jap/squads_44-45.set:52
-{"sappers(jap)" "Mine disposal experts"}
-; [vanilla] card "sappers(rus)" cost 70 lvl 1 | soldiers rus_saper x2 | tags infantry all inf_only engineers 39 40 41 42 43 44 45 | units/rus/squads_43-45.set:60
-{"sappers(rus)" "Mine disposal experts"}
-; [vanilla] card "sappers(usa)" cost 70 lvl 1 | soldiers usa_saper x2 | tags infantry all inf_only engineers 39 40 41 42 43 44 45 | units/usa/squads_43-45.set:59
-{"sappers(usa)" "Mine disposal experts"}
-; [vanilla] card "sappers(ger2)" cost 100 lvl 1 | soldiers ost_saper x2 | tags infantry all 44 45 inf_only engineers | units/ger2/squads.set:31
-{"sappers(ger2)" "Mine disposal experts"}
 ; [vanilla] card "snipers_d(eng)" cost 105 lvl 1 | soldiers eng_sniper | tags infantry sniper_duell | units/eng/squads_42-45.set:87
 {"snipers_d(eng)" "Sniper"}
 ; [vanilla] card "snipers_d(ger)" cost 105 lvl 1 | soldiers ger_sniper_mauzer | tags infantry sniper_duell | units/ger/squads_44.set:189
@@ -76,36 +28,6 @@
 {"snipers_d(rus)" "Sniper"}
 ; [vanilla] card "snipers_d(usa)" cost 100 lvl 1 | soldiers sniper | tags infantry sniper_duell | units/usa/squads_42.set:101
 {"snipers_d(usa)" "Sniper"}
-; [vanilla] no buy-list card names this key
-{"stormtroopers1(eng)" "Elite marksmen"}
-; [vanilla] no buy-list card names this key
-{"stormtroopers2(eng)" "Elite AT infantry"}
-; [vanilla] no buy-list card names this key
-{"stormtroopers3(eng)" "Elite support infantry"}
-; [vanilla] no buy-list card names this key
-{"stormtroopers1(ger)" "Elite marksmen"}
-; [vanilla] no buy-list card names this key
-{"stormtroopers2(ger)" "Elite AT infantry"}
-; [vanilla] no buy-list card names this key
-{"stormtroopers3(ger)" "Elite support infantry"}
-; [vanilla] no buy-list card names this key
-{"stormtroopers1(jap)" "Elite marksmen"}
-; [vanilla] no buy-list card names this key
-{"stormtroopers2(jap)" "Elite AT infantry"}
-; [vanilla] no buy-list card names this key
-{"stormtroopers3(jap)" "Elite support infantry"}
-; [vanilla] no buy-list card names this key
-{"stormtroopers1(rus)" "Elite marksmen"}
-; [vanilla] no buy-list card names this key
-{"stormtroopers2(rus)" "Elite AT infantry"}
-; [vanilla] no buy-list card names this key
-{"stormtroopers3(rus)" "Elite support infantry"}
-; [vanilla] no buy-list card names this key
-{"stormtroopers1(usa)" "Elite marksmen"}
-; [vanilla] no buy-list card names this key
-{"stormtroopers2(usa)" "Elite AT infantry"}
-; [vanilla] no buy-list card names this key
-{"stormtroopers3(usa)" "Elite support infantry"}
 ; [vanilla] no buy-list card names this key
 {"storm_mech_eng" "Mechanized SAS"}
 ; [vanilla] no buy-list card names this key
@@ -224,3 +146,8 @@
 {"stormtroopers(ger)" "Panzergrenadiere"}
 ; [vanilla] no buy-list card names this key
 {"hero1_ger" "Veteran Sniper"}
+; -- case standardized: moved here from a mod part (its text now equals vanilla) --
+; [vanilla] card "officers(jap)" cost 0 lvl 1 | soldiers jap_officer x4 | tags infantry all officer inf_only 39 40 41 42 43 44 45 | units/jap/squads_44-45.set:109
+{"officers(jap)" "Officer"}
+; [vanilla] no buy-list card names this key
+{"hero4_ger" "Fallschirmjäger"}

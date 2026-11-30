@@ -7,20 +7,44 @@
 	{targetClass "light_tank"}
 	{patherId "tank.light"}
 
-	("armor_light" turret(30 8 8 8) body(50 30 30 15))
+	; 2026-11-29 (owner: "40.1 approved", armour split; "Assume goh is right"): body area front 50 for both hull volumes; sides, rear and
+	;   top 0, so the own plates of body1 / body2 below are read (eGameEntityArmor.cpp:135-137).
+	;   Version note: the model is the 38(t) tank hull (body.ply and .vol files as pzkpfw38t_b), and the unit already
+	;   carried the late 50 / 30 figures, so the plates come from Gates of Hell 38(t) Ausf G (pz38t_g.ext:26-56, 25 + 25 front,
+	;   15 + 15 sides). The real Aufklaerungspanzer 38(t) was built on the Ausf M chassis (front 15, sides 15; Gates of
+	;   Hell marder3m.ext:31-74): owner to decide. Turret (Haengelafette 38, as the Sd.Kfz. 234/1): front 30, sides, rear 8,
+	;   Gates of Hell sdkfz234_1.ext:60-63, kept; its open roof has a mesh screen, read 8 as Gates of Hell turret1 base 8.
+	;   was body(50 30 30 15)
+	("armor_light" turret(30 8 8 8) body(50 0 0 0))
+	; 2026-11-29 (owner: "40.1 approved", armour split; "Assume goh is right"): engine compartment, front (inner bulkhead) 8, sides 15,
+	;   rear 15, deck 10 (also the floor under it), pz38t_g.ext:44-56 (engine1, engine2), as on pzkpfw38t_b (T-24);
+	;   was 12 on every side (armor_light en(12)); only the thickness of the same-named setting is replaced
+	("armor_engine" t(8 15 15 10))
 
 	{volume "body1"
 		{tags "body"}
 		{component "body"}
+		; 2026-11-29 (owner: "40.1 approved", armour split; "Assume goh is right"): body1 = superstructure: sides 30 (15 + 15), front 50,
+		;   rear wall 15, roof 8, floor 8 (pz38t_g.ext:34-42 body2); was own 30 / front 50, read 50 / 30 / 30 / 15 / 15
 		{thickness 30
 			{front	50}
+			{rear	15}
+			{top	8}
+			{bottom	8}
 		}
 	}
 	{volume "body2"
 		{tags "body"}
 		{component "body"}
-		{thickness 30
+		; 2026-11-29 (owner: "40.1 approved", armour split; "Assume goh is right"): body2 = lower hull: nose 50, sides 15, lower rear 8,
+		;   glacis 12 (top slot: body2.vol tris 0,1 re-tagged front -> top, as T-24), belly and belly front 8 (bottom slot:
+		;   tris 8,9 re-tagged front -> bottom) (pz38t_g.ext:26-33 body1); the hull top under the superstructure (inner) reads
+		;   the glacis 12; was own 30 / front 50, read 50 (glacis and belly front too) / 30 / 30 / 15 / 15
+		{thickness 15
 			{front	50}
+			{rear	8}
+			{top	12}
+			{bottom	8}
 		}
 	}
 	{volume "engine"
@@ -71,7 +95,8 @@
 			{RestoreIKAfterAim}
 			{gunner "commander"}
 			{charger "charger"}
-			("abm_low_v4")
+			; 2026-11-30 owner: "55.2 a" - was abm_low_v4
+			("abm_zenite")
 		}
 		{place "gun2"
 			{weapon "mortar_flaergun_tank" filling "ammo mortar_flaer" 1}

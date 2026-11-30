@@ -86,7 +86,8 @@
 	}
 	{volume "zip1"
 		{component "zip1"}
-		{thickness 6}
+		; 2026-11-29 wave7 boxes (owner: "if they have a hit box and or armor then they need to be in the split"): turret stowage bin 5 (Gates of Hell tiger1e.ext:97 basket 5); was 6
+		{thickness 5}
 	}
 	; --- end Godny hitbox armor ---
 	("vol_gun_part" name(gun))
@@ -104,25 +105,35 @@
 	("armor_heavy_advanced" turret(0 0 82 0) body_mm(102 0 82 25) body2(0 0 82 0) body3(102 0 82 25))
 	("armor_engine"  t(10 82 82 25))
 	; 2026-11-29 (owner: "Assume goh is right", "Build the cast factor in but comment it"): mantlet
-	;   cast: nominal 130 mm x 0.8063 (Gates of Hell cast-steel factor) = 104.8
+	;   cast: nominal 130 mm x 0.9946 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 130, capped at 1; owner 2026-11-29 "As recommended") = 129.3
 	;   source tiger1e.ext:82-83 (one mantlet figure, 130, no larger face: the full-thickness rule changes nothing); was 130
-	("armor_mantlet" t(104.8))
+	("armor_mantlet" t(129.3))
+	; 2026-11-29 (owner: "move the mantlet to gun group , remove it from the spalling"): mantlet has a plate behind it
+	;   (turret front 100; model ray check E:/arsenal-tmp/wave6/mantlet/behind/), so it is part of the gun: the volume tag "mantlet_gun"
+	;   takes it out of the spall rows and the turret hit rows (tank.inc damage_process_bullet_hit); a pierce runs the mantlet = gun
+	;   branch only (damage_process_pierce); "-turret" drops a turret tag if one is set; was: counted as turret (BALANCE.md 0zq)
+	{volume "mantlet" {tags "-turret mantlet_gun"}}
 	; 2026-11-29 (owner: "split them", armour split): turret_drive, the internal 0.5 m box of "new_components", falls
 	;   in the turret area ("turret*") and has no own thickness, so with the turret macro sides at 0 it would read 0;
 	;   it keeps today's values here (owner question: 0 like the other internal modules?); was the macro 102 / 82 / 82 / 25
-	{volume "turret_drive"
-		{thickness 82
-			{front	102}
-			{top	25}
-			{bottom	25}
-		}
-	}
+	; 2026-11-29 (owner, asked "The turret drive is an internal box that reads turret armour (up to 102). Set it to 0 like other internal modules?": "3.2 0"): turret_drive own slots 0, so it reads 0 like internal_components / transmission
+	;   (no own value, no area) wherever its turret area side is 0; was own 82, front 102, top 25, bottom 25
+	;   rear still read the turret area (82): the area wins over the own slot
+	;   (eGameEntityArmor.cpp:135-137) and is picked by the name "turret*" (:477-487); a def cannot make them 0
+	{volume "turret_drive"	{thickness 0}}	; was 82, front 102, top 25, bottom 25; internal part, owner 2026-11-29: "0 for now store otherwise"
 	("ger_2-5x_sight")
 	("ger_5x_sight")
 
 
 	; 2026-11-29 (owner: "Assume goh is right"): mud guards 4 mm (Gates of Hell tiger1e.ext:7 "mud guards 4mm",
 	;   shield_tear args 4); was 8
+	; 2026-11-29 wave7 boxes (owner: "5.1 if they can stop an he shell or affect pen keep them"): new volume "cupola" (a box on the turret
+	;   bone, added to the .mdl), the commander cupola; tag turret (study open point 5: a cupola hit counts as a turret hit);
+	;   the name falls in no armour area, so these own slots are what it reads. Source Gates of Hell tiger1e.ext:87-92: cupola 80, top 40, cast: 80 x 0.9146 = 73.2, top 40 x 0.8506 = 34.0 (cast formula (0.8063 - 0.0197) + 0.0016 x mm, capped at 1; owner 2026-11-29 "As recommended"); was: no volume
+	{volume "cupola" {tags "turret"} {thickness 73.2 {top 34.0}}}
+	; 2026-11-29 wave7 boxes (owner: "5.1 if they can stop an he shell or affect pen keep them"): new volumes shieldl7 / shieldr7 (boxes on the
+	;   body bone, added to the .mdl), the exhaust guards on the rear plate: Gates of Hell tiger1e.ext:23-37 shield_tear shieldl7 / shieldr7 4
+	;   ("Mud Guard"); they read 4 from the "shield" area below (name "shield*"); was: no volume
 	("shield" args 4)
 	{extender "shield"
 		{on}

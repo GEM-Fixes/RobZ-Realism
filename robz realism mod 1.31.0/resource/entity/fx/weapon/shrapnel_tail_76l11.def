@@ -1,0 +1,24 @@
+; shrapnel_tail_76l11.def: tail fx of the Soviet Sh-354, 76 mm (L-11) shrapnel round (shrapnel build 2026-11-29).
+; Named in the gun's {parameters "shrapnel"} bullet_view tail (76mm_l11). Emits one shrapnel_carrier_76l11
+; along the launch line (alpha 0) at 100 m/s; the carrier's script deletes it at 1.45 s, after its last ring.
+; Pattern: canister_tail_76.def (eStuffBullet.cpp:27-46, eParticleGeneratorEntity.cpp:60-134 [V]); the flight itself [T].
+{fx
+	{particleview "carrier"
+		{entitygenerator
+			{emissionarea
+				{alpha0 0}	; along the shell's launch line
+				{alpha1 0}
+				{radius 0.01}	; 2026-11-29 fix: start on the line of the shell. The default radius is 1 m, a random 1 m offset (eParticleGenerator.h:35). 0.01 and not 0: a radius of 0 is guarded in AS64 only [T on the 32-bit game]
+				; 2026-11-29 fix: no {speed} here. The default (-1) emits one carrier and stops. Was {speed 0}: rate 0 never ends the emit loop (eParticleGeneratorEntity.cpp:128-131), an endless spawn on the first shot [I, not run in the game]
+			}
+			{particleinit
+				{speed 100}	; m/s; ring times in dummy.inc are game m / 100
+				{lifetime 1.45}	; life of the carrier, s (last ring + 0.05 s)
+			}
+			{entity "shrapnel_carrier_76l11"}
+			{totalparticles 1}	; one carrier per shot
+			{particlesinblock 1}
+			{timetolive 0.05}	; emits at the muzzle only
+		}
+	}
+}

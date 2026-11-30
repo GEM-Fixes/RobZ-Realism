@@ -132,7 +132,8 @@
 	{place "gun"
 		{RestoreIKAfterAim}
 		{weapon "88mm_pak43" filling "ammo bullet88 gerl apcbc" 1}
-		("abm_medium")
+		; 2026-11-30 owner: "44.1 block of class" gun abm_medium to abm_low_v4
+		("abm_low_v4")
 	}
 }
 

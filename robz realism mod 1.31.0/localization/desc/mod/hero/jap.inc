@@ -70,19 +70,19 @@
 {"banzai_31_hero(jap)" "Banzai"}
 ; -- button hero, group h111 --
 ; [new] card "otsu_gata_koho_hero(jap)" cost 3 lvl 1 | soldiers otsu_sl, otsu_mg, otsu_mg_asst, otsu_mg_ammo x3, otsu_rifle x3 | tags all 44 45 hero | units/jap/vehicles_all.set:140
-{"otsu_gata_koho_hero(jap)" "Otsu-gata Koho"}
+{"otsu_gata_koho_hero(jap)" "Otsu-Gata Koho"}
 ; -- button hero, group h1222 --
 ; [new] card "ki_gata_koho_hero(jap)" cost 2 lvl 1 | soldiers ki_sl, ki_sa, ki_smoke x4, ki_at_grenade x2, ki_at_stick x2, ki_rifle x5 | tags all 44 45 hero | units/jap/vehicles_all.set:141
-{"ki_gata_koho_hero(jap)" "Ki-gata Koho"}
+{"ki_gata_koho_hero(jap)" "Ki-Gata Koho"}
 ; -- button hero, group h12222 --
 ; [new] card "rikugun_shosho_hero(jap)" cost 3 lvl 1 | soldiers super_officer x4 | tags all 44 45 hero officer super_officer | units/jap/vehicles_all.set:143
-{"rikugun_shosho_hero(jap)" "Rikugun-shōshō"}
+{"rikugun_shosho_hero(jap)" "Rikugun-Shōshō"}
 ; -- button hero, group h1 --
 ; [new] card "ss_bo_gata_flame_tank_hero(jap)" cost 2 lvl 1 | soldiers tankman x3, tankman2 | vehicles ss-d | tags all 44 45 hero | units/jap/vehicles_all.set:145 | copy of ss-d (with crew)
 {"ss_bo_gata_flame_tank_hero(jap)" "SS-Bo-Gata Flame Tank"}
 ; -- button hero, group h2 --
 ; [new] card "imperial_guard_defensive_squad_hero(jap)" cost 3 lvl 1 | soldiers elite_ig1h x6, 3002, jap_kanoeshidan_mg x3, jap_kanoeshidan_type100_44 x2, jap_kanoeshidan_at x2, jap_kanoeshidan_type99rifle x2 | tags infantry all 44 45 hero | units/jap/vehicles_all.set:147
-{"imperial_guard_defensive_squad_hero(jap)" "Imperial Guard defensive squad"}
+{"imperial_guard_defensive_squad_hero(jap)" "Imperial Guard Defensive Squad"}
 ; -- button hero, group h4 --
 ; [new] card "type_97_mortar_hero(jap)" cost 4 lvl 1 | soldiers vehicle_supporter x2, tankman2 | vehicles type_97_150mm | tags all hero 42 43 44 45 mortar | units/jap/vehicles_all.set:149 | copy of type_97_150mm (with crew)
 {"type_97_mortar_hero(jap)" "Type 97 Mortar"}
@@ -103,10 +103,10 @@
 {"elite_200mm_rocket_hero(jap)" "Elite 200mm Rocket"}
 ; -- button hero, group h10 --
 ; [new] card "chi_ri_with_experimental_ammo_hero(jap)" cost 8 lvl 1 | soldiers tankman x4, tankman2 | vehicles chi-ri_2 | tags all hero 44 45 | units/jap/vehicles_all.set:160 | copy of chi-ri_2 (with crew)
-{"chi_ri_with_experimental_ammo_hero(jap)" "Chi-Ri with experimental ammo"}
+{"chi_ri_with_experimental_ammo_hero(jap)" "Chi-Ri With Experimental Ammo"}
 ; -- button hero, group h5 --
 ; [new] card "2x_elite_type_4_75mm_aa_gun_crews_hero(jap)" cost 10 lvl 1 | soldiers jap_elite_vehicle_supporter x8 | vehicles ss-ki x2, type4_75mm_elite x2 | tags all hero 44 45 | units/jap/vehicles_all.set:162
-{"2x_elite_type_4_75mm_aa_gun_crews_hero(jap)" "2x Elite Type 4 75mm AA gun crews"}
+{"2x_elite_type_4_75mm_aa_gun_crews_hero(jap)" "2x Elite Type 4 75mm AA Gun Crews"}
 ; -- button hero, group h9 --
 ; [new] card "ho_ri_1_hero(jap)" cost 12 lvl 1 | soldiers tankman x3, tankman2 | vehicles ho-ri_1 | tags all hero 44 45 sheavy | units/jap/vehicles_all.set:164 | copy of ho-ri_1 (with crew)
 {"ho_ri_1_hero(jap)" "Ho-Ri 1"}

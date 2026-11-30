@@ -35,6 +35,7 @@ hidden and not repairable, fatigue from small rounds too, per-slab wear with sem
    only); 0.5-0.75 light wear by a synced chance; 0.75-1.0 heavy wear plus spall; r >= 1 defeat. PROPOSAL.
 4. Pool: one hidden ladder per vehicle HALF (front / back) per component (hull, turret), 10 steps, never repaired.
    On AS64 one small engine change passes the real face to the script and the same data becomes per face.
+   > superseded by Part 3, P3.2 item 1: one pool per half (front / rear), not per component (owner 15.1).
 5. Thresholds are generated per unit by a tool (`safetygen`, a sister of `blastscale`) from the armour macro
    arguments the mod already has: 285 armoured defs carry 143 distinct mm sets (102-130 distinct rung sets), so
    hand classes cannot hold it; one shared rung table plus spawn tags per unit can.
@@ -44,10 +45,12 @@ hidden and not repairable, fatigue from small rounds too, per-slab wear with sem
    suspension, hull structure.
 7. Crew bail: a "bad spot" score from lost mobility, lost firepower, fire, casualties and structure wear; veterancy
    cannot be read by script (no condition, eIA_If.cpp:189-1161), so it moves only by unit tags or by an AS64 addition.
+   > superseded by Part 3, P3.2 item 5: no bail score; bail as RobZ does it today (owner 15.5).
 8. Spalling: only on NON-penetrating hits (today the rows also fire on penetrations, F18 below), driven by the same
    r bands; outputs are crew seats and modules near the hit face first, one wear step second.
 9. Order: fix the five blocking faults of the old script, build `safetygen`, ship the data-only version (both
    games), then the AS64 face change. Not run in the game; eleven range tests in section 8.
+   > superseded by Part 3, P3.2 item 9: no AS64 engine step is planned (owner: no engine work for now).
 
 
 ## 1. The starting frame, checked
@@ -220,6 +223,7 @@ not passed), any pierce ratio, crew veterancy.
 | E3 engine: face thickness or ratio | condition `blast_ratio <r>` (E against E_def of the hit face computed in the engine) | small, but moves the physics into the exe | AS64 only, mod split |
 
 Recommendation: D1 + D2 now (shared by both games), E1 as the AS64 upgrade because it keeps one data set.
+> superseded by Part 3, P3.2 item 9: E1 is not planned; it stays idea 5 of robz-as64-engine-ideas.md.
 Fallback: D1 alone (per component) if the half split proves noisy on the range. E2 / E3 not now: they split the mod.
 
 
@@ -307,6 +311,7 @@ repaired", any arithmetic on energy, knowing the hit face in a blast (AS2).
   wait for structural failure.
 
 ### 6.2 Rule (PROPOSAL; unary tag score, checked after every change)
+> superseded by Part 3, P3.2 item 5: this score is dropped; bail as RobZ does it today (owner 15.5).
 
 | state                                                       | points |
 |-------------------------------------------------------------|--------|
@@ -392,6 +397,7 @@ Test range (E:\RobZ Realism\robz blast test range\), tag dump after each shot [a
 5. ten 75 mm hits on a T-34 side: pool count against the expected ~4-6 steps.
 6. repair truck on a vehicle with a destroyed gun_breech and pool 7: part stays destroyed, pool stays.
 7. bail score: immobile plus a hit within 10 s; fire; two casualties; AI against player.
+   > superseded by Part 3, P3.2 item 5: no bail score; test today's bail only.
 8. spall on a non-penetrating 122 mm against a penetrating one: rows fire only in the first case.
 9. canister burst next to a carrier: no wear.
 10. open-top Wespe and a closed StuG under the same barrage.
@@ -406,6 +412,7 @@ Test range (E:\RobZ Realism\robz blast test range\), tag dump after each shot [a
 | data-only       | pools per component per half (D1 + D2)                                     | AS2 and AS64 |
 | AS64 upgrade    | E1 real face (same data, side branches come alive)                          | AS64 exe |
 | later, optional | E2 engine fatigue value, E3 ratio condition, `crew_rank` condition          | AS64, mod split |
+> superseded by Part 3, P3.2 items 1, 5, 9: one pool per half, no bail score, no AS64 upgrade step.
 
 Build order:
 1. Repair the five blocking faults (lock, register leak, add-N typos, empty register) only if the old system must
@@ -413,8 +420,10 @@ Build order:
 2. `safetygen` in tools/ (rules, fixture with seeded defects, test/run.sh), MCP tool and the `mow-robz` sub-file.
 3. Pool include + rung table; range tests 1-5.
 4. Modules (permanent rules of 5.1), bail score; tests 6-7, 10.
+   > superseded by Part 3, P3.2 item 5: modules without a bail score; build order in Part 4.
 5. Spall rework (F18, F19); test 8-9, 11.
 6. AS64 E1 change in edamageblastwave.cpp / eIA_If.cpp; per-face tests on AS64.
+   > superseded by Part 3, P3.2 item 9: no engine step (owner); build order in Part 4 P4.2.
 
 Owner decisions (recommendation first):
 
@@ -430,6 +439,7 @@ Owner decisions (recommendation first):
 | S8 | Bail temporary (re-board) unless the pool is full?                | yes |
 | S9 | Player vehicles bail only on fire, pool full or one man left?      | yes |
 | S10| Towed guns and mortars in the pool (small table)?                  | later; first tanks and btr |
+> superseded by Part 3, P3.1: S1 one pool per half (15.1); S6 no engine work (owner); S10 "no" (15.6).
 
 
 ## 10. Sources
@@ -546,6 +556,7 @@ Until the injury system is built, today's no-roll HE seat kills and the after-pe
 |      |        | per 20 s                |                          |                         |                       |
 | B6   | 10     | out of action: the seat | out of action: seat off  | out of action: seat off | out of action         |
 |      |        | is switched off         |                          |                         |                       |
+> superseded by Part 3, P3.2 item 5: the "bail score" entries of this table are dropped (owner 15.5).
 
 Routes: movement mode by `movement_limit`, stalls by `chassis_work 0`, reload by `weapon_work` 0 / delay / 1 on
 `fire "<gun>"` [T], turret stop by `ik_enable`, commander by the com_mode tags [V eIA_Actor.cpp:871-967]. All
@@ -565,6 +576,8 @@ Old shares map onto steps: L to +2-4, S to +5-7, K to +8-10, so a man the old ro
 Repeated hits add up: two +5 events put a man at 10.
 
 Mapping onto data (tags only; the flag table is full, R1):
+Flag table now (2026-11-29, after W5, BALANCE 0zzd): 120 of 128 (check: ialint <mod> --game <AS2 install>; it warns at
+126-127 and fails at 128); mod-only ialint STATS 95 flag names, 6 able names.
 - On the man: one tag per level, `wnd_1` .. `wnd_10`, exactly one at a time. Adding n steps calls a define `inj_step`
   n times; each call is one else-if ladder that swaps `wnd_k` for `wnd_k+1` and stops at `wnd_10`.
 - On the vehicle: one mirror tag per role and band, `inj_<role>_b1` .. `_b6` (effects follow the band, not the
@@ -637,12 +650,15 @@ S that later dies amounts to.
 
 - Bail score (Part 1 section 6, casualty events per R9): stun +0, B1 0, B2-B3 +1, B4-B5 +2, B6 (level 10) +3.
   Events, not empty seats; a kill by the old paths stays +3.
+  > superseded by Part 3, P3.2 item 5: no bail score (owner 15.5); the display and bot lines stay.
 - Display: `damage_report "crew" "<role> wounded"` (B2-B3), "badly wounded" (B4-B5), "out of action" (B6); the crew
   view cannot show it (only stunned).
 - Bots: no bot API reads tags (R12), but every effect above is an engine effect (movement mode, weapon work), so
   bots feel the injury the same way. One bail rule for players and bots (R13).
 - State: tags only (flag table 127 of 128, R1). One swapped tag per level (`wnd_1` .. `wnd_10`), one mirror per
   role and band.
+  Flag table now (2026-11-29, after W5, BALANCE 0zzd): 120 of 128 (check: ialint <mod> --game <AS2 install>; it warns at
+  126-127 and fails at 128); mod-only ialint STATS 95 flag names, 6 able names.
 
 PROPOSAL A1: option I-b, ten levels in six bands (DECIDED Q2), no kill by the system, effects through
 movement_limit / weapon_work / com_mode / crew_enable, the end only on replacement, seat-held fallback (DECIDED Q3).
@@ -760,6 +776,7 @@ each row is a [T] item for the stowage sheet):
 |          | system [K high on the fitting, N on how often it worked]; ammunition, not petrol, was the main cause of   |
 |          | Sherman fires [K medium]                                                                                  |
 | defect   | today's `_burn` call is commented out (tank.inc:621-625): this row restores an engine fire                |
+> superseded by Part 3, P3.2 items 4-5: no bail score; an engine fire stays a chance (owner 15.4, 15.5).
 
 ### A2.4 Electrical fire
 
@@ -771,6 +788,7 @@ each row is a [T] item for the stowage sheet):
 |         | 2; unsupported, no review source [N]                                                                       |
 | outcome | 70 % put out in 10 s by the crew (no bail, score +1); else it spreads as a fighting-compartment fire,      |
 |         | which can then reach the racks by the zone rule                                                            |
+> superseded by Part 3, P3.2 item 5: no bail score (owner 15.5).
 
 DECIDED Q8, owner 2026-11-29: "yes". The small chance stays, marked unsupported.
 
@@ -837,6 +855,7 @@ explosives in the vehicle." What exists:
 |                                      | total, radius by an amount table [V   |                                       |
 |                                      | dummy.inc:873-884,                    |                                       |
 |                                      | eIA_GameEntity.cpp:1074-1115]         |                                       |
+> superseded by Part 3, P3.4 item 6: the class blasts are c4 3 / 5 / 10 / 15, not c4 5; spec 13.4.
 
 What counts: every item with a blastwave layer: HE, APHE filler layer, HEAT, rockets, grenades, mines, charges in the
 vehicle's inventory. What does not: solid shot, smoke and other rounds without a blastwave, empty racks, rounds
@@ -864,6 +883,7 @@ Where it falls short for the new design, and the smallest change:
 | scripted blastwaves are off the v2 profile and skip the  | every cook-off blast goes through blastscale, or is       |
 | guards (R10: a burning neighbour gives contact-grade     | capped at E 3.5 outside the core radius                   |
 | wear at 6 m)                                             |                                                           |
+> superseded by Part 3, P3.1 (15.9): script blasts move onto the curve; list in spec 13.4.
 
 ### A2.7 Edge cases (owner: "Add more edge cases to this")
 
@@ -1006,6 +1026,11 @@ rings: R1 1.15-1.6 r_k, R2 1.6-2.2 r_k, R3 2.2-3.0 r_k, each cut at 30 m (R16)
 floor (QF1): M_c < 0.5 kg no carrier; 0.5-2 kg R1 only; 2 kg and up R1-R3
 chance per man per ring: R1 0.26, R2 0.14, R3 0.07 (0.5 x (r_k / R)^2 at the ring middle), same for every round
 ```
+> superseded by Part 3, P3.1 (15.8): r_k = Q x 4.24 x M_c^0.35 (robz-blast-redesign-spec.md 13.1).
+> Corrected 2026-11-29, owner: "the amount of metal should make the chance of damage/kill rings larger. The overall kill
+> range was supposed to stay about the same as when filler was just being factored in". The metal figure is the reach of
+> the chance rings, not the kill radius; the blast rework waits for the owner's choice of option (robz-open-items.md
+> N-42).
 
 What M_c sets, plainly:
 - Number of effective fragments: in proportion to M_c (more metal, more fragments) [I, Mott-type rule].
@@ -1241,6 +1266,7 @@ front 100 mm 0.28 / 0.24, side 45 mm 0.62 / 0.54; on line of sight the glacis gi
 - Guard 2, repeated HE wears a tank down: expected hits to step 8 at c 32: 75 mm on the Panther front (F2, p 0.15
   per hit plus fittings) about 50 hits, at F3 about 27; 105 mm US on a Tiger II front (F1, p 0.05) about 160.
   The pool is per component per half (S1), so the hits must land on the same half.
+  > superseded by Part 3, P3.2 item 1: one pool per half for the whole vehicle (owner 15.1).
 - Build: rate direct HE hits in `bullet_hit`, which has the shell class tag, the real face and the volume on AS2
   and AS64. The generator (A3 step 10) writes per unit and face which HE class falls in which band. A one-tick
   direct-hit tag (0.05 s) on every HE class from 75 mm up makes the blast path skip that tick (no double count);
@@ -1272,6 +1298,7 @@ Tag-capture construction (spall C1, C8, C9, C34; K6, K7):
 | 3    | `{delay 0}`  | if `sp_pend` still there: roll from the tags, then clear all `sp_*`                            |
 | 4    | lodged burst | its own state: heavy band once, no second internal roll                                        |
 | skip |              | `shell_shattered`, ricochet, canister, bullet classes; failed HEAT gives no spall (K18)        |
+> decided in Part 3, P3.2 item 7 (owner 14.2): step 4 is built as Part 4 W4.
 
 Outputs: one seat per event, stun 0.60 / L 0.15 / S 0.10 / K 0.15 into A1 (unsupported); brittle plate x 1.4, tough
 x 0.8 (`cast` tag, A3 step 9); d/t weight; +0.1 per pool step; the spall KO is dropped (F19). Bands: engine
@@ -1407,8 +1434,11 @@ the fragment system, it applied it all he based directly on their mass - filler"
 Still open, one line each:
 - Finding 5 (scripts that cannot work): fixed only where A1-A9 use them (A6 delay, R2 latch).
 - Finding 6 (flag table 127 of 128): a hard limit; everything here is tags.
+  Flag table now (2026-11-29, after W5, BALANCE 0zzd): 120 of 128 (check: ialint <mod> --game <AS2 install>; it warns at
+  126-127 and fails at 128); mod-only ialint STATS 95 flag names, 6 able names.
 - Finding 10 (structures D8, C17, C18): untouched.
 - S1, S6, S10, D10-D13: untouched.
+> superseded by Part 3, P3.1: S1, S6, S10 answered (15.1, no engine work, 15.6); D10 by 15.7, D11 by 15.8.
 
 ### A8.3 Questions for the owner (after the answers of 2026-11-29)
 
@@ -1625,5 +1655,455 @@ Alerts: OP_* rows in A7. PROPOSAL A9: one exposure scale E0-E4, pressure by the 
 the main cause, one roll per burst. Engine limits that forced choices: board events go to the man, so E2 is a timed
 tag; rim rays [T] and no fuze (air bursts only by chance in trees, Q9), so fragments are a chance on the vehicle's
 blast_hit, not a trace. Re-boarding by anyone while not dead is today's behaviour (Q10).
+
+Not run in the game.
+
+# Part 3: the owner's answers of 2026-11-29 (batch 2) and what they change
+
+Written 2026-11-29 (wave 9, notes job). Part 3 wins over Parts 1 and 2 where they differ. Source of the answers:
+robz-open-items.md N-27 (letters i, k to v) and N-28, and the stage 1 rules of the safety rework. Script lines
+are cited against a snapshot of the mod taken 2026-11-29 20:52 (tank.inc 5112 lines then, md5
+e0786e603c9d65169ccbee1f124c19be; other jobs are writing tank.inc, it had 5174 lines at 21:00). Each line number
+comes with its handler name: the build finds the place by the handler text, not by the number.
+Not run in the game.
+
+## P3.1 The answers, and what each replaces
+
+| ref  | owner's words                                      | replaces (part, section, line as read)                   |
+|------|----------------------------------------------------|----------------------------------------------------------|
+| 14.1 | "no keep double damage"                            | nothing removed: a shot through two volumes counts       |
+|      |                                                    | twice; no once-per-shot tag is added (Part 1 7.4 stays   |
+|      |                                                    | as a note only)                                          |
+| 14.2 | "sure"                                             | A6 step 4 (:1273) is decided: a shell that bursts inside |
+|      |                                                    | the plate gets its own state, one roll of the heavy band |
+| 14.4 | "yes"                                              | the wall ladder: spec 4.1 table and 3.1 fixed points     |
+|      |                                                    | (spec 13)                                                |
+| 14.5 | "yes"                                              | bunkers split in three classes (spec 13.3)               |
+| 15.1 | "one per half"                                     | Part 1 0 item 4 (:36), S1 (:423, "per component per half |
+|      |                                                    | (4)"), A5.3 guard 2 (:1243): ONE pool per half, 2 per    |
+|      |                                                    | vehicle                                                  |
+| 15.2 | "It should be treated as dead"                     | the KO of the pool and of today's counters becomes an    |
+|      |                                                    | engine kill of the body (`mp_destroy`), not a tag only   |
+| 15.3 | "yes"                                              | module breaks and bail-outs go into the damage report;   |
+|      |                                                    | the pool stays hidden (Part 1 S2 :424 was already this)  |
+| 15.4 | "yes"                                              | Part 1 5.1 list: permanent parts as proposed, with the   |
+|      |                                                    | exceptions of P3.2 item 4                                |
+| 15.5 | "bail as they already do in robz"                  | Part 1 0 item 7 (:45), 6.2 (:309-330), test 7 (:394), 9  |
+|      |                                                    | step 4 (:415); A1.3 B2 / B5 "bail score" (:540, :545);   |
+|      |                                                    | A1.6 (:638); A2.3 (:757), A2.4 (:772): no bail score at  |
+|      |                                                    | all                                                      |
+| 15.6 | "no"                                               | Part 1 S10 (:432, "later"): towed guns and mortars are   |
+|      |                                                    | out of the pool system for good                          |
+| 15.7 | "us tests in cold war"                             | spec 12.3 source line (:789): the Mk 82 / Mk 84 miss     |
+|      |                                                    | table is the owner's figure from US Cold War tests; no   |
+|      |                                                    | document at hand                                         |
+| 15.8 | "go with 0.35"                                     | A4.1 r_k line (:1004); spec 0 (:28), 12.2 (:727), D11    |
+|      |                                                    | (:691)                                                   |
+| 15.9 | "move them in to the curve and sjust where needed" | A2.6 explosion rows (:826, :856) and every hand-written  |
+|      |                                                    | big blast or script blast wave (spec 13.4 lists them)    |
+| -    | "Add to notes no writing engine work for now."     | Part 1 0 item 9 (:49), 4.2 (:222, E1), 9 step 6 (:417),  |
+|      |                                                    | S6 (:428): no AS64 engine step is planned. The face      |
+|      |                                                    | change is already idea 5 of robz-as64-engine-ideas.md;   |
+|      |                                                    | nothing is added                                         |
+
+## P3.2 The design on one screen (scripts and data only, both games)
+
+1. POOL. One hidden ladder per vehicle half: FRONT and REAR. Hull, turret and engine hits all feed the half the
+   blast came from (`hit_side` front / back, the only two sides the engine gives in a blast, F1). 10 rungs per
+   half, never repaired, rung thresholds per unit from `safetygen`. Not on towed guns, mortars or soft vehicles.
+2. KO = DEAD. Rung 10 of either half: damage report "Knocked Out" (red, as today), crew out as today
+   (`crew_emit`), then `{call "mp_destroy"}` (tank/general_scripts_defines.inc near :1187: components body
+   break, stat_break, components body destroy). The engine then counts the vehicle dead, so bots stop firing at
+   it [I from the define, T]. The same call goes into today's two tag-only KOs (P3.4 items 1 and 2).
+3. REPORTS. Every module break and every bail-out writes one damage report line (the owner's red text style).
+   The pool is never shown: no rung, no per cent.
+4. PARTS THAT STAY BROKEN (Part 1 5.1, 15.4): gun barrel / recoil, sight, turret ring, final drive and
+   transmission, engine, torsion-bar suspension, hull structure: `components X destroy`, never field-repaired.
+   Exceptions as decided: periscope heads and vision visors stay repairable; an ammunition fire is a knock-out
+   (KO = dead, item 2); an engine fire is a chance (A2.3 odds without the bail score). Track links, road
+   wheels, antenna and radio stay repairable as Part 1 said.
+5. BAIL. Today's RobZ bail stays as it is: combat_capable_check.inc "Early Bailing" at 10_dam and the counter
+   rows that call `crew_emit`. No bail score, no new bail rule, no veterancy line. The 6.2 table, the A1.3 score
+   column, the A1.6 score bullet and the A2 score numbers are dropped.
+6. OUT OF SCOPE. Towed guns and mortars: no pool, no rungs, no module rules. They keep today's scripts.
+7. BURST INSIDE THE PLATE (14.2). A shell that gets into the plate and bursts there (no `pierce` event, A6) has
+   its own state: one roll of the heavy band (A5 band H) on the struck half; no spall roll and no blast-wound
+   roll on top. Built as package 4 of Part 4.
+8. DOUBLE COUNTING STAYS (14.1). A round that passes two volumes counts in both; no once-per-shot tag.
+9. NO ENGINE STEP. All of the above is scripts and data. Per-face pools wait on idea 5 of the engine ideas note.
+
+## P3.3 What did not change
+
+- Part 2 A1 (injuries, 10 levels, the system never kills), A2 fire causes and the load-driven explosion size,
+  A3 armour data path, A4 fragment ring by dummy entity (now with exponent 0.35), A5 HE against thick armour
+  (c 32), A6 spall on non-penetrating hits only, A9 open tops and hatches.
+- Ranges: nothing in this work changes a range.
+
+## P3.4 Facts read for this part [V read in the snapshot unless tagged]
+
+1. tank.inc :43-62, `{on "delay_tag"` branch "cumulative_damage_blast_to_armor": the blast-counter KO writes
+   "Knocked Out From Armor Fatigue", sets able select 0 and able repaired 0, notify_break, tags add "destroyed",
+   crew_emit. No `mp_destroy`: the vehicle is not dead to the engine [V read, I effect, T].
+2. tank/safeties/combat_capable_check.inc :1-21 "cumulative_damage_knockout": the same tag-only KO.
+3. `mp_destroy` is already called at tank.inc :477, :961, :1579 and vehicle.inc :1107.
+4. tank.inc :20-64 includes damage_counter_blast_add1..10 and combat_capable_check_blast; :66-74 include
+   penetration_safety, damage_counter, combat_capable_check, blast_safety, contact_safety (0 lines, empty) and
+   general_scripts_defines.
+5. tank/safeties/blast_safety.inc, 3089 lines: volumes body :3, turret :1030, engine :2057; sides front / back /
+   left / right / top, of which left, right and top never fire from a blast (F1). Locks `blasted_<vol>_<side>`
+   are set and never removed (F2). Ring guard `min_energy 0.0002`, alert robz_ring_guard_sourced at :3085.
+6. The tank explosion blasts are fixed per class, not one c4 5 (A2.6 :826 holds for light tanks only): armored
+   car c4 3, light c4 5, medium c4 10, heavy c4 15 (tank.inc `_explosion` handlers :2121, :2251, :2397, :2562),
+   each with a c4 2 layer picked by the load. Spec section 13.4 lists every such place.
+
+Not run in the game.
+
+# Part 4: build sheet (stage 2 work packages)
+
+Written 2026-11-29 (wave 9, notes job). For separate build jobs. Not run in the game.
+
+Rules that hold for every package:
+- Paths are under the mod's `resource\` folder (E:\RobZ Realism\robz realism mod 1.31.0\resource) unless they
+  start with `tools/` (C:\dev\as64\src) or `notes/` (E:\RobZ Realism\notes). NEW = the file does not exist today.
+- Script lines are from the 2026-11-29 20:52 snapshot (P3 head). Find each place by its handler text.
+- Tags only: the script flag table is at 127 of 128 names, so no package adds a flag name. Tag counts below are
+  new tag NAMES (a name used on many units counts once) [I, estimates until written].
+  Flag table now (2026-11-29, after W5, BALANCE 0zzd): 120 of 128 (check: ialint <mod> --game <AS2 install>; it warns at
+  126-127 and fails at 128); mod-only ialint STATS 95 flag names, 6 able names.
+- Alerts follow robz-script-alerts.md: `{con "ROBZ-ALERT robz_<name>: <sentence>, in <file> <handler>"}`, one
+  dated comment, one row in section 6.1 (run-time) or 6.2 (static) of that note, cost at most one test or one
+  timer on the normal path. The A7 names (upper case, Part 2) map to this scheme: INJ_ -> robz_injury_,
+  FIRE_ -> robz_fire_, ARM_ -> robz_armour_, HEW_ -> robz_hew_, SPALL_ -> robz_spall_, FRAG_ -> robz_frag_,
+  OP_ -> robz_open_; the rest lower case (INJ_NO_OCCUPANT -> robz_injury_no_occupant).
+- Static proof for every script package: `mow_script_lint` / tools/ialint on the changed files (0 new errors),
+  `mow_script_check`, and the ialint flag table still at 127 or less. Text files stay CRLF; cp1251 comment bytes
+  kept.
+  Flag table now (2026-11-29, after W5, BALANCE 0zzd): 120 of 128 (check: ialint <mod> --game <AS2 install>; it warns at
+  126-127 and fails at 128); mod-only ialint STATS 95 flag names, 6 able names.
+- Every change line in RobZ notes: CHANGES.md and BALANCE.md at the git root, plus robz-open-items.md (main
+  session).
+
+## P4.1 The packages
+
+### W1. Old blast counters off, and what is dead already
+
+- Player sees: no more "Knocked Out From Armor Fatigue" from the old blast counter; blasts no longer stack the
+  old 1_dam_b .. 22_dam_b steps. Until W2 lands a vehicle takes no blast wear beyond the engine's own.
+- Writes: set/interaction_entity/tank.inc (`{on "delay_tag"` :20-64: drop the includes of
+  tank/safeties/damage_counter_blast_add1..10.inc and combat_capable_check_blast.inc; :66-74 drop the
+  blast_safety.inc and contact_safety.inc includes). The 12 files in tank/safeties (blast_add1..10,
+  combat_capable_check_blast.inc, blast_safety.inc) are left on disk, unreferenced, with a header line
+  "retired 2026-11-29, see notes/robz-safety-redesign-plan.md Part 4 W1" (keeps the history; delete later).
+  1 file changed, 12 headers.
+- Dead already (nothing to do but note it): damage_counter_blast_add7.inc is never called; the checks for
+  0_dam_b and 22_dam_b in combat_capable_check_blast.inc :631 / :677 test tags nothing adds; the left / right /
+  top branches of blast_safety.inc (F1); contact_safety.inc is empty.
+- Reads: tank.inc, tank/safeties/*.inc.
+- Needs first: nothing. MUST ship in the same release as W2 (or W2 ships first), else blasts wear nothing.
+- Alerts: none added. Retire in robz-script-alerts.md 6.1: the blast half of robz_damage_counter_no_row and of
+  robz_damage_check_no_total (status "retired" for the blast files); robz_ring_guard_sourced keeps its other 7
+  places and loses the blast_safety one.
+- Tags: 0 new; frees the 22 `N_dam_b` tags and the `blasted_<vol>_<side>` locks.
+- Static proof: no `damage_counter_blast_add` or `blast_safety` include left in tank.inc; tank.inc still parses.
+- Game tests: plan 8 test 1 (blast reaches hull and turret, no old KO report); test 9 (canister: no wear).
+
+### W2. Pool include and rung table, one per half, KO = dead
+
+- Player sees: HE wear builds up unseen; a vehicle worn through on one half is knocked out and DEAD (burning
+  wreck rules of the engine, bots stop shooting it [T]).
+- Writes: NEW set/interaction_entity/tank/safeties/safety_pool.inc (the `{on blast_hit}` feed: half from
+  `hit_side`, band from the r bands of A5, rung steps up, rung 10 = KO); NEW
+  NEW set/interaction_entity/tank/safeties/safety_rungs.inc (the shared rung table, from `safetygen`);
+  set/interaction_entity/tank.inc (one include line where blast_safety.inc was; add `{call "mp_destroy"}` after
+  `crew_emit` in the two tag-only KOs: tank.inc `{on "delay_tag"` "cumulative_damage_blast_to_armor" :43-62 if
+  W1 keeps it, and tank/safeties/combat_capable_check.inc :1-21 "cumulative_damage_knockout").
+  2 NEW, 2 changed.
+- Reads: A5 bands (Part 2), Part 1 3.3, tank/general_scripts_defines.inc `mp_destroy` (near :1187).
+- Needs first: tools `safetygen` (tools/safetygen, being built by stage 1) for the rung table; W13 for the unit tags
+  (until then the pool runs on class tags, a fallback table in safety_rungs.inc).
+- Alerts: robz_pool_half_unknown (hit_side neither front nor back: final `else`, none on the normal path);
+  robz_pool_rung_tag_missing (a tracked armoured unit with no rung tag reached the feed: final `else` of the
+  rung chain); robz_pool_ko_twice (a KO branch ran on a unit already tagged "destroyed": one test per KO).
+- Tags: 20 rung tags (`pf_1`..`pf_10`, `pr_1`..`pr_10`, unary, swapped) + the rung-set tags from safetygen
+  (102-130 sets, Part 1 0 item 5) = about 125-150 names [I]. Tags have no name table limit like flags [I, the
+  flag limit is the only one read].
+- Static proof: safetygen --check on the mod (every armoured def has one rung-set tag; no unit in two sets);
+  no towed gun or mortar def carries a rung tag (15.6).
+- Game tests: plan 8 tests 2-5 (152 mm on Tiger front / Pz IV side, 105 mm ring guard, Mk 82 / Mk 84 stand-ins,
+  ten 75 mm on a T-34 side), test 11 (two clients, tags equal). New: a KO by the pool, then check the engine
+  counts it dead (bots switch target; the unit is not selectable; score shows a kill).
+
+### W3. Module rules with reports
+
+- Player sees: a red damage report line for every broken module and every bail-out; gun barrel, sight, turret
+  ring, final drive / transmission, engine, torsion bar and hull structure stay broken after a repair truck;
+  periscope heads, visors, track links, road wheels, antenna and radio still repair.
+- Writes: NEW set/interaction_entity/tank/safeties/safety_modules.inc (module break rules and report lines);
+  set/interaction_entity/tank.inc (one include; the repair hooks :1447-1471 read, not changed if the permanent
+  parts use `components X destroy`, eRepair.cpp:811). 1 NEW, 1 changed.
+- Reads: Part 1 5.1-5.3, properties/robz/volumes.inc, the volume census of Part 1 5.2.
+- Needs first: W2 (the pool rung decides when a module breaks from wear).
+- Alerts: robz_module_volume_unknown (a module rule asked for a component the unit lacks: final `else`);
+  robz_module_destroyed_repaired (a permanent module is whole again after a repair: one test in the repair
+  hook).
+- Tags: about 8 (`mod_<part>_gone` for the permanent parts that have no engine component) [I].
+- Static proof: every component name in safety_modules.inc exists in at least one vehicle def (census script).
+- Game tests: plan 8 test 6 (repair truck on destroyed gun_breech and pool 7: part stays, pool stays); spec 9
+  test 8 (optics and fuel drum at 5 m from 75 mm).
+
+### W4. The burst-inside-the-plate state
+
+- Player sees: a shell that sticks in the plate and bursts there hurts like one heavy hit: one heavy-band roll,
+  not spall plus blast wounds.
+- Writes: set/interaction_entity/tank/safeties/safety_pool.inc (W2's file, one branch); set/interaction_entity/
+  tank.inc `damage_process_bullet_hit` (:935-1023, the tag capture of A6 step 1). 0 NEW, 2 changed.
+- Reads: A6 (Part 2), A5 band H.
+- Needs first: W2 and W5 (same handler as the spall tag capture).
+- Alerts: robz_hew_lodged_no_half (a lodged burst with no half tag: final `else`).
+- Tags: 1 (`sp_lodged`) [I].
+- Static proof: lint; the lodged branch is reached only when `sp_pend` is still set (A6 step 3 order).
+- Game tests: NEW, not in the old lists: 50 mm HE on a Tiger front at contact, 20 shots: one heavy roll each,
+  no spall roll in the tag dump.
+
+### W5. Spall only on hits that do not penetrate
+
+- Player sees: spall casualties only from hits that did not go through; a penetration no longer rolls spall on
+  top of its own kill odds.
+- Writes: set/interaction_entity/tank.inc `damage_process_bullet_hit` (:935-1023: the armor_spall /
+  turret_armor_spall ladder, its spall rows :1151-1179 and :1203-1207), the A6 tag capture in bullet_hit and
+  pierce, and the `{delay 0}` roll. 0 NEW, 1 changed.
+- Reads: A6, F18, F19.
+- Needs first: nothing; W4 after it. tank.inc is shared: see P4.3.
+- Alerts: robz_spall_pend_stuck, robz_spall_no_class, robz_spall_wrong_volume, robz_spall_after_pierce (A7).
+- Tags: the A6 set: `sp_pend`, `sp_c_<class>` (about 6), `sp_f_<face>` (5), `sp_v_<vol>` (3), `pc_once` = about
+  16 [I]. Frees the flag names of the old ladder (armor_damage, armor_heavydamage, armor_spall, turretarmor_*,
+  armor_hit) if the owner drops its third step (needs the owner, O7).
+- Static proof: no spall row runs before the pierce test; the flag count falls or stays.
+- Game tests: plan 8 test 8 (non-penetrating against penetrating 122 mm); spec 9 test 12 (internal 0.68 vs
+  0.75).
+
+### W6. Crew injuries (A1)
+
+- Player sees: wounded crew work slower (reload, aim, drive) by ten levels; a wound never kills.
+- Writes: NEW set/interaction_entity/tank/safeties/safety_injury.inc; set/interaction_entity/tank.inc (include,
+  the `crew` event rebuild); set/interaction_entity/human.inc (the seat mirror on the man, A1.4). 1 NEW, 2
+  changed.
+- Reads: A1.1-A1.6 (without the bail score bullet of A1.6, 15.5).
+- Needs first: W5 (spall is a main cause and feeds the wound roll).
+- Alerts: robz_injury_no_occupant, robz_injury_level_both, robz_injury_mirror_orphan, robz_injury_rebuild_fail,
+  robz_injury_health_zero, robz_injury_fire_hook_miss, robz_injury_move_limit_stuck,
+  robz_injury_com_forced_out (A7).
+- Tags: `wnd_1`..`wnd_10`, `wnd_l`, `wnd_s`, `inj_<role>_b1` mirrors (about 6 roles) = about 18 [I].
+- Static proof: lint; every role named in the injury table is a seat name of at least one def.
+- Game tests: NEW: spall casualties on a T-34 crew, level read by a tag dump; replace the man, the wound goes.
+
+### W7. Fire (A2)
+
+- Player sees: fires by cause (ammunition by rack zone, engine, electrical); ammunition fire = knock-out and
+  dead; engine fire a chance to put out; the explosion grows with the load carried.
+- Writes: NEW set/interaction_entity/tank/safeties/safety_fire.inc; set/interaction_entity/tank.inc (include;
+  the four class `_explosion` handlers :2121, :2251, :2397, :2562 take their blast from the load, W12 sets the
+  curve); properties/robz/vehicle.inc (stowage class and rack zone tags, if the generator writes them there).
+  1 NEW, 2 changed.
+- Reads: A2.1-A2.7, without the bail score numbers of A2.3 / A2.4 (15.5).
+- Needs first: W2 (KO = dead path), W13 (zone and stowage tags per unit) for the full version.
+- Alerts: the 15 FIRE_ rows of A7 as robz_fire_* (robz_fire_stowage_missing first; drop FIRE_KILL_BEFORE_BAIL's
+  bail-window wording: bail is today's).
+- Tags: zone tags (TB, FR, HF and the rest of A2.2, about 8), stowage 3, `prop_load` steps, fire state 4 =
+  about 20 [I].
+- Static proof: every tracked armoured def has one stowage tag and at least one zone tag (static check
+  robz_static_fire_zone_none).
+- Game tests: plan 8 test 10 (open-top Wespe and closed StuG under one barrage); NEW: 20 pierces into the ready
+  rack of a Sherman, ammunition fire = dead in every case.
+
+### W8. Far fragment ring by dummy entity (A4), exponent 0.35
+
+- Player sees: men farther from a big shell die by chance; small shells reach a little farther than today,
+  very big ones less far (spec 13.1).
+- Writes: set/interaction_entity/dummy.inc (the carrier blocks, beside the canister carriers :469-702, codes
+  kept apart from canister codes); NEW entity/service/slicer/frag_carrier_<class>.def (one per carrier class,
+  about 6); NEW entity/fx/weapon/frag_tail_<class>.def (about 6); set/interaction_entity/human.inc (the ring
+  dispatcher band for fragment codes, next to {on "canister_ring"}); ammo fx lines through `blastscale --write`
+  (set/stuff/shell, set/stuff/reactive, set/stuff/grenade, set/stuff/bombing). about 12 NEW, 2 changed,
+  the ammo family through W10.
+- Reads: A4.1-A4.4, spec 13.1 (0.35), QF1-QF3.
+- Needs first: `blastscale` (tools/blastscale, being built by stage 1); the fragment codes chosen against the 19
+  canister codes.
+- Alerts: robz_frag_code_out_of_band, robz_frag_guard_leak, robz_frag_carrier_lives (one timer per shot),
+  robz_frag_ring_radius_cap, robz_frag_ring_no_man_roll; static robz_static_frag_mc_missing,
+  robz_static_frag_mc_not_positive, robz_static_frag_class_unknown, robz_static_frag_code_canister_clash.
+- Tags: 0 new on units (the carriers are sourceless blasts; codes are energies, not tags).
+- Static proof: robz_static_canister_code_off_band still 0; no fragment code equals a canister code; every
+  round above M_c 0.5 kg has a carrier class (QF1).
+- Game tests: spec 9 tests 1, 2, 3, 10, 11.
+
+### W9. Open tops and hatches (A9)
+
+- Player sees: crews of open-top vehicles and men turned out get hurt by near bursts and falling fragments.
+- Writes: NEW set/interaction_entity/tank/safeties/safety_open.inc; set/interaction_entity/tank.inc (include;
+  the com_mode duck handler, `blast_hit` near :2249). 1 NEW, 1 changed.
+- Reads: A9.1-A9.6.
+- Needs first: W6 (the roll gives wounds).
+- Alerts: robz_open_state_both, robz_open_state_stuck_door, robz_open_evac_with_crew, robz_open_com_unknown,
+  robz_open_no_class, robz_open_double_roll, robz_open_inside_no_bay, robz_open_dead_vehicle (A7).
+- Tags: exposure states E0-E3 and the door tag = about 5 [I].
+- Static proof: every `armor_open_top` def has an open-bay state tag.
+- Game tests: spec 9 test 6; plan 8 test 10.
+
+### W10. Blast profile through `blastscale --write`
+
+- Player sees: blasts sized by real filler: shells, mortars, rockets first; then charges, mines, grenades.
+- Writes: ammo files in set/stuff/shell, set/stuff/reactive, set/stuff/bombing (first run), then
+  set/stuff/explosive and set/stuff/grenade (second run). 202 files generated (spec 12.2 roster) [V spec].
+  Written only by the tool, with its undo copy.
+- Reads: tools/blastscale rules (NEW), E:\arsenal-tmp\wave1\redesign\rules.tsv seed.
+- Needs first: the owner's choice O6 (how the per-kind factor follows the new exponent); the jobs now writing
+  ammo and gun files are done (the tool writes the same files).
+- Alerts: static only (the tool's own checks; one row in 6.2 per check it adds).
+- Tags: 0.
+- Static proof: `blastscale --check` 0 faults; no `range` key changed (diff shows blast lines only).
+- Game tests: spec 9 tests 1, 2, 3, 7, 9.
+
+### W11. Fixed points and the material ladder (walls, bunkers)
+
+- Player sees: brick and concrete hold against small HE, break to medium and big shells; field bunkers and
+  pillboxes need heavy guns; embrasures are the weak part.
+- Writes: properties/construction_generic.inc (the armor_* classes, spec 13.3 figures; new classes for field
+  bunker, pillbox, embrasure); entity defs in entity/new_entity/beton (bunker_01_*, bunker_win_01/02, tunnel),
+  entity/construction/social/fortification (dot_pz_*), entity/construction/entourage (dot_sandbags) and their
+  x/ ruin stages: each gets its new class name (the sort is O8). 1 changed + about 20-40 defs [I].
+- Reads: spec 4, 13.3; walls.records.md (wave 8).
+- Needs first: W10 (the figures and the new shell energies land together, 14.4 / 14.5).
+- Alerts: static robz_static_wall_class_missing (a fortification def with no armor class of the ladder).
+- Tags: 0.
+- Static proof: every def in the three folders has one ladder class; no class keeps the old figures.
+- Game tests: spec 9 test 4 (panels at 0.5 m steps); NEW: 75 / 105 / 150 mm at a field bunker and a pillbox.
+
+### W12. Hand-written big blasts and script blast waves onto the curve
+
+- Player sees: script explosions (tank cook-offs, fuel barrels, demolition charges, falling shells) sized like
+  the shells and charges they stand for.
+- Writes: set/interaction_entity/tank.inc, cannon.inc, car.inc, vehicle.inc, explosive.inc, railway.inc,
+  human.inc, construction/special.inc, new/tank_sounds.inc (every `blastwave` line of spec 13.4). 9 changed.
+- Reads: spec 13.4 list, the curve from tools/blastscale.
+- Needs first: W10 (the curve in use); W7 for the four class `_explosion` handlers.
+- Alerts: none run-time (fixed numbers); static robz_static_blast_off_curve (a blastwave line in the scripts
+  not on the curve and not in the keep list of spec 13.4).
+- Tags: 0.
+- Static proof: the static check above; the keep list (muzzle blasts, metal-hit blasts, canister rings, nuke).
+- Game tests: spec 9 test 9 (2 kg dynamite); NEW: a heavy tank cook-off, men at 5-30 m.
+
+### W13. Unit tags from `safetygen --write`
+
+- Player sees: nothing by itself; every vehicle gets its own rung set, stowage and zone tags.
+- Writes: vehicle defs (entity/-vehicle/** families; the tool lists them), or one generated include
+  properties/robz/safety_tags.inc (NEW) if the defs take a tag block by include [I, the tool decides].
+  285 armoured defs (Part 1 0 item 5).
+- Reads: tools/safetygen (NEW) output.
+- Needs first: the jobs now writing vehicle defs are done; W2 table format fixed.
+- Alerts: static robz_static_pool_rung_none, robz_static_fire_zone_none.
+- Tags: counted in W2 and W7.
+- Static proof: safetygen --check 0 faults after the write; undo copy present.
+- Game tests: through W2 and W7.
+
+## P4.2 Order and what runs in parallel
+
+| wave | packages              | why this order                                                                   |
+|------|-----------------------|----------------------------------------------------------------------------------|
+| A    | W10 (first run), W5   | W10 is the tool run on ammo files; W5 is tank.inc damage_process_bullet_hit only |
+| B    | W1 + W2 (one release) | the pool replaces the old counters; W13 not needed for the class fallback        |
+| C    | W3, W4, W8            | W3 and W4 after W2; W8 needs only W10's fx lines and dummy.inc                   |
+| D    | W6, W11, W12          | W6 after W5; W11 and W12 after W10                                               |
+| E    | W7, W9, W13           | W7 after W2 and W13 data; W9 after W6; W13 when the def jobs are done            |
+
+Parallel within a wave only where the files differ (P4.3). W10 second run (charges, mines, grenades) can go any
+time after the owner sees the small-round table (O6).
+
+## P4.3 Shared files that force a sequence
+
+| file                                                  | packages touching it         | rule                          |
+|-------------------------------------------------------|------------------------------|-------------------------------|
+| set/interaction_entity/tank.inc                       | W1, W2, W3, W4, W5, W6, W7,  | one job at a time; order W5,  |
+|                                                       | W9, W12                      | W1+W2, W3, W4, W6, W9, W7,    |
+|                                                       |                              | W12                           |
+| set/interaction_entity/human.inc                      | W6, W8, W12                  | W8 (dispatcher), W6 (mirror), |
+|                                                       |                              | W12                           |
+| set/interaction_entity/dummy.inc                      | W8 (W12 reads the inventory  | W8 alone                      |
+|                                                       | box table :1730)             |                               |
+| set/interaction_entity/tank/safeties/blast_safety.inc | W1 (retire)                  | W1 only; nothing else edits   |
+|                                                       |                              | it                            |
+| properties/construction_generic.inc                   | W11                          | W11 alone, after W10          |
+| tank/safeties/safety_pool.inc (NEW)                   | W2, W4                       | W2 then W4                    |
+
+## P4.4 Needs the owner (plain questions; recommendation first)
+
+| #   | question                               | what happens in the game                | recommend                   |
+|-----|----------------------------------------|-----------------------------------------|-----------------------------|
+| O1  | "One per half": two pools for the      | two pools: a turret hit and a hull hit  | two pools (front / rear)    |
+|     | whole vehicle (front and rear, hull    | from the front wear the same pool, KO   |                             |
+|     | and turret share), or front and rear   | comes sooner; four pools: hull and      |                             |
+|     | for the hull and again for the turret? | turret wear apart, KO needs more hits   |                             |
+|     |                                        | on one part                             |                             |
+| O2  | The pierce counter (penetration_safety | keep: penetrations still add their own  | keep                        |
+|     | and damage_counter, the 0_dam ..       | steps and "Early Bailing" stays as RobZ |                             |
+|     | 30_dam steps and the early bail): keep | does it today; fold: one wear total for |                             |
+|     | it beside the new pool, or fold it     | all hits, but the present bail trigger  |                             |
+|     | into the pool?                         | has to be rebuilt                       |                             |
+| O3  | Switch off the old blast counter the   | same day: no gap and no double wear;    | same day                    |
+|     | day the new pool arrives, or earlier?  | old first: a release where HE wears     |                             |
+|     |                                        | nothing but engine damage               |                             |
+| O4  | When a vehicle is knocked out by wear, | bail out: men run out and can fight on  | bail out                    |
+|     | does the crew bail out alive, or die   | (as today); die: no crew left to        |                             |
+|     | with it?                               | recover the wreck                       |                             |
+| O5  | Does "keep double damage" also cover   | yes: a direct HE hit adds its hit step  | no, one count per path pair |
+|     | one shell counted twice by two paths   | and its blast step; no: a one-tick tag  |                             |
+|     | on the same part (its direct hit and   | makes it count once (the two-volume     |                             |
+|     | its own blast)?                        | case still counts twice)                |                             |
+| O6  | With 0.35, should each kind (grenades, | refit: each kind keeps its average      | refit                       |
+|     | autocannon, mortars) be rebalanced so  | reach, big shells shorter, small ones a |                             |
+|     | its average reach stays, or keep       | little longer; hold: an F1 grenade      |                             |
+|     | today's factors?                       | kills to 8.3 m, 20 mm HE to 5.3 m       |                             |
+| O7  | The old armour-hit ladder in tank.inc  | drop: penetrations follow only the new  | drop                        |
+|     | (1st hit report, 2nd body break, 3rd   | rules and flag names are freed; keep: a |                             |
+|     | dead): drop it with the old spall      | third hit on the same vehicle still     |                             |
+|     | rows, or keep it?                      | kills it regardless of armour           |                             |
+| O8  | Which bunker class does each bunker    | a pillbox class on a field bunker makes | the list as sorted          |
+|     | model get (the list in spec 13.3 sorts | it almost proof against field guns; the |                             |
+|     | them by folder)?                       | reverse makes a pillbox fall to a 75 mm |                             |
+| O9  | The Goliath: script blast c4 30 or the | c4 30: smaller than its ammo file; the  | the ammo file               |
+|     | 47 core of its ammo file?              | core: one figure for both               |                             |
+| O10 | Injury level 10: no death (as you      | no death: level 10 is the worst state,  | no death                    |
+|     | said), or death? One open item says    | the man lives; death: the wound can     |                             |
+|     | level 10 can kill.                     | kill at the cap                         |                             |
+| O11 | Shells that shatter on thick armour:   | open since the shatter job; it decides  | settle it before W5         |
+|     | the rule for "thick" is still open.    | whether a shattered shell rolls spall   |                             |
+|     | Settle it before the spall work?       | or not                                  |                             |
+
+## P4.5 Found while reading (snapshot lines)
+
+| where                                                 | what happens                                                 |
+|-------------------------------------------------------|--------------------------------------------------------------|
+| tank.inc :43-62 "cumulative_damage_blast_to_armor"    | KO by tag only, no mp_destroy: not dead to the engine [I, T] |
+| tank/safeties/combat_capable_check.inc :1-21          | the same tag-only KO for the pierce counter                  |
+| tank.inc :72, tank/safeties/contact_safety.inc        | included but empty (0 lines)                                 |
+| tank.inc :33-34, damage_counter_blast_add7.inc        | the add7 branch is never reached; the file is never called   |
+| combat_capable_check_blast.inc :631, :677             | test 0_dam_b and 22_dam_b, which nothing adds                |
+| blast_safety.inc, all `blasted_<vol>_<side>` locks    | set, never removed (F2): a part takes its blast step once    |
+|                                                       | per game                                                     |
+| blast_safety.inc left / right / top blocks            | never run from a blast (F1): about 9 of 15 blocks are dead   |
+| blast_safety.inc class chains, `else "light_tank"`    | a bare string, not `tagged "light_tank"`; what the engine    |
+|                                                       | does with it is [I, T]                                       |
+| tank.inc :935-1023 damage_process_bullet_hit          | the armor_spall ladder uses flag names; its 3rd step calls   |
+|                                                       | mp_destroy on a third hit by class (F19)                     |
+| tank.inc :1151-1179, :1203-1207                       | spall rows roll before the pierce test (F18)                 |
+| tank.inc sound rows `{delay 0.1 {if not "penetrated"` | the delay test already runs in the mod; A6 says such a delay |
+|                                                       | "cannot work" because penetrated is a set flag. Which is     |
+|                                                       | right is [T]                                                 |
+| tank.inc `_explosion` :2121, :2251, :2397, :2562      | c4 3 / 5 / 10 / 15 by class; A2.6 :826 says c4 5 for all     |
+| tank.inc sdkfz303 "explosion" :2762-2764              | Goliath c4 30, not the 47 core of                            |
+|                                                       | set/stuff/reactive/goliath.ammo                              |
+| fortify/damage_counter_fortify.inc                    | a separate copy of the counter; nothing in Part 1-3 covers   |
+|                                                       | fortify                                                      |
+| parts.inc :49 (E:\arsenal-tmp\wave8\walls.records.md) | a dead branch (350), read by the walls job                   |
 
 Not run in the game.

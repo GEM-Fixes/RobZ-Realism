@@ -1,0 +1,12 @@
+; robz_test_pierce: TEST ONLY (blast test range, owner 30.3 "build the test set", 2026-11-29). The stuff of the pierce entity and of the T1
+; carrier. {stuff_detonate} -> eStuffExtender::Detonate fires each {damage} effect at the entity, along its velocity
+; when it is simulated (eIA_Actor.cpp:1150-1158, eEntityStuff.cpp:106-120). One cumulative effect = one jet bullet
+; of distance 15 m (eDamageCumulative.cpp:69-83 reads {distance} m and {damage}).
+{item
+	{tag "robz_test"}
+	{mass 0.1}
+	{damage cumulative
+		{distance 15}
+		{damage 3}
+	}
+}

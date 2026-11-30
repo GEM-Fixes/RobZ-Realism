@@ -1,0 +1,18 @@
+{from "pattern fg"
+	{tag "size_minimum"}
+	{inventory
+		{size 3 1}
+	}
+	; F ladder, blast rework 2026-11-30 (owner: "Begin implementing the now current version of the blast rework";
+	; F-long chosen, owner "A"): flat 0.006 to the core edge c 1.66 m, linear to 0 at 7.48 m.
+	; human.inc reads the kill chance from the energy (one shared table). Round 37 mm.
+	; Listed first so its blast_hit comes before the strong layers of the same burst [I].
+	{damage blastwave
+		{energy 0.006}
+		{area 1.66 7.48}
+	}
+	("fg_minimum_low_f" args 1.9)	; 2026-11-29 (owner: "yes" 21.1, "one ring" 21.2): filler 0.058 kg (MACE bulletjap_37.he2; bulletjap_37.he says 0.1), projectile 0.595 -> metal 0.537 kg (one ring; 0.1 gives 0.495, none) -> 1.59 + 5.34 x 0.058 = 1.90 on the fg_minimum_low line; was 1.8 (set from 0.075)	; was ("fg_minimum_low" args 1.9) (blast rework 2026-11-30)
+	("jap_he" args 0.27)
+	{mass 1.35}	; 2026-11-29 (owner: "3 handle ALL weapon and ammo masses to the best of your ability"): complete round, as bullet37.jap.aphe [I]; was 4
+	{entity "shell_fg_37"}
+}

@@ -1,0 +1,22 @@
+; shrapnel_carrier_75ita.def: invisible carrier of the Italian granata a pallette, 75 mm (75/27) shrapnel round (shrapnel build 2026-11-29).
+; Spawned by the tail fx shrapnel_tail_75ita of the shell; flies the shell's own arc at 100 m/s (script gravity 0.5839; was 3.8928, fixed 2026-11-29)
+; and fires the timed chance rings of its script {"shrapnel_carrier_75ita"} in set/interaction_entity/dummy.inc.
+; Body as canister_carrier_76.def: collider "stuff" (reused, no new collider name; 29 of 32), no props. Behaviour [T].
+{game_entity
+	{extension "/properties/piece.ext"}	; basis bone only, as the other slicer pieces
+	{simulation {able 1} {state 1}}	; rigid body from the spawn on
+	{constrain none}
+	{obstacleID "nothing"}	; no pather obstacle
+	{collider "stuff"}	; as canister_carrier_76: hits walls, sandbags, trees, guns and vehicles, passes men
+	{simulatorId "grenade"}	; swept contacts, as canister_carrier_76
+	{volume "body"
+		{sphere 0.1}
+		{able clear {contact 1} {contact_ground 1}}
+		{bone "basis"}
+		{material "dummy"}
+	}
+	{body
+		{proper body}
+		{permit body}
+	}
+}

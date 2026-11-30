@@ -8,4 +8,4 @@
 {"pz3n_ss" "PzKpfw III Ausf. N"}
 ; -- group e19 --
 ; [new] card "pz6bh_ss" cost 2550 lvl 1 | soldiers tankman x4, tankman2 | vehicles pz6bh_ss | tags sheavy all 44 45 heavy | units/ger_ss/vehicles_44.set:125 | {info pz6bh_ss}
-{"pz6bh_ss" "PzKpfw VI Tiger Ausf. B 'Tiger II Production turret'"}
+{"pz6bh_ss" "PzKpfw VI Tiger Ausf. B 'Tiger II Production Turret'"}

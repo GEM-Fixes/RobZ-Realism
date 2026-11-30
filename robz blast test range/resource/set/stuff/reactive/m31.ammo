@@ -1,0 +1,38 @@
+{bullet
+	{tag "big shell fg size_big"}
+	{tag "shell_maximum"}	; 2026-11-29 (owner: "Rockets are added to the classrrs"): shell_maximum, as the HE shells of 150 mm and up; was no class
+	{inventory
+		{size 6 1}
+		{weight 100}
+	}
+	{mass 94.8}	; 2026-11-29 (owner: "3 handle ALL weapon and ammo masses to the best of your ability"): complete round, GoH 300mm_bm30; was 42
+	{entity "m31_ammo"}
+	{view "m31_ammo"
+		{tail "rocket_smoke" "tail"}
+	}
+	{detonationThickness 1}
+	{applyProjectile}
+	; 2026-11-29 (owner: "adjust to fit cubic"): M-31, 28.9 kg (GoH, Horten; author row); f = (kg/50)^(1/3) = 0.833 from the 28 cm block (50 kg: 40 @3-8, 18 @8-15, 1.2 @25-35, 0.1 @40)
+	; was 23@3-8, 10@8-12, 1.2@15-25, 0.1@30-30; soldier kill radius 20.1 -> 25.1 m (fit 7.97 x kg^(1/3) = 24.5 m)
+	; F ladder, blast rework 2026-11-30 (owner: "Begin implementing the now current version of the blast rework";
+	; F-long chosen, owner "A"): flat 0.006 to the core edge c 12.53 m, linear to 0 at 43.55 m.
+	; human.inc reads the kill chance from the energy (one shared table). Round 203 mm M106 family, nearest family by today T [I].
+	; Listed first so its blast_hit comes before the strong layers of the same burst [I].
+	{damage blastwave
+		{energy 0.006}
+		{area 12.53 43.55}
+	}
+	{damage add blastwave	; anti-tank
+		{energy 33.3}
+		{area 2.5 6.5}
+	}
+	{damage add blastwave	; anti-building
+		{energy 15}
+		{area 6.5 12.5}
+	}
+	{damage add blastwave	; anti-infantry
+		{energy 1.2}
+		{area 21 29}
+	}
+	; flat 0.1 ring cut (blast rework 2026-11-30): the F ladder replaces it
+}

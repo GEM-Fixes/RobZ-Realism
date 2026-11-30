@@ -10,19 +10,19 @@
 ; [new] card "37mm_flak_36_ger2" cost 250 lvl 1 | soldiers vehicle_supporter x2 | vehicles 37mm_flak_36 | tags all 44 45 | units/ger2/vehicles_all.set:31 | copy of 37mm_flak_36 (with crew)
 {"37mm_flak_36_ger2" "37mm FlaK 36"}
 ; [new] card "37mm_flak_36_towed_ger2" cost 325 lvl 1 | soldiers vehicle_supporter x4 | vehicles sdkfz251_1_late, 37mm_flak_36 | tags 44 | units/ger2/vehicles_all.set:32
-{"37mm_flak_36_towed_ger2" "3.7cm Flak 36 w/ Sd.Kfz. 251"}
+{"37mm_flak_36_towed_ger2" "3.7cm Flak 36 W/ SdKfz 251"}
 ; -- button v2, group c10 --
 ; [new] card "how_pak3" cost 545 lvl 1 | soldiers vehicle_supporter x4 | vehicles sdkfz251_1_late, pak40_ger2 | tags all 44 45 cannon heavycan | units/ger2/vehicles_all.set:40
-{"how_pak3" "PaK 40 [Veteran] w/ Sd.Kfz. 251"}
+{"how_pak3" "Veteran PaK 40 W/ SdKfz 251"}
 ; -- button v2, group c11 --
 ; [new] card "flak36a_vet_towed_ger2" cost 990 lvl 1 | soldiers vehicle_supporter x4 | vehicles np_sdkfz8, flak36a_vet | tags artillery all heavy 44 45 | units/ger2/vehicles_all.set:42
-{"flak36a_vet_towed_ger2" "88mm FlaK 36 [Veteran] w/ Sd.Kfz. 8"}
+{"flak36a_vet_towed_ger2" "Veteran 88mm FlaK 36 W/ SdKfz 8"}
 ; -- button v2, group c111 --
 ; [new] card "pak43_vet_towed_ger2" cost 1040 lvl 1 | soldiers vehicle_supporter x4 | vehicles np_sdkfz8, pak43_vet | tags all heavy 44 45 | units/ger2/vehicles_all.set:44
-{"pak43_vet_towed_ger2" "PaK 43 [Veteran] w/ Sd.Kfz. 8"}
+{"pak43_vet_towed_ger2" "Veteran PaK 43 W/ SdKfz 8"}
 ; -- button v22, group c12 --
 ; [new] card "lefh18_towed_ger2" cost 490 lvl 1 | soldiers vehicle_supporter x4 | vehicles np_sdkfz8, lefh18_ger2 | tags all 44 45 artillery | units/ger2/vehicles_all.set:56
-{"lefh18_towed_ger2" "10.5 cm leFH 18 M w/ Sd.Kfz. 8"}
+{"lefh18_towed_ger2" "10.5cm leFH 18 M W/ SdKfz 8"}
 ; -- button v22, group c13 --
 ; [new] card "sfh18_towed_ger2" cost 790 lvl 1 | soldiers vehicle_supporter x4 | vehicles np_sdkfz8, sfh18_ger2 | tags all 44 45 artillery heavyart | units/ger2/vehicles_all.set:58
-{"sfh18_towed_ger2" "15 cm sFH 18 w/ Sd.Kfz. 8"}
+{"sfh18_towed_ger2" "15cm sFH 18 W/ SdKfz 8"}

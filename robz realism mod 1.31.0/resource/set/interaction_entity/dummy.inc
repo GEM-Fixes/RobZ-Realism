@@ -733,6 +733,846 @@
 	}
 }
 
+; shrapnel_carrier_76: Soviet Sh-354, 76 mm (ZiS-3, F-32, F-34, ZiS-5) shrapnel carrier (shrapnel build 2026-11-29, design O1 with the O5 arc). Spawned by the tail fx
+; shrapnel_tail_76; flies at 100 m/s with gravity 0.3182 = 9.81 x 1.5 x (100 / 680)^2, so it keeps the shell's own arc (HE
+; speed 680, params gravity 1.5; was 2.1215 from gravity 10, a build error fixed 2026-11-29) [I, T]. Fixed time fuze: nothing until 0.892 s (burst 89.17 game m = HE range 180 - zone 90.83),
+; then 19 rings of two layers (inner 0.8 w, outer 1.6 w, w = 0.5 + tan 8 deg x m past the burst), raised 1 m (offset 0 0 20: engine units of 1/20 m, fixed 2026-11-29).
+; Each layer is a sourceless blastwave of code E = 0.0001 x (1 + p) inside r0 (r1 = r0 + 0.01 m): human.inc blast_hit
+; -> canister_ring rolls a kill with chance p. Model: E:\arsenal-tmp\wave7\shrapnel\build.js (zone.js) [I/T].
+{"shrapnel_carrier_76"
+	{on spawn
+		{gravity 0.3182}		; the shell's arc at 100 m/s (eIA_GameEntity.cpp:281-300 [V]; the flight [T]); was 2.1215 (fixed 2026-11-29)
+		{delay 1.95	; ALERT robz_shrapnel_carrier_not_deleted 2026-11-29 (shrapnel build 2026-11-29): the carrier deletes itself at 1.450 s; this timer dies with it, so it runs only if the carrier still lives. Alert only
+			{con "ROBZ-ALERT robz_shrapnel_carrier_not_deleted: shrapnel_carrier_76 still alive 1.95 s after its spawn, past its 1.450 s end, in dummy.inc shrapnel_carrier_76 on spawn"}
+		}
+		{delay 0.892		; the burst (fuze time): from here a stop on a wall or the ground is normal
+			{tags add "shr_burst"}	; a tag, not a flag (flag table 127 of 128)
+		}
+		{delay 0.912		; ring 1: 91.2 m game, 2.0 m past the burst = real 6 m
+			{blastwave c4 0.000195 r0 0.62 r1 0.63 offset 0 0 20}	; inner 0.8 w, p 0.95 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.000195 r0 1.25 r1 1.26 offset 0 0 20}	; outer 1.6 w, p 0.95 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 0.919		; ring 2: 91.9 m game, 2.7 m past the burst = real 8 m
+			{blastwave c4 0.000195 r0 0.71 r1 0.72 offset 0 0 20}	; inner 0.8 w, p 0.95 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.000195 r0 1.42 r1 1.43 offset 0 0 20}	; outer 1.6 w, p 0.95 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 0.928		; ring 3: 92.8 m game, 3.6 m past the burst = real 11 m
+			{blastwave c4 0.000195 r0 0.80 r1 0.81 offset 0 0 20}	; inner 0.8 w, p 0.95 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.00019 r0 1.61 r1 1.62 offset 0 0 20}	; outer 1.6 w, p 0.90 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 0.937		; ring 4: 93.7 m game, 4.6 m past the burst = real 14 m
+			{blastwave c4 0.000195 r0 0.91 r1 0.92 offset 0 0 20}	; inner 0.8 w, p 0.95 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.00018 r0 1.83 r1 1.84 offset 0 0 20}	; outer 1.6 w, p 0.80 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 0.948		; ring 5: 94.8 m game, 5.7 m past the burst = real 17 m
+			{blastwave c4 0.000195 r0 1.04 r1 1.05 offset 0 0 20}	; inner 0.8 w, p 0.95 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.000165 r0 2.07 r1 2.08 offset 0 0 20}	; outer 1.6 w, p 0.65 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 0.961		; ring 6: 96.1 m game, 6.9 m past the burst = real 21 m
+			{blastwave c4 0.00019 r0 1.18 r1 1.19 offset 0 0 20}	; inner 0.8 w, p 0.90 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.00015 r0 2.35 r1 2.36 offset 0 0 20}	; outer 1.6 w, p 0.50 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 0.975		; ring 7: 97.5 m game, 8.3 m past the burst = real 25 m
+			{blastwave c4 0.00018 r0 1.34 r1 1.35 offset 0 0 20}	; inner 0.8 w, p 0.80 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.00014 r0 2.67 r1 2.68 offset 0 0 20}	; outer 1.6 w, p 0.40 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 0.991		; ring 8: 99.1 m game, 9.9 m past the burst = real 30 m
+			{blastwave c4 0.000165 r0 1.52 r1 1.53 offset 0 0 20}	; inner 0.8 w, p 0.65 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.00013 r0 3.03 r1 3.04 offset 0 0 20}	; outer 1.6 w, p 0.30 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 1.009		; ring 9: 100.9 m game, 11.7 m past the burst = real 36 m
+			{blastwave c4 0.000155 r0 1.72 r1 1.73 offset 0 0 20}	; inner 0.8 w, p 0.55 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.00012 r0 3.44 r1 3.45 offset 0 0 20}	; outer 1.6 w, p 0.20 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 1.030		; ring 10: 103.0 m game, 13.8 m past the burst = real 42 m
+			{blastwave c4 0.000145 r0 1.95 r1 1.96 offset 0 0 20}	; inner 0.8 w, p 0.45 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.000115 r0 3.90 r1 3.91 offset 0 0 20}	; outer 1.6 w, p 0.15 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 1.053		; ring 11: 105.3 m game, 16.1 m past the burst = real 49 m
+			{blastwave c4 0.000135 r0 2.22 r1 2.23 offset 0 0 20}	; inner 0.8 w, p 0.35 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.00011 r0 4.43 r1 4.44 offset 0 0 20}	; outer 1.6 w, p 0.10 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 1.080		; ring 12: 108.0 m game, 18.8 m past the burst = real 57 m
+			{blastwave c4 0.000125 r0 2.51 r1 2.52 offset 0 0 20}	; inner 0.8 w, p 0.25 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.00011 r0 5.03 r1 5.04 offset 0 0 20}	; outer 1.6 w, p 0.10 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 1.110		; ring 13: 111.0 m game, 21.8 m past the burst = real 66 m
+			{blastwave c4 0.00012 r0 2.85 r1 2.86 offset 0 0 20}	; inner 0.8 w, p 0.20 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.000105 r0 5.71 r1 5.72 offset 0 0 20}	; outer 1.6 w, p 0.05 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 1.144		; ring 14: 114.4 m game, 25.2 m past the burst = real 76 m
+			{blastwave c4 0.000115 r0 3.24 r1 3.25 offset 0 0 20}	; inner 0.8 w, p 0.15 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.000105 r0 6.48 r1 6.49 offset 0 0 20}	; outer 1.6 w, p 0.05 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 1.183		; ring 15: 118.3 m game, 29.1 m past the burst = real 88 m
+			{blastwave c4 0.00011 r0 3.68 r1 3.69 offset 0 0 20}	; inner 0.8 w, p 0.10 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.000105 r0 7.35 r1 7.36 offset 0 0 20}	; outer 1.6 w, p 0.05 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 1.227		; ring 16: 122.7 m game, 33.5 m past the burst = real 102 m
+			{blastwave c4 0.00011 r0 4.17 r1 4.18 offset 0 0 20}	; inner 0.8 w, p 0.10 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.000105 r0 8.34 r1 8.35 offset 0 0 20}	; outer 1.6 w, p 0.05 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 1.277		; ring 17: 127.7 m game, 38.5 m past the burst = real 117 m
+			{blastwave c4 0.000105 r0 4.73 r1 4.74 offset 0 0 20}	; inner 0.8 w, p 0.05 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.000105 r0 9.47 r1 9.48 offset 0 0 20}	; outer 1.6 w, p 0.05 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 1.334		; ring 18: 133.4 m game, 44.2 m past the burst = real 134 m
+			{blastwave c4 0.000105 r0 5.37 r1 5.38 offset 0 0 20}	; inner 0.8 w, p 0.05 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.000105 r0 10.75 r1 10.76 offset 0 0 20}	; outer 1.6 w, p 0.05 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 1.398		; ring 19: 139.8 m game, 50.7 m past the burst = real 153 m
+			{blastwave c4 0.000105 r0 6.10 r1 6.11 offset 0 0 20}	; inner 0.8 w, p 0.05 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.000105 r0 12.20 r1 12.21 offset 0 0 20}	; outer 1.6 w, p 0.05 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 1.450		; last ring + 0.05 s
+			{delete}
+		}
+	}
+	{on contact			; a wall, sandbag, vehicle, gun or tree (collider "stuff"): the rest of the pattern is stopped
+		{if not tagged "shr_burst" {con "ROBZ-ALERT robz_shrapnel_carrier_stopped_before_burst: shrapnel_carrier_76 met a wall, vehicle, gun or tree before its burst at 0.892 s (89.17 m): this shot fired no ring (aimed short of the burst point, or a wall or slope on the line), in dummy.inc shrapnel_carrier_76 on contact"}}	; ALERT 2026-11-29
+		{delete}
+	}
+	{on ground_hit		; the ground at the aim point (the arc ends there) or a slope before it
+		{if not tagged "shr_burst" {con "ROBZ-ALERT robz_shrapnel_carrier_stopped_before_burst: shrapnel_carrier_76 met the ground before its burst at 0.892 s (89.17 m): this shot fired no ring (aimed short of the burst point, or a wall or slope on the line), in dummy.inc shrapnel_carrier_76 on ground_hit"}}	; ALERT 2026-11-29
+		{delete}
+	}
+}
+
+; shrapnel_carrier_76l11: Soviet Sh-354, 76 mm (L-11) shrapnel carrier (shrapnel build 2026-11-29, design O1 with the O5 arc). Spawned by the tail fx
+; shrapnel_tail_76l11; flies at 100 m/s with gravity 0.3891 = 9.81 x 1.5 x (100 / 615)^2, so it keeps the shell's own arc (HE
+; speed 615, params gravity 1.5; was 2.5937 from gravity 10, a build error fixed 2026-11-29) [I, T]. Fixed time fuze: nothing until 0.892 s (burst 89.17 game m = HE range 180 - zone 90.83),
+; then 19 rings of two layers (inner 0.8 w, outer 1.6 w, w = 0.5 + tan 8 deg x m past the burst), raised 1 m (offset 0 0 20: engine units of 1/20 m, fixed 2026-11-29).
+; Each layer is a sourceless blastwave of code E = 0.0001 x (1 + p) inside r0 (r1 = r0 + 0.01 m): human.inc blast_hit
+; -> canister_ring rolls a kill with chance p. Model: E:\arsenal-tmp\wave7\shrapnel\build.js (zone.js) [I/T].
+{"shrapnel_carrier_76l11"
+	{on spawn
+		{gravity 0.3891}		; the shell's arc at 100 m/s (eIA_GameEntity.cpp:281-300 [V]; the flight [T]); was 2.5937 (fixed 2026-11-29)
+		{delay 1.95	; ALERT robz_shrapnel_carrier_not_deleted 2026-11-29 (shrapnel build 2026-11-29): the carrier deletes itself at 1.450 s; this timer dies with it, so it runs only if the carrier still lives. Alert only
+			{con "ROBZ-ALERT robz_shrapnel_carrier_not_deleted: shrapnel_carrier_76l11 still alive 1.95 s after its spawn, past its 1.450 s end, in dummy.inc shrapnel_carrier_76l11 on spawn"}
+		}
+		{delay 0.892		; the burst (fuze time): from here a stop on a wall or the ground is normal
+			{tags add "shr_burst"}	; a tag, not a flag (flag table 127 of 128)
+		}
+		{delay 0.912		; ring 1: 91.2 m game, 2.0 m past the burst = real 6 m
+			{blastwave c4 0.000195 r0 0.62 r1 0.63 offset 0 0 20}	; inner 0.8 w, p 0.95 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.000195 r0 1.25 r1 1.26 offset 0 0 20}	; outer 1.6 w, p 0.95 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 0.919		; ring 2: 91.9 m game, 2.7 m past the burst = real 8 m
+			{blastwave c4 0.000195 r0 0.71 r1 0.72 offset 0 0 20}	; inner 0.8 w, p 0.95 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.000195 r0 1.42 r1 1.43 offset 0 0 20}	; outer 1.6 w, p 0.95 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 0.928		; ring 3: 92.8 m game, 3.6 m past the burst = real 11 m
+			{blastwave c4 0.000195 r0 0.80 r1 0.81 offset 0 0 20}	; inner 0.8 w, p 0.95 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.00019 r0 1.61 r1 1.62 offset 0 0 20}	; outer 1.6 w, p 0.90 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 0.937		; ring 4: 93.7 m game, 4.6 m past the burst = real 14 m
+			{blastwave c4 0.000195 r0 0.91 r1 0.92 offset 0 0 20}	; inner 0.8 w, p 0.95 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.00018 r0 1.83 r1 1.84 offset 0 0 20}	; outer 1.6 w, p 0.80 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 0.948		; ring 5: 94.8 m game, 5.7 m past the burst = real 17 m
+			{blastwave c4 0.000195 r0 1.04 r1 1.05 offset 0 0 20}	; inner 0.8 w, p 0.95 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.000165 r0 2.07 r1 2.08 offset 0 0 20}	; outer 1.6 w, p 0.65 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 0.961		; ring 6: 96.1 m game, 6.9 m past the burst = real 21 m
+			{blastwave c4 0.00019 r0 1.18 r1 1.19 offset 0 0 20}	; inner 0.8 w, p 0.90 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.00015 r0 2.35 r1 2.36 offset 0 0 20}	; outer 1.6 w, p 0.50 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 0.975		; ring 7: 97.5 m game, 8.3 m past the burst = real 25 m
+			{blastwave c4 0.00018 r0 1.34 r1 1.35 offset 0 0 20}	; inner 0.8 w, p 0.80 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.00014 r0 2.67 r1 2.68 offset 0 0 20}	; outer 1.6 w, p 0.40 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 0.991		; ring 8: 99.1 m game, 9.9 m past the burst = real 30 m
+			{blastwave c4 0.000165 r0 1.52 r1 1.53 offset 0 0 20}	; inner 0.8 w, p 0.65 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.00013 r0 3.03 r1 3.04 offset 0 0 20}	; outer 1.6 w, p 0.30 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 1.009		; ring 9: 100.9 m game, 11.7 m past the burst = real 36 m
+			{blastwave c4 0.000155 r0 1.72 r1 1.73 offset 0 0 20}	; inner 0.8 w, p 0.55 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.00012 r0 3.44 r1 3.45 offset 0 0 20}	; outer 1.6 w, p 0.20 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 1.030		; ring 10: 103.0 m game, 13.8 m past the burst = real 42 m
+			{blastwave c4 0.000145 r0 1.95 r1 1.96 offset 0 0 20}	; inner 0.8 w, p 0.45 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.000115 r0 3.90 r1 3.91 offset 0 0 20}	; outer 1.6 w, p 0.15 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 1.053		; ring 11: 105.3 m game, 16.1 m past the burst = real 49 m
+			{blastwave c4 0.000135 r0 2.22 r1 2.23 offset 0 0 20}	; inner 0.8 w, p 0.35 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.00011 r0 4.43 r1 4.44 offset 0 0 20}	; outer 1.6 w, p 0.10 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 1.080		; ring 12: 108.0 m game, 18.8 m past the burst = real 57 m
+			{blastwave c4 0.000125 r0 2.51 r1 2.52 offset 0 0 20}	; inner 0.8 w, p 0.25 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.00011 r0 5.03 r1 5.04 offset 0 0 20}	; outer 1.6 w, p 0.10 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 1.110		; ring 13: 111.0 m game, 21.8 m past the burst = real 66 m
+			{blastwave c4 0.00012 r0 2.85 r1 2.86 offset 0 0 20}	; inner 0.8 w, p 0.20 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.000105 r0 5.71 r1 5.72 offset 0 0 20}	; outer 1.6 w, p 0.05 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 1.144		; ring 14: 114.4 m game, 25.2 m past the burst = real 76 m
+			{blastwave c4 0.000115 r0 3.24 r1 3.25 offset 0 0 20}	; inner 0.8 w, p 0.15 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.000105 r0 6.48 r1 6.49 offset 0 0 20}	; outer 1.6 w, p 0.05 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 1.183		; ring 15: 118.3 m game, 29.1 m past the burst = real 88 m
+			{blastwave c4 0.00011 r0 3.68 r1 3.69 offset 0 0 20}	; inner 0.8 w, p 0.10 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.000105 r0 7.35 r1 7.36 offset 0 0 20}	; outer 1.6 w, p 0.05 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 1.227		; ring 16: 122.7 m game, 33.5 m past the burst = real 102 m
+			{blastwave c4 0.00011 r0 4.17 r1 4.18 offset 0 0 20}	; inner 0.8 w, p 0.10 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.000105 r0 8.34 r1 8.35 offset 0 0 20}	; outer 1.6 w, p 0.05 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 1.277		; ring 17: 127.7 m game, 38.5 m past the burst = real 117 m
+			{blastwave c4 0.000105 r0 4.73 r1 4.74 offset 0 0 20}	; inner 0.8 w, p 0.05 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.000105 r0 9.47 r1 9.48 offset 0 0 20}	; outer 1.6 w, p 0.05 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 1.334		; ring 18: 133.4 m game, 44.2 m past the burst = real 134 m
+			{blastwave c4 0.000105 r0 5.37 r1 5.38 offset 0 0 20}	; inner 0.8 w, p 0.05 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.000105 r0 10.75 r1 10.76 offset 0 0 20}	; outer 1.6 w, p 0.05 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 1.398		; ring 19: 139.8 m game, 50.7 m past the burst = real 153 m
+			{blastwave c4 0.000105 r0 6.10 r1 6.11 offset 0 0 20}	; inner 0.8 w, p 0.05 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.000105 r0 12.20 r1 12.21 offset 0 0 20}	; outer 1.6 w, p 0.05 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 1.450		; last ring + 0.05 s
+			{delete}
+		}
+	}
+	{on contact			; a wall, sandbag, vehicle, gun or tree (collider "stuff"): the rest of the pattern is stopped
+		{if not tagged "shr_burst" {con "ROBZ-ALERT robz_shrapnel_carrier_stopped_before_burst: shrapnel_carrier_76l11 met a wall, vehicle, gun or tree before its burst at 0.892 s (89.17 m): this shot fired no ring (aimed short of the burst point, or a wall or slope on the line), in dummy.inc shrapnel_carrier_76l11 on contact"}}	; ALERT 2026-11-29
+		{delete}
+	}
+	{on ground_hit		; the ground at the aim point (the arc ends there) or a slope before it
+		{if not tagged "shr_burst" {con "ROBZ-ALERT robz_shrapnel_carrier_stopped_before_burst: shrapnel_carrier_76l11 met the ground before its burst at 0.892 s (89.17 m): this shot fired no ring (aimed short of the burst point, or a wall or slope on the line), in dummy.inc shrapnel_carrier_76l11 on ground_hit"}}	; ALERT 2026-11-29
+		{delete}
+	}
+}
+
+; shrapnel_carrier_76reg: Soviet Sh-354, 76 mm regimental (KT-28) shrapnel carrier (shrapnel build 2026-11-29, design O1 with the O5 arc). Spawned by the tail fx
+; shrapnel_tail_76reg; flies at 100 m/s with gravity 2.8663 = 9.81 x 4 x (100 / 370)^2, so it keeps the shell's own arc (HE
+; speed 370, params gravity 4; was 7.1658 from gravity 10, a build error fixed 2026-11-29) [I, T]. Fixed time fuze: nothing until 0.892 s (burst 89.17 game m = HE range 180 - zone 90.83),
+; then 19 rings of two layers (inner 0.8 w, outer 1.6 w, w = 0.5 + tan 8 deg x m past the burst), raised 0.5 m (offset 0 0 10: engine units of 1/20 m, fixed 2026-11-29).
+; Each layer is a sourceless blastwave of code E = 0.0001 x (1 + p) inside r0 (r1 = r0 + 0.01 m): human.inc blast_hit
+; -> canister_ring rolls a kill with chance p. Model: E:\arsenal-tmp\wave7\shrapnel\build.js (zone.js) [I/T].
+{"shrapnel_carrier_76reg"
+	{on spawn
+		{gravity 2.8663}		; the shell's arc at 100 m/s (eIA_GameEntity.cpp:281-300 [V]; the flight [T]); was 7.1658 (fixed 2026-11-29)
+		{delay 1.95	; ALERT robz_shrapnel_carrier_not_deleted 2026-11-29 (shrapnel build 2026-11-29): the carrier deletes itself at 1.450 s; this timer dies with it, so it runs only if the carrier still lives. Alert only
+			{con "ROBZ-ALERT robz_shrapnel_carrier_not_deleted: shrapnel_carrier_76reg still alive 1.95 s after its spawn, past its 1.450 s end, in dummy.inc shrapnel_carrier_76reg on spawn"}
+		}
+		{delay 0.892		; the burst (fuze time): from here a stop on a wall or the ground is normal
+			{tags add "shr_burst"}	; a tag, not a flag (flag table 127 of 128)
+		}
+		{delay 0.912		; ring 1: 91.2 m game, 2.0 m past the burst = real 6 m
+			{blastwave c4 0.000195 r0 0.62 r1 0.63 offset 0 0 10}	; inner 0.8 w, p 0.95 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+			{blastwave c4 0.000195 r0 1.25 r1 1.26 offset 0 0 10}	; outer 1.6 w, p 0.95 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+		}
+		{delay 0.919		; ring 2: 91.9 m game, 2.7 m past the burst = real 8 m
+			{blastwave c4 0.000195 r0 0.71 r1 0.72 offset 0 0 10}	; inner 0.8 w, p 0.95 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+			{blastwave c4 0.000195 r0 1.42 r1 1.43 offset 0 0 10}	; outer 1.6 w, p 0.95 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+		}
+		{delay 0.928		; ring 3: 92.8 m game, 3.6 m past the burst = real 11 m
+			{blastwave c4 0.000195 r0 0.80 r1 0.81 offset 0 0 10}	; inner 0.8 w, p 0.95 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+			{blastwave c4 0.00019 r0 1.61 r1 1.62 offset 0 0 10}	; outer 1.6 w, p 0.90 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+		}
+		{delay 0.937		; ring 4: 93.7 m game, 4.6 m past the burst = real 14 m
+			{blastwave c4 0.000195 r0 0.91 r1 0.92 offset 0 0 10}	; inner 0.8 w, p 0.95 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+			{blastwave c4 0.00018 r0 1.83 r1 1.84 offset 0 0 10}	; outer 1.6 w, p 0.80 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+		}
+		{delay 0.948		; ring 5: 94.8 m game, 5.7 m past the burst = real 17 m
+			{blastwave c4 0.000195 r0 1.04 r1 1.05 offset 0 0 10}	; inner 0.8 w, p 0.95 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+			{blastwave c4 0.000165 r0 2.07 r1 2.08 offset 0 0 10}	; outer 1.6 w, p 0.65 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+		}
+		{delay 0.961		; ring 6: 96.1 m game, 6.9 m past the burst = real 21 m
+			{blastwave c4 0.00019 r0 1.18 r1 1.19 offset 0 0 10}	; inner 0.8 w, p 0.90 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+			{blastwave c4 0.00015 r0 2.35 r1 2.36 offset 0 0 10}	; outer 1.6 w, p 0.50 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+		}
+		{delay 0.975		; ring 7: 97.5 m game, 8.3 m past the burst = real 25 m
+			{blastwave c4 0.00018 r0 1.34 r1 1.35 offset 0 0 10}	; inner 0.8 w, p 0.80 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+			{blastwave c4 0.00014 r0 2.67 r1 2.68 offset 0 0 10}	; outer 1.6 w, p 0.40 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+		}
+		{delay 0.991		; ring 8: 99.1 m game, 9.9 m past the burst = real 30 m
+			{blastwave c4 0.000165 r0 1.52 r1 1.53 offset 0 0 10}	; inner 0.8 w, p 0.65 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+			{blastwave c4 0.00013 r0 3.03 r1 3.04 offset 0 0 10}	; outer 1.6 w, p 0.30 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+		}
+		{delay 1.009		; ring 9: 100.9 m game, 11.7 m past the burst = real 36 m
+			{blastwave c4 0.000155 r0 1.72 r1 1.73 offset 0 0 10}	; inner 0.8 w, p 0.55 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+			{blastwave c4 0.00012 r0 3.44 r1 3.45 offset 0 0 10}	; outer 1.6 w, p 0.20 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+		}
+		{delay 1.030		; ring 10: 103.0 m game, 13.8 m past the burst = real 42 m
+			{blastwave c4 0.000145 r0 1.95 r1 1.96 offset 0 0 10}	; inner 0.8 w, p 0.45 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+			{blastwave c4 0.000115 r0 3.90 r1 3.91 offset 0 0 10}	; outer 1.6 w, p 0.15 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+		}
+		{delay 1.053		; ring 11: 105.3 m game, 16.1 m past the burst = real 49 m
+			{blastwave c4 0.000135 r0 2.22 r1 2.23 offset 0 0 10}	; inner 0.8 w, p 0.35 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+			{blastwave c4 0.00011 r0 4.43 r1 4.44 offset 0 0 10}	; outer 1.6 w, p 0.10 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+		}
+		{delay 1.080		; ring 12: 108.0 m game, 18.8 m past the burst = real 57 m
+			{blastwave c4 0.000125 r0 2.51 r1 2.52 offset 0 0 10}	; inner 0.8 w, p 0.25 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+			{blastwave c4 0.00011 r0 5.03 r1 5.04 offset 0 0 10}	; outer 1.6 w, p 0.10 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+		}
+		{delay 1.110		; ring 13: 111.0 m game, 21.8 m past the burst = real 66 m
+			{blastwave c4 0.00012 r0 2.85 r1 2.86 offset 0 0 10}	; inner 0.8 w, p 0.20 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+			{blastwave c4 0.000105 r0 5.71 r1 5.72 offset 0 0 10}	; outer 1.6 w, p 0.05 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+		}
+		{delay 1.144		; ring 14: 114.4 m game, 25.2 m past the burst = real 76 m
+			{blastwave c4 0.000115 r0 3.24 r1 3.25 offset 0 0 10}	; inner 0.8 w, p 0.15 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+			{blastwave c4 0.000105 r0 6.48 r1 6.49 offset 0 0 10}	; outer 1.6 w, p 0.05 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+		}
+		{delay 1.183		; ring 15: 118.3 m game, 29.1 m past the burst = real 88 m
+			{blastwave c4 0.00011 r0 3.68 r1 3.69 offset 0 0 10}	; inner 0.8 w, p 0.10 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+			{blastwave c4 0.000105 r0 7.35 r1 7.36 offset 0 0 10}	; outer 1.6 w, p 0.05 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+		}
+		{delay 1.227		; ring 16: 122.7 m game, 33.5 m past the burst = real 102 m
+			{blastwave c4 0.00011 r0 4.17 r1 4.18 offset 0 0 10}	; inner 0.8 w, p 0.10 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+			{blastwave c4 0.000105 r0 8.34 r1 8.35 offset 0 0 10}	; outer 1.6 w, p 0.05 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+		}
+		{delay 1.277		; ring 17: 127.7 m game, 38.5 m past the burst = real 117 m
+			{blastwave c4 0.000105 r0 4.73 r1 4.74 offset 0 0 10}	; inner 0.8 w, p 0.05 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+			{blastwave c4 0.000105 r0 9.47 r1 9.48 offset 0 0 10}	; outer 1.6 w, p 0.05 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+		}
+		{delay 1.334		; ring 18: 133.4 m game, 44.2 m past the burst = real 134 m
+			{blastwave c4 0.000105 r0 5.37 r1 5.38 offset 0 0 10}	; inner 0.8 w, p 0.05 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+			{blastwave c4 0.000105 r0 10.75 r1 10.76 offset 0 0 10}	; outer 1.6 w, p 0.05 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+		}
+		{delay 1.398		; ring 19: 139.8 m game, 50.7 m past the burst = real 153 m
+			{blastwave c4 0.000105 r0 6.10 r1 6.11 offset 0 0 10}	; inner 0.8 w, p 0.05 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+			{blastwave c4 0.000105 r0 12.20 r1 12.21 offset 0 0 10}	; outer 1.6 w, p 0.05 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+		}
+		{delay 1.450		; last ring + 0.05 s
+			{delete}
+		}
+	}
+	{on contact			; a wall, sandbag, vehicle, gun or tree (collider "stuff"): the rest of the pattern is stopped
+		{if not tagged "shr_burst" {con "ROBZ-ALERT robz_shrapnel_carrier_stopped_before_burst: shrapnel_carrier_76reg met a wall, vehicle, gun or tree before its burst at 0.892 s (89.17 m): this shot fired no ring (aimed short of the burst point, or a wall or slope on the line), in dummy.inc shrapnel_carrier_76reg on contact"}}	; ALERT 2026-11-29
+		{delete}
+	}
+	{on ground_hit		; the ground at the aim point (the arc ends there) or a slope before it
+		{if not tagged "shr_burst" {con "ROBZ-ALERT robz_shrapnel_carrier_stopped_before_burst: shrapnel_carrier_76reg met the ground before its burst at 0.892 s (89.17 m): this shot fired no ring (aimed short of the burst point, or a wall or slope on the line), in dummy.inc shrapnel_carrier_76reg on ground_hit"}}	; ALERT 2026-11-29
+		{delete}
+	}
+}
+
+; shrapnel_carrier_76reg43: Soviet Sh-354, 76 mm regimental (M1943) shrapnel carrier (shrapnel build 2026-11-29, design O1 with the O5 arc). Spawned by the tail fx
+; shrapnel_tail_76reg43; flies at 100 m/s with gravity 5.7165 = 9.81 x 4 x (100 / 262)^2, so it keeps the shell's own arc (HE
+; speed 262, params gravity 4; was 14.2911 from gravity 10, a build error fixed 2026-11-29) [I, T]. Fixed time fuze: nothing until 0.892 s (burst 89.17 game m = HE range 180 - zone 90.83),
+; then 19 rings of two layers (inner 0.8 w, outer 1.6 w, w = 0.5 + tan 8 deg x m past the burst), not raised (high arc).
+; Each layer is a sourceless blastwave of code E = 0.0001 x (1 + p) inside r0 (r1 = r0 + 0.01 m): human.inc blast_hit
+; -> canister_ring rolls a kill with chance p. Model: E:\arsenal-tmp\wave7\shrapnel\build.js (zone.js) [I/T].
+{"shrapnel_carrier_76reg43"
+	{on spawn
+		{gravity 5.7165}		; the shell's arc at 100 m/s (eIA_GameEntity.cpp:281-300 [V]; the flight [T]); was 14.2911 (fixed 2026-11-29)
+		{delay 1.95	; ALERT robz_shrapnel_carrier_not_deleted 2026-11-29 (shrapnel build 2026-11-29): the carrier deletes itself at 1.450 s; this timer dies with it, so it runs only if the carrier still lives. Alert only
+			{con "ROBZ-ALERT robz_shrapnel_carrier_not_deleted: shrapnel_carrier_76reg43 still alive 1.95 s after its spawn, past its 1.450 s end, in dummy.inc shrapnel_carrier_76reg43 on spawn"}
+		}
+		{delay 0.892		; the burst (fuze time): from here a stop on a wall or the ground is normal
+			{tags add "shr_burst"}	; a tag, not a flag (flag table 127 of 128)
+		}
+		{delay 0.912		; ring 1: 91.2 m game, 2.0 m past the burst = real 6 m
+			{blastwave c4 0.000195 r0 0.62 r1 0.63}	; inner 0.8 w, p 0.95
+			{blastwave c4 0.000195 r0 1.25 r1 1.26}	; outer 1.6 w, p 0.95
+		}
+		{delay 0.919		; ring 2: 91.9 m game, 2.7 m past the burst = real 8 m
+			{blastwave c4 0.000195 r0 0.71 r1 0.72}	; inner 0.8 w, p 0.95
+			{blastwave c4 0.000195 r0 1.42 r1 1.43}	; outer 1.6 w, p 0.95
+		}
+		{delay 0.928		; ring 3: 92.8 m game, 3.6 m past the burst = real 11 m
+			{blastwave c4 0.000195 r0 0.80 r1 0.81}	; inner 0.8 w, p 0.95
+			{blastwave c4 0.00019 r0 1.61 r1 1.62}	; outer 1.6 w, p 0.90
+		}
+		{delay 0.937		; ring 4: 93.7 m game, 4.6 m past the burst = real 14 m
+			{blastwave c4 0.000195 r0 0.91 r1 0.92}	; inner 0.8 w, p 0.95
+			{blastwave c4 0.00018 r0 1.83 r1 1.84}	; outer 1.6 w, p 0.80
+		}
+		{delay 0.948		; ring 5: 94.8 m game, 5.7 m past the burst = real 17 m
+			{blastwave c4 0.000195 r0 1.04 r1 1.05}	; inner 0.8 w, p 0.95
+			{blastwave c4 0.000165 r0 2.07 r1 2.08}	; outer 1.6 w, p 0.65
+		}
+		{delay 0.961		; ring 6: 96.1 m game, 6.9 m past the burst = real 21 m
+			{blastwave c4 0.00019 r0 1.18 r1 1.19}	; inner 0.8 w, p 0.90
+			{blastwave c4 0.00015 r0 2.35 r1 2.36}	; outer 1.6 w, p 0.50
+		}
+		{delay 0.975		; ring 7: 97.5 m game, 8.3 m past the burst = real 25 m
+			{blastwave c4 0.00018 r0 1.34 r1 1.35}	; inner 0.8 w, p 0.80
+			{blastwave c4 0.00014 r0 2.67 r1 2.68}	; outer 1.6 w, p 0.40
+		}
+		{delay 0.991		; ring 8: 99.1 m game, 9.9 m past the burst = real 30 m
+			{blastwave c4 0.000165 r0 1.52 r1 1.53}	; inner 0.8 w, p 0.65
+			{blastwave c4 0.00013 r0 3.03 r1 3.04}	; outer 1.6 w, p 0.30
+		}
+		{delay 1.009		; ring 9: 100.9 m game, 11.7 m past the burst = real 36 m
+			{blastwave c4 0.000155 r0 1.72 r1 1.73}	; inner 0.8 w, p 0.55
+			{blastwave c4 0.00012 r0 3.44 r1 3.45}	; outer 1.6 w, p 0.20
+		}
+		{delay 1.030		; ring 10: 103.0 m game, 13.8 m past the burst = real 42 m
+			{blastwave c4 0.000145 r0 1.95 r1 1.96}	; inner 0.8 w, p 0.45
+			{blastwave c4 0.000115 r0 3.90 r1 3.91}	; outer 1.6 w, p 0.15
+		}
+		{delay 1.053		; ring 11: 105.3 m game, 16.1 m past the burst = real 49 m
+			{blastwave c4 0.000135 r0 2.22 r1 2.23}	; inner 0.8 w, p 0.35
+			{blastwave c4 0.00011 r0 4.43 r1 4.44}	; outer 1.6 w, p 0.10
+		}
+		{delay 1.080		; ring 12: 108.0 m game, 18.8 m past the burst = real 57 m
+			{blastwave c4 0.000125 r0 2.51 r1 2.52}	; inner 0.8 w, p 0.25
+			{blastwave c4 0.00011 r0 5.03 r1 5.04}	; outer 1.6 w, p 0.10
+		}
+		{delay 1.110		; ring 13: 111.0 m game, 21.8 m past the burst = real 66 m
+			{blastwave c4 0.00012 r0 2.85 r1 2.86}	; inner 0.8 w, p 0.20
+			{blastwave c4 0.000105 r0 5.71 r1 5.72}	; outer 1.6 w, p 0.05
+		}
+		{delay 1.144		; ring 14: 114.4 m game, 25.2 m past the burst = real 76 m
+			{blastwave c4 0.000115 r0 3.24 r1 3.25}	; inner 0.8 w, p 0.15
+			{blastwave c4 0.000105 r0 6.48 r1 6.49}	; outer 1.6 w, p 0.05
+		}
+		{delay 1.183		; ring 15: 118.3 m game, 29.1 m past the burst = real 88 m
+			{blastwave c4 0.00011 r0 3.68 r1 3.69}	; inner 0.8 w, p 0.10
+			{blastwave c4 0.000105 r0 7.35 r1 7.36}	; outer 1.6 w, p 0.05
+		}
+		{delay 1.227		; ring 16: 122.7 m game, 33.5 m past the burst = real 102 m
+			{blastwave c4 0.00011 r0 4.17 r1 4.18}	; inner 0.8 w, p 0.10
+			{blastwave c4 0.000105 r0 8.34 r1 8.35}	; outer 1.6 w, p 0.05
+		}
+		{delay 1.277		; ring 17: 127.7 m game, 38.5 m past the burst = real 117 m
+			{blastwave c4 0.000105 r0 4.73 r1 4.74}	; inner 0.8 w, p 0.05
+			{blastwave c4 0.000105 r0 9.47 r1 9.48}	; outer 1.6 w, p 0.05
+		}
+		{delay 1.334		; ring 18: 133.4 m game, 44.2 m past the burst = real 134 m
+			{blastwave c4 0.000105 r0 5.37 r1 5.38}	; inner 0.8 w, p 0.05
+			{blastwave c4 0.000105 r0 10.75 r1 10.76}	; outer 1.6 w, p 0.05
+		}
+		{delay 1.398		; ring 19: 139.8 m game, 50.7 m past the burst = real 153 m
+			{blastwave c4 0.000105 r0 6.10 r1 6.11}	; inner 0.8 w, p 0.05
+			{blastwave c4 0.000105 r0 12.20 r1 12.21}	; outer 1.6 w, p 0.05
+		}
+		{delay 1.450		; last ring + 0.05 s
+			{delete}
+		}
+	}
+	{on contact			; a wall, sandbag, vehicle, gun or tree (collider "stuff"): the rest of the pattern is stopped
+		{if not tagged "shr_burst" {con "ROBZ-ALERT robz_shrapnel_carrier_stopped_before_burst: shrapnel_carrier_76reg43 met a wall, vehicle, gun or tree before its burst at 0.892 s (89.17 m): this shot fired no ring (aimed short of the burst point, or a wall or slope on the line), in dummy.inc shrapnel_carrier_76reg43 on contact"}}	; ALERT 2026-11-29
+		{delete}
+	}
+	{on ground_hit		; the ground at the aim point (the arc ends there) or a slope before it
+		{if not tagged "shr_burst" {con "ROBZ-ALERT robz_shrapnel_carrier_stopped_before_burst: shrapnel_carrier_76reg43 met the ground before its burst at 0.892 s (89.17 m): this shot fired no ring (aimed short of the burst point, or a wall or slope on the line), in dummy.inc shrapnel_carrier_76reg43 on ground_hit"}}	; ALERT 2026-11-29
+		{delete}
+	}
+}
+
+; shrapnel_carrier_76mtn: Russian Sh-354 (USh-352), 76 mm mountain M1909 shrapnel carrier (shrapnel build 2026-11-29, design O1 with the O5 arc). Spawned by the tail fx
+; shrapnel_tail_76mtn; flies at 100 m/s with gravity 0.6618 = 9.81 x 1 x (100 / 385)^2, so it keeps the shell's own arc (HE
+; speed 385, params gravity 1) [I, T]. Fixed time fuze: nothing until 0.892 s (burst 89.17 game m = HE range 180 - zone 90.83),
+; then 19 rings of two layers (inner 0.8 w, outer 1.6 w, w = 0.5 + tan 8 deg x m past the burst), raised 1 m (offset 0 0 20: engine units of 1/20 m, fixed 2026-11-29).
+; Each layer is a sourceless blastwave of code E = 0.0001 x (1 + p) inside r0 (r1 = r0 + 0.01 m): human.inc blast_hit
+; -> canister_ring rolls a kill with chance p. Model: E:\arsenal-tmp\wave7\shrapnel\build.js (zone.js) [I/T].
+{"shrapnel_carrier_76mtn"
+	{on spawn
+		{gravity 0.6618}		; the shell's arc at 100 m/s (eIA_GameEntity.cpp:281-300 [V]; the flight [T])
+		{delay 1.95	; ALERT robz_shrapnel_carrier_not_deleted 2026-11-29 (shrapnel build 2026-11-29): the carrier deletes itself at 1.450 s; this timer dies with it, so it runs only if the carrier still lives. Alert only
+			{con "ROBZ-ALERT robz_shrapnel_carrier_not_deleted: shrapnel_carrier_76mtn still alive 1.95 s after its spawn, past its 1.450 s end, in dummy.inc shrapnel_carrier_76mtn on spawn"}
+		}
+		{delay 0.892		; the burst (fuze time): from here a stop on a wall or the ground is normal
+			{tags add "shr_burst"}	; a tag, not a flag (flag table 127 of 128)
+		}
+		{delay 0.912		; ring 1: 91.2 m game, 2.0 m past the burst = real 6 m
+			{blastwave c4 0.000195 r0 0.62 r1 0.63 offset 0 0 20}	; inner 0.8 w, p 0.95 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.000195 r0 1.25 r1 1.26 offset 0 0 20}	; outer 1.6 w, p 0.95 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 0.919		; ring 2: 91.9 m game, 2.7 m past the burst = real 8 m
+			{blastwave c4 0.000195 r0 0.71 r1 0.72 offset 0 0 20}	; inner 0.8 w, p 0.95 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.000195 r0 1.42 r1 1.43 offset 0 0 20}	; outer 1.6 w, p 0.95 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 0.928		; ring 3: 92.8 m game, 3.6 m past the burst = real 11 m
+			{blastwave c4 0.000195 r0 0.80 r1 0.81 offset 0 0 20}	; inner 0.8 w, p 0.95 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.00019 r0 1.61 r1 1.62 offset 0 0 20}	; outer 1.6 w, p 0.90 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 0.937		; ring 4: 93.7 m game, 4.6 m past the burst = real 14 m
+			{blastwave c4 0.000195 r0 0.91 r1 0.92 offset 0 0 20}	; inner 0.8 w, p 0.95 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.00018 r0 1.83 r1 1.84 offset 0 0 20}	; outer 1.6 w, p 0.80 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 0.948		; ring 5: 94.8 m game, 5.7 m past the burst = real 17 m
+			{blastwave c4 0.000195 r0 1.04 r1 1.05 offset 0 0 20}	; inner 0.8 w, p 0.95 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.000165 r0 2.07 r1 2.08 offset 0 0 20}	; outer 1.6 w, p 0.65 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 0.961		; ring 6: 96.1 m game, 6.9 m past the burst = real 21 m
+			{blastwave c4 0.00019 r0 1.18 r1 1.19 offset 0 0 20}	; inner 0.8 w, p 0.90 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.00015 r0 2.35 r1 2.36 offset 0 0 20}	; outer 1.6 w, p 0.50 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 0.975		; ring 7: 97.5 m game, 8.3 m past the burst = real 25 m
+			{blastwave c4 0.00018 r0 1.34 r1 1.35 offset 0 0 20}	; inner 0.8 w, p 0.80 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.00014 r0 2.67 r1 2.68 offset 0 0 20}	; outer 1.6 w, p 0.40 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 0.991		; ring 8: 99.1 m game, 9.9 m past the burst = real 30 m
+			{blastwave c4 0.000165 r0 1.52 r1 1.53 offset 0 0 20}	; inner 0.8 w, p 0.65 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.00013 r0 3.03 r1 3.04 offset 0 0 20}	; outer 1.6 w, p 0.30 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 1.009		; ring 9: 100.9 m game, 11.7 m past the burst = real 36 m
+			{blastwave c4 0.000155 r0 1.72 r1 1.73 offset 0 0 20}	; inner 0.8 w, p 0.55 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.00012 r0 3.44 r1 3.45 offset 0 0 20}	; outer 1.6 w, p 0.20 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 1.030		; ring 10: 103.0 m game, 13.8 m past the burst = real 42 m
+			{blastwave c4 0.000145 r0 1.95 r1 1.96 offset 0 0 20}	; inner 0.8 w, p 0.45 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.000115 r0 3.90 r1 3.91 offset 0 0 20}	; outer 1.6 w, p 0.15 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 1.053		; ring 11: 105.3 m game, 16.1 m past the burst = real 49 m
+			{blastwave c4 0.000135 r0 2.22 r1 2.23 offset 0 0 20}	; inner 0.8 w, p 0.35 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.00011 r0 4.43 r1 4.44 offset 0 0 20}	; outer 1.6 w, p 0.10 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 1.080		; ring 12: 108.0 m game, 18.8 m past the burst = real 57 m
+			{blastwave c4 0.000125 r0 2.51 r1 2.52 offset 0 0 20}	; inner 0.8 w, p 0.25 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.00011 r0 5.03 r1 5.04 offset 0 0 20}	; outer 1.6 w, p 0.10 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 1.110		; ring 13: 111.0 m game, 21.8 m past the burst = real 66 m
+			{blastwave c4 0.00012 r0 2.85 r1 2.86 offset 0 0 20}	; inner 0.8 w, p 0.20 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.000105 r0 5.71 r1 5.72 offset 0 0 20}	; outer 1.6 w, p 0.05 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 1.144		; ring 14: 114.4 m game, 25.2 m past the burst = real 76 m
+			{blastwave c4 0.000115 r0 3.24 r1 3.25 offset 0 0 20}	; inner 0.8 w, p 0.15 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.000105 r0 6.48 r1 6.49 offset 0 0 20}	; outer 1.6 w, p 0.05 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 1.183		; ring 15: 118.3 m game, 29.1 m past the burst = real 88 m
+			{blastwave c4 0.00011 r0 3.68 r1 3.69 offset 0 0 20}	; inner 0.8 w, p 0.10 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.000105 r0 7.35 r1 7.36 offset 0 0 20}	; outer 1.6 w, p 0.05 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 1.227		; ring 16: 122.7 m game, 33.5 m past the burst = real 102 m
+			{blastwave c4 0.00011 r0 4.17 r1 4.18 offset 0 0 20}	; inner 0.8 w, p 0.10 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.000105 r0 8.34 r1 8.35 offset 0 0 20}	; outer 1.6 w, p 0.05 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 1.277		; ring 17: 127.7 m game, 38.5 m past the burst = real 117 m
+			{blastwave c4 0.000105 r0 4.73 r1 4.74 offset 0 0 20}	; inner 0.8 w, p 0.05 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.000105 r0 9.47 r1 9.48 offset 0 0 20}	; outer 1.6 w, p 0.05 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 1.334		; ring 18: 133.4 m game, 44.2 m past the burst = real 134 m
+			{blastwave c4 0.000105 r0 5.37 r1 5.38 offset 0 0 20}	; inner 0.8 w, p 0.05 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.000105 r0 10.75 r1 10.76 offset 0 0 20}	; outer 1.6 w, p 0.05 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 1.398		; ring 19: 139.8 m game, 50.7 m past the burst = real 153 m
+			{blastwave c4 0.000105 r0 6.10 r1 6.11 offset 0 0 20}	; inner 0.8 w, p 0.05 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.000105 r0 12.20 r1 12.21 offset 0 0 20}	; outer 1.6 w, p 0.05 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 1.450		; last ring + 0.05 s
+			{delete}
+		}
+	}
+	{on contact			; a wall, sandbag, vehicle, gun or tree (collider "stuff"): the rest of the pattern is stopped
+		{if not tagged "shr_burst" {con "ROBZ-ALERT robz_shrapnel_carrier_stopped_before_burst: shrapnel_carrier_76mtn met a wall, vehicle, gun or tree before its burst at 0.892 s (89.17 m): this shot fired no ring (aimed short of the burst point, or a wall or slope on the line), in dummy.inc shrapnel_carrier_76mtn on contact"}}	; ALERT 2026-11-29
+		{delete}
+	}
+	{on ground_hit		; the ground at the aim point (the arc ends there) or a slope before it
+		{if not tagged "shr_burst" {con "ROBZ-ALERT robz_shrapnel_carrier_stopped_before_burst: shrapnel_carrier_76mtn met the ground before its burst at 0.892 s (89.17 m): this shot fired no ring (aimed short of the burst point, or a wall or slope on the line), in dummy.inc shrapnel_carrier_76mtn on ground_hit"}}	; ALERT 2026-11-29
+		{delete}
+	}
+}
+
+; shrapnel_carrier_75ita: Italian granata a pallette, 75 mm (75/27) shrapnel carrier (shrapnel build 2026-11-29, design O1 with the O5 arc). Spawned by the tail fx
+; shrapnel_tail_75ita; flies at 100 m/s with gravity 0.5839 = 9.81 x 1.5 x (100 / 502)^2, so it keeps the shell's own arc (HE
+; speed 502, params gravity 1.5; was 3.8928 from gravity 10, a build error fixed 2026-11-29) [I, T]. Fixed time fuze: nothing until 0.892 s (burst 89.17 game m = HE range 180 - zone 90.83),
+; then 19 rings of two layers (inner 0.8 w, outer 1.6 w, w = 0.5 + tan 8 deg x m past the burst), raised 1 m (offset 0 0 20: engine units of 1/20 m, fixed 2026-11-29).
+; Each layer is a sourceless blastwave of code E = 0.0001 x (1 + p) inside r0 (r1 = r0 + 0.01 m): human.inc blast_hit
+; -> canister_ring rolls a kill with chance p. Model: E:\arsenal-tmp\wave7\shrapnel\build.js (zone.js) [I/T].
+{"shrapnel_carrier_75ita"
+	{on spawn
+		{gravity 0.5839}		; the shell's arc at 100 m/s (eIA_GameEntity.cpp:281-300 [V]; the flight [T]); was 3.8928 (fixed 2026-11-29)
+		{delay 1.95	; ALERT robz_shrapnel_carrier_not_deleted 2026-11-29 (shrapnel build 2026-11-29): the carrier deletes itself at 1.450 s; this timer dies with it, so it runs only if the carrier still lives. Alert only
+			{con "ROBZ-ALERT robz_shrapnel_carrier_not_deleted: shrapnel_carrier_75ita still alive 1.95 s after its spawn, past its 1.450 s end, in dummy.inc shrapnel_carrier_75ita on spawn"}
+		}
+		{delay 0.892		; the burst (fuze time): from here a stop on a wall or the ground is normal
+			{tags add "shr_burst"}	; a tag, not a flag (flag table 127 of 128)
+		}
+		{delay 0.912		; ring 1: 91.2 m game, 2.0 m past the burst = real 6 m
+			{blastwave c4 0.000195 r0 0.62 r1 0.63 offset 0 0 20}	; inner 0.8 w, p 0.95 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.000195 r0 1.25 r1 1.26 offset 0 0 20}	; outer 1.6 w, p 0.95 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 0.919		; ring 2: 91.9 m game, 2.7 m past the burst = real 8 m
+			{blastwave c4 0.000195 r0 0.71 r1 0.72 offset 0 0 20}	; inner 0.8 w, p 0.95 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.000195 r0 1.42 r1 1.43 offset 0 0 20}	; outer 1.6 w, p 0.95 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 0.928		; ring 3: 92.8 m game, 3.6 m past the burst = real 11 m
+			{blastwave c4 0.000195 r0 0.80 r1 0.81 offset 0 0 20}	; inner 0.8 w, p 0.95 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.00019 r0 1.61 r1 1.62 offset 0 0 20}	; outer 1.6 w, p 0.90 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 0.937		; ring 4: 93.7 m game, 4.6 m past the burst = real 14 m
+			{blastwave c4 0.000195 r0 0.91 r1 0.92 offset 0 0 20}	; inner 0.8 w, p 0.95 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.00018 r0 1.83 r1 1.84 offset 0 0 20}	; outer 1.6 w, p 0.80 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 0.948		; ring 5: 94.8 m game, 5.7 m past the burst = real 17 m
+			{blastwave c4 0.000195 r0 1.04 r1 1.05 offset 0 0 20}	; inner 0.8 w, p 0.95 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.000165 r0 2.07 r1 2.08 offset 0 0 20}	; outer 1.6 w, p 0.65 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 0.961		; ring 6: 96.1 m game, 6.9 m past the burst = real 21 m
+			{blastwave c4 0.00019 r0 1.18 r1 1.19 offset 0 0 20}	; inner 0.8 w, p 0.90 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.00015 r0 2.35 r1 2.36 offset 0 0 20}	; outer 1.6 w, p 0.50 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 0.975		; ring 7: 97.5 m game, 8.3 m past the burst = real 25 m
+			{blastwave c4 0.00018 r0 1.34 r1 1.35 offset 0 0 20}	; inner 0.8 w, p 0.80 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.00014 r0 2.67 r1 2.68 offset 0 0 20}	; outer 1.6 w, p 0.40 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 0.991		; ring 8: 99.1 m game, 9.9 m past the burst = real 30 m
+			{blastwave c4 0.000165 r0 1.52 r1 1.53 offset 0 0 20}	; inner 0.8 w, p 0.65 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.00013 r0 3.03 r1 3.04 offset 0 0 20}	; outer 1.6 w, p 0.30 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 1.009		; ring 9: 100.9 m game, 11.7 m past the burst = real 36 m
+			{blastwave c4 0.000155 r0 1.72 r1 1.73 offset 0 0 20}	; inner 0.8 w, p 0.55 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.00012 r0 3.44 r1 3.45 offset 0 0 20}	; outer 1.6 w, p 0.20 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 1.030		; ring 10: 103.0 m game, 13.8 m past the burst = real 42 m
+			{blastwave c4 0.000145 r0 1.95 r1 1.96 offset 0 0 20}	; inner 0.8 w, p 0.45 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.000115 r0 3.90 r1 3.91 offset 0 0 20}	; outer 1.6 w, p 0.15 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 1.053		; ring 11: 105.3 m game, 16.1 m past the burst = real 49 m
+			{blastwave c4 0.000135 r0 2.22 r1 2.23 offset 0 0 20}	; inner 0.8 w, p 0.35 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.00011 r0 4.43 r1 4.44 offset 0 0 20}	; outer 1.6 w, p 0.10 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 1.080		; ring 12: 108.0 m game, 18.8 m past the burst = real 57 m
+			{blastwave c4 0.000125 r0 2.51 r1 2.52 offset 0 0 20}	; inner 0.8 w, p 0.25 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.00011 r0 5.03 r1 5.04 offset 0 0 20}	; outer 1.6 w, p 0.10 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 1.110		; ring 13: 111.0 m game, 21.8 m past the burst = real 66 m
+			{blastwave c4 0.00012 r0 2.85 r1 2.86 offset 0 0 20}	; inner 0.8 w, p 0.20 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.000105 r0 5.71 r1 5.72 offset 0 0 20}	; outer 1.6 w, p 0.05 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 1.144		; ring 14: 114.4 m game, 25.2 m past the burst = real 76 m
+			{blastwave c4 0.000115 r0 3.24 r1 3.25 offset 0 0 20}	; inner 0.8 w, p 0.15 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.000105 r0 6.48 r1 6.49 offset 0 0 20}	; outer 1.6 w, p 0.05 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 1.183		; ring 15: 118.3 m game, 29.1 m past the burst = real 88 m
+			{blastwave c4 0.00011 r0 3.68 r1 3.69 offset 0 0 20}	; inner 0.8 w, p 0.10 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.000105 r0 7.35 r1 7.36 offset 0 0 20}	; outer 1.6 w, p 0.05 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 1.227		; ring 16: 122.7 m game, 33.5 m past the burst = real 102 m
+			{blastwave c4 0.00011 r0 4.17 r1 4.18 offset 0 0 20}	; inner 0.8 w, p 0.10 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.000105 r0 8.34 r1 8.35 offset 0 0 20}	; outer 1.6 w, p 0.05 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 1.277		; ring 17: 127.7 m game, 38.5 m past the burst = real 117 m
+			{blastwave c4 0.000105 r0 4.73 r1 4.74 offset 0 0 20}	; inner 0.8 w, p 0.05 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.000105 r0 9.47 r1 9.48 offset 0 0 20}	; outer 1.6 w, p 0.05 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 1.334		; ring 18: 133.4 m game, 44.2 m past the burst = real 134 m
+			{blastwave c4 0.000105 r0 5.37 r1 5.38 offset 0 0 20}	; inner 0.8 w, p 0.05 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.000105 r0 10.75 r1 10.76 offset 0 0 20}	; outer 1.6 w, p 0.05 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 1.398		; ring 19: 139.8 m game, 50.7 m past the burst = real 153 m
+			{blastwave c4 0.000105 r0 6.10 r1 6.11 offset 0 0 20}	; inner 0.8 w, p 0.05 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.000105 r0 12.20 r1 12.21 offset 0 0 20}	; outer 1.6 w, p 0.05 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 1.450		; last ring + 0.05 s
+			{delete}
+		}
+	}
+	{on contact			; a wall, sandbag, vehicle, gun or tree (collider "stuff"): the rest of the pattern is stopped
+		{if not tagged "shr_burst" {con "ROBZ-ALERT robz_shrapnel_carrier_stopped_before_burst: shrapnel_carrier_75ita met a wall, vehicle, gun or tree before its burst at 0.892 s (89.17 m): this shot fired no ring (aimed short of the burst point, or a wall or slope on the line), in dummy.inc shrapnel_carrier_75ita on contact"}}	; ALERT 2026-11-29
+		{delete}
+	}
+	{on ground_hit		; the ground at the aim point (the arc ends there) or a slope before it
+		{if not tagged "shr_burst" {con "ROBZ-ALERT robz_shrapnel_carrier_stopped_before_burst: shrapnel_carrier_75ita met the ground before its burst at 0.892 s (89.17 m): this shot fired no ring (aimed short of the burst point, or a wall or slope on the line), in dummy.inc shrapnel_carrier_75ita on ground_hit"}}	; ALERT 2026-11-29
+		{delete}
+	}
+}
+
+; shrapnel_carrier_75jap: Japanese shrapnel, 75 mm (Type 90) shrapnel carrier (shrapnel build 2026-11-29, design O1 with the O5 arc). Spawned by the tail fx
+; shrapnel_tail_75jap; flies at 100 m/s with gravity 0.3182 = 9.81 x 1.5 x (100 / 680)^2, so it keeps the shell's own arc (HE
+; speed 680, params gravity 1.5; was 2.1215 from gravity 10, a build error fixed 2026-11-29) [I, T]. Fixed time fuze: nothing until 0.892 s (burst 89.17 game m = HE range 180 - zone 90.83),
+; then 19 rings of two layers (inner 0.8 w, outer 1.6 w, w = 0.5 + tan 8 deg x m past the burst), raised 1 m (offset 0 0 20: engine units of 1/20 m, fixed 2026-11-29).
+; Each layer is a sourceless blastwave of code E = 0.0001 x (1 + p) inside r0 (r1 = r0 + 0.01 m): human.inc blast_hit
+; -> canister_ring rolls a kill with chance p. Model: E:\arsenal-tmp\wave7\shrapnel\build.js (zone.js) [I/T].
+{"shrapnel_carrier_75jap"
+	{on spawn
+		{gravity 0.3182}		; the shell's arc at 100 m/s (eIA_GameEntity.cpp:281-300 [V]; the flight [T]); was 2.1215 (fixed 2026-11-29)
+		{delay 1.95	; ALERT robz_shrapnel_carrier_not_deleted 2026-11-29 (shrapnel build 2026-11-29): the carrier deletes itself at 1.450 s; this timer dies with it, so it runs only if the carrier still lives. Alert only
+			{con "ROBZ-ALERT robz_shrapnel_carrier_not_deleted: shrapnel_carrier_75jap still alive 1.95 s after its spawn, past its 1.450 s end, in dummy.inc shrapnel_carrier_75jap on spawn"}
+		}
+		{delay 0.892		; the burst (fuze time): from here a stop on a wall or the ground is normal
+			{tags add "shr_burst"}	; a tag, not a flag (flag table 127 of 128)
+		}
+		{delay 0.912		; ring 1: 91.2 m game, 2.0 m past the burst = real 6 m
+			{blastwave c4 0.000195 r0 0.62 r1 0.63 offset 0 0 20}	; inner 0.8 w, p 0.95 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.000195 r0 1.25 r1 1.26 offset 0 0 20}	; outer 1.6 w, p 0.95 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 0.919		; ring 2: 91.9 m game, 2.7 m past the burst = real 8 m
+			{blastwave c4 0.000195 r0 0.71 r1 0.72 offset 0 0 20}	; inner 0.8 w, p 0.95 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.000195 r0 1.42 r1 1.43 offset 0 0 20}	; outer 1.6 w, p 0.95 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 0.928		; ring 3: 92.8 m game, 3.6 m past the burst = real 11 m
+			{blastwave c4 0.000195 r0 0.80 r1 0.81 offset 0 0 20}	; inner 0.8 w, p 0.95 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.00019 r0 1.61 r1 1.62 offset 0 0 20}	; outer 1.6 w, p 0.90 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 0.937		; ring 4: 93.7 m game, 4.6 m past the burst = real 14 m
+			{blastwave c4 0.000195 r0 0.91 r1 0.92 offset 0 0 20}	; inner 0.8 w, p 0.95 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.00018 r0 1.83 r1 1.84 offset 0 0 20}	; outer 1.6 w, p 0.80 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 0.948		; ring 5: 94.8 m game, 5.7 m past the burst = real 17 m
+			{blastwave c4 0.000195 r0 1.04 r1 1.05 offset 0 0 20}	; inner 0.8 w, p 0.95 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.000165 r0 2.07 r1 2.08 offset 0 0 20}	; outer 1.6 w, p 0.65 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 0.961		; ring 6: 96.1 m game, 6.9 m past the burst = real 21 m
+			{blastwave c4 0.00019 r0 1.18 r1 1.19 offset 0 0 20}	; inner 0.8 w, p 0.90 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.00015 r0 2.35 r1 2.36 offset 0 0 20}	; outer 1.6 w, p 0.50 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 0.975		; ring 7: 97.5 m game, 8.3 m past the burst = real 25 m
+			{blastwave c4 0.00018 r0 1.34 r1 1.35 offset 0 0 20}	; inner 0.8 w, p 0.80 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.00014 r0 2.67 r1 2.68 offset 0 0 20}	; outer 1.6 w, p 0.40 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 0.991		; ring 8: 99.1 m game, 9.9 m past the burst = real 30 m
+			{blastwave c4 0.000165 r0 1.52 r1 1.53 offset 0 0 20}	; inner 0.8 w, p 0.65 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.00013 r0 3.03 r1 3.04 offset 0 0 20}	; outer 1.6 w, p 0.30 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 1.009		; ring 9: 100.9 m game, 11.7 m past the burst = real 36 m
+			{blastwave c4 0.000155 r0 1.72 r1 1.73 offset 0 0 20}	; inner 0.8 w, p 0.55 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.00012 r0 3.44 r1 3.45 offset 0 0 20}	; outer 1.6 w, p 0.20 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 1.030		; ring 10: 103.0 m game, 13.8 m past the burst = real 42 m
+			{blastwave c4 0.000145 r0 1.95 r1 1.96 offset 0 0 20}	; inner 0.8 w, p 0.45 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.000115 r0 3.90 r1 3.91 offset 0 0 20}	; outer 1.6 w, p 0.15 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 1.053		; ring 11: 105.3 m game, 16.1 m past the burst = real 49 m
+			{blastwave c4 0.000135 r0 2.22 r1 2.23 offset 0 0 20}	; inner 0.8 w, p 0.35 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.00011 r0 4.43 r1 4.44 offset 0 0 20}	; outer 1.6 w, p 0.10 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 1.080		; ring 12: 108.0 m game, 18.8 m past the burst = real 57 m
+			{blastwave c4 0.000125 r0 2.51 r1 2.52 offset 0 0 20}	; inner 0.8 w, p 0.25 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.00011 r0 5.03 r1 5.04 offset 0 0 20}	; outer 1.6 w, p 0.10 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 1.110		; ring 13: 111.0 m game, 21.8 m past the burst = real 66 m
+			{blastwave c4 0.00012 r0 2.85 r1 2.86 offset 0 0 20}	; inner 0.8 w, p 0.20 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.000105 r0 5.71 r1 5.72 offset 0 0 20}	; outer 1.6 w, p 0.05 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 1.144		; ring 14: 114.4 m game, 25.2 m past the burst = real 76 m
+			{blastwave c4 0.000115 r0 3.24 r1 3.25 offset 0 0 20}	; inner 0.8 w, p 0.15 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.000105 r0 6.48 r1 6.49 offset 0 0 20}	; outer 1.6 w, p 0.05 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 1.183		; ring 15: 118.3 m game, 29.1 m past the burst = real 88 m
+			{blastwave c4 0.00011 r0 3.68 r1 3.69 offset 0 0 20}	; inner 0.8 w, p 0.10 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.000105 r0 7.35 r1 7.36 offset 0 0 20}	; outer 1.6 w, p 0.05 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 1.227		; ring 16: 122.7 m game, 33.5 m past the burst = real 102 m
+			{blastwave c4 0.00011 r0 4.17 r1 4.18 offset 0 0 20}	; inner 0.8 w, p 0.10 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.000105 r0 8.34 r1 8.35 offset 0 0 20}	; outer 1.6 w, p 0.05 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 1.277		; ring 17: 127.7 m game, 38.5 m past the burst = real 117 m
+			{blastwave c4 0.000105 r0 4.73 r1 4.74 offset 0 0 20}	; inner 0.8 w, p 0.05 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.000105 r0 9.47 r1 9.48 offset 0 0 20}	; outer 1.6 w, p 0.05 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 1.334		; ring 18: 133.4 m game, 44.2 m past the burst = real 134 m
+			{blastwave c4 0.000105 r0 5.37 r1 5.38 offset 0 0 20}	; inner 0.8 w, p 0.05 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.000105 r0 10.75 r1 10.76 offset 0 0 20}	; outer 1.6 w, p 0.05 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 1.398		; ring 19: 139.8 m game, 50.7 m past the burst = real 153 m
+			{blastwave c4 0.000105 r0 6.10 r1 6.11 offset 0 0 20}	; inner 0.8 w, p 0.05 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+			{blastwave c4 0.000105 r0 12.20 r1 12.21 offset 0 0 20}	; outer 1.6 w, p 0.05 | raise 20 units = 1 m (offset is in engine units of 1/20 m; was 1 = 5 cm) 2026-11-29
+		}
+		{delay 1.450		; last ring + 0.05 s
+			{delete}
+		}
+	}
+	{on contact			; a wall, sandbag, vehicle, gun or tree (collider "stuff"): the rest of the pattern is stopped
+		{if not tagged "shr_burst" {con "ROBZ-ALERT robz_shrapnel_carrier_stopped_before_burst: shrapnel_carrier_75jap met a wall, vehicle, gun or tree before its burst at 0.892 s (89.17 m): this shot fired no ring (aimed short of the burst point, or a wall or slope on the line), in dummy.inc shrapnel_carrier_75jap on contact"}}	; ALERT 2026-11-29
+		{delete}
+	}
+	{on ground_hit		; the ground at the aim point (the arc ends there) or a slope before it
+		{if not tagged "shr_burst" {con "ROBZ-ALERT robz_shrapnel_carrier_stopped_before_burst: shrapnel_carrier_75jap met the ground before its burst at 0.892 s (89.17 m): this shot fired no ring (aimed short of the burst point, or a wall or slope on the line), in dummy.inc shrapnel_carrier_75jap on ground_hit"}}	; ALERT 2026-11-29
+		{delete}
+	}
+}
+
+; shrapnel_carrier_105jap: Japanese 105 mm (Type 91 howitzer, direct-fire mount 105mm_type91_2) shrapnel carrier (shrapnel stage 1 for 105mm_type91_2, owner "yes", 2026-11-29, design O1 with the O5 arc). Spawned by the tail fx
+; shrapnel_tail_105jap; flies at 100 m/s with gravity 1.3163 = 9.81 x 4 x (100 / 546)^2, so it keeps the shell's own arc (HE
+; speed 546, params gravity 4) [I, T]. Fixed time fuze: nothing until 0.892 s (burst 89.17 game m = HE range 180 - zone 90.83),
+; then 19 rings of two layers (inner 0.8 w, outer 1.6 w, w = 0.5 + tan 8 deg x m past the burst), raised 0.5 m (offset 0 0 10: engine units of 1/20 m, fixed 2026-11-29).
+; Each layer is a sourceless blastwave of code E = 0.0001 x (1 + p) inside r0 (r1 = r0 + 0.01 m): human.inc blast_hit
+; -> canister_ring rolls a kill with chance p. Model: E:\arsenal-tmp\wave7\shrapnel\build.js (zone.js) [I/T].
+{"shrapnel_carrier_105jap"
+	{on spawn
+		{gravity 1.3163}		; the shell's arc at 100 m/s (eIA_GameEntity.cpp:281-300 [V]; the flight [T])
+		{delay 1.95	; ALERT robz_shrapnel_carrier_not_deleted 2026-11-29 (shrapnel stage 1 for 105mm_type91_2, owner "yes", 2026-11-29): the carrier deletes itself at 1.450 s; this timer dies with it, so it runs only if the carrier still lives. Alert only
+			{con "ROBZ-ALERT robz_shrapnel_carrier_not_deleted: shrapnel_carrier_105jap still alive 1.95 s after its spawn, past its 1.450 s end, in dummy.inc shrapnel_carrier_105jap on spawn"}
+		}
+		{delay 0.892		; the burst (fuze time): from here a stop on a wall or the ground is normal
+			{tags add "shr_burst"}	; a tag, not a flag (flag table 127 of 128)
+		}
+		{delay 0.912		; ring 1: 91.2 m game, 2.0 m past the burst = real 6 m
+			{blastwave c4 0.000195 r0 0.62 r1 0.63 offset 0 0 10}	; inner 0.8 w, p 0.95 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+			{blastwave c4 0.000195 r0 1.25 r1 1.26 offset 0 0 10}	; outer 1.6 w, p 0.95 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+		}
+		{delay 0.919		; ring 2: 91.9 m game, 2.7 m past the burst = real 8 m
+			{blastwave c4 0.000195 r0 0.71 r1 0.72 offset 0 0 10}	; inner 0.8 w, p 0.95 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+			{blastwave c4 0.000195 r0 1.42 r1 1.43 offset 0 0 10}	; outer 1.6 w, p 0.95 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+		}
+		{delay 0.928		; ring 3: 92.8 m game, 3.6 m past the burst = real 11 m
+			{blastwave c4 0.000195 r0 0.80 r1 0.81 offset 0 0 10}	; inner 0.8 w, p 0.95 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+			{blastwave c4 0.00019 r0 1.61 r1 1.62 offset 0 0 10}	; outer 1.6 w, p 0.90 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+		}
+		{delay 0.937		; ring 4: 93.7 m game, 4.6 m past the burst = real 14 m
+			{blastwave c4 0.000195 r0 0.91 r1 0.92 offset 0 0 10}	; inner 0.8 w, p 0.95 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+			{blastwave c4 0.00018 r0 1.83 r1 1.84 offset 0 0 10}	; outer 1.6 w, p 0.80 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+		}
+		{delay 0.948		; ring 5: 94.8 m game, 5.7 m past the burst = real 17 m
+			{blastwave c4 0.000195 r0 1.04 r1 1.05 offset 0 0 10}	; inner 0.8 w, p 0.95 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+			{blastwave c4 0.000165 r0 2.07 r1 2.08 offset 0 0 10}	; outer 1.6 w, p 0.65 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+		}
+		{delay 0.961		; ring 6: 96.1 m game, 6.9 m past the burst = real 21 m
+			{blastwave c4 0.00019 r0 1.18 r1 1.19 offset 0 0 10}	; inner 0.8 w, p 0.90 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+			{blastwave c4 0.00015 r0 2.35 r1 2.36 offset 0 0 10}	; outer 1.6 w, p 0.50 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+		}
+		{delay 0.975		; ring 7: 97.5 m game, 8.3 m past the burst = real 25 m
+			{blastwave c4 0.00018 r0 1.34 r1 1.35 offset 0 0 10}	; inner 0.8 w, p 0.80 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+			{blastwave c4 0.00014 r0 2.67 r1 2.68 offset 0 0 10}	; outer 1.6 w, p 0.40 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+		}
+		{delay 0.991		; ring 8: 99.1 m game, 9.9 m past the burst = real 30 m
+			{blastwave c4 0.000165 r0 1.52 r1 1.53 offset 0 0 10}	; inner 0.8 w, p 0.65 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+			{blastwave c4 0.00013 r0 3.03 r1 3.04 offset 0 0 10}	; outer 1.6 w, p 0.30 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+		}
+		{delay 1.009		; ring 9: 100.9 m game, 11.7 m past the burst = real 36 m
+			{blastwave c4 0.000155 r0 1.72 r1 1.73 offset 0 0 10}	; inner 0.8 w, p 0.55 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+			{blastwave c4 0.00012 r0 3.44 r1 3.45 offset 0 0 10}	; outer 1.6 w, p 0.20 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+		}
+		{delay 1.030		; ring 10: 103.0 m game, 13.8 m past the burst = real 42 m
+			{blastwave c4 0.000145 r0 1.95 r1 1.96 offset 0 0 10}	; inner 0.8 w, p 0.45 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+			{blastwave c4 0.000115 r0 3.90 r1 3.91 offset 0 0 10}	; outer 1.6 w, p 0.15 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+		}
+		{delay 1.053		; ring 11: 105.3 m game, 16.1 m past the burst = real 49 m
+			{blastwave c4 0.000135 r0 2.22 r1 2.23 offset 0 0 10}	; inner 0.8 w, p 0.35 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+			{blastwave c4 0.00011 r0 4.43 r1 4.44 offset 0 0 10}	; outer 1.6 w, p 0.10 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+		}
+		{delay 1.080		; ring 12: 108.0 m game, 18.8 m past the burst = real 57 m
+			{blastwave c4 0.000125 r0 2.51 r1 2.52 offset 0 0 10}	; inner 0.8 w, p 0.25 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+			{blastwave c4 0.00011 r0 5.03 r1 5.04 offset 0 0 10}	; outer 1.6 w, p 0.10 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+		}
+		{delay 1.110		; ring 13: 111.0 m game, 21.8 m past the burst = real 66 m
+			{blastwave c4 0.00012 r0 2.85 r1 2.86 offset 0 0 10}	; inner 0.8 w, p 0.20 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+			{blastwave c4 0.000105 r0 5.71 r1 5.72 offset 0 0 10}	; outer 1.6 w, p 0.05 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+		}
+		{delay 1.144		; ring 14: 114.4 m game, 25.2 m past the burst = real 76 m
+			{blastwave c4 0.000115 r0 3.24 r1 3.25 offset 0 0 10}	; inner 0.8 w, p 0.15 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+			{blastwave c4 0.000105 r0 6.48 r1 6.49 offset 0 0 10}	; outer 1.6 w, p 0.05 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+		}
+		{delay 1.183		; ring 15: 118.3 m game, 29.1 m past the burst = real 88 m
+			{blastwave c4 0.00011 r0 3.68 r1 3.69 offset 0 0 10}	; inner 0.8 w, p 0.10 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+			{blastwave c4 0.000105 r0 7.35 r1 7.36 offset 0 0 10}	; outer 1.6 w, p 0.05 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+		}
+		{delay 1.227		; ring 16: 122.7 m game, 33.5 m past the burst = real 102 m
+			{blastwave c4 0.00011 r0 4.17 r1 4.18 offset 0 0 10}	; inner 0.8 w, p 0.10 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+			{blastwave c4 0.000105 r0 8.34 r1 8.35 offset 0 0 10}	; outer 1.6 w, p 0.05 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+		}
+		{delay 1.277		; ring 17: 127.7 m game, 38.5 m past the burst = real 117 m
+			{blastwave c4 0.000105 r0 4.73 r1 4.74 offset 0 0 10}	; inner 0.8 w, p 0.05 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+			{blastwave c4 0.000105 r0 9.47 r1 9.48 offset 0 0 10}	; outer 1.6 w, p 0.05 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+		}
+		{delay 1.334		; ring 18: 133.4 m game, 44.2 m past the burst = real 134 m
+			{blastwave c4 0.000105 r0 5.37 r1 5.38 offset 0 0 10}	; inner 0.8 w, p 0.05 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+			{blastwave c4 0.000105 r0 10.75 r1 10.76 offset 0 0 10}	; outer 1.6 w, p 0.05 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+		}
+		{delay 1.398		; ring 19: 139.8 m game, 50.7 m past the burst = real 153 m
+			{blastwave c4 0.000105 r0 6.10 r1 6.11 offset 0 0 10}	; inner 0.8 w, p 0.05 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+			{blastwave c4 0.000105 r0 12.20 r1 12.21 offset 0 0 10}	; outer 1.6 w, p 0.05 | raise 10 units = 0.5 m (offset is in engine units of 1/20 m; was 0.5 = 2.5 cm) 2026-11-29
+		}
+		{delay 1.450		; last ring + 0.05 s
+			{delete}
+		}
+	}
+	{on contact			; a wall, sandbag, vehicle, gun or tree (collider "stuff"): the rest of the pattern is stopped
+		{if not tagged "shr_burst" {con "ROBZ-ALERT robz_shrapnel_carrier_stopped_before_burst: shrapnel_carrier_105jap met a wall, vehicle, gun or tree before its burst at 0.892 s (89.17 m): this shot fired no ring (aimed short of the burst point, or a wall or slope on the line), in dummy.inc shrapnel_carrier_105jap on contact"}}	; ALERT 2026-11-29
+		{delete}
+	}
+	{on ground_hit		; the ground at the aim point (the arc ends there) or a slope before it
+		{if not tagged "shr_burst" {con "ROBZ-ALERT robz_shrapnel_carrier_stopped_before_burst: shrapnel_carrier_105jap met the ground before its burst at 0.892 s (89.17 m): this shot fired no ring (aimed short of the burst point, or a wall or slope on the line), in dummy.inc shrapnel_carrier_105jap on ground_hit"}}	; ALERT 2026-11-29
+		{delete}
+	}
+}
+
 {"fx_piece_flame"
 	{on spawn
 		{volumes "body" disable contact}

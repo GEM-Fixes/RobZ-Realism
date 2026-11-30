@@ -1,0 +1,47 @@
+{from "pattern ap"
+	{tag "big" "size_maximum" "fg"}	; 2026-11-29 (owner: "2 yes", class tags for the 8 classless rounds): HE type tag fg, as bullet210 (German 21 cm) and every 183-290 mm HE (no class tag, as they); was no fg
+	{tag "shell_maximum"}	; 2026-11-29 (owner: "Add as needed", top damage class for HE of 183 mm and up): shell_maximum, as the 150-170 mm HE rounds; was no class
+	{tag "itemin2hands"}
+	{tag "no_ricochet"}
+	{inventory
+		{size 4 2}
+		{weight 150}
+	}
+	{mass 110}	; 2026-11-29 (owner: "3 handle ALL weapon and ammo masses to the best of your ability"): complete round, 210/22 howitzer: projectile about 101 + charge [I]; was 50
+	{entity "shell_fg_ita_210"}
+
+	{detonationThickness 1}
+	{applyProjectile}
+
+	; 2026-11-29 (owner: "adjust to fit cubic"): 210 mm ita, 15.7 kg (Valour-GoH); f = (kg/50)^(1/3) = 0.680 from the 28 cm block (50 kg: 40 @3-8, 18 @8-15, 1.2 @25-35, 0.1 @40)
+	; was 24.7@1-2, 16@7-12, 1@12-18; soldier kill radius 14.5 -> 20.6 m (fit 7.97 x kg^(1/3) = 20.0 m)
+	; F ladder, blast rework 2026-11-30 (owner: "Begin implementing the now current version of the blast rework";
+	; F-long chosen, owner "A"): flat 0.006 to the core edge c 10.28 m, linear to 0 at 42.61 m.
+	; human.inc reads the kill chance from the energy (one shared table). Round 203 mm M106 family, nearest family by calibre [I].
+	; Listed first so its blast_hit comes before the strong layers of the same burst [I].
+	{damage blastwave
+		{energy 0.006}
+		{area 10.28 42.61}
+	}
+	{damage add blastwave	; anti-tank
+		{energy 27.2}
+		{area 2 5.5}
+	}
+	{damage add blastwave	; anti-building
+		{energy 12.2}
+		{area 5.5 10}
+	}
+	{damage add blastwave	; anti-infantry
+		{energy 1.2}
+		{area 17 24}
+	}
+
+	{trace
+		{view "/texture/fx/trace"
+			{Light 0.5}
+			{ScaleX 2}
+			{ScaleY 0.2}
+		}
+		{length 3}
+	}
+}

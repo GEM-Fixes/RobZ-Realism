@@ -11,10 +11,10 @@
 {"fiat626_art" "FIAT 626"}
 ; -- group b5 --
 ; [new] card "ammo_box_axm_inf" cost 50 lvl 1 | soldiers axm_bul_vehicle_supporter x2 | tags 44 | units/axis_minor/vehicles.set:13
-{"ammo_box_axm_inf" "Infantry ammo"}
+{"ammo_box_axm_inf" "Infantry Ammo"}
 ; -- group b6 --
 ; [new] card "ammo_box_axm_art" cost 75 lvl 1 | soldiers axm_bul_vehicle_supporter x2 | tags 44 | units/axis_minor/vehicles.set:14
-{"ammo_box_axm_art" "Heavy ammo"}
+{"ammo_box_axm_art" "Heavy Ammo"}
 ; -- group b7 --
 ; [new] card "ammo_box_axm_special" cost 100 lvl 1 | soldiers axm_bul_vehicle_supporter x2 | tags 44 | units/axis_minor/vehicles.set:15
-{"ammo_box_axm_special" "Special ammo"}
+{"ammo_box_axm_special" "Special Ammo"}

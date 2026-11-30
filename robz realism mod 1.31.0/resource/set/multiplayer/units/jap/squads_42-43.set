@@ -13,10 +13,10 @@
 ;------------------------------regular squad || vet 2/3/4-----------------------------------------------------------
 
 ;{price {rule squad} {members 163.17} {cost 163}}
-("squad_5" side(jap) name(riflemans_t96_42) member1(squadleader:1) member2(rifle:4) member3(rifleb:7) member4(smg:2) member5(mgun2:1) charge(0) tags(42 43) group(squad_3) button(squad1) level(1) cost(160) fore(1.0))
+("squad_6" side(jap) name(riflemans_t96_42) member1(squadleader:1) member2(rifle:3) member3(rifleb:7) member4(smg:2) member5(mgun2:1) member6(rifle_grenadier_he:1) charge(0) tags(42 43) group(squad_3) button(squad1) level(1) cost(160) fore(1.0)) ; 2026-11-29 jgrenade, owner: "use mace as reference": one rifleman -> HE rifle grenadier rifle_grenadier_he (MACE regular rifle squad has one); was squad_5, rifle:4
 
 ;{price {rule squad} {members 163.17} {cost 163}}
-("squad_5" side(jap) name(riflemans_42) member1(squadleader:1) member2(rifle:4) member3(rifleb:7) member4(smg:2) member5(mgun:1) charge(0) tags(42 43) group(squad_3) button(squad1) level(1) cost(160) fore(1.0))
+("squad_6" side(jap) name(riflemans_42) member1(squadleader:1) member2(rifle:3) member3(rifleb:7) member4(smg:2) member5(mgun:1) member6(rifle_grenadier_he:1) charge(0) tags(42 43) group(squad_3) button(squad1) level(1) cost(160) fore(1.0)) ; 2026-11-29 jgrenade, owner: "use mace as reference": one rifleman -> HE rifle grenadier rifle_grenadier_he (MACE regular rifle squad has one); was squad_5, rifle:4
 
 ;------------------------------imperial guards ||| --------------------------------------------------------------
 
@@ -30,7 +30,7 @@
 
 ;{price {rule squad} {members 256.9} {cost 257}}
 ("squad_4" side(jap) name(elites_42) member1(elite:6) member2(elite2:3) member3(elite3:2) member4(elite4:4) charge(360) tags(42 43) group(squad_5) button(squad1) level(1) cost(300) fore(1.0))
-("squad_6_vehicle" side(jap) name(elites_42_drop) vehicle1(airborne_spawner) member1(elite:6) member2(elite2:3) member3(elite3:2) member4(elite4:4) member5(a:0) member6(a:0) charge(900) tags(42 43 only-one) group(squad_5) button(squad1) level(1) cost(400) fore(1.0))
+("squad_with4types_vehicle" side(jap) name(elites_42_drop) c(900) g(squad_5) v1(airborne_spawner) c1(elite:6) c2(elite2:3) c3(elite3:2) c4(elite4:4) b(squad1) t(42 43 only-one) level(1) cost(400) f(1.0)) ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was squad_6_vehicle with member5(a:0) member6(a:0) (no breed a)
 
 ;------------------------------stormtroopers |||| vet 6---------------------------------------------------------
 

@@ -1,5 +1,6 @@
 ; desc.lng mod part: desc/entity/* keys no buy-list card names, .def under tank_light (source order)
 ; mod part, source order; above each key: [new|changed] and why no buy-list card names it
+; -- side: - --
 ; [new] no buy-list card names this key
 {"bt7_35" "BT-7"}
 ; [new] no buy-list card names this key

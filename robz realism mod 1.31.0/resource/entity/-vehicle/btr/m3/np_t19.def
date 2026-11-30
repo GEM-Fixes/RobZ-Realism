@@ -113,6 +113,25 @@
 			disorder_time(1.5) order_time(1.5)
 		)
 	)
+	; abm_howitzer: calls "accuracy_by_motion"
+	;   e.g. ("abm_howitzer")
+	(define "abm_howitzer"
+		("accuracy_by_motion"
+			max_linear(10) accuracy_by_linear(0.9)
+			max_angular(4) accuracy_by_angular(0.9)
+			disorder_time(1.2) order_time(1.0)
+		)
+	)
+	; 2026-11-30 owner: "48.13 fix the t19 to gun equivalent" - abm_direct_how copied here from tank_unarmed.ext, same numbers (armoredcar.ext has none)
+	; abm_direct_how: calls "accuracy_by_motion"
+	;   e.g. ("abm_direct_how")
+	(define "abm_direct_how"
+		("accuracy_by_motion"
+			max_linear(3) accuracy_by_linear(0.3)
+			max_angular(2) accuracy_by_angular(0.4)
+			disorder_time(1.0) order_time(5.0)
+		)
+	)
 
 	{extender "inventory"
 		{box
@@ -128,13 +147,16 @@
 			{RestoreIKAfterAim}
 			{charger "gunner"}
 			{StationaryFiring}
+			; 2026-11-30 owner: "44.1 block of class" and "44.2 down to tank settings" gun no block to abm_howitzer, gun1_2 abm_medium_v2 to abm_low_v4, abm_howitzer defined here as tank_unarmed.ext
+			("abm_howitzer")
 		}
 		{place "gun1_2"
 			{RestoreIKAfterAim}
 			{type "gun_change_direct"}
 			{charger "gunner"}
 			{weapon "105mm_m2a1_2"}
-			("abm_medium_v2")
+			; 2026-11-30 owner: "48.13 fix the t19 to gun equivalent" - was abm_low_v4
+			("abm_direct_how")
 			{basic}
 		}
 		{place "mgun"

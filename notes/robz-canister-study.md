@@ -796,3 +796,130 @@ Owner: "Also drop the as64 engine changes. Only describe them broadly for jow" (
 - On AS64, as on the original game, the rings are sourceless: they harm every side and credit nobody.
 - Guns fire canister only when it is loaded by hand (points 1 and 2 above are not written).
 - Both ideas are described broadly in robz-as64-engine-ideas.md (ideas 1 and 2).
+
+## 13. Grid variant (design D), 2026-11-29
+
+Owner's idea: a grid of dummy carriers that change shape to stand for the spread over distance and delete themselves
+when they hit something; the carriers that meet nothing fly on. Built in the blast test range only, 37 mm only, as a
+test round "cgrid" beside C's "canister". Not run in the game. Generator: E:\arsenal-tmp\wave10\grid\gridgen.js
+(model in gridcalc.js; tables in gridgen.out.txt). Rerun `node gridgen.js --write` after post.js, canister_test.js
+or fuze_test.js (those rebuild 0.mi and drop the grid lanes).
+
+### 13.1 Engine facts ([V] = read in the AS64 source; behaviour in the game is still [T])
+
+1. Fixed directions [V]. Each particleview has its own generator. `{psi a}` turns the emit axis about the WORLD
+   vertical from the shell's flight line (azimuth + a; `{theta b}` adds to the polar angle). There is no roll term,
+   so "left" stays left. Angles are degrees; a deviation of 0 draws no random.
+   eParticleGenerator.cpp:239-249, :319-339, :59-66; the tracer is turned to its velocity at eBullet.cpp:529.
+   1b. The cell is created with a position only: its own frame is the world default, not the flight line
+   (eParticleGeneratorEntity.cpp:88-90) [V].
+   1c. The emission radius defaults to 1 m: without `{radius 0}` each entity starts 1 m off the line at a random
+   angle round it (eParticleGenerator.h:35, eParticleGeneratorEntity.cpp:81-83) [V]. C's tails have no radius.
+2. Same tick, shared random [V]. All views restart together with spawn delay ZERO, so all 5 cells leave on the same
+   first tick (eParticleGenerator.cpp:86-96, eTime.h:124, eParticleGeneratorEntity.cpp:64-65). Each cell takes
+   2 draws (entity pick, start angle) from the shared sim random, in the same order on every machine
+   (eParticleGeneratorEntity.cpp:69, :83; eRandom.h:45).
+3. Per-cell delete, no cell-cell hits [V]. contact and ground_hit are per entity (eGameEntityPhysics.cpp:643-665).
+   Collision is one-way on the profile's collideWith and a pair forms if either side collides
+   (eGameEntityPhysics.cpp:125-145, :181-184). Profile "stuff" does not list "stuff" (colliders.set:83-86): cells
+   never hit each other. Thrown grenades (profile "grenade" lists stuff) can hit a cell.
+   3b. The grenade simulator sweeps one centre ray per tick (eBodySimulator.cpp:249-279); ground_hit fires only above
+   2.5 x the speed unit (:470-475); a fast ground touch keeps 15% of the speed (:218-241) [V].
+4. Entity caps [I]. entitymanager.set has no group for these names; no global entity cap was found in the engine.
+5. `{speed 0}` in emissionarea [I]. Rate 0: after the first entity the next delay is FloatToInt(1000 / 0)
+   (eParticleGeneratorEntity.cpp:128-131). +inf through FloatToInt is a shift by 105 bits (undefined; x86 masks it
+   to 9, which gives 0, eFloatToInt.h), so the delay may never grow and the loop (:64-65) may emit without end. The
+   default (-1) stops after one. Only the 20 canister tails use 0; 290 other generators in the mod use the default.
+
+No fact kills the design. D's tail uses `{radius 0}` and no `{speed}`. C's tails keep both points (open point).
+
+### 13.2 Reshaping: set_skeleton and scale (owner: "change the shapes with a skeleton set command")
+
+The earlier line "no script action can reshape a model" is withdrawn.
+- set_skeleton (eIA_Skeleton.cpp:312-342) calls Entity::SetSkeleton(target, original name + suffix, sync). It loads
+  the entity def `<name><suffix>` and swaps the model; the volumes are copied and rebuilt, then the zones, obstacle
+  area and stationary flag are updated (eEntityAPI.cpp:89-152, :126-139) [V].
+- The word `sync` means "keep the pose" (copy the bone state), not network sync (eEntityAPI.cpp:98-100) [V]. It draws
+  no random and runs inside the sim tick, so it is the same on every machine [V by code; MP [T]].
+- Suffixes always add to the ORIGINAL name (SetModel changes the model name, not the resource id,
+  eEntity.cpp:201-215): `_g1`, `_g2`, `_g3` each name a def of their own [V]. A failed load logs
+  "SetSkeleton() failed: entity '...'" (eEntityAPI.cpp:93) [V].
+- Text-only variants work: a def may hold `{box x y z}` (full sizes) and spheres with no 3D file
+  (eGameEntityVolumeGeneric.cpp:88-93, eTraceVolume.cpp:666-668) [V]. Real use: the mod's fortify.inc:86
+  `{set_skeleton "_x"}`.
+- scale (eAction_Scale, eIA_Skeleton.cpp:592-642) runs on interaction timers in the sim tick, in steps (40, or one
+  per 0.1 s). SetScale sets a scale bone matrix, clamped 0.1-10 (eEntity.cpp:250-270, :51-52) [V]. Volumes take
+  their frame from the bone (eGameEntityVolume.cpp:193-201), so collision may scale as well, but that is [I]. D uses
+  set_skeleton, which rebuilds the volumes for certain.
+- What the growing shape buys: a cell's catch box widens with the pattern (lane width 0.4 w at mid band: 0.79 m,
+  1.40 m, 2.24 m from 15, 30 and 50 m), so a wall corner or hull that covers part of a lane stops that cell, not only
+  one that meets its centre ray.
+- What it does not buy: kills. Men use profile noContactsAtAll and "stuff" lacks the human group, so no contact or
+  overlap pair forms with a man (overlap event eGameEntityVolume.cpp:151-159 needs a pair) [V]. Kills stay as chance
+  discs (blastwave c4 into the human.inc canister_ring dispatcher, unchanged).
+- The box keeps the world frame (fact 1b), not the flight line; it is square across (W x W x 1.2 m) so the turn
+  matters less. At 100 m/s a body moves 5 m per tick: a thin side obstacle is caught only where a tick ends in it [I].
+
+### 13.3 Design numbers (37 mm, test only)
+
+- Layout fan5b: 5 cells on a level fan at 0, +-0.4 w, +-0.8 w (w = 0.0875 x game m); psi 0, +-2.005, +-4.004 deg.
+  A ring of 7 (bore + 6 at 0.6) was tried and dropped: its low cells meet the ground near 22 m and its high ones
+  pass over heads.
+- 22 discs per cell from 8 m to 78.3 m (geometric), radius 0.8 w at each disc. Chances per class (c / inner / outer)
+  fitted to the real pattern with a robust term (one side's cells dead: the open-side men keep the real chance).
+  Fit error (weighted mean square): C 0.0137, D 0.0042.
+- Growth: set_skeleton `_g1` at 0.150 s, `_g2` at 0.300 s, `_g3` at 0.500 s; end and delete at 0.833 s.
+- Energy code as C: E = 0.0001 x (1 + p), bands of 0.05 up to 0.95.
+
+### 13.4 Chance table (one standing man; real / C / D; game m, real m in brackets)
+
+| range      | centre             | 0.8 w              | 1.5 w           |
+|------------|--------------------|--------------------|-----------------|
+| 9.8 (25)   | 1.00 / 1.00 / 1.00 | 0.98 / 0.64 / 0.95 | 0 / 0.45 / 0    |
+| 19.6 (50)  | 0.95 / 0.84 / 0.83 | 0.63 / 0.84 / 0.30 | 0 / 0.30 / 0    |
+| 39.2 (100) | 0.53 / 0.46 / 0.32 | 0.22 / 0.23 / 0.15 | 0 / 0.10 / 0.10 |
+| 58.8 (150) | 0.28 / 0.28 / 0.35 | 0.10 / 0.10 / 0.10 | -               |
+| 78.3 (200) | 0.17 / 0.19 / 0.05 | 0.06 / 0.05 / 0.10 | -               |
+
+Behind cover (2D ray model; test lanes dhouse and dhull):
+
+| case                              | man                   | real | C    | D    |
+|-----------------------------------|-----------------------|------|------|------|
+| house corner, l1/l2 dead at 20 m  | 40 m, +2.8 (behind)   | 0    | 0.23 | 0.00 |
+| house corner                      | 40 m, on the line     | 0.51 | 0.46 | 0.29 |
+| house corner                      | 40 m, -2.8 (open)     | 0.21 | 0.23 | 0.15 |
+| house corner                      | 60 m, +4.2 (behind)   | 0    | 0.05 | 0    |
+| hull, c dead 15.1 m, l1/l2 13.9 m | 30 m, +2 (behind)     | 0    | 0.32 | 0    |
+| hull                              | 30 m, on the line     | 0.72 | 0.73 | 0.30 |
+| hull                              | 30 m, -2 (open)       | 0.37 | 0.32 | 0.30 |
+
+45 mm and 76 mm (not built): 45 mm D 73 blasts against C 34 (error C 0.0099, D 0.0032); 76 mm D 77 against C 32
+(error C 0.0169, D 0.0047).
+
+### 13.5 Cost
+
+- Per shot: D 5 bodies + 76 disc blasts + 15 set_skeleton; C 1 body + 38 blasts. D = 2.0 x C in blasts (aim: 3 x).
+- 10-gun volley: D 50 bodies + 760 blasts + 150 set_skeleton; C 10 bodies + 380 blasts. Frame cost [T].
+
+### 13.6 Risks and open points
+
+- C's tails: `{speed 0}` (fact 5) and no `{radius 0}` (fact 1c: the carrier starts up to 1 m off the line, maybe 1 m
+  low at a 1 m line height) [I]. Not changed in this job; owner to decide. Test: one C shot, watch for a stall or
+  many carriers.
+- The tracer may fly one tick before the cells emit: the cells start a few m downrange [T].
+- The test trail fx may vanish at the first set_skeleton (the model swap hides views) [T].
+- A grazing ground touch may not fire ground_hit (speed threshold) and slows the cell to 15%: its later discs would
+  bunch [T]. Mass and speed after the volume rebuild [I].
+- Left/right sign of psi [I]: check on lane dhouse which side the l cells take.
+- The grid lanes give each gun 10 canister + 10 cgrid; inventory capacity [T].
+- No kill credit, harms every side: as C. Men do not shadow each other (study R14): as C.
+- Rising ground cannot be built on the flat range: proxy = attack ground short of the men; a slope map is open.
+
+### 13.7 D against C
+
+Better: zero behind cover where C gives 0.23-0.32; a sharper pattern edge (0 at 1.5 w where C gives 0.30-0.45 close
+in); a lower mean fit error; each lane dies on its own.
+Worse: 2 x the blasts, 5 bodies and 15 model swaps per shot; under-kill on the open side next to cover and on the
+line behind a hull (a dead cell takes its lane's chance with it); dips (39 m centre 0.32 against 0.53, 78 m centre
+0.05 against 0.17); more parts that are [T].
+Deciding test: robz-shrapnel-fuze-test.md section 8.

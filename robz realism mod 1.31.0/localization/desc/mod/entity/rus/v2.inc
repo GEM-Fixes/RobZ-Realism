@@ -5,7 +5,7 @@
 {"ds39_degtyaryov" "DS-39 Degtyaryov"}
 ; -- group c6 --
 ; [new] card "dshk_zenit" cost 190 lvl 1 | soldiers vehicle_supporter x2 | tags all 44 45 43 42 41 | units/rus/vehicles_44-45.set:32 | also under rus_guard/v2; cards dshk_zenit, dshk_zenit_guard(rus_guard)
-{"dshk_zenit" "DShK tripod"}
+{"dshk_zenit" "DShK Tripod"}
 ; -- group c99 --
 ; [new] card "m42" cost 150 lvl 1 | soldiers vehicle_supporter x2 | tags all 44 45 43 42 | units/rus/vehicles_44-45.set:34
 {"m42" "M-42"}
@@ -20,7 +20,7 @@
 {"maxim_1910_30" "Maxim 1910 HMG"}
 ; -- group c7 --
 ; [new] card "bm_37" cost 350 lvl 1 | soldiers vehicle_supporter x2 | tags 43 mortar 42 41 | units/vehicles_x.set:32 | also under rus/v22; cards bm_37, bm_37_seq(rus), bm_37_seqx2(rus)
-{"bm_37" "BM-37 82mm mortar"}
+{"bm_37" "BM-37 82mm Mortar"}
 ; -- group c12 --
 ; [new] card "np_52k_43" cost 400 lvl 1 | soldiers vehicle_supporter x2 | tags medium 43 | units/vehicles_x.set:178 | cards np_52k_43, np_52k_43_towed
 {"np_52k_43" "52-K"}

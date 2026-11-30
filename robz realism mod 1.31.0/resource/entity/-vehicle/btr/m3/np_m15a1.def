@@ -42,14 +42,14 @@
 	{extender "inventory"
 		{Box
 			{item "ammo hmgun ap" 2500}
-			{item "bullet37 us zenite" 150}
-			{item "bullet37 us fg zenite" 150}
+			{item "bullet37 us_aa zenite" 150}	; 2026-11-30 owner: "Set 53 default" - was "bullet37 us zenite"
+			{item "bullet37 us_aa fg zenite" 150}	; 2026-11-30 owner: "Set 53 default" - was "bullet37 us fg zenite"
 		}
 	}
 	{Weaponry
 		{place "gun"
 			{RestoreIKAfterAim}
-			{weapon "37mm_m1a2" filling "ammo bullet37 us zenite" 4}
+			{weapon "37mm_m1a2" filling "ammo bullet37 us_aa zenite" 4}	; 2026-11-30 owner: "Set 53 default" - was "ammo bullet37 us zenite"
 			("abm_zenite")
 			{charger "gunner"}
 		}
@@ -60,6 +60,8 @@
 			{gunner "gunner2"}
 			{charger "gunner2"}
 			{basic}
+			; 2026-11-30 owner: "44.1 block of class" mgun no block to abm_mgun_heavy_v2
+			("abm_mgun_heavy_v2")
 		}
 	}
 

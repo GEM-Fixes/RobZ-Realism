@@ -10,13 +10,13 @@
 ; [new] card "m3_seq(usa)" cost 175 lvl 1 | soldiers vehicle_supporter x2 | vehicles m3_usa_single | tags all 42 43 44 45 | units/usa/vehicles_43-45.set:9 | in {content} of card "m3_seq(usa)"; cards m3_seq(usa), m3_seqx2(usa); copy of m3_usa_single (with crew)
 {"m3_usa_single" "M5A1"}
 ; [new] card "m2halftrack" cost 185 lvl 1 | soldiers vehicle_supporter x4 | tags all 42 43 44 45 | units/usa/vehicles_43-45.set:11
-{"m2halftrack" "M2"}
+{"m2halftrack" "M2 Half-Track"}
 ; -- group b66 --
 ; [new] card "m4a3m_eng_single" cost 350 lvl 1 | soldiers tankman, tankman2 | tags all 43 44 45 deminer eng | units/usa/vehicles_43-45.set:15 | also under eng/v1
 {"m4a3m_eng_single" "M4A3M"}
 ; -- group b11 --
 ; [new] card "ammo_box_us_inf" cost 30 lvl 1 | soldiers vehicle_supporter x2 | tags all 42 43 44 45 | units/usa/vehicles_43-45.set:16
-{"ammo_box_us_inf" "Infantry ammunition crate (USA)"}
+{"ammo_box_us_inf" "Infantry Ammunition Crate (USA)"}
 ; -- group b12 --
 ; [new] card "ammo_box_us_art" cost 50 lvl 1 | soldiers vehicle_supporter x2 | tags all 42 43 44 45 | units/usa/vehicles_43-45.set:17
-{"ammo_box_us_art" "Heavy ammunition crate (USA)"}
+{"ammo_box_us_art" "Heavy Ammunition Crate (USA)"}

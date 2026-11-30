@@ -1834,6 +1834,216 @@
 			{move_mode hold}
 		}
 	}
+	; grid canister lanes (gridgen.js, design D, 2026-11-29): dhouse (house corner), dhull (a hull between); not run in the game
+	{Entity "m3cannon" 0xe000
+		{Position -4000 -2200}
+		{xform zl 0}
+		{Player 2}
+		{MID 147}
+	}
+	{Human "mp/ger/rifle" 0xe001
+		{Position -4120 -2230}
+		{xform zl 0}
+		{Player 2}
+		{MID 148}
+	}
+	{Human "mp/ger/rifle" 0xe002
+		{Position -4120 -2200}
+		{xform zl 0}
+		{Player 2}
+		{MID 149}
+	}
+	{Human "mp/ger/rifle" 0xe003
+		{Position -4120 -2170}
+		{xform zl 0}
+		{Player 2}
+		{MID 150}
+	}
+	{Human "mp/ger/ger_volkssturm_rifle_faustpatrone" 0xe004
+		{Position -3200 -2144}
+		{xform zl 0}
+		{Player 1}
+		{MID 151}
+	}
+	{Human "mp/ger/ger_volkssturm_rifle_faustpatrone" 0xe005
+		{Position -3200 -2200}
+		{xform zl 0}
+		{Player 1}
+		{MID 152}
+	}
+	{Human "mp/ger/ger_volkssturm_rifle_faustpatrone" 0xe006
+		{Position -3200 -2256}
+		{xform zl 0}
+		{Player 1}
+		{MID 153}
+	}
+	{Human "mp/ger/ger_volkssturm_rifle_faustpatrone" 0xe007
+		{Position -2800 -2116}
+		{xform zl 0}
+		{Player 1}
+		{MID 154}
+	}
+	{Human "mp/ger/ger_volkssturm_rifle_faustpatrone" 0xe008
+		{Position -2800 -2284}
+		{xform zl 0}
+		{Player 1}
+		{MID 155}
+	}
+	{Entity "m3cannon" 0xe009
+		{Position -4000 -1100}
+		{xform zl 0}
+		{Player 2}
+		{MID 156}
+	}
+	{Human "mp/ger/rifle" 0xe00a
+		{Position -4120 -1130}
+		{xform zl 0}
+		{Player 2}
+		{MID 157}
+	}
+	{Human "mp/ger/rifle" 0xe00b
+		{Position -4120 -1100}
+		{xform zl 0}
+		{Player 2}
+		{MID 158}
+	}
+	{Human "mp/ger/rifle" 0xe00c
+		{Position -4120 -1070}
+		{xform zl 0}
+		{Player 2}
+		{MID 159}
+	}
+	{Human "mp/ger/ger_volkssturm_rifle_faustpatrone" 0xe00d
+		{Position -3400 -1060}
+		{xform zl 0}
+		{Player 1}
+		{MID 160}
+	}
+	{Human "mp/ger/ger_volkssturm_rifle_faustpatrone" 0xe00e
+		{Position -3400 -1100}
+		{xform zl 0}
+		{Player 1}
+		{MID 161}
+	}
+	{Human "mp/ger/ger_volkssturm_rifle_faustpatrone" 0xe00f
+		{Position -3400 -1140}
+		{xform zl 0}
+		{Player 1}
+		{MID 162}
+	}
+	{Entity "pz2f" 0xe010
+		{Position -3700 -1046}
+		{xform zl 90}
+		{Player 1}
+		{MID 163}
+	}
+	{Tags "player" "player_start" "rb_g_dhouse" 0xe000}
+	{Tags "player" "player_start" "rb_g_dhouse_crew" 0xe001}
+	{Tags "player" "player_start" "rb_g_dhouse_crew" 0xe002}
+	{Tags "player" "player_start" "rb_g_dhouse_crew" 0xe003}
+	{Tags "enemy" "rb_dhouse_n" 0xe004}
+	{Tags "enemy" "rb_dhouse_c" 0xe005}
+	{Tags "enemy" "rb_dhouse_s" 0xe006}
+	{Tags "enemy" "rb_dhouse_n60" 0xe007}
+	{Tags "enemy" "rb_dhouse_s60" 0xe008}
+	{Tags "player" "player_start" "rb_g_dhull" 0xe009}
+	{Tags "player" "player_start" "rb_g_dhull_crew" 0xe00a}
+	{Tags "player" "player_start" "rb_g_dhull_crew" 0xe00b}
+	{Tags "player" "player_start" "rb_g_dhull_crew" 0xe00c}
+	{Tags "enemy" "rb_dhull_n" 0xe00d}
+	{Tags "enemy" "rb_dhull_c" 0xe00e}
+	{Tags "enemy" "rb_dhull_s" 0xe00f}
+	{Tags "enemy" "rb_dhull_hull" 0xe010}
+	{Brain 0xe001
+		{Properties
+			{control user}
+			{fire_mode hold}
+			{move_mode hold}
+		}
+	}
+	{Brain 0xe002
+		{Properties
+			{control user}
+			{fire_mode hold}
+			{move_mode hold}
+		}
+	}
+	{Brain 0xe003
+		{Properties
+			{control user}
+			{fire_mode hold}
+			{move_mode hold}
+		}
+	}
+	{Brain 0xe004
+		{Properties
+			{fire_mode hold}
+			{move_mode hold}
+		}
+	}
+	{Brain 0xe005
+		{Properties
+			{fire_mode hold}
+			{move_mode hold}
+		}
+	}
+	{Brain 0xe006
+		{Properties
+			{fire_mode hold}
+			{move_mode hold}
+		}
+	}
+	{Brain 0xe007
+		{Properties
+			{fire_mode hold}
+			{move_mode hold}
+		}
+	}
+	{Brain 0xe008
+		{Properties
+			{fire_mode hold}
+			{move_mode hold}
+		}
+	}
+	{Brain 0xe00a
+		{Properties
+			{control user}
+			{fire_mode hold}
+			{move_mode hold}
+		}
+	}
+	{Brain 0xe00b
+		{Properties
+			{control user}
+			{fire_mode hold}
+			{move_mode hold}
+		}
+	}
+	{Brain 0xe00c
+		{Properties
+			{control user}
+			{fire_mode hold}
+			{move_mode hold}
+		}
+	}
+	{Brain 0xe00d
+		{Properties
+			{fire_mode hold}
+			{move_mode hold}
+		}
+	}
+	{Brain 0xe00e
+		{Properties
+			{fire_mode hold}
+			{move_mode hold}
+		}
+	}
+	{Brain 0xe00f
+		{Properties
+			{fire_mode hold}
+			{move_mode hold}
+		}
+	}
 	{Environment "multi/multi_01"}
 	{Helpers
 		{event "start"}
@@ -2028,6 +2238,24 @@
 							{tag rb_g_cwall}
 						}
 					}
+					{"board"
+						{selector
+							{tag rb_g_dhouse_crew}
+							{type human}
+						}
+						{vehicle
+							{tag rb_g_dhouse}
+						}
+					}
+					{"board"
+						{selector
+							{tag rb_g_dhull_crew}
+							{type human}
+						}
+						{vehicle
+							{tag rb_g_dhull}
+						}
+					}
 					{"delay"
 						{time 1}
 					}
@@ -2133,6 +2361,46 @@
 					}
 					{"inventory"
 						{selector
+							{tag rb_g_c25}
+						}
+						{action add}
+						{item "bullet37 us cgrid"}
+						{amount 10}
+					}
+					{"inventory"
+						{selector
+							{tag rb_g_c25}
+						}
+						{action add}
+						{item "bullet37 us robz_test_air"}
+						{amount 5}
+					}
+					{"inventory"
+						{selector
+							{tag rb_g_c25}
+						}
+						{action add}
+						{item "bullet37 us robz_test_trace"}
+						{amount 5}
+					}
+					{"inventory"
+						{selector
+							{tag rb_g_c25}
+						}
+						{action add}
+						{item "bullet37 us robz_test_steep"}
+						{amount 5}
+					}
+					{"inventory"
+						{selector
+							{tag rb_g_c25}
+						}
+						{action add}
+						{item "bullet37 us robz_test_dud"}
+						{amount 5}
+					}
+					{"inventory"
+						{selector
 							{tag rb_g_c50}
 						}
 						{action add}
@@ -2146,6 +2414,46 @@
 						{action add}
 						{item "bullet37 us g1test"}
 						{amount 10}
+					}
+					{"inventory"
+						{selector
+							{tag rb_g_c50}
+						}
+						{action add}
+						{item "bullet37 us cgrid"}
+						{amount 10}
+					}
+					{"inventory"
+						{selector
+							{tag rb_g_c50}
+						}
+						{action add}
+						{item "bullet37 us robz_test_air"}
+						{amount 5}
+					}
+					{"inventory"
+						{selector
+							{tag rb_g_c50}
+						}
+						{action add}
+						{item "bullet37 us robz_test_trace"}
+						{amount 5}
+					}
+					{"inventory"
+						{selector
+							{tag rb_g_c50}
+						}
+						{action add}
+						{item "bullet37 us robz_test_steep"}
+						{amount 5}
+					}
+					{"inventory"
+						{selector
+							{tag rb_g_c50}
+						}
+						{action add}
+						{item "bullet37 us robz_test_dud"}
+						{amount 5}
 					}
 					{"inventory"
 						{selector
@@ -2165,6 +2473,46 @@
 					}
 					{"inventory"
 						{selector
+							{tag rb_g_c100}
+						}
+						{action add}
+						{item "bullet37 us cgrid"}
+						{amount 10}
+					}
+					{"inventory"
+						{selector
+							{tag rb_g_c100}
+						}
+						{action add}
+						{item "bullet37 us robz_test_air"}
+						{amount 5}
+					}
+					{"inventory"
+						{selector
+							{tag rb_g_c100}
+						}
+						{action add}
+						{item "bullet37 us robz_test_trace"}
+						{amount 5}
+					}
+					{"inventory"
+						{selector
+							{tag rb_g_c100}
+						}
+						{action add}
+						{item "bullet37 us robz_test_steep"}
+						{amount 5}
+					}
+					{"inventory"
+						{selector
+							{tag rb_g_c100}
+						}
+						{action add}
+						{item "bullet37 us robz_test_dud"}
+						{amount 5}
+					}
+					{"inventory"
+						{selector
 							{tag rb_g_cwall}
 						}
 						{action add}
@@ -2178,6 +2526,78 @@
 						{action add}
 						{item "bullet37 us g1test"}
 						{amount 10}
+					}
+					{"inventory"
+						{selector
+							{tag rb_g_cwall}
+						}
+						{action add}
+						{item "bullet37 us cgrid"}
+						{amount 10}
+					}
+					{"inventory"
+						{selector
+							{tag rb_g_dhouse}
+						}
+						{action add}
+						{item "bullet37 us canister"}
+						{amount 10}
+					}
+					{"inventory"
+						{selector
+							{tag rb_g_dhouse}
+						}
+						{action add}
+						{item "bullet37 us cgrid"}
+						{amount 10}
+					}
+					{"inventory"
+						{selector
+							{tag rb_g_dhull}
+						}
+						{action add}
+						{item "bullet37 us canister"}
+						{amount 10}
+					}
+					{"inventory"
+						{selector
+							{tag rb_g_dhull}
+						}
+						{action add}
+						{item "bullet37 us cgrid"}
+						{amount 10}
+					}
+					{"inventory"
+						{selector
+							{tag rb_g_cwall}
+						}
+						{action add}
+						{item "bullet37 us robz_test_air"}
+						{amount 5}
+					}
+					{"inventory"
+						{selector
+							{tag rb_g_cwall}
+						}
+						{action add}
+						{item "bullet37 us robz_test_trace"}
+						{amount 5}
+					}
+					{"inventory"
+						{selector
+							{tag rb_g_cwall}
+						}
+						{action add}
+						{item "bullet37 us robz_test_steep"}
+						{amount 5}
+					}
+					{"inventory"
+						{selector
+							{tag rb_g_cwall}
+						}
+						{action add}
+						{item "bullet37 us robz_test_dud"}
+						{amount 5}
 					}
 					{"inventory"
 						{selector

@@ -14,4 +14,4 @@
 {"zrinyi1" "Zrinyi I 44M"}
 ; -- group f5 --
 ; [new] card "m9053" cost 850 lvl 1 | soldiers axm_ita_tankman x3, axm_ita_tankcommander | tags 44 medium | units/axis_minor/vehicles.set:102
-{"m9053" "Semovente m41 da 90/53"}
+{"m9053" "Semovente M41 Da 90/53"}

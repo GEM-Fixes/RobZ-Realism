@@ -2,8 +2,8 @@
 ; mod part
 ; changed from vanilla
 ; new
-; [new] stuff ammo/ptr.fg.ammo | weight 20 | used by at_rifle.pattern, boyes, ptrs, type_97_antitank
-{"ptr fg" "HE AT-Rifle rounds"}
+; [new] stuff ammo/ptr_fg.ammo | weight 20 | used by at_rifle.pattern, boyes, ptrs, type_97_antitank ; 2026-11-30 owner: "50.1 a" - renamed
+{"ptr_fg" "HE AT-Rifle rounds"}	; 2026-11-30 owner: "50.1 a" - key was "ptr fg"
 ; [new] stuff ammo/9x17.ammo | cal 9x17 | weight 6.6 | used by beretta_m1934, frommer_37m
 {"9x17" ".380 ACP"}
 ; [new] stuff ammo/magazines/bredasafat_belt.ammo | cal 7.7x56mm | weight 10 | used by breda_safat88
@@ -78,6 +78,8 @@
 {"m1garand_grenade fg" "M2A1 Frag grenade"}
 ; [new] stuff ammo/m1garand_grenade.wp.ammo | weight 20 | used by garand_grenade
 {"m1garand_grenade wp" "M19 Smoke grenade (WP)"}
+; [new] stuff ammo/type99_grenade.fg.ammo | weight 20 | used by type99rifle_he
+{"type99_grenade fg" "Type 99 Grenade (HE)"}
 ; [new] stuff ammo/rifle_grenade.ammo | weight 20 | used by em3_mark1
 {"rifle_grenade ap" "No.68 AT Grenade"}
 ; [new] stuff ammo/magazines/colt_mag.ammo | weight 14.2857 | used by colt
@@ -88,8 +90,8 @@
 {"hdm_mag" "High Standard HDM Magazine (<c(ffff00)>.22 LR</c>/<c(ffff00)>5.6mm Rimfire</c>) [<c(ffaf00)>Ball</c>]"}
 ; [new] stuff ammo/magazines/mauser_clip.mauser.mauser_rifle.ammo | weight 10 | used by g41, g41b, g43, g43_scope +2 more
 {"mauser_clip mauser mauser_rifle" "5-round Stripper Clip (<c(ffff00)>7.92x57mm Mauser</c>) [<c(ffaf00)>Ball</c>]"}
-; [new] stuff ammo/magazines/mauser_clip.mauser.mauser_rifle.fg.ammo | weight 10 | used by g41, g41b, g43, g43_scope +2 more
-{"mauser_clip mauser mauser_rifle fg" "5-round Stripper Clip (<c(ffff00)>7.92x57mm Mauser</c>) [<c(ff0000)>Explosive</c> Beobachterpatrone]"}
+; [new] stuff ammo/magazines/sniper_clip.mauser_fg.ammo | weight 10 | used by g41, g41b, g43, g43_scope +2 more ; 2026-11-30 owner: "50.1 a" - renamed
+{"sniper_clip mauser_fg" "5-round Stripper Clip (<c(ffff00)>7.92x57mm Mauser</c>) [<c(ff0000)>Explosive</c> Beobachterpatrone]"}	; 2026-11-30 owner: "50.1 a" - key was "mauser_clip mauser mauser_rifle fg"
 ; [new] stuff ammo/magazines/solothurn31m_mag.ammo | cal 7.92x57mm | weight 3.3 | used by solothurn_31m
 {"solothurn31m_mag" "solothurn31m Magazine"}
 ; [new] stuff ammo/magazines/zb_vz26_mag.ammo | cal 7.92x57mm | weight 5 | used by zb_vz26
@@ -168,8 +170,8 @@
 {"mg_mauser drum" "7.92x57mm Mauser drum magazine w/tracer"}
 ; [new] stuff ammo/magazines/mosin_clip.mosin54r.mosin_rifle.ammo | weight 10 | used by mosin, mosin_s, svt40
 {"mosin_clip mosin54r mosin_rifle" "5-round 7.62x54mmR Mosin clip"}
-; [new] stuff ammo/magazines/mosin_clip.mosin54r.mosin_rifle.fg.ammo | weight 10 | used by mosin, mosin_s, svt40
-{"mosin_clip mosin54r mosin_rifle fg" "5-round 7.62x54mmR PZ Mosin clip (explosive)"}
+; [new] stuff ammo/magazines/sniper_clip.mosin_fg.ammo | weight 10 | used by mosin, mosin_s, svt40 ; 2026-11-30 owner: "50.1 a" - renamed
+{"sniper_clip mosin_fg" "5-round 7.62x54mmR PZ Mosin clip (explosive)"}	; 2026-11-30 owner: "50.1 a" - key was "mosin_clip mosin54r mosin_rifle fg"
 ; [new] stuff ammo/magazines/mp28_50_mag.ammo | weight 2 | used by mp28_50
 {"mp28_50_mag" "MP28 Magazine (9x19mm Parabellum)"}
 ; [new] stuff ammo/magazines/mp28_mag.ammo | weight 3.33333 | used by mp28

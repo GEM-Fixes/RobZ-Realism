@@ -1,0 +1,13 @@
+; bullet76.rus.shrapnel.ammo: Soviet Sh-354 shrapnel, 76 mm (round USh-354, about 260 lead balls of 11 g, 85 g expelling charge; ww2data); fixed time fuze, bursts at 89 m game (shrapnel build 2026-11-29).
+; Item "bullet76 rus shrapnel"; the fillings "bullet76 rus" of the ZiS-3, F-32, F-34, L-11 (and ZiS-5 by {from}) take it.
+; Range, speed, gravity, pierce and the carrier tail are in each gun's {parameters "shrapnel"} block; the rings are in
+; set/interaction_entity/dummy.inc {"shrapnel_carrier_76 (L-11: _76l11)"}. No tag "canister", "fg" or "art" (design 4.1).
+{bullet
+	{tag "ammo small stackable shell_minimum"}	; as the canister rounds
+	{inventory
+		{size 5 1}	; as the HE round of this filling (bullet76.rus.fg.art.ammo)
+	}
+	{mass 8.2}	; complete round: as the HE round of this filling (bullet76.rus.fg.art.ammo) [I]
+	{entity "shell_fg_76_zis3"}	; inventory look: the HE round of this filling
+	{detonationThickness 1}	; the head stops at the first sheet or wall it strikes, as the canister rounds
+}

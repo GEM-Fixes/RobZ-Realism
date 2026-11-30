@@ -1,0 +1,8 @@
+; cumulative_charge: TEST ONLY (blast test range, owner 30.3 "build the test set", 2026-11-29). The bullet the "cumulative" effect flies as its
+; jet (eDamageCumulative.cpp:44-53, as an eStuffBullet). The name is fixed by the engine.
+; Tag "bullet": Launch then ends the jet at 2.2 to 3.2 x its distance (eBullet.cpp:324-326); without it the jet
+; flies on until it hits something.
+{bullet
+	{tag "robz_test bullet"}
+	{mass 0.01}
+}

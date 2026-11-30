@@ -5,10 +5,10 @@
 {"pz4j_vet" "PzKpfw IV Ausf. J [Veteran]"}
 ; -- group e9 --
 ; [changed] card "pz6e_ger2" cost 1400 lvl 1 | soldiers tankman x4, tankman2 | tags all 44 45 heavy | units/ger2/vehicles_all.set:113
-{"pz6e_ger2" "PzKpfw VI Tiger Ausf.E [Veteran]"}
+{"pz6e_ger2" "PzKpfw VI Tiger Ausf. E [Veteran]"}
 ; -- group e10 --
 ; [changed] card "pz5g_ger2" cost 1450 lvl 1 | soldiers tankman x4, tankman2 | tags all 44 45 heavy | units/ger2/vehicles_all.set:115
-{"pz5g_ger2" "PzKpfw V Panther Ausf.G [Veteran]"}
+{"pz5g_ger2" "PzKpfw V Panther Ausf. G [Veteran]"}
 ; -- group e11 --
 ; [changed] card "pz6bh_ger2" cost 2750 lvl 1 | soldiers tankman x4, tankman2 | tags all 44 45 sheavy | units/ger2/vehicles_all.set:117
-{"pz6bh_ger2" "PzKpfw VI Tiger Ausf.B 'Tiger II Production turret' [Veteran]"}
+{"pz6bh_ger2" "PzKpfw VI Tiger Ausf. B 'Tiger II Production Turret' [Veteran]"}

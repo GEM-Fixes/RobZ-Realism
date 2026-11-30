@@ -1,0 +1,35 @@
+{bullet	; 2026-11-30 owner: "50.1 a", "Set 53 default" - renamed from ammo/ptr.fg.ammo
+	{tag "small zenite pierce fg ptr20"}	; 2026-11-30 owner: "50.1 a", "Set 53 default" - tag ptr dropped so the plain ptr line no longer counts it, ptr20 = the Type 97 word
+	{inventory
+		{size 2 1 }
+		{weight 20}
+		{block 5}
+	}
+	; F ladder, blast rework 2026-11-30 (owner: "Begin implementing the now current version of the blast rework";
+	; F-long chosen, owner "A"): flat 0.006 to the core edge c 0.79 m, linear to 0 at 1.40 m.
+	; 20-30 mm core 2026-11-30 (owner: "Give 20mm itd own sure kill zone based on those around it"):
+	; c fitted on the rounds around it and capped at 0.49 x R (fcore.js); rz kept as without a core.
+	; human.inc reads the kill chance from the energy (one shared table). Round 20 mm family, nearest family by calibre [I].
+	; Listed first so its blast_hit comes before the strong layers of the same burst [I].
+	{damage blastwave
+		{energy 0.006}
+		{area 0.79 1.40}
+	}
+	{damage add blastwave
+		{energy 0.8}
+		{area 0.1 0.2}
+	}
+	{damage add blastwave
+		{energy 0.2}
+		{area 1.5 2.5}
+	}
+	{mass 0.2}	; 2026-11-29 (owner: "3 handle ALL weapon and ammo masses to the best of your ability"): one inventory unit = one cartridge, as ptr.ammo [I]; was 0.1
+	;{trace
+	;	{view "/texture/fx/trace4"
+	;		{ScaleY 0.28}
+	;		{Light 2}
+	;	}
+	;	{length 8.0}
+	;}
+	{entity "ptr_ammo"}
+}

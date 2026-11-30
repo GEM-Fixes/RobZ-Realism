@@ -94,6 +94,10 @@
 	}
 	("wheel" args "wheelright1")
 	("wheel" args "wheelleft1")
+	; 2026-11-30 owner: "56.3 a"
+	; damage audit: flamethrower shields were 0 mm; now the 15 mm of the shield plate of this unit
+	{volume "shield_flamml" {thickness 15}}
+	{volume "shield_flammr" {thickness 15}}
 	("tracks")
 
 	{Chassis

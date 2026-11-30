@@ -11,26 +11,37 @@
 	; 2026-11-29 (owner: "split them", "Assume goh is right"): body area values all 0 so the own slot values (Godny block below, set from Gates of Hell
 	;   hetzer.ext, real mm 1:1) count (eGameEntityArmor.cpp:135); was armor(60 15 15 6)
 	("armor_spa_light"  armor(0 0 0 0))
+	; 2026-11-29 (owner: "yes", per-unit track figure; "5.2 change to gates", "Assume goh is right"): tracks 15, [G] hetzer.ext:24; was 20
+	;   (class macro armor_spa_light, properties/tank_unarmed.ext). The own slot of trackleft / trackright is hidden while the
+	;   area is non-zero (eGameEntityArmor.cpp:135-137), so the "track" area is named again here: same-name settings merge
+	;   and the later {thickness} wins (eGameEntityArmor.cpp:316-329, :433-448); patterns, durability, threshold stay.
+	{armor {setting "track" {thickness 15}}}
 
 	; --- Godny hitbox armor (ported from GodnyMod: hetzer_ger2.def) ---
 	{volume "body1"	;нижн€€ часть корпуса
 		{component "body"}
 		{tags "body"}
-		{thickness 16.1	; 2026-11-29 (owner: "split them", "Assume goh is right"): lower hull sides cast: nominal 20 mm x 0.8063 (Gates of Hell cast-steel factor, owner: "Build the cast factor in but comment it") = 16.1, GoH body2 :40,:47; was 20
+		{thickness 16.4	; 2026-11-29 (owner: "split them",
+			;   "Assume goh is right"): lower hull sides cast: nominal 20 mm x 0.8186 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 20, capped at 1; owner 2026-11-29 "As recommended"; owner: "Build the cast factor in but comment it") = 16.4,
+			;   GoH body2 :40,:47; was 20
 			{front	60}
 			{rear	20}
 			{top	6}	; hidden join under body2, kept at today's 6; was 0.1	;стык body1 и body2
-			{bottom	8.1}	; belly cast: nominal 10 mm x 0.8063 (Gates of Hell cast-steel factor, owner: "Build the cast factor in but comment it") = 8.1, GoH body2 :44,:47; was 10
+			{bottom	8.0}	; belly cast: nominal 10 mm x 0.8026 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 10, capped at 1; owner 2026-11-29 "As recommended"; owner: "Build the cast factor in but comment it") = 8.0,
+				;   GoH body2 :44,:47; was 10
 		}
 	}
 	{volume "body2"	;верхн€€ часть корпуса, рубка
 		{component "body"}
 		{tags "body"}
 		{able {holed}}
-		{thickness 16.1	; 2026-11-29 (owner: "split them", "Assume goh is right"): superstructure sides cast: nominal 20 mm x 0.8063 (Gates of Hell cast-steel factor, owner: "Build the cast factor in but comment it") = 16.1, GoH body4 :57,:64; was 20
+		{thickness 16.4	; 2026-11-29 (owner: "split them",
+			;   "Assume goh is right"): superstructure sides cast: nominal 20 mm x 0.8186 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 20, capped at 1; owner 2026-11-29 "As recommended"; owner: "Build the cast factor in but comment it") = 16.4,
+			;   GoH body4 :57,:64; was 20
 			{front	60}
 			{rear	8}	;моторное
-			{top	6.5}	; flat roof cast: nominal 8 mm x 0.8063 (Gates of Hell cast-steel factor, owner: "Build the cast factor in but comment it") = 6.5, GoH body4 :59,:64; was 8 (rear 8 = engine deck slope, GoH engine2 :81)
+			{top	6.4}	; flat roof cast: nominal 8 mm x 0.7994 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 8, capped at 1; owner 2026-11-29 "As recommended"; owner: "Build the cast factor in but comment it") = 6.4,
+				;   GoH body4 :59,:64; was 8 (rear 8 = engine deck slope, GoH engine2 :81)
 			{bottom	6}	; hidden join over body1, kept at today's 6; was 10
 		}
 	}
@@ -38,7 +49,9 @@
 		{component "body"}
 		{tags "body"}
 		{able {holed}}
-		{thickness 48.4	; 2026-11-29 (owner: "split them", "Assume goh is right"): gun mount cast: nominal 60 mm x 0.8063 (Gates of Hell cast-steel factor, owner: "Build the cast factor in but comment it") = 48.4, GoH body5 :66-68; was 60
+		{thickness 53.0	; 2026-11-29 (owner: "split them",
+			;   "Assume goh is right"): gun mount cast: nominal 60 mm x 0.8826 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 60, capped at 1; owner 2026-11-29 "As recommended"; owner: "Build the cast factor in but comment it") = 53.0,
+			;   GoH body5 :66-68; was 60
 			;	{front	60}
 			{rear	15}	; hidden join, kept at today's 15; was 0.1	;стык body3 и body2
 		;	{top	20}
@@ -50,14 +63,22 @@
 		{thickness 10}
 	}
 	{volume "mantlet"
-		{thickness 48.4	; 2026-11-29 (owner: "split them", "Assume goh is right"): mantlet cast: nominal 60 mm x 0.8063 (Gates of Hell cast-steel factor, owner: "Build the cast factor in but comment it") = 48.4, GoH mantlet1-4 :86-109; was 70
+		{thickness 53.0	; 2026-11-29 (owner: "split them",
+			;   "Assume goh is right"): mantlet cast: nominal 60 mm x 0.8826 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 60, capped at 1; owner 2026-11-29 "As recommended"; owner: "Build the cast factor in but comment it") = 53.0,
+			;   GoH mantlet1-4 :86-109; was 70
 			;	{front	70}
 			; 2026-11-29 (owner: "The mantlet should assume the full thickness over both sections"): mantlet takes the
 			;   full thickness over both sections (so HEAT does not over perform): Gates of Hell one figure 60, cast x 0.8063;
 			;   entered 48.4 on every slot, rear included; was 15
-			{rear	48.4}	;орудие дает небольшую броню
+			; 2026-11-29 (owner: "4.1 As recommended", formula pass missed it): mantlet rear slot, same as its base 53.0: cast: nominal 60 mm x 0.8826 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 60, capped at 1; owner 2026-11-29 "As recommended") = 53.0, [G] hetzer.ext:86-109 (mantlet1-4 60, CastSteel 0.8063); was 48.4
+			{rear	53.0}	;орудие дает небольшую броню
 		}
 	}
+	; 2026-11-29 (owner: "move the mantlet to gun group , remove it from the spalling"): mantlet has a plate behind it
+	;   (body3 gun mount front 53.0; model ray check E:/arsenal-tmp/wave6/mantlet/behind/), so it is part of the gun: the volume tag "mantlet_gun"
+	;   takes it out of the spall rows and the turret hit rows (tank.inc damage_process_bullet_hit); a pierce runs the mantlet = gun
+	;   branch only (damage_process_pierce); "-turret" drops a turret tag if one is set; was: counted as turret (BALANCE.md 0zq)
+	{volume "mantlet" {tags "-turret mantlet_gun"}}
 	{volume "shieldl1"
 		{component "shieldl1"}
 		{thickness 5}
@@ -66,6 +87,19 @@
 		{component "shieldr1"}
 		{thickness 5}
 	}
+	; 2026-11-29 wave8 boxes last (owner: "if they can stop an he shell or affect pen keep them"): new volumes detail2 (engine deck), detail3 (rear plate right)
+	;   and detail4 (rear plate left), the three spare tracks of the detail1 mesh, boxes on bone detail1 added to the .mdl;
+	;   Gates of Hell hetzer.ext:18-20 shield1-3 shield_track 15: spare track links at half their steel value = 7.5; names in
+	;   no area, own slots, on the tank.inc no-shatter list; no bone of these names (the mesh bone is detail1), so a cut finds
+	;   no bone and does nothing; was: no volume
+	{volume "detail2"	{thickness 7.5}}
+	{volume "detail3"	{thickness 7.5}}
+	{volume "detail4"	{thickness 7.5}}
+	; 2026-11-29 wave8 boxes last (owner: "keep the shields"; "if they can stop an he shell or affect pen keep them"): new volume detail5, the roof MG shield (front plate
+	;   and side wings of the remote MG), a box on the MG bone added to the .mdl; Gates of Hell hetzer.ext:21-22 shield4 /
+	;   shield5 "MG Shield" 10 (rolled, taken as it is; the two GoH plates in one box); name in no area, own slots, on the
+	;   tank.inc no-shatter list; no bone of this name, so a cut finds no bone and does nothing; was: no volume
+	{volume "detail5"	{thickness 10}}
 	; --- end Godny hitbox armor ---
 	{Volume "turret"
 		{tags "gun"}

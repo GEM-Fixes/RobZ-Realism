@@ -2,16 +2,16 @@
 ; mod part
 ; changed from vanilla
 ; new
-; [new] stuff shell/bullet37.us.zenite.ap.ammo | weight 25 | used by 37mm_flak36, 37mm_m1a2, 37mm_m3, 37mm_m5
-{"bullet37 us zenite ap" 	"37mm AP M59A1 Shot"}
-; [new] stuff shell/bullet37.us.zenite.fg.ammo | weight 25 | used by 37mm_flak36, 37mm_m1a2, 37mm_m3, 37mm_m5
-{"bullet37 us zenite fg" 	"37mm HE M54 Shell"}
+; [new] stuff shell/bullet37.us_aa.zenite.ap.ammo | weight 25 | used by 37mm_flak36, 37mm_m1a2, 37mm_m3, 37mm_m5 ; 2026-11-30 owner: "Set 53 default" - renamed
+{"bullet37 us_aa zenite ap" 	"37mm AP M59A1 Shot"}	; 2026-11-30 owner: "Set 53 default" - key was "bullet37 us zenite ap"
+; [new] stuff shell/bullet37.us_aa.zenite.fg.ammo | weight 25 | used by 37mm_flak36, 37mm_m1a2, 37mm_m3, 37mm_m5 ; 2026-11-30 owner: "Set 53 default" - renamed
+{"bullet37 us_aa zenite fg" 	"37mm HE M54 Shell"}	; 2026-11-30 owner: "Set 53 default" - key was "bullet37 us zenite fg"
 ; [new] stuff shell/bullet37.us.ap.ammo | weight 40 | used by 37mm_m3, 37mm_m5
 {"bullet37 us ap" 		"37mm AP M74 Shot"}
 ; [new] stuff shell/bullet37.us.fg.ammo | weight 4 | used by 37mm_m3, 37mm_m5
 {"bullet37 us fg" 		"37mm HE M63 Shell"}
-; [new] stuff shell/bullet37.canister.ammo | weight 4 | used by 37mm_m3, 37mm_m5, 37mm_m6 (canister build 2026-11-29)
-{"bullet37 canister" 		"37mm Canister M2"}
+; [new] stuff shell/bullet37.us.canister.ammo | weight 4 | used by 37mm_m3, 37mm_m5, 37mm_m6 (canister build 2026-11-29)
+{"bullet37 us canister" 		"37mm Canister M2"}	; key was "bullet37 canister": the file was renamed bullet37.us.canister.ammo (supply zones match the file-name words (eSupplyZoneExtender.cpp:330/391, eStuffs.cpp:192-196), 2026-11-29)
 ; [new] stuff shell/bullet40.us.zenite.ap.ammo | weight 25 | used by 40mm_bofors, 40mm_m19
 {"bullet40 us zenite ap"	"40mm AP M18A1 Shot"}
 ; [new] stuff shell/bullet40.us.zenite.fg.ammo | weight 25 | used by 40mm_bofors, 40mm_m19

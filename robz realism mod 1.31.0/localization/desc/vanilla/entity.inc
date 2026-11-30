@@ -26,14 +26,6 @@
 {"pak36_ger2" "PaK 36"}
 ; [vanilla] card "pz1_ger2" cost 220 lvl 1 | soldiers tankman x2, tankman2 | tags all 44 45 light | units/ger2/vehicles_all.set:67
 {"pz1_ger2" "Flakpanzer I"}
-; [vanilla] card "pz1b_ger2" cost 200 lvl 1 | soldiers tankman, tankman2 | tags all 44 45 light | units/ger2/vehicles_all.set:66
-{"pz1b_ger2" "PzKpfw I Ausf.B"}
-; [vanilla] card "pz3_ger2" cost 290 lvl 1 | soldiers tankman x3, tankman2 | tags all 44 medium | units/ger2/vehicles_all.set:84
-{"pz3_ger2" "PzKpfw III Ausf.J"}
-; [vanilla] no buy-list card names this key
-{"pz3f_ger2" "PzKpfw III Ausf.F"}
-; [vanilla] no buy-list card names this key
-{"pz3m_ger2" "Pz III Sapper"}
 ; [vanilla] card "sdkfz138_1" cost 850 lvl 1 | soldiers tankman x3, tankman2 | tags all 44 45 artillery heavyart | units/ger2/vehicles_all.set:61
 {"sdkfz138_1" "SdKfz 138/1 Grille"}
 ; [vanilla] card "sdkfz234_ger2" cost 315 lvl 1 | soldiers tankman x2, tankman2 | tags all 44 45 light | units/ger2/vehicles_all.set:74
@@ -48,8 +40,6 @@
 {"sdkfz250_1" "SdKfz 250/1"}
 ; [vanilla] card "stosstrupp_hero(ger2)" cost 3 lvl 1 | soldiers ost_pzgren_sg44_pzfuast x4, ost_pzgren_g43_pzfaust x4, ost_pzgren_smg_pzfaust x2, ost_pzgren_mg34 x2 | vehicles sdkfz250_11 x2 | tags all 44 45 hero | units/ger2/vehicles_all.set:131 | in {content} of card "stosstrupp_hero(ger2)"
 {"sdkfz250_11" "SdKfz 250/11"}
-; [vanilla] card "sdkfz251_1_stuka" cost 1500 lvl 1 | soldiers vehicle_supporter x2 | tags all 44 45 artillery heavyart | units/ger2/vehicles_all.set:62
-{"sdkfz251_1_stuka" "SdKfz 251/1 'Stuka zu Fuss'"}
 ; [vanilla] no buy-list card names this key | only on card "sdkfz7" without a buy button (units/vehicles_x.set:222), not in any buy list
 {"sdkfz7" "SdKfz 7"}
 ; [vanilla] card "sdkfz7_2" cost 275 lvl 1 | soldiers tankman x3, tankman2 | tags all 44 45 light | units/ger2/vehicles_all.set:76
@@ -58,10 +48,6 @@
 {"sdkfz8" "SdKfz 8 Flak 37"}
 ; [vanilla] card "sfh18_towed_ger2" cost 790 lvl 1 | soldiers vehicle_supporter x4 | vehicles np_sdkfz8, sfh18_ger2 | tags all 44 45 artillery heavyart | units/ger2/vehicles_all.set:58 | in {content} of card "sfh18_towed_ger2"
 {"sfh18_ger2" "sFH 18"}
-; [vanilla] no buy-list card names this key | only on card "sgrw42_ger2" without a buy button (units/vehicles_xnotanks.set:33), not in any buy list
-{"sgrw42_ger2" "sGrW 34 mortar"}
-; [vanilla] no buy-list card names this key
-{"sig33" "siG 33"}
 ; [vanilla] card "schweres_wurfgerat_41_hero(ger2)" cost 13 lvl 1 | soldiers ost_support x4 | vehicles np_sdkfz8, swg41 | tags all 44 45 artillery hero | units/ger2/vehicles_all.set:143 | in {content} of card "schweres_wurfgerat_41_hero(ger2)"
 {"swg41" "Schweres Wurfgerät 41"}
 ; [vanilla] card "wespe_ger2" cost 750 lvl 1 | soldiers tankman x3, tankman2 | tags all 44 45 artillery | units/ger2/vehicles_all.set:60
@@ -72,8 +58,6 @@
 {"kfz15_gun" "Kfz 15 Horch"}
 ; [vanilla] no buy-list card names this key
 {"155gpf" "GPF"}
-; [vanilla] no buy-list card names this key
-{"20mm_u_boat" "AA gun"}
 ; [vanilla] no buy-list card names this key
 {"88mm_u_boat" "FlaK 41"}
 ; [vanilla] card "achilles" cost 825 lvl 1 | soldiers tankman x4, tankman2 | tags all medium 44 45 | units/eng/vehicles_43-44.set:122
@@ -110,20 +94,8 @@
 {"blitz3_6" "Opel Blitz 3.6"}
 ; [vanilla] card "blitz3_6eng" cost 250 lvl 1 | soldiers vehicle_supporter x2 | tags 44 45 43 42 41 | units/ger/vehicles_44.set:14 | also under ger_ss/v1; cards blitz3_6eng, blitz3_6eng_ss(ger_ss)
 {"blitz3_6eng" "Opel Blitz 3.6"}
-; [vanilla] no buy-list card names this key
-{"blitz3_6f" "Fuel truck"}
-; [vanilla] no buy-list card names this key
-{"blitz3_6m" "Ambulance truck"}
 ; [vanilla] card "bm_8_24" cost 500 lvl 1 | soldiers vehicle_supporter x2 | tags artillery heavyart rocket 44 45 43 42 41 | units/rus/vehicles_44-45.set:68 | also under rus_guard/v22; cards bm_8_24, bm_8_24_guard(rus_guard)
 {"bm_8_24" "BM-8-24"}
-; [vanilla] no buy-list card names this key | only on card "bm37" without a buy button (units/vehicles_xnotanks.set:28), not in any buy list
-{"bm37" "BM-37 mortar"}
-; [vanilla] no buy-list card names this key
-{"box1" "Big box"}
-; [vanilla] no buy-list card names this key
-{"box2" "Small box"}
-; [vanilla] no buy-list card names this key
-{"boxes1" "Pile of boxes"}
 ; [vanilla] no buy-list card names this key | only on card "browning_stan" without a buy button (units/vehicles_xnotanks.set:23), not in any buy list
 {"browning_stan" "Heavy MG"}
 ; [vanilla] no buy-list card names this key
@@ -148,16 +120,12 @@
 {"churchill_avre" "Churchill AVRE"}
 ; [vanilla] card "churchill_crocodile_hero(eng)" cost 5 lvl 1 | soldiers tankman x3, vet_tankman2 | vehicles churchill_crocodile | tags all hero 44 45 flamethrower | units/eng/vehicles_43-44.set:160 | in {content} of card "churchill_crocodile_hero(eng)"; also under eng/v4; cards churchill_crocodile, hero6(eng); copy of churchill_crocodile (with crew)
 {"churchill_crocodile" "Churchill Crocodile"}
-; [vanilla] no buy-list card names this key
-{"cistern" "Tank wagon"}
 ; [vanilla] card "cometa34" cost 750 lvl 1 | soldiers tankman x3, tankman2 | tags all medium 44 45 | units/eng/vehicles_43-44.set:103
 {"cometa34" "Comet I (A34)"}
 ; [vanilla] no buy-list card names this key
 {"cow" "Cow"}
 ; [vanilla] no buy-list card names this key
 {"crane_rail" "Crane"}
-; [vanilla] no buy-list card names this key
-{"crane_rail1" "Rail crane"}
 ; [vanilla] no buy-list card names this key
 {"crane_m" "Crane"}
 ; [vanilla] card "crusaderaa1" cost 300 lvl 1 | soldiers tankman x3, tankman2 | tags all 43 44 45 42 | units/eng/vehicles_43-44.set:80
@@ -232,8 +200,6 @@
 {"isuzutx40_aa" "Isuzu AA"}
 ; [vanilla] card "isuzutx40_eng" cost 250 lvl 1 | soldiers vehicle_supporter x2 | tags all supply 42 43 44 45 | units/jap/vehicles_all.set:16
 {"isuzutx40_eng" "Isuzu"}
-; [vanilla] card "isuzutx40_mort" cost 470 lvl 1 | soldiers vehicle_supporter x3 | tags all 42 43 44 45 mortar | units/jap/vehicles_all.set:43
-{"isuzutx40_mort" "Isuzu mortar"}
 ; [vanilla] no buy-list card names this key
 {"ju-52" "JU-52"}
 ; [vanilla] no buy-list card names this key
@@ -262,8 +228,6 @@
 {"land_mattress(eng)" "Land Mattress"}
 ; [vanilla] no buy-list card names this key
 {"lci(l)" "LCI(L)"}
-; [vanilla] no buy-list card names this key
-{"lcvp" "Landing craft"}
 ; [vanilla] card "mechanized_marine_raiders_hero(usa)" cost 7 lvl 1 | soldiers tankman x6, tankman2 x2, usa_raiderchad x2, usa_raider x6, usa_raidergren x2, usa_raiderbar x6, usa_raiderasst x6, usa_raiderdemo x2 | vehicles lvt4 x2 | tags all 44 45 hero | units/usa/vehicles_43-45.set:137 | in {content} of card "mechanized_marine_raiders_hero(usa)"
 {"lvt4" "LVT(A)-4"}
 ; [vanilla] card "marder_3h" cost 525 lvl 1 | soldiers tankman x3, tankman2 | tags medium 43 42 | units/ger/vehicles_43.set:110 | also under ger_ss/v5; cards marder_3h, marder_3h_ss(ger_ss)
@@ -272,10 +236,6 @@
 {"m114" "M114"}
 ; [vanilla] no buy-list card names this key
 {"m19" "M19"}
-; [vanilla] no buy-list card names this key | only on card "m1mortar" without a buy button (units/vehicles_xnotanks.set:30), not in any buy list
-{"m1mortar" "M1 mortar"}
-; [vanilla] card "support_weapon_platoon_hero(usa)" cost 8 lvl 1 | soldiers vehicle_supporter x10 | vehicles 81mm_brandt_usa x2, m1_57mm x2, 30_browning_m1919a4 | tags all 42 43 44 45 hero | units/usa/vehicles_43-45.set:135 | in {content} of card "support_weapon_platoon_hero(usa)"; also under usa/v2; cards m1_57mm, hero10(usa)
-{"m1_57mm" "M1 AT gun"}
 ; [vanilla] card "m24" cost 320 lvl 1 | soldiers tankman x3, tankman2 | tags all 44 45 | units/usa/vehicles_43-45.set:91
 {"m24" "M24 Chaffee"}
 ; [vanilla] card "m26_pershing" cost 1350 lvl 1 | soldiers tankman x4, tankman2 | tags all 45 heavy | units/usa/vehicles_43-45.set:105
@@ -290,8 +250,6 @@
 {"m30_1938" "M-30"}
 ; [vanilla] card "m37" cost 135 lvl 1 | soldiers vehicle_supporter x2 | tags 43 42 41 inf_only | units/rus/vehicles_43.set:33
 {"m37" "M-37"}
-; [vanilla] card "m3cannon" cost 150 lvl 1 | soldiers vehicle_supporter x2 | tags all 42 43 44 45 inf_only | units/usa/vehicles_43-45.set:39
-{"m3cannon" "M3 AT gun"}
 ; [vanilla] card "m4a3c" cost 900 lvl 1 | soldiers tankman x3, tankman2 | tags all 43 44 45 artillery heavyart rocket | units/usa/vehicles_43-45.set:75
 {"m4a3c" "M4A3 Calliope"}
 ; [vanilla] card "m4a3e2_jumbo" cost 700 lvl 1 | soldiers tankman x4, tankman2 | tags all 44 45 heavy | units/usa/vehicles_43-45.set:103
@@ -300,8 +258,6 @@
 {"m4a3e2_jumbo_76" "M4A3E2(76)W Jumbo"}
 ; [vanilla] card "m4a3_105" cost 600 lvl 1 | soldiers tankman x4, tankman2 | tags all 44 45 medium | units/usa/vehicles_43-45.set:97
 {"m4a3_105" "M4A3(105) Sherman"}
-; [vanilla] no buy-list card names this key
-{"m5" "M5 AT gun"}
 ; [vanilla] card "m5a1" cost 270 lvl 1 | soldiers tankman x3, tankman2 | tags all 42 43 44 45 | units/usa/vehicles_43-45.set:87
 {"m5a1" "M5A1 Stuart"}
 ; [vanilla] card "two_m7_priest_artillery_tanks_hero(usa)" cost 14 lvl 1 | soldiers tankman x8, tankman2 | vehicles m7 x2 | tags all artillery 42 43 44 45 hero | units/usa/vehicles_43-45.set:144 | in {content} of card "two_m7_priest_artillery_tanks_hero(usa)"; also under usa/v22; cards m7, hero_m7_hero(usa)
@@ -342,8 +298,6 @@
 {"mk2daimler" "Daimler AC Mk.I"}
 ; [vanilla] card "mk7" cost 200 lvl 1 | soldiers tankman x2, tankman2 | tags all 43 44 45 42 41 | units/eng/vehicles_43-44.set:63
 {"mk7" "Mk.VII Tetrarch"}
-; [vanilla] no buy-list card names this key | only on card "ml3" without a buy button (units/vehicles_xnotanks.set:31), not in any buy list
-{"ml3" "ML3 Mk.II mortar"}
 ; [vanilla] card "oerlikon" cost 170 lvl 1 | soldiers vehicle_supporter | tags all 43 44 45 42 41 | units/eng/vehicles_43-44.set:30
 {"oerlikon" "Oerlikon 20mm"}
 ; [vanilla] no buy-list card names this key
@@ -352,16 +306,10 @@
 {"pak47" "47mm Type 1"}
 ; [vanilla] no buy-list card names this key
 {"pak57" "57mm Type 2"}
-; [vanilla] no buy-list card names this key
-{"passengervan" "Passenger car"}
 ; [vanilla] card "pdr25" cost 400 lvl 1 | soldiers vehicle_supporter x2 | tags all artillery 43 44 45 | units/eng/vehicles_43-44.set:48 | cards pdr25, how_b(eng), 25-pdr_towed
 {"pdr25" "QF 25-pdr"}
-; [vanilla] no buy-list card names this key
-{"pg1" "Motor boat"}
 ; [vanilla] card "pz1" cost 220 lvl 1 | soldiers tankman x2, tankman2 | tags 43 42 41 | units/ger/vehicles_43.set:84 | also under ger_ss/v3; cards pz1, pz1_ss(ger_ss)
 {"pz1" "Flakpanzer I"}
-; [vanilla] no buy-list card names this key
-{"pz3m" "Pz III Sapper"}
 ; [vanilla] no buy-list card names this key
 {"pz5" "PzKpfw V Panther"}
 ; [vanilla] no buy-list card names this key
@@ -388,8 +336,6 @@
 {"sdkfz303" "SdKfz 303 'Goliath'"}
 ; [vanilla] card "sdkfz4" cost 650 lvl 1 | soldiers tankman x2, tankman2 | tags artillery heavyart rocket 44 45 | units/ger/vehicles_44.set:87 | also under ger_ss/v22; cards sdkfz4, sdkfz4_ss(ger_ss)
 {"sdkfz4" "Panzerwerfer"}
-; [vanilla] no buy-list card names this key | only on card "sgrw42" without a buy button (units/vehicles_xnotanks.set:29), not in any buy list
-{"sgrw42" "sGrW 34 mortar"}
 ; [vanilla] no buy-list card names this key
 {"steam_locomotive" "Locomotive"}
 ; [vanilla] card "stuh_42_hero(ger)" cost 5 lvl 1 | soldiers tankman x4, tankman2 | vehicles stuh42 | tags all hero 44 45 43 | units/ger/vehicles_44.set:164 | in {content} of card "stuh_42_hero(ger)"; also under ger/v2, ger_ss/v2; cards stuh42, stuh42_ss(ger_ss), hero6(ger); copy of stuh42 (with crew)
@@ -404,8 +350,6 @@
 {"su85" "SU-85"}
 ; [vanilla] card "su100" cost 1500 lvl 1 | soldiers tankman x3, tankman2 | tags all heavy 44 45 | units/rus/vehicles_44-45.set:116
 {"su100" "SU-100"}
-; [vanilla] card "flak36a_fin" cost 700 lvl 1 | soldiers axm_fin_vehicle_supporter x4 | vehicles t20, flak36a_fin | tags 44 | units/axis_minor/vehicles.set:45 | in {content} of card "flak36a_fin"; cards flak36a_fin, 155mm_mle1917
-{"t20" "T20 \"Komsomolets\" tractor"}
 ; [vanilla] card "t26" cost 150 lvl 1 | soldiers tankman x2, tankman2 | tags all 44 45 43 42 41 | units/rus/vehicles_44-45.set:79
 {"t26" "T-26"}
 ; [vanilla] no buy-list card names this key
@@ -422,12 +366,6 @@
 {"t96_150mm" "Type 96"}
 ; [vanilla] no buy-list card names this key
 {"tendor" "Tender"}
-; [vanilla] no buy-list card names this key
-{"tradevan" "House car"}
-; [vanilla] no buy-list card names this key
-{"tradevan_big" "House car"}
-; [vanilla] no buy-list card names this key
-{"tradevan_explosive" "Explosive car"}
 ; [vanilla] no buy-list card names this key
 {"tramway" "Tram"}
 ; [vanilla] no buy-list card names this key
@@ -448,16 +386,10 @@
 {"type96_150mm" "150mm Type 96"}
 ; [vanilla] card "type93scout" cost 160 lvl 1 | soldiers tankman x4, tankman2 | tags all light 42 43 44 45 | units/jap/vehicles_all.set:61
 {"type93scout" "Type 92"}
-; [vanilla] no buy-list card names this key | only on card "type94" without a buy button (units/vehicles_xnotanks.set:32), not in any buy list
-{"type94" "Type 94 mortar"}
 ; [vanilla] card "type97" cost 65 lvl 1 | soldiers vehicle_supporter x2 | tags all 42 43 44 45 inf_only | units/jap/vehicles_all.set:8
 {"type97" "Type 97"}
-; [vanilla] card "type_97_mortar_hero(jap)" cost 4 lvl 1 | soldiers vehicle_supporter x2, tankman2 | vehicles type_97_150mm | tags all hero 42 43 44 45 mortar | units/jap/vehicles_all.set:149 | in {content} of card "type_97_mortar_hero(jap)"; also under jap/v22; cards type_97_150mm, heronew3(jap); copy of type_97_150mm (with crew)
-{"type_97_150mm" "150mm Type 97 mortar"}
 ; [vanilla] no buy-list card names this key
 {"universal" "Universal-1"}
-; [vanilla] no buy-list card names this key
-{"u-boat" "U-boat"}
 ; [vanilla] card "how_aa(eng)" cost 600 lvl 1 | soldiers vehicle_supporter x2 | vehicles vickers | tags heavyaa all medium 43 44 45 42 41 | units/eng/vehicles_45.set:47 | {info vickers}; cards how_aa(eng), 3.7_towed; copy of vickers (with crew)
 {"vickers" "3.7-Inch QF AA Mk.II"}
 ; [vanilla] no buy-list card names this key
@@ -529,13 +461,7 @@
 ; [vanilla] no buy-list card names this key | only on card "steyr_rso" without a buy button (units/vehicles_x.set:206), not in any buy list
 {"steyr_rso" "Steyr RSO"}
 ; [vanilla] no buy-list card names this key
-{"afp" "MFP type D"}
-; [vanilla] no buy-list card names this key
-{"305mm" "Coastal battery"}
-; [vanilla] no buy-list card names this key
 {"armor_barge" "Armor Barge"}
-; [vanilla] no buy-list card names this key
-{"svarka_move" "Welding apparatus"}
 ; [vanilla] no buy-list card names this key
 {"do-24t" "Do-24"}
 ; [vanilla] no buy-list card names this key

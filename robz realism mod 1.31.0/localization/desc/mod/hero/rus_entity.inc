@@ -14,7 +14,7 @@
 {"t34m" "T-34M"}
 ; -- button hero, group h7 --
 ; [new] card "dual_ot_34s_w_tank_riders_hero(rus)" cost 5 lvl 1 | soldiers tankman x8, rus_shock_smg x8 | vehicles ot34_2 x2 | tags all hero 44 45 flamethrower | units/rus/vehicles_44-45.set:138 | in {content} of card "dual_ot_34s_w_tank_riders_hero(rus)"; also under rus/v4; cards ot34_2, hero7(rus)
-{"ot34_2" "OT-34-76 mod. 1943"}
+{"ot34_2" "OT-34-76 Mod. 1943"}
 ; -- button hero, group h11 --
 ; [changed] card "stalins_sledgehammers_hero(rus)" cost 17 lvl 1 | soldiers vehicle_supporter x4, tankman2 | vehicles 203b4 x2 | tags all hero artillery heavyart 44 45 43 42 41 | units/rus/vehicles_44-45.set:146 | in {content} of card "stalins_sledgehammers_hero(rus)"; also under rus/v22, rus_guard/v22; cards 203b4, hero9(rus), 203b4_guard(rus_guard)
 {"203b4" "203-mm B-4M"}

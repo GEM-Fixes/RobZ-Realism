@@ -1,0 +1,30 @@
+{from "pattern fg"
+	{tag "big" "size_big" "shell_verybig"}
+	{inventory
+		{size 5 1}
+	}
+	; F ladder, blast rework 2026-11-30 (owner: "Begin implementing the now current version of the blast rework";
+	; F-long chosen, owner "A"): flat 0.006 to the core edge c 5.51 m, linear to 0 at 27.95 m.
+	; human.inc reads the kill chance from the energy (one shared table). Round 122 mm OF-462 family, nearest family by calibre [I].
+	; Listed first so its blast_hit comes before the strong layers of the same burst [I].
+	{damage blastwave
+		{energy 0.006}
+		{area 5.51 27.95}
+	}
+	("fg_medium_f" args 6.7)	; 2026-11-29 (owner: "yes", fragment inputs 21.1): filler 2.64 kg (MACE bulletjap_120_ASS.he; was 3.83) -> 4.64 + 0.79 x 2.64 = 6.73 on the fg_medium line; was 7.3	; was ("fg_medium" args 6.7) (blast rework 2026-11-30)
+	{mass 22}	; 2026-11-29 (owner: "3 handle ALL weapon and ammo masses to the best of your ability"): complete round [I]; was 24. Comment fixed 2026-11-29 (owner: "yes", fragment inputs 21.1): the fragment seed takes the 12 cm short gun, projectile 13 kg, filler 2.64 (MACE bulletjap_120_ASS.he), not the 20.4 kg Type 38 reading; 22 kept until the complete round is read again
+
+	; anti-apc
+	{damage add blastwave
+		{energy 3.5}
+		{area 4 5}
+	}
+	{entity "shell_fg_120"}
+	{trace
+		{view "/texture/fx/trace"
+			{Light 0}
+			{ScaleY 0}
+		}
+		{length 0}
+	}
+}

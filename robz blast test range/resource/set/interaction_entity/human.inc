@@ -1,4 +1,17 @@
-; TEST COPY of RobZ set/interaction_entity/human.inc + the G1 bands (blast test range, 2026-11-29)
+; TEST COPY of RobZ set/interaction_entity/human.inc + the F-long handler (blast test range, 2026-11-30)
+; ---- F-long blast rework, W2 switch (2026-11-30) ----------------------------------------------------------------------
+; W2, owner 2026-11-30: "51.1 a" (default ON). A strong layer (energy above the ladder band) that reaches a man
+; who had no ladder event in the same burst goes to the old handler blast_hit_main, as before the rework. That
+; covers light cover that stops the weak ladder but not the strong layers, every round not on the ladder (HEAT, AP,
+; mines, charges, script blasts, other mods) and men past the ladder end. How the handler knows that no ladder
+; event came: the ladder layer is listed first in every converted round, the engine updates the blasts of one burst
+; in that order in one tick (edamage.cpp UpdateEffects, AddEffect), so a ladder event sets the tag blast_f_lock
+; before the strong events of the same burst arrive; no tag = no ladder event [I, T].
+; To switch W2 OFF: make the body below empty. Then strong layers do nothing to a man, which also removes ALL
+; blast damage of rounds not on the ladder (HEAT, AP, mines, charges): do not ship W2 OFF without group tags.
+(define "robz_blast_f_w2"
+	{if not tagged "blast_f_lock" {call "blast_hit_main"}}
+)
 {"human"
 	{inflammation_time 0.25}
 	{on spawn
@@ -715,9 +728,9 @@
 	; handler "blast_hit_main", unchanged. A sourceless blast of energy 0.0001-0.0002 is a ring of a canister carrier
 	; (dummy.inc canister_carrier_*): it rolls a kill with the chance coded in its energy and does nothing else [I, T].
 	{on blast_hit overload
-		{if min_energy 0.00104	{call "blast_hit_main"}	; TEST ONLY: above the G1 codes
-			else min_energy 0.001	{call "canister_g1"}	; TEST ONLY: G1 codes 0.00101-0.00103
-			else stuff ""	{call "blast_hit_main"}	; any blast with a source: as before 2026-11-29
+		{if stuff ""	{call "blast_f"}	; any blast with a source: the F-long handler (blast rework 2026-11-30); was {call "blast_hit_main"}
+				{if stuff "canister" {if not min_energy 0.0002 {con "ROBZ-ALERT robz_canister_ring_with_source: a blast of 0.0002 or less carrying the canister round as its source reached a man: a ring with a source goes to blast_hit_main and kills nobody, in human.inc blast_hit"}}}	; ALERT robz_canister_ring_with_source 2026-11-29 (owner: "1 yes", alerts that cost a small test or one timer per shot), notes/robz-script-alerts.md: the canister round has no blast of its own, so a canister-tagged blast here is a ring that carries a source. One test per sourced blast; runs after the call, changes nothing
+				{if stuff "shrapnel" {if not min_energy 0.0002 {con "ROBZ-ALERT robz_shrapnel_ring_with_source: a blast of 0.0002 or less carrying the shrapnel round as its source reached a man: a ring with a source goes to blast_hit_main and kills nobody, in human.inc blast_hit"}}}	; ALERT 2026-11-29 (shrapnel build 2026-11-29): as the canister alert above
 			else min_energy 0.0002	{call "blast_hit_main"}	; sourceless, stronger than any ring code: as before 2026-11-29
 			else min_energy 0.0001	{call "canister_ring"}	; ring codes 0.000105-0.000195 2026-11-29
 			else	{call "blast_hit_main"}	; weaker than any ring code: as before 2026-11-29
@@ -726,7 +739,7 @@
 	; canister ring bands (2026-11-29): code E = 0.0001 x (1 + p), p = 0.05-0.95 in steps of 0.05; each threshold sits
 	; halfway between two codes. One roll per layer that holds the man (ringcalc.js).
 	{on "canister_ring"
-		{if min_energy 0.0001925 {if rand 0.95 {call "canister_kill"}}	; code 0.000195 = p 0.95
+		{if min_energy 0.0001925 {if min_energy 0.0001975 {con "ROBZ-ALERT robz_canister_ring_code_above_band: sourceless blast of 0.0001975-0.0002 on a man, above the top ring code 0.000195, taken as p 0.95, in human.inc canister_ring"}} {if rand 0.95 {call "canister_kill"}}	; code 0.000195 = p 0.95. ALERT robz_canister_ring_code_above_band 2026-11-29 (owner: "1 yes", alerts that cost a small test or one timer per shot), notes/robz-script-alerts.md: one min_energy test per top-band hit, before the roll (min_energy draws no random number)
 			else min_energy 0.0001875 {if rand 0.90 {call "canister_kill"}}	; code 0.00019 = p 0.90
 			else min_energy 0.0001825 {if rand 0.85 {call "canister_kill"}}	; code 0.000185 = p 0.85
 			else min_energy 0.0001775 {if rand 0.80 {call "canister_kill"}}	; code 0.00018 = p 0.80
@@ -745,19 +758,122 @@
 			else min_energy 0.0001125 {if rand 0.15 {call "canister_kill"}}	; code 0.000115 = p 0.15
 			else min_energy 0.0001075 {if rand 0.10 {call "canister_kill"}}	; code 0.00011 = p 0.10
 			else min_energy 0.0001025 {if rand 0.05 {call "canister_kill"}}	; code 0.000105 = p 0.05
+			else	; ALERT robz_canister_ring_no_band (2026-11-29, notes/robz-script-alerts.md): energy 0.0001-0.0001025, below the lowest ring code; reached only when no band above holds
+			{con "ROBZ-ALERT robz_canister_ring_no_band: sourceless blast of 0.0001-0.0001025 on a man matches no ring band, in human.inc canister_ring"}
 		}
 	}
 	; one ring kill (2026-11-29): the same damage as a canister ball strike (effector "canister" in process_bullet_hit above)
-	; TEST ONLY: G1 bands (study 8.3), one roll per layer that holds the man
-	{on "canister_g1"
-		{if min_energy 0.001025 {if rand 0.4 {call "canister_kill"}}	; code 0.00103, outer 7 m
-			else min_energy 0.001015 {if rand 0.5 {call "canister_kill"}}	; code 0.00102, mid 4 m
-			else min_energy 0.001005 {if rand 0.67 {call "canister_kill"}}	; code 0.00101, inner 2 m
-		}
-	}
 	{on "canister_kill"
 		{health_damage_count 500
 			{effects "" "hit" "hit" "die" "die"}
+		}
+	}
+	; ==== F-long blast rework (2026-11-30), owner: "Begin implementing the now current version of the blast rework".
+	; Every blast with a source comes here (dispatcher above). Bands on the energy E of the first volume reached:
+	;   E above 0.006001       strong layer: nothing to a man, except through W2 (define robz_blast_f_w2, top of file)
+	;   0.00599 < E <= 0.006001  core (the ladder flat part): outright kill at any health
+	;   0 < E <= 0.00599      ladder: one roll of the rung chance; a roll that comes up kills outright, a spared man
+	;                           loses 150 x chance HP. Kill rule, owner 2026-11-30: the core and the rungs "need to kill
+	;                           any infantry at any health".
+	; One shared rung table for all rounds: the stuff condition reads the launcher, not the ammo, for gun and mortar
+	; shells (eBullet.cpp Detonate, eIA_If.cpp stuff), so a per-round group tag cannot be read; each round sets its own
+	; core edge and ladder end instead (flib.js, fbuild.js). Guards keep the old path: dead, in a vehicle or building,
+	; impregnable. Not run in the game [T].
+	{on "blast_f"
+		{if dead	{call "blast_hit_main"}	; guard: as before the rework
+			else linked	{call "blast_hit_main"}	; guard: in a vehicle or a building, as before
+			else impregnable	{call "blast_hit_main"}	; guard: mission units that cannot be harmed, as before
+			else min_energy 0.006001	("robz_blast_f_w2")	; strong layer: W2 (51.1 a)
+			else min_energy 0.00599	{call "blast_f_core"}	; core band
+			else	{call "blast_f_ladder"}	; ladder band
+		}
+	}
+	; one roll per man per burst: the lock lasts 0.05 s, the layers of one shell reach a man in the same tick; a
+	; second shell that bursts at the same distance inside 0.05 s is merged into the first and gets no roll [T]
+	{on "blast_f_lock_on"
+		{tags add "blast_f_lock"}
+		{delay 0.05 {tags remove "blast_f_lock"}}
+		{if user_control {con "ROBZ-ALERT robz_blast_f_player: a player-controlled man took the F ladder path; the outright kill and the spare damage are untested there, in human.inc blast_f_lock_on"}}	; ALERT robz_blast_f_player (2026-11-30, notes/robz-script-alerts.md): one test per roll
+	}
+	{on "blast_f_locked"	; ALERT robz_blast_f_two_ladder (2026-11-30, notes/robz-script-alerts.md): a second core or ladder event on the same man inside the lock: the ramp fringe of a strong layer, or two shells at the same instant; no roll
+		{con "ROBZ-ALERT robz_blast_f_two_ladder: a second ladder-band blast reached a man inside the per-burst lock and was dropped, in human.inc blast_f_locked"}
+	}
+	{on "blast_f_core"
+		{if tagged "blast_f_lock"	{call "blast_f_locked"}
+			else	{call "blast_f_lock_on"} {call "blast_f_kill"}
+		}
+	}
+	{on "blast_f_ladder"
+		{if tagged "blast_f_lock"	{call "blast_f_locked"}
+			else	{call "blast_f_lock_on"} {call "blast_f_flags"} {call "blast_f_rungs"}
+		}
+	}
+	{on "blast_f_flags"	; kill flags as blast_hit_main sets them
+		{kill_flags reset}
+		{if hit_side front	{kill_flags front}
+			else hit_side back	{kill_flags back}
+			else			{kill_flags front back}
+		}
+		{kill_flags blast}
+	}
+	; outright kill (8.6.1 K1): health_damage keeps the friendly-fire test and the kill credit of the burst
+	{on "blast_f_kill"
+		{call "blast_f_flags"}
+		("health_damage" c(100000))
+		{delay 0.1 {if not dead {if not senseless {con "ROBZ-ALERT robz_blast_f_core_alive: a man is alive 0.1 s after an F core kill or a rung roll that came up, in human.inc blast_f_kill"}}}}	; ALERT robz_blast_f_core_alive (2026-11-30, notes/robz-script-alerts.md): one timer per kill; a knocked-out hero (senseless) does not count
+	}
+	; a spared man: the bleed roll of blast_hit_main, once per burst
+	{on "blast_f_spared"
+		{call "bleed_quiet_reset"}
+		{if rand 0.1
+			{tags add "human_bleeding"}
+			{call "bleeding"}
+		}
+	}
+	; 32 rungs, E0 0.006, from flib.js (shared table, 2026-11-30); chance = band mean of the shared F-long curve
+	{on "blast_f_rungs"
+		{if min_energy 0.0056265	; rungs 1-8
+				{if min_energy 0.0059835	{if rand 0.983 {call "blast_f_kill"} else ("health_damage" c(147)) {call "blast_f_spared"}}	; rung 1: E 0.0059835-0.006, chance 0.983, spared 147 HP
+				else min_energy 0.0059505	{if rand 0.953 {call "blast_f_kill"} else ("health_damage" c(143)) {call "blast_f_spared"}}	; rung 2: E 0.0059505-0.0059835, chance 0.953, spared 143 HP
+				else min_energy 0.0059115	{if rand 0.922 {call "blast_f_kill"} else ("health_damage" c(138)) {call "blast_f_spared"}}	; rung 3: E 0.0059115-0.0059505, chance 0.922, spared 138 HP
+				else min_energy 0.0058635	{if rand 0.891 {call "blast_f_kill"} else ("health_damage" c(134)) {call "blast_f_spared"}}	; rung 4: E 0.0058635-0.0059115, chance 0.891, spared 134 HP
+				else min_energy 0.0058125	{if rand 0.859 {call "blast_f_kill"} else ("health_damage" c(129)) {call "blast_f_spared"}}	; rung 5: E 0.0058125-0.0058635, chance 0.859, spared 129 HP
+				else min_energy 0.0057555	{if rand 0.829 {call "blast_f_kill"} else ("health_damage" c(124)) {call "blast_f_spared"}}	; rung 6: E 0.0057555-0.0058125, chance 0.829, spared 124 HP
+				else min_energy 0.0056925	{if rand 0.797 {call "blast_f_kill"} else ("health_damage" c(120)) {call "blast_f_spared"}}	; rung 7: E 0.0056925-0.0057555, chance 0.797, spared 120 HP
+				else min_energy 0.0056265	{if rand 0.765 {call "blast_f_kill"} else ("health_damage" c(115)) {call "blast_f_spared"}}	; rung 8: E 0.0056265-0.0056925, chance 0.765, spared 115 HP
+			}
+		else min_energy 0.0049575	; rungs 9-16
+				{if min_energy 0.0055575	{if rand 0.734 {call "blast_f_kill"} else ("health_damage" c(110)) {call "blast_f_spared"}}	; rung 9: E 0.0055575-0.0056265, chance 0.734, spared 110 HP
+				else min_energy 0.0054855	{if rand 0.703 {call "blast_f_kill"} else ("health_damage" c(105)) {call "blast_f_spared"}}	; rung 10: E 0.0054855-0.0055575, chance 0.703, spared 105 HP
+				else min_energy 0.0054075	{if rand 0.672 {call "blast_f_kill"} else ("health_damage" c(101)) {call "blast_f_spared"}}	; rung 11: E 0.0054075-0.0054855, chance 0.672, spared 101 HP
+				else min_energy 0.0053265	{if rand 0.641 {call "blast_f_kill"} else ("health_damage" c(96)) {call "blast_f_spared"}}	; rung 12: E 0.0053265-0.0054075, chance 0.641, spared 96 HP
+				else min_energy 0.0052425	{if rand 0.610 {call "blast_f_kill"} else ("health_damage" c(92)) {call "blast_f_spared"}}	; rung 13: E 0.0052425-0.0053265, chance 0.610, spared 92 HP
+				else min_energy 0.0051525	{if rand 0.579 {call "blast_f_kill"} else ("health_damage" c(87)) {call "blast_f_spared"}}	; rung 14: E 0.0051525-0.0052425, chance 0.579, spared 87 HP
+				else min_energy 0.0050565	{if rand 0.547 {call "blast_f_kill"} else ("health_damage" c(82)) {call "blast_f_spared"}}	; rung 15: E 0.0050565-0.0051525, chance 0.547, spared 82 HP
+				else min_energy 0.0049575	{if rand 0.516 {call "blast_f_kill"} else ("health_damage" c(77)) {call "blast_f_spared"}}	; rung 16: E 0.0049575-0.0050565, chance 0.516, spared 77 HP
+			}
+		else min_energy 0.0038925	; rungs 17-24
+				{if min_energy 0.0048525	{if rand 0.484 {call "blast_f_kill"} else ("health_damage" c(73)) {call "blast_f_spared"}}	; rung 17: E 0.0048525-0.0049575, chance 0.484, spared 73 HP
+				else min_energy 0.0047415	{if rand 0.453 {call "blast_f_kill"} else ("health_damage" c(68)) {call "blast_f_spared"}}	; rung 18: E 0.0047415-0.0048525, chance 0.453, spared 68 HP
+				else min_energy 0.0046245	{if rand 0.422 {call "blast_f_kill"} else ("health_damage" c(63)) {call "blast_f_spared"}}	; rung 19: E 0.0046245-0.0047415, chance 0.422, spared 63 HP
+				else min_energy 0.0044985	{if rand 0.391 {call "blast_f_kill"} else ("health_damage" c(59)) {call "blast_f_spared"}}	; rung 20: E 0.0044985-0.0046245, chance 0.391, spared 59 HP
+				else min_energy 0.0043665	{if rand 0.360 {call "blast_f_kill"} else ("health_damage" c(54)) {call "blast_f_spared"}}	; rung 21: E 0.0043665-0.0044985, chance 0.360, spared 54 HP
+				else min_energy 0.0042195	{if rand 0.329 {call "blast_f_kill"} else ("health_damage" c(49)) {call "blast_f_spared"}}	; rung 22: E 0.0042195-0.0043665, chance 0.329, spared 49 HP
+				else min_energy 0.0040635	{if rand 0.297 {call "blast_f_kill"} else ("health_damage" c(45)) {call "blast_f_spared"}}	; rung 23: E 0.0040635-0.0042195, chance 0.297, spared 45 HP
+				else min_energy 0.0038925	{if rand 0.266 {call "blast_f_kill"} else ("health_damage" c(40)) {call "blast_f_spared"}}	; rung 24: E 0.0038925-0.0040635, chance 0.266, spared 40 HP
+			}
+		else min_energy 0	; rungs 25-32
+				{if min_energy 0.0037005	{if rand 0.235 {call "blast_f_kill"} else ("health_damage" c(35)) {call "blast_f_spared"}}	; rung 25: E 0.0037005-0.0038925, chance 0.235, spared 35 HP
+				else min_energy 0.0034845	{if rand 0.204 {call "blast_f_kill"} else ("health_damage" c(31)) {call "blast_f_spared"}}	; rung 26: E 0.0034845-0.0037005, chance 0.204, spared 31 HP
+				else min_energy 0.0032355	{if rand 0.172 {call "blast_f_kill"} else ("health_damage" c(26)) {call "blast_f_spared"}}	; rung 27: E 0.0032355-0.0034845, chance 0.172, spared 26 HP
+				else min_energy 0.0029385	{if rand 0.141 {call "blast_f_kill"} else ("health_damage" c(21)) {call "blast_f_spared"}}	; rung 28: E 0.0029385-0.0032355, chance 0.141, spared 21 HP
+				else min_energy 0.0025695	{if rand 0.110 {call "blast_f_kill"} else ("health_damage" c(17)) {call "blast_f_spared"}}	; rung 29: E 0.0025695-0.0029385, chance 0.110, spared 17 HP
+				else min_energy 0.0020745	{if rand 0.078 {call "blast_f_kill"} else ("health_damage" c(12)) {call "blast_f_spared"}}	; rung 30: E 0.0020745-0.0025695, chance 0.078, spared 12 HP
+				else min_energy 0.0012795	{if rand 0.046 {call "blast_f_kill"} else ("health_damage" c(7)) {call "blast_f_spared"}}	; rung 31: E 0.0012795-0.0020745, chance 0.046, spared 7 HP
+				else min_energy 0	{if rand 0.019 {call "blast_f_kill"} else ("health_damage" c(3)) {call "blast_f_spared"}}	; rung 32: E 0.-0.0012795, chance 0.019, spared 3 HP
+			}
+		else	; ALERT robz_blast_f_band_gap (2026-11-30, notes/robz-script-alerts.md): no rung holds the energy; free (final else)
+			{con "ROBZ-ALERT robz_blast_f_band_gap: a ladder-band blast matched no rung, in human.inc blast_f_rungs"}
 		}
 	}
 	{on "blast_hit_main"	; was {on blast_hit overload}; now called by the dispatcher above (canister build 2026-11-29)

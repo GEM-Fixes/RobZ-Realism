@@ -116,7 +116,7 @@
 		{exception "150mm_sig33a" {why "file range 280 vs group 315"}}
 		{exception "150mm_type38_2" {why "range 290 = 1/24.8 (a 7.2 km howitzer): file range 290 vs group 480 [I]"}}
 		{exception "75mm_leig18_2" {why "range 1/14.2 vs class median 1/16.8"}}
-		{exception "skoda_75mm_gebirgskanone_2" {why "copied leIG 18 barrage block: range 250 (real 349 m/s, 7-8.25 km), group 465 [I copy]"}}
+		{exception "skoda_75mm_gebirgskanone_2" {why "owner 2026-11-30 54.3: speed_lowarc 0.33 x 349 = 115.17 m/s, gravity 5.4029 for range 250, direct aim kept; not on the group speed 1 x MV [T aim]"}}
 	}
 
 	; crew mortars on the heavy line: 226.5 m + 12.33 m per real km
@@ -180,6 +180,16 @@
 		{range_scale 0.166667}		; 1/6
 		{reference "37mm_m3"}
 		{note "game range = 45 + real effective canister range / 6: canister is a short-range load against men like small arms, so it sits on their line; no rounding, never above the line. Real: 37 mm M2 200 m, 45 mm Shch-240 250 m, 76 mm Shch-350 300 m (robz-weapon-scales-real.tsv) -> 78.3, 86.7, 95 m. The carrier's rings end at this range (notes/robz-canister-study.md, Built 2026-11-29) [I, T in game]"}
+	}
+
+	; shrapnel rounds: the depth of the burst zone of a time-fuzed round; sets no range (shrapnel build 2026-11-29, owner S5 "sure")
+	{group "shrapnel"
+		{title "depth of the lethal zone past the burst point of shrapnel rounds, on the small-arms line (real lethal depth)"}
+		{aim zone}			; a depth only: no {range}, no macro, no members
+		{ammo "shrapnel"}
+		{range_offset 45}		; the canister line: 45 + real / 6
+		{range_scale 0.166667}		; 1/6
+		{note "zone depth Z = 45 + real lethal depth past the burst / 6 (field guns 275 m = 300 yd -> 90.8 m; heavy guns 365 m = 400 yd -> 105.8 m, en.wikipedia Shrapnel shell). The round keeps the gun's own HE range R in its parameters shrapnel block; the burst point is R - Z, so the zone ends at R and no range is raised (notes/robz-shrapnel-design.md 4.2) [I, T in game]"}
 	}
 
 	; ---------------------------------------------------------------- preset groups (fixed game ranges, no macro)
@@ -346,7 +356,8 @@
 		{members "breda35.grenade" "breda42at.grenade" "ccm34smoke.grenade" "em3_mark1" "f1.grenade" "garand_grenade"
 			 "hungarian_36m.grenade" "hungarian_42m.grenade" "k98_gewehrgranat" "m15_smoke.grenade" "m24.grenade" "m39.grenade"
 			 "m61.grenade" "mk1.grenade" "n73at.grenade" "n77_smoke.grenade" "oto_mod35.grenade" "pwm1.grenade" "rpg40.grenade"
-			 "rpg43.grenade" "smoke.grenade" "type97.grenade" "type99.grenade" "type99at.grenade" "type99rifle_at"}
+			 "rpg43.grenade" "smoke.grenade" "type97.grenade" "type99.grenade" "type99at.grenade" "type99rifle_at"
+			 "type99rifle_he"}
 		{note "thrown 6-30 m per item, smoke 22-32, rifle grenades 95 [V]"}
 	}
 

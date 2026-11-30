@@ -2,7 +2,7 @@
 ; mod part, buy-list order (units read order); above each key: [new|changed] card, cost, contents, tags, units file:line, notes
 ; -- button hero, group h2 --
 ; [new] card "sdkfz_251_16_flammpanzerwagen_hero(ger_ss)" cost 2 lvl 1 | soldiers ss_support x5, tankman2 | vehicles np_sdkfz251_16 | tags all hero 43 44 45 flamethrower | units/ger_ss/vehicles_44.set:165 | in {content} of card "sdkfz_251_16_flammpanzerwagen_hero(ger_ss)"
-{"np_sdkfz251_16" "SdKfz 251/16 flammpanzerwagen"}
+{"np_sdkfz251_16" "SdKfz 251/16 Flammpanzerwagen"}
 ; -- button hero, group h3 --
 ; [new] card "mechanized_20mm_flak_38_hero(ger_ss)" cost 2 lvl 1 | soldiers ss_support x4 | vehicles sdkfz251_1, 2cm_flak38 | tags all hero 41 42 43 44 45 | units/ger_ss/vehicles_44.set:166 | in {content} of card "mechanized_20mm_flak_38_hero(ger_ss)"; also under ger/v2, ger_ss/v2, ger2/v2; cards 2cm_flak38, 2cm_flak38_ss(ger_ss), hero_ss_2cmflak(ger_ss), 2cm_flak38_ger2
 {"2cm_flak38" "20mm FlaK 38"}
@@ -20,13 +20,13 @@
 {"np_pak40" "75mm PaK 40"}
 ; -- button hero, group h13 --
 ; [new] card "sturmpanzer_iv_stupa_early_hero(ger_ss)" cost 9 lvl 1 | soldiers tankman x3, tankman2 | vehicles brummbar_early | tags all hero 44 45 | units/ger_ss/vehicles_44.set:176 | in {content} of card "sturmpanzer_iv_stupa_early_hero(ger_ss)"; also under ger/v2, ger_ss/v2; cards brummbar_early, brummbar_ss(ger_ss), hero_ss_brummbar(ger_ss); copy of brummbar_early (with crew)
-{"brummbar_early" "Sturmpanzer IV 'Stupa' (early)"}
+{"brummbar_early" "Sturmpanzer IV 'Stupa' (Early)"}
 ; -- button hero, group h1232 --
 ; [new] card "17cm_kanone_counter_battery_gun_sdkfz_8_hero(ger_ss)" cost 10 lvl 1 | soldiers ss_support x4 | vehicles np_sdkfz8, 17cm_kanone | tags all hero artillery 44 45 | units/ger_ss/vehicles_44.set:178 | in {content} of card "17cm_kanone_counter_battery_gun_sdkfz_8_hero(ger_ss)"
 {"17cm_kanone" "17cm Kanone 18"}
 ; -- button hero, group h8 --
 ; [new] card "sdkfz_251_1_wurfrahmen_40_stuka_zu_fuss_hero(ger_ss)" cost 16 lvl 1 | soldiers ss_support x3, tankman2 | vehicles np_sdkfz251_1w | tags all hero artillery rocket 41 42 43 44 45 | units/ger_ss/vehicles_44.set:180 | in {content} of card "sdkfz_251_1_wurfrahmen_40_stuka_zu_fuss_hero(ger_ss)"; also under ger/v22, ger_ss/v22; cards np_sdkfz251_1w, np_sdkfz251_1w_ss(ger_ss), hero_ss_stuka(ger_ss)
-{"np_sdkfz251_1w" "Sd.Kfz 251/1 Wurfrahmen 40 'Stuka zu Fuss'"}
+{"np_sdkfz251_1w" "SdKfz 251/1 Wurfrahmen 40 'Stuka Zu Fuss'"}
 ; -- button hero, group h14 --
 ; [new] card "tiger_ace_hero(ger_ss)" cost 16 lvl 1 | soldiers elite_tankman x4, elite_tankman2 | vehicles pz6e_ace | tags all hero 44 45 | units/ger_ss/vehicles_44.set:182 | in {content} of card "tiger_ace_hero(ger_ss)"; also under axis_minor/hero; cards hero_tiger_ace(ger_ss), hero_tiger_ace_hun(axis_minor); copy of pz6e_ace (with crew)
 {"pz6e_ace" "PzKpfw VI Tiger Ausf. E 'Tiger Ace'"}

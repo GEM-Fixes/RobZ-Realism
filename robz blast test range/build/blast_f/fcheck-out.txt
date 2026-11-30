@@ -1,0 +1,37 @@
+PASS rungs: no rung above 150 HP (max 147)
+PASS rungs: energies strictly ordered (32 rungs, E 0-0.006)
+PASS rungs: chance falls outward
+PASS bands: ladder <= 0.00599 < core (E0 0.006) <= 0.006001 < strong
+PASS rounds written: 174 of 174
+PASS ladder layer single and first in the list: 174 of 174
+PASS no flat 0.1 ring left in converted rounds: 174 of 174
+PASS strong layers equal to RobZ in value and order: 174 of 174
+PASS strong layers byte-identical to RobZ (energy and area text): 174 of 174
+PASS CRLF only: 174 of 174
+PASS non-ASCII bytes unchanged against RobZ: 174 of 174
+PASS no strong layer flat energy inside the ladder or core band
+PASS 20-30 mm rounds with a core > 0 and energy 0.006 flat to c: 13 of 13
+PASS no round left on the 0.00598 no-core form: 0
+  20-30 mm cores (c to rz): 0.79 to 1.40 m; 0.79 to 6.38 m; 0.79 to 6.45 m; 0.79 to 2.03 m
+PASS sub-mod ammo copies (manifest or F ladder) without a RobZ source of the same path: 0
+PASS manifest: 174 files, converted 174
+PASS define copies: strong blocks byte-identical, all "add", ring cut: 12 of 12
+PASS weapon.inc: the RobZ text is inside the copy unchanged
+PASS rounds still on the flat 0.1 ring: 3, all on the deliberate list
+  left with flat ring: set/stuff/grenade/02 grenade_at/m24x5.grenade (anti-tank grenade: charge against armour)
+  left with flat ring: set/stuff/grenade/02 grenade_at/rg42x3.grenade (anti-tank grenade: charge against armour)
+  left with flat ring: set/stuff/reactive/goliath.ammo (demolition charge or AT mine: blast charge, no fragment design)
+PASS human.inc: CRLF only
+PASS human.inc: W2 define with the owner words "51.1 a"
+PASS human.inc: alert robz_blast_f_band_gap
+PASS human.inc: alert robz_blast_f_two_ladder
+PASS human.inc: alert robz_blast_f_core_alive
+PASS human.inc: alert robz_blast_f_player
+PASS human.inc: band thresholds match flib.js
+PASS human.inc: 32 rung lines
+PASS human.inc: no apostrophe in added comments
+PASS human.inc: added lines ASCII only
+PASS human.inc: braces balance as in RobZ (2065/2065)
+ramp fringe (ring where a strong ramp reads as ladder band, width m): widest 0.090 at 63.0 m bullet600.60cm_heavy.ammo; 0.083 at 57.5 m bullet600.60cm_light.ammo; 0.068 at 47.5 m sturmtiger.ammo; median 0.0023
+left on today: 174 files
+ALL PASS

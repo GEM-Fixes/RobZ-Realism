@@ -15,4 +15,4 @@
 ; [new] stuff reactive/12cm_sgrw42_vet.weapon | takes mortar120.ger.fg, mortar120.ger.sm
 {"12cm_sgrw42_vet" "120mm sGrW 42<c(ffffff)>\n Range - <c(00ff04)>300 m<c(ffffff)>\n Rate of fire - <c(78ff02)>11 rounds per minute"}
 ; [new] stuff reactive/brixia45.weapon | takes 5cm_grenade_brixia.fg, mortar81.ger.fg, mortar81.ger.sm
-{"brixia45" "Brixia 45mm Mortar"}
+{"brixia45" "45mm Brixia Modello 35"}

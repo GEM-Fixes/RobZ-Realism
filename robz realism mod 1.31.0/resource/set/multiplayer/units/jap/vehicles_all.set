@@ -96,77 +96,77 @@
 
 
 ;{price {rule hero_squad} {paid "sp"} {cost 1} {members 72.4} {note "no breed file, not in the sum: jap/jap__type99_at"}}
-("unit_infantry_sided_members2" side(jap) name(at_riflegrenade_squad_hero) member1(jap__type99_at:4) member2(jap_rifle:8) charge(30) tags(all 44 45 hero) group(h1) button(hero) level(1) cost(1.0) fore(-2.0))
+("unit_infantry_sided_members3" side(jap) name(at_riflegrenade_squad_hero) member1(jap_rifle_grenadier:4) member2(jap_rifle_grenadier_asst:4) member3(jap_rifle:4) charge(30) tags(all 44 45 hero) group(h1) button(hero) level(1) cost(1.0) fore(-2.0))	; 2026-11-29 cardfix pass2, owner: "it should just be rifle men, riflegrenadiers, and the rifle grenadier assts. I dont know the specifics" - was unit_infantry_sided_members2 member1(jap__type99_at:4) (no breed file) member2(jap_rifle:8)
 ;{price {rule hero_squad} {paid "sp"} {cost 1} {members 36}}
 ("unit_infantry_sided" side(jap) name(kamikaze_hero) member1(jap_kamikaze:6) charge(30) tags(all 44 45 hero) group(h1) button(hero) level(1) cost(1.0) fore(-3.0))
 
 ;banzai sequence
 ;{price {rule hero_squad} {paid "sp"} {cost 5} {members 105.75}}
-("i_seq_with3types" side(jap) name(banzai_hero) c(30) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(5) f(0.0))	;30 sec (its based on cooldown only for seq, for startup cooldown)
+("i_seq_with1types" side(jap) name(banzai_hero) c(30) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(5) f(0.0))	;30 sec (its based on cooldown only for seq, for startup cooldown) ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
 
 ;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
-("i_seq_with3types" side(jap) name(banzai_2_hero) c(900) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-89.0))	;15 mins
+("i_seq_with1types" side(jap) name(banzai_2_hero) c(900) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-89.0))	;15 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
 ;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
-("i_seq_with3types" side(jap) name(banzai_3_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-89.0))	;15 mins
+("i_seq_with1types" side(jap) name(banzai_3_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-89.0))	;15 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
 
 ;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
-("i_seq_with3types" side(jap) name(banzai_4_hero) c(900) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-179.0))	;30 mins
+("i_seq_with1types" side(jap) name(banzai_4_hero) c(900) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-179.0))	;30 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
 ;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
-("i_seq_with3types" side(jap) name(banzai_5_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-179.0))	;30 mins
+("i_seq_with1types" side(jap) name(banzai_5_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-179.0))	;30 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
 ;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
-("i_seq_with3types" side(jap) name(banzai_6_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-179.0))	;30 mins
+("i_seq_with1types" side(jap) name(banzai_6_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-179.0))	;30 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
 ;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
-("i_seq_with3types" side(jap) name(banzai_7_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-179.0))	;30 mins
+("i_seq_with1types" side(jap) name(banzai_7_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-179.0))	;30 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
 
 ;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
-("i_seq_with3types" side(jap) name(banzai_8_hero) c(900) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-269.0))	;45 mins
+("i_seq_with1types" side(jap) name(banzai_8_hero) c(900) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-269.0))	;45 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
 ;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
-("i_seq_with3types" side(jap) name(banzai_9_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-269.0))	;45 mins
+("i_seq_with1types" side(jap) name(banzai_9_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-269.0))	;45 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
 ;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
-("i_seq_with3types" side(jap) name(banzai_10_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-269.0))	;45 mins
+("i_seq_with1types" side(jap) name(banzai_10_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-269.0))	;45 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
 ;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
-("i_seq_with3types" side(jap) name(banzai_11_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-269.0))	;45 mins
+("i_seq_with1types" side(jap) name(banzai_11_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-269.0))	;45 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
 ;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
-("i_seq_with3types" side(jap) name(banzai_12_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-269.0))	;45 mins
+("i_seq_with1types" side(jap) name(banzai_12_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-269.0))	;45 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
 ;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
-("i_seq_with3types" side(jap) name(banzai_13_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-269.0))	;45 mins
+("i_seq_with1types" side(jap) name(banzai_13_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-269.0))	;45 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
 ;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
-("i_seq_with3types" side(jap) name(banzai_14_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-269.0))	;45 mins
+("i_seq_with1types" side(jap) name(banzai_14_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-269.0))	;45 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
 ;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
-("i_seq_with3types" side(jap) name(banzai_15_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-269.0))	;45 mins
+("i_seq_with1types" side(jap) name(banzai_15_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-269.0))	;45 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
 
 ;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
-("i_seq_with3types" side(jap) name(banzai_16_hero) c(900) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins
+("i_seq_with1types" side(jap) name(banzai_16_hero) c(900) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
 ;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
-("i_seq_with3types" side(jap) name(banzai_17_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins
+("i_seq_with1types" side(jap) name(banzai_17_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
 ;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
-("i_seq_with3types" side(jap) name(banzai_18_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins
+("i_seq_with1types" side(jap) name(banzai_18_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
 ;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
-("i_seq_with3types" side(jap) name(banzai_19_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins
+("i_seq_with1types" side(jap) name(banzai_19_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
 ;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
-("i_seq_with3types" side(jap) name(banzai_20_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins
+("i_seq_with1types" side(jap) name(banzai_20_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
 ;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
-("i_seq_with3types" side(jap) name(banzai_21_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins
+("i_seq_with1types" side(jap) name(banzai_21_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
 ;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
-("i_seq_with3types" side(jap) name(banzai_22_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins
+("i_seq_with1types" side(jap) name(banzai_22_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
 ;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
-("i_seq_with3types" side(jap) name(banzai_23_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins
+("i_seq_with1types" side(jap) name(banzai_23_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
 ;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
-("i_seq_with3types" side(jap) name(banzai_24_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins
+("i_seq_with1types" side(jap) name(banzai_24_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
 ;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
-("i_seq_with3types" side(jap) name(banzai_25_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins
+("i_seq_with1types" side(jap) name(banzai_25_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
 ;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
-("i_seq_with3types" side(jap) name(banzai_26_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins
+("i_seq_with1types" side(jap) name(banzai_26_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
 ;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
-("i_seq_with3types" side(jap) name(banzai_27_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins
+("i_seq_with1types" side(jap) name(banzai_27_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
 ;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
-("i_seq_with3types" side(jap) name(banzai_28_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins
+("i_seq_with1types" side(jap) name(banzai_28_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
 ;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
-("i_seq_with3types" side(jap) name(banzai_29_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins
+("i_seq_with1types" side(jap) name(banzai_29_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
 ;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
-("i_seq_with3types" side(jap) name(banzai_30_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins
+("i_seq_with1types" side(jap) name(banzai_30_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
 ;{price {rule hero_squad} {paid "sp"} {cost 0} {members 105.75}}
-("i_seq_with3types" side(jap) name(banzai_31_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins
+("i_seq_with1types" side(jap) name(banzai_31_hero) c(0) g(h_10) i(20) c1(jap_charger_rifle:15) b(hero) t(all inf_only 44 45) level(1) cost(0) f(-359.0))	;60 mins ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i_seq_with3types (c2 c3 unset: mp/jap/<c>2 <c>3)
 
 ;else
 
@@ -181,7 +181,7 @@
 ("unit_vehicle_members_sided" side(jap) name(ss_bo_gata_flame_tank_hero) vehicle1(ss-d) member1(tankman:3) member2(tankman2:1) charge(360) tags(all 44 45 hero) group(h1) button(hero) level(1) cost(2.0) fore(0.0))
 
 ;{price {rule hero_squad} {paid "sp"} {cost 3} {members 332.85} {note "no price row: jap/elite_ig1h"}}
-("squad_with6types" side(jap) name(imperial_guard_defensive_squad_hero) c(300) g(h2) c1(elite_ig1h:6) c3(jap_kanoeshidan_mg:3) c4(jap_kanoeshidan_type100_44:2) c5(jap_kanoeshidan_at:2) c6(jap_kanoeshidan_type99rifle:2) b(hero) t(all 44 45 hero) level(1) cost(3) f(0.0))
+("squad_with5types" side(jap) name(imperial_guard_defensive_squad_hero) c(300) g(h2) c1(elite_ig1h:6) c2(jap_kanoeshidan_mg:3) c3(jap_kanoeshidan_type100_44:2) c4(jap_kanoeshidan_at:2) c5(jap_kanoeshidan_type99rifle:2) b(hero) t(all 44 45 hero) level(1) cost(3) f(0.0)) ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was squad_with6types c1 c3-c6 (c2 unset: mp/jap/3002)
 
 ("unit_vehicle_members_sided" side(jap) name(type_97_mortar_hero) vehicle1(type_97_150mm) member1(vehicle_supporter:2) member2(tankman2:0) charge(360) tags(all hero 42 43 44 45 mortar) group(h4) button(hero) level(1) cost(4.0) fore(-0.5))
 
@@ -192,10 +192,10 @@
 
 ("unit_vehicles1_crews2_sided" side(jap) name(medium_tank_platoon_hero) vehicle1(chi-he) crew1(3) crew2(1) charge(400) tags(all hero 43 44 45) group(h7) button(hero) level(1) cost(5.0) fore(-1))		;800secc
 
-("unit_vehicle_pair_sided" side(jap) name(elite_200mm_rocket_hero) vehicle1(ho-ha3mgun) vehicle2(type4_200mm_elite) member1(vehicle_supporter:2) member2(jap_elite_vehicle_supporter:2) charge(540) tags(all hero artillery 43 44 45) group(h8) button(hero) level(1) cost(5.0) fore(0.0))
+("unit_vehicle_pair_sided" side(jap) name(elite_200mm_rocket_hero) vehicle1(ho-ha3mgun) vehicle2(type4_200mm_elite) member1(vehicle_supporter:2) member2(elite_vehicle_supporter:2) charge(540) tags(all hero artillery 43 44 45) group(h8) button(hero) level(1) cost(5.0) fore(0.0)) ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was jap_elite_vehicle_supporter (no breed file)
 
 ("unit_vehicle_members_sided" side(jap) name(chi_ri_with_experimental_ammo_hero) vehicle1(chi-ri_2) member1(tankman:4) member2(tankman2:1) charge(720) tags(all hero 44 45) group(h10) button(hero) level(1) cost(8.0) fore(-1.083))		;1500sec
 
-("unit_vehicles2_members1_sided" side(jap) name(2x_elite_type_4_75mm_aa_gun_crews_hero) vehicle1(ss-ki) vehicle2(type4_75mm_elite) member1(jap_elite_vehicle_supporter:2) charge(800) tags(all hero 44 45) group(h5) button(hero) level(1) cost(10.0) fore(-0.5))
+("unit_vehicles2_members1_sided" side(jap) name(2x_elite_type_4_75mm_aa_gun_crews_hero) vehicle1(ss-ki) vehicle2(type4_75mm_elite) member1(elite_vehicle_supporter:2) charge(800) tags(all hero 44 45) group(h5) button(hero) level(1) cost(10.0) fore(-0.5)) ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was jap_elite_vehicle_supporter (no breed file)
 
 ("unit_vehicle_members_sided" side(jap) name(ho_ri_1_hero) vehicle1(ho-ri_1) member1(tankman:3) member2(tankman2:1) charge(1200) tags(all hero 44 45 sheavy) group(h9) button(hero) level(1) cost(12.0) fore(-0.567))		;1880sec

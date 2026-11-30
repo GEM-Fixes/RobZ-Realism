@@ -29,7 +29,7 @@
 {"flak36a" "88mm FlaK 36"}
 ; -- group c19 --
 ; [new] card "np_sdkfz8_flak" cost 750 lvl 1 | soldiers vehicle_supporter x3 | tags 43 42 41 | units/ger/vehicles_43.set:55 | also under ger_ss/v2; cards np_sdkfz8_flak, np_sdkfz8_flak_ss(ger_ss)
-{"np_sdkfz8_flak" "88mm FlaK 36 auf Zgkw 12t"}
+{"np_sdkfz8_flak" "88mm FlaK 36 Auf Zgkw 12t"}
 ; -- group c8 --
 ; [changed] card "pak36" cost 125 lvl 1 | soldiers vehicle_supporter x2 | tags 42 41 | units/ger/vehicles_42.set:40 | also under ger_ss/v2; cards pak36, pak36_ss(ger_ss)
 {"pak36" "37mm PaK 36"}

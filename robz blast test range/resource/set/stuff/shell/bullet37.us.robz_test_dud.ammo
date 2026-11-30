@@ -1,0 +1,12 @@
+; bullet37.us.robz_test_dud.ammo: TEST ONLY (blast test range, owner 30.3 "build the test set", 2026-11-29). Control: the robz_test_air shell with no tail.
+; Item "bullet37 us robz_test_dud"; the filling "bullet37 us" of the sub-mod 37mm_m3 takes it; the block
+; {parameters "robz_test_dud"} of that file sets its flight and its tail.
+{bullet
+	{tag "ammo small stackable shell_minimum"}	; as the canister rounds
+	{inventory
+		{size 3 1}
+	}
+	{mass 1.6}
+	{entity "shell_canister_37"}
+	{detonationThickness 1}
+}

@@ -809,9 +809,10 @@
 		-0.0553338	-0.0122676	-0.0272466
 	}
 }
+; 2026-11-29 wave7 boxes (owner: "if they have a hit box and or armor then they need to be in the split"): shieldl4 hung on bone shieldl4; was bone shieldr4, which put the left mud guard box on the right side (y +31..+36) over shieldr4
 {Volume "shieldl4"
 	{Box 24.1705 6.01752 0.513171}
-	{Bone "shieldr4"}
+	{Bone "shieldl4"}
 	{Matrix34
 		0.998135	0.00266306	0.0609907
 		0.0323513	0.824168	-0.56542
@@ -894,8 +895,61 @@
 	{Bone "turret"}
 	{Position -0.171002	0	-14.2029}
 }
-{Volume "turret2"
+; 2026-11-29 wave7 boxes (owner: "if they have a hit box and or armor then they need to be in the split"): was volume "turret2": it is the turret stowage bin (x -31.9..-18.8, same place as pz6e zip1 and tiger1h.ext:96 basket 5), renamed so the "turret*" area no longer gives it turret armour
+{Volume "zip1"
 	{Polyhedron "turret2.vol"}
 	{Bone "turret"}
 	{Position -24.2708	0	-7.2016}
+}
+; 2026-11-29 wave7 boxes (owner: "5.1 if they can stop an he shell or affect pen keep them"): new box cupola on bone turret, 16.1 x 16.1 x 6.4 units, sized on the RobZ mesh (commander cupola, tiger1h.ext:87-92); thickness in the def
+{Volume "cupola"
+	{Box 16.1 16.1 6.4}
+	{Bone "turret"}
+	{Position -7.9691	10.6115	8.5796}
+}
+; 2026-11-29 wave7 boxes (owner: "5.1 if they can stop an he shell or affect pen keep them"): new box shieldl7 on bone body, 7 x 8.2 x 23 units, sized on the RobZ mesh (exhaust guard, tiger1e.ext:23-37 / tiger1h.ext:23-37 (shieldl7 "Mud Guard" over the exhaust)); thickness in the def
+{Volume "shieldl7"
+	{Box 7 8.2 23}
+	{Bone "body"}
+	{Matrix34
+		0.9952	0	0.0982
+		0	1	0
+		-0.0982	0	0.9952
+		-57.572	7.4126	0.9939
+	}
+}
+; 2026-11-29 wave7 boxes (owner: "5.1 if they can stop an he shell or affect pen keep them"): new box shieldr7 on bone body, 7 x 8.2 x 23 units, sized on the RobZ mesh (exhaust guard, tiger1e.ext:23-37 / tiger1h.ext:23-37 (shieldr7 "Mud Guard" over the exhaust)); thickness in the def
+{Volume "shieldr7"
+	{Box 7 8.2 23}
+	{Bone "body"}
+	{Matrix34
+		0.9952	0	0.0982
+		0	1	0
+		-0.0982	0	0.9952
+		-57.572	-7.5874	0.9939
+	}
+}
+; 2026-11-29 wave7 boxes (owner: "5.1 if they can stop an he shell or affect pen keep them"): new box shieldl1 fitted to its own mesh shieldl1.ply (mud guard; tiger1h.ext:23-37 shield_tear 4); thickness = the def's "shield" area
+{Volume "shieldl1"
+	{Box 15.804573 16.608322 3.6314163}
+	{Bone "shieldl1"}
+	{Position -0.83516693	1.0088425	1.3699341}
+}
+; 2026-11-29 wave7 boxes (owner: "5.1 if they can stop an he shell or affect pen keep them"): new box shieldr1 fitted to its own mesh shieldr1.ply (mud guard; tiger1h.ext:23-37 shield_tear 4); thickness = the def's "shield" area
+{Volume "shieldr1"
+	{Box 15.804579 16.615517 4.519806}
+	{Bone "shieldr1"}
+	{Position -0.835166	1.0094414	1.5871315}
+}
+; 2026-11-29 wave7 boxes (owner: "5.1 if they can stop an he shell or affect pen keep them"): new box shieldl6 fitted to its own mesh shieldl6.ply (mud guard; tiger1h.ext:23-37 shield_tear 4); thickness = the def's "shield" area
+{Volume "shieldl6"
+	{Box 7.5038986 15.975103 8.9905205}
+	{Bone "shieldl6"}
+	{Position 1.1444092e-005	-2.861023e-006	1.9073486e-006}
+}
+; 2026-11-29 wave7 boxes (owner: "5.1 if they can stop an he shell or affect pen keep them"): new box shieldr6 fitted to its own mesh shieldr6.ply (mud guard; tiger1h.ext:23-37 shield_tear 4); thickness = the def's "shield" area
+{Volume "shieldr6"
+	{Box 7.5038986 15.9751 8.990529}
+	{Bone "shieldr6"}
+	{Position 7.6293945e-006	-2.861023e-006	4.7683716e-007}
 }

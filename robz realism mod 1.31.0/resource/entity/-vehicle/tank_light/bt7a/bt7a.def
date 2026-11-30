@@ -66,7 +66,9 @@
 
 	{extender "inventory"
 		{box
-			{item "ammo bullet76 rusreg fg" 75}	; 2026-11-29 (merge, owner "it probably had its own rounds check goh"): KT-28 regimental round; was "ammo bullet76 rus fg"
+			{item "ammo bullet76 rusreg fg" 61} ; was 65; 4 moved to canister, total kept (owner 30.4 "as reccomended": regimental guns and KT-28 tanks get 2 to 4 canister out of HE, 2026-11-29) | before:  was 75; 10 moved to shrapnel, total kept (shrapnel build 2026-11-29, one unit, design 6) | before: 2026-11-29 (merge, owner "it probably had its own rounds check goh"): KT-28 regimental round; was "ammo bullet76 rus fg"
+			{item "ammo bullet76 rusreg canister" 4} ; regimental canister round (Shch-350), KT-28 tank gun: Shch-350 listed for the M1927/32 tank gun (study 10.2, ww2data); 4 = study 10.3 proposal (owner 30.4 "as reccomended": regimental guns and KT-28 tanks get 2 to 4 canister out of HE, 2026-11-29)
+			{item "ammo bullet76 rusreg shrapnel" 10} ; shrapnel round, fixed fuze, bursts at 89 m (shrapnel build 2026-11-29)
 			{item "ammo dt29_mag" 2400}
 		}
 	}

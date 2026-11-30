@@ -1,0 +1,19 @@
+; cumulative_launcher: TEST ONLY (blast test range, owner 30.3 "build the test set", 2026-11-29). The launcher the "cumulative" damage effect
+; fires its jet with (eDamageCumulative.cpp:37-46). The name is fixed by the engine. Fields and why:
+;   weapon_bullet  the type eDamageCumulative.cpp:37 casts to (AsStuffWeaponBullet)
+;   curve          GetDamage reads curve->table when there is no damage table (eStuffWeaponBullet.cpp:166-175)
+;   gravity 0      Launch takes params gravity as the jet's gravity factor (eBullet.cpp:305-310): a straight jet
+;   table          the jet pierce by distance from the burst point: 3 mm, 2 at 16 m, 1 at 32 m (owner 23.1);
+;                  GetDamage uses the table when it is set (eStuffWeaponBullet.cpp:166-175)
+;   aimRange, projectileDamage, healthDamage are set on every jet by the effect (eDamageCumulative.cpp:40-43)
+{weapon_bullet
+	{tag "robz_test"}
+	{curve "gun_std"}	; a curve of set/ballistics.set
+	{calibre 10}	; mm, the shot calibre for overmatch (eBullet.cpp:863)
+	{gravity 0}
+	{range 15 15}
+	{speed 50}
+	{projectileDamage 3}
+	{projectileDamageThreshold 1.10}	; as ("caliber_minimum") (eBullet.cpp:868)
+	{projectileDamageTable {0 3} {16 2} {32 1}}
+}

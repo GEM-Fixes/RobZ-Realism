@@ -11,5 +11,15 @@
 	}
 	("accuracy_lighthowitzer_leig")
 	{ZeroingAccuracy 0.90 0.85}
+	{parameters "shrapnel"	; Sh-354 (regimental), fixed time fuze: bursts at 89.17 m game, zone ends at 180 m = HE range 180 - nothing raised (shrapnel build 2026-11-29).
+		{range 180 180}	; = this gun's HE {parameters "fg"} range: no range raised 2026-11-29
+		{speed 262}	; = this gun's HE speed 2026-11-29
+		{gravity 4}	; = this gun's HE gravity (range_light_howitzer); was 10, a shrapnel build error fixed 2026-11-29 (KT-28 follow-up); the carrier keeps this arc
+		{healthDamage 500}	; the man the head itself strikes dies, as the canister round 2026-11-29
+		{projectileDamage 3}	; head pierce, mm: the 76 mm canister ball pierce (owner S8 "use the penetration you made for the canister balls") 2026-11-29
+		{projectileDamageTable {0 3} {16 2} {32 1}}	; as the 76 mm canister block (study 9.3 real 0 / 50 / 100 m x k) 2026-11-29
+		{bullet_view "howitzer_shell" {tail "shrapnel_tail_76reg43" "basis"}}	; the tail fx emits shrapnel_carrier_76reg43 2026-11-29
+	}
+	; canister block removed: owner 32.1 "drop canister off of it" 2026-11-29; the M1943 regimental gun had no canister round; the KT-28 (76mm_kt26) keeps bullet76 rusreg canister (notes/robz-canister-speed-research.md sec 4)
 }
 

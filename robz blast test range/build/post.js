@@ -100,7 +100,8 @@ const CAN_LANES = [
 CAN_LANES.forEach(l => { l.d = r2(l.real * CAN_K); const w = CAN_KW * l.d; l.men = [['c', 0], ['e', r2(0.8 * w)], ['o', r2(-1.5 * w)]]; });
 const CAN_WALL = { id: 'cwall', y: 85, wallAt: 10, men: [14, 18, 25] };
 const CAN_MAN = 'mp/ger/ger_volkssturm_rifle_faustpatrone';   // AI plain, 100 HP (as S3)
-const CAN_ROUNDS = [['bullet37 us canister', 10], ['bullet37 us g1test', 10]];
+const CAN_ROUNDS = [['bullet37 us canister', 10], ['bullet37 us g1test', 10],
+  ['bullet37 us robz_test_air', 5], ['bullet37 us robz_test_trace', 5], ['bullet37 us robz_test_steep', 5], ['bullet37 us robz_test_dud', 5]];   // fuze test set (fuze_test.js, owner 30.3 "build the test set", 2026-11-29)
 
 // ---------------------------------------------- build entity lists ----------------------------------------------
 const props = [];   // map file: {def, x, y, zl}

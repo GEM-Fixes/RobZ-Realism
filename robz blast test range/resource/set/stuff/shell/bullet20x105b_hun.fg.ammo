@@ -1,0 +1,20 @@
+{from "pattern fg"
+	{tag "size_minimum"}
+	{inventory
+		{weight 20}
+		{size 2 1}
+	}
+	; F ladder, blast rework 2026-11-30 (owner: "Begin implementing the now current version of the blast rework";
+	; F-long chosen, owner "A"): flat 0.006 to the core edge c 0.79 m, linear to 0 at 6.38 m.
+	; 20-30 mm core 2026-11-30 (owner: "Give 20mm itd own sure kill zone based on those around it"):
+	; c fitted on the rounds around it and capped at 0.49 x R (fcore.js); rz kept as without a core.
+	; human.inc reads the kill chance from the energy (one shared table). Round 20 mm.
+	; Listed first so its blast_hit comes before the strong layers of the same burst [I].
+	{damage blastwave
+		{energy 0.006}
+		{area 0.79 6.38}
+	}
+	("fg_minimum_low_f" args 0.8)	; 2026-11-29: 20 mm in the 20-57 mm tier (was "fg", the 85-90 mm tier with its 3.6 ring); value kept	; was ("fg_minimum_low" args 0.8) (blast rework 2026-11-30)
+	{mass 0.21}	; 2026-11-29 (owner: "3 handle ALL weapon and ammo masses to the best of your ability"): complete round, Solothurn S-18/100 20x105B round about 0.21 kg [I]; was 1.6
+	{entity "shell_fg_20"}
+}

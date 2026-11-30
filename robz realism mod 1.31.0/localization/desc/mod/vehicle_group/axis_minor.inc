@@ -2,7 +2,7 @@
 ; mod part, buy-list order (units read order); above each key: [new|changed] card, cost, contents, tags, units file:line, notes
 ; -- button v2, group c11 --
 ; [new] card "pak43_towed_hun" cost 850 lvl 1 | soldiers axm_hun_vehicle_supporter x3 | vehicles k50_tractor, pak43 | tags heavy 44 | units/axis_minor/vehicles.set:46
-{"pak43_towed_hun" "PaK 43 w/ Sd.Kfz. 8"}
+{"pak43_towed_hun" "PaK 43 W/ SdKfz 8"}
 ; -- button squad1, group squad_7 --
 ; [new] card "Motorized_Hungarian_Rifles(axis_minor)" cost 109 lvl 1 | soldiers axm_hun_squadleader_smg, axm_hun_rifle x3, axm_hun_smg_danuvia x3, axm_hun_smg_ppsh, axm_hun_rifle3 x2 | vehicles botond | tags infantry all inf_only 44 45 | units/axis_minor/squads.set:16
 {"motorized_hungarian_rifles(axis_minor)" "Motorized Hungarian Rifles"}

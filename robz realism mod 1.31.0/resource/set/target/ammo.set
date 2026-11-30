@@ -428,6 +428,10 @@
 		; ALERT-TODO canister_beyond_range: canister loaded, the chosen man is beyond the canister range, the gun waits instead of firing (no data hook here; engine log or the alerts part)
 		{"canister"																{ready_for_shot}}	; 2026-11-29 canister targeting
 		{"canister"																{charging}}	; 2026-11-29 canister targeting
+		; shrapnel 2026-11-29 (shrapnel build 2026-11-29, design 4.6): as the canister rules above, kept only once loaded by hand; no plain
+		; {"shrapnel"} rule: the brain has no per-ammo distance test and would fire it at men nearer than the 89 m burst point.
+		{"shrapnel"																{ready_for_shot}}	; 2026-11-29 shrapnel targeting
+		{"shrapnel"																{charging}}	; 2026-11-29 shrapnel targeting
 
 		{"shell wp"						{ground}}
 		{"shell wp"}
@@ -934,6 +938,11 @@
 		{"field_glass"					{ground}}
 		{"field_glass"}
 
+		; 2026-11-29 (owner: "lower calliope rocket below its ap specifically"): the Calliope rocket leaves this
+		; block here ({disable} = break, eTargetSelectAmmo.cpp:65-67) and is ranked in the "calliope" armoredcar
+		; block at the end of the file, priority 0, below the 75 mm AP; was the "shell_verybig fg" rows (priority 208)
+		{"calliope"						{disable}}
+
 		;--------------------------------------------------------------------------------------------------------------
 
 		{"shell_maximum fg" 			{volume "body"} 					{ready_for_shot}}
@@ -1210,6 +1219,11 @@
 		{"field_glass"					{ground}}
 		{"field_glass"}
 
+		; 2026-11-29 (owner: "lower calliope rocket below its ap specifically"): the Calliope rocket leaves this
+		; block here ({disable} = break, eTargetSelectAmmo.cpp:65-67) and is ranked in the "calliope" light_tank
+		; block at the end of the file, priority 0, below the 75 mm AP; was the "shell_verybig fg" rows (priority 205)
+		{"calliope"						{disable}}
+
 		;--------------------------------------------------------------------------------------------------------------
 
 		{"shell_maximum fg" 			{volume "body"} 					{ready_for_shot}}
@@ -1483,6 +1497,11 @@
 
 		{"field_glass"					{ground}}
 		{"field_glass"}
+
+		; 2026-11-29 (owner: "lower calliope rocket below its ap specifically"): the Calliope rocket leaves this
+		; block here ({disable} = break, eTargetSelectAmmo.cpp:65-67) and is ranked in the "calliope" tank
+		; block at the end of the file, priority 0, below the 75 mm AP; was the "shell_verybig fg" rows (priority 212)
+		{"calliope"						{disable}}
 
 		;--------------------------------------------------------------------------------------------------------------
 
@@ -1765,6 +1784,29 @@
 		{"grenade sm" 					{ground}}
 
 		{"light"}
+	}
+
+	;--------------------------------------------------------------------------------------------------------------
+	;--------------------------------------------------------------------------------------------------------------
+	;--------------------------------------------------------------------------------------------------------------
+
+	; 2026-11-29 (owner: "lower calliope rocket below its ap specifically"): second blocks of the armoured classes.
+	; Only the Calliope rocket reaches them: its tag "calliope" comes from the file name reactive/calliope.ammo
+	; (eStuffs.cpp:193-195) and no other stuff carries it. The {disable} row at the top of its class block above
+	; sends it on to the next block of the same class (eTargetSelectAmmo.cpp:44-110). One rule = priority 0, so the
+	; vehicle brain (eVehicleBrain.cpp:415-424, highest priority wins) fires the 75 mm AP (priority 111-201) and HE
+	; (87-111) first, and the rockets when the gun has no usable round or is busy with another target.
+	; Static proof: E:\arsenal-tmp\wave7\smalla\ammorank.js. Not run in the game.
+	{armoredcar
+		{"calliope"}
+	}
+
+	{light_tank
+		{"calliope"}
+	}
+
+	{tank
+		{"calliope"}
 	}
 
 ;	{unknown

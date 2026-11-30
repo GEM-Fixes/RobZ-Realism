@@ -1,0 +1,60 @@
+; type99rifle_he: Type 99 Arisaka rifle with the Type 100 grenade discharger (gas trap at the muzzle), fires the
+;   Type 99 hand grenade as an HE rifle grenade (ammo/type99_grenade.fg.ammo).
+; Sources: MACE (Gates of Hell Workshop 2905667604, read only, nothing copied) rifle/grenade/type38_grenade_launcher;
+;   Wikipedia "Type 100 grenade discharger" (1939, about 91 m effective, Type 91 and Type 99 grenades);
+;   Intelligence Bulletin Dec 1944 via lonesentry.com "Model 100 (1940)" (104 yd = 95 m at 40 deg on the 7.7 mm
+;   Type 99 rifle); quartermastersection.com Type 100 (launcher 0.9 kg, max 95 m on the Type 99 rifle).
+; Peers: rifle/type99rifle_at (launcher side), rifle/k98_gewehrgranat and rifle/garand_grenade (HE side).
+; Range: real max 95 m, group "grenade" tier "rifle grenade" 95 (range_scale.rules.inc); never above the real range.
+; Look: type99rifle_g reused (Type 99 rifle with the Type 2 cup), no Type 100 model in the mod [I]. Date 2026-11-29.
+{from "pattern rifle_grenade"
+	;{tag "weapon launcher_skill"}
+	{filling "ammo type99_grenade" 1}
+	{fillingVisible "type99_grenade fg"}
+	{inventory
+		{size 5 2}
+		{link_bone "gun_back"}
+		{weight 10}
+		{fsm "smg"}
+	}
+	{entity "type99rifle_g"}
+	{burst
+		{short 1}
+		{Long 1}
+	}
+	{range 95 95}	; 2026-11-29: real max range 95 m (Type 99 rifle, two sources), group grenade tier 95 [V figures, I scale]
+
+	{preloaded}
+	{mass 4.7}	; 2026-11-29: weapon empty, no magazine, Type 99 rifle 3.8 + Type 100 launcher 0.9 (quartermastersection) [I]
+
+	{fireSound "smg/beretta_burst/"}
+	{calibre 50}
+
+	{DisableRicochet}
+	{foresight "Foresight3"}
+	{gravity 2}
+	{rechargeTime 12}
+	{curve "cumulative"}
+	{projectileDamageThreshold 1}
+	{AimingTolerance 1}
+	{SpreadTolerance 0.75}
+	{reloadAnimBonus 7.5}
+	{ZeroingAccuracy 0.9}
+
+	{aimtype curved}
+
+	{spreading 9
+	;{SpreadXYRatio	1}
+	}
+
+	("speed" s(75))
+	("accuracy_boost")
+	(mod "mp"
+		{tag "prepare"}
+		{Special
+			{Mode aim}
+			{PrepareTime 0.1}
+			{PrepareCursor "cannon_shot"}
+		}
+	)
+}

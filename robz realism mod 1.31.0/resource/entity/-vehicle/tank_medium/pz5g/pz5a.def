@@ -19,6 +19,11 @@
 
 
 	("armor_heavy_advanced" turret(100 45 45 17) body_mm(85 40 40 17) body2(82 40 40 17) body3(62 40 40 25))
+	; 2026-11-29 (owner: "yes", per-unit track figure; "5.2 change to gates", "Assume goh is right"): tracks 20, [G] panzer5a.ext:43; was 30
+	;   (class macro armor_heavy_advanced, properties/tank_unarmed.ext). The own slot of trackleft / trackright is hidden while the
+	;   area is non-zero (eGameEntityArmor.cpp:135-137), so the "track" area is named again here: same-name settings merge
+	;   and the later {thickness} wins (eGameEntityArmor.cpp:316-329, :433-448); patterns, durability, threshold stay.
+	{armor {setting "track" {thickness 20}}}
 	("armor_engine"  t(40 40 40 17))
 	("armor_mantlet" t(110))
 	("ger_2-5x_sight")

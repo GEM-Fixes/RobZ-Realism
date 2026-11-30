@@ -1,0 +1,6 @@
+; robz_test_pointer.def: TEST ONLY pointer (owner 30.3 "build the test set", 2026-11-29). Spawned at the landing point with dir_velocity, so its X
+; axis lies along the flight line (eIA_Generic.cpp:302-307, eEntity.cpp:436-439). Not simulated, no volume.
+{game_entity
+	{extension "/properties/piece.ext"}	; basis bone: the nested spawns use it
+	{obstacleID "nothing"}
+}

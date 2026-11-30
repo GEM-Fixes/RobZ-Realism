@@ -1,0 +1,13 @@
+; bullet75_ita.shrapnel.ammo: Italian granata a pallette, 75 mm (260 x 12 g or 360 x 9 g balls, difesa.it 75/27 sheet); fixed time fuze, bursts at 89 m game (shrapnel build 2026-11-29).
+; Item "bullet75_ita shrapnel"; the filling "bullet75_ita" of the 75/27 (75mm_m75_27; 75/18 and 75/32 load it with no block: open point) take it.
+; Range, speed, gravity, pierce and the carrier tail are in each gun's {parameters "shrapnel"} block; the rings are in
+; set/interaction_entity/dummy.inc {"shrapnel_carrier_75ita"}. No tag "canister", "fg" or "art" (design 4.1).
+{bullet
+	{tag "ammo small stackable shell_minimum"}	; as the canister rounds
+	{inventory
+		{size 5 1}	; as the HE round of this filling (bullet75_ita.fg.ammo)
+	}
+	{mass 8}	; complete round: as the HE round of this filling (bullet75_ita.fg.ammo) [I]
+	{entity "ita_shell_75x246r_fg"}	; inventory look: the HE round of this filling
+	{detonationThickness 1}	; the head stops at the first sheet or wall it strikes, as the canister rounds
+}

@@ -1,0 +1,13 @@
+; bullet76.rusreg.canister.ammo: Soviet Shch-350 canister in the regimental 76.2x167R round (round name for the M1927/32 and M1943 not confirmed [I]) (owner "add canister data", 2026-11-29).
+; Item "bullet76 rusreg canister"; the filling "bullet76 rusreg" of the KT-28 (76mm_kt26) and the M1943 (76mm_m43) take it; Set 32 2026-11-29: owner 32.1 "drop canister off of it" (M1943), 32.2 "drop the zis then" (ZiS-3): only the KT-28 has the block and a load now
+; (the divisional bullet76.rus.canister.ammo has the tags "bullet76 rus canister", which this filling cannot load).
+; Range, speed, pierce and the carrier tail are in each gun's {parameters "canister"} block.
+{bullet
+	{tag "ammo small stackable shell_minimum"}	; as bullet76.rus.canister.ammo
+	{inventory
+		{size 5 1}	; as the HE round of this filling (bullet76.rusreg.fg.ammo)
+	}
+	{mass 8.2}	; complete round: as the HE round of this filling and bullet76.rus.canister.ammo [I]
+	{entity "shell_fg_76_zis3"}	; inventory look: the HE round of this filling
+	{detonationThickness 1}	; bursts at the first sheet or wall it strikes, as bullet76.rus.canister.ammo
+}

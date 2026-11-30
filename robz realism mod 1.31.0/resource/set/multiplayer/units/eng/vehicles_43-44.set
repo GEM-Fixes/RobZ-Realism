@@ -66,7 +66,7 @@
 ("unit_tank" side(eng) name(humber) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(60) tags(all 43 44 45) group(d2) button(v3) score(210) weight(0) points(5) level(1) cost(210) fore(-4.0))	;300sec
 
 ("unit_tank" side(eng) name(mk2daimler_43) breed1(tankman) breed2(tankman2) crew1(2) crew2(1) charge(10) tags(all 43 44 45) group(d3) button(v3) score(200) weight(0) points(5) level(1) cost(200) fore(-29.0))	;300sec	; mk2daimler_43: 2-pdr APCBC + HE from 1943 (rounds audit N5, GoH late war) 2026-11-29
-("unit_tank" side(eng) name(mk2daimler_lj) breed1(tankman) breed2(tankman2) crew1(2) crew2(1) charge(10) tags(all 44 45) group(d3) button(v3) score(210) weight(0) points(5) level(1) cost(210) fore(-29.0))	;300sec	; mk2daimler_lj: Littlejohn APSV only, 1944-45; cost 200 of mk2daimler_43 +10 (AT punch, no HE) (rounds audit) 2026-11-29
+("unit_tank" side(eng) name(mk2daimler_lj) breed1(tankman) breed2(tankman2) crew1(2) crew2(1) charge(10) tags(all 44 45) group(d3) button(v3) score(250) weight(0) points(5) level(1) cost(250) fore(-29.0))	;300sec	; mk2daimler_lj: Littlejohn APSV only, 1944-45; 2026-11-29 (owner "match its price to staghound 1"): cost 250 = staghound_seq, the Staghound I sequence card (no plain Staghound I card in this list); was 210 (mk2daimler_43 200 +10)
 
 ("unit_tank_sequence_sided" side(eng) name(staghound_seq) vehicle1(staghound) crew1(3) crew2(1) charge(10) tags(all 42 43 44 45) group(d31) button(v3) icon(3) score(250) weight(0) points(5) level(1) cost(250) fore(-41.0))	;420sec
 ("unit_tanks_sequence_sided" side(eng) name(staghound_seqx2) vehicle1(staghound) vehicle2(staghound) crew1(3) crew2(1) charge(10) tags(all 42 43 44 45) group(d31) button(v3) icon(3) score(365) weight(0) points(5) level(1) cost(365) fore(-41.0))	;420sec
@@ -124,8 +124,8 @@
 ("unit_tank" side(eng) name(achilles) breed1(tankman) breed2(tankman2) crew1(4) crew2(1) charge(60) tags(all medium 44 45) group(f3) button(v5) score(825) weight(0) points(15) level(1) cost(825) fore(-24.0))	;1500sec
 
 ;   Button vet
-("unit_tank_three_crew" side(eng) name(cometa34_elite_gun) member1(tankman2:2) member2(vet_tankman:1) member3(eng_elite_tankman:1) charge(700) tags(all medium 44 45) group(e101) button(v6) score(950) weight(0) points(15) level(1) cost(950) fore(-1.54))	;1780sec
-("unit_tank_three_crew" side(eng) name(achilles_elite_gun) member1(tankman2:3) member2(vet_tankman:1) member3(eng_elite_tankman:1) charge(800) tags(all medium 44 45) group(f4) button(v6) score(1025) weight(0) points(15) level(1) cost(1025) fore(-1.35))	;1880sec
+("unit_tank_three_crew" side(eng) name(cometa34_elite_gun) member1(tankman2:2) member2(vet_tankman:1) member3(elite_tankman:1) charge(700) tags(all medium 44 45) group(e101) button(v6) score(950) weight(0) points(15) level(1) cost(950) fore(-1.54))	;1780sec ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was eng_elite_tankman (no breed file)
+("unit_tank_three_crew" side(eng) name(achilles_elite_gun) member1(tankman2:3) member2(vet_tankman:1) member3(elite_tankman:1) charge(800) tags(all medium 44 45) group(f4) button(v6) score(1025) weight(0) points(15) level(1) cost(1025) fore(-1.35))	;1880sec ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was eng_elite_tankman (no breed file)
 ("unit_tank_three_crew" side(eng) name(m4a4_firefly_elite_gun) member1(tankman2:3) member2(vet_tankman:1) member3(elite_tankman:1) charge(800) tags(all medium 44 45) group(e111) button(v6) score(1100) weight(0) points(15) level(1) cost(1100) fore(-1.5))	;2000sec
 
 ;   Button Hero
@@ -136,7 +136,7 @@
 ;{price {rule hero_squad} {paid "sp"} {cost 2} {members 214.9}}
 ("unit_infantry_sided_members8" side(eng) name(9th_division_squad_hero) member1(eng_anzac_sl:1) member2(eng_anzac_mg:2) member3(eng_anzac_mg_assist:2) member4(eng_anzac_smg:2) member5(eng_anzac_rifle:1) member6(eng_anzac_at_rifle:1) member7(eng_anzac_rifle_grenadier:1) member8(eng_anzac_smg_thompson:2) charge(90) tags(all hero 44 45) group(h10) button(hero) level(1) cost(2.0) fore(-0.5))
 
-("unit_vehicle_members_sided" side(eng) name(universal_carrier_wasp_hero) vehicle1(wasp) member1(vehicle_supporter:2) member2(eng_saper1:0) charge(360) tags(all hero 41 42 43 44 45 flamethrower) group(h2) button(hero) level(1) cost(2.0) fore(0.0))
+("unit_vehicle_members_sided_vehicles1_members1" side(eng) name(universal_carrier_wasp_hero) vehicle1(wasp) member1(vehicle_supporter:2) charge(360) tags(all hero 41 42 43 44 45 flamethrower) group(h2) button(hero) level(1) cost(2.0) fore(0.0))	; 2026-11-29 cardfix pass2, owner: "wasp should just have to the two tank crew" - was unit_vehicle_members_sided ... member2(eng_saper1:0) (no breed file, count 0)
 
 
 
@@ -165,7 +165,7 @@
 ("unit_vehicle_members_sided" side(eng) name(churchill_crocodile_hero) vehicle1(churchill_crocodile) member1(tankman:3) member2(vet_tankman2:1) charge(900) tags(all hero 44 45 flamethrower) group(h4) button(hero) level(1) cost(5.0) fore(-0.34)) ; 1210sec
 
 ;{price {rule hero_squad} {paid "sp"} {cost 7} {members 877.08}}
-("squad_5" side(eng) name(paratrooper_platoon_hero) member1(eng_paratrooper_cpl_smg:3) member2(eng_paratrooper_sic:3) member3(eng_paratrooper_bren:9) member4(eng_paratrooper_carbine:12) member5(eng_paratroopr_em2:3) charge(500) tags(all hero 40 41 42 43 44 45) group(h3) button(hero) level(1) cost(7.0) fore(0))
+("squad_6" side(eng) name(paratrooper_platoon_hero) member1(eng_paratrooper_cpl_smg:4) member2(eng_paratrooper_sic:3) member3(eng_paratrooper_bren:4) member4(eng_paratrooper_carbine:17) member5(eng_paratroopr_em2:3) member6(eng_paratrooper_lightmortar:3) charge(500) tags(all hero 40 41 42 43 44 45) group(h3) button(hero) level(1) cost(7.0) fore(0))	; 2026-11-29 cardfix pass2, owner: "29.1 yes" - same 34 as vehicles_45.set:142 = 3 sections of 10 + HQ 4, em2 = section snipers, org battleorder.org/uk-paras-1944 (one site) [I], no officer file so a sergeant leads - was squad_5 eng_paratrooper_cpl_smg:3 eng_paratrooper_sic:3 eng_paratrooper_bren:9 eng_paratrooper_carbine:12 eng_paratroopr_em2:3
 
 ("unit_vehicle_pair_sided" side(eng) name(royal_artillery_hero) vehicle1(m3_eng) vehicle2(pdr25_vet) member1(vehicle_supporter:2) member2(vehicle_supporter:2) charge(720) tags(all hero artillery 40 41 42 43 44 45) group(h6) button(hero) level(1) cost(3.0) fore(-0.5))
 

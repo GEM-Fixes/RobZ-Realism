@@ -128,7 +128,7 @@
 ("unit_infantry_sided_members3" side(ger2) name(strafbataillon_hero) member1(ost_straf_ppsh:6) member2(ost_straf_mauzer:18) member3(ost_straf_mp28:6) charge(240) tags(all 44 45 hero) group(h3) button(hero) level(1) cost(2.0) fore(-0.5))
 
 ;{price {rule hero_squad} {paid "sp"} {cost 12} {members 6000}}
-{"veteran_officer_hero(ger2)"		("i2" c(600)					t(all 44 45 hero officer super_officer) s(ger2) n1(ost_officer2:4) g(h3) b(hero)) {level 1} {cost 12.0} {fore 0.0}}
+{"veteran_officer_hero(ger2)"		("i1" c(600)					t(all 44 45 hero officer super_officer) s(ger2) n1(ost_officer2:4) g(h3) b(hero)) {level 1} {cost 12.0} {fore 0.0}} ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was i2 (n2 unset: mp/ger2/%n2)
 
 
 ("unit_vehicle_members_sided" side(ger2) name(radio_operator_hero) vehicle1(pzkpfw38t_aufk) member1(tankman:3) member2(tankman2:1) charge(480) tags(all 44 45 hero) group(h8) button(hero) level(1) cost(4.0) fore(-0.5))
@@ -140,7 +140,7 @@
 ("unit_vehicle_members_sided" side(ger2) name(sdkfz_234_4_hero) vehicle1(sdkfz234_4) member1(tankman:2) member2(tankman2:1) charge(360) tags(all 45 hero) group(h7) button(hero) level(1) cost(5.0) fore(-0.875)) ;675sec
 
 ;{price {rule hero_squad} {paid "sp"} {cost 4} {members 12} {note "no breed file, not in the sum: ger2/ost_rifle; vehicle not in the sum: t34_3_ger2"}}
-("unit_vehicles1_members3_sided_2" side(ger2) name(beutepanzer_t_34_85_hero) vehicle1(t34_3_ger2) member1(tankman:3) member2(tankman2:1) member3(ost_rifle:4) charge(600) tags(all 44 45 hero) group(h9) button(hero) level(1) cost(4.0) fore(-1.0))	;1200sec
+("unit_vehicle_members_sided" side(ger2) name(beutepanzer_t_34_85_hero) vehicle1(t34_3_ger2) member1(tankman:3) member2(tankman2:1) charge(600) tags(all 44 45 hero) group(h9) button(hero) level(1) cost(4.0) fore(-1.0))	;1200sec ; 2026-11-29 cardfix pass2, owner: "they should be tank crew" - was unit_vehicles1_members3_sided_2 ... member3(ost_rifle:4) (no breed file)
 ("unit_vehicle_members_sided" side(ger2) name(stug_iii_ausf_g_ace_hero) vehicle1(stug3g_ace) member1(ost_elite_tankman2:1) member2(ost_elite_tankman:3) charge(720) tags(all 44 45 hero) group(h10) button(hero) level(1) cost(8.0) fore(-0.736)) ;1250sec
 ("unit_vehicle_members_sided" side(ger2) name(sdkfz_8_flak_37_hero) vehicle1(sdkfz8) member1(tankman:3) member2(tankman2:1) charge(600) tags(all 44 45 hero) group(h11) button(hero) level(1) cost(8.0) fore(-0.867)) ;1120sec
 

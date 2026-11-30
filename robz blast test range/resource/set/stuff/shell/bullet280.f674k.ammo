@@ -1,0 +1,32 @@
+{bullet
+	{tag "ammo itemin2hands no_ricochet shell big size_maximum f674k fg"}	; 2026-11-29 (owner: "2 yes", class tags for the 8 classless rounds): HE type tag fg, as bullet203 / bullet210 (no class tag, as they); was no fg
+	{tag "shell_maximum"}	; 2026-11-29 (owner: "Add as needed", top damage class for HE of 183 mm and up): shell_maximum, as the 150-170 mm HE rounds; was no class
+	{inventory
+		{size 4 2}
+		{weight 150}
+	}
+	{mass 270}	; 2026-11-29 (owner: "3 handle ALL weapon and ammo masses to the best of your ability"): complete round, as bullet280.f674 [I]; was 50
+	{entity "mortar_shell"}
+
+	{detonationThickness 1}
+	{applyProjectile}
+
+	; F ladder, blast rework 2026-11-30 (owner: "Begin implementing the now current version of the blast rework";
+	; F-long chosen, owner "A"): flat 0.006 to the core edge c 17.89 m, linear to 0 at 46.69 m.
+	; human.inc reads the kill chance from the energy (one shared table). Round 203 mm M106 family, nearest family by calibre [I].
+	; Listed first so its blast_hit comes before the strong layers of the same burst [I].
+	{damage blastwave
+		{energy 0.006}
+		{area 17.89 46.69}
+	}
+	("fg_maximum_f" args 38)	; was ("fg_maximum" args 38) (blast rework 2026-11-30)
+
+	{trace
+		{view "/texture/fx/trace"
+			{Light 0.5}
+			{ScaleX 2}
+			{ScaleY 0.2}
+		}
+		{length 3}
+	}
+}

@@ -342,6 +342,8 @@
 
 ;{price {class "rifles"} {tier "low"} {item "type99rifle"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 9} {addon 0} {kit 0} {extras 0} {throwable_mp 0.05} {throwable_cp 0.01} {mp 9.05} {cp 0.61} {cw 0.61}}
 {"mp/jap/jap_rifle_grenadier" ("level_16_v2" side(jap))}
+; 2026-11-29 cardfix pass2, owner: "it should just be rifle men, riflegrenadiers, and the rifle grenadier assts. I dont know the specifics" - was new roster key, level as jap_rifle_grenadier; price line not made [I]
+{"mp/jap/jap_rifle_grenadier_asst" ("level_16_v2" side(jap))}
 
 (define "level_18_v2"
 	{tags   "level_18 %side soldier"}
@@ -467,6 +469,8 @@
 {"mp/jap/jap_at_rifle" ("level_26_v2" side(jap))}
 ;{price {class "at_rifles"} {tier "medium"} {item "ptrd"} {skill 1} {vet_start 1} {skill_eff 1} {weapon 35} {addon 0} {kit 0} {extras 0} {throwable_mp 0.05} {throwable_cp 0.01} {mp 35.05} {cp 0.41} {cw 0.41}}
 {"mp/rus/rus_at_rifle" ("level_26_v2" side(rus))}
+; 2026-11-29 cardfix pass2, owner: "it should be one with a ptrs, 2 with a ptrd, and 3 assistants" - was new roster key, level as rus_at_rifle; price line not made [I]
+{"mp/rus/rus_at_rifle_ptrs" ("level_26_v2" side(rus))}
 (define "level_27_v2"
 	{tags   "level_27 %side soldier"}
 	{cp     0.58}
@@ -1147,6 +1151,8 @@
 {"mp/jap/elite_ig1h_ammo" ("level_55" side(jap))}
 ;{price {class "rifles"} {tier "high"} {item "type_4_rifle"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 15} {addon 0} {kit 0} {extras 0} {throwable_mp 0.3} {throwable_cp 0.06} {mp 15.3} {cp 1.6} {cw 1.6}}
 {"mp/jap/elite_ig1h_asst" ("level_55" side(jap))}
+; 2026-11-29 audit F3: entry added (no entry in any year list), figures of the twin mp/jap/elite_ig1h_ammo and elite_ig1h_asst (same squad, level_55)
+{"mp/jap/elite_ig1h" ("level_55" side(jap))}
 ;{price {class "rifles"} {tier "low"} {item "type99rifle"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 10} {addon 0} {kit 0} {extras 0} {throwable_mp 0.15} {throwable_cp 0.03} {mp 10.15} {cp 1.37} {cw 1.37}}
 {"mp/jap/ki_at_grenade" ("level_55" side(jap))}
 ;{price {rule special} {special "lunge_mine_10"} {mp 10} {cp 1.34} {cw 1.34}}
@@ -3329,11 +3335,16 @@
 
 ;{price {class "pistol"} {tier "flat"} {item "frommer_37m"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 0} {addon 0} {kit 0} {extras 0} {mp 0} {cp 0} {cw 0}}
 {"mp/axis_minor/axm_hun_elite_tankman" ("tankman" side(axis_minor))}
-{"mp/eng/eng_elite_tankman" ("tankman" side(eng))}
+; 2026-11-29 audit F3: name corrected, was mp/eng/eng_elite_tankman (no breed file; no card or other file uses that name; the cards use mp/eng/elite_tankman since the cardfix of today; years_soldiers.set copy commented out)
+{"mp/eng/elite_tankman" ("tankman" side(eng))}
 ;{price {class "smg"} {tier "medium"} {item "ppsh41"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 14} {addon 0} {kit 0} {extras 0} {throwable_mp 0.25} {throwable_cp 0.05} {mp 14.25} {cp 0.05} {cw 0.05}}
 {"mp/rus/rus_elite_tankman" ("tankman" side(rus))}
 ;{price {class "smg"} {tier "medium"} {item "ppsh41"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 14} {addon 0} {kit 0} {extras 0} {throwable_mp 0.25} {throwable_cp 0.05} {mp 14.25} {cp 0.05} {cw 0.05}}
 {"mp/rus_guard/guard_elite_tankman" ("tankman" side(rus_guard))}
+; 2026-11-29 audit F3: entry added (no entry in any year list), figures of the twin mp/rus_guard/guard_elite_tankman (line above)
+{"mp/rus_guard/elite_tankman" ("tankman" side(rus_guard))}
+; 2026-11-29 audit F3: entry added (no entry in any year list), figures of the twin elite tankman lines of the other sides (all "tankman"); no usa elite tankman line before [I]
+{"mp/usa/elite_tankman" ("tankman" side(usa))}
 ;{price {class "smg"} {tier "medium"} {item "mp40"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 14} {addon 0} {kit 0} {extras 0} {mp 14} {cp 0} {cw 0}}
 {"mp/ger/elite_tankman2" ("tankman" side(ger))}
 ;{price {class "smg"} {tier "medium"} {item "mp40"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 14} {addon 0} {kit 0} {extras 0} {mp 14} {cp 0} {cw 0}}
@@ -3394,6 +3405,10 @@
 {"mp/rus/rus_elite_tankcommander" ("tankman" side(rus))}
 ;{price {class "smg"} {tier "high"} {item "pps43"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 15} {addon 0} {kit 0} {extras 0} {throwable_mp 0.25} {throwable_cp 0.05} {mp 15.25} {cp 0.05} {cw 0.05}}
 {"mp/rus_guard/guard_elite_tankcommander" ("tankman" side(rus_guard))}
+; 2026-11-29 audit F3: entry added (no entry in any year list), figures of the twin mp/rus_guard/guard_elite_tankcommander (line above)
+{"mp/rus_guard/elite_tankman2" ("tankman" side(rus_guard))}
+; 2026-11-29 audit F3: entry added (no entry in any year list), figures of the twin elite tank commander lines of the other sides (all "tankman"); no usa line before [I]
+{"mp/usa/elite_tankman2" ("tankman" side(usa))}
 ;{price {class "pistol"} {tier "flat"} {item "frommer_37m"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 0} {addon 0} {kit 0} {extras 0} {mp 0} {cp 0} {cw 0}}
 {"mp/axis_minor/axm_hun_vet_tankcommander" ("tankman" side(axis_minor))}
 ;{price {class "smg"} {tier "medium"} {item "m3a"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 14} {addon 0} {kit 0} {extras 0} {mp 14} {cp 0} {cw 0}}
@@ -3415,7 +3430,8 @@
 {"mp/ger2/vehicle_supporter" ("vehicle_support" side(ger2))}
 ;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 9} {addon 0} {kit 0} {extras 0} {mp 9} {cp 0} {cw 0}}
 {"mp/ger/vet_vehicle_supporter" ("vehicle_support" side(ger))}
-{"mp/jap/jap_elite_vehicle_supporter" ("vehicle_support" side(jap))}
+; 2026-11-29 audit F3: name corrected, was mp/jap/jap_elite_vehicle_supporter (no breed file; no card or other file uses that name; the cards use mp/jap/elite_vehicle_supporter since the cardfix of today)
+{"mp/jap/elite_vehicle_supporter" ("vehicle_support" side(jap))}
 ;{price {class "rifles"} {tier "low"} {item "mauzer"} {skill 3} {vet_start 1} {skill_eff 3} {weapon 9} {addon 0} {kit 0} {extras 0} {mp 9} {cp 0} {cw 0}}
 {"mp/ger/elite_vehicle_supporter" ("vehicle_support" side(jap))}
 ;{price {class "smg"} {tier "medium"} {item "orita"} {skill 2} {vet_start 1} {skill_eff 2} {weapon 9} {addon 0} {kit 0} {extras 0} {mp 9} {cp 0} {cw 0}}
@@ -3605,7 +3621,8 @@
 {"mp/usa/usa_vet_tankman2_single" ("level_189" side(usa))}
 ;{price {class "smg"} {tier "medium"} {item "ppsh41"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 14} {addon 0} {kit 0} {extras 0} {mp 14} {cp 0.5} {cw 0.5}}
 {"mp/rus/rus_vet_tankman2_single" ("level_189" side(rus))}
-{"mp/axis_minor/axm_rom_vet_tankman2_single" ("level_189" side(axis_minor))}
+; 2026-11-29 audit F3: name corrected, was mp/axis_minor/axm_rom_vet_tankman2_single (no breed file; no card or other file uses that name; card vet_tankcrew(axis_minor) uses axm_rom_vet_tankcommander_single)
+{"mp/axis_minor/axm_rom_vet_tankcommander_single" ("level_189" side(axis_minor))}
 ;{price {class "smg"} {tier "high"} {item "pps43"} {skill 5} {vet_start 1} {skill_eff 5} {weapon 15} {addon 0} {kit 0} {extras 0} {throwable_mp 0.1} {throwable_cp 0.02} {mp 15.1} {cp 0.52} {cw 0.52}}
 {"mp/rus_guard/rus_guard_vet_tankman2_single" ("level_189" side(rus_guard))}
 
@@ -3749,11 +3766,14 @@
 {"mp/usa/usa_tankman_single" ("level_197" side(usa))}
 ;{price {class "pistol"} {tier "flat"} {item "nagan"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 0} {addon 0} {kit 0} {extras 0} {mp 0} {cp 0.5} {cw 0.5}}
 {"mp/rus/rus_tankman_single" ("level_197" side(rus))}
+; 2026-11-29 audit F3: entry added (no entry in any year list), figures of the twin mp/rus/rus_tankman_single (line above) and mp/jap/jap_tankman2_single, both level_197
+{"mp/rus/rus_tankman2_single" ("level_197" side(rus))}
 ;{price {class "pistol"} {tier "flat"} {item "nambu"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 0} {addon 0} {kit 0} {extras 0} {mp 0} {cp 0.5} {cw 0.5}}
 {"mp/jap/jap_tankman_single" ("level_197" side(jap))}
 ;{price {class "smg"} {tier "low"} {item "type100smg"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 11} {addon 0} {kit 0} {extras 0} {mp 11} {cp 0.5} {cw 0.5}}
 {"mp/jap/jap_tankman2_single" ("level_197" side(jap))}
-{"mp/axis_minor/axm_hun_tankmancommander_single" ("level_197" side(axis_minor))}
+; 2026-11-29 audit F3: name corrected, was mp/axis_minor/axm_hun_tankmancommander_single (no breed file; no card or other file uses that name; card tankcrew(axis_minor) uses axm_hun_tankcommander_single)
+{"mp/axis_minor/axm_hun_tankcommander_single" ("level_197" side(axis_minor))}
 ;{price {class "pistol"} {tier "flat"} {item "frommer_37m"} {skill 4} {vet_start 1} {skill_eff 4} {weapon 0} {addon 0} {kit 0} {extras 0} {mp 0} {cp 0.5} {cw 0.5}}
 {"mp/axis_minor/axm_hun_tankman_single" ("level_197" side(axis_minor))}
 

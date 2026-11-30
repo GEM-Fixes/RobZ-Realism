@@ -1,0 +1,15 @@
+; bullet105.jap.shrapnel.ammo: Japanese 105 mm shrapnel for the Type 91 howitzer in its direct-fire mount (105mm_type91_2) (shrapnel stage 1 for 105mm_type91_2, owner "yes", 2026-11-29).
+; Round name and ball count not found; the 76 mm ring set (260 balls) is used, so the pattern is the stage-1 one [I].
+; Item "bullet105 jap shrapnel"; the filling "bullet105 jap" of 105mm_type91_2 takes it; the barrage gun 105mm_type91
+; (filling "bullet105 jap fg") cannot. Range, speed, gravity, pierce and the carrier tail are in the gun's
+; {parameters "shrapnel"} block; the rings are in set/interaction_entity/dummy.inc {"shrapnel_carrier_105jap"}.
+; No tag "canister", "fg" or "art" (design 4.1).
+{bullet
+	{tag "ammo big size_medium shell_minimum"}	; "big size_medium" as the 105 mm HE round (inventory), shell_minimum as the stage-1 heads [I]
+	{inventory
+		{size 5 1}	; as the HE round of this filling (bullet105.jap.fg.ammo)
+	}
+	{mass 20.1}	; complete round: as the HE round of this filling (bullet105.jap.fg.ammo) [I]
+	{entity "shell_fg_105"}	; inventory look: the HE round of this filling
+	{detonationThickness 1}	; the head stops at the first sheet or wall it strikes, as the stage-1 rounds
+}

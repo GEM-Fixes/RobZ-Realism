@@ -17,6 +17,40 @@
 
 	("armor_medium" turret(70 52 52 20) body(47 47 47 22))
 	("armor_mantlet" t(40))
+	; 2026-11-29 (owner: "fix it"; "Assume goh is right"): ot34.mdl names its mantlet "mantled", which the "mantlet*" area does not
+	;   cover (its first tag is the model name "mantled"): it read 0 on every slot. Own figure 45 on every slot (layered,
+	;   owner: "use layered plates"), [G] Gates of Hell t3476_42.ext:101-102 (mantlet 45; the flame tank t3476_43_flame.ext:101-102 the same), not cast; as the sister t34_2.def; was 0.
+	;   armor_mantlet t(40) above is left as it is: the model has no "mantlet" volume, so it covers nothing.
+	{volume "mantled"
+		{tags "mantlet"}
+		{component "mantlet"}
+		{thickness 45}
+	}
+	; 2026-11-29 (owner: "fix it"; "move the mantlet to gun group , remove it from the spalling"): mantled has a plate behind it
+	;   (turret2 front 70, 42 of 49 rays (86 %); model ray check E:/arsenal-tmp/wave8/mantletB/behind/), so it is part of the gun: the volume tag "mantlet_gun"
+	;   takes it out of the spall rows and the turret hit rows (tank.inc damage_process_bullet_hit); a pierce runs the mantlet = gun
+	;   branch only (damage_process_pierce); "-turret" drops a turret tag if one is set; was: no armour and no mantlet tag
+	{volume "mantled" {tags "-turret mantlet mantlet_gun"}}
+	; 2026-11-29 wave8 boxes last (owner: "if they can stop an he shell or affect pen keep them"): new volumes shieldl1 / shieldr1 (front fenders) and shieldl2 /
+	;   shieldr2 (rear fenders), boxes on the body bone added to ot34.mdl (same body mesh and boxes as t34-76.mdl of t34_2);
+	;   Gates of Hell t3476_42.ext:9-12 shield 5 (rolled, taken as it is); this def has no "shield" area value, so the own
+	;   slots below are read; components tagged shield as on t34_2; no bone of these names, so a cut finds no bone and does
+	;   nothing; was: no volume
+	{volume "shieldl1"	{thickness 5}}
+	{volume "shieldr1"	{thickness 5}}
+	{volume "shieldl2"	{thickness 5}}
+	{volume "shieldr2"	{thickness 5}}
+	{component "shieldl1" {tags "shield"}}
+	{component "shieldr1" {tags "shield"}}
+	{component "shieldl2" {tags "shield"}}
+	{component "shieldr2" {tags "shield"}}
+	; 2026-11-29 wave8 boxes last (owner: "if they can stop an he shell or affect pen keep them"): new volumes detail6 (right front), detail7 (right rear) and
+	;   detail2_1 (left) for the three external fuel tanks of the detail4 mesh, boxes on bone detail4 added to ot34.mdl;
+	;   Gates of Hell t3476_42.ext:13-15 shield detail3 / detail5 / detail6 5 (rolled); names as on t34_2 (no area, own
+	;   slots, on the tank.inc no-shatter list); was: no volume
+	{volume "detail6"	{thickness 5}}
+	{volume "detail7"	{thickness 5}}
+	{volume "detail2_1"	{thickness 5}}
 	("armor_engine"  t(30 47 47 22))
 	("rus_2-5x_sight")
 
@@ -61,7 +95,8 @@
 		{box
 			{item "ammo bullet76 rus br350b" 20}
 			{item "ammo bullet76 rus br350sp" 5}
-			{item "ammo bullet76 rus fg" 61}	; was 65; 4 moved to canister, total kept (canister build 2026-11-29)
+			{item "ammo bullet76 rus fg" 60} ; was 61; 1 moved to shrapnel, total kept (shrapnel build 2026-11-29, year 1943, owner S1 "yes": by year) | before: was 65; 4 moved to canister, total kept (canister build 2026-11-29)
+			{item "ammo bullet76 rus shrapnel" 1} ; shrapnel round, fixed fuze, bursts at 89 m (shrapnel build 2026-11-29)
 			{item "ammo bullet76 rus canister" 4}	; canister round: Soviet tank 1942 on, 2-4 rounds (study 10) 2026-11-29
 			{item "ammo bullet76 rus apcr" 4}
 			{item "ammo bullet76 rus heat" 5}

@@ -33,6 +33,46 @@
 		{projectileDamageTable {0 4} {20 2} {39 1}}
 		{bullet_view "howitzer_shell"}
 	}
+	{parameters "robz_test_air"	; TEST ONLY T1 in-flight burst (owner 30.3 "build the test set", 2026-11-29)
+		{range 160 160}
+		{speed 500}
+		{gravity 1}
+		{healthDamage 0}	; the shell itself should harm nobody (the dud round checks it) [I]
+		{projectileDamage 0}
+		{bullet_view "howitzer_shell" {tail "robz_test_tail_air" "basis"}}
+	}
+	{parameters "robz_test_trace"	; TEST ONLY T2 flat trace-back (owner 30.3 "build the test set", 2026-11-29)
+		{range 160 160}
+		{speed 500}
+		{gravity 1}
+		{healthDamage 0}	; the shell itself should harm nobody (the dud round checks it) [I]
+		{projectileDamage 0}
+		{bullet_view "howitzer_shell" {tail "robz_test_tail_trace" "basis"}}
+	}
+	{parameters "robz_test_steep"	; TEST ONLY T2 plunging trace-back (owner 30.3 "build the test set", 2026-11-29)
+		{range 40 40}
+		{speed 60}
+		{gravity 9}
+		{healthDamage 0}	; the shell itself should harm nobody (the dud round checks it) [I]
+		{projectileDamage 0}
+		{bullet_view "howitzer_shell" {tail "robz_test_tail_steep" "basis"}}
+	}
+	{parameters "robz_test_dud"	; TEST ONLY control, no tail (owner 30.3 "build the test set", 2026-11-29)
+		{range 160 160}
+		{speed 500}
+		{gravity 1}
+		{healthDamage 0}	; the shell itself should harm nobody (the dud round checks it) [I]
+		{projectileDamage 0}
+		{bullet_view "howitzer_shell"}
+	}
+	{parameters "cgrid"	; TEST ONLY: grid canister, design D: as the canister block with the grid tail (2026-11-29)
+		("scale_canister" real_m(200))
+		{speed 762}
+		{healthDamage 500}
+		{projectileDamage 4}
+		{projectileDamageTable {0 4} {20 2} {39 1}}
+		{bullet_view "howitzer_shell" {tail "canister_grid_37" "basis"}}	; 5 cells, gridgen.js
+	}
 	("accuracy_low")
 }
 

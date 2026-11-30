@@ -3,8 +3,8 @@
 	{inventory
 		{size 5 1}
 	}
-	("fg_medium" args 7.3)
-	{mass 22}	; 2026-11-29 (owner: "3 handle ALL weapon and ammo masses to the best of your ability"): complete round, 12 cm Type 38 / short naval gun: projectile about 20.4 + charge [I]; was 24
+	("fg_medium" args 6.7)	; 2026-11-29 (owner: "yes", fragment inputs 21.1): filler 2.64 kg (MACE bulletjap_120_ASS.he; was 3.83) -> 4.64 + 0.79 x 2.64 = 6.73 on the fg_medium line; was 7.3
+	{mass 22}	; 2026-11-29 (owner: "3 handle ALL weapon and ammo masses to the best of your ability"): complete round [I]; was 24. Comment fixed 2026-11-29 (owner: "yes", fragment inputs 21.1): the fragment seed takes the 12 cm short gun, projectile 13 kg, filler 2.64 (MACE bulletjap_120_ASS.he), not the 20.4 kg Type 38 reading; 22 kept until the complete round is read again
 
 	; anti-apc
 	{damage add blastwave

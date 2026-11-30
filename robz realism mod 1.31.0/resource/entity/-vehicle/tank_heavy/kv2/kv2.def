@@ -71,6 +71,11 @@
 	}
 	; --- end Godny hitbox armor ---
 	("armor_heavy" turret(75 75 75 35) body(75 75 70 30) body2(40 75 70 30) body3(75 75 70 30))
+	; 2026-11-29 (owner: "yes", per-unit track figure; "5.2 change to gates", "Assume goh is right"): tracks 20, [G] kv2_40.ext:9; was 30
+	;   (class macro armor_heavy, properties/tank_unarmed.ext). The own slot of trackleft / trackright is hidden while the
+	;   area is non-zero (eGameEntityArmor.cpp:135-137), so the "track" area is named again here: same-name settings merge
+	;   and the later {thickness} wins (eGameEntityArmor.cpp:316-329, :433-448); patterns, durability, threshold stay.
+	{armor {setting "track" {thickness 20}}}
 	("armor_engine"  t(30 75 30 30))
 	("armor_mantlet" t(110))
 	("rus_2-5x_sight")

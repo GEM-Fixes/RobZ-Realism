@@ -17,7 +17,8 @@
 ;{price {rule squad} {members 234.4} {cost 234}}
 ("squad_6" side(axis_minor) name(fin_pioneer) member1(axm_fin_pio_squadleader:1) member2(axm_fin_pio_mgun:1) member3(axm_fin_pio_rifle_dynamite:1) member4(axm_fin_pio_smg:2) member5(axm_fin_pio_rifle:4) member6(axm_fin_pio_flamer:1) charge(90) tags(all inf_only 44 45) group(squad_3) button(squad1) level(1) cost(220) fore(1.0))
 
-("squad_5_vehicle" side(axis_minor) name(Motorized_Hungarian_Rifles) vehicle1(Botond) member1(axm_hun_squadleader_smg:1) member2(axm_hun_rifle:3) member3(axm_hun_smg_danuvia:3) member4(axm_hun_smg_ppsh:1) member5(axm_hun_rifle3:2) charge(60) tags(all inf_only 44 45) group(squad_7) button(squad1) level(1) cost(109) fore(0.0))
+; 2026-11-29 audit F5: vehicle1(Botond) -> vehicle1(botond) in the card below (card CP and score totals match members case-sensitively)
+("squad_5_vehicle" side(axis_minor) name(Motorized_Hungarian_Rifles) vehicle1(botond) member1(axm_hun_squadleader_smg:1) member2(axm_hun_rifle:3) member3(axm_hun_smg_danuvia:3) member4(axm_hun_smg_ppsh:1) member5(axm_hun_rifle3:2) charge(60) tags(all inf_only 44 45) group(squad_7) button(squad1) level(1) cost(109) fore(0.0))
 
 ;{price {rule squad} {members 154.75} {cost 155}}
 ("squad_5" side(axis_minor) name(fin_kaukopartio) member1(axm_fin_kaukopartio_squadleader:1) member2(axm_fin_kaukopartio_mgun:1) member3(axm_fin_kaukopartio_mgun_assist:1) member4(axm_fin_kaukopartio_smg:2) member5(axm_fin_kaukopartio_rifle:4) charge(60) tags(all inf_only 44 45) group(squad_5) button(squad1) level(1) cost(148) fore(1.0))

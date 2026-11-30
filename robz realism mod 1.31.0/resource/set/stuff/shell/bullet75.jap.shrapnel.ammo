@@ -1,0 +1,13 @@
+; bullet75.jap.shrapnel.ammo: Japanese 75 mm shrapnel of the Model 90 field gun (listed in TM-E 30-480, 1944; ball count not found, 260 assumed [I]); fixed time fuze, bursts at 89 m game (shrapnel build 2026-11-29).
+; Item "bullet75 jap shrapnel"; the filling "bullet75 jap" of the Type 90 (75mm_type90; the Type 3 loads it with no block: open point) take it.
+; Range, speed, gravity, pierce and the carrier tail are in each gun's {parameters "shrapnel"} block; the rings are in
+; set/interaction_entity/dummy.inc {"shrapnel_carrier_75jap"}. No tag "canister", "fg" or "art" (design 4.1).
+{bullet
+	{tag "ammo small stackable shell_minimum"}	; as the canister rounds
+	{inventory
+		{size 5 1}	; as the HE round of this filling (bullet75.jap.fg.ammo)
+	}
+	{mass 9}	; complete round: as the HE round of this filling (bullet75.jap.fg.ammo) [I]
+	{entity "shell_fg_75"}	; inventory look: the HE round of this filling
+	{detonationThickness 1}	; the head stops at the first sheet or wall it strikes, as the canister rounds
+}

@@ -26,6 +26,11 @@
   - FRAGMENTS (kill, perf, tail) follow the METAL mass, metal = projectile mass - filler, the way
     Gates of Hell sizes its outer ring from weight and filler (12.1), but computed per shell:
     r_k = Q_kind x 3.188 x metal^0.441 m.
+    > superseded by section 13.1: exponent 0.35, constant 4.24 (owner 15.8).
+    > Corrected 2026-11-29, owner: "the amount of metal should make the chance of damage/kill rings larger. The overall
+    > kill range was supposed to stay about the same as when filler was just being factored in". The metal figure is the
+    > reach of the chance rings, not the kill radius; the blast rework waits for the owner's choice of option
+    > (robz-open-items.md N-42).
 
   | layer | E                         | flat to              | zero at             | reaches                      |
   |-------|---------------------------|----------------------|---------------------|------------------------------|
@@ -307,6 +312,7 @@ sees 5E).
 | E_OPEN_TOP    | -     | 1.5      | open-top compartment, crew wound roll (4.3)       |
 | E_PERF        | -     | 1.25     | fragment perforation layer (5.3)                  |
 | E_PARTS_TEST  | 350   | 15       | construction/parts.inc:49 (W5): 350 never fires   |
+> superseded by section 13.3: E_BRICK 9.0, E_CONCRETE 12.0, E_BUNKER 12.0, new E_PILLBOX 60, E_EMBRASURE 6.
 
 Where each value is used today (213 min_energy tests in set/, step3.txt has every line):
 
@@ -360,6 +366,7 @@ is in order of the shells it names. parts.inc:49: 350 -> 15 (a 150 mm contact). 
 | concrete | 8  | 25 | 1.60      | 5.0       | default armor_medium walls, bridges, rail (A, W1); armor_heavy (C, W4 dot2_v_ruin) |
 | bunker   | 20 | 40 | 4.00      | 8.0       | bunkers, pillboxes, hedgehog (K)                     |
 | steel    | 40 | 60 | 8.00      | 12.0      | hedgehog_big (L), outside the ladder, unchanged      |
+> superseded by section 13.3: wood 5/20, sandbag 10.5/45, brick 12/45, concrete 12/60, bunkers in 3 classes.
 
 ### 4.2 One-hit break distance (m), today -> ladder + new profile (step4.txt)
 
@@ -682,6 +689,7 @@ What each step changes for the player:
 | D7 | Perforation of the thinnest armour                          | ANSWERED: ladder 3-14.5 mm, perf layer for every HE (12.4) |
 | D8 | Brick and sandbag thresholds                                | RE-DERIVED: T 6 -> 10.5 (was 6.5 in v1) [T] (12.4)    |
 | D9 | Big solid shot                                              | ANSWERED "add it": shell_big_no_filler BUILT 2026-11-29 (section 7) [T] |
+> superseded by section 13.3 for D8: brick 12 / 45, sandbag 10.5 / 45 (owner 14.4).
 
 New questions from v2:
 
@@ -691,6 +699,7 @@ New questions from v2:
 | D11 | The kill-radius exponent 0.44 keeps the roster; the real data say 0.24. Keep the roster?  | 0.44 |
 | D12 | Fill projectile mass for the 40 rows of 12.2 (GoH masses where they exist)?           | yes, before the tool runs |
 | D13 | Part `values` anchor blocks to the v2 core and ring cap?                              | yes |
+> superseded by section 13: D10 by 13.3 (owner: "us tests in cold war"), D11 by 13.1 (exponent 0.35).
 
 --------------------------------------------------------------------------------------------
 
@@ -725,6 +734,11 @@ Fit (step2v2.txt):
 - Q per kind = that kind's mean of today / formula, so every kind keeps its mean.
 
   r_k = Q_kind x 3.188 x metal^0.441 m        (soldier kill radius = 1.007 r_k)
+  > superseded by section 13.1: r_k = Q_kind x 4.24 x metal^0.35 m (owner 15.8).
+  > Corrected 2026-11-29, owner: "the amount of metal should make the chance of damage/kill rings larger. The overall
+  > kill range was supposed to stay about the same as when filler was just being factored in". The metal figure is the
+  > reach of the chance rings, not the kill radius; the blast rework waits for the owner's choice of option
+  > (robz-open-items.md N-42).
 
 | kind         | Q    | kind          | Q    |
 |--------------|------|---------------|------|
@@ -740,6 +754,7 @@ Real anchors for the exponent: M67 0.24 kg metal 5 m, 105 mm M1 12.6 m, 155 mm M
 metal^0.24 on three points (step5.txt), so 0.44 is steeper than the real data but keeps the roster.
 
 Roster (202 generated files, mean ratio v2 / today 1.06, mean absolute change 21 %):
+> superseded by section 13.2: the v2 column is the 0.441 curve; the 0.35 figures are in 13.2.
 
 | file (today -> v2, m)        | today | v1    | v2    |
 |------------------------------|-------|-------|-------|
@@ -789,6 +804,7 @@ Rows with no projectile mass (metal = filler x a per-kind ratio [I] until filled
 Source of the owner's table: not found. A web search for the Mk 82 / Mk 84 vs T-54 / ZIL-157 /
 ZSU-57-2 figures found no match. It reads like a declassified US Air Force or Navy weapons-effects
 study. The JMEM terms it uses are standard:
+> superseded by section 13.3: the owner's source is US tests in the Cold War (15.7).
 - K-kill: the vehicle is destroyed;
 - M-kill: it can no longer move;
 - effective miss distance: the burst distance that gives the kill.
@@ -803,6 +819,7 @@ Scaled distance Z = R / filler^(1/3): Mk 82 (87 kg) and Mk 84 (429 kg), m and m/
 | APC / ZSU-57-2 K-kill   | 1.1        | 0.25 | 2.7        | 0.36 | safety E >= 8.5 / BTR 6 / 20 |
 | bunker (3 ft concrete)  | 1.8-2.7    | 0.51 | 4.8        | 0.64 | bunker rung 16 / 60          |
 | truck (ZIL-157)         | 2.8        | 0.63 | 7.6        | 1.01 | car.inc body E > 2           |
+> superseded by section 13.3: bunkers split into field bunker 16/60, pillbox 35/300, embrasure 10.5/30.
 
 The same criteria against v1 and v2, m:
 
@@ -911,6 +928,7 @@ Limits of the engine:
   - only the ring and the core of a near burst reach them, as in 12.3.
 
 Brick and sandbag (D8, re-derived after D7):
+> superseded by section 13.3: brick 12 / 45, sandbag 10.5 / 45 (owner 14.4).
 - The perf layer passes A 6-10 for 105 mm and up, so with today's brick and sandbag thresholds
   (6) the fragments would chip houses out to 10-23 m.
 - Raise brick to T 10.5 / D 15 and sandbag to T 10.5 / D 25. Fragments then leave buildings
@@ -1028,5 +1046,169 @@ Proposal: a new tag `shell_big_no_filler` (85-105 mm solid shot).
   JMEM terms); Goliath charges 60 / 75 / 100 kg from general references [I, not checked online].
 - Mod and engine facts: robz-blast-structure.md, robz-blast-units.md, robz-blast-world.md,
   robz-blast-proposals.md; GoH burster grams from the filler audits (goh_weights.tsv).
+
+Not run in the game.
+
+## 13. Version 3: the owner's answers of 2026-11-29 (batch 2)
+
+Written 2026-11-29 (wave 9, notes job). Section 13 wins over sections 0-12 where they differ. The owner's words
+are quoted from robz-open-items.md N-27 (letters k, l, s, v, and the 15.9 line) and the stage 1 rules.
+Script lines are cited against the 2026-11-29 20:52 snapshot (see robz-safety-redesign-plan.md Part 3 head);
+find each place by its handler text. Not run in the game.
+
+| ref  | owner's words                                      | what it changes here                     |
+|------|----------------------------------------------------|------------------------------------------|
+| 15.8 | "go with 0.35"                                     | the kill-radius exponent (13.1, 13.2)    |
+| 14.4 | "yes"                                              | the wall rungs (13.3)                    |
+| 14.5 | "yes"                                              | bunkers in three classes (13.3)          |
+| 15.7 | "us tests in cold war"                             | the source of the 12.3 miss table (13.3) |
+| 15.9 | "move them in to the curve and sjust where needed" | script blast waves onto the curve (13.4) |
+| -    | "Add to notes no writing engine work for now."     | no engine step anywhere in this spec     |
+
+### 13.1 Fragment kill radius: exponent 0.35
+
+New rule (replaces the r_k line of section 0 and 12.2):
+
+  r_k = Q_kind x C x metal^0.35 m,   C = 4.24 (the review's constant, taken as given) [I]
+  > Corrected 2026-11-29, owner: "the amount of metal should make the chance of damage/kill rings larger. The overall
+  > kill range was supposed to stay about the same as when filler was just being factored in". The metal figure is the
+  > reach of the chance rings, not the kill radius; the blast rework waits for the owner's choice of option
+  > (robz-open-items.md N-42).
+
+C is the figure the review gave with the owner's choice; this note does not refit it. Check on the review's own
+example, the 105 mm ger fg (metal 13.52 kg, section 1 seed line :95) [V computed]:
+- old: ln 13.52 = 2.6042; x 0.441 = 1.1485; e^1.1485 = 3.153; x 3.188 = 10.05 m (the review's "10.1");
+- new: 2.6042 x 0.35 = 0.9115; e^0.9115 = 2.488; x 4.24 = 10.55 m (the review's "10.6").
+So C = 4.24 reproduces the review's 105 mm and Karl figures to 0.1 m. Two more rounds worked the same way:
+- F1 grenade, metal 0.54 kg, Q 2.42: ln 0.54 = -0.6162; x 0.35 = -0.2157; e^ = 0.806; x 4.24 = 3.42;
+  x 2.42 = 8.27 m (old: x 0.441 = -0.2717; e^ = 0.762; x 3.188 x 2.42 = 5.88 m; roster 5.92).
+- 60 cm Karl, metal 1881 kg [I, the v2 seed], Q 1: ln 1881 = 7.5396; x 0.35 = 2.6389; e^ = 13.997; x 4.24 =
+  59.35 m (old: x 0.441 = 3.325; e^ = 27.80; x 3.188 = 88.6 m; roster 89.26; the review's "89 -> 60").
+
+Where the two curves cross: 4.24 x M^0.35 = 3.188 x M^0.441 at M = (4.24 / 3.188)^(1 / 0.091) = 23.0 kg of
+metal. Below 23 kg (everything up to a 150 mm shell) the new radius is LONGER at the same Q; above it shorter.
+
+### 13.2 The table across calibres (grenades, 20 mm and mortars first, as the owner asked)
+
+Q held at the v2 values of 12.2. Metal from the seed (section 1, robz-fragment-inputs.md) [V read]; 20 mm and
+the 75 / 150 / 203 mm rows are the v2 inputs as noted [I].
+
+| round                 | metal kg | Q    | v2 r_k (0.441) m | v3 r_k (0.35) m | v3 / v2 | far ring (QF1)        |
+|-----------------------|----------|------|------------------|-----------------|---------|-----------------------|
+| 20 mm HE (autocannon) | 0.1 [I]  | 2.82 | 3.26             | 5.34            | 1.64    | none (metal < 0.5)    |
+| F1 grenade            | 0.54     | 2.42 | 5.88             | 8.27            | 1.41    | one ring              |
+| mortar50.fg (50 mm)   | 0.85     | 1.29 | 3.83             | 5.17            | 1.35    | one ring              |
+| mortar81.fg (81 mm)   | 2.65     | 1.29 | 6.32             | 7.69            | 1.22    | three rings           |
+| mortar120.fg (120 mm) | 13.011   | 1.29 | 12.75            | 13.43           | 1.05    | three rings           |
+| 37 mm shell           | 0.585    | 1    | 2.52             | 3.51            | 1.40    | one ring              |
+| 75 mm shell           | 5.12     | 1    | 6.55             | 7.51            | 1.15    | three rings           |
+| 105 mm ger fg         | 13.52    | 1    | 10.05            | 10.55           | 1.05    | three rings           |
+| 150 mm                | 39.11    | 1    | 16.06            | 15.30           | 0.95    | three rings           |
+| 203 mm                | 84.6     | 1    | 22.57            | 20.04           | 0.89    | three rings           |
+| 60 cm Karl            | 1881 [I] | 1    | 88.62            | 59.35           | 0.67    | three rings, 30 m cap |
+
+What it means [I]: with Q held, small and middle rounds reach farther (20 mm +64 %, F1 +41 %, 81 mm +22 %), big
+ones less far (Karl -33 %). The v2 rule set C and each Q so that every kind keeps its mean reach (12.2). If the
+blastscale tool refits Q per kind with the new exponent, each kind keeps its mean and only the spread inside a
+kind changes: small rounds of a kind a little longer, big ones a little shorter. Which of the two is wanted is
+an owner question (Part 4 O6 of the safety plan); the recommendation is the refit. Not run in the game.
+
+### 13.3 Walls and bunkers as decided (14.4, 14.5)
+
+Rungs in armour units (T threshold / D durability). "E to pass" = T / 5 and "E one hit" = D / 5, the ratio of
+the 4.1 table [V]. Today = properties/construction_generic.inc as read by the walls job (wave 8) [V].
+
+| class            | today in the data                           | v2 (4.1, 12.4) | v3 (owner) | E to pass | E one hit |
+|------------------|---------------------------------------------|----------------|------------|-----------|-----------|
+| wood             | fence_wood 5 / 8                            | 5 / 10         | 5 / 20     | 1.0       | 4.0       |
+| sandbag          | armor_sandbag 4 / 15                        | 10.5 / 25      | 10.5 / 45  | 2.1       | 9.0       |
+| brick            | armor_house_* 6 / 15                        | 10.5 / 15      | 12 / 45    | 2.4       | 9.0       |
+| concrete         | armor_medium 2.5 / 15 (roof 2.5 / 10),      | 8 / 25         | 12 / 60    | 2.4       | 12.0      |
+|                  | armor_heavy 6 / 20                          |                |            |           |           |
+| field bunker     | no class (default armor_medium)             | 16 / 60        | 16 / 60    | 3.2       | 12.0      |
+| concrete pillbox | no class                                    | -              | 35 / 300   | 7.0       | 60.0      |
+| embrasure part   | no class                                    | -              | 10.5 / 30  | 2.1       | 6.0       |
+
+- They land TOGETHER with the new shell energies (the blastscale write, safety plan Part 4 W10 then W11). On
+  today's shells brick at 12 / 45 would never break [owner's reading, I].
+- Fixed points of 3.1 that follow: E_BRICK 3 -> 9.0; E_CONCRETE 5 -> 12.0 (sandbag now its own: 9.0);
+  E_BUNKER 8 -> 12.0 (field bunker); new E_PILLBOX 60.0 and E_EMBRASURE 6.0 [I, from the ratio].
+- The miss table of 12.3 (Mk 82 / Mk 84 against T-54, ZSU-57-2, bunker, ZIL-157) is the owner's figure from US
+  tests in the Cold War (15.7); no document is at hand, so it stays [I, owner's source].
+- Which models get which bunker class: by folder, to be confirmed by the owner (Part 4 O8):
+  entity/new_entity/beton (bunker_01_*, bunker_win_01 / 02, tunnel/*): field bunker or pillbox by model;
+  entity/construction/social/fortification (dot_pz_*): pillbox, embrasure parts on the gun opening;
+  entity/construction/entourage (dot_sandbags): sandbag. Each with its x/ ruin stages.
+- Unchanged: glass 1 / 4, steel (hedgehog_big) 40 / 60; hedgehog 20 / 30 stays as read.
+
+### 13.4 Hand-written big blasts and script blast waves (15.9)
+
+Every `blastwave` with a large c4 in the interaction scripts, as read in the snapshot. Paths are under
+set/interaction_entity/. "c4 a r0-r1" = energy, inner and outer radius. Move = onto the v3 curve from the charge
+it stands for; keep = leave as it is (muzzle blasts, hit sparks, codes, the joke nuke).
+
+| file:line                      | handler / entity                   | today                              | do        |
+|--------------------------------|------------------------------------|------------------------------------|-----------|
+| tank.inc :2121                 | armored car `_explosion`           | c4 3 2.5-10                        | move      |
+| tank.inc :2251, :2254, :2256   | light tank `_explosion` (+ load)   | c4 5 2.5-10; c4 2 10-20; c4 2 6-12 | move      |
+| tank.inc :2397, :2400, :2402   | medium tank `_explosion` (+ load)  | c4 10; c4 2 15-25; c4 2 10-15      | move      |
+| tank.inc :2562, :2565, :2567   | heavy tank `_explosion` (+ load)   | c4 15; c4 2 20-30; c4 2 10-20      | move      |
+| tank.inc :2762-2764            | sdkfz303 Goliath "explosion"       | c4 30 5-10; c4 15 15-20; c4 1.5    | move      |
+|                                |                                    | 25-35                              |           |
+| tank.inc :3039, :4174, :4487,  | ot_t34_3, sturmtiger `_explosion`, | c4 5 4-15 each                     | move      |
+| :4544, :4580, :4888            | ss-d, churchill_crocodile,         |                                    |           |
+|                                | m4a3_zippo, l35lf (flame fuel)     |                                    |           |
+| tank.inc :4016-4017            | ha-to `__explosion` (load 50)      | 2 x c4 10 10-25                    | move      |
+| tank.inc :4193-4194            | sturmtiger `__explosion` (load 50) | c4 30 8-16; c4 3 20-30             | move      |
+| tank.inc :4894-4895            | l35lf `__explosion`                | c4 30 8-16; c4 3 20-30             | move      |
+| cannon.inc :776                | mortar fire (muzzle)               | c4 0.6 3-5                         | keep      |
+| cannon.inc :1013-1014          | nebelwerfer `__explosion`          | 2 x c4 10 10-25                    | move      |
+| car.inc :688                   | katusha                            | c4 20 10-25                        | move      |
+| car.inc :746                   | fuel_tank                          | c4 5 4-15                          | move      |
+| car.inc :922                   | np_sdkfz251_1w                     | c4 20 10-25                        | move      |
+| vehicle.inc :1061-1062         | "explosion_blastwave"              | c4 3 3-8                           | move      |
+| explosive.inc :49-50           | kamikaze_bomb                      | c4 25 4-6; c4 1 10-15              | move      |
+| explosive.inc :246-247         | rp3_rocket_dropping                | c4 10 1-2.5; c4 1.5 8-16           | move      |
+| explosive.inc :270-273         | 240_shell_dropping                 | c4 34 2.5-6.8; 14.5 10.2-17; 1.5   | move      |
+|                                |                                    | 26-37; 0.1 50                      |           |
+| explosive.inc :296-299         | 155_shell_dropping                 | c4 14 1-2; 2.8 5.5-6; 1.5 13-21;   | move      |
+|                                |                                    | 0.1 26                             |           |
+| explosive.inc :322-325         | 105_shell_dropping                 | c4 7.5 0.4-0.5; 3.5 4-5; 1.5       | move      |
+|                                |                                    | 8-12.5; 0.1 15                     |           |
+| explosive.inc :365-367         | mortar_shell_dropping              | c4 3.7 0.1; 1.2 4.1-7.4; 0.1 8.25  | move      |
+| explosive.inc :390-391         | 60_mortar_shell_dropping           | c4 1.2 2.5-5.5; 0.1 6.5            | move      |
+| explosive.inc :802, :816       | explosive_barrel (+ ground_hit)    | c4 5 4-6; c4 2 4-6                 | move      |
+| explosive.inc :839             | balloon                            | c4 10 1-1.5                        | move      |
+| construction/special.inc :324  | barrel_fuel effects                | c4 15 6-20                         | move      |
+| construction/special.inc :332  | barrel_small                       | c4 7 3-12                          | move      |
+| construction/special.inc :339  | barrels_big1                       | c4 5 3-9                           | move      |
+| construction/special.inc :346  | fuel_scaled                        | c4 7 5-15                          | move      |
+| construction/special.inc :353  | fuel                               | c4 5 3-12                          | move      |
+| construction/special.inc :360  | mts-fuel                           | c4 5 3-7                           | move      |
+| construction/special.inc :370  | nuke                               | c4 1000000 50-200                  | keep      |
+| railway.inc :317               | cistern                            | c4 15 8-12                         | move      |
+| railway.inc :383               | tradevan_explosive                 | c4 15 20-30                        | move      |
+| new/tank_sounds.inc :68, :187, | np_sdkfz251_16, flammpz38, ot34_2, | c4 5 4-15 each                     | move      |
+| :903, :938, :992, :1054, :1077 | pz3_m_flamer, ot-130, wasp, kv8_41 |                                    |           |
+| new/tank_sounds.inc :1165      | maus fire gun2 (muzzle)            | c4 0.2 1-1.5                       | keep      |
+| human.inc :774                 | kamikaze in "blast_hit_main"       | c4 2 3-4                           | move      |
+|                                | (:757)                             |                                    |           |
+| dummy.inc :1730                | inventory_box explode_inventory    | 5 ex_arm_sm 3 m .. 1000000         | move rows |
+|                                | table                              | train_die 30                       |           |
+| generic.inc :95-116            | bullet_hit metal-hit sparks by     | c4 1 (shell_big 4-6)               | keep      |
+|                                | class                              |                                    |           |
+| dummy.inc :469-702             | canister carrier rings (codes)     | 0.000105-0.000195                  | keep      |
+
+"Where needed" (15.9): a line moves only where it stands for a real charge (fuel, ammunition load, a shell or
+bomb, a demolition charge); the cook-off lines of the four tank classes take the load-driven size of safety plan
+A2.6 through the curve. The kill rings that the shell-dropping lines add by hand (0.1 c4 outer layers) are
+replaced by the far fragment ring of the safety plan A4 where the round has metal. The tank class figures
+c4 3 / 5 / 10 / 15 correct the single "c4 5" in safety plan A2.6.
+
+### 13.5 Superseded places (pointer lines added at each)
+
+Section 0 kill line (:28); 3.1 E_BRICK, E_CONCRETE, E_BUNKER (:299, :303, :305); 4.1 rung table (:354); 10 D8
+(:683) and D11 (:691); 12.2 rule and roster (:727, :742); 12.3 source (:789) and bunker row (:804); 12.4 brick
+and sandbag (:913). Line numbers as before the pointers were added.
 
 Not run in the game.

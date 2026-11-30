@@ -5,8 +5,27 @@
 	("range_light_howitzer")
 
 	("caliber_medium")
-	("speed" s(370))
+	{gravity 4.4441}	; was 4.0 from ("range_light_howitzer"); HE now 390 m/s: 4.0 x (390 / 370)^2 = 4.4441 keeps the 45 degree range 3489 m and range 180, nothing raised (KT-28 speed 2026-11-29, owner "use goh")
+	("speed_all" speed(390) apcr(390) fg(390) heat(290))	; was ("speed" s(370)) for every round. Gates of Hell 76mm_kt26 ("velocity m/s" he(390) heat(290)) are real m/s (its "global velocity" plays them at 0.75 x), RobZ direct_lowvel v = real MV; no APCR round, apcr = base (KT-28 speed 2026-11-29, owner "use goh")
 	{parameters "heat"	; 2026-11-29 (merge, owner "it probably had its own rounds check goh"): BP-350M from 1943, the HEAT block of 76mm_m43 (same barrel class)
 		("damage_heat" damage(87) max(180))
+		{gravity 2.4573}	; was 4.4441 (top level); HEAT 290 m/s: 4.0 x (290 / 370)^2 = 2.4573 keeps the 45 degree range 3489 m (KT-28 speed 2026-11-29, owner "use goh")
+	}
+	{parameters "shrapnel"	; Sh-354 (regimental), fixed time fuze: bursts at 89.17 m game, zone ends at 180 m = HE range 180 - nothing raised (shrapnel build 2026-11-29).
+		{range 180 180}	; = this gun's HE {parameters "fg"} range: no range raised 2026-11-29
+		{speed 370}	; Gates of Hell 76mm_kt26 ap(370) = its Sh-353 shrapnel slot (aphebc), real m/s; HE is now 390 (KT-28 speed 2026-11-29, owner "use goh"; was: = this gun's HE speed 370)
+		{gravity 4}	; was 10 (a shrapnel build error: the gun's gravity is 4.0 from range_light_howitzer); 4.0 at 370 m/s keeps the 45 degree range 3489 m; the carrier keeps this arc (KT-28 speed 2026-11-29)
+		{healthDamage 500}	; the man the head itself strikes dies, as the canister round 2026-11-29
+		{projectileDamage 3}	; head pierce, mm: the 76 mm canister ball pierce (owner S8 "use the penetration you made for the canister balls") 2026-11-29
+		{projectileDamageTable {0 3} {16 2} {32 1}}	; as the 76 mm canister block (study 9.3 real 0 / 50 / 100 m x k) 2026-11-29
+		{bullet_view "howitzer_shell" {tail "shrapnel_tail_76reg" "basis"}}	; the tail fx emits shrapnel_carrier_76reg 2026-11-29
+	}
+	{parameters "canister"	; Soviet Shch-350 in the regimental round, the form of the 76 mm canister blocks (76mm_f34) (owner "add canister data", 2026-11-29)
+		("scale_canister" real_m(300))	; range 95 m = 45 + 300 / 6, as every 76 mm canister block (range_scale group canister) 2026-11-29
+		{speed 390}	; = this gun's HE speed (Gates of Hell 76mm_kt26 he(390), real m/s): the short regimental barrel, not the 550 of the long divisional guns; gravity 4.4441 from the top level keeps the HE arc [I] 2026-11-29
+		{healthDamage 500}	; the man the shell itself strikes dies, as the 76 mm canister blocks 2026-11-29
+		{projectileDamage 3}	; pierce at the muzzle, mm, as the 76 mm canister blocks (study 9.3) 2026-11-29
+		{projectileDamageTable {0 3} {16 2} {32 1}}	; as the 76 mm canister blocks (study 9.3) 2026-11-29
+		{bullet_view "howitzer_shell" {tail "canister_tail_76" "basis"}}	; the tail fx emits canister_carrier_76 (100 m/s, independent of the shell speed) 2026-11-29
 	}
 }

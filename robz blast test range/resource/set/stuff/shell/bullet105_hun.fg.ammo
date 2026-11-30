@@ -1,0 +1,23 @@
+{from "pattern fg"
+	{tag "big" "size_medium" "shell_big"}
+	{inventory
+		{size 6 1}
+	}
+	; F ladder, blast rework 2026-11-30 (owner: "Begin implementing the now current version of the blast rework";
+	; F-long chosen, owner "A"): flat 0.006 to the core edge c 5.42 m, linear to 0 at 27.20 m.
+	; human.inc reads the kill chance from the energy (one shared table). Round 105 mm M1.
+	; Listed first so its blast_hit comes before the strong layers of the same burst [I].
+	{damage blastwave
+		{energy 0.006}
+		{area 5.42 27.20}
+	}
+	("fg_medium_f" args 6.5)	; was ("fg_medium" args 6.5) (blast rework 2026-11-30)
+	{mass 15.3}	; 2026-11-29 (owner: "3 handle ALL weapon and ammo masses to the best of your ability"): complete round, 40/43M 10.5 cm howitzer = leFH 18 class (GoH bulletger_105.he) [I]; was 21
+
+	; anti-apc
+	{damage add blastwave
+		{energy 3.5}
+		{area 4 5}
+	}
+	{entity "hun_shell_105_fg"}
+}

@@ -12,37 +12,41 @@
 	}
 
 	; --- Godny hitbox armor (ported from GodnyMod: pz2l.def) ---
+	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): body1 (lower hull), nose 30, side 20 (base), glacis 20 (right slot), belly 5.5, lower front belly slope (rear slot, faces x 1.33..1.72 m, 72 deg) 5.5 [I] belly figure, [G] panzer2l.ext:23-27 (base 20, front 30, top "Glacis" 20, bottom 5.5); was rear 0.1 (hidden by the macro, read 15), bottom 10 (read 8)
 	{volume "body1"	;нижн€€ часть корпуса
 		{tags "body"}
 		{component "body"}
 		{thickness 20
 			{front	30}
-			{rear	0.1}	;внутренн€€ стенка
+			{rear	5.5}	;внутренн€€ стенка
 			{top	0.1}	;внутренн€€ стенка
-			{bottom	10}
+			{bottom	5.5}
 			{right	20}	;гласис
 		}
 	}
+	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): body2 (superstructure), front 30, side 20 (base), roof 10, bottom 5.5; inner rear stays 0.1, [G] panzer2l.ext:31-34; was top 12, bottom 10 (macro read 30 / 15 / 15 / 8)
 	{volume "body2"	;верхн€€ часть корпуса, бо
 		{tags "body"}
 		{component "body"}
 		{thickness 20
 			{front	30}
 			{rear	0.1}	;внутренн€€ стенка
-			{top	12}
-			{bottom	10}
+			{top	10}
+			{bottom	5.5}
 		}
 	}
+	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): body3 (engine compartment), side 20 (base), rear 20 (base), deck 10, belly 5.5, inner front wall 5.5, [G] panzer2l.ext:37-42 engine (base 20, front 5.5, top 10, bottom 5.5); was front 10, bottom 10 (macro read 30 / 15 / 15 / 8)
 	{volume "body3"	;моторное
 		{tags "body"}
 		{component "body"}
 		{thickness 20
-			{front	10}	;стенка моторного
+			{front	5.5}	;стенка моторного
 			;	{rear	20}
 			{top	10}
-			{bottom	10}
+			{bottom	5.5}
 		}
 	}
+	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): turret, front 30, side and rear 20 (base), roof 10, front roof 10 (right slot), hidden bottom 5.5, [G] panzer2l.ext:44-50 (turret1 base 20, front 30, top 10, bottom 5.5); was top 12, right 12, bottom 10 (macro read 30 / 15)
 	{volume "turret"
 		{component "turret"}
 		{tags "turret"}
@@ -50,20 +54,22 @@
 		{thickness 20
 			{front	30}
 			;	{rear	20}
-			{top	12}
-			{bottom	10}
-			{right	12}	;лобовой скос башни
+			{top	10}
+			{bottom	5.5}
+			{right	10}	;лобовой скос башни
 		}
 	}
+	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): turret1 (trunnion box), front 30 (hidden behind the mantlet, keeps today's read), roof 10, bottom 5.5, [G] panzer2l.ext:51-53 turret2 30 [I] mapping, :46-48 top 10, bottom 5.5; was top 12, bottom 10, front read 30 from the macro
 	{volume "turret1"	;цапфы
 		{component "turret"}
 		{tags "turret"}
 		{able {holed}}
 		{thickness 20
+			{front	30}
 			;	{front	20}
 			{rear	0.1}	;внутренн€€ стенка
-			{top	12}
-			{bottom	10}
+			{top	10}
+			{bottom	5.5}
 		}
 	}
 	("vol_turret_hole_only" name(hole_man))
@@ -73,6 +79,11 @@
 			{rear	0.1}	;маска отстоит от основной брони
 		}
 	}
+	; 2026-11-29 (owner: "move the mantlet to gun group , remove it from the spalling"): mantlet has a plate behind it
+	;   (turret1 and turret front 30; model ray check E:/arsenal-tmp/wave6/mantlet/behind/), so it is part of the gun: the volume tag "mantlet_gun"
+	;   takes it out of the spall rows and the turret hit rows (tank.inc damage_process_bullet_hit); a pierce runs the mantlet = gun
+	;   branch only (damage_process_pierce); "-turret" drops a turret tag if one is set; was: counted as turret (BALANCE.md 0zq)
+	{volume "mantlet" {tags "-turret mantlet_gun"}}
 	{volume "filterl"
 		{component "filterl"}
 		{thickness 10
@@ -101,8 +112,21 @@
 		{tags "zipl2"}
 		{thickness 6}
 	}
+	; 2026-11-29 wave8 boxes (owner: "if they can stop an he shell or affect pen keep them"): new volume "shield1" (a box on the body bone, added to
+	;   pz2l.mdl), the spaced plate in front of the lower nose. Gates of Hell panzer2l.ext:10 ("shield" args "shield1" 20),
+	;   rolled, 20 as it is; the "shield" area (from tank.ext) is 0 here, so the own slots read 20 on all six sides; name in
+	;   the tank.inc pierce list; was: no volume
+	{volume "shield1" {thickness 20}}
 	; --- end Godny hitbox armor ---
-	("armor_light" turret(30 15) body(30 15 15 8))
+	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): body and turret macro sides 0 so each volume's own slots above are read
+	;   (proof E:\arsenal-tmp\wave5\armour\MACRO0.md: eGameEntityArmor.cpp:135-137 uses the area only if not 0);
+	;   was turret(30 15) body(30 15 15 8)
+	("armor_light" turret(0 0) body(0 0 0 0))
+	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): turret_drive, the internal box of "new_components", falls in the turret area and has
+	;   no own thickness; with the turret macro at 0 it would read 0, so it keeps today's values; was the macro 30 / 15
+	; 2026-11-29 (owner, asked "The turret drive is an internal box that reads turret armour (up to 102). Set it to 0 like other internal modules?": "3.2 0"): turret_drive own slots 0, so it reads 0 like internal_components / transmission
+	;   (no own value, no area) wherever its turret area side is 0; was own 15, front 30
+	{volume "turret_drive"	{thickness 0}}	; was 15, front 30; internal part, owner 2026-11-29: "0 for now store otherwise"
 	("armor_engine"  t(10 15 15 8))
 
 	{extender "inventory"
@@ -119,6 +143,8 @@
 			{RestoreIKAfterAim}
 			{weapon "20mm_kwk38(l55)" filling "ammo bullet20 ger zenite ap" 10}
 			{charger "gunner"}
+			; 2026-11-30 owner: "44.1 block of class" gun abm_zenite to abm_low_v4
+			; 2026-11-30 owner: "48.5 the pz 2 should probably be as no?" - was abm_low_v4
 			("abm_zenite")
 		}
 		{place "mgun"

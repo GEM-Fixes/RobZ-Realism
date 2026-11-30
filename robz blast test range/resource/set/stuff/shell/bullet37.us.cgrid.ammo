@@ -1,0 +1,11 @@
+; bullet37.us.cgrid.ammo: TEST ONLY grid canister round, design D (blast test range, 2026-11-29). Item "bullet37 us cgrid".
+; As RobZ bullet37.us.canister.ammo; range, speed, pierce and the grid tail are in the test gun's {parameters "cgrid"}.
+{bullet
+	{tag "ammo small stackable shell_minimum us"}	; as the C round
+	{inventory
+		{size 3 1}
+	}
+	{mass 1.58}
+	{entity "shell_canister_37"}
+	{detonationThickness 1}
+}

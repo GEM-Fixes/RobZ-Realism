@@ -1,0 +1,25 @@
+{bullet
+	{tag "dropboxed grenade small mortar"}
+	{inventory
+		{size 2 1}
+		{weight 40}
+	}
+	{mass 0.465}	; 2026-11-29 (owner: "3 handle ALL weapon and ammo masses to the best of your ability"): complete round, Brixia M35 45 mm bomb about 0.465 kg [I]; was 2
+	{entity "brixia_ammo"}
+	{view "brixia_ammo"}
+	{detonationThickness 1}
+
+	; F ladder, blast rework 2026-11-30 (owner: "Begin implementing the now current version of the blast rework";
+	; F-long chosen, owner "A"): flat 0.006 to the core edge c 2.11 m, linear to 0 at 6.30 m.
+	; human.inc reads the kill chance from the energy (one shared table). Round OTO / Breda 35 family, nearest family by today T [I].
+	; Listed first so its blast_hit comes before the strong layers of the same burst [I].
+	{damage blastwave
+		{energy 0.006}
+		{area 2.11 6.30}
+	}
+	{damage add blastwave
+		{energy 1.0}
+		{area 3.0 6.0}
+	}
+
+}

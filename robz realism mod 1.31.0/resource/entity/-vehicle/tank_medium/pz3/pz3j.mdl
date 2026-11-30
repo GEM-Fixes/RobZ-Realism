@@ -740,3 +740,9 @@
 	{Bone "engine"}
 	{Position 0.0	0.0	3.0}
 }
+; 2026-11-29 wave8 boxes (owner: "if they can stop an he shell or affect pen keep them"): new box cupola on bone turret, 13.4 x 13.4 x 5.7 units, sized on the RobZ mesh (commander cupola; Gates of Hell panzer3j.ext:69-73 cupola 50, top 10); thickness in the def; was: no volume
+{Volume "cupola"
+	{Box 13.4 13.4 5.7}
+	{Bone "turret"}
+	{Position -8.911	0	15.5842}
+}

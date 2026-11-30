@@ -226,7 +226,8 @@
 {"mp/eng/at_rifle2" ("at_rifle" side(eng))}
 {"mp/eng/elite_40" 		("vet_6" side(eng))}
 {"mp/eng/elite_cpl" 		("vet_7" side(eng))}
-{"mp/eng/elite_tankman" ("tankman" side(eng))}
+; 2026-11-29 audit F3: entry moved to soldiers.set (was misspelt there as mp/eng/eng_elite_tankman); same macro, same figures
+;{"mp/eng/elite_tankman" ("tankman" side(eng))}
 {"mp/eng/elite2" 		("vet_6" side(eng))}
 {"mp/eng/elite2_40" 	("vet_6" side(eng))}
 {"mp/eng/elite3" 		("vet_6" side(eng))}
@@ -445,6 +446,8 @@
 {"mp/jap/rifle" 		("vet_3" side(jap))}
 {"mp/jap/rifle2" 		("vet_2" side(jap))}
 {"mp/jap/rifle2b" 		("vet_2" side(jap))}
+; 2026-11-29 jgrenade, owner: "use mace as reference": new roster key, vet as mp/jap/rifle (same squad, same 1942-43 cards)
+{"mp/jap/rifle_grenadier_he" 	("vet_3" side(jap))}
 {"mp/jap/rifleb" 		("vet_3" side(jap))}
 {"mp/jap/saper" ("saper" side(jap))}
 {"mp/jap/smg" 			("vet_3" side(jap))}

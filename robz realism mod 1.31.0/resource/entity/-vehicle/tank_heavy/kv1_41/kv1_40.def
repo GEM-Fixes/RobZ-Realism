@@ -25,6 +25,11 @@
 	}
 
 	("armor_heavy" turret(75 75 75 35) body(75 75 70 30) body2(40 75 70 30) body3(75 75 70 30))
+	; 2026-11-29 (owner: "yes", per-unit track figure; "5.2 change to gates", "Assume goh is right"): tracks 20, [G] kv1_40.ext:10 (kv1_40e.ext:28 also 20); was 30
+	;   (class macro armor_heavy, properties/tank_unarmed.ext). The own slot of trackleft / trackright is hidden while the
+	;   area is non-zero (eGameEntityArmor.cpp:135-137), so the "track" area is named again here: same-name settings merge
+	;   and the later {thickness} wins (eGameEntityArmor.cpp:316-329, :433-448); patterns, durability, threshold stay.
+	{armor {setting "track" {thickness 20}}}
 	("armor_engine"  t(40 75 60 40))
 	("armor_mantlet" t(120))
 	("rus_2-5x_sight")
@@ -79,7 +84,8 @@
 	{extender "inventory"
 		{box
 			{item "ammo bullet76 rus br350a" 30}
-			{item "ammo bullet76 rus fg" 78}	; was 80; 2 moved to canister, total kept (canister build 2026-11-29)
+			{item "ammo bullet76 rus fg" 74} ; was 78; 4 moved to shrapnel, total kept (shrapnel build 2026-11-29, year 1940-41, owner S1 "yes": by year) | before: was 80; 2 moved to canister, total kept (canister build 2026-11-29)
+			{item "ammo bullet76 rus shrapnel" 4} ; shrapnel round, fixed fuze, bursts at 89 m (shrapnel build 2026-11-29)
 			{item "ammo bullet76 rus canister" 2}	; canister round: Soviet tank 1940-41, 2-4 rounds (study 10) 2026-11-29
 			{item "ammo dt29_mag" 2100}
 		}
@@ -89,7 +95,8 @@
 		{place "gun"
 			{RestoreIKAfterAim}
 			{weapon "76mm_l11" filling "ammo bullet76 rus br350a" 1}
-			("abm_mgun")
+			; 2026-11-30 owner: "44.1 block of class" gun abm_mgun to abm_medium
+			("abm_medium")
 		}
 		{place "mgun3"
 			{type "mgun_hull"}

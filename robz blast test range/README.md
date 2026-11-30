@@ -117,3 +117,79 @@ edamageblastwave.cpp:236-239) [I, T].
 Test-only files (copies, run `node build/canister_test.js` again after RobZ changes them): set/stuff/gun/37mm_m3,
 set/interaction_entity/human.inc, entity/fx/weapon/canister_tail_37.def, plus set/stuff/shell/bullet37.us.g1test.ammo.
 The G1 round has no localized name (raw key `bullet37 us g1test`).
+
+## Grid lanes (added 2026-11-29, canister design D, test only; notes/robz-canister-study.md section 13)
+
+ y=-110  lane dhouse  gun x=-200, house_wood_4 at x=-176 y=-105.5 (covers the left of the line), men at 40 m and 60 m
+ y=-55   lane dhull   gun x=-200, empty enemy Pz II F at x=-185 y=-52.3, men at 30 m
+Every 37 mm lane gun also carries 10 "cgrid" rounds. Test steps: notes/robz-shrapnel-fuze-test.md section 8.
+Build order: post.js, canister_test.js, fuze_test.js, then E:\arsenal-tmp\wave10\grid\gridgen.js --write (the grid
+lanes, the cgrid round, the cell defs and robz_test_grid.inc). Rerun gridgen.js after any of the other three.
+
+
+## F-long blast rework (added 2026-11-30, test build)
+Owner: "Begin implementing the now current version of the blast rework".
+
+Status: built by `build/blast_f/fbuild.js`, checked by `build/blast_f/fcheck.js` (ALL PASS).
+**Not run in the game [T].**
+What it changes in this sub-mod (RobZ itself only read):
+- 174 HE / fragmentation rounds under resource/set/stuff (RobZ copies): one ladder layer listed first,
+  `{damage blastwave {energy 0.006}{area c rz}}`; the strong layers follow byte for byte as "damage add"; the flat
+  0.1 ring is cut.
+- 20-30 mm (13 rounds), owner 2026-11-30: "Give 20mm itd own sure kill zone based on those around it". They now have
+  a core too (they had none: energy 0.00598, area 0 rz). build/blast_f/fcore.js fits the core on 37 neighbours
+  (37-57 mm shells, hand and rifle grenades; filler from tools/blastscale robz.seed.inc) and caps it at 0.49 x R
+  (median c / R of the neighbours that are a family row): c 0.79 m for all 13 (R 1.6 [I]); rz kept as before
+  (1.40 m for the 20/25/28 mm AA rounds and ptr_fg, 2.03 m for 30 mm, 6.38 / 6.45 m for the 20 mm 105b hun and
+  25 mm fra, which use an fg preset). Today 0.13 m sure-kill radius of the 20 mm is not used.
+- properties/robz/weapon.inc: RobZ copy plus 12 strong-only define copies (`name_f`, `_f_r`, `_f_mortarNN`, `_f_b`).
+  No RobZ define is changed.
+- set/interaction_entity/human.inc: RobZ copy plus the define robz_blast_f_w2 (W2, owner "51.1 a", on), the dispatcher
+  line `{if stuff "" {call "blast_f"}` and the handlers blast_f, blast_f_core, blast_f_ladder, blast_f_rungs (32 rungs,
+  one shared table), blast_f_kill, blast_f_spared, blast_f_lock_on / _locked (tag blast_f_lock, 0.05 s).
+- Bands on a man hit by a blast with a source: strong E > 0.006001 (W2: blast_hit_main as today, unless the man is
+  locked by a ladder event of the same burst); core 0.00599 < E <= 0.006001 (sure kill, 100000 damage); ladder
+  0 < E <= 0.00599 (one roll on the rung table; spared men take 150 x p damage and the bleed roll).
+- Sourceless blasts (canister, shrapnel, grid rings 0.0001-0.0002) still go to canister_ring, unchanged.
+
+Build order: post.js, canister_test.js, fuze_test.js, gridgen.js --write, then `node build/blast_f/fbuild.js` and
+`node build/blast_f/fcheck.js`. fbuild.js keeps build/blast_f/fbuild-manifest.txt (the ammo files it wrote) and on
+each run deletes the copies in it whose RobZ file is gone or no longer converted (RobZ renames); fcheck.js fails on
+any ladder copy without a RobZ file of the same path.
+canister_test.js writes human.inc too: run after it, the F handler is gone and the G1 bands come back; run
+fbuild.js again after it. With the F human.inc the g1test round (sourced 0.00101-0.00103) reads as
+ladder rung 32 (about 2 % kill), not as G1.
+To switch W2 off: empty the body of the define robz_blast_f_w2 at the top of human.inc. Then rounds that are not on
+the ladder do no blast damage to men at all: test only, never ship that way.
+
+### Test plan (written 2026-11-30, not run)
+Load: enable this sub-mod after RobZ 1.31.0, start "Blast test range", open the console (-console) and type
+`dbg_blast 1` to see the blast rings. Restart the mission between tests. Read game.log after each test.
+1. Five rounds, each at the soldier ladders (S1-S4, men every 2 m): f1 grenade (pioneers swap to it by hand or a
+   test man), 82 mm mortar (mortar82.rus.fg), 75 mm US HE (bullet75.us.fg.art), 105 mm US HE (bullet105.us.fg),
+   152 mm Soviet HE (bullet152.rus.fg). Attack ground on the centre post, 10 shots each.
+   Expect dead men inside c (f1 3.1 m, 82 mm 2.8 m, 75 mm 3.0 m, 105 mm 5.4 m, 152 mm 9.0 m) every time; about half
+   dead near the 50 % ring (4.9 / 5.3 / 5.5 / 9.2 / 13.6 m); a few to the 10 % ring (9.1 / 11.1 / 11.3 / 17.9 /
+   24.1 m); none beyond rz (13.6 / 17.3 / 17.5 / 27.2 / 35.4 m).
+2. Ladder read: game.log must show no ROBZ-ALERT robz_blast_f_band_gap, _two_ladder or _core_alive. _player shows
+   only when a player man is in the ladder band (S1, S2); it is a trace, not a fault.
+3. No desync: the roll is `rand`, the thread generator Random(1.0f) [I]. Play test 1 in a 2-player LAN game with the
+   same shots; no "out of sync". Watch a replay of it: the same men die.
+4. Ramp-edge misread ring: a strong layer whose ramp ends at the burst edge reads as the ladder band in a thin ring,
+   median 2 mm, widest 9 cm (bullet600 at 63 m), 8 cm and 7 cm (sturmtiger). Fire the 28 cm gun once at the soldier
+   ladder and look for a man dying off the expected ring; expect none seen.
+5. Light cover: men behind the wood fence and sandbags of row W, 2-6 m from the burst, with W2 on and then off. W2 on:
+   the deaths match today (RobZ) plus the ladder rolls. W2 off: only the ladder kills; note the difference.
+6. Frame time: 10 shots of the 152 mm into S1-S4 (about 60 men in the rings); compare the frame time with RobZ alone
+   (same shots). Expect no visible stall.
+7. A 600 HP man: give one soldier 600 health in the editor and stand him 1 m from the post. Expect dead each time
+   (core kill is 100000 damage). On the 50 % ring he dies as often as a 150 HP man: the roll is the same [I].
+8. Kill credit and friendly fire: the kill list must name the gun for ladder kills; own men in the ladder band die as
+   enemy men do (friendly fire as today).
+9. AP hit on a tank of row V next to a man 2 m away: today's handling (strong band, W2); the man dies only as in RobZ.
+10. 20 mm AA HE (owner 2026-11-30, 20-30 mm core): place a 20 mm AA gun (Flak 38 or any gun firing
+    bullet20.ger.zenite.fg) on the gun line in the editor, and men by hand at 0.5, 0.75, 1.0, 1.25, 1.5 and 2 m from
+    one marker post. Attack ground on the post, 20 shots, count by shot distance (the burst, not the post).
+    Expect: dead every time inside 0.79 m (core); about half at 0.9 m (50 % ring); a few to 1.14 m (10 % ring); none
+    beyond 1.40 m (rz) from the ladder layer. The strong layers (0.8 at 0.1-0.2 m, 0.2 at 1.5-2.5 m) add as today.
+    game.log: no robz_blast_f_core_alive. Repeat with the 30 mm (bullet30.ger.zenite.fg): core 0.79 m, rz 2.03 m.

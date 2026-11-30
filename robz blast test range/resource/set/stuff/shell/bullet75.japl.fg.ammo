@@ -1,0 +1,18 @@
+{from "pattern fg"
+	{tag "size_small"}
+	{inventory
+		{size 5 1}
+	}
+	; F ladder, blast rework 2026-11-30 (owner: "Begin implementing the now current version of the blast rework";
+	; F-long chosen, owner "A"): flat 0.006 to the core edge c 2.84 m, linear to 0 at 17.17 m.
+	; human.inc reads the kill chance from the energy (one shared table). Round 75 mm M48.
+	; Listed first so its blast_hit comes before the strong layers of the same burst [I].
+	{damage blastwave
+		{energy 0.006}
+		{area 2.84 17.17}
+	}
+	("fg_minimum_f" args 3.1)	; 2026-11-29: Type 5 75 mm HE 0.49 kg (MACE) -> 3.11 on the fg_minimum line; was 3.5 (field-gun copy)	; was ("fg_minimum" args 3.1) (blast rework 2026-11-30)
+	("jap_he" args 0.78)
+	{mass 9}	; 2026-11-29 (owner: "3 handle ALL weapon and ammo masses to the best of your ability"): complete round, as bullet75.japl.aphe [I]; was 12
+	{entity "shell_fg_75"}
+}

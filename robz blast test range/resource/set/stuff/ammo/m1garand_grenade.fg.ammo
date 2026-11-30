@@ -1,0 +1,25 @@
+{from "pattern riflegrenade_ammo"
+	{entity "em_mk3_ammo"}
+	{tag "fg grenade"}
+
+	{view "em_mk3_ammo"
+	;{tail "grenade_tail" "tail"}
+	}
+	; F ladder, blast rework 2026-11-30 (owner: "Begin implementing the now current version of the blast rework";
+	; F-long chosen, owner "A"): flat 0.006 to the core edge c 2.96 m, linear to 0 at 13.18 m.
+	; human.inc reads the kill chance from the energy (one shared table). Round F-1 / Mk 2 class family, nearest family by today T [I].
+	; Listed first so its blast_hit comes before the strong layers of the same burst [I].
+	{damage blastwave
+		{energy 0.006}
+		{area 2.96 13.18}
+	}
+	{damage add blastwave
+		{energy 1.1}
+		{area 4.3 7.8}
+	}
+	{inventory
+		{weight 20}
+		{size 2 1}
+	}
+	{mass 0.71}	; 2026-11-29 (owner: "3 handle ALL weapon and ammo masses to the best of your ability"): complete round, M17 rifle grenade (Mk 2 on adapter) about 0.71 kg [I]; was 0.025
+}

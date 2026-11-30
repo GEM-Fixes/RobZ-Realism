@@ -14,8 +14,13 @@
 		{tags "body"}
 		{component "body"}
 		{thickness 30	;борта и нижние гласисы - скосы
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): hull nose 80 and lower nose (re-tagged; [G] 60 on its own slot) now count, [G] sturmpanzer4.ext:35;
+			;   side base 30 [G] :34; glacis right 20 [G] :36 (top slot there); belly 10 [G] :39; rear 20 [G] engine1 rear :61;
+			;   top is the hidden join under the casemate and engine deck, keeps today's 20; was area 100 / 50 / 30 / 20
 			{front	80}	;нлд
 			{rear	20}	;зад и нижний скос мто
+			; 2026-11-29 (owner: "5.9 remove inner wall if pen is the same"; coordinator's reading: 0.1 only where no outside ray meets the face first):
+			;   body1 top inner wall, ray test 41600 rays: 0 meet it first, 1980 after an outer plate; was 20
 			{top	0.1}	;внутренн€€ стенка
 			{bottom	10}
 			{right	20}	;гласис
@@ -29,18 +34,28 @@
 			{front	100}	;лоб рубки
 			{rear	30}
 			{top	20}
-			{bottom	10}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): casemate front 100 [G] sturmpanzer4.ext:44, side base 50 [G] :43 (front cheeks 60 [G] :45 share the side
+			;   slot, left at 50), roof 20 [G] :46, rear 30 [G] :47, floor over the tracks 25 [G] :48; right is the inner wall
+			;   between body2 and body4, keeps today's 50; was area 100 / 50 / 30 / 20, own bottom 10 / right 0.1
+			{bottom	25}
+			; 2026-11-29 (owner: "5.9 remove inner wall if pen is the same"; coordinator's reading: 0.1 only where no outside ray meets the face first):
+			;   body2 right inner wall, ray test 41600 rays: 0 meet it first, 1014 after an outer plate; was 50
 			{right	0.1}	;внутренн€€ стенка
 		}
 	}
 	{volume "body3"	;моторное верх
 		{tags "body"}
 		{component "body"}
-		{thickness 20
+		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): engine compartment: side 30 [G] sturmpanzer4.ext:66 (engine2 base), deck 10 [G] :68, rear 20 [G] :69;
+		;   front is the inner wall at the casemate rear, keeps today's 100; bottom hidden join keeps today's 20;
+		;   was base 20 / top 8 / bottom 10 / front 0.1, area 100 / 50 / 30 / 20 counted
+		{thickness 30
+			; 2026-11-29 (owner: "5.9 remove inner wall if pen is the same"; coordinator's reading: 0.1 only where no outside ray meets the face first):
+			;   body3 front inner wall, ray test 41600 rays: 0 meet it first, 444 after an outer plate; was 100
 			{front	0.1}	;внутренн€€ стенка
 			{rear	20}
-			{top	8}
-			{bottom	10}
+			{top	10}
+			{bottom	20}
 		}
 	}
 	{volume "body4"	;рубка лева€ часть
@@ -51,7 +66,12 @@
 			{front	100}	;лоб рубки
 			{rear	30}
 			{top	20}
-			{bottom	10}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): casemate front 100 [G] sturmpanzer4.ext:44, side base 50 [G] :43 (front cheeks 60 [G] :45 share the side
+			;   slot, left at 50), roof 20 [G] :46, rear 30 [G] :47, floor over the tracks 25 [G] :48; right is the inner wall
+			;   between body2 and body4, keeps today's 50; was area 100 / 50 / 30 / 20, own bottom 10 / right 0.1
+			{bottom	25}
+			; 2026-11-29 (owner: "5.9 remove inner wall if pen is the same"; coordinator's reading: 0.1 only where no outside ray meets the face first):
+			;   body4 right inner wall, ray test 41600 rays: 0 meet it first, 1015 after an outer plate; was 50
 			{right	0.1}	;внутренн€€ стенка
 		}
 	}
@@ -60,26 +80,54 @@
 		{component "body"}
 		{thickness 50
 			{front	100}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): MG armour box: front 100 as the casemate front [G] sturmpanzer4.ext:44, roof 20 [G] :46; rear (inner) keeps
+			;   today's 30, bottom (inner) today's 20; was rear 0.1, area 30 / 20 counted
+			; 2026-11-29 (owner: "5.9 remove inner wall if pen is the same"; coordinator's reading: 0.1 only where no outside ray meets the face first):
+			;   body5 rear inner wall, ray test 41600 rays: 0 meet it first, 242 after an outer plate; was 30
 			{rear	0.1}	;внутренн€€ стенка
 			{top	20}
+			; 2026-11-29 (owner: "5.9 remove inner wall if pen is the same"; coordinator's reading: 0.1 only where no outside ray meets the face first):
+			;   body5 bottom not reached by any of 41600 rays; was 20
+			{bottom	0.1}
 		}
 	}
 	{volume "body6"	;кольцо шаровой
 		{tags "body"}
 		{component "body"}
 		{able {holed}}
-		{thickness 30
+		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): gun ball ring in the casemate front: front 100 as the casemate front [G] sturmpanzer4.ext:44; all
+		;   other faces keep today's values (side 50, rear 30, top / bottom 20); was base 30, rear 0.1, area counted
+		{thickness 50
+			{front	100}
+			; 2026-11-29 (owner: "5.9 remove inner wall if pen is the same"; coordinator's reading: 0.1 only where no outside ray meets the face first):
+			;   body6 top not reached by any of 41600 rays; was 20
+			{top	0.1}
+			; 2026-11-29 (owner: "5.9 remove inner wall if pen is the same"; coordinator's reading: 0.1 only where no outside ray meets the face first):
+			;   body6 bottom not reached by any of 41600 rays; was 20
+			{bottom	0.1}
 			;	{front	30}
+			; 2026-11-29 (owner: "5.9 remove inner wall if pen is the same"; coordinator's reading: 0.1 only where no outside ray meets the face first):
+			;   body6 right not reached by any of 41600 rays; was base 50 (no own slot)
+			{right	0.1}
+			; 2026-11-29 (owner: "5.9 remove inner wall if pen is the same"; coordinator's reading: 0.1 only where no outside ray meets the face first):
+			;   body6 rear inner wall, ray test 41600 rays: 0 meet it first, 298 after an outer plate; was 30
 			{rear	0.1}	;внутренн€€ стенка
 		}
 	}
 	{volume "body7"	;мехвод
 		{tags "body"}
 		{component "body"}
-		{thickness 100
+		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): driver box: side 40 [G] sturmpanzer4.ext:52 (body3 "Driver Box"), front 100 [G] :53, roof 25 [G] :54;
+		;   rear and bottom are inner faces, keep today's 30 / 20; was base 100, top 20, rear / bottom 0.1, area counted
+		{thickness 40
+			{front	100}
 			;	{front	100}
+			; 2026-11-29 (owner: "5.9 remove inner wall if pen is the same"; coordinator's reading: 0.1 only where no outside ray meets the face first):
+			;   body7 rear inner wall, ray test 41600 rays: 0 meet it first, 109 after an outer plate; was 30
 			{rear	0.1}	;внутренн€€ стенка
-			{top	20}
+			{top	25}
+			; 2026-11-29 (owner: "5.9 remove inner wall if pen is the same"; coordinator's reading: 0.1 only where no outside ray meets the face first):
+			;   body7 bottom inner wall, ray test 41600 rays: 0 meet it first, 42 after an outer plate; was 20
 			{bottom	0.1}	;внутренн€€ стенка
 		}
 	}
@@ -87,9 +135,15 @@
 		{tags "body"}
 		{component "body"}
 		{thickness 30
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): casemate rear part: rear 30 [G] sturmpanzer4.ext:47, roof 20 [G] :46, side base 30 (Godny, rear structure);
+			;   front (inside the casemate) keeps today's 100, bottom (on the engine deck) today's 20; was front / bottom 0.1, top 10
+			; 2026-11-29 (owner: "5.9 remove inner wall if pen is the same"; coordinator's reading: 0.1 only where no outside ray meets the face first):
+			;   body8 front inner wall, ray test 41600 rays: 0 meet it first, 411 after an outer plate; was 100
 			{front	0.1}	;внутренн€€ стенка
 			{rear	30}
-			{top	10}
+			{top	20}
+			; 2026-11-29 (owner: "5.9 remove inner wall if pen is the same"; coordinator's reading: 0.1 only where no outside ray meets the face first):
+			;   body8 bottom inner wall, ray test 41600 rays: 0 meet it first, 89 after an outer plate; was 20
 			{bottom	0.1}	;внутренн€€ стенка
 		}
 	}
@@ -103,11 +157,22 @@
 	}
 	("vol_body_hole_only" name(hole_man))
 	{volume "mantlet"
-		{thickness 100
+		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): layered: mantlet 250.0 in front of the casemate front (body2 / body4 front) 100 (owner 2026-11-29: "use layered plates");
+		; 2026-11-29 (owner, asked "Keep 88.7, or 250 x 0.8063 = 201.6?": "3.3 as the rules declared"; coordinator's reading: the rules are
+		;   "Assume goh is right" + the cast factor + layered): nominal 250, the one Gates of Hell mantlet figure, [G] sturmpanzer4.ext:73-75
+		;   ({CastSteel 0.8063}); was RobZ's nominal 110 (outlines note 3, 6.5), entered 88.7;
+		;   entered cast: nominal 250 mm x 1 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 250, capped at 1; owner 2026-11-29 "As recommended") = 250.0 on every outer slot;
+		;   rear 15 kept (the inner face, an exit face inside the casemate); was 100
+		{thickness 250.0
 			;	{front	100}
 			{rear	15}	;орудие дает небольшую броню
 		}
 	}
+	; 2026-11-29 (owner: "move the mantlet to gun group , remove it from the spalling"): mantlet has a plate behind it
+	;   (body6 casemate front 100; model ray check E:/arsenal-tmp/wave6/mantlet/behind/), so it is part of the gun: the volume tag "mantlet_gun"
+	;   takes it out of the spall rows and the turret hit rows (tank.inc damage_process_bullet_hit); a pierce runs the mantlet = gun
+	;   branch only (damage_process_pierce); "-turret" drops a turret tag if one is set; was: counted as turret (BALANCE.md 0zq)
+	{volume "mantlet" {tags "-turret mantlet_gun"}}
 	{volume "engine"
 		{thickness 10}
 	}
@@ -119,10 +184,25 @@
 		{component "detail7"}
 		{thickness 7.5}
 	}
+	; 2026-11-29 wave8 boxes (owner: "if they can stop an he shell or affect pen keep them"; on shield1 / shield2: "keep the shields"): new volumes "detail1" and
+	;   "detail2" (boxes on their own bones, added to brummbar.mdl), the two spare road wheels on the rear plate (the RobZ
+	;   model shows no other side shield than the skirts shieldl1-6 / r1-6, which have volumes). Gates of Hell
+	;   sturmpanzer4.ext:10-11 ("shield" args "shield1" 20, "shield2" 20) has no shape in sturmpanzer4.mdl; the same two
+	;   lines in panzer4h.ext:11-12 are its spare road wheels (two wheel cylinders), so 20 [I]; plain "shield" macro, no
+	;   CastSteel; own names (no armour area), no "shield" tag (as detail3 / detail4); was: no volume
+	{volume "detail1" {component "detail1"} {thickness 20}}
+	{volume "detail2" {component "detail2"} {thickness 20}}
 	; --- end Godny hitbox armor ---
-	("armor_heavy" body(100 50 30 20) turret(100 50 30 20))
+	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): armour split from Gates of Hell sturmpanzer4.ext (real mm 1:1): body area values all 0 so the own
+	;   slots of body1-8 count (MACRO0, eGameEntityArmor.cpp:135 "if (area != 0.0f)"); hidden inner walls and joins keep
+	;   today's value (owner question: Godny 0.1?); turret area unchanged (no turret volume in this model)
+	;   body1.vol re-tagged (form b): triangles 8,9 (lower nose 61 deg) left -> front 80, triangles 2,3 (rear belly edge)
+	;   rear -> bottom 10; body4.vol triangles 0,1 (casemate front piece, 36 deg) right (inner wall slot) -> front 100
+	;   was body(100 50 30 20)
+	("armor_heavy" body(0 0 0 0) turret(100 50 30 20))
 	("armor_engine"  t(10 50 30 20))
-	("shield" args 10)
+	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): skirts (spaced plates, own shield* volumes) 5 mm, [G] sturmpanzer4.ext:6, :13-22 "schuerzen 5mm"; was 10
+	("shield" args 5)
 
 	{extender "shield"
 		{on}

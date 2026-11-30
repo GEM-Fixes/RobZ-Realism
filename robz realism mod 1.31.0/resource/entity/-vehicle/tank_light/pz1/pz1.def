@@ -15,11 +15,16 @@
 	{volume "body1"	;нижн€€ часть корпуса
 		{tags "body"}
 		{component "body"}
+		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): hull side 13 and nose 13 (base) as before, [G] Gates of Hell panzer1b.ext:17 (version note in the header)
 		{thickness 13
 			;	{front	13}	;нлд-14, гласис-8, влд-18
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): rear is an inner wall, now read; was 13 (body area)
 			{rear	0.1}	;внутренн€€ стенка
-			{top	7}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): hull roof under the gun mount (hidden), [G] Gates of Hell panzer1b.ext:25 (body1 top 5); was own 7, read 6 (body area)
+			{top	5}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): belly 5 now read, [G] Gates of Hell panzer1b.ext:20; was 6 (body area)
 			{bottom	5}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): glacis (68 deg) 8 now read, [G] Gates of Hell panzer1b.ext:18; was 13 (body area)
 			{right	8}	;гласис
 		}
 	}
@@ -27,9 +32,13 @@
 		{tags "body"}
 		{component "body"}
 		{thickness 13
-			{front	18}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): superstructure front plate, [G] Gates of Hell panzer1b.ext:24 (body1 base 13); was own 18, read 13 (body area)
+			{front	13}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): rear has no faces in the model, inner wall value kept; was 13 (body area)
 			{rear	0.1}	;внутренн€€ стенка
-			{top	7}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): superstructure roof, [G] Gates of Hell panzer1b.ext:25; was own 7, read 6 (body area)
+			{top	5}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): underside over the tracks (hidden) 5 now read, [G] Gates of Hell panzer1b.ext:27; was 6 (body area)
 			{bottom	5}
 		}
 	}
@@ -37,8 +46,11 @@
 		{tags "body"}
 		{component "body"}
 		{thickness 13
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): front has no faces in the model (the upper glacis faces carry the rear slot, see below); was 13 (body area)
 			{front	8}	;гласис
-			{rear	0.1}	;внутренн€€ стенка
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): upper glacis (67 deg, 47 % exposed) is on the REAR slot of body3.vol, so not an inner wall: 8, [G] Gates of Hell panzer1b.ext:32 (body2 front); was own 0.1, read 13 (body area)
+			{rear	8}	;внутренн€€ стенка
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): underside over the tracks (hidden) 5 now read, [G] Gates of Hell panzer1b.ext:34; was 6 (body area)
 			{bottom	5}
 		}
 	}
@@ -46,9 +58,13 @@
 		{tags "body"}
 		{component "body"}
 		{thickness 13
-			{front	10}
-			;	{rear	13}
-			{top	5}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): front is the firewall to the crew space, [G] Gates of Hell panzer1b.ext:39 (engine1 front 5); was own 10, read 13 (body area)
+			{front	5}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): hull rear plates 13, [G] Gates of Hell panzer1b.ext:38 (engine1 base 13); was 13 (body area)
+			{rear	13}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): engine deck, [G] Gates of Hell panzer1b.ext:47 (engine2 top 8); was own 5, read 6 (body area)
+			{top	8}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): belly 5 now read, [G] Gates of Hell panzer1b.ext:41; was 6 (body area)
 			{bottom	5}
 		}
 	}
@@ -67,7 +83,12 @@
 		{component "body"}
 		{thickness 1}
 	}
-	("armor_light" turret(8 6) body(13 13 13 6))
+	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): the body sides of the armour macro are 0, so the own hull plates above are read
+	;   (eGameEntityArmor.cpp:135, E:\arsenal-tmp\wave5\armour\MACRO0.md). Figures: Gates of Hell panzer1b (Panzer I
+	;   Ausf B), a different version (owner: "bring the info over and note it"): this is the Flakpanzer I on the
+	;   Ausf A hull (shorter hull, four road wheels); the hull plates are the same 13 / 8 / 5 mm. No cast parts.
+	;   Turret (the Flak 38 mount) and the shields are not a Panzer I B turret: left as they were, question to the owner.
+	("armor_light" turret(8 6) body(0 0 0 0))	; was turret(8 6) body(13 13 13 6)
 	("shield" args 6)
 
 	{extender "inventory"

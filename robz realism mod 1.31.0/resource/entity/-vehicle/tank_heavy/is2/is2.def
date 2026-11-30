@@ -12,30 +12,52 @@
 	{volume "body1"	;нижн€€ часть корпуса
 		{tags "body"}
 		{component "body"}
-		{thickness 90
-			{front	100}	;нлд
+		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): body1, lower hull, own slots now shown (body macro front,
+		;   sides, top/bottom set to 0): side (base) 83.8, lower nose (front) 94.7, belly 16.4, stepped upper nose (right)
+		;   117.4; top 0.1 stays (inner face, inside body2/body3); [G] is2_43.ext:26-35 (body1 90, front 100, bottom 20, cast)
+		;   and :36-37 (upper nose = body2 front 120, cast); was macro 100 / 90 / 30 / 30, own 90 / 100 / 30 / 120
+		; cast: nominal 90 mm x 0.9306 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 90, capped at 1; owner 2026-11-29 "As recommended") = 83.8
+		{thickness 83.8
+			; cast: nominal 100 mm x 0.9466 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 100, capped at 1; owner 2026-11-29 "As recommended") = 94.7
+			{front	94.7}	;нлд
 			{rear	60}
 			{top	0.1}	;внутренн€€ стенка
-			{bottom	30}
-			{right	120}	;влд (пр€мой нос)
+			; cast: nominal 20 mm x 0.8186 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 20, capped at 1; owner 2026-11-29 "As recommended") = 16.4
+			{bottom	16.4}
+			; 2026-11-30 owner: "46.1 a" nose plate 117.4 -> 94.7 (Gates of Hell is2_44 / is2_45: 100 cast), was cast 120
+			; cast: nominal 100 mm x 0.9466 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 100, capped at 1; owner 2026-11-29 "As recommended") = 94.7
+			{right	94.7}	;влд (пр€мой нос)
 		}
 	}
 	{volume "body2"	;верхн€€ часть корпуса
 		{tags "body"}
 		{component "body"}
-		{thickness 90
-			{front	120}
+		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): body2, upper hull, own slots now shown: upper side (left
+		;   and right) and front 117.4, roof 25.0, inner floor 20.7; [G] is2_43.ext:36-44 (body2 120, top 30, bottom 25,
+		;   cast); upper side 120 DECIDED (owner); right was own 0.1 ("inner wall behind the upper nose"), but the right slot
+		;   holds the right upper side faces (world check, scratch world.is2.txt), so it takes the side figure;
+		;   was macro 100 / 90 / 30 / 30, own 90 / 120 / 30 / 25 / right 0.1
+		; cast: nominal 120 mm x 0.9786 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 120, capped at 1; owner 2026-11-29 "As recommended") = 117.4
+		{thickness 117.4
+			; cast: nominal 120 mm x 0.9786 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 120, capped at 1; owner 2026-11-29 "As recommended") = 117.4
+			{front	117.4}
 			{rear	0.1}	;внутренн€€ стенка
-			{top	30}
-			{bottom	25}
-			{right	0.1}	;внутренн€€ стенка за влд
+			; cast: nominal 30 mm x 0.8346 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 30, capped at 1; owner 2026-11-29 "As recommended") = 25.0
+			{top	25.0}
+			; cast: nominal 25 mm x 0.8266 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 25, capped at 1; owner 2026-11-29 "As recommended") = 20.7
+			{bottom	20.7}
+			; right: upper side faces of the right hull side (old comment after the value is out of date)
+			; cast: nominal 120 mm x 0.9786 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 120, capped at 1; owner 2026-11-29 "As recommended") = 117.4
+			{right	117.4}	;внутренн€€ стенка за влд
 		}
 	}
 	{volume "body3"	;моторное верх
 		{tags "body"}
 		{component "body"}
 		{thickness 90
-			{front	10}	;внутренн€€ стенка мто
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): body3 (engine deck) front, inner bulkhead, 20 ([G] is2_43.ext:54-57
+			;   engine2 front 20, not cast); sides 90, roof 30, bottom 25 as [G] :55-59 (own values, now shown); was own 10, macro 100
+			{front	20}	;внутренн€€ стенка мто
 			{rear	60}
 			{top	30}
 			{bottom	25}
@@ -45,11 +67,17 @@
 		{tags "turret"}
 		{component "turret"}
 		{able {holed}}
-		{thickness 100
+		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): turret, own slots now shown (turret macro 0): base 94.7
+		;   (front, sides, rear, ring floor), roof 25.0; [G] is2_43.ext:63-74 (turret1 100, top 30; turret2 rear MG 100; both
+		;   cast); was macro 100 / 90 / 90 / 30, own 100 / top 30 / bottom 20
+		; cast: nominal 100 mm x 0.9466 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 100, capped at 1; owner 2026-11-29 "As recommended") = 94.7
+		{thickness 94.7
 			;	{front	100}
 			;	{rear	100}
-			{top	30}
-			{bottom	20}
+			; cast: nominal 30 mm x 0.8346 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 30, capped at 1; owner 2026-11-29 "As recommended") = 25.0
+			{top	25.0}
+			; cast: nominal 100 mm x 0.9466 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 100, capped at 1; owner 2026-11-29 "As recommended") = 94.7
+			{bottom	94.7}
 		}
 	}
 	("vol_turret_hole_only" name(hole_man))
@@ -62,6 +90,19 @@
 	{volume "engine"
 		{thickness 10}
 	}
+	; 2026-11-29 wave8 boxes allied (owner: "if they can stop an he shell or affect pen keep them"): new volumes detail5 (right rear), detail6 (right front), detail7
+	;   (left front) and detail2_1 (left rear) for the four external fuel tanks of the detail5 mesh, boxes on bone detail5
+	;   added to is2.mdl; Gates of Hell is2_43.ext:9-12 shield detail5-8 5 (rolled); detail2_1 stands for GoH detail8 (not on
+	;   the tank.inc no-shatter list); no area, own slots; was: no volume
+	{volume "detail5"	{thickness 5}}
+	{volume "detail6"	{thickness 5}}
+	{volume "detail7"	{thickness 5}}
+	{volume "detail2_1"	{thickness 5}}
+	; 2026-11-29 wave8 boxes allied (owner: "if they can stop an he shell or affect pen keep them"; cupola tag turret, owner: "yes"): new volume "cupola", a box on
+	;   the turret bone added to is2.mdl (side 0.886 x ring diameter); a cupola hit counts as a turret hit; no area, own slots.
+	;   Gates of Hell is2_43.ext:81-87 cupola 90, top 30, CastSteel: cast: nominal 90 mm x 0.9306 (Gates of Hell cast-steel
+	;   factor) = 83.8; top cast: nominal 30 mm x 0.8346 (Gates of Hell cast-steel factor) = 25.0; was: no volume
+	{volume "cupola" {tags "turret"} {thickness 83.8 {top 25.0}}}
 	; --- end Godny hitbox armor ---
 	("vol_body_part_lower" name(body4))
 	("vol_body_part_lower" name(body5))
@@ -78,9 +119,27 @@
 		{component "turret"}
 	}
 
-	("armor_heavy" turret(100 90 90 30) body(100 90 60 30))
+	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): macro sides set to 0 so the volumes' own
+	;   slots show (engine: area 0 = own slot, eGameEntityArmor.cpp:135-137; proof E:\arsenal-tmp\wave5\armour\MACRO0.md):
+	;   turret all sides; body front, sides, top/bottom (rear stays 60 = [G] engine1/engine2 rear 60, is2_43.ext:49,58).
+	;   Own values above, from Gates of Hell is2_43.ext:26-80; was turret(100 90 90 30) body(100 90 60 30)
+	("armor_heavy" turret(0 0 0 0) body(0 0 60 0))
 	("armor_engine"  t(40 90 60 30))
+	; 2026-11-29 (owner: "Assume goh is right"; "use layered plates"): mantlet, Gates of Hell turret3 base 100, face 110
+	;   (is2_43.ext:75-80, not cast); the turret front (94.7, cast 100) sits behind it, so the base figure is entered:
+	;   layered: mantlet 100 in front of turret 94.7 (owner 2026-11-29: "use layered plates"); was 100
 	("armor_mantlet" t(100))
+	; 2026-11-29 (owner: "move the mantlet to gun group , remove it from the spalling"): mantlet has a plate behind it
+	;   (turret front 94.7; model ray check E:/arsenal-tmp/wave6/mantlet/behind/), so it is part of the gun: the volume tag "mantlet_gun"
+	;   takes it out of the spall rows and the turret hit rows (tank.inc damage_process_bullet_hit); a pierce runs the mantlet = gun
+	;   branch only (damage_process_pierce); "-turret" drops a turret tag if one is set; was: counted as turret (BALANCE.md 0zq)
+	{volume "mantlet" {tags "-turret mantlet_gun"}}
+	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): turret_drive, the internal box of
+	;   "new_components", falls in the turret area ("turret*") and has no own thickness, so with the turret macro sides
+	;   at 0 it would read 0; it keeps today's values here; was the macro 100 / 90 / 90 / 30
+	; 2026-11-29 (owner, asked "The turret drive is an internal box that reads turret armour (up to 102). Set it to 0 like other internal modules?": "3.2 0"): turret_drive own slots 0, so it reads 0 like internal_components / transmission
+	;   (no own value, no area) wherever its turret area side is 0; was own 90, front 100, top 30, bottom 30
+	{volume "turret_drive"	{thickness 0}}	; was 90, front 100, top 30, bottom 30; internal part, owner 2026-11-29: "0 for now store otherwise"
 	("rus_4x_sight")
 
 	{sensor

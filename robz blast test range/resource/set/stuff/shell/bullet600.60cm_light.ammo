@@ -1,0 +1,41 @@
+{from "pattern fg"
+	{tag "ammo shell itemin2hands 203to600 60cm_light"}
+	{tag "shell_maximum"}	; 2026-11-29 (owner: "Add as needed", top damage class for HE of 183 mm and up): shell_maximum, as the 150-170 mm HE rounds; was no class
+	{inventory
+		{size 6 3}
+		{weight 150}
+	}
+	{mass 1700}	; 2026-11-29 (owner: "Correct wrong shell masses"): complete round, GoH base shell/bulletger_600.he2; was 1500
+	{entity "shell_ap_600"}
+	{detonationThickness 2}
+
+	; 2026-11-29 (owner: "adjust to fit cubic"): 60 cm light shell, 220 kg (GoH ger_600 he2; author row 220); f = (kg/50)^(1/3) = 1.639 from the 28 cm block (50 kg: 40 @3-8, 18 @8-15, 1.2 @25-35, 0.1 @40)
+	; was 60@14-18, 20@22-30, 1.5@70-85, 0.1@105-105; soldier kill radius 79.1 -> 49.4 m (fit 7.97 x kg^(1/3) = 48.1 m)
+	; F ladder, blast rework 2026-11-30 (owner: "Begin implementing the now current version of the blast rework";
+	; F-long chosen, owner "A"): flat 0.006 to the core edge c 24.69 m, linear to 0 at 45.65 m.
+	; human.inc reads the kill chance from the energy (one shared table). Round 203 mm M106 family, nearest family by calibre [I].
+	; Listed first so its blast_hit comes before the strong layers of the same burst [I].
+	{damage blastwave
+		{energy 0.006}
+		{area 24.69 45.65}
+	}
+	{damage add blastwave	; anti-tank
+		{energy 65.5}
+		{area 5 13}
+	}
+	{damage add blastwave	; anti-building
+		{energy 29.5}
+		{area 13 24.5}
+	}
+	{damage add blastwave	; anti-infantry
+		{energy 1.2}
+		{area 41 57.5}
+	}
+	; flat 0.1 ring cut (blast rework 2026-11-30): the F ladder replaces it
+
+;{damage fire
+;	{radius 20}
+;	{heating 3}
+;	{time 4}
+;}
+}

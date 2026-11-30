@@ -779,3 +779,21 @@
 		1.23474	0	7.12371
 	}
 }
+; 2026-11-29 armour split (owner: "40.1 approved"): new volume cupola on bone turret, commander cupola, box copied bone-local from pz3j.mdl Volume cupola (wave8 boxes, sized on the same turret.ply); thickness in the def; was: no volume
+{Volume "cupola"
+	{Box 13.4 13.4 5.7}
+	{Bone "turret"}
+	{Position -8.911	0	15.5842}
+}
+; 2026-11-29 armour split (owner: "40.1 approved"): new volume zip1 on bone turret, turret stowage bin, copied from pz3j.mdl Volume zip1 (Polyhedron zip1.vol, same folder, same turret bone); thickness in the def; was: no volume
+{Volume "zip1"
+	{Polyhedron "zip1.vol"}
+	{Bone "turret"}
+	{Position 0	0	0}
+}
+; 2026-11-29 armour split (owner: "40.1 approved"): new volume detail6 on bone detail6, nose spare track over its mesh detail6.ply, box copied from pz3j.mdl Volume detail6 (same bone detail6); thickness in the def; was: no volume
+{Volume "detail6"
+	{Box 35 1.02 7}
+	{Bone "detail6"}
+	{Position 0	-0.6	0}
+}

@@ -685,3 +685,39 @@
 	{Bone "engine"}
 	{Position -5.5	0.0	2.0}
 }
+; 2026-11-29 wave8 boxes last (owner: "if they can stop an he shell or affect pen keep them"): new box detail5 on bone detail4, 20.06 x 6.3 x 7.26 units, sized on the RobZ mesh: right rear external fuel tank (detail4 mesh x -48.51..-28.45, y 25.36..31.66, z 26.16..33.42); Gates of Hell isu122s.ext:26-29 detail4-7 shield_tear 5; thickness in the def; was: no volume
+{Volume "detail5"
+	{Box 20.06 6.3 7.26}
+	{Bone "detail4"}
+	{Position -10.3863	-28.51	0.0025}
+}
+; 2026-11-29 wave8 boxes last (owner: "if they can stop an he shell or affect pen keep them"): new box detail6 on bone detail4, 20.06 x 6.3 x 7.26 units, sized on the RobZ mesh: right front external fuel tank (detail4 mesh x -27.74..-7.68, y 25.36..31.66); Gates of Hell isu122s.ext:26-29 detail4-7 shield_tear 5; thickness in the def; was: no volume
+{Volume "detail6"
+	{Box 20.06 6.3 7.26}
+	{Bone "detail4"}
+	{Position 10.3837	-28.51	0.0025}
+}
+; 2026-11-29 wave8 boxes last (owner: "if they can stop an he shell or affect pen keep them"): new box detail7 on bone detail4, 20.06 x 6.3 x 7.26 units, sized on the RobZ mesh: left front external fuel tank (detail4 mesh x -27.74..-7.68, y -31.66..-25.36); Gates of Hell isu122s.ext:26-29 detail4-7 shield_tear 5; thickness in the def; was: no volume
+{Volume "detail7"
+	{Box 20.06 6.3 7.26}
+	{Bone "detail4"}
+	{Position 10.3837	28.51	0.0025}
+}
+; 2026-11-29 wave8 boxes last (owner: "if they can stop an he shell or affect pen keep them"): new box detail2_1 on bone detail4, 20.06 x 6.3 x 7.26 units, sized on the RobZ mesh: left rear external fuel tank (detail4 mesh x -48.51..-28.45, y -31.66..-25.36); Gates of Hell isu122s.ext:26-29 detail4-7 shield_tear 5; thickness in the def; was: no volume
+{Volume "detail2_1"
+	{Box 20.06 6.3 7.26}
+	{Bone "detail4"}
+	{Position -10.3863	28.51	0.0025}
+}
+; 2026-11-29 wave8 boxes last (owner: "if they can stop an he shell or affect pen keep them"): new box zipl1 on bone body, 15.95 x 11.17 x 5.3 units, sized on the RobZ mesh: left front mud guard (body mesh x 50.33..66.28, y -30.13..-18.96, flat top z 24-25.3, bent down to z 20 at the nose); Gates of Hell isu122s.ext:30 shieldl1 shield_tear 4; thickness in the def; was: no volume
+{Volume "zipl1"
+	{Box 15.95 11.17 5.3}
+	{Bone "body"}
+	{Position 57.1336	24.545	-5.1921}
+}
+; 2026-11-29 wave8 boxes last (owner: "if they can stop an he shell or affect pen keep them"): new box zipr1 on bone body, 15.95 x 11.17 x 5.3 units, sized on the RobZ mesh: right front mud guard (mirror of zipl1); Gates of Hell isu122s.ext:32 shieldr1 shield_tear 4; thickness in the def; was: no volume
+{Volume "zipr1"
+	{Box 15.95 11.17 5.3}
+	{Bone "body"}
+	{Position 57.1336	-24.545	-5.1921}
+}

@@ -716,6 +716,7 @@
 	{on blast_hit overload
 		{if stuff ""	{call "blast_hit_main"}	; any blast with a source: as before 2026-11-29
 				{if stuff "canister" {if not min_energy 0.0002 {con "ROBZ-ALERT robz_canister_ring_with_source: a blast of 0.0002 or less carrying the canister round as its source reached a man: a ring with a source goes to blast_hit_main and kills nobody, in human.inc blast_hit"}}}	; ALERT robz_canister_ring_with_source 2026-11-29 (owner: "1 yes", alerts that cost a small test or one timer per shot), notes/robz-script-alerts.md: the canister round has no blast of its own, so a canister-tagged blast here is a ring that carries a source. One test per sourced blast; runs after the call, changes nothing
+				{if stuff "shrapnel" {if not min_energy 0.0002 {con "ROBZ-ALERT robz_shrapnel_ring_with_source: a blast of 0.0002 or less carrying the shrapnel round as its source reached a man: a ring with a source goes to blast_hit_main and kills nobody, in human.inc blast_hit"}}}	; ALERT 2026-11-29 (shrapnel build 2026-11-29): as the canister alert above
 			else min_energy 0.0002	{call "blast_hit_main"}	; sourceless, stronger than any ring code: as before 2026-11-29
 			else min_energy 0.0001	{call "canister_ring"}	; ring codes 0.000105-0.000195 2026-11-29
 			else	{call "blast_hit_main"}	; weaker than any ring code: as before 2026-11-29

@@ -13,5 +13,14 @@
 	}
 	("accuracy_grazinghowitzer_190m")
 	{rechargeTime 12}
+	{parameters "shrapnel"	; Japanese 105 mm shrapnel, fixed time fuze: bursts at 89.17 m game, zone ends at 180 m, inside this file's HE range 190 - nothing raised (shrapnel stage 1 for 105mm_type91_2, owner "yes", 2026-11-29).
+		{range 190 190}	; = this file's top-level {range 190 190} (the HE range): no range raised 2026-11-29
+		{speed 546}	; = this gun's HE speed ("speed" s(546)) 2026-11-29
+		{gravity 4}	; = this gun's HE gravity (range_grazing_howitzer {gravity 4.0}); the carrier keeps this arc 2026-11-29
+		{healthDamage 500}	; the man the head itself strikes dies, as the stage-1 rounds 2026-11-29
+		{projectileDamage 3}	; head pierce, mm: the 76 mm canister ball pierce, as the stage-1 rounds (owner S8) 2026-11-29
+		{projectileDamageTable {0 3} {16 2} {32 1}}	; as the stage-1 rounds (study 9.3 real 0 / 50 / 100 m x k) 2026-11-29
+		{bullet_view "howitzer_shell" {tail "shrapnel_tail_105jap" "basis"}}	; the tail fx emits shrapnel_carrier_105jap 2026-11-29
+	}
 }
 

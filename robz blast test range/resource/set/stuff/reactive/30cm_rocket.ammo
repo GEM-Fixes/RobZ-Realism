@@ -1,0 +1,35 @@
+{bullet
+	{tag "big size_maximum shell fg bomb"}
+	{tag "shell_maximum"}	; 2026-11-29 (owner: "Rockets are added to the classrrs"): shell_maximum, as the HE shells of 150 mm and up; was no class
+	{inventory
+		{size 6 2}
+		{weight 80}
+	}
+	{mass 170}	; REAL 2026-11-29 (owner: "Correct wrong shell masses"): the 170 kg bomb of the Type 3 300 mm mortar; was 60
+	{entity "30cm_rocket_ammo"}
+	{view "30cm_rocket_ammo"}	; mortar bomb, no rocket smoke trail (was {tail "rocket_smoke_st" "tail"}), as the 120 and 150 mm bombs
+	{detonationThickness 1}
+	{applyProjectile}
+	; Type 4 Ha-To 30 cm: 50 kg filler, energies as the 49.9 kg point of the design table (28 cm Wurfkoerper: 40 and 18); was 35 and 16 for "~30kg?"
+	; F ladder, blast rework 2026-11-30 (owner: "Begin implementing the now current version of the blast rework";
+	; F-long chosen, owner "A"): flat 0.006 to the core edge c 15.54 m, linear to 0 at 54.01 m.
+	; human.inc reads the kill chance from the energy (one shared table). Round 203 mm M106 family, nearest family by today T [I].
+	; Listed first so its blast_hit comes before the strong layers of the same burst [I].
+	{damage blastwave
+		{energy 0.006}
+		{area 15.54 54.01}
+	}
+	{damage add blastwave	; anti-tank
+		{energy 40}
+		{area 3 3.5}
+	}
+	{damage add blastwave	; anti-building
+		{energy 18}
+		{area 10 17}
+	}
+	{damage add blastwave	; anti-infantry
+		{energy 1.2}
+		{area 26 36}
+	}
+	; flat 0.1 ring cut (blast rework 2026-11-30): the F ladder replaces it
+}

@@ -10,80 +10,157 @@
 	{volume "body1"	;нос корпуса
 		{component "body"}
 		{tags "body"}
+		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): nose box: body sides 0, every slot below is now read; lower hull side 39, [G] cromwell6.ext:31; was read 64 front / 44 sides / 32 rear / 14 top and bottom (body area)
 		{thickness 43	;28,57мм внеш + 14.3мм внутр
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): lower hull side, [G] cromwell6.ext:31; was 43 own base, read 44 (body area)
+			{left	39}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): lower hull side, [G] cromwell6.ext:31; was 43 own base, read 44 (body area)
+			{right	39}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): nose (lower front), [G] cromwell6.ext:32; was 57 own, read 64 (body area)
 			{front	57}	;нлд
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): inner wall kept; was read 32 (body area)
 			{rear	0.1}	;внутренн€€ стенка
-			{top	25.4}	;гласис верхний и нижний
-			{bottom	14.35}	;8мм +6,35мм
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): glacis roof, [G] cromwell6.ext:33; was 25.4 own, read 14 (body area)
+			{top	30}	;гласис верхний и нижний
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): belly front, [G] cromwell6.ext:34; was 14.35 own, read 14 (body area)
+			{bottom	25.4}	;8мм +6,35мм
 		}
 	}
 	{volume "body2"	;низ бо
 		{component "body"}
 		{tags "body"}
+		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): lower side box: lower hull side 39, [G] cromwell6.ext:31; was read 64 front / 44 sides / 32 rear / 14 top and bottom (body area)
 		{thickness 43	;28,57мм внеш + 14.3мм внутр
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): lower hull side, [G] cromwell6.ext:31; was 43 own base, read 44 (body area)
+			{left	39}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): lower hull side, [G] cromwell6.ext:31; was 43 own base, read 44 (body area)
+			{right	39}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): driver plate (upper front), [G] cromwell6.ext:40; was 63.5 own, read 64 (body area)
 			{front	63.5}	;влд
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): inner wall kept; was read 32 (body area)
 			{rear	0.1}	;внутренн€€ стенка
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): inner floor under the superstructure, [G] cromwell6.ext:41; was read 14 (body area)
 			{top	20}
-			{bottom	14.35}	;8мм +6,35мм
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): belly, [G] cromwell6.ext:50; was 14.35 own, read 14 (body area)
+			{bottom	10}	;8мм +6,35мм
 		}
 	}
 	{volume "body3"	;влд
 		{component "body"}
 		{tags "body"}
+		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): driver plate box: was read 64 front / 44 sides / 32 rear / 14 top and bottom (body area)
 		{thickness 31.75
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): upper hull side at the driver plate, [G] cromwell6.ext:39; was 31.75 own base, read 44 (body area)
+			{left	44}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): upper hull side at the driver plate, [G] cromwell6.ext:39; was 31.75 own base, read 44 (body area)
+			{right	44}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): hull roof, [G] cromwell6.ext:41; was 31.75 own base, read 14 (body area)
+			{top	20}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): driver plate (upper front), [G] cromwell6.ext:40; was 63.5 own, read 64 (body area)
 			{front	63.5}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): inner wall kept; was read 32 (body area)
 			{rear	0.1}	;внутренн€€ стенка
 			;	{top	14}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): inner face on the lower box kept; was read 14 (body area)
 			{bottom	6.35}
 		}
 	}
 	{volume "body4"	;верх бо
 		{component "body"}
 		{tags "body"}
+		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): upper side box: was read 64 front / 44 sides / 32 rear / 14 top and bottom (body area)
 		{thickness 46	;31.75мм внеш + 14.3мм внутр
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): upper hull side (owner decided 44 / 46 upper), [G] cromwell6.ext:47; was 46 own base, read 44 (body area)
+			{left	46}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): upper hull side (owner decided 44 / 46 upper), [G] cromwell6.ext:47; was 46 own base, read 44 (body area)
+			{right	46}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): inner wall kept; was read 64 (body area)
 			{front	0.1}	;внутренн€€ стенка
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): inner wall kept; was read 32 (body area)
 			{rear	0.1}	;внутренн€€ стенка
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): hull roof, [G] cromwell6.ext:41; was read 14 (body area)
 			{top	20}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): inner wall kept; was read 14 (body area)
 			{bottom	0.1}	;внутренн€€ стенка
 		}
 	}
 	{volume "body5"	;нижн€€ часть моторного
 		{component "body"}
 		{tags "body"}
+		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): lower engine box (engine1): was read 64 front / 44 sides / 32 rear / 14 top and bottom (body area)
 		{thickness 39	;25мм внеш + 14мм внутр
-			{front	31.75}
-			{rear	31.75}
-			{top	14.3}
-			{bottom	6.35}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): engine bay side, [G] cromwell6.ext:67; was 39 own base, read 44 (body area)
+			{left	39}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): engine bay side, [G] cromwell6.ext:67; was 39 own base, read 44 (body area)
+			{right	39}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): engine bulkhead, [G] cromwell6.ext:68; was 31.75 own, read 64 (body area)
+			{front	25}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): hull rear plate, [G] cromwell6.ext:71; was 31.75 own, read 32 (body area)
+			{rear	38}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): engine deck, [G] cromwell6.ext:69; was 14.3 own, read 14 (body area)
+			{top	14}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): engine belly, [G] cromwell6.ext:70; was 6.35 own, read 14 (body area)
+			{bottom	10}
 		}
 	}
 	{volume "body6"	;верхн€€ часть моторного
 		{component "body"}
 		{tags "body"}
+		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): upper engine box (engine2): was read 64 front / 44 sides / 32 rear / 14 top and bottom (body area)
 		{thickness 31.75	;31.75мм боковые жабры под наклоном
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): upper engine side (sloped), [G] cromwell6.ext:75; was 31.75 own base, read 44 (body area)
+			{left	38}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): upper engine side (sloped), [G] cromwell6.ext:75; was 31.75 own base, read 44 (body area)
+			{right	38}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): engine bulkhead (upper), [G] cromwell6.ext:76; was 31.75 own base, read 64 (body area)
+			{front	25}
 			;	{front	31.75}
-			{rear	25}
-			{top	14.3}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): upper rear plate, [G] cromwell6.ext:79; was 25 own, read 32 (body area)
+			{rear	20}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): engine deck, [G] cromwell6.ext:77; was 14.3 own, read 14 (body area)
+			{top	14}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): inner wall kept; was read 14 (body area)
 			{bottom	0.1}	;внутренн€€ стенка
 		}
 	}
 	{volume "body7"	;кожух выхлопа
 		{component "body"}
 		{tags "body"}
+		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): exhaust cover / rear intake 25 (base, on sides and rear), [G] cromwell6.ext:135-137; was read 64 front / 44 sides / 32 rear / 14 top and bottom (body area)
 		{thickness 25
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): inner wall kept; was read 64 (body area)
 			{front	0.1}	;внутренн€€ стенка
 			;	{rear	25}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): cover top (Godny figure, Gates of Hell has 25 all round on the intake); was read 14 (body area)
 			{top	14.3}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): cover bottom (Godny figure); was read 14 (body area)
 			{bottom	6.35}
 		}
 	}
 	{Volume "turret"
 		{component "turret"}
 		{tags "turret"}
+		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): cast turret, Gates of Hell turret1 :91-100 (CastSteel 0.85 :98): front, sides and rear x 0.85; roof and floor from turret4 :107-114 ("not layered", no factor); was read 76 front / 64 sides / 57 rear / 20 top and bottom (turret area)
 		{thickness 63.7	;51мм внеш + 12,7мм внутр
-			{front	76.7}	;64мм внеш + 12,7мм внутр
-			{rear	56.7}	;44мм внеш + 12,7мм внутр
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): turret side,
+			;   cast: nominal 63.7 mm x 0.9322 (Gates of Hell cast-steel formula at a 75 mm shell: (0.85 - 0.0197) + 0.0016 x 63.7, capped at 1; owner 2026-11-29 "As recommended") = 59.4, [G] cromwell6.ext:92; was 63.7 own base,
+			;   read 64 (turret area)
+			{left	59.4}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): turret side,
+			;   cast: nominal 63.7 mm x 0.9322 (Gates of Hell cast-steel formula at a 75 mm shell: (0.85 - 0.0197) + 0.0016 x 63.7, capped at 1; owner 2026-11-29 "As recommended") = 59.4, [G] cromwell6.ext:92; was 63.7 own base,
+			;   read 64 (turret area)
+			{right	59.4}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): turret front,
+			;   cast: nominal 76.7 mm x 0.953 (Gates of Hell cast-steel formula at a 75 mm shell: (0.85 - 0.0197) + 0.0016 x 76.7, capped at 1; owner 2026-11-29 "As recommended") = 73.1, [G] cromwell6.ext:93; was 76.7 own,
+			;   read 76 (turret area)
+			{front	73.1}	;64мм внеш + 12,7мм внутр
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): turret rear,
+			;   cast: nominal 56.7 mm x 0.921 (Gates of Hell cast-steel formula at a 75 mm shell: (0.85 - 0.0197) + 0.0016 x 56.7, capped at 1; owner 2026-11-29 "As recommended") = 52.2, [G] cromwell6.ext:96; was 56.7 own,
+			;   read 57 (turret area)
+			{rear	52.2}	;44мм внеш + 12,7мм внутр
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): turret roof, not cast (turret4), [G] cromwell6.ext:107-114; was read 20 (turret area)
 			{top	20}
+			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): turret floor, not cast (turret4), [G] cromwell6.ext:107-114; was read 20 (turret area)
 			{bottom	19}
 		}
 	}
@@ -102,9 +179,24 @@
 		{component "zipr2"}
 		{thickness 6}
 	}
+	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): turret_drive (module box, properties/new_components_vol.ext) falls in the turret area
+	;   and has no own thickness; with the turret sides 0 it would read 0, so it keeps what it read before.
+	; 2026-11-29 (owner, asked "The turret drive is an internal box that reads turret armour (up to 102). Set it to 0 like other internal modules?": "3.2 0"): turret_drive own slots 0, so it reads 0 like internal_components / transmission
+	;   (no own value, no area) wherever its turret area side is 0; was own 64, front 76, rear 57, top 20, bottom 20
+	{volume "turret_drive"	{thickness 0}}	; was 64, front 76, rear 57, top 20, bottom 20; internal part, owner 2026-11-29: "0 for now store otherwise"
+	; 2026-11-29 wave8 boxes allied (owner: "Gates of Hell is taken as right"; brief: build list, the engine side plates have no RobZ volume):
+	;   new volumes armor1 (left) / armor2 (right), the 25 mm engine-deck side plates, oriented boxes on the body bone added
+	;   to the .mdl, laid on the sloped side face of body6 (outer face 0.2 outside it), so a hit meets 25 then body6 behind,
+	;   as in Gates of Hell cromwell6.ext:115-121 / cromwell6.ext:122-128 (armor1 / armor2 "Engine Extra Armor": 25, front 14, bottom 32, rolled, taken
+	;   as they are); no area, own slots; the track-guard ends (shieldl* / shieldr*) stay 10; was: no volume
+	{volume "armor1"	{thickness 25 {front 14} {bottom 32}}}
+	{volume "armor2"	{thickness 25 {front 14} {bottom 32}}}
 	; --- end Godny hitbox armor ---
 	("vol_gun_part" name(gun))
-	("armor_medium" turret(76 64 57 20) body(64 44 32 14) body2(25 44 32 14) body3(57 44 32 14))
+	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): the armour macro sides are 0, own plates above are read
+	;   (eGameEntityArmor.cpp:135, E:\arsenal-tmp\wave5\armour\MACRO0.md); body2 / body3 arguments are not used by
+	;   armor_medium; was turret(76 64 57 20) body(64 44 32 14)
+	("armor_medium" turret(0 0 0 0) body(0 0 0 0) body2(25 44 32 14) body3(57 44 32 14))
 	("armor_engine"  t(10 44 25 14))
 	("eng_3x_sight")
 

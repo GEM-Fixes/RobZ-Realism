@@ -1,0 +1,26 @@
+{from "pattern fg"
+	{tag "big" "size_big" "shell_maximum"}
+	{inventory
+		{size 6 1}
+	}
+	{mass 50}	; 2026-11-29 (owner: "3 handle ALL weapon and ammo masses to the best of your ability"): complete round, 149/40: projectile about 46 + charge [I]; was 37
+
+	; F ladder, blast rework 2026-11-30 (owner: "Begin implementing the now current version of the blast rework";
+	; F-long chosen, owner "A"): flat 0.006 to the core edge c 8.96 m, linear to 0 at 35.44 m.
+	; human.inc reads the kill chance from the energy (one shared table). Round 152/155 mm family, nearest family by calibre [I].
+	; Listed first so its blast_hit comes before the strong layers of the same burst [I].
+	{damage blastwave
+		{energy 0.006}
+		{area 8.96 35.44}
+	}
+	("fg_heavy_f" args 14)	; was ("fg_heavy" args 14) (blast rework 2026-11-30)
+
+	{trace
+		{view "/texture/fx/trace"
+			{Light 0}
+			{ScaleY 0}
+		}
+		{length 0}
+	}
+	{entity "ita_shell_149x260r_fg"}
+}

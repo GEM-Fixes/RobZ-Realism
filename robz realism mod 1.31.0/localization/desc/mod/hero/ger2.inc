@@ -34,10 +34,10 @@
 {"sdkfz_8_flak_37_hero(ger2)" "SdKfz 8 Flak 37"}
 ; -- button hero, group h13 --
 ; [new] card "sturmpanzer_iv_brummbar_late_production_hero(ger2)" cost 10 lvl 1 | soldiers tankman x3, tankman2 | vehicles brummbar | tags all 44 45 hero | units/ger2/vehicles_all.set:141 | copy of brummbar (with crew)
-{"sturmpanzer_iv_brummbar_late_production_hero(ger2)" "Sturmpanzer IV 'Brummbär' Late production"}
+{"sturmpanzer_iv_brummbar_late_production_hero(ger2)" "Sturmpanzer IV 'Brummbär' Late Production"}
 ; -- button hero, group h12 --
 ; [new] card "schweres_wurfgerat_41_hero(ger2)" cost 13 lvl 1 | soldiers ost_support x4 | vehicles np_sdkfz8, swg41 | tags all 44 45 artillery hero | units/ger2/vehicles_all.set:143
 {"schweres_wurfgerat_41_hero(ger2)" "Schweres Wurfgerät 41"}
 ; -- button hero, group h14 --
 ; [new] card "panzerjager_tiger_ausf_b_jagdtiger_veteran_hero(ger2)" cost 20 lvl 1 | soldiers tankman x3, tankman2 | vehicles jagdtiger_ger2 | tags all 44 45 hero sheavy | units/ger2/vehicles_all.set:145 | copy of jagdtiger_ger2 (with crew)
-{"panzerjager_tiger_ausf_b_jagdtiger_veteran_hero(ger2)" "Panzerjäger Tiger Ausf. B 'Jagdtiger' [Veteran]"}
+{"panzerjager_tiger_ausf_b_jagdtiger_veteran_hero(ger2)" "Veteran Panzerjäger Tiger Ausf. B 'Jagdtiger'"}

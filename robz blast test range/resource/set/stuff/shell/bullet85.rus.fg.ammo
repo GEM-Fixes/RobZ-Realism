@@ -1,0 +1,18 @@
+{from "pattern fg"
+	{tag "big" "size_small"}
+	{inventory
+		{size 5 1}
+	}
+	; F ladder, blast rework 2026-11-30 (owner: "Begin implementing the now current version of the blast rework";
+	; F-long chosen, owner "A"): flat 0.006 to the core edge c 3.58 m, linear to 0 at 19.82 m.
+	; human.inc reads the kill chance from the energy (one shared table). Round 88 mm Sprgr family, nearest family by calibre [I].
+	; Listed first so its blast_hit comes before the strong layers of the same burst [I].
+	{damage blastwave
+		{energy 0.006}
+		{area 3.58 19.82}
+	}
+	("fg_f" args 5.2)	; 2026-11-29: OF-365 0.78 kg (GoH) = the author's row "85mm OF-365 = 0.78kg 5.2"; was 4.5	; was ("fg" args 5.2) (blast rework 2026-11-30)
+	("rus_he" args 0.86)
+	{mass 15.1}	; 2026-11-29 (owner: "3 handle ALL weapon and ammo masses to the best of your ability"): complete round, GoH bulletrus_85.he; was 15
+	{entity "shell_fg_85_52k"}
+}

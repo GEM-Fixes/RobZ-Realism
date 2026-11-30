@@ -48,6 +48,8 @@
 {"bullet75 jap aphe2"	"75mm Type 1 Toku Kou APHE (Type 3/90)"}
 ; [new] stuff shell/bullet75.jap.fg.ammo | weight 12 | used by 75mm_lg40, 75mm_type3, 75mm_type90, 75mm_type90_2
 {"bullet75 jap fg"		"75mm Type 94 HE (Type 3/90)"}
+; [new] stuff shell/bullet75.jap.shrapnel.ammo | weight 9 | used by 75mm_type90 (shrapnel build 2026-11-29)
+{"bullet75 jap shrapnel"	"75mm Shrapnel (Type 90, bursts at 89 m)"}
 ; [new] stuff shell/bullet88.jap.aphe.ammo | weight 15.5 | used by 88mm_type99
 {"bullet88 jap aphe"		"88mm Type 4 APHE"}
 ; [new] stuff shell/bullet88.jap.fg.ammo | weight 16 | used by 88mm_type99
@@ -56,6 +58,8 @@
 {"bullet105 jap fg"		"105mm Type 1 HE"}
 ; [new] stuff shell/bullet105.jap.heat.ammo | weight 19 | used by 105mm_type91_2
 {"bullet105 jap heat"	"105mm Type 2 HEAT"}
+; [new] stuff shell/bullet105.jap.shrapnel.ammo | weight 20.1 | used by 105mm_type91_2 (shrapnel stage 1 for 105mm_type91_2, owner "yes", 2026-11-29)
+{"bullet105 jap shrapnel"	"105mm Shrapnel (Type 91, direct fire, bursts at 89 m)"}
 ; [new] stuff shell/bullet120.jap.fg.ammo | weight 24 | used by 120mm_l50, 120mm_type97
 {"bullet120 jap fg"		"120mm Type 1 HE"}
 ; [new] stuff shell/bullet120.jap.heat.ammo | weight 22 | used by 120mm_l50, 120mm_type97

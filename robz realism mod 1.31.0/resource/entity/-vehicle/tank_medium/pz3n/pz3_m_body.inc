@@ -7,14 +7,63 @@
 	{digit_folder "ger"}
 }
 
-("vol_body_part_lower" name(body1))
-("vol_body_part_lower" name(body2))
+; 2026-11-29 follow-up (owner: "40.1 approved"; "split them"; "Assume goh is right"): armour split as the J, L and flamer (E:/arsenal-tmp/wave11/splits/pz3.records.md).
+;   Own plates per hull part, read because the body macro below has side and top 0 (eGameEntityArmor.cpp:135;
+;   E:/arsenal-tmp/wave5/armour/MACRO0.md). In pz3_m.mdl body1 is the upper hull (superstructure) and body2 the lower hull.
+;   Form b on pz3_m__body1.vol / __body2.vol (E:/arsenal-tmp/wave11/splits/follow/apply_vol.js, same moves as the flamer):
+;   both side walls on the left slot; body1 right = floor of the rear overhang, body2 right = glacis. Gates of Hell body1
+;   "Hull" = RobZ body2, its body2 "Superstructure" = RobZ body1. Front 50 as the J (the 30 mm welded-on nose plate is
+;   the flamer only, panzer3_flamm.ext:24; panzer3m.ext:45 front 50). Was body1 {thickness 30 {top 16} {bottom 22}},
+;   body2 {thickness 30 {top 22} {bottom 16}}, the rest from the body area 50 30 50 (glacis on the side slot, 30).
+{volume "body1"	; upper hull (superstructure)
+	{tags "body"}
+	{component "body"}
+	{thickness 30	; side walls (left slot, both sides), [G] Gates of Hell panzer3m.ext:51-56 base 30; was 30 (body area)
+		{front	50}	; driver plate, [G] Gates of Hell panzer3m.ext:53; was 50 (body area)
+		{top	16}	; hull roof, engine deck and its rear slope, [G] Gates of Hell panzer3m.ext:54, :61; was 16 (own, unchanged)
+		{right	16}	; floor of the rear overhang (form b, own slot), [G] Gates of Hell panzer3m.ext:63 (engine bottom); was 22 (own bottom slot)
+		{rear	50}	; upper rear plate and rear deck slope, [G] Gates of Hell panzer3m.ext:62 (engine rear 50); was 50 (body area)
+		{bottom	0.1}	; inner face over body2 (not exposed), as the J, L and flamer and the Godny inner walls of pz3.def; was 22 (own)
+	}
+}
+{volume "body2"	; lower hull
+	{tags "body"}
+	{component "body"}
+	{thickness 30	; side walls (left slot, both sides), [G] Gates of Hell panzer3m.ext:43-49 base 30; was 30 (body area)
+		{front	50}	; upper and lower nose, [G] Gates of Hell panzer3m.ext:45 (Hull front 50); was 50 (body area)
+		{top	0.1}	; inner face under body1 (not exposed), as the J, L and flamer; was 22 (own)
+		{right	25}	; glacis (form b, own slot), [G] Gates of Hell panzer3m.ext:46 (top 25 "Glacis"); was 30 (body area, left slot)
+		{rear	50}	; lower rear plate, [G] Gates of Hell panzer3m.ext:62 (engine rear 50); was 50 (body area)
+		{bottom	16}	; belly, [G] Gates of Hell panzer3m.ext:48; was 16 (own, unchanged)
+	}
+}
 
-("armor_medium" turret(50 30 30 10) body(50 30 50 22))
+; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): body top 0 so the own top and bottom above are read
+;   (eGameEntityArmor.cpp:135; E:\arsenal-tmp\wave5\armour\MACRO0.md). Turret 50 30 30 10 = [G] Gates of Hell panzer3m.ext:66-74, not changed.
+; 2026-11-29 follow-up (owner: "40.1 approved"; "split them"; "Assume goh is right"): body side 30 -> 0 so the own side, glacis and overhang slots of body1 and body2 are read;
+;   front 50 and rear 50 stay on the area (as the J); was body(50 30 50 0)
+("armor_medium" turret(50 30 30 10) body(50 0 50 0))	; was body(50 30 50 22) before today
 ("armor_engine"  t(30 30 50 20))
-("armor_mantlet" t(50))
-("shield" args 8)
+("armor_mantlet" t(30))	; was t(50); the model has no "mantlet" volume (its mantlet is "mantled", below), same figure kept here
+; layered: mantlet 30 in front of turret (front slot 50, [G] Gates of Hell panzer3m.ext:66-74, turret front 50, turret1 50)
+;   (owner 2026-11-29: "use layered plates"): Gates of Hell mantlet1 base 30 ([G] panzer3m.ext:75-81, front 50 is where it
+;   lies over the turret front plate), not cast; entered 30 on every slot of "mantled"; was 0.
+;   2026-11-29 (owner: "split them", armour split; "Assume goh is right"): pz3_m.mdl names its mantlet "mantled", which the "mantlet*" area
+;   does not cover: it had no armour (0 on every slot). Own volume block with the mantlet tags:
+{volume "mantled"
+	{tags "mantlet"}
+	{component "mantlet"}
+	{thickness 30}
+}
+; 2026-11-29 (owner: "move the mantlet to gun group , remove it from the spalling"): mantled has a plate behind it
+;   (turret front 50; model ray check E:/arsenal-tmp/wave6/mantlet/behind/), so it is part of the gun: the volume tag "mantlet_gun"
+;   takes it out of the spall rows and the turret hit rows (tank.inc damage_process_bullet_hit); a pierce runs the mantlet = gun
+;   branch only (damage_process_pierce); "-turret" drops a turret tag if one is set; was: counted as turret (BALANCE.md 0zq)
+{volume "mantled" {tags "-turret mantlet mantlet_gun"}}
+("shield" args 5)	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): hull and turret skirts (shieldl1-l7, shieldr1-r6) 5 mm, [G] Gates of Hell panzer3m.ext:14-32; was 8.
+;   shieldl8, shieldr7, shieldr9 (small front pieces, not identified) share this area and go 8 -> 5 too.
 
+; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): spaced plates kept 20 as own volumes, [G] Gates of Hell panzer3m.ext:90-98 (armor_mantlet 20, armor_hull 20)
 {volume "armor_turret"
 	{thickness 20}
 }
@@ -22,6 +71,19 @@
 	{thickness 20}
 }
 
+; 2026-11-29 wave8 boxes (owner: "if they can stop an he shell or affect pen keep them"): new volume "cupola" (a box on the turret bone, added
+;   to the .mdl), the commander cupola; tag turret (owner: "yes" (new cupola boxes count as turret)); the name falls in no armour area, so these own
+;   slots are what it reads. Source Gates of Hell panzer3m.ext:82-86: cupola 50, top 10, rolled (no CastSteel line), taken as they are;
+;   was: no volume
+{volume "cupola" {tags "turret"} {thickness 50 {top 10}}}
+; 2026-11-29 wave8 boxes (owner: "if they can stop an he shell or affect pen keep them"): new volume "zip1" (a box on the turret bone, added to
+;   pz3_m.mdl), the turret stowage bin, as pz3n.mdl zip1; Gates of Hell panzer3m.ext:87-89 basket 5 on every side (no 0.1 front:
+;   no new slot under 1 mm); the name falls in no armour area; was: no volume
+{volume "zip1" {component "zip1"} {thickness 5}}
+; 2026-11-29 wave8 boxes (owner: "if they can stop an he shell or affect pen keep them"): new volume "detail6" (a box on its own bone detail6,
+;   added to pz3_m.mdl, same box as pz3n.mdl detail6: the bone and mesh are the same), the nose spare track, as pz3n detail6: 10 = Gates of Hell shield_track 20 x CastSteel 0.5
+;   (study 1.5 / 5.4), [G] panzer3m.ext:13 (shield4, the nose one by place); was: mesh, no volume
+{volume "detail6" {tags "detail6"} {component "detail6"} {thickness 10}}
 {extender "shield"
 	{on}
 }

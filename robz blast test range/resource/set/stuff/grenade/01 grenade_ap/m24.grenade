@@ -1,0 +1,32 @@
+{from "pattern throwable"
+	{mass 0.6}	; 2026-11-29 (owner: "3 handle ALL weapon and ammo masses to the best of your ability"): complete grenade / charge, Stielhandgranate 24 about 0.6 kg [I]; was 1 inherited from throwable.pattern
+	{tag "fg"}
+	{special
+		{PrepareTime 4.5}
+		{PrepareCursor "grenade"}
+		{mode detonate}
+	}
+	{throw
+		{range 27}
+		{startAngle 40}
+		{spreading 3.5}
+	}
+	; F ladder, blast rework 2026-11-30 (owner: "Begin implementing the now current version of the blast rework";
+	; F-long chosen, owner "A"): flat 0.006 to the core edge c 1.96 m, linear to 0 at 8.99 m.
+	; human.inc reads the kill chance from the energy (one shared table). Round M24 stick.
+	; Listed first so its blast_hit comes before the strong layers of the same burst [I].
+	{damage blastwave
+		{energy 0.006}
+		{area 1.96 8.99}
+	}
+	{damage add blastwave
+		{energy 1.3} ; kg
+		{area 2 4.5}
+	}
+	{damage add blastwave
+		{energy 0.5}
+		{area 3.5 8.5}
+	}
+	{inventory {size 2 1}}
+	{entity "grenade_m24"}
+}

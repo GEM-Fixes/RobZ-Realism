@@ -25,13 +25,15 @@
 	{parameters "fg"
 		{range 180 180}
 	}
-	{parameters "canister"	; Soviet Shch-350, 76 mm (549 lead balls), design C: the shell is a real bullet, its tail spawns the ring carrier (canister build 2026-11-29)
-		("scale_canister" real_m(300))	; range 95 m = 45 + 300 / 6 (range_scale group canister; real effective range 300 m) 2026-11-29
-		{speed 550}	; assumed 550 m/s, MV not documented (study 9.1) [I] 2026-11-29
-		{healthDamage 500}	; the man the shell itself strikes dies 2026-11-29
-		{projectileDamage 3}	; pierce at the muzzle, mm (study 9.3) 2026-11-29
-		{projectileDamageTable {0 3} {16 2} {32 1}}	; study 9.3 real 0 / 50 / 100 m x k 0.3167 (game m per real m) 2026-11-29
-		{bullet_view "howitzer_shell" {tail "canister_tail_76" "basis"}}	; the tail fx emits canister_carrier_76 2026-11-29
-	}
+	; canister block removed: owner 32.2 "drop the zis then" 2026-11-29; no canister for the ZiS-3; F-32, F-34, ZiS-5 and L-11 keep bullet76 rus canister (notes/robz-canister-speed-research.md sec 4)
 	("accuracy_medium_10m_he")
+	{parameters "shrapnel"	; Sh-354, fixed time fuze: bursts at 89.17 m game, zone ends at 180 m = HE range 180 - nothing raised (shrapnel build 2026-11-29).
+		{range 180 180}	; = this gun's HE {parameters "fg"} range: no range raised 2026-11-29
+		{speed 680}	; = this gun's HE speed 2026-11-29
+		{gravity 1.5}	; = this gun's HE gravity (range_short); was 10, a shrapnel build error fixed 2026-11-29 (KT-28 follow-up); the carrier keeps this arc
+		{healthDamage 500}	; the man the head itself strikes dies, as the canister round 2026-11-29
+		{projectileDamage 3}	; head pierce, mm: the 76 mm canister ball pierce (owner S8 "use the penetration you made for the canister balls") 2026-11-29
+		{projectileDamageTable {0 3} {16 2} {32 1}}	; as the 76 mm canister block (study 9.3 real 0 / 50 / 100 m x k) 2026-11-29
+		{bullet_view "howitzer_shell" {tail "shrapnel_tail_76" "basis"}}	; the tail fx emits shrapnel_carrier_76 2026-11-29
+	}
 }
