@@ -116,7 +116,7 @@
 		{exception "150mm_sig33a" {why "file range 280 vs group 315"}}
 		{exception "150mm_type38_2" {why "range 290 = 1/24.8 (a 7.2 km howitzer): file range 290 vs group 480 [I]"}}
 		{exception "75mm_leig18_2" {why "range 1/14.2 vs class median 1/16.8"}}
-		{exception "skoda_75mm_gebirgskanone_2" {why "owner 2026-11-30 54.3: speed_lowarc 0.33 x 349 = 115.17 m/s, gravity 5.4029 for range 250, direct aim kept; not on the group speed 1 x MV [T aim]"}}
+		{exception "skoda_75mm_gebirgskanone_2" {why "copied leIG 18 barrage block: range 250 (real 349 m/s, 7-8.25 km), group 465 [I copy]; speed 349 and gravity 49.6134 by the group rule (owner 2026-11-30, the 54.3 slow-down of one day is taken back)"}}
 	}
 
 	; crew mortars on the heavy line: 226.5 m + 12.33 m per real km

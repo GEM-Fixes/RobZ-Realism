@@ -203,6 +203,15 @@ not run in the game [T]. Record: E:\arsenal-tmp\wave12\shells\shells.records.md;
 notes/robz-shell-burst-audit.md section 6; changes54.tsv, held54.tsv, patch54.js, orig\ in
 E:\arsenal-tmp\wave12\shells\.
 23 places in 11 files under resource/set/, CRLF kept; every changed line carries `; 2026-11-30 owner: "54.x ..."`.
+
+Changed later the same day (the Skoda rows and remarks below show the state before this):
+- Skoda mountain gun, taken back the same day. Owner, asked why the barrage speed changed, then:
+  "Whatever the skoda should actually be". The 54.3 slow-down was Claude's suggestion and took the gun off the
+  infantry-gun rule of 2026-11-28 (speed 1 x real muzzle velocity, gravity fitted). Arty mode
+  (skoda_75mm_gebirgskanone_2) is back at speed 349, gravity 49.6134, range 250. Direct mode
+  (skoda_75mm_gebirgskanone): HE speed 380 -> 349 (380 was a leIG 18 copy; the real muzzle velocity is 349), gravity
+  fg 10 -> 8.434972 and wp 4 -> 3.373988 so the longest range is kept; AP and HEAT speeds unchanged (no real figure
+  in the notes). The rule file exception text says so. Not run in the game [T].
 Notes changed: robz-script-alerts.md (alert robz_ap_steel_blast_smoke_round), robz-shell-burst-audit.md section 6.
 
 ### 54.1: bouncing rounds burst once where they land

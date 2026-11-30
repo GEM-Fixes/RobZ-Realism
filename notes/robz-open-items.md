@@ -104,8 +104,8 @@ keep their numbers. New set numbers:
   Set 53 Ammo rename list: written, 37 files; 39 main guns, nebel41, pak44 held (closed)
   Set 54 Shells: written to 11 files, 54.4 as pierce only, not run in the game (Q-75)
   Set 56 Odd damage models: written to 9 defs, not run in the game (Q-77)
-  Set 57 Damage model left-overs: as423, mine-roller drums, dshk_stank barrel (open: Q-78)
-  Set 58 Shell left-overs: spall blast on pierce only, Skoda barrage speed (open: Q-79)
+  Set 57 Damage model left-overs: answered, job running (Q-78)
+  Set 58 Shell left-overs: closed (58.1 a; 58.2 Skoda back on its rule, 349 m/s) (Q-79)
 
 ### 1.1 Asked, no answer yet
 
@@ -626,6 +626,29 @@ Q-79  Set 58, left-overs of the shell job (asked 2026-11-30):
             it was copied from flies at 210 m/s. a  keep 115 (Claude's pick, the report
             was shells too fast); b  same as the leIG 18 (210, gravity refitted, same
             range).
+      Answered 2026-11-30, one message for Sets 57 and 58:
+      "57.1 adjust it properly either direction / 57.2 add realistic shears and thicknesses
+      to that and the t34m / 57.3 a / 58.1 a / 58.2 why was the barrage speed changed /
+      Commit and push all".
+      57.1: find out what as423 body4 really covers and set it up correctly whichever way.
+      57.2: Claude's reading, recorded as such: "shears" = the roller gear can break off
+      realistically (a part that breaks), plus real steel thicknesses, on the Sherman
+      mine-roller family and the T-34 with mine rollers. Told to the owner as a reading.
+      57.3 a: dshk_stank barrel gets the value of the mod's other heavy MG stands.
+      Job for 57.1 to 57.3 started 2026-11-30 (writes to the mod).
+      58.1 a: the AP blast on steel stays "only when the round goes through". Closed.
+      58.2: the owner asks why. Answer given 2026-11-30: it was Claude's suggestion in
+      54.3 (the shell audit listed the Skoda barrage mode as an outlier and the owner
+      answered "as suggested"). On re-reading the range rules, 349 m/s was the group rule
+      of 2026-11-28 (infantry guns in barrage mode: speed 1 x real muzzle velocity,
+      gravity fitted); the suggestion took the gun off that rule. Claude's pick is now:
+      back to 349 with gravity 49.6134. OPEN until the owner answers (keep 115 / back to
+      349 / 210 as the leIG 18).
+      Answered 2026-11-30: "Whatever the skoda should actually be". Written the same day,
+      not run in the game: arty mode back to speed 349, gravity 49.6134 (the group rule);
+      direct mode HE 380 -> 349 with gravity fg 10 -> 8.434972, wp 4 -> 3.373988 (same
+      range). The direct mode part is Claude's reading of "the skoda" as the whole gun.
+      Rule file exception text updated; BALANCE 0zzl and CHANGES carry the note. CLOSED.
 ----------------------------------------------------------------------------------------------------------------
 
 ## 2. Decided, not built yet
@@ -2239,6 +2262,20 @@ N-54  Owner 2026-11-30: "Batch some models have weird damage models like the gaz
         volume off; that the wheels then break and show broken.
       - Not done: marder_3m / marder_3m_ss gave no model; MG armour-piercing rounds
         against the 10 mm GAZ engine not checked. Asked as Set 56 (Q-77).
+N-55  Owner 2026-11-30: "the old robz damage script system was not setup to handle rifle
+      caliber bullets, it specifically raised armor to prevent this. So that needs to be
+      realistically handled".
+      Claude's reading, recorded as such: the vehicle scripts treat a round that goes
+      through a volume as a shell, so thin and soft parts carry more plate than they
+      really had; the goal is real plate values plus scripts that give a rifle-calibre
+      bullet a realistic effect. Data and script only.
+      Consequence for work already done: values copied as "the mod's plate value" in
+      Set 56 (GAZ-AA pedestal 8 mm, Sd.Kfz. 251/16 flame shields 15 mm) and 57.3 follow
+      the raised values and are to be looked at again with the audit.
+      Job started 2026-11-30, LIST ONLY: what bullets do today (engine and scripts),
+      where armour was raised (table by unit), design options, a pilot on a copy for a
+      truck, a half-track and a shielded gun. Note to come:
+      notes/robz-small-arms-vs-armour.md. Questions to the owner follow the hand-back.
 ----------------------------------------------------------------------------------------------------------------
 
 ## 3. Built, not run in the game
@@ -2862,6 +2899,10 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
             close-up working views of the first batches (E:/arsenal-tmp/wave8/boxes/*/look); Claude's
             choice, told to the owner. Commit and push of the RobZ repo: Claude read "commit and push"
             as the RobZ repo only; the tools repo is not committed.
+2026-11-30  Owner: "Remove the windows hidden attribute." Done: 796 files and folders in the mod tree
+            carried it (a block of half-track and armoured car folders, shell.def), not only
+            panhard_rom.def; all cleared. List: E:/arsenal-tmp/wave13/hidden-list-20261130.txt. The
+            tool undo folders were left alone. Git does not track the attribute.
 2026-11-30  Fourth records merge back, two passes: BALANCE topics 0zzg (sheet fixes), 0zzh (armour
             splits), 0zzi (tail fix T-49), 0zzj (accuracy on the move), 0zzk (resupply), 0zzl (shells,
             Set 54), 0zzm (damage models, Set 56), 0zzn (blast F-long, test range only); CHANGES has a

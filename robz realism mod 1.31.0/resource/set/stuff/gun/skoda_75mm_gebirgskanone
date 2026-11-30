@@ -6,7 +6,7 @@
 
 	{rechargeTime 8}
 	("caliber_medium")
-	("speed_all" speed(380) apcr(380) fg(380) heat(304))
+	("speed_all" speed(380) apcr(380) fg(349) heat(304))	; 2026-11-30 owner: "Whatever the skoda should actually be": HE 1 x real MV 349, was fg(380) (a leIG 18 copy)
 	{projectileDamage 52}
 	("damage" a(52) b(48) c(44) d(40) e(37))
 	{parameters "heat"
@@ -22,8 +22,8 @@
 		("damage_heat" damage(115) max(180))
 	}
 	("accuracy_lighthowitzer_m8")
-	; 2026-11-30 owner: "54.3 as suggested": keeps fg 380 / 10 and wp 380 / 4 as before; the 75mm_kwk37 refit must not reach it
-	{parameters "fg"	{gravity 10}}
-	{parameters "wp"	{gravity 4}}
+	; 2026-11-30 owner: "Whatever the skoda should actually be": gravity x (349 / 380)^2, rounded down, so the 45 deg range stays; was fg 10, wp 4
+	{parameters "fg"	{gravity 8.434972}}
+	{parameters "wp"	{gravity 3.373988}}
 }
 

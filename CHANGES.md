@@ -55,6 +55,13 @@ Every balance and gameplay value is listed in BALANCE.md. Nothing has been teste
 - 2026-11-30, tool file read by no game exe: resource/properties/robz/range_scale.rules.inc line 119, the why-text of
   the infantry_gun exception for skoda_75mm_gebirgskanone_2 now states the owner 54.3 change (speed_lowarc 115.17 m/s,
   gravity 5.4029, range 250, direct aim kept).
+- Skoda mountain gun, taken back the same day. Owner, asked why the barrage speed changed, then:
+  "Whatever the skoda should actually be". The 54.3 slow-down was Claude's suggestion and took the gun off the
+  infantry-gun rule of 2026-11-28 (speed 1 x real muzzle velocity, gravity fitted). Arty mode
+  (skoda_75mm_gebirgskanone_2) is back at speed 349, gravity 49.6134, range 250. Direct mode
+  (skoda_75mm_gebirgskanone): HE speed 380 -> 349 (380 was a leIG 18 copy; the real muzzle velocity is 349), gravity
+  fg 10 -> 8.434972 and wp 4 -> 3.373988 so the longest range is kept; AP and HEAT speeds unchanged (no real figure
+  in the notes). The rule file exception text says so. Not run in the game [T].
 - Details: BALANCE.md topic 0zzl.
 
 ## Resupply: missing ammo, captured ammo, limits (2026-11-30, loose tree only, not run in the game)

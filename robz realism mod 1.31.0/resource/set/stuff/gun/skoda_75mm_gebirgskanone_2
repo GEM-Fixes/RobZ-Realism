@@ -11,8 +11,8 @@
 	; DIRECT 2026-11-28 (owner: adaptive aim -> direct, group infantry_gun): was adaptive {range 250 250}, speed 210 (unused), gravity 6. Undo tag howdirect-20261128
 	{aimtype direct}
 	{range 250 250}
-	("speed_lowarc" mps(349))	; 2026-11-30 owner: "54.3 as suggested": 0.33 x real MV 349 = 115.17 as the other indirect modes; was {speed 349}
-	{gravity 5.40290}	; 2026-11-30 owner: "54.3 as suggested": fitted, range 250 m reached at 45 deg at 115.17 m/s; was 49.6134
+	{speed 349}	; 2026-11-30 owner: "Whatever the skoda should actually be": back to 1 x real MV 349 m/s, the infantry-gun rule of 2026-11-28; was speed_lowarc 115.17 (54.3) for one day
+	{gravity 49.6134}	; 2026-11-30 owner: "Whatever the skoda should actually be": fitted, range 250 m reached at 45 deg at 349 m/s (9.82); was 5.40290 (54.3) for one day
 	("zeroing_6")
 }
 
