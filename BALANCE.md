@@ -15,6 +15,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 
 ## Topics (newest first)
 
+0zzo. Damage model left-overs (Set 57): AS.42 engine deck, mine rollers that can break, DShK barrel (2026-11-30)
 0zzn. Blast rework F-long: built in the blast test range sub-mod only, no RobZ mod data changed (2026-11-30)
 0zzm. Damage model fixes on nine vehicles: dead volumes, unbreakable wheels, engines, 0 mm shields (2026-11-30)
 0zzl. Shells (Set 54): bouncing rounds burst once, HE speed outliers, AP spall blast only on pierce (2026-11-30)
@@ -74,6 +75,49 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzo. Damage model left-overs (Set 57): AS.42 engine deck, mine rollers that can break, DShK barrel
+
+Owner, 2026-11-30: "57.1 adjust it properly either direction / 57.2 add realistic shears and thicknesses to that and
+the t34m / 57.3 a". Status: loose tree only, not run in the game [T]. Record:
+E:\arsenal-tmp\wave13\set57\set57.records.md (changes57.tsv, held57.tsv, patch57.js); note
+notes/robz-damage-model-audit.md section 11. 7 game files, CRLF kept, dated owner comments on every change.
+"Shears" was read as "the roller gear can break off"; that reading is Claude's [I].
+
+| Unit                               | Volume            | Before                   | Now                              |
+|------------------------------------|-------------------|--------------------------|----------------------------------|
+| as423 (AS.42)                      | body4             | 15 mm, part engine       | 15 mm, part body                 |
+| m4a3m, m4a3m_eng, m4a3m_eng_single | wheel (stopped)   | 1500 mm, no part         | 76 mm, part roller               |
+| m4a3m, m4a3m_eng, m4a3m_eng_single | wheel_work        | 150 mm, no part          | 76 mm, part roller               |
+| t34m, t34m_single (t34m_body.inc)  | roller            | 150 mm, no part          | 30 mm, part roller               |
+| dshk_stank                         | barrel            | 0 mm, no part            | 7 mm, part gun                   |
+
+- AS.42: body4 is the engine deck plate (its box matches the drawn engine deck). A shot through the deck no longer
+  breaks the engine by itself; the engine breaks when the round goes on into the engine box below. The real deck
+  thickness is not settled (sources give 3, 8.5 and 17 mm); 15 mm, the hull value of this unit, is kept [I].
+- Mine rollers: new part "roller" (repair time 30 s [I]). It breaks on a hit that goes through a drum, or by blast
+  wear: a blast of energy 2 or more on a drum breaks the roller 1 time in 10 [I]. Broken: the drums vanish, their
+  volumes are off, a repair puts them back. Script in tank.inc block "mine_exploder"; tag robz_roller_off, no new
+  flag; alerts robz_roller_hit_while_off, robz_roller_double_break, robz_roller_repair_untracked.
+  Thickness: Sherman T1E3 discs 76 mm (3 inch, seen only as a search snippet [I]); T-34 PT-3 discs 30 mm (estimate
+  from the 4.8 t weight and the drum in the model [I]).
+- DShK stand: every machine gun stand with a gun volume uses 7 mm (Breda M31, Browning M2 tripod, Maxim, Vickers,
+  Maxim 1910/30, Browning .30).
+
+### Held
+- A broken roller still sets mines off at once on contact: the engine reads the unit's fixed props; engine work.
+- Roller push arms stay 15 mm with no part (no figure found). No broken-roller look, no PT-3 frame volume: model work.
+- One thickness for all faces of a drum [I].
+
+### Needs a game run [T]
+- AS.42: a deck hit reaches the engine only through the engine box.
+- Rollers: a hit that goes through breaks the part; the wear odds; drums vanish and come back on repair; watch
+  game.log for ROBZ-ALERT robz_roller_*.
+- DShK: the gun breaks when the barrel is pierced.
+
+### Open
+- The 7 mm, 15 mm and similar thin values are among those the owner says were raised to keep rifle bullets out
+  (open items N-55); they are looked at again with the small-arms audit.
 
 ## 0zzn. Blast rework F-long: built in the blast test range sub-mod only (no RobZ mod data changed)
 

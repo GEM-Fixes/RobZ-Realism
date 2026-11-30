@@ -104,7 +104,7 @@ keep their numbers. New set numbers:
   Set 53 Ammo rename list: written, 37 files; 39 main guns, nebel41, pak44 held (closed)
   Set 54 Shells: written to 11 files, 54.4 as pierce only, not run in the game (Q-75)
   Set 56 Odd damage models: written to 9 defs, not run in the game (Q-77)
-  Set 57 Damage model left-overs: answered, job running (Q-78)
+  Set 57 Damage model left-overs: written to 7 files, not run in the game (Q-78)
   Set 58 Shell left-overs: closed (58.1 a; 58.2 Skoda back on its rule, 349 m/s) (Q-79)
 
 ### 1.1 Asked, no answer yet
@@ -636,6 +636,21 @@ Q-79  Set 58, left-overs of the shell job (asked 2026-11-30):
       mine-roller family and the T-34 with mine rollers. Told to the owner as a reading.
       57.3 a: dshk_stank barrel gets the value of the mod's other heavy MG stands.
       Job for 57.1 to 57.3 started 2026-11-30 (writes to the mod).
+      Job back 2026-11-30: WRITTEN, 7 game files, not run in the game. Claude read the
+      as423, dshk_stank and tank.inc diffs. Records: E:/arsenal-tmp/wave13/set57/
+      set57.records.md; BALANCE topic 0zzo; note section 11 in robz-damage-model-audit.md.
+      - 57.1: body4 is the engine deck plate -> part body (was engine), 15 mm kept. Real
+        deck thickness not settled (3 / 8.5 / 17 mm in sources) [I]; goes to N-55.
+      - 57.2: m4a3m, m4a3m_eng, m4a3m_eng_single drums 76 mm, t34m / t34m_single roller
+        30 mm, new part "roller"; breaks on a hit that goes through or by blast wear
+        (energy 2 or more, 1 in 10 [I][T]); drums vanish, repair puts them back. Three
+        alerts robz_roller_*. HELD: a broken roller still sets mines off at once (engine
+        reads fixed props; engine work); push arms; broken look (model work).
+      - 57.3: barrel 7 mm, part gun (all MG stands with a gun volume use 7 mm).
+      - Checker: 2447 -> 2443 rows; 3 new WHEEL_NO_TAG rows on the drums are false
+        positives.
+      - Defaults Claude kept without asking again: deck 15 mm, wear 1 in 10, broken roller
+        and mines held. The owner can change any of them.
       58.1 a: the AP blast on steel stays "only when the round goes through". Closed.
       58.2: the owner asks why. Answer given 2026-11-30: it was Claude's suggestion in
       54.3 (the shell audit listed the Skoda barrage mode as an outlier and the owner

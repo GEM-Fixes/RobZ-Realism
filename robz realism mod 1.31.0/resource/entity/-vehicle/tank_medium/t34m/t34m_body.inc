@@ -42,8 +42,15 @@
 {volume "engine"
 	{thickness 10}
 }
+; 2026-11-30 owner: "57.2 add realistic shears and thicknesses to that and the t34m" - PT-3 roller discs: was 150 mm with no part; now 30 mm
+; (estimate [I]: PT-3 weighs 4.8 t, two groups of discs, disc 1.26 m across in this model) and part roller
 {volume "roller"
-	{thickness 150}
+	{thickness 30}
+	{component "roller"}
+}
+; 2026-11-30 owner: "57.2 add realistic shears and thicknesses to that and the t34m" - the roller part (repair 30 s [I]); tank.inc mine_exploder hides the drum while broken
+{component "roller"
+	{RepairTime 30}
 }
 ; --- end Godny hitbox armor ---
 {boarder

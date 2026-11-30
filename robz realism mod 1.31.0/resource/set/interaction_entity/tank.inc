@@ -2567,6 +2567,12 @@
 }
 
 {"mine_exploder"
+	; 2026-11-30 owner: "57.2 add realistic shears and thicknesses to that and the t34m"
+	;   Part "roller" (defs: m4a3m, m4a3m_eng, m4a3m_eng_single volumes wheel / wheel_work; t34m_body.inc volume
+	;   roller). It breaks on a piercing hit (engine, eBullet.cpp:895-905) or by blast wear (robz_roller_wear below).
+	;   While broken: tag robz_roller_off (a tag, no flag), drums hidden, drum volumes off, so a mine is met by the
+	;   tracks or hull instead. The mine_exploder props stay (mines still go off at once on contact). A repair of the
+	;   part puts the drums back. Notes: E:/RobZ Realism/notes/robz-damage-model-audit.md, Set 57.
 	{on spawn
 		{bone hide "wheel_work"}
 		{add_view "dustrun_sand_big"	"wheel_work_dust"	"FXWheel_Work1"}
@@ -2575,25 +2581,79 @@
 		{ani_play "wheel_stop"}
 	}
 	{on move on
-		{bone hide "wheel"}
-		{bone show "wheel_work"}
-		{view start "wheel_work_dust"}
-		{volumes "wheel_work" enable all}
-		{volumes "wheel" disable all}
+		{if not tagged "robz_roller_off"	; 2026-11-30 owner 57.2: no drum swap while the roller is off
+			{bone hide "wheel"}
+			{bone show "wheel_work"}
+			{view start "wheel_work_dust"}
+			{volumes "wheel_work" enable all}
+			{volumes "wheel" disable all}
+		}
 	}
 	{on move off
-		{bone hide "wheel_work"}
-		{bone show "wheel"}
-		{ani_play "wheel_stop"}
-		{view pause "wheel_work_dust"}
-		{volumes "wheel_work" disable all}
-		{volumes "wheel" enable all}
+		{if not tagged "robz_roller_off"	; 2026-11-30 owner 57.2: no drum swap while the roller is off
+			{bone hide "wheel_work"}
+			{bone show "wheel"}
+			{ani_play "wheel_stop"}
+			{view pause "wheel_work_dust"}
+			{volumes "wheel_work" disable all}
+			{volumes "wheel" enable all}
+		}
 	}
 	{on blast overload
 		{if not volume "wheel_work"
 			{inherited}
 			else
 			{ani_play "explosion"}
+		}
+		; 2026-11-30 owner 57.2: blast wear on any roller volume (the blast reaches the drum, not the hull)
+		{if component "roller"
+			{call "robz_roller_wear"}
+		}
+	}
+	; 2026-11-30 owner 57.2: robz_roller_wear. A blast of energy 2 or more on the roller breaks it 1 time in 10
+	;   (a roller lasted several anti-tank mine blasts before its discs were changed) [I] [T].
+	; ALERT robz_roller_hit_while_off (2026-11-30): a blast reached a roller volume while the roller is off; the
+	;   break handler turns those volumes off, so this should never run. Costs one tag test per roller blast.
+	{on "robz_roller_wear"
+		{if tagged "robz_roller_off"
+			{con "ROBZ-ALERT robz_roller_hit_while_off: a blast reached a roller volume while the roller is off, in tank.inc mine_exploder robz_roller_wear"}
+			else min_energy 2
+			{if rand 0.1
+				{components "roller" break}
+			}
+		}
+	}
+	; 2026-11-30 owner 57.2: roller broken: drums hidden, drum volumes off (both Sherman drums, the T-34 roller).
+	; ALERT robz_roller_double_break (2026-11-30): the roller part broke while robz_roller_off was still set: a
+	;   repair did not clear the tag, or the engine broke a broken part again. Costs one tag test per roller break.
+	{on break
+		{if component "roller"
+			{if tagged "robz_roller_off"
+				{con "ROBZ-ALERT robz_roller_double_break: the roller part broke while robz_roller_off was set, in tank.inc mine_exploder on break"}
+			}
+			{tags add "robz_roller_off"}
+			{bone hide "wheel"}
+			{bone hide "wheel_work"}
+			{bone hide "wheelroller"}
+			{view pause "wheel_work_dust"}
+			{volumes "wheel" disable all}
+			{volumes "wheel_work" disable all}
+			{volumes "roller" disable all}
+		}
+	}
+	; 2026-11-30 owner 57.2: roller repaired: stopped drum back (the next move swaps to the working drum).
+	; ALERT robz_roller_repair_untracked (2026-11-30): the roller part was repaired but robz_roller_off was not set:
+	;   the part broke by a path that skipped the break handler. Costs one tag test per roller repair.
+	{on repair
+		{if component "roller"
+			{if not tagged "robz_roller_off"
+				{con "ROBZ-ALERT robz_roller_repair_untracked: the roller part was repaired but robz_roller_off was not set, in tank.inc mine_exploder on repair"}
+			}
+			{tags remove "robz_roller_off"}
+			{bone show "wheel"}
+			{bone show "wheelroller"}
+			{volumes "wheel" enable all}
+			{volumes "roller" enable all}
 		}
 	}
 }

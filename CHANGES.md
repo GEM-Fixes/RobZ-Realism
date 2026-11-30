@@ -7,6 +7,18 @@ This file is a short summary of all work on RobZ Realism 1.31.0 since the import
 Baseline: the imported mod (git "Start (part N/28)"). Covered: 2026-11-16 to 2026-11-19, up to commit 2566d233a, plus the not yet committed work of 2026-11-19 evening (small shovel for every breed, 60 mm call-in price).
 Every balance and gameplay value is listed in BALANCE.md. Nothing has been tested in the game yet.
 
+## Damage model left-overs: AS.42 deck, mine rollers, DShK barrel (2026-11-30, loose tree only, not run in the game)
+- Owner: "57.1 adjust it properly either direction / 57.2 add realistic shears and thicknesses to that and the t34m /
+  57.3 a". 7 game files. [T]
+- as423: the engine deck plate body4 belongs to the body (was the engine); a deck hit no longer breaks the engine by
+  itself.
+- Mine rollers (m4a3m, m4a3m_eng, m4a3m_eng_single, t34m, t34m_single): drums get real thickness (Sherman 76 mm,
+  T-34 30 mm; were 1500 / 150 mm) and a part "roller" that breaks by a hit that goes through or by blast wear (1 in
+  10 per strong blast); broken drums vanish, a repair puts them back. tank.inc block "mine_exploder"; three new
+  alerts robz_roller_*. A broken roller still sets mines off (engine side, held).
+- dshk_stank: barrel 0 mm -> 7 mm, part gun, as the other machine gun stands.
+- Details: BALANCE.md topic 0zzo.
+
 ## Armour sheet pictures in the repo (2026-11-30, reference only, no game file)
 - Owner: "Put all the armor split images you generated in a the high level folder if the robz repo."
 - New folder armour-sheets at the repo root: 164 pictures of the armour volumes and plate values on the tank

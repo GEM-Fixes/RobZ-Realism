@@ -62,7 +62,11 @@
 	{bone "turret"
 		{speed 0.003}
 	}
+	; 2026-11-30 owner: "57.3 a" - was 0 mm with no part. 7 mm and part gun, the gun volume value of the other
+	; machine gun stands (cannon_armor.ext setting gun of armor_medium: 7 mm; bredaM31, maxim, vickers_mgun, browning_m2hb)
 	{Volume "barrel"
+		{thickness 7}
+		{component "gun"}
 	}
 	{Volume "body"
 	}

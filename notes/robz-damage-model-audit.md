@@ -372,3 +372,42 @@ fuel volume; move or shorten the gun cylinders above; add the engine, wheel 3, h
 | np_sdkfz251_16: the engine loads the btr copy of the def, not the car copy                           | [I]     |
 | Breda mgun is mostly outside the drawn mesh (mesh-box geometry)                                      | [I]     |
 | VIEW_PART_MISMATCH rows: the broken look shows on a different part than the one hit                  | [I]     |
+
+
+## 11. Set 57, written 2026-11-30
+
+Owner answers: "57.1 adjust it properly either direction", "57.2 add realistic shears and thicknesses to that and
+the t34m", "57.3 a". Seven game files written by E:\arsenal-tmp\wave13\set57\tools\patch57.js (latin1, CRLF, exact
+replace, each anchor once, second run changes nothing; git ls-files --eol w/crlf for all seven). Originals:
+E:\arsenal-tmp\wave13\set57\orig\. Records: set57.records.md, changes57.tsv, held57.tsv (same folder). Not run in
+the game.
+
+| Answer | File                                   | Change                                                            |
+| ------ | -------------------------------------- | ----------------------------------------------------------------- |
+| 57.1   | car/as423/as423.def                    | body4 component engine -> body, 15 mm kept. body4 fills the box   |
+|        |                                        | of engine.ply (the engine deck) above the engine box: a hull      |
+|        |                                        | plate, as on sdkfz222/223, ha-to, jagdpanzer_iv [V]               |
+| 57.2   | tank_medium/m4a3m/m4a3m, _eng,         | wheel_work 150 -> 76 mm, wheel 1500 -> 76 mm, both part roller;   |
+|        | _eng_single .def                       | new part roller (RepairTime 30). T1E3 disc 3 in [I]               |
+| 57.2   | tank_medium/t34m/t34m_body.inc         | roller 150 -> 30 mm, part roller; new part roller. PT-3 disc      |
+|        |                                        | estimate from its 4.8 t weight [I]                                |
+| 57.2   | set/interaction_entity/tank.inc        | block mine_exploder: blast wear (energy 2+, 1 in 10 breaks the    |
+|        |                                        | roller) [I]; roller broken = tag robz_roller_off, drums hidden,   |
+|        |                                        | drum volumes off; repair puts them back; 3 alerts (robz_roller_*) |
+| 57.3   | cannon/dshk_stank/dshk_stank.def       | barrel 0 -> 7 mm, part gun: the 7 mm gun volume of the other MG   |
+|        |                                        | stands (armor_medium gun area; bredaM31, browning_m2hb, maxim)    |
+
+Held (held57.tsv): a broken roller still sets mines off at once (mine_effector reads the fixed description props,
+eIA_If.cpp:463-478, engine work); push arm thickness (no figure); no broken roller mesh and no PT-3 frame volume
+(model work); one thickness for all sides of the drums; the as423 deck figure (sources say 3, 8.5 or 17 mm).
+
+dmgcheck before and after (whole tree, 636 units): 2447 -> 2443 rows. Gone 9: as423 WRONG_PART body4 (sev 4),
+dshk_stank ZERO_PLATE and VOL_NO_PART barrel (sev 4, 1), m4a3m family VOL_NO_PART wheel / wheel_work (6, sev 3).
+New 5: WHEEL_NO_TAG wheel_work on the three m4a3m defs (sev 2, checker false positive: a tank drum, and a "wheel"
+tag would make the move off swap turn the working drum on), VIEW_PART_MISMATCH as423 body4 and dshk_stank barrel
+(sev 1, bone ID= in the mdl). ialint: no finding in the new block, flag table 120 of 128 as before.
+
+Open [I] and [T]: deck hits now reach the engine only through the engine box [T]; a piercing hit on a roller volume
+breaks part roller and fires {on break} [I] [T]; blast energy 2 is about an anti-tank mine on the drum [I] [T];
+{bone hide} of a bone the unit lacks is harmless (the old spawn line already did it on t34m) [I]; the repair crew
+reaches a roller whose volumes are off (eRepair.cpp:267-298 picks the volume without testing its ables) [I] [T].

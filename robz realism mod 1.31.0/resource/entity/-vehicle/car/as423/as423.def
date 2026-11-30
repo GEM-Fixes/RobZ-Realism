@@ -12,9 +12,12 @@
 	("vol_body_plate_lower" name(body1) mm(15))
 	("vol_body_plate_lower" name(body2) mm(15))
 	("vol_body_plate_lower" name(body3) mm(15))
+	; 2026-11-30 owner: "57.1 adjust it properly either direction" - body4 is the engine deck plate (it fills the engine.ply
+	; mesh box), a hull plate: part body, was component engine (every piercing deck hit broke the engine at once).
+	; The engine box under it still breaks the engine (car.inc engine branch). 15 mm kept, the hull value of this unit.
 	{volume "body4"
 		{tags "body"}
-		{component "engine"}
+		{component "body"}
 		{thickness 15		}
 	}
 	("wheel" args "wheelright1")
