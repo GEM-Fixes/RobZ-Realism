@@ -3168,8 +3168,15 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
             lint (tools/milint) has no finding for the test mission. Owner: "Just set it up for the editor".
             Done 13:23: the fixed test range copied to the game's mods folder (2 files, then no difference
             left), as64_ed.exe started from the game folder with the mod list RobZ, then the test range.
-            NOT yet seen: the mission loading after the fix [T]; whether a mine placed as a plain entity is
-            armed and belongs to nobody [T] (test 9 or 10 may need it laid by hand in the editor).
+            Seen 13:25 in log/game.log of the editor run [V by the log]: map and mission
+            single/robz_blast_test/blast_range loaded, no "unexpected token", no ROBZ-ALERT line; 981
+            entities, 162 actors (137 men, 25 vehicles and guns). NOT yet seen: any test run; whether a mine
+            placed as a plain entity is armed and belongs to nobody [T] (test 9 or 10 may need it laid by
+            hand in the editor). Two kinds of lines in that log are open, cause not traced:
+            a  32 x Volume "<name>" of <unit>[raw] names bone "", which its model lacks: the volume is left
+               out (e.g. "crew" of pz4h, "body" of sdkfz222, "shield" of blitz3_6, "wheelright" of pak36).
+               To check: which file names these volumes, and whether a plate value of today is lost by it.
+            b  5 x Unknown props : "emit_on_sink blast_check" (universal_carrier, pz2f, pz4h, pz6e, 203b4).
             Also in the crash run's log, not looked into: media file
             /sound/mission/single/robz_blast_test/blast_range/story not found (a missing story sound, most
             likely harmless) [I]. Scratch: E:/arsenal-tmp/wave15/deploy/minefix.js, miscan.js, milint.txt.
