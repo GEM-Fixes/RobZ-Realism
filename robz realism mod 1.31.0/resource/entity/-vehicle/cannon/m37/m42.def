@@ -5,6 +5,8 @@
 
 	; --- end Godny hitbox armor ---
 	("armor_light")
+	; 2026-11-30 owner: "59.7 a": shield (area shield*) 4 -> 7 mm, 45 mm M-42 shield 7 mm, thickened from 4.5 (Wikipedia, 45 mm M1942 M-42 article) [I]
+	{armor {setting "shield" {thickness 7}}}
 
 	("wheel" args "wheelright")
 	("wheel" args "wheelleft")

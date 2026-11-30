@@ -23,6 +23,8 @@
 	{healthDamage 25}
 	{ProjectileDamage 3}
 	{ProjectileDamageClip 3}
-	{projectileDamageTable {12.5 3} {100 0}}
+	; 2026-11-30 owner: "59.4 a, also do all small arms bullet penetrations": pistol-calibre ball.
+	;   real mm at 10 / 500 / 1000 / 1500 / 2000 m, set at game 0 / 62.5 / 125 / 187.5 / 250 (gun/.presets:88-90), table end 100 kept; sources: notes/robz-small-arms-vs-armour.md 11.3. Was 12.5:3 100:0
+	{projectileDamageTable {0 2.5} {62.5 0.5} {100 0}}
 	("accuracy_pistol")
 }

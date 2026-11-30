@@ -139,7 +139,8 @@
 		{RepairTime 15}
 	}
 	{Volume "fuel"
-		{thickness 15}
+		; 2026-11-30 owner: "59.1 b": fuel tank 15 -> 1 mm, the fuel tank value of every other car (car.ext); 15 was a copy of the gun value
+		{thickness 1} ; fuel tank
 	}
 
 	{sensor

@@ -16,7 +16,7 @@ How to read it
 - Section 7  Closed (last items only; the full history is in BALANCE.md and CHANGES.md)
 
 Marks: [V] read in data or code, [I] inferred, [T] needs a game run. "rec" = Claude's recommendation.
-Last updated: 2026-11-29 (late evening).
+Last updated: 2026-11-30 (midday).
 
 ----------------------------------------------------------------------------------------------------------------
 
@@ -106,7 +106,11 @@ keep their numbers. New set numbers:
   Set 56 Odd damage models: written to 9 defs, not run in the game (Q-77)
   Set 57 Damage model left-overs: written to 7 files, not run in the game (Q-78)
   Set 58 Shell left-overs: closed (58.1 a; 58.2 Skoda back on its rule, 349 m/s) (Q-79)
-  Set 59 Rifle-calibre bullets against vehicles: 8 questions (open: Q-80)
+  Set 59 Rifle-calibre bullets against vehicles: answered, built, not run in the game (Q-80, T-50)
+  Set 60 Fire and open tops as built: answered, built, not run in the game (Q-81, T-51)
+  Set 61 Fire rule follow-ups: 3 questions (open: Q-82)
+  Set 62 Small arms against soft vehicles and shields: 10 questions (open: Q-83)
+  Set 63 Wear from small-arms fire, the plan: 5 questions (open: Q-84)
 
 ### 1.1 Asked, no answer yet
 
@@ -684,6 +688,123 @@ Q-80  Set 59, asked 2026-11-30: rifle-calibre bullets against vehicles (from the
       59.8  Values of Sets 56 / 57 that followed the raised plates (GAZ-AA pedestal 8 mm,
             Sd.Kfz. 251/16 flame shields 15 mm, DShK barrel 7 mm, AS.42 deck 15 mm):
             a  redo them with 59.1; b  keep.
+      Answered 2026-11-30:
+      "59.1 b / 59.2 plan a new wear system on top of the rng / 59.3 b /
+      59.4 a, also do all small arms bullet penetrations /
+      59.5 leave it dynamic now, add to notes / 59.6 a / 59.7 a / 59.8 a".
+      Readings by Claude, recorded as such:
+      - 59.2: a PLAN, not a build: a wear system for small-arms fire on soft vehicles
+        that sits on top of the chance rolls. Until it exists the interim is the calibre
+        gate of option B (rifle calibre adds no engine wear to truck bodies).
+      - 59.4: every small-arms penetration table (pistol to AT rifle) is set from real
+        figures, by the mod's own distance convention; no table or range gets longer.
+      - 59.5: tracks stay at 15 / 20 / 30 mm as they are now; noted here, no change.
+      Two jobs started 2026-11-30 (both write to the mod):
+      - scripts and bullets: bullet branch in car.inc / moto.inc / cannon.inc (engine
+        stop 10 in 100), all small-arms penetration tables, the wear plan as a new
+        section of notes/robz-small-arms-vs-armour.md.
+        Work files E:/arsenal-tmp/wave15/smallarms-scripts/.
+      - plates: real values on soft vehicles by part class, calibre gate, gun shields per
+        gun, MG tripods and stands 3 mm, the Set 56 / 57 values again.
+        Work files E:/arsenal-tmp/wave15/smallarms-plates/.
+      Both jobs back 2026-11-30 and reviewed by Claude: see T-50. What they left for the owner
+      is Set 62 (Q-83); the wear plan's questions are Set 63 (Q-84).
+Q-81  Set 60, asked 2026-11-30: fire and open tops as built (N-56). Claude's pick first.
+      60.1  Ammunition fire when a shell goes through hull or turret at a normal load is
+            now 68 in 100 and the vehicle is lost (old: 0 to 50 in 100 by shell size,
+            mostly 5 to 30). The figure is the plan's (real tanks burned 60 to
+            80 times in 100 when penetrated). a  keep; b  half of it until it has been
+            played; c  back to the old chances by shell size.
+      60.2  Small rounds (AT rifle, 20 mm, small APCR; old chance 1 to 5 in 100) use the
+            same 68 in 100 now. a  one quarter for them (17 in 100); b  the same as every
+            shell; c  their old chances.
+      60.3  Engine fire: every round through the engine has 25 in 100 (petrol), bullets
+            too; half of the fires spread and the vehicle is lost. a  bullets, AT rifles
+            and 20 mm get 10 in 100 (the figure of the old, never active table); b  the
+            same for all.
+      60.4  Nine open-top units have no "opened" marker and get no open-top rule (M10, M36,
+            M18, Achilles, Grille, M12 GMC, Bishop, ZSU-37, Crusader AA). a  add the marker
+            to their defs after checking what else it switches; b  wait for the unit tags
+            (W13); c  a name list in the script.
+      60.5  Stand-in for a badly hurt crew man: the whole vehicle is stunned 3 s.
+            a  report line only until crew injuries are built; b  keep the stun.
+      60.6  Pressure stun for a turned-out commander (30 in 100) or a man in the door
+            (50 in 100): the whole tank stops 2 to 3 s. a  stun only open-topped vehicles;
+            b  keep.
+      Answered 2026-11-30:
+      "60.1 is it realistic not to factor shell size/type/hit location? Should half it
+      for now / 60.2 c for now, note it / 60.3 a / 60.4 a / 60.5 b / 60.6 a".
+      - 60.1: answer given to the owner: hit location is in the rule (rack zones by hull
+        or turret face), coarse until the unit tags (W13) exist; shell size and type are
+        not in it, which is not realistic. Halved now (base 0.85 -> 0.425, 34 in 100 at a
+        normal load). A proposal for a size / type factor is being written (design only).
+      - 60.2: AT rifle, 20 mm and small APCR keep their old ammunition fire chances for
+        now. NOTED: to be looked at again with the size / type factor.
+      - 60.3 a: bullets, AT rifles and 20 mm: engine fire 10 in 100.
+      - 60.4 a: the "opened" marker goes onto the nine units after a check of what else
+        it switches.
+      - 60.5 b: the 3 s stun stand-in for a badly hurt man stays.
+      - 60.6 a: the pressure stun only on open-topped vehicles.
+      Job started 2026-11-30 (writes to the mod: tank.inc, tank/ folder, nine defs); it
+      also takes the tank-family part of the small-arms pilot (AI-only crew loss on a
+      worn plate, off for bullets). Work files E:/arsenal-tmp/wave15/set60/.
+      Job back 2026-11-30 and reviewed by Claude: see T-51. Follow-up questions: Set 61 (Q-82).
+Q-82  Set 61, asked 2026-11-30: fire rule follow-ups (from T-51). Claude's pick first.
+      61.1  Shell size and type in the ammunition fire chance. Today every shell that reaches
+            a loaded rack has the same chance (34 in 100 at a normal load). Proposal, not
+            built: multiply by a factor from the round, taken from the old table's own
+            weights, about: small shell 0.4, medium 0.5, big 0.7, the biggest and big HEAT
+            1.0; APCR half of the HE shell of its size, solid shot 0.8 of it.
+            a  build it with those weights; b  keep one chance for every shell;
+            c  build it, the owner gives the weights.
+      61.2  A burst inside an empty open vehicle sets the ammunition off 5 in 100; that roll
+            was not halved with the rest. a  halve it too (2.5 in 100); b  keep 5.
+      61.3  Bishop and ZSU-37 did not get the open-top marker: their unit files exist only in
+            the base game, so it needs a copy of each in the mod.
+            a  copy the two files into the mod with the marker; b  leave them closed.
+      Told, no question: a bullet through an armoured car keeps the old 5 in 100 fire chance
+      (review fix by Claude, same reading as 60.2 c; the job had left it at 34 in 100).
+Q-83  Set 62, asked 2026-11-30: small arms against soft vehicles and shields (from T-50).
+      Claude's pick first.
+      62.1  Distance scale of the small-arms penetration tables. Built on the gun scale the
+            mod uses for every cannon and already used for the .50 and DShK: real 500 m is
+            62.5 m in the game, real 1000 m is 125 m. MG 42 AP is now 13.5 mm close, 8 mm at
+            62 m, 4 mm at 125 m; rifle ball 6 mm close, 3 mm at 62 m. The owner's "4 mm at
+            400 m" (59.4 a) lies past the table's end at 150 m, and no table may get longer.
+            a  keep as built; b  squeeze the tables onto the small-arms range line (real
+            400 m = 112 m in the game), which makes bullets stronger at range than now.
+      62.2  MG 34 family, BESA, ZB 53 and MG 13 load an AP belt but have no AP table, so their
+            AP flies with ball values. a  give them the 7.92 AP table; b  leave.
+      62.3  One ball table per weapon class (rifle, MG, SMG, pistol), not per calibre:
+            a  keep until sourced figures per calibre exist; b  split by calibre now [I].
+      62.4  The DShK "ball" belt carries the incendiary tag: a  treat it as the standard
+            armour-piercing incendiary round, keep the tag; b  make it plain ball.
+      62.5  zgkw303f (truck class) kept its 20 mm body and engine: a  keep until the owner
+            says whether it is an armoured version; b  make it soft like the other trucks.
+      62.6  Sd.Kfz. 7 and Sd.Kfz. 8 tractors share their armour file with the armoured cars,
+            so they kept armoured values: a  give them their own soft values; b  leave.
+      62.7  Gun shields with no source found keep the old shared value (4 mm): a  keep;
+            b  4 to 6 mm by gun class [I].
+      62.8  Field-gun wheels and carriage bodies are 10 to 14 mm (real 3 to 5 mm):
+            a  set about 4 mm with a wear value so one hit does not break them; b  leave.
+      62.9  A motorcycle wheel breaks on the first round that passes it: a  let it take a few
+            hits; b  leave.
+      62.10 Jeep MG shields (5 mm) sit under their part's wear limit of 7 mm, so they wear
+            oddly: a  lower that limit to 3 mm; b  leave.
+      Held with the job's own choice, no question unless the owner wants one: MG mount takes
+      three 12.7 mm passes (not two); the main Sd.Kfz. 251/16 shield stays 15 mm; Steyr RSO,
+      Fiat 35 engineer truck, K50 tractor, guns and turrets on gun trucks, Maxson: untouched.
+Q-84  Set 63, asked 2026-11-30: wear from small-arms fire on soft vehicles, the plan
+      (notes/robz-small-arms-vs-armour.md section 12; plan only, owner "59.2 plan a new wear
+      system on top of the rng"). Claude's pick first.
+      63.1  Bullet passes that stop an engine for sure, on top of the 10 in 100 chance:
+            a  by calibre (rifle 5 passes, heavy MG 2); b  3 for all; c  5 for all.
+      63.2  Radiator as its own part (hit, then the engine overheats and stops after 60 s):
+            a  yes; b  no, part of the engine.
+      63.3  A riddled body: a  looks only; b  the vehicle gets slower at the last step.
+      63.4  Crew in the cab: a  bullets hit the seats as they do now; b  an extra chance per
+            pass.
+      63.5  Which vehicles first: a  trucks; b  trucks, cars and motorcycles together.
 ----------------------------------------------------------------------------------------------------------------
 
 ## 2. Decided, not built yet
@@ -714,7 +835,8 @@ N-04  Armour split: per-slot values first, model edits where one slot holds two 
       Rules for the build (owner 2026-11-29): Gates of Hell plate figures win; spaced plates are their own
       volumes; cast parts are entered as nominal x 0.8063 with a comment.
 N-05  Open-top exposure scale E0 to E4 with pressure and falling fragments.
-N-06  Fire by hit location and stowage, engine and electrical; explosion size from the live explosive total.
+N-06  Fire by hit location (where the ammunition is) and load, engine and electrical; explosion size from the
+      live explosive total. 2026-11-30 owner: no storage-type factor ("drop the whole dry vs wet stowage notion").
 N-07  Air bursts by chance in trees, no fuze model (A9.3).
 N-08  Re-boarding: anyone can re-board a tank that is not dead. Already what the game does; nothing to build.
 N-09  The no-roll HE seat kills and the after-penetration crew rows: wait for the injury system (N-01).
@@ -2354,6 +2476,27 @@ N-56  Safety stage 2, packages W9 (open tops and hatches) and W7 (fire). Owner 2
         carried" (W7) waits for W12, after the blast rework is in the main mod.
       Still not built after this job: W6, W11, W12, W13; W8 and W10 are in the blast test
       range only (N-50).
+      Job back 2026-11-30: WRITTEN, not run in the game. tank.inc (21 anchored changes),
+      NEW safety_open.inc (248 lines) and safety_fire.inc (425 lines), 14 alert rows, 46
+      new tags, no new flag (120 of 128). Records: E:/arsenal-tmp/wave14/safety79/
+      safety79.records.md; BALANCE topic 0zzp. Lint: 6 findings before and after.
+      Read by Claude: safety_open.inc whole, the head and pierce defines of safety_fire.inc,
+      the tank.inc diff; the restarted delay is real (eInteractionEntity.cpp:58-75).
+      - Wound stand-in (robz_open_wound): killed = the seat is killed; badly hurt = the
+        whole vehicle is stunned 3 s; lightly hurt = a report line only.
+      - Class fallback: armoured car HF FR, light SL SR HF, medium and heavy SL SR HF TB;
+        all dry, all petrol; references 250 / 250 / 300 / 360.
+      - Review fix by Claude (gate79.js): the ammunition and electrical fire rolls ran for
+        every round class, so a rifle bullet through an armoured car had 0.68 to burn it.
+        Now a class whose old chance was 0 (bullet, cumulative_charge) starts none.
+      - Settled by Claude, not asked: one set of fill references for hull and turret
+        (300 / 360; the turret rows used 290 / 340), as the plan A2.2 says.
+      - 9 alerts of the plan not written (cannot happen, static, or their feature is held);
+        listed in the alerts note.
+      - Held: blast sizes, load-sized explosion (W12), propellant fire, inside burst,
+        mortar x 2, Ferdinand x 2, nine open-top units with no "opened" marker.
+      - Old bug seen, not touched: the commander duck code uses "%mgun" outside a define.
+      Questions asked as Set 60 (Q-81).
 ----------------------------------------------------------------------------------------------------------------
 
 ## 3. Built, not run in the game
@@ -2853,6 +2996,54 @@ T-49  Carrier launch fault in the mod's canister and shrapnel rounds, found by t
       originals rate0fix_orig; the two generators (wave1/canister/build.js,
       wave7/shrapnel/build.js) are patched. Not yet in BALANCE / CHANGES. First game test of
       any canister or shrapnel round: one shot, watch for a freeze and where the carrier starts.
+T-50  Small arms against soft vehicles, built 2026-11-30 by two jobs (owner Set 59), not run in
+      the game. Checked by Claude: 113 changed mod files pure CRLF, braces as before, lint
+      findings unchanged in the changed scripts.
+      a  Scripts (car.inc, moto.inc): a bullet through an engine stops it 10 in 100 and it
+         can be repaired (was: 30 in 100 engine kill plus fire for every round; motorcycles:
+         nothing). An incendiary bullet also starts a fire 10 in 100. A worn-through fuel
+         tank burns 10 in 100 for ball and AP bullets (was 50), 50 for incendiary. Shells,
+         20 mm and AT rifles keep the old lines. Alert robz_smallarms_shell_tag.
+      b  Penetration tables: 27 tables in 25 weapon files set from real figures [I, secondary
+         sources] on the gun scale (real 500 m = 62.5 m). None longer; the carbine table is
+         shorter (150 -> 125). One value rose: Type 97 AT rifle at 250 m, 5 -> 9 mm (real).
+         Not changed, no figure found: .50 ball and the DShK belts. List: tables.tsv.
+      c  Plates, 64 files, 120 units, 651 volume rows: truck and car body 4 mm, engine 6 mm,
+         cabin 1.5 mm, wheels 2 mm; rifle-calibre rounds add no wear to a soft body (calibre
+         gate 12, Claude's interim until the wear plan is built); MG tripods and stands 3 mm
+         with three 12.7 mm passes of wear; gun shields per gun: Pak 36 5 mm, Pak 38 and
+         Pak 40 8 mm (two 4 mm plates as one), 53-K 4.5, M-42 7, ZiS-3 and ZiS-2 4.5 [I].
+         Sets 56 / 57 again: AS.42 deck 15 -> 4, GAZ-AA pedestal 8 -> 4, 251/16 flame shields
+         15 -> 8, DShK barrel kept 7. Tracks untouched (owner 59.5).
+      d  What it adds up to [I]: rifle ball passes a truck engine only at point blank, a body
+         to about 40 m, a cab to about 125 m; MG AP passes an engine to about 95 m. So trucks
+         lose crew and wheels to rifle fire, engines mostly to MG AP and heavy MGs. The
+         no-wear gate is on the body part only: a round that passes the 6 mm engine still
+         wears it.
+      e  Not sure: whether the round's tags can be read in the wear event ("stuff" inside
+         on break_armor); if not, the old fuel roll stays [T].
+      Work files: E:/arsenal-tmp/wave15/smallarms-scripts/ (scripts.records.md, changes.tsv,
+      tables.tsv), E:/arsenal-tmp/wave15/smallarms-plates/ (plates.records.md, changes.tsv,
+      changes-volumes.tsv). Note sections 11 and 12 of notes/robz-small-arms-vs-armour.md.
+      NOT yet in BALANCE.md / CHANGES.md. First game tests: note section 11.6.
+T-51  Fire and open tops, follow-up to Set 60, built 2026-11-30, not run in the game. Checked
+      by Claude: files, row table of the four class files, lint.
+      a  Ammunition fire halved: 0.425 x load share (8.5 / 21 / 34 / 42.5 in 100 by load);
+         the instant detonation 0.3 is not halved.
+      b  No storage-type factor any more (owner: "drop the whole dry vs wet stowage
+         notion ... Its about where the ammunition is"): three unit tags, a helper tag and
+         two alerts are gone from safety_fire.inc; 42 tags left (fire 26).
+      c  AT rifle, 20 mm, small APCR keep their old fire chances (60.2 c); so does the bullet
+         row of the armoured car, 5 in 100 (review fix by Claude; the job had 34 in 100).
+      d  Engine fire per engine pierce: 10 in 100 for bullets, AT rifles and 20 mm, 25 for
+         other rounds (petrol); diesel x 0.4 [I]; worn engine +5.
+      e  Open-top marker on 14 unit files (M10 x3, M36 x3, M18, Achilles x2, Grille, M12 x2,
+         Crusader AA x2); Bishop and ZSU-37 held (61.3).
+      f  Pressure stun only for open-topped vehicles; the 3 s stun stand-in stays.
+      g  The AI-only crew loss on a worn-through plate no longer runs for bullets. Alert
+         robz_tank_break_bullet_shell.
+      In BALANCE.md topic 0zzp and the CHANGES.md safety block. Work files:
+      E:/arsenal-tmp/wave15/set60/ (set60.records.md, changes60.tsv).
 ----------------------------------------------------------------------------------------------------------------
 
 ## 4. Edge cases and known risks
@@ -2968,6 +3159,48 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
 
 ## 7. Closed (latest first)
 
+2026-11-30  Test mission stopped the game on load (owner's screenshot, 13:17): "unexpected token", 0.mi line 50,
+            in eScene::ReadEntity. Cause [V by the engine code, game/entity/eActorSerialize.cpp:42-46]: the
+            placed mine_antipersonnel carried {Player 1} and {MID 8}; only actors (men, vehicles, guns) may
+            carry those two keys in a mission file, a plain entity may not. Fix: the two lines are out of the
+            mine block in 0.mi, and build/post.js no longer writes them for a plain entity (the mine keeps
+            its tags "enemy" and "rb_x_mine"). The mine is the only non-actor entity in the mission. Mission
+            lint (tools/milint) has no finding for the test mission. Owner: "Just set it up for the editor".
+            Done 13:23: the fixed test range copied to the game's mods folder (2 files, then no difference
+            left), as64_ed.exe started from the game folder with the mod list RobZ, then the test range.
+            NOT yet seen: the mission loading after the fix [T]; whether a mine placed as a plain entity is
+            armed and belongs to nobody [T] (test 9 or 10 may need it laid by hand in the editor).
+            Also in the crash run's log, not looked into: media file
+            /sound/mission/single/robz_blast_test/blast_range/story not found (a missing story sound, most
+            likely harmless) [I]. Scratch: E:/arsenal-tmp/wave15/deploy/minefix.js, miscan.js, milint.txt.
+2026-11-30  Owner: "launch as64 with the test setup for me". Done 13:14: mod list of the profile set to
+            robz realism mod 1.31.0, then robz blast test range (tools/modswitch, backup
+            options.set.modswitch.bak beside the profile's options.set); as64.exe started with -console
+            from the game folder. The window is up and responding. The game log had not been written
+            for this run when checked, so load errors are NOT yet read: read log/game.log after the
+            owner's session (ROBZ-ALERT lines, script errors), then note the test results here.
+2026-11-30  Owner: "does that require this local build of 1.31.0 or the one already in mods? Deploy it all
+            for me", then "you can just delete that one old copy". Answer: the test range needs the local
+            build (its copies of the soldier script, the weapon rules and 174 HE rounds are made from
+            it). Done 12:58: the loose tree was packed (tools/packer, --package: 7 paks, 554 files,
+            8.2 GB; packer check clean but for 66 old bare-LF warnings) AFTER the three jobs were back,
+            copied to the game's mods folder, two paks and mod.info compared by hash, then the packed
+            copy of 2026-11-28 was deleted and the new one put under the name robz realism mod 1.31.0.
+            The test range was rebuilt (no file changed, check ALL PASS) and copied; both folders in the
+            game equal the E: state. The two older folders in mods (_loose-before-20261128,
+            robz 1.31.0_backup) were not touched. A first pack at 12:17 caught the jobs mid-write and
+            was thrown away. Deployed state = commit 54f5cdb9b plus all uncommitted work of today
+            (T-50, T-51, fire and open tops). NOT run in the game. Logs: E:/arsenal-tmp/wave15/deploy/.
+            Every later mod change needs a new pack and copy: loose files beside the paks do not work
+            for entity, interface, map, texture and sound (the pak wins there).
+2026-11-30  Owner: "Also drop the whole dry vs wet stowage notion from all notes. Its about where the
+            ammunition is for the most part". Done: the factor, its three unit tags and two alerts are out
+            of safety_fire.inc (T-51 b); the notion is out of the safety plan, the deep-dive review, the
+            damage overview, BALANCE.md, CHANGES.md and this file, each keeping one dated line. Left as
+            they are, Claude's choice: the 60 to 80 in 100 burn figure the base chance was set on (without
+            the storage wording), and other meanings of the word (bins as armour parts, rounds carried).
+2026-11-30  Owner answered Sets 59 and 60; three jobs built the answers (T-50, T-51). New question sets
+            61, 62, 63 (Q-82, Q-83, Q-84).
 2026-11-29  Set 40, owner's words: "40.1 approved, also the aufk is missing its gun. Its just from the 234/1
             20mm puma". Q-61 closed: the sheets are approved after the three fixes (N-48); the 9 held
             splits are released (N-52); the Aufklaerer barrel volume is in (N-48 d).

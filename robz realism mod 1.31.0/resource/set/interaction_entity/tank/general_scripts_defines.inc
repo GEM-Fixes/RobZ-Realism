@@ -1508,6 +1508,14 @@
 				{if rand 0.5 {call "explosive_broken"}}
             }
         }
+        ; 2026-11-30 owner: "59.1 b" (small arms vs armour, note section 7, pilot edit tank_break): a worn-through
+        ;   body plate kills crew (10 in 100 per seat, units not under player control) only for rounds without the
+        ;   bullet tag; a bullet kills only by its own flight or by the pierce row of its class file. If the engine gives
+        ;   break_armor no stuff, the test is true and nothing changes [T]. Was: the four rolls for every round.
+        ; ALERT robz_tank_break_bullet_shell (2026-11-30): a round with both the bullet and the shell tag wore a body
+        ;   plate through: it is taken as a bullet (no crew loss). Costs one stuff test per break_armor.
+        {if stuff "bullet" {if stuff "shell" {con "ROBZ-ALERT robz_tank_break_bullet_shell: a round with bullet and shell tags wore a plate through, taken as a bullet, no crew loss, in general_scripts_defines.inc on break_armor"}}}
+        {if not stuff "bullet"
         {if not user_control
             {if volume "body"
                 {if rand 0.1 {kill_crew "gunner"}}
@@ -1516,6 +1524,7 @@
                 {if rand 0.1 {kill_crew "driver"}}
             }
         }
+        } ; end of the not-bullet test (2026-11-30, "59.1 b")
         {if not "no_burn_volumes"
             {if name "pierce"
                 {if volume "body"

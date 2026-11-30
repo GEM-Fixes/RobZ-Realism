@@ -1,5 +1,7 @@
 ;SDL
 (include "/properties/moto.ext")
+; 2026-11-30 owner: "59.1 b": wheels (moto.ext area wheel*) 5 -> 2 mm, tyre and spoked rim [I]; same rule as car wheels
+{armor {setting "wheel" {thickness 2}}}
 (include "/properties/selection/vehicle.inc"  scale(0.7))
 {props "explosion_throw_crew" "turn_over" "vision_vehicle_low"}
 {patherId "moto"}

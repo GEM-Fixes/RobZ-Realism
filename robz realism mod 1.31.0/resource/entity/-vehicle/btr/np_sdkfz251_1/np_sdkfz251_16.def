@@ -96,8 +96,10 @@
 	("wheel" args "wheelleft1")
 	; 2026-11-30 owner: "56.3 a"
 	; damage audit: flamethrower shields were 0 mm; now the 15 mm of the shield plate of this unit
-	{volume "shield_flamml" {thickness 15}}
-	{volume "shield_flammr" {thickness 15}}
+	; 2026-11-30 owner: "59.8 a": shield_flamml 15 -> 8 mm, flame gun shield as the MG shield of the 251 (8 mm [I], no source read)
+	{volume "shield_flamml" {thickness 8}}
+	; 2026-11-30 owner: "59.8 a": shield_flammr 15 -> 8 mm, flame gun shield as the MG shield of the 251 (8 mm [I], no source read)
+	{volume "shield_flammr" {thickness 8}}
 	("tracks")
 
 	{Chassis

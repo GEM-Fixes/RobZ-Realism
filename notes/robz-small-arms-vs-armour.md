@@ -403,3 +403,209 @@ Wear numbers for the Blitz (formula of 2.1, flat hit, one spot or whole_wound) [
 |                                              | log                                                                  |
 
 Not run in the game.
+
+## 11. Built 2026-11-30: the bullet branch and the small-arms tables (wave 15, part smallarms-scripts)
+
+Owner answers, 2026-11-30, word for word: "59.1 b" (option B), "59.3 b" (engine stop 10 in 100 per bullet pass),
+"59.4 a, also do all small arms bullet penetrations", "59.5 leave it dynamic now, add to notes" (tracks: nothing
+changed), "59.2 plan a new wear system on top of the rng" (section 12, plan only). This part wrote the scripts and
+the bullet tables only; plate values, armour presets and areas (the calibre gate itself) and unit defs are another
+job's. Records: E:\arsenal-tmp\wave15\smallarms-scripts\scripts.records.md. Not run in the game [T].
+
+### 11.1 What the player sees [I, T]
+
+- A truck or car hit by small arms through its engine stops in about 1 pass of 10 (repairable, smoke, no fire),
+  instead of 3 in 10 with the truck lost to fire. Incendiary belts (.50 inc, every DShK belt) also light it in about
+  1 pass of 10. Shells, 20 mm and AT rifles behave as before.
+- A worn-through fuel tank: incendiary bullets and every non-bullet round keep the old roll (1 in 2 fire); ball and
+  AP bullets set it alight about 1 time in 10.
+- A motorcycle hit through the engine by a bullet now stops 1 time in 10 (fire 1 in 10 for incendiary); before,
+  a bullet pass did nothing by script.
+- Small arms go through less steel at range: the tables now follow real figures on the mod table scale (11.3).
+
+### 11.2 Changed handlers [V files]
+
+| file, handler             | lines  | bullets now                                   | was                             |
+| ------------------------- | ------ | --------------------------------------------- | ------------------------------- |
+| car.inc car {on pierce}   | 41-81  | `{if stuff "bullet"` first: engine pass 0.1   | 0.3 engine kill + _burn for any |
+|                           |        | engine break; tag inc 0.1 _burn; old lines    | round on an engine pass         |
+|                           |        | after the else, unchanged                     |                                 |
+| car.inc car {break_armor} | 87-101 | bullet: inc keeps pierce_fuel, others 0.2 of  | pierce_fuel (0.5 fire) for any  |
+| fuel                      |        | it; non-bullets as before                     | round                           |
+| moto.inc moto {on pierce} | 59-69  | bullet first: engine 0.1 break, inc 0.1 _burn | nothing for bullets             |
+| cannon.inc                | -      | unchanged: the bullet that passes a shield    | -                               |
+|                           |        | flies on and hits the crew (6.1)              |                                 |
+
+Chances and their basis: engine stop 0.1 = owner "59.3 b" (the pilot used 0.05); inc fire 0.1 and the fuel roll
+0.2 x 0.5 = the 6.1 design and the pilot [I, T]. Every new line sits inside `{if stuff "bullet"`; no shell carries
+that tag (4, 6.1) [V]. Alert: robz_smallarms_shell_tag in all three places (one test each; robz-script-alerts.md).
+No flag name and no tag was added (ialint FLAG_TABLE 120 of 128 before and after) [V].
+Tags of the audit left as they are, because the branch does not need them changed: AT rifles keep zenite (no bullet
+tag, so they keep the shell-like lines; a 14.5 mm B-32 through an engine stopping it is not unreal [I]); every DShK
+belt keeps inc (the B-32 API was the usual load [I]).
+
+### 11.3 Bullet tables: the convention and the values
+
+Convention used [V files, I reading]: the mod table scale of set/stuff/gun/.presets:88-90, "IRL range 10m - 500m -
+1000m - 1500m - 2000m" on "MOW range 0m - 62.5m - 125m - 187.5m - 250m" (game = real / 8 past 10 m). BALANCE.md
+4646-4648 and 4713-4716 describe the same scale for the gun tables (damage define, .presets:84-85, which puts the
+same real points at game 20 / 100 / 170 / 215 / 250). It was already the scale of every HMG table: browning and dshk
+sit on 0 / 62.5 / 125 / 187.5 / 250, and the .50 AP value 19 at 62.5 is the real 0.75 in at 547 yd (500 m). So:
+pistol, SMG, carbine, 7.92 Kurz, rifle and MG ball, rifle AP and the HMGs on the 0 / 62.5 / ... placement; the AT
+rifles keep their 20 / 100 / 170 / 215 / 250 placement. Not used: the small-arms RANGE line 45 + real / 6
+(range_scale.rules.inc group canister, BALANCE.md:4242): it maps effective ranges, not penetration tables.
+Rules kept: no table got longer (one got shorter: carbine 150 to 125), no weapon range changed, no Gates of Hell
+figure copied, one table per round (PTRD = PTRS, rifle = MG ball, pistol = SMG ball). One value rose: Type 97 at
+game 250 (real 2000 m) 5 to 9, the real figure about 9 mm [I].
+
+Values are game m : mm. The new points are real 10 / 500 / 1000 / 1500 / 2000 m. All tagged [I].
+
+| round (files)                          | before                       | after                                 |
+| -------------------------------------- | ---------------------------- | ------------------------------------- |
+| rifle and MG ball (rifle.pattern,      | 50:8 250:0                   | 0:6 62.5:3 125:1.5 187.5:0.5 250:0    |
+| mgun.pattern)                          |                              |                                       |
+| 7.92 SmK AP (mg42, Reibel ap blocks)   | 20:26 100:13 150:8           | 0:13.5 62.5:8 125:4 150:3.5           |
+| pistol-calibre (pistol.pattern,        | 12.5:3 100:0 / 25:3 100:0    | 0:2.5 62.5:0.5 100:0                  |
+| smg.pattern)                           |                              |                                       |
+| .30 Carbine (m1, m1a1, m2, m3 carbine) | 30:4.5 150:0                 | 0:3 62.5:1 125:0                      |
+| 7.92 Kurz (mkb42, mp43, sg44,          | 30:6 150:0                   | 0:4.5 62.5:1.5 125:0.5 150:0          |
+| sg44_scope, vsg)                       |                              |                                       |
+| .50 AP M2 (browning, browning_an_m2)   | 0:30, rest kept              | 0:23 62.5:19 125:12 187.5:8 250:6     |
+| .50 API M8 (the inc blocks)            | 0:23, rest kept              | 0:21 62.5:16 125:10 187.5:6 250:5     |
+| 12.7 B-32 (dshk ap block)              | 0:27, rest kept              | 0:23 62.5:17 125:11 187.5:7 250:6     |
+| 13.2 Hotchkiss (hotchkiss_132)         | 0:24 50:20 100:16 150:13     | 0:21 62.5:17 125:11 187.5:6.5 225:0   |
+|                                        | 200:4.5 225:0                |                                       |
+| .55 Boys (at_rifle.pattern, boyes)     | 20:30 100:25 170:20 215:10   | 20:23.5 100:18.5 170:13 215:9 250:5   |
+|                                        | 250:5                        |                                       |
+| 14.5 B-32 / BS-41 (ptrd; ptrs)         | 45/40/35/20/10; 40/35/30/... | 20:40 100:31 170:22 215:15 250:10     |
+| 7.92 x 94 PzB (pzb39)                  | 20:37 100:30 170:22 215:13   | 20:31 100:20 170:12 215:7 250:4       |
+|                                        | 250:5                        |                                       |
+| 20 mm Type 97 (type_97_antitank)       | 20:40 100:30 170:20 215:15   | 20:33 100:24.5 170:17.5 215:13 250:9  |
+|                                        | 250:5                        |                                       |
+
+Sources (all secondary, so every figure is [I]): .30 M2 ball 0.4 in mild steel at 100 yd and 0.3 in at 200 yd
+(ar15.com post citing Army documents; armour taken as 0.55 of mild steel [I]); .30 M2 AP not less than 0.42 in at
+100 yd (TM 43-0001-27, quoted on inetres.com); SmK 12-13 mm at 0-100 m (miniatures.de German AT weapons table);
+.50 AP 0.875 in at 100 yd and 0.75 in at 547 yd (Wikipedia "M2 Browning", US acceptance standard); M8 API 16 mm at
+500 m and 8 mm at 1200 m (secondary listing); 12.7 B-32 22 mm at 100 m (spec excerpt); 14.5 mm 40 mm at 100 m,
+35 at 300 m (modernfirearms.net, BS-41), 30-32 at 500 m (Wikipedia "14.5x114mm"); Boys 23.2 / 20.9 / 18.8 mm at
+100 / 300 / 500 yd (Wikipedia "Boys anti-tank rifle"); PzB 39 25 mm at 300 m (Wikipedia), 1.25 in FH at 100 yd
+(lonesentry.com US datasheet); Type 97 30 mm at 250 m (Wikipedia, captured table), 20 at 700 m (ww2db), about 9 at
+2000 m (Wikipedia table). Pistol, carbine and Kurz: general literature, no table found. Points between the sourced
+distances follow the fall of velocity [I]. Per point: E:\arsenal-tmp\wave15\smallarms-scripts\tables.tsv.
+
+Owner "59.4 a" chose the MG 42 AP table falling to 4 mm at 400 m. A point at table 400 would lengthen the AP table
+(150), which the rules forbid; on the mod scale the real SmK reaches 4 mm at real 1000 m = game 125, and the table
+now ends at 3.5 (game 150) instead of holding 8. Kept for the owner to confirm (11.5).
+
+Left as they were, with the reason: .50 ball and DShK belt tables (no real figure found); the single projectileDamage
+values (8, 30, 27: the table is read when it exists [I]); grenade, flare, shotgun and beam tables (not small-arms
+bullets); type_97 fg block {0 0}.
+
+### 11.4 What the new tables mean against the planned plates [I, T]
+
+Rifle and MG ball now reach 6 mm only at point blank (game 0), 4.6 at game 30. A 6 mm engine (pilot Blitz) is
+then passed by ball only point blank: the 10 in 100 engine stop comes from AP (13.5 close, 8 at game 62.5), HMGs and
+pistols-at-cabins hardly at all. A 4 mm body is passed by ball to about game 40; a 1.5 mm cabin by every rifle to
+game 140, by SMG to about game 30. The plate job should know this before setting engine values.
+
+### 11.5 Held (outside this part, or for the owner)
+
+| #   | item                                                                                        | owner of it     |
+| --- | ------------------------------------------------------------------------------------------- | --------------- |
+| 1   | AI-only crew loss on a worn body not for bullets (pilot tank_break_open / close)             | tank job        |
+| 2   | calibre gate on car.ext body (and the moto areas: moto break_armor breaks on any wear)      | plate job       |
+| 3   | plate values (Blitz, cabins, wheels, Pak 40 shield, tripods); check 11.4 first              | plate job       |
+| 4   | MG34 family, BESA, ZB 53, MG 13 x2, MG 34 x2 load the AP belt but have no ap block: the AP  | owner / later   |
+|     | belt flies on the ball table there. One block per file or one in mgun.pattern (DMG-01:      |                 |
+|     | same-tag blocks merge, later keys win [I])                                                  |                 |
+| 5   | one ball table per class, not per calibre (6.5 / 7.62 / 7.7 / 7.92; 9 mm / 7.62 Tokarev /   | owner           |
+|     | .45): split only with sourced figures                                                       |                 |
+| 6   | "4 at 400 m" (owner 59.4 a) against the scale: 4 at real 1000 m = game 125                  | owner           |
+| 7   | DShK "ball" belt carries tag inc and a ball-like table: which round is it                   | owner           |
+| 8   | hotchkiss_132 inherits the .50 ap and inc blocks (13x96 has no such tag: unused)            | later           |
+
+### 11.6 Game tests that would prove it [T]
+
+| #   | set-up                                              | look for                                              |
+| --- | --------------------------------------------------- | ----------------------------------------------------- |
+| 1   | Opel Blitz, MG 42 with AP belt at game 20 and 60    | engine stops in about 1 pass of 10, repairable, no    |
+|     |                                                     | fire; truck stays selectable                          |
+| 2   | Opel Blitz, Browning with inc belt at game 60       | fire in about 1 engine pass of 10                     |
+| 3   | the same truck, one HE shell and one AT rifle round | the old lines: 30 in 100 kill plus fire (shell)       |
+| 4   | fuel tank worn through by rifle fire, 20 trials     | about 2 fires in 20 (inc belt: about 10 in 20)        |
+| 5   | BMW motorcycle, rifle squad at game 10              | engine stops now and then; no instant loss            |
+| 6   | rifle at game 0 / 40 / 80 on a 4 mm test plate      | passes at 0 and 40, not at 80 (table check)           |
+| 7   | every run                                           | game.log: no ROBZ-ALERT robz_smallarms_shell_tag, no  |
+|     |                                                     | script error; two-player run: no out-of-sync          |
+
+## 12. Plan: small-arms wear on soft vehicles, on top of the rolls (owner "59.2", PLAN ONLY, nothing built)
+
+Owner, 2026-11-30, word for word: "59.2 plan a new wear system on top of the rng". Interim, the coordinator's
+choice until this is built: the calibre gate of option B (rifle calibre adds no engine wear to truck bodies; the
+plate job writes it in the armour areas). Data and script only, tags only (no flag name, no engine work).
+
+### 12.1 What the player sees
+
+Many bullet hits add up. A truck under steady MG fire first shows small signs (steam from the radiator, a fuel drip,
+a damage report), then gets slower, then the engine quits; the cab crew get hit by the bullets themselves; tyres go
+flat one by one (already engine wear on wheels). A few hits do nothing visible. Nothing here ever destroys the
+vehicle by bullets alone, except a fuel fire, which stays a roll. Everything is repairable by a crew.
+
+### 12.2 States and counters (run-time tags; none is a flag name)
+
+| part     | tag ladder (each step a tag)              | effect when the step is reached                              |
+| -------- | ----------------------------------------- | ------------------------------------------------------------ |
+| radiator | sw_rad1, sw_rad2                          | 1: steam view; 2: overheating timer (60 s), then engine break |
+|          |                                           | unless repaired                                              |
+| engine   | sw_eng1 .. sw_eng3                        | 1: report; 2: movement_limit normal; 3: engine break          |
+| fuel     | sw_fuel1, sw_fuel2                        | 1: drip view (the fuel_tank precedent); 2: leak: the next     |
+|          |                                           | bullet pass rolls pierce_fuel at full odds                   |
+| body     | sw_body1 .. sw_body4                      | cosmetic and report only (the calibre gate keeps the truck)  |
+| cab      | sw_cab1, sw_cab2                          | 2: one crew seat roll per later pass (the 0.1 of the AI rule) |
+| summary  | sw_any                                    | set with the first step: cheap test that skips repair work   |
+
+A counter is a ladder: a pass adds the lowest missing step (`{if not tagged "x1" {tags add "x1"} else not tagged
+"x2" ...}`), the same shape as the tank damage counter (tank/safeties/damage_counter.inc) [V file, I reuse].
+{on repair} removes the ladder of the repaired part. Run-time tags cost no flag slot (robz-script-alerts.md 2.1).
+
+### 12.3 Events that feed it, and how it meets the engine and the gate
+
+- {on pierce} bullet branch (built, 11.2): after the 0.1 engine roll, the pass climbs the ladder of the volume it
+  went through (engine, radiator, fuel, body, cabin). The roll stays: the ladder is a floor under the luck, so a
+  long burst always ends the engine and a short one only sometimes.
+- {on bullet_hit} without a pass: no step (a dent does nothing) [I choice].
+- {on break_armor}: the engine own wear still breaks the part at 1.0 (eGameEntityArmor.cpp:216-244); the ladder then
+  stops (sw_eng3 set by the break handler so both paths agree).
+- Calibre gate: rifle calibre adds no plate wear on the gated areas, so on those parts the ladder is the only
+  small-arms wear; 12.7 mm and up keep the engine wear as well, so they finish a part sooner. Passes still need the
+  table to beat the plate (11.4): the ladder never counts a round that stopped in the plate.
+
+### 12.4 Cost per hit
+
+One `tagged` walk of at most 4 tests and one `tags add` per bullet pass on a soft vehicle; the sw_any test first on
+repair. One timer per vehicle only while the radiator overheats. No per-frame work, no loop.
+
+### 12.5 Edge cases
+
+Repair of one part clears only its ladder; a vehicle that changes owner keeps its tags (state, not ownership); a
+dead or exploded vehicle stops counting (test `able` as the fuel_tank block does); two events on one hit (pierce
+and break_armor) count once (the break handler sets, does not add); the half-tracks and armoured cars in the tank
+family keep their class rows and get no ladder; multiplayer: tags and the game random are synced as the existing
+rolls [I, T].
+
+### 12.6 Alerts it would need
+
+robz_sw_ladder_gap (a step set without the one below: final else of the walk, free); robz_sw_step_after_break (a
+step on an already broken part: one test); robz_sw_heat_dead (the overheating timer ends on a dead vehicle: one test
+in the timer); robz_sw_repair_untracked (a repair with no sw_any: free branch).
+
+### 12.7 Questions for the owner (pick first)
+
+| #   | question                 | choices                                                                   | pick |
+| --- | ------------------------ | ------------------------------------------------------------------------- | ---- |
+| 1   | Steps to stop an engine  | a: 3 passes; b: 5 passes; c: by calibre (rifle 5, HMG 2)                  | c    |
+| 2   | Radiator as its own part | a: yes, overheating timer 60 s; b: no, fold into engine                   | a    |
+| 3   | Riddled body             | a: cosmetic and report only; b: lower top speed at step 4                 | a    |
+| 4   | Crew in the cab          | a: bullets hit crew by themselves (seat bones); b: extra roll at step 2   | a    |
+| 5   | Cars and motorcycles too | a: trucks, cars, motorcycles; b: trucks only first                        | b    |

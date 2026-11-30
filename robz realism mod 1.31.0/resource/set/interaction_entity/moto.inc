@@ -56,7 +56,17 @@
 	}
 	{on pierce
 		{if volume "engine"
-			{if stuff "zenite"
+			; 2026-11-30 owner: "59.1 b", "59.3 b": small arms (tag bullet) first: an engine pass stops the engine
+			; 10 in 100 (repairable); an incendiary bullet (tag inc) also starts a fire 10 in 100. Was: no script
+			; effect for bullets (the chain began with zenite). The zenite and shell lines below are unchanged.
+			{if stuff "bullet"
+				; ALERT robz_smallarms_shell_tag (notes/robz-script-alerts.md): one test
+				{if stuff "shell" {con "ROBZ-ALERT robz_smallarms_shell_tag: a round with both bullet and shell tags took the small arms branch, moto.inc moto on pierce"}}
+				{if rand 0.1 {components "engine" break}}
+				{if stuff "inc"
+					{if rand 0.1 {call "_burn"}}
+				}
+				else stuff "zenite"
 				{components "engine" break}
 				{if rand 0.4
 					{call "_burn"}

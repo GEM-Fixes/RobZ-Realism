@@ -65,7 +65,8 @@
 	; 2026-11-30 owner: "56.2 a"
 	; damage audit: gun pedestal body_gun was 0 mm with no part; now the body plate (8 mm) and part body,
 	; the part its bone already shows (ID=body in gaz-aaa_4m.mdl)
-	{volume "body_gun" {thickness 8} {component "body"}}
+	; 2026-11-30 owner: "59.8 a": body_gun (quad Maxim pedestal) 8 -> 4 mm, tube and sheet mount [I], car body rule (above threshold 3)
+	{volume "body_gun" {thickness 4} {component "body"}}
 	{volume "turret"
 		{thickness 8
 		}

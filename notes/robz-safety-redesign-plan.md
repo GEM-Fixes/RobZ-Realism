@@ -707,18 +707,19 @@ hit (`hit_side` is real in pierce and bullet_hit, Part 1 section 4) match it.
 | HF   | hull floor bins                      | body* front lower, body* side low, belly           |
 | FR   | hull front racks (beside the driver) | body* front                                        |
 
-Per pierce: p = base x stowage x zone_fill, rolled once for the first zone reached.
+Per pierce: p = base x zone_fill, rolled once for the first loaded zone reached: the zone is where the rounds are.
+2026-11-30 owner: "Also drop the whole dry vs wet stowage notion from all notes. Its about where the ammunition is
+for the most part" - the storage-type factor is removed; the rule goes by rack position and load.
 
 | factor    | values                                             | evidence                                            |
 |-----------|----------------------------------------------------|-----------------------------------------------------|
-| base      | 0.85 when a zone is reached and holds rounds       | per-penetration dry 60-80 % [S] over a zone-reach   |
-|           |                                                    | share of about 0.7-0.9 [I]                          |
-| stowage   | dry 1.0, armoured bins 0.6, wet 0.25               | after-pen C1; dry 60-80 % vs wet 10-15 % [S]; bins  |
-|           |                                                    | 0.6 [N]                                             |
+| base      | 0.85 when a zone is reached and holds rounds;      | high end of burns per penetration 60-80 % [S]       |
+|           | halved to 0.425 (owner 2026-11-30, 60.1: "Should   | over a zone-reach share of about 0.7-0.9 [I]        |
+|           | half it for now")                                  |                                                     |
 | zone_fill | 1 while the zone holds rounds, 0 when the fill     | fill-order abstraction [I]                          |
 |           | order emptied it                                   |                                                     |
 | full load | over 100 % fill (rounds in the open): every zone   | about 90 % fire with a full load [S]; fires rare    |
-|           | 1.0 and stowage dry                                | with none aboard [S]                                |
+|           | 1.0                                                | with none aboard [S]                                |
 
 Fill order (the mod knows the live total, A2.6): ready racks (TB, FR) empty first, sponsons next, floor bins (HF)
 last. Owner: "The amount of filler can also be assumed to load more racks thus increasing the chance." So the load
@@ -733,9 +734,9 @@ multiplier. With f = explosive_amount / class reference (today's 250 / 300 / 360
 | 0-0.15   | HF floor bins                     | 0.2                               |                                   |
 | 0.15-0.5 | HF + sponsons SL, SR              | 0.5                               |                                   |
 | 0.5-1.0  | every stowed zone                 | 0.8                               |                                   |
-| 1.0-1.5  | every zone + rounds loose on the  | 1.0, stowage counted as dry       |                                   |
+| 1.0-1.5  | every zone + rounds loose on the  | 1.0                               |                                   |
 |          | floor                             |                                   |                                   |
-| over 1.5 | as above                          | 1.0, dry                          | instant detonation chance 0.3     |
+| over 1.5 | as above                          | 1.0                               | instant detonation chance 0.3     |
 |          |                                   |                                   | (today from 1.1)                  |
 
 Values unsupported; the shape (more rounds, more of the hull holds them, more hits find them) rests on "about 90 %
@@ -744,23 +745,22 @@ steps [V tank/general_scripts_defines.inc:1092-1130], kept as thresholds; the 0.
 A non-penetrating hit reaches a rack only through the spall heavy band (A6): p x 0.1 (unsupported).
 "Where the shot came from" in the third sense (the direction) is covered by the face rule.
 
-First stowage table (classes for the generator; all [K low] from standard references, not re-checked in this wave;
-each row is a [T] item for the stowage sheet):
+First rack table (zones for the generator, where the rounds are; all [K low] from standard references, not
+re-checked in this wave; each row is a [T] item for the rack sheet):
 
-| family                          | zones and class                                     |
+| family                          | rack zones                                          |
 |---------------------------------|-----------------------------------------------------|
-| M4 Sherman, dry (early)         | SL, SR sponsons, TB ready rounds; dry               |
-| M4 Sherman, wet (W variants)    | HF wet bins; small TB ready rack; wet               |
-| M4 with applique bins           | SL, SR in armoured bins; bins                       |
-| T-34-76                         | HF floor bins, wall racks SL/SR; dry                |
-| T-34-85                         | HF, TB bustle rack, SL/SR; dry                      |
-| Panzer III / IV                 | SL, SR side bins, HF; bins (IV late), else dry      |
-| Panther                         | SL, SR sponsons, TF few; dry                        |
-| Tiger I                         | SL, SR sponson bins, HF; bins                       |
-| Tiger II                        | TB bustle (large share), SL, SR; dry                |
-| KV-1 / KV-85, IS-2              | HF, SL/SR walls; IS-2 separate rounds, TB rear; dry |
-| Churchill, Cromwell             | SL, SR, HF; bins                                    |
-| open-top SPG (M10, M36, Marder) | TB bustle or hull walls, open; dry                  |
+| M4 Sherman (early, applique)    | SL, SR sponsons, TB ready rounds                    |
+| M4 Sherman (W variants)         | HF floor bins; small TB ready rack                  |
+| T-34-76                         | HF floor bins, wall racks SL/SR                     |
+| T-34-85                         | HF, TB bustle rack, SL/SR                           |
+| Panzer III / IV                 | SL, SR side bins, HF                                |
+| Panther                         | SL, SR sponsons, TF few                             |
+| Tiger I                         | SL, SR sponson bins, HF                             |
+| Tiger II                        | TB bustle (large share), SL, SR                     |
+| KV-1 / KV-85, IS-2              | HF, SL/SR walls; IS-2 separate rounds, TB rear      |
+| Churchill, Cromwell             | SL, SR, HF                                          |
+| open-top SPG (M10, M36, Marder) | TB bustle or hull walls, open                       |
 
 ### A2.3 Engine fire (engine and fuel)
 
@@ -798,15 +798,16 @@ DECIDED Q8, owner 2026-11-29: "yes". The small chance stays, marked unsupported.
 |----------------------------------------------------------|-----------------------------------------------------------|
 | light / medium / heavy class + fill reference 250 / 300  | kept as the fill reference only                           |
 | / 360                                                    |                                                           |
-| `%pierce_body__ammo_fire` small/medium/big               | one base 0.85 x stowage x zone reach; shell size no       |
-|                                                          | longer counts                                             |
+| `%pierce_body__ammo_fire` small/medium/big               | one base x zone reach (0.85, halved to 0.425 by 60.1);    |
+|                                                          | shell size no longer counts (a size / type factor is      |
+|                                                          | proposed, not built)                                      |
 | no-filler step 0.77                                      | removed (finding 2)                                       |
-| full rack big filled 0.36 per body pierce                | dry tank, zone reached: 0.85; wet: 0.21; zone missed: 0   |
+| full rack big filled 0.36 per body pierce                | zone reached, full load: 0.425; zone missed: 0            |
 | `%hit_*__ammo_fire` on non-pen hits                      | only via the spall heavy band, x 0.1                      |
 | engine burn (dead row)                                   | A2.3                                                      |
 
-Per penetration across all hit spots this gives about 0.6-0.75 for dry and 0.15-0.2 for wet tanks [I], against
-60-80 % and 10-15 % [S]. The zone reach share is the [T] number to set on the range.
+Per penetration across all hit spots this gives about 0.3-0.38 at a full load [I] (0.6-0.75 before the halving,
+against 60-80 % [S]). The zone reach share is the [T] number to set on the range.
 
 ### A2.6 The load and the explosion: what the mod already computes
 
@@ -906,8 +907,8 @@ Where it falls short for the new design, and the smallest change:
 |                            |                             |                             | them; data [T]              |
 | Goliath carriers,          | charge item counts in the   | carried charges detonated   | correct; cap applies; data  |
 | demolition vehicles        | total                       | when hit                    |                             |
-| ammunition carriers,       | soft-skin rules, total read | trucks of shells blew up or | same rule with stowage dry  |
-| supply trucks              | at death                    | burned                      | and no armour; data         |
+| ammunition carriers,       | soft-skin rules, total read | trucks of shells blew up or | same rule, every zone       |
+| supply trucks              | at death                    | burned                      | loaded, no armour; data     |
 | ammunition crates          | `inventory_box`             | crates burn, sometimes      | keep; put its blast through |
 |                            | explode_inventory           | detonate                    | the same cap; data          |
 | towed guns with ready      | rounds in the gun's         | ready rounds near the gun   | small explosion rule on the |
@@ -922,8 +923,6 @@ Where it falls short for the new design, and the smallest change:
 | resupplied mid-fight       | the total rises at once     | the racks fill as rounds    | correct (read is live); the |
 |                            |                             | are stowed                  | fill-order zones follow;    |
 |                            |                             |                             | data                        |
-| wet or armoured bins       | stowage class factor 0.25 / | wet 10-15 % vs dry 60-80 %  | A2.2; data                  |
-|                            | 0.6                         | [S]                         |                             |
 | burn-out vs a detonation   | `cookoff` 20 % burn-out;    | most fires burned out;      | detonation only from over   |
 | throwing the turret        | explosion tears turret by   | detonation needs much       | 1.0 fill or HE-heavy; else  |
 |                            | tag                         | filler                      | burn-out; data              |
@@ -949,7 +948,7 @@ Where it falls short for the new design, and the smallest change:
 | a bomb                     |                             |                             | total limit the exploit;    |
 |                            |                             |                             | price unchanged             |
 
-PROPOSAL A2: rack zones by volume + face + fill order with a stowage class, the zones loaded by the live
+PROPOSAL A2: rack zones by volume + face + fill order (where the rounds are), the zones loaded by the live
 `explosive_amount` total; explosion size from that total through the spec curve with caps; engine fire 50 % out;
 electrical fire small and mostly put out. Engine limits: the fill per zone is not stored, so fill order is an
 abstraction; the total is in blast-energy units and misses passengers' kit.
@@ -1321,8 +1320,6 @@ Each alert: a name and a description; part `alerts` lists them in robz-script-al
 | INJ_MOVE_LIMIT_STUCK     | A1        | movement_limit still set while the driver seat has a fit man                  |
 | INJ_COM_FORCED_OUT       | A1        | a seriously wounded commander is turned out (com_mode state disagrees)        |
 | FIRE_ZONE_NONE           | A2        | a pierce reached no zone on a unit that has zone tags (face map gap)          |
-| FIRE_NO_ZONE_TAGS        | A2        | a tracked armoured unit has no rack-zone tags at all (generator missed it)    |
-| FIRE_STOWAGE_MISSING     | A2        | no stowage class tag (dry / bins / wet)                                       |
 | FIRE_FILL_OUT_OF_BAND    | A2        | fill fraction below 0 or above 3 x the reference                              |
 | FIRE_DOUBLE_START        | A2        | a second fire starts while one burns (two handlers)                           |
 | FIRE_ENGINE_ON_NO_ENGINE | A2        | engine fire on a unit without an engine volume                                |
@@ -1405,7 +1402,8 @@ the fragment system, it applied it all he based directly on their mass - filler"
 | S7 (spall rule)        | spall only on body, engine, turret hits (volume limit, `spallgate`); spall KO dropped       |
 | S3 (floor r 0.5)       | replaced by r 0.15 with the F bands (A5)                                                    |
 | finding 1              | accepted; injury system A1 replaces the no-roll HE seat kills                               |
-| finding 2              | settled: fire by stowage and hit location; the ammunition-origin reading is withdrawn;      |
+| finding 2              | settled: fire by rack position (hit location) and load; the ammunition-origin reading is    |
+|                        | withdrawn;                                                                                  |
 |                        | filler step removed                                                                         |
 | finding 3              | fix path A3                                                                                 |
 | finding 4              | chance by dummy entity A4                                                                   |
@@ -1601,8 +1599,8 @@ the crew (and, for E3, the contents).
 
 Shape from light-open C2 [I; shape on K medium], values unsupported. Modifiers: metal mass by class (fragment count
 grows with case mass: x W_case / W_case(105), capped 0.5-2.0 [I]); mortar bombs x 2 (C5: 0.15 -> 0.30, higher side
-spray, plunging) [K medium, factor N]. E3 contents: per near burst in the kill layer, ammunition fire 0.05 x the
-stowage factor of A2, one module (radio, sight) 0.10; unsupported.
+spray, plunging) [K medium, factor N]. E3 contents: per near burst in the kill layer, ammunition fire 0.05, one
+module (radio, sight) 0.10; unsupported.
 
 Air bursts, owner Q9 (2026-11-29): "they can, but no timed or proximity air burst yet exists so it's by chance."
 - Shells can burst in trees; there is no timed or proximity fuze, so an air burst is a chance event, not a fuze
@@ -1903,15 +1901,14 @@ Rules that hold for every package:
   dead; engine fire a chance to put out; the explosion grows with the load carried.
 - Writes: NEW set/interaction_entity/tank/safeties/safety_fire.inc; set/interaction_entity/tank.inc (include;
   the four class `_explosion` handlers :2121, :2251, :2397, :2562 take their blast from the load, W12 sets the
-  curve); properties/robz/vehicle.inc (stowage class and rack zone tags, if the generator writes them there).
+  curve); properties/robz/vehicle.inc (rack zone tags, if the generator writes them there).
   1 NEW, 2 changed.
 - Reads: A2.1-A2.7, without the bail score numbers of A2.3 / A2.4 (15.5).
-- Needs first: W2 (KO = dead path), W13 (zone and stowage tags per unit) for the full version.
-- Alerts: the 15 FIRE_ rows of A7 as robz_fire_* (robz_fire_stowage_missing first; drop FIRE_KILL_BEFORE_BAIL's
-  bail-window wording: bail is today's).
-- Tags: zone tags (TB, FR, HF and the rest of A2.2, about 8), stowage 3, `prop_load` steps, fire state 4 =
-  about 20 [I].
-- Static proof: every tracked armoured def has one stowage tag and at least one zone tag (static check
+- Needs first: W2 (KO = dead path), W13 (zone tags per unit) for the full version.
+- Alerts: the 13 FIRE_ rows of A7 as robz_fire_* (drop FIRE_KILL_BEFORE_BAIL's bail-window wording: bail is
+  today's).
+- Tags: zone tags (TB, FR, HF and the rest of A2.2, about 8), `prop_load` steps, fire state 4 = about 17 [I].
+- Static proof: every tracked armoured def has at least one zone tag (static check
   robz_static_fire_zone_none).
 - Game tests: plan 8 test 10 (open-top Wespe and closed StuG under one barrage); NEW: 20 pierces into the ready
   rack of a Sherman, ammunition fire = dead in every case.
@@ -1995,7 +1992,7 @@ Rules that hold for every package:
 
 ### W13. Unit tags from `safetygen --write`
 
-- Player sees: nothing by itself; every vehicle gets its own rung set, stowage and zone tags.
+- Player sees: nothing by itself; every vehicle gets its own rung set and zone tags.
 - Writes: vehicle defs (entity/-vehicle/** families; the tool lists them), or one generated include
   properties/robz/safety_tags.inc (NEW) if the defs take a tag block by include [I, the tool decides].
   285 armoured defs (Part 1 0 item 5).

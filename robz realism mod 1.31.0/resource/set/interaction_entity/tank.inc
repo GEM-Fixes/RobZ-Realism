@@ -52,6 +52,10 @@
 	(include "tank/safeties/safety_pool.inc")
 
 	(include "tank/general_scripts_defines.inc")
+	; 2026-11-30 owner: "A" (start fire and open tops, W7 + W9): W9 include, was none
+	(include "tank/safeties/safety_open.inc")
+	; 2026-11-30 owner: "A" (start fire and open tops, W7 + W9): W7 include, was none
+	(include "tank/safeties/safety_fire.inc")
 
 	;MEGA BUILDING BEGIN
 	=============================================================================================================================================================================
@@ -98,6 +102,10 @@
 	;   pierce_inventory__explosive - {if}, [?]
 	;   pierce_engine__engine_brake - {if}, [?]
 	;   pierce_engine__engine_burn - {if}, [?]
+	; 2026-11-30 owner: "60.2 c for now, note it" and "60.3 a": two new arguments on every row, was none
+	;   fire_old_ammo - {if rand}, 1 = small round (ptr, 20mm, shell_small_apcr): the old ammunition_loads line,
+	;     0 = the rack-zone rule of safety_fire.inc (halved, "60.1 is it realistic not to factor shell size/type/hit location? Should half it for now")
+	;   fire_engine - {if rand}, engine fire chance per engine pierce on petrol; diesel x 0.4, worn +0.05 (safety_fire.inc)
 	;   e.g. ("damage_process_pierce" staff(bullet)  pierce_gun_main(0) pierce_front_back_track(0) pierce_left_right_track(0) pierce_inventory__explosive(0) pierce_crew_bail(0) pierce_internal_damage(0) pierce_body__ammo_fire(0) pierce_turret__ammo_fire(0) pierce_transmission_break(0) pierce_turret_drive_break(0) pierce_gun_drive_break(0) pierce_gun_breech(0)  pierce_body__burn(0) pierce_body__body_brake(0) pierce_body__body_destroy(0)  crew_shock_time(0)  pierce_turret__explosive(0) pierce_turret__tear(0) pierce_turret__turret_destroy(0) pierce_mantlet__gun_destroy(0) pierce_turret__gun_destroy(0) pierce_turret_front__turret_brake(0) pierce_turret_back__turret_brake(0) pierce_turret_left_right__turret_brake(0) pierce_turret_front__gun_brake(0.30) pierce_mantlet__gun_brake(0.30) pierce_turret_back__gun_brake(0.10) pierce_turret_left_right__gun_brake(0.10)  pierce_engine__engine_brake(1.00) pierce_engine__engine_burn(0.10) pierce_engine__fuel_leak(0) shell_shatter(0)   pierce_body__kill_charger(0.20) pierce_body__kill_gunner_main(0) pierce_body__kill_driver(0.20) pierce_body__kill_commander(0) pierce_body__kill_gunner2(0)  pierce_turret__kill_charger(0) pierce_turret__kill_gunner_main(0.20) pierce_turret__kill_driver(0) pierce_turret__kill_commander(0.20) pierce_turret__kill_gunner2(0.20))
 	; 2026-11-29 (owner: "the shatter chance only happens to uncapped, and only thick plates"): the shell shatter roll of
 	;   damage_process_pierce, moved here unchanged so the volume chain below can call it from more than one branch.
@@ -359,14 +367,19 @@
 						{call "fuel_leak"}
 					}
 					{call "flamer_tank_chance"}
-					{if "light_tank"
-						("ammunition_loads" rand(%pierce_body__ammo_fire) ammo(250))
-						else "medium_tank"
-						("ammunition_loads" rand(%pierce_body__ammo_fire) ammo(300))
-						else "heavy_tank"
-						("ammunition_loads" rand(%pierce_body__ammo_fire) ammo(360))
-						else
-						("ammunition_loads" rand(%pierce_body__ammo_fire) ammo(250))
+					; 2026-11-30 owner: "A" (start fire and open tops, W7 + W9): W7 ammunition fire by rack zone, face and fill (safety_fire.inc),
+					;   plus the electrical fire roll. Was: ("ammunition_loads" rand(%pierce_body__ammo_fire) ammo(250 / 300 / 360))
+					;   by the flags light_tank / medium_tank / heavy_tank, 250 otherwise.
+					; 2026-11-30 owner: "A" (start fire and open tops, W7 + W9); gate added at review by Claude: a round class whose old
+					;   chance %pierce_body__ammo_fire is 0 (bullet, cumulative_charge) still starts no ammunition or electrical fire; x 1000 = always for the rest
+					; 2026-11-30 owner: "60.2 c for now, note it": a small round (row argument fire_old_ammo 1: staff ptr, 20mm, shell_small_apcr) runs the
+					;   old line again, ("ammunition_loads" rand(%pierce_body__ammo_fire) ammo(250 / 300 / 360 by class)), then only the
+					;   electrical roll; every other class keeps the rack-zone rule. Was: ("robz_fire_pierce_body") for every class with a
+					;   chance over 0. The zero-chance gate stays outside: bullet and cumulative_charge rows with 0 start nothing.
+					{if rand (* %pierce_body__ammo_fire 1000)
+						{if rand (* %fire_old_ammo 1000) ("robz_fire_old_body" chance(%pierce_body__ammo_fire))
+							else ("robz_fire_pierce_body")
+						}
 					}
 					{if rand (* %pierce_internal_damage 0.8)
 						{if not "internal_damage"
@@ -586,14 +599,19 @@
 							{view stop "smoke4_5"}
 						}
 					}
-					{if "light_tank"
-						("ammunition_loads" rand(%pierce_turret__ammo_fire) ammo(250))
-						else "medium_tank"
-						("ammunition_loads" rand(%pierce_turret__ammo_fire) ammo(290))
-						else "heavy_tank"
-						("ammunition_loads" rand(%pierce_turret__ammo_fire) ammo(340))
-						else
-						("ammunition_loads" rand(%pierce_turret__ammo_fire) ammo(250))
+					; 2026-11-30 owner: "A" (start fire and open tops, W7 + W9): W7 ammunition fire by rack zone, face and fill (safety_fire.inc),
+					;   plus the electrical fire roll. Was: ("ammunition_loads" rand(%pierce_turret__ammo_fire) ammo(250 / 290 / 340))
+					;   by the flags light_tank / medium_tank / heavy_tank, 250 otherwise.
+					; 2026-11-30 owner: "A" (start fire and open tops, W7 + W9); gate added at review by Claude: a round class whose old
+					;   chance %pierce_turret__ammo_fire is 0 (bullet, cumulative_charge) still starts no ammunition or electrical fire; x 1000 = always for the rest
+					; 2026-11-30 owner: "60.2 c for now, note it": a small round (row argument fire_old_ammo 1: staff ptr, 20mm, shell_small_apcr) runs the
+					;   old line again, ("ammunition_loads" rand(%pierce_turret__ammo_fire) ammo(250 / 290 / 340 by class)), then only the
+					;   electrical roll; every other class keeps the rack-zone rule. Was: ("robz_fire_pierce_turret") for every class with a
+					;   chance over 0. The zero-chance gate stays outside: bullet and cumulative_charge rows with 0 start nothing.
+					{if rand (* %pierce_turret__ammo_fire 1000)
+						{if rand (* %fire_old_ammo 1000) ("robz_fire_old_turret" chance(%pierce_turret__ammo_fire))
+							else ("robz_fire_pierce_turret")
+						}
 					}
 					{if rand (* %pierce_internal_damage 0.6)
 						{if not "internal_damage"
@@ -788,6 +806,11 @@
 						{damage_report "body" "component/inventory_broken"}
 					}
 					else volume "engine"
+					; 2026-11-30 owner: "A" (start fire and open tops, W7 + W9): W7 engine fire roll on every engine pierce (safety_fire.inc), was the dead
+					;   _burn row below (commented out, inside the brake roll)
+					; 2026-11-30 owner: "60.3 a": the row gives the petrol chance (fire_engine: 0.10 for bullet, ptr, 20mm; 0.25 for the rest).
+					;   Was: ("robz_fire_engine_pierce") with 0.25 for every class
+					("robz_fire_engine_pierce" petrol(%fire_engine))
 					{if rand (* %pierce_engine__fuel_leak 0.7)
 						{call "fuel_leak"}
 					}
@@ -802,11 +825,8 @@
 							{components "engine" break}
 							{call "engine fullstop"}
 						}
-						{if rand %pierce_engine__engine_burn
-							{delay 3 2
-							;{call "_burn"}
-							}
-						}
+						; 2026-11-30 owner: "A" (start fire and open tops, W7 + W9): W7 dead row removed, the engine fire is now
+						;   ("robz_fire_engine_pierce") above. Was: {if rand %pierce_engine__engine_burn {delay 3 2 ;{call "_burn"}}}
 					}
 				}
 				{if component "armor_hull"
@@ -1741,6 +1761,10 @@
 }
 
 {"opened tank"
+	; 2026-11-30 owner: "A" (start fire and open tops, W7 + W9): W9 open-top state tag op_top (E4) on spawn, was no spawn handler here
+	{on spawn
+		{tags add "op_top"}
+	}
 	{on "explosive_broken" overload
 		{call "explosion"}
 	}
@@ -2005,7 +2029,13 @@
 	{on spawn
 		{tags add "armored_car"}
 	}
+	; 2026-11-30 owner: "A" (start fire and open tops, W7 + W9): W9 crew in / out and operatable on / off hooks (safety_open.inc), was none in this block
+	("robz_open_hooks")
 	{on blast_hit
+		; 2026-11-30 owner: "A" (start fire and open tops, W7 + W9): W9 exposure capture of the burst first (safety_open.inc), was none
+		("robz_open_burst")
+		; 2026-11-30 owner: "A" (start fire and open tops, W7 + W9): W7 HE on the engine deck and the step-8 electrical roll (safety_fire.inc), was none
+		("robz_fire_burst")
 		{if min_energy 8
 			{if explosive_amount 1
 				{call "explosion"}
@@ -2083,6 +2113,8 @@
 	{on spawn
 		{set "light_tank" 1}
 	}
+	; 2026-11-30 owner: "A" (start fire and open tops, W7 + W9): W9 crew in / out and operatable on / off hooks (safety_open.inc), was none in this block
+	("robz_open_hooks")
 	{on "burst_mode"
 		{if tagged "full_auto_mode"
 			{tags remove "full_auto_mode"}
@@ -2104,6 +2136,10 @@
 	;}
 	}
 	{on blast_hit
+		; 2026-11-30 owner: "A" (start fire and open tops, W7 + W9): W9 exposure capture of the burst first (safety_open.inc), was none
+		("robz_open_burst")
+		; 2026-11-30 owner: "A" (start fire and open tops, W7 + W9): W7 HE on the engine deck and the step-8 electrical roll (safety_fire.inc), was none
+		("robz_fire_burst")
 		{if tagged "com_mode"
 			{if rand 0.8
 				{if not tagged "hatch_mode_up"
@@ -2239,6 +2275,8 @@
 	{on spawn
 		{set "medium_tank" 1}
 	}
+	; 2026-11-30 owner: "A" (start fire and open tops, W7 + W9): W9 crew in / out and operatable on / off hooks (safety_open.inc), was none in this block
+	("robz_open_hooks")
 	{inflammation_time 30}
 	{on "burst_mode"
 		{if tagged "full_auto_mode"
@@ -2261,6 +2299,10 @@
 	;}
 	}
 	{on blast_hit
+		; 2026-11-30 owner: "A" (start fire and open tops, W7 + W9): W9 exposure capture of the burst first (safety_open.inc), was none
+		("robz_open_burst")
+		; 2026-11-30 owner: "A" (start fire and open tops, W7 + W9): W7 HE on the engine deck and the step-8 electrical roll (safety_fire.inc), was none
+		("robz_fire_burst")
 		{if tagged "com_mode"
 			{if rand 0.8
 				{if not tagged "hatch_mode_up"
@@ -2406,6 +2448,8 @@
 	{on spawn
 		{set "heavy_tank" 1}
 	}
+	; 2026-11-30 owner: "A" (start fire and open tops, W7 + W9): W9 crew in / out and operatable on / off hooks (safety_open.inc), was none in this block
+	("robz_open_hooks")
 	{inflammation_time 35}
 	{on "burst_mode"
 		{if tagged "full_auto_mode"
@@ -2428,6 +2472,10 @@
 	;}
 	}
 	{on blast_hit
+		; 2026-11-30 owner: "A" (start fire and open tops, W7 + W9): W9 exposure capture of the burst first (safety_open.inc), was none
+		("robz_open_burst")
+		; 2026-11-30 owner: "A" (start fire and open tops, W7 + W9): W7 HE on the engine deck and the step-8 electrical roll (safety_fire.inc), was none
+		("robz_fire_burst")
 		{if tagged "com_mode"
 			{if rand 0.8
 				{if not tagged "hatch_mode_up"

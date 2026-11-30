@@ -7,6 +7,61 @@ This file is a short summary of all work on RobZ Realism 1.31.0 since the import
 Baseline: the imported mod (git "Start (part N/28)"). Covered: 2026-11-16 to 2026-11-19, up to commit 2566d233a, plus the not yet committed work of 2026-11-19 evening (small shovel for every breed, 60 mm call-in price).
 Every balance and gameplay value is listed in BALANCE.md. Nothing has been tested in the game yet.
 
+## Blast test range: mission load fix (2026-11-30, sub-mod only, load after the fix not yet seen in the game)
+- The test mission stopped the game on load with "unexpected token" (0.mi line 50). The placed anti-personnel
+  mine carried the keys Player and MID, which only men, vehicles and guns may carry in a mission file.
+- Fixed in resource/map/single/robz_blast_test/blast_range/0.mi and in the generator build/post.js (a plain
+  entity gets Position, xform and its tags only). No main mod file changed.
+
+## Small arms against soft vehicles, MG mounts and gun shields (2026-11-30, loose tree only, not run in the game)
+- Owner: "the old robz damage script system was not setup to handle rifle caliber bullets, it specifically raised
+  armor to prevent this. So that needs to be realistically handled". Set 59 answered "59.1 b" (real plates on soft
+  parts, a bullet branch, rifle calibre no longer wears truck bodies). [T]
+- Scripts, 2 files (car.inc, moto.inc): a bullet through a truck, car or motorcycle engine stops it 10 in 100,
+  repairable, no fire (owner "59.3 b"; was 30 in 100 kill plus fire on trucks and cars, nothing on motorcycles).
+  Incendiary bullets add a fire 10 in 100. A worn fuel tank burns 10 in 100 for ball and AP bullets (was 50).
+  Shells, 20 mm and AT rifles unchanged. New alert robz_smallarms_shell_tag; no flag, no tag added.
+- Penetration tables, 27 in 25 weapon files (owner "59.4 a, also do all small arms bullet penetrations"): pistol to
+  AT rifle from real figures [I] on the mod's gun scale (real 500 m = 62.5 m in the game, Claude's reading). Rifle
+  ball 6 mm close, 3 mm at 62.5; MG 42 AP 13.5 close, 4 at 125. None longer; one value rose (Type 97 at 250, 5 -> 9).
+- Plates, 64 files (car.ext, 2 moto includes, 61 unit defs), 120 units, 651 volume rows: truck and car body 4 mm,
+  engine 6, cab 1.5, wheels 2 (motorcycles too); body takes no wear below calibre 12 (the interim for "59.2").
+- MG tripods and stands 10 -> 3 mm with the calibre 12 gate, 38 units (owner "59.6 a").
+- Gun shields per gun, 18 units (owner "59.7 a"): Pak 36 5, Pak 38 and Pak 40 8, 53-K 4.5, M-42 7, ZiS-3 and
+  ZiS-2 4.5 mm [I].
+- Set 56 / 57 values again (owner "59.8 a"): AS.42 deck 15 -> 4, GAZ-AA pedestal 8 -> 4, Sd.Kfz. 251/16 flame
+  shields 15 -> 8, DShK barrel 7 kept.
+- Tracks unchanged at 15 / 20 / 30 mm (owner "59.5 leave it dynamic now, add to notes").
+- Wear system: owner "59.2 plan a new wear system on top of the rng": PLAN ONLY, not built (note section 12).
+- Held for the owner: zgkw303f kept at 20 mm, Sd.Kfz. 7 / 8 tractors, field-gun wheels, shields without a source;
+  questions Set 62 (Q-83) and Set 63 (Q-84).
+- Tank family: the bullet part of "59.1 b" is in the safety block of the same day (BALANCE.md 0zzp).
+- Details: BALANCE.md topic 0zzq; notes/robz-small-arms-vs-armour.md sections 11 and 12.
+
+## Safety system: open tops and hatches, fire by cause (2026-11-30, loose tree only, not run in the game)
+- Owner: "A" (start the safety packages that do not wait on the blast range test). tank.inc and two new script
+  files under set/interaction_entity/tank/safeties/ (safety_open.inc, safety_fire.inc). [T]
+- Open tops, a commander turned out and a man getting in or out can be killed or hurt by a near burst. Only an
+  open-topped vehicle can be stunned 2 to 3 s by the pressure (owner "60.6 a"; E1 and E2 no longer). Wounds are a
+  stand-in until the crew injury package exists; the 3 s stun stand-in stays (owner "60.5 b").
+- The "opened" marker on 14 open-topped unit defs (M10, M36, M18, Achilles, Grille, M12 GMC, Crusader AA) (owner
+  "60.4 a"); Bishop and ZSU-37 held (their defs are only in the base game paks, owner question open).
+- Fire by cause: ammunition fire by rack zone (where the ammunition is) and load = knocked out and dead; 0.34 per
+  pierce at a normal load (0.425 x share; was 0 to 0.5 by shell size). Owner "60.1 is it realistic not to factor
+  shell size/type/hit location? Should half it for now": halved from the first build (0.68); instant detonation
+  0.3 not halved. A shell size / type factor is proposed, not built (owner decision open).
+- Owner "60.2 c for now, note it": AT rifle, 20 mm and small APCR rounds keep their old ammunition fire chance;
+  review fix by Claude, same reading: the armoured car bullet row (old 0.05) too. Noted for a second look with the
+  size / type factor. Classes whose old chance was 0 still start none.
+- Engine fire (owner "60.3 a"): petrol 0.10 per engine pierce for bullets, AT rifles and 20 mm, 0.25 for other
+  rounds; diesel x 0.4 [I]; worn engine +0.05; half are put out. Electrical fire small, mostly put out.
+- Owner "59.1 b": the AI-only crew loss on a worn-through plate no longer runs for bullets.
+- 2026-11-30 owner: "Also drop the whole dry vs wet stowage notion from all notes. Its about where the ammunition
+  is for the most part" - the storage-type factor is removed; the rule goes by rack position and load.
+- No blast size changed. 14 alerts robz_open_* and robz_fire_* plus robz_tank_break_bullet_shell; 42 new tags (was
+  46; fire 26), no new flag.
+- Details: BALANCE.md topic 0zzp.
+
 ## Damage model left-overs: AS.42 deck, mine rollers, DShK barrel (2026-11-30, loose tree only, not run in the game)
 - Owner: "57.1 adjust it properly either direction / 57.2 add realistic shears and thicknesses to that and the t34m /
   57.3 a". 7 game files. [T]

@@ -15,6 +15,8 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 
 ## Topics (newest first)
 
+0zzq. Small arms against soft vehicles, MG mounts and gun shields (2026-11-30)
+0zzp. Safety system: open tops and hatches (W9), fire by cause (W7) (2026-11-30)
 0zzo. Damage model left-overs (Set 57): AS.42 engine deck, mine rollers that can break, DShK barrel (2026-11-30)
 0zzn. Blast rework F-long: built in the blast test range sub-mod only, no RobZ mod data changed (2026-11-30)
 0zzm. Damage model fixes on nine vehicles: dead volumes, unbreakable wheels, engines, 0 mm shields (2026-11-30)
@@ -75,6 +77,316 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzq. Small arms against soft vehicles, MG mounts and gun shields
+
+Owner, earlier, the reason for the work: "the old robz damage script system was not setup to handle rifle caliber
+bullets, it specifically raised armor to prevent this. So that needs to be realistically handled".
+Owner answers to Set 59 (Q-80 in notes/robz-open-items.md), 2026-11-30, word for word: "59.1 b", "59.2 plan a new
+wear system on top of the rng", "59.3 b", "59.4 a, also do all small arms bullet penetrations", "59.5 leave it
+dynamic now, add to notes", "59.6 a", "59.7 a", "59.8 a".
+Status: loose tree only, NOT RUN IN THE GAME. Every effect below is [T] until a game run shows it.
+Two jobs wrote the mod the same day. Records:
+E:\arsenal-tmp\wave15\smallarms-scripts\scripts.records.md (changes.tsv, tables.tsv) and
+E:\arsenal-tmp\wave15\smallarms-plates\plates.records.md (changes.tsv, changes-volumes.tsv).
+Design, sources and plan: notes/robz-small-arms-vs-armour.md sections 6.1, 11 and 12.
+Files: 2 scripts (set/interaction_entity/car.inc, moto.inc); 25 weapon files under set/stuff/ (27 penetration
+tables); 64 armour files (properties/car.ext, the moto.inc and guzzi-sa500.inc includes, 61 unit defs).
+No flag name and no tag added. One new alert (robz_smallarms_shell_tag).
+
+### What the answers mean
+- "59.1 b" = option B of the note: real plates on soft parts, a bullet branch in the scripts, and rifle-calibre
+  rounds no longer wear truck bodies.
+- Readings by Claude (the coordinator), recorded as such:
+  - 59.2 is a PLAN, not a build (see "Wear plan" below). Until it is built, the interim is the calibre 12 gate on
+    soft bodies: rifle-calibre rounds add no wear there.
+  - 59.4 = every small-arms table (pistol to AT rifle) set from real figures on the mod's gun distance scale
+    (real 500 m = 62.5 m in the game); no table gets longer.
+  - 59.5 = tracks stay at 15 / 20 / 30 mm as they are; nothing changed on tracks.
+- The tank-family part (the AI-only crew loss on a worn plate no longer runs for bullets) is in topic 0zzp.
+
+### What a bullet does to a truck, car or motorcycle [I, T]
+| hit                                       | before                            | now                                  |
+|-------------------------------------------|-----------------------------------|--------------------------------------|
+| bullet through a truck or car engine      | 30 in 100: engine killed and fire | 10 in 100: engine stops, repairable, |
+|                                           |                                   | no fire                              |
+| incendiary bullet (tag inc), same         | 30 in 100: engine killed and fire | engine stop 10 in 100, and a fire    |
+|                                           |                                   | 10 in 100                            |
+| fuel tank worn through, ball or AP bullet | fire 50 in 100                    | fire 10 in 100 (0.2 x 0.5)           |
+| fuel tank worn through, incendiary bullet | fire 50 in 100                    | unchanged, 50 in 100 [V]             |
+| bullet through a motorcycle engine        | nothing by script                 | stops 10 in 100; inc fire 10 in 100  |
+| shell, 20 mm gun, AT rifle (no bullet tag)| 30 in 100 kill plus fire          | unchanged                            |
+
+- Where [V files]: car.inc car {on pierce} lines 41-81 (the `{if stuff "bullet"` branch first, the old engine and
+  body lines after the else); car.inc car {on break_armor} fuel lines 87-101; moto.inc moto {on pierce} lines
+  59-69. cannon.inc unchanged: a bullet that passes a gun shield flies on and hits the crew.
+- Chances: engine stop 0.1 = owner "59.3 b" (the pilot used 0.05). Incendiary fire 0.1 and the fuel roll 0.2 x 0.5
+  come from the design (note 6.1) and the pilot [I, T]. Every new line sits inside the bullet test; no shell
+  carries the bullet tag [V].
+- AT rifles keep tag zenite (no bullet tag), so they keep the shell lines. Every DShK belt keeps tag inc, so DShK
+  hits roll the incendiary lines (question 62.4).
+
+### Penetration tables (59.4)
+- Scale [V file]: set/stuff/gun/.presets:88-90, "IRL range 10m - 500m - 1000m - 1500m - 2000m" on "MOW range
+  0m - 62.5m - 125m - 187.5m - 250m". Game distance = real / 8 past 10 m. The .50 and DShK tables already sat on
+  it. AT rifles keep their own points 20 / 100 / 170 / 215 / 250 for the same real distances.
+- Values below are game m : mm. Every figure is from a secondary source [I]; sources in note 11.3, each point in
+  tables.tsv. No weapon range changed.
+
+| round (files)                              | before                       | after                                 |
+|--------------------------------------------|------------------------------|---------------------------------------|
+| rifle and MG ball (rifle.pattern,          | 50:8 250:0                   | 0:6 62.5:3 125:1.5 187.5:0.5 250:0    |
+|   mgun.pattern)                            |                              |                                       |
+| 7.92 SmK AP (mg42, Reibel)                 | 20:26 100:13 150:8           | 0:13.5 62.5:8 125:4 150:3.5           |
+| pistol and SMG ball (pistol.pattern,       | 12.5:3 100:0 / 25:3 100:0    | 0:2.5 62.5:0.5 100:0                  |
+|   smg.pattern)                             |                              |                                       |
+| .30 Carbine (m1, m1a1, m2, m3 carbine)     | 30:4.5 150:0                 | 0:3 62.5:1 125:0                      |
+| 7.92 Kurz (mkb42, mp43, sg44, sg44_scope,  | 30:6 150:0                   | 0:4.5 62.5:1.5 125:0.5 150:0          |
+|   vsg)                                     |                              |                                       |
+| .50 AP M2 (browning, browning_an_m2)       | 0:30, rest kept              | 0:23 62.5:19 125:12 187.5:8 250:6     |
+| .50 API M8 (the same two files, inc block) | 0:23, rest kept              | 0:21 62.5:16 125:10 187.5:6 250:5     |
+| 12.7 B-32 (dshk, ap block)                 | 0:27, rest kept              | 0:23 62.5:17 125:11 187.5:7 250:6     |
+| 13.2 Hotchkiss (hotchkiss_132)             | 0:24 50:20 100:16 150:13     | 0:21 62.5:17 125:11 187.5:6.5 225:0   |
+|                                            |   200:4.5 225:0              |                                       |
+| .55 Boys (at_rifle.pattern, boyes)         | 20:30 100:25 170:20 215:10   | 20:23.5 100:18.5 170:13 215:9 250:5   |
+|                                            |   250:5                      |                                       |
+| 14.5 mm (ptrd; ptrs, one table)            | 45/40/35/20/10; 40/35/30/20/ | 20:40 100:31 170:22 215:15 250:10     |
+|                                            |   10 at 20/100/170/215/250   |                                       |
+| 7.92 x 94 PzB (pzb39)                      | 20:37 100:30 170:22 215:13   | 20:31 100:20 170:12 215:7 250:4       |
+|                                            |   250:5                      |                                       |
+| 20 mm Type 97 (type_97_antitank)           | 20:40 100:30 170:20 215:15   | 20:33 100:24.5 170:17.5 215:13 250:9  |
+|                                            |   250:5                      |                                       |
+
+- 27 tables in 25 files. None got longer; one got shorter (carbine, 150 -> 125).
+- One value rose: Type 97 at game 250 (real 2000 m) 5 -> 9; the real figure is about 9 mm [I].
+- Owner "4 mm at 400 m" for the MG 42 AP (59.4 a): on the scale the real round reaches 4 mm at real 1000 m = game
+  125; the table now ends at 3.5 mm at 150 instead of holding 8. A point at 400 would make the table longer.
+- Not changed, and why: the .50 ball and DShK belt tables (no real figure found); the single projectileDamage
+  values 8 / 30 / 27 (the table is read when it exists [I]); grenade, flare, shotgun and beam tables (not
+  small-arms bullets); the type_97 fg block {0 0}. One ball table per weapon class, not per calibre.
+
+### Plates: rules R1 to R7 (59.1 b, 59.6 a, 59.7 a)
+| rule | part (where it is set)                   | before  | after  | units | volumes | source                    |
+|------|------------------------------------------|---------|--------|-------|---------|---------------------------|
+| R1   | car body, cargo bed (car.ext body*)      | 0-15    | 4      | 54    | 125     | [I] note 6.1              |
+| R2   | car engine (car.ext engine*)             | 3-15    | 6      | 45    | 45      | [I] note 6.1              |
+| R3   | car body: no wear below calibre 12       | none    | 12     | -     | -       | [V] code; Claude interim  |
+| R4   | car cab (car.ext cabin*)                 | 5       | 1.5    | 41    | 67      | [I] note 6.1              |
+| R5   | wheels (car.ext wheel*)                  | 5       | 2      | 56    | 252     | [I] note 6.1              |
+| R5   | wheels (moto.ext, motorcycles)           | 5       | 2      | 7     | 20      | [I] note 6.1              |
+| R6   | MG tripod and stand frame (body area)    | 10      | 3      | 38    | 107     | owner 59.6 a; [I] steel   |
+| R7   | gun shields (shield area, per gun)       | 4       | 4.5-8  | 18    | 30      | owner 59.7 a; [I] per gun |
+
+- In all: 120 units and 651 volume rows changed (armour index over 636 units, before against after; 2 rows are a
+  double listing of np_sdkfz251_16). Each volume: changes-volumes.tsv.
+- What the parts are [I]: a truck or car body is 1 to 2 mm sheet on a frame; 6 mm on the engine stands in for
+  block, radiator and fittings; a cab is about 1 mm sheet; a wheel is a tyre on a steel disc or spoked rim; an MG
+  mount is tube and sheet steel.
+- How it takes effect [V code read, eGameEntityArmor.cpp GetThickness]: an area thickness other than 0 wins over
+  the per-volume value, so the old per-volume values in the defs stay in the text but no longer count. Areas merge
+  by name, so each moto, MG and shield value is one `{armor {setting "x" ...}}` line in the unit after its preset;
+  the shared preset files are untouched.
+- R3, the calibre gate [V code, eGameEntityArmor.cpp:156-157]: on the car body area a round under 12 mm adds no
+  wear. A rifle round still goes through when its table beats the plate; it just does not wear the body down. A
+  12.7 mm round and up still wears it.
+- 53 body volumes at 3 mm or less went up to 4: soft parts lifted above the area limit 3 mm. A plate at or under
+  that limit wears by 0.5 x t / durability per hit [V code read]. 55 rows left that state, none entered it. None
+  of the raised volumes is a tank or armoured plate.
+- R6 MG mounts: thickness 3, gate calibre 12, pierce durability 9 (durability 9 is the job's choice [I]). Rifle
+  rounds add no wear; a 12.7 mm or AT rifle round that passes wears 3/9 of a spot, so about three such passes
+  break the mount. Without the two extra fields 3 mm would break on the first rifle round that passed.
+  Units: 20 tripods under mg_tripods/ and 18 stands under cannon/ (list in plates.records.md section 5).
+
+### Gun shields per gun (R7, owner "59.7 a")
+| gun               | units                              | mm  | source                                       |
+|-------------------|------------------------------------|-----|----------------------------------------------|
+| 3.7 cm Pak 36     | pak36, pak36_41, pak36_ger2        | 5   | Buchner, quoted on a Battlefront forum [I]   |
+| 5 cm Pak 38       | pak38, pak38_elite, pak38_ger2     | 8   | two 4 mm plates with a gap, one model        |
+|                   |                                    |     | volume: one-plate equivalent [I]             |
+| 7.5 cm Pak 40     | pak40, pak40_ger2, np_pak40        | 8   | as Pak 38; lonesentry handbook: two 4 mm     |
+|                   |                                    |     | sheets and an apron [I]                      |
+| 45 mm 53-K (1937) | m37                                | 4.5 | Wikipedia M-42 article [I]                   |
+| 45 mm M-42        | m42, m42_guard                     | 7   | Wikipedia M-42 article [I]                   |
+| 76 mm ZiS-3       | zis3, zis3_41, zis3_42, zis3_guard | 4.5 | quartermastersection.com, one source [I]     |
+| 57 mm ZiS-2       | zis2, zis2_guard                   | 4.5 | same carriage and shield as ZiS-3 [I]        |
+
+- The shield area sets every shield* volume, so the Pak 38 / 40 apron (shield1) follows. In pak38 and pak40 the
+  volume `shield` is one box over the spaced pair; no volume was added.
+- Every other gun shield keeps its preset value (4 mm light and medium, 10 mm heavy): no source found.
+
+### Set 56 / 57 values again (owner "59.8 a")
+| unit                  | volume                | before | after | why                                           |
+|-----------------------|-----------------------|--------|-------|-----------------------------------------------|
+| as423 (AS.42)         | body4, engine deck    | 15     | 4     | unarmoured, 3 mm sheet [I]; 4 stays over the  |
+|                       |                       |        |       | limit 3; the body area gives 4 anyway (0zzo)  |
+| gazaaa4m (GAZ-AA)     | body_gun, pedestal    | 8      | 4     | tube and sheet mount [I]; R1 (0zzm)           |
+| np_sdkfz251_16        | shield_flamml / r     | 15     | 8     | as the 251 MG shield [I], no source read      |
+| dshk_stank            | barrel                | 7      | 7     | kept: a 12.7 mm barrel wall is about 7-8 mm   |
+|                       |                       |        |       | [I]; the 7 followed the gun area (0zzo)       |
+
+### Exceptions and held units
+- zgkw303f (8 cm rockets on a SOMUA half-track, car class): body and engine area set back to 0 and no gate, so its
+  20 mm volumes stay; wheels follow R5. Held for the owner (question 62.5).
+- isuzutx40_aa fuel tank 15 -> 1, the fuel value of every other car; 15 was a copy of the gun value.
+- Motorcycles: body and engine are 1 mm already (real); only the wheels changed.
+- np_willysmb body2 (0 mm) now gets the body area 4 by R1; 3 "zero plate" rows of the damage check are gone.
+- Held, not changed: Sd.Kfz. 7 and Sd.Kfz. 8 (share armoredcar.ext with the armoured cars, 62.6); Steyr RSO,
+  Fiat 35 engineer truck, K50 tractor; jeep MG shields 5 mm under the limit 7 (62.10); Dodge WC55 turret and gun;
+  guns and turrets on gun trucks (3ro, fiataa35, isuzutx40_aa turret3, bm8-48); field-gun wheels and carriage
+  bodies at 10-14 mm (real 3-5 mm, 62.8); shields without a source (62.7); Maxson (1/4 inch plate), 20 mm guns,
+  oerlikon, besa and zb53 mounts; tracks (owner "59.5").
+- MG 34 family, BESA, ZB 53, MG 13 load an AP belt but have no AP table: that belt flies on the ball table (62.2).
+- The car.ext body_back area never applies to bodyback* volumes (body* matches first); left as it is.
+
+### What it adds up to in play [I]
+Read off the new tables against the built plates (straight line between table points; game m, real m about
+game x 8):
+| round                | truck body 4 mm      | cab 1.5 mm           | engine 6 mm          | Pak 40 shield 8 mm   |
+|----------------------|----------------------|----------------------|----------------------|----------------------|
+| rifle and MG ball    | to about 42 (330 m)  | to 125 (1000 m)      | point blank only     | never                |
+| 7.92 SmK AP          | to 125 (1000 m)      | to the table end 150 | to about 94 (750 m)  | to 62.5 (500 m)      |
+| 7.92 Kurz            | to about 10          | to 62.5 (500 m)      | never                | never                |
+| .30 Carbine          | never                | to about 47          | never                | never                |
+| pistol and SMG       | never                | to about 31          | never                | never                |
+| .50 AP M2            | whole table          | whole table          | whole table          | to 187.5 (1500 m)    |
+- So rifle fire riddles cabs at most ranges and bodies at short range, but stops an engine only by AP, an HMG or a
+  shot at point blank; then the 10 in 100 engine stop applies. The body takes no wear from rifles (R3).
+- ZiS-3 / 53-K shields 4.5 mm: ball passes to about game 31, AP to about 117. MG mounts 3 mm: ball to 62.5.
+
+### Alert
+- robz_smallarms_shell_tag: a round tagged both bullet and shell took the bullet branch. One test each in car.inc
+  {on pierce}, car.inc {on break_armor} fuel and moto.inc {on pierce}. Row in notes/robz-script-alerts.md.
+
+### Checked, and not verified
+- Checked [V]: ialint 6 findings before and after, none in car.inc or moto.inc; flag names 120 before and after;
+  the 27 script and weapon files pure CRLF, no byte over 127 added, braces net unchanged; armour index and
+  damage check before and after (3 rows gone, none new); a second run of the plate script changed nothing.
+- Not verified: everything in the game [T]. Whether `stuff` gives the round inside {on break_armor} [I, T] (if not,
+  the old fuel roll stays: no harm). How the game reads between and past table points [I]. All real figures [I].
+
+### Wear plan (owner "59.2 plan a new wear system on top of the rng"): PLAN ONLY, NOT BUILT
+- Many bullet passes add up on a soft vehicle: steps per part (radiator, engine, fuel, body, cab) kept as run-time
+  tags, so a long burst always ends the engine and a short one only sometimes; the 10 in 100 roll stays under it.
+- Signs first (steam, a fuel drip, a report), then slower, then the engine quits; never destroyed by bullets alone
+  except a fuel fire; every step repairable. Four alerts planned. Details: note section 12.
+- Until it is built, the calibre 12 gate (R3) is the interim (reading by Claude).
+
+### Needs a game run [T]
+- Opel Blitz vs MG 42 AP at game 20 and 60: the engine stops in about 1 pass of 10, no fire, repairable.
+- Blitz vs Browning incendiary belt at 60: a fire in about 1 engine pass of 10.
+- The same truck vs one HE shell and one AT rifle round: the old lines (30 in 100 kill plus fire).
+- Fuel tank worn through by rifles, 20 trials: about 2 fires (incendiary belt about 10).
+- BMW motorcycle vs a rifle squad at game 10: the engine stops now and then, no instant loss; a wheel breaks on the
+  first round that passes it (durability 2).
+- Rifle at game 0 / 40 / 80 on a 4 mm plate: passes at 0 and 40, not at 80.
+- MG 42 tripod under rifle fire: no break; under a PTRD: breaks after a few passes.
+- Pak 40 shield: ball stops at game 100; .50 AP at game 100 passes (15 mm).
+- zgkw303f keeps its 20 mm body and engine; the Isuzu AA fuel tank now catches rifle fire.
+- game.log after a load and every run: no ROBZ-ALERT robz_smallarms_shell_tag, no unknown key or parse error in
+  car.ext, the moto includes, the 38 MG defs and 18 gun defs; a two-player run: no out-of-sync.
+
+### Open questions
+- Set 62 (Q-83, 10 questions: table scale, AP tables, per-calibre tables, DShK belt, zgkw303f, tractors, shields,
+  field-gun wheels, motorcycle wheels, jeep shields) and Set 63 (Q-84, 5 questions on the wear plan), both in
+  notes/robz-open-items.md.
+
+## 0zzp. Safety system: open tops and hatches (W9), fire by cause (W7)
+
+Owner, 2026-11-30, asked whether to start the safety packages that do not wait on the blast range test: "A".
+The same day the owner answered the follow-up questions 60.1-60.6 and 59.1 (Set 60) and changed the fire rule once
+more; each answer is quoted below. Status: loose tree only, not run in the game [T]. Records:
+E:\arsenal-tmp\wave14\safety79\safety79.records.md (changes79.tsv, patch79.js, gate79.js) and
+E:\arsenal-tmp\wave15\set60\set60.records.md (changes60.tsv). Plan: notes/robz-safety-redesign-plan.md A2, A9,
+Part 4 W7 / W9.
+Files: set/interaction_entity/tank.inc, NEW tank/safeties/safety_open.inc (251 lines) and
+tank/safeties/safety_fire.inc (484 lines); the four class files tank/tank_light / _medium / _heavy / _armoredcar.inc
+(two new arguments on each of the 92 damage rows); tank/general_scripts_defines.inc (59.1); 14 unit defs (the
+"opened" marker). Alerts: 14 robz_open_* and robz_fire_* plus robz_tank_break_bullet_shell, each with a row in
+notes/robz-script-alerts.md. 42 new tags (fire 26, open tops 16), no new flag. Every chance below comes from the
+plan or the owner's answers and is unsupported [I]; none of it was seen in the game [T].
+
+### Open tops and hatches (W9)
+| State | Who                                              | Pressure | Fragments | Man hit              |
+|-------|--------------------------------------------------|----------|-----------|----------------------|
+| E4    | open-topped vehicle (props "opened")             | 1.0      | 1.0       | a random seat        |
+| E2    | a man getting in or out, for 2 s                 | 0.5      | 0.3       | driver or commander  |
+| E3    | empty, evacuated vehicle                         | none     | contents  | ammunition or sight  |
+| E1    | commander turned out (com_mode units)            | 0.3      | 0.15      | the commander        |
+
+- One roll per burst, by the strongest blast layer that reached the vehicle (energy bands 8 / 5 / 3.4 / 1.4 / 0.02,
+  read from today's blast presets [I]): a crew man killed, badly hurt or lightly hurt. A closed, crewed tank is not
+  touched.
+- Pressure stun, owner "60.6 a": only an open-topped vehicle (E4) can be stunned 2 to 3 s by the pressure. Was: E1
+  (chance 0.3) and E2 (0.5) too; their wound outcomes stay. [T]
+- Stand-in until crew injuries (W6) exist: killed = the seat is killed; badly hurt = the whole vehicle is stunned
+  3 s; lightly hurt = a report line only. One call, robz_open_wound, which W6 takes over. Owner "60.5 b": the 3 s
+  stun stand-in stays.
+- The "opened" marker, owner "60.4 a": added to 14 unit defs, so these units are E4 (tag op_top at spawn) and an
+  explosive breaking inside calls the explosion: m10wolverine, m10wolverine_42, m10wolverine_eng, m36, m36_vet,
+  m36b1, m18, achilles, achilles_elite_gun, grille, m12gmc, m12gmc_vet, crusaderaa1, crusaderaa2. [T]
+
+### Fire (W7)
+- Ammunition fire: only when a round goes through hull or turret and reaches a rack zone that holds rounds. One
+  roll, for the first loaded zone the pierce reaches; the zones are where the ammunition is (by hull or turret
+  face). Chance = 0.425 x load share:
+
+  | fill (load / class reference) | zones loaded | share | chance per pierce              |
+  |-------------------------------|--------------|-------|--------------------------------|
+  | up to 0.15                    | HF           | 0.2   | 0.085                          |
+  | 0.15 to 0.5                   | HF SL SR     | 0.5   | 0.2125                         |
+  | 0.5 to 1.0 (a normal load)    | every zone   | 0.8   | 0.34                           |
+  | 1.0 to 1.5                    | every zone   | 1.0   | 0.425                          |
+  | over 1.5                      | every zone   | 1.0   | 0.425; instant detonation 0.3  |
+
+  An ammunition fire is a knock-out: fire and explosion as today, the crew bails, the vehicle is dead. The old
+  chance was 0 to 0.5 by shell size. The fighting-compartment spread uses the same table. [T]
+- Owner "60.1 is it realistic not to factor shell size/type/hit location? Should half it for now": the chance above
+  is half the first build (0.85 x share, 0.68 at a normal load). The instant detonation 0.3 is not halved; the E3
+  contents roll stays 0.05 (owner question open: halve it too). [T]
+- PROPOSAL, design only, NOT BUILT (owner decision open): a factor k for shell size and type, p = 0.425 x share x
+  k. Relative weights from the old per-class table [I]: small 0.1, medium 0.13, big 0.18, big HEAT 0.30,
+  cumulative 0.18; APCR about half of HE of the same size, no-filler about 0.8 x; scaled so the biggest common
+  round gives k = 1. One more argument on the 92 damage rows, no new tags. Hit location is already in (the zone).
+- Owner "60.2 c for now, note it": AT rifle (ptr), 20 mm and small APCR rounds keep their old ammunition fire
+  chance (the old per-class ammunition_loads line of 1.31.0), then the electrical roll. Review fix by Claude, same
+  reading: the armoured car bullet row (old chance 0.05) keeps the old line too (it had the zone rule, 0.34 at a
+  normal load). NOTED: these small-round rows are to be looked at again with the size / type factor. Rows whose old
+  chance was 0 (bullets on tanks, cumulative_charge) still start no ammunition or electrical fire. [T]
+- Engine fire, owner "60.3 a": per engine pierce, petrol 0.10 for bullets, AT rifles and 20 mm, 0.25 for every
+  other round; diesel = petrol x 0.4 [I] (0.04 / 0.10); a worn engine (wear pool at step 6 or more) +0.05. Was
+  0.25 petrol, 0.10 diesel for every round. A big HE burst on the engine deck 0.05 / 0.10 / 0.20. Half are put
+  out in 10 s, the rest spread into the fighting compartment. [T]
+- Electrical fire: 0.03 per hull or turret pierce, 0.05 once when a wear pool reaches step 8; 70 % put out.
+- Until the unit tags (W13) exist every vehicle uses its class: armoured car zones HF FR, light SL SR HF, medium
+  and heavy SL SR HF TB; all petrol; fill references 250 / 250 / 300 / 360 (the turret rows used 290 / 340
+  before).
+- 2026-11-30 owner: "Also drop the whole dry vs wet stowage notion from all notes. Its about where the ammunition is
+  for the most part" - the storage-type factor is removed; the rule goes by rack position and load.
+  Removed with it: three unit tags, a helper tag and two alerts. Tags now 42 (was 46), fire tags 26 (was 30).
+
+### Other (Set 60)
+- Owner "59.1 b": the AI-only crew loss on a worn-through plate ({on break_armor}) no longer runs for bullets; a
+  shell still does it. A round tagged both bullet and shell counts as a bullet and raises the alert
+  robz_tank_break_bullet_shell. [T]
+
+### Held
+- No blast size changed. "The explosion grows with the load carried" waits for W12.
+- Crew injuries (W6), unit tags (W13), propellant fire of solid-shot loads, the inside burst, mortar x 2, the
+  far tail band (W8), Ferdinand electrical x 2.
+- Bishop and ZSU-37 have no "opened" marker: their defs exist only in the base game paks, so the marker needs a
+  copy of the def in the mod (owner question open). Half-tracks and carriers outside the four class blocks: no
+  hooks.
+
+### Needs a game run [T]
+- Open-top Wespe and closed StuG under one barrage: near-burst lines on the Wespe only.
+- Commander out on a com_mode tank, HE near it: wound lines, no stun; hatch down: no lines.
+- M10 (or another marked unit): tag op_top at spawn; an explosive breaking inside calls the explosion.
+- 20 pierces into a Sherman with a full load: every ammunition fire ends dead; about 8 of 20 burn.
+- AT rifle, 20 mm or small APCR pierces: the old line chance and the electrical roll, no alert.
+- 20 engine pierces on a petrol tank: about 5 fires by shells, about 2 by machine-gun bullets; half put out.
+- A bullet wearing a plate through on an AI tank: no crew loss; a shell still does it.
+- game.log: ROBZ-ALERT robz_open_*, robz_fire_* and robz_tank_break_bullet_shell; no script error from the new
+  row arguments.
 
 ## 0zzo. Damage model left-overs (Set 57): AS.42 engine deck, mine rollers that can break, DShK barrel
 
@@ -4088,7 +4400,7 @@ robz_static_pierce_class_none, robz_static_canister_chain (S4, new). Still to do
 robz_static_spall_no_gated_volume (the spall census).
 Planned for systems not built yet (notes section 8, not in any script): robz_injury_state_unknown,
 robz_injury_on_dead, robz_ring_no_band, robz_static_ring_code_off_band, robz_ring_carrier_not_deleted,
-robz_fire_stowage_missing, robz_blast_wear_class_missing.
+robz_blast_wear_class_missing.
 
 Static checks (E:\arsenal-tmp\wave3\alerts\static.js, read-only), results 2026-11-29:
 

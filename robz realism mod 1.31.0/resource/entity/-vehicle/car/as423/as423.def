@@ -18,7 +18,9 @@
 	{volume "body4"
 		{tags "body"}
 		{component "body"}
-		{thickness 15		}
+		; 2026-11-30 owner: "59.8 a": body4 (engine deck) 15 -> 4 mm, sources gave 3 / 8.5 / 17 mm: the AS.42 was unarmoured, 3 mm
+		; sheet [I]; set 4 to stay above the body pierce threshold 3. The car.ext body area gives 4 to all body* anyway
+		{thickness 4} ; engine deck
 	}
 	("wheel" args "wheelright1")
 	("wheel" args "wheelleft1")

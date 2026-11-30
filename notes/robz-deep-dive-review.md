@@ -31,7 +31,9 @@ The ten findings that would change play the most:
    17 % permanent knock-out, penetrating or not. Spall rows also fire on track, barrel and ricochet hits. Data fix.
 2. After a pierce, every body hit by a round up to 75 mm kills the driver and every turret hit the gunner (1.00):
    about 1.6-1.9 dead per pierce, against about 1 killed or wounded per tank lost in the record ([K] low). Fire
-   depends on stowage (dry 60-80 % against wet 10-15 % of penetrated Shermans burned, [S]), not on shell filler.
+   depends on where the ammunition is (does the pierce reach a loaded rack) and on the load, not on shell filler.
+   2026-11-30 owner: "Also drop the whole dry vs wet stowage notion from all notes. Its about where the ammunition
+   is for the most part" - the storage-type factor is removed; the rule goes by rack position and load.
 3. The armour data is not a list of plates. One area covers the whole hull, 173 defs have their per-plate (Godny)
    maps overwritten by the macro, 40 macro calls pass body2/body3 values that are silently dropped, roof = belly.
    Sampled plates are 20-65 % off the real figures ([K]). A per-slab generator cannot be built from macro arguments.
@@ -107,8 +109,8 @@ Documents that carry the most weight, and documents that would settle the open p
 |             | limit definitions [S]                              | ORO-T-117                                          |
 | penetration | Bird and Livingston (2001) [K] medium; MIL-STD-662 | Bird and Livingston obliquity charts; MIL-STD-662  |
 |             | [K]; TM 9-1907 [K]; Jentz (1997) [K] medium        | sect. 3; NII-48 preface; Isigny trial (Aug 1944)   |
-| after-pen   | ORS 2 Report No. 12 via CMH 7(1) [S]; wet/dry      | DTIC ADA951850 Table VIII; ORO-T-117; TM 9-1904;   |
-|             | stowage chain via Zaloga and Hunnicutt [S]         | British 3.7-inch ammunition tables                 |
+| after-pen   | ORS 2 Report No. 12 via CMH 7(1) [S]               | DTIC ADA951850 Table VIII; ORO-T-117; TM 9-1904;   |
+|             |                                                    | British 3.7-inch ammunition tables                 |
 | crew-repair | Intelligence Bulletin Apr 1943 [R]; Dupuy on the   | ORS 2 Report No. 12; ORO-T-117; Wound Ballistics   |
 |             | Kursk Data Base [S]; Dupuy, Attrition (1990) [S]   | in WWII (DTIC ADA291697); First Army ordnance      |
 | subsystems  | unnamed 1988 155 mm test via StrategyPage [S];     | the 1988 primary report; TNA WO 291/399 (MORU Memo |
@@ -191,9 +193,9 @@ both = data now plus an AS64 part. dec = design decision touched ("-" = none).
 |     |             | -> c 32 for direct-fire HE on welded rolled   | factors          |      | C3               | D10   |
 |     |             | plate; cast 1.1, face-hardened 1.15, riveted  | unsupported      |      |                  |       |
 |     |             | 1.2; tank K-kill stays its own rung (E 24)    |                  |      |                  |       |
-| C16 | ammo fire   | no stowage input (filled/solid step 0.77) ->  | [S] 60-80 % vs   | data | after-pen C1     | -     |
-|     |             | stowage_dry 1.0, stowage_bins 0.6             | 10-15 %; bins    |      |                  |       |
-|     |             | (unsupported), stowage_wet 0.25 on p          | [N]              |      |                  |       |
+| C16 | ammo fire   | no rack input (filled/solid step 0.77) ->     | [S] 60-80 % of   | data | after-pen C1     | -     |
+|     |             | fire only when the pierce reaches a loaded    | pierces burned;  |      |                  |       |
+|     |             | rack zone (hit position); load fills zones    | zone share [I]   |      |                  |       |
 | C17 | walls       | wood 5/10, sandbag 10.5/25, brick 10.5/15,    | [R] FM 3-06.11,  | data | structures S1-3, | D8    |
 |     |             | concrete 8/25 (all one hit from 57 mm) ->     | FM 5-103         |      | S6               |       |
 |     |             | wood 5/20, sandbag 10.5/45, brick 12/45,      |                  |      |                  |       |
@@ -501,8 +503,8 @@ kind: data / AS64 / tool / "-" (test or accept). T = only a game run can tell.
 | 0-deg table, 30-deg      | 162 x cos 30 = 140 mm for  | German 30-deg test 120   | source column per row  | data |     |
 | target                   | KwK 36                     | at 100 m [K] medium      | (penetration C6)       |      |     |
 | AFTER A PIERCE           |                            |                          |                        |      |     |
-| rack over 200 %, solid   | 0.70 chance of a blow-up   | steep but plausible on a | stowage first (C16)    | data |     |
-| shot                     |                            | dry tank [K]             |                        |      |     |
+| rack over 200 %, solid   | 0.70 chance of a blow-up   | steep but plausible with | rack zones first (C16) | data |     |
+| shot                     |                            | a full rack [K]          |                        |      |     |
 | `cumulative` tested      | big HEAT may get 6 points, | -                        | move cumulative_big up | data | T   |
 | before `cumulative_big`  | not 8                      |                          |                        |      |     |
 | shell_big_no_filler      | bullet_detonate on a round | fragments, no burst      | inert detonate effect  | data | T   |
@@ -720,7 +722,7 @@ Range tests are on `E:\RobZ Realism\robz blast test range\`; they show what the 
 | perf through a hull to passengers                  | [T] M3 / 251 with 10 men, 155 mm at 8 m, count dead            |
 | prone factor                                       | [T] 105 mm at 0.9 r_k: 20 standing, 20 prone, 20 in a trench   |
 | crew casualties from non-pen hits; bail rates      | 2 ORS Report No. 12 (WO 291); WO 205/1165; ORO-T-117           |
-| brew-up rates by stowage                           | DTIC ADA951850 Table VIII; ORO-T-117                           |
+| brew-up rates per pierce, by rack position         | DTIC ADA951850 Table VIII; ORO-T-117                           |
 | crew casualties per pierce, AP vs hollow charge    | ORO-T-117 crew tables; 2 ORS tank casualty reports             |
 | obliquity multipliers by t/d and shell type        | Bird and Livingston (2001) charts and their BRL/Navy sources   |
 | criterion and angle of each mod penetration table  | the mod author's sources; a source audit of the gun files      |

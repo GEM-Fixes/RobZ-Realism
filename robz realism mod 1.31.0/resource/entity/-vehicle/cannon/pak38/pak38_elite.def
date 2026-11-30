@@ -4,6 +4,8 @@
 	{props "vehicle" "cannon" "wheeled" "vision_cannon_medium_elite" "muzzle_small" "medium_weapons"}
 
 	("armor_medium")
+	; 2026-11-30 owner: "59.7 a": shield (area shield*) 4 -> 8 mm, Pak 38 shield two 4 mm plates with a gap, one model volume: single-plate equivalent 8 [I]
+	{armor {setting "shield" {thickness 8}}}
 
 	; --- Godny hitbox armor (ported from GodnyMod: pak38.def) ---
 	("vol_gun_part" name(gun2))

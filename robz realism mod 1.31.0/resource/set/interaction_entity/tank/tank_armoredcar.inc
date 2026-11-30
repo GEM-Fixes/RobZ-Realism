@@ -13,6 +13,11 @@
 		pierce_internal_damage(0)
 		pierce_body__ammo_fire(0.05)
 		pierce_turret__ammo_fire(0.05)
+		; 2026-11-30 owner: "60.2 c for now, note it": 1 = old ammunition_loads line (small round), 0 = rack-zone rule, was none
+		; 2026-11-30 owner: "60.2 c for now, note it"; set at review by Claude: the bullet row of the armoured car has an old
+		;   ammunition fire chance of 0.05, so it is a small round too and keeps the old line (5 in 100 by the load) like ptr,
+		;   20mm and small APCR. Was: fire_old_ammo(0), which gave bullets the rack-zone rule (34 in 100 at a normal load).
+		fire_old_ammo(1)
 
 		pierce_transmission_break(0)
 		pierce_turret_drive_break(0)
@@ -43,6 +48,8 @@
 		;---------------------------
 		pierce_engine__engine_brake(0.30)
 		pierce_engine__engine_burn(0.10)
+		; 2026-11-30 owner: "60.3 a": engine fire chance on petrol (diesel x 0.4, worn +0.05), was 0.25 for every class
+		fire_engine(0.10)
 		pierce_engine__fuel_leak(0.1)
 		shell_shatter(0)
 
@@ -74,6 +81,8 @@
 		pierce_internal_damage(0.15)
 		pierce_body__ammo_fire(0.05)
 		pierce_turret__ammo_fire(0.05)
+		; 2026-11-30 owner: "60.2 c for now, note it": 1 = old ammunition_loads line (small round), 0 = rack-zone rule, was none
+		fire_old_ammo(1)
 
 		pierce_transmission_break(0)
 		pierce_turret_drive_break(0)
@@ -104,6 +113,8 @@
 		;---------------------------
 		pierce_engine__engine_brake(1.00)
 		pierce_engine__engine_burn(0.10)
+		; 2026-11-30 owner: "60.3 a": engine fire chance on petrol (diesel x 0.4, worn +0.05), was 0.25 for every class
+		fire_engine(0.10)
 		pierce_engine__fuel_leak(0.4)
 		shell_shatter(0)
 
@@ -135,6 +146,8 @@
 		pierce_internal_damage(0.20)
 		pierce_body__ammo_fire(0.03)
 		pierce_turret__ammo_fire(0.03)
+		; 2026-11-30 owner: "60.2 c for now, note it": 1 = old ammunition_loads line (small round), 0 = rack-zone rule, was none
+		fire_old_ammo(1)
 
 		pierce_transmission_break(0)
 		pierce_turret_drive_break(0)
@@ -165,6 +178,8 @@
 		;---------------------------
 		pierce_engine__engine_brake(1.00)
 		pierce_engine__engine_burn(0.10)
+		; 2026-11-30 owner: "60.3 a": engine fire chance on petrol (diesel x 0.4, worn +0.05), was 0.25 for every class
+		fire_engine(0.10)
 		pierce_engine__fuel_leak(0.5)
 		shell_shatter(0)
 
@@ -196,6 +211,8 @@
 		pierce_internal_damage(0.30)
 		pierce_body__ammo_fire(0.05)
 		pierce_turret__ammo_fire(0.05)
+		; 2026-11-30 owner: "60.2 c for now, note it": 1 = old ammunition_loads line (small round), 0 = rack-zone rule, was none
+		fire_old_ammo(0)
 
 		pierce_transmission_break(0)
 		pierce_turret_drive_break(0)
@@ -226,6 +243,8 @@
 		;---------------------------
 		pierce_engine__engine_brake(1.00)
 		pierce_engine__engine_burn(0.30)
+		; 2026-11-30 owner: "60.3 a": engine fire chance on petrol (diesel x 0.4, worn +0.05), was 0.25 for every class
+		fire_engine(0.25)
 		pierce_engine__fuel_leak(0.7)
 		shell_shatter(0.15)
 
@@ -257,6 +276,8 @@
 		pierce_internal_damage(0.40)
 		pierce_body__ammo_fire(0.05)
 		pierce_turret__ammo_fire(0.05)
+		; 2026-11-30 owner: "60.2 c for now, note it": 1 = old ammunition_loads line (small round), 0 = rack-zone rule, was none
+		fire_old_ammo(0)
 
 		pierce_transmission_break(0)
 		pierce_turret_drive_break(0)
@@ -287,6 +308,8 @@
 		;---------------------------
 		pierce_engine__engine_brake(1.00)
 		pierce_engine__engine_burn(0.35)
+		; 2026-11-30 owner: "60.3 a": engine fire chance on petrol (diesel x 0.4, worn +0.05), was 0.25 for every class
+		fire_engine(0.25)
 		pierce_engine__fuel_leak(0.8)
 		shell_shatter(0.1)
 
@@ -318,6 +341,8 @@
 		pierce_internal_damage(0.30)
 		pierce_body__ammo_fire(0.02)
 		pierce_turret__ammo_fire(0.02)
+		; 2026-11-30 owner: "60.2 c for now, note it": 1 = old ammunition_loads line (small round), 0 = rack-zone rule, was none
+		fire_old_ammo(1)
 
 		pierce_transmission_break(0)
 		pierce_turret_drive_break(0)
@@ -348,6 +373,8 @@
 		;---------------------------
 		pierce_engine__engine_brake(1.00)
 		pierce_engine__engine_burn(0.35)
+		; 2026-11-30 owner: "60.3 a": engine fire chance on petrol (diesel x 0.4, worn +0.05), was 0.25 for every class
+		fire_engine(0.25)
 		pierce_engine__fuel_leak(0.8)
 		shell_shatter(0)
 
@@ -379,6 +406,8 @@
 		pierce_internal_damage(0.50)
 		pierce_body__ammo_fire(0.1)
 		pierce_turret__ammo_fire(0.1)
+		; 2026-11-30 owner: "60.2 c for now, note it": 1 = old ammunition_loads line (small round), 0 = rack-zone rule, was none
+		fire_old_ammo(0)
 
 		pierce_transmission_break(0)
 		pierce_turret_drive_break(0)
@@ -409,6 +438,8 @@
 		;---------------------------
 		pierce_engine__engine_brake(1.00)
 		pierce_engine__engine_burn(0.35)
+		; 2026-11-30 owner: "60.3 a": engine fire chance on petrol (diesel x 0.4, worn +0.05), was 0.25 for every class
+		fire_engine(0.25)
 		pierce_engine__fuel_leak(0.8)
 		shell_shatter(0.1)
 
@@ -440,6 +471,8 @@
 		pierce_internal_damage(0.55)
 		pierce_body__ammo_fire(0.15)
 		pierce_turret__ammo_fire(0.08)
+		; 2026-11-30 owner: "60.2 c for now, note it": 1 = old ammunition_loads line (small round), 0 = rack-zone rule, was none
+		fire_old_ammo(0)
 
 		pierce_transmission_break(0)
 		pierce_turret_drive_break(0)
@@ -470,6 +503,8 @@
 		;---------------------------
 		pierce_engine__engine_brake(1.00)
 		pierce_engine__engine_burn(0.15)
+		; 2026-11-30 owner: "60.3 a": engine fire chance on petrol (diesel x 0.4, worn +0.05), was 0.25 for every class
+		fire_engine(0.25)
 		pierce_engine__fuel_leak(0.2)
 		shell_shatter(0.075)
 
@@ -501,6 +536,8 @@
 		pierce_internal_damage(0.40)
 		pierce_body__ammo_fire(0.1)
 		pierce_turret__ammo_fire(0.05)
+		; 2026-11-30 owner: "60.2 c for now, note it": 1 = old ammunition_loads line (small round), 0 = rack-zone rule, was none
+		fire_old_ammo(0)
 
 		pierce_transmission_break(0)
 		pierce_turret_drive_break(0)
@@ -531,6 +568,8 @@
 		;---------------------------
 		pierce_engine__engine_brake(1.00)
 		pierce_engine__engine_burn(0.30)
+		; 2026-11-30 owner: "60.3 a": engine fire chance on petrol (diesel x 0.4, worn +0.05), was 0.25 for every class
+		fire_engine(0.25)
 		pierce_engine__fuel_leak(0.40)
 		shell_shatter(0)
 
@@ -562,6 +601,8 @@
 		pierce_internal_damage(0.70)
 		pierce_body__ammo_fire(0.20)
 		pierce_turret__ammo_fire(0.10)
+		; 2026-11-30 owner: "60.2 c for now, note it": 1 = old ammunition_loads line (small round), 0 = rack-zone rule, was none
+		fire_old_ammo(0)
 
 		pierce_transmission_break(0)
 		pierce_turret_drive_break(0)
@@ -592,6 +633,8 @@
 		;---------------------------
 		pierce_engine__engine_brake(1.00)
 		pierce_engine__engine_burn(0.40)
+		; 2026-11-30 owner: "60.3 a": engine fire chance on petrol (diesel x 0.4, worn +0.05), was 0.25 for every class
+		fire_engine(0.25)
 		pierce_engine__fuel_leak(0.9)
 		shell_shatter(0.075)
 
@@ -623,6 +666,8 @@
 		pierce_internal_damage(0.70)
 		pierce_body__ammo_fire(0.30)
 		pierce_turret__ammo_fire(0.25)
+		; 2026-11-30 owner: "60.2 c for now, note it": 1 = old ammunition_loads line (small round), 0 = rack-zone rule, was none
+		fire_old_ammo(0)
 
 		pierce_transmission_break(0)
 		pierce_turret_drive_break(0)
@@ -653,6 +698,8 @@
 		;---------------------------
 		pierce_engine__engine_brake(0.50)
 		pierce_engine__engine_burn(0.50)
+		; 2026-11-30 owner: "60.3 a": engine fire chance on petrol (diesel x 0.4, worn +0.05), was 0.25 for every class
+		fire_engine(0.25)
 		pierce_engine__fuel_leak(1)
 		shell_shatter(0)
 
@@ -687,6 +734,8 @@
 		pierce_internal_damage(0.71)
 		pierce_body__ammo_fire(0.22)
 		pierce_turret__ammo_fire(0.16)
+		; 2026-11-30 owner: "60.2 c for now, note it": 1 = old ammunition_loads line (small round), 0 = rack-zone rule, was none
+		fire_old_ammo(0)
 
 		pierce_transmission_break(0)
 		pierce_turret_drive_break(0)
@@ -717,6 +766,8 @@
 		;---------------------------
 		pierce_engine__engine_brake(1)
 		pierce_engine__engine_burn(0.17)
+		; 2026-11-30 owner: "60.3 a": engine fire chance on petrol (diesel x 0.4, worn +0.05), was 0.25 for every class
+		fire_engine(0.25)
 		pierce_engine__fuel_leak(0.22)
 		shell_shatter(0.025)
 
@@ -748,6 +799,8 @@
 		pierce_internal_damage(0.50)
 		pierce_body__ammo_fire(0.40)
 		pierce_turret__ammo_fire(0.30)
+		; 2026-11-30 owner: "60.2 c for now, note it": 1 = old ammunition_loads line (small round), 0 = rack-zone rule, was none
+		fire_old_ammo(0)
 
 		pierce_transmission_break(0)
 		pierce_turret_drive_break(0)
@@ -778,6 +831,8 @@
 		;---------------------------
 		pierce_engine__engine_brake(1.00)
 		pierce_engine__engine_burn(0.40)
+		; 2026-11-30 owner: "60.3 a": engine fire chance on petrol (diesel x 0.4, worn +0.05), was 0.25 for every class
+		fire_engine(0.25)
 		pierce_engine__fuel_leak(0.45)
 		shell_shatter(0)
 
@@ -809,6 +864,8 @@
 		pierce_internal_damage(0.90)
 		pierce_body__ammo_fire(0.30)
 		pierce_turret__ammo_fire(0.20)
+		; 2026-11-30 owner: "60.2 c for now, note it": 1 = old ammunition_loads line (small round), 0 = rack-zone rule, was none
+		fire_old_ammo(0)
 
 		pierce_transmission_break(0)
 		pierce_turret_drive_break(0)
@@ -839,6 +896,8 @@
 		;---------------------------
 		pierce_engine__engine_brake(1.00)
 		pierce_engine__engine_burn(0.45)
+		; 2026-11-30 owner: "60.3 a": engine fire chance on petrol (diesel x 0.4, worn +0.05), was 0.25 for every class
+		fire_engine(0.25)
 		pierce_engine__fuel_leak(1)
 		shell_shatter(0.025)
 
@@ -870,6 +929,8 @@
 		pierce_internal_damage(0.90)
 		pierce_body__ammo_fire(0.45)
 		pierce_turret__ammo_fire(0.30)
+		; 2026-11-30 owner: "60.2 c for now, note it": 1 = old ammunition_loads line (small round), 0 = rack-zone rule, was none
+		fire_old_ammo(0)
 
 		pierce_transmission_break(0)
 		pierce_turret_drive_break(0)
@@ -900,6 +961,8 @@
 		;---------------------------
 		pierce_engine__engine_brake(0.50)
 		pierce_engine__engine_burn(0.50)
+		; 2026-11-30 owner: "60.3 a": engine fire chance on petrol (diesel x 0.4, worn +0.05), was 0.25 for every class
+		fire_engine(0.25)
 		pierce_engine__fuel_leak(1)
 		shell_shatter(0)
 
@@ -931,6 +994,8 @@
 		pierce_internal_damage(1)
 		pierce_body__ammo_fire(0.40)
 		pierce_turret__ammo_fire(0.30)
+		; 2026-11-30 owner: "60.2 c for now, note it": 1 = old ammunition_loads line (small round), 0 = rack-zone rule, was none
+		fire_old_ammo(0)
 
 		pierce_transmission_break(0)
 		pierce_turret_drive_break(0)
@@ -961,6 +1026,8 @@
 		;---------------------------
 		pierce_engine__engine_brake(1.00)
 		pierce_engine__engine_burn(0.50)
+		; 2026-11-30 owner: "60.3 a": engine fire chance on petrol (diesel x 0.4, worn +0.05), was 0.25 for every class
+		fire_engine(0.25)
 		pierce_engine__fuel_leak(1)
 		shell_shatter(0)
 
@@ -992,6 +1059,8 @@
 		pierce_internal_damage(1)
 		pierce_body__ammo_fire(0.45)
 		pierce_turret__ammo_fire(0.30)
+		; 2026-11-30 owner: "60.2 c for now, note it": 1 = old ammunition_loads line (small round), 0 = rack-zone rule, was none
+		fire_old_ammo(0)
 
 		pierce_transmission_break(0)
 		pierce_turret_drive_break(0)
@@ -1022,6 +1091,8 @@
 		;---------------------------
 		pierce_engine__engine_brake(1.00)
 		pierce_engine__engine_burn(0.50)
+		; 2026-11-30 owner: "60.3 a": engine fire chance on petrol (diesel x 0.4, worn +0.05), was 0.25 for every class
+		fire_engine(0.25)
 		pierce_engine__fuel_leak(1)
 		shell_shatter(0)
 
@@ -1053,6 +1124,8 @@
 		pierce_internal_damage(1)
 		pierce_body__ammo_fire(0.5)
 		pierce_turret__ammo_fire(0.4)
+		; 2026-11-30 owner: "60.2 c for now, note it": 1 = old ammunition_loads line (small round), 0 = rack-zone rule, was none
+		fire_old_ammo(0)
 
 		pierce_transmission_break(0)
 		pierce_turret_drive_break(0)
@@ -1083,6 +1156,8 @@
 		;---------------------------
 		pierce_engine__engine_brake(1.00)
 		pierce_engine__engine_burn(0.55)
+		; 2026-11-30 owner: "60.3 a": engine fire chance on petrol (diesel x 0.4, worn +0.05), was 0.25 for every class
+		fire_engine(0.25)
 		pierce_engine__fuel_leak(1)
 		shell_shatter(0)
 
@@ -1116,6 +1191,8 @@
 		pierce_internal_damage(0.70)
 		pierce_body__ammo_fire(0)
 		pierce_turret__ammo_fire(0)
+		; 2026-11-30 owner: "60.2 c for now, note it": 1 = old ammunition_loads line (small round), 0 = rack-zone rule, was none
+		fire_old_ammo(0)
 
 		pierce_transmission_break(0)
 		pierce_turret_drive_break(0)
@@ -1146,6 +1223,8 @@
 		;---------------------------
 		pierce_engine__engine_brake(1.00)
 		pierce_engine__engine_burn(0.90)
+		; 2026-11-30 owner: "60.3 a": engine fire chance on petrol (diesel x 0.4, worn +0.05), was 0.25 for every class
+		fire_engine(0.25)
 		pierce_engine__fuel_leak(1)
 		shell_shatter(0)
 
@@ -1177,6 +1256,8 @@
 		pierce_internal_damage(0.70)
 		pierce_body__ammo_fire(0.20)
 		pierce_turret__ammo_fire(0.10)
+		; 2026-11-30 owner: "60.2 c for now, note it": 1 = old ammunition_loads line (small round), 0 = rack-zone rule, was none
+		fire_old_ammo(0)
 
 		pierce_transmission_break(0)
 		pierce_turret_drive_break(0)
@@ -1207,6 +1288,8 @@
 		;---------------------------
 		pierce_engine__engine_brake(1.00)
 		pierce_engine__engine_burn(0.70)
+		; 2026-11-30 owner: "60.3 a": engine fire chance on petrol (diesel x 0.4, worn +0.05), was 0.25 for every class
+		fire_engine(0.25)
 		pierce_engine__fuel_leak(0.8)
 		shell_shatter(0)
 
@@ -1238,6 +1321,8 @@
 		pierce_internal_damage(0.80)
 		pierce_body__ammo_fire(0.25)
 		pierce_turret__ammo_fire(0.15)
+		; 2026-11-30 owner: "60.2 c for now, note it": 1 = old ammunition_loads line (small round), 0 = rack-zone rule, was none
+		fire_old_ammo(0)
 
 		pierce_transmission_break(0)
 		pierce_turret_drive_break(0)
@@ -1268,6 +1353,8 @@
 		;---------------------------
 		pierce_engine__engine_brake(1.00)
 		pierce_engine__engine_burn(0.80)
+		; 2026-11-30 owner: "60.3 a": engine fire chance on petrol (diesel x 0.4, worn +0.05), was 0.25 for every class
+		fire_engine(0.25)
 		pierce_engine__fuel_leak(0.9)
 		shell_shatter(0)
 
@@ -1299,6 +1386,8 @@
 		pierce_internal_damage(0.90)
 		pierce_body__ammo_fire(0.30)
 		pierce_turret__ammo_fire(0.20)
+		; 2026-11-30 owner: "60.2 c for now, note it": 1 = old ammunition_loads line (small round), 0 = rack-zone rule, was none
+		fire_old_ammo(0)
 
 		pierce_transmission_break(0)
 		pierce_turret_drive_break(0)
@@ -1329,6 +1418,8 @@
 		;---------------------------
 		pierce_engine__engine_brake(1.00)
 		pierce_engine__engine_burn(0.90)
+		; 2026-11-30 owner: "60.3 a": engine fire chance on petrol (diesel x 0.4, worn +0.05), was 0.25 for every class
+		fire_engine(0.25)
 		pierce_engine__fuel_leak(1)
 		shell_shatter(0)
 
@@ -1360,6 +1451,8 @@
 		pierce_internal_damage(0.95)
 		pierce_body__ammo_fire(0.35)
 		pierce_turret__ammo_fire(0.25)
+		; 2026-11-30 owner: "60.2 c for now, note it": 1 = old ammunition_loads line (small round), 0 = rack-zone rule, was none
+		fire_old_ammo(0)
 
 		pierce_transmission_break(0)
 		pierce_turret_drive_break(0)
@@ -1390,6 +1483,8 @@
 		;---------------------------
 		pierce_engine__engine_brake(1.00)
 		pierce_engine__engine_burn(0.95)
+		; 2026-11-30 owner: "60.3 a": engine fire chance on petrol (diesel x 0.4, worn +0.05), was 0.25 for every class
+		fire_engine(0.25)
 		pierce_engine__fuel_leak(1)
 		shell_shatter(0)
 

@@ -125,12 +125,18 @@ actor
 	{armor
 		{setting "body"
 			;{thickness (* %b %k)}
+			; 2026-11-30 owner: "59.1 b": body and cargo bed (area body*) per-volume 1-20 -> 4 mm, sheet 1-2 mm on a frame [I];
+			; 4 stays above the pierce threshold 3 below. The area value wins over every body* volume value (eGameEntityArmor.cpp:135-137)
+			{thickness 4} ; body area
 			{threshold
 				{blast
 					{value 5}
 				}
 				{pierce
 					{value 3}
+					; 2026-11-30 owner: "59.1 b": body pierce calibre gate none -> 12 mm, calibre 12 gate: rifle-calibre rounds add no wear (eGameEntityArmor.cpp:156-157), coordinator interim until a wear system
+					; rifle and MG ball still go through 4 mm, but a riddled body no longer makes the truck lost (car.inc on break body)
+					{calibre 12}
 				}
 			}
 			{durability
@@ -165,6 +171,9 @@ actor
 		}
 		{setting "engine"
 			;{thickness (* 2.5 %b)}
+			; 2026-11-30 owner: "59.1 b": engine (area engine*) per-volume 3-15 -> 6 mm, stand-in for block, radiator and fittings [I];
+			; rifle fire passes only at short range and the engine stops by wear (durability 75 below), design 6.1
+			{thickness 6} ; engine area
 			{threshold
 				{blast
 					{value 5}
@@ -185,7 +194,8 @@ actor
 			{volumes "engine*"}
 		}
 		{setting "wheel"
-			{thickness 5}
+			; 2026-11-30 owner: "59.1 b": wheels (area wheel*) 5 -> 2 mm, tyre on a pressed steel disc [I]; wear breaks the wheel (repairable)
+			{thickness 2} ; wheel area
 			{threshold
 				{blast
 					{value 10}
@@ -206,7 +216,8 @@ actor
 			{volumes "wheel*"}
 		}
 		{setting "cabin"
-			{thickness 5}
+			; 2026-11-30 owner: "59.1 b": cabin (area cabin*) 5 -> 1.5 mm, cab sheet about 1 mm [I]; the bullet that passes can hit the crew
+			{thickness 1.5} ; cabin area
 			{threshold
 				{blast
 					{value 1}

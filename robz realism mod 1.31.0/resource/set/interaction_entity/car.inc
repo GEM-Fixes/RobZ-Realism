@@ -38,6 +38,23 @@
 		{link_sound "exhaust"		"vehicle/engine/car_up"}
 	}
 	{on pierce
+		; 2026-11-30 owner: "59.1 b", "59.3 b": small arms (stuff tag bullet: pistol, SMG, rifle, MG, HMG) take
+		; this branch first: an engine pass stops the engine 10 in 100 (repairable); an incendiary bullet (tag inc)
+		; also starts a fire 10 in 100. Was: the lines after the else below for every round (30 in 100 engine
+		; kill plus fire on any pass). Shells, 20 mm and the AT rifles (tags small zenite ptr, no bullet tag) keep
+		; those lines unchanged. Design: notes/robz-small-arms-vs-armour.md sections 6.1 and 11.
+		{if stuff "bullet"
+			; ALERT robz_smallarms_shell_tag (notes/robz-script-alerts.md): one test
+			{if stuff "shell" {con "ROBZ-ALERT robz_smallarms_shell_tag: a round with both bullet and shell tags took the small arms branch, car.inc car on pierce"}}
+			{if volume "engine"
+				; radiator, ignition or fuel line hit: 10 in 100 per pass (owner "59.3 b"; the pilot used 5)
+				{if rand 0.1 {components "engine" break}}
+				; incendiary bullet (tag inc: .50 inc belt, every DShK belt): fire 10 in 100 per pass
+				{if stuff "inc"
+					{if rand 0.1 {call "_burn"}}
+				}
+			}
+			else
 		{if volume "engine"
 			{if rand 0.3
 				{components "engine" break}
@@ -61,12 +78,27 @@
 			else stuff "shell"
 			{components "body" break}
 		}
+		} ; end of the small arms if (2026-11-30, owner "59.1 b")
 	}
 
 	{on break_armor
 		{if name "pierce"
 			{if volume "fuel"
-				{call "pierce_fuel"}
+				; 2026-11-30 owner: "59.1 b": a worn-through fuel tank: incendiary bullets and every
+				; round without the bullet tag keep the old roll (pierce_fuel: 50 in 100 fire); ball and AP bullets
+				; reach pierce_fuel in one roll of five (10 in 100 fire in all), as the pilot.
+				; Was: call pierce_fuel for every round. If break_armor gives no stuff, the old roll stays.
+				{if stuff "bullet"
+					; ALERT robz_smallarms_shell_tag: one test
+					{if stuff "shell" {con "ROBZ-ALERT robz_smallarms_shell_tag: a round with both bullet and shell tags took the small arms branch, car.inc car on break_armor fuel"}}
+					{if stuff "inc"
+						{call "pierce_fuel"}
+						else rand 0.2
+						{call "pierce_fuel"}
+					}
+					else
+					{call "pierce_fuel"}
+				}
 			}
 			else name "blast"
 			{if volume "body"

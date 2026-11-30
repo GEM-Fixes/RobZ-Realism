@@ -165,6 +165,39 @@ Paths are under `set/interaction_entity/`. Cost: what the alert adds to the norm
 | robz_blast_f_core_alive                | human.inc {on "blast_f_kill"}, 0.1 s timer (F-long build 2026-11-30, blast test range only) | a man alive and not knocked out 0.1 s after an F core kill or a rung roll that came up | the outright kill (health_damage 100000) did not kill: friendly fire off (CanHarm), a breed or difficulty factor, or an engine path not read [T]. Check who fired and the difficulty | one timer per F kill | high |
 | robz_blast_f_player                    | human.inc {on "blast_f_lock_on"} (F-long build 2026-11-30, blast test range only) | a player-controlled man (user_control) took the F core or ladder path | the F kill and the spare damage use health_damage_count, not the player blast table (eIA_Actor.cpp eHealthDamageBlast); see whether direct-control men die as the owner wants | one test per F roll | low |
 | robz_ap_steel_blast_smoke_round        | generic.inc "generic" {on pierce} (new 2026-11-30, owner "54.4 b"), steel chain, `else stuff "shell"` catch-all: `{if stuff "sm" {con ...}}` | a smoke round (tag sm) went through a steel plate and got the catch-all spall blast (c4 1, 6-9 m) | the 4 smoke rounds that reach the catch-all (105 ger / us sm, 75 gers sm, 76 us sm) carry no class tag, so a smoke shell that pierces thin steel throws the biggest AP spall blast. Expected rarely (a smoke round seldom pierces); many lines mean smoke rounds pierce often: give them a no-blast class or an empty `else stuff "sm"` branch above the catch-all (owner call). The blast itself is unchanged | one test per catch-all pierce | low |
+| robz_open_state_stuck_door | safety_open.inc robz_open_door | ex_door 5 s after crew event | cleared | 1 timer | low |
+| robz_open_com_unknown | safety_open.inc robz_open_state | both hatch_mode tags | taken as down | 2 tests | low |
+| robz_open_double_roll | safety_open.inc robz_open_roll | 2nd roll for one burst | no outcome | 0 | medium |
+| robz_open_dead_vehicle | safety_open.inc robz_open_roll | KO between burst and roll | no roll | 1 test | low |
+| robz_open_evac_with_crew | safety_open.inc robz_open_roll | ex_evac while operatable | cleared | 1 test | medium |
+| robz_fire_load_class_missing | safety_fire.inc robz_fire_class_zones | no class | light zones, 250 | 1/unit | low |
+| robz_fire_fill_out_of_band | safety_fire.inc robz_fire_fill | load over 3 x reference | as over 1.5 | 1/unit | low |
+| robz_fire_zone_none | safety_fire.inc robz_fire_face_body / _turret | pierce with no face | no ammo roll | 0 | high |
+| robz_fire_double_start | safety_fire.inc robz_fire_ammo / _engine / _elec | kind burns | no 2nd | 1 test | medium |
+| robz_fire_explode_zero_load | safety_fire.inc robz_fire_ammo | ammo fire, no rounds | burns out | 0 | medium |
+| robz_fire_out_but_burning | safety_fire.inc robz_fire_engine | old fuel fire burns | view kept | 1 test | low |
+| robz_fire_spread_loop | safety_fire.inc robz_fire_spread | 2nd spread, not KO | no 2nd spread | 1 test | high |
+| robz_fire_small_row_mismatch | safety_fire.inc robz_fire_small_check | wrong row | old line | 3 tests | medium |
+| robz_fire_engine_chance_high | safety_fire.inc robz_fire_engine_pierce | over 0.5 | as given | 1 rand | medium |
+| robz_tank_break_bullet_shell | general_scripts_defines.inc break_armor | both tags | no crew loss | 1 test | low |
+| robz_smallarms_shell_tag | car.inc pierce, fuel; moto.inc | bullet + shell | took bullet branch | 1 test | high |
+
+Rows added 2026-11-30 (W7 fire + W9 open tops, owner "A"; wave14 safety79 records). Both files are in tank/safeties/.
+Cells are short; the file comment above each alert says more. Not run in the game [T].
+A unit with no fire tags at all takes the class fallback (expected until W13 safetygen runs). Two rows of this
+build were removed 2026-11-30, see the Set 60 paragraph below.
+Not written, with the reason: robz_open_state_both (states resolve by a fixed priority; the one real clash is
+robz_open_evac_with_crew), robz_open_no_class (bands come from min_energy, no shell class tag is read),
+robz_open_inside_no_bay (inside burst held: no vol_open_top), robz_fire_engine_on_no_engine (both triggers need the
+engine volume), robz_fire_prop_tag_missing and robz_fire_total_over_cap (prop_load and load-sized blasts held, W12),
+robz_fire_ref_shift (a static check), robz_fire_chain_depth (no count across vehicles in script),
+robz_fire_kill_before_bail (the kill_crew order in pre_explosion is held).
+
+Row added 2026-11-30 (wave 15 smallarms-scripts, owner "59.1 b", "59.3 b"): robz_smallarms_shell_tag, one name in
+three places (car.inc "car" {on pierce} and {on break_armor} fuel tank, moto.inc "moto" {on pierce}); the log line
+names the place. A round with both tags takes the small-arms branch instead of the shell lines: check its tags.
+Planned static checks, not built (notes/robz-small-arms-vs-armour.md 6.2): robz_smallarms_threshold_above_plate,
+robz_smallarms_zenite_bullet, robz_smallarms_inc_untagged. Not run in the game [T].
 
 Rows added 2026-11-30 (F-long blast build, blast test range only): robz_blast_f_band_gap, _two_ladder, _core_alive,
 _player. robz_blast_f_no_group is not built: the build has no group tags (stuff reads the launcher of a shell), so
@@ -223,6 +256,16 @@ Blast test range sub-mod (not RobZ, test only; BALANCE 0zv, test set 30.3): its 
 | robz_roller_double_break           | tank.inc "mine_exploder" {on break}, component roller (Set 57, 2026-11-30)               | the roller part broke while robz_roller_off was still set             | a repair did not clear the tag (repair handler skipped), or the engine broke a broken part again. The break actions run as before | one tag test per roller break | low |
 | robz_roller_repair_untracked       | tank.inc "mine_exploder" {on repair}, component roller (Set 57, 2026-11-30)              | the roller part was repaired but robz_roller_off was not set          | the part broke by a path that skipped the break handler, so the drums were never hidden. Check {on break} of the block | one tag test per roller repair | low |
 
+Rows added 2026-11-30 (Set 60, owner "60.2 c for now, note it", "60.3 a", "59.1 b"; wave15 set60 records).
+robz_fire_small_row_mismatch: a class-file row with fire_old_ammo 1 (old ammunition line) ran for a round without
+the stuff tag ptr, 20mm or shell_small_apcr. robz_fire_engine_chance_high: a row gives fire_engine over 0.5.
+robz_tank_break_bullet_shell: the AI-only crew loss on a worn-through body plate is now for non-bullets only; a
+round with both tags is taken as a bullet. Not run in the game [T].
+Rows removed 2026-11-30 (owner: "Also drop the whole dry vs wet stowage notion from all notes. Its about where
+the ammunition is for the most part"): the fire rule has no storage factor and no storage tags any more, so
+robz_fire_stowage_missing (zone tags but no storage tag) has nothing to check, and robz_fire_no_zone_tags (a
+storage tag but no zone tag) had no other trigger. Both are gone from safety_fire.inc.
+
 ### 6.2 Static checks (a tool reads the data; run before every release)
 
 | name                              | what it reads                                   | what it catches | result 2026-11-29 (wave 4) | severity |
@@ -273,7 +316,7 @@ robz_spall_after_pierce (section 6.1).
 |-------------------------------------------------|-------------------------------|
 | crew injury abstraction (finding 1)             | robz_injury_state_unknown: an injury tag outside the known set; robz_injury_on_dead: an injury roll on a dead seat |
 | far fragment ring as chance dummies (finding 4) | the same set as the canister: robz_ring_no_band, robz_static_ring_code_off_band, robz_ring_carrier_not_deleted (one timer per shot) |
-| fire by ammunition stowage and origin (finding 2) | robz_fire_stowage_missing: a vehicle with no stowage tag reaching the fire roll (final `else` of the stowage chain) |
+| fire by rack zone (finding 2)                  | none: robz_fire_stowage_missing was removed 2026-11-30 |
 | thick-armour HE wear (r 0.2-0.35)               | robz_blast_wear_class_missing: a blast class with no wear row (final `else` of the class chain) |
 | the damage counter's first counted hit          | if the owner wants it: an explicit first-hit branch so robz_damage_counter_no_row logs only case (b) (open question). Built 2026-11-29: Wave 7b part 3 (BALANCE 0zt section 19), case (b) only |
 | static checks in the tools repo                 | move static.js into `C:\dev\as64\src\tools` (a `robz` check group) so the mod checker runs it |

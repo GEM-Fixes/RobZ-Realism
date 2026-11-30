@@ -73,9 +73,11 @@ Ricochets on those three parts still roll spall today.
 action and his seat is off, but he lives. Each hit adds steps. It ends only when another man takes his seat; no
 healing inside, no timer. Today's kill rows stay until this is built. DECIDED, PLANNED.
 
-**Fire.** Three causes. Ammunition fire: did the hit reach a rack that holds rounds, and how is it stowed (dry,
-bins, wet); more explosives aboard means more racks loaded. Engine fire: engine hits, often put out. Electrical
-fire: small, mostly put out. The explosion size comes from the live explosive total the mod already reads. PLANNED.
+**Fire.** Three causes. Ammunition fire: did the hit reach a rack that holds rounds (where the ammunition is); more
+explosives aboard means more racks loaded. Engine fire: engine hits, often put out. Electrical fire: small, mostly
+put out. The explosion size comes from the live explosive total the mod already reads. PLANNED.
+2026-11-30 owner: "Also drop the whole dry vs wet stowage notion from all notes. Its about where the ammunition is
+for the most part" - the storage-type factor is removed; the rule goes by rack position and load.
 
 **Open tops and open hatches.** One exposure scale: closed, commander out, crew getting in or out, evacuated, open
 top. A near burst can hurt exposed men by pressure (only within a few metres) and by falling fragments (the main
@@ -98,7 +100,7 @@ not dead (owner 2026-11-29); that is what the game does today. DECIDED.
 ```
 plate defeated by HE:   t_def = c x W^(1/3)        c = 32 mm per kg^(1/3) (decided), W = filler kg
 band of a hit:          r = t_def / plate          bands start at r 0.15
-ammunition fire:        p = 0.85 x stowage x share of hits that find rounds (by load)
+ammunition fire:        p = 0.425 x share of hits that find rounds (by load; 0.85 halved 2026-11-30)
 fragment rings:         M_c = projectile - filler kg;  r_k = 3.188 x M_c^0.441 m;  rings 1.15-3 r_k, cut at 30 m
 ```
 Corrected 2026-11-29, owner: "the amount of metal should make the chance of damage/kill rings larger. The overall kill

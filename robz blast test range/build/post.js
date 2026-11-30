@@ -115,7 +115,9 @@ for (const b of bays) {
     const n = b.row || 1;
     for (let k = 0; k < n; k++) props.push({ def: b.def, x: b.x, y: b.y + (k - (n - 1) / 2) * 3, zl });
   } else if (b.side === 'mine') {
-    ents.push({ kind: 'Entity', def: b.def, x: b.x, y: b.y, zl: 0, side: 'enemy', tags: ['enemy', 'rb_' + b.id] });
+    // 2026-11-30: plain = not an actor. Only actors (men, vehicles, guns) may carry Player and MID in a mission
+    // file; with them on the mine the game stopped on load with "unexpected token" (eActorSerialize.cpp:42-46).
+    ents.push({ kind: 'Entity', def: b.def, x: b.x, y: b.y, zl: 0, side: 'enemy', plain: true, tags: ['enemy', 'rb_' + b.id] });
   } else {
     ents.push({ kind: 'Entity', def: b.def, x: b.x, y: b.y, zl, side: 'enemy', tags: ['enemy', 'rb_' + b.id] });
     for (let c = 0; c < (b.crew || 0); c++)
@@ -201,8 +203,10 @@ lines.push('\t; RobZ blast test range: units laid out by post.js (2026-11-29, ba
 let uid = 0xd000, mid = 1;
 ents.forEach(e => {
   e.uid = '0x' + (uid++).toString(16);
-  lines.push(`\t{${e.kind} "${e.def}" ${e.uid}`, `\t\t{Position ${P(e.x)} ${P(e.y)}}`, `\t\t{xform zl ${e.zl}}`,
-    `\t\t{Player ${e.side === 'player' ? 2 : 1}}`, `\t\t{MID ${mid++}}`, '\t}');
+  lines.push(`\t{${e.kind} "${e.def}" ${e.uid}`, `\t\t{Position ${P(e.x)} ${P(e.y)}}`, `\t\t{xform zl ${e.zl}}`);
+  const m = mid++; // the number is used up for a plain entity too, so the others keep theirs
+  if (!e.plain) lines.push(`\t\t{Player ${e.side === 'player' ? 2 : 1}}`, `\t\t{MID ${m}}`);
+  lines.push('\t}');
 });
 ents.forEach(e => lines.push(`\t{Tags ${e.tags.map(t => '"' + t + '"').join(' ')} ${e.uid}}`));
 ents.filter(e => e.kind === 'Human').forEach(e => {

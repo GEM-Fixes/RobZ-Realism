@@ -2,7 +2,9 @@
 {game_entity
 	(include "/properties/tank.ext")
 	(include "/properties/selection/vehicle.inc"  scale(1.2))
-	{props "heavy" "turret_rotator" "vision_vehicle_high" "muzzle_large_sides_reduced" "gun_mode_change" "m36"}
+	; 2026-11-30 owner: "60.4 a": props "opened" added: the open-top state E4 (tank.inc block "opened tank": tag op_top on
+	;   spawn, explosive_broken calls the explosion at once). Was: the same props without "opened"
+	{props "heavy" "turret_rotator" "vision_vehicle_high" "muzzle_large_sides_reduced" "gun_mode_change" "m36" "opened"}
 
 	{extender "enumerator"}
 
