@@ -5830,6 +5830,14 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   - Pathfinding [V code]: the mark is only a sprite view (eActor.cpp:450-510,
                     m_selectionMark); path size comes from the pather profile (PatherID, pather.set
                     Radius). The box changes nothing there. Per-unit path width would be a separate job.
+            N-103 OWNER 00:23 2026-12-04: "yes do sizing path width per unit". Today one radius per class in
+                  set/pather.set (tank, tank.light, armored 2.25 m; vehicle.large, cannon.large 2;
+                  vehicle.small, cannon.small 1.5; cannon.carried 1), unit key PatherID.
+                  Job pathsize started, first stage read only for the mod (the selection box job is
+                  writing the same defs): engine read (what Radius does, cost of more profiles, name
+                  keyed uses, risks of smaller and larger radii), a ladder of radius classes, tool
+                  tools/pathsize, preview in E:/arsenal-tmp/wave23/pathsize/plan. Write after the owner
+                  sees the preview. Result to be added.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat
