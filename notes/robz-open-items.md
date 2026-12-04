@@ -7152,6 +7152,35 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   The running GUI had to be restarted to load the fix. I stopped it (process on
                   port 47811, by id); the start was refused (launch guard). Owner to start it:
                   node tools/gui/gui.js --port 47811. Then: previews and minimap for the 2 maps.
+            N-170 RESULT 17:43 2026-12-04 graphic, owner: "Create a graphic showing how the old robz
+                  vehicle entities handled explosions and penetrations to how they do now. All
+                  cases."; "old as in 1.30.10 robz". Page published and sent. Data:
+                  E:/arsenal-tmp/wave23/oldnew/cases.json (202 cells, 17 classes: 187 changed, 12
+                  unchanged, 3 not established). Old side = Workshop 1.30.10 gamelogic pak.
+                  Found: tank engine hits started no fire in 1.30.10 already; AT rifle engine
+                  fire 0.05 in the script, 0.10 in a header comment; armoured car blast row gap.
+            N-171 RESULT 17:43 2026-12-04 split survey, owner: "batch you can split the shrapnel and
+                  canister files into their own mod". Read only, nothing moved.
+                  E:/arsenal-tmp/wave23/scsplit/survey.md + files.json (265 rows).
+                  Origin: base game has no such round; 1.30.10 had only the plain 37 mm canister
+                  (bullet37.canister.ammo, shell_canister_37 model, block in 37mm_m3, 37mm_l40);
+                  the rest was added 2026-11-29/30. Main mod: 36 round files, 20 files named so
+                  but not rounds (AP mine effect, ammo pack models; stay), 82 shared files with
+                  lines for the rounds (18 guns, 48 unit defs, resupply_generic.inc, 4 texts,
+                  ammo.set, range scale, 8 interaction files). Test range: 77 test files, 15
+                  copies of main mod files, 7 build scripts (gridgen.js not in git).
+                  Only the load lines (48 unit defs + resupply_generic.inc) must leave with the
+                  rounds; a sub-mod has to replace those 49 files whole (goes stale as the defs
+                  change: needs a generator with anchor checks). Rest should be inert [T].
+                  Plans: 1 tests only move (0 main files change); 2 added rounds move, 37 mm
+                  restored (32 leave, 49 edited); 3 every round moves (36 leave, 49 edited).
+                  OPEN: owner choice (Set 158).
+                  DEFECTS found: test range entity.set copy lacks the includes robz_crash.inc,
+                  robz_sa_class.inc, robz_tear.inc (load error risk with the range enabled, [T]);
+                  its dummy.inc / human.inc copies lack 154 / 58 main mod lines;
+                  shell_canister_37.def line 7 still names "bullet37 canister" (no such ammo
+                  file since the rename, N-39 c missed it); ZiS-3 and M1943 fillings still take
+                  the canister item.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat
