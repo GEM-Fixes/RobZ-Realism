@@ -143,12 +143,15 @@ aimed shots at the ammunition and engine pay off.
 
 ## Open tops and hatches
 
-Crews of open-topped vehicles, commanders who are turned out and soldiers getting in or out can now be killed or wounded
-by a burst nearby. Only an open-topped vehicle can be stunned for 2 to 3 seconds by the blast pressure, while closed
-tanks are not. Vehicles such as the M10, M36, M18, Achilles, Grille, M12 and Crusader AA are now marked as open-topped,
-and their open roofs give almost no armour. Keep open vehicles away from mortar and artillery fire and out of reach of
-enemy grenades. A tank with its commander inside and hatches closed is not touched by this rule, so button up when
-shells start landing.
+Crews of open-topped vehicles, commanders who are turned out and soldiers getting in or out can be killed or wounded by
+a burst nearby, while a tank with its commander inside and hatches closed is not touched by this rule. A grenade, fire
+bottle, shell or mortar bomb that lands inside an open fighting compartment now bursts among the crew: everyone is
+stunned, one man is often killed and another badly hurt, the ammunition aboard can go up and a fire bottle can set the
+compartment alight. About 90 open vehicles, from half-tracks, carriers and scout cars to open tank destroyers,
+self-propelled guns and anti-aircraft tanks, got real openings in their roofs and the open-top marking. Turrets under a
+wire mesh screen, as on the small German armoured cars, still stop a thrown grenade, but a burst or a fire bottle on the
+mesh now hurts the crew below as if it had landed inside. More open crewmen, such as the commanders of the M19 and the
+Crusader AA tanks, can now be hit, so keep open vehicles away from mortar fire and out of grenade range.
 
 ## Small arms against soft vehicles
 

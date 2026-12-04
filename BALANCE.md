@@ -15,6 +15,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 
 ## Topics (newest first)
 
+0zzzh. Open tops follow-up: medium tanks, mesh-screened turret tops, seats made active (2026-12-04)
 0zzzg. Open tops: grenades and shells that burst inside the fighting compartment, contusion (2026-12-04)
 0zzzf. Paradrop sound: own loudness class, heard from any distance (2026-12-04)
 0zzze. Bot: AI Spawn Improved replaces the RobZ bot (2026-12-04)
@@ -94,10 +95,46 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
 
+## 0zzzh. Open tops follow-up: medium tanks, mesh-screened turret tops, seats made active
+
+Owner 2026-12-04: "Do all of it for all" (medium tanks); on the mesh turrets "no but blast hits and fire to it
+should approximate the effect internally from the impact there"; on seats with no bone "Add bones for the models
+missing them". Not run in the game [T]. Inside rule and its table: 0zzzg.
+
+| what                                         | before                           | after                            |
+|----------------------------------------------|----------------------------------|----------------------------------|
+| prop "opened" on medium tank defs            | missing on m19, welberwind       | set (all other open medium defs  |
+|                                              |                                  | had it)                          |
+| falling round over an open medium tank seat  | outside on all 55 seat columns   | inside on 44 of 55 [V ray test]  |
+| grenade dropped into an open medium tank     | not recorded                     | caught on 48 of 55 columns       |
+| burst on a mesh turret top (grenade, shell,  | outside roll only (no hole)      | inside table: energy over 0.3,   |
+| mortar bomb, rifle grenade)                  |                                  | crew stun 3 s, 0.8 one killed +  |
+|                                              |                                  | one badly hurt, ammunition roll  |
+|                                              |                                  | by load [E]                      |
+| fire bottle breaking on a mesh turret top    | outside                          | crew stun 3 s, compartment fire  |
+|                                              |                                  | 0.5 [E]                          |
+| seats with no link bone (cannot be hit by    | 7 seats + np 234/1 commander     | active                           |
+| the inside roll)                             |                                  |                                  |
+
+Mesh turret rule: Sd.Kfz. 222, 223, 234/1, np 234/1 and np 250/9. The screen stops a grenade (no hole), but a
+burst or a fire bottle on the mesh runs the inside table. The figures are an estimate [E]: the open-bay inside
+table as built is reused, since the plan has no mesh figures. A burst on the mesh with energy 0.3 or less rolls
+nothing inside (alert robz_open_mesh_weak).
+
+Medium tank defs "opened": m19 and welberwind. Seats made active (link bone added): t19 commander,
+m15_contraereo commander, m36b1 loader, m19 commander, crusaderaa1 commander, crusaderaa2 commander, lvt4
+commander; with the mesh job, the np 234/1 commander. With the medium tank job the loader seat "charger" of
+Achilles, M10 and M36 (7 defs) and four Ostwind rider seats got bones too.
+
+How it plays: open tank destroyers and self-propelled guns of the medium class now take an inside burst like the
+half-tracks and carriers. A grenade on a 222, 223 or 234/1 screen no longer gets only the outside roll: the
+crew below gets the inside roll, though a grenade on the 2 cm edge or the narrow front of the np tops still counts
+as outside [I].
+
 ## 0zzzg. Open tops: grenades and shells that burst inside the fighting compartment, contusion
 
 Owner 2026-12-04 on the open-top survey: "Do all of it for all". Loose tree only, not run in the game [T]. Every
-chance is unsupported [I] (tank/safeties/safety_open_inside.inc). Medium tanks are not marked yet (job running).
+chance is unsupported [I] (tank/safeties/safety_open_inside.inc). Medium tanks: see 0zzzh.
 
 | what                                         | before                           | after                            |
 |----------------------------------------------|----------------------------------|----------------------------------|
@@ -116,7 +153,8 @@ chance is unsupported [I] (tank/safeties/safety_open_inside.inc). Medium tanks a
 How it plays: a grenade thrown into a half-track, carrier or open tank destroyer now lands on the floor, rests
 by a crewman with a seat bone and bursts inside; the same grenade beside the hull gets only the outside roll. A
 burst outside while a live grenade lies in the bay counts as inside (small window, 6 s). Seats with no bone
-cannot be reached (see CHANGES.md). Only the seats gunner, charger, commander, driver and gunner2 are rolled.
+cannot be reached (see CHANGES.md; 8 of them got a bone, 0zzzh). Only the seats gunner, charger, commander,
+driver and gunner2 are rolled.
 
 ## 0zzzf. Paradrop sound: own loudness class, heard from any distance
 

@@ -8,13 +8,68 @@ Baseline: the imported mod (git "Start (part N/28)"). Covered: 2026-11-16 to 202
 Every balance and gameplay value is listed in BALANCE.md. Nothing has been tested in the game yet.
 
 Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothing built since the 2026-11-30 pack
-has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-143). Not in these entries
-yet: the open-top job for medium tanks and the map picture batch, both still running.
+has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-147). Not in these entries
+yet: the map picture batch, still running.
+
+## Open tops: seat bones for seven open seats (2026-12-04, not run in the game)
+
+- Owner (N-145): "Add bones for the models missing them". 13 files (7 mdl, 6 def), no base copies (N-147).
+- Seven seats got a link bone and are now active targets: t19 commander (driver bone mirrored across the cab),
+  m15_contraereo commander (turret rear centre, one link with the layers pose added), m36b1 loader, m19
+  commander, crusaderaa1 and crusaderaa2 commanders, lvt4 commander (upright bone at the unused tilted "charger"
+  bone). Bones sit at the height of the neighbouring crew bones, same pose. Ray test: all 7 went from "inside, no
+  bone" to active, a grenade caught at each.
+- Left alone: m2_2 gunner, gunner1, gunner2 (standing MG pose under a canvas top; grenades rest on the canvas);
+  universal carrier gunner and np 250/7 gunner1 (dead seats); Wanze gunner2; seats under armour or not in a
+  compartment (251 commanders, t20, zis30, m9053, m18, grille, marder_3h, m149).
+- Engine finding [V code]: a seat whose link bone is named but missing from the model is broken on the first
+  model change and its occupant freed (ePlacer::BreakSeats). Hits the 251 commander, the m2_2 gunners and the
+  Wanze gunner2; open. Also open: the m15 commander misses the inside-burst box; the m19 and crusaderaa1
+  commanders may clip the breech at low elevation [T].
+
+## Open tops: mesh-screened turret tops (2026-12-04, not run in the game)
+
+- Owner (N-145) on the mesh turrets, holes or not: "no but blast hits and fire to it should approximate the
+  effect internally from the impact there". 12 files, no base copies, grenade.inc untouched (N-146).
+- Sd.Kfz. 222, 223, 234/1, np 234/1, np 250/9: new volume mesh_cap in each model (2 cm box on the flat turret
+  top, 2 cm inside the edge, contact and blast only, tag op_mesh_cap); turret volume tagged op_mesh_top (222,
+  223, 234/1) or op_mesh_front (np 234/1, np 250/9: the roof is the front slot of turret.vol). No hole, no
+  armour reshaped.
+- tank/safeties/safety_open_inside.inc: a grenade counts as inside when the first blast_hit of the vehicle comes
+  from op_mesh_cap; shells, mortar bombs and rifle grenades on the mesh face of the turret (hit side top or
+  front); a fire bottle through a contact handler on the cap. All feed the existing inside handlers; figures in
+  BALANCE.md 0zzzh, estimates [E].
+- np 234/1 commander: new bone "commander" under the turret, crew.ext gives him the gunner standing pose; may
+  clip with the gunner [T].
+- New alerts: robz_open_mesh_no_op_top, robz_open_mesh_weak, robz_open_mesh_cap_bullet
+  (notes/robz-script-alerts.md).
+- Limits [I]: a grenade on the 2 cm edge or the narrow front of the np tops counts as outside; three rear facets
+  of the np 250/9 turret.vol sit in the front slot, so a shell there counts as on the mesh; an AP hit on the mesh
+  opens a 0.3 s window. Plan row A9.6 ("no inside-burst case" for mesh tops) is out of date.
+
+## Open tops, models: medium tanks (2026-12-04, not run in the game)
+
+- Owner on the open-top survey (N-139): "Do all of it for all". The fourth model job: 17 models, 28 defs, 50
+  files (25 def / body includes, 14 mdl, 1 base copy crusaderaa1/crusader_40mm.mdl, 10 new .vol hole shapes)
+  (N-144).
+- Prop "opened" added to m19 and welberwind (all others had it). 15 new hole volumes (hole_ot_tur 8,
+  hole_ot_ring 5, archer hole_ot_hull and hole_ot_bay); 14 volumes made holed on 9 models; catch box ot_holed on
+  the Crusader AA Mk I; the 0.1 mm or 20 mm tops opened on m9053, m36b1, crusaderaa2 and the Achilles / M10 / M36
+  ring plate. Holes are boxes or shrunk copies of the holed volume: no wall face inside a hole.
+- 8 new floor boxes ot_floor tagged op_in (archer, hummel, nashorn, m12gmc, sdkfz138_1, m7, m19, m9053).
+- Seat bones: loader link bone "charger" on Achilles, M10, M36 (7 defs); Ostwind rider bones seat01-04 copied
+  from pz4h.mdl (same mod).
+- Ray test, 55 open seat columns: a falling round counts as inside on 44 (was 0); a dropped grenade is caught on
+  48. 9 stay outside (under a sloped turret wall, the m36b1 counterweight, the m7 MG ring, the turret rear over
+  the engine box). M7 driver left under the 0.1 mm top. m149 taken as Semovente 149/40: crew served on the
+  ground, no bay [I]. m9053: rear gun platform open, front closed.
+- Confirmed: hits on op_bay top faces inside a hole are dropped by the engine, so the shell path of the inside
+  burst rests on op_in volumes only.
 
 ## Open tops, models: light tanks, Kangaroo, carriers, half-tracks, scout cars (2026-12-04, not run in the game)
 
-- Owner on the open-top survey (N-139): "Do all of it for all". Three of the four model jobs are in; the medium
-  tank job is still running and is not part of this entry.
+- Owner on the open-top survey (N-139): "Do all of it for all". Three of the four model jobs are in this entry; the
+  medium tank job has its own entry above.
 - Light tanks and Churchill Kangaroo (38 files, 1 base copy zsu37.mdl): new hole volumes in 14 models; Ho-Ni I and
   II, Wespe and Marder III H got volume tags only (they already caught grenades). Prop "opened" added to M15, M8,
   ZSU-37, Kangaroo and LVT-4, and taken off Ho-Ni III (taken as a closed casemate [I]). Seat bones: TACAM R-2
