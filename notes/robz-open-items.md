@@ -5322,6 +5322,25 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
             Q-108 (Set 122, asked 22:08): 122.1 cradles around the barrel root on Elefant, StuG III F,
                   BT-5: 7 (now) or the barrel figure. 122.2 combat tyre toughness: 96 (same hits as
                   before, now) or 240. 122.3 helmet and vest absorb: keep 70 / 75 or real 30 / 32.
+            RESULT static2, wave 23 (checked 22:10; 37 files, CRLF, no apostrophes in added comments;
+                  committed and pushed as cd9260124; not run [T]).
+                  Records E:/arsenal-tmp/wave23/static2.records.md.
+                  - 113.1 material.set: durability, damage radius and wound blocks added, all [E]:
+                    straw 20 / 1.0, ice 5 / 1.5, rock 10 / 1.5, ground 15 / 1.5, fabric 20 / 1.0,
+                    glass 1 / 0.5, misc 10 / 1.0. Water and steelball left (no wall uses them).
+                  - 114.3 car.ext body_back: calibre 12 gate, durability value 50 -> koef 25.
+                  - 114.4 car1.ext (only fiat35_eng) in line with car.ext: body 4 gate 12 koef 15,
+                    body_back 2, engine 6 thr 3 koef 12.5, wheel 2 koef 5, cabin 1.5 koef 10. Body
+                    wear per passing hit 50 % any calibre -> 3.3 % from calibre 12.
+                  - 113.3 hollow props: 17 defs (interset sets, kastrulya, kazan, kreslo) steel
+                    parts own 2 [E], were 22.8 to 213.5 mm.
+                  - 113.4 base-game copies: house_ru3room01 7 part defs (brick: walls own
+                    max(21, reading), timber roofs 1, doors 1); a_house_301 10 part defs through
+                    ground: walls 14-18 -> 3.9-5.1 mm. bags_big not copied (already sand, 39 mm;
+                    the earlier no-material note was wrong). house_wood122 not copied (in line).
+                  - Left for the owner (Q-109): sand has no durability block; a_house_301add;
+                    hr3r entr0 / entr1 own 100 outside any area; hr3r_tube roofs; proposals for
+                    belgian_gate_x, corps1 (406 mm), bunker_win_02, budda statues.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat
