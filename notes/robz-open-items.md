@@ -6036,6 +6036,40 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                     locomotive 20 -> 80; crew-moved guns go down (carried MG and mortar 15 against
                     3 to 5 by hand, Pak 40 8 against 1 to 2). A gun MaxSpeed is the crew-push speed;
                     towing speed belongs to the tractor. Fauna: cow, chicken.
+            RESULT off-road and hill speed (N-109; read only, back 01:26 2026-12-04; nothing written, not
+                  run [T]). Records E:/arsenal-tmp/wave23/terrain.records.md, terrain/profiles.tsv,
+                  levers.tsv, defs.tsv, climb.tsv.
+                  - Terrain numbers of a pather profile are route cost AND real speed [V code]
+                    (eChassis.cpp:151-159, eChassisVehicle.cpp:198): speed = K x MaxSpeed, K clamped to
+                    0..1 (road 1.5 acts as 1). Under 1e-5 = blocked. An ordered move runs at the lower
+                    of the mode speed and K x MaxSpeed.
+                  - Only 9 fixed ground types (eTerritoryTypes.cpp:349-357). Snow, mud, sand, grass are
+                    surface materials with no speed effect. Off-road speed = ONE "ground" K per
+                    profile; swamp and shallow_water are the only other land types.
+                  - The mod row "snow" 0.6 is an unknown name: the engine puts it on type undef, so
+                    undef cells pass at 0.6 (log line "unknown terrain_pp type - snow" expected [T]).
+                  - Height table = route cost only, never speed (ePathCost.cpp:341). Slot = slope / 6
+                    deg; -1 blocks route planning. Mod tank profiles allow routes up to 51 deg (base
+                    game blocks from 27).
+                  - Slope speed is physics: MaxSpeed, StartTime, StopTime, Gears, MaxSlope. Pull falls
+                    by 1 - (tilt / MaxSlope)^2. No mod def sets MaxSlope: engine default 30 deg, stall
+                    near 28. So the AI may plan routes over 30 to 51 deg that a tank cannot drive [T].
+                    With the long StartTimes (tank median 35 s) top gear holds only 0.5 to 2 deg; on
+                    real hills tanks fall to about 0.3 of MaxSpeed.
+                  - Levers (data): pather.set per profile ground / swamp / shallow_water K and Height
+                    rows; PatherID per def; Locomotion StartTime, StopTime, Gears, MaxSlope, FallSlope.
+                  - Engine only: speed per surface material, new ground types, another slope curve,
+                    mass-based climbing.
+                  - Gates of Hell (reference, own scales): per-model profiles (tiger ground 0.55, t34
+                    0.60, panther 0.67), StartTime from power to weight, MaxSlope 75 for all.
+                  - Proposal: (1) ground K per mobility class = cross-country / road speed; sourced
+                    medians light 0.55, medium 0.46 to 0.54, heavy 0.44, cars and half-tracks 0.40;
+                    (2) MaxSlope per class from real gradeability (tanks 30 to 35 deg, trucks 25 to
+                    30) and the first -1 Height slot at that angle; (3) StartTime from power to weight
+                    and Gears for hill speed. Off-road figure sourced for 282 of 712 rows.
+                  - Ties to the path width job (Set 138): both add pather profiles (8 bit id, in the
+                    multiplayer sync check). One profile set must carry both width and mobility
+                    class; do not write Set 138 before this is decided.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat
