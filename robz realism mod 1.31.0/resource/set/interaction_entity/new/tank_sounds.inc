@@ -65,7 +65,8 @@
 	{on "_explosion"
 		{call "__explosion"}
 		{spawn "fuel_die"}
-		{blastwave c4 5 r0 4 r1 15}
+		; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (job noexplode): flame fuel burns, no blast. Was the blastwave below, for now commented out.
+		;{blastwave c4 5 r0 4 r1 15}
 		{fire radius 5 time 15 heating 10}
 	}
 	{on fire "flamer1"
@@ -184,7 +185,8 @@
 	}
 	{on "_explosion"
 		{spawn "fuel_die"}
-		{blastwave c4 5 r0 4 r1 15}
+		; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (job noexplode): flame fuel burns, no blast. Was the blastwave below, for now commented out.
+		;{blastwave c4 5 r0 4 r1 15}
 		{fire radius 5 time 15 heating 10}
 	}
 	{on fire "flamer1"
@@ -900,7 +902,8 @@
 	}
 	{on "_explosion"
 		{spawn "fuel_die"}
-		{blastwave c4 5 r0 4 r1 15}
+		; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (job noexplode): flame fuel burns, no blast. Was the blastwave below, for now commented out.
+		;{blastwave c4 5 r0 4 r1 15}
 		{fire radius 8 time 15 heating 10}
 	}
 	{on fire "mgun1"
@@ -935,7 +938,8 @@
 	}
 	{on "_explosion"
 		{spawn "fuel_die"}
-		{blastwave c4 5 r0 4 r1 15}
+		; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (job noexplode): flame fuel burns, no blast. Was the blastwave below, for now commented out.
+		;{blastwave c4 5 r0 4 r1 15}
 		{fire radius 5 time 15 heating 10}
 	}
 	{on fire "flamer1"
@@ -989,7 +993,8 @@
 	}
 	{on "_explosion"
 		{spawn "fuel_die"}
-		{blastwave c4 5 r0 4 r1 15}
+		; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (job noexplode): flame fuel burns, no blast. Was the blastwave below, for now commented out.
+		;{blastwave c4 5 r0 4 r1 15}
 		{fire radius 5 time 15 heating 10}
 	}
 	{on fire "flamer1"
@@ -1044,14 +1049,16 @@
 	{on pierce
 		{if volume "body"
 			{if rand 0.2
-				{call "_explosion"}
+				; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (job noexplode): fire only, was {call "_explosion"} (direct, no gate)
+				{call "robz_nx_flame"}
 			}
 		}
 	}
 	{on "_explosion"
 		{call "__explosion"}
 		{spawn "fuel_die"}
-		{blastwave c4 5 r0 4 r1 15}
+		; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (job noexplode): flame fuel burns, no blast. Was the blastwave below, for now commented out.
+		;{blastwave c4 5 r0 4 r1 15}
 		{fire radius 5 time 15 heating 10}
 	}
 	{on fire "flamer1"
@@ -1074,7 +1081,8 @@
 	}
 	{on "_explosion"
 		{spawn "fuel_die"}
-		{blastwave c4 5 r0 4 r1 15}
+		; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (job noexplode): flame fuel burns, no blast. Was the blastwave below, for now commented out.
+		;{blastwave c4 5 r0 4 r1 15}
 		{fire radius 8 time 15 heating 10}
 	}
 	{on fire "mgun2"

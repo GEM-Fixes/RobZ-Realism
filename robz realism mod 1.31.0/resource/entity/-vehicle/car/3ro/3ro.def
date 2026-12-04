@@ -138,4 +138,5 @@
 	{armor {setting "engine" {thickness 1.5}}}	; 2026-12-03 armour split ("give them opel"): area engine 6 -> 1.5 mm; was 6
 	{armor {setting "wheel" {thickness 0.5}}}	; 2026-12-03 armour split ("give them opel"): area wheel 2 -> 0.5 mm; was 2
 	{volume "gun_stand" {thickness 7}}	; 2026-12-03 (owner 108.1: "108.1 estimate"): gun_stand is the pedestal of the 90/53 on the truck bed (bone gun_stand under turret, part body): a pedestal or stand, 7 [E] = owner rule 93.2 old carriage figure; was 0 (no line)
+	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: shells 90 mm)
 }

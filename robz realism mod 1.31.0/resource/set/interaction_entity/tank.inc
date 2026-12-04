@@ -373,9 +373,12 @@
 					{if rand %pierce_body__kill_gunner_main {kill_crew "gunner"}}
 					{if rand %pierce_body__kill_commander {kill_crew "commander"}}
 					{if rand %pierce_body__kill_gunner2 {kill_crew "gunner2"}}
-					{if rand (* %pierce_engine__fuel_leak 0.1)
-						{call "fuel_leak"}
-					}
+					; 2026-12-04 owner: "Fuel tanks should themselves not cause a fire for now. Engine fires are fine"; answer 2 "Shells too" (job noexplode): a hull pierce no longer
+					;   starts the fuel leak fire chain (fuel_leak, general_scripts_defines.inc). Was the three lines below, for now commented out.
+					;   The engine pierce fuel leak (x 0.7, engine volume) and the engine fire stay.
+					;{if rand (* %pierce_engine__fuel_leak 0.1)
+					;	{call "fuel_leak"}
+					;}
 					{call "flamer_tank_chance"}
 					; 2026-11-30 owner: "A" (start fire and open tops, W7 + W9): W7 ammunition fire by rack zone, face and fill (safety_fire.inc),
 					;   plus the electrical fire roll. Was: ("ammunition_loads" rand(%pierce_body__ammo_fire) ammo(250 / 300 / 360))
@@ -599,7 +602,8 @@
 					{if rand %pierce_turret__explosive
 						{call "stat_break"}
 						{delay 0.2
-							{call "_explosion"}
+							; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (job noexplode): through the gate, was {call "_explosion"}
+							{call "explosion"}
 						}
 					}
 					{if rand %pierce_turret__tear
@@ -1787,35 +1791,37 @@
 }; end of "tank"
 
 {"flamer_tank"
+	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (job noexplode): flamethrower fuel hits: fire only.
+	;   Each row below calls robz_nx_flame (vehicle.inc: fire, then burn-out). Was: {tags add "instant_explosion"}{call "pre_explosion"}.
 	{on "flamer_tank_chance"
 		{if stuff "pierce"
 			{if stuff "rocketlauncher"
 				{if rand 0.35
-					{tags add "instant_explosion"}{call "pre_explosion"}
+					{call "robz_nx_flame"}
 				}
 				else stuff "ptr"
 				{if rand 0.15
-					{tags add "instant_explosion"}{call "pre_explosion"}
+					{call "robz_nx_flame"}
 				}
 				else stuff "20mm"
 				{if rand 0.15
-					{tags add "instant_explosion"}{call "pre_explosion"}
+					{call "robz_nx_flame"}
 				}
 				else stuff "size_minimum"
 				{if rand 0.2
-					{tags add "instant_explosion"}{call "pre_explosion"}
+					{call "robz_nx_flame"}
 				}
 				else stuff "size_small"
 				{if rand 0.3
-					{tags add "instant_explosion"}{call "pre_explosion"}
+					{call "robz_nx_flame"}
 				}
 				else stuff "size_medium"
 				{if rand 0.5
-					{tags add "instant_explosion"}{call "pre_explosion"}
+					{call "robz_nx_flame"}
 				}
 				else stuff "size_big"
 				{if rand 0.75
-					{tags add "instant_explosion"}{call "pre_explosion"}
+					{call "robz_nx_flame"}
 				}
 			}
 		}
@@ -2099,7 +2105,8 @@
 		; 2026-11-30 owner: "A" (start fire and open tops, W7 + W9): W7 HE on the engine deck and the step-8 electrical roll (safety_fire.inc), was none
 		("robz_fire_burst")
 		{if min_energy 8
-			{if explosive_amount 1
+			("robz_nx_check")	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (job noexplode)
+			{if tagged "nx_ok"	; was {if explosive_amount 1}: any load over 1 exploded
 				{call "explosion"}
 				else explosive_amount 0
 				{tags add "energy_overload"}
@@ -2107,7 +2114,8 @@
 				{impulse up 0.1 0.1 dir 1 0.2}
 			}
 			else min_energy 5
-			{if explosive_amount 1
+			("robz_nx_check")	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (job noexplode)
+			{if tagged "nx_ok"	; was {if explosive_amount 1}: any load over 1 exploded
 				{call "explosion"}
 				else explosive_amount 0
 				{tags add "energy_overload"}
@@ -2115,7 +2123,8 @@
 			}
 			else min_energy 4
 			{if rand 0.5
-				{if explosive_amount 1
+				("robz_nx_check")	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (job noexplode)
+				{if tagged "nx_ok"	; was {if explosive_amount 1}: any load over 1 exploded
 					{call "explosion"}
 					else explosive_amount 0
 					{tags add "energy_overload"}
@@ -2208,7 +2217,8 @@
 			}
 		}
 		{if min_energy 30
-			{if explosive_amount 1
+			("robz_nx_check")	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (job noexplode)
+			{if tagged "nx_ok"	; was {if explosive_amount 1}: any load over 1 exploded
 				{call "explosion"}
 				else explosive_amount 0
 				;{call "tear_turret_low"}
@@ -2217,7 +2227,8 @@
 				{impulse up 0.1 0.1 dir 6 0.1}
 			}
 			else min_energy  9
-			{if explosive_amount 1
+			("robz_nx_check")	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (job noexplode)
+			{if tagged "nx_ok"	; was {if explosive_amount 1}: any load over 1 exploded
 				{call "explosion"}
 				else
 				;{call "tear_turret_low"}
@@ -2228,7 +2239,8 @@
 			else min_energy 6
 			;{if rand 0.6 {call "tear_turret_low"}}
 			{if rand 0.5
-				{if explosive_amount 1
+				("robz_nx_check")	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (job noexplode)
+				{if tagged "nx_ok"	; was {if explosive_amount 1}: any load over 1 exploded
 					{call "explosion"}
 					else explosive_amount 0
 					{tags add "energy_overload"}
@@ -3005,7 +3017,8 @@
 	}
 	{on "_explosion"
 		{spawn "fuel_die"}
-		{blastwave c4 5 r0 4 r1 15}
+		; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (job noexplode): flame fuel burns, no blast. Was the blastwave below, for now commented out.
+		;{blastwave c4 5 r0 4 r1 15}
 		{fire radius 5 time 15 heating 10}
 	}
 	{on fire "flamer1"
@@ -4453,7 +4466,8 @@
 	}
 	{on "_explosion"
 		{spawn "fuel_die"}
-		{blastwave c4 5 r0 4 r1 15}
+		; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (job noexplode): flame fuel burns, no blast. Was the blastwave below, for now commented out.
+		;{blastwave c4 5 r0 4 r1 15}
 		{fire radius 8 time 15 heating 10}
 	}
 
@@ -4510,7 +4524,8 @@
 	}
 	{on "_explosion"
 		{spawn "fuel_die"}
-		{blastwave c4 5 r0 4 r1 15}
+		; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (job noexplode): flame fuel burns, no blast. Was the blastwave below, for now commented out.
+		;{blastwave c4 5 r0 4 r1 15}
 		{fire radius 5 time 15 heating 10}
 	}
 	{on fire "flamer1"
@@ -4546,7 +4561,8 @@
 	}
 	{on "_explosion"
 		{spawn "fuel_die"}
-		{blastwave c4 5 r0 4 r1 15}
+		; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (job noexplode): flame fuel burns, no blast. Was the blastwave below, for now commented out.
+		;{blastwave c4 5 r0 4 r1 15}
 		{fire radius 5 time 15 heating 10}
 	}
 	{on fire "flamer1"
@@ -4857,7 +4873,8 @@
 	}
 	{on "_explosion"
 		{spawn "fuel_die"}
-		{blastwave c4 5 r0 4 r1 15}
+		; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (job noexplode): flame fuel burns, no blast. Was the blastwave below, for now commented out.
+		;{blastwave c4 5 r0 4 r1 15}
 		{fire radius 5 time 15 heating 10}
 	}
 	{on "__explosion"

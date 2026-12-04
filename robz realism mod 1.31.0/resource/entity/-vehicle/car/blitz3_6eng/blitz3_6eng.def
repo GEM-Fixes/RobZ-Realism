@@ -170,4 +170,5 @@
 	{volume "window4" {thickness 0.1}}	; 2026-12-03 armour split ("give accurate numbers where possible and ask about unknowns"): volume window4 -> 0.1 mm, [G] Gates of Hell properties/vehicle.ext:502-504 glass macro thickness 0.1; was 2 (own)
 	{volume "window5" {thickness 0.1}}	; 2026-12-03 armour split ("give accurate numbers where possible and ask about unknowns"): volume window5 -> 0.1 mm, [G] Gates of Hell properties/vehicle.ext:502-504 glass macro thickness 0.1; was 2 (own)
 	{volume "inventory" {thickness 1}}	; 2026-12-03 armour split ("Inventory box should be thickness of whatever it would contain that is explosive. In this case crates of tnt and ammo"): inventory box 8 -> 1 mm, the wooden ammunition crate figure of this mod: entity/-vehicle/ammo_box/ammo_box_ger_inf.def:12 body1 thickness 1 and properties/box.ext:6 (small ammo boxes); was 8 (own)
+	{tag "robz_he_stock"}	; 2026-12-04 owner: "Ammo trucks and crates can explode too, assume always full for now, fairly large explosions" (noexplode: engineer truck (mines, charges))
 }

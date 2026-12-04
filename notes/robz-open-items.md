@@ -7004,6 +7004,36 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   explode too, assume always full for now, fairly large explosions." Job noexplode
                   running with both. It also removes the tank hull-pierce fuel leak fire roll
                   (tank.inc:376, N-157 item 1).
+            N-161 RESULT 06:17 2026-12-04 no explosion without explosives, job noexplode, owner:
+                  "units that do not have meaningful amounts of explosives like half tracks should
+                  not explode"; "Ammo trucks and crates can explode too, assume always full for
+                  now, fairly large explosions." 204 files (5 scripts, 199 defs), checked and
+                  committed. [T] not run in the game. Records:
+                  E:/arsenal-tmp/wave23/noexplode.records.md (27-path table, walk-throughs).
+                  Gate at vehicle.inc on "explosion"; first decision kept as tag nx_ok (cook-off
+                  empties the inventory before the late explosion). Always pass: boats, aircraft,
+                  trains, ammo boxes, tag robz_he_stock. Live load: tanks over 37.5 / 45 / 54
+                  (light / medium / heavy) [E]; tag robz_he_load over 37.5. Everything else burns
+                  out: crew bails, wreck, mp_destroy; no blast, no turret toss, no crew throw.
+                  Routed through the gate: pre_explosion, pre_cookoff_call, cookoff wrappers, the
+                  turret pierce that called _explosion, 6 armoured car / light tank blast_hit rows.
+                  Flame vehicles: fire only. Tank hull-pierce fuel leak roll off; engine fires
+                  stay. Fuel trucks burn out with a fire.
+                  Def tags: robz_he_load 167 (122 guns, 33 armoured cars and half-tracks, 11 cars,
+                  1 gun carrier); robz_he_stock 31 (29 ammo and engineer trucks, 251/4, Goliath);
+                  robz_ammo_box: crate8_art.
+                  Blasts, existing values [E]: ammo, supply, engineer trucks c4 20 r0 10 r1 25
+                  with train_die; ammo crates c4 15 + c4 2 r 20-30 with tank_die (= heavy tank
+                  cook-off; medium tank cook-off is c4 10 + c4 2).
+                  Alerts: robz_nx_burnout_on_ok, robz_nx_burnout_failed,
+                  robz_nx_big_load_untagged, robz_nx_fuel_truck_exploded.
+                  OPEN: (1) 30 tagged guns with a full load under 37.5 now burn out (Pak 36,
+                  Pak 38, 45 mm, 2 pdr, 6 pdr, ZiS-2, 50 / 60 / 81 mm mortars). (2) a tagged
+                  armoured car can pass on grenades alone [I]. (3) gmc_fuel carries 60 rockets,
+                  45 mines, 35 grenades. (4) crate blast size. (5) burning ammo truck still has
+                  the 50 % roll; emptied ammo truck still explodes; MG tripods and searchlights
+                  burn out; Crocodile hit in the flame fuel burns out with shells aboard;
+                  crate8_inf not tagged. BALANCE / CHANGES text: owed (in the records).
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat

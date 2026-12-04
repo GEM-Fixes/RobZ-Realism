@@ -89,4 +89,5 @@
 
 	(include "/properties/selection/robz_selbox_cannon.inc" tex("robz_selbox_l1w1.ebm") sx(0.1429) sy(0.1429))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 0.42 x 0.49 m [I] from the model, box 1.80 x 1.80 m (minimum size), class l1w1; was (include "/properties/selection/cannon.inc" scale(0.7))
 
+	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: rockets r:mortar82)
 }

@@ -127,4 +127,5 @@
 	;   now runs no pierce rows at all (safety_open_inside.inc, block opened, on pierce overload), so no thickness is
 	;   needed to stop bullets. ot_floor 1 (new box of otfinal, written then with 27)
 	{volume "ot_floor" {able clear {bullet} {blast} {NoWoundDecal}} {tags "op_in"} {thickness 1}}
+	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: shells 57 mm)
 }

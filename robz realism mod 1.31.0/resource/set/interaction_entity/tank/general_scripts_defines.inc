@@ -821,7 +821,19 @@
 			}
 		}
 	)
+	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (job noexplode): the gate before
+	;   cookoff. Below it (robz_nx_check, vehicle.inc) the vehicle burns out (robz_nx_burnout): no cook-off FX,
+	;   no explosion. Above it the old handler runs unchanged, renamed robz_nx_cookoff. Was: the old handler for every caller.
+	;   Callers: pre_cookoff_call and the fuel fire chain (fuel_leak_explosion, rand 0.4): owner: "Fuel tanks should themselves not cause a fire for now. Engine fires are fine", answer 2 "Shells too".
 	{on "cookoff"
+		("robz_nx_check")
+		{if tagged "nx_ok"
+			{call "robz_nx_cookoff"}
+			else
+			{call "robz_nx_burnout"}
+		}
+	}
+	{on "robz_nx_cookoff"
 		{if not "ammo_cooked"
 			{view start "smoke4_16"}
 			{call "burn_emit"}
@@ -921,7 +933,24 @@
 				}
 			}
 	)
+	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (job noexplode): the gate before
+	;   pre_explosion. Below it (robz_nx_check, vehicle.inc) the vehicle burns out (robz_nx_burnout): no cook-off FX,
+	;   no explosion. Above it the old handler runs unchanged, renamed robz_nx_pre_explosion. Was: the old handler for every caller.
+	; ALERT robz_nx_big_load_untagged: an instant explosion was asked (fill over 1.2 x the class reference) for a vehicle
+	;   that is not marked as a shell carrier: check its def tag (robz_he_load). It burns out. Expected for heavy 20-25 mm
+	;   loads (csaba39m, panhard_rom). Costs one tag test per refused sequence.
 	{on "pre_explosion"
+		("robz_nx_check")
+		{if tagged "nx_ok"
+			{call "robz_nx_pre_explosion"}
+			else
+			{if tagged "instant_explosion"
+				{con "ROBZ-ALERT robz_nx_big_load_untagged: an instant explosion was asked for a vehicle not marked as a shell carrier, it burns out, check its def tag, in general_scripts_defines.inc pre_explosion"}
+			}
+			{call "robz_nx_burnout"}
+		}
+	}
+	{on "robz_nx_pre_explosion"
 	    {if tagged "instant_explosion"
 		{call "explosion"}
 	    else
@@ -1035,7 +1064,18 @@
 		}
 	    }
 	}
+	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (job noexplode): the gate before
+	;   pre_cookoff_call. Below it (robz_nx_check, vehicle.inc) the vehicle burns out (robz_nx_burnout): no cook-off FX,
+	;   no explosion. Above it the old handler runs unchanged, renamed robz_nx_pre_cookoff_call. Was: the old handler for every caller.
 	{on "pre_cookoff_call"
+		("robz_nx_check")
+		{if tagged "nx_ok"
+			{call "robz_nx_pre_cookoff_call"}
+			else
+			{call "robz_nx_burnout"}
+		}
+	}
+	{on "robz_nx_pre_cookoff_call"
 		{if tagged "instant_explosion"
 			{call "explosion"}
 		else rand 0.6

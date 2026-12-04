@@ -529,3 +529,10 @@ The alert robz_moto_contact_class (section above) was removed with the old bike 
 |                                |                                           | no bullet row ran                  |
 | robz_pierce_fuel_called        | car.inc, car on pierce_fuel               | something still calls the fuel     |
 |                                |                                           | tank fire handler (rows are off)   |
+| robz_nx_burnout_on_ok          | vehicle.inc, explosion gate               | burn-out ran on a vehicle already  |
+|                                |                                           | cleared to explode (nx_ok)         |
+| robz_nx_burnout_failed         | vehicle.inc, explosion gate               | burn-out did not end the vehicle   |
+| robz_nx_big_load_untagged      | vehicle.inc, explosion gate               | big explosive load on a vehicle    |
+|                                |                                           | with no shell carrier tag          |
+| robz_nx_fuel_truck_exploded    | car.inc, fuel_tank                        | a fuel truck reached an explosion  |
+|                                |                                           | path; it should only burn          |

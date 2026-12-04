@@ -93,4 +93,5 @@
 	{armor {setting "engine" {thickness 1.5}}}	; 2026-12-03 armour split ("give accurate numbers where possible and ask about unknowns"): area engine 6 -> 1.5 mm, [G] Gates of Hell properties/car.ext:198 car_thickness engine(1.5), germany/car/blitz3_6 (real mm 1:1); was 6 (properties/car.ext 0zzq)
 	{armor {setting "wheel" {thickness 0.5}}}	; 2026-12-03 armour split ("give accurate numbers where possible and ask about unknowns"): area wheel 2 -> 0.5 mm, [G] Gates of Hell properties/vehicle.ext:546-548 wheel macro thickness 0.5 (real mm 1:1); was 2 (properties/car.ext 0zzq)
 	{volume "fuel" {thickness 2}}	; 2026-12-03 armour split ("give accurate numbers where possible and ask about unknowns"): volume fuel -> 2 mm, [G] Gates of Hell properties/vehicle.ext:440-444 internals (fuel) thickness 2; was 1 (own)
+	{tag "robz_he_stock"}	; 2026-12-04 owner: "Ammo trucks and crates can explode too, assume always full for now, fairly large explosions" (noexplode: ammunition truck truck_ammo_ger_inf)
 }

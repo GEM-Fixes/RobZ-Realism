@@ -955,7 +955,106 @@
 		}
 	}
 
+	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (job noexplode;
+	;   Set 154 answer "1": the line below is owner-confirmed).
+	; robz_nx_check: may this vehicle explode? It adds the tag nx_ok, which stays once set: a cook-off clears the
+	;   inventory before its late explosion call, so the answer is taken while the rounds are still aboard.
+	;   Counts: shells 37 mm and up, mortar bombs, rockets, mines, demolition charges. Does not count: small arms,
+	;   grenades of the passengers or in kit boxes, 20-25 mm rounds, flame fuel (flame vehicles burn, no blast).
+	;   Passes by tag alone: robz_nx_free (boats, aircraft; set on spawn at the end of this file), robz_ammo_box
+	;     (ammunition crates: cannon.inc ammo_box on spawn, or the def tag of a crate entity), flag train, def tag
+	;     robz_he_stock (ammunition, supply and engineer trucks, artillery ammunition carriers).
+	;     owner: "Ammo trucks and crates can explode too, assume always full for now, fairly large explosions": assumed always full for now;
+	;     a live load test for these would go in this define later (their resupply stock is not visible to scripts).
+	;   Passes by class flag and live load (explosive_amount over 0.15 x the class reference 250 / 300 / 360, the
+	;     fb_a / fb_b edge of safety_fire.inc): light_tank 37.5, medium_tank 45, heavy_tank 54 [E].
+	;   Passes by def tag robz_he_load and live load over 37.5 [E]: armoured cars, cars, guns and other carriers with a
+	;     real shell load. A unit that fired its rounds away falls below and burns out.
+	;   Everything else: no explosion, burn-out (robz_nx_burnout). The zone tags fz_* are NOT read here: safety_fire.inc
+	;     gives every armoured car fz_hf fz_fr at run time by its class fallback.
+	(define "robz_nx_check"
+		{if tagged "nx_ok"
+			else tagged "robz_nx_free" {tags add "nx_ok"}
+			else tagged "robz_ammo_box" {tags add "nx_ok"}
+			else tagged "robz_he_stock" {tags add "nx_ok"}
+			else "train" {tags add "nx_ok"}
+			else "light_tank" {if explosive_amount 37.5 {tags add "nx_ok"}}
+			else "medium_tank" {if explosive_amount 45 {tags add "nx_ok"}}
+			else "heavy_tank" {if explosive_amount 54 {tags add "nx_ok"}}
+			else tagged "robz_he_load" {if explosive_amount 37.5 {tags add "nx_ok"}}
+		}
+	)
+	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (job noexplode):
+	; robz_nx_burnout: the death of a vehicle that may not explode. Was: none (every such death was an explosion).
+	;   The crew bails as in safety_fire.inc robz_fire_ko, the vehicle burns (vehicle _burn: its 12 s fire, flame
+	;   sound, smoke), then it is a wreck: parts destroyed, mp_destroy (tank block only, a no-op elsewhere), wreck
+	;   skeleton _xx. No blastwave, no tank_die, no turret toss, no crew throw, no shell hole, no damage around.
+	;   It sets able exploded, so a later explosion call (the _burn end, a cook-off timer) does nothing.
+	; ALERT robz_nx_burnout_on_ok: burn-out was asked for a vehicle that passed robz_nx_check (tag nx_ok): a caller
+	;   skipped the check. It burns out anyway. Costs one tag test per burn-out.
+	{on "robz_nx_burnout"
+		{if not tagged "nx_out"
+			{tags add "nx_out"}
+			{if tagged "nx_ok"
+				{con "ROBZ-ALERT robz_nx_burnout_on_ok: burn-out asked for a vehicle that passed the explosion gate, burns out anyway, in vehicle.inc vehicle robz_nx_burnout"}
+			}
+			{call "_burn"}
+			{able "exploded" 1}
+			{tags remove "ammo_overload"}
+			{tags remove "ammo_normal_load"}
+			{tags remove "instant_explosion"}
+			{tags add "energy_overload"}
+			{tags add "destroyed"}
+			{damage_report "body" "<c(FF8C00)>Burnt out<c(FFFFFF)>"}
+			{reset_manual_control}
+			{drop_orders}
+			{able select 0}
+			{able repaired 0}
+			{unlink_trailer}
+			{call "stat_break"}
+			{crew_emit}
+			{delay 2 {crew_emit}}
+			{delay 4 {crew_emit}}
+			{delay 6 {crew_emit}}
+			{delay 7
+				{call "engine fullstop"}
+				{components destroy}
+				{call "mp_destroy"}
+				{set "no_burn_volumes" 1}
+				{set_skeleton "_xx" sync}
+			}
+		}
+	}
+	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (job noexplode): flame vehicles and flamethrower fuel hits: fire only.
+	; robz_nx_flame: a hit that sets the flame fuel alight (tank.inc flamer_tank_chance, new/tank_sounds.inc wasp pierce).
+	;   The fuel burns: the fire of the flame blocks (fire radius 5 time 15 heating 10, their _explosion row without the
+	;   blastwave), the FX tank_fuel_die (no damage), then burn-out. Was: an instant explosion (pre_explosion with
+	;   instant_explosion) or a direct _explosion call.
+	{on "robz_nx_flame"
+		{if not tagged "nx_out"
+			{spawn "tank_fuel_die" "basis"}
+			{fire radius 5 time 15 heating 10}
+			{call "robz_nx_burnout"}
+		}
+	}
 	{on "explosion"
+		; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (job noexplode): the gate at the single choke point.
+		;   A vehicle that may not explode (robz_nx_check gave no nx_ok) burns out instead (robz_nx_burnout sets able
+		;   exploded, so the old body below is skipped). A crush (flag crush, car.inc crush) passes as before.
+		;   Was: every call exploded.
+		; ALERT robz_nx_burnout_failed: the burn-out ran but able exploded is not set, so the explosion below runs after
+		;   all. Should never run.
+		{if not able "exploded"
+			("robz_nx_check")
+			{if not tagged "nx_ok"
+				{if not "crush"
+					{call "robz_nx_burnout"}
+					{if not able "exploded"
+						{con "ROBZ-ALERT robz_nx_burnout_failed: burn-out ran but the vehicle is not marked exploded, it explodes after all, in vehicle.inc vehicle explosion"}
+					}
+				}
+			}
+		}
 		{if not able "exploded"
 			{tags remove "ammo_overload"}
 			{tags remove "ammo_normal_load"}
@@ -1021,6 +1120,22 @@
 		{tags add "destroyed"}
 		{kick_entity_manager}
 		{call "explosion_sound"}
+		; 2026-12-04 owner: "Ammo trucks and crates can explode too, assume always full for now, fairly large explosions" (job noexplode):
+		;   ammunition, supply and engineer trucks (def tag robz_he_stock): the big blast of car.inc katusha and
+		;   cannon.inc nebelwerfer __explosion, blastwave c4 20 r0 10 r1 25 and the FX train_die; ammunition crates (tag
+		;   robz_ammo_box): the heavy tank cook-off, blastwave c4 15 r0 2.5 r1 10 plus c4 2 r0 20 r1 30 and tank_die.
+		;   For comparison a medium tank cook-off is c4 10 r0 2.5 r1 10 plus c4 2 r0 10 r1 15 (normal load). Values [E].
+		;   Not on a crush (flag crush). Was: trucks only the vehicle blast c4 3 r0 3 r1 8, crates no blast at all.
+		{if not "crush"
+			{if tagged "robz_he_stock"
+				{blastwave c4 20 r0 10 r1 25}
+				{spawn "train_die" "basis"}
+				else tagged "robz_ammo_box"
+				{blastwave c4 15 r0 2.5 r1 10}
+				{blastwave c4 2 r0 20 r1 30}
+				{spawn "tank_die" "basis"}
+			}
+		}
 
 		{if not terrain_fx "bridge"
 			{if not under_water
@@ -1624,5 +1739,18 @@
 				}
 			}
 		}
+	}
+}
+
+; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (job noexplode): boats and aircraft are not part of the rule;
+;   they keep their own deaths (sinking in marine.inc, the crash of airborne.inc). New blocks, was none.
+{"marine"
+	{on spawn
+		{tags add "robz_nx_free"}
+	}
+}
+{"airborne"
+	{on spawn
+		{tags add "robz_nx_free"}
 	}
 }

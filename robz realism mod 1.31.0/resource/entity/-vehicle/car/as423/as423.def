@@ -164,4 +164,5 @@
 	{volume "turret" {thickness 7}}	; 2026-12-03 (owner 108.1: "108.1 estimate"): turret is the 47/32 gun cradle and mount block under the barrel (model box on bone turret, not a shield): a cradle or stand, 7 [E] = owner rule 93.2 old carriage figure; was 0 (no line)
 	; earlier: 2026-12-03 (owner 108.1: "108.1 estimate"): 47/32 barrel 20 [E] = the like 47 mm barrel in this mod, cannon/pak47/pak47.def gun 20 [M] 47mm_type1_at.def:15; was 0 (no line)
 	{volume "gun" {thickness 24}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 24 = 47mm_m47_40 mean wall 34.7 (small scale, measured) x 0.7 [E], was 20/20/20/20/20/20
+	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: shells 47 mm)
 }

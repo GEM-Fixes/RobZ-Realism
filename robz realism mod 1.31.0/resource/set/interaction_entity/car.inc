@@ -1008,7 +1008,22 @@
 			}
 		}
 	}
+	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" and
+	;   owner: "Fuel tanks should themselves not cause a fire for now. Engine fires are fine"; answer 2 "Shells too" (job noexplode): a fuel truck
+	;   does not explode from its fuel cargo. With no def tag the gate (vehicle.inc explosion) sends it to burn-out; here
+	;   it burns fiercely: the FX tank_fuel_die (no damage) and one fire, radius 6 time 20 heating 0.5 [E]. Was: the
+	;   _explosion below (fuel_die, blastwave c4 5 r0 4 r1 15, fire radius 8 time 15 heating 10), kept for a tagged truck.
+	{on "robz_nx_burnout"
+		{if not tagged "nx_fierce"
+			{tags add "nx_fierce"}
+			{spawn "tank_fuel_die" "basis"}
+			{fire radius 6 time 20 heating 0.5}
+		}
+	}
+	; ALERT robz_nx_fuel_truck_exploded: a fuel truck passed the explosion gate (a def tag robz_he_load or robz_he_stock,
+	;   or a class flag): the fuel blast below runs. No fuel truck is meant to carry such a tag.
 	{on "_explosion"
+		{con "ROBZ-ALERT robz_nx_fuel_truck_exploded: a fuel truck passed the explosion gate, the fuel blast runs, check its def tags, in car.inc fuel_tank _explosion"}
 		{spawn "fuel_die"}
 		{blastwave c4 5 r0 4 r1 15}
 		{fire radius 8 time 15 heating 10}

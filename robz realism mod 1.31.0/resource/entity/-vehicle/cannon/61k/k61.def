@@ -96,4 +96,5 @@
 	}
 	{mass 7800}
 	(include "/properties/selection/robz_selbox_cannon_off.inc" tex("robz_selbox_l3w3.ebm") sx(0.3968) sy(0.4778) ox(-7))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 4.83 x 3.89 m [I] from the model, box 6.02 x 5.00 m, class l3w3, centre -0.35 m fore; was (include "/properties/selection/cannon.inc" scale(0.7))
+	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: shells 37 mm)
 }

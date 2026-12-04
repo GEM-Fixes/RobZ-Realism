@@ -143,4 +143,5 @@
 	;   ot_floor2 1 (new box of otfinal, written then with 27)
 	{volume "ot_floor2" {able clear {bullet} {blast} {NoWoundDecal}} {tags "op_in"} {thickness 1}}
 	{placer {place "gunner2" {linkbone "seat01"}}}
+	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: rockets r:mortar81)
 }
