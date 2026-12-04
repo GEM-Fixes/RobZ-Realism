@@ -1,16 +1,13 @@
+; 2026-12-03 (owner: "130 do as you think"): this def and entity/new_entity/fence/bur_01/bur_01.def name the same entity in one layer
+;   and the engine does not say which one loads. Both now read the same, so the piece breaks either way (trench_weak,
+;   broken model bur_01_x in the fence folder). Was: props "hedge_bump" "construction", collider "construction",
+;   TerrainType "no_pass" "bridge", include /properties/robz/volumes.inc, no trench script.
 {game_entity
-	{props "hedge_bump" "construction"}
-	{collider "construction"}
-
-
-	{extender "land_patch"
-		{TerrainType "no_pass" "bridge"}
-	}
-	(include "/properties/robz/volumes.inc")
-
-
+	(include "/properties/trench_new.inc")
 	{Extension "bur_01.mdl"}
-
-	{Volume "body" {thickness 1} {tags "body"} {material "straw"} {able {contact 0} {obstacle 1}}}	; 2026-12-03 owner 100.2 "shouldnt it be straw over?": thickness not read under the ray cast; was ("volume" args "body") = own 20 with no material
+	{Extender "land_patch"
+	}
+	{Volume "body" {thickness 1} {tags "body"} {material "straw"} {able {contact 0} {obstacle 1}}}	; 2026-12-03 owner 100.2 "shouldnt it be straw over?": thickness 0 -> 1 (not read under the ray cast, 0 gives an engine thickness warning)
 	{armor {setting "body" {ray_cast_thickness} {volumes "body*"}}}	; 2026-12-03 owner 100.2 "shouldnt it be straw over?": added, was no armour area (own figure read); bale reads path x straw 0.003: 0.8-1.7 m = 2.5-5 mm [E]
+	{props "trench_weak"}	; 2026-12-03 (owner: "Assign relevant broken models into them, if none are present then just flatten them like how the trenches in the trench script do. They also need appropriate realistic damange handling."): added, tag trench_weak: straw and earth mound, scattered by 75 mm class HE (fortify.inc trench blast_hit); was no tag, the default trench steps
 }

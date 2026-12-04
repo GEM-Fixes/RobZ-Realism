@@ -5588,6 +5588,18 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                     keep their volumes after break; the alert will name them; fix = rename root bone.
                   - Tests: shell each kind with the counts above; no SetSkeleton() failed; guns and
                     men do not sink on a flattened jap floor; tanks cross a flattened ditch.
+            N-95  OWNER 22:58 2026-12-03: "shredded can be repaired, only when it fully broken can it not.";
+                  "130 do as you think". Main session edits, 4 files, CRLF, braces balance; not run [T].
+                  - car.inc robz_tyre_run: a shredded tyre no longer destroys the wheel part. It
+                    stays broken with tag robz_tyre_shred_<wheel> (field repair fixes it and drops
+                    the tag); the run-flat checks stop once shredded. Destroyed only when the wheel
+                    is torn off (shell, wear break). Shredded now differs from flat only by the
+                    report text "Flat tyre shredded"; a further effect would be an owner choice.
+                  - Set 130 closed: flora/new/bur_01-03 defs now read the same as the
+                    new_entity/fence ones (trench_weak, breaks to bur_0N_x). Lost on the flora
+                    copy: props hedge_bump and construction, collider construction, TerrainType
+                    no_pass. Models, mesh and volume files were already the same. Originals in
+                    E:/arsenal-tmp/wave23/shred/. Test [T]: vehicles and men against a bur piece.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat

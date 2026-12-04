@@ -1491,10 +1491,14 @@
 ;   pneumatic: one hole lets it down in 5 to 19 s (flat = the wheel part broken: field repair 10 s fixes it)
 ;   combat:    holes 1 and 2 do nothing, the 3rd starts a slow leak: flat in 60 to 180 s
 ;   solid:     bullets never let it down (only the wear break of the wheel area, blasts and shells)
-;   a flat tyre is shredded off the rim (wheel destroyed, no field repair) after 4 checks with the vehicle over 5 km/h:
+;   a flat tyre is shredded off the rim after 4 checks with the vehicle over 5 km/h:
+;   2026-12-03 (owner: "shredded can be repaired, only when it fully broken can it not."): a shredded tyre stays a broken wheel part with tag
+;   robz_tyre_shred_<wheel>, so a field repair fixes it; only a wheel torn off (tear_wheel, wear break) is destroyed.
+;   Was: wheel destroyed, no field repair.
 ;   pneumatic one check every 15 s (about 60 s of driving), combat every 150 s (about 10 min of driving).
 ; Per wheel tags (tags, no flag names): robz_tyre_h1_<wheel> robz_tyre_h2_<wheel> (combat holes), robz_tyre_leak_<wheel>
-;   (deflating or flat), robz_tyre_r1_<wheel> r2 r3 (checks driven while flat). A field repair removes them all.
+;   (deflating or flat), robz_tyre_r1_<wheel> r2 r3 (checks driven while flat), robz_tyre_shred_<wheel> (shredded).
+;   A field repair removes them all.
 ; Alerts (notes/robz-script-alerts.md): robz_tyre_unknown_wheel, robz_tyre_two_classes, robz_tyre_tags_left.
 ; =====================================================================================================================
 {"vehicle"
@@ -1546,7 +1550,7 @@
 	)
 	; robz_tyre_fixed_w: wheel %wh repaired: drop its tags
 	(define "robz_tyre_fixed_w"
-		{tags remove "robz_tyre_h1_%wh robz_tyre_h2_%wh robz_tyre_leak_%wh robz_tyre_r1_%wh robz_tyre_r2_%wh robz_tyre_r3_%wh"}
+		{tags remove "robz_tyre_h1_%wh robz_tyre_h2_%wh robz_tyre_leak_%wh robz_tyre_r1_%wh robz_tyre_r2_%wh robz_tyre_r3_%wh robz_tyre_shred_%wh"}	; 2026-12-03 (owner: "shredded can be repaired, only when it fully broken can it not."): shred tag added to the list
 	)
 	; robz_tyre_run_w: one run-flat check of wheel %wh (timer, no hit context: the wheel is named)
 	(define "robz_tyre_run_w"
@@ -1554,7 +1558,8 @@
 			{if broken "%wh" 1
 				{if velocity 5
 					{if tagged "robz_tyre_r3_%wh"
-						{components "%wh" destroy}
+						; 2026-12-03 (owner: "shredded can be repaired, only when it fully broken can it not."): was {components "%wh" destroy}
+						{tags add "robz_tyre_shred_%wh"}
 						{damage_report "%wh" "Flat tyre shredded"}
 						else tagged "robz_tyre_r2_%wh"
 						{tags add "robz_tyre_r3_%wh"}
@@ -1564,7 +1569,8 @@
 						{tags add "robz_tyre_r1_%wh"}
 					}
 				}
-				{if broken "%wh" 1
+				; 2026-12-03 (owner: "shredded can be repaired, only when it fully broken can it not."): the checks stop once the tyre is shredded; was: if broken "%wh" 1
+				{if not tagged "robz_tyre_shred_%wh"
 					{if tagged "robz_tyre_combat"
 						{delay_effect 150 "robz_tyre_run_%wh"}
 						else
