@@ -1,5 +1,6 @@
 (include "/properties/robz/volumes.inc")
 {game_entity
+	(include "/properties/selection/robz_selbox_vehicle_xy.inc" tex("robz_selbox_l1w1.ebm") sx(0.1444) sy(0.1802) ox(-5.4) oy(-3.6))	; 2026-12-04 selbox (owner: "bren tripod is off center but otherwise looks good"): hull 1.36 x 0.94 m [I] from the model, box 2.27 x 1.82 m, class l1w1, centre -0.27 m fore, centre -0.18 m along model Y; was the class line of /properties/cannon_mgun.ext: (include "/properties/selection/robz_selbox_vehicle.inc" tex("robz_selbox_l2w2.ebm") sx(0.2278) sy(0.2452))
 	(include "/properties/cannon_mgun.ext")
 	{props "wheeled" "cannon" "vision_cannon_minimum" "cannon_small"}
 	{collider "cannon_small"}

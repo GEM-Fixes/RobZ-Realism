@@ -1,6 +1,6 @@
 (include "/properties/robz/volumes.inc")
 (include "/properties/tank.ext")
-(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l3w3.ebm") sx(0.2706) sy(0.5167) ox(3.2))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): line shared by marder_3m_ss marder_3m, hull 5.29 x 2.42 m [I] from the model, box 6.51 x 3.41 m, class l3w3, centre 0.16 m fore; was (include "/properties/selection/vehicle.inc" scale(1.0))
+(include "/properties/selection/robz_selbox_vehicle_xy.inc" tex("robz_selbox_l3w3.ebm") sx(0.2706) sy(0.5167) ox(3.2) oy(1.4))	; 2026-12-04 selbox (owner: "bren tripod is off center but otherwise looks good"): line shared by marder_3m_ss marder_3m, hull 5.29 x 2.42 m [I] from the model, box 6.51 x 3.41 m, class l3w3, centre 0.16 m fore, centre 0.07 m along model Y; was (include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l3w3.ebm") sx(0.2706) sy(0.5167) ox(3.2)) earlier: 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): line shared by marder_3m_ss marder_3m, hull 5.29 x 2.42 m [I] from the model, box 6.51 x 3.41 m, class l3w3, centre 0.16 m fore; was (include "/properties/selection/vehicle.inc" scale(1.0))
 {props "light" "-turret" "opened" "vision_vehicle_medium" "muzzle_medium_sides"}
 {extension "crew.ext"}
 

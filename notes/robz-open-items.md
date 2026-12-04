@@ -5907,6 +5907,32 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                     tank_medium a-m and n-z, tank_heavy, btr + car, the rest) writing
                     E:/arsenal-tmp/wave23/speed/<job>.tsv with tags [H] / [H1] / [G] / [W] / [E].
                     Write after the owner sees the plan. Results to be added.
+            RESULT selbox side shift (checked 01:10 2026-12-04; 76 paths, CRLF; not run [T]). Owner: "bren
+                  tripod is off center but otherwise looks good".
+                  - Cause: every MG stand read one class line in cannon_mgun.ext (joint footprint of 33
+                    defs, no shift); side shifts were only reported, never written.
+                  - Side shift now written as PreShiftY from 0.05 m up (new robz_selbox_decal_xy.inc,
+                    _vehicle_xy.inc, _cannon_xy.inc). Sign from the engine code [I].
+                  - 39 MG stand defs get an own line above the .ext include (first view with the tag
+                    wins [T]); 41 more defs through 34 changed lines. .ext lines kept: dshk_stan,
+                    svarka_move, mg1_ju52, mg2_ju52 (base only) read them.
+                  - Side shift on 48 defs: car 16, tank_light 11, cannon 8, mg_tripods 6, tank_medium 5,
+                    btr 2. Largest: guzzi-sa500 -0.34 m, 303_bren_tripod -0.32 m, ds39_degtyaryov 0.30.
+                  - Test: 303_bren_tripod (centred, own line wins), guzzi-sa500 (sign), bt7a.
+                  Records E:/arsenal-tmp/wave23/selbox.records.md, originals selbox/orig2.
+            N-106 OWNER 01:10 2026-12-04, speed rule answers: "bt tanks, tracked" / "su 76 governed" / "m3
+                  most sources" / "m18 which sources for each" / "Dash not sustained".
+                  - Rule: the dash (absolute) maximum, not the sustained figure (M26 48, Tiger II 41.5).
+                  - BT tanks: speed on tracks (52), not on wheels (72).
+                  - SU-76M: governed figure 30, not the design 45.
+                  - M3 Stuart: the figure most sources give, 58 (TM 9-726 gives 50 on a smooth road).
+                  - M18: sources listed for the owner, figure not decided: 89 Wikipedia, historyofwar.org
+                    (55 mph); 80 GlobalMilitary; 72 a War Thunder article. Open.
+                  - Open: Tiger I 45 without governor or 38 with it (from November 1943); early
+                    Panther A 55 before the governor against 46. The SU-76 answer points at the
+                    governed figure where a governor was fitted [I]; to be asked with the plan.
+                  - Medium tanks back (169 defs, read only): mod figures sit at about 0.67 to 0.74 of
+                    historical (Pz IV H 27/38, T-34 36/54); only m9053 and sig33b get slower.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat

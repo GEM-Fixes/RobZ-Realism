@@ -4,7 +4,7 @@
 {armor {setting "wheel" {thickness 2}}}
 ; 2026-12-03 armour split ("bmw numbers"): area body (moto.ext setting "body", volumes body* engine*) 1 -> 1.5, as the BMW motorcycles: [G] Gates of Hell moto.ext:101 body(1.5) engine(1.5) (bmw_r71, m72); was 1 (vanilla moto.ext:160)
 {armor {setting "body" {thickness 1.5}}}
-(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l2w1.ebm") sx(0.1429) sy(0.2675) ox(-1.6))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 2.38 x 0.62 m [I] from the model, box 3.37 x 1.80 m (minimum size), class l2w1, centre -0.08 m fore; was (include "/properties/selection/vehicle.inc" scale(0.7))
+(include "/properties/selection/robz_selbox_vehicle_xy.inc" tex("robz_selbox_l2w1.ebm") sx(0.1429) sy(0.2675) ox(-1.6) oy(-6.8))	; 2026-12-04 selbox (owner: "bren tripod is off center but otherwise looks good"): hull 2.38 x 0.62 m [I] from the model, box 3.37 x 1.80 m (minimum size), class l2w1, centre -0.08 m fore, centre -0.34 m along model Y; was (include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l2w1.ebm") sx(0.1429) sy(0.2675) ox(-1.6)) earlier: 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 2.38 x 0.62 m [I] from the model, box 3.37 x 1.80 m (minimum size), class l2w1, centre -0.08 m fore; was (include "/properties/selection/vehicle.inc" scale(0.7))
 {props "explosion_throw_crew" "turn_over" "vision_vehicle_minimum"}
 {able "emit_on_attack"}
 (mod "mp"
