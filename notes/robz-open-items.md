@@ -6568,6 +6568,27 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   volume slider, eDeviceSoundManager.cpp:543). The pool is fixed, so raising
                   environment means lowering effects (gunfire). Offered as a second step only if
                   the loop still drops in a test.
+            N-138 OWNER 03:03 2026-12-04: "How does the actual loudness of the paratrooper effect compare
+                  to other sounds across classes. You can move it out of environment if need be. It
+                  just needs to be notable but not obnoxiuous". MEASURED, nothing changed.
+                  Script E:/arsenal-tmp/wave23/psound/loud316.js, table mod_loud.tsv (403 mod sound
+                  folders; average level in dB below full scale, loud part for shots and blasts).
+                  File levels: paraflight.wav -20.7 (peak -8.1, 69 s loop), the quietest loop in the
+                  mod; engine loops -9.9, fire -7.5, world/ambient -12.0, tracks -14.5 (x 0.85),
+                  talk -16.3, gun shots -7.2 loud part, big blasts -2.1 loud part.
+                  At the camera (file + folder volume + distance falloff from the class min distance):
+                    distance     paradrop  engine  talk   gun shot  big blast
+                    50 m         -20.7     -17.9   -16.3  -7.2      -2.1
+                    150 m        -20.7     -27.4   -25.9  -15.2     -5.6
+                    300 m        -26.7     -33.4   -31.9  -21.2     -11.6
+                    600 m        -32.7     -39.4   off    -27.2     -17.7
+                    1500 m       -40.7     -47.4   off    -35.2     -25.6
+                  Reading: about 6 dB over an engine and 6 dB under a gun shot at the same distance
+                  from 150 m out; up to 3 copies can stack (about +5 dB). My pick: leave volume 1.0
+                  and the environment group; adjust {volume} in sound/environment/paradrop/folder.set
+                  after hearing it (1.4 = +3 dB, 0.7 = -3 dB; no clipping below 2.5). [T] by ear.
+                  Side find: vehicle/engine/folder.set names loudness "engine", which sound.set does
+                  not define. Not looked at further.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat
