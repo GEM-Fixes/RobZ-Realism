@@ -5732,6 +5732,31 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                     dot_sandbags body1-5 are .vol shapes, hit counts not worked out.
                   - Test: rifles leave the bags whole; about 5 HMG hits on one spot break it; no
                     unexpected token in the armor block of these defs in game.log.
+            N-101 OWNER 23:39 2026-12-03: "was the penetration safety updated to all of this as well? Should
+                  it be merged into standard durability?" Read by the main session [V files], not run [T]:
+                  - Pierce counter (tank/safeties/penetration_safety.inc + damage_counter.inc, last changed
+                    2026-11-29): on pierce only, by shell class (23 classes) and part (body, turret,
+                    engine); adds points to the N_dam count; the count ends in cumulative_damage_knockout
+                    (crew out, dead after 7 s). It reads no armour figure. It follows every armour change by
+                    itself, since the engine decides the pierce from the plates of today. Nothing to update.
+                  - Wear pool (safety_pool.inc + safety_rungs.inc): reads the unit rung tags sgf_<mm> /
+                    sgr_<mm>. Counted folder by folder in entity/-vehicle: 0 defs carry one. Every vehicle
+                    runs on the class fallback (armoured car 16, light 20, medium 50, heavy 90 mm front),
+                    medians of the armour of 2026-11-29. NOT updated to waves 19-23. Package W13
+                    (safetygen --write of the unit tags) was never run. The mantlet1 fix of wave 22 is in.
+                  - Merge into engine wear (durability), main session view [I]:
+                    for: one system, real plate per hit spot, sides and roof read, no tags, no table.
+                    against: engine wear is kept per spot (hits apart do not add up), it only breaks that
+                    volume (a script must still turn a broken hull into crew out), a blow under the
+                    threshold adds nothing, no steps for graded effects, shell class (filler or not) is
+                    not seen by it, and a broken plate lets every later round through.
+                    Pick: keep both scripts; give the pool real figures by running safetygen on the armour
+                    of today (preview, then write the tags). Set 134 asks.
+            STATE GUI job, wave 23 (23:39): crate pictures made (E:/arsenal-tmp/wave23/gui/crates,
+                  sheet shown to the owner; sizes.txt). Map pictures: batch.js through the running GUI,
+                  recon preview.dds + preview_small.dds, about 3 min a map, 18 of 186 done at 23:39
+                  (batch-done.txt); the job ended its turn with the batch still running. The first 18 maps
+                  are committed; the rest when the batch ends. minimap.dds not written yet [check the log].
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat
