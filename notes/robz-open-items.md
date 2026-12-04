@@ -5933,6 +5933,30 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                     governed figure where a governor was fitted [I]; to be asked with the plan.
                   - Medium tanks back (169 defs, read only): mod figures sit at about 0.67 to 0.74 of
                     historical (Pz IV H 27/38, T-34 36/54); only m9053 and sig33b get slower.
+            N-107 OWNER 01:15 2026-12-04: "Surely you can find an official source for the hellcat."
+                  Found: TM 9-2800, Standard Military Motor Vehicles, War Department, 1 September 1943,
+                  entry CARRIAGE, MOTOR, 76-MM GUN, T70 (the M18 before it was standardised), pages
+                  70-71: maximum allowable speed 55 mph; cruising speed by gear 16 / 34 / 55; engine
+                  R975-C1 governed at 2,400 rpm. Read on archive.org (item TM9-2800). 55 mph = 89 km/h.
+                  Not found online: TM 9-755 (25 April 1945). Secondary pages give 50 mph (afvdatabase,
+                  no reference tied to the line) and 60 mph. M18 = 89 [H, official]. Closes the M18
+                  point of N-106.
+            N-108 OWNER 01:15 2026-12-04: "the motorcycles would previously crash into eachother, especially
+                  when a bunch spawned. Is this fixed or will that require an engine change?"
+                  Not fixed: no work was done on it. Known [V notes]: vehicles avoid each other only by
+                  yielding (brake, wait, re-check 0.3 s) on a look-ahead track; equal priority, the
+                  higher uid yields (modweb/movement/orders.md). moto.inc: mass 200, MaxSpeed 45,
+                  props turn_over and explosion_throw_crew, profile moto radius 2.0, priority 2.
+                  Higher historical speeds (85 to 105) make it worse unless braking keeps up [I].
+                  Read-only job started: cause, spawn spacing, data fix options
+                  (E:/arsenal-tmp/wave23/moto.records.md). Nothing written.
+            N-109 OWNER 01:15 2026-12-04: "We also need various offroad speeds and hill climb speeds to make
+                  adjustments to the pather there". Read-only job started: what the Terrain and Height
+                  rows of set/pather.set do (route cost or real speed), which data levers set off-road
+                  and slope speed, today in the mod, Gates of Hell shape as reference, proposal
+                  (E:/arsenal-tmp/wave23/terrain.records.md). Off-road figures already collected by
+                  the speed lookups for part of the units. Nothing written.
+                  Usage read 01:15: 25 % weekly all models, 17 % Fable.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat
