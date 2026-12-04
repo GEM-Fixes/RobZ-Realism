@@ -6070,6 +6070,15 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   - Ties to the path width job (Set 138): both add pather profiles (8 bit id, in the
                     multiplayer sync check). One profile set must carry both width and mobility
                     class; do not write Set 138 before this is decided.
+            N-111 OWNER 01:29 2026-12-04: "Make the vehicle crash more realistic and universal".
+                  Write job started (records E:/arsenal-tmp/wave23/crash.records.md): one shared contact
+                  rule for every vehicle family in place of the per-family patchwork (moto.inc,
+                  car.inc, tank.inc, cannon.inc, test_heavy_contact). Design targets given [E]:
+                  outcome by closing speed and weight class; no explosion from contact; nothing under
+                  about 10 km/h; part breaks at medium speed; crew of open light vehicles hurt or
+                  thrown at high speed, never a sure kill; tank over a light vehicle still crushes;
+                  walls and steel objects on the same ladder; weapon hits and blasts untouched.
+                  Results: to be added. Not checked, not committed yet.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat
