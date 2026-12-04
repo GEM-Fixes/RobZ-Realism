@@ -1,4 +1,7 @@
 ; same as the other 1 def here; body in grant_m3_body.inc
 {game_entity
 	(include "grant_m3_body.inc")
+	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 20/20/20/20
+	{volume "gun" {thickness 26}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 26 = 75mm_m3 mean wall 36.9 (mv scale, measured) x 0.7 [E], was 20/20/20/20/20/20
+	{volume "gun2" {thickness 19}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun2 19 = 37mm_m5 mean wall 27.3 (small scale, measured) x 0.7 [E], was 20/20/20/20/20/20
 }

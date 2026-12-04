@@ -79,7 +79,9 @@
 	{armor {setting "track" {thickness 15}}}
 	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): gun barrel 20, [G] su76.ext:16; was 25
 	;   (class macro armor_spa_light). Named again as the track area above: same-name settings merge, later {thickness} wins
-	{armor {setting "gun" {thickness 20}}}
+	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 20/20/20/20
+	{volume "gun" {thickness 26}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 26 = 76mm_zis3 mean wall 37.4 (mv scale, measured) x 0.7 [E], was 20/20/20/20/20/20
+	{volume "gun_rot" {thickness 7}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_rot 7 cradle/mount (119.2: cradles at 7), was 20/20/20/20/20/20
 	("armor_engine"  t(10 15 15 7))
 	("armor_mantlet" t(10))
 	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): the mantlet has a plate behind it (casemate front 25), so it is part of the gun

@@ -95,6 +95,9 @@
 	}
 	; --- end Godny hitbox armor ---
 	("armor_light" turret(0 0 0 0) body(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): sides 0, own plates read (eGameEntityArmor.cpp:135); was turret(25 25 12 8) body(12 12 6 9)
+	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 15/15/15/15
+	{volume "gun" {thickness 18}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 18 = 57mm_type97 mean wall 26.0 (how scale, measured) x 0.7 [E], was 15/15/15/15/15/15
+	{volume "gun_breech" {thickness 15}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 15/15/15/15/15/15 (reading unchanged)
 	("armor_engine"  t(13))
 	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): the mantlet has a plate behind it (turret front 25), so it is part of the gun
 	;   (owner 2026-11-29: "move the mantlet to gun group , remove it from the spalling"): "-turret" drops the turret tag,

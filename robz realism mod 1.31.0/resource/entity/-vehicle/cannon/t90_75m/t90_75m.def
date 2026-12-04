@@ -39,7 +39,8 @@
 			{volumes "body*"}
 		}
 	}
-	{Volume "gun" {thickness 30}}	; 2026-11-30 (owner: "Then keep working on the armor updates"): [M] barrel 30, gun thickness(30) (MACE +japan/cannon/75mm_type_90/75mm_type_90.def:13); was 7 by the gun area
+	; earlier: 2026-11-30 (owner: "Then keep working on the armor updates"): [M] barrel 30, gun thickness(30) (MACE +japan/cannon/75mm_type_90/75mm_type_90.def:13); was 7 by the gun area
+	{Volume "gun" {thickness 26}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 26 = 75mm_type90 mean wall 36.9 (mv scale, measured) x 0.7 [E], was 30/30/30/30/30/30
 	{Volume "gun_rot" {thickness 7}}	; 2026-11-30 (owner: "Then keep working on the armor updates"): cradle and recoil gear, no source figure; kept 7 (was 7 by the gun area)
 
 	("wheel" args "wheelright")

@@ -101,6 +101,7 @@
 	{component "sticky_body"}
 
 	("armor_spa_heavy" armor(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): sides 0, own plates read; was armor(51 19 19 13)
+	{armor {setting "gun" {thickness 53}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 53 (gun 53 = 155mm_m12 mean wall 76.3 (mv scale, measured) x 0.7 [E], was 30/30/30/30/30/30)
 	("armor_engine"  t(5 5 5 5))
 	("armor_mantlet" t(15))
 

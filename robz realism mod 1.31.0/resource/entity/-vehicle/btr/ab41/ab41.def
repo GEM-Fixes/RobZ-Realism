@@ -116,7 +116,8 @@
 		("car_trace" fx("tracewheel02") step(0.09) wheell("wlr") wheelr("wrr") bonel("FXtraceL2") boner("FXtraceR2"))
 	}
 	{Extension "ab41.mdl"}
-	{volume "gun" {thickness 20}}	; 2026-12-03 (owner 110.5: "110.5 yes"): 20 mm Breda 35 barrel 20 [G] as the like 20 mm barrels (GoH sdkfz250a_9.ext gun 20, staghound_mk1.ext gun 20); was 0 (no line)
+	; earlier: 2026-12-03 (owner 110.5: "110.5 yes"): 20 mm Breda 35 barrel 20 [G] as the like 20 mm barrels (GoH sdkfz250a_9.ext gun 20, staghound_mk1.ext gun 20); was 0 (no line)
+	{volume "gun" {thickness 10}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 10 = 20mm_m35 mean wall 14.8 (small scale, measured) x 0.7 [E], was 20/20/20/20/20/20
 	{volume "detail1" {thickness 0.5}}	; 2026-12-03 (owner 110.5: "110.5 yes"); (owner 108.1: "108.1 estimate"): detail1 is the spare wheel on the hull side (ab41.mdl cylinder like the road wheels): a tyre, 0.5 [E] = owner 86.1 tyre figure (road wheels read the armoredcar.ext class 5, listed for 110.2); was 0 (no line)
 	{volume "detail2" {thickness 0.5}}	; 2026-12-03 (owner 110.5: "110.5 yes"); (owner 108.1: "108.1 estimate"): detail2 is the spare wheel on the other hull side: a tyre, 0.5 [E] = owner 86.1 tyre figure; was 0 (no line)
 	{bone "turret"

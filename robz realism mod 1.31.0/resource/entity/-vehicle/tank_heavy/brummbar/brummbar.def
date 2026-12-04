@@ -200,6 +200,9 @@
 	;   rear -> bottom 10; body4.vol triangles 0,1 (casemate front piece, 36 deg) right (inner wall slot) -> front 100
 	;   was body(100 50 30 20)
 	("armor_heavy" body(0 0 0 0) turret(100 50 30 20))
+	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 30/30/30/30
+	{volume "gun" {thickness 48}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 48 = 150mm_stuh43 mean wall 68.5 (how scale, measured) x 0.7 [E], was 30/30/30/30/30/30
+	{volume "gun_breech" {thickness 30}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 30/30/30/30/30/30 (reading unchanged)
 	("armor_engine"  t(10 50 30 20))
 	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): skirts (spaced plates, own shield* volumes) 5 mm, [G] sturmpanzer4.ext:6, :13-22 "schuerzen 5mm"; was 10
 	("shield" args 5)

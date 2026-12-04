@@ -108,10 +108,11 @@
 		;{thickness 15}	; 2026-12-03 armour check ("get all the entities done, dont stop"): own 15 hidden by the area engine figure 1.5 of this def, which is what the volume reads (said once there); was 15
 	}
 	{Volume "gunrot"	; 2026-12-03 armour check (owner on 3ro: "as suggested"): name corrected to the model volume "gunrot"; was "gun_rot" (dead line, read 0)
-		{thickness 15}	; 2026-12-03 armour check (owner on 3ro: "as suggested"): gunrot keeps the figure the def meant, 15 (no source, unsourced and kept)
+	; earlier: 2026-12-03 armour check (owner on 3ro: "as suggested"): gunrot keeps the figure the def meant, 15 (no source, unsourced and kept)
+		{thickness 7}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gunrot 7 cradle/mount (119.2: cradles at 7), was 15/15/15/15/15/15
 	}
 	{Volume "gun"
-		{thickness 15}
+		{thickness 40}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 40 = 90mm_m90_53 mean wall 56.8 (hv scale, measured) x 0.7 [E], was 15/15/15/15/15/15
 	}
 	{volume "shield"	; 2026-12-03 armour check (owner on 3ro: "as suggested"): name corrected to the model volume "shield"; was "sheld" (dead line, the shield read 0)
 		{tags "turret"}

@@ -3,7 +3,8 @@
 	{props "vehicle" "cannon" "cannon_small" "wheeled" "vision_cannon_medium" "round_sandbag2" "muzzle_medium" "gun_mode_change" "medium_weapons"}
 	{PatherID "cannon.small"}
 	("armor_medium")
-	{armor {setting "gun" {thickness 20}}}	; 2026-12-03 armour split ("Then keep working on the armor updates"; 85.1 "use actual"): gun 20 [G] 75mm_leig18.def:12 barrel, was 7
+	; earlier: 2026-12-03 armour split ("Then keep working on the armor updates"; 85.1 "use actual"): gun 20 [G] 75mm_leig18.def:12 barrel, was 7
+	{armor {setting "gun" {thickness 24}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 24 (gun 24 = 75mm_leig18 mean wall 34.3 (how scale, measured) x 0.7 [E], was 20/20/20/20/20/20)
 	{armor {setting "wheel" {thickness 0.5}}}	; 2026-12-03 armour split ("Then keep working on the armor updates"; 85.1 "use actual"): wheel 0.5 [G] 75mm_leig18.def:9-10 wheel, was 14
 	{collider "cannon_small"}
 

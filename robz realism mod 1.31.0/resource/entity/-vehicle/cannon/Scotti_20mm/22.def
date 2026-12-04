@@ -5,6 +5,9 @@
 	{collider "cannon_small"}
 	;{targetSelector "cannon_aa"}
 	("armor_medium")
+	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 7/7/7/7
+	{volume "gun" {thickness 10}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 10 = 20mm_scotti mean wall 14.8 (small scale, measured) x 0.7 [E], was 7/7/7/7/7/7
+	{volume "gun_rot" {thickness 7}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_rot kept at 7/7/7/7/7/7 (reading unchanged)
 	{armor {setting "wheel" {thickness 0.5}}}	; 2026-12-03 ("get all the entities done, dont stop"; owner 86.1: "yes, some tires were puncture resistant"): tyres 0.5, two-wheel carriage with tyres; the wheel area now reads the tyre figure, so the own 0.5 on the wheel lines counts; was 14 (armor_medium class figure)
 
 	("wheel" args "wheelr")	; 2026-12-03 ("get all the entities done, dont stop"): setup fault a, the model names this wheel wheelr; was "wheelright" (no such volume); the wheel setting 0.5 after the armor_medium line makes this own 0.5 count (owner 86.1 tyres)

@@ -89,6 +89,9 @@
 	;   Ausf A hull (shorter hull, four road wheels); the hull plates are the same 13 / 8 / 5 mm. No cast parts.
 	;   Turret (the Flak 38 mount) and the shields are not a Panzer I B turret: left as they were, question to the owner.
 	("armor_light" turret(8 6) body(0 0 0 0))	; was turret(8 6) body(13 13 13 6)
+	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 15/15/15/15
+	{volume "gun" {thickness 10}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 10 = 20mm_flak38 mean wall 14.8 (small scale, measured) x 0.7 [E], was 15/15/15/15/15/15
+	{volume "gun_breech" {thickness 15}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 15/15/15/15/15/15 (reading unchanged)
 	("shield" args 6)
 
 	{extender "inventory"

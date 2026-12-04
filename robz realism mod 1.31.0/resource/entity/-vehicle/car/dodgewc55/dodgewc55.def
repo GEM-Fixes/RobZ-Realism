@@ -142,7 +142,8 @@
 		{thickness 6.35} ; 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right") gun shield 1/4 inch [G] m6_gmc.def shield 6.4, was 5
 	}
 	{volume "gun"
-		{thickness 20} ; 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right") 37 mm barrel [G] m6_gmc.def gun thickness(20), was 5
+	; earlier: 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right") 37 mm barrel [G] m6_gmc.def gun thickness(20), was 5
+		{thickness 19}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 19 = 37mm_m6 mean wall 27.3 (small scale, measured) x 0.7 [E], was 20/20/20/20/20/20
 	}
 	; --- end Godny hitbox armor ---
 	{component "gun"

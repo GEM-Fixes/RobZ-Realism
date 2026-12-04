@@ -202,6 +202,9 @@
 	;   (eGameEntityArmor.cpp:135, E:\arsenal-tmp\wave5\armour\MACRO0.md); body2 / body3 arguments are not used by
 	;   armor_medium; was turret(76 64 57 20) body(102 44 32 14)
 	("armor_medium" turret(0 0 0 0) body(0 0 0 0) body2(25 44 32 14) body3(57 44 32 14))
+	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 25/25/25/25
+	{volume "gun" {thickness 26}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 26 = 75mm_mk5 mean wall 36.9 (mv scale, measured) x 0.7 [E], was 25/25/25/25/25/25
+	{volume "gun_breech" {thickness 25}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 25/25/25/25/25/25 (reading unchanged)
 	("armor_engine"  t(10 44 25 14))
 	("eng_3x_sight")
 

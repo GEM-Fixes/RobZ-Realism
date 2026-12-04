@@ -96,6 +96,7 @@
 	{component "sticky_body"}
 	; 2026-11-30 armour split (owner: "yes begin doing it"; "Assume goh is right"): body area all 0 so the own slots of body1-5 count (as the built hetzer)
 	("armor_spa_heavy" armor(0 0 0 0))	; was armor(30 20 20 15)
+	{armor {setting "gun" {thickness 39}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 39 (gun 39 = 88mm_pak43 mean wall 55.5 (hv scale, measured) x 0.7 [E], was 30/30/30/30/30/30)
 	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18b; "Assume goh is right"): engine area 0 so the engine box shows its own slots (its engine block above); armor_spa_heavy sets the engine area after armor_engine, so it is named again here (same-name settings merge, the later {thickness} wins, eGameEntityArmor.cpp:316-329, as su152.def); was 30 (class engine area of armor_spa_heavy)
 	{armor {setting "engine" {thickness 0}}}
 	("shield" args 15)

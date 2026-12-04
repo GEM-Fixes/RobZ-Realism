@@ -15,7 +15,8 @@
 			{volumes "turret*"}
 		}
 		{setting "gun"
-			{thickness 20}	; 2026-11-30 owner: "Then keep working on the armor updates", armour split, "Assume goh is right": barrel and cradle 20 ("gun" thickness) [G] goh 40mm_qf2.inc; was 7 (armor_medium)
+			; earlier: 2026-11-30 owner: "Then keep working on the armor updates", armour split, "Assume goh is right": barrel and cradle 20 ("gun" thickness) [G] goh 40mm_qf2.inc; was 7 (armor_medium)
+			{thickness 21}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 21 (gun 21 = 40mm_oqf2pdr mean wall 29.6 (small scale, measured) x 0.7 [E], was 20/20/20/20/20/20)
 			{threshold  {blast {value (* 0.8 6)}}}
 			{durability {blast {value (* 0.8 15)}}}
 			{volumes "gun*"}

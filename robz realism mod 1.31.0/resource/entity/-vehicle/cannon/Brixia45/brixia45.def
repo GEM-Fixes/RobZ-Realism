@@ -10,6 +10,7 @@
 	{patherId "cannon.carried"}
 
 	("armor_medium")
+	{armor {setting "gun" {thickness 2.5}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 2.5 (gun 2.5 = brixia45 mean wall 3.8 (mor scale, measured) x 0.7 [E], was 7/7/7/7/7/7)
 
 	{volume "body" {tags "body"} {component "body"}}	; 2026-12-03 ("get all the entities done"): leftover own 15 hidden by the area body 10 that the sheet reads; no source for either figure, the read one kept and listed; was own 15 (vol_body_plate_lower mm 15)
 	{Volume "gun"

@@ -5,6 +5,7 @@
 	; 2026-11-30 (owner: "Then keep working on the armor updates", armour split): was ("armor_light") = same arguments with b(10); body 10 -> 6:
 	; [M] MACE solothurn_s18_100.def (same gun, German S18-100) armor_light_cannon -> Gates of Hell armor.ext:620-622 cannon_thickness 6 on body and stands
 	("armor_cannon" tur(7) t_thr(3) t_dur(10) s(4) b(6) w(10))
+	{armor {setting "gun" {thickness 10}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 10 (gun 10 = 20mm_s18_100 mean wall 14.8 (small scale, measured) x 0.7 [E], was 7/7/7/7/7/7)
 
 	; ("wheel" args "wheelright")	; 2026-12-03 ("get all the entities done, dont stop"): setup fault a, dead line made a comment: the model has no wheel volume (volumes body, gun only); was a wheel volume line
 	; ("wheel" args "wheelleft")	; 2026-12-03 ("get all the entities done, dont stop"): setup fault a, dead line made a comment: the model has no wheel volume (volumes body, gun only); was a wheel volume line

@@ -126,6 +126,9 @@
 	{extender "enumerator"}
 
 	("armor_heavy" turret(0 0 0 0) body(0 0 0 0) body2(0 0 0 0) body3(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): sides 0, own plates read (eGameEntityArmor.cpp:135); was turret(102 76 76 25) body(102 76 51 22) body2(76 76 51 22) body3(51 76 51 22)
+	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 30/30/30/30
+	{volume "gun" {thickness 40}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 40 = 90mm_m3 mean wall 56.8 (hv scale, measured) x 0.7 [E], was 30/30/30/30/30/30
+	{volume "gun_breech" {thickness 30}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 30/30/30/30/30/30 (reading unchanged)
 	("armor_engine"  t(40 76 51 22))
 	("armor_mantlet" t(110.5))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet, [G] Gates of Hell m26_pershing.ext:97; cast: nominal 114 mm x 0.9690 = 110.5; was 114
 	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): the mantlet has a plate behind it (gun shield turret1 102, then the turret front), so it is part of the gun

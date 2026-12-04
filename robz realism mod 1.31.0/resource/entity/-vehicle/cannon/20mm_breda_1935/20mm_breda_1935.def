@@ -8,6 +8,9 @@
 	("wheel" args "wheell")	; 2026-12-03 ("get all the entities done"): name fix, the model has the volume wheell (this line said wheelleft, which the model does not have); was wheelleft
 
 	("armor_light")
+	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 7/7/7/7
+	{volume "gun" {thickness 10}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 10 = 20mm_breda_m35 mean wall 14.8 (small scale, measured) x 0.7 [E], was 7/7/7/7/7/7
+	{volume "gun_rot" {thickness 7}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_rot kept at 7/7/7/7/7/7 (reading unchanged)
 
 	("crew_inside")
 	("crew_human" place(driver1) bone(driver1)	door(emit1) animation(driver1))

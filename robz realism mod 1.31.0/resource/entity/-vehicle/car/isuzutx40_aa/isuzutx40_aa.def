@@ -113,7 +113,8 @@
 	{Volume "gun"
 		{tags "gun"}
 		{component "gun"}
-		{thickness 15}	; 2026-12-03 armour check (owner on fiataa35 / isuzutx40_aa mounts: "opel"): the barrel keeps its figure (owner 86.2 barrels kept), 15; MACE 20mm_type_98_aa.def:14 gun 20 [M] noted for the owner
+	; earlier: 2026-12-03 armour check (owner on fiataa35 / isuzutx40_aa mounts: "opel"): the barrel keeps its figure (owner 86.2 barrels kept), 15; MACE 20mm_type_98_aa.def:14 gun 20 [M] noted for the owner
+		{thickness 10}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 10 = 20mm_type2 mean wall 14.8 (small scale, measured) x 0.7 [E], was 15/15/15/15/15/15
 	}
 	; --- end Godny hitbox armor ---
 	("vol_body_part_lower" name(body))	; 2026-12-03 armour check ("get all the entities done, dont stop"): own mm(15) hidden by the area body figure 2 of this def, which is what the volume reads (said once there); was "vol_body_plate_lower" mm(15)

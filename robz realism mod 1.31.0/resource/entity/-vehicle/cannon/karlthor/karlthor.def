@@ -27,7 +27,11 @@
 	; 2026-12-03 armour split ("Then keep working on the armor updates"; 85.1 "use actual"): body 15 all sides [G] 600mm_thor.def:16-30 body1-5, was body(30 20 10 10)
 	("armor_heavy" turret(30 30) body(15 15 15 15))
 	{armor {setting "engine" {thickness 15}}}	; 2026-12-03 armour split ("Then keep working on the armor updates"; 85.1 "use actual"): engine 15 [G] 600mm_thor.def:31 engine1, was 40
-	{armor {setting "gun" {thickness 50}}}	; 2026-12-03 armour split ("Then keep working on the armor updates"; 85.1 "use actual"): gun 50 [G] 600mm_thor.def:14 barrel on gun_rot (barrel3-5 50), was 30
+	; earlier: 2026-12-03 armour split ("Then keep working on the armor updates"; 85.1 "use actual"): gun 50 [G] 600mm_thor.def:14 barrel on gun_rot (barrel3-5 50), was 30
+	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 50/50/50/50
+	{volume "gun" {thickness 192}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 192 = 600mm_gun mean wall 274.2 (how scale, measured) x 0.7 [E], was 50/50/50/50/50/50
+	{volume "gun_rot" {thickness 7}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_rot 7 cradle/mount (119.2: cradles at 7), was 50/50/50/50/50/50
+	{volume "gun_breech" {thickness 50}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 50/50/50/50/50/50 (reading unchanged)
 	("shield" args 15)
 
 

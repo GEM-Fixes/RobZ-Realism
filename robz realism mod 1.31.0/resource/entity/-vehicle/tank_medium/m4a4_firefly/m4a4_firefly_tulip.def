@@ -77,6 +77,9 @@
 	}
 
 	("armor_medium" turret(0 0 0 0) body(0 0 0 0) body2(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): sides 0, own plates read (eGameEntityArmor.cpp:135); was turret(76 51 64 25) body(51 38 38 22) body2(51 38 38 22)
+	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 25/25/25/25
+	{volume "gun" {thickness 34}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 34 = 76mm_mk4 mean wall 48.0 (hv scale, measured) x 0.7 [E], was 25/25/25/25/25/25
+	{volume "gun_breech" {thickness 25}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 25/25/25/25/25/25 (reading unchanged)
 	("armor_engine"  t(0))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): 0, the engine volume own values are read; was t(40 38 38 22)
 	("armor_mantlet" t(44.3))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): 17 pdr mantlet, cast: nominal 51 mm x 0.8682 = 44.3, [G] Gates of Hell sherman5c.ext:141; was 89
 	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet has a plate behind it (rotor housing turret2 82.7), so it is part of the gun

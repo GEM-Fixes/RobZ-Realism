@@ -12,7 +12,8 @@
 			{volumes "turret*"}
 		}
 		{setting "gun"
-			{thickness 30}	; 2026-11-30 owner: "Then keep working on the armor updates", armour split, "Assume goh is right": barrel and cradle 30 ("gun" thickness) [G] goh 152mm_bl_6.def armor_heavy_cannon; was 7 (armor_heavy)
+			; earlier: 2026-11-30 owner: "Then keep working on the armor updates", armour split, "Assume goh is right": barrel and cradle 30 ("gun" thickness) [G] goh 152mm_bl_6.def armor_heavy_cannon; was 7 (armor_heavy)
+			{thickness 0}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 30/30/30/30
 			{threshold  {blast {value (* 0.8 7)}}}
 			{durability {blast {value (* 0.8 20)}}}
 			{volumes "gun*"}
@@ -36,6 +37,8 @@
 			{volumes "body*"}
 		}
 	}
+	{volume "gun" {thickness 49}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 49 = 152mm_bl6 mean wall 69.5 (how scale, measured) x 0.7 [E], was 30/30/30/30/30/30
+	{volume "gun_rot" {thickness 7}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_rot 7 cradle/mount (119.2: cradles at 7), was 30/30/30/30/30/30
 
 	; --- Godny hitbox armor (ported from GodnyMod: bl6.def) ---
 	("vol_body_part_lower" name(body))

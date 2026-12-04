@@ -37,6 +37,9 @@
 	;   version note: figures from the Gates of Hell 38(t) Ausf A (pz38t_a.ext, same plates as the Ausf B); its
 	;   Ausf F (pz38t_f.ext:28-82) has front 50 (25+25), upper side 30, turret front 50, roof 12 (later version)
 	("armor_light" turret(25 15 15 8) body(25 15 15 0))
+	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 15/15/15/15
+	{volume "gun" {thickness 19}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 19 = 37mm_kwk38t mean wall 27.3 (small scale, measured) x 0.7 [E], was 15/15/15/15/15/15
+	{volume "gun_breech" {thickness 15}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 15/15/15/15/15/15 (reading unchanged)
 	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): engine compartment, front (inner
 	;   bulkhead) 8, sides 15, rear 15, deck 10 (also the floor under it), [G] Gates of Hell pz38t_a.ext:42-55 (engine1, engine2);
 	;   was 12 on every side (armor_light en(12)). Same-named setting: only the thickness is replaced

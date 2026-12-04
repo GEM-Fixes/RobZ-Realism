@@ -1,6 +1,9 @@
 (include "/properties/robz/volumes.inc")
 {game_entity
 	(include "churchill_mk_vii.inc")
+	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 30/30/30/30
+	{volume "gun" {thickness 26}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 26 = 75mm_mk5 mean wall 36.9 (mv scale, measured) x 0.7 [E], was 30/30/30/30/30/30
+	{volume "gun_breech" {thickness 30}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 30/30/30/30/30/30 (reading unchanged)
 	{extender "inventory"
 		{box
 			{item "ammo bullet75 us eng apcbc" 22}	; M61 APC added (rounds audit N1, GoH Shermans/Churchill/Cromwell carry M61; M61:M72 = 28:10 as on m4a3_75) 2026-11-29

@@ -15,7 +15,8 @@
 			{volumes "turret*"}
 		}
 		{setting "gun"
-			{thickness 30}	; 2026-11-30 armour split ("Then keep working on the armor updates"): barrel [G] :25, was 7
+			; earlier: 2026-11-30 armour split ("Then keep working on the armor updates"): barrel [G] :25, was 7
+			{thickness 39}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 39 (gun 39 = 88mm_flak18 mean wall 55.5 (hv scale, measured) x 0.7 [E], was 30/30/30/30/30/30)
 			{threshold  {blast {value 5.6}}}
 			{durability {blast {value 16}}}
 			{volumes "gun*"}

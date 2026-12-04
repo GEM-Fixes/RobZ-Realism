@@ -65,7 +65,8 @@
 			{volumes "turret*"}
 		}
 		{setting "gun"
-			{thickness 15}	; 2026-11-30 owner: "Then keep working on the armor updates", armour split, "Assume goh is right": barrel and cradle 15 ("gun" thickness) [G] goh 20mm_oerlikon.def armor_light_cannon; was 7 (armor_medium)
+			; earlier: 2026-11-30 owner: "Then keep working on the armor updates", armour split, "Assume goh is right": barrel and cradle 15 ("gun" thickness) [G] goh 20mm_oerlikon.def armor_light_cannon; was 7 (armor_medium)
+			{thickness 0}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 15/15/15/15
 			{threshold  {blast {value (* 0.8 6)}}}
 			{durability {blast {value (* 0.8 15)}}}
 			{volumes "gun*"}
@@ -89,6 +90,16 @@
 			{volumes "body*"}
 		}
 	}
+	{volume "gun" {thickness 10}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 10 = 20mm_oerlikon mean wall 14.8 (small scale, measured) x 0.7 [E], was 15/15/15/15/15/15
+	{volume "gun1" {thickness 10}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun1 10 = 20mm_oerlikon mean wall 14.8 (small scale, measured) x 0.7 [E], was 15/15/15/15/15/15
+	{volume "gun_rot1" {thickness 7}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_rot1 7 cradle/mount (119.2: cradles at 7), was 15/15/15/15/15/15
+	{volume "gun_rot2" {thickness 7}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_rot2 7 cradle/mount (119.2: cradles at 7), was 15/15/15/15/15/15
+	{volume "gun_rot3" {thickness 7}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_rot3 7 cradle/mount (119.2: cradles at 7), was 15/15/15/15/15/15
+	{volume "gun_rot4" {thickness 7}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_rot4 7 cradle/mount (119.2: cradles at 7), was 15/15/15/15/15/15
+	{volume "gun_rot5" {thickness 7}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_rot5 7 cradle/mount (119.2: cradles at 7), was 15/15/15/15/15/15
+	{volume "gun_rot6" {thickness 7}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_rot6 7 cradle/mount (119.2: cradles at 7), was 15/15/15/15/15/15
+	{volume "gun_rot7" {thickness 7}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_rot7 7 cradle/mount (119.2: cradles at 7), was 15/15/15/15/15/15
+	{volume "gun_rot" {thickness 7}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_rot 7 cradle/mount (119.2: cradles at 7), was 15/15/15/15/15/15
 
 	("crew_inside")
 	("crew_human" place(driver) bone(driver)	door(emit1) animation(driver))

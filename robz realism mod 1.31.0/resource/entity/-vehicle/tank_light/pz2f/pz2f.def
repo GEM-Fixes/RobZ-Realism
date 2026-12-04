@@ -79,6 +79,9 @@
 	;   (proof E:\arsenal-tmp\wave5\armour\MACRO0.md: eGameEntityArmor.cpp:135-137 uses the area only if not 0);
 	;   was turret(35 15) body(35 20 15 15)
 	("armor_light" turret(0 0) body(0 0 0 0))
+	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 15/15/15/15
+	{volume "gun" {thickness 10}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 10 = 20mm_kwk30 mean wall 14.8 (small scale, measured) x 0.7 [E], was 15/15/15/15/15/15
+	{volume "gun_breech" {thickness 15}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 15/15/15/15/15/15 (reading unchanged)
 	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): turret_drive, the internal box of "new_components", falls in the turret area and has
 	;   no own thickness; with the turret macro at 0 it would read 0, so it keeps today's values; was the macro 35 / 15
 	; 2026-11-29 (owner, asked "The turret drive is an internal box that reads turret armour (up to 102). Set it to 0 like other internal modules?": "3.2 0"): turret_drive own slots 0, so it reads 0 like internal_components / transmission

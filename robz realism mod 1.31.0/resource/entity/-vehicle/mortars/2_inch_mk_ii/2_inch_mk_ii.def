@@ -7,6 +7,7 @@
 	{patherId "cannon.carried"}
 
 	("armor_mortar")
+	{armor {setting "gun" {thickness 3}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 3 (gun 3 = 2inch_mk_ii mean wall 4.3 (mor scale, measured) x 0.7 [E], was 5/5/5/5/5/5)
 
 	;("wheel" args "wheelright")	; 2026-12-03 owner 93.1 "get all the entities done": fault a, the model has no wheelright volume (no wheels on this mortar); line off, was a 0.5 tyre volume that never existed
 	;("wheel" args "wheelleft")	; 2026-12-03 owner 93.1 "get all the entities done": fault a, the model has no wheelleft volume (no wheels on this mortar); line off, was a 0.5 tyre volume that never existed

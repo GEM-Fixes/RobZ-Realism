@@ -6,10 +6,13 @@
 	("armor_heavy")
 	{armor	; 2026-11-30 armour split (owner: "Then keep working on the armor updates"; "Assume goh is right"): per-part figures, merged by name into the armor_heavy areas (DMG-23); source [G] 155mm_schneider_us.def
 		; 2026-12-03 (owner item 85.1: "use actual"): carriage and top carriage or mount keep the armor_heavy value (body 10, turret 7): the Gates of Hell figure is a class figure, no real figure for this part
-		{setting "gun" {thickness 30}}	; 2026-11-30 ("Then keep working on the armor updates") barrel and cradle with recoil gear 30 mm, [G] 155mm_schneider_us.def gun thickness(30); was 7 (armor_heavy class figure)
+		; earlier: 2026-11-30 ("Then keep working on the armor updates") barrel and cradle with recoil gear 30 mm, [G] 155mm_schneider_us.def gun thickness(30); was 7 (armor_heavy class figure)
+		{setting "gun" {thickness 0}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 30/30/30/30
 		{setting "shield" {thickness 4}}	; 2026-11-30 ("Then keep working on the armor updates") gun shield (three side by side plates, not spaced) 4 mm, [G] 155mm_schneider_us.def shield 4; was 10 (armor_heavy class figure)
 		{setting "wheel" {thickness 10}}	; 2026-11-30 ("Then keep working on the armor updates") steel wheels 10 mm, [G] 155mm_schneider_us.def solid_wheel 10; was 14 (armor_heavy class figure)
 	}
+	{volume "gun" {thickness 50}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 50 = 155mm_c17s mean wall 70.8 (how scale, measured) x 0.7 [E], was 30/30/30/30/30/30
+	{volume "gun_rot" {thickness 7}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_rot 7 cradle/mount (119.2: cradles at 7), was 30/30/30/30/30/30
 
 	{Volume "shield"
 		{tags "shield"}

@@ -11,6 +11,7 @@
 	("vol_body_part" name(Body2))
 
 	("armor_spa_light" armor(0 25 0 0))	; 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): area rear 0 so the own hull rear 27 and casemate rear 25 [W] are read; was armor(0 25 25 0); first pass: 2026-11-30 (owner: "yes begin doing it", armour split): body front and top 0 so the own nose, belly and casemate floor below are read; was armor(50 25 25 15)
+	{armor {setting "gun" {thickness 24}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 24 (gun 24 = 75mm_m75_18 mean wall 34.3 (how scale, measured) x 0.7 [E], was 25/25/25/25/25/25)
 	; 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): [W] War Thunder wiki 75/18 M41 (hull 30/25/27, casemate 50/25/25): hull nose 30, sides 25, casemate front 50 and sides 25 confirmed; hull rear 25 -> 27; belly 6, deck 15, roof 15 have no [W] figure
 	; 2026-11-30 (owner: "The war thunder is only a backup", historical check): confirmed [H] (Wikipedia Semovente da 75/18, OnWar data): nose 30, hull and casemate sides 25, casemate rear 25; casemate front 50 = 25 + 25 two plates (OnWar only, one plate kept, listed)
 	{volume "body1"	; 2026-11-30 (owner: "yes begin doing it", armour split): lower hull; own front, top, bottom (body area front and top 0)

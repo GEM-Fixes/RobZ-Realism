@@ -104,6 +104,9 @@
 	;   stay on the area ([G] Gates of Hell panzer3j.ext front 50, engine rear 50). Turret 50 30 30 10 = Gates of Hell, not changed.
 	;   Mantlet: layered, see the armor_mantlet line below.
 	("armor_medium" turret(50 30 30 10) body(50 0 50 0))	; was body(50 30 50 22)
+	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 25/25/25/25
+	{volume "gun" {thickness 26}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 26 = 50mm_kwk39 mean wall 37.0 (small scale, measured) x 0.7 [E], was 25/25/25/25/25/25
+	{volume "gun_breech" {thickness 25}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 25/25/25/25/25/25 (reading unchanged)
 	("armor_engine"  t(30 30 50 20))
 	; layered: mantlet 30 in front of turret1 (box) and the turret front 50 ([G] panzer3j.ext:50-59, turret front 50, turret1 50) (owner 2026-11-29: "use layered plates")
 	;   2026-11-29 (owner: "split them", armour split; "Assume goh is right"): mantlet, Gates of Hell base 30 (front 50 is

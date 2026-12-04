@@ -109,6 +109,9 @@
 	{volume "detail1"	{thickness 4}}
 	; --- end Godny hitbox armor ---
 	("armor_light" turret(0 0 0 0) body(0 0 0 0))	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): sides 0, own plates read; was turret(16 16 14 8) body(16 16 14 8)
+	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 15/15/15/15
+	{volume "gun" {thickness 21}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 21 = 40mm_oqf2pdr mean wall 29.6 (small scale, measured) x 0.7 [E], was 15/15/15/15/15/15
+	{volume "gun_breech" {thickness 15}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 15/15/15/15/15/15 (reading unchanged)
 	("armor_engine"  t(16))
 	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): turret_drive, the internal box of "new_components", falls
 	;   in the turret area ("turret*") and has no own thickness, so with the turret macro sides at 0 it would read 0;

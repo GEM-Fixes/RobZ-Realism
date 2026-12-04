@@ -37,6 +37,9 @@
 	; 2026-11-30 armour split (owner: "yes begin doing it"; "Assume goh is right"): body area all 0 so the own plates of body1 and body2 above
 	;   are read (was body(50 30 20 22)). turret 30 20 20 10 = [G] Gates of Hell panzer4d.ext:57-60, the D figure brought over (real Ausf E turret front 30, sides 20 [K]; the F brought 50 / 30) [I]; was 50 30 30 10, the Ausf F figures.
 	("armor_medium" turret(30 20 20 10) body(0 0 0 0))	; was turret(50 30 30 10) body(50 30 20 22)
+	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 25/25/25/25
+	{volume "gun" {thickness 24}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 24 = 75mm_kwk37 mean wall 34.3 (how scale, measured) x 0.7 [E], was 25/25/25/25/25/25
+	{volume "gun_breech" {thickness 25}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 25/25/25/25/25/25 (reading unchanged)
 	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18b; owner Set 72: "each layer"): new volume body3, the 30 mm bolted-on plate over the driver plate, its own layer in front of the
 	;   base plate (form c; box in pz4e.mdl); driver plate 30 + bolted-on 30 [K] Jentz and Doyle, Panzer Tracts 4 [I] (Gates of Hell has no Ausf E); rolled plate, real mm; tag and component body; the body area is 0, so its
 	;   own slots are read: outer face and edges, back face 0.1 (inner); was: no volume, the plate counted in the base figure

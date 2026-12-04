@@ -1,6 +1,7 @@
 {game_entity
 	(include "/properties/armoredcar.ext")
-	{volume "gun" {thickness 25}}	; 2026-12-03 (owner: "get all the entities done"; "Assume goh is right"): model volume read 0 with no figure; 75 mm gun barrel 25 [G] GoH cromwell4.ext gun thickness(25), same 75 mm gun in a tank; was no line (read 0)
+	; earlier: 2026-12-03 (owner: "get all the entities done"; "Assume goh is right"): model volume read 0 with no figure; 75 mm gun barrel 25 [G] GoH cromwell4.ext gun thickness(25), same 75 mm gun in a tank; was no line (read 0)
+	{volume "gun" {thickness 26}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 26 = 75mm_mk5 mean wall 36.9 (mv scale, measured) x 0.7 [E], was 25/25/25/25/25/25
 	(include "/properties/selection/vehicle.inc"  scale(1.0))
 	(include "/properties/tank_crew.ext")
 	{props "vehicle" "armored_car" "tank" "turret" "wheeled" "with_gun" "vision_vehicle_low" "muzzle_medium_sides" "switch_mgun"}

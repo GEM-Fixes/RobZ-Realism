@@ -138,6 +138,9 @@
 	;   are different and the only option in robz then just bring the info over and note it"); the Godny front 15 agrees.
 	;   Was body(50 15 15 15): every hull slot read 50 / 15 / 15 / 15, the inner faces too.
 	("armor_medium" body(0 0 0 0) turret(15 15 15 15))	; was body(50 15 15 15) turret(15 15 15 15)
+	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 25/25/25/25
+	{volume "gun" {thickness 48}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 48 = 150mm_sig33a mean wall 68.5 (how scale, measured) x 0.7 [E], was 25/25/25/25/25/25
+	{volume "gun_breech" {thickness 25}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 25/25/25/25/25/25 (reading unchanged)
 	("armor_engine"  t(15 15 15 15))
 
 	{extender "inventory"

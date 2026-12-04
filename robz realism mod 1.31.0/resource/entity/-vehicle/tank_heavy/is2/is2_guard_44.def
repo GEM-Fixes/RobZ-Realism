@@ -129,6 +129,9 @@
 	;   turret all sides; body front, sides, top/bottom (rear stays 60 = [G] engine1/engine2 rear 60, is2_43.ext:49,58).
 	;   Own values above, from Gates of Hell is2_43.ext:26-80; was turret(100 90 90 30) body(100 90 60 30)
 	("armor_heavy" turret(0 0 0 0) body(0 0 0 0)) ; 2026-12-03 (owner 105.1: "fix"): inner-face fix: body area rear 0, every body volume reads its own rear: body1 60 and body3 60 (outer, own lines, reading unchanged), body2 rear 0.1 (inner face, model check E:/arsenal-tmp/wave22/tanks/scripts/inner.js); was body(0 0 60 0)
+	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 30/30/30/30
+	{volume "gun" {thickness 54}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 54 = 122mm_d25 mean wall 77.0 (hv scale, measured) x 0.7 [E], was 30/30/30/30/30/30
+	{volume "gun_breech" {thickness 30}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 30/30/30/30/30/30 (reading unchanged)
 	("armor_engine"  t(40 90 60 30))
 	; 2026-11-29 (owner: "Assume goh is right"; "use layered plates"): mantlet, Gates of Hell turret3 base 100, face 110
 	;   (is2_43.ext:75-80, not cast); the turret front (94.7, cast 100) sits behind it, so the base figure is entered:

@@ -8,7 +8,8 @@
 	("armor_heavy")
 	{armor	; 2026-11-30 armour split (owner: "Then keep working on the armor updates"; "Assume goh is right"): per-part figures, merged by name into the armor_heavy areas (DMG-23); source [G] 155mm_gpf_us.def
 		; 2026-12-03 (owner item 85.1: "use actual"): carriage and top carriage or mount keep the armor_heavy value (body 10, turret 7): the Gates of Hell figure is a class figure, no real figure for this part
-		{setting "gun" {thickness 30}}	; 2026-11-30 ("Then keep working on the armor updates") barrel 30 mm, [G] 155mm_gpf_us.def gun thickness(30); was 7 (armor_heavy class figure)
+		; earlier: 2026-11-30 ("Then keep working on the armor updates") barrel 30 mm, [G] 155mm_gpf_us.def gun thickness(30); was 7 (armor_heavy class figure)
+		{setting "gun" {thickness 53}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 53 (gun 53 = 155mm_gpf mean wall 76.3 (mv scale, measured) x 0.7 [E], was 30/30/30/30/30/30)
 		{setting "wheel" {thickness 10}}	; 2026-11-30 ("Then keep working on the armor updates") steel wheels 10 mm, [G] 155mm_gpf_us.def solid_wheel 10; was 14 (armor_heavy class figure)
 	}
 	("wheel" args "wheelright")

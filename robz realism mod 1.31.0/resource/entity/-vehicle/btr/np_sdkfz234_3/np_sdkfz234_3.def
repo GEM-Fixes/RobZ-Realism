@@ -1,6 +1,7 @@
 {game_entity
 	(include "/properties/armoredcar.ext")
-	{volume "gun1" {thickness 25}}	; 2026-12-03 (owner: "get all the entities done"; "Assume goh is right"): model volume read 0 with no figure; gun barrel front part 25 [G] GoH sdkfz234_3.ext gun thickness(25); was no line (read 0)
+	; earlier: 2026-12-03 (owner: "get all the entities done"; "Assume goh is right"): model volume read 0 with no figure; gun barrel front part 25 [G] GoH sdkfz234_3.ext gun thickness(25); was no line (read 0)
+	{volume "gun1" {thickness 24}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun1 24 = 75mm_k51 mean wall 34.3 (how scale, measured) x 0.7 [E], was 25/25/25/25/25/25
 	(include "/properties/selection/vehicle.inc"  scale(1.0))
 	{props "vehicle" "armored_car" "tank" "-turret" "wheeled_8" "vision_vehicle_medium" "muzzle_medium_no_blast" "switch_mgun"}
 	{targetClass "armoredcar" "ap fg bullet"}
@@ -61,7 +62,7 @@
 		}
 	}
 	{Volume "Gun"
-		{thickness 10}
+		{thickness 24}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): Gun 24 = 75mm_k51 mean wall 34.3 (how scale, measured) x 0.7 [E], was 10/10/10/10/10/10
 	}
 	{component "Gun"
 		{RepairTime 20}

@@ -8,7 +8,8 @@
 	("armor_heavy")
 	{armor	; 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right"): per-part figures, Gates of Hell 100mm_bs3.def (real mm)
 		{setting "shield" {thickness 8}}	; 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right"): shield 8 [G] 100mm_bs3.def shield, shield_lower 8; was 10 (armor_heavy class; own 5 hidden by the area)
-		{setting "gun" {thickness 30}}	; 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right"): barrel 30 [G] 100mm_bs3.def ("gun" thickness 30); was 7
+		; earlier: 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right"): barrel 30 [G] 100mm_bs3.def ("gun" thickness 30); was 7
+		{setting "gun" {thickness 44}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 44 (gun 44 = 100mm_d10c mean wall 63.1 (hv scale, measured) x 0.7 [E], was 30/30/30/30/30/30; gun2 44 = 100mm_d10c mean wall 63.1 (hv scale, measured) x 0.7 [E], was 30/30/30/30/30/30)
 		{setting "wheel" {thickness 0.5}}	; 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right"): tyres 0.5 [G] vehicle.ext wheel macro thickness 0.5; was 14 (class figure against rifle bullets)
 	}
 

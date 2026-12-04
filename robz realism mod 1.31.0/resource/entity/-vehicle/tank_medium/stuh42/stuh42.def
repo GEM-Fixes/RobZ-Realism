@@ -154,6 +154,7 @@
 	; --- end Godny hitbox armor ---
 	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): hull + casemate: body area sides, rear and roof/belly set to 0 so each body volume's own slots (Godny block above) show (macro 0 proven, wave5 MACRO0); front stays 80 (nose, casemate front, pannier fronts), [G] stuh42.ext:21-47; was armor(80 30 30 30)
 	("armor_spa_light" armor(80 0 0 0))
+	{armor {setting "gun" {thickness 34}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 34 (gun 34 = 105mm_stuh42 mean wall 48.0 (how scale, measured) x 0.7 [E], was 25/25/25/25/25/25; gun2 34 = 105mm_stuh42 mean wall 48.0 (how scale, measured) x 0.7 [E], was 25/25/25/25/25/25)
 	("armor_engine"  t(30 30 30 17))
 ; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): mantlet and mantlet1 (area "mantlet*"), layered: mantlet 50 in front of body2 (casemate front) 80 (owner 2026-11-29: "use layered plates");
 ;   Gates of Hell base 50, rolled [G] stuh42.ext:56-66 (mantlet 50; mantlet1 50, its face figure 80 is not used: the plate behind

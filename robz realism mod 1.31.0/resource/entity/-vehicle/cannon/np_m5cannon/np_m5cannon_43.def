@@ -6,9 +6,13 @@
 	{armor	; 2026-11-30 armour split (owner: "Then keep working on the armor updates"; "Assume goh is right"): per-part figures, merged by name into the armor_medium areas (DMG-23); source [G] 76mm_m5_m1.def and 76mm_m5_m6.def
 		; 2026-12-03 (owner item 85.1: "use actual"): carriage keep the armor_medium value (body 10): the Gates of Hell figure is a class figure, no real figure for this part
 		{setting "turret" {thickness 8}}	; 2026-11-30 ("Then keep working on the armor updates") gun shield plates (turret1-3 are thin plates on the turret bone) 8 mm, [G] 76mm_m5_m1.def and 76mm_m5_m6.def shield_group 8; was 7 (armor_medium class figure)
-		{setting "gun" {thickness 30}}	; 2026-11-30 ("Then keep working on the armor updates") barrel and cradle with recoil gear 30 mm, [G] 76mm_m5_m1.def and 76mm_m5_m6.def gun thickness(30); was 7 (armor_medium class figure)
+		; earlier: 2026-11-30 ("Then keep working on the armor updates") barrel and cradle with recoil gear 30 mm, [G] 76mm_m5_m1.def and 76mm_m5_m6.def gun thickness(30); was 7 (armor_medium class figure)
+		{setting "gun" {thickness 0}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 30/30/30/30
 		{setting "wheel" {thickness 0.5}}	; 2026-11-30 ("Then keep working on the armor updates") pneumatic tyres 0.5 mm, [G] 76mm_m5_m1.def and 76mm_m5_m6.def wheel 0.5; was 14 (armor_medium class figure)
 	}
+	{volume "gun" {thickness 34}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 34 = 76mm_m5 mean wall 48.0 (hv scale, measured) x 0.7 [E], was 30/30/30/30/30/30
+	{volume "gun2" {thickness 34}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun2 34 = 76mm_m5 mean wall 48.0 (hv scale, measured) x 0.7 [E], was 30/30/30/30/30/30
+	{volume "gun_rot" {thickness 7}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_rot 7 cradle/mount (119.2: cradles at 7), was 30/30/30/30/30/30
 	("vol_gun_part" name(gun))
 	("vol_gun_part" name(gun2))
 	("vol_turret_part" name(turret1))

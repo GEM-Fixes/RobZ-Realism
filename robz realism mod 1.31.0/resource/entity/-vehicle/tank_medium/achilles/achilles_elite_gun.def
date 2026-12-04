@@ -129,6 +129,9 @@
 	;("vol_turret_part" name(turret7))
 	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): class macro sides set to 0 so the own per-slot plates below are read (eGameEntityArmor.cpp:135); body3 had no argument and read 223; was ("armor_medium_advanced" turret(35 25 25 19) body(38 19 20 22) body2(51 25 20 22))
 	("armor_medium_advanced" turret(0 0 0 0) body(0 0 0 0) body2(0 0 0 0) body3(0 0 0 0))
+	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 25/25/25/25
+	{volume "gun" {thickness 34}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 34 = 76mm_mk4 mean wall 48.0 (hv scale, measured) x 0.7 [E], was 25/25/25/25/25/25
+	{volume "gun_breech" {thickness 25}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 25/25/25/25/25/25 (reading unchanged)
 	("armor_engine"  t(40 25 25 19))
 	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet (Gates of Hell achilles_mk2.ext); cast: nominal 57.15 mm x 0.8780 = 50.2; was ("armor_mantlet" t(57))
 	("armor_mantlet" t(50.2))

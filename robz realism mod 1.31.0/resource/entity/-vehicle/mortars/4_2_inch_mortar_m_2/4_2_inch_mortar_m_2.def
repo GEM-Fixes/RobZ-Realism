@@ -8,6 +8,7 @@
 	{patherId "cannon.carried"}
 
 	("armor_mortar")
+	{armor {setting "gun" {thickness 6.5}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 6.5 (gun 6.5 = 4_2_inch_m2 mean wall 9.1 (mor scale, measured) x 0.7 [E], was 5/5/5/5/5/5)
 
 	; 2026-12-03 owner 93.1 "get all the entities done": fault d, own body 15 and gun 15 were hidden by the armor_mortar areas (body 5, gun 5) and never read.
 	; Base plate (body) and tube (gun) have no source ([G] / [M] give only class figures, no [H] found): the area figure 5

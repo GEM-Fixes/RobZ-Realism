@@ -30,6 +30,7 @@
 
 	; 2026-11-30 armour split (owner: "yes begin doing it"; "Assume goh is right"): body area 0, own plates above. Was armor(80 30 30 22).
 	("armor_spa_heavy" armor(0 0 0 0))	; was armor(80 30 30 22)
+	{armor {setting "gun" {thickness 48}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 48 (gun 48 = 150mm_sig33 mean wall 68.5 (how scale, measured) x 0.7 [E], was 30/30/30/30/30/30)
 	("armor_mantlet" t(30))
 	("armor_engine"  t(10 30 30 12))
 	("shield" args 10)

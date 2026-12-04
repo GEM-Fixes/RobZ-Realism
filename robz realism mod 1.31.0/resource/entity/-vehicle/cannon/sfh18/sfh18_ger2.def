@@ -4,7 +4,10 @@
 	{props "vehicle" "cannon" "wheeled" "round_sandbag2" "vision_cannon_maximum" "muzzle_maximum_nodust" "gun_mode_change_art"}
 	{PatherID  "cannon.large"}
 	("armor_heavy")
-	{armor {setting "gun" {thickness 30}}}	; 2026-12-03 armour split ("Then keep working on the armor updates"; 85.1 "use actual"): gun 30 [G] 150mm_sfh18.def:13 barrel and cradle, was 7
+	; earlier: 2026-12-03 armour split ("Then keep working on the armor updates"; 85.1 "use actual"): gun 30 [G] 150mm_sfh18.def:13 barrel and cradle, was 7
+	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 30/30/30/30
+	{volume "gun" {thickness 48}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 48 = 150mm_sfh18 mean wall 68.5 (how scale, measured) x 0.7 [E], was 30/30/30/30/30/30
+	{volume "Gun_rot" {thickness 7}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): Gun_rot 7 cradle/mount (119.2: cradles at 7), was 30/30/30/30/30/30
 	{armor {setting "wheel" {thickness 10}}}	; 2026-12-03 armour split ("Then keep working on the armor updates"; 85.1 "use actual"): wheel 10 [G] 150mm_sfh18.def:10-11 solid wheel, was 14
 	{collider "cannon_heavy"}
 

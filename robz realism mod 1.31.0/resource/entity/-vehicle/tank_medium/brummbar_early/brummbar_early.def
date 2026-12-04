@@ -62,6 +62,7 @@
 	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): body area values all 0 so the own slots of body1, body2 count (MACRO0,
 	;   eGameEntityArmor.cpp:135); was armor(100 50 30 10)
 	("armor_spa_heavy" armor(0 0 0 0))
+	{armor {setting "gun" {thickness 48}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 48 (gun 48 = 150mm_stuh43 mean wall 68.5 (how scale, measured) x 0.7 [E], was 30/30/30/30/30/30)
 	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): layered: mantlet 250.0 in front of the casemate front (body2 / body4 front) 100 (owner 2026-11-29: "use layered plates");
 	; 2026-11-29 (owner, asked "Keep 88.7, or 250 x 0.8063 = 201.6?": "3.3 as the rules declared"; coordinator's reading: the rules are
 	;   "Assume goh is right" + the cast factor + layered): nominal 250, the one Gates of Hell mantlet figure, [G] sturmpanzer4.ext:73-75

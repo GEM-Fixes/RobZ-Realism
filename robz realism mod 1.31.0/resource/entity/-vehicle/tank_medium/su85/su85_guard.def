@@ -111,6 +111,7 @@
 	}
 	; --- end Godny hitbox armor ---
 	("armor_spa_light" armor(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): sides 0, own plates read (eGameEntityArmor.cpp:135); was armor(45 45 45 22)
+	{armor {setting "gun" {thickness 38}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 38 (gun 38 = 85mm_d5s mean wall 53.6 (hv scale, measured) x 0.7 [E], was 25/25/25/25/25/25)
 	("armor_engine"  t(30 45 45 22))
 	("armor_mantlet" t(45.2))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet front mantlet 45.2 (cast: nominal 52 mm x 0.8698 (0.7866 + 0.0016 x 52, capped at 1; owner 2026-11-29 "As recommended") = 45.2, owner: "Build the cast factor in but comment it"), [G] Gates of Hell su85.ext:81; was 75
 	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"), layered mantlet (owner 2026-11-29: "move the mantlet to gun group , remove it from the spalling"): mantlet has a plate behind it (gun housing body 45 and casemate front 45; ray check E:/arsenal-tmp/wave6/mantlet/behind.js, 100 % of rays), so it is part of the gun; was counted as turret

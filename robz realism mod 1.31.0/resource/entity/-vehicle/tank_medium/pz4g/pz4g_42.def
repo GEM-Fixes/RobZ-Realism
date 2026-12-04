@@ -108,6 +108,9 @@
 	;   (rear belly edge 72 deg) rear -> bottom 10 ([G] body1 bottom 10 :25)
 	;   was turret(50 30 30 10) body(50 30 20 22)
 	("armor_medium" turret(50 30 30 0) body(50 0 20 0))
+	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 25/25/25/25
+	{volume "gun" {thickness 33}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 33 = 75mm_kwk40 mean wall 47.3 (hv scale, measured) x 0.7 [E], was 25/25/25/25/25/25
+	{volume "gun_breech" {thickness 25}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 25/25/25/25/25/25 (reading unchanged)
 	("armor_engine"  t(30 30 20 22))
 	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): layered: mantlet 50 in front of turret1 (turret front plate) 50 (owner 2026-11-29: "use layered plates");
 	;   mantlet base figure 50, [G] panzer4g.ext:55-56 (mantlet1 base 20 front 50 :58-61); unchanged, was t(50)

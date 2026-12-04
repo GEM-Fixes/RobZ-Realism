@@ -11,9 +11,9 @@
 	; 2026-12-03 owner: "Assume goh is right": ammunition box read 0, now 2 [G] ussr/cannon/sg43_stand/sg43_stand.def:11-12 (ammo_box thickness 2)
 	{volume "ammo_box01" {thickness 2}}
 	; 2026-12-03 owner: "Assume goh is right": ammunition box read 0, now 2 [G] ussr/cannon/sg43_stand/sg43_stand.def:11-12 (ammo_box thickness 2)
-	{volume "mgun1" {thickness 7}}
+	{volume "mgun1" {thickness 6}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): mgun1 6 = sg_43_mount mean wall 8.3 (rmg scale, measured) x 0.7 [E], was 7/7/7/7/7/7
 	; 2026-12-03 owner: "get all the entities done": gun body mgun1 read 0 (its name misses the gun area), now 7 = the gun figure every other gun here keeps (owner 86.2 "barrels kept"); no Gates of Hell figure; owner to confirm
-	{volume "mgun2" {thickness 7}}
+	{volume "mgun2" {thickness 6}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): mgun2 6 = sg_43_mount mean wall 8.3 (rmg scale, measured) x 0.7 [E], was 7/7/7/7/7/7
 	; 2026-12-03 owner: "get all the entities done": gun body mgun2 read 0 (its name misses the gun area), now 7 = the gun figure every other gun here keeps (owner 86.2 "barrels kept"); no Gates of Hell figure; owner to confirm
 
 	{props "cannon" "vision_cannon_minimum" "cannon_small" "mgun_tripod"}

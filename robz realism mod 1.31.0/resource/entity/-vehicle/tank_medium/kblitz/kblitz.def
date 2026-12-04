@@ -57,6 +57,11 @@
 	;   its own area 30 before the class gun area (first matching area wins); was the class gun area 25
 	{armor {setting "gun_rot" {thickness 30} {volumes "gun_rot"}}}
 	("armor_medium" turret(20) body(0 0 0 0))	; was turret(30) body(80 30 30 20) ; 2026-12-03 (owner task: kblitz lookup): turret (ball) 20 [H], see the comment above; was turret(30), no source
+	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 25/25/25/25
+	{volume "gun" {thickness 25}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun kept at 25/25/25/25/25/25 (reading unchanged)
+	{volume "gun1" {thickness 16}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun1 16 = 30mm_mk103x2 mean wall 22.2 (small scale, measured) x 0.7 [E], was 25/25/25/25/25/25
+	{volume "gun2" {thickness 16}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun2 16 = 30mm_mk103x2 mean wall 22.2 (small scale, measured) x 0.7 [E], was 25/25/25/25/25/25
+	{volume "gun_breech" {thickness 25}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 25/25/25/25/25/25 (reading unchanged)
 	("armor_engine"  t(30 30 30 20))
 	("shield" args 20)
 

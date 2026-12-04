@@ -12,6 +12,7 @@
 	("vol_body_part_lower" name(body2))
 	("vol_body_part_lower" name(body3))
 	("armor_spa_light" armor(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): sides 0, own plates read (eGameEntityArmor.cpp:135); was armor(25 16 15 8)
+	{armor {setting "gun" {thickness 26}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 26 (gun 26 = 76mm_zis3 mean wall 37.4 (mv scale, measured) x 0.7 [E], was 25/25/25/25/25/25)
 	{volume "engine"	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own plates for every slot (the class macro sides are 0)
 		{thickness 16	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine compartment side, [G] Gates of Hell pz35t.ext:41; base
 			{front	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face (joint inside the hull), 0.1; was read 10 (area engine)

@@ -41,6 +41,9 @@
 	; 2026-11-29 armour split (owner: "40.1 approved"; "split them"; "Assume goh is right"): body side and top 0 so the own plates of body1 and
 	;   body2 above are read. Front 50 and rear 50 stay on the area. Turret 50 30 30 10 = [G] Gates of Hell panzer3j.ext turret (front 50, base 30, top 10), not changed.
 	("armor_medium" turret(50 30 30 10) body(50 0 50 0))	; was body(50 30 50 22)
+	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 25/25/25/25
+	{volume "gun" {thickness 26}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 26 = 50mm_kwk38 mean wall 37.0 (small scale, measured) x 0.7 [E], was 25/25/25/25/25/25
+	{volume "gun_breech" {thickness 25}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 25/25/25/25/25/25 (reading unchanged)
 	("armor_engine"  t(30 30 50 20))
 	("armor_mantlet" t(50))
 	; 2026-11-29 (owner: "fix it"; "Assume goh is right"): pz3j_kwk38.mdl names its mantlet "mantled", which the "mantlet*" area does not

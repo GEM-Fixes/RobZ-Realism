@@ -67,6 +67,9 @@
 	;   body2 walls 30, driver plate 80, roof 12, rear 10; body3 sides 30, deck 10, rear 20; turret [G] Gates of Hell ostwind.ext:56 all round,
 	;   open top 0.1. Was ("armor_medium" turret(20 20 20 20) body(80 30 30 20)) (every hull slot read 80 / 30 / 30 / 20).
 	("armor_medium" turret(0 0 0 0) body(0 0 0 0))	; was ("armor_medium" turret(20 20 20 20) body(80 30 30 20))
+	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 25/25/25/25
+	{volume "gun" {thickness 19}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 19 = 37mm_flak43 mean wall 27.3 (small scale, measured) x 0.7 [E], was 25/25/25/25/25/25
+	{volume "gun_breech" {thickness 25}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 25/25/25/25/25/25 (reading unchanged)
 	("armor_engine"  t(30 30 30 20))
 	; 2026-12-03 (owner 109.1: "lookup"): volume "mantlet" = the elevating cradle of the 3.7 cm Flak 43 (a box on bone gun_rot around the gun); the real Ostwind
 	;   mount carried no plate of its own, the 25 mm open turret is its protection [I]; Gates of Hell ostwind.ext gives only the class gun figure

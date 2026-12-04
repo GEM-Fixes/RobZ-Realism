@@ -9,7 +9,10 @@
 
 	; --- end Godny hitbox armor ---
 	("armor_light")
-	{armor {setting "gun" {thickness 20}}}	; 2026-12-03 armour split ("Then keep working on the armor updates"; 85.1 "use actual"): gun 20 [M] 47mm_type1_at.def:15 barrel, was 7
+	; earlier: 2026-12-03 armour split ("Then keep working on the armor updates"; 85.1 "use actual"): gun 20 [M] 47mm_type1_at.def:15 barrel, was 7
+	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 20/20/20/20
+	{volume "gun" {thickness 24}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 24 = 47mm_type1 mean wall 34.7 (small scale, measured) x 0.7 [E], was 20/20/20/20/20/20
+	{volume "gun_rot" {thickness 7}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_rot 7 cradle/mount (119.2: cradles at 7), was 20/20/20/20/20/20
 	{armor {setting "wheel" {thickness 0.5}}}	; 2026-12-03 armour split ("Then keep working on the armor updates"; 85.1 "use actual"): wheel 0.5 [M] 47mm_type1_at.def:10-11 pneumatic wheel, was 10
 	{armor {setting "shield" {thickness 4.5}}}	; 2026-12-03 armour split ("Then keep working on the armor updates"; 85.1 "use actual"): shield 4.5 [M] 47mm_type1_at.def:16, was 4
 

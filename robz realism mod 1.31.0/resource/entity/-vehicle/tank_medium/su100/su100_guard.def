@@ -111,6 +111,7 @@
 	}
 	; --- end Godny hitbox armor ---
 	("armor_spa_light" armor(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): sides 0, own plates read (eGameEntityArmor.cpp:135); was armor(75 45 45 22)
+	{armor {setting "gun" {thickness 44}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 44 (gun 44 = 100mm_d10c mean wall 63.1 (hv scale, measured) x 0.7 [E], was 25/25/25/25/25/25)
 	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18b; "Assume goh is right"): engine box (inside the hull, every face covered): front is the bulkhead to the fighting compartment 10 [G] su100.ext:56, :63 (engine1 / engine2 front); sides 45 :55, rear 45 :55, deck 20 :64, belly 20 :57 unchanged; was t(110 45 45 20), front 110 = the mantlet figure
 	("armor_engine"  t(10 45 45 20))
 	("armor_mantlet" t(68))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet front mantlet 68 (cast: nominal 75 mm x 0.9066 (0.7866 + 0.0016 x 75, capped at 1; owner 2026-11-29 "As recommended") = 68, owner: "Build the cast factor in but comment it"), [G] Gates of Hell su100.ext:69; was 75

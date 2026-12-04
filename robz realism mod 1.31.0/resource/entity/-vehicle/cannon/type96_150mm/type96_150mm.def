@@ -40,10 +40,12 @@
 	{collider "cannon_heavy"}
 
 	; --- Godny hitbox armor (ported from GodnyMod: type96_150mm.def) ---
-	{Volume "gun2" {tags "gun"} {component "gun"} {thickness 7}}	; 2026-11-30 (owner: "Then keep working on the armor updates"): cradle and recoil gear, no source figure; kept 7 (was 7 by the gun area); was ("vol_gun_part" name(gun2))
+	; earlier: 2026-11-30 (owner: "Then keep working on the armor updates"): cradle and recoil gear, no source figure; kept 7 (was 7 by the gun area); was ("vol_gun_part" name(gun2))
+	{Volume "gun2" {tags "gun"} {component "gun"} {thickness 48}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun2 48 = 150mm_type96 mean wall 68.5 (how scale, measured) x 0.7 [E], was 7/7/7/7/7/7
 	; --- end Godny hitbox armor ---
 	("vol_body_part" name(body))
-	{Volume "gun" {tags "gun"} {component "gun"} {thickness 30}}	; 2026-11-30 (owner: "Then keep working on the armor updates"): [M] barrel 30, gun thickness(30) (MACE +japan/cannon/150mm_type_96/150mm_type_96.def:14); was 7 by the gun area; was ("vol_gun_part" name(gun))
+	; earlier: 2026-11-30 (owner: "Then keep working on the armor updates"): [M] barrel 30, gun thickness(30) (MACE +japan/cannon/150mm_type_96/150mm_type_96.def:14); was 7 by the gun area; was ("vol_gun_part" name(gun))
+	{Volume "gun" {tags "gun"} {component "gun"} {thickness 48}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 48 = 150mm_type96 mean wall 68.5 (how scale, measured) x 0.7 [E], was 30/30/30/30/30/30
 	{Volume "standl"
 		{thickness 7}	; 2026-12-03 ("get all the entities done, dont stop"; owner 93.2: "old carriage"): trail or stand standl 7, the old carriage figure; was 0 (empty block, no area)
 	}

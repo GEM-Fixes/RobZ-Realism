@@ -12,7 +12,8 @@
 			{volumes "turret*"}
 		}
 		{setting "gun"
-			{thickness 20}	; 2026-11-30 owner: "Then keep working on the armor updates", armour split, "Assume goh is right": barrel and cradle 20 ("gun" thickness) [G] goh finland 37mm_pstk36.def armor_light_cannon; was 7 (armor_light)
+			; earlier: 2026-11-30 owner: "Then keep working on the armor updates", armour split, "Assume goh is right": barrel and cradle 20 ("gun" thickness) [G] goh finland 37mm_pstk36.def armor_light_cannon; was 7 (armor_light)
+			{thickness 19}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 19 (gun 19 = 37mm_bofors mean wall 27.3 (small scale, measured) x 0.7 [E], was 20/20/20/20/20/20)
 			{threshold  {blast {value (* 0.8 3)}}}
 			{durability {blast {value (* 0.8 10)}}}
 			{volumes "gun*"}

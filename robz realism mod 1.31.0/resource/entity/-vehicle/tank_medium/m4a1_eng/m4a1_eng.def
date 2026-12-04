@@ -27,6 +27,9 @@
 	("vol_gun_part" name(mantlet))
 
 	("armor_medium" turret(0 0 0 0) body(0 0 0 0) body2(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): sides 0, own plates read (below); was turret(76 51 64 25) body(51 38 38 22) body2(51 38 38 22)
+	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 25/25/25/25
+	{volume "gun" {thickness 26}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 26 = 75mm_m3 mean wall 36.9 (mv scale, measured) x 0.7 [E], was 25/25/25/25/25/25
+	{volume "gun_breech" {thickness 25}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 25/25/25/25/25/25 (reading unchanged)
 	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): M4A1 (British Sherman II), same model and figures as m4a1.
 	;   Class macro sides 0 (line below), so the own plates written here are read (eGameEntityArmor.cpp:135). Figures:
 	;   Gates of Hell m4a1_75_early.ext, real nominal mm; cast parts = nominal x (0.7866 + 0.0016 x mm). Inner faces 0.1. Not run in the game.

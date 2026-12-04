@@ -1,7 +1,9 @@
 {game_entity
 	(include "/properties/armoredcar.ext")
-	{volume "gun" {thickness 20}}	; 2026-12-03 (owner: "get all the entities done"; "Assume goh is right"): model volume read 0 with no figure; gun barrel 20 [G] GoH staghound_mk1.ext gun thickness(20), same gun mount; was no line (read 0)
-	{volume "gun2" {thickness 2}}	; 2026-12-03 (owner 110.5: "110.5 yes"); (owner 108.1: "108.1 estimate"): gun2 is the rocket launcher rails on the turret side: thin steel rails, 2 [E] = the launch rail figure in this mod, car/bm13/bm13.def gun 2 [G] bm13_studebaker.def; was 0 (no line)
+	; earlier: 2026-12-03 (owner: "get all the entities done"; "Assume goh is right"): model volume read 0 with no figure; gun barrel 20 [G] GoH staghound_mk1.ext gun thickness(20), same gun mount; was no line (read 0)
+	{volume "gun" {thickness 19}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 19 = 37mm_m6 mean wall 27.3 (small scale, measured) x 0.7 [E], was 20/20/20/20/20/20
+	; earlier: 2026-12-03 (owner 110.5: "110.5 yes"); (owner 108.1: "108.1 estimate"): gun2 is the rocket launcher rails on the turret side: thin steel rails, 2 [E] = the launch rail figure in this mod, car/bm13/bm13.def gun 2 [G] bm13_studebaker.def; was 0 (no line)
+	{volume "gun2" {thickness 19}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun2 19 = 37mm_m6 mean wall 27.3 (small scale, measured) x 0.7 [E], was 2/2/2/2/2/2
 	(include "/properties/selection/vehicle.inc"  scale(1.0))
 	(include "/properties/tank_crew.ext")
 	{props "vehicle" "armored_car" "tank" "turret" "wheeled" "with_gun" "vision_vehicle_low" "muzzle_minimum" "switch_mgun"}

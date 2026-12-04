@@ -111,6 +111,7 @@
 	;   body3 20, body4 90, body5 65, all set above; no face falls to 0); rear 60 stays on the area; the older comments that say
 	;   front 90 stays or body5 front reads the macro 90 are out of date; was armor(90 0 60 0)
 	("armor_spa_heavy" armor(0 0 0 0)) ; 2026-12-03 (owner 105.1: "fix"): inner-face fix: body area rear 0, every body volume reads its own rear: body1, body3, body4 60 (outer, own lines, reading unchanged), body2 and body5 rear 0.1 (inner faces, model check E:/arsenal-tmp/wave22/tanks/scripts/inner.js); was armor(0 0 60 0)
+	{armor {setting "gun" {thickness 52}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 52 (gun 52 = 152mm_ml20a mean wall 74.8 (mv scale, measured) x 0.7 [E], was 30/30/30/30/30/30)
 	; 2026-11-29 (owner: "yes", per-unit track figure; "5.2 change to gates", "Assume goh is right"): tracks 30, [G] isu152.ext:18; was 20
 	;   (class macro armor_spa_heavy, properties/tank_unarmed.ext). The own slot of trackleft / trackright is hidden while the
 	;   area is non-zero (eGameEntityArmor.cpp:135-137), so the "track" area is named again here: same-name settings merge

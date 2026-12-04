@@ -81,19 +81,23 @@
 		{thickness 10}
 	}
 	{Volume "barrel1"
-		{thickness 5}	; 2026-12-03 (owner: "get all the entities done, dont stop"): external fuel tank barrel1 (cylinder on the body bone; [I] = the four external fuel tanks), [G] Gates of Hell is2_43.ext:9-12 shield detail5-8 5 (same hull family, IS-2 1943); Assume goh is right; was 2
+	; earlier: 2026-12-03 (owner: "get all the entities done, dont stop"): external fuel tank barrel1 (cylinder on the body bone; [I] = the four external fuel tanks), [G] Gates of Hell is2_43.ext:9-12 shield detail5-8 5 (same hull family, IS-2 1943); Assume goh is right; was 2
+		{thickness 54}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): barrel1 54 = 122mm_d25 mean wall 77.0 (hv scale, measured) x 0.7 [E], was 5/5/5/5/5/5
 		{component "shield"}
 	}
 	{Volume "barrel2"
-		{thickness 5}	; 2026-12-03 (owner: "get all the entities done, dont stop"): external fuel tank barrel2 (cylinder on the body bone; [I] = the four external fuel tanks), [G] Gates of Hell is2_43.ext:9-12 shield detail5-8 5 (same hull family, IS-2 1943); Assume goh is right; was 2
+	; earlier: 2026-12-03 (owner: "get all the entities done, dont stop"): external fuel tank barrel2 (cylinder on the body bone; [I] = the four external fuel tanks), [G] Gates of Hell is2_43.ext:9-12 shield detail5-8 5 (same hull family, IS-2 1943); Assume goh is right; was 2
+		{thickness 54}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): barrel2 54 = 122mm_d25 mean wall 77.0 (hv scale, measured) x 0.7 [E], was 5/5/5/5/5/5
 		{component "shield"}
 	}
 	{Volume "barrel3"
-		{thickness 5}	; 2026-12-03 (owner: "get all the entities done, dont stop"): external fuel tank barrel3 (cylinder on the body bone; [I] = the four external fuel tanks), [G] Gates of Hell is2_43.ext:9-12 shield detail5-8 5 (same hull family, IS-2 1943); Assume goh is right; was 2
+	; earlier: 2026-12-03 (owner: "get all the entities done, dont stop"): external fuel tank barrel3 (cylinder on the body bone; [I] = the four external fuel tanks), [G] Gates of Hell is2_43.ext:9-12 shield detail5-8 5 (same hull family, IS-2 1943); Assume goh is right; was 2
+		{thickness 54}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): barrel3 54 = 122mm_d25 mean wall 77.0 (hv scale, measured) x 0.7 [E], was 5/5/5/5/5/5
 		{component "shield"}
 	}
 	{Volume "barrel4"
-		{thickness 5}	; 2026-12-03 (owner: "get all the entities done, dont stop"): external fuel tank barrel4 (cylinder on the body bone; [I] = the four external fuel tanks), [G] Gates of Hell is2_43.ext:9-12 shield detail5-8 5 (same hull family, IS-2 1943); Assume goh is right; was 2
+	; earlier: 2026-12-03 (owner: "get all the entities done, dont stop"): external fuel tank barrel4 (cylinder on the body bone; [I] = the four external fuel tanks), [G] Gates of Hell is2_43.ext:9-12 shield detail5-8 5 (same hull family, IS-2 1943); Assume goh is right; was 2
+		{thickness 54}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): barrel4 54 = 122mm_d25 mean wall 77.0 (hv scale, measured) x 0.7 [E], was 5/5/5/5/5/5
 		{component "shield"}
 	}
 	{Volume "tools_box1"
@@ -135,6 +139,9 @@
 	;   turret(100 90 90 30) body_mm(120 90 60 30) body2(60 90 60 30) body3(100 90 60 30): the driver plate read 60 and the
 	;   upper glacis 90
 	("armor_heavy_advanced" turret(0 0 0 0) body_mm(0 0 60 0) body2(0 0 0 0) body3(0 0 60 0))
+	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 30/30/30/30
+	{volume "gun" {thickness 54}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 54 = 122mm_d25 mean wall 77.0 (hv scale, measured) x 0.7 [E], was 30/30/30/30/30/30
+	{volume "gun_breech" {thickness 30}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 30/30/30/30/30/30 (reading unchanged)
 	("armor_engine"  t(20 20 20 30))
 	; 2026-11-29 (owner: "40.1 approved", armour split; "Assume goh is right"): mantlet, Gates of Hell turret3 base 100
 	;   (is2_43.ext:75-80; its face 110 is not used under the layered rule, not cast); the turret front (94.7, cast 100) sits behind it

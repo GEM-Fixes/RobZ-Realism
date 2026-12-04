@@ -8,6 +8,7 @@
 	; 2026-12-03 owner 93.1 "get all the entities done": armor_mortar with the wheel area at 0.5 instead of 10 (owner 86.1 tyres 0.5; [G] GoH 120mm_pm38 /
 	; 120mm_sgrw42 use the "wheel" macro, tyre 0.5). Other areas as armor_mortar (turret 5, shield 3, body 5): class, unsourced.
 	("armor_cannon" tur(5) t_thr(3) t_dur(8) s(3) b(5) w(0.5))	; 2026-12-03 owner 93.1 "get all the entities done": was ("armor_mortar"), wheels read 10
+	{armor {setting "gun" {thickness 7}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 7 (gun 7 = pm38 mean wall 10.2 (mor scale, measured) x 0.7 [E], was 5/5/5/5/5/5)
 	("crew_gun")
 	("crew_2_human")
 	("crew_human" place(driver1) bone(driver1)	door(emit1) animation(driver1))

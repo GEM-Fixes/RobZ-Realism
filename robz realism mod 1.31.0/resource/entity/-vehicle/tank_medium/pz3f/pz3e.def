@@ -42,6 +42,10 @@
 	;   are read; front 30 and rear 20 stay on the area (rear 20 = [G] Gates of Hell panzer3e.ext:37 engine rear; was 21).
 	;   Turret 30 30 30 10 = [G] Gates of Hell panzer3e.ext:42-44 turret1 (base 30, top 10).
 	("armor_medium" turret(30 30 30 10) body(30 0 20 0))	; was turret(30 30 30 12) body(30 30 21 17)
+	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 25/25/25/25
+	{volume "gun" {thickness 19}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 19 = 37mm_kwk36 mean wall 27.3 (small scale, measured) x 0.7 [E], was 25/25/25/25/25/25
+	{volume "gun_breech" {thickness 25}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 25/25/25/25/25/25 (reading unchanged)
+	{volume "gun_rot" {thickness 7}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_rot 7 cradle/mount (119.2: cradles at 7), was 25/25/25/25/25/25
 	("armor_engine"  t(10 30 21 17))
 	("armor_mantlet" t(37))
 	; 2026-11-30 armour split (owner: "yes begin doing it"; "Assume goh is right"): the model names its mantlet "mantled", which the "mantlet*" area does not cover

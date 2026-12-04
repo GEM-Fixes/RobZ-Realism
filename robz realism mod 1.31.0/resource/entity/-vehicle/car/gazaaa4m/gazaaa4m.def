@@ -7,11 +7,14 @@
 	{props "vehicle" "car" "turret" "wheeled" "flak" "vision_vehicle_medium"}
 	("armor_medium" args 1.0)
 	{armor ; 2026-12-03 (owner 86.6: "give accurate numbers where possible and ask about unknowns") soft parts per def from Gates of Hell; merges with the car.ext settings of the same name, car.ext untouched
-		{setting "body" {thickness 2}} ; 2026-12-03 (owner 86.6: "give accurate numbers where possible and ask about unknowns") body, bed and cab sheet 2 [G] gaz_aaa_maximx4.def car.ext car_thickness default body 2, was 4 (car.ext area body*)
+		; earlier: 2026-12-03 (owner 86.6: "give accurate numbers where possible and ask about unknowns") body, bed and cab sheet 2 [G] gaz_aaa_maximx4.def car.ext car_thickness default body 2, was 4 (car.ext area body*)
+		{setting "body" {thickness 0}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "body" 0 so each body volume reads its own line below, area was 2/2/2/2
 		{setting "cabin" {thickness 2}} ; 2026-12-03 (owner 86.6: "give accurate numbers where possible and ask about unknowns") cab sheet 2 [G] gaz_aaa_maximx4.def car.ext car_thickness default (GoH cab is part of body), was 1.5 (car.ext area cabin*)
 		{setting "engine" {thickness 1.5}} ; 2026-12-03 (owner 86.6: "give accurate numbers where possible and ask about unknowns") bonnet and engine 1.5 [G] gaz_aaa_maximx4.def car.ext car_thickness default engine 1.5, was 6 (car.ext area engine*)
 		{setting "wheel" {thickness 0.5}} ; 2026-12-03 (owner 86.6: "give accurate numbers where possible and ask about unknowns"; 86.1 tyres) pneumatic tyre 0.5 [G] gaz_aaa_maximx4.def wheel macro (vehicle.ext 0.5), was 2 (car.ext area wheel*)
 	}
+	{volume "body" {thickness 2}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): body kept at 2/2/2/2/2/2 (reading unchanged)
+	{volume "body_gun" {thickness 7}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): body_gun 7 cradle/mount (119.2: cradles at 7), was 2/2/2/2/2/2
 
 	("crew_2_human")
 	("board_animation"

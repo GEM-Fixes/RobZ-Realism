@@ -33,6 +33,9 @@
 
 	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18b; "Assume goh is right"): body area 0 so the own plates of body1 and body2 above are read (area 0 = own slot, eGameEntityArmor.cpp:135-137); turret area not changed (not part of this job); was body(47 47 47 22)
 	("armor_medium" turret(70 52 52 20) body(0 0 0 0))
+	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 25/25/25/25
+	{volume "gun" {thickness 26}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 26 = 76mm_f34 mean wall 37.4 (mv scale, measured) x 0.7 [E], was 25/25/25/25/25/25
+	{volume "gun_breech" {thickness 25}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 25/25/25/25/25/25 (reading unchanged)
 	("armor_mantlet" t(40))
 	; 2026-11-29 (owner: "fix it"; "Assume goh is right"): ot34.mdl names its mantlet "mantled", which the "mantlet*" area does not
 	;   cover (its first tag is the model name "mantled"): it read 0 on every slot. Own figure 45 on every slot (layered,

@@ -99,7 +99,8 @@
 	}
 
 	{Extension "isuzutx40_mort.mdl"}
-	{volume "gun" {thickness 5}}	; 2026-12-03 (owner 108.1: "108.1 estimate"): gun is the 90 mm Type 97 mortar tube: 5 [E] = the figure every mortar tube in this mod reads (mortars class gun area 5, no tube source found by the mortar job); was 0 (no line)
+	; earlier: 2026-12-03 (owner 108.1: "108.1 estimate"): gun is the 90 mm Type 97 mortar tube: 5 [E] = the figure every mortar tube in this mod reads (mortars class gun area 5, no tube source found by the mortar job); was 0 (no line)
+	{volume "gun" {thickness 5.5}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 5.5 = 90mm_type97 mean wall 7.7 (mor scale, measured) x 0.7 [E], was 5/5/5/5/5/5
 
 	{bone "foresight"
 		{limits -30 5}

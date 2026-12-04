@@ -58,6 +58,9 @@
 		{component "turret"}
 	}
 	("armor_light" turret(28) body(13 10 7 8))	; 2026-11-30 (owner: "The war thunder is only a backup", historical check): hull side 16 -> 10, rear 14 -> 7 [H1] Wikipedia 40M Nimrod (Bonhardt 2019: hull front 10-13, side 10, rear 7); turret front 28 confirmed [H1] (Mujzer 2022); hull front 20 kept (10-13 range, plate not told); was body(20 16 14 8) | 2026-11-30 (owner: "do as you think best for the rest of the 78 set"): hull front 20 -> 13 [H1] English Wikipedia 40M Nimrod (Bonhardt 2019: hull front 10 to 13, the top of the range taken); reaches every body1-4 front slot as before; was body(20 10 7 8)
+	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 15/15/15/15
+	{volume "gun" {thickness 21}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 21 = 40mm_bofors_36m mean wall 29.6 (small scale, measured) x 0.7 [E], was 15/15/15/15/15/15
+	{volume "gun_breech" {thickness 15}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 15/15/15/15/15/15 (reading unchanged)
 	("armor_engine"  t(16))
 
 

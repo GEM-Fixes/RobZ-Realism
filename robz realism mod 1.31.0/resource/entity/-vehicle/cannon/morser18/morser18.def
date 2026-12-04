@@ -6,7 +6,12 @@
 	{PatherID  "cannon.large"}
 	{collider "cannon_heavy"}
 	("armor_heavy")
-	{armor {setting "gun" {thickness 50}}}	; 2026-12-03 armour split ("Then keep working on the armor updates"; 85.1 "use actual"): gun 50 [G] 210mm_morser18.def:15 barrel, was 7
+	; earlier: 2026-12-03 armour split ("Then keep working on the armor updates"; 85.1 "use actual"): gun 50 [G] 210mm_morser18.def:15 barrel, was 7
+	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 50/50/50/50
+	{volume "gun" {thickness 67}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 67 = 210mm_mrs18 mean wall 96.0 (how scale, measured) x 0.7 [E], was 50/50/50/50/50/50
+	{volume "gun2" {thickness 67}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun2 67 = 210mm_mrs18 mean wall 96.0 (how scale, measured) x 0.7 [E], was 50/50/50/50/50/50
+	{volume "gun_rot" {thickness 7}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_rot 7 cradle/mount (119.2: cradles at 7), was 50/50/50/50/50/50
+	{volume "gunback" {thickness 7}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gunback 7 cradle/mount (119.2: cradles at 7), was 50/50/50/50/50/50
 	{armor {setting "body" {thickness 25}}}	; 2026-12-03 armour split ("Then keep working on the armor updates"; 85.1 "use actual"): body 25 [G] 210mm_morser18.def:16 cannon_thickness 25, per-def figure of this gun (not the class 8), was 10
 	{armor {setting "wheel" {thickness 10}}}	; 2026-12-03 armour split ("Then keep working on the armor updates"; 85.1 "use actual"): wheel 10 [G] 210mm_morser18.def:10-13 solid wheel, was 14
 	{placer

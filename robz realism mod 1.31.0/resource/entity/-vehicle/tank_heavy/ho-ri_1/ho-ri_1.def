@@ -87,6 +87,7 @@
 	}
 	; --- end Godny hitbox armor ---
 	("armor_spa_heavy" armor(0 0 0 0) armor2(125 55 35 20) armor3(125 55 35 20) armor4(125 55 35 20))	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): armor 0, own plates read (eGameEntityArmor.cpp:135); armor2-4 are not used by the macro; was armor(125 55 35 20)
+	{armor {setting "gun" {thickness 46}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 46 (gun 46 = 105mm_type6 mean wall 66.3 (hv scale, measured) x 0.7 [E], was 30/30/30/30/30/30)
 	("armor_engine"  t(40 55 35 20))
 	("armor_mantlet" t(250))
 

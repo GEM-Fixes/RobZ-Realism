@@ -126,7 +126,8 @@
 	{Volume "body"
 	}
 	{Volume "gun_rot" {tags "gun"} {component "gun"} {thickness 7}}	; 2026-11-30 (owner: "Then keep working on the armor updates"): cradle and recoil gear, no source figure; kept 7 (was 7 by the gun area); was ("vol_gun_part" name(gun_rot))
-	{Volume "gun" {tags "gun"} {component "gun"} {thickness 30}}	; 2026-11-30 (owner: "Then keep working on the armor updates"): [M] barrel 30, gun thickness(30) (MACE +japan/cannon/100mm_type91/100mm_type91.def:14); was 7 by the gun area; was ("vol_gun_part" name(gun))
+	; earlier: 2026-11-30 (owner: "Then keep working on the armor updates"): [M] barrel 30, gun thickness(30) (MACE +japan/cannon/100mm_type91/100mm_type91.def:14); was 7 by the gun area; was ("vol_gun_part" name(gun))
+	{Volume "gun" {tags "gun"} {component "gun"} {thickness 34}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 34 = 105mm_type91 mean wall 48.0 (how scale, measured) x 0.7 [E], was 30/30/30/30/30/30
 	{Volume "standl"
 		{thickness 7}	; 2026-12-03 ("get all the entities done, dont stop"; owner 93.2: "old carriage"): trail or stand standl 7, the old carriage figure; was 0 (empty block, no area)
 	}

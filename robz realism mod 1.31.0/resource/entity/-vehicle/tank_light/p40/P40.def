@@ -20,6 +20,9 @@
 		{component "turret"}
 	}
 	("armor_medium" turret(0 0 0 0) body(50 45 40 0))	; 2026-11-30 (owner: "yes begin doing it", armour split): turret area 0 (rotated .vol slots, own plates in the turret block), body top 0 (own roof and inner floors); was turret(60 45 40 20) body(50 45 40 14)
+	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 25/25/25/25
+	{volume "gun" {thickness 26}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 26 = 75mm_m75_34 mean wall 36.9 (mv scale, measured) x 0.7 [E], was 25/25/25/25/25/25
+	{volume "gun_breech" {thickness 25}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 25/25/25/25/25/25 (reading unchanged)
 	; 2026-11-30 (owner: "The war thunder is only a backup", historical check): confirmed [H] (Wikipedia P26/40 tank, OnWar P40 data): mantlet 60, turret sides 45, turret roof 20, hull front 50, hull rear 40; turret rear 45 (Wikipedia) or 40 (OnWar) and belly 14 or 15 differ, kept
 	("armor_mantlet" t(0))	; 2026-11-30 (owner: "yes begin doing it", armour split): mantlet area 0, own plates below; was t(60)
 	("armor_engine"  t(10 32 32 0))	; 2026-11-30 (owner: "yes begin doing it", armour split): engine top 0, own deck and inner floor below; was t(10 32 32 20)

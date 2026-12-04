@@ -123,6 +123,7 @@
 	; 2026-11-30 armour split (owner: "yes begin doing it"; "Assume goh is right"): body area 0 so the own slots of body1-6 above are
 	;   read (eGameEntityArmor.cpp:135). Was armor(30 20 20 15): every hull slot read 30 / 20 / 20 / 15, the inner faces too.
 	("armor_spa_light" armor(0 0 0 0))	; was armor(30 20 20 15)
+	{armor {setting "gun" {thickness 34}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 34 (gun 34 = 105mm_l31 mean wall 48.0 (how scale, measured) x 0.7 [E], was 25/25/25/25/25/25)
 	; 2026-11-29 (owner: "yes", per-unit track figure; "5.2 change to gates", "Assume goh is right"): tracks 15, [G] wespe.ext:19; was 20
 	;   (class macro armor_spa_light, properties/tank_unarmed.ext). The own slot of trackleft / trackright is hidden while the
 	;   area is non-zero (eGameEntityArmor.cpp:135-137), so the "track" area is named again here: same-name settings merge

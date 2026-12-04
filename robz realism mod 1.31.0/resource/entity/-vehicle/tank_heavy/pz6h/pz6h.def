@@ -29,6 +29,9 @@
 	;   plate (Gates of Hell 82, own slot :44) shares the body3 front slot here and reads 102 until it is re-tagged
 	;   (form b, not done); was turret(100 80 80 25) body_mm(100 80 80 25) body2(60 60 80 25) body3(100 60 80 25)
 	("armor_heavy_advanced" turret(0 82 82 26) body_mm(102 82 80 25) body2(62 62 82 25) body3(102 62 82 25))
+	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 30/30/30/30
+	{volume "gun" {thickness 39}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 39 = 88mm_kwk36 mean wall 55.5 (hv scale, measured) x 0.7 [E], was 30/30/30/30/30/30
+	{volume "gun_breech" {thickness 30}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 30/30/30/30/30/30 (reading unchanged)
 	; 2026-11-29 (owner: "split them", "Assume goh is right", armour split): engine deck 26, upper sides 82, upper rear 82
 	;   (tiger1h.ext:65-69 engine2, :60 engine1 rear); was t(10 80 80 25)
 	("armor_engine"  t(10 82 82 26))

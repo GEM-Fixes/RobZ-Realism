@@ -52,7 +52,7 @@
 	("vol_body_plate_lower" name(body4) mm(20))
 	("vol_body_plate_lower" name(body5) mm(20))
 	{volume "gun"
-		{thickness 15}
+		{thickness 5}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 5 = 8cm_wurfgranate_48 mean wall 6.9 (mor scale, measured) x 0.7 [E], was 15/15/15/15/15/15
 	}
 	{volume "turret"
 		{thickness 15}

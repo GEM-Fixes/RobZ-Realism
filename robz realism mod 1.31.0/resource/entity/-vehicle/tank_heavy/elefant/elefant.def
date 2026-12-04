@@ -86,6 +86,9 @@
 	; --- end Godny hitbox armor ---
 	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; "Assume goh is right"): body area 0 so the own {thickness} slots of body1-6 are used (eGameEntityArmor.cpp:135-137): nose 100 + 100, lower front plate 80 [G] ferdinand.ext:25, lower side 60 [G] :24, belly 50 / 20 [G] :27, :56, driver plate 100 + 100, superstructure side 80 [G] :31, engine roof 30 [G] :33, casemate front 200 / side 80 / roof 30 [G] :66-68, rear 80 [G] :55, :61; was armor(200 80 80 40): every front 200, every side 80, roof and belly 40
 	("armor_spa_heavy" armor(0 0 0 0))
+	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 30/30/30/30
+	{volume "gun" {thickness 39}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 39 = 88mm_pak43 mean wall 55.5 (hv scale, measured) x 0.7 [E], was 30/30/30/30/30/30
+	{volume "gun_rot1" {thickness 7}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_rot1 7 cradle/mount (119.2: cradles at 7), was 30/30/30/30/30/30
 	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; "Spaced plates are their own thing"): new volume body5, the bolted-on 100 mm add-on plate of the nose
 	;   as its own layer in front of the 100 mm base plate (form c; box in elefant.mdl); Ferdinand / Elefant front = 100 base + 100 bolted on, together 200 [G] ferdinand.ext:20-35;
 	;   tag and component body (crew, fire and penetration rows of tank.inc); the body area is 0, so these own slots are read; outer face and edges 100, back face 0.1; was: no volume

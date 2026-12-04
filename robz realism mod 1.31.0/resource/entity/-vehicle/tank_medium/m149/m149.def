@@ -28,6 +28,9 @@
 	}
 
 	("armor_light" turret(20 20 20 0) body(40 14 20 0))	; 2026-11-30 (owner: "The war thunder is only a backup", historical check): hull side 20 -> 14 [H1] Wikipedia Semovente da 149/40 (front 20-25, side 14, top 6; cites Tank Encyclopedia); front 40 and platform 20 kept, listed; first pass: 2026-11-30 (owner: "yes begin doing it", armour split): turret top 0 (open platform, own top 0.1), body top 0 (own deck, driver box floor inner); was turret(20 20 20 20) body(40 20 20 10)
+	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 15/15/15/15
+	{volume "gun" {thickness 48}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 48 = 149mm_obice mean wall 68.1 (how scale, measured) x 0.7 [E], was 15/15/15/15/15/15
+	{volume "gun_breech" {thickness 15}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 15/15/15/15/15/15 (reading unchanged)
 	{volume "body1"	; 2026-11-30 (owner: "yes begin doing it", armour split): hull; own top and bottom (body area top 0)
 		{thickness 20	; 2026-11-30 (owner: "yes begin doing it", armour split): base; [class] hull side 20
 			; 2026-12-03 (owner: "get all the entities done"): old own body1 front 20 never read: the class area line of this def gives this slot 40 (the area figure is the one with the source); turned into a comment, was a live line

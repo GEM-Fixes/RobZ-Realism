@@ -62,7 +62,8 @@
 	{volume "gun_rot" {thickness 2}}	; 2026-12-03 armour check (owner on fiataa35 / isuzutx40_aa mounts: "opel"): gun_rot (elevating cradle, a mount part) takes the Opel Blitz body figure 2 [G family Opel Blitz] car.ext:198 body(2.0); was no line (read 0)
 	{Volume "gun"
 		{tags "gun"}
-		{thickness 15}	; 2026-12-03 armour check (owner on fiataa35 / isuzutx40_aa mounts: "opel"): the barrel keeps its figure (owner 86.2 barrels kept), 15 unsourced
+	; earlier: 2026-12-03 armour check (owner on fiataa35 / isuzutx40_aa mounts: "opel"): the barrel keeps its figure (owner 86.2 barrels kept), 15 unsourced
+		{thickness 10}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 10 = 20mm_scotti mean wall 14.8 (small scale, measured) x 0.7 [E], was 15/15/15/15/15/15
 	}
 	{component "gun"
 		{RepairTime 15}

@@ -18,6 +18,9 @@
 		{component "engine"}
 	}
 	("armor_spa_light" armor(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split): body area 0 so the own plates are read (eGameEntityArmor.cpp:135); was armor(14 10 10 6)
+	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 25/25/25/25
+	{volume "gun" {thickness 25}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun kept at 25/25/25/25/25/25 (reading unchanged)
+	{volume "gun_rot1" {thickness 7}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_rot1 7 cradle/mount (119.2: cradles at 7), was 25/25/25/25/25/25
 	("armor_engine"  t(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split): engine area 0, own plates below; was t(5 10 10 6)
 	{volume "mantlet"	{thickness 14}}	; 2026-12-03 (owner: "get all the entities done"): mantlet = flame gun mount in the superstructure front (bone gun_rot), 14 = [W] War Thunder wiki L3/33 CC superstructure front, the plate it sits in (L3 Lf has no page; same source as the hull figures above); was 0, no figure
 	{volume "mantlet1"	{thickness 14}}	; 2026-12-03 (owner: "get all the entities done"): mantlet1 = flame gun mount in the superstructure front (bone gun_rot), 14 = [W] War Thunder wiki L3/33 CC superstructure front, the plate it sits in (L3 Lf has no page; same source as the hull figures above); was 0, no figure

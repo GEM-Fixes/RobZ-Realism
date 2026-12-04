@@ -7,6 +7,7 @@
 	{PatherID "cannon.large"}
 
 	("armor_heavy")
+	{armor {setting "gun" {thickness 40}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 40 (gun 40 = 90mm_m90_53 mean wall 56.8 (hv scale, measured) x 0.7 [E], was 7/7/7/7/7/7)
 	{armor {setting "wheel" {thickness 0.5}}}	; 2026-12-03 ("get all the entities done"); owner 86.1 tyres 0.5: pneumatic tyres of the four-wheel towed carriage ([I], listed); was 14 (class armor_heavy w 14, no source)
 
 	{Volume "body1"
