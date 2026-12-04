@@ -6079,6 +6079,28 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   thrown at high speed, never a sure kill; tank over a light vehicle still crushes;
                   walls and steel objects on the same ladder; weapon hits and blasts untouched.
                   Results: to be added. Not checked, not committed yet.
+            RESULT speed merge (read only, back 01:32 2026-12-04; nothing written, speedset in preview
+                  only). E:/arsenal-tmp/wave23/speed/merge/: merged.tsv (731 rows), plan-input.tsv,
+                  conflicts.md, summary.md, plan-drop, plan-top, plan-all. Records merge.records.md.
+                  - Status: 438 ready, 17 open, 19 no figure, 257 scope open (guns, planes, boats,
+                    trains, fauna). Tank / btr / car defs 474: [H] 301, [H1] 106, [E] 48, none 19.
+                  - No figure (19, base-game-only defs): sdkfz232, 11 cars (kubel, dodge, gaz67,
+                    horch, willysat ...), black_prince, centurion, is3, zsu37, bishop, pz3m x 2.
+                  - Owner answers applied: M3 Lee 39, SU-76M 30, M3 Stuart 58, M18 89, BT on tracks
+                    (52; bt42 53 and bt7a 50 keep their own track figure).
+                  - Open (17 defs): Tiger I x 8 (45 / 38), M10 and Achilles x 5 (48 / 51), Ostwind and
+                    Wirbelwind x 3 (38 / 40), early Panther A (55 / 46).
+                  - Dry run: 428 or 429 planned per form, 9 refused (6 bikes share moto.inc:57, 3
+                    Churchills share churchill_mk_vii.inc; need different figures), lvt4 water by
+                    hand. 424 defs go up, 6 same, 8 down (k50 18 -> 7, sig33b 30 -> 20, Goliath 18 ->
+                    11.5, su76 x 2 36 -> 30, m9053 x 2 29 -> 25, steyr_rso 20 -> 17).
+                  - Example pz4h at 38, road / off road: form drop plain move 25.5 / 25.5, run 35 /
+                    28.5; form all 38 / 28.5 for every order. Direct control 38 / 28.5 either way.
+                  - By hand (summary.md section 5): car.inc movement_limit 25 lines; gun loco macros
+                    cannon_armor.ext:93-284; vehicle.ext:46 live for trains and boats; 15 defs with
+                    top gear under 1; 8 defs with a second (mod "mp") MaxSpeed; 43 defs with the
+                    chassis in a *_body.inc.
+                  - Waiting on the owner: Set 139 (form, guns, planes, governor units).
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat
