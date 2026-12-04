@@ -307,11 +307,11 @@
 		}
 	}
 	{on contact
-		{if volume "fuel"
-			{if effector "vehicle"
-				{call "explosion"}
-			}
-		}
+		; 2026-12-04 owner: "Make the vehicle crash more realistic and universal": the shared crash rule
+		;   (robz_crash.inc, robz_crash_train: nothing breaks on a train in a crash) decides. Was: any vehicle
+		;   touching the fuel volume exploded the cistern, at any speed (if volume fuel, if effector vehicle,
+		;   call explosion). Real hits on the fuel volume (on break_armor above) still explode it.
+		("robz_crash_train")
 	}
 	{on "cut_parts"
 		{blastwave c4 15 r0 8 r1 12}

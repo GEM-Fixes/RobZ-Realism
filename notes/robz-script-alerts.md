@@ -470,3 +470,19 @@ Known: in multiplayer the vertical_drive part may not exist; then the first aler
 | robz_moto_contact_class        | moto.inc, moto, on contact                | the thing touching a bike carries  |
 |                                |                                           | both moto and tank; bike branch    |
 |                                |                                           | was taken (no crush)               |
+
+## Vehicle crash rule, wave 23 (main mod, set/interaction_entity, 2026-12-04)
+
+The alert robz_moto_contact_class (section above) was removed with the old bike code the same day.
+
+| alert                          | where                                     | means                              |
+|--------------------------------|-------------------------------------------|------------------------------------|
+| robz_crash_armored_with_class  | robz_crash.inc, robz_crash_chain          | striker has armored_car and a tank |
+|                                |                                           | class; treated as armoured car     |
+| robz_crash_tank_unclassed      | robz_crash.inc, robz_crash_chain          | striker has tank but no light,     |
+|                                |                                           | medium or heavy; treated as light  |
+| robz_crash_vehicle_unclassed   | robz_crash.inc, robz_crash_chain          | striker is a vehicle of no class   |
+| robz_crash_car_heavy_self      | robz_crash.inc, robz_crash_car            | a car block vehicle weighs over    |
+|                                |                                           | 20 t; truck table used             |
+| robz_crash_old_heavy_contact   | moto.inc, test_heavy_contact (stub)       | the retired wall crash event was   |
+|                                |                                           | called                             |

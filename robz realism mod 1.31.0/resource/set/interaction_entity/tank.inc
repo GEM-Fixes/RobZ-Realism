@@ -2133,33 +2133,10 @@
 		}
 	}
 	{on contact
-		{if effector "light tank"
-			{if effector_velocity 22
-				{if rand 0.4 {components "engine" break}}
-			}
-		}
-		{if effector "medium tank"
-			{if effector_velocity 24
-				;{damage_report "body" "component/shock"}
-				{if rand 0.5 {components "engine" break}}
-				{if rand 0.4 {components "body" break}}
-				else effector_velocity 16
-				;{damage_report "body" "component/shock"}
-				{if rand 0.5 {components "engine" break}}
-				{if rand 0.1 {components "body" break}}
-			}
-		}
-		{if effector "heavy tank"
-			{if effector_velocity 20
-				;{damage_report "body" "component/shock"}
-				{if rand 0.7 {components "engine" break}}
-				{if rand 0.5 {components "body" break}}
-				else effector_velocity 12
-				;{damage_report "body" "componenets/shock"}
-				{if rand 0.3 {components "engine" break}}
-				{if rand 0.1 {components "body" break}}
-			}
-		}
+		; 2026-12-04 owner: "Make the vehicle crash more realistic and universal": the shared crash rule
+		;   (robz_crash.inc, robz_crash_armored) decides for every vehicle striker. Was: a light tank above 22 km/h broke the engine 4 in 10; a medium tank
+		;   above 16 or 24 km/h and a heavy tank above 12 or 20 km/h broke engine and body at random.
+		("robz_crash_armored")
 	}
 	(include "tank/tank_armoredcar.inc")
 
@@ -2279,50 +2256,10 @@
 		}
 	}
 	{on contact
-		{if effector "light tank"
-			{if effector_velocity 26
-				{if rand 0.4 {components "trackleft" break}}
-				{if rand 0.4 {components "trackright" break}}
-			}
-		}
-		{if effector "medium tank"
-			{if effector_velocity 30
-				;{damage_report "body" "component/shock"}
-				{if rand 0.5 {components "body" break}}
-				{if rand 0.5 {components "engine" break}}
-				{if rand 0.8 {components "trackleft" break}}
-				{if rand 0.8 {components "trackright" break}}
-				else effector_velocity 24
-				;{damage_report "body" "component/shock"}
-				{if rand 0.5 {components "engine" break}}
-				{if rand 0.6 {components "trackleft" break}}
-				{if rand 0.6 {components "trackright" break}}
-				else effector_velocity 16
-				;{damage_report "body" "component/shock"}
-				{if rand 0.2 {components "engine" break}}
-				{if rand 0.35 {components "trackleft" break}}
-				{if rand 0.35 {components "trackright" break}}
-			}
-		}
-		{if effector "heavy tank"
-			{if effector_velocity 20
-				;{damage_report "body" "component/shock"}
-				{if rand 0.7 {components "engine" break}}
-				{if rand 0.5 {components "body" break}}
-				{if rand 0.7 {components "trackleft" break}}
-				{if rand 0.7 {components "trackright" break}}
-				else effector_velocity 16
-				;{damage_report "body" "componenets/shock"}
-				{if rand 0.2 {components "engine" break}}
-				{if rand 0.2 {components "body" break}}
-				{if rand 0.5 {components "trackleft" break}}
-				{if rand 0.5 {components "trackright" break}}
-				else effector_velocity 12
-				;{damage_report "body" "componenets/shock"}
-				{if rand 0.35 {components "trackleft" break}}
-				{if rand 0.35 {components "trackright" break}}
-			}
-		}
+		; 2026-12-04 owner: "Make the vehicle crash more realistic and universal": the shared crash rule
+		;   (robz_crash.inc, robz_crash_light) decides for every vehicle striker. Was: a light tank above 26 km/h broke tracks 4 in 10; a medium tank above
+		;   16, 24 or 30 km/h and a heavy tank above 12, 16 or 20 km/h broke tracks, engine and body at random.
+		("robz_crash_light")
 	}
 	(include "tank/tank_light.inc")
 }
@@ -2462,40 +2399,11 @@
 				}
 			}
 		}
-		{if effector "medium tank"
-			{if effector_velocity 30
-				;{damage_report "body" "component/shock"}
-				{if rand 0.5 {components "engine" break}}
-				{if rand 0.8 {components "trackleft" break}}
-				{if rand 0.8 {components "trackright" break}}
-				else effector_velocity 24
-				;{damage_report "body" "component/shock"}
-				{if rand 0.4 {components "engine" break}}
-				{if rand 0.6 {components "trackleft" break}}
-				{if rand 0.6 {components "trackright" break}}
-				else effector_velocity 16
-				;{damage_report "body" "component/shock"}
-				{if rand 0.4 {components "trackleft" break}}
-				{if rand 0.4 {components "trackright" break}}
-			}
-		}
-		{if effector "heavy tank"
-			{if effector_velocity 20
-				;{damage_report "body" "component/shock"}
-				{if rand 0.4 {components "engine" break}}
-				{if rand 0.7 {components "trackleft" break}}
-				{if rand 0.7 {components "trackright" break}}
-				else effector_velocity 17
-				;{damage_report "body" "component/shock"}
-				{if rand 0.3 {components "engine" break}}
-				{if rand 0.6 {components "trackleft" break}}
-				{if rand 0.6 {components "trackright" break}}
-				else effector_velocity 13
-				;{damage_report "body" "componenets/shock"}
-				{if rand 0.45 {components "trackleft" break}}
-				{if rand 0.45 {components "trackright" break}}
-			}
-		}
+		; 2026-12-04 owner: "Make the vehicle crash more realistic and universal": the shared crash rule
+		;   (robz_crash.inc, robz_crash_medium) decides for every vehicle striker. Was: a medium tank above 16, 24 or 30 km/h broke tracks 40 to 80 in 100,
+		;   the engine 40 to 50 in 100; a heavy tank above 13, 17 or 20 km/h the same.
+		;   The rp3_rocket_dropping branch above is unchanged.
+		("robz_crash_medium")
 	}
 	(include "tank/tank_medium.inc")
 }
@@ -2633,39 +2541,11 @@
 				}
 			}
 		}
-		{if effector "medium tank"
-			{if effector_velocity 30
-				;{damage_report "body" "component/shock"}
-				{if rand 0.15 {components "engine" break}}
-				{if rand 0.8 {components "trackleft" break}}
-				{if rand 0.8 {components "trackright" break}}
-				else effector_velocity 24
-				;{damage_report "body" "component/shock"}
-				{if rand 0.05 {components "engine" break}}
-				{if rand 0.6 {components "trackleft" break}}
-				{if rand 0.6 {components "trackright" break}}
-				else effector_velocity 18
-				;{damage_report "body" "component/shock"}
-				{if rand 0.35 {components "trackleft" break}}
-				{if rand 0.35 {components "trackright" break}}
-			}
-		}
-		{if effector "heavy tank"
-			{if effector_velocity 22
-				;{damage_report "body" "component/shock"}
-				{if rand 0.1 {components "engine" break}}
-				{if rand 0.8 {components "trackleft" break}}
-				{if rand 0.8 {components "trackright" break}}
-				else effector_velocity 18
-				;{damage_report "body" "component/shock"}
-				{if rand 0.6 {components "trackleft" break}}
-				{if rand 0.6 {components "trackright" break}}
-				else effector_velocity 14
-				;{damage_report "body" "componenets/shock"}
-				{if rand 0.35 {components "trackleft" break}}
-				{if rand 0.35 {components "trackright" break}}
-			}
-		}
+		; 2026-12-04 owner: "Make the vehicle crash more realistic and universal": the shared crash rule
+		;   (robz_crash.inc, robz_crash_heavy) decides for every vehicle striker. Was: a medium tank above 18, 24 or 30 km/h,
+		;   a heavy tank above 14, 18 or 22 km/h broke tracks 35 to 80 in 100 and the engine 5 to 15 in 100.
+		;   The rp3_rocket_dropping branch above is unchanged.
+		("robz_crash_heavy")
 	}
 	(include "tank/tank_heavy.inc")
 }

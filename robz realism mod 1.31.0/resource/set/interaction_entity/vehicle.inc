@@ -348,6 +348,11 @@
 {"vehicle"
 	{inflammation_time 20}
 	{on spawn
+		; 2026-12-04 owner: "Make the vehicle crash more realistic and universal": a new vehicle is spared
+		;   crash damage for 10 s (tag robz_crash_grace, read by robz_crash.inc), so the units of one group that
+		;   spawn touching and start together come out unharmed. Was: none.
+		{tags add "robz_crash_grace"}
+		{delay 10 {tags remove "robz_crash_grace"}}
 		{add_view	"stop_signal"	"stop_signal"	"FXstop1"}
 		{add_view	"stop_signal"	"stop_signal"	"FXstop2"}
 

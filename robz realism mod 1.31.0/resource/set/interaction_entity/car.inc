@@ -223,16 +223,18 @@
 		}
 	}
 	{on contact
+		; 2026-12-04 owner: "Make the vehicle crash more realistic and universal": the shared crash rule
+		;   (robz_crash.inc, robz_crash_car: open car below 1500 kg, closed car, truck from 2500 kg) decides.
+		;   Was: a tank, armoured cars too as they carry the tank tag, or a train moving toward the car faster than
+		;   5 km/h crushed it (call crush); nothing else hurt a car in a crash.
+		("robz_crash_car")
+		; unchanged: a big part (debris) touching at 3 to 5 km/h breaks the touched part, as before
 		{if not impregnable
-			{if effector_velocity 5
-				{if effector "tank"
-					{call "crush"}
-					else effector "railway"
-					{call "crush"}
-				}
-				else effector_velocity 3
-				{if effector "big part"
-					{component break}
+			{if not effector_velocity 5
+				{if effector_velocity 3
+					{if effector "big part"
+						{component break}
+					}
 				}
 			}
 		}

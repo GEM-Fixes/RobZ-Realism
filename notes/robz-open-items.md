@@ -6162,6 +6162,43 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   order per side kept, proof that the card set is identical. Layout only: no
                   group(), button(), tags, cost or name changed; shared in-game group values come
                   back as a question. Results: to be added. Not checked, not committed yet.
+            RESULT crash rule (N-111; checked 01:46 2026-12-04: 7 files in set/interaction_entity, CRLF,
+                  braces and parentheses balanced, lint 0 findings; not run [T]). Owner: "Make the
+                  vehicle crash more realistic and universal". Records
+                  E:/arsenal-tmp/wave23/crash.records.md, originals crash/orig.
+                  - New robz_crash.inc (defines only, included by entity.set); moto.inc, car.inc,
+                    tank.inc, railway.inc call its tables; vehicle.inc sets a 10 s spawn grace (tag
+                    robz_crash_grace, no flag) so a group spawned touching starts unharmed.
+                  - Class ladder: moto < car < truck (from 2500 kg own mass) < armoured car or
+                    halftrack < light < medium < heavy tank < train. Class from props: scripts
+                    cannot read the mass of the striker (engine).
+                  - Closing speed (min_speed): up to 20 km/h nothing; 20 to 40 a touched wheel or
+                    track breaks when the striker is as heavy or heavier (bike: any part); over 40
+                    any touched part breaks, one class lighter breaks a wheel or track only; bike
+                    rider and crew of an open car (under 1500 kg) thrown, death chance 0.25 / 0.15.
+                    Tank against tank: a touched track only, over 40. Figures [E].
+                  - Crush (striker over 10 km/h toward it; was 5): train over everything up to an
+                    armoured car; tank over bike, car, truck; armoured car over a bike. No blast.
+                  - Never an explosion or fire from contact. Bike against bike breaks nothing.
+                    Concrete and steel constructions count as heavier than any vehicle.
+                  - Before: car crushed by anything tagged tank (armoured cars too); tanks and
+                    armoured cars took random engine / body / track breaks at 12 to 30 km/h; the
+                    fuel cistern exploded at any touch (shots still explode it); bike exploded on a
+                    wall at 30 (test_heavy_contact, now a stub with an alert).
+                  - Unchanged: guns, ammo boxes, MG stands (cannon.inc: destroyed by a touching tank
+                    at any speed, no grace), grenades, planes, colliders.set, all weapon hits.
+                  - Alerts: robz_crash_armored_with_class, robz_crash_tank_unclassed,
+                    robz_crash_vehicle_unclassed, robz_crash_car_heavy_self,
+                    robz_crash_old_heavy_contact. robz_moto_contact_class is gone with the old code.
+                  - Owner to decide (Set 142): guns and ammo boxes on the same rule (a gun spawned
+                    touching a tank of its group may be crushed at once today). Notes: Opel Blitz
+                    family has mass 2000 in the defs, so it counts as a closed car; m4a3m and ss-d
+                    carry both heavy and medium props (both tables run, same figures).
+                  - Test: bike and jeep groups spawned touching drive off unharmed; bike into bike
+                    at full speed; jeep at 60 into a jeep (parts on both, crews thrown, no blast);
+                    medium tank at 8 and 15 km/h into a parked jeep (push, then crush); halftrack at
+                    30 (bike crushed, jeep not); two medium tanks head-on; bike at 50 into a
+                    concrete wall; bump the fuel cistern, then shoot it; game.log for robz_crash.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat

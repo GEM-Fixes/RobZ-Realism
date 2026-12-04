@@ -30,18 +30,12 @@
 		{link_sound "idle"		"vehicle/engine/bmw"   	}
 	}
 
+	; 2026-12-04 owner: "Make the vehicle crash more realistic and universal": walls of concrete or steel now follow the
+	;   shared crash rule (robz_crash.inc, row wall), called from on contact below. Was: this event, called from
+	;   on contact for an effector concrete or steel: above 30 km/h a construction or shed exploded the bike,
+	;   above 20 km/h the touched part broke. Nothing calls it now; the stub stays so a stray call shows.
 	{on "test_heavy_contact"
-		{if min_speed 30
-			{if effector "construction"
-				{call "explosion"}
-				else effector "shed"
-				{call "explosion"}
-			}
-			else min_speed 20
-			{component break}
-		;		else min_speed 5
-		;			{component break}
-		}
+		{con "ROBZ-ALERT robz_crash_old_heavy_contact: test_heavy_contact was called, the crash rule moved to robz_crash.inc, moto.inc moto"}
 	}
 	{on "burst_mode"
 		{if tagged "full_auto_mode"
@@ -85,39 +79,15 @@
 		}
 	}
 	{on contact
-		{if not impregnable
-			{if effector_velocity 5
-				; 2026-12-04 owner: "Make the bikes not explode when touching eachother, or way too easily in general"
-				; bike against bike: nothing breaks (bump or block only). tank or train: crushes the bike as before.
-				; any other vehicle: breaks the touched part from 20 km/h, never an explosion. was: any vehicle from 5 km/h
-				; broke the part and a body touch exploded the bike.
-				{if effector "moto"
-					{if effector "tank"
-						{con "ROBZ-ALERT robz_moto_contact_class: effector has moto and tank tags, moto.inc moto on contact took the bike branch"}
-					}
-				}
-				else effector "tank"
-				{component break}
-				{if volume "body"
-					{set "crush" 1}
-					{call "explosion"}
-				}
-				else effector "railway"
-				{component break}
-				{if volume "body"
-					{set "crush" 1}
-					{call "explosion"}
-				}
-				else effector "vehicle"
-				{if effector_velocity 20
-					{component break}
-				}
-				else effector "concrete"
-				{call "test_heavy_contact"}
-				else effector "steel"
-				{call "test_heavy_contact"}
-			}
-		}
+		; 2026-12-04 owner: "Make the vehicle crash more realistic and universal": the shared crash rule
+		;   (robz_crash.inc, table robz_crash_moto) decides. It keeps the change of the same day (owner: "Make the
+		;   bikes not explode when touching eachother, or way too easily in general"): bike against bike breaks
+		;   nothing, a tank or train crushes, another vehicle breaks the touched part from 20 km/h, no explosion.
+		;   New: speeds are closing speeds; a crush needs 10 km/h of the striker, was 5; an armoured car still
+		;   crushes; above 40 km/h the rider may be thrown off, chance 0.25 to die; a wall of concrete or steel
+		;   breaks the touched part from 20 km/h, was: test_heavy_contact, explosion from 30 km/h. Was: the
+		;   branches moto, tank, railway, vehicle, concrete and steel written here, alert robz_moto_contact_class.
+		("robz_crash_moto")
 	}
 	{on "test_contact_off"
 		{volumes disable contact touch}
