@@ -845,8 +845,11 @@
 }
 ; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): bay_floor = thin floor box of the open compartment (tag op_in in the def): a shell
 ;   falling into the open top strikes it first (inside burst, contract.md) (otbtr_b). World m: x -2.63..0.52 y -0.56..0.56 z 0.7..0.78
+; 2026-12-04 owner: "Do all of it for all" (open tops, shell path test otfinal): bay_floor raised to just above the sloped hole bottom at the bench sides (y +-0.53 m,
+;   z 0.89..0.95): the old box (z 0.70..0.78) lay under it there, so rounds struck holed body1 at the hole exit first.
+;   New world m: x -2.447..0.337 y -0.549..0.547 z 0.925..0.965. Was Box 63 22.4 1.6, Position -20.057 -0.0189 0.8674
 {Volume "bay_floor"
-	{Box 63 22.4 1.6}
+	{Box 55.6855 21.9112 0.8}
 	{Bone "body"}
-	{Position -20.057	-0.0189	0.8674}
+	{Position -20.0523	0	4.9714}
 }

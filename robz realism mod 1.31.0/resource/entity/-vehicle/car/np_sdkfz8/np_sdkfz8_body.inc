@@ -9,7 +9,10 @@
 {volume "bay" {able clear {holed} {contact} {nolook}}}
 ("vol_body_hole_only" name(hole_bay))
 {volume "shield" {able {holed}}}
-{volume "bay_floor" {able clear {bullet}} {tags "op_in"} {thickness 1}}
+; 2026-12-04 owner: "Do all of it for all" (open tops, shell path test otfinal): bay_floor thickness 1 -> 27, so rifle and MG bullets (up to 26 mm,
+;   .50 and 15 mm BESA AP) stop on the floor box: a bullet piercing it ran the generic pierce rows (transmission and
+;   turret drive destroyed -> destroyed beyond repair, tank.inc damage_process_pierce); shells still strike it first
+{volume "bay_floor" {able clear {bullet}} {tags "op_in"} {thickness 27}}
 {collider "truck"}
 ("armor_medium" args 1.0)
 {tag "heavy_tow"}

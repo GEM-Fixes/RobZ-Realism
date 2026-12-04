@@ -133,5 +133,9 @@
 	{volume "body" {tags "op_bay"} {able {holed}}}
 	("vol_body_hole_only" name(hole_bodf))
 	("vol_body_hole_only" name(hole_bodr))
+	; 2026-12-04 owner: "Do all of it for all" (open tops, shell path test otfinal): ot_floor, ot_floor2 = floor box of the open compartment (model volume), op_in so a falling
+	;   round bursts inside; thickness 27 stops rifle and MG bullets (no pierce rows from small arms), shells still strike it first
+	{volume "ot_floor" {able clear {bullet} {blast} {NoWoundDecal}} {tags "op_in"} {thickness 27}}
+	{volume "ot_floor2" {able clear {bullet} {blast} {NoWoundDecal}} {tags "op_in"} {thickness 27}}
 	{placer {place "gunner2" {linkbone "seat01"}}}
 }

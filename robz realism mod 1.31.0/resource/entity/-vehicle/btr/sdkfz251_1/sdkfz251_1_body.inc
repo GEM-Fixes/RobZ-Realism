@@ -7,7 +7,10 @@
 ; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): "opened" marks the
 ;   open top; bay_floor and the interior boxes listed get op_in (inside burst, contract.md); hole_bod already holds
 ;   the bay (otbtr_b)
-{volume "bay_floor" {able clear {bullet}} {tags "op_in"} {thickness 1}}
+; 2026-12-04 owner: "Do all of it for all" (open tops, shell path test otfinal): bay_floor thickness 1 -> 27, so rifle and MG bullets (up to 26 mm,
+;   .50 and 15 mm BESA AP) stop on the floor box: a bullet piercing it ran the generic pierce rows (transmission and
+;   turret drive destroyed -> destroyed beyond repair, tank.inc damage_process_pierce); shells still strike it first
+{volume "bay_floor" {able clear {bullet}} {tags "op_in"} {thickness 27}}
 {volume "inbody" {tags "op_in"}}
 {volume "inventory" {tags "op_in"}}
 {volume "inventory1" {tags "op_in"}}
@@ -129,6 +132,10 @@
 {placer
 	{place "driver"		{group "driver"} {visor "driver"}}
 	{place "gunner"		{group "driver"} {visor "main"} {turnoff {targetable 0}}}
+	; 2026-12-04 seat fix, link bone missing in the model: commander named link bone commander, which
+	;   sdkfz251_d.mdl lacks, so ePlacer::BreakSeats broke the seat at spawn (dead seat). The commander sits under the
+	;   cab armour beside the driver: no link bone = valid inside seat, not targetable, like the inside crew macros.
+	{place "commander" {LinkBone ""}}
 }
 
 

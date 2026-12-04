@@ -587,6 +587,13 @@
 	{Bone "trackr"}
 	{Position -3.95846	0.162033	-11.1523}
 }
+; 2026-12-04 owner: "Do all of it for all" (open tops, shell path test otfinal): ot_floor = thin floor box of the open compartment, just above the hole bottom,
+;   tag op_in in the def: a round falling into the bay strikes it first (inside burst). World m: x -1.865..-0.585 y -0.586..0.656 z 1.43..1.47
+{Volume "ot_floor"
+	{Box 25.6116 24.8316 0.8}
+	{Bone "body"}
+	{Position -26.808	0.529	-17.257}
+}
 ; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst):
 ;   hole volume hole_open (otlight): open fighting compartment inside the walls body2-body6, floor body1 / body1_vol01 / body9; world x -1.86..-0.59 y -0.58..0.65 z 1.45..2.42 m;
 ;   opened by the def with vol_body_hole_only and holed bodies (engine in_hole, eGameEntityPhysics.cpp Collide)

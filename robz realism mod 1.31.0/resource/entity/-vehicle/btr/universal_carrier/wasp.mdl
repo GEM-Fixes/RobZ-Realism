@@ -464,6 +464,20 @@
 	{Bone "body"}
 	{Position 1.26638	-0.12138	-13.1667}
 }
+; 2026-12-04 owner: "Do all of it for all" (open tops, shell path test otfinal): ot_floor = thin floor box of the open compartment, just above the hole bottom,
+;   tag op_in in the def: a round falling into the bay strikes it first (inside burst). World m: x 0.422..1.028 y -0.655..0.655 z 0.43..0.47
+{Volume "ot_floor"
+	{Box 12.1024 26.1888 0.8}
+	{Bone "body"}
+	{Position 13.772	0	-11.111}
+}
+; 2026-12-04 owner: "Do all of it for all" (open tops, shell path test otfinal): ot_floor2 = thin floor box of the open compartment, just above the hole bottom,
+;   tag op_in in the def: a round falling into the bay strikes it first (inside burst). World m: x -1.204..0.354 y -0.684..0.684 z 0.43..0.47
+{Volume "ot_floor2"
+	{Box 31.1488 27.3792 0.8}
+	{Bone "body"}
+	{Position -9.228	0	-11.111}
+}
 ; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): hole_bodf, front crew compartment
 {Volume "hole_bodf"
 	{Box 12.2 26.4 13}

@@ -884,6 +884,13 @@
 	{Bone "body"}
 	{Position 6.77	-0.052	13.846}
 }
+; 2026-12-04 owner: "Do all of it for all" (open tops, shell path test otfinal): ot_floor = thin floor box of the open compartment, just above the hole bottom,
+;   tag op_in in the def: a round falling into the bay strikes it first (inside burst). World m: x -2.44..-0.07 y -0.893..0.893 z 1.109..1.149
+{Volume "ot_floor"
+	{Box 47.4176 35.712 0.8}
+	{Bone "body"}
+	{Position -25.53	-0.052	7.9282}
+}
 ; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): hole_bod, open rear troop bay, floor to above the floor box (walls stay solid)
 {Volume "hole_bod"
 	{Box 47.8 36 9.4}

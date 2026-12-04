@@ -239,4 +239,7 @@
 	{volume "body1" {tags "op_bay"}}
 	{volume "body5" {tags "op_bay"}}
 	{volume "turret1" {tags "op_bay"}}
+	; 2026-12-04 owner: "Do all of it for all" (open tops, shell path test otfinal): interior box inbody (no body tag) gets op_in: falling rounds struck its top inside the open
+	;   compartment without the inside burst
+	{volume "inbody" {tags "op_in"}}
 }

@@ -6820,6 +6820,39 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   the pack since 2026-11-30; its textures are 720x720 DXT1 like 2499 other files
                   that load. No data cause found; engine side, not looked into (no engine work
                   for RobZ for now). Dump: minidumps/2026.12.04_00.07_t61856_v3301600.crash.mdmp.
+            N-150 RESULT 04:49 2026-12-04 open-top closing pass, job otfinal: 78 files, checked and
+                  committed. [T] not run in the game. Records: E:/arsenal-tmp/wave23/otfinal.records.md.
+                  Shell path test on 127 open defs (vertical, 60 and 45 degree rays, engine hole
+                  rule): seat columns vertical 557/676 -> 613/676 inside; bay grid vertical
+                  3011/4915 -> 3496/4915; no def got worse.
+                  New floor boxes ot_floor (some ot_floor2): marder_3m, gun_carrier_3_inch, wasp,
+                  ha-to, m2 / m4 halftrack, np_m5, np_t19, np_t48 (3 defs), np_m15a1, m3a1scout,
+                  zis_30, t20. m16, m20: inbody tagged op_in. 251/1 and Stuka floor box raised to
+                  0.925-0.965 m (bay grid 9/25 -> 20/25). m15_contraereo commander: no change.
+                  Bullets on floor boxes: a pierce of the 1 mm box ran the generic pierce rule
+                  (tank.inc:933-953) and could write "Destroyed beyond repair". All inside floor
+                  boxes are now thickness 27 (strongest bullet 26 mm at the time). Side effect: AP
+                  under 27 mm (20 mm at long range) stops on the floor. RECHECK the 27 after the
+                  small-arms table job (safix). m15 and kangaroo crew boxes left thin on purpose.
+                  Seats naming a missing bone, engine reading corrected [V code]: BreakSeats marks
+                  the seat broken once at spawn; it cannot be boarded; nobody is thrown out.
+                  Sweep of 674 defs: 157 such seats in 81 defs. Fixed: 251 commander (5 defs,
+                  {LinkBone ""}: was dead, now a boardable hidden inside seat); m2halftrack_2
+                  gunner, gunner1, gunner2 and Wanze gunner2 removed with {place remove}.
+                  OPEN, owner: the other 148 dead seats on closed tanks and guns (gunner2 on about
+                  33 closed tanks, deck rider seats on about 22 tanks, extra gun crew seats, MG
+                  tripod seats, LCVP places); list with a proposed fix in the records.
+                  Left: sloped bay edges on sdkfz250_1, 250_11, 234_3, 234_4 (need strip boxes);
+                  nimrod round hole. Tool flaw: surveylib.js:101 ignores {LinkBone ""}.
+            N-151 OWNER  04:49 2026-12-04 small arms, Set 150 answer "Rounds and scripts"; then: "Some
+                  rounds I believe are named ap like the US 50 and SMK(H) on the veteran lafette.
+                  Regardless you can add AP in the right amounts and place in lieu of other
+                  stuff."; "Also scales should be based on lmg range scaling but have ap fall off
+                  like now to prevent far shooting"; "So 170ish all pen goes to 0".
+                  Job safix running: fix wrong round tables, split the tank bullet row by calibre
+                  class (numbers [E], my proposal), add AP rounds replacing part of the ball load,
+                  table distances by the LMG range scale, all tables to 0 at the common cut near
+                  game 170.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat

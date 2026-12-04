@@ -199,7 +199,10 @@
 	{volume "inventory2" {tags "op_in"}}
 	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst), job otmedium:
 	;   ot_floor = interior floor box on the compartment floor (op_in), over the hull top body4.
-	{volume "ot_floor" {able clear {bullet} {blast} {NoWoundDecal}} {tags "op_in"} {thickness 2}}
+	; 2026-12-04 owner: "Do all of it for all" (open tops, shell path test otfinal): ot_floor thickness 2 -> 27, so rifle and MG bullets (up to 26 mm,
+	;   .50 and 15 mm BESA AP) stop on the floor box: a bullet piercing it ran the generic pierce rows (transmission and
+	;   turret drive destroyed -> destroyed beyond repair, tank.inc damage_process_pierce); shells still strike it first
+	{volume "ot_floor" {able clear {bullet} {blast} {NoWoundDecal}} {tags "op_in"} {thickness 27}}
 	{Extension "sdkfz138_1.mdl"}
 
 	{bone "gun_rot1"

@@ -124,4 +124,13 @@
 	{volume "sticky" {able {holed}}}
 	("vol_body_hole_only" name(hole_cab))
 	("vol_body_hole_only" name(hole_bod))
+	; 2026-12-04 seat fix, link bone missing in the model: gunner, gunner1 and gunner2 come from the
+	;   shared crew.ext and name bones gunner, gunner1, gunner2 that m2_2.mdl lacks (this canvas-top variant has no MG
+	;   stands), so ePlacer::BreakSeats broke them at spawn (dead seats). Removed, as the guns already do for unused
+	;   macro seats: same behaviour (no boardable seat), no broken reference.
+	{placer
+		{place "gunner" remove}
+		{place "gunner1" remove}
+		{place "gunner2" remove}
+	}
 }

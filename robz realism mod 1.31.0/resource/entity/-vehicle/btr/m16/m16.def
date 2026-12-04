@@ -200,4 +200,7 @@
 	{volume "sticky" {tags "op_in"}}
 	("vol_body_hole_only" name(hole_cab))
 	("vol_turret_hole_only" name(hole_tur))
+	; 2026-12-04 owner: "Do all of it for all" (open tops, shell path test otfinal): interior box inbody (no body tag) gets op_in: falling rounds struck its top inside the open
+	;   compartment without the inside burst
+	{volume "inbody" {tags "op_in"}}
 }

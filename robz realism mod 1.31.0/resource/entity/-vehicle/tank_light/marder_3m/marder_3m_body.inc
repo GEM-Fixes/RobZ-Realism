@@ -145,6 +145,9 @@
 {volume "body1" {able {holed}} {tags "op_bay"}}
 {volume "body1_vol01" {able {holed}} {tags "op_bay"}}
 {volume "inventory" {tags "op_in"}}
+	; 2026-12-04 owner: "Do all of it for all" (open tops, shell path test otfinal): ot_floor = floor box of the open compartment (model volume), op_in so a falling
+	;   round bursts inside; thickness 27 stops rifle and MG bullets (no pierce rows from small arms), shells still strike it first
+	{volume "ot_floor" {able clear {bullet} {blast} {NoWoundDecal}} {tags "op_in"} {thickness 27}}
 {Extension "marder_2.mdl"}
 {mass 10500}
 {Chassis

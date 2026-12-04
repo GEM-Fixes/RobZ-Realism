@@ -535,6 +535,20 @@
 	{Bone "body"}
 	{Position 0.0	0.0	0.0}
 }
+; 2026-12-04 owner: "Do all of it for all" (open tops, shell path test otfinal): ot_floor = thin floor box of the open compartment, just above the hole bottom,
+;   tag op_in in the def: a round falling into the bay strikes it first (inside burst). World m: x -1.264..0.194 y -0.546..0.546 z 0.83..0.87
+{Volume "ot_floor"
+	{Box 29.1648 21.824 0.8}
+	{Bone "body"}
+	{Position -10.7	0	17}
+}
+; 2026-12-04 owner: "Do all of it for all" (open tops, shell path test otfinal): ot_floor2 = thin floor box of the open compartment, just above the hole bottom,
+;   tag op_in in the def: a round falling into the bay strikes it first (inside burst). World m: x 0.545..0.865 y 0.06..0.543 z 0.83..0.87
+{Volume "ot_floor2"
+	{Box 6.418 9.6589 0.8}
+	{Bone "body"}
+	{Position 14.1001	-6.0324	17}
+}
 ; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst):
 ;   hole volume hole_open (otlight): open gun platform over the rear deck body6 (inside its side faces); world x -1.27..0.2 y -0.55..0.55 z 0.85..1.7 m;
 ;   opened by the def with vol_body_hole_only and holed bodies (engine in_hole, eGameEntityPhysics.cpp Collide)
