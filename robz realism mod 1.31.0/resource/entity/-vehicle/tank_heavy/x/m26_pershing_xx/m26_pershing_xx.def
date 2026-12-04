@@ -41,6 +41,8 @@
 	{Volume "engine"
 	}
 	{Volume "gun"
+		{thickness 40	; 2026-12-03 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): barrel figure of the living m26_pershing gun (barrels job final.tsv, 90mm_m3, [E] hv mean 56.8 x 0.7 (mean measured, barrels2 scale)); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom), read 0/0/0/0/0/0 after death
+		}
 	}
 	{Volume "mantlet"
 	}
@@ -92,18 +94,9 @@
 			{bottom 0.1}	; was 0
 		}
 	}
-	{volume "inbody"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
-		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living m26_pershing volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
-		}
-	}
 	{volume "inbody1"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
 		{tags "inbody"}	; living tags of the copied volume, was none
 		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living m26_pershing volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
-		}
-	}
-	{volume "inventory"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
-		{tags "explosive"}	; living tags of the copied volume, was none
-		{thickness 0.1	; 2026-12-03 (owner: "Copy them"): wreck volume = the living m26_pershing volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
 		}
 	}
 	{volume "turret"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
@@ -113,32 +106,16 @@
 			{right 20.7}	; was 0
 		}
 	}
-	{volume "inturret"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
-		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living m26_pershing volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
-		}
-	}
 	{volume "inturret1"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
 		{tags "inturret"}	; living tags of the copied volume, was none
 		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living m26_pershing volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
-		}
-	}
-	{volume "zipl1"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
-		{thickness 6	; 2026-12-03 (owner: "Copy them"): wreck volume = the living m26_pershing volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
 		}
 	}
 	{volume "zipl2"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
 		{thickness 6	; 2026-12-03 (owner: "Copy them"): wreck volume = the living m26_pershing volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
 		}
 	}
-	{volume "zipl3"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
-		{thickness 6	; 2026-12-03 (owner: "Copy them"): wreck volume = the living m26_pershing volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
-		}
-	}
 	{volume "zipr1"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
-		{thickness 6	; 2026-12-03 (owner: "Copy them"): wreck volume = the living m26_pershing volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
-		}
-	}
-	{volume "zipr2"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
 		{thickness 6	; 2026-12-03 (owner: "Copy them"): wreck volume = the living m26_pershing volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
 		}
 	}

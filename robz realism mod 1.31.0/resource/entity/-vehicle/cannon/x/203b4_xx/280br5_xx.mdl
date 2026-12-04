@@ -118,15 +118,15 @@
 		-23.8861	0	-12.2549
 	}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living 280br5.mdl volume "gun" replaces the wreck volume of that name
+; 2026-12-03 wreck job 5 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): original wreck volume "gun" back (the living copy of wreck job 4 differed: matrix); figure in the wreck def
 {Volume "gun"
 	{Cylinder 4.34953 100.689}
 	{Bone "gun_rot"}
 	{Matrix34
 		0	0	-1
-		0	1	0
-		1	0	0
-		33.1126	2.26507	-0.430003
+		0.0142926	0.999898	0
+		0.999898	-0.0142926	0
+		33.1083	1.66065	-0.430003
 	}
 }
 {Volume "part1"
@@ -179,12 +179,6 @@
 	{Box 35.0081 13.3948 10.0425}
 	{Bone "body"}
 	{Position 15.6848	0.0648704	-7.6772}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living 280br5.mdl volume "inventory" added
-{Volume "inventory"
-	{Box 32.4368 6.6181 18.0127}
-	{Bone "body"}
-	{Position 6.54905	0.0648703	-6.72031}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living 280br5.mdl volume "trackl" added
 {Volume "trackl"

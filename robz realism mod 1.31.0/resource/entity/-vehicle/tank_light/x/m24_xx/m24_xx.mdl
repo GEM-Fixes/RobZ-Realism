@@ -253,15 +253,15 @@
 	{Bone "engine"}
 	{Position -23.0	0.0	3.5}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m24.mdl volume "gun" replaces the wreck volume of that name; .vol gun.vol copied as gun_live.vol
+; 2026-12-03 wreck job 5 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): original wreck volume "gun" back (the living copy of wreck job 4 differed: .vol gun.vol -> gun_live.vol, matrix); figure in the wreck def
 {Volume "gun"
-	{Polyhedron "gun_live.vol"}
+	{Polyhedron "gun.vol"}
 	{Bone "gun_rot"}
 	{Matrix34
-		0	0	-1
-		0	1	0
-		1	0	0
-		3.97075	-0.428501	0.0130308
+		-0.076381	-0.0321651	-0.99656
+		0.141989	0.988943	-0.0428019
+		0.986917	-0.14477	-0.0709693
+		3.97076	-0.428501	0.0130305
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living m24.mdl volume "mantlet" replaces the wreck volume of that name; .vol mantlet.vol copied as mantlet_live.vol
@@ -306,36 +306,6 @@
 	{Bone "turret"}
 	{Position 0.0	0.0	0.0}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m24.mdl volume "inbody" added
-{Volume "inbody"
-	{Box 38.0 32.0 18.0}
-	{Bone "body"}
-	{Position 11.0	0.0	4.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m24.mdl volume "inbody1" added
-{Volume "inbody1"
-	{Box 10.0 32.0 12.0}
-	{Bone "body"}
-	{Position 35.0	0.0	1.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m24.mdl volume "hole_bod" added
-{Volume "hole_bod"
-	{Polyhedron "hole_bod.vol"}
-	{Bone "body"}
-	{Position 0.0	0.0	0.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m24.mdl volume "inventory" added
-{Volume "inventory"
-	{Box 14.0 30.0 12.0}
-	{Bone "body"}
-	{Position -4.0	0.0	0.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m24.mdl volume "ram" added
-{Volume "ram"
-	{Polyhedron "ram.vol"}
-	{Bone "turret"}
-	{Position -5.44418	-0.365115	-30.997}
-}
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living m24.mdl volume "trackleft" added
 {Volume "trackleft"
 	{Polyhedron "trackleft.vol"}
@@ -347,33 +317,4 @@
 	{Polyhedron "trackright.vol"}
 	{Bone "wheelsr"}
 	{Position 2.03981	-18.862	-5.89311}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m24.mdl volume "hole_man" added
-{Volume "hole_man"
-	{Box 20.0 14.0 6.0}
-	{Bone "turret"}
-	{Position 10.0	0.6	7.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m24.mdl volume "inturret" added
-{Volume "inturret"
-	{Cylinder 14.0 14.0}
-	{Bone "turret"}
-	{Position 0.0	0.0	5.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m24.mdl volume "zip1" added
-{Volume "zip1"
-	{Polyhedron "zip1.vol"}
-	{Bone "turret"}
-	{Position 0.0	0.0	0.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m24.mdl volume "highlights_mto" added
-{Volume "highlights_mto"
-	{Box 20.0 30.0 12.0}
-	{Bone "engine"}
-	{Matrix34
-		0.965926	0	0.258819
-		0	1	0
-		-0.258819	0	0.965926
-		-32.0	0.0	8.0
-	}
 }

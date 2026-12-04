@@ -279,15 +279,15 @@
 		9.08219	0.512964	0.232186
 	}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living elefant.mdl volume "gun" replaces the wreck volume of that name
+; 2026-12-03 wreck job 5 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): original wreck volume "gun" back (the living copy of wreck job 4 differed: size, matrix); figure in the wreck def
 {Volume "gun"
-	{Cylinder 2.64236 121.4025}
+	{Cylinder 2.64236 63.4939}
 	{Bone "gun"}
 	{Matrix34
 		0	-1	0
 		0	0	-1
 		1	0	0
-		-20.323517	0.0691595	-0.0135526
+		-8.63076	0.069161	-0.013555
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living elefant.mdl volume "trackleft" replaces the wreck volume of that name
@@ -336,56 +336,11 @@
 		49.2351	0	-13.5207
 	}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living elefant.mdl volume "inbody" added
-{Volume "inbody"
-	{Box 50.0 30.0 16.0}
-	{Bone "body"}
-	{Position -34.0	0.0	-22.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living elefant.mdl volume "inbody1" added
-{Volume "inbody1"
-	{Box 10.0 32.0 20.0}
-	{Bone "body"}
-	{Position 40.0	0.0	-20.0}
-}
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living elefant.mdl volume "engine" added
 {Volume "engine"
 	{Box 42.0 30.0 20.0}
 	{Bone "engine"}
 	{Position -14.0	0.0	9.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living elefant.mdl volume "inventory1" added
-{Volume "inventory1"
-	{Box 19.685 5.90551 19.685}
-	{Bone "body"}
-	{Matrix34
-		1	0	0
-		0	0.882948	-0.469472
-		0	0.469472	0.882948
-		-27.3622	-20.1824	1.99752
-	}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living elefant.mdl volume "inventory2" added
-{Volume "inventory2"
-	{Box 10.0 5.90551 19.685}
-	{Bone "body"}
-	{Matrix34
-		1	0	0
-		0	0.882948	0.469472
-		0	-0.469472	0.882948
-		-54.0	20.1824	1.99752
-	}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living elefant.mdl volume "inventory" added
-{Volume "inventory"
-	{Box 19.685 5.90551 19.685}
-	{Bone "body"}
-	{Matrix34
-		1	0	0
-		0	0.882948	0.469472
-		0	-0.469472	0.882948
-		-27.3622	20.1824	1.99752
-	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living elefant.mdl volume "mantlet" added
 {Volume "mantlet"
@@ -398,38 +353,9 @@
 		9.08219	0.512964	0.232187
 	}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living elefant.mdl volume "ram" added
-{Volume "ram"
-	{Polyhedron "ram.vol"}
-	{Bone "body"}
-	{Position 2.47977	-0.199382	-31.4084}
-}
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living elefant.mdl volume "shield1" added
 {Volume "shield1"
 	{Polyhedron "shield1.vol"}
 	{Bone "body"}
 	{Position 0.0	0.0	0.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living elefant.mdl volume "hole_man" added
-{Volume "hole_man"
-	{Cylinder 6.0 30.0}
-	{Bone "body"}
-	{Matrix34
-		0	0	1
-		0	1	0
-		-1	0	0
-		-8.0	0.0	1.8
-	}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living elefant.mdl volume "incasemate" added
-{Volume "incasemate"
-	{Box 40.0 30.0 28.0}
-	{Bone "body"}
-	{Position -38.0	0.0	-1.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living elefant.mdl volume "highlights_mto" added
-{Volume "highlights_mto"
-	{Box 28.0 54.0 20.0}
-	{Bone "engine"}
-	{Position -5.0	0.0	11.0}
 }

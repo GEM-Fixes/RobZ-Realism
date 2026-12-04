@@ -51,6 +51,8 @@
 	{Volume "engine"
 	}
 	{Volume "gun"
+		{thickness 26	; 2026-12-03 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): barrel figure of the living kv1 gun (barrels job final.tsv, 76mm_zis5, [E] mv mean 37.4 x 0.7 (mean measured, barrels2 scale)); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom), read 0/0/0/0/0/0 after death
+		}
 	}
 	{Volume "mantlet"
 		;{thickness 68	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): wreck takes what the living kv1 reads now (geometry differs, mapped by face direction [I]; rear kept: living 0.1 is an inner face there but this wreck face is outer (64 pct covered)); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
@@ -91,18 +93,9 @@
 			{bottom 34}	; was 0
 		}
 	}
-	{volume "inbody"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
-		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living kv1 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
-		}
-	}
 	{volume "inbody1"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
 		{tags "inbody"}	; living tags of the copied volume, was none
 		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living kv1 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
-		}
-	}
-	{volume "inventory"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
-		{tags "explosive"}	; living tags of the copied volume, was none
-		{thickness 0.1	; 2026-12-03 (owner: "Copy them"): wreck volume = the living kv1 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
 		}
 	}
 	{volume "inventory1"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
@@ -114,10 +107,6 @@
 		{thickness 100.2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living kv1 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
 			{top 34}	; was 0
 			{bottom 34}	; was 0
-		}
-	}
-	{volume "inturret"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
-		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living kv1 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
 		}
 	}
 	{volume "inturret1"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before

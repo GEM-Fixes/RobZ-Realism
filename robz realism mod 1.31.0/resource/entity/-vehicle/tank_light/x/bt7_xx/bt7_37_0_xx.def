@@ -3,9 +3,14 @@
 	{Volume "part2"
 	}
 	{Volume "body1"
-		{thickness 15	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living bt7_37_0 figures (geometry differs, mapped by face direction); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
-			{rear 0.1}	; was 0
-			{bottom 6}	; was 0
+		;{thickness 15	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living bt7_37_0 figures (geometry differs, mapped by face direction); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			;{rear 0.1}	; was 0
+			;{bottom 6}	; was 0
+		;}
+		{thickness 15	; 2026-12-03 (owner: "111.1 fix those"): wreck side checked by geometry against the living bt7_37_0 (first living hull face on the same line of fire, world frame) [I]; was 15/15/15/15/0.1/6 (front/top/left/right/rear/bottom)
+			{top 10}	; was 15
+			{rear 13}	; was 0.1
+			{bottom 6}	; was 6
 		}
 	}
 	{Volume "turret"

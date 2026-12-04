@@ -221,11 +221,11 @@
 	{Bone "body"}
 	{Position -0.0344999	15.7503	-17.4258}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living panhard.mdl volume "gun" replaces the wreck volume of that name; .vol gun.vol copied as gun_live.vol
+; 2026-12-03 wreck job 5 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): original wreck volume "gun" back (the living copy of wreck job 4 differed: .vol gun.vol -> gun_live.vol); figure in the wreck def
 {Volume "gun"
-	{Polyhedron "gun_live.vol"}
+	{Polyhedron "gun.vol"}
 	{Bone "gun"}
-	{Position -0.022132	16.094	1.70928e-005}
+	{Position -0.0221324	16.094	1.84082e-005}
 }
 {Volume "part1"
 	{Box 1.64853 19.1648 6.10181}
@@ -301,32 +301,9 @@
 	{Bone "wheelr2"}
 	{Position 0.150739	-0.130475	3.51276}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living panhard.mdl volume "crew" added
-{Volume "crew"
-	{Polyhedron "crew.vol"}
-	{Bone "body"}
-	{Position -8.10517	-4.38197	-1.51599}
-}
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living panhard.mdl volume "engine" added
 {Volume "engine"
 	{Polyhedron "engine.vol"}
 	{Bone "engine"}
 	{Position 0.15858	-0.0905991	0.461433}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living panhard.mdl volume "inventory" added
-{Volume "inventory"
-	{Polyhedron "inventory.vol"}
-	{Bone "body"}
-	{Position 15.4654	5.47928	-7.93981}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living panhard.mdl volume "ram" added
-{Volume "ram"
-	{Polyhedron "ram.vol"}
-	{Bone "body"}
-	{Matrix34
-		0	1	0
-		-1	0	0
-		0	0	1
-		-0.175679	32.5743	-13.1116
-	}
 }

@@ -454,15 +454,15 @@
 	{Bone "body"}
 	{Position 8.58652	-22.8445	13.7622}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living su76m.mdl volume "gun_rot" replaces the wreck volume of that name; .vol gun_rot.vol copied as gun_rot_live.vol
+; 2026-12-03 wreck job 5 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): original wreck volume "gun_rot" back (the living copy of wreck job 4 differed: .vol gun_rot.vol -> gun_rot_live.vol); figure in the wreck def
 {Volume "gun_rot"
-	{Polyhedron "gun_rot_live.vol"}
+	{Polyhedron "gun_rot.vol"}
 	{Bone "gun_rot"}
 	{Matrix34
-		0.999998	-0.00181436	0
+		0.999998	-0.00181434	0
 		0	0	-1
-		0.00181436	0.999998	0
-		14.3803	-1.84375	0.174002
+		0.0018144	0.999998	0
+		14.3803	-1.84374	0.174002
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living su76m.mdl volume "gun" replaces the wreck volume of that name

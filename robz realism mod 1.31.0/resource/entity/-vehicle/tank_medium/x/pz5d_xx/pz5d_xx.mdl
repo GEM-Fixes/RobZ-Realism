@@ -298,15 +298,15 @@
 	{Bone "engine"}
 	{Position -0.0373077	0.00530624	-8.504}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living pz5d.mdl volume "gun" replaces the wreck volume of that name
+; 2026-12-03 wreck job 5 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): original wreck volume "gun" back (the living copy of wreck job 4 differed: bone gun -> gun_rot, matrix); figure in the wreck def
 {Volume "gun"
 	{Cylinder 1.99831 79.8088}
-	{Bone "gun_rot"}
+	{Bone "gun"}
 	{Matrix34
-		0	0	-1
 		0	1	0
+		0	0	1
 		1	0	0
-		45.6416	-0.115415	0
+		2.34468	1.00214e-005	-0.115413
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living pz5d.mdl volume "mantlet" replaces the wreck volume of that name; .vol mantlet.vol copied as mantlet_live.vol
@@ -483,26 +483,4 @@
 	{Polyhedron "turret2_live.vol"}
 	{Bone "turret"}
 	{Position 23.2774	0.0384271	-0.72657}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living pz5d.mdl volume "crew" added
-{Volume "crew"
-	{Box 29.7938 23.3434 12.0458}
-	{Bone "body"}
-	{Matrix34
-		1	0	0
-		0	1	0
-		0	0	1
-		1.99827	-5.53369	-0.346939
-	}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living pz5d.mdl volume "inventory" added
-{Volume "inventory"
-	{Box 14.3604 6.62486 8.21523}
-	{Bone "body"}
-	{Matrix34
-		1	0	0
-		0	1	0
-		0	0	1
-		-4.18318	-13.0171	-0.846007
-	}
 }

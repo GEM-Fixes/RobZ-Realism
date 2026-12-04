@@ -1,4 +1,12 @@
 ; same as the other 4 defs here; body in 155mm_mle1917_body.inc
 {game_entity
 	(include "155mm_mle1917_body.inc")
+	{volume "gun"	; 2026-12-03 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): block added, the wreck read 0/0/0/0/0/0 here after death
+		{thickness 50	; 2026-12-03 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): barrel figure of the living 155mm_mle1917 gun (barrels job final.tsv, 155mm_c17s, [E] how mean 70.8 x 0.7 (mean measured, barrels2 scale)); was none in this def
+		}
+	}
+	{volume "gun_rot"	; 2026-12-03 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): block added, the wreck read 0/0/0/0/0/0 here after death
+		{thickness 7	; 2026-12-03 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): barrel figure of the living 155mm_mle1917 gun_rot (barrels job final.tsv, 155mm_c17s, cradle/mount 7 (owner 119.2)); was none in this def
+		}
+	}
 }

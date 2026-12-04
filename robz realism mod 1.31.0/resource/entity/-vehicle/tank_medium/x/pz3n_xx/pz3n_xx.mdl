@@ -316,15 +316,15 @@
 	{Bone "body"}
 	{Position 0.0	0.0	0.0}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living pz3n.mdl volume "gun" replaces the wreck volume of that name
+; 2026-12-03 wreck job 5 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): original wreck volume "gun" back (the living copy of wreck job 4 differed: size, matrix); figure in the wreck def
 {Volume "gun"
-	{Cylinder 1.06493 26.065}
+	{Cylinder 1.06493 16.065}
 	{Bone "gun"}
 	{Matrix34
 		0	1	0
 		0	0	1
 		1	0	0
-		-10.65309	0.0307404	-0.0226463
+		-5.65309	0.03074	-0.0226423
 	}
 }
 {Volume "mantled"
@@ -472,35 +472,11 @@
 	{Bone "body"}
 	{Position 0.0	0.0	0.0}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living pz3n.mdl volume "inbody" added
-{Volume "inbody"
-	{Box 36.0 34.0 18.0}
-	{Bone "body"}
-	{Position 11.0	-0.174	1.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living pz3n.mdl volume "inbody1" added
-{Volume "inbody1"
-	{Box 9.0 34.0 11.0}
-	{Bone "body"}
-	{Position 33.0	-0.174	-2.5}
-}
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living pz3n.mdl volume "engine" added
 {Volume "engine"
 	{Box 26.0 34.0 18.6}
 	{Bone "engine"}
 	{Position 2.0	0.0	0.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living pz3n.mdl volume "inventory1" added
-{Volume "inventory1"
-	{Box 10.0 11.0 14.0}
-	{Bone "body"}
-	{Position -7.0	-11.174	-1.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living pz3n.mdl volume "inventory" added
-{Volume "inventory"
-	{Box 10.0 11.0 14.0}
-	{Bone "body"}
-	{Position -7.0	10.826	-1.0}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living pz3n.mdl volume "mantlet" added; .vol mantled.vol copied as mantled_live.vol
 {Volume "mantlet"
@@ -535,30 +511,6 @@
 	{Box 2.0 22.0 7.0}
 	{Bone "turret"}
 	{Position 18.0	0.0	7.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living pz3n.mdl volume "hole_man" added
-{Volume "hole_man"
-	{Box 20.0 20.0 6.0}
-	{Bone "turret"}
-	{Position 13.0	0.0	7.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living pz3n.mdl volume "inturret" added
-{Volume "inturret"
-	{Cylinder 11.0 14.0}
-	{Bone "turret"}
-	{Position -3.0	0.0	4.5}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living pz3n.mdl volume "zip1" added
-{Volume "zip1"
-	{Polyhedron "zip1.vol"}
-	{Bone "turret"}
-	{Position 0.0	0.0	0.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living pz3n.mdl volume "highlights_mto" added
-{Volume "highlights_mto"
-	{Box 26.0 34.0 18.0}
-	{Bone "engine"}
-	{Position 0.0	0.0	3.0}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living pz3n.mdl volume "cupola" added
 {Volume "cupola"

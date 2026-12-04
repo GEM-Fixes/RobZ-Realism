@@ -127,7 +127,9 @@
 		{thickness 8}
 	}
 	{volume "gun"	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): block added, the wreck read 0/0/0/0/0/0 here
-		{thickness 10	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): wreck takes what the living m16 reads now (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		;{thickness 10	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): wreck takes what the living m16 reads now (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		;}
+		{thickness 11	; 2026-12-03 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): barrel figure of the living m16 Gun (barrels job final.tsv, browning_x4, [E] hmg mean 15.1 x 0.7 (mean measured, barrels2 scale)); was 10/10/10/10/10/10 (front/top/left/right/rear/bottom), read 10/10/10/10/10/10 after death
 		}
 	}
 	{volume "turret"	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): block added, the wreck read 0/0/0/0/0/0 here
@@ -138,17 +140,8 @@
 		{thickness 6.35	; 2026-12-03 (owner: "Copy them"): wreck volume = the living m16 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
 		}
 	}
-	{volume "inbody"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
-		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living m16 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
-		}
-	}
 	{volume "inbody1"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
 		{tags "inbody"}	; living tags of the copied volume, was none
-		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living m16 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
-		}
-	}
-	{volume "inventory"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
-		{tags "explosive"}	; living tags of the copied volume, was none
 		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living m16 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
 		}
 	}

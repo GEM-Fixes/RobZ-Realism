@@ -28,6 +28,8 @@
 		}
 	}
 	{Volume "gun"
+		{thickness 33	; 2026-12-03 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): barrel figure of the living pz4h_ger2 gun (barrels job final.tsv, 75mm_kwk40, [E] hv mean 47.3 x 0.7 (mean measured, barrels2 scale)); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom), read 0/0/0/0/0/0 after death
+		}
 	}
 	{Volume "mantled"
 	}
@@ -66,26 +68,12 @@
 			{bottom 22}	; was 0
 		}
 	}
-	{volume "inbody"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
-		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living pz4h_ger2 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
-		}
-	}
 	{volume "inbody1"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
 		{tags "inbody"}	; living tags of the copied volume, was none
 		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living pz4h_ger2 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
 		}
 	}
-	{volume "inventory1"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
-		{tags "explosive"}	; living tags of the copied volume, was none
-		{thickness 0.1	; 2026-12-03 (owner: "Copy them"): wreck volume = the living pz4h_ger2 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
-		}
-	}
 	{volume "inventory2"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
-		{tags "explosive"}	; living tags of the copied volume, was none
-		{thickness 0.1	; 2026-12-03 (owner: "Copy them"): wreck volume = the living pz4h_ger2 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
-		}
-	}
-	{volume "inventory"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
 		{tags "explosive"}	; living tags of the copied volume, was none
 		{thickness 0.1	; 2026-12-03 (owner: "Copy them"): wreck volume = the living pz4h_ger2 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
 		}
@@ -106,10 +94,6 @@
 			{front 50}	; was 50
 			{top 16}	; was 0
 			{bottom 10}	; was 0
-		}
-	}
-	{volume "inturret"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
-		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living pz4h_ger2 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
 		}
 	}
 	{volume "zip1"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before

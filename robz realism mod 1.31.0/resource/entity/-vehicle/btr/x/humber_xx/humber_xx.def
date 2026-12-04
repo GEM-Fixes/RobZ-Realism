@@ -21,21 +21,16 @@
 			{bottom 0.1}	; was 16
 		}
 	}
-	{volume "Crew"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
-		{thickness 1	; 2026-12-03 (owner: "Copy them"): wreck volume = the living humber volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
-		}
-	}
 	{volume "engine"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
 		{thickness 15	; 2026-12-03 (owner: "Copy them"): wreck volume = the living humber volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
 		}
 	}
-	{volume "inventory"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
-		{tags "explosive"}	; living tags of the copied volume, was none
-		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living humber volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
-		}
-	}
 	{volume "Gun"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
 		{thickness 20	; 2026-12-03 (owner: "Copy them"): wreck volume = the living humber volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "Gun"	; 2026-12-03 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): block added, the wreck read 20/20/20/20/20/20 here after death
+		{thickness 12	; 2026-12-03 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): barrel figure of the living humber Gun (barrels job final.tsv, 15mm_besa, [E] hmg mean 17.8 x 0.7 (mean measured, barrels2 scale)); was none in this def
 		}
 	}
 }

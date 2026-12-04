@@ -296,15 +296,15 @@
 		-35.4085	0.169487	4.84326
 	}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m3grant.mdl volume "gun2_rot" replaces the wreck volume of that name; .vol gun2_rot.vol copied as gun2_rot_live.vol
+; 2026-12-03 wreck job 5 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): original wreck volume "gun2_rot" back (the living copy of wreck job 4 differed: .vol gun2_rot.vol -> gun2_rot_live.vol); figure in the wreck def
 {Volume "gun2_rot"
-	{Polyhedron "gun2_rot_live.vol"}
+	{Polyhedron "gun2_rot.vol"}
 	{Bone "gun_rot2"}
 	{Matrix34
 		1	0	0
 		0	0.999997	-0.00226116
 		0	0.00226116	0.999997
-		1.64686	-0.480043	-2.21599
+		1.64686	-0.480045	-2.21599
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living m3grant.mdl volume "gun2" replaces the wreck volume of that name

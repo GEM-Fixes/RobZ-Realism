@@ -266,15 +266,15 @@
 	{Bone "body"}
 	{Position 0.0	0.0	0.0}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living zis30.mdl volume "gun" replaces the wreck volume of that name
+; 2026-12-03 wreck job 5 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): original wreck volume "gun" back (the living copy of wreck job 4 differed: size, matrix); figure in the wreck def
 {Volume "gun"
-	{Cylinder 1.73245 81.7293}
+	{Cylinder 1.73245 44.1338}
 	{Bone "gun_rot"}
 	{Matrix34
 		0	1	0
 		0	0	1
 		1	0	0
-		28.3932	2.11543	0.354991
+		9.59541	2.11544	0.354999
 	}
 }
 {Volume "part1"
@@ -363,18 +363,6 @@
 	{Bone "body"}
 	{Position -11.5	0.0	14.9}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living zis30.mdl volume "inbody" added
-{Volume "inbody"
-	{Box 10.8426 20.0 19.0}
-	{Bone "body"}
-	{Position 10.6831	0.0	16.5}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living zis30.mdl volume "inbody1" added
-{Volume "inbody1"
-	{Box 6.0 20.0 10.0}
-	{Bone "body"}
-	{Position 18.5	0.0	12.0}
-}
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living zis30.mdl volume "engine" added; bone engine missing on the wreck, re-hung on body via engine (matrix composed from the living rest pose)
 {Volume "engine"
     {Box 14.0 12.0 12.0}
@@ -386,35 +374,6 @@
         -19.5161 0.084829 14.399
     }
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living zis30.mdl volume "hole_bod" added
-{Volume "hole_bod"
-	{Polyhedron "hole_bod.vol"}
-	{Bone "body"}
-	{Position 0.0	0.0	0.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living zis30.mdl volume "inventory" added
-{Volume "inventory"
-	{Box 16.0 8.0 5.8}
-	{Bone "body"}
-	{Position -4.0	8.0	23.8}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living zis30.mdl volume "inventory1" added
-{Volume "inventory1"
-	{Box 16.0 8.0 5.8}
-	{Bone "body"}
-	{Position -4.0	-8.0	23.8}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living zis30.mdl volume "ram" added
-{Volume "ram"
-	{Polyhedron "ram.vol"}
-	{Bone "basis"}
-	{Matrix34
-		0.92957	0	0.368645
-		0	1	0
-		-0.368645	0	0.92957
-		3.8673	0	-0.887238
-	}
-}
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living zis30.mdl volume "shield" added
 {Volume "shield"
 	{Box 1.15866 30.9234 18.5985}
@@ -425,22 +384,4 @@
 		-0.429435	0	0.903098
 		-0.0105822	0.303837	9.43291
 	}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living zis30.mdl volume "inturret" added
-{Volume "inturret"
-	{Box 7.0 6.0 5.0}
-	{Bone "turret"}
-	{Position -3.0	0.0	4.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living zis30.mdl volume "zip1" added
-{Volume "zip1"
-	{Polyhedron "zip1.vol"}
-	{Bone "body"}
-	{Position 0.0	0.0	0.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living zis30.mdl volume "zip2" added
-{Volume "zip2"
-	{Polyhedron "zip2.vol"}
-	{Bone "body"}
-	{Position 0.0	0.0	0.0}
 }

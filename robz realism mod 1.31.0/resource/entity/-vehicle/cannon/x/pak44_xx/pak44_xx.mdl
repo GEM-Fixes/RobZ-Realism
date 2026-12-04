@@ -307,15 +307,15 @@
 		12.8617	-1.14055	-0.0457129
 	}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living pak44.mdl volume "gun" replaces the wreck volume of that name; .vol gun.vol copied as gun_live.vol
+; 2026-12-03 wreck job 5 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): original wreck volume "gun" back (the living copy of wreck job 4 differed: .vol gun.vol -> gun_live.vol); figure in the wreck def
 {Volume "gun"
-	{Polyhedron "gun_live.vol"}
+	{Polyhedron "gun.vol"}
 	{Bone "gun"}
 	{Matrix34
-		-1	0	-2.01909e-005
+		-1	0	-2.01915e-005
 		0	0.999999	0.00121203
-		2.01905e-005	0.00121203	-0.999999
-		-0.0742247	-0.0838108	-7.82122
+		2.01901e-005	0.00121203	-0.999999
+		-0.0742247	-0.0838127	-7.82122
 	}
 }
 {Volume "part1"

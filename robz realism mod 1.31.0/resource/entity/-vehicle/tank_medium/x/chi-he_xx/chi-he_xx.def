@@ -40,6 +40,8 @@
 	{Volume "engine"
 	}
 	{Volume "gun1"
+		{thickness 24	; 2026-12-03 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): barrel figure of the living chi-he gun1 (barrels job final.tsv, 47mm_type1, [E] small mean 34.7 x 0.7 (mean measured, barrels2 scale)); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom), read 0/0/0/0/0/0 after death
+		}
 	}
 	{Volume "gun2"
 	}
@@ -65,10 +67,6 @@
 		{thickness 12	; 2026-12-03 (owner: "Copy them"): wreck volume = the living chi-he volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
 		}
 	}
-	{volume "inbody"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
-		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living chi-he volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
-		}
-	}
 	{volume "inbody1"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
 		{tags "inbody"}	; living tags of the copied volume, was none
 		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living chi-he volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
@@ -76,12 +74,9 @@
 	}
 	{volume "gun"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 25/25/25/25/25/25 before
 		{tags "no_target"}	; living tags of the copied volume, was none
-		{thickness 25	; 2026-12-03 (owner: "Copy them"): wreck volume = the living chi-he volume (same shape), takes what the living reads now; was 25/25/25/25/25/25 (front/top/left/right/rear/bottom)
-		}
-	}
-	{volume "inventory1"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
-		{tags "explosive"}	; living tags of the copied volume, was none
-		{thickness 0.1	; 2026-12-03 (owner: "Copy them"): wreck volume = the living chi-he volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		;{thickness 25	; 2026-12-03 (owner: "Copy them"): wreck volume = the living chi-he volume (same shape), takes what the living reads now; was 25/25/25/25/25/25 (front/top/left/right/rear/bottom)
+		;}
+		{thickness 24	; 2026-12-03 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): barrel figure of the living chi-he gun (barrels job final.tsv, 47mm_type1, [E] small mean 34.7 x 0.7 (mean measured, barrels2 scale)); was 25/25/25/25/25/25 (front/top/left/right/rear/bottom), read 25/25/25/25/25/25 after death
 		}
 	}
 	{volume "inventory2"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
@@ -102,10 +97,6 @@
 			{front 25}	; was 0
 			{left 25}	; was 0
 			{right 25}	; was 0
-		}
-	}
-	{volume "inturret"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
-		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living chi-he volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
 		}
 	}
 }

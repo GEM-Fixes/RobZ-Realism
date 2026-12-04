@@ -8,10 +8,15 @@
 		}
 	}
 	{Volume "body2"
-		{thickness 90	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living isu152_guard figures (geometry differs, mapped by face direction; rear = the living class area figure); was 0/0/0/0/60/0 (front/top/left/right/rear/bottom)
-			{top 30}	; was 0
+		;{thickness 90	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living isu152_guard figures (geometry differs, mapped by face direction; rear = the living class area figure); was 0/0/0/0/60/0 (front/top/left/right/rear/bottom)
+			;{top 30}	; was 0
+			;{rear 60}	; was 60
+			;{bottom 30}	; was 0
+		;}
+		{thickness 90	; 2026-12-03 (owner: "111.1 fix those"): wreck side checked by geometry against the living isu152_guard (first living hull face on the same line of fire, world frame) [I]; was 90/30/90/90/60/30 (front/top/left/right/rear/bottom)
+			{top 30}	; was 30
 			{rear 60}	; was 60
-			{bottom 30}	; was 0
+			{bottom 20}	; was 30
 		}
 	}
 	{Volume "body3"

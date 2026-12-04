@@ -397,9 +397,9 @@
 	{Bone "engine"}
 	{Position -34.2441	-0.0980939	2.65946}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz234_4.mdl volume "gun" replaces the wreck volume of that name; .vol gun.vol copied as gun_live.vol
+; 2026-12-03 wreck job 5 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): original wreck volume "gun" back (the living copy of wreck job 4 differed: .vol gun.vol -> gun_live.vol); figure in the wreck def
 {Volume "gun"
-	{Polyhedron "gun_live.vol"}
+	{Polyhedron "gun.vol"}
 	{Bone "gun"}
 	{Matrix34
 		0	1	0

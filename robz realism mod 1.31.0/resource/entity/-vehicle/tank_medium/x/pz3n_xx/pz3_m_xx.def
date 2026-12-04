@@ -29,6 +29,8 @@
 		}
 	}
 	{Volume "gun"
+		{thickness 26	; 2026-12-03 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): barrel figure of the living pz3_m gun (barrels job final.tsv, 50mm_kwk39, [E] small mean 37.0 x 0.7 (mean measured, barrels2 scale)); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom), read 0/0/0/0/0/0 after death
+		}
 	}
 	{Volume "mantled"
 		{thickness 30	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living pz3_m figures (geometry differs, slots agree); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
@@ -71,10 +73,6 @@
 		{tags "turret"}	; living tags of the copied volume, was none
 		{thickness 50	; 2026-12-03 (owner: "Copy them"): wreck volume = the living pz3_m volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
 			{top 10}	; was 0
-		}
-	}
-	{volume "zip1"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
-		{thickness 5	; 2026-12-03 (owner: "Copy them"): wreck volume = the living pz3_m volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
 		}
 	}
 }

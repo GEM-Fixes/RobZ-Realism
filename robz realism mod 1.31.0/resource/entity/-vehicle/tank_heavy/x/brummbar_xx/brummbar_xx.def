@@ -103,10 +103,6 @@
 			{bottom 0.1}	; was 0
 		}
 	}
-	{volume "inbody"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
-		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living brummbar volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
-		}
-	}
 	{volume "inbody1"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
 		{tags "inbody"}	; living tags of the copied volume, was none
 		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living brummbar volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
@@ -114,20 +110,12 @@
 	}
 	{volume "gun"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 30/30/30/30/30/30 before
 		{tags "no_target"}	; living tags of the copied volume, was none
-		{thickness 30	; 2026-12-03 (owner: "Copy them"): wreck volume = the living brummbar volume (same shape), takes what the living reads now; was 30/30/30/30/30/30 (front/top/left/right/rear/bottom)
-		}
-	}
-	{volume "inventory1"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
-		{tags "explosive"}	; living tags of the copied volume, was none
-		{thickness 0.1	; 2026-12-03 (owner: "Copy them"): wreck volume = the living brummbar volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		;{thickness 30	; 2026-12-03 (owner: "Copy them"): wreck volume = the living brummbar volume (same shape), takes what the living reads now; was 30/30/30/30/30/30 (front/top/left/right/rear/bottom)
+		;}
+		{thickness 48	; 2026-12-03 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): barrel figure of the living brummbar gun (barrels job final.tsv, 150mm_stuh43, [E] how mean 68.5 x 0.7 (mean measured, barrels2 scale)); was 30/30/30/30/30/30 (front/top/left/right/rear/bottom), read 30/30/30/30/30/30 after death
 		}
 	}
 	{volume "inventory2"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
-		{tags "explosive"}	; living tags of the copied volume, was none
-		{thickness 0.1	; 2026-12-03 (owner: "Copy them"): wreck volume = the living brummbar volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
-		}
-	}
-	{volume "inventory"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
 		{tags "explosive"}	; living tags of the copied volume, was none
 		{thickness 0.1	; 2026-12-03 (owner: "Copy them"): wreck volume = the living brummbar volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
 		}
@@ -146,10 +134,6 @@
 	{volume "trackright"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 30/30/30/30/30/30 before
 		{tags "mover track"}	; living tags of the copied volume, was none
 		{thickness 30	; 2026-12-03 (owner: "Copy them"): wreck volume = the living brummbar volume (same shape), takes what the living reads now; was 30/30/30/30/30/30 (front/top/left/right/rear/bottom)
-		}
-	}
-	{volume "incasemate"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
-		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living brummbar volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
 		}
 	}
 	{volume "detail1"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before

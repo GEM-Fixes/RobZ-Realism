@@ -282,15 +282,15 @@
 	{Bone "engine"}
 	{Position 8.0	0.0	-14.0}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living pz5g.mdl volume "gun" replaces the wreck volume of that name
+; 2026-12-03 wreck job 5 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): original wreck volume "gun" back (the living copy of wreck job 4 differed: bone gun -> gun_rot, matrix); figure in the wreck def
 {Volume "gun"
 	{Cylinder 1.99831 79.8088}
-	{Bone "gun_rot"}
+	{Bone "gun"}
 	{Matrix34
-		0	0	-1
 		0	1	0
+		0	0	1
 		1	0	0
-		45.6416	-0.115415	0
+		2.34468	1.00214e-005	-0.115413
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living pz5g.mdl volume "mantlet" replaces the wreck volume of that name; .vol mantlet.vol copied as mantlet_live.vol
@@ -467,48 +467,6 @@
 	{Polyhedron "turret2_live.vol"}
 	{Bone "turret"}
 	{Position 23.2774	0.0384271	-0.72657}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living pz5g.mdl volume "inbody" added
-{Volume "inbody"
-	{Box 54.0 30.0 21.0}
-	{Bone "body"}
-	{Position 12.0	0.0	1.5}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living pz5g.mdl volume "inbody1" added
-{Volume "inbody1"
-	{Box 11.0 30.0 16.0}
-	{Bone "body"}
-	{Position 44.0	0.0	-1.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living pz5g.mdl volume "inventory1" added
-{Volume "inventory1"
-	{Polyhedron "inventory1.vol"}
-	{Bone "body"}
-	{Position 0.0	0.0	0.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living pz5g.mdl volume "inventory" added
-{Volume "inventory"
-	{Polyhedron "inventory.vol"}
-	{Bone "body"}
-	{Position 0.0	0.0	0.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living pz5g.mdl volume "hole_man" added
-{Volume "hole_man"
-	{Box 22.0 21.0 9.0}
-	{Bone "turret"}
-	{Position 19.0	-1.4	5.4}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living pz5g.mdl volume "inturret" added
-{Volume "inturret"
-	{Box 24.0 26.0 16.0}
-	{Bone "turret"}
-	{Position 0.0	0.0	4.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living pz5g.mdl volume "highlights_mto" added
-{Volume "highlights_mto"
-	{Box 28.0 42.0 17.0}
-	{Bone "engine"}
-	{Position 6.0	0.0	-10.0}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living pz5g.mdl volume "cupola" added
 {Volume "cupola"

@@ -330,20 +330,14 @@
 		-0.143969	-0.168152	3.84007
 	}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living gaz-aaa_4m.mdl volume "body_gun" replaces the wreck volume of that name
+; 2026-12-03 wreck job 5 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): original wreck volume "body_gun" back (the living copy of wreck job 4 differed: shape box -> cylinder, matrix); figure in the wreck def
 {Volume "body_gun"
-	{Cylinder 8.36614 19.685}
+	{Box 43.2976 21.9839 19.685}
 	{Bone "body_gun"}
-	{Position 0.0368805	0.0842423	9.83095}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living gaz-aaa_4m.mdl volume "inventory" added
-{Volume "inventory"
-	{Polyhedron "inventory.vol"}
-	{Bone "bodyback"}
 	{Matrix34
+		-0.145731	0	-0.989324
+		-0.989324	0	0.145731
 		0	1	0
-		-1	0	0
-		0	0	1
-		-0.157761	-2.81964	1.24293
+		1.35121	-1.02584	19.1027
 	}
 }

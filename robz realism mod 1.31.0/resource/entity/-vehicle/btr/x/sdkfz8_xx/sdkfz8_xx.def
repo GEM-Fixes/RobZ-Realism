@@ -60,7 +60,9 @@
 		}
 	}
 	{volume "gun"	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): block added, the wreck read 0/0/0/0/0/0 here
-		{thickness 10	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): wreck takes what the living sdkfz8 reads now (geometry differs, slots agree); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		;{thickness 10	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): wreck takes what the living sdkfz8 reads now (geometry differs, slots agree); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		;}
+		{thickness 39	; 2026-12-03 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): barrel figure of the living sdkfz8 Gun (barrels job final.tsv, 88mm_flak37, [E] hv mean 55.5 x 0.7 (mean measured, barrels2 scale)); was 10/10/10/10/10/10 (front/top/left/right/rear/bottom), read 10/10/10/10/10/10 after death
 		}
 	}
 	{volume "inventory"	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): block added, the wreck read 0/0/0/0/0/0 here
@@ -80,10 +82,6 @@
 		{thickness 8	; 2026-12-03 (owner: "Copy them"): wreck volume = the living sdkfz8 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
 			{top 6}	; was 0
 			{bottom 6}	; was 0
-		}
-	}
-	{volume "inbody"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
-		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living sdkfz8 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
 		}
 	}
 	{volume "inbody1"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
@@ -108,10 +106,6 @@
 	}
 	{volume "turret"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
 		{thickness 10	; 2026-12-03 (owner: "Copy them"): wreck volume = the living sdkfz8 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
-		}
-	}
-	{volume "inturret"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
-		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living sdkfz8 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
 		}
 	}
 }

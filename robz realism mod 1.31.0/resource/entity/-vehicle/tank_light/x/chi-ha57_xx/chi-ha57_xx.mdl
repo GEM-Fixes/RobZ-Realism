@@ -277,11 +277,11 @@
 	{Bone "engine"}
 	{Position -3.39635	-0.245809	1.67441}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living chi-ha57.mdl volume "gun1" replaces the wreck volume of that name
+; 2026-12-03 wreck job 5 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): original wreck volume "gun1" back (the living copy of wreck job 4 differed: matrix); figure in the wreck def
 {Volume "gun1"
 	{Box 9.67588 1.84835 1.71921}
 	{Bone "gun_rot"}
-	{Position 4.80645	-0.878311	0.88107}
+	{Position 4.67015	-1.04268	0.881071}
 }
 {Volume "gun2"
 	{Cylinder 0.925408 16.103}
@@ -398,18 +398,6 @@
 	{Bone "body"}
 	{Position 0.0	0.0	0.0}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living chi-ha57.mdl volume "inbody" added
-{Volume "inbody"
-	{Box 27.0 26.0 18.0}
-	{Bone "body"}
-	{Position 1.0	0.0	3.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living chi-ha57.mdl volume "inbody1" added
-{Volume "inbody1"
-	{Box 10.0 26.0 11.0}
-	{Bone "body"}
-	{Position 19.0	0.0	-1.0}
-}
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living chi-ha57.mdl volume "engine" added
 {Volume "engine"
 	{Box 32.0 26.0 15.0}
@@ -427,62 +415,15 @@
 		7.35413	0.661239	0.864555
 	}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living chi-ha57.mdl volume "hole_man" added
-{Volume "hole_man"
-	{Box 20.0 5.8 5.4}
-	{Bone "turret"}
-	{Position 8.0	0.3	-3.3}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living chi-ha57.mdl volume "inventory1" added
-{Volume "inventory1"
-	{Box 7.0 6.0 5.0}
-	{Bone "body"}
-	{Position 15.0	0	0.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living chi-ha57.mdl volume "inventory2" added
-{Volume "inventory2"
-	{Box 20.0 3.0 7.0}
-	{Bone "body"}
-	{Position -2.0	11.5	-2.5}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living chi-ha57.mdl volume "inventory" added
-{Volume "inventory"
-	{Box 20.0 6.0 7.0}
-	{Bone "body"}
-	{Position -2.0	-10.0	-2.5}
-}
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living chi-ha57.mdl volume "mantlet" added
 {Volume "mantlet"
 	{Polyhedron "mantlet.vol"}
 	{Bone "turret"}
 	{Position 0.0	0.0	0.0}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living chi-ha57.mdl volume "ram" added
-{Volume "ram"
-	{Polyhedron "ram.vol"}
-	{Bone "body"}
-	{Position -5.99158	-0.0284414	-16.3884}
-}
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living chi-ha57.mdl volume "turret" added
 {Volume "turret"
 	{Polyhedron "turret.vol"}
 	{Bone "turret"}
 	{Position 0.0	0.0	0.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living chi-ha57.mdl volume "inturret" added
-{Volume "inturret"
-	{Cylinder 10.0 10.0}
-	{Bone "turret"}
-	{Position -1.0	0.0	-5.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living chi-ha57.mdl volume "highlights_mto" added
-{Volume "highlights_mto"
-	{Box 30.0 26.0 16.0}
-	{Bone "engine"}
-	{Matrix34
-		0.997564	0	0.0697565
-		0	1	0
-		-0.0697565	0	0.997564
-		0.0	0.0	-3.5
-	}
 }

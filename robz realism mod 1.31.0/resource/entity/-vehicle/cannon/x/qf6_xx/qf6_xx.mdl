@@ -102,9 +102,9 @@
 	{Bone "body"}
 	{Position 0.0	0.0	0.0}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living qf6.mdl volume "gun_rot" replaces the wreck volume of that name; .vol gun_rot.vol copied as gun_rot_live.vol
+; 2026-12-03 wreck job 5 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): original wreck volume "gun_rot" back (the living copy of wreck job 4 differed: .vol gun_rot.vol -> gun_rot_live.vol); figure in the wreck def
 {Volume "gun_rot"
-	{Polyhedron "gun_rot_live.vol"}
+	{Polyhedron "gun_rot.vol"}
 	{Bone "gun_rot"}
 	{Matrix34
 		0	0	-1
@@ -185,10 +185,4 @@
 		0	0	1
 		7.28412	-2.68028	-3.6627
 	}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living qf6.mdl volume "turret_repair" added
-{Volume "turret_repair"
-	{Box 10.0 23.0 9.0}
-	{Bone "turret"}
-	{Position -6.0	0.0	6.0}
 }

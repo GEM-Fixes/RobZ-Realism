@@ -8,15 +8,25 @@
 	{Volume "body"
 	}
 	{Volume "gun_rot2"
+		{thickness 7	; 2026-12-03 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): barrel figure of the living oerlikon gun_rot2 (barrels job final.tsv, 20mm_oerlikon, cradle/mount 7 (owner 119.2)); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom), read 0/0/0/0/0/0 after death
+		}
 	}
 	{Volume "gun_rot3"
+		{thickness 7	; 2026-12-03 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): barrel figure of the living oerlikon gun_rot3 (barrels job final.tsv, 20mm_oerlikon, cradle/mount 7 (owner 119.2)); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom), read 0/0/0/0/0/0 after death
+		}
 	}
 	{Volume "gun_rot4"
+		{thickness 7	; 2026-12-03 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): barrel figure of the living oerlikon gun_rot4 (barrels job final.tsv, 20mm_oerlikon, cradle/mount 7 (owner 119.2)); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom), read 0/0/0/0/0/0 after death
+		}
 	}
 	{Volume "gun_rot5"
+		{thickness 7	; 2026-12-03 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): barrel figure of the living oerlikon gun_rot5 (barrels job final.tsv, 20mm_oerlikon, cradle/mount 7 (owner 119.2)); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom), read 0/0/0/0/0/0 after death
+		}
 		{tags "gun"}	; 2026-12-03 (owner: "Copy them"): living tags of the copied volume, was none
 	}
 	{Volume "gun_rot7"
+		{thickness 7	; 2026-12-03 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): barrel figure of the living oerlikon gun_rot7 (barrels job final.tsv, 20mm_oerlikon, cradle/mount 7 (owner 119.2)); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom), read 0/0/0/0/0/0 after death
+		}
 	}
 	{Volume "part1_1"
 	}
@@ -52,16 +62,24 @@
 	}
 	{volume "gun_rot1"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 15/15/15/15/15/15 before
 		{tags "gun"}	; living tags of the copied volume, was none
-		{thickness 15	; 2026-12-03 (owner: "Copy them"): wreck volume = the living oerlikon volume (same shape), takes what the living reads now; was 15/15/15/15/15/15 (front/top/left/right/rear/bottom)
+		;{thickness 15	; 2026-12-03 (owner: "Copy them"): wreck volume = the living oerlikon volume (same shape), takes what the living reads now; was 15/15/15/15/15/15 (front/top/left/right/rear/bottom)
+		;}
+		{thickness 7	; 2026-12-03 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): barrel figure of the living oerlikon gun_rot1 (barrels job final.tsv, 20mm_oerlikon, cradle/mount 7 (owner 119.2)); was 15/15/15/15/15/15 (front/top/left/right/rear/bottom), read 15/15/15/15/15/15 after death
 		}
 	}
 	{volume "gun_rot"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 15/15/15/15/15/15 before
 		{tags "gun"}	; living tags of the copied volume, was none
-		{thickness 15	; 2026-12-03 (owner: "Copy them"): wreck volume = the living oerlikon volume (same shape), takes what the living reads now; was 15/15/15/15/15/15 (front/top/left/right/rear/bottom)
+		;{thickness 15	; 2026-12-03 (owner: "Copy them"): wreck volume = the living oerlikon volume (same shape), takes what the living reads now; was 15/15/15/15/15/15 (front/top/left/right/rear/bottom)
+		;}
+		{thickness 7	; 2026-12-03 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): barrel figure of the living oerlikon gun_rot (barrels job final.tsv, 20mm_oerlikon, cradle/mount 7 (owner 119.2)); was 15/15/15/15/15/15 (front/top/left/right/rear/bottom), read 15/15/15/15/15/15 after death
 		}
 	}
 	{volume "standr1_1"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
 		{thickness 7	; 2026-12-03 (owner: "Copy them"): wreck volume = the living oerlikon volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "gun_rot6"	; 2026-12-03 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): block added, the wreck read 0/0/0/0/0/0 here after death
+		{thickness 7	; 2026-12-03 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): barrel figure of the living oerlikon gun_rot6 (barrels job final.tsv, 20mm_oerlikon, cradle/mount 7 (owner 119.2)); was none in this def
 		}
 	}
 }

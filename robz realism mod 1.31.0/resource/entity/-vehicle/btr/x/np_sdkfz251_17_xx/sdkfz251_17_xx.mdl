@@ -562,15 +562,15 @@
 		40.4005	13.5726	1.09352
 	}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz251_17.mdl volume "gun_rot" replaces the wreck volume of that name; .vol gun_rot.vol copied as gun_rot_live.vol
+; 2026-12-03 wreck job 5 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): original wreck volume "gun_rot" back (the living copy of wreck job 4 differed: .vol gun_rot.vol -> gun_rot_live.vol); figure in the wreck def
 {Volume "gun_rot"
-	{Polyhedron "gun_rot_live.vol"}
+	{Polyhedron "gun_rot.vol"}
 	{Bone "gun_rot"}
 	{Matrix34
-		1	0	-0.000271184
-		0	0.999999	0.00149727
-		0.000271433	-0.00149763	0.999999
-		8.03776	-0.343132	-2.11053
+		1	0	-0.000271264
+		0	0.999999	0.00149728
+		0.000271275	-0.00149763	0.999999
+		8.03776	-0.343136	-2.11053
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz251_17.mdl volume "gun" replaces the wreck volume of that name
@@ -584,9 +584,9 @@
 		-0.0115203	-0.124808	18.9957
 	}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz251_17.mdl volume "mgun_turret" replaces the wreck volume of that name; .vol mgun_turret.vol copied as mgun_turret_live.vol
+; 2026-12-03 wreck job 5 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): original wreck volume "mgun_turret" back (the living copy of wreck job 4 differed: .vol mgun_turret.vol -> mgun_turret_live.vol); figure in the wreck def
 {Volume "mgun_turret"
-	{Polyhedron "mgun_turret_live.vol"}
+	{Polyhedron "mgun_turret.vol"}
 	{Bone "mgun1_turret"}
 	{Matrix34
 		1	0	0
@@ -698,16 +698,5 @@
 		0	0.999999	0.00149727
 		0.000271433	-0.00149763	0.999999
 		-3.76779	-1.29478	-2.11526
-	}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz251_17.mdl volume "ram" added
-{Volume "ram"
-	{Polyhedron "ram.vol"}
-	{Bone "body"}
-	{Matrix34
-		1	0	0
-		0	1	0
-		0	0	1
-		-0.32997	0.055831	-13.9784
 	}
 }

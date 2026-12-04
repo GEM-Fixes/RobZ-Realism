@@ -283,15 +283,15 @@
 	{Bone "engine"}
 	{Position 3.0	0.0	-13.5}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m4a4_firefly.mdl volume "gun" replaces the wreck volume of that name
+; 2026-12-03 wreck job 5 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): original wreck volume "gun" back (the living copy of wreck job 4 differed: size, matrix); figure in the wreck def
 {Volume "gun"
-	{Cylinder 1.79299 87.2554}
+	{Cylinder 1.79299 67.2554}
 	{Bone "gun_rot"}
 	{Matrix34
 		0	0	-1
 		0	1	0
 		1	0	0
-		29.3609	-0.710548	-0.659343
+		39.3609	-0.710545	-0.659351
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living m4a4_firefly.mdl volume "mantlet" replaces the wreck volume of that name; .vol mantlet.vol copied as mantlet_live.vol
@@ -411,36 +411,6 @@
 	{Bone "body"}
 	{Position 0.0	0.0	0.0}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m4a4_firefly.mdl volume "inbody" added
-{Volume "inbody"
-	{Box 44.0 28.0 24.0}
-	{Bone "body"}
-	{Position 10.0	0.0	3.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m4a4_firefly.mdl volume "inbody1" added
-{Volume "inbody1"
-	{Box 9.0 28.0 17.0}
-	{Bone "body"}
-	{Position 36.0	0.0	-0.5}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m4a4_firefly.mdl volume "inventory" added
-{Volume "inventory"
-	{Box 26.0 12.0 10.0}
-	{Bone "body"}
-	{Position 2.0	8.0	-4.5}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m4a4_firefly.mdl volume "inventory1" added
-{Volume "inventory1"
-	{Box 16.0 12.0 10.0}
-	{Bone "body"}
-	{Position -6.0	-8.0	-4.5}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m4a4_firefly.mdl volume "inventory2" added
-{Volume "inventory2"
-	{Box 12.0 10.0 11.8}
-	{Bone "body"}
-	{Position 24.0	19.0	9.4}
-}
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living m4a4_firefly.mdl volume "plate1" added
 {Volume "plate1"
 	{Polyhedron "plate1.vol"}
@@ -458,51 +428,4 @@
 	{Polyhedron "turret.vol"}
 	{Bone "turret"}
 	{Position 0.0	0.0	0.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m4a4_firefly.mdl volume "hole_bod" added
-{Volume "hole_bod"
-	{Box 20.0 30.6 2.0}
-	{Bone "body"}
-	{Position 46.0	0.0	4.2}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m4a4_firefly.mdl volume "hole_bod1" added
-{Volume "hole_bod1"
-	{Polyhedron "hole_bod1.vol"}
-	{Bone "body"}
-	{Position 0.0	0.0	0.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m4a4_firefly.mdl volume "hole_bod2" added
-{Volume "hole_bod2"
-	{Polyhedron "hole_bod2.vol"}
-	{Bone "body"}
-	{Position 0.0	0.0	0.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m4a4_firefly.mdl volume "hole_man" added
-{Volume "hole_man"
-	{Box 20.0 17.0 6.6}
-	{Bone "turret"}
-	{Position 14.0	0.0	0.4}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m4a4_firefly.mdl volume "inturret" added
-{Volume "inturret"
-	{Cylinder 13.6 17.0}
-	{Bone "turret"}
-	{Position -2.8	0.0	-2.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m4a4_firefly.mdl volume "zip1" added
-{Volume "zip1"
-	{Box 10.8 17.6 8.0}
-	{Bone "turret"}
-	{Position -26.7	0.0	0.3}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m4a4_firefly.mdl volume "highlights_mto" added
-{Volume "highlights_mto"
-	{Box 30.0 34.0 20.0}
-	{Bone "engine"}
-	{Matrix34
-		0.990268	0	0.139173
-		0	1	0
-		-0.139173	0	0.990268
-		2.0	0	-9.0
-	}
 }

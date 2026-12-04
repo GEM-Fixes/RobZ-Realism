@@ -380,18 +380,6 @@
 		0	0	0
 	}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living steyr_rso.mdl volume "inbody" added
-{Volume "inbody"
-	{Box 21.0 10.0 15.0}
-	{Bone "cabin"}
-	{Position 0.0	0.0	-9.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living steyr_rso.mdl volume "inbody1" added
-{Volume "inbody1"
-	{Box 4.0 28.0 10.0}
-	{Bone "cabin"}
-	{Position 11.0	0.0	-6.0}
-}
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living steyr_rso.mdl volume "engine" added
 {Volume "engine"
 	{Polyhedron "engine.vol"}
@@ -402,32 +390,4 @@
 		1	0	0
 		-0.0620346	0	0
 	}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living steyr_rso.mdl volume "fuel" added
-{Volume "fuel"
-	{Cylinder 2.38483 17.4331}
-	{Bone "body"}
-	{Matrix34
-		0	-1	0
-		0	0	1
-		-1	0	0
-		0.106783	-42.0114	-0.413825
-	}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living steyr_rso.mdl volume "inventory" added
-{Volume "inventory"
-	{Box 24.648 7.86282 38.4856}
-	{Bone "bodyback"}
-	{Matrix34
-		0	1	0
-		0	0	1
-		1	0	0
-		2.11611	0	6.17058
-	}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living steyr_rso.mdl volume "ram" added
-{Volume "ram"
-	{Polyhedron "ram.vol"}
-	{Bone "body"}
-	{Position 4.20385e-005	0.0542451	-14.5901}
 }

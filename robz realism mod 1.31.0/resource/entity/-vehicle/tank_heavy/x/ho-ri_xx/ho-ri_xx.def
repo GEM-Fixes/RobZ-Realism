@@ -38,8 +38,12 @@
 	{Volume "engine"
 	}
 	{Volume "gun_rot"
+		{thickness 7	; 2026-12-03 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): barrel figure of the living ho-ri gun_rot (barrels job final.tsv, 105mm_type6, cradle/mount 7 (owner 119.2)); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom), read 0/0/0/0/0/0 after death
+		}
 	}
 	{Volume "gun"
+		{thickness 46	; 2026-12-03 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): barrel figure of the living ho-ri gun (barrels job final.tsv, 105mm_type6, [E] hv mean 66.3 x 0.7 (mean measured, barrels2 scale)); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom), read 0/0/0/0/0/0 after death
+		}
 	}
 	{Volume "part1"
 	}
@@ -64,27 +68,14 @@
 			{bottom 0.1}	; was 0
 		}
 	}
-	{volume "inbody"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
-		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living ho-ri volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
-		}
-	}
 	{volume "inbody1"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
 		{tags "inbody"}	; living tags of the copied volume, was none
 		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living ho-ri volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
 		}
 	}
-	{volume "inventory"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
-		{tags "explosive"}	; living tags of the copied volume, was none
-		{thickness 0.1	; 2026-12-03 (owner: "Copy them"): wreck volume = the living ho-ri volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
-		}
-	}
 	{volume "mantlet"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 250/250/250/250/250/250 before
 		{tags "turret"}	; living tags of the copied volume, was none
 		{thickness 250	; 2026-12-03 (owner: "Copy them"): wreck volume = the living ho-ri volume (same shape), takes what the living reads now; was 250/250/250/250/250/250 (front/top/left/right/rear/bottom)
-		}
-	}
-	{volume "incasemate"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
-		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living ho-ri volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
 		}
 	}
 }

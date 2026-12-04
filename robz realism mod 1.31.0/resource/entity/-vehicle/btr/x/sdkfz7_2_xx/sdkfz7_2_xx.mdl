@@ -267,11 +267,11 @@
 	{Bone "engine"}
 	{Position 49.2	0.0	11.0}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz7_2.mdl volume "gun" replaces the wreck volume of that name; .vol gun.vol copied as gun_live.vol
+; 2026-12-03 wreck job 5 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): original wreck volume "gun" back (the living copy of wreck job 4 differed: .vol gun.vol -> gun_live.vol, matrix); figure in the wreck def
 {Volume "gun"
-	{Polyhedron "gun_live.vol"}
+	{Polyhedron "gun.vol"}
 	{Bone "gun"}
-	{Position 14.0263	0	0}
+	{Position 14.0258	0	0}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz7_2.mdl volume "inventory" replaces the wreck volume of that name
 {Volume "inventory"
@@ -333,24 +333,6 @@
 	{Bone "body"}
 	{Position 4.0	0.0	2.5}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz7_2.mdl volume "inbody" added
-{Volume "inbody"
-	{Box 72.0 18.0 5.0}
-	{Bone "body"}
-	{Position 0.0	0.0	3.5}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz7_2.mdl volume "inbody1" added
-{Volume "inbody1"
-	{Box 24.0 29.0 17.0}
-	{Bone "body"}
-	{Position 20.0	0.0	18.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz7_2.mdl volume "ram" added
-{Volume "ram"
-	{Polyhedron "ram.vol"}
-	{Bone "body"}
-	{Position 6.4915	-0.167873	-5.689}
-}
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz7_2.mdl volume "trackleft" added
 {Volume "trackleft"
 	{Polyhedron "trackleft.vol"}
@@ -368,16 +350,4 @@
 	{Box 16.0 12.0 14.0}
 	{Bone "gun_rot1"}
 	{Position 2.0	0.0	7.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz7_2.mdl volume "inturret" added
-{Volume "inturret"
-	{Box 12.0 10.0 12.0}
-	{Bone "gun_rot1"}
-	{Position 2.0	0.0	6.4}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz7_2.mdl volume "highlights_mto" added; .vol engine.vol copied as engine_live.vol
-{Volume "highlights_mto"
-	{Polyhedron "engine_live.vol"}
-	{Bone "engine"}
-	{Position 57.1437	0.036275	14.754}
 }

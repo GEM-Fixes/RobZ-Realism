@@ -94,15 +94,15 @@
 		0.523512	-1.07323	-0.0757315
 	}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living type96_150mm.mdl volume "gun" replaces the wreck volume of that name
+; 2026-12-03 wreck job 5 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): original wreck volume "gun" back (the living copy of wreck job 4 differed: size, matrix); figure in the wreck def
 {Volume "gun"
-	{Cylinder 6.34183 178.96}
+	{Cylinder 6.34183 118.114}
 	{Bone "gun"}
 	{Matrix34
 		0	-0.375	0
 		0	0	0.375
 		-0.375	0	0
-		22.024	0.0510611	3.55887
+		10.6153	0.0510639	3.55886
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living type96_150mm.mdl volume "standl" replaces the wreck volume of that name
@@ -143,10 +143,4 @@
 		-0.128258	0	0.352385
 		1.62318	-0.0238573	9.48725
 	}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living type96_150mm.mdl volume "turret_repair" added
-{Volume "turret_repair"
-	{Box 9.0 24.0 18.0}
-	{Bone "turret"}
-	{Position -5.0	0.0	0.5}
 }

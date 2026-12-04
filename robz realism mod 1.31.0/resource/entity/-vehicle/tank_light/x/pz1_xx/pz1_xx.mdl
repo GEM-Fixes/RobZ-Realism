@@ -271,7 +271,7 @@
 	{Bone "body"}
 	{Position 0	0	0}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living pz1.mdl volume "gun" replaces the wreck volume of that name
+; 2026-12-03 wreck job 5 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): original wreck volume "gun" back (the living copy of wreck job 4 differed: matrix); figure in the wreck def
 {Volume "gun"
 	{Box 1.5748 1.5748 25.8936}
 	{Bone "gun"}
@@ -279,7 +279,7 @@
 		0	0	1
 		0	-1	0
 		1	0	0
-		10.7506	0.120689	0.0360731
+		7.94935	0.224749	0.000400155
 	}
 }
 {Volume "part1"
@@ -388,18 +388,6 @@
 	{Bone "body"}
 	{Position 0	0	0}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living pz1.mdl volume "inbody" added
-{Volume "inbody"
-	{Box 18.0 10.0 24.0}
-	{Bone "body"}
-	{Position -4.0	7.0	0.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living pz1.mdl volume "inbody1" added
-{Volume "inbody1"
-	{Box 8.0 12.0 24.0}
-	{Bone "body"}
-	{Position 16.0	8.0	0.0}
-}
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living pz1.mdl volume "engine" added
 {Volume "engine"
 	{Box 14.5744 20.5983 13.1872}
@@ -411,23 +399,6 @@
 		2.7306	-0.020671	-2.06697
 	}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living pz1.mdl volume "inventory" added
-{Volume "inventory"
-	{Box 22.0 6.0 24.0}
-	{Bone "body"}
-	{Position 2.0	5.0	0.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living pz1.mdl volume "ram" added
-{Volume "ram"
-	{Polyhedron "ram.vol"}
-	{Bone "body"}
-	{Matrix34
-		-0.92957	0.368645	0
-		0	0	1
-		0.368645	0.92957	0
-		3.35279	-9.2188	0.0453253
-	}
-}
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living pz1.mdl volume "shield_left" added
 {Volume "shield_left"
 	{Polyhedron "shield_left.vol"}
@@ -437,22 +408,5 @@
 		0	0	-1
 		-0.0755952	0.997139	0
 		-0.173042	0.982059	-5.68246
-	}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living pz1.mdl volume "inturret" added
-{Volume "inturret"
-	{Cylinder 6.0 12.0}
-	{Bone "turret"}
-	{Position 0.0	0.0	3.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living pz1.mdl volume "highlights_mto" added
-{Volume "highlights_mto"
-	{Box 14.5744 20.5983 13.1872}
-	{Bone "engine"}
-	{Matrix34
-		0.999998	0	0.00183136
-		0	1	0
-		-0.00183136	0	0.999998
-		1.2306	-0.020671	-0.56697
 	}
 }

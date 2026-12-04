@@ -59,13 +59,13 @@
 			{rear 0.1}	; was 0
 		}
 	}
-	{volume "crew"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
-		{thickness 1	; 2026-12-03 (owner: "Copy them"): wreck volume = the living mk4 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
-		}
-	}
 	{volume "inventory"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
 		{tags "explosive"}	; living tags of the copied volume, was none
 		{thickness 0.1	; 2026-12-03 (owner: "Copy them"): wreck volume = the living mk4 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "gun"	; 2026-12-03 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): block added, the wreck read 0/0/0/0/0/0 here after death
+		{thickness 29	; 2026-12-03 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): barrel figure of the living mk4 gun (barrels job final.tsv, 57mm_oqf, [E] small mean 42.1 x 0.7 (mean measured, barrels2 scale)); was none in this def
 		}
 	}
 }

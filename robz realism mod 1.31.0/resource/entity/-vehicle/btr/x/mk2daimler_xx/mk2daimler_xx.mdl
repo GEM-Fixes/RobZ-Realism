@@ -202,15 +202,15 @@
 	{Bone "body"}
 	{Position 0	0	0.0}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living mk2daimler.mdl volume "gun" replaces the wreck volume of that name
+; 2026-12-03 wreck job 5 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): original wreck volume "gun" back (the living copy of wreck job 4 differed: shape box -> cylinder, matrix); figure in the wreck def
 {Volume "gun"
-	{Cylinder 1.2 32.0}
+	{Box 1.74913 2.76946 26.77}
 	{Bone "gun"}
 	{Matrix34
 		0	-1	0
 		0	0	1
 		-1	0	0
-		12.385	0	0
+		13.385	0	0
 	}
 }
 {Volume "part1"
@@ -331,18 +331,6 @@
 	{Bone "body"}
 	{Position 0	0	0.0}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living mk2daimler.mdl volume "inbody" added
-{Volume "inbody"
-	{Box 19.0 20.0 19.0}
-	{Bone "body"}
-	{Position 2.0	0.0	14.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living mk2daimler.mdl volume "inbody1" added
-{Volume "inbody1"
-	{Box 10.0 12.4655 19.0}
-	{Bone "body"}
-	{Position 15.0	0.0	14.0}
-}
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living mk2daimler.mdl volume "detail1" added
 {Volume "detail1"
 	{Cylinder 11.0 6.0}
@@ -355,67 +343,9 @@
 	{Bone "engine"}
 	{Position 3.41703	-0.109624	-7.18894}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living mk2daimler.mdl volume "inventory1" added
-{Volume "inventory1"
-	{Box 6.49606 1.9685 7.87402}
-	{Bone "body"}
-	{Matrix34
-		0.707107	-0.707107	0
-		0.707107	0.707107	0
-		0	0	1
-		-6.69291	-10.4331	9.94882
-	}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living mk2daimler.mdl volume "inventory2" added
-{Volume "inventory2"
-	{Box 6.49606 1.9685 7.87402}
-	{Bone "body"}
-	{Matrix34
-		0.707107	0.707107	0
-		-0.707107	0.707107	0
-		0	0	1
-		6.69291	-10.4331	9.94882
-	}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living mk2daimler.mdl volume "inventory" added
-{Volume "inventory"
-	{Box 6.49606 1.9685 7.87402}
-	{Bone "body"}
-	{Matrix34
-		0.707107	0.707107	0
-		-0.707107	0.707107	0
-		0	0	1
-		-6.69291	10.4331	9.94882
-	}
-}
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living mk2daimler.mdl volume "mantlet" added
 {Volume "mantlet"
 	{Polyhedron "mantlet.vol"}
 	{Bone "gun_rot"}
 	{Position 0	0	0.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living mk2daimler.mdl volume "hole_man" added
-{Volume "hole_man"
-	{Box 14.0 14.0 6.0}
-	{Bone "turret"}
-	{Position 8.0	-0.2	5.8}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living mk2daimler.mdl volume "inturret" added
-{Volume "inturret"
-	;{Box 17.0 17.0 10.0}
-	{Cylinder 10.0 11.0}
-	{Bone "turret"}
-	{Position 0.0	0.0	3.5}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living mk2daimler.mdl volume "zip1" added
-{Volume "zip1"
-	{Polyhedron "zip1.vol"}
-	{Bone "body"}
-	{Position 0	0	0.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living mk2daimler.mdl volume "highlights_mto" added
-{Volume "highlights_mto"
-	{Polyhedron "body5.vol"}
-	{Bone "body"}
-	{Position -0.2	0	0.2}
 }

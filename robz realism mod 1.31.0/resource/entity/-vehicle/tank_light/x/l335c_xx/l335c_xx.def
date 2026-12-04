@@ -69,13 +69,17 @@
 		{thickness 14	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living l335c figures (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
 		}
 	}
-	{volume "crew"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
-		{thickness 1	; 2026-12-03 (owner: "Copy them"): wreck volume = the living l335c volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
-		}
-	}
 	{volume "inventory"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
 		{tags "explosive"}	; living tags of the copied volume, was none
 		{thickness 0.1	; 2026-12-03 (owner: "Copy them"): wreck volume = the living l335c volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "gun"	; 2026-12-03 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): block added, the wreck read 0/0/0/0/0/0 here after death
+		{thickness 10	; 2026-12-03 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): barrel figure of the living l335c gun (barrels job final.tsv, 20mm_solothurn, [E] small mean 14.8 x 0.7 (mean measured, barrels2 scale)); was none in this def
+		}
+	}
+	{volume "gun_rot1"	; 2026-12-03 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): block added, the wreck read 0/0/0/0/0/0 here after death
+		{thickness 7	; 2026-12-03 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): barrel figure of the living l335c gun_rot1 (barrels job final.tsv, 20mm_solothurn, cradle/mount 7 (owner 119.2)); was none in this def
 		}
 	}
 }

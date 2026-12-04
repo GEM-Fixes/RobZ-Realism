@@ -359,15 +359,15 @@
 	{Bone "engine"}
 	{Position 4.0	0.0	-9.0}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living churchill_crocodile.mdl volume "gun" replaces the wreck volume of that name
+; 2026-12-03 wreck job 5 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): original wreck volume "gun" back (the living copy of wreck job 4 differed: size, matrix); figure in the wreck def
 {Volume "gun"
-	{Cylinder 1.63898 50.4024}
+	{Cylinder 1.63898 40.4024}
 	{Bone "gun_rot"}
 	{Matrix34
 		0	0	-1
 		0	1	0
 		1	0	0
-		18.8664	0.669117	1.06525
+		23.8664	0.669121	1.06525
 	}
 }
 {Volume "mantlet"
@@ -486,42 +486,6 @@
 	{Bone "body"}
 	{Position 0.0	0.0	0.0}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living churchill_crocodile.mdl volume "inbody" added
-{Volume "inbody"
-	{Box 32.0 26.0 18.0}
-	{Bone "body"}
-	{Position 0.0	0.0	3.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living churchill_crocodile.mdl volume "inbody1" added
-{Volume "inbody1"
-	{Box 11.0 26.0 18.0}
-	{Bone "body"}
-	{Position 31.0	0.0	3.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living churchill_crocodile.mdl volume "hole_bod" added
-{Volume "hole_bod"
-	{Polyhedron "hole_bod.vol"}
-	{Bone "body"}
-	{Position 0.0	0.0	0.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living churchill_crocodile.mdl volume "inventory" added
-{Volume "inventory"
-	{Box 28.0 11.0 11.0}
-	{Bone "body"}
-	{Position -2.0	-18.5	3.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living churchill_crocodile.mdl volume "inventory1" added
-{Volume "inventory1"
-	{Box 28.0 11.0 11.0}
-	{Bone "body"}
-	{Position -2.0	18.5	3.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living churchill_crocodile.mdl volume "inventory2" added
-{Volume "inventory2"
-	{Box 8.0 7.0 12.0}
-	{Bone "body"}
-	{Position 18.0	8.5	0.0}
-}
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living churchill_crocodile.mdl volume "strutl1" added
 {Volume "strutl1"
 	{Polyhedron "strutl1.vol"}
@@ -545,22 +509,4 @@
 	{Polyhedron "strutr2.vol"}
 	{Bone "body"}
 	{Position 0.0	0.0	0.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living churchill_crocodile.mdl volume "inturret" added
-{Volume "inturret"
-	{Box 18.0 24.0 14.0}
-	{Bone "turret"}
-	{Position -3.0	0.0	-1.9}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living churchill_crocodile.mdl volume "inturret1" added
-{Volume "inturret1"
-	{Cylinder 12.0 3.0}
-	{Bone "turret"}
-	{Position 0.0	0.0	-10.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living churchill_crocodile.mdl volume "highlights_mto" added
-{Volume "highlights_mto"
-	{Box 39.0 26.0 17.0}
-	{Bone "engine"}
-	{Position 1.0	0.0	-7.0}
 }

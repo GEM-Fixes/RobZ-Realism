@@ -68,6 +68,8 @@
 	{Volume "engine"
 	}
 	{Volume "gun"
+		{thickness 34	; 2026-12-03 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): barrel figure of the living cometa34 gun (barrels job final.tsv, 77mm_hv, [E] hv mean 48.6 x 0.7 (mean measured, barrels2 scale)); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom), read 0/0/0/0/0/0 after death
+		}
 	}
 	{Volume "inventory"
 		{thickness 0.1	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): wreck takes what the living cometa34 reads now (geometry differs, slots agree; front 0.1 inner on the wreck model too, 100 pct covered by body2+body1+body3; top 0.1 inner on the wreck model too, 100 pct covered by body1; left 0.1 inner on the wreck model too, 100 pct covered by body1+body2; right 0.1 inner on the wreck model too, 100 pct covered by body1+body2; rear 0.1 inner on the wreck model too, 100 pct covered by body2+body1; bottom 0.1 inner on the wreck model too, 100 pct covered by body3); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
@@ -152,10 +154,6 @@
 			{bottom 6.35}	; was 0
 		}
 	}
-	{volume "inbody"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
-		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living cometa34 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
-		}
-	}
 	{volume "inbody1"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
 		{tags "inbody"}	; living tags of the copied volume, was none
 		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living cometa34 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
@@ -168,16 +166,8 @@
 			{rear 57.15}	; was 0
 		}
 	}
-	{volume "inturret"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
-		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living cometa34 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
-		}
-	}
 	{volume "zip1"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
 		{thickness 10	; 2026-12-03 (owner: "Copy them"): wreck volume = the living cometa34 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
-		}
-	}
-	{volume "zipl1"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
-		{thickness 6	; 2026-12-03 (owner: "Copy them"): wreck volume = the living cometa34 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
 		}
 	}
 	{volume "zipr1"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before

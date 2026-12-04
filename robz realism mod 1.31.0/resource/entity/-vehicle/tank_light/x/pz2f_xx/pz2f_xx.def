@@ -54,10 +54,6 @@
 			{bottom 0.1}	; was 0
 		}
 	}
-	{volume "inbody"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
-		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living pz2f volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
-		}
-	}
 	{volume "inbody1"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
 		{tags "inbody"}	; living tags of the copied volume, was none
 		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living pz2f volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
@@ -65,20 +61,13 @@
 	}
 	{volume "gun"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 15/15/15/15/15/15 before
 		{tags "no_target"}	; living tags of the copied volume, was none
-		{thickness 15	; 2026-12-03 (owner: "Copy them"): wreck volume = the living pz2f volume (same shape), takes what the living reads now; was 15/15/15/15/15/15 (front/top/left/right/rear/bottom)
-		}
-	}
-	{volume "inventory"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
-		{tags "explosive"}	; living tags of the copied volume, was none
-		{thickness 0.1	; 2026-12-03 (owner: "Copy them"): wreck volume = the living pz2f volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		;{thickness 15	; 2026-12-03 (owner: "Copy them"): wreck volume = the living pz2f volume (same shape), takes what the living reads now; was 15/15/15/15/15/15 (front/top/left/right/rear/bottom)
+		;}
+		{thickness 10	; 2026-12-03 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): barrel figure of the living pz2f gun (barrels job final.tsv, 20mm_kwk30, [E] small mean 14.8 x 0.7 (mean measured, barrels2 scale)); was 15/15/15/15/15/15 (front/top/left/right/rear/bottom), read 15/15/15/15/15/15 after death
 		}
 	}
 	{volume "inturret"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
 		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living pz2f volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
-		}
-	}
-	{volume "zipr1"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
-		{thickness 6	; 2026-12-03 (owner: "Copy them"): wreck volume = the living pz2f volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
 		}
 	}
 	{volume "zip1"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before

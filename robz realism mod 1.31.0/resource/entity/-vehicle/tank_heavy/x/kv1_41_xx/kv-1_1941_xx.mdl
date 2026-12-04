@@ -399,15 +399,15 @@
 	{Bone "engine"}
 	{Position 31.4146	-8.60304	-4.72672}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living kv-1_1941.mdl volume "gun" replaces the wreck volume of that name
+; 2026-12-03 wreck job 5 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): original wreck volume "gun" back (the living copy of wreck job 4 differed: bone gun_rot -> gun, matrix); figure in the wreck def
 {Volume "gun"
 	{Cylinder 1.63443 33.0488}
-	{Bone "gun"}
+	{Bone "gun_rot"}
 	{Matrix34
+		0	0	-1
 		0	1	0
-		0	0	1
 		1	0	0
-		23.4417	0.276831	1.76204
+		22.0476	1.09329	0.819391
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living kv-1_1941.mdl volume "inventory" replaces the wreck volume of that name

@@ -38,7 +38,9 @@
 	{Volume "wheelright1"
 	}
 	{volume "gun"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
-		{thickness 10	; 2026-12-03 (owner: "Copy them"): wreck volume = the living np_sdkfz8_flak volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		;{thickness 10	; 2026-12-03 (owner: "Copy them"): wreck volume = the living np_sdkfz8_flak volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		;}
+		{thickness 39	; 2026-12-03 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): barrel figure of the living np_sdkfz8_flak gun (barrels job final.tsv, 88mm_flak36, [E] hv mean 55.5 x 0.7 (mean measured, barrels2 scale)); was 10/10/10/10/10/10 (front/top/left/right/rear/bottom), read 10/10/10/10/10/10 after death
 		}
 	}
 	{volume "shield_front"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before

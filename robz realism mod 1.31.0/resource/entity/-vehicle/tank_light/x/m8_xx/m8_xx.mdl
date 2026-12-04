@@ -140,15 +140,15 @@
 	{Bone "turret"}
 	{Position 0.0	0.0	0.0}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m8.mdl volume "gun" replaces the wreck volume of that name
+; 2026-12-03 wreck job 5 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): original wreck volume "gun" back (the living copy of wreck job 4 differed: matrix); figure in the wreck def
 {Volume "gun"
 	{Cylinder 2.33537 22.5591}
 	{Bone "gun"}
 	{Matrix34
-		0	1	0
-		0	0	1
-		1	0	0
-		-11.9209	0.0314048	0.277279
+		-0.0720537	0.996857	0.032931
+		-3.17015e-005	-0.0330193	0.999454
+		0.9974	0.0720129	0.00241067
+		-12.0289	-0.540062	0.418999
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living m8.mdl volume "body1" added
@@ -169,18 +169,6 @@
 	{Bone "body"}
 	{Position 0.0	0.0	0.0}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m8.mdl volume "inbody" added
-{Volume "inbody"
-	{Box 30.0 25.0 17.0}
-	{Bone "body"}
-	{Position 4.0	0.0	-3.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m8.mdl volume "inbody1" added
-{Volume "inbody1"
-	{Box 6.0 25.0 12.0}
-	{Bone "body"}
-	{Position 22.0	0.0	-5.0}
-}
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living m8.mdl volume "engine" added; bone engine missing on the wreck, re-hung on body via engine (matrix composed from the living rest pose)
 {Volume "engine"
     {Box 20.0 25.0 16.0}
@@ -192,28 +180,11 @@
         -32.7552 -0.0285366 -1.0152359
     }
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m8.mdl volume "inventory" added
-{Volume "inventory"
-	{Box 18.0 24.0 11.0}
-	{Bone "body"}
-	{Position -9.0	0.0	-6.0}
-}
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living m8.mdl volume "mantlet" added
 {Volume "mantlet"
 	{Polyhedron "mantlet.vol"}
 	{Bone "turret"}
 	{Position 0.0	0.0	0.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m8.mdl volume "ram" added
-{Volume "ram"
-	{Polyhedron "ram.vol"}
-	{Bone "body"}
-	{Matrix34
-		-0.92957	0	0.368645
-		0	-1	0
-		0.368645	0	0.92957
-		-0.643276	-0.543119	-27.2073
-	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living m8.mdl volume "shieldl1" added
 {Volume "shieldl1"
@@ -248,16 +219,4 @@
 		0	0	-1
 		6.0288	2.83769	4.14526
 	}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m8.mdl volume "hole_tur" added
-{Volume "hole_tur"
-	{Polyhedron "hole_tur.vol"}
-	{Bone "turret"}
-	{Position 0.0	0.0	0.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m8.mdl volume "inturret" added
-{Volume "inturret"
-	{Cylinder 14.0 5.0}
-	{Bone "turret"}
-	{Position 0.0	0.0	-5.0}
 }

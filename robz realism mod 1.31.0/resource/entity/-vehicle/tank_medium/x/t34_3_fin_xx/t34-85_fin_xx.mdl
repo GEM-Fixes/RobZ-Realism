@@ -454,17 +454,6 @@
 	{Bone "turret"}
 	{Position 0	0	-1.44509}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living t34-85_fin.mdl volume "crew" added
-{Volume "crew"
-	{Box 19.7241 17.3151 24.0345}
-	{Bone "body"}
-	{Matrix34
-		-1	0	0
-		0	0	1
-		0	1	0
-		17.1864	4.30265	-1.51539
-	}
-}
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living t34-85_fin.mdl volume "engine" added
 {Volume "engine"
 	{Box 22.4138 16.6667 23.5632}
@@ -475,21 +464,4 @@
 		0	1	0
 		1.47198	0	1.67993
 	}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living t34-85_fin.mdl volume "inventory" added
-{Volume "inventory"
-	{Box 14.709 16.2297 18.4129}
-	{Bone "body"}
-	{Matrix34
-		-1	0	0
-		0	0	1
-		0	1	0
-		-1.43191	0	-2.388
-	}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living t34-85_fin.mdl volume "ram" added
-{Volume "ram"
-	{Polyhedron "ram.vol"}
-	{Bone "body"}
-	{Position 4.8115	0	-16.3286}
 }

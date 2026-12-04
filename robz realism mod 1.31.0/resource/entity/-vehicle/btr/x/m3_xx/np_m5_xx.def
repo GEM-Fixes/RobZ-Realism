@@ -1,7 +1,6 @@
 {game_entity
 	{Extension "m5_xx.mdl"}
 	{volume "sticky"
-		{tags "grenade_fg_target"}	; 2026-12-03 (owner: "Copy them"): living tags of the copied volume, was none
 	}
 	{volume "body1"
 		{thickness 6.35	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living np_m5 figures (geometry differs, slots agree); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
@@ -54,11 +53,6 @@
 	}
 	{volume "trackright"	; 2026-12-03 (owner: "get all the entities done"): added, the wreck read 0/0/0/0/0/0 here
 		{thickness 20	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living np_m5 figures (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
-		}
-	}
-	{volume "inventory"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
-		{tags "explosive"}	; living tags of the copied volume, was none
-		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living np_m5 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
 		}
 	}
 }

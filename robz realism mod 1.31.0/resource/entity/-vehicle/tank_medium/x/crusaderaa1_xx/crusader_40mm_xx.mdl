@@ -266,7 +266,7 @@
 		2.99465	-0.0108316	-0.778488
 	}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living crusader_40mm.mdl volume "gun" replaces the wreck volume of that name
+; 2026-12-03 wreck job 5 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): original wreck volume "gun" back (the living copy of wreck job 4 differed: matrix); figure in the wreck def
 {Volume "gun"
 	{Cylinder 1.33912 47.1918}
 	{Bone "gun_rot"}
@@ -274,7 +274,7 @@
 		0	0	1
 		0	1	0
 		-1	0	0
-		36.0958	0.0355835	0.0181995
+		36.0958	0.0355972	0.0181947
 	}
 }
 {Volume "part1"
@@ -367,24 +367,6 @@
 		1	0	0
 		-0.652406	16.8631	7.12263
 	}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living crusader_40mm.mdl volume "crew" added
-{Volume "crew"
-	{Box 32.5201 32.575 16.839}
-	{Bone "body"}
-	{Position 12.7691	-0.140506	-1.10881}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living crusader_40mm.mdl volume "inventory" added
-{Volume "inventory"
-	{Box 16.5852 8.28178 8.41949}
-	{Bone "body"}
-	{Position 5.00738	11.4773	-4.30385}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living crusader_40mm.mdl volume "ram" added
-{Volume "ram"
-	{Polyhedron "ram.vol"}
-	{Bone "body"}
-	{Position -0.284827	0	-13.3142}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living crusader_40mm.mdl volume "shieldl2" added
 {Volume "shieldl2"

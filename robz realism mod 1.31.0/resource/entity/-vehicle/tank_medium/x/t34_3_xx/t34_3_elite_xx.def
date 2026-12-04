@@ -17,6 +17,8 @@
 		}
 	}
 	{Volume "gun"
+		{thickness 38	; 2026-12-03 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): barrel figure of the living t34_3_elite gun (barrels job final.tsv, 85mm_zis53, [E] hv mean 53.6 x 0.7 (mean measured, barrels2 scale)); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom), read 0/0/0/0/0/0 after death
+		}
 	}
 	{Volume "part1"
 	}
@@ -48,10 +50,6 @@
 	}
 	{Volume "turret3"
 		{thickness 68	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living t34_3_elite figures (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
-		}
-	}
-	{volume "crew"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
-		{thickness 1	; 2026-12-03 (owner: "Copy them"): wreck volume = the living t34_3_elite volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
 		}
 	}
 	{volume "inventory"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before

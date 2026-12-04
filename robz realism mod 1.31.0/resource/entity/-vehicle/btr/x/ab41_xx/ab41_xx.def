@@ -45,19 +45,12 @@
 		}
 	}
 	{volume "gun"	; 2026-12-03 (owner 110.5: "110.5 yes"): added, the wreck read 0/0/0/0/0/0 here
-		{thickness 20	; 2026-12-03 (owner 110.5: "110.5 yes"): wave22 re-run, wreck takes what the living ab41 reads now (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
-		}
-	}
-	{volume "crew"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
-		{thickness 1	; 2026-12-03 (owner: "Copy them"): wreck volume = the living ab41 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		;{thickness 20	; 2026-12-03 (owner 110.5: "110.5 yes"): wave22 re-run, wreck takes what the living ab41 reads now (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		;}
+		{thickness 10	; 2026-12-03 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): barrel figure of the living ab41 gun (barrels job final.tsv, 20mm_m35, [E] small mean 14.8 x 0.7 (mean measured, barrels2 scale)); was 20/20/20/20/20/20 (front/top/left/right/rear/bottom), read 20/20/20/20/20/20 after death
 		}
 	}
 	{volume "fuel"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
-		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living ab41 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
-		}
-	}
-	{volume "inventory"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
-		{tags "explosive"}	; living tags of the copied volume, was none
 		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living ab41 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
 		}
 	}

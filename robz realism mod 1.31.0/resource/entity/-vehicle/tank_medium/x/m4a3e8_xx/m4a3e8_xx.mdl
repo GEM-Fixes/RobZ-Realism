@@ -274,15 +274,15 @@
 	{Bone "engine"}
 	{Position 6.0	0.0	-13.0}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m4a3e8.mdl volume "gun" replaces the wreck volume of that name
+; 2026-12-03 wreck job 5 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): original wreck volume "gun" back (the living copy of wreck job 4 differed: size, matrix); figure in the wreck def
 {Volume "gun"
-	{Cylinder 1.58477 80.4331}
+	{Cylinder 1.58477 60.4331}
 	{Bone "gun_rot"}
 	{Matrix34
 		0	0	-1
 		0	1	0
 		1	0	0
-		23.7724	-0.335732	-0.65934
+		33.7724	-0.335736	-0.65934
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living m4a3e8.mdl volume "mantlet" replaces the wreck volume of that name; .vol mantlet.vol copied as mantlet_live.vol
@@ -384,30 +384,6 @@
 	{Bone "body"}
 	{Position 0.0	0.0	0.0}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m4a3e8.mdl volume "inbody" added
-{Volume "inbody"
-	{Box 44.0 28.0 24.0}
-	{Bone "body"}
-	{Position 12.0	0.0	0.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m4a3e8.mdl volume "inbody1" added
-{Volume "inbody1"
-	{Box 9.0 28.0 17.0}
-	{Bone "body"}
-	{Position 38.0	0.0	-3.5}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m4a3e8.mdl volume "inventory" added
-{Volume "inventory"
-	{Box 24.0 10.0 14.0}
-	{Bone "body"}
-	{Position 1.0	-9.0	-5.5}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m4a3e8.mdl volume "inventory1" added
-{Volume "inventory1"
-	{Box 24.0 10.0 14.0}
-	{Bone "body"}
-	{Position 1.0	9.0	-5.5}
-}
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living m4a3e8.mdl volume "shieldl1" added
 {Volume "shieldl1"
 	{Polyhedron "shieldl1.vol"}
@@ -445,28 +421,5 @@
 		0	1	0
 		0	0	1
 		17.1976	-0.00802435	6.68002
-	}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m4a3e8.mdl volume "hole_man" added
-{Volume "hole_man"
-	{Box 20.0 17.0 6.6}
-	{Bone "turret"}
-	{Position 14.0	0.0	6.6}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m4a3e8.mdl volume "inturret" added
-{Volume "inturret"
-	{Cylinder 15.0 17.0}
-	{Bone "turret"}
-	{Position -2.0	0.0	3.4}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m4a3e8.mdl volume "highlights_mto" added
-{Volume "highlights_mto"
-	{Box 30.0 34.0 20.0}
-	{Bone "engine"}
-	{Matrix34
-		0.990268	0	0.139173
-		0	1	0
-		-0.139173	0	0.990268
-		2.0	0	-9.0
 	}
 }

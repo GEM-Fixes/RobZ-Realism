@@ -60,6 +60,8 @@
 	{Volume "engine"
 	}
 	{Volume "gun"
+		{thickness 48	; 2026-12-03 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): barrel figure of the living sdkfz138_1 gun (barrels job final.tsv, 150mm_sig33a, [E] how mean 68.5 x 0.7 (mean measured, barrels2 scale)); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom), read 0/0/0/0/0/0 after death
+		}
 	}
 	{Volume "inventory"
 		{thickness 5	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): wreck takes what the living sdkfz138_1 reads now (geometry differs, slots agree; top 0.1 inner on the wreck model too, 100 pct covered by body2; left 0.1 inner on the wreck model too, 100 pct covered by body1); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
@@ -93,20 +95,9 @@
 			{bottom 0.1}	; was 0
 		}
 	}
-	{volume "inbody"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
-		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living sdkfz138_1 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
-		}
-	}
 	{volume "inbody1"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
 		{tags "inbody"}	; living tags of the copied volume, was none
 		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living sdkfz138_1 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
-		}
-	}
-	{volume "inventory1"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
-		{tags "explosive"}	; living tags of the copied volume, was none
-		{thickness 5	; 2026-12-03 (owner: "Copy them"): wreck volume = the living sdkfz138_1 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
-			{top 0.1}	; was 0
-			{left 0.1}	; was 0
 		}
 	}
 	{volume "inventory2"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before

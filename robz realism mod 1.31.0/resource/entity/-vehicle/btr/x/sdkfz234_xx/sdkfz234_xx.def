@@ -32,10 +32,15 @@
 		}
 	}
 	{Volume "gun"
-		{thickness 10	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living sdkfz234 figures (geometry differs, slots agree); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
-			{top 0.1}	; was 0
-			{right 40.3}	; was 0
-			{rear 80.6}	; was 0
+		;{thickness 10	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living sdkfz234 figures (geometry differs, slots agree); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			;{top 0.1}	; was 0
+			;{right 40.3}	; was 0
+			;{rear 80.6}	; was 0
+		;}
+		{thickness 26	; 2026-12-03 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): barrel figure of the living sdkfz234 Gun (barrels job final.tsv, 50mm_kwk39, [E] small mean 37.0 x 0.7 (mean measured, barrels2 scale); mixed volume: barrel faces front left bottom 26, Saukopf mantlet faces (right rear top) kept); was 10/0.1/10/40.3/80.6/10 (front/top/left/right/rear/bottom), read 10/0.1/10/40.3/80.6/10 after death
+			{top 0.1}	; Saukopf mantlet face kept, barrels job final.tsv after 26/0.1/26/40.3/80.6/26
+			{right 40.3}	; Saukopf mantlet face kept, barrels job final.tsv after 26/0.1/26/40.3/80.6/26
+			{rear 80.6}	; Saukopf mantlet face kept, barrels job final.tsv after 26/0.1/26/40.3/80.6/26
 		}
 	}
 	{Volume "turret"

@@ -38,6 +38,8 @@
 	{Volume "engine"
 	}
 	{Volume "gun"
+		{thickness 19	; 2026-12-03 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): barrel figure of the living ha-go gun (barrels job final.tsv, 37mm_type38, [E] small mean 27.3 x 0.7 (mean measured, barrels2 scale)); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom), read 0/0/0/0/0/0 after death
+		}
 	}
 	{Volume "inventory"
 		{thickness 0.1	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): wreck takes what the living ha-go reads now (geometry differs, slots agree; front 0.1 inner on the wreck model too, 100 pct covered by body2; top 0.1 inner on the wreck model too, 100 pct covered by body2; left 0.1 inner on the wreck model too, 100 pct covered by body2; right 0.1 inner on the wreck model too, 100 pct covered by body2; rear 0.1 inner on the wreck model too, 100 pct covered by body2; bottom 0.1 inner on the wreck model too, 100 pct covered by body1); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
@@ -89,10 +91,6 @@
 			{rear 10}	; was 0
 		}
 	}
-	{volume "inbody"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
-		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living ha-go volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
-		}
-	}
 	{volume "inbody1"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
 		{tags "inbody"}	; living tags of the copied volume, was none
 		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living ha-go volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
@@ -108,10 +106,6 @@
 		{thickness 12	; 2026-12-03 (owner: "Copy them"): wreck volume = the living ha-go volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
 			{top 9}	; was 0
 			{bottom 9}	; was 0
-		}
-	}
-	{volume "inturret"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
-		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living ha-go volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
 		}
 	}
 }

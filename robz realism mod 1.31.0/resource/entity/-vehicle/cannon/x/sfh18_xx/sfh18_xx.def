@@ -32,7 +32,9 @@
 		{able {obstacle 0}}
 	}
 	{Volume "gun"
-		{Thickness 25}
+		;{Thickness 25}
+		{thickness 48	; 2026-12-03 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): barrel figure of the living sfh18 gun (barrels job final.tsv, 150mm_sfh18, [E] how mean 68.5 x 0.7 (mean measured, barrels2 scale)); was 25/25/25/25/25/25 (front/top/left/right/rear/bottom), read 25/25/25/25/25/25 after death
+		}
 		{able {obstacle 0}}
 	}
 	{Volume "wheelright"
@@ -43,7 +45,9 @@
 	}
 	{volume "gun_rot"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 30/30/30/30/30/30 before
 		{tags "gun"}	; living tags of the copied volume, was none
-		{thickness 30	; 2026-12-03 (owner: "Copy them"): wreck volume = the living sfh18 volume (same shape), takes what the living reads now; was 30/30/30/30/30/30 (front/top/left/right/rear/bottom)
+		;{thickness 30	; 2026-12-03 (owner: "Copy them"): wreck volume = the living sfh18 volume (same shape), takes what the living reads now; was 30/30/30/30/30/30 (front/top/left/right/rear/bottom)
+		;}
+		{thickness 7	; 2026-12-03 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): barrel figure of the living sfh18 Gun_rot (barrels job final.tsv, 150mm_sfh18, cradle/mount 7 (owner 119.2)); was 30/30/30/30/30/30 (front/top/left/right/rear/bottom), read 30/30/30/30/30/30 after death
 		}
 	}
 }

@@ -273,11 +273,11 @@
 	{Bone "engine"}
 	{Position -3.39635	-0.245809	1.67441}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living ho-ro.mdl volume "gun1" replaces the wreck volume of that name
+; 2026-12-03 wreck job 5 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): original wreck volume "gun1" back (the living copy of wreck job 4 differed: matrix); figure in the wreck def
 {Volume "gun1"
 	{Box 30.4103 5.40696 4.2794}
 	{Bone "gun_rot"}
-	{Position -1.82745	-0.560013	-0.496616}
+	{Position -1.84178	0	-0.56398}
 }
 {Volume "part1"
 	{Cylinder 6.54741 5.50136}
@@ -379,18 +379,6 @@
 	{Bone "body"}
 	{Position 0.0	0.0	0.0}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living ho-ro.mdl volume "inbody" added
-{Volume "inbody"
-	{Box 27.0 26.0 6.0}
-	{Bone "body"}
-	{Position 1.0	0.0	-3.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living ho-ro.mdl volume "inbody1" added
-{Volume "inbody1"
-	{Box 10.0 26.0 11.0}
-	{Bone "body"}
-	{Position 19.0	0.0	-1.0}
-}
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living ho-ro.mdl volume "engine" added
 {Volume "engine"
 	{Box 32.0 26.0 15.0}
@@ -406,50 +394,5 @@
 		0	1	0
 		1	0	0
 		-0.23324	-0.555158	4.25132
-	}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living ho-ro.mdl volume "hole_bod" added
-{Volume "hole_bod"
-	{Polyhedron "hole_bod.vol"}
-	{Bone "body"}
-	{Position 0.0	0.0	0.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living ho-ro.mdl volume "inventory" added
-{Volume "inventory"
-	{Box 22.8 14.0 5.0}
-	{Bone "body"}
-	{Matrix34
-		0.99863	0	0.052336
-		0	1	0
-		-0.052336	0	0.99863
-		-29.7407	0.2	15.2534
-	}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living ho-ro.mdl volume "ram" added
-{Volume "ram"
-	{Polyhedron "ram.vol"}
-	{Bone "body"}
-	{Position -5.99158	-0.0284414	-16.3884}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living ho-ro.mdl volume "zip1" added
-{Volume "zip1"
-	{Box 24.8 16.0 7.0}
-	{Bone "body"}
-	{Matrix34
-		0.99863	0	0.052336
-		0	1	0
-		-0.052336	0	0.99863
-		-29.7407	0.2	15.2534
-	}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living ho-ro.mdl volume "highlights_mto" added
-{Volume "highlights_mto"
-	{Box 30.0 26.0 16.0}
-	{Bone "engine"}
-	{Matrix34
-		0.997564	0	0.0697565
-		0	1	0
-		-0.0697565	0	0.997564
-		0.0	0.0	-3.5
 	}
 }

@@ -33,6 +33,8 @@
 	{Volume "engine"
 	}
 	{Volume "gun"
+		{thickness 34	; 2026-12-03 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): barrel figure of the living m10wolverine gun (barrels job final.tsv, 76mm_m7, [E] hv mean 48.0 x 0.7 (mean measured, barrels2 scale)); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom), read 0/0/0/0/0/0 after death
+		}
 	}
 	{Volume "inventory"
 		{thickness 0.1	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): wreck takes what the living m10wolverine reads now (geometry differs, slots agree; front 0.1 inner on the wreck model too, 100 pct covered by body1; top 0.1 inner on the wreck model too, 100 pct covered by body1; left 0.1 inner on the wreck model too, 100 pct covered by body1; right 0.1 inner on the wreck model too, 100 pct covered by body1; rear 0.1 inner on the wreck model too, 100 pct covered by body1; bottom 0.1 inner on the wreck model too, 100 pct covered by body1); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
@@ -77,18 +79,9 @@
 			{bottom 0.1}	; was 0
 		}
 	}
-	{volume "inbody"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
-		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living m10wolverine volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
-		}
-	}
 	{volume "inbody1"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
 		{tags "inbody"}	; living tags of the copied volume, was none
 		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living m10wolverine volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
-		}
-	}
-	{volume "inventory1"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
-		{tags "explosive"}	; living tags of the copied volume, was none
-		{thickness 0.1	; 2026-12-03 (owner: "Copy them"): wreck volume = the living m10wolverine volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
 		}
 	}
 	{volume "shield1"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
@@ -104,11 +97,6 @@
 		{thickness 5	; 2026-12-03 (owner: "Copy them"): wreck volume = the living m10wolverine volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
 		}
 	}
-	{volume "sticky"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
-		{tags "grenade_fg_target"}	; living tags of the copied volume, was none
-		{thickness 0	; 2026-12-03 (owner: "Copy them"): wreck volume = the living m10wolverine volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
-		}
-	}
 	{volume "turret2"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
 		{tags "turret"}	; living tags of the copied volume, was none
 		{thickness 43.3	; 2026-12-03 (owner: "Copy them"): wreck volume = the living m10wolverine volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
@@ -119,10 +107,6 @@
 		{tags "turret"}	; living tags of the copied volume, was none
 		{thickness 43.3	; 2026-12-03 (owner: "Copy them"): wreck volume = the living m10wolverine volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
 			{front 0.1}	; was 0
-		}
-	}
-	{volume "inturret"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
-		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living m10wolverine volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
 		}
 	}
 }

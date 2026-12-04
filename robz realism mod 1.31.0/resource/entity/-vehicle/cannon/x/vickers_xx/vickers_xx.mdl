@@ -145,15 +145,15 @@
 	{Bone "body"}
 	{Position -1.48847	-0.0522283	-3.6788}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living vickers.mdl volume "gun" replaces the wreck volume of that name
+; 2026-12-03 wreck job 5 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): original wreck volume "gun" back (the living copy of wreck job 4 differed: size, bone gun -> gun_rot, matrix); figure in the wreck def
 {Volume "gun"
-	{Cylinder 3.33403 107.297}
-	{Bone "gun_rot"}
+	{Cylinder 2.89916 107.297}
+	{Bone "gun"}
 	{Matrix34
-		0	0	1
-		-0.00227275	-0.999997	0
-		0.999997	-0.00227275	0
-		56.711	-6.89584	0.0236557
+		0	1	0
+		-0.00227281	0	0.999997
+		0.999997	0	0.00227278
+		42.7365	-0.123377	-0.349507
 	}
 }
 {Volume "part1"

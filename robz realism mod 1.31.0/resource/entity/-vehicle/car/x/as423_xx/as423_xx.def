@@ -51,12 +51,9 @@
 	{Volume "wheelright2"	; 2026-12-03 (owner: "get all the entities done"): name was "wheelr2" (misspelt), the wreck model calls it "wheelright2"; reads the living wheel area 0.5
 	}
 	{volume "gun"	; 2026-12-03 (owner 108.1: "108.1 estimate"): added, the wreck read 0/0/0/0/0/0 here
-		{thickness 20	; 2026-12-03 (owner 108.1: "108.1 estimate"): wave22 re-run, wreck takes what the living as423 reads now (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
-		}
-	}
-	{volume "fuel"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 2/2/2/2/2/2 before
-		{tags "explosive"}	; living tags of the copied volume, was none
-		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living as423 volume (same shape), takes what the living reads now; was 2/2/2/2/2/2 (front/top/left/right/rear/bottom)
+		;{thickness 20	; 2026-12-03 (owner 108.1: "108.1 estimate"): wave22 re-run, wreck takes what the living as423 reads now (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		;}
+		{thickness 24	; 2026-12-03 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): barrel figure of the living as423 gun (barrels job final.tsv, 47mm_m47_40, [E] small mean 34.7 x 0.7 (mean measured, barrels2 scale)); was 20/20/20/20/20/20 (front/top/left/right/rear/bottom), read 20/20/20/20/20/20 after death
 		}
 	}
 	{volume "inventory"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before

@@ -2,11 +2,17 @@
 {game_entity
 	(include "turan3_body.inc")
 	{volume "body1"	; 2026-12-03 (owner: "get all the entities done"): added, the wreck read 0/0/0/0/0/0 here
-		{thickness 25	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living turan3 figures (geometry differs, mapped by face direction); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
-			{front 0.1}	; was 0
-			{top 22}	; was 0
-			{rear 20}	; was 0
-			{bottom 0.1}	; was 0
+		;{thickness 25	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living turan3 figures (geometry differs, mapped by face direction); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			;{front 0.1}	; was 0
+			;{top 22}	; was 0
+			;{rear 20}	; was 0
+			;{bottom 0.1}	; was 0
+		;}
+		{thickness 25	; 2026-12-03 (owner: "111.1 fix those"): wreck side checked by geometry against the living turan3 (first living hull face on the same line of fire, world frame) [I]; was 0.1/22/25/25/20/0.1 (front/top/left/right/rear/bottom)
+			{front 75}	; was 0.1
+			{top 22}	; was 22
+			{rear 20}	; was 20
+			{bottom 0.1}	; was 0.1
 		}
 	}
 	{volume "body2"	; 2026-12-03 (owner: "get all the entities done"): added, the wreck read 0/0/0/0/0/0 here

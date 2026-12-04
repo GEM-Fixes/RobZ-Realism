@@ -282,15 +282,15 @@
 	{Bone "body"}
 	{Position 0.0	0.0	0.0}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m18.mdl volume "gun" replaces the wreck volume of that name
+; 2026-12-03 wreck job 5 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): original wreck volume "gun" back (the living copy of wreck job 4 differed: size, bone gun -> gun_rot, matrix); figure in the wreck def
 {Volume "gun"
-	{Cylinder 1.8779 81.2729}
-	{Bone "gun_rot"}
+	{Cylinder 1.87809 47.3672}
+	{Bone "gun"}
 	{Matrix34
+		1	0	0
 		0	0	1
-		-1	0	0
 		0	-1	0
-		0.0240263	20.8832	1.52788
+		-0.0695951	22.2627	0.099986
 	}
 }
 {Volume "part1"
@@ -457,46 +457,11 @@
 	{Bone "body"}
 	{Position 0.0	0.0	0.0}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m18.mdl volume "inbody" added
-{Volume "inbody"
-	{Box 42.0 30.0 18.0}
-	{Bone "body"}
-	{Position 8.0	0.0	0.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m18.mdl volume "inbody1" added
-{Volume "inbody1"
-	{Box 10.0 30.0 12.0}
-	{Bone "body"}
-	{Position 34.0	0.0	-3.0}
-}
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living m18.mdl volume "engine" added
 {Volume "engine"
 	{Box 30.0 22.0 19.0}
 	{Bone "engine"}
 	{Position 0.3	11.6	-11.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m18.mdl volume "inventory1" added
-{Volume "inventory1"
-	{Polyhedron "inventory1.vol"}
-	{Bone "body"}
-	{Position 0.0	0.0	0.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m18.mdl volume "inventory2" added
-{Volume "inventory2"
-	{Polyhedron "inventory2.vol"}
-	{Bone "body"}
-	{Position 0.0	0.0	0.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m18.mdl volume "inventory" added
-{Volume "inventory"
-	{Box 10.0 9.0 16.0}
-	{Bone "body"}
-	{Matrix34
-		0	-1	0
-		0	0	1
-		-1	0	0
-		-6.0	0.0	-5.0
-	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living m18.mdl volume "mantlet" added
 {Volume "mantlet"
@@ -504,50 +469,9 @@
 	{Bone "turret"}
 	{Position 0.0	0.0	0.0}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m18.mdl volume "ram" added
-{Volume "ram"
-	{Polyhedron "ram.vol"}
-	{Bone "body"}
-	{Matrix34
-		0	-1	0
-		1	0	0
-		0	0	1
-		-0.115557	-0.164042	-20.1585
-	}
-}
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living m18.mdl volume "turret" added
 {Volume "turret"
 	{Polyhedron "turret.vol"}
 	{Bone "turret"}
 	{Position 0.0	0.0	0.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m18.mdl volume "inturret" added
-{Volume "inturret"
-	{Cylinder 15.0 10.0}
-	{Bone "turret"}
-	{Position 0.0	-2.0	1.8}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m18.mdl volume "hole_bod" added
-{Volume "hole_bod"
-	{Polyhedron "hole_bod.vol"}
-	{Bone "body"}
-	{Position 0.0	0.0	0.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m18.mdl volume "hole_man" added
-{Volume "hole_man"
-	{Box 11.2 16.0 6.0}
-	{Bone "turret"}
-	{Position -1.4	11.0	5.2}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m18.mdl volume "hole_tur" added
-{Volume "hole_tur"
-	{Polyhedron "hole_tur.vol"}
-	{Bone "turret"}
-	{Position 0.0	0.0	0.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m18.mdl volume "highlights_mto" added
-{Volume "highlights_mto"
-	{Box 40.0 24.0 19.0}
-	{Bone "engine"}
-	{Position 0.3	10.0	-8.5}
 }

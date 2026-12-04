@@ -364,15 +364,15 @@
 	{Bone "engine"}
 	{Position 5.0	0.0	-10.0}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m26_pershing.mdl volume "gun" replaces the wreck volume of that name
+; 2026-12-03 wreck job 5 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): original wreck volume "gun" back (the living copy of wreck job 4 differed: size, matrix); figure in the wreck def
 {Volume "gun"
-	{Cylinder 2.17353 91.9024}
+	{Cylinder 2.17353 71.9024}
 	{Bone "gun_rot"}
 	{Matrix34
 		0	0	-1
 		0	1	0
 		1	0	0
-		32.3113	-0.0111389	-0.778038
+		42.3113	-0.0111476	-0.778041
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living m26_pershing.mdl volume "mantlet" replaces the wreck volume of that name; .vol mantlet.vol copied as mantlet_live.vol
@@ -476,93 +476,9 @@
 	{Bone "body"}
 	{Position 0.0	0.0	0.0}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m26_pershing.mdl volume "inbody" added
-{Volume "inbody"
-	{Box 40.0 36.0 18.0}
-	{Bone "body"}
-	{Position 9.0	0.0	3.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m26_pershing.mdl volume "inbody1" added
-{Volume "inbody1"
-	{Box 10.0 36.0 14.0}
-	{Bone "body"}
-	{Position 34.0	0.0	1.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m26_pershing.mdl volume "hole_bod" added
-{Volume "hole_bod"
-	{Polyhedron "hole_bod.vol"}
-	{Bone "body"}
-	{Position 0.0	0.0	0.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m26_pershing.mdl volume "hole_man" added
-{Volume "hole_man"
-	{Box 30.0 20.0 9.0}
-	{Bone "turret"}
-	{Position 12.0	0.0	0.8}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m26_pershing.mdl volume "inventory" added
-{Volume "inventory"
-	{Box 18.0 36.0 12.0}
-	{Bone "body"}
-	{Position 16.0	0.0	-1.0}
-}
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living m26_pershing.mdl volume "turret" added
 {Volume "turret"
 	{Polyhedron "turret.vol"}
 	{Bone "turret"}
 	{Position 0.0	0.0	0.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m26_pershing.mdl volume "inturret" added
-{Volume "inturret"
-	{Box 22.0 28.0 14.0}
-	{Bone "turret"}
-	{Position -4.0	0.0	2.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m26_pershing.mdl volume "inturret1" added
-{Volume "inturret1"
-	{Cylinder 18.0 5.0}
-	{Bone "turret"}
-	{Position 0.0	0.0	-8.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m26_pershing.mdl volume "zipl1" added
-{Volume "zipl1"
-	{Polyhedron "zipl1.vol"}
-	{Bone "body"}
-	{Position 0.0	0.0	0.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m26_pershing.mdl volume "zipl2" added
-{Volume "zipl2"
-	{Polyhedron "zipl2.vol"}
-	{Bone "body"}
-	{Position 0.0	0.0	0.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m26_pershing.mdl volume "zipl3" added
-{Volume "zipl3"
-	{Polyhedron "zipl3.vol"}
-	{Bone "body"}
-	{Position 0.0	0.0	0.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m26_pershing.mdl volume "zipr1" added
-{Volume "zipr1"
-	{Polyhedron "zipr1.vol"}
-	{Bone "body"}
-	{Position 0.0	0.0	0.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m26_pershing.mdl volume "zipr2" added
-{Volume "zipr2"
-	{Polyhedron "zipr2.vol"}
-	{Bone "body"}
-	{Position 0.0	0.0	0.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m26_pershing.mdl volume "zipr3" added
-{Volume "zipr3"
-	{Polyhedron "zipr3.vol"}
-	{Bone "body"}
-	{Position 0.0	0.0	0.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m26_pershing.mdl volume "highlights_mto" added
-{Volume "highlights_mto"
-	{Box 40.0 36.0 14.0}
-	{Bone "engine"}
-	{Position 4.0	0.0	-4.0}
 }

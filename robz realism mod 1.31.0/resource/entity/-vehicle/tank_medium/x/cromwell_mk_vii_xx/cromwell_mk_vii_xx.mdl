@@ -248,15 +248,15 @@
 	{Bone "engine"}
 	{Position 4.0	0.0	-6.6}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living cromwell_mk_vii.mdl volume "gun" replaces the wreck volume of that name
+; 2026-12-03 wreck job 5 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): original wreck volume "gun" back (the living copy of wreck job 4 differed: size, bone gun -> gun_rot, matrix); figure in the wreck def
 {Volume "gun"
-	{Cylinder 1.72475 49.8661}
-	{Bone "gun_rot"}
+	{Cylinder 1.72475 39.8661}
+	{Bone "gun"}
 	{Matrix34
-		0	0	-1
 		0	1	0
+		0	0	1
 		1	0	0
-		18.1523	-0.0435028	3.11439
+		-0.442554	0.0212663	-0.00634151
 	}
 }
 {Volume "part1"
@@ -345,54 +345,6 @@
 	{Polyhedron "body7.vol"}
 	{Bone "body"}
 	{Position 0.0	-0.2	0.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living cromwell_mk_vii.mdl volume "inbody" added
-{Volume "inbody"
-	{Box 43.0 34.0 20.0}
-	{Bone "body"}
-	{Position 20.0	0.0	0.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living cromwell_mk_vii.mdl volume "inbody1" added
-{Volume "inbody1"
-	{Box 9.0 34.0 10.0}
-	{Bone "body"}
-	{Position 46.0	0.0	-5.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living cromwell_mk_vii.mdl volume "inventory" added
-{Volume "inventory"
-	{Box 32.0 32.0 12.0}
-	{Bone "body"}
-	{Position 8.0	0.0	-4.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living cromwell_mk_vii.mdl volume "inturret" added
-{Volume "inturret"
-	{Box 24.0 27.0 18.0}
-	{Bone "turret"}
-	{Position -2.0	0.0	-2.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living cromwell_mk_vii.mdl volume "zipl1" added
-{Volume "zipl1"
-	{Polyhedron "zipl1.vol"}
-	{Bone "body"}
-	{Position 0.0	-0.2	0.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living cromwell_mk_vii.mdl volume "zipr1" added
-{Volume "zipr1"
-	{Polyhedron "zipr1.vol"}
-	{Bone "body"}
-	{Position 0.0	-0.2	0.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living cromwell_mk_vii.mdl volume "zipr2" added
-{Volume "zipr2"
-	{Polyhedron "zipr2.vol"}
-	{Bone "body"}
-	{Position 0.0	-0.2	0.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living cromwell_mk_vii.mdl volume "highlights_mto" added
-{Volume "highlights_mto"
-	{Box 34.0 36.0 18.0}
-	{Bone "engine"}
-	{Position 4.0	0.0	-4.6}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living cromwell_mk_vii.mdl volume "armor1" added
 {Volume "armor1"

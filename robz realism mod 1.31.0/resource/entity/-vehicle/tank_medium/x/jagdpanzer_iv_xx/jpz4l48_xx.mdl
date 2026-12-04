@@ -400,15 +400,15 @@
 	{Bone "body"}
 	{Position -33.552	-0.00194368	8.24783}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living jpz4l48.mdl volume "gun" replaces the wreck volume of that name
+; 2026-12-03 wreck job 5 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): original wreck volume "gun" back (the living copy of wreck job 4 differed: bone gun -> gun_rot, matrix); figure in the wreck def
 {Volume "gun"
 	{Cylinder 1.4964 74.6669}
-	{Bone "gun_rot"}
+	{Bone "gun"}
 	{Matrix34
-		0	0	-1
-		0	1	0
-		1	0	0
-		40.806	0.539904	0.0121818
+		-0.00334269	0.981632	0.190755
+		0.0147209	-0.190687	0.981541
+		0.999886	0.00608907	-0.0138138
+		-0.820984	-0.195173	0.439263
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living jpz4l48.mdl volume "mantlet" replaces the wreck volume of that name; .vol mantlet.vol copied as mantlet_live2.vol
@@ -601,17 +601,6 @@
 		29.3232	-4.38384	8.96396
 	}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living jpz4l48.mdl volume "crew" added
-{Volume "crew"
-	{Box 30.7845 21.9742 34.8807}
-	{Bone "body"}
-	{Matrix34
-		-1	0	0
-		0	0	1
-		0	1	0
-		6.802	-0.00188065	2.88528
-	}
-}
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living jpz4l48.mdl volume "engine1" added
 {Volume "engine1"
 	{Polyhedron "engine1.vol"}
@@ -623,10 +612,4 @@
 	{Polyhedron "engine2.vol"}
 	{Bone "engine"}
 	{Position 39.0301	0.0029974	-6.23772}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living jpz4l48.mdl volume "inventory" added
-{Volume "inventory"
-	{Box 19.9312 25.8404 17.1869}
-	{Bone "body"}
-	{Position 7.03114	0.467598	2.82101}
 }

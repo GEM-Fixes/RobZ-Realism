@@ -292,24 +292,6 @@
 	{Bone "body"}
 	{Position 1.0	0.0	2.5}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz7.mdl volume "inbody" added
-{Volume "inbody"
-	{Box 72.0 18.0 5.0}
-	{Bone "body"}
-	{Position 0.0	0.0	3.5}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz7.mdl volume "inbody1" added
-{Volume "inbody1"
-	{Box 8.0 20.0 15.0}
-	{Bone "body"}
-	{Position 32.0	5.6	13.5}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz7.mdl volume "ram" added
-{Volume "ram"
-	{Polyhedron "ram.vol"}
-	{Bone "body"}
-	{Position 5.80116	-0.150021	-5.08401}
-}
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz7.mdl volume "trackleft" added
 {Volume "trackleft"
 	{Polyhedron "trackleft.vol"}
@@ -330,16 +312,5 @@
 		0	0	1
 		0	1	0
 		-5.33827	-13.6882	0.791177
-	}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz7.mdl volume "highlights_mto" added; .vol engine.vol copied as engine_live.vol
-{Volume "highlights_mto"
-	{Polyhedron "engine_live.vol"}
-	{Bone "engine"}
-	{Matrix34
-		0.999597	0	0.0284047
-		0	1	0
-		-0.0284047	0	0.999597
-		0.986681	0.28832	-5.01003
 	}
 }

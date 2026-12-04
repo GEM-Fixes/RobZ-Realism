@@ -174,15 +174,15 @@
 	{Bone "body"}
 	{Position -14.4471	-0.136917	-2.59104}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living obice210.mdl volume "gun_rot" replaces the wreck volume of that name; .vol gun_rot.vol copied as gun_rot_live.vol
+; 2026-12-03 wreck job 5 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): original wreck volume "gun_rot" back (the living copy of wreck job 4 differed: .vol gun_rot.vol -> gun_rot_live.vol); figure in the wreck def
 {Volume "gun_rot"
-	{Polyhedron "gun_rot_live.vol"}
+	{Polyhedron "gun_rot.vol"}
 	{Bone "gun_rot"}
 	{Matrix34
 		1	0	0
 		0	0	-1
 		0	1	0
-		21.7881	-7.02141	-0.0849918
+		21.7881	-7.02141	-0.0849919
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living obice210.mdl volume "gun" replaces the wreck volume of that name

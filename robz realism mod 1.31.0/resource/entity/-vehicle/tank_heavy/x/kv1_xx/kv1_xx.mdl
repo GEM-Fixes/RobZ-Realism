@@ -304,15 +304,15 @@
 	{Bone "engine"}
 	{Position -30.0	0.0	21.0}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living kv1.mdl volume "gun" replaces the wreck volume of that name
+; 2026-12-03 wreck job 5 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): original wreck volume "gun" back (the living copy of wreck job 4 differed: size, matrix); figure in the wreck def
 {Volume "gun"
-	{Cylinder 1.52983 55.2795}
+	{Cylinder 1.52983 35.2795}
 	{Bone "gun"}
 	{Matrix34
 		0	1	0
 		0	0	1
 		1	0	0
-		17.2839	-0.222746	-2.01849
+		27.2839	-0.222747	-2.01849
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living kv1.mdl volume "mantlet" replaces the wreck volume of that name; .vol mantlet.vol copied as mantlet_live.vol
@@ -374,63 +374,9 @@
 	{Bone "turret"}
 	{Position 3.7297	20.3565	7.30968}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living kv1.mdl volume "inbody" added
-{Volume "inbody"
-	{Box 46.0 34.0 18.0}
-	{Bone "body"}
-	{Position 24.0	0.0	1.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living kv1.mdl volume "inbody1" added
-{Volume "inbody1"
-	{Box 8.0 34.0 10.0}
-	{Bone "body"}
-	{Position 51.0	0.0	-3.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living kv1.mdl volume "inventory" added
-{Volume "inventory"
-	{Box 20.0 28.0 8.0}
-	{Bone "body"}
-	{Position 12.0	0.0	-5.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living kv1.mdl volume "inventory1" added
-{Volume "inventory1"
-	{Box 20.0 5.0 10.0}
-	{Bone "body"}
-	{Position 37.0	-14.5	-4.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living kv1.mdl volume "ram" added
-{Volume "ram"
-	{Polyhedron "ram.vol"}
-	{Bone "body"}
-	{Position 4.8115	0	-13.2634}
-}
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living kv1.mdl volume "turret" added
 {Volume "turret"
 	{Polyhedron "turret.vol"}
 	{Bone "turret"}
 	{Position 0.0	0.0	0.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living kv1.mdl volume "hole_man" added
-{Volume "hole_man"
-	{Box 24.0 13.2 12.0}
-	{Bone "turret"}
-	{Position 12.0	-0.8	11.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living kv1.mdl volume "inturret" added
-{Volume "inturret"
-	{Box 24.0 25.0 12.0}
-	{Bone "turret"}
-	{Position -6.0	0.0	12.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living kv1.mdl volume "inturret1" added
-{Volume "inturret1"
-	{Cylinder 15.0 9.0}
-	{Bone "turret"}
-	{Position 0.0	0.0	1.5}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living kv1.mdl volume "highlights_mto" added
-{Volume "highlights_mto"
-	{Box 44.0 34.0 20.0}
-	{Bone "engine"}
-	{Position -30.0	0.0	23.0}
 }

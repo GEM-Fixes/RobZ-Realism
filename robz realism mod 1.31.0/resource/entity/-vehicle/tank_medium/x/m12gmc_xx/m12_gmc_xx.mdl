@@ -266,15 +266,15 @@
 	{Bone "body"}
 	{Position 0.0	0.0	0.0}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m12_gmc.mdl volume "gun" replaces the wreck volume of that name; .vol gun.vol copied as gun_live.vol
+; 2026-12-03 wreck job 5 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): original wreck volume "gun" back (the living copy of wreck job 4 differed: .vol gun.vol -> gun_live.vol); figure in the wreck def
 {Volume "gun"
-	{Polyhedron "gun_live.vol"}
+	{Polyhedron "gun.vol"}
 	{Bone "gun_rot"}
 	{Matrix34
 		0	0	-1
 		0	1	0
 		1	0	0
-		-34.7021	-0.000835419	-0.126057
+		-34.7021	-0.000835419	-0.126055
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living m12_gmc.mdl volume "mantlet1" replaces the wreck volume of that name
@@ -368,45 +368,9 @@
 	{Bone "body"}
 	{Position 0.0	0.0	0.0}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m12_gmc.mdl volume "inbody" added
-{Volume "inbody"
-	{Box 12.0 28.0 22.0}
-	{Bone "body"}
-	{Position 20.6	0.0	2.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m12_gmc.mdl volume "inbody1" added
-{Volume "inbody1"
-	{Box 10.0 28.0 18.0}
-	{Bone "body"}
-	{Position 31.6	0.0	0.0}
-}
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living m12_gmc.mdl volume "engine" added
 {Volume "engine"
 	{Box 26.0 28.0 20.0}
 	{Bone "body"}
 	{Position 0.6	0.0	2.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m12_gmc.mdl volume "hole_bod" added
-{Volume "hole_bod"
-	{Polyhedron "hole_bod.vol"}
-	{Bone "body"}
-	{Position 0.0	0.0	0.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m12_gmc.mdl volume "inventory" added
-{Volume "inventory"
-	{Box 24.0 4.2 16.0}
-	{Bone "body"}
-	{Position -34.4	12.7	5.2}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m12_gmc.mdl volume "inventory1" added
-{Volume "inventory1"
-	{Box 16.0 4.2 16.0}
-	{Bone "body"}
-	{Position -38.4	-12.7	5.2}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m12_gmc.mdl volume "sticky" added
-{Volume "sticky"
-	{Box 36.0 32.0 2.0}
-	{Bone "body"}
-	{Position -30.0	0.0	-2.0}
 }

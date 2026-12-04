@@ -335,18 +335,6 @@
 	{Bone "body"}
 	{Position 0.0	0.0	0.0}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m5a1.mdl volume "inbody" added
-{Volume "inbody"
-	{Box 30.0 25.0 18.0}
-	{Bone "body"}
-	{Position 7.0	0.0	1.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m5a1.mdl volume "inbody1" added
-{Volume "inbody1"
-	{Box 7.0 25.0 12.0}
-	{Bone "body"}
-	{Position 25.0	0.0	-1.0}
-}
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living m5a1.mdl volume "gun" added
 {Volume "gun"
 	{Cylinder 1.02334 24.5922}
@@ -356,29 +344,6 @@
 		0	0	1
 		-1	0	0
 		14.7281	0.292601	0.401455
-	}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m5a1.mdl volume "inventory" added
-{Volume "inventory"
-	{Box 10.0 10.0 8.0}
-	{Bone "body"}
-	{Position -8.0	8.0	-4.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m5a1.mdl volume "inventory1" added
-{Volume "inventory1"
-	{Box 10.0 10.0 8.0}
-	{Bone "body"}
-	{Position -8.0	-8.0	-4.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m5a1.mdl volume "ram" added
-{Volume "ram"
-	{Polyhedron "ram.vol"}
-	{Bone "body"}
-	{Matrix34
-		0	-1	0
-		1	0	0
-		0	0	1
-		-0.0017612	-0.315403	-20.3215
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living m5a1.mdl volume "shieldl1" added
@@ -398,22 +363,4 @@
 	{Polyhedron "turret1.vol"}
 	{Bone "turret"}
 	{Position 0.0	0.0	0.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m5a1.mdl volume "hole_man" added
-{Volume "hole_man"
-	{Box 18.0 8.0 6.0}
-	{Bone "turret"}
-	{Position 10.0	0.0	6.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m5a1.mdl volume "inturret" added
-{Volume "inturret"
-	{Cylinder 12.0 13.0}
-	{Bone "turret"}
-	{Position -1.0	0.0	5.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m5a1.mdl volume "highlights_mto" added
-{Volume "highlights_mto"
-	{Box 18.0 34.0 20.0}
-	{Bone "engine"}
-	{Position -27.0	0.0	4.0}
 }

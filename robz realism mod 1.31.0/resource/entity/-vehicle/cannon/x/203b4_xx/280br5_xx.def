@@ -5,6 +5,8 @@
 	{Volume "body"
 	}
 	{Volume "gun"
+		{thickness 90	; 2026-12-03 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): barrel figure of the living 280br5 gun (barrels job final.tsv, 280mm_gun, [E] how mean 128.0 x 0.7 (mean measured, barrels2 scale)); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom), read 0/0/0/0/0/0 after death
+		}
 	}
 	{Volume "part1"
 	}
@@ -15,10 +17,5 @@
 	{Volume "part4"
 	}
 	{Volume "part5"
-	}
-	{volume "inventory"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
-		{tags "explosive"}	; living tags of the copied volume, was none
-		{thickness 0.1	; 2026-12-03 (owner: "Copy them"): wreck volume = the living 280br5 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
-		}
 	}
 }

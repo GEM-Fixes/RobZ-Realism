@@ -23,7 +23,9 @@
 		}
 	}
 	{Volume "gun"
-		{thickness 20	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living panhard_rom figures (geometry differs, slots agree); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		;{thickness 20	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living panhard_rom figures (geometry differs, slots agree); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		;}
+		{thickness 13	; 2026-12-03 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): barrel figure of the living panhard_rom Gun (barrels job final.tsv, 25mm_sa35, [E] small mean 18.5 x 0.7 (mean measured, barrels2 scale)); was 20/20/20/20/20/20 (front/top/left/right/rear/bottom), read 20/20/20/20/20/20 after death
 		}
 	}
 	{Volume "part1"
@@ -47,18 +49,9 @@
 	}
 	{Volume "wheelr2"
 	}
-	{volume "crew"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
-		{thickness 1	; 2026-12-03 (owner: "Copy them"): wreck volume = the living panhard_rom volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
-		}
-	}
 	{volume "engine"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
 		{thickness 10	; 2026-12-03 (owner: "Copy them"): wreck volume = the living panhard_rom volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
 			{rear 15}	; was 0
-		}
-	}
-	{volume "inventory"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
-		{tags "explosive"}	; living tags of the copied volume, was none
-		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living panhard_rom volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
 		}
 	}
 }

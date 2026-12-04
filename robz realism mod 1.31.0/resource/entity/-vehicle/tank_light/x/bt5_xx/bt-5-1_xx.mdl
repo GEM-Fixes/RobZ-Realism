@@ -234,20 +234,20 @@
 	{Bone "body"}
 	{Position 25.3082	0.00754201	13.2792}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living bt-5-1.mdl volume "gun" replaces the wreck volume of that name
+; 2026-12-03 wreck job 5 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): original wreck volume "gun" back (the living copy of wreck job 4 differed: matrix); figure in the wreck def
 {Volume "gun"
 	{Cylinder 1.48873 25.3937}
 	{Bone "gun"}
 	{Matrix34
-		0.000569987	0	-1
-		0.00144291	0.999999	0
-		0.999999	-0.00144291	0.000570033
-		-3.37544	-0.0174314	0.0183537
+		0.000584677	0	-1
+		0.00144293	0.999999	0
+		0.999999	-0.00144289	0.000584915
+		-3.37545	-0.0174311	0.0185388
 	}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living bt-5-1.mdl volume "gun_rot" replaces the wreck volume of that name; .vol gun_rot.vol copied as gun_rot_live.vol
+; 2026-12-03 wreck job 5 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): original wreck volume "gun_rot" back (the living copy of wreck job 4 differed: .vol gun_rot.vol -> gun_rot_live.vol); figure in the wreck def
 {Volume "gun_rot"
-	{Polyhedron "gun_rot_live.vol"}
+	{Polyhedron "gun_rot.vol"}
 	{Bone "gun_rot"}
 	{Matrix34
 		1	0	0
@@ -356,32 +356,9 @@
 		12.2172	0.186183	-0.10743
 	}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living bt-5-1.mdl volume "crew" added
-{Volume "crew"
-	{Box 13.8227 14.7609 28.9779}
-	{Bone "body"}
-	{Position 12.3121	0.00754153	11.7578}
-}
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living bt-5-1.mdl volume "engine" added
 {Volume "engine"
 	{Box 31.3117 11.1869 16.5382}
 	{Bone "engine"}
 	{Position 2.67634	0	-9.14787}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living bt-5-1.mdl volume "inventory" added
-{Volume "inventory"
-	{Box 13.6858 14.7609 15.1767}
-	{Bone "body"}
-	{Position 1.90437	0.00754233	7.47011}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living bt-5-1.mdl volume "ram" added
-{Volume "ram"
-	{Polyhedron "ram.vol"}
-	{Bone "body"}
-	{Matrix34
-		1	0	0
-		0	0	1
-		0	-1	0
-		-1.33615	0.00754219	0.423532
-	}
 }

@@ -2,10 +2,16 @@
 {game_entity
 	(include "t34_2_g_body.inc")
 	{volume "body1"	; 2026-12-03 (owner: "get all the entities done"): added, the wreck read 0/0/0/0/0/0 here
-		{thickness 45	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living t34_2_ger figures (geometry differs, mapped by face direction); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
-			{top 0.1}	; was 0
-			{rear 40}	; was 0
-			{bottom 0.1}	; was 0
+		;{thickness 45	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living t34_2_ger figures (geometry differs, mapped by face direction); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			;{top 0.1}	; was 0
+			;{rear 40}	; was 0
+			;{bottom 0.1}	; was 0
+		;}
+		{thickness 45	; 2026-12-03 (owner: "111.1 fix those"): wreck side checked by geometry against the living t34_2_ger (first living hull face on the same line of fire, world frame) [I]; was 45/0.1/45/45/40/0.1 (front/top/left/right/rear/bottom)
+			{top 0.1}	; was 0.1
+			{right 94.7}	; was 45
+			{rear 40}	; was 40
+			{bottom 20}	; was 0.1
 		}
 	}
 	{volume "body2"	; 2026-12-03 (owner: "get all the entities done"): added, the wreck read 0/0/0/0/0/0 here
@@ -24,6 +30,10 @@
 	{volume "turret2"	; 2026-12-03 (owner: "get all the entities done"): added, the wreck read 0/0/0/0/0/0 here
 		{thickness 46.2	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living t34_2_ger figures (index (no geometry)); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
 			{top 12.2}	; was 0
+		}
+	}
+	{volume "gun"	; 2026-12-03 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): block added, the wreck read 0/0/0/0/0/0 here after death
+		{thickness 26	; 2026-12-03 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): barrel figure of the living t34_2_ger gun (barrels job final.tsv, 76mm_f34, [E] mv mean 37.4 x 0.7 (mean measured, barrels2 scale)); was none in this def
 		}
 	}
 }

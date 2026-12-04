@@ -37,12 +37,12 @@
 		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living dodgewc55 volume (same shape), takes what the living reads now; was 2/2/2/2/2/2 (front/top/left/right/rear/bottom)
 		}
 	}
-	{volume "inbody"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
-		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living dodgewc55 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
-		}
-	}
 	{volume "gun"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
 		{thickness 20	; 2026-12-03 (owner: "Copy them"): wreck volume = the living dodgewc55 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "gun"	; 2026-12-03 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): block added, the wreck read 20/20/20/20/20/20 here after death
+		{thickness 19	; 2026-12-03 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): barrel figure of the living dodgewc55 gun (barrels job final.tsv, 37mm_m6, [E] small mean 27.3 x 0.7 (mean measured, barrels2 scale)); was none in this def
 		}
 	}
 }

@@ -1,11 +1,17 @@
 {game_entity
 	{Extension "nashorn_xx.mdl"}
 	{Volume "body1"
-		{thickness 15	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living nashorn figures (geometry differs, mapped by face direction); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
-			{front 30}	; was 0
-			{left 20}	; was 0
-			{right 20}	; was 0
-			{rear 10.1}	; was 0
+		;{thickness 15	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living nashorn figures (geometry differs, mapped by face direction); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			;{front 30}	; was 0
+			;{left 20}	; was 0
+			;{right 20}	; was 0
+			;{rear 10.1}	; was 0
+		;}
+		{thickness 15	; 2026-12-03 (owner: "111.1 fix those"): wreck side checked by geometry against the living nashorn (first living hull face on the same line of fire, world frame) [I]; was 30/15/20/20/10.1/15 (front/top/left/right/rear/bottom)
+			{front 30}	; was 30
+			{left 20}	; was 20
+			{right 20}	; was 20
+			{rear 10}	; was 10.1
 		}
 	}
 	{Volume "body2"
@@ -17,8 +23,13 @@
 		}
 	}
 	{Volume "body3"
-		{thickness 10	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living nashorn figures (geometry differs, mapped by face direction); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
-			{top 0.1}	; was 0
+		;{thickness 10	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living nashorn figures (geometry differs, mapped by face direction); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			;{top 0.1}	; was 0
+		;}
+		{thickness 15	; 2026-12-03 (owner: "111.1 fix those"): wreck side checked by geometry against the living nashorn (first living hull face on the same line of fire, world frame) [I]; was 10/0.1/10/10/10/10 (front/top/left/right/rear/bottom)
+			{right 20}	; was 10
+			{rear 10}	; was 10
+			{bottom 10}	; was 10
 		}
 	}
 	{Volume "gun"

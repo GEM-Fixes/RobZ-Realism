@@ -1,17 +1,24 @@
 {game_entity
 	{Extension "sdkfz251_10_xx.mdl"}
 	{volume "body"
-		{thickness 8	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living np_sdkfz251_10 figures (geometry differs, mapped by face direction); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
-			{front 14.5}	; was 0
-			{top 0.1}	; was 0
-			{right 14.5}	; was 0
+		;{thickness 8	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living np_sdkfz251_10 figures (geometry differs, mapped by face direction); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			;{front 14.5}	; was 0
+			;{top 0.1}	; was 0
+			;{right 14.5}	; was 0
+		;}
+		{thickness 8	; 2026-12-03 (owner: "111.1 fix those"): wreck side checked by geometry against the living np_sdkfz251_10 (first living hull face on the same line of fire, world frame) [I]; was 14.5/0.1/8/14.5/8/8 (front/top/left/right/rear/bottom)
+			{front 10}	; was 14.5
+			{top 0.1}	; was 0.1
 		}
 	}
 	{volume "body2"
-		{thickness 8	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living np_sdkfz251_10 figures (geometry differs, mapped by face direction); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
-			{top 10}	; was 0
-			{rear 0.1}	; was 0
-			{bottom 0.1}	; was 0
+		;{thickness 8	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living np_sdkfz251_10 figures (geometry differs, mapped by face direction); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			;{top 10}	; was 0
+			;{rear 0.1}	; was 0
+			;{bottom 0.1}	; was 0
+		;}
+		{thickness 8	; 2026-12-03 (owner: "111.1 fix those"): wreck side checked by geometry against the living np_sdkfz251_10 (first living hull face on the same line of fire, world frame) [I]; was 8/10/8/8/0.1/0.1 (front/top/left/right/rear/bottom)
+			{top 10}	; was 10
 		}
 	}
 	{volume "engine"

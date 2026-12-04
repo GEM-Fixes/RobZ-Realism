@@ -200,15 +200,15 @@
 	{Bone "body"}
 	{Position 0.0	0.0	0.0}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living hummel.mdl volume "gun" replaces the wreck volume of that name
+; 2026-12-03 wreck job 5 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): original wreck volume "gun" back (the living copy of wreck job 4 differed: matrix); figure in the wreck def
 {Volume "gun"
 	{Cylinder 2.29553 94.685}
 	{Bone "gun"}
 	{Matrix34
-		0	1	0
-		0	0	1
-		1	0	0
-		0.244549	-0.24966	-0.89235
+		0.0871308	0.996195	-0.0020777
+		0.110546	-0.00759599	0.993842
+		0.990044	-0.0868239	-0.110787
+		0.00779343	-1.05707	-1.30931
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living hummel.mdl volume "sticky" replaces the wreck volume of that name; .vol sticky.vol copied as sticky_live.vol
@@ -251,57 +251,15 @@
 	{Bone "body"}
 	{Position 0.0	0.0	0.0}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living hummel.mdl volume "inbody" added
-{Volume "inbody"
-	{Box 34.0 36.0 14.0}
-	{Bone "body"}
-	{Position 38.0	0.0	-13.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living hummel.mdl volume "inbody1" added
-{Volume "inbody1"
-	{Box 20.0 34.0 12.0}
-	{Bone "body"}
-	{Position 31.0	0.0	-2.5}
-}
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living hummel.mdl volume "engine" added
 {Volume "engine"
 	{Box 26.0 36.0 23.0}
 	{Bone "engine"}
 	{Position 0.0	0.0	-8.0}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living hummel.mdl volume "hole_bod" added
-{Volume "hole_bod"
-	{Polyhedron "hole_bod.vol"}
-	{Bone "body"}
-	{Position 0.0	0.0	0.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living hummel.mdl volume "hole_man" added
-{Volume "hole_man"
-	{Polyhedron "hole_man.vol"}
-	{Bone "body"}
-	{Position 0.0	0.0	0.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living hummel.mdl volume "inventory" added
-{Volume "inventory"
-	{Box 6.53137 35.4243 11.2546}
-	{Bone "body"}
-	{Position -57.5075	-0.0698364	-5.05897}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living hummel.mdl volume "inventory1" added
-{Volume "inventory1"
-	{Box 24.0 7.0 14.0}
-	{Bone "body"}
-	{Position -43.0	-20.0	3.0}
-}
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living hummel.mdl volume "mantlet" added
 {Volume "mantlet"
 	{Polyhedron "turret.vol"}
 	{Bone "gun_rot1"}
 	{Position 0.0	-1.0	0.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living hummel.mdl volume "ram" added
-{Volume "ram"
-	{Polyhedron "ram.vol"}
-	{Bone "body"}
-	{Position 4.8115	0	-21.777}
 }

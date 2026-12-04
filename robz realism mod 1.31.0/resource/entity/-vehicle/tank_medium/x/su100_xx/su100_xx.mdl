@@ -175,15 +175,15 @@
 	{Bone "body"}
 	{Position 0.0	0.0	0.0}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living su100.mdl volume "gun" replaces the wreck volume of that name
+; 2026-12-03 wreck job 5 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): original wreck volume "gun" back (the living copy of wreck job 4 differed: size, matrix); figure in the wreck def
 {Volume "gun"
-	{Cylinder 1.65128 101.1417}
+	{Cylinder 1.65128 81.1417}
 	{Bone "gun"}
 	{Matrix34
 		0	1	0
 		0	0	1
 		1	0	0
-		25.7849	0	0
+		35.7849	0	0
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living su100.mdl volume "mantlet" replaces the wreck volume of that name; .vol mantlet.vol copied as mantlet_live.vol
@@ -250,75 +250,9 @@
 	{Bone "body"}
 	{Position 0.0	0.0	0.0}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living su100.mdl volume "inbody" added
-{Volume "inbody"
-	{Box 43.0 30.0 13.0}
-	{Bone "body"}
-	{Position 19.5	-0.2	-3.5}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living su100.mdl volume "inbody1" added
-{Volume "inbody1"
-	{Box 7.0 10.0 10.0}
-	{Bone "body"}
-	{Position 31.0	11.0	4.0}
-}
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living su100.mdl volume "engine" added
 {Volume "engine"
 	{Box 36.0 30.0 20.0}
 	{Bone "engine"}
 	{Position 0.0	0.0	3.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living su100.mdl volume "inventory" added
-{Volume "inventory"
-	{Box 18.0 12.0 8.0}
-	{Bone "body"}
-	{Position 29.0	-8.0	-6.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living su100.mdl volume "inventory1" added
-{Volume "inventory1"
-	{Box 14.0 6.0 12.0}
-	{Bone "body"}
-	{Position 14.0	11.0	-4.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living su100.mdl volume "ram" added
-{Volume "ram"
-	{Polyhedron "ram.vol"}
-	{Bone "body"}
-	{Position 4.8115	0	-16.3286}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living su100.mdl volume "incasemate" added
-{Volume "incasemate"
-	{Box 26.0 36.0 15.0}
-	{Bone "body"}
-	{Position 11.0	-0.2	10.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living su100.mdl volume "hole_bod" added
-{Volume "hole_bod"
-	{Polyhedron "hole_bod.vol"}
-	{Bone "body"}
-	{Position 0.0	0.0	0.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living su100.mdl volume "hole_bod2" added
-{Volume "hole_bod2"
-	{Cylinder 7.4 14.0}
-	{Bone "body"}
-	{Position 15.4	-15.2	11.8}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living su100.mdl volume "hole_man" added
-{Volume "hole_man"
-	{Polyhedron "hole_man.vol"}
-	{Bone "body"}
-	{Position 0.0	0.0	0.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living su100.mdl volume "zipl1" added
-{Volume "zipl1"
-	{Box 24.8032 3.54331 3.34646}
-	{Bone "body"}
-	{Position 25.9843	27.3622	4.35697}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living su100.mdl volume "highlights_mto" added
-{Volume "highlights_mto"
-	{Box 34.0 30.0 22.0}
-	{Bone "engine"}
-	{Position 2.0	0.0	6.0}
 }

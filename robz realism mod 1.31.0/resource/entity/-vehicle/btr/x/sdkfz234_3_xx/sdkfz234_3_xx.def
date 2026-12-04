@@ -25,7 +25,9 @@
 	{Volume "gun_rot"
 	}
 	{Volume "gun"
-		{thickness 10	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): wreck takes what the living sdkfz234_3 reads now (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		;{thickness 10	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): wreck takes what the living sdkfz234_3 reads now (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		;}
+		{thickness 24	; 2026-12-03 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): barrel figure of the living sdkfz234_3 Gun (barrels job final.tsv, 75mm_k51, [E] how mean 34.3 x 0.7 (mean measured, barrels2 scale)); was 10/10/10/10/10/10 (front/top/left/right/rear/bottom), read 10/10/10/10/10/10 after death
 		}
 	}
 	{Volume "inventory"
@@ -76,18 +78,9 @@
 			{bottom 0.1}	; was 0
 		}
 	}
-	{volume "inbody"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
-		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living sdkfz234_3 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
-		}
-	}
 	{volume "inbody1"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
 		{tags "inbody"}	; living tags of the copied volume, was none
 		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living sdkfz234_3 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
-		}
-	}
-	{volume "inventory1"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
-		{tags "explosive"}	; living tags of the copied volume, was none
-		{thickness 0.1	; 2026-12-03 (owner: "Copy them"): wreck volume = the living sdkfz234_3 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
 		}
 	}
 	{volume "inventory2"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
@@ -106,11 +99,6 @@
 	{volume "shield1"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
 		{thickness 14.5	; 2026-12-03 (owner: "Copy them"): wreck volume = the living sdkfz234_3 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
 			{rear 10}	; was 0
-		}
-	}
-	{volume "sticky"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
-		{tags "grenade_fg_target"}	; living tags of the copied volume, was none
-		{thickness 0	; 2026-12-03 (owner: "Copy them"): wreck volume = the living sdkfz234_3 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
 		}
 	}
 	{volume "zipr1"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before

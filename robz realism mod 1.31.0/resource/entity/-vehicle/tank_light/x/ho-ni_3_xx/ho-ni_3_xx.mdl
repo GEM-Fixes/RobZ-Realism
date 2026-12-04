@@ -284,15 +284,15 @@
 	{Bone "engine"}
 	{Position 81.0765	0.254528	-6.74533}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living ho-ni_3.mdl volume "gun" replaces the wreck volume of that name
+; 2026-12-03 wreck job 5 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): original wreck volume "gun" back (the living copy of wreck job 4 differed: size, matrix); figure in the wreck def
 {Volume "gun"
-	{Cylinder 1.65728 53.9672}
+	{Cylinder 1.65728 43.9672}
 	{Bone "gun_rot"}
 	{Matrix34
 		0	0	-1
 		0	1	0
 		1	0	0
-		22.7576	3.12559	0.0147552
+		27.7576	3.12559	0.0147546
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living ho-ni_3.mdl volume "mantlet" replaces the wreck volume of that name; .vol mantlet.vol copied as mantlet_live.vol
@@ -353,35 +353,11 @@
 	{Bone "body"}
 	{Position 0.0	0.0	0.0}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living ho-ni_3.mdl volume "inbody" added
-{Volume "inbody"
-	{Box 27.0 26.0 19.0}
-	{Bone "body"}
-	{Position 7.0	0.0	3.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living ho-ni_3.mdl volume "inbody1" added
-{Volume "inbody1"
-	{Box 10.0 26.0 11.0}
-	{Bone "body"}
-	{Position 25.0	0.0	-1.0}
-}
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living ho-ni_3.mdl volume "engine" added
 {Volume "engine"
 	{Box 32.0 26.0 15.0}
 	{Bone "engine"}
 	{Position -1.0	0.0	-6.5}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living ho-ni_3.mdl volume "inventory" added
-{Volume "inventory"
-	{Box 16.0 10.0 7.0}
-	{Bone "body"}
-	{Position 4.0	-8.0	-3.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living ho-ni_3.mdl volume "inventory1" added
-{Volume "inventory1"
-	{Box 16.0 10.0 7.0}
-	{Bone "body"}
-	{Position 4.0	8.0	-3.0}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living ho-ni_3.mdl volume "trackleft" added
 {Volume "trackleft"
@@ -404,16 +380,4 @@
 		0	1	0
 		-2.70773	-3.32278	1.72888
 	}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living ho-ni_3.mdl volume "hole_man" added
-{Volume "hole_man"
-	{Box 20.0 6.0 8.0}
-	{Bone "body"}
-	{Position 14.0	0.0	21.2}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living ho-ni_3.mdl volume "incasemate" added
-{Volume "incasemate"
-	{Box 21.0 26.0 16.0}
-	{Bone "body"}
-	{Position 4.0	0.0	20.0}
 }

@@ -74,21 +74,26 @@
 		1.062	0.0	-0.0248657
 	}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living t90_75m.mdl volume "gun_rot" replaces the wreck volume of that name
+; 2026-12-03 wreck job 5 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): original wreck volume "gun_rot" back (the living copy of wreck job 4 differed: size, matrix); figure in the wreck def
 {Volume "gun_rot"
-	{Box 42.0 3.0 5.0}
+	{Box 13.9501 8.13191 9.07073}
 	{Bone "gun_rot"}
-	{Position -3.20705	-1.931541	0.0749807}
+	{Matrix34
+		0.999999	0	0
+		0	0	1
+		0	-1	0
+		-4.20706	-0.0749888	0.931537
+	}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living t90_75m.mdl volume "gun" replaces the wreck volume of that name
+; 2026-12-03 wreck job 5 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): original wreck volume "gun" back (the living copy of wreck job 4 differed: matrix); figure in the wreck def
 {Volume "gun"
 	{Cylinder 1.50464 56.7}
 	{Bone "gun"}
 	{Matrix34
 		0	-1	0
 		0	0	1
-		-1	0	0
-		-2.71839	-0.0803876	0.0558001
+		-0.999999	0	0
+		-2.71838	-0.0804075	0.522583
 	}
 }
 {Volume "part1"
@@ -152,16 +157,5 @@
 		-0.47159	0	0.881818
 		0	-1	0
 		0.8	0.0	1.0
-	}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living t90_75m.mdl volume "turret_repair" added
-{Volume "turret_repair"
-	{Box 8.0 8.0 20.0}
-	{Bone "turret"}
-	{Matrix34
-		0.881819	0	0.471588
-		-0.47159	0	0.881818
-		0	-1	0
-		-3.5	0.0	-2.0
 	}
 }

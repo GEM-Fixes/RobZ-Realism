@@ -248,7 +248,7 @@
 	{Bone "engine"}
 	{Position 5.0	0.0	-13.0}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m4a3_zippo.mdl volume "gun1" replaces the wreck volume of that name
+; 2026-12-03 wreck job 5 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): original wreck volume "gun1" back (the living copy of wreck job 4 differed: matrix); figure in the wreck def
 {Volume "gun1"
 	{Cylinder 1.64495 33.7967}
 	{Bone "gun_rot"}
@@ -256,10 +256,10 @@
 		0	0	-1
 		0	1	0
 		1	0	0
-		11	-0.255917	-0.0283745
+		22.6315	-0.255917	-0.0283745
 	}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m4a3_zippo.mdl volume "gun2" replaces the wreck volume of that name
+; 2026-12-03 wreck job 5 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): original wreck volume "gun2" back (the living copy of wreck job 4 differed: matrix); figure in the wreck def
 {Volume "gun2"
 	{Cylinder 1.29558 25.3908}
 	{Bone "gun_rot"}
@@ -267,7 +267,7 @@
 		0	0	-1
 		0	1	0
 		1	0	0
-		12	2.00812	6.84035
+		17.0629	2.00812	6.84035
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living m4a3_zippo.mdl volume "mantlet" replaces the wreck volume of that name; .vol mantlet.vol copied as mantlet_live.vol
@@ -365,62 +365,9 @@
 	{Bone "body"}
 	{Position 0.0	0.0	0.0}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m4a3_zippo.mdl volume "inbody" added
-{Volume "inbody"
-	{Box 44.0 28.0 24.0}
-	{Bone "body"}
-	{Position 12.0	0.0	0.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m4a3_zippo.mdl volume "inbody1" added
-{Volume "inbody1"
-	{Box 9.0 28.0 17.0}
-	{Bone "body"}
-	{Position 38.0	0.0	-3.5}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m4a3_zippo.mdl volume "inventory" added
-{Volume "inventory"
-	{Box 14.0 12.0 10.0}
-	{Bone "body"}
-	{Position -6.0	-8.0	-7.5}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m4a3_zippo.mdl volume "inventory1" added
-{Volume "inventory1"
-	{Box 12.0 10.0 10.0}
-	{Bone "body"}
-	{Position 22.0	-19.0	6.4}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m4a3_zippo.mdl volume "inventory2" added
-{Volume "inventory2"
-	{Box 12.0 10.0 10.0}
-	{Bone "body"}
-	{Position 26.0	19.0	6.4}
-}
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living m4a3_zippo.mdl volume "turret" added
 {Volume "turret"
 	{Polyhedron "turret.vol"}
 	{Bone "turret"}
 	{Position 0.0	0.0	0.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m4a3_zippo.mdl volume "hole_man" added
-{Volume "hole_man"
-	{Box 20.0 17.0 6.6}
-	{Bone "turret"}
-	{Position 14.0	0.0	5.4}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m4a3_zippo.mdl volume "inturret" added
-{Volume "inturret"
-	{Cylinder 13.6 17.0}
-	{Bone "turret"}
-	{Position -2.7	0.0	3.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living m4a3_zippo.mdl volume "highlights_mto" added
-{Volume "highlights_mto"
-	{Box 30.0 34.0 20.0}
-	{Bone "engine"}
-	{Matrix34
-		0.990268	0	0.139173
-		0	1	0
-		-0.139173	0	0.990268
-		2.0	0	-9.0
-	}
 }

@@ -62,4 +62,8 @@
 		{thickness 0.1	; 2026-12-03 (owner: "Copy them"): wreck volume = the living kv1s volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
 		}
 	}
+	{volume "gun"	; 2026-12-03 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): block added, the wreck read 0/0/0/0/0/0 here after death
+		{thickness 26	; 2026-12-03 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): barrel figure of the living kv1s gun (barrels job final.tsv, 76mm_zis5, [E] mv mean 37.4 x 0.7 (mean measured, barrels2 scale)); was none in this def
+		}
+	}
 }

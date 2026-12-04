@@ -7,11 +7,17 @@
 	{Volume "body"
 	}
 	{Volume "gun"
+		{thickness 18	; 2026-12-03 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): barrel figure of the living pak57 gun (barrels job final.tsv, 57mm_type2, [E] how mean 26.0 x 0.7 (mean measured, barrels2 scale)); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom), read 0/0/0/0/0/0 after death
+		}
 	}
 	{Volume "part1"
 	}
 	{Volume "part2"
 	}
 	{Volume "turret"
+	}
+	{volume "gun_rot"	; 2026-12-03 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): block added, the wreck read 0/0/0/0/0/0 here after death
+		{thickness 7	; 2026-12-03 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): barrel figure of the living pak57 gun_rot (barrels job final.tsv, 57mm_type2, cradle/mount 7 (owner 119.2)); was none in this def
+		}
 	}
 }

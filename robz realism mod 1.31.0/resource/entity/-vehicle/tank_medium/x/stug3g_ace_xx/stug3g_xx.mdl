@@ -370,15 +370,15 @@
 	{Bone "engine"}
 	{Position 6.0	0.0	-11.5}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living stug3g.mdl volume "gun" replaces the wreck volume of that name
+; 2026-12-03 wreck job 5 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): original wreck volume "gun" back (the living copy of wreck job 4 differed: size, matrix); figure in the wreck def
 {Volume "gun"
-	{Cylinder 1.99831 74.1512}
+	{Cylinder 1.99831 44.1512}
 	{Bone "gun_rot"}
 	{Matrix34
 		0	0	-1
 		0	1	0
 		1	0	0
-		27.3057	-0.378013	0.0897148
+		42.3057	-0.378017	0.0897145
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living stug3g.mdl volume "mantlet" replaces the wreck volume of that name; .vol mantlet.vol copied as mantlet_live.vol
@@ -566,30 +566,6 @@
 	{Bone "body"}
 	{Position 0.0	0.0	0.0}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living stug3g.mdl volume "inbody" added
-{Volume "inbody"
-	{Box 44.0 34.0 12.0}
-	{Bone "body"}
-	{Position 15.0	0.0	-3.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living stug3g.mdl volume "inbody1" added
-{Volume "inbody1"
-	{Box 12.0 10.0 8.0}
-	{Bone "body"}
-	{Position 24.0	11.4	6.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living stug3g.mdl volume "inventory" added
-{Volume "inventory"
-	{Box 16.0 5.8 18.0}
-	{Bone "body"}
-	{Position 21.0	-14.8	2.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living stug3g.mdl volume "inventory1" added
-{Volume "inventory1"
-	{Box 16.0 10.0 12.0}
-	{Bone "body"}
-	{Position -2.0	11.0	-3.0}
-}
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living stug3g.mdl volume "mantlet1" added
 {Volume "mantlet1"
 	{Box 15.8 14.4 1.18033}
@@ -606,42 +582,6 @@
 	{Polyhedron "mgun_shield1.vol"}
 	{Bone "turret_mgun"}
 	{Position -2.01742	1.33676	-1.42065}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living stug3g.mdl volume "hole_man" added; .vol mantlet.vol copied as mantlet_live.vol
-{Volume "hole_man"
-	{Polyhedron "mantlet_live.vol"}
-	{Bone "gun_rot"}
-	{Position 0.0	0.0	0.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living stug3g.mdl volume "hole_bod" added
-{Volume "hole_bod"
-	{Box 16.4 8.0 8.0}
-	{Bone "body"}
-	{Position 11.2	-2.1	11.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living stug3g.mdl volume "hole_bod1" added
-{Volume "hole_bod1"
-	{Box 12.0 6.0 12.9}
-	{Bone "body"}
-	{Position 14.6	-14.8	10.2}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living stug3g.mdl volume "hole_bod2" added
-{Volume "hole_bod2"
-	{Box 12.0 10.4 12.9}
-	{Bone "body"}
-	{Position 14.6	12.5	10.2}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living stug3g.mdl volume "incasemate" added
-{Volume "incasemate"
-	{Box 28.0 34.0 14.0}
-	{Bone "body"}
-	{Position 2.2	0.0	9.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living stug3g.mdl volume "highlights_mto" added
-{Volume "highlights_mto"
-	{Box 26.0 34.0 18.0}
-	{Bone "engine"}
-	{Position 4.0	0.0	-8.4}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living stug3g.mdl volume "cupola" added
 {Volume "cupola"

@@ -68,15 +68,15 @@
 	{Bone "body"}
 	{Position 4.0	0.0	-3.5}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living pak47.mdl volume "gun" replaces the wreck volume of that name
+; 2026-12-03 wreck job 5 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): original wreck volume "gun" back (the living copy of wreck job 4 differed: matrix); figure in the wreck def
 {Volume "gun"
 	{Cylinder 0.94451 37.7782}
 	{Bone "gun"}
 	{Matrix34
-		0	1	0
-		0	0	1
-		1	0	0
-		-0.0858936	0.0291513	0.00373949
+		-0.0411666	0.999032	-0.0155168
+		0.0321639	0.0168469	0.999341
+		0.998634	0.0406403	-0.0328263
+		-0.111687	0.79681	-0.616319
 	}
 }
 {Volume "part1"
@@ -125,16 +125,5 @@
 		-0.706989	0	0.707224
 		0.707224	0	0.706989
 		0.628689	0.0535288	-1.889
-	}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living pak47.mdl volume "turret_repair" added
-{Volume "turret_repair"
-	{Box 16.0 8.0 8.0}
-	{Bone "turret"}
-	{Matrix34
-		0	1	0
-		-0.706989	0	0.707224
-		0.707224	0	0.706989
-		-3.7	0.0	-2.0
 	}
 }

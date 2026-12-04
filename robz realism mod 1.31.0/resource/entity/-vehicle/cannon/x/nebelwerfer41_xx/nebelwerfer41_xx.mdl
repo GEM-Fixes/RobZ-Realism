@@ -102,15 +102,15 @@
 	{Bone "body"}
 	{Position -0.505409	-0.0017604	0.0230542}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living nebelwerfer41.mdl volume "gun" replaces the wreck volume of that name
+; 2026-12-03 wreck job 5 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): original wreck volume "gun" back (the living copy of wreck job 4 differed: bone gun -> gun_rot, matrix); figure in the wreck def
 {Volume "gun"
 	{Cylinder 6.73448 24.6481}
-	{Bone "gun_rot"}
+	{Bone "gun"}
 	{Matrix34
 		0	0	1
 		0	-1	0
 		1	0	0
-		4.69818	-1.19717	0.055294
+		4.86233	-1.19516	-1.77231
 	}
 }
 {Volume "part1"

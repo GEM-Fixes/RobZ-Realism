@@ -29,11 +29,15 @@
 	}
 	{Volume "gun_rot1"
 		{tags "gun"}	; 2026-12-03 (owner: "Copy them"): living tags of the copied volume, was none
-		{thickness 10	; 2026-12-03 (owner: "Copy them"): wreck volume = the living np_sdkfz251_17 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		;{thickness 10	; 2026-12-03 (owner: "Copy them"): wreck volume = the living np_sdkfz251_17 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		;}
+		{thickness 7	; 2026-12-03 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): barrel figure of the living np_sdkfz251_17 gun_rot1 (barrels job final.tsv, 20mm_flak38, cradle/mount 7 (owner 119.2)); was 10/10/10/10/10/10 (front/top/left/right/rear/bottom), read 10/10/10/10/10/10 after death
 		}
 	}
 	{Volume "gun_rot"
-		{thickness 10	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living np_sdkfz251_17 figures (geometry differs, slots agree); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		;{thickness 10	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living np_sdkfz251_17 figures (geometry differs, slots agree); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		;}
+		{thickness 7	; 2026-12-03 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): barrel figure of the living np_sdkfz251_17 gun_rot (barrels job final.tsv, 20mm_flak38, cradle/mount 7 (owner 119.2)); was 10/10/10/10/10/10 (front/top/left/right/rear/bottom), read 10/10/10/10/10/10 after death
 		}
 	}
 	{Volume "gun"

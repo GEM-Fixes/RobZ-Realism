@@ -291,15 +291,15 @@
 	{Bone "engine"}
 	{Position -30.0	0.0	1.0}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living chi-nu.mdl volume "gun" replaces the wreck volume of that name
+; 2026-12-03 wreck job 5 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): original wreck volume "gun" back (the living copy of wreck job 4 differed: size, matrix); figure in the wreck def
 {Volume "gun"
-	{Cylinder 1.98822 55.8093}
+	{Cylinder 1.98822 45.8093}
 	{Bone "gun"}
 	{Matrix34
 		0	1	0
 		0	0	1
 		1	0	0
-		40.8743	-0.0597981	19.3247
+		45.8743	-0.059792	19.3247
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living chi-nu.mdl volume "inventory" replaces the wreck volume of that name
@@ -332,51 +332,9 @@
 	{Bone "body"}
 	{Position 0.0	0.0	0.0}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living chi-nu.mdl volume "inbody" added
-{Volume "inbody"
-	{Box 34.0 26.0 20.0}
-	{Bone "body"}
-	{Position 12.0	0.0	1.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living chi-nu.mdl volume "inbody1" added
-{Volume "inbody1"
-	{Box 9.0 26.0 12.0}
-	{Bone "body"}
-	{Position 33.0	0.0	-3.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living chi-nu.mdl volume "inventory1" added
-{Volume "inventory1"
-	{Box 12.0 18.0 10.0}
-	{Bone "turret"}
-	{Position -18.0	0.0	7.0}
-}
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living chi-nu.mdl volume "mantlet" added
 {Volume "mantlet"
 	{Polyhedron "mantlet.vol"}
 	{Bone "turret"}
 	{Position 0.0	0.3	0.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living chi-nu.mdl volume "ram" added
-{Volume "ram"
-	{Polyhedron "ram.vol"}
-	{Bone "body"}
-	{Position 0.959209	-0.0989767	-20.8341}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living chi-nu.mdl volume "hole_man" added
-{Volume "hole_man"
-	{Box 20.0 8.0 9.0}
-	{Bone "turret"}
-	{Position 10.0	0.3	7.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living chi-nu.mdl volume "inturret" added
-{Volume "inturret"
-	{Box 22.0 22.0 16.0}
-	{Bone "turret"}
-	{Position 1.0	0.0	6.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living chi-nu.mdl volume "highlights_mto" added
-{Volume "highlights_mto"
-	{Box 34.0 26.0 18.0}
-	{Bone "engine"}
-	{Position -35.0	0.0	3.0}
 }

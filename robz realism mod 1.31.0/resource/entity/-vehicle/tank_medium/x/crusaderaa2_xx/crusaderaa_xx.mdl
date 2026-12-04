@@ -253,26 +253,26 @@
 		2.99465	-0.0108316	-0.778488
 	}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living crusaderaa.mdl volume "gun1" replaces the wreck volume of that name
+; 2026-12-03 wreck job 5 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): original wreck volume "gun1" back (the living copy of wreck job 4 differed: matrix); figure in the wreck def
 {Volume "gun1"
 	{Cylinder 0.548906 13.7027}
 	{Bone "gun_rot"}
 	{Matrix34
-		0	0	-1
-		0	1	0
-		1	0	0
-		14.5768	-0.0750675	-2.41164
+		-0.208378	-0.0594246	-0.976241
+		-0.0673198	0.996657	-0.0462978
+		0.975729	0.0560726	-0.211682
+		13.6682	0.811297	-5.59147
 	}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living crusaderaa.mdl volume "gun2" replaces the wreck volume of that name
+; 2026-12-03 wreck job 5 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): original wreck volume "gun2" back (the living copy of wreck job 4 differed: matrix); figure in the wreck def
 {Volume "gun2"
 	{Cylinder 0.548906 13.7027}
 	{Bone "gun_rot"}
 	{Matrix34
-		0	0	-1
-		0	1	0
-		1	0	0
-		14.5768	-0.0750675	2.5609
+		-0.208378	-0.0594246	-0.976241
+		-0.0673198	0.996657	-0.0462978
+		0.975729	0.0560726	-0.211682
+		14.6643	0.670672	-0.884557
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living crusaderaa.mdl volume "mantlet" replaces the wreck volume of that name; .vol mantlet.vol copied as mantlet_live.vol
@@ -333,24 +333,6 @@
 	{Polyhedron "turret_live.vol"}
 	{Bone "turret"}
 	{Position -2.10553	-0.0984771	-3.58856}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living crusaderaa.mdl volume "crew" added
-{Volume "crew"
-	{Box 32.5201 32.575 16.839}
-	{Bone "body"}
-	{Position 12.7691	-0.140506	-1.10881}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living crusaderaa.mdl volume "inventory" added
-{Volume "inventory"
-	{Box 16.5852 8.28178 8.41949}
-	{Bone "body"}
-	{Position 5.00738	11.4773	-4.30385}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living crusaderaa.mdl volume "ram" added
-{Volume "ram"
-	{Polyhedron "ram.vol"}
-	{Bone "body"}
-	{Position -0.284827	0	-13.3142}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living crusaderaa.mdl volume "shieldr2" added
 {Volume "shieldr2"

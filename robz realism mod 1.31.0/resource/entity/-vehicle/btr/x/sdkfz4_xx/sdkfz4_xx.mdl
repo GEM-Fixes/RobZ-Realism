@@ -178,16 +178,11 @@
 		0	0.0605226	-0.455752
 	}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz4.mdl volume "gun" replaces the wreck volume of that name
+; 2026-12-03 wreck job 5 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): original wreck volume "gun" back (the living copy of wreck job 4 differed: size, matrix); figure in the wreck def
 {Volume "gun"
-	{Box 25.3346 18.7137 7.82278}
+	{Box 25.5639 12.0654 20.6285}
 	{Bone "gun"}
-	{Matrix34
-		-1	0	0
-		0	0	-1
-		0	-1	0
-		5.1778	0.0165336	-0.691267
-	}
+	{Position 5.3377	0.286041	0.127899}
 }
 {Volume "part1"
 	{Box 29.3425 24.0084 7.2553}
@@ -287,66 +282,9 @@
 	{Bone "body"}
 	{Position 0.0	0.0	0.0}
 }
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz4.mdl volume "inbody" added
-{Volume "inbody"
-	{Box 20.0 24.0 16.0}
-	{Bone "body"}
-	{Position 17.0	0.0	5.0}
-}
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz4.mdl volume "engine" added
 {Volume "engine"
 	{Box 20.0 18.0 14.0}
 	{Bone "engine"}
 	{Position 0.0	0.0	0.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz4.mdl volume "inventory" added
-{Volume "inventory"
-	{Box 26.0 23.0 13.5635}
-	{Bone "body"}
-	{Matrix34
-		0	1	0
-		-1	0	0
-		0	0	1
-		-8.8121	0.0127162	0.289977
-	}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz4.mdl volume "ram" added
-{Volume "ram"
-	{Polyhedron "ram.vol"}
-	{Bone "body"}
-	{Matrix34
-		-0.92957	0	0.368645
-		0	-1	0
-		0.368645	0	0.92957
-		1.06291	0.195297	-11.682
-	}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz4.mdl volume "inturret" added
-{Volume "inturret"
-	{Cylinder 8.4 14.0}
-	{Bone "turret"}
-	{Position 0.0	0.0	-6.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz4.mdl volume "zipl1" added
-{Volume "zipl1"
-	{Polyhedron "zipl1.vol"}
-	{Bone "body"}
-	{Position 0.0	0.0	0.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz4.mdl volume "zipr1" added
-{Volume "zipr1"
-	{Polyhedron "zipr1.vol"}
-	{Bone "body"}
-	{Position 0.0	0.0	0.0}
-}
-; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz4.mdl volume "highlights_mto" added
-{Volume "highlights_mto"
-	{Box 20.0 18.0 14.0}
-	{Bone "engine"}
-	{Matrix34
-		0.992546	0	-0.121869
-		0	1	0
-		0.121869	0	0.992546
-		0.0	0.0	2.0
-	}
 }
