@@ -890,6 +890,18 @@
 		0.453734	0.0924603	16.4519
 	}
 }
+; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): hole_cab, open cab over driver and commander
+{Volume "hole_cab"
+	{Box 12 32 25}
+	{Bone "body"}
+	{Position 6.77	-0.052	13.846}
+}
+; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): hole_bod, open rear troop bay, floor to above the floor box (walls stay solid)
+{Volume "hole_bod"
+	{Box 51.2 36 9.4}
+	{Bone "body"}
+	{Position -27.23	-0.052	11.646}
+}
 {Volume "engine"
 	{Polyhedron "engine.vol"}
 	{Bone "engine"}
@@ -905,15 +917,11 @@
 		60.2748	-0.0312586	-0.177451
 	}
 }
+; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): sticky
 {Volume "sticky"
-	{Box 53.022 9.93283 36.4944}
+	{Box 53 36.4 2.4}
 	{Bone "body"}
-	{Matrix34
-		-1	0	0
-		0	0	1
-		0	1	0
-		-27.6575	0.012125	23.0718
-	}
+	{Position -27.73	-0.052	9.146}
 }
 {Volume "trackleft"
 	{Polyhedron "trackleft.vol"}

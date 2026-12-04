@@ -113,4 +113,8 @@
 
 	{Extension "wasp.mdl"}
 	{tag "sgf_10 sgr_10"}	; SAFETYGEN: hidden wear pool rungs, front 10 mm, rear 10 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
+	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): open compartment holes, interior tags, seat bones
+	{volume "body" {tags "op_bay"} {able {holed}}}
+	("vol_body_hole_only" name(hole_bodf))
+	("vol_body_hole_only" name(hole_bodr))
 }

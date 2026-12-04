@@ -785,6 +785,18 @@
 	{Bone "body"}
 	{Position 18.0	4.8	8.0}
 }
+; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): hole_cab, open cab over driver and commander
+{Volume "hole_cab"
+	{Box 12 32 25}
+	{Bone "body"}
+	{Position 6.77	-0.052	13.846}
+}
+; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): hole_tur, open top of the Maxson mount over the gunner, down to the bay floor
+{Volume "hole_tur"
+	{Box 20 11.2 27}
+	{Bone "turret"}
+	{Position 4.283	0.386	6.56}
+}
 {Volume "engine"
 	{Box 20.0 18.0 11.8}
 	{Bone "engine"}
@@ -810,10 +822,11 @@
 	{Bone "body"}
 	{Position 4.7743	-0.36403	-14.6536}
 }
+; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): sticky, floor box on the rear bay floor (was a shelf through the cab)
 {Volume "sticky"
-	{Polyhedron "sticky.vol"}
+	{Box 51 36 2.4}
 	{Bone "body"}
-	{Position 0.0	0.0	0.0}
+	{Position -27.93	-0.052	9.346}
 }
 {Volume "trackleft"
 	{Polyhedron "trackleft.vol"}
@@ -860,10 +873,11 @@
 		0	0	0.653625
 	}
 }
+; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): hole_bod, rear bay hole as a box, kept below the gun mount shields
 {Volume "hole_bod"
-	{Polyhedron "hole_bod.vol"}
+	{Box 52 36 12}
 	{Bone "body"}
-	{Position 0.0	0.0	0.0}
+	{Position -27.63	-0.052	14.146}
 }
 {Volume "highlights_mto"
 	{Box 20.0 20.0 12.0}

@@ -4,7 +4,14 @@
 	(include "/properties/selection/vehicle.inc"  scale(1.0))
 	{Extension "sdkfz251_1w.mdl"}
 	{extension "crew2.ext"}
-	{props "vehicle" "armored_car" "tank" "turret" "wheeled" "explosion_throw_crew" "vision_vehicle_high" "open_door2"}
+	{props "vehicle" "armored_car" "tank" "turret" "wheeled" "explosion_throw_crew" "vision_vehicle_high" "open_door2" "opened"}
+	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): "opened" marks the
+	;   open top; bay and hole_bay are the open compartment catch box and its hole (model volumes); bay_floor and the
+	;   interior boxes listed get op_in (inside burst, contract.md); driver and co-driver keep the body5 roof (hole ends
+	;   0.3 m behind them) (otbtr_b)
+	{volume "bay" {able clear {holed} {contact} {nolook}}}
+	("vol_body_hole_only" name(hole_bay))
+	{volume "bay_floor" {able clear {bullet}} {tags "op_in"} {thickness 1}}
 
 	{extender "enumerator"
 		{digit_folder "ger2"}

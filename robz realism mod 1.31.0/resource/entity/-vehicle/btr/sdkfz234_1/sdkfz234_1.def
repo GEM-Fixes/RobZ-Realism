@@ -1,7 +1,9 @@
 {game_entity
 	(include "/properties/armoredcar.ext")
 	(include "/properties/selection/robz_selbox_vehicle_xy.inc" tex("robz_selbox_l3w3.ebm") sx(0.2802) sy(0.5802) ox(-5.4) oy(-2.2))	; 2026-12-04 selbox (owner: "bren tripod is off center but otherwise looks good"): hull 6.03 x 2.53 m [I] from the model, box 7.31 x 3.53 m, class l3w3, centre -0.27 m fore, centre -0.11 m along model Y; was (include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l3w3.ebm") sx(0.2802) sy(0.5802) ox(-5.4)) earlier: 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 6.03 x 2.53 m [I] from the model, box 7.31 x 3.53 m, class l3w3, centre -0.27 m fore; was (include "/properties/selection/vehicle.inc" scale(1.0))
-	{props "vehicle" "armored_car" "tank" "zenite" "turret" "wheeled_8" "with_gun" "vision_vehicle_low" "muzzle_zenite" "switch_mgun"}
+	{props "vehicle" "armored_car" "tank" "zenite" "turret" "wheeled_8" "with_gun" "vision_vehicle_low" "muzzle_zenite" "switch_mgun" "opened"}
+	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): "opened" marks the
+	;   open top; wire mesh grenade screen over the open turret: no hole, no op tags (contract.md section 1) (otbtr_b)
 	{targetClass "armoredcar" "ap fg bullet"}
 	{targetSelector "tank"}
 
@@ -9,6 +11,11 @@
 		{digit_folder "ger"}
 	}
 	{extension "crew.ext"}
+	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): commander on the model bone commander,
+	;   a live target in the open turret; the base crew.ext gives him no bone (otbtr_b)
+	{placer
+		{place "commander" {LinkBone "commander"}}
+	}
 
 	; --- Godny hitbox armor (ported from GodnyMod: sdkfz234_1.def) ---
 	{volume "body"	;нижн€€ передн€€ часть корпуса

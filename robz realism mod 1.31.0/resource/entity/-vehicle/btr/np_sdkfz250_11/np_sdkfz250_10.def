@@ -2,7 +2,14 @@
 {entity
 	(include "/properties/armoredcar.ext")
 	(include "/properties/selection/robz_selbox_vehicle.inc" tex("robz_selbox_l3w3.ebm") sx(0.2556) sy(0.5087))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 5.19 x 2.24 m [I] from the model, box 6.41 x 3.22 m, class l3w3; was (include "/properties/selection/vehicle.inc" scale(1.0))
-	{props "vehicle" "armored_car" "tank" "turret" "wheeled_8" "with_gun" "explosion_throw_crew" "vision_cannon_medium" "muzzle_small"}
+	{props "vehicle" "armored_car" "tank" "turret" "wheeled_8" "with_gun" "explosion_throw_crew" "vision_cannon_medium" "muzzle_small" "opened"}
+	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): "opened" marks the
+	;   open top; bay and hole_bay are the open compartment catch box and its hole (model volumes); bay_floor and the
+	;   interior boxes listed get op_in (inside burst, contract.md); hole ends 0.25 m behind the driver seats (roofed
+	;   driver position) (otbtr_b)
+	{volume "bay" {able clear {holed} {contact} {nolook}}}
+	("vol_body_hole_only" name(hole_bay))
+	{volume "bay_floor" {able clear {bullet}} {tags "op_in"} {thickness 1}}
 	{targetClass "armoredcar" "ap fg bullet"}
 	{targetSelector "tank"}
 	{Extension "sdkfz250_10.mdl"}

@@ -24,6 +24,11 @@
 }
 ("crew_human_link_bone" place(gunner) door(emit2) visor(main))
 ("crew_human_link_bone" place(commander) door(emit2) visor(main))
+; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): the model has no bone commander,
+;   the second turret seat bone is charger: the commander sits there, a live target in the open turret (otbtr_b)
+{placer
+	{place "commander" {LinkBone "charger"}}
+}
 {placer
 	{place "driver"	{visor "main"}}
 }

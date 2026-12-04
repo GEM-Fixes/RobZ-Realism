@@ -264,6 +264,12 @@
 	{Bone "body"}
 	{Position -2.0	0.16	1.39976}
 }
+; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): hole_tur, open turret top down to the hull floor
+{Volume "hole_tur"
+	{Cylinder 6 30}
+	{Bone "body"}
+	{Position -15.773	0.035	5.859}
+}
 {Volume "engine"
 	{Box 18.0 11.0 10.0}
 	{Bone "engine"}

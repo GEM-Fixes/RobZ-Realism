@@ -6663,6 +6663,44 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   For the script side (open): the engine drops bullet hits on holed volumes inside
                   a hole span, so the shell path "op_bay top face" may never fire; m15 and kangaroo
                   crew boxes tagged op_in are 1 mm thick, so bullets can hit them.
+            N-142 RESULT 03:45 2026-12-04 open-top build, job otbtr_a (non-German btr, car/universal,
+                  car/k50_tractor): 44 files (27 def/inc, 17 mdl), no base copies, checked and
+                  committed. [T] not run in the game. Records: E:/arsenal-tmp/wave23/otbtr_a.records.md.
+                  "opened" added to 28 defs. 26 new hole volumes in 15 models; 14 volumes reshaped
+                  (m16 hole_bod and sticky, m20 hole_tur, 5 universal carrier holes, the 6 M2/M3
+                  family sticky boxes: were a lid 1.6 to 2.1 m over the troops, now on the floor
+                  and holed). Seat bones added: gun carrier gunner2 -> seat01, universal carrier
+                  gunner2 -> seat03. Grenades now rest at floor height (0.45 to 1.13 m).
+                  Left with faults: m3, m3_eng, m3_usa keep the old holes (338 side leak rays on
+                  body5); ho-ha keeps its old hole (44 front leak rays, no in_hole in the cab);
+                  m16 101 rays through the lowest 0.15 m of the quad mount shield [I]; t48 61 rays
+                  through the open shield back (by design) and 9 at its front top edge [I];
+                  universal carrier 26 rays into the Bren box partition [I].
+                  No bone, so no crew link: t19 commander; m2halftrack_2 gunner, gunner1, gunner2;
+                  universal carrier gunner. No in_hole: m3a1 rear seats (fuel and ammo boxes),
+                  m2_2 rear (canvas cover kept). Ha-To cab taken as enclosed [I]. Marking only:
+                  car/universal and k50.
+            N-143 RESULT 03:45 2026-12-04 open-top build, job otbtr_b (German btr, car/np_sdkfz*):
+                  68 files (33 def, 4 body includes, 29 mdl, 2 crew.ext), no base copies, checked
+                  and committed. [T] not run in the game. Records:
+                  E:/arsenal-tmp/wave23/otbtr_b.records.md.
+                  "opened" on 42 of 44 defs; the 2 Sd.Kfz. 234 base defs stay closed (the model is
+                  the 234/2 Puma). 23 models in 14 layouts got a catch box "bay", its hole
+                  "hole_bay" and an op_in floor box "bay_floor" (251 np, 251/9, 251/17, 250 np,
+                  250/7, np 234/3, np 234/4, Sd.Kfz. 7, 7/2, 8, np 8.8 flak carrier, car np_sdkfz8,
+                  Wanze). Only the roofs over the bay were opened. Already holed, now prop + floor
+                  box + op_in: 234/3, 234/4, 250/1, 250/11, 251/1, Stuka.
+                  Seat bones: 222 commander -> "charger" (crew.ext); 234/1 commander ->
+                  "commander" (in the def); np 251/9 seat8 bone seat05 -> seat08.
+                  op_bay NOT used by this job: on whole-hull volumes it would also count engine
+                  deck and driver roof hits as inside. Script side must not rely on op_bay here.
+                  Mesh-screened turrets (222, 223, 234/1, np 234/1, np 250/9): prop only, no hole,
+                  as contract.md says. Open: owner may want holes there.
+                  Left: np 234/1 commander and Wanze gunner2 have no bone; 250/7 engine volume made
+                  holed [I]; two faces inside a hole let shots through (np 234/4 gun mount rear,
+                  7/2 cab rear) [I]; older leaks unchanged (234/3 and 234/4 body3, sdkfz8
+                  body2/3/4); np 250/10 driver has no roof in the model; np 250/1 rear MG gunner
+                  stands just outside the bay. New floor boxes are bullet-only, thickness 1.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat

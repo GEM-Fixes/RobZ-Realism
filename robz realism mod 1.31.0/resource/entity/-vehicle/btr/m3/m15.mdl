@@ -836,6 +836,18 @@
 		-27.9977	0.0100796	1.9924
 	}
 }
+; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): hole_cab, open cab over driver and commander
+{Volume "hole_cab"
+	{Box 12 32 25}
+	{Bone "body"}
+	{Position 6.77	-0.052	13.846}
+}
+; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): hole_tur, open-topped M54 gun mount over its crew, down to the floor
+{Volume "hole_tur"
+	{Box 38.6 36 32}
+	{Bone "turret"}
+	{Position 1.108	-0.004	15.842}
+}
 {Volume "engine"
 	{Polyhedron "engine.vol"}
 	{Bone "engine"}

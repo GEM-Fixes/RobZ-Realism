@@ -3,7 +3,14 @@
 (include "/properties/selection/robz_selbox_vehicle.inc" tex("robz_selbox_l3w2.ebm") sx(0.2389) sy(0.5603))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): line shared by sdkfz251_1_late_single sdkfz251_1_late_ss sdkfz251_1_late, hull 5.80 x 2.05 m [I] from the model, box 7.06 x 3.01 m, class l3w2; was (include "/properties/selection/vehicle.inc" scale(1.0))
 {Extension "sdkfz251_d.mdl"}
 {extension "crew.ext"}
-{props "vehicle" "armored_car" "tank" "turret" "wheeled_8" "explosion_throw_crew" "vision_vehicle_medium" "switch_mgun" "sdkfz251_1"}
+{props "vehicle" "armored_car" "tank" "turret" "wheeled_8" "explosion_throw_crew" "vision_vehicle_medium" "switch_mgun" "sdkfz251_1" "opened"}
+; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): "opened" marks the
+;   open top; bay_floor and the interior boxes listed get op_in (inside burst, contract.md); hole_bod already holds
+;   the bay (otbtr_b)
+{volume "bay_floor" {able clear {bullet}} {tags "op_in"} {thickness 1}}
+{volume "inbody" {tags "op_in"}}
+{volume "inventory" {tags "op_in"}}
+{volume "inventory1" {tags "op_in"}}
 
 {extender "enumerator"
 	{digit_folder "ger"}

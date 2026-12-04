@@ -433,30 +433,35 @@
 	{Bone "body"}
 	{Position -9.4	0.2	-2.0}
 }
+; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): hole_bod3, front compartment, floor to above the plates
 {Volume "hole_bod3"
-	{Box 12.6 26.0 9.4}
+	{Box 12.2 26 21.6}
 	{Bone "body"}
-	{Position 13.8	0.0	-6.4}
+	{Position 13.772	0	-0.311}
 }
+; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): hole_bod1, same space as hole_bod3 (was a shell above it that stopped grenades at mid height)
 {Volume "hole_bod1"
-	{Polyhedron "hole_bod1.vol"}
+	{Box 12.2 26 21.6}
 	{Bone "body"}
-	{Position 0.0	0.0	0.0}
+	{Position 13.772	0	-0.311}
 }
+; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): hole_bod2, Bren gunner box, floor to above the plates
 {Volume "hole_bod2"
-	{Polyhedron "hole_bod2.vol"}
+	{Box 5.6 12 25.2}
 	{Bone "body"}
-	{Position 0.0	0.0	0.0}
+	{Position 23.672	6.4	1.489}
 }
+; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): hole_bod4, rear compartment, floor to above the plates
 {Volume "hole_bod4"
-	{Box 32.0 26.0 9.4}
+	{Box 31.6 26 26}
 	{Bone "body"}
-	{Position -9.4	0.0	-6.4}
+	{Position -9.328	0	1.889}
 }
+; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): hole_bod5, same space as hole_bod4 (was a shell above it)
 {Volume "hole_bod5"
-	{Box 32.4 40.4 14.0}
+	{Box 31.6 26 26}
 	{Bone "body"}
-	{Position -9.3	0.0	5.2}
+	{Position -9.328	0	1.889}
 }
 {Volume "inventory"
 	{Box 5.8 25.6 10.8}

@@ -2,7 +2,8 @@
 	(include "/properties/car.ext")
 	(include "/properties/selection/vehicle.inc"  scale(1.1))
 
-	{props "vehicle" "car" "wheeled" "truck" "vision_vehicle_low"}
+	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): prop opened added, open-topped vehicle mark
+	{props "opened" "vehicle" "car" "wheeled" "truck" "vision_vehicle_low"}
 	{able "emit_on_attack"}
 	("armor_medium" args 1.0)
 

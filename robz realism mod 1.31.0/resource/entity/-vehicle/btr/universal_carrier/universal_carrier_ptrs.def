@@ -179,4 +179,12 @@
 
 	{Extension "universal_carrier.mdl"}
 	{tag "sgf_10 sgr_10"}	; SAFETYGEN: hidden wear pool rungs, front 10 mm, rear 10 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
+	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): open compartment holes, interior tags, seat bones
+	{volume "body1" {tags "op_bay"}}
+	{volume "body2" {tags "op_bay"}}
+	{volume "body3" {tags "op_bay"}}
+	{volume "body" {tags "op_bay"}}
+	{volume "inbody" {tags "op_in"}}
+	{volume "inbody1" {tags "op_in"}}
+	{placer {place "gunner2" {linkbone "seat03"}}}
 }

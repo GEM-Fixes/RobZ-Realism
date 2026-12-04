@@ -3,7 +3,8 @@
 (include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l4w2.ebm") sx(0.246) sy(0.5992) ox(-5.4))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): line shared by ho-ha3mgun_single ho-ha3mgun, hull 6.25 x 2.13 m [I] from the model, box 7.55 x 3.10 m, class l4w2, centre -0.27 m fore; was (include "/properties/selection/vehicle.inc" scale(1.0))
 {Extension "ho-ha3mgun.mdl"}
 {extension "crew.ext"}
-{props "vehicle" "armored_car" "tank" "turret" "wheeled_6" "explosion_throw_crew" "vision_vehicle_medium" "switch_mgun"}
+; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): prop opened added, open-topped vehicle mark
+{props "opened" "vehicle" "armored_car" "tank" "turret" "wheeled_6" "explosion_throw_crew" "vision_vehicle_medium" "switch_mgun"}
 {targetSelector "tank"}
 
 {extender "enumerator"}
@@ -244,3 +245,10 @@
 }
 
 {mass 8200}
+; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): open compartment holes, interior tags, seat bones
+{volume "body2" {tags "op_bay"}}
+{volume "body5" {tags "op_bay"}}
+{volume "inbody" {tags "op_in"}}
+{volume "inventory" {tags "op_in"}}
+{volume "inventory1" {tags "op_in"}}
+{volume "sticky" {tags "op_in"}}

@@ -4,7 +4,8 @@
 	(include "/properties/selection/robz_selbox_vehicle.inc" tex("robz_selbox_l2w2.ebm") sx(0.2167) sy(0.3468))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 3.31 x 1.79 m [I] from the model, box 4.37 x 2.73 m, class l2w2; was (include "/properties/selection/vehicle.inc" scale(1.2))
 
 	{collider "tank.light"}
-	{props "vehicle" "armored_car" "tractor" "tank" "explosion_throw_crew" "vision_vehicle_low" "medium_tractor"}
+	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): prop opened added, open-topped vehicle mark
+	{props "opened" "vehicle" "armored_car" "tractor" "tank" "explosion_throw_crew" "vision_vehicle_low" "medium_tractor"}
 	{targetClass "tank" "bullet"}
 	{targetSelector "tank_bullet"}
 	{patherId "tank.light"}
@@ -188,4 +189,8 @@
 	}
 	{Extension "t20.mdl"}
 	{tag "sgf_10 sgr_10"}	; SAFETYGEN: hidden wear pool rungs, front 10 mm, rear 10 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
+	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): open compartment holes, interior tags, seat bones
+	{volume "body7" {tags "op_bay"} {able {holed}}}
+	{volume "inventory" {tags "op_in"}}
+	("vol_body_hole_only" name(hole_bnch))
 }

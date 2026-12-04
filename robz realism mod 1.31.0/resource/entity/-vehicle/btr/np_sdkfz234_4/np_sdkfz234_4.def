@@ -1,7 +1,17 @@
+(include "/properties/robz/volumes.inc")	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): vol_body_hole_only (otbtr_b)
 {game_entity
 	(include "/properties/armoredcar.ext")
 	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l3w3.ebm") sx(0.273) sy(0.573) ox(-1.8))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 5.94 x 2.44 m [I] from the model, box 7.22 x 3.44 m, class l3w3, centre -0.09 m fore; was (include "/properties/selection/vehicle.inc" scale(1.0))
-	{props "vehicle" "armored_car" "tank" "-turret" "wheeled_8" "vision_vehicle_medium" "muzzle_medium_sides_no_blast"}
+	{props "vehicle" "armored_car" "tank" "-turret" "wheeled_8" "vision_vehicle_medium" "muzzle_medium_sides_no_blast" "opened"}
+	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): "opened" marks the
+	;   open top; bay and hole_bay are the open compartment catch box and its hole (model volumes); bay_floor and the
+	;   interior boxes listed get op_in (inside burst, contract.md); body, turret opened by the hole; body roof and the
+	;   rear and top of the gun mount hull opened over the crew; the shield front stays (otbtr_b)
+	{volume "bay" {able clear {holed} {contact} {nolook}}}
+	("vol_body_hole_only" name(hole_bay))
+	{volume "body" {able {holed}}}
+	{volume "turret" {able {holed}}}
+	{volume "bay_floor" {able clear {bullet}} {tags "op_in"} {thickness 1}}
 	{targetClass "armoredcar" "ap fg bullet"}
 	{targetSelector "tank"}
 

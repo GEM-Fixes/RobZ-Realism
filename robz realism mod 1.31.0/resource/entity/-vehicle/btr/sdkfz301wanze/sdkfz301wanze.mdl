@@ -577,3 +577,22 @@
 	{Bone "wheelsr"}
 	{Position 5.86516	-2.53831	1.0413}
 }
+; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): bay = holed catch box over the open crew compartment, hole_bay = its hole; a grenade
+;   dropped in from above gets in_hole and rests on the compartment floor (otbtr_b). World m: hole x -0.25..0.55 y -0.45..0.52 z 0.35..1.9
+{Volume "bay"
+	{Box 12 15.4 15.6}
+	{Bone "body"}
+	{Position 3.3137	-0.7107	8.8074}
+}
+{Volume "hole_bay"
+	{Box 16 19.4 31}
+	{Bone "body"}
+	{Position 3.3137	-0.7107	15.1074}
+}
+; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): bay_floor = thin floor box of the open compartment (tag op_in in the def): a shell
+;   falling into the open top strikes it first (inside burst, contract.md) (otbtr_b). World m: x -0.15..0.45000000000000007 y -0.35..0.42000000000000004 z 0.37..0.44999999999999996
+{Volume "bay_floor"
+	{Box 12 15.4 1.6}
+	{Bone "body"}
+	{Position 3.3137	-0.7107	0.8073}
+}

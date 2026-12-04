@@ -2,7 +2,8 @@
 {game_entity
 	(include "/properties/armoredcar.ext")
 	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l3w3.ebm") sx(0.273) sy(0.4944) ox(-2.6))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 5.03 x 2.44 m [I] from the model, box 6.23 x 3.44 m, class l3w3, centre -0.13 m fore; was (include "/properties/selection/vehicle.inc" scale(1.0))
-	{props "vehicle" "armored_car" "tank" "turret" "turret_rotator" "wheeled_6" "with_gun" "vision_vehicle_low" "muzzle_minimum"}
+	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): prop opened added, open-topped vehicle mark
+	{props "opened" "vehicle" "armored_car" "tank" "turret" "turret_rotator" "wheeled_6" "with_gun" "vision_vehicle_low" "muzzle_minimum"}
 	{targetClass "armoredcar" "ap bullet"}
 	{targetSelector "tank"}
 	(include "/properties/tank_crew.ext")
@@ -258,4 +259,10 @@
 		{speed 0.001}
 	}
 	{tag "sgf_16 sgr_10"}	; SAFETYGEN: hidden wear pool rungs, front 16 mm, rear 10 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
+	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): open compartment holes, interior tags, seat bones
+	{volume "turret1" {tags "op_bay"} {able {holed}}}
+	{volume "body1" {able {holed}}}
+	{volume "turret" {tags "op_bay"}}
+	{volume "inturret" {tags "op_in"}}
+	("vol_turret_hole_only" name(hole_tur))
 }

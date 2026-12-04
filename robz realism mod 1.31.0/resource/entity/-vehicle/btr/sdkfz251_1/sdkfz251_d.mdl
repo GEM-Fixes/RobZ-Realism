@@ -843,3 +843,10 @@
 		-1.0	0.0	1.4
 	}
 }
+; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): bay_floor = thin floor box of the open compartment (tag op_in in the def): a shell
+;   falling into the open top strikes it first (inside burst, contract.md) (otbtr_b). World m: x -2.63..0.52 y -0.56..0.56 z 0.7..0.78
+{Volume "bay_floor"
+	{Box 63 22.4 1.6}
+	{Bone "body"}
+	{Position -20.057	-0.0189	0.8674}
+}
