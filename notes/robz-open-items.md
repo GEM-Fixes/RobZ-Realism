@@ -5806,6 +5806,30 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   - Open [T]: scaled bone draws right; debris is square where the box is long; does the
                     wreck still count as a unit of its player or take passengers; death animation and
                     cut_parts calls on a model without those bones (log lines?).
+            RESULT safetygen fix (tools repo, checked 00:05 2026-12-04; tool test 40 passed; mod not written).
+                  - New rule plate_pick "largest": rays at each face through the volume shapes, the figure
+                    covering the largest area wins (was: the most common figure). open_turret "skip" [I]:
+                    a turret more than half open, or a hull roof more than 0.3 open, sets no half (27
+                    units). No apostrophe in the generated table. write --note puts a comment on each line.
+                  - Second preview E:/arsenal-tmp/wave23/safetygen2 (plan.tsv): 387 units, 174 tag pairs
+                    differ from the first preview. Front rung against the class figure: same 72, thinner
+                    206, thicker 109. is2 94.7 / 60, m4a3_75 44.3 / 38.1, jumbo 101.6 / 38.1,
+                    m10 44.1 / 19, sdkfz251_1 14.5 / 8, m5a1 28.5 / 25.4; pz6e, pz5g, kv1 unchanged.
+                  - Still odd: pzkpfw756 front 20.7 (thin body5 / body6 in front of the 75 mm plate),
+                    churchill_avre front 38.1 rear 50.8 (pannier fronts outweigh the 76.2 nose). Thin
+                    for real: m7, hummel, nashorn, sdkfz138_1, m19, crusaderaa1.
+                  - No rear face on body volumes (rear plate sits on the volume engine): bt7_35, bt7_35k,
+                    bt7_37_0, bt7_37_1, matildamk1, bt42. They get no sgr tag: class fallback.
+                  - Found [I]: side labels in many .vol files sit off their axis (p40 and m3grant turret
+                    fronts labelled right); rough scan 628 of 1817 hull and turret .vol files. The def
+                    front figure is then not what a frontal shot meets. Needs a check in game.
+                  - Write waits for the owner (Set 137) and for the selection box job (same defs).
+            OWNER 00:05 2026-12-04: "do 1-5 and implement it. I believe it also affects the pathfinding."
+                  - Job selbox started: tool tools/selbox, own bracket sprite in size classes, front mark,
+                    hull footprint, minimum size, check sheets, then the def lines. Result to be added.
+                  - Pathfinding [V code]: the mark is only a sprite view (eActor.cpp:450-510,
+                    m_selectionMark); path size comes from the pather profile (PatherID, pather.set
+                    Radius). The box changes nothing there. Per-unit path width would be a separate job.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat
