@@ -1,0 +1,42 @@
+{game_entity
+	(include "/properties/construction.inc")
+;    (include "/properties/trench.inc")
+	{Extension "fence_vine.mdl"}
+	{props "wood" "construction" "fence" "burning" "no_destroyed_stamp"}
+	{bone "fence_vine" {parameters "Align;"}}
+	{Volume "body"
+		{Tags  "body" "fire" "x" "attach"}
+		{able {bullet 0} {visible 0} {touch 1}}
+		{Thickness 1}
+	}
+	{lodclass "decor_medium"}
+	{Extender "land_patch"}
+	{placer
+		{place "x" {NoCollect}}
+	}
+	{boarder
+		{door "climb1" {queue} {chain "oneside"} }
+		{door "climb2" {queue} {chain "otherside"} }
+		{node "climb3"}
+		{node "climb4"}
+
+		{anm "up"
+			{forward {begin "board_higharmor"}}
+		}
+		{anm "down"
+			{forward {end "board_higharmor" -1}}
+		}
+		
+		{anm "walk"
+			{forward {speed 3}}
+		}
+
+		{link "climb1" "climb4" {anm "up"} {chain "oneside"}}
+		{link "climb4" "climb2" {anm "down"} {chain "oneside"}}
+		{link "climb2" "x" {anm "walk"} {chain "oneside"}}
+		
+		{link "climb2" "climb3" {anm "up"} {chain "otherside"}}
+		{link "climb3" "climb1"	{anm "down"} {chain "otherside"}}
+		{link "climb1" "x" {anm "walk"} {chain "otherside"}}
+	}
+}

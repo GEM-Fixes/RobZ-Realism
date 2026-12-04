@@ -1,0 +1,49 @@
+{Skeleton
+	{bone "fence_ground_r1"
+		{Orientation
+			1	0	0
+			0	-1	0
+			0	0	1
+		}
+		{VolumeView "fence_ground_r1.ply" {NoCastShadows}}
+		{bone "wood"
+			{VolumeView "wood.ply"}
+		}
+	}
+	{bone "climb1"
+			{Matrix34
+				0	-1	0
+				-1	0	0
+				0	0	1
+				0	26	0
+			}
+			{visibility 0}
+		}
+		{bone "climb2"
+			{Matrix34
+				0	1	0
+				1	0	0
+				0	0	1
+				0	-26	0
+			}
+			{visibility 0}
+		}
+}
+{Obstacle "rectangle01"
+	{Obb2
+		{Center 0.373695 7.22472}
+		{Extent 24.7662 7.54213}
+		{Axis -1 0}
+	}
+	{Rotate}
+}
+{Volume "body"
+	{Box 2.90068 49.0313 20.9303}
+	{Bone "wood"}
+	{Matrix34
+		0	1	0
+		-1	0	0
+		0	0	1
+		0.553596	-0.58757	10.4433
+	}
+}

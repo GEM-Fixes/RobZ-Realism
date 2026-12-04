@@ -6286,6 +6286,28 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   path at risk). SUGGESTED: gun rule by weight ratio (wreck at tank 6 x gun, disable
                   at 3 x, below that the tank is blocked). Revised rule put to the owner as Set 145.
                   NOTHING WRITTEN to the mod.
+            N-123 RESULT 02:04 2026-12-04, three mods integrated (N-117). Checked in the files (99 paths
+                  present, credit.md read), NOT RUN IN THE GAME [T]. credit.md is at the repo root.
+                  GET OVER IT - SDT: 97 files added unchanged (42 def, 48 mdl, 2 ply, 2 mtl,
+                  interface/action/climb1.set, cursor climb1.ebm, getover_middle_1.anm). Soldiers
+                  climb fences, walls and crates: volume tags climb / climb1, tall walls become
+                  boardable. One obstacle change only: dot_element_omaha07.mdl Obb2 extent 16.1 to 13.
+                  getover_middle_1.anm also becomes the LCVP crew jump-out animation.
+                  COVER SNIPE RE-ANIMATION: 10 blocks merged into
+                  properties/animation/human/human_anm.ext (kneel instead of turning in cover, slower
+                  fire animations, lean speed 1.2 to 1.6; five standing fire sequences commented out).
+                  LEANING ANIMATION REPLACEMENT: RobZ already holds its 4 anm byte for byte; credit
+                  only. No interaction script changed, no alert.
+                  OPEN: (1) six RobZ defs still need the climb lines (fence2000_3, 3a, 4,
+                  town_wall_cr2, cr3, box_metall2): E:/arsenal-tmp/wave23/integrate/pending-merges.md,
+                  after the obstacle job is committed. (2) human.inc bolt-action lines wind
+                  "cover_from_snipe_gun", which is now a squat pose: a soldier in standing cover may
+                  drop into a squat after working the bolt; proposed fix: wind
+                  "cover_from_snipe_gun_for_wind" (base game, old file). (3) human_fsm/stand.inc of
+                  the cover mod not taken (never loaded in the original; new aim and recoil
+                  behaviour): owner decision. (4) CHANGES.md entry with the wave close.
+                  TEST: climb fence_wood_r1, box_wood2, fence_wall; LCVP unloading; cover kneel and
+                  stand; bolt rifle in standing cover; leaning; two clients in multiplayer.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat

@@ -231,37 +231,79 @@
 	{sequence "corpse_lift"}
 
 	; stand fire
-	{sequence "stand_fire_pistol" 	{speed 5.0}}
+; 2026-12-04 owner "batch integrate the following mods and make a credit.md file. You can ignore the no copy rule for theses": from Cover Snipe Re-animation (RobZ) V1.2 (Workshop 1872838348): block below, each old line kept as a ; comment line (1 lines -> 1)
+	;{sequence "stand_fire_pistol" 	{speed 5.0}}
 	{sequence "stand_fire_bazooka"}
 
 	; stand fire new
-	{sequence "stand_assault-fire_gun_up"		{speed 4}}
-	{sequence "stand_assault-fire_gun_down"		{speed 4}}
-	{sequence "stand_assault-fire_gun_up_1"		{speed 4}}
-	{sequence "stand_assault-fire_gun_down_1"	{speed 4}}
-	{sequence "stand_assault-fire_rifle_up"		{speed 2}}
-	{sequence "stand_assault-fire_rifle_down"	{speed 2}}
+; 2026-12-04 owner "batch integrate the following mods and make a credit.md file. You can ignore the no copy rule for theses": from Cover Snipe Re-animation (RobZ) V1.2 (Workshop 1872838348): block below, each old line kept as a ; comment line (27 lines -> 67)
+	;{sequence "stand_assault-fire_gun_up"		{speed 4}}
+	;{sequence "stand_assault-fire_gun_down"		{speed 4}}
+	;{sequence "stand_assault-fire_gun_up_1"		{speed 4}}
+	;{sequence "stand_assault-fire_gun_down_1"	{speed 4}}
+	;{sequence "stand_assault-fire_rifle_up"		{speed 2}}
+	;{sequence "stand_assault-fire_rifle_down"	{speed 2}}
 
-	{sequence "stand_fire_gun_down_1" 	{speed 4}}
-	{sequence "stand_fire_gun_down"  	{speed 4}}
-	{sequence "stand_fire_gun_up"  		{speed 4}}
-	{sequence "stand_fire_gun_up_1" 	{speed 4}}
-	{sequence "stand_fire_gun_up_old"	{speed 4}}
-	{sequence "stand_fire_mgun_up_old"	{speed 4}}
-	{sequence "stand_fire_rifle_up"		{speed 2}}
-	{sequence "stand_fire_rifle_down"	{speed 2}}
+	;{sequence "stand_fire_gun_down_1" 	{speed 4}}
+	;{sequence "stand_fire_gun_down"  	{speed 4}}
+	;{sequence "stand_fire_gun_up" 		{speed 4}}
+	;{sequence "stand_fire_gun_up_1" 	{speed 4}}
+	;{sequence "stand_fire_gun_up_old"	{speed 4}}
+	;{sequence "stand_fire_mgun_up_old"	{speed 4}}
+	;{sequence "stand_fire_rifle_up"		{speed 2}}
+	;{sequence "stand_fire_rifle_down"	{speed 2}}
 
-	{sequence "stand_fire_mgun_down"  	{speed 4}}
-	{sequence "stand_fire_mgun_down_1"  {speed 4}}
-	{sequence "stand_fire_mgun_up"		{speed 4}}
-	{sequence "stand_fire_mgun_up_1" 	{speed 4}}
+	;{sequence "stand_fire_mgun_down"  	{speed 4}}
+	;{sequence "stand_fire_mgun_down_1"  {speed 4}}
+	;{sequence "stand_fire_mgun_up"		{speed 4}}
+	;{sequence "stand_fire_mgun_up_1" 	{speed 4}}
 
-	{sequence "stand_fire_pistol_down"	{speed 2}}
-	{sequence "stand_fire_pistol_up"	{speed 2}}
-	{sequence "stand_fire_pistol_down_1"}
-	{sequence "stand_fire_pistol_down_2"}
-	{sequence "stand_fire_pistol_up_1"}
-	{sequence "stand_fire_pistol_up_2"}
+	;{sequence "stand_fire_pistol_down"	{speed 2}}
+	;{sequence "stand_fire_pistol_up"	{speed 2}}
+	;{sequence "stand_fire_pistol_down_1"}
+	;{sequence "stand_fire_pistol_down_2"}
+	;{sequence "stand_fire_pistol_up_1"}
+	;{sequence "stand_fire_pistol_up_2"}
+	
+; ==========================================================================================================================================
+; WARRIOR250 Fire Anm Fix - This is so you can play the Animation in the Editor, in-game use by Human unaffected; built on stand.inc framework.
+;  Put a semicolon ";" next to the "{sequence" when the chosen animation is active above and vice-versa.
+; Direct Control (Moving)
+	{sequence "stand_fire_pistol-simulate" 	{speed 5.0} {file "stand_fire_pistol.anm"}}
+	{sequence "stand_fire_gun_up_old-simulate"	{speed 4} {file "stand_fire_gun_up_old.anm"}}
+	{sequence "stand_fire_mgun_up_old-simulate"	{speed 4} {file "stand_fire_mgun_up_old.anm"}}
+	
+; Standard Fire Animations
+	{sequence "stand_fire_gun_up-simulate"  	{speed 4} {file "stand_fire_gun_up.anm"}}
+	{sequence "stand_fire_gun_up_1-simulate" 	{speed 4} {file "stand_fire_gun_up_1.anm"}}
+
+; Smoother Fire Animations 
+	{sequence "stand_assault-fire_gun_up"		{speed 1.7} {smooth 1}}
+	{sequence "stand_assault-fire_gun_down"		{speed 1.5} {smooth 1}}
+	{sequence "stand_assault-fire_gun_up_1"		{speed 1.6} {smooth 1}}
+	{sequence "stand_assault-fire_gun_down_1"	{speed 1.5} {smooth 1}}
+	{sequence "stand_assault-fire_rifle_up"		{speed 1.4} {smooth 1}}
+	{sequence "stand_assault-fire_rifle_down"	{speed 1.4} {smooth 1}}
+	
+	{sequence "stand_fire_gun_down_1" 	{speed 1.6} {smooth 1}}
+	{sequence "stand_fire_gun_down"  	{speed 1.7} {smooth 1}}
+	{sequence "stand_fire_rifle_up"		{speed 1.3} {smooth 1}}
+	{sequence "stand_fire_rifle_down"	{speed 1.4} {smooth 1}}
+	
+	{sequence "stand_fire_mgun_down"  	{speed 1.4} {smooth 1}}
+	{sequence "stand_fire_mgun_down_1"  {speed 1.4} {smooth 1}}
+	{sequence "stand_fire_mgun_up" 	{speed 1.4} {smooth 1}}
+	{sequence "stand_fire_mgun_up_1" 	{speed 1.4} {smooth 1}}
+
+	{sequence "stand_fire_pistol_down"	{speed 1.4} {smooth 1}}
+	{sequence "stand_fire_pistol_up"	{speed 1.4} {smooth 1}}
+	{sequence "stand_fire_pistol_down_1" {smooth 1}}
+	{sequence "stand_fire_pistol_down_2" {smooth 1}}
+	{sequence "stand_fire_pistol_up_1" {smooth 1}}
+	{sequence "stand_fire_pistol_up_2" {smooth 1}}
+	
+; Footnotes: Up = Upper Body/Torso, Down = Below the Pelvis and Legs.	
+; ==========================================================================================================================================
 
 	; step aside
 	{blend "pose_step_aside_left"  		{pose "stand_step_aside_left" end}}
@@ -482,12 +524,25 @@
 	{sequence "squat_fire_bazooka" {speed 2.1}}
 
 	; squat fire new
-	{sequence "squat_assault-fire_gun"}
-	{sequence "squat_assault-fire_rifle"}
-	{sequence "squat_fire_gun"}
-	{sequence "squat_fire_rifle"}
-	{sequence "squat_fire_pistol"}
-	{sequence "squat_fire_pistol_1"}
+; 2026-12-04 owner "batch integrate the following mods and make a credit.md file. You can ignore the no copy rule for theses": from Cover Snipe Re-animation (RobZ) V1.2 (Workshop 1872838348): block below, each old line kept as a ; comment line (6 lines -> 18)
+	;{sequence "squat_assault-fire_gun"}
+	;{sequence "squat_assault-fire_rifle"}
+	;{sequence "squat_fire_gun"}
+	;{sequence "squat_fire_rifle"}
+	;{sequence "squat_fire_pistol"}
+	;{sequence "squat_fire_pistol_1"}
+	
+; ==========================================================================================================================================
+; WARRIOR250 Smoother Squat Fire - Makes Squat firing smooth.
+; Squat Fire Animations
+	{sequence "squat_assault-fire_gun" {smooth 1}}
+	{sequence "squat_assault-fire_rifle" {smooth 1}}
+	{sequence "squat_fire_gun" {smooth 1}}
+	{sequence "squat_fire_rifle" {smooth 1}}
+	{sequence "squat_fire_pistol" {smooth 1}}
+	{sequence "squat_fire_pistol_1" {smooth 1}}
+
+; ==========================================================================================================================================
 
 	; LIE
 	{sequence "crawl" {resume} {speed 0.85}}
@@ -498,7 +553,8 @@
 	{sequence "lie_from_squat_gun" {speed 0.8}}
 	{sequence "lie_reload_gun" {speed 0.4} {dynamicSpeed {0 10 0.6} {10 15 0.3}}}
 	{sequence "lie_take_gun" {speed 0.25}}
-	{sequence "lie_fire_gun" {speed 2.1}}
+; 2026-12-04 owner "batch integrate the following mods and make a credit.md file. You can ignore the no copy rule for theses": from Cover Snipe Re-animation (RobZ) V1.2 (Workshop 1872838348): block below, each old line kept as a ; comment line (1 lines -> 1)
+	;{sequence "lie_fire_gun" {speed 2.1}}
 	{sequence "lie_holdback_gun"}
 	{sequence "lie_from_squat_mgun" {speed 0.8}}
 	{sequence "lie_reload_mgun" {speed 0.4} {dynamicSpeed {0 10 0.6} {10 15 0.3} {25 27 0.2}}}
@@ -506,10 +562,12 @@
 	{sequence "lie_reload_piat" {speed 1}}
 	{sequence "lie_fire_bazooka" {speed 1}}
 	{sequence "lie_take_mgun" {speed 0.25}}
-	{sequence "lie_fire_mgun" {speed 2.1}}
+; 2026-12-04 owner "batch integrate the following mods and make a credit.md file. You can ignore the no copy rule for theses": from Cover Snipe Re-animation (RobZ) V1.2 (Workshop 1872838348): block below, each old line kept as a ; comment line (1 lines -> 1)
+	;{sequence "lie_fire_mgun" {speed 2.1}}
 	{sequence "lie_from_squat_pistol" {speed 0.8}}
 	{sequence "lie_take_pistol" {speed 0.6}}
-	{sequence "lie_fire_pistol"}
+; 2026-12-04 owner "batch integrate the following mods and make a credit.md file. You can ignore the no copy rule for theses": from Cover Snipe Re-animation (RobZ) V1.2 (Workshop 1872838348): block below, each old line kept as a ; comment line (1 lines -> 1)
+	;{sequence "lie_fire_pistol"}
 	{sequence "lie_reload_pistol" {speed 0.4} {dynamicSpeed {0 10 0.6} {10 15 0.3}}}
 	{sequence "lie_holdback_pistol"}
 	{sequence "lie_take_small" {speed 0.6}}
@@ -528,9 +586,19 @@
 	{sequence "lie_rotate_r45_gun" {movement}}
 	{sequence "lie_grenade_alert"{smooth 0.1} {speed 1.0} {movement}}
 
+; 2026-12-04 owner "batch integrate the following mods and make a credit.md file. You can ignore the no copy rule for theses": from Cover Snipe Re-animation (RobZ) V1.2 (Workshop 1872838348): lines below added (were not there)
+; ==========================================================================================================================================
+; WARRIOR250 Smoother Lie Fire - Makes firing animation while lying smooth.
+; Lie Fire Animations
+	{sequence "lie_fire_gun" {speed 1.4} {smooth 1}}
+	{sequence "lie_fire_mgun" {speed 1.4} {smooth 1}}
+	{sequence "lie_fire_pistol" {smooth 1}}
+
+; ==========================================================================================================================================
+
 	; RLOOK / LLOOK
-	{sequence "rlook_gun"		{movement} {speed 1.2}}
-	{sequence "llook_gun" 		{movement} {speed 1.2}}
+	{sequence "rlook_gun"		{movement} {speed 1.6}}	; 2026-12-04 owner "batch integrate the following mods and make a credit.md file. You can ignore the no copy rule for theses": from Cover Snipe Re-animation (RobZ) V1.2 (Workshop 1872838348), was speed 1.2
+	{sequence "llook_gun" 		{movement} {speed 1.6}}	; 2026-12-04 owner "batch integrate the following mods and make a credit.md file. You can ignore the no copy rule for theses": from Cover Snipe Re-animation (RobZ) V1.2 (Workshop 1872838348), was speed 1.2
 	{sequence "rlook_pistol"	{movement} {speed 1.2}}
 	{sequence "llook_pistol" 	{movement} {speed 1.2}}
 	{sequence "rlook_item" 		{movement} {speed 1.2}}
@@ -553,12 +621,22 @@
 
 	; SNIPE/COVER
 	{sequence "snipe_take_pistol"}
-	{sequence "cover_from_stand_empty" {movement} {speed 1.25} {smooth 0.8}}
-	{sequence "cover_from_snipe_gun" {movement} {speed 1.25} {smooth 0.8}}
+; 2026-12-04 owner "batch integrate the following mods and make a credit.md file. You can ignore the no copy rule for theses": from Cover Snipe Re-animation (RobZ) V1.2 (Workshop 1872838348): block below, each old line kept as a ; comment line (2 lines -> 2)
+	;{sequence "cover_from_stand_empty" {movement} {speed 1.25} {smooth 0.8}}
+	;{sequence "cover_from_snipe_gun" {movement} {speed 1.25} {smooth 0.8}}
 	{sequence "cover_from_snipe_gun_for_wind" {file "cover_from_snipe_gun.anm"}}
 	{sequence "cover_grenade_alert_left" {speed 1.25} {smooth 0.2}}
 	{sequence "cover_grenade_alert_left_gun" {speed 1.25} {smooth 0.2}}
 	{sequence "cover_grenade_alert_right_gun" {speed 1.25} {smooth 0.2}}
+
+; 2026-12-04 owner "batch integrate the following mods and make a credit.md file. You can ignore the no copy rule for theses": from Cover Snipe Re-animation (RobZ) V1.2 (Workshop 1872838348): lines below added (were not there)
+; ==========================================================================================================================================
+; WARRIOR250 Cover Mod Edit - This leaves the original value only disabled, edited values are here. Renders the anm files obsolete.
+; Cover Mod (Chest-high)
+	{sequence "cover_from_stand_empty" {movement} {speed 1.25} {smooth 0.8} {file "squat_from_stand_empty.anm"}}
+	{sequence "cover_from_snipe_gun" {movement} {speed 1.25} {smooth 0.8} {file "squat_holdback_gun.anm"}}
+	
+; ==========================================================================================================================================
 
 	; SWIM
 	{sequence "swim_from_stand_gun" {movement} {speed 0.7} {smooth 0.3}}

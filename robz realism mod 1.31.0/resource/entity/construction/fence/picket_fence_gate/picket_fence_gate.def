@@ -1,0 +1,45 @@
+{game_entity
+	(include "/properties/construction.inc")
+	{Extension "picket_fence_gate.mdl"}
+	{props "wood" "small" "construction" "parts" "burning" "break_on_burn" "no_destroyed_stamp"}
+	{ObstacleId "construction"}
+	{Volume "picket_wicket_l"
+		{Tags  "body" "fire" "x" "attach"}
+		{Thickness 10}
+		{able {bullet 0} {touch 1}}
+	}
+	{Volume "picket_wicket_r"
+		{Tags  "body" "fire" "x" "attach"}
+		{Thickness 10}
+		{able {bullet 0} {touch 1}}
+	}
+	{lodclass "decor_medium"}
+	{placer
+		{place "x" {NoCollect}}
+	}
+	{boarder
+		{door "climb1" {queue} {chain "oneside"} }
+		{door "climb2" {queue} {chain "otherside"} }
+		{node "climb3"}
+		{node "climb4"}
+
+		{anm "up"
+			{forward {begin "board_middlearmor"}}
+		}
+		{anm "down"
+			{forward {end "emit_tank_1_hold"}}
+		}
+		
+		{anm "walk"
+			{forward {speed 3}}
+		}
+
+		{link "climb1" "climb4" {anm "up"} {chain "oneside"}}
+		{link "climb4" "climb2" {anm "down"} {chain "oneside"}}
+		{link "climb2" "x" {anm "walk"} {chain "oneside"}}
+		
+		{link "climb2" "climb3" {anm "up"} {chain "otherside"}}
+		{link "climb3" "climb1"	{anm "down"} {chain "otherside"}}
+		{link "climb1" "x" {anm "walk"} {chain "otherside"}}
+	}
+}

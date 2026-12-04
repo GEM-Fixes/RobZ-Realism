@@ -1,0 +1,51 @@
+{game_entity
+	(include "/properties/construction.inc")
+	{Extension "fence_wall_cr1.mdl"}
+    {props "concrete" "small" "parts" "construction" "no_destroyed_stamp"}
+	("armor_use_volume_thickness")
+
+	{Volume "town_wall_low_cr1_3"
+		{thickness 15}
+		{tags "body" "x" "attach"}
+        {able {obstacle 0} {touch 1}}
+	}
+	{Volume "town_wall_low_cr1_2"
+	    {thickness 15}
+		{tags "body" "x" "attach"}
+       	{able {obstacle 0} {touch 1}}
+	}
+	{Volume "town_wall_low_cr1_1"
+        {thickness 15}
+		{tags "body" "x" "attach"}
+		{able {touch 1}}
+	}
+	{lodclass "decor_medium"}
+	{placer
+		{place "x" {NoCollect}}
+	}
+	{boarder
+		{door "climb1" {queue} {chain "oneside"} }
+		{door "climb2" {queue} {chain "otherside"} }
+		{node "climb3"}
+		{node "climb4"}
+
+		{anm "up"
+			{forward {begin "board_middlearmor"}}
+		}
+		{anm "down"
+			{forward {end "emit_tank_1_hold"}}
+		}
+		
+		{anm "walk"
+			{forward {speed 3}}
+		}
+
+		{link "climb1" "climb4" {anm "up"} {chain "oneside"}}
+		{link "climb4" "climb2" {anm "down"} {chain "oneside"}}
+		{link "climb2" "x" {anm "walk"} {chain "oneside"}}
+		
+		{link "climb2" "climb3" {anm "up"} {chain "otherside"}}
+		{link "climb3" "climb1"	{anm "down"} {chain "otherside"}}
+		{link "climb1" "x" {anm "walk"} {chain "otherside"}}
+	}
+}

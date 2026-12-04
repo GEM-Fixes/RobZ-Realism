@@ -1,0 +1,33 @@
+{Skeleton
+	{bone "fence_wood_r2"
+		{Orientation
+			1	0	0
+			0	-1	0
+			0	0	1
+		}
+		{VolumeView "fence_wood_r2.ply"}
+	}
+		{bone "climb1"
+			{Matrix34
+				-1	0	0
+				0	1	0
+				0	0	1
+				26	0	0
+			}
+			{visibility 0}
+		}
+		{bone "climb2"
+			{Matrix34
+				1	0	0
+				0	-1	0
+				0	0	1
+				-26	0	0
+			}
+			{visibility 0}
+		}
+}
+{Volume "body"
+	{Box 1.3878 32.2574 23.8347}
+	{Bone "fence_wood_r2"}
+	{Position -0.214958	-1.02321	11.8452}
+}

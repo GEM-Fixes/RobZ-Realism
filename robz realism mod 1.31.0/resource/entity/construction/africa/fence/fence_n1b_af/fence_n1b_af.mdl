@@ -1,0 +1,70 @@
+{Skeleton
+	{bone "fence_n1b_af"
+		{parameters "CommonMesh;"}
+		{Orientation
+			1	0	0
+			0	-1	0
+			0	0	1
+		}
+		{VolumeView "fence_n1b_af.ply"}
+	}
+	{bone "climb1"
+			{Matrix34
+				0	-1	0
+				-1	0	0
+				0	0	1
+				0	28	0
+			}
+			{visibility 0}
+		}
+		{bone "climb2"
+			{Matrix34
+				0	1	0
+				1	0	0
+				0	0	1
+				0	-28	0
+			}
+			{visibility 0}
+		}
+		{bone "climb3"
+			{Matrix34
+				0	-1	0
+				-1	0	0
+				0	0	1
+				0	26	0
+			}
+			{visibility 0}
+		}
+		{bone "climb4"
+			{Matrix34
+				0	1	0
+				1	0	0
+				0	0	1
+				0	-26	0
+			}
+			{visibility 0}
+		}
+}
+{Obstacle "rectangle14"
+	{Obb2
+		{Center 0.156982 0.0124512}
+		{Extent 59.8425 6.46899}
+		{Axis -1 0}
+	}
+	{Rotate}
+}
+{Volume "body1"
+	{Polyhedron "body1.vol"}
+	{Bone "fence_n1b_af"}
+	{Position -32.94	-0.212753	21.2708}
+}
+{Volume "body2"
+	{Box 10.362 10.391 47.1237}
+	{Bone "fence_n1b_af"}
+	{Position -53.5473	0	20.7899}
+}
+{Volume "body"
+	{Polyhedron "body.vol"}
+	{Bone "fence_n1b_af"}
+	{Position 21.1747	0.436928	21.2708}
+}
