@@ -7123,6 +7123,35 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   without shadow"; "Fix the the tools so those 2 can bandle" (map names with an
                   apostrophe or a space). Running: minimap batch without shadows (184 maps),
                   tool fix for the map name check; then pictures for the two maps.
+            N-168 RESULT 14:58 2026-12-04 minimaps, owner: "Write the new minimaps"; "You should probably
+                  do the minimaps without shadow". 184 of 184 minimap.dds written through the GUI
+                  map pictures page from source l3 (top-down textured render without the light
+                  and shadow pass; l4 adds the shadow), stored size and direction kept (south at
+                  the top), DXT1. 180 replaced a mod file, 4 new (3v3_tobruk_outskirts,
+                  4v4_kansas, 8v8_belarus_small, 8v8_steppetown). Committed. [T] not seen in game.
+                  12 maps needed the size rounded to a multiple of 4 (2v2_docklands,
+                  2v2_mamayev_kurgan, 3v3_sidi_abdel_rahman, 3v3_tramway, 4v4_creek,
+                  4v4_kurchatov, 5v5_astrakhan, 5v5_astrakhan_remixed, 5v5_castle,
+                  5v5_stalingrad_tractor_factory, 6v6_lublin, 6v6_vistula_river). 16 follow an old
+                  file larger than the 2048 render and are upscaled.
+                  RENDER GAPS: only 9 maps rendered clean. Across 184: texture modifier missing
+                  117, object texture 106, model missing 90, uncovered 62, material missing 46,
+                  texture missing 22, decal 5 + 6. Maps with a missing model or uncovered area may
+                  lack buildings or roads on the minimap. Per map:
+                  E:/arsenal-tmp/wave23/gui/maps/l3-mm-gaps.tsv. Samples:
+                  maps/sample_minimap_written/. Undo copies: <mod>/.mapviz-backup/ (210 MB).
+                  Open: 4v4_ga'an and "6v6_transylvanian pass" (previews and minimap), see N-169.
+            N-169 RESULT 14:58 2026-12-04 map names with an apostrophe or a space, owner: "Fix the the
+                  tools so those 2 can bandle". Tools repo C:/dev/as64/src, NOT committed. Cause:
+                  tools/mapviz/jobs/cache.js MAP_RE allowed only letters, digits, _ . - ; same
+                  in the page link parser (tools/gui/ext/mapviz/sub/shell.client.js). Now one
+                  shared check in tools/mapviz/mapviz.js (any Windows folder name; path escapes,
+                  drive letters, control characters, device names refused). Changed suites pass.
+                  Missions, Game Modes and Bots pages still refuse the two maps (they write files
+                  from the map name; own check owed).
+                  The running GUI had to be restarted to load the fix. I stopped it (process on
+                  port 47811, by id); the start was refused (launch guard). Owner to start it:
+                  node tools/gui/gui.js --port 47811. Then: previews and minimap for the 2 maps.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat
