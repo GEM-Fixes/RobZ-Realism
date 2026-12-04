@@ -1,0 +1,13 @@
+; ardenn_trench_baza_3_jap_x: wreck of the living ardenn_trench_baza_3_jap (entity/new_entity/wood/baza/ardenn_trench_baza_3/ardenn_trench_baza_3_jap.def).
+; Made 2026-12-03 (wave 23, job variantwrecks) (owner 115.3: "Update them based on sources and if not possible approximation").
+; Borrowed wreck: model ardenn_trench_baza_3.mdl of ardenn_trench_baza_3_ger (entity/new_entity/wood/baza/x/ardenn_trench_baza_3_x/ardenn_trench_baza_3_ger_x.def): same living model (key), its _x model.
+; Built from that donor def: comments dropped, relative includes written out, own Extension line.
+; Volume figures: each volume takes the six figures the living ardenn_trench_baza_3_jap def reads now, so a hit on the wreck reads as on the living.
+; Living volumes not on the wreck model (part gone): none. Wreck-only volumes: none.
+{game_entity
+	{Extension "ardenn_trench_baza_3.mdl"}
+	(include "/properties/trench_new.inc")
+	{props "wood"}
+	{Extender "land_patch"
+	}
+}

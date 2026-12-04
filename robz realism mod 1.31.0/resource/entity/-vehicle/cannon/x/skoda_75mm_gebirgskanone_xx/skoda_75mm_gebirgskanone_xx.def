@@ -1,0 +1,29 @@
+; skoda_75mm_gebirgskanone_xx: wreck of the living skoda_75mm_gebirgskanone (entity/-vehicle/cannon/skoda_75mm_gebirgskanone/skoda_75mm_gebirgskanone.def).
+; Made 2026-12-03 (wave 23, job variantwrecks) (owner on 115.1: "115.1 only as a backup, and you can break this rule only here").
+; Copied from the Valour mod (resource/entity/-vehicle/cannon/x/skoda_75mm_gebirgskanone_xx/skoda_75mm_gebirgskanone_xx.def) with its model files, as a backup (owner on 115.1: "115.1 only as a backup, and you can break this rule only here").
+; Why: no wreck in the mod or the base game; Valour wreck of the same model (living meshes and volumes byte-identical).
+; Volume figures: each volume takes the six figures the living skoda_75mm_gebirgskanone def reads now, so a hit on the wreck reads as on the living.
+; Living volumes not on the wreck model (part gone): none. Wreck-only volumes: none.
+{game_entity
+	{Extension "skoda_75mm_gebirgskanone_xx.mdl"}
+	{volume "body1"
+		{thickness 10	; 2026-12-03 (owner: "115.1 only as a backup"): living skoda_75mm_gebirgskanone reads this; donor wreck def had none
+		}
+	}
+	{volume "body"
+		{thickness 10	; 2026-12-03 (owner: "115.1 only as a backup"): living skoda_75mm_gebirgskanone reads this; donor wreck def had none
+		}
+	}
+	{volume "gun"
+		{thickness 24	; 2026-12-03 (owner: "115.1 only as a backup"): living skoda_75mm_gebirgskanone reads this; donor wreck def had none
+		}
+	}
+	{volume "wheell"
+		{thickness 14	; 2026-12-03 (owner: "115.1 only as a backup"): living skoda_75mm_gebirgskanone reads this; donor wreck def had none
+		}
+	}
+	{volume "wheelr"
+		{thickness 14	; 2026-12-03 (owner: "115.1 only as a backup"): living skoda_75mm_gebirgskanone reads this; donor wreck def had none
+		}
+	}
+}

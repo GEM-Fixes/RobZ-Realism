@@ -1,0 +1,27 @@
+; flak36a_fin_xx: wreck of the living flak36a_fin (entity/-vehicle/cannon/flak36a/flak36a_fin.def).
+; Made 2026-12-03 (wave 23, job variantwrecks) (owner 115.1: "they should all have wrecks by borrowing from another model no? SS, vet, and elite all work this way. Hungarian may still need to be grabbed from mowas2 valor").
+; Borrowed wreck: model flak36a_xx.mdl of flak18a (entity/-vehicle/cannon/x/flak36a_xx/flak18a_xx.def): same living model (key).
+; Built from that donor def: comments dropped, relative includes written out, own Extension line.
+; Volume figures: each volume takes the six figures the living flak36a_fin def reads now, so a hit on the wreck reads as on the living.
+; Living volumes not on the wreck model (part gone): turret gun shield_front wheelright1 wheelright2 wheelleft1 wheelleft2. Wreck-only volumes: body3 part1 part2 body4.
+{game_entity
+	{Extension "flak36a_xx.mdl"}
+	{volume "body1"
+		{thickness 10	; 2026-12-03 (owner 115.1: "borrowing from another model"): living flak36a_fin reads this; donor wreck def had 0/0/0/0/0/0
+		}
+	}
+	{volume "body2"
+		{thickness 10	; 2026-12-03 (owner 115.1: "borrowing from another model"): living flak36a_fin reads this; donor wreck def had 0/0/0/0/0/0
+		}
+	}
+	{volume "body3"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+	}
+	{volume "inventory"
+		{thickness 0	; 2026-12-03 (owner 115.1: "borrowing from another model"): living flak36a_fin reads this; donor wreck def had 0/0/0/0/0/0
+		}
+	}
+	{volume "part1"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+	}
+	{volume "part2"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+	}
+}

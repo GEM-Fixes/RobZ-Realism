@@ -1,0 +1,52 @@
+; m3stuart_eng_xx: wreck of the living m3stuart_eng (entity/-vehicle/tank_light/m3stuart_early/m3stuart_eng.def).
+; Made 2026-12-03 (wave 23, job variantwrecks) (owner 115.1: "they should all have wrecks by borrowing from another model no? SS, vet, and elite all work this way. Hungarian may still need to be grabbed from mowas2 valor").
+; Borrowed wreck: model m3stuartus_xx.mdl of m3stuart_early (entity/-vehicle/tank_light/x/m3stuart_early_xx/m3stuart_early_xx.def): same living model (key).
+; Built from that donor def: comments dropped, relative includes written out, own Extension line.
+; Volume figures: each volume takes the six figures the living m3stuart_eng def reads now, so a hit on the wreck reads as on the living.
+; Living volumes not on the wreck model (part gone): inventory crew ram. Wreck-only volumes: none.
+{game_entity
+	{Extension "m3stuartus_xx.mdl"}
+	{obstacleId "tank"}
+	{volume "body"
+		{tags "body"}
+		{component "body"}
+		{thickness 25.4	; 2026-12-03 (owner 115.1: "borrowing from another model"): living m3stuart_eng reads this; donor wreck def had 44.4/15.8/25.4/25.4/25.4/10
+			{front 44.4}
+			{top 15.8}
+			{bottom 10}
+		}
+	}
+	{volume "body2"
+		{tags "body"}
+		{component "body"}
+		{thickness 25.4	; 2026-12-03 (owner 115.1: "borrowing from another model"): living m3stuart_eng reads this; donor wreck def had 38.1/12.7/25.4/25.4/0.1/0.1
+			{front 38.1}
+			{top 12.7}
+			{rear 0.1}
+			{bottom 0.1}
+		}
+	}
+	{volume "body3"
+		{tags "body"}
+		{component "body"}
+		{thickness 25.4	; 2026-12-03 (owner 115.1: "borrowing from another model"): living m3stuart_eng reads this; donor wreck def had 0.1/12.7/25.4/25.4/25.4/0.1
+			{front 0.1}
+			{top 12.7}
+			{bottom 0.1}
+		}
+	}
+	{volume "turret"
+		{thickness 31.8	; 2026-12-03 (owner 115.1: "borrowing from another model"): living m3stuart_eng reads this; donor wreck def had 31.8/31.8/31.8/31.8/38.1/12.7
+			{rear 38.1}
+			{bottom 12.7}
+		}
+	}
+	{volume "inventory"	; 2026-12-03 (owner 115.1: "borrowing from another model"): not on the wreck model
+		{tags "explosive"}
+		{thickness 0.1 }
+	}
+	{volume "gun"
+		{thickness 19	; 2026-12-03 (owner 115.1: "borrowing from another model"): living m3stuart_eng reads this; donor wreck def had 19/19/19/19/19/19
+		}
+	}
+}

@@ -1,0 +1,114 @@
+; m3_usa_single_xx: wreck of the living m3_usa_single (entity/-vehicle/btr/m3_usa/m3_usa_single.def).
+; Made 2026-12-03 (wave 23, job variantwrecks) (owner 115.1: "they should all have wrecks by borrowing from another model no? SS, vet, and elite all work this way. Hungarian may still need to be grabbed from mowas2 valor").
+; Borrowed wreck: model m3_xx.mdl of m3_usa (entity/-vehicle/btr/x/m3_usa_xx/m3_usa_xx.def): same living model (key).
+; Built from that donor def: comments dropped, relative includes written out, own Extension line.
+; Volume figures: each volume takes the six figures the living m3_usa_single def reads now, so a hit on the wreck reads as on the living.
+; Living volumes not on the wreck model (part gone): inventory inventory1 inbody inbody1 highlights_mto sticky hole_bod. Wreck-only volumes: part5 Part1 part4 part3 part2 body6 body7 part6.
+{game_entity
+	{Extension "m3_xx.mdl"}
+	{volume "trackleft"
+		{tags "body"}
+		{thickness 20	; 2026-12-03 (owner 115.1: "borrowing from another model"): living m3_usa_single reads this; donor wreck def had 20/20/20/20/20/20
+		}
+	}
+	{volume "trackright"
+		{tags "body"}
+		{thickness 20	; 2026-12-03 (owner 115.1: "borrowing from another model"): living m3_usa_single reads this; donor wreck def had 20/20/20/20/20/20
+		}
+	}
+	{volume "wheelright1"
+		{tags "body"}
+		{thickness 5	; 2026-12-03 (owner 115.1: "borrowing from another model"): living m3_usa_single reads this; donor wreck def had 6/6/6/6/6/6
+		}
+	}
+	{volume "wheelleft1"
+		{tags "body"}
+		{thickness 5	; 2026-12-03 (owner 115.1: "borrowing from another model"): living m3_usa_single reads this; donor wreck def had 6/6/6/6/6/6
+		}
+	}
+	{volume "body2"
+		{tags "body"}
+		{component "body"}
+		{thickness 6.35	; 2026-12-03 (owner 115.1: "borrowing from another model"): living m3_usa_single reads this; donor wreck def had 0.1/0.1/6.35/6.35/6.35/6.35
+			{front 0.1}
+			{top 0.1}
+		}
+	}
+	{volume "body1"
+		{tags "body"}
+		{component "body"}
+		{thickness 0.1	; 2026-12-03 (owner 115.1: "borrowing from another model"): living m3_usa_single reads this; donor wreck def had 12.7/0.1/6.35/0.1/0.1/6.35
+			{front 12.7}
+			{left 6.35}
+			{bottom 6.35}
+		}
+	}
+	{volume "body3"
+		{tags "body"}
+		{component "body"}
+		{thickness 6.35	; 2026-12-03 (owner 115.1: "borrowing from another model"): living m3_usa_single reads this; donor wreck def had 12.7/6.35/6.35/6.35/6.35/6.35
+			{front 12.7}
+		}
+	}
+	{volume "body4"
+		{tags "body"}
+		{component "body"}
+		{thickness 6.35	; 2026-12-03 (owner 115.1: "borrowing from another model"): living m3_usa_single reads this; donor wreck def had 6.35/0.1/6.35/6.35/6.35/6.35
+			{top 0.1}
+		}
+	}
+	{volume "part5"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+		{tags "body"}
+		{component "body"}
+		{thickness 8}
+	}
+	{volume "Part1"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+		{tags "body"}
+		{thickness 8}
+	}
+	{volume "part4"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+		{tags "body"}
+		{thickness 8}
+	}
+	{volume "part3"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+		{tags "body"}
+		{thickness 8}
+	}
+	{volume "part2"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+		{tags "body"}
+		{thickness 8}
+	}
+	{volume "engine"
+		{tags "body"}
+		{thickness 10	; 2026-12-03 (owner 115.1: "borrowing from another model"): living m3_usa_single reads this; donor wreck def had 10/10/10/10/10/10
+		}
+	}
+	{volume "body5"
+		{thickness 6.35	; 2026-12-03 (owner 115.1: "borrowing from another model"): living m3_usa_single reads this; donor wreck def had 6.35/0.1/6.35/6.35/6.35/0.1
+			{top 0.1}
+			{bottom 0.1}
+		}
+	}
+	{volume "body6"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+		{thickness 6.35 }
+	}
+	{volume "body7"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+		{thickness 6.35 }
+	}
+	{volume "body"
+		{thickness 6.35	; 2026-12-03 (owner 115.1: "borrowing from another model"): living m3_usa_single reads this; donor wreck def had 6.35/6.35/6.35/6.35/6.35/6.35
+		}
+	}
+	{volume "inbody1"	; 2026-12-03 (owner 115.1: "borrowing from another model"): not on the wreck model
+		{tags "inbody"}
+		{thickness 2 }
+	}
+	{volume "inventory1"	; 2026-12-03 (owner 115.1: "borrowing from another model"): not on the wreck model
+		{tags "explosive"}
+		{thickness 0.1 {right 5} }
+	}
+	{volume "roll"
+		{thickness 15	; 2026-12-03 (owner 115.1: "borrowing from another model"): living m3_usa_single reads this; donor wreck def had 15/15/15/15/15/15
+		}
+	}
+}

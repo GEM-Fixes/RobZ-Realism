@@ -1,0 +1,72 @@
+; grant_m3r_xx: wreck of the living grant_m3r (entity/-vehicle/tank_medium/grant_m3/grant_m3r.def).
+; Made 2026-12-03 (wave 23, job variantwrecks) (owner 115.1: "they should all have wrecks by borrowing from another model no? SS, vet, and elite all work this way. Hungarian may still need to be grabbed from mowas2 valor").
+; Borrowed wreck: model grant_m3_xx.mdl of grant_m3 (entity/-vehicle/tank_medium/x/grant_m3_xx/grant_m3_xx.def): same living model (key).
+; Built from that donor def: comments dropped, relative includes written out, own Extension line.
+; Volume figures: each volume takes the six figures the living grant_m3r def reads now, so a hit on the wreck reads as on the living.
+; Living volumes not on the wreck model (part gone): inventory engine turret inbody inbody1 inturret highlights_mto mantlet hole_bod gun2 ram. Wreck-only volumes: body7 body9 part1 part2 part3 part4 part5.
+{game_entity
+	{Extension "grant_m3_xx.mdl"}
+	{volume "body1"
+		{thickness 38.1	; 2026-12-03 (owner 115.1: "borrowing from another model"): living grant_m3r reads this; donor wreck def had 38.1/44.1/44.1/38.1/38.1/25
+			{front 44.1}
+			{top 22}
+			{bottom 25}
+		}
+	}
+	{volume "body2"
+		{thickness 38.1	; 2026-12-03 (owner 115.1: "borrowing from another model"): living grant_m3r reads this; donor wreck def had 38.1/12.7/0.1/38.1/0/25
+			{top 12.7}
+			{left 0.1}
+			{bottom 25}
+		}
+	}
+	{volume "body3"
+		{thickness 38.1	; 2026-12-03 (owner 115.1: "borrowing from another model"): living grant_m3r reads this; donor wreck def had 0/12.7/38.1/38.1/38.1/25
+			{front 50.8}
+			{top 12.7}
+			{right 0.1}
+			{bottom 25}
+		}
+	}
+	{volume "body4"
+		{thickness 38.1	; 2026-12-03 (owner 115.1: "borrowing from another model"): living grant_m3r reads this; donor wreck def had 38.1/38.1/38.1/38.1/0/0.1
+			{rear 0.1}
+			{bottom 0.1}
+		}
+	}
+	{volume "body7"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+	}
+	{volume "body9"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+	}
+	{volume "gun"
+		{thickness 26	; 2026-12-03 (owner 115.1: "borrowing from another model"): living grant_m3r reads this; donor wreck def had 26/26/26/26/26/26
+		}
+	}
+	{volume "part1"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+	}
+	{volume "part2"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+	}
+	{volume "part3"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+	}
+	{volume "part4"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+	}
+	{volume "part5"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+	}
+	{volume "trackleft"
+		{thickness 20	; 2026-12-03 (owner 115.1: "borrowing from another model"): living grant_m3r reads this; donor wreck def had 0/0/0/0/0/0
+		}
+	}
+	{volume "trackright"
+		{thickness 20	; 2026-12-03 (owner 115.1: "borrowing from another model"): living grant_m3r reads this; donor wreck def had 0/0/0/0/0/0
+		}
+	}
+	{volume "turret"	; 2026-12-03 (owner 115.1: "borrowing from another model"): not on the wreck model
+	}
+	{volume "body5"
+		{thickness 38.1	; 2026-12-03 (owner 115.1: "borrowing from another model"): living grant_m3r reads this; donor wreck def had 0/12.7/38.1/38.1/38.1/25
+			{front 0.1}
+			{top 12.7}
+			{bottom 25}
+		}
+	}
+}

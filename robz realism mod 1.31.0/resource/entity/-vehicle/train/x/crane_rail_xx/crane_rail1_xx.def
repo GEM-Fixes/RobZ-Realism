@@ -1,0 +1,65 @@
+; crane_rail1_xx: wreck of the living crane_rail1 (entity/-vehicle/train/crane_rail/crane_rail1.def).
+; Made 2026-12-03 (wave 23, job variantwrecks) (owner 115.3: "Update them based on sources and if not possible approximation").
+; Borrowed wreck: model crane_rail_xx.mdl of crane_rail (entity/-vehicle/train/x/crane_rail_xx/crane_rail_x.def): wreck model of the same crane (crane_rail.mdl).
+; Built from that donor def: comments dropped, relative includes written out, own Extension line.
+; Volume figures: each volume takes the six figures the living crane_rail1 def reads now, so a hit on the wreck reads as on the living.
+; Living volumes not on the wreck model (part gone): turret4 turret3 turret2 turret1 gun. Wreck-only volumes: piece1.
+{game_entity
+	{Extension "crane_rail_xx.mdl"}
+	{volume "piece1"	; 2026-12-03 (owner 115.3: "if not possible approximation"): wreck-only volume, donor figures kept
+		{able {visible 0}}
+	}
+	{volume "body10"	; 2026-12-03 (owner 115.3: "if not possible approximation"): block added, volume on the wreck model and the living crane_rail1; read 0/0/0/0/0/0 without it
+		{thickness 20	; 2026-12-03 (owner 115.3: "if not possible approximation"): living crane_rail1 reads this; donor wreck def had 0/0/0/0/0/0
+		}
+	}
+	{volume "body11"	; 2026-12-03 (owner 115.3: "if not possible approximation"): block added, volume on the wreck model and the living crane_rail1; read 0/0/0/0/0/0 without it
+		{thickness 20	; 2026-12-03 (owner 115.3: "if not possible approximation"): living crane_rail1 reads this; donor wreck def had 0/0/0/0/0/0
+		}
+	}
+	{volume "body12"	; 2026-12-03 (owner 115.3: "if not possible approximation"): block added, volume on the wreck model and the living crane_rail1; read 0/0/0/0/0/0 without it
+		{thickness 20	; 2026-12-03 (owner 115.3: "if not possible approximation"): living crane_rail1 reads this; donor wreck def had 0/0/0/0/0/0
+		}
+	}
+	{volume "body1"	; 2026-12-03 (owner 115.3: "if not possible approximation"): block added, volume on the wreck model and the living crane_rail1; read 0/0/0/0/0/0 without it
+		{thickness 20	; 2026-12-03 (owner 115.3: "if not possible approximation"): living crane_rail1 reads this; donor wreck def had 0/0/0/0/0/0
+		}
+	}
+	{volume "body2"	; 2026-12-03 (owner 115.3: "if not possible approximation"): block added, volume on the wreck model and the living crane_rail1; read 0/0/0/0/0/0 without it
+		{thickness 20	; 2026-12-03 (owner 115.3: "if not possible approximation"): living crane_rail1 reads this; donor wreck def had 0/0/0/0/0/0
+		}
+	}
+	{volume "body3"	; 2026-12-03 (owner 115.3: "if not possible approximation"): block added, volume on the wreck model and the living crane_rail1; read 0/0/0/0/0/0 without it
+		{thickness 20	; 2026-12-03 (owner 115.3: "if not possible approximation"): living crane_rail1 reads this; donor wreck def had 0/0/0/0/0/0
+		}
+	}
+	{volume "body4"	; 2026-12-03 (owner 115.3: "if not possible approximation"): block added, volume on the wreck model and the living crane_rail1; read 0/0/0/0/0/0 without it
+		{thickness 20	; 2026-12-03 (owner 115.3: "if not possible approximation"): living crane_rail1 reads this; donor wreck def had 0/0/0/0/0/0
+		}
+	}
+	{volume "body5"	; 2026-12-03 (owner 115.3: "if not possible approximation"): block added, volume on the wreck model and the living crane_rail1; read 0/0/0/0/0/0 without it
+		{tags "body"}
+		{thickness 20	; 2026-12-03 (owner 115.3: "if not possible approximation"): living crane_rail1 reads this; donor wreck def had 0/0/0/0/0/0
+		}
+	}
+	{volume "body6"	; 2026-12-03 (owner 115.3: "if not possible approximation"): block added, volume on the wreck model and the living crane_rail1; read 0/0/0/0/0/0 without it
+		{thickness 20	; 2026-12-03 (owner 115.3: "if not possible approximation"): living crane_rail1 reads this; donor wreck def had 0/0/0/0/0/0
+		}
+	}
+	{volume "body7"	; 2026-12-03 (owner 115.3: "if not possible approximation"): block added, volume on the wreck model and the living crane_rail1; read 0/0/0/0/0/0 without it
+		{thickness 20	; 2026-12-03 (owner 115.3: "if not possible approximation"): living crane_rail1 reads this; donor wreck def had 0/0/0/0/0/0
+		}
+	}
+	{volume "body8"	; 2026-12-03 (owner 115.3: "if not possible approximation"): block added, volume on the wreck model and the living crane_rail1; read 0/0/0/0/0/0 without it
+		{thickness 20	; 2026-12-03 (owner 115.3: "if not possible approximation"): living crane_rail1 reads this; donor wreck def had 0/0/0/0/0/0
+		}
+	}
+	{volume "body9"	; 2026-12-03 (owner 115.3: "if not possible approximation"): block added, volume on the wreck model and the living crane_rail1; read 0/0/0/0/0/0 without it
+		{thickness 20	; 2026-12-03 (owner 115.3: "if not possible approximation"): living crane_rail1 reads this; donor wreck def had 0/0/0/0/0/0
+		}
+	}
+	{volume "body"	; 2026-12-03 (owner 115.3: "if not possible approximation"): block added, volume on the wreck model and the living crane_rail1; read 0/0/0/0/0/0 without it
+		{thickness 20	; 2026-12-03 (owner 115.3: "if not possible approximation"): living crane_rail1 reads this; donor wreck def had 0/0/0/0/0/0
+		}
+	}
+}

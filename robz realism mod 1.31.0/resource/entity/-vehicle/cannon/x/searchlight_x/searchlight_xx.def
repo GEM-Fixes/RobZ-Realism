@@ -1,0 +1,9 @@
+; searchlight_xx: wreck of the living searchlight (entity/-vehicle/cannon/searchlight/searchlight.def).
+; Made 2026-12-03 (wave 23, job variantwrecks) (owner 115.3: "Update them based on sources and if not possible approximation").
+; Borrowed wreck: model searchlight_x.mdl of searchlight (own _x) (entity/-vehicle/cannon/x/searchlight_x/searchlight_x.def): its own destroyed model searchlight_x.mdl [I].
+; Built from that donor def: comments dropped, relative includes written out, own Extension line.
+; Volume figures: each volume takes the six figures the living searchlight def reads now, so a hit on the wreck reads as on the living.
+; Living volumes not on the wreck model (part gone): gun lamp1. Wreck-only volumes: none.
+{game_entity
+	{Extension "searchlight_x.mdl"}
+}

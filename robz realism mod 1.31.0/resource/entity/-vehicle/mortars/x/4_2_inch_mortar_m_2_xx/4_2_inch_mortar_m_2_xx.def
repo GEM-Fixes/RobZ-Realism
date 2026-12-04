@@ -1,0 +1,23 @@
+; 4_2_inch_mortar_m_2_xx: wreck of the living 4_2_inch_mortar_m_2 (entity/-vehicle/mortars/4_2_inch_mortar_m_2/4_2_inch_mortar_m_2.def).
+; Made 2026-12-03 (wave 23, job variantwrecks) (owner on 115.1: "115.1 only as a backup, and you can break this rule only here").
+; Copied from the Valour mod (resource/entity/-vehicle/mortar/x/107mm_m_2_xx/107mm_m_2_xx.def) with its model files, as a backup (owner on 115.1: "115.1 only as a backup, and you can break this rule only here").
+; Why: no wreck in the mod or the base game; Valour wreck of the same model (living meshes and volumes byte-identical).
+; Volume figures: each volume takes the six figures the living 4_2_inch_mortar_m_2 def reads now, so a hit on the wreck reads as on the living.
+; Living volumes not on the wreck model (part gone): none. Wreck-only volumes: part3 part4 part5.
+{game_entity
+	{Extension "4_2_inch_mortar_m_2_xx.mdl"}
+	{volume "body"
+		{thickness 5	; 2026-12-03 (owner: "115.1 only as a backup"): living 4_2_inch_mortar_m_2 reads this; donor wreck def had none
+		}
+	}
+	{volume "gun"
+		{thickness 6.5	; 2026-12-03 (owner: "115.1 only as a backup"): living 4_2_inch_mortar_m_2 reads this; donor wreck def had none
+		}
+	}
+	{volume "part3"	; 2026-12-03 (owner: "115.1 only as a backup"): wreck-only volume, donor figures kept
+	}
+	{volume "part4"	; 2026-12-03 (owner: "115.1 only as a backup"): wreck-only volume, donor figures kept
+	}
+	{volume "part5"	; 2026-12-03 (owner: "115.1 only as a backup"): wreck-only volume, donor figures kept
+	}
+}

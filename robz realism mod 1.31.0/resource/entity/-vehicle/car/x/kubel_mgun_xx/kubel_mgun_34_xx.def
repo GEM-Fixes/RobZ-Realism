@@ -1,0 +1,49 @@
+; kubel_mgun_34_xx: wreck of the living kubel_mgun_34 (entity/-vehicle/car/kubel_mgun/kubel_mgun_34.def).
+; Made 2026-12-03 (wave 23, job variantwrecks) (owner 115.1: "they should all have wrecks by borrowing from another model no? SS, vet, and elite all work this way. Hungarian may still need to be grabbed from mowas2 valor").
+; Borrowed wreck: model kubel_mgun_xx.mdl of kubel_mgun (entity/-vehicle/car/x/kubel_mgun_xx/kubel_mgun_xx.def): same living model (key).
+; Built from that donor def: comments dropped, relative includes written out, own Extension line.
+; Volume figures: each volume takes the six figures the living kubel_mgun_34 def reads now, so a hit on the wreck reads as on the living.
+; Living volumes not on the wreck model (part gone): glass engine fuel inbody highlights_mto. Wreck-only volumes: part1 part2 part3 part4 part5 part6 shield_1 shield.
+{game_entity
+	{Extension "kubel_mgun_xx.mdl"}
+	{volume "body"
+		{thickness 1.5	; 2026-12-03 (owner 115.1: "borrowing from another model"): living kubel_mgun_34 reads this; donor wreck def had 0/0/0/0/0/0
+		}
+	}
+	{volume "part1"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+	}
+	{volume "part2"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+	}
+	{volume "part3"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+	}
+	{volume "part4"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+	}
+	{volume "part5"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+	}
+	{volume "part6"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+	}
+	{volume "shield_1"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+	}
+	{volume "shield"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+	}
+	{volume "wheelleft1"
+		{thickness 0.5	; 2026-12-03 (owner 115.1: "borrowing from another model"): living kubel_mgun_34 reads this; donor wreck def had 0/0/0/0/0/0
+		}
+	}
+	{volume "wheelleft2"
+		{thickness 0.5	; 2026-12-03 (owner 115.1: "borrowing from another model"): living kubel_mgun_34 reads this; donor wreck def had 0/0/0/0/0/0
+		}
+	}
+	{volume "wheelright1"
+		{thickness 0.5	; 2026-12-03 (owner 115.1: "borrowing from another model"): living kubel_mgun_34 reads this; donor wreck def had 0/0/0/0/0/0
+		}
+	}
+	{volume "wheelright2"
+		{thickness 0.5	; 2026-12-03 (owner 115.1: "borrowing from another model"): living kubel_mgun_34 reads this; donor wreck def had 0/0/0/0/0/0
+		}
+	}
+	{volume "fuel"	; 2026-12-03 (owner 115.1: "borrowing from another model"): not on the wreck model
+		{tags "explosive"}
+		{thickness 2 }
+	}
+}

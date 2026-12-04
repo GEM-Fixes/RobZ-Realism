@@ -1,0 +1,41 @@
+; np_willysmb_50_xx: wreck of the living np_willysmb_50 (entity/-vehicle/car/np_willysmb/np_willysmb_50.def).
+; Made 2026-12-03 (wave 23, job variantwrecks) (owner 115.1: "they should all have wrecks by borrowing from another model no? SS, vet, and elite all work this way. Hungarian may still need to be grabbed from mowas2 valor").
+; Borrowed wreck: model willysmb_xx.mdl of np_willysmb (entity/-vehicle/car/x/np_willysmb_xx/np_willysmb_xx.def): same living model (key).
+; Built from that donor def: comments dropped, relative includes written out, own Extension line.
+; Volume figures: each volume takes the six figures the living np_willysmb_50 def reads now, so a hit on the wreck reads as on the living.
+; Living volumes not on the wreck model (part gone): glass_front1 glass_front2. Wreck-only volumes: none.
+{game_entity
+	{Extension "willysmb_xx.mdl"}
+	{volume "body2"
+		{thickness 1.5	; 2026-12-03 (owner 115.1: "borrowing from another model"): living np_willysmb_50 reads this; donor wreck def had 0/0/0/0/0/0
+		}
+	}
+	{volume "body"
+		{thickness 1.5	; 2026-12-03 (owner 115.1: "borrowing from another model"): living np_willysmb_50 reads this; donor wreck def had 0/0/0/0/0/0
+		}
+	}
+	{volume "engine"
+		{thickness 1.5	; 2026-12-03 (owner 115.1: "borrowing from another model"): living np_willysmb_50 reads this; donor wreck def had 0/0/0/0/0/0
+		}
+	}
+	{volume "wheelleft1"
+		{thickness 0.5	; 2026-12-03 (owner 115.1: "borrowing from another model"): living np_willysmb_50 reads this; donor wreck def had 0/0/0/0/0/0
+		}
+	}
+	{volume "wheelleft2"
+		{thickness 0.5	; 2026-12-03 (owner 115.1: "borrowing from another model"): living np_willysmb_50 reads this; donor wreck def had 0/0/0/0/0/0
+		}
+	}
+	{volume "wheelright1"
+		{thickness 0.5	; 2026-12-03 (owner 115.1: "borrowing from another model"): living np_willysmb_50 reads this; donor wreck def had 0/0/0/0/0/0
+		}
+	}
+	{volume "wheelright2"
+		{thickness 0.5	; 2026-12-03 (owner 115.1: "borrowing from another model"): living np_willysmb_50 reads this; donor wreck def had 0/0/0/0/0/0
+		}
+	}
+	{volume "windshield"
+		{thickness 0.1	; 2026-12-03 (owner 115.1: "borrowing from another model"): living np_willysmb_50 reads this; donor wreck def had 0/0/0/0/0/0
+		}
+	}
+}

@@ -1,0 +1,48 @@
+; m9053_vet_xx: wreck of the living m9053_vet (entity/-vehicle/tank_medium/m9053/m9053_vet.def).
+; Made 2026-12-03 (wave 23, job variantwrecks) (owner 115.1: "they should all have wrecks by borrowing from another model no? SS, vet, and elite all work this way. Hungarian may still need to be grabbed from mowas2 valor").
+; Borrowed wreck: model m9053_xx.mdl of m9053 (entity/-vehicle/tank_medium/x/m9053_xx/m9053_xx.def): same living model (key).
+; Built from that donor def: comments dropped, relative includes written out, own Extension line.
+; Volume figures: each volume takes the six figures the living m9053_vet def reads now, so a hit on the wreck reads as on the living.
+; Living volumes not on the wreck model (part gone): none. Wreck-only volumes: none.
+{game_entity
+	{Extension "m9053_xx.mdl"}
+	{obstacleId "tank"}
+	{volume "body1"
+		{tags "body"}
+		{component "body"}
+		{thickness 25	; 2026-12-03 (owner 115.1: "borrowing from another model"): living m9053_vet reads this; donor wreck def had 30/10/25/25/25/6
+			{front 30}
+			{top 10}
+			{bottom 6}
+		}
+	}
+	{volume "body2"
+		{tags "body"}
+		{component "body"}
+		{thickness 25	; 2026-12-03 (owner 115.1: "borrowing from another model"): living m9053_vet reads this; donor wreck def had 30/10/25/25/25/0.1
+			{front 30}
+			{top 10}
+			{bottom 0.1}
+		}
+	}
+	{volume "turret"
+		{thickness 20	; 2026-12-03 (owner 115.1: "borrowing from another model"): living m9053_vet reads this; donor wreck def had 20/0.1/10/10/20/0.1
+			{top 0.1}
+			{left 10}
+			{right 10}
+			{bottom 0.1}
+		}
+	}
+	{volume "Inventory"
+		{thickness 0.1	; 2026-12-03 (owner 115.1: "borrowing from another model"): living m9053_vet reads this; donor wreck def had 0.1/0.1/0.1/0.1/0.1/0.1
+		}
+	}
+	{volume "Crew"
+		{thickness 1	; 2026-12-03 (owner 115.1: "borrowing from another model"): living m9053_vet reads this; donor wreck def had 1/1/1/1/1/1
+		}
+	}
+	{volume "gun"
+		{thickness 40	; 2026-12-03 (owner 115.1: "borrowing from another model"): living m9053_vet reads this; donor wreck def had 40/40/40/40/40/40
+		}
+	}
+}

@@ -1,0 +1,93 @@
+; pz3_m_ss_xx: wreck of the living pz3_m_ss (entity/-vehicle/tank_medium/pz3n/pz3_m_ss.def).
+; Made 2026-12-03 (wave 23, job variantwrecks) (owner 115.1: "they should all have wrecks by borrowing from another model no? SS, vet, and elite all work this way. Hungarian may still need to be grabbed from mowas2 valor").
+; Borrowed wreck: model pz3_m_xx.mdl of pz3_m (entity/-vehicle/tank_medium/x/pz3n_xx/pz3_m_xx.def): same living model (key).
+; Built from that donor def: comments dropped, relative includes written out, own Extension line.
+; Volume figures: each volume takes the six figures the living pz3_m_ss def reads now, so a hit on the wreck reads as on the living.
+; Living volumes not on the wreck model (part gone): armor_turret armor_hull zip1 detail6 shieldl1 shieldl2 shieldl3 shieldl5 shieldl6 shieldr1 shieldr3 shieldr5 shieldr6. Wreck-only volumes: part1 part2 part3 part4 shieldl9 shieldr8.
+{game_entity
+	{Extension "pz3_m_xx.mdl"}
+	{volume "body1"
+		{thickness 50	; 2026-12-03 (owner 115.1: "borrowing from another model"): living pz3_m_ss reads this; donor wreck def had 50/16/30/16/50/0.1
+			{top 16}
+			{left 30}
+			{right 16}
+			{bottom 0.1}
+		}
+	}
+	{volume "body2"
+		{thickness 50	; 2026-12-03 (owner 115.1: "borrowing from another model"): living pz3_m_ss reads this; donor wreck def had 50/0.1/30/25/50/16
+			{top 0.1}
+			{left 30}
+			{right 25}
+			{bottom 16}
+		}
+	}
+	{volume "gun"
+		{thickness 26	; 2026-12-03 (owner 115.1: "borrowing from another model"): living pz3_m_ss reads this; donor wreck def had 26/26/26/26/26/26
+		}
+	}
+	{volume "mantled"
+		{thickness 30	; 2026-12-03 (owner 115.1: "borrowing from another model"): living pz3_m_ss reads this; donor wreck def had 30/30/30/30/30/30
+		}
+	}
+	{volume "part1"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+	}
+	{volume "part2"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+	}
+	{volume "part3"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+	}
+	{volume "part4"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+	}
+	{volume "shieldl4"
+		{thickness 5	; 2026-12-03 (owner 115.1: "borrowing from another model"): living pz3_m_ss reads this; donor wreck def had 0/0/0/0/0/0
+		}
+	}
+	{volume "shieldl8"
+		{thickness 5	; 2026-12-03 (owner 115.1: "borrowing from another model"): living pz3_m_ss reads this; donor wreck def had 0/0/0/0/0/0
+		}
+	}
+	{volume "shieldl9"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+	}
+	{volume "shieldr2"
+		{thickness 5	; 2026-12-03 (owner 115.1: "borrowing from another model"): living pz3_m_ss reads this; donor wreck def had 0/0/0/0/0/0
+		}
+	}
+	{volume "shieldr4"
+		{thickness 5	; 2026-12-03 (owner 115.1: "borrowing from another model"): living pz3_m_ss reads this; donor wreck def had 0/0/0/0/0/0
+		}
+	}
+	{volume "shieldr7"
+		{thickness 5	; 2026-12-03 (owner 115.1: "borrowing from another model"): living pz3_m_ss reads this; donor wreck def had 0/0/0/0/0/0
+		}
+	}
+	{volume "shieldr8"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+	}
+	{volume "shieldr9"
+		{thickness 5	; 2026-12-03 (owner 115.1: "borrowing from another model"): living pz3_m_ss reads this; donor wreck def had 0/0/0/0/0/0
+		}
+	}
+	{volume "trackleft"
+		{thickness 20	; 2026-12-03 (owner 115.1: "borrowing from another model"): living pz3_m_ss reads this; donor wreck def had 0/0/0/0/0/0
+		}
+	}
+	{volume "trackright"
+		{thickness 20	; 2026-12-03 (owner 115.1: "borrowing from another model"): living pz3_m_ss reads this; donor wreck def had 0/0/0/0/0/0
+		}
+	}
+	{volume "turret"
+		{thickness 30	; 2026-12-03 (owner 115.1: "borrowing from another model"): living pz3_m_ss reads this; donor wreck def had 0/0/0/0/0/0
+			{front 50}
+			{top 10}
+			{bottom 10}
+		}
+	}
+	{extender "enumerator"
+		{digit_folder "ger"}
+	}
+	{volume "cupola"
+		{tags "turret"}
+		{thickness 50	; 2026-12-03 (owner 115.1: "borrowing from another model"): living pz3_m_ss reads this; donor wreck def had 50/10/50/50/50/50
+			{top 10}
+		}
+	}
+}

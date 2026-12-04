@@ -1,0 +1,19 @@
+; armor_barge_cs1_xx: wreck of the living armor_barge_cs1 (entity/-vehicle/marine/armor_barge/armor_barge_cs1.def).
+; Made 2026-12-03 (wave 23, job variantwrecks) (owner 115.3: "Update them based on sources and if not possible approximation").
+; Borrowed wreck: model armor_barge_xx.mdl of armor_barge (entity/-vehicle/marine/x/armor_barge_xx/armor_barge_xx.def): folder base wreck, same vehicle.
+; Built from that donor def: comments dropped, relative includes written out, own Extension line.
+; Volume figures: each volume takes the six figures the living armor_barge_cs1 def reads now, so a hit on the wreck reads as on the living.
+; Living volumes not on the wreck model (part gone): ballast1 ballast2 ballast3 ballast4 body_1 body_2 body_3 body_4 body_5 body_6_1 body_6_2 body_6_3 body_6_4 body_6_5 body_6_6 body_6_7 body_7 body_8 cabin. Wreck-only volumes: part1 part2 part3.
+{game_entity
+	{Extension "armor_barge_xx.mdl"}
+	{volume "body"
+		{thickness 42.5	; 2026-12-03 (owner 115.3: "if not possible approximation"): living armor_barge_cs1 reads this; donor wreck def had 0/0/0/0/0/0
+		}
+	}
+	{volume "part1"	; 2026-12-03 (owner 115.3: "if not possible approximation"): wreck-only volume, donor figures kept
+	}
+	{volume "part2"	; 2026-12-03 (owner 115.3: "if not possible approximation"): wreck-only volume, donor figures kept
+	}
+	{volume "part3"	; 2026-12-03 (owner 115.3: "if not possible approximation"): wreck-only volume, donor figures kept
+	}
+}

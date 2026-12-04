@@ -1,0 +1,43 @@
+; np_sdkfz8_single_xx: wreck of the living np_sdkfz8_single (entity/-vehicle/car/np_sdkfz8/np_sdkfz8_single.def).
+; Made 2026-12-03 (wave 23, job variantwrecks) (owner 115.1: "they should all have wrecks by borrowing from another model no? SS, vet, and elite all work this way. Hungarian may still need to be grabbed from mowas2 valor").
+; Borrowed wreck: model np_sdkfz8_xx.mdl of np_sdkfz8 (entity/-vehicle/car/x/np_sdkfz8_xx/np_sdkfz8_xx.def): same living model (key).
+; Built from that donor def: comments dropped, relative includes written out, own Extension line.
+; Volume figures: each volume takes the six figures the living np_sdkfz8_single def reads now, so a hit on the wreck reads as on the living.
+; Living volumes not on the wreck model (part gone): wheelright1 shield glass. Wreck-only volumes: part1 part4 part5.
+{game_entity
+	{Extension "np_sdkfz8_xx.mdl"}
+	{volume "body2"
+		{thickness 2	; 2026-12-03 (owner 115.1: "borrowing from another model"): living np_sdkfz8_single reads this; donor wreck def had 2/2/2/2/2/2
+		}
+	}
+	{volume "body3"
+		{thickness 2	; 2026-12-03 (owner 115.1: "borrowing from another model"): living np_sdkfz8_single reads this; donor wreck def had 2/2/2/2/2/2
+		}
+	}
+	{volume "body"
+		{thickness 2	; 2026-12-03 (owner 115.1: "borrowing from another model"): living np_sdkfz8_single reads this; donor wreck def had 2/2/2/2/2/2
+		}
+	}
+	{volume "engine"
+		{thickness 1.5	; 2026-12-03 (owner 115.1: "borrowing from another model"): living np_sdkfz8_single reads this; donor wreck def had 1.5/1.5/1.5/1.5/1.5/1.5
+		}
+	}
+	{volume "part1"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+	}
+	{volume "part4"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+	}
+	{volume "part5"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+	}
+	{volume "trackleft"
+		{thickness 20	; 2026-12-03 (owner 115.1: "borrowing from another model"): living np_sdkfz8_single reads this; donor wreck def had 20/20/20/20/20/20
+		}
+	}
+	{volume "trackright"
+		{thickness 20	; 2026-12-03 (owner 115.1: "borrowing from another model"): living np_sdkfz8_single reads this; donor wreck def had 20/20/20/20/20/20
+		}
+	}
+	{volume "wheelleft1"
+		{thickness 0.5	; 2026-12-03 (owner 115.1: "borrowing from another model"): living np_sdkfz8_single reads this; donor wreck def had 0/0/0/0/0/0
+		}
+	}
+}

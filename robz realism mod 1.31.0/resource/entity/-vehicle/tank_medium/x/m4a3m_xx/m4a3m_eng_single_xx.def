@@ -1,0 +1,39 @@
+; m4a3m_eng_single_xx: wreck of the living m4a3m_eng_single (entity/-vehicle/tank_medium/m4a3m/m4a3m_eng_single.def).
+; Made 2026-12-03 (wave 23, job variantwrecks) (owner 115.1: "they should all have wrecks by borrowing from another model no? SS, vet, and elite all work this way. Hungarian may still need to be grabbed from mowas2 valor").
+; Borrowed wreck: model m4a3m_xx.mdl of m4a3m (entity/-vehicle/tank_medium/x/m4a3m_xx/m4a3m_xx.def): same living model (key).
+; Built from that donor def: comments dropped, relative includes written out, own Extension line.
+; Volume figures: each volume takes the six figures the living m4a3m_eng_single def reads now, so a hit on the wreck reads as on the living.
+; Living volumes not on the wreck model (part gone): inventory inbody inbody1 highlights_mto Wheel_work body1 body2 hole_bod1 hole_bod2 body4 body5 body3 support1 support mgun_shield1 mgun_shield2 wheel ram. Wreck-only volumes: part6 part5 part4 part3 part2 part1 body.
+{game_entity
+	{Extension "m4a3m_xx.mdl"}
+	{volume "part6"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+	}
+	{volume "part5"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+	}
+	{volume "part4"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+	}
+	{volume "part3"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+	}
+	{volume "part2"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+	}
+	{volume "part1"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+	}
+	{volume "body"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+		{thickness 38.1 {front 0} {top 12.5} {right 44.1} }
+	}
+	{volume "engine"
+		{thickness 38	; 2026-12-03 (owner 115.1: "borrowing from another model"): living m4a3m_eng_single reads this; donor wreck def had 0/0/0/0/0/0
+			{front 40}
+			{top 22}
+			{bottom 22}
+		}
+	}
+	{volume "trackright"
+		{thickness 20	; 2026-12-03 (owner 115.1: "borrowing from another model"): living m4a3m_eng_single reads this; donor wreck def had 0/0/0/0/0/0
+		}
+	}
+	{volume "trackleft"
+		{thickness 20	; 2026-12-03 (owner 115.1: "borrowing from another model"): living m4a3m_eng_single reads this; donor wreck def had 0/0/0/0/0/0
+		}
+	}
+}

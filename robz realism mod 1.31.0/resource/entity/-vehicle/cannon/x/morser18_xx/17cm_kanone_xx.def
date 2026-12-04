@@ -1,0 +1,53 @@
+; 17cm_kanone_xx: wreck of the living 17cm_kanone (entity/-vehicle/cannon/morser18/17cm_kanone.def).
+; Made 2026-12-03 (wave 23, job variantwrecks) (owner 115.1: "they should all have wrecks by borrowing from another model no? SS, vet, and elite all work this way. Hungarian may still need to be grabbed from mowas2 valor").
+; Borrowed wreck: model morser_xx.mdl of morser18 (entity/-vehicle/cannon/x/morser18_xx/morser18_xx.def): same living model (key).
+; Built from that donor def: comments dropped, relative includes written out, own Extension line.
+; Volume figures: each volume takes the six figures the living 17cm_kanone def reads now, so a hit on the wreck reads as on the living.
+; Living volumes not on the wreck model (part gone): none. Wreck-only volumes: none.
+{game_entity
+	{Extension "morser_xx.mdl"}
+	{volume "body2"
+		{thickness 25	; 2026-12-03 (owner 115.1: "borrowing from another model"): living 17cm_kanone reads this; donor wreck def had 0/0/0/0/0/0
+		}
+	}
+	{volume "body3"
+		{thickness 25	; 2026-12-03 (owner 115.1: "borrowing from another model"): living 17cm_kanone reads this; donor wreck def had 0/0/0/0/0/0
+		}
+	}
+	{volume "body4"
+		{thickness 25	; 2026-12-03 (owner 115.1: "borrowing from another model"): living 17cm_kanone reads this; donor wreck def had 0/0/0/0/0/0
+		}
+	}
+	{volume "body5"
+		{thickness 25	; 2026-12-03 (owner 115.1: "borrowing from another model"): living 17cm_kanone reads this; donor wreck def had 0/0/0/0/0/0
+		}
+	}
+	{volume "body6"
+		{thickness 25	; 2026-12-03 (owner 115.1: "borrowing from another model"): living 17cm_kanone reads this; donor wreck def had 0/0/0/0/0/0
+		}
+	}
+	{volume "body"
+		{thickness 25	; 2026-12-03 (owner 115.1: "borrowing from another model"): living 17cm_kanone reads this; donor wreck def had 0/0/0/0/0/0
+		}
+	}
+	{volume "gun2"
+		{thickness 59	; 2026-12-03 (owner 115.1: "borrowing from another model"): living 17cm_kanone reads this; donor wreck def had 67/67/67/67/67/67
+		}
+	}
+	{volume "gun_rot"
+		{thickness 7	; 2026-12-03 (owner 115.1: "borrowing from another model"): living 17cm_kanone reads this; donor wreck def had 7/7/7/7/7/7
+		}
+	}
+	{volume "gun"
+		{thickness 59	; 2026-12-03 (owner 115.1: "borrowing from another model"): living 17cm_kanone reads this; donor wreck def had 67/67/67/67/67/67
+		}
+	}
+	{volume "gunback"
+		{thickness 7	; 2026-12-03 (owner 115.1: "borrowing from another model"): living 17cm_kanone reads this; donor wreck def had 7/7/7/7/7/7
+		}
+	}
+	{volume "wheelleft"
+	}
+	{volume "wheelright"
+	}
+}

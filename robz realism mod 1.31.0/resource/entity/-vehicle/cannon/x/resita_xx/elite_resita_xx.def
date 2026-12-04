@@ -1,0 +1,38 @@
+; elite_resita_xx: wreck of the living elite_resita (entity/-vehicle/cannon/resita/elite_resita.def).
+; Made 2026-12-03 (wave 23, job variantwrecks) (owner 115.1: "they should all have wrecks by borrowing from another model no? SS, vet, and elite all work this way. Hungarian may still need to be grabbed from mowas2 valor").
+; Borrowed wreck: model resita_xx.mdl of resita (entity/-vehicle/cannon/x/resita_xx/resita_xx.def): same living model (key).
+; Built from that donor def: comments dropped, relative includes written out, own Extension line.
+; Volume figures: each volume takes the six figures the living elite_resita def reads now, so a hit on the wreck reads as on the living.
+; Living volumes not on the wreck model (part gone): standr standl wheelright wheelleft. Wreck-only volumes: part3 gun_rot part2 part1.
+{game_entity
+	{Extension "resita_xx.mdl"}
+	{volume "part3"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+	}
+	{volume "shield1"
+		{thickness 6	; 2026-12-03 (owner 115.1: "borrowing from another model"): living elite_resita reads this; donor wreck def had 6/6/6/6/6/6
+		}
+	}
+	{volume "shield2"
+		{thickness 6	; 2026-12-03 (owner 115.1: "borrowing from another model"): living elite_resita reads this; donor wreck def had 6/6/6/6/6/6
+		}
+	}
+	{volume "shield"
+		{thickness 6	; 2026-12-03 (owner 115.1: "borrowing from another model"): living elite_resita reads this; donor wreck def had 6/6/6/6/6/6
+		}
+	}
+	{volume "shieldb"
+		{tags "shield"}
+		{thickness 6	; 2026-12-03 (owner 115.1: "borrowing from another model"): living elite_resita reads this; donor wreck def had 6/6/6/6/6/6
+		}
+	}
+	{volume "shield1b"
+		{tags "shield"}
+		{thickness 6	; 2026-12-03 (owner 115.1: "borrowing from another model"): living elite_resita reads this; donor wreck def had 6/6/6/6/6/6
+		}
+	}
+	{volume "shield2b"
+		{tags "shield"}
+		{thickness 6	; 2026-12-03 (owner 115.1: "borrowing from another model"): living elite_resita reads this; donor wreck def had 6/6/6/6/6/6
+		}
+	}
+}

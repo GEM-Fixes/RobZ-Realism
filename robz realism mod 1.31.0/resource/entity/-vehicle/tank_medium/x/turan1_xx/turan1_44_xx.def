@@ -1,0 +1,52 @@
+; turan1_44_xx: wreck of the living turan1_44 (entity/-vehicle/tank_medium/turan1/turan1_44.def).
+; Made 2026-12-03 (wave 23, job variantwrecks) (owner 115.1: "they should all have wrecks by borrowing from another model no? SS, vet, and elite all work this way. Hungarian may still need to be grabbed from mowas2 valor").
+; Borrowed wreck: model turan1_xx.mdl of turan1 (entity/-vehicle/tank_medium/x/turan1_xx/turan1_xx.def): folder base wreck, same vehicle.
+; Built from that donor def: comments dropped, relative includes written out, own Extension line.
+; Volume figures: each volume takes the six figures the living turan1_44 def reads now, so a hit on the wreck reads as on the living.
+; Living volumes not on the wreck model (part gone): gun inventory crew engine mantlet ram shieldl1 shieldl2 shieldl3 shieldl4 shieldl5 shieldl6 shieldr1 shieldr2 shieldr3 shieldr4 shieldr5 shieldr6 shieldr7. Wreck-only volumes: part1 part2 part3 part4 part5.
+{game_entity
+	{Extension "turan1_xx.mdl"}
+	{volume "body1"
+		{thickness 25	; 2026-12-03 (owner 115.1: "borrowing from another model"): living turan1_44 reads this; donor wreck def had 50/22/25/25/25/0.1
+			{front 50}
+			{top 22}
+			{bottom 0.1}
+		}
+	}
+	{volume "body2"
+		{thickness 25	; 2026-12-03 (owner 115.1: "borrowing from another model"): living turan1_44 reads this; donor wreck def had 50/0.1/25/25/25/14
+			{front 50}
+			{top 0.1}
+			{bottom 14}
+		}
+	}
+	{volume "part1"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+	}
+	{volume "part2"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+	}
+	{volume "part3"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+	}
+	{volume "part4"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+	}
+	{volume "part5"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+	}
+	{volume "trackleft"
+		{thickness 20	; 2026-12-03 (owner 115.1: "borrowing from another model"): living turan1_44 reads this; donor wreck def had 0/0/0/0/0/0
+		}
+	}
+	{volume "trackright"
+		{thickness 20	; 2026-12-03 (owner 115.1: "borrowing from another model"): living turan1_44 reads this; donor wreck def had 0/0/0/0/0/0
+		}
+	}
+	{volume "turret"
+		{thickness 25	; 2026-12-03 (owner 115.1: "borrowing from another model"): living turan1_44 reads this; donor wreck def had 0/0/0/0/0/0
+			{front 50}
+			{top 10}
+			{bottom 10}
+		}
+	}
+	{volume "inventory"	; 2026-12-03 (owner 115.1: "borrowing from another model"): not on the wreck model
+		{tags "explosive"}
+		{thickness 0.1 }
+	}
+}

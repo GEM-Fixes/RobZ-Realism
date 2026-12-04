@@ -1,0 +1,13 @@
+; solothurn_hun_xx: wreck of the living solothurn_hun (entity/-vehicle/cannon/solothurn_hun/solothurn_hun.def).
+; Made 2026-12-03 (wave 23, job variantwrecks) (owner 115.1: "they should all have wrecks by borrowing from another model no? SS, vet, and elite all work this way. Hungarian may still need to be grabbed from mowas2 valor").
+; Borrowed wreck: model 20_mm_solothurn_s18_100_xx.mdl of solothurn_s18_100_hun (entity/-vehicle/cannon/x/solothurn_hun_xx/solothurn_s18_100_hun_xx.def): wreck of the same model 20_mm_solothurn_s18_100.mdl.
+; Built from that donor def: comments dropped, relative includes written out, own Extension line.
+; Volume figures: each volume takes the six figures the living solothurn_hun def reads now, so a hit on the wreck reads as on the living.
+; Living volumes not on the wreck model (part gone): body. Wreck-only volumes: none.
+{game_entity
+	{Extension "20_mm_solothurn_s18_100_xx.mdl"}
+	{volume "gun"
+		{thickness 10	; 2026-12-03 (owner 115.1: "borrowing from another model"): living solothurn_hun reads this; donor wreck def had 0/0/0/0/0/0
+		}
+	}
+}

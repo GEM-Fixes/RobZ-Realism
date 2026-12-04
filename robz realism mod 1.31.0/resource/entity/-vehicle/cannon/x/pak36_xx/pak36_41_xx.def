@@ -1,0 +1,21 @@
+; pak36_41_xx: wreck of the living pak36_41 (entity/-vehicle/cannon/pak36/pak36_41.def).
+; Made 2026-12-03 (wave 23, job variantwrecks) (owner 115.1: "they should all have wrecks by borrowing from another model no? SS, vet, and elite all work this way. Hungarian may still need to be grabbed from mowas2 valor").
+; Borrowed wreck: model pak36_xx.mdl of pak36 (entity/-vehicle/cannon/x/pak36_xx/pak36_xx.def): same living model (key).
+; Built from that donor def: comments dropped, relative includes written out, own Extension line.
+; Volume figures: each volume takes the six figures the living pak36_41 def reads now, so a hit on the wreck reads as on the living.
+; Living volumes not on the wreck model (part gone): standl turret_repair wheelr wheell. Wreck-only volumes: part1 part2 part3 part4 part5.
+{game_entity
+	{Extension "pak36_xx.mdl"}
+	{volume "part1"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+	}
+	{volume "part2"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+	}
+	{volume "part3"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+	}
+	{volume "part4"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+	}
+	{volume "standr"
+		{thickness 7	; 2026-12-03 (owner 115.1: "borrowing from another model"): living pak36_41 reads this; donor wreck def had 0/0/0/0/0/0
+		}
+	}
+}

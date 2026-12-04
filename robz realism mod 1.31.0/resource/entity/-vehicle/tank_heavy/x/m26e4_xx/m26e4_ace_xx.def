@@ -1,0 +1,146 @@
+; m26e4_ace_xx: wreck of the living m26e4_ace (entity/-vehicle/tank_heavy/m26e4/m26e4_ace.def).
+; Made 2026-12-03 (wave 23, job variantwrecks) (owner 115.1: "they should all have wrecks by borrowing from another model no? SS, vet, and elite all work this way. Hungarian may still need to be grabbed from mowas2 valor").
+; Borrowed wreck: model m26e4_xx.mdl of m26e4 (entity/-vehicle/tank_heavy/x/m26e4_xx/m26e4_xx.def): same living model (key).
+; Built from that donor def: comments dropped, relative includes written out, own Extension line.
+; Volume figures: each volume takes the six figures the living m26e4_ace def reads now, so a hit on the wreck reads as on the living.
+; Living volumes not on the wreck model (part gone): inventory inbody inbody1 inturret inturret1 highlights_mto hole_bod hole_man zip1 zipl1 zipl2 zipl3 zipr1 zipr2 zipr3. Wreck-only volumes: part1 part2 part3 part4 part5 part6 turret2 turret3.
+{game_entity
+	{Extension "m26e4_xx.mdl"}
+	{volume "body1"
+		{thickness 69	; 2026-12-03 (owner 115.1: "borrowing from another model"): living m26e4_ace reads this; donor wreck def had 96.9/18.1/69/69/0.1/20.7
+			{front 96.9}
+			{top 18.1}
+			{rear 0.1}
+			{bottom 20.7}
+		}
+	}
+	{volume "body2"
+		{thickness 51	; 2026-12-03 (owner 115.1: "borrowing from another model"): living m26e4_ace reads this; donor wreck def had 40/22/76/51/51/25
+			{front 40}
+			{top 22}
+			{left 76}
+			{bottom 25}
+		}
+	}
+	{volume "body3"
+		{thickness 69	; 2026-12-03 (owner 115.1: "borrowing from another model"): living m26e4_ace reads this; donor wreck def had 162/18.1/69/69/69/0.1
+			{front 162}
+			{top 18.1}
+			{bottom 0.1}
+		}
+	}
+	{volume "engine"
+		{thickness 76	; 2026-12-03 (owner 115.1: "borrowing from another model"): living m26e4_ace reads this; donor wreck def had 0/0/0/0/0/0
+			{front 40}
+			{top 22}
+			{rear 51}
+			{bottom 22}
+		}
+	}
+	{volume "gun"
+		{thickness 40	; 2026-12-03 (owner 115.1: "borrowing from another model"): living m26e4_ace reads this; donor wreck def had 40/40/40/40/40/40
+		}
+	}
+	{volume "mantlet"
+		{thickness 110.5	; 2026-12-03 (owner 115.1: "borrowing from another model"): living m26e4_ace reads this; donor wreck def had 0/0/0/0/0/0
+		}
+	}
+	{volume "part1"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+	}
+	{volume "part2"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+	}
+	{volume "part3"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+	}
+	{volume "part4"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+	}
+	{volume "part5"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+	}
+	{volume "part6"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+	}
+	{volume "trackleft"
+		{thickness 30	; 2026-12-03 (owner 115.1: "borrowing from another model"): living m26e4_ace reads this; donor wreck def had 0/0/0/0/0/0
+		}
+	}
+	{volume "trackright"
+		{thickness 30	; 2026-12-03 (owner 115.1: "borrowing from another model"): living m26e4_ace reads this; donor wreck def had 0/0/0/0/0/0
+		}
+	}
+	{volume "turret1"
+		{thickness 102	; 2026-12-03 (owner 115.1: "borrowing from another model"): living m26e4_ace reads this; donor wreck def had 102/102/102/102/0.1/102
+			{rear 0.1}
+		}
+	}
+	{volume "turret2"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+		{thickness 69 {front 96.9} {top 20.7} }
+	}
+	{volume "turret3"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+		{thickness 69 {front 96.9} {top 20.7} }
+	}
+	{volume "body4"
+		{tags "body"}
+		{thickness 69	; 2026-12-03 (owner 115.1: "borrowing from another model"): living m26e4_ace reads this; donor wreck def had 96.9/18.1/0.1/69/69/0.1
+			{front 96.9}
+			{top 18.1}
+			{left 0.1}
+			{bottom 0.1}
+		}
+	}
+	{volume "body5"
+		{tags "body"}
+		{thickness 69	; 2026-12-03 (owner 115.1: "borrowing from another model"): living m26e4_ace reads this; donor wreck def had 96.9/18.1/0.1/69/69/0.1
+			{front 96.9}
+			{top 18.1}
+			{left 0.1}
+			{bottom 0.1}
+		}
+	}
+	{volume "inbody1"	; 2026-12-03 (owner 115.1: "borrowing from another model"): not on the wreck model
+		{tags "inbody"}
+		{thickness 2 }
+	}
+	{volume "shield5"
+		{thickness 80	; 2026-12-03 (owner 115.1: "borrowing from another model"): living m26e4_ace reads this; donor wreck def had 80/80/80/80/80/0.1
+			{bottom 0.1}
+		}
+	}
+	{volume "shield1"
+		{thickness 13	; 2026-12-03 (owner 115.1: "borrowing from another model"): living m26e4_ace reads this; donor wreck def had 13/13/13/0.1/13/13
+			{right 0.1}
+		}
+	}
+	{volume "shield2"
+		{thickness 13	; 2026-12-03 (owner 115.1: "borrowing from another model"): living m26e4_ace reads this; donor wreck def had 13/13/13/13/13/0.1
+			{bottom 0.1}
+		}
+	}
+	{volume "shield3"
+		{thickness 13	; 2026-12-03 (owner 115.1: "borrowing from another model"): living m26e4_ace reads this; donor wreck def had 13/13/13/0.1/13/13
+			{right 0.1}
+		}
+	}
+	{volume "shield4"
+		{thickness 13	; 2026-12-03 (owner 115.1: "borrowing from another model"): living m26e4_ace reads this; donor wreck def had 13/13/13/0.1/13/13
+			{right 0.1}
+		}
+	}
+	{volume "turret"
+		{thickness 69	; 2026-12-03 (owner 115.1: "borrowing from another model"): living m26e4_ace reads this; donor wreck def had 96.9/20.7/69/20.7/69/69
+			{front 96.9}
+			{top 20.7}
+			{right 20.7}
+		}
+	}
+	{volume "inturret1"	; 2026-12-03 (owner 115.1: "borrowing from another model"): not on the wreck model
+		{tags "inturret"}
+		{thickness 2 }
+	}
+	{volume "zipl1"	; 2026-12-03 (owner 115.1: "borrowing from another model"): not on the wreck model
+		{thickness 6 }
+	}
+	{volume "zipl3"	; 2026-12-03 (owner 115.1: "borrowing from another model"): not on the wreck model
+		{thickness 6 }
+	}
+	{volume "zipr2"	; 2026-12-03 (owner 115.1: "borrowing from another model"): not on the wreck model
+		{thickness 6 }
+	}
+}

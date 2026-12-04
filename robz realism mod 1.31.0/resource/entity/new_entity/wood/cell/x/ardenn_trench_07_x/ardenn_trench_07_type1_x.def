@@ -1,0 +1,21 @@
+; ardenn_trench_07_type1_x: wreck of the living ardenn_trench_07_type1 (entity/new_entity/wood/cell/ardenn_trench_07/ardenn_trench_07_type1.def).
+; Made 2026-12-03 (wave 23, job variantwrecks) (owner 115.3: "Update them based on sources and if not possible approximation").
+; Borrowed wreck: model ardenn_trench_06_x.mdl of ardenn_trench_07_browning (entity/new_entity/wood/cell/x/ardenn_trench_07_x/ardenn_trench_07_browning_x.def): same living model (key), its _x model.
+; Built from that donor def: comments dropped, relative includes written out, own Extension line.
+; Volume figures: each volume takes the six figures the living ardenn_trench_07_type1 def reads now, so a hit on the wreck reads as on the living.
+; Living volumes not on the wreck model (part gone): none. Wreck-only volumes: none.
+{game_entity
+	{Extension "ardenn_trench_06_x.mdl"}
+	(include "/properties/robz/volumes.inc")
+	(include "/properties/trench_new.inc")
+	{props "wood"}
+	("vol_body_visible" name(body1) mm(20))	; 2026-12-03 (owner 115.3: "if not possible approximation"): living ardenn_trench_07_type1 reads 20; donor wreck def had mm(50)
+	("vol_body_visible" name(body2) mm(20))	; 2026-12-03 (owner 115.3: "if not possible approximation"): living ardenn_trench_07_type1 reads 20; donor wreck def had mm(50)
+	("vol_body_visible" name(body3) mm(20))	; 2026-12-03 (owner 115.3: "if not possible approximation"): living ardenn_trench_07_type1 reads 20; donor wreck def had mm(50)
+	("vol_body_visible" name(body4) mm(20))	; 2026-12-03 (owner 115.3: "if not possible approximation"): living ardenn_trench_07_type1 reads 20; donor wreck def had mm(50)
+	("vol_body_visible" name(body5) mm(20))	; 2026-12-03 (owner 115.3: "if not possible approximation"): living ardenn_trench_07_type1 reads 20; donor wreck def had mm(50)
+	("vol_body_visible" name(body6) mm(20))	; 2026-12-03 (owner 115.3: "if not possible approximation"): living ardenn_trench_07_type1 reads 20; donor wreck def had mm(50)
+	("vol_body_visible" name(body7) mm(20))	; 2026-12-03 (owner 115.3: "if not possible approximation"): living ardenn_trench_07_type1 reads 20; donor wreck def had mm(50)
+	{Extender "land_patch"
+	}
+}

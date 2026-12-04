@@ -1,0 +1,151 @@
+; panther5g_hungarian_xx: wreck of the living panther5g_hungarian (entity/-vehicle/tank_medium/pz5g_veteran/panther5g_hungarian.def).
+; Made 2026-12-03 (wave 23, job variantwrecks) (owner 115.1: "they should all have wrecks by borrowing from another model no? SS, vet, and elite all work this way. Hungarian may still need to be grabbed from mowas2 valor").
+; Borrowed wreck: model pz5g_xx.mdl of pz5g_ace (entity/-vehicle/tank_medium/x/pz5g_veteran_xx/pz5g_ace_xx.def): same living model (key).
+; Built from that donor def: comments dropped, relative includes written out, own Extension line.
+; Volume figures: each volume takes the six figures the living panther5g_hungarian def reads now, so a hit on the wreck reads as on the living.
+; Living volumes not on the wreck model (part gone): inventory inventory1 inbody inbody1 inturret highlights_mto hole_man shieldl1 shieldl3 shieldl6 shieldr1 shieldr2 shieldr5. Wreck-only volumes: part1 part2 part3 part4 part5 part6 part7.
+{game_entity
+	{Extension "pz5g_xx.mdl"}
+	{volume "body1"
+		{thickness 40	; 2026-12-03 (owner 115.1: "borrowing from another model"): living panther5g_hungarian reads this; donor wreck def had 82/0.1/40/52/40/25
+			{front 82}
+			{top 0.1}
+			{right 52}
+			{bottom 25}
+		}
+	}
+	{volume "body2"
+		{thickness 50	; 2026-12-03 (owner 115.1: "borrowing from another model"): living panther5g_hungarian reads this; donor wreck def had 82/17/50/50/40/17
+			{front 82}
+			{top 17}
+			{rear 40}
+			{bottom 17}
+		}
+	}
+	{volume "body3"
+		{thickness 50	; 2026-12-03 (owner 115.1: "borrowing from another model"): living panther5g_hungarian reads this; donor wreck def had 62/16/50/50/40/17
+			{front 62}
+			{top 16}
+			{rear 40}
+			{bottom 17}
+		}
+	}
+	{volume "engine"
+		{thickness 50	; 2026-12-03 (owner 115.1: "borrowing from another model"): living panther5g_hungarian reads this; donor wreck def had 0/0/0/0/0/0
+			{front 40}
+			{top 17}
+			{rear 40}
+			{bottom 17}
+		}
+	}
+	{volume "gun"
+		{thickness 33	; 2026-12-03 (owner 115.1: "borrowing from another model"): living panther5g_hungarian reads this; donor wreck def had 33/33/33/33/33/33
+		}
+	}
+	{volume "mantlet"
+		{thickness 105.9	; 2026-12-03 (owner 115.1: "borrowing from another model"): living panther5g_hungarian reads this; donor wreck def had 0/0/0/0/0/0
+		}
+	}
+	{volume "part1"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+	}
+	{volume "part2"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+	}
+	{volume "part3"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+	}
+	{volume "part4"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+	}
+	{volume "part5"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+	}
+	{volume "part6"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+	}
+	{volume "part7"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+	}
+	{volume "shieldl2"
+		{thickness 5	; 2026-12-03 (owner 115.1: "borrowing from another model"): living panther5g_hungarian reads this; donor wreck def had 0/0/0/0/0/0
+		}
+	}
+	{volume "shieldl4"
+		{thickness 5	; 2026-12-03 (owner 115.1: "borrowing from another model"): living panther5g_hungarian reads this; donor wreck def had 0/0/0/0/0/0
+		}
+	}
+	{volume "shieldl5"
+		{thickness 5	; 2026-12-03 (owner 115.1: "borrowing from another model"): living panther5g_hungarian reads this; donor wreck def had 0/0/0/0/0/0
+		}
+	}
+	{volume "shieldr3"
+		{thickness 5	; 2026-12-03 (owner 115.1: "borrowing from another model"): living panther5g_hungarian reads this; donor wreck def had 0/0/0/0/0/0
+		}
+	}
+	{volume "shieldr4"
+		{thickness 5	; 2026-12-03 (owner 115.1: "borrowing from another model"): living panther5g_hungarian reads this; donor wreck def had 0/0/0/0/0/0
+		}
+	}
+	{volume "shieldr6"
+		{thickness 5	; 2026-12-03 (owner 115.1: "borrowing from another model"): living panther5g_hungarian reads this; donor wreck def had 0/0/0/0/0/0
+		}
+	}
+	{volume "trackleft"
+		{thickness 20	; 2026-12-03 (owner 115.1: "borrowing from another model"): living panther5g_hungarian reads this; donor wreck def had 0/0/0/0/0/0
+		}
+	}
+	{volume "trackright"
+		{thickness 20	; 2026-12-03 (owner 115.1: "borrowing from another model"): living panther5g_hungarian reads this; donor wreck def had 0/0/0/0/0/0
+		}
+	}
+	{volume "turret1"
+		{thickness 45	; 2026-12-03 (owner 115.1: "borrowing from another model"): living panther5g_hungarian reads this; donor wreck def had 0/0/0/0/0/0
+			{front 100}
+			{top 30}
+			{bottom 30}
+		}
+	}
+	{volume "turret2"
+		{thickness 45	; 2026-12-03 (owner 115.1: "borrowing from another model"): living panther5g_hungarian reads this; donor wreck def had 0/0/0/0/0/0
+			{front 100}
+			{top 30}
+			{bottom 30}
+		}
+	}
+	{volume "body1"
+		{thickness 40	; 2026-12-03 (owner 115.1: "borrowing from another model"): living panther5g_hungarian reads this; donor wreck def had 82/0.1/40/52/40/25
+			{front 82}
+			{top 0.1}
+			{right 52}
+			{bottom 25}
+		}
+	}
+	{volume "body2"
+		{thickness 50	; 2026-12-03 (owner 115.1: "borrowing from another model"): living panther5g_hungarian reads this; donor wreck def had 82/17/50/50/40/17
+			{front 82}
+			{top 17}
+			{rear 40}
+			{bottom 17}
+		}
+	}
+	{volume "body3"
+		{thickness 50	; 2026-12-03 (owner 115.1: "borrowing from another model"): living panther5g_hungarian reads this; donor wreck def had 62/16/50/50/40/17
+			{front 62}
+			{top 16}
+			{rear 40}
+			{bottom 17}
+		}
+	}
+	{volume "inbody1"	; 2026-12-03 (owner 115.1: "borrowing from another model"): not on the wreck model
+		{tags "inbody"}
+		{thickness 2 }
+	}
+	{volume "inventory"	; 2026-12-03 (owner 115.1: "borrowing from another model"): not on the wreck model
+		{tags "explosive"}
+		{thickness 0.1 }
+	}
+	{volume "cupola"
+		{tags "turret"}
+		{thickness 80	; 2026-12-03 (owner 115.1: "borrowing from another model"): living panther5g_hungarian reads this; donor wreck def had 80/16/80/80/80/80
+			{top 16}
+		}
+	}
+	{volume "gun"
+		{thickness 33	; 2026-12-03 (owner 115.1: "borrowing from another model"): living panther5g_hungarian reads this; donor wreck def had 33/33/33/33/33/33
+		}
+	}
+}

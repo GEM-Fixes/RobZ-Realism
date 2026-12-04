@@ -1,0 +1,79 @@
+; pzkpfw38t_aufk_xx: wreck of the living pzkpfw38t_aufk (entity/-vehicle/tank_light/pzkpfw38t_aufk/pzkpfw38t_aufk.def).
+; Made 2026-12-03 (wave 23, job variantwrecks) (owner 115.1: "they should all have wrecks by borrowing from another model no? SS, vet, and elite all work this way. Hungarian may still need to be grabbed from mowas2 valor").
+; Borrowed wreck: model pz38t_b_xx.mdl of pzkpfw38t_b (entity/-vehicle/tank_light/x/pzkpfw38t_b_xx/pzkpfw38t_b_xx.def): same Pz 38(t) hull (body, engine, wheel meshes byte-identical to pzkpfw38t_b); wreck turret is the 38(t) B turret [I].
+; Built from that donor def: comments dropped, relative includes written out, own Extension line.
+; Volume figures: each volume takes the six figures the living pzkpfw38t_aufk def reads now, so a hit on the wreck reads as on the living.
+; Living volumes not on the wreck model (part gone): inventory crew. Wreck-only volumes: part3 part4 part5 wheelr4 wheelr2 wheell2 cupola.
+{game_entity
+	{Extension "pz38t_b_xx.mdl"}
+	{volume "body1"
+		{thickness 30	; 2026-12-03 (owner 115.1: "borrowing from another model"): living pzkpfw38t_aufk reads this; donor wreck def had 25/8/15/15/15/8
+			{front 50}
+			{top 8}
+			{rear 15}
+			{bottom 8}
+		}
+	}
+	{volume "body2"
+		{thickness 15	; 2026-12-03 (owner 115.1: "borrowing from another model"): living pzkpfw38t_aufk reads this; donor wreck def had 25/12/15/15/15/8
+			{front 50}
+			{top 12}
+			{rear 8}
+			{bottom 8}
+		}
+	}
+	{volume "body3"
+	}
+	{volume "engine"
+		{thickness 15	; 2026-12-03 (owner 115.1: "borrowing from another model"): living pzkpfw38t_aufk reads this; donor wreck def had 0/0/0/0/0/0
+			{front 8}
+			{top 10}
+			{bottom 10}
+		}
+	}
+	{volume "gun"
+		{thickness 10	; 2026-12-03 (owner 115.1: "borrowing from another model"): living pzkpfw38t_aufk reads this; donor wreck def had 19/19/19/19/19/19
+		}
+	}
+	{volume "mantlet"
+		{thickness 30	; 2026-12-03 (owner 115.1: "borrowing from another model"): living pzkpfw38t_aufk reads this; donor wreck def had 25/25/25/25/25/25
+		}
+	}
+	{volume "part3"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+	}
+	{volume "part4"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+	}
+	{volume "part5"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+	}
+	{volume "part6"
+	}
+	{volume "turret"
+		{thickness 8	; 2026-12-03 (owner 115.1: "borrowing from another model"): living pzkpfw38t_aufk reads this; donor wreck def had 0/0/0/0/0/0
+			{front 30}
+		}
+	}
+	{volume "wheelr4"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+	}
+	{volume "wheelr2"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+	}
+	{volume "wheell2"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+	}
+	{volume "inventory"	; 2026-12-03 (owner 115.1: "borrowing from another model"): not on the wreck model
+		{tags "explosive"}
+		{thickness 0.1 }
+	}
+	{volume "trackleft"
+		{tags "mover track"}
+		{thickness 15	; 2026-12-03 (owner 115.1: "borrowing from another model"): living pzkpfw38t_aufk reads this; donor wreck def had 15/15/15/15/15/15
+		}
+	}
+	{volume "trackright"
+		{tags "mover track"}
+		{thickness 15	; 2026-12-03 (owner 115.1: "borrowing from another model"): living pzkpfw38t_aufk reads this; donor wreck def had 15/15/15/15/15/15
+		}
+	}
+	{volume "cupola"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+		{tags "turret"}
+		{thickness 15 {top 8} }
+	}
+}

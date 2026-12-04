@@ -1,0 +1,97 @@
+; ot_t34_3_xx: wreck of the living ot_t34_3 (entity/-vehicle/tank_medium/t34_3/ot_t34_3.def).
+; Made 2026-12-03 (wave 23, job variantwrecks) (owner 115.1: "they should all have wrecks by borrowing from another model no? SS, vet, and elite all work this way. Hungarian may still need to be grabbed from mowas2 valor").
+; Borrowed wreck: model t34-85_xx.mdl of t34_3 (entity/-vehicle/tank_medium/x/t34_3_xx/t34_3_xx.def): same living model (key).
+; Built from that donor def: comments dropped, relative includes written out, own Extension line.
+; Volume figures: each volume takes the six figures the living ot_t34_3 def reads now, so a hit on the wreck reads as on the living.
+; Living volumes not on the wreck model (part gone): inventory inventory1 inbody inbody1 inturret highlights_mto hole_bod hole_man zipl1 ram. Wreck-only volumes: part1 part2 part3 part4 part5 part6 turret2 turret3.
+{game_entity
+	{Extension "t34-85_xx.mdl"}
+	{volume "body1"
+		{thickness 45	; 2026-12-03 (owner 115.1: "borrowing from another model"): living ot_t34_3 reads this; donor wreck def had 45/0.1/45/45/45/20
+			{top 0.1}
+			{bottom 20}
+		}
+	}
+	{volume "body2"
+		{thickness 45	; 2026-12-03 (owner 115.1: "borrowing from another model"): living ot_t34_3 reads this; donor wreck def had 45/16/45/45/10/20
+			{top 16}
+			{rear 10}
+			{bottom 20}
+		}
+	}
+	{volume "gun"
+		{thickness 38	; 2026-12-03 (owner 115.1: "borrowing from another model"): living ot_t34_3 reads this; donor wreck def had 38/38/38/38/38/38
+		}
+	}
+	{volume "part1"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+	}
+	{volume "part2"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+	}
+	{volume "part3"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+	}
+	{volume "part4"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+	}
+	{volume "part5"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+	}
+	{volume "part6"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+	}
+	{volume "trackleft"
+		{thickness 20	; 2026-12-03 (owner 115.1: "borrowing from another model"): living ot_t34_3 reads this; donor wreck def had 0/0/0/0/0/0
+		}
+	}
+	{volume "trackright"
+		{thickness 20	; 2026-12-03 (owner 115.1: "borrowing from another model"): living ot_t34_3 reads this; donor wreck def had 0/0/0/0/0/0
+		}
+	}
+	{volume "turret1"
+		{thickness 68	; 2026-12-03 (owner 115.1: "borrowing from another model"): living ot_t34_3 reads this; donor wreck def had 83.8/0.1/68/68/45.2/68
+			{front 83.8}
+			{top 0.1}
+			{rear 45.2}
+		}
+	}
+	{volume "turret2"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+		{thickness 68 {front 83.8} {top 16.4} {rear 45.2} }
+	}
+	{volume "turret3"	; 2026-12-03 (owner 115.1: "borrowing from another model"): wreck-only volume, donor figures kept
+		{thickness 68 {front 83.8} {top 16.4} {right 16.4} {rear 45.2} }
+	}
+	{volume "body3"
+		{tags "body"}
+		{thickness 45	; 2026-12-03 (owner 115.1: "borrowing from another model"): living ot_t34_3 reads this; donor wreck def had 10/20/45/45/45/20
+			{front 10}
+			{top 20}
+			{bottom 20}
+		}
+	}
+	{volume "body4"
+		{tags "body"}
+		{thickness 68	; 2026-12-03 (owner 115.1: "borrowing from another model"): living ot_t34_3 reads this; donor wreck def had 68/68/68/68/0.1/68
+			{rear 0.1}
+		}
+	}
+	{volume "inbody1"	; 2026-12-03 (owner 115.1: "borrowing from another model"): not on the wreck model
+		{tags "inbody"}
+		{thickness 2 }
+	}
+	{volume "inventory1"	; 2026-12-03 (owner 115.1: "borrowing from another model"): not on the wreck model
+		{tags "explosive"}
+		{thickness 0.1 }
+	}
+	{volume "mantlet"
+		{tags "turret -turret mantlet_gun"}
+		{thickness 83.8	; 2026-12-03 (owner 115.1: "borrowing from another model"): living ot_t34_3 reads this; donor wreck def had 83.8/83.8/83.8/83.8/83.8/83.8
+		}
+	}
+	{volume "turret"
+		{thickness 68	; 2026-12-03 (owner 115.1: "borrowing from another model"): living ot_t34_3 reads this; donor wreck def had 83.8/16.4/68/16.4/45.2/68
+			{front 83.8}
+			{top 16.4}
+			{right 16.4}
+			{rear 45.2}
+		}
+	}
+	{volume "zipl1"	; 2026-12-03 (owner 115.1: "borrowing from another model"): not on the wreck model
+		{thickness 6 }
+	}
+}
