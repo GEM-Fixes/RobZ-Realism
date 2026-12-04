@@ -48,7 +48,7 @@
 {mass 15000}
 {Chassis
 	{Locomotion ("locomotion")
-		{MaxSpeed	30}
+		{MaxSpeed 51}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 51 km/h [H]; was {MaxSpeed	30}
 		{maxSpeedAtMaxTurn 6}
 		{StartTime	20}
 		{BrakeTime	1.5}
@@ -63,10 +63,7 @@
 		{remain 250 }
 		{fuel "fuel"}
 	}
-	{speed
-		{Normal  30}
-		{Slow  30}
-	}
+	{speed {Normal 51} {Fast 51}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 30} {Slow 30}}
 }
 
 {extender "inventory"

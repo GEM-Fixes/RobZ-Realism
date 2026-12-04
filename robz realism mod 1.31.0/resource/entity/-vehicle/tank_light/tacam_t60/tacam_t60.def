@@ -71,7 +71,7 @@
 	{Chassis
 		("tank_trace" fx("tracks_sm2") step(0.2) len(0.5))
 		{Locomotion ("locomotion")
-			{maxspeed   37}
+			{MaxSpeed 40}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 40 km/h [H1]; was {maxspeed   37}
 			{maxSpeedAtMaxTurn 18}
 			{StartTime 24}
 			{TurnStart  1.5}
@@ -80,7 +80,7 @@
 			{TurnStop   1}
 			{BrakeTime   1}
 			{StopTime    3}
-			{Gears   0.1 0.2 0.3 0.4 0.7}
+			{Gears   0.1 0.2 0.3 0.4 0.7 1}	; 2026-12-04 speed hand edit (owner: "139.1 full speed"): top gear 1 added so the top speed 40 km/h is reached (the engine caps at MaxSpeed x top gear); was {Gears   0.1 0.2 0.3 0.4 0.7}
 			{RearGears  0.1 0.2}
 		}
 		{FuelBag
@@ -89,10 +89,7 @@
 			{remain 440 }
 			{fuel "fuel"}
 		}
-		{speed
-			{Normal  16}
-			{Slow  14}
-		}
+		{speed {Normal 40} {Fast 40}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 16} {Slow 14}}
 	}
 
 	{Extension "tacam_t60.mdl"}

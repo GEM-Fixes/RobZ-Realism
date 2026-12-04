@@ -163,7 +163,7 @@
 {Chassis
 	("tank_trace" fx("tracks_big") step(0.47) len(1.18))
 	{Locomotion ("locomotion")
-		{MaxSpeed   34}
+		{MaxSpeed 46}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 46 km/h [H1]; was {MaxSpeed   34}
 		{maxSpeedAtMaxTurn 4}
 		{StartTime  50}
 		{TurnStart  1.8}
@@ -181,10 +181,7 @@
 		{remain 720}
 		{fuel "fuel"}
 	}
-	{speed
-		{Normal  34}
-		{Slow  34}
-	}
+	{speed {Normal 46} {Fast 46}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 34} {Slow 34}}
 }
 
 {Extension "jagdpanther.mdl"}

@@ -166,7 +166,7 @@
 	{Chassis
 		("tank_trace_ex" fx("tracks_sm") step(0.3) len(0.25) boneleft("wheell4") boneright("wheelr4"))
 		{Locomotion ("locomotion")
-			{maxspeed   38}
+			{MaxSpeed 45}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 45 km/h [H]; was {maxspeed   38}
 			{maxSpeedAtMaxTurn 6}
 			{StartTime  25}
 			{TurnTime   15}
@@ -184,10 +184,7 @@
 			{remain 295 }
 			{fuel "fuel"}
 		}
-		{speed
-			{Normal  38}
-			{Slow  38}
-		}
+		{speed {Normal 45} {Fast 45}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 38} {Slow 38}}
 	}
 	{sensor
 		{visor "driver"

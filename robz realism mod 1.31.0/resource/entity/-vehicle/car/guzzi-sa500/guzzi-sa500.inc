@@ -61,9 +61,9 @@
 {mass 200}
 {Chassis
 	{Locomotion ("locomotion")
-		{MaxSpeed	49	}
+		{MaxSpeed 90}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 90 km/h [H1]; was {MaxSpeed	49	}
 		(mod "mp"
-			{maxspeed   45}
+			{maxspeed 90}	; 2026-12-04 speed hand edit (owner: "139.1 full speed"): multiplayer top speed 90 km/h [H1]; was {maxspeed   45}
 		)			;    ᨬ  쭠  ᪮    , kmph
 		{maxSpeedAtMaxTurn 17}
 		{StartTime	10	}		;  ६  ࠧ            . ᪮      0, seconds
@@ -82,9 +82,7 @@
 		{remain 50 }
 		{fuel "fuel"}
 	}
-	{speed
-		{Slow	7	}	; km/h
-	}
+	{speed {Normal 90} {Fast 90}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Slow 7}}
 }
 
 

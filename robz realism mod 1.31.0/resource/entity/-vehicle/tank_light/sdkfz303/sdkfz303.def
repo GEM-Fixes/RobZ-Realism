@@ -56,7 +56,7 @@
 	{Chassis
 		("tank_trace" fx("tracks_sm") step(0.3) len(1))
 		{Locomotion ("locomotion")
-			{maxspeed 18}
+			{MaxSpeed 11.5}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 11.5 km/h [H]; was {maxspeed 18}
 			{StartTime 3}
 			{TurnStart 0.8}
 			{TurnTime 3}
@@ -67,10 +67,7 @@
 			{remain 12}
 			{fuel "fuel"}
 		}
-		{speed
-			{Normal  18}
-			{Slow  18}
-		}
+		{speed {Normal 11.5} {Fast 11.5}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 18} {Slow 18}}
 	}
 	{Extension "sdkfz303.mdl"}
 	{tag "sdkfz303"}

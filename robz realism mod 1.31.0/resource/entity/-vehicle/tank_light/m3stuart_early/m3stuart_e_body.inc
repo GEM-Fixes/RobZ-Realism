@@ -119,7 +119,7 @@
 {Chassis
 	("tank_trace" fx("tracks_sm") step(0.3) len(0.3))
 	{Locomotion ("locomotion")
-		{maxspeed   38}
+		{MaxSpeed 58}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 58 km/h [H]; was {maxspeed   38}
 		{maxSpeedAtMaxTurn 6}
 		{StartTime  25}
 		{TurnTime   14}
@@ -137,10 +137,7 @@
 		{remain 212 }
 		{fuel "fuel"}
 	}
-	{speed
-		{Normal  38}
-		{Slow  38}
-	}
+	{speed {Normal 58} {Fast 58}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 38} {Slow 38}}
 
 }
 {Extension "m3stuartus.mdl"}

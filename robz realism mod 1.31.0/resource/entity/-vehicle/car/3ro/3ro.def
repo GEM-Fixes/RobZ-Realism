@@ -77,13 +77,14 @@
 	}
 	{Chassis
 		{Locomotion ("locomotion")
-			{MaxSpeed   30}
+			{MaxSpeed 45}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 45 km/h [H]; was {MaxSpeed   30}
 			(mod "mp"
-				{maxspeed   28}
+				{maxspeed 45}	; 2026-12-04 speed hand edit (owner: "139.1 full speed"): multiplayer top speed 45 km/h [H]; was {maxspeed   28}
 			)
 			{maxSpeedAtMaxTurn 13}
 			{TurnRadius 6}
 		}
+		{speed {Normal 45} {Fast 45}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed
 		{FuelBag
 			{volume 70 }
 			{rate	19 }

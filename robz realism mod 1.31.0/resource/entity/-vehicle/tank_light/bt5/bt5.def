@@ -119,7 +119,7 @@
 	{Chassis
 		("tank_trace" fx("tracks_sm") step(0.4) len(0.54))
 		{Locomotion ("locomotion")
-			{maxspeed   45}
+			{MaxSpeed 52}	; 2026-12-04 speedset (owner: "bt tanks, tracked"): top speed 52 km/h [H]; was {maxspeed   45}
 			{maxSpeedAtMaxTurn 6}
 			{StartTime  25}
 			{TurnTime   13}
@@ -131,6 +131,7 @@
 			{Gears  0.1 0.2 0.3 1}
 			{RearGears  0.2}
 		}
+		{speed {Normal 52} {Fast 52}}	; 2026-12-04 speedset (owner: "bt tanks, tracked"): one top speed
 	}
 
 	{Extension "bt-5-1.mdl"}

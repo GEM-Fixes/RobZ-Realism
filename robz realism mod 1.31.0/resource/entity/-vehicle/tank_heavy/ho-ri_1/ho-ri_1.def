@@ -157,7 +157,7 @@
 	{Chassis
 		("tank_trace" fx("tracks_mid") step(0.52) len(0.15))
 		{Locomotion ("locomotion")
-			{maxspeed   26}
+			{MaxSpeed 42}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 42 km/h [E]; was {maxspeed   26}
 			{maxSpeedAtMaxTurn 2.5}
 			{StartTime   50}
 			{BrakeTime  2.5}
@@ -175,10 +175,7 @@
 			{remain 950 }
 			{fuel "fuel"}
 		}
-		{speed
-			{Normal  26}
-			{Slow  26}
-		}
+		{speed {Normal 42} {Fast 42}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 26} {Slow 26}}
 	}
 	{Extension "ho-ri_1.mdl"}
 	{bone "gun_rot2"

@@ -294,7 +294,7 @@
 	{Chassis
 		("tank_trace" fx("tracks_mid") step(0.52) len(1.2))
 		{Locomotion ("locomotion")
-			{MaxSpeed   36}
+			{MaxSpeed 51}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 51 km/h [H1]; was {MaxSpeed   36}
 			{maxSpeedAtMaxTurn 4}
 			{StartTime  25}
 			{TurnStart  1.7}
@@ -312,10 +312,7 @@
 			{remain 420 }
 			{fuel "fuel"}
 		}
-		{speed
-			{Normal  36}
-			{Slow  36}
-		}
+		{speed {Normal 51} {Fast 51}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 36} {Slow 36}}
 	}
 	{Extension "cromwell_mk_vii.mdl"}
 	{bone "turret"

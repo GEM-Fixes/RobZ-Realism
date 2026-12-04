@@ -141,7 +141,7 @@
 {Chassis
 	("tank_trace" fx("tracks_mid") step(0.56) len(0.3))
 	{Locomotion ("locomotion")
-		{maxspeed   24}
+		{MaxSpeed 42}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 42 km/h [H]; was {maxspeed   24}
 		{maxSpeedAtMaxTurn 5}
 		{StartTime  25}
 		{TurnStart  1.7}
@@ -159,9 +159,7 @@
 		{remain 220 }
 		{fuel "fuel"}
 	}
-	{speed
-		{Normal  18}
-	}
+	{speed {Normal 42} {Fast 42}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 18}}
 	{DisableMoveWhileFiring}
 }
 {bone "turret"

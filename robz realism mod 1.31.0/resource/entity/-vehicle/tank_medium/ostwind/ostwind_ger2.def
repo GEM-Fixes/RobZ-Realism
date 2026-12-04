@@ -165,7 +165,7 @@
 	{Chassis
 		("tank_trace" fx("tracks_mid") step(0.52) len(0.21))
 		{Locomotion ("locomotion")
-			{MaxSpeed	 28}
+			{MaxSpeed 38}	; 2026-12-04 speedset (owner: "Ostwind and Wirblewind 38"): top speed 38 km/h [H]; was {MaxSpeed	 28}
 			{maxSpeedAtMaxTurn 4}
 			{StartTime	  40}
 			{TurnTime  	  19}
@@ -183,10 +183,7 @@
 			{remain 470 }
 			{fuel "fuel"}
 		}
-		{speed
-			{Normal  28}
-			{Slow  28}
-		}
+		{speed {Normal 38} {Fast 38}}	; 2026-12-04 speedset (owner: "Ostwind and Wirblewind 38"): one top speed; was {speed {Normal 28} {Slow 28}}
 	}
 	{bone "turret"
 		{speed 0.005}

@@ -141,7 +141,7 @@
 	{Chassis
 		("tank_trace" fx("tracks_sm") step(0.3) len(0.16))
 		{Locomotion ("locomotion")
-			{maxspeed   32}
+			{MaxSpeed 42}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 42 km/h [E]; was {maxspeed   32}
 			{maxSpeedAtMaxTurn 5}
 			{StartTime  30}
 			{TurnTime   17}
@@ -159,10 +159,7 @@
 			{remain 660 }
 			{fuel "fuel"}
 		}
-		{speed
-			{Normal  32}
-			{Slow  32}
-		}
+		{speed {Normal 42} {Fast 42}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 32} {Slow 32}}
 	}
 	{Extension "m4a3m.mdl"}
 	{tag "sgf_45 sgr_40"}	; SAFETYGEN: hidden wear pool rungs, front 45 mm, rear 40 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)

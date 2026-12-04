@@ -6390,6 +6390,27 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   E:/arsenal-tmp/wave23/lua.records.md): compare with what RobZ loads now, copy or
                   merge, check unit names against the 1.31.0 buy sets and the calls against the AS64
                   bot API, credit.md section 4 with the licence. Results: to be added.
+            N-130 RESULT 02:22 2026-12-04, vehicle speed write (owner "139.1 full speed"). Checked in the
+                  files (449 paths present, CRLF, brace balance unchanged against the last commit, M18
+                  reads 89), NOT RUN IN THE GAME [T]. 471 of 474 rows now read the planned top speed:
+                  Normal = Fast = MaxSpeed, Slow 0.45 x, top gear 1. 446 defs by speedset; hand edits:
+                  bikes and Churchills take the speed as an include argument (entity moto.inc and
+                  churchill_mk_vii.inc use %maxspeed; a new def that includes them without
+                  maxspeed(N) breaks), 13 multiplayer block lines, 14 defs with a top gear below 1,
+                  fiat35_eng own Gears line. 16 base defs copied in from e2.pak and set (7 in buy
+                  sets + 9 used by maps or lists); is3, pz3m, pz3m_ger2 left out (nothing uses them).
+                  Slower now: steyr_rso 17, k50 7, sdkfz303 11.5, su76 and zsu37 30, m9053 25, sig33b
+                  20. Table E:/arsenal-tmp/wave23/speedwrite/result.tsv.
+                  OPEN: (1) flat tyre: a flat caps at Slow = 0.45 x top both ways (Willys 47 km/h);
+                  script cannot cap at a fixed speed; option = {Slow 15} on the 160 wheeled defs, with
+                  side effects (alerted move orders at 15; engine hit swerve above 13.5): Set 147.
+                  (2) removing low top gears also removes slow-downs that may have been on purpose
+                  (Hungarian Tigers, Finnish T-34). (3) m3_usa_single is named M5A1 (68) but shares
+                  the 72 body. (4) copied base defs use base class files.
+                  TEST: jeep 105, Tiger 38, M18 89, bike, half-track on a road; reverse; a flat;
+                  multiplayer with l335, m1139, Wanze; game.log.
+                  OWNER the same day: "You can drop the usage read rule": no usage reads or reports
+                  around agent waves any more; the item is off the owed list.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat

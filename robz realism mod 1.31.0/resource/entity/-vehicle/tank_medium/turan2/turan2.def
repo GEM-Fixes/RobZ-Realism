@@ -127,7 +127,7 @@
 	{Chassis
 		("tank_trace" fx("tracks_mid") step(0.52) len(0.21))
 		{Locomotion ("locomotion")
-			{MaxSpeed	 30}
+			{MaxSpeed 47}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 47 km/h [H]; was {MaxSpeed	 30}
 			{maxSpeedAtMaxTurn 4}
 			{StartTime	  45}
 			{TurnTime  	  19}
@@ -145,10 +145,7 @@
 			{remain 470 }
 			{fuel "fuel"}
 		}
-		{speed
-			{Normal  28}
-			{Slow  28}
-		}
+		{speed {Normal 47} {Fast 47}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 28} {Slow 28}}
 	}
 	{Extension "turan2.mdl"}
 	{bone "turret"

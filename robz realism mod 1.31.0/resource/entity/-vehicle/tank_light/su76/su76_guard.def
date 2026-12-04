@@ -171,7 +171,7 @@
 	{Chassis
 		("tank_trace" fx("tracks_sm2") step(0.15) len(0.3))
 		{Locomotion ("locomotion")
-			{maxspeed   36}
+			{MaxSpeed 30}	; 2026-12-04 speedset (owner: "su 76 governed"): top speed 30 km/h [H1]; was {maxspeed   36}
 			{maxSpeedAtMaxTurn 6}
 			{StartTime  21.25}
 			{TurnTime   13.5}
@@ -189,10 +189,7 @@
 			{remain 420 }
 			{fuel "fuel"}
 		}
-		{speed
-			{Normal  36}
-			{Slow  36}
-		}
+		{speed {Normal 30} {Fast 30}}	; 2026-12-04 speedset (owner: "su 76 governed"): one top speed; was {speed {Normal 36} {Slow 36}}
 		{DisableMoveWhileFiring}
 	}
 

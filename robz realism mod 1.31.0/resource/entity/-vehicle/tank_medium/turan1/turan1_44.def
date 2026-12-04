@@ -135,7 +135,7 @@
 	{Chassis
 		("tank_trace" fx("tracks_mid") step(0.52) len(1))
 		{Locomotion ("locomotion")
-			{MaxSpeed   35}
+			{MaxSpeed 47}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 47 km/h [H]; was {MaxSpeed   35}
 			{maxSpeedAtMaxTurn 11}
 			{StartTime 30}
 			{TurnStart  1.7}
@@ -144,7 +144,7 @@
 			{TurnStop   0.7}
 			{BrakeTime  1.5}
 			{StopTime   2.5}
-			{Gears 0.1 0.25 0.7}
+			{Gears 0.1 0.25 0.7 1}	; 2026-12-04 speed hand edit (owner: "139.1 full speed"): top gear 1 added so the top speed 47 km/h is reached (the engine caps at MaxSpeed x top gear); was {Gears 0.1 0.25 0.7}
 			{RearGears  0.15}
 		}
 		{FuelBag
@@ -153,10 +153,7 @@
 			{remain 165 }
 			{fuel "fuel"}
 		}
-		{speed
-			{Normal  10}
-			{Slow  16}
-		}
+		{speed {Normal 47} {Fast 47}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 10} {Slow 16}}
 	}
 	{Extension "turan1_44.mdl"}
 

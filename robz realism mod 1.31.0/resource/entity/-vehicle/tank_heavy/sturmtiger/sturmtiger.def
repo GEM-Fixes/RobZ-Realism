@@ -181,7 +181,7 @@
 	{Chassis
 		("tank_trace" fx("tracks_big") step(0.47) len(1.2))
 		{Locomotion ("locomotion")
-			{MaxSpeed	24}
+			{MaxSpeed 37.5}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 37.5 km/h [H1]; was {MaxSpeed	24}
 			{maxSpeedAtMaxTurn 3}
 			{StartTime	60}
 			{TurnTime	28}
@@ -199,10 +199,7 @@
 			{remain 540 }
 			{fuel "fuel"}
 		}
-		{speed
-			{Normal  24}
-			{Slow  24}
-		}
+		{speed {Normal 37.5} {Fast 37.5}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 24} {Slow 24}}
 	}
 	{Extension "sturmtiger.mdl"}
 

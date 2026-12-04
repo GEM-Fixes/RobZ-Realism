@@ -95,10 +95,12 @@
 	{mass 4500}
 	{Chassis
 		{Locomotion ("locomotion_max_speed_at_max_turn")
-			{MaxSpeed 38}
+			{MaxSpeed 60}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 60 km/h [H]; was {MaxSpeed 38}
+			{Gears 0.05 0.25 0.4 0.9 1}	; 2026-12-04 speed hand edit (owner: "139.1 full speed"): own gears with top gear 1 so the top speed 60 km/h is reached; the macro locomotion_max_speed_at_max_turn (properties/car1.ext) gives 0.05 0.25 0.4 0.9, not edited; was no own Gears line
 			{BrakeTime  2}
 			{StopTime   4.2}
 		}
+		{speed {Normal 60} {Fast 60}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed
 		{FuelBag
 			{volume 100 }
 			{rate	3.4 }

@@ -213,7 +213,7 @@
 	{Chassis
 		("tank_trace" fx("tracks_mid") step(0.52) len(0.28))
 		{Locomotion ("locomotion")
-			{maxspeed   36}
+			{MaxSpeed 54}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 54 km/h [E]; was {maxspeed   36}
 			{maxSpeedAtMaxTurn 5}
 			{StartTime	       30}
 			{TurnTime	        15}
@@ -231,10 +231,7 @@
 			{remain 790 }
 			{fuel "fuel"}
 		}
-		{speed
-			{Normal  36}
-			{Slow  36}
-		}
+		{speed {Normal 54} {Fast 54}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 36} {Slow 36}}
 	}
 	{Extension "t34-57.mdl"}
 

@@ -105,7 +105,7 @@
 	{Chassis
 		("tank_trace" fx("tracks_sm") step(0.3) len(0.35))
 		{Locomotion ("locomotion")
-			{MaxSpeed	34}
+			{MaxSpeed 44}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 44 km/h [H1]; was {MaxSpeed	34}
 			{maxSpeedAtMaxTurn 6}
 			{StartTime	 25}
 			{TurnTime	14}
@@ -123,10 +123,7 @@
 			{remain 450 }
 			{fuel "fuel"}
 		}
-		{speed
-			{Normal  34}
-			{Slow  34}
-		}
+		{speed {Normal 44} {Fast 44}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 34} {Slow 34}}
 	}
 	{Extension "chi-he.mdl"}
 

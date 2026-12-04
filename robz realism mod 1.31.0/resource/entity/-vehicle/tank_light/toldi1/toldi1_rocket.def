@@ -96,7 +96,7 @@
 	{Chassis
 		("tank_trace" fx("tracks_mid") step(0.56) len(0.167))
 		{Locomotion ("locomotion")
-			{maxspeed   40}
+			{MaxSpeed 50}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 50 km/h [H1]; was {maxspeed   40}
 			{maxSpeedAtMaxTurn 6}
 			{StartTime  25}
 			{TurnStart  1.7}
@@ -114,10 +114,7 @@
 			{remain 320 }
 			{fuel "fuel"}
 		}
-		{speed
-			{Normal  40}
-			{Slow  24}
-		}
+		{speed {Normal 50} {Fast 50}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 40} {Slow 24}}
 
 	}
 

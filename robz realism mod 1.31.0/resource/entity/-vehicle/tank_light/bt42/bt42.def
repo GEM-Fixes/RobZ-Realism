@@ -108,7 +108,7 @@
 	{Chassis
 		("tank_trace_ex" fx("tracks_sm") step(0.3) len(1.0) boneleft("wheell4") boneright("wheelr4"))
 		{Locomotion ("locomotion")
-			{MaxSpeed 30}
+			{MaxSpeed 53}	; 2026-12-04 speedset (owner: "bt tanks, tracked"): top speed 53 km/h [H]; was {MaxSpeed 30}
 			{maxSpeedAtMaxTurn 8}
 			{StartTime 25}
 			{TurnTime 15}
@@ -126,10 +126,7 @@
 			{remain 790 }
 			{fuel "fuel"}
 		}
-		{speed
-			{Normal  12}
-			{Slow  18}
-		}
+		{speed {Normal 53} {Fast 53}}	; 2026-12-04 speedset (owner: "bt tanks, tracked"): one top speed; was {speed {Normal 12} {Slow 18}}
 	}
 
 	{Extension "bt42.mdl"}

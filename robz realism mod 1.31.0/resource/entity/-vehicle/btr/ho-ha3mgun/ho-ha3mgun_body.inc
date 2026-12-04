@@ -224,7 +224,7 @@
 	("tank_trace_track" fx("tracks_mid") step(0.52) len(1.0) boneleft("FXtraceL2") boneright("FXtraceR2"))
 	("car_trace" fx("tracewheel02") step(0.09) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))
 	{Locomotion ("locomotion")
-		{MaxSpeed	35}
+		{MaxSpeed 50}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 50 km/h [H]; was {MaxSpeed	35}
 		{maxSpeedAtMaxTurn 6}
 		{StartTime	30}
 		{BrakeTime	1.5}
@@ -234,10 +234,7 @@
 		{RearGears  0.25}
 
 	}
-	{speed
-		{Normal  35}
-		{Slow  35}
-	}
+	{speed {Normal 50} {Fast 50}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 35} {Slow 35}}
 	{FuelBag
 		{volume 200 }
 		{rate	10 }

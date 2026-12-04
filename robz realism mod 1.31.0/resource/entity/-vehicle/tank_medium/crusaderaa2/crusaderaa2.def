@@ -169,7 +169,7 @@
 	{Chassis
 		("tank_trace" fx("tracks_mid") step(0.52) len(0.6))
 		{Locomotion ("locomotion")
-			{MaxSpeed   34}
+			{MaxSpeed 43}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 43 km/h [H]; was {MaxSpeed   34}
 			{StartTime  30}
 			{TurnStart  1.5}
 			{TurnTime   15}
@@ -186,10 +186,7 @@
 			{remain 500 }
 			{fuel "fuel"}
 		}
-		{speed
-			{Normal  34}
-			{Slow  34}
-		}
+		{speed {Normal 43} {Fast 43}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 34} {Slow 34}}
 	}
 
 	{Extension "crusaderaa.mdl"}

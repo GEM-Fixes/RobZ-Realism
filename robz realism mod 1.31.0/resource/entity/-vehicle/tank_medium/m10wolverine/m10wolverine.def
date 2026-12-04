@@ -224,7 +224,7 @@
 	{Chassis
 		("tank_trace" fx("tracks_mid") step(0.50) len(0.6))
 		{Locomotion ("locomotion")
-			{maxspeed   34}
+			{MaxSpeed 48}	; 2026-12-04 speedset (owner: "M10 and achilles 48"): top speed 48 km/h [H1]; was {maxspeed   34}
 			{maxSpeedAtMaxTurn 4.5}
 			{StartTime  30}
 			{TurnTime   17}
@@ -242,10 +242,7 @@
 			{remain 750 }
 			{fuel "fuel"}
 		}
-		{speed
-			{Normal  34}
-			{Slow  34}
-		}
+		{speed {Normal 48} {Fast 48}}	; 2026-12-04 speedset (owner: "M10 and achilles 48"): one top speed; was {speed {Normal 34} {Slow 34}}
 		{DisableMoveWhileFiring}
 	}
 	{Extension "m10wolverine.mdl"}

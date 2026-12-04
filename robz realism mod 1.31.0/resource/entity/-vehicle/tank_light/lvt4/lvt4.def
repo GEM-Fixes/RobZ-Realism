@@ -212,7 +212,7 @@
 	{Chassis
 		("tank_trace_ex" fx("tracks_sm2") step(0.15) len(0.4) boneleft("wheels_l") boneright("wheels_r"))
 		{Locomotion ("locomotion")
-			{maxspeed   22}
+			{MaxSpeed 32}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 32 km/h [H]; was {maxspeed   22}
 			{maxSpeedAtMaxTurn 5}
 			{StartTime	30}
 			{TurnTime	18}
@@ -234,10 +234,7 @@
 			{remain 295 }
 			{fuel "fuel"}
 		}
-		{speed
-			{Normal  22}
-			{Slow  22}
-		}
+		{speed {Normal 32} {Fast 32}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 22} {Slow 22}}
 	}
 
 	{Extension "LVT4.mdl"}

@@ -204,7 +204,7 @@
 	{Chassis
 		("tank_trace" fx("tracks_mid") step(0.52) len(0.7))
 		{Locomotion ("locomotion")
-			{MaxSpeed	 27}
+			{MaxSpeed 35}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 35 km/h [H]; was {MaxSpeed	 27}
 			{maxSpeedAtMaxTurn 4}
 			{StartTime	  45}
 			{TurnTime  	  19}
@@ -222,10 +222,7 @@
 			{remain 470 }
 			{fuel "fuel"}
 		}
-		{speed
-			{Normal  27}
-			{Slow  27}
-		}
+		{speed {Normal 35} {Fast 35}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 27} {Slow 27}}
 	}
 
 	{Extension "jagdpanzer_iv.mdl"}

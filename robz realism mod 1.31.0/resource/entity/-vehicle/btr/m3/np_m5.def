@@ -101,7 +101,7 @@
 
 	{Chassis
 		{Locomotion ("locomotion")
-			{MaxSpeed 35}
+			{MaxSpeed 68}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 68 km/h [H]; was {MaxSpeed 35}
 			{maxSpeedAtMaxTurn 6}
 			{StartTime	30}
 			{Gears  0.1 0.2 0.3 1}
@@ -113,10 +113,7 @@
 			{remain 230 }
 			{fuel "fuel"}
 		}
-		{speed
-			{Normal  35}
-			{Slow  35}
-		}
+		{speed {Normal 68} {Fast 68}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 35} {Slow 35}}
 		; left track must be first
 		("tank_trace" fx("tracks_sm") step(0.3) len(0.4) boneleft("wheell4") boneright("wheelr4"))
 		("car_trace" fx("tracewheel01") step(0.09) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))

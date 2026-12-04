@@ -180,7 +180,7 @@
 	{Chassis
 		("tank_trace" fx("tracks_mid") step(0.4) len(0.4))
 		{Locomotion ("locomotion")
-			{maxspeed   29}
+			{MaxSpeed 32}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 32 km/h [H1]; was {maxspeed   29}
 			{maxSpeedAtMaxTurn 6}
 			{StartTime  30}
 			{TurnStart  1}
@@ -198,10 +198,7 @@
 			{remain 230 }
 			{fuel "fuel"}
 		}
-		{speed
-			{Normal  29}
-			{Slow  29}
-		}
+		{speed {Normal 32} {Fast 32}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 29} {Slow 29}}
 	}
 
 	{Extension "archer.mdl"}

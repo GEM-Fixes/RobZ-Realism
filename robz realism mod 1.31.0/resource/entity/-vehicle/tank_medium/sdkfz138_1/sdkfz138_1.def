@@ -170,7 +170,7 @@
 	{Chassis
 		("tank_trace" fx("tracks_mid") step(0.56) len(0.167))
 		{Locomotion ("locomotion")
-			{maxspeed   24}
+			{MaxSpeed 35}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 35 km/h [H]; was {maxspeed   24}
 			{maxSpeedAtMaxTurn 5}
 			{StartTime  30}
 			{TurnStart  1.7}
@@ -188,10 +188,7 @@
 			{remain 220 }
 			{fuel	"fuel"}
 		}
-		{speed
-			{Normal	24}
-			{Slow	24}
-		}
+		{speed {Normal 35} {Fast 35}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 24} {Slow 24}}
 		{DisableMoveWhileFiring}
 	}
 	{Extension "sdkfz138_1.mdl"}

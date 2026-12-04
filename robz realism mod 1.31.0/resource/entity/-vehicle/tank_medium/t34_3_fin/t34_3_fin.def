@@ -132,7 +132,7 @@
 	{Chassis
 		("tank_trace" fx("tracks_mid") step(0.52) len(1.3))
 		{Locomotion ("locomotion")
-			{MaxSpeed	31}
+			{MaxSpeed 53}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 53 km/h [E]; was {MaxSpeed	31}
 			{maxSpeedAtMaxTurn 13}
 			{StartTime 24}
 			{TurnTime 16}
@@ -141,7 +141,7 @@
 			{StopTime   2.5}
 			{TurnRadius 9}
 			{TurnStop   0.7}
-			{Gears      0.1 0.25 0.625}
+			{Gears      0.1 0.25 0.625 1}	; 2026-12-04 speed hand edit (owner: "139.1 full speed"): top gear 1 added so the top speed 53 km/h is reached (the engine caps at MaxSpeed x top gear); was {Gears      0.1 0.25 0.625}
 			{RearGears  0.15}
 		}
 		{FuelBag
@@ -150,10 +150,7 @@
 			{remain 540 }
 			{fuel "fuel"}
 		}
-		{speed
-			{Normal  10}
-			{Slow  16}
-		}
+		{speed {Normal 53} {Fast 53}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 10} {Slow 16}}
 	}
 	{Extension "t34-85_fin.mdl"}
 	{bone "gun_rot"

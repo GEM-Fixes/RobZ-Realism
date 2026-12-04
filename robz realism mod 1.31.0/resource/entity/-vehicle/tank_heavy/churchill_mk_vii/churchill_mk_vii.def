@@ -1,6 +1,6 @@
 (include "/properties/robz/volumes.inc")
 {game_entity
-	(include "churchill_mk_vii.inc")
+	(include "churchill_mk_vii.inc" maxspeed(20.1))	; 2026-12-04 speed hand edit (owner: "139.1 full speed"): top speed 20.1 km/h [H] passed to churchill_mk_vii.inc; was (include "churchill_mk_vii.inc") with MaxSpeed 15
 	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 30/30/30/30
 	{volume "gun" {thickness 26}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 26 = 75mm_mk5 mean wall 36.9 (mv scale, measured) x 0.7 [E], was 30/30/30/30/30/30
 	{volume "gun_breech" {thickness 30}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 30/30/30/30/30/30 (reading unchanged)

@@ -191,7 +191,7 @@
 	{Chassis
 		("tank_trace" fx("tracks_sm") step(0.52) len(0.56))
 		{Locomotion ("locomotion")
-			{maxspeed   40}
+			{MaxSpeed 89}	; 2026-12-04 speedset (owner: "go with 55 then for the hellcat"): top speed 89 km/h [H]; was {maxspeed   40}
 			{maxSpeedAtMaxTurn 6}
 			{StartTime  25}
 			{TurnTime   14}
@@ -209,10 +209,7 @@
 			{remain 630 }
 			{fuel "fuel"}
 		}
-		{speed
-			{Normal  40}
-			{Slow  40}
-		}
+		{speed {Normal 89} {Fast 89}}	; 2026-12-04 speedset (owner: "go with 55 then for the hellcat"): one top speed; was {speed {Normal 40} {Slow 40}}
 		{DisableMoveWhileFiring}
 	}
 

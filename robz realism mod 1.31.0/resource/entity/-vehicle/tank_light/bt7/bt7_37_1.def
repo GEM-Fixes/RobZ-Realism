@@ -143,7 +143,7 @@
 	{Chassis
 		("tank_trace_ex" fx("tracks_sm") step(0.3) len(0.55) boneleft("wheell4") boneright("wheelr4"))
 		{Locomotion ("locomotion")
-			{MaxSpeed 	    43} ; максимальная скорость, kmph
+			{MaxSpeed 52}	; 2026-12-04 speedset (owner: "bt tanks, tracked"): top speed 52 km/h [H]; was {MaxSpeed 	    43} ; максимальная скорость, kmph
 			{maxSpeedAtMaxTurn 6}
 			{StartTime 		 25} ; время разгона до макс. скорости с 0, seconds
 			{BrakeTime        1.5}
@@ -155,11 +155,7 @@
 			{Gears 0.1 0.2 0.3 1.0} ; передаточные коэф-ты коробки передач
 			{RearGears 0.2} ; передаточные коэф-ты коробки передач
 		}
-		{speed
-			{Slow	19}
-			{Normal	25}
-			{Fast	38}
-		}
+		{speed {Normal 52} {Fast 52}}	; 2026-12-04 speedset (owner: "bt tanks, tracked"): one top speed; was {speed {Slow 19} {Normal 25} {Fast 38}}
 		{FuelBag	;
 			{volume 790 }	; liters
 			{rate	10 } 	; liters per kilometer

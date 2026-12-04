@@ -54,7 +54,7 @@
 {mass 200}
 {Chassis
 	{Locomotion ("locomotion")
-		{MaxSpeed	45	}
+		{MaxSpeed %maxspeed}	; 2026-12-04 speed hand edit (owner: "139.1 full speed"): top speed per bike from the include line of each def (hd 105 [H1], r12 85 [H1], m72 85 [E], type97 90 [H1]); was {MaxSpeed 45}
 		{maxSpeedAtMaxTurn 12}
 		{StartTime	10	}		; время разгона до макс. скорости с 0, seconds
 		{BrakeTime	2	}		; время торможения с макс. скорости до 0, seconds
@@ -72,10 +72,7 @@
 		{remain 50 }
 		{fuel "fuel"}
 	}
-	{speed
-		{Normal  12}
-		{Slow  25}
-	}
+	{speed {Normal %maxspeed} {Fast %maxspeed}}	; 2026-12-04 speed hand edit (owner: "139.1 full speed"): one top speed, Slow left to the engine (0.45 x top); was {speed {Normal 12} {Slow 25}}
 }
 
 {Weaponry

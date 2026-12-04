@@ -192,7 +192,7 @@
 {Chassis
 	("tank_trace" fx("tracks_big") step(0.47) len(0.8))
 	{Locomotion ("locomotion")
-		{MaxSpeed	24}
+		{MaxSpeed 41.5}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 41.5 km/h [H1]; was {MaxSpeed	24}
 		{maxSpeedAtMaxTurn 2.5}
 		{StartTime	75}
 		{TurnTime	35}
@@ -210,10 +210,7 @@
 		{remain 860 }
 		{fuel "fuel"}
 	}
-	{speed
-		{Normal  24}
-		{Slow  24}
-	}
+	{speed {Normal 41.5} {Fast 41.5}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 24} {Slow 24}}
 }
 
 {Extension "pz6bh.mdl"}

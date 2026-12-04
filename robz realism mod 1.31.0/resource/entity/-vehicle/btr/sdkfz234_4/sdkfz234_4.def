@@ -163,7 +163,7 @@
 	{mass 11750}
 	{Chassis
 		{Locomotion ("locomotion")
-			{MaxSpeed	38}
+			{MaxSpeed 90}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 90 km/h [H]; was {MaxSpeed	38}
 			{maxSpeedAtMaxTurn 8}
 			{StartTime	20}
 			{BrakeTime	1.5}
@@ -178,10 +178,7 @@
 			{remain 360}
 			{fuel "fuel"}
 		}
-		{speed
-			{Normal  38}
-			{Slow  38}
-		}
+		{speed {Normal 90} {Fast 90}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 38} {Slow 38}}
 		("car_trace" fx("tracewheel02") step(0.09) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))
 		("car_trace" fx("tracewheel02") step(0.09) wheell("wlr") wheelr("wrr") bonel("FXtraceL3") boner("FXtraceR3"))
 	}

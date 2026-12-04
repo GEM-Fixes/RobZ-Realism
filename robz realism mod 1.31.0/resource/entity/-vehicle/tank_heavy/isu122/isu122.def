@@ -199,7 +199,7 @@
 	{Chassis
 		("tank_trace" fx("tracks_big") step(0.47) len(0.13))
 		{Locomotion ("locomotion")
-			{MaxSpeed	26}
+			{MaxSpeed 37}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 37 km/h [H1]; was {MaxSpeed	26}
 			{maxSpeedAtMaxTurn 3}
 			{StartTime	55}
 			{TurnTime	26}
@@ -217,10 +217,7 @@
 			{remain 860 }
 			{fuel "fuel"}
 		}
-		{speed
-			{Normal  26}
-			{Slow  26}
-		}
+		{speed {Normal 37} {Fast 37}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 26} {Slow 26}}
 	}
 
 	{Extension "isu122.mdl"}

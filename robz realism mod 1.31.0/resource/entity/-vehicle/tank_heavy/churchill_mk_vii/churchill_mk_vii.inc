@@ -75,7 +75,7 @@
 {Chassis
 	("tank_trace" fx("tracks_mid") step(0.52) len(0.2))
 	{Locomotion ("locomotion")
-		{MaxSpeed   15}
+		{MaxSpeed %maxspeed}	; 2026-12-04 speed hand edit (owner: "139.1 full speed"): top speed per variant from the include line of each def (Mk VII 20.1 [H], Mk IX 22 [E], Mk V CS 24.9 [H]); was {MaxSpeed 15}
 		{maxSpeedAtMaxTurn 4}
 		{StartTime  25}
 		{TurnStart  1.8}
@@ -93,10 +93,7 @@
 		{remain 680 }
 		{fuel "fuel"}
 	}
-	{speed
-		{Normal  10}
-		{Slow  16}
-	}
+	{speed {Normal %maxspeed} {Fast %maxspeed}}	; 2026-12-04 speed hand edit (owner: "139.1 full speed"): one top speed, Slow left to the engine (0.45 x top); was {speed {Normal 10} {Slow 16}}
 }
 
 ;}

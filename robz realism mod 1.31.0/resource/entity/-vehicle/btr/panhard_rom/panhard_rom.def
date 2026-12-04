@@ -170,7 +170,7 @@
 	{mass 8300}
 	{Chassis
 		{Locomotion ("locomotion")
-			{MaxSpeed	48}
+			{MaxSpeed 72}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 72 km/h [H]; was {MaxSpeed	48}
 			{maxSpeedAtMaxTurn 12}
 			{StartTime 25}
 			{BrakeTime	1.5}
@@ -185,9 +185,7 @@
 			{remain 300 }
 			{fuel "fuel"}
 		}
-		{speed
-			{Normal  38}
-		}
+		{speed {Normal 72} {Fast 72}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 38}}
 
 	}
 

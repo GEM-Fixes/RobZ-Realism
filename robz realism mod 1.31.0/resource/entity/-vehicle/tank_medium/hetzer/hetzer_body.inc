@@ -143,7 +143,7 @@
 {Chassis
 	("tank_trace" fx("tracks_mid") step(0.52) len(1.80))
 	{Locomotion ("locomotion")
-		{MaxSpeed   26}
+		{MaxSpeed 42}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 42 km/h [H1]; was {MaxSpeed   26}
 		{maxSpeedAtMaxTurn 4}
 		{StartTime  30}
 		{TurnStart  1.2}
@@ -161,10 +161,7 @@
 		{remain 320}
 		{fuel "fuel"}
 	}
-	{speed
-		{Normal  26}
-		{Slow  26}
-	}
+	{speed {Normal 42} {Fast 42}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 26} {Slow 26}}
 }
 
 {Extension "hetzer.mdl"}

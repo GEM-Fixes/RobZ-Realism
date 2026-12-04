@@ -139,10 +139,11 @@
 	{Chassis
 		{Locomotion ("locomotion")
 			{TurnRadius	4}
-			{maxspeed   36}
+			{MaxSpeed 84}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 84 km/h [H1]; was {maxspeed   36}
 			{StartTime 16}
 			{maxSpeedAtMaxTurn 17}
 		}
+		{speed {Normal 84} {Fast 84}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed
 		{FuelBag
 			{volume	145}
 			{rate	4.8}

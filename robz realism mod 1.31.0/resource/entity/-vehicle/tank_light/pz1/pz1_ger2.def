@@ -137,7 +137,7 @@
 	{Chassis
 		("tank_trace" fx("tracks_sm2") step(0.15) len(0.09))
 		{Locomotion ("locomotion")
-			{MaxSpeed	       25.9}	;37 км/ч * 0.7 - масштаб скорости
+			{MaxSpeed 37}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 37 km/h [H]; was {MaxSpeed	       25.9} ;37 км/ч * 0.7 - масштаб скорости
 			{StartTime	30.56}	;масса / (60 л/с * 3)
 			{BrakeTime	0.88}
 			{StopTime	2.09}
@@ -149,6 +149,7 @@
 		;	{Gears      0.2 0.8 1.0}
 		;	{RearGears  0.2}
 		}
+		{speed {Normal 37} {Fast 37}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed
 		{FuelBag
 			{volume 140 }	; liters
 			{rate	20.00}	;1.0 liters per kilometer * 20 - масштаб потребления топлива

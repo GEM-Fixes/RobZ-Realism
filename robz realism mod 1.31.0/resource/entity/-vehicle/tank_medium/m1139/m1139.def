@@ -94,9 +94,9 @@
 	{Chassis
 		("tank_trace" fx("tracks_mid") step(0.52) len(0.1))
 		{Locomotion ("locomotion")
-			{MaxSpeed   31}
+			{MaxSpeed 32}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 32 km/h [H]; was {MaxSpeed   31}
 			(mod "mp"
-				{maxspeed   27}
+				{maxspeed 32}	; 2026-12-04 speed hand edit (owner: "139.1 full speed"): multiplayer top speed 32 km/h [H]; was {maxspeed   27}
 			)
 			{maxSpeedAtMaxTurn 12}
 			{StartTime 26}
@@ -106,9 +106,10 @@
 			{StopTime    2}
 			{TurnRadius  8}
 			{TurnStop   0.7}
-			{Gears  0.1 0.25 0.7}
+			{Gears  0.1 0.25 0.7 1}	; 2026-12-04 speed hand edit (owner: "139.1 full speed"): top gear 1 added so the top speed 32 km/h is reached (the engine caps at MaxSpeed x top gear); was {Gears  0.1 0.25 0.7}
 			{RearGears 0.34}
 		}
+		{speed {Normal 32} {Fast 32}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed
 		(mod "mp"
 			{FuelBag
 				{volume 320 }
@@ -117,7 +118,7 @@
 				{fuel "fuel"}
 			}
 			{speed
-				{Normal  10}
+				{Normal 32} {Fast 32}	; 2026-12-04 speed hand edit (owner: "139.1 full speed"): multiplayer speed block set to the top speed 32 km/h [H]; was {Normal  10}
 			}
 		)
 	}

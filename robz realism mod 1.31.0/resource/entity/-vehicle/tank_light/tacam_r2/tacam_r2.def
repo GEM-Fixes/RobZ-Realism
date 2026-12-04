@@ -150,16 +150,17 @@
 	{Chassis
 		("tank_trace" fx("tracks_sm") step(0.32) len(1.0))
 		{Locomotion ("locomotion")
-			{maxspeed   24}
+			{MaxSpeed 30}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 30 km/h [H1]; was {maxspeed   24}
 			{maxSpeedAtMaxTurn 13}
 			{StartTime 30}
 			{TurnTime 18}
 			{TurnRadius 7}
 			{BrakeTime  2}
 			{StopTime   3}
-			{Gears 0.05 0.1 0.25 0.37 0.7}
+			{Gears 0.05 0.1 0.25 0.37 0.7 1}	; 2026-12-04 speed hand edit (owner: "139.1 full speed"): top gear 1 added so the top speed 30 km/h is reached (the engine caps at MaxSpeed x top gear); was {Gears 0.05 0.1 0.25 0.37 0.7}
 			{RearGears 0.1}
 		}
+		{speed {Normal 30} {Fast 30}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed
 		{FuelBag
 			{volume 153 }
 			{rate	13.3 }

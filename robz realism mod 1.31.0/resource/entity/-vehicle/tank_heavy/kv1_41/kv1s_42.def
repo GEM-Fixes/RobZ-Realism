@@ -211,7 +211,7 @@
 	{Chassis
 		("tank_trace" fx("tracks_big") step(0.47) len(0.3))
 		{Locomotion ("locomotion")
-			{MaxSpeed	30}
+			{MaxSpeed 43}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 43 km/h [H1]; was {MaxSpeed	30}
 			{maxSpeedAtMaxTurn 4}
 			{StartTime	40}
 			{TurnTime	22}
@@ -229,10 +229,7 @@
 			{remain 600 }
 			{fuel "fuel"}
 		}
-		{speed
-			{Normal  30}
-			{Slow  30}
-		}
+		{speed {Normal 43} {Fast 43}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 30} {Slow 30}}
 	}
 
 	{Extension "kv-1s.mdl"}

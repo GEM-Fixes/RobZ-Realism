@@ -158,7 +158,7 @@
 {Chassis
 	("tank_trace" fx("tracks_mid") step(0.56) len(0.167))
 	{Locomotion ("locomotion")
-		{MaxSpeed	 27}
+		{MaxSpeed 40}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 40 km/h [H]; was {MaxSpeed	 27}
 		{maxSpeedAtMaxTurn 4}
 		{StartTime	  45}
 		{TurnTime  	  19}
@@ -176,10 +176,7 @@
 		{remain 470 }
 		{fuel "fuel"}
 	}
-	{speed
-		{Normal  27}
-		{Slow  27}
-	}
+	{speed {Normal 40} {Fast 40}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 27} {Slow 27}}
 	{DisableMoveWhileFiring}
 }
 {Extension "nashorn.mdl"}

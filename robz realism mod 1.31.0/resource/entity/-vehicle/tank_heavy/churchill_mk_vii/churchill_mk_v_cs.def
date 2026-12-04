@@ -1,5 +1,5 @@
 {game_entity
-	(include "churchill_mk_vii.inc")
+	(include "churchill_mk_vii.inc" maxspeed(24.9))	; 2026-12-04 speed hand edit (owner: "139.1 full speed"): top speed 24.9 km/h [H] passed to churchill_mk_vii.inc; was (include "churchill_mk_vii.inc") with MaxSpeed 15
 	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet has a plate behind it (the mantlet sits on the turret front plate), so it is part of the gun
 	;   (owner 2026-11-29: "move the mantlet to gun group , remove it from the spalling"): "-turret" drops the turret tag of
 	;   armor_mantlet, "mantlet_gun" sends a pierce to the gun rows only (tank.inc); was: counted as turret
