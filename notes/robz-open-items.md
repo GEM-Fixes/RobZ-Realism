@@ -6348,6 +6348,17 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   ditch that stops tanks but lets men in needs a new obstacles.reg row (owner);
                   palm7_bush and vine_yard (base-only, on mod maps); container3, water_tankage,
                   river-wall_discharge; obscheck does not read {able} in a .mdl volume (tool fix).
+            N-126 OWNER 02:08 2026-12-04 on Set 146.3: "The tree removal from cars, trucks, and armored
+                  cars was intentional for pathfinding reasons". CLOSED: wheeled vehicles keep passing
+                  through trees; no tree contact or tree cost is restored for them. 146.1, 146.2 and
+                  146.4 (56 uncrushable objects, cars through concrete walls, light tanks and thick
+                  trees) are still open with the owner.
+                  JOBS STARTED after the obstacle commit (2694367f6): collision rule build with the
+                  Set 145 answers (records E:/arsenal-tmp/wave23/crash2.records.md; owns
+                  robz_crash.inc, cannon.inc, tank.inc, car.inc, railway.inc, gun defs), speed write
+                  form all (speedwrite.records.md; owns vehicle defs, moto.inc speed lines), climb
+                  merges for six defs and the bolt-action cover fix in human.inc
+                  (integrate2.records.md). Results: to be added. Not checked, not committed yet.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat
