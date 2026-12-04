@@ -5957,6 +5957,13 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   (E:/arsenal-tmp/wave23/terrain.records.md). Off-road figures already collected by
                   the speed lookups for part of the units. Nothing written.
                   Usage read 01:15: 25 % weekly all models, 17 % Fable.
+            N-110 OWNER 01:19 2026-12-04: "go with 55 then for the hellcat. Make the bikes not explode when
+                  touching eachother, or way too easily in general".
+                  - M18 = 55 mph = 89 km/h, decided (source N-107). Written with the speed plan.
+                  - Bikes: the running read-only job (N-108) now also finds what makes a motorcycle
+                    explode on contact and in general, and hands back an exact change plan that sits
+                    only on the motorcycles. Real fire and hits still destroy them; contact between
+                    bikes bumps or blocks. The main session writes it after the hand-back. Not done.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat
