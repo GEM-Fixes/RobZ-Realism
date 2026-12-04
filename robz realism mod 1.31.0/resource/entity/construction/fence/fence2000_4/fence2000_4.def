@@ -12,7 +12,36 @@
 	; Model is a base game file (not in this folder). No source matched to this model: geometry kept, listed in wave21 fort records.
 	{props "concrete" "small" "parts" "construction" "no_destroyed_stamp"}
 
-	("vol_body_visible" name(body1) mm(20))
-	("vol_body_visible" name(body2) mm(20))	; 2026-12-03 owner "get all the entities done": was name(body), fence2000_4.mdl has body1 and body2 (fault a)
+	{Volume "body1" {Tags "body" "x" "attach"} {Thickness 20} {able {visible 1} {touch 1}}}	; 2026-12-04 owner "batch integrate the following mods and make a credit.md file. You can ignore the no copy rule for theses": Get Over It - SDT (Workshop 3350800928), was ("vol_body_visible" name(body1) mm(20))
+	{Volume "body2" {Tags "body" "x" "attach"} {Thickness 20} {able {visible 1} {touch 1}}}	; 2026-12-04 owner "batch integrate the following mods and make a credit.md file. You can ignore the no copy rule for theses": Get Over It - SDT (Workshop 3350800928), was ("vol_body_visible" name(body2) mm(20)) ; 2026-12-03 owner "get all the entities done": was name(body), fence2000_4.mdl has body1 and body2 (fault a)
 	{lodclass "decor_medium"}
+	; 2026-12-04 owner "batch integrate the following mods and make a credit.md file. You can ignore the no copy rule for theses": Get Over It - SDT (Workshop 3350800928): climb-over placer and boarder, block below added as in the source mod
+	{placer
+		{place "x" {NoCollect}}
+	}
+	{boarder
+		{door "climb1" {queue} {chain "oneside"} }
+		{door "climb2" {queue} {chain "otherside"} }
+		{node "climb3"}
+		{node "climb4"}
+
+		{anm "up"
+			{forward {begin "board_higharmor"}}
+		}
+		{anm "down"
+			{forward {end "emit_tank_2_hold"}}
+		}
+		
+		{anm "walk"
+			{forward {speed 3}}
+		}
+
+		{link "climb1" "climb4" {anm "up"} {chain "oneside"}}
+		{link "climb4" "climb2" {anm "down"} {chain "oneside"}}
+		{link "climb2" "x" {anm "walk"} {chain "oneside"}}
+		
+		{link "climb2" "climb3" {anm "up"} {chain "otherside"}}
+		{link "climb3" "climb1"	{anm "down"} {chain "otherside"}}
+		{link "climb1" "x" {anm "walk"} {chain "otherside"}}
+	}
 }

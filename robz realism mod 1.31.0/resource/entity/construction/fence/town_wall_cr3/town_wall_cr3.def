@@ -8,16 +8,45 @@
 
 	{Volume "town_wall_cr3_1"
 		{thickness 20}
-		{tags "body"}
+		{tags "body" "x" "attach"} {able {touch 1}}	; 2026-12-04 owner "batch integrate the following mods and make a credit.md file. You can ignore the no copy rule for theses": Get Over It - SDT (Workshop 3350800928), was {tags "body"}
 	}
 	{Volume "town_wall_cr3_2"
 		{thickness 20}
-		{tags "body"}
+		{tags "body" "x" "attach"} {able {touch 1}}	; 2026-12-04 owner "batch integrate the following mods and make a credit.md file. You can ignore the no copy rule for theses": Get Over It - SDT (Workshop 3350800928), was {tags "body"}
 	}
 	{Volume "town_wall_cr3_3"
 		{thickness 20}
-		{tags "body"}
+		{tags "body" "x" "attach"} {able {touch 1}}	; 2026-12-04 owner "batch integrate the following mods and make a credit.md file. You can ignore the no copy rule for theses": Get Over It - SDT (Workshop 3350800928), was {tags "body"}
 	}
 	{lodclass "decor_medium"}
 	{volume "town_wall_cr3_1vol" {thickness 20}}	; 2026-12-03 owner "Fix set 126 and 127": F: like the other pieces of this wall (own 20) [E], was none (own, read 0.0)
+	; 2026-12-04 owner "batch integrate the following mods and make a credit.md file. You can ignore the no copy rule for theses": Get Over It - SDT (Workshop 3350800928): climb-over placer and boarder, block below added as in the source mod
+	{placer
+		{place "x" {NoCollect}}
+	}
+	{boarder
+		{door "climb1" {queue} {chain "oneside"} }
+		{door "climb2" {queue} {chain "otherside"} }
+		{node "climb3"}
+		{node "climb4"}
+
+		{anm "up"
+			{forward {begin "board_lowarmor"}}
+		}
+		{anm "down"
+			{forward {end "board_lowarmor" -1}}
+		}
+		
+		{anm "walk"
+			{forward {speed 3}}
+		}
+
+		{link "climb1" "climb4" {anm "up"} {chain "oneside"}}
+		{link "climb4" "climb2" {anm "down"} {chain "oneside"}}
+		{link "climb2" "x" {anm "walk"} {chain "oneside"}}
+		
+		{link "climb2" "climb3" {anm "up"} {chain "otherside"}}
+		{link "climb3" "climb1"	{anm "down"} {chain "otherside"}}
+		{link "climb1" "x" {anm "walk"} {chain "otherside"}}
+	}
 }

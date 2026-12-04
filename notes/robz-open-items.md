@@ -6369,6 +6369,19 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   heavy tank (146.4 my pick); wheeled vehicles and trees unchanged (N-126).
                   Write job started (records E:/arsenal-tmp/wave23/crushfix.records.md). Results: to
                   be added. Not checked, not committed yet.
+            N-128 RESULT 02:13 2026-12-04, integration follow-up (N-123 open points 1 and 2). Checked in
+                  the files, NOT RUN IN THE GAME [T]. (1) DONE: the six defs fence2000_3, 3a, 4,
+                  town_wall_cr2, cr3, box_metall2 carry the climb feature (tags x attach, touch 1,
+                  placer and boarder block of the source mod); RobZ thickness, _1vol lines and
+                  obstacles kept. (2) CORRECTED, supersedes the squat risk in N-123: human.inc is NOT
+                  changed. The 8 bolt-action lines return the soldier to the cover pose, and the
+                  engine cover pose itself (pose_snipe_gun, human_anm.ext:31) is the same sequence,
+                  now a kneel; winding the old standing file would stand him up while the engine
+                  holds a kneel. If the standing pose is wanted back, change the blend in
+                  human_anm.ext. credit.md updated. Old gap seen, not from this job:
+                  town_wall_cr2_1 and cr3_1 are named in the defs but missing in the mdl (base too).
+                  TEST: climb the six objects; bolt rifle in chest-high cover returns to the kneel
+                  with no jump.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat

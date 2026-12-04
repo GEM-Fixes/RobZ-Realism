@@ -8,7 +8,36 @@
 
 	{Volume "body"
 		{thickness 3}	; 2026-12-03 owner "Fix set 126 and 127": B: sheet metal, two 2-3 mm walls x0.64 [E], was {thickness 30}
-		{tags "body"}
+		{tags "body" "x" "attach"} {able {touch 1}}	; 2026-12-04 owner "batch integrate the following mods and make a credit.md file. You can ignore the no copy rule for theses": Get Over It - SDT (Workshop 3350800928), was {tags "body"}
 	}
 	{armor {setting "body" {ray_cast_thickness 0}}}	; 2026-12-03 owner "Fix set 126 and 127": ray cast off for area body, so the own volume figures are read [E], was ray cast on
+	; 2026-12-04 owner "batch integrate the following mods and make a credit.md file. You can ignore the no copy rule for theses": Get Over It - SDT (Workshop 3350800928): climb-over placer and boarder, block below added as in the source mod
+	{placer
+		{place "x" {NoCollect}}
+	}
+	{boarder
+		{door "climb1" {queue} {chain "oneside"} }
+		{door "climb2" {queue} {chain "otherside"} }
+		{node "climb3"}
+		{node "climb4"}
+
+		{anm "up"
+			{forward {begin "board_lowarmor"}}
+		}
+		{anm "down"
+			{forward {end "board_lowarmor" -1}}
+		}
+		
+		{anm "walk"
+			{forward {speed 3}}
+		}
+
+		{link "climb1" "climb4" {anm "up"} {chain "oneside"}}
+		{link "climb4" "climb2" {anm "down"} {chain "oneside"}}
+		{link "climb2" "x" {anm "walk"} {chain "oneside"}}
+		
+		{link "climb2" "climb3" {anm "up"} {chain "otherside"}}
+		{link "climb3" "climb1"	{anm "down"} {chain "otherside"}}
+		{link "climb1" "x" {anm "walk"} {chain "otherside"}}
+	}
 }

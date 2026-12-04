@@ -25,7 +25,9 @@ Paths are inside `robz realism mod 1.31.0/resource/`.
                    - interface/action/climb1.set, interface/cursor/climb1.ebm
                    - properties/animation/human/getover_middle_1.anm
 - Adapted:         climb1.ebm line endings set to CRLF. The 6 .def files of those walls hold RobZ armour work,
-                   so the climb lines are merged into them by hand, not copied (pending at the time of writing).
+                   so the climb lines were merged into them by hand, not copied (2026-12-04): their body volumes
+                   gained the "x" "attach" tags and touch, and the placer and boarder blocks were added as in the
+                   mod. RobZ thickness figures and obstacles are kept.
 
 ## 2. Cover Snipe Re-animation (RobZ) V1.2
 
