@@ -6411,6 +6411,20 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   multiplayer with l335, m1139, Wanze; game.log.
                   OWNER the same day: "You can drop the usage read rule": no usage reads or reports
                   around agent waves any more; the item is off the owed list.
+            N-131 OWNER 02:23 2026-12-04 on the waiting list: "For those waiting / Use manual sources for
+                  those conflicting / Govener was told to be the rule / What is the strau f / Tank pits
+                  and such what do you mean / Drop the unused and leave".
+                  (1) Source conflicts (off-road Panther A and G, T-34-76, Pz III; BT-42 and BT-7A; M26,
+                  L3/35, SU-152, M10 gradient ...): the official manual figure wins wherever one
+                  exists; applies to the profile plan. CLOSED as a rule.
+                  (2) Governor: Sturmtiger 37.5 and ZSU-37 30 stay as written (N-130). CLOSED.
+                  (3) Stray F and (4) tank pits: the owner asked what they are; explained in the
+                  reply (vehicle.inc line 2 reads {on "_explosion"F, there since the first commit of
+                  the mod; trench_tank / _ls / _rs are impassable while trench_tank_2_ls / _rs use the
+                  trench class; ditch_tank pieces let tanks cross). Still open with the owner.
+                  (5) Cover mod: the unused human_fsm/stand.inc is dropped for good; my reading of
+                  "and leave": the kneeling cover pose stays as integrated and the SS group names
+                  stay as they are. CLOSED unless the owner corrects the reading.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat
