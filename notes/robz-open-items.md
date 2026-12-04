@@ -6271,6 +6271,21 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   multiplayer block lines, 15 defs with a top gear below 1. WRITE waits for the
                   obstacle job to be committed (same def files). Flat tyre finding: a flat caps at
                   0.45 x max, so the big rises make a flat Willys reverse at 47 km/h: to settle.
+            N-122 RESULT 02:03 2026-12-04, collision research (N-121). Report sent to the owner:
+                  C:/dev/as64/src/plan/reports/collision/reports/WW2 tank and gun collision realism.md
+                  (notes beside it). Public evidence is thin: no WW2 source gives a speed, so 5, 20 and
+                  40 km/h stay design estimates [E]. SUPPORTED: tanks of 20 t and up crushed light
+                  anti-tank guns [H]; a tank of about 30 t drove completely over an 88 mm gun and
+                  fought on (Burr citation 1945) [H1]; a tank never crushes a tank; a rammed tank loses
+                  track or drive wheel; no explosion of fuel or ammunition from contact alone (TM
+                  9-1900, 1942) [H]. CONTRADICTED in Set 144: light tank disabling a 2 to 8 t gun (about
+                  equal weight); tank always losing a track over a gun or truck (make it a chance, 0.1
+                  to 0.2); lighter tank losing gun or engine above 40 (use engine stall, crew stun,
+                  push or overturn when half the weight or less); crew death 0.3 (closed cab 0.03 to
+                  0.05, open vehicle and bike 0.1 to 0.2; gun crews scattered, only a man in the track
+                  path at risk). SUGGESTED: gun rule by weight ratio (wreck at tank 6 x gun, disable
+                  at 3 x, below that the tank is blocked). Revised rule put to the owner as Set 145.
+                  NOTHING WRITTEN to the mod.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat
