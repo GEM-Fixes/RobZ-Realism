@@ -6147,6 +6147,13 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   plan input, exact hand-edit list (shared speed lines, mp speed lines, gears under 1,
                   flat tyre lines). The write follows after the obstacle job is checked and committed
                   (same def files) and after the crash job for car.inc. Nothing written yet.
+            N-115 OWNER 01:42 2026-12-04: "Are there entities missing on crush effect that probably should
+                  have them, be generous with allowing things to pass since its binary."
+                  Read-only survey started (records E:/arsenal-tmp/wave23/crush.records.md): how
+                  crushing works in the engine and whether it is really yes or no, every map object
+                  of the mod and the base game with what can crush it today, the list of things that
+                  block a vehicle but should give way (generous), the reverse cases, and a fix plan.
+                  No write: the obstacle job is in the same def files. Answer: to be added.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat
