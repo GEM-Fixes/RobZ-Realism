@@ -1,0 +1,47 @@
+; 2026-12-03 owner "Fix set 126 and 127": copy of the base game def (Men of War Assault Squad 2 resource/entity paks, same path), it had no mod copy;
+; only the dated lines differ from the base game text
+{construction
+	(include "/properties/building.inc")
+  
+	{Extension "build_agl1-05.mdl"}
+	{props "wall" "cornered" "concrete" "parts" "construction"}
+	("armor_heavy" args 1.5)
+
+	{constrain zero}
+	{TexMods
+		{"_x" "_x"}
+		{"1" "1"}
+		{"1_x" "1_x"}
+		{"2" "2"}
+		{"2_x" "2_x"}
+		{"3" "3"}
+		{"3_x" "3_x"}
+		{"4" "4"}
+		{"5" "5"}
+		{"6" "6"}
+		{"7" "7"}
+		{"8" "8"}
+		{"9" "9"}
+		{"10" "10"}
+	}
+	{mass 50000}
+
+	{Volume "body"
+		{Tags  "body"}
+		{Thickness 100}
+	}
+	{Volume "body2"
+		{Tags  "body"}
+		{Thickness 100}
+		{able {visible 0}}	
+	}
+	{Volume "body1"
+		{Tags  "body"}
+		{Thickness 100}	
+	}
+	{Volume "body3"
+		{Tags  "body"}
+		{Thickness 100}	
+	}	
+	{volume "hole0" {thickness 28}}	; 2026-12-03 owner "Fix set 126 and 127": F: hole volume in a wall, reads like the wall round it [E], was none (own, read 0.0)
+}

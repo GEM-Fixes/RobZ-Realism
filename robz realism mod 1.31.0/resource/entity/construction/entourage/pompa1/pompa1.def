@@ -1,0 +1,32 @@
+; 2026-12-03 owner "Fix set 126 and 127": copy of the base game def (Men of War Assault Squad 2 resource/entity paks, same path), it had no mod copy;
+; only the dated lines differ from the base game text
+{game_entity
+	(include "/properties/construction.inc")
+	{Extension "pompa1.mdl"}
+	{props "steel" "construction" "cornered" "parts" "fountain_small" "steam_small" "water_capacity" "no_destroyed_stamp"}
+	{obstacleID "unbreakable"}
+
+	("armor_medium" args 1.5)
+
+	{Volume "body1"
+		{Tags  "body" "water"}
+		{Thickness 8}	; 2026-12-03 owner "Fix set 126 and 127": B: casing or boiler shell 6-10 mm [E], was {Thickness 50}
+	}
+	{Volume "body2"
+		{Tags  "body" "water"}
+		{Thickness 8}	; 2026-12-03 owner "Fix set 126 and 127": B: casing or boiler shell 6-10 mm [E], was {Thickness 50}
+	}
+	{Volume "body5"
+		{Tags  "body"}
+		{Thickness 8}	; 2026-12-03 owner "Fix set 126 and 127": B: casing or boiler shell 6-10 mm [E], was {Thickness 50}
+	}
+	{Volume "body3"
+		{Tags  "body" "water"}
+		{Thickness 8}	; 2026-12-03 owner "Fix set 126 and 127": B: casing or boiler shell 6-10 mm [E], was {Thickness 50}
+	}
+	{Volume "body4"
+		{Tags  "body"}
+		{Thickness 8}	; 2026-12-03 owner "Fix set 126 and 127": B: casing or boiler shell 6-10 mm [E], was {Thickness 50}
+	}
+	{armor {setting "body" {ray_cast_thickness 0}}}	; 2026-12-03 owner "Fix set 126 and 127": ray cast off for area body, so the own volume figures are read [E], was ray cast on
+}

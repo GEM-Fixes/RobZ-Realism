@@ -1,0 +1,61 @@
+; 2026-12-03 owner "Fix set 126 and 127": copy of the base game def (Men of War Assault Squad 2 resource/entity paks, same path), it had no mod copy;
+; only the dated lines differ from the base game text
+{game_entity
+	(include "/properties/construction.inc")
+	{Extension "wall07.mdl"}
+	{props "cornered" "steel" "parts" "construction" "windowed" "wall"}
+	{obstacleID "small_building"}
+
+	{mass 5000}
+{boarder}
+	{placer
+		{place "1" {attach  snipe_cover} 	{linkbone "attach1"}}
+	}
+	{extender "structure_bone"	
+		{hold "09" "10"}
+	}
+	{Volume "body1"
+		{Tags  "body"}
+		{Thickness 6}	; 2026-12-03 owner "Fix set 126 and 127": B: rail wagon wall 5-8 mm [E], was {Thickness 20}
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "body2"
+		{Tags  "body"}
+		{Thickness 22.6}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was {Thickness 20}
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "body3"
+		{Tags  "body"}
+		{Thickness 6}	; 2026-12-03 owner "Fix set 126 and 127": B: rail wagon wall 5-8 mm [E], was {Thickness 20}
+		{able {visible 1}{holed}}
+	}
+	{Volume "body4"
+		{Tags  "body"}
+		{Thickness 6}	; 2026-12-03 owner "Fix set 126 and 127": B: rail wagon wall 5-8 mm [E], was {Thickness 20}
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "body5"
+		{Tags  "body"}
+		{Thickness 6}	; 2026-12-03 owner "Fix set 126 and 127": B: rail wagon wall 5-8 mm [E], was {Thickness 20}
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "body6"
+		{Tags  "body"}
+		{Thickness 6}	; 2026-12-03 owner "Fix set 126 and 127": B: rail wagon wall 5-8 mm [E], was {Thickness 20}
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "body7"
+		{Tags  "body"}
+		{Thickness 6}	; 2026-12-03 owner "Fix set 126 and 127": B: rail wagon wall 5-8 mm [E], was {Thickness 20}
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "hole1"
+		{Tags  "attach" "1"}
+		{able clear {hole}{touch 1}}
+	}
+	{Volume "window1"
+		{Thickness 0.2}
+		{able {visible 0}{window}}
+	}
+	{armor {setting "body" {ray_cast_thickness 0}}}	; 2026-12-03 owner "Fix set 126 and 127": ray cast off for area body, so the own volume figures are read [E], was ray cast on
+}

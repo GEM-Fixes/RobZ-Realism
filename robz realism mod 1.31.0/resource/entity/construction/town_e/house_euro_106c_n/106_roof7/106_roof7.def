@@ -1,0 +1,24 @@
+; 2026-12-03 owner "Fix set 126 and 127": copy of the base game def (Men of War Assault Squad 2 resource/entity paks, same path), it had no mod copy;
+; only the dated lines differ from the base game text
+{game_entity
+	(include "/properties/building.inc")
+	{Extension "106_roof7.mdl"}
+	{props "cornered" "concrete" "parts" "construction" "windowed" "wall" "burning" "no_destroyed_stamp"}
+	("armor_heavy" args 0.8)
+
+	{mass 50000}
+	{extender "structure_bone"	
+		{hold "35" "36"}
+	}
+	{Volume "roof1"
+		{Tags  "body" "fire"}
+		{Thickness 7}	; 2026-12-03 owner "Fix set 126 and 127": G: thin roof plane, like the sibling roof reading 7 [E], was {Thickness 10}
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "roof2"
+		{Tags  "body" "fire"}
+		{Thickness 7}	; 2026-12-03 owner "Fix set 126 and 127": G: thin roof plane, like the sibling roof reading 7 [E], was {Thickness 10}
+		{able {visible 0}{obstacle 0}}
+	}
+	{armor {setting "roof" {ray_cast_thickness 0}}}	; 2026-12-03 owner "Fix set 126 and 127": ray cast off for area roof, so the own volume figures are read [E], was ray cast on
+}

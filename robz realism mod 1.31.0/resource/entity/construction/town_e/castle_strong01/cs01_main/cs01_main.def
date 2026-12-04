@@ -1,0 +1,586 @@
+; 2026-12-03 owner "Fix set 126 and 127": copy of the base game def (Men of War Assault Squad 2 resource/entity paks, same path), it had no mod copy;
+; only the dated lines differ from the base game text
+{game_entity
+	(include "/properties/building.inc")
+	{props "construction" "concrete" "windowed"}
+	{obstacleID "unbreakable"}
+
+	{Extension "cs01_main.mdl"}
+	{Volume "body01"
+		{thickness 100}	; 2026-12-03 owner "Fix set 126 and 127": D: castle wall 2 m stone x0.07, capped at 100 (the sweep limit for an own figure; would be 140) [E], was none (ray:body, read 509.8)
+		{able {holed}}
+	}
+	{Volume "body02"
+		{thickness 100}	; 2026-12-03 owner "Fix set 126 and 127": D: castle wall 2 m stone x0.07, capped at 100 (the sweep limit for an own figure; would be 140) [E], was none (ray:body, read 509.8)
+		{able {holed}}
+	}
+	{Volume "body03"
+		{thickness 100}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now, capped at 100 (the sweep limit for an own figure; would be 123.1) [E], was none (ray:body, read 123.1)
+		{able {visible 0}{holed}{obstacle 0}}
+	}
+	{Volume "body04"
+		{thickness 100}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now, capped at 100 (the sweep limit for an own figure; would be 123.1) [E], was none (ray:body, read 123.1)
+		{able {visible 0}{holed}{obstacle 0}}
+	}
+	{Volume "body05"
+		{thickness 100}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now, capped at 100 (the sweep limit for an own figure; would be 123.1) [E], was none (ray:body, read 123.1)
+		{able {visible 0}{holed}{obstacle 0}}
+	}
+	{Volume "body06"
+		{thickness 100}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now, capped at 100 (the sweep limit for an own figure; would be 123.1) [E], was none (ray:body, read 123.1)
+		{able {visible 0}{holed}{obstacle 0}}
+	}
+	{Volume "body07"
+		{thickness 100}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now, capped at 100 (the sweep limit for an own figure; would be 123.1) [E], was none (ray:body, read 123.1)
+		{able {visible 0}{holed}{obstacle 0}}
+	}
+	{Volume "body08"
+		{thickness 100}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now, capped at 100 (the sweep limit for an own figure; would be 123.1) [E], was none (ray:body, read 123.1)
+		{able {visible 0}{holed}{obstacle 0}}
+	}
+	{Volume "body09"
+		{thickness 100}	; 2026-12-03 owner "Fix set 126 and 127": D: castle wall 2 m stone x0.07, capped at 100 (the sweep limit for an own figure; would be 140) [E], was none (ray:body, read 551.2)
+		{able {holed}}
+	}
+	{Volume "body10"
+		{thickness 100}	; 2026-12-03 owner "Fix set 126 and 127": D: castle wall 2 m stone x0.07, capped at 100 (the sweep limit for an own figure; would be 140) [E], was none (ray:body, read 551.2)
+		{able {holed}}
+	}
+	{Volume "body11"
+		{thickness 100}	; 2026-12-03 owner "Fix set 126 and 127": D: castle wall 2 m stone x0.07, capped at 100 (the sweep limit for an own figure; would be 140) [E], was none (ray:body, read 316.1)
+		{able {holed}}
+	}
+	{Volume "body12"
+		{thickness 100}	; 2026-12-03 owner "Fix set 126 and 127": D: castle wall 2 m stone x0.07, capped at 100 (the sweep limit for an own figure; would be 140) [E], was none (ray:body, read 316.1)
+		{able {holed}}
+	}
+	{Volume "body13"
+		{thickness 100}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now, capped at 100 (the sweep limit for an own figure; would be 137.8) [E], was none (ray:body, read 137.8)
+		{able {holed}}
+	}
+	{Volume "body14"
+		{thickness 100}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now, capped at 100 (the sweep limit for an own figure; would be 137.8) [E], was none (ray:body, read 137.8)
+		{able {holed}}
+	}
+	{Volume "body15"
+		{thickness 100}	; 2026-12-03 owner "Fix set 126 and 127": D: castle wall 2 m stone x0.07, capped at 100 (the sweep limit for an own figure; would be 140) [E], was none (ray:body, read 372.0)
+		{able {holed}}
+	}
+	{Volume "body16"
+		{thickness 100}	; 2026-12-03 owner "Fix set 126 and 127": D: castle wall 2 m stone x0.07, capped at 100 (the sweep limit for an own figure; would be 140) [E], was none (ray:body, read 199.8)
+		{able {holed}}
+	}
+	{Volume "body17"
+		{thickness 100}	; 2026-12-03 owner "Fix set 126 and 127": D: castle wall 2 m stone x0.07, capped at 100 (the sweep limit for an own figure; would be 140) [E], was none (ray:body, read 199.8)
+		{able {holed}}
+	}
+	{Volume "body18"
+		{thickness 64}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was none (ray:body, read 64.0)
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "body19"
+		{thickness 64}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was none (ray:body, read 64.0)
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "body20"
+		{thickness 64}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was none (ray:body, read 64.0)
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "body21"
+		{thickness 64}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was none (ray:body, read 64.0)
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "body22"
+		{thickness 64}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was none (ray:body, read 64.0)
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "body23"
+		{thickness 64}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was none (ray:body, read 64.0)
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "body24"
+		{thickness 64}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was none (ray:body, read 64.0)
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "body25"
+		{thickness 64}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was none (ray:body, read 64.0)
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "body26"
+		{thickness 51.7}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was none (ray:body, read 51.7)
+	}
+	{Volume "body27"
+		{thickness 51.7}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was none (ray:body, read 51.7)
+	}
+	{Volume "body28"
+		{thickness 51.7}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was none (ray:body, read 51.7)
+	}
+	{Volume "body29"
+		{thickness 51.7}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was none (ray:body, read 51.7)
+	}
+	{Volume "body30"
+		{thickness 100}	; 2026-12-03 owner "Fix set 126 and 127": D: castle wall 2 m stone x0.07, capped at 100 (the sweep limit for an own figure; would be 140) [E], was none (ray:body, read 279.7)
+		{able {visible 0}{holed}{obstacle 0}}
+	}
+	{Volume "body31"
+		{thickness 100}	; 2026-12-03 owner "Fix set 126 and 127": D: castle wall 2 m stone x0.07, capped at 100 (the sweep limit for an own figure; would be 140) [E], was none (ray:body, read 279.7)
+		{able {visible 0}{holed}{obstacle 0}}
+	}
+	{Volume "body32"
+		{thickness 100}	; 2026-12-03 owner "Fix set 126 and 127": D: castle wall 2 m stone x0.07, capped at 100 (the sweep limit for an own figure; would be 140) [E], was none (ray:body, read 196.4)
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "body33"
+		{thickness 34.4}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was none (ray:body, read 34.4)
+		{able {holed}}
+	}
+	{Volume "body34"
+		{thickness 37.1}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was none (ray:body, read 37.1)
+		{able {holed}}
+	}
+	{Volume "body35"
+		{thickness 34.4}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was none (ray:body, read 34.4)
+		{able {holed}}
+	}
+	{Volume "body36"
+		{thickness 37.1}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was none (ray:body, read 37.1)
+		{able {holed}}
+	}
+	{Volume "body37"
+		{thickness 34.4}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was none (ray:body, read 34.4)
+		{able {visible 0}{holed}{obstacle 0}}
+	}
+	{Volume "body38"
+		{thickness 100}	; 2026-12-03 owner "Fix set 126 and 127": D: castle wall 2 m stone x0.07, capped at 100 (the sweep limit for an own figure; would be 140) [E], was none (ray:body, read 177.8)
+	}
+	{Volume "body39"
+		{thickness 100}	; 2026-12-03 owner "Fix set 126 and 127": D: castle wall 2 m stone x0.07, capped at 100 (the sweep limit for an own figure; would be 140) [E], was none (ray:body, read 177.8)
+	}
+	{Volume "body40"
+		{thickness 51.1}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was none (ray:body, read 51.1)
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "body41"
+		{thickness 51.1}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was none (ray:body, read 51.1)
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "body42"
+		{thickness 51.1}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was none (ray:body, read 51.1)
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "body43"
+		{thickness 51.1}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was none (ray:body, read 51.1)
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "body44"
+		{thickness 51.1}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was none (ray:body, read 51.1)
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "body45"
+		{thickness 51.1}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was none (ray:body, read 51.1)
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "body46"
+		{thickness 25.5}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was none (ray:body, read 25.5)
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "body47"
+		{thickness 25.5}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was none (ray:body, read 25.5)
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "body48"
+		{thickness 25.5}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was none (ray:body, read 25.5)
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "body49"
+		{thickness 25.5}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was none (ray:body, read 25.5)
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "body50"
+		{thickness 25.5}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was none (ray:body, read 25.5)
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "body51"
+		{thickness 25.5}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was none (ray:body, read 25.5)
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "body52"
+		{thickness 25.5}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was none (ray:body, read 25.5)
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "body53"
+		{thickness 25.5}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was none (ray:body, read 25.5)
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "body54"
+		{thickness 100}	; 2026-12-03 owner "Fix set 126 and 127": D: castle wall 2 m stone x0.07, capped at 100 (the sweep limit for an own figure; would be 140) [E], was none (ray:body, read 193.0)
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "body55"
+		{thickness 93.5}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was none (ray:body, read 93.5)
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "body56"
+		{thickness 93.5}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was none (ray:body, read 93.5)
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "body57"
+		{thickness 100}	; 2026-12-03 owner "Fix set 126 and 127": D: castle wall 2 m stone x0.07, capped at 100 (the sweep limit for an own figure; would be 140) [E], was none (ray:body, read 304.0)
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "body58"
+		{thickness 100}	; 2026-12-03 owner "Fix set 126 and 127": D: castle wall 2 m stone x0.07, capped at 100 (the sweep limit for an own figure; would be 140) [E], was none (ray:body, read 304.0)
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "body59"
+		{thickness 20.7}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was none (ray:body, read 20.7)
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "body60"
+		{thickness 100}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now, capped at 100 (the sweep limit for an own figure; would be 149.8) [E], was none (ray:body, read 149.8)
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "body61"
+		{thickness 100}	; 2026-12-03 owner "Fix set 126 and 127": D: castle wall 2 m stone x0.07, capped at 100 (the sweep limit for an own figure; would be 140) [E], was none (ray:body, read 227.2)
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "body62"
+		{thickness 100}	; 2026-12-03 owner "Fix set 126 and 127": D: castle wall 2 m stone x0.07, capped at 100 (the sweep limit for an own figure; would be 140) [E], was none (ray:body, read 206.7)
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "body63"
+		{thickness 62.1}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was none (ray:body, read 62.1)
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "body64"
+		{thickness 62.1}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was none (ray:body, read 62.1)
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "door01"
+		{thickness 6.9}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was none (ray:body, read 6.9)
+	}
+	{Volume "door02"
+		{thickness 6.9}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was none (ray:body, read 6.9)
+	}
+	{Volume "hole100"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole101"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole102"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole103"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole104"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole105"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole106"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole10"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole11"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole12"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole13"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole14"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole15"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole16"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole17"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole18"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole19"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole1"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole20"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole21"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole22"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole23"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole24"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole25"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole26"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole27"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole28"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole29"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole2"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole30"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole31"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole32"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole33"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole34"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole35"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole36"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole37"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole38"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole39"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole3"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole40"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole41"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole42"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole43"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole44"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole45"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole46"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole47"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole48"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole49"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole4"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole50"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole51"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole52"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole53"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole54"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole55"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole56"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole57"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole58"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole59"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole5"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole60"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole61"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole62"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole63"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole64"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole65"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole66"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole67"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole68"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole69"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole6"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole70"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole71"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole72"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole73"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole74"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole75"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole76"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole77"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole78"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole79"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole7"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole80"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole81"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole82"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole83"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole84"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole85"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole86"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole87"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole88"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole89"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole8"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole90"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole91"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole92"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole93"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole94"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole95"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole96"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole97"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole98"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole99"
+		{able clear {hole}{touch 0}}
+	}
+	{Volume "hole9"
+		{able clear {hole}{touch 0}}
+	}
+	{Extender "land_patch"
+	}
+	{armor {setting "body" {ray_cast_thickness 0}}}	; 2026-12-03 owner "Fix set 126 and 127": ray cast off for area body, so the own volume figures are read [E], was ray cast on
+}

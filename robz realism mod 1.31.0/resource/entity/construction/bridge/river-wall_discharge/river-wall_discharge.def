@@ -1,0 +1,41 @@
+; 2026-12-03 owner "Fix set 126 and 127": copy of the base game def (Men of War Assault Squad 2 resource/entity paks, same path), it had no mod copy;
+; only the dated lines differ from the base game text
+{game_entity
+	(include "/properties/construction.inc")
+	{Extension "river-wall_discharge.mdl"}
+	{props "construction" "concrete" "gate"}
+
+	{placer
+		{place "1" {attach open_lie} {linkbone "node"}}
+	}
+	{Boarder
+		{door "door" {queue 0}}
+		{node "bottom"}
+		{node "top"}
+		{anm "swim"
+			{forward	{speed 1} {loop "swim_gun"}}
+		}
+		{link "door" "top" {anm "swim"}
+;	 {forward putoff}
+		}
+		{link "top" "bottom" {anm "swim"}}
+		{link "bottom" "1" {anm "swim"}}
+	}
+	{Volume "attach"
+		{thickness 0.01} {material "misc"}	; 2026-12-03 owner "Fix set 126 and 127": F: helper volume, lets bullets through [E], was none (own, read 0.0)
+		{Tags  "attach" "1"}
+		{able {touch 1}}
+	}
+	{Volume "body1"
+		{able {obstacle 0}}
+	}
+	{Volume "switch"
+		{Tags "door_lock"}
+		{Thickness 20}
+		{able {touch}}
+	}
+	{Extender "land_patch"
+		{TerrainType "road" "bridge"}
+	}
+	{lodclass "decor_medium"}
+}

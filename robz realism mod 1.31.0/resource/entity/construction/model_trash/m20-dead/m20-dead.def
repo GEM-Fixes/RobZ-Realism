@@ -1,0 +1,22 @@
+; 2026-12-03 owner "Fix set 126 and 127": copy of the base game def (Men of War Assault Squad 2 resource/entity paks, same path), it had no mod copy;
+; only the dated lines differ from the base game text
+{game_entity
+	(include "/properties/construction.inc")
+	{collider "particle.big"}
+	{simulation {able 1}}
+	{props "steel" "dead_vehicle" "big" "part"}
+	{Extension "m20-dead.mdl"}
+
+	{ObstacleId "construction"}
+	{Volume "body01"
+		{thickness 9.5 {front 19.1} {rear 9.5} {top 6.35}}	; 2026-12-03 owner "Fix set 126 and 127": W: mod m20.def hull [H], was {thickness 50}
+		{tags "body"}
+		{able {visible 1}}
+	}
+	{Volume "body02"
+		{thickness 6.35}	; 2026-12-03 owner "Fix set 126 and 127": W: mod m20.def ring mount [H], was {thickness 50}
+		{tags "body"}
+		{able {visible 1}{obstacle 0}}
+	}
+	{armor {setting "body" {ray_cast_thickness 0}}}	; 2026-12-03 owner "Fix set 126 and 127": ray cast off for area body, so the own volume figures are read [E], was ray cast on
+}

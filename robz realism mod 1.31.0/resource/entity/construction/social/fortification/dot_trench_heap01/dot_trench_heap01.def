@@ -1,0 +1,23 @@
+; 2026-12-03 owner "Fix set 126 and 127": copy of the base game def (Men of War Assault Squad 2 resource/entity paks, same path), it had no mod copy;
+; only the dated lines differ from the base game text
+{game_entity
+	(include "/properties/building.inc")
+	{props "concrete"}
+	{obstacleid "unbreakable"}
+	{Extension "dot_trench_heap01.mdl"}
+	{Volume "heap1-1"
+		{thickness 11}	; 2026-12-03 owner "Fix set 126 and 127": F: trench earth piece, 0.57 m earth x0.02 (concrete props on an earth object) [E], was none (own, read 0.0)
+	}
+	{Volume "heap1-2"
+		{thickness 11}	; 2026-12-03 owner "Fix set 126 and 127": F: trench earth piece, 0.57 m earth x0.02 (concrete props on an earth object) [E], was none (own, read 0.0)
+	}
+	{Volume "heap1-3"
+		{thickness 11}	; 2026-12-03 owner "Fix set 126 and 127": F: trench earth piece, 0.57 m earth x0.02 (concrete props on an earth object) [E], was none (own, read 0.0)
+	}
+	{Volume "heap1-4"
+		{thickness 11}	; 2026-12-03 owner "Fix set 126 and 127": F: trench earth piece, 0.55 m earth x0.02 (concrete props on an earth object) [E], was none (own, read 0.0)
+	}
+	{Volume "heap1-5"
+		{thickness 11}	; 2026-12-03 owner "Fix set 126 and 127": F: trench earth piece, 0.55 m earth x0.02 (concrete props on an earth object) [E], was none (own, read 0.0)
+	}
+}

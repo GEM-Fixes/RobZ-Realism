@@ -31,6 +31,7 @@
 			{ray_cast_thickness}
 			{volumes "body*"}
 			{volumes "box*" "wire*" "wires*" "wood*" "door*"}	; 2026-12-03 owner 107.5 "do it": added, was body* only; Gates of Hell construction_generic.inc covers these names [G]
+			{volumes "wall*"}	; 2026-12-03 owner "Fix set 126 and 127": added, was body* box* wire* wires* wood* door*; base game wall* volumes had no figure and read 0, now ray cast like body [E]
 		}
 		{setting "roof"
 			{threshold {pierce {calibre %calibre}}}

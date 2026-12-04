@@ -1,0 +1,63 @@
+; 2026-12-03 owner "Fix set 126 and 127": copy of the base game def (Men of War Assault Squad 2 resource/entity paks, same path), it had no mod copy;
+; only the dated lines differ from the base game text
+{game_entity
+	(include "/properties/building.inc")
+	{Extension "101_f3w2.mdl"}
+	{props "cornered" "concrete" "parts" "construction" "windowed" "wall" "burning" "no_destroyed_stamp"}
+	("armor_heavy" args 0.8)
+
+	{placer
+		{place "1" {attach  snipe_cover} 		{linkbone "attach1"}}
+		{place "2" {attach  snipe_cover} 		{linkbone "attach2"}}
+	}	
+	{boarder}
+
+	{extender "structure_bone"
+		{hold "57" "58"}
+		{hold "59"}
+	}
+	{Volume "balcony1"
+		{thickness 10}	; 2026-12-03 owner "Fix set 126 and 127": F: like balcony2 of this house (own 10) [E], was none (own, read 0.0)
+		{Tags  "attach" "2"}
+		{able clear {visible 0}{bullet}{touch 1}{obstacle 0}}
+	}
+	{Volume "body1"
+		{Tags  "body"}
+		{Thickness 50}
+		{able {visible 0}{holed}{obstacle 0}}
+	}
+	{Volume "floor1"
+		{Tags  "fire"}
+		{Thickness 10}
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "floor2"
+		{Tags  "fire"}
+		{Thickness 10}
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "hole1"
+		{Tags  "attach" "1"}
+		{able clear {hole}{touch 1}}
+	}
+	{Volume "railing1"
+		{Tags  "fire"}
+		{Thickness 2}
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "railing2"
+		{Tags  "fire"}
+		{Thickness 2}
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "railing3"
+		{Tags  "fire"}
+		{Thickness 2}
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "window1"
+		{Tags  "fire"}
+		{Thickness 0.2}
+		{able {visible 0}{window}}
+	}
+}

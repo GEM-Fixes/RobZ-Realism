@@ -1,0 +1,42 @@
+; 2026-12-03 owner "Fix set 126 and 127": copy of the base game def (Men of War Assault Squad 2 resource/entity paks, same path), it had no mod copy;
+; only the dated lines differ from the base game text
+{game_entity
+	(include "/properties/railway_part.inc")
+	{Extension "railroad5bridge_broken.mdl"}
+	{props "big" "steel" "parts" "construction" "no_destroyed_stamp"}
+;	("armor_disable_damage_acc")
+	{extender "structure_bone"	
+		{hold "01"}		
+	}
+	{Volume "tie0"
+		{thickness 10}	; 2026-12-03 owner "Fix set 126 and 127": F: steel beam or gate plate 10 mm [E], was none (own, read 0.0)
+		{able {obstacle 0}}
+	}
+	{Volume "tie1"
+		{thickness 10}	; 2026-12-03 owner "Fix set 126 and 127": F: steel beam or gate plate 10 mm [E], was none (own, read 0.0)
+		{able {obstacle 0}}
+	}
+	{Volume "rail_x"
+		{able clear {obstacle 0}}
+	}
+	{Volume "tie2"
+		{thickness 10}	; 2026-12-03 owner "Fix set 126 and 127": F: steel beam or gate plate 10 mm [E], was none (own, read 0.0)
+		{able {obstacle 0}}
+	}
+	{Volume "tie3"
+		{thickness 10}	; 2026-12-03 owner "Fix set 126 and 127": F: steel beam or gate plate 10 mm [E], was none (own, read 0.0)
+		{able {obstacle 0}}
+	}
+	{Extender "land_patch"
+		{AlignEnabled 0}
+		{AlignStacked 0}
+		{AlignVolumes 1}
+	}
+	{extender "railway"
+		{LinkPoint -131.23 -0.5}
+		{LinkPoint 130.03 -0.5}
+		{path 0 1}
+	}
+	{obstacleID "stuff"}
+	{NoCastShadows}
+}

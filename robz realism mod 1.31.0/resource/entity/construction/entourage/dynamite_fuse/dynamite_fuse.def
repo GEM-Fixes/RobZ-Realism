@@ -1,0 +1,13 @@
+; 2026-12-03 owner "Fix set 126 and 127": copy of the base game def (Men of War Assault Squad 2 resource/entity paks, same path), it had no mod copy;
+; only the dated lines differ from the base game text
+{game_entity
+	(include "/properties/construction.inc")
+	{Extension "dynamite_fuse.mdl"}
+	{props "steel"}
+	{Volume "dynamite_activate"
+		{thickness 0.01}	; 2026-12-03 owner "Fix set 126 and 127": F: helper volume, lets bullets through [E], was none (own, read 0.0)
+		{tags "body"}
+		{able {touch}}
+	}
+	{lodclass "decor_small"}
+}

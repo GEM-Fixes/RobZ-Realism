@@ -1,0 +1,69 @@
+; 2026-12-03 owner "Fix set 126 and 127": copy of the base game def (Men of War Assault Squad 2 resource/entity paks, same path), it had no mod copy;
+; only the dated lines differ from the base game text
+{game_entity
+	(include "/properties/building.inc")
+	{Extension "sv_f2c2_b2.mdl"}
+	{props "cornered" "concrete" "parts" "construction" "wall" "no_destroyed_stamp" "windowed" "burning"}
+	("armor_heavy" args 0.7)
+	{mass 50000}
+	
+	{boarder}
+	{placer
+		{place "1" {attach  squat_lie} 	{linkbone "attach1"}}
+		{place "2" {attach  squat_lie} 	{linkbone "attach2"}}
+	}
+
+	{extender "structure_bone"	
+		{hold "01" "02"}
+	}
+
+	{Volume "body01"
+		{Tags  "body"}
+		{Thickness 31.3}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was {Thickness 100}
+		{able {visible 0}{holed}{obstacle 0}}
+	}
+	{Volume "body02"
+		{Tags  "body"}
+		{Thickness 30.2}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was {Thickness 100}
+		{able {visible 0}{holed}{obstacle 0}}
+	}
+	{Volume "body03"
+		{Tags  "fire"}
+		{Thickness 14}	; 2026-12-03 owner "Fix set 126 and 127": G: half-brick wall equivalent 0.2 m x0.07 [E], was {Thickness 5}
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "body04"
+		{Tags  "fire"}
+		{Thickness 14}	; 2026-12-03 owner "Fix set 126 and 127": G: half-brick wall equivalent 0.2 m x0.07 [E], was {Thickness 5}
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "body05"
+		{Tags  "fire"}
+		{Thickness 14}	; 2026-12-03 owner "Fix set 126 and 127": G: half-brick wall equivalent 0.2 m x0.07 [E], was {Thickness 5}
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "body06"
+		{Tags  "fire"}
+		{Thickness 14}	; 2026-12-03 owner "Fix set 126 and 127": G: half-brick wall equivalent 0.2 m x0.07 [E], was {Thickness 5}
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "hole1"
+		{Tags  "attach" "1"}
+		{able clear {hole}{touch 1}}
+	}
+	{Volume "hole2"
+		{Tags  "attach" "2"}
+		{able clear {hole}{touch 1}}
+	}
+	{Volume "window1"
+		{Tags  "fire"}
+		{Thickness 0.2}
+		{able {visible 0}{window}}
+	}
+	{Volume "window2"
+		{Tags  "fire"}
+		{Thickness 0.2}
+		{able {visible 0}{window}}
+	}
+	{armor {setting "body" {ray_cast_thickness 0}}}	; 2026-12-03 owner "Fix set 126 and 127": ray cast off for area body, so the own volume figures are read [E], was ray cast on
+}

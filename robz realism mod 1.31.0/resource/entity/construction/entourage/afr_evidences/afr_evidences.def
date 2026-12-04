@@ -1,0 +1,17 @@
+; 2026-12-03 owner "Fix set 126 and 127": copy of the base game def (Men of War Assault Squad 2 resource/entity paks, same path), it had no mod copy;
+; only the dated lines differ from the base game text
+{game_entity
+    (include "/properties/construction.inc")
+	{Extension "afr_evidences.mdl"}
+              {ObstacleId "construction"}
+	("armor_use_volume_thickness")
+	{props "concrete" "parts" "construction"  "small"  "no_destroyed_stamp" "burning"}
+	{Volume "body2"
+		{thickness 10}	; 2026-12-03 owner "Fix set 126 and 127": F: like body of this object (own 10) [E], was none (own(body), read 0.0)
+		{Tags  "body" "fire"}	              
+	}
+	{Volume "body"
+		{Thickness 10}
+		{Tags  "body"}	
+	}
+}

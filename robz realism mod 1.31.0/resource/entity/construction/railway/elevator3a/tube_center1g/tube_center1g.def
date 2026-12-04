@@ -1,0 +1,20 @@
+; 2026-12-03 owner "Fix set 126 and 127": copy of the base game def (Men of War Assault Squad 2 resource/entity paks, same path), it had no mod copy;
+; only the dated lines differ from the base game text
+{game_entity
+	(include "/properties/construction.inc")
+	("armor_medium" args 1)
+	{Extension "tube_center1g.mdl"}
+	{props "steel" "parts" "cornered" "construction" "no_destroyed_stamp"}
+	{Volume "body"
+		{Tags  "body"}
+		{Thickness 6}	; 2026-12-03 owner "Fix set 126 and 127": B: tank or silo shell 5-8 mm [E], was {Thickness 30}
+		{able {visible 0}{touch 0}{obstacle 0}}
+	}
+	{Volume "body1"
+		{Tags  "body"}
+		{Thickness 6}	; 2026-12-03 owner "Fix set 126 and 127": B: tank or silo shell 5-8 mm [E], was {Thickness 30}
+		{able {visible 0}{touch 0}{obstacle 0}}
+	}
+	{lodclass "decor_medium"}
+	{armor {setting "body" {ray_cast_thickness 0}}}	; 2026-12-03 owner "Fix set 126 and 127": ray cast off for area body, so the own volume figures are read [E], was ray cast on
+}

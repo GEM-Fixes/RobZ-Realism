@@ -1,0 +1,37 @@
+; 2026-12-03 owner "Fix set 126 and 127": copy of the base game def (Men of War Assault Squad 2 resource/entity paks, same path), it had no mod copy;
+; only the dated lines differ from the base game text
+{game_entity
+	(include "/properties/building.inc")
+	{Extension "117a_f1c3.mdl"}
+	{props "cornered" "concrete" "parts" "construction" "windowed" "wall" "burning"}
+	("armor_heavy" args 1.5)
+
+	{mass 50000}
+
+	{Volume "body04"
+		{Tags  "body" "fire"}
+		{Thickness 14}	; 2026-12-03 owner "Fix set 126 and 127": G: half-brick wall equivalent 0.2 m x0.07 [E], was {Thickness 10}
+		{able {visible 1}}
+	}
+	{Volume "body03"
+		{Tags  "body"}
+		{Thickness 13.8}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was {Thickness 50}
+		{able {visible 1}}
+	}
+	{Volume "body02"
+		{Tags  "body"}
+		{Thickness 27.6}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was {Thickness 50}
+		{able {visible 0}}
+	}
+	{Volume "body01"
+		{Tags  "body"}
+		{Thickness 27.6}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was {Thickness 50}
+		{able {visible 1}}
+	}
+	{Volume "body"
+		{Tags  "body"}
+		{Thickness 27.6}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was {Thickness 50}
+		{able {visible 1}}
+	}
+	{armor {setting "body" {ray_cast_thickness 0}}}	; 2026-12-03 owner "Fix set 126 and 127": ray cast off for area body, so the own volume figures are read [E], was ray cast on
+}

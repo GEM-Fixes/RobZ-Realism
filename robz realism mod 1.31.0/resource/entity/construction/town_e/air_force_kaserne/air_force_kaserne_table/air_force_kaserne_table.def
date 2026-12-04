@@ -1,0 +1,18 @@
+; 2026-12-03 owner "Fix set 126 and 127": copy of the base game def (Men of War Assault Squad 2 resource/entity paks, same path), it had no mod copy;
+; only the dated lines differ from the base game text
+{game_entity
+	(include "/properties/construction.inc")
+	{Extension "air_force_kaserne_table.mdl"}
+	{props "wood" "shed" "no_destroyed_stamp" "parts" "construction" "cornered"}
+	("armor_heavy" args 0.8)
+	{extender "structure_bone"	
+		{hold "1"}		
+	}
+	{Volume "bed1"
+		{Tags  "body"}
+		{Thickness 20}
+		{able {obstacle 0}}
+	}
+	{lodclass "decor_small"}
+	{volume "table" {thickness 2}}	; 2026-12-03 owner "Fix set 126 and 127": F: boards 20-50 mm x0.015 x2 [E], was none (own, read 0.0)
+}

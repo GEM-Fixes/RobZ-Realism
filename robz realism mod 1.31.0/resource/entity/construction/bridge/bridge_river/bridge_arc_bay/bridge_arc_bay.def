@@ -1,0 +1,93 @@
+; 2026-12-03 owner "Fix set 126 and 127": copy of the base game def (Men of War Assault Squad 2 resource/entity paks, same path), it had no mod copy;
+; only the dated lines differ from the base game text
+{game_entity
+	(include "/properties/bridge.inc")
+	{Extension "bridge_arc_bay.mdl"}
+	{props "parts" "construction""cornered" "no_destroyed_stamp" "steel"}
+	("armor_disable_damage_acc")
+	{obstacleid "unbreakable"}
+	{extender "structure_bone"	
+		{hold "1"}		
+	}
+	{Volume "body10"
+		{Tags  "body"}
+		{thickness 10}	; 2026-12-03 owner "Fix set 126 and 127": B: structural girder or frame, web 10-16 mm mild steel x0.64 [E], was {thickness 10}
+		{able {visible 0} {obstacle 0}}
+	}
+	{Volume "body11"
+		{Tags  "body"}
+		{thickness 10}	; 2026-12-03 owner "Fix set 126 and 127": B: structural girder or frame, web 10-16 mm mild steel x0.64 [E], was {thickness 10}
+		{able {visible 0} {obstacle 0}}
+	}
+	{Volume "body12"
+		{Tags  "body"}
+		{thickness 10}	; 2026-12-03 owner "Fix set 126 and 127": B: structural girder or frame, web 10-16 mm mild steel x0.64 [E], was {thickness 10}
+		{able {visible 0} {obstacle 0}}
+	}
+	{Volume "body13"
+		{Tags  "body"}
+		{thickness 10}	; 2026-12-03 owner "Fix set 126 and 127": B: structural girder or frame, web 10-16 mm mild steel x0.64 [E], was {thickness 10}
+		{able {visible 0} {obstacle 0}}
+	}
+	{Volume "body14"
+		{Tags  "body"}
+		{thickness 10}	; 2026-12-03 owner "Fix set 126 and 127": B: structural girder or frame, web 10-16 mm mild steel x0.64 [E], was {thickness 10}
+		{able {visible 0} {obstacle 0}}
+	}
+	{Volume "body15"
+		{Tags  "body"}
+		{Thickness 10}
+		{able {visible 0}{bullet 0}}
+	}
+	{Volume "body16"
+		{Tags  "body"}
+		{Thickness 10}
+		{able {visible 0}{bullet 0}}
+	}
+	{Volume "body1"
+		{Tags  "body"}
+		{thickness 10}	; 2026-12-03 owner "Fix set 126 and 127": B: structural girder or frame, web 10-16 mm mild steel x0.64 [E], was {thickness 10}
+		{able {visible 0} {obstacle 0}}
+	}
+	{Volume "body2"
+		{Tags  "body"}
+		{thickness 10}	; 2026-12-03 owner "Fix set 126 and 127": B: structural girder or frame, web 10-16 mm mild steel x0.64 [E], was {thickness 10}
+		{able {visible 0} {obstacle 0}}
+	}
+	{Volume "body3"
+		{Tags  "body"}
+		{thickness 10}	; 2026-12-03 owner "Fix set 126 and 127": B: structural girder or frame, web 10-16 mm mild steel x0.64 [E], was {thickness 10}
+		{able {visible 0} {obstacle 0}}
+	}
+	{Volume "body4"
+		{Tags  "body"}
+		{thickness 10}	; 2026-12-03 owner "Fix set 126 and 127": B: structural girder or frame, web 10-16 mm mild steel x0.64 [E], was {thickness 10}
+		{able {visible 0} {obstacle 0}}
+	}
+	{Volume "body5"
+		{Tags  "body"}
+		{thickness 10}	; 2026-12-03 owner "Fix set 126 and 127": B: structural girder or frame, web 10-16 mm mild steel x0.64 [E], was {thickness 10}
+		{able {visible 0} {obstacle 0}}
+	}
+	{Volume "body6"
+		{Tags  "body"}
+		{thickness 10}	; 2026-12-03 owner "Fix set 126 and 127": B: structural girder or frame, web 10-16 mm mild steel x0.64 [E], was {thickness 10}
+		{able {visible 0} {obstacle 0}}
+	}
+	{Volume "body7"
+		{Tags  "body"}
+		{thickness 10}	; 2026-12-03 owner "Fix set 126 and 127": B: structural girder or frame, web 10-16 mm mild steel x0.64 [E], was {thickness 10}
+		{able {visible 0} {obstacle 0}}
+	}
+	{Volume "body8"
+		{Tags  "body"}
+		{thickness 10}	; 2026-12-03 owner "Fix set 126 and 127": B: structural girder or frame, web 10-16 mm mild steel x0.64 [E], was {thickness 10}
+		{able {visible 0} {obstacle 0}}
+	}
+	{Volume "body9"
+		{Tags  "body"}
+		{thickness 10}	; 2026-12-03 owner "Fix set 126 and 127": B: structural girder or frame, web 10-16 mm mild steel x0.64 [E], was {thickness 10}
+		{able {visible 0} {obstacle 0}}
+	}
+	{armor {setting "body" {ray_cast_thickness 0}}}	; 2026-12-03 owner "Fix set 126 and 127": ray cast off for area body, so the own volume figures are read [E], was ray cast on
+}

@@ -1,0 +1,11 @@
+; 2026-12-03 owner "Fix set 126 and 127": copy of the base game def (Men of War Assault Squad 2 resource/entity paks, same path), it had no mod copy;
+; only the dated lines differ from the base game text
+{game_entity
+	(include "/properties/building.inc")
+	{props "concrete"}
+	{obstacleid "unbreakable"}
+	{Extension "dot_trench_wall01.mdl"}
+	{Volume "wall1"
+		{material "ground"}	; 2026-12-03 owner "Fix set 126 and 127": trench wall is earth, the new wall* class line ray casts it, as ground it reads path x0.02 [E], was none (ray:body, read 93.2)
+	}
+}

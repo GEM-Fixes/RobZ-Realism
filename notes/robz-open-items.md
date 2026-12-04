@@ -5600,6 +5600,32 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                     copy: props hedge_bump and construction, collider construction, TerrainType
                     no_pass. Models, mesh and volume files were already the same. Originals in
                     E:/arsenal-tmp/wave23/shred/. Test [T]: vehicles and men against a bur piece.
+            RESULT sweepfix, wave 23 second round, Set 127 (checked 23:01; 371 new def copies of base game
+                  defs at the same paths + 1 class line; CRLF, braces balance, 1930 dated lines, no
+                  apostrophes; not run [T]). Records E:/arsenal-tmp/wave23/sweepfix.records.md, list
+                  sweepfix/written.txt, originals sweepfix/orig/.
+                  - Copied per group (in wrong.tsv / copied): B 163/163, G 51/51, D 34/29, D2 4/4,
+                    F 82/81, W 29/29, FW 23/5, FR 9/9, C 3/3, A 1/1, E 1/1, F2 22/4.
+                    Skipped: dot_trench_bunker01 (bunker name).
+                  - construction_generic.inc: volumes wall* added to the armor_construction body
+                    area (base game objects only). Monastery broken walls and fences 0 -> 23-74 mm;
+                    rstag_main walls 0 -> 138 / 69; fountain_part3 30 -> 48; wall_kolumn 50 -> 56.
+                    dot_trench_wall01-04 material ground, 22-27 mm.
+                  - Biggest changes (mm): ue_concrete 1387 -> 42; ship_part2 1237 -> 12;
+                    bridge_rw_part1-3 1181 -> 10; coil_box1 966 -> 6; water_tankage 897 -> 6;
+                    tradevan_dead2 880 -> 3; tramway_b 829 -> 3; cargo_steel, cargo_explosive
+                    826 -> 3; cooling_tower 821 -> 6. Rocks (rock08, r_side_piece1-7,
+                    stone_landslip) 0 -> 1000.
+                  - Kept on purpose: solid blocks (damb, brb_river01, canal_wall1_c3, border_corner,
+                    border_wall, siegessaule2 body20 318); the 22 F2 fire and smoke helpers; house
+                    106 roof planes and ferry_winch 7; trailer thresholds 300; 43 own figures capped
+                    at 100 (cs01_main, rstag_main towers); stronghold_tower001-004 140.
+                  - Assumed [I]: tank wreck figures from the living tank defs per side; m4a3vc
+                    wreck on the m4a4_firefly hull; wreck models face like the living tanks.
+                  - Later: addition_corner1 lamp named wall* reads 22 mm; the 43 capped figures.
+                  - Tests: rifle and MG through barrels, pipes, containers; pz4_dead front stops a
+                    light AT gun, side does not; monastery walls stop rifles; no Incorrect
+                    thickness lines for the fixed volumes (the F2 helpers still log them).
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat

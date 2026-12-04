@@ -1,0 +1,14 @@
+; 2026-12-03 owner "Fix set 126 and 127": copy of the base game def (Men of War Assault Squad 2 resource/entity paks, same path), it had no mod copy;
+; only the dated lines differ from the base game text
+{game_entity
+	(include "/properties/building.inc")
+	{Extension "stairs_ol.mdl"}
+	{props "small" "steel" "parts" "construction" "no_destroyed_stamp"}
+	{ObstacleId "construction"}
+	{Volume "body"
+		{Tags  "body"}
+		{Thickness 5}	; 2026-12-03 owner "Fix set 126 and 127": B: hollow tube or sheet frame [E], was {Thickness 50}
+		{able {visible 0}}
+	}
+	{armor {setting "body" {ray_cast_thickness 0}}}	; 2026-12-03 owner "Fix set 126 and 127": ray cast off for area body, so the own volume figures are read [E], was ray cast on
+}

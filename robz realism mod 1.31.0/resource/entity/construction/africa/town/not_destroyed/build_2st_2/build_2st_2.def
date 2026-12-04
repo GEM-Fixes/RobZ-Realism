@@ -1,0 +1,133 @@
+; 2026-12-03 owner "Fix set 126 and 127": copy of the base game def (Men of War Assault Squad 2 resource/entity paks, same path), it had no mod copy;
+; only the dated lines differ from the base game text
+{game_entity
+	(include "/properties/building.inc")
+	{props "concrete" "construction" "gate"}
+	("armor_medium" args 0.7)
+
+	{Extension "build_2st_2.mdl"}
+	{Volume "body01"
+		{Thickness 31.3}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was {Thickness 20}
+		{able {visible 0}{obstacle 0}{holed}}
+	}
+	{Volume "body02"
+		{Thickness 31.3}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was {Thickness 20}
+		{able {visible 1}{holed}}
+	}
+	{Volume "body03"
+		{Thickness 31.3}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was {Thickness 20}
+		{able {visible 1}}
+	}
+	{Volume "body04"
+		{Thickness 31.3}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was {Thickness 20}
+		{able {visible 1}{holed}}
+	}
+	{Volume "body05"
+		{Thickness 16}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was {Thickness 20}
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "body06"
+		{Thickness 15.7}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was {Thickness 20}
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "body07"
+		{Thickness 24.6}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was {Thickness 20}
+		{able {visible 1}}
+	}
+	{Volume "body08"
+		{Thickness 24.6}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was {Thickness 20}
+		{able {visible 1}}
+	}
+	{Volume "body09"
+		{Thickness 100}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now, capped at 100 (the sweep limit for an own figure; would be 121.4) [E], was {Thickness 20}
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "body10"
+		{Thickness 35.5}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was {Thickness 20}
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "body11"
+		{Thickness 7.3}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was {Thickness 20}
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "body12"
+		{Thickness 14}	; 2026-12-03 owner "Fix set 126 and 127": G: half-brick wall equivalent 0.2 m x0.07 [E], was {Thickness 20}
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "body13"
+		{Thickness 8.7}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was {Thickness 20}
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "body14"
+		{Thickness 9.1}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was {Thickness 20}
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "body15"
+		{Thickness 8.6}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was {Thickness 20}
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "door"
+		{Thickness 4.7}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was {Thickness 5}
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "hole01"
+		{able clear {hole}}
+	}
+	{Volume "hole02"
+		{able clear {hole}}
+	}
+	{Volume "hole03"
+		{able clear {hole}}
+	}
+	{Volume "hole04"
+		{able clear {hole}}
+	}
+	{Volume "hole05"
+		{able clear {hole}}
+	}
+	{Volume "hole06"
+		{able clear {hole}}
+	}
+	{Volume "hole07"
+		{able clear {hole}}
+	}
+	{Volume "hole08"
+		{able clear {hole}}
+	}
+	{Volume "window01"
+		{Thickness 1}
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "window02"
+		{Thickness 1}
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "window03"
+		{Thickness 1}
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "window04"
+		{Thickness 1}
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "window05"
+		{Thickness 1}
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "window06"
+		{Thickness 1}
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "window07"
+		{Thickness 1}
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "window08"
+		{Thickness 1}
+		{able {visible 0}{obstacle 0}}
+	}
+	{Extender "land_patch"
+		{TerrainType "road" "bridge"}
+	}
+	{armor {setting "body" {ray_cast_thickness 0}}}	; 2026-12-03 owner "Fix set 126 and 127": ray cast off for area body, so the own volume figures are read [E], was ray cast on
+}

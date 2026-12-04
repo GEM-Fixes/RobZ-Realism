@@ -1,0 +1,32 @@
+; 2026-12-03 owner "Fix set 126 and 127": copy of the base game def (Men of War Assault Squad 2 resource/entity paks, same path), it had no mod copy;
+; only the dated lines differ from the base game text
+{game_entity
+	(include "/properties/construction.inc")
+	{props "cornered" "concrete" "construction" "small" "gate" "parts" "steel" "no_destroyed_stamp"}
+	{ObstacleId "construction"}
+	("armor_medium" args 1.5)
+
+	{Extension "lock_gate.mdl"}
+	{Volume "body1"
+		{Tags  "body"}
+		{Thickness 20}	; 2026-12-03 owner "Fix set 126 and 127": B: dock lock gate, plate 20-30 mm on ribs [E], was {Thickness 40}
+	}
+	{Volume "body"
+		{Tags  "body"}
+		{Thickness 20}	; 2026-12-03 owner "Fix set 126 and 127": B: dock lock gate, plate 20-30 mm on ribs [E], was {Thickness 40}
+	}
+	{Volume "doorleft_open"
+		{Tags  "body"}
+		{Thickness 20}	; 2026-12-03 owner "Fix set 126 and 127": B: dock lock gate, plate 20-30 mm on ribs [E], was {Thickness 35}
+	}
+	{Volume "doorright_open"
+		{Tags  "body"}
+		{Thickness 20}	; 2026-12-03 owner "Fix set 126 and 127": B: dock lock gate, plate 20-30 mm on ribs [E], was {Thickness 35}
+	}
+	{Volume "switch"
+		{Tags  "body" "door_lock"}
+		{Thickness 17}
+;		{able {touch}}
+	}
+	{armor {setting "body" {ray_cast_thickness 0}}}	; 2026-12-03 owner "Fix set 126 and 127": ray cast off for area body, so the own volume figures are read [E], was ray cast on
+}

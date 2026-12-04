@@ -1,0 +1,16 @@
+; 2026-12-03 owner "Fix set 126 and 127": copy of the base game def (Men of War Assault Squad 2 resource/entity paks, same path), it had no mod copy;
+; only the dated lines differ from the base game text
+{game_entity
+	(include "/properties/building.inc")
+	{props "cornered" "concrete" "parts" "construction" "wall"}
+	("armor_medium" args 0.7)
+	{mass 2000}
+
+	{Extension "af_houseruin_01.mdl"}
+	{Volume "body"
+		{Tags  "body"}
+		{Thickness 42}	; 2026-12-03 owner "Fix set 126 and 127": D: wall 0.6 m concrete or brick x0.07 [E], was {Thickness 5}
+		{able {visible 1}}
+	}
+	{armor {setting "body" {ray_cast_thickness 0}}}	; 2026-12-03 owner "Fix set 126 and 127": ray cast off for area body, so the own volume figures are read [E], was ray cast on
+}

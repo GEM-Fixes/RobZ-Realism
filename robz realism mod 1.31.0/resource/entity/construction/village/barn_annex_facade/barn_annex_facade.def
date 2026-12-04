@@ -1,0 +1,52 @@
+; 2026-12-03 owner "Fix set 126 and 127": copy of the base game def (Men of War Assault Squad 2 resource/entity paks, same path), it had no mod copy;
+; only the dated lines differ from the base game text
+{game_entity
+	(include "/properties/construction.inc")
+	{props "cornered" "parts" "small" "concrete" "construction" "burning"}	
+	("armor_house_concrete_light")
+	{Extension "barn_annex_facade.mdl"}
+	{obstacleID "small_building"}
+
+	{Volume "body7_vol01"
+		{thickness 14}	; 2026-12-03 owner "Fix set 126 and 127": G: half-brick wall equivalent 0.2 m x0.07 [E], was {thickness 50}
+		{tags "body" "fire"}
+		{able {obstacle 1} {bullet 1}} 
+	}
+	{Volume "body6_vol01"
+		{thickness 16.4}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was {thickness 50}
+		{tags "body"}
+		{able {obstacle 1} {bullet 1}} 
+	}
+	{Volume "body5_vol01"
+		{thickness 50}
+		{tags "body"}
+		{able {obstacle 1} {bullet 1}} 
+	}
+	{Volume "body2_vol01"
+		{thickness 16.4}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was {thickness 50}
+		{tags "body"}
+		{able {obstacle 1} {bullet 1}} 
+	}
+	{Volume "body1_vol01"
+		{thickness 16.4}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was {thickness 50}
+		{tags "body"}
+		{able {obstacle 1} {bullet 1}} 
+	}
+	{Volume "body1_vol02"
+		{thickness 55}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was {thickness 50}
+		{tags "body" "fire"}
+		{able {obstacle 1} {bullet 1}{visible 0}} 
+	}
+	{Volume "body3_vol01"
+		{thickness 16.4}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was {thickness 50}
+		{tags "body"}
+		{able {obstacle 1} {bullet 1}} 
+	}
+	{Volume "body4_vol01"
+		{thickness 54.5}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was {thickness 50}
+		{tags "body" "fire"}
+		{able {obstacle 1} {bullet 1}} 
+	}
+	{armor {setting "body" {ray_cast_thickness 0}}}	; 2026-12-03 owner "Fix set 126 and 127": ray cast off for area body, so the own volume figures are read [E], was ray cast on
+	{volume "body3_vol02" {thickness 16.4}}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was none (ray:body, read 16.4)
+}

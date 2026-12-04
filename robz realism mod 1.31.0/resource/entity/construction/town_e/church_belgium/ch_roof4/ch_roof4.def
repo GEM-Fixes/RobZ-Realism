@@ -1,0 +1,40 @@
+; 2026-12-03 owner "Fix set 126 and 127": copy of the base game def (Men of War Assault Squad 2 resource/entity paks, same path), it had no mod copy;
+; only the dated lines differ from the base game text
+{game_entity
+	(include "/properties/building.inc")
+	{Extension "ch_roof4.mdl"}
+	{props "cornered" "concrete" "parts" "construction" "wall" "burning"}
+	("armor_heavy" args 0.8)
+
+	{Volume "body1"
+		{Tags  "body"}
+		{Thickness 50}
+		{able {visible 0}{holed}{obstacle 0}}
+	}
+	{Volume "body2"
+		{Tags  "body"}
+		{Thickness 50}
+		{able {visible 0}{holed}{obstacle 0}}
+	}
+	{Volume "roof1"
+		{Tags  "body" "fire"}
+		{Thickness 15}	; 2026-12-03 owner "Fix set 126 and 127": D: roof slab 0.2 m x0.07 [E], was {Thickness 20}
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "roof2"
+		{Tags  "body" "fire"}
+		{Thickness 6.9}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area roof ray cast is off now [E], was {Thickness 20}
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "roof3"
+		{Tags  "body" "fire"}
+		{Thickness 6.9}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area roof ray cast is off now [E], was {Thickness 20}
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "roof4"
+		{Tags  "body" "fire"}
+		{Thickness 6.9}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area roof ray cast is off now [E], was {Thickness 20}
+		{able {visible 0}{obstacle 0}}
+	}
+	{armor {setting "roof" {ray_cast_thickness 0}}}	; 2026-12-03 owner "Fix set 126 and 127": ray cast off for area roof, so the own volume figures are read [E], was ray cast on
+}

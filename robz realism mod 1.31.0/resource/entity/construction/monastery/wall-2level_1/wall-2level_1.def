@@ -1,0 +1,21 @@
+; 2026-12-03 owner "Fix set 126 and 127": copy of the base game def (Men of War Assault Squad 2 resource/entity paks, same path), it had no mod copy;
+; only the dated lines differ from the base game text
+{game_entity
+	(include "/properties/construction.inc")
+	{Extension "wall-2level_1.mdl"}
+	{obstacleID "small_building"}
+	{props "cornered" "concrete" "parts" "construction" "wall"}
+	("armor_heavy" args 0.8)
+
+	{Volume "wall1"
+		{Tags  "body"}
+		{Thickness 50}	; 2026-12-03 owner "Fix set 126 and 127": keeps its own 50: the new wall* class line would ray cast it (29 mm) [E], was {Thickness 50}
+		{able {obstacle 0}}
+	}
+	{Volume "wall2"
+		{Tags  "body"}
+		{Thickness 50}	; 2026-12-03 owner "Fix set 126 and 127": keeps its own 50: the new wall* class line would ray cast it (30 mm) [E], was {Thickness 50}
+		{able {obstacle 0}}
+	}
+	{armor {setting "body" {ray_cast_thickness 0}}}	; 2026-12-03 owner "Fix set 126 and 127": ray cast off for area body, so the own volume figures are read [E], was ray cast on
+}

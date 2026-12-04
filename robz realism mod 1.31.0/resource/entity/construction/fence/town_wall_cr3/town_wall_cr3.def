@@ -1,0 +1,23 @@
+; 2026-12-03 owner "Fix set 126 and 127": copy of the base game def (Men of War Assault Squad 2 resource/entity paks, same path), it had no mod copy;
+; only the dated lines differ from the base game text
+{game_entity
+	(include "/properties/building.inc")
+	{props "small" "concrete" "parts" "construction"}	
+	{Extension "town_wall_cr3.mdl"}
+	("armor_use_volume_thickness")
+
+	{Volume "town_wall_cr3_1"
+		{thickness 20}
+		{tags "body"}
+	}
+	{Volume "town_wall_cr3_2"
+		{thickness 20}
+		{tags "body"}
+	}
+	{Volume "town_wall_cr3_3"
+		{thickness 20}
+		{tags "body"}
+	}
+	{lodclass "decor_medium"}
+	{volume "town_wall_cr3_1vol" {thickness 20}}	; 2026-12-03 owner "Fix set 126 and 127": F: like the other pieces of this wall (own 20) [E], was none (own, read 0.0)
+}

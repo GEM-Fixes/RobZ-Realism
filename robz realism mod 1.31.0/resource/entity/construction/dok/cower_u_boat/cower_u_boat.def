@@ -1,0 +1,20 @@
+; 2026-12-03 owner "Fix set 126 and 127": copy of the base game def (Men of War Assault Squad 2 resource/entity paks, same path), it had no mod copy;
+; only the dated lines differ from the base game text
+{game_entity
+	(include "/properties/construction.inc")
+	{props "cornered" "concrete" "construction" "gate"}
+	{ObstacleId "construction"}
+	("armor_medium" args 1.5)
+
+	{Extension "cower_u_boat.mdl"}
+	{Volume "body"
+		{Tags  "body"}
+;		{able {obstacle 0}}
+	}
+	{Volume "switch"
+		{thickness 0.01} {material "misc"}	; 2026-12-03 owner "Fix set 126 and 127": F: helper volume, lets bullets through [E], was none (own, read 0.0)
+		{Tags  "body" "door_lock"}
+		{able {touch}}
+		{able {obstacle 0}}
+	}
+}

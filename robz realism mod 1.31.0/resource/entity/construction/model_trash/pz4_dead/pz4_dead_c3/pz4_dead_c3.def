@@ -1,0 +1,18 @@
+; 2026-12-03 owner "Fix set 126 and 127": copy of the base game def (Men of War Assault Squad 2 resource/entity paks, same path), it had no mod copy;
+; only the dated lines differ from the base game text
+{game_entity
+    (include "/properties/construction.inc")
+	{props "small" "steel" "parts" "construction" "no_destroyed_stamp"}
+	{Extension "pz4_dead_c3.mdl"}
+	{Volume "body11"
+		{Tags  "body"}
+		{Thickness 30}	; 2026-12-03 owner "Fix set 126 and 127": W: loose wreck part, mod pz4g.def hull side [H], was {Thickness 10}
+		{able {visible 1}}
+	}
+	{Volume "body12"
+		{Tags  "body"}
+		{Thickness 30}	; 2026-12-03 owner "Fix set 126 and 127": W: loose wreck part, mod pz4g.def hull side [H], was {Thickness 10}
+		{able {visible 1}}
+	}
+	{armor {setting "body" {ray_cast_thickness 0}}}	; 2026-12-03 owner "Fix set 126 and 127": ray cast off for area body, so the own volume figures are read [E], was ray cast on
+}

@@ -1,0 +1,85 @@
+; 2026-12-03 owner "Fix set 126 and 127": copy of the base game def (Men of War Assault Squad 2 resource/entity paks, same path), it had no mod copy;
+; only the dated lines differ from the base game text
+{game_entity
+	(include "/properties/building.inc")
+	{props "concrete"}
+	{obstacleid "building"}
+	{Extension "brb_broken01.mdl"}
+	{constrain zero}
+
+	{Volume "obj01"
+		{thickness 50}	; 2026-12-03 owner "Fix set 126 and 127": F: like the other obj pieces of this bridge (own 50) [E], was none (own, read 0.0)
+	}
+	{Volume "obj02"
+		{thickness 50}	; 2026-12-03 owner "Fix set 126 and 127": F: like the other obj pieces of this bridge (own 50) [E], was none (own, read 0.0)
+	}
+	{Volume "obj03"
+		{Thickness 50}
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "obj04"
+		{Thickness 50}
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "obj05"
+		{Thickness 50}
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "obj06"
+		{Thickness 50}
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "obj07"
+		{Thickness 50}
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "obj08"
+		{thickness 50}	; 2026-12-03 owner "Fix set 126 and 127": F: like the other obj pieces of this bridge (own 50) [E], was none (own, read 0.0)
+	}
+	{Volume "obj09"
+		{thickness 50}	; 2026-12-03 owner "Fix set 126 and 127": F: like the other obj pieces of this bridge (own 50) [E], was none (own, read 0.0)
+	}
+	{Volume "obj10"
+		{thickness 50}	; 2026-12-03 owner "Fix set 126 and 127": F: like the other obj pieces of this bridge (own 50) [E], was none (own, read 0.0)
+	}
+	{Volume "obj11"
+		{Thickness 50}
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "obj12"
+		{Thickness 50}
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "obj13"
+		{thickness 50}	; 2026-12-03 owner "Fix set 126 and 127": F: like the other obj pieces of this bridge (own 50) [E], was none (own, read 0.0)
+	}
+	{Volume "obj14"
+		{thickness 50}	; 2026-12-03 owner "Fix set 126 and 127": F: like the other obj pieces of this bridge (own 50) [E], was none (own, read 0.0)
+	}
+	{Volume "obj15"
+		{thickness 50}	; 2026-12-03 owner "Fix set 126 and 127": F: like the other obj pieces of this bridge (own 50) [E], was none (own, read 0.0)
+	}
+	{Volume "obj16"
+		{thickness 50}	; 2026-12-03 owner "Fix set 126 and 127": F: like the other obj pieces of this bridge (own 50) [E], was none (own, read 0.0)
+	}
+	{Volume "obj17"
+		{thickness 50}	; 2026-12-03 owner "Fix set 126 and 127": F: like the other obj pieces of this bridge (own 50) [E], was none (own, read 0.0)
+	}
+	{Volume "obj18"
+		{thickness 50}	; 2026-12-03 owner "Fix set 126 and 127": F: like the other obj pieces of this bridge (own 50) [E], was none (own, read 0.0)
+	}
+	{Volume "obj19"
+		{thickness 50}	; 2026-12-03 owner "Fix set 126 and 127": F: like the other obj pieces of this bridge (own 50) [E], was none (own, read 0.0)
+	}
+	{Volume "obj20"
+		{thickness 50}	; 2026-12-03 owner "Fix set 126 and 127": F: like the other obj pieces of this bridge (own 50) [E], was none (own, read 0.0)
+	}
+	{Volume "obj21"
+		{Thickness 50}
+		{able {visible 0}{obstacle 0}}
+	}
+	{Extender "land_patch"
+		{TerrainType "road" "bridge"}
+		{nonormals 1}
+	}
+}

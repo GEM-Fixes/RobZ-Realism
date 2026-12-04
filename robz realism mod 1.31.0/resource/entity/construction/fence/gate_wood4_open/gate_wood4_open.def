@@ -1,0 +1,31 @@
+; 2026-12-03 owner "Fix set 126 and 127": copy of the base game def (Men of War Assault Squad 2 resource/entity paks, same path), it had no mod copy;
+; only the dated lines differ from the base game text
+{game_entity
+	(include "/properties/construction.inc")
+	{props "cornered" "wood" "construction" "small" "gate" "parts" "burning" "break_on_burn" "no_destroyed_stamp"}
+	("armor_light" args 0.7)
+	{Extension "gate_wood4_open.mdl"}
+
+	{Volume "body1"
+		{thickness 15}
+		{tags "body" "fire"}
+	}
+	{Volume "body"
+		{thickness 15}
+		{tags "body" "fire"}
+	}
+	{Volume "doorleft_open"
+		{thickness 15}
+		{tags "body" "fire"}
+	}
+	{Volume "doorright_open"
+		{thickness 15}
+		{tags "body" "fire"}
+	}
+	{Volume "switch"
+		{thickness 0.01}	; 2026-12-03 owner "Fix set 126 and 127": F: helper volume, lets bullets through [E], was none (own, read 0.0)
+		{tags "door_lock"}
+		{able {touch}}
+	}
+	{lodclass "decor_medium"}
+}

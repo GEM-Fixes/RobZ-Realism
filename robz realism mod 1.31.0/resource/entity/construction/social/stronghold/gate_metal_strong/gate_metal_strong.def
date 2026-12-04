@@ -1,0 +1,30 @@
+; 2026-12-03 owner "Fix set 126 and 127": copy of the base game def (Men of War Assault Squad 2 resource/entity paks, same path), it had no mod copy;
+; only the dated lines differ from the base game text
+{game_entity
+	(include "/properties/construction.inc")
+	{Extension "gate_metal_strong.mdl"}
+	{props "construction" "steel" "gate"}
+	{obstacleID "small_building"}
+
+	{Volume "balka1"
+		{thickness 10}	; 2026-12-03 owner "Fix set 126 and 127": F: steel beam or gate plate 10 mm [E], was none (own, read 0.0)
+		{Tags  "body"}
+		{able {obstacle 0}}
+	}
+	{Volume "balka2"
+		{thickness 10}	; 2026-12-03 owner "Fix set 126 and 127": F: steel beam or gate plate 10 mm [E], was none (own, read 0.0)
+		{Tags  "body"}
+		{able {obstacle 0}}
+	}
+	{Volume "gate1"
+		{thickness 10}	; 2026-12-03 owner "Fix set 126 and 127": F: steel beam or gate plate 10 mm [E], was none (own, read 0.0)
+		{Tags  "body"}
+		{able {obstacle 0} {visible 0}}
+	}
+	{Volume "gate2"
+		{thickness 10}	; 2026-12-03 owner "Fix set 126 and 127": F: steel beam or gate plate 10 mm [E], was none (own, read 0.0)
+		{Tags  "body"}
+		{able {obstacle 0} {visible 0}}
+	}
+	{lodclass "decor_medium"}
+}

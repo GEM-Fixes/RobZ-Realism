@@ -1,0 +1,18 @@
+; 2026-12-03 owner "Fix set 126 and 127": copy of the base game def (Men of War Assault Squad 2 resource/entity paks, same path), it had no mod copy;
+; only the dated lines differ from the base game text
+{game_entity
+	(include "/properties/building.inc")
+	{Extension "air_force_hangar_roof2.mdl"}
+	{props "steel" "cornered" "parts" "construction" "wall" "no_destroyed_stamp"}
+	("armor_heavy" args 0.8)
+	{obstacleID "small_building"}
+	{extender "structure_bone"	
+		{hold "1"}		
+	}
+	{Volume "body"
+		{Tags  "body"}
+		{Thickness 3}	; 2026-12-03 owner "Fix set 126 and 127": B: corrugated roof sheet [E], was {Thickness 30}
+		{able {visible 0}}
+	}
+	{armor {setting "body" {ray_cast_thickness 0}}}	; 2026-12-03 owner "Fix set 126 and 127": ray cast off for area body, so the own volume figures are read [E], was ray cast on
+}

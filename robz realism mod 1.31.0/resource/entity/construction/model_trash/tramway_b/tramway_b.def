@@ -1,0 +1,29 @@
+; 2026-12-03 owner "Fix set 126 and 127": copy of the base game def (Men of War Assault Squad 2 resource/entity paks, same path), it had no mod copy;
+; only the dated lines differ from the base game text
+{game_entity
+	(include "/properties/construction.inc")
+	{Extension "tramway_b.mdl"}
+	{props "big" "steel" "parts" "construction" "no_destroyed_stamp"}
+	{ObstacleID "unbreakable"}
+	{collider "train"}
+	{simulation {able 1}}
+	{mass 20000}
+	{tag "destroyed"}
+
+	{Volume "body3"
+		{Tags  "body"}
+		{Thickness 3}	; 2026-12-03 owner "Fix set 126 and 127": W: soft-skin wreck, body sheet 1-3 mm [E], was {Thickness 20}
+		{able {touch 0}}
+	}
+	{Volume "body2"
+		{Tags  "body"}
+		{Thickness 3}	; 2026-12-03 owner "Fix set 126 and 127": W: soft-skin wreck, body sheet 1-3 mm [E], was {Thickness 20}
+		{able {touch 0}}
+	}
+	{Volume "body1"
+		{Tags  "body"}
+		{Thickness 3}	; 2026-12-03 owner "Fix set 126 and 127": W: soft-skin wreck, body sheet 1-3 mm [E], was {Thickness 20}
+		{able {touch 0}}
+	}
+	{armor {setting "body" {ray_cast_thickness 0}}}	; 2026-12-03 owner "Fix set 126 and 127": ray cast off for area body, so the own volume figures are read [E], was ray cast on
+}

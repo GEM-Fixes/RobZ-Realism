@@ -1,0 +1,50 @@
+; 2026-12-03 owner "Fix set 126 and 127": copy of the base game def (Men of War Assault Squad 2 resource/entity paks, same path), it had no mod copy;
+; only the dated lines differ from the base game text
+{game_entity
+	(include "/properties/building.inc")
+	{Extension "fc_int1_1.mdl"}
+	{props "cornered" "concrete" "parts" "construction" "wall" "burning" "no_destroyed_stamp"}
+	("armor_heavy" args 1.5)
+
+	{placer
+		{place "1" {attach  snipe_cover} 		{linkbone "attach1"}}
+	}	
+	{boarder}
+	{mass 15000}
+
+	{Volume "seat1"
+		{thickness 0.01} {material "misc"}	; 2026-12-03 owner "Fix set 126 and 127": F: helper volume, lets bullets through [E], was none (own, read 0.0)
+		{Tags  "attach" "1"}
+		{able clear {visible 0}{bullet}{touch 1}{obstacle 0}}
+	}
+	{Volume "floor2"
+		{Tags  "body" "fire"}
+		{Thickness 50}
+		{able {visible 0}}
+	}
+	{Volume "body4"
+		{Tags  "body"}
+		{Thickness 50}
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "body3"
+		{Tags  "body"}
+		{Thickness 50}
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "body2"
+		{Tags  "body"}
+		{Thickness 50}
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "body1"
+		{Tags  "body"}
+		{Thickness 50}
+		{able {visible 1}}
+	}
+	{Volume "floor1"
+		{Tags  "body" "fire"}
+		{Thickness 50}
+		{able {visible 0}{obstacle 0}}
+	}
+}

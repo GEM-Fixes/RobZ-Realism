@@ -1,0 +1,26 @@
+; 2026-12-03 owner "Fix set 126 and 127": copy of the base game def (Men of War Assault Squad 2 resource/entity paks, same path), it had no mod copy;
+; only the dated lines differ from the base game text
+{game_entity
+	(include "/properties/construction.inc")
+	{simulation {able 1}}
+	{collider "construction"}
+	{ObstacleId "unbreakable"}
+	{props "steel" "dead_vehicle" "big" "part"}
+	{Extension "pz_4g-dead.mdl"}
+	{Volume "body01"
+		{thickness 30 {front 80} {rear 20} {top 12}}	; 2026-12-03 owner "Fix set 126 and 127": W: mod pz4g.def hull [H], was {thickness 50}
+		{tags "body"}
+		{able {visible 1}}
+	}
+	{Volume "body02"
+		{thickness 30 {front 80} {rear 20} {top 12}}	; 2026-12-03 owner "Fix set 126 and 127": W: mod pz4g.def hull [H], was {thickness 50}
+		{tags "body"}
+		{able {visible 1}{obstacle 0}}
+	}
+	{Volume "body03"
+		{thickness 30 {front 50} {rear 30} {top 16}}	; 2026-12-03 owner "Fix set 126 and 127": W: mod pz4g.def turret [H], was {thickness 50}
+		{tags "body"}
+		{able {visible 1}{obstacle 0}}
+	}
+	{armor {setting "body" {ray_cast_thickness 0}}}	; 2026-12-03 owner "Fix set 126 and 127": ray cast off for area body, so the own volume figures are read [E], was ray cast on
+}

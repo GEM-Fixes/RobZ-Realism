@@ -1,0 +1,58 @@
+; 2026-12-03 owner "Fix set 126 and 127": copy of the base game def (Men of War Assault Squad 2 resource/entity paks, same path), it had no mod copy;
+; only the dated lines differ from the base game text
+{game_entity
+	(include "/properties/cannon.ext")
+	{Extension "trailer.mdl"}
+	{props "steel" "-vehicle" "-with_gun"}
+;	{able "-select"}
+	{mass 120000}
+	("armor_cannon" tur(5) t_thr(300) t_dur(300) s(5) b(5) w(5))	; 2026-12-03 owner "Fix set 126 and 127": E: a light trailer read 300 on every area; turret, shield, body and wheel areas now 5, sheet steel 3-5 mm [E]; t_thr and t_dur kept 300 (thresholds, not plate), was tur(300) s(300) b(300) w(300)
+	{Volume "body1"
+		{Tags  "body"}
+		{Thickness 4}
+		{able {visible 0}}
+	}
+	{Volume "body3"
+		{Tags  "body"}
+		{Tags "fire"}
+		{Thickness 4}
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "body"
+		{Tags  "body"}
+		{Tags "fire"}
+		{Thickness 4}
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "wheel"
+		{Tags  "body"}
+		{Tags "fire"}
+		{Thickness 4}
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "wheell1"
+		{Tags  "body"}
+		{Tags "fire"}
+		{Thickness 4}
+		{able {visible 1}}
+	}
+	{Volume "wheelr1"
+		{Tags  "body"}
+		{Tags "fire"}
+		{Thickness 4}
+		{able {visible 1}}
+	}
+	{Chassis "track"
+		("car_trace" fx("tracewheel05") step(0.07) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))
+		("loco_small")
+	}
+	{extender "cannon"
+		{move {workers clear} {obstacle "close"}}
+		{attack {workers clear} {obstacle "open"}}
+	}
+	{placer
+		{place "gunner" remove}
+		{place "commander" remove}
+	}
+	{volume "inventory" {thickness 0.01}}	; 2026-12-03 owner "Fix set 126 and 127": F: helper volume, lets bullets through [E], was none (own, read 0.0)
+}

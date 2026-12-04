@@ -1,0 +1,12 @@
+; 2026-12-03 owner "Fix set 126 and 127": copy of the base game def (Men of War Assault Squad 2 resource/entity paks, same path), it had no mod copy;
+; only the dated lines differ from the base game text
+{game_entity
+	{Extension "r_side_piece6.mdl"}
+	{collider "construction"}
+	{obstacleId "nothing"}
+	{props "concrete" "fence"}
+	{Volume "rock6"
+		{thickness 1000}	; 2026-12-03 owner "Fix set 126 and 127": FR: rock, like the other rocks (big_stone.inc own 1000) [E], was none (own, read 0.0)
+		{tags "body"}
+	}
+}

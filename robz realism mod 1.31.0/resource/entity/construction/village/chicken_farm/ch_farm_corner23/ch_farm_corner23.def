@@ -1,0 +1,49 @@
+; 2026-12-03 owner "Fix set 126 and 127": copy of the base game def (Men of War Assault Squad 2 resource/entity paks, same path), it had no mod copy;
+; only the dated lines differ from the base game text
+{game_entity
+	(include "/properties/building.inc")
+	{Extension "ch_farm_corner23.mdl"}
+	{props "cornered" "concrete" "parts" "construction" "wall" "burning" "no_destroyed_stamp"}
+	("armor_house_concrete")
+
+	{extender "structure_bone"
+		{hold "14"}
+		{hold "15"}
+	}
+
+	{Volume "beam1"
+		{Tags  "body" "fire"}
+		{Thickness 10}
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "beam"
+		{thickness 10}	; 2026-12-03 owner "Fix set 126 and 127": F: roof beam or post, like beam1 of the chicken farm corners (own 10) [E], was none (own, read 0.0)
+		{Tags  "body" "fire"}
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "body"
+		{Tags  "body"}
+		{Thickness 10}
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "roof1"
+		{Tags  "body" "fire"}
+		{Thickness 10}
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "roof"
+		{Tags  "body" "fire"}
+		{Thickness 10}
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "tube1"
+		{thickness 3}	; 2026-12-03 owner "Fix set 126 and 127": F: drain pipe, sheet [E], was none (own, read 0.0)
+		{Tags  "body"}
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "tube"
+		{thickness 3}	; 2026-12-03 owner "Fix set 126 and 127": F: drain pipe, sheet [E], was none (own, read 0.0)
+		{Tags  "body"}
+		{able {visible 0}{obstacle 0}}
+	}
+}

@@ -1,0 +1,13 @@
+; 2026-12-03 owner "Fix set 126 and 127": copy of the base game def (Men of War Assault Squad 2 resource/entity paks, same path), it had no mod copy;
+; only the dated lines differ from the base game text
+{game_entity
+	(include "/properties/construction.inc")	
+	{Extension "tube01_a.mdl"}
+	{props "steel"}
+	{obstacleID "unbreakable"}
+	{Volume "body"
+		{thickness hollow 50}
+	}
+	{lodclass "decor_medium"}
+	{volume "tube" {thickness 5}}	; 2026-12-03 owner "Fix set 126 and 127": F: steel sheet or wheel [E], was none (own, read 0.0)
+}

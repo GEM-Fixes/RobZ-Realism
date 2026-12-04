@@ -1,0 +1,13 @@
+; 2026-12-03 owner "Fix set 126 and 127": copy of the base game def (Men of War Assault Squad 2 resource/entity paks, same path), it had no mod copy;
+; only the dated lines differ from the base game text
+{game_entity
+    (include "/properties/building.inc")
+	{props  "steel" "construction" "delete_after_crush" "no_destroyed_stamp"}
+	("armor_medium" args 0.7)
+	{extender "structure_bone"	
+		{hold "35"}
+	}
+	{Extension "control_tower_a2.mdl"}
+	{armor {setting "body" {ray_cast_thickness 0}}}	; 2026-12-03 owner "Fix set 126 and 127": ray cast off for area body, so the own volume figures are read [E], was ray cast on
+	{volume "body226" {thickness 10}}	; 2026-12-03 owner "Fix set 126 and 127": B: structural girder or frame, web 10-16 mm mild steel x0.64 [E], was none (ray:body, read 29.5)
+}

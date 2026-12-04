@@ -1,0 +1,102 @@
+; 2026-12-03 owner "Fix set 126 and 127": copy of the base game def (Men of War Assault Squad 2 resource/entity paks, same path), it had no mod copy;
+; only the dated lines differ from the base game text
+{game_entity
+	(include "/properties/building.inc")
+	{Extension "stronghold_tower001.mdl"}
+	{props "concrete" "construction"}
+	{obstacleid "unbreakable"}
+	("armor_heavy" args 1.0)
+	{placer}
+	{extender "structure"
+		{place "1" "stronghold_corner1"}
+		{place "2" "stronghold_corner2"}
+		{place "3" "stronghold_corner3"}
+		{place "4" "stronghold_corner4"}
+		{place "5" "stronghold_corner5"}
+	}
+	{Volume "body10"
+		{thickness 31.9}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was none (ray:body, read 31.9)
+		{Tags  "body"}
+		{able {obstacle 0}}
+	}
+	{Volume "body11"
+		{thickness 33.8}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was none (ray:body, read 33.8)
+		{Tags  "body"}
+		{able {obstacle 0}}
+	}
+	{Volume "body12"
+		{thickness 32}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was none (ray:body, read 32.0)
+		{Tags  "body"}
+		{able {obstacle 0}}
+	}
+	{Volume "body13"
+		{thickness 33.8}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was none (ray:body, read 33.8)
+		{Tags  "body"}
+		{able {obstacle 0}}
+	}
+	{Volume "body14"
+		{thickness 33}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was none (ray:body, read 33.0)
+		{Tags  "body"}
+		{able {obstacle 0}}
+	}
+	{Volume "body15"
+		{thickness 33.2}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was none (ray:body, read 33.2)
+		{Tags  "body"}
+		{able {obstacle 0}}
+	}
+	{Volume "body16"
+		{thickness 33.6}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was none (ray:body, read 33.6)
+		{Tags  "body"}
+		{able {obstacle 0}}
+	}
+	{Volume "body1"
+		{thickness 129.3}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was own 5
+		{Tags  "body"}
+		{able {obstacle 0}}
+	}
+	{Volume "body2"
+		{thickness 46.9}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was none (ray:body, read 46.9)
+		{Tags  "body"}
+		{able {obstacle 0}}
+	}
+	{Volume "body3"
+		{thickness 47.8}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was none (ray:body, read 47.8)
+		{Tags  "body"}
+		{able {obstacle 0}}
+	}
+	{Volume "body4"
+		{thickness 47}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was none (ray:body, read 47.0)
+		{Tags  "body"}
+		{able {obstacle 0}}
+	}
+	{Volume "body5"
+		{thickness 47}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was none (ray:body, read 47.0)
+		{Tags  "body"}
+		{able {obstacle 0}}
+	}
+	{Volume "body6"
+		{thickness 46.9}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was none (ray:body, read 46.9)
+		{Tags  "body"}
+		{able {obstacle 0}}
+	}
+	{Volume "body7"
+		{thickness 47.8}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was none (ray:body, read 47.8)
+		{Tags  "body"}
+		{able {obstacle 0}}
+	}
+	{Volume "body8"
+		{thickness 47.8}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was none (ray:body, read 47.8)
+		{Tags  "body"}
+		{able {obstacle 0}}
+	}
+	{Volume "body9"
+		{thickness 47}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was none (ray:body, read 47.0)
+		{Tags  "body"}
+		{able {obstacle 0}}
+	}
+	{Volume "body"
+		{thickness 140}	; 2026-12-03 owner "Fix set 126 and 127": D2: fortress tower modelled solid, 2 m reinforced concrete x0.07, not a bunker wall [E], was own 5
+		{Tags  "body"}
+	}
+	{armor {setting "body" {ray_cast_thickness 0}}}	; 2026-12-03 owner "Fix set 126 and 127": ray cast off for area body, so the own volume figures are read [E], was ray cast on
+}

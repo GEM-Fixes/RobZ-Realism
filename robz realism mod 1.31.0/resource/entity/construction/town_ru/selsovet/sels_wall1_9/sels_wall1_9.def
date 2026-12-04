@@ -1,0 +1,48 @@
+; 2026-12-03 owner "Fix set 126 and 127": copy of the base game def (Men of War Assault Squad 2 resource/entity paks, same path), it had no mod copy;
+; only the dated lines differ from the base game text
+{game_entity
+	(include "/properties/construction.inc")
+	{Extension "sels_wall1_9.mdl"}
+	{props "cornered" "concrete" "parts" "construction" "wall" "burning"}
+	("armor_house_concrete")
+
+	{obstacleID "building"}
+
+	{Volume "body1"
+		{thickness 34.4}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was none (ray:body, read 34.4)
+		{Tags  "body"}
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "body2"
+		{thickness 36.5}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was none (ray:body, read 36.5)
+		{Tags  "body"}
+		{able {obstacle 0}}
+	}
+	{Volume "body3"
+		{thickness 34.4}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was none (ray:body, read 34.4)
+		{Tags  "body"}
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "body4"
+		{thickness 14}	; 2026-12-03 owner "Fix set 126 and 127": G: half-brick wall equivalent 0.2 m x0.07 [E], was none (ray:body, read 4.7)
+	}
+	{Volume "body5"
+		{thickness 18}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was none (ray:body, read 18.0)
+		{Tags  "body"}
+		{able {obstacle 0}}
+	}
+	{Volume "body"
+		{thickness 38.2}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was none (ray:body, read 38.2)
+		{Tags  "body"}
+		{able {obstacle 0}}
+	}
+	{Volume "roof1"
+		{Tags  "body" "fire"}
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "roof"
+		{Tags  "body" "fire"}
+		{able {visible 0}{obstacle 0}}
+	}
+	{armor {setting "body" {ray_cast_thickness 0}}}	; 2026-12-03 owner "Fix set 126 and 127": ray cast off for area body, so the own volume figures are read [E], was ray cast on
+}

@@ -1,0 +1,66 @@
+; 2026-12-03 owner "Fix set 126 and 127": copy of the base game def (Men of War Assault Squad 2 resource/entity paks, same path), it had no mod copy;
+; only the dated lines differ from the base game text
+{game_entity
+	(include "/properties/construction.inc")
+	{ObstacleID "unbreakable"}
+	{collider "train"}
+	{simulation {able 1}}
+	{mass 20000}
+	{tag "destroyed"}
+
+	{Extension "tradevan_dead3a.mdl"}
+	{props "steel" "dead_vehicle" "big" "part"}
+
+	{Volume "body17"
+		{thickness 3}	; 2026-12-03 owner "Fix set 126 and 127": W: soft-skin wreck, body sheet 1-3 mm [E], was none (ray:body, read 59.2)
+		{able {visible 1}{holed}}
+	}
+	{Volume "body1"
+		{thickness 3}	; 2026-12-03 owner "Fix set 126 and 127": W: soft-skin wreck, body sheet 1-3 mm [E], was none (ray:body, read 57.4)
+		{able {visible 1}}
+	}
+	{Volume "body2"
+		{thickness 3}	; 2026-12-03 owner "Fix set 126 and 127": W: soft-skin wreck, body sheet 1-3 mm [E], was none (ray:body, read 52.6)
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "body3"
+		{thickness 3}	; 2026-12-03 owner "Fix set 126 and 127": W: soft-skin wreck, body sheet 1-3 mm [E], was none (ray:body, read 52.6)
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "body4"
+		{thickness 3}	; 2026-12-03 owner "Fix set 126 and 127": W: soft-skin wreck, body sheet 1-3 mm [E], was none (ray:body, read 57.4)
+		{able {visible 1}}
+	}
+	{Volume "body5"
+		{thickness 3}	; 2026-12-03 owner "Fix set 126 and 127": W: soft-skin wreck, body sheet 1-3 mm [E], was none (ray:body, read 57.4)
+		{able {visible 1}}
+	}
+	{Volume "body"
+		{thickness 3}	; 2026-12-03 owner "Fix set 126 and 127": W: soft-skin wreck, body sheet 1-3 mm [E], was none (ray:body, read 100.9)
+		{able {visible 1}}
+	}
+	{Volume "hole1"
+		{able clear {hole}}
+	}
+	{Volume "hole2"
+		{able clear {hole}}
+	}
+	{Volume "hole3"
+		{able clear {hole}}
+	}
+	{Volume "hole4"
+		{able clear {hole}}
+	}
+	{Volume "hole5"
+		{able clear {hole}}
+	}
+	{Volume "hole7"
+		{able clear {hole}}
+	}
+	{Volume "hole8"
+		{able clear {hole}}
+	}
+	{Extender "land_patch"
+	}
+	{armor {setting "body" {ray_cast_thickness 0}}}	; 2026-12-03 owner "Fix set 126 and 127": ray cast off for area body, so the own volume figures are read [E], was ray cast on
+}

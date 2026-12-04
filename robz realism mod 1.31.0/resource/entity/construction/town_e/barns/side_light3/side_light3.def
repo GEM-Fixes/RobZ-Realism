@@ -1,0 +1,17 @@
+; 2026-12-03 owner "Fix set 126 and 127": copy of the base game def (Men of War Assault Squad 2 resource/entity paks, same path), it had no mod copy;
+; only the dated lines differ from the base game text
+{game_entity
+	(include "/properties/building.inc")
+	{Extension "side_light3.mdl"}
+	{props "steel" "construction" "delete_after_crush" "no_destroyed_stamp"}
+	("armor_medium" args 0.7)
+	{extender "structure_bone"
+		{hold  "10"}
+	}
+	{Volume "body"
+		{thickness 2}	; 2026-12-03 owner "Fix set 126 and 127": B: thin sheet box or wire rack [E], was own 5
+		{Tags "body"}
+		{able {visible 0}{obstacle 0}}
+	}
+	{armor {setting "body" {ray_cast_thickness 0}}}	; 2026-12-03 owner "Fix set 126 and 127": ray cast off for area body, so the own volume figures are read [E], was ray cast on
+}

@@ -1,0 +1,22 @@
+; 2026-12-03 owner "Fix set 126 and 127": copy of the base game def (Men of War Assault Squad 2 resource/entity paks, same path), it had no mod copy;
+; only the dated lines differ from the base game text
+{game_entity
+    (include "/properties/construction.inc")
+	{props "steel"}
+	{collider "construction"}
+	{ObstacleId "unbreakable"}
+	{Extension "isu152_dead.mdl"}
+	{placer}
+	{extender "structure"
+		{place "01" "isu152_dead_c1"}
+		{place "03" "isu152_dead_c3"}
+		{place "04" "isu152_dead_c4"}
+		{place "05" "isu152_dead_c5"}
+		{place "02" "isu152_dead_c2"}
+	}
+	{Volume "body1" {thickness 75 {front 90} {rear 60} {top 30}}}	; 2026-12-03 owner "Fix set 126 and 127": W: mod isu152.def hull [H], was none (ray:body, read 276.1)
+	{Volume "body2" {thickness 75 {front 90} {rear 60} {top 30}}}	; 2026-12-03 owner "Fix set 126 and 127": W: mod isu152.def hull [H], was none (ray:body, read 88.8)
+	{Volume "body3" {thickness 75 {front 90} {rear 60} {top 30}}}	; 2026-12-03 owner "Fix set 126 and 127": W: mod isu152.def hull [H], was none (ray:body, read 311.0)
+	{armor {setting "body" {ray_cast_thickness 0}}}	; 2026-12-03 owner "Fix set 126 and 127": ray cast off for area body, so the own volume figures are read [E], was ray cast on
+}
+

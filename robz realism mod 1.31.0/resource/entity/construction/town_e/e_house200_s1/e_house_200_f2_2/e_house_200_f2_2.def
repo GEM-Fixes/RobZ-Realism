@@ -1,0 +1,43 @@
+; 2026-12-03 owner "Fix set 126 and 127": copy of the base game def (Men of War Assault Squad 2 resource/entity paks, same path), it had no mod copy;
+; only the dated lines differ from the base game text
+{game_entity
+	(include "/properties/building.inc")
+	{props "wall" "cornered" "concrete" "parts" "construction" "windowed" "burning" "no_destroyed_stamp"}
+	("armor_heavy" args 0.8)
+	{Extension "e_house_200_f2_2.mdl"}
+
+	{extender "structure_bone"	
+		{hold "02" "01"}		
+	}
+
+	{placer
+		{place "1" {attach  squat_lie} 		{linkbone "attach1"}}
+	}	
+	{boarder}
+	{mass 50000}
+
+	{Volume "body1"
+		{Tags  "body"}
+		{Thickness 14}	; 2026-12-03 owner "Fix set 126 and 127": G: half-brick wall equivalent 0.2 m x0.07 [E], was {Thickness 100}
+		{able {visible 0}{holed}{touch 0}}
+	}
+	{Volume "floor"
+		{Thickness 20}
+		{able {visible 0}{touch 0}}
+	}
+	{Volume "body"
+		{Tags  "body"}
+		{Thickness 28.3}	; 2026-12-03 owner "Fix set 126 and 127": keeps its ray cast reading, area body ray cast is off now [E], was {Thickness 100}
+		{able {visible 0}{holed}{touch 0}}
+	}
+	{Volume "hole1"
+		{Tags  "attach" "1"}
+		{able clear {hole}{touch 1}}
+	}
+	{Volume "window1"
+		{Tags "fire"}
+		{Thickness 0.2}
+		{able {visible 0}{window}}
+	}
+	{armor {setting "body" {ray_cast_thickness 0}}}	; 2026-12-03 owner "Fix set 126 and 127": ray cast off for area body, so the own volume figures are read [E], was ray cast on
+}
