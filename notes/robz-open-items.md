@@ -6126,6 +6126,20 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                     drive layout, fording. Outputs mob/mob_*.tsv.
                   - Path width (Set 138) stays unwritten until the profile set is planned as one.
                   Usage before this wave: 25 % weekly all models, 17 % Fable (read 01:20).
+            N-113 OWNER 01:36 2026-12-04: "no govenor if known to not have one at that time, otherwise
+                  govenor. This is a firm rule" / "M10 and achilles 48" / "Ostwind and Wirblewind 38".
+                  FIRM RULE for top speeds: the governed figure, unless that variant is known to have
+                  had no governor at its time. Applied to the 17 open defs (main session reading [I]):
+                  - pz6h (Tiger I early, Ausf H1): 45, before the governor of November 1943.
+                  - pz6e, pz6e_ger2, pz6e_hun, pz6e_hun_vet, pz6e_hungarian, pz6e_ace, veteran_tiger
+                    (Tiger I Ausf E): 38.
+                  - pz5a (Panther A): 46. pz5d (Panther D, 1943) stays 55; pz5g 46.
+                  - M10 and Achilles (5 defs): 48. Ostwind and Wirbelwind (3 defs): 38.
+                  - Governor named with one figure only (Crusader AA 43, Pz III E/F 40, Bedford 65,
+                    Panther G 46, Churchill Kangaroo): the governed figure, as the rule says.
+                  All 17 are ready now: 455 ready in all. Still open: the speed form (139.1 / 139.2)
+                  and 19 base-only defs without a figure. The write also waits for the obstacle job,
+                  which is writing into the same def files.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat
