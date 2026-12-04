@@ -5772,6 +5772,23 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                     Not written for that reason. Tool job started (tools/safetygen: main plate = the
                     volume with the largest area toward the face; no apostrophe in the generated table;
                     --note for the dated owner comment on each tag line). New preview after it.
+            N-102 OWNER 00:00 2026-12-04: "GoH has a selection box that scales to the actual size of the unit,
+                  can we bring that over and implement it? Plan". Read by the main session [V files]:
+                  - Gates of Hell does it in data, not in the engine: properties/selection/vehicle*.inc,
+                    a ground DecalView with a corner bracket sprite in four shapes (small, normal, big,
+                    elongated) and three states (selectable, selected, active); each unit def includes
+                    one with its own scale, set by hand (churchill: vehicle_big.inc scale(0.9)).
+                  - RobZ today: base game selection/vehicle.inc, one square scale per def; 57 of 59 heavy
+                    tank defs carry the same 1.2. The base game also has vehicle_elongate.inc with
+                    separate scalex / scaley, so length and width can be set apart without engine work.
+                  - Plan (data + tool, no engine change), Set 136 asks:
+                    1 own bracket sprite (drawn here, no Gates of Hell file copied) in the mod selection
+                      folder; 2 one include taking sx / sy; 3 a tool reads each unit model size box and
+                      writes sx / sy = length and width x one constant into the def include line;
+                      4 one test in game on 3 units to fix the constant and the turn of the sprite;
+                      5 write all vehicle and gun defs, dated owner comment; humans stay as they are.
+                  - Open [T]: sprite units against metres, whether the hover state shows in this game,
+                    how a new .ebm is made (else the base .ebm is kept and only its texture replaced).
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat
