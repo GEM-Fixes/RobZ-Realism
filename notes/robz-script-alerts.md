@@ -527,3 +527,5 @@ The alert robz_moto_contact_class (section above) was removed with the old bike 
 |                                |                                           | no bullet row ran                  |
 | robz_sa_moto_row_missed        | moto.inc, moto pierce                     | a bullet pierce got no class tag;  |
 |                                |                                           | no bullet row ran                  |
+| robz_pierce_fuel_called        | car.inc, car on pierce_fuel               | something still calls the fuel     |
+|                                |                                           | tank fire handler (rows are off)   |

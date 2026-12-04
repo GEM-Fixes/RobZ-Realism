@@ -135,20 +135,29 @@
 					;   twice the fire chance: sac_rb 0.2 (fire 0.10, the ball chance on the fuel tank volume, kept), sac_rinc 0.2
 					;   (0.10), sac_hmg 0.1 (0.05), sac_hinc 0.4 (0.20), sac_pis and sac_rap none; AT rifle (ptr) 0.2 (0.10).
 					;   Was: inc always pierce_fuel (fire 0.50), every other bullet rand 0.2 (0.10), ptr always (0.50).
+					; 2026-12-04 owner: "Fuel tanks should themselves not cause a fire for now. Engine fires are fine"; Set 153 answer 2 "Shells too"
+					;   (job nofuelfire): no hit on the fuel tank volume starts a fire. Every pierce_fuel call of this handler is commented out:
+					;   the bullet class rows here, the AT rifle row and the row for every other round (shells, 20 mm, no stuff) below.
+					;   pierce_fuel had no other effect (rand 0.5: fuel volume off, tank_die_particle, burn), so no leak or fuel loss is lost.
+					;   Engine fires stay ({"car"} on pierce, engine volume). The class call and its alert stay so the rows can come back.
+					;   Was (fire per worn-through hit): sac_rb rand 0.2 (0.10), sac_rinc 0.2 (0.10), sac_hmg 0.1 (0.05), sac_hinc 0.4 (0.20),
+					;   sac_pis and sac_rap none, ptr 0.2 (0.10), every other round always (0.50):
 					("robz_sa_class")
-					{if tagged "sac_rb" {if rand 0.2 {call "pierce_fuel"}}}
-					{if tagged "sac_rinc" {if rand 0.2 {call "pierce_fuel"}}}
-					{if tagged "sac_hmg" {if rand 0.1 {call "pierce_fuel"}}}
-					{if tagged "sac_hinc" {if rand 0.4 {call "pierce_fuel"}}}
+					;{if tagged "sac_rb" {if rand 0.2 {call "pierce_fuel"}}}
+					;{if tagged "sac_rinc" {if rand 0.2 {call "pierce_fuel"}}}
+					;{if tagged "sac_hmg" {if rand 0.1 {call "pierce_fuel"}}}
+					;{if tagged "sac_hinc" {if rand 0.4 {call "pierce_fuel"}}}
 					; ALERT robz_sa_car_row_missed: no calibre class tag on a bullet pierce, so no row above ran
 					{if not tagged "sac_pis" {if not tagged "sac_rb" {if not tagged "sac_rap" {if not tagged "sac_rinc" {if not tagged "sac_hmg" {if not tagged "sac_hinc"
 						{con "ROBZ-ALERT robz_sa_car_row_missed: a bullet pierce got no calibre class tag, no bullet row ran, in car.inc car break_armor fuel"}
 					}}}}}}
 					("robz_sa_class_clear")
-					else stuff "ptr"
-					{if rand 0.2 {call "pierce_fuel"}}
-					else
-					{call "pierce_fuel"}
+					; 2026-12-04 owner: "Fuel tanks should themselves not cause a fire for now. Engine fires are fine"; Set 153 answer 2 "Shells too" (job nofuelfire): no fire from the AT rifle or
+					;   any other round on the fuel tank volume. Was:
+					;else stuff "ptr"
+					;{if rand 0.2 {call "pierce_fuel"}}
+					;else
+					;{call "pierce_fuel"}
 				}
 			}
 			else name "blast"
@@ -259,6 +268,10 @@
 		{call "explosion"}
 	}
 	{on "pierce_fuel"
+		; 2026-12-04 owner: "Fuel tanks should themselves not cause a fire for now. Engine fires are fine"; Set 153 answer 2 "Shells too" (job nofuelfire): no row calls
+		;   this handler now; it is kept unchanged so the fuel tank rows can come back.
+		; ALERT robz_pierce_fuel_called: something still called pierce_fuel; the fire roll below still runs
+		{con "ROBZ-ALERT robz_pierce_fuel_called: pierce_fuel ran though no fuel tank row calls it now, fire roll 0.5 still runs, in car.inc car pierce_fuel"}
 		{if rand 0.5
 			{volumes "fuel" disable bullet contact blast}
 			{spawn "tank_die_particle"}

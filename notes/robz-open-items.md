@@ -6950,6 +6950,31 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   [T] in game: riders sit on the surface and unload; barrel sweep over riders on
                   m24, m5a1, t70, kv85, m3grant, grant_m3; bm_8_24 launcher traverse; gaz67b
                   crowding at the MG; m24 boarding from the front doors; lcvp with 32 men.
+            N-157 RESULT 05:40 2026-12-04 no fire from fuel tank hits, job nofuelfire, owner: "Fuel
+                  tanks should themselves not cause a fire for now. Engine fires are fine"; Set 153
+                  answer 2 (shells too: no hit on a fuel tank starts a fire by itself). 1 file,
+                  car.inc, checked and committed. [T] not run in the game. Records:
+                  E:/arsenal-tmp/wave23/nofuelfire.records.md.
+                  car.inc block "car", pierce on volume fuel: all rows commented out with the old
+                  value in the comment: rifle ball 0.10, rifle incendiary 0.10, heavy MG 0.05,
+                  heavy MG incendiary 0.20, AT rifle 0.10, every other round (shells, 20 mm, HE,
+                  HEAT) 0.50. Handler pierce_fuel kept; alert robz_pierce_fuel_called if anything
+                  still calls it. A fuel tank hit on a car now does nothing.
+                  Engine rows unchanged, engine break / engine fire: pistol 0.03 / 0; rifle ball
+                  0.10 / 0; rifle AP 0.15 / 0; rifle incendiary 0.10 / 0.10; heavy MG 0.30 / 0.05;
+                  heavy MG incendiary 0.30 / 0.20; AT rifle 0.50 / 0.10 [E]. Motorcycles have no
+                  fuel volume handler. Tanks have no fuel tank volume.
+                  Found, not changed: (1) tank.inc:376 hull pierce rolls 0.1 x the row fuel_leak
+                  value and calls fuel_leak = fuel fire, sometimes explosion
+                  (general_scripts_defines.inc:480-527); TO DO, same owner rule. (2)
+                  railway.inc:304 cistern explodes on any fuel volume break (its only kill path).
+                  (3) car.inc:984 fuel tanker trucks explode on blast energy 2+ (cargo rule). (4)
+                  vehicle.inc:1147 engine fire spreads to fuel (0.3) and the fuel explosion
+                  timers. (5) map fuel barrels, flamethrower packs.
+                  BALANCE.md topic 0zzzk still says "engine fire values: see next entry": owed.
+            N-158 OWNER  05:40 2026-12-04 "units that do not have meaningful amounts of explosives
+                  like half tracks should not explode". Running: read-only survey
+                  (E:/arsenal-tmp/wave23/noexplode/survey.md), then a build job.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat
