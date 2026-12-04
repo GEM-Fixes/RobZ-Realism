@@ -6308,6 +6308,24 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   behaviour): owner decision. (4) CHANGES.md entry with the wave close.
                   TEST: climb fence_wood_r1, box_wood2, fence_wall; LCVP unloading; cover kneel and
                   stand; bolt rifle in standing cover; leaning; two clients in multiplayer.
+            N-124 RESULT 02:05 2026-12-04, crush survey, owner: "Are there entities missing on crush effect
+                  that probably should have them, be generous with allowing things to pass since its
+                  binary". READ-ONLY, nothing written. Records E:/arsenal-tmp/wave23/crush.records.md,
+                  tables in crush/ (all.tsv 10393 defs, missing.tsv 56, reverse.tsv 395).
+                  How it works [V code]: crush needs all three: collider lists the group, can_crush
+                  (pather is a crusher and the obstacle has the crush flag, or its cost is not -1),
+                  and an on contact block on the object that breaks it. Binary per obstacle class and
+                  pather; mass and size play no part.
+                  MISSING, 56 defs (36 base-only): 17 concrete fence pieces (armored_fence_h/h2/h3,
+                  br_fence1-5), wood wire pieces, crates crate6/7/8 and kitchen (obstacle "tank"
+                  blocks every class), 5 tents, about 20 small props. Fix: props + obstacle id; 36
+                  base defs copied in, 20 mod defs edited.
+                  REVERSE, 395 that pass but probably should not: wheeled vehicles drive through every
+                  tree with no contact (colliders.set dropped tree contact for car, truck, armored);
+                  light tanks fell trees of any size (flora.inc:69); cars break 191 concrete fences
+                  and walls, half-tracks 52 more. Fix plan in the records (parts.inc, fence.inc,
+                  shed.inc, colliders.set, big_tree prop on 90 defs). No engine change.
+                  Put to the owner as Set 146. Doubt: armored_fence may be meant tank-proof.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat
