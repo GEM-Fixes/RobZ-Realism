@@ -5886,6 +5886,27 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                     2.5), Pak 36 1.5, Goliath 1.0.
                   - Long hulls turning in place sweep 3 to 4 m: no radius covers that, today or after.
                   - Set 138 asks: clearance 0.5, floor 1.0, grow the 82 wide tanks to 2.25 or not.
+            OWNER 2026-12-04 (written 00:59), four messages:
+                  - "bren tripod is off center but otherwise looks good": the side shift (-0.32 m) was only
+                    reported, not written. selbox job resumed: write the side shift for every unit, check
+                    the fore / aft shift on stands and guns. Result to be added.
+                  - N-104 "check that all entities have the correct obstacle sizes (the ones used only for
+                    pathfinding)" and "Make sure they dont block entities from walking up to them in
+                    direct control though. I believe I did something for this with the trenches."
+                    Job obscheck started (read only; tool tools/obscheck; lists in
+                    E:/arsenal-tmp/wave23/obscheck). Read [V files]: trench pieces carry obstacleid
+                    trench_wall (properties/trench.inc); set/registry/obstacles.reg gives it human 22,
+                    guns 100, armored and tank.light 1000, cars -1. Rule for the check: never grow an
+                    obstacle past the solid footprint; things men must reach get a class / cost fix,
+                    not a size fix. Open [T]: whether an obstacle stops a directly controlled soldier.
+                  - N-105 "Also all non human or flora entities are only to have a max speed. Slow,
+                    Normal, Fast can be dropped. Make it their historical max speeds." Today: Locomotion
+                    MaxSpeed + chassis {speed {Normal} {Slow}} (pz4h 27 where the tank did about 38
+                    km/h). Jobs started, mod read only: speedmech (engine read of MaxSpeed and the
+                    modes, survey.tsv, tool tools/speedset) and six sourcing jobs (tank_light,
+                    tank_medium a-m and n-z, tank_heavy, btr + car, the rest) writing
+                    E:/arsenal-tmp/wave23/speed/<job>.tsv with tags [H] / [H1] / [G] / [W] / [E].
+                    Write after the owner sees the plan. Results to be added.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat
