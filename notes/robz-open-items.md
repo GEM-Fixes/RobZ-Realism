@@ -6154,6 +6154,14 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   of the mod and the base game with what can crush it today, the list of things that
                   block a vehicle but should give way (generous), the reverse cases, and a fix plan.
                   No write: the obstacle job is in the same def files. Answer: to be added.
+            N-116 OWNER 01:43 2026-12-04: "batch split up all the ger from ger_ss buys into their own groups
+                  and folders". Found: set/multiplayer/units/ger/squads_40..44.set hold side(ger) and
+                  side(ger_ss) cards mixed; SS vehicles already sit in units/ger_ss/. Write job
+                  started (records E:/arsenal-tmp/wave23/ssplit.records.md): SS cards move byte for
+                  byte into units/ger_ss/squads_*.set, labelled sections per group, includes added,
+                  order per side kept, proof that the card set is identical. Layout only: no
+                  group(), button(), tags, cost or name changed; shared in-game group values come
+                  back as a question. Results: to be added. Not checked, not committed yet.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat
