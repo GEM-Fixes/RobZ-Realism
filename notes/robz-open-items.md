@@ -6101,6 +6101,31 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                     top gear under 1; 8 defs with a second (mod "mp") MaxSpeed; 43 defs with the
                     chassis in a *_body.inc.
                   - Waiting on the owner: Set 139 (form, guns, planes, governor units).
+            N-112 OWNER 01:35 2026-12-04: "139.3 and 139.4 leave them for now" / "139.5 govener" / "140.2
+                  also make sure everything has the correct obstacle id" / "Can we give each individual
+                  vehicle (you can group them if they are the same) its own for each of theses
+                  scenarios?"
+                  - 139.3: towed and carried guns keep their speeds for now. 139.4: planes, boats,
+                    trains, animals left for now.
+                  - 139.5: governed figures: Tiger I 38, early Panther A 46.
+                  - 139.1 / 139.2 (speed form) NOT answered yet: asked again. No speed written.
+                  - Main session picks, owner may overrule: M10 and Achilles both 48, Ostwind and
+                    Wirbelwind both 38 (the figure more sources give for the hull).
+                  - 140.2 (includes 140.1) + obstacle ids for everything: write job started (records
+                    E:/arsenal-tmp/wave23/obsfix.records.md). Limits given: never bigger than the solid
+                    footprint; existing obstacle classes only; no rows added to obstacles.reg or
+                    pather.set; a tank ditch must stay an obstacle for tanks (listed for the owner
+                    where the trench class would let a vehicle through).
+                  - Set 141 answered as per vehicle, grouped where the same (141.2). Yes [I]: slope
+                    limit, acceleration and gears sit in each def (no limit). Off-road factor and
+                    slope route rows sit in path profiles (256 at most, shared with path width):
+                    vehicles with the same width class and the same rounded factor share one.
+                    Count of profiles needed: after the lookups.
+                  - Four read-only lookups started (brief E:/arsenal-tmp/wave23/mob/BRIEF-MOB.md):
+                    per vehicle cross-country speed, gradient, power, weight, ground pressure or
+                    drive layout, fording. Outputs mob/mob_*.tsv.
+                  - Path width (Set 138) stays unwritten until the profile set is planned as one.
+                  Usage before this wave: 25 % weekly all models, 17 % Fable (read 01:20).
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat
