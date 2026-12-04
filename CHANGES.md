@@ -8,8 +8,32 @@ Baseline: the imported mod (git "Start (part N/28)"). Covered: 2026-11-16 to 202
 Every balance and gameplay value is listed in BALANCE.md. Nothing has been tested in the game yet.
 
 Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothing built since the 2026-11-30 pack
-has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-157). Not in these entries
+has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
+
+## Vehicles without real explosives burn out instead of exploding (2026-12-04, commit 5e8082a1d, not run in game)
+
+- Owner: "units that do not have meaningful amounts of explosives like half tracks should not explode"; "Ammo
+  trucks and crates can explode too, assume always full for now, fairly large explosions". 204 files (5 scripts,
+  199 defs), notes N-160, N-161. Values in BALANCE.md 0zzzn.
+- Counts as explosive (owner-confirmed, Set 154): shells 37 mm and up, mortar bombs, rockets, mines, demolition
+  charges. Not: small arms, grenades, 20-25 mm, flame fuel.
+- One gate on the vehicle explosion (vehicle.inc robz_nx_check, first answer kept as tag nx_ok): boats, aircraft,
+  trains, ammunition crates and tag robz_he_stock always pass; tanks by live load over 37.5 / 45 / 54 (light /
+  medium / heavy) [E]; tag robz_he_load over 37.5 [E]. Everything else burns out (robz_nx_burnout): crew bails,
+  fire, wreck; no blast, no turret toss, no crew throw.
+- Routed through the gate: cook-off wrappers (general_scripts_defines.inc: cookoff, pre_explosion,
+  pre_cookoff_call), the tank turret pierce that called _explosion, 6 armoured car / light tank blast_hit rows.
+- Def tags: robz_he_load 167 (122 guns, 33 armoured cars and half-tracks, 11 cars and trucks, 1 gun carrier),
+  robz_he_stock 31 (29 ammo and engineer trucks, 251/4, Goliath), robz_ammo_box 1 (crate8_art).
+- Big blasts from existing values [E]: ammo, supply and engineer trucks c4 20 r0 10 r1 25 with train_die;
+  ammunition crates the heavy tank cook-off (c4 15 + c4 2 r 20-30) with tank_die.
+- Flame vehicles: fire only (robz_nx_flame), the 11 flame fuel blastwaves off. Fuel trucks burn out with a big fire,
+  no fuel explosion. Tank hull-pierce fuel leak roll off (tank.inc); engine leak and engine fires stay.
+- New alerts: robz_nx_burnout_on_ok, robz_nx_burnout_failed, robz_nx_big_load_untagged,
+  robz_nx_fuel_truck_exploded.
+- Open: 30 tagged guns and mortars under 37.5 at full load now burn out (Pak 36, Pak 38, 6-pdr, ZiS-2, 82 mm
+  mortars and more): owner to pick a gun threshold or the robz_he_stock tag.
 
 ## AP share of the small-arms loads by nation, from sources (2026-12-04, not run in the game)
 

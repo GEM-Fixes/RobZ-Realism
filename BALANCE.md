@@ -15,6 +15,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 
 ## Topics (newest first)
 
+0zzzn. Vehicles without real explosives burn out instead of exploding; tank hull fuel leak roll off (2026-12-04)
 0zzzm. AP share of the small-arms loads by nation from sources; engine fire values of cars and motorcycles (2026-12-04)
 0zzzl. Seat bones for tank riders and the LCVP places (2026-12-04)
 0zzzk. Bullets against vehicles by calibre class: tanks, armoured cars, cars, motorcycles (2026-12-04)
@@ -99,6 +100,158 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzn. Vehicles without real explosives burn out instead of exploding; tank hull fuel leak roll off
+
+Owner 2026-12-04: "units that do not have meaningful amounts of explosives like half tracks should not explode";
+"Ammo trucks and crates can explode too, assume always full for now, fairly large explosions"; fuel: "Fuel tanks
+should themselves not cause a fire for now. Engine fires are fine" (Set 153 answer 2: shells too). Commit
+5e8082a1d, 204 files (5 scripts, 199 defs). Not run in the game [T]. Notes N-160, N-161.
+
+### What counts as explosive
+
+Owner-confirmed line (Set 154 answer 1): counts: shells 37 mm and up, mortar bombs, rockets, mines, demolition
+charges. Does not count: small arms, grenades of the passengers, 20-25 mm rounds, flame fuel. Fuel trucks burn;
+towed guns explode only with a real shell load.
+
+### The gate
+
+One check, robz_nx_check (vehicle.inc, at the start of the explosion handler), decides for every death call. The
+first answer is kept as tag nx_ok: a cook-off empties the inventory before its late explosion call. Live load =
+explosive_amount of the inventory. A crush (flag crush) passes as before.
+
+| who                                              | passes                    | basis                          |
+|--------------------------------------------------|---------------------------|--------------------------------|
+| boats, aircraft (tag robz_nx_free on spawn)      | always (own deaths)       | not part of the rule           |
+| trains (flag train)                              | always                    | not part of the rule           |
+| ammunition crates (tag robz_ammo_box)            | always, taken as full     | owner                          |
+| def tag robz_he_stock (ammo and supply trucks)   | always, taken as full     | owner; stock unseen by scripts |
+| light tank                                       | live load over 37.5       | 0.15 x 250 [E]                 |
+| medium tank                                      | live load over 45         | 0.15 x 300 [E]                 |
+| heavy tank                                       | live load over 54         | 0.15 x 360 [E]                 |
+| def tag robz_he_load (guns, armoured cars, ...)  | live load over 37.5       | [E]                            |
+| everything else                                  | never: burns out          | owner                          |
+
+Thresholds: 0.15 x the class reference load 250 / 300 / 360, the fb_a / fb_b edge of safety_fire.inc [E]. A
+carrier that fired its rounds away falls below and burns out.
+
+### Tags (199 defs, one line before the closing brace; def tags add to the class tags [V source])
+
+| tag           | group                                                       | defs |
+|---------------|-------------------------------------------------------------|------|
+| robz_he_load  | towed guns, mortars, rocket launchers                       | 122  |
+| robz_he_load  | armoured cars and half-tracks (shells 37+, rockets, mortar) | 33   |
+| robz_he_load  | cars and trucks with shells (portees and others)            | 11   |
+| robz_he_load  | gun_carrier_3_inch                                          | 1    |
+| robz_he_stock | ammunition trucks 22, engineer trucks 7                     | 29   |
+| robz_he_stock | np_sdkfz251_4 (artillery ammunition half-track) [E]         | 1    |
+| robz_he_stock | sdkfz303 Goliath                                            | 1    |
+| robz_ammo_box | construction/entourage/crate8/crate8_art                    | 1    |
+
+Totals: robz_he_load 167, robz_he_stock 31, robz_ammo_box 1. The 18 `-vehicle/ammo_box` crates get robz_ammo_box
+on spawn (cannon.inc block ammo_box). Not tagged: tanks (class flags); gmc_fuel, blitz3_6f (fuel trucks); m20,
+willysat, np_willysat, m3_usa, wanze (bazookas only) [E]; infantry ammunition half-tracks; half-tracks with 1-2
+charges; crate8_inf [E]. Carried `inventory/box2/ammo_box_small_*` boxes are items, unchanged.
+
+### Burn-out (below the gate)
+
+robz_nx_burnout (vehicle.inc): the vehicle burns (_burn, 12 s fire, smoke), is marked exploded (so later explosion
+calls do nothing), "Burnt out" report, orders dropped, crew bails at 0 / 2 / 4 / 6 s; at 7 s engine stop, parts
+destroyed, mp_destroy, wreck skeleton _xx. No blastwave, no tank_die, no turret toss, no crew throw, no damage
+around. Was: every death was an explosion.
+
+Flame vehicles and flamethrower fuel hits (robz_nx_flame: 7 rows in tank.inc, 1 in new/tank_sounds.inc): FX
+tank_fuel_die, fire radius 5 time 15 heating 10, then burn-out. Was: instant explosion. The flame fuel blastwaves
+c4 5 r0 4 r1 15 are off (5 in tank.inc, 6 in new/tank_sounds.inc); the Sturmtiger blast stays.
+
+Fuel trucks (car.inc fuel_tank): burn-out plus FX tank_fuel_die and fire radius 6 time 20 heating 0.5 [E]. Was:
+fuel_die, blastwave c4 5 r0 4 r1 15, fire radius 8 time 15 heating 10 (kept for a truck that passes the gate).
+
+### Blasts (existing values only, no new FX files) [E]
+
+| who                                   | blastwave                                            | FX         |
+|---------------------------------------|------------------------------------------------------|------------|
+| robz_he_stock trucks (new)            | c4 20 r0 10 r1 25 (katusha / nebelwerfer big blast)  | train_die  |
+| ammunition crates (new)               | c4 15 r0 2.5 r1 10 + c4 2 r0 20 r1 30                | tank_die   |
+| compare: heavy tank cook-off          | c4 15 r0 2.5 r1 10 + c4 2 r0 20 r1 30 / r0 10 r1 20  |            |
+| compare: medium tank cook-off         | c4 10 r0 2.5 r1 10 + c4 2 r0 15 r1 25 / r0 10 r1 15  |            |
+| compare: vehicle explosion_blastwave  | c4 3 r0 3 r1 8                                       |            |
+
+Cook-off rows: second blastwave overload / normal load. Crates take the heavy overload row. Was: trucks only the
+vehicle blast c4 3 r0 3 r1 8; crates died with no blast. Not on a crush.
+
+### Tank hull fuel leak roll
+
+tank.inc ~376, pierce on the body volume: `{if rand (* %pierce_engine__fuel_leak 0.1) {call "fuel_leak"}}` is
+commented out. Old chance per hull pierce = 0.1 x pierce_engine__fuel_leak of the round class: argument 0 to 1 in
+tank_light, tank_medium and tank_heavy.inc, 0.1 to 1 in tank_armoredcar.inc, so 0 to 0.10. Kept: the engine
+pierce fuel leak (x 0.7, engine volume) and the engine fire. The fuel fire chain (fuel_leak_explosion, rand 0.4)
+now ends in the gated cook-off wrapper.
+
+### The 27 death paths
+
+| #      | path                                           | now                                               |
+|--------|------------------------------------------------|---------------------------------------------------|
+| 1      | vehicle.inc explosion_throw_crew               | only after a passed gate                          |
+| 2      | contact_airborne_second                        | via explosion: gated                              |
+| 3      | vehicle _burn 0.5 explosion at 12 s            | gated; untagged burn out; stock trucks keep 0.5   |
+| 4      | delayed scripted kill                          | via explosion: gated                              |
+| 5      | explosion_delete                               | gated                                             |
+| 6      | tank.inc turret pierce direct _explosion       | now calls explosion: gated                        |
+| 7, 9   | dead rows (all 0)                              | unchanged                                         |
+| 8      | spall -> cook-off                              | cookoff wrapper gated [I]                         |
+| 10, 11 | armoured car / light blast_hit amount 1        | 6 rows -> robz_nx_check + nx_ok                   |
+| 12     | medium / heavy blast_hit                       | turret tear only, unchanged                       |
+| 13     | fuel_leak                                      | hull roll off; engine roll kept; gated wrappers   |
+| 14, 15 | random_fuel_explosion, cookoff_hatch / cook    | gated by wrapper + latched nx_ok                  |
+| 16     | small_expl / pre_explosion / pre_cookoff_call  | wrappers: gate, else burn-out                     |
+| 17     | explosive_broken                               | via explosion: gated [I]                          |
+| 18, 19 | safety_fire robz_fire_ammo / pierce rolls      | reach the wrappers: gated (fz_* not read)         |
+| 20     | safety_open_inside burst                       | via wrappers / explosion: gated [I]               |
+| 21     | car blast_body                                 | via explosion: gated                              |
+| 22     | car crush                                      | passes (crush)                                    |
+| 23     | fuel_tank blast                                | gated: burn-out + fuel fire; alert if it passes   |
+| 24     | motorcycle blast / _burn                       | gated: burn-out                                   |
+| 25     | cannon.inc deaths, ammo_box end                | gated; guns by robz_he_load, boxes pass           |
+| 26     | flame blocks                                   | fire only (robz_nx_flame); Sturmtiger blast kept  |
+| 27     | "__explosion" big blocks                       | dead, unchanged                                   |
+
+Also gated: the leave_unit abandoned-vehicle explosion and m5a1_eng mp_destroy -> explosion (tank.inc ~4128).
+
+Alerts: robz_nx_burnout_on_ok, robz_nx_burnout_failed (vehicle.inc), robz_nx_big_load_untagged
+(general_scripts_defines.inc pre_explosion; expected for heavy 20-25 mm loads such as csaba39m, panhard_rom),
+robz_nx_fuel_truck_exploded (car.inc).
+
+How it plays: half-tracks, cars, trucks, motorcycles and tanks with few shells left burn out and leave a wreck;
+tanks with a real load, shell carriers, ammunition trucks and crates still blow up, trucks and crates bigger than
+before. A burning ammunition truck can still go up at 12 s.
+
+### Open items
+
+1. 30 tagged guns are under 37.5 at full load and now burn out [E]: pak36 x3, m3cannon, pak38 x3, pak47,
+   brixia45, m37 / m42 / m42_guard, qf2 x2, m1_57mm, qf6 x3, zis2 x2, t90_75m, raketenwerfer, mortars 2_inch,
+   50 mm, 60 mm, bm_37 x2, ml_3_inch, sgrw_34 x2. Conflicts with "towed guns only with a real shell load": owner
+   to pick a gun threshold or the robz_he_stock tag.
+2. explosive_amount counts grenades in the inventory: a tagged armoured car can pass on grenades alone [I].
+3. gmc_fuel odd load: 60 calliope rockets, 45 mines, 35 grenades; not changed, burns as a fuel truck.
+4. A burning ammunition truck keeps the 0.5 roll; an emptied ammunition truck still explodes (tag only).
+5. MG tripods and searchlights now burn out. A Crocodile flame hit burns out despite its 75 mm shells.
+6. Values [E]: fuel truck fire, blasts, 251/4 tag, bazooka exclusion, crate8_inf untagged.
+
+### Game tests [T]
+
+1. 251/1 with grenades, burning: burns out at 12 s, never explodes.
+2. Panzer IV with HE, ammunition pierced: cook-off and explosion as before (load over 45, latched).
+3. Panzer IV with no shells: burn-out, crew bails, wreck.
+4. Truck, incendiary in the engine: fire, then burn-out.
+5. Ammunition truck hit by HE: explodes, c4 20 r 10-25 with train_die.
+6. 251/9 burning: 75 mm load over 37.5 explodes; emptied: burn-out.
+7. Pak 36 hit by HE: burn-out (open item 1). leFH 18 hit by HE: explodes as before.
+8. Ammunition crate hit by a mortar: heavy cook-off blast with tank_die; nearby crates may chain.
+9. Ammunition truck with an engine fire: at 12 s a 0.5 roll to explode, else it burns to a wreck.
+10. -vehicle/ammo_box infantry crate hit by HE: explodes; a carried box2 small box: no change.
+11. Boat, plane and train deaths unchanged; MP sync of the burn-out (mp_destroy at 7 s); no ROBZ-ALERT robz_nx_*
+    in game.log.
 
 ## 0zzzm. AP share of the small-arms loads by nation from sources; engine fire values of cars and motorcycles
 
