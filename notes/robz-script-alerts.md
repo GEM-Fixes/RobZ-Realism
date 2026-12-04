@@ -455,3 +455,10 @@ Known: in multiplayer the vertical_drive part may not exist; then the first aler
 |                              |                                     | a living volume survived the _x swap     |
 | robz_trench_kind_clash       | spawn of trench_fragile, _bunker,   | one piece carries two kind tags          |
 |                              | _ditch                              |                                          |
+
+## Ammo box wreck, wave 23 (main mod, set/interaction_entity/cannon.inc, 2026-12-03)
+
+| alert                          | where                                     | means                              |
+|--------------------------------|-------------------------------------------|------------------------------------|
+| robz_ammo_box_end_twice        | cannon.inc, ammo_box, event end           | the death of an ammo box ran on a  |
+|                                |                                           | box already tagged destroyed       |

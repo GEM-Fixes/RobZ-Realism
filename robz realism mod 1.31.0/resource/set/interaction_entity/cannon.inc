@@ -632,54 +632,70 @@
 	}
 }
 
+; 2026-12-03 owner: "135, crate_x is the only one that looks good": a destroyed ammo box leaves the crate_x debris (entity/-vehicle/ammo_box/wreck/ammo_box_<side>_<role>_xx.def,
+; crate_x scaled to 0.26) instead of being deleted. The wreck keeps the props of the box, so every caller of end below
+; is guarded by the tag destroyed (set here, and by vehicle.inc vehicle _explosion); end running twice is an alert.
 {"ammo_box"
 	{on contact
-		{if not impregnable
-			{if effector "killzone_medium"
-				{call "explosion"}
-			}
-			{if effector "killzone_big"
-				{call "explosion"}
-			}
-			{if effector "killzone_maximum"
-				{call "explosion"}
-			}
-			{if effector "tank"
-				{call "end"}
-				else effector "armored_car"
-				{call "end"}
+		{if not tagged "destroyed"	; 2026-12-03 owner: "135, crate_x is the only one that looks good" - new guard: a box that is already a wreck (tag destroyed) does not run the death again (was: always ran, the box was deleted at once)
+			{if not impregnable
+				{if effector "killzone_medium"
+					{call "explosion"}
+				}
+				{if effector "killzone_big"
+					{call "explosion"}
+				}
+				{if effector "killzone_maximum"
+					{call "explosion"}
+				}
+				{if effector "tank"
+					{call "end"}
+					else effector "armored_car"
+					{call "end"}
+				}
 			}
 		}
 	}
 	{on blast_hit
-		{if min_energy 5
-			{call "end"}
-			else min_energy 1.2
-			{call "end"}
-			else min_energy 0.6
-			{call "end"}
+		{if not tagged "destroyed"	; 2026-12-03 owner: "135, crate_x is the only one that looks good" - new guard: a box that is already a wreck (tag destroyed) does not run the death again (was: always ran, the box was deleted at once)
+			{if min_energy 5
+				{call "end"}
+				else min_energy 1.2
+				{call "end"}
+				else min_energy 0.6
+				{call "end"}
+			}
 		}
 	}
 	{on "explosion_blastwave" overload
-		{call "end"}
-	}
-	{on bullet_hit
-		{if stuff "fg"
+		{if not tagged "destroyed"	; 2026-12-03 owner: "135, crate_x is the only one that looks good" - new guard: a box that is already a wreck (tag destroyed) does not run the death again (was: always ran, the box was deleted at once)
 			{call "end"}
 		}
 	}
+	{on bullet_hit
+		{if not tagged "destroyed"	; 2026-12-03 owner: "135, crate_x is the only one that looks good" - new guard: a box that is already a wreck (tag destroyed) does not run the death again (was: always ran, the box was deleted at once)
+			{if stuff "fg"
+				{call "end"}
+			}
+		}
+	}
 	{on "end"
-		{spawn "wood_hit_big"}
-		{spawn "wood_hit_circle_big"}
-		{call "explosion"}
-		{kill_crew}
-		{drop_orders}
-		{components destroy}
-		{reset_manual_control}
-		{able select 0}
-		{able repaired 0}
-		{clear_inventory}
-		{delete}
+		{if tagged "destroyed"	; 2026-12-03 owner: "135, crate_x is the only one that looks good" - new: end on a box that is already a wreck is unexpected, every caller is guarded
+			{con "ROBZ-ALERT robz_ammo_box_end_twice: the death of an ammo box ran on a box that is already destroyed, in cannon.inc ammo_box end: a caller of end is not guarded by the tag destroyed, or another script tagged a living box destroyed; nothing done"}
+			else
+			{spawn "wood_hit_big"}
+			{spawn "wood_hit_circle_big"}
+			{call "explosion"}
+			{kill_crew}
+			{drop_orders}
+			{components destroy}
+			{reset_manual_control}
+			{able select 0}
+			{able repaired 0}
+			{clear_inventory}
+			{tags add "destroyed"}	; 2026-12-03 owner: "135, crate_x is the only one that looks good" - new: marks the wreck (stops the resupply zone, eSupplyZoneExtender::Resupply, and the guards above)
+			{set_skeleton "_xx" sync}	; 2026-12-03 owner: "135, crate_x is the only one that looks good" - was {delete}: the box now turns into its wreck ammo_box_<side>_<role>_xx (crate_x debris)
+		}
 	}
 }
 {"mgun_tripod"

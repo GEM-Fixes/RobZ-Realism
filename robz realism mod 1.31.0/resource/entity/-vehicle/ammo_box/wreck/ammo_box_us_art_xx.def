@@ -1,0 +1,17 @@
+; ammo_box_us_art_xx: wreck of the living ammo box ammo_box_us_art (entity/-vehicle/ammo_box/ammo_box_us_art.def).
+; Made 2026-12-03 (wave 23, job cratewreck) (owner: "135, crate_x is the only one that looks good").
+; Before: the box was deleted on death and left nothing. Now set_skeleton "_xx" swaps its model for this one.
+; Model crate_x_ammo.mdl in this folder: base game crate_x scaled to 0.26. Volumes: the three debris pieces of
+; crate_x; they replace the living volume body1 so no living volume outlives the swap.
+{game_entity
+	{Extension "crate_x_ammo.mdl"}
+	{Volume "piece00"
+		{able {obstacle 0} {select 0}}	; 2026-12-03 owner: "135, crate_x is the only one that looks good" - new: the dead box does not block movement and cannot be picked (base crate_x def: no able, obstacle and select on)
+	}
+	{Volume "piece01"
+		{able {obstacle 0} {select 0}}	; 2026-12-03 owner: "135, crate_x is the only one that looks good" - new: the dead box does not block movement and cannot be picked (base crate_x def: no able, obstacle and select on)
+	}
+	{Volume "piece02"
+		{able {obstacle 0} {select 0}}	; 2026-12-03 owner: "135, crate_x is the only one that looks good" - new: the dead box does not block movement and cannot be picked (base crate_x def: no able, obstacle and select on)
+	}
+}

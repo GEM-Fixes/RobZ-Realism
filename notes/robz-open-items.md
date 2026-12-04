@@ -5789,6 +5789,23 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                       5 write all vehicle and gun defs, dated owner comment; humans stay as they are.
                   - Open [T]: sprite units against metres, whether the hover state shows in this game,
                     how a new .ebm is made (else the base .ebm is kept and only its texture replaced).
+            RESULT cratewreck, wave 23 (checked 00:02 2026-12-04; 26 new files + cannon.inc; CRLF, braces
+                  balance; not run [T]). Records E:/arsenal-tmp/wave23/cratewreck.records.md.
+                  - Owner "135, crate_x is the only one that looks good": a destroyed ammo box turns into the
+                    crate_x debris instead of being deleted. New folder entity/-vehicle/ammo_box/wreck:
+                    crate_x_ammo.mdl (base crate_x, root bone scaled 0.26 in its Matrix34), 4 meshes and
+                    3 materials copied from the base game, 18 defs ammo_box_<side>_<role>_xx.
+                  - Wreck size 1.58 x 1.57 x 0.46 m (box 0.80 x 1.59 x 0.68, crate_x 6.07 x 6.03 x 1.79).
+                  - cannon.inc ammo_box block: end sets tag destroyed and set_skeleton "_xx" sync (was
+                    delete); the four callers of end only run without the tag destroyed.
+                    Alert robz_ammo_box_end_twice.
+                  - Found [V code]: the box has prop vehicle, so vehicle.inc _explosion already tried the
+                    "_xx" swap and failed in the log; the resupply zone stops on tag destroyed
+                    (eSupplyZoneExtender.cpp:150); set_skeleton keeps the living scale (eEntity.cpp:201-213),
+                    so the scale sits in the model.
+                  - Open [T]: scaled bone draws right; debris is square where the box is long; does the
+                    wreck still count as a unit of its player or take passengers; death animation and
+                    cut_parts calls on a model without those bones (log lines?).
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat
