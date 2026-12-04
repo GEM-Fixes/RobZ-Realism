@@ -6425,6 +6425,40 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   (5) Cover mod: the unused human_fsm/stand.inc is dropped for good; my reading of
                   "and leave": the kneeling cover pose stays as integrated and the SS group names
                   stay as they are. CLOSED unless the owner corrects the reading.
+            N-132 AUDIT 02:29 2026-12-04, owner: "Where are we at with everything and is anything
+                  unfinished or dropped by accident from this entire session besides canister/shrapnel?"
+                  Full list: E:/arsenal-tmp/wave23/audit/session-audit.md. Dropped, now owed:
+                  (a) minimaps in vanilla style (N-93; 186 maps, no minimap.dds changed yet);
+                  (b) CHANGES.md and BALANCE.md entries for all of wave 23 (about 30 results);
+                  (c) the "WAVE 23 CLOSED" line; (d) obscheck does not read {able} in a .mdl volume;
+                  (e) wave 22 script leftovers (highvel_small on 17pdr / 77 mm rounds and
+                  bullet75.ger.apcbc, stand_left1 / stand_right1, shield list lacks r9 r10 l9 l10,
+                  13x96 round spawns blood twice, "Set 113" used for two lists);
+                  (f) plasma branches in set/interaction_terrain/effects (20 lines);
+                  (g) stray F in vehicle.inc line 2 (Set 148.1 open); (h) "%mgun" commander duck bug
+                  at tank.inc:2183 (N-56); (i) typo shell_verybigfg in bullet114_fin.fg.ammo and six
+                  tag-only knock-outs in tank.inc (N-44); (j) sdkfz7_2 body1.vol missing;
+                  (k) pak38_ger2 name; (l) IS-2 body2 117.4 not checked against Gates of Hell;
+                  (m) detail8 not on the no-shatter list. Also: 9 stale lines in these notes, three
+                  towed gun speed lookups never recorded, tools repo work uncommitted.
+                  BOT SCRIPT FOLDER: resource/script/multiplayer was emptied in the loose tree at
+                  02:10:44 (folder time), before the lua job started: 248 tracked files show as
+                  deleted (bot.maps.lua, bot.units.lua, 246 maps/*.lua); cause NOT found (no delete
+                  command in the main session record; no job record names the folder). Nothing is
+                  lost: all 250 files are in git HEAD and in the packed game copy. NOT restored yet:
+                  the owner may have cleared the folder for the new bot; asked in Set 149.
+                  LUA JOB (Workshop 3756666257, AI Spawn Improved, MIT, author marcohwlam): bot.lua
+                  and bot.data.lua replaced, flag_sectors.lua and gun_ratings.lua added, credit.md
+                  section 4 written. 38 unit names changed to 1.31.0 card names (m3_usa_seq ->
+                  m3_seq(usa) is [I]); all 389 names exist as cards; riflemans2(axis_minor) has no
+                  card. It REPLACES the RobZ bot (no shared code, only one bot.lua loads). bot.lua
+                  prints USERPROFILE, USERNAME and other environment values to game.log and writes
+                  aispawn_probe.txt into the game folder at each match start: left as is, asked in
+                  Set 149. No income boost comes with the Lua. NOT committed until Set 149 is
+                  answered. [T] nothing run in the game. Records: E:/arsenal-tmp/wave23/lua.records.md.
+                  MAP PREVIEWS: batch still running (78 of 186 at 02:29, about 2 minutes a map);
+                  1 failure: multi/4v4_ga'an (apostrophe in the map key refused by the tool).
+                  118 preview files uncommitted until the batch ends.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat
