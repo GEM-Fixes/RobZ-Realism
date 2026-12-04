@@ -10,7 +10,8 @@
 		{setting "shield" {thickness 4.5}}	; 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right"): shield 4.5 [G] 76mm_m43.def shield1-3, shield_lower 4.5; was 4 (armor_medium class)
 		; earlier: 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right"): barrel 20 [G] 76mm_m43.def ("gun" thickness 20); was 7
 		{setting "gun" {thickness 24}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 24 (gun 24 = 76mm_m43 mean wall 34.7 (how scale, measured) x 0.7 [E], was 20/20/20/20/20/20)
-		{setting "wheel" {thickness 0.5}}	; 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right"): tyres 0.5 [G] vehicle.ext wheel macro thickness 0.5; was 14 (class figure against rifle bullets)
+		; earlier: 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right"): tyres 0.5 [G] vehicle.ext wheel macro thickness 0.5; was 14 (class figure against rifle bullets)
+		{setting "wheel" {thickness 4}}	; 2026-12-03 (owner: "yes to the disc", Set 126 follow-up): steel disc with solid or sponge filled tyre 4 [E]: solid rubber and sponge filled GK tyres cannot go flat, the disc counts (3 to 5 mm); [I] Soviet gun on GK sponge-filled tyres (M-30 GK 1180x165 [H1] fortankmen; USV and F-22 metal truck wheels with rubber tyres [H1] Wikipedia); this carriage family used the same kind (M1943 regimental gun on the M-42 carriage); was 0.5
 	}
 
 	("wheel" args "wheelright")

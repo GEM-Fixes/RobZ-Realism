@@ -5695,6 +5695,23 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                     (pierce 50, blast 1); thickness readings stay. Closes Q-114.
                   - gunwheels follow-up: Pak 38, Pak 40 and the Soviet guns on sponge filled GK
                     tyres get the disc wheel figure 4 (they cannot go flat). Closes 129.1.
+            RESULT gunwheels follow-up, "yes to the disc" (checked 23:30; 26 defs, +52 -26 lines, CRLF, no
+                  apostrophes; not run [T]). List E:/arsenal-tmp/wave23/gunwheels/written2.txt.
+                  - Wheel 0.5 -> 4, steel disc with solid or sponge filled tyre: Pak 38 x3, Pak 40
+                    x2, np_pak40 [I]; ZiS-2 x2, ZiS-3 x4, 53-K, M-42 x2, m43, ML-20, BS-3 x2, D-1,
+                    52-K x3, 61-K [I]; M-30 x2 [H1]. 64 wheel volumes; koef 10 unchanged.
+                  - Weakest cases: 52-K, 61-K, BS-3 (by gun family only), Pak 38 (forum photos).
+                  - Test: rifle fire at a Pak 40 or ZiS-3 wheel past 70 m leaves it intact.
+            N-99  OWNER 23:30 2026-12-03: "Anything else with the entity fixing in any direction?"; "Does the
+                  blast rework handle the full scale of a hardy vet 5 guy and the regular guy well?"
+                  Answered from the notes and code readings, nothing changed:
+                  - Rework (test range): a kill roll kills outright (health_damage 100000) whatever
+                    the pool; the loss of a spared man is a flat figure sized on the 150 HP man
+                    (150 x chance). So a 100 HP man can die from a spared roll above about 0.67,
+                    and a 450 HP hardy veteran soaks about three near misses. Asked as Set 133:
+                    make the spared loss a share of the man own health.
+                  - Main mod (not reworked): flat 300 / 250 / 200 steps, cliff near 330 HP (F4 in
+                    robz-blast-units.md); a player-controlled hardy level 5 veteran is past it.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat

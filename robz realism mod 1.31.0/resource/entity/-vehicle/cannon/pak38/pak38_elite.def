@@ -13,7 +13,8 @@
 	; 2026-12-03 (owner on the Pak 38 / Pak 40 lower apron: "single"): rear apron plate removed with its model box, the lower apron is one 4 mm plate again (shield1, area 4); was: {Volume "shield1b" {tags "shield"} {component "shield"} {thickness 4}}
 	; earlier: 2026-12-03 armour split ("Then keep working on the armor updates"; 85.1 "use actual"): gun 25 [G] 50mm_pak38.def:10 barrel and cradle, was 7
 	{armor {setting "gun" {thickness 26}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 26 (gun 26 = 50mm_pak38 mean wall 37.0 (small scale, measured) x 0.7 [E], was 25/25/25/25/25/25; gun2 26 = 50mm_pak38 mean wall 37.0 (small scale, measured) x 0.7 [E], was 25/25/25/25/25/25)
-	{armor {setting "wheel" {thickness 0.5}}}	; 2026-12-03 armour split ("Then keep working on the armor updates"; 85.1 "use actual"): wheel 0.5 [G] vehicle.ext:546 pneumatic wheel, was 14
+	; earlier: 2026-12-03 armour split ("Then keep working on the armor updates"; 85.1 "use actual"): wheel 0.5 [G] vehicle.ext:546 pneumatic wheel, was 14
+	{armor {setting "wheel" {thickness 4}}}	; 2026-12-03 (owner: "yes to the disc", Set 126 follow-up): steel disc with solid or sponge filled tyre 4 [E]: solid rubber and sponge filled GK tyres cannot go flat, the disc counts (3 to 5 mm); [I] Pak 38 / Pak 40 pressed steel disc wheels with solid (lightened) rubber tyres (photos on a modelling forum; GoH sorts them pneumatic); was 0.5
 
 	; --- Godny hitbox armor (ported from GodnyMod: pak38.def) ---
 	("vol_gun_part" name(gun2))
