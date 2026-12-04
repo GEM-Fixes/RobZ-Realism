@@ -5362,6 +5362,29 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                     crate5_x (base entourage/x), trench_box_01_x to 04_x (mod). Nothing created.
                   - Q-110 (Set 124): Valour exact wrecks for pz6e_hun, pz6e_hun_vet, turan1_44 or
                     keep borrowed; ships own _x model after a test; which crate wreck for the boxes.
+            RESULT wrecks5, wave 23 (checked 22:18; 950 files in wreck x folders: 399 defs and 260 mdl
+                  changed, 289 .vol and 2 defs deleted; CRLF, braces balance, no apostrophes in added
+                  comments; committed and pushed; not run [T]).
+                  Records E:/arsenal-tmp/wave23/wrecks5.records.md; restore wrecks5/restore.js
+                  (dry run unless --write).
+                  - 121.1: 1215 utility volumes added by wreck job 4 removed from 260 models
+                    (inventory, inbody, hole_*, ram, highlights_mto, zip*, inturret, crew, sticky,
+                    turret_repair, fuel, incasemate, touch); 694 def blocks and 289 unused .vol gone.
+                    Utility volumes the original wreck had stay.
+                  - 121.2: 125 gun volumes back to the original wreck shape; 182 already matched; 40
+                    exist only as living copies, kept. 475 volumes in 440 wreck defs read the barrel
+                    figure of barrels/final.tsv [E]. sdkfz234 Saukopf faces kept.
+                  - 111.1 [I]: 28 defs on left wrecks corrected by geometry (np_sdkfz251 family,
+                    pz1b, jagdpanther top 40 -> 25, t34_2_ger and t34_3_43 bottom 0.1 -> 20, turan3
+                    front 0.1 -> 75).
+                  - 111.2: np_pak40_xx standr 0 -> 7 (no standl in the wreck model).
+                  - 111.3: sturmpz1_xx.def, t-38_xx.def removed (copies in wrecks5/removed/).
+                  - Faults made and fixed inside the job: line breaks in 278 defs, a gun block in
+                    the wrong place in 7 defs, NaN in 2 defs. Final check 0 FAIL.
+                  - Left: 9 plain Entity wreck defs with no own volumes; 77 final.tsv volumes not in
+                    their wreck model.
+                  - Q-111 (Set 125): delete the now unused sturmpz1_x and t-38 folder assets;
+                    map/multi/5v5_narva/01.mi places Entity t-38 twice, which has no def (old).
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat
