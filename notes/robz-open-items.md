@@ -6382,6 +6382,14 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   town_wall_cr2_1 and cr3_1 are named in the defs but missing in the mdl (base too).
                   TEST: climb the six objects; bolt rifle in chest-high cover returns to the kneel
                   with no jump.
+            N-129 OWNER 02:17 2026-12-04: "batch integrate just the non test lua scripts from here with
+                  credit" (Workshop item 3756666257, "AI Spawn Improved for RobZ 1.30.x",
+                  resource/script/multiplayer: bot.lua, bot.data.lua, flag_sectors.lua,
+                  gun_ratings.lua; the tests folder and the rest of that mod are not taken). The
+                  no-copy rule is lifted for these four files. Write job started (records
+                  E:/arsenal-tmp/wave23/lua.records.md): compare with what RobZ loads now, copy or
+                  merge, check unit names against the 1.31.0 buy sets and the calls against the AS64
+                  bot API, credit.md section 4 with the licence. Results: to be added.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat
