@@ -110,6 +110,8 @@
 	{mass 1500}
 
 	{armor {setting "stand" {thickness 7} {volumes "stand*"}}}	; 2026-12-03 ("get all the entities done"); owner 93.2 "old carriage": trails standl and standr 7 mm, the old carriage figure; was 0 (no area, no own value)
+	{volume "wheelleft" {tags "wheel"} {component "wheelleft"}}	; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally": wheel tag so the wheel tear and flat rows find this wheel; armour area stays the volume name (no thickness change). Was: untagged; the existing wheel part wheelleft now takes its hits too
+	{volume "wheelright" {tags "wheel"} {component "wheelright"}}	; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally": wheel tag so the wheel tear and flat rows find this wheel; armour area stays the volume name (no thickness change). Was: untagged; the existing wheel part wheelright now takes its hits too
 	{Extension "40mm_bofors.mdl"}
 
 

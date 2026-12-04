@@ -74,6 +74,8 @@
 	}
 
 	{mass 500}
+	{volume "wheelleft" {tags "wheel"}}	; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally": wheel tag so the wheel tear and flat rows find this wheel; armour area stays the volume name (no thickness change). Was: untagged; no wheel part in the def, so a flat cannot be set (alert robz_tear_wheel_no_part)
+	{volume "wheelright" {tags "wheel"}}	; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally": wheel tag so the wheel tear and flat rows find this wheel; armour area stays the volume name (no thickness change). Was: untagged; no wheel part in the def, so a flat cannot be set (alert robz_tear_wheel_no_part)
 	{Extension "maxson.mdl"}
 	(include "/properties/selection/robz_selbox_cannon_off.inc" tex("robz_selbox_l2w2.ebm") sx(0.2159) sy(0.2992) ox(-9))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 2.75 x 1.78 m [I] from the model, box 3.77 x 2.72 m, class l2w2, centre -0.45 m fore; was (include "/properties/selection/cannon.inc" scale(0.7))
 	{Chassis "track"

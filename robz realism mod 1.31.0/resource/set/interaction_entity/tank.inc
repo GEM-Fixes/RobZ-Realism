@@ -606,13 +606,16 @@
 							{call "explosion"}
 						}
 					}
-					{if rand %pierce_turret__tear
-						{if not "turret_teared"
-							{call "tear_turret_ap"}
-							{view stop "smoke4_7"}
-							{view stop "smoke4_5"}
-						}
-					}
+					; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally" (owner Q1): an AP hit no longer throws the turret of a live tank or armoured
+					;   car; the turret goes only on an ammunition or HE-load detonation (cut_parts). The tank_*.inc pierce_turret__tear
+					;   arguments stay as written but are no longer read. Was:
+;					{if rand %pierce_turret__tear
+;						{if not "turret_teared"
+;							{call "tear_turret_ap"}
+;							{view stop "smoke4_7"}
+;							{view stop "smoke4_5"}
+;						}
+;					}
 					; 2026-11-30 owner: "A" (start fire and open tops, W7 + W9): W7 ammunition fire by rack zone, face and fill (safety_fire.inc),
 					;   plus the electrical fire roll. Was: ("ammunition_loads" rand(%pierce_turret__ammo_fire) ammo(250 / 290 / 340))
 					;   by the flags light_tank / medium_tank / heavy_tank, 250 otherwise.
@@ -1936,6 +1939,11 @@
 		}
 	}
 	{on "tear_turret"
+		; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally" (owner Q1): the turret goes only on a detonation now.
+		; ALERT robz_tear_turret_live: a turret toss was asked of a tank that has not exploded (a live toss path is left).
+		{if not able "exploded"
+			{con "ROBZ-ALERT robz_tear_turret_live: a turret toss was asked of a tank that has not exploded, in tank.inc turret tear_turret"}
+		}
 		{if not "turret_teared"
 			{set "turret_teared" 1}
 			{components "turret" destroy}
@@ -1964,6 +1972,11 @@
 		}
 	}
 	{on "tear_turret_low"
+		; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally" (owner Q1): the turret goes only on a detonation now.
+		; ALERT robz_tear_turret_live: a turret toss was asked of a tank that has not exploded (a live toss path is left).
+		{if not able "exploded"
+			{con "ROBZ-ALERT robz_tear_turret_live: a turret toss was asked of a tank that has not exploded, in tank.inc turret tear_turret_low"}
+		}
 		{if not "turret_teared"
 			{set "turret_teared" 1}
 			{components "turret" destroy}
@@ -1992,6 +2005,11 @@
 		}
 	}
 	{on "tear_turret_high"
+		; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally" (owner Q1): the turret goes only on a detonation now.
+		; ALERT robz_tear_turret_live: a turret toss was asked of a tank that has not exploded (a live toss path is left).
+		{if not able "exploded"
+			{con "ROBZ-ALERT robz_tear_turret_live: a turret toss was asked of a tank that has not exploded, in tank.inc turret tear_turret_high"}
+		}
 		{if not "turret_teared"
 			{set "turret_teared" 1}
 			{components "turret" destroy}
@@ -2020,6 +2038,11 @@
 		}
 	}
 	{on "tear_turret_ap"
+		; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally" (owner Q1): the turret goes only on a detonation now.
+		; ALERT robz_tear_turret_live: a turret toss was asked of a tank that has not exploded (a live toss path is left).
+		{if not able "exploded"
+			{con "ROBZ-ALERT robz_tear_turret_live: a turret toss was asked of a tank that has not exploded, in tank.inc turret tear_turret_ap"}
+		}
 		{if not "turret_teared"
 			{set "turret_teared" 1}
 			{components "turret" destroy}
@@ -2072,25 +2095,29 @@
 }
 
 {"light tank turret"
-	{on bullet_hit
-		{if volume "turret"
-			{if stuff "big shell fg"
-				{if rand 0.8
-					{call "tear_turret"}
-				}
-			}
-		}
-	}
+	; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally" (owner Q1): a big HE shell no longer throws a live light tank turret. Was:
+;	{on bullet_hit
+;		{if volume "turret"
+;			{if stuff "big shell fg"
+;				{if rand 0.8
+;					{call "tear_turret"}
+;				}
+;			}
+;		}
+;	}
+	{on bullet_hit}
 }
 
 {"light_turret" ; turret for btr, car, ...
-	{on bullet_hit
-		{if volume "turret"
-			{if stuff "shell"
-				{call "tear_turret"}
-			}
-		}
-	}
+	; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally" (owner Q1): a shell no longer throws a live light turret (pz1, cars). Was:
+;	{on bullet_hit
+;		{if volume "turret"
+;			{if stuff "shell"
+;				{call "tear_turret"}
+;			}
+;		}
+;	}
+	{on bullet_hit}
 }
 
 {"armored_car"
@@ -2343,19 +2370,25 @@
 			}
 		}
 		{if min_energy 30
+			; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally" (owner Q1): a blast no longer throws a live medium tank turret (E over 30, 0.8);
+			;   the impulse stays. Was:
+;			{impulse up 0.1 0.1 dir 4 0.1}
+;			{if volume "turret"
+;				{if rand 0.8
+;					{call "tear_turret"}
+;				}
+;			}
 			{impulse up 0.1 0.1 dir 4 0.1}
-			{if volume "turret"
-				{if rand 0.8
-					{call "tear_turret"}
-				}
-			}
 			else min_energy 12
+			; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally" (owner Q1): a blast no longer throws a live medium tank turret (E over 12, 0.5);
+			;   the impulse stays. Was:
+;			{impulse up 0.1 0.1 dir 1.5 0.2}
+;			{if volume "turret"
+;				{if rand 0.5
+;					{call "tear_turret"}
+;				}
+;			}
 			{impulse up 0.1 0.1 dir 1.5 0.2}
-			{if volume "turret"
-				{if rand 0.5
-					{call "tear_turret"}
-				}
-			}
 			else min_energy 9
 			{impulse up 0.1 0.1 dir 1 0.2}
 			else min_energy 7
@@ -2487,19 +2520,25 @@
 			}
 		}
 		{if min_energy 30
+			; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally" (owner Q1): a blast no longer throws a live heavy tank turret (E over 30, 0.5);
+			;   the impulse stays. Was:
+;			{impulse up 1.5 0.1 dir 2.5 0.1}
+;			{if volume "turret"
+;				{if rand 0.5
+;					{call "tear_turret"}
+;				}
+;			}
 			{impulse up 1.5 0.1 dir 2.5 0.1}
-			{if volume "turret"
-				{if rand 0.5
-					{call "tear_turret"}
-				}
-			}
 			else min_energy 14
+			; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally" (owner Q1): a blast no longer throws a live heavy tank turret (E over 14, 0.3);
+			;   the impulse stays. Was:
+;			{impulse up 0.25 0.1 dir 0.35 0.1}
+;			{if volume "turret"
+;				{if rand 0.3
+;					{call "tear_turret"}
+;				}
+;			}
 			{impulse up 0.25 0.1 dir 0.35 0.1}
-			{if volume "turret"
-				{if rand 0.3
-					{call "tear_turret"}
-				}
-			}
 			else min_energy 8
 			{impulse up 0.2 0.1 dir 0.3 0.1}
 			else min_energy 3

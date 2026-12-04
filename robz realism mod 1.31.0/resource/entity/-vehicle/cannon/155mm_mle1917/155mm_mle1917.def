@@ -79,6 +79,8 @@
 		}
 	}
 	{mass 3300}
+	{volume "wheell2" {tags "wheel"} {component "wheelleft"}}	; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally": wheel tag so the wheel tear and flat rows find this wheel; armour area stays the volume name (no thickness change). Was: untagged; the existing wheel part wheelleft now takes its hits too
+	{volume "wheelr2" {tags "wheel"} {component "wheelright"}}	; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally": wheel tag so the wheel tear and flat rows find this wheel; armour area stays the volume name (no thickness change). Was: untagged; the existing wheel part wheelright now takes its hits too
 	{Extension "155mm_mle1917_schneider.mdl"}
 	(include "/properties/selection/robz_selbox_cannon_off.inc" tex("robz_selbox_l4w2.ebm") sx(0.2349) sy(0.8579) ox(-76.8))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 9.27 x 2.00 m [I] from the model, box 10.81 x 2.96 m, class l4w2, centre -3.84 m fore; was (include "/properties/selection/cannon.inc" scale(0.7))
 

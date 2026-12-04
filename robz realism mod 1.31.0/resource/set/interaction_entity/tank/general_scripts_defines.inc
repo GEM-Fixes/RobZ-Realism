@@ -1285,18 +1285,19 @@
 			{kick_entity_manager}
 
 		}
-		{if rand 0.5
-			("cut_shield_part" args "shieldl4")
-			("cut_shield_part" args "shieldl5")
-			("cut_shield_part" args "shieldr2")
-			("cut_shield_part" args "shieldr3")
-		}
-		{if rand 0.5
-			("cut_shield_part" args "shieldl2")
-			("cut_shield_part" args "shieldl3")
-			("cut_shield_part" args "shieldr4")
-			("cut_shield_part" args "shieldr1")
-		}
+		; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally": dead side-skirt rows dropped (survey 5c); skirts keep the break to tear rows. Was:
+;		{if rand 0.5
+;			("cut_shield_part" args "shieldl4")
+;			("cut_shield_part" args "shieldl5")
+;			("cut_shield_part" args "shieldr2")
+;			("cut_shield_part" args "shieldr3")
+;		}
+;		{if rand 0.5
+;			("cut_shield_part" args "shieldl2")
+;			("cut_shield_part" args "shieldl3")
+;			("cut_shield_part" args "shieldr4")
+;			("cut_shield_part" args "shieldr1")
+;		}
 		{call "check_burn_emit"}
 
 		{reset_manual_control}
@@ -1350,12 +1351,27 @@
 				}
 			}
 		)
-		("cut_part_rand" args "part1")
-		("cut_part_rand" args "part2")
-		("cut_part_rand" args "part3")
-		("cut_part_rand" args "part4")
-		("cut_part_rand" args "part5")
-		("cut_part_rand" args "part6")
+		; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally": part1..6 (0.5) only on a detonation; an energy overload kill (HE kill
+		;   with no load, destroy_energy_overload) throws none. Was (every death that reached cut_parts):
+;		("cut_part_rand" args "part1")
+;		("cut_part_rand" args "part2")
+;		("cut_part_rand" args "part3")
+;		("cut_part_rand" args "part4")
+;		("cut_part_rand" args "part5")
+;		("cut_part_rand" args "part6")
+		; ALERT robz_tear_tank_parts_no_load: part rows ran on a death that is neither a detonation (nx_ok) nor an
+		;   energy overload kill (an unknown death path reaches cut_parts).
+		{if not tagged "energy_overload"
+			{if not tagged "nx_ok"
+				{con "ROBZ-ALERT robz_tear_tank_parts_no_load: tank part rows ran on a death with no nx_ok and no energy_overload, in tank/general_scripts_defines.inc cut_parts"}
+			}
+			("cut_part_rand" args "part1")
+			("cut_part_rand" args "part2")
+			("cut_part_rand" args "part3")
+			("cut_part_rand" args "part4")
+			("cut_part_rand" args "part5")
+			("cut_part_rand" args "part6")
+		}
 		{delay 90 15
 			{view stop "deathfx"}
 			{view start "deathfx2"}

@@ -401,12 +401,29 @@
 				{delay_effect 20 5 "stop"}
 			}
 		)
-		("cut_part_v2" args "part1")
-		("cut_part_v2" args "part2")
-		("cut_part_v2" args "part3")
-		("cut_part_v2" args "part4")
-		("cut_part_v2" args "part5")
-		("cut_part_v2" args "part6")
+		; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally": a crush or collision death throws no parts (the crush guard cannon.inc has).
+		;   Was (the rows below ran on every death, crush included):
+;		("cut_part_v2" args "part1")
+;		("cut_part_v2" args "part2")
+;		("cut_part_v2" args "part3")
+;		("cut_part_v2" args "part4")
+;		("cut_part_v2" args "part5")
+;		("cut_part_v2" args "part6")
+		; ALERT robz_tear_car_death_ungated: part rows ran on a death that is neither a detonation (nx_ok) nor an
+		;   energy overload kill nor a crush (an unknown death path reaches cut_parts).
+		{if not "crush"
+			{if not tagged "nx_ok"
+				{if not tagged "energy_overload"
+					{con "ROBZ-ALERT robz_tear_car_death_ungated: car part rows ran on a death with no nx_ok, no energy_overload and no crush, in car.inc car cut_parts"}
+				}
+			}
+			("cut_part_v2" args "part1")
+			("cut_part_v2" args "part2")
+			("cut_part_v2" args "part3")
+			("cut_part_v2" args "part4")
+			("cut_part_v2" args "part5")
+			("cut_part_v2" args "part6")
+		}
 		;cut teared bones after SetSkeleton
 		; 2026-12-03 (owner: "102.3 remove after verifying they are really dead when robz loads on top of vanilla"): both branches removed, no script, def
 		;   or mission in RobZ over vanilla sets the flags cabine_teared or engine_teared (tested here only). No alert: an alert would keep both
@@ -438,24 +455,35 @@
 			{call "check_work_mover"}
 		}
 	}
+	; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally": wheel blast rows from robz_tear.inc (the same for 4, 6, 8 wheels):
+	;   blast E over 3 or mine E over 2.5 tears, E 1.5-3 (mine 1.5-2.5) lets the tyre down. Was (a mine under E 2.5 did
+	;   nothing, a blast flat was a component break with no wheel-part check):
+;	{on blast
+;		{if volume "wheel"
+;			{if stuff "mine"
+;				{if min_energy 2.5
+;					{call "tear_wheel"}
+;				}
+;				else min_energy 3
+;				{call "tear_wheel"}
+;				else min_energy 1.5
+;				{component break}
+;			}
+;		}
+;	}
+	; ALERT robz_tear_wheel_no_part (robz_tear_flat)
 	{on blast
-		{if volume "wheel"
-			{if stuff "mine"
-				{if min_energy 2.5
-					{call "tear_wheel"}
-				}
-				else min_energy 3
-				{call "tear_wheel"}
-				else min_energy 1.5
-				{component break}
-			}
-		}
+		("robz_tear_vehicle_wheel_blast")
 	}
 	{on pierce
 		{if volume "wheel"
 			{if stuff "shell"
+				; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally": a shell through a tyre lets it down (flat, robz_tear_flat), it does
+				;   not throw the wheel; only a blast tears a wheel off. Was (any shell over 20 mm tore the wheel):
+;				{if not stuff "zenite"
+;					{call "tear_wheel"}
 				{if not stuff "zenite"
-					{call "tear_wheel"}
+					("robz_tear_flat")
 					else
 					; 2026-12-03 (owner 122.2 "keep a script to cause shot tires by classes to go damaged and then from damaged after a period of time"):
 					;   a 20 mm (zenite) round through a tyre holes it like a bullet (robz_tyre_hole, end of file); was nothing here
@@ -482,21 +510,27 @@
 		{call "check_work_mover"}
 		{crew_enable place "driver" 0}
 	}
+	; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally": the one tear_wheel for 4, 6 and 8 wheels (robz_tear.inc robz_tear_vehicle_wheel):
+	;   4 wheels: one torn wheel stops the vehicle (unchanged); a half-track front wheel only slows it (steering lost). Was:
+;	{on "tear_wheel"
+;		{set "wheel_teared" 1}
+;		{spawn	"spheredust_small"}
+;		{component destroy}
+;		;		{con "effect tear wheel"}
+;		{tear "piece_medium_steel" bone from_volume id "wheel"
+;			{volumes disable bullet contact blast}	;prevent destroing at spawn moment
+;			{impulse up 6 4 dir 7 3}
+;		;{burn first_volume fx "smoke_dead_wheel" time 10 5}
+;		;{add_view "smoke_dead_wheel" "smoke" "basis"}
+;		;{fire radius 0.5 time 12 follow}
+;		;{view start "smoke"}
+;		;{delay_effect 10 5 "pause"}
+;		}
+;		{impulse up 0.3}
+;	}
+	; ALERT robz_tear_wheel_class_low (robz_tear_vehicle_wheel)
 	{on "tear_wheel"
-		{set "wheel_teared" 1}
-		{spawn	"spheredust_small"}
-		{component destroy}
-		;		{con "effect tear wheel"}
-		{tear "piece_medium_steel" bone from_volume id "wheel"
-			{volumes disable bullet contact blast}	;prevent destroing at spawn moment
-			{impulse up 6 4 dir 7 3}
-		;{burn first_volume fx "smoke_dead_wheel" time 10 5}
-		;{add_view "smoke_dead_wheel" "smoke" "basis"}
-		;{fire radius 0.5 time 12 follow}
-		;{view start "smoke"}
-		;{delay_effect 10 5 "pause"}
-		}
-		{impulse up 0.3}
+		("robz_tear_vehicle_wheel" args 1 5)
 	}
 	{on break
 		{if component "wheel"
@@ -515,6 +549,13 @@
 		{if component "wheel"
 			{call "robz_tyre_fixed"}
 		}
+	}
+	; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally": a death by explosion (nx_ok, no crush) throws each wheel at 0.25
+	;   (robz_tear.inc robz_tear_death_wheels, the old dead rand_tear_wheel made live); burn-out, crush and collision
+	;   throw none. Was: none (rand_tear_wheel defined, never called).
+	; ALERT robz_tear_death_no_wheel (robz_tear_death_wheels)
+	{on "cut_parts"
+		("robz_tear_death_wheels")
 	}
 	{on "check_work_mover" overload
 		; 2026-12-03 (owner 122.2 "maybe a script that stops vehicles from moving if an appreciable number of tires are damaged"):
@@ -563,27 +604,29 @@
 		}
 	}
 	{on "_explosion"
-		; rand_tear_wheel: {if {components} {tear}}
-		;   %0 - {components}, [?], {tear}, [?]
-		;   e.g. none (not called)
-		(define "rand_tear_wheel"
-			{if rand 0.5
-				;				{con "rnd tear wheel"}
-				{components %0 destroy}
-				{tear "piece_medium_steel" bone %0 id "wheel"
-					{volumes disable bullet contact blast}	;prevent destroing at spawn moment
-					{impulse up 7 4 dir 7 4}
-					;					{burn first_volume fx "smoke_dead_wheel" time 10 5}
-					{add_view "smoke_dead_wheel" "smoke" "basis"}
-					{view start "smoke"}
-					{delay_effect 10 5 "pause"}
-				}
-			}
-		)
-	;		("rand_tear_wheel" args "wheelleft1")
-	;		("rand_tear_wheel" args "wheelleft2")
-	;		("rand_tear_wheel" args "wheelright1")
-	;		("rand_tear_wheel" args "wheelright2")
+		; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally": the dead rand_tear_wheel is replaced by robz_tear_death_wheels (cut_parts
+		;   above). Was (never called; it used the volume name as the bone name):
+;		; rand_tear_wheel: {if {components} {tear}}
+;		;   %0 - {components}, [?], {tear}, [?]
+;		;   e.g. none (not called)
+;		(define "rand_tear_wheel"
+;			{if rand 0.5
+;				;				{con "rnd tear wheel"}
+;				{components %0 destroy}
+;				{tear "piece_medium_steel" bone %0 id "wheel"
+;					{volumes disable bullet contact blast}	;prevent destroing at spawn moment
+;					{impulse up 7 4 dir 7 4}
+;					;					{burn first_volume fx "smoke_dead_wheel" time 10 5}
+;					{add_view "smoke_dead_wheel" "smoke" "basis"}
+;					{view start "smoke"}
+;					{delay_effect 10 5 "pause"}
+;				}
+;			}
+;		)
+;	;		("rand_tear_wheel" args "wheelleft1")
+;	;		("rand_tear_wheel" args "wheelleft2")
+;	;		("rand_tear_wheel" args "wheelright1")
+;	;		("rand_tear_wheel" args "wheelright2")
 	}
 }
 {"wheeled_6 vehicle"
@@ -606,24 +649,35 @@
 	;		{call "tear_wheel"}
 	;	}
 	;}
+	; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally": wheel blast rows from robz_tear.inc (the same for 4, 6, 8 wheels):
+	;   blast E over 3 or mine E over 2.5 tears, E 1.5-3 (mine 1.5-2.5) lets the tyre down. Was (a mine under E 2.5 did
+	;   nothing, a blast flat was a component break with no wheel-part check):
+;	{on blast
+;		{if volume "wheel"
+;			{if stuff "mine"
+;				{if min_energy 2.5
+;					{call "tear_wheel"}
+;				}
+;				else min_energy 3
+;				{call "tear_wheel"}
+;				else min_energy 1.5
+;				{component break}
+;			}
+;		}
+;	}
+	; ALERT robz_tear_wheel_no_part (robz_tear_flat)
 	{on blast
-		{if volume "wheel"
-			{if stuff "mine"
-				{if min_energy 2.5
-					{call "tear_wheel"}
-				}
-				else min_energy 3
-				{call "tear_wheel"}
-				else min_energy 1.5
-				{component break}
-			}
-		}
+		("robz_tear_vehicle_wheel_blast")
 	}
 	{on pierce
 		{if volume "wheel"
 			{if stuff "shell"
+				; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally": a shell through a tyre lets it down (flat, robz_tear_flat), it does
+				;   not throw the wheel; only a blast tears a wheel off. Was (any shell over 20 mm tore the wheel):
+;				{if not stuff "zenite"
+;					{call "tear_wheel"}
 				{if not stuff "zenite"
-					{call "tear_wheel"}
+					("robz_tear_flat")
 					else
 					; 2026-12-03 (owner 122.2 "keep a script to cause shot tires by classes to go damaged and then from damaged after a period of time"):
 					;   a 20 mm (zenite) round through a tyre holes it like a bullet (robz_tyre_hole, end of file); was nothing here
@@ -650,26 +704,32 @@
 		{call "check_work_mover"}
 		{crew_enable place "driver" 0}
 	}
+	; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally": the one tear_wheel for 4, 6 and 8 wheels (robz_tear.inc robz_tear_vehicle_wheel):
+	;   6 wheels: the 1st torn wheel slows it, the 2nd stops it (unchanged); a half-track front wheel only slows it (steering lost). Was:
+;	{on "tear_wheel"
+;		{if destroyed "wheel" 1
+;			{set "wheel_teared" 1}
+;			{spawn	"spheredust_small"}
+;			{component destroy}
+;			{tear "piece_medium_steel" bone from_volume id "wheel"
+;				{volumes disable bullet contact blast}	;prevent destroing at spawn moment
+;				{impulse up 6 4 dir 7 3}
+;			}
+;			{impulse up 0.3}
+;			{delay 1 {impulse up 0.1}}
+;			else
+;			{spawn	"spheredust_small"}
+;			{component destroy}
+;			{tear "piece_medium_steel" bone from_volume id "wheel"
+;				{volumes disable bullet contact blast}	;prevent destroing at spawn moment
+;				{impulse up 6 4 dir 7 3}
+;			}
+;			{impulse up 0.3}
+;		}
+;	}
+	; ALERT robz_tear_wheel_class_low (robz_tear_vehicle_wheel)
 	{on "tear_wheel"
-		{if destroyed "wheel" 1
-			{set "wheel_teared" 1}
-			{spawn	"spheredust_small"}
-			{component destroy}
-			{tear "piece_medium_steel" bone from_volume id "wheel"
-				{volumes disable bullet contact blast}	;prevent destroing at spawn moment
-				{impulse up 6 4 dir 7 3}
-			}
-			{impulse up 0.3}
-			{delay 1 {impulse up 0.1}}
-			else
-			{spawn	"spheredust_small"}
-			{component destroy}
-			{tear "piece_medium_steel" bone from_volume id "wheel"
-				{volumes disable bullet contact blast}	;prevent destroing at spawn moment
-				{impulse up 6 4 dir 7 3}
-			}
-			{impulse up 0.3}
-		}
+		("robz_tear_vehicle_wheel" args 2 7)
 	}
 	{on break
 		{if component "wheel"
@@ -688,6 +748,13 @@
 		{if component "wheel"
 			{call "robz_tyre_fixed"}
 		}
+	}
+	; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally": a death by explosion (nx_ok, no crush) throws each wheel at 0.25
+	;   (robz_tear.inc robz_tear_death_wheels, the old dead rand_tear_wheel made live); burn-out, crush and collision
+	;   throw none. Was: none (rand_tear_wheel defined, never called).
+	; ALERT robz_tear_death_no_wheel (robz_tear_death_wheels)
+	{on "cut_parts"
+		("robz_tear_death_wheels")
 	}
 	{on "check_work_mover" overload
 		; 2026-12-03 (owner 122.2 "maybe a script that stops vehicles from moving if an appreciable number of tires are damaged"):
@@ -766,24 +833,35 @@
 	;		{call "tear_wheel"}
 	;	}
 	;}
+	; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally": wheel blast rows from robz_tear.inc (the same for 4, 6, 8 wheels):
+	;   blast E over 3 or mine E over 2.5 tears, E 1.5-3 (mine 1.5-2.5) lets the tyre down. Was (a mine under E 2.5 did
+	;   nothing, a blast flat was a component break with no wheel-part check):
+;	{on blast
+;		{if volume "wheel"
+;			{if stuff "mine"
+;				{if min_energy 2.5
+;					{call "tear_wheel"}
+;				}
+;				else min_energy 3
+;				{call "tear_wheel"}
+;				else min_energy 1.5
+;				{component break}
+;			}
+;		}
+;	}
+	; ALERT robz_tear_wheel_no_part (robz_tear_flat)
 	{on blast
-		{if volume "wheel"
-			{if stuff "mine"
-				{if min_energy 2.5
-					{call "tear_wheel"}
-				}
-				else min_energy 3
-				{call "tear_wheel"}
-				else min_energy 1.5
-				{component break}
-			}
-		}
+		("robz_tear_vehicle_wheel_blast")
 	}
 	{on pierce
 		{if volume "wheel"
 			{if stuff "shell"
+				; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally": a shell through a tyre lets it down (flat, robz_tear_flat), it does
+				;   not throw the wheel; only a blast tears a wheel off. Was (any shell over 20 mm tore the wheel):
+;				{if not stuff "zenite"
+;					{call "tear_wheel"}
 				{if not stuff "zenite"
-					{call "tear_wheel"}
+					("robz_tear_flat")
 					else
 					; 2026-12-03 (owner 122.2 "keep a script to cause shot tires by classes to go damaged and then from damaged after a period of time"):
 					;   a 20 mm (zenite) round through a tyre holes it like a bullet (robz_tyre_hole, end of file); was nothing here
@@ -810,26 +888,32 @@
 		{call "check_work_mover"}
 		{crew_enable place "driver" 0}
 	}
+	; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally": the one tear_wheel for 4, 6 and 8 wheels (robz_tear.inc robz_tear_vehicle_wheel):
+	;   8 wheels: the 1st torn wheel slows it, the 2nd stops it (was: the 3rd); a half-track front wheel only slows it (steering lost). Was:
+;	{on "tear_wheel"
+;		{if destroyed "wheel" 2
+;			{set "wheel_teared" 1}
+;			{spawn	"spheredust_small"}
+;			{component destroy}
+;			{tear "piece_medium_steel" bone from_volume id "wheel"
+;				{volumes disable bullet contact blast}	;prevent destroing at spawn moment
+;				{impulse up 6 4 dir 7 3}
+;			}
+;			{impulse up 0.3}
+;			{delay 1 {impulse up 0.1}}
+;			else
+;			{spawn	"spheredust_small"}
+;			{component destroy}
+;			{tear "piece_medium_steel" bone from_volume id "wheel"
+;				{volumes disable bullet contact blast}	;prevent destroing at spawn moment
+;				{impulse up 6 4 dir 7 3}
+;			}
+;			{impulse up 0.3}
+;		}
+;	}
+	; ALERT robz_tear_wheel_class_low (robz_tear_vehicle_wheel)
 	{on "tear_wheel"
-		{if destroyed "wheel" 2
-			{set "wheel_teared" 1}
-			{spawn	"spheredust_small"}
-			{component destroy}
-			{tear "piece_medium_steel" bone from_volume id "wheel"
-				{volumes disable bullet contact blast}	;prevent destroing at spawn moment
-				{impulse up 6 4 dir 7 3}
-			}
-			{impulse up 0.3}
-			{delay 1 {impulse up 0.1}}
-			else
-			{spawn	"spheredust_small"}
-			{component destroy}
-			{tear "piece_medium_steel" bone from_volume id "wheel"
-				{volumes disable bullet contact blast}	;prevent destroing at spawn moment
-				{impulse up 6 4 dir 7 3}
-			}
-			{impulse up 0.3}
-		}
+		("robz_tear_vehicle_wheel" args 2 9)
 	}
 	{on break
 		{if component "wheel"
@@ -848,6 +932,13 @@
 		{if component "wheel"
 			{call "robz_tyre_fixed"}
 		}
+	}
+	; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally": a death by explosion (nx_ok, no crush) throws each wheel at 0.25
+	;   (robz_tear.inc robz_tear_death_wheels, the old dead rand_tear_wheel made live); burn-out, crush and collision
+	;   throw none. Was: none (rand_tear_wheel defined, never called).
+	; ALERT robz_tear_death_no_wheel (robz_tear_death_wheels)
+	{on "cut_parts"
+		("robz_tear_death_wheels")
 	}
 	{on "check_work_mover" overload
 		; 2026-12-03 (owner 122.2 "maybe a script that stops vehicles from moving if an appreciable number of tires are damaged"):

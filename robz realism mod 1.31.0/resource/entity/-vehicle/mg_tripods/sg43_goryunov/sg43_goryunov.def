@@ -36,6 +36,8 @@
 			{item "plant" 5}
 		}
 	}
+	{volume "wheelleft" {tags "wheel"}}	; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally": wheel tag so the wheel tear and flat rows find this wheel; armour area stays the volume name (no thickness change). Was: untagged; no wheel part in the def, so a flat cannot be set (alert robz_tear_wheel_no_part)
+	{volume "wheelright" {tags "wheel"}}	; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally": wheel tag so the wheel tear and flat rows find this wheel; armour area stays the volume name (no thickness change). Was: untagged; no wheel part in the def, so a flat cannot be set (alert robz_tear_wheel_no_part)
 	{Extension "sg43_goryunov.mdl"}
 
 	{boarder

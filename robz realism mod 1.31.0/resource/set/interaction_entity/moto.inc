@@ -240,34 +240,56 @@
 				{delay_effect 20 5 "stop"}
 			}
 		)
-		; tear_wheel: {if {components} {tear}}
-		;   %0 - name of {components}, text in {tear}
-		;   e.g. ("tear_wheel" args wheel1)
-		(define "tear_wheel"
-			{if rand 0.2
-				{components "%0" destroy}
-				{tear "piece_medium_steel" bone "%0" id "wheel"
-					{volumes disable bullet contact blast}	;prevent destroing at spawn moment
-					{impulse up 6 4 dir 7 3}
-					{add_view "smoke_dead_wheel" "smoke" "basis"}
-					{view start "smoke"}
-					{delay_effect 10 5 "pause"}
-				}
-			}
-		)
-
+		; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally": the local tear_wheel define (0.2) is replaced by robz_tear_death_wheel (0.25,
+		;   robz_tear.inc), the same for every wheeled vehicle. Was:
+;		; tear_wheel: {if {components} {tear}}
+;		;   %0 - name of {components}, text in {tear}
+;		;   e.g. ("tear_wheel" args wheel1)
+;		(define "tear_wheel"
+;			{if rand 0.2
+;				{components "%0" destroy}
+;				{tear "piece_medium_steel" bone "%0" id "wheel"
+;					{volumes disable bullet contact blast}	;prevent destroing at spawn moment
+;					{impulse up 6 4 dir 7 3}
+;					{add_view "smoke_dead_wheel" "smoke" "basis"}
+;					{view start "smoke"}
+;					{delay_effect 10 5 "pause"}
+;				}
+;			}
+;		)
+;
 		{volumes disable contact}
 		{delay 14 {view stop "deathfx"}}
 
-		("tear_wheel" args wheel1)
-		("tear_wheel" args wheel2)
-		("tear_wheel" args wheel3)
-
-		("cut_part_burn" args "part1")
-		("cut_part_burn" args "part2")
-		("cut_part_burn" args "part3")
-		("cut_part_burn" args "part4")
-		("cut_part_burn" args "part5")
-		("cut_part_burn" args "part6")
+		; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally": wheels 0.25 each (was 0.2), and a crush or collision death throws
+		;   no wheel and no part (the crush guard cannon.inc has). Was (every death, crush included):
+;		("tear_wheel" args wheel1)
+;		("tear_wheel" args wheel2)
+;		("tear_wheel" args wheel3)
+;
+;		("cut_part_burn" args "part1")
+;		("cut_part_burn" args "part2")
+;		("cut_part_burn" args "part3")
+;		("cut_part_burn" args "part4")
+;		("cut_part_burn" args "part5")
+;		("cut_part_burn" args "part6")
+		; ALERT robz_tear_moto_death_ungated: wheel and part rows ran on a death that is neither a detonation (nx_ok)
+		;   nor an energy overload kill nor a crush.
+		{if not "crush"
+			{if not tagged "nx_ok"
+				{if not tagged "energy_overload"
+					{con "ROBZ-ALERT robz_tear_moto_death_ungated: motorcycle wheel and part rows ran on a death with no nx_ok, no energy_overload and no crush, in moto.inc moto cut_parts"}
+				}
+			}
+			("robz_tear_death_wheel" args wheel1)
+			("robz_tear_death_wheel" args wheel2)
+			("robz_tear_death_wheel" args wheel3)
+			("cut_part_burn" args "part1")
+			("cut_part_burn" args "part2")
+			("cut_part_burn" args "part3")
+			("cut_part_burn" args "part4")
+			("cut_part_burn" args "part5")
+			("cut_part_burn" args "part6")
+		}
 	}
 }

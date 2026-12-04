@@ -540,3 +540,23 @@ The alert robz_moto_contact_class (section above) was removed with the old bike 
 |                                |                                           | passed the explosion gate          |
 | robz_nx_gun_burn_called        | cannon.inc, _burn                         | something tried to set a gun       |
 |                                |                                           | burning; refused                   |
+| robz_tear_no_bone              | robz_tear.inc, robz_tear_bone             | a tear row found no bone of that   |
+|                                |                                           | name on the model (model gap)      |
+| robz_tear_wheel_no_part        | robz_tear.inc, robz_tear_flat             | wheel volume has no wheel part,    |
+|                                |                                           | no flat set (def gap)              |
+| robz_tear_wheel_class_low      | robz_tear.inc, robz_tear_vehicle_wheel    | more wheels destroyed than the     |
+|                                |                                           | wheel class block allows           |
+| robz_tear_death_no_wheel       | robz_tear.inc, robz_tear_death_wheels     | explosion death, wreck has no      |
+|                                |                                           | wheel bone to throw                |
+| robz_tear_gun_no_link          | cannon.inc, tear_wheel                    | gun lost a wheel, model has no     |
+|                                |                                           | link1 bone                         |
+| robz_tear_qblast_live          | cannon.inc, blast_hit                     | blast mark for the quiet wreck on  |
+|                                |                                           | a gun that is not wrecked          |
+| robz_tear_gun_death_ungated    | cannon.inc, cannon and mortar cut_parts   | explosion death of a gun without   |
+|                                |                                           | the explosion gate mark nx_ok      |
+| robz_tear_car_death_ungated    | car.inc, cut_parts                        | parts thrown on a death with no    |
+|                                |                                           | nx_ok, energy_overload or crush    |
+| robz_tear_moto_death_ungated   | moto.inc, cut_parts                       | same for motorcycles               |
+| robz_tear_turret_live          | tank.inc, tear_turret handlers            | turret toss asked of a live tank   |
+| robz_tear_tank_parts_no_load   | tank/general_scripts_defines.inc,         | parts on a tank death with no      |
+|                                | cut_parts                                 | nx_ok and no energy_overload       |

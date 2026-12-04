@@ -7081,6 +7081,48 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   killed it, bullets and solid shot swap to the wreck only. No model work: the
                   model gaps (44 gun wrecks without part bones, 49 shields on the turret bone, 62
                   skirt plates) get listed.
+            N-166 RESULT 07:34 2026-12-04 one piece tear rule, job tear, owner: "make sure the piece
+                  tear script applies as much as possible realistically and ubiformally"; "The
+                  tear is especially important in 'cannons' and whells". 17 files (1 new:
+                  set/interaction_entity/robz_tear.inc, 18 defines; cannon, car, moto, tank,
+                  tank/general_scripts_defines, entity.set; 10 defs), checked and committed. [T]
+                  not run in the game. Records: E:/arsenal-tmp/wave23/tear.records.md (table,
+                  def lists, model gaps, 8 game checks); backups tear/orig/. All chances [E].
+                  Guns, by blast energy E at the volume: shield on its own bone 0.5 at 2.5-6, 1.0
+                  over 6; wheel flat at 1.5-2.5, tear 0.4 else flat at 2.5-6, tear 1.0 over 6;
+                  trail legs 0.3 / 0.8; upper carriage 0.3 over 9 only. Solid shot: wheel flat,
+                  legs 0.3 from 75 mm up, no carriage toss. Detonation death: carriage 0.5,
+                  part1..6 0.5 each, wheels 0.25. Quiet wreck after a blast: part1..6 0.5; other
+                  quiet wrecks swap the model only. Torn gun wheel: link1 cut, gun cannot move.
+                  Wheels: shell through a tyre = flat; one tear_wheel for all wheel counts: 4
+                  wheels stop on the 1st torn, 6 and 8 slow on the 1st and stop on the 2nd (8 was
+                  the 3rd), half-track front wheel slows; explosion death each wheel 0.25 (moto
+                  was 0.2); none on burn-out, crush, collision; car part rows got the crush guard.
+                  Tanks: turret toss only on a detonation; removed pierce_turret__tear call, light
+                  and light_turret bullet_hit rows, medium / heavy blast_hit rows; no part1..6 on
+                  energy_overload; dead mp_destroy rows dropped.
+                  My picks, owner not asked: (1) carriage / turret only on detonation, guns also
+                  blast over 9; (2) small guns: parts fly only after a blast.
+                  Differs from the survey: no-bone alert uses {if bone "B" visible}; prop wheeled
+                  not added to 13 guns (it switches on the whole car wheel block), the gun blast
+                  handler reads the wheel tag instead; obice210 tag robz_tear_no_wheel (flat only).
+                  NOT DONE: k61_fix, flak38_wheeled_ger2, sg_small (base game defs only; a copy
+                  into the mod needs the owner); pm_38, sgrw_42 (wheels ride the cart bone); 5
+                  tagged defs have no wheel part; open-top blast tear of plates (survey 5c);
+                  vehicle.inc header and 4 tank class comments. Model gaps, no model work: 44 gun
+                  wrecks without part bones, 7 guns with no wreck model, 49 shields on the
+                  carriage bone, 13 guns without stand volumes, 14 wheeled guns with no link1
+                  bone, 6 mortars whose wheels have no volume.
+                  Unsure: tags appended to a volume keep its armour area (check 155mm wheell2)
+                  [I]; destroyed wheel count includes the wheel just destroyed [I];
+                  energy_overload = tank kill with no load [I]; torn wheels may show again on the
+                  wreck [T]; two empty {on bullet_hit} in tank.inc [T]; multiplayer sync of the
+                  rand rows [T]. Batch check flagged car.inc raw braces 0 -> 3: comment lines
+                  only, code braces 0 (wave6/brace338.js).
+            N-167 OWNER  07:34 2026-12-04 "Write the new minimaps"; "You should probably do the minimaps
+                  without shadow"; "Fix the the tools so those 2 can bandle" (map names with an
+                  apostrophe or a space). Running: minimap batch without shadows (184 maps),
+                  tool fix for the map name check; then pictures for the two maps.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat

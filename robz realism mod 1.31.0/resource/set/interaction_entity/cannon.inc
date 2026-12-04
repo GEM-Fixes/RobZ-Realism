@@ -131,16 +131,19 @@
 	; tear_bone: {spawn "spheredust_small"} {component} {tear "piece_large_steel"} {impulse}
 	;   bone - text in {tear}
 	;   e.g. ("tear_bone" bone(turret))
-	(define "tear_bone"
-		{spawn	"spheredust_small"}
-		{component destroy}
-		{tear "piece_large_steel" bone "%bone"
-			{volumes disable bullet contact blast}	;prevent destroing at spawn moment
-			{impulse up 6 4 dir 7 3}
-		}
-		{impulse up 0.3}
-	)
-
+	; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally":
+	;   tear_bone is replaced by robz_tear_bone (robz_tear.inc, checks the bone first and alerts robz_tear_no_bone);
+	;   its last users (turret and trail leg rows below) are gone. Was (live define):
+;	(define "tear_bone"
+;		{spawn	"spheredust_small"}
+;		{component destroy}
+;		{tear "piece_large_steel" bone "%bone"
+;			{volumes disable bullet contact blast}	;prevent destroing at spawn moment
+;			{impulse up 6 4 dir 7 3}
+;		}
+;		{impulse up 0.3}
+;	)
+;
 	; 2026-12-04 owner: "Small guns and mortars should not explode or burn out (how would they they have no engine)" (job noexplode2):
 	;   a gun, mortar, MG tripod or other unit with prop cannon that fails the explosion gate (vehicle.inc
 	;   robz_nx_check, no nx_ok) is knocked out quietly instead of the vehicle burn-out: the crash wreck of
@@ -158,6 +161,12 @@
 			{tags remove "ammo_overload"}
 			{tags remove "ammo_normal_load"}
 			{tags remove "instant_explosion"}
+			; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally" (owner Q2, by cause): a quiet wreck that follows a blast (tag robz_tear_blast, set
+			;   by blast_hit below for 0.5 s) marks the wreck, so cut_parts throws part1..6 at 0.5 like the blast
+			;   would; after bullets, solid shot or a collision only the wreck model is swapped. Was: none.
+			{if tagged "robz_tear_blast"
+				{tags add "robz_tear_qblast"}
+			}
 			("robz_crash_wreck" args 0)
 			{damage_report "body" "<c(FF8C00)>Knocked out<c(FFFFFF)>"}
 			{drop_orders}
@@ -195,75 +204,96 @@
 		;		}
 		;	}
 		;}
-		{if volume "turret"
-			{if stuff "shell_big" {if rand 0.3 ("tear_bone" bone(turret))}
-				else stuff "shell_big_no_filler" {if rand 0.3 ("tear_bone" bone(turret))}	; 2026-11-29 (owner: "Add the big caliber no filler and fit it in design"): as shell_big
-				else stuff "shell_verybig" {if rand 0.5 ("tear_bone" bone(turret))}
-				else stuff "shell_maximum" {if rand 0.8 ("tear_bone" bone(turret))}}
-		}
-		{if volume "turret1"
-			{if stuff "shell_big" {if rand 0.3 ("tear_bone" bone(turret1))}
-				else stuff "shell_big_no_filler" {if rand 0.3 ("tear_bone" bone(turret1))}	; 2026-11-29 (owner: "Add the big caliber no filler and fit it in design"): as shell_big
-				else stuff "shell_verybig" {if rand 0.5 ("tear_bone" bone(turret1))}
-				else stuff "shell_maximum" {if rand 0.8 ("tear_bone" bone(turret1))}}
-		}
-		{if volume "turret2"
-			{if stuff "shell_big" {if rand 0.3 ("tear_bone" bone(turret2))}
-				else stuff "shell_big_no_filler" {if rand 0.3 ("tear_bone" bone(turret2))}	; 2026-11-29 (owner: "Add the big caliber no filler and fit it in design"): as shell_big
-				else stuff "shell_verybig" {if rand 0.5 ("tear_bone" bone(turret2))}
-				else stuff "shell_maximum" {if rand 0.8 ("tear_bone" bone(turret2))}}
-		}
-		{if volume "turret3"
-			{if stuff "shell_big" {if rand 0.3 ("tear_bone" bone(turret3))}
-				else stuff "shell_big_no_filler" {if rand 0.3 ("tear_bone" bone(turret3))}	; 2026-11-29 (owner: "Add the big caliber no filler and fit it in design"): as shell_big
-				else stuff "shell_verybig" {if rand 0.5 ("tear_bone" bone(turret3))}
-				else stuff "shell_maximum" {if rand 0.8 ("tear_bone" bone(turret3))}}
-		}
-		{if volume "turret4"
-			{if stuff "shell_big" {if rand 0.3 ("tear_bone" bone(turret4))}
-				else stuff "shell_big_no_filler" {if rand 0.3 ("tear_bone" bone(turret4))}	; 2026-11-29 (owner: "Add the big caliber no filler and fit it in design"): as shell_big
-				else stuff "shell_verybig" {if rand 0.5 ("tear_bone" bone(turret4))}
-				else stuff "shell_maximum" {if rand 0.8 ("tear_bone" bone(turret4))}}
-		}
-	}
-	{on bullet_hit
-		{if volume "standl"
+		; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally" (owner Q1): a hit never throws the upper carriage; only a very large
+		;   blast (E over 9, on blast below) or the HE-load detonation (cut_parts) does. Was (AP toss rows):
+;		{if volume "turret"
+;			{if stuff "shell_big" {if rand 0.3 ("tear_bone" bone(turret))}
+;				else stuff "shell_big_no_filler" {if rand 0.3 ("tear_bone" bone(turret))}	; 2026-11-29 (owner: "Add the big caliber no filler and fit it in design"): as shell_big
+;				else stuff "shell_verybig" {if rand 0.5 ("tear_bone" bone(turret))}
+;				else stuff "shell_maximum" {if rand 0.8 ("tear_bone" bone(turret))}}
+;		}
+;		{if volume "turret1"
+;			{if stuff "shell_big" {if rand 0.3 ("tear_bone" bone(turret1))}
+;				else stuff "shell_big_no_filler" {if rand 0.3 ("tear_bone" bone(turret1))}	; 2026-11-29 (owner: "Add the big caliber no filler and fit it in design"): as shell_big
+;				else stuff "shell_verybig" {if rand 0.5 ("tear_bone" bone(turret1))}
+;				else stuff "shell_maximum" {if rand 0.8 ("tear_bone" bone(turret1))}}
+;		}
+;		{if volume "turret2"
+;			{if stuff "shell_big" {if rand 0.3 ("tear_bone" bone(turret2))}
+;				else stuff "shell_big_no_filler" {if rand 0.3 ("tear_bone" bone(turret2))}	; 2026-11-29 (owner: "Add the big caliber no filler and fit it in design"): as shell_big
+;				else stuff "shell_verybig" {if rand 0.5 ("tear_bone" bone(turret2))}
+;				else stuff "shell_maximum" {if rand 0.8 ("tear_bone" bone(turret2))}}
+;		}
+;		{if volume "turret3"
+;			{if stuff "shell_big" {if rand 0.3 ("tear_bone" bone(turret3))}
+;				else stuff "shell_big_no_filler" {if rand 0.3 ("tear_bone" bone(turret3))}	; 2026-11-29 (owner: "Add the big caliber no filler and fit it in design"): as shell_big
+;				else stuff "shell_verybig" {if rand 0.5 ("tear_bone" bone(turret3))}
+;				else stuff "shell_maximum" {if rand 0.8 ("tear_bone" bone(turret3))}}
+;		}
+;		{if volume "turret4"
+;			{if stuff "shell_big" {if rand 0.3 ("tear_bone" bone(turret4))}
+;				else stuff "shell_big_no_filler" {if rand 0.3 ("tear_bone" bone(turret4))}	; 2026-11-29 (owner: "Add the big caliber no filler and fit it in design"): as shell_big
+;				else stuff "shell_verybig" {if rand 0.5 ("tear_bone" bone(turret4))}
+;				else stuff "shell_maximum" {if rand 0.8 ("tear_bone" bone(turret4))}}
+;		}
+		; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally": a shell of 75 mm and up through a trail leg tears it at 0.3 [E]; a shell
+		;   through a wheel lets the tyre down (flat), it does not throw the wheel (robz_tear.inc). Was: the leg tore on any
+		;   shell over 20 mm at 1.0 (bullet_hit below), a wheel shell went to car.inc tear_wheel (prop wheeled only).
+		; ALERT robz_tear_no_bone (in robz_tear_bone), robz_stand_link_twice (kept), robz_tear_wheel_no_part (robz_tear_flat)
+		("robz_tear_gun_stand_pierce" args standl standl_tear standr_tear)
+		("robz_tear_gun_stand_pierce" args standl1 standl_tear standr_tear)
+		("robz_tear_gun_stand_pierce" args standl2 standl_tear standr_tear)
+		("robz_tear_gun_stand_pierce" args standr standr_tear standl_tear)
+		("robz_tear_gun_stand_pierce" args standr1 standr_tear standl_tear)
+		("robz_tear_gun_stand_pierce" args standr2 standr_tear standl_tear)
+		{if volume "wheel"
 			{if stuff "shell"
 				{if not stuff "zenite"
-					("tear_bone" bone(standl))
-					{tags add "standl_tear"}
-					{if tagged "standr_tear"
-						{tear "piece_medium_steel" bone "link1"
-							{impulse up 0 1}
-							{delete}
-						}
-					}
-				}
-			}
-		}
-		; 2026-12-03 (owner: "102.2 yes", fix the plain faults): the numbered trail legs (standl1, standl2, standr1, standr2: vickers, oerlikon) tear like
-		;   standl and standr: a left leg sets standl_tear, a right leg standr_tear, and one torn leg on each side drops the gun. Was: no branch.
-		; ALERT robz_stand_link_twice (2026-12-03): the gun body (bone link1) is torn a second time, so the first tear did not remove it
-		;   (the model has no bone link1). Costs one tag test, only when a leg tear finds both sides torn.
-		{if volume "standl1" {if stuff "shell" {if not stuff "zenite" ("tear_bone" bone(standl1)) {tags add "standl_tear"} {if tagged "standr_tear" {if tagged "stand_link_torn" {con "ROBZ-ALERT robz_stand_link_twice: the gun body link1 is torn a second time after leg standl1, the first tear did not remove it, in cannon.inc"}} {tags add "stand_link_torn"} {tear "piece_medium_steel" bone "link1" {impulse up 0 1} {delete}}}}}}
-		{if volume "standl2" {if stuff "shell" {if not stuff "zenite" ("tear_bone" bone(standl2)) {tags add "standl_tear"} {if tagged "standr_tear" {if tagged "stand_link_torn" {con "ROBZ-ALERT robz_stand_link_twice: the gun body link1 is torn a second time after leg standl2, the first tear did not remove it, in cannon.inc"}} {tags add "stand_link_torn"} {tear "piece_medium_steel" bone "link1" {impulse up 0 1} {delete}}}}}}
-		{if volume "standr1" {if stuff "shell" {if not stuff "zenite" ("tear_bone" bone(standr1)) {tags add "standr_tear"} {if tagged "standl_tear" {if tagged "stand_link_torn" {con "ROBZ-ALERT robz_stand_link_twice: the gun body link1 is torn a second time after leg standr1, the first tear did not remove it, in cannon.inc"}} {tags add "stand_link_torn"} {tear "piece_medium_steel" bone "link1" {impulse up 0 1} {delete}}}}}}
-		{if volume "standr2" {if stuff "shell" {if not stuff "zenite" ("tear_bone" bone(standr2)) {tags add "standr_tear"} {if tagged "standl_tear" {if tagged "stand_link_torn" {con "ROBZ-ALERT robz_stand_link_twice: the gun body link1 is torn a second time after leg standr2, the first tear did not remove it, in cannon.inc"}} {tags add "stand_link_torn"} {tear "piece_medium_steel" bone "link1" {impulse up 0 1} {delete}}}}}}
-		{if volume "standr"
-			{if stuff "shell"
-				{if not stuff "zenite"
-					("tear_bone" bone(standr))
-					{tags add "standr_tear"}
-					{if tagged "standl_tear"
-						{tear "piece_medium_steel" bone "link1"
-							{impulse up 0 1}
-							{delete}
-						}
-					}
+					("robz_tear_flat")
 				}
 			}
 		}
 	}
+	; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally": handler removed, the trail leg rows moved to on pierce (75 mm and up,
+	;   0.3) and on blast (robz_tear.inc table). Was (any shell over 20 mm tore the leg at 1.0):
+;	{on bullet_hit
+;		{if volume "standl"
+;			{if stuff "shell"
+;				{if not stuff "zenite"
+;					("tear_bone" bone(standl))
+;					{tags add "standl_tear"}
+;					{if tagged "standr_tear"
+;						{tear "piece_medium_steel" bone "link1"
+;							{impulse up 0 1}
+;							{delete}
+;						}
+;					}
+;				}
+;			}
+;		}
+;		; 2026-12-03 (owner: "102.2 yes", fix the plain faults): the numbered trail legs (standl1, standl2, standr1, standr2: vickers, oerlikon) tear like
+;		;   standl and standr: a left leg sets standl_tear, a right leg standr_tear, and one torn leg on each side drops the gun. Was: no branch.
+;		; ALERT robz_stand_link_twice (2026-12-03): the gun body (bone link1) is torn a second time, so the first tear did not remove it
+;		;   (the model has no bone link1). Costs one tag test, only when a leg tear finds both sides torn.
+;		{if volume "standl1" {if stuff "shell" {if not stuff "zenite" ("tear_bone" bone(standl1)) {tags add "standl_tear"} {if tagged "standr_tear" {if tagged "stand_link_torn" {con "ROBZ-ALERT robz_stand_link_twice: the gun body link1 is torn a second time after leg standl1, the first tear did not remove it, in cannon.inc"}} {tags add "stand_link_torn"} {tear "piece_medium_steel" bone "link1" {impulse up 0 1} {delete}}}}}}
+;		{if volume "standl2" {if stuff "shell" {if not stuff "zenite" ("tear_bone" bone(standl2)) {tags add "standl_tear"} {if tagged "standr_tear" {if tagged "stand_link_torn" {con "ROBZ-ALERT robz_stand_link_twice: the gun body link1 is torn a second time after leg standl2, the first tear did not remove it, in cannon.inc"}} {tags add "stand_link_torn"} {tear "piece_medium_steel" bone "link1" {impulse up 0 1} {delete}}}}}}
+;		{if volume "standr1" {if stuff "shell" {if not stuff "zenite" ("tear_bone" bone(standr1)) {tags add "standr_tear"} {if tagged "standl_tear" {if tagged "stand_link_torn" {con "ROBZ-ALERT robz_stand_link_twice: the gun body link1 is torn a second time after leg standr1, the first tear did not remove it, in cannon.inc"}} {tags add "stand_link_torn"} {tear "piece_medium_steel" bone "link1" {impulse up 0 1} {delete}}}}}}
+;		{if volume "standr2" {if stuff "shell" {if not stuff "zenite" ("tear_bone" bone(standr2)) {tags add "standr_tear"} {if tagged "standl_tear" {if tagged "stand_link_torn" {con "ROBZ-ALERT robz_stand_link_twice: the gun body link1 is torn a second time after leg standr2, the first tear did not remove it, in cannon.inc"}} {tags add "stand_link_torn"} {tear "piece_medium_steel" bone "link1" {impulse up 0 1} {delete}}}}}}
+;		{if volume "standr"
+;			{if stuff "shell"
+;				{if not stuff "zenite"
+;					("tear_bone" bone(standr))
+;					{tags add "standr_tear"}
+;					{if tagged "standl_tear"
+;						{tear "piece_medium_steel" bone "link1"
+;							{impulse up 0 1}
+;							{delete}
+;						}
+;					}
+;				}
+;			}
+;		}
+;	}
 	{on break_armor
 		{call "do_armor_break"}
 	}
@@ -280,6 +310,18 @@
 		}
 	}
 	{on blast_hit
+		; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally" (owner Q2): marks a blast for 0.5 s, so a quiet wreck that follows it
+		;   throws its wreck parts (robz_nx_burnout above). Canister ring codes (below 0.0002) never reach 0.5. Was: none.
+		; ALERT robz_tear_qblast_live: the quiet-wreck blast mark is on a gun that was not wrecked (the mark leaked).
+		{if tagged "robz_tear_qblast"
+			{if not tagged "nx_out"
+				{con "ROBZ-ALERT robz_tear_qblast_live: a gun carries the quiet-wreck blast mark but was not wrecked, in cannon.inc cannon blast_hit"}
+			}
+		}
+		{if min_energy 0.5
+			{tags add "robz_tear_blast"}
+			{delay 0.5 {tags remove "robz_tear_blast"}}
+		}
 		{if min_energy 5
 			{if not linked
 				{impulse up 0.5 0.2 dir 1 0.2}
@@ -313,54 +355,110 @@
 		;	}
 		;}
 
-		{if volume "turret"
-			{if min_energy 3 ("tear_bone" bone(turret))}
+		; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally": rows moved to on blast below (robz_tear.inc table): upper carriage
+		;   only over E 9 at 0.3 (owner Q1), trail legs 0.3 / 0.8. Was (E over 3 threw the carriage, E over 2.5 the leg, 1.0):
+;		{if volume "turret"
+;			{if min_energy 3 ("tear_bone" bone(turret))}
+;		}
+;		{if volume "turret1"
+;			{if min_energy 3 ("tear_bone" bone(turret1))}
+;		}
+;		{if volume "turret2"
+;			{if min_energy 3 ("tear_bone" bone(turret2))}
+;		}
+;		{if volume "turret3"
+;			{if min_energy 3 ("tear_bone" bone(turret3))}
+;		}
+;		{if volume "turret4"
+;			{if min_energy 3 ("tear_bone" bone(turret4))}
+;		}
+;
+;		{if volume "standl"
+;			{if min_energy 2.5
+;				("tear_bone" bone(standl))
+;				{tags add "standl_tear"}
+;				{if tagged "standr_tear"
+;					{tear "piece_medium_steel" bone "link1"
+;						{impulse up 0 1}
+;						{delete}
+;					}
+;				}
+;			}
+;		}
+;		; 2026-12-03 (owner: "102.2 yes", fix the plain faults): the numbered trail legs (standl1, standl2, standr1, standr2: vickers, oerlikon) tear like
+;		;   standl and standr: a left leg sets standl_tear, a right leg standr_tear, and one torn leg on each side drops the gun. Was: no branch.
+;		; ALERT robz_stand_link_twice (2026-12-03): the gun body (bone link1) is torn a second time, so the first tear did not remove it
+;		;   (the model has no bone link1). Costs one tag test, only when a leg tear finds both sides torn.
+;		{if volume "standl1" {if min_energy 2.5 ("tear_bone" bone(standl1)) {tags add "standl_tear"} {if tagged "standr_tear" {if tagged "stand_link_torn" {con "ROBZ-ALERT robz_stand_link_twice: the gun body link1 is torn a second time after leg standl1, the first tear did not remove it, in cannon.inc"}} {tags add "stand_link_torn"} {tear "piece_medium_steel" bone "link1" {impulse up 0 1} {delete}}}}}
+;		{if volume "standl2" {if min_energy 2.5 ("tear_bone" bone(standl2)) {tags add "standl_tear"} {if tagged "standr_tear" {if tagged "stand_link_torn" {con "ROBZ-ALERT robz_stand_link_twice: the gun body link1 is torn a second time after leg standl2, the first tear did not remove it, in cannon.inc"}} {tags add "stand_link_torn"} {tear "piece_medium_steel" bone "link1" {impulse up 0 1} {delete}}}}}
+;		{if volume "standr1" {if min_energy 2.5 ("tear_bone" bone(standr1)) {tags add "standr_tear"} {if tagged "standl_tear" {if tagged "stand_link_torn" {con "ROBZ-ALERT robz_stand_link_twice: the gun body link1 is torn a second time after leg standr1, the first tear did not remove it, in cannon.inc"}} {tags add "stand_link_torn"} {tear "piece_medium_steel" bone "link1" {impulse up 0 1} {delete}}}}}
+;		{if volume "standr2" {if min_energy 2.5 ("tear_bone" bone(standr2)) {tags add "standr_tear"} {if tagged "standl_tear" {if tagged "stand_link_torn" {con "ROBZ-ALERT robz_stand_link_twice: the gun body link1 is torn a second time after leg standr2, the first tear did not remove it, in cannon.inc"}} {tags add "stand_link_torn"} {tear "piece_medium_steel" bone "link1" {impulse up 0 1} {delete}}}}}
+;		{if volume "standr"
+;			{if min_energy 2.5
+;				("tear_bone" bone(standr))
+;				{tags add "standr_tear"}
+;				{if tagged "standl_tear"
+;					{tear "piece_medium_steel" bone "link1"
+;						{impulse up 0 1}
+;						{delete}
+;					}
+;				}
+;			}
+;		}
+	}
+	; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally": one blast tear table for every towed gun, mortar and MG stand
+	;   (robz_tear.inc): a shield on its own bone, wheels, trail legs, the upper carriage only over E 9 (owner Q1).
+	;   Overload: the car.inc wheel blast rows (tear over E 3, no flat) no longer run on guns with the prop wheeled;
+	;   guns without that prop (13 defs) get wheel rows for the first time. Def tag robz_tear_no_wheel: wheels on a
+	;   carriage bone, flat only. Was: no blast handler here; shields torn only on flak18a and flak36a.
+	; ALERT robz_tear_no_bone (robz_tear_bone), robz_tear_wheel_no_part (robz_tear_flat), robz_stand_link_twice (kept)
+	{on blast overload
+		{if volume "shield_front" ("robz_tear_gun_shield_blast" args shield_front)
+			else volume "shield_left1" ("robz_tear_gun_shield_blast" args shield_left1)
+			else volume "shield_right1" ("robz_tear_gun_shield_blast" args shield_right1)
+			else volume "shield_left" ("robz_tear_gun_shield_blast" args shield_left)
+			else volume "shield_right" ("robz_tear_gun_shield_blast" args shield_right)
+			else volume "shield13" ("robz_tear_gun_shield_blast" args shield13)
+			else volume "shield12" ("robz_tear_gun_shield_blast" args shield12)
+			else volume "shield11" ("robz_tear_gun_shield_blast" args shield11)
+			else volume "shield10" ("robz_tear_gun_shield_blast" args shield10)
+			else volume "shield9" ("robz_tear_gun_shield_blast" args shield9)
+			else volume "shield8" ("robz_tear_gun_shield_blast" args shield8)
+			else volume "shield6" ("robz_tear_gun_shield_blast" args shield6)
+			else volume "shield5" ("robz_tear_gun_shield_blast" args shield5)
+			else volume "shield7" ("robz_tear_gun_shield_blast" args shield7)
+			else volume "shield4" ("robz_tear_gun_shield_blast" args shield4)
+			else volume "shield3" ("robz_tear_gun_shield_blast" args shield3)
+			else volume "shield2" ("robz_tear_gun_shield_blast" args shield2)
+			else volume "shield1" ("robz_tear_gun_shield_blast" args shield1)
+			else volume "shield" ("robz_tear_gun_shield_blast" args shield)
 		}
-		{if volume "turret1"
-			{if min_energy 3 ("tear_bone" bone(turret1))}
-		}
-		{if volume "turret2"
-			{if min_energy 3 ("tear_bone" bone(turret2))}
-		}
-		{if volume "turret3"
-			{if min_energy 3 ("tear_bone" bone(turret3))}
-		}
-		{if volume "turret4"
-			{if min_energy 3 ("tear_bone" bone(turret4))}
-		}
-
-		{if volume "standl"
-			{if min_energy 2.5
-				("tear_bone" bone(standl))
-				{tags add "standl_tear"}
-				{if tagged "standr_tear"
-					{tear "piece_medium_steel" bone "link1"
-						{impulse up 0 1}
-						{delete}
-					}
+		{if volume "wheel"
+			{if tagged "robz_tear_no_wheel"
+				{if min_energy 1.5 ("robz_tear_flat")}
+				else min_energy 6
+				{call "tear_wheel"}
+				else min_energy 2.5
+				{if rand 0.4
+					{call "tear_wheel"}
+					else
+					("robz_tear_flat")
 				}
+				else min_energy 1.5
+				("robz_tear_flat")
 			}
 		}
-		; 2026-12-03 (owner: "102.2 yes", fix the plain faults): the numbered trail legs (standl1, standl2, standr1, standr2: vickers, oerlikon) tear like
-		;   standl and standr: a left leg sets standl_tear, a right leg standr_tear, and one torn leg on each side drops the gun. Was: no branch.
-		; ALERT robz_stand_link_twice (2026-12-03): the gun body (bone link1) is torn a second time, so the first tear did not remove it
-		;   (the model has no bone link1). Costs one tag test, only when a leg tear finds both sides torn.
-		{if volume "standl1" {if min_energy 2.5 ("tear_bone" bone(standl1)) {tags add "standl_tear"} {if tagged "standr_tear" {if tagged "stand_link_torn" {con "ROBZ-ALERT robz_stand_link_twice: the gun body link1 is torn a second time after leg standl1, the first tear did not remove it, in cannon.inc"}} {tags add "stand_link_torn"} {tear "piece_medium_steel" bone "link1" {impulse up 0 1} {delete}}}}}
-		{if volume "standl2" {if min_energy 2.5 ("tear_bone" bone(standl2)) {tags add "standl_tear"} {if tagged "standr_tear" {if tagged "stand_link_torn" {con "ROBZ-ALERT robz_stand_link_twice: the gun body link1 is torn a second time after leg standl2, the first tear did not remove it, in cannon.inc"}} {tags add "stand_link_torn"} {tear "piece_medium_steel" bone "link1" {impulse up 0 1} {delete}}}}}
-		{if volume "standr1" {if min_energy 2.5 ("tear_bone" bone(standr1)) {tags add "standr_tear"} {if tagged "standl_tear" {if tagged "stand_link_torn" {con "ROBZ-ALERT robz_stand_link_twice: the gun body link1 is torn a second time after leg standr1, the first tear did not remove it, in cannon.inc"}} {tags add "stand_link_torn"} {tear "piece_medium_steel" bone "link1" {impulse up 0 1} {delete}}}}}
-		{if volume "standr2" {if min_energy 2.5 ("tear_bone" bone(standr2)) {tags add "standr_tear"} {if tagged "standl_tear" {if tagged "stand_link_torn" {con "ROBZ-ALERT robz_stand_link_twice: the gun body link1 is torn a second time after leg standr2, the first tear did not remove it, in cannon.inc"}} {tags add "stand_link_torn"} {tear "piece_medium_steel" bone "link1" {impulse up 0 1} {delete}}}}}
-		{if volume "standr"
-			{if min_energy 2.5
-				("tear_bone" bone(standr))
-				{tags add "standr_tear"}
-				{if tagged "standl_tear"
-					{tear "piece_medium_steel" bone "link1"
-						{impulse up 0 1}
-						{delete}
-					}
-				}
-			}
-		}
+		("robz_tear_gun_stand_blast" args standl standl_tear standr_tear)
+		("robz_tear_gun_stand_blast" args standl1 standl_tear standr_tear)
+		("robz_tear_gun_stand_blast" args standl2 standl_tear standr_tear)
+		("robz_tear_gun_stand_blast" args standr standr_tear standl_tear)
+		("robz_tear_gun_stand_blast" args standr1 standr_tear standl_tear)
+		("robz_tear_gun_stand_blast" args standr2 standr_tear standl_tear)
+		("robz_tear_gun_turret_blast" args turret)
+		("robz_tear_gun_turret_blast" args turret1)
+		("robz_tear_gun_turret_blast" args turret2)
+		("robz_tear_gun_turret_blast" args turret3)
+		("robz_tear_gun_turret_blast" args turret4)
 	}
 	{on "cut_parts"
 		; 2026-12-04 owner: "More damage should probably be done in collisions no? Especially when forced on by a tank. Things like a gun should get wrecked if its in the way": no death smoke and no parts thrown when the gun was wrecked in a crash (flag crush, robz_crash.inc robz_crash_wreck). Was: always
@@ -368,23 +466,46 @@
 			{add_view "smoke_dead_norm" "deathfx" "FXfire1"}
 			{view start "deathfx"}
 		}
-		; cut_part_call: {tear "piece_medium_steel" {impulse} {call}}
-		;   %0 - {tear}, [?]
-		;   e.g. ("cut_part_call" args "part1")
-		(define "cut_part_call"
-			{tear "piece_medium_steel" bone %0
-				{impulse up 8 1 dir 5 2 cx 5 2 cy 5 2 rnd_dir 10 no_position}
-				{call "check_delete_part"}
+		; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally": one death table for guns (robz_tear.inc). Explosion death (HE load
+		;   detonated, tag nx_ok): torn bones cut again on the wreck, upper carriage 0.5 (up 6), part1..6 0.5 each.
+		;   Quiet wreck after a blast (owner Q2): torn bones cut again, part1..6 0.5 each. Quiet wreck after bullets or
+		;   solid shot, and a crash: torn bones cut again only. Was (part1..6 at 1.0 on every death but a crush):
+;		; cut_part_call: {tear "piece_medium_steel" {impulse} {call}}
+;		;   %0 - {tear}, [?]
+;		;   e.g. ("cut_part_call" args "part1")
+;		(define "cut_part_call"
+;			{tear "piece_medium_steel" bone %0
+;				{impulse up 8 1 dir 5 2 cx 5 2 cy 5 2 rnd_dir 10 no_position}
+;				{call "check_delete_part"}
+;			}
+;		)
+;		{if not "crush"	; 2026-12-04 owner: "More damage should probably be done in collisions no? Especially when forced on by a tank. Things like a gun should get wrecked if its in the way": as above
+;			("cut_part_call" args "part1")
+;			("cut_part_call" args "part2")
+;			("cut_part_call" args "part3")
+;			("cut_part_call" args "part4")
+;			("cut_part_call" args "part5")
+;			("cut_part_call" args "part6")
+;			{delay 14 {view stop "deathfx"}}
+;		}
+		; ALERT robz_tear_gun_death_ungated: the explosion death (no crush) ran on a gun without nx_ok (the gate was skipped).
+		{if not "crush"
+			{if not tagged "nx_ok"
+				{con "ROBZ-ALERT robz_tear_gun_death_ungated: a gun reached the explosion death without passing the explosion gate (no nx_ok), parts thrown anyway, in cannon.inc cannon cut_parts"}
 			}
-		)
-		{if not "crush"	; 2026-12-04 owner: "More damage should probably be done in collisions no? Especially when forced on by a tank. Things like a gun should get wrecked if its in the way": as above
-			("cut_part_call" args "part1")
-			("cut_part_call" args "part2")
-			("cut_part_call" args "part3")
-			("cut_part_call" args "part4")
-			("cut_part_call" args "part5")
-			("cut_part_call" args "part6")
+			("robz_tear_gun_recut")
+			("robz_tear_gun_death_turret" args turret)
+			("robz_tear_gun_death_turret" args turret1)
+			("robz_tear_gun_death_turret" args turret2)
+			("robz_tear_gun_death_turret" args turret3)
+			("robz_tear_gun_death_turret" args turret4)
+			("robz_tear_gun_parts")
 			{delay 14 {view stop "deathfx"}}
+			else tagged "robz_tear_qblast"
+			("robz_tear_gun_recut")
+			("robz_tear_gun_parts")
+			else
+			("robz_tear_gun_recut")
 		}
 	}
 	{on operatable on
@@ -491,84 +612,109 @@
 			}
 		}
 	}
-	{on "tear_wheel"
-		;{set "wheel_teared" 1}
-		{spawn	"spheredust_small"}
-		{component destroy}
-		;{tear "piece_medium_steel" bone from_volume id "wheel"
-		;	{volumes disable bullet contact blast}	;prevent destroing at spawn moment
-		;	{impulse up 6 4 dir 7 3}
-		;}
-		{tear "piece_medium_steel" bone "link1"
-			{volumes disable bullet contact blast}	;prevent destroing at spawn moment
-			{impulse up 0 1}
-			{delete}
+	; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally": one gun wheel tear: the hit wheel flies off (robz_tear_wheel_piece),
+	;   the tow link (link1) goes, the gun cannot move or be towed. Overload: the car.inc tear_wheel (movement by wheel
+	;   count) is for vehicles. Was (no wheel thrown here, its from_volume tear was commented out):
+;	{on "tear_wheel"
+;		;{set "wheel_teared" 1}
+;		{spawn	"spheredust_small"}
+;		{component destroy}
+;		;{tear "piece_medium_steel" bone from_volume id "wheel"
+;		;	{volumes disable bullet contact blast}	;prevent destroing at spawn moment
+;		;	{impulse up 6 4 dir 7 3}
+;		;}
+;		{tear "piece_medium_steel" bone "link1"
+;			{volumes disable bullet contact blast}	;prevent destroing at spawn moment
+;			{impulse up 0 1}
+;			{delete}
+;		}
+;		{impulse up 0.3}
+;		{chassis_work 0}
+;	}
+	; ALERT robz_tear_gun_no_link: a gun lost a wheel but its model has no tow link bone link1 (once per unit).
+	{on "tear_wheel" overload
+		{set "wheel_teared" 1}
+		("robz_tear_wheel_piece")
+		{if bone "link1" visible
+			{tear "piece_medium_steel" bone "link1"
+				{volumes disable bullet contact blast}
+				{impulse up 0 1}
+				{delete}
+			}
 		}
-		{impulse up 0.3}
+		{if not bone "link1"
+			{if not tagged "robz_tear_nl_said"
+				{tags add "robz_tear_nl_said"}
+				{con "ROBZ-ALERT robz_tear_gun_no_link: a gun lost a wheel but its model has no tow link bone link1 (model gap, once per unit), in cannon.inc cannon tear_wheel"}
+			}
+		}
 		{chassis_work 0}
 	}
 }
 {"bs3"
-	; wheel_tear_bs3: {set "wheel_teared"} {spawn "spheredust_small"} {component} {tear "piece_medium_steel"} x3 {impulse} {chassis_work}
-	;   wheel_1 - text in {tear}
-	;   wheel_2 - text in {tear}
-	;   e.g. ("wheel_tear_bs3" wheel_1(wheell1) wheel_2(wheell2))
-	(define "wheel_tear_bs3"
-		{set "wheel_teared" 1}
-		{spawn	"spheredust_small"}
-		{component destroy}
-		{tear "piece_medium_steel" bone "%wheel_1"
-			{volumes disable bullet contact blast}	;prevent destroing at spawn moment
-			{impulse up 6 4 dir 7 3}
-		}
-		{tear "piece_medium_steel" bone "%wheel_2"
-			{volumes disable bullet contact blast}	;prevent destroing at spawn moment
-			{impulse up 6 4 dir 7 3}
-		}
-		{tear "piece_medium_steel" bone "link1"
-			;{volumes disable bullet contact blast}	;prevent destroing at spawn moment
-			{impulse up 0 1}
-			{delete}
-		}
-		{impulse up 0.3}
-		{chassis_work 0}
-	)
-	{on pierce
-		{if stuff "shell"
-			{if not stuff "zenite"
-				{if volume "wheelleft1"
-					("wheel_tear_bs3" wheel_1(wheell1) wheel_2(wheell2))
-				}
-				{if volume "wheelleft2"
-					("wheel_tear_bs3" wheel_1(wheell1) wheel_2(wheell2))
-				}
-				{if volume "wheelright1"
-					("wheel_tear_bs3" wheel_1(wheelr1) wheel_2(wheelr2))
-				}
-				{if volume "wheelright2"
-					("wheel_tear_bs3" wheel_1(wheelr1) wheel_2(wheelr2))
-				}
-			}
-		}
-	}
-	{on blast_hit
-		{if volume "wheel"
-			{if min_energy 2.5
-				{if volume "wheelleft1"
-					("wheel_tear_bs3" wheel_1(wheelleft1) wheel_2(wheelleft2))
-				}
-				{if volume "wheelleft2"
-					("wheel_tear_bs3" wheel_1(wheelleft1) wheel_2(wheelleft2))
-				}
-				{if volume "wheelright1"
-					("wheel_tear_bs3" wheel_1(wheelright1) wheel_2(wheelright2))
-				}
-				{if volume "wheelright2"
-					("wheel_tear_bs3" wheel_1(wheelright1) wheel_2(wheelright2))
-				}
-			}
-		}
-	}
+	; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally": bs3 wheels follow the one gun wheel rule of the cannon block (blast
+	;   table, flat on a shell). The whole-side rule also threw the twin wheel; its blast rows named bones bs3.mdl does
+	;   not have (wheelleft1, the bones are wheell1 wheell2 wheelr1 wheelr2), so only the shell rows ever threw. Was:
+;	; wheel_tear_bs3: {set "wheel_teared"} {spawn "spheredust_small"} {component} {tear "piece_medium_steel"} x3 {impulse} {chassis_work}
+;	;   wheel_1 - text in {tear}
+;	;   wheel_2 - text in {tear}
+;	;   e.g. ("wheel_tear_bs3" wheel_1(wheell1) wheel_2(wheell2))
+;	(define "wheel_tear_bs3"
+;		{set "wheel_teared" 1}
+;		{spawn	"spheredust_small"}
+;		{component destroy}
+;		{tear "piece_medium_steel" bone "%wheel_1"
+;			{volumes disable bullet contact blast}	;prevent destroing at spawn moment
+;			{impulse up 6 4 dir 7 3}
+;		}
+;		{tear "piece_medium_steel" bone "%wheel_2"
+;			{volumes disable bullet contact blast}	;prevent destroing at spawn moment
+;			{impulse up 6 4 dir 7 3}
+;		}
+;		{tear "piece_medium_steel" bone "link1"
+;			;{volumes disable bullet contact blast}	;prevent destroing at spawn moment
+;			{impulse up 0 1}
+;			{delete}
+;		}
+;		{impulse up 0.3}
+;		{chassis_work 0}
+;	)
+;	{on pierce
+;		{if stuff "shell"
+;			{if not stuff "zenite"
+;				{if volume "wheelleft1"
+;					("wheel_tear_bs3" wheel_1(wheell1) wheel_2(wheell2))
+;				}
+;				{if volume "wheelleft2"
+;					("wheel_tear_bs3" wheel_1(wheell1) wheel_2(wheell2))
+;				}
+;				{if volume "wheelright1"
+;					("wheel_tear_bs3" wheel_1(wheelr1) wheel_2(wheelr2))
+;				}
+;				{if volume "wheelright2"
+;					("wheel_tear_bs3" wheel_1(wheelr1) wheel_2(wheelr2))
+;				}
+;			}
+;		}
+;	}
+;	{on blast_hit
+;		{if volume "wheel"
+;			{if min_energy 2.5
+;				{if volume "wheelleft1"
+;					("wheel_tear_bs3" wheel_1(wheelleft1) wheel_2(wheelleft2))
+;				}
+;				{if volume "wheelleft2"
+;					("wheel_tear_bs3" wheel_1(wheelleft1) wheel_2(wheelleft2))
+;				}
+;				{if volume "wheelright1"
+;					("wheel_tear_bs3" wheel_1(wheelright1) wheel_2(wheelright2))
+;				}
+;				{if volume "wheelright2"
+;					("wheel_tear_bs3" wheel_1(wheelright1) wheel_2(wheelright2))
+;				}
+;			}
+;		}
+;	}
 	{on contact
 		{if effector "tow_checker"
 			{unlink_trailer}
@@ -876,24 +1022,41 @@
 			{view start "deathfx1"}
 			{view start "deathfx2"}
 		}
-		; cut_part_piece_big_steel: {tear "piece_big_steel" {impulse} {call}}
-		;   %0 - {tear}, [?]
-		;   e.g. ("cut_part_piece_big_steel" args "part1")
-		(define "cut_part_piece_big_steel"
-			{tear "piece_big_steel" bone %0
-				{impulse up 8 1 dir 5 2 cx 5 2 cy 5 2 rnd_dir 10 no_position}
-				{call "check_delete_part"}
+		; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally": the gun death table (robz_tear.inc), piece_medium_steel at 0.5 for
+		;   all gun classes incl. mortars; owner Q2 quiet wreck after a blast throws them too. Was (piece_big_steel, 1.0):
+;		; cut_part_piece_big_steel: {tear "piece_big_steel" {impulse} {call}}
+;		;   %0 - {tear}, [?]
+;		;   e.g. ("cut_part_piece_big_steel" args "part1")
+;		(define "cut_part_piece_big_steel"
+;			{tear "piece_big_steel" bone %0
+;				{impulse up 8 1 dir 5 2 cx 5 2 cy 5 2 rnd_dir 10 no_position}
+;				{call "check_delete_part"}
+;			}
+;		)
+;		{if not "crush"	; 2026-12-04 owner: "More damage should probably be done in collisions no? Especially when forced on by a tank. Things like a gun should get wrecked if its in the way": as above
+;			("cut_part_piece_big_steel" args "part1")
+;			("cut_part_piece_big_steel" args "part2")
+;			("cut_part_piece_big_steel" args "part3")
+;			("cut_part_piece_big_steel" args "part4")
+;			("cut_part_piece_big_steel" args "part5")
+;			("cut_part_piece_big_steel" args "part6")
+;			{delay 10 2 {view stop "deathfx1"}}
+;			{delay 6 2 {view stop "deathfx2"}}
+;		}
+		; ALERT robz_tear_gun_death_ungated: the explosion death (no crush) ran on a gun without nx_ok (the gate was skipped).
+		{if not "crush"
+			{if not tagged "nx_ok"
+				{con "ROBZ-ALERT robz_tear_gun_death_ungated: a gun reached the explosion death without passing the explosion gate (no nx_ok), parts thrown anyway, in cannon.inc mortar cut_parts"}
 			}
-		)
-		{if not "crush"	; 2026-12-04 owner: "More damage should probably be done in collisions no? Especially when forced on by a tank. Things like a gun should get wrecked if its in the way": as above
-			("cut_part_piece_big_steel" args "part1")
-			("cut_part_piece_big_steel" args "part2")
-			("cut_part_piece_big_steel" args "part3")
-			("cut_part_piece_big_steel" args "part4")
-			("cut_part_piece_big_steel" args "part5")
-			("cut_part_piece_big_steel" args "part6")
+			("robz_tear_gun_recut")
+			("robz_tear_gun_parts")
 			{delay 10 2 {view stop "deathfx1"}}
 			{delay 6 2 {view stop "deathfx2"}}
+			else tagged "robz_tear_qblast"
+			("robz_tear_gun_recut")
+			("robz_tear_gun_parts")
+			else
+			("robz_tear_gun_recut")
 		}
 	}
 	{on ik begin "gun_rot"
@@ -920,30 +1083,54 @@
 		}
 	}
 }
+; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally": block rewritten below. Was (shield_front torn at E over 3, 1.0):
+;{"flak18a"
+;	{on blast_hit
+;		{if volume "shield_front"
+;			{if min_energy 3
+;				{tear "piece_large_steel" bone "shield_front" id "shield"
+;					{impulse up 0.5 0.5 dir 3 1.5 cx 1 1 cy 1 1 no_position}
+;				}
+;			}
+;			else
+;			{if min_energy 3.3
+;				{call "explosion"}
+;			}
+;		}
+;	}
+;}
 {"flak18a"
+	; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally": the shield_front tear moved to the cannon blast table (E 2.5-6 0.5,
+	;   over 6 1.0, every gun with a shield on its own bone); the old explosion row for a hit elsewhere stays.
 	{on blast_hit
-		{if volume "shield_front"
-			{if min_energy 3
-				{tear "piece_large_steel" bone "shield_front" id "shield"
-					{impulse up 0.5 0.5 dir 3 1.5 cx 1 1 cy 1 1 no_position}
-				}
-			}
-			else
+		{if not volume "shield_front"
 			{if min_energy 3.3
 				{call "explosion"}
 			}
 		}
 	}
 }
+; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally": block rewritten below. Was (shield_front torn at E over 3, 1.0):
+;{"flak36a"
+;	{on blast_hit
+;		{if volume "shield_front"
+;			{if min_energy 3
+;				{tear "piece_large_steel" bone "shield_front" id "shield"
+;					{impulse up 0.5 0.5 dir 3 1.5 cx 1 1 cy 1 1 no_position}
+;				}
+;			}
+;			else
+;			{if min_energy 3.3
+;				{call "explosion"}
+;			}
+;		}
+;	}
+;}
 {"flak36a"
+	; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally": the shield_front tear moved to the cannon blast table (E 2.5-6 0.5,
+	;   over 6 1.0, every gun with a shield on its own bone); the old explosion row for a hit elsewhere stays.
 	{on blast_hit
-		{if volume "shield_front"
-			{if min_energy 3
-				{tear "piece_large_steel" bone "shield_front" id "shield"
-					{impulse up 0.5 0.5 dir 3 1.5 cx 1 1 cy 1 1 no_position}
-				}
-			}
-			else
+		{if not volume "shield_front"
 			{if min_energy 3.3
 				{call "explosion"}
 			}
