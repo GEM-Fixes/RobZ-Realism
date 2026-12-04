@@ -1,6 +1,6 @@
 # RobZ Realism - credits for integrated mods
 
-Parts of three Steam Workshop mods for Men of War: Assault Squad 2 are built into RobZ Realism 1.31.0.
+Parts of four Steam Workshop mods for Men of War: Assault Squad 2 are built into RobZ Realism 1.31.0.
 The owner asked for it on 2026-12-04: "batch integrate the following mods and make a credit.md file.
 You can ignore the no copy rule for theses".
 Names, authors and ids below are written as the mods themselves state them (mod.info, readme, changelog).
@@ -55,5 +55,32 @@ Paths are inside `robz realism mod 1.31.0/resource/`.
 - Files from it:   4 files in properties/animation/human/ (llook_gun, llook_stealth_gun, rlook_gun,
                    rlook_stealth_gun .anm). RobZ already holds them, byte for byte the same.
 - Adapted:         nothing.
+
+## 4. AI Spawn Improved for RobZ 1.30.x
+
+- Author:          marcohwlam ("Copyright (c) 2026 marcohwlam" in LICENSE; the Steam description links
+                   github.com/marcohwlam/ai-spawn-improved-robz). mod.info names no author.
+- Based on:        "Based on cbyyy2013 Better AI and frontlines AI concepts." (mod.info Desc)
+- Workshop item:   3756666257
+- Made for:        RobZ Realism 1.30.x, game 3.262 (mod.info Min and Max)
+- Licence:         MIT License, "Copyright (c) 2026 marcohwlam". It allows use, copy, change, merge, publish and
+                   distribute, on one condition: "The above copyright notice and this permission notice shall be
+                   included in all copies or substantial portions of the Software." No warranty. The full notice
+                   is kept at the top of each of the four files below.
+- Integrated:      2026-12-04. Owner: "batch integrate just the non test lua scripts from here with credit"
+- What it adds:    a new multiplayer bot: buys in timed waves by game phase (early, mid, late per army), keeps a
+                   mix of heavy / medium / light / rifle / smg units, small keep-alive buys (MG, mortar, artillery,
+                   tank hunter, sniper, officer, AT rifle, support vehicle, paratroopers), sends groups to the
+                   flags next to the ones it holds first, and leans towards strong guns when the enemy has tanks.
+- Files from it:   4 files in script/multiplayer/: flag_sectors.lua byte for byte; bot.lua, bot.data.lua and
+                   gun_ratings.lua with the changes below. Each starts with a comment block naming the source.
+- Adapted:         bot.data.lua: 38 unit names set to the RobZ 1.31.0 buy card names (for example pz4h_seq ->
+                   pz4h_seq(ger), m3_usa_seq -> m3_seq(usa)); gun_ratings.lua: the 18 matching keys renamed.
+                   bot.lua: two start-up test parts removed (printing of environment values such as the
+                   user name and profile path to game.log; writing aispawn_probe.txt into the game folder).
+                   Not taken: the tests folder, its set/multiplayer/games/bots_generic.inc (stronger AI income
+                   on hard), its set/stuff artillery presets (PrepareTime 0), its tools and docs.
+                   The earlier RobZ 1.31.0 bot (its own bot.lua, bot.data.lua, bot.units.lua, bot.maps.lua,
+                   maps/) was removed by the mod owner to make room for this one; it is still in git history.
 
 These parts remain the work of their authors. Thank you to all of them.

@@ -1,382 +1,653 @@
--- Robz competitive bot settings. Times are in seconds.
-BotConfig = {
-	SplitTest      = false,  -- TEST: at the start, buy the same 10-man squad with different split values and report how many groups arrive (result: max 2)
-	ArrivalTimeout = 75,     -- an order whose soldiers haven't arrived after this long is treated as "unit not found" and skipped
-	Debug          = true,   -- writes robz_bot.log next to game.log and posts a short status in chat
-	ReportPeriod   = 120,    -- seconds between chat status lines (Debug only)
-	ThinkPeriod    = 2,      -- how often the bot re-plans
-	RetargetMin    = 2,      -- a unit keeps a new order at least this long before it can be sent somewhere else
-
-	InfantrySplit  = 1,      -- max soldiers per bot group for infantry: 1 = every soldier gets his own orders
-	VehicleSplit   = 6,      -- vehicles keep vehicle + crew together (splitting the crew would pull them out of the vehicle)
-
-	-- opening: spread out and grab neutral flags
-	LandGrabTime   = 200,
-	GrabPerFlag    = 2,
-
-	-- holding flags
-	HoldFlags      = false,  -- false: never send groups to flags our team already holds; everyone goes for neutral/enemy flags
-	StageAtOwnFlags = false, -- true: attacks gather at the nearest held flag first (sends groups to held flags)
-	HoldMaxShare   = 0.45,   -- at most this share of groups sit on flags (threatened flags ignore the cap)
-	FrontRange     = 0.35,   -- a held flag is "front" if a flag we don't own is closer than this * base-to-base distance
-	MidRange       = 0.60,
-
-	-- attacking
-	GatherMax      = 90,     -- after this long an attack launches with LaunchShare of the strength it wants...
-	LaunchShare    = 0.8,    -- ...(it used to go with half, and lost men piecemeal)
-	WaveTimeout    = 260,    -- an attack that has not taken its flag by then is called off
-	SwitchMargin   = 2.0,    -- how much better another target must look before the bot changes its main target
-	ReorderPeriod  = 150,    -- attackers get their order re-issued this often (unsticks them)
-
-	-- buying: money is spent as soon as something useful is affordable
-	AltTriesPerSecond = 4,   -- when the preferred unit can't be bought, try up to this many alternatives each second
-	SaveForVehicles = true,  -- hold money for a wanted vehicle or emplacement instead of buying more infantry
-	SaveMinGroups  = 40,     -- ...once at least this many soldiers are on the field
-	SaveMaxTime    = 45,     -- ...for up to this many seconds (was 90: no infantry for 1.5 min per tank)
-	SaveAltGap     = 25,     -- while saving, still buy one cheap infantry squad every 25 s
-	SaveAltMaxCost = 220,
-	SameUnitGap    = { light = 150, tank = 90, td = 90 },   -- the same vehicle type isn't bought again for this long (5 BA-64s in a row): mix T-60/T-70/BT/T-26
-	EarlyPush      = 300,    -- first 5 min: light vehicles lead (no hanging back), lines assault sooner
-	EarlyAssaultRatio = 0.7,
-	EarlyLineMax   = 20,     -- infantry waits at most 20 s on the line before going in (later: LineMax)
-	EarlyMaxDefenders = 2.5, -- ...even against a few defenders, to get a foothold
-	-- light vehicles: closer in, but they back off from enemy anti-tank (AT soldiers, guns, tanks)
-	VehMinAT       = { light = 2700, tank = 900, td = 1100, heavy = 800 },   -- planned spots stay this far from known enemy AT (light 135 m; tanks 45 m: out of panzerfaust/bazooka reach)
-	LightFleeDist  = 1800,   -- enemy AT within 90 m of a light vehicle: it pulls back...
-	LightFleeTo    = 2800,   -- ...to 140 m away
-	LightFleeTime  = 10,
-	-- tanks / TDs: keep the hull toward the target (turn on the spot with the v11 DLL), close in when out of range
-	FaceTolTank    = 30,     -- degrees off before a tank turns
-	FaceTolTD      = 12,     -- tank destroyers have little gun traverse
-	FaceEvery      = 6,
-	FaceWait       = 2,      -- while a hull turns, check again this often (no orders until it faces the target)
-	TurnMax        = 10,     -- give a hull turn this long before firing as it stands
-	TurnRetry      = 20,     -- ...and no new turn at that target for this long
-	TankSoft       = true,   -- tanks / TDs with no armour to fight attack enemy MGs, then visible infantry
-	TankSoftRange  = 2200,   -- 110 m
-	TankSoftHold   = 12,
-	TankAtSafe     = 900,    -- no drive up on an MG if enemy AT soldiers stand within 45 m of the stop
-	DangerDist     = 2600,   -- soldiers walk (advance) instead of sprinting within 130 m of a known enemy MG or vehicle
-	UseFirePos     = true,   -- map intel: MGs / snipers / AT rifles dig in (and support attacks) at the map's firing positions
-	FlagValueWeight = 1.5,   -- map intel: attack-target bonus for the most valuable flag (contested + defensible), scaled 0-100
-	LearnOpenTime  = 300,    -- replays: for the first 5 min, flags human players took first on this map get a bonus ...
-	LearnOpenWeight = 2.5,   -- ... this much for their first pick, less down their order
-	ApproachInside = 200,    -- drive to 10 m inside max range
-	ApproachExtra  = 4000,   -- ...for enemy armour up to 200 m beyond it
-	-- AT soldiers: AT rifles lie down before firing, bazooka/panzerschreck/panzerfaust crouch (they can't fire lying)
-	AtPoses        = true,
-	WreckIgnore    = 120,
-	UnderFireHold  = 2400,   -- a soldier who sees an enemy within 120 m (or was hit in the last 15 s) gets no move longer than UnderFireMaxMove
-	UnderFireMaxMove = 600,  -- 30 m (they were sent across the map mid-firefight and shot running)
-	TankDirector   = true,   -- tanks/TDs aim at enemy armour the director knows of (turning to face it), not only armour in sight
-	ProbeWait      = 4,      -- before the first purchase succeeds: try another unit after this long
-	BuyWaitBase    = 25,     -- after that: wait this long + cost * BuyWaitPerCost for money before giving up on a unit
-	BuyWaitPerCost = 0.07,
-	CooldownBase   = 90,     -- a unit that could not be bought is skipped for CooldownBase * failures (max CooldownMax)
-	CooldownMax    = 600,
-
-	-- robzbot.dll (per-unit control). Without the DLL the bot plays the old squad-to-flag way.
-	UseRobzDll     = true,
-	RobzDllPaths   = { "mods/robz realism mod 1.30.10 godny implementation/robzbot.dll", "robzbot.dll" },
-	DisbandSquads  = true,   -- break every infantry squad up on arrival (like pressing K); vehicles keep their crew
-	-- distances are game units: 20 units = 1 metre
-	Run            = true,   -- run when the destination is far and no enemy is close
-	RunDist        = 400,    -- run only if the destination is farther than this (20 m). Replays: humans run ~56% of moves, the bot ran 11%
-	CalmDist       = 1000,   -- any enemy this close to the unit: walk (50 m)
-	CalmDestDist   = 600,    -- ...or this close to where he is going (30 m)
-	CalmStop       = 700,    -- a running man stops running only when an enemy gets this close to him (35 m)
-	-- stance: humans change stance ~2 times per 10 min; the bot did it 100+ times. The game crouches men under fire itself
-	PoseGap        = 20,     -- seconds before the same soldier is given another stance order
-	PoseRiflemen   = false,  -- false: only gunners (MG, AT rifle, sniper) are told to lie down; riflemen keep the game's own stance
-	Screen         = true,   -- hold ground in front of our front-line flags instead of sitting on them
-	ScreenAt       = 0.35,   -- ...this far from our flag toward the nearest flag we don't own
-	StageBack      = 700,    -- attacks gather this far short of the target flag, on the ground between flags (35 m)
-	MicroPeriod    = 2,      -- seconds between unit-level checks (combat reactions, anti-tank targeting)
-	AtRange        = 1400,   -- anti-tank infantry / guns engage visible enemy vehicles within this range (70 m)
-	TankRange      = 3000,   -- tanks engage visible enemy vehicles within this range (120 m; players fight armour at ~110 m)
-	TDRange        = 3400,
-	HurtFaceRange  = 4500,   -- a tank/TD that is being hit attacks (turns to face) the nearest known enemy vehicle or gun within 225 m   -- tank destroyers out to 170 m (players keep them 120-180 m from enemy armour)
-	-- vehicles by class (replays, winning players): how far behind our own infantry front they stay, and the closest
-	-- they let enemy infantry get. Light vehicles work just behind the riflemen; medium tanks stand off ~90 m behind;
-	-- heavies come up close to their infantry; TDs sit back and snipe armour.
-	VehBack        = { light = 200, tank = 500, td = 800, heavy = 400 },   -- 2026-11-02: tanks closer to the front (were 1200/1200/900)   -- (tank was 1800, td 1400: they sat behind walls at the back)
-	VehClearShift  = 150,    -- a vehicle spot with no line of sight to the enemy (walls, houses) slides sideways in 7.5 m steps until it has one
-	VehClearSteps  = 6,
-	VehMinInf      = { light = 900, tank = 1200, td = 1400, heavy = 1000 },   -- (were 2000/1800/1500: tanks never reached enemy MGs)
-	VehMinArmor    = { light = 2400, tank = 1600, td = 2200, heavy = 1200 },   -- and how close enemy vehicles may get
-	FullForce      = 1.5,    -- an attack launched with this many times the strength it needs is "full force": vehicles drive in with it
-	VehFollow      = 400,    -- a vehicle is re-sent when the front has moved its spot by more than 20 m
-	-- attacks: infantry splits over three approaches (straight on, and each flank turned this many radians)
-	AttackSpread   = 0.8,
-	-- anti-tank: once enemy armour has been on the field this long with no AT gun / TD of ours, buy one (winners: ~3 min)
-	AtReact        = 10,
-	AtHuntRange    = 2600,   -- AT soldiers go after any enemy vehicle within 130 m that the director knows about, seen or not
-	AtkHold        = 20,     -- a unit fighting a vehicle keeps at it (turning, firing) this long before the planner may move it
-	CrewCheck      = true,   -- enemy vehicles with no crew inside (and no gun crew next to them) are dead/abandoned: ignored
-	CrewDist       = 250,    -- crew counted inside a vehicle within 12 m of it
-	GunCrewDist    = 200,    -- gun crew standing within 10 m of a gun
-	BuyAtGuns      = false,  -- towed AT guns are not bought: AI-owned guns never move (every human gun moved, every AI gun stayed at spawn)
-	LightUntil     = 180,    -- no jeeps after 3 min
-	JeepNames      = { "kubel", "willys", "jeep", "gaz67", "gaz_67", "gaz-67", "horch", "bantam", "vw82", "type95_car", "type95car" },   -- no jeeps after LightUntil (halftracks, armoured cars, light tanks still bought)
-	-- engaged soldiers: after ProneAfter s the ones in the open lie down; the ones who reached cover crouch behind it
-	ProneAfter     = 2,
-	-- a vehicle that has killed PestKills of our men (died within PestRange of it) is hunted and countered, even a jeep
-	PestKills      = 3,
-	PestRange      = 2400,   -- 120 m
-	BuyEmplacements = false, -- MG nests / mortars / light guns are not bought for now (they did not leave spawn)
-	LightWhenArmour = 0.6,   -- once the enemy has vehicles, this share of the armoured-car budget goes to tanks and AT instead     -- seconds after enemy armour appears before the bot starts buying anti-tank for it
-	AtNeedMax      = 5,      -- anti-tank wanted: 1 + 2 per enemy armoured vehicle, capped (AT gun / TD = 2, AT soldier = 1)
-	-- names (lower case, substring) of enemy guns: not counted as armour when sizing our anti-tank
-	ArmourIgnore   = { "pak", "53k", "m1937", "m1942", "6pdr", "17pdr", "2pdr", "57mm", "37mm", "45mm", "76mm_gun", "m5_3in", "_gun", "cannon", "lig", "obice", "type1_47", "type94", "atgun" },
-	AtCheapMax     = 350,    -- before TDAfter only AT guns up to this cost (light AT guns) - plus AT rifles / bazookas
-	WreckAfter     = 45,     -- a vehicle our AT has fired at this long...
-	WreckNoDamage  = 30,     -- ...without losing health for this long is treated as a wreck for 5 minutes
-	TDAfter        = 600,    -- no tank destroyers before 10 min: early armour is answered with AT soldiers and AT guns (players' first TD ~17 min)
-	AtGunBackMax   = 4000,   -- AT guns sit at our held flag one step back from the front (players: ~100 m behind the line)
-
-	-- combat reactions (DLL v5): a soldier who sees an enemy this close, or loses health, is "engaged":
-	-- he stops running, takes the best cover nearby (sandbags, walls, craters) or else goes prone, and fights.
-	Combat         = true,
-	EngageDist     = 2000,   -- 100 m (was 70 m: men under fire from 70-120 m kept walking)
-	CoverRadius    = 320,    -- cover is looked for within 16 m of the soldier (or of his spot when he arrives)
-	CoverCalls     = 6,      -- cover searches per check (they cost a little CPU)
-	EngageHold     = 10,     -- seconds an engaged soldier stays down before he may move again
-	Disengage      = 8,      -- no enemy in sight for this long: back to the plan
-	BoundStep      = 320,    -- fire and movement: an attacker that is winning his fight moves up this far (16 m), then goes down again
-	BoundEvery     = 10,     -- half the line moves while the other half fires, swapping every this many seconds
-	BoundRatio     = 1.0,    -- bound only when our soldiers near him are at least this many times the enemies he can see
-	-- firing lines: attackers line up across the approach instead of crowding the flag point
-	LineGap        = 300,    -- the line forms this far outside the flag zone (15 m) while the flag is defended
-	LineSpacing    = 110,    -- 5.5 m between soldiers on the line (winning humans ~5 m to the nearest friend; bot clumped)
-	LineMax        = 90,     -- seconds a line waits before it assaults the flag anyway (only if the defence is thin by then)
-	AssaultRatio   = 1.3,    -- ...or as soon as the attackers outnumber the defenders this much (director)
-	-- contested flags (middle and enemy back flags): only a small team goes into the zone to capture / sit on it;
-	-- everyone else digs in behind and between the flags, builds sandbags facing the enemy and covers the flag by fire
-	CapRefill      = 20,     -- a capture team man killed: nobody new goes into that flag zone for 20 s (no pouring men in one by one)
-	CapWalkDist    = 2400,   -- capture team walks (doesn't sprint) into a zone with any enemy within 120 m of it
-	CaptureTeam    = 4,      -- (was 6: bot captures were 13-22 man blobs) replays: players take a flag with ~6 men inside 50 m (about 20 within 100 m a minute before)
-	DigBands       = { 300, 700 },    -- replays: players dig in ~15 m behind a held flag and spread out to the sides (~50 m from the point)
-	DigSpacing     = 180,    -- 9 m apart along the defensive line (players hold a ~150 m wide front)
-	DigClearShift  = 80,     -- a spot whose view of the flag is blocked by a building is moved sideways in 4 m steps
-	BuildSandbags  = true,   -- soldiers who carry sandbags build a short wall in front of their spot, facing the enemy
-	BuildLen       = 90,     -- 4.5 m of sandbags per wall
-	WallsPerSpot   = 2,      -- a builder puts up this many walls side by side at his spot (a proper line, not single bags)
-	BuildTime      = 75,     -- seconds a builder is left alone to finish (no new orders, no cover moves, no AT hunting)
-	SpotArrive     = 250,    -- a soldier within 12 m of his spot counts as there (builds sandbags, takes cover)
-	SpotCoverRadius = 400,   -- defenders / line soldiers are sent to the best cover facing the enemy within 20 m of their spot (was 30 m: buildings across the street)
-	SandbagBonus   = 250,    -- sandbags are the preferred cover...
-	SandbagCrowd   = 3,      -- ...until this many soldiers are already using that sandbag
-	-- sandbags all game (last game: 18 walls, none after minute 7 - only men arriving at a defence spot built)
-	Fortify        = true,   -- any soldier carrying sandbags who stops somewhere puts up a wall facing the enemy
-	FortifyStill   = 12,     -- ...after standing still this long (s)
-	FortifyStillMG = 4,      -- machine gunners: almost as soon as they stop
-	FortifyEnemyMin = 1300,  -- not with an enemy closer than 65 m (he'd stand up to build)
-	FortifyEnemyMinMG = 900, -- gunners: 45 m
-	FortifyGap     = 120,    -- not within 6 m of a wall we already built
-	FortifyHold    = 25,     -- seconds he is left alone to build
-	FortifyRetry   = 20,
-	MGNests        = true,   -- a gunner without sandbags gets a wall built in front of him by the nearest carrier
-	NestStill      = 6,
-	NestHelpDist   = 700,    -- carrier within 35 m
-	NestHold       = 35,
-	MGSandbagMult  = 2.5,    -- gunners prefer sandbags 2.5x more than riflemen do, one gun per sandbag wall
-	-- team games: each bot covers its own slice of the team's front (1v1: the whole map)
-	TeamZones      = true,
-	ZoneMargin     = 1000,   -- the frontage runs 50 m past the outermost flag / spawn / map point...
-	ZoneMarginShare = 0.08,  -- ...or 8% of its length, whichever is more
-	ZoneOutPenalty = 4,      -- attack score lost by a flag outside our slice...
-	ZoneOutPerWidth = 6,     -- ...plus this per slice-width it lies outside
-	ZoneHelpReach  = 0.5,    -- attacks reach at most half a slice past our edge (helping the neighbour)
-	ZoneHelpShare  = 0.4,    -- a teammate's flag under attack: send this share of what we would send to our own
-	-- machine gunners (any soldier carrying a machine gun) fight from long range and don't walk into the enemy
-	MGKeep         = true,
-	MGMin          = 1700,   -- an enemy closer than 85 m: the gunner falls back...
-	MGWant         = 2100,   -- ...to about 105 m from it; he moves up when nothing is within this
-	MGMax          = 2700,   -- he engages out to 135 m
-	MGDigBack      = 700,    -- gunners dig in 35 m behind a contested flag
-	MGLineBack     = 250,    -- in an attack line the gunners stay 12 m behind the riflemen	-- snipers and AT riflemen get the same treatment: they stay back and shoot from a distance
-	SniperMin      = 1900,   -- 95 m
-	SniperWant     = 2400,   -- 120 m
-	SniperMax      = 3200,   -- 160 m
-	ATRMin         = 1900,   -- 95 m: AT riflemen fight at the rifle's max range, 100-115 m
-	ATRWant        = 2100,   -- 105 m
-	ATRMax         = 2300,   -- 115 m
-	ATRVehRange    = 2300,   -- AT riflemen fire at any visible enemy vehicle within 115 m before anything else
-	-- grenades: a soldier throws one at a visible enemy in range; he stays where he is (no charging)
-	Grenades       = false,  -- switched off for now (user request 2026-10-31); smoke is separate (Smoke)
-	GrenadeRange   = 750,    -- 37 m
-	AtGrenadeRange = 450,    -- 22 m: anti-tank grenades at vehicles
-	GrenadeSafe    = 250,    -- not if one of our own men is within 12 m of the target
-	GrenadeGap     = 20,     -- seconds between two grenades from one soldier
-	-- emplacements (MG nests, mortars, light guns) go to the flag we hold nearest the enemy and stay there
-	EmplaceMax     = 4,      -- at most this many alive (or on order) at once
-	-- guns are moved by a plain move order on the gun (what players do). They go this far behind our infantry front
-	GunMove        = true,
-	AtGunBack      = 2000,   -- AT guns: 100 m behind the front (players ~118 m)
-	EmplaceBack    = 1200,   -- MG nests / light guns: 60 m behind the front (players ~64 m)
-	GunSpread      = 350,    -- 17 m apart sideways
-	GunStuckTime   = 90,     -- a gun that has not moved 2 m this long after an order counts as stuck
-	VehStep        = 1500,   -- a vehicle is moved at most 75 m per order (players: ~55 m moves, the bot: 155 m)
-	-- smoke on contested flags: enemies on/near a flag our men are fighting for -> one smoke grenade onto the flag
-	Smoke          = true,
-	SmokeRange     = 900,
-	SmokeCount     = 4,      -- smokes per flag at a time (different throwers): the front edge toward the enemy, both sides, the middle
-	SmokeMaxFrac   = 0.95,   -- each thrown by the man furthest from its spot who can still reach it (max range)
-	SmokeEvery     = 40,     -- seconds between smokes on the same flag
-	SmokeAttackEvery = 25,   -- the flag our launched attack is going for gets smoke this often while our men close in
-	-- single-soldier purchases (one-man units like AT soldiers, snipers, officers) are throttled so money goes into squads
-	SingleGap      = 30,     -- seconds between any two one- or two-man purchases
-	SingleMen      = 2,      -- a purchase of this many men or fewer counts as a "single" buy
-	AltGap         = 15,     -- seconds between two "buy something else instead" purchases (bot bought 33 times per 10 min, humans ~11)
-	SingleSameGap  = 90,     -- seconds before the same one-man unit is bought again
-	SingleShare    = 0.25,   -- one-man purchases at most this share of our soldiers (at least 3 allowed)
-	SingleGuessCost = 60,    -- before we have seen it arrive, a non-vehicle unit this cheap is assumed to be one man
-
-	-- flag roles (with the DLL). A flag is a "back" flag when it is this much closer to our base than to theirs:
-	-- distance to our base / (distance to ours + theirs) below BackShare. Back flags get ONE man who stays there.
-	-- Everything else fights for the middle flags and the enemy's back flags.
-	BackShare      = 0.42,
-	MidHoldMin     = 2,      -- strength kept on each middle flag we hold (1 = four soldiers): the capture team + men dug in around it
-	BuyLead        = 30,     -- a unit still on cooldown is only planned for when it comes out within this many seconds
-
-	-- director (with the DLL, every difficulty): sees every enemy unit through the fog of war and steers the plan.
-	-- Individual soldiers still only react to enemies they can actually see.
-	Director       = true,
-	DirNear        = 500,    -- enemies within the flag zone + this count as defending / attacking that flag (25 m)
-	DirApproach    = 2000,   -- enemies within the flag zone + this count as moving on that flag (100 m)
-	DirAvoid       = 1.2,    -- attack-target score lost per point of enemy strength on the flag (go where they are weak)
-	DirAttackRatio = 1.4,    -- an attack wants this many times the defenders' strength before it launches
-	DirDefendRatio = 1.1,    -- a threatened flag of ours gets this many times the attackers' strength as holders
+-- ====================================================================================================
+-- RobZ Realism 1.31.0: integrated 2026-12-04 from another mod, with credit (credit.md section 4).
+-- Owner 2026-12-04: "batch integrate just the non test lua scripts from here with credit"
+-- Source mod: "AI Spawn Improved for RobZ 1.30.x" (mod.info Name), Steam Workshop id 3756666257,
+--   author marcohwlam (LICENSE copyright line), made for RobZ 1.30.x on game 3.262.
+--   mod.info: "Based on cbyyy2013 Better AI and frontlines AI concepts."
+-- File taken: resource/script/multiplayer/bot.data.lua of that mod. Everything below this block is the source file
+--   byte for byte, except: 38 unit names changed to the RobZ 1.31.0 buy card names (each line says what it was).
+-- Not taken from that mod: its tests folder, set/multiplayer/games/bots_generic.inc (its AI income values),
+--   set/stuff artillery presets (PrepareTime 0), tools and docs.
+-- Licence of the source, kept as its terms ask:
+--   MIT License
+--
+--   Copyright (c) 2026 marcohwlam
+--
+--   Permission is hereby granted, free of charge, to any person obtaining a copy
+--   of this software and associated documentation files (the "Software"), to deal
+--   in the Software without restriction, including without limitation the rights
+--   to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+--   copies of the Software, and to permit persons to whom the Software is
+--   furnished to do so, subject to the following conditions:
+--
+--   The above copyright notice and this permission notice shall be included in all
+--   copies or substantial portions of the Software.
+--
+--   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+--   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+--   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+--   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+--   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+--   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+--   SOFTWARE.
+-- ====================================================================================================
+MaxSquadSize = 32
+OrderRotationPeriod = 3 * 60 * 1000 -- 3 minutes in ms
+FlagPriority = { Captured = 2, Enemy = 3, Neutral = 1 }
+UnitClass = {
+	Infantry      = "infantry",
+	ATInfantry    = "at-infantry",
+	Vehicle       = "vehicle",
+	Tank          = "tank",
+	AATank        = "aa-tank",
+	ATTank        = "at-tank",
+	HeavyTank     = "heavy-tank",
+	ArtilleryTank = "artillery-tank",
+	Sniper        = "sniper",
+	Officer       = "officer",
+	Airborne      = "airborne",
+	Rare          = "rare",
+	Howitzrer     = "howitzrer",
+	MG            = "mg",
+	Support       = "support",
+	Mortar        = "mortar",
 }
 
--- share of the army's value per role, by game phase. Roles: inf support sniper atinf atgun emplace light tank td heavy
--- (emplace = MG nests, mortars, light infantry guns, 20 mm flak; light = armoured cars and light tanks)
-BotComposition = {
-	early = { inf = 0.50, support = 0.10, atinf = 0.08, emplace = 0.04, light = 0.28 },                                      -- (2026-11-01) aggressive opening: infantry + light tanks / armoured cars for a foothold                         -- first 5 min (players: AT man right away, MG nest/mortar ~4 min, first light vehicle ~7.5 min)
-	mid   = { inf = 0.42, support = 0.10, atinf = 0.07, sniper = 0.02, emplace = 0.08, atgun = 0.04, light = 0.13, tank = 0.08, td = 0.03 }, -- (2026-11-01) fewer tanks, keep buying infantry -- 5-15 min (first medium tank ~13 min)
-	late  = { inf = 0.40, support = 0.09, atinf = 0.06, sniper = 0.02, atgun = 0.05, emplace = 0.08, light = 0.11, tank = 0.10, td = 0.04, heavy = 0.02 },
-	antiTank = { atinf = 0.07, td = 0.05, atgun = 0.03 },                                                                     -- added when the enemy has tanks
+-- Wave phase config. `upto` is the exclusive upper time bound in seconds; the last
+-- phase uses a huge bound. `targets` is the desired composition weight per tier;
+-- only tiers listed participate. `waveMult` stretches the gap between waves as the match
+-- matures (early 1.0, mid 1.5, late 2.25) so the bot banks MP for pricier units instead
+-- of dribbling cheap ones to die. `squadCap` is the per-phase live-squad ceiling
+-- (grows +2 per phase as the army gets pricier).
+Phases = {
+	{ name = "early", upto = 180,        targets = {                       light = 3, rifle = 3, smg = 1 }, budget = 14, waveMult = 1.0,  squadCap = 24, mainGroup = 4, subGroup = 3 },
+	{ name = "mid",   upto = 480,        targets = {            medium = 2, light = 3, rifle = 1, smg = 1 }, budget = 22, waveMult = 1.5,  squadCap = 26, mainGroup = 5, subGroup = 4 },
+	{ name = "late",  upto = 1000000000, targets = { heavy = 1, medium = 2, light = 2, rifle = 1, smg = 1 }, budget = 32, waveMult = 2.25, squadCap = 28, mainGroup = 6, subGroup = 4 },
 }
 
--- combat weight used to size attacks and garrisons: vehicles per vehicle, infantry per 4 soldiers (scaled to the split size)
-BotStrength = { inf = 1.0, support = 0.9, sniper = 0.5, atinf = 0.8, atgun = 0.7, emplace = 0.8, light = 1.5, tank = 2.5, td = 2.0, heavy = 3.5 }
--- who should be left holding a flag (higher = better holder)
-BotHoldPref = { atgun = 6, emplace = 6, support = 5, sniper = 5, inf = 4, atinf = 3, light = 2, td = 2, tank = 1, heavy = 0 }
-
--- split test: 10-man infantry squads per army (cheapest first); the test uses the first one the game lets it buy
-SplitTestUnits = {
-  ["axis_minor"] = { "Motorized_Hungarian_Rifles(axis_minor)", "romanian_rifle_squad(axis_minor)", "fin_pioneer(axis_minor)" },
-  ["eng"] = { "smgs_40(eng)", "riflemans_40(eng)", "riflemans_can(eng)", "smgs(eng)", "riflemans(eng)", "riflemans_at(eng)", "riflemans_scot(eng)", "mech_rifles(eng)" },
-  ["ger"] = { "home_guards(ger)", "grenadiers_40(ger)", "grenadiers_43(ger)", "grenadiers_42(ger)", "fusiliers_40(ger)", "fusiliers_43(ger)", "fusiliers_42(ger)", "jagers_44(ger)" },
-  ["ger_ss"] = { "ssvts_41(ger_ss)", "grenadiers_41(ger_ss)", "grenadiers_42(ger_ss)", "grenadiers_43(ger_ss)", "pzgrens_41(ger_ss)", "pzgrens_42(ger_ss)", "pzgrens_43(ger_ss)", "sturmpios(ger_ss)" },
-  ["ger2"] = { "elites(ger2)", "stormtroopers(ger2)", "elites_para(ger2)" },
-  ["jap"] = { "type89_section(jap)" },
-  ["rus"] = { "conscripts(rus)", "home_guards_41(rus)", "smgsv4(rus)", "smgsv5(rus)", "smgsv3(rus)", "smgsv2(rus)", "smgs(rus)", "smgs_mot(rus)" },
-  ["rus_guard"] = { "specialinf_smg(rus_guard)", "elite_guards_smg(rus_guard)" },
-  ["usa"] = { "mech_armor_rifles(usa)" },
-}
-SplitTestValues = { 1, 2, 3, 5, 10 }   -- each value is tried twice
-
--- Faction advice from the Steam workshop guides (welkon's faction guides; Josh's Soviet guide for rus/rus_guard).
--- w: unit name -> weight when choosing inside a role (2.5 = strongly preferred, 1 = neutral, 0.3 = avoid, 0 = never)
--- must: kept on the field at all times once S.t >= after (lost ones get replaced); first buyable name is used
--- comp: multiplies the army composition shares for that faction
-BotGuide = {
-  usa = {
-    w = {
-      ["specialinf(usa)"] = 2.5, ["elites(usa)"] = 1.8, ["elites_101st(usa)"] = 1.6, ["storm_mech(usa)"] = 1.6,
-      ["elite_101st_para3b(usa)"] = 2.5, ["elite3b(usa)"] = 1.6, ["mg2(usa)"] = 1.5,
-      ["stormtrooper5(usa)"] = 2.0, ["stormtrooper_at(usa)"] = 2.0,
-      ["browning_30cal"] = 1.6, ["30_browning_m1919a4_seq(usa)"] = 1.6, ["30_browning_m1919a4_seqx2(usa)"] = 1.6,
-      ["browning_m2hb"] = 1.6, ["50_browning_m2hb_seq(usa)"] = 1.6, ["50_browning_m2hb_seqx2(usa)"] = 1.6, ["maxson"] = 1.6,
-      ["60mm_brandt_usa"] = 2.0, ["np_m5cannon"] = 1.3,
-      ["m8grayhound"] = 0.5, ["m20"] = 0.2, ["m3stuart_early"] = 1.5, ["m5a1"] = 1.5, ["m24"] = 1.5, ["m8"] = 2.5,
-      ["m4sherman"] = 1.8, ["m4a1"] = 1.8, ["m4a3e2_jumbo"] = 2.5, ["m4a3e2_jumbo_76"] = 2.5, ["m36"] = 2.0, ["m36b1"] = 2.0,
-      ["smgs(usa)"] = 0.3, ["mech_armor_rifles(usa)"] = 0.3, ["flamers(usa)"] = 0.2, ["snipers(usa)"] = 0.2,
-      ["m4a3_105"] = 0.3, ["m8_howitzer"] = 0.4,
-    },
-    must = { { names = { "60mm_brandt_usa" }, after = 240, count = 1 } },
-  },
-  eng = {
-    w = {
-      ["smgs(eng)"] = 2.2, ["smgs_40(eng)"] = 1.8, ["pioneers(eng)"] = 2.0, ["elites(eng)"] = 2.0, ["elites_40(eng)"] = 2.0,
-      ["stormtroopers(eng)"] = 2.0, ["at_rifles(eng)"] = 1.8, ["stormtrooper5(eng)"] = 2.5, ["elite3(eng)"] = 1.8,
-      ["stormtrooper6(eng)"] = 1.8, ["oerlikon"] = 1.8, ["qf2"] = 1.6, ["qf2_40"] = 1.6, ["qf17"] = 1.6, ["qf17_43"] = 1.6,
-      ["mk2a"] = 2.2, ["matildamk1"] = 1.5, ["churchill_mk_ix"] = 2.5, ["cometa34"] = 2.0, ["staghound_mk3"] = 1.8,
-      ["riflemans_can(eng)"] = 0.3, ["mk3"] = 0.3, ["flamers(eng)"] = 0.5,
-    },
-  },
-  ger2 = {
-    w = {
-      ["home_guards(ger2)"] = 0.2, ["riflemans(ger2)"] = 2.2, ["smgs(ger2)"] = 2.0, ["elites_para(ger2)"] = 1.8,
-      ["storm_mech_ost(ger2)"] = 1.6, ["at_rifles2(ger2)"] = 2.0, ["bazookers(ger2)"] = 1.8, ["bazooker3(ger2)"] = 1.8,
-      ["snipers(ger2)"] = 1.5, ["pz1b_ger2"] = 2.0, ["sdkfz234_ger2"] = 2.0, ["t34_2_ger"] = 2.2, ["pzkpfw756"] = 2.5,
-      ["pz5g_ger2"] = 1.6, ["hetzer_ger2"] = 0.4, ["pz4j_ger2"] = 0.4,
-    },
-  },
-  jap = {
-    w = {
-      ["home_guards_42(jap)"] = 1.5, ["home_guards(jap)"] = 1.5, ["home_guards_throwgun(jap)"] = 1.3,
-      ["smgs(jap)"] = 1.8, ["smgs_42(jap)"] = 1.8, ["elites_ig(jap)"] = 2.5, ["elites_ig_42(jap)"] = 2.5,
-      ["elites_takasago(jap)"] = 1.8, ["elites_42_takasago(jap)"] = 1.8, ["stormtroopers(jap)"] = 1.8, ["stormtroopers_42(jap)"] = 1.8,
-      ["at_rifles(jap)"] = 1.8, ["stormtrooper5(jap)"] = 2.0, ["snipers2(jap)"] = 2.0, ["type89mortarinf(jap)"] = 2.0,
-      ["type2_20mm"] = 2.0, ["t90_75m"] = 2.2, ["t90_75m_towed(jap)"] = 1.8, ["type93scout"] = 1.8, ["ss-d"] = 1.8,
-      ["chi-nu"] = 2.2, ["chi-to"] = 2.2, ["chi-ha120"] = 2.0,
-    },
-    must = {
-      { names = { "type89mortarinf(jap)", "type89mortarinfx2(jap)", "type89mortarinfx3(jap)", "type89mortarinfx4(jap)", "type89mortarinfx5(jap)" }, after = 120, count = 1 },   -- a mortar every game
-      { names = { "t90_75m", "t90_75m_towed(jap)", "pak47" }, after = 420, count = 1 },          -- AT gun: first big mid-game buy
-    },
-  },
-  rus = {
-    w = {
-      ["riflemans(rus)"] = 2.0, ["riflemans_41(rus)"] = 2.0, ["riflemans_42(rus)"] = 2.0, ["riflemansv2(rus)"] = 2.0,
-      ["riflemansv3(rus)"] = 2.0, ["riflemansv4(rus)"] = 2.0, ["riflemansv5(rus)"] = 2.0,
-      ["home_guards(rus)"] = 0.4, ["home_guards_41(rus)"] = 0.4, ["home_guards_42(rus)"] = 0.4, ["conscripts(rus)"] = 0.4,
-      ["smgs(rus)"] = 0.8, ["smgsv2(rus)"] = 0.8, ["smgsv3(rus)"] = 0.8, ["smgsv4(rus)"] = 0.8, ["smgsv5(rus)"] = 0.8,
-      ["elites(rus)"] = 1.6, ["elites_40(rus)"] = 1.6, ["elites_42(rus)"] = 1.6, ["smg3(rus)"] = 1.4, ["shock(rus)"] = 1.2,
-      ["at_rifles(rus)"] = 1.6, ["at_riflesv2(rus)"] = 1.6, ["at_riflesv3(rus)"] = 1.6, ["at_riflesv4(rus)"] = 1.6, ["at_riflesv5(rus)"] = 1.6, ["bazookers(rus)"] = 1.8,
-      ["maxim_1910_30"] = 1.8, ["maxim_1910_30_seq(rus)"] = 1.8, ["maxim_1910_30_seqx2(rus)"] = 1.8, ["dshk_stank"] = 1.6, ["dshk_zenit"] = 1.6,
-      ["bm_37"] = 1.3, ["t60"] = 2.5, ["bt7_37_1"] = 1.6, ["bt7a"] = 1.4,
-      ["t34_42"] = 2.8, ["t34_0"] = 2.8, ["t34_41"] = 2.8, ["t34_1"] = 2.8, ["kv1s"] = 1.6, ["kv85"] = 1.6, ["kv1"] = 1.4, ["su76"] = 0.3,
-      ["is2"] = 2.2, ["is122"] = 1.8, ["isu122"] = 1.6, ["bs3_towed(rus)"] = 1.8,
-    },
-    must = {
-      -- open with two rifle squads (one leads, one follows), then an MG for the line and something against vehicles
-      { names = { "riflemans_42(rus)", "riflemans_41(rus)", "riflemansv4(rus)", "riflemansv5(rus)", "riflemans(rus)", "riflemansv2(rus)", "riflemansv3(rus)" }, after = 0, count = 2 },
-      { names = { "maxim_1910_30", "maxim_1910_30_seq(rus)", "mgs2(rus)", "mgs2_41(rus)" }, after = 60, count = 1 },
-      { names = { "at_riflesv2(rus)", "at_riflesv3(rus)", "at_riflesv4(rus)", "at_riflesv5(rus)", "at_rifles(rus)", "bazookers(rus)" }, after = 90, count = 1 },
-    },
-    comp = { inf = 1.2, tank = 1.4, td = 0.45 },   -- cheap, big squads: lean on numbers; T-34/76s over SU-76s
-  },
-  rus_guard = {
-    w = {
-      ["specialinf_rifle(rus_guard)"] = 2.0, ["specialinf(rus_guard)"] = 1.8, ["elite_guards(rus_guard)"] = 1.6,
-      ["guards_shock(rus_guard)"] = 1.4, ["at_rifles(rus_guard)"] = 1.8, ["bazookers(rus_guard)"] = 1.8,
-      ["sg43_goryunov_guard(rus_guard)"] = 1.6, ["dshk_stank_guard(rus_guard)"] = 1.6, ["dshk_zenit_guard(rus_guard)"] = 1.6,
-      ["t60_guard(rus_guard)"] = 2.2, ["t34_2_guard"] = 2.6, ["t34_3_guard"] = 2.6, ["is2_guard"] = 2.0, ["isu122_guard"] = 1.6, ["su76_guard"] = 0.3,
-      ["recons(rus_guard)"] = 0.5,
-    },
-    must = { { names = { "at_rifles(rus_guard)", "bazookers(rus_guard)" }, after = 90, count = 1 } },
-    comp = { tank = 1.4, td = 0.45 },
-  },
+-- Per-faction phase boundaries (seconds), anchored to real RobZ unlock times.
+--   early -> mid = faction's first medium unlock.
+--   mid   -> late = max(first HeavyTank-class unlock, first medium + 300s floor).
+-- The 300s floor only binds eng (820 -> 1050) and rus (830 -> 1050), whose heavies
+-- unlock right after their mediums. Japan has no HeavyTank unit, so its late anchors
+-- to chi-to (1270) and its late composition drops the heavy tier (see lateTargets).
+-- budget/waveMult/squadCap are NOT here; they stay shared on the global Phases template.
+FactionPhases = {
+	["eng"]       = { mid = 750, late = 1050 },
+	-- ger/ger_ss/ger2: late medium target trimmed from the global 2 to 1 -- their FactionBias
+	-- heavy floor (see FactionBias below) already pulls the spearhead toward heavy late, so
+	-- the ratio's own medium weight is trimmed to match instead of double-counting armor lean.
+	["ger"]       = { mid = 630, late = 1500,
+	                  lateTargets = { heavy = 1, medium = 1, light = 2, rifle = 1, smg = 1 } },
+	["ger_ss"]    = { mid = 630, late = 1500,
+	                  lateTargets = { heavy = 1, medium = 1, light = 2, rifle = 1, smg = 1 } },
+	["usa"]       = { mid = 530, late = 1200 },
+	["rus"]       = { mid = 750, late = 1050 },
+	["jap"]       = { mid = 580, late = 1270,
+	                  lateTargets = { medium = 2, light = 2, rifle = 1, smg = 1 } },
+	["ger2"]      = { mid = 630, late = 1750,
+	                  lateTargets = { heavy = 1, medium = 1, light = 2, rifle = 1, smg = 1 } },
+	["rus_guard"] = { mid = 750, late = 1232 },
+	["axis_minor"] = { mid = 650, late = 1500,
+	                   lateTargets = { medium = 2, light = 2, rifle = 1, smg = 1 } },
 }
 
--- infantry quality: unit names containing these are militia (Volkssturm, home guard, conscripts) and are bought only
--- when nothing else is affordable; plain infantry/support names containing GoodInfantry are preferred
-BotConfig.WeakInfantry  = { "home_guard", "volkssturm", "conscript", "militia", "vehic_supporter" }
-BotConfig.WeakInfantryW = 0.1
-BotConfig.GoodInfantry  = { "elite", "storm", "sturm", "pzgren", "grenadier", "specialinf", "guard", "para", "ranger", "commando", "marine", "pioneer" }
-BotConfig.GoodInfantryW = 1.6
-BotConfig.QualityStart  = 0.45   -- inside a role, aim at the middle of the price range from the start (was the cheap end)
--- weakness checks (director sees everything): when the enemy has (almost) no anti-tank, buy cheap anti-infantry
--- vehicles / tanks and send each vehicle to the target flag with the least enemy anti-tank around it (a flank)
-BotConfig.Exploit           = true
-BotConfig.ExploitRadius     = 2500   -- enemy anti-tank within the flag zone + 125 m counts for that flag
-BotConfig.ExploitMaxAT      = 1      -- a flag counts as open for our vehicles with at most this much AT near it (AT man = 1, gun/tank = 2)
-BotConfig.ExploitMaxATTotal = 1      -- the whole enemy army with at most this much AT: buy extra vehicles
-BotConfig.ExploitAfter      = 120
-BotConfig.ExploitLight      = 0.25   -- extra share of light vehicles (armoured cars, MG cars, light tanks)...
-BotConfig.ExploitTank       = 0.10   -- ...and of tanks after 5 min
-BotConfig.AtNames           = { "bazook", "schreck", "faust", "piat", "_at", "at_", "pak", "zook" }
-BotConfig.NotAtVehicles     = { "truck", "blitz", "opel", "kubel", "willys", "gaz", "dodge", "zis", "bedford", "horch", "ammo", "supply", "mortar", "maxim", "mg", "browning", "vickers", "flak", "nebel", "bm13", "bm31", "katyusha", "howitzer", "lefh", "sig33", "leig", "moto", "bike", "searchlight", "radio", "transport", "halftrack", "sdkfz251", "m3_halftrack", "universal", "bren_carrier" }
+-- Per-faction minimum-count floor: a category short-circuits DecideTier (tier categories) or
+-- an interval cooldown (artillery/mortar/attank/sniper via TryCappedTrickle, mg via the
+-- DEFENDER call site) once the field's live count for that category drops below this value.
+-- Categories omitted default to 0 (no floor, unchanged behavior). Categories: heavy | medium |
+-- light | rifle | smg | artillery | mortar | attank | mg | sniper. Values are grounded in
+-- each faction's real-world doctrine -- see
+-- docs/superpowers/specs/2026-07-06-faction-composition-bias-design.md for the rationale
+-- behind each entry.
+--
+-- FactionBias[army] is keyed by phase name first ({early={cat=N,...}, mid={...}, late={...}},
+-- resolved by BiasFloor in bot.lua), so a faction can bias a *different* category per phase --
+-- not just a bigger floor on the same one -- as its real-world doctrine evolved over the war.
+-- A phase with no entry for a faction floors every category 0 (no-op; matches pre-feature
+-- behavior). Doctrines that hold from the opening minutes (mechanized infantry, infiltration,
+-- assault-infantry waves, defensive attrition) repeat the same category every phase. Doctrines
+-- that intensified or picked up a second arm as the match/war matured (armor spearhead gaining
+-- heavy tanks, artillery mass-fire buildup, Guards absorbing mass-produced mediums alongside
+-- their heavies) add or escalate a category from mid into late.
+FactionBias = {
+	-- Blitzkrieg armor spearhead: medium from mid, heavy (Tiger/Panther-class) takes over the
+	-- spearhead role late. MG42 teams anchoring the advance from the opening minutes.
+	ger = {
+		early = { mg = 1 },
+		mid   = { medium = 1 },
+		late  = { heavy = 1 },
+	},
+	-- Panzergrenadier mechanized infantry early; StuG/Hetzer/Jagdpanzer tank destroyers backing
+	-- the infantry from mid (SS Panzerjäger doctrine); late-war SS divisions traded that
+	-- mechanized mass for concentrated heavy armor (Tiger/King Tiger battalions).
+	ger_ss = {
+		early = { light = 1 },
+		mid   = { attank = 1 },
+		late  = { heavy = 1 },
+	},
+	-- Ostfront defensive infantry attrition early; reinforced with medium armor once it
+	-- unlocks at the mid boundary, then scarce heavy armor (Tiger II) piecemeal late.
+	ger2 = {
+		early = { rifle = 1 },
+		mid   = { medium = 1 },
+		late  = { heavy = 1 },
+	},
+	-- King of Battle: US mass/TOT artillery fire support, sustained from mid.
+	usa = {
+		mid  = { artillery = 1 },
+		late = { artillery = 1 },
+	},
+	-- PPSh assault infantry ("tommy gunner") waves early/mid, backed by Soviet sniper doctrine
+	-- (Lyudmila Pavlichenko-style marksmanship training) from the opening minutes; Deep Battle
+	-- doctrine's massed T-34 armor sweeps join from mid. Late-war, doctrine shifts to massed
+	-- artillery preparation (Katyusha/ISU-152 fire support) ahead of the armor.
+	rus = {
+		early = { smg = 1, sniper = 1 },
+		mid   = { smg = 1, medium = 1 },
+		late  = { medium = 1, artillery = 1 },
+	},
+	-- Guards' elite marksmanship training from the opening minutes; Guards artillery support
+	-- (Katyusha/lend-lease M7) from mid; by late-war T-34-85 mass production also reaches
+	-- Guards formations alongside their IS-series heavies.
+	rus_guard = {
+		early = { sniper = 1 },
+		mid   = { artillery = 1 },
+		late  = { heavy = 1 },
+	},
+	-- Infiltration/night-attack doctrine centered on light infantry weapons throughout;
+	-- Ho-Ni/Ha-To self-propelled artillery support joins from mid.
+	jap = {
+		early = { mortar = 1 },
+		mid   = { mortar = 1, artillery = 1 },
+		late  = { mortar = 1, artillery = 1 },
+	},
+	-- Montgomery's "colossal cracks" -- heavy artillery preparation, sustained from mid;
+	-- Churchill/Firefly heavy armor joins the set-piece assault late.
+	eng = {
+		mid  = { artillery = 1 },
+		late = { artillery = 1, heavy = 1 },
+	},
+	-- Second-line coalition (BUL/HUN/ROM/FIN/ITA): broad infantry defense early; weak, late
+	-- tanks are met with tank destroyers and AT infantry rather than a tank spearhead; Turan
+	-- mediums join the sustained TD presence late. No heavy floor (only 2 rare captured heavies).
+	axis_minor = {
+		early = { rifle = 1 },
+		mid   = { attank = 1 },
+		late  = { attank = 1, medium = 1 },
+	},
+}
+
+Purchases = {
+
+	-- Per-unit spawn-window fields: `unlock` = earliest elapsed seconds a unit may spawn;
+	-- `retire` = elapsed seconds at which a unit drops from the pool (obsolete gun). Both are
+	-- optional; omit for units that are eligible for the whole match. weight="medium" weak-gun
+	-- tanks and open-top / gun-superseded tank destroyers (UnitClass.ATTank) carry `retire`:
+	-- the tanks otherwise keep diluting the medium-armor pick share, and the TDs keep getting
+	-- trickled onto the field long after their armored, better-gunned successor unlocked.
+	{--single full roster, infinite (category-driven selection)
+		Repeat = 0,
+		Units = {
+			["eng"] = {
+				{priority=2.0, class=UnitClass.Infantry,   unit="riflemans(eng)", line=true, inf="rifle",},
+				{priority=2.0, class=UnitClass.Infantry,   unit="smgs(eng)", line=true, smg=true, inf="smg",},
+				{priority=1.5, class=UnitClass.Infantry,   unit="riflemans_at(eng)", line=true, inf="rifle",},
+				{priority=1.5, class=UnitClass.Infantry,   unit="riflemans_scot(eng)", line=true, inf="rifle",},
+				{priority=1.0, class=UnitClass.Infantry,   unit="pioneers(eng)", inf="rifle",},
+				{priority=1.0, class=UnitClass.ATInfantry, unit="at_rifles(eng)",},
+				{priority=1.0, class=UnitClass.ATInfantry, unit="bazookers(eng)",},
+				{priority=0.8, class=UnitClass.Sniper,     unit="snipers(eng)",},
+				{priority=0.3, class=UnitClass.Officer,    unit="officers(eng)",},
+				{priority=2.5, class=UnitClass.Infantry,   unit="elites(eng)", inf="smg", elite=true,},
+				{priority=2.0, class=UnitClass.Infantry,   unit="stormtroopers(eng)", inf="smg", elite=true,},
+				{priority=2.0, class=UnitClass.Infantry,   unit="paratroopers(eng)", inf="rifle", elite=true,},
+				{priority=1.5, class=UnitClass.Infantry,   unit="mech_rifles(eng)", mech=true,},
+				{priority=1.5, class=UnitClass.ATInfantry, unit="stormtrooper5(eng)",},
+				{priority=1.0, class=UnitClass.MG      ,   unit="stormtrooper6(eng)",}, -- SAS Bren LMG team
+				{priority=1.0, class=UnitClass.Infantry,   unit="flamers(eng)", flame=true,},
+				{priority=1.0, class=UnitClass.MG      ,   unit="mgs2(eng)",},
+				{priority=2.0, class=UnitClass.Airborne,   unit="paratroopers_drop(eng)",},
+				{priority=1.5, class=UnitClass.Airborne,   unit="stormtroopers_drop(eng)",},
+				{priority=1.5, class=UnitClass.Vehicle,    unit="m3_eng_single", unlock=240,},
+				{priority=1.5, class=UnitClass.Vehicle,    unit="universal_carrier_seq(eng)", unlock=180,}, -- 2026-12-04 was "universal_carrier_seq": the 1.31.0 buy card is "universal_carrier_seq(eng)"; owner "batch integrate just the non test lua scripts from here with credit"
+				{priority=1.5, class=UnitClass.Vehicle,    unit="churchill_kangaroo", unlock=750,},
+				{priority=1.5, class=UnitClass.Tank,       unit="mk7",                min_income=1.0, unlock=300,},
+				{priority=1.5, class=UnitClass.Tank,       unit="m3stuart_eng",        min_income=1.0, unlock=460,},
+				{priority=1.0, class=UnitClass.Tank,       unit="humber",              min_income=1.0, unlock=300,},
+				{priority=1.0, class=UnitClass.Tank,       unit="staghound_seq(eng)",       min_income=1.0, unlock=420,}, -- 2026-12-04 was "staghound_seq": the 1.31.0 buy card is "staghound_seq(eng)"; owner "batch integrate just the non test lua scripts from here with credit"
+				{priority=1.5, class=UnitClass.AATank,     unit="crusaderaa1",         min_income=1.5, unlock=550,},
+				{priority=2.0, class=UnitClass.Tank,          unit="cromwell_mk_iv_seq(eng)",   min_income=1.5, unlock=750, retire=1130, weight="medium",}, -- 2026-12-04 was "cromwell_mk_iv_seq": the 1.31.0 buy card is "cromwell_mk_iv_seq(eng)"; owner "batch integrate just the non test lua scripts from here with credit"
+				{priority=1.5, class=UnitClass.Tank,          unit="mk3",                  min_income=1.5, unlock=480,},
+				{priority=1.5, class=UnitClass.Tank,          unit="cromwell_mk_vi",        min_income=1.5, unlock=750, weight="medium",},
+				{priority=1.5, class=UnitClass.Tank,          unit="m4a1_76w_eng",          min_income=1.5, unlock=1128, weight="medium",},
+				{priority=1.0, class=UnitClass.Tank,          unit="cometa34",              min_income=2.0, unlock=1320, weight="medium",},
+				{priority=1.5, class=UnitClass.HeavyTank,     unit="mk4",                  min_income=2.0, min_team=1, unlock=820,},
+				{priority=1.5, class=UnitClass.HeavyTank,     unit="churchill_mk_vii",     min_income=2.0, min_team=1, unlock=1260,},
+				{priority=1.0, class=UnitClass.HeavyTank,     unit="m4a4_firefly",         min_income=2.0, min_team=1, unlock=1781,},
+				{priority=2.0, class=UnitClass.ATTank,        unit="m10wolverine_eng",     min_income=1.5, unlock=820, retire=1500,},
+				{priority=1.5, class=UnitClass.ATTank,        unit="achilles",             min_income=1.5, unlock=1500,},
+				{priority=0.8, class=UnitClass.ArtilleryTank, unit="m7_eng", min_income=2.0, min_team=1, unlock=900, arty="field",},
+			},
+			["ger"] = {
+				{priority=2.0, class=UnitClass.Infantry,   unit="volksgrens(ger)", line=true, inf="rifle",},
+				{priority=2.0, class=UnitClass.Infantry,   unit="grenadiers_44(ger)", line=true, inf="rifle",},
+				{priority=1.5, class=UnitClass.Infantry,   unit="volksgrens_sturm(ger)", line=true, inf="smg",},
+				{priority=1.5, class=UnitClass.Infantry,   unit="fusiliers_44(ger)", line=true, inf="rifle",},
+				{priority=1.0, class=UnitClass.Infantry,   unit="jagers_44(ger)", line=true, inf="rifle",},
+				{priority=1.0, class=UnitClass.ATInfantry, unit="at_rifles(ger)",},
+				{priority=1.0, class=UnitClass.ATInfantry, unit="bazookers(ger)",},
+				{priority=0.8, class=UnitClass.Sniper,     unit="snipers(ger)",},
+				{priority=0.3, class=UnitClass.Officer,    unit="officers(ger)",},
+				{priority=2.5, class=UnitClass.Infantry,   unit="elites_44(ger)", inf="smg", elite=true,},
+				{priority=2.0, class=UnitClass.Infantry,   unit="stormtroopers_44(ger)", smg=true, inf="smg", elite=true,},
+				{priority=2.0, class=UnitClass.Infantry,   unit="sturmgrens_44(ger)", phase="mid", inf="smg",},
+				{priority=1.5, class=UnitClass.Infantry,   unit="sturmgrens_44_mech(ger)", mech=true,},
+				{priority=2.0, class=UnitClass.Infantry,   unit="volksgrens_heavy(ger)", line=true, phase="early", inf="rifle",},
+				{priority=2.0, class=UnitClass.Infantry,   unit="pzgren_pios(ger)", inf="rifle",},
+				{priority=1.5, class=UnitClass.Infantry,   unit="gebirgsjager_44(ger)", inf="rifle",},
+				{priority=1.5, class=UnitClass.Infantry,   unit="grenadiers_elite(ger)", inf="rifle",},
+				{priority=1.5, class=UnitClass.Infantry,   unit="pzgren_mech(ger)", mech=true,},
+				{priority=1.0, class=UnitClass.ATInfantry, unit="stormtrooper5(ger)",},
+				{priority=1.0, class=UnitClass.MG      ,   unit="fallschirm_mg(ger)",},
+				{priority=1.0, class=UnitClass.MG      ,   unit="gd_pzgren_mg(ger)",},
+				{priority=1.0, class=UnitClass.Infantry,   unit="flamers(ger)", flame=true,},
+				{priority=1.0, class=UnitClass.MG      ,   unit="mgs2(ger)",},
+				{priority=3.0, class=UnitClass.Mortar    ,   unit="light_mortar_ger", unlock=30,},
+				{priority=1.0, class=UnitClass.MG      ,   unit="fallschirm_mg_39(ger)",},
+				{priority=1.0, class=UnitClass.MG      ,   unit="stormtrooper6(ger)",},
+				{priority=1.0, class=UnitClass.MG      ,   unit="stormtrooper6_39(ger)",},
+				{priority=1.0, class=UnitClass.MG      ,   unit="mg2(ger)",},
+				{priority=2.0, class=UnitClass.Airborne,   unit="elites_44_drop(ger)",},
+				{priority=1.5, class=UnitClass.Vehicle,    unit="np_sdkfz250_1", unlock=180,},
+				{priority=1.5, class=UnitClass.Vehicle,    unit="np_sdkfz251_1_late_single", unlock=180,},
+				-- support=true routes these three to the aux pool (bot.lua TierOf), where they
+				-- compete purely by priority against ~7 duplicate MG entries + 3 AT entries above
+				-- (each priority=1.0) plus sniper/flame, for only AuxPerCycle=2 picks per full
+				-- ratio cycle. At the old priority=1.5 they were a small, easily-starved minority
+				-- of that pool -- bumped to 2.5 (elite-infantry tier) so a support vehicle wins a
+				-- meaningfully larger share of aux picks instead of reading as "never spawns".
+				-- unlock times corrected to match the live mod's real .set data (were a flat
+				-- 180s guess before; real unlock is per-unit and np_sdkfz234_3 in particular
+				-- unlocks far later at 530s, not 180s).
+				{priority=2.5, class=UnitClass.Vehicle,    unit="np_sdkfz250_10", unlock=240, support=true,},
+				{priority=2.5, class=UnitClass.Vehicle,    unit="np_sdkfz251_9", unlock=370, support=true,},
+				{priority=2.5, class=UnitClass.Vehicle,    unit="np_sdkfz234_3", unlock=530, support=true,},
+				{priority=1.5, class=UnitClass.Tank,       unit="pz2l",               min_income=1.0, unlock=420,},
+				{priority=1.5, class=UnitClass.Tank,       unit="sdkfz222",            min_income=1.0, unlock=380,},
+				{priority=1.0, class=UnitClass.Tank,       unit="np_sdkfz234_1",       min_income=1.0, unlock=420,},
+				{priority=1.5, class=UnitClass.Tank,       unit="sdkfz234",            min_income=1.0, unlock=530,},
+				{priority=1.0, class=UnitClass.Tank,       unit="pz3_m",               min_income=1.0, unlock=630, retire=950, weight="medium",},
+				{priority=1.5, class=UnitClass.AATank,     unit="welberwind",          min_income=1.5, unlock=420,},
+				{priority=2.0, class=UnitClass.Tank,          unit="pz4h_seq(ger)",             min_income=1.5, unlock=950, weight="medium",}, -- 2026-12-04 was "pz4h_seq": the 1.31.0 buy card is "pz4h_seq(ger)"; owner "batch integrate just the non test lua scripts from here with credit"
+				{priority=1.5, class=UnitClass.Tank,          unit="pz3n",                 min_income=1.5, unlock=630, retire=1300, weight="medium",},
+				{priority=1.5, class=UnitClass.HeavyTank,     unit="pz5g",                 min_income=2.0, min_team=1, unlock=1500,},
+				{priority=1.0, class=UnitClass.HeavyTank,     unit="pz6e",                 min_income=2.0, min_team=1, unlock=1752,},
+				{priority=0.5, class=UnitClass.HeavyTank,     unit="sdkfz182b",            min_income=2.5, min_team=2, unlock=2160,},
+				{priority=2.0, class=UnitClass.ATTank,        unit="stug3g_seq(ger)",           min_income=1.5, unlock=950,}, -- 2026-12-04 was "stug3g_seq": the 1.31.0 buy card is "stug3g_seq(ger)"; owner "batch integrate just the non test lua scripts from here with credit"
+				{priority=1.5, class=UnitClass.ATTank,        unit="hetzer",               min_income=1.5, unlock=880,},
+				{priority=1.5, class=UnitClass.ATTank,        unit="marder_3m",            min_income=1.5, unlock=750, retire=880,},
+				{priority=1.0, class=UnitClass.ATTank,        unit="jagdpanzer_iv",        min_income=2.0, unlock=1500,},
+				{priority=1.0, class=UnitClass.ATTank,        unit="jagdpanther",          min_income=2.5, min_team=1, unlock=1998,},
+				{priority=0.8, class=UnitClass.ArtilleryTank, unit="wespe", min_income=2.0, min_team=1, unlock=900, arty="field",},
+				{priority=0.5, class=UnitClass.ArtilleryTank, unit="hummel", min_income=2.0, min_team=1, unlock=1200, arty="heavy",},
+				{priority=0.3, class=UnitClass.ArtilleryTank, unit="sdkfz4", min_income=2.0, min_team=1, unlock=1020, arty="rocket",},
+				-- StuH42/Brummbär: close-support assault howitzers on a StuG/Panzer IV chassis.
+				-- The mod's own .set groups these under a "medium" tank purchase button, but
+				-- they are gun-howitzers, not line armor -- ArtilleryTank aux like the other
+				-- self-propelled guns above, not a "medium" ratio-tier tank competing with
+				-- pz3n/pz4h. assault=true: unlike wespe/hummel/sdkfz4 (indirect-fire, sit at a
+				-- rear safe-band flag), these escort the main group and follow its target --
+				-- direct-fire close support, not backline artillery. Excluded from GetArtyUnit
+				-- (the backline trickle) and spawned instead via the assault-gun escort trickle.
+				{priority=0.6, class=UnitClass.ArtilleryTank, unit="stuh42", min_income=1.5, min_team=1, unlock=880, arty="field", assault=true,},
+				{priority=0.4, class=UnitClass.ArtilleryTank, unit="brummbar_early", min_income=2.0, min_team=1, unlock=1120, arty="heavy", assault=true,},
+				{priority=1.0, class=UnitClass.AATank,        unit="ostwind",             min_income=1.5, unlock=550,},
+			},
+			["ger_ss"] = {
+				{priority=2.0, class=UnitClass.Infantry,   unit="grenadiers_44(ger_ss)", line=true, inf="rifle",},
+				{priority=2.0, class=UnitClass.Infantry,   unit="sturmgrens(ger_ss)", smg=true, inf="smg",},
+				{priority=1.5, class=UnitClass.Infantry,   unit="pzgrens_44(ger_ss)", inf="rifle",},
+				{priority=1.5, class=UnitClass.Infantry,   unit="gebirgs_44(ger_ss)", inf="rifle",},
+				{priority=1.0, class=UnitClass.Infantry,   unit="kosaken_44(ger_ss)", line=true, inf="rifle",},
+				{priority=1.0, class=UnitClass.ATInfantry, unit="at_rifles(ger_ss)",},
+				{priority=1.0, class=UnitClass.ATInfantry, unit="bazookers(ger_ss)",},
+				{priority=0.8, class=UnitClass.Sniper,     unit="snipers(ger_ss)",},
+				{priority=0.3, class=UnitClass.Officer,    unit="officers(ger_ss)",},
+				{priority=2.5, class=UnitClass.Infantry,   unit="elites_44(ger_ss)", inf="smg", elite=true,},
+				{priority=2.0, class=UnitClass.Infantry,   unit="lssah_pzgrens_44(ger_ss)", inf="rifle", elite=true,},
+				{priority=2.0, class=UnitClass.Infantry,   unit="tk_pzgrens_44(ger_ss)", inf="rifle",},
+				{priority=1.5, class=UnitClass.Infantry,   unit="sturmgrens_heavy(ger_ss)", inf="smg",},
+				{priority=1.5, class=UnitClass.Infantry,   unit="pzgren_mech(ger_ss)", mech=true,},
+				{priority=1.5, class=UnitClass.Infantry,   unit="lssah_mech(ger_ss)", mech=true,},
+				{priority=1.5, class=UnitClass.Infantry,   unit="gebirgs_cqc_44(ger_ss)", inf="rifle",},
+				{priority=1.5, class=UnitClass.Infantry,   unit="sturmpios(ger_ss)", inf="smg",},
+				{priority=1.0, class=UnitClass.MG      ,   unit="tk_pzgren_mg(ger_ss)",},
+				{priority=1.0, class=UnitClass.MG      ,   unit="lssah_pzgren_mg(ger_ss)",},
+				{priority=1.0, class=UnitClass.Infantry,   unit="flamers(ger_ss)", flame=true,},
+				{priority=1.0, class=UnitClass.MG      ,   unit="mgs2(ger_ss)",},
+				{priority=3.0, class=UnitClass.Mortar    ,   unit="5_cm_granatwerfer_36_ss(ger_ss)", unlock=30,}, -- 2026-12-04 was "5_cm_granatwerfer_36_ss": the 1.31.0 buy card is "5_cm_granatwerfer_36_ss(ger_ss)"; owner "batch integrate just the non test lua scripts from here with credit"
+				{priority=1.0, class=UnitClass.MG      ,   unit="lssah_pzgren_mg_39(ger_ss)",},
+				{priority=1.0, class=UnitClass.MG      ,   unit="tk_pzgren_mg_39(ger_ss)",},
+				{priority=1.0, class=UnitClass.MG      ,   unit="mg2(ger_ss)",},
+				{priority=2.0, class=UnitClass.Airborne,   unit="elites_44_drop(ger_ss)",},
+				-- These four are "vs"/"vs_ss"-type entries in the mod's own vehicles_44.set: an
+				-- empty vehicle shell plus a separate n(...)-count rider assignment, wrapped
+				-- under an outer purchase button. ger's own vehicles_44.set defines the SAME
+				-- ids (np_sdkfz250_1, np_sdkfz250_9, np_sdkfz251_9) as top-level "vs" buttons
+				-- with no wrapper -- so for ger those bare ids ARE the button. For ger_ss the
+				-- mod instead wraps them: `np_sdkfz250_1_ss` ("vs_ss" v1(np_sdkfz250_1) ...)
+				-- is the real button; the bare id is only the v1() breed reference inside it.
+				-- Spawning the bare id here created a crewless, orderless vehicle prop that
+				-- never fired a squad GameSpawn confirmation -- confirmed via the CONFIRM/
+				-- CLAIM diagnostics: every attempt at np_sdkfz250_1/sdkfz251_1_late_ss/
+				-- np_sdkfz250_9 in a live match ended in SPAWN_LOST, 0 successful CONFIRMs.
+				-- (np_sdkfz234_3/sdkfz222/pz2l are unaffected: their ger_ss buttons are "v_ss"
+				-- type, which bakes crew into the SAME entry via n1/n2, same as tanks -- no
+				-- wrapper, so the bare v1() id is directly spawnable there.)
+				{priority=1.5, class=UnitClass.Vehicle,    unit="np_sdkfz250_1_ss(ger_ss)", unlock=180,}, -- 2026-12-04 was "np_sdkfz250_1_ss": the 1.31.0 buy card is "np_sdkfz250_1_ss(ger_ss)"; owner "batch integrate just the non test lua scripts from here with credit"
+				{priority=1.5, class=UnitClass.Vehicle,    unit="sdkfz251_1_ss(ger_ss)", unlock=180,}, -- 2026-12-04 was "sdkfz251_1_ss": the 1.31.0 buy card is "sdkfz251_1_ss(ger_ss)"; owner "batch integrate just the non test lua scripts from here with credit"
+				-- np_sdkfz251_10_ss has no ger equivalent (ger's vehicles_44.set doesn't define
+				-- this id at all) -- it's a ger_ss-only support gun-car, not an alternate name
+				-- for one of the others above.
+				{priority=2.5, class=UnitClass.Vehicle,    unit="np_sdkfz251_10_ss(ger_ss)", unlock=240, support=true,}, -- 2026-12-04 was "np_sdkfz251_10_ss": the 1.31.0 buy card is "np_sdkfz251_10_ss(ger_ss)"; owner "batch integrate just the non test lua scripts from here with credit"
+				{priority=2.5, class=UnitClass.Vehicle,    unit="np_sdkfz250_9_ss(ger_ss)", unlock=320, support=true,}, -- 2026-12-04 was "np_sdkfz250_9_ss": the 1.31.0 buy card is "np_sdkfz250_9_ss(ger_ss)"; owner "batch integrate just the non test lua scripts from here with credit"
+				{priority=2.5, class=UnitClass.Vehicle,    unit="np_sdkfz251_9_ss(ger_ss)", unlock=370, support=true,}, -- 2026-12-04 was "np_sdkfz251_9_ss": the 1.31.0 buy card is "np_sdkfz251_9_ss(ger_ss)"; owner "batch integrate just the non test lua scripts from here with credit"
+				{priority=2.5, class=UnitClass.Vehicle,    unit="np_sdkfz234_3_ss(ger_ss)", unlock=530, support=true,}, -- 2026-12-04 was "np_sdkfz234_3_ss": the 1.31.0 buy card is "np_sdkfz234_3_ss(ger_ss)"; owner "batch integrate just the non test lua scripts from here with credit"
+				{priority=1.5, class=UnitClass.Tank,       unit="sdkfz234_ss(ger_ss)",         min_income=1.0, unlock=530,}, -- 2026-12-04 was "sdkfz234_ss": the 1.31.0 buy card is "sdkfz234_ss(ger_ss)"; owner "batch integrate just the non test lua scripts from here with credit"
+				{priority=1.5, class=UnitClass.Tank,       unit="pz2l_ss(ger_ss)",            min_income=1.0, unlock=420,}, -- 2026-12-04 was "pz2l_ss": the 1.31.0 buy card is "pz2l_ss(ger_ss)"; owner "batch integrate just the non test lua scripts from here with credit"
+				{priority=1.5, class=UnitClass.Tank,       unit="sdkfz222_ss",         min_income=1.0, unlock=380,},
+				{priority=1.0, class=UnitClass.Tank,       unit="pz3_m_ss",            min_income=1.0, unlock=630, retire=830, weight="medium",},
+				{priority=1.5, class=UnitClass.Tank,          unit="pz3n_ss",              min_income=1.5, unlock=630, retire=1300, weight="medium",},
+				{priority=2.0, class=UnitClass.Tank,          unit="pz4g_ss",              min_income=1.5, unlock=830, weight="medium",},
+				{priority=1.0, class=UnitClass.Tank,          unit="flammpz38_ss(ger_ss)",         min_income=1.5, unlock=900, weight="medium",}, -- 2026-12-04 was "flammpz38_ss": the 1.31.0 buy card is "flammpz38_ss(ger_ss)"; owner "batch integrate just the non test lua scripts from here with credit"
+				{priority=1.5, class=UnitClass.HeavyTank,     unit="pz5a_ss(ger_ss)",              min_income=2.0, min_team=1, unlock=1750,}, -- 2026-12-04 was "pz5a_ss": the 1.31.0 buy card is "pz5a_ss(ger_ss)"; owner "batch integrate just the non test lua scripts from here with credit"
+				{priority=1.0, class=UnitClass.HeavyTank,     unit="pz6h_ss(ger_ss)",              min_income=2.0, min_team=1, unlock=1500,}, -- 2026-12-04 was "pz6h_ss": the 1.31.0 buy card is "pz6h_ss(ger_ss)"; owner "batch integrate just the non test lua scripts from here with credit"
+				{priority=0.5, class=UnitClass.HeavyTank,     unit="pz6bh_ss",             min_income=2.5, min_team=2, unlock=2160,},
+				{priority=1.5, class=UnitClass.ATTank,        unit="hetzer_ss",            min_income=1.5, unlock=880,},
+				{priority=1.5, class=UnitClass.ATTank,        unit="marder_3m_ss",         min_income=1.5, unlock=750, retire=830,},
+				{priority=1.5, class=UnitClass.ATTank,        unit="stug3f_ss(ger_ss)",            min_income=1.0, unlock=830,}, -- 2026-12-04 was "stug3f_ss": the 1.31.0 buy card is "stug3f_ss(ger_ss)"; owner "batch integrate just the non test lua scripts from here with credit"
+				{priority=2.0, class=UnitClass.ATTank,        unit="stug4g_ss(ger_ss)",            min_income=1.5, unlock=950,}, -- 2026-12-04 was "stug4g_ss": the 1.31.0 buy card is "stug4g_ss(ger_ss)"; owner "batch integrate just the non test lua scripts from here with credit"
+				{priority=1.5, class=UnitClass.ATTank,        unit="jagdpanzer_iv_l48_ss",    min_income=1.5, unlock=950,},
+				{priority=1.0, class=UnitClass.ATTank,        unit="jagdpanzer_iv_ss",     min_income=2.0, unlock=1500,},
+				{priority=1.0, class=UnitClass.ATTank,        unit="nashorn_ss",           min_income=2.0, min_team=1, unlock=1960,},
+				{priority=1.0, class=UnitClass.ATTank,        unit="jagdpanther_ss",       min_income=2.5, min_team=1, unlock=1998,},
+				{priority=0.8, class=UnitClass.ArtilleryTank, unit="wespe_ss(ger_ss)", min_income=2.0, min_team=1, unlock=900, arty="field",}, -- 2026-12-04 was "wespe_ss": the 1.31.0 buy card is "wespe_ss(ger_ss)"; owner "batch integrate just the non test lua scripts from here with credit"
+				{priority=0.5, class=UnitClass.ArtilleryTank, unit="hummel_ss(ger_ss)", min_income=2.0, min_team=1, unlock=1200, arty="heavy",}, -- 2026-12-04 was "hummel_ss": the 1.31.0 buy card is "hummel_ss(ger_ss)"; owner "batch integrate just the non test lua scripts from here with credit"
+				{priority=0.3, class=UnitClass.ArtilleryTank, unit="sdkfz4_ss(ger_ss)", min_income=2.0, min_team=1, unlock=1020, arty="rocket",}, -- 2026-12-04 was "sdkfz4_ss": the 1.31.0 buy card is "sdkfz4_ss(ger_ss)"; owner "batch integrate just the non test lua scripts from here with credit"
+				-- StuH42/Brummbär (ss variants): same rationale as the ger entries above --
+				-- ArtilleryTank aux, not "medium" armor, and assault=true so they escort the
+				-- main group (close-support) instead of parking at a rear artillery flag.
+				{priority=0.6, class=UnitClass.ArtilleryTank, unit="stuh42_ss(ger_ss)", min_income=1.5, min_team=1, unlock=870, arty="field", assault=true,}, -- 2026-12-04 was "stuh42_ss": the 1.31.0 buy card is "stuh42_ss(ger_ss)"; owner "batch integrate just the non test lua scripts from here with credit"
+				{priority=0.4, class=UnitClass.ArtilleryTank, unit="brummbar_ss(ger_ss)", min_income=2.0, min_team=1, unlock=1125, arty="heavy", assault=true,}, -- 2026-12-04 was "brummbar_ss": the 1.31.0 buy card is "brummbar_ss(ger_ss)"; owner "batch integrate just the non test lua scripts from here with credit"
+			},
+			["usa"] = {
+				{priority=2.0, class=UnitClass.Infantry,   unit="riflemans(usa)", line=true, inf="rifle",},
+				{priority=2.0, class=UnitClass.Infantry,   unit="smgs(usa)", line=true, smg=true, inf="smg",},
+				{priority=1.5, class=UnitClass.Infantry,   unit="riflemans_bar(usa)", line=true, inf="rifle",},
+				{priority=1.5, class=UnitClass.Infantry,   unit="riflemans_assault(usa)", line=true, inf="rifle",},
+				{priority=1.0, class=UnitClass.Infantry,   unit="engineers(usa)", inf="rifle",},
+				{priority=1.0, class=UnitClass.ATInfantry, unit="bazookers(usa)",},
+				{priority=0.8, class=UnitClass.ATInfantry, unit="shotguns(usa)",},
+				{priority=0.8, class=UnitClass.Sniper,     unit="snipers(usa)",},
+				{priority=0.3, class=UnitClass.Officer,    unit="officers(usa)",},
+				{priority=2.5, class=UnitClass.Infantry,   unit="elites(usa)", inf="smg", elite=true,},
+				{priority=2.5, class=UnitClass.Infantry,   unit="elites_101st(usa)", inf="smg", elite=true,},
+				{priority=2.0, class=UnitClass.Infantry,   unit="stormtroopers(usa)", inf="smg", elite=true,},
+				{priority=1.5, class=UnitClass.Infantry,   unit="stormtroopers_heavy(usa)", inf="smg", elite=true,},
+				{priority=1.5, class=UnitClass.Infantry,   unit="devils_brigade(usa)", inf="rifle",},
+				{priority=1.5, class=UnitClass.Infantry,   unit="mech_armor_rifles(usa)", mech=true,},
+				{priority=1.0, class=UnitClass.ATInfantry, unit="stormtrooper5(usa)",},
+				{priority=1.0, class=UnitClass.ATInfantry, unit="stormtrooper_at(usa)",},
+				{priority=1.0, class=UnitClass.Infantry,   unit="flamers(usa)", flame=true,},
+				{priority=1.0, class=UnitClass.MG      ,   unit="mgs2(usa)",},
+				{priority=1.0, class=UnitClass.MG      ,   unit="elite3b(usa)",},
+				{priority=1.0, class=UnitClass.MG      ,   unit="mg2(usa)",},
+				{priority=2.0, class=UnitClass.Airborne,   unit="elites_drop(usa)",},
+				{priority=2.0, class=UnitClass.Airborne,   unit="elites_101st_drop(usa)",},
+				{priority=1.5, class=UnitClass.Airborne,   unit="paramarines_drop(usa)",},
+				{priority=1.5, class=UnitClass.Vehicle,    unit="m3_seq(usa)", unlock=240,}, -- 2026-12-04 was "m3_usa_seq": the 1.31.0 buy card is "m3_seq(usa)" [I] the 1.30.10 card m3_usa_seq is now m3_seq(usa), same vehicle m3_usa_single, usa/vehicles_43-45.set line 9; owner "batch integrate just the non test lua scripts from here with credit"
+				{priority=1.5, class=UnitClass.Vehicle,    unit="m2halftrack", unlock=240,},
+				{priority=1.5, class=UnitClass.Tank,       unit="m8grayhound",         min_income=1.0, unlock=420,},
+				{priority=1.5, class=UnitClass.Tank,       unit="m5a1",                min_income=1.0, unlock=460,},
+				{priority=1.0, class=UnitClass.Tank,       unit="m8",                  min_income=1.0, unlock=530, weight="medium",},
+				{priority=1.0, class=UnitClass.Tank,       unit="m24",                 min_income=1.0, unlock=620,},
+				{priority=1.5, class=UnitClass.AATank,     unit="m16",                 min_income=1.5, unlock=360,},
+				{priority=2.0, class=UnitClass.Tank,          unit="m4a3_75_seq(usa)",          min_income=1.5, unlock=750, retire=1120, weight="medium",}, -- 2026-12-04 was "m4a3_75_seq": the 1.31.0 buy card is "m4a3_75_seq(usa)"; owner "batch integrate just the non test lua scripts from here with credit"
+				{priority=2.0, class=UnitClass.Tank,          unit="m4a3e8_seq(usa)",           min_income=1.5, unlock=1110, weight="medium",}, -- 2026-12-04 was "m4a3e8_seq": the 1.31.0 buy card is "m4a3e8_seq(usa)"; owner "batch integrate just the non test lua scripts from here with credit"
+				{priority=1.5, class=UnitClass.Tank,          unit="m4a3_105",             min_income=1.5, unlock=950, weight="medium",},
+				{priority=1.5, class=UnitClass.HeavyTank,     unit="m4a3e2_jumbo",        min_income=2.0, min_team=1, unlock=1200,},
+				{priority=1.0, class=UnitClass.HeavyTank,     unit="m26_pershing",        min_income=2.5, min_team=1, unlock=1780,},
+				{priority=2.0, class=UnitClass.ATTank,        unit="m18",                  min_income=1.5, unlock=820,},
+				{priority=1.5, class=UnitClass.ATTank,        unit="m10wolverine",         min_income=1.5, unlock=820,},
+				{priority=1.0, class=UnitClass.ATTank,        unit="m36",                  min_income=2.0, min_team=1, unlock=1500,},
+				{priority=0.8, class=UnitClass.ArtilleryTank, unit="m7", min_income=2.0, min_team=1, unlock=900, arty="field",},
+				{priority=0.5, class=UnitClass.ArtilleryTank, unit="m12gmc", min_income=2.5, min_team=1, unlock=1200, arty="heavy",},
+				{priority=0.3, class=UnitClass.ArtilleryTank, unit="m4a3c", min_income=2.0, min_team=1, unlock=1200, arty="rocket",},
+				{priority=0.8, class=UnitClass.ArtilleryTank, unit="np_t19", min_income=2.0, min_team=1, unlock=900, arty="field",},
+			},
+			["rus"] = {
+				{priority=2.0, class=UnitClass.Infantry,   unit="riflemans(rus)", line=true, inf="rifle",},
+				{priority=2.0, class=UnitClass.Infantry,   unit="smgs(rus)", line=true, smg=true, inf="smg",},
+				{priority=1.5, class=UnitClass.Infantry,   unit="smgsv2(rus)", line=true, inf="smg",},
+				{priority=1.5, class=UnitClass.Infantry,   unit="shock_assault(rus)", inf="smg", elite=true,},
+				{priority=1.0, class=UnitClass.Infantry,   unit="sapper_squad(rus)", inf="rifle",},
+				{priority=1.0, class=UnitClass.ATInfantry, unit="at_rifles(rus)",},
+				{priority=1.0, class=UnitClass.ATInfantry, unit="bazookers(rus)",},
+				{priority=0.8, class=UnitClass.Sniper,     unit="snipers(rus)",},
+				{priority=0.3, class=UnitClass.Officer,    unit="officers(rus)",},
+				{priority=2.5, class=UnitClass.Infantry,   unit="elites(rus)", inf="smg", elite=true,},
+				{priority=2.0, class=UnitClass.Infantry,   unit="shock(rus)", inf="smg", elite=true,},
+				{priority=2.0, class=UnitClass.Infantry,   unit="bsf_marines(rus)", inf="rifle",},
+				{priority=1.5, class=UnitClass.Infantry,   unit="smgsv3(rus)", inf="smg",},
+				{priority=1.5, class=UnitClass.Infantry,   unit="shock_assault_mech(rus)", mech=true,},
+				{priority=1.0, class=UnitClass.ATInfantry, unit="at_riflesv2(rus)",},
+				{priority=1.0, class=UnitClass.Infantry,   unit="flamers(rus)", flame=true,},
+				{priority=1.0, class=UnitClass.MG      ,   unit="mgs2(rus)",},
+				{priority=2.0, class=UnitClass.Airborne,   unit="paras_drop(rus)",},
+				{priority=1.5, class=UnitClass.Tank,       unit="t60",                 min_income=1.0, unlock=420,},
+				{priority=1.5, class=UnitClass.Tank,       unit="t70",                 min_income=1.0, unlock=440,},
+				{priority=1.0, class=UnitClass.Tank,       unit="bt5",                 min_income=1.0, unlock=440,},
+				{priority=2.0, class=UnitClass.Tank,          unit="t34_2_seq(rus)",            min_income=1.5, unlock=750, retire=1170, weight="medium",}, -- 2026-12-04 was "t34_2_seq": the 1.31.0 buy card is "t34_2_seq(rus)"; owner "batch integrate just the non test lua scripts from here with credit"
+				{priority=2.0, class=UnitClass.Tank,          unit="t34_3_seq(rus)",            min_income=1.5, unlock=1170, weight="medium",}, -- 2026-12-04 was "t34_3_seq": the 1.31.0 buy card is "t34_3_seq(rus)"; owner "batch integrate just the non test lua scripts from here with credit"
+				{priority=1.5, class=UnitClass.Tank,          unit="kv1",                  min_income=1.5, unlock=750, weight="heavy",},
+				{priority=1.5, class=UnitClass.HeavyTank,     unit="kv2",                  min_income=1.5, min_team=1, unlock=830,},
+				{priority=1.5, class=UnitClass.HeavyTank,     unit="kv85",                 min_income=2.0, min_team=1, unlock=1239,},
+				{priority=1.5, class=UnitClass.HeavyTank,     unit="is1",                  min_income=2.0, min_team=1, unlock=1496,},
+				{priority=1.0, class=UnitClass.HeavyTank,     unit="is2",                  min_income=2.5, min_team=1, unlock=2159,},
+				{priority=2.0, class=UnitClass.ATTank,        unit="su85",                 min_income=1.5,},
+				{priority=2.0, class=UnitClass.ATTank,        unit="su76",                 min_income=1.5, retire=1170,},
+				{priority=1.0, class=UnitClass.ATTank,        unit="isu122",               min_income=2.5, min_team=1,},
+				-- su122: closed-casemate 122mm howitzer on a T-34 hull, the direct Soviet
+				-- counterpart to StuH42 -- direct-fire infantry support, escorts the main
+				-- group rather than sitting backline (see the ger stuh42/brummbar comment).
+				-- su152/isu152: same assault-gun doctrine as su122/StuH42/Brummbär --
+				-- direct-fire close support, escorts the main group rather than backline.
+				{priority=0.8, class=UnitClass.ArtilleryTank, unit="su122", min_income=2.0, min_team=1, unlock=1120, arty="field", assault=true,},
+				{priority=0.5, class=UnitClass.ArtilleryTank, unit="su152", min_income=2.0, min_team=1, unlock=1120, arty="heavy", assault=true,},
+				{priority=0.5, class=UnitClass.ArtilleryTank, unit="isu152", min_income=2.0, min_team=1, unlock=1120, arty="heavy", assault=true,},
+				{priority=0.3, class=UnitClass.ArtilleryTank, unit="bm13", min_income=2.0, min_team=1, unlock=1320, arty="rocket",},
+				{priority=0.3, class=UnitClass.ArtilleryTank, unit="bm_8_24", min_income=2.0, min_team=1, unlock=1020, arty="rocket",},
+				{priority=0.3, class=UnitClass.ArtilleryTank, unit="bm8-48", min_income=2.0, min_team=1, unlock=1020, arty="rocket",},
+				{priority=0.3, class=UnitClass.ArtilleryTank, unit="np_bm31", min_income=2.5, min_team=1, unlock=1320, arty="rocket",},
+				{priority=0.5, class=UnitClass.ArtilleryTank, unit="280br5", min_income=2.5, min_team=1, unlock=1200, arty="heavy",},
+			},
+			["jap"] = {
+				{priority=2.0, class=UnitClass.Infantry,   unit="riflemans(jap)", line=true, inf="rifle",},
+				{priority=2.0, class=UnitClass.Infantry,   unit="riflemans_t96(jap)", line=true, inf="rifle",},
+				{priority=1.5, class=UnitClass.Infantry,   unit="smgs(jap)", line=true, smg=true, inf="smg",},
+				{priority=1.5, class=UnitClass.Infantry,   unit="home_guards(jap)", line=true, inf="rifle",},
+				{priority=1.0, class=UnitClass.ATInfantry, unit="at_rifles(jap)",},
+				{priority=1.0, class=UnitClass.ATInfantry, unit="bazookers(jap)",},
+				{priority=0.8, class=UnitClass.Sniper,     unit="snipers(jap)",},
+				{priority=0.3, class=UnitClass.Officer,    unit="officers(jap)",},
+				{priority=2.5, class=UnitClass.Infantry,   unit="elites(jap)", inf="smg", elite=true,},
+				{priority=2.0, class=UnitClass.Infantry,   unit="elites_takasago(jap)", inf="smg", elite=true,},
+				{priority=2.0, class=UnitClass.Infantry,   unit="stormtroopers(jap)", inf="smg", elite=true,},
+				{priority=1.5, class=UnitClass.Infantry,   unit="elites_ig(jap)", inf="smg", elite=true,},
+				{priority=1.5, class=UnitClass.ATInfantry, unit="stormtrooper5(jap)",},
+				{priority=1.0, class=UnitClass.ATInfantry, unit="teishin_at_rifles(jap)",},
+				{priority=1.0, class=UnitClass.Infantry,   unit="flamers(jap)", flame=true,},
+				{priority=1.0, class=UnitClass.MG      ,   unit="mgs2(jap)",},
+				{priority=3.0, class=UnitClass.Mortar    ,   unit="type89mortarinf(jap)",},
+				{priority=3.0, class=UnitClass.Mortar    ,   unit="type89mortarinfx2(jap)",},
+				{priority=1.0, class=UnitClass.MG      ,   unit="mg3(jap)",},
+				{priority=1.0, class=UnitClass.MG      ,   unit="stormtrooper6(jap)",},
+				{priority=2.0, class=UnitClass.Airborne,   unit="elites_drop(jap)",},
+				{priority=1.5, class=UnitClass.Vehicle,    unit="ho-ha3mgun_single", unlock=180,},
+				{priority=1.5, class=UnitClass.Vehicle,    unit="type97", unlock=30,},
+				{priority=1.5, class=UnitClass.Tank,       unit="ss-d",                min_income=1.0, unlock=300, weight="light",},
+				{priority=1.5, class=UnitClass.Tank,       unit="ha-go_seq(jap)",           min_income=1.0, unlock=300, weight="light",}, -- 2026-12-04 was "ha-go_seq": the 1.31.0 buy card is "ha-go_seq(jap)"; owner "batch integrate just the non test lua scripts from here with credit"
+				{priority=1.5, class=UnitClass.Tank,       unit="chi-ha57",            min_income=1.0, unlock=480, weight="light",},
+				{priority=1.0, class=UnitClass.Tank,       unit="chi-ha47",            min_income=1.0, unlock=530, weight="light",},
+				{priority=1.0, class=UnitClass.Tank,       unit="ke-nu",               min_income=1.0, unlock=360, weight="light",},
+				{priority=1.5, class=UnitClass.AATank,     unit="isuzutx40_aa",        min_income=1.5, unlock=280,},
+				{priority=2.0, class=UnitClass.Tank,          unit="chi-he",               min_income=1.5, unlock=580, weight="medium",},
+				{priority=2.0, class=UnitClass.Tank,          unit="chi-nu",               min_income=1.5, unlock=750, weight="medium",},
+				{priority=1.5, class=UnitClass.Tank,          unit="chi-ha120",            min_income=1.5, unlock=750, weight="medium",},
+				{priority=1.5, class=UnitClass.Tank,          unit="chi-to",               min_income=2.0, min_team=1, unlock=1270, weight="medium",},
+				{priority=1.0, class=UnitClass.Tank,          unit="chi-ri",               min_income=2.0, min_team=1, unlock=1500, weight="medium",},
+				{priority=2.0, class=UnitClass.ATTank,        unit="ho-ni1",               min_income=1.5, unlock=750,},
+				{priority=1.5, class=UnitClass.ATTank,        unit="ho-ni_3",              min_income=1.5, unlock=750,},
+				{priority=0.5, class=UnitClass.ArtilleryTank, unit="ha-to", min_income=2.0, min_team=1, unlock=1200, arty="heavy",},
+				{priority=0.8, class=UnitClass.ArtilleryTank, unit="ho-ni2", min_income=2.0, min_team=1, unlock=900, arty="field",},
+				{priority=0.5, class=UnitClass.ArtilleryTank, unit="ho-ro", min_income=2.0, min_team=1, unlock=900, arty="heavy",},
+			},
+			["ger2"] = {
+				{priority=2.0, class=UnitClass.Infantry,   unit="riflemans(ger2)", line=true, inf="rifle",},
+				{priority=2.0, class=UnitClass.Infantry,   unit="smgs(ger2)", line=true, smg=true, inf="smg",},
+				{priority=1.5, class=UnitClass.Infantry,   unit="home_guards(ger2)", line=true, inf="rifle",},
+				{priority=1.5, class=UnitClass.Infantry,   unit="home_guards2(ger2)", line=true, inf="rifle",},
+				{priority=1.0, class=UnitClass.ATInfantry, unit="at_rifles(ger2)",},
+				{priority=1.0, class=UnitClass.ATInfantry, unit="bazookers(ger2)",},
+				{priority=0.8, class=UnitClass.Sniper,     unit="snipers(ger2)",},
+				{priority=0.3, class=UnitClass.Officer,    unit="officers(ger2)",},
+				{priority=2.5, class=UnitClass.Infantry,   unit="elites(ger2)", inf="smg", elite=true,},
+				{priority=2.0, class=UnitClass.Infantry,   unit="stormtroopers(ger2)", inf="smg", elite=true,},
+				{priority=2.0, class=UnitClass.Infantry,   unit="elites_para(ger2)", inf="smg", elite=true,},
+				{priority=1.5, class=UnitClass.ATInfantry, unit="bazooker3(ger2)",},
+				{priority=1.0, class=UnitClass.ATInfantry, unit="at_rifles2(ger2)",},
+				{priority=1.0, class=UnitClass.Infantry,   unit="flamers(ger2)", flame=true,},
+				{priority=1.0, class=UnitClass.MG      ,   unit="mgs2(ger2)",},
+				{priority=3.0, class=UnitClass.Mortar    ,   unit="5_cm_granatwerfer_36_ger2", unlock=30,},
+				{priority=1.0, class=UnitClass.MG      ,   unit="stormtroopers3(ger2)",},
+				{priority=1.5, class=UnitClass.Vehicle,    unit="sdkfz250_1_single", unlock=180,},
+				{priority=1.5, class=UnitClass.Vehicle,    unit="kfz15_gun", unlock=30,},
+				-- Same gap as ger_ss: no support=true entry existed, so the keep-alive trickle
+				-- had nothing to spawn. sdkfz234_3 is ger2's confirmed real roster gun car
+				-- (unlock per the live mod's .set data).
+				{priority=2.5, class=UnitClass.Vehicle,    unit="sdkfz234_3", unlock=530, support=true,},
+				{priority=1.5, class=UnitClass.Tank,       unit="pz2l_ger2",          min_income=1.0, unlock=420,},
+				{priority=1.5, class=UnitClass.Tank,       unit="sdkfz234_ger2",      min_income=1.0, unlock=530,},
+				{priority=1.5, class=UnitClass.Tank,       unit="sdkfz234_1",         min_income=1.0, unlock=420, weight="light",},
+				{priority=1.0, class=UnitClass.Tank,       unit="pz3_ger2",           min_income=1.0, unlock=630, retire=830, weight="medium",},
+				{priority=1.5, class=UnitClass.AATank,     unit="ostwind_ger2",       min_income=1.5, unlock=580,},
+				{priority=2.0, class=UnitClass.Tank,          unit="t34_2_ger",           min_income=1.5, unlock=750, retire=1750, weight="medium",},
+				{priority=2.0, class=UnitClass.Tank,          unit="pz4j_ger2",           min_income=1.5, unlock=830, weight="medium",},
+				{priority=1.5, class=UnitClass.Tank,          unit="pzkpfw756",           min_income=1.5, unlock=1125, weight="heavy",},
+				{priority=1.5, class=UnitClass.HeavyTank,     unit="pz5g_ger2",           min_income=2.0, min_team=1, unlock=1750,},
+				{priority=1.0, class=UnitClass.HeavyTank,     unit="pz6e_ger2",           min_income=2.0, min_team=1, unlock=1750,},
+				{priority=0.5, class=UnitClass.HeavyTank,     unit="sdkfz182b_ger2",      min_income=2.5, min_team=2, unlock=2120,},
+				{priority=2.0, class=UnitClass.ATTank,        unit="stug3g_ger2",         min_income=1.5, unlock=950,},
+				{priority=1.5, class=UnitClass.ATTank,        unit="hetzer_ger2",         min_income=1.5, unlock=840,},
+				{priority=1.0, class=UnitClass.ATTank,        unit="nashorn_ger2",        min_income=2.0, min_team=1, unlock=1960,},
+				{priority=0.8, class=UnitClass.ArtilleryTank, unit="wespe_ger2", min_income=2.0, min_team=1, unlock=900, arty="field",},
+				{priority=0.5, class=UnitClass.ArtilleryTank, unit="sdkfz138_1", min_income=2.0, min_team=1, unlock=900, arty="heavy",},
+			},
+			["rus_guard"] = {
+				{priority=2.0, class=UnitClass.Infantry,   unit="specialinf(rus_guard)", line=true, inf="smg",},
+				{priority=2.0, class=UnitClass.Infantry,   unit="specialinf_smg(rus_guard)", line=true, smg=true, inf="smg",},
+				{priority=1.5, class=UnitClass.Infantry,   unit="guards_shock(rus_guard)", inf="smg", elite=true,},
+				{priority=1.5, class=UnitClass.Infantry,   unit="sapper_squad(rus_guard)", inf="rifle",},
+				{priority=1.0, class=UnitClass.ATInfantry, unit="at_rifles(rus_guard)",},
+				{priority=1.0, class=UnitClass.ATInfantry, unit="bazookers(rus_guard)",},
+				{priority=0.8, class=UnitClass.Sniper,     unit="snipers(rus_guard)",},
+				{priority=0.3, class=UnitClass.Officer,    unit="officers(rus_guard)",},
+				{priority=2.5, class=UnitClass.Infantry,   unit="elite_guards(rus_guard)", inf="smg", elite=true,},
+				{priority=2.5, class=UnitClass.Infantry,   unit="elite_guards_smg(rus_guard)", inf="smg", elite=true,},
+				{priority=2.0, class=UnitClass.Infantry,   unit="elite_guards_shock(rus_guard)", inf="smg", elite=true,},
+				{priority=2.0, class=UnitClass.Infantry,   unit="guards_shock_assault(rus_guard)", inf="smg", elite=true,},
+				{priority=1.5, class=UnitClass.Infantry,   unit="elite_guards_shock_assault(rus_guard)", inf="smg", elite=true,},
+				{priority=1.0, class=UnitClass.ATInfantry, unit="bazookers_piat(rus_guard)",},
+				{priority=1.0, class=UnitClass.MG      ,   unit="mgs2(rus_guard)",},
+				-- unlock corrected 180->240 to match the live mod's real .set data (both actually
+				-- unlock at 240s, not the flat 180s guess used when these were first added).
+				{priority=2.5, class=UnitClass.Vehicle,    unit="m3a1scout_guard(rus_guard)", unlock=240, support=true,}, -- 2026-12-04 was "m3a1scout_guard": the 1.31.0 buy card is "m3a1scout_guard(rus_guard)"; owner "batch integrate just the non test lua scripts from here with credit"
+				{priority=2.5, class=UnitClass.Vehicle,    unit="m3_guard(rus_guard)", unlock=240, support=true,}, -- 2026-12-04 was "m3_guard": the 1.31.0 buy card is "m3_guard(rus_guard)"; owner "batch integrate just the non test lua scripts from here with credit"
+				{priority=1.5, class=UnitClass.Tank,       unit="t60_guard(rus_guard)",     min_income=1.0, unlock=420,}, -- 2026-12-04 was "t60_guard": the 1.31.0 buy card is "t60_guard(rus_guard)"; owner "batch integrate just the non test lua scripts from here with credit"
+				{priority=1.5, class=UnitClass.Tank,       unit="t70_guard",     min_income=1.0, unlock=440,},
+				{priority=1.0, class=UnitClass.ATTank,     unit="su76_guard",    min_income=1.5, retire=1170,},
+				{priority=2.0, class=UnitClass.Tank,          unit="m4a2",           min_income=1.5, unlock=750, retire=1170, weight="medium",},
+				{priority=2.0, class=UnitClass.Tank,          unit="t34_2_guard",    min_income=1.5, unlock=750, retire=1170, weight="medium",},
+				{priority=1.5, class=UnitClass.Tank,          unit="t34_3_guard",    min_income=1.5, unlock=1170, weight="medium",},
+				{priority=1.5, class=UnitClass.Tank,          unit="m4a2_76w",       min_income=1.5, unlock=1110, weight="medium",},
+				{priority=1.5, class=UnitClass.HeavyTank,     unit="kv85_guard",    min_income=2.0, min_team=1, unlock=1232,},
+				{priority=1.0, class=UnitClass.HeavyTank,     unit="is1_guard",     min_income=2.0, min_team=1, unlock=1569,},
+				{priority=1.0, class=UnitClass.HeavyTank,     unit="is2_guard",     min_income=2.5, min_team=1, unlock=2157,},
+				{priority=2.0, class=UnitClass.ATTank,        unit="su85_guard",    min_income=1.5,},
+				{priority=1.0, class=UnitClass.ATTank,        unit="isu122_guard",  min_income=2.5, min_team=1,},
+				{priority=0.3, class=UnitClass.ArtilleryTank, unit="bm13_guard(rus_guard)", min_income=2.0, min_team=1, unlock=1320, arty="rocket",}, -- 2026-12-04 was "bm13_guard": the 1.31.0 buy card is "bm13_guard(rus_guard)"; owner "batch integrate just the non test lua scripts from here with credit"
+				{priority=0.3, class=UnitClass.ArtilleryTank, unit="bm_8_24_guard(rus_guard)", min_income=2.0, min_team=1, unlock=1320, arty="rocket",}, -- 2026-12-04 was "bm_8_24_guard": the 1.31.0 buy card is "bm_8_24_guard(rus_guard)"; owner "batch integrate just the non test lua scripts from here with credit"
+				{priority=0.3, class=UnitClass.ArtilleryTank, unit="bm8-48_guard(rus_guard)", min_income=2.0, min_team=1, unlock=1020, arty="rocket",}, -- 2026-12-04 was "bm8-48_guard": the 1.31.0 buy card is "bm8-48_guard(rus_guard)"; owner "batch integrate just the non test lua scripts from here with credit"
+				{priority=0.5, class=UnitClass.ArtilleryTank, unit="isu152_guard", min_income=2.0, min_team=1, unlock=1120, arty="heavy", assault=true,},
+				{priority=0.3, class=UnitClass.ArtilleryTank, unit="np_bm31_guard(rus_guard)", min_income=2.5, min_team=1, unlock=1320, arty="rocket",}, -- 2026-12-04 was "np_bm31_guard": the 1.31.0 buy card is "np_bm31_guard(rus_guard)"; owner "batch integrate just the non test lua scripts from here with credit"
+				-- su122_guard: same rationale as the rus entry above -- escorts the main group.
+				{priority=0.8, class=UnitClass.ArtilleryTank, unit="su122_guard(rus_guard)", min_income=2.0, min_team=1, unlock=1120, arty="field", assault=true,}, -- 2026-12-04 was "su122_guard": the 1.31.0 buy card is "su122_guard(rus_guard)"; owner "batch integrate just the non test lua scripts from here with credit"
+			},
+			["axis_minor"] = {
+				-- Six-nation coalition (BUL/HUN/ROM/FIN/ITA + captured German heavies). Whole
+				-- roster fielded; late-phase heavy tier dropped (only 2 rare captured heavies).
+				-- unlock = round(c*(|fore|+1)) per RobZ .set fields (see docs/REFERENCE.md).
+				{priority=2.0, class=UnitClass.Infantry,   unit="Bulgarian_Infantry(axis_minor)", line=true, inf="rifle",},
+				{priority=2.0, class=UnitClass.Infantry,   unit="romanian_rifle_squad(axis_minor)", line=true, inf="rifle",},
+				{priority=2.5, class=UnitClass.Infantry,   unit="hungarian_smg_squad(axis_minor)", inf="smg", smg=true,},
+				{priority=2.5, class=UnitClass.Infantry,   unit="Hungarian_Assualt_Infantry(axis_minor)", inf="smg", elite=true,},
+				{priority=2.0, class=UnitClass.Infantry,   unit="Bersaglieri(axis_minor)", inf="rifle",},
+				{priority=1.5, class=UnitClass.Infantry,   unit="Alpini(axis_minor)", inf="rifle",},
+				{priority=1.0, class=UnitClass.Infantry,   unit="Paracadutisti(axis_minor)", inf="rifle", elite=true,},
+				{priority=2.0, class=UnitClass.Infantry,   unit="fin_kaukopartio(axis_minor)", inf="rifle",},
+				{priority=1.5, class=UnitClass.Infantry,   unit="Sissi(axis_minor)", inf="rifle",},
+				{priority=1.0, class=UnitClass.Infantry,   unit="fin_pioneer(axis_minor)", inf="rifle", flame=true,},
+				{priority=1.5, class=UnitClass.Infantry,   unit="Motorized_Hungarian_Rifles(axis_minor)", mech=true,},
+				{priority=1.5, class=UnitClass.Infantry,   unit="Bersaglieri_Mot(axis_minor)", mech=true,},
+				{priority=1.0, class=UnitClass.ATInfantry, unit="panzerfaust(axis_minor)",},
+				{priority=1.0, class=UnitClass.ATInfantry, unit="panzershreck(axis_minor)",},
+				{priority=1.0, class=UnitClass.ATInfantry, unit="pzb_at_Rifle(axis_minor)",},
+				{priority=1.0, class=UnitClass.ATInfantry, unit="Boys_AT_Rifle(axis_minor)",},
+				{priority=1.0, class=UnitClass.MG      ,   unit="solothurn_31m(axis_minor)",},
+				{priority=1.0, class=UnitClass.MG      ,   unit="zb_vz26(axis_minor)",},
+				{priority=1.0, class=UnitClass.MG      ,   unit="breda30_bers(axis_minor)",},
+				{priority=0.8, class=UnitClass.Sniper,     unit="finnish_sniper(axis_minor)",},
+				{priority=1.0, class=UnitClass.Infantry,   unit="flamers(axis_minor)", flame=true,},
+				{priority=0.3, class=UnitClass.Officer,    unit="officer(axis_minor)",},
+				{priority=0.8, class=UnitClass.Vehicle,    unit="fiataa35",             unlock=180, support=true,},
+				{priority=1.5, class=UnitClass.Vehicle,    unit="csaba39m",             unlock=380,},
+				{priority=1.5, class=UnitClass.Vehicle,    unit="ab41",                 unlock=310,},
+				{priority=1.0, class=UnitClass.Vehicle,    unit="Lancia1ZM",            unlock=310,},
+				{priority=1.0, class=UnitClass.Vehicle,    unit="csaba40m",             unlock=320,},
+				{priority=1.0, class=UnitClass.Vehicle,    unit="panhard_rom",          unlock=360,},
+				{priority=1.5, class=UnitClass.Tank,       unit="toldi1",               min_income=1.0, unlock=370, weight="light",},
+				{priority=1.5, class=UnitClass.Tank,       unit="toldi2",               min_income=1.0, unlock=530, weight="light",},
+				{priority=1.5, class=UnitClass.AATank,     unit="nimrod",               min_income=1.5, unlock=420,},
+				{priority=1.0, class=UnitClass.AATank,     unit="m15_contraereo",       min_income=1.5, unlock=420,},
+				{priority=2.0, class=UnitClass.Tank,          unit="turan1",               min_income=1.5, unlock=650, weight="medium",},
+				{priority=2.0, class=UnitClass.Tank,          unit="turan2",               min_income=1.5, unlock=850, weight="medium",},
+				{priority=2.0, class=UnitClass.Tank,          unit="turan3",               min_income=1.5, unlock=950, weight="medium",},
+				{priority=1.0, class=UnitClass.HeavyTank,     unit="panther5g_hungarian",  min_income=2.0, min_team=1, unlock=1500,},
+				{priority=1.0, class=UnitClass.HeavyTank,     unit="pz6e_hungarian",       min_income=2.0, min_team=1, unlock=1752,},
+				{priority=1.5, class=UnitClass.ATTank,        unit="tacam_t60",            min_income=1.5, unlock=520,},
+				{priority=1.5, class=UnitClass.ATTank,        unit="tacam_r2",             min_income=1.5, unlock=540,},
+				{priority=1.5, class=UnitClass.ATTank,        unit="zrinyi1",              min_income=1.5, unlock=950,},
+				{priority=1.0, class=UnitClass.ATTank,        unit="3ro",                  min_income=1.5, unlock=950,},
+				{priority=1.0, class=UnitClass.ATTank,        unit="m9053",                min_income=2.0, min_team=1, unlock=1080,},
+				{priority=1.5, class=UnitClass.ArtilleryTank, unit="m1139_seq", min_income=1.5, unlock=490, arty="field", assault=true,},
+				{priority=1.5, class=UnitClass.ArtilleryTank, unit="m7518_seq", min_income=1.5, unlock=490, arty="field", assault=true,},
+				{priority=1.5, class=UnitClass.ArtilleryTank, unit="bt42",      min_income=1.5, unlock=540, arty="field", assault=true,},
+				{priority=1.5, class=UnitClass.ArtilleryTank, unit="zrinyi2",   min_income=1.5, unlock=950, arty="field", assault=true,},
+				{priority=1.0, class=UnitClass.Mortar    ,   unit="sgrw_42", unlock=600,},
+				{priority=1.0, class=UnitClass.Mortar    ,   unit="22",      unlock=180,},
+			},
+		},
+	},
+
+}

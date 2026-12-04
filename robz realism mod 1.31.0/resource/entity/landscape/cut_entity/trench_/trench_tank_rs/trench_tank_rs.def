@@ -5,5 +5,7 @@
 	("boneLand"  args "trench_tank_rs")
 	("volume" args "body")
 	("volume" args "body1")
-	{ObstacleID "unbreakable"}
+	; 2026-12-04 owner on Set 148.2 and 148.3: "do this". Tank pit: was ObstacleID "unbreakable" (nothing could
+	; path into the pit); now the trench class, as trench_tank_2_ls and trench_tank_2_rs already have.
+	{ObstacleID "trench_wall"}
 }

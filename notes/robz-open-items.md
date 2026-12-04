@@ -6494,6 +6494,23 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   and cars plan through former small_building clutter; shells and fire can delete
                   props that now carry "fence"; door_switch and switcher can be crushed (mission
                   risk); light tanks still plan through thick trees (cost 300) and stop there.
+            N-135 OWNER 02:38 2026-12-04: "148.2 was answered with .3 You keep breaking these questions
+                  up into answers, stop that / 149.2 yes I did / 149.3 a".
+                  (1) Set 148.2 tank pits: trench_tank, trench_tank_ls, trench_tank_rs changed from
+                  ObstacleID "unbreakable" to "trench_wall" (as the trench_tank_2 pieces). DONE, [T].
+                  (2) Set 149.2: the owner cleared script/multiplayer themself. My reading for 149.1:
+                  the new bot (AI Spawn Improved) is THE bot of the main mod and the old RobZ bot
+                  files (bot.maps.lua, bot.units.lua, 246 maps/*.lua) stay deleted; they remain in
+                  git history (last commit holding them: 4f6168b11). Committed that way.
+                  (3) Set 149.3 a: removed from the new bot.lua the printing of PWD, CD, USERPROFILE,
+                  USERNAME, APPDATA, HOMEDRIVE, HOMEPATH, HOME to game.log, the log scan that printed
+                  the profile path, and the write of aispawn_probe.txt. The map name lookup (reads
+                  game.log through USERPROFILE, prints nothing of it) is kept: flag_sectors needs it.
+                  Lua structure check: 0 findings. credit.md section 4 updated. [T] not run.
+                  Open on the new bot: riflemans2(axis_minor) has no card; buy lists are mostly
+                  1944-45 cards (41 to 43 presets may buy little, [I]); no AI income boost.
+                  Rule for me: one question per matter; an answer to one number covers the linked
+                  number. Do not list the other half as open.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat
