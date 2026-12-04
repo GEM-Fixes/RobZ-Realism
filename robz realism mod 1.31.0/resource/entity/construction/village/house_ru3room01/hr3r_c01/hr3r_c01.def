@@ -1,0 +1,91 @@
+; 2026-12-03 owner 113.4 "yes": copy of the base game def (Men of War Assault Squad 2 resource/entity/c2.pak, same path), it had no mod copy;
+; only the dated lines differ from the base game text
+{game_entity
+	(include "/properties/building.inc")
+	{props "cornered" "concrete" "parts" "construction" "windowed" "wall" "burning"}
+	("armor_house_concrete_light")
+	{placer
+		{place "0" {attach  snipe_cover} 	{linkbone "attach0"}}
+		{place "1" {attach  snipe_cover} 	{linkbone "attach1"}}
+		{place "2" {attach  snipe_cover} 	{linkbone "attach2"}}
+		{place "3" {attach  snipe_cover} 	{linkbone "attach3"}}
+	}
+	{boarder}
+	{mass 50000}
+	{Extension "hr3r_c01.mdl"}
+	{Volume "body0"
+		{Tags  "body"}
+		{Thickness 21}	; 2026-12-03 owner 113.4 "yes": own = max(21, ray cast reading across) [E]: red brick wall (texture), 21 = a 0.30 m brick wall at 0.07 (FM 3-06.11 12 in, low end), thicker modelled walls keep their reading (10.3 mm = 0.15 m x 0.07); was 100 (not read)
+		{able {holed}}
+	}
+	{Volume "body1"
+		{Tags  "body"}
+		{Thickness 21}	; 2026-12-03 owner 113.4 "yes": own = max(21, ray cast reading across) [E]: red brick wall (texture), 21 = a 0.30 m brick wall at 0.07 (FM 3-06.11 12 in, low end), thicker modelled walls keep their reading (10.3 mm = 0.15 m x 0.07); was 100 (not read)
+		{able {holed}}
+	}
+	{Volume "body2"
+		{Tags  "body"}
+		{Thickness 21}	; 2026-12-03 owner 113.4 "yes": own = max(21, ray cast reading across) [E]: red brick wall (texture), 21 = a 0.30 m brick wall at 0.07 (FM 3-06.11 12 in, low end), thicker modelled walls keep their reading (10.3 mm = 0.15 m x 0.07); was 100 (not read)
+		{able {holed}}
+	}
+	{Volume "body3"
+		{Tags  "body"}
+		{Thickness 21}	; 2026-12-03 owner 113.4 "yes": own = max(21, ray cast reading across) [E]: red brick wall (texture), 21 = a 0.30 m brick wall at 0.07 (FM 3-06.11 12 in, low end), thicker modelled walls keep their reading (10.3 mm = 0.15 m x 0.07); was 100 (not read)
+		{able {holed}}
+	}
+	{Volume "door01"
+		{Thickness 1}
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "entr0"
+		{Thickness 100}
+	}
+	{Volume "entr1"
+		{Thickness 100}
+	}
+	{Volume "hole0"
+		{Tags  "attach" "1"}
+		{able clear {hole}{touch 1}}
+	}
+	{Volume "hole1"
+		{Tags  "attach" "0"}
+		{able clear {hole}{touch 1}}
+	}
+	{Volume "hole2"
+		{Tags  "attach" "3"}
+		{able clear {hole}{touch 1}}
+	}
+	{Volume "hole3"
+		{Tags  "attach" "2"}
+		{able clear {hole}{touch 1}}
+	}
+	{Volume "roof0"
+		{Tags  "body" "fire"}
+		{Thickness 1}	; 2026-12-03 owner 113.4 "yes": own 1 [E] timber roof or ceiling (planks about 5 cm x wood 0.015 + roofing); the volume is the whole attic or a 0.21 m slab and read solid concrete by ray cast (149.9 mm across, 14.8 mm top-down); was 20 (not read)
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "window0"
+		{Thickness 0 2}
+		{Tags "fire"}
+		{able {visible 0}{window}}
+	}
+	{Volume "window1"
+		{Thickness 0 2}
+		{Tags "fire"}
+		{able {visible 0}{window}}
+	}
+	{Volume "window2"
+		{Thickness 0 2}
+		{Tags "fire"}
+		{able {visible 0}{window}}
+	}
+	{Volume "window3"
+		{Thickness 0 2}
+		{Tags "fire"}
+		{able {visible 0}{window}}
+	}
+	{Extender "land_patch"
+		{nonormals 1}
+	}
+	("armor_use_volume_thickness")	; 2026-12-03 owner 113.4 "yes": volumes read their own figures (roof volumes are whole attics, read 100-240 mm solid concrete by ray cast); was ray cast on body* and roof*
+}

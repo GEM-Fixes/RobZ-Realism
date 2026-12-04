@@ -6,6 +6,7 @@
 
 	{Extension "kazan.mdl"}
 	{Volume "body"
+		{Thickness 2}	; 2026-12-03 owner 113.3 "yes": hollow steel object read solid by ray cast (221.6 mm across, 27.9 mm top-down at steel 0.3), own 2 [E] sheet metal or pottery wall, no ray cast; was no own line read (ray cast)
 		{Tags  "body"}
 	}
 	{obstacleID "stuff"}
@@ -13,4 +14,5 @@
 	{props "steel" "stuff" "collectable"}
 	{simulation {able 1} {disableLinked 1}}
 	{constrain ground}
+	("armor_use_volume_thickness")	; 2026-12-03 owner 113.3 "yes": volumes read their own figures, not ray cast (hollow objects modelled solid); was ray cast on body* and roof*
 }

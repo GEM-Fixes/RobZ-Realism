@@ -7,12 +7,15 @@
 	{collider "particle.small"}
 	{simulation {able 1}}
 	{Volume "body1"	; 2026-12-03 owner "get all the entities done": was "body01", the model names it body1
+		{Thickness 2}	; 2026-12-03 owner 113.3 "yes": hollow steel object read solid by ray cast (84.2 mm across, 167.5 mm top-down at steel 0.3), own 2 [E] sheet metal or pottery wall, no ray cast; was no own line read (ray cast)
 		;{Thickness 2}	; 2026-12-03 owner "get all the entities done": line made a comment, not read: the ray cast area body* (construction armor_medium) reads path length x material steel 0.1
 		{able {visible 0}}
 	}
 	{Volume "body2"	; 2026-12-03 owner "get all the entities done": was "body02", the model names it body2
+		{Thickness 2}	; 2026-12-03 owner 113.3 "yes": hollow steel object read solid by ray cast (108.3 mm across, 167.5 mm top-down at steel 0.3), own 2 [E] sheet metal or pottery wall, no ray cast; was no own line read (ray cast)
 		;{Thickness 2}	; 2026-12-03 owner "get all the entities done": line made a comment, not read: the ray cast area body* (construction armor_medium) reads path length x material steel 0.1
 		{able {visible 0}}
 	}
 	{lodclass "decor_small"}
+	("armor_use_volume_thickness")	; 2026-12-03 owner 113.3 "yes": volumes read their own figures, not ray cast (hollow objects modelled solid); was ray cast on body* and roof*
 }

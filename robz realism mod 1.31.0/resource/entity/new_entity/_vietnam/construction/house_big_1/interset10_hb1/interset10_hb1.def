@@ -12,27 +12,28 @@
 	}
 	{Volume "body1"
 		{Tags  "body"}
-		{Thickness 5}
+		{Thickness 2}	; 2026-12-03 owner 113.3 "yes": hollow steel object read solid by ray cast (82.4 mm across, 68.5 mm top-down at steel 0.3), own 2 [E] sheet metal or pottery wall, no ray cast; was 5
 		{material "steel"}
 	}
-	("vol_body_tagged" name(body2) mm(5))
-	("vol_body_tagged" name(body3) mm(5))
-	("vol_body_tagged" name(body4) mm(5))
-	("vol_body_tagged" name(body5) mm(5))
-	("vol_body_tagged" name(body6) mm(5))
+	("vol_body_tagged" name(body2) mm(10))	; 2026-12-03 owner 113.3 "yes": def no longer ray cast (hollow parts above), own figure = what this wood volume read across by ray cast (wood 0.015 x 0.67 m) [E]; was mm(5)
+	("vol_body_tagged" name(body3) mm(4.7))	; 2026-12-03 owner 113.3 "yes": def no longer ray cast (hollow parts above), own figure = what this wood volume read across by ray cast (wood 0.015 x 0.31 m) [E]; was mm(5)
+	("vol_body_tagged" name(body4) mm(4.9))	; 2026-12-03 owner 113.3 "yes": def no longer ray cast (hollow parts above), own figure = what this wood volume read across by ray cast (wood 0.015 x 0.33 m) [E]; was mm(5)
+	("vol_body_tagged" name(body5) mm(8.3))	; 2026-12-03 owner 113.3 "yes": def no longer ray cast (hollow parts above), own figure = what this wood volume read across by ray cast (wood 0.015 x 0.55 m) [E]; was mm(5)
+	("vol_body_tagged" name(body6) mm(8.3))	; 2026-12-03 owner 113.3 "yes": def no longer ray cast (hollow parts above), own figure = what this wood volume read across by ray cast (wood 0.015 x 0.55 m) [E]; was mm(5)
 	{Volume "body7"
 		{Tags  "body"}
-		{Thickness 5}
+		{Thickness 2}	; 2026-12-03 owner 113.3 "yes": hollow steel object read solid by ray cast (73.4 mm across, 46.6 mm top-down at steel 0.3), own 2 [E] sheet metal or pottery wall, no ray cast; was 5
 		{material "steel"}
 	}
 	{Volume "body8"
 		{Tags  "body"}
-		{Thickness 5}
+		{Thickness 2}	; 2026-12-03 owner 113.3 "yes": hollow steel object read solid by ray cast (73.4 mm across, 56.4 mm top-down at steel 0.3), own 2 [E] sheet metal or pottery wall, no ray cast; was 5
 		{material "steel"}
 	}
 	{Volume "body9"
 		{Tags  "body"}
-		{Thickness 5}
+		{Thickness 2}	; 2026-12-03 owner 113.3 "yes": hollow steel object read solid by ray cast (124 mm across, 25.9 mm top-down at steel 0.3), own 2 [E] sheet metal or pottery wall, no ray cast; was 5
 		{material "steel"}
 	}
+	("armor_use_volume_thickness")	; 2026-12-03 owner 113.3 "yes": volumes read their own figures, not ray cast (hollow objects modelled solid); was ray cast on body* and roof*
 }

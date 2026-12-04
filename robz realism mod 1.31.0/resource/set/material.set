@@ -187,6 +187,37 @@
 			{pierce 20}
 			{blast 1}
 		}
+		; 2026-12-03 owner 113.1 "yes for all": blocks below added, were none. The engine adds up wear only on a material with wound blocks (eGameEntityWound.cpp:153-165); damage radius = how close a hit must land to an earlier one to add to its wear; durability pierce = material base, read only where the armour area sets no durability (eGameEntityArmor.cpp:249-278).
+		; straw [E]: durability pierce 20 above kept (was already there); radius 1.0 m: loose stalks, a hit frays one bale or thatch section, less than the 1.5 m of wood and concrete; wood wound textures
+		{damage
+			{radius 1.0}
+		}
+		{wound
+			{range 0 12}
+			{scale 13}
+			{calibre 12}
+			{stage "/texture/wound/concrete_small01.mtl" 0}
+		}
+		{wound
+			{range 13 20}
+			{scale 18}
+			{calibre 20}
+			{stage "/texture/wound/concrete_small01.mtl" 0}
+		}
+		{wound
+			{range 21 50}
+			{scale 15}
+			{calibre 45}
+			{stage "/texture/wound/wood01.mtl" 0}
+			{stage "/texture/wound/wood02.mtl" 0.5}
+		}
+		{wound
+			{range 51 210}
+			{scale 35}
+			{calibre 122}
+			{stage "/texture/wound/wood01.mtl" 0}
+			{stage "/texture/wound/wood02.mtl" 0.5}
+		}
 	}
 
 	{"flesh"		{physics {friction 1.0} {restitution 0.1}}}
@@ -253,6 +284,44 @@
 		}
 		{physics {friction 0.5} {restitution 0.4}}
 		{steelEquivalent 0.02}	; 2026-12-03 owner 101.1 "all", 101.2 "yes": steelEquivalent ice, was none (engine default 1.0); frozen soil and ice-concrete against ball 0.01-0.015 [I] (wave21 materials.records.md section 4 [H] S1 S2 S3, [E] weighting there)
+		; 2026-12-03 owner 113.1 "yes for all": blocks below added, were none. The engine adds up wear only on a material with wound blocks (eGameEntityWound.cpp:153-165); damage radius = how close a hit must land to an earlier one to add to its wear; durability pierce = material base, read only where the armour area sets no durability (eGameEntityArmor.cpp:249-278).
+		; ice [E]: brittle, cracks spread, durability pierce 5 (half of concrete 10); radius 1.5 m as concrete; concrete wound textures
+		{durability
+			{pierce 5}
+			{blast 1}
+		}
+		{damage
+			{radius 1.5}
+			{scale 2.7}
+			{stage "/texture/wound/concrete_blast01.mtl" 0.12}
+			{stage "/texture/wound/concrete_blast02.mtl" 0.4}
+		}
+		{wound
+			{range 0 12}
+			{scale 10}
+			{calibre 12}
+			{stage "/texture/wound/concrete_small01.mtl" 0}
+		}
+		{wound
+			{range 13 20}
+			{scale 15}
+			{calibre 20}
+			{stage "/texture/wound/concrete_small01.mtl" 0}
+		}
+		{wound
+			{range 21 50}
+			{scale 8}
+			{calibre 45}
+			{stage "/texture/wound/concrete01.mtl" 0}
+			{stage "/texture/wound/concrete02.mtl" 0.5}
+		}
+		{wound
+			{range 51 210}
+			{scale 21}
+			{calibre 122}
+			{stage "/texture/wound/concrete01.mtl" 0}
+			{stage "/texture/wound/concrete02.mtl" 0.5}
+		}
 	}
 	{"rock"
 		{ricochet
@@ -270,6 +339,44 @@
 		}
 		{physics {friction 1.0} {restitution 0.4}}
 		{steelEquivalent 0.06}	; 2026-12-03 owner 101.1 "all", 101.2 "yes": steelEquivalent rock, was none (engine default 1.0); stone masonry against shells 0.038-0.066 (wave21 materials.records.md section 4 [H] S1 S2 S3, [E] weighting there)
+		; 2026-12-03 owner 113.1 "yes for all": blocks below added, were none. The engine adds up wear only on a material with wound blocks (eGameEntityWound.cpp:153-165); damage radius = how close a hit must land to an earlier one to add to its wear; durability pierce = material base, read only where the armour area sets no durability (eGameEntityArmor.cpp:249-278).
+		; rock [E]: stone masonry spalls like concrete, durability pierce 10 and radius 1.5 m as concrete; concrete wound textures
+		{durability
+			{pierce 10}
+			{blast 1}
+		}
+		{damage
+			{radius 1.5}
+			{scale 2.7}
+			{stage "/texture/wound/concrete_blast01.mtl" 0.12}
+			{stage "/texture/wound/concrete_blast02.mtl" 0.4}
+		}
+		{wound
+			{range 0 12}
+			{scale 10}
+			{calibre 12}
+			{stage "/texture/wound/concrete_small01.mtl" 0}
+		}
+		{wound
+			{range 13 20}
+			{scale 15}
+			{calibre 20}
+			{stage "/texture/wound/concrete_small01.mtl" 0}
+		}
+		{wound
+			{range 21 50}
+			{scale 8}
+			{calibre 45}
+			{stage "/texture/wound/concrete01.mtl" 0}
+			{stage "/texture/wound/concrete02.mtl" 0.5}
+		}
+		{wound
+			{range 51 210}
+			{scale 21}
+			{calibre 122}
+			{stage "/texture/wound/concrete01.mtl" 0}
+			{stage "/texture/wound/concrete02.mtl" 0.5}
+		}
 	}
 	{"ground"
 		{ricochet
@@ -301,6 +408,44 @@
 		}
 		{physics {friction 3.0} {restitution 0.1}}
 		{steelEquivalent 0.02}	; 2026-12-03 owner 101.1 "all", 101.2 "yes": steelEquivalent ground, was none (engine default 1.0); packed earth 0.010 small arms, 0.027 AT rifle (wave21 materials.records.md section 4 [H] S1 S2 S3, [E] weighting there)
+		; 2026-12-03 owner 113.1 "yes for all": blocks below added, were none. The engine adds up wear only on a material with wound blocks (eGameEntityWound.cpp:153-165); damage radius = how close a hit must land to an earlier one to add to its wear; durability pierce = material base, read only where the armour area sets no durability (eGameEntityArmor.cpp:249-278).
+		; ground [E]: a bullet buries itself and loose fill does not crack, durability pierce 15 (1.5 x concrete 10); radius 1.5 m as sand; sand (concrete) wound textures
+		{durability
+			{pierce 15}
+			{blast 1}
+		}
+		{damage
+			{radius 1.5}
+			{scale 2.7}
+			{stage "/texture/wound/concrete_blast01.mtl" 0.12}
+			{stage "/texture/wound/concrete_blast02.mtl" 0.4}
+		}
+		{wound
+			{range 0 12}
+			{scale 10}
+			{calibre 12}
+			{stage "/texture/wound/concrete_small01.mtl" 0}
+		}
+		{wound
+			{range 13 20}
+			{scale 15}
+			{calibre 20}
+			{stage "/texture/wound/concrete_small01.mtl" 0}
+		}
+		{wound
+			{range 21 50}
+			{scale 8}
+			{calibre 45}
+			{stage "/texture/wound/concrete01.mtl" 0}
+			{stage "/texture/wound/concrete02.mtl" 0.5}
+		}
+		{wound
+			{range 51 210}
+			{scale 21}
+			{calibre 122}
+			{stage "/texture/wound/concrete01.mtl" 0}
+			{stage "/texture/wound/concrete02.mtl" 0.5}
+		}
 	}
 	{"water"
 		{ricochet
@@ -349,6 +494,41 @@
 	{"fabric"
 		{physics {friction 1.0} {restitution 0.1}}
 		{steelEquivalent 0.001}	; canvas and cloth stop nothing [G]
+		; 2026-12-03 owner 113.1 "yes for all": blocks below added, were none. The engine adds up wear only on a material with wound blocks (eGameEntityWound.cpp:153-165); damage radius = how close a hit must land to an earlier one to add to its wear; durability pierce = material base, read only where the armour area sets no durability (eGameEntityArmor.cpp:249-278).
+		; fabric [E]: a hit only makes a hole, durability pierce 20 as straw; radius 1.0 m as straw; wood wound textures
+		{durability
+			{pierce 20}
+			{blast 1}
+		}
+		{damage
+			{radius 1}
+		}
+		{wound
+			{range 0 12}
+			{scale 13}
+			{calibre 12}
+			{stage "/texture/wound/concrete_small01.mtl" 0}
+		}
+		{wound
+			{range 13 20}
+			{scale 18}
+			{calibre 20}
+			{stage "/texture/wound/concrete_small01.mtl" 0}
+		}
+		{wound
+			{range 21 50}
+			{scale 15}
+			{calibre 45}
+			{stage "/texture/wound/wood01.mtl" 0}
+			{stage "/texture/wound/wood02.mtl" 0.5}
+		}
+		{wound
+			{range 51 210}
+			{scale 35}
+			{calibre 122}
+			{stage "/texture/wound/wood01.mtl" 0}
+			{stage "/texture/wound/wood02.mtl" 0.5}
+		}
 	}
 	{"glass"
 		{ricochet
@@ -359,10 +539,60 @@
 		}
 		{physics {friction 1.0} {restitution 0.3}}
 		{steelEquivalent 0.001}	; window glass, no ricochet [G]
+		; 2026-12-03 owner 113.1 "yes for all": blocks below added, were none. The engine adds up wear only on a material with wound blocks (eGameEntityWound.cpp:153-165); damage radius = how close a hit must land to an earlier one to add to its wear; durability pierce = material base, read only where the armour area sets no durability (eGameEntityArmor.cpp:249-278).
+		; glass [E]: one hit shatters a pane, durability pierce 1; radius 0.5 m (one pane); small concrete wound texture for every calibre
+		{durability
+			{pierce 1}
+			{blast 1}
+		}
+		{damage
+			{radius 0.5}
+		}
+		{wound
+			{range 0 210}
+			{scale 10}
+			{calibre 12}
+			{stage "/texture/wound/concrete_small01.mtl" 0}
+		}
 	}
 	{"misc"
 		{physics {friction 1.0} {restitution 0.3}}
 		{steelEquivalent 0.01}	; light mixed objects [G]
+		; 2026-12-03 owner 113.1 "yes for all": blocks below added, were none. The engine adds up wear only on a material with wound blocks (eGameEntityWound.cpp:153-165); damage radius = how close a hit must land to an earlier one to add to its wear; durability pierce = material base, read only where the armour area sets no durability (eGameEntityArmor.cpp:249-278).
+		; misc [E]: light mixed objects, durability pierce 10 as wood; radius 1.0 m (small objects); wood wound textures
+		{durability
+			{pierce 10}
+			{blast 1}
+		}
+		{damage
+			{radius 1}
+		}
+		{wound
+			{range 0 12}
+			{scale 13}
+			{calibre 12}
+			{stage "/texture/wound/concrete_small01.mtl" 0}
+		}
+		{wound
+			{range 13 20}
+			{scale 18}
+			{calibre 20}
+			{stage "/texture/wound/concrete_small01.mtl" 0}
+		}
+		{wound
+			{range 21 50}
+			{scale 15}
+			{calibre 45}
+			{stage "/texture/wound/wood01.mtl" 0}
+			{stage "/texture/wound/wood02.mtl" 0.5}
+		}
+		{wound
+			{range 51 210}
+			{scale 35}
+			{calibre 122}
+			{stage "/texture/wound/wood01.mtl" 0}
+			{stage "/texture/wound/wood02.mtl" 0.5}
+		}
 	}
 
 	{"dummy"}

@@ -137,14 +137,18 @@ actor
 	{armor
 		; 2026-12-03 owner: "107.2 fix": area body_back moved before area body, so it wins the bodyback* volumes (first area in order that fits wins,
 		; eGameEntityArmor.cpp:477-487); was after body, where body* took them; the one def on this file (fiat35_eng) has no bodyback volume
+		; 2026-12-03 owner 114.4 "bring it in line": pierce figures of every area as car.ext armor_car (area thickness, pierce threshold, pierce durability koef, calibre 12 gate on body and body_back);
+		; kept from this file (truck specific): blast thresholds and blast durabilities (from body_mm), whole_wound on engine and wheel; macro arguments kept so the def call is unchanged
 		{setting "body_back"
-			{thickness %bb}
+			;{thickness %bb}	; 2026-12-03 owner 114.4 "bring it in line": was %bb (0.5 from armor_medium_car_v2)
+			{thickness 2} ; body_back area, as car.ext
 			{threshold
 				{blast
 					{value 5}
 				}
 				{pierce
 					{value 1}
+					{calibre 12} ; 2026-12-03 owner 114.4 "bring it in line": calibre 12 gate as car.ext; was no gate
 				}
 			}
 			{durability
@@ -152,19 +156,26 @@ actor
 					{value %body_mm}
 				}
 				{pierce
-					{value 15}
+					{koef 25} ; 2026-12-03 owner 114.4 "bring it in line": as car.ext body_back; was {value 15}
 				}
 			}
 			{volumes "bodyback*"}
 		}
 		{setting "body"
-			{thickness (* %body_mm %k)}
+			;{thickness (* %body_mm %k)}	; 2026-12-03 owner 114.4 "bring it in line": was body_mm x k (15 x 1.0 = 15 for fiat35_eng, which sets its own area body 2)
+			{thickness 4} ; body area, as car.ext
 			{threshold
 				{blast
 					{value 5}
 				}
 				{pierce
 					{value 3}
+					{calibre 12} ; 2026-12-03 owner 114.4 "bring it in line": calibre 12 gate as car.ext; was no gate
+				}
+			}
+			{durability
+				{pierce
+					{koef 15} ; 2026-12-03 owner 114.4 "bring it in line": as car.ext body; was no pierce durability (engine default = thickness x material base 1, eGameEntityArmor.cpp:271-276); blast stays the engine default as before
 				}
 			}
 			;{durability
@@ -178,13 +189,14 @@ actor
 			{volumes "body*"}
 		}
 		{setting "engine"
-			{thickness (* 2.5 %body_mm)}
+			;{thickness (* 2.5 %body_mm)}	; 2026-12-03 owner 114.4 "bring it in line": was 2.5 x body_mm = 37.5
+			{thickness 6} ; engine area, as car.ext
 			{threshold
 				{blast
 					{value 5}
 				}
 				{pierce
-					{value 3.5}
+					{value 3} ; 2026-12-03 owner 114.4 "bring it in line": as car.ext; was 3.5
 				}
 			}
 			{durability
@@ -192,14 +204,14 @@ actor
 					{value %body_mm}
 				}
 				{pierce
-					{value (* 2.5 %body_mm)}
+					{koef 12.5} ; 2026-12-03 owner 114.4 "bring it in line": as car.ext engine; was {value (* 2.5 %body_mm)} = 37.5
 				}
 			}
 			{whole_wound}
 			{volumes "engine*"}
 		}
 		{setting "wheel"
-			{thickness 5}
+			{thickness 2} ; wheel area, as car.ext; 2026-12-03 owner 114.4 "bring it in line": was 5
 			{threshold
 				{blast
 					{value 9}
@@ -213,14 +225,14 @@ actor
 					{value 10}
 				}
 				{pierce
-					{value 10}
+					{koef 5} ; 2026-12-03 owner 114.4 "bring it in line": as car.ext wheel; was {value 10}
 				}
 			}
 			{whole_wound}
 			{volumes "wheel*"}
 		}
 		{setting "cabin"
-			{thickness 3}
+			{thickness 1.5} ; cabin area, as car.ext; 2026-12-03 owner 114.4 "bring it in line": was 3
 			{threshold
 				{blast
 					{value 1}
@@ -231,7 +243,7 @@ actor
 					{value (* %body_mm %k)}
 				}
 				{pierce
-					{value (* %body_mm 0.6)}
+					{koef 10} ; 2026-12-03 owner 114.4 "bring it in line": as car.ext cabin; was {value (* %body_mm 0.6)} = 9
 				}
 			}
 			{volumes "cabin*"}

@@ -10,12 +10,13 @@
 	{extender "structure_bone"
 		{hold "28"}
 	}
-	("vol_body_tagged" name(body1) mm(3))
-	("vol_body_no_obstacle" name(body2) mm(3))
+	("vol_body_tagged" name(body1) mm(5))	; 2026-12-03 owner 113.3 "yes": def no longer ray cast (hollow parts above), own figure = what this wood volume read across by ray cast (wood 0.015 x 0.33 m) [E]; was mm(3)
+	("vol_body_no_obstacle" name(body2) mm(6.5))	; 2026-12-03 owner 113.3 "yes": def no longer ray cast (hollow parts above), own figure = what this wood volume read across by ray cast (wood 0.015 x 0.43 m) [E]; was mm(3)
 	{Volume "body3"
 		{Tags  "body"}
-		{Thickness 3}
+		{Thickness 2}	; 2026-12-03 owner 113.3 "yes": hollow steel object read solid by ray cast (89.5 mm across, 58.5 mm top-down at steel 0.3), own 2 [E] sheet metal or pottery wall, no ray cast; was 3
 		{able {obstacle 0}}
 		{material "steel"}
 	}
+	("armor_use_volume_thickness")	; 2026-12-03 owner 113.3 "yes": volumes read their own figures, not ray cast (hollow objects modelled solid); was ray cast on body* and roof*
 }

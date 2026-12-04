@@ -136,6 +136,7 @@ actor
 				}
 				{pierce
 					{value 1}
+					{calibre 12} ; 2026-12-03 owner 114.3 "yes": calibre 12 gate as the body area, rifle-calibre rounds add no wear to the cargo bed (eGameEntityArmor.cpp:156-157); was no gate
 				}
 			}
 			{durability
@@ -143,7 +144,7 @@ actor
 					{value 10}
 				}
 				{pierce
-					{value 50}
+					{koef 25} ; 2026-12-03 owner 114.3 "yes": body_back durability value 50 -> koef 25 (= 50 / 2 mm, the same ratio idea as body 60 / 4 = 15: keeps the 2 mm bed rate of 4 % per passing hit); wear per passing hit = 1/K (eGameEntityArmor.cpp:270 durability = K x thickness); was {value 50}
 				}
 			}
 			{volumes "bodyback*"}
