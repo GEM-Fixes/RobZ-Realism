@@ -15,6 +15,10 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 
 ## Topics (newest first)
 
+0zzzl. Seat bones for tank riders and the LCVP places (2026-12-04)
+0zzzk. Bullets against vehicles by calibre class: tanks, armoured cars, cars, motorcycles (2026-12-04)
+0zzzj. Small arms: penetration tables on the LMG range scale, AP rounds, AP in the loads (2026-12-04)
+0zzzi. Open tops, closing pass: floor boxes, floor rule for bullets and solid shot, dead seats (2026-12-04)
 0zzzh. Open tops follow-up: medium tanks, mesh-screened turret tops, seats made active (2026-12-04)
 0zzzg. Open tops: grenades and shells that burst inside the fighting compartment, contusion (2026-12-04)
 0zzzf. Paradrop sound: own loudness class, heard from any distance (2026-12-04)
@@ -94,6 +98,299 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzl. Seat bones for tank riders and the LCVP places
+
+Owner 2026-12-04 (Set 151): "Add boarders to the rider seats. Add the lcvp seats. Keep the rest". Loose tree
+only, not run in the game [T]. Notes N-156.
+
+| what                                      | before                           | after                            |
+|-------------------------------------------|----------------------------------|----------------------------------|
+| rider seats naming a missing bone         | 65 seats on 21 defs, dead from   | 0: bones added, seats can be     |
+|                                           | spawn, could not be boarded      | boarded                          |
+| LCVP places attachplace15-32              | 18 dead, only places 1-14 live   | 32 places                        |
+| all seats naming a missing bone (mod)     | 153                              | 70 (kept by the owner: gunner2,  |
+|                                           |                                  | gun extra seats, MG tripods)     |
+| rider climb animation on t60, bm_8_24     | none (no climb or seated pose)   | "armor", as t70                  |
+
+| model (defs)                              | rider places                                                       |
+|-------------------------------------------|--------------------------------------------------------------------|
+| humber                                    | 4, side bins over the rear wheels (no deck)                        |
+| gaz67b                                    | 2, rear bench beside the standing MG gunner (no deck)              |
+| bm_8_24                                   | 2, front track guards (launcher covers the deck)                   |
+| ho-ni_3                                   | 4, track guards and rear edge, as the Ho-Ni I riders               |
+| m24; m5a1 (+ m5a1_eng)                    | 2, track guards / engine deck edges                                |
+| t60; t70 (+ t70_guard)                    | 2, engine deck edges behind the turret                             |
+| grant_m3 (+ grant_m3r); m3grant           | 4, sponson tops                                                    |
+| stug3g (+ vet), stug3g_ace, stuh42 (+ vet)| 4, rear edge, right rear corner, track guards, as the StuG III F   |
+| kv2; kv-85 (+ kv85_guard)                 | 3 more (seat07-09), rear edge of the engine deck                   |
+| lcvp                                      | 18 more in the well deck, checker pattern 0.42 x 0.74 m            |
+
+How it plays: riders can now mount these vehicles and sit outside as targets. To check [T]: pose on the surface,
+barrel sweep over riders (m24, m5a1, t70, kv85, m3grant, grant_m3), bm_8_24 launcher traverse, gaz67b crowding at
+the MG, 32 men at the LCVP ramp.
+
+Not done: the 70 kept seats (Set 152 open on the gunner2 seats, N-155); sdkfz7_2 (its body1.vol is not in the mod
+folder).
+
+## 0zzzk. Bullets against vehicles by calibre class: tanks, armoured cars, cars, motorcycles
+
+Owner 2026-12-04 (Set 150): "Rounds and scripts"; on the cars: "Fix the cars as well". Loose tree only, not run in
+the game [T]. Every chance is an estimate [E]. Notes N-152, N-154.
+
+A bullet pierce now first sorts the round into a calibre class by its ammo tags (robz_sa_class.inc), then runs
+only that class row. Order of the test: HMG incendiary, HMG (also 15 mm BESA), pistol / SMG / shotgun, incendiary
+(the new B-32 rifle rounds), AP, everything else = rifle ball (with an alert if no calibre tag is known).
+
+Tanks and armoured cars: tank_light, tank_medium, tank_heavy and tank_armoredcar.inc carry the same rows [V file
+read]. Engine break = the pierce_engine__engine_brake argument (destroy roll x 0.3, else break roll).
+
+| class    | rounds                              | engine break | crew  | engine fire |
+|----------|-------------------------------------|--------------|-------|-------------|
+| sac_pis  | pistol, SMG                         | 0.05         | 0.05  | 0           |
+| sac_rb   | rifle / MG ball, Kurz, .30 Carbine  | 0.10         | 0.10  | 0           |
+| sac_rap  | rifle-calibre AP                    | 0.15         | 0.10  | 0           |
+| sac_rinc | rifle incendiary / API (B-32)       | 0.15         | 0.10  | 0.10        |
+| sac_hmg  | HMG 12.7-15 mm                      | 0.30         | 0.20  | 0           |
+| sac_hinc | HMG incendiary                      | 0.30         | 0.20  | 0.10        |
+| ptr row  | AT rifles (ptr.ammo)                | 0.50         | 0.25  | 0.05        |
+
+| file                | old bullet row (engine break, burn, fire, crew) | old AT rifle row         |
+|---------------------|-------------------------------------------------|--------------------------|
+| tank_light.inc      | 0.30, 0.10, 0.10, 0.20                          | 1.00, 0.10, 0.10, 0.20   |
+| tank_medium.inc     | 1.00, 0.10, 0.10, 0.20                          | 1.00, 0.10, 0.10, 0.20   |
+| tank_heavy.inc      | 1.00, 0.10, 0.10, 0.20                          | 1.00, 0.10, 0.10, 0.20   |
+| tank_armoredcar.inc | 0.30, 0.10, 0.10, 0.20                          | 1.00, 0.10, 0.10, 0.20   |
+
+The AT rifle incendiary cannot be told apart (ptr.ammo is shared), so every AT rifle takes the lower fire 0.05.
+The 20 mm Solothurn and S-18/100 rounds stay in the 20 mm and shell rows. tank.inc: the engine fire call runs only
+when the fire value is over 0; a worn engine had added 0.05 even at 0.
+
+Cars and motorcycles (car.inc engine row, moto.inc engine row), engine break per pass through the engine volume,
+as built in c13ca3a27:
+
+| class    | rounds                              | engine break | was                        |
+|----------|-------------------------------------|--------------|----------------------------|
+| sac_pis  | pistol, SMG                         | 0.03         | 0.10 for every bullet      |
+| sac_rb   | rifle / MG ball, Kurz, .30 Carbine  | 0.10         | 0.10                       |
+| sac_rap  | rifle-calibre AP                    | 0.15         | 0.10                       |
+| sac_rinc | rifle incendiary / API (B-32)       | 0.10         | 0.10                       |
+| sac_hmg  | HMG 12.7-15 mm                      | 0.30         | 0.10                       |
+| sac_hinc | HMG incendiary                      | 0.30         | 0.10                       |
+| AT rifle | ptr (no bullet tag)                 | 0.50         | zenite rows (break every   |
+|          |                                     |              | pass after a 0.30 roll)    |
+
+PROVISIONAL, fire on cars and motorcycles: fuel tank fire from bullets: removed 2026-12-04 (owner: "Fuel tanks
+should themselves not cause a fire for now. Engine fires are fine"), engine fire values: see next entry.
+
+The AT rifle row of the car also breaks the body at 0.50, as the zenite row. Crew, tyre and glass rows of cars are
+unchanged.
+
+How it plays: a pistol barely harms a vehicle; an HMG breaks engines about three times as often as rifle ball; on
+medium and heavy tanks the engine break argument of a bullet falls from 1.00 to 0.05-0.30.
+
+Not done: the comment in the 4 tank class files still points at tank.inc; which ammo file the .50 API belt uses is
+[I] (hmgun.inc assumed); armoured car bullet ammo fire 0.05 kept as it was.
+
+## 0zzzj. Small arms: penetration tables on the LMG range scale, AP rounds, AP in the loads
+
+Owner 2026-12-04 (Set 150): "Rounds and scripts"; "Some rounds I believe are named ap like the US 50 and SMK(H) on
+the veteran lafette. Regardless you can add AP in the right amounts and place in lieu of other stuff."; "Also
+scales should be based on lmg range scaling but have ap fall off like now to prevent far shooting"; "So 170ish all
+pen goes to 0". Loose tree only, not run in the game [T]. Notes N-151, N-152.
+
+### The scale
+
+Every small-arms table reads distance on the LMG range scale: game m = 45 + real m / 6 [V]. It is the line through
+the SMG range (game 70 = real 150 m) and the carbine range (game 95 = real 300 m) of the range scale rules; the LMG
+range 130 sits on it at real 510 m. The old tables read about real / 8 (real 500 m at game 62.5, 2000 m at 250).
+
+| real m    | game m     | table point                                              |
+|-----------|------------|----------------------------------------------------------|
+| 0 to 10   | 0 to 46.7  | flat at the real 10 m figure [E]                         |
+| 100       | 61.7       | real figure                                              |
+| 300       | 95         | real figure                                              |
+| 500       | 128.3      | real figure                                              |
+| 690       | 160        | last value, extrapolated [E]                             |
+| about 720 | 165        | 0 mm for every round: the common cut                     |
+
+The common cut is the one the 20 mm Solothurn already used: last value at game 160, 0 mm from 165. That keeps the
+AP fall-off: no round pierces anything past game 165, however strong it is at 160.
+
+Old and new side by side, mm at 0 degrees:
+
+| game m | real m (new scale) | rifle ball old -> new | S.m.K. AP old -> new | .50 M2 AP old -> new |
+|--------|--------------------|-----------------------|----------------------|----------------------|
+| 46.7   | 10                 | 3.8 -> 6.1            | 9.4 -> 14.4          | 20.0 -> 23.0         |
+| 61.7   | 100                | 3.0 -> 5.6            | 8.1 -> 13.0          | 19.1 -> 22.2         |
+| 95     | 300                | 2.2 -> 4.6            | 5.9 -> 10.0          | 15.4 -> 20.5         |
+| 128.3  | 500                | 1.4 -> 3.8            | 3.9 -> 8.0           | 11.8 -> 19.0         |
+| 160    | 690                | 0.9 -> 3.0            | 3.5 -> 6.1           | 9.8 -> 17.6          |
+| 165    | about 720          | 0.9 -> 0              | 3.5 -> 0             | 9.4 -> 0             |
+| 250    | 1230               | 0.0 -> 0              | 3.5 -> 0             | 6.0 -> 0             |
+
+### Round tables by cartridge
+
+mm at 0 degrees at real 100 / 300 / 500 m (game 61.7 / 95 / 128.3); every table is 0 from game 165. "Rows" =
+weapon x ammo rows on that table in the check (346 in all, none more than 20 % off the figure).
+
+| round                                | used by (examples)                     | rows | mm 100 / 300 / 500 | tag  |
+|--------------------------------------|----------------------------------------|------|--------------------|------|
+| Pistol and SMG, one table each       |                                        |      |                    |      |
+| .22 LR                               | hdm                                    | 1    | 0.3 / 0.1 / 0      | E    |
+| .32 ACP                              | welrod                                 | 1    | 0.5 / 0.2 / 0      | E    |
+| 9x17 (.380 ACP)                      | beretta_m1934, frommer_37m             | 2    | 0.8 / 0.3 / 0      | E    |
+| .38/200 Webley                       | webley                                 | 1    | 0.7 / 0.3 / 0      | E    |
+| 10.35x20R Bodeo                      | bodeo_m1889                            | 1    | 0.7 / 0.3 / 0      | E    |
+| 8x22 Nambu                           | nambu, type100 SMGs, type2smg          | 6    | 0.8 / 0.3 / 0.1    | E    |
+| 9 mm Glisenti                        | glisenti                               | 1    | 1 / 0.4 / 0.1      | E    |
+| 7.62x38R Nagant                      | nagan, nagan_pb                        | 2    | 1 / 0.4 / 0.1      | E    |
+| .45 ACP                              | colt, thompson, m3a, de_lisle          | 7    | 1 / 0.4 / 0.1      | E    |
+| 9x19 Parabellum                      | luger, valter, mp28, mab_38a           | 18   | 1.5 / 0.6 / 0.2    | E    |
+| 9x25 Mauser                          | danuvia_39m, danuvia_43m               | 2    | 2 / 0.9 / 0.3      | E    |
+| 7.62x25 Tokarev                      | tt, ppd40, pps43, ppsh, suomi_m31      | 7    | 2.2 / 1 / 0.4      | E    |
+| Shotgun, carbine, intermediate       |                                        |      |                    |      |
+| 12 gauge 00 buckshot                 | m12_shotgun                            | 1    | 0.3 / 0 / 0        | E    |
+| .30 Carbine M1                       | m1, m1a1, m2, m3 carbines              | 4    | 2.6 / 1.5 / 0.8    | E    |
+| 7.92x33 Kurz                         | mp43, sg44, mkb42, vsg                 | 6    | 3.8 / 2.6 / 1.7    | E    |
+| 7.62x39 M43                          | sks                                    | 1    | 4.2 / 3 / 2        | E    |
+| Full-power rifle ball                |                                        |      |                    |      |
+| 7.92x57 sS (every rifle calibre)     | rifles, BAR, every MG ball belt        | 178  | 5.6 / 4.6 / 3.8    | E    |
+| Rifle-calibre AP                     |                                        |      |                    |      |
+| 7.5 MAS AP (0.85 x S.m.K.)           | reibel                                 | 2    | 11 / 8.5 / 6.8     | E    |
+| 7.7 Japanese AP (0.85 x S.m.K.)      | type92_hmg, type97_mg, type1hmg        | 4    | 11 / 8.5 / 6.8     | E    |
+| 7.62x54R B-32 API (0.87 x S.m.K.)    | dt, ds, maxim                          | 12   | 11.3 / 8.7 / 7     | E    |
+| .30-06 AP M2 (0.9 x S.m.K.)          | browning_m1919a4, browning_m19 family  | 6    | 11.7 / 9 / 7.2     | E    |
+| .303 AP W Mk I (0.9 x S.m.K.)        | vickers_mgun, vickers_mki, _mkiv       | 3    | 11.7 / 9 / 7.2     | E    |
+| 8x59 Breda AP (0.95 x S.m.K.)        | breda_37, breda_38                     | 7    | 12.3 / 9.5 / 7.6   | E    |
+| 7.92x57 S.m.K.                       | mg34, mg42, mg13, besa                 | 18   | 13 / 10 / 8        | H/E  |
+| Heavy MG                             |                                        |      |                    |      |
+| .50 Vickers ball (0.55 x AP)         | 12mm_vickers50                         | 4    | 8.3 / 6.9 / 5.8    | E    |
+| .50 M2 ball                          | browning family, uber_browning         | 12   | 12 / 10 / 8.5      | E    |
+| .50 Vickers AP                       | 12mm_vickers50                         | 2    | 15 / 12.5 / 10.5   | E    |
+| 12.7x108 mixed belt (0.9 x B-32)     | dshk (ball belt)                       | 2    | 18.9 / 16.7 / 14.4 | E    |
+| .50 M8 API                           | browning family, uber_browning         | 12   | 19.5 / 17.5 / 16   | H/E  |
+| 13.2x96 Hotchkiss AP                 | hotchkiss_132                          | 1    | 20 / 17.5 / 15     | E    |
+| 12.7x108 B-32 API                    | dshk (AP belt)                         | 2    | 21 / 18.5 / 16     | H/E  |
+| .50 M2 AP                            | browning family, uber_browning         | 12   | 22.2 / 20.5 / 19   | H    |
+| 15x104 BESA AP                       | 15mm_besa                              | 1    | 23.5 / 21.5 / 19.5 | E    |
+| AT rifles and 20 mm                  |                                        |      |                    |      |
+| .55 Boys W Mk1 AP                    | boyes                                  | 1    | 23.2 / 20.9 / 18.8 | H    |
+| 20x105B S-18/100 default (0.85 x AP) | 20mm_s18_100                           | -    | 23.8 / 21.3 / 19.1 | E    |
+| 20x105B S-18/100 AP                  | 20mm_s18_100                           | 1    | 28 / 25 / 22.5     | E    |
+| 7.92x94 PzB 318 AP                   | pzb39                                  | 1    | 30 / 25 / 20       | H/E  |
+| 20x124 Type 97 AP                    | type_97_antitank                       | 1    | 32 / 29 / 25       | H/E  |
+| 20x138B Solothurn AP                 | 20mm_solothurn                         | 1    | 36 / 33 / 29       | E    |
+| 14.5x114 B-32 API                    | ptrd, ptrs                             | 2    | 40 / 35 / 30       | H    |
+
+Notes: every full-power rifle calibre still reads the 7.92 sS table (.30-06 M2 ball reads up to +52 % at 500 m on
+it). The PPSh magazine is shared by the Suomi, so the Suomi reads the Tokarev table (+47 % for its 9x19) [I].
+de_lisle fires rifle.ammo but has its own .45 table. B-32 secondary source: about 10 mm at 200 m [H2].
+
+### New AP rounds
+
+Each is a copy of its ball file (size, weight, trace) with the ap tag; the weapon picks the "<ball> ap" block of
+mgun.pattern. The AI uses them as plain bullets, as the German AP belt [I]. The B-32 files also carry the inc tag,
+so the scripts class them as rifle incendiary [V]. All were in service before 1939: no year gate [I]; Gates of
+Hell year data not checked.
+
+| new file (set/stuff/ammo/)         | round             | mm 10 / 100 / 300 / 500 / 690 (real m)  |
+|------------------------------------|-------------------|-----------------------------------------|
+| magazines/springfield_belt.ap.ammo | .30-06 AP M2      | 12.9 / 11.7 / 9 / 7.2 / 5.5 [E]         |
+| magazines/rus_mg_belt.ap.ammo      | 7.62x54R B-32 API | 12.5 / 11.3 / 8.7 / 7 / 5.4 [E, H2]     |
+| magazines/dt29_mag.ap.ammo         | 7.62x54R B-32 API | 12.5 / 11.3 / 8.7 / 7 / 5.4 [E, H2]     |
+| magazines/british303_belt.ap.ammo  | .303 AP W Mk I    | 12.9 / 11.7 / 9 / 7.2 / 5.5 [E]         |
+| magazines/type92_strip.ap.ammo     | 7.7 Japanese AP   | 12.1 / 11 / 8.5 / 6.8 / 5.2 [E]         |
+| magazines/type97_mag.ap.ammo       | 7.7 Japanese AP   | 12.1 / 11 / 8.5 / 6.8 / 5.2 [E]         |
+| magazines/reibel_belt.ap.ammo      | 7.5 MAS AP        | 12.1 / 11 / 8.5 / 6.8 / 5.2 [E]         |
+| magazines/bredam38_belt.ap.ammo    | 8x59 Breda AP     | 13.6 / 12.3 / 9.5 / 7.6 / 5.8 [E]       |
+| 8x59.ap.ammo                       | 8x59 Breda AP     | 13.6 / 12.3 / 9.5 / 7.6 / 5.8 [E]       |
+
+AP rounds that already existed now read their own tables: S.m.K. belt (veteran lafette, and every MG through the
+new "ap" block), .50 M2 AP, .50 M8 API, DShK B-32, S-18/100 AP, Solothurn AP.
+
+### AP share of the loads, as built (to be replaced)
+
+THIS SECTION WILL BE REPLACED. It describes the flat share as built on 2026-12-04. It is being replaced by a
+per-nation rule from sources (owner: "No use actual sources for where so was given out"); a later job swaps this
+section.
+
+As built [E]: in vehicle and tripod loads about 20 % of each ball line moved to AP in whole ammo blocks (at least
+one block, only lines of 3 blocks or more); totals and inventory cells kept; 265 lines. Infantry MG kits: one AP
+belt of 100 where the army issued AP (German S.m.K., US AP M2) and the kit holds 5 belts or more: 38 lines (for
+example a German MG assistant 600 -> 500 ball + 100 S.m.K.); 4 kits under 5 belts left. Riflemen: none.
+
+| ball item                   | lines | ball before | moved to AP | share  |
+|-----------------------------|-------|-------------|-------------|--------|
+| mg_mauser belt              | 90    | 162740      | 33200       | 20.4 % |
+| mg_mauser belt red          | 30    | 85650       | 16800       | 19.6 % |
+| dt29_mag                    | 55    | 108270      | 21840       | 20.2 % |
+| springfield_belt            | 50    | 103400      | 20900       | 20.2 % |
+| type97_mag                  | 15    | 29300       | 5860        | 20.0 % |
+| rus_mg_belt                 | 9     | 21600       | 4300        | 19.9 % |
+| bredam38_belt               | 6     | 10708       | 2136        | 19.9 % |
+| british303_belt             | 5     | 9000        | 1800        | 20.0 % |
+| type92_strip                | 3     | 7480        | 1500        | 20.1 % |
+| reibel_belt                 | 1     | 2750        | 600         | 21.8 % |
+| 8x59                        | 1     | 576         | 120         | 20.8 % |
+| mg_mauser belt (infantry)   | 37    | 21900       | 3600        | 16.4 % |
+| springfield_belt (infantry) | 5     | 1950        | 200         | 10.3 % |
+
+Sources found so far (research of 2026-12-04; a second search is running): only the USA has documented shares:
+M4A2 tank stowage .30 and .50 80 % AP, 20 % tracer from 1943 [H]; ground .30 belt 4 AP : 1 tracer from July 1943
+and ground .50 belts 80 % AP-type [H2]. Germany: S.m.K. about 8 % of output, one 50-round drum per squad MG from
+1941 (weak), S.m.K.(H) stopped 21 March 1942. USSR: the DShK has no ball round. UK: BESA AP from late 1941. Shares
+with no source will stay small and tagged [E].
+
+### Not done
+
+Per-calibre rifle ball tables; AP for riflemen; AP in drums and LMG magazines, dt29_mag in breeds; Hungarian 8x56,
+Czech 7.92 magazines, Finnish 7.62x53 and Italian 6.5 MG ammunition (no AP round); S.m.K.(H); by-year limits on
+rounds (Gates of Hell base); the Suomi on the Tokarev table; the Vickers .50 incendiary uses the ball table [E].
+em2 / em2_vet were left on purpose: they are the No.1 Mk III T sniper (.303), so the rifle table is right.
+
+## 0zzzi. Open tops, closing pass: floor boxes, floor rule for bullets and solid shot, dead seats
+
+Owner 2026-12-04 on the 27 mm floor boxes: "The floor should just be made to not interact with bullets no? Why are
+we artificially raising thicknesses". Loose tree only, not run in the game [T]. Notes N-150, N-153, N-154.
+
+Shell path test, 127 open defs, engine hole rule [V tool]:
+
+| a round falling (vertical ray) onto      | before            | after             |
+|------------------------------------------|-------------------|-------------------|
+| a seat column, counts as inside          | 557 of 676 (82 %) | 613 of 676 (91 %) |
+| the bay grid, counts as inside           | 3011 of 4915      | 3496 of 4915      |
+| all 9 rays, seat columns                 | 2343 of 6084      | 2634 of 6084      |
+
+Biggest gains (seat columns, vertical): gun_carrier_3_inch and wasp 0/4 -> 4/4, m2halftrack 4/13 -> 13/13, np_m5
+3/11 -> 11/11, np_t19 2/11 -> 11/11, marder_3m 1/3 -> 3/3, m3a1scout 4/8 -> 8/8, ha-to 0/2 -> 2/2. No def got
+worse.
+
+Floor rule as it stands now:
+
+| what                                       | rule                                                         |
+|--------------------------------------------|--------------------------------------------------------------|
+| floor and interior boxes (op_in)           | thin: 32 bay_floor 1 mm, 12 older ot_floor 2 mm, 19 new      |
+|                                            | boxes 1 mm (63 boxes in 60 files)                            |
+| bullet or shot piercing an op_in box       | runs nothing (no spall blast, crew, fire or "Destroyed       |
+|                                            | beyond repair" row); the round goes on to what lies behind   |
+| pierce on any other volume                 | unchanged                                                    |
+| solid shot (ap, apcr, apcbc, apc, apds,    | no inside mark: its spall blast no longer sets off the       |
+| apbc) striking an op_in box                | inside rule                                                  |
+| 81 mm mortar bomb into the bay             | bursts on the 1 mm box: inside table once                    |
+| 75 mm HE into a bay_floor def              | passes the box, bursts on the hull floor within 0.3 s:       |
+|                                            | counts inside [I]                                            |
+
+History: the closing pass first set all 63 boxes to 27 mm (strongest bullet 26 mm) so bullets would stop on them;
+the owner asked for the rule above instead, built the same morning.
+
+Dead seats: a seat whose link bone is missing is broken once, at spawn; it cannot be boarded [V code]. Sd.Kfz.
+251/1 commander (5 defs) is now a boardable hidden inside seat; m2halftrack_2 gunner, gunner1, gunner2 and the
+Wanze gunner2 removed (they were dead before).
+
+Not done: sloped bay edges on sdkfz250_1, 250_11, 234_3 and 234_4 (need strip boxes); the Nimrod round hole;
+interior objects tagged body (sdkfz7 benches, sdkfz8 body5) and real guns, mantlets and walls over some columns
+left as they are; m3a1scout fuel volume tagged op_in: its pierce rows are skipped, its break_armor fuel rows run.
 
 ## 0zzzh. Open tops follow-up: medium tanks, mesh-screened turret tops, seats made active
 

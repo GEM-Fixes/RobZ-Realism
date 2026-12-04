@@ -8,8 +8,97 @@ Baseline: the imported mod (git "Start (part N/28)"). Covered: 2026-11-16 to 202
 Every balance and gameplay value is listed in BALANCE.md. Nothing has been tested in the game yet.
 
 Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothing built since the 2026-11-30 pack
-has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-147). Not in these entries
+has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-156). Not in these entries
 yet: the map picture batch, still running.
+
+## Seat bones for tank riders and the LCVP places (2026-12-04, not run in the game)
+
+- Owner on the dead seats (Set 151): "Add boarders to the rider seats. Add the lcvp seats. Keep the rest". 18
+  files (16 mdl, 2 def), no base copies (N-156).
+- Rider seats on 21 defs named link bones their models lacked, so they were dead from spawn and could not be
+  boarded. Bones added on 15 models: humber, gaz67b, bm_8_24, ho-ni_3, m24, m5a1, t60, t70, grant_m3, m3grant,
+  stug3g, stug3g_ace, stuh42 (seat01-02 or seat01-04), kv2 and kv-85 (seat07-09 on the rear edge). The boarder
+  skips a seat whose door bone is missing, so door bones (emit3-6, on the KVs emit9-11) were added on 12 of them.
+- Poses: the kv2 rider pose turned to face out; sibling bones copied as they are where a sibling model has riders
+  (stug3f for the StuG III G and StuH 42, ho-ni1 for the Ho-Ni III, the gaz67 rear passenger for the gaz67b).
+- No deck: Humber riders sit on the side bins over the rear wheels, gaz67b riders on the rear bench beside the MG
+  gunner, bm_8_24 riders on the front track guards.
+- t60.def and bm_8_24.def got the "armor" boarder animation (board_LowArmor, seat_armor), copied from t70.def; the
+  riders had no climb or seated pose before.
+- LCVP: place15-32 in the well deck (two inner rows 0.42 m across and a centre row, 0.74 m along), attach volumes
+  copied from place1 / place2.
+- Seats naming a missing bone: riders 65 -> 0, LCVP 18 -> 0, whole mod 153 -> 70. The 70 stay by owner order:
+  gunner2 on closed tanks, extra gun crew seats, MG tripod seats, single cases.
+- To check in the game [T]: riders sit on the surface and unload; barrel sweep over riders (m24, m5a1, t70, kv85,
+  m3grant, grant_m3); bm_8_24 launcher traverse; gaz67b crowding at the MG; LCVP with 32 men at the ramp.
+
+## Open-top floor boxes thin again; car and motorcycle bullets by calibre class (2026-12-04, not run in the game)
+
+- Owner on the 27 mm floor boxes of the closing pass: "The floor should just be made to not interact with bullets
+  no? Why are we artificially raising thicknesses"; on the cars: "Fix the cars as well". 67 files (1 new)
+  (N-153, N-154).
+- Thickness back: 63 op_in floor and interior boxes in 60 files came off 27 mm: 32 bay_floor back to 1, 12 older
+  ot_floor back to 2, the 19 boxes new in the closing pass now 1. No op_in box is left at 27.
+- tank/safeties/safety_open_inside.inc, block "opened": new {on pierce overload}. A pierce on an op_in volume runs
+  no pierce row (no spall blast, crew, fire or "Destroyed beyond repair" row); every other pierce runs as before
+  through {inherited}. A bullet passes the box and goes on to whatever lies behind it.
+- The inside mark now skips solid shot (ap, apcr, apcbc, apc, apds, apbc): its spall blast had set off the inside
+  rule. Bursting rounds with a solid-shot tag (fg, rocketlauncher, mortar_flame, sm, size_maximum) keep the mark.
+- np_sdkfz8_flak: its own pierce block (new/tank_sounds_year.inc) got an op_in guard.
+- Cars and motorcycles: the defines robz_sa_class / robz_sa_class_clear moved from tank.inc to the new
+  set/interaction_entity/robz_sa_class.inc (entity.set reads it before car.inc). The car.inc engine and fuel tank
+  rows and the moto.inc engine rows are split by the six calibre classes, plus an AT rifle row. Numbers [E]:
+  BALANCE.md 0zzzk.
+- Provisional: the fuel tank fire rows from bullets are being removed (owner 2026-12-04: "Fuel tanks should
+  themselves not cause a fire for now. Engine fires are fine"); the fire values follow in the next entry.
+- New alerts: robz_open_floor_hull_tag, robz_open_floor_bullet_burst, robz_sa_car_row_missed,
+  robz_sa_moto_row_missed (notes/robz-script-alerts.md).
+- Open: the comment in the 4 tank class files still says "robz_sa_class in tank.inc"; which ammo file the .50 API
+  belt uses is [I] (hmgun.inc assumed).
+
+## Small arms: tables on the LMG range scale, AP rounds, bullet rows by calibre class (2026-12-04, not run in game)
+
+- Owner, Set 150: "Rounds and scripts"; "Also scales should be based on lmg range scaling but have ap fall off
+  like now to prevent far shooting"; "So 170ish all pen goes to 0". 350 files (10 new) (N-151, N-152).
+- Penetration tables: 39 table lines rewritten and 36 new blocks, all on game m = 45 + real m / 6, every round 0
+  mm from game 165. Pistols and SMGs: one table per cartridge (12 blocks each in pistol.pattern and
+  smg.pattern). Figures: BALANCE.md 0zzzj.
+- Wrong tables fixed: MG 34 family, BESA, ZB 53, MG 13 and the MG 42 infantry belts read the AP belt on the ball
+  table (new "ap" block of mgun.pattern); uber_browning (.50) read the rifle ball table (base file copied into the
+  mod, now on the .50 tables); S-18/100, Vickers .50 (ball, AP, incendiary split), Solothurn, de_lisle, shotgun,
+  SKS, AT rifles, carbines and the Kurz guns.
+- New AP rounds: 9 .ap.ammo files (US .30-06 belt, Soviet 7.62x54R belt and DT magazine, British .303 belt,
+  Japanese 7.7 strip and magazine, French 7.5 belt, Italian 8x59 belt and 8x59.ap), each a copy of its ball file
+  with the ap tag. Names in localization/desc/mod/ammo/common/ammo.inc, plus "mg_mauser belt ap" (had none).
+- Loads [E]: 265 vehicle and tripod lines move about a fifth of the ball to AP in whole blocks; 38 infantry MG kit
+  lines get one AP belt of 100; totals and cells kept; each line has a dated "was N" comment. This flat share is
+  being replaced by a sourced per-nation rule (BALANCE.md 0zzzj).
+- Scripts: the bullet row of tank_light, tank_medium, tank_heavy and tank_armoredcar.inc is split into six
+  calibre classes by tags (sac_pis, sac_rb, sac_rap, sac_rinc, sac_hmg, sac_hinc); the AT rifle row changed.
+  tank.inc: new defines robz_sa_class / robz_sa_class_clear; the engine fire call runs only when fire_engine is
+  over 0 (a worn engine had added 0.05 even at 0).
+- New alerts: robz_sa_tag_stale, robz_sa_bullet_shell, robz_sa_class_unknown, robz_sa_row_missed.
+- Checks: 346 weapon x ammo rows, none more than 20 % off the real figure at 100 / 300 / 500 m, none rising with
+  distance, none above 0 at game 165; sdlx 0 errors; ialint the same 9 findings.
+
+## Open tops, closing pass: floor boxes for the shell path, dead seats (2026-12-04, not run in the game)
+
+- 78 files (N-150). Shell path test on 127 open defs (vertical, 60 and 45 degree rays, engine hole rule): a round
+  falling onto a seat column counts as inside on 613 of 676 (was 557), on the bay grid 3496 of 4915 (was 3011);
+  no def got worse.
+- New floor boxes ot_floor (some ot_floor2) tagged op_in: marder_3m, gun_carrier_3_inch, wasp, ha-to, m2 and m4
+  half-tracks, np_m5, np_t19, np_t48 (3 defs), np_m15a1, m3a1scout, zis_30, t20. m16, m20: interior box inbody
+  tagged op_in. Sd.Kfz. 251/1 and Stuka: bay_floor raised from 0.70-0.78 to 0.925-0.965 m (bay grid 9 -> 20 of
+  25). m15_contraereo commander: no change needed.
+- History: this pass set every op_in floor box to 27 mm so bullets would stop on it; the next commit took that
+  back (entry above).
+- Dead seats, engine reading corrected [V code]: ePlacer::BreakSeats marks a seat whose link bone is missing as
+  broken once, at spawn; it cannot be boarded and nobody is thrown out (the seven-seat entry below said the
+  occupant is freed on the first model change). Sweep of 674 defs: 157 such seats in 81 defs.
+- Fixed: Sd.Kfz. 251/1 commander (5 defs) {LinkBone ""}: was dead, now a boardable hidden inside seat;
+  m2halftrack_2 gunner, gunner1, gunner2 and the Wanze gunner2 removed with {place remove}.
+- Left: sloped bay edges on sdkfz250_1, 250_11, 234_3, 234_4 (need strip boxes); the Nimrod round hole; the other
+  dead seats (riders and LCVP done in the entry above, the rest kept by the owner).
 
 ## Open tops: seat bones for seven open seats (2026-12-04, not run in the game)
 
