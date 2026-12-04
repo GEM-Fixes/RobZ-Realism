@@ -6775,6 +6775,51 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   gunners and the Wanze gunner2. OPEN: fix these three.
                   Open: m15 commander position misses the inside-burst box; m19 and crusaderaa1
                   commanders may clip the breech at low elevation [T].
+            N-148 RESULT 04:23 2026-12-04 small-arms penetration batch check (job riflepen, read only),
+                  owner: "batch check all rifle caliber penetrations", then "Correction all small
+                  arms caliber penetration values". Nothing changed. Records:
+                  E:/arsenal-tmp/wave23/riflepen.records.md; tables rounds.tsv (165 round groups),
+                  pairs.tsv (312 weapon and ammo pairs), volumes.tsv (15467 volumes, 652 defs),
+                  findings.tsv (806 rows) in E:/arsenal-tmp/wave23/riflepen/.
+                  Scales [V]: table scale game m = (real - 10) x 62.5/490 (gun/.presets:88-90);
+                  damage scale for AT rifles, Vickers .50, BESA 15, 20 mm AT rifles game m = 20 +
+                  (real - 10) x 80/490 (.presets:84-85); range line game m = 45 + real/6. They
+                  disagree: at what the player sees as 100 m ball has 3.0 mm, not 5.45. OPEN, owner.
+                  Counts: rounds 60; soft part too thick 613 (three macro lines carry 299:
+                  cannon_armor.ext:49, :24, :58; car.ext:156 body 4 stops pistols only); armour
+                  too thin or open 64; open-top 58; scripts 11.
+                  Top findings: (1) MG34 family, BESA, zb53, mg13_x2, mg42_inf AP belt reads the
+                  ball table (5.45 / 4.2 / 3.0 against real S.m.K. 13 / 10 / 8 [H]); (2)
+                  uber_browning .50 on the rifle ball table; (3) any small-arms engine pierce
+                  breaks the engine on medium and heavy tanks (tank_medium.inc:46,
+                  tank_heavy.inc:46 at 1.00; light 0.30, car 0.10); (4) one bullet row for 9 mm
+                  to 15 mm: crew kill 0.20 per pierce whatever the round, ball gets 0.10 engine
+                  fire; (5) m15_contraereo 40 of 538 rays pass the 25 mm turret walls (hole spans
+                  the walls); (6) more open-top leaks: np_m15a1 turret sides, grille body5,
+                  tacam_r2 hull, M8 HMC turret, sdkfz7_2 rear, archer, crusaderaa2, zis30; (7)
+                  0.1 mm faces tagged body run the hull pierce rolls for a rifle ball into an
+                  open bay; (8) S-18/100 +45 to +56 %, Vickers .50 +38 to +43 %, Solothurn 0 mm
+                  from game 165, de_lisle on the rifle table, m12_shotgun pierces 8 mm, all
+                  pistols on one 9 mm table; no AP round for 7.62x54R, .30-06, .303, 7.7, 7.5,
+                  8x59. Fix proposal: 23 groups A1-E5 in the records; A1-A5 safe data fixes.
+                  Not checked: real plate per model (6 mm assumed [I]), crew hits behind an open
+                  plate [T], who carries which weapon. OPEN: owner to pick what to fix.
+            N-149 NOTE   04:23 2026-12-04 owner: "the 231 armor was trolly before, has this been fixed. I
+                  assume it was weird angles", and "it crashed when I tried to spawn it on the
+                  newest as64 editor build".
+                  Armour [V]: the packed game copy (entity.pak of 2026-11-30) still has the old
+                  np_sdkfz231 def: body2 and body3 (most of the hull) with no block = 0 mm, turret
+                  and engine slots turned (turret roof read 15, front 8). The loose tree has the
+                  fix from commit 124b22318: nose and front plates 14.5, walls 8, roof and floor
+                  5.5, inner faces 0.1 (armorview sheet read today). Not packed, not run [T].
+                  Figures are from the Gates of Hell 8-Rad; this model is the 6-Rad. sdkfz232
+                  (8-Rad, not on a buy card found) still has the old form: body3 and fuel 0 mm.
+                  Crash [V log]: game.prev.log, editor v3.301.1x64 commit 230401f68-dirty,
+                  EXCEPTION_ACCESS_VIOLATION write inside nvwgf2umx.dll (NVIDIA driver thread),
+                  4 s after np_sdkfz234_1 loaded and as np_sdkfz231 loaded. 231 files unchanged in
+                  the pack since 2026-11-30; its textures are 720x720 DXT1 like 2499 other files
+                  that load. No data cause found; engine side, not looked into (no engine work
+                  for RobZ for now). Dump: minidumps/2026.12.04_00.07_t61856_v3301600.crash.mdmp.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat
