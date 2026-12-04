@@ -5402,6 +5402,50 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                     tag blocks add crew-kill and ammo-fire chances on hits that do not go through.
                   - Reader proof: 286 readings changed, all named above; no barrel, mantlet, breech.
                   - Open: Type 4 75 mm (2 defs) and Type 41 wheels read 14 from the cannon class.
+            RESULT sweep, wave 23 (read only, received 22:27). Records E:/arsenal-tmp/wave23/
+                  sweep.records.md; lists sweep/all.tsv, wrong.tsv, groups.tsv, worst.txt, vols.tsv.
+                  - 8859 base-game defs without a mod copy in construction, flora, landscape; 4758
+                    real map objects: 914 no hit volume, 4339 in line, 411 out of line (393 used on
+                    maps), 8 in hand. Debris pieces (3485) not judged.
+                  - Groups: B steel sheet / hollow read as solid steel 163 (own 3, girders 10 [E]);
+                    F volume with no thickness reads 0, 82; G thin masonry under 5 mm, 51 (own 14);
+                    D solid concrete blocks over 150 mm, 34; W vehicle wrecks as map objects, 29;
+                    FW wall* volumes read 0, 23 (class fix in construction_generic.inc, no copies);
+                    F2 fire / smoke helper volumes 22 (harmless); FR rocks read 0, 9; D2 bunker
+                    concrete over 300 mm, 4; C hollow wood 3; A 1; E 1.
+                  - 371 objects would need a mod def copy. Worst: ue_concrete 1387 mm, ship_part2
+                    1237, bridge_rw_part1-3 1181. Nothing changed. Q-112 (Set 127): apply or not.
+            N-91  OWNER 22:27 2026-12-03 (answers to Sets 122 to 125 and new orders), in the owner words:
+                  "dont worry about 96.4 then"; "122.2 whatever you think is realistic, maybe keep a
+                  script to cause shot tires by classes to go damaged and then from damaged after a
+                  period of time. Also maybe a script that stops vehicles from moving if an
+                  appreciable number of tires are damaged."; "122.1 whatever is more ccurate";
+                  "122.3 refer to 96.4 answer"; "123.1 yes as you think is fit"; "123.2 yes and fix
+                  it"; "123.3 yes fix them"; "Aufk adjust the wrecked model with the turret and
+                  update its texture to match"; "Same with kugel"; "Leave a note for the ships and
+                  gun pieces, but they can be ignored"; "Assign relevant broken models into them, if
+                  none are present then just flatten them like how the trenches in the trench script
+                  do. They also need appropriate realistic damange handling. Speaking of should the
+                  trench script use the normal durability system? pros and cons?"; "124.1 does it
+                  look similar, send me images from the gui"; "124.2 borrowed"; "124.3 drop as
+                  said"; "125.1 delete"; "125.2 delete"; "Also batch generate recon stylized map
+                  previews and apply them to all the related areas via the gui".
+                  - Absorb stays 70 / 75 (96.4, 122.3 closed).
+                  - NOTE, ignored by owner order: 7 ships (bk1124_k, s100_k, u-boat, ya5_k,
+                    destroyer_k, adn_destroyer, lci(l)) and 7 vanilla gun pieces (u-boat 20mm and
+                    88mm, ju52 mg1 and mg2, mk10, sg_small, svarka_move) have no wreck. Left so.
+                  - Hungarian Tiger and Turan keep the borrowed wrecks (124.2).
+            WAVE 23 SECOND ROUND STARTED 22:27 (usage before: weekly 16 %, Fable 8 %). Jobs:
+                  - tyres: combat tyre durability 96 -> 240, tyre deflation and immobilise scripts,
+                    cradles on elefant, stug3f, bt5 by geometry.
+                  - wreckmodels: own wreck models for pzkpfw38t_aufk and kblitz (wreck hull, living
+                    turret, burnt texture); delete sturmpz1_x and t-38 leftovers; narva t-38 out.
+                  - static3: sand durability block, a_house_301add, belgian gate, corps1,
+                    bunker_win_02, budda statues, hr3r leftovers.
+                  - fortify: broken models or flatten for 18 fortification pieces, damage handling,
+                    facts for the trench script against the wear system.
+                  - gui: crate wreck pictures for the ammo boxes; recon style map previews, batch,
+                    applied through the GUI.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat
