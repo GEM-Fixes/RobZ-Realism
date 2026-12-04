@@ -6140,6 +6140,13 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   All 17 are ready now: 455 ready in all. Still open: the speed form (139.1 / 139.2)
                   and 19 base-only defs without a figure. The write also waits for the obstacle job,
                   which is writing into the same def files.
+            N-114 OWNER 01:38 2026-12-04: "139.1 full speed". Speed form decided: one speed line setting
+                  Normal and Fast to the maximum (speedset form all); every order reaches full road
+                  speed. Preparation job started (read only, E:/arsenal-tmp/wave23/speed/final/):
+                  the 19 units without a figure, the governor rule checked on every row, final
+                  plan input, exact hand-edit list (shared speed lines, mp speed lines, gears under 1,
+                  flat tyre lines). The write follows after the obstacle job is checked and committed
+                  (same def files) and after the crash job for car.inc. Nothing written yet.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat
