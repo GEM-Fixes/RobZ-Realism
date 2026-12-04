@@ -5,4 +5,5 @@
 	}
 	{Volume "body" {thickness 1} {tags "body"} {material "straw"} {able {contact 0} {obstacle 1}}}	; 2026-12-03 owner 100.2 "shouldnt it be straw over?": thickness 0 -> 1 (not read under the ray cast, 0 gives an engine thickness warning)
 	{armor {setting "body" {ray_cast_thickness} {volumes "body*"}}}	; 2026-12-03 owner 100.2 "shouldnt it be straw over?": added, was no armour area (own figure read); bale reads path x straw 0.003: 0.8-1.7 m = 2.5-5 mm [E]
+	{props "trench_weak"}	; 2026-12-03 (owner: "Assign relevant broken models into them, if none are present then just flatten them like how the trenches in the trench script do. They also need appropriate realistic damange handling."): added, tag trench_weak: straw and earth mound, scattered by 75 mm class HE (fortify.inc trench blast_hit); was no tag, the default trench steps
 }

@@ -1,0 +1,16 @@
+; jap_bunker_land_mort_x.mdl: broken model of jap_bunker_land_mort (entity/new_entity/wood/jap/jap_bunker/jap_bunker_land_mort/jap_bunker_land_mort.mdl), the piece flattened.
+; Made 2026-12-03 (wave 23, job fortify) (owner: "Assign relevant broken models into them, if none are present then just flatten them like how the trenches in the trench script do. They also need appropriate realistic damange handling.").
+; No broken model of the same or a near shape in the mod or the base game, so it is flattened the way the mod flattens
+; its trenches (landscape/cut_entity/trench_/x/trench_tank_x, trench_ground2_x): the living mesh, root bone Orientation
+; z 0.3, no volume, no obstacle, no cut area. Root bone renamed "land_x" (was "land") so the living volumes drop.
+{Skeleton
+	{bone "land_x"
+		{parameters "Land;"}
+		{Orientation
+			1	0	0
+			0	-1	0
+			0	0	0.3
+		}
+		{VolumeView "land.ply" {Ground} {DecalTarget}}
+	}
+}

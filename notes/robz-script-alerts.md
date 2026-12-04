@@ -446,3 +446,12 @@ Known: in multiplayer the vertical_drive part may not exist; then the first aler
 |                          |                                         | solid tyre tag; combat is used           |
 | robz_tyre_tags_left      | vehicle block, robz_tyre_run_<wheel>    | a wheel works again but its run-flat     |
 |                          |                                         | tags are still set (repair event missed) |
+
+## Fortification pieces, wave 23 (main mod, set/interaction_entity/fortify.inc, 2026-12-03)
+
+| alert                        | where                               | means                                    |
+|------------------------------|-------------------------------------|------------------------------------------|
+| robz_trench_hit_after_break  | trench blast_hit                    | a blast reached a piece already broken:  |
+|                              |                                     | a living volume survived the _x swap     |
+| robz_trench_kind_clash       | spawn of trench_fragile, _bunker,   | one piece carries two kind tags          |
+|                              | _ditch                              |                                          |

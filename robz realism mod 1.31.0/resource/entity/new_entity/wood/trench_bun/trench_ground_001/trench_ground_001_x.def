@@ -1,0 +1,12 @@
+; trench_ground_001_x: broken model of the living trench_ground_001 (entity/new_entity/wood/trench_bun/trench_ground_001/trench_ground_001.def), loaded by
+;   fortify.inc trench "break": {set_skeleton "_x"} takes the entity named trench_ground_001_x (eIA_Skeleton.cpp:314-322).
+; Made 2026-12-03 (wave 23, job fortify) (owner: "Assign relevant broken models into them, if none are present then just flatten them like how the trenches in the trench script do. They also need appropriate realistic damange handling.").
+; Model trench_ground_001_x.mdl beside it: the living mesh flattened (z 0.3), no volume; see its header.
+{game_entity
+	(include "/properties/trench_new.inc")
+	{Extension "trench_ground_001_x.mdl"}
+	{props "wood"}
+	{Extender "land_patch"
+		{TerrainType "ground" "bridge"}
+	}
+}

@@ -5560,6 +5560,34 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                     [T]; moto chassis unverified [T].
                   - Tests: jeep tyre flat under 20 s, second flat stops, repair restores; shred
                     after 1 min; M8 third hole; half-track front flat; no ROBZ-ALERT in the log.
+            RESULT fortify, wave 23 second round (checked 22:56; 60 files: 18 changed, 8 base copies, 34 new
+                  _x def and mdl; CRLF, braces balance, no apostrophes; ialint same; not run [T]).
+                  Records E:/arsenal-tmp/wave23/fortify.records.md, originals fortify/orig/.
+                  - Found [V code]: 14 of the 17 pieces had no volume, so no blast reached them and
+                    they could never break (only bur_01-03 had one). The list holds 17, not 18.
+                  - Blast sensors on the living models (box on the root bone, thickness 0.00002,
+                    blast only, shields nothing): trench_ground_001-005, ardenn_trench_baza_bun_01,
+                    jap_bunker_land x4, ditch_tank x3, bonfire. Ditch and bonfire copied from base.
+                  - No same-shape broken model exists anywhere: all 17 flattened like the RobZ
+                    trench _x (living mesh, root z 0.3, root bone renamed, no volumes, no obstacle).
+                  - fortify.inc tiers [E], ring-energy guard kept: trench_bunker (jap floors) one
+                    122 mm up, two 105 mm or six 75 mm, 57 mm and lighter nothing; trench_ditch four
+                    122-152 mm or two 203 mm; trench_fragile (bonfire) any shell or grenade;
+                    bur_01-03 trench_weak (one 105 mm class); trench_ground and bun_01 default
+                    (75 mm 11, 105 mm 4, 122-152 mm 2, 203 mm 1).
+                  - AP and APCR give energy 0 on these (only the 1.2 secondary blast, below every
+                    tier); 105 mm HEAT counts as one 105 mm HE step; bullets nothing.
+                  - Alerts: robz_trench_hit_after_break, robz_trench_kind_clash.
+                  - Trench script against engine wear: keep the tag counter for earth pieces (wear
+                    needs a thick volume that would shield the men inside; tuning sits in the shared
+                    material.set; ring guard and tiers would be redone; untested on static pieces).
+                    Engine wear already serves walls and roofs.
+                  - Q-116 (Set 130): bur_01-03 have two living defs in one layer (flora/new and
+                    new_entity/fence); which one loads is not determined (limits ENG-04).
+                  - Open: vanilla-shape trench _x models that keep their root bone (trench_tank_x)
+                    keep their volumes after break; the alert will name them; fix = rename root bone.
+                  - Tests: shell each kind with the counts above; no SetSkeleton() failed; guns and
+                    men do not sink on a flattened jap floor; tanks cross a flattened ditch.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat

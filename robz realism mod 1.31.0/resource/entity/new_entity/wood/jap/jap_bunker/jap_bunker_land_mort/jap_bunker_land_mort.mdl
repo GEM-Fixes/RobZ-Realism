@@ -12,3 +12,27 @@
 		{VolumeView "land.ply" {Ground} {DecalTarget}}
 	}
 }
+;
+; 2026-12-03 (owner: "Assign relevant broken models into them, if none are present then just flatten them like how the trenches in the trench script do. They also need appropriate realistic damange handling."):
+;   blast sensors, so that the fortify.inc trench script can count shells on this piece. Before: no volume, so no
+;   blast_hit ever reached it (edamageblastwave.cpp CollectTargets takes able blast volumes only) and it never broke.
+;   Blast only (able clear): no bullet hit, no cover, no obstacle. Thickness 0.00002 (not 0: engine thickness warning):
+;   the sensor breaks at once in ePenetration::ApplyBlast and passes the blast on to whatever is behind it.
+;   An inside burst is read at the sensor top face straight above it, hence two thin slabs: blast_top at the ground
+;   surface, blast_floor at the bottom of the dug part. Sizes: the mesh bounds + 2 units each side, model units.
+;   Both hang on the root bone "land", which the _x model renames, so both drop when the piece breaks
+;   (eVolumes::Relink). Pattern: the mod trench_tank and trench_ground2 volume0 (able clear {blast}).
+{Volume "blast_top"
+	{Box 212.69 249.02 22.04}
+	{Bone "land"}
+	{Position -0.14 -13.13 7.02}
+	{Thickness 0.00002}
+	{able clear {blast}}
+}
+{Volume "blast_floor"
+	{Box 212.69 249.02 12}
+	{Bone "land"}
+	{Position -0.14 -13.13 -46.4}
+	{Thickness 0.00002}
+	{able clear {blast}}
+}

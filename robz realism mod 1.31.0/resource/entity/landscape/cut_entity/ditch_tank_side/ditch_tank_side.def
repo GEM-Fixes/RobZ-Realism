@@ -1,0 +1,9 @@
+{game_entity
+	(include "/properties/trench.inc")
+	{Extension "ditch_tank_side.mdl"}
+	("boneLand"  args "ditch_tank_side")
+	{Extender "land_patch"
+		{TerrainType "water" "water"}
+	}
+	{props "trench_ditch"}	; 2026-12-03 (owner: "Assign relevant broken models into them, if none are present then just flatten them like how the trenches in the trench script do. They also need appropriate realistic damange handling."): added, tag trench_ditch: anti-tank ditch, only 122 mm and heavier count (fortify.inc trench blast_hit); was no tag, the default trench steps
+}

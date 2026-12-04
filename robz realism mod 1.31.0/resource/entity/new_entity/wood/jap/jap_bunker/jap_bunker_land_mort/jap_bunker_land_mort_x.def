@@ -1,0 +1,12 @@
+; jap_bunker_land_mort_x: broken model of the living jap_bunker_land_mort (entity/new_entity/wood/jap/jap_bunker/jap_bunker_land_mort/jap_bunker_land_mort.def), loaded by
+;   fortify.inc trench "break": {set_skeleton "_x"} takes the entity named jap_bunker_land_mort_x (eIA_Skeleton.cpp:314-322).
+; Made 2026-12-03 (wave 23, job fortify) (owner: "Assign relevant broken models into them, if none are present then just flatten them like how the trenches in the trench script do. They also need appropriate realistic damange handling.").
+; Model jap_bunker_land_mort_x.mdl beside it: the living mesh flattened (z 0.3), no volume; see its header.
+{game_entity
+	(include "/properties/trench_new.inc")
+	{Extension "jap_bunker_land_mort_x.mdl"}
+	{props "wood"}
+	{Extender "land_patch"
+		{TerrainType "ground" "bridge"}
+	}
+}
