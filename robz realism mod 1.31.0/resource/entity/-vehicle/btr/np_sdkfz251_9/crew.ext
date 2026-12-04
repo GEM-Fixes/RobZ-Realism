@@ -27,7 +27,7 @@
 
 {placer
 	{place "driver" {visor "driver"}}
-	{place "driver" {visor "main"}}
+	{place "gunner" {visor "main"}}	; 2026-12-04 halftrack fix X12 (owner: "Make sure all the half-tracks are setup correctly."): the gun (place gun, charger gunner) is served from the gunner seat (bone gunner, pose_flak38_gunlayer), as crew_t48 / crew_t19; was {place "driver" {visor "main"}}
 }
 
 ("crew_human_no_targetable" place(driver)	door(emit1) bone(driver) animation(driver)		group(crew))

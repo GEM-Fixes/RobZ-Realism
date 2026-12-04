@@ -11,6 +11,23 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Half-tracks set up the same way across each family (2026-12-04, not run in the game)
+
+- Owner: "Make sure all the half-tracks are setup correctly." An audit of the 56 half-track defs found 22 points
+  (X01-X22); 35 game files changed, none new. Values in BALANCE.md 0zzzr.
+- Wheels: the front tyres of the np_ Sd.Kfz. 251 defs (13 files) and of the Sd.Kfz. 7 now reach a part of the
+  model, so the tyre flat, tear and slow rules work on them. Sd.Kfz. 250 models (250/1, 250/11): the right front
+  tyre and the right road wheels sit on the right parts (they were on the left ones).
+- Classes: sdkfz250_1_single and the car copies of the np_ Sd.Kfz. 251 get the half-track wheel block wheeled_8;
+  the 251/16 gets flamer_tank (flame oil fire, then burn-out); the M3 GMC (np_t15) is marked open-topped.
+- Explosion gate: M3 (US) single loses robz_he_load (kit bazooka only); the car copy of the 251/10 gains it.
+- Crew: the 251/9 gun place is the gunner place (it was a second driver place).
+- Masses to the real gross weight [H]: US M2, M3, M5, M15A1, M3 GMC, T19, T48; np_ Sd.Kfz. 250/1, Flak 18 Sfl,
+  Panzerwerfer 42 Maultier. M3 top speed 72 km/h on every def with the M3 model.
+- Loads to the real stowage [H]: T48 99 rounds, 251/9 52, M16 5,000 .50, T19 8 (types as Gates of Hell).
+- Held for the owner or a game test: duplicate 251 names (X04), class moves between the car and tank families
+  (X06, X07, X22), the Sd.Kfz. 7/2 load, five masses without a solid figure; still open: X17-X21.
+
 ## Shrapnel and canister rounds moved to their own sub-mod (2026-12-04, not run in the game)
 
 - Owner: "batch you can split the shrapnel and canister files into their own mod"; the owner then chose: every round

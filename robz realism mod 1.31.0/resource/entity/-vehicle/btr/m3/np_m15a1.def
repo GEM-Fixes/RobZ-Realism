@@ -132,7 +132,7 @@
 		("tank_trace" fx("tracks_sm") step(0.3) len(0.4) boneleft("wheell4") boneright("wheelr4"))
 		("car_trace" fx("tracewheel01") step(0.09) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))
 	}
-	{mass 7000}
+	{mass 9120}	; 2026-12-04 halftrack fix X13 (owner: "Make sure all the half-tracks are setup correctly."): M15A1 gross 20,100 lb = 9117 kg [H TM 9-2800 (1943)]; was {mass 7000}
 
 	{tag "sgf_8 sgr_8"}	; SAFETYGEN: hidden wear pool rungs, front 8 mm, rear 8 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): open compartment holes, interior tags, seat bones

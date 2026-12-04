@@ -175,9 +175,9 @@
 
 	{extender "inventory"
 		{box
-			{item "ammo bullet105 us fg" 10}
-			{item "ammo bullet105 us wp" 4}
-			{item "ammo bullet105 us sm" 4}
+			{item "ammo bullet105 us fg" 4}	; 2026-12-04 halftrack fix X16 (owner: "Make sure all the half-tracks are setup correctly."): T19 HMC 8 rounds 105 mm [H Wikipedia T19 HMC]; types and split per Gates of Hell t19_hmc (HE 7, WP 3, HEAT 3); was 10
+			{item "ammo bullet105 us wp" 2}	; 2026-12-04 halftrack fix X16 (owner: "Make sure all the half-tracks are setup correctly."): T19 HMC 8 rounds 105 mm [H Wikipedia T19 HMC]; types and split per Gates of Hell t19_hmc (HE 7, WP 3, HEAT 3); was 4
+			{item "ammo bullet105 us heat" 2}	; 2026-12-04 halftrack fix X16 (owner: "Make sure all the half-tracks are setup correctly."): T19 HMC 8 rounds 105 mm [H Wikipedia T19 HMC]; types and split per Gates of Hell t19_hmc (HE 7, WP 3, HEAT 3); was {item "ammo bullet105 us sm" 4}
 			{item "hmgun ammo" 500}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H2] S4 SAR .50 feeding, 80 %: 2000 hmgun ap below, was 2500
 			{item "ammo hmgun ap" 2000}
 		}
@@ -250,7 +250,7 @@
 		("tank_trace" fx("tracks_sm") step(0.3) len(0.4) boneleft("wheell4") boneright("wheelr4"))
 		("car_trace" fx("tracewheel01") step(0.09) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))
 	}
-	{mass 7000}
+	{mass 8650}	; 2026-12-04 halftrack fix X13 (owner: "Make sure all the half-tracks are setup correctly."): T19 HMC 9.54 short tons = 8655 kg [H Wikipedia T19 HMC]; was {mass 7000}
 	{bone "turret"
 		{speed 0.001}
 	}

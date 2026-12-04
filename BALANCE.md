@@ -15,6 +15,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 
 ## Topics (newest first)
 
+0zzzr. Half-tracks: front tyre parts, wheel blocks, real masses, M3 speed, real gun loads (2026-12-04)
 0zzzq. Shrapnel and canister rounds moved to the sub-mod robz shrapnel canister; HE counts back (2026-12-04)
 0zzzp. One piece tear rule by cause: gun shields, wheels, trail legs, carriages, tank turrets (2026-12-04)
 0zzzo. Smaller ammunition crate blast; engineer trucks burn out; guns and mortars neither burn nor explode (2026-12-04)
@@ -103,6 +104,68 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzr. Half-tracks: front tyre parts, wheel blocks, real masses, M3 speed, real gun loads
+
+Owner 2026-12-04: "Make sure all the half-tracks are setup correctly." Audit of the 56 half-track defs, 22 points
+X01-X22 (E:/arsenal-tmp/wave23/halftrack/audit.md). Loose tree only; nothing in this topic has run in the game
+[T]. Paths under entity/-vehicle/. Sources: TM = TM 9-2800 (1943), W = Wikipedia, LS = Lone Sentry, G = base
+Gates of Hell (types only).
+
+### Wheels, classes, crew
+
+| fix | defs                                         | old -> new                                              |
+|-----|----------------------------------------------|---------------------------------------------------------|
+| X01 | np_ Sd.Kfz. 251 btr (8) and car (5) files    | front tyre macro on parts wheelleft / wheelright, the   |
+|     |                                              | model volumes wheelleft1 / wheelright1 point at them    |
+| X02 | btr/sdkfz7                                   | front tyre macro on parts wheelleft1 / wheelright1      |
+| X03 | sdkfz250_1.mdl, sdkfz250_11.mdl              | right front tyre wheelleft1 -> wheelright1; right road  |
+|     |                                              | wheels r2..r7 trackleft -> trackright                   |
+| X05 | sdkfz250_1_single, car np_sdkfz251 (5 files) | "wheeled" -> "wheeled_8" (half-track wheel block)       |
+| X08 | btr/m3_usa/m3_usa_single                     | robz_he_load -> none (kit bazooka is no shell load)     |
+| X09 | car/np_sdkfz251_1/np_sdkfz251_10             | none -> robz_he_load (37 mm, as the btr copy)           |
+| X10 | np_sdkfz251_16 (btr and car)                 | + flamer_tank: body pierce may light the flame oil,     |
+|     |                                              | fire then burn-out, no blast                            |
+| X11 | btr/m3/np_t15 (M3 GMC)                       | + "opened" (open fighting compartment)                  |
+| X12 | btr/np_sdkfz251_9/crew.ext                   | second place "driver" {visor "main"} -> "gunner"        |
+
+### Mass (kg) and speed
+
+| def                                  | old   | new   | figure                                 | source |
+|--------------------------------------|-------|-------|----------------------------------------|--------|
+| m2halftrack, m2halftrack_2           | 7000  | 8070  | M2 gross 17,800 lb                     | TM     |
+| m3 (4 defs), m3_eng (2), m3_usa (2)  | 7000  | 8010  | M3 gross 17,650 lb                     | TM     |
+| np_m15a1                             | 7000  | 9120  | M15A1 gross 20,100 lb                  | TM     |
+| np_m5                                | 7000  | 8570  | M5 gross 18,900 lb                     | TM     |
+| np_t15                               | 7000  | 9070  | M3 GMC 20,000 lb                       | W      |
+| np_t19                               | 7000  | 8650  | T19 HMC 9.54 short tons                | W      |
+| np_t48, np_t48_en, np_t48_us         | 7000  | 8980  | T48 GMC gross 19,800 lb                | TM     |
+| np_sdkfz250_1                        | 8200  | 5800  | Sd.Kfz. 250/1 5,800 kg (as sdkfz250_1) | W      |
+| np_sdkfz8_flak                       | 15000 | 20000 | Flak 18 (Sfl.) auf Zgkw 12t, 20 t      | W      |
+| sdkfz4 (Panzerwerfer 42 Maultier)    | 8500  | 7100  | 7.1 t                                  | W      |
+| MaxSpeed m3 (4 defs), m3_eng (2)     | 68    | 72    | M3 45 mph, as m3_usa (np_m5 keeps 68)  | TM     |
+
+### Main gun loads (box; split between types kept)
+
+| def            | old                              | new                                | source        |
+|----------------|----------------------------------|------------------------------------|---------------|
+| np_t48         | ap 20, apcbc 25, fg 5 (50)       | ap 40, apcbc 49, fg 10 (99)        | TM 99 rounds  |
+| np_t48_en      | ap 50, fg 5, apcr 5 (60)         | ap 83, fg 8, apcr 8 (99)           | TM 99 rounds  |
+| np_t48_us      | ap 50, fg 5 (55)                 | ap 90, fg 9 (99)                   | TM 99 rounds  |
+| np_sdkfz251_9  | apc 15, fg 50, heat 10 (75)      | apc 10, fg 35, heat 7 (52)         | LS 52 rounds  |
+| m16            | hmgun 500, inc 2000 (+400 guns)  | hmgun 920, inc 3680 (+400 guns)    | TM 5,000 .50  |
+| np_t19         | fg 10, wp 4, sm 4 (18)           | fg 4, wp 2, heat 2 (8)             | W 8; types G  |
+
+### Held and open
+
+- Held, would move a vehicle between the car and tank script families: X06 car/np_sdkfz8 (+ "tank"), X07
+  zgkw303f (truck -> armoured half-track), X22 sdkfz7 and sdkfz7_2 (armoured -> truck).
+- Held, no solid figure: masses of m4halftrack (7000), np_sdkfz250_10 / _7 / _9 (8200), sdkfz251_1_stuka
+  (14580); np_sdkfz251_17 kept at 8000 (8 t is the only figure). m16 mass 8600 left (TM gross 8981 kg).
+- Held, sources far apart: sdkfz7_2 load (1000 x 37 mm; 120 on board by one site, 288 in Gates of Hell).
+- Held for a game test: X04 (btr and car np_sdkfz251_1 defs with the same names; which one loads).
+- Open: X17 small-arms wear rungs, X18 crew targetability, X19 Ho-Ha armour, X20 Flak 18 Sfl platform plate,
+  X21 no fuel volume.
 
 ## 0zzzq. Shrapnel and canister rounds moved to the sub-mod robz shrapnel canister
 

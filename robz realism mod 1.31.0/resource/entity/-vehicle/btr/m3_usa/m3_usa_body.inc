@@ -163,7 +163,7 @@
 	("tank_trace" fx("tracks_sm") step(0.3) len(0.4) boneleft("wheell4") boneright("wheelr4"))
 	("car_trace" fx("tracewheel01") step(0.09) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))
 }
-{mass 7000}
+{mass 8010}	; 2026-12-04 halftrack fix X13 (owner: "Make sure all the half-tracks are setup correctly."): M3 gross 17,650 lb = 8006 kg [H TM 9-2800 (1943)]; was {mass 7000}
 {bone "mgun_rot"
 	{speed 0.005}
 }

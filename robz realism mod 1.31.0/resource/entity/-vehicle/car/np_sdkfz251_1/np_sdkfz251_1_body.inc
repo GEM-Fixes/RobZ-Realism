@@ -3,7 +3,8 @@
 (include "/properties/selection/robz_selbox_vehicle.inc" tex("robz_selbox_l3w2.ebm") sx(0.2524) sy(0.5659))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 5.86 x 2.20 m [I] from the model, box 7.13 x 3.18 m, class l3w2; was (include "/properties/selection/vehicle.inc" scale(1.0))
 {Extension "sdkfz251_1.mdl"}
 {extension "crew.ext"}
-{props "vehicle" "armored_car" "tank" "turret" "wheeled" "explosion_throw_crew" "vision_vehicle_medium" "open_door2" "opened"}
+{props "vehicle" "armored_car" "tank" "turret" "wheeled_8" "explosion_throw_crew" "vision_vehicle_medium" "open_door2" "opened"}
+; 2026-12-04 halftrack fix X05 (owner: "Make sure all the half-tracks are setup correctly."): half-track wheel block wheeled_8 (car.inc: tracks keep it moving, a flat tyre makes it slow) as the parent def; was "wheeled"
 ; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): "opened" marks the
 ;   open top; bay and hole_bay are the open compartment catch box and its hole (model volumes); bay_floor and the
 ;   interior boxes listed get op_in (inside burst, contract.md); driver and co-driver keep the body5 roof (hole ends
@@ -110,8 +111,12 @@
 	}
 }
 
-("wheel" args "wheelright1")
-("wheel" args "wheelleft1")
+("wheel" args "wheelright")	; 2026-12-04 halftrack fix X01 (owner: "Make sure all the half-tracks are setup correctly."): part of the model is wheelright; was ("wheel" args "wheelright1")
+("wheel" args "wheelleft")	; 2026-12-04 halftrack fix X01 (owner: "Make sure all the half-tracks are setup correctly."): part of the model is wheelleft; was ("wheel" args "wheelleft1")
+; 2026-12-04 halftrack fix X01 (owner: "Make sure all the half-tracks are setup correctly."): the model names its front wheel volumes wheelleft1 / wheelright1,
+;   the parts are wheelleft / wheelright (as np_sdkfz250_7.def); was none
+{volume "wheelleft1" {thickness 0.5} {tags "wheel"} {component "wheelleft"} {able {NoWoundDecal}}}
+{volume "wheelright1" {thickness 0.5} {tags "wheel"} {component "wheelright"} {able {NoWoundDecal}}}
 ("tracks")
 
 {Chassis

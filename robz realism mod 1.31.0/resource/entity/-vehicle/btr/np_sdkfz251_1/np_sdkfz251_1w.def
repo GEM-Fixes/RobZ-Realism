@@ -167,8 +167,12 @@
 	}
 
 
-	("wheel" args "wheelright1")
-	("wheel" args "wheelleft1")
+	("wheel" args "wheelright")	; 2026-12-04 halftrack fix X01 (owner: "Make sure all the half-tracks are setup correctly."): part of the model is wheelright; was ("wheel" args "wheelright1")
+	("wheel" args "wheelleft")	; 2026-12-04 halftrack fix X01 (owner: "Make sure all the half-tracks are setup correctly."): part of the model is wheelleft; was ("wheel" args "wheelleft1")
+	; 2026-12-04 halftrack fix X01 (owner: "Make sure all the half-tracks are setup correctly."): the model names its front wheel volumes wheelleft1 / wheelright1,
+	;   the parts are wheelleft / wheelright (as np_sdkfz250_7.def); was none
+	{volume "wheelleft1" {thickness 0.5} {tags "wheel"} {component "wheelleft"} {able {NoWoundDecal}}}
+	{volume "wheelright1" {thickness 0.5} {tags "wheel"} {component "wheelright"} {able {NoWoundDecal}}}
 	("tracks")
 
 	{Chassis

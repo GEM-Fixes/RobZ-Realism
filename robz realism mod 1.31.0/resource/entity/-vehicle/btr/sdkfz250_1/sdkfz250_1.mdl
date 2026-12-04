@@ -74,7 +74,7 @@
 						0.098362	0.0890388	0.47695
 					}
 					{bone revolute "wheelr1"
-						{parameters "ID=wheelleft1;Radius=0.43;"}
+						{parameters "ID=wheelright1;Radius=0.43;"}	; 2026-12-04 halftrack fix X03 (owner: "Make sure all the half-tracks are setup correctly."): right front tyre on its own part; was {parameters "ID=wheelleft1;Radius=0.43;"}
 						{Matrix34
 							1	0	0
 							0	0	-1
@@ -307,7 +307,7 @@
 				{VolumeView "wheell7.ply"}
 			}
 			{bone revolute "wheelr2"
-				{parameters "ID=trackleft;Radius=0.41;"}
+				{parameters "ID=trackright;Radius=0.41;"}	; 2026-12-04 halftrack fix X03 (owner: "Make sure all the half-tracks are setup correctly."): right road wheel on the right track part; was {parameters "ID=trackleft;Radius=0.41;"}
 				{Matrix34
 					1	0	0
 					0	0	-1
@@ -317,7 +317,7 @@
 				{VolumeView "wheelr2.ply"}
 			}
 			{bone revolute "wheelr7"
-				{parameters "ID=trackleft;Radius=0.41;"}
+				{parameters "ID=trackright;Radius=0.41;"}	; 2026-12-04 halftrack fix X03 (owner: "Make sure all the half-tracks are setup correctly."): right road wheel on the right track part; was {parameters "ID=trackleft;Radius=0.41;"}
 				{Matrix34
 					1	0	0
 					0	0	-1
@@ -423,7 +423,7 @@
 				{VolumeView "trackr.ply"}
 			}
 			{bone revolute "wheelr3"
-				{parameters "ID=trackleft;Radius=0.41;"}
+				{parameters "ID=trackright;Radius=0.41;"}	; 2026-12-04 halftrack fix X03 (owner: "Make sure all the half-tracks are setup correctly."): right road wheel on the right track part; was {parameters "ID=trackleft;Radius=0.41;"}
 				{Matrix34
 					1	0	0
 					0	0	-1
@@ -433,7 +433,7 @@
 				{VolumeView "wheelr3.ply"}
 			}
 			{bone revolute "wheelr4"
-				{parameters "ID=trackleft;Radius=0.41;"}
+				{parameters "ID=trackright;Radius=0.41;"}	; 2026-12-04 halftrack fix X03 (owner: "Make sure all the half-tracks are setup correctly."): right road wheel on the right track part; was {parameters "ID=trackleft;Radius=0.41;"}
 				{Matrix34
 					1	0	0
 					0	0	-1
@@ -443,7 +443,7 @@
 				{VolumeView "wheelr4.ply"}
 			}
 			{bone revolute "wheelr5"
-				{parameters "ID=trackleft;Radius=0.41;"}
+				{parameters "ID=trackright;Radius=0.41;"}	; 2026-12-04 halftrack fix X03 (owner: "Make sure all the half-tracks are setup correctly."): right road wheel on the right track part; was {parameters "ID=trackleft;Radius=0.41;"}
 				{Matrix34
 					1	0	0
 					0	0	-1
@@ -453,7 +453,7 @@
 				{VolumeView "wheelr5.ply"}
 			}
 			{bone revolute "wheelr6"
-				{parameters "ID=trackleft;Radius=0.41;"}
+				{parameters "ID=trackright;Radius=0.41;"}	; 2026-12-04 halftrack fix X03 (owner: "Make sure all the half-tracks are setup correctly."): right road wheel on the right track part; was {parameters "ID=trackleft;Radius=0.41;"}
 				{Matrix34
 					1	0	0
 					0	0	-1

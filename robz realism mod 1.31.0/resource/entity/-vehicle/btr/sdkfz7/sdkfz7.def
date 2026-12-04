@@ -66,8 +66,12 @@
 
 	("armor_medium" args 1.0)
 
-	("wheel" args "wheelleft1_volume")
-	("wheel" args "wheelright1_volume")
+	("wheel" args "wheelleft1")	; 2026-12-04 halftrack fix X02 (owner: "Make sure all the half-tracks are setup correctly."): part of the model is wheelleft1; was ("wheel" args "wheelleft1_volume")
+	("wheel" args "wheelright1")	; 2026-12-04 halftrack fix X02 (owner: "Make sure all the half-tracks are setup correctly."): part of the model is wheelright1; was ("wheel" args "wheelright1_volume")
+	; 2026-12-04 halftrack fix X02 (owner: "Make sure all the half-tracks are setup correctly."): the model names its front wheel volumes wheelleft1_volume / wheelright1_volume,
+	;   the parts are wheelleft1 / wheelright1; was none
+	{volume "wheelleft1_volume" {thickness 0.5} {tags "wheel"} {component "wheelleft1"} {able {NoWoundDecal}}}
+	{volume "wheelright1_volume" {thickness 0.5} {tags "wheel"} {component "wheelright1"} {able {NoWoundDecal}}}
 	("tracks")
 
 	{mass 9700}

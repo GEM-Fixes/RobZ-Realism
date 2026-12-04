@@ -144,9 +144,9 @@
 	{extender "inventory"
 		{Box
 			{size 6 5}
-			{item "ammo bullet75 gers apc" 15}
-			{item "ammo bullet75 gers fg" 50}
-			{item "ammo bullet75 gers heat" 10}
+			{item "ammo bullet75 gers apc" 10}	; 2026-12-04 halftrack fix X16 (owner: "Make sure all the half-tracks are setup correctly."): Sd.Kfz. 251/9 52 rounds 7.5 cm [H Lone Sentry, Flames of War notes], split kept; was 15
+			{item "ammo bullet75 gers fg" 35}	; 2026-12-04 halftrack fix X16 (owner: "Make sure all the half-tracks are setup correctly."): Sd.Kfz. 251/9 52 rounds 7.5 cm [H Lone Sentry, Flames of War notes], split kept; was 50
+			{item "ammo bullet75 gers heat" 7}	; 2026-12-04 halftrack fix X16 (owner: "Make sure all the half-tracks are setup correctly."): Sd.Kfz. 251/9 52 rounds 7.5 cm [H Lone Sentry, Flames of War notes], split kept; was 10
 			{item "ammo mg_mauser belt" 1500}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D5 9. Pz.Div. 1941-42, 40 %: 1000 AP below, was 2500
 			{item "ammo mg_mauser belt ap" 1000}
 		}
@@ -174,8 +174,12 @@
 		}
 	}
 
-	("wheel" args "wheelright1")
-	("wheel" args "wheelleft1")
+	("wheel" args "wheelright")	; 2026-12-04 halftrack fix X01 (owner: "Make sure all the half-tracks are setup correctly."): part of the model is wheelright; was ("wheel" args "wheelright1")
+	("wheel" args "wheelleft")	; 2026-12-04 halftrack fix X01 (owner: "Make sure all the half-tracks are setup correctly."): part of the model is wheelleft; was ("wheel" args "wheelleft1")
+	; 2026-12-04 halftrack fix X01 (owner: "Make sure all the half-tracks are setup correctly."): the model names its front wheel volumes wheelleft1 / wheelright1,
+	;   the parts are wheelleft / wheelright (as np_sdkfz250_7.def); was none
+	{volume "wheelleft1" {thickness 0.5} {tags "wheel"} {component "wheelleft"} {able {NoWoundDecal}}}
+	{volume "wheelright1" {thickness 0.5} {tags "wheel"} {component "wheelright"} {able {NoWoundDecal}}}
 	("tracks")
 
 	{Chassis

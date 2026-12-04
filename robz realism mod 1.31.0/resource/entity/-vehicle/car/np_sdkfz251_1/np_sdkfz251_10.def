@@ -4,7 +4,8 @@
 	(include "/properties/selection/vehicle.inc"  scale(1.0))
 	{Extension "sdkfz251_10.mdl"}
 	{extension "crew1.ext"}
-	{props "vehicle" "armored_car" "tank" "turret" "wheeled" "explosion_throw_crew" "vision_cannon_medium" "muzzle_minimum" "open_door2" "opened"}
+	{props "vehicle" "armored_car" "tank" "turret" "wheeled_8" "explosion_throw_crew" "vision_cannon_medium" "muzzle_minimum" "open_door2" "opened"}
+	; 2026-12-04 halftrack fix X05 (owner: "Make sure all the half-tracks are setup correctly."): half-track wheel block wheeled_8 (car.inc: tracks keep it moving, a flat tyre makes it slow) as the parent def; was "wheeled"
 	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): "opened" marks the
 	;   open top; bay and hole_bay are the open compartment catch box and its hole (model volumes); bay_floor and the
 	;   interior boxes listed get op_in (inside burst, contract.md); driver and co-driver keep the body5 roof (hole ends
@@ -140,8 +141,12 @@
 			{basic}
 		}
 	}
-	("wheel" args "wheelright1")
-	("wheel" args "wheelleft1")
+	("wheel" args "wheelright")	; 2026-12-04 halftrack fix X01 (owner: "Make sure all the half-tracks are setup correctly."): part of the model is wheelright; was ("wheel" args "wheelright1")
+	("wheel" args "wheelleft")	; 2026-12-04 halftrack fix X01 (owner: "Make sure all the half-tracks are setup correctly."): part of the model is wheelleft; was ("wheel" args "wheelleft1")
+	; 2026-12-04 halftrack fix X01 (owner: "Make sure all the half-tracks are setup correctly."): the model names its front wheel volumes wheelleft1 / wheelright1,
+	;   the parts are wheelleft / wheelright (as np_sdkfz250_7.def); was none
+	{volume "wheelleft1" {thickness 0.5} {tags "wheel"} {component "wheelleft"} {able {NoWoundDecal}}}
+	{volume "wheelright1" {thickness 0.5} {tags "wheel"} {component "wheelright"} {able {NoWoundDecal}}}
 	("tracks")
 	{Chassis
 		{Locomotion ("locomotion")
@@ -167,4 +172,5 @@
 	("turret_speed_medium35")
 	("ger_1x11_sight_visor1")
 	{tag "sgf_10 sgr_8"}	; SAFETYGEN: hidden wear pool rungs, front 10 mm, rear 8 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
+	{tag "robz_he_load"}	; 2026-12-04 halftrack fix X09 (owner: "Make sure all the half-tracks are setup correctly."): 37 mm shell load, as the btr copy; was no tag
 }

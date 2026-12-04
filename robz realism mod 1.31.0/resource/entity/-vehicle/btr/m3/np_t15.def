@@ -4,7 +4,7 @@
 	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l3w2.ebm") sx(0.2452) sy(0.5532) ox(-1.6))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 5.71 x 2.12 m [I] from the model, box 6.97 x 3.09 m, class l3w2, centre -0.08 m fore; was (include "/properties/selection/vehicle.inc" scale(1.0))
 	{Extension "t15.mdl"}
 	{extension "crew_t15.ext"}
-	{props "vehicle" "armored_car" "tank" "turret" "with_gun" "wheeled_6" "explosion_throw_crew" "vision_vehicle_medium" "muzzle_medium_no_blast"}
+	{props "vehicle" "armored_car" "tank" "turret" "with_gun" "wheeled_6" "explosion_throw_crew" "vision_vehicle_medium" "muzzle_medium_no_blast" "opened"}	; 2026-12-04 halftrack fix X11 (owner: "Make sure all the half-tracks are setup correctly."): open fighting compartment [H], as the other US half-tracks; was no "opened"
 
 	{extender "enumerator"}
 
@@ -157,7 +157,7 @@
 		("tank_trace" fx("tracks_sm") step(0.3) len(0.4) boneleft("wheell4") boneright("wheelr4"))
 		("car_trace" fx("tracewheel01") step(0.09) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))
 	}
-	{mass 7000}
+	{mass 9070}	; 2026-12-04 halftrack fix X13 (owner: "Make sure all the half-tracks are setup correctly."): M3 GMC 20,000 lb = 9072 kg [H Wikipedia M3 Gun Motor Carriage]; was {mass 7000}
 	{bone "turret"
 		{speed 0.0015}
 	}
