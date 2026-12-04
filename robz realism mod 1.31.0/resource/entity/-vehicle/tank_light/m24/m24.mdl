@@ -203,6 +203,24 @@
 			{bone "visor2"
 				{Position 28.410094	12.32053	15.53}
 			}
+			;	2026-12-04 owner: "Add boarders to the rider seats. Add the lcvp seats.": rider seat bone, left track guard, pose from kv2.mdl seat03
+			{bone "seat01"
+				{Matrix34
+					0	0.98485	0.17341
+					-0.99996	-0.0016	0.00909
+					0.00923	-0.1734	0.98481
+					-38.19642	25.96901	7.0095
+				}
+			}
+			;	2026-12-04 owner: "Add boarders to the rider seats. Add the lcvp seats.": rider seat bone, right track guard, pose from kv2.mdl seat03
+			{bone "seat02"
+				{Matrix34
+					0	-0.98485	0.17341
+					0.99996	0.0016	0.00909
+					-0.00923	0.1734	0.98481
+					-38.19642	-26.03099	7.0095
+				}
+			}
 		}
 		{bone "wheelsl"
 			{parameters "ID=trackleft;"}

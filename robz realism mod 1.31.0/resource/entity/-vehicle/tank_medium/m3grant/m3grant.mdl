@@ -405,6 +405,42 @@
 				}
 				{VolumeView "wheelr1.ply"}
 			}
+			;	2026-12-04 owner: "Add boarders to the rider seats. Add the lcvp seats.": rider seat bone, right sponson top, front, pose from kv2.mdl seat03
+			{bone "seat01"
+				{Matrix34
+					0	-0.98485	0.17341
+					0.99996	0.0016	0.00909
+					-0.00923	0.1734	0.98481
+					-26.3315	-23.9235	8.932
+				}
+			}
+			;	2026-12-04 owner: "Add boarders to the rider seats. Add the lcvp seats.": rider seat bone, right sponson top, rear, pose from kv2.mdl seat03
+			{bone "seat02"
+				{Matrix34
+					0	-0.98485	0.17341
+					0.99996	0.0016	0.00909
+					-0.00923	0.1734	0.98481
+					-40.3315	-23.9235	9.332
+				}
+			}
+			;	2026-12-04 owner: "Add boarders to the rider seats. Add the lcvp seats.": rider seat bone, left sponson top, front, pose from kv2.mdl seat03
+			{bone "seat03"
+				{Matrix34
+					0	0.98485	0.17341
+					-0.99996	-0.0016	0.00909
+					0.00923	-0.1734	0.98481
+					-25.9315	24.0765	8.932
+				}
+			}
+			;	2026-12-04 owner: "Add boarders to the rider seats. Add the lcvp seats.": rider seat bone, left sponson top, rear, pose from kv2.mdl seat03
+			{bone "seat04"
+				{Matrix34
+					0	0.98485	0.17341
+					-0.99996	-0.0016	0.00909
+					0.00923	-0.1734	0.98481
+					-40.7315	24.0765	9.532
+				}
+			}
 		}
 		{bone "wheelsR"
 			{parameters "ID=trackright;"}

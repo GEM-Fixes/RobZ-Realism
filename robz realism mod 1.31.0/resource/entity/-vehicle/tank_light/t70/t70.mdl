@@ -232,6 +232,42 @@
 				}
 				{VolumeView "wheell1.ply"}
 			}
+			;	2026-12-04 owner: "Add boarders to the rider seats. Add the lcvp seats.": rider seat bone, engine deck left edge, pose from kv2.mdl seat03
+			{bone "seat01"
+				{Matrix34
+					0	0.17341	-0.98485
+					-0.99996	0.00909	0.0016
+					0.00923	0.98481	0.1734
+					-31.4348	6.5796	-15.38811
+				}
+			}
+			;	2026-12-04 owner: "Add boarders to the rider seats. Add the lcvp seats.": rider seat bone, engine deck right edge, pose from kv2.mdl seat03
+			{bone "seat02"
+				{Matrix34
+					0	0.17341	0.98485
+					0.99996	0.00909	-0.0016
+					-0.00923	0.98481	-0.1734
+					-31.4348	4.9796	17.01189
+				}
+			}
+			;	2026-12-04 owner: "Add boarders to the rider seats. Add the lcvp seats.": door of seat1, left side (boarding door named by the def), axis into the hull as the other doors
+			{bone "emit3"
+				{Matrix34
+					0	0	1
+					1	0	0
+					0	1	0
+					-31.4348	-17.2204	-32.18811
+				}
+			}
+			;	2026-12-04 owner: "Add boarders to the rider seats. Add the lcvp seats.": door of seat2, right side (boarding door named by the def), axis into the hull as the other doors
+			{bone "emit4"
+				{Matrix34
+					0	0	-1
+					-1	0	0
+					0	1	0
+					-31.4348	-17.2204	33.61189
+				}
+			}
 		}
 		{bone "wheelsr"
 			{parameters "ID=trackright;"}

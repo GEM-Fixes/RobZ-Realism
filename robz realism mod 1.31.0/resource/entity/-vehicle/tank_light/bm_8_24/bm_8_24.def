@@ -66,6 +66,14 @@
 		}
 	}
 
+	; 2026-12-04 owner: "Add boarders to the rider seats. Add the lcvp seats.": the rider links name anm "armor", which this def lacked;
+	;   added as in t70.def (climb board_LowArmor, seated pose seat_armor, step off emit_tank_1)
+	{boarder
+		{anm "armor"
+			{forward	{begin	"board_LowArmor"} 	{end "seat_armor"}}
+			{reverse 	{end	"emit_tank_1"}}
+		}
+	}
 	("seat_human" place(seat1) bone(seat01) door(emit3)  animation(armor))
 	("seat_human" place(seat2) bone(seat02) door(emit4)  animation(armor))
 

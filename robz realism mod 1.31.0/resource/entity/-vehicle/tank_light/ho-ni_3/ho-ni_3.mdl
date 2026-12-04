@@ -395,6 +395,42 @@
 			{bone "fxfire3"
 				{Position 0.0	0.0	0.0}
 			}
+			;	2026-12-04 owner: "Add boarders to the rider seats. Add the lcvp seats.": rider seat bone, right track guard, pose from ho-ni1.mdl seat01
+			{bone "seat01"
+				{Matrix34
+					0.00174	-0.99253	0.12198
+					0.9999	0	-0.01429
+					0.01418	0.122	0.99243
+					-24.94197	-22.41473	2.9347
+				}
+			}
+			;	2026-12-04 owner: "Add boarders to the rider seats. Add the lcvp seats.": rider seat bone, left track guard, pose from ho-ni1.mdl seat03
+			{bone "seat02"
+				{Matrix34
+					0.0018	0.9954	0.09583
+					-0.99982	0	0.01883
+					0.01874	-0.09585	0.99522
+					-24.94197	21.98527	2.9347
+				}
+			}
+			;	2026-12-04 owner: "Add boarders to the rider seats. Add the lcvp seats.": rider seat bone, rear edge right, pose from ho-ni1.mdl seat06
+			{bone "seat03"
+				{Matrix34
+					-0.9954	0.0018	0.09583
+					0	-0.99982	0.01883
+					0.09585	0.01874	0.99522
+					-54.94197	-6.21473	0.1347
+				}
+			}
+			;	2026-12-04 owner: "Add boarders to the rider seats. Add the lcvp seats.": rider seat bone, rear edge left, pose from ho-ni1.mdl seat05
+			{bone "seat04"
+				{Matrix34
+					-0.9954	0.0018	0.09583
+					0	-0.99982	0.01883
+					0.09585	0.01874	0.99522
+					-54.94197	5.78527	0.1347
+				}
+			}
 		}
 		{bone "wheelsr"
 			{parameters "wheelsR;"}
@@ -514,6 +550,42 @@
 				-1	0	0
 				0	0	1
 				-21.3049	-40.706	0.200848
+			}
+		}
+		;	2026-12-04 owner: "Add boarders to the rider seats. Add the lcvp seats.": door of seat1, right side (boarding door named by the def), axis into the hull as the other doors
+		{bone "emit3"
+			{Matrix34
+				0	1	0
+				-1	0	0
+				0	0	1
+				-30	-40.8	0.2
+			}
+		}
+		;	2026-12-04 owner: "Add boarders to the rider seats. Add the lcvp seats.": door of seat2, left side (boarding door named by the def), axis into the hull as the other doors
+		{bone "emit4"
+			{Matrix34
+				0	-1	0
+				1	0	0
+				0	0	1
+				-30	37.8	0.2
+			}
+		}
+		;	2026-12-04 owner: "Add boarders to the rider seats. Add the lcvp seats.": door of seat3, rear (boarding door named by the def), axis into the hull as the other doors
+		{bone "emit5"
+			{Matrix34
+				1	0	0
+				0	1	0
+				0	0	1
+				-77	-6	0.2
+			}
+		}
+		;	2026-12-04 owner: "Add boarders to the rider seats. Add the lcvp seats.": door of seat4, rear (boarding door named by the def), axis into the hull as the other doors
+		{bone "emit6"
+			{Matrix34
+				1	0	0
+				0	1	0
+				0	0	1
+				-77	6	0.2
 			}
 		}
 	}

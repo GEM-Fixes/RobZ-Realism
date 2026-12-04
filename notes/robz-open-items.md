@@ -6930,6 +6930,26 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   21 March 1942. USSR: DShK has no ball round. UK: BESA AP from late 1941.
                   TO DO (after otseats): replace the flat 20 % by the per-nation rule; shares
                   with no source stay small and tagged [E].
+            N-156 RESULT 05:27 2026-12-04 rider and LCVP seat bones, job otseats, owner: "Add boarders
+                  to the rider seats. Add the lcvp seats. Keep the rest". 18 files (16 mdl, 2 def),
+                  no base copies, checked and committed. [T] not run in the game. Records:
+                  E:/arsenal-tmp/wave23/otseats.records.md.
+                  Sweep: rider seats naming a missing bone 65 -> 0; LCVP attachplace15-32 18 -> 0;
+                  whole mod 153 -> 70 (the 70 are the kept ones: gunner2, gun extra seats, MG
+                  tripod seats, single cases).
+                  Models: humber, gaz67b, bm_8_24, ho-ni_3, m24, m5a1, t60, t70, grant_m3,
+                  m3grant, stug3g, stug3g_ace, stuh42, kv2, kv-85, lcvp. The boarder skips a seat
+                  whose door bone is missing, so door bones (emit3-6 or emit9-11) were added on 12
+                  models too. t60.def and bm_8_24.def got the "armor" climb-and-sit animation
+                  (from t70.def). Pose: kv2 seat03 turned outward; sibling bones where they exist
+                  (stug3f, ho-ni1, gaz67 rear passenger).
+                  No deck: humber riders on the side bins over the rear wheels; gaz67b riders on
+                  the rear bench beside the MG gunner; bm_8_24 riders on the front track guards.
+                  LCVP: place15-32 in the well deck, two inner rows at 0.42 m and a centre row,
+                  attach volumes copied from place1 / place2.
+                  [T] in game: riders sit on the surface and unload; barrel sweep over riders on
+                  m24, m5a1, t70, kv85, m3grant, grant_m3; bm_8_24 launcher traverse; gaz67b
+                  crowding at the MG; m24 boarding from the front doors; lcvp with 32 men.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat
