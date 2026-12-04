@@ -71,6 +71,7 @@
 		{RepairTime 10}
 	}
 	("armor_medium" args 1.0)
+	{volume "gun" {thickness 19}}	; 2026-12-03 (owner 122.1 "whatever is more ccurate", reader fix: the earlier proof skipped this def): barrel 19, 37mm_pak35 small gun class mean wall 27.3 x 0.7; was 0 (no own line)
 
 	{Placer
 		{place "attach01"

@@ -88,7 +88,8 @@
 	("armor_spa_heavy" armor(0 0 0 0))
 	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 30/30/30/30
 	{volume "gun" {thickness 39}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 39 = 88mm_pak43 mean wall 55.5 (hv scale, measured) x 0.7 [E], was 30/30/30/30/30/30
-	{volume "gun_rot1" {thickness 7}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_rot1 7 cradle/mount (119.2: cradles at 7), was 30/30/30/30/30/30
+	; 2026-12-03 (owner 122.1 "whatever is more ccurate"): gun_rot1 is the pot mantlet collar standing in front of the mantlet box on the barrel axis (about 238 mm across): the mantlet figure 123.3 [G] ferdinand.ext mantlet1 125 cast; was 7 (cradle figure)
+	{volume "gun_rot1" {thickness 123.3}}	; earlier: 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_rot1 7 cradle/mount (119.2: cradles at 7), was 30/30/30/30/30/30
 	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; "Spaced plates are their own thing"): new volume body5, the bolted-on 100 mm add-on plate of the nose
 	;   as its own layer in front of the 100 mm base plate (form c; box in elefant.mdl); Ferdinand / Elefant front = 100 base + 100 bolted on, together 200 [G] ferdinand.ext:20-35;
 	;   tag and component body (crew, fire and penetration rows of tank.inc); the body area is 0, so these own slots are read; outer face and edges 100, back face 0.1; was: no volume

@@ -364,9 +364,11 @@
 
 {"wheeled vehicle"
 	{on move on
+		; 2026-12-03 (owner 122.2 "maybe a script that stops vehicles from moving if an appreciable number of tires are damaged"): a destroyed wheel (torn off, or a flat
+		;   tyre shredded by driving on it) no longer sets wheel_teared here; check_work_mover counts flat and destroyed
+		;   tyres together; tear_wheel still sets wheel_teared. Was: {set "wheel_teared" 1} at 1 destroyed wheel(s)
 		{if destroyed "wheel" 1
 			{impulse up 0.1}
-			{set "wheel_teared" 1}
 			{call "check_work_mover"}
 		}
 	}
@@ -388,7 +390,16 @@
 			{if stuff "shell"
 				{if not stuff "zenite"
 					{call "tear_wheel"}
+					else
+					; 2026-12-03 (owner 122.2 "keep a script to cause shot tires by classes to go damaged and then from damaged after a period of time"):
+					;   a 20 mm (zenite) round through a tyre holes it like a bullet (robz_tyre_hole, end of file); was nothing here
+					{call "robz_tyre_hole"}
 				}
+				else
+				; 2026-12-03 (owner 122.2 "keep a script to cause shot tires by classes to go damaged and then from damaged after a period of time"):
+				;   a bullet or fragment through a tyre starts a deflation by tyre class (robz_tyre_hole, end of file); was
+				;   nothing here (only the armour wear of the wheel area broke the wheel)
+				{call "robz_tyre_hole"}
 			}
 		}
 	}
@@ -423,6 +434,9 @@
 	}
 	{on break
 		{if component "wheel"
+			; 2026-12-03 (owner 122.2 "keep a script to cause shot tires by classes to go damaged and then from damaged after a period of time"):
+			;   a flat tyre on a moving vehicle is shredded after a while (robz_tyre_flat, end of file); was no call
+			{call "robz_tyre_flat"}
 			{if not linked
 				{if not velocity 0.5
 					{impulse up 0.05}
@@ -430,7 +444,20 @@
 			}
 		}
 	}
+	; 2026-12-03 (owner 122.2): a field-repaired wheel drops its hole, leak and run tags (robz_tyre_fixed); new handler, was none
+	{on repair
+		{if component "wheel"
+			{call "robz_tyre_fixed"}
+		}
+	}
 	{on "check_work_mover" overload
+		; 2026-12-03 (owner 122.2 "maybe a script that stops vehicles from moving if an appreciable number of tires are damaged"):
+		;   flat tyres (wheel part broken) and destroyed wheels count together [E]: 4 wheels: 1 flat = slow, 2 = stops.
+		;   Half-track (a track part works): the front tyres steer only, any flat or destroyed tyre = slow.
+		;   movement_limit caps forward AND reverse at the class slow speed (engine: the gear ratio is ignored under a
+		;   limit), so with a flat the vehicle also reverses at the slow speed, which can be faster than its normal
+		;   reverse (RearGears); no data-side way found to cap reverse alone. Was: 1 broken = normal, 2 broken = slow,
+		;   no working wheel = slow, destroyed wheels stopped it through wheel_teared (move on).
 		{if "wheel_teared"
 			{chassis_work 0}
 			else
@@ -438,18 +465,34 @@
 				{chassis_work 0}
 				else not work "track"
 				{chassis_work 0}
-				else work "wheel" 1
+				else work "track" 1
 				{chassis_work 1}
-				{if broken "wheel" 2
+				{if broken "wheel" 1
 					{movement_limit slow}
-					else broken "wheel" 1
-					{movement_limit normal}
+					else destroyed "wheel" 1
+					{movement_limit slow}
 					else
 					{movement_limit fast}
 				}
+				else destroyed "wheel" 2
+				{chassis_work 0}
+				else destroyed "wheel" 1
+				{if broken "wheel" 1
+					{chassis_work 0}
+					else
+					{chassis_work 1}
+					{movement_limit slow}
+				}
 				else
-				;{chassis_work 0}
-				{movement_limit slow}
+				{if broken "wheel" 2
+					{chassis_work 0}
+					else broken "wheel" 1
+					{chassis_work 1}
+					{movement_limit slow}
+					else
+					{chassis_work 1}
+					{movement_limit fast}
+				}
 			}
 		}
 	}
@@ -479,9 +522,11 @@
 }
 {"wheeled_6 vehicle"
 	{on move on
+		; 2026-12-03 (owner 122.2 "maybe a script that stops vehicles from moving if an appreciable number of tires are damaged"): a destroyed wheel (torn off, or a flat
+		;   tyre shredded by driving on it) no longer sets wheel_teared here; check_work_mover counts flat and destroyed
+		;   tyres together; tear_wheel still sets wheel_teared. Was: {set "wheel_teared" 1} at 2 destroyed wheel(s)
 		{if destroyed "wheel" 2
 			{impulse up 0.1}
-			{set "wheel_teared" 1}
 			{call "check_work_mover"}
 		}
 	}
@@ -513,7 +558,16 @@
 			{if stuff "shell"
 				{if not stuff "zenite"
 					{call "tear_wheel"}
+					else
+					; 2026-12-03 (owner 122.2 "keep a script to cause shot tires by classes to go damaged and then from damaged after a period of time"):
+					;   a 20 mm (zenite) round through a tyre holes it like a bullet (robz_tyre_hole, end of file); was nothing here
+					{call "robz_tyre_hole"}
 				}
+				else
+				; 2026-12-03 (owner 122.2 "keep a script to cause shot tires by classes to go damaged and then from damaged after a period of time"):
+				;   a bullet or fragment through a tyre starts a deflation by tyre class (robz_tyre_hole, end of file); was
+				;   nothing here (only the armour wear of the wheel area broke the wheel)
+				{call "robz_tyre_hole"}
 			}
 		}
 	}
@@ -553,6 +607,9 @@
 	}
 	{on break
 		{if component "wheel"
+			; 2026-12-03 (owner 122.2 "keep a script to cause shot tires by classes to go damaged and then from damaged after a period of time"):
+			;   a flat tyre on a moving vehicle is shredded after a while (robz_tyre_flat, end of file); was no call
+			{call "robz_tyre_flat"}
 			{if not linked
 				{if not velocity 0.5
 					{impulse up 0.05}
@@ -560,7 +617,20 @@
 			}
 		}
 	}
+	; 2026-12-03 (owner 122.2): a field-repaired wheel drops its hole, leak and run tags (robz_tyre_fixed); new handler, was none
+	{on repair
+		{if component "wheel"
+			{call "robz_tyre_fixed"}
+		}
+	}
 	{on "check_work_mover" overload
+		; 2026-12-03 (owner 122.2 "maybe a script that stops vehicles from moving if an appreciable number of tires are damaged"):
+		;   flat tyres (wheel part broken) and destroyed wheels count together [E]: 6 wheels: 2 flat = slow, 3 = stops.
+		;   Half-track (a track part works): the front tyres steer only, any flat or destroyed tyre = slow.
+		;   movement_limit caps forward AND reverse at the class slow speed (engine: the gear ratio is ignored under a
+		;   limit), so with a flat the vehicle also reverses at the slow speed, which can be faster than its normal
+		;   reverse (RearGears); no data-side way found to cap reverse alone. Was: 1 broken = normal, 2 broken = slow,
+		;   no working wheel = slow, destroyed wheels stopped it through wheel_teared (move on).
 		{if "wheel_teared"
 			{chassis_work 0}
 			else
@@ -568,27 +638,55 @@
 				{chassis_work 0}
 				else not work "track"
 				{chassis_work 0}
-				else work "wheel" 1
+				else work "track" 1
 				{chassis_work 1}
-				{if broken "wheel" 2
+				{if broken "wheel" 1
 					{movement_limit slow}
-					else broken "wheel" 1
-					{movement_limit normal}
+					else destroyed "wheel" 1
+					{movement_limit slow}
 					else
 					{movement_limit fast}
 				}
+				else destroyed "wheel" 3
+				{chassis_work 0}
+				else destroyed "wheel" 2
+				{if broken "wheel" 1
+					{chassis_work 0}
+					else
+					{chassis_work 1}
+					{movement_limit slow}
+				}
+				else destroyed "wheel" 1
+				{if broken "wheel" 2
+					{chassis_work 0}
+					else broken "wheel" 1
+					{chassis_work 1}
+					{movement_limit slow}
+					else
+					{chassis_work 1}
+					{movement_limit fast}
+				}
 				else
-				;{chassis_work 0}
-				{movement_limit slow}
+				{if broken "wheel" 3
+					{chassis_work 0}
+					else broken "wheel" 2
+					{chassis_work 1}
+					{movement_limit slow}
+					else
+					{chassis_work 1}
+					{movement_limit fast}
+				}
 			}
 		}
 	}
 }
 {"wheeled_8 vehicle"
 	{on move on
+		; 2026-12-03 (owner 122.2 "maybe a script that stops vehicles from moving if an appreciable number of tires are damaged"): a destroyed wheel (torn off, or a flat
+		;   tyre shredded by driving on it) no longer sets wheel_teared here; check_work_mover counts flat and destroyed
+		;   tyres together; tear_wheel still sets wheel_teared. Was: {set "wheel_teared" 1} at 3 destroyed wheel(s)
 		{if destroyed "wheel" 3
 			{impulse up 0.1}
-			{set "wheel_teared" 1}
 			{call "check_work_mover"}
 		}
 	}
@@ -620,7 +718,16 @@
 			{if stuff "shell"
 				{if not stuff "zenite"
 					{call "tear_wheel"}
+					else
+					; 2026-12-03 (owner 122.2 "keep a script to cause shot tires by classes to go damaged and then from damaged after a period of time"):
+					;   a 20 mm (zenite) round through a tyre holes it like a bullet (robz_tyre_hole, end of file); was nothing here
+					{call "robz_tyre_hole"}
 				}
+				else
+				; 2026-12-03 (owner 122.2 "keep a script to cause shot tires by classes to go damaged and then from damaged after a period of time"):
+				;   a bullet or fragment through a tyre starts a deflation by tyre class (robz_tyre_hole, end of file); was
+				;   nothing here (only the armour wear of the wheel area broke the wheel)
+				{call "robz_tyre_hole"}
 			}
 		}
 	}
@@ -660,6 +767,9 @@
 	}
 	{on break
 		{if component "wheel"
+			; 2026-12-03 (owner 122.2 "keep a script to cause shot tires by classes to go damaged and then from damaged after a period of time"):
+			;   a flat tyre on a moving vehicle is shredded after a while (robz_tyre_flat, end of file); was no call
+			{call "robz_tyre_flat"}
 			{if not linked
 				{if not velocity 0.5
 					{impulse up 0.05}
@@ -667,7 +777,20 @@
 			}
 		}
 	}
+	; 2026-12-03 (owner 122.2): a field-repaired wheel drops its hole, leak and run tags (robz_tyre_fixed); new handler, was none
+	{on repair
+		{if component "wheel"
+			{call "robz_tyre_fixed"}
+		}
+	}
 	{on "check_work_mover" overload
+		; 2026-12-03 (owner 122.2 "maybe a script that stops vehicles from moving if an appreciable number of tires are damaged"):
+		;   flat tyres (wheel part broken) and destroyed wheels count together [E]: 8 wheels: 3 flat = slow, 5 = stops.
+		;   Half-track (a track part works): the front tyres steer only, any flat or destroyed tyre = slow.
+		;   movement_limit caps forward AND reverse at the class slow speed (engine: the gear ratio is ignored under a
+		;   limit), so with a flat the vehicle also reverses at the slow speed, which can be faster than its normal
+		;   reverse (RearGears); no data-side way found to cap reverse alone. Was: 1 broken = normal, 2 broken = slow,
+		;   no working wheel = slow, destroyed wheels stopped it through wheel_teared (move on).
 		{if "wheel_teared"
 			{chassis_work 0}
 			else
@@ -675,18 +798,61 @@
 				{chassis_work 0}
 				else not work "track"
 				{chassis_work 0}
-				else work "wheel" 1
+				else work "track" 1
 				{chassis_work 1}
-				{if broken "wheel" 2
+				{if broken "wheel" 1
 					{movement_limit slow}
-					else broken "wheel" 1
-					{movement_limit normal}
+					else destroyed "wheel" 1
+					{movement_limit slow}
 					else
 					{movement_limit fast}
 				}
+				else destroyed "wheel" 5
+				{chassis_work 0}
+				else destroyed "wheel" 4
+				{if broken "wheel" 1
+					{chassis_work 0}
+					else
+					{chassis_work 1}
+					{movement_limit slow}
+				}
+				else destroyed "wheel" 3
+				{if broken "wheel" 2
+					{chassis_work 0}
+					else
+					{chassis_work 1}
+					{movement_limit slow}
+				}
+				else destroyed "wheel" 2
+				{if broken "wheel" 3
+					{chassis_work 0}
+					else broken "wheel" 1
+					{chassis_work 1}
+					{movement_limit slow}
+					else
+					{chassis_work 1}
+					{movement_limit fast}
+				}
+				else destroyed "wheel" 1
+				{if broken "wheel" 4
+					{chassis_work 0}
+					else broken "wheel" 2
+					{chassis_work 1}
+					{movement_limit slow}
+					else
+					{chassis_work 1}
+					{movement_limit fast}
+				}
 				else
-				;{chassis_work 0}
-				{movement_limit slow}
+				{if broken "wheel" 5
+					{chassis_work 0}
+					else broken "wheel" 3
+					{chassis_work 1}
+					{movement_limit slow}
+					else
+					{chassis_work 1}
+					{movement_limit fast}
+				}
 			}
 		}
 	}
@@ -1313,4 +1479,240 @@
 			{view pause "on_move"}
 		}
 	}
+}
+; =====================================================================================================================
+; Tyre damage, added 2026-12-03 (owner 122.2: "whatever you think is realistic, maybe keep a script to cause shot tires
+;   by classes to go damaged and then from damaged after a period of time. Also maybe a script that stops vehicles from
+;   moving if an appreciable number of tires are damaged."). Called from the wheeled vehicle, wheeled_6 and wheeled_8
+;   blocks above (pierce, break, repair). Only chassis "wheel" (cars, trucks, armoured cars, half-tracks); towed guns
+;   keep the old wheel rules.
+; Tyre class from a def tag: robz_tyre_combat (combat or bullet-resistant tyres, 39 defs), robz_tyre_solid (solid tyres,
+;   no def yet), no tag = pneumatic tyre. Figures [E]:
+;   pneumatic: one hole lets it down in 5 to 19 s (flat = the wheel part broken: field repair 10 s fixes it)
+;   combat:    holes 1 and 2 do nothing, the 3rd starts a slow leak: flat in 60 to 180 s
+;   solid:     bullets never let it down (only the wear break of the wheel area, blasts and shells)
+;   a flat tyre is shredded off the rim (wheel destroyed, no field repair) after 4 checks with the vehicle over 5 km/h:
+;   pneumatic one check every 15 s (about 60 s of driving), combat every 150 s (about 10 min of driving).
+; Per wheel tags (tags, no flag names): robz_tyre_h1_<wheel> robz_tyre_h2_<wheel> (combat holes), robz_tyre_leak_<wheel>
+;   (deflating or flat), robz_tyre_r1_<wheel> r2 r3 (checks driven while flat). A field repair removes them all.
+; Alerts (notes/robz-script-alerts.md): robz_tyre_unknown_wheel, robz_tyre_two_classes, robz_tyre_tags_left.
+; =====================================================================================================================
+{"vehicle"
+	; robz_tyre_hole_w: a bullet, fragment or 20 mm hole in the tyre of wheel %wh (called with the pierce command)
+	;   wh - wheel part name, e.g. ("robz_tyre_hole_w" wh(wheelleft1))
+	(define "robz_tyre_hole_w"
+		{if not tagged "robz_tyre_leak_%wh"
+			{if tagged "robz_tyre_combat"
+				{if tagged "robz_tyre_h2_%wh"
+					{tags add "robz_tyre_leak_%wh"}
+					{delay 120 60
+						{if tagged "robz_tyre_leak_%wh"
+							{if work "%wh" 1
+								{components "%wh" break}
+								{damage_report "%wh" "Tyre flat"}
+							}
+						}
+					}
+					else tagged "robz_tyre_h1_%wh"
+					{tags add "robz_tyre_h2_%wh"}
+					else
+					{tags add "robz_tyre_h1_%wh"}
+				}
+				else not tagged "robz_tyre_solid"
+				{tags add "robz_tyre_leak_%wh"}
+				{delay 12 7
+					{if tagged "robz_tyre_leak_%wh"
+						{if work "%wh" 1
+							{components "%wh" break}
+							{damage_report "%wh" "Tyre flat"}
+						}
+					}
+				}
+			}
+		}
+	)
+	; robz_tyre_flat_w: wheel %wh just went flat (broken): start the run-flat checks
+	(define "robz_tyre_flat_w"
+		{if broken "%wh" 1
+			{if not tagged "robz_tyre_solid"
+				{tags add "robz_tyre_leak_%wh"}
+				{if tagged "robz_tyre_combat"
+					{delay_effect 150 "robz_tyre_run_%wh"}
+					else
+					{delay_effect 15 "robz_tyre_run_%wh"}
+				}
+			}
+		}
+	)
+	; robz_tyre_fixed_w: wheel %wh repaired: drop its tags
+	(define "robz_tyre_fixed_w"
+		{tags remove "robz_tyre_h1_%wh robz_tyre_h2_%wh robz_tyre_leak_%wh robz_tyre_r1_%wh robz_tyre_r2_%wh robz_tyre_r3_%wh"}
+	)
+	; robz_tyre_run_w: one run-flat check of wheel %wh (timer, no hit context: the wheel is named)
+	(define "robz_tyre_run_w"
+		{on "robz_tyre_run_%wh"
+			{if broken "%wh" 1
+				{if velocity 5
+					{if tagged "robz_tyre_r3_%wh"
+						{components "%wh" destroy}
+						{damage_report "%wh" "Flat tyre shredded"}
+						else tagged "robz_tyre_r2_%wh"
+						{tags add "robz_tyre_r3_%wh"}
+						else tagged "robz_tyre_r1_%wh"
+						{tags add "robz_tyre_r2_%wh"}
+						else
+						{tags add "robz_tyre_r1_%wh"}
+					}
+				}
+				{if broken "%wh" 1
+					{if tagged "robz_tyre_combat"
+						{delay_effect 150 "robz_tyre_run_%wh"}
+						else
+						{delay_effect 15 "robz_tyre_run_%wh"}
+					}
+				}
+				else work "%wh" 1
+				; ALERT robz_tyre_tags_left (notes/robz-script-alerts.md): one test per stale check
+				{if tagged "robz_tyre_r1_%wh"
+					{con "ROBZ-ALERT robz_tyre_tags_left: wheel %wh works again but still has run-flat tags (repair event missed), car.inc vehicle robz_tyre_run"}
+				}
+			}
+		}
+	)
+
+	{on "robz_tyre_hole"
+		{if chassis "wheel"
+			; ALERT robz_tyre_two_classes (notes/robz-script-alerts.md): a def with both tyre class tags; combat wins
+			{if tagged "robz_tyre_combat"
+				{if tagged "robz_tyre_solid"
+					{con "ROBZ-ALERT robz_tyre_two_classes: tags robz_tyre_combat and robz_tyre_solid on one vehicle, combat used, car.inc vehicle robz_tyre_hole"}
+				}
+			}
+			{if component "wheelleft1"
+				("robz_tyre_hole_w" wh(wheelleft1))
+			else component "wheelright1"
+				("robz_tyre_hole_w" wh(wheelright1))
+			else component "wheelleft2"
+				("robz_tyre_hole_w" wh(wheelleft2))
+			else component "wheelright2"
+				("robz_tyre_hole_w" wh(wheelright2))
+			else component "wheelleft3"
+				("robz_tyre_hole_w" wh(wheelleft3))
+			else component "wheelright3"
+				("robz_tyre_hole_w" wh(wheelright3))
+			else component "wheelleft4"
+				("robz_tyre_hole_w" wh(wheelleft4))
+			else component "wheelright4"
+				("robz_tyre_hole_w" wh(wheelright4))
+			else component "wheelleft"
+				("robz_tyre_hole_w" wh(wheelleft))
+			else component "wheelright"
+				("robz_tyre_hole_w" wh(wheelright))
+			else component "wheelleft1_volume"
+				("robz_tyre_hole_w" wh(wheelleft1_volume))
+			else component "wheelright1_volume"
+				("robz_tyre_hole_w" wh(wheelright1_volume))
+			else component "wheel1"
+				("robz_tyre_hole_w" wh(wheel1))
+			else component "wheel2"
+				("robz_tyre_hole_w" wh(wheel2))
+			else component "wheel3"
+				("robz_tyre_hole_w" wh(wheel3))
+			else
+			; ALERT robz_tyre_unknown_wheel (notes/robz-script-alerts.md): a wheel part not in the list above
+			{con "ROBZ-ALERT robz_tyre_unknown_wheel: a wheel part (or a wheel volume without a part) not in the tyre list, car.inc vehicle robz_tyre_hole"}
+			}
+		}
+	}
+	{on "robz_tyre_flat"
+		{if chassis "wheel"
+			{if component "wheelleft1"
+				("robz_tyre_flat_w" wh(wheelleft1))
+			else component "wheelright1"
+				("robz_tyre_flat_w" wh(wheelright1))
+			else component "wheelleft2"
+				("robz_tyre_flat_w" wh(wheelleft2))
+			else component "wheelright2"
+				("robz_tyre_flat_w" wh(wheelright2))
+			else component "wheelleft3"
+				("robz_tyre_flat_w" wh(wheelleft3))
+			else component "wheelright3"
+				("robz_tyre_flat_w" wh(wheelright3))
+			else component "wheelleft4"
+				("robz_tyre_flat_w" wh(wheelleft4))
+			else component "wheelright4"
+				("robz_tyre_flat_w" wh(wheelright4))
+			else component "wheelleft"
+				("robz_tyre_flat_w" wh(wheelleft))
+			else component "wheelright"
+				("robz_tyre_flat_w" wh(wheelright))
+			else component "wheelleft1_volume"
+				("robz_tyre_flat_w" wh(wheelleft1_volume))
+			else component "wheelright1_volume"
+				("robz_tyre_flat_w" wh(wheelright1_volume))
+			else component "wheel1"
+				("robz_tyre_flat_w" wh(wheel1))
+			else component "wheel2"
+				("robz_tyre_flat_w" wh(wheel2))
+			else component "wheel3"
+				("robz_tyre_flat_w" wh(wheel3))
+			else
+			; ALERT robz_tyre_unknown_wheel (notes/robz-script-alerts.md): a wheel part not in the list above
+			{con "ROBZ-ALERT robz_tyre_unknown_wheel: a wheel part (or a wheel volume without a part) not in the tyre list, car.inc vehicle robz_tyre_flat"}
+			}
+		}
+	}
+	{on "robz_tyre_fixed"
+		{if chassis "wheel"
+			{if component "wheelleft1"
+				("robz_tyre_fixed_w" wh(wheelleft1))
+			else component "wheelright1"
+				("robz_tyre_fixed_w" wh(wheelright1))
+			else component "wheelleft2"
+				("robz_tyre_fixed_w" wh(wheelleft2))
+			else component "wheelright2"
+				("robz_tyre_fixed_w" wh(wheelright2))
+			else component "wheelleft3"
+				("robz_tyre_fixed_w" wh(wheelleft3))
+			else component "wheelright3"
+				("robz_tyre_fixed_w" wh(wheelright3))
+			else component "wheelleft4"
+				("robz_tyre_fixed_w" wh(wheelleft4))
+			else component "wheelright4"
+				("robz_tyre_fixed_w" wh(wheelright4))
+			else component "wheelleft"
+				("robz_tyre_fixed_w" wh(wheelleft))
+			else component "wheelright"
+				("robz_tyre_fixed_w" wh(wheelright))
+			else component "wheelleft1_volume"
+				("robz_tyre_fixed_w" wh(wheelleft1_volume))
+			else component "wheelright1_volume"
+				("robz_tyre_fixed_w" wh(wheelright1_volume))
+			else component "wheel1"
+				("robz_tyre_fixed_w" wh(wheel1))
+			else component "wheel2"
+				("robz_tyre_fixed_w" wh(wheel2))
+			else component "wheel3"
+				("robz_tyre_fixed_w" wh(wheel3))
+			else
+			; ALERT robz_tyre_unknown_wheel (notes/robz-script-alerts.md): a wheel part not in the list above
+			{con "ROBZ-ALERT robz_tyre_unknown_wheel: a wheel part (or a wheel volume without a part) not in the tyre list, car.inc vehicle robz_tyre_fixed"}
+			}
+		}
+	}
+	("robz_tyre_run_w" wh(wheelleft1))
+	("robz_tyre_run_w" wh(wheelright1))
+	("robz_tyre_run_w" wh(wheelleft2))
+	("robz_tyre_run_w" wh(wheelright2))
+	("robz_tyre_run_w" wh(wheelleft3))
+	("robz_tyre_run_w" wh(wheelright3))
+	("robz_tyre_run_w" wh(wheelleft4))
+	("robz_tyre_run_w" wh(wheelright4))
+	("robz_tyre_run_w" wh(wheelleft))
+	("robz_tyre_run_w" wh(wheelright))
+	("robz_tyre_run_w" wh(wheelleft1_volume))
+	("robz_tyre_run_w" wh(wheelright1_volume))
+	("robz_tyre_run_w" wh(wheel1))
+	("robz_tyre_run_w" wh(wheel2))
+	("robz_tyre_run_w" wh(wheel3))
 }

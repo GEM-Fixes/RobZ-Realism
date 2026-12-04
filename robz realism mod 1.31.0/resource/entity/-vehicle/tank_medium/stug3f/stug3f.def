@@ -50,7 +50,8 @@
 	("armor_spa_light" armor(0 0 0 0))	; was armor(50 30 30 17)
 	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 25/25/25/25
 	{volume "gun" {thickness 33}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 33 = 75mm_stuk40_l43 mean wall 47.3 (hv scale, measured) x 0.7 [E], was 25/25/25/25/25/25
-	{volume "gunrot" {thickness 7}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gunrot 7 cradle/mount (119.2: cradles at 7), was 25/25/25/25/25/25
+	; 2026-12-03 (owner 122.1 "whatever is more ccurate"): gunrot is the barrel root and recoil sleeve on the barrel line just in front of the mantlet (about 146 mm across) [I]: the barrel root figure 47, 75mm_stuk40 measured mean wall 47.3; was 7 (cradle figure)
+	{volume "gunrot" {thickness 47}}	; earlier: 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gunrot 7 cradle/mount (119.2: cradles at 7), was 25/25/25/25/25/25
 	("armor_mantlet" t(50))
 	; 2026-11-30 (owner: "yes begin doing it"; "move the mantlet to gun group , remove it from the spalling"): the mantlet has a
 	;   plate behind it (body2 sloped front roof 24 rays, body3 11 rays, 35 of 35; model ray check

@@ -44,7 +44,8 @@
 	("armor_light" turret(0 0 0 0) body(13 13 13 10))
 	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 15/15/15/15
 	{volume "gun" {thickness 23}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 23 = 45mm_20k mean wall 33.3 (small scale, measured) x 0.7 [E], was 15/15/15/15/15/15
-	{volume "gun_rot" {thickness 7}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_rot 7 cradle/mount (119.2: cradles at 7), was 15/15/15/15/15/15
+	; 2026-12-03 (owner 122.1 "whatever is more ccurate"): gun_rot is the gun mount at the turret front behind the barrel start (about 23 x 23 cm, 11 cm deep): the mantlet figure 13, the def armor_mantlet t(13), BT-5 turret 13 mm; was 7 (cradle figure)
+	{volume "gun_rot" {thickness 13}}	; earlier: 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_rot 7 cradle/mount (119.2: cradles at 7), was 15/15/15/15/15/15
 	{volume "gun_breech" {thickness 15}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 15/15/15/15/15/15 (reading unchanged)
 	("armor_mantlet" t(13))
 	("armor_engine"  t(13))

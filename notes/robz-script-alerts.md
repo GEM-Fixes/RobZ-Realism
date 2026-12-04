@@ -435,3 +435,14 @@ Known: in multiplayer the vertical_drive part may not exist; then the first aler
 |                                |                                           | body                               |
 | robz_stand_link_twice          | cannon.inc, bullet_hit and do_armor_break | link1 torn a second time after a   |
 |                                |                                           | leg (run-time tag stand_link_torn) |
+
+## Tyre script, wave 23 (main mod, set/interaction_entity/car.inc, 2026-12-03)
+
+| alert                    | where                                   | means                                    |
+|--------------------------|-----------------------------------------|------------------------------------------|
+| robz_tyre_unknown_wheel  | vehicle block, hole / flat / fixed      | a wheel part, or a wheel volume with no  |
+|                          | dispatchers, else branch                | part, is not in the 15-name list         |
+| robz_tyre_two_classes    | vehicle block, robz_tyre_hole           | a vehicle carries the combat and the     |
+|                          |                                         | solid tyre tag; combat is used           |
+| robz_tyre_tags_left      | vehicle block, robz_tyre_run_<wheel>    | a wheel works again but its run-flat     |
+|                          |                                         | tags are still set (repair event missed) |

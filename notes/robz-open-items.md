@@ -5535,6 +5535,31 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                     changed yet: waits for the owner go-ahead (about 27 defs, one line each).
                   - 129.2: type_89 keeps 0.5 [M]; the shared 155 GPF model is a stand in. Closed.
                   - 129.3: Type 91, Type 96, type4_200mm stay as set. Closed.
+            RESULT tyres, wave 23 second round, 122.1 and 122.2 (checked 22:54; 49 files, +640 -71 lines,
+                  CRLF, braces balance, no apostrophes; ialint same before and after; not run [T]).
+                  Records E:/arsenal-tmp/wave23/tyres.records.md, originals tyres/orig/.
+                  - car.inc tyre script (wheeled, wheeled_6, wheeled_8 + new vehicle block). A bullet,
+                    fragment or 20 mm pass = a hole; other shells tear the wheel off as before.
+                    Ordinary tyre: 1 hole, flat after 5-19 s, shredded after about 60 s of driving
+                    over 5 km/h. Combat tyre (tag robz_tyre_combat, 39 defs): flat on the 3rd hole
+                    after 60-180 s, shredded after about 10 min. Solid (tag robz_tyre_solid, on no
+                    def yet): never. Flat = broken (field repair); shredded = destroyed. All [E].
+                  - Movement: 4 wheels 1 down slower, 2 stop; 6 wheels 2 / 3; 8 wheels 3 / 5;
+                    half-track any tyre down slower. Slower = movement_limit slow.
+                  - Combat tyre pierce durability 96 -> 240 (about 120 hits, was 48).
+                  - Cradles 122.1: elefant, elefant_ger2 gun_rot1 7 -> 123.3 [G] (mantlet collar);
+                    stug3f, stug3f_8 gunrot 7 -> 47 [I] (barrel root); bt5 gun_rot 7 -> 13.
+                  - The 25 defs the old reader skipped: np_m15a1 gun 0 -> 19; np_t15 gun 10 -> 24;
+                    np_t19 gun 10 -> 34; np_t48 x3 gun -> 29; np_sdkfz251_10 x2 gun 0 -> 19;
+                    np_sdkfz251_9 gun 10 -> 24 [E]; type93scout gun 10 -> 6; gun_rot 7 on the
+                    np_t ones. All wheels on the 25 read as intended. Risk from N-92 closed.
+                  - Alerts: robz_tyre_unknown_wheel, robz_tyre_two_classes, robz_tyre_tags_left.
+                  - Open: reverse on a flat runs at the class slow speed (engine cap, no data fix);
+                    15 six-wheel trucks run the 4-wheel rule and Csaba 39M the 8-wheel rule (props);
+                    wheel_teared never reset (old); mover tag on wheels may stop a car on 1 flat
+                    [T]; moto chassis unverified [T].
+                  - Tests: jeep tyre flat under 20 s, second flat stops, repair restores; shred
+                    after 1 min; M8 third hole; half-track front flat; no ROBZ-ALERT in the log.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat
