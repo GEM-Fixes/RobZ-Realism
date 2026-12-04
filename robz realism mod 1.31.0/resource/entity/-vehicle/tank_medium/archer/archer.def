@@ -201,6 +201,21 @@
 		{speed {Normal 32} {Fast 32}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 29} {Slow 29}}
 	}
 
+	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst), job otmedium:
+	;   open fighting compartment: hull top body3 holed under hole_ot_hull, which spans the hull from the floor up into
+	;   the superstructure hole hole_bod1 (driver seat included: he sat in the open compartment). Tags per contract.md.
+	{volume "body4" {tags "op_bay"}}
+	{volume "body3" {able {holed}}}
+	("vol_body_hole_only" name(hole_ot_hull))
+	{volume "inbody" {tags "op_in"}}
+	{volume "inbody1" {tags "op_in"}}
+	{volume "inventory" {tags "op_in"}}
+	{volume "inventory1" {tags "op_in"}}
+	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst), job otmedium:
+	;   hole_ot_bay = hole over the whole open superstructure body4 (the old hole_bod1 left the rear slope closed);
+	;   ot_floor = interior floor box on the hull floor (op_in).
+	("vol_body_hole_only" name(hole_ot_bay))
+	{volume "ot_floor" {able clear {bullet} {blast} {NoWoundDecal}} {tags "op_in"} {thickness 2}}
 	{Extension "archer.mdl"}
 	{bone "gun_rot"
 		{speed 0.001}

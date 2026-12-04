@@ -6701,6 +6701,35 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   7/2 cab rear) [I]; older leaks unchanged (234/3 and 234/4 body3, sdkfz8
                   body2/3/4); np 250/10 driver has no roof in the model; np 250/1 rear MG gunner
                   stands just outside the bay. New floor boxes are bullet-only, thickness 1.
+            N-144 RESULT 03:50 2026-12-04 open-top build, job otmedium (tank_medium, 17 models, 28 defs):
+                  50 files (25 def / body includes, 14 mdl, 1 base copy crusaderaa1/crusader_40mm.mdl,
+                  10 new binary .vol hole shapes), checked and committed. [T] not run in the game.
+                  Records: E:/arsenal-tmp/wave23/otmedium.records.md.
+                  "opened" added to m19 and welberwind. 15 new hole volumes (hole_ot_tur x8,
+                  hole_ot_ring x5, archer hole_ot_hull and hole_ot_bay); 14 volumes made holed on
+                  9 models; catch box ot_holed on the Crusader AA Mk I; the 0.1 mm or 20 mm tops
+                  opened on m9053, m36b1, crusaderaa2 and the achilles / m10 / m36 ring plate.
+                  Holes are boxes or shrunk copies of the holed volume: 0 wall faces inside a hole.
+                  8 new floor boxes ot_floor tagged op_in (archer, hummel, nashorn, m12gmc,
+                  sdkfz138_1, m7, m19, m9053).
+                  Seat bones: loader "charger" link bone on achilles, m10, m36 (7 defs); Ostwind
+                  rider bones seat01-04 copied from pz4h.mdl (same mod).
+                  Ray test, 55 open seat columns: falling round counts as inside on 44 (was 0);
+                  dropped grenade caught on 48. 9 columns stay outside (under a sloped turret wall,
+                  m36b1 counterweight, m7 MG ring, turret rear over the engine box). M7 driver
+                  left under the 0.1 mm top (not sure he sat in the open).
+                  No bone, left inactive: m36b1 loader, m19 commander, both Crusader AA commanders
+                  (now with job otbones, see N-145). m149 taken as Semovente 149/40: crew served
+                  on the ground, no bay to hole [I]. m9053: rear gun platform open, front closed.
+                  Confirmed by this job: hits on op_bay top faces inside a hole are dropped by the
+                  engine, so the shell path of the inside burst rests on op_in volumes only.
+            N-145 OWNER  03:50 2026-12-04 two answers on the open-top build:
+                  Mesh-screened turrets (222, 223, 234/1 both, 250/9), holes or not: "no but blast
+                  hits and fire to it should approximate the effect internally from the impact
+                  there". Job otmesh running: no hole; burst or fire bottle on the mesh top counts
+                  as inside.
+                  Seats with no bone: "Add bones for the models missing them". Job otbones running
+                  (all open vehicles except the five mesh turrets, which otmesh does).
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat

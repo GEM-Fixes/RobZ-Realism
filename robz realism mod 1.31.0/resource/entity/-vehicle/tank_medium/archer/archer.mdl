@@ -577,3 +577,24 @@
 	{Bone "engine"}
 	{Position 1.0	3.0	0.0}
 }
+; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst), job otmedium: hole through the hull top (body3) from the hull floor up into the open superstructure hole (hole_bod1)
+;   polyhedron hole_ot_hull.vol = volume body3 shrunk to 0.97 in x and y about its centre, z 0.48..1.25 m (walls stay outside, checked)
+{Volume "hole_ot_hull"
+	{Polyhedron "hole_ot_hull.vol"}
+	{Bone "body"}
+	{Position 0.0	0.0	0.0}
+}
+; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst), job otmedium: hole over the whole open superstructure (shrunk copy of body4), so the rear slope over the driver is open too
+;   polyhedron hole_ot_bay.vol = volume body4 shrunk to 0.96 in x and y about its centre, z 1.17..2.25 m (walls stay outside, checked)
+{Volume "hole_ot_bay"
+	{Polyhedron "hole_ot_bay.vol"}
+	{Bone "body"}
+	{Position 0.0	0.0	0.0}
+}
+; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst), job otmedium: interior floor box on the compartment floor (op_in: a round landing on the floor bursts inside)
+;   world box x -2.26..0.10 y -0.72..0.68 z 0.62..0.66 m, sized from this model own volumes (walls stay outside, checked)
+{Volume "ot_floor"
+	{Box 47.2 0.8 28}
+	{Bone "body"}
+	{Position 23.181	-6.209	1.207}
+}

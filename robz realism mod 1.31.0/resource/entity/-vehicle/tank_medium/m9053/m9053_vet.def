@@ -116,6 +116,12 @@
 		}
 		{speed {Normal 25} {Fast 25}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 29} {Slow 29}}
 	}
+	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst), job otmedium:
+	;   open gun platform: the shield volume (turret, 0.1 mm top over the gun crew) holed under hole_ot_tur; ot_floor =
+	;   interior floor box on the platform (op_in). Tag op_bay per contract.md.
+	{volume "turret" {able {holed}} {tags "op_bay"}}
+	("vol_turret_hole_only" name(hole_ot_tur))
+	{volume "ot_floor" {able clear {bullet} {blast} {NoWoundDecal}} {tags "op_in"} {thickness 2}}
 	{Extension "m9053.mdl"}
 	{bone "turret"
 		{speed 0.0041}

@@ -630,3 +630,17 @@
 	{Bone "engine"}
 	{Position 5.0	0.0	4.0}
 }
+; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst), job otmedium: hole over the open twin 40 mm turret, bottom just under the turret floor top (turret1 1.86 m)
+;   world box x -2.15..-0.51 y -0.85..0.87 z 1.80..2.95 m, sized from this model own volumes (walls stay outside, checked)
+{Volume "hole_ot_tur"
+	{Box 32.8 34.4 23}
+	{Bone "turret"}
+	{Position -0.394	0.129	19.027}
+}
+; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst), job otmedium: interior floor box on the open turret floor (op_in: a round landing on the floor bursts inside)
+;   world box x -2.00..-0.56 y -0.68..0.68 z 1.87..1.91 m, sized from this model own volumes (walls stay outside, checked)
+{Volume "ot_floor"
+	{Box 28.8 27.2 0.8}
+	{Bone "turret"}
+	{Position 0.606	0.329	9.327}
+}

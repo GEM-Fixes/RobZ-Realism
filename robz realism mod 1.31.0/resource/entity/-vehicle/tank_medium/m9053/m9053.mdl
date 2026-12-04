@@ -656,3 +656,17 @@
         0.0000 0.0000 0.0000
     }
 }
+; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst), job otmedium: hole over the open gun platform behind the shield (turret volume, 0.1 mm top)
+;   world box x -2.68..-1.75 y -0.87..0.93 z 1.22..2.45 m, sized from this model own volumes (walls stay outside, checked)
+{Volume "hole_ot_tur"
+	{Box 18.6 36 24.6}
+	{Bone "turret"}
+	{Position -4.419	0.353	15.623}
+}
+; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst), job otmedium: interior floor box on the gun platform (op_in: a round landing on the platform bursts inside)
+;   world box x -2.67..-1.79 y -0.83..0.89 z 1.20..1.24 m, sized from this model own volumes (walls stay outside, checked)
+{Volume "ot_floor"
+	{Box 17.6 34.4 0.8}
+	{Bone "turret"}
+	{Position -4.719	0.353	3.323}
+}

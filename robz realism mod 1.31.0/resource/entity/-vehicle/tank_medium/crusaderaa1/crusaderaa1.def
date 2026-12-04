@@ -209,6 +209,14 @@
 	}
 
 
+	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst), job otmedium:
+	;   open Bofors mount: the shields are separate plates, so ot_holed is a contact-only holed catch box inside them
+	;   and hole_ot_tur the hole over it, down through the hull top (body1, holed) to the crew box. Tags op_in.
+	{volume "ot_holed" {able clear {contact} {holed}}}
+	{volume "body1" {able {holed}}}
+	("vol_turret_hole_only" name(hole_ot_tur))
+	{volume "crew" {tags "op_in"}}
+	{volume "inventory" {tags "op_in"}}
 	{Extension "crusader_40mm.mdl"}
 	{bone "turret"
 		{speed 0.004}

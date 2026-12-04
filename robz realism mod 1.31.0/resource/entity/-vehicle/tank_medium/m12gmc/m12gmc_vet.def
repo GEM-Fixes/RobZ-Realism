@@ -202,6 +202,13 @@
 		{speed {Normal 39} {Fast 39}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 22} {Slow 22}}
 		{DisableMoveWhileFiring}
 	}
+	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst), job otmedium:
+	;   open gun platform already caught (body3 holed + hole_bod, grenade rests on the platform floor box sticky). Tags.
+	{volume "inventory" {tags "op_in"}}
+	{volume "inventory1" {tags "op_in"}}
+	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst), job otmedium:
+	;   ot_floor = interior floor box on the platform floor (op_in), at the sticky box.
+	{volume "ot_floor" {able clear {bullet} {blast} {NoWoundDecal}} {tags "op_in"} {thickness 2}}
 	{Extension "m12_gmc.mdl"}
 
 	{bone "mantlet"

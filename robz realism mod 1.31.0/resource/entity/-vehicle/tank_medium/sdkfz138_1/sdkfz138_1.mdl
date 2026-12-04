@@ -544,3 +544,10 @@
 		-0.779102	-31.5576	-0.474613
 	}
 }
+; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst), job otmedium: interior floor box on the compartment floor (op_in: a round landing on the floor bursts inside)
+;   world box x -2.42..-0.58 y -0.94..0.94 z 0.96..1.00 m, sized from this model own volumes (walls stay outside, checked)
+{Volume "ot_floor"
+	{Box 36.8 37.6 0.8}
+	{Bone "body"}
+	{Position -23.103	0.812	-6.001}
+}

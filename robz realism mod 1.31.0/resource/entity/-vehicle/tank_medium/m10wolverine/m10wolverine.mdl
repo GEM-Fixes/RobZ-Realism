@@ -753,3 +753,17 @@
 	{Bone "engine"}
 	{Position -2.0	0.0	-4.0}
 }
+; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst), job otmedium: hole over the whole open turret (shrunk copy of the turret volume), down past the turret ring
+;   polyhedron hole_ot_tur.vol = volume turret shrunk to 0.88 in x and y about its centre, z 1.75..2.62 m (walls stay outside, checked)
+{Volume "hole_ot_tur"
+	{Polyhedron "hole_ot_tur.vol"}
+	{Bone "turret"}
+	{Position 0.0	0.0	0.0}
+}
+; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst), job otmedium: hole through the turret ring plate (body4) and the hull top (body2) under the open turret
+;   polyhedron hole_ot_ring.vol = volume body4 shrunk to 0.91 in x and y about its centre, z 1.30..1.86 m (walls stay outside, checked)
+{Volume "hole_ot_ring"
+	{Polyhedron "hole_ot_ring.vol"}
+	{Bone "body"}
+	{Position 0.0	0.0	0.0}
+}

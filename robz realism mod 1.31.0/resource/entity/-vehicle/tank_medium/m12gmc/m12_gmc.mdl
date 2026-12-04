@@ -625,3 +625,10 @@
 	{Bone "wheelsr"}
 	{Position 45.6384	-20.9526	-8.66773}
 }
+; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst), job otmedium: interior floor box on the compartment floor (op_in: a round landing on the floor bursts inside)
+;   world box x -2.56..-0.82 y -0.74..0.78 z 0.99..1.03 m, sized from this model own volumes (walls stay outside, checked)
+{Volume "ot_floor"
+	{Box 34.8 30.4 0.8}
+	{Bone "body"}
+	{Position -29.849	0.012	-0.656}
+}

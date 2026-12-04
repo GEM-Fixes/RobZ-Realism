@@ -182,6 +182,15 @@
 		}
 	}
 
+	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst), job otmedium:
+	;   open turret over a closed hull: turret1 (open turret body, 0.1 mm top) holed under hole_ot_tur; hull top body1
+	;   holed in the turret ring under hole_ot_ring. Tags op_bay / op_in per contract.md. No charger bone in the model.
+	{volume "turret1" {able {holed}} {tags "op_bay"}}
+	{volume "body1" {able {holed}}}
+	("vol_turret_hole_only" name(hole_ot_tur))
+	("vol_body_hole_only" name(hole_ot_ring))
+	{volume "crew" {tags "op_in"}}
+	{volume "inventory" {tags "op_in"}}
 	{Extension "m36b1.mdl"}
 
 	{mass 31800}

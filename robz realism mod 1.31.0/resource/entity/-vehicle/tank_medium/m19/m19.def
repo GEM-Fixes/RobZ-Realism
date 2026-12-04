@@ -2,7 +2,8 @@
 {game_entity
 	(include "/properties/tank.ext")
 	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l3w3.ebm") sx(0.319) sy(0.5325) ox(4.2))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 5.47 x 2.98 m [I] from the model, box 6.71 x 4.02 m, class l3w3, centre 0.21 m fore; was (include "/properties/selection/vehicle.inc" scale(1.2))
-	{props "medium" "turret_rotator" "flak" "turret" "vision_vehicle_medium" "muzzle_zenite"}
+	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst), job otmedium: props "opened" added (open-topped turret: contract.md 1). Was: the same props without "opened"
+	{props "medium" "turret_rotator" "flak" "turret" "vision_vehicle_medium" "muzzle_zenite" "opened"}
 
 	{extender "enumerator"}
 
@@ -181,6 +182,12 @@
 		{speed {Normal 56} {Fast 56}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 27} {Slow 27}}
 	}
 
+	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst), job otmedium:
+	;   open-topped turret: turret floor slab turret1 holed under hole_ot_tur; ot_floor = interior floor box on the
+	;   turret floor (op_in). Tag op_bay per contract.md.
+	{volume "turret1" {able {holed}} {tags "op_bay"}}
+	("vol_turret_hole_only" name(hole_ot_tur))
+	{volume "ot_floor" {able clear {bullet} {blast} {NoWoundDecal}} {tags "op_in"} {thickness 2}}
 	{Extension "m19.mdl"}
 
 	{bone "turret"

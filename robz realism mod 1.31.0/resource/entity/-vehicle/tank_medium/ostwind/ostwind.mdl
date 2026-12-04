@@ -39,7 +39,37 @@
 			}
 			{Position -0.219418	0	21.713}
 			{VolumeView "body.ply"}
-			{bone "detail1"
+			; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst), job otmedium: rider seat bones seat01-04 the def links to
+			;   (seat_human bone(seat01..04)) were missing; copied from pz4h.mdl (same Pz IV hull and body bone, same animations)
+			{bone "seat01"
+				{Matrix34
+					-0.622568	0.7304	0.280937
+					-0.765959	-0.642302	-0.0274945
+					0.160364	-0.232303	0.959332
+					-45.1762	21.5709	4.82527
+				}
+			}			{bone "seat02"
+				{Matrix34
+					-1	0	0
+					0	-1	0
+					0	0	1
+					-47.3278	5.28983	3.67257
+				}
+			}			{bone "seat03"
+				{Matrix34
+					0.00742229	-0.959698	0.280937
+					0.999622	-0.000317528	-0.0274945
+					0.0264756	0.281035	0.959332
+					-37.0227	-22.2545	4.82527
+				}
+			}			{bone "seat04"
+				{Matrix34
+					-1	0	0
+					0	-1	0
+					0	0	1
+					-47.3278	-9.90643	4.0356
+				}
+			}			{bone "detail1"
 				{parameters "ID=body;"}
 				{Position 43.3634	-23.03	4.18445}
 				{VolumeView "detail1.ply"}

@@ -181,6 +181,14 @@
 		{speed {Normal 42} {Fast 42}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 24} {Slow 24}}
 		{DisableMoveWhileFiring}
 	}
+	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst), job otmedium:
+	;   open compartment already holed (body3 + hole_bod); tags op_bay / op_in per contract.md.
+	{volume "body3" {tags "op_bay"}}
+	{volume "inventory" {tags "op_in"}}
+	{volume "inventory1" {tags "op_in"}}
+	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst), job otmedium:
+	;   ot_floor = interior floor box on the compartment floor (op_in), over the hull top body2.
+	{volume "ot_floor" {able clear {bullet} {blast} {NoWoundDecal}} {tags "op_in"} {thickness 2}}
 	{Extension "Hummel.mdl"}
 
 	{bone "gun_rot1"

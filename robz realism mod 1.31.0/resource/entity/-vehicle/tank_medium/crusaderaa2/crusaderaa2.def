@@ -189,6 +189,15 @@
 		{speed {Normal 43} {Fast 43}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 34} {Slow 34}}
 	}
 
+	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst), job otmedium:
+	;   open-topped turret: turret holed under hole_ot_tur; hull top body1 holed under hole_ot_ring (under the turret)
+	;   down to the crew box. Tags op_bay / op_in per contract.md.
+	{volume "turret" {able {holed}} {tags "op_bay"}}
+	{volume "body1" {able {holed}}}
+	("vol_turret_hole_only" name(hole_ot_tur))
+	("vol_body_hole_only" name(hole_ot_ring))
+	{volume "crew" {tags "op_in"}}
+	{volume "inventory" {tags "op_in"}}
 	{Extension "crusaderaa.mdl"}
 	{bone "turret"
 		{speed 0.004}

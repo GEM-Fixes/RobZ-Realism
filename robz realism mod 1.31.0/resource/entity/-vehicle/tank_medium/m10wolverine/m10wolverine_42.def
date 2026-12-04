@@ -254,6 +254,21 @@
 		{speed {Normal 48} {Fast 48}}	; 2026-12-04 speedset (owner: "M10 and achilles 48"): one top speed; was {speed {Normal 34} {Slow 34}}
 		{DisableMoveWhileFiring}
 	}
+	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst), job otmedium:
+	;   open turret over a closed hull: turret holed (already) with hole_ot_tur over the whole open top; turret ring
+	;   plate body4 and hull top body2 holed under hole_ot_ring, so the turret crew have no plate above them; the
+	;   loader (place charger) gets his link bone "charger" (open turret). Tags op_bay / op_in per contract.md.
+	{volume "turret" {tags "op_bay"}}
+	{volume "body4" {able {holed}} {tags "op_bay"}}
+	{volume "body2" {able {holed}}}
+	("vol_turret_hole_only" name(hole_ot_tur))
+	("vol_body_hole_only" name(hole_ot_ring))
+	{volume "inturret" {tags "op_in"}}
+	{volume "inbody" {tags "op_in"}}
+	{volume "inventory" {tags "op_in"}}
+	{volume "inventory1" {tags "op_in"}}
+	("crew_human_visible" place(charger) door1(emit1) door2(emit2) visor(main))
+	{placer {place "charger" {openForCrush 0}}}
 	{Extension "m10wolverine.mdl"}
 	{bone "turret_mgun"
 		{limits -22 38}

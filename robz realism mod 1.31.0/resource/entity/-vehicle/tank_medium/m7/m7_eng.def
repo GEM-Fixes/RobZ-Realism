@@ -227,6 +227,15 @@
 		{DisableMoveWhileFiring}
 	}
 
+	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst), job otmedium:
+	;   open compartment already holed (body3-6 + hole_bod); tags op_bay on the upper walls whose 0.1 mm top is the open
+	;   roof, op_in on the ammunition box in the compartment, per contract.md.
+	{volume "body5" {tags "op_bay"}}
+	{volume "body6" {tags "op_bay"}}
+	{volume "inventory" {tags "op_in"}}
+	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst), job otmedium:
+	;   ot_floor = interior floor box on the compartment floor (op_in), over the hull top body1.
+	{volume "ot_floor" {able clear {bullet} {blast} {NoWoundDecal}} {tags "op_in"} {thickness 2}}
 	{Extension "M7.mdl"}
 
 	{bone "foresight1"
