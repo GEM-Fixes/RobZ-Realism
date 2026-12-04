@@ -5446,6 +5446,24 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                     facts for the trench script against the wear system.
                   - gui: crate wreck pictures for the ammo boxes; recon style map previews, batch,
                     applied through the GUI.
+            N-92  OWNER 22:30 2026-12-03: "There is a bug within the engine code to where vehicles with
+                  damaged wheels go super fast in reverse. What is the cause of this" and "Fix set 126
+                  and 127".
+                  - Cause [V code], game/entity/eChassisVehicle.cpp:1088-1094 (UpdateThrottle): the
+                    normal cap is min(mass ratio, gear ratio) x max speed, so reverse is held by the
+                    rear gear (car.ext RearGears 0.35). On a wheeled chassis (state flag 2, set in
+                    eChassisWheel.cpp:45) with a movement limit below fast (m_crewMode < 2) the cap is
+                    replaced by m_walkSpeed (slow 0.45 x max, normal 0.67 x max, :550-552) and the
+                    lower bound is minus that same cap. The gear ratio is dropped, so reverse may reach
+                    0.45 or 0.67 x max instead of 0.35, at start acceleration / 0.35 (:1073).
+                  - Trigger in the mod: car.inc check_work_mover sets movement_limit normal on one
+                    broken wheel and slow on two. Tracked vehicles are not affected (flag 2 cleared).
+                  - Engine fix (idea only, no engine work for RobZ now): cap = min(gear speed, walk
+                    speed) on :1090. Data side: the tyres job was told and looks for a route that
+                    holds in reverse.
+                  - Set 126 job gunwheels started: gun carriage wheels by wheel type.
+                  - Set 127 job sweepfix started: def copies for the out of line base-game objects,
+                    wall* class line.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat
