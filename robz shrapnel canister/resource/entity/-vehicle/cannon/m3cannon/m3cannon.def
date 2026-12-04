@@ -1,0 +1,93 @@
+; COPY for the sub-mod RobZ Shrapnel Canister: the main-mod file WITH the shrapnel / canister round lines (2026-12-04, owner: "batch you can split the shrapnel and canister files into their own mod").
+; Made by build/gen_copies.js from the main-mod file of the same path: do not edit here; change the main-mod file, then rerun node build/gen_copies.js.
+{game_entity
+	(include "/properties/cannon.ext")
+	{props "vehicle" "cannon" "cannon_small" "wheeled" "vision_cannon_low" "muzzle_minimum" "medium_weapons"}
+	{props "robz_gun_g1"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g1 (150 to 600 kg): 37 mm Gun M3, 414 kg [H1r], rules in robz_crash.inc
+	; --- Godny hitbox armor (ported from GodnyMod: m3cannon.def) ---
+
+	; --- end Godny hitbox armor ---
+	("armor_light")
+	{armor	; 2026-11-30 armour split (owner: "Then keep working on the armor updates"; "Assume goh is right"): per-part figures, merged by name into the armor_light areas (DMG-23); source [G] 37mm_m3.def
+		; 2026-12-03 (owner item 85.1: "use actual"): carriage and top carriage or mount keep the armor_light value (body 10, turret 7): the Gates of Hell figure is a class figure, no real figure for this part
+		; earlier: 2026-11-30 ("Then keep working on the armor updates") barrel 20 mm, [G] 37mm_m3.def gun thickness(20); was 7 (armor_light class figure)
+		{setting "gun" {thickness 19}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 19 (gun 19 = 37mm_m3 mean wall 27.3 (small scale, measured) x 0.7 [E], was 20/20/20/20/20/20)
+		{setting "shield" {thickness 4.5}}	; 2026-11-30 ("Then keep working on the armor updates") gun shield 4.5 mm, [G] 37mm_m3.def shield 4.5; was 4 (armor_light class figure)
+		{setting "wheel" {thickness 0.5}}	; 2026-11-30 ("Then keep working on the armor updates") pneumatic tyres 0.5 mm, [G] 37mm_m3.def wheel 0.5; was 10 (armor_light class figure)
+	}
+	{collider "cannon_small"}
+
+	("wheel" args "wheelright")
+	("wheel" args "wheelleft")
+
+	("crew_wheeled_gun")
+	{boarder
+		{anm "gunner"
+			{forward	{end "pose_m42_gunlayer" 10}}
+		}
+		{anm "commander"
+			{forward	{end "pose_m42_charger" 10}}
+		}
+		{anm "driver1"
+			{forward {end "cannon_pak40_pusher_left" 10}}
+		}
+		{anm "driver2"
+			{forward {end "cannon_pak40_pusher_right" 10}}
+		}
+		{anm "seat1"
+			{forward {end "pose_seat_cannon_left" 10}}
+		}
+		{anm "seat2"
+			{forward {end "pose_seat_cannon_right" 10}}
+		}
+	}
+	("us_3x_sight_no_visor1")
+	{extender "inventory"
+		{box
+			{item "bullet37 us ap" 6}
+			{item "bullet37 us fg" 4}	; was 5; 1 moved to canister, total kept (canister build 2026-11-29)
+			{item "bullet37 us canister" 1}	; canister round: towed gun, about 10 % of 11 (study 10) 2026-11-29
+		;{item "bullet37 apcr" 5}
+		}
+	}
+	{Weaponry
+
+		{place "gun"
+			{weapon "37mm_m3" filling "bullet37 us ap" 1}
+
+			{Rotate}
+			("abm_field_gun")
+		}
+	}
+	{mass 1428}
+	{armor {setting "stand" {thickness 7} {volumes "stand*"}}}	; 2026-12-03 ("get all the entities done"); owner 93.2 "old carriage": trails standl and standr 7 mm, the old carriage figure; was 0 (no area, no own value)
+	{Extension "m3cannon.mdl"}
+	(include "/properties/selection/robz_selbox_cannon_off.inc" tex("robz_selbox_l2w2.ebm") sx(0.2063) sy(0.2611) ox(-15.8))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 2.31 x 1.67 m [I] from the model, box 3.29 x 2.60 m, class l2w2, centre -0.79 m fore; was (include "/properties/selection/cannon.inc" scale(0.7))
+	{bone "basis"
+		{limits}
+	}
+	{extender "cannon"
+		{animation
+			{switch "close"}
+			{move "cannon_pak40_pusher_left" "cannon_pak40_pusher_right"}
+			{aim "cannon_m42_gunlayer" ""}
+			{fire  "Cannon_gunlayer_fire-alert" "cannon_m42_charger_fire"}
+			{reload  "" "cannon_m42_charger"}
+		}
+		{move {obstacle "close"}}
+		{attack {obstacle "open"}}
+		(mod "mp" {rotate_ik_Limit 0})
+	}
+	{Chassis "track"
+		("car_trace" fx("tracewheel05") step(0.07) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))
+		("loco_small")
+	}
+	{bone "turret"
+		{limits -28 28}
+		{speed 0.002}
+	}
+	{bone "gun_rot"
+		{speed 0.0015}
+	}
+	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: shells 37 mm)
+}

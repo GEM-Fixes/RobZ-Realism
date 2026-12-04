@@ -1,0 +1,190 @@
+; COPY for the sub-mod RobZ Shrapnel Canister: the main-mod file WITH the shrapnel / canister round lines (2026-12-04, owner: "batch you can split the shrapnel and canister files into their own mod").
+; Made by build/gen_copies.js from the main-mod file of the same path: do not edit here; change the main-mod file, then rerun node build/gen_copies.js.
+(include "/properties/robz/volumes.inc")
+{game_entity
+	(include "/properties/tank.ext")
+	(include "/properties/selection/robz_selbox_vehicle.inc" tex("robz_selbox_l3w3.ebm") sx(0.3159) sy(0.5786))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 6.01 x 2.94 m [I] from the model, box 7.29 x 3.98 m, class l3w3; was (include "/properties/selection/vehicle.inc" scale(1.2))
+	{props "medium" "turret_rotator" "vision_vehicle_high" "muzzle_medium"}
+	{tag "diesel_exhaust full_auto_mode"}
+
+	{extender "enumerator"}
+
+	("vol_body_part_component_first" name(body1))
+	("vol_body_part_component_first" name(body2))
+	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18b; "Assume goh is right"): own plates of body1 (lower hull); Gates of Hell t3476_42 (OT-34 hull = T-34/76 1942, as the mantlet line of this def); was every slot from the class area body(47 47 47 22)
+	{volume "body1"
+		{thickness 45	; base: lower hull side 45 and the lower glacis and nose (front) 45, [G] t3476_42.ext:31-32; read on front, left, right; was 47
+			{rear	40}	; lower rear plate 40, [G] t3476_42.ext:67 (engine1 rear); was 47
+			{top	0.1}	; inner top under body2 (triangles 18, 19 re-tagged from bottom, form b), not a plate, method (exit face test); was 22
+			{bottom	20}	; belly 20, [G] t3476_42.ext:34; was 22
+		}
+	}
+	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18b; "Assume goh is right"): own plates of body2 (superstructure); Gates of Hell t3476_42 (OT-34 hull = T-34/76 1942, as the mantlet line of this def); was every slot from the class area body(47 47 47 22)
+	{volume "body2"
+		{thickness 40	; base: upper hull side 40, [G] t3476_42.ext:39, and the upper rear plate 40, :67; read on rear, left, right; was 47
+			{front	45}	; glacis 45, [G] t3476_42.ext:40; was 47
+			{top	16}	; hull roof and engine deck 16, [G] t3476_42.ext:41; was 22
+			{bottom	16}	; inner floor of the superstructure 16, [G] t3476_42.ext:43; was 22
+		}
+	}
+	{Volume "Gun"
+		;	{thickness 30}	2026-12-03 (owner 2026-12-03: "get all the entities done, dont stop"): leftover own figure, hidden by the "gun" area (front 30 reads 25, top 30 reads 25, left 30 reads 25, right 30 reads 25, rear 30 reads 25, bottom 30 reads 25; eGameEntityArmor.cpp:135), now a comment; the figure read does not change
+	}
+	("vol_turret_part_component_first" name(turret1))
+	("vol_turret_part_component_first" name(turret2))
+
+	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18b; "Assume goh is right"): body area 0 so the own plates of body1 and body2 above are read (area 0 = own slot, eGameEntityArmor.cpp:135-137); turret area not changed (not part of this job); was body(47 47 47 22)
+	("armor_medium" turret(70 52 52 20) body(0 0 0 0))
+	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 25/25/25/25
+	{volume "gun" {thickness 26}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 26 = 76mm_f34 mean wall 37.4 (mv scale, measured) x 0.7 [E], was 25/25/25/25/25/25
+	{volume "gun_breech" {thickness 25}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 25/25/25/25/25/25 (reading unchanged)
+	("armor_mantlet" t(40))
+	; 2026-11-29 (owner: "fix it"; "Assume goh is right"): ot34.mdl names its mantlet "mantled", which the "mantlet*" area does not
+	;   cover (its first tag is the model name "mantled"): it read 0 on every slot. Own figure 45 on every slot (layered,
+	;   owner: "use layered plates"), [G] Gates of Hell t3476_42.ext:101-102 (mantlet 45; the flame tank t3476_43_flame.ext:101-102 the same), not cast; as the sister t34_2.def; was 0.
+	;   armor_mantlet t(40) above is left as it is: the model has no "mantlet" volume, so it covers nothing.
+	{volume "mantled"
+		{tags "mantlet"}
+		{component "mantlet"}
+		{thickness 45}
+	}
+	; 2026-11-29 (owner: "fix it"; "move the mantlet to gun group , remove it from the spalling"): mantled has a plate behind it
+	;   (turret2 front 70, 42 of 49 rays (86 %); model ray check E:/arsenal-tmp/wave8/mantletB/behind/), so it is part of the gun: the volume tag "mantlet_gun"
+	;   takes it out of the spall rows and the turret hit rows (tank.inc damage_process_bullet_hit); a pierce runs the mantlet = gun
+	;   branch only (damage_process_pierce); "-turret" drops a turret tag if one is set; was: no armour and no mantlet tag
+	{volume "mantled" {tags "-turret mantlet mantlet_gun"}}
+	; 2026-11-29 wave8 boxes last (owner: "if they can stop an he shell or affect pen keep them"): new volumes shieldl1 / shieldr1 (front fenders) and shieldl2 /
+	;   shieldr2 (rear fenders), boxes on the body bone added to ot34.mdl (same body mesh and boxes as t34-76.mdl of t34_2);
+	;   Gates of Hell t3476_42.ext:9-12 shield 5 (rolled, taken as it is); this def has no "shield" area value, so the own
+	;   slots below are read; components tagged shield as on t34_2; no bone of these names, so a cut finds no bone and does
+	;   nothing; was: no volume
+	{volume "shieldl1"	{thickness 5}}
+	{volume "shieldr1"	{thickness 5}}
+	{volume "shieldl2"	{thickness 5}}
+	{volume "shieldr2"	{thickness 5}}
+	{component "shieldl1" {tags "shield"}}
+	{component "shieldr1" {tags "shield"}}
+	{component "shieldl2" {tags "shield"}}
+	{component "shieldr2" {tags "shield"}}
+	; 2026-11-29 wave8 boxes last (owner: "if they can stop an he shell or affect pen keep them"): new volumes detail6 (right front), detail7 (right rear) and
+	;   detail2_1 (left) for the three external fuel tanks of the detail4 mesh, boxes on bone detail4 added to ot34.mdl;
+	;   Gates of Hell t3476_42.ext:13-15 shield detail3 / detail5 / detail6 5 (rolled); names as on t34_2 (no area, own
+	;   slots, on the tank.inc no-shatter list); was: no volume
+	{volume "detail6"	{thickness 5}}
+	{volume "detail7"	{thickness 5}}
+	{volume "detail2_1"	{thickness 5}}
+	("armor_engine"  t(30 47 47 22))
+	("rus_2-5x_sight")
+
+	("crew_4_human_extended")
+	{boarder
+		{anm "driver"
+			{forward	{begin	"board_t34_driver"} {end "seat_gunner_stand"} {base "open_driver"}}
+			{reverse 	{end	"emit_t34_hold"} {base "close_driver"}}
+		}
+		{anm "left"
+			{forward	{begin	"board_Is-2"} {end "seat_m7_mgunner"}}
+			{reverse 	{end	"emit_tank_1_hold"}}
+		}
+		{anm "right"
+			{forward	{begin	"board_Is-2"} {end "seat_m7_mgunner"}}
+			{reverse 	{end	"emit_tank_1_hold"}}
+		}
+		{anm "armor"
+			{forward	{begin	"board_HighArmor"} 	{end "pose_seat_armor_1"}}
+			{reverse 	{end	"emit_tank_2"}}
+		}
+		{anm "armor1"
+			{forward	{begin	"board_HighArmor"} 	{end "pose_seat_armor_1"}}
+			{reverse 	{end	"emit_body"}}
+		}
+		{anm "armor2"
+			{forward	{begin	"board_body"} {end "seat_isu1"}}
+			{reverse 	{end	"emit_body"}}
+		}
+		{anm "armor3"
+			{forward	{begin	"board_body"} 	{end "seat_isu"}}
+			{reverse 	{end	"emit_tank_2"}}
+		}
+	}
+
+	("seat_human" place(seat1) bone(seat01) door(emit3)  animation(armor))
+	("seat_human" place(seat2) bone(seat02) door(emit4)  animation(armor2))
+	("seat_human" place(seat3) bone(seat03) door(emit5)  animation(armor1))
+	("seat_human" place(seat4) bone(seat04) door(emit6)  animation(armor3))
+
+	{extender "inventory"
+		{box
+			{item "ammo bullet76 rus br350b" 20}
+			{item "ammo bullet76 rus br350sp" 5}
+			{item "ammo bullet76 rus fg" 60} ; was 61; 1 moved to shrapnel, total kept (shrapnel build 2026-11-29, year 1943, owner S1 "yes": by year) | before: was 65; 4 moved to canister, total kept (canister build 2026-11-29)
+			{item "ammo bullet76 rus shrapnel" 1} ; shrapnel round, fixed fuze, bursts at 89 m (shrapnel build 2026-11-29)
+			{item "ammo bullet76 rus canister" 4}	; canister round: Soviet tank 1942 on, 2-4 rounds (study 10) 2026-11-29
+			{item "ammo bullet76 rus apcr" 4}
+			{item "ammo bullet76 rus heat" 5}
+			{item "ammo dt29_mag" 1020}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D3 Red Army cartridges 1946, 17 %: 180 AP below, was 1200
+			{item "ammo dt29_mag ap" 180}
+			{item "tank_balloon" filled}
+		}
+	}
+	{Weaponry
+		("restore_ik_time")
+		{place "gun"
+			{RestoreIKAfterAim}
+			{weapon "76mm_f34" filling "ammo bullet76 rus br350b" 1}
+			("abm_medium")
+		}
+		{place "mgun1"
+			{type "mgun_hull"}
+			{weapon "flamer_t_rus" filled}
+			{foresight "foresight4"}
+			{gunner "driver"}
+			{charger "driver"}
+			("abm_mgun")
+			{basic}
+		}
+		{place "mgun2"
+			{type "mgun_coaxial"}
+			{weapon "dt_optic" filled}
+			{foresight "foresight5"}
+			("abm_mgun")
+			{basic}
+		}
+	}
+
+	{mass 30900}
+	{Chassis
+		("tank_trace" fx("tracks_mid") step(0.52) len(0.28))
+		{Locomotion ("locomotion")
+			{MaxSpeed 54}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 54 km/h [E]; was {maxspeed   36}
+			{maxSpeedAtMaxTurn 5}
+			{StartTime	       30}
+			{TurnTime	        15}
+			{TurnStart        1.5}
+			{BrakeTime        4}
+			{StopTime         1.5}
+			{TurnRadius         8}
+			{TurnStop         0.7}
+			{Gears      0.1 0.25 0.35 1.0}
+			{RearGears       0.27}
+		}
+		{FuelBag
+			{volume 790 }
+			{rate	23 }
+			{remain 790 }
+			{fuel "fuel"}
+		}
+		{speed {Normal 54} {Fast 54}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 36} {Slow 36}}
+	}
+
+	{Extension "ot34.mdl"}
+
+	{bone "gun_rot"
+		{speed 0.0008}
+	}
+	{bone "turret"
+		{speed 0.0041}
+	}
+	{tag "sgf_45 sgr_20"}	; SAFETYGEN: hidden wear pool rungs, front 45 mm, rear 20 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
+}
+

@@ -1,0 +1,184 @@
+; COPY for the sub-mod RobZ Shrapnel Canister: the main-mod file WITH the shrapnel / canister round lines (2026-12-04, owner: "batch you can split the shrapnel and canister files into their own mod").
+; Made by build/gen_copies.js from the main-mod file of the same path: do not edit here; change the main-mod file, then rerun node build/gen_copies.js.
+(include "/properties/robz/volumes.inc")
+{game_entity
+	(include "/properties/tank.ext")
+	(include "/properties/selection/robz_selbox_vehicle.inc" tex("robz_selbox_l3w3.ebm") sx(0.2603) sy(0.4278))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 4.25 x 2.30 m [I] from the model, box 5.39 x 3.28 m, class l3w3; was (include "/properties/selection/vehicle.inc" scale(1.2))
+
+	{collider "tank.light"}
+	{props "light" "turret_rotator" "vision_vehicle_low" "muzzle_minimum" "switch_mgun_coax" "t70"}
+	{targetClass "light_tank"}
+	{patherId "tank.light"}
+	{tag "diesel_exhaust"}
+
+	{extender "enumerator"}
+
+	; --- Godny hitbox armor (ported from GodnyMod: t70.def) ---
+	{volume "body1"
+		{tags "body"}
+		{component "body"}
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): body1, hull; [G] t70.ext:16-33
+		; old note on the thickness line:борта, нижний передния гласис и верхний задний гласис
+		{thickness 15
+			{front	35}	; lower front 35 [G] body1 front, was 35
+			{rear	15}	; rear plates 15 [G] engine1 :26 (body1 rear 5 there is the inner wall), was 25
+			{top	10}	; hull roof 10 [G] body1 top, was 15
+			{bottom	10}	; belly 10 [G] body1 bottom, was 15 | old note:дно и верхняя задняя деталь
+			{left	15}	; hull sides 15 (also holds the rear deck and the strip under the nose: one slot), was 15
+			{right	35}	; upper glacis 35 [I] real T-70 upper front 35; Gates of Hell front 35 (no own glacis figure), was 15 | old note:гласис
+		}
+	}
+	{volume "body2"	;бронировка воздушного кармана
+		{tags "body"}
+		{component "body"}
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): body2, superstructure strip beside the turret; [G] t70.ext:16 (hull 15, top 10)
+		; old commented line kept:{front 15}
+		; old commented line kept:{rear 15}
+		{thickness 15
+			{front	15}	; superstructure 15, was 35
+			{rear	15}	; superstructure 15, was 25
+			{top	10}	; roof 10, was 15
+			{bottom	10}	; overhang underside 10, was 15
+			{left	15}	; superstructure sides 15, was 15
+			{right	0.1}	; inner face on body1, was 15 | old note:стык body1 и body2
+		}
+	}
+	{volume "turret"
+		{component "turret"}
+		{tags "turret"}
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret, main turret; [G] t70.ext:49-55 (turret2 35, top 15, bottom 10)
+		; old commented line kept:{rear 35}
+		{thickness 35
+			{front	0.1}	; inner face against turret1, was 65 | old note:стык turret и turret1
+			{rear	35}	; turret rear 35, was 35
+			{top	15}	; turret roof 15, was 10
+			{bottom	10}	; turret floor 10, was 10
+			{left	35}	; turret side 35, was 35
+			{right	35}	; turret side 35, was 35
+		}
+	}
+	{Volume "turret1"
+		{tags "turret"}
+		{component "turret"}
+		{able {holed}}
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret1, turret front block; [G] t70.ext:56-63 (turret3 35, front 50, top 15, bottom 10)
+		; old commented line kept:{front 35}
+		{thickness 35
+			{front	50}	; turret front 50 [G] turret3 front, was 65
+			{rear	0.1}	; inner face against turret, was 35 | old note:стык turret и turret1
+			{top	15}	; roof 15, was 10
+			{bottom	10}	; floor 10, was 10
+			{left	35}	; turret side 35, was 35
+			{right	35}	; turret side 35, was 35
+		}
+	}
+	{volume "mantlet"
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet; [G] t70.ext:64 (mantlet 50, CastSteel 0.8063); layered: in front of turret1 front 50
+		{thickness 43.3
+			; cast: nominal 50 mm x 0.8666 (Gates of Hell cast-steel formula at a 75 mm shell, CastSteel 0.8063; owner 2026-11-29 "As recommended") = 43.3
+			{front	43.3}	; mantlet 50 cast, was 50
+			{rear	0.1}	; inner face, was 10 | old note:орудие дает небольшую броню
+			{top	43.3}	; mantlet 50 cast, was 35
+			{bottom	43.3}	; mantlet 50 cast, was 35
+			{left	43.3}	; mantlet 50 cast, was 35
+			{right	43.3}	; mantlet 50 cast, was 35
+		}
+	}
+	("vol_turret_hole_only" name(hole_tur))
+	{volume "engine"
+		;{thickness 10}	; 2026-12-03 (owner: "get all the entities done"): leftover own line of "engine", hidden on every slot by the engine area (reads 12 12 12 12 12 12); commented out, read values unchanged
+	}
+	; --- end Godny hitbox armor ---
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): macro areas set to 0 so the own slots of body1-2, turret, turret1 show (area 0 = own slot, eGameEntityArmor.cpp:135-137); was ("armor_light" turret(65 35 35 10) body(35 15 25 15))
+	("armor_light" turret(0 0 0 0) body(0 0 0 0))
+	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 15/15/15/15
+	{volume "gun" {thickness 23}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 23 = 45mm_20k mean wall 33.3 (small scale, measured) x 0.7 [E], was 15/15/15/15/15/15
+	{volume "gun_breech" {thickness 15}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 15/15/15/15/15/15 (reading unchanged)
+	("crew_2_human_inside_left")
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): the mantlet has a plate behind it (turret1 front 50), so it is part of the gun
+	;   (owner 2026-11-29: "use layered plates and move the mantlet to gun group , remove it from the spalling"): the tag
+	;   "mantlet_gun" takes it out of the spall rows and the turret hit rows; "-turret" drops the turret tag; was: counted as turret
+	{volume "mantlet" {tags "-turret mantlet_gun"}}
+	("rus_2-5x_sight")
+
+	{boarder
+		{anm "left"
+			{forward	{begin	"board_tank_left"}}
+			{reverse 	{end	"emit_tank_1_hold"}}
+		}
+		{anm "right"
+			{forward	{begin	"board_tank_right"}}
+			{reverse 	{end	"emit_tank_1_hold"}}
+		}
+		{anm "armor"
+			{forward	{begin	"board_LowArmor"} 	{end "seat_armor"}}
+			{reverse 	{end	"emit_tank_1"}}
+		}
+	}
+
+	("seat_human" place(seat1) bone(seat01) door(emit3)  animation(armor))
+	("seat_human" place(seat2) bone(seat02) door(emit4)  animation(armor))
+
+	{extender "inventory"
+		{box
+			{item "bullet45 rus aphebc" 42}
+			{item "bullet45 rus fg" 42}	; was 45; 3 moved to canister, total kept (canister build 2026-11-29)
+			{item "bullet45 rus canister" 3}	; canister round: Soviet tank, 2-4 rounds (study 10) 2026-11-29
+			{item "bullet45 rus apcr" 10}
+			{item "ammo dt29_mag" 720}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D3 Red Army cartridges 1946, 17 %: 180 AP below, was 900
+			{item "ammo dt29_mag ap" 180}
+		}
+	}
+	{Weaponry
+		("restore_ik_time")
+		{place "gun"
+			{RestoreIKAfterAim}
+			{weapon "45mm_20k_vet" filling "bullet45 rus aphebc" 1}
+			{charger "gunner"}
+			("abm_veteran")
+		}
+		{place "mgun"
+			{type "mgun_coaxial"}
+			{weapon "dt_optic" filled}
+			{charger "gunner"}
+			("abm_mgun")
+			{basic}
+		}
+	}
+
+	{mass 9800}
+	{Chassis
+		("tank_trace" fx("tracks_sm2") step(0.15) len(0.6))
+		{Locomotion ("locomotion")
+			{MaxSpeed 45}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 45 km/h [H1]; was {maxspeed   38}
+			{maxSpeedAtMaxTurn 6}
+			{StartTime   21.25}
+			{TurnStart  1.1}
+			{TurnTime  	 12.6}
+			{TurnRadius  7}
+			{TurnStop   0.5}
+			{BrakeTime   1}
+			{StopTime    2}
+			{Gears   0.13 0.23 0.33 1}
+			{RearGears  0.25}
+		}
+		{FuelBag
+			{volume 440 }
+			{rate	 13 }
+			{remain 440 }
+			{fuel "fuel"}
+		}
+		{speed {Normal 45} {Fast 45}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 38} {Slow 38}}
+	}
+
+	{Extension "t70.mdl"}
+
+	{bone "gun_rot"
+		{speed 0.0012}
+		{limits -8 25}
+	}
+	{bone "turret"
+		{speed 0.0031}
+	}
+	{tag "sgf_35 sgr_16"}	; SAFETYGEN: hidden wear pool rungs, front 35 mm, rear 16 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
+}

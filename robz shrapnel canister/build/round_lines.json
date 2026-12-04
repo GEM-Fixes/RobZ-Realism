@@ -1,0 +1,562 @@
+{
+ "about": "Round lines for gen_copies.js: per row, the main-mod line \"anchor\" is replaced by \"swap\" (when given) and the lines \"after\" are inserted after it. Made by the scsplit build 2026-12-04 from the main-mod files as they were before the split.",
+ "mainMod": "robz realism mod 1.31.0",
+ "rows": [
+  {
+   "file": "resource/entity/-vehicle/btr/ba11/ba11.def",
+   "anchor": "\t\t\t{item \"ammo bullet45 rus fg\" 50}\t; 2026-12-04 owner: \"batch you can split the shrapnel and canister files into their own mod\": was 47; 3 back from the rounds that moved to the sub-mod robz shrapnel canister (canister 3), total kept | before: was 50; 3 moved to canister, total kept (canister build 2026-11-29)",
+   "swap": "\t\t\t{item \"ammo bullet45 rus fg\" 47}\t; was 50; 3 moved to canister, total kept (canister build 2026-11-29)",
+   "after": [
+    "\t\t\t{item \"ammo bullet45 rus canister\" 3}\t; canister round: Soviet armoured car, 2-4 rounds (study 10) 2026-11-29"
+   ]
+  },
+  {
+   "file": "resource/entity/-vehicle/btr/m8grayhound/m8grayhound.def",
+   "anchor": "\t\t\t{item \"ammo bullet37 us fg\" 40}\t; 2026-12-04 owner: \"batch you can split the shrapnel and canister files into their own mod\": was 32; 8 back from the rounds that moved to the sub-mod robz shrapnel canister (canister 8), total kept | before: was 40; 8 moved to canister, total kept (canister build 2026-11-29)",
+   "swap": "\t\t\t{item \"ammo bullet37 us fg\" 32}\t; was 40; 8 moved to canister, total kept (canister build 2026-11-29)",
+   "after": [
+    "\t\t\t{item \"ammo bullet37 us canister\" 8}\t; canister round: about 10 % of 80 (study 10) 2026-11-29"
+   ]
+  },
+  {
+   "file": "resource/entity/-vehicle/cannon/76mm_m1909/76mm_m1909_fin.def",
+   "anchor": "\t\t\t{item \"bullet76_rus fg\" 100} ; 2026-12-04 owner: \"batch you can split the shrapnel and canister files into their own mod\": was 98; 2 back from the rounds that moved to the sub-mod robz shrapnel canister (shrapnel 2), total kept | before: was 100; 2 moved to shrapnel, total kept (shrapnel build 2026-11-29, one unit, design 6)",
+   "swap": "\t\t\t{item \"bullet76_rus fg\" 98} ; was 100; 2 moved to shrapnel, total kept (shrapnel build 2026-11-29, one unit, design 6)",
+   "after": [
+    "\t\t\t{item \"bullet76_rus shrapnel\" 2} ; shrapnel round, fixed fuze, bursts at 89 m (shrapnel build 2026-11-29)"
+   ]
+  },
+  {
+   "file": "resource/entity/-vehicle/cannon/cannone7527/cannone7527.def",
+   "anchor": "\t\t\t{item \"bullet75_ita fg\" 35} ; 2026-12-04 owner: \"batch you can split the shrapnel and canister files into their own mod\": was 33; 2 back from the rounds that moved to the sub-mod robz shrapnel canister (shrapnel 2), total kept | before: was 35; 2 moved to shrapnel, total kept (shrapnel build 2026-11-29, one unit, design 6)",
+   "swap": "\t\t\t{item \"bullet75_ita fg\" 33} ; was 35; 2 moved to shrapnel, total kept (shrapnel build 2026-11-29, one unit, design 6)",
+   "after": [
+    "\t\t\t{item \"bullet75_ita shrapnel\" 2} ; shrapnel round, fixed fuze, bursts at 89 m (shrapnel build 2026-11-29)"
+   ]
+  },
+  {
+   "file": "resource/entity/-vehicle/cannon/m37/m37.def",
+   "anchor": "\t\t\t{item \"ammo bullet45 rus fg\" 5}\t; 2026-12-04 owner: \"batch you can split the shrapnel and canister files into their own mod\": was 3; 2 back from the rounds that moved to the sub-mod robz shrapnel canister (canister 2), total kept | before: was 5; 2 moved to canister, total kept (canister build 2026-11-29)",
+   "swap": "\t\t\t{item \"ammo bullet45 rus fg\" 3}\t; was 5; 2 moved to canister, total kept (canister build 2026-11-29)",
+   "after": [
+    "\t\t\t{item \"ammo bullet45 rus canister\" 2}\t; canister round: towed gun, about 10 % of 15 (study 10) 2026-11-29"
+   ]
+  },
+  {
+   "file": "resource/entity/-vehicle/cannon/m37/m42.def",
+   "anchor": "\t\t\t{item \"ammo bullet45 rus fg\" 5}\t; 2026-12-04 owner: \"batch you can split the shrapnel and canister files into their own mod\": was 3; 2 back from the rounds that moved to the sub-mod robz shrapnel canister (canister 2), total kept | before: was 5; 2 moved to canister, total kept (canister build 2026-11-29)",
+   "swap": "\t\t\t{item \"ammo bullet45 rus fg\" 3}\t; was 5; 2 moved to canister, total kept (canister build 2026-11-29)",
+   "after": [
+    "\t\t\t{item \"ammo bullet45 rus canister\" 2}\t; canister round: towed gun, about 10 % of 15 (study 10) 2026-11-29"
+   ]
+  },
+  {
+   "file": "resource/entity/-vehicle/cannon/m37/m42_guard.def",
+   "anchor": "\t\t\t{item \"ammo bullet45 rus fg\" 5}\t; 2026-12-04 owner: \"batch you can split the shrapnel and canister files into their own mod\": was 3; 2 back from the rounds that moved to the sub-mod robz shrapnel canister (canister 2), total kept | before: was 5; 2 moved to canister, total kept (canister build 2026-11-29)",
+   "swap": "\t\t\t{item \"ammo bullet45 rus fg\" 3}\t; was 5; 2 moved to canister, total kept (canister build 2026-11-29)",
+   "after": [
+    "\t\t\t{item \"ammo bullet45 rus canister\" 2}\t; canister round: towed gun, about 10 % of 15 (study 10) 2026-11-29"
+   ]
+  },
+  {
+   "file": "resource/entity/-vehicle/cannon/m37/m43.def",
+   "anchor": "\t\t\t{item \"ammo bullet76 rusreg fg\" 6} ; 2026-12-04 owner: \"batch you can split the shrapnel and canister files into their own mod\": was 4; 2 back from the rounds that moved to the sub-mod robz shrapnel canister (shrapnel 2), total kept | before: was 2; 2 back from canister, total kept (owner 32.1 \"drop canister off of it\": the M1943 regimental gun had no canister round, 2026-11-29) | before: was 4; 2 moved to canister, total kept (owner 30.4 \"as reccomended\": regimental guns and KT-28 tanks get 2 to 4 canister out of HE, 2026-11-29) | before:  was 6; 2 moved to shrapnel, total kept (shrapnel build 2026-11-29, year 1943, owner S1 \"yes\": by year) | before: 2026-11-29 (merge, owner \"it probably had its own rounds check goh\"): regimental round; was \"ammo bullet76 rus fg\"",
+   "swap": "\t\t\t{item \"ammo bullet76 rusreg fg\" 4} ; was 2; 2 back from canister, total kept (owner 32.1 \"drop canister off of it\": the M1943 regimental gun had no canister round, 2026-11-29) | before: was 4; 2 moved to canister, total kept (owner 30.4 \"as reccomended\": regimental guns and KT-28 tanks get 2 to 4 canister out of HE, 2026-11-29) | before:  was 6; 2 moved to shrapnel, total kept (shrapnel build 2026-11-29, year 1943, owner S1 \"yes\": by year) | before: 2026-11-29 (merge, owner \"it probably had its own rounds check goh\"): regimental round; was \"ammo bullet76 rus fg\"",
+   "after": [
+    "\t\t\t{item \"ammo bullet76 rusreg shrapnel\" 2} ; shrapnel round, fixed fuze, bursts at 89 m (shrapnel build 2026-11-29)"
+   ]
+  },
+  {
+   "file": "resource/entity/-vehicle/cannon/m3cannon/m3cannon.def",
+   "anchor": "\t\t\t{item \"bullet37 us fg\" 5}\t; 2026-12-04 owner: \"batch you can split the shrapnel and canister files into their own mod\": was 4; 1 back from the rounds that moved to the sub-mod robz shrapnel canister (canister 1), total kept | before: was 5; 1 moved to canister, total kept (canister build 2026-11-29)",
+   "swap": "\t\t\t{item \"bullet37 us fg\" 4}\t; was 5; 1 moved to canister, total kept (canister build 2026-11-29)",
+   "after": [
+    "\t\t\t{item \"bullet37 us canister\" 1}\t; canister round: towed gun, about 10 % of 11 (study 10) 2026-11-29"
+   ]
+  },
+  {
+   "file": "resource/entity/-vehicle/cannon/t90_75m/t90_75m.def",
+   "anchor": "\t\t\t{item \"bullet75 jap fg\" 5} ; 2026-12-04 owner: \"batch you can split the shrapnel and canister files into their own mod\": was 3; 2 back from the rounds that moved to the sub-mod robz shrapnel canister (shrapnel 2), total kept | before: was 5; 2 moved to shrapnel, total kept (shrapnel build 2026-11-29, one unit, design 6)",
+   "swap": "\t\t\t{item \"bullet75 jap fg\" 3} ; was 5; 2 moved to shrapnel, total kept (shrapnel build 2026-11-29, one unit, design 6)",
+   "after": [
+    "\t\t\t{item \"bullet75 jap shrapnel\" 2} ; shrapnel round, fixed fuze, bursts at 89 m (shrapnel build 2026-11-29)"
+   ]
+  },
+  {
+   "file": "resource/entity/-vehicle/cannon/t91_105m/t91_105m.def",
+   "anchor": "\t\t\t{item \"bullet105 jap fg\" 8} ; 2026-12-04 owner: \"batch you can split the shrapnel and canister files into their own mod\": was 6; 2 back from the rounds that moved to the sub-mod robz shrapnel canister (shrapnel 2), total kept | before: was 8; 2 moved to shrapnel, total kept (shrapnel stage 1 for 105mm_type91_2, owner \"yes\", 2026-11-29) [I]",
+   "swap": "\t\t\t{item \"bullet105 jap fg\" 6} ; was 8; 2 moved to shrapnel, total kept (shrapnel stage 1 for 105mm_type91_2, owner \"yes\", 2026-11-29) [I]",
+   "after": [
+    "\t\t\t{item \"bullet105 jap shrapnel\" 2} ; shrapnel round for the direct-fire gun 105mm_type91_2, bursts at 89 m (shrapnel stage 1 for 105mm_type91_2, owner \"yes\", 2026-11-29)"
+   ]
+  },
+  {
+   "file": "resource/entity/-vehicle/cannon/zis3/zis3.def",
+   "anchor": "\t\t\t{item \"bullet76 rus fg\" 6} ; 2026-12-04 owner: \"batch you can split the shrapnel and canister files into their own mod\": was 5; 1 back from the rounds that moved to the sub-mod robz shrapnel canister (shrapnel 1), total kept | before: was 2; 3 back from canister, total kept (owner 32.2 \"drop the zis then\": no canister for the ZiS-3, 2026-11-29) | before: was 3; 1 moved to shrapnel, total kept (shrapnel build 2026-11-29, year 1942-43, owner S1 \"yes\": by year) | before: was 6; 3 moved to canister, total kept (canister build 2026-11-29)",
+   "swap": "\t\t\t{item \"bullet76 rus fg\" 5} ; was 2; 3 back from canister, total kept (owner 32.2 \"drop the zis then\": no canister for the ZiS-3, 2026-11-29) | before: was 3; 1 moved to shrapnel, total kept (shrapnel build 2026-11-29, year 1942-43, owner S1 \"yes\": by year) | before: was 6; 3 moved to canister, total kept (canister build 2026-11-29)",
+   "after": [
+    "\t\t\t{item \"bullet76 rus shrapnel\" 1} ; shrapnel round, fixed fuze, bursts at 89 m (shrapnel build 2026-11-29)"
+   ]
+  },
+  {
+   "file": "resource/entity/-vehicle/cannon/zis3/zis3_41.def",
+   "anchor": "\t\t\t{item \"bullet76 rus fg\" 6} ; 2026-12-04 owner: \"batch you can split the shrapnel and canister files into their own mod\": was 4; 2 back from the rounds that moved to the sub-mod robz shrapnel canister (shrapnel 2), total kept | before: was 1; 3 back from canister, total kept (owner 32.2 \"drop the zis then\": no canister for the ZiS-3, 2026-11-29) | before: was 3; 2 moved to shrapnel, total kept (shrapnel build 2026-11-29, year 1941, owner S1 \"yes\": by year) | before: was 6; 3 moved to canister, total kept (canister build 2026-11-29)",
+   "swap": "\t\t\t{item \"bullet76 rus fg\" 4} ; was 1; 3 back from canister, total kept (owner 32.2 \"drop the zis then\": no canister for the ZiS-3, 2026-11-29) | before: was 3; 2 moved to shrapnel, total kept (shrapnel build 2026-11-29, year 1941, owner S1 \"yes\": by year) | before: was 6; 3 moved to canister, total kept (canister build 2026-11-29)",
+   "after": [
+    "\t\t\t{item \"bullet76 rus shrapnel\" 2} ; shrapnel round, fixed fuze, bursts at 89 m (shrapnel build 2026-11-29)"
+   ]
+  },
+  {
+   "file": "resource/entity/-vehicle/cannon/zis3/zis3_42.def",
+   "anchor": "\t\t\t{item \"bullet76 rus fg\" 9} ; 2026-12-04 owner: \"batch you can split the shrapnel and canister files into their own mod\": was 8; 1 back from the rounds that moved to the sub-mod robz shrapnel canister (shrapnel 1), total kept | before: was 5; 3 back from canister, total kept (owner 32.2 \"drop the zis then\": no canister for the ZiS-3, 2026-11-29) | before: was 6; 1 moved to shrapnel, total kept (shrapnel build 2026-11-29, year 1942-43, owner S1 \"yes\": by year) | before: was 9 (was 6, +3 of the removed HEAT (total kept) 2026-11-29); 3 moved to canister, total kept (canister build 2026-11-29)",
+   "swap": "\t\t\t{item \"bullet76 rus fg\" 8} ; was 5; 3 back from canister, total kept (owner 32.2 \"drop the zis then\": no canister for the ZiS-3, 2026-11-29) | before: was 6; 1 moved to shrapnel, total kept (shrapnel build 2026-11-29, year 1942-43, owner S1 \"yes\": by year) | before: was 9 (was 6, +3 of the removed HEAT (total kept) 2026-11-29); 3 moved to canister, total kept (canister build 2026-11-29)",
+   "after": [
+    "\t\t\t{item \"bullet76 rus shrapnel\" 1} ; shrapnel round, fixed fuze, bursts at 89 m (shrapnel build 2026-11-29)"
+   ]
+  },
+  {
+   "file": "resource/entity/-vehicle/cannon/zis3/zis3_guard.def",
+   "anchor": "\t\t\t{item \"bullet76 rus fg\" 6} ; 2026-12-04 owner: \"batch you can split the shrapnel and canister files into their own mod\": was 5; 1 back from the rounds that moved to the sub-mod robz shrapnel canister (shrapnel 1), total kept | before: was 2; 3 back from canister, total kept (owner 32.2 \"drop the zis then\": no canister for the ZiS-3, 2026-11-29) | before: was 3; 1 moved to shrapnel, total kept (shrapnel build 2026-11-29, year 1942-43, owner S1 \"yes\": by year) | before: was 6; 3 moved to canister, total kept (canister build 2026-11-29)",
+   "swap": "\t\t\t{item \"bullet76 rus fg\" 5} ; was 2; 3 back from canister, total kept (owner 32.2 \"drop the zis then\": no canister for the ZiS-3, 2026-11-29) | before: was 3; 1 moved to shrapnel, total kept (shrapnel build 2026-11-29, year 1942-43, owner S1 \"yes\": by year) | before: was 6; 3 moved to canister, total kept (canister build 2026-11-29)",
+   "after": [
+    "\t\t\t{item \"bullet76 rus shrapnel\" 1} ; shrapnel round, fixed fuze, bursts at 89 m (shrapnel build 2026-11-29)"
+   ]
+  },
+  {
+   "file": "resource/entity/-vehicle/car/dodgewc55/dodgewc55.def",
+   "anchor": "\t\t\t{item \"bullet37 us fg\" 60}\t; 2026-12-04 owner: \"batch you can split the shrapnel and canister files into their own mod\": was 52; 8 back from the rounds that moved to the sub-mod robz shrapnel canister (canister 8), total kept | before: was 60; 8 moved to canister, total kept (canister build 2026-11-29)",
+   "swap": "\t\t\t{item \"bullet37 us fg\" 52}\t; was 60; 8 moved to canister, total kept (canister build 2026-11-29)",
+   "after": [
+    "\t\t\t{item \"bullet37 us canister\" 8}\t; canister round: about 10 % of 85 (study 10) 2026-11-29"
+   ]
+  },
+  {
+   "file": "resource/entity/-vehicle/tank_heavy/kv1/kv1.def",
+   "anchor": "\t\t\t{item \"ammo bullet76 rus fg\" 81} ; 2026-12-04 owner: \"batch you can split the shrapnel and canister files into their own mod\": was 75; 6 back from the rounds that moved to the sub-mod robz shrapnel canister (shrapnel 2, canister 4), total kept | before: was 77; 2 moved to shrapnel, total kept (shrapnel build 2026-11-29, year 1941-42, owner S1 \"yes\": by year) | before: was 81; 4 moved to canister, total kept (canister build 2026-11-29)",
+   "swap": "\t\t\t{item \"ammo bullet76 rus fg\" 75} ; was 77; 2 moved to shrapnel, total kept (shrapnel build 2026-11-29, year 1941-42, owner S1 \"yes\": by year) | before: was 81; 4 moved to canister, total kept (canister build 2026-11-29)",
+   "after": [
+    "\t\t\t{item \"ammo bullet76 rus shrapnel\" 2} ; shrapnel round, fixed fuze, bursts at 89 m (shrapnel build 2026-11-29)",
+    "\t\t\t{item \"ammo bullet76 rus canister\" 4}\t; canister round: Soviet tank 1942 on, 2-4 rounds (study 10) 2026-11-29"
+   ]
+  },
+  {
+   "file": "resource/entity/-vehicle/tank_heavy/kv1/kv1_42.def",
+   "anchor": "\t\t\t{item \"ammo bullet76 rus fg\" 81} ; 2026-12-04 owner: \"batch you can split the shrapnel and canister files into their own mod\": was 75; 6 back from the rounds that moved to the sub-mod robz shrapnel canister (shrapnel 2, canister 4), total kept | before: was 77; 2 moved to shrapnel, total kept (shrapnel build 2026-11-29, year 1941-42, owner S1 \"yes\": by year) | before: was 81; 4 moved to canister, total kept (canister build 2026-11-29)",
+   "swap": "\t\t\t{item \"ammo bullet76 rus fg\" 75} ; was 77; 2 moved to shrapnel, total kept (shrapnel build 2026-11-29, year 1941-42, owner S1 \"yes\": by year) | before: was 81; 4 moved to canister, total kept (canister build 2026-11-29)",
+   "after": [
+    "\t\t\t{item \"ammo bullet76 rus shrapnel\" 2} ; shrapnel round, fixed fuze, bursts at 89 m (shrapnel build 2026-11-29)",
+    "\t\t\t{item \"ammo bullet76 rus canister\" 4}\t; canister round: Soviet tank 1942 on, 2-4 rounds (study 10) 2026-11-29"
+   ]
+  },
+  {
+   "file": "resource/entity/-vehicle/tank_heavy/kv1/kv1_guard.def",
+   "anchor": "\t\t\t{item \"ammo bullet76 rus fg\" 77} ; 2026-12-04 owner: \"batch you can split the shrapnel and canister files into their own mod\": was 71; 6 back from the rounds that moved to the sub-mod robz shrapnel canister (shrapnel 2, canister 4), total kept | before: was 73; 2 moved to shrapnel, total kept (shrapnel build 2026-11-29, year 1941-42, owner S1 \"yes\": by year) | before: was 77; 4 moved to canister, total kept (canister build 2026-11-29)",
+   "swap": "\t\t\t{item \"ammo bullet76 rus fg\" 71} ; was 73; 2 moved to shrapnel, total kept (shrapnel build 2026-11-29, year 1941-42, owner S1 \"yes\": by year) | before: was 77; 4 moved to canister, total kept (canister build 2026-11-29)",
+   "after": [
+    "\t\t\t{item \"ammo bullet76 rus shrapnel\" 2} ; shrapnel round, fixed fuze, bursts at 89 m (shrapnel build 2026-11-29)",
+    "\t\t\t{item \"ammo bullet76 rus canister\" 4}\t; canister round: Soviet tank 1942 on, 2-4 rounds (study 10) 2026-11-29"
+   ]
+  },
+  {
+   "file": "resource/entity/-vehicle/tank_heavy/kv1_41/kv1_40.def",
+   "anchor": "\t\t\t{item \"ammo bullet76 rus fg\" 80} ; 2026-12-04 owner: \"batch you can split the shrapnel and canister files into their own mod\": was 74; 6 back from the rounds that moved to the sub-mod robz shrapnel canister (shrapnel 4, canister 2), total kept | before: was 78; 4 moved to shrapnel, total kept (shrapnel build 2026-11-29, year 1940-41, owner S1 \"yes\": by year) | before: was 80; 2 moved to canister, total kept (canister build 2026-11-29)",
+   "swap": "\t\t\t{item \"ammo bullet76 rus fg\" 74} ; was 78; 4 moved to shrapnel, total kept (shrapnel build 2026-11-29, year 1940-41, owner S1 \"yes\": by year) | before: was 80; 2 moved to canister, total kept (canister build 2026-11-29)",
+   "after": [
+    "\t\t\t{item \"ammo bullet76 rus shrapnel\" 4} ; shrapnel round, fixed fuze, bursts at 89 m (shrapnel build 2026-11-29)",
+    "\t\t\t{item \"ammo bullet76 rus canister\" 2}\t; canister round: Soviet tank 1940-41, 2-4 rounds (study 10) 2026-11-29"
+   ]
+  },
+  {
+   "file": "resource/entity/-vehicle/tank_heavy/kv1_41/kv1_41.def",
+   "anchor": "\t\t\t{item \"ammo bullet76 rus fg\" 80} ; 2026-12-04 owner: \"batch you can split the shrapnel and canister files into their own mod\": was 74; 6 back from the rounds that moved to the sub-mod robz shrapnel canister (shrapnel 4, canister 2), total kept | before: was 78; 4 moved to shrapnel, total kept (shrapnel build 2026-11-29, year 1940-41, owner S1 \"yes\": by year) | before: was 80; 2 moved to canister, total kept (canister build 2026-11-29)",
+   "swap": "\t\t\t{item \"ammo bullet76 rus fg\" 74} ; was 78; 4 moved to shrapnel, total kept (shrapnel build 2026-11-29, year 1940-41, owner S1 \"yes\": by year) | before: was 80; 2 moved to canister, total kept (canister build 2026-11-29)",
+   "after": [
+    "\t\t\t{item \"ammo bullet76 rus shrapnel\" 4} ; shrapnel round, fixed fuze, bursts at 89 m (shrapnel build 2026-11-29)",
+    "\t\t\t{item \"ammo bullet76 rus canister\" 2}\t; canister round: Soviet tank 1940-41, 2-4 rounds (study 10) 2026-11-29"
+   ]
+  },
+  {
+   "file": "resource/entity/-vehicle/tank_heavy/kv1_41/kv1s.def",
+   "anchor": "\t\t\t{item \"ammo bullet76 rus fg\" 81} ; 2026-12-04 owner: \"batch you can split the shrapnel and canister files into their own mod\": was 75; 6 back from the rounds that moved to the sub-mod robz shrapnel canister (shrapnel 2, canister 4), total kept | before: was 77; 2 moved to shrapnel, total kept (shrapnel build 2026-11-29, year 1941-42, owner S1 \"yes\": by year) | before: was 81; 4 moved to canister, total kept (canister build 2026-11-29)",
+   "swap": "\t\t\t{item \"ammo bullet76 rus fg\" 75} ; was 77; 2 moved to shrapnel, total kept (shrapnel build 2026-11-29, year 1941-42, owner S1 \"yes\": by year) | before: was 81; 4 moved to canister, total kept (canister build 2026-11-29)",
+   "after": [
+    "\t\t\t{item \"ammo bullet76 rus shrapnel\" 2} ; shrapnel round, fixed fuze, bursts at 89 m (shrapnel build 2026-11-29)",
+    "\t\t\t{item \"ammo bullet76 rus canister\" 4}\t; canister round: Soviet tank 1942 on, 2-4 rounds (study 10) 2026-11-29"
+   ]
+  },
+  {
+   "file": "resource/entity/-vehicle/tank_heavy/kv1_41/kv1s_42.def",
+   "anchor": "\t\t\t{item \"ammo bullet76 rus fg\" 81} ; 2026-12-04 owner: \"batch you can split the shrapnel and canister files into their own mod\": was 75; 6 back from the rounds that moved to the sub-mod robz shrapnel canister (shrapnel 2, canister 4), total kept | before: was 77; 2 moved to shrapnel, total kept (shrapnel build 2026-11-29, year 1941-42, owner S1 \"yes\": by year) | before: was 81; 4 moved to canister, total kept (canister build 2026-11-29)",
+   "swap": "\t\t\t{item \"ammo bullet76 rus fg\" 75} ; was 77; 2 moved to shrapnel, total kept (shrapnel build 2026-11-29, year 1941-42, owner S1 \"yes\": by year) | before: was 81; 4 moved to canister, total kept (canister build 2026-11-29)",
+   "after": [
+    "\t\t\t{item \"ammo bullet76 rus shrapnel\" 2} ; shrapnel round, fixed fuze, bursts at 89 m (shrapnel build 2026-11-29)",
+    "\t\t\t{item \"ammo bullet76 rus canister\" 4}\t; canister round: Soviet tank 1942 on, 2-4 rounds (study 10) 2026-11-29"
+   ]
+  },
+  {
+   "file": "resource/entity/-vehicle/tank_heavy/kv1_41/kv1s_guard.def",
+   "anchor": "\t\t\t{item \"ammo bullet76 rus fg\" 77} ; 2026-12-04 owner: \"batch you can split the shrapnel and canister files into their own mod\": was 71; 6 back from the rounds that moved to the sub-mod robz shrapnel canister (shrapnel 2, canister 4), total kept | before: was 73; 2 moved to shrapnel, total kept (shrapnel build 2026-11-29, year 1941-42, owner S1 \"yes\": by year) | before: was 77; 4 moved to canister, total kept (canister build 2026-11-29)",
+   "swap": "\t\t\t{item \"ammo bullet76 rus fg\" 71} ; was 73; 2 moved to shrapnel, total kept (shrapnel build 2026-11-29, year 1941-42, owner S1 \"yes\": by year) | before: was 77; 4 moved to canister, total kept (canister build 2026-11-29)",
+   "after": [
+    "\t\t\t{item \"ammo bullet76 rus shrapnel\" 2} ; shrapnel round, fixed fuze, bursts at 89 m (shrapnel build 2026-11-29)",
+    "\t\t\t{item \"ammo bullet76 rus canister\" 4}\t; canister round: Soviet tank 1942 on, 2-4 rounds (study 10) 2026-11-29"
+   ]
+  },
+  {
+   "file": "resource/entity/-vehicle/tank_heavy/kv1_41/kv8_41.def",
+   "anchor": "\t\t\t{item \"ammo bullet45 rus fg\" 50}\t; 2026-12-04 owner: \"batch you can split the shrapnel and canister files into their own mod\": was 47; 3 back from the rounds that moved to the sub-mod robz shrapnel canister (canister 3), total kept | before: was 50; 3 moved to canister, total kept (canister build 2026-11-29)",
+   "swap": "\t\t\t{item \"ammo bullet45 rus fg\" 47}\t; was 50; 3 moved to canister, total kept (canister build 2026-11-29)",
+   "after": [
+    "\t\t\t{item \"ammo bullet45 rus canister\" 3}\t; canister round: Soviet tank, 2-4 rounds (study 10) 2026-11-29"
+   ]
+  },
+  {
+   "file": "resource/entity/-vehicle/tank_light/bt5/bt5.def",
+   "anchor": "\t\t\t{item \"ammo bullet45 rus fg\" 65}\t; 2026-12-04 owner: \"batch you can split the shrapnel and canister files into their own mod\": was 62; 3 back from the rounds that moved to the sub-mod robz shrapnel canister (canister 3), total kept | before: was 65; 3 moved to canister, total kept (canister build 2026-11-29)",
+   "swap": "\t\t\t{item \"ammo bullet45 rus fg\" 62}\t; was 65; 3 moved to canister, total kept (canister build 2026-11-29)",
+   "after": [
+    "\t\t\t{item \"ammo bullet45 rus canister\" 3}\t; canister round: Soviet tank, 2-4 rounds (study 10) 2026-11-29"
+   ]
+  },
+  {
+   "file": "resource/entity/-vehicle/tank_light/bt7/bt7_35.def",
+   "anchor": "\t\t\t{item \"ammo bullet45 rus fg\" 92}\t; 2026-12-04 owner: \"batch you can split the shrapnel and canister files into their own mod\": was 89; 3 back from the rounds that moved to the sub-mod robz shrapnel canister (canister 3), total kept | before: was 92; 3 moved to canister, total kept (canister build 2026-11-29)",
+   "swap": "\t\t\t{item \"ammo bullet45 rus fg\" 89}\t; was 92; 3 moved to canister, total kept (canister build 2026-11-29)",
+   "after": [
+    "\t\t\t{item \"ammo bullet45 rus canister\" 3}\t; canister round: Soviet tank, 2-4 rounds (study 10) 2026-11-29"
+   ]
+  },
+  {
+   "file": "resource/entity/-vehicle/tank_light/bt7/bt7_35k.def",
+   "anchor": "\t\t\t{item \"ammo bullet45 rus fg\" 78}\t; 2026-12-04 owner: \"batch you can split the shrapnel and canister files into their own mod\": was 75; 3 back from the rounds that moved to the sub-mod robz shrapnel canister (canister 3), total kept | before: was 78; 3 moved to canister, total kept (canister build 2026-11-29)",
+   "swap": "\t\t\t{item \"ammo bullet45 rus fg\" 75}\t; was 78; 3 moved to canister, total kept (canister build 2026-11-29)",
+   "after": [
+    "\t\t\t{item \"ammo bullet45 rus canister\" 3}\t; canister round: Soviet tank, 2-4 rounds (study 10) 2026-11-29"
+   ]
+  },
+  {
+   "file": "resource/entity/-vehicle/tank_light/bt7/bt7_37_0.def",
+   "anchor": "\t\t\t{item \"ammo bullet45 rus fg\" 108}\t; 2026-12-04 owner: \"batch you can split the shrapnel and canister files into their own mod\": was 105; 3 back from the rounds that moved to the sub-mod robz shrapnel canister (canister 3), total kept | before: was 108; 3 moved to canister, total kept (canister build 2026-11-29)",
+   "swap": "\t\t\t{item \"ammo bullet45 rus fg\" 105}\t; was 108; 3 moved to canister, total kept (canister build 2026-11-29)",
+   "after": [
+    "\t\t\t{item \"ammo bullet45 rus canister\" 3}\t; canister round: Soviet tank, 2-4 rounds (study 10) 2026-11-29"
+   ]
+  },
+  {
+   "file": "resource/entity/-vehicle/tank_light/bt7/bt7_37_1.def",
+   "anchor": "\t\t\t{item \"ammo bullet45 rus fg\" 108}\t; 2026-12-04 owner: \"batch you can split the shrapnel and canister files into their own mod\": was 105; 3 back from the rounds that moved to the sub-mod robz shrapnel canister (canister 3), total kept | before: was 108; 3 moved to canister, total kept (canister build 2026-11-29)",
+   "swap": "\t\t\t{item \"ammo bullet45 rus fg\" 105}\t; was 108; 3 moved to canister, total kept (canister build 2026-11-29)",
+   "after": [
+    "\t\t\t{item \"ammo bullet45 rus canister\" 3}\t; canister round: Soviet tank, 2-4 rounds (study 10) 2026-11-29"
+   ]
+  },
+  {
+   "file": "resource/entity/-vehicle/tank_light/bt7a/bt7a.def",
+   "anchor": "\t\t\t{item \"ammo bullet76 rusreg fg\" 75} ; 2026-12-04 owner: \"batch you can split the shrapnel and canister files into their own mod\": was 61; 14 back from the rounds that moved to the sub-mod robz shrapnel canister (canister 4, shrapnel 10), total kept | before: was 65; 4 moved to canister, total kept (owner 30.4 \"as reccomended\": regimental guns and KT-28 tanks get 2 to 4 canister out of HE, 2026-11-29) | before:  was 75; 10 moved to shrapnel, total kept (shrapnel build 2026-11-29, one unit, design 6) | before: 2026-11-29 (merge, owner \"it probably had its own rounds check goh\"): KT-28 regimental round; was \"ammo bullet76 rus fg\"",
+   "swap": "\t\t\t{item \"ammo bullet76 rusreg fg\" 61} ; was 65; 4 moved to canister, total kept (owner 30.4 \"as reccomended\": regimental guns and KT-28 tanks get 2 to 4 canister out of HE, 2026-11-29) | before:  was 75; 10 moved to shrapnel, total kept (shrapnel build 2026-11-29, one unit, design 6) | before: 2026-11-29 (merge, owner \"it probably had its own rounds check goh\"): KT-28 regimental round; was \"ammo bullet76 rus fg\"",
+   "after": [
+    "\t\t\t{item \"ammo bullet76 rusreg canister\" 4} ; regimental canister round (Shch-350), KT-28 tank gun: Shch-350 listed for the M1927/32 tank gun (study 10.2, ww2data); 4 = study 10.3 proposal (owner 30.4 \"as reccomended\": regimental guns and KT-28 tanks get 2 to 4 canister out of HE, 2026-11-29)",
+    "\t\t\t{item \"ammo bullet76 rusreg shrapnel\" 10} ; shrapnel round, fixed fuze, bursts at 89 m (shrapnel build 2026-11-29)"
+   ]
+  },
+  {
+   "file": "resource/entity/-vehicle/tank_light/ho-ni/ho-ni1.def",
+   "anchor": "\t\t\t{item \"ammo bullet75 jap fg\" 25} ; 2026-12-04 owner: \"batch you can split the shrapnel and canister files into their own mod\": was 22; 3 back from the rounds that moved to the sub-mod robz shrapnel canister (shrapnel 3), total kept | before: was 25; 3 moved to shrapnel, total kept (shrapnel build 2026-11-29, one unit, design 6)",
+   "swap": "\t\t\t{item \"ammo bullet75 jap fg\" 22} ; was 25; 3 moved to shrapnel, total kept (shrapnel build 2026-11-29, one unit, design 6)",
+   "after": [
+    "\t\t\t{item \"ammo bullet75 jap shrapnel\" 3} ; shrapnel round, fixed fuze, bursts at 89 m (shrapnel build 2026-11-29)"
+   ]
+  },
+  {
+   "file": "resource/entity/-vehicle/tank_light/ho-ni/ho-ni2.def",
+   "anchor": "\t\t\t{item \"ammo bullet105 jap fg\" 30} ; 2026-12-04 owner: \"batch you can split the shrapnel and canister files into their own mod\": was 27; 3 back from the rounds that moved to the sub-mod robz shrapnel canister (shrapnel 3), total kept | before: was 30; 3 moved to shrapnel, total kept (shrapnel stage 1 for 105mm_type91_2, owner \"yes\", 2026-11-29; as ho-ni1's 3)",
+   "swap": "\t\t\t{item \"ammo bullet105 jap fg\" 27} ; was 30; 3 moved to shrapnel, total kept (shrapnel stage 1 for 105mm_type91_2, owner \"yes\", 2026-11-29; as ho-ni1's 3)",
+   "after": [
+    "\t\t\t{item \"ammo bullet105 jap shrapnel\" 3} ; shrapnel round for the direct-fire gun 105mm_type91_2, bursts at 89 m (shrapnel stage 1 for 105mm_type91_2, owner \"yes\", 2026-11-29)"
+   ]
+  },
+  {
+   "file": "resource/entity/-vehicle/tank_light/m5a1/m5a1.def",
+   "anchor": "\t\t\t{item \"bullet37 us fg\" 68}\t; 2026-12-04 owner: \"batch you can split the shrapnel and canister files into their own mod\": was 54; 14 back from the rounds that moved to the sub-mod robz shrapnel canister (canister 14), total kept | before: was 68; 14 moved to canister, total kept (canister build 2026-11-29)",
+   "swap": "\t\t\t{item \"bullet37 us fg\" 54}\t; was 68; 14 moved to canister, total kept (canister build 2026-11-29)",
+   "after": [
+    "\t\t\t{item \"bullet37 us canister\" 14}\t; canister round: about 10 % of 146 (study 10) 2026-11-29"
+   ]
+  },
+  {
+   "file": "resource/entity/-vehicle/tank_light/m5a1/m5a1_eng.def",
+   "anchor": "\t\t\t{item \"bullet37 us fg\" 68}\t; 2026-12-04 owner: \"batch you can split the shrapnel and canister files into their own mod\": was 54; 14 back from the rounds that moved to the sub-mod robz shrapnel canister (canister 14), total kept | before: was 68; 14 moved to canister, total kept (canister build 2026-11-29)",
+   "swap": "\t\t\t{item \"bullet37 us fg\" 54}\t; was 68; 14 moved to canister, total kept (canister build 2026-11-29)",
+   "after": [
+    "\t\t\t{item \"bullet37 us canister\" 14}\t; canister round: about 10 % of 146 (study 10) 2026-11-29"
+   ]
+  },
+  {
+   "file": "resource/entity/-vehicle/tank_light/su76/su76.def",
+   "anchor": "\t\t\t{item \"bullet76 rus fg\" 25} ; 2026-12-04 owner: \"batch you can split the shrapnel and canister files into their own mod\": was 22; 3 back from the rounds that moved to the sub-mod robz shrapnel canister (shrapnel 3), total kept | before: was 19; 3 back from canister, total kept (owner 32.2 \"drop the zis then\": no canister for the ZiS-3, 2026-11-29) | before: was 22; 3 moved to shrapnel, total kept (shrapnel build 2026-11-29, year 1942-43, owner S1 \"yes\": by year) | before: was 25; 3 moved to canister, total kept (canister build 2026-11-29)",
+   "swap": "\t\t\t{item \"bullet76 rus fg\" 22} ; was 19; 3 back from canister, total kept (owner 32.2 \"drop the zis then\": no canister for the ZiS-3, 2026-11-29) | before: was 22; 3 moved to shrapnel, total kept (shrapnel build 2026-11-29, year 1942-43, owner S1 \"yes\": by year) | before: was 25; 3 moved to canister, total kept (canister build 2026-11-29)",
+   "after": [
+    "\t\t\t{item \"bullet76 rus shrapnel\" 3} ; shrapnel round, fixed fuze, bursts at 89 m (shrapnel build 2026-11-29)"
+   ]
+  },
+  {
+   "file": "resource/entity/-vehicle/tank_light/su76/su76_guard.def",
+   "anchor": "\t\t\t{item \"bullet76 rus fg\" 25} ; 2026-12-04 owner: \"batch you can split the shrapnel and canister files into their own mod\": was 22; 3 back from the rounds that moved to the sub-mod robz shrapnel canister (shrapnel 3), total kept | before: was 19; 3 back from canister, total kept (owner 32.2 \"drop the zis then\": no canister for the ZiS-3, 2026-11-29) | before: was 22; 3 moved to shrapnel, total kept (shrapnel build 2026-11-29, year 1942-43, owner S1 \"yes\": by year) | before: was 25; 3 moved to canister, total kept (canister build 2026-11-29)",
+   "swap": "\t\t\t{item \"bullet76 rus fg\" 22} ; was 19; 3 back from canister, total kept (owner 32.2 \"drop the zis then\": no canister for the ZiS-3, 2026-11-29) | before: was 22; 3 moved to shrapnel, total kept (shrapnel build 2026-11-29, year 1942-43, owner S1 \"yes\": by year) | before: was 25; 3 moved to canister, total kept (canister build 2026-11-29)",
+   "after": [
+    "\t\t\t{item \"bullet76 rus shrapnel\" 3} ; shrapnel round, fixed fuze, bursts at 89 m (shrapnel build 2026-11-29)"
+   ]
+  },
+  {
+   "file": "resource/entity/-vehicle/tank_light/t26/t26.def",
+   "anchor": "\t\t\t{item \"bullet45 rus fg\" 30}\t; 2026-12-04 owner: \"batch you can split the shrapnel and canister files into their own mod\": was 27; 3 back from the rounds that moved to the sub-mod robz shrapnel canister (canister 3), total kept | before: was 30; 3 moved to canister, total kept (canister build 2026-11-29)",
+   "swap": "\t\t\t{item \"bullet45 rus fg\" 27}\t; was 30; 3 moved to canister, total kept (canister build 2026-11-29)",
+   "after": [
+    "\t\t\t{item \"bullet45 rus canister\" 3}\t; canister round: Soviet tank, 2-4 rounds (study 10) 2026-11-29"
+   ]
+  },
+  {
+   "file": "resource/entity/-vehicle/tank_light/t70/t70.def",
+   "anchor": "\t\t\t{item \"bullet45 rus fg\" 45}\t; 2026-12-04 owner: \"batch you can split the shrapnel and canister files into their own mod\": was 42; 3 back from the rounds that moved to the sub-mod robz shrapnel canister (canister 3), total kept | before: was 45; 3 moved to canister, total kept (canister build 2026-11-29)",
+   "swap": "\t\t\t{item \"bullet45 rus fg\" 42}\t; was 45; 3 moved to canister, total kept (canister build 2026-11-29)",
+   "after": [
+    "\t\t\t{item \"bullet45 rus canister\" 3}\t; canister round: Soviet tank, 2-4 rounds (study 10) 2026-11-29"
+   ]
+  },
+  {
+   "file": "resource/entity/-vehicle/tank_light/t70/t70_guard.def",
+   "anchor": "\t\t\t{item \"bullet45 rus fg\" 45}\t; 2026-12-04 owner: \"batch you can split the shrapnel and canister files into their own mod\": was 42; 3 back from the rounds that moved to the sub-mod robz shrapnel canister (canister 3), total kept | before: was 45; 3 moved to canister, total kept (canister build 2026-11-29)",
+   "swap": "\t\t\t{item \"bullet45 rus fg\" 42}\t; was 45; 3 moved to canister, total kept (canister build 2026-11-29)",
+   "after": [
+    "\t\t\t{item \"bullet45 rus canister\" 3}\t; canister round: Soviet tank, 2-4 rounds (study 10) 2026-11-29"
+   ]
+  },
+  {
+   "file": "resource/entity/-vehicle/tank_medium/m3grant/m3grant.def",
+   "anchor": "\t\t\t{item \"bullet37 us fg\" 27}\t; 2026-12-04 owner: \"batch you can split the shrapnel and canister files into their own mod\": was 21; 6 back from the rounds that moved to the sub-mod robz shrapnel canister (canister 6), total kept | before: was 27; 6 moved to canister, total kept (canister build 2026-11-29)",
+   "swap": "\t\t\t{item \"bullet37 us fg\" 21}\t; was 27; 6 moved to canister, total kept (canister build 2026-11-29)",
+   "after": [
+    "\t\t\t{item \"bullet37 us canister\" 6}\t; canister round: about 10 % of the 57 rounds of 37 mm (study 10) 2026-11-29"
+   ]
+  },
+  {
+   "file": "resource/entity/-vehicle/tank_medium/t34_0/t34_0.def",
+   "anchor": "\t\t\t{item \"ammo bullet76 rus fg\" 57} ; 2026-12-04 owner: \"batch you can split the shrapnel and canister files into their own mod\": was 51; 6 back from the rounds that moved to the sub-mod robz shrapnel canister (shrapnel 4, canister 2), total kept | before: was 55; 4 moved to shrapnel, total kept (shrapnel build 2026-11-29, year 1940-41, owner S1 \"yes\": by year) | before: was 57; 2 moved to canister, total kept (canister build 2026-11-29)",
+   "swap": "\t\t\t{item \"ammo bullet76 rus fg\" 51} ; was 55; 4 moved to shrapnel, total kept (shrapnel build 2026-11-29, year 1940-41, owner S1 \"yes\": by year) | before: was 57; 2 moved to canister, total kept (canister build 2026-11-29)",
+   "after": [
+    "\t\t\t{item \"ammo bullet76 rus shrapnel\" 4} ; shrapnel round, fixed fuze, bursts at 89 m (shrapnel build 2026-11-29)",
+    "\t\t\t{item \"ammo bullet76 rus canister\" 2}\t; canister round: Soviet tank 1940-41, 2-4 rounds (study 10) 2026-11-29"
+   ]
+  },
+  {
+   "file": "resource/entity/-vehicle/tank_medium/t34_2/ot34_2.def",
+   "anchor": "\t\t\t{item \"ammo bullet76 rus fg\" 65} ; 2026-12-04 owner: \"batch you can split the shrapnel and canister files into their own mod\": was 60; 5 back from the rounds that moved to the sub-mod robz shrapnel canister (shrapnel 1, canister 4), total kept | before: was 61; 1 moved to shrapnel, total kept (shrapnel build 2026-11-29, year 1943, owner S1 \"yes\": by year) | before: was 65; 4 moved to canister, total kept (canister build 2026-11-29)",
+   "swap": "\t\t\t{item \"ammo bullet76 rus fg\" 60} ; was 61; 1 moved to shrapnel, total kept (shrapnel build 2026-11-29, year 1943, owner S1 \"yes\": by year) | before: was 65; 4 moved to canister, total kept (canister build 2026-11-29)",
+   "after": [
+    "\t\t\t{item \"ammo bullet76 rus shrapnel\" 1} ; shrapnel round, fixed fuze, bursts at 89 m (shrapnel build 2026-11-29)",
+    "\t\t\t{item \"ammo bullet76 rus canister\" 4}\t; canister round: Soviet tank 1942 on, 2-4 rounds (study 10) 2026-11-29"
+   ]
+  },
+  {
+   "file": "resource/entity/-vehicle/tank_medium/t34_2/t34_2.def",
+   "anchor": "\t\t\t{item \"ammo bullet76 rus fg\" 65} ; 2026-12-04 owner: \"batch you can split the shrapnel and canister files into their own mod\": was 60; 5 back from the rounds that moved to the sub-mod robz shrapnel canister (shrapnel 1, canister 4), total kept | before: was 61; 1 moved to shrapnel, total kept (shrapnel build 2026-11-29, year 1943, owner S1 \"yes\": by year) | before: was 65; 4 moved to canister, total kept (canister build 2026-11-29)",
+   "swap": "\t\t\t{item \"ammo bullet76 rus fg\" 60} ; was 61; 1 moved to shrapnel, total kept (shrapnel build 2026-11-29, year 1943, owner S1 \"yes\": by year) | before: was 65; 4 moved to canister, total kept (canister build 2026-11-29)",
+   "after": [
+    "\t\t\t{item \"ammo bullet76 rus shrapnel\" 1} ; shrapnel round, fixed fuze, bursts at 89 m (shrapnel build 2026-11-29)",
+    "\t\t\t{item \"ammo bullet76 rus canister\" 4}\t; canister round: Soviet tank 1942 on, 2-4 rounds (study 10) 2026-11-29"
+   ]
+  },
+  {
+   "file": "resource/entity/-vehicle/tank_medium/t34_2/t34_2_guard.def",
+   "anchor": "\t\t\t{item \"ammo bullet76 rus fg\" 61} ; 2026-12-04 owner: \"batch you can split the shrapnel and canister files into their own mod\": was 56; 5 back from the rounds that moved to the sub-mod robz shrapnel canister (shrapnel 1, canister 4), total kept | before: was 57; 1 moved to shrapnel, total kept (shrapnel build 2026-11-29, year 1943, owner S1 \"yes\": by year) | before: was 61; 4 moved to canister, total kept (canister build 2026-11-29)",
+   "swap": "\t\t\t{item \"ammo bullet76 rus fg\" 56} ; was 57; 1 moved to shrapnel, total kept (shrapnel build 2026-11-29, year 1943, owner S1 \"yes\": by year) | before: was 61; 4 moved to canister, total kept (canister build 2026-11-29)",
+   "after": [
+    "\t\t\t{item \"ammo bullet76 rus shrapnel\" 1} ; shrapnel round, fixed fuze, bursts at 89 m (shrapnel build 2026-11-29)",
+    "\t\t\t{item \"ammo bullet76 rus canister\" 4}\t; canister round: Soviet tank 1942 on, 2-4 rounds (study 10) 2026-11-29"
+   ]
+  },
+  {
+   "file": "resource/entity/-vehicle/tank_medium/t34_41/t34_41.def",
+   "anchor": "\t\t\t{item \"ammo bullet76 rus fg\" 57} ; 2026-12-04 owner: \"batch you can split the shrapnel and canister files into their own mod\": was 51; 6 back from the rounds that moved to the sub-mod robz shrapnel canister (shrapnel 4, canister 2), total kept | before: was 55; 4 moved to shrapnel, total kept (shrapnel build 2026-11-29, year 1940-41, owner S1 \"yes\": by year) | before: was 57; 2 moved to canister, total kept (canister build 2026-11-29)",
+   "swap": "\t\t\t{item \"ammo bullet76 rus fg\" 51} ; was 55; 4 moved to shrapnel, total kept (shrapnel build 2026-11-29, year 1940-41, owner S1 \"yes\": by year) | before: was 57; 2 moved to canister, total kept (canister build 2026-11-29)",
+   "after": [
+    "\t\t\t{item \"ammo bullet76 rus shrapnel\" 4} ; shrapnel round, fixed fuze, bursts at 89 m (shrapnel build 2026-11-29)",
+    "\t\t\t{item \"ammo bullet76 rus canister\" 2}\t; canister round: Soviet tank 1940-41, 2-4 rounds (study 10) 2026-11-29"
+   ]
+  },
+  {
+   "file": "resource/entity/-vehicle/tank_medium/t34_42/t34_42.def",
+   "anchor": "\t\t\t{item \"ammo bullet76 rus fg\" 75} ; 2026-12-04 owner: \"batch you can split the shrapnel and canister files into their own mod\": was 69; 6 back from the rounds that moved to the sub-mod robz shrapnel canister (shrapnel 2, canister 4), total kept | before: was 71; 2 moved to shrapnel, total kept (shrapnel build 2026-11-29, year 1942, owner S1 \"yes\": by year) | before: was 75; 4 moved to canister, total kept (canister build 2026-11-29)",
+   "swap": "\t\t\t{item \"ammo bullet76 rus fg\" 69} ; was 71; 2 moved to shrapnel, total kept (shrapnel build 2026-11-29, year 1942, owner S1 \"yes\": by year) | before: was 75; 4 moved to canister, total kept (canister build 2026-11-29)",
+   "after": [
+    "\t\t\t{item \"ammo bullet76 rus shrapnel\" 2} ; shrapnel round, fixed fuze, bursts at 89 m (shrapnel build 2026-11-29)",
+    "\t\t\t{item \"ammo bullet76 rus canister\" 4}\t; canister round: Soviet tank 1942 on, 2-4 rounds (study 10) 2026-11-29"
+   ]
+  },
+  {
+   "file": "resource/entity/-vehicle/tank_medium/t34_42/t34_42m.def",
+   "anchor": "\t\t\t{item \"ammo bullet76 rus fg\" 75} ; 2026-12-04 owner: \"batch you can split the shrapnel and canister files into their own mod\": was 69; 6 back from the rounds that moved to the sub-mod robz shrapnel canister (shrapnel 2, canister 4), total kept | before: was 71; 2 moved to shrapnel, total kept (shrapnel build 2026-11-29, year 1942, owner S1 \"yes\": by year) | before: was 75; 4 moved to canister, total kept (canister build 2026-11-29)",
+   "swap": "\t\t\t{item \"ammo bullet76 rus fg\" 69} ; was 71; 2 moved to shrapnel, total kept (shrapnel build 2026-11-29, year 1942, owner S1 \"yes\": by year) | before: was 75; 4 moved to canister, total kept (canister build 2026-11-29)",
+   "after": [
+    "\t\t\t{item \"ammo bullet76 rus shrapnel\" 2} ; shrapnel round, fixed fuze, bursts at 89 m (shrapnel build 2026-11-29)",
+    "\t\t\t{item \"ammo bullet76 rus canister\" 4}\t; canister round: Soviet tank 1942 on, 2-4 rounds (study 10) 2026-11-29"
+   ]
+  },
+  {
+   "file": "resource/properties/resupply_generic.inc",
+   "anchor": "\t\t\t; 2026-12-04 SC-S01 owner: \"batch you can split the shrapnel and canister files into their own mod\": row {item \"bullet75\" \"jap\" \"shrapnel\" \"ammo\" 1 {max 10}{value 4}} moved to the sub-mod robz shrapnel canister",
+   "swap": "\t\t\t{item \"bullet75\" \"jap\" \"shrapnel\" \"ammo\" 1 {max 10}{value 4}}\t; shrapnel round, few per load (shrapnel build 2026-11-29)",
+   "after": []
+  },
+  {
+   "file": "resource/properties/resupply_generic.inc",
+   "anchor": "\t\t\t; 2026-12-04 SC-S02 owner: \"batch you can split the shrapnel and canister files into their own mod\": row {item \"bullet105\" \"jap\" \"shrapnel\" \"ammo\" 1 {max 10}{value 6}} moved to the sub-mod robz shrapnel canister",
+   "swap": "\t\t\t{item \"bullet105\" \"jap\" \"shrapnel\" \"ammo\" 1 {max 10}{value 6}}\t; shrapnel round, few per load (shrapnel stage 1 for 105mm_type91_2, owner \"yes\", 2026-11-29)",
+   "after": []
+  },
+  {
+   "file": "resource/properties/resupply_generic.inc",
+   "anchor": "\t\t\t; 2026-12-04 SC-S03 owner: \"batch you can split the shrapnel and canister files into their own mod\": row {item \"bullet75\" \"jap\" \"shrapnel\" \"ammo\" 1 {max 2}{value 4}} moved to the sub-mod robz shrapnel canister",
+   "swap": "\t\t\t{item \"bullet75\" \"jap\" \"shrapnel\" \"ammo\" 1 {max 2}{value 4}}\t; shrapnel round, few per load (shrapnel build 2026-11-29)",
+   "after": []
+  },
+  {
+   "file": "resource/properties/resupply_generic.inc",
+   "anchor": "\t\t\t; 2026-12-04 SC-S04 owner: \"batch you can split the shrapnel and canister files into their own mod\": row {item \"bullet105\" \"jap\" \"shrapnel\" \"ammo\" 1 {max 2}{value 6}} moved to the sub-mod robz shrapnel canister",
+   "swap": "\t\t\t{item \"bullet105\" \"jap\" \"shrapnel\" \"ammo\" 1 {max 2}{value 6}}\t; shrapnel round, few per load (shrapnel stage 1 for 105mm_type91_2, owner \"yes\", 2026-11-29)",
+   "after": []
+  },
+  {
+   "file": "resource/properties/resupply_generic.inc",
+   "anchor": "\t\t\t; 2026-12-04 SC-S05 owner: \"batch you can split the shrapnel and canister files into their own mod\": row {item \"bullet37\" \"us\" \"canister\" \"ammo\" 1 {max 10}{value 3}} moved to the sub-mod robz shrapnel canister",
+   "swap": "\t\t\t{item \"bullet37\" \"us\" \"canister\" \"ammo\" 1 {max 10}{value 3}}\t; canister round, few per load (study 10) (canister build 2026-11-29)",
+   "after": []
+  },
+  {
+   "file": "resource/properties/resupply_generic.inc",
+   "anchor": "\t\t\t; 2026-12-04 SC-S06 owner: \"batch you can split the shrapnel and canister files into their own mod\": row {item \"bullet37\" \"us\" \"canister\" \"ammo\" 1 {max 2}{value 3}} moved to the sub-mod robz shrapnel canister",
+   "swap": "\t\t\t{item \"bullet37\" \"us\" \"canister\" \"ammo\" 1 {max 2}{value 3}}\t; canister round, few per load (study 10) (canister build 2026-11-29)",
+   "after": []
+  },
+  {
+   "file": "resource/properties/resupply_generic.inc",
+   "anchor": "\t\t\t; 2026-12-04 SC-S07 owner: \"batch you can split the shrapnel and canister files into their own mod\": row {item \"bullet37\" \"us\" \"canister\" \"ammo\" 1 {max 10}{value 3}} moved to the sub-mod robz shrapnel canister",
+   "swap": "\t\t\t{item \"bullet37\" \"us\" \"canister\" \"ammo\" 1 {max 10}{value 3}}\t; canister round, few per load (study 10) (canister build 2026-11-29)",
+   "after": []
+  },
+  {
+   "file": "resource/properties/resupply_generic.inc",
+   "anchor": "\t\t\t; 2026-12-04 SC-S08 owner: \"batch you can split the shrapnel and canister files into their own mod\": row {item \"bullet37\" \"us\" \"canister\" \"ammo\" 1 {max 2}{value 3}} moved to the sub-mod robz shrapnel canister",
+   "swap": "\t\t\t{item \"bullet37\" \"us\" \"canister\" \"ammo\" 1 {max 2}{value 3}}\t; canister round, few per load (study 10) (canister build 2026-11-29)",
+   "after": []
+  },
+  {
+   "file": "resource/properties/resupply_generic.inc",
+   "anchor": "\t\t\t; 2026-12-04 SC-S09 owner: \"batch you can split the shrapnel and canister files into their own mod\": row {item \"bullet37\" \"us\" \"canister\" \"ammo\" 1 {max 2}{value 3}} moved to the sub-mod robz shrapnel canister",
+   "swap": "\t\t\t{item \"bullet37\" \"us\" \"canister\" \"ammo\" 1 {max 2}{value 3}}\t; canister round, few per load (study 10) (canister build 2026-11-29)",
+   "after": []
+  },
+  {
+   "file": "resource/properties/resupply_generic.inc",
+   "anchor": "\t\t\t; 2026-12-04 SC-S10 owner: \"batch you can split the shrapnel and canister files into their own mod\": row {item \"bullet37\" \"us\" \"canister\" \"ammo\" 1 {max 15}{value 30}} moved to the sub-mod robz shrapnel canister",
+   "swap": "\t\t\t{item \"bullet37\" \"us\" \"canister\" \"ammo\" 1 {max 15}{value 30}}\t; lend-lease: value 10 x 3; 2026-11-30 owner: \"49.2 cap to load\" - max was 10",
+   "after": []
+  },
+  {
+   "file": "resource/properties/resupply_generic.inc",
+   "anchor": "\t\t\t; 2026-12-04 SC-S11 owner: \"batch you can split the shrapnel and canister files into their own mod\": row {item \"bullet37\" \"us\" \"canister\" \"ammo\" 1 {max 15}{value 30}} moved to the sub-mod robz shrapnel canister",
+   "swap": "\t\t\t{item \"bullet37\" \"us\" \"canister\" \"ammo\" 1 {max 15}{value 30}}\t; lend-lease: value 10 x 3; 2026-11-30 owner: \"49.2 cap to load\" - max was 2",
+   "after": []
+  },
+  {
+   "file": "resource/properties/resupply_generic.inc",
+   "anchor": "\t\t\t; 2026-12-04 SC-S12 owner: \"batch you can split the shrapnel and canister files into their own mod\": row {item \"bullet45\" \"rus\" \"canister\" \"ammo\" 1 {max 10}{value 3}} moved to the sub-mod robz shrapnel canister",
+   "swap": "\t\t\t{item \"bullet45\" \"rus\" \"canister\" \"ammo\" 1 {max 10}{value 3}}\t; canister round, few per load (study 10) (canister build 2026-11-29)",
+   "after": []
+  },
+  {
+   "file": "resource/properties/resupply_generic.inc",
+   "anchor": "\t\t\t; 2026-12-04 SC-S13 owner: \"batch you can split the shrapnel and canister files into their own mod\": row {item \"bullet76\" \"rus\" \"canister\" \"ammo\" 1 {max 10}{value 4}} moved to the sub-mod robz shrapnel canister",
+   "swap": "\t\t\t{item \"bullet76\" \"rus\" \"canister\" \"ammo\" 1 {max 10}{value 4}}\t; canister round, few per load (study 10) (canister build 2026-11-29)",
+   "after": []
+  },
+  {
+   "file": "resource/properties/resupply_generic.inc",
+   "anchor": "\t\t\t; 2026-12-04 SC-S14 owner: \"batch you can split the shrapnel and canister files into their own mod\": row {item \"bullet76\" \"rus\" \"shrapnel\" \"ammo\" 1 {max 10}{value 4}} moved to the sub-mod robz shrapnel canister",
+   "swap": "\t\t\t{item \"bullet76\" \"rus\" \"shrapnel\" \"ammo\" 1 {max 10}{value 4}}\t; shrapnel round, few per load (shrapnel build 2026-11-29)",
+   "after": []
+  },
+  {
+   "file": "resource/properties/resupply_generic.inc",
+   "anchor": "\t\t\t; 2026-12-04 SC-S15 owner: \"batch you can split the shrapnel and canister files into their own mod\": row {item \"bullet76\" \"rusreg\" \"shrapnel\" \"ammo\" 1 {max 10}{value 4}} moved to the sub-mod robz shrapnel canister",
+   "swap": "\t\t\t{item \"bullet76\" \"rusreg\" \"shrapnel\" \"ammo\" 1 {max 10}{value 4}}\t; regimental shrapnel round, few per load (shrapnel build 2026-11-29)",
+   "after": []
+  },
+  {
+   "file": "resource/properties/resupply_generic.inc",
+   "anchor": "\t\t\t; 2026-12-04 SC-S16 owner: \"batch you can split the shrapnel and canister files into their own mod\": row {item \"bullet76\" \"rusreg\" \"canister\" \"ammo\" 1 {max 10}{value 4}} moved to the sub-mod robz shrapnel canister",
+   "swap": "\t\t\t{item \"bullet76\" \"rusreg\" \"canister\" \"ammo\" 1 {max 10}{value 4}}\t; regimental canister round, few per load, as the rus canister row (owner \"add canister data\", 2026-11-29)",
+   "after": []
+  },
+  {
+   "file": "resource/properties/resupply_generic.inc",
+   "anchor": "\t\t\t; 2026-12-04 SC-S17 owner: \"batch you can split the shrapnel and canister files into their own mod\": row {item \"bullet45\" \"rus\" \"canister\" \"ammo\" 1 {max 2}{value 3}} moved to the sub-mod robz shrapnel canister",
+   "swap": "\t\t\t{item \"bullet45\" \"rus\" \"canister\" \"ammo\" 1 {max 2}{value 3}}\t; canister round, few per load (study 10) (canister build 2026-11-29)",
+   "after": []
+  },
+  {
+   "file": "resource/properties/resupply_generic.inc",
+   "anchor": "\t\t\t; 2026-12-04 SC-S18 owner: \"batch you can split the shrapnel and canister files into their own mod\": row {item \"bullet76\" \"rus\" \"canister\" \"ammo\" 1 {max 2}{value 4}} moved to the sub-mod robz shrapnel canister",
+   "swap": "\t\t\t{item \"bullet76\" \"rus\" \"canister\" \"ammo\" 1 {max 2}{value 4}}\t; canister round, few per load (study 10) (canister build 2026-11-29)",
+   "after": []
+  },
+  {
+   "file": "resource/properties/resupply_generic.inc",
+   "anchor": "\t\t\t; 2026-12-04 SC-S19 owner: \"batch you can split the shrapnel and canister files into their own mod\": row {item \"bullet76\" \"rus\" \"shrapnel\" \"ammo\" 1 {max 2}{value 4}} moved to the sub-mod robz shrapnel canister",
+   "swap": "\t\t\t{item \"bullet76\" \"rus\" \"shrapnel\" \"ammo\" 1 {max 2}{value 4}}\t; shrapnel round, few per load (shrapnel build 2026-11-29)",
+   "after": []
+  },
+  {
+   "file": "resource/properties/resupply_generic.inc",
+   "anchor": "\t\t\t; 2026-12-04 SC-S20 owner: \"batch you can split the shrapnel and canister files into their own mod\": row {item \"bullet76\" \"rusreg\" \"shrapnel\" \"ammo\" 1 {max 2}{value 4}} moved to the sub-mod robz shrapnel canister",
+   "swap": "\t\t\t{item \"bullet76\" \"rusreg\" \"shrapnel\" \"ammo\" 1 {max 2}{value 4}}\t; regimental shrapnel round, few per load (shrapnel build 2026-11-29)",
+   "after": []
+  },
+  {
+   "file": "resource/properties/resupply_generic.inc",
+   "anchor": "\t\t\t; 2026-12-04 SC-S21 owner: \"batch you can split the shrapnel and canister files into their own mod\": row {item \"bullet76\" \"rusreg\" \"canister\" \"ammo\" 1 {max 2}{value 4}} moved to the sub-mod robz shrapnel canister",
+   "swap": "\t\t\t{item \"bullet76\" \"rusreg\" \"canister\" \"ammo\" 1 {max 2}{value 4}}\t; regimental canister round, few per load, as the rus canister row (owner \"add canister data\", 2026-11-29)",
+   "after": []
+  },
+  {
+   "file": "resource/properties/resupply_generic.inc",
+   "anchor": "\t\t\t; 2026-12-04 SC-S22 owner: \"batch you can split the shrapnel and canister files into their own mod\": row {item \"bullet45\" \"rus\" \"canister\" \"ammo\" 1 {max 10}{value 3}} moved to the sub-mod robz shrapnel canister",
+   "swap": "\t\t\t{item \"bullet45\" \"rus\" \"canister\" \"ammo\" 1 {max 10}{value 3}}\t; canister round, few per load (study 10) (canister build 2026-11-29)",
+   "after": []
+  },
+  {
+   "file": "resource/properties/resupply_generic.inc",
+   "anchor": "\t\t\t; 2026-12-04 SC-S23 owner: \"batch you can split the shrapnel and canister files into their own mod\": row {item \"bullet45\" \"rus\" \"canister\" \"ammo\" 1 {max 2}{value 3}} moved to the sub-mod robz shrapnel canister",
+   "swap": "\t\t\t{item \"bullet45\" \"rus\" \"canister\" \"ammo\" 1 {max 2}{value 3}}\t; canister round, few per load (study 10) (canister build 2026-11-29)",
+   "after": []
+  },
+  {
+   "file": "resource/properties/resupply_generic.inc",
+   "anchor": "\t\t\t; 2026-12-04 SC-S24 owner: \"batch you can split the shrapnel and canister files into their own mod\": row {item \"bullet45\" \"rus\" \"canister\" \"ammo\" 1 {max 2}{value 3}} moved to the sub-mod robz shrapnel canister",
+   "swap": "\t\t\t{item \"bullet45\" \"rus\" \"canister\" \"ammo\" 1 {max 2}{value 3}}\t; canister round, few per load (study 10) (canister build 2026-11-29)",
+   "after": []
+  },
+  {
+   "file": "resource/properties/resupply_generic.inc",
+   "anchor": "\t\t\t; 2026-12-04 SC-S25 owner: \"batch you can split the shrapnel and canister files into their own mod\": row {item \"bullet75_ita\" \"shrapnel\" \"ammo\" 1 {max 3}{value 2}} moved to the sub-mod robz shrapnel canister",
+   "swap": "\t\t\t{item \"bullet75_ita\" \"shrapnel\" \"ammo\" 1 {max 3}{value 2}}\t; shrapnel round, few per load (shrapnel build 2026-11-29)",
+   "after": []
+  },
+  {
+   "file": "resource/properties/resupply_generic.inc",
+   "anchor": "\t\t\t; 2026-12-04 SC-S26 owner: \"batch you can split the shrapnel and canister files into their own mod\": row {item \"bullet75_ita\" \"shrapnel\" \"ammo\" 1 {max 3}{value 2}} moved to the sub-mod robz shrapnel canister",
+   "swap": "\t\t\t{item \"bullet75_ita\" \"shrapnel\" \"ammo\" 1 {max 3}{value 2}}\t; shrapnel round, few per load (shrapnel build 2026-11-29)",
+   "after": []
+  }
+ ]
+}

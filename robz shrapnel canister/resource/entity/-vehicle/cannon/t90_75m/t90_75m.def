@@ -1,0 +1,149 @@
+; COPY for the sub-mod RobZ Shrapnel Canister: the main-mod file WITH the shrapnel / canister round lines (2026-12-04, owner: "batch you can split the shrapnel and canister files into their own mod").
+; Made by build/gen_copies.js from the main-mod file of the same path: do not edit here; change the main-mod file, then rerun node build/gen_copies.js.
+{game_entity
+	(include "/properties/cannon.ext")
+	{props "vehicle" "cannon" "wheeled" "round_sandbag2" "vision_cannon_high" "muzzle_medium" "big_weapons" "gun_mode_change"}
+	{props "robz_gun_g2"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g2 (0.6 to 2 t): Type 90 75 mm field gun, 1400 kg [H1r], rules in robz_crash.inc
+
+	; --- Godny hitbox armor (ported from GodnyMod: t90_75m.def) ---
+
+	; --- end Godny hitbox armor ---
+	; 2026-11-30 (owner: "Then keep working on the armor updates"): armour split. Was ("armor_medium") = armor_cannon tur(7) t_thr(6) t_dur(15) s(4) b(10) w(14)
+	; (properties/cannon_armor.ext:66-70), written out here so each part reads its own figure; thresholds and durabilities unchanged.
+	{armor
+		{setting "turret"
+			{thickness 7}	; 2026-11-30 (owner: "Then keep working on the armor updates"): upper carriage or mount, no source figure; unchanged, was 7
+			{threshold  {blast {value 6}}}
+			{durability {blast {value 15}}}
+			{volumes "turret*"}
+		}
+		{setting "gun"
+			{thickness 0}	; 2026-11-30 (owner: "Then keep working on the armor updates"): area 0, so each gun volume reads its own thickness (set below); was 7 for all gun volumes
+			{threshold  {blast {value 4.8}}}
+			{durability {blast {value 12}}}
+			{volumes "gun*"}
+		}
+		{setting "shield"
+			{thickness 4}	; 2026-11-30 (owner: "Then keep working on the armor updates"): [M] gun shield 4, shield4 / shield5 4 (MACE +japan/cannon/75mm_type_90/75mm_type_90.def:15-16): one RobZ shield volume, one plate figure, unchanged; was 4
+			{durability
+				{blast {value 21}}
+				{pierce {value 999}}
+			}
+			{volumes "shield*"}
+		}
+		{setting "wheel"
+			; earlier: 2026-11-30 (owner: "Then keep working on the armor updates"): [M] wheel 10, solid_wheel (GoH properties/vehicle.ext:560-572) on wheelleft / wheelright (MACE +japan/cannon/75mm_type_90/75mm_type_90.def:10-11); was 14
+			{thickness 4}	; 2026-12-03 (owner: "Fix set 126 and 127", Set 126 gun wheels by type): steel disc or cast wheel with a solid rubber tyre 4 [E]: the disc counts (3 to 5 mm), the rubber adds no steel; [H1] Wikipedia Type 90 75 mm: wooden wheels for horse draught, solid rubber tyres for the motorised version (the main one from 1940); was 10
+			{durability {pierce {koef 10}}}	; 2026-12-03 (owner: "Fix set 126 and 127", Set 126 gun wheels by type): wheel pierce wear koef 10 [E], as the class wheel area in cannon_armor.ext (this block does not use the class macro); a rifle round that harms the wheel wears 1/10 to 1/20 of it; was none (thickness x steel 1: one or two rifle hits broke the wheel)
+			{volumes "wheel*"}
+		}
+		{setting "body"
+			{thickness 10}	; 2026-11-30 (owner: "Then keep working on the armor updates"): no real figure for this part of this gun (owner 2026-12-03, item 85.1: "use actual", no Gates of Hell class figure); kept; was 10
+			{threshold  {blast {value 6}}}
+			{durability {blast {value 15}}}
+			{volumes "body*"}
+		}
+	}
+	; earlier: 2026-11-30 (owner: "Then keep working on the armor updates"): [M] barrel 30, gun thickness(30) (MACE +japan/cannon/75mm_type_90/75mm_type_90.def:13); was 7 by the gun area
+	{Volume "gun" {thickness 26}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 26 = 75mm_type90 mean wall 36.9 (mv scale, measured) x 0.7 [E], was 30/30/30/30/30/30
+	{Volume "gun_rot" {thickness 7}}	; 2026-11-30 (owner: "Then keep working on the armor updates"): cradle and recoil gear, no source figure; kept 7 (was 7 by the gun area)
+	{Volume "mount" {thickness 7}}	; 2026-12-03 (owner 99.2 "yes"): gun mount (box on the body bone) 7, the cradle and carriage figure, no source [E] (owner figure); was 0 (no area, no own value)
+
+	("wheel" args "wheelright")
+	("wheel" args "wheelleft")
+
+	("crew_wheeled_gun")
+
+	{placer
+		{place "commander" {visor "commander"} {useVision 0}}
+	}
+
+	{sensor
+		{Visor "commander"
+			{vision "moto_around"}
+			{bone "visor1"}
+		}
+	}
+
+	{boarder
+		{anm "gunner"
+			{forward	{end "pose_pak40_gunlayer" 10}}
+		}
+		{anm "commander"
+			{forward	{end "pose_pak40_charger" 10}}
+		}
+		{anm "driver1"
+			{forward {end "cannon_pak40_pusher_left" 10}}
+		}
+		{anm "driver2"
+			{forward {end "cannon_pak40_pusher_right" 10}}
+		}
+		{anm "seat1"
+			{forward {end "pose_seat_cannon_left" 10}}
+		}
+		{anm "seat2"
+			{forward {end "pose_seat_cannon_right" 10}}
+		}
+	}
+
+	{extender "inventory"
+		{box
+			{item "bullet75 jap aphe" 5}
+			{item "bullet75 jap fg" 3} ; was 5; 2 moved to shrapnel, total kept (shrapnel build 2026-11-29, one unit, design 6)
+			{item "bullet75 jap shrapnel" 2} ; shrapnel round, fixed fuze, bursts at 89 m (shrapnel build 2026-11-29)
+			{item "sandbag_kit2"}
+			{item "plant" 5}
+		}
+	}
+	{Weaponry
+		{place "gun"
+			{weapon "75mm_type90" filling "bullet75 jap aphe" 1}
+			("abm_field_gun")
+			{Rotate}
+		}
+		{place "gun1_2"
+			{type "gun_change_arty"}
+			{weapon "75mm_type90_2"}
+			{basic}
+			{rotate}
+			{charger "gunner"}
+			{StationaryFiring}
+			("abm_howitzer")
+		}
+	}
+	{mass 1428}
+	{volume "standl" {thickness 7}}	; 2026-12-03 ("get all the entities done, dont stop"; owner 93.2: "old carriage"): trail or stand standl 7, the old carriage figure; was 0 (no area, no own figure)
+	{volume "standr" {thickness 7}}	; 2026-12-03 ("get all the entities done, dont stop"; owner 93.2: "old carriage"): trail or stand standr 7, the old carriage figure; was 0 (no area, no own figure)
+	{Extension "t90_75m.mdl"}
+	(include "/properties/selection/robz_selbox_cannon_off.inc" tex("robz_selbox_l2w3.ebm") sx(0.2698) sy(0.3183) ox(-14.6))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 2.97 x 2.41 m [I] from the model, box 4.01 x 3.40 m, class l2w3, centre -0.73 m fore; was (include "/properties/selection/cannon.inc" scale(0.7))
+	{extender "cannon"
+		{animation
+			{switch "close"}
+			{move "cannon_pak40_pusher_left" "cannon_pak40_pusher_right"}
+			{aim "cannon_pak40_gunlayer" ""}
+			{fire  "Cannon_gunlayer_fire-alert" "Cannon_zis3_charger_fire 0.2"}
+			{reload  "" "cannon_pak40_charger"}
+		}
+		{move {obstacle "close"}}
+		{attack {obstacle "open"}}
+		(mod "mp" {rotate_ik_Limit 0})
+	}
+
+	{Chassis "track"
+		("car_trace" fx("tracewheel05") step(0.07) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))
+		("loco_medium")
+	}
+	{bone "turret"
+		{limits -25 25}
+		{speed 0.0007}
+	}
+	{bone "gun_rot"
+		{limits -8 43}
+		{speed 0.0005}
+	}
+	{bone "basis"
+		{limits}
+		{speed 0.007}
+	}
+	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: shells 75 mm)
+}

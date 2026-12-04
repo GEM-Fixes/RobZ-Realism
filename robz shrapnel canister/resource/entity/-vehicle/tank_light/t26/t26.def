@@ -1,0 +1,160 @@
+; COPY for the sub-mod RobZ Shrapnel Canister: the main-mod file WITH the shrapnel / canister round lines (2026-12-04, owner: "batch you can split the shrapnel and canister files into their own mod").
+; Made by build/gen_copies.js from the main-mod file of the same path: do not edit here; change the main-mod file, then rerun node build/gen_copies.js.
+(include "/properties/robz/volumes.inc")
+{game_entity
+	(include "/properties/tank.ext")
+	(include "/properties/selection/robz_selbox_vehicle.inc" tex("robz_selbox_l3w3.ebm") sx(0.273) sy(0.4524))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 4.54 x 2.44 m [I] from the model, box 5.70 x 3.44 m, class l3w3; was (include "/properties/selection/vehicle.inc" scale(1.2))
+
+	{collider "tank.light"}
+	{props "light" "turret_rotator" "vision_vehicle_low" "muzzle_minimum"}
+	{targetClass "light_tank"}
+	{patherId "tank.light"}
+
+	{extender "enumerator"}
+
+	("vol_body_part" name(Body1))
+	;("vol_body_part" name(Body2))	; 2026-12-03 (owner: "get all the entities done"): dead line, the model (t-26_1939.mdl) has no volume "Body2"; commented out, was active
+
+	{volume "body"
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): body, hull (its .vol side tags are turned: bottom = upper surface, rear = belly, front = rear plate, top = nose); [G] t26_39.ext:15-40
+		{thickness 15
+			{front	15}	; rear plate 15, was 15
+			{rear	6}	; belly 6 [G] body1 bottom, was 15
+			{top	15}	; nose plates 15, was 15
+			{bottom	7}	; glacis and engine deck 7 [G] body1 top "Glacis" (engine top 6), was 15
+			{left	15}	; hull side 15, was 15
+			{right	15}	; hull side 15, was 15
+		}
+	}
+	{volume "body1"
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): body1, superstructure (tags turned: front = roof, top = floor, bottom / rear = sides, left = rear, right = front); [G] t26_39.ext:22-26 (body2 15, top 10)
+		{thickness 15
+			{front	10}	; superstructure roof 10, was 15
+			{rear	15}	; superstructure side 15, was 15
+			{top	0.1}	; inner floor on the hull, was 15
+			{bottom	15}	; superstructure side 15, was 15
+			{left	15}	; superstructure rear 15, was 15
+			{right	15}	; superstructure front 15, was 15
+		}
+	}
+	{volume "turret"
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret (tags turned: front = roof, top = floor, left = all walls); [G] t26_39.ext:41-58 (turret 15, top 10)
+		{thickness 15
+			{front	10}	; turret roof 10, was 15
+			{rear	15}	; no face, was 15
+			{top	10}	; turret floor 10, was 10
+			{bottom	15}	; no face, was 10
+			{left	15}	; turret walls 15, was 15
+			{right	15}	; no face, was 15
+		}
+	}
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): macro areas set to 0 so the own slots of body, body1 and turret show (area 0 = own slot, eGameEntityArmor.cpp:135-137); was ("armor_light" turret(15 15 15 10) body(15 15 15 15))
+	("armor_light" turret(0 0 0 0) body(0 0 0 0))
+	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 15/15/15/15
+	{volume "gun" {thickness 23}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 23 = 45mm_20k mean wall 33.3 (small scale, measured) x 0.7 [E], was 15/15/15/15/15/15
+	{volume "gun_breech" {thickness 15}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 15/15/15/15/15/15 (reading unchanged)
+	("armor_mantlet" t(15))
+	("armor_engine"  t(13))
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): the mantlet has a plate behind it (turret front 15), so it is part of the gun
+	;   (owner 2026-11-29: "use layered plates and move the mantlet to gun group , remove it from the spalling"): the tag
+	;   "mantlet_gun" takes it out of the spall rows and the turret hit rows; "-turret" drops the turret tag; was: counted as turret
+	{volume "mantlet" {tags "-turret mantlet_gun"}}
+	("rus_2-5x_sight")
+
+	("crew_2_human_inside_left")
+	("crew_human" place(commander)	door1(emit1) door2(emit2) visor(back))
+
+	{boarder
+		{anm "left"
+			{forward	{begin	"board_tank_left"}}
+			{reverse 	{end	"emit_tank_1_hold"}}
+		}
+		{anm "right"
+			{forward	{begin	"board_tank_right"}}
+			{reverse 	{end	"emit_tank_1_hold"}}
+		}
+		{anm "armor"
+			{forward	{begin	"board_LowArmor"} 	{end "seat_armor"}}
+			{reverse 	{end	"emit_tank_1"}}
+		}
+	}
+
+	("seat_human" place(seat1) bone(seat01) door(emit3)  animation(armor))
+	("seat_human" place(seat2) bone(seat02) door(emit4)  animation(armor))
+
+	{extender "inventory"
+		{box
+			{item "bullet45 rus aphebc" 35}
+			{item "bullet45 rus fg" 27}	; was 30; 3 moved to canister, total kept (canister build 2026-11-29)
+			{item "bullet45 rus canister" 3}	; canister round: Soviet tank, 2-4 rounds (study 10) 2026-11-29
+			{item "ammo dt29_mag" 1500}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D3 Red Army cartridges 1946, 17 %: 300 AP below, was 1800
+			{item "ammo dt29_mag ap" 300}
+		}
+	}
+	{Weaponry
+		("restore_ik_time")
+		{place "gun"
+			{RestoreIKAfterAim}
+			{weapon "45mm_20k" filling "bullet45 rus aphebc" 1}
+			{charger "gunner"}
+			("abm_low_v4")
+		}
+		{place "mgun1"
+			{type "mgun_coaxial"}
+			{weapon "dt_optic" filled}
+			{foresight "foresight4"}
+			{charger "gunner"}
+			("abm_mgun")
+			{basic}
+		}
+		{place "mgun2"
+			{type "mgun_rear"}
+			{weapon "dt" filled}
+			{foresight "foresight5"}
+			{gunner "commander"}
+			{charger "commander"}
+			("abm_mgun")
+		}
+	}
+	{sensor
+		{visor "back"
+			{vision "tank_back"}
+			{bone "foresight5"}
+		}
+	}
+
+	{mass 9800}
+	{Chassis
+		("tank_trace" fx("tracks_sm2") step(0.15) len(0.6))
+		{Locomotion ("locomotion")
+			{maxspeed   31}
+			{maxSpeedAtMaxTurn 6}
+			{StartTime  28}
+			{TurnTime   15}
+			{TurnStart  1.1}
+			{TurnRadius 7}
+			{TurnStop   0.7}
+			{BrakeTime  1}
+			{StopTime   2}
+			{Gears   0.1 0.2 0.3 1}
+			{RearGears  0.25}
+		}
+		{FuelBag
+			{volume 295 }
+			{rate	 12 }
+			{remain 295 }
+			{fuel "fuel"}
+		}
+		{speed {Normal 31} {Fast 31}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 31} {Slow 31}}
+	}
+
+	{Extension "t-26_1939.mdl"}
+
+	{bone "gun_rot"
+		{speed 0.001}
+	}
+	{bone "turret"
+		{speed 0.003}
+	}
+	{tag "sgf_16 sgr_16"}	; SAFETYGEN: hidden wear pool rungs, front 16 mm, rear 16 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
+}

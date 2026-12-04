@@ -15,6 +15,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 
 ## Topics (newest first)
 
+0zzzq. Shrapnel and canister rounds moved to the sub-mod robz shrapnel canister; HE counts back (2026-12-04)
 0zzzp. One piece tear rule by cause: gun shields, wheels, trail legs, carriages, tank turrets (2026-12-04)
 0zzzo. Smaller ammunition crate blast; engineer trucks burn out; guns and mortars neither burn nor explode (2026-12-04)
 0zzzn. Vehicles without real explosives burn out instead of exploding; tank hull fuel leak roll off (2026-12-04)
@@ -102,6 +103,120 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzq. Shrapnel and canister rounds moved to the sub-mod robz shrapnel canister
+
+Owner 2026-12-04: "batch you can split the shrapnel and canister files into their own mod"; the owner then chose: every
+round leaves the main mod, including the old 37 mm canister. Loose tree only; nothing in this topic has run in
+the game [T]. Paths are under resource/ of each mod.
+
+### Rounds that left the main mod
+
+Each ammo file moved from set/stuff/shell/ of the main mod to the same path in robz shrapnel canister, with its
+tail effects (entity/fx/weapon/canister_tail_*, shrapnel_tail_*: 11) and ring carriers
+(entity/service/slicer/canister_carrier_*, shrapnel_carrier_*: 11). The 37 mm round model
+(entity/inventory/-ammo/shell_canister_37, 4 files, from 1.30.10) moved too; its def now names the item
+"bullet37 us canister" (was "bullet37 canister", a name no stuff had since the rename).
+
+| item                     | ammo file                     | gun blocks that fire it                      |
+|--------------------------|-------------------------------|----------------------------------------------|
+| bullet37 us canister     | bullet37.us.canister.ammo     | 37mm_m3, 37mm_m5 (37mm_m6 by from)           |
+| bullet45 rus canister    | bullet45.rus.canister.ammo    | 45mm_20k, 45mm_m42 (+ their from guns)       |
+| bullet76 rus canister    | bullet76.rus.canister.ammo    | 76mm_f32, 76mm_f34, 76mm_l11, 76mm_zis5_vet  |
+| bullet76 rusreg canister | bullet76.rusreg.canister.ammo | 76mm_kt26                                    |
+| bullet76 rus shrapnel    | bullet76.rus.shrapnel.ammo    | 76mm_zis3, f32, f34, l11 (+ vet guns)        |
+| bullet76 rusreg shrapnel | bullet76.rusreg.shrapnel.ammo | 76mm_kt26, 76mm_m43                          |
+| bullet76_rus shrapnel    | bullet76_rus.shrapnel.ammo    | 76mm_1909                                    |
+| bullet75 jap shrapnel    | bullet75.jap.shrapnel.ammo    | 75mm_type90                                  |
+| bullet75_ita shrapnel    | bullet75_ita.shrapnel.ammo    | 75mm_m75_27                                  |
+| bullet105 jap shrapnel   | bullet105.jap.shrapnel.ammo   | 105mm_type91_2                               |
+
+### HE counts back in the main mod
+
+The round load lines left 48 unit defs (entity/-vehicle/); each HE line got back the rounds the canister and
+shrapnel builds had taken from it (total kept; the value equals the "was" count on that line).
+
+| unit def                             | rounds removed   | HE with rounds  | HE now   |
+|--------------------------------------|------------------|-----------------|----------|
+| btr/ba11/ba11.def                    | can 3            | 47              | 50       |
+| btr/m8grayhound/m8grayhound.def      | can 8            | 32              | 40       |
+| cannon/76mm_m1909/76mm_m1909_fin.def | shr 2            | 98              | 100      |
+| cannon/cannone7527/cannone7527.def   | shr 2            | 33              | 35       |
+| cannon/m37/m37.def                   | can 2            | 3               | 5        |
+| cannon/m37/m42.def                   | can 2            | 3               | 5        |
+| cannon/m37/m42_guard.def             | can 2            | 3               | 5        |
+| cannon/m37/m43.def                   | shr 2            | 4               | 6        |
+| cannon/m3cannon/m3cannon.def         | can 1            | 4               | 5        |
+| cannon/t90_75m/t90_75m.def           | shr 2            | 3               | 5        |
+| cannon/t91_105m/t91_105m.def         | shr 2            | 6               | 8        |
+| cannon/zis3/zis3.def                 | shr 1            | 5               | 6        |
+| cannon/zis3/zis3_41.def              | shr 2            | 4               | 6        |
+| cannon/zis3/zis3_42.def              | shr 1            | 8               | 9        |
+| cannon/zis3/zis3_guard.def           | shr 1            | 5               | 6        |
+| car/dodgewc55/dodgewc55.def          | can 8            | 52              | 60       |
+| tank_heavy/kv1/kv1.def               | shr 2, can 4     | 75              | 81       |
+| tank_heavy/kv1/kv1_42.def            | shr 2, can 4     | 75              | 81       |
+| tank_heavy/kv1/kv1_guard.def         | shr 2, can 4     | 71              | 77       |
+| tank_heavy/kv1_41/kv1_40.def         | shr 4, can 2     | 74              | 80       |
+| tank_heavy/kv1_41/kv1_41.def         | shr 4, can 2     | 74              | 80       |
+| tank_heavy/kv1_41/kv1s.def           | shr 2, can 4     | 75              | 81       |
+| tank_heavy/kv1_41/kv1s_42.def        | shr 2, can 4     | 75              | 81       |
+| tank_heavy/kv1_41/kv1s_guard.def     | shr 2, can 4     | 71              | 77       |
+| tank_heavy/kv1_41/kv8_41.def         | can 3            | 47              | 50       |
+| tank_light/bt5/bt5.def               | can 3            | 62              | 65       |
+| tank_light/bt7/bt7_35.def            | can 3            | 89              | 92       |
+| tank_light/bt7/bt7_35k.def           | can 3            | 75              | 78       |
+| tank_light/bt7/bt7_37_0.def          | can 3            | 105             | 108      |
+| tank_light/bt7/bt7_37_1.def          | can 3            | 105             | 108      |
+| tank_light/bt7a/bt7a.def             | can 4, shr 10    | 61              | 75       |
+| tank_light/ho-ni/ho-ni1.def          | shr 3            | 22              | 25       |
+| tank_light/ho-ni/ho-ni2.def          | shr 3            | 27              | 30       |
+| tank_light/m5a1/m5a1.def             | can 14           | 54              | 68       |
+| tank_light/m5a1/m5a1_eng.def         | can 14           | 54              | 68       |
+| tank_light/su76/su76.def             | shr 3            | 22              | 25       |
+| tank_light/su76/su76_guard.def       | shr 3            | 22              | 25       |
+| tank_light/t26/t26.def               | can 3            | 27              | 30       |
+| tank_light/t70/t70.def               | can 3            | 42              | 45       |
+| tank_light/t70/t70_guard.def         | can 3            | 42              | 45       |
+| tank_medium/m3grant/m3grant.def      | can 6            | 21              | 27       |
+| tank_medium/t34_0/t34_0.def          | shr 4, can 2     | 51              | 57       |
+| tank_medium/t34_2/ot34_2.def         | shr 1, can 4     | 60              | 65       |
+| tank_medium/t34_2/t34_2.def          | shr 1, can 4     | 60              | 65       |
+| tank_medium/t34_2/t34_2_guard.def    | shr 1, can 4     | 56              | 61       |
+| tank_medium/t34_41/t34_41.def        | shr 4, can 2     | 51              | 57       |
+| tank_medium/t34_42/t34_42.def        | shr 2, can 4     | 69              | 75       |
+| tank_medium/t34_42/t34_42m.def       | shr 2, can 4     | 69              | 75       |
+
+Supply: 26 rows of properties/resupply_generic.inc are out (37 mm US canister 7, 45 mm Soviet canister 5, 76 mm
+Soviet canister and shrapnel 8, 75 mm and 105 mm Japanese shrapnel 4, 75 mm Italian shrapnel 2). Each row is
+left as a dated comment line SC-S01..SC-S26 that names the row.
+
+### How to get the rounds
+
+Enable robz shrapnel canister after robz realism mod 1.31.0 (it requires the main mod). It brings back the 36
+files and whole copies of the 48 unit defs and resupply_generic.inc WITH the round lines and the lower HE
+counts, as before the split. The copies come from build/gen_copies.js and must be made again after any
+main-mod change to one of those 49 files. Multiplayer: every player needs the same mods.
+The blast test range now requires robz shrapnel canister too.
+
+### Kept in the main mod, should do nothing without the rounds [T]
+
+- Gun {parameters "canister"} / {parameters "shrapnel"} blocks (17 gun files): match no item now; the tail
+  name is read as text and looked up only when a shell flies (engine code read, eStuffBullet.cpp:27).
+- define scale_canister (properties/robz/range_scale.inc): the gun blocks still call it.
+- AI ammo rules {"canister"} {"shrapnel"} (set/target/ammo.set); name texts (desc/mod/ammo/*/shell.inc).
+- Carrier scripts (dummy.inc), blast_hit dispatcher, canister_ring and canister_kill (human.inc), ring
+  guards (cannon.inc, flora.inc, fortify.inc, tank/safeties/blast_safety.inc).
+- Gun fillings: no line changed. A filling is a name start ("bullet76 rus") shared with HE and AP, so it
+  cannot be cut; without the item files in the main mod it finds no canister or shrapnel. With the sub-mod
+  on, the ZiS-3 (76mm_zis3) and M1943 (76mm_m43) fillings still take the canister item from a supply
+  row, as before the split (open item, unchanged).
+- Not rounds, stay: the AP mine fragment dummy "canister" (slicer/canister.def, ex_mine_ap fx, dummy.inc,
+  human.inc effector) and the -ammo_skr shell meshes.
+
+Check in the game [T]: main mod alone: no "No Stuff found" or missing-entity line for canister or shrapnel in
+game.log, the 48 units show the restored HE count; with the sub-mod: the rounds load and fire as before.
+Records: E:\arsenal-tmp\wave23\scsplit\build.records.md.
 
 ## 0zzzp. One piece tear rule by cause: gun shields, wheels, trail legs, carriages, tank turrets
 

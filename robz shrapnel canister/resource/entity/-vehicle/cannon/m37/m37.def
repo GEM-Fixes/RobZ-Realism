@@ -1,0 +1,94 @@
+; COPY for the sub-mod RobZ Shrapnel Canister: the main-mod file WITH the shrapnel / canister round lines (2026-12-04, owner: "batch you can split the shrapnel and canister files into their own mod").
+; Made by build/gen_copies.js from the main-mod file of the same path: do not edit here; change the main-mod file, then rerun node build/gen_copies.js.
+{game_entity
+	(include "/properties/cannon.ext")
+	{props "vehicle" "cannon" "cannon_small" "wheeled" "vision_cannon_low" "muzzle_minimum" "medium_weapons"}
+	{props "robz_gun_g1"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g1 (150 to 600 kg): 45 mm 53-K M1937, 560 kg [H1r], rules in robz_crash.inc
+	; --- Godny hitbox armor (ported from GodnyMod: m37.def) ---
+
+	; --- end Godny hitbox armor ---
+	("armor_light")
+	; 2026-11-30 owner: "59.7 a": shield (area shield*) 4 -> 4.5 mm, 45 mm 53-K shield 4.5 mm (Wikipedia, 45 mm M1942 M-42 article) [I]
+	{armor	; 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right"): per-part figures, Gates of Hell 45mm_m37.def (real mm); shield 4.5 kept, 45mm_m37.def 4.5 agrees
+		{setting "shield" {thickness 4.5}}	; 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right"): shield 4.5 kept [G] 45mm_m37.def shield1-3, shield_lower 4.5 agrees; was 4.5 (59.7 a, [I])
+		; earlier: 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right"): barrel 20 [G] 45mm_m37.def ("gun" thickness 20); was 7
+		{setting "gun" {thickness 23}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 23 (gun 23 = 45mm_20k mean wall 33.3 (small scale, measured) x 0.7 [E], was 20/20/20/20/20/20)
+		; earlier: 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right"): tyres 0.5 [G] vehicle.ext wheel macro thickness 0.5; was 10 (class figure against rifle bullets)
+		{setting "wheel" {thickness 4}}	; 2026-12-03 (owner: "yes to the disc", Set 126 follow-up): steel disc with solid or sponge filled tyre 4 [E]: solid rubber and sponge filled GK tyres cannot go flat, the disc counts (3 to 5 mm); [I] Soviet gun on GK sponge-filled tyres (M-30 GK 1180x165 [H1] fortankmen; USV and F-22 metal truck wheels with rubber tyres [H1] Wikipedia); this carriage family used the same kind; was 0.5
+	}
+	{collider "cannon_small"}
+
+	("wheel" args "wheelright")
+	("wheel" args "wheelleft")
+
+	("crew_wheeled_gun")
+	{boarder
+		{anm "gunner"
+			{forward	{end "pose_m42_gunlayer" 10}}
+		}
+		{anm "commander"
+			{forward	{end "pose_m42_charger" 10}}
+		}
+		{anm "driver1"
+			{forward {end "cannon_pak40_pusher_left" 10}}
+		}
+		{anm "driver2"
+			{forward {end "cannon_pak40_pusher_right" 10}}
+		}
+		{anm "seat1"
+			{forward {end "pose_seat_cannon_left" 10}}
+		}
+		{anm "seat2"
+			{forward {end "pose_seat_cannon_right" 10}}
+		}
+	}
+	("rus_2-5x_sight_no_visor1")
+	{extender "inventory"
+		{box
+			{item "ammo bullet45 rus aphebc" 5}
+			{item "ammo bullet45 rus fg" 3}	; was 5; 2 moved to canister, total kept (canister build 2026-11-29)
+			{item "ammo bullet45 rus canister" 2}	; canister round: towed gun, about 10 % of 15 (study 10) 2026-11-29
+			{item "ammo bullet45 rus apcr" 5}
+		}
+	}
+	{Weaponry
+		{place "gun"
+			{weapon "45mm_20k_at" filling "ammo bullet45 rus aphebc" 1}
+			{Rotate}
+			("abm_field_gun")
+		}
+	}
+	{mass 1200}
+	{armor {setting "stand" {thickness 7} {volumes "stand*"}}}	; 2026-12-03 ("get all the entities done"); owner 93.2 "old carriage": trails standl and standr 7 mm, the old carriage figure; was 0 (no area, no own value)
+	{Extension "m37.mdl"}
+	(include "/properties/selection/robz_selbox_cannon_off.inc" tex("robz_selbox_l2w3.ebm") sx(0.3167) sy(0.3008) ox(-17))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 2.77 x 2.95 m [I] from the model, box 3.79 x 3.99 m, class l2w3, centre -0.85 m fore; was (include "/properties/selection/cannon.inc" scale(0.7))
+	{bone "basis"
+		{limits}
+	}
+	{extender "cannon"
+		{animation
+			{switch "close"}
+			{move "cannon_pak40_pusher_left" "cannon_pak40_pusher_right"}
+			{aim "cannon_m42_gunlayer" ""}
+			{fire  "Cannon_gunlayer_fire-alert" "cannon_m42_charger_fire"}
+			{reload  "" "cannon_m42_charger"}
+		}
+		{move {obstacle "close"}}
+		{attack {obstacle "open"}}
+		(mod "mp" {rotate_ik_Limit 0})
+	}
+	{Chassis "track"
+		("car_trace" fx("tracewheel05") step(0.07) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))
+		("loco_small")
+	}
+	{bone "turret"
+		{limits -30 30}
+		{speed 0.002}
+	}
+	{bone "gun_rot"
+		{limits -10 15}
+		{speed 0.0015}
+	}
+
+	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: shells 45 mm)
+}

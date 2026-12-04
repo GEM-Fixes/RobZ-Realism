@@ -638,7 +638,7 @@
 			{item "bullet75" "jap" "aphe" "ammo" 2 {max 50}{value 4}}
 			{item "bullet75" "jap" "aphe2" "ammo" 2 {max 50}{value 4}}
 			{item "bullet75" "jap" "fg" "ammo" 2 {max 50}{value 4}}
-			{item "bullet75" "jap" "shrapnel" "ammo" 1 {max 10}{value 4}}	; shrapnel round, few per load (shrapnel build 2026-11-29)
+			; 2026-12-04 SC-S01 owner: "batch you can split the shrapnel and canister files into their own mod": row {item "bullet75" "jap" "shrapnel" "ammo" 1 {max 10}{value 4}} moved to the sub-mod robz shrapnel canister
 
 			;{item "bullet75" "japl" "ap" "ammo" 2 {max 50}{value 5}}
 			{item "bullet75" "japl" "aphe" "ammo" 2 {max 50}{value 5}}
@@ -650,7 +650,7 @@
 			{item "bullet88" "jap" "fg" "ammo" 2 {max 50}{value 5}}
 
 			{item "bullet105" "jap" "fg" "ammo" 1 {max 10}{value 6}}
-			{item "bullet105" "jap" "shrapnel" "ammo" 1 {max 10}{value 6}}	; shrapnel round, few per load (shrapnel stage 1 for 105mm_type91_2, owner "yes", 2026-11-29)
+			; 2026-12-04 SC-S02 owner: "batch you can split the shrapnel and canister files into their own mod": row {item "bullet105" "jap" "shrapnel" "ammo" 1 {max 10}{value 6}} moved to the sub-mod robz shrapnel canister
 
 			{item "bullet105" "japl" "aphe" "ammo" 1 {max 30}{value 6}}
 			{item "bullet105" "japl" "fg" "ammo" 1 {max 30}{value 6}}
@@ -740,7 +740,7 @@
 			{item "bullet75" "jap" "aphe" "ammo" 2 {max 7}{value 4}}
 			{item "bullet75" "jap" "aphe2" "ammo" 2 {max 7}{value 4}}
 			{item "bullet75" "jap" "fg" "ammo" 2 {max 7}{value 4}}
-			{item "bullet75" "jap" "shrapnel" "ammo" 1 {max 2}{value 4}}	; shrapnel round, few per load (shrapnel build 2026-11-29)
+			; 2026-12-04 SC-S03 owner: "batch you can split the shrapnel and canister files into their own mod": row {item "bullet75" "jap" "shrapnel" "ammo" 1 {max 2}{value 4}} moved to the sub-mod robz shrapnel canister
 
 			;{item "bullet75" "japl" "ap" "ammo" 2 {max 7}{value 5}}
 			{item "bullet75" "japl" "aphe" "ammo" 2 {max 7}{value 5}}
@@ -752,7 +752,7 @@
 			{item "bullet88" "jap" "fg" "ammo" 2 {max 7}{value 5}}
 
 			{item "bullet105" "jap" "fg" "ammo" 1 {max 6}{value 6}}
-			{item "bullet105" "jap" "shrapnel" "ammo" 1 {max 2}{value 6}}	; shrapnel round, few per load (shrapnel stage 1 for 105mm_type91_2, owner "yes", 2026-11-29)
+			; 2026-12-04 SC-S04 owner: "batch you can split the shrapnel and canister files into their own mod": row {item "bullet105" "jap" "shrapnel" "ammo" 1 {max 2}{value 6}} moved to the sub-mod robz shrapnel canister
 
 			{item "bullet105" "japl" "aphe" "ammo" 1 {max 6}{value 6}}
 			{item "bullet105" "japl" "fg" "ammo" 1 {max 6}{value 6}}
@@ -1016,7 +1016,7 @@
 
 			{item "bullet37" "us" "ap" "ammo" 3 {max 100}{value 3}}
 			{item "bullet37" "us" "fg" "ammo" 3 {max 100}{value 3}}
-			{item "bullet37" "us" "canister" "ammo" 1 {max 10}{value 3}}	; canister round, few per load (study 10) (canister build 2026-11-29)
+			; 2026-12-04 SC-S05 owner: "batch you can split the shrapnel and canister files into their own mod": row {item "bullet37" "us" "canister" "ammo" 1 {max 10}{value 3}} moved to the sub-mod robz shrapnel canister
 
 			{item "bullet57" "us-eng" "us" "ap" "ammo" 3 {max 100}{value 3}}
 			{item "bullet57" "us-eng" "us" "apcbc" "ammo" 3 {max 100}{value 3}}
@@ -1143,7 +1143,7 @@
 
 			{item "bullet37" "us" "ap" "ammo" 3 {max 79}{value 3}}	; 2026-11-30 owner: "49.4 a" - max was 10, raised to the start load
 			{item "bullet37" "us" "fg" "ammo" 3 {max 55}{value 3}}	; 2026-11-30 owner: "49.4 a" - max was 10, raised to the start load
-			{item "bullet37" "us" "canister" "ammo" 1 {max 2}{value 3}}	; canister round, few per load (study 10) (canister build 2026-11-29)
+			; 2026-12-04 SC-S06 owner: "batch you can split the shrapnel and canister files into their own mod": row {item "bullet37" "us" "canister" "ammo" 1 {max 2}{value 3}} moved to the sub-mod robz shrapnel canister
 
 			{item "bullet57" "us" "ap" "ammo" 3 {max 8}{value 3}}
 			{item "bullet57" "us" "apcbc" "ammo" 3 {max 8}{value 3}}
@@ -1234,7 +1234,7 @@
 			{item "hmgun" "inc" "ammo" 30 {max 800}{value 2}}
 			{item "bullet37" "us" "ap" "ammo" 3 {max 100}{value 3}}
 			{item "bullet37" "us" "fg" "ammo" 3 {max 100}{value 3}}
-			{item "bullet37" "us" "canister" "ammo" 1 {max 10}{value 3}}	; canister round, few per load (study 10) (canister build 2026-11-29)
+			; 2026-12-04 SC-S07 owner: "batch you can split the shrapnel and canister files into their own mod": row {item "bullet37" "us" "canister" "ammo" 1 {max 10}{value 3}} moved to the sub-mod robz shrapnel canister
 
 			; 2026-11-30 owner: "45.1 a but make captured or lend lease stuff 10x as expensive and comment it"
 			; added lines for ammo with no line on this side; captured or lend-lease ammo at 10 x the home value
@@ -1293,7 +1293,7 @@
 			{item "hmgun" "inc" "ammo" 30 {max 800}{value 2}}
 			{item "bullet37" "us" "ap" "ammo" 3 {max 10}{value 3}}
 			{item "bullet37" "us" "fg" "ammo" 3 {max 10}{value 3}}
-			{item "bullet37" "us" "canister" "ammo" 1 {max 2}{value 3}}	; canister round, few per load (study 10) (canister build 2026-11-29)
+			; 2026-12-04 SC-S08 owner: "batch you can split the shrapnel and canister files into their own mod": row {item "bullet37" "us" "canister" "ammo" 1 {max 2}{value 3}} moved to the sub-mod robz shrapnel canister
 		}
 		{radius 			8}		;resupply radius in meter
 		{resupplyPeriod 	5}		;resupply period in seconds
@@ -1446,7 +1446,7 @@
 			{item "hmgun" "inc" "ammo" 30 {max 800}{value 2}}
 			{item "bullet37" "us" "ap" "ammo" 3 {max 10}{value 3}}
 			{item "bullet37" "us" "fg" "ammo" 3 {max 10}{value 3}}
-			{item "bullet37" "us" "canister" "ammo" 1 {max 2}{value 3}}	; canister round, few per load (study 10) (canister build 2026-11-29)
+			; 2026-12-04 SC-S09 owner: "batch you can split the shrapnel and canister files into their own mod": row {item "bullet37" "us" "canister" "ammo" 1 {max 2}{value 3}} moved to the sub-mod robz shrapnel canister
 
 			; 2026-11-30 owner: "45.1 a but make captured or lend lease stuff 10x as expensive and comment it"
 			; added lines for ammo with no line on this side; captured or lend-lease ammo at 10 x the home value
@@ -1573,7 +1573,7 @@
 
 			; 2026-11-30 owner: "45.1 a but make captured or lend lease stuff 10x as expensive and comment it"
 			; added lines for ammo with no line on this side; captured or lend-lease ammo at 10 x the home value
-			{item "bullet37" "us" "canister" "ammo" 1 {max 15}{value 30}}	; lend-lease: value 10 x 3; 2026-11-30 owner: "49.2 cap to load" - max was 10
+			; 2026-12-04 SC-S10 owner: "batch you can split the shrapnel and canister files into their own mod": row {item "bullet37" "us" "canister" "ammo" 1 {max 15}{value 30}} moved to the sub-mod robz shrapnel canister
 			{item "bullet88" "eng" "sm" "ammo" 2 {max 30}{value 5}}
 		}
 		{radius 			10}
@@ -1701,7 +1701,7 @@
 
 			; 2026-11-30 owner: "45.1 a but make captured or lend lease stuff 10x as expensive and comment it"
 			; added lines for ammo with no line on this side; captured or lend-lease ammo at 10 x the home value
-			{item "bullet37" "us" "canister" "ammo" 1 {max 15}{value 30}}	; lend-lease: value 10 x 3; 2026-11-30 owner: "49.2 cap to load" - max was 2
+			; 2026-12-04 SC-S11 owner: "batch you can split the shrapnel and canister files into their own mod": row {item "bullet37" "us" "canister" "ammo" 1 {max 15}{value 30}} moved to the sub-mod robz shrapnel canister
 			{item "bullet88" "eng" "sm" "ammo" 2 {max 7}{value 5}}
 		}
 		{radius 			6}
@@ -2015,7 +2015,7 @@
 
 			{item "bullet45" "rus" "aphebc" "ammo" 3 {max 100}{value 3}}
 			{item "bullet45" "rus" "fg" "ammo" 3 {max 100}{value 3}}
-			{item "bullet45" "rus" "canister" "ammo" 1 {max 10}{value 3}}	; canister round, few per load (study 10) (canister build 2026-11-29)
+			; 2026-12-04 SC-S12 owner: "batch you can split the shrapnel and canister files into their own mod": row {item "bullet45" "rus" "canister" "ammo" 1 {max 10}{value 3}} moved to the sub-mod robz shrapnel canister
 
 			{item "bullet57" "rus" "aphebc" "ammo" 3 {max 100}{value 3}}
 			{item "bullet57" "rus" "fg" "ammo" 3 {max 100}{value 3}}
@@ -2025,10 +2025,10 @@
 			{item "bullet76" "rus" "br350sp" "ammo" 2 {max 50}{value 4}}
 			{item "bullet76" "rus" "fg" "ammo" 2 {max 64}{value 4}}
 			{item "bullet76" "rusreg" "fg" "ammo" 2 {max 64}{value 4}}	; 2026-11-29 (merge, owner "it probably had its own rounds check goh"): regimental round of 76mm_kt26 / 76mm_m43, as the row above
-			{item "bullet76" "rus" "canister" "ammo" 1 {max 10}{value 4}}	; canister round, few per load (study 10) (canister build 2026-11-29)
-			{item "bullet76" "rus" "shrapnel" "ammo" 1 {max 10}{value 4}}	; shrapnel round, few per load (shrapnel build 2026-11-29)
-			{item "bullet76" "rusreg" "shrapnel" "ammo" 1 {max 10}{value 4}}	; regimental shrapnel round, few per load (shrapnel build 2026-11-29)
-			{item "bullet76" "rusreg" "canister" "ammo" 1 {max 10}{value 4}}	; regimental canister round, few per load, as the rus canister row (owner "add canister data", 2026-11-29)
+			; 2026-12-04 SC-S13 owner: "batch you can split the shrapnel and canister files into their own mod": row {item "bullet76" "rus" "canister" "ammo" 1 {max 10}{value 4}} moved to the sub-mod robz shrapnel canister
+			; 2026-12-04 SC-S14 owner: "batch you can split the shrapnel and canister files into their own mod": row {item "bullet76" "rus" "shrapnel" "ammo" 1 {max 10}{value 4}} moved to the sub-mod robz shrapnel canister
+			; 2026-12-04 SC-S15 owner: "batch you can split the shrapnel and canister files into their own mod": row {item "bullet76" "rusreg" "shrapnel" "ammo" 1 {max 10}{value 4}} moved to the sub-mod robz shrapnel canister
+			; 2026-12-04 SC-S16 owner: "batch you can split the shrapnel and canister files into their own mod": row {item "bullet76" "rusreg" "canister" "ammo" 1 {max 10}{value 4}} moved to the sub-mod robz shrapnel canister
 
 			{item "bullet85" "rus" "aphe" "ammo" 2 {max 50}{value 5}}
 			{item "bullet85" "rus" "aphebc" "ammo" 2 {max 50}{value 5}}
@@ -2146,7 +2146,7 @@
 
 			{item "bullet45" "rus" "aphebc" "ammo" 3 {max 10}{value 3}}
 			{item "bullet45" "rus" "fg" "ammo" 3 {max 10}{value 3}}
-			{item "bullet45" "rus" "canister" "ammo" 1 {max 2}{value 3}}	; canister round, few per load (study 10) (canister build 2026-11-29)
+			; 2026-12-04 SC-S17 owner: "batch you can split the shrapnel and canister files into their own mod": row {item "bullet45" "rus" "canister" "ammo" 1 {max 2}{value 3}} moved to the sub-mod robz shrapnel canister
 
 			{item "bullet57" "rus" "aphebc" "ammo" 3 {max 8}{value 3}}
 			{item "bullet57" "rus" "fg" "ammo" 3 {max 8}{value 3}}
@@ -2156,10 +2156,10 @@
 			{item "bullet76" "rus" "br350sp" "ammo" 2 {max 7}{value 4}}
 			{item "bullet76" "rus" "fg" "ammo" 2 {max 7}{value 4}}
 			{item "bullet76" "rusreg" "fg" "ammo" 2 {max 7}{value 4}}	; 2026-11-29 (merge, owner "it probably had its own rounds check goh"): regimental round of 76mm_kt26 / 76mm_m43, as the row above
-			{item "bullet76" "rus" "canister" "ammo" 1 {max 2}{value 4}}	; canister round, few per load (study 10) (canister build 2026-11-29)
-			{item "bullet76" "rus" "shrapnel" "ammo" 1 {max 2}{value 4}}	; shrapnel round, few per load (shrapnel build 2026-11-29)
-			{item "bullet76" "rusreg" "shrapnel" "ammo" 1 {max 2}{value 4}}	; regimental shrapnel round, few per load (shrapnel build 2026-11-29)
-			{item "bullet76" "rusreg" "canister" "ammo" 1 {max 2}{value 4}}	; regimental canister round, few per load, as the rus canister row (owner "add canister data", 2026-11-29)
+			; 2026-12-04 SC-S18 owner: "batch you can split the shrapnel and canister files into their own mod": row {item "bullet76" "rus" "canister" "ammo" 1 {max 2}{value 4}} moved to the sub-mod robz shrapnel canister
+			; 2026-12-04 SC-S19 owner: "batch you can split the shrapnel and canister files into their own mod": row {item "bullet76" "rus" "shrapnel" "ammo" 1 {max 2}{value 4}} moved to the sub-mod robz shrapnel canister
+			; 2026-12-04 SC-S20 owner: "batch you can split the shrapnel and canister files into their own mod": row {item "bullet76" "rusreg" "shrapnel" "ammo" 1 {max 2}{value 4}} moved to the sub-mod robz shrapnel canister
+			; 2026-12-04 SC-S21 owner: "batch you can split the shrapnel and canister files into their own mod": row {item "bullet76" "rusreg" "canister" "ammo" 1 {max 2}{value 4}} moved to the sub-mod robz shrapnel canister
 
 			{item "bullet85" "rus" "aphe" "ammo" 2 {max 7}{value 5}}
 			{item "bullet85" "rus" "aphebc" "ammo" 2 {max 7}{value 5}}
@@ -2246,7 +2246,7 @@
 			{item "dshk_belt" "ap" "ammo" 30 {max 1000}{value 2}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 300}
 			{item "bullet45" "rus" "aphebc" "ammo" 3 {max 100}{value 3}}
 			{item "bullet45" "rus" "fg" "ammo" 3 {max 100}{value 3}}
-			{item "bullet45" "rus" "canister" "ammo" 1 {max 10}{value 3}}	; canister round, few per load (study 10) (canister build 2026-11-29)
+			; 2026-12-04 SC-S22 owner: "batch you can split the shrapnel and canister files into their own mod": row {item "bullet45" "rus" "canister" "ammo" 1 {max 10}{value 3}} moved to the sub-mod robz shrapnel canister
 
 			; 2026-11-30 owner: "45.1 a but make captured or lend lease stuff 10x as expensive and comment it"
 			; added lines for ammo with no line on this side; captured or lend-lease ammo at 10 x the home value
@@ -2300,7 +2300,7 @@
 			{item "dshk_belt" "ap" "ammo" 30 {max 1000}{value 2}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 300}
 			{item "bullet45" "rus" "aphebc" "ammo" 3 {max 10}{value 3}}
 			{item "bullet45" "rus" "fg" "ammo" 3 {max 10}{value 3}}
-			{item "bullet45" "rus" "canister" "ammo" 1 {max 2}{value 3}}	; canister round, few per load (study 10) (canister build 2026-11-29)
+			; 2026-12-04 SC-S23 owner: "batch you can split the shrapnel and canister files into their own mod": row {item "bullet45" "rus" "canister" "ammo" 1 {max 2}{value 3}} moved to the sub-mod robz shrapnel canister
 		}
 		{radius 			8}		;resupply radius in meter
 		{resupplyPeriod 	5}		;resupply period in seconds
@@ -2387,7 +2387,7 @@
 			{item "dshk_belt" "ap" "ammo" 30 {max 1000}{value 2}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 300}
 			{item "bullet45" "rus" "aphebc" "ammo" 3 {max 10}{value 3}}
 			{item "bullet45" "rus" "fg" "ammo" 3 {max 10}{value 3}}
-			{item "bullet45" "rus" "canister" "ammo" 1 {max 2}{value 3}}	; canister round, few per load (study 10) (canister build 2026-11-29)
+			; 2026-12-04 SC-S24 owner: "batch you can split the shrapnel and canister files into their own mod": row {item "bullet45" "rus" "canister" "ammo" 1 {max 2}{value 3}} moved to the sub-mod robz shrapnel canister
 
 			; 2026-11-30 owner: "45.1 a but make captured or lend lease stuff 10x as expensive and comment it"
 			; added lines for ammo with no line on this side; captured or lend-lease ammo at 10 x the home value
@@ -2435,7 +2435,7 @@
 
 			{item "bullet75_ita" "ap" "ammo" 2 {max 20}{value 2}}
 			{item "bullet75_ita" "fg" "ammo" 2 {max 15}{value 2}}
-			{item "bullet75_ita" "shrapnel" "ammo" 1 {max 3}{value 2}}	; shrapnel round, few per load (shrapnel build 2026-11-29)
+			; 2026-12-04 SC-S25 owner: "batch you can split the shrapnel and canister files into their own mod": row {item "bullet75_ita" "shrapnel" "ammo" 1 {max 3}{value 2}} moved to the sub-mod robz shrapnel canister
 			{item "bullet90_ita" "ap" "ammo" 2 {max 20}{value 2}}
 			{item "bullet90_ita" "fg" "ammo" 2 {max 15}{value 2}}
 			{item "bullet20_ita" "zenite" "ammo" 10 {max 1720}{value 2}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 100}; 2026-11-30 owner: "49.4 a" - max was 200, raised to the start load
@@ -2560,7 +2560,7 @@
 
 			{item "bullet75_ita" "ap" "ammo" 2 {max 20}{value 2}}
 			{item "bullet75_ita" "fg" "ammo" 2 {max 15}{value 2}}
-			{item "bullet75_ita" "shrapnel" "ammo" 1 {max 3}{value 2}}	; shrapnel round, few per load (shrapnel build 2026-11-29)
+			; 2026-12-04 SC-S26 owner: "batch you can split the shrapnel and canister files into their own mod": row {item "bullet75_ita" "shrapnel" "ammo" 1 {max 3}{value 2}} moved to the sub-mod robz shrapnel canister
 			{item "bullet90_ita" "ap" "ammo" 2 {max 20}{value 2}}
 			{item "bullet90_ita" "fg" "ammo" 2 {max 15}{value 2}}
 			{item "bullet20_ita" "zenite" "ammo" 10 {max 1720}{value 2}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 100}; 2026-11-30 owner: "49.4 a" - max was 200, raised to the start load

@@ -7181,6 +7181,32 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   shell_canister_37.def line 7 still names "bullet37 canister" (no such ammo
                   file since the rename, N-39 c missed it); ZiS-3 and M1943 fillings still take
                   the canister item.
+            N-172 RESULT 18:02 2026-12-04 split built, owner answer to Set 159: "1" (every round leaves
+                  the main mod, incl. the old 37 mm canister). New sub-mod "robz shrapnel
+                  canister" (Require the main mod): 36 round files moved (10 ammo, 11 tails, 11
+                  carriers, 37 mm model 4), 49 whole copies of main mod files WITH the round
+                  lines, written by build/gen_copies.js + round_lines.json (74 rows; rerun after
+                  any main mod change to one of the 49; copies equal the old files byte for
+                  byte). Main mod: round lines out of 48 unit defs, HE counts back; 26 rows out
+                  of resupply_generic.inc (comments SC-S01..26). shell_canister_37.def now names
+                  "bullet37 us canister". Test range: Require the new mod too; entity.set copy
+                  got the includes robz_crash, robz_sa_class, robz_tear. BALANCE 0zzzq, CHANGES.
+                  Records: E:/arsenal-tmp/wave23/scsplit/build.records.md, backups build/orig/.
+                  [T] nothing run in game. [I] gun block tail names stay in 17 main mod gun
+                  files (read as looked up only when a shell flies): check game.log for missing
+                  fx at load. Inert in the main mod [T]: gun blocks, scale_canister, AI ammo
+                  rules, name texts, carrier scripts, human.inc dispatcher, ring guards.
+                  My pick, owner not asked: canister / shrapnel TEST files stay in the blast test
+                  range (their build scripts may not be rerun). Open: ZiS-3 / M1943 filling can
+                  take the canister item at a supply point when the new mod is on; test range
+                  dummy.inc / human.inc copies behind the main mod; a release check that the 49
+                  copies are fresh.
+            N-173 OWNER  18:02 2026-12-04 "Make sure all the half-tracks are setup correctly. Also what is
+                  the practical load gate Also make sure heat and ap rounds have a realistic ammo
+                  load and scales with the he system well Also set blast loads thresholds and
+                  sizes based on individual vehicles and their base loads". Running, read only:
+                  half-track audit (E:/arsenal-tmp/wave23/halftrack/), load survey
+                  (E:/arsenal-tmp/wave23/loadgate/). Builds follow.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat

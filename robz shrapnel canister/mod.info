@@ -1,0 +1,11 @@
+; RobZ Shrapnel Canister: a sub-mod of RobZ Realism 1.31.0 (load it after RobZ Realism)
+; the shrapnel and canister rounds, moved out of the main mod 2026-12-04 (owner: "batch you can split the shrapnel and canister files into their own mod")
+; holds the 36 round files and whole copies of 49 main-mod files WITH the round load lines;
+; after any main-mod change to one of those 49 files run: node build/gen_copies.js
+{Mod
+	{Name "RobZ Shrapnel Canister"}
+	{Desc "Shrapnel and canister rounds for RobZ Realism 1.31.0: the rounds, their effects, and the unit and supply loads that carry them."}
+	{MinGameVersion "3.262"}
+	{MaxGameVersion "3.262"}
+	{Require "robz realism mod 1.31.0"}
+}

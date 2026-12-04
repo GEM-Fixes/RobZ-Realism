@@ -1,0 +1,277 @@
+; COPY for the sub-mod RobZ Shrapnel Canister: the main-mod file WITH the shrapnel / canister round lines (2026-12-04, owner: "batch you can split the shrapnel and canister files into their own mod").
+; Made by build/gen_copies.js from the main-mod file of the same path: do not edit here; change the main-mod file, then rerun node build/gen_copies.js.
+(include "/properties/robz/volumes.inc")
+{game_entity
+	(include "/properties/tank.ext")
+	(include "/properties/selection/robz_selbox_vehicle.inc" tex("robz_selbox_l4w3.ebm") sx(0.3437) sy(0.6421))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 6.75 x 3.27 m [I] from the model, box 8.09 x 4.33 m, class l4w3; was (include "/properties/selection/vehicle.inc" scale(1.2))
+	{collider "tank.heavy"}
+	{props "heavy" "turret_rotator" "vision_vehicle_high" "muzzle_medium" "kv1"}
+	{tag "diesel_exhaust"}
+
+	; --- Godny hitbox armor (ported from GodnyMod: kv1.def) ---
+	{volume "body1"	;нижн€€ часть корпуса
+		{tags "body"}
+		{component "body"}
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): body1, lower hull; [G] kv1_42.ext:20-29, :57-70
+		{thickness 90
+			; cast: nominal 100 mm x 0.9403 (Gates of Hell cast-steel formula at a 75 mm shell, CastSteel 0.8 hull_armor2 kv1_42.ext:65, applique 25 + lower plate 75; owner 2026-11-29 "As recommended") = 94
+			{front	94}	; lower front plate 75 + 25 applique, was 100 | old note:нлд усиление
+			{rear	70}	; lower rear plates 70 [G] engine1 :39, was 75
+			{top	0.1}	; inner face under body2 / body3, was 40 | old note:внутренн€€ стенка
+			{bottom	40}	; belly 40 [G] body1 :20 (rear belly 30 shares this slot), was 40
+			{left	90}	; hull sides 90 (both sides) [G] body1 :20, was 75
+			; cast: nominal 65 mm x 0.8443 (Gates of Hell cast-steel formula at a 75 mm shell, CastSteel 0.76 hull_armor1 kv1_42.ext:57, applique 25 + glacis 40; owner 2026-11-29 "As recommended") = 54.9
+			{right	54.9}	; upper glacis 40 + 25 applique (the 64 deg faces ahead of the driver plate), was 75 | old note:гласис
+		}
+	}
+	{volume "body2"	;верхн€€ часть корпуса
+		{tags "body"}
+		{component "body"}
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): body2, fighting compartment; [G] kv1_42.ext:30-38, :71-77
+		{thickness 90
+			; cast: nominal 105 mm x 0.9283 (Gates of Hell cast-steel formula at a 75 mm shell, CastSteel 0.78 hull_armor3 kv1_42.ext:71, applique 30 + upper plate 75; owner 2026-11-29 "As recommended") = 97.5
+			{front	97.5}	; driver plate 75 + 30 applique, was 100 | old note:мехвод
+			{rear	0.1}	; inner wall against body3, was 75 | old note:внутренн€€ стенка мто
+			{top	40}	; hull roof 40 [G] body2 :30, was 40
+			{bottom	0.1}	; inner face over body1, was 40 | old note:внутренн€€ стенка
+			{left	90}	; upper hull side 90, was 75
+			{right	90}	; upper hull side 90, was 75
+		}
+	}
+	{volume "body3"	;моторное верх
+		{tags "body"}
+		{component "body"}
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): body3, engine compartment top; [G] kv1_42.ext:48-56
+		{thickness 90
+			{front	0.1}	; inner faces (floor over body1, wall against body2), was 100 | old note:внутренн€€ стенка
+			{rear	70}	; upper rear plate 70 [G] engine2 :48, was 75
+			{top	30}	; engine deck 30 [G] engine2 :48, was 40
+			{bottom	70}	; underside of the rear overhang, part of the rear plates 70, was 40
+			{left	90}	; hull side 90, was 75
+			{right	90}	; hull side 90, was 75
+		}
+	}
+	{volume "turret"
+		{tags "turret"}
+		{component "turret"}
+		{able {holed}}
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret, upper part of the cast turret; [G] kv1_42.ext:98-111 (turret1 / turret2 105, top 40, bottom 40, CastSteel 0.8063)
+		; old note on the thickness line:лита€ ут€желенна€ башн€
+		; old commented line kept:{front 110}
+		; old commented line kept:{rear 110}
+		{thickness 100.2
+			; cast: nominal 105 mm x 0.9546 (Gates of Hell cast-steel formula at a 75 mm shell, CastSteel 0.8063; owner 2026-11-29 "As recommended") = 100.2
+			{front	100.2}	; cast turret front 105, was 75
+			{rear	100.2}	; cast turret rear 105 (turret6 90 not placed: no RobZ volume known for it), was 60
+			; cast: nominal 40 mm x 0.8506 (Gates of Hell cast-steel formula at a 75 mm shell, CastSteel 0.8063; owner 2026-11-29 "As recommended") = 34
+			{top	34}	; turret roof 40 cast, was 35
+			; cast: nominal 40 mm x 0.8506 (Gates of Hell cast-steel formula at a 75 mm shell, CastSteel 0.8063; owner 2026-11-29 "As recommended") = 34
+			{bottom	34}	; bustle underside 40 cast [G] turret2 bottom :105, was 35
+			{left	100.2}	; cast turret side 105, was 75
+			{right	100.2}	; cast turret side 105, was 75
+		}
+	}
+	{volume "turret1"
+		{tags "turret"}
+		{component "turret"}
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret1, lower part of the cast turret; [G] kv1_42.ext:98-111
+		; old commented line kept:{front 110}
+		; old commented line kept:{rear 110}
+		{thickness 100.2
+			; cast: nominal 105 mm x 0.9546 (Gates of Hell cast-steel formula at a 75 mm shell, CastSteel 0.8063; owner 2026-11-29 "As recommended") = 100.2
+			{front	100.2}	; cast turret front 105, was 75
+			{rear	100.2}	; cast turret rear 105, was 60
+			{top	0.1}	; inner face under the turret volume, was 35 | old note:внутренн€€ стенка
+			; cast: nominal 40 mm x 0.8506 (Gates of Hell cast-steel formula at a 75 mm shell, CastSteel 0.8063; owner 2026-11-29 "As recommended") = 34
+			{bottom	34}	; turret floor at the ring 40 cast, was 35
+			{left	100.2}	; cast turret side 105, was 75
+			{right	100.2}	; cast turret side 105, was 75
+		}
+	}
+	("vol_turret_hole_only" name(hole_man))
+	{volume "mantlet"
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet, own slots now shown (mantlet macro 0); [G] kv1_42.ext:126-130 (barrel1 75, front 90, CastSteel); layered: mantlet in front of turret 100.2 (owner 2026-11-29: "use layered plates")
+		{thickness 68
+			; cast: nominal 90 mm x 0.9306 (Gates of Hell cast-steel formula at a 75 mm shell, CastSteel 0.8063; owner 2026-11-29 "As recommended") = 83.8
+			{front	83.8}	; mantlet face 90 cast, was 90
+			{rear	0.1}	; inner face inside the turret, was 90 | old note:орудие дает небольшую броню
+			{top	68}	; mantlet 75 cast, was 90
+			{bottom	68}	; mantlet 75 cast, was 90
+			; cast: nominal 75 mm x 0.9066 (Gates of Hell cast-steel formula at a 75 mm shell, CastSteel 0.8063; owner 2026-11-29 "As recommended") = 68
+			{left	68}	; mantlet 75 cast, was 90
+			{right	68}	; mantlet 75 cast, was 90
+		}
+	}
+	{volume "engine"
+		;{thickness 10}	; 2026-12-03 (owner: "get all the entities done, dont stop"): hidden: the class area reads front 40, top 40, left 75, right 75, rear 60, bottom 40 on every side (area wins over the own slot, eGameEntityArmor.cpp:135), so this own value was read by nothing; was {thickness 10} on engine, read values unchanged
+	}
+	; --- end Godny hitbox armor ---
+	; 2026-12-03 (owner: "get all the entities done, dont stop"): dead line, model kv1.mdl has no volume turret2 (armour tool: not in the model; no part of that name or spelling); was tag turret and component only, no figure
+	;{volume "turret2"
+	;	{tags "turret"}
+	;	{component "turret"}
+	;}
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): macro areas set to 0 so the own slots of body1-3, turret, turret1 show (area 0 = own slot, eGameEntityArmor.cpp:135-137);
+	;   was turret(75 75 60 35) body(100 75 75 40): the cast turret read 75 and the glacis 75
+	("armor_heavy" turret(0 0 0 0) body(0 0 0 0))
+	; 2026-11-29 (owner: "yes", per-unit track figure; "5.2 change to gates", "Assume goh is right"): tracks 20, [G] kv1_39.ext:10, kv1_40.ext:10 (KV-1 family 20); was 30
+	;   (class macro armor_heavy, properties/tank_unarmed.ext). The own slot of trackleft / trackright is hidden while the
+	;   area is non-zero (eGameEntityArmor.cpp:135-137), so the "track" area is named again here: same-name settings merge
+	;   and the later {thickness} wins (eGameEntityArmor.cpp:316-329, :433-448); patterns, durability, threshold stay.
+	{armor {setting "track" {thickness 20}}}
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): gun barrel 25, [G] kv1_42.ext:11 (KV-1 family 25); was 30 (class macro armor_heavy). Named again as the
+	;   track area above: same-name settings merge and the later {thickness} wins
+	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 25/25/25/25
+	{volume "gun" {thickness 26}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 26 = 76mm_zis5 mean wall 37.4 (mv scale, measured) x 0.7 [E], was 25/25/25/25/25/25
+	{volume "gun_breech" {thickness 25}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 25/25/25/25/25/25 (reading unchanged)
+	("armor_engine"  t(40 75 60 40))
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet area 0 so its own slots show (face 83.8, rest 68.0, inner rear 0.1); was t(90)
+	("armor_mantlet" t(0))
+	("shield" args 25)
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): the mantlet has a plate behind it (turret front 100.2), so it is part of the gun
+	;   (owner 2026-11-29: "use layered plates and move the mantlet to gun group , remove it from the spalling"): the tag
+	;   "mantlet_gun" takes it out of the spall rows and the turret hit rows; "-turret" drops the turret tag set by
+	;   armor_mantlet; was: counted as turret
+	{volume "mantlet" {tags "-turret mantlet_gun"}}
+	("rus_2-5x_sight")
+
+
+	{extender "enumerator"}
+
+	("crew_4_human_extended")
+	{boarder
+		{anm "driver"
+			{forward	{begin	"board_Kv-85"}}
+			{reverse 	{end	"emit_tank_1_hold"}}
+		}
+		{anm "left"
+			{forward	{begin	"board_tank_left"} {end "seat_gunner_stand"}}
+			{reverse 	{end	"emit_tank_2_hold"}}
+		}
+		{anm "right"
+			{forward	{begin	"board_tank_left"} {end "seat_gunner_stand"}}
+			{reverse 	{end	"emit_tank_2_hold"}}
+		}
+		{anm "armor"
+			{forward	{begin	"board_highArmor"} 	{end "pose_seat_armor_1"}}
+			{reverse 	{end	"emit_tank_2"}}
+		}
+		{anm "armor1"
+			{forward	{begin	"board_lowArmor"} {end "pose_seat_armor_2"}}
+			{reverse 	{end	"emit_body"}}
+		}
+		{anm "armor2"
+			{forward	{begin	"board_lowArmor"} {end "pose_seat_armor_1"}}
+			{reverse 	{end	"emit_body"}}
+		}
+	}
+
+	("gunner_visible")
+
+	("seat_human" place(seat1) bone(seat01) door(emit3)  animation(armor1))
+	("seat_human" place(seat2) bone(seat02) door(emit4)  animation(armor))
+	("seat_human" place(seat3) bone(seat03) door(emit5)  animation(armor))
+	("seat_human" place(seat4) bone(seat04) door(emit6)  animation(armor1))
+	("seat_human" place(seat5) bone(seat05) door(emit7)  animation(armor))
+	("seat_human" place(seat6) bone(seat06) door(emit8)  animation(armor1))
+
+	{sensor
+		{visor "back"
+			{vision "tank_back"}
+			{bone "foresight4"}
+		}
+		{visor "main"
+			{vision "tank_main-m"}
+		}
+	}
+
+	{extender "inventory"
+		{box
+			{item "ammo bullet76 rus br350b" 18}
+			{item "ammo bullet76 rus br350sp" 5}
+			{item "ammo bullet76 rus fg" 71} ; was 73; 2 moved to shrapnel, total kept (shrapnel build 2026-11-29, year 1941-42, owner S1 "yes": by year) | before: was 77; 4 moved to canister, total kept (canister build 2026-11-29)
+			{item "ammo bullet76 rus shrapnel" 2} ; shrapnel round, fixed fuze, bursts at 89 m (shrapnel build 2026-11-29)
+			{item "ammo bullet76 rus canister" 4}	; canister round: Soviet tank 1942 on, 2-4 rounds (study 10) 2026-11-29
+			{item "ammo bullet76 rus apcr" 8}
+			{item "ammo bullet76 rus heat" 5}
+			;{item "dt" filling "ammo mgun green" 60 {user "mgun"}}
+			{item "ammo dt29_mag" 1740}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D3 Red Army cartridges 1946, 17 %: 360 AP below, was 2100
+			{item "ammo dt29_mag ap" 360}
+		}
+	}
+	{Weaponry
+		("restore_ik_time")
+		{place "gun"
+			{RestoreIKAfterAim}
+			{weapon "76mm_zis5_vet" filling "ammo bullet76 rus br350b" 1}
+			("abm_veteran")
+		}
+		;{place "mgun"
+		;	{type "mgun_aa"}
+		;	{gunner "gunner2"}
+		;	{charger "gunner2"}
+		;	{LinkBone "mgun_rot"}
+		;	{LinkAnimation "off"}
+		;	("abm_mgun")
+		;}
+		{place "mgun1"
+			{type "mgun_rear"}
+			{weapon "dt" filled}
+			{foresight "foresight4"}
+			{gunner "commander"}
+			{charger "commander"}
+			("abm_mgun")
+		}
+		{place "mgun2"
+			{type "mgun_coaxial"}
+			{weapon "dt_optic" filled}
+			{foresight "foresight5"}
+			("abm_mgun")
+			{basic}
+		}
+		{place "mgun3"
+			{type "mgun_hull"}
+			{weapon "dt" filled}
+			{foresight "foresight6"}
+			{gunner "driver"}
+			{charger "driver"}
+			("abm_mgun")
+		}
+	}
+
+	{mass 47500}
+	{Chassis
+		("tank_trace" fx("tracks_big") step(0.47) len(0.3))
+		{Locomotion ("locomotion")
+			{MaxSpeed	28}
+			{maxSpeedAtMaxTurn 3}
+			{StartTime	46.75}
+			{TurnTime	22.5}
+			{TurnStart  1.9}
+			{BrakeTime  3.0}
+			{StopTime   3.5}
+			{TurnRadius 10}
+			{TurnStop   1}
+			{Gears	0.13 0.21 0.29 1.0}
+			{RearGears 0.1 0.2}
+		}
+		{FuelBag
+			{volume 600 }
+			{rate	33 }
+			{remain 600 }
+			{fuel "fuel"}
+		}
+		{speed {Normal 28} {Fast 28}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 28} {Slow 28}}
+	}
+
+	{Extension "kv1.mdl"}
+
+
+	{bone "turret"
+		{speed 0.002}
+	}
+	{bone "gun_rot"
+		{speed 0.001}
+	}
+	{tag "sgf_90 sgr_70"}	; SAFETYGEN: hidden wear pool rungs, front 90 mm, rear 70 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
+}

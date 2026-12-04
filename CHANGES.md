@@ -11,6 +11,25 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Shrapnel and canister rounds moved to their own sub-mod (2026-12-04, not run in the game)
+
+- Owner: "batch you can split the shrapnel and canister files into their own mod"; the owner then chose: every round
+  leaves the main mod, including the old 37 mm canister. New sub-mod folder "robz shrapnel canister" (name RobZ
+  Shrapnel Canister, Require robz realism mod 1.31.0). Values in BALANCE.md 0zzzq.
+- Moved, 36 files: 10 rounds (37 mm US canister; 45 mm and 76 mm Soviet canister; 76 mm Soviet, 75 mm Italian,
+  75 mm and 105 mm Japanese shrapnel), 11 tail effects, 11 ring carriers, the 4 files of the 37 mm round model.
+  The moved model def now names the item "bullet37 us canister" (it still named the old "bullet37 canister").
+- Main mod: round load lines out of 48 unit defs, each HE count back to its "was" value (total kept); 26 supply
+  rows out of properties/resupply_generic.inc (each left as a dated comment line SC-S01..SC-S26).
+- Sub-mod: whole copies of those 49 files WITH the round lines, made by build/gen_copies.js from the current
+  main-mod file (49 of 49 equal the old files byte for byte). Rerun it after any main-mod change to one of them.
+- Kept in the main mod, should do nothing without the rounds, not run [T]: gun {parameters} blocks,
+  scale_canister, AI ammo rules (ammo.set), name texts, carrier scripts (dummy.inc), blast dispatcher and ring
+  bands (human.inc), ring guards (cannon, flora, fortify, blast_safety).
+- Blast test range: now also requires robz shrapnel canister; its entity.set copy got the 3 includes of
+  2026-12-04 (robz_crash.inc, robz_sa_class.inc, robz_tear.inc) at the main-mod place. Its build scripts were
+  not run.
+
 ## One piece tear rule by cause: guns, wheels, tank turrets (2026-12-04, commit fbb7d02c1, not run in the game)
 
 - Owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally"; "The

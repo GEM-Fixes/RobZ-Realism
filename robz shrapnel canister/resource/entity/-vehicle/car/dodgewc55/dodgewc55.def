@@ -1,0 +1,170 @@
+; COPY for the sub-mod RobZ Shrapnel Canister: the main-mod file WITH the shrapnel / canister round lines (2026-12-04, owner: "batch you can split the shrapnel and canister files into their own mod").
+; Made by build/gen_copies.js from the main-mod file of the same path: do not edit here; change the main-mod file, then rerun node build/gen_copies.js.
+(include "/properties/robz/volumes.inc")
+{game_entity
+	(include "/properties/car.ext")
+	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l3w2.ebm") sx(0.2476) sy(0.431) ox(2))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 4.29 x 2.15 m [I] from the model, box 5.43 x 3.12 m, class l3w2, centre 0.10 m fore; was (include "/properties/selection/vehicle.inc" scale(1.1))
+	{mass 2300}
+	{extension "crew.ext"}
+	{props "vehicle" "car" "wheeled" "turn_over" "turret" "with_gun" "vision_vehicle_low" "muzzle_minimum"}
+	{PatherId "vehicle.small"}
+	("armor_light" args 1.0)
+	{armor ; 2026-12-03 (owner 86.6: "give accurate numbers where possible and ask about unknowns") soft parts per def from Gates of Hell; merges with the car.ext settings of the same name, car.ext untouched
+		{setting "body" {thickness 2}} ; 2026-12-03 (owner 86.6: "give accurate numbers where possible and ask about unknowns") body, bed and cab sheet 2 [G] m6_gmc.def car.ext car_thickness default body 2, was 4 (car.ext area body*)
+		{setting "engine" {thickness 1.5}} ; 2026-12-03 (owner 86.6: "give accurate numbers where possible and ask about unknowns") bonnet and engine 1.5 [G] m6_gmc.def car.ext car_thickness default engine 1.5, was 6 (car.ext area engine*)
+		{setting "wheel" {thickness 0.5}} ; 2026-12-03 (owner 86.6: "give accurate numbers where possible and ask about unknowns"; 86.1 tyres) pneumatic tyre 0.5 [G] m6_gmc.def wheel macro (vehicle.ext 0.5), was 2 (car.ext area wheel*)
+	}
+
+	("wheel" args "wheelright1")
+	("wheel" args "wheelleft1")
+	("wheel" args "wheelright2")
+	("wheel" args "wheelleft2")
+	; 2026-11-30 owner: "56.1 sure"
+	; damage audit: the model names its wheel volumes wheell1 / wheelr1 / wheell2 / wheelr2 (base game fault)
+	{volume "wheell1" {thickness 0.5} {tags "wheel"} {component "wheelleft1"} {able {NoWoundDecal}}}
+	{volume "wheelr1" {thickness 0.5} {tags "wheel"} {component "wheelright1"} {able {NoWoundDecal}}}
+	{volume "wheell2" {thickness 0.5} {tags "wheel"} {component "wheelleft2"} {able {NoWoundDecal}}}
+	{volume "wheelr2" {thickness 0.5} {tags "wheel"} {component "wheelright2"} {able {NoWoundDecal}}}
+
+	{armor
+		{setting "turret"
+			{thickness 6.35} ; 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right") gun shield 1/4 inch [G] m6_gmc.def shield 6.4, was 5
+			{threshold
+				{blast
+					{value 8}
+				}
+				{pierce
+					{value 7}
+				}
+			}
+			{durability
+				{blast
+					{value 17}
+				}
+				{pierce
+					{value 22}
+				}
+			}
+			{volumes "turret"}
+		}
+		{setting "gun"
+			{durability
+				{blast
+					{koef 2}
+				}
+			}
+			{threshold
+				{blast
+					{value 15}
+				}
+				{pierce
+					{value 16}
+				}
+			}
+			{volumes "gun"}
+		}
+	}
+	{sensor
+		{visor "gunner1" {bone "mgun"}}
+	}
+	{placer
+		{place "gunner1" {useVision} {visor "gunner1"}}
+	}
+	{sensor
+		{visor "view-around"
+			{vision "moto_around"}
+			{bone "basis"}
+		}
+		{visor "main"
+			{vision "tank_main-l"}
+			{bone "turret"}
+		}
+		{visor "driver"
+			{vision "vehicle_main"}
+			{bone "visor2"}
+		}
+		{visor "mgun2"
+			{vision "mp_soldier"}
+			{bone "mgun2"}
+		}
+	}
+	("us_3x_sight")
+	{extender "inventory"
+		{box
+			{item "bullet37 us ap" 25}
+			{item "bullet37 us fg" 52}	; was 60; 8 moved to canister, total kept (canister build 2026-11-29)
+			{item "bullet37 us canister" 8}	; canister round: about 10 % of 85 (study 10) 2026-11-29
+			{item  "ammo vickersk_mag" 1440}
+		}
+	}
+	{Weaponry
+		{place "gun"
+			{weapon "37mm_m6" filled}
+			{gunner "gunner"}
+			{charger "gunner1"}
+			("abm_low")
+		}
+		{place "mgun2"
+			{type "mgun_main"}
+			{weapon "vickers_k" filled}
+			{LinkBone "mgun2"}
+			{gunner "commander"}
+			{charger "commander"}
+			{foresight "foresight5"}
+			("abm_mgun")
+			{basic}
+		}
+	}
+	{Chassis
+		{Locomotion ("locomotion")
+			{TurnRadius	5}
+			{MaxSpeed 89}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 89 km/h [H]; was {Maxspeed 36}
+			{StartTime 18}
+			{maxSpeedAtMaxTurn 8}
+		}
+		{FuelBag
+			{volume 80 }
+			{rate	10 }
+			{remain 80 }
+			{fuel "fuel"}
+		}
+		{speed {Normal 89} {Fast 89}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 12} {Slow 20}}
+		("car_trace" fx("tracewheel01a") step(0.08) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))
+		("car_trace" fx("tracewheel01a") step(0.08) wheell("wlr") wheelr("wrr") bonel("FXtraceL2") boner("FXtraceR2"))
+	}
+	; --- Godny hitbox armor (ported from GodnyMod: dodgewc55.def) ---
+	("vol_body_part" name(body))	; 2026-12-03 armour check ("get all the entities done, dont stop"): own mm(6) hidden by the area body figure 2 of this def, which is what the volume reads (said once there); was "vol_body_plate" mm(6)
+	("vol_body_part" name(body1))	; 2026-12-03 armour check ("get all the entities done, dont stop"): own mm(6) hidden by the area body figure 2 of this def, which is what the volume reads (said once there); was "vol_body_plate" mm(6)
+	("vol_body_part" name(body2))	; 2026-12-03 armour check ("get all the entities done, dont stop"): own mm(6) hidden by the area body figure 2 of this def, which is what the volume reads (said once there); was "vol_body_plate" mm(6)
+	("vol_body_part" name(body3))	; 2026-12-03 armour check ("get all the entities done, dont stop"): own mm(6) hidden by the area body figure 2 of this def, which is what the volume reads (said once there); was "vol_body_plate" mm(6)
+	{volume "turret"
+		{thickness 6.35} ; 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right") gun shield 1/4 inch [G] m6_gmc.def shield 6.4, was 5
+	}
+	{volume "gun"
+	; earlier: 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right") 37 mm barrel [G] m6_gmc.def gun thickness(20), was 5
+		{thickness 19}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 19 = 37mm_m6 mean wall 27.3 (small scale, measured) x 0.7 [E], was 20/20/20/20/20/20
+	}
+	; --- end Godny hitbox armor ---
+	{component "gun"
+		{RepairTime 20}
+	}
+	{component "turret"
+		{RepairTime 20}
+	}
+	{Extension "dodgewc55.mdl"}
+
+	{bone "mgun2_rot"
+		{speed 0.03}
+	}
+	{bone "mgun2_rot"
+		{limits -40 40}
+	}
+	{bone "turret"
+		{limits -40 40}
+	}
+	{bone "turret"
+		{speed 0.002}
+	}
+
+	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: shells 37 mm)
+}

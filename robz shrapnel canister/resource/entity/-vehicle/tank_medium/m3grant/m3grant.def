@@ -1,0 +1,216 @@
+; COPY for the sub-mod RobZ Shrapnel Canister: the main-mod file WITH the shrapnel / canister round lines (2026-12-04, owner: "batch you can split the shrapnel and canister files into their own mod").
+; Made by build/gen_copies.js from the main-mod file of the same path: do not edit here; change the main-mod file, then rerun node build/gen_copies.js.
+{Entity
+	(include "/properties/tank.ext")
+	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l3w3.ebm") sx(0.2857) sy(0.5437) ox(-1.4))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 5.60 x 2.59 m [I] from the model, box 6.85 x 3.60 m, class l3w3, centre -0.07 m fore; was (include "/properties/selection/vehicle.inc" scale(1.2))
+	{props "medium"  "turret_rotator" "vision_vehicle_medium" "muzzle_medium"}
+
+	("armor_medium_custom" turret(0 0 0 0) body(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): sides 0, own plates read (eGameEntityArmor.cpp:135); was turret(76 51 51 32) body(51 38 38 51)
+	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 20/20/20/20
+	{volume "gun" {thickness 26}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 26 = 75mm_m3 mean wall 36.9 (mv scale, measured) x 0.7 [E], was 20/20/20/20/20/20
+	{volume "gun2" {thickness 19}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun2 19 = 37mm_m5 mean wall 27.3 (small scale, measured) x 0.7 [E], was 20/20/20/20/20/20
+	{volume "gun2_rot" {thickness 7}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun2_rot 7 cradle/mount (119.2: cradles at 7), was 20/20/20/20/20/20
+	("armor_engine"  t(40 38 38 25))
+	("armor_mantlet" t(38.1))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): 37 mm turret gun shield, [G] Gates of Hell grant.ext:103 (barrel1 38.1); was 76
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): the mantlet has a plate behind it (turret front 69.2), so it is part of the gun
+	;   (owner 2026-11-29: "move the mantlet to gun group , remove it from the spalling"): "-turret" drops the turret tag,
+	;   "mantlet_gun" sends a pierce to the gun rows only (tank.inc); was: counted as turret or as nothing
+	{volume "mantlet" {tags "-turret mantlet_gun"}}
+	{volume "turret"	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own plates for every slot (the class macro sides are 0)
+		{thickness 44.1	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): cast turret side, [G] Gates of Hell grant.ext:84; cast: nominal 50.8 mm x 0.8679 = 44.1; base
+			{front	26.6}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): cast turret roof (front slot faces up), [G] Gates of Hell grant.ext:86; cast: nominal 31.8 mm x 0.8375 = 26.6; was read 76 (area turret)
+			{rear	44.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): cast turret side, [G] Gates of Hell grant.ext:84; cast: nominal 50.8 mm x 0.8679 = 44.1; was read 51 (area turret)
+			{left	44.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): cast turret rear (left slot faces back), [G] Gates of Hell grant.ext:84; cast: nominal 50.8 mm x 0.8679 = 44.1; was read 51 (area turret)
+			{right	69.2}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): cast turret front (right slot faces forward), [G] Gates of Hell grant.ext:85; cast: nominal 76.2 mm x 0.9085 = 69.2; was read 51 (area turret)
+			{top	44.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret floor at the ring (top slot faces down), [G] Gates of Hell grant.ext:84; cast: nominal 50.8 mm x 0.8679 = 44.1; was read 32 (area turret)
+			{bottom	44.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): cast turret side, [G] Gates of Hell grant.ext:84; cast: nominal 50.8 mm x 0.8679 = 44.1; was read 32 (area turret)
+		}
+	}
+	("us_3x_sight")
+
+	{volume "body"
+		{component "body"}
+		{thickness 38.1	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): hull side, [G] Gates of Hell grant.ext:35; base; was 51
+			{front	50.8}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): front: one slot holds the cast nose (44.1 cast), upper front 50.8 and the driver glacis 38.1; upper front figure kept, [G] Gates of Hell grant.ext:36; was own 51, read 51 (area body)
+			{rear	38.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): rear plate (engine3), [G] Gates of Hell grant.ext:77; was own 51, read 38 (area body)
+			{left	38.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): hull side, [G] Gates of Hell grant.ext:35; was own 51, read 38 (area body)
+			{right	38.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): hull side, [G] Gates of Hell grant.ext:35; was own 51, read 38 (area body)
+			{top	12.7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): hull roof and engine deck (one slot), [G] Gates of Hell grant.ext:44; was own 51, read 51 (area body)
+			{bottom	25}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): belly, [G] Gates of Hell grant.ext:39; was own 51, read 51 (area body)
+		}
+		{tags "body"}
+	}
+	{volume "gun"
+		{component "gun"}
+		; 2026-12-03 (owner: "get all the entities done"): old own gun thickness (thickness 10) never read: the class area gun gives every slot (20); turned into a comment, was a live line
+		;{thickness 10}
+	}
+	{volume "gun2"
+		{component "gun2"}
+		; 2026-12-03 (owner: "get all the entities done"): old own gun2 thickness (thickness 10) never read: the class area gun gives every slot (20); turned into a comment, was a live line
+		;{thickness 10}
+	}
+	{component "gun2"
+		{RepairTime 10}
+	}
+	{volume "engine"
+		{component "engine"}
+		; 2026-12-03 (owner: "get all the entities done"): old own engine thickness (thickness 38) never read: the class area engine gives every slot (40/25/38); turned into a comment, was a live line
+		;{thickness 38}
+	}
+
+	("crew_61_human")
+
+	{extender "enumerator"}
+
+	{sensor
+		{visor "driver"
+			{vision "tank_driver"}
+			{bone "visor1"}
+		}
+		{visor "main"
+			{vision "tank_main-m"}
+			{bone "visor2"}
+		}
+		{visor "main-l"
+			{vision "tank_main-l"}
+			{bone "visor3"}
+		}
+		{visor "mgun"
+			{vision "mg_hull"}
+			{bone "visor4"}
+		}
+		{visor "view-around"
+			{vision "none"}
+			{bone "turret"}
+		}
+	}
+
+	{boarder
+		{anm "left"
+			{forward	{begin	"board_tank_left"} {base "close_driver"}}
+			{reverse 	{end	"emit_tank_2_hold"} {base "close_driver" -1}}
+		}
+		{anm "right"
+			{forward	{begin	"board_tank_right"} {base "close_gunner"}}
+			{reverse 	{end	"emit_tank_2_hold"} {base "close_gunner" -1}}
+		}
+		{anm "armor"
+			{forward	{begin	"board_HighArmor"} 	{end "seat_armor"}}
+			{reverse 	{end	"emit_tank_2"}}
+		}
+		{anm "armor1"
+			{forward	{begin	"board_HighArmor"} {end "seat_armor"}}
+			{reverse 	{end	"emit_body"}}
+		}
+	}
+
+	("seat_human" place(seat1) bone(seat01) door(emit3)  animation(armor1))
+	("seat_human" place(seat2) bone(seat02) door(emit4)  animation(armor))
+	("seat_human" place(seat3) bone(seat03) door(emit5)  animation(armor))
+	("seat_human" place(seat4) bone(seat04) door(emit6)  animation(armor1))
+
+	{extender "inventory"
+		{box
+			{item "ammo bullet75 us ap" 50}
+			{item "ammo bullet75 us fg" 27}
+			{item "bullet37 us ap" 30}
+			{item "bullet37 us fg" 21}	; was 27; 6 moved to canister, total kept (canister build 2026-11-29)
+			{item "bullet37 us canister" 6}	; canister round: about 10 % of the 57 rounds of 37 mm (study 10) 2026-11-29
+			{item "ammo springfield_belt" 2400}	; 2026-12-04 owner: "use actual sources for where AP was given out" [G] GoH, 0 % AP, safix AP line removed, was 2400
+		}
+	}
+	{Weaponry
+		("restore_ik_time")
+		{place "gun"
+			{RestoreIKAfterAim}
+			{weapon "75mm_m3" filling "ammo bullet75 us ap" 1}
+			{foresight "foresight1"}
+			{gunner "commander"}
+			{charger "commander"}
+			("abm_stabilized")
+			{rotate}
+			{basic}
+		}
+		{place "gun2"
+			{RestoreIKAfterAim}
+			{weapon "37mm_m5" filling "bullet37 us ap" 1}
+			{foresight "foresight11"}
+			("abm_stabilized")
+			{basic}
+		}
+		{place "mgun"
+			{RestoreIKAfterAim}
+			{type "mgun_hull"}
+			{weapon "browning_m19" filled}
+			{foresight "foresight3"}
+			{gunner "commander"}
+			; 2026-11-30 owner: "44.1 block of class" mgun no block to abm_mgun, mgun2 no block to abm_mgun
+			("abm_mgun")
+		}
+		{place "mgun2"
+			{RestoreIKAfterAim}
+			{type "mgun_coaxial"}
+			{weapon "browning_m19_optic" filled}
+			{foresight "foresight4"}
+			{gunner "commander"}
+			{basic}
+			("abm_mgun")
+		}
+	}
+
+	{mass 28600}
+	{Chassis
+		("tank_trace" fx("tracks_sm") step(0.3) len(0.65))
+		{Locomotion ("locomotion")
+			{MaxSpeed 39}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 39 km/h [H]; was {maxspeed   26}
+			{maxSpeedAtMaxTurn 5}
+			{StartTime  40}
+			{TurnTime   19}
+			{TurnStart  1.8}
+			{TurnRadius 10}
+			{TurnStop   0.8}
+			{BrakeTime  1.5}
+			{StopTime   2.5}
+			{Gears   0.1 0.2 0.3 1}
+			{RearGears  0.3}
+		}
+		{FuelBag
+			{volume 660 }
+			{rate	33 }
+			{remain 660 }
+			{fuel "fuel"}
+		}
+		{speed {Normal 39} {Fast 39}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 26} {Slow 26}}
+	}
+
+	{Extension "m3grant.mdl"}
+
+	{bone "turret"
+		{speed 0.003}
+	}
+	{bone "turret2"
+		{speed 0.001}
+		{limits -8 8}
+	}
+	{bone "gun_rot2"
+		{limits -9 9}
+		{speed 0.001}
+	}
+	{bone "gun_rot"
+		{limits -20 9}
+		{speed 0.001}
+	}
+	{bone "mgun"
+		{limits -10 10}
+	}
+	{bone "mgun2"
+		{limits -10 10}
+	}
+	{bone "mgun_turret"
+		{limits 0 0}
+		{speed 0.005}
+	}
+
+	{tag "sgf_50 sgr_40"}	; SAFETYGEN: hidden wear pool rungs, front 50 mm, rear 40 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
+}

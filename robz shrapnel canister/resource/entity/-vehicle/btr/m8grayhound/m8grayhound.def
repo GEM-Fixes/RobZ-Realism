@@ -1,0 +1,273 @@
+; COPY for the sub-mod RobZ Shrapnel Canister: the main-mod file WITH the shrapnel / canister round lines (2026-12-04, owner: "batch you can split the shrapnel and canister files into their own mod").
+; Made by build/gen_copies.js from the main-mod file of the same path: do not edit here; change the main-mod file, then rerun node build/gen_copies.js.
+(include "/properties/robz/volumes.inc")
+{game_entity
+	(include "/properties/armoredcar.ext")
+	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l3w3.ebm") sx(0.273) sy(0.4944) ox(-2.6))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 5.03 x 2.44 m [I] from the model, box 6.23 x 3.44 m, class l3w3, centre -0.13 m fore; was (include "/properties/selection/vehicle.inc" scale(1.0))
+	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): prop opened added, open-topped vehicle mark
+	{props "opened" "vehicle" "armored_car" "tank" "turret" "turret_rotator" "wheeled_6" "with_gun" "vision_vehicle_low" "muzzle_minimum"}
+	{targetClass "armoredcar" "ap bullet"}
+	{targetSelector "tank"}
+	(include "/properties/tank_crew.ext")
+	{PatherId "vehicle.small"}
+
+	{extender "enumerator"}
+
+	; --- Godny hitbox armor (ported from GodnyMod: m8grayhound.def) ---
+	{volume "body"	;мехвод
+		{tags "body"}
+		{component "body"}
+		{thickness 9.5
+			{top	6.35}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): hood roof 1/4 inch [G] m8_greyhound.ext body5 top 6.4; was own 9.5, read 9.5 own
+			{front	19.1}
+			;	{rear	9.5}
+			;	{top	9.5}
+			{bottom	0.1}
+		}
+	}
+	{volume "body1"	;корпус основная часть
+		{tags "body"}
+		{component "body"}
+		{thickness 9.5
+			{front	12.7}	;верхний гласис
+			{rear	9.5}
+			{top	6.35}
+			{bottom	6.35}
+			{right	0.1}	;внутренняя стенка
+		}
+	}
+	{volume "body2"	;нлд
+		{tags "body"}
+		{component "body"}
+		{thickness 8
+			{front	15.9}
+			{right	0.1}	;внутренняя стенка
+		}
+	}
+	{volume "body3"	;правая консоль
+		{tags "body"}
+		{component "body"}
+		{thickness 9.5
+			{front	9.5}	;нет данных	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): sponson front 9.5 [G] m8_greyhound.ext body3 (was 12.7, no source); was own 12.7, read 12.7 own
+			{rear	9.5}
+			{top	6.35}
+			{bottom	6.35}
+			{right	0.1}	;внутренняя стенка
+		}
+	}
+	{volume "body4"	;левая консоль
+		{tags "body"}
+		{component "body"}
+		{thickness 9.5
+			{front	9.5}	;нет данных	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): sponson front 9.5 [G] m8_greyhound.ext body3 (was 12.7, no source); was own 12.7, read 12.7 own
+			{rear	9.5}
+			{top	6.35}
+			{bottom	6.35}
+			{right	0.1}	;внутренняя стенка
+		}
+	}
+	{volume "turret"	;башня
+		{tags "turret"}
+		{component "turret"}
+		{able {holed}}
+		{thickness 19.1
+			;	{front	19.1}
+			;	{rear	19.1}
+			{top	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): open top (owner rule: open tops 0.1); was own 6.35, read 6.35 own
+			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, turret floor inside the hull; was own 6.35, read 6.35 own
+		}
+	}
+	{volume "turret1"	;кольцо пулеметной турели
+		{component "turret"}
+		{tags "turret"}
+		{thickness 6.35	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): ring mount 1/4 inch [G] m8_greyhound.ext armor_ring 6.4; base; was one-line {thickness 10}
+			{front	6.35}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): ring mount 1/4 inch [G] m8_greyhound.ext armor_ring 6.4; was own 10, read 10 own
+			{rear	6.35}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): ring mount 1/4 inch [G] m8_greyhound.ext armor_ring 6.4; was own 10, read 10 own
+			{left	6.35}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): ring mount 1/4 inch [G] m8_greyhound.ext armor_ring 6.4; was own 10, read 10 own
+			{right	6.35}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): ring mount 1/4 inch [G] m8_greyhound.ext armor_ring 6.4; was own 10, read 10 own
+			{top	6.35}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): ring mount 1/4 inch [G] m8_greyhound.ext armor_ring 6.4; was own 10, read 10 own
+			{bottom	6.35}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): ring mount 1/4 inch [G] m8_greyhound.ext armor_ring 6.4; was own 10, read 10 own
+		}
+	}
+	("vol_turret_hole_only" name(hole_man))
+	{volume "mantlet"
+		{thickness 25.4
+			;	{front	25.4}
+			{rear	10}	;орудие дает небольшую броню
+		}
+	}
+	{volume "engine"
+		{thickness 10}
+	}
+	{Volume "Gun"
+		{tags "no_target"}
+		{able {Visible 0} {Obstacle 0} {Contact 0}}
+		{thickness 19}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): Gun 19 = 37mm_m6 mean wall 27.3 (small scale, measured) x 0.7 [E], was 10/10/10/10/10/10
+	}
+	{volume "wingl1"	;левый лобовой щиток
+		{component "wingl1"}
+		{thickness 6}
+	}
+	{volume "wingr1"	;правый лобовой щиток
+		{component "wingr1"}
+		{thickness 6}
+	}
+	{volume "zipl1"	;левый передний зип
+		{component "zipl1"}
+		{thickness 6}
+	}
+	{volume "zipl2"	;левый задний зип
+		{component "zipl2"}
+		{thickness 6}
+	}
+	{volume "zipr1"	;правый передний зип
+		{component "zipr1"}
+		{thickness 6}
+	}
+	{volume "zipr2"	;правый задний зип
+		{component "zipr2"}
+		{thickness 6}
+	}
+	; --- end Godny hitbox armor ---
+	{volume "crew"
+		{able {contact_ground 0}}
+	}
+	{component "turret"
+		{RepairTime 20}
+	}
+
+	{component "Gun"
+		{RepairTime 20}
+	}
+
+	("armor_medium" args 1.0)
+	; 2026-12-03 (owner 122.2 "maybe keep a script to cause shot tires by classes to go damaged"): combat tyre durability pierce 240 [E] (about 120 rifle hits wear it through,
+	;   was 96, about 48) and tag robz_tyre_combat: the car.inc tyre script lets it down only after 3 holes, in 60 to
+	;   180 s. Earlier comment on the armor line kept below.
+	{tag "robz_tyre_combat"}
+	{armor {setting "wheel" {thickness 2} {durability {pierce {value 240}}}}}	; earlier: 2026-12-03 (owner 114.6 "yes and apprxoimate others"): combat tyre 2, [I] same chassis or maker as a confirmed combat tyre vehicle (US half-track family, T17 sister of M8 and M20, Dingo run-flat tyres for Daimler and Humber; BA-11 not confirmed); durability pierce 96 [E] keeps about 48 rifle hits to break (12 at 2 mm breaks it in about 6), 240 would be about five times tougher; was 5 (armoredcar.ext wheel area, now 0.5)
+	("us_3x_sight")
+
+	{extender "enumerator"}
+
+
+	("shield" args 8)
+	{extender "shield"
+		{on}
+	}
+
+	{component "shieldl1" {tags "shield"}}
+	{component "shieldl2" {tags "shield"}}
+	{component "shieldr1" {tags "shield"}}
+	{component "shieldr2" {tags "shield"}}
+
+	{boarder
+		{anm "left"
+			{forward	{begin	"board_tank_left"} {end "seat_driver_car"}}
+			{reverse 	{end	"emit_tank_1_hold"}}
+		}
+		{anm "right"
+			{forward	{begin	"board_tank_right"} {end "seat_m7_mgunner"}}
+			{reverse 	{end	"emit_tank_1_hold"}}
+		}
+		{anm "gunner"
+			{forward	{begin	"board_sd222_gunner_1"} {end "seat_sd222_gunner_1"} {base "open_gunner"}}
+			{reverse 	{end	"emit_body"}}
+		}
+	}
+
+	("crew_human" place(driver)	door1(emit1) door2(emit2) visor(driver))
+	("crew_human_visible" place(gunner) door1(emit1) door2(emit2) visor(main))
+	("crew_human_gunner" place(gunner2) visorbone(mgun))
+	{placer {place "gunner" {openForCrush 0}}}
+
+	{extender "inventory"
+		{weapon "mgun"
+			{mask "weapon mgun"}
+		}
+		{box
+			{item "ammo bullet37 us ap" 40}
+			{item "ammo bullet37 us fg" 32}	; was 40; 8 moved to canister, total kept (canister build 2026-11-29)
+			{item "ammo bullet37 us canister" 8}	; canister round: about 10 % of 80 (study 10) 2026-11-29
+			;{item "ammo bullet37 apcr" 2}
+			{item "browning" filling "ammo hmgun ap" 100 {user "mgun"}}
+			{item "ammo hmgun" 100}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H2] S4 SAR .50 feeding, 80 %: 300 hmgun ap below, was 400 hmgun ap
+			{item "ammo hmgun ap" 300}
+			{item "ammo springfield_belt" 300}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H] S2 TM 9-731B 1943, 80 %: 1200 AP below, was 1500
+			{item "ammo springfield_belt ap" 1200}
+		}
+	}
+
+	{Weaponry
+		("restore_ik_time")
+		{place "gun"
+			{RestoreIKAfterAim}
+			{weapon "37mm_m6" filling "ammo bullet37 us ap" 1}
+			{charger "gunner"}
+			; 2026-11-30 owner: "44.2 down to tank settings" gun abm_low_v2 to abm_medium
+			("abm_medium")
+		}
+		{place "mgun"
+			{type "mgun_aa"}
+			{LinkBone "mgun"}
+			{LinkAnimation "off"}
+			{gunner "gunner2"}
+			{charger "gunner2"}
+			("abm_mgun_heavy_v2")
+		}
+		{place "mgun2"
+			{type "mgun_coaxial"}
+			{LinkBone "mgun2"}
+			{weapon "browning_m19_optic" filled}
+			{foresight "foresight4"}
+			{charger "gunner"}
+			("abm_mgun")
+			{basic}
+		}
+
+	}
+
+	("wheel" args "wheelright1")
+	("wheel" args "wheelleft1")
+	("wheel" args "wheelright2")
+	("wheel" args "wheelleft2")
+	("wheel" args "wheelright3")
+	("wheel" args "wheelleft3")
+
+	{mass 7800}
+	{Chassis
+		{Locomotion ("locomotion")
+			{MaxSpeed 89}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 89 km/h [H]; was {MaxSpeed  42}
+			{maxSpeedAtMaxTurn 8}
+			{StartTime 30}
+			{TurnRadius 6}
+			{Gears  0.1 0.2 0.3 1}
+			{RearGears 0.25}
+		}
+		{FuelBag
+			{volume 210 }
+			{rate	11 }
+			{remain 210 }
+			{fuel "fuel"}
+		}
+		{speed {Normal 89} {Fast 89}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 42} {Slow 42}}
+		("car_trace" fx("tracewheel01") step(0.09) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))
+		("car_trace" fx("tracewheel01") step(0.09) wheell("wlr") wheelr("wrr") bonel("FXtraceL3") boner("FXtraceR3"))
+	}
+	{Extension "m8grayhound.mdl"}
+
+	{bone "turret"
+		{speed 0.004}
+	}
+	{bone "gun_rot"
+		{speed 0.001}
+	}
+	{tag "sgf_16 sgr_10"}	; SAFETYGEN: hidden wear pool rungs, front 16 mm, rear 10 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
+	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): open compartment holes, interior tags, seat bones
+	{volume "turret1" {tags "op_bay"} {able {holed}}}
+	{volume "body1" {able {holed}}}
+	{volume "turret" {tags "op_bay"}}
+	{volume "inturret" {tags "op_in"}}
+	("vol_turret_hole_only" name(hole_tur))
+	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: shells 37 mm)
+}

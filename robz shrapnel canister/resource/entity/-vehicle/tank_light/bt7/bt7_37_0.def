@@ -1,0 +1,175 @@
+; COPY for the sub-mod RobZ Shrapnel Canister: the main-mod file WITH the shrapnel / canister round lines (2026-12-04, owner: "batch you can split the shrapnel and canister files into their own mod").
+; Made by build/gen_copies.js from the main-mod file of the same path: do not edit here; change the main-mod file, then rerun node build/gen_copies.js.
+;Model created by: EngineerDen
+(include "/properties/robz/volumes.inc")
+{entity
+	(include "/properties/tank.ext")
+	(include "/properties/selection/robz_selbox_vehicle_xy.inc" tex("robz_selbox_l3w3.ebm") sx(0.2587) sy(0.5389) ox(0) oy(-1.4))	; 2026-12-04 selbox (owner: "bren tripod is off center but otherwise looks good"): hull 5.55 x 2.28 m [I] from the model, box 6.79 x 3.26 m, class l3w3, centre -0.07 m along model Y; was (include "/properties/selection/robz_selbox_vehicle.inc" tex("robz_selbox_l3w3.ebm") sx(0.2587) sy(0.5389)) earlier: 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 5.55 x 2.28 m [I] from the model, box 6.79 x 3.26 m, class l3w3; was (include "/properties/selection/vehicle.inc" scale(1.2))
+	{collider "tank.light"}
+	{props "light" "turret_rotator"  "vision_vehicle_low" "muzzle_minimum" "switch_mgun_coax"}
+
+	{targetClass "light_tank"}
+	{patherId "tank.light"}
+
+	("vol_body_part" name(Body1))
+	("vol_body_part" name(Body2))
+
+	{volume "body1"
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): body1, hull front and fighting compartment; [G] bt7.ext:22-29 (body1 19 = 15 + 4, front 20, top 15 glacis, rear 6, bottom 6)
+		{thickness 15
+			{front	20}	; nose 20, was 22
+			{rear	0.1}	; inner wall against the engine volume, was 13
+			{top	15}	; glacis 15 (the hull roof 10 shares this slot: listed), was 10
+			{bottom	6}	; belly 6, was 10
+			{left	15}	; hull side 15 (Gates of Hell 19 = 15 + 4: the 4 is a separate plate, not added, owner rule), was 13
+			{right	15}	; hull side 15 (as left), was 13
+		}
+	}
+	{volume "body2"
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): body2, driver box; [G] bt7.ext:30-37 (body2 19 = 15 + 4, front 20, top 10)
+		{thickness 15
+			{front	20}	; driver plate 20, was 22
+			{rear	0.1}	; no face, was 13
+			{top	10}	; driver box roof 10 (its underside on the glacis shares the slot), was 10
+			{bottom	0.1}	; no face, was 10
+			{left	15}	; driver box side 15, was 13
+			{right	15}	; driver box side 15, was 13
+		}
+	}
+	{volume "engine"
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine, rear hull; [G] bt7.ext:38-45 (engine 19 = 15 + 4, front 5, top 10, rear 13, bottom 6)
+		{thickness 15
+			{front	0.1}	; inner wall against body1, was 13
+			{rear	13}	; rear plates 13, was 13
+			{top	10}	; engine deck 10, was 13
+			{bottom	6}	; belly 6, was 13
+			{left	15}	; hull side 15 (+4 not added), was 13
+			{right	15}	; hull side 15 (+4 not added), was 13
+		}
+	}
+	{volume "turret"
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret; [G] bt7.ext:46-59 (turret1 15 top 10, turret2 front 15, turret3 rear 13 top 10 bottom 10)
+		{thickness 15
+			{front	15}	; turret front 15, was 15
+			{rear	13}	; turret rear 13 [G] turret3, was 15
+			{top	10}	; turret roof 10, was 10
+			{bottom	10}	; turret overhang underside 10, was 10
+			{left	15}	; turret side 15, was 15
+			{right	15}	; turret side 15, was 15
+		}
+	}
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): macro areas set to 0 so the own slots of body1-2 and turret show (area 0 = own slot, eGameEntityArmor.cpp:135-137); was ("armor_light" turret(15 15 15 10) body(22 13 13 10))
+	("armor_light" turret(0 0 0 0) body(0 0 0 0))
+	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 15/15/15/15
+	{volume "gun" {thickness 23}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 23 = 45mm_20k mean wall 33.3 (small scale, measured) x 0.7 [E], was 15/15/15/15/15/15
+	{volume "gun_breech" {thickness 15}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 15/15/15/15/15/15 (reading unchanged)
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine area 0 so the rear hull (engine volume) shows its own slots; was ("armor_engine"  t(13))
+	("armor_engine"  t(0))
+	("rus_2-5x_sight")
+
+	{extender "enumerator"}
+
+	{extender "inventory"
+		{box
+			{item "ammo dt29_mag" 1980}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D3 Red Army cartridges 1946, 17 %: 420 AP below, was 2400
+			{item "ammo dt29_mag ap" 420}
+			{item "ammo bullet45 rus aphebc" 79}
+			{item "ammo bullet45 rus fg" 105}	; was 108; 3 moved to canister, total kept (canister build 2026-11-29)
+			{item "ammo bullet45 rus canister" 3}	; canister round: Soviet tank, 2-4 rounds (study 10) 2026-11-29
+			;{item "grenade rpg40" 1}
+			{item "grenade f1" 3}
+		}
+	}
+	{Weaponry
+		("restore_ik_time")
+		{place "gun"
+			{RestoreIKAfterAim}
+			("abm_low_v4")
+			{weapon "45mm_20k" filling "ammo bullet45 rus aphebc" 1}
+			{charger "gunner"}
+		}
+		{place "mgun"
+			("abm_mgun")
+			{type "mgun_coaxial"}
+			{weapon "dt_optic" filled}
+			;{foresight "foresight3"}
+			{charger "gunner"}
+			{basic}
+		}
+	}
+
+	("crew_2_human_inside_left")
+	("crew_human" place(commander)	door1(emit1) door2(emit2) visor(main))
+
+	{boarder
+		{anm "left"
+			{forward	{begin	"board_kv"}}
+			{reverse 	{end	"emit_tank_1_hold"}}
+		}
+		{anm "right"
+			{forward	{begin	"board_tank_right"}}
+			{reverse 	{end	"emit_tank_1_hold"}}
+		}
+		{anm "armor"
+			{forward	{begin	"board_MiddleArmor"} 	{end "pose_seat_armor_1"}}
+			{reverse 	{end	"emit_tank_1"}}
+		}
+		{anm "armor1"
+			{forward	{begin	"board_MiddleArmor"} 	{end "pose_seat_armor_2"}}
+			{reverse 	{end	"emit_body"}}
+		}
+	}
+
+	("seat_human" place(seat1) bone(seat01) door(emit3)  animation(armor))
+	("seat_human" place(seat2) bone(seat02) door(emit4)  animation(armor1))
+	("seat_human" place(seat3) bone(seat03) door(emit5)  animation(armor))
+	("seat_human" place(seat4) bone(seat04) door(emit6)  animation(armor))
+
+	{mass 13800}
+	{sensor
+		{visor "main"
+			{vision "tank_main-l"}
+		}
+		{visor "main1"
+			{vision "tank_main-m"}
+			{bone "foresight1"}
+		}
+	}
+	{Chassis
+		("tank_trace_ex" fx("tracks_sm") step(0.3) len(0.55) boneleft("wheell4") boneright("wheelr4"))
+		{Locomotion ("locomotion")
+			{MaxSpeed 52}	; 2026-12-04 speedset (owner: "bt tanks, tracked"): top speed 52 km/h [H]; was {MaxSpeed 	    38} ; максимальная скорость, kmph
+			{maxSpeedAtMaxTurn 6}
+			{StartTime 		 26} ; время разгона до макс. скорости с 0, seconds
+			{BrakeTime        1.5}
+			{StopTime         2.5}
+			{TurnRadius     	7} ; мин. радиус разворота, meter
+			{TurnTime		13} ; время на разворот на 360 градусов при макс. скорости разворота, seconds
+			{TurnStart		 1.1}	; время разгона до макс. угловой скорости с 0, seconds
+			{TurnStop	   0.6}	; время остановки с макс. угловой скорости до 0, seconds
+			{Gears 0.1 0.2 0.3 1.0} ; передаточные коэф-ты коробки передач
+			{RearGears 0.2} ; передаточные коэф-ты коробки передач
+		}
+		{speed {Normal 52} {Fast 52}}	; 2026-12-04 speedset (owner: "bt tanks, tracked"): one top speed; was {speed {Slow 19} {Normal 25} {Fast 38}}
+		{FuelBag	;bt7_37
+			{volume 790 }	; liters
+			{rate	10 } 	; liters per kilometer
+			{remain 790 }
+			{fuel "fuel"}
+		}
+	}
+
+	{extension "bt7_37_0.mdl"}
+
+	{bone "gun_rot"
+		{speed 0.001}
+		{limits -40 4}
+	}
+	{bone "turret"
+		{speed 0.003}
+	}
+	{bone "coaxial_mgun"
+		{limits 0}
+	}
+	{texmod "m"}
+}
