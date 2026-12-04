@@ -5990,6 +5990,52 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   - Test: 5 or more bikes from one card moved together; two bike columns crossing; a
                     kubelwagen into a bike at 15 and 30 km/h; tank over a bike (still destroyed); HE
                     and grenade near a bike; game.log for ROBZ-ALERT.
+            RESULT obstacle check (read only, back 01:25 2026-12-04; tool tools/obscheck, 14 tests pass;
+                  nothing written, not run [T]). Records E:/arsenal-tmp/wave23/obscheck.records.md,
+                  lists obscheck/all.tsv, base.tsv, by-code/, sheets.
+                  - Direct control, soldier [V code]: each step is tested with a 0.3 m capsule against
+                    the raw obstacle shapes (eChassisFoot.cpp:752-797, ePathCost.cpp:111-133). An
+                    impassable cost stops him 0.3 m off the obstacle edge; a finite cost lets him walk
+                    on. flag_human plays no part there. Vehicle [I]: no path test, physical collision.
+                  - Trenches: trench.inc gives obstacleid trench_wall, human cost 22: men walk in, by
+                    order and in direct control. 37 trench entities use it. 36 trench-class entities
+                    (tank ditches trench_tank* among them) use unbreakable / building /
+                    small_building at human -1: a man stops at their walls. 35 have no id.
+                  - Rule kept: never grow an obstacle past the solid footprint. 251 rows (dc_hurt)
+                    hold a man off past the object today: shrink to the footprint. Where a man must
+                    get closer than the solid edge: class or cost, not size.
+                  - Mod findings 1970: TOO_SMALL 1045 (mostly false [I]: berms, travel meshes, tree
+                    crowns, open + closed gate zones), TOO_BIG 271, NONE 207, WRECK_DIFF 189,
+                    OFF_CENTRE 86, ROTATED 54, WRECK_KEPT 44, ID_MISSING 34, WRECK_LOST 28,
+                    NO_ROTATE 10, ON_PASSABLE 2. Base-only entities: 4853 findings.
+                  - Sure [V]: wreck models with only crew and inventory volumes get a tiny obstacle
+                    (pz6e_x 1.76 x 1.71 m against 6.2 x 3.6 living; sdkfz251_d_x); 17 rows under 0.3.
+                  - Too big by class: buildings 30 (median 0.69 m, worst 301_c4 5.23), ruins 10,
+                    fences 5 (lock_gate 6.48 [I] both gate zones), fortify 1 (4.15), wrecks 212
+                    (median 0.02 m). Crates: none too big.
+                  - Owner to decide (Set 140) before any write.
+            RESULT speed mechanics (read only, back 01:25; tool tools/speedset, 46 checks pass).
+                  Records E:/arsenal-tmp/wave23/speed/speedmech.records.md, survey.tsv 746 rows.
+                  - MaxSpeed is km/h. With no speed block: Slow / Normal / Fast = 0.45 / 0.67 / 0.92 x
+                    MaxSpeed [V] (eChassisVehicle.cpp:550-552). Plain move = Normal, run order = Fast,
+                    alert = Slow (eActions.cpp:376-392). Ordered move = min(mode, MaxSpeed x terrain x
+                    gear). Class .ext speed blocks have no effect (read before the def Locomotion).
+                  - So "drop the modes" = plain move at 67 %, run at 92 %, direct control 100 % road /
+                    75 % off road. Form "all" ({Normal M}{Fast M}) = every order at road speed. Today
+                    346 of 474 tank / btr / car chassis have Slow = Normal = Max.
+                  - 9 railway and 5 water chassis have no Locomotion: without a speed block 5/10/20.
+                  - Follows by hand: car.inc movement_limit lines (flat tyre), gun loco macros
+                    (cannon_armor.ext:91-290, 123 cannon + 80 carrier chassis), 15 defs with top gear
+                    under 1, damage limits tied to the modes, reverse cap bug on wheels.
+                  - Pather ground 0.75 is per profile, not per unit (see N-109).
+            RESULT speed lookups, all six back (01:25; read only): light 64 defs, heavy 64, medium 169,
+                  carriers and cars 158, other 257 (172 mod, 85 base only). Merge job started
+                  (E:/arsenal-tmp/wave23/speed/merge.records.md): one list, owner answers applied,
+                  dry-run plan per form, no write.
+                  - Other: planes 95 today against 265 to 703 real (flight value, map crossing [T]);
+                    locomotive 20 -> 80; crew-moved guns go down (carried MG and mortar 15 against
+                    3 to 5 by hand, Pak 40 8 against 1 to 2). A gun MaxSpeed is the crew-push speed;
+                    towing speed belongs to the tractor. Fauna: cow, chicken.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat
