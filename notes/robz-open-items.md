@@ -5757,6 +5757,21 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   recon preview.dds + preview_small.dds, about 3 min a map, 18 of 186 done at 23:39
                   (batch-done.txt); the job ended its turn with the batch still running. The first 18 maps
                   are committed; the rest when the batch ends. minimap.dds not written yet [check the log].
+            OWNER 23:47 2026-12-03: "135, crate_x is the only one that looks good" and "134.1 run it".
+                  - 135: job cratewreck started (18 ammo boxes leave the base game crate_x debris, brought
+                    down to about the box footprint since crate_x is 6.07 x 6.03 x 1.79 m; today the end
+                    event deletes the box). Result to be added.
+                  - 134.1: preview run, nothing written (E:/arsenal-tmp/wave23/safetygen/plan.tsv, plan.out,
+                    units.txt). 387 units; front rung equal to the class figure 50, thinner 239, thicker 98.
+                    Findings: 6 units with no rear face (bt7_35, bt7_35k, bt7_37_0, bt7_37_1, matildamk1,
+                    tacam_t60), sdkfz7 and steyr_rso at 2 mm (rung 5), 66 units 20 % off their rung.
+                    FLAW: the tool takes the most common figure over the hull volumes. Since the armour
+                    passes the small thin hull volumes carry real figures, so 56 units read wrong: IS-2
+                    family hull front 20, M4A3 family and Jumbo 10, M10 / M36 / Achilles 5-10, Comet 10,
+                    Crusader 9, sdkfz251 front 4 rear 8, m5a1 and P40 turret front, open turrets.
+                    Not written for that reason. Tool job started (tools/safetygen: main plate = the
+                    volume with the largest area toward the face; no apostrophe in the generated table;
+                    --note for the dated owner comment on each tag line). New preview after it.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat
