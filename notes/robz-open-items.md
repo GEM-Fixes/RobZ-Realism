@@ -6459,6 +6459,15 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   MAP PREVIEWS: batch still running (78 of 186 at 02:29, about 2 minutes a map);
                   1 failure: multi/4v4_ga'an (apostrophe in the map key refused by the tool).
                   118 preview files uncommitted until the batch ends.
+            N-133 OWNER 02:30 2026-12-04: "147.1 leave it / Drop the f / 148?3 do this".
+                  (1) Set 147 flat tyre: left as it is (a flat tyre caps the vehicle at its Slow
+                  speed through movement_limit); no {Slow 15} on the wheeled defs. CLOSED.
+                  (2) Set 148.1 stray F: removed from set/interaction_entity/vehicle.inc line 2, with
+                  a dated comment. DONE, [T] not run in the game.
+                  (3) Set 148.3 tank ditches: APPROVED. A new obstacle class that blocks tanks and
+                  wheeled vehicles for ditch_tank, ditch_tank_side, ditch_tank_turn; to be built
+                  with the ONE profile plan (set/pather.set, set/registry/obstacles.reg). NOT BUILT.
+                  Still open: Set 148.2 (tank pits: both sets on the trench class) and Set 149.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat

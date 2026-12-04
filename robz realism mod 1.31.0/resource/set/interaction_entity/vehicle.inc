@@ -1,5 +1,6 @@
 {"explosion_throw_crew vehicle"
-	{on "_explosion"F
+	; 2026-12-04 owner: "Drop the f". A stray letter F stood after "_explosion" on the next line; removed.
+	{on "_explosion"
 		{crew_throw_off up 4 1 dir 5 1 turn 0 180 forward 2 rnd_die 0.5}
 	}
 }
