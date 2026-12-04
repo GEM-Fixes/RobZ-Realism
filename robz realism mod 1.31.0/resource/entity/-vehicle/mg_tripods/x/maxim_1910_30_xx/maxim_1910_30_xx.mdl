@@ -40,11 +40,13 @@
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living maxim_1910_30.mdl volume "body" replaces the wreck volume of that name
 {Volume "body"
+	{able {obstacle 0}}	; 2026-12-04 owner: "check that all entities have the correct obstacle sizes (the ones used only for pathfinding)" and "Make sure they dont block entities from walking up to them in direct control though" - flat wreck, men step over it: obstacle off (before: on, wreck obstacle box 1.92 x 2.45 at -0.61,-0.08 axis 10)
 	{Box 9.84252 6.53485 5.90551}
 	{Bone "body"}
 	{Position -0.777488	0.0567969	0.73096}
 }
 {Volume "part1"
+	{able {obstacle 0}}	; 2026-12-04 owner: "check that all entities have the correct obstacle sizes (the ones used only for pathfinding)" and "Make sure they dont block entities from walking up to them in direct control though" - flat wreck, men step over it: obstacle off (before: on, wreck obstacle box 1.92 x 2.45 at -0.61,-0.08 axis 10)
 	{Box 0.805685 8.43599 10.4331}
 	{Bone "part1"}
 	{Matrix34
@@ -55,6 +57,7 @@
 	}
 }
 {Volume "part2"
+	{able {obstacle 0}}	; 2026-12-04 owner: "check that all entities have the correct obstacle sizes (the ones used only for pathfinding)" and "Make sure they dont block entities from walking up to them in direct control though" - flat wreck, men step over it: obstacle off (before: on, wreck obstacle box 1.92 x 2.45 at -0.61,-0.08 axis 10)
 	{Box 4.92126 6.69291 2.26378}
 	{Bone "part2"}
 	{Matrix34
@@ -65,6 +68,7 @@
 	}
 }
 {Volume "part3"
+	{able {obstacle 0}}	; 2026-12-04 owner: "check that all entities have the correct obstacle sizes (the ones used only for pathfinding)" and "Make sure they dont block entities from walking up to them in direct control though" - flat wreck, men step over it: obstacle off (before: on, wreck obstacle box 1.92 x 2.45 at -0.61,-0.08 axis 10)
 	{Cylinder 3.15552 1.37795}
 	{Bone "part3"}
 	{Matrix34
@@ -75,6 +79,7 @@
 	}
 }
 {Volume "part4"
+	{able {obstacle 0}}	; 2026-12-04 owner: "check that all entities have the correct obstacle sizes (the ones used only for pathfinding)" and "Make sure they dont block entities from walking up to them in direct control though" - flat wreck, men step over it: obstacle off (before: on, wreck obstacle box 1.92 x 2.45 at -0.61,-0.08 axis 10)
 	{Box 22.6423 4.0882 2.75591}
 	{Bone "part4"}
 	{Matrix34

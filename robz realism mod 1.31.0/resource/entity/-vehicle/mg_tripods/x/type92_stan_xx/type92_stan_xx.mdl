@@ -52,12 +52,14 @@
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living type92_stan.mdl volume "body1" replaces the wreck volume of that name
 {Volume "body1"
+	{able {obstacle 0}}	; 2026-12-04 owner: "check that all entities have the correct obstacle sizes (the ones used only for pathfinding)" and "Make sure they dont block entities from walking up to them in direct control though" - flat wreck, men step over it: obstacle off (before: on, wreck obstacle box 2.73 x 0.88 at 0.71,0.07 axis 10)
 	{Cylinder 1.84952 9.55876}
 	{Bone "body"}
 	{Position 0.143806	0.117224	1.39573}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living type92_stan.mdl volume "body2" replaces the wreck volume of that name
 {Volume "body2"
+	{able {obstacle 0}}	; 2026-12-04 owner: "check that all entities have the correct obstacle sizes (the ones used only for pathfinding)" and "Make sure they dont block entities from walking up to them in direct control though" - flat wreck, men step over it: obstacle off (before: on, wreck obstacle box 2.73 x 0.88 at 0.71,0.07 axis 10)
 	{Cylinder 0.874065 15.748}
 	{Bone "body"}
 	{Matrix34
@@ -69,6 +71,7 @@
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living type92_stan.mdl volume "body3" replaces the wreck volume of that name
 {Volume "body3"
+	{able {obstacle 0}}	; 2026-12-04 owner: "check that all entities have the correct obstacle sizes (the ones used only for pathfinding)" and "Make sure they dont block entities from walking up to them in direct control though" - flat wreck, men step over it: obstacle off (before: on, wreck obstacle box 2.73 x 0.88 at 0.71,0.07 axis 10)
 	{Cylinder 1.1811 10.8268}
 	{Bone "body"}
 	{Matrix34
@@ -80,6 +83,7 @@
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living type92_stan.mdl volume "body4" replaces the wreck volume of that name
 {Volume "body4"
+	{able {obstacle 0}}	; 2026-12-04 owner: "check that all entities have the correct obstacle sizes (the ones used only for pathfinding)" and "Make sure they dont block entities from walking up to them in direct control though" - flat wreck, men step over it: obstacle off (before: on, wreck obstacle box 2.73 x 0.88 at 0.71,0.07 axis 10)
 	{Cylinder 1.1811 10.8268}
 	{Bone "body"}
 	{Matrix34
@@ -90,11 +94,13 @@
 	}
 }
 {Volume "part2"
+	{able {obstacle 0}}	; 2026-12-04 owner: "check that all entities have the correct obstacle sizes (the ones used only for pathfinding)" and "Make sure they dont block entities from walking up to them in direct control though" - flat wreck, men step over it: obstacle off (before: on, wreck obstacle box 2.73 x 0.88 at 0.71,0.07 axis 10)
 	{Box 11.2157 9.29027 3.70648}
 	{Bone "part2"}
 	{Position -3.87964	-0.00130422	1.55834}
 }
 {Volume "turret"
+	{able {obstacle 0}}	; 2026-12-04 owner: "check that all entities have the correct obstacle sizes (the ones used only for pathfinding)" and "Make sure they dont block entities from walking up to them in direct control though" - flat wreck, men step over it: obstacle off (before: on, wreck obstacle box 2.73 x 0.88 at 0.71,0.07 axis 10)
 	{Box 6.33728 6.19433 3.90719}
 	{Bone "part1"}
 	{Matrix34

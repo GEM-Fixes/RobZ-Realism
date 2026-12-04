@@ -1,6 +1,7 @@
 (include "/properties/robz/volumes.inc")
 {game_entity
 	(include "/properties/tree.inc")
+	{obstacleid "nothing"}	; 2026-12-04 owner: "140.2 also make sure everything has the correct obstacle id" and "Make sure they dont block entities from walking up to them in direct control though" - sugar cane bush: class nothing like the bushes of properties/bush.inc; before: tree (men -1) from tree.inc on a 0.1 m stem shape
 	{props "tree" "normal_light" "invisible_crown"}
 	{Extension "sugar_002.mdl"}
 	("vol_invisible" name(crown))

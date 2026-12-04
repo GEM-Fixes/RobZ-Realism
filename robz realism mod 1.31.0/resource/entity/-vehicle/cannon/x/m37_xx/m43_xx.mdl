@@ -181,3 +181,13 @@
 		-1.05597	0	8.98299
 	}
 }
+; 2026-12-04 owner: "check that all entities have the correct obstacle sizes (the ones used only for pathfinding)" and "Make sure they dont block entities from walking up to them in direct control though"
+; wreck obstacle set to the wreck footprint box 2.90 x 2.90 m, turns with the wreck; before: auto fit box 3.52 x 2.72 at -0.20,-0.01 axis 0 (footprint box 2.9 x 2.9 m (fill 0.24) lies inside the old obstacle area 9.6 m2: shrink only)
+{Obstacle "wreck"
+	{Obb2
+		{Center -17.000 1.000}
+		{Extent 29.000 29.000}
+		{Axis 1.000000 0.000000}
+	}
+	{Rotate}
+}

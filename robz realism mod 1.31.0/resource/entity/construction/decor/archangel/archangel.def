@@ -2,6 +2,7 @@
 ; only the dated lines differ from the base game text
 {game_entity
 	{Extension "archangel.mdl"}
+	{obstacleid "construction"}	; 2026-12-04 owner: "140.2 also make sure everything has the correct obstacle id" - statue 2.8 x 2.8 m, 2.45 m high: same class as the siegessaule2 statue (men -1, tank 30); before: no id, the shape was not in the pather
 	{Volume "body1"
 		{thickness 50}	; 2026-12-03 owner "Fix set 126 and 127": F: stone or bronze statue [E], was none (own, read 0.0)
 	}

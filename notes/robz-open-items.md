@@ -6326,6 +6326,28 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   and walls, half-tracks 52 more. Fix plan in the records (parts.inc, fence.inc,
                   shed.inc, colliders.set, big_tree prop on 90 defs). No engine change.
                   Put to the owner as Set 146. Doubt: armored_fence may be meant tank-proof.
+            N-125 OWNER 02:06 2026-12-04 on Set 145: "145.1 all 4 / 145.2 your pick / 145.3 your pick /
+                  145.4 your pick". So: the four research corrections are taken (light tank blocked
+                  by a gun of about its own weight; track loss over a heavy gun or truck is a 0.15
+                  chance; tank against tank = engine stall and stunned crew, lighter one pushed when
+                  half the weight or less; crew death closed cab 0.05, open vehicle or bike 0.15, gun
+                  crew scatters); guns by weight ratio (tank 6 x gun wrecks, 3 x disables, below that
+                  the tank is blocked); armoured cars and half-tracks hit by a heavy tank are pushed
+                  or overturned with wheels broken; wheeled 10 to 20 km/h = radiator on a front hit,
+                  wheel on a side hit. Build job started. Speeds 5 / 20 / 40 stay estimates [E].
+                  OBSTACLE JOB RESULT (140.1, 140.2, ids), checked (212 files present, endings kept,
+                  brace balance unchanged against the commit before), NOT RUN IN THE GAME [T]:
+                  174 wreck models got their own wreck obstacle sized to the hull, 22 flat wrecks
+                  let men step over; properties/trench_new.inc now carries obstacleid trench_wall (91
+                  defs); 7 trench cut entities lose the unbreakable override; Rotate added to bl45,
+                  obice210, fence_gate_1m1, 022_corner2 and 4; archangel = construction, sugar_001/002
+                  = nothing; 18 base files copied in. obscheck: ID_MISSING 34 to 2, TOO_BIG 271 to
+                  113, dc_hurt rows 251 to 87. Records E:/arsenal-tmp/wave23/obsfix.records.md.
+                  OPEN: trench_tank, _ls, _rs keep unbreakable while trench_tank_2 uses trench_wall
+                  (owner); tank ditches use trench_wall with tank cost 0, so tanks cross them: a
+                  ditch that stops tanks but lets men in needs a new obstacles.reg row (owner);
+                  palm7_bush and vine_yard (base-only, on mod maps); container3, water_tankage,
+                  river-wall_discharge; obscheck does not read {able} in a .mdl volume (tool fix).
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat

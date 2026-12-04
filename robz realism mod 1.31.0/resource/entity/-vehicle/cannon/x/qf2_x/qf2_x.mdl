@@ -1,0 +1,104 @@
+;Exported by: dementor
+;Date:        Wed Apr 30 11:34:48 2008
+;File:        D:\ASL7000\-Model-\QF2\qf2_3.max
+{Skeleton
+	{bone "basis"
+		{Orientation
+			1	0	0
+			0	-1	0
+			0	0	1
+		}
+		{bone "body"
+			{parameters "CommonMesh;ID=body;"}
+			{Matrix34
+				-0.984808	0	-0.173648
+				-0.173648	0	0.984808
+				0	1	0
+				-0.413925	-0.224724	2.8315
+			}
+			{VolumeView "body.ply"}
+			{bone revolute "turret"
+				{parameters "ID=turret;"}
+				{speed 0.01}
+				{Matrix34
+					-0.984808	-0.173648	0
+					0	0	1
+					-0.173648	0.984808	0
+					-0.5266	3.06321	-0.131828
+				}
+				{VolumeView "turret.ply"}
+				{bone revolute "gun_rot"
+					{parameters "ID=gun;"}
+					{limits -30 30}
+					{Matrix34
+						1	0	0
+						0	0	1
+						0	-1	0
+						-0.95535	-0.0110711	6.15491
+					}
+					{VolumeView "gun_rot.ply"}
+					{bone "gun"
+						{parameters "ID=gun;"}
+						{Matrix34
+							0	1	0
+							-1	0	0
+							0	0	1
+							-5.30529	2.95392	-0.000860006
+						}
+						{VolumeView "gun.ply"}
+					}
+				}
+			}
+			{bone "standl"
+				{parameters "ID=standL;"}
+				{Matrix34
+					0.709332	-0.0254303	-0.704416
+					-0.02543	0.997775	-0.0616284
+					0.704416	0.0616283	0.707107
+					-2.78787	2.86538	2.09359
+				}
+				{VolumeView "standl.ply"}
+			}
+			{bone "standr"
+				{parameters "ID=standR;"}
+				{Matrix34
+					0.709332	-0.02543	0.704416
+					-0.0254304	0.997775	0.0616284
+					-0.704416	-0.0616286	0.707107
+					-2.78787	2.86538	-2.43019
+				}
+				{VolumeView "standr.ply"}
+			}
+			{bone revolute "wheell"
+				{parameters "ID=wheelleft;Radius=0.4;"}
+				{Matrix34
+					-0.98106	-0.172987	0.0871561
+					-0.0858321	-0.0151335	-0.996195
+					0.173648	-0.984808	0
+					0.209049	-0.867808	16.6579
+				}
+				{VolumeView "wheell.ply"}
+			}
+			{bone revolute "wheelr"
+				{parameters "ID=wheelright;Radius=0.4;"}
+				{Matrix34
+					-0.98106	-0.172988	-0.0871556
+					-0.0858314	-0.0151351	0.996195
+					-0.173649	0.984808	0
+					0.209082	-0.867814	-15.4169
+				}
+				{VolumeView "wheelr.ply"}
+			}
+		}
+	}
+}
+; 2026-12-04 owner: "check that all entities have the correct obstacle sizes (the ones used only for pathfinding)" and "Make sure they dont block entities from walking up to them in direct control though"
+; wreck obstacle set to the wreck footprint box 3.10 x 2.40 m, turns with the wreck; before: auto fit box 3.35 x 2.53 at -0.24,0.01 axis 0 (footprint box 3.1 x 2.4 m (fill 0.35) lies inside the old obstacle area 8.5 m2: shrink only)
+{Obstacle "wreck"
+	{Obb2
+		{Center -9.000 0.000}
+		{Extent 31.000 24.000}
+		{Axis 1.000000 0.000000}
+	}
+	{Rotate}
+}

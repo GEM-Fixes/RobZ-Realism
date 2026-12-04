@@ -4,5 +4,5 @@
 	{props "sand"}
 	("boneLand"  args "trench_ground")
 	("volume" args "body1")
-	{ObstacleID "unbreakable"}
+	;{ObstacleID "unbreakable"}	; 2026-12-04 owner: "140.2 also make sure everything has the correct obstacle id" and "Make sure they dont block entities from walking up to them in direct control though" - turned off, the trench_wall id of properties/trench.inc holds (men 22 can step in); before: unbreakable, men stopped at the edge
 }
