@@ -5964,6 +5964,32 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                     explode on contact and in general, and hands back an exact change plan that sits
                     only on the motorcycles. Real fire and hits still destroy them; contact between
                     bikes bumps or blocks. The main session writes it after the hand-back. Not done.
+            RESULT bikes (written 01:24 2026-12-04; set/interaction_entity/moto.inc only, CRLF, braces
+                  158/158; not run [T]). Owner: "Make the bikes not explode when touching eachother, or
+                  way too easily in general". Records E:/arsenal-tmp/wave23/moto.records.md.
+                  - Cause [V code]: the base game bike script (same in RobZ) treated ANY vehicle touching
+                    a bike at over 5 km/h as a crash: part broken, body touch = explosion, riders thrown
+                    with a 50 % death chance each. Other bikes count as vehicle. The contact script runs
+                    before the bump test (eGameEntityPhysics.cpp:432-449). Not made worse by RobZ.
+                  - on contact now: bike against bike breaks nothing; tank or train crushes as before;
+                    any other vehicle breaks the touched part from 20 km/h, no explosion; concrete and
+                    steel unchanged (test_heavy_contact: 20 breaks, 30 explodes).
+                  - on break_armor now: a blast explodes the bike only from energy 3 (the car figure);
+                    weaker blasts break the part. Was: any blast.
+                  - Reads moto.inc: hd, m72, r12, r12_34, r12_ger2, type97, guzzi-sa500 (+ wrecks). No
+                    other vehicle.
+                  - Alert robz_moto_contact_class. No new flag (crush existed).
+                  - Spawn [V code]: a group is placed by bounding sphere with zero clearance
+                    (mp_player.cpp:237-247), so bikes start nearly touching; path radius has no part
+                    in it. Look-ahead 2.9 s grows with speed and covers braking [I]; parked bikes are
+                    seen only 5 m ahead (engine).
+                  - Not done, lower rank: colliders.set moto blocking row; keep BrakeTime 2 when speeds
+                    go up. Engine only: tracks for parked units, spawn clearance.
+                  - Doubt [T]: vehicle.inc:2 reads {on "_explosion"F, a stray F since the first RobZ
+                    commit, not in the base game; effect on crew throw-off unknown. Not touched.
+                  - Test: 5 or more bikes from one card moved together; two bike columns crossing; a
+                    kubelwagen into a bike at 15 and 30 km/h; tank over a bike (still destroyed); HE
+                    and grenade near a bike; game.log for ROBZ-ALERT.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat

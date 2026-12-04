@@ -87,12 +87,30 @@
 	{on contact
 		{if not impregnable
 			{if effector_velocity 5
-				{if effector "vehicle"
-					{component break}
-					{if volume "body"
-						{set "crush" 1}
-						{call "explosion"}
+				; 2026-12-04 owner: "Make the bikes not explode when touching eachother, or way too easily in general"
+				; bike against bike: nothing breaks (bump or block only). tank or train: crushes the bike as before.
+				; any other vehicle: breaks the touched part from 20 km/h, never an explosion. was: any vehicle from 5 km/h
+				; broke the part and a body touch exploded the bike.
+				{if effector "moto"
+					{if effector "tank"
+						{con "ROBZ-ALERT robz_moto_contact_class: effector has moto and tank tags, moto.inc moto on contact took the bike branch"}
 					}
+				}
+				else effector "tank"
+				{component break}
+				{if volume "body"
+					{set "crush" 1}
+					{call "explosion"}
+				}
+				else effector "railway"
+				{component break}
+				{if volume "body"
+					{set "crush" 1}
+					{call "explosion"}
+				}
+				else effector "vehicle"
+				{if effector_velocity 20
+					{component break}
 				}
 				else effector "concrete"
 				{call "test_heavy_contact"}
@@ -143,7 +161,11 @@
 		{component break}
 		{if name "blast"
 			;			{if volume "body"
-			{call "explosion"}
+			; 2026-12-04 owner: "Make the bikes not explode when touching eachother, or way too easily in general"
+			; a blast explodes the bike only from energy 3 up (the car figure, car.inc); weaker blasts break the part only. was: any blast
+			{if min_energy 3
+				{call "explosion"}
+			}
 		;			}
 		}
 	}

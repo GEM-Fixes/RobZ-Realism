@@ -462,3 +462,11 @@ Known: in multiplayer the vertical_drive part may not exist; then the first aler
 |--------------------------------|-------------------------------------------|------------------------------------|
 | robz_ammo_box_end_twice        | cannon.inc, ammo_box, event end           | the death of an ammo box ran on a  |
 |                                |                                           | box already tagged destroyed       |
+
+## Motorcycle contact, wave 23 (main mod, set/interaction_entity/moto.inc, 2026-12-04)
+
+| alert                          | where                                     | means                              |
+|--------------------------------|-------------------------------------------|------------------------------------|
+| robz_moto_contact_class        | moto.inc, moto, on contact                | the thing touching a bike carries  |
+|                                |                                           | both moto and tank; bike branch    |
+|                                |                                           | was taken (no crush)               |
