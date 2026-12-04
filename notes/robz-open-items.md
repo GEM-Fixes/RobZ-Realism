@@ -5648,6 +5648,17 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                     remove all ten places and the two crews. 01.mi has LF line ends.
                   - Tests: kill an Aufklaerer and a Kugelblitz: own turret on the wreck, burnt, no
                     pink; ball flush on the deck; no SetSkeleton, volume or mesh errors.
+            N-96  OWNER 23:13 2026-12-03: "Rocks should not be 1000 they need to be the accurate thicknesses";
+                  "131 do 1".
+                  - Rocks: found that 36 rock and stone objects read an own 1000, 500 or 50 through
+                    the base game big_stone.inc (concrete), and the sweepfix job set nine more to
+                    1000 to match. Job rocks started: every natural rock reads the real path
+                    through material rock (0.06 per metre) by ray cast. Usage before: 20 % / 12 %.
+                  - Set 131 closed: map/multi/5v5_narva/01.mi, the two t-38 entities (0xb02b MID
+                    238, 0xe01e MID 392) are now t26; crews, links and the intro trigger kept.
+                    Main session edit, bytes kept, braces balance; not run [T]. Original in
+                    E:/arsenal-tmp/wave23/narva/. Test: start Narva, the intro tanks move, no
+                    entity error in game.log.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat
