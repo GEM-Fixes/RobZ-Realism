@@ -5689,6 +5689,12 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   - 132.3: mine_coal/mine_cave: default material rock (props concrete kept for
                     scripts and effects); 135-404 -> 115-346 mm.
                   - Test: rifle fire stopped by cobble debris; no Unknown material in game.log.
+            N-98  OWNER 23:27 2026-12-03: "128 yes"; "yes to the disc". Two jobs started (usage before
+                  20 % / 12 %):
+                  - sandbags: construction class sandbags go onto the sand material wear rate
+                    (pierce 50, blast 1); thickness readings stay. Closes Q-114.
+                  - gunwheels follow-up: Pak 38, Pak 40 and the Soviet guns on sponge filled GK
+                    tyres get the disc wheel figure 4 (they cannot go flat). Closes 129.1.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat
