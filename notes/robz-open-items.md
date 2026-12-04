@@ -7057,6 +7057,30 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   possible realistically and ubiformally"; "The tear is especially important in
                   'cannons' and whells". Running: read-only survey
                   (E:/arsenal-tmp/wave23/tear/survey.md), then a build job.
+            N-164 RESULT 06:53 2026-12-04 map preview pictures, GUI map pictures page, recon style (grey
+                  aerial print from the l4 render, flag circles drawn). 184 of 186 maps:
+                  preview.dds 1920x1080 DXT1 (180 replaced a mod file), preview_small.dds 400x300
+                  DXT1 (24 replaced). 334 files committed. [T] not seen in the game lobby.
+                  Samples: E:/arsenal-tmp/wave23/gui/maps/sample/. Log: maps/batch-log.jsonl.
+                  NOT DONE: multi/4v4_ga'an and "multi/6v6_transylvanian pass" (the page refuses
+                  the apostrophe and the space in the map key: tool fix owed). Minimaps held: the
+                  l4 render leaves out some roads (5v5_fields main paved road); pairs in
+                  maps/sample_minimap/; owner to decide. header.dds not touched.
+                  Tool undo copies in <mod>/.mapviz-backup/ (111 MB) now in .gitignore; they sit
+                  outside resource/ so they stay out of the paks. Delete only on the owner's yes.
+            N-165 RESULT 06:53 2026-12-04 tear survey done (E:/arsenal-tmp/wave23/tear/survey.md, 709
+                  lines). Cannons 205 defs: full 23, partial 155, none 27. Wheeled 165: full 147,
+                  partial 12, none 6. Found: one 75 mm HE near a gun throws the whole upper
+                  carriage every time; AP through a tyre tears the wheel; 4-wheel cars stop on
+                  one torn wheel, half-track front wheel stops it; tanks lose turrets to blasts
+                  with no ammunition detonation; shield tear on 2 defs only (45 could).
+                  Build job tear running with the survey section 5 tables and two picks of mine
+                  (owner not asked yet, each built as one row easy to flip): (1) turret / upper
+                  carriage thrown only on an ammunition or HE-load detonation, towed guns also on
+                  blast over 9 at 0.3; (2) small gun or mortar: light parts fly only when a blast
+                  killed it, bullets and solid shot swap to the wreck only. No model work: the
+                  model gaps (44 gun wrecks without part bones, 49 shields on the turret bone, 62
+                  skirt plates) get listed.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat
