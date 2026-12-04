@@ -5838,6 +5838,34 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   keyed uses, risks of smaller and larger radii), a ladder of radius classes, tool
                   tools/pathsize, preview in E:/arsenal-tmp/wave23/pathsize/plan. Write after the owner
                   sees the preview. Result to be added.
+            RESULT selbox, wave 23 (checked 00:37 2026-12-04; 591 files, commit b57ba163d; not run [T]).
+                  Records E:/arsenal-tmp/wave23/selbox.records.md; sheets for all 648 units in
+                  E:/arsenal-tmp/wave23/selbox/sheets. Tool tools/selbox (test 42 checks pass).
+                  - Own mark: corner brackets + front triangle, line about 0.18 m, 12 size classes (11
+                    used), 28 new files properties/selection/robz_selbox_*. Nothing from Gates of Hell.
+                  - Box = hull footprint + 2 x (0.4 m + 4 %), at least 1.8 x 1.8 m; fore / aft centre
+                    shift written, side shift only reported. pz4g: hull 5.85 x 2.81, box 7.12 x 3.83 m.
+                  - Written: tank_medium 169, cannon 140, btr 86, car 68, tank_heavy 64, tank_light 64,
+                    mg_tripods 22, ammo_box 18, mortars 16, marine 1. Skipped: airdrop 3, off_map 1,
+                    type_97_150mm (no selection include), car np_sdkfz251_1/_10/_16/_1w and mortars
+                    type94 (another copy wins in the game).
+                  - Base files copied into the mod: properties/cannon_mgun.ext, cannon_mgun_1.ext (the
+                    mg stands take their mark from them).
+                  - [I] constant: metres = texture px x PreScale x scale / 20 (eSprite.cpp:466-512,
+                    eDecalView.cpp:313-318); PreTurn 90 puts the top row of the picture at the front.
+                  - Test [T]: pz4g (fit, triangle forward), pak40 or 15_cm_sig33 (gun box, linked
+                    arrow), 303_bren_tripod or an ammo box (minimum size, shift sign).
+                  - Owed: MCP tool module and skill entry for selbox (row in tools-mod).
+            RESULT safety tags, owner "137.1 do" (written 00:37 2026-12-04, commit add31cf97; not run [T]).
+                  - safetygen write: 381 vehicle defs carry {tag "sgf_<mm> sgr_<mm>"} with a dated
+                    comment; safety_rungs.inc regenerated (comment lines only differ). check: table up
+                    to date, 381 of 387 with a line. The class fallback in safety_pool.inc now only
+                    serves the 6 units with no rear face on the hull (bt7_35, bt7_35k, bt7_37_0,
+                    bt7_37_1, bt42, matildamk1: rear plate on the volume engine) and unknown units.
+                  - Fixed by exception in tools/safetygen/rules/robz.seed.inc: pzkpfw756 75 / 70,
+                    churchill_avre 76.2 / 50.8. sdkfz7 and steyr_rso (2 mm) sit on rung 5.
+                  - Open: side labels off their axis in many .vol files [I]; open turret thresholds [I];
+                    tools repo changes (safetygen, selbox) not committed.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat
