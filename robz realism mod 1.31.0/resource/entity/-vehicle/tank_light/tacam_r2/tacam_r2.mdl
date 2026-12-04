@@ -781,3 +781,11 @@
 	{Bone "wheelsr"}
 	{Position 2.40247	0.474648	-6.94776}
 }
+; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst):
+;   hole volume hole_open (otlight): open casemate: opens the 0.1 mm top of hull and the hull boxes body, body1 down to the crew floor in body2; world x -0.5..1.2 y -0.66..0.66 z 0.75..2.3 m;
+;   opened by the def with vol_body_hole_only and holed bodies (engine in_hole, eGameEntityPhysics.cpp Collide)
+{Volume "hole_open"
+	{Box 34 26.4 31}
+	{Bone "body"}
+	{Position 6.937 0.046 13.675}
+}

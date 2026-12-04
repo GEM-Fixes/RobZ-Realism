@@ -463,3 +463,11 @@
 	{Bone "trackr"}
 	{Position 1.74748	-0.0861473	-10.0812}
 }
+; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst):
+;   hole volume hole_open (otlight): open fighting compartment behind the gun shield: opens the 13 mm hull top of body over the crew; world x -0.7..0.6 y -0.78..0.78 z 0.45..1.95 m;
+;   opened by the def with vol_body_hole_only and holed bodies (engine in_hole, eGameEntityPhysics.cpp Collide)
+{Volume "hole_open"
+	{Box 26 31.2 30}
+	{Bone "body"}
+	{Position -4.853 -0.054 7.189}
+}

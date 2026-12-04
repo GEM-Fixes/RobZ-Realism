@@ -577,3 +577,11 @@
 		1.2306	-0.020671	-0.56697
 	}
 }
+; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst):
+;   hole volume hole_open (otlight): open gun platform between engine deck and driver cab, floor body1; world x -0.46..0.52 y -0.62..0.62 z 0.9..1.8 m;
+;   opened by the def with vol_body_hole_only and holed bodies (engine in_hole, eGameEntityPhysics.cpp Collide)
+{Volume "hole_open"
+	{Box 19.6 18 24.8}
+	{Bone "body"}
+	{Position -3.987 21.749 0.045}
+}

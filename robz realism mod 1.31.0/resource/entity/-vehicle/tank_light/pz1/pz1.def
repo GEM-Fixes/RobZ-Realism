@@ -1,3 +1,4 @@
+(include "/properties/robz/volumes.inc")	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): for vol_body_hole_only
 {game_entity
 	(include "/properties/tank_unarmed.ext")
 	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l2w2.ebm") sx(0.2238) sy(0.3619) ox(4.8))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 3.48 x 1.87 m [I] from the model, box 4.56 x 2.82 m, class l2w2, centre 0.24 m fore; was (include "/properties/selection/vehicle.inc" scale(1.0))
@@ -154,6 +155,15 @@
 			{fuel "fuel"}
 		}
 	}
+	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst):
+	;   open compartment (otlight): hole volumes hole_open (new in the .mdl) and holed body1, so a thrown
+	;   grenade is caught inside (engine in_hole) and rests on the crew floor; plates, shields and closed driver parts unchanged
+	;   tags per opentop2/contract.md: op_bay = holed body volume whose top is the open roof over the crew, op_in = interior box inside the open compartment
+	("vol_body_hole_only" name(hole_open))
+	{volume "body1" {able {holed}} {tags "op_bay"}}
+	{volume "inventory" {tags "op_in"}}
+	{volume "inbody" {tags "op_in"}}
+	{volume "inturret" {tags "op_in"}}
 	{Extension "pz1.mdl"}
 
 	{bone "gun_rot"

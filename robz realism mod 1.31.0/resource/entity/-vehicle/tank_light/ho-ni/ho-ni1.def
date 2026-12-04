@@ -99,6 +99,15 @@
 			{fuel "fuel"}
 		}
 	}
+	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst):
+	;   tags per opentop2/contract.md: op_bay = holed body volume whose top is the open roof over the crew, op_in = interior box inside the open compartment
+	{volume "body01" {tags "op_bay"}}
+	{volume "body02" {tags "op_bay"}}
+	{volume "body03" {tags "op_bay"}}
+	{volume "shield" {tags "op_bay"}}
+	{volume "inbody" {tags "op_in"}}
+	{volume "inventory" {tags "op_in"}}
+	{volume "inventory1" {tags "op_in"}}
 	{Extension "ho-ni1.mdl"}
 
 	; --- Godny hitbox armor (ported from GodnyMod: ho-ni1.def) ---

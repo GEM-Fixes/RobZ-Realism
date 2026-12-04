@@ -816,3 +816,19 @@
 	{Bone "engine"}
 	{Position 0.3	10.0	-8.5}
 }
+; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst):
+;   hole volume hole_ring (otlight): turret ring opening down into the turret basket (hull roof body2, turret floor turret1); world centre x 0.16 y 0, radius 0.72, z 0.6..1.75 m;
+;   opened by the def with vol_body_hole_only and holed bodies (engine in_hole, eGameEntityPhysics.cpp Collide)
+{Volume "hole_ring"
+	{Cylinder 14.4 23}
+	{Bone "body"}
+	{Position 3.2 0 3.838}
+}
+; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst):
+;   hole volume hole_mg (otlight): machine gun basket turret2 (0.1 mm top) over gunner2 (turns with the turret); world x -0.84..0 y -0.96..-0.17 z 1.46..2.22 m;
+;   opened by the def with vol_turret_hole_only and holed bodies (engine in_hole, eGameEntityPhysics.cpp Collide)
+{Volume "hole_mg"
+	{Box 15.8 16.8 15.2}
+	{Bone "turret"}
+	{Position -11.3 -11.562 5.686}
+}

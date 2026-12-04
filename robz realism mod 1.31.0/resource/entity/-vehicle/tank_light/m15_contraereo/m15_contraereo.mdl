@@ -712,3 +712,19 @@
 }
 
 
+; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst):
+;   hole volume hole_tur (otlight): open-topped AA turret inside its walls (turns with the turret); world x -0.65..0.85 y -0.65..0.75 z 1.6..2.6 m;
+;   opened by the def with vol_turret_hole_only and holed bodies (engine in_hole, eGameEntityPhysics.cpp Collide)
+{Volume "hole_tur"
+	{Box 30 28 20}
+	{Bone "turret"}
+	{Position -3.026 0.001 1.743}
+}
+; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst):
+;   hole volume hole_bod (otlight): turret ring opening down to the crew floor in the hull (body2, body1); world x -0.35..0.75 y -0.45..0.55 z 0.55..1.7 m;
+;   opened by the def with vol_body_hole_only and holed bodies (engine in_hole, eGameEntityPhysics.cpp Collide)
+{Volume "hole_bod"
+	{Box 22 20 23}
+	{Bone "Body"}
+	{Position 2.617 0 2.633}
+}

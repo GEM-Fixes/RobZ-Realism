@@ -491,3 +491,11 @@
 	{Bone "trackr"}
 	{Position -3.95846	0.162033	-11.1523}
 }
+; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst):
+;   hole volume hole_open (otlight): open fighting compartment between the side walls body3 / body4, floor body5; world x -2.08..-0.12 y -0.78..0.82 z 1.45..2.52 m;
+;   opened by the def with vol_body_hole_only and holed bodies (engine in_hole, eGameEntityPhysics.cpp Collide)
+{Volume "hole_open"
+	{Box 39.471 32.332 21.4}
+	{Bone "body"}
+	{Position -24.311 0.85 -6.557}
+}

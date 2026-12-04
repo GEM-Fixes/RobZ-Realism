@@ -136,6 +136,15 @@
 
 ("tracks")
 
+; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst):
+;   open compartment (otlight): hole volumes hole_open (new in the .mdl) and holed body9, body1, body1_vol01, so a thrown
+;   grenade is caught inside (engine in_hole) and rests on the crew floor; plates, shields and closed driver parts unchanged
+;   tags per opentop2/contract.md: op_bay = holed body volume whose top is the open roof over the crew, op_in = interior box inside the open compartment
+("vol_body_hole_only" name(hole_open))
+{volume "body9" {able {holed}} {tags "op_bay"}}
+{volume "body1" {able {holed}} {tags "op_bay"}}
+{volume "body1_vol01" {able {holed}} {tags "op_bay"}}
+{volume "inventory" {tags "op_in"}}
 {Extension "marder_2.mdl"}
 {mass 10500}
 {Chassis

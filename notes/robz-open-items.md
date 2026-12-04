@@ -6646,6 +6646,23 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   only); the roll picks only seats gunner, charger, commander, driver, gunner2; an
                   outside burst within 6 s of a live grenade in the bay counts as inside; gap-only
                   models give no grenade mark until the model jobs add hole volumes.
+            N-141 RESULT 03:37 2026-12-04 open-top build, job otlight (tank_light + Churchill Kangaroo):
+                  38 files (18 .mdl, 19 .def, 1 include; 1 base copy zsu37.mdl), checked and
+                  committed. [T] not run in the game. Records: E:/arsenal-tmp/wave23/otlight.records.md.
+                  New hole volumes in 14 models; Ho-Ni I/II, Wespe, Marder III H tags only (they
+                  already caught grenades). "opened" added to m15, m8, zsu37, kangaroo, lvt4 and
+                  REMOVED from ho-ni_3 (Ho-Ni III taken as closed: fully enclosed casemate, [I]).
+                  Seat bones: tacam_r2 seat01/02/03 -> seat1/2/3; zsu37 commander linkbone.
+                  Left as is: lvt4 body not holed (the existing hole would open its sides to
+                  bullets; a grenade stops on the body top); zsu37 commander sits under a real
+                  10 mm plate; grenades rest on an interior box top on m15, m8, kangaroo, grille,
+                  Marder III M; Wespe base hole bottom lies below the holed volumes ("falls out"
+                  in the drop test, [T]). Seats left inside on purpose: all drivers, grille
+                  gunner3, m18 commander, m15 commander (no bone), zis30 commander, marder_3h
+                  charger, lvt4 commander. Deck riders untouched.
+                  For the script side (open): the engine drops bullet hits on holed volumes inside
+                  a hole span, so the shell path "op_bay top face" may never fire; m15 and kangaroo
+                  crew boxes tagged op_in are 1 mm thick, so bullets can hit them.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat

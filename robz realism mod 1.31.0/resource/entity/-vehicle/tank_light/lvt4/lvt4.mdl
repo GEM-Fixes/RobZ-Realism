@@ -613,3 +613,19 @@
 	{Bone "turret"}
 	{Position 0.0	0.0	0.0}
 }
+; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst):
+;   hole volume hole_ring (otlight): turret ring opening through the deck body1; the basket floor is the top of body (not holed: the old hole_bod would open its sides); world centre x -0.92 y 0, radius 0.62, z 1.85..2.4 m;
+;   opened by the def with vol_body_hole_only and holed bodies (engine in_hole, eGameEntityPhysics.cpp Collide)
+{Volume "hole_ring"
+	{Cylinder 12.4 11}
+	{Bone "body"}
+	{Position -15.525 -0.591 15.588}
+}
+; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst):
+;   hole volume hole_tur2 (otlight): rest of the open turret top behind hole_tur, over gunner2 (turns with the turret); world x -1.8..-0.35 y -0.66..0.66 z 2.25..2.9 m;
+;   opened by the def with vol_turret_hole_only and holed bodies (engine in_hole, eGameEntityPhysics.cpp Collide)
+{Volume "hole_tur2"
+	{Box 29 26.4 13}
+	{Bone "turret"}
+	{Position -3.121 0.006 6.605}
+}

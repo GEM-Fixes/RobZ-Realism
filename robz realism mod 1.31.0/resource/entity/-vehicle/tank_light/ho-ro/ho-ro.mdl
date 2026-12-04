@@ -715,3 +715,11 @@
 		0.0	0.0	-3.5
 	}
 }
+; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst):
+;   hole volume hole_crew (otlight): crew floor of the open casemate under hole_bod, opens the 0.1 mm hull top body01 over the commander; world x -0.3..0.7 y -0.7..0.74 z 0.99..1.45 m;
+;   opened by the def with vol_body_hole_only and holed bodies (engine in_hole, eGameEntityPhysics.cpp Collide)
+{Volume "hole_crew"
+	{Box 20 28.8 9.2}
+	{Bone "body"}
+	{Position -2.158 0.106 8.427}
+}

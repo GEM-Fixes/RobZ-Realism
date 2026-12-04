@@ -535,3 +535,27 @@
 	{Bone "body"}
 	{Position 0.0	0.0	0.0}
 }
+; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst):
+;   hole volume hole_open (otlight): open gun platform over the rear deck body6 (inside its side faces); world x -1.27..0.2 y -0.55..0.55 z 0.85..1.7 m;
+;   opened by the def with vol_body_hole_only and holed bodies (engine in_hole, eGameEntityPhysics.cpp Collide)
+{Volume "hole_open"
+	{Box 29.4 22 17}
+	{Bone "body"}
+	{Position -10.7 0 25.5}
+}
+; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst):
+;   hole volume hole_open_l (otlight): open gun platform over the fender plate body7, one side; world x -1.27..0.2 y 0.565..0.86 z 0.72..1.7 m;
+;   opened by the def with vol_body_hole_only and holed bodies (engine in_hole, eGameEntityPhysics.cpp Collide)
+{Volume "hole_open_l"
+	{Box 29.4 5.9 19.6}
+	{Bone "body"}
+	{Position -10.7 -14.25 24.2}
+}
+; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst):
+;   hole volume hole_open_r (otlight): open gun platform over the fender plate body7, other side; world x -1.27..0.2 y -0.86..-0.565 z 0.72..1.7 m;
+;   opened by the def with vol_body_hole_only and holed bodies (engine in_hole, eGameEntityPhysics.cpp Collide)
+{Volume "hole_open_r"
+	{Box 29.4 5.9 19.6}
+	{Bone "body"}
+	{Position -10.7 14.25 24.2}
+}

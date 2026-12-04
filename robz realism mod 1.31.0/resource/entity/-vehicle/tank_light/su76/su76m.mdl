@@ -629,3 +629,11 @@
 		-23.9227	0.827408	-0.241619
 	}
 }
+; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst):
+;   hole volume hole_open (otlight): open-topped, open-backed casemate inside the walls, floor body2; world x -2.08..-0.68 y -0.84..0.7 z 0.38..2.14 m;
+;   opened by the def with vol_body_hole_only and holed bodies (engine in_hole, eGameEntityPhysics.cpp Collide)
+{Volume "hole_open"
+	{Box 28 30.8 35.2}
+	{Bone "body"}
+	{Position -27.137 1.4 15.643}
+}

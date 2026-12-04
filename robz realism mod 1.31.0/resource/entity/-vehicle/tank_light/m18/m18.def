@@ -213,6 +213,20 @@
 		{DisableMoveWhileFiring}
 	}
 
+	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst):
+	;   open compartment (otlight): hole volumes hole_ring, hole_mg (new in the .mdl) and holed body2, turret1, turret2, so a thrown
+	;   grenade is caught inside (engine in_hole) and rests on the crew floor; plates, shields and closed driver parts unchanged
+	;   tags per opentop2/contract.md: op_bay = holed body volume whose top is the open roof over the crew, op_in = interior box inside the open compartment
+	("vol_body_hole_only" name(hole_ring))
+	("vol_turret_hole_only" name(hole_mg))
+	{volume "body2" {able {holed}} {tags "op_bay"}}
+	{volume "turret1" {able {holed}} {tags "op_bay"}}
+	{volume "turret2" {able {holed}} {tags "op_bay"}}
+	{volume "turret" {tags "op_bay"}}
+	{volume "body1" {tags "op_bay"}}
+	{volume "inturret" {tags "op_in"}}
+	{volume "inbody" {tags "op_in"}}
+	{volume "inventory" {tags "op_in"}}
 	{Extension "m18.mdl"}
 
 	{bone "turret"

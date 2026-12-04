@@ -1,3 +1,4 @@
+(include "/properties/robz/volumes.inc")	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): for vol_body_hole_only
 (include "/properties/robz/captured.inc")
 {entity
 	(include "/properties/tank.ext")
@@ -92,6 +93,14 @@
 		{speed {Normal 40} {Fast 40}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 16} {Slow 14}}
 	}
 
+	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst):
+	;   open compartment (otlight): hole volumes hole_open (new in the .mdl) and holed body, so a thrown
+	;   grenade is caught inside (engine in_hole) and rests on the crew floor; plates, shields and closed driver parts unchanged
+	;   tags per opentop2/contract.md: op_bay = holed body volume whose top is the open roof over the crew, op_in = interior box inside the open compartment
+	("vol_body_hole_only" name(hole_open))
+	{volume "body" {able {holed}} {tags "op_bay"}}
+	{volume "crew" {tags "op_in"}}
+	{volume "inventory" {tags "op_in"}}
 	{Extension "tacam_t60.mdl"}
 ;("rus_1_sight")
 	{tag "sgf_20 sgr_10"}	; SAFETYGEN: hidden wear pool rungs, front 20 mm, rear 10 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
