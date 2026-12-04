@@ -5260,6 +5260,25 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   trails, tyres, Type 41 shield, Chi-Ha source links, soldier absorb 96.4, spall by shell
                   energy at max range 113.2); applied after job 1 (same defs): mortar bipods 5, Type 90
                   mount 7, tyres.
+            WAVE 23 STARTED 21:50 2026-12-03 (usage before: weekly 14 %, Fable 7 %). Baseline commit
+                  124b22318 (pushed). Brief E:/arsenal-tmp/wave23/BRIEF23.md. Five jobs, Opus 5.5 medium:
+                  - barrels: living defs in entity/-vehicle, barrel = measured mean wall x 0.7, cradles 7.
+                  - wrecks5: existing wreck files; utility volumes out, old gun volumes back with the
+                    barrel figure, direction rows, np_pak40_xx stand, sturmpz1_xx / t-38_xx removal.
+                  - variantwrecks: new wreck defs only, borrowed from the base unit; Valour only reported.
+                  - static2: wound blocks for materials without them, hollow props 2, three base-game
+                    def copies, car.ext body_back rule.
+                  - lookups (read only): Pak 44 trails, tyres, Type 41 shield, Chi-Ha 57 source,
+                    soldier absorb 70 or 75, spall classes by shell energy at max range.
+                  Also running: armorview gap L-22 tool job (C:/dev/as64/src/tools/armorview).
+            N-89  OWNER 21:54 2026-12-03: "115.1 only as a backup, and you can break this rule only here" and
+                  "114.4 bring it in line".
+                  - 115.1: wreck files may be copied from the Valour mod ONLY for units with no usable
+                    wreck in the mod or base game, after borrowing from a same-hull unit failed. The
+                    no-copy rule for other mods holds everywhere else. Passed to the variantwrecks job;
+                    list of copies in E:/arsenal-tmp/wave23/variantwrecks/valour_copies.md.
+                  - 114.4: Fiat truck class file follows car.ext (areas, wear koefs, calibre gate).
+                    Passed to the static2 job.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat
