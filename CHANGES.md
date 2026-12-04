@@ -11,6 +11,37 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## One piece tear rule by cause: guns, wheels, tank turrets (2026-12-04, commit fbb7d02c1, not run in the game)
+
+- Owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally"; "The
+  tear is especially important in 'cannons' and whells". 17 game files: new robz_tear.inc, 16 changed (cannon.inc,
+  car.inc, moto.inc, tank.inc, general_scripts_defines.inc, entity.set, 10 defs). Values in BALANCE.md 0zzzp.
+- Guns, mortars and MG stands share one blast table for shields, wheels, trail legs and the upper carriage. A
+  blast rips light parts; a solid shot breaks but does not throw; a detonation throws heavy parts; a burn-out
+  throws nothing. All chances [E].
+- Shells let tyres down instead of throwing wheels. Wheels fly off at 0.25 when a car, truck, armoured car,
+  half-track or motorcycle dies by explosion; never on a burn-out or crush. Car and motorcycle crush deaths throw
+  nothing. 8-wheel vehicles stop on the 2nd torn wheel; half-tracks slow on a torn front wheel.
+- Two choices made without asking the owner, easy to flip (old rows kept as comments): turrets of live tanks and
+  upper carriages of live guns are no longer thrown by single hits or blasts (only on a detonation; towed guns
+  also on a blast over E 9 at 0.3); a quiet gun wreck throws its wreck parts (0.5) only after a blast.
+- Wreck parts 0.5 for every gun class. Wheel tags on 9 defs, flat-only tag on obice210. 11 new named alerts.
+- Not done: 3 base-game-only defs, 4 mortars with wheels on the cart bone, 5 MG stands without a wheel part; model
+  gaps (44 gun wrecks without parts, 49 shields on the carriage bone, and more) listed in 0zzzp.
+
+## Smaller crate blast, engineer trucks burn out, small guns knocked out quietly (2026-12-04, commit f38dd7eee)
+
+- Owner: "Crates should be smaller. The equivalent of 5-6 rounds of 75he."; "Engineering trucks need not
+  explode"; "Small guns and mortars should not explode or burn out (how would they they have no engine)". 9 game
+  files (vehicle.inc, cannon.inc, 7 defs). Not run in the game [T]. Values in BALANCE.md 0zzzo.
+- Ammunition crate blast = 5.5 rounds of 75 mm HE [E]: c4 22.1 r0 0.5 r1 0.5 + c4 6.6 r0 3 r1 12 (was c4 15 +
+  c4 2, the heavy tank cook-off), vehicle.inc; FX tank_die kept.
+- robz_he_stock removed from the 7 engineer trucks: they burn out like other trucks, no blast.
+- cannon.inc: guns, mortars and MG tripods below the gate get the quiet crash wreck instead of the burn-out (crew
+  thrown off, wreck, no blast, no fire, no smoke); the vehicle fire (_burn) is refused on guns. Guns with a real
+  shell load (over 37.5) still explode. Settles 0zzzn open item 1 (30 small guns).
+- New alerts robz_nx_gun_wreck_on_ok and robz_nx_gun_burn_called.
+
 ## Vehicles without real explosives burn out instead of exploding (2026-12-04, commit 5e8082a1d, not run in game)
 
 - Owner: "units that do not have meaningful amounts of explosives like half tracks should not explode"; "Ammo

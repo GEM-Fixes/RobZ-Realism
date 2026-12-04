@@ -15,6 +15,8 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 
 ## Topics (newest first)
 
+0zzzp. One piece tear rule by cause: gun shields, wheels, trail legs, carriages, tank turrets (2026-12-04)
+0zzzo. Smaller ammunition crate blast; engineer trucks burn out; guns and mortars neither burn nor explode (2026-12-04)
 0zzzn. Vehicles without real explosives burn out instead of exploding; tank hull fuel leak roll off (2026-12-04)
 0zzzm. AP share of the small-arms loads by nation from sources; engine fire values of cars and motorcycles (2026-12-04)
 0zzzl. Seat bones for tank riders and the LCVP places (2026-12-04)
@@ -100,6 +102,180 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzp. One piece tear rule by cause: gun shields, wheels, trail legs, carriages, tank turrets
+
+Owner 2026-12-04: "Also make sure the piece tear script applies as much as possible realistically and
+ubiformally"; "The tear is especially important in 'cannons' and whells". Commit fbb7d02c1, 17 game files (1 new:
+set/interaction_entity/robz_tear.inc; 16 changed: cannon.inc, car.inc, moto.inc, tank.inc,
+tank/general_scripts_defines.inc, entity.set, 10 defs). Every old line stays in its file as a comment.
+Every chance in this topic is an estimate [E]. Nothing in this topic has run in the game [T].
+
+"Tear" = a part of the model comes off and flies away as a loose piece. "Flat" = the tyre is let down; the wheel
+stays on. "E" = the blast energy that reaches the part.
+
+### The rule
+
+One file, robz_tear.inc, holds every tear row; cannon.inc, car.inc and moto.inc call it.
+- A blast lifts or rips light, exposed parts.
+- A solid shot breaks a part or holes it, but does not throw it.
+- An ammunition or HE-load detonation throws heavy parts.
+- A burn-out, a crush or a collision throws nothing.
+
+### Two choices made without asking the owner (easy to flip)
+
+1. Turrets and upper gun carriages are thrown only when the ammunition or an explosive load goes off. Towed guns
+   also lose the upper carriage on a blast over E 9, at 0.3. Was: single hits and blasts could throw the turret of
+   a live tank or the carriage of a live gun.
+2. A small gun or mortar that is knocked out quietly (topic 0zzzo) throws its light wreck parts (part1..6, 0.5
+   each) only when a blast wrecked it. A quiet wreck from any other cause throws nothing.
+
+The old rows stay in the files as comments, so either choice can be turned back.
+
+### Tear table
+
+| cause                                   | part                       | chance            | what follows            |
+|-----------------------------------------|----------------------------|-------------------|-------------------------|
+| gun: blast E 2.5-6 / over 6             | shield (own bone, else     | 0.5 / 1.0         | gun stays crewable      |
+|                                         | bone "shield")             |                   |                         |
+| gun: AP or shell hit                    | shield                     | never (break)     |                         |
+| gun: blast E 1.5-2.5                    | wheel                      | flat              |                         |
+| gun: blast E 2.5-6                      | wheel                      | 0.4, else flat    | torn: link1 cut, cannot |
+| gun: blast E over 6                     | wheel                      | 1.0               | move or be towed        |
+| gun: shell over 20 mm through the wheel | wheel                      | flat              |                         |
+| gun: blast E 2.5-6 / over 6             | trail leg (standl, standr) | 0.3 / 0.8         | both sides gone: link1  |
+| gun: shell of 75 mm and up              | trail leg                  | 0.3               | cut                     |
+| gun: blast E over 9                     | upper carriage (turret*)   | 0.3 (choice 1)    |                         |
+| gun: HE-load detonation                 | carriage on the wreck      | 0.5               | parts 0.5 each          |
+| gun: quiet wreck after a blast          | part1..6                   | 0.5 each          | choice 2                |
+| gun: quiet wreck, other cause           | nothing                    | -                 | model swap only         |
+| vehicle: bullet or 20 mm through a tyre | tyre                       | hole (unchanged)  | deflates as before      |
+| vehicle: shell through a tyre           | tyre                       | flat              | slow or stop by flats   |
+| vehicle: blast E 1.5-3, mine E 1.5-2.5  | tyre                       | flat              |                         |
+| vehicle: blast E over 3, mine over 2.5  | wheel                      | 1.0               | see wheel counts below  |
+| vehicle: death by explosion (gate       | each wheel                 | 0.25              | motorcycles 0.25 (was   |
+| passed, tag nx_ok, no crush)            |                            |                   | 0.2)                    |
+| vehicle: burn-out, crush, collision     | wheels, car parts          | none              |                         |
+| tank: any hit or blast while alive      | turret                     | never (choice 1)  |                         |
+| tank: ammunition detonation             | turret                     | high / low as was | parts 0.5 each          |
+| tank: energy overload kill              | part1..6                   | none              |                         |
+
+Torn wheels: a 4-wheel vehicle stops; 6 and 8 wheels slow down and stop on the 2nd torn wheel (8 wheels was the
+3rd); a half-track slows on a torn front wheel (was: stop).
+
+Defs: wheel tag on 9 defs (155mm_mle1917, bofors, dshk_stank, maxson, maxson_fix, maxim_1910_30, sg43_goryunov,
+dodge, horch); obice210 tag robz_tear_no_wheel (its wheels ride the carriage, so flat only).
+
+New alerts (11): robz_tear_no_bone, robz_tear_wheel_no_part, robz_tear_wheel_class_low, robz_tear_death_no_wheel,
+robz_tear_gun_no_link, robz_tear_qblast_live, robz_tear_gun_death_ungated, robz_tear_car_death_ungated,
+robz_tear_moto_death_ungated, robz_tear_turret_live, robz_tear_tank_parts_no_load.
+
+How it plays: guns lose shields, wheels and trail legs to near blasts, not to rifle fire or solid shot; a gun with
+a torn wheel can not be towed away. Cars and trucks get flat tyres from shells and lose wheels to mines and big
+blasts. Tank turrets fly only when the ammunition goes off.
+
+### Not done
+
+- k61_fix, flak38_wheeled_ger2, sg_small: wheel volumes untagged; the defs exist only in the base game, so a tag
+  would mean copying a vanilla def into the mod. Needs an owner yes.
+- pm_38, pm_38_vet, sgrw_42, sgrw_42_vet: the wheels ride the cart bone; a wheel tag would tear the whole cart.
+- dshk_stank, maxson, maxson_fix, maxim_1910_30, sg43_goryunov: tagged, but no wheel part in the def, so a blast
+  can tear the wheel but a flat can not be set (alert robz_tear_wheel_no_part). Left for the owner.
+- Not built: a blast tear of shield parts on open-top light vehicles (0.3 [E]); the comments in the 4 tank class
+  files and the vehicle.inc header.
+
+### Model gaps (no model work done)
+
+| gap                                                      | count       |
+|----------------------------------------------------------|-------------|
+| gun wrecks (_xx) without part1..6                        | 44          |
+| guns with no wreck model (_xx)                           | 7           |
+| shield on the carriage bone (break only, never torn)     | 49          |
+| trail leg bones without a leg volume                     | 13          |
+| wheeled guns with no link1 bone (alert gun_no_link)      | 14          |
+| guns with a turret bone but no turret volume             | about 69    |
+| side-skirt volumes without a bone of the same name       | 62 (27 defs)|
+
+Also unsure [I] / [T]: a torn wheel may show again on the wreck (as before); guns with an HE load and the prop
+wheeled also throw wheels at 0.25 on the detonation. Full lists, checks and in-game test steps:
+E:\arsenal-tmp\wave23\tear.records.md (sections 5-7, 11) and E:\arsenal-tmp\wave23\tear\tables.md.
+
+## 0zzzo. Smaller ammunition crate blast; engineer trucks burn out; guns and mortars neither burn nor explode
+
+Owner 2026-12-04: "Crates should be smaller. The equivalent of 5-6 rounds of 75he."; "Engineering trucks need not
+explode"; "Small guns and mortars should not explode or burn out (how would they they have no engine)". Commit
+f38dd7eee, 9 game files (vehicle.inc, cannon.inc, 7 engineer truck defs). Builds on 0zzzn.
+Every blast figure in this topic is an estimate [E]. Nothing in this topic has run in the game [T].
+
+"c4" = blast energy; "r0 / r1" = inner and outer radius of the blast in metres.
+
+### Ammunition crates: the blast of 5.5 rounds of 75 mm HE
+
+One 75 mm HE round (KwK 40, class fg_minimum, properties/robz/weapon.inc) has three blast layers: 4.025 at r
+0.1-0.2, 1.2 at r 4.25-7.65, 0.1 at r 9.35; 5.325 in all. The engine adds blasts as count x energy per layer, so
+5.5 rounds give 22.1, 6.6 and 0.55. Radii are taken from the existing blast nearest in energy. The 0.55 layer is
+left out: it lies inside the 6.6 layer.
+
+| layer   | before (0zzzn, heavy tank cook-off) | after                  | radii taken from                     |
+|---------|-------------------------------------|------------------------|--------------------------------------|
+| near    | c4 15 r0 2.5 r1 10                  | c4 22.1 r0 0.5 r1 0.5  | c4 20 row, explosive.inc             |
+| far     | c4 2 r0 20 r1 30                    | c4 6.6 r0 3 r1 12      | c4 7 row, construction/special.inc   |
+| FX      | tank_die                            | tank_die (kept)        | no smaller existing FX chosen        |
+
+Place: vehicle.inc _explosion, the robz_ammo_box branch; the old lines are kept as comments. The near layer only
+reaches what touches the crate. A crate beside it gets about 6.6 out to 3 m and may go off too [T].
+
+### Engineer trucks
+
+The robz_he_stock tag is now a dated comment in 7 defs: bedford_eng, blitz3_6eng, blitz3_6eng_ger2, fiat35_eng,
+gmc_eng, isuzutx40_eng, zis5eng. They are plain trucks again: a fire burns them out, with no blast, whatever mines
+they carry. Ammunition and supply trucks keep the tag (22, plus np_sdkfz251_4 and the Goliath). The alert
+robz_nx_big_load_untagged can not fire for them (it runs only inside the tank block).
+
+### Guns, mortars, MG tripods (every unit with prop cannon)
+
+| case                                         | before (0zzzn)                | now                               |
+|----------------------------------------------|-------------------------------|-----------------------------------|
+| death below the gate (load not over 37.5)    | burn-out: fire, smoke, wreck  | quiet wreck: crew thrown off      |
+|                                              |                               | unhurt, wreck, "Knocked out"; no  |
+|                                              |                               | blast, fire, smoke or torn parts  |
+| death above the gate (robz_he_load over 37.5)| explodes from its ammunition  | unchanged                         |
+| ammunition boxes                             | always explode                | unchanged                         |
+| vehicle fire (_burn) called on a gun         | the gun burns                 | refused, with an alert            |
+| fire bottle or flamethrower                  | 5 s fake fire on the hit part | unchanged; no vehicle fire, no    |
+|                                              |                               | burnt wreck; crew burns as        |
+|                                              |                               | infantry                          |
+
+The quiet wreck is the existing crash wreck (robz_crash.inc robz_crash_wreck). Topic 0zzzp adds wreck parts at
+0.5 when a blast caused it.
+
+The 30 small guns of 0zzzn open item 1 now neither burn nor explode; they are knocked out quietly:
+- guns: brixia45, m37, m42, m42_guard, m3cannon, pak36, pak36_41, pak36_ger2, pak38, pak38_elite, pak38_ger2,
+  pak47, qf2, qf2_40, m1_57mm, qf6, qf6_42, qf6_43, raketenwerfer, t90_75m, zis2, zis2_guard;
+- mortars: 2_inch_mk_ii, 5_cm_granatwerfer_36, 60mm_brandt_usa, bm_37, bm_37_guard, ml_3_inch_mk_ii, sgrw_34,
+  sgrw_34_vet.
+Untagged guns (20-25 mm, MG tripods) end the same way. There are no live searchlight defs.
+
+New alerts: robz_nx_gun_wreck_on_ok, robz_nx_gun_burn_called (both cannon.inc).
+
+This topic replaces, in 0zzzn: the crate row of the blast table, the engineer trucks under robz_he_stock, open
+item 1 (small guns burn out) and the MG tripod part of open item 5.
+
+How it plays: a crate hit goes off with a sharp, short blast instead of a tank cook-off; engineer trucks burn like
+other trucks; light guns and mortars are simply knocked out, and only guns with a real shell load still blow up.
+
+Open:
+- The gun rule works only because cannon.inc is read after vehicle.inc [I].
+- The crate FX tank_die may look too big for the smaller blast.
+- An old comment in vehicle.inc (about line 1123) still names engineer trucks and the old crate blast; the comment
+  below it is the current one.
+- Some of the "small" guns are 57-76 mm (qf6, m1_57mm, zis2, t90_75m) with light loads; "small" was read as a
+  light load [E].
+
+Game tests [T]: a crate hit by a mortar bomb; an engineer truck burning; a Pak 36 hit by HE (quiet wreck); an
+81 mm mortar under a fire bottle; a leFH 18 with full load hit in the ammunition (explodes); a 20 mm flak and an
+MG tripod killed by HE; no robz_nx_gun_* alert in game.log.
+Full records: E:\arsenal-tmp\wave23\noexplode2.records.md.
 
 ## 0zzzn. Vehicles without real explosives burn out instead of exploding; tank hull fuel leak roll off
 
