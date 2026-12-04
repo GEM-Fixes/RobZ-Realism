@@ -1,70 +1,374 @@
 {on pierce
 	;///////////////////////////////////////////////////////// bullet
-	("damage_process_pierce"
-		staff(bullet)
+	; 2026-12-04 owner: "Rounds and scripts": the bullet row is split by calibre class (robz_sa_class in tank.inc reads the ammo tags).
+	;   Class values [E], the same in all four tank class files: engine brake / crew kill (each roll that was 0.20) / engine fire.
+	;   sac_pis  pistol / SMG                                  0.05 / 0.05 / 0.00
+	;   sac_rb   rifle / MG ball (also Kurz and .30 Carbine)   0.10 / 0.10 / 0.00
+	;   sac_rap  rifle-calibre AP                              0.15 / 0.10 / 0.00
+	;   sac_rinc rifle incendiary / API                        0.15 / 0.10 / 0.10
+	;   sac_hmg  HMG 12.7-15 mm                                0.30 / 0.20 / 0.00
+	;   sac_hinc HMG 12.7-15 mm incendiary                     0.30 / 0.20 / 0.10
+	;   Every other argument is the old row unchanged. Was one row for every bullet: engine_brake 1.00, engine_burn 0.10, fire_engine 0.10, crew body charger body driver turret gunner_main turret commander turret gunner2 0.20.
+	("robz_sa_class")
+	{if tagged "sac_pis"
+		; sac_pis pistol / SMG: engine brake 0.05, crew 0.05, engine fire 0.00
+		("damage_process_pierce"
+			staff(bullet)
 
-		;Probability component brake\destroy (Name_of_Event__Consequences) for this stuff=========
-		pierce_gun_main(0)
-		pierce_front_back_track(0)
-		pierce_left_right_track(0)
-		pierce_inventory__explosive(0)
+			;Probability component brake\destroy (Name_of_Event__Consequences) for this stuff=========
+			pierce_gun_main(0)
+			pierce_front_back_track(0)
+			pierce_left_right_track(0)
+			pierce_inventory__explosive(0)
 
-		pierce_crew_bail(0)
-		pierce_internal_damage(0)
-		pierce_body__ammo_fire(0)
-		pierce_turret__ammo_fire(0)
-		; 2026-11-30 owner: "60.2 c for now, note it": 1 = old ammunition_loads line (small round), 0 = rack-zone rule, was none
-		fire_old_ammo(0)
+			pierce_crew_bail(0)
+			pierce_internal_damage(0)
+			pierce_body__ammo_fire(0)
+			pierce_turret__ammo_fire(0)
+			; 2026-11-30 owner: "60.2 c for now, note it": 1 = old ammunition_loads line (small round), 0 = rack-zone rule, was none
+			fire_old_ammo(0)
 
-		pierce_transmission_break(0)
-		pierce_turret_drive_break(0)
-		pierce_gun_drive_break(0)
-		pierce_gun_breech(0)
-		;--------------------------
-		pierce_body__burn(0)
-		pierce_body__body_brake(0)
-		pierce_body__body_destroy(0)
-		;--------------------------
-		crew_shock_time(0)
-		;--------------------------
-		pierce_turret__explosive(0)
-		pierce_turret__tear(0)
-		pierce_turret__turret_destroy(0)
+			pierce_transmission_break(0)
+			pierce_turret_drive_break(0)
+			pierce_gun_drive_break(0)
+			pierce_gun_breech(0)
+			;--------------------------
+			pierce_body__burn(0)
+			pierce_body__body_brake(0)
+			pierce_body__body_destroy(0)
+			;--------------------------
+			crew_shock_time(0)
+			;--------------------------
+			pierce_turret__explosive(0)
+			pierce_turret__tear(0)
+			pierce_turret__turret_destroy(0)
 
-		pierce_mantlet__gun_destroy(0)
-		pierce_turret__gun_destroy(0)
+			pierce_mantlet__gun_destroy(0)
+			pierce_turret__gun_destroy(0)
 
-		pierce_turret_front__turret_brake(0)
-		pierce_turret_back__turret_brake(0)
-		pierce_turret_left_right__turret_brake(0)
+			pierce_turret_front__turret_brake(0)
+			pierce_turret_back__turret_brake(0)
+			pierce_turret_left_right__turret_brake(0)
 
-		pierce_turret_front__gun_brake(0.30) pierce_mantlet__gun_brake(0.30)
-		pierce_turret_back__gun_brake(0.10)
-		pierce_turret_left_right__gun_brake(0.10)
+			pierce_turret_front__gun_brake(0.30) pierce_mantlet__gun_brake(0.30)
+			pierce_turret_back__gun_brake(0.10)
+			pierce_turret_left_right__gun_brake(0.10)
 
-		;---------------------------
-		pierce_engine__engine_brake(1.00)
-		pierce_engine__engine_burn(0.10)
-		; 2026-11-30 owner: "60.3 a": engine fire chance on petrol (diesel x 0.4, worn +0.05), was 0.25 for every class
-		fire_engine(0.10)
-		pierce_engine__fuel_leak(0)
-		shell_shatter(0)
+			;---------------------------
+			pierce_engine__engine_brake(0.05)
+			pierce_engine__engine_burn(0.00)
+			; 2026-11-30 owner: "60.3 a": engine fire chance on petrol (diesel x 0.4, worn +0.05), was 0.25 for every class
+			fire_engine(0.00)
+			pierce_engine__fuel_leak(0)
+			shell_shatter(0)
 
-		;Probability crew die
-		;--------------------------
-		pierce_body__kill_charger(0.20)
-		pierce_body__kill_gunner_main(0)
-		pierce_body__kill_driver(0.20)
-		pierce_body__kill_commander(0)
-		pierce_body__kill_gunner2(0)
-		;--------------------------
-		pierce_turret__kill_charger(0)
-		pierce_turret__kill_gunner_main(0.20)
-		pierce_turret__kill_driver(0)
-		pierce_turret__kill_commander(0.20)
-		pierce_turret__kill_gunner2(0.20)
-	)
+			;Probability crew die
+			;--------------------------
+			pierce_body__kill_charger(0.05)
+			pierce_body__kill_gunner_main(0)
+			pierce_body__kill_driver(0.05)
+			pierce_body__kill_commander(0)
+			pierce_body__kill_gunner2(0)
+			;--------------------------
+			pierce_turret__kill_charger(0)
+			pierce_turret__kill_gunner_main(0.05)
+			pierce_turret__kill_driver(0)
+			pierce_turret__kill_commander(0.05)
+			pierce_turret__kill_gunner2(0.05)
+		)
+	}
+	{if tagged "sac_rb"
+		; sac_rb rifle / MG ball (also Kurz and .30 Carbine): engine brake 0.10, crew 0.10, engine fire 0.00; argument notes as in the sac_pis row
+		("damage_process_pierce"
+			staff(bullet)
+
+			pierce_gun_main(0)
+			pierce_front_back_track(0)
+			pierce_left_right_track(0)
+			pierce_inventory__explosive(0)
+
+			pierce_crew_bail(0)
+			pierce_internal_damage(0)
+			pierce_body__ammo_fire(0)
+			pierce_turret__ammo_fire(0)
+			fire_old_ammo(0)
+
+			pierce_transmission_break(0)
+			pierce_turret_drive_break(0)
+			pierce_gun_drive_break(0)
+			pierce_gun_breech(0)
+			pierce_body__burn(0)
+			pierce_body__body_brake(0)
+			pierce_body__body_destroy(0)
+			crew_shock_time(0)
+			pierce_turret__explosive(0)
+			pierce_turret__tear(0)
+			pierce_turret__turret_destroy(0)
+
+			pierce_mantlet__gun_destroy(0)
+			pierce_turret__gun_destroy(0)
+
+			pierce_turret_front__turret_brake(0)
+			pierce_turret_back__turret_brake(0)
+			pierce_turret_left_right__turret_brake(0)
+
+			pierce_turret_front__gun_brake(0.30) pierce_mantlet__gun_brake(0.30)
+			pierce_turret_back__gun_brake(0.10)
+			pierce_turret_left_right__gun_brake(0.10)
+
+			pierce_engine__engine_brake(0.10)
+			pierce_engine__engine_burn(0.00)
+			fire_engine(0.00)
+			pierce_engine__fuel_leak(0)
+			shell_shatter(0)
+
+			pierce_body__kill_charger(0.10)
+			pierce_body__kill_gunner_main(0)
+			pierce_body__kill_driver(0.10)
+			pierce_body__kill_commander(0)
+			pierce_body__kill_gunner2(0)
+			pierce_turret__kill_charger(0)
+			pierce_turret__kill_gunner_main(0.10)
+			pierce_turret__kill_driver(0)
+			pierce_turret__kill_commander(0.10)
+			pierce_turret__kill_gunner2(0.10)
+		)
+	}
+	{if tagged "sac_rap"
+		; sac_rap rifle-calibre AP: engine brake 0.15, crew 0.10, engine fire 0.00; argument notes as in the sac_pis row
+		("damage_process_pierce"
+			staff(bullet)
+
+			pierce_gun_main(0)
+			pierce_front_back_track(0)
+			pierce_left_right_track(0)
+			pierce_inventory__explosive(0)
+
+			pierce_crew_bail(0)
+			pierce_internal_damage(0)
+			pierce_body__ammo_fire(0)
+			pierce_turret__ammo_fire(0)
+			fire_old_ammo(0)
+
+			pierce_transmission_break(0)
+			pierce_turret_drive_break(0)
+			pierce_gun_drive_break(0)
+			pierce_gun_breech(0)
+			pierce_body__burn(0)
+			pierce_body__body_brake(0)
+			pierce_body__body_destroy(0)
+			crew_shock_time(0)
+			pierce_turret__explosive(0)
+			pierce_turret__tear(0)
+			pierce_turret__turret_destroy(0)
+
+			pierce_mantlet__gun_destroy(0)
+			pierce_turret__gun_destroy(0)
+
+			pierce_turret_front__turret_brake(0)
+			pierce_turret_back__turret_brake(0)
+			pierce_turret_left_right__turret_brake(0)
+
+			pierce_turret_front__gun_brake(0.30) pierce_mantlet__gun_brake(0.30)
+			pierce_turret_back__gun_brake(0.10)
+			pierce_turret_left_right__gun_brake(0.10)
+
+			pierce_engine__engine_brake(0.15)
+			pierce_engine__engine_burn(0.00)
+			fire_engine(0.00)
+			pierce_engine__fuel_leak(0)
+			shell_shatter(0)
+
+			pierce_body__kill_charger(0.10)
+			pierce_body__kill_gunner_main(0)
+			pierce_body__kill_driver(0.10)
+			pierce_body__kill_commander(0)
+			pierce_body__kill_gunner2(0)
+			pierce_turret__kill_charger(0)
+			pierce_turret__kill_gunner_main(0.10)
+			pierce_turret__kill_driver(0)
+			pierce_turret__kill_commander(0.10)
+			pierce_turret__kill_gunner2(0.10)
+		)
+	}
+	{if tagged "sac_rinc"
+		; sac_rinc rifle incendiary / API: engine brake 0.15, crew 0.10, engine fire 0.10; argument notes as in the sac_pis row
+		("damage_process_pierce"
+			staff(bullet)
+
+			pierce_gun_main(0)
+			pierce_front_back_track(0)
+			pierce_left_right_track(0)
+			pierce_inventory__explosive(0)
+
+			pierce_crew_bail(0)
+			pierce_internal_damage(0)
+			pierce_body__ammo_fire(0)
+			pierce_turret__ammo_fire(0)
+			fire_old_ammo(0)
+
+			pierce_transmission_break(0)
+			pierce_turret_drive_break(0)
+			pierce_gun_drive_break(0)
+			pierce_gun_breech(0)
+			pierce_body__burn(0)
+			pierce_body__body_brake(0)
+			pierce_body__body_destroy(0)
+			crew_shock_time(0)
+			pierce_turret__explosive(0)
+			pierce_turret__tear(0)
+			pierce_turret__turret_destroy(0)
+
+			pierce_mantlet__gun_destroy(0)
+			pierce_turret__gun_destroy(0)
+
+			pierce_turret_front__turret_brake(0)
+			pierce_turret_back__turret_brake(0)
+			pierce_turret_left_right__turret_brake(0)
+
+			pierce_turret_front__gun_brake(0.30) pierce_mantlet__gun_brake(0.30)
+			pierce_turret_back__gun_brake(0.10)
+			pierce_turret_left_right__gun_brake(0.10)
+
+			pierce_engine__engine_brake(0.15)
+			pierce_engine__engine_burn(0.10)
+			fire_engine(0.10)
+			pierce_engine__fuel_leak(0)
+			shell_shatter(0)
+
+			pierce_body__kill_charger(0.10)
+			pierce_body__kill_gunner_main(0)
+			pierce_body__kill_driver(0.10)
+			pierce_body__kill_commander(0)
+			pierce_body__kill_gunner2(0)
+			pierce_turret__kill_charger(0)
+			pierce_turret__kill_gunner_main(0.10)
+			pierce_turret__kill_driver(0)
+			pierce_turret__kill_commander(0.10)
+			pierce_turret__kill_gunner2(0.10)
+		)
+	}
+	{if tagged "sac_hmg"
+		; sac_hmg HMG 12.7-15 mm: engine brake 0.30, crew 0.20, engine fire 0.00; argument notes as in the sac_pis row
+		("damage_process_pierce"
+			staff(bullet)
+
+			pierce_gun_main(0)
+			pierce_front_back_track(0)
+			pierce_left_right_track(0)
+			pierce_inventory__explosive(0)
+
+			pierce_crew_bail(0)
+			pierce_internal_damage(0)
+			pierce_body__ammo_fire(0)
+			pierce_turret__ammo_fire(0)
+			fire_old_ammo(0)
+
+			pierce_transmission_break(0)
+			pierce_turret_drive_break(0)
+			pierce_gun_drive_break(0)
+			pierce_gun_breech(0)
+			pierce_body__burn(0)
+			pierce_body__body_brake(0)
+			pierce_body__body_destroy(0)
+			crew_shock_time(0)
+			pierce_turret__explosive(0)
+			pierce_turret__tear(0)
+			pierce_turret__turret_destroy(0)
+
+			pierce_mantlet__gun_destroy(0)
+			pierce_turret__gun_destroy(0)
+
+			pierce_turret_front__turret_brake(0)
+			pierce_turret_back__turret_brake(0)
+			pierce_turret_left_right__turret_brake(0)
+
+			pierce_turret_front__gun_brake(0.30) pierce_mantlet__gun_brake(0.30)
+			pierce_turret_back__gun_brake(0.10)
+			pierce_turret_left_right__gun_brake(0.10)
+
+			pierce_engine__engine_brake(0.30)
+			pierce_engine__engine_burn(0.00)
+			fire_engine(0.00)
+			pierce_engine__fuel_leak(0)
+			shell_shatter(0)
+
+			pierce_body__kill_charger(0.20)
+			pierce_body__kill_gunner_main(0)
+			pierce_body__kill_driver(0.20)
+			pierce_body__kill_commander(0)
+			pierce_body__kill_gunner2(0)
+			pierce_turret__kill_charger(0)
+			pierce_turret__kill_gunner_main(0.20)
+			pierce_turret__kill_driver(0)
+			pierce_turret__kill_commander(0.20)
+			pierce_turret__kill_gunner2(0.20)
+		)
+	}
+	{if tagged "sac_hinc"
+		; sac_hinc HMG 12.7-15 mm incendiary: engine brake 0.30, crew 0.20, engine fire 0.10; argument notes as in the sac_pis row
+		("damage_process_pierce"
+			staff(bullet)
+
+			pierce_gun_main(0)
+			pierce_front_back_track(0)
+			pierce_left_right_track(0)
+			pierce_inventory__explosive(0)
+
+			pierce_crew_bail(0)
+			pierce_internal_damage(0)
+			pierce_body__ammo_fire(0)
+			pierce_turret__ammo_fire(0)
+			fire_old_ammo(0)
+
+			pierce_transmission_break(0)
+			pierce_turret_drive_break(0)
+			pierce_gun_drive_break(0)
+			pierce_gun_breech(0)
+			pierce_body__burn(0)
+			pierce_body__body_brake(0)
+			pierce_body__body_destroy(0)
+			crew_shock_time(0)
+			pierce_turret__explosive(0)
+			pierce_turret__tear(0)
+			pierce_turret__turret_destroy(0)
+
+			pierce_mantlet__gun_destroy(0)
+			pierce_turret__gun_destroy(0)
+
+			pierce_turret_front__turret_brake(0)
+			pierce_turret_back__turret_brake(0)
+			pierce_turret_left_right__turret_brake(0)
+
+			pierce_turret_front__gun_brake(0.30) pierce_mantlet__gun_brake(0.30)
+			pierce_turret_back__gun_brake(0.10)
+			pierce_turret_left_right__gun_brake(0.10)
+
+			pierce_engine__engine_brake(0.30)
+			pierce_engine__engine_burn(0.10)
+			fire_engine(0.10)
+			pierce_engine__fuel_leak(0)
+			shell_shatter(0)
+
+			pierce_body__kill_charger(0.20)
+			pierce_body__kill_gunner_main(0)
+			pierce_body__kill_driver(0.20)
+			pierce_body__kill_commander(0)
+			pierce_body__kill_gunner2(0)
+			pierce_turret__kill_charger(0)
+			pierce_turret__kill_gunner_main(0.20)
+			pierce_turret__kill_driver(0)
+			pierce_turret__kill_commander(0.20)
+			pierce_turret__kill_gunner2(0.20)
+		)
+	}
+	{if stuff "bullet" {if not tagged "sac_pis" {if not tagged "sac_rb" {if not tagged "sac_rap" {if not tagged "sac_rinc" {if not tagged "sac_hmg" {if not tagged "sac_hinc"
+		{con "ROBZ-ALERT robz_sa_row_missed: a bullet pierce got no calibre class tag, no bullet row ran, in tank_medium.inc on pierce"}
+	}}}}}}}
+	("robz_sa_class_clear")
 	;///////////////////////////////////////////////////////// ptr
+	; 2026-12-04 owner: "Rounds and scripts": AT rifle / 20 mm AT rifle class [E]: engine brake 0.50, crew 0.25 for each 0.20 roll, engine fire 0.05.
+	;   No AT rifle round carries an inc tag (ptr.ammo is shared), so the incendiary 0.10 cannot be told apart. Was engine_brake 1.00, engine_burn 0.10, fire_engine 0.10, crew 0.20 rolls.
 	("damage_process_pierce"
 		staff(ptr)
 
@@ -108,26 +412,26 @@
 		pierce_turret_left_right__gun_brake(0.10)
 
 		;---------------------------
-		pierce_engine__engine_brake(1.00)
-		pierce_engine__engine_burn(0.10)
+		pierce_engine__engine_brake(0.50)
+		pierce_engine__engine_burn(0.05)
 		; 2026-11-30 owner: "60.3 a": engine fire chance on petrol (diesel x 0.4, worn +0.05), was 0.25 for every class
-		fire_engine(0.10)
+		fire_engine(0.05)
 		pierce_engine__fuel_leak(0.3)
 		shell_shatter(0)
 
 		;Probability crew die
 		;--------------------------
-		pierce_body__kill_charger(0.20)
+		pierce_body__kill_charger(0.25)
 		pierce_body__kill_gunner_main(0)
-		pierce_body__kill_driver(0.20)
+		pierce_body__kill_driver(0.25)
 		pierce_body__kill_commander(0)
 		pierce_body__kill_gunner2(0)
 		;--------------------------
 		pierce_turret__kill_charger(0)
-		pierce_turret__kill_gunner_main(0.20)
+		pierce_turret__kill_gunner_main(0.25)
 		pierce_turret__kill_driver(0)
-		pierce_turret__kill_commander(0.20)
-		pierce_turret__kill_gunner2(0.20)
+		pierce_turret__kill_commander(0.25)
+		pierce_turret__kill_gunner2(0.25)
 	)
 	;///////////////////////////////////////////////////////// 20mm
 	("damage_process_pierce"

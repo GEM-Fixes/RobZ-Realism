@@ -5,12 +5,18 @@
 	{rechargeTime 6.5}
 	("recoveryTime" r(300))
 	("range_zenite")
-	("damage_100" at20(35) at100(30) at170(23) at215(15) at250(11) max(130))
+	; 2026-12-04 owner: "Rounds and scripts", "Also scales should be based on lmg range scaling but have ap fall off like now to prevent far shooting", "So 170ish all pen goes to 0": 20x105B S-18/100 default round (0.85 x AP) [E].
+	;   LMG range scale game = 45 + real/6 (tools/rangescale/rules/robz.seed.inc:189, :300-310): real mm at 10/100/300/500/690 m
+	;   = 24.9 / 23.8 / 21.3 / 19.1 / 17 set at game 46.7/61.7/95/128.3/160, 0 from game 165 (cut of gun/20mm_solothurn, damage_100 max 160 + 5). Was ("damage_100" at20(35) at100(30) at170(23) at215(15) at250(11) max(130))
+	{projectileDamageTable {0 24.9} {46.7 24.9} {61.7 23.8} {95 21.3} {128.3 19.1} {160 17} {165 0}}
 
 
 
 	{parameters "ap"
-		("damage_100" at20(42) at100(35) at170(27) at215(23) at250(11) max(130))
+		; 2026-12-04 owner: "Rounds and scripts", "Also scales should be based on lmg range scaling but have ap fall off like now to prevent far shooting", "So 170ish all pen goes to 0": 20x105B S-18/100 AP [E]; was +45 to +56 % over the real figure.
+		;   LMG range scale game = 45 + real/6 (tools/rangescale/rules/robz.seed.inc:189, :300-310): real mm at 10/100/300/500/690 m
+		;   = 29.4 / 28 / 25 / 22.5 / 20.1 set at game 46.7/61.7/95/128.3/160, 0 from game 165 (cut of gun/20mm_solothurn, damage_100 max 160 + 5). Was ("damage_100" at20(42) at100(35) at170(27) at215(23) at250(11) max(130))
+		{projectileDamageTable {0 29.4} {46.7 29.4} {61.7 28} {95 25} {128.3 22.5} {160 20.1} {165 0}}
 	}
 
 

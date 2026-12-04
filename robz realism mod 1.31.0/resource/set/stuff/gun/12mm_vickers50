@@ -25,7 +25,18 @@
 
 	{healthDamage 100}
 	{projectileDamage 24}
-	("damage" a(22) b(15) c(8) d(5) e(1))
+	; 2026-12-04 owner: "Rounds and scripts", "Also scales should be based on lmg range scaling but have ap fall off like now to prevent far shooting", "So 170ish all pen goes to 0": .50 Vickers ball (0.55 x AP) [E]; split into ball (default), AP (ap) and incendiary (inc).
+	;   LMG range scale game = 45 + real/6 (tools/rangescale/rules/robz.seed.inc:189, :300-310): real mm at 10/100/300/500/690 m
+	;   = 8.9 / 8.3 / 6.9 / 5.8 / 4.8 set at game 46.7/61.7/95/128.3/160, 0 from game 165 (cut of gun/20mm_solothurn, damage_100 max 160 + 5). Was ("damage" a(22) b(15) c(8) d(5) e(1)) for every round
+	{projectileDamageTable {0 8.9} {46.7 8.9} {61.7 8.3} {95 6.9} {128.3 5.8} {160 4.8} {165 0}}
+	{parameters "ap"
+		; .50 Vickers (12.7x81) AP [E]: hmgun.ap, dshk_belt.ap
+		{projectileDamageTable {0 16.1} {46.7 16.1} {61.7 15} {95 12.5} {128.3 10.5} {160 8.6} {165 0}}
+	}
+	{parameters "inc"
+		; .50 Vickers ball (0.55 x AP) [E]: hmgun.inc, dshk_belt: no AP core, ball table [E]
+		{projectileDamageTable {0 8.9} {46.7 8.9} {61.7 8.3} {95 6.9} {128.3 5.8} {160 4.8} {165 0}}
+	}
 	{projectileDamageThreshold 1.1}
 	{calibre 12}
 	("accuracy_zenite_high")

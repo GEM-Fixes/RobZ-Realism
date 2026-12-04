@@ -24,7 +24,10 @@
 	{AimingTolerance 1}
 	{healthDamage 100}
 	{projectileDamage 20}
-	("damage" a(26) b(18) c(12) d(9) e(4))
+	; 2026-12-04 owner: "Rounds and scripts", "Also scales should be based on lmg range scaling but have ap fall off like now to prevent far shooting", "So 170ish all pen goes to 0": 15x104 BESA AP [E].
+	;   LMG range scale game = 45 + real/6 (tools/rangescale/rules/robz.seed.inc:189, :300-310): real mm at 10/100/300/500/690 m
+	;   = 24.4 / 23.5 / 21.5 / 19.5 / 17.6 set at game 46.7/61.7/95/128.3/160, 0 from game 165 (cut of gun/20mm_solothurn, damage_100 max 160 + 5). Was ("damage" a(26) b(18) c(12) d(9) e(4))
+	{projectileDamageTable {0 24.4} {46.7 24.4} {61.7 23.5} {95 21.5} {128.3 19.5} {160 17.6} {165 0}}
 	{gravity 1.5}
 	("accuracy_zenite_high")
 }

@@ -9,6 +9,9 @@
 	{rechargeTime 7}
 	; 2026-11-30 owner: "59.4 a, also do all small arms bullet penetrations": 13.2 Hotchkiss AP.
 	;   real mm at 10 / 500 / 1000 / 1500 / 2000 m, set at game 0 / 62.5 / 125 / 187.5 / 250 (gun/.presets:88-90), table end 225 kept; sources: notes/robz-small-arms-vs-armour.md 11.3. Was 0:24 50:20 100:16 150:13 200:4.5 225:0
-	{projectileDamageTable {0 21} {62.5 17} {125 11} {187.5 6.5} {225 0}}
+	; 2026-12-04 owner: "Rounds and scripts", "Also scales should be based on lmg range scaling but have ap fall off like now to prevent far shooting", "So 170ish all pen goes to 0": 13.2x96 Hotchkiss AP [E].
+	;   LMG range scale game = 45 + real/6 (tools/rangescale/rules/robz.seed.inc:189, :300-310): real mm at 10/100/300/500/690 m
+	;   = 21.1 / 20 / 17.5 / 15 / 12.6 set at game 46.7/61.7/95/128.3/160, 0 from game 165 (cut of gun/20mm_solothurn, damage_100 max 160 + 5). Was 0:21 62.5:17 125:11 187.5:6.5 225:0
+	{projectileDamageTable {0 21.1} {46.7 21.1} {61.7 20} {95 17.5} {128.3 15} {160 12.6} {165 0}}
 
 }

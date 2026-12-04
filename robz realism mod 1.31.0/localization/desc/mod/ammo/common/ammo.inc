@@ -124,6 +124,26 @@
 {"welrod_mag" "Welrod Magazine (<c(ffff00)>9x19mm Parabellum</c>) [<c(ffaf00)>Ball</c>]"}
 ; [new] stuff ammo/hmgun.ap.ammo | weight 1 | used by 12mm_vickers50, browning, browning_an_m2, browning_x2 +2 more
 {"hmgun ap" "HMG Ammo Belt (<c(ffff00)>.50 BMG</c>/<c(ffff00)>12.7x99mm</c>) [<c(ff0000)>AP</c>/<c(0000ff)>Tracer</c> M2/M1]"}
+; [new] stuff ammo/magazines/springfield_belt.ap.ammo | .30-06 AP M2 (0.9 x S.m.K.) | block 100 | 2026-12-04 owner: "Rounds and scripts"
+{"springfield_belt ap" ".30-06 Springfield 7.62x63mm Belt [<c(ff0000)>AP</c> M2]"}
+; [new] stuff ammo/magazines/rus_mg_belt.ap.ammo | 7.62x54R B-32 API (0.87 x S.m.K.) | block 100 | 2026-12-04 owner: "Rounds and scripts"
+{"rus_mg_belt ap" "7.62x54mmR Maxim Belt [<c(ff0000)>API</c> B-32]"}
+; [new] stuff ammo/magazines/dt29_mag.ap.ammo | 7.62x54R B-32 API (0.87 x S.m.K.) | block 60 | 2026-12-04 owner: "Rounds and scripts"
+{"dt29_mag ap" "DT-29 Magazine (7.62x54mmR) [<c(ff0000)>API</c> B-32]"}
+; [new] stuff ammo/magazines/british303_belt.ap.ammo | .303 AP W Mk I (0.9 x S.m.K.) | block 100 | 2026-12-04 owner: "Rounds and scripts"
+{"british303_belt ap" ".303 British 7.7x56mmR Belt [<c(ff0000)>AP</c> W Mk I]"}
+; [new] stuff ammo/magazines/type92_strip.ap.ammo | 7.7 Japanese AP (0.85 x S.m.K.) | block 30 | 2026-12-04 owner: "Rounds and scripts"
+{"type92_strip ap" "30-Round Type 92 Strip (7.7x58mm) [<c(ff0000)>AP</c> Type 92]"}
+; [new] stuff ammo/magazines/type97_mag.ap.ammo | 7.7 Japanese AP (0.85 x S.m.K.) | block 20 | 2026-12-04 owner: "Rounds and scripts"
+{"type97_mag ap" "Type 97 Magazine (7.7x58mm Arisaka) [<c(ff0000)>AP</c>]"}
+; [new] stuff ammo/magazines/reibel_belt.ap.ammo | 7.5 MAS AP (0.85 x S.m.K.) | block 100 | 2026-12-04 owner: "Rounds and scripts"
+{"reibel_belt ap" "7.5x54mm MAS Reibel Belt [<c(ff0000)>AP</c>]"}
+; [new] stuff ammo/magazines/bredam38_belt.ap.ammo | 8x59 Breda AP (0.95 x S.m.K.) | block 24 | 2026-12-04 owner: "Rounds and scripts"
+{"bredam38_belt ap" "Breda Modello 38 MG Ammo Belt (8x59mm RB) [<c(ff0000)>AP</c>]"}
+; [new] stuff ammo/8x59.ap.ammo | 8x59 Breda AP (0.95 x S.m.K.) | block 10 | 2026-12-04 owner: "Rounds and scripts"
+{"8x59 ap" "8x59mm RB Breda Strip [<c(ff0000)>AP</c>]"}
+; [new] stuff ammo/magazines/mg_mauser.belt.ap.ammo | 7.92x57 S.m.K. AP | had no text in the mod part (key only in _dropped) | 2026-12-04 owner: "Rounds and scripts"
+{"mg_mauser belt ap" "7.92x57mm Mauser Belt [<c(ff0000)>AP</c> S.m.K.]"}
 ; [new] stuff ammo/hmgun.inc.ammo | weight 1 | used by 12mm_vickers50, browning, browning_an_m2, browning_x2 +2 more
 {"hmgun inc" "HMG Ammo Belt (<c(ffff00)>.50 BMG</c>/<c(ffff00)>12.7x99mm</c>) [<c(ff0000)>API</c>/<c(ff0000)>API-T</c> M8/M20]"}
 ; [new] stuff ammo/dshk_belt.ammo | weight 1 | used by dshk

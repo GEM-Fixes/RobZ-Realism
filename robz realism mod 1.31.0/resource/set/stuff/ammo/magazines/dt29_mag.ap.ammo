@@ -1,0 +1,27 @@
+; dt29_mag.ap.ammo: 7.62x54R B-32 API (0.87 x S.m.K.) [E, H secondary 10 mm at 200 m], armour-piercing round for USSR MGs.
+; 2026-12-04 owner: "Rounds and scripts", "Some rounds I believe are named ap like the US 50 and SMK(H) on the veteran lafette. Regardless you can add AP in the right amounts and place in lieu of other stuff.":
+;   new file, a copy of dt29_mag.ammo (same size, block, weight and tags) with the ap file tag and the tag inc (incendiary).
+;   {item "ammo dt29_mag"} still finds the ball file first (read order, as mg_mauser.belt / .belt.ap); the table is the
+;   "dt29_mag ap" block of set/stuff/mgun/mgun.pattern.
+
+{bullet
+	{tag "bullet stackable pierce 7-62_rifle inc"}
+	{inventory
+		{weight 1.666666}
+		{block 60}
+		{size 2 2}
+		{fsm "belt"}
+	}
+	{mass 0.025}
+	{entity "dt29_mag"}
+	;{view "bullet"
+	;	{tail "tracer_green" "basis"}
+	;}
+	{trace
+		{view "/texture/fx/trace_mg_green"
+			{ScaleY 0.22}
+			{Light 10}
+		}
+		{length 8}
+	}
+}

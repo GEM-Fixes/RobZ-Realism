@@ -1,0 +1,28 @@
+; reibel_belt.ap.ammo: 7.5 MAS AP (0.85 x S.m.K.) [E], armour-piercing round for France MGs.
+; 2026-12-04 owner: "Rounds and scripts", "Some rounds I believe are named ap like the US 50 and SMK(H) on the veteran lafette. Regardless you can add AP in the right amounts and place in lieu of other stuff.":
+;   new file, a copy of reibel_belt.ammo (same size, block, weight and tags) with the ap file tag.
+;   {item "ammo reibel_belt"} still finds the ball file first (read order, as mg_mauser.belt / .belt.ap); the table is the
+;   "reibel_belt ap" block of set/stuff/mgun/mgun.pattern.
+
+;// 7.5x54mm
+
+{bullet
+	{tag "bullet stackable pierce 7-62_rifle"}
+	{inventory
+		{weight 1}
+		{block 100}
+		{size 2 2}
+		{fsm "belt"}
+	}
+	{mass 0.023}	; 2026-11-29 (owner: "3 handle ALL weapon and ammo masses to the best of your ability"): one inventory unit = one cartridge, 7.5x54 MAS about 23 g [I]; was 0.015
+	{entity "mgun_cartridge"}
+	{view "rifle_bullet"}
+	{trace
+		{view "/texture/fx/trace_mg_green"
+			{ScaleY 0.22}
+			{Light 10}
+		}
+		{length 8}
+	}
+
+}

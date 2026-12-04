@@ -32,7 +32,10 @@
 
 	{ProjectileDamage 8}
 	{ProjectileDamageClip 8}
-	{projectileDamageTable {15 8} {100 0}}
+	; 2026-12-04 owner: "Rounds and scripts", "Also scales should be based on lmg range scaling but have ap fall off like now to prevent far shooting", "So 170ish all pen goes to 0": 12 gauge 00 buckshot [E]; was 8 mm, a buckshot pellet does not pierce plate.
+	;   LMG range scale game = 45 + real/6 (tools/rangescale/rules/robz.seed.inc:189, :300-310): real mm at 10/100/300/500/690 m
+	;   = 0.4 / 0.3 / 0 / 0 / 0 set at game 46.7/61.7/95/128.3/160, 0 from game 165 (cut of gun/20mm_solothurn, damage_100 max 160 + 5). Was 15:8 100:0
+	{projectileDamageTable {0 0.4} {46.7 0.4} {61.7 0.3} {95 0} {128.3 0} {160 0} {165 0}}
 	{healthDamage 200}
 	{HealthDamageClip 200}
 	{calibre 9.72}

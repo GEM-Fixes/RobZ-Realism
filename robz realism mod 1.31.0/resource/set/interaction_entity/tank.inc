@@ -140,6 +140,74 @@
 			{set "penetrated" 0}
 		}
 	)
+	; 2026-12-04 owner: "Rounds and scripts": calibre class of a bullet pierce, for the split bullet row of tank/tank_light, tank_medium, tank_heavy and
+	;   tank_armoredcar.inc. The scripts see only the stuff tags of the bullet ammo (file-name parts + {tag} words,
+	;   eStuffs.cpp LoadStuff, eStuff.cpp:193, eIA_If.cpp:332), so the class comes from tags already in use: hmgun, inc, ap,
+	;   bullet15, the pistol calibre tags and the rifle calibre tags. No new flag. Values in the class files, all [E].
+	; robz_sa_class: adds one vehicle tag sac_pis / sac_rb / sac_rap / sac_rinc / sac_hmg / sac_hinc for a bullet pierce
+	;   (none for any other stuff); robz_sa_class_clear removes them again at the end of the bullet rows.
+	;   e.g. ("robz_sa_class") ... ("robz_sa_class_clear")
+	(define "robz_sa_class"
+		{if tagged "sac_pis" {tags remove "sac_pis"} {con "ROBZ-ALERT robz_sa_tag_stale: calibre class tag sac_pis was still on the vehicle at the next pierce, robz_sa_class_clear did not run, in tank.inc robz_sa_class"}}
+		{if tagged "sac_rb" {tags remove "sac_rb"} {con "ROBZ-ALERT robz_sa_tag_stale: calibre class tag sac_rb was still on the vehicle at the next pierce, robz_sa_class_clear did not run, in tank.inc robz_sa_class"}}
+		{if tagged "sac_rap" {tags remove "sac_rap"} {con "ROBZ-ALERT robz_sa_tag_stale: calibre class tag sac_rap was still on the vehicle at the next pierce, robz_sa_class_clear did not run, in tank.inc robz_sa_class"}}
+		{if tagged "sac_rinc" {tags remove "sac_rinc"} {con "ROBZ-ALERT robz_sa_tag_stale: calibre class tag sac_rinc was still on the vehicle at the next pierce, robz_sa_class_clear did not run, in tank.inc robz_sa_class"}}
+		{if tagged "sac_hmg" {tags remove "sac_hmg"} {con "ROBZ-ALERT robz_sa_tag_stale: calibre class tag sac_hmg was still on the vehicle at the next pierce, robz_sa_class_clear did not run, in tank.inc robz_sa_class"}}
+		{if tagged "sac_hinc" {tags remove "sac_hinc"} {con "ROBZ-ALERT robz_sa_tag_stale: calibre class tag sac_hinc was still on the vehicle at the next pierce, robz_sa_class_clear did not run, in tank.inc robz_sa_class"}}
+		{if stuff "bullet"
+			{if stuff "shell" {con "ROBZ-ALERT robz_sa_bullet_shell: an ammo tagged both bullet and shell pierced, the bullet rows and the shell rows both run, in tank.inc robz_sa_class"}}
+			{if stuff "hmgun inc"
+				{tags add "sac_hinc"}
+				else stuff "hmgun"
+				{tags add "sac_hmg"}
+				else stuff "bullet15"
+				{tags add "sac_hmg"}
+				else stuff "9_pistol"
+				{tags add "sac_pis"}
+				else stuff "45_pistol"
+				{tags add "sac_pis"}
+				else stuff "7-62_pistol"
+				{tags add "sac_pis"}
+				else stuff "8_pistol"
+				{tags add "sac_pis"}
+				else stuff "pistol"
+				{tags add "sac_pis"}
+				else stuff "shotgun"
+				{tags add "sac_pis"}
+				else stuff "stab"
+				{tags add "sac_pis"}
+				else stuff "inc"
+				{tags add "sac_rinc"}
+				else stuff "ap"
+				{tags add "sac_rap"}
+				else stuff "7-92_rifle"
+				{tags add "sac_rb"}
+				else stuff "7-62_rifle"
+				{tags add "sac_rb"}
+				else stuff "7-7_rifle"
+				{tags add "sac_rb"}
+				else stuff "6-5_rifle"
+				{tags add "sac_rb"}
+				else stuff "7-92_kurz"
+				{tags add "sac_rb"}
+				else stuff "30_carbine"
+				{tags add "sac_rb"}
+				else stuff "6_5mm"
+				{tags add "sac_rb"}
+				else stuff "mgun"
+				{tags add "sac_rb"}
+				else stuff "rifle"
+				{tags add "sac_rb"}
+				else
+				{tags add "sac_rb"}
+				{con "ROBZ-ALERT robz_sa_class_unknown: a bullet without a known calibre tag pierced a tank, it is taken as rifle ball; give its ammo file a calibre tag, in tank.inc robz_sa_class"}
+			}
+		}
+	)
+	(define "robz_sa_class_clear"
+		{tags remove "sac_pis"} {tags remove "sac_rb"} {tags remove "sac_rap"}
+		{tags remove "sac_rinc"} {tags remove "sac_hmg"} {tags remove "sac_hinc"}
+	)
 	(define "damage_process_pierce"
 		;=================================
 		; 2026-11-29 W5 (owner: "31.4 drop"; plan W5 and A6 step 2): a shell that went through removes the spall mark sp_pend
@@ -839,7 +907,10 @@
 					;   _burn row below (commented out, inside the brake roll)
 					; 2026-11-30 owner: "60.3 a": the row gives the petrol chance (fire_engine: 0.10 for bullet, ptr, 20mm; 0.25 for the rest).
 					;   Was: ("robz_fire_engine_pierce") with 0.25 for every class
-					("robz_fire_engine_pierce" petrol(%fire_engine))
+					; 2026-12-04 owner: "Rounds and scripts": the call runs only when the row gives a fire chance, so fire_engine(0) (pistol, rifle ball, rifle AP,
+					;   HMG ball rows) starts no fire, also not the worn +0.05 of safety_fire.inc. rand above 1 is always true
+					;   (as safety_fire.inc robz_fire_engine_pierce). Was the call without the test.
+					{if rand (* %fire_engine 1000000) ("robz_fire_engine_pierce" petrol(%fire_engine))}
 					{if rand (* %pierce_engine__fuel_leak 0.7)
 						{call "fuel_leak"}
 					}

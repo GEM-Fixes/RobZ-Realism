@@ -6853,6 +6853,40 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   class (numbers [E], my proposal), add AP rounds replacing part of the ball load,
                   table distances by the LMG range scale, all tables to 0 at the common cut near
                   game 170.
+            N-152 RESULT 05:02 2026-12-04 small-arms fixes, job safix: 350 files (10 new), checked and
+                  committed. [T] not run in the game. Records: E:/arsenal-tmp/wave23/safix.records.md;
+                  backups of every changed file in E:/arsenal-tmp/wave23/safix/orig/.
+                  Rounds: 42 penetration tables rewritten, 33 new pattern blocks, all on the LMG
+                  range scale game m = 45 + real/6 (real 10/100/300/500/690 m = game 46.7 / 61.7 /
+                  95 / 128.3 / 160). Every round 0 mm from game 165 (owner: "So 170ish all pen
+                  goes to 0"). Pistols: one table per cartridge (12 blocks). Fixed: S-18, Vickers
+                  .50 (ball, AP, incendiary split), Solothurn, de_lisle, shotgun, sks, AT rifles,
+                  carbines, Kurz guns. uber_browning: base game file copied to the same path, now
+                  on the .50 tables.
+                  New AP rounds: 9 .ap.ammo files (US, Soviet x2, British, Japanese x2, French,
+                  Italian x2), names in ammo.inc. Loads [E]: 265 vehicle and tripod lines move
+                  about 20 % to AP in whole blocks; 38 infantry breed lines get one AP belt of 100;
+                  each line ends with a dated "was N" comment.
+                  Scripts: bullet row in the 4 tank class files split into 6 calibre classes by
+                  tags (sac_pis, sac_rb, sac_rap, sac_rinc, sac_hmg, sac_hinc); numbers [E] as
+                  proposed in Set 150; AT rifle row engine 0.50, crew 0.25, fire 0.05; engine fire
+                  call in tank.inc guarded. Alerts: robz_sa_tag_stale, robz_sa_bullet_shell,
+                  robz_sa_class_unknown, robz_sa_row_missed.
+                  Checks: 346 round rows, 0 more than 20 % off at 100/300/500 m, none rising with
+                  distance, none above 0 at game 165; sdlx 0 errors; ialint same 9 findings.
+                  NOT DONE: per-calibre rifle ball tables (all use sS); rifleman AP; AP in drums
+                  and magazines; S.m.K.(H); by-year limits on rounds (Gates of Hell base); Suomi on
+                  the Tokarev table (shares the ppsh magazine); em2 / em2_vet left.
+                  OPEN: car.inc and moto.inc not split: engine break 0.10 for every bullet, and
+                  any bullet tagged inc burns them, so the new B-32 rounds set cars on fire.
+            N-153 OWNER  05:02 2026-12-04 floor boxes: "The floor should just be made to not interact
+                  with bullets no? Why are we artificially raising thicknesses". TO DO: floor
+                  boxes back to 1 mm; generic pierce rule (tank.inc) skips op_in floor boxes; only
+                  the inside-burst rule reads them (shells are bullets in the engine, so the boxes
+                  cannot ignore bullets outright). Replaces the "recheck the 27" item of N-150.
+                  Dead seats (Set 151): "Are the gunner seats possibly used for something. Add
+                  boarders to the rider seats. Add the lcvp seats. Keep the rest". Running: job
+                  otseats (rider and LCVP bones), read-only check of the gunner2 seats.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat

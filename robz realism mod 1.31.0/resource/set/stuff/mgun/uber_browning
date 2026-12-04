@@ -1,0 +1,46 @@
+; uber_browning: .50 Browning M2 of the base game sg_small cannon (entity/-vehicle/cannon/sg_small).
+; 2026-12-04 owner: "Rounds and scripts": copied unchanged from the base game (resource/set/stuff/mgun/uber_browning, the mod had no copy) at
+;   the same path, only the three .50 tables below are added. It fell back to the rifle ball table of mgun.pattern.
+
+{from "pattern mgun"
+	{entity "browningm2"}
+	{filling "ammo hmgun" 50}
+	{fireSound	"mgun/browning_burst/"}
+	{inventory 	{handle_bone "handle_box"}}
+
+	("burst_long")
+	{filling "ammo hmgun" 500}
+	{reloadSound "ptrd"}
+	{cursor "zenite_on"}
+	{cursorReloading "zenite_reload"}
+	{mass 34}
+	
+	{Spreading	
+		{BurstAccuracy 100 95 90 80 75 65 50}
+	}
+
+	{range 70 90}
+
+	("recoveryTime" r(500))
+	{rechargeTime 1.5}
+	
+	{aimingTolerance 1}
+
+	{healthDamage 500}
+	{projectileDamage 20}
+	{projectileDamageClip 20}
+	{calibre 12}
+	
+	("accuracy_mgun")
+	("speed" s(856))
+	; 2026-12-04 owner: "Rounds and scripts", "Also scales should be based on lmg range scaling but have ap fall off like now to prevent far shooting", "So 170ish all pen goes to 0": .50 tables of mgun/browning (M2 ball, M2 AP, M8 API).
+	{projectileDamageTable {0 12.9} {46.7 12.9} {61.7 12} {95 10} {128.3 8.5} {160 7.1} {165 0}}
+	{parameters "ap"
+		; .50 M2 AP [H]
+		{projectileDamageTable {0 23} {46.7 23} {61.7 22.2} {95 20.5} {128.3 19} {160 17.6} {165 0}}
+	}
+	{parameters "inc"
+		; .50 M8 API [H/E]
+		{projectileDamageTable {0 20.4} {46.7 20.4} {61.7 19.5} {95 17.5} {128.3 16} {160 14.6} {165 0}}
+	}
+}

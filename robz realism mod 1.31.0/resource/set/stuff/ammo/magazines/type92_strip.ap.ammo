@@ -1,0 +1,27 @@
+; type92_strip.ap.ammo: 7.7 Japanese AP (0.85 x S.m.K.) [E], armour-piercing round for Japan MGs.
+; 2026-12-04 owner: "Rounds and scripts", "Some rounds I believe are named ap like the US 50 and SMK(H) on the veteran lafette. Regardless you can add AP in the right amounts and place in lieu of other stuff.":
+;   new file, a copy of type92_strip.ammo (same size, block, weight and tags) with the ap file tag.
+;   {item "ammo type92_strip"} still finds the ball file first (read order, as mg_mauser.belt / .belt.ap); the table is the
+;   "type92_strip ap" block of set/stuff/mgun/mgun.pattern.
+
+{bullet
+	{tag "bullet stackable pierce 7-7_rifle"}
+	{inventory
+		{weight 3.33333}
+		{block 30}
+		{size 2 1}
+		{fsm "belt"}
+	}
+	{mass 0.026}
+	{entity "type92_strip"}
+	;{view "bullet"
+	;	{tail "tracer_blue" "basis"}
+	;}
+	{trace
+		{view "/texture/fx/trace_mg_blue"
+			{ScaleY 0.22}
+			{Light 10}
+		}
+		{length 8}
+	}
+}

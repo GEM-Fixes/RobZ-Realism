@@ -511,3 +511,11 @@ The alert robz_moto_contact_class (section above) was removed with the old bike 
 |                                | robz_open_mesh_burst                      | inside roll                        |
 | robz_open_mesh_cap_bullet      | safety_open_inside.inc,                   | a round struck mesh_cap: its def   |
 |                                | bullet_hit                                | line (no bullets) is missing       |
+| robz_sa_tag_stale              | tank.inc, robz_sa_class                   | a calibre class tag was still on   |
+|                                |                                           | the vehicle at the next pierce     |
+| robz_sa_bullet_shell           | tank.inc, robz_sa_class                   | an ammo tagged bullet and shell    |
+|                                |                                           | pierced; both row sets run         |
+| robz_sa_class_unknown          | tank.inc, robz_sa_class                   | bullet with no calibre tag; taken  |
+|                                |                                           | as rifle ball                      |
+| robz_sa_row_missed             | tank_light / medium / heavy /             | a bullet pierce got no class tag;  |
+|                                | armoredcar.inc, on pierce                 | no bullet row ran                  |

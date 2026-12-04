@@ -1,0 +1,30 @@
+; 8x59.ap.ammo: 8x59 Breda AP (0.95 x S.m.K.) [E], armour-piercing round for Italy MGs.
+; 2026-12-04 owner: "Rounds and scripts", "Some rounds I believe are named ap like the US 50 and SMK(H) on the veteran lafette. Regardless you can add AP in the right amounts and place in lieu of other stuff.":
+;   new file, a copy of 8x59.ammo (same size, block, weight and tags) with the ap file tag.
+;   {item "ammo 8x59"} still finds the ball file first (read order, as mg_mauser.belt / .belt.ap); the table is the
+;   "8x59 ap" block of set/stuff/mgun/mgun.pattern.
+
+;// 8x59mmRb Breda
+
+{bullet
+	{tag "bullet stackable pierce 7-62_rifle"}
+	{inventory
+		{weight 10}
+		{block 10}
+		{size 1 1}
+		{fsm "belt"}
+	}
+	{mass 0.031}	; 2026-11-29 (owner: "3 handle ALL weapon and ammo masses to the best of your ability"): one inventory unit = one cartridge, 8x59 Breda cartridge about 31 g [I]; was 0.011
+	{entity "rifle_cartridge2"}
+	{view "rifle_bullet"}
+	{trace
+		{view "/texture/fx/trace_mg_red"
+			{ScaleY 0.22}
+			{Light 10}
+		}
+		{length 8}
+	}
+
+
+
+}

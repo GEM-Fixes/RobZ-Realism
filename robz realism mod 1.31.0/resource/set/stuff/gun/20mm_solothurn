@@ -6,7 +6,10 @@
 	{automatic}
 	{range 170 170}
 
-	("damage_100" at20(46) at100(33) at170(23) at215(15) at250(11) max(160))
+	; 2026-12-04 owner: "Rounds and scripts", "Also scales should be based on lmg range scaling but have ap fall off like now to prevent far shooting", "So 170ish all pen goes to 0": 20x138B Solothurn AP [E]; near values were overstated (46 at 20 m).
+	;   LMG range scale game = 45 + real/6 (tools/rangescale/rules/robz.seed.inc:189, :300-310): real mm at 10/100/300/500/690 m
+	;   = 37.4 / 36 / 33 / 29 / 25.2 set at game 46.7/61.7/95/128.3/160, 0 from game 165 (cut of gun/20mm_solothurn, damage_100 max 160 + 5). Was ("damage_100" at20(46) at100(33) at170(23) at215(15) at250(11) max(160))
+	{projectileDamageTable {0 37.4} {46.7 37.4} {61.7 36} {95 33} {128.3 29} {160 25.2} {165 0}}
 	{burst
 		{min 1}
 		{short 2}

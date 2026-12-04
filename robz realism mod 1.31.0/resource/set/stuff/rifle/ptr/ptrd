@@ -6,7 +6,10 @@
 
 	; 2026-11-30 owner: "59.4 a, also do all small arms bullet penetrations": 14.5 B-32 / BS-41 (same table as the PTRS).
 	;   real mm at 10 / 500 / 1000 / 1500 / 2000 m, set at game 20 / 100 / 170 / 215 / 250 (gun/.presets:84-89); sources: notes/robz-small-arms-vs-armour.md 11.3. Was 20:45 100:40 170:35 215:20 250:10
-	{projectileDamageTable {20 40} {100 31} {170 22} {215 15} {250 10}}
+	; 2026-12-04 owner: "Rounds and scripts", "Also scales should be based on lmg range scaling but have ap fall off like now to prevent far shooting", "So 170ish all pen goes to 0": 14.5x114 B-32 API [H].
+	;   LMG range scale game = 45 + real/6 (tools/rangescale/rules/robz.seed.inc:189, :300-310): real mm at 10/100/300/500/690 m
+	;   = 42.3 / 40 / 35 / 30 / 25.3 set at game 46.7/61.7/95/128.3/160, 0 from game 165 (cut of gun/20mm_solothurn, damage_100 max 160 + 5). Was 20:40 100:31 170:22 215:15 250:10
+	{projectileDamageTable {0 42.3} {46.7 42.3} {61.7 40} {95 35} {128.3 30} {160 25.3} {165 0}}
 	("speed" s(1010))
 	{tag "bolt"}	; bolt-action cycling animation
 	{tag "bolt_r125"}	; bolt animation speed class (recoveryTime 1.25s)

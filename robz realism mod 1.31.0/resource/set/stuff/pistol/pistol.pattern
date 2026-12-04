@@ -25,6 +25,60 @@
 	{ProjectileDamageClip 3}
 	; 2026-11-30 owner: "59.4 a, also do all small arms bullet penetrations": pistol-calibre ball.
 	;   real mm at 10 / 500 / 1000 / 1500 / 2000 m, set at game 0 / 62.5 / 125 / 187.5 / 250 (gun/.presets:88-90), table end 100 kept; sources: notes/robz-small-arms-vs-armour.md 11.3. Was 12.5:3 100:0
-	{projectileDamageTable {0 2.5} {62.5 0.5} {100 0}}
+	; 2026-12-04 owner: "Rounds and scripts", "Also scales should be based on lmg range scaling but have ap fall off like now to prevent far shooting", "So 170ish all pen goes to 0": 9x19 Parabellum ball [E]; default = 9x19 for pistol.ammo and any pistol round without a block.
+	;   LMG range scale game = 45 + real/6 (tools/rangescale/rules/robz.seed.inc:189, :300-310): real mm at 10/100/300/500/690 m
+	;   = 1.9 / 1.5 / 0.6 / 0.2 / 0 set at game 46.7/61.7/95/128.3/160, 0 from game 165 (cut of gun/20mm_solothurn, damage_100 max 160 + 5). Was 0:2.5 62.5:0.5 100:0
+	{projectileDamageTable {0 1.9} {46.7 1.9} {61.7 1.5} {95 0.6} {128.3 0.2} {160 0} {165 0}}
+	; 2026-12-04 owner: "Rounds and scripts": one table per real cartridge. A cartridge with its own ammo file gets a block on that file tag;
+	;   the rest go by the calibre tag of the ammo (9_pistol 9x19, 45_pistol .45 ACP, 7-62_pistol Tokarev, 8_pistol Nambu).
+	;   File-tag blocks come first, the weapon takes the first block whose tags are in the ammo tags. Was one table for all.
+	{parameters "9x25"
+		; 9x25 Mauser ball [E]
+		{projectileDamageTable {0 2.5} {46.7 2.5} {61.7 2} {95 0.9} {128.3 0.3} {160 0} {165 0}}
+	}
+	{parameters "hdm_mag"
+		; .22 LR ball [E]
+		{projectileDamageTable {0 0.4} {46.7 0.4} {61.7 0.3} {95 0.1} {128.3 0} {160 0} {165 0}}
+	}
+	{parameters "welrod_mag"
+		; .32 ACP ball [E]
+		{projectileDamageTable {0 0.6} {46.7 0.6} {61.7 0.5} {95 0.2} {128.3 0} {160 0} {165 0}}
+	}
+	{parameters "9x17"
+		; 9x17 (.380 ACP) ball [E]
+		{projectileDamageTable {0 1} {46.7 1} {61.7 0.8} {95 0.3} {128.3 0} {160 0} {165 0}}
+	}
+	{parameters "9x19c"
+		; 9 mm Glisenti ball [E]
+		{projectileDamageTable {0 1.3} {46.7 1.3} {61.7 1} {95 0.4} {128.3 0.1} {160 0} {165 0}}
+	}
+	{parameters "webley_clip"
+		; .38/200 Webley ball [E]
+		{projectileDamageTable {0 0.9} {46.7 0.9} {61.7 0.7} {95 0.3} {128.3 0} {160 0} {165 0}}
+	}
+	{parameters "nagant_clip"
+		; 7.62x38R Nagant ball [E]
+		{projectileDamageTable {0 1.3} {46.7 1.3} {61.7 1} {95 0.4} {128.3 0.1} {160 0} {165 0}}
+	}
+	{parameters "10x20"
+		; 10.35x20R Bodeo ball [E]
+		{projectileDamageTable {0 0.9} {46.7 0.9} {61.7 0.7} {95 0.3} {128.3 0} {160 0} {165 0}}
+	}
+	{parameters "9_pistol"
+		; 9x19 Parabellum ball [E]
+		{projectileDamageTable {0 1.9} {46.7 1.9} {61.7 1.5} {95 0.6} {128.3 0.2} {160 0} {165 0}}
+	}
+	{parameters "45_pistol"
+		; .45 ACP ball [E]
+		{projectileDamageTable {0 1.3} {46.7 1.3} {61.7 1} {95 0.4} {128.3 0.1} {160 0} {165 0}}
+	}
+	{parameters "7-62_pistol"
+		; 7.62x25 Tokarev ball [E]
+		{projectileDamageTable {0 2.7} {46.7 2.7} {61.7 2.2} {95 1} {128.3 0.4} {160 0} {165 0}}
+	}
+	{parameters "8_pistol"
+		; 8x22 Nambu ball [E]
+		{projectileDamageTable {0 1} {46.7 1} {61.7 0.8} {95 0.3} {128.3 0.1} {160 0} {165 0}}
+	}
 	("accuracy_pistol")
 }
