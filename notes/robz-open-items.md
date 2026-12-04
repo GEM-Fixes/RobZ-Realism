@@ -6542,6 +6542,32 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   (5) New alerts, rows added: robz_gun_two_classes, robz_gun_unclassed,
                   robz_crash_gun_striker_unclassed, robz_crash_wreck_failed.
                   Still open from the crush job: crates and kitchen break for tanks only.
+            N-137 OWNER 02:54 2026-12-04: "I moved the paratrooper sound to environment and now it gets
+                  buffered out. How would you fix this?" then "Okay do the paradrop sound fixes. Make
+                  sure it continues to loop. It should have the highest priority. It also needs to get
+                  quieter as you go farther away but should be background quiet audible from any
+                  distance". BUILT, [T] not run in the game:
+                  (1) sound/vehicle/paraflight.wav moved to sound/environment/paradrop/ with a new
+                  folder.set: {tag environment} {loudness "paradrop"} {volume 1.0}.
+                  (2) sound/sound.set: new class {loudness "paradrop" 150 0 100}: full volume inside
+                  150 m, half per doubling of distance, no cut-off (max 0), priority 100 (blast big
+                  is 40).
+                  (3) tank.inc: the three link_sound "flying_sound" lines point at
+                  "environment/paradrop"; play_sound "flying_sound" 1 (loop) unchanged.
+                  Engine facts [V code, gem/device/eDeviceSoundManager.cpp:313-400]: the ranking is
+                  distance weight first (1 inside the folder min distance, halved per min distance
+                  beyond), priority only between equal weights; a rejected loop stays pending and
+                  restarts when a buffer frees; at most 3 copies of one file, and copies started
+                  within 50 ms of each other are refused (a stick dropped together = one loop).
+                  So the 150 m is what keeps it playing; priority 100 decides ties. It cannot be
+                  made absolute in data: 4 or more environment sounds (fires, animals) nearer than
+                  about a tenth of the drop distance would still push it out.
+                  NOT changed: the buffer shares. Correction of my first answer: the
+                  main_environment 10 row is NOT free; the engine reads it as the share of the
+                  "other" group (every unknown or missing tag; it also follows the environment
+                  volume slider, eDeviceSoundManager.cpp:543). The pool is fixed, so raising
+                  environment means lowering effects (gunfire). Offered as a second step only if
+                  the loop still drops in a test.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat

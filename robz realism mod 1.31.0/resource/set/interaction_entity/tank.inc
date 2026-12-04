@@ -4571,7 +4571,8 @@
 		{link_sound "engine_end"		"vehicle/engine/1"	}
 		{link_sound "exhaust"			"vehicle/engine/1"	}
 		{link_sound "idle"			"vehicle/engine/1"	}
-		{link_sound "flying_sound"		"vehicle/paraflight"}
+		; 2026-12-04 owner: "Okay do the paradrop sound fixes. Make sure it continues to loop. It should have the highest priority." Was "vehicle/paraflight" (effects group).
+		{link_sound "flying_sound"		"environment/paradrop"}
 	}
 	{on spawn {physics_work 0}
 		{damage_report "basis" "Drop in 5 secounds, place the dropzone!"}
@@ -4670,7 +4671,8 @@
 		{link_sound "engine_end"		"vehicle/engine/1"	}
 		{link_sound "exhaust"			"vehicle/engine/1"	}
 		{link_sound "idle"			"vehicle/engine/1"	}
-		{link_sound "flying_sound"		"vehicle/paraflight"}
+		; 2026-12-04 owner: "Okay do the paradrop sound fixes. Make sure it continues to loop. It should have the highest priority." Was "vehicle/paraflight" (effects group).
+		{link_sound "flying_sound"		"environment/paradrop"}
 	}
 	{on spawn {physics_work 0}
 		{damage_report "basis" "Drop in 5 secounds, place the dropzone"}
@@ -4729,7 +4731,8 @@
 		{link_sound "engine_end"		"vehicle/engine/1"	}
 		{link_sound "exhaust"			"vehicle/engine/1"	}
 		{link_sound "idle"			"vehicle/engine/1"	}
-		{link_sound "flying_sound"		"vehicle/paraflight"}
+		; 2026-12-04 owner: "Okay do the paradrop sound fixes. Make sure it continues to loop. It should have the highest priority." Was "vehicle/paraflight" (effects group).
+		{link_sound "flying_sound"		"environment/paradrop"}
 	}
 	{on spawn {physics_work 0}
 		{damage_report "basis" "Drop in 5 secounds, place the dropzone"}

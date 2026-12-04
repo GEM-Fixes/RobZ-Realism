@@ -45,4 +45,7 @@
    	{loudness "reactive" 			50 		0 		10	}
    	{loudness "artillery" 			50 		0 		10	}
    	{loudness "rain" 			20 		0			}
+	; 2026-12-04 owner: "Okay do the paradrop sound fixes. Make sure it continues to loop. It should have the highest priority."
+	; New class for sound/environment/paradrop: priority 100 is above every other class (blast big 40).
+	{loudness "paradrop" 			150 		0 		100	}
 }

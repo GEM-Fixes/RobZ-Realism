@@ -1,0 +1,16 @@
+{sound
+	; RobZ Realism: the looping wind sound of a paradrop (script name "environment/paradrop", played by the
+	; link_sound "flying_sound" lines in set/interaction_entity/tank.inc with play_sound ... 1 = loop).
+	; 2026-12-04 owner: "Okay do the paradrop sound fixes. Make sure it continues to loop. It should have the highest priority."
+	; Owner, same message: "It also needs to get quieter as you go farther away but should be background
+	; quiet audible from any distance".
+	;
+	; tag       environment = the environment volume slider and the environment share of the sound buffers.
+	; loudness  "paradrop" is defined in sound/sound.set: full volume inside 150 m, then half the volume for
+	;           each doubling of the distance, never cut to silence (max distance 0), priority 100 (the highest).
+	;           The engine ranks sounds by distance first (in units of the 150 m) and by priority second, so the
+	;           large distance is what keeps this loop playing when the buffers are full.
+	{tag environment}
+	{loudness "paradrop"}
+	{volume 1.0}
+}
