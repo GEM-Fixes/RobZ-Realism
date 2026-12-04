@@ -90,7 +90,8 @@
 
 {extender "inventory"
 	{box
-		{item "ammo dt29_mag" 2400}
+		{item "ammo dt29_mag" 1980}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D3 Red Army cartridges 1946, 17 %: 420 AP below, was 2400
+		{item "ammo dt29_mag ap" 420}
 		{item "dynamite" 2}
 	}
 }

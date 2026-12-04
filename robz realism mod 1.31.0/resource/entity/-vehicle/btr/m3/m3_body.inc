@@ -117,8 +117,10 @@
 		{item "bandage" 10}
 		{item "dynamite"}
 		{item "browning" filling "ammo hmgun ap" 100 {user "mgun"}}
-		{item "ammo hmgun ap" 1000}
-		{item "rus_mg_belt" "ammo" 2500}
+		{item "ammo hmgun" 200}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H2] S4 SAR .50 feeding, 80 %: 800 hmgun ap below, was 1000 hmgun ap
+		{item "ammo hmgun ap" 800}
+		{item "rus_mg_belt" "ammo" 2100}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D3 Red Army cartridges 1946, 17 %: 400 AP below, was 2500
+		{item "ammo rus_mg_belt ap" 400}
 	}
 }
 

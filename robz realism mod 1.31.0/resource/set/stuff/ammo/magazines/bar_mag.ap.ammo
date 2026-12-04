@@ -1,0 +1,23 @@
+; bar_mag.ap.ammo: .30-06 AP M2 [H] for the US rifle / BAR load, a copy of bar_mag.ammo (same size, block 20, weight and tags)
+;   with the ap file tag. 2026-12-04 owner: "use actual sources for where AP was given out" [H] D1 USMC Weapons 1942: 15 % of the load.
+;   {item "ammo bar_mag"} still finds the ball file first (read order, as springfield_belt / .ap); the table is the
+;   "bar_mag ap" block of set/stuff/rifle/rifle.pattern (BAR rifle) and set/stuff/mgun/mgun.pattern (BAR on mgun).
+
+{bullet
+	{tag "bullet stackable pierce 7-62_rifle"}
+	{inventory
+		{weight 5}
+		{block 20}
+		{size 1 2}
+		{fsm "belt"}
+	}
+	{mass 0.025}
+	{entity "bar_mag"}
+;{trace
+;	{view "/texture/fx/trace2"
+;		{ScaleY 0.125}
+; 		{Light 1}
+;	}
+;	{length 1.5}
+;}
+}

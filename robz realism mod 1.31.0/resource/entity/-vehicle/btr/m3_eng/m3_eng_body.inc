@@ -117,7 +117,7 @@
 		{item "bandage" 10}
 		{item "dynamite"}
 		{item "browning" filling "ammo hmgun ap" 100 {user "mgun"}}
-		{item "ammo hmgun ap" 1000}
+		{item "ammo hmgun" 1000}	; 2026-12-04 owner: "use actual sources for where AP was given out" [G] GoH, 0 % AP, was 1000 hmgun ap
 		{item "british303_belt ammo" 2500}
 	}
 }

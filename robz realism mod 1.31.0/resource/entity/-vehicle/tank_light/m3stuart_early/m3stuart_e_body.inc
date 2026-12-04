@@ -72,7 +72,8 @@
 		{size 6 7}
 		{item "bullet37 us ap" 70}
 		{item "bullet37 us fg" 32}
-		{item "ammo springfield_belt" 3000}
+		{item "ammo springfield_belt" 2600}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H] D1 USMC Weapons 1942, 13 %: 400 AP below, was 3000
+		{item "ammo springfield_belt ap" 400}
 		{item "grenade mk1" 6}
 		{item "ammo thompson_m1a1_mag" 450}
 		{item "thompson" filled}

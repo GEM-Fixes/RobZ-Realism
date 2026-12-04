@@ -153,7 +153,8 @@
 		{item "bullet88 gerl fg" 40}
 		{item "bullet88 gerl heat" 5}
 		{item "mg42" filled {user "mgun"}}
-		{item "ammo mg_mauser belt" 5850}
+		{item "ammo mg_mauser belt" 3550}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D5 9. Pz.Div. 1941-42, 40 %: 2300 AP below, was 5850
+		{item "ammo mg_mauser belt ap" 2300}
 	}
 }
 {Weaponry

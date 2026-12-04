@@ -9,7 +9,8 @@
 	}
 	("breed_vet" table(elite) start(5))
 	{inventory
-		("mgun_mg42_inf_250")
+		("kit_mgun" gun(mg42_inf_250) ammo(mg_mauser belt) rounds(200))	; 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D5 9. Pz.Div. 1941-42, 40 %: 100 AP below, was ("mgun_mg42_inf_250") = 300
+		{item "ammo mg_mauser belt ap" 100}
 		{item "bandage" 5}
 		{item "sandbag_kit"}
 		{item "barrel_case"}

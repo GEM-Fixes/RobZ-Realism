@@ -6975,6 +6975,35 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
             N-158 OWNER  05:40 2026-12-04 "units that do not have meaningful amounts of explosives
                   like half tracks should not explode". Running: read-only survey
                   (E:/arsenal-tmp/wave23/noexplode/survey.md), then a build job.
+            N-159 RESULT 06:10 2026-12-04 AP shares by sources, job apshare, owner: "No use actual
+                  sources for where so was given out", "Ap*", "Gates and mace can be used as a
+                  reference. Otherwise look for relevant equipment manuals from 44-45". 379 game
+                  files (3 new), 408 load lines, BALANCE.md topic 0zzzm and CHANGES.md; checked and
+                  committed. [T] not run in the game. Records:
+                  E:/arsenal-tmp/wave23/apshare.records.md; sources apissue/ap-issue.md and
+                  apissue2/ap-issue2.md (same folder); backups apshare/orig/.
+                  Rule as built: USA .30 MGs 80 % from 1943 or no year, 13 % up to 1942 [H]; .50
+                  80 % [H]; rifles, Johnson, BAR 15 % [H, USMC unit of fire] (new files
+                  garand_clip.ap, bar_mag.ap, springfield_clip.ap). Germany vehicle MGs 40 % [H2 /
+                  G]; tripods 10 % [E], 40 % for mg42_lafette_vet and zb53_stan; 32 elite MG kits
+                  2 AP belts of 6 (ger_ss, fallschirm, gd_pzgren, pzgren, ost_fallschirm,
+                  ost_pzgren); 14 line assistants one 50-round S.m.K. drum. Hungary, Romania:
+                  German rule [E]. USSR 7.62 17 % [H2], DShK 90 %. UK, Japan, France, Finland back
+                  to ball [G / M / pamphlet]. Italy 5 % [E].
+                  Shared files where the rule is not per unit: m3stuart_e_body, grant_m3_body (US
+                  13 % also on UK and Soviet variants); mg34 / mg42_lafette_body 10 % (SS variant
+                  should be 40 %); m3_body (US and Soviet). Units with no year took the late value.
+                  NOT DONE: drums, DP and Bren magazines (no AP file); dshk_zenit mixed belt kept;
+                  name texts for the 3 new AP rounds (localization ammo.inc) OWED; 1943 US .50
+                  "40 % AP + 40 % incendiary" read as 80 % of the type on the line. Unused AP
+                  files kept: british303_belt.ap, type92_strip.ap, type97_mag.ap, reibel_belt.ap.
+            N-160 OWNER  06:10 2026-12-04 explosions: Set 154 answer 1: the line is confirmed (counts:
+                  shells 37 mm and up, mortar bombs, rockets, mines, demolition charges; does not
+                  count: small arms, passengers grenades, 20-25 mm, flame fuel; fuel trucks burn;
+                  towed guns only with a real shell load). Then: "Ammo trucks and crates can
+                  explode too, assume always full for now, fairly large explosions." Job noexplode
+                  running with both. It also removes the tank hull-pierce fuel leak fire roll
+                  (tank.inc:376, N-157 item 1).
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat

@@ -7,7 +7,8 @@
 	}
 	("breed_vet" table(elite) start(1))
 	{inventory
-		("kit_rifle" gun(johnson) ammo(springfield_clip) rounds(80))
+		("kit_rifle" gun(johnson) ammo(springfield_clip) rounds(70))	; 2026-12-04 owner: "use actual sources for where AP was given out" [H] D1 USMC Weapons 1942, 15 %: 10 AP below, was 80 spare
+		{item "ammo springfield_clip ap" 10}
 		{item "bandage" 5}
 		("give" item(grenade m61) count(2))
 		;{item "grenade n73at" 1}

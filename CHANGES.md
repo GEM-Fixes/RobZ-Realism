@@ -8,8 +8,30 @@ Baseline: the imported mod (git "Start (part N/28)"). Covered: 2026-11-16 to 202
 Every balance and gameplay value is listed in BALANCE.md. Nothing has been tested in the game yet.
 
 Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothing built since the 2026-11-30 pack
-has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-156). Not in these entries
+has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-157). Not in these entries
 yet: the map picture batch, still running.
+
+## AP share of the small-arms loads by nation, from sources (2026-12-04, not run in the game)
+
+- Owner: "No use actual sources for where AP was given out"; manuals first, Gates of Hell and MACE as reference.
+  Replaces the flat 20 % AP share built the same morning. 379 files (3 new), 408 load lines.
+- Rule (BALANCE.md 0zzzj and 0zzzm): US vehicle, tripod and team .30 80 % from 1943 (TM 9-731B, SAR), 13 % up to
+  1942 (USMC 1942); US .50 80 %; US rifle, Johnson and BAR 15 % (new AP M2 clip, magazine and table); German
+  vehicle MG 40 %, elite MG kits 2 belts of 6, line kits one 50-round drum, tripods 10 % (veteran / SS 40 %);
+  Soviet 7.62 17 %, DShK 90 %; UK, Japan, France, Finland 0 (all ball again); Italy 5 % [E].
+- Loads in whole ammo blocks, totals kept; each changed line carries a dated comment with the source.
+- Also set: 14 vehicle body files and 6 lines in another item form that the first pass missed, Soviet DT team
+  kits, the US M1919A6 macro, 10 elite German MG 42 gunners.
+- Unused AP rounds kept: .303, 7.7 Type 92 and Type 97, 7.5 MAS. AP text names for the 3 new US rounds owed in
+  localization.
+
+## No hit on a car fuel tank starts a fire (2026-12-04, commit a982e5d9b, not run in the game)
+
+- Owner: "Fuel tanks should themselves not cause a fire for now. Engine fires are fine"; shells too (Set 153).
+  1 file, car.inc (N-157).
+- Every fire row on the car fuel tank is off, for bullets and shells; the old chances stay in dated comments.
+  Engine break and engine fire rows of cars and motorcycles unchanged (values in BALANCE.md 0zzzm).
+- Alert robz_pierce_fuel_called if anything still calls the fuel fire handler.
 
 ## Seat bones for tank riders and the LCVP places (2026-12-04, not run in the game)
 

@@ -15,6 +15,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 
 ## Topics (newest first)
 
+0zzzm. AP share of the small-arms loads by nation from sources; engine fire values of cars and motorcycles (2026-12-04)
 0zzzl. Seat bones for tank riders and the LCVP places (2026-12-04)
 0zzzk. Bullets against vehicles by calibre class: tanks, armoured cars, cars, motorcycles (2026-12-04)
 0zzzj. Small arms: penetration tables on the LMG range scale, AP rounds, AP in the loads (2026-12-04)
@@ -99,6 +100,84 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
 
+## 0zzzm. AP share of the small-arms loads by nation from sources; engine fire values of cars and motorcycles
+
+### AP share of the loads
+
+Owner 2026-12-04: "No use actual sources for where AP was given out"; "Gates and mace can be used as a reference.
+Otherwise look for relevant equipment manuals from 44-45"; "Regardless you can add AP in the right amounts and place
+in lieu of other stuff". Loose tree only, not run in the game [T]. The table by nation is in 0zzzj ("AP share of
+the loads, by nation from sources"). Research: two rounds of 2026-12-04 (US, German, Soviet, British manuals and
+second-hand documents D1-D9, S1-S19).
+
+Method: each line starts from its load before 2026-12-04; AP = share x total, rounded to whole ammo blocks (belt
+100, DT disk 60, Type 92 strip 30, Type 97 magazine 20, Breda belt 24, 8x59 strip 10, Garand clip 8, Springfield clip
+10, BAR magazine 20); at least one block when the share is over 0 and the line holds 4 blocks or more; never more
+than the share plus one block. Totals and inventory cells stay as they were. Years come from the unit sets; a unit
+with no year takes the late-war value. US tanks from 1943 keep TM 9-731B (13 Jan 1943): .30 and .50 at 80 % AP.
+
+| what                                  | before (flat, [E])                  | after (by source)                      |
+|---------------------------------------|-------------------------------------|----------------------------------------|
+| German vehicle MG                     | about 20 %                          | 40 % [H2]                              |
+| German MG assistant, elite / line     | 500 + 100 S.m.K. (all)              | 400 + 200 / 550 + 50 (drum)            |
+| German elite MG 42 gunner (10 breeds) | 300 ball                            | 200 + 100 S.m.K.                       |
+| Soviet DT and Maxim                   | about 20 %                          | 17 % [H2]; DT team kits 180-240: 60    |
+| DShK on IS-2 / ISU-152                | 100 % AP                            | 90 % AP + 10 % belt [H2]               |
+| US .30 vehicle / tripod / team kit    | about 20 %                          | 80 % from 1943, 13 % up to 1942 [H]    |
+| US .50 (all mounts)                   | AP only or ball only by unit        | 80 % AP / API, rest ball               |
+| US rifle, Johnson, BAR (18 lines)     | no AP                               | 15 % AP M2 [H]                         |
+| UK, Japan, France, Finland            | about 20 % (UK .50 all AP)          | 0 (all ball)                           |
+| Italy tank MG                         | about 20 %                          | 5 % [E]                                |
+
+New rounds: set/stuff/ammo/magazines/garand_clip.ap.ammo, bar_mag.ap.ammo, springfield_clip.ap.ammo (copies of the
+ball files with the ap tag); rifle.pattern blocks "garand_clip ap", "springfield_clip ap", "bar_mag ap" and
+mgun.pattern "bar_mag ap", all on the .30-06 AP M2 table (12.9 / 11.7 / 9 / 7.2 / 5.5 mm at real 10 / 100 / 300 /
+500 / 690 m) [E]. The weapons M1, M1903, M1903A4, Johnson and BAR read them through the pattern.
+
+AP rounds left unused (files kept): british303_belt.ap, type92_strip.ap, type97_mag.ap, reibel_belt.ap.
+
+How it plays: German and US tanks and halftracks pierce light armour far more often with their MGs; British,
+Japanese and French MGs never do; Soviet MGs a little. US riflemen now carry a few AP clips.
+
+Rule could not be set per variant (one shared file): m3stuart_e_body (US 1942 and UK: US 13 %), grant_m3_body (US
+1942 and Soviet 1944-45: US 13 %), mg34 / mg42_lafette_body (plain, ger2 and ss: 10 %, the ss variant would take
+40 %), m3_body (US and Soviet: US .50 rule, Soviet 7.62 belt by cartridge), m4a3m_eng_single (eng and usa: UK by
+name).
+
+Not done: AP in drums and DP / Bren magazines (no AP file); dshk_zenit (mixed belt kept); the AP item names in
+localization/desc/mod/ammo/common/ammo.inc (garand_clip ap, springfield_clip ap, bar_mag ap: no text line yet);
+the US 1943 .50 band "40 % AP + 40 % INC" read as 80 % (the item type on the line is kept); S.m.K.(H) share.
+
+### Engine fire values of cars and motorcycles (owed from commit a982e5d9b)
+
+Owner 2026-12-04: "Fuel tanks should themselves not cause a fire for now. Engine fires are fine"; shells too: no
+hit on a fuel tank starts a fire by itself (Set 153). Not run in the game [T]. Notes N-157.
+
+Engine row per pass through the engine volume (car.inc and moto.inc carry the same values) [E]:
+
+| class    | rounds                              | engine break | engine fire |
+|----------|-------------------------------------|--------------|-------------|
+| sac_pis  | pistol, SMG                         | 0.03         | 0           |
+| sac_rb   | rifle / MG ball, Kurz, .30 Carbine  | 0.10         | 0           |
+| sac_rap  | rifle-calibre AP                    | 0.15         | 0           |
+| sac_rinc | rifle incendiary / API (B-32)       | 0.10         | 0.10        |
+| sac_hmg  | HMG 12.7-15 mm                      | 0.30         | 0.05        |
+| sac_hinc | HMG incendiary                      | 0.30         | 0.20        |
+| AT rifle | ptr                                 | 0.50         | 0.10        |
+| zenite   | 20 mm and other zenite rounds       | 1.00         | 0.40        |
+| shell    | shells                              | 1.00         | 0.60        |
+
+Fuel tank of a car (car.inc, pierce on volume fuel): every fire row is off, for bullets and shells. Was: rifle
+ball 0.10, rifle incendiary 0.10, heavy MG 0.05, heavy MG incendiary 0.20, AT rifle 0.10, every other round 0.50.
+The handler pierce_fuel stays; the alert robz_pierce_fuel_called shows if anything still calls it. Motorcycles have
+no fuel volume handler.
+
+How it plays: a hit on a car fuel tank does nothing; cars and motorcycles burn only through the engine rows above.
+
+Not changed (same owner rule may apply later): tank.inc:376 hull pierce fuel_leak roll; railway.inc:304 cistern
+explodes on a fuel volume break; car.inc:984 fuel tanker trucks explode on blast energy 2+; vehicle.inc:1147 engine
+fire spreads to fuel.
+
 ## 0zzzl. Seat bones for tank riders and the LCVP places
 
 Owner 2026-12-04 (Set 151): "Add boarders to the rider seats. Add the lcvp seats. Keep the rest". Loose tree
@@ -181,7 +260,7 @@ as built in c13ca3a27:
 |          |                                     |              | pass after a 0.30 roll)    |
 
 PROVISIONAL, fire on cars and motorcycles: fuel tank fire from bullets: removed 2026-12-04 (owner: "Fuel tanks
-should themselves not cause a fire for now. Engine fires are fine"), engine fire values: see next entry.
+should themselves not cause a fire for now. Engine fires are fine"), engine fire values: see 0zzzm.
 
 The AT rifle row of the car also breaks the body at 0.50, as the zenite row. Crew, tyre and glass rows of cars are
 unchanged.
@@ -309,42 +388,55 @@ Hell year data not checked.
 AP rounds that already existed now read their own tables: S.m.K. belt (veteran lafette, and every MG through the
 new "ap" block), .50 M2 AP, .50 M8 API, DShK B-32, S-18/100 AP, Solothurn AP.
 
-### AP share of the loads, as built (to be replaced)
+### AP share of the loads, by nation from sources
 
-THIS SECTION WILL BE REPLACED. It describes the flat share as built on 2026-12-04. It is being replaced by a
-per-nation rule from sources (owner: "No use actual sources for where so was given out"); a later job swaps this
-section.
+Owner 2026-12-04: "No use actual sources for where AP was given out"; "Gates and mace can be used as a reference.
+Otherwise look for relevant equipment manuals from 44-45". The flat 20 % share built the same morning is replaced by
+the rule below (topic 0zzzm has the method). Source order: manual [H], official document quoted second-hand [H2],
+Gates of Hell [G], MACE [M], estimate [E]. Each line holds the share in whole ammo blocks, within one block of it.
 
-As built [E]: in vehicle and tripod loads about 20 % of each ball line moved to AP in whole ammo blocks (at least
-one block, only lines of 3 blocks or more); totals and inventory cells kept; 265 lines. Infantry MG kits: one AP
-belt of 100 where the army issued AP (German S.m.K., US AP M2) and the kit holds 5 belts or more: 38 lines (for
-example a German MG assistant 600 -> 500 ball + 100 S.m.K.); 4 kits under 5 belts left. Riflemen: none.
+| nation  | weapon class                  | years      | AP share       | basis | source short name            | lines |
+|---------|-------------------------------|------------|----------------|-------|------------------------------|-------|
+| USA     | vehicle MG .30                | 1943+ (1)  | 80 %           | [H]   | S2 TM 9-731B 1943            | 30    |
+| USA     | vehicle MG .30                | up to 1942 | 13 %           | [H]   | D1 USMC Weapons 1942         | 4     |
+| USA     | tripod and static .30         | 1943+ (1)  | 80 %           | [H2]  | S1 SAR .30 belts 2012        | 4     |
+| USA     | MG team kit .30               | 1943+ (1)  | 80 %           | [H2]  | S1 SAR .30 belts 2012        | 6     |
+| USA     | rifle M1, M1903, Johnson, BAR | all        | 15 %           | [H]   | D1 USMC Weapons 1942         | 18    |
+| USA     | .50 M2 on tanks               | all        | 80 %           | [H]   | S2 TM 9-731B 1943            | 24    |
+| USA     | .50 M2, other mounts          | all        | 80 %           | [H2]  | S4 SAR .50 feeding           | 18    |
+| USA     | carbine, SMG, pistol          | all        | 0              | [H]   | D1 USMC Weapons 1942         | 0     |
+| Germany | vehicle MG                    | all        | 40 %           | [H2]  | D5 9. Pz.Div. 1941-42        | 90    |
+| Germany | tripod, veteran or SS only    | all        | 40 %           | [H2]  | D5 9. Pz.Div. 1941-42        | 2     |
+| Germany | tripod and static, others     | all        | 10 %           | [E]   | estimate                     | 4     |
+| Germany | MG team kit, elite            | all        | 40 % (33 %)    | [H2]  | D5 9. Pz.Div. 1941-42        | 32    |
+| Germany | MG team kit, line             | all        | one 50-rd drum | [H2]  | S8 Lexikon der Wehrmacht     | 14    |
+| HU, RO  | vehicle MG 7.92               | all        | 40 %           | [E]   | German rule by cartridge     | 3     |
+| USSR    | vehicle MG DT                 | all        | 17 %           | [H2]  | D3 Red Army cartridges 1946  | 53    |
+| USSR    | DT on captured tanks (Axis)   | all        | 17 %           | [E]   | Soviet rule by cartridge, D3 | 4     |
+| USSR    | tripod Maxim, DS-39, SG-43    | all        | 17 %           | [H2]  | D3 Red Army cartridges 1946  | 6     |
+| USSR    | MG team kit DT                | all        | 17 %           | [H2]  | D3 Red Army cartridges 1946  | 3     |
+| USSR    | DShK 12.7                     | 1943+ (1)  | 90 %           | [H2]  | D4 12.7 norm 1943            | 8     |
+| UK      | BESA 7.92 (vehicle, static)   | all        | 0              | [G]   | GoH; D8 [H] up to 1941       | 30    |
+| UK      | .303 Vickers                  | all        | 0              | [H2]  | D6 Pamphlet 11               | 5     |
+| UK      | US .30 on UK vehicles         | all        | 0              | [G]   | GoH                          | 16    |
+| UK      | US .50 on UK vehicles         | all        | 0              | [G]   | GoH                          | 5     |
+| Japan   | every MG                      | all        | 0              | [M]   | MACE                         | 18    |
+| France  | MAC 31 (panhard_rom)          | 1940       | 0              | [M]   | MACE                         | 1     |
+| Finland | DT on Finnish tanks           | all        | 0              | [G]   | GoH                          | 3     |
+| Italy   | tank MG Breda 38, 8x59        | all        | 5 %            | [E]   | estimate                     | 7     |
 
-| ball item                   | lines | ball before | moved to AP | share  |
-|-----------------------------|-------|-------------|-------------|--------|
-| mg_mauser belt              | 90    | 162740      | 33200       | 20.4 % |
-| mg_mauser belt red          | 30    | 85650       | 16800       | 19.6 % |
-| dt29_mag                    | 55    | 108270      | 21840       | 20.2 % |
-| springfield_belt            | 50    | 103400      | 20900       | 20.2 % |
-| type97_mag                  | 15    | 29300       | 5860        | 20.0 % |
-| rus_mg_belt                 | 9     | 21600       | 4300        | 19.9 % |
-| bredam38_belt               | 6     | 10708       | 2136        | 19.9 % |
-| british303_belt             | 5     | 9000        | 1800        | 20.0 % |
-| type92_strip                | 3     | 7480        | 1500        | 20.1 % |
-| reibel_belt                 | 1     | 2750        | 600         | 21.8 % |
-| 8x59                        | 1     | 576         | 120         | 20.8 % |
-| mg_mauser belt (infantry)   | 37    | 21900       | 3600        | 16.4 % |
-| springfield_belt (infantry) | 5     | 1950        | 200         | 10.3 % |
-
-Sources found so far (research of 2026-12-04; a second search is running): only the USA has documented shares:
-M4A2 tank stowage .30 and .50 80 % AP, 20 % tracer from 1943 [H]; ground .30 belt 4 AP : 1 tracer from July 1943
-and ground .50 belts 80 % AP-type [H2]. Germany: S.m.K. about 8 % of output, one 50-round drum per squad MG from
-1941 (weak), S.m.K.(H) stopped 21 March 1942. USSR: the DShK has no ball round. UK: BESA AP from late 1941. Shares
-with no source will stay small and tagged [E].
+(1) and units with no year. "lines" = load lines changed (408 in 379 files; 3 new ammo files). Share 0 puts the
+line back to its load before 2026-12-04 and drops the AP line. Elite German MG kits hold 2 belts of 6 (33 %, the
+nearest whole belt to 40 %); an elite MG 42 gunner 200 ball + 100 S.m.K. Line German assistants keep one 50-round
+S.m.K. drum (550 + 50).
+Examples: Sherman 1943 on .30 2350 -> 450 ball + 1900 AP M2; Tiger I 2950 -> 1750 + 1200 S.m.K.; T-34 2400 ->
+1980 + 420 B-32; IS-2 DShK 900 AP -> 800 B-32 + 100 belt; Cromwell BESA 3150: all ball; Garand kit 80 ->
+64 + 16 AP M2 (2 clips); BAR kit 240 -> 200 + 40.
 
 ### Not done
 
-Per-calibre rifle ball tables; AP for riflemen; AP in drums and LMG magazines, dt29_mag in breeds; Hungarian 8x56,
+Per-calibre rifle ball tables; AP for riflemen other than US (0 by the rule anyway); AP in drums and LMG
+magazines (no AP file for them); Hungarian 8x56,
 Czech 7.92 magazines, Finnish 7.62x53 and Italian 6.5 MG ammunition (no AP round); S.m.K.(H); by-year limits on
 rounds (Gates of Hell base); the Suomi on the Tokarev table; the Vickers .50 incendiary uses the ball table [E].
 em2 / em2_vet were left on purpose: they are the No.1 Mk III T sniper (.303), so the rifle table is right.

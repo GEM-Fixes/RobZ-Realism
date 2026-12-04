@@ -71,6 +71,10 @@
 		; 8x59 Breda AP (0.95 x S.m.K.) [E]: ammo 8x59.ap
 		{projectileDamageTable {0 13.6} {46.7 13.6} {61.7 12.3} {95 9.5} {128.3 7.6} {160 5.8} {165 0}}
 	}
+	{parameters "bar_mag ap"
+		; .30-06 AP M2 (0.9 x S.m.K.) [E]: ammo bar_mag.ap (BAR on mgun.pattern); 2026-12-04 owner: "use actual sources for where AP was given out" [H] D1 USMC Weapons 1942
+		{projectileDamageTable {0 12.9} {46.7 12.9} {61.7 11.7} {95 9} {128.3 7.2} {160 5.5} {165 0}}
+	}
 	{parameters "ap"
 		; 7.92x57 S.m.K. AP [H/E]: ammo mg_mauser.belt.ap and any other rifle-calibre ap round
 		{projectileDamageTable {0 14.4} {46.7 14.4} {61.7 13} {95 10} {128.3 8} {160 6.1} {165 0}}

@@ -343,7 +343,8 @@
 ;   e.g. ("rifle_garand")
 (define "rifle_garand"
 	{item "garand" filled}
-	{item "ammo garand_clip" 80}
+	{item "ammo garand_clip" 64}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H] D1 USMC Weapons 1942, 15 %: 16 AP below, was 80
+	{item "ammo garand_clip ap" 16}
 )
 
 ; rifle_mosin: item "mosin" filled + 60 "ammo mosin_clip" (standard, 30 uses)
@@ -392,7 +393,8 @@
 ;   e.g. ("rifle_bar_rifle")
 (define "rifle_bar_rifle"
 	{item "bar_rifle" filled}
-	{item "ammo bar_mag" 240}
+	{item "ammo bar_mag" 200}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H] D1 USMC Weapons 1942, 15 %: 40 AP below, was 240
+	{item "ammo bar_mag ap" 40}
 )
 
 ; rifle_m1_carbine: item "m1_carbine" filled + 90 "ammo m1carbine_mag" (standard, 12 uses)
@@ -504,7 +506,8 @@
 ;   e.g. ("rifle_m1903a4")
 (define "rifle_m1903a4"
 	{item "m1903a4" filled}
-	{item "ammo springfield_clip" 100}
+	{item "ammo springfield_clip" 80}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H] D1 USMC Weapons 1942, 15 %: 20 AP below, was 100
+	{item "ammo springfield_clip ap" 20}
 )
 
 ; rifle_mosin_fin_vet: item "mosin_fin_vet" filled + 120 "ammo 7x53" (standard, 4 uses)
@@ -595,7 +598,8 @@
 ;   e.g. ("mgun_browning_m19a6")
 (define "mgun_browning_m19a6"
 	{item "browning_m19a6" filled}
-	{item "ammo springfield_belt" 250}
+	{item "ammo springfield_belt" 50}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H2] S1 SAR .30 belts 2012, 80 %: 200 AP below, was 250
+	{item "ammo springfield_belt ap" 200}
 )
 
 ; mgun_zb30: item "zb30" filled + 300 "ammo zb30_mag" (standard, 4 uses)

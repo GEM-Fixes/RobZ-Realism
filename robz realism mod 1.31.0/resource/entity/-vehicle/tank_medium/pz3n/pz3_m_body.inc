@@ -140,7 +140,8 @@
 		{item "ammo bullet50 gerl apc" 43}
 		{item "ammo bullet50 gerl fg" 44}
 		{item "ammo bullet50 gerl apcr" 4}
-		{item "ammo mg_mauser belt" 2250}
+		{item "ammo mg_mauser belt" 1350}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D5 9. Pz.Div. 1941-42, 40 %: 900 AP below, was 2250
+		{item "ammo mg_mauser belt ap" 900}
 	}
 }
 {Weaponry

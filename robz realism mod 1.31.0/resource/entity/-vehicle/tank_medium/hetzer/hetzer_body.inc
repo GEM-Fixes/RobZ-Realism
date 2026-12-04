@@ -117,7 +117,8 @@
 		{item "bullet75 ger apcr" 4}
 		{item "bullet75 ger heatc" 5}
 		{item "mg42" filled {user "mgun"}}
-		{item "ammo mg_mauser belt" 1200}
+		{item "ammo mg_mauser belt" 700}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D5 9. Pz.Div. 1941-42, 40 %: 500 AP below, was 1200
+		{item "ammo mg_mauser belt ap" 500}
 	}
 }
 

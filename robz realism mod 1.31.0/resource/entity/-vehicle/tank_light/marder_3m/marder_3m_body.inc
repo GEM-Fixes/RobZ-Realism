@@ -122,7 +122,8 @@
 		{item "ammo bullet75 gerp apcr" 2}
 		{item "ammo bullet75 gerp heatc" 3}
 		{item "mg42_inf" filled}
-		{item "ammo mg_mauser belt" 600}
+		{item "ammo mg_mauser belt" 400}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D5 9. Pz.Div. 1941-42, 40 %: 200 AP below, was 600
+		{item "ammo mg_mauser belt ap" 200}
 	}
 }
 {Weaponry

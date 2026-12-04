@@ -29,6 +29,20 @@
 	;   LMG range scale game = 45 + real/6 (tools/rangescale/rules/robz.seed.inc:189, :300-310): real mm at 10/100/300/500/690 m
 	;   = 6.1 / 5.6 / 4.6 / 3.8 / 3 set at game 46.7/61.7/95/128.3/160, 0 from game 165 (cut of gun/20mm_solothurn, damage_100 max 160 + 5). Was 0:6 62.5:3 125:1.5 187.5:0.5 250:0
 	{projectileDamageTable {0 6.1} {46.7 6.1} {61.7 5.6} {95 4.6} {128.3 3.8} {160 3} {165 0}}
+	; 2026-12-04 owner: "use actual sources for where AP was given out" [H] D1 USMC Weapons 1942: US rifle and BAR loads carry 15 % AP M2. The weapon takes the first {parameters} block
+	;   whose tags are all in the ammo tags (eStuffWeapon.cpp:266). Table = "springfield_belt ap" of mgun/mgun.pattern. Was no block.
+	{parameters "garand_clip ap"
+		; .30-06 AP M2 (0.9 x S.m.K.) [E]: ammo garand_clip.ap
+		{projectileDamageTable {0 12.9} {46.7 12.9} {61.7 11.7} {95 9} {128.3 7.2} {160 5.5} {165 0}}
+	}
+	{parameters "springfield_clip ap"
+		; .30-06 AP M2 (0.9 x S.m.K.) [E]: ammo springfield_clip.ap
+		{projectileDamageTable {0 12.9} {46.7 12.9} {61.7 11.7} {95 9} {128.3 7.2} {160 5.5} {165 0}}
+	}
+	{parameters "bar_mag ap"
+		; .30-06 AP M2 (0.9 x S.m.K.) [E]: ammo bar_mag.ap
+		{projectileDamageTable {0 12.9} {46.7 12.9} {61.7 11.7} {95 9} {128.3 7.2} {160 5.5} {165 0}}
+	}
 	{projectileDamageThreshold 1.5}
 	{calibre 7.92}
 

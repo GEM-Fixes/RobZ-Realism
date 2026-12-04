@@ -152,7 +152,8 @@
 		{item "ammo bullet75 us fg" 27}
 		{item "bullet37 us ap" 30}
 		{item "bullet37 us fg" 27}
-		{item "ammo springfield_belt" 2400}
+		{item "ammo springfield_belt" 2100}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H] D1 USMC Weapons 1942, 13 %: 300 AP below, was 2400
+		{item "ammo springfield_belt ap" 300}
 	}
 }
 {Weaponry

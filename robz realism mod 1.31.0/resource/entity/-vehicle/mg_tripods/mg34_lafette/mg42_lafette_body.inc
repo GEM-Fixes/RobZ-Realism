@@ -17,7 +17,8 @@
 }
 {extender "inventory"
 	{box
-		{item "ammo mg_mauser belt" 500}
+		{item "ammo mg_mauser belt" 400}	; 2026-12-04 owner: "use actual sources for where AP was given out" [E] estimate, 10 %: 100 AP below, was 500
+		{item "ammo mg_mauser belt ap" 100}
 		{item "plant" 5}
 	}
 }

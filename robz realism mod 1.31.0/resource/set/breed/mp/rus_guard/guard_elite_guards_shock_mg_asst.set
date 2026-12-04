@@ -8,7 +8,8 @@
 	("breed_vet" table(standard) start(5))
 	{inventory
 		("rifle_mosin_vet")
-		{item "ammo dt29_mag" 240}
+		{item "ammo dt29_mag" 180}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D3 Red Army cartridges 1946, 17 %: 60 AP below, was 240
+		{item "ammo dt29_mag ap" 60}
 		{item "bandage" 5}
 		("give" item(grenade f1) count(2))
 		{item "ru_backpack_meshok"}

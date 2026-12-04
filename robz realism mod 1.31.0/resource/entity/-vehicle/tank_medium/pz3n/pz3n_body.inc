@@ -179,7 +179,8 @@
 		{item "ammo bullet75 gers fg" 28}	; 2026-11-29 (rounds-axis-2): HE 31 -> 28 + smoke 3 (GoH panzer3n 4 of 79), total kept
 		{item "ammo bullet75 gers sm" 3}
 		{item "ammo bullet75 gers heatc" 8}
-		{item "ammo mg_mauser belt" 2250}
+		{item "ammo mg_mauser belt" 1350}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D5 9. Pz.Div. 1941-42, 40 %: 900 AP below, was 2250
+		{item "ammo mg_mauser belt ap" 900}
 	}
 }
 {Weaponry

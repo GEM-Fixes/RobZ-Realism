@@ -9,7 +9,8 @@
 	}
 	("breed_vet" table(elite) start(1))
 	{inventory
-		{item "ammo springfield_clip" 100}
+		{item "ammo springfield_clip" 80}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H] D1 USMC Weapons 1942, 15 %: 20 AP below, was 100
+		{item "ammo springfield_clip ap" 20}
 		{item "bandage" 5}
 		("give" item(grenade m61) count(2))
 		("give" item(dynamite) count(1))

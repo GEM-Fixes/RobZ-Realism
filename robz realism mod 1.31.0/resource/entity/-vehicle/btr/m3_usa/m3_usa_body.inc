@@ -117,8 +117,10 @@
 		{item "bandage" 10}
 		{item "dynamite"}
 		{item "browning" filling "ammo hmgun ap" 100 {user "mgun"}}
-		{item "springfield_belt ammo" 2500}
-		{item "ammo hmgun ap" 1000}
+		{item "springfield_belt ammo" 500}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H] S2 TM 9-731B 1943, 80 %: 2000 AP below, was 2500
+		{item "ammo springfield_belt ap" 2000}
+		{item "ammo hmgun" 200}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H2] S4 SAR .50 feeding, 80 %: 800 hmgun ap below, was 1000 hmgun ap
+		{item "ammo hmgun ap" 800}
 		{item "weapon bazooka"}
 		{item "ammo bazooka" 4}
 
