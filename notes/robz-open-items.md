@@ -7207,6 +7207,38 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   sizes based on individual vehicles and their base loads". Running, read only:
                   half-track audit (E:/arsenal-tmp/wave23/halftrack/), load survey
                   (E:/arsenal-tmp/wave23/loadgate/). Builds follow.
+            N-174 RESULT 18:30 2026-12-04 half-tracks, owner: "Make sure all the half-tracks are setup
+                  correctly." Audit E:/arsenal-tmp/wave23/halftrack/audit.md: 56 defs, 448
+                  checks, 158 findings, 22 fixes X01..X22. Fix build: 35 game files, records
+                  halftrack/fix.records.md, backups fix/orig/. BALANCE 0zzzr. [T] not run in game.
+                  DONE: front wheel part names on 14 Sd.Kfz. 251 defs and the Sd.Kfz. 7 (tyres
+                  could never go flat or tear); 250/1 and 250/11 models: right tyre and all six
+                  right road wheels were on left side part names; M3 GMC (np_t15) prop opened;
+                  m3_usa_single lost robz_he_load; 251/16 prop flamer_tank; 251/9 second driver
+                  place is the gunner; masses [H]: M2 8070, M3 8010, M15A1 9120, M5 8570, M3 GMC
+                  9070, T19 8650, T48 8980, np 250/1 5800, Flak 18 Sfl 20000, Maultier 7100; M3
+                  and M3 eng 68 -> 72 km/h; loads: T48 99, 251/9 52, M16 4600 + 400, T19 8 (HE 4,
+                  WP 2, HEAT 2).
+                  HELD: X04 four np_sdkfz251 names exist under btr/ and car/ with different
+                  loads, which one loads is [T]; X06 / X07 / X22 class moves between car and tank
+                  script families (np_sdkfz8, zgkw303f, sdkfz7, sdkfz7_2); masses with no solid
+                  figure (m4halftrack, np 250/10 /7 /9, 251/1 Stuka 14580, m16 8600 against
+                  8981); sdkfz7_2 load 1000 (sources 120 to 288); X17 small-arms wear tags differ
+                  in the 250 / 251 families; X18 passengers on 7 old style defs may not be
+                  targetable [T]; X19 Ho-Ha 8 mm all round; X20 Flak 18 platform 14.5 mm; X21
+                  no fuel volume except Ho-Ha; np_t15 has no compartment volumes (model work).
+                  Unsure: T19 8 rounds (GoH carries 13); M16 total counts the 400 in the guns.
+            N-175 RESULT 18:30 2026-12-04 load survey (E:/arsenal-tmp/wave23/loadgate/survey.md,
+                  loadcalc.js reruns it). Gate today: count = 8.39 x kg^0.49 per HE round; to
+                  pass alone: 75 mm HE 8-9, 88 mm 4-5, 105-152 mm 3, AP 75-88 mm 14-20, APCR
+                  38-55; every tank carries 1 dynamite = 21; gun tanks sit at a median 6.8 x the
+                  gate and explode until about 87 % of the rounds are fired.
+                  Running: job B1, AP / HEAT counts by real explosive on the HE scale through the
+                  dead blast layer only. My pick: no negative layers (unproven), solid shot keeps
+                  a listed remainder. Next: per-vehicle threshold max(2 kg, 0.15 x base filler)
+                  and blast size from the live load in steps 2..160 kg, generated tags
+                  robz_nxt_* / robz_nxr_*. My picks: dynamite left out of the base; Set 160
+                  (owner asked, open): box mines / charges of gunless vehicles do not count.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat
