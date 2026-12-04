@@ -123,5 +123,6 @@
 		{Thickness 2}
 		{able {visible 0}{window}}
 	}
-	{tag "robz_he_stock"}	; 2026-12-04 owner: "Ammo trucks and crates can explode too, assume always full for now, fairly large explosions" (noexplode: engineer truck (mines, charges))
+	; 2026-12-04 owner: "Engineering trucks need not explode" (job noexplode2): was {tag "robz_he_stock"} (always explodes);
+	;   now untagged: the normal rule for cars, it burns out (mines and charges not counted).
 }

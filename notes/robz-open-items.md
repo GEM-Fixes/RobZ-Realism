@@ -7034,6 +7034,29 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   the 50 % roll; emptied ammo truck still explodes; MG tripods and searchlights
                   burn out; Crocodile hit in the flame fuel burns out with shells aboard;
                   crate8_inf not tagged. BALANCE / CHANGES text: owed (in the records).
+            N-162 RESULT 06:43 2026-12-04 explosion rule changes, job noexplode2, owner: "Crates should
+                  be smaller. The equivalent of 5-6 rounds of 75he."; "Engineering trucks need not
+                  explode"; "Small guns and mortars should not explode or burn out (how would they
+                  they have no engine)". 9 files, checked and committed. [T] not run in the game.
+                  Records: E:/arsenal-tmp/wave23/noexplode2.records.md. Closes N-161 open (1), (4).
+                  Crate blast: one 75 mm HE round = fg_minimum 3.5 (bullet75.ger.fg.ammo:6) =
+                  layers 4.025 / 1.2 / 0.1 (weapon.inc:33); 5.5 rounds = 22.1 / 6.6 / 0.55. New:
+                  c4 22.1 r0 0.5 r1 0.5 + c4 6.6 r0 3 r1 12 (radii from existing blasts of nearest
+                  energy; third layer left out). Was c4 15 r0 2.5 r1 10 + c4 2 r0 20 r1 30. [E].
+                  Engineer trucks: robz_he_stock commented out in bedford_eng, blitz3_6eng,
+                  blitz3_6eng_ger2, fiat35_eng, gmc_eng, isuzutx40_eng, zis5eng; they burn out.
+                  Guns, mortars, MG tripods (prop cannon): below the gate cannon.inc runs
+                  robz_crash_wreck (crew thrown off, no death chance; wreck; no blast, fire, smoke
+                  or torn parts); _burn override refuses the vehicle burn on guns; fire bottle or
+                  flamethrower still burns the crew, 5 s scorch. Guns over 37.5 still explode.
+                  30 small guns and mortars now neither burn nor explode.
+                  Alerts: robz_nx_gun_wreck_on_ok, robz_nx_gun_burn_called.
+                  Open: override relies on cannon.inc loading after vehicle.inc [I]; vehicle.inc
+                  header comment of the first build out of date. BALANCE / CHANGES text: owed.
+            N-163 OWNER  06:43 2026-12-04 "Also make sure the piece tear script applies as much as
+                  possible realistically and ubiformally"; "The tear is especially important in
+                  'cannons' and whells". Running: read-only survey
+                  (E:/arsenal-tmp/wave23/tear/survey.md), then a build job.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat

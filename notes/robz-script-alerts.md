@@ -536,3 +536,7 @@ The alert robz_moto_contact_class (section above) was removed with the old bike 
 |                                |                                           | with no shell carrier tag          |
 | robz_nx_fuel_truck_exploded    | car.inc, fuel_tank                        | a fuel truck reached an explosion  |
 |                                |                                           | path; it should only burn          |
+| robz_nx_gun_wreck_on_ok        | cannon.inc, explosion gate                | quiet wreck asked for a gun that   |
+|                                |                                           | passed the explosion gate          |
+| robz_nx_gun_burn_called        | cannon.inc, _burn                         | something tried to set a gun       |
+|                                |                                           | burning; refused                   |

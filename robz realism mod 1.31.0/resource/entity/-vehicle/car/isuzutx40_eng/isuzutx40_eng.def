@@ -162,5 +162,6 @@
 	{armor {setting "wheel" {thickness 0.5}}}	; 2026-12-03 armour split ("give them opel"): area wheel 2 -> 0.5 mm; was 2
 	{volume "inventory" {thickness 1}}	; 2026-12-03 armour check (owner on the engineer truck box: "Inventory box should be thickness of whatever it would contain that is explosive. In this case crates of tnt and ammo"): engineer crate box 1, the wooden ammunition crate figure of this mod (ammo_box/ammo_box_ger_inf.def:12, properties/box.ext:6), as blitz3_6eng; was 0.2 (the shared inventory box line, car.ext:60 or car1.ext:72, no own line)
 	{volume "fuel" {thickness 2}}	; 2026-12-03 armour split ("give them opel"): fuel tank 1 -> 2 mm; was 1 (own)
-	{tag "robz_he_stock"}	; 2026-12-04 owner: "Ammo trucks and crates can explode too, assume always full for now, fairly large explosions" (noexplode: engineer truck (mines, charges))
+	; 2026-12-04 owner: "Engineering trucks need not explode" (job noexplode2): was {tag "robz_he_stock"} (always explodes);
+	;   now untagged: the normal rule for cars, it burns out (mines and charges not counted).
 }

@@ -1131,8 +1131,17 @@
 				{blastwave c4 20 r0 10 r1 25}
 				{spawn "train_die" "basis"}
 				else tagged "robz_ammo_box"
-				{blastwave c4 15 r0 2.5 r1 10}
-				{blastwave c4 2 r0 20 r1 30}
+				; 2026-12-04 owner: "Crates should be smaller. The equivalent of 5-6 rounds of 75he." (job noexplode2): the crate blast is 5.5 rounds of
+				;   75 mm HE (bullet75.ger.fg.ammo: ("fg_minimum" args 3.5), properties/robz/weapon.inc fg_minimum: blastwave
+				;   4.025 r 0.1-0.2, 1.2 r 4.25-7.65, 0.1 r 9.35). Rounds add up by energy, layer by layer, as explosive_amount
+				;   counts them (count x energy of every layer): 22.1, 6.6, 0.55. Radii from the existing blast of the nearest
+				;   energy: c4 20 r0 0.5 r1 0.5 (explosive.inc), c4 7 r0 3 r1 12 (construction/special.inc); the 0.55 layer is
+				;   left out (inside the 6.6 layer). Values [E], target set by the owner. FX tank_die kept.
+				;   Was (noexplode, same day): the heavy tank cook-off, the two lines below.
+				;{blastwave c4 15 r0 2.5 r1 10}
+				;{blastwave c4 2 r0 20 r1 30}
+				{blastwave c4 22.1 r0 0.5 r1 0.5}
+				{blastwave c4 6.6 r0 3 r1 12}
 				{spawn "tank_die" "basis"}
 			}
 		}

@@ -141,6 +141,40 @@
 		{impulse up 0.3}
 	)
 
+	; 2026-12-04 owner: "Small guns and mortars should not explode or burn out (how would they they have no engine)" (job noexplode2):
+	;   a gun, mortar, MG tripod or other unit with prop cannon that fails the explosion gate (vehicle.inc
+	;   robz_nx_check, no nx_ok) is knocked out quietly instead of the vehicle burn-out: the crash wreck of
+	;   robz_crash.inc (crew thrown off, no death chance; break_all, destroyed, wreck; no blast, no fire, no death
+	;   smoke, no torn parts, flag crush). Guns over the gate still explode from their ammunition. Ammunition boxes
+	;   always pass the gate and never reach this. Was (noexplode, same day): vehicle.inc burn-out with the 12 s fire.
+	; ALERT robz_nx_gun_wreck_on_ok: the quiet wreck was asked for a gun that passed the gate (a caller skipped
+	;   robz_nx_check); it is wrecked anyway. Costs one tag test per gun death.
+	{on "robz_nx_burnout" overload
+		{if not tagged "nx_out"
+			{tags add "nx_out"}
+			{if tagged "nx_ok"
+				{con "ROBZ-ALERT robz_nx_gun_wreck_on_ok: quiet wreck asked for a gun that passed the explosion gate, wrecked anyway, in cannon.inc cannon robz_nx_burnout"}
+			}
+			{tags remove "ammo_overload"}
+			{tags remove "ammo_normal_load"}
+			{tags remove "instant_explosion"}
+			("robz_crash_wreck" args 0)
+			{damage_report "body" "<c(FF8C00)>Knocked out<c(FFFFFF)>"}
+			{drop_orders}
+			{able select 0}
+			{able repaired 0}
+			{unlink_trailer}
+			{call "stat_break"}
+		}
+	}
+	; 2026-12-04 owner: "Small guns and mortars should not explode or burn out (how would they they have no engine)" (job noexplode2):
+	;   guns have no engine, so the vehicle burn (vehicle.inc _burn: 12 s fire, then explosion 0.5) never runs on
+	;   them. A fire bottle or flamethrower still burns the crew and scorches the gun (vehicle.inc burn_volume: a
+	;   5 s fake fire on the volume). Was: _burn of vehicle.inc (only caller on guns: the burn-out above).
+	; ALERT robz_nx_gun_burn_called: something asked a gun for the vehicle burn; refused. Costs nothing otherwise.
+	{on "_burn" overload
+		{con "ROBZ-ALERT robz_nx_gun_burn_called: the vehicle burn was asked for a gun, refused, guns do not burn, in cannon.inc cannon _burn"}
+	}
 	{on pierce
 		("damage_cannon_process_pierce"
 			staff(ptr)
