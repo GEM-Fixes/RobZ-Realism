@@ -505,3 +505,9 @@ The alert robz_moto_contact_class (section above) was removed with the old bike 
 |                                | robz_open_inside_ks                       | none of the 5 seats taken          |
 | robz_open_inside_dead         | safety_open_inside.inc,                   | inside mark on a knocked-out       |
 |                                | robz_open_inside_burst                    | vehicle at a burst; no roll        |
+| robz_open_mesh_no_op_top       | safety_open_inside.inc,                   | burst on the mesh top of a vehicle |
+|                                | robz_open_mesh_burst                      | that lost its open-top tag         |
+| robz_open_mesh_weak            | safety_open_inside.inc,                   | burst on the mesh too weak for the |
+|                                | robz_open_mesh_burst                      | inside roll                        |
+| robz_open_mesh_cap_bullet      | safety_open_inside.inc,                   | a round struck mesh_cap: its def   |
+|                                | bullet_hit                                | line (no bullets) is missing       |

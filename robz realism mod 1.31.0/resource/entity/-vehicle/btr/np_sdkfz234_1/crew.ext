@@ -11,8 +11,10 @@
 		{reverse 	{end	"emit_tank_1_hold"} {base "close"}}
 	}
 
+	; 2026-12-04 owner: "Add bones for the models missing them" (otmesh): the commander now has the link bone commander and stands in the turret: seated pose
+	;   as the gunner (seat_gunner_stand). Was {forward	{begin	"board_tank_right"} {base "open"}}
 	{anm "commander"
-		{forward	{begin	"board_tank_right"} {base "open"}}
+		{forward	{begin	"board_tank_right"} {end "seat_gunner_stand"} {base "open"}}
 		{reverse 	{end	"emit_tank_1_hold"} {base "close"}}
 	}
 
@@ -41,8 +43,9 @@
 {sensor
 	{visor "gunner" {bone "visor"}}
 }
+; 2026-12-04 owner: "Add bones for the models missing them" (otmesh): link bone commander (new bone in sdkfz234_1.mdl under turret). Was {place "commander" {visor "gunner"}}
 {placer
-	{place "commander" {visor "gunner"}}
+	{place "commander" {visor "gunner"} {LinkBone "commander"}}
 }
 
 ("crew_human_2_link_bone" place(driver)	door(emit1) visor(driver) group(crew) )

@@ -6730,6 +6730,29 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   as inside.
                   Seats with no bone: "Add bones for the models missing them". Job otbones running
                   (all open vehicles except the five mesh turrets, which otmesh does).
+            N-146 RESULT 04:07 2026-12-04 mesh turret tops, job otmesh (222, 223, 234/1, np 234/1,
+                  np 250/9), owner: "no but blast hits and fire to it should approximate the effect
+                  internally from the impact there". 12 files, no base copies, checked and
+                  committed. [T] not run in the game. Records: E:/arsenal-tmp/wave23/otmesh.records.md.
+                  Built: new volume mesh_cap in each model (2 cm box on the flat turret top, 2 cm
+                  inside the edge, contact and blast only, tag op_mesh_cap); turret volume tagged
+                  op_mesh_top (222, 223, 234/1) or op_mesh_front (np 234/1, np 250/9: the roof is
+                  the front slot of turret.vol). No hole, no armour reshaped.
+                  Detection (safety_open_inside.inc): grenades = first blast_hit of the vehicle
+                  comes from op_mesh_cap (nearest volume to the burst, engine [V], game [T]);
+                  shells, mortar bombs, rifle grenades = bullet_hit on the mesh face of the turret
+                  (hit_side top or front); fire bottle = contact handler on the cap. All feed the
+                  existing inside handlers. Numbers [E]: the A9.2 inside table as built (A9.6 has
+                  no mesh figures): energy over 0.3, crew stun 3 s, 0.8 one killed + one badly
+                  hurt, ammunition roll by load; fire bottle 0.5 compartment fire.
+                  Alerts: robz_open_mesh_no_op_top, robz_open_mesh_weak, robz_open_mesh_cap_bullet.
+                  Bone (owner: "Add bones for the models missing them"): np 234/1 commander, new
+                  bone "commander" under the turret at 0.235, -0.32, 0.844 m [I]; crew.ext gives
+                  him the gunner standing pose; may clip with the gunner [T].
+                  Limits [I]: a grenade on the 2 cm edge or the narrow front of the np tops counts
+                  as outside; np 250/9 turret.vol has three rear facets in the front slot (0.1 mm),
+                  a shell there counts as on the mesh; AP hit on the mesh opens a 0.3 s window.
+                  Plan row A9.6 ("no inside-burst case" for mesh tops) is out of date: to update.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat

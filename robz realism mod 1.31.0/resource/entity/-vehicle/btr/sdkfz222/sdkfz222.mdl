@@ -477,6 +477,15 @@
 	{Bone "turret"}
 	{Position 0	0	0.659908}
 }
+; 2026-12-04 owner: "no but blast hits and fire to it should approximate the effect internally from the impact there"
+;   (mesh tops, otmesh): mesh_cap = thin box lying on the wire mesh over the open turret, 2 cm inside the top edge,
+;   on bone turret. Def: able contact + blast only, tag op_mesh_cap. A burst nearest to it is a burst on the mesh
+;   (set/interaction_entity/tank/safeties/safety_open_inside.inc). World m: x -0.620..0.150 y -0.420..0.420 z 1.811..1.831
+{Volume "mesh_cap"
+	{Box 15.4 16.8 0.4}
+	{Bone "turret"}
+	{Position -0.6582	0.021	5.6894}
+}
 {Volume "inturret"
 	{Cylinder 13.0 3.0}
 	{Bone "turret"}

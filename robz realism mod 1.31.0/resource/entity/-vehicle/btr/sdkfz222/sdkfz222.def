@@ -49,7 +49,12 @@
 			{bottom	4}	; 2026-11-30 armour split ("yes begin doing it"): [G] Gates of Hell sdkfz222a.ext:57; was 5
 		}
 	}
+	; 2026-12-04 owner: "no but blast hits and fire to it should approximate the effect internally from the impact there"
+	;   (mesh tops, otmesh): mesh_cap is the thin catch box on the wire mesh (model volume): no bullet, no armour;
+	;   op_mesh_top: the top slot of the turret volume is the mesh (a shell striking that face = burst on the mesh)
+	{volume "mesh_cap" {able clear {contact} {blast} {nowounddecal}} {tags "op_mesh_cap"} {thickness 0.1}}
 	{volume "turret"
+		{tags "op_mesh_top"}	; 2026-12-04 otmesh: tag op_mesh_top added, see the comment above; was no tags line
 		{thickness 10	; 2026-11-30 armour split ("yes begin doing it"): turret walls, [G] Gates of Hell sdkfz222a.ext:61; was base 8
 			{bottom	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner face, turret ring on the hull; was 8
 			{top	0.1}	; 2026-11-30 armour split ("yes begin doing it"): open top, wire mesh screens only; was 8

@@ -29,9 +29,13 @@
 			{right	15}	; 2026-11-30 (owner: "77.6 yes"): glacis, own slot after form b (body.vol triangles 52, 53 front -> right; side walls 0-19 right -> left, both 8), [G] Gates of Hell sdkfz234_1/sdkfz234_1.ext:35 (body1 top 15); was 30 (read through the front slot with the nose)
 		}
 	}
+	; 2026-12-04 owner: "no but blast hits and fire to it should approximate the effect internally from the impact there"
+	;   (mesh tops, otmesh): mesh_cap is the thin catch box on the wire mesh (model volume): no bullet, no armour;
+	;   op_mesh_front: the front slot of the turret volume is the mesh (a shell striking that face = burst on the mesh)
+	{volume "mesh_cap" {able clear {contact} {blast} {nowounddecal}} {tags "op_mesh_cap"} {thickness 0.1}}
 	{volume "turret"
 		{component "turret"}
-		{tags "turret"}
+		{tags "turret" "op_mesh_front"}	; 2026-12-04 otmesh: tag op_mesh_front added, see the comment above; was {tags "turret"}
 		{thickness 8
 			{top	0.1}	; 2026-11-30 armour split ("yes begin doing it"): turret floor (top slot of this vol), inner face; was 8
 			{right	30}	; 2026-11-30 armour split ("yes begin doing it"): turret front (right slot of this vol), [G] Gates of Hell sdkfz234_1.ext:62; was 8

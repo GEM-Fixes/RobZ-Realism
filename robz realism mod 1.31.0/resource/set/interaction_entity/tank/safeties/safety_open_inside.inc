@@ -54,6 +54,40 @@
 ;   robz_open_inside_dead      robz_open_inside_burst: the inside mark was set on a knocked-out vehicle at a
 ;                              burst; no roll, mark cleared
 
+; ---- mesh-screened turrets (Sd.Kfz. 222, 223, 234/1, np 234/1, np 250/9), added by otmesh ----
+; 2026-12-04 owner: "no but blast hits and fire to it should approximate the effect internally from the impact there"
+;   (asked: should the mesh-screened turrets let grenades fall in). No hole: a grenade still rests on the mesh. A
+;   burst ON the mesh, or a fire bottle breaking on it, gets the same outcome as a burst or a fire bottle inside an
+;   open bay (the table above; plan A9.6 gives no figures for mesh tops, so the inside numbers are used [E]).
+; What each of the five models and defs has
+;   mesh_cap      new thin box (2 cm) lying on the turret top, 2 cm inside its edge, bone turret; def: able contact
+;                 and blast only (no bullet, no armour), tag op_mesh_cap. Grenades rest on it.
+;   turret        tag op_mesh_top (222, 223, 234/1: the mesh is the top slot of turret.vol) or op_mesh_front
+;                 (np 234/1, np 250/9: the mesh is the front slot of their turret.vol)
+; How a burst on the mesh is told
+;   source                         test                                               how sure
+;   hand grenade, bundle, satchel, blast_hit whose volume is op_mesh_cap: the first   [V engine: the first blast_hit
+;   contact grenade, any burst     blast_hit of an entity comes from its volume       of an entity is its earliest
+;   lying on or just above the     nearest to the burst (robz_open_mesh_burst)        target, by distance,
+;   mesh                                                                              edamageblastwave.cpp] [T]
+;   shell, mortar bomb, rifle      bullet_hit, first struck volume op_mesh_top on      [V hit_side is the struck
+;   grenade striking the mesh      its top face or op_mesh_front on its front face    face in bullet_hit] [T]
+;   fire bottle                    {on contact} of the vehicle: the bottle touches     [V engine: a contact goes
+;                                  op_mesh_cap, runs robz_open_inside_fire            to both sides] [T]
+;   Both bursts set op_in_s (0.3 s); robz_open_inside_burst then runs the inside table once.
+;   A burst beside the hull or on a turret wall is nearest to the hull or the turret volume: outside, E4 only.
+;   Limits [I]: a grenade on the 2 cm edge outside mesh_cap, or on the narrow front of the np turret tops, is
+;   nearest to the turret: outside. np 250/9: three rear facets of its turret.vol are front slot too (0.1 mm
+;   there already, a shell through them bursts inside anyway).
+; Tags: om_f (fire bottle lock, 2 s), om_wk (weak alert pause, 10 s), om_cb (cap bullet alert pause, 30 s)
+; Alerts
+;   robz_open_mesh_no_op_top    robz_open_mesh_burst: a burst on mesh_cap of a vehicle without the open-top state
+;                               op_top (the spawn mark is gone): inside rule still run
+;   robz_open_mesh_weak         robz_open_mesh_burst: a burst on mesh_cap with blast energy 0.3 or less (first
+;                               wave): no inside roll; a small shell, or a grenade whose charge is too small
+;   robz_open_mesh_cap_bullet   {"opened"} bullet_hit: a round struck mesh_cap, so its def line (able contact and
+;                               blast only) is missing: shells on the mesh skip the turret top test
+
 ; ---- the seat pick: one killed, then one badly hurt, the first two taken seats in a random order ----
 (define "robz_oi_one"
 	{if not tagged "oi_s"
@@ -110,6 +144,31 @@
 	}
 )
 
+; ---- burst on the wire mesh of a mesh-screened turret: taken as a burst inside, in {on blast_hit} before
+;      robz_open_inside_burst (otmesh) ----
+; 2026-12-04 owner: "no but blast hits and fire to it should approximate the effect internally from the impact there"
+(define "robz_open_mesh_burst"
+	{if volume "op_mesh_cap"
+		{if not tagged "destroyed"
+			{if not tagged "op_top"
+				{con "ROBZ-ALERT robz_open_mesh_no_op_top: a burst on the turret mesh of a vehicle without the open-top tag op_top, inside rule still run, in safety_open_inside.inc robz_open_mesh_burst"}
+			}
+			{if min_energy 0.3
+				{tags add "op_in_s"}
+				{delay 0.3 {tags remove "op_in_s"}}
+				else
+				{if not tagged "oi_lock"
+					{if not tagged "om_wk"
+						{tags add "om_wk"}
+						{delay 10 {tags remove "om_wk"}}
+						{con "ROBZ-ALERT robz_open_mesh_weak: a burst on the turret mesh had blast energy 0.3 or less, no inside roll, in safety_open_inside.inc robz_open_mesh_burst"}
+					}
+				}
+			}
+		}
+	}
+)
+
 {"opened"
 	; op_top (state E4 of safety_open.inc) for every open def; the "tank" ones also get it from {"opened tank"}
 	{on spawn
@@ -149,12 +208,31 @@
 
 	; shell / mortar bomb mark: the first struck volume is inside the open bay
 	{on bullet_hit
+		; 2026-12-04 owner: "no but blast hits and fire to it should approximate the effect internally from the impact there" (otmesh): mesh_cap must not take rounds (def: able contact and blast only)
+		{if volume "mesh_cap"
+			{if not tagged "om_cb"
+				{tags add "om_cb"}
+				{delay 30 {tags remove "om_cb"}}
+				{con "ROBZ-ALERT robz_open_mesh_cap_bullet: a round struck the mesh_cap box, its def line is missing, in safety_open_inside.inc opened bullet_hit"}
+			}
+		}
 		{if not stuff "bullet"
 			{if volume "op_in"
 				{tags add "op_in_s"}
 				{delay 0.3 {tags remove "op_in_s"}}
 				else volume "op_bay"
 				{if hit_side top
+					{tags add "op_in_s"}
+					{delay 0.3 {tags remove "op_in_s"}}
+				}
+				; 2026-12-04 owner: "no but blast hits and fire to it should approximate the effect internally from the impact there" (otmesh): the mesh face of a mesh-screened turret, struck first
+				else volume "op_mesh_top"
+				{if hit_side top
+					{tags add "op_in_s"}
+					{delay 0.3 {tags remove "op_in_s"}}
+				}
+				else volume "op_mesh_front"
+				{if hit_side front
 					{tags add "op_in_s"}
 					{delay 0.3 {tags remove "op_in_s"}}
 				}
@@ -170,6 +248,8 @@
 			else "heavy_tank"
 			else ("robz_open_burst")
 		}
+		; 2026-12-04 owner: "no but blast hits and fire to it should approximate the effect internally from the impact there" (otmesh): a burst on the turret mesh counts as inside
+		("robz_open_mesh_burst")
 		("robz_open_inside_burst")
 	}
 
@@ -188,6 +268,22 @@
 			}
 		}
 		{tags remove "oi_k oi_s"}
+	}
+
+	; 2026-12-04 owner: "no but blast hits and fire to it should approximate the effect internally from the impact there"
+	;   (otmesh): a fire bottle breaking on the wire mesh of a mesh-screened turret: the inside fire rule below
+	;   (the burning liquid runs through the mesh). Once per 2 s (om_f); op_in is the mark the rule reads.
+	{on contact
+		{if volume "op_mesh_cap"
+			{if effector "molotov_coctail"
+				{if not tagged "om_f"
+					{tags add "om_f"}
+					{delay 2 {tags remove "om_f"}}
+					{tags add "op_in"}
+					{call "robz_open_inside_fire"}
+				}
+			}
+		}
 	}
 
 	; fire bottle broken inside the bay, called from grenade.inc {"molotov_coctail"} contact_detonate

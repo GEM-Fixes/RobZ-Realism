@@ -49,8 +49,12 @@
 			{front	14.5}
 		}
 	}
+	; 2026-12-04 owner: "no but blast hits and fire to it should approximate the effect internally from the impact there"
+	;   (mesh tops, otmesh): mesh_cap is the thin catch box on the wire mesh (model volume): no bullet, no armour;
+	;   op_mesh_front: the front slot of the turret volume is the mesh (a shell striking that face = burst on the mesh)
+	{volume "mesh_cap" {able clear {contact} {blast} {nowounddecal}} {tags "op_mesh_cap"} {thickness 0.1}}
 	{volume "turret"
-		{tags "turret"}
+		{tags "turret" "op_mesh_front"}	; 2026-12-04 otmesh: tag op_mesh_front added, see the comment above; was {tags "turret"}
 		{component "turret"}
 		{thickness 10	; 2026-11-30 armour split ("yes begin doing it"): turret, [G] sdkfz250a_9.ext:54; was 8
 			{front	0.1}	; 2026-11-30 armour split ("yes begin doing it"): open top (mesh screens 0.5 in Gates of Hell); was 8

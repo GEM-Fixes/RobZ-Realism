@@ -249,6 +249,11 @@
 				{bone "gunner"
 					{Position -7.20668	-0.190324	-26.1668}
 				}
+				; 2026-12-04 owner: "Add bones for the models missing them" (otmesh): commander seat bone, the seat had none (crew_human_no_linkbone).
+				;   World m x 0.235 y -0.32 z 0.844: gunner bone height, 0.45 m behind the turret bone, right of the gun [I]
+				{bone "commander"
+					{Position -9.0089	6.2479	-26.1668}
+				}
 			}
 			{bone "bodyinside"
 				{parameters "ID=body;"}
@@ -552,6 +557,15 @@
 	{Polyhedron "turret.vol"}
 	{Bone "turret"}
 	{Position -0.332543	-0.0536196	-4.35739}
+}
+; 2026-12-04 owner: "no but blast hits and fire to it should approximate the effect internally from the impact there"
+;   (mesh tops, otmesh): mesh_cap = thin box lying on the wire mesh over the open turret, 2 cm inside the top edge,
+;   on bone turret. Def: able contact + blast only, tag op_mesh_cap. A burst nearest to it is a burst on the mesh
+;   (set/interaction_entity/tank/safeties/safety_open_inside.inc). World m: x 0.386..0.900 y -0.440..0.440 z 2.424..2.444
+{Volume "mesh_cap"
+	{Box 10.28 17.6 0.4}
+	{Bone "turret"}
+	{Position -0.8489	-0.1521	5.6349}
 }
 {Volume "wheelleft1"
 	{Cylinder 11.9 6}
