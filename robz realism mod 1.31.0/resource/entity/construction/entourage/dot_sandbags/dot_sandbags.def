@@ -1,5 +1,10 @@
 {game_entity
 	(include "/properties/construction.inc")
+	; 2026-12-03 owner "128 yes" (Set 128: sandbags of the construction class onto the new sand wear rate).
+	; Body area durability set to 0 = not set: the engine then wears a spot by thickness x the sand figure of
+	; set/material.set (pierce 50, blast 1) [V code: eGameEntityArmor.cpp GetDurability]. Was pierce 350, blast 15
+	; from armor_medium (construction_generic.inc). Threshold, calibre 12 and the ray cast reading (sand 0.03) are kept.
+	{armor {setting "body" {durability {pierce {value 0}} {blast {value 0}}}}}	; 2026-12-03 owner "128 yes": was pierce 350 blast 15 (armor_medium)
 	{Extension "dot_sandbags.mdl"}
 	; armour 2026-12-03, owner "get all the entities done" (bunkers: "included"). Read before changing a figure:
 	; body* and roof* volumes here are ray cast (construction_generic.inc armor_construction, the same rule as

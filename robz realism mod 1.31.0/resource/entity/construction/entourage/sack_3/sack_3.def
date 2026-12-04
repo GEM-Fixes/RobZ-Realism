@@ -1,0 +1,20 @@
+; 2026-12-03 owner "128 yes": copy of the base game def (Men of War Assault Squad 2 resource/entity/c1.pak, same path),
+; it had no mod copy; only the dated lines differ from the base game text
+{game_entity
+	(include "/properties/construction.inc")
+	; 2026-12-03 owner "128 yes" (Set 128: sandbags of the construction class onto the new sand wear rate).
+	; Body area durability set to 0 = not set: the engine then wears a spot by thickness x the sand figure of
+	; set/material.set (pierce 50, blast 1) [V code: eGameEntityArmor.cpp GetDurability]. Was pierce 350, blast 15
+	; from armor_medium (construction_generic.inc). Threshold, calibre 12 and the ray cast reading (sand 0.03) are kept.
+	{armor {setting "body" {durability {pierce {value 0}} {blast {value 0}}}}}	; 2026-12-03 owner "128 yes": was pierce 350 blast 15 (armor_medium)
+	{volume defaultmaterial "sand"}
+	{Extension "sack_3.mdl"}
+	{props "sand_bag_small"} 	 
+
+	{Volume "body"
+		{thickness 1}
+		{Tags  "body"}
+		{able {obstacle 0}}
+	}
+	{lodclass "decor_small"}
+}

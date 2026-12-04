@@ -5714,6 +5714,24 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                     robz-blast-units.md); a player-controlled hardy level 5 veteran is past it.
             N-100 OWNER 23:33 2026-12-03, Set 133: "Keep flat". Closed: in the blast rework the health loss of a
                   spared man stays the flat figure sized on the 150 HP man; no share of own health.
+            RESULT sandbags, Set 128 "128 yes" (checked 23:33; 12 defs: 11 new base copies, 1 changed; CRLF,
+                  braces balance, no apostrophes; value 0 = not set seen in eGameEntityArmor.cpp:267
+                  [V code]; not run [T]). Records E:/arsenal-tmp/wave23/sandbags.records.md.
+                  - One line per def after the include: armor setting body durability pierce value
+                    0, blast value 0. Settings of one name merge; 0 falls back to thickness x
+                    material (sand pierce 50, blast 1). Threshold, calibre 12, readings unchanged.
+                  - Objects: bags1, bags2, bags_big, bags_big2, sack_1, sack_3, dot_sack_mg03_ruin,
+                    mg04_ruin, mg05_ruin, sandbag2, sandbag2_round, dot_sandbags.
+                  - Hits to break one spot, before -> after: rifle never (calibre gate 12);
+                    .50 2-9 -> 5 for every size (24 % a hit, not the 2 % the static3 note said:
+                    the ray path is about twice the half size the engine uses for wear);
+                    20 mm 1 -> 1 (a weapon threshold of 1 breaks a ray cast spot in one hit);
+                    75 mm HE direct 1 -> 1; near miss 3 -> thin sacks 1, bags_big 4.
+                  - Left: sandbag, sandbag3, sandbag_woodbeam x4 take armor_sandbag (90 / 100, own
+                    figures); on the sand rate they would be far tougher (1000 against 90).
+                    dot_sandbags body1-5 are .vol shapes, hit counts not worked out.
+                  - Test: rifles leave the bags whole; about 5 HMG hits on one spot break it; no
+                    unexpected token in the armor block of these defs in game.log.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat
