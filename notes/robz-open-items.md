@@ -6209,6 +6209,24 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   holds merged by change (RobZ kept on conflict, listed), entity files that exist are
                   left as pending merges while the obstacle job runs, credit.md at the repo root.
                   Results: to be added. Not checked, not committed yet.
+            N-118 OWNER 01:50 2026-12-04: "All cannons and towed guns should all get their own realistic
+                  crash rules. Describe them to me before implementing". Answers Set 142 (guns on the
+                  crash rule: yes, with their own rules). NOTHING WRITTEN: the rules were described to
+                  the owner as Set 143 and wait for a yes. State today (cannon.inc, read): any tank
+                  touching a gun body at any speed destroys it with the explosion call (block cannon,
+                  line 421); cannon_small also by armoured cars; cars and trucks never harm a gun; a
+                  vehicle struck by a gun uses the row "other" of robz_crash.inc. Proposal: five gun
+                  weight classes by real travelling weight, set as tags on each gun def (88 cannon, 12
+                  mortar, 11 tripod folders), rows by striker class in robz_crash.inc, no blast from
+                  contact, speeds 10 / 20 / 40 km/h as the vehicle rule. Figures are estimates [E].
+                  MOBILITY LOOKUPS, results in E:/arsenal-tmp/wave23/mob (read-only jobs, nothing
+                  written to the mod): mob_medium_b.tsv done; mob_medium_a.tsv 89 defs, 48 vehicles
+                  (off-road [H] 38, [H1] 35, [E] 14, blank 2; Chi-To has no figure; ratios 0.36 Hetzer
+                  to 0.71 M19); mob_btr_car.tsv 170 defs, about 75 vehicles (off-road [H] 29, [H1] 64,
+                  [E] 27, blank 50; 31 vehicles without an off-road speed; US half-tracks 0.19, crawler
+                  tractors 1.00). Doubts are in each records file (percent or degrees in one source,
+                  US off-road speeds from one database). Light and heavy tanks still running. The
+                  profile plan (width, off-road, slope as one set) follows when all four are in.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat
