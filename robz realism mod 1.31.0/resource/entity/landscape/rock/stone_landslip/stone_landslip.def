@@ -2,6 +2,8 @@
 ; only the dated lines differ from the base game text
 {game_entity
 	{extension "/properties/big_stone.inc"}
+	{volume defaultmaterial "rock"}	; 2026-12-03 owner "Rocks should not be 1000 they need to be the accurate thicknesses": added (also in big_stone.inc, read here in place), was none (props concrete, steelEquivalent 0.07 read); natural stone reads material rock 0.06 (set/material.set) [V code eGameEntityVolumes.cpp:61-71]
+	{armor {setting "body" {ray_cast_thickness} {volumes "body*" "part*"}}}	; 2026-12-03 owner "Rocks should not be 1000 they need to be the accurate thicknesses": added, was none (own 1000 and 200 read); rock pieces read the path x rock 0.06; support1 and support2 left out on purpose: own 2 kept, break_armor on support starts the landslide (set/interaction_entity/construction/special.inc)
 	{volume "body"
 		{thickness 100}
 	}
@@ -51,12 +53,12 @@
 		{permit body}
 	}
 	{Extension "stone_landslip.mdl"}
-	{volume "body1" {thickness 1000}}	; 2026-12-03 owner "Fix set 126 and 127": FR: rock, like the other rocks (big_stone.inc own 1000) [E], was none (own, read 0.0)
-	{volume "body2" {thickness 1000}}	; 2026-12-03 owner "Fix set 126 and 127": FR: rock, like the other rocks (big_stone.inc own 1000) [E], was none (own, read 0.0)
-	{volume "body3" {thickness 1000}}	; 2026-12-03 owner "Fix set 126 and 127": FR: rock, like the other rocks (big_stone.inc own 1000) [E], was none (own, read 0.0)
-	{volume "body4" {thickness 1000}}	; 2026-12-03 owner "Fix set 126 and 127": FR: rock, like the other rocks (big_stone.inc own 1000) [E], was none (own, read 0.0)
-	{volume "body5" {thickness 1000}}	; 2026-12-03 owner "Fix set 126 and 127": FR: rock, like the other rocks (big_stone.inc own 1000) [E], was none (own, read 0.0)
-	{volume "body6" {thickness 1000}}	; 2026-12-03 owner "Fix set 126 and 127": FR: rock, like the other rocks (big_stone.inc own 1000) [E], was none (own, read 0.0)
-	{volume "part4_1" {thickness 1000}}	; 2026-12-03 owner "Fix set 126 and 127": FR: rock, like the other rocks (big_stone.inc own 1000) [E], was none (own, read 0.0)
-	{volume "part5_1" {thickness 1000}}	; 2026-12-03 owner "Fix set 126 and 127": FR: rock, like the other rocks (big_stone.inc own 1000) [E], was none (own, read 0.0)
+	{volume "body1" {thickness 20}}	; 2026-12-03 owner "Rocks should not be 1000 they need to be the accurate thicknesses": was 1000 (Fix set 126 and 127, earlier today), before that none; not read under the ray cast, the engine uses it only when the trace fails (20 units = 1 m = 60 mm rock) [V code eGameEntityArmor.cpp:104-112]
+	{volume "body2" {thickness 20}}	; 2026-12-03 owner "Rocks should not be 1000 they need to be the accurate thicknesses": was 1000 (Fix set 126 and 127, earlier today), before that none; not read under the ray cast, the engine uses it only when the trace fails (20 units = 1 m = 60 mm rock) [V code eGameEntityArmor.cpp:104-112]
+	{volume "body3" {thickness 20}}	; 2026-12-03 owner "Rocks should not be 1000 they need to be the accurate thicknesses": was 1000 (Fix set 126 and 127, earlier today), before that none; not read under the ray cast, the engine uses it only when the trace fails (20 units = 1 m = 60 mm rock) [V code eGameEntityArmor.cpp:104-112]
+	{volume "body4" {thickness 20}}	; 2026-12-03 owner "Rocks should not be 1000 they need to be the accurate thicknesses": was 1000 (Fix set 126 and 127, earlier today), before that none; not read under the ray cast, the engine uses it only when the trace fails (20 units = 1 m = 60 mm rock) [V code eGameEntityArmor.cpp:104-112]
+	{volume "body5" {thickness 20}}	; 2026-12-03 owner "Rocks should not be 1000 they need to be the accurate thicknesses": was 1000 (Fix set 126 and 127, earlier today), before that none; not read under the ray cast, the engine uses it only when the trace fails (20 units = 1 m = 60 mm rock) [V code eGameEntityArmor.cpp:104-112]
+	{volume "body6" {thickness 20}}	; 2026-12-03 owner "Rocks should not be 1000 they need to be the accurate thicknesses": was 1000 (Fix set 126 and 127, earlier today), before that none; not read under the ray cast, the engine uses it only when the trace fails (20 units = 1 m = 60 mm rock) [V code eGameEntityArmor.cpp:104-112]
+	{volume "part4_1" {thickness 20}}	; 2026-12-03 owner "Rocks should not be 1000 they need to be the accurate thicknesses": was 1000 (Fix set 126 and 127, earlier today), before that none; not read under the ray cast, the engine uses it only when the trace fails (20 units = 1 m = 60 mm rock) [V code eGameEntityArmor.cpp:104-112]
+	{volume "part5_1" {thickness 20}}	; 2026-12-03 owner "Rocks should not be 1000 they need to be the accurate thicknesses": was 1000 (Fix set 126 and 127, earlier today), before that none; not read under the ray cast, the engine uses it only when the trace fails (20 units = 1 m = 60 mm rock) [V code eGameEntityArmor.cpp:104-112]
 }

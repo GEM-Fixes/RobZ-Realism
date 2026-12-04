@@ -5,8 +5,10 @@
 	{collider "construction"}
 	{obstacleId "nothing"}
 	{props "concrete" "fence"}
+	{volume defaultmaterial "rock"}	; 2026-12-03 owner "Rocks should not be 1000 they need to be the accurate thicknesses": added, was none (props concrete, steelEquivalent 0.07 read); natural stone reads material rock 0.06 (set/material.set) [V code eGameEntityVolumes.cpp:61-71]
+	{armor {setting "body" {ray_cast_thickness} {volumes "rock*"}}}	; 2026-12-03 owner "Rocks should not be 1000 they need to be the accurate thicknesses": added, was none (own figure read, 1000); riverside rock reads the path through it x rock 0.06; catches volume rock7 [V code eGameEntityArmor.cpp:94-115]
 	{Volume "rock7"
-		{thickness 1000}	; 2026-12-03 owner "Fix set 126 and 127": FR: rock, like the other rocks (big_stone.inc own 1000) [E], was none (own, read 0.0)
+		{thickness 20}	; 2026-12-03 owner "Rocks should not be 1000 they need to be the accurate thicknesses": was 1000 (Fix set 126 and 127, earlier today), before that none; not read under the ray cast, the engine uses it only when the trace fails (20 units = 1 m = 60 mm rock) [V code eGameEntityArmor.cpp:104-112]
 		{tags "body"}
 	}
 }

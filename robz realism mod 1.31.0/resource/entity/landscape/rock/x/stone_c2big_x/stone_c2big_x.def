@@ -1,0 +1,13 @@
+; 2026-12-03 owner "Rocks should not be 1000 they need to be the accurate thicknesses": copy of the base game file (Men of War Assault Squad 2 resource paks, same path), it had no mod copy;
+; only the dated lines differ from the base game text
+{game_entity
+	{Extension "stone_c2big_x.mdl"}
+	{volume defaultmaterial "rock"}	; 2026-12-03 owner "Rocks should not be 1000 they need to be the accurate thicknesses": added, was none (no props: engine default material, own none read 0); natural stone reads material rock 0.06 (set/material.set) [V code eGameEntityVolumes.cpp:61-71]
+	{armor {setting "body" {ray_cast_thickness}}}	; 2026-12-03 owner "Rocks should not be 1000 they need to be the accurate thicknesses": added, was none (own none, read 0); stone pieces read the path x rock 0.06; an area with no volumes line covers every volume [V code eGameEntityArmor.h:102-112]
+	{Volume "piece03"
+	}
+	{Volume "sub_piece01"
+	}
+	{Volume "sub_piece02"
+	}
+}

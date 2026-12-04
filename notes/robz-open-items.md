@@ -5659,6 +5659,28 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                     Main session edit, bytes kept, braces balance; not run [T]. Original in
                     E:/arsenal-tmp/wave23/narva/. Test: start Narva, the intro tanks move, no
                     entity error in game.log.
+            RESULT rocks, wave 23 second round (checked 23:23; 24 files: 9 changed, 15 new; CRLF, braces
+                  balance, no apostrophes; volume defaultmaterial keyword seen in the engine,
+                  eGameEntitySerialize.cpp:390-397 [V code]; not run [T]).
+                  Records E:/arsenal-tmp/wave23/rocks.records.md, sheet rocks/sheet.tsv.
+                  - properties/big_stone.inc (new mod copy, 36 base defs include it): volume
+                    defaultmaterial rock and a ray cast body area over rock* and body*; its own
+                    1000 figures are now 20 (read only if a trace fails).
+                  - Readings (mm, path x 60 per metre): rock01-08 1000 -> 19-286; r_side_piece1-7
+                    1000 -> 12-117; stone1-12 500 -> 75-349; stone_af1d-f, stone_c1big, c3big,
+                    c3bigest, c4big 1000 -> 51-231; stone_gr1-7 50 -> 47-177; small breakable
+                    stones 30 concrete -> 23-76; their debris 0 -> 11-47; stone_landslip 1000 / 200
+                    -> 41-659 (support volumes keep own 2: breaking them starts the slide).
+                  - The 1000 the sweepfix job set on rock08, r_side_piece1-7, stone_landslip is gone.
+                  - Left: broken_wall_stones, cobble1, mine_coal boards, mine_cave (man-made, ray
+                    cast already); cobble2, cobble3, stone_af1g, rails have no hit volume;
+                    x/cobble1-3_x debris still reads 0.
+                  - Q-118 (Set 132): cobble debris concrete or rock; mine_cave rock or concrete;
+                    natural rock keeps wear (pierce 10) or not.
+                  - Not checked: torn-off landslip pieces; map paks that include big_stone.inc.
+                  - Tests: rifle and MG stopped by rock01, stone5, a stone_gr edge; 75 mm AP passes
+                    a 1 m edge, not the middle; landslip support still starts the slide; no
+                    Unknown material in game.log.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat

@@ -4,6 +4,6 @@
 	{Extension "rock08.mdl"}
 	(include "/properties/big_stone.inc")
 	{Volume "rock08"
-		{thickness 1000}	; 2026-12-03 owner "Fix set 126 and 127": FR: rock, like the other rocks (big_stone.inc own 1000) [E], was none (own, read 0.0)
+		{thickness 20}	; 2026-12-03 owner "Rocks should not be 1000 they need to be the accurate thicknesses": was 1000 (Fix set 126 and 127, earlier today), before that none; not read under the ray cast, the engine uses it only when the trace fails (20 units = 1 m = 60 mm rock) [V code eGameEntityArmor.cpp:104-112]
 	}
 }
