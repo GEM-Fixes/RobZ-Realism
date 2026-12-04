@@ -5464,6 +5464,28 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   - Set 126 job gunwheels started: gun carriage wheels by wheel type.
                   - Set 127 job sweepfix started: def copies for the out of line base-game objects,
                     wall* class line.
+            RESULT armorview L-22 (tool job, checked 22:34; C:/dev/as64/src/tools, not committed).
+                  - armordata.js took the LAST extension line of a def as the model; a crew.ext line
+                    after the .mdl line lost the model ("No entity named"). Fixed: the .mdl wins.
+                  - armorview: --mod may be the mod root or its resource folder; ray cast areas are
+                    drawn (path x steelEquivalent x 1000, min / typical / max, wear size).
+                  - Tests: armorview 83 checks 0 failed, armorsim PASS (run by the main session).
+                    test-all --changed: other suites fail (breedmove, carddesc, check, fix, gui, ide,
+                    structgen, testplan); the job says they failed before its change; not looked at.
+                  - Consequence: 25 living defs (ba64, m2 / m4 half-tracks, np_m15a1, np_m5, np_t15,
+                    np_t19, np_t48*, np_sdkfz251_*, sdkfz4, type93scout, lcvp) were skipped by the
+                    reader proofs of the barrels and apply jobs. The tyres job rechecks them.
+            RESULT gui, wave 23 second round (22:34): NOT DONE. The GUI was not running and gui_start
+                  is refused without ARSENAL_ALLOW_LAUNCH=1; not worked around. The owner starts it
+                  (node tools/gui/gui.js --port 47811), then the job runs again.
+                  - Ammo crate sizes (E:/arsenal-tmp/wave23/gui/crates/sizes.txt): crate7 0.80 x 1.59
+                    x 0.68 m; closest wreck crate_one_x 0.67 x 1.08 x 0.38 m; crate3_x, crate4_x
+                    about twice the size. trench_box_0N_x wrecks do not exist (tr_box holds trench
+                    wall pieces): that candidate is withdrawn.
+                  - Recon previews: per map preview.dds (lobby, loading), preview_small.dds (list),
+                    minimap.dds, header.dds (not checked in game). 193 map folders; 146 have a
+                    preview, 150 a minimap (would be overwritten). No multi-map batch on the page:
+                    one export per map. Q-113: recon on minimaps too, or menu pictures only.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat
