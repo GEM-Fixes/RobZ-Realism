@@ -1,0 +1,66 @@
+; kblitz_xx: wreck of the living kblitz (entity/-vehicle/tank_medium/kblitz/kblitz.def).
+; Made 2026-12-03 (wave 23, job wreckmodels) (owner: "Aufk adjust the wrecked model with the turret and update its texture to match" / "Same with kugel").
+; Model kblitz_xx.mdl in this folder: own wreck model with the living turret and a burnt turret texture. The kblitz had no wreck before (variantwrecks: no usable model); hull = Pz IV J wreck, turret = the living ball turret.
+; Volume figures: each volume the living def also has takes the six figures the living kblitz def reads now
+; (front/top/left/right/rear/bottom), so a hit on the wreck reads as on the living; wreck-only volumes keep the model figures.
+{game_entity
+	{Extension "kblitz_xx.mdl"}
+	{volume "body1"
+		{tags "body"}
+		{thickness 30	; 2026-12-03 (owner: "Aufk adjust the wrecked model with the turret and update its texture to match" / "Same with kugel"): living kblitz reads 80/0.1/30/20/20/10
+			{front 80}
+			{top 0.1}
+			{right 20}
+			{rear 20}
+			{bottom 10}
+		}
+	}
+	{volume "body2"
+		{tags "body"}
+		{thickness 30	; 2026-12-03 (owner: "Aufk adjust the wrecked model with the turret and update its texture to match" / "Same with kugel"): living kblitz reads 80/12/30/30/10/0.1
+			{front 80}
+			{top 12}
+			{rear 10}
+			{bottom 0.1}
+		}
+	}
+	{volume "engine"
+		{thickness 30	; 2026-12-03 (owner: "Aufk adjust the wrecked model with the turret and update its texture to match" / "Same with kugel"): living kblitz reads 30/20/30/30/30/20
+			{top 20}
+			{bottom 20}
+		}
+	}
+	{volume "part1"	; 2026-12-03 (owner: "Aufk adjust the wrecked model with the turret and update its texture to match" / "Same with kugel"): wreck-only volume, model figures kept
+	}
+	{volume "part3"	; 2026-12-03 (owner: "Aufk adjust the wrecked model with the turret and update its texture to match" / "Same with kugel"): wreck-only volume, model figures kept
+	}
+	{volume "trackleft"
+		{tags "mover track"}
+		{thickness 20	; 2026-12-03 (owner: "Aufk adjust the wrecked model with the turret and update its texture to match" / "Same with kugel"): living kblitz reads 20/20/20/20/20/20
+		}
+	}
+	{volume "trackright"
+		{tags "mover track"}
+		{thickness 20	; 2026-12-03 (owner: "Aufk adjust the wrecked model with the turret and update its texture to match" / "Same with kugel"): living kblitz reads 20/20/20/20/20/20
+		}
+	}
+	{volume "turret"
+		{thickness 20	; 2026-12-03 (owner: "Aufk adjust the wrecked model with the turret and update its texture to match" / "Same with kugel"): living kblitz reads 20/20/20/20/20/20
+		}
+	}
+	{volume "gun_rot"
+		{tags "turret"}
+		{thickness 30	; 2026-12-03 (owner: "Aufk adjust the wrecked model with the turret and update its texture to match" / "Same with kugel"): living kblitz reads 30/30/30/30/30/30
+		}
+	}
+	{volume "gun1"
+		{tags "gun"}
+		{thickness 16	; 2026-12-03 (owner: "Aufk adjust the wrecked model with the turret and update its texture to match" / "Same with kugel"): living kblitz reads 16/16/16/16/16/16
+		}
+	}
+	{volume "gun2"
+		{tags "gun"}
+		{thickness 16	; 2026-12-03 (owner: "Aufk adjust the wrecked model with the turret and update its texture to match" / "Same with kugel"): living kblitz reads 16/16/16/16/16/16
+		}
+	}
+}

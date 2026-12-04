@@ -5626,6 +5626,28 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   - Tests: rifle and MG through barrels, pipes, containers; pz4_dead front stops a
                     light AT gun, side does not; monastery walls stop rifles; no Incorrect
                     thickness lines for the fixed volumes (the F2 helpers still log them).
+            RESULT wreckmodels, wave 23 second round (checked 23:03; 70 new files, 141 deleted; new text
+                  files CRLF, braces balance; pictures seen by the main session; not run [T]).
+                  Records E:/arsenal-tmp/wave23/wreckmodels.records.md, removed files with sha1 in
+                  wreckmodels/removed/, pictures in wreckmodels/img/.
+                  - tank_light/x/pzkpfw38t_aufk_xx/: own wreck model, 38(t) B wreck hull + the living
+                    Aufklaerer turret; volumes wreck part3-5 and wheels + living body, engine,
+                    turret, mantlet, gun, tracks. Old def of that name in pzkpfw38t_b_xx removed.
+                  - tank_medium/x/kblitz_xx/: own wreck model, Pz IV J wreck hull (skirts bone out) +
+                    living ball turret and guns; turret height on the ring inferred [I].
+                  - Burnt turret sheets made from the living sheets by a colour fit taken from the
+                    game living-to-wreck sheet pairs (DXT1 with mips). Hull uses the existing burnt
+                    sheets by path.
+                  - Figures = living readings: aufk gun 10, kblitz gun1 / gun2 16 [E].
+                  - 125.1 done ("125.1 delete"): sturmpz1_x, sturmpz1_xx, t-38_x, t-38_xx removed
+                    (140 files); nothing in the mod or base game names them. Possibly unused now:
+                    interface structure t-38, unit icons, t-38_bp/_sp, spanzer1_sp textures.
+                  - 125.2 NOT done: map/multi/5v5_narva/01.mi names both t-38 in trigger
+                    introcharge (mids 238 line 47174, mids 392 line 47415) and in crew Links, Tags,
+                    Inventory, Brain blocks. Q-117 (Set 131): rename both to a living tank, or
+                    remove all ten places and the two crews. 01.mi has LF line ends.
+                  - Tests: kill an Aufklaerer and a Kugelblitz: own turret on the wreck, burnt, no
+                    pink; ball flush on the deck; no SetSkeleton, volume or mesh errors.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat

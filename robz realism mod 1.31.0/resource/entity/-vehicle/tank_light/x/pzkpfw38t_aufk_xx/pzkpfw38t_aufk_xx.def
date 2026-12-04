@@ -1,0 +1,69 @@
+; pzkpfw38t_aufk_xx: wreck of the living pzkpfw38t_aufk (entity/-vehicle/tank_light/pzkpfw38t_aufk/pzkpfw38t_aufk.def).
+; Made 2026-12-03 (wave 23, job wreckmodels) (owner: "Aufk adjust the wrecked model with the turret and update its texture to match" / "Same with kugel").
+; Model pz38t_aufk_xx.mdl in this folder: own wreck model with the living turret and a burnt turret texture. Replaces the def of the same name made earlier today in tank_light/x/pzkpfw38t_b_xx (that one borrowed the 38(t) B wreck with the B turret).
+; Volume figures: each volume the living def also has takes the six figures the living pzkpfw38t_aufk def reads now
+; (front/top/left/right/rear/bottom), so a hit on the wreck reads as on the living; wreck-only volumes keep the model figures.
+{game_entity
+	{Extension "pz38t_aufk_xx.mdl"}
+	{volume "part3"	; 2026-12-03 (owner: "Aufk adjust the wrecked model with the turret and update its texture to match" / "Same with kugel"): wreck-only volume, model figures kept
+	}
+	{volume "part4"	; 2026-12-03 (owner: "Aufk adjust the wrecked model with the turret and update its texture to match" / "Same with kugel"): wreck-only volume, model figures kept
+	}
+	{volume "part5"	; 2026-12-03 (owner: "Aufk adjust the wrecked model with the turret and update its texture to match" / "Same with kugel"): wreck-only volume, model figures kept
+	}
+	{volume "wheelr4"	; 2026-12-03 (owner: "Aufk adjust the wrecked model with the turret and update its texture to match" / "Same with kugel"): wreck-only volume, model figures kept
+	}
+	{volume "wheelr2"	; 2026-12-03 (owner: "Aufk adjust the wrecked model with the turret and update its texture to match" / "Same with kugel"): wreck-only volume, model figures kept
+	}
+	{volume "wheell2"	; 2026-12-03 (owner: "Aufk adjust the wrecked model with the turret and update its texture to match" / "Same with kugel"): wreck-only volume, model figures kept
+	}
+	{volume "body1"
+		{tags "body"}
+		{thickness 30	; 2026-12-03 (owner: "Aufk adjust the wrecked model with the turret and update its texture to match" / "Same with kugel"): living pzkpfw38t_aufk reads 50/8/30/30/15/8
+			{front 50}
+			{top 8}
+			{rear 15}
+			{bottom 8}
+		}
+	}
+	{volume "body2"
+		{tags "body"}
+		{thickness 15	; 2026-12-03 (owner: "Aufk adjust the wrecked model with the turret and update its texture to match" / "Same with kugel"): living pzkpfw38t_aufk reads 50/12/15/15/8/8
+			{front 50}
+			{top 12}
+			{rear 8}
+			{bottom 8}
+		}
+	}
+	{volume "engine"
+		{thickness 15	; 2026-12-03 (owner: "Aufk adjust the wrecked model with the turret and update its texture to match" / "Same with kugel"): living pzkpfw38t_aufk reads 8/10/15/15/15/10
+			{front 8}
+			{top 10}
+			{bottom 10}
+		}
+	}
+	{volume "turret"
+		{thickness 8	; 2026-12-03 (owner: "Aufk adjust the wrecked model with the turret and update its texture to match" / "Same with kugel"): living pzkpfw38t_aufk reads 30/8/8/8/8/8
+			{front 30}
+		}
+	}
+	{volume "mantlet"
+		{thickness 30	; 2026-12-03 (owner: "Aufk adjust the wrecked model with the turret and update its texture to match" / "Same with kugel"): living pzkpfw38t_aufk reads 30/30/30/30/30/30
+		}
+	}
+	{volume "gun"
+		{tags "no_target"}
+		{thickness 10	; 2026-12-03 (owner: "Aufk adjust the wrecked model with the turret and update its texture to match" / "Same with kugel"): living pzkpfw38t_aufk reads 10/10/10/10/10/10
+		}
+	}
+	{volume "trackleft"
+		{tags "mover track"}
+		{thickness 15	; 2026-12-03 (owner: "Aufk adjust the wrecked model with the turret and update its texture to match" / "Same with kugel"): living pzkpfw38t_aufk reads 15/15/15/15/15/15
+		}
+	}
+	{volume "trackright"
+		{tags "mover track"}
+		{thickness 15	; 2026-12-03 (owner: "Aufk adjust the wrecked model with the turret and update its texture to match" / "Same with kugel"): living pzkpfw38t_aufk reads 15/15/15/15/15/15
+		}
+	}
+}
