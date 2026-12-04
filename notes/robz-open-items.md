@@ -5528,6 +5528,13 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                     to disc 4; type_89 0.5 against 155gpf 6 (same model); type4_200mm, Type 91,
                     Type 96 low confidence.
                   - Test: gun tyre about 10 rifle hits; sFH 18 wheel unharmed by rifles past 70 m.
+            N-94  OWNER 22:52 2026-12-03, Set 129: "129.1 What would be more realisitic for bullet penetration
+                  and blast handling"; "129.2 the model is just a stand in"; "129.3 likely true".
+                  - 129.1 answered: solid rubber (Pak 38, Pak 40) and sponge filled GK tyres cannot go
+                    flat, so disc 4 is closer than pneumatic 0.5 for bullets and for blast. Not
+                    changed yet: waits for the owner go-ahead (about 27 defs, one line each).
+                  - 129.2: type_89 keeps 0.5 [M]; the shared 155 GPF model is a stand in. Closed.
+                  - 129.3: Type 91, Type 96, type4_200mm stay as set. Closed.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat
