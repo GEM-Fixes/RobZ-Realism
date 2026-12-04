@@ -6250,6 +6250,27 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   driving wrecks what is in its way from 5 km/h (guns up to its own weight class,
                   cars, trucks, bikes), more part damage between vehicles of like weight, the
                   striker pays too. NOTHING WRITTEN: waits for the owner yes (describe first, N-118).
+            N-121 OWNER 01:56 2026-12-04 on Set 144 (harder collision rule): "Is that realistic, do some
+                  deep research on this topic". Research started in four parts (tanks over guns, tanks
+                  over vehicles, tank against tank, wheeled collisions and fire); notes and report go
+                  to C:/dev/as64/src/plan/reports/collision. Set 144 stays unbuilt until the report
+                  and the owner answer.
+                  MOBILITY light and heavy tanks DONE (E:/arsenal-tmp/wave23/mob/mob_light_heavy.tsv):
+                  132 defs, 81 vehicles; off-road [H] 51, [H1] 50, [E] 20, blank 11; no off-road for
+                  ZiS-30, Goliath, LVT-4, Toldi I and II, Nimrod, Chi-Ri, Ho-Ri. Doubts: M26 off-road
+                  18.5 or 8.4, L3/35 14 or 26, SU-152 19 or 30. All four mobility lookups are now in;
+                  next is the one profile plan (width, off-road, slope).
+                  SPEED FINAL INPUT DONE, preview only (E:/arsenal-tmp/wave23/speed/final): 474 rows,
+                  form all: 446 planned, 16 base-only, 12 need hand edits (6 bikes, 3 Churchills,
+                  gmc_fuel, horch, universal); 459 go up, 9 down, 6 same; tags [H] 303, [H1] 118, [E]
+                  53. The 19 base-only defs have figures now (sdkfz232 85, dodge 89, gaz67 90, kubel
+                  80, universal 48, black_prince 17.7, centurion 34.6, is3 37, bishop 24 ...). Under
+                  the governor rule the job also set sturmtiger 40 to 37.5 and zsu37 45 to 30 (its
+                  reading; owner may overrule). Not switched: Tiger II 41.5, Cromwell, M3 Stuart 58.
+                  hand-edits.md lists the shared lines (moto.inc, churchill_mk_vii.inc), 13
+                  multiplayer block lines, 15 defs with a top gear below 1. WRITE waits for the
+                  obstacle job to be committed (same def files). Flat tyre finding: a flat caps at
+                  0.45 x max, so the big rises make a flat Willys reverse at 47 km/h: to settle.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat
