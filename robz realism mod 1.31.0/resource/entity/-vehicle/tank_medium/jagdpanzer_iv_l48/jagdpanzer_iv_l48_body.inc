@@ -1,6 +1,6 @@
 (include "/properties/robz/volumes.inc")
 (include "/properties/tank.ext")
-(include "/properties/selection/vehicle.inc"  scale(1.2))
+(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l3w3.ebm") sx(0.3095) sy(0.569) ox(2))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): line shared by jagdpanzer_iv_l48_ss jagdpanzer_iv_l48, hull 5.90 x 2.87 m [I] from the model, box 7.17 x 3.90 m, class l3w3, centre 0.10 m fore; was (include "/properties/selection/vehicle.inc" scale(1.2))
 {props "medium" "-turret" "vision_vehicle_high" "muzzle_medium_sides"}
 
 {extender "enumerator"}

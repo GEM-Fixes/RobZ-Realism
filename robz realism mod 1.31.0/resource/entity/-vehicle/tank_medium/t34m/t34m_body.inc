@@ -1,5 +1,5 @@
 (include "/properties/tank.ext")
-(include "/properties/selection/vehicle.inc"  scale(1.2))
+(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l3w3.ebm") sx(0.3079) sy(0.5714) ox(-2.8))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): line shared by t34m_single t34m, hull 5.93 x 2.85 m [I] from the model, box 7.20 x 3.88 m, class l3w3, centre -0.14 m fore; was (include "/properties/selection/vehicle.inc" scale(1.2))
 {props "medium" "mine_exploder" "vision_vehicle_high" "tractor" "heavy tow"}
 {tag "heavy_tow"}
 {extender "enumerator"}

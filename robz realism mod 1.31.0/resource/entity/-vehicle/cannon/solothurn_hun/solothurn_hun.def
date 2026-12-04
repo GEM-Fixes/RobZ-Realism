@@ -46,7 +46,7 @@
 
 	{Extension "20_mm_solothurn_s18_100.mdl"}
 
-	(include "/properties/selection/cannon.inc"  scale(0.7))
+	(include "/properties/selection/robz_selbox_cannon_off.inc" tex("robz_selbox_l1w1.ebm") sx(0.1429) sy(0.1992) ox(6.2))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 1.58 x 0.08 m [I] from the model, box 2.51 x 1.80 m (minimum size), class l1w1, centre 0.31 m fore; was (include "/properties/selection/cannon.inc" scale(0.7))
 
 	{bone "basis"
 		{limits}

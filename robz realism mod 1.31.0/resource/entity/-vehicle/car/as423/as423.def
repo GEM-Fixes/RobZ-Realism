@@ -2,7 +2,7 @@
 {game_entity
 	;© 2011 Zeke Wolff & Ngvede.
 	(include "/properties/car.ext")
-	(include "/properties/selection/vehicle.inc"  scale(1.1))
+	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l3w2.ebm") sx(0.2468) sy(0.5492) ox(-5))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 5.67 x 2.14 m [I] from the model, box 6.92 x 3.11 m, class l3w2, centre -0.25 m fore; was (include "/properties/selection/vehicle.inc" scale(1.1))
 	{props "vehicle" "car" "wheeled" "turret" "with_gun" "turn_over" "explosion_throw_crew" "muzzle_minimum" "vision_vehicle_medium"}
 	{able "emit_passengers_on_enemy"}
 	{PatherId "vehicle.small"}

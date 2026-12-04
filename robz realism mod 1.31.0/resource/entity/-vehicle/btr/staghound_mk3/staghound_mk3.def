@@ -2,7 +2,7 @@
 	(include "/properties/armoredcar.ext")
 	; earlier: 2026-12-03 (owner: "get all the entities done"; "Assume goh is right"): model volume read 0 with no figure; 75 mm gun barrel 25 [G] GoH cromwell4.ext gun thickness(25), same 75 mm gun in a tank; was no line (read 0)
 	{volume "gun" {thickness 26}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 26 = 75mm_mk5 mean wall 36.9 (mv scale, measured) x 0.7 [E], was 25/25/25/25/25/25
-	(include "/properties/selection/vehicle.inc"  scale(1.0))
+	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l3w3.ebm") sx(0.2706) sy(0.4508) ox(-3.6))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 4.52 x 2.42 m [I] from the model, box 5.68 x 3.41 m, class l3w3, centre -0.18 m fore; was (include "/properties/selection/vehicle.inc" scale(1.0))
 	(include "/properties/tank_crew.ext")
 	{props "vehicle" "armored_car" "tank" "turret" "wheeled" "with_gun" "vision_vehicle_low" "muzzle_medium_sides" "switch_mgun"}
 	{targetClass "armoredcar" "ap bullet"}

@@ -122,7 +122,7 @@
 	}
 	;	("tracks_forced")
 	{Extension "karlthor.mdl"}
-	(include "/properties/selection/cannon.inc"  scale(1.2))
+	(include "/properties/selection/robz_selbox_cannon_off.inc" tex("robz_selbox_l4w3.ebm") sx(0.4317) sy(0.9968) ox(1.2))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 10.89 x 4.30 m [I] from the model, box 12.56 x 5.44 m, class l4w3, centre 0.06 m fore; was (include "/properties/selection/cannon.inc" scale(1.2))
 
 	(mod "mp"
 		{brain

@@ -1,6 +1,6 @@
 {game_entity
 	(include "/properties/car.ext")
-	(include "/properties/selection/vehicle.inc"  scale(1.1))
+	(include "/properties/selection/robz_selbox_vehicle.inc" tex("robz_selbox_l4w2.ebm") sx(0.2381) sy(0.5897))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 6.14 x 2.04 m [I] from the model, box 7.43 x 3.00 m, class l4w2; was (include "/properties/selection/vehicle.inc" scale(1.1))
 	{collider "truck"}
 	{props "vehicle" "car" "truck" "wheeled" "vision_vehicle_medium"}
 	("armor_medium" args 1.0)

@@ -1,6 +1,6 @@
 (include "/properties/robz/volumes.inc")
 (include "/properties/armoredcar.ext")
-(include "/properties/selection/vehicle.inc"  scale(1.1))
+(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l4w3.ebm") sx(0.273) sy(0.6937) ox(-2))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): line shared by np_sdkfz8_single np_sdkfz8, hull 7.35 x 2.44 m [I] from the model, box 8.74 x 3.44 m, class l4w3, centre -0.10 m fore; was (include "/properties/selection/vehicle.inc" scale(1.1))
 {props "vehicle" "armored_car" "wheeled_8" "vision_vehicle_medium"}
 {collider "truck"}
 ("armor_medium" args 1.0)

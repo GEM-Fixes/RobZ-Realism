@@ -4,7 +4,7 @@
 	{volume "gun" {thickness 19}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 19 = 37mm_m6 mean wall 27.3 (small scale, measured) x 0.7 [E], was 20/20/20/20/20/20
 	; earlier: 2026-12-03 (owner 110.5: "110.5 yes"); (owner 108.1: "108.1 estimate"): gun2 is the rocket launcher rails on the turret side: thin steel rails, 2 [E] = the launch rail figure in this mod, car/bm13/bm13.def gun 2 [G] bm13_studebaker.def; was 0 (no line)
 	{volume "gun2" {thickness 19}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun2 19 = 37mm_m6 mean wall 27.3 (small scale, measured) x 0.7 [E], was 2/2/2/2/2/2
-	(include "/properties/selection/vehicle.inc"  scale(1.0))
+	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l3w3.ebm") sx(0.2706) sy(0.45) ox(-3.6))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 4.51 x 2.42 m [I] from the model, box 5.67 x 3.41 m, class l3w3, centre -0.18 m fore; was (include "/properties/selection/vehicle.inc" scale(1.0))
 	(include "/properties/tank_crew.ext")
 	{props "vehicle" "armored_car" "tank" "turret" "wheeled" "with_gun" "vision_vehicle_low" "muzzle_minimum" "switch_mgun"}
 	{targetClass "armoredcar" "ap"}

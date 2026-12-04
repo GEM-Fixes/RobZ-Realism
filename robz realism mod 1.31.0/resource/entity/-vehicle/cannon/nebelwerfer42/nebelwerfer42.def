@@ -64,7 +64,7 @@
 
 	{mass 1130}	; 2026-11-29 (owner "set 1130"): real empty weight 1130 kg of the 28/32 cm Nebelwerfer 41; crew 2 and rechargeTime 250 kept (owner "Keep"); was 800
 	{Extension "Nebelwerfer42.mdl"}
-	(include "/properties/selection/cannon.inc"  scale(0.7))
+	(include "/properties/selection/robz_selbox_cannon_off.inc" tex("robz_selbox_l2w2.ebm") sx(0.227) sy(0.3349) ox(-20.8))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 3.17 x 1.91 m [I] from the model, box 4.22 x 2.86 m, class l2w2, centre -1.04 m fore; was (include "/properties/selection/cannon.inc" scale(0.7))
 
 	{extender "cannon"
 		{animation

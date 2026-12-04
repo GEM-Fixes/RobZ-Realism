@@ -4,7 +4,7 @@
 {armor {setting "wheel" {thickness 2}}}
 ; 2026-11-30 armour split ("Then keep working on the armor updates"): body and engine area (moto.ext setting "body", volumes body* engine*) was 1 (vanilla moto.ext:160), now 1.5 = [G] Gates of Hell moto.ext:101 moto_thickness body(1.5) engine(1.5), read by bmw_r71 and m72 (the same family as this BMW R12 sidecar model, which every def here uses)
 {armor {setting "body" {thickness 1.5}}}
-(include "/properties/selection/vehicle.inc"  scale(0.7))
+(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l2w2.ebm") sx(0.1992) sy(0.2754) ox(-2.4))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): line shared by hd m72 r12_34 r12_ger2 r12 type97, hull 2.47 x 1.58 m [I] from the model, box 3.47 x 2.51 m, class l2w2, centre -0.12 m fore; was (include "/properties/selection/vehicle.inc" scale(0.7))
 {props "explosion_throw_crew" "turn_over" "vision_vehicle_low"}
 {patherId "moto"}
 

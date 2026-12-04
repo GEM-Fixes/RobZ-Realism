@@ -1,6 +1,6 @@
 (include "/properties/robz/volumes.inc")
 (include "/properties/tank.ext")
-(include "/properties/selection/vehicle.inc"  scale(1.2))
+(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l3w3.ebm") sx(0.3119) sy(0.5317) ox(-2.4))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): line shared by pz3_m_ss pz3_m, hull 5.46 x 2.90 m [I] from the model, box 6.70 x 3.93 m, class l3w3, centre -0.12 m fore; was (include "/properties/selection/vehicle.inc" scale(1.2))
 {props "medium" "turret_rotator" "vision_vehicle_high" "muzzle_small"}
 
 {extender "enumerator"

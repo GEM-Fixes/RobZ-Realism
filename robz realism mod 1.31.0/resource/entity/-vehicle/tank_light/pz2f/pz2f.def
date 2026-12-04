@@ -1,6 +1,6 @@
 {game_entity
 	(include "/properties/tank.ext")
-	(include "/properties/selection/vehicle.inc"  scale(1.2))
+	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l3w3.ebm") sx(0.2563) sy(0.4611) ox(-1))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 4.64 x 2.25 m [I] from the model, box 5.81 x 3.23 m, class l3w3, centre -0.05 m fore; was (include "/properties/selection/vehicle.inc" scale(1.2))
 	{collider "tank.light"}
 	{props "light" "turret_rotator" "zenite" "vision_vehicle_medium" "muzzle_zenite"}
 	{targetClass "light_tank"}

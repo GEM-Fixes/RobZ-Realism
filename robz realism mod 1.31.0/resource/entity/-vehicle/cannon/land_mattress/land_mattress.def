@@ -100,7 +100,7 @@
 
 	{mass 1200}
 	{Extension "land_mattress.mdl"}
-	(include "/properties/selection/cannon.inc"  scale(0.7))
+	(include "/properties/selection/robz_selbox_cannon_off.inc" tex("robz_selbox_l2w2.ebm") sx(0.2262) sy(0.3786) ox(-15.8))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 3.68 x 1.90 m [I] from the model, box 4.77 x 2.85 m, class l2w2, centre -0.79 m fore; was (include "/properties/selection/cannon.inc" scale(0.7))
 
 	{extender "cannon"
 		{animation

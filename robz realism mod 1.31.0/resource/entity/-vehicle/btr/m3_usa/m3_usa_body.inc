@@ -1,6 +1,6 @@
 (include "/properties/robz/volumes.inc")
 (include "/properties/armoredcar.ext")
-(include "/properties/selection/vehicle.inc"  scale(1.0))
+(include "/properties/selection/robz_selbox_vehicle.inc" tex("robz_selbox_l3w2.ebm") sx(0.2365) sy(0.5317))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): line shared by m3_usa_single m3_usa, hull 5.46 x 2.02 m [I] from the model, box 6.70 x 2.98 m, class l3w2; was (include "/properties/selection/vehicle.inc" scale(1.0))
 {Extension "m3.mdl"}
 {extension "crew.ext"}
 {props "vehicle" "armored_car" "tank" "turret" "wheeled_6" "explosion_throw_crew" "vision_vehicle_medium" "switch_mgun"}

@@ -112,7 +112,7 @@
 	}
 	{mass 1800}
 	{Extension "pdr25.mdl"}
-	(include "/properties/selection/cannon.inc"  scale(0.7))
+	(include "/properties/selection/robz_selbox_cannon_off.inc" tex("robz_selbox_l3w2.ebm") sx(0.246) sy(0.4571) ox(-25.4))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 4.59 x 2.13 m [I] from the model, box 5.76 x 3.10 m, class l3w2, centre -1.27 m fore; was (include "/properties/selection/cannon.inc" scale(0.7))
 	{bone "turret"
 		{limits}
 	}

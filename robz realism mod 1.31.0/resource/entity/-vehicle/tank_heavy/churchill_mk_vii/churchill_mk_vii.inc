@@ -1,6 +1,6 @@
 ;{game_entity
 (include "/properties/tank.ext")
-(include "/properties/selection/vehicle.inc"  scale(1.2))
+(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l4w3.ebm") sx(0.3405) sy(0.673) ox(-4))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): line shared by churchill_mk_ix churchill_mk_v_cs churchill_mk_vii, hull 7.11 x 3.23 m [I] from the model, box 8.48 x 4.29 m, class l4w3, centre -0.20 m fore; was (include "/properties/selection/vehicle.inc" scale(1.2))
 {collider "tank.heavy"}
 {props "heavy" "turret_rotator" "vision_vehicle_maximum" "muzzle_medium"}
 

@@ -1,6 +1,6 @@
 (include "/properties/cannon.ext")
 {Extension "Flak36a.mdl"}
-(include "/properties/selection/cannon.inc"  scale(0.7))
+(include "/properties/selection/robz_selbox_cannon.inc" tex("robz_selbox_l3w3.ebm") sx(0.5262) sy(0.527))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): line shared by flak36a_fin flak36a, hull 5.41 x 5.40 m [I] from the model, box 6.64 x 6.63 m, class l3w3; was (include "/properties/selection/cannon.inc" scale(0.7))
 {props "vehicle" "cannon" "wheeled" "vision_cannon_high" "muzzle_large" "gun_mode_change"}
 {PatherID "cannon.large"}
 {collider "cannon_heavy"}

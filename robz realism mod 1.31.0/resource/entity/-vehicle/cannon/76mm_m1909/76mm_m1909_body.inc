@@ -71,7 +71,7 @@
 ; earlier: 2026-12-03 ("get all the entities done"): wooden spoked wheels with steel tyres 10 mm, [G] vehicle.ext solid_wheel 10 (the figure Gates of Hell gives such wheels; flag); was 14 (class armor_medium w 14, no source)
 {armor {setting "wheel" {thickness 1}}}	; 2026-12-03 (owner: "Fix set 126 and 127", Set 126 gun wheels by type): steel-rimmed wooden spoked wheel 1 [E]: mostly gaps, wood behind the rim; the volume reads steel, so 1 mm steel = about 65 mm wood (wood steel equivalent 0.015); [I] 76 mm mountain gun M1909 wooden spoked wheels with steel tyres (the old line says so); was 10
 {Extension "76mm_m1909.mdl"}
-(include "/properties/selection/cannon.inc"  scale(0.7))
+(include "/properties/selection/robz_selbox_cannon_off.inc" tex("robz_selbox_l3w1.ebm") sx(0.173) sy(0.4024) ox(-29))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): line shared by 76mm_m1909_bul 76mm_m1909, hull 3.95 x 1.28 m [I] from the model, box 5.07 x 2.18 m, class l3w1, centre -1.45 m fore; was (include "/properties/selection/cannon.inc" scale(0.7))
 {bone "basis"
 	{limits}
 }

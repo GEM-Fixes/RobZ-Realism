@@ -85,7 +85,7 @@
 			{vision "cannon_main"}
 		}
 	}
-	(include "/properties/selection/cannon.inc"  scale(0.7))
+	(include "/properties/selection/robz_selbox_cannon_off.inc" tex("robz_selbox_l2w2.ebm") sx(0.2071) sy(0.304) ox(4.2))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 2.81 x 1.68 m [I] from the model, box 3.83 x 2.61 m, class l2w2, centre 0.21 m fore; was (include "/properties/selection/cannon.inc" scale(0.7))
 	(mod "mp"
 		{brain
 			{properties

@@ -105,7 +105,7 @@
 	{volume "standl" {thickness 7}}	; 2026-12-03 ("get all the entities done, dont stop"; owner 93.2: "old carriage"): trail or stand standl 7, the old carriage figure; was 0 (no area, no own figure)
 	{volume "standr" {thickness 7}}	; 2026-12-03 ("get all the entities done, dont stop"; owner 93.2: "old carriage"): trail or stand standr 7, the old carriage figure; was 0 (no area, no own figure)
 	{Extension "obice210.mdl"}
-	(include "/properties/selection/cannon.inc"  scale(0.7))
+	(include "/properties/selection/robz_selbox_cannon_off.inc" tex("robz_selbox_l4w3.ebm") sx(0.5754) sy(0.6302) ox(-24.4))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 6.61 x 5.97 m [I] from the model, box 7.94 x 7.25 m, class l4w3, centre -1.22 m fore; was (include "/properties/selection/cannon.inc" scale(0.7))
 	(mod "mp"
 		{brain
 			{properties

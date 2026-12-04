@@ -2,7 +2,7 @@
 (include "/properties/robz/captured.inc")
 {game_entity
 	(include "/properties/tank.ext")
-	(include "/properties/selection/vehicle.inc" scale(1.2))
+	(include "/properties/selection/robz_selbox_vehicle.inc" tex("robz_selbox_l3w2.ebm") sx(0.2516) sy(0.4857))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 4.93 x 2.19 m [I] from the model, box 6.12 x 3.17 m, class l3w2; was (include "/properties/selection/vehicle.inc" scale(1.2))
 	{collider "tank.light"}
 	{props "light" "-turret" "opened" "vision_vehicle_medium" "muzzle_medium_sides"}
 	;{targetClass "light_tank"}

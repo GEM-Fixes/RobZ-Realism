@@ -58,7 +58,7 @@
 	}
 	{mass 400}
 	{Extension "75mm_leig18.mdl"}
-	(include "/properties/selection/cannon.inc"  scale(0.7))
+	(include "/properties/selection/robz_selbox_cannon_off.inc" tex("robz_selbox_l2w2.ebm") sx(0.2286) sy(0.3063) ox(-15.4))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 2.83 x 1.93 m [I] from the model, box 3.86 x 2.88 m, class l2w2, centre -0.77 m fore; was (include "/properties/selection/cannon.inc" scale(0.7))
 	{bone "basis"
 		{limits}
 		{speed 0.0007}
