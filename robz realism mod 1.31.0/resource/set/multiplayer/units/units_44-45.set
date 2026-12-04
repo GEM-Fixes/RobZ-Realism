@@ -1,4 +1,5 @@
 ;SDL
+; 2026-12-04 owner: "batch split up all the ger from ger_ss buys into their own groups and folders" - include of ger_ss/squads_44.set added before ger_ss/vehicles_44.set
 
 {units
 	(include "soldiers.set")
@@ -14,6 +15,8 @@
 
 	(include "/set/multiplayer/units/ger/squads_44.set")
 	(include "/set/multiplayer/units/ger/vehicles_44.set")
+	; 2026-12-04 owner: "batch split up all the ger from ger_ss buys into their own groups and folders" - SS squads now in their own file, read here so each side keeps its order
+	(include "/set/multiplayer/units/ger_ss/squads_44.set")
 	(include "/set/multiplayer/units/ger_ss/vehicles_44.set")
 	(include "/set/multiplayer/units/ger2/squads.set")
 	(include "/set/multiplayer/units/ger2/vehicles_all.set")

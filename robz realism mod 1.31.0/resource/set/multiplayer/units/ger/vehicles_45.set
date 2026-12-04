@@ -1,3 +1,8 @@
+;==============================================================================================================
+; ger/vehicles_45.set - buy cards of the side ger - Germany, Wehrmacht - vehicles and heroes
+; 2026-12-04 owner: "batch split up all the ger from ger_ss buys into their own groups and folders"
+;           Commented cards written with s(ger) moved in from ger_ss/vehicles_45.set; nothing active changed.
+;==============================================================================================================
 ; ported from Robz realism mod 1.28.6 (year presets)
 ;----- Germany -----
 
@@ -145,6 +150,13 @@
 ("unit_vehicle_members_sided" side(ger) name(veteran_panther_hero) vehicle1(pz5g_veteran) member1(vet_tankman:4) member2(vet_tankman2:1) charge(1200) tags(hero 45) group(h11) button(hero) level(1) cost(16.0) fore(-0.5))
 ("unit_vehicle_members_sided" side(ger) name(sturmtiger_hero) vehicle1(sturmtiger) member1(tankman:3) member2(tankman2:1) charge(1000) tags(hero 45) group(h12) button(hero) level(1) cost(16.0) fore(-0.5))
 ("unit_vehicle_members_sided" side(ger) name(tiger_ii_ace_hero) vehicle1(pz6bh_ace) member1(elite_tankman:4) member2(elite_tankman2:1) charge(1500) tags(hero 44) group(h13) button(hero) level(1) cost(20.0) fore(-0.5))
+; 2026-12-04 moved here from ger_ss/vehicles_45.set - commented cards written with s(ger), owner: "batch split up all the ger from ger_ss buys into their own groups and folders"
+;{"panzerfaust_squad_hero(ger)"     ("i2" c(120)			t(all hero 42 43 44 45) s(ger) n1(bazooker3:2) n2(rifle:4) g(h1) b(hero)) {level 1} {cost 1.0} {fore -0.5}}
+;{"brandenburger_hero(ger)"        ("i3" c(240)			t(all hero 43 44 45) s(ger) n1(elite4:3) n2(elite5:4) n3(elite6:1) g(h2) b(hero)) {level 1} {cost 2.0} {fore -0.5}}
+;{"fallschirmjager_hero(ger)"        ("v4" c(360) c1(sdkfz251_1) 	t(all hero 42 43 44 45) s(ger) n1(elite:5) n2(elite2:2) n3(elite3:2) n4(elite_at:1) g(h2) b(hero)) {level 1} {cost 3.0} {fore -0.5}}
+;{"marder_iii_ausf_m_hero(ger)"     ("v1" c(360) c1(marder_3h)		t(all hero 42 43) s(ger) n1(tankman:3) n2(tankman2:1) g(h2) b(hero)) {level 1} {cost 3.0} {fore -0.5}}
+;{"radio_operator_hero(ger)"        ("i2" c(480)			t(all hero) s(ger) n1(radioman:1) n2(smg:2) g(h7) b(hero)) {level 1} {cost 4.0} {fore -0.5}}
+;{"stuh_42_hero(ger)"	    ("v1" c(600) c1(stuh42) 		t(all hero 43 44 45) s(ger) n1(tankman:4) n2(tankman2:1) g(h9) b(hero)) {level 1} {cost 5.0} {fore -0.5}}
 
 ; 2026-11-29 audit F4: set-up entry only (no card) for the half-track of mechanized_20mm_flak_38_hero(ger_ss); figures of the sdkfz251_1 card in ger/vehicles_43.set
 {"sdkfz251_1"            ("extra" t() sc(150) cw(0) cp(0))}	; twin sdkfz251_1 card (ger/vehicles_43.set:14)

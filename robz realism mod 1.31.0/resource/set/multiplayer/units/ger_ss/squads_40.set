@@ -1,0 +1,23 @@
+;==============================================================================================================
+; ger_ss/squads_40.set
+; Holds   : infantry buy cards - squads, then single soldiers - of ONE side only
+; Side    : ger_ss - Germany, Waffen-SS
+; Year    : 1940
+; Read by : no unit list includes the 1940 squad file at present - units_41.set to units_45.set start at 1941
+; Layout  : one comment header per group - squads by type and veterancy, single soldiers by weapon;
+;           card order below = order in the buy menu, keep it when adding cards
+; 2026-12-04 owner: "batch split up all the ger from ger_ss buys into their own groups and folders"
+;           Cards moved here byte for byte from ger/squads_40.set, same order as before.
+;           Card lines, group, button, tags, cost, members and names are unchanged; headers only.
+;==============================================================================================================
+; ported from Robz realism mod 1.28.6 (year presets)
+
+;°°°Single Soldiers°°°
+
+;------------------------------flamer, sniper and officer || vet2/3/4----------------------------------------------
+
+;{price {rule single} {members 70} {mult 1.5} {cost 105}}
+("squad_1" side(ger_ss) name(snipers) member1(sniper:1) charge(150) tags(all sniper inf_only 39 40 41 42 43 44 45) group(soldier_9) button(squad2) level(1) cost(81) fore(0))
+
+;{price {rule single} {members 0.25} {mult 1.15} {cost 0}}
+("squad_1" side(ger_ss) name(officers) member1(oficer:1) charge(150) tags(all officer inf_only 39 40 41 42 43 44 45) group(soldier_10) button(squad2) level(1) cost(0) fore(0))

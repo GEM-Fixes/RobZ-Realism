@@ -1,3 +1,8 @@
+;==============================================================================================================
+; ger2/vehicles_all.set - buy cards of the side ger2 - Germany 2 - vehicles and heroes
+; 2026-12-04 owner: "batch split up all the ger from ger_ss buys into their own groups and folders"
+;           1 commented card of the side ger moved to ger/vehicles_44.set; nothing active changed.
+;==============================================================================================================
 ;----- Germany 2 -----
 
 
@@ -94,8 +99,7 @@
 ;   Button 5
 
 ("unit_tank_info_commander_first" side(ger2) name(stug3g_ger2) vehicle1(stug3g_vet) crew1(3) crew2(1) charge(10) tags(medium all 43 44 45) group(f2) button(v5) level(1) cost(750) fore(-94.0))	;950sec  ;vetted
-;{"stug3f_8"         ("v" c(10) t(medium 44) 	s(ger) n1(3) n2(1) g(f5) sc(500) b(v5) cw(0) cp(15)) {level 1} {cost 500} {fore -82.0}} 	;830sec
-
+; 2026-12-04 commented German card stug3f_8 written with s(ger) moved to ger/vehicles_44.set, owner: "batch split up all the ger from ger_ss buys into their own groups and folders"
 ("unit_tank" side(ger2) name(hetzer_ger2) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(10) tags(all 44 45 medium) group(f1) button(v5) score(750) weight(0) points(15) level(1) cost(750) fore(-83.0))	;870sec ;vetted
 
 

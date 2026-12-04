@@ -1,3 +1,8 @@
+;==============================================================================================================
+; ger_ss/vehicles_45.set - buy cards of the side ger_ss - Germany, Waffen-SS - vehicles and heroes
+; 2026-12-04 owner: "batch split up all the ger from ger_ss buys into their own groups and folders"
+;           6 commented cards of the side ger moved to ger/vehicles_45.set; nothing active changed.
+;==============================================================================================================
 ; ported from Robz realism mod 1.28.6 (year presets)
 ;----- Germany -----
 
@@ -128,17 +133,13 @@
 ;{price {rule hero_squad} {paid "sp"} {cost 2} {members 184.16}}
 ("squad_8" side(ger_ss) name(ss_grenadiers_with_grosse_panzergranate_61_hero) member1(grenadier_sl:1) member2(grenadier_sl_asst:1) member3(grenadier_stg:1) member4(grenadier_rifle_grenadier:1) member5(grenadier_sa:1) member6(grenadier_pzfst:2) member7(grenadier_mg:1) member8(grenadier_mg_asst:1) charge(90) tags(all hero 44 45) group(h1) button(hero) level(1) cost(2) fore(-0.5))
 
-;{"panzerfaust_squad_hero(ger)"     ("i2" c(120)			t(all hero 42 43 44 45) s(ger) n1(bazooker3:2) n2(rifle:4) g(h1) b(hero)) {level 1} {cost 1.0} {fore -0.5}}
+; 2026-12-04 commented German card panzerfaust_squad_hero(ger) written with s(ger) moved to ger/vehicles_45.set, owner: "batch split up all the ger from ger_ss buys into their own groups and folders"
 ("unit_vehicle_members_sided" side(ger_ss) name(sdkfz_251_16_flammpanzerwagen_hero) vehicle1(np_sdkfz251_16) member1(vehicle_supporter:5) member2(tankman2:0) charge(120) tags(all hero 43 44 45) group(h2) button(hero) level(1) cost(2.0) fore(-0.5))
 ("unit_vehicle_pair_sided" side(ger_ss) name(mechanized_20mm_flak_38_hero) vehicle1(sdkfz251_1) vehicle2(2cm_flak38) member1(vehicle_supporter:4) member2(vehicle_supporter:0) charge(120) tags(all hero 41 42 43 44 45) group(h3) button(hero) level(1) cost(2.0) fore(-0.5))
 
-;{"brandenburger_hero(ger)"        ("i3" c(240)			t(all hero 43 44 45) s(ger) n1(elite4:3) n2(elite5:4) n3(elite6:1) g(h2) b(hero)) {level 1} {cost 2.0} {fore -0.5}}
-;{"fallschirmjager_hero(ger)"        ("v4" c(360) c1(sdkfz251_1) 	t(all hero 42 43 44 45) s(ger) n1(elite:5) n2(elite2:2) n3(elite3:2) n4(elite_at:1) g(h2) b(hero)) {level 1} {cost 3.0} {fore -0.5}}
-;{"marder_iii_ausf_m_hero(ger)"     ("v1" c(360) c1(marder_3h)		t(all hero 42 43) s(ger) n1(tankman:3) n2(tankman2:1) g(h2) b(hero)) {level 1} {cost 3.0} {fore -0.5}}
-
-;{"radio_operator_hero(ger)"        ("i2" c(480)			t(all hero) s(ger) n1(radioman:1) n2(smg:2) g(h7) b(hero)) {level 1} {cost 4.0} {fore -0.5}}
+; 2026-12-04 commented German cards brandenburger_hero(ger), fallschirmjager_hero(ger), marder_iii_ausf_m_hero(ger), radio_operator_hero(ger) written with s(ger) moved to ger/vehicles_45.set, owner: "batch split up all the ger from ger_ss buys into their own groups and folders"
 ("unit_vehicle_members_sided" side(ger_ss) name(sdkfz_251_1_wurfrahmen_40_stuka_zu_fuss_hero) vehicle1(np_sdkfz251_1w) member1(vehicle_supporter:3) member2(tankman2:0) charge(800) tags(all hero artillery rocket 41 42 43 44 45) group(h8) button(hero) level(1) cost(15.0) fore(-0.5))
-;{"stuh_42_hero(ger)"	    ("v1" c(600) c1(stuh42) 		t(all hero 43 44 45) s(ger) n1(tankman:4) n2(tankman2:1) g(h9) b(hero)) {level 1} {cost 5.0} {fore -0.5}}
+; 2026-12-04 commented German card stuh_42_hero(ger) written with s(ger) moved to ger/vehicles_45.set, owner: "batch split up all the ger from ger_ss buys into their own groups and folders"
 ("unit_two_vehicles_members_sided" side(ger_ss) name(dual_hetzers_hero) vehicle1(hetzer) member1(tankman2:1) member2(tankman:3) charge(650) tags(all hero 44 45) group(h10) button(hero) level(1) cost(10.0) fore(-0.5))
 
 ("unit_vehicles2_members1_sided_2" side(ger_ss) name(mechanized_75mm_pak_40_platoon_hero) vehicle1(np_sdkfz8) vehicle2(pak40) member(vehicle_supporter:2) charge(600) tags(all hero 42 43 44 45) group(h11) button(hero) level(1) cost(10.0) fore(-0.5))

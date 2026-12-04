@@ -6227,6 +6227,21 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   tractors 1.00). Doubts are in each records file (percent or degrees in one source,
                   US off-road speeds from one database). Light and heavy tanks still running. The
                   profile plan (width, off-road, slope as one set) follows when all four are in.
+            N-119 RESULT 01:53 2026-12-04, owner: "batch split up all the ger from ger_ss buys into their
+                  own groups and folders". DONE in the files, checked (no side(ger_ss) card left in
+                  ger/squads_40..44.set, no side(ger) card in the new files, CRLF, proof 40 of 40),
+                  NOT RUN IN THE GAME [T]. 116 SS squad and single soldier cards moved byte for byte
+                  into new set/multiplayer/units/ger_ss/squads_40..44.set (2, 22, 26, 27, 39 cards);
+                  units_41, 42, 43, 44-45 and 45 include the new file before ger_ss/vehicles. 13 old
+                  commented s(ger) lines moved out of ger_ss/vehicles_43 and 45 and
+                  ger2/vehicles_all into the German files. No price, group, button, tag or name
+                  changed; order per side unchanged. Records E:/arsenal-tmp/wave23/ssplit.records.md.
+                  OPEN: group names (squad_3, soldier_1 ...) are the same on both sides; cooldowns are
+                  kept per player in the engine, so renaming changes nothing in play: owner to say if
+                  wanted anyway. squads_40 / vehicles_40 files are read by no unit list (as before).
+                  Three tank crew breeds under set/breed/mp/ger use the skin ger_ss_tankman with
+                  nation ger2 (listed only). TEST: Germany shows no SS infantry card, ger_ss shows all
+                  of them in the old order, game.log has no include error.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat
