@@ -220,7 +220,9 @@
 		}
 	}
 
-	{"flesh"		{physics {friction 1.0} {restitution 0.1}}}
+	{"flesh"		{physics {friction 1.0} {restitution 0.1}}
+		{steelEquivalent 0.001}	; 2026-12-03 owner: "drop flesh to 1mm": was none (engine default 1.0, 1 m of flesh read 1000 mm by ray cast); now 1 mm per metre [E]
+	}
 	{"sand"
 		{physics {friction 7.0}	{restitution 0.1}}
 		{steelEquivalent 0.03}	; 2026-12-03 owner 101.1 "all", 101.2 "yes": steelEquivalent sand, was none (engine default 1.0, 1 m of sandbags read 1000 mm); sandbags and dry fill 0.012-0.047 (wave21 materials.records.md section 4 [H] S1 S2 S3, [E] weighting there)

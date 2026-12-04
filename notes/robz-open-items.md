@@ -5486,6 +5486,24 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                     minimap.dds, header.dds (not checked in game). 193 map folders; 146 have a
                     preview, 150 a minimap (would be overwritten). No multi-map batch on the page:
                     one export per map. Q-113: recon on minimaps too, or menu pictures only.
+            RESULT static3, wave 23 second round (checked 22:40; 11 files, CRLF; committed and pushed
+                  as 2db3ceeae; not run [T]). Records E:/arsenal-tmp/wave23/static3.records.md.
+                  - 123.1 material.set sand: durability pierce 50, blast 1 [E]. A passing hit wears
+                    2 % of the spot (was: one .50 or 20 mm hit broke it). Reaches only sand volumes
+                    whose armour area sets no durability (the landscape trench_ family today).
+                    construction.inc sandbags keep armor_medium (pierce 350, blast 15, calibre 12).
+                  - 123.2 a_house_301add: 301add_w1, 301add_w2 copied, ground: 29-174 -> 8.4-49.6 mm.
+                  - 123.3: belgian_gate_x own 10 [E] (was 13.8-187 ray cast); corps1 body 405.8 -> 3
+                    [E]; bunker_win_02 shutter 50 -> 15 [E]; budda_1, budda_2, budda_head material
+                    rock (232 -> 199 mm at most); hr3r_c01 entr0 / entr1 own 100 -> 1; hr3r_tube
+                    copied, roof volumes 85-215 -> 1, chimney 34.3 kept.
+                  - Q-114 (Set 128): construction class sandbags on the sand rate, yes or no.
+            N-93  OWNER 22:40 2026-12-03: "gui is up"; "Minimaps need to be updated too, but not recon. Just
+                  match the vanilla ones style via the gui"; "drop flesh to 1mm".
+                  - GUI job resumed: crate pictures; recon style on preview.dds and
+                    preview_small.dds; minimap.dds in the base game minimap style; header.dds out.
+                  - material.set flesh: steelEquivalent 0.001 added (was none = engine 1.0, 1000 mm
+                    per metre by ray cast); now 1 mm per metre [E]. Main session edit, not run [T].
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat
