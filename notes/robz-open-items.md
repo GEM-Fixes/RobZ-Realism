@@ -5866,6 +5866,26 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                     churchill_avre 76.2 / 50.8. sdkfz7 and steyr_rso (2 mm) sit on rung 5.
                   - Open: side labels off their axis in many .vol files [I]; open turret thresholds [I];
                     tools repo changes (safetygen, selbox) not committed.
+            RESULT pathsize preview, N-103 (00:47 2026-12-04; mod not written). Tool tools/pathsize (test
+                  36 pass). Records E:/arsenal-tmp/wave23/pathsize.records.md, plan in pathsize/plan and
+                  pathsize/plan-grow225.
+                  - Radius [V code]: metres x 20; capsule around the path leg (ePathCost.cpp:116-125);
+                    two units conflict within radius A + radius B (eEntityRegistry.cpp:20-33,264); also
+                    the stuck search, the end test, door and hook reach (eOrderBind.cpp:300-309).
+                  - More profiles cost close to nothing (local grid per search; network only for
+                    soldiers). Limit 255, today 22, plan adds 23, appended at the END of pather.set so
+                    no id moves (the id is in the multiplayer sync check, eActorSerialize.cpp:94).
+                  - RISK: obstacles.reg lists a cost per pather name; a profile it does not list is
+                    BLOCKED by that obstacle (ePP_Types.cpp:320,446-488). The tool copies each new
+                    profile next to its base there. Old saves and replays may not play back the same [I].
+                  - RobZ today: 2.0 m on every ground profile (vanilla tanks 2.25).
+                  - Scheme: radius = half hull width + 0.5 m, up to the next 0.25, floor 1.0, never
+                    above 2.0 unless --grow. 658 defs: shrink 334, stay 313, grow 0, left alone 5,
+                    skipped 6. 336 files would change. 82 tanks wider than 3.0 m want 2.25 to 2.75.
+                    Willys 1.25, ZiS-5 1.75, sdkfz251 1.75, T-60 1.75, Pz IV H 2.0, Tiger 2.0 (wants
+                    2.5), Pak 36 1.5, Goliath 1.0.
+                  - Long hulls turning in place sweep 3 to 4 m: no radius covers that, today or after.
+                  - Set 138 asks: clearance 0.5, floor 1.0, grow the 82 wide tanks to 2.25 or not.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat
