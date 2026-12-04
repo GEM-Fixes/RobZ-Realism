@@ -14,4 +14,8 @@
 
 	{mass 47.2}	; 2026-11-29 (owner: "3 handle ALL weapon and ammo masses to the best of your ability"): complete round, M-10 concrete-piercing = HE body (GoH bulletrus_152_l24.he) [I]; was 36
 	{entity "shell_ap_152"}
+	{damage add blastwave	; 2026-12-04 (owner: "make sure heat and ap rounds have a realistic ammo load and scales with the he system well"): load count layer only, area 0 0 does nothing at the target (loadgate B1); round counts 5.86 = HE line 8.39 x kg^0.49 of 0.48 kg burster [E]; was no such layer, count 4.26
+		{energy 4.66}
+		{area 0 0}
+	}
 }

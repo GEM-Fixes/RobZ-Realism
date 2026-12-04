@@ -6,4 +6,8 @@
 	{mass 7.39}	; 2026-11-29 (owner: "Correct wrong shell masses"): complete round, GoH base shell/bulletusa_75x272.heat; was 11.9
 	{entity "shell_heat_75"}
 	("heat_dmg" args 3.1)	; 2026-11-29: M66 HEAT 0.4788 kg (GoH) -> 3.09 on the fg_minimum line [I: HEAT has no own rule]; was 3.5 (HE copy)
+	{damage add blastwave	; 2026-12-04 (owner: "make sure heat and ap rounds have a realistic ammo load and scales with the he system well"): load count layer only, area 0 0 does nothing at the target (loadgate B1); round counts 5.85 = HE line 8.39 x kg^0.49 of 0.479 kg charge [H]; was no such layer, count 4.3
+		{energy 1.55}
+		{area 0 0}
+	}
 }

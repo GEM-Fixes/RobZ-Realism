@@ -7,4 +7,8 @@
 	;("ger" args 0.9)
 	{entity "shell_heat_88_kwk43"}
 	("heat_dmg" args 5.5)
+	{damage add blastwave	; 2026-12-04 (owner: "make sure heat and ap rounds have a realistic ammo load and scales with the he system well"): load count layer only, area 0 0 does nothing at the target (loadgate B1); round counts 10 = HE line 8.39 x kg^0.49 of 1.43 kg charge [H]; was no such layer, count 6.7
+		{energy 3.3}
+		{area 0 0}
+	}
 }

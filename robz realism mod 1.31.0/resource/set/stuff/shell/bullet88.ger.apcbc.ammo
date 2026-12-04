@@ -6,4 +6,8 @@
 	{mass 20.86}	; 2026-11-29 (owner: "Correct wrong shell masses"): complete round, GoH base shell/bulletger_88_l56.apcbche; was 15.5
 	("ger" args 0.9)
 	{entity "shell_ap_88_flak18"}
+	{damage add blastwave	; 2026-12-04 (owner: "make sure heat and ap rounds have a realistic ammo load and scales with the he system well"): load count layer only, area 0 0 does nothing at the target (loadgate B1); round counts 2.1 = HE line 8.39 x kg^0.49 of 0.059 kg burster [H]; was no such layer, count 3
+		{energy 0.9}
+		{area 0 0}
+	}
 }

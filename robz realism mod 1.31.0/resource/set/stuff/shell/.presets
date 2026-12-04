@@ -268,7 +268,7 @@
 ;   e.g. ("ap" args 0.18)
 (define "ap"
 	{damage blastwave
-		{energy (* %0 2)}
+		{energy 0}	; 2026-12-04 (owner: "make sure heat and ap rounds have a realistic ammo load and scales with the he system well"): load count layer emptied, each ammo file carries its own by its real filler (loadgate B1, notes/robz-ammo-load-counts.md); was {energy (* %0 2)}
 		{area 0 0}
 	}
 	{damage add blastwave
@@ -283,7 +283,7 @@
 ;   e.g. ("us" args 0.27)
 (define "us"
 	{damage blastwave
-		{energy (* %0 2)}
+		{energy 0}	; 2026-12-04 (owner: "make sure heat and ap rounds have a realistic ammo load and scales with the he system well"): load count layer emptied, each ammo file carries its own by its real filler (loadgate B1, notes/robz-ammo-load-counts.md); was {energy (* %0 2)}
 		{area 0 0}
 	}
 	{damage add blastwave
@@ -298,7 +298,7 @@
 ;   e.g. ("rus" args 1.1)
 (define "rus"
 	{damage blastwave
-		{energy (* %0 2)}
+		{energy 0}	; 2026-12-04 (owner: "make sure heat and ap rounds have a realistic ammo load and scales with the he system well"): load count layer emptied, each ammo file carries its own by its real filler (loadgate B1, notes/robz-ammo-load-counts.md); was {energy (* %0 2)}
 		{area 0 0}
 	}
 	{damage add blastwave
@@ -313,7 +313,7 @@
 ;   e.g. ("ger" args 1.1)
 (define "ger"
 	{damage blastwave
-		{energy (* %0 2)}
+		{energy 0}	; 2026-12-04 (owner: "make sure heat and ap rounds have a realistic ammo load and scales with the he system well"): load count layer emptied, each ammo file carries its own by its real filler (loadgate B1, notes/robz-ammo-load-counts.md); was {energy (* %0 2)}
 		{area 0 0}
 	}
 	{damage add blastwave
@@ -327,7 +327,7 @@
 ;   e.g. ("jap" args 1.1)
 (define "jap"
 	{damage blastwave
-		{energy (* %0 2)}
+		{energy 0}	; 2026-12-04 (owner: "make sure heat and ap rounds have a realistic ammo load and scales with the he system well"): load count layer emptied, each ammo file carries its own by its real filler (loadgate B1, notes/robz-ammo-load-counts.md); was {energy (* %0 2)}
 		{area 0 0}
 	}
 	{damage add blastwave

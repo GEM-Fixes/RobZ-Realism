@@ -6,4 +6,8 @@
 	("rus" args 1.1)
 	{mass 30}	; 2026-11-29 (owner: "Correct wrong shell masses"): complete round, GoH base shell/bulletrus_100.aphe; was 19
 	{entity "shell_apc_100_bs3"}
+	{damage add blastwave	; 2026-12-04 (owner: "make sure heat and ap rounds have a realistic ammo load and scales with the he system well"): load count layer only, area 0 0 does nothing at the target (loadgate B1); round counts 2.2 = HE line 8.39 x kg^0.49 of 0.065 kg burster [E]; was no such layer, count 3.4
+		{energy 1}
+		{area 0 0}
+	}
 }

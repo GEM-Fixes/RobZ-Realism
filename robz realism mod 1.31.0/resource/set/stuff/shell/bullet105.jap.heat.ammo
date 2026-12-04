@@ -6,4 +6,8 @@
 	{mass 17.6}	; 2026-11-29 (owner: "3 handle ALL weapon and ammo masses to the best of your ability"): complete round, Type 91 HEAT: 20.1 x 0.876 (US 105 HEAT / HE) [I]; was 19
 	{entity "shell_heat_105"}
 	("heat_dmg" args 6.5)
+	{damage add blastwave	; 2026-12-04 (owner: "make sure heat and ap rounds have a realistic ammo load and scales with the he system well"): load count layer only, area 0 0 does nothing at the target (loadgate B1); round counts 11.78 = HE line 8.39 x kg^0.49 of 2 kg charge [H]; was no such layer, count 7.7
+		{energy 4.08}
+		{area 0 0}
+	}
 }

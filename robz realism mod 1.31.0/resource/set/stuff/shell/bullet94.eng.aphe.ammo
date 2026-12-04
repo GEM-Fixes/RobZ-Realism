@@ -9,4 +9,8 @@
 	("us" args 1)
 	{mass 22.68}	; complete round, GoH base shell/bulleteng_94_l50.aphe; burster 0.254 kg (GoH gun/94mm_qf3_7_aa filler(254))
 	{entity "shell_ap_93"}
+	{damage add blastwave	; 2026-12-04 (owner: "make sure heat and ap rounds have a realistic ammo load and scales with the he system well"): load count layer only, area 0 0 does nothing at the target (loadgate B1); round counts 3.12 = HE line 8.39 x kg^0.49 of 0.133 kg burster [E]; was no such layer, count 3.2
+		{energy 1.92}
+		{area 0 0}
+	}
 }

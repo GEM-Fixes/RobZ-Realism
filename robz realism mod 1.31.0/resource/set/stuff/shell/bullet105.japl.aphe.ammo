@@ -6,4 +6,8 @@
 	("jap" args 1.1)
 	{mass 21}	; 2026-11-29 (owner: "3 handle ALL weapon and ammo masses to the best of your ability"): complete round, Type 92 10 cm gun: projectile 15.76 + separate charge about 5 [I]; was 19
 	{entity "shell_ap_105"}
+	{damage add blastwave	; 2026-12-04 (owner: "make sure heat and ap rounds have a realistic ammo load and scales with the he system well"): load count layer only, area 0 0 does nothing at the target (loadgate B1); round counts 3.67 = HE line 8.39 x kg^0.49 of 0.185 kg burster [E]; was no such layer, count 3.4
+		{energy 2.47}
+		{area 0 0}
+	}
 }

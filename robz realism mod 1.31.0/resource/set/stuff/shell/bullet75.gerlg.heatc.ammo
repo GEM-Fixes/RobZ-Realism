@@ -6,4 +6,8 @@
 	{mass 5.55}	; 2026-11-29 (owner: "3 handle ALL weapon and ammo masses to the best of your ability"): complete round, as bullet75.gerlg.heat [I]; was 11.9
 	{entity "shell_heat_75_leig18"}
 	("heat_dmg" args 3.5)
+	{damage add blastwave	; 2026-12-04 (owner: "make sure heat and ap rounds have a realistic ammo load and scales with the he system well"): load count layer only, area 0 0 does nothing at the target (loadgate B1); round counts 6.18 = HE line 8.39 x kg^0.49 of 0.536 kg charge [E]; was no such layer, count 4.7
+		{energy 1.48}
+		{area 0 0}
+	}
 }
