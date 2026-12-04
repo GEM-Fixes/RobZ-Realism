@@ -6199,6 +6199,16 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                     medium tank at 8 and 15 km/h into a parked jeep (push, then crush); halftrack at
                     30 (bike crushed, jeep not); two medium tanks head-on; bike at 50 into a
                     concrete wall; bump the fuel cistern, then shoot it; game.log for robz_crash.
+            N-117 OWNER 01:47 2026-12-04: "batch integrate the following mods and make a credit.md file. You
+                  can ignore the no copy rule for theses": get over it - sdt (S.P.E.C.T.R. Development
+                  Team, Workshop 3350800928; 48 def, 48 mdl, 1 set), cover snipe re-animation (robz)
+                  v1.2 (Workshop 1872838348; one pak), leaning animation replacement (Workshop
+                  2077563544; 4 anm, animation from the Cold War mod). The no-copy rule is lifted for
+                  these three only. Write job started (records
+                  E:/arsenal-tmp/wave23/integrate.records.md): new files copied, files RobZ already
+                  holds merged by change (RobZ kept on conflict, listed), entity files that exist are
+                  left as pending merges while the obstacle job runs, credit.md at the repo root.
+                  Results: to be added. Not checked, not committed yet.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat
