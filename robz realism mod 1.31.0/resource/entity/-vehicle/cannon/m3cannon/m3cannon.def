@@ -5,6 +5,12 @@
 
 	; --- end Godny hitbox armor ---
 	("armor_light")
+	{armor	; 2026-11-30 armour split (owner: "Then keep working on the armor updates"; "Assume goh is right"): per-part figures, merged by name into the armor_light areas (DMG-23); source [G] 37mm_m3.def
+		; 2026-12-03 (owner item 85.1: "use actual"): carriage and top carriage or mount keep the armor_light value (body 10, turret 7): the Gates of Hell figure is a class figure, no real figure for this part
+		{setting "gun" {thickness 20}}	; 2026-11-30 ("Then keep working on the armor updates") barrel 20 mm, [G] 37mm_m3.def gun thickness(20); was 7 (armor_light class figure)
+		{setting "shield" {thickness 4.5}}	; 2026-11-30 ("Then keep working on the armor updates") gun shield 4.5 mm, [G] 37mm_m3.def shield 4.5; was 4 (armor_light class figure)
+		{setting "wheel" {thickness 0.5}}	; 2026-11-30 ("Then keep working on the armor updates") pneumatic tyres 0.5 mm, [G] 37mm_m3.def wheel 0.5; was 10 (armor_light class figure)
+	}
 	{collider "cannon_small"}
 
 	("wheel" args "wheelright")
@@ -50,6 +56,7 @@
 		}
 	}
 	{mass 1428}
+	{armor {setting "stand" {thickness 7} {volumes "stand*"}}}	; 2026-12-03 ("get all the entities done"); owner 93.2 "old carriage": trails standl and standr 7 mm, the old carriage figure; was 0 (no area, no own value)
 	{Extension "m3cannon.mdl"}
 	(include "/properties/selection/cannon.inc"  scale(0.7))
 	{bone "basis"

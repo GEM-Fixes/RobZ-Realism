@@ -42,13 +42,15 @@
 		{tags "body"}
 		{component "body"}
 		{thickness 8
-			{front	14.5}
+			{top	0.1}	; 2026-11-30 armour split ("yes begin doing it"): open-topped compartment, no roof plate; was 8
+			{front	10}	; 2026-11-30 armour split ("yes begin doing it"): driver front plate (upper hull front), [G] sdkfz250a_1.ext:27; was 14.5
 		}
 	}
 	{volume "engine"
 		{tags "engine"}
 		{component "engine"}
 		{thickness 8
+			{top	6}	; 2026-11-30 armour split ("yes begin doing it"): engine deck, [G] sdkfz250a_1.ext:41; was 8
 			{front	14.5}
 		}
 	}

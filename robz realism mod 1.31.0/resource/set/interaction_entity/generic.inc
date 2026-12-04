@@ -1,18 +1,25 @@
 {"generic"
 	{on bullet_hit
 		{if not under_water
+			; ALERT robz_dead_tag_returned (2026-12-03, owner: "102.3 remove after verifying they are really dead when robz loads on top of vanilla"):
+			;   a round carries plasma or size4 again; their branches were removed from this handler. Costs two tag tests per call.
+			{if stuff "plasma" {con "ROBZ-ALERT robz_dead_tag_returned: a round carries plasma, its removed branches are needed again, in generic.inc bullet_hit"} else stuff "size4" {con "ROBZ-ALERT robz_dead_tag_returned: a round carries size4, its removed branches are needed again, in generic.inc bullet_hit"}}
 			;flesh
 			{if material "flesh"
 				{if stuff "zenite"
 					;{spawn "ex_air_norm"}
 					else stuff "beam"
 					{spawn "ex_bul_beam"}
-					else stuff "plasma"
-					{spawn "ex_bul_plasma_air"}
+					; 2026-12-03 (owner: "102.3 remove after verifying they are really dead when robz loads on top of vanilla"):
+					;   plasma branch removed, no ammunition, weapon or def in RobZ over vanilla carries the tag (inherited tags counted). Was:
+					;else stuff "plasma"
+					;					{spawn "ex_bul_plasma_air"}
 					else stuff "mortar"
 					{spawn "ex_air_big"}
-					else stuff "size4"
-					{spawn "ex_air_big2"}
+					; 2026-12-03 (owner: "102.3 remove after verifying they are really dead when robz loads on top of vanilla"):
+					;   size4 branch removed, no ammunition, weapon or def in RobZ over vanilla carries the tag (inherited tags counted). Was:
+					;else stuff "size4"
+					;					{spawn "ex_air_big2"}
 					else stuff "heat_small"
 					{spawn "metal_hit_heat_small"}
 					else stuff "heat_medium"
@@ -36,9 +43,10 @@
 				}
 				;steel
 				else material "steel"
-				{if stuff "plasma"
-					{spawn "ex_bul_plasma_air"}
-					else stuff "beam"
+				; 2026-12-03 (owner: "102.3 remove after verifying they are really dead when robz loads on top of vanilla"):
+				;   plasma branch removed, no ammunition, weapon or def in RobZ over vanilla carries the tag (inherited tags counted). Was: the chain
+				;   opened with stuff "plasma" {spawn "ex_bul_plasma_air"}, then else stuff "beam".
+				{if stuff "beam"
 					{spawn "ex_bul_beam"}
 					else stuff "wp_small"
 					{spawn "ex_wp_small"}
@@ -64,8 +72,10 @@
 					{spawn "ex_air_sm"}
 					else stuff "rocketlauncher"
 					{spawn "metal_hit_bazooka"}
-					else stuff "size4"
-					{spawn "metal_hit_fg_big"}
+					; 2026-12-03 (owner: "102.3 remove after verifying they are really dead when robz loads on top of vanilla"):
+					;   size4 branch removed, no ammunition, weapon or def in RobZ over vanilla carries the tag (inherited tags counted). Was:
+					;else stuff "size4"
+					;					{spawn "metal_hit_fg_big"}
 					else stuff "heat_small"
 					{spawn "metal_hit_heat_small"}
 					else stuff "heat_medium"
@@ -119,9 +129,10 @@
 				{spawn "metal_hit_bul"}
 				;wood
 				else material "wood"
-				{if stuff "plasma"
-					{spawn "ex_bul_plasma_air"}
-					else stuff "beam"
+				; 2026-12-03 (owner: "102.3 remove after verifying they are really dead when robz loads on top of vanilla"):
+				;   plasma branch removed, no ammunition, weapon or def in RobZ over vanilla carries the tag (inherited tags counted). Was: the chain
+				;   opened with stuff "plasma" {spawn "ex_bul_plasma_air"}, then else stuff "beam".
+				{if stuff "beam"
 					{spawn "ex_bul_beam"}
 					else stuff "wp_small"
 					{spawn "ex_wp_small"}
@@ -155,9 +166,10 @@
 				}
 				;concrete
 				else material "concrete"
-				{if stuff "plasma"
-					{spawn "ex_bul_plasma_air"}
-					else stuff "beam"
+				; 2026-12-03 (owner: "102.3 remove after verifying they are really dead when robz loads on top of vanilla"):
+				;   plasma branch removed, no ammunition, weapon or def in RobZ over vanilla carries the tag (inherited tags counted). Was: the chain
+				;   opened with stuff "plasma" {spawn "ex_bul_plasma_air"}, then else stuff "beam".
+				{if stuff "beam"
 					{spawn "ex_bul_beam"}
 
 					else stuff "wp_small"
@@ -244,9 +256,14 @@
 	; fall through to the "shell" catch-all (eIA_If.cpp:146-167 and eIA_Generic.cpp:559-567: empty is allowed).
 	{on pierce
 		{if not under_water
+			; ALERT robz_dead_tag_returned (2026-12-03, owner: "102.3 remove after verifying they are really dead when robz loads on top of vanilla"):
+			;   a round carries plasma or size4 again; their branches were removed from this handler. Costs two tag tests per call.
+			{if stuff "plasma" {con "ROBZ-ALERT robz_dead_tag_returned: a round carries plasma, its removed branches are needed again, in generic.inc pierce"} else stuff "size4" {con "ROBZ-ALERT robz_dead_tag_returned: a round carries size4, its removed branches are needed again, in generic.inc pierce"}}
 			{if material "steel"
-				{if stuff "plasma"
-				else stuff "beam"
+				; 2026-12-03 (owner: "102.3 remove after verifying they are really dead when robz loads on top of vanilla"):
+				;   plasma branch removed (empty here), no ammunition, weapon or def in RobZ over vanilla carries the tag. Was: the chain opened
+				;   with stuff "plasma", then else stuff "beam".
+				{if stuff "beam"
 				else stuff "wp_small"
 				else stuff "wp_medium"
 				else stuff "wp ammo big"
@@ -258,7 +275,9 @@
 				else stuff "mortar"
 				else stuff "zenite"
 				else stuff "rocketlauncher"
-				else stuff "size4"
+				; 2026-12-03 (owner: "102.3 remove after verifying they are really dead when robz loads on top of vanilla"):
+				;   size4 branch removed (empty here), no ammunition, weapon or def in RobZ over vanilla carries the tag. Was:
+				;				else stuff "size4"
 				else stuff "heat_small"
 				else stuff "heat_medium"
 				else stuff "heat_big"

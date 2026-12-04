@@ -342,12 +342,15 @@
 		("cut_part_v2" args "part5")
 		("cut_part_v2" args "part6")
 		;cut teared bones after SetSkeleton
-		{if "cabine_teared"
-			{bone cut "cabin"}
-		}
-		{if "engine_teared"
-			{bone cut "engine"}
-		}
+		; 2026-12-03 (owner: "102.3 remove after verifying they are really dead when robz loads on top of vanilla"): both branches removed, no script, def
+		;   or mission in RobZ over vanilla sets the flags cabine_teared or engine_teared (tested here only). No alert: an alert would keep both
+		;   flag names in the engine flag table. Was:
+		;{if "cabine_teared"
+		;			{bone cut "cabin"}
+		;		}
+		;		{if "engine_teared"
+		;			{bone cut "engine"}
+		;		}
 		{delay 14 5 {view stop "deathfx"}}
 	}
 	{on "crush"

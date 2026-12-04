@@ -1,0 +1,49 @@
+; 2026-12-03 (owner: "Copy them"): wreck job 4.
+; Copied from the base game (same virtual path) on 2026-12-03 so that this mod copy overrides the base wreck def.
+; Why: the wreck model now carries the hit volumes of the living sfh18_ger2 (mod copy of the wreck .mdl); each volume
+; below takes the figures the living def reads now. Only this .def and the .mdl are copied; meshes, textures and animations stay in the base game.
+{game_entity
+	{Extension "sfh18_xx.mdl"}
+	{Volume "part5"
+		{Thickness 15}
+	}
+	{Volume "part4"
+		{Thickness 15}
+	}
+	{Volume "part2"
+		{Thickness 15}
+	}
+	{Volume "part1"
+		{Thickness 15}
+	}
+	{Volume "body"
+		{Thickness 15}
+	}
+	{Volume "turret"
+		{Thickness 15}
+		{able {obstacle 0}}
+	}
+	{Volume "part3"
+		{Thickness 15}
+		{able {obstacle 0}}
+	}
+	{Volume "gun_rot1"
+		{Thickness 15}
+		{able {obstacle 0}}
+	}
+	{Volume "gun"
+		{Thickness 25}
+		{able {obstacle 0}}
+	}
+	{Volume "wheelright"
+		{Thickness 15}
+	}
+	{Volume "wheelleft"
+		{Thickness 15}
+	}
+	{volume "gun_rot"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 30/30/30/30/30/30 before
+		{tags "gun"}	; living tags of the copied volume, was none
+		{thickness 30	; 2026-12-03 (owner: "Copy them"): wreck volume = the living sfh18_ger2 volume (same shape), takes what the living reads now; was 30/30/30/30/30/30 (front/top/left/right/rear/bottom)
+		}
+	}
+}

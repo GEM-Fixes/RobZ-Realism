@@ -8,11 +8,75 @@
 		{digit_folder "ger"}
 	}
 
-	("vol_body_plate_lower" name(body1) mm(30))
-	("vol_body_plate_lower" name(body2) mm(30))
-	("armor_spa_light" armor(80 30 30 30))
+	; 2026-11-30 armour split (owner: "yes begin doing it"; "Assume goh is right"): own plates per hull part, read because the body area of
+	;   armor_spa_light below is now all 0 (eGameEntityArmor.cpp:135; as the built hetzer). Gates of Hell has no StuG IV: hull from
+	;   its panzer4h (same Panzer IV hull), casemate from its stug3g (same casemate plates) [I]. body1 = Panzer IV lower hull (form b
+	;   on body1.vol as on pz4f: right wall -> left, glacis -> right, lower nose slope -> front), body2 = driver cab, body3 =
+	;   casemate. Bolted-on 30 mm plates entered as one figure (50 + 30 = 80), as Gates of Hell enters them. Real mm, not cast.
+	;   Was ("vol_body_plate_lower" name(body1) mm(30)) and (... name(body2) mm(30)); body3 had no def entry: every slot from the
+	;   body area 80 30 30 30.
+	{volume "body1"	; Panzer IV lower hull
+		{tags "body"}
+		{component "body"}
+		{thickness 30	; hull side walls (left slot, both sides), [G] Gates of Hell panzer4h.ext:48 base 30; was 30 (body area)
+			{front	50}	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18b; owner Set 72: "each layer"): base plate 50, the bolted-on 30 is its own box now (body4 nose, body5 lower nose slope); nose (50 + 30 bolted-on) and lower nose slope (form b), [G] Gates of Hell panzer4h.ext:49; was 80 (body area; lower nose slope 30, bottom slot); was 80
+			{top	10}	; engine deck behind the casemate (the front part lies under body2 / body3), [G] Gates of Hell panzer4h.ext:72 (engine2 top 10); was 30 (body area)
+			{right	20}	; glacis (form b, own slot), [G] Gates of Hell panzer4h.ext:50; was 80 (body area, front slot)
+			{rear	20}	; rear plate, [G] Gates of Hell panzer4h.ext:65 (engine1 rear 20); was 30 (body area)
+			{bottom	10}	; belly, [G] Gates of Hell panzer4h.ext:52; was 30 (body area)
+		}
+	}
+	{volume "body2"	; driver cab
+		{tags "body"}
+		{component "body"}
+		{thickness 30	; cab side walls, [G] Gates of Hell stug3g.ext:40 base 30 [I]; was 30 (body area)
+			{front	50}	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18b; owner Set 72: "each layer"): base plate 50, the bolted-on 30 is its own box now (body6); cab front, 50 + 30 bolted-on, [G] Gates of Hell stug3g.ext:54 ("50mm base + 30mm plate") [I]; was 80 (body area); was 80
+			{top	30}	; sloped cab roof: no figure found, keeps the figure it read (listed); was 30 (body area)
+			{rear	0.1}	; inner face inside body3 (not exposed); was 30 (body area)
+			{bottom	0.1}	; inner face over body1 (not exposed); was 30 (body area)
+		}
+	}
+	{volume "body3"	; casemate
+		{tags "body"}
+		{component "body"}
+		{thickness 30	; casemate side walls, [G] Gates of Hell stug3g.ext:40 base 30 [I]; was 30 (body area)
+			{front	50}	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18b; owner Set 72: "each layer"): base plate 50, the bolted-on 30 is its own box now (body7); casemate front, 50 + 30 bolted-on, [G] Gates of Hell stug3g.ext:54 [I]; was 80 (body area); was 80
+			{top	10}	; casemate roof, [G] Gates of Hell stug3g.ext:47 (body3 base 10) [I]; was 30 (body area)
+			{rear	30}	; casemate rear, [G] Gates of Hell stug3g.ext:49 [I]; was 30 (body area)
+			{bottom	30}	; floor over the tracks and hidden join: no figure found, keeps the figure it read (listed); was 30 (body area)
+		}
+	}
+	; 2026-11-30 armour split (owner: "yes begin doing it"; "Assume goh is right"): body area all 0 so the own plates above are read
+	("armor_spa_light" armor(0 0 0 0))	; was armor(80 30 30 30)
+	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18b; owner Set 72: "each layer"): new volume body4, the 30 mm bolted-on plate over the hull nose plate, its own layer in front of the
+	;   base plate (form c; box in stug4g.mdl); nose 50 + bolted-on 30 [G] Gates of Hell stug3g.ext:33, :54 ("50mm base + 30mm plate"; no StuG IV in Gates of Hell) [I]; rolled plate, real mm; tag and component body; the body area is 0, so its
+	;   own slots are read: outer face and edges, back face 0.1 (inner); was: no volume, the plate counted in the base figure
+	{volume "body4" {tags "body"} {component "body"} {thickness 30 {rear 0.1}}}
+	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18b; owner Set 72: "each layer"): new volume body5, the 30 mm bolted-on plate over the lower nose slope (faces forward and down), its own layer in front of the
+	;   base plate (form c; box in stug4g.mdl); in the front slot with the nose at 80 before (form b), kept 50 + 30 so its total is unchanged [I] [G] Gates of Hell stug3g.ext:33, :54 ("50mm base + 30mm plate"; no StuG IV in Gates of Hell) [I]; rolled plate, real mm; tag and component body; the body area is 0, so its
+	;   own slots are read: outer face and edges, back face 0.1 (inner); was: no volume, the plate counted in the base figure
+	{volume "body5" {tags "body"} {component "body"} {thickness 30 {rear 0.1}}}
+	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18b; owner Set 72: "each layer"): new volume body6, the 30 mm bolted-on plate over the driver cab front, its own layer in front of the
+	;   base plate (form c; box in stug4g.mdl); cab front 50 + bolted-on 30 [G] Gates of Hell stug3g.ext:33, :54 ("50mm base + 30mm plate"; no StuG IV in Gates of Hell) [I]; rolled plate, real mm; tag and component body; the body area is 0, so its
+	;   own slots are read: outer face and edges, back face 0.1 (inner); was: no volume, the plate counted in the base figure
+	{volume "body6" {tags "body"} {component "body"} {thickness 30 {rear 0.1}}}
+	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18b; owner Set 72: "each layer"): new volume body7, the 30 mm bolted-on plate over the casemate front, its own layer in front of the
+	;   base plate (form c; box in stug4g.mdl); casemate front 50 + bolted-on 30 [G] Gates of Hell stug3g.ext:33, :54 ("50mm base + 30mm plate"; no StuG IV in Gates of Hell) [I]; rolled plate, real mm; tag and component body; the body area is 0, so its
+	;   own slots are read: outer face and edges, back face 0.1 (inner); was: no volume, the plate counted in the base figure
+	{volume "body7" {tags "body"} {component "body"} {thickness 30 {rear 0.1}}}
+	; 2026-11-30 armour split (owner: "yes begin doing it"; "Assume goh is right"): stug4g.mdl has a "mantlet" box that no def line covered: it read 0
+	;   on every slot. 50 on every slot, [G] Gates of Hell stug3g.ext:66-67 mantlet 50 [I] (mantlet1 50 / front 80 is the gun mount, here the gunrot
+	;   volume in the gun area); layered: mantlet 50 in front of the casemate (owner 2026-11-29: "use layered plates"); was: no line, 0
+	("armor_mantlet" t(50))
+	; 2026-11-30 (owner: "yes begin doing it"; "move the mantlet to gun group , remove it from the spalling"): the mantlet has a
+	;   plate behind it (engine front 28 rays, body3 front 14, body2 top 7: 49 of 49; model ray check
+	;   E:/arsenal-tmp/wave18/splits/germedium/behind.before.txt), so it is part of the gun (mantlet_gun: no spall rows, no turret
+	;   hit rows); "-turret" drops the turret tag of armor_mantlet; was: no tag
+	{volume "mantlet" {tags "-turret mantlet_gun"}}
 	("armor_engine"  t(30 30 30 12))
-	("shield" args 10)
+	; 2026-11-30 armour split (owner: "yes begin doing it"; "Assume goh is right"): side skirts 5, [G] Gates of Hell panzer4h.ext:14-23 and stug3g.ext:14-21 (Schuerzen 5 mm);
+	;   raised against rifle bullets before, the scripts now handle rifle-calibre bullets; was 10
+	("shield" args 5)	; was args 10
 	("ger_5x8_sight")
 
 	{extender "shield"

@@ -6,21 +6,24 @@
 	{PatherID  "cannon.large"}
 	{collider "cannon_heavy"}
 	("armor_heavy")
+	{armor {setting "gun" {thickness 50}}}	; 2026-12-03 armour split ("Then keep working on the armor updates"; 85.1 "use actual"): gun 50 [G] 210mm_morser18.def:15 barrel, was 7
+	{armor {setting "body" {thickness 25}}}	; 2026-12-03 armour split ("Then keep working on the armor updates"; 85.1 "use actual"): body 25 [G] 210mm_morser18.def:16 cannon_thickness 25, per-def figure of this gun (not the class 8), was 10
+	{armor {setting "wheel" {thickness 10}}}	; 2026-12-03 armour split ("Then keep working on the armor updates"; 85.1 "use actual"): wheel 10 [G] 210mm_morser18.def:10-13 solid wheel, was 14
 	{placer
 		{place "gunner" {visor "main"} {useVision 0}}
 		{place "commander" {visor "main"} {useVision 0}}
 	}
 	("wheel" args "wheelright1")
 	("wheel" args "wheelleft1")
-	("wheel" args "wheelright2")
-	("wheel" args "wheelleft2")
+	;("wheel" args "wheelright2")	; 2026-12-03 ("get all the entities done"): dead line, the model has no volume wheelright2 (it has wheelright1 and wheelleft1 only); was a live line
+	;("wheel" args "wheelleft2")	; 2026-12-03 ("get all the entities done"): dead line, the model has no volume wheelleft2 (it has wheelright1 and wheelleft1 only); was a live line
 
-	("vol_body_plate" name(body2) mm(10))
-	("vol_body_plate" name(body3) mm(10))
-	("vol_body_plate" name(body4) mm(10))
-	("vol_body_plate" name(body5) mm(10))
-	("vol_body_plate" name(body6) mm(10))
-	("vol_body_plate" name(body) mm(10))
+	{Volume "body2" {tags "body"} {component "body"}}	; 2026-12-03 ("get all the entities done"): leftover own 10 hidden by the area body 25 [G] (gerguns split) that the sheet reads; the [G] figure stands; was own 10 (vol_body_plate mm 10)
+	{Volume "body3" {tags "body"} {component "body"}}	; 2026-12-03 ("get all the entities done"): leftover own 10 hidden by the area body 25 [G] (gerguns split) that the sheet reads; the [G] figure stands; was own 10 (vol_body_plate mm 10)
+	{Volume "body4" {tags "body"} {component "body"}}	; 2026-12-03 ("get all the entities done"): leftover own 10 hidden by the area body 25 [G] (gerguns split) that the sheet reads; the [G] figure stands; was own 10 (vol_body_plate mm 10)
+	{Volume "body5" {tags "body"} {component "body"}}	; 2026-12-03 ("get all the entities done"): leftover own 10 hidden by the area body 25 [G] (gerguns split) that the sheet reads; the [G] figure stands; was own 10 (vol_body_plate mm 10)
+	{Volume "body6" {tags "body"} {component "body"}}	; 2026-12-03 ("get all the entities done"): leftover own 10 hidden by the area body 25 [G] (gerguns split) that the sheet reads; the [G] figure stands; was own 10 (vol_body_plate mm 10)
+	{Volume "body" {tags "body"} {component "body"}}	; 2026-12-03 ("get all the entities done"): leftover own 10 hidden by the area body 25 [G] (gerguns split) that the sheet reads; the [G] figure stands; was own 10 (vol_body_plate mm 10)
 	("vol_gun_part" name(gun2))
 	("vol_gun_part" name(gun_rot))
 	("vol_gun_part" name(gun))

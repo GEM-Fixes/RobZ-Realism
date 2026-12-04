@@ -4,19 +4,104 @@
 {props "light" "-turret" "opened" "vision_vehicle_medium" "muzzle_medium_sides"}
 {extension "crew.ext"}
 
-("vol_body_part_lower" name(body1))
-("vol_body_part_lower" name(body2))
-("vol_body_part_lower" name(body3))
-("vol_body_part_lower" name(body4))
-("vol_body_part_lower" name(body5))
-("vol_body_part_lower" name(body6))
-("vol_body_part_lower" name(body7))
-("vol_body_part_lower" name(body8))
-("vol_body_part_lower" name(body9))
-("vol_body_part_lower" name(body10))
+; 2026-11-30 armour split (owner: "yes begin doing it"; "Assume goh is right"): own plates per hull part, read because the body area below is 0
+;   now (eGameEntityArmor.cpp:135). marder_2.mdl: body10, body9, body7, body8 and the engine are the same .vol files as
+;   grille.mdl (Geschuetzwagen 38 M chassis); form b on body10.vol and body9.vol as on the Grille. body1 is a box whose side
+;   names do not follow the directions (front = its top face, top = its bottom face, left = rear, right = front, rear and
+;   bottom = the two sides); body1_vol01 is a byte-identical copy of body1 (0.1, so the plate counts once).
+;   Was ("vol_body_part_lower" name(body1)) ... (name(body10)): every slot from the body area 50 15 15 10.
+{volume "body1"	; floor of the fighting compartment (box, side names turned)
+	{tags "body"}
+	{component "body"}
+	{thickness 15	; 2026-11-30 armour split ("yes begin doing it"): the two sides (rear and bottom slots), [G] Gates of Hell marder3m.ext:53
+		{front	8}	; 2026-11-30 armour split ("yes begin doing it"): its top face = compartment floor, [G] Gates of Hell marder3m.ext:54; was 50 (area body)
+		{left	10}	; 2026-11-30 armour split ("yes begin doing it"): its rear face, [G] Gates of Hell marder3m.ext:48; was 15 (area body)
+		{right	6}	; 2026-11-30 armour split ("yes begin doing it"): its front face, [G] Gates of Hell marder3m.ext:55; was 15 (area body)
+		{top	0.1}	; 2026-11-30 armour split ("yes begin doing it"): its bottom face, inside body9 (not exposed); was 10 (area body)
+	}
+}
+{volume "body2"	; right wall of the fighting compartment (thin plate)
+	{tags "body"}
+	{component "body"}
+	{thickness 10	; 2026-11-30 armour split ("yes begin doing it"): fighting compartment wall, [G] Gates of Hell marder3m.ext:14-20 (shield plates 10)
+		{right	10}	; 2026-11-30 armour split ("yes begin doing it"): outer face, [G] Gates of Hell marder3m.ext:14-20; was 15 (area body)
+		{bottom	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner face of the same thin plate (counted once); was 10 (area body)
+	}
+}
+{volume "body3"	; rear wall of the fighting compartment (thin plate)
+	{tags "body"}
+	{component "body"}
+	{thickness 10	; 2026-11-30 armour split ("yes begin doing it"): fighting compartment wall, [G] Gates of Hell marder3m.ext:14-20 (shield plates 10)
+		{rear	10}	; 2026-11-30 armour split ("yes begin doing it"): outer face, [G] Gates of Hell marder3m.ext:14-20; was 15 (area body)
+		{right	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner face of the same thin plate (counted once); was 15 (area body)
+	}
+}
+{volume "body4"	; left wall of the fighting compartment (thin plate)
+	{tags "body"}
+	{component "body"}
+	{thickness 10	; 2026-11-30 armour split ("yes begin doing it"): fighting compartment wall, [G] Gates of Hell marder3m.ext:14-20 (shield plates 10)
+		{rear	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner face of the same thin plate (counted once); was 15 (area body)
+		{right	10}	; 2026-11-30 armour split ("yes begin doing it"): outer face, [G] Gates of Hell marder3m.ext:14-20; was 15 (area body)
+	}
+}
+{volume "body5"	; front wall, left half (thin plate)
+	{tags "body"}
+	{component "body"}
+	{thickness 10	; 2026-11-30 armour split ("yes begin doing it"): fighting compartment wall, [G] Gates of Hell marder3m.ext:14-20 (shield plates 10)
+		{front	10}	; 2026-11-30 armour split ("yes begin doing it"): outer face, [G] Gates of Hell marder3m.ext:14-20; was 50 (area body)
+		{rear	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner face of the same thin plate (counted once); was 15 (area body)
+	}
+}
+{volume "body6"	; front wall, right half (thin plate)
+	{tags "body"}
+	{component "body"}
+	{thickness 10	; 2026-11-30 armour split ("yes begin doing it"): fighting compartment wall, [G] Gates of Hell marder3m.ext:14-20 (shield plates 10)
+		{front	10}	; 2026-11-30 armour split ("yes begin doing it"): outer face, [G] Gates of Hell marder3m.ext:14-20; was 50 (area body)
+		{rear	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner face of the same thin plate (counted once); was 15 (area body)
+	}
+}
+{volume "body7"	; mud guard
+	{tags "body"}
+	{component "body"}
+	{thickness 4	; 2026-11-30 armour split ("yes begin doing it"): mud guard, thin sheet; Gates of Hell notes "mud guards 4mm" (m5a1_stuart.ext, cromwell6.ext) [I]
+	}
+}
+{volume "body8"	; mud guard
+	{tags "body"}
+	{component "body"}
+	{thickness 4	; 2026-11-30 armour split ("yes begin doing it"): mud guard, thin sheet; Gates of Hell notes "mud guards 4mm" (m5a1_stuart.ext, cromwell6.ext) [I]
+	}
+}
+{volume "body9"	; rear lower hull
+	{tags "body"}
+	{component "body"}
+	{thickness 15	; 2026-11-30 armour split ("yes begin doing it"): hull sides, [G] Gates of Hell marder3m.ext:45
+		{front	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner face at the engine; was 50 (area body)
+		{rear	10}	; 2026-11-30 armour split ("yes begin doing it"): rear plate (form b, own slot), [G] Gates of Hell marder3m.ext:48; was 15 (area body)
+		{top	6}	; 2026-11-30 armour split ("yes begin doing it"): floor of the fighting compartment, [G] Gates of Hell marder3m.ext:47; was 10 (area body)
+		{bottom	8}	; 2026-11-30 armour split ("yes begin doing it"): belly, [G] Gates of Hell marder3m.ext:49; was 10 (area body)
+	}
+}
+{volume "body10"	; front hull and driver cab
+	{tags "body"}
+	{component "body"}
+	{thickness 15	; 2026-11-30 armour split ("yes begin doing it"): hull sides (right slot, both walls after form b), [G] Gates of Hell marder3m.ext:32
+		{front	15}	; 2026-11-30 armour split ("yes begin doing it"): nose and cab front, [G] Gates of Hell marder3m.ext:33; was 50 (area body)
+		{rear	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner face at the engine (form b moved the wall out); was 15 (area body)
+		{top	10}	; 2026-11-30 armour split ("yes begin doing it"): glacis, [G] Gates of Hell marder3m.ext:34 (cab roof 8, :41, shares the slot: listed); was 10 (area body)
+		{bottom	8}	; 2026-11-30 armour split ("yes begin doing it"): belly, [G] Gates of Hell marder3m.ext:36; was 10 (area body)
+	}
+}
+{volume "body1_vol01"	; copy of body1
+	{tags "body"}
+	{component "body"}
+	{thickness 0.1	; 2026-11-30 armour split ("yes begin doing it"): byte-identical copy of body1 (same place), so the floor plate counts once [I]; was 50 15 15 10 (body area, no own)
+	}
+}
 
 
-("armor_medium_custom" turret(11 11 0 0) body(50 15 15 10))
+; 2026-11-30 armour split (owner: "yes begin doing it"; "Assume goh is right"): body area 0, own plates above. Was turret(11 11 0 0) body(50 15 15 10).
+("armor_medium_custom" turret(11 11 0 0) body(0 0 0 0))	; was turret(11 11 0 0) body(50 15 15 10)
 ; 2026-11-29 (owner: "yes", per-unit track figure; "5.2 change to gates", "Assume goh is right"): tracks 15, [G] marder3m.ext:22 (marder2.ext:19 also 15); was 20
 ;   (class macro armor_medium_custom, properties/tank_unarmed.ext). The own slot of trackleft / trackright is hidden while the
 ;   area is non-zero (eGameEntityArmor.cpp:135-137), so the "track" area is named again here: same-name settings merge

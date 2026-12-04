@@ -15,33 +15,47 @@
 		{tags "body"}
 		{component "body"}
 		{able {holed}}
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): body1, armoured cab; [G] zis30.ext:20-24 (body1 7, front 10)
+		; old commented line kept:{rear 7}
+		; old commented line kept:{top 7}
+		; old commented line kept:{bottom 7}
 		{thickness 7
-			{front	10}
-		;	{rear	7}
-		;	{top	7}
-		;	{bottom	7}
+			{front	10}	; cab front 10, was 30
+			{rear	7}	; cab rear 7, was 15
+			{top	7}	; cab roof 7, was 7
+			{bottom	0.1}	; inner face on body2, was 7
+			{left	7}	; cab side 7, was 15
+			{right	7}	; cab side 7, was 15
 		}
 	}
 	{volume "body2"	;корпус под кабиной, гласис
 		{tags "body"}
 		{component "body"}
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): body2, lower nose; [G] zis30.ext:25-30 (body2 7, front 10, top 5)
+		; old commented line kept:{rear 7} ;стенка моторного
+		; old commented line kept:{right 7}
 		{thickness 7
-			{front	10}
-			;	{rear	7}	;стенка моторного
-			{top	0.1}
-			{bottom	17}	;днище усилено 7+10мм?
-		;	{right	7}
+			{front	10}	; lower nose 10, was 30
+			{rear	0.1}	; inner wall against body3, was 15
+			{top	0.1}	; inner face under the cab, was 7
+			{bottom	7}	; belly 7 [G] base 7, was 7 | old note:днище усилено 7+10мм?
+			{left	7}	; hull side 7, was 15
+			{right	5}	; front deck 5 [G] body2 top, was 15
 		}
 	}
 	{volume "body3"	;нижн€€ задн€€ часть корпуса
 		{tags "body"}
 		{component "body"}
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): body3, lower rear hull; [G] zis30.ext:31-33 (body3 7)
+		; old commented line kept:{rear 7}
+		; old commented line kept:{right 7}
 		{thickness 7
-			{front	0.1}
-			;	{rear	7}
-			{top	0.1}
-			{bottom	17}	;днище усилено 7+10мм?
-		;	{right	7}
+			{front	0.1}	; inner wall against body2, was 30
+			{rear	7}	; rear plates 7, was 15
+			{top	0.1}	; inner face under body6, was 7
+			{bottom	7}	; belly 7, was 7 | old note:днище усилено 7+10мм?
+			{left	7}	; hull side 7, was 15
+			{right	7}	; hull side 7, was 15
 		}
 	}
 	{volume "body4"	;амбразура пулемета
@@ -80,7 +94,15 @@
 		{thickness 10}
 	}
 	{volume "shield"
-		{thickness 7}
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): shield, gun shield (spaced, own volume); [G] zis30.ext:9 (gun_shield 8)
+		{thickness 8
+			{front	8}	; gun shield 8, was 7
+			{rear	8}	; gun shield 8, was 7
+			{top	8}	; gun shield 8, was 7
+			{bottom	8}	; gun shield 8, was 7
+			{left	8}	; gun shield 8, was 7
+			{right	8}	; gun shield 8, was 7
+		}
 	}
 	{volume "engine"
 		{thickness 10}
@@ -94,12 +116,13 @@
 		{thickness 7}
 	}
 	; --- end Godny hitbox armor ---
-	("vol_body_part_component_first" name(body8))
+	;("vol_body_part_component_first" name(body8))	; 2026-12-03 (owner: "get all the entities done"): dead line, the model (zis30.mdl) has no volume "body8"; commented out, was active
 	{volume "inventory"
 		{thickness 5}
 	}
 
-	("armor_light_custom" turret(10 10) body(30 15 15 7) )
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): body area 0 so the own slots of body1-7 show (area 0 = own slot, eGameEntityArmor.cpp:135-137); turret area kept (no Gates of Hell figure); was ("armor_light_custom" turret(10 10) body(30 15 15 7) )
+	("armor_light_custom" turret(10 10) body(0 0 0 0) )
 	("armor_engine"  t(10 15 15 7))
 	("rus_2-5x_sight")
 

@@ -4,6 +4,9 @@
 	{props "cornered" "concrete" "parts" "construction" "wall" "no_destroyed_stamp"}
 	{ObstacleId "building"}
 	("armor_heavy" args 2.0)
+	; 2026-12-03 owner 101.3 "yes": body1-11 now read material ground (0.02 per mm of path) instead of concrete: mound 0.35-2.4 m = 7-47 mm
+	;   (concrete 0.1 read 35-431 mm before). Props concrete kept (fire, decals). Class armor_heavy kept, the log bunkers are on armor_medium + frag: owner.
+	; 2026-12-03 armour check (owner: "get all the entities done"): body* and roof* volumes read ray_cast_thickness from properties/construction_generic.inc = path length in the volume x material steelEquivalent x 1000 (concrete 0.1, 1 m of concrete reads 100 mm), the same rule Gates of Hell uses for its wood houses and bunkers [G]; the mm and Thickness figures below are not read for them and stay nonzero against the engine thickness warning; was: no note
 	{mass 5000}
 
 	{placer
@@ -17,56 +20,67 @@
 	{Volume "body10"
 		{Tags  "body"}
 		{Thickness 100}
+		{material "ground"}	; 2026-12-03 owner 101.3 "yes": was props concrete (0.07); a log and earth dzot, the volumes are the earth mound: ground 0.02 [E]
 		{able {visible 1}{obstacle 0}}
 	}
 	{Volume "body11"
 		{Tags  "body"}
 		{Thickness 100}
+		{material "ground"}	; 2026-12-03 owner 101.3 "yes": was props concrete (0.07); a log and earth dzot, the volumes are the earth mound: ground 0.02 [E]
 		{able {visible 1}{obstacle 0}}
 	}
 	{Volume "body1"
 		{Tags  "body"}
 		{Thickness 100}
+		{material "ground"}	; 2026-12-03 owner 101.3 "yes": was props concrete (0.07); a log and earth dzot, the volumes are the earth mound: ground 0.02 [E]
 		{able {visible 1}{obstacle 0}}
 	}
 	{Volume "body2"
 		{Tags  "body"}
 		{Thickness 100}
+		{material "ground"}	; 2026-12-03 owner 101.3 "yes": was props concrete (0.07); a log and earth dzot, the volumes are the earth mound: ground 0.02 [E]
 		{able {visible 1}{obstacle 0}}
 	}
 	{Volume "body3"
 		{Tags  "body"}
 		{Thickness 100}
+		{material "ground"}	; 2026-12-03 owner 101.3 "yes": was props concrete (0.07); a log and earth dzot, the volumes are the earth mound: ground 0.02 [E]
 		{able {visible 1}{obstacle 0}}
 	}
 	{Volume "body4"
 		{Tags  "body"}
 		{Thickness 100}
+		{material "ground"}	; 2026-12-03 owner 101.3 "yes": was props concrete (0.07); a log and earth dzot, the volumes are the earth mound: ground 0.02 [E]
 		{able {visible 1}{obstacle 0}}
 	}
 	{Volume "body5"
 		{Tags  "body"}
 		{Thickness 100}
+		{material "ground"}	; 2026-12-03 owner 101.3 "yes": was props concrete (0.07); a log and earth dzot, the volumes are the earth mound: ground 0.02 [E]
 		{able {visible 1}{obstacle 0}}
 	}
 	{Volume "body6"
 		{Tags  "body"}
 		{Thickness 100}
+		{material "ground"}	; 2026-12-03 owner 101.3 "yes": was props concrete (0.07); a log and earth dzot, the volumes are the earth mound: ground 0.02 [E]
 		{able {visible 1}{obstacle 0}}
 	}
 	{Volume "body7"
 		{Tags  "body"}
 		{Thickness 100}
+		{material "ground"}	; 2026-12-03 owner 101.3 "yes": was props concrete (0.07); a log and earth dzot, the volumes are the earth mound: ground 0.02 [E]
 		{able {visible 1}{obstacle 0}}
 	}
 	{Volume "body8"
 		{Tags  "body"}
 		{Thickness 100}
+		{material "ground"}	; 2026-12-03 owner 101.3 "yes": was props concrete (0.07); a log and earth dzot, the volumes are the earth mound: ground 0.02 [E]
 		{able {visible 1}{obstacle 0}}
 	}
 	{Volume "body9"
 		{Tags  "body"}
 		{Thickness 100}
+		{material "ground"}	; 2026-12-03 owner 101.3 "yes": was props concrete (0.07); a log and earth dzot, the volumes are the earth mound: ground 0.02 [E]
 		{able {visible 1}{obstacle 0}}
 	}
 	{Volume "hole1"

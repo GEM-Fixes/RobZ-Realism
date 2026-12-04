@@ -117,6 +117,7 @@
         }
     }
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living humber.mdl volume "wheelright2" replaces the wreck volume of that name
 {Volume "wheelright2"
     {Cylinder 10.25610 5.42746}
     {Bone "WheelR2"}
@@ -127,6 +128,7 @@
         0.0148 0.0000 0.0349
     }
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living humber.mdl volume "wheelleft2" replaces the wreck volume of that name
 {Volume "wheelleft2"
     {Cylinder 10.25610 5.42746}
     {Bone "WheelL2"}
@@ -137,6 +139,7 @@
         0.0376 0.0000 -0.0079
     }
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living humber.mdl volume "wheelleft1" replaces the wreck volume of that name
 {Volume "wheelleft1"
     {Cylinder 10.25610 5.42746}
     {Bone "WheelL1"}
@@ -147,6 +150,7 @@
         0.0000 0.0000 -0.0012
     }
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living humber.mdl volume "wheelright1" replaces the wreck volume of that name
 {Volume "wheelright1"
     {Cylinder 10.25610 5.42746}
     {Bone "WheelR1"}
@@ -157,8 +161,9 @@
         0.0000 0.0000 0.0349
     }
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living humber.mdl volume "Body1" replaces the wreck volume of that name; .vol Body.vol copied as body.vol
 {Volume "Body1"
-    {Polyhedron "Body.vol"}
+    {Polyhedron "body.vol"}
     {Bone "Body"}
     {Matrix34
         0.8641 0.0000 0.0000
@@ -167,8 +172,43 @@
         1.0817 -0.3293 -2.2462
     }
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living humber.mdl volume "Turret" replaces the wreck volume of that name; .vol Turret.vol copied as turret.vol
 {Volume "Turret"
-    {Polyhedron "Turret.vol"}
+    {Polyhedron "turret.vol"}
     {Bone "Turret"}
     {Position -5.6117 -0.1101 -0.0262}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living humber.mdl volume "Crew" added
+{Volume "Crew"
+    {Box 11.7772 12.4655 20.4260}
+    {Bone "Body"}
+    {Position 4.0167 -0.0249 21.4769}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living humber.mdl volume "engine" added; bone engine missing on the wreck, re-hung on Body via engine (matrix composed from the living rest pose)
+{Volume "engine"
+    {Box 16.9824 12.4592 14.5535}
+    {Bone "Body"}
+    {Matrix34
+        1 0 0
+        0 1 0
+        0 0 1
+        -22.7798 -0.0248 11.3306
+    }
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living humber.mdl volume "inventory" added
+{Volume "inventory"
+    {Box 7.5014 12.4655 12.7662}
+    {Bone "Body"}
+    {Position -7.2453 1.7751 16.2470}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living humber.mdl volume "Gun" added
+{Volume "Gun"
+    {Box 1.7491 1.6196 33.0493}
+    {Bone "gun"}
+    {Matrix34
+        -0.8698 0.0000 0.0000
+        0.0000 0.9647 0.0000
+        0.0000 0.0000 -0.8507
+        0.0000 -0.0840 13.0066
+    }
 }

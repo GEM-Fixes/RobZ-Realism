@@ -4,6 +4,7 @@
 	{Extension "risovibivalka.mdl"}
 	{props "wood" "small" "construction" "parts" "disable_area" "no_destroyed_stamp" "burning" "break_on_burn"}
 	("armor_fabric")
+	("armor_use_volume_thickness")	; 2026-12-03 owner "get all the entities done": added: GoH armor_fabric reads the volume thickness [G]; before, the ray cast (path x wood 0.01) hid the mm(1) below; 1 mm itself has no source, kept
 
 	("vol_body_fire" name(body1) mm(1))
 	{Volume "body2"

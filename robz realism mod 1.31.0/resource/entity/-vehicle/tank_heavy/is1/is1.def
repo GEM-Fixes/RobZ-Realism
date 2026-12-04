@@ -82,64 +82,65 @@
 	{volume "mantlet"
 		{thickness 100
 			;	{front	100}
-			{rear	15}	;орудие дает небольшую броню
+			;{rear	15}	;орудие дает небольшую броню	; 2026-12-03 (owner: "get all the entities done, dont stop"): hidden: the class area reads 100 on the rear side of mantlet (area wins over the own slot, eGameEntityArmor.cpp:135), so this own value was read by nothing; was rear 15, read value unchanged
 		}
 	}
 	{volume "engine"
-		{thickness 10}
+		;{thickness 10}	; 2026-12-03 (owner: "get all the entities done, dont stop"): hidden: the class area reads front 20, top 30, left 20, right 20, rear 20, bottom 30 on every side (area wins over the own slot, eGameEntityArmor.cpp:135), so this own value was read by nothing; was {thickness 10} on engine, read values unchanged
 	}
 	; --- end Godny hitbox armor ---
-	{Volume "armorf"
-		{thickness 10}
-	}
-	{Volume "barrel1"
-		{thickness 2}
-		{component "shield"}
-	}
-	{Volume "barrel2"
-		{thickness 2}
-		{component "shield"}
-	}
-	{Volume "barrel3"
-		{thickness 2}
-		{component "shield"}
-	}
-	{Volume "barrel4"
-		{thickness 2}
-		{component "shield"}
-	}
-	{Volume "tools_box1"
-		{thickness 5}
-		{component "shield"}
-	}
-	{Volume "tools_box2"
-		{thickness 5}
-		{component "shield"}
-	}
-	{Volume "wingleft1"
-		{thickness 4}
-		{component "shield"}
-	}
-	{Volume "wingleft2"
-		{thickness 4}
-		{component "shield"}
-	}
-	{Volume "wingright1"
-		{thickness 4}
-		{component "shield"}
-	}
-	{Volume "wingright2"
-		{thickness 4}
-		{component "shield"}
-	}
-	{Volume "wingright"
-		{thickness 4}
-		{component "shield"}
-	}
-	{Volume "wingrleft"
-		{thickness 4}
-		{component "shield"}
-	}
+	; 2026-12-03 (owner: "get all the entities done, dont stop"): dead line, model is1.mdl has no volume armorf, barrel1-4, tools_box1-2, wingleft1-2, wingright1-2, wingright, wingrleft (armour tool: not in the model; no part of that name or spelling); was armorf 10, barrels 2, tool boxes 5, wings 4 (component shield), all read by nothing
+	;{Volume "armorf"
+	;	{thickness 10}
+	;}
+	;{Volume "barrel1"
+	;	{thickness 2}
+	;	{component "shield"}
+	;}
+	;{Volume "barrel2"
+	;	{thickness 2}
+	;	{component "shield"}
+	;}
+	;{Volume "barrel3"
+	;	{thickness 2}
+	;	{component "shield"}
+	;}
+	;{Volume "barrel4"
+	;	{thickness 2}
+	;	{component "shield"}
+	;}
+	;{Volume "tools_box1"
+	;	{thickness 5}
+	;	{component "shield"}
+	;}
+	;{Volume "tools_box2"
+	;	{thickness 5}
+	;	{component "shield"}
+	;}
+	;{Volume "wingleft1"
+	;	{thickness 4}
+	;	{component "shield"}
+	;}
+	;{Volume "wingleft2"
+	;	{thickness 4}
+	;	{component "shield"}
+	;}
+	;{Volume "wingright1"
+	;	{thickness 4}
+	;	{component "shield"}
+	;}
+	;{Volume "wingright2"
+	;	{thickness 4}
+	;	{component "shield"}
+	;}
+	;{Volume "wingright"
+	;	{thickness 4}
+	;	{component "shield"}
+	;}
+	;{Volume "wingrleft"
+	;	{thickness 4}
+	;	{component "shield"}
+	;}
 	; 2026-11-29 (owner: "40.1 approved", armour split; "Assume goh is right"): macro sides set to 0 so the volumes own
 	;   slots show (engine: area 0 = own slot, eGameEntityArmor.cpp:135-137; proof E:\arsenal-tmp\wave5\armour\MACRO0.md):
 	;   turret all; body1 and body3 front, sides, top/bottom (rear 60 stays = [G] is1_43.ext:49,58 engine rear 60); body2

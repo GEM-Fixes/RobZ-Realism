@@ -314,8 +314,9 @@
 		}
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living ot34.mdl volume "body1" replaces the wreck volume of that name
 {Volume "body1"
-	{Polyhedron "body1.vol"}
+	{Polyhedron "ot34__body1.vol"}
 	{Bone "body"}
 	{Matrix34
 		-1	0	0
@@ -324,8 +325,9 @@
 		-29.0473	0	-3.76539
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living ot34.mdl volume "body2" replaces the wreck volume of that name
 {Volume "body2"
-	{Polyhedron "body2.vol"}
+	{Polyhedron "ot34__body2.vol"}
 	{Bone "body"}
 	{Matrix34
 		-1	0	0
@@ -334,6 +336,7 @@
 		-29.0473	0	-3.76539
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living ot34.mdl volume "gun" replaces the wreck volume of that name
 {Volume "gun"
 	{Cylinder 1.68497 36.9671}
 	{Bone "gun"}
@@ -344,6 +347,7 @@
 		-1.83825	0	0.0409058
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living ot34.mdl volume "mantled" replaces the wreck volume of that name
 {Volume "mantled"
 	{Cylinder 6.32557 20.2578}
 	{Bone "gun_rot"}
@@ -414,6 +418,7 @@
 		2.80808	-0.000120163	-0.334637
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living ot34.mdl volume "trackleft" replaces the wreck volume of that name
 {Volume "trackleft"
 	{Box 10.942 20.7713 115.611}
 	{Bone "wheelsl"}
@@ -424,6 +429,7 @@
 		-5.3646	3.03592	0.731559
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living ot34.mdl volume "trackright" replaces the wreck volume of that name
 {Volume "trackright"
 	{Box 10.942 20.7713 115.611}
 	{Bone "wheelsr"}
@@ -434,11 +440,13 @@
 		-5.3646	2.98483	0.731559
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living ot34.mdl volume "turret1" replaces the wreck volume of that name
 {Volume "turret1"
 	{Cylinder 18.5567 2.50589}
 	{Bone "turret"}
 	{Position 0	0	0.389056}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living ot34.mdl volume "turret2" replaces the wreck volume of that name
 {Volume "turret2"
 	{Polyhedron "turret2.vol"}
 	{Bone "turret"}
@@ -448,4 +456,67 @@
 		0	0	1
 		-1.65292	0	1.61316
 	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living ot34.mdl volume "crew" added
+{Volume "crew"
+	{Box 19.7241 17.3151 24.0345}
+	{Bone "body"}
+	{Matrix34
+		-1	0	0
+		0	0	1
+		0	1	0
+		17.1864	4.30265	-1.51539
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living ot34.mdl volume "engine" added
+{Volume "engine"
+	{Box 22.4138 16.6667 23.5632}
+	{Bone "engine"}
+	{Matrix34
+		-1	0	0
+		0	0	1
+		0	1	0
+		1.47198	0	1.67993
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living ot34.mdl volume "inventory" added
+{Volume "inventory"
+	{Box 14.709 16.2297 18.4129}
+	{Bone "body"}
+	{Matrix34
+		-1	0	0
+		0	0	1
+		0	1	0
+		-1.43191	0	-2.388
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living ot34.mdl volume "ram" added
+{Volume "ram"
+	{Polyhedron "ram.vol"}
+	{Bone "body"}
+	{Position 4.8115	0	-16.3286}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living ot34.mdl volume "shieldl1" added
+{Volume "shieldl1"
+	{Box 17.6 11.7 4.5}
+	{Bone "body"}
+	{Position 51.9161	23.55	0.7374}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living ot34.mdl volume "shieldr1" added
+{Volume "shieldr1"
+	{Box 17.6 11.7 4.5}
+	{Bone "body"}
+	{Position 51.9161	-23.55	0.7374}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living ot34.mdl volume "shieldl2" added
+{Volume "shieldl2"
+	{Box 8.8 11.7 4.8}
+	{Bone "body"}
+	{Position -55.2839	23.55	0.8874}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living ot34.mdl volume "shieldr2" added
+{Volume "shieldr2"
+	{Box 8.8 11.7 4.8}
+	{Bone "body"}
+	{Position -55.2839	-23.55	0.8874}
 }

@@ -20,8 +20,10 @@
 	{component "body"}
 }
 
-("armor_heavy" turret(152 95 95 20) body(152 95 51 20) body2(57 95 51 20) body3(140 95 51 25))
-("armor_engine"  t(10 95 51 20))
+; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): class macro sides set to 0 so the own per-slot plates below are read (eGameEntityArmor.cpp:135); own plates now in each def that includes this file; was ("armor_heavy" turret(152 95 95 20) body(152 95 51 20) body2(57 95 51 20) body3(140 95 51 25))
+("armor_heavy" turret(0 0 0 0) body(0 0 0 0) body2(57 95 51 20) body3(140 95 51 25))
+; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): class macro sides set to 0 so the own per-slot plates below are read (eGameEntityArmor.cpp:135); engine plates now own in each def; was ("armor_engine"  t(10 95 51 20))
+("armor_engine"  t(0 0 0 0))
 ("armor_mantlet" t(110))
 ("eng_3x_sight")
 

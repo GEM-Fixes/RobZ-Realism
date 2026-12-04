@@ -1,6 +1,59 @@
 {game_entity
 	(include "churchill_mk_vii.inc")
-	("armor_heavy_custom" turret(152 95 95 20) body(102 76 64 20) body2(57 76 51 20) body3(102 76 51 25))
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): class macro sides set to 0 so the own per-slot plates below are read (eGameEntityArmor.cpp:135); engine stays 40 from this macro; was ("armor_heavy_custom" turret(152 95 95 20) body(102 76 64 20) body2(57 76 51 20) body3(102 76 51 25))
+	("armor_heavy_custom" turret(0 0 0 0) body(0 0 0 0) body2(57 76 51 20) body3(102 76 51 25))
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet has a plate behind it (the mantlet sits on the turret front plate), so it is part of the gun
+	;   (owner 2026-11-29: "move the mantlet to gun group , remove it from the spalling"): "-turret" drops the turret tag of
+	;   armor_mantlet, "mantlet_gun" sends a pierce to the gun rows only (tank.inc); was: counted as turret
+	{volume "mantlet" {tags "-turret mantlet_gun"}}
+	{volume "body1"	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own plates for every slot (the class macro sides are 0)
+		{thickness 50.8	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): superstructure side 50.8 (Mk IV hull figures, no Gates of Hell Mk IX [I]); base
+			{front	89}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): driver plate 89 (Mk IV hull figures, no Gates of Hell Mk IX [I]); was read 102 (area body)
+			{rear	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; was read 64 (area body)
+			{left	50.8}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): superstructure side 50.8 (Mk IV hull figures, no Gates of Hell Mk IX [I]); was read 76 (area body)
+			{right	50.8}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): superstructure side 50.8 (Mk IV hull figures, no Gates of Hell Mk IX [I]); was read 76 (area body)
+			{top	19.05}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): roof 19.05 (Mk IV hull figures, no Gates of Hell Mk IX [I] 19); was read 20 (area body)
+			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; was read 20 (area body)
+		}
+	}
+	{volume "body2"	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own plates for every slot (the class macro sides are 0)
+		{thickness 38.1	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): nose side 38.1 (Mk IV hull figures, no Gates of Hell Mk IX [I]); base
+			{front	38}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): glacis 38 (Mk IV hull figures, no Gates of Hell Mk IX [I]); was read 102 (area body)
+			{rear	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; was read 64 (area body)
+			{left	38.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): nose side 38.1 (Mk IV hull figures, no Gates of Hell Mk IX [I]); was read 76 (area body)
+			{right	38.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): nose side 38.1 (Mk IV hull figures, no Gates of Hell Mk IX [I]); was read 76 (area body)
+			{top	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; was read 20 (area body)
+			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; was read 20 (area body)
+		}
+	}
+	{volume "body3"	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own plates for every slot (the class macro sides are 0)
+		{thickness 38.1	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): lower hull side 38.1 behind the pannier wall (Mk IV hull figures, no Gates of Hell Mk IX [I]); 63.5 pannier wall is now its own volume body4 / body5 (owner 2026-11-30: "75.1 yes"); base
+			{front	76.2}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): nose plate 76.2 (Mk IV hull figures, no Gates of Hell Mk IX [I]); was read 102 (area body)
+			{rear	50.8}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): rear plate 50.8 (Mk IV hull figures, no Gates of Hell Mk IX [I]); was read 64 (area body)
+			{left	38.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): lower hull side 38.1 behind the pannier wall (Mk IV hull figures, no Gates of Hell Mk IX [I]); 63.5 pannier wall is now its own volume body4 / body5 (owner 2026-11-30: "75.1 yes"); was read 76 (area body)
+			{right	38.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): lower hull side 38.1 behind the pannier wall (Mk IV hull figures, no Gates of Hell Mk IX [I]); 63.5 pannier wall is now its own volume body4 / body5 (owner 2026-11-30: "75.1 yes"); was read 76 (area body)
+			{top	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; was read 20 (area body)
+			{bottom	19.05}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): belly 19.05 (Mk IV hull figures, no Gates of Hell Mk IX [I]); was read 20 (area body)
+		}
+	}
+	; 2026-11-30 (owner 2026-11-30: "75.1 yes", pannier wall as a thin box; "Spaced plates are their own thing"): new volume body4, the 63.5 mm pannier outer wall, left side, as its own layer
+	;   outside the 38.1 lower hull side (form c; box in the .mdl); the 38.1 plate behind stays its own plate (each layer its own volume, never the sum); pannier wall 63.5 = Mk IV hull figures, no Gates of Hell Mk IX [I] (churchill_mk4.ext:63-64);
+	;   tag and component body; the body area is 0, so these own slots are read; outer face and edges 63.5, back face 0.1; was: no volume (the wall sat inside the track volume, the side read 38.1)
+	{volume "body4" {tags "body"} {component "body"} {thickness 63.5 {rear 0.1}}}
+	; 2026-11-30 (owner 2026-11-30: "75.1 yes", pannier wall as a thin box; "Spaced plates are their own thing"): new volume body5, the 63.5 mm pannier outer wall, right side, as its own layer
+	;   outside the 38.1 lower hull side (form c; box in the .mdl); the 38.1 plate behind stays its own plate (each layer its own volume, never the sum); pannier wall 63.5 = Mk IV hull figures, no Gates of Hell Mk IX [I] (churchill_mk4.ext:63-64);
+	;   tag and component body; the body area is 0, so these own slots are read; outer face and edges 63.5, back face 0.1; was: no volume (the wall sat inside the track volume, the side read 38.1)
+	{volume "body5" {tags "body"} {component "body"} {thickness 63.5 {rear 0.1}}}
+	{volume "turret"	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own plates for every slot (the class macro sides are 0)
+		{thickness 89.4	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret side and rear, cast (no Gates of Hell Mk IX, Mk VII turret figures [I]); cast: nominal 95.25 mm x 0.9390 = 89.4; base
+			{front	152.4}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret front, cast (no Gates of Hell Mk IX, Mk VII turret figures [I]); cast: nominal 152.4 mm x 1 (capped) = 152.4; was read 152 (area turret)
+			{rear	89.4}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret side and rear, cast (no Gates of Hell Mk IX, Mk VII turret figures [I]); cast: nominal 95.25 mm x 0.9390 = 89.4; was read 95 (area turret)
+			{left	89.4}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret side and rear, cast (no Gates of Hell Mk IX, Mk VII turret figures [I]); cast: nominal 95.25 mm x 0.9390 = 89.4; was read 95 (area turret)
+			{right	89.4}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret side and rear, cast (no Gates of Hell Mk IX, Mk VII turret figures [I]); cast: nominal 95.25 mm x 0.9390 = 89.4; was read 95 (area turret)
+			{top	20}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret roof 20, rolled (no Gates of Hell Mk IX, Mk VII turret figures [I]); was read 20 (area turret)
+			{bottom	21}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret floor ring, cast (no Gates of Hell Mk IX, Mk VII turret figures [I]); cast: nominal 25.4 mm x 0.8272 = 21; was read 20 (area turret)
+		}
+	}
 	{extender "shield"
 		{off}
 	}

@@ -3,34 +3,35 @@
 	(include "/properties/building.inc")
 	{props "cornered" "steel" "parts" "construction" "wall" "burning"}
 	("armor_heavy" args 1.0)
+	("armor_use_volume_thickness")	; 2026-12-03 owner "get all the entities done": added; was ray cast steel 0.1 (0.05-0.42 m members read 5-42 mm); [G] Gates of Hell belgian_gate.def uses own thickness
 	{Extension "belgian_gate.mdl"}
-	("vol_body_visible" name(body1) mm(50))
-	("vol_body_visible" name(body10) mm(50))
-	("vol_body_visible" name(body11) mm(50))
-	("vol_body_hidden" name(body12r) mm(50))
-	("vol_body_hidden" name(body13r) mm(50))
-	("vol_body_hidden" name(body14r) mm(50))
-	("vol_body_visible" name(body15) mm(50))
-	("vol_body_visible" name(body16) mm(50))
-	("vol_body_visible" name(body17) mm(50))
-	("vol_body_visible" name(body18) mm(50))
-	("vol_body_visible" name(body19) mm(50))
-	("vol_body_visible" name(body2) mm(50))
-	("vol_body_visible" name(body20) mm(50))
-	("vol_body_visible" name(body21) mm(50))
-	("vol_body_visible" name(body22) mm(50))
-	("vol_body_hidden" name(body23r) mm(50))
-	("vol_body_hidden" name(body24r) mm(50))
-	("vol_body_hidden" name(body25r) mm(50))
-	("vol_body_hidden" name(body26r) mm(50))
-	("vol_body_hidden" name(body27r) mm(50))
-	("vol_body_hidden" name(body28r) mm(50))
-	("vol_body_visible" name(body3) mm(50))
-	("vol_body_visible" name(body4) mm(50))
-	("vol_body_hidden" name(body5r) mm(50))
-	("vol_body_hidden" name(body6r) mm(50))
-	("vol_body_hidden" name(body7r) mm(50))
-	("vol_body_hidden" name(body8r) mm(50))
-	("vol_body_visible" name(body9) mm(50))
+	("vol_body_visible" name(body1) mm(80))	; 2026-12-03: was 50 (not read under ray cast); [G] Gates of Hell belgian_gate.def 80
+	("vol_body_visible" name(body10) mm(80))	; 2026-12-03: was 50 (not read under ray cast); [G] Gates of Hell belgian_gate.def 80
+	("vol_body_visible" name(body11) mm(80))	; 2026-12-03: was 50 (not read under ray cast); [G] Gates of Hell belgian_gate.def 80
+	("vol_body_hidden" name(body12r) mm(80))	; 2026-12-03: was 50 (not read under ray cast); [G] Gates of Hell belgian_gate.def 80
+	("vol_body_hidden" name(body13r) mm(80))	; 2026-12-03: was 50 (not read under ray cast); [G] Gates of Hell belgian_gate.def 80
+	("vol_body_hidden" name(body14r) mm(80))	; 2026-12-03: was 50 (not read under ray cast); [G] Gates of Hell belgian_gate.def 80
+	("vol_body_visible" name(body15) mm(80))	; 2026-12-03: was 50 (not read under ray cast); [G] Gates of Hell belgian_gate.def 80
+	("vol_body_visible" name(body16) mm(80))	; 2026-12-03: was 50 (not read under ray cast); [G] Gates of Hell belgian_gate.def 80
+	("vol_body_visible" name(body17) mm(80))	; 2026-12-03: was 50 (not read under ray cast); [G] Gates of Hell belgian_gate.def 80
+	("vol_body_visible" name(body18) mm(80))	; 2026-12-03: was 50 (not read under ray cast); [G] Gates of Hell belgian_gate.def 80
+	("vol_body_visible" name(body19) mm(80))	; 2026-12-03: was 50 (not read under ray cast); [G] Gates of Hell belgian_gate.def 80
+	("vol_body_visible" name(body2) mm(80))	; 2026-12-03: was 50 (not read under ray cast); [G] Gates of Hell belgian_gate.def 80
+	("vol_body_visible" name(body20) mm(80))	; 2026-12-03: was 50 (not read under ray cast); [G] Gates of Hell belgian_gate.def 80
+	("vol_body_visible" name(body21) mm(80))	; 2026-12-03: was 50 (not read under ray cast); [G] Gates of Hell belgian_gate.def 80
+	("vol_body_visible" name(body22) mm(80))	; 2026-12-03: was 50 (not read under ray cast); [G] Gates of Hell belgian_gate.def 80
+	("vol_body_hidden" name(body23r) mm(80))	; 2026-12-03: was 50 (not read under ray cast); [G] Gates of Hell belgian_gate.def 80
+	("vol_body_hidden" name(body24r) mm(80))	; 2026-12-03: was 50 (not read under ray cast); [G] Gates of Hell belgian_gate.def 80
+	("vol_body_hidden" name(body25r) mm(80))	; 2026-12-03: was 50 (not read under ray cast); [G] Gates of Hell belgian_gate.def 80
+	("vol_body_hidden" name(body26r) mm(80))	; 2026-12-03: was 50 (not read under ray cast); [G] Gates of Hell belgian_gate.def 80
+	("vol_body_hidden" name(body27r) mm(80))	; 2026-12-03: was 50 (not read under ray cast); [G] Gates of Hell belgian_gate.def 80
+	("vol_body_hidden" name(body28r) mm(80))	; 2026-12-03: was 50 (not read under ray cast); [G] Gates of Hell belgian_gate.def 80
+	("vol_body_visible" name(body3) mm(80))	; 2026-12-03: was 50 (not read under ray cast); [G] Gates of Hell belgian_gate.def 80
+	("vol_body_visible" name(body4) mm(80))	; 2026-12-03: was 50 (not read under ray cast); [G] Gates of Hell belgian_gate.def 80
+	("vol_body_hidden" name(body5r) mm(80))	; 2026-12-03: was 50 (not read under ray cast); [G] Gates of Hell belgian_gate.def 80
+	("vol_body_hidden" name(body6r) mm(80))	; 2026-12-03: was 50 (not read under ray cast); [G] Gates of Hell belgian_gate.def 80
+	("vol_body_hidden" name(body7r) mm(80))	; 2026-12-03: was 50 (not read under ray cast); [G] Gates of Hell belgian_gate.def 80
+	("vol_body_hidden" name(body8r) mm(80))	; 2026-12-03: was 50 (not read under ray cast); [G] Gates of Hell belgian_gate.def 80
+	("vol_body_visible" name(body9) mm(80))	; 2026-12-03: was 50 (not read under ray cast); [G] Gates of Hell belgian_gate.def 80
 	{lodclass "decor_medium"}
 }

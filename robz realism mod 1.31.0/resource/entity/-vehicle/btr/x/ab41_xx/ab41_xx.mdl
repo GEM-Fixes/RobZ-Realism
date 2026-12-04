@@ -136,6 +136,7 @@
         }
     }
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living ab41.mdl volume "body1" replaces the wreck volume of that name
 {Volume "body1"
     {Polyhedron "body1.vol"}
     {Bone "body"}
@@ -146,6 +147,7 @@
         42.8911 -0.1959 -12.6080
     }
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living ab41.mdl volume "body2" replaces the wreck volume of that name
 {Volume "body2"
     {Polyhedron "body2.vol"}
     {Bone "body"}
@@ -156,6 +158,7 @@
         9.0143 0.0000 -13.0846
     }
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living ab41.mdl volume "engine" replaces the wreck volume of that name
 {Volume "engine"
     {Polyhedron "engine.vol"}
     {Bone "engine"}
@@ -166,8 +169,9 @@
         -29.3845 -0.1012 -9.5000
     }
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living ab41.mdl volume "Turret" replaces the wreck volume of that name; .vol Turret.vol copied as turret.vol
 {Volume "Turret"
-    {Polyhedron "Turret.vol"}
+    {Polyhedron "turret.vol"}
     {Bone "Turret"}
     {Matrix34
         0.7941 0.0001 -0.0060
@@ -176,6 +180,7 @@
         0.3057 0.3530 9.8915
     }
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living ab41.mdl volume "gun" replaces the wreck volume of that name
 {Volume "gun"
     {Cylinder 2.33537 22.55910}
     {Bone "gun"}
@@ -186,6 +191,7 @@
         -12.8011 1.4108 -0.1305
     }
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living ab41.mdl volume "wheelleft1" replaces the wreck volume of that name
 {Volume "wheelleft1"
     {Cylinder 10.92520 5.04495}
     {Bone "wheell1"}
@@ -196,6 +202,7 @@
         0.0000 0.0747 1.5486
     }
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living ab41.mdl volume "wheelleft2" replaces the wreck volume of that name
 {Volume "wheelleft2"
     {Cylinder 10.92520 5.04495}
     {Bone "wheell2"}
@@ -206,6 +213,7 @@
         0.0000 -0.0751 2.5849
     }
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living ab41.mdl volume "wheelright1" replaces the wreck volume of that name
 {Volume "wheelright1"
     {Cylinder 10.92520 5.04495}
     {Bone "wheelr1"}
@@ -216,6 +224,7 @@
         0.0000 0.0000 -2.3041
     }
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living ab41.mdl volume "wheelright2" replaces the wreck volume of that name
 {Volume "wheelright2"
     {Cylinder 10.92520 5.04495}
     {Bone "wheelr2"}
@@ -224,5 +233,44 @@
         0.0000 1.0564 0.0000
         0.0000 0.0000 -1.5130
         0.0000 0.0000 -2.2125
+    }
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living ab41.mdl volume "crew" added
+{Volume "crew"
+    {Box 22.3405 21.0623 23.3844}
+    {Bone "body"}
+    {Position 0.0000 0.0000 0.0000}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living ab41.mdl volume "fuel" added
+{Volume "fuel"
+    {Box 16.1841 21.0623 5.3626}
+    {Bone "body"}
+    {Matrix34
+        1.0000 0.0000 0.0000
+        0.0000 0.7166 0.0000
+        0.0000 0.0000 1.0000
+        -24.4000 0.0000 -2.6000
+    }
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living ab41.mdl volume "inventory" added
+{Volume "inventory"
+    {Box 16.1841 21.0623 18.0185}
+    {Bone "body"}
+    {Matrix34
+        2.1541 0.0000 0.0000
+        0.0000 0.9512 0.0000
+        0.0000 0.0000 0.9850
+        10.0000 0.1960 2.8000
+    }
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living ab41.mdl volume "ram" added
+{Volume "ram"
+    {Polyhedron "ram.vol"}
+    {Bone "body"}
+    {Matrix34
+        0.8339 0.0000 0.3302
+        0.0000 1.0000 0.0000
+        -0.3285 0.0000 0.8297
+        0.7590 0.0000 -5.1683
     }
 }

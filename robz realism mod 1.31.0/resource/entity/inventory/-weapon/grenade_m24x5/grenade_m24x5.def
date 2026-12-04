@@ -6,12 +6,14 @@
 		{item "grenade m24x5"}
 	}
 	{nogroupmesh 1}
-	{volume "body1"
-		{able clear {bullet} {select} {contact_ground} {touch} {contact}}
-		{thickness 1}
-	}
-	{volume "body2"
-		{able clear {bullet} {select} {contact_ground} {touch} {contact}}
-		{thickness 1}
-	}
+	; 2026-12-03 (owner: "get all the entities done"): the model grenade_m24x5.mdl has no body1 or body2, so the two blocks below were dead and its "body" read 0 from stuff_grenade.ext
+	;{volume "body1"
+	;	{able clear {bullet} {select} {contact_ground} {touch} {contact}}
+	;	{thickness 1}
+	;}
+	;{volume "body2"
+	;	{able clear {bullet} {select} {contact_ground} {touch} {contact}}
+	;	{thickness 1}
+	;}
+	{volume "body" {thickness 1}}	; 2026-12-03 (owner: "get all the entities done"): [G] Gates of Hell hand grenades 1 (inventory/-weapon/-grenades/anti_personnel/m24/m24.def:11, anti_tank/rpg43/rpg43.def:12); was 0 (class)
 }

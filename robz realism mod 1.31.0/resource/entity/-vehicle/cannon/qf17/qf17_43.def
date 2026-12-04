@@ -3,11 +3,44 @@
 	(include "/properties/cannon.ext")
 	{props "vehicle" "cannon" "wheeled" "round_sandbag2" "vision_cannon_high" "muzzle_large_sides" "big_weapons"}
 
-	("armor_medium")
+	; 2026-11-30 owner: "Then keep working on the armor updates", armour split, "Assume goh is right": ("armor_medium") written out as its armor_cannon areas, thickness per real part, thresholds and
+	; durability as the macro gave them (tur 7 thr 6 dur 15); old line: ("armor_medium")
+	{armor
+		{setting "turret"
+			{thickness 7}	; 2026-12-03 owner: "use actual" (item 85.1): top carriage stays 7, no real figure (2026-11-30 had set the Gates of Hell class figure, cannon_thickness)
+			{threshold  {blast {value 6}}}
+			{durability {blast {value 15}}}
+			{volumes "turret*"}
+		}
+		{setting "gun"
+			{thickness 25}	; 2026-11-30 owner: "Then keep working on the armor updates", armour split, "Assume goh is right": barrel and cradle 25 ("gun" thickness) [G] goh 76mm_qf17.inc armor_heavy_cannon; was 7 (armor_medium)
+			{threshold  {blast {value (* 0.8 6)}}}
+			{durability {blast {value (* 0.8 15)}}}
+			{volumes "gun*"}
+		}
+		{setting "shield"
+			{thickness 8}	; 2026-11-30 owner: "Then keep working on the armor updates", armour split, "Assume goh is right": shield 8, one plate figure (goh has two shield volumes, this model one) [G] goh 76mm_qf17.inc armor_heavy_cannon; was 4 (armor_medium)
+			{durability
+				{blast {value (* 7 3)}}
+				{pierce {value 999}}
+			}
+			{volumes "shield*"}
+		}
+		{setting "wheel"
+			{thickness 0.5}	; 2026-11-30 owner: "Then keep working on the armor updates", armour split, "Assume goh is right": tyre 0.5 ("wheel" macro); old figure raised against rifle bullets [G] goh 76mm_qf17.inc armor_heavy_cannon; was 14 (armor_medium)
+			{volumes "wheel*"}
+		}
+		{setting "body"
+			{thickness 10}	; 2026-12-03 owner: "use actual" (item 85.1): carriage and trails stay 10, no real figure (2026-11-30 had set the Gates of Hell class figure, cannon_thickness)
+			{threshold  {blast {value 6}}}
+			{durability {blast {value 15}}}
+			{volumes "body*"}
+		}
+	}
 
 	; --- Godny hitbox armor (ported from GodnyMod: qf17.def) ---
-	("vol_body_part_lower" name(body1))
-	("vol_body_part_lower" name(body2))
+	("vol_body_part_lower" name(body))	; 2026-12-03 ("get all the entities done, dont stop"): setup fault a, the model has one carriage volume "body"; was name(body1) (no such volume)
+	; ("vol_body_part_lower" name(body2))	; 2026-12-03 ("get all the entities done, dont stop"): setup fault a, dead line made a comment: the model has no volume body2 (one carriage volume "body", named on the line above)
 	; --- end Godny hitbox armor ---
 	("crew_wheeled_gun")
 	{boarder
@@ -53,6 +86,8 @@
 	}
 
 	{mass 2000}
+	{volume "standl" {thickness 7}}	; 2026-12-03 ("get all the entities done, dont stop"; owner 93.2: "old carriage"): trail or stand standl 7, the old carriage figure; was 0 (no area, no own figure)
+	{volume "standr" {thickness 7}}	; 2026-12-03 ("get all the entities done, dont stop"; owner 93.2: "old carriage"): trail or stand standr 7, the old carriage figure; was 0 (no area, no own figure)
 	{Extension "qf17.mdl"}
 	(include "/properties/selection/cannon.inc"  scale(0.7))
 

@@ -4,6 +4,8 @@
 	{props "vehicle" "cannon" "wheeled" "round_sandbag2" "vision_cannon_maximum" "muzzle_maximum_nodust" "gun_mode_change_art"}
 	{PatherID  "cannon.large"}
 	("armor_heavy")
+	{armor {setting "gun" {thickness 30}}}	; 2026-12-03 armour split ("Then keep working on the armor updates"; 85.1 "use actual"): gun 30 [G] 150mm_sfh18.def:13 barrel and cradle, was 7
+	{armor {setting "wheel" {thickness 10}}}	; 2026-12-03 armour split ("Then keep working on the armor updates"; 85.1 "use actual"): wheel 10 [G] 150mm_sfh18.def:10-11 solid wheel, was 14
 	{collider "cannon_heavy"}
 
 	; --- Godny hitbox armor (ported from GodnyMod: sfh18_ger2.def) ---
@@ -59,6 +61,8 @@
 		}
 	}
 	{mass 10000}
+	{volume "standl" {thickness 7}}	; 2026-12-03 ("get all the entities done, dont stop"; owner 93.2: "old carriage"): trail or stand standl 7, the old carriage figure; was 0 (no area, no own figure)
+	{volume "standr" {thickness 7}}	; 2026-12-03 ("get all the entities done, dont stop"; owner 93.2: "old carriage"): trail or stand standr 7, the old carriage figure; was 0 (no area, no own figure)
 	{Extension "sfh18.mdl"}
 	(include "/properties/selection/cannon.inc"  scale(0.7))
 

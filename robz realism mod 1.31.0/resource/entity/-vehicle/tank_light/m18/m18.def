@@ -10,41 +10,43 @@
 	{extender "enumerator"}
 
 	; --- Godny hitbox armor (ported from GodnyMod: m18.def) ---
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret and body macro sides 0 below, so the own plates of each
+	;   volume are read (eGameEntityArmor.cpp:135). Figures: Gates of Hell m18_hellcat.ext (real mm); open top 0.1. Not run in the game.
 	{Volume "body1"	;нижн€€ часть корпуса
 		{tags "body"}
 		{component "body"}
 		{able {holed}}
-		{thickness 12.7
+		{thickness 12.7	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): lower hull front, sides and rear 12.7 now read, [G] Gates of Hell m18_hellcat.ext:54, :67; was read 32 front / 8 sides / 12 rear (body area)
 			;	{front	12.7}
 			;	{rear	12.7}
-			{top	0.1}	;внутренн€€ стенка
-			{bottom	5}
+			{top	0.1}	;внутренн€€ стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner top 0.1 now read; was read 18 (body area)
+			{bottom	8}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): belly, [G] Gates of Hell m18_hellcat.ext:56 (8); was 5 own, read 18 (body area)
 		}
 	}
 	{Volume "body2"	;верхн€€ часть корпуса
 		{tags "body"}
 		{component "body"}
-		{thickness 12.7
+		{thickness 12.7	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): glacis and upper sides 12.7 now read, [G] Gates of Hell m18_hellcat.ext:60; was read 32 front / 8 sides (body area)
 			;	{front	12.7}
-			;	{rear	12.7}
-			{top	8}
-			{bottom	5}
+			{rear	5}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): firewall half (rear slot against body3), [G] Gates of Hell m18_hellcat.ext:62 (body2 rear 5); was commented, read 12 (body area)
+			{top	8}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): hull roof 8 now read, [G] Gates of Hell m18_hellcat.ext:61; was read 18 (body area)
+			{bottom	8}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): sponson floor, [G] Gates of Hell m18_hellcat.ext:63 (8); was 5 own, read 18 (body area)
 		}
 	}
 	{Volume "body3"	;моторное верх
 		{tags "body"}
 		{component "body"}
-		{thickness 12.7
-			;	{front	12.7}
+		{thickness 12.7	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine bay sides and rear 12.7 now read, [G] Gates of Hell m18_hellcat.ext:73; was read 8 sides / 12 rear (body area)
+			{front	5}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): firewall half (front slot against body2), [G] Gates of Hell m18_hellcat.ext:74 (engine2 front 5); was commented, read 32 (body area)
 			;	{rear	12.7}
-			{top	8}
-			{bottom	5}
+			{top	8}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine deck 8 now read, [G] Gates of Hell m18_hellcat.ext:75; was read 18 (body area)
+			{bottom	12.7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): sponson floor over the engine, [G] Gates of Hell m18_hellcat.ext:73 (engine2 base 12.7); was 5 own, read 18 (body area)
 		}
 	}
 	{Volume "body4"	;люк к трансмиссии
 		{tags "body"}
 		{component "body"}
-		{thickness 12.7
+		{thickness 12.7	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): transmission hatch 12.7 now read, [G] Gates of Hell m18_hellcat.ext:54; was read 32 front / 8 sides (body area)
 			;	{front	12.7}
 			{rear	0.1}	;внутренн€€ стенка
 		;	{top	12.7}
@@ -55,10 +57,10 @@
 		{component "turret"}
 		{tags "turret"}
 		{able {holed}}
-		{thickness 12.7
-			{front	25.4}
-			{rear	12.7}
-			{top	10}
+		{thickness 12.7	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret sides 12.7 now read, [G] Gates of Hell m18_hellcat.ext:79; was read 8 (turret area)
+			{front	25.4}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret front 25.4 now read, [G] Gates of Hell m18_hellcat.ext:80; was read 25 (turret area)
+			{rear	12.7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret rear and bustle 12.7 now read, [G] Gates of Hell m18_hellcat.ext:86; was read 12 (turret area)
+			{top	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): open top: anything passes (owner rule for open-topped vehicles); was 10 own, read 13 (turret area)
 			{bottom	5}
 		}
 	}
@@ -66,7 +68,7 @@
 		{tags "turret"}
 		{component "turret"}
 		{thickness 12.7
-			{front	25.4}
+			{front	25.4}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): lower turret front 25.4 now read, [G] Gates of Hell m18_hellcat.ext:80; was read 25 (turret area)
 			;	{rear	12.7}
 			{top	0.1}	;стык turret и turret1
 			{bottom	5}
@@ -76,6 +78,7 @@
 		{tags "turret"}
 		{component "turret"}
 		{thickness 12.7
+			{top	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): open top of the machine gun basket (owner rule for open-topped vehicles); was read 13 (turret area)
 			{bottom	0.1}	;стык turret и turret2
 		}
 	}
@@ -83,20 +86,20 @@
 	("vol_turret_hole_only" name(hole_man))
 	("vol_turret_hole_only" name(hole_tur))
 	{volume "mantlet"
-		{thickness 19
+		{thickness 25.4	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): gun shield, [G] Gates of Hell m18_hellcat.ext:95-96 (turret4 25.4); was 19 own
 			;	{front	19}
 			{rear	15}	;орудие дает некоторую броню
 		}
 	}
 	{volume "engine"
-		{thickness 10}
+		;{thickness 10}	; 2026-12-03 (owner: "get all the entities done"): leftover own line of "engine", hidden on every slot by the engine area (reads 12 12 12 12 12 12); commented out, read values unchanged
 	}
 	; --- end Godny hitbox armor ---
 	{Volume "gun"
-		{thickness 20}
+		;{thickness 20}	; 2026-12-03 (owner: "get all the entities done"): leftover own line of "gun", hidden on every slot by the gun area (reads 15 15 15 15 15 15); commented out, read values unchanged
 	}
 
-	("armor_light" turret(25 8 12 13) body(32 8 12 18))
+	("armor_light" turret(0 0 0 0) body(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): sides 0, own plates read; was turret(25 8 12 13) body(32 8 12 18)
 	("us_5x_sight")
 
 	("shield" args 10)

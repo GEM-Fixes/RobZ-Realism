@@ -9,8 +9,9 @@
 	{patherId "tank.light"}
 	{tag "heavy_tow"}
 
-	("armor_light" turret(0) body(3 3 3 3))
-	("armor_engine"  t(3 3 3 3))
+	("armor_light" turret(0) body(2 2 2 2))	; 2026-12-03 armour check (owner on k50_tractor: "opel"): body takes the Opel Blitz body figure 2 [G family Opel Blitz] car.ext:198 (body 2, cab 2, engine 1.5, wheels 0.5, fuel 2); the model has body, engine, trackleft, trackright only (no cab, wheel or fuel volume); was body(3 3 3 3) (no source)
+	("armor_engine"  t(1.5 1.5 1.5 1.5))	; 2026-12-03 armour check (owner on k50_tractor: "opel"): engine takes the Opel Blitz engine figure 1.5 [G family Opel Blitz] car.ext:198 (body 2, cab 2, engine 1.5, wheels 0.5, fuel 2); the model has body, engine, trackleft, trackright only (no cab, wheel or fuel volume); was t(3 3 3 3) (no source)
+	{armor {setting "track" {thickness 20}}}	; 2026-12-03 armour check (owner on k50_tractor: "opel") and the np_sdkfz8 track standard: tracks 20, the figure the split German half-tracks read (properties/vehicle.ext:71-81 tracks macro, btr sdkfz8 and np_sdkfz8_flak sheets); merges with the armor_light track area of the same name; was 15 from armor_light track_mm(15) (tank_unarmed.ext:919)
 
 	{boarder
 		{anm "left"
@@ -67,14 +68,14 @@
 		)
 	}
 	{Extension "k50.mdl"}
-	("vol_body_plate_lower" name(body) mm(3))
+	("vol_body_part_lower" name(body))	; 2026-12-03 armour check (owner on k50_tractor: "opel"): own mm(3) hidden by the area body figure of this def (now 2), which is what the volume reads (said once there); was "vol_body_plate_lower" mm(3)
 	{Volume "engine"
 		{component "engine"}
 	}
 	{Volume "trackleft"
-		{thickness 5}
+		;{thickness 5}	; 2026-12-03 armour check (owner on k50_tractor: "opel"): own 5 hidden by the area track figure of this def (now 20), which is what the volume reads (said once there); was 5
 	}
 	{Volume "trackright"
-		{thickness 5}
+		;{thickness 5}	; 2026-12-03 armour check (owner on k50_tractor: "opel"): own 5 hidden by the area track figure of this def (now 20), which is what the volume reads (said once there); was 5
 	}
 }

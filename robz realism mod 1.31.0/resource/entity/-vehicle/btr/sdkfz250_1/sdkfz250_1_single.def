@@ -22,7 +22,7 @@
 			{front	14.5}
 			;	{rear	8}
 			{top	0.1}	;внутренняя стенка
-			{bottom	6}
+			{bottom	8}	; 2026-11-30 armour split ("yes begin doing it"): belly, [G] sdkfz250a_1.ext:17 (lower hull 8); was 6
 		}
 	}
 	{volume "body2"	;верх моторного
@@ -31,8 +31,8 @@
 		{thickness 8
 			{front	14.5}
 			{rear	0.1}	;внутренняя стенка
-			;	{top	8}	;гласис
-			{bottom	6}
+			{top	6}	;гласис	; 2026-11-30 armour split ("yes begin doing it"): engine deck, [G] sdkfz250a_1.ext:41; was 8 (line was commented out)
+			{bottom	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner face on body1; was 6
 		}
 	}
 	{volume "body3"	;верх отделения управления
@@ -40,10 +40,10 @@
 		{component "body"}
 		{able {holed}}
 		{thickness 8
-			;	{front	8}	;стенка мто
+			{front	0.1}	;стенка мто	; 2026-11-30 armour split ("yes begin doing it"): inner face at the engine hood; was 8 (line was commented out)
 			{rear	0.1}	;внутренняя стенка
 			{top	6}
-			{bottom	6}
+			{bottom	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner face on body1; was 6
 		}
 	}
 	{volume "body4"	;задняя часть десантного
@@ -53,8 +53,8 @@
 		{thickness 8
 			{front	0.1}	;внутренняя стенка
 			;	{rear	8}
-			{top	6}
-			{bottom	6}
+			{top	0.1}	; 2026-11-30 armour split ("yes begin doing it"): open-topped compartment, no roof plate; was 6
+			{bottom	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner face on body1; was 6
 		}
 	}
 	{volume "body5"	;верхняя передняя часть десантного
@@ -64,13 +64,14 @@
 		{thickness 8
 			{front	10}
 			{rear	0.1}	;внутренняя стенка
-			{top	6}
+			{top	0.1}	; 2026-11-30 armour split ("yes begin doing it"): open-topped compartment, no roof plate; was 6
 			{bottom	0.1}	;внутренняя стенка
 		}
 	}
 	{Volume "mgun_shield"
 		{component "mgun_shield"}
-		{thickness 6}
+		{thickness 8	; 2026-11-30 armour split ("yes begin doing it"): MG shield, [G] sdkfz250a_1.ext:46; was 6
+		}
 	}
 	("vol_body_hole_only" name(hole_bod))
 	{volume "engine"
@@ -97,20 +98,20 @@
 	; --- end Godny hitbox armor ---
 	{component "sticky_body"}
 
-	("vol_body_plate_lower" name(body6) mm(15))
-	{volume "engine1"
-		{tags "engine"}
-		{component "engine"}
-		{thickness 20}
-	}
-	{volume "engine2"
-		{tags "engine"}
-		{component "engine"}
-		{thickness 20}
-	}
-	{Volume "fuel"
-		{thickness 1}
-	}
+	;("vol_body_plate_lower" name(body6) mm(15))	; 2026-12-03 (owner: "get all the entities done"): dead line, sdkfz250_1.mdl (body1-5, engine) has no volume body6; kept as a comment, was live
+	;{volume "engine1"	; 2026-12-03 (owner: "get all the entities done"): dead line, sdkfz250_1.mdl (body1-5, engine) has no volume engine1; kept as a comment, was live
+		;{tags "engine"}
+		;{component "engine"}
+		;{thickness 20}
+	;}
+	;{volume "engine2"	; 2026-12-03 (owner: "get all the entities done"): dead line, sdkfz250_1.mdl (body1-5, engine) has no volume engine2; kept as a comment, was live
+		;{tags "engine"}
+		;{component "engine"}
+		;{thickness 20}
+	;}
+	;{Volume "fuel"	; 2026-12-03 (owner: "get all the entities done"): dead line, sdkfz250_1.mdl (body1-5, engine) has no volume fuel; kept as a comment, was live
+		;{thickness 1}
+	;}
 	("armor_medium" args 1.0)
 
 	{placer

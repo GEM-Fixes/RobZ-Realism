@@ -5,7 +5,14 @@
 
 	("armor_medium")
 	; 2026-11-30 owner: "59.7 a": shield (area shield*) 4 -> 8 mm, Pak 38 shield two 4 mm plates with a gap, one model volume: single-plate equivalent 8 [I]
-	{armor {setting "shield" {thickness 8}}}
+	; 2026-12-03 armour split (owner 88.1 "two"): shield area 4 = one 4 mm plate per volume (two plates, 25 mm gap: Pak 40 owner, Pak 38 [H] AWM C153305 + Lone Sentry 50 mm article); was 8 (59.7 a single-plate equivalent)
+	{armor {setting "shield" {thickness 4}}}
+	{Volume "shieldb" {tags "shield"} {component "shield"} {thickness 4}}	; 2026-12-03 armour split (owner 88.1 "two"): rear plate box in the model, 4 mm; was: no volume
+	{Volume "shieldbl" {tags "shield"} {component "shield"} {thickness 4}}	; 2026-12-03 armour split (owner 88.1 "two"): rear plate box in the model, 4 mm; was: no volume
+	{Volume "shieldbr" {tags "shield"} {component "shield"} {thickness 4}}	; 2026-12-03 armour split (owner 88.1 "two"): rear plate box in the model, 4 mm; was: no volume
+	; 2026-12-03 (owner on the Pak 38 / Pak 40 lower apron: "single"): rear apron plate removed with its model box, the lower apron is one 4 mm plate again (shield1, area 4); was: {Volume "shield1b" {tags "shield"} {component "shield"} {thickness 4}}
+	{armor {setting "gun" {thickness 25}}}	; 2026-12-03 armour split ("Then keep working on the armor updates"; 85.1 "use actual"): gun 25 [G] 50mm_pak38.def:10 barrel and cradle, was 7
+	{armor {setting "wheel" {thickness 0.5}}}	; 2026-12-03 armour split ("Then keep working on the armor updates"; 85.1 "use actual"): wheel 0.5 [G] vehicle.ext:546 pneumatic wheel, was 14
 
 	; --- Godny hitbox armor (ported from GodnyMod: pak38.def) ---
 	("vol_gun_part" name(gun2))
@@ -19,8 +26,10 @@
 	{Volume "gun"
 	}
 	{Volume "standl"
+		{thickness 7}	; 2026-12-03 ("get all the entities done, dont stop"; owner 93.2: "old carriage"): trail or stand standl 7, the old carriage figure; was 0 (empty block, no area)
 	}
 	{Volume "standr"
+		{thickness 7}	; 2026-12-03 ("get all the entities done, dont stop"; owner 93.2: "old carriage"): trail or stand standr 7, the old carriage figure; was 0 (empty block, no area)
 	}
 	{Volume "wheelleft"
 	}

@@ -17,18 +17,18 @@
 	{volume "body1"	;бо
 		{tags "body"}
 		{component "body"}
-		{thickness 10
+		{thickness 14	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): side 14 [G] daimler_mk2.ext body1-5 left 14; base; was 10
 			{front	0.1}	;стык body1 и body2
 			{rear	14}
 			{top	8}
-			{bottom	6}
+			{bottom	8}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): floor 8 [G] daimler_mk2.ext body1-5 bottom; was own 6, read 6 own
 		}
 	}
 	{volume "body2"	;мехвод
 		{tags "body"}
 		{component "body"}
-		{thickness 10
-			{front	16}
+		{thickness 14	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): side 14 [G] daimler_mk2.ext body1-5 left 14; base; was 10
+			{front	14}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): driver plate 14 [G] daimler_mk2.ext body1-5 front (was 16, no source); was own 16, read 16 own
 			{rear	0.1}	;стык body1 и body2
 			{top	8}
 			{bottom	0.1}	;стык body2 и body3
@@ -37,31 +37,32 @@
 	{volume "body3"	;гласис
 		{tags "body"}
 		{component "body"}
-		{thickness 10
+		{thickness 14	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): side 14 [G] daimler_mk2.ext body1-5 left 14; base; was 10
 			{front	14}
 			{rear	0.1}	;стык body1 и body3
 			{top	8}
-			{bottom	6}
+			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; was own 6, read 6 own
 		}
 	}
 	{volume "body4"	;нижн€€ передн€€ часть, передний мост
 		{tags "body"}
 		{component "body"}
-		{thickness 10
+		{thickness 14	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): side 14 [G] daimler_mk2.ext body1-5 left 14; base; was 10
 			{front	14}
 			{rear	0.1}	;стык body1 и body4
 			{top	8}
-			{bottom	6}
+			{bottom	8}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): floor 8 [G] daimler_mk2.ext body1-5 bottom; was own 6, read 6 own
 		}
 	}
 	{volume "body5"	;мто
 		{tags "body"}
 		{component "body"}
-		{thickness 10
+		{thickness 14	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): side 14 [G] daimler_mk2.ext body1-5 left 14; base; was 10
+			{front	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, inside body1 (the firewall is body1 rear); was own 10, read 10 own
 			;	{front	10}
 			{rear	14}
-			{top	5}
-			{bottom	6}
+			{top	8}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine deck 8 [G] daimler_mk2.ext engine1 top; was own 5, read 5 own
+			{bottom	8}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): floor 8 [G] daimler_mk2.ext engine1 bottom; was own 6, read 6 own
 		}
 	}
 	{volume "zip1"	;€щик зип на морде
@@ -73,10 +74,11 @@
 		{tags "turret"}
 		{able {holed}}
 		{thickness 14
+			{top	4}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret roof 4 [G] daimler_mk2.ext turret1 top; was own 14, read 14 own
 			{front	16}
-			{rear	14}
+			{rear	10}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret rear 10 [G] daimler_mk2.ext turret1 rear; was own 14, read 14 own
 			;	{top	6}
-			{bottom	6}
+			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, turret floor inside the hull; was own 6, read 6 own
 		}
 	}
 	("vol_turret_hole_only" name(hole_man))
@@ -142,8 +144,8 @@
 	("wheel" args "wheelleft1")
 	("wheel" args "wheelright2")
 	("wheel" args "wheelleft2")
-	("wheel" args "wheelright3")
-	("wheel" args "wheelleft3")
+	;("wheel" args "wheelright3")	; 2026-12-03 (owner: "get all the entities done"): dead line, mk2daimler.mdl (two wheels a side) has no volume wheelright3; kept as a comment, was live
+	;("wheel" args "wheelleft3")	; 2026-12-03 (owner: "get all the entities done"): dead line, mk2daimler.mdl (two wheels a side) has no volume wheelleft3; kept as a comment, was live
 
 	{mass 8130}
 	{Chassis

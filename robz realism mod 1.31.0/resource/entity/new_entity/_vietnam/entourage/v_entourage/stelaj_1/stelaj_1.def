@@ -7,6 +7,6 @@
 	{mass 100}
 
 	{Extension "stelaj_1.mdl"}
-	("vol_body_fire" name(body) mm(15))
+	{Volume "body" {Tags "body" "fire"}}	; 2026-12-03 owner "get all the entities done": was ("vol_body_fire" name(body) mm(15)), mm not read: the ray cast area body* (construction armor_medium) reads path length x material wood 0.01 [G same convention]
 	{lodclass "decor_medium"}
 }

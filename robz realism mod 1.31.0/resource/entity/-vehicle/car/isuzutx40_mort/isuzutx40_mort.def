@@ -9,30 +9,30 @@
 	{Volume "cabin1"
 		{tags "cabin"}
 		{component "cabin"}
-		{thickness 1}
+		;{thickness 1}	; 2026-12-03 armour check ("get all the entities done, dont stop"): own 1 hidden by the area cabin figure 2 of this def, which is what the volume reads (said once there); was 1
 	}
 	{Volume "bodyback"
-		{Thickness 3}
+		;{Thickness 3}	; 2026-12-03 armour check ("get all the entities done, dont stop"): own 3 hidden by the area body figure 2 of this def, which is what the volume reads (said once there); was 3
 	}
 	{Volume "bodyback1"
 		{tags "body"}
 		{component "bodyback"}
-		{Thickness 3}
+		;{Thickness 3}	; 2026-12-03 armour check ("get all the entities done, dont stop"): own 3 hidden by the area body figure 2 of this def, which is what the volume reads (said once there); was 3
 	}
 	{Volume "bodyback2"
 		{tags "body"}
 		{component "bodyback"}
-		{Thickness 3}
+		;{Thickness 3}	; 2026-12-03 armour check ("get all the entities done, dont stop"): own 3 hidden by the area body figure 2 of this def, which is what the volume reads (said once there); was 3
 	}
 	{Volume "bodyback3"
 		{tags "body"}
 		{component "bodyback"}
-		{Thickness 3}
+		;{Thickness 3}	; 2026-12-03 armour check ("get all the entities done, dont stop"): own 3 hidden by the area body figure 2 of this def, which is what the volume reads (said once there); was 3
 	}
 	{Volume "bodyback4"
 		{tags "body"}
 		{component "bodyback"}
-		{Thickness 3}
+		;{Thickness 3}	; 2026-12-03 armour check ("get all the entities done, dont stop"): own 3 hidden by the area body figure 2 of this def, which is what the volume reads (said once there); was 3
 	}
 	; --- end Godny hitbox armor ---
 	("armor_medium" args 1.0)
@@ -99,6 +99,7 @@
 	}
 
 	{Extension "isuzutx40_mort.mdl"}
+	{volume "gun" {thickness 5}}	; 2026-12-03 (owner 108.1: "108.1 estimate"): gun is the 90 mm Type 97 mortar tube: 5 [E] = the figure every mortar tube in this mod reads (mortars class gun area 5, no tube source found by the mortar job); was 0 (no line)
 
 	{bone "foresight"
 		{limits -30 5}
@@ -106,4 +107,10 @@
 	{bone "turret"
 		{speed 0.005}
 	}
+	; 2026-12-03 armour split ("give them opel"): Opel Blitz figures for this soft truck or car as a family, [G family Opel Blitz] Gates of Hell car.ext:198 (body(2.0) engine(1.5), cab part of body), vehicle.ext:546 (wheel 0.5), vehicle.ext:440 (fuel 2)
+	{armor {setting "body" {thickness 2}}}	; 2026-12-03 armour split ("give them opel"): area body (body*, bed) 4 -> 2 mm; was 4
+	{armor {setting "cabin" {thickness 2}}}	; 2026-12-03 armour split ("give them opel"): area cabin 1.5 -> 2 mm; was 1.5
+	{armor {setting "engine" {thickness 1.5}}}	; 2026-12-03 armour split ("give them opel"): area engine 6 -> 1.5 mm; was 6
+	{armor {setting "wheel" {thickness 0.5}}}	; 2026-12-03 armour split ("give them opel"): area wheel 2 -> 0.5 mm; was 2
+	{volume "fuel" {thickness 2}}	; 2026-12-03 armour split ("give them opel"): fuel tank 1 -> 2 mm; was 1 (own)
 }

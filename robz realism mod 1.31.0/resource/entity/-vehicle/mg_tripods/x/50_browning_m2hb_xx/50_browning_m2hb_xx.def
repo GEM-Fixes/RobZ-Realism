@@ -1,4 +1,22 @@
 ; same as the other 1 def here; body in 50_browning_m2hb_xx_body.inc
 {game_entity
 	(include "50_browning_m2hb_xx_body.inc")
+	{volume "support1"	; 2026-12-03 (owner: "get all the entities done"): added, the wreck read 0/0/0/0/0/0 here
+		;{thickness 7	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living 50_browning_m2hb figures (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		;}
+		{thickness 5	; 2026-12-03 (owner 104.1: "check realistic figure"): MG tripod leg 5 [E] as the living tripod: wave22 re-run, wreck takes what the living 50_browning_m2hb reads now (same volume); was 7/7/7/7/7/7 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "support2"	; 2026-12-03 (owner: "get all the entities done"): added, the wreck read 0/0/0/0/0/0 here
+		;{thickness 7	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living 50_browning_m2hb figures (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		;}
+		{thickness 5	; 2026-12-03 (owner 104.1: "check realistic figure"): MG tripod leg 5 [E] as the living tripod: wave22 re-run, wreck takes what the living 50_browning_m2hb reads now (same volume); was 7/7/7/7/7/7 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "support3"	; 2026-12-03 (owner: "get all the entities done"): added, the wreck read 0/0/0/0/0/0 here
+		;{thickness 7	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living 50_browning_m2hb figures (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		;}
+		{thickness 5	; 2026-12-03 (owner 104.1: "check realistic figure"): MG tripod leg 5 [E] as the living tripod: wave22 re-run, wreck takes what the living 50_browning_m2hb reads now (same volume); was 7/7/7/7/7/7 (front/top/left/right/rear/bottom)
+		}
+	}
 }

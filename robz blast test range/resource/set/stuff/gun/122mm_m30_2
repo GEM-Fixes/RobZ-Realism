@@ -1,0 +1,31 @@
+{from "pattern gun2"     ; "m30 direct fire"
+	{filling "bullet122 rus"}
+	{fireSound "gun/howitzer/122mm_d25"}
+	{reloadSound "tankgun_r04"}
+	("range_grazing_howitzer")
+	{parameters "heat"
+		("damage_heat" damage(120) max(200))
+	}
+	{speed 515}
+	{range 200 200}
+	{rechargeTime 16}
+	("caliber_maximum")
+	("accuracy_grazinghowitzer_high_200m_anti_far")
+	(mod "mp"
+		{tag "prepare"}
+		{Special
+			{Mode aim}
+			{PrepareTime 0.1}
+			{PrepareCursor "cannon_shot"}
+		}
+	)
+	{parameters "robz_sh460"	; TEST shrapnel_v3 2026-11-30 (owner: "Deploy the sharpnel test with the 122 and 76 indirect and direct"): M-30 Sh-460 shrapnel in direct mode (block "robz_sh460" of 122mm_m30_2); plan 2 probe stream shrapnel2_tail_122d
+		{range 200 200}	; TEST shrapnel_v3 2026-11-30 (owner: "Deploy the sharpnel test with the 122 and 76 indirect and direct"): = the range of this mode
+		{speed 515}	; TEST shrapnel_v3 2026-11-30 (owner: "Deploy the sharpnel test with the 122 and 76 indirect and direct"): speed 515 of 122mm_m30_2; gravity 4.0 of range_grazing_howitzer
+		{gravity 4}	; TEST shrapnel_v3 2026-11-30 (owner: "Deploy the sharpnel test with the 122 and 76 indirect and direct"): as the speed line
+		{healthDamage 500}	; TEST shrapnel_v3 2026-11-30 (owner: "Deploy the sharpnel test with the 122 and 76 indirect and direct"): the man the head itself strikes dies, as the stage-1 rounds
+		{projectileDamage 3}	; TEST shrapnel_v3 2026-11-30 (owner: "Deploy the sharpnel test with the 122 and 76 indirect and direct"): head pierce as the stage-1 rounds
+		{projectileDamageTable {0 3} {16 2} {32 1}}	; TEST shrapnel_v3 2026-11-30 (owner: "Deploy the sharpnel test with the 122 and 76 indirect and direct"): as the stage-1 rounds
+		{bullet_view "howitzer_shell" {tail "shrapnel2_tail_122d" "root"}}	; TEST shrapnel_v3 2026-11-30 (owner: "Deploy the sharpnel test with the 122 and 76 indirect and direct"): tail bone root (the shell model has no basis)
+	}
+}

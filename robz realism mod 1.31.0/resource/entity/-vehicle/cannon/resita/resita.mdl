@@ -391,3 +391,36 @@
 		0	0	0.885115
 	}
 }
+; 2026-12-03 (owner: "double", Resita spaced shield, form c): new box shieldb on bone shield = rear plate of shield, same size and rotation, 0.12 units (6 mm) thick, centre moved 0.86 units along the plate normal to the crew side (0.4 half front box + 0.4 = 20 mm gap + 0.06); [H] Wikipedia 75 mm Resita Model 1943 + valka.cz: two 6 mm plates, 20 mm gap; thickness in the def; was: no volume
+{Volume "shieldb"
+	{Box 19.5 21 0.12}
+	{Bone "shield"}
+	{Matrix34
+		0	-1	0
+		-0.431194	0	0.902259
+		-0.902259	0	-0.431194
+		3.67354	-1.39722	7.39603
+	}
+}
+; 2026-12-03 (owner: "double", Resita spaced shield, form c): new box shield1b on bone shield = rear plate of shield1, same size and rotation, 0.12 units (6 mm) thick, centre moved 0.86 units along the plate normal to the crew side (0.4 half front box + 0.4 = 20 mm gap + 0.06); [H] Wikipedia 75 mm Resita Model 1943 + valka.cz: two 6 mm plates, 20 mm gap; thickness in the def; was: no volume
+{Volume "shield1b"
+	{Box 8 13.7251 0.12}
+	{Bone "shield"}
+	{Matrix34
+		-0.639366	-0.707469	-0.301162
+		-0.423805	-0.00255979	0.90575
+		-0.641561	0.70674	-0.298192
+		-0.13693	-13.0727	9.64701
+	}
+}
+; 2026-12-03 (owner: "double", Resita spaced shield, form c): new box shield2b on bone shield = rear plate of shield2, same size and rotation, 0.12 units (6 mm) thick, centre moved 0.86 units along the plate normal to the crew side (0.4 half front box + 0.4 = 20 mm gap + 0.06); [H] Wikipedia 75 mm Resita Model 1943 + valka.cz: two 6 mm plates, 20 mm gap; thickness in the def; was: no volume
+{Volume "shield2b"
+	{Box 8 13.7251 0.12}
+	{Bone "shield"}
+	{Matrix34
+		0.643618	-0.700696	0.307867
+		-0.432416	-0.00102065	0.901674
+		-0.631484	-0.713461	-0.303649
+		-0.06589	10.25912	9.61687
+	}
+}

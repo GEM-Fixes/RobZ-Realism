@@ -19,15 +19,26 @@
 	{Volume "part5"
 	}
 	{Volume "pivot_back"
+		{thickness 10	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living pak44 figures (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
 	}
 	{Volume "pivot_front"
+		{thickness 10	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living pak44 figures (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
 	}
 	{Volume "standl"
+		{thickness 10	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living pak44 figures (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
 	}
 	{Volume "turret2"
 	}
 	{Volume "wheell1"
 	}
 	{Volume "wheelr2"
+	}
+	{volume "turret1"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 7/7/7/7/7/7 before
+		{tags "turret"}	; living tags of the copied volume, was none
+		{thickness 7	; 2026-12-03 (owner: "Copy them"): wreck volume = the living pak44 volume (same shape), takes what the living reads now; was 7/7/7/7/7/7 (front/top/left/right/rear/bottom)
+		}
 	}
 }

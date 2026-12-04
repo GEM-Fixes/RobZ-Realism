@@ -3,6 +3,13 @@
 	(include "/properties/construction.inc")
 	("armor_medium" args 0.1)
 	{Extension "fence2000_col3.mdl"}
+	; armour 2026-12-03, owner "get all the entities done" (bunkers: "included"). Read before changing a figure:
+	; body* and roof* volumes here are ray cast (construction_generic.inc armor_construction, the same rule as
+	; Gates of Hell construction_generic.inc [G]): thickness = path through the volume x steelEquivalent of the
+	; material x 1000. Material here: concrete 0.1, so 1 m reads 100 mm.
+	; The mm() / Thickness figures of body* volumes below are not read (left as they were).
+	; Volumes not named body* (col*, colonna*, fence*) are not ray cast: they read their own 20 mm.
+	; Model is a base game file (not in this folder). No source matched to this model: geometry kept, listed in wave21 fort records.
 	{props "concrete" "small" "parts" "construction" "no_destroyed_stamp"}
 
 	("vol_body_visible" name(colonna1) mm(20))

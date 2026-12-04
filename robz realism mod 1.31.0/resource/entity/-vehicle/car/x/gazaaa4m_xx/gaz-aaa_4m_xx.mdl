@@ -179,36 +179,40 @@
 		}
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living gaz-aaa_4m.mdl volume "body" replaces the wreck volume of that name; .vol body.vol copied as body_live.vol
 {Volume "body"
-	{Polyhedron "body.vol"}
+	{Polyhedron "body_live.vol"}
 	{Bone "body"}
 	{Matrix34
-		0.00167799	0.999815	-0.019185
-		-0.996195	0	-0.0871558
-		-0.0871397	0.0192582	0.99601
-		0.305943	-4.38924	-1.19741
+		0	1	0
+		-1	0	0
+		0	0	1
+		0.173013	-4.47298	-2.52332
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living gaz-aaa_4m.mdl volume "bodyback" replaces the wreck volume of that name; .vol bodyback.vol copied as bodyback_live.vol
 {Volume "bodyback"
-	{Polyhedron "bodyback.vol"}
+	{Polyhedron "bodyback_live.vol"}
 	{Bone "bodyback"}
 	{Matrix34
-		0	0.998143	-0.0609193
-		-0.996195	-0.00530963	-0.0869939
-		-0.0871557	0.0606875	0.994344
-		0.386031	-3.58195	3.25669
+		0	1	0
+		-1	0	0
+		0	0	1
+		-0.157761	-2.81964	1.24293
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living gaz-aaa_4m.mdl volume "cabin" replaces the wreck volume of that name; .vol cabin.vol copied as cabin_live.vol
 {Volume "cabin"
-	{Polyhedron "cabin.vol"}
+	{Polyhedron "cabin_live.vol"}
 	{Bone "cabin"}
 	{Matrix34
 		0	1	0
-		-0.996195	0	-0.0871557
-		-0.0871557	0	0.996195
-		1.3962	-4.19136	-12.2551
+		-1	0	0
+		0	0	1
+		0.0467764	-3.74194	-12.9882
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living gaz-aaa_4m.mdl volume "engine" replaces the wreck volume of that name
 {Volume "engine"
 	{Polyhedron "engine.vol"}
 	{Bone "engine"}
@@ -216,7 +220,7 @@
 		0	1	0
 		-1	0	0
 		0	0	1
-		1.22122	-1.31799	-6.25058
+		0.0464524	-2.12491	-4.75334
 	}
 }
 {Volume "part1"
@@ -249,83 +253,97 @@
 		-7.19827	0.281517	-10.9041
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living gaz-aaa_4m.mdl volume "shield" replaces the wreck volume of that name; .vol shield.vol copied as shield_live.vol
 {Volume "shield"
-	{Polyhedron "shield.vol"}
+	{Polyhedron "shield_live.vol"}
 	{Bone "shield"}
 	{Matrix34
-		0	0.998143	-0.060919
-		-0.996195	-0.00530937	-0.0869939
-		-0.0871557	0.0606872	0.994344
-		-1.65665	2.04867	-9.97342
+		0	1	0
+		-1	0	0
+		0	0	1
+		-0.895131	3.37165	-9.27061
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living gaz-aaa_4m.mdl volume "wheelleft1" replaces the wreck volume of that name; .vol wheelleft1.vol copied as wheelleft1_live.vol
 {Volume "wheelleft1"
-	{Polyhedron "wheelleft1.vol"}
+	{Polyhedron "wheelleft1_live.vol"}
 	{Bone "wheell1"}
 	{Matrix34
 		0	1	0
-		-0.965926	0	0.258819
-		0.258819	0	0.965926
-		0.127214	0.343128	-1.72539
+		-1	0	0
+		0	0	1
+		-0.143957	-0.0846748	-1.91888
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living gaz-aaa_4m.mdl volume "wheelleft2" replaces the wreck volume of that name; .vol wheelleft2.vol copied as wheelleft2_live.vol
 {Volume "wheelleft2"
-	{Polyhedron "wheelleft2.vol"}
+	{Polyhedron "wheelleft2_live.vol"}
 	{Bone "wheell2"}
 	{Matrix34
-		0	0.984808	-0.173648
+		0	1	0
 		-1	0	0
-		0	0.173648	0.984808
-		-0.220303	-0.381062	-3.31275
+		0	0	1
+		-0.14397	-0.168142	-3.68533
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living gaz-aaa_4m.mdl volume "wheelleft3" replaces the wreck volume of that name; .vol wheelleft3.vol copied as wheelleft3_live.vol
 {Volume "wheelleft3"
-	{Polyhedron "wheelleft3.vol"}
+	{Polyhedron "wheelleft3_live.vol"}
 	{Bone "wheell3"}
 	{Matrix34
 		0	1	0
 		-1	0	0
 		0	0	1
-		-0.220302	0.199978	-3.32859
+		-0.143969	-0.16814	-3.68533
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living gaz-aaa_4m.mdl volume "wheelright1" replaces the wreck volume of that name; .vol wheelright1.vol copied as wheelright1_live.vol
 {Volume "wheelright1"
-	{Polyhedron "wheelright1.vol"}
+	{Polyhedron "wheelright1_live.vol"}
 	{Bone "wheelr1"}
 	{Matrix34
-		0	-0.906307	-0.42262
-		-0.939693	0.144546	-0.309974
-		0.34202	0.397132	-0.851651
-		-0.920927	-0.602833	1.41823
+		0	-1	0
+		-1	0	0
+		0	0	-1
+		-0.143958	-0.0847168	2.07375
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living gaz-aaa_4m.mdl volume "wheelright2" replaces the wreck volume of that name; .vol wheelright2.vol copied as wheelright2_live.vol
 {Volume "wheelright2"
-	{Polyhedron "wheelright2.vol"}
+	{Polyhedron "wheelright2_live.vol"}
 	{Bone "wheelr2"}
 	{Matrix34
-		0	-0.996195	0.0871554
+		0	-1	0
 		-1	0	0
-		0	-0.0871553	-0.996195
-		-0.00165749	0.4296	4.17488
+		0	0	-1
+		-0.14397	-0.16815	3.84007
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living gaz-aaa_4m.mdl volume "wheelright3" replaces the wreck volume of that name; .vol wheelright3.vol copied as wheelright3_live.vol
 {Volume "wheelright3"
-	{Polyhedron "wheelright3.vol"}
+	{Polyhedron "wheelright3_live.vol"}
 	{Bone "wheelr3"}
 	{Matrix34
-		0	-0.996195	0.0871554
+		0	-1	0
 		-1	0	0
-		0	-0.0871553	-0.996195
-		-0.00165844	0.4296	4.17488
+		0	0	-1
+		-0.143969	-0.168152	3.84007
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living gaz-aaa_4m.mdl volume "body_gun" replaces the wreck volume of that name
 {Volume "body_gun"
-	{Box 43.2976 21.9839 19.685}
+	{Cylinder 8.36614 19.685}
 	{Bone "body_gun"}
+	{Position 0.0368805	0.0842423	9.83095}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living gaz-aaa_4m.mdl volume "inventory" added
+{Volume "inventory"
+	{Polyhedron "inventory.vol"}
+	{Bone "bodyback"}
 	{Matrix34
-		-0.145731	0	-0.989324
-		-0.989324	0	0.145731
 		0	1	0
-		1.35121	-1.02584	19.1027
+		-1	0	0
+		0	0	1
+		-0.157761	-2.81964	1.24293
 	}
 }

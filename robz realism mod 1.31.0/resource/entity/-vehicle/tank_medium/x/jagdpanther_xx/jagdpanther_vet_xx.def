@@ -1,4 +1,18 @@
 ; same as the other 1 def here; body in jagdpanther_body.inc
 {game_entity
 	(include "jagdpanther_body.inc")
+	{volume "body"	; 2026-12-03 (owner: "get all the entities done"): added, the wreck read 80/0/0/0/40/0 here
+		{thickness 40	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living jagdpanther_vet figures (geometry differs, mapped by face direction, living volume body1; front,rear = the living class area figure); was 80/0/0/0/40/0 (front/top/left/right/rear/bottom)
+			{front 80}	; was 80
+			{right 50}	; was 0
+		}
+	}
+	{volume "body2"	; 2026-12-03 (owner: "get all the entities done"): added, the wreck read 80/0/0/0/40/0 here
+		{thickness 17	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living jagdpanther_vet figures (geometry differs, mapped by face direction; front,rear = the living class area figure); was 80/0/0/0/40/0 (front/top/left/right/rear/bottom)
+			{front 80}	; was 80
+			{top 25}	; was 0
+			{left 25}	; was 0
+			{rear 40}	; was 40
+		}
+	}
 }

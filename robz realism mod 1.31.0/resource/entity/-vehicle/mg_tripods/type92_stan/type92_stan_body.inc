@@ -55,11 +55,14 @@
 {Volume "body1"
 	{tags "body"}
 	{able{obstacle 0}}
-	{thickness 1}
+	; {thickness 1} 2026-12-03 owner: "get all the entities done": own 1 was hidden by the body area (armor setting body above); the area figure stands, said once
 	{component "body"}
 }
-("vol_body_plate_no_obstacle_blast" name(body2) mm(1))
-("vol_body_plate_no_obstacle_blast" name(body3) mm(1))
-("vol_body_plate_no_obstacle_blast" name(body4) mm(1))
+{Volume "body2" {tags "body"} {able {obstacle 0} {blast 0}} {component "body"}}
+; 2026-12-03 owner: "get all the entities done": was ("vol_body_plate_no_obstacle_blast" name(body2) mm(1)), own 1 hidden by the body area (armor setting body above); same volume without the dead figure
+{Volume "body3" {tags "body"} {able {obstacle 0} {blast 0}} {component "body"}}
+; 2026-12-03 owner: "get all the entities done": was ("vol_body_plate_no_obstacle_blast" name(body3) mm(1)), own 1 hidden by the body area (armor setting body above); same volume without the dead figure
+{Volume "body4" {tags "body"} {able {obstacle 0} {blast 0}} {component "body"}}
+; 2026-12-03 owner: "get all the entities done": was ("vol_body_plate_no_obstacle_blast" name(body4) mm(1)), own 1 hidden by the body area (armor setting body above); same volume without the dead figure
 
 {Texmod "dunkelgelb"}

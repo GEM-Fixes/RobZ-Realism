@@ -3,17 +3,57 @@
 	{volume "body"
 	}
 	{volume "body2"
+		{thickness 60	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living su152 figures (geometry differs, slots agree); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{front 75}	; was 0
+			{top 20}	; was 0
+			{bottom 25}	; was 0
+		}
 	}
 	{volume "body3"
+		{thickness 75	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living su152 figures (geometry differs, slots agree); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{right 0.1}	; was 0
+			{rear 0.1}	; was 0
+		}
 	}
 	{volume "trackleft"
 	}
 	{volume "trackright"
 	}
 	{Volume "engine"
+		{thickness 60	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living su152 figures (geometry differs, slots agree); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{front 0.1}	; was 0
+			{top 30}	; was 0
+			{bottom 0.1}	; was 0
+		}
 	}
 	{Volume "gun"
 	}
 	{Volume "mantlet"
+		{thickness 94.7	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living su152 figures (geometry differs, slots agree); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{rear 0.1}	; was 0
+		}
+	}
+	{volume "body1"	; 2026-12-03 (owner: "get all the entities done"): added, the wreck read 0/0/0/0/0/0 here
+		{thickness 0.1	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living su152 figures (geometry differs, slots agree); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{top 20}	; was 0
+			{left 60}	; was 0
+			{right 60}	; was 0
+		}
+	}
+	{volume "crew"	; 2026-12-03 (owner: "get all the entities done"): added, the wreck read 0/0/0/0/0/0 here
+		{thickness 1	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living su152 figures (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "body4"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{tags "body"}	; living tags of the copied volume, was none
+		{thickness 60	; 2026-12-03 (owner: "Copy them"): wreck volume = the living su152 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{top 0.1}	; was 0
+			{bottom 40}	; was 0
+		}
+	}
+	{volume "inventory"	; 2026-12-03 (owner: "Copy them"): block added, wreck volume replaced by the living one; read 0/0/0/0/0/0 before
+		{tags "explosive"}	; living tags of the copied volume, was none
+		{thickness 0.1	; 2026-12-03 (owner: "Copy them"): wreck volume = the living su152 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
 	}
 }

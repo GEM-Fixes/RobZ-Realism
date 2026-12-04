@@ -472,8 +472,9 @@
 		}
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz250_7.mdl volume "body" replaces the wreck volume of that name; .vol body.vol copied as body_live.vol
 {Volume "body"
-	{Polyhedron "body.vol"}
+	{Polyhedron "body_live.vol"}
 	{Bone "body"}
 	{Matrix34
 		1	-1.57356e-005	0
@@ -482,8 +483,9 @@
 		10.9052	13.7862	-9.22706
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz250_7.mdl volume "engine" replaces the wreck volume of that name; .vol engine.vol copied as engine_live.vol
 {Volume "engine"
-	{Polyhedron "engine.vol"}
+	{Polyhedron "engine_live.vol"}
 	{Bone "engine"}
 	{Matrix34
 		1	-1.57356e-005	0
@@ -502,6 +504,7 @@
 		-0.104996	-0.162661	0.367793
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz250_7.mdl volume "trackleft" replaces the wreck volume of that name
 {Volume "trackleft"
 	{Box 65 16.95 7}
 	{Bone "wheelsl"}
@@ -512,6 +515,7 @@
 		14.2261	1.47947	-3.28754
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz250_7.mdl volume "trackright" replaces the wreck volume of that name
 {Volume "trackright"
 	{Box 65 16.9 7}
 	{Bone "wheelsr"}
@@ -530,5 +534,16 @@
 		0	0.999998	-0.0019522
 		-0.00777571	-0.00195216	-0.999968
 		0.00325503	-0.0955686	-0.379103
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz250_7.mdl volume "ram" added
+{Volume "ram"
+	{Polyhedron "ram.vol"}
+	{Bone "body"}
+	{Matrix34
+		1	-1.57356e-005	0
+		0	0	1
+		-1.57356e-005	-1	0
+		10.9052	13.7862	-9.22706
 	}
 }

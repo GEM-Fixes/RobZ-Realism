@@ -271,21 +271,25 @@
 		}
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living pz38t.mdl volume "body1" replaces the wreck volume of that name; .vol body1.vol copied as body1_live.vol
 {Volume "body1"
-	{Polyhedron "body1.vol"}
+	{Polyhedron "body1_live.vol"}
 	{Bone "body"}
 	{Position 9.82868	-0.0197709	3.79479}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living pz38t.mdl volume "body2" replaces the wreck volume of that name; .vol body2.vol copied as body2_live.vol
 {Volume "body2"
-	{Polyhedron "body2.vol"}
+	{Polyhedron "body2_live.vol"}
 	{Bone "body"}
-	{Position -0.0937219	-0.0197738	-4.90455}
+	{Position -0.0937219	-0.0197738	-4.90454}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living pz38t.mdl volume "engine" replaces the wreck volume of that name; .vol engine.vol copied as engine_live.vol
 {Volume "engine"
-	{Polyhedron "engine.vol"}
+	{Polyhedron "engine_live.vol"}
 	{Bone "engine"}
-	{Position -0.751213	1.88858	-7.89031}
+	{Position 1.34335	-0.0197795	-3.87628}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living pz38t.mdl volume "gun" replaces the wreck volume of that name
 {Volume "gun"
 	{Cylinder 1.05 20}
 	{Bone "gun"}
@@ -296,6 +300,7 @@
 		-0.275996	0.0234464	0.0503972
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living pz38t.mdl volume "mantlet" replaces the wreck volume of that name
 {Volume "mantlet"
 	{Box 5 3.39489 5.5}
 	{Bone "gun_rot"}
@@ -321,6 +326,7 @@
 	{Bone "part5"}
 	{Position -0.0259553	0.0678877	-0.377373}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living pz38t.mdl volume "turret" replaces the wreck volume of that name
 {Volume "turret"
 	{Polyhedron "turret.vol"}
 	{Bone "turret"}
@@ -345,4 +351,48 @@
 	{Cylinder 7.98791 2.20675}
 	{Bone "wheell2"}
 	{Position 0	0.00488034	-0.362081}
+}; 2026-12-03 wreck job 4 (owner: "Copy them"): living pz38t.mdl volume "crew" added
+{Volume "crew"
+	{Box 16.003 16.5745 19.9635}
+	{Bone "body"}
+	{Position 13.8737	0.00505125	-0.714643}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living pz38t.mdl volume "inventory" added
+{Volume "inventory"
+	{Box 15.1065 7.00646 7.0806}
+	{Bone "body"}
+	{Position 1.88418	-8.25063	-3.81236}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living pz38t.mdl volume "trackleft" added
+{Volume "trackleft"
+	{Polyhedron "trackleft.vol"}
+	{Bone "wheelsl"}
+	{Matrix34
+		1	0	0
+		0	0	1
+		0	1	0
+		-0.680502	0.00203896	0.695318
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living pz38t.mdl volume "trackright" added
+{Volume "trackright"
+	{Polyhedron "trackright.vol"}
+	{Bone "wheelsr"}
+	{Matrix34
+		1	0	0
+		0	0	1
+		0	1	0
+		-0.680503	-4.24775	0.695313
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living pz38t.mdl volume "cupola" added
+{Volume "cupola"
+	{Box 12.4 12.4 4.33}
+	{Bone "turret"}
+	{Matrix34
+		1	0.0071	0
+		-0.0071	1	0.0015
+		0	-0.0015	1
+		-1.2909	2.5914	12.1879
+	}
 }

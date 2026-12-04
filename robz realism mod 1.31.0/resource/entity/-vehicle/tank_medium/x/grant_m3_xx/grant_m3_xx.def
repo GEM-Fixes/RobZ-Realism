@@ -1,0 +1,65 @@
+; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then").
+; Copied from the base game (same virtual path) on 2026-12-03 so that this mod copy overrides the base wreck def.
+; Why: after the armour split the living grant_m3 reads its plate figures on its own volumes and its class area
+; sides are 0, so the base wreck (no own thickness lines) read 0 or low there after death. The volumes below
+; take the figures the living def reads now (wave22 wrecks3). Only this .def is copied; model files stay in the base game.
+{game_entity
+	{Extension "grant_m3_xx.mdl"}
+	{Volume "body1"
+		{thickness 38.1	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): wreck takes what the living grant_m3 reads now (geometry differs, mapped by face direction [I]); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{top 44.1}	; was 0
+			{left 44.1}	; was 0
+			{bottom 25}	; was 0
+		}
+	}
+	{Volume "body2"
+		{thickness 38.1	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): wreck takes what the living grant_m3 reads now (geometry differs, mapped by face direction [I]; left 0.1 inner on the wreck model too, 100 pct covered by body3; rear kept: living 0.1 is an inner face there but this wreck face is outer (71 pct covered)); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{top 12.7}	; was 0
+			{left 0.1}	; was 0
+			{rear 0}	; was 0
+			{bottom 25}	; was 0
+		}
+	}
+	{Volume "body3"
+		{thickness 38.1	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): wreck takes what the living grant_m3 reads now (geometry differs, mapped by face direction [I]; front kept: living 0.1 is an inner face there but this wreck face is outer (0 pct covered)); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{front 0}	; was 0
+			{top 12.7}	; was 0
+			{bottom 25}	; was 0
+		}
+	}
+	{Volume "body4"
+		{thickness 38.1	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): wreck takes what the living grant_m3 reads now (geometry differs, slots agree; rear kept: living 0.1 is an inner face there but this wreck face is outer (0 pct covered); bottom 0.1 as the living face (open or no-plate face there, bottom 84 pct covered)); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{rear 0}	; was 0
+			{bottom 0.1}	; was 0
+		}
+	}
+	{Volume "body7"
+	}
+	{Volume "body9"
+	}
+	{Volume "gun"
+	}
+	{Volume "part1"
+	}
+	{Volume "part2"
+	}
+	{Volume "part3"
+	}
+	{Volume "part4"
+	}
+	{Volume "part5"
+	}
+	{Volume "trackleft"
+	}
+	{Volume "trackright"
+	}
+	{Volume "turret"
+	}
+	{volume "body5"	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): block added, the wreck read 0/0/0/0/0/0 here
+		{thickness 38.1	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): wreck takes what the living grant_m3 reads now (index (cyl); front kept: living 0.1 is an inner face there but this wreck face is outer (0 pct covered)); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{front 0}	; was 0
+			{top 12.7}	; was 0
+			{bottom 25}	; was 0
+		}
+	}
+}

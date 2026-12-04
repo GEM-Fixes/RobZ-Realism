@@ -340,45 +340,29 @@
 		}
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living np_sdkfz8.mdl volume "body2" replaces the wreck volume of that name; .vol body2.vol copied as body2_live.vol
 {Volume "body2"
-	{Polyhedron "body2.vol"}
+	{Polyhedron "body2_live.vol"}
 	{Bone "body"}
-	{Matrix34
-		0.99999	0.00453793	0
-		0	0	1
-		0.00453793	-0.99999	0
-		-19.416	23.5389	-0.701027
-	}
+	{Position -19.8989	21.9817	-0.722088}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living np_sdkfz8.mdl volume "body3" replaces the wreck volume of that name; .vol body3.vol copied as body3_live.vol
 {Volume "body3"
-	{Polyhedron "body3.vol"}
+	{Polyhedron "body3_live.vol"}
 	{Bone "body"}
-	{Matrix34
-		0.99999	0.00453793	0
-		0	0	1
-		0.00453793	-0.99999	0
-		-53.3113	23.2303	9.02353
-	}
+	{Position -54.812	21.8531	9.29416}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living np_sdkfz8.mdl volume "body" replaces the wreck volume of that name; .vol body.vol copied as body_live.vol
 {Volume "body"
-	{Polyhedron "body.vol"}
+	{Polyhedron "body_live.vol"}
 	{Bone "body"}
-	{Matrix34
-		1	0	0
-		0	1	0
-		0	0	1
-		-7.2291	-0.252201	-10.1832
-	}
+	{Position -7.44695	-0.200757	-10.4887}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living np_sdkfz8.mdl volume "engine" replaces the wreck volume of that name; .vol engine.vol copied as engine_live.vol
 {Volume "engine"
-	{Polyhedron "engine.vol"}
+	{Polyhedron "engine_live.vol"}
 	{Bone "engine"}
-	{Matrix34
-		0.99999	0.00453793	0
-		0	0	1
-		0.00453793	-0.99999	0
-		44.7667	18.2432	6.5915
-	}
+	{Position 46.1862	16.7567	6.78931}
 }
 {Volume "part1"
 	{Polyhedron "part1.vol"}
@@ -410,11 +394,13 @@
 		-17.0645	-0.597168	10.737
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living np_sdkfz8.mdl volume "trackleft" replaces the wreck volume of that name
 {Volume "trackleft"
 	{Polyhedron "trackleft.vol"}
 	{Bone "wheelsl"}
 	{Position 6.77103	6.24744	0.595234}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living np_sdkfz8.mdl volume "trackright" replaces the wreck volume of that name
 {Volume "trackright"
 	{Polyhedron "trackright.vol"}
 	{Bone "wheelsr"}

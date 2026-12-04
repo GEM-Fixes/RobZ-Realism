@@ -560,6 +560,28 @@
 	{Bone "body"}
 	{Position 0.0	0.0	0.0}
 }
+; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; "Spaced plates are their own thing"): new box body5 on bone body, the bolted-on 100 mm plate over the nose (face of body1 side 1, tilt 29.9999 deg), sized on that face, 2 units (0.1 m) thick, outside it; thickness in the def; was: no volume
+{Volume "body5"
+	{Box 2 39.2557 11.3272}
+	{Bone "body"}
+	{Matrix34
+		0.866	0	0.5
+		0	1	0
+		-0.5	0	0.866
+		66.2888	0	-24.4608
+	}
+}
+; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; "Spaced plates are their own thing"): new box body6 on bone body, the bolted-on 100 mm plate over the driver front plate (face of body3 side 1, tilt 8.9999 deg), sized on that face, 2 units (0.1 m) thick, outside it; thickness in the def; was: no volume
+{Volume "body6"
+	{Box 2 48.4334 10.0312}
+	{Bone "body"}
+	{Matrix34
+		0.9877	0	0.1564
+		0	1	0
+		-0.1564	0	0.9877
+		49.2351	0	-13.5207
+	}
+}
 {Volume "inbody"
 	{Box 50.0 30.0 16.0}
 	{Bone "body"}

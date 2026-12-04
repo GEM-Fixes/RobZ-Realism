@@ -18,7 +18,8 @@
 			;	{rear	80}
 			{top	0.1}	;внутренн€€ стенка
 			{bottom	40}
-			{right	120}	;нлд
+			; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; "Assume goh is right"): body1 right = lower nose, 100 [G] jagdtiger.ext:47 (body1 front "Lower Nose"); was 120 (hidden by the macro, read 80)
+			{right	100}	;нлд
 		}
 	}
 	{volume "body2"	;верхн€€ часть корпуса
@@ -26,9 +27,12 @@
 		{component "body"}
 		{thickness 80
 			{front	150}	;влд
-			{rear	10}	;внутренн€€ стенка мто
-			{top	40}
-			{bottom	40}
+			; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; "Assume goh is right"): body2 rear = inner wall against the engine room, 0.1 (method: inner faces); was 10 (hidden by the macro, read 80)
+			{rear	0.1}	;внутренн€€ стенка мто
+			; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; "Assume goh is right"): body2 top = hull roof in front of the casemate, 50 [G] :57 (body2 top); was 40
+			{top	50}
+			; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; "Assume goh is right"): body2 bottom = sponson floor over the tracks, 25 [G] :59 (body2 bottom "Overhang"); was 40
+			{bottom	25}
 		}
 	}
 	{volume "body3"	;моторное верх
@@ -37,8 +41,10 @@
 		{thickness 80
 			{front	0.1}	;внутренн€€ и нижн€€ стенки
 			;	{rear	80}
-			{top	30}	;крышка моторного
-			{bottom	40}
+			; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; "Assume goh is right"): body3 top = engine deck, 40 [G] :86 (engine2 top); was 30
+			{top	40}	;крышка моторного
+			; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; "Assume goh is right"): body3 bottom = sponson floor over the tracks, 25 [G] :88 (engine2 bottom "Overhang"); was 40
+			{bottom	25}
 		}
 	}
 	{volume "body4"	;рубка
@@ -48,27 +54,36 @@
 		{thickness 80
 			{front	250}
 			;	{rear	80}
-			{top	45}
+			; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; "Assume goh is right"): body4 top = casemate roof, 40 [G] :66 (body3 top); was 45
+			{top	40}
 			{bottom	0.1}	;внутренн€€ стенка
 		}
 	}
 	("vol_body_hole_only" name(hole_man))
 	{volume "mantlet"
-		{thickness 100
-			;	{front	100}
-			{rear	25}	;брон€ от оруди€
-		}
+		; 2026-12-03 (owner: "get all the entities done, dont stop"): hidden: the class area reads front 200, top 200, left 200, right 200, rear 200, bottom 200 on every side of mantlet (area wins over the own slot, eGameEntityArmor.cpp:135), so this own block was read by nothing; was thickness 100, rear 25, read values unchanged
+		;{thickness 100
+		;	;	{front	100}
+		;	{rear	25}	;брон€ от оруди€
+		;}
 	}
 	{volume "engine"
-		{thickness 10}
+		;{thickness 10}	; 2026-12-03 (owner: "get all the entities done, dont stop"): hidden: the class area reads front 40, top 40, left 80, right 80, rear 80, bottom 40 on every side (area wins over the own slot, eGameEntityArmor.cpp:135), so this own value was read by nothing; was {thickness 10} on engine, read values unchanged
 	}
 	; --- end Godny hitbox armor ---
-	("armor_spa_heavy_advanced" body_mm(250 80 80 40) body2(150 80 80 40) body3(150 80 80 40))
+	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; "Assume goh is right"): body1 front = upper glacis 150 [G] :48 (body1 top "Glacis"); side, top args 0 and body3 front 0 so the own {thickness} slots above are used (eGameEntityArmor.cpp:135-137): body1 sides 80 / lower nose 100 / roof 0.1 / belly 40 [G] :46-50, body2 rear 0.1 / roof 50 / floor 25, body3 front 0.1 / deck 40 / floor 25; casemate front 250, sides and rear 80 [G] :63-67 stay on body4 own; was body_mm(250 80 80 40) body2(150 80 80 40) body3(150 80 80 40)
+	("armor_spa_heavy_advanced" body_mm(150 0 80 0) body2(150 80 0 0) body3(0 80 80 0))
 	("armor_engine"  t(40 80 80 40))
-	("armor_mantlet" t(500))
+	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; "Assume goh is right"): gun mount (mantlet volume), cast: nominal 200 mm x 1 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 200 = 1.107, capped at 1; owner 2026-11-29 "As recommended"; jagdtiger.ext:92-100 barrel1 / barrel2 200 CastSteel) = 200.0; layered: gun mount 200.0 in front of the casemate front 250 (owner 2026-11-29: "use layered plates"); was 500 (game value)
+	("armor_mantlet" t(200.0))
+	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; owner 2026-11-29 "move the mantlet to gun group , remove it from the spalling"): the gun mount has a plate behind it
+	;   (casemate front body4 x 1.38..1.66 m behind the mantlet x 1.43..2.54 m, model read [I]), so it is part of the gun: the volume tag "mantlet_gun"
+	;   takes it out of the spall rows and the turret hit rows (tank.inc); "-turret" drops a turret tag if one is set; was: counted as turret
+	{volume "mantlet" {tags "-turret mantlet_gun"}}
 	("ger_5x8_sight")
 
-	("shield" args 8)
+	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; "Assume goh is right"): Schuerzen, own shield* volumes ("Spaced plates are their own thing"), 5 [G] jagdtiger.ext:7,24-33; was 8
+	("shield" args 5)
 	{extender "shield"
 		{on}
 	}

@@ -155,12 +155,15 @@
 {volume "shield"
 	{thickness 0.3}
 }
-("vol_body_plate" name(body) mm(8))
-("vol_body_plate" name(body2) mm(8))
-("vol_body_plate" name(body3) mm(8))
+("vol_body_plate" name(body) mm(2))	; 2026-12-03 armour split ("blitz numbers"): unarmoured tractor body and cab sheet, [G family Opel Blitz] Gates of Hell car.ext:198 body(2.0); was 8
+("vol_body_plate" name(body2) mm(2))	; 2026-12-03 armour split ("blitz numbers"): unarmoured tractor body and cab sheet, [G family Opel Blitz] Gates of Hell car.ext:198 body(2.0); was 8
+("vol_body_plate" name(body3) mm(2))	; 2026-12-03 armour split ("blitz numbers"): unarmoured tractor body and cab sheet, [G family Opel Blitz] Gates of Hell car.ext:198 body(2.0); was 8
 {component "engine"
 	{RepairTime 10}
 }
 {volume "engine"
-	{thickness 10}
+	{thickness 1.5}	; 2026-12-03 armour split ("blitz numbers"): engine, [G family Opel Blitz] Gates of Hell car.ext:198 engine(1.5); was 10
 }
+; 2026-12-03 armour split ("blitz numbers"): wheel area of armoredcar.ext 5 -> 0.5, [G family Opel Blitz] Gates of Hell vehicle.ext:546 wheel 0.5; was 5. Tracks 20 kept (no Blitz figure)
+{armor {setting "wheel" {thickness 0.5}}}
+; 2026-12-03 armour check (owner on np_sdkfz8 tracks: "move to track standard"): the split German half-tracks (btr/np_sdkfz251_1, np_sdkfz250_11, sdkfz8, np_sdkfz8_flak, armorview sheets of 2026-12-03) read trackleft / trackright 20 from the ("tracks") macro of properties/vehicle.ext:71-81 with no own line; this def reads the same 20 from the same macro (line 44), so it is on the standard already; no figure changed

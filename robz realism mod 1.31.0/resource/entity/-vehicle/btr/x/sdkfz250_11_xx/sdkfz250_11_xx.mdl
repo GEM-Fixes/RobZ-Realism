@@ -1,0 +1,428 @@
+;Exported by: doc
+;Date:        Wed Sep 26 22:00:46 2018
+;File:        Z:\work\0.KRIS\vehicles2\-stage2\SdKfz 250.11\Sd.kfz 250_11_xx_export.max
+{Skeleton
+	{bone "basis"
+		{Orientation
+			1	0	0
+			0	-1	0
+			0	0	1
+		}
+		{bone "pivot_front"
+			{Position 35.4497	0.0328064	0}
+			{bone revolute "steer_l1"
+				{Matrix34
+					-1	0	0
+					0	1	0
+					0	0	-1
+					-0.000335693	14.7185	8.04513
+				}
+				{bone "ll"
+					{Matrix34
+						-1	0	0
+						0	1	0
+						0	0	-1
+						0.0980225	-0.132065	0.476947
+					}
+					{VolumeView "ll.ply"}
+				}
+			}
+			{bone revolute "steer_r1"
+				{Matrix34
+					-1	0	0
+					0	1	0
+					0	0	-1
+					0	-14.7478	8.04513
+				}
+				{bone "rr"
+					{Matrix34
+						-1	0	0
+						0	1	0
+						0	0	-1
+						0.098362	0.0890388	0.47695
+					}
+					{VolumeView "rr.ply"}
+				}
+			}
+		}
+		{bone "body"
+			{parameters "ID=body;"}
+			{Matrix34
+				0.999551	-0.0261802	-0.0145757
+				0.0247303	0.995446	-0.0920595
+				0.0169194	0.0916576	0.995647
+				-1.043	0.0189285	13.9326
+			}
+			{VolumeView "body.ply"}
+			{bone "driver"
+				{Matrix34
+					0.992546	0	0.121869
+					0	1	0
+					-0.121869	0	0.992546
+					4.30737	6.7951	-10.3468
+				}
+			}
+			{bone "part1"
+				{Matrix34
+					0.355403	0	0.934713
+					0	1	0
+					-0.934713	0	0.355403
+					-39.629	11.8794	14.665
+				}
+				{VolumeView "part1.ply"}
+			}
+			{bone revolute "wheell2"
+				{parameters "ID=trackleft;Radius=0.41;"}
+				{Matrix34
+					0.900768	0.36111	0.241283
+					0.197896	0.15326	-0.968168
+					-0.386594	0.919843	0.0665889
+					10.1454	16.8595	-4.39137
+				}
+				{VolumeView "wheell2.ply"}
+			}
+			{bone revolute "wheell7"
+				{parameters "ID=trackleft;Radius=0.41;"}
+				{Matrix34
+					0.882399	-0.448493	-0.142219
+					0.0249987	0.346535	-0.937704
+					0.469838	0.823874	0.316993
+					-32.7156	17.4075	-4.57998
+				}
+				{VolumeView "wheell7.ply"}
+			}
+			{bone revolute "wheelr2"
+				{parameters "ID=trackleft;Radius=0.41;"}
+				{Matrix34
+					0.983592	0.0239594	0.178808
+					0.177863	-0.294606	-0.938921
+					0.0301818	0.955318	-0.294034
+					10.1457	-16.8892	-4.39145
+				}
+				{VolumeView "wheelr2.ply"}
+			}
+			{bone "engine"
+				{parameters "ID=engine;"}
+				{VolumeView "engine.ply"}
+				{bone "engine_cover1"
+					{parameters "id=engine;"}
+					{Matrix34
+						0.990304	0.0692488	-0.120427
+						-0.0697565	0.997564	0
+						0.120134	0.00840054	0.992722
+						28.9319	-6.88901	10.8799
+					}
+					{VolumeView "engine_cover1.ply"}
+				}
+				{bone "engine_cover2"
+					{parameters "id=engine;"}
+					{Matrix34
+						0.990304	-0.0692489	-0.120427
+						0.0697566	0.997564	0
+						0.120134	-0.0084006	0.992722
+						28.9319	6.8511	10.8799
+					}
+					{VolumeView "engine_cover2.ply"}
+				}
+			}
+			{bone revolute "steer_b"
+				{Matrix34
+					-0.776511	-0.34202	0.529201
+					0.282627	-0.939693	-0.192614
+					0.563164	0	0.826345
+					7.05191	7.32053	6.88371
+				}
+				{bone "handwheel"
+					{Orientation
+						0	1	0
+						-1	0	0
+						0	0	1
+					}
+					{VolumeView "handwheel.ply"}
+				}
+			}
+			{bone "commander"
+				{Matrix34
+					0.992546	0	0.121869
+					0	1	0
+					-0.121869	0	0.992546
+					4.30737	-7.90042	-10.3468
+				}
+			}
+			{bone revolute "gun_rot1"
+				{parameters "ID=gun_rot1;"}
+				{limits -20 20}
+				{speed 0.005}
+				{Matrix34
+					0.999998	-8.2255e-005	0.00188637
+					7.69753e-005	0.999996	0.00279949
+					-0.00188659	-0.00279936	0.999994
+					5.08147	-0.0554881	18.933
+				}
+				{VolumeView "gun_rot1.ply"}
+				{bone revolute "gun_rot"
+					{parameters "ID=gun_rot;"}
+					{limits -10 15}
+					{speed 0.005}
+					{Matrix34
+						0.987393	0.0475811	-0.15097
+						0.106022	0.509413	0.853966
+						0.117539	-0.859206	0.497946
+						-2.6112	0.0458	2.40156
+					}
+					{VolumeView "gun_rot.ply"}
+					{bone "gun"
+						{Matrix34
+							1	0	0
+							0	0	-1
+							0	1	0
+							2.36327	0.270697	0.04245
+						}
+						{VolumeView "gun.ply"}
+					}
+				}
+			}
+		}
+		{bone "pivot_back"
+			{Position -12.1808	0.0328064	0}
+		}
+		{bone "wheelsr"
+			{parameters "wheelsR;id=trackright;"}
+			{Position -8.30503	-12.3863	7.92953}
+			{VolumeView "wheelsr.ply"}
+			{bone "fxtracer3"
+				{Matrix34
+					-0.902585	0	0.430511
+					0	-1	0
+					0.430511	0	0.902585
+					-28.0228	-4.12569	-5.76144
+				}
+			}
+			{bone revolute "wheelr3"
+				{parameters "ID=trackleft;Radius=0.41;"}
+				{Matrix34
+					0.915499	-0.402321	0
+					0	0	-1
+					0.402321	0.915499	0
+					4.52418	-5.03781	-0.19772
+				}
+				{VolumeView "wheelr3.ply"}
+			}
+			{bone revolute "wheelr4"
+				{parameters "ID=trackleft;Radius=0.41;"}
+				{Matrix34
+					0.668125	-0.720911	0.184109
+					0.194417	-0.0696961	-0.97844
+					0.7182	0.689514	0.0935913
+					-2.66879	-4.42613	-0.287313
+				}
+				{VolumeView "wheelr4.ply"}
+			}
+		}
+		{bone "wheelsl"
+			{parameters "wheelsL;id=trackleft;"}
+			{Position -8.30504	12.423	7.92952}
+			{VolumeView "wheelsl.ply"}
+			{bone revolute "part2"
+				{parameters "ID=trackleft;Radius=0.41;"}
+				{Matrix34
+					1	0	0
+					0	0	-1
+					0	1	0
+					-9.63753	5.00346	-0.197902
+				}
+				{VolumeView "part2.ply"}
+			}
+			{bone revolute "wheell3"
+				{parameters "ID=trackleft;Radius=0.41;"}
+				{Matrix34
+					0.898151	-0.43024	-0.0906552
+					0.071057	0.345501	-0.935724
+					0.433907	0.83398	0.340883
+					4.52391	5.00345	-0.197734
+				}
+				{VolumeView "wheell7.ply"}
+			}
+		}
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz250_11.mdl volume "body1" replaces the wreck volume of that name; .vol body1.vol copied as body1_live.vol
+{Volume "body1"
+	{Polyhedron "body1_live.vol"}
+	{Bone "body"}
+	{Position 0.0	0.0	0.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz250_11.mdl volume "body2" replaces the wreck volume of that name; .vol body2.vol copied as body2_live.vol
+{Volume "body2"
+	{Polyhedron "body2_live.vol"}
+	{Bone "body"}
+	{Position 0.0	0.0	0.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz250_11.mdl volume "body3" replaces the wreck volume of that name; .vol body3.vol copied as body3_live.vol
+{Volume "body3"
+	{Polyhedron "body3_live.vol"}
+	{Bone "body"}
+	{Position 0.0	0.0	0.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz250_11.mdl volume "body4" replaces the wreck volume of that name; .vol body4.vol copied as body4_live.vol
+{Volume "body4"
+	{Polyhedron "body4_live.vol"}
+	{Bone "body"}
+	{Position 0.0	0.0	0.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz250_11.mdl volume "body5" replaces the wreck volume of that name; .vol body5.vol copied as body5_live.vol
+{Volume "body5"
+	{Polyhedron "body5_live.vol"}
+	{Bone "body"}
+	{Position 0.0	0.0	0.0}
+}
+{Volume "body6"
+	{Polyhedron "body6.vol"}
+	{Bone "body"}
+	{Position -8.21604	0.00922763	7.37424}
+}
+{Volume "engine1"
+	{Polyhedron "engine1.vol"}
+	{Bone "engine"}
+	{Position 24.8535	0.00365937	9.45611}
+}
+{Volume "engine2"
+	{Polyhedron "engine2.vol"}
+	{Bone "engine"}
+	{Position 32.8505	0.00365901	-1.11386}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz250_11.mdl volume "gun" replaces the wreck volume of that name; .vol gun.vol copied as gun_live.vol
+{Volume "gun"
+	{Polyhedron "gun_live.vol"}
+	{Bone "gun"}
+	{Matrix34
+		0.00180976	0.999998	0
+		0.00196345	0	0.999998
+		0.999996	-0.00180976	-0.00196345
+		8.86925	-0.0162331	-0.180752
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz250_11.mdl volume "inventory" replaces the wreck volume of that name
+{Volume "inventory"
+	{Box 21.0 6.0 4.4}
+	{Bone "body"}
+	{Position -17.1177	8.0	1.8}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz250_11.mdl volume "mantlet" replaces the wreck volume of that name; .vol mantlet.vol copied as mantlet_live.vol
+{Volume "mantlet"
+	{Polyhedron "mantlet_live.vol"}
+	{Bone "gun_rot1"}
+	{Matrix34
+		0.871099	-0.00596492	0.491071
+		0.00473278	0.999982	0.00375118
+		-0.491084	-0.000943519	0.871112
+		3.22655	-0.00915956	-1.51723
+	}
+}
+{Volume "part1"
+	{Box 11.6789 17.1654 2.70863}
+	{Bone "part1"}
+	{Matrix34
+		0	-1	0
+		1	0	0
+		0	0	1
+		-6.47234	-5.94126	-0.589318
+	}
+}
+{Volume "part2"
+	{Box 3.84229 11.3976 11.4}
+	{Bone "part2"}
+	{Matrix34
+		0	0	-1
+		0.809017	-0.587786	0
+		-0.587786	-0.809017	0
+		-0.00180721	0.00130033	-3.38673e-005
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz250_11.mdl volume "inbody" added
+{Volume "inbody"
+	{Box 40.0 18.0 3.0}
+	{Bone "body"}
+	{Position -7.0	0.0	-3.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz250_11.mdl volume "inbody1" added
+{Volume "inbody1"
+	{Box 8.0 19.0 13.0}
+	{Bone "body"}
+	{Position 10.0	0.8	5.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz250_11.mdl volume "engine" added
+{Volume "engine"
+	{Box 24.0 16.0 12.0}
+	{Bone "engine"}
+	{Position 29.0	0.0	3.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz250_11.mdl volume "hole_bod" added
+{Volume "hole_bod"
+	{Polyhedron "hole_bod.vol"}
+	{Bone "body"}
+	{Position 0.0	0.0	0.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz250_11.mdl volume "inventory1" added
+{Volume "inventory1"
+	{Box 4.0 6.0 8.0}
+	{Bone "body"}
+	{Position -7.0	-8.4	5.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz250_11.mdl volume "ram" added
+{Volume "ram"
+	{Polyhedron "ram.vol"}
+	{Bone "body"}
+	{Position 5.80116	-0.150021	-5.08401}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz250_11.mdl volume "sticky" added
+{Volume "sticky"
+	{Polyhedron "sticky.vol"}
+	{Bone "body"}
+	{Position 0.0	0.0	0.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz250_11.mdl volume "trackleft" added
+{Volume "trackleft"
+	{Polyhedron "trackleft.vol"}
+	{Bone "wheelsl"}
+	{Matrix34
+		-1	0	0
+		0	0	1
+		0	1	0
+		-3.29599	-2.15001	-0.758725
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz250_11.mdl volume "trackright" added
+{Volume "trackright"
+	{Polyhedron "trackright.vol"}
+	{Bone "wheelsr"}
+	{Matrix34
+		-1	0	0
+		0	0	1
+		0	1	0
+		-3.296	-11.4832	-0.758731
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz250_11.mdl volume "zipl1" added
+{Volume "zipl1"
+	{Polyhedron "zipl1.vol"}
+	{Bone "body"}
+	{Position 0.0	0.0	0.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz250_11.mdl volume "zipr1" added
+{Volume "zipr1"
+	{Polyhedron "zipr1.vol"}
+	{Bone "body"}
+	{Position 0.0	0.0	0.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz250_11.mdl volume "highlights_mto" added
+{Volume "highlights_mto"
+	{Box 26.0 20.0 12.0}
+	{Bone "engine"}
+	{Matrix34
+		0.994338	0	-0.106264
+		0	1	0
+		0.106264	0	0.994338
+		28.0	0.0	5.4
+	}
+}

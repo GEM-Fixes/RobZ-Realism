@@ -420,45 +420,45 @@
 		}
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living jagdtiger.mdl volume "body2" replaces the wreck volume of that name; .vol body2.vol copied as body2_live.vol
 {Volume "body2"
-	{Polyhedron "body2.vol"}
+	{Polyhedron "body2_live.vol"}
 	{Bone "body"}
-	{Position -6.98684	1.08577	-4.65081}
+	{Position 0.0	0.2	0.0}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living jagdtiger.mdl volume "body3" replaces the wreck volume of that name; .vol body3.vol copied as body3_live.vol
 {Volume "body3"
-	{Polyhedron "body3.vol"}
+	{Polyhedron "body3_live.vol"}
 	{Bone "body"}
-	{Position 1.92519	-0.590105	-12.786}
+	{Position 0.0	0.2	0.0}
 }
 {Volume "body"
 	{Polyhedron "body.vol"}
 	{Bone "body"}
 	{Position -2.17584	0.0291896	12.6986}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living jagdtiger.mdl volume "engine" replaces the wreck volume of that name
 {Volume "engine"
-	{Polyhedron "engine.vol"}
+	{Box 26.0 34.0 21.0}
 	{Bone "engine"}
-	{Position -0.78009	0.00588942	-18.0629}
+	{Position 5.4	0.6	-13.0}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living jagdtiger.mdl volume "gun" replaces the wreck volume of that name
 {Volume "gun"
-	{Cylinder 2 68}
-	{Bone "gun"}
-	{Matrix34
-		0	-1	0
-		0	0	1
-		-1	0	0
-		34.0705	-0.00380017	-0.0510013
-	}
-}
-{Volume "mantlet"
-	{Polyhedron "mantlet.vol"}
+	{Cylinder 2.59113 106.992}
 	{Bone "gun_rot"}
 	{Matrix34
-		0	-1	0
-		0	0	-1
-		1	0	0
-		-3.67379	-9.29984	-0.0658228
+		0	0	1
+		0	1	0
+		-1	0	0
+		46.6172	-2.20169	0.116302
 	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living jagdtiger.mdl volume "mantlet" replaces the wreck volume of that name; .vol mantlet.vol copied as mantlet_live.vol
+{Volume "mantlet"
+	{Polyhedron "mantlet_live.vol"}
+	{Bone "gun_rot"}
+	{Position 0.0	0.0	0.0}
 }
 {Volume "shieldl1"
 	{Polyhedron "shieldl1.vol"}
@@ -530,13 +530,101 @@
 	{Bone "shieldr7"}
 	{Position 0.0155258	0.0509682	-0.118581}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living jagdtiger.mdl volume "trackleft" replaces the wreck volume of that name
 {Volume "trackleft"
-	{Polyhedron "trackleft.vol"}
+	{Box 128.15 17.4213 21.6535}
 	{Bone "wheelsl"}
-	{Position 1.528	4.78975	-9.62082}
+	{Matrix34
+		-1	0	0
+		0	0	1
+		0	1	0
+		11.6541	1.50575	0.835921
+	}
 }
 {Volume "tracklright"
 	{Polyhedron "tracklright.vol"}
 	{Bone "wheelsr"}
 	{Position 1.52799	-4.94139	-9.54471}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living jagdtiger.mdl volume "body1" added; .vol body1.vol copied as body1_live.vol
+{Volume "body1"
+	{Polyhedron "body1_live.vol"}
+	{Bone "body"}
+	{Position 0.0	0.2	0.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living jagdtiger.mdl volume "body4" added
+{Volume "body4"
+	{Polyhedron "body4.vol"}
+	{Bone "body"}
+	{Position 0.0	0.2	0.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living jagdtiger.mdl volume "inbody" added
+{Volume "inbody"
+	{Box 46.0 34.0 20.0}
+	{Bone "body"}
+	{Position 0.0	0.6	14.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living jagdtiger.mdl volume "inbody1" added
+{Volume "inbody1"
+	{Box 22.0 34.0 16.0}
+	{Bone "body"}
+	{Position 34.0	0.6	12.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living jagdtiger.mdl volume "inventory" added
+{Volume "inventory"
+	{Box 32.0 32.0 6.0}
+	{Bone "body"}
+	{Position -12.0	0.6	6.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living jagdtiger.mdl volume "inventory1" added
+{Volume "inventory1"
+	{Polyhedron "inventory1.vol"}
+	{Bone "body"}
+	{Position 0.0	0.2	0.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living jagdtiger.mdl volume "inventory2" added
+{Volume "inventory2"
+	{Polyhedron "inventory2.vol"}
+	{Bone "body"}
+	{Position 0.0	0.2	0.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living jagdtiger.mdl volume "ram" added
+{Volume "ram"
+	{Polyhedron "ram.vol"}
+	{Bone "body"}
+	{Matrix34
+		0.92957	0	0.368645
+		0	1	0
+		-0.368645	0	0.92957
+		29.3209	0.216889	-10.7132
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living jagdtiger.mdl volume "trackright" added
+{Volume "trackright"
+	{Box 128.15 17.4213 21.6535}
+	{Bone "wheelsr"}
+	{Matrix34
+		1	0	0
+		0	0	-1
+		0	1	0
+		-11.6541	1.50575	1.15094
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living jagdtiger.mdl volume "hole_man" added
+{Volume "hole_man"
+	{Box 30.0 18.0 13.0}
+	{Bone "body"}
+	{Position 22.0	0.24	34.5}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living jagdtiger.mdl volume "incasemate" added
+{Volume "incasemate"
+	{Box 46.0 34.0 20.0}
+	{Bone "body"}
+	{Position -6.0	0.6	33.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living jagdtiger.mdl volume "highlights_mto" added
+{Volume "highlights_mto"
+	{Box 34.0 48.0 20.0}
+	{Bone "engine"}
+	{Position 2.0	0.0	-11.0}
 }

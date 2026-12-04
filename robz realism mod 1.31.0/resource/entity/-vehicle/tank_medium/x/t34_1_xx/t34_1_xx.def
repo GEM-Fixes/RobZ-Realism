@@ -1,0 +1,120 @@
+; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then").
+; Copied from the base game (same virtual path) on 2026-12-03 so that this mod copy overrides the base wreck def.
+; Why: after the armour split the living t34_1 reads its plate figures on its own volumes and its class area
+; sides are 0, so the base wreck (no own thickness lines) read 0 or low there after death. The volumes below
+; take the figures the living def reads now (wave22 wrecks3). Only this .def is copied; model files stay in the base game.
+{game_entity
+	{Extension "t34-57_xx.mdl"}
+	{Volume "body1"
+		;{thickness 45	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): wreck takes what the living t34_1 reads now (geometry differs, mapped by face direction [I]; top kept: living 0.1 is an inner face there but this wreck face is outer (0 pct covered); bottom 20 [I]: living 0.1 is an inner face there but this wreck face is outer (50 pct covered), takes the plate figure of the same direction); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			;{top 0}	; was 0
+			;{rear 40}	; was 0
+			;{bottom 20}	; was 0
+		;}
+		{thickness 45	; 2026-12-03 (owner: "Copy them"): wreck volume = the living t34_1 volume (same shape), takes what the living reads now; was 45/0/45/45/40/20 (front/top/left/right/rear/bottom)
+			{top 0.1}	; was 0
+			{right 94.7}	; was 45
+			{rear 40}	; was 40
+			{bottom 20}	; was 20
+		}
+	}
+	{Volume "body2"
+		{thickness 16	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): wreck takes what the living t34_1 reads now (geometry differs, slots agree); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{front 45}	; was 0
+			{left 40}	; was 0
+			{right 40}	; was 0
+			{rear 10}	; was 0
+		}
+	}
+	{Volume "gun"
+	}
+	{Volume "part1"
+	}
+	{Volume "part2"
+	}
+	{Volume "part3"
+	}
+	{Volume "part4"
+	}
+	{Volume "part5"
+	}
+	{Volume "trackleft"
+	}
+	{Volume "trackright"
+	}
+	{Volume "turret1"
+		;{thickness 45	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): wreck takes what the living t34_1 reads now (geometry differs, mapped by face direction [I]); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		;}
+		{thickness 45	; 2026-12-03 (owner: "Copy them"): wreck volume = the living t34_1 volume (same shape), takes what the living reads now; was 45/45/45/45/45/45 (front/top/left/right/rear/bottom)
+			{top 0.1}	; was 45
+		}
+	}
+	{Volume "turret2"
+		{thickness 45	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): wreck takes what the living t34_1 reads now (geometry differs, mapped by face direction [I], living volume turret); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{top 15}	; was 0
+		}
+	}
+	{Volume "turret3"
+		{thickness 45	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): wreck takes what the living t34_1 reads now (geometry differs, mapped by face direction [I], living volume turret); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{top 15}	; was 0
+		}
+	}
+	{Volume "turret4"
+		{thickness 45	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): wreck takes what the living t34_1 reads now (geometry differs, mapped by face direction [I], living volume turret); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{top 15}	; was 0
+		}
+	}
+	{Volume "turret5"
+		{thickness 45	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): wreck takes what the living t34_1 reads now (index (cyl), living volume turret); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{top 15}	; was 0
+			{right 15}	; was 0
+		}
+	}
+	{volume "body3"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{tags "body"}	; living tags of the copied volume, was none
+		{thickness 40	; 2026-12-03 (owner: "Copy them"): wreck volume = the living t34_1 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{front 10}	; was 0
+			{top 16}	; was 0
+			{bottom 13}	; was 0
+		}
+	}
+	{volume "body4"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{tags "body"}	; living tags of the copied volume, was none
+		{thickness 38.6	; 2026-12-03 (owner: "Copy them"): wreck volume = the living t34_1 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{rear 0.1}	; was 0
+		}
+	}
+	{volume "inbody"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living t34_1 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "inbody1"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{tags "inbody"}	; living tags of the copied volume, was none
+		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living t34_1 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "inventory"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{tags "explosive"}	; living tags of the copied volume, was none
+		{thickness 0.1	; 2026-12-03 (owner: "Copy them"): wreck volume = the living t34_1 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "mantlet"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 45/45/45/45/45/45 before
+		{tags "turret -turret mantlet_gun"}	; living tags of the copied volume, was none
+		{thickness 45	; 2026-12-03 (owner: "Copy them"): wreck volume = the living t34_1 volume (same shape), takes what the living reads now; was 45/45/45/45/45/45 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "turret"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{thickness 45	; 2026-12-03 (owner: "Copy them"): wreck volume = the living t34_1 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{top 15}	; was 0
+			{right 15}	; was 0
+		}
+	}
+	{volume "inturret"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living t34_1 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "zipl1"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{thickness 6	; 2026-12-03 (owner: "Copy them"): wreck volume = the living t34_1 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+}

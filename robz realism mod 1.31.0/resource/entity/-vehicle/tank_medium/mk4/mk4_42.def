@@ -11,9 +11,73 @@
 	("vol_body_part" name(body1))
 	("vol_body_part" name(body2))
 	("vol_body_part" name(body3))
-	("armor_heavy" turret(89 76 76 20) body(102 89 51 20) body2(57 89 51 20) body3(102 89 51 25))
-	("armor_engine"  t(10 89 51 20))
+	{volume "body1"	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own plates for every slot (the class macro sides are 0)
+		{thickness 50.8	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): superstructure side 50.8 (Gates of Hell churchill_mk4.ext); base
+			{front	89}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): driver plate 89 (Gates of Hell churchill_mk4.ext); was read 102 (area body)
+			{rear	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; was read 51 (area body)
+			{left	50.8}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): superstructure side 50.8 (Gates of Hell churchill_mk4.ext); was read 89 (area body)
+			{right	50.8}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): superstructure side 50.8 (Gates of Hell churchill_mk4.ext); was read 89 (area body)
+			{top	19.05}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): roof 19.05 (Gates of Hell churchill_mk4.ext 19); was read 20 (area body)
+			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; was read 20 (area body)
+		}
+	}
+	{volume "body2"	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own plates for every slot (the class macro sides are 0)
+		{thickness 38.1	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): nose side 38.1 (Gates of Hell churchill_mk4.ext); base
+			{front	38}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): glacis 38 (Gates of Hell churchill_mk4.ext); was read 102 (area body)
+			{rear	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; was read 51 (area body)
+			{left	38.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): nose side 38.1 (Gates of Hell churchill_mk4.ext); was read 89 (area body)
+			{right	38.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): nose side 38.1 (Gates of Hell churchill_mk4.ext); was read 89 (area body)
+			{top	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; was read 20 (area body)
+			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; was read 20 (area body)
+		}
+	}
+	{volume "body3"	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own plates for every slot (the class macro sides are 0)
+		{thickness 38.1	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): lower hull side 38.1 behind the pannier wall (Gates of Hell churchill_mk4.ext); 63.5 pannier wall is now its own volume body4 / body5 (owner 2026-11-30: "75.1 yes"); base
+			{front	76.2}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): nose plate 76.2 (Gates of Hell churchill_mk4.ext); was read 102 (area body)
+			{rear	50.8}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): rear plate 50.8 (Gates of Hell churchill_mk4.ext); was read 51 (area body)
+			{left	38.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): lower hull side 38.1 behind the pannier wall (Gates of Hell churchill_mk4.ext); 63.5 pannier wall is now its own volume body4 / body5 (owner 2026-11-30: "75.1 yes"); was read 89 (area body)
+			{right	38.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): lower hull side 38.1 behind the pannier wall (Gates of Hell churchill_mk4.ext); 63.5 pannier wall is now its own volume body4 / body5 (owner 2026-11-30: "75.1 yes"); was read 89 (area body)
+			{top	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; was read 20 (area body)
+			{bottom	19.05}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): belly 19.05 (Gates of Hell churchill_mk4.ext); was read 20 (area body)
+		}
+	}
+	; 2026-11-30 (owner 2026-11-30: "75.1 yes", pannier wall as a thin box; "Spaced plates are their own thing"): new volume body4, the 63.5 mm pannier outer wall, left side, as its own layer
+	;   outside the 38.1 lower hull side (form c; box in the .mdl); the 38.1 plate behind stays its own plate (each layer its own volume, never the sum); pannier wall 63.5 = Gates of Hell churchill_mk4.ext:63-64, :73-74 (body3 / body4 hull side 63.5);
+	;   tag and component body; the body area is 0, so these own slots are read; outer face and edges 63.5, back face 0.1; was: no volume (the wall sat inside the track volume, the side read 38.1)
+	{volume "body4" {tags "body"} {component "body"} {thickness 63.5 {rear 0.1}}}
+	; 2026-11-30 (owner 2026-11-30: "75.1 yes", pannier wall as a thin box; "Spaced plates are their own thing"): new volume body5, the 63.5 mm pannier outer wall, right side, as its own layer
+	;   outside the 38.1 lower hull side (form c; box in the .mdl); the 38.1 plate behind stays its own plate (each layer its own volume, never the sum); pannier wall 63.5 = Gates of Hell churchill_mk4.ext:63-64, :73-74 (body3 / body4 hull side 63.5);
+	;   tag and component body; the body area is 0, so these own slots are read; outer face and edges 63.5, back face 0.1; was: no volume (the wall sat inside the track volume, the side read 38.1)
+	{volume "body5" {tags "body"} {component "body"} {thickness 63.5 {rear 0.1}}}
+	{volume "turret"	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own plates for every slot (the class macro sides are 0)
+		{thickness 69.2	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret side and rear, cast (Gates of Hell churchill_mk4.ext); cast: nominal 76.2 mm x 0.9085 = 69.2; base
+			{front	82.7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret front, cast (Gates of Hell churchill_mk4.ext); cast: nominal 89 mm x 0.9290 = 82.7; was read 89 (area turret)
+			{rear	69.2}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret side and rear, cast (Gates of Hell churchill_mk4.ext); cast: nominal 76.2 mm x 0.9085 = 69.2; was read 76 (area turret)
+			{left	69.2}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret side and rear, cast (Gates of Hell churchill_mk4.ext); cast: nominal 76.2 mm x 0.9085 = 69.2; was read 76 (area turret)
+			{right	69.2}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret side and rear, cast (Gates of Hell churchill_mk4.ext); cast: nominal 76.2 mm x 0.9085 = 69.2; was read 76 (area turret)
+			{top	29.5}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret roof, cast (Gates of Hell churchill_mk4.ext); cast: nominal 35 mm x 0.8426 = 29.5; was read 20 (area turret)
+			{bottom	26.6}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret floor ring, cast (Gates of Hell churchill_mk4.ext); cast: nominal 31.75 mm x 0.8374 = 26.6; was read 20 (area turret)
+		}
+	}
+	{volume "engine"	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own plates for every slot (the class macro sides are 0)
+		{thickness 50.8	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine bay side 50.8 (Gates of Hell churchill_mk4.ext); base
+			{front	20}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): bulkhead 20 (Gates of Hell churchill_mk4.ext); was read 10 (area engine)
+			{rear	50.8}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): rear plate 50.8 (Gates of Hell churchill_mk4.ext); was read 51 (area engine)
+			{left	50.8}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine bay side 50.8 (Gates of Hell churchill_mk4.ext); was read 89 (area engine)
+			{right	50.8}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine bay side 50.8 (Gates of Hell churchill_mk4.ext); was read 89 (area engine)
+			{top	15.88}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine deck 15.88 (Gates of Hell churchill_mk4.ext 16); was read 20 (area engine)
+			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; was read 20 (area engine)
+		}
+	}
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): class macro sides set to 0 so the own per-slot plates below are read (eGameEntityArmor.cpp:135); was ("armor_heavy" turret(89 76 76 20) body(102 89 51 20) body2(57 89 51 20) body3(102 89 51 25))
+	("armor_heavy" turret(0 0 0 0) body(0 0 0 0) body2(57 89 51 20) body3(102 89 51 25))
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): class macro sides set to 0 so the own per-slot plates below are read (eGameEntityArmor.cpp:135); was ("armor_engine"  t(10 89 51 20))
+	("armor_engine"  t(0 0 0 0))
 	("armor_mantlet" t(89))
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet has a plate behind it (the mantlet sits on the turret front plate), so it is part of the gun
+	;   (owner 2026-11-29: "move the mantlet to gun group , remove it from the spalling"): "-turret" drops the turret tag of
+	;   armor_mantlet, "mantlet_gun" sends a pierce to the gun rows only (tank.inc); was: counted as turret
+	{volume "mantlet" {tags "-turret mantlet_gun"}}
 
 	("shield" args 8)
 	{extender "shield"

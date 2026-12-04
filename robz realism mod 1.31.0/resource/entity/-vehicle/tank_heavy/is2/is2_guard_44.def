@@ -23,7 +23,7 @@
 		{thickness 83.8
 			; cast: nominal 100 mm x 0.9466 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 100, capped at 1; owner 2026-11-29 "As recommended") = 94.7
 			{front	94.7}	;нлд
-			{rear	60}
+			{rear	60} ; 2026-12-03 (owner 105.1: "fix"): own rear 60 now read (body area rear 0); outer face, reading unchanged 60
 			{top	0.1}	;внутренн€€ стенка
 			; cast: nominal 20 mm x 0.8186 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 20, capped at 1; owner 2026-11-29 "As recommended") = 16.4
 			{bottom	16.4}
@@ -44,7 +44,7 @@
 		{thickness 117.4
 			; cast: nominal 120 mm x 0.9786 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 120, capped at 1; owner 2026-11-29 "As recommended") = 117.4
 			{front	117.4}
-			{rear	0.1}	;внутренн€€ стенка
+			{rear	0.1}	;внутренн€€ стенка	; 2026-12-03 (owner: "get all the entities done, dont stop"): hidden: the class area reads 60 on the rear side of body2 (area wins over the own slot, eGameEntityArmor.cpp:135), so this own value was read by nothing; was rear 0.1, read value unchanged ; 2026-12-03 (owner 105.1: "fix"): inner face (casemate rear wall against body3 and body1, covered over its whole area in the model) 0.1 now read; read 60 before (body area rear)
 			; cast: nominal 30 mm x 0.8346 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 30, capped at 1; owner 2026-11-29 "As recommended") = 25.0
 			{top	25.0}
 			; cast: nominal 25 mm x 0.8266 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 25, capped at 1; owner 2026-11-29 "As recommended") = 20.7
@@ -61,7 +61,7 @@
 			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): body3 (engine deck) front, inner bulkhead, 20 ([G] is2_43.ext:54-57
 			;   engine2 front 20, not cast); sides 90, roof 30, bottom 25 as [G] :55-59 (own values, now shown); was own 10, macro 100
 			{front	20}	;внутренн€€ стенка мто
-			{rear	60}
+			{rear	60} ; 2026-12-03 (owner 105.1: "fix"): own rear 60 now read (body area rear 0); outer face, reading unchanged 60
 			{top	30}
 			{bottom	25}
 		}
@@ -85,13 +85,14 @@
 	}
 	("vol_turret_hole_only" name(hole_man))
 	{volume "mantlet"
-		{thickness 115
-			;	{front	115}
-			{rear	15}	;орудие дает небольшую броню
-		}
+		; 2026-12-03 (owner: "get all the entities done, dont stop"): hidden: the class area reads front 100, top 100, left 100, right 100, rear 100, bottom 100 on every side of mantlet (area wins over the own slot, eGameEntityArmor.cpp:135), so this own block was read by nothing; was thickness 115, rear 15, read values unchanged
+		;{thickness 115
+		;	;	{front	115}
+		;	{rear	15}	;орудие дает небольшую броню
+		;}
 	}
 	{volume "engine"
-		{thickness 10}
+		;{thickness 10}	; 2026-12-03 (owner: "get all the entities done, dont stop"): hidden: the class area reads front 40, top 30, left 90, right 90, rear 60, bottom 30 on every side (area wins over the own slot, eGameEntityArmor.cpp:135), so this own value was read by nothing; was {thickness 10} on engine, read values unchanged
 	}
 	; 2026-11-29 wave8 boxes allied (owner: "if they can stop an he shell or affect pen keep them"): new volumes detail5 (right rear), detail6 (right front), detail7
 	;   (left front) and detail2_1 (left rear) for the four external fuel tanks of the detail5 mesh, boxes on bone detail5
@@ -107,26 +108,27 @@
 	;   factor) = 83.8; top cast: nominal 30 mm x 0.8346 (Gates of Hell cast-steel factor) = 25.0; was: no volume
 	{volume "cupola" {tags "turret"} {thickness 83.8 {top 25.0}}}
 	; --- end Godny hitbox armor ---
-	("vol_body_part_lower" name(body4))
-	("vol_body_part_lower" name(body5))
-	{volume "turret1"
-		{tags "turret"}
-		{component "turret"}
-	}
-	{volume "turret2"
-		{tags "turret"}
-		{component "turret"}
-	}
-	{volume "turret3"
-		{tags "turret"}
-		{component "turret"}
-	}
+	; 2026-12-03 (owner: "get all the entities done, dont stop"): dead line, model is2.mdl has no volume body4, body5, turret1, turret2, turret3 (armour tool: not in the model; no part of that name or spelling); was tags body / turret and component only, no figure
+	;("vol_body_part_lower" name(body4))
+	;("vol_body_part_lower" name(body5))
+	;{volume "turret1"
+	;	{tags "turret"}
+	;	{component "turret"}
+	;}
+	;{volume "turret2"
+	;	{tags "turret"}
+	;	{component "turret"}
+	;}
+	;{volume "turret3"
+	;	{tags "turret"}
+	;	{component "turret"}
+	;}
 
 	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): macro sides set to 0 so the volumes' own
 	;   slots show (engine: area 0 = own slot, eGameEntityArmor.cpp:135-137; proof E:\arsenal-tmp\wave5\armour\MACRO0.md):
 	;   turret all sides; body front, sides, top/bottom (rear stays 60 = [G] engine1/engine2 rear 60, is2_43.ext:49,58).
 	;   Own values above, from Gates of Hell is2_43.ext:26-80; was turret(100 90 90 30) body(100 90 60 30)
-	("armor_heavy" turret(0 0 0 0) body(0 0 60 0))
+	("armor_heavy" turret(0 0 0 0) body(0 0 0 0)) ; 2026-12-03 (owner 105.1: "fix"): inner-face fix: body area rear 0, every body volume reads its own rear: body1 60 and body3 60 (outer, own lines, reading unchanged), body2 rear 0.1 (inner face, model check E:/arsenal-tmp/wave22/tanks/scripts/inner.js); was body(0 0 60 0)
 	("armor_engine"  t(40 90 60 30))
 	; 2026-11-29 (owner: "Assume goh is right"; "use layered plates"): mantlet, Gates of Hell turret3 base 100, face 110
 	;   (is2_43.ext:75-80, not cast); the turret front (94.7, cast 100) sits behind it, so the base figure is entered:

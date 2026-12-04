@@ -8,20 +8,20 @@
 
 	{armor
 		{setting "body"
-			{thickness 150}
+			{thickness 80}	; 2026-12-03: was 150 (base game AS2); steel hedgehog 80 [G] Gates of Hell obstacles/hedgehog/hedgehog.def (like object)
 			{volumes "*"}
 		}
 	}
 
-	{Volume "cower"
+	{Volume "cover"	; 2026-12-03 owner "get all the entities done": was "cower", eg_omaha2.mdl has cover (fault b)
 		{Tags  "body"}
 		{able {obstacle 0}}
 	}
-	{Volume "cower1"
+	{Volume "cover1"	; 2026-12-03 owner "get all the entities done": was "cower1", eg_omaha2.mdl has cover1 (fault b)
 		{Tags  "body"}
 		{able {obstacle 0}}
 	}
-	{Volume "cower2"
+	{Volume "cover2"	; 2026-12-03 owner "get all the entities done": was "cower2", eg_omaha2.mdl has cover2 (fault b)
 		{Tags  "body"}
 		{able {obstacle 0}}
 	}

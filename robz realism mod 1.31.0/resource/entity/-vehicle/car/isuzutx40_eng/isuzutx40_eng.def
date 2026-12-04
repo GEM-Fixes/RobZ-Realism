@@ -43,41 +43,43 @@
 	{Volume "cabin1"
 		{tags "cabin"}
 		{component "cabin"}
-		{thickness 1}
+		;{thickness 1}	; 2026-12-03 armour check ("get all the entities done, dont stop"): own 1 hidden by the area cabin figure 2 of this def, which is what the volume reads (said once there); was 1
 	}
 	{Volume "bodyback"
-		{Thickness 3}
+		;{Thickness 3}	; 2026-12-03 armour check ("get all the entities done, dont stop"): own 3 hidden by the area body figure 2 of this def, which is what the volume reads (said once there); was 3
 	}
 	{Volume "bodyback1"
 		{tags "body"}
 		{component "bodyback"}
-		{Thickness 3}
+		;{Thickness 3}	; 2026-12-03 armour check ("get all the entities done, dont stop"): own 3 hidden by the area body figure 2 of this def, which is what the volume reads (said once there); was 3
 	}
 	{Volume "bodyback2"
 		{tags "body"}
 		{component "bodyback"}
-		{Thickness 3}
+		;{Thickness 3}	; 2026-12-03 armour check ("get all the entities done, dont stop"): own 3 hidden by the area body figure 2 of this def, which is what the volume reads (said once there); was 3
 	}
 	{Volume "bodyback3"
 		{tags "body"}
 		{component "bodyback"}
-		{Thickness 3}
+		;{Thickness 3}	; 2026-12-03 armour check ("get all the entities done, dont stop"): own 3 hidden by the area body figure 2 of this def, which is what the volume reads (said once there); was 3
 	}
 	{Volume "bodyback4"
 		{tags "body"}
 		{component "bodyback"}
-		{Thickness 3}
+		;{Thickness 3}	; 2026-12-03 armour check ("get all the entities done, dont stop"): own 3 hidden by the area body figure 2 of this def, which is what the volume reads (said once there); was 3
 	}
 	; --- end Godny hitbox armor ---
-	{volume "shield"
-		{thickness 1}
-	}
+	; 2026-12-03 armour check ("get all the entities done, dont stop"): dead lines below, the model has no volume "shield" (no tarp or shield volume in this model); was thickness 1
+;	{volume "shield"
+;		{thickness 1}
+;	}
 	{component "shield"
 		{RepairTime 10}
 	}
-	{Volume "cargo"
-		{thickness 2}
-	}
+	; 2026-12-03 armour check ("get all the entities done, dont stop"): dead lines below, the model has no volume "cargo" (the bed is bodyback, read by the body area); was thickness 2
+;	{Volume "cargo"
+;		{thickness 2}
+;	}
 	{component "cargo"
 		{RepairTime 10}
 	}
@@ -94,9 +96,10 @@
 	{component "cabin"
 		{RepairTime 10}
 	}
-	{Volume "hood"
-		{thickness 2}
-	}
+	; 2026-12-03 armour check ("get all the entities done, dont stop"): dead lines below, the model has no volume "hood" (the bonnet is engine, read by the engine area); was thickness 2
+;	{Volume "hood"
+;		{thickness 2}
+;	}
 	{component "hood"
 		{RepairTime 10}
 	}
@@ -155,4 +158,11 @@
 			{item "repair_kit" {cell 4 8}}
 		}
 	}
+	; 2026-12-03 armour split ("give them opel"): Opel Blitz figures for this soft truck or car as a family, [G family Opel Blitz] Gates of Hell car.ext:198 (body(2.0) engine(1.5), cab part of body), vehicle.ext:546 (wheel 0.5), vehicle.ext:440 (fuel 2)
+	{armor {setting "body" {thickness 2}}}	; 2026-12-03 armour split ("give them opel"): area body (body*, bed) 4 -> 2 mm; was 4
+	{armor {setting "cabin" {thickness 2}}}	; 2026-12-03 armour split ("give them opel"): area cabin 1.5 -> 2 mm; was 1.5
+	{armor {setting "engine" {thickness 1.5}}}	; 2026-12-03 armour split ("give them opel"): area engine 6 -> 1.5 mm; was 6
+	{armor {setting "wheel" {thickness 0.5}}}	; 2026-12-03 armour split ("give them opel"): area wheel 2 -> 0.5 mm; was 2
+	{volume "inventory" {thickness 1}}	; 2026-12-03 armour check (owner on the engineer truck box: "Inventory box should be thickness of whatever it would contain that is explosive. In this case crates of tnt and ammo"): engineer crate box 1, the wooden ammunition crate figure of this mod (ammo_box/ammo_box_ger_inf.def:12, properties/box.ext:6), as blitz3_6eng; was 0.2 (the shared inventory box line, car.ext:60 or car1.ext:72, no own line)
+	{volume "fuel" {thickness 2}}	; 2026-12-03 armour split ("give them opel"): fuel tank 1 -> 2 mm; was 1 (own)
 }

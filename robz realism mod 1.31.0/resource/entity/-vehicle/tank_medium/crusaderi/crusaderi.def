@@ -10,6 +10,50 @@
 	("vol_body_part_lower" name(body1))
 	("vol_body_part_lower" name(body2))
 	("vol_body_part_lower" name(body3))
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet has a plate behind it (the turret front plate), so it is part of the gun
+	;   (owner 2026-11-29: "move the mantlet to gun group , remove it from the spalling"): "-turret" drops the turret tag of
+	;   armor_mantlet, "mantlet_gun" sends a pierce to the gun rows only (tank.inc); was: counted as turret
+	{volume "mantlet" {tags "-turret mantlet_gun"}}
+	{volume "turret"	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own plates for every slot (the class macro sides are 0)
+		{thickness 19	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret side 19 (Gates of Hell crusader_mk1.ext); base
+			{front	20}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret front 20 (Gates of Hell crusader_mk1.ext); was read 32 (area turret)
+			{rear	23}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret rear 23 (Gates of Hell crusader_mk1.ext); was read 24 (area turret)
+			{left	19}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret side 19 (Gates of Hell crusader_mk1.ext); was read 20 (area turret)
+			{right	19}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret side 19 (Gates of Hell crusader_mk1.ext); was read 20 (area turret)
+			{top	9}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret roof 9 (Gates of Hell crusader_mk1.ext); was read 9 (area turret)
+			{bottom	14}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret floor ring 14 (Gates of Hell crusader_mk1.ext); was read 9 (area turret)
+		}
+	}
+	{volume "body1"	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own plates for every slot (the class macro sides are 0)
+		{thickness 14	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): superstructure side 14 (Gates of Hell crusader_mk1.ext); base
+			{front	20}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): upper front 20 (Gates of Hell crusader_mk1.ext); was read 28 (area body)
+			{rear	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; was read 27 (area body)
+			{left	14}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): superstructure side 14 (Gates of Hell crusader_mk1.ext); was read 27 (area body)
+			{right	14}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): superstructure side 14 (Gates of Hell crusader_mk1.ext); was read 27 (area body)
+			{top	7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): roof 7 (Gates of Hell crusader_mk1.ext); was read 9 (area body)
+			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; was read 9 (area body)
+		}
+	}
+	{volume "body2"	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own plates for every slot (the class macro sides are 0)
+		{thickness 14.3	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): nose side 14.3 (Gates of Hell crusader_mk1.ext); base
+			{front	9}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): glacis 9 (Gates of Hell crusader_mk1.ext); was read 28 (area body)
+			{rear	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; was read 27 (area body)
+			{left	14.3}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): nose side 14.3 (Gates of Hell crusader_mk1.ext); was read 27 (area body)
+			{right	14.3}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): nose side 14.3 (Gates of Hell crusader_mk1.ext); was read 27 (area body)
+			{top	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; was read 9 (area body)
+			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; was read 9 (area body)
+		}
+	}
+	{volume "body3"	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own plates for every slot (the class macro sides are 0)
+		{thickness 14.3	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): lower side 14.3 (Gates of Hell crusader_mk1.ext); base
+			{front	20}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): nose plate 20 (Gates of Hell crusader_mk1.ext); was read 28 (area body)
+			{rear	14}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): rear lower 14 (Gates of Hell crusader_mk1.ext); was read 27 (area body)
+			{left	14.3}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): lower side 14.3 (Gates of Hell crusader_mk1.ext); was read 27 (area body)
+			{right	14.3}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): lower side 14.3 (Gates of Hell crusader_mk1.ext); was read 27 (area body)
+			{top	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; was read 9 (area body)
+			{bottom	10.35}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): belly 10.35 (Gates of Hell crusader_mk1.ext); was read 9 (area body)
+		}
+	}
 	{volume "box2"
 		{thickness 5}
 	}
@@ -18,10 +62,24 @@
 	}
 	{volume "engine"
 		{component "engine"}
-		{thickness 15}
+		{thickness 14	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine bay side 14 (Gates of Hell crusader_mk1.ext); base; was one-line {thickness 15}
+			{front	10}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): bulkhead, kept at the value read before (no source); was own 15, read 10 (area engine)
+			{rear	28.2}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): rear plate 28.2 (Gates of Hell crusader_mk1.ext); was own 15, read 27 (area engine)
+			{left	14}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine bay side 14 (Gates of Hell crusader_mk1.ext); was own 15, read 27 (area engine)
+			{right	14}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine bay side 14 (Gates of Hell crusader_mk1.ext); was own 15, read 27 (area engine)
+			{top	7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine deck 7 (Gates of Hell crusader_mk1.ext); was own 15, read 7 (area engine)
+			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; was own 15, read 7 (area engine)
+		}
 	}
 	{Volume "mantlet"
-		{thickness 20}
+		{thickness 33.1	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet (Gates of Hell crusader_mk1.ext); cast: nominal 39 mm x 0.8490 = 33.1; base; was one-line {thickness 20}
+			{front	33.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet (Gates of Hell crusader_mk1.ext); cast: nominal 39 mm x 0.8490 = 33.1; was own 20, read 20 own
+			{rear	33.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet (Gates of Hell crusader_mk1.ext); cast: nominal 39 mm x 0.8490 = 33.1; was own 20, read 20 own
+			{left	33.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet (Gates of Hell crusader_mk1.ext); cast: nominal 39 mm x 0.8490 = 33.1; was own 20, read 20 own
+			{right	33.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet (Gates of Hell crusader_mk1.ext); cast: nominal 39 mm x 0.8490 = 33.1; was own 20, read 20 own
+			{top	33.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet (Gates of Hell crusader_mk1.ext); cast: nominal 39 mm x 0.8490 = 33.1; was own 20, read 20 own
+			{bottom	33.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet (Gates of Hell crusader_mk1.ext); cast: nominal 39 mm x 0.8490 = 33.1; was own 20, read 20 own
+		}
 	}
 	("shield" args 10)
 
@@ -39,8 +97,10 @@
 	{component "shieldr4" {tags "shield"}}
 	{component "shieldr5" {tags "shield"}}
 
-	("armor_medium" turret(32 20 24 9) body(28 27 27 9))
-	("armor_engine"  t(10 27 27 7))
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): class macro sides set to 0 so the own per-slot plates below are read (eGameEntityArmor.cpp:135); was ("armor_medium" turret(32 20 24 9) body(28 27 27 9))
+	("armor_medium" turret(0 0 0 0) body(0 0 0 0))
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): class macro sides set to 0 so the own per-slot plates below are read (eGameEntityArmor.cpp:135); was ("armor_engine"  t(10 27 27 7))
+	("armor_engine"  t(0 0 0 0))
 
 	("crew_inside_left")
 

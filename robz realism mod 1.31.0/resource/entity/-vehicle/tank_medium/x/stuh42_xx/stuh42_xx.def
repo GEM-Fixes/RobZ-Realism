@@ -1,0 +1,155 @@
+; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then").
+; Copied from the base game (same virtual path) on 2026-12-03 so that this mod copy overrides the base wreck def.
+; Why: after the armour split the living stuh42 reads its plate figures on its own volumes and its class area
+; sides are 0, so the base wreck (no own thickness lines) read 0 or low there after death. The volumes below
+; take the figures the living def reads now (wave22 wrecks3). Only this .def is copied; model files stay in the base game.
+{game_entity
+	{Extension "stuh42_xx.mdl"}
+	{Volume "body1"
+		;{thickness 30	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): wreck takes what the living stuh42 reads now (geometry differs, mapped by face direction [I]); was 80/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			;{front 80}	; was 80
+			;{top 80}	; was 0
+			;{rear 25}	; was 0
+			;{bottom 15}	; was 0
+		;}
+		{thickness 15	; 2026-12-03 (owner: "Copy them"): wreck volume = the living stuh42 volume (same shape), takes what the living reads now; was 80/80/30/30/25/15 (front/top/left/right/rear/bottom)
+			{front 80}	; was 80
+			{top 0.1}	; was 80
+			{left 30}	; was 30
+			{right 25}	; was 30
+			{rear 50}	; was 25
+		}
+	}
+	{Volume "body2"
+		;{thickness 30	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): wreck takes what the living stuh42 reads now (geometry differs, slots agree; top kept: living 0.1 is an inner face there but this wreck face is outer (0 pct covered); bottom kept: living 0.1 is an inner face there but this wreck face is outer (86 pct covered)); was 80/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			;{front 80}	; was 80
+			;{top 0}	; was 0
+			;{bottom 0}	; was 0
+		;}
+		{thickness 30	; 2026-12-03 (owner: "Copy them"): wreck volume = the living stuh42 volume (same shape), takes what the living reads now; was 80/0/30/30/30/0 (front/top/left/right/rear/bottom)
+			{front 80}	; was 80
+			{top 0.1}	; was 0
+			{bottom 0.1}	; was 0
+		}
+	}
+	{Volume "body3"
+		;{thickness 10	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): wreck takes what the living stuh42 reads now (geometry differs, mapped by face direction [I]; bottom kept: living 0.1 is an inner face there but this wreck face is outer (0 pct covered)); was 80/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			;{front 80}	; was 80
+			;{left 30}	; was 0
+			;{right 30}	; was 0
+			;{bottom 0}	; was 0
+		;}
+		{thickness 30	; 2026-12-03 (owner: "Copy them"): wreck volume = the living stuh42 volume (same shape), takes what the living reads now; was 80/10/30/30/10/0 (front/top/left/right/rear/bottom)
+			{front 80}	; was 80
+			{top 10}	; was 10
+			{bottom 0.1}	; was 0
+		}
+	}
+	{Volume "engine"
+	}
+	{Volume "gun2"
+	}
+	{Volume "gun"
+	}
+	{Volume "mantlet"
+	}
+	{Volume "part1"
+	}
+	{Volume "part2"
+	}
+	{Volume "part3"
+	}
+	{Volume "part4"
+	}
+	{Volume "part5"
+	}
+	{Volume "part6"
+	}
+	{Volume "part7"
+	}
+	{Volume "trackleft"
+	}
+	{Volume "trackright"
+	}
+	{volume "body4"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 80/0/0/0/0/0 before
+		{tags "body"}	; living tags of the copied volume, was none
+		{thickness 30	; 2026-12-03 (owner: "Copy them"): wreck volume = the living stuh42 volume (same shape), takes what the living reads now; was 80/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{front 80}	; was 80
+			{top 16}	; was 0
+			{rear 50}	; was 0
+			{bottom 15}	; was 0
+		}
+	}
+	{volume "body5"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 80/0/0/0/0/0 before
+		{tags "body"}	; living tags of the copied volume, was none
+		{thickness 30	; 2026-12-03 (owner: "Copy them"): wreck volume = the living stuh42 volume (same shape), takes what the living reads now; was 80/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{front 80}	; was 80
+			{rear 0.1}	; was 0
+			{bottom 0.1}	; was 0
+		}
+	}
+	{volume "body6"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 80/0/0/0/0/0 before
+		{tags "body"}	; living tags of the copied volume, was none
+		{thickness 30	; 2026-12-03 (owner: "Copy them"): wreck volume = the living stuh42 volume (same shape), takes what the living reads now; was 80/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{front 80}	; was 80
+			{rear 0.1}	; was 0
+			{bottom 0.1}	; was 0
+		}
+	}
+	{volume "body7"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 80/0/0/0/0/0 before
+		{tags "body"}	; living tags of the copied volume, was none
+		{thickness 30	; 2026-12-03 (owner: "Copy them"): wreck volume = the living stuh42 volume (same shape), takes what the living reads now; was 80/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{front 80}	; was 80
+			{top 10}	; was 0
+			{left 0.1}	; was 0
+			{bottom 19}	; was 0
+		}
+	}
+	{volume "body8"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 80/0/0/0/0/0 before
+		{tags "body"}	; living tags of the copied volume, was none
+		{thickness 30	; 2026-12-03 (owner: "Copy them"): wreck volume = the living stuh42 volume (same shape), takes what the living reads now; was 80/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{front 80}	; was 80
+			{top 10}	; was 0
+			{right 0.1}	; was 0
+			{bottom 19}	; was 0
+		}
+	}
+	{volume "inbody"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living stuh42 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "inbody1"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{tags "inbody"}	; living tags of the copied volume, was none
+		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living stuh42 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "inventory"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{tags "explosive"}	; living tags of the copied volume, was none
+		{thickness 0.1	; 2026-12-03 (owner: "Copy them"): wreck volume = the living stuh42 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "inventory1"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{tags "explosive"}	; living tags of the copied volume, was none
+		{thickness 0.1	; 2026-12-03 (owner: "Copy them"): wreck volume = the living stuh42 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "mantlet1"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 50/50/50/50/50/50 before
+		{tags "-turret mantlet mantlet_gun"}	; living tags of the copied volume, was none
+		{thickness 50	; 2026-12-03 (owner: "Copy them"): wreck volume = the living stuh42 volume (same shape), takes what the living reads now; was 50/50/50/50/50/50 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "mgun_shield2"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{thickness 5	; 2026-12-03 (owner: "Copy them"): wreck volume = the living stuh42 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "incasemate"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living stuh42 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "cupola"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{tags "body"}	; living tags of the copied volume, was none
+		{thickness 30	; 2026-12-03 (owner: "Copy them"): wreck volume = the living stuh42 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{top 10}	; was 0
+		}
+	}
+}

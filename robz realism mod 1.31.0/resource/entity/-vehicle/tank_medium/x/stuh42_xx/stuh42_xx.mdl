@@ -331,26 +331,31 @@
 		}
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living stuh42.mdl volume "body1" replaces the wreck volume of that name; .vol body1.vol copied as body1_live.vol
 {Volume "body1"
-	{Polyhedron "body1.vol"}
+	{Polyhedron "body1_live.vol"}
 	{Bone "body"}
-	{Position 7.81609	-0.107356	10.8225}
+	{Position 0.0	0.0	0.0}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living stuh42.mdl volume "body2" replaces the wreck volume of that name; .vol body2.vol copied as body2_live.vol
 {Volume "body2"
-	{Polyhedron "body2.vol"}
+	{Polyhedron "body2_live.vol"}
 	{Bone "body"}
-	{Position 8.04178	-0.107349	12.0997}
+	{Position 0.0	0.0	0.0}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living stuh42.mdl volume "body3" replaces the wreck volume of that name; .vol body3.vol copied as body3_live.vol
 {Volume "body3"
-	{Polyhedron "body3.vol"}
+	{Polyhedron "body3_live.vol"}
 	{Bone "body"}
-	{Position 2.83579	-0.107341	-3.39498}
+	{Position 0.0	0.0	0.0}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living stuh42.mdl volume "engine" replaces the wreck volume of that name
 {Volume "engine"
-	{Polyhedron "engine.vol"}
+	{Box 26.0 34.0 18.6}
 	{Bone "engine"}
-	{Position -1.34649	-0.107344	-6.18458}
+	{Position 6.0	0.0	-11.5}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living stuh42.mdl volume "gun2" replaces the wreck volume of that name
 {Volume "gun2"
 	{Cylinder 3.09603 12.0141}
 	{Bone "gun_rot"}
@@ -361,20 +366,22 @@
 		22.9527	-0.42647	-0.226053
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living stuh42.mdl volume "gun" replaces the wreck volume of that name
 {Volume "gun"
-	{Cylinder 2.19814 33.2194}
+	{Cylinder 2.19814 63.2194}
 	{Bone "gun_rot"}
 	{Matrix34
 		0	0	-1
 		0	1	0
 		1	0	0
-		36.8397	-0.378015	0.0897145
+		21.8397	-0.378012	0.0897148
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living stuh42.mdl volume "mantlet" replaces the wreck volume of that name; .vol mantlet.vol copied as mantlet_live.vol
 {Volume "mantlet"
-	{Polyhedron "mantlet.vol"}
+	{Polyhedron "mantlet_live.vol"}
 	{Bone "gun_rot"}
-	{Position 11.6868	1.51201	-0.215155}
+	{Position 0.0	0.0	0.0}
 }
 {Volume "part1"
 	{Box 27.9658 36.9342 2.63264}
@@ -506,8 +513,9 @@
 		0.370545	-5.1576	-0.0460854
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living stuh42.mdl volume "trackleft" replaces the wreck volume of that name; .vol trackleft.vol copied as trackleft_live.vol
 {Volume "trackleft"
-	{Polyhedron "trackleft.vol"}
+	{Polyhedron "trackleft_live.vol"}
 	{Bone "wheelsl"}
 	{Matrix34
 		-1	0	0
@@ -516,8 +524,9 @@
 		-5.13375	-0.224503	3.23716
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living stuh42.mdl volume "trackright" replaces the wreck volume of that name; .vol trackright.vol copied as trackright_live.vol
 {Volume "trackright"
-	{Polyhedron "trackright.vol"}
+	{Polyhedron "trackright_live.vol"}
 	{Bone "wheelsr"}
 	{Matrix34
 		-1	0	0
@@ -525,4 +534,122 @@
 		0	1	0
 		-5.13375	-8.69428	3.23716
 	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living stuh42.mdl volume "body4" added
+{Volume "body4"
+	{Polyhedron "body4.vol"}
+	{Bone "body"}
+	{Position 0.0	0.0	0.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living stuh42.mdl volume "body5" added
+{Volume "body5"
+	{Polyhedron "body5.vol"}
+	{Bone "body"}
+	{Position 0.0	0.0	0.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living stuh42.mdl volume "body6" added
+{Volume "body6"
+	{Polyhedron "body6.vol"}
+	{Bone "body"}
+	{Position 0.0	0.0	0.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living stuh42.mdl volume "body7" added
+{Volume "body7"
+	{Polyhedron "body7.vol"}
+	{Bone "body"}
+	{Position 0.0	0.0	0.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living stuh42.mdl volume "body8" added
+{Volume "body8"
+	{Polyhedron "body8.vol"}
+	{Bone "body"}
+	{Position 0.0	0.0	0.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living stuh42.mdl volume "inbody" added
+{Volume "inbody"
+	{Box 44.0 34.0 12.0}
+	{Bone "body"}
+	{Position 15.0	0.0	-3.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living stuh42.mdl volume "inbody1" added
+{Volume "inbody1"
+	{Box 12.0 10.0 8.0}
+	{Bone "body"}
+	{Position 24.0	11.4	6.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living stuh42.mdl volume "inventory" added
+{Volume "inventory"
+	{Box 16.0 5.8 18.0}
+	{Bone "body"}
+	{Position 21.0	-14.8	2.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living stuh42.mdl volume "inventory1" added
+{Volume "inventory1"
+	{Box 16.0 10.0 12.0}
+	{Bone "body"}
+	{Position -2.0	11.0	-3.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living stuh42.mdl volume "mantlet1" added
+{Volume "mantlet1"
+	{Box 15.8 14.4 1.18033}
+	{Bone "gun_rot"}
+	{Matrix34
+		0	0	-1
+		-0.10453	0.99452	0
+		0.99452	0.10453	0
+		5.63963	1.4	0
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living stuh42.mdl volume "mgun_shield2" added
+{Volume "mgun_shield2"
+	{Box 10.0981 6.58214 0.593903}
+	{Bone "cover3"}
+	{Matrix34
+		1	0	0
+		0	-0.976296	0.21644
+		0	0.21644	0.976296
+		-0.00753306	-2.96915	0.257888
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living stuh42.mdl volume "hole_man" added; .vol mantlet.vol copied as mantlet_live.vol
+{Volume "hole_man"
+	{Polyhedron "mantlet_live.vol"}
+	{Bone "gun_rot"}
+	{Position 0.0	0.0	0.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living stuh42.mdl volume "hole_bod" added
+{Volume "hole_bod"
+	{Box 16.4 8.0 8.0}
+	{Bone "body"}
+	{Position 11.2	-2.1	11.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living stuh42.mdl volume "hole_bod1" added
+{Volume "hole_bod1"
+	{Box 12.0 6.0 12.9}
+	{Bone "body"}
+	{Position 14.6	-14.8	10.2}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living stuh42.mdl volume "hole_bod2" added
+{Volume "hole_bod2"
+	{Box 12.0 10.4 12.9}
+	{Bone "body"}
+	{Position 14.6	12.5	10.2}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living stuh42.mdl volume "incasemate" added
+{Volume "incasemate"
+	{Box 28.0 34.0 14.0}
+	{Bone "body"}
+	{Position 2.2	0.0	9.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living stuh42.mdl volume "highlights_mto" added
+{Volume "highlights_mto"
+	{Box 26.0 34.0 18.0}
+	{Bone "engine"}
+	{Position 4.0	0.0	-8.4}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living stuh42.mdl volume "cupola" added
+{Volume "cupola"
+	{Box 14.7 14.7 3.94}
+	{Bone "body"}
+	{Position -2.9848	12.3673	20.2105}
 }

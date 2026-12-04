@@ -22,8 +22,8 @@
 	{volume "body2" {tags "body"} {component "body"} {thickness 15 {top 12} {bottom 8}}}
 	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): body3, body4 are not in pz38t.mdl;
 	;   own top / bottom 8 (what they read before) so none reads 0 under the zeroed body top side; was 8 (body area)
-	{volume "body3" {tags "body"} {component "body"} {thickness 15 {top 8} {bottom 8}}}
-	{volume "body4" {tags "body"} {component "body"} {thickness 15 {top 8} {bottom 8}}}
+	;{volume "body3" {tags "body"} {component "body"} {thickness 15 {top 8} {bottom 8}}}	; 2026-12-03 (owner: "get all the entities done"): dead line, the model (pz38t.mdl) has no volume "body3"; commented out, was active
+	;{volume "body4" {tags "body"} {component "body"} {thickness 15 {top 8} {bottom 8}}}	; 2026-12-03 (owner: "get all the entities done"): dead line, the model (pz38t.mdl) has no volume "body4"; commented out, was active
 	; 2026-11-29 wave8 boxes (owner: "if they can stop an he shell or affect pen keep them"): new volume "cupola" (a box on the turret bone, added
 	;   to pz38t.mdl), the commander cupola; tag turret (owner: "yes" (a new cupola box counts as turret)); the name falls in no armour area,
 	;   so these own slots are what it reads. Gates of Hell pz38t_a.ext:83-87 cupola 15, top 8 (same in pz38t_f.ext:89-93),

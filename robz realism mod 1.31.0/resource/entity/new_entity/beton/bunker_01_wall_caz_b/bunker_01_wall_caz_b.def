@@ -5,6 +5,14 @@
 	{obstacleid "unbreakable"}
 	("armor_heavy" args 1.0)
 	{Extension "bunker_01_wall_caz_b.mdl"}
+	; armour 2026-12-03, owner "get all the entities done" (bunkers: "included"). Read before changing a figure:
+	; body* and roof* volumes here are ray cast (construction_generic.inc armor_construction, the same rule as
+	; Gates of Hell construction_generic.inc [G]): thickness = path through the volume x steelEquivalent of the
+	; material x 1000. Material here: concrete 0.1, so 1 m reads 100 mm.
+	; The mm() / Thickness figures of body* volumes below are not read (left as they were).
+	; Modelled: 0.30 m = 30 mm.
+	; Real: US handbook TM-E 30-451 (1945) gives early Westwall pillbox walls 1-2 ft (0.3-0.6 m), standard 2 m [H1];
+	; No source matched to this model: geometry kept, listed in wave21 fort records.
 	{extender "structure"
 		{place "gun_nest" "mg42_stan" "browning_stan"}
 	}

@@ -1,5 +1,9 @@
 {game_entity
 	{Extension "7_92_mm_mgun_zb_53_xx.mdl"}
 	{Volume "stan"
+		;{thickness 7	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living zb53_stan figures (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		;}
+		{thickness 5	; 2026-12-03 (owner 104.1: "check realistic figure"): MG tripod leg 5 [E] as the living tripod: wave22 re-run, wreck takes what the living zb53_stan reads now (same volume); was 7/7/7/7/7/7 (front/top/left/right/rear/bottom)
+		}
 	}
 }

@@ -6,6 +6,13 @@
 	{props "vehicle" "car" "wheeled" "truck" "vision_vehicle_medium"}
 	{able "emit_on_attack"}
 	("armor_medium" args 1.0)
+	{armor ; 2026-12-03 (owner 86.6: "give accurate numbers where possible and ask about unknowns") soft parts per def from Gates of Hell; merges with the car.ext settings of the same name, car.ext untouched
+		{setting "body" {thickness 2}} ; 2026-12-03 (owner 86.6: "give accurate numbers where possible and ask about unknowns") body, bed and cab sheet 2 [G] bedford_oyd.inc car.ext car_thickness default body 2, was 4 (car.ext area body*)
+		{setting "cabin" {thickness 2}} ; 2026-12-03 (owner 86.6: "give accurate numbers where possible and ask about unknowns") cab sheet 2 [G] bedford_oyd.inc car.ext car_thickness default (GoH cab is part of body), was 1.5 (car.ext area cabin*)
+		{setting "engine" {thickness 1.5}} ; 2026-12-03 (owner 86.6: "give accurate numbers where possible and ask about unknowns") bonnet and engine 1.5 [G] bedford_oyd.inc car.ext car_thickness default engine 1.5, was 6 (car.ext area engine*)
+		{setting "wheel" {thickness 0.5}} ; 2026-12-03 (owner 86.6: "give accurate numbers where possible and ask about unknowns"; 86.1 tyres) pneumatic tyre 0.5 [G] bedford_oyd.inc wheel macro (vehicle.ext 0.5), was 2 (car.ext area wheel*)
+	}
+	{volume "fuel" {thickness 2}} ; 2026-12-03 (owner 86.6: "give accurate numbers where possible and ask about unknowns"; 86.1 tyres) fuel tank 2 [G] bedford_oyd.inc fuel macro (vehicle.ext internals 2), was 1 (car.ext volume fuel)
 
 	("crew_2_human")
 	("board_animation"
@@ -40,14 +47,14 @@
 		{component "cabin"}
 		{thickness hollow 2}
 	}
-	("vol_body_plate" name(body1) mm(3))
+	("vol_body_part" name(body1))	; 2026-12-03 armour check ("get all the entities done, dont stop"): own mm(3) hidden by the area body figure 2 of this def, which is what the volume reads (said once there); was "vol_body_plate" mm(3)
 	{Volume "bodyback"	;кузов
-		{thickness 3}
+		;{thickness 3}	; 2026-12-03 armour check ("get all the entities done, dont stop"): own 3 hidden by the area body figure 2 of this def, which is what the volume reads (said once there); was 3
 		{able {nowounddecal}}
 	}
 	{volume "shield"	;тент
 		{able {nowounddecal}}
-		{thickness hollow 0.3}
+		{thickness hollow 0.5} ; 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right") canvas tilt 0.5 [G] bedford_oyd.inc shield_cover 0.5 fabric, was 0.3
 	}
 	; --- end Godny hitbox armor ---
 	{mass 2000}

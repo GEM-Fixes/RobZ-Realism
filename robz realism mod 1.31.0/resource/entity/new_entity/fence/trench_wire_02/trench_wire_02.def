@@ -3,14 +3,15 @@
 	(include "/properties/building.inc")
 	{props "steel" "parts" "construction" "burning" "cornered"}
 	("armor_heavy" args 1.0)
+	("armor_use_volume_thickness")	; 2026-12-03 owner "get all the entities done": added: stakes were read by ray cast (0.1 m x steel 0.1 = about 10 mm); GoH barbed_fence_1 posts read volume thickness [G]
 	{Extension "trench_wire_02.mdl"}
 	{placer}
 	{extender "structure"
 		{place "basic" "trench_wire_02_a"}
 	}
-	("vol_body_visible" name(body24) mm(50))
-	("vol_body_visible" name(body25) mm(50))
-	("vol_body_visible" name(body26) mm(50))
-	("vol_body_visible" name(body29) mm(50))
-	("vol_body_visible" name(body30) mm(50))
+	("vol_body_visible" name(body24) mm(4))	; 2026-12-03 owner "get all the entities done": was mm(50) (not read under ray cast); GoH barbed_fence_1 posts 4 [G]
+	("vol_body_visible" name(body25) mm(4))	; 2026-12-03 owner "get all the entities done": was mm(50) (not read under ray cast); GoH barbed_fence_1 posts 4 [G]
+	("vol_body_visible" name(body26) mm(4))	; 2026-12-03 owner "get all the entities done": was mm(50) (not read under ray cast); GoH barbed_fence_1 posts 4 [G]
+	("vol_body_visible" name(body29) mm(4))	; 2026-12-03 owner "get all the entities done": was mm(50) (not read under ray cast); GoH barbed_fence_1 posts 4 [G]
+	("vol_body_visible" name(body30) mm(4))	; 2026-12-03 owner "get all the entities done": was mm(50) (not read under ray cast); GoH barbed_fence_1 posts 4 [G]
 }

@@ -1,0 +1,25 @@
+; TEST COPY (canister_v2 2026-11-30) of the RobZ canister_carrier_37.def under the name canister_near_37, the slow carrier of the first metres: no model of its own, it is not seen.
+; Its script is {"canister_near_37"} in the test copy of set/interaction_entity/dummy.inc.
+; canister_carrier_37.def: invisible carrier of the US Canister M2, 37 mm (122 steel balls) canister round, design C (canister build 2026-11-29).
+; Spawned by the tail fx canister_tail_37 of the shell; flies the bore line at 100 m/s and fires the timed
+; chance rings of its script {"canister_carrier_37"} in set/interaction_entity/dummy.inc (bound by the entity name).
+; collider "stuff": hits walls, sandbags, trees, guns and vehicles, passes men (set/colliders.set:83-86); no new
+; collider profile (29 of 32 flag names used). No props: nothing a human script reacts to. Behaviour [T].
+{game_entity
+	{extension "/properties/piece.ext"}	; basis bone only, as the other slicer pieces | TEST canister_v2 2026-11-30 (owner: "Keep canister as it is. Drop the balls but keep the dust fx."): no ball meshes any more (third to fifth build: canister_near_37.mdl, now unused)
+	{simulation {able 1} {state 1}}	; rigid body from the spawn on
+	{constrain none}
+	{obstacleID "nothing"}	; no pather obstacle
+	{collider "stuff"}	; reuse: collides with construction, sandbag, tree, cannon*, moto, car, truck, armored, tank.*
+	{simulatorId "grenade"}	; swept contacts (eBodySimulator.cpp:285 "grenade" = eGrenadeSimulator)
+	{volume "body"
+		{sphere 0.1}	; small: the sweep stops at the first solid thing on the line [T]
+		{able clear {contact 1} {contact_ground 1}}
+		{bone "basis"}
+		{material "dummy"}
+	}
+	{body
+		{proper body}
+		{permit body}
+	}
+}

@@ -6,14 +6,18 @@
 	; calibre 12 gate: rifle-calibre rounds add no wear (eGameEntityArmor.cpp:156-157), coordinator interim until a wear system;
 	; durability pierce 9: a 12.7 mm or AT rifle round that passes wears 3/9 of one spot, not the whole body at once
 	{armor {setting "body" {thickness 3} {threshold {pierce {calibre 12}}} {durability {pierce {value 9}}}}}
+	{armor	; 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right"): per-part figures, Gates of Hell dshk_stan.def (real mm); one shield volume here; GoH shield1 and shield2 are both 8, one plate figure set, never a sum
+		{setting "shield" {thickness 8}}	; 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right"): shield 8 [G] dshk_stan.def shield1, shield2 8; was 4 (armor_medium class)
+		{setting "wheel" {thickness 10}}	; 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right"): solid wheels 10 [G] vehicle.ext solid_wheel macro thickness 10; was 14 (class figure against rifle bullets)
+	}
 	{collider "cannon_small"}
 
 	{extender "shield"
 		{on}
 	}
 
-	("wheel" args "wheelright")
-	("wheel" args "wheelleft")
+	;("wheel" args "wheelright")	; 2026-12-03 ("get all the entities done"): dead line, the model has no volume wheelright (its wheel is wheelr, declared below); was a live line
+	;("wheel" args "wheelleft")	; 2026-12-03 ("get all the entities done"): dead line, the model has no volume wheelleft (its wheel is wheell, declared below); was a live line
 
 	("crew_wheeled_gun")
 	{boarder
@@ -45,6 +49,7 @@
 		}
 	}
 	{mass 250}
+	{armor {setting "stand" {thickness 7} {volumes "stan*"}}}	; 2026-12-03 ("get all the entities done"); owner 93.2 "old carriage": mount trail stan 7 mm, the old carriage figure; was 0 (no area, no own value)
 	{Extension "dshk_stan.mdl"}
 	(include "/properties/selection/cannon.inc"  scale(0.7))
 	{bone "basis"

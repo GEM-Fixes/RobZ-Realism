@@ -6,7 +6,8 @@
 	("armor_heavy" args 0.2)
 	{Volume "body"
 		{Tags  "body"}
-		{Thickness 50}
+		{material "ground"}	; 2026-12-03 owner 101.1 "all": added; props "ground" sets no material (the engine reads only flesh steel wood concrete sand ice straw props), so the 1.93 m volume read the default 1.0 = 1925 mm; now ground 0.02 = 39 mm, a hedgerow earth bank [E]
+		;{Thickness 50}	; 2026-12-03 owner "get all the entities done": line made a comment, not read: the ray cast area body* (construction armor_medium) reads path length x material ground (no steelEquivalent in material.set = 1.0)
 		{able {visible 1}{obstacle 1}}
 	}
 }

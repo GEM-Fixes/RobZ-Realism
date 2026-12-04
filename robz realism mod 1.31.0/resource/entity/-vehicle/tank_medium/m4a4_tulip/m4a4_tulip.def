@@ -8,14 +8,17 @@
 	{extender "enumerator"}
 
 	; --- Godny hitbox armor (ported from GodnyMod: m4a4_tulip.def) ---
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret and body macro sides 0 below, so the own plates of each
+	;   volume are read (eGameEntityArmor.cpp:135). Figures: Gates of Hell sherman5_mid.ext (M4A4 = Sherman V; the Tulip base sherman5_late.ext has the same figures for these plates, its applique has no volume here),
+	;   real nominal mm. Cast parts = nominal x (0.7866 + 0.0016 x mm), commented. Inner faces stay 0.1. Not run in the game.
 	{volume "body1"	;нижн€€ часть корпуса
 		{component "body"}
 		{tags "body"}
-		{thickness 38.1
-			{front	50.8}	;трансмисси€
+		{thickness 38.1	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): lower sides and lower rear 38.1 now read, [G] Gates of Hell sherman5_mid.ext:73; was read 38 (body area)
+			{front	44.1}	;трансмисси€	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): three-piece nose (front slot: upright, 30, 50, 60 and 70 deg faces), cast: nominal 50.8 mm x 0.8679, [G] Gates of Hell sherman5_mid.ext:33; was 50.8 own, read 64 (body area)
 			;	{rear	38.1}
 			{top	0.1}	;внутренн€€ стенка
-			{bottom	19.05}
+			{bottom	12.5}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): belly, [G] Gates of Hell sherman5_mid.ext:34, :75; was 19.05 own, read 22 (body area)
 		}
 	}
 	{volume "body2"	;верхн€€ часть корпуса
@@ -23,20 +26,20 @@
 		{tags "body"}
 		{able {holed}}
 		{thickness 38.1	;вертикальный борт
-			{front	50.8}
+			{front	50.8}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): glacis 56 deg 50.8 (welded) now read, [G] Gates of Hell sherman5_mid.ext:88; was read 64 (body area)
 			{rear	0.1}	;внутренн€€ стенка
-			{top	19.05}
-			{bottom	12.7}
+			{top	19.5}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): hull roof with the sloped edges, [G] Gates of Hell sherman5_mid.ext:89; was 19.05 own, read 22 (body area)
+			{bottom	25.4}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): sponson floor, [G] Gates of Hell sherman5_mid.ext:90; was 12.7 own, read 22 (body area)
 		}
 	}
 	{volume "body3"	;мто
 		{component "body"}
 		{tags "body"}
 		{thickness 38.1
-			{front	10}
+			{front	10}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): firewall 10 now read, [G] Gates of Hell sherman5_mid.ext:104; was read 64 (body area)
 			;	{rear	38.1}
-			{top	19.05}
-			{bottom	12.7}
+			{top	19.5}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine deck with the sloped edges, [G] Gates of Hell sherman5_mid.ext:105; was 19.05 own, read 22 (body area)
+			{bottom	25.4}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): sponson floor over the engine bay, [G] Gates of Hell sherman5_mid.ext:106, :111; was 12.7 own, read 22 (body area)
 		}
 	}
 	{volume "body4"	;нижн€€ задн€€ решетка мто
@@ -46,26 +49,26 @@
 			{front	0.1}	;внутренн€€ стенка
 			;	{rear	38.1}
 			{top	0.1}	;внутренн€€ стенка
-			{bottom	12.7}
+			{bottom	12.7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): rear belly 12.7 kept, now read, [G] Gates of Hell sherman5_late.ext:99 (engine1 bottom 12.7); was read 22 (body area)
 		}
 	}
 	{volume "body5"	;прилив правого люка
 		{component "body"}
 		{tags "body"}
-		{thickness 50.8
-			;	{front	50.8}
-			{rear	19.05}
-			{top	19.05}
+		{thickness 32.3	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): driver hatch hood sides, cast: nominal 38.1 mm x 0.8476, [G] Gates of Hell sherman5_mid.ext:59; was 50.8 own, read 38 (body area)
+			{front	44.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): hood front, cast: nominal 50.8 mm x 0.8679, [G] Gates of Hell sherman5_mid.ext:60; was 50.8 own (line commented), read 64 (body area)
+			{rear	32.3}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): hood rear, cast: nominal 38.1 mm x 0.8476, [G] Gates of Hell sherman5_mid.ext:59; was 19.05 own, read 38 (body area)
+			{top	15.9}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): hood top, cast: nominal 19.5 mm x 0.8178, [G] Gates of Hell sherman5_mid.ext:61; was 19.05 own, read 22 (body area)
 			{bottom	0.1}	;внутренн€€ стенка
 		}
 	}
 	{volume "body6"	;прилив левого люка
 		{component "body"}
 		{tags "body"}
-		{thickness 50.8
-			;	{front	50.8}
-			{rear	19.05}
-			{top	19.05}
+		{thickness 32.3	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): co-driver hatch hood sides, cast: nominal 38.1 mm x 0.8476, [G] Gates of Hell sherman5_mid.ext:66; was 50.8 own, read 38 (body area)
+			{front	44.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): hood front, cast: nominal 50.8 mm x 0.8679, [G] Gates of Hell sherman5_mid.ext:67; was 50.8 own (line commented), read 64 (body area)
+			{rear	32.3}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): hood rear, cast: nominal 38.1 mm x 0.8476, [G] Gates of Hell sherman5_mid.ext:66; was 19.05 own, read 38 (body area)
+			{top	15.9}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): hood top, cast: nominal 19.5 mm x 0.8178, [G] Gates of Hell sherman5_mid.ext:68; was 19.05 own, read 22 (body area)
 			{bottom	0.1}	;внутренн€€ стенка
 		}
 	}
@@ -73,21 +76,21 @@
 		{tags "turret"}
 		{component "turret"}
 		{able {holed}}
-		{thickness 50.8
-			{front	76.2}
+		{thickness 44.3	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret sides and rear, cast: nominal 51 mm x 0.8682, [G] Gates of Hell sherman5_mid.ext:116, :123; was 50.8 own, read 64 sides / 64 rear (turret area)
+			{front	69.2}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret front, cast: nominal 76.2 mm x 0.9085, [G] Gates of Hell sherman5_mid.ext:118; was 76.2 own, read 64 (turret area)
 			;	{rear	50.8}
-			{top	25.4}
-			{bottom	12.7}
+			{top	21.0}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret roof, cast: nominal 25.4 mm x 0.8272, [G] Gates of Hell sherman5_mid.ext:117; was 25.4 own, read 25 (turret area)
+			{bottom	12.7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret floor on the ring (inner face) 12.7 kept, now read; was read 25 (turret area)
 		}
 	}
 	{Volume "turret1"
 		{tags "turret"}
 		{component "turret"}
 		{able {holed}}
-		{thickness 38.1
+		{thickness 82.7	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): gun shield M34A1 (the wide part round gun, coaxial gun and sight), cast: nominal 89 mm x 0.9290, [G] Gates of Hell sherman5_mid.ext:127 (turret3 89); was 38.1 own, read 64 front (turret area)
 			;	{front	38.1}	;внутренн€€ стенка
 			{rear	0.1}	;внутренн€€ стенка
-			{top	25.4}
+			{top	82.7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): top of the gun shield as the shield; was 25.4 own, read 25 (turret area)
 			{bottom	12.7}
 		}
 	}
@@ -98,20 +101,26 @@
 	{Volume "mantlet"
 		{tags "gun"}
 		{component "gun"}
-		{thickness 89
-			;	{front	89}
-			{rear	15}	;орудие дает небольшую броню
-		}
+		; 2026-12-03 (owner: "get all the entities done"): old own mantlet thickness (thickness 89 rear 15) never read: the class area mantlet gives every slot (44.3); turned into a comment, was a live line
+		;{thickness 89
+			;;	{front	89}
+			;{rear	15}	;орудие дает небольшую броню
+		;}
 	}
-	{volume "engine"
-		{thickness 10}
-	}
+	; 2026-12-03 (owner: "get all the entities done"): old own engine lines (thickness 10) never read: the class area engine gives every slot (40/22/38); turned into a comment, was a live line
+	;{volume "engine"
+		;{thickness 10}
+	;}
 	; --- end Godny hitbox armor ---
-	("vol_turret_part" name(turret2))
-	("armor_medium" turret(64 64 64 25) body(64 38 38 22) body2(90 38 38 22))
+	; 2026-12-03 (owner: "get all the entities done"): the model m4a4_tulip.mdl has no volume turret2, so this line was dead (never read); turned into a comment, was a live line
+	;("vol_turret_part" name(turret2))
+	("armor_medium" turret(0 0 0 0) body(0 0 0 0) body2(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): sides 0, own plates read; was turret(64 64 64 25) body(64 38 38 22) body2(90 38 38 22)
 	("armor_engine"  t(40 38 38 22))
-	("armor_mantlet" t(89))
-	("shield" args 35)
+	("armor_mantlet" t(44.3))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): narrow gun collar in front of the gun shield (turret1), cast: nominal 51 mm x 0.8682, [G] Gates of Hell sherman5_mid.ext:136 (mantlet 51); was 89
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): layered mantlet: the gun shield (turret1, 82.7) sits behind the collar, so it
+	;   is part of the gun as on the built tanks: tag "mantlet_gun" takes it out of the spall and turret hit rows (tank.inc).
+	{volume "mantlet" {tags "-turret mantlet_gun"}}
+	("shield" args 5)	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): front mud guards, thin sheet (old thick value on a soft part), [G] Gates of Hell m4a3_75_early.ext:12-17 (5; sherman5_late has none); was 35
 	("us_3x_sight")
 
 	{extender "shield"

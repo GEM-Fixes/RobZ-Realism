@@ -3,7 +3,7 @@
 	{props "-steel" "wood" "fence" "construction" "spread_items"}
 	{collider "stuff.construction"}
 	{Volume "box"
-		{thickness 4}
+		{thickness 1}	; 2026-12-03 (owner: "get all the entities done"): [G] Gates of Hell box1 1 (inventory/-stuff/box1/box1.def:12), same box1 model; was 4
 		{able {touch}}
 	}
 	{extender "stuff"

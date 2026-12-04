@@ -225,8 +225,9 @@
 		}
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living grille.mdl volume "body1" replaces the wreck volume of that name; .vol body1.vol copied as body1_live.vol
 {Volume "body1"
-	{Polyhedron "body1.vol"}
+	{Polyhedron "body1_live.vol"}
 	{Bone "body"}
 	{Matrix34
 		0.999964	0.00850477	0
@@ -235,6 +236,7 @@
 		35.2596	1.8159	-26.7734
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living grille.mdl volume "body2" replaces the wreck volume of that name
 {Volume "body2"
 	{Polyhedron "body2.vol"}
 	{Bone "body"}
@@ -245,6 +247,7 @@
 		-0.470475	0.968364	-5.59361
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living grille.mdl volume "body3" replaces the wreck volume of that name
 {Volume "body3"
 	{Polyhedron "body3.vol"}
 	{Bone "body"}
@@ -255,6 +258,7 @@
 		-22.9937	20.0936	-5.26384
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living grille.mdl volume "body4" replaces the wreck volume of that name
 {Volume "body4"
 	{Polyhedron "body4.vol"}
 	{Bone "body"}
@@ -265,8 +269,9 @@
 		-22.5835	-18.494	-5.46711
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living grille.mdl volume "body5" replaces the wreck volume of that name; .vol body5.vol copied as body5_live.vol
 {Volume "body5"
-	{Polyhedron "body5.vol"}
+	{Polyhedron "body5_live.vol"}
 	{Bone "body"}
 	{Matrix34
 		0.999964	0.00850477	0
@@ -275,6 +280,7 @@
 		-25.0282	0.812853	-26.6631
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living grille.mdl volume "gun" replaces the wreck volume of that name
 {Volume "gun"
 	{Polyhedron "gun.vol"}
 	{Bone "gun"}
@@ -285,6 +291,7 @@
 		16.0934	11.2344	0.0646753
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living grille.mdl volume "inventory" replaces the wreck volume of that name
 {Volume "inventory"
 	{Box 27.4453 8.14042 15.816}
 	{Bone "body"}
@@ -295,13 +302,59 @@
 		-16.9374	-10.2312	-13.9773
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living grille.mdl volume "trackleft" replaces the wreck volume of that name
 {Volume "trackleft"
 	{Polyhedron "trackleft.vol"}
 	{Bone "trackl"}
 	{Position -3.95846	0.534977	-11.1523}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living grille.mdl volume "trackright" replaces the wreck volume of that name
 {Volume "trackright"
 	{Polyhedron "trackright.vol"}
 	{Bone "trackr"}
 	{Position -3.95846	0.162033	-11.1523}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living grille.mdl volume "body6" added
+{Volume "body6"
+	{Polyhedron "body6.vol"}
+	{Bone "body"}
+	{Matrix34
+		0.959069	0.00815695	0.283056
+		-0.00850477	0.999964	0
+		-0.363883	-0.00309485	0.931439
+		9.95298	0.868394	-10.7541
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living grille.mdl volume "body7" added
+{Volume "body7"
+	{Polyhedron "body7.vol"}
+	{Bone "body"}
+	{Matrix34
+		0.999964	0.00850477	0
+		-0.00850477	0.999964	0
+		0	0	1
+		9.94346	-17.3535	-24.3791
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living grille.mdl volume "body8" added
+{Volume "body8"
+	{Polyhedron "body8.vol"}
+	{Bone "body"}
+	{Matrix34
+		0.999964	0.00850477	0
+		-0.00850477	0.999964	0
+		0	0	1
+		9.63102	19.3828	-24.3791
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living grille.mdl volume "engine" added; bone engine missing on the wreck, re-hung on body via engine (matrix composed from the living rest pose)
+{Volume "engine"
+    {Polyhedron "engine.vol"}
+    {Bone "body"}
+    {Matrix34
+        0.999964 0.00850496 0
+        -0.00850496 0.999964 0
+        0 0 1
+        8.246001 1.059398 -27.07804
+    }
 }

@@ -10,34 +10,35 @@
 	{volume "body1"	;нижн€€ часть корпуса
 		{component "body"}
 		{tags "body"}
-		{thickness 38.1	;борта и корма
-			{front	114.3}	;трансмисси€
-			{rear	130}	;промежуточна€ брон€ на фронте трансмиссии
-			{right	139.7}	;максимальна€ брон€ на фронте трансмиссии
-			{top	0.1}	;внутренн€€ стенка
-			{bottom	19.05}
+		{thickness 38.1	;борта и корма	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): lower hull side and lower rear, [G] Gates of Hell m4a3e2_75.ext / m4a3e2_76.ext:45 (body7), :67 (engine1); base, own value now read on left; was read left 76 (area body)
+			{front	139.7}	;трансмисси€	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): cast nose, [G] Gates of Hell m4a3e2_75.ext / m4a3e2_76.ext:25; cast: nominal 139.7 mm x 1 (capped) = 139.7; was own 114.3, read 102 (area body)
+			{rear	139.7}	;промежуточна€ брон€ на фронте трансмиссии	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): nose tip, same cast nose, [G] Gates of Hell m4a3e2_75.ext / m4a3e2_76.ext:25; cast: nominal 139.7 mm x 1 (capped) = 139.7; was own 130, read 38 (area body)
+			{right	139.7}	;максимальна€ брон€ на фронте трансмиссии	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): nose tip, same cast nose, [G] Gates of Hell m4a3e2_75.ext / m4a3e2_76.ext:25; cast: nominal 139.7 mm x 1 (capped) = 139.7; own value now read; was own 139.7, read 76 (area body)
+			{top	0.1}	;внутренн€€ стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner joint; own value now read; was own 0.1, read 22 (area body)
+			{bottom	25.4}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): belly, [G] Gates of Hell m4a3e2_75.ext / m4a3e2_76.ext:27; was own 19.05, read 22 (area body)
 		}
 	}
 	{volume "body2"	;верхн€€ часть корпуса
 		{component "body"}
 		{tags "body"}
-		{thickness 76.2	;вертикальный борт
-			{front	101.6}
-			{rear	0.1}	;внутренн€€ стенка
-			{right	19.05}	;верхние скосы к мто
-			{top	50}
-			{bottom	12.7}
+		{thickness 76.2	;вертикальный борт	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): upper hull side 38.1 + 38.1 applique, [G] Gates of Hell m4a3e2_75.ext / m4a3e2_76.ext:32; base, own value now read on left; was read left 38 (area body2)
+			{front	101.6}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): glacis 63.5 + 38.1 applique, [G] Gates of Hell m4a3e2_75.ext / m4a3e2_76.ext:33; own value now read; was own 101.6, read 114 (area body2)
+			{rear	0.1}	;внутренн€€ стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner joint; own value now read; was own 0.1, read 38 (area body2)
+			{right	19.5}	;верхние скосы к мто	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): hull roof, rear piece, [G] Gates of Hell m4a3e2_75.ext / m4a3e2_76.ext:34; was own 19.05, read 38 (area body2)
+			{top	19.5}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): hull roof, [G] Gates of Hell m4a3e2_75.ext / m4a3e2_76.ext:34; was own 50, read 22 (area body2)
+			{bottom	19.5}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): sponson floor, [G] Gates of Hell m4a3e2_75.ext / m4a3e2_76.ext:35; was own 12.7, read 22 (area body2)
 		}
 	}
 	{volume "body3"	;мто
 		{component "body"}
 		{tags "body"}
-		{thickness 76.2
-			{front	10}
+		{thickness 76.2	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine compartment side, [G] Gates of Hell m4a3e2_75.ext / m4a3e2_76.ext:73 (engine2); base, own value now read on left; was read left 38 (area body3)
+			{rear	38.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): upper rear plate, [G] Gates of Hell m4a3e2_75.ext / m4a3e2_76.ext:75; was own 76.2, read 38 (area body3)
+			{front	10}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): firewall, [G] Gates of Hell m4a3e2_75.ext / m4a3e2_76.ext:74; own value now read; was own 10, read 114 (area body3)
 			;	{rear	76.2}
-			{right	19.05}	;верхние скосы мто
-			{top	15}
-			{bottom	12.7}
+			{right	19.5}	;верхние скосы мто	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine deck, [G] Gates of Hell m4a3e2_75.ext / m4a3e2_76.ext:76; was own 19.05, read 38 (area body3)
+			{top	19.5}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine deck, [G] Gates of Hell m4a3e2_75.ext / m4a3e2_76.ext:76; was own 15, read 22 (area body3)
+			{bottom	19.5}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine bay floor (rear overhang), [G] Gates of Hell m4a3e2_75.ext / m4a3e2_76.ext:77; was own 12.7, read 22 (area body3)
 		}
 	}
 	{volume "body4"	;нижн€€ задн€€ решетка мто
@@ -47,31 +48,34 @@
 			{front	0.1}	;внутренн€€ стенка
 			{rear	38.1}
 			{top	0.1}	;внутренн€€ стенка
-			{bottom	12.7}
+			{bottom	19.5}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): floor of the lower rear box, [G] Gates of Hell m4a3e2_75.ext / m4a3e2_76.ext:83; was own 12.7, read 12.7 own
 		}
 	}
 	{volume "turret"
 		{component "turret"}
 		{tags "turret"}
 		{able {holed}}
-		{thickness 152.4
+		{thickness 152.4	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): Jumbo turret side and rear, [G] Gates of Hell m4a3e2_75.ext / m4a3e2_76.ext:87 (turret1); cast: nominal 152.4 mm x 1 (capped) = 152.4; base, own value now read on rear, left; was read rear 152 (area turret), left 152 (area turret)
+			{right	56.4}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret front roof slope, [G] Gates of Hell m4a3e2_75.ext / m4a3e2_76.ext:89 (turret1 rear slot = sloped roof parts); cast: nominal 63.5 mm x 0.8882 = 56.4; was own 152.4, read 152 (area turret)
 			;	{front	152.4}
 			;	{rear	152.4}
 			;	{right	63.5}	;скос
-			{top	25.4}
-			{bottom	12.7}
+			{top	21}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret roof, [G] Gates of Hell m4a3e2_75.ext / m4a3e2_76.ext:88; cast: nominal 25.4 mm x 0.8272 = 21; was own 25.4, read 25 (area turret)
+			{bottom	152.4}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret floor at the ring, [G] Gates of Hell m4a3e2_75.ext / m4a3e2_76.ext:94 (turret2); cast: nominal 152.4 mm x 1 (capped) = 152.4; was own 12.7, read 25 (area turret)
 		}
 	}
 	("vol_turret_hole_only" name(hole_man))
-	{Volume "mantlet"
-		{thickness 177.8
-			;	{front	177.8}
-			{rear	15}	;орудие дает небольшую броню
-		}
-	}
-	{volume "engine"
-		{thickness 10}
-	}
+	; 2026-12-03 (owner: "get all the entities done"): old own mantlet lines (Volume "mantlet" thickness 177.8 rear 15) never read: the class area mantlet gives every slot (178); turned into a comment, was a live line
+	;{Volume "mantlet"
+		;{thickness 177.8
+			;;	{front	177.8}
+			;{rear	15}	;орудие дает небольшую броню
+		;}
+	;}
+	; 2026-12-03 (owner: "get all the entities done"): old own engine lines (thickness 10) never read: the class area engine gives every slot (30/22/76/38); turned into a comment, was a live line
+	;{volume "engine"
+		;{thickness 10}
+	;}
 	{volume "inventory"
 		{thickness 5}
 	}
@@ -79,9 +83,11 @@
 		{thickness 5}
 	}
 	; --- end Godny hitbox armor ---
-	("vol_turret_part" name(turret1))
-	("vol_turret_part" name(turret2))
-	("armor_heavy_advanced" turret(152 152 152 25) body_mm(102 76 38 22) body2(114 38 38 22) body3(114 38 38 22))
+	; 2026-12-03 (owner: "get all the entities done"): the model m4a3e2_jumbo.mdl has no volume turret1, so this line was dead (never read); turned into a comment, was a live line
+	;("vol_turret_part" name(turret1))
+	; 2026-12-03 (owner: "get all the entities done"): the model m4a3e2_jumbo.mdl has no volume turret2, so this line was dead (never read); turned into a comment, was a live line
+	;("vol_turret_part" name(turret2))
+	("armor_heavy_advanced" turret(0 0 0 0) body_mm(0 0 0 0) body2(0 0 0 0) body3(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): sides 0, own plates read (eGameEntityArmor.cpp:135); was turret(152 152 152 25) body_mm(102 76 38 22) body2(114 38 38 22) body3(114 38 38 22)
 	; 2026-11-29 (owner: "yes", per-unit track figure; "5.2 change to gates", "Assume goh is right"): tracks 20, [G] m4a3e2_75.ext:9; was 30
 	;   (class macro armor_heavy_advanced, properties/tank_unarmed.ext). The own slot of trackleft / trackright is hidden while the
 	;   area is non-zero (eGameEntityArmor.cpp:135-137), so the "track" area is named again here: same-name settings merge
@@ -89,6 +95,11 @@
 	{armor {setting "track" {thickness 20}}}
 	("armor_engine"  t(30 76 38 22))
 	("armor_mantlet" t(178))
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet 178 kept: cast: nominal 178 mm x 1 (capped), [G] Gates of Hell m4a3e2_75.ext / m4a3e2_76.ext:104
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet has a plate behind it (turret front 152.4), so it is part of the gun
+	;   (owner 2026-11-29: "move the mantlet to gun group , remove it from the spalling"): "-turret" drops the turret tag of
+	;   armor_mantlet, "mantlet_gun" sends a pierce to the gun rows only (tank.inc); was: counted as turret
+	{volume "mantlet" {tags "-turret mantlet_gun"}}
 	("shield" args 10)
 	("us_3x_sight")
 

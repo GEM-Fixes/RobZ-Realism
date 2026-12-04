@@ -15,6 +15,11 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 
 ## Topics (newest first)
 
+0zzv. Wave 22: materials, walls, truck wear, tripod legs, tank follow-ups (2026-12-03)
+0zzu. Armour check, wave 21: every entity group, wrecks, static objects, helmets (2026-12-03)
+0zzt. Armour split, wave 20: Pak double shields, Axis trucks on Opel figures (2026-12-03)
+0zzs. Armour split, wave 19: towed guns of all nations, soft vehicles, three follow-ups (2026-12-03)
+0zzr. Armour split, wave 18: Shermans, German mediums and heavies, T-34 and KV families (2026-11-30)
 0zzq. Small arms against soft vehicles, MG mounts and gun shields (2026-11-30)
 0zzp. Safety system: open tops and hatches (W9), fire by cause (W7) (2026-11-30)
 0zzo. Damage model left-overs (Set 57): AS.42 engine deck, mine rollers that can break, DShK barrel (2026-11-30)
@@ -77,6 +82,872 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzv. Wave 22: materials, walls, truck wear, tripod legs, tank follow-ups
+
+Loose tree only, not run in the game. Tags: [G] Gates of Hell, [M] MACE, [H] historical ([H1] one source),
+[E] estimate asked for by the owner, [I] inferred. Full lists: notes/robz-open-items.md, RESULT blocks of wave 22.
+
+| what                                   | part or value          | before        | after         | source          |
+|----------------------------------------|------------------------|---------------|---------------|-----------------|
+| material steel                         | steel equivalent       | 0.1           | 0.3           | [H1] / [I]      |
+| material concrete                      | steel equivalent       | 0.1           | 0.07          | [H]             |
+| material wood                          | steel equivalent       | 0.01          | 0.015         | [H]             |
+| material straw                         | steel equivalent       | 0.001         | 0.003         | [I]             |
+| material sand, ground, rock, ice       | steel equivalent       | 1.0           | .03 .02 .06 .02 | [H], ice [I]  |
+| new materials fabric, glass, misc      | steel equivalent       | none          | .001 .001 .01 | [G]             |
+| tree trunk (tree.inc bole)             | thickness              | 3             | 10            | [G]             |
+| windows (construction_generic.inc)     | thickness              | 0.2           | 0.01          | [E]             |
+| log bunkers (60 defs)                  | walls / roofs          | ray cast 4-18 | 20 / 15 (20)  | [E]             |
+| Japanese log bunkers                   | walls / roofs          | ray cast      | 27 / 23       | [E] / [H]       |
+| earth bunker dzot                      | body1-11               | 35-431        | 7-86          | [E]             |
+| hay bales                              | all                    | 0 or 20       | 2.5-5.1       | [E]             |
+| tents                                  | all                    | 0.2, 11-30    | 0.01          | [E]             |
+| trench cells ardenn_trench_01-07       | all                    | 50            | 20            | [E]             |
+| concrete trench t00-08                 | all                    | 20            | 30            | [E]             |
+| trucks (car.ext) pierce durability     | body / engine          | value 60 / 75 | koef 15 / 12.5| owner 107.1     |
+| trucks (car.ext) pierce durability     | wheel / cabin          | value 10 / 15 | koef 5 / 10   | owner 107.1     |
+| trucks cargo bed (body_back)           | thickness, 5 volumes   | 4             | 2             | [G]             |
+| trucks fuel tank                       | thickness, 10 volumes  | 1             | 2             | [G]             |
+| trucks glass, windows                  | thickness              | 0 (2 on Blitz)| 0.1           | [G]             |
+| towed guns stand area                  | 11 volumes; Pak 44     | 0; 10         | 7             | owner 93.2      |
+| mortar class wheels                    | thickness              | 10            | 0.5           | owner 86.1      |
+| MG tripod legs                         | thickness              | 7 or 3        | 5             | [E], [M] Type 92|
+| AS 42, Lancia 3Ro, M3 GMC              | cradle / pedestal      | 0             | 7             | [E]             |
+| AS 42, AB 41                           | gun barrel             | 0             | 20            | [E]             |
+| Fiat trucks, AB 41                     | spare wheels           | 0             | 0.5           | owner 86.1      |
+| Type 93 scout car                      | MG shields             | 0             | 6             | [E]             |
+| Staghound                              | rocket rails           | 0             | 2             | [E]             |
+| Isuzu mortar truck                     | tube                   | 0             | 5             | [E]             |
+| Chi-Ha 47 and 120                      | turret front           | 25            | 57            | [M]             |
+| 38(t) Aufklaerer                       | hull (Ausf. M try)     | 50 / 30       | 50 / 30 kept  | owner, put back |
+| Ostwind, Wirbelwind                    | gun cradle             | 0             | 7             | owner 93.2      |
+| Jagdpanther, IS-2, ISU, Tiger, Tiger II| inner hull faces       | 60-102        | 0.1           | owner 105.1     |
+| Sherman Calliope                       | rocket tubes           | 25            | 2             | [E]             |
+| Kugelblitz                             | ball turret / housing  | 30 / 25       | 20 / 30       | [H]             |
+| rounds 75 mm (5) and 76 mm (2)         | tag highvel_small      | none          | set           | owner 102.2     |
+| helmet against 6.5 mm                  | own row                | fell to c500  | rand 0.85     | [I]             |
+
+## 0zzu. Armour check, wave 21: every entity group, wrecks, static objects, helmets
+
+Loose tree only, not run in the game. Sources: [G] Gates of Hell, [M] MACE, [H] historical ([H1] one source),
+[W] War Thunder wiki, [I] inferred. Full lists per group: notes/robz-open-items.md, RESULT blocks of wave 21.
+
+| unit                                   | part              | before  | after       | source                |
+|----------------------------------------|-------------------|---------|-------------|-----------------------|
+| towed guns, mortars, MG tripods        | trail, stand, legs| 0       | 7           | owner "old carriage"  |
+| 8 more guns, PM-38, sGrW 42            | tyres             | 10 / 14 | 0.5         | [G]                   |
+| 76 mm M1909 family                     | shield            | 4       | 3.5         | [H]                   |
+| DS-39, Maxim 1910/30, SG-43            | shield            | 4       | 6           | [G]                   |
+| Vickers, DS-39, Maxim, SG-43           | ammunition box    | 0       | 2           | [G]                   |
+| Type 92 / Type 1 HMG                   | tripod            | 3       | 5           | [M]                   |
+| Pz IV J                                | hull (per plate)  | 80/30/20| 80/20/30/20 | [G]                   |
+|                                        | turret top        | 10      | 16          | [G]                   |
+|                                        | skirts            | 10      | 5           | [G]                   |
+|                                        | mantlet           | 0       | 50          | [G]                   |
+| Panther A                              | glacis            | 85      | 80          | [G]                   |
+|                                        | mantlet           | 110     | 94.7        | [G] cast 100          |
+|                                        | skirts            | 8       | 5           | [G]                   |
+| IS-2 (is122)                           | outer fuel tanks  | 2       | 5           | [G]                   |
+| L3 tankettes                           | mantlet           | 0       | 14          | [W]                   |
+| Pz 38(t) scout                         | mantlet           | 0       | 30          | [G]                   |
+| Marder III H                           | side shields      | 15      | 10          | [G] Marder III M      |
+| Sd.Kfz. 7/2                            | cab               | 8       | 14.5        | [G]                   |
+|                                        | side shields      | 10      | 4.5         | [G]                   |
+| Sd.Kfz. 7, Steyr RSO                   | body              | 6 to 8  | 2           | [G] Opel Blitz        |
+|                                        | engine            | 2 / 10  | 1.5         | [G] Opel Blitz        |
+| LCVP                                   | sides, ramp       | 55 / 10 | 6.35        | [H]                   |
+| M3 GMC (np_t15)                        | gun shield        | 0       | 15.9 / 6.35 | [H] / [H1]            |
+| Humber, Staghound, Sd.Kfz. 234/3, 250/9| gun barrel        | 0       | 20 to 25    | [G]                   |
+| Lancia 3Ro                             | gun shield        | 0       | 8           | [H1]                  |
+| AA trucks (fiataa35, isuzutx40_aa)     | mount, platform   | 10 to 15| 2           | owner "opel"          |
+| K-50 tractor                           | body / engine     | 3 / 3   | 2 / 1.5     | owner "opel"          |
+| engineer trucks (5)                    | inventory box     | 0.2 to 8| 1           | mod ammunition crate  |
+| wrecks (about 182 of 410)              | hull faces        | 0       | living value| same vehicle alive    |
+| log bunkers (61 defs)                  | class             | heavy   | medium      | [G] earth pillbox     |
+| concrete bunker roofs (5)              | 0.69 m slab       | 7       | about 69    | [I] material concrete |
+| Czech hedgehog / Belgian gate          | steel             | 150 / 5+| 80          | [G]                   |
+| camo nets, wire coils, baskets         | thickness         | to 50   | 0.01 to 4   | [G] convention        |
+| hay bales                              | thickness         | 20      | 0           | [G] straw             |
+| spades                                 | thickness         | 10      | 1           | real                  |
+| helmet items (8 sets)                  | head armour       | on / off| by real item| [H]                   |
+
+Scripts: a turret hit roll that reports the vertical drive now destroys it (was the turret drive, chance 0.4);
+the breech fire roll (0.5) now breaks the vertical drive (named a part nothing has). No chance or damage figure
+changed. Test range only: knock down v3 and one posture scale (kneeling 1.30, lying 2.00, lying braced 2.40,
+cover 2.50, cover braced 1.60).
+
+Effect: gun carriages and tripods no longer let rifle bullets through for free; wrecks give cover again; log
+bunkers now break under 57 mm HE; soft parts on halftracks and trucks take rifle fire like an Opel Blitz.
+
+## 0zzt. Armour split, wave 20: Pak double shields, Axis trucks on Opel figures
+
+Loose tree only, not run in the game. Sources: [G] Gates of Hell, [H] historical.
+
+| unit                                   | part            | before | after        | source              |
+|----------------------------------------|-----------------|--------|--------------|---------------------|
+| Pak 38, Pak 40 (6 defs)                | shield          | 8      | 4 + 4, 25 mm | [H] two 4 mm plates |
+| Italian, Hungarian, Japanese trucks    | body, bed       | 4      | 2            | [G] Opel Blitz      |
+|                                        | cab             | 1.5    | 2            | [G] Opel Blitz      |
+|                                        | engine          | 6      | 1.5          | [G] Opel Blitz      |
+|                                        | wheels          | 2      | 0.5          | [G]                 |
+|                                        | fuel tank       | 1      | 2            | [G]                 |
+| np_sdkfz8 tractor                      | body            | 8      | 2            | [G] Opel Blitz      |
+|                                        | engine          | 10     | 1.5          | [G] Opel Blitz      |
+|                                        | wheels          | 5      | 0.5          | [G]                 |
+| guzzi-sa500                            | body, engine    | 1      | 1.5          | [G] BMW motorcycle  |
+| blitz3_6eng                            | inventory box   | 8      | 1            | mod ammunition crate|
+| Willys 50 and AT                       | shield4         | 0      | 6            | spelling fix        |
+
+Effect: a front hit on a Pak 38 or Pak 40 shield meets 4 then 4 with a gap instead of one 8. Trucks of all Axis
+nations now take rifle fire alike. Open: thin plates at or under the pierce threshold wear slower per hit.
+
+## 0zzs. Armour split, wave 19: towed guns of all nations, soft vehicles, three follow-ups
+
+Owner 2026-11-30: "Then keep working on the armor updates"; 2026-12-03: 85.1 "use actual", 85.2 "double", 85.3
+"yes", 86.1 to 86.6. Loose tree only, not in the packed game copy, not run in the game [T]. Full tables (part,
+before, after, source line) per group: E:/arsenal-tmp/wave19/splits/<group>.records.md (gerguns, gerflak, sovguns,
+usguns, ukguns, italhunguns, japguns, axiscars, alliedsoft, follow4); armour sheets beside them. Values in mm.
+[G] = Gates of Hell, [M] = MACE, [H] = historical source.
+
+Rules of this wave: carriage (body), top carriage (turret) and trails keep the old class values 10 / 7 / 0 unless
+that gun has its own figure (85.1); a spaced shield on one volume gets one plate figure, never the sum; the old
+thick figures on tyres are dropped for the reference tyre figure 0.5 (86.1); barrels take the per-gun figure (86.2).
+
+| group                  | barrel (old 7)          | shield                                   | wheels (old 14 or 10) |
+|------------------------|-------------------------|------------------------------------------|-----------------------|
+| Pak 36                 | 20                      | 5 -> 4.5                                 | 0.5                   |
+| Pak 38, Pak 40         | 25                      | 8 kept (open: two 4 mm plates, Set 88)   | 0.5                   |
+| Pak 43, Pak 44 [M]     | 30                      | 10 kept / no figure                      | 0.5                   |
+| leIG 18, sIG 33        | 20 / 30                 | none / 4 -> 8                            | 0.5 / 10 solid        |
+| leFH 18, sFH 18        | 30                      | 4 -> 10 / none                           | 10 solid              |
+| Moerser 18, 17 cm K 18 | 50, carriage 10 -> 25   | none                                     | 10 solid              |
+| Nebelwerfer 41, 42     | tubes 7 -> 6            | none                                     | 0.5                   |
+| Karl                   | 30 -> 50                | body 30/20/10 -> 15, engine 40 -> 15     | tracks kept           |
+| 2 cm Flak 38, Vierling | 15 / no volume          | 4 -> 4.5 / 4 -> 5                        | 0.5                   |
+| 3.7 cm Flak, 8.8 cm    | 20 / 30                 | none / Flak 18 4 -> 10, Flak 36 10 kept  | 0.5                   |
+| ZiS-2, ZiS-3           | 25                      | 4.5 -> 8                                 | 0.5                   |
+| 45 mm M-37, M-42, M-43 | 20                      | 4.5 / 7 kept; M-43 4 -> 4.5              | 0.5                   |
+| BS-3, D-1 [M], M-30    | 30                      | 10 -> 8 / 10 kept / 4 -> 10              | 0.5                   |
+| 52-K, ML-20, 61-K      | 30 / 30 / 20            | 4 kept / no volume / none                | 0.5                   |
+| B-4, Br-5              | 25 -> 30                | B-4 7 -> 8                               | tracks 20 kept        |
+| Maxim, DS-39, DShK     | unchanged               | 4 -> 6 / 4 -> 6 / 4 -> 8                 | DShK 10 solid         |
+| US 155 mm and 203 mm   | 30                      | M114 10 -> 5; Schneider 10 -> 4          | 0.5; GPF, Schneider 10|
+| 105 mm M2A1, 75 mm M1A1| 30                      | 4 -> 5 / none                            | 0.5                   |
+| 37 mm M3, 3 inch M5    | 20 / 30                 | 4 -> 4.5 / plates 7 -> 8                 | 0.5                   |
+| Maxson quad .50        | none                    | 4 -> 5                                   | 0.5                   |
+| 2 pdr, 6 pdr, 17 pdr   | 20 / 25 / 25            | 4 -> 5 / 8 / 8                           | 0.5                   |
+| 25 pdr, BL guns, 3.7 AA| 30                      | 25 pdr 4 -> 8; others no volume          | 0.5; BL 6, 7.2: 14    |
+| Bofors 40, 37 PstK/36  | 20                      | none / turret volume 7 -> 5              | 0.5                   |
+| Oerlikon, Land Mattress| 15 / frame 6            | 4 kept                                   | 0.5                   |
+| Resita 75 mm [H]       | unchanged               | 4 -> 6, second 6 mm plate behind (85.2)  | unchanged             |
+| Solothurn [M]          | unchanged               | body 10 -> 6                             | unchanged             |
+| Type 90, Type 91 [M]   | 30                      | 4 confirmed                              | 10                    |
+| Type 96 150 mm [M]     | 30                      | 10 -> 4 (86.4)                           | 10                    |
+| Type 2 20 mm [M]       | 20                      | no volume                                | 0.5                   |
+| Type 1 47 mm [M]       | 20                      | 4 -> 4.5                                 | 0.5                   |
+| Type 89 15 cm [M]      | 30                      | not built (no shape to follow, Set 87)   | 0.5                   |
+
+Soft vehicles (owner 86.6), per-def lines over the shared areas of properties/car.ext (body 4, cab 1.5, engine 6,
+wheels 2), car.ext itself unchanged:
+
+| vehicle                               | body and bed | cab  | engine | wheels | other                          |
+|---------------------------------------|--------------|------|--------|--------|--------------------------------|
+| Opel Blitz group (7), Kfz. 15         | 2            | 2    | 1.5    | 0.5    | fuel tank 1 -> 2               |
+| Kuebelwagen (2), Schwimmwagen         | 1.5          | -    | 1.5    | 0.5    | fuel tank 2 (Kuebelwagen)      |
+| Bedford, GMC, ZiS-5, GAZ-AAA 4M       | 2            | 2    | 1.5    | 0.5    | canvas 0.5; 4M mount 6; fuel 2 |
+| GAZ-67B, Willys (7 defs)              | 1.5          | -    | 1.5    | 0.5    | jeep gun shields 8 -> 6 [M]    |
+| BM-13, BM-31, BM-8-48                 | 2.5          | 2.5  | 1.5    | 0.5    | rails 6 or 10 -> 2             |
+| Dodge WC-55 (M6 GMC)                  | 2            | -    | 1.5    | 0.5    | shield 5 -> 6.35, barrel 20    |
+| Motorcycles (6 defs, one model)       | 1 -> 1.5     | -    | 1.5    | 2 kept |                                |
+| Sd.Kfz. 251 copies (car folder)       | hull 15 -> 8 sides and rear, 14.5 nose, 10 driver plate; MG shield 8     |
+
+\Allied wheels 2 -> 0.5 and fuel tanks 1 -> 2 (17 defs whose model has a fuel volume) were set the same day.
+
+Follow-ups: np_sdkfz8_flak bonnet 15 -> 5, frame and platform 15 -> 14.5 (86.3 "keep"); Turan III and veteran
+turret rear wall re-tagged left -> rear in turret1.vol and turret2.vol (reads 25); Puma gun.vol re-tag: cast
+mantlet cone 10 -> 40.3, nose 10 -> 80.6, inner back 0.1.
+
+Known side effect, not fixed [T]: body and engine figures under the pierce threshold 3 of car.ext wear slower per
+hit than the old 4 and 6 (wear = 0.5 x thickness / durability at or under the threshold). Shots still pass through
+to crew and cargo. A fix belongs in car.ext.
+
+Unchanged for want of a reference: Italian, Hungarian and Japanese trucks and cars; gun truck shields and turrets
+(3ro, fiataa35, isuzutx40_aa); np_sdkfz8 tractor; K-50 tractor; 76mm_m1909; type41_mountaingun; type4_75mm; pak57;
+swg41; both Italian 20 mm AA guns; obice14940; obice210; cannone9053; Skoda mountain gun; 44M launcher; Brixia; MG
+stand bodies (3, owner 59.6 a).
+
+## 0zzr. Armour split, wave 18: Shermans, German mediums and heavies, T-34 and KV families
+
+Owner 2026-11-30: "yes begin doing it token efficently while maintaining accuracy". Loose tree only, not in the
+packed game copy, not run in the game [T]. Method and rules: topic 0zt and 0zzh. Full tables (slot, before, after,
+real plate, source line) per tank: E:/arsenal-tmp/wave18/splits/sherman75.records.md, shermanlate.records.md,
+germedium.records.md; armour sheets before and after beside them in <group>/sheets. Values in mm; "cast" = nominal
+x cast factor. The class macro areas are set to 0 where a volume now reads its own plates.
+
+### Shermans, 75 mm and 105 mm
+
+Folders (entity/-vehicle/tank_medium): m4, m4a1, m4a1_eng, m4a2, m4a3_75, m4a3_105, m4a3_zippo, m4a3c, m4a4,
+m4a4_tulip. 11 defs, data only.
+
+| tank                          | part                  | old       | new                          |
+|-------------------------------|-----------------------|-----------|------------------------------|
+| M4A3 75 / 105 / Zippo / M4A3C | nose, upright part    | 38        | 103.5 (cast 107.9)           |
+|                               | nose, curve           | 64        | 44.3 (cast)                  |
+|                               | glacis                | 51        | 63.5                         |
+|                               | hull roof             | 22        | 19.5                         |
+|                               | sponson floor         | 22        | 9.5                          |
+|                               | belly                 | class     | 25.4                         |
+|                               | turret front          | 76        | 69.2 (105 mm: 69.0)          |
+|                               | turret sides and rear | 51        | 44.3                         |
+|                               | turret roof           | 25        | 21.0 (105 mm: 15.9)          |
+|                               | mantlet               | 89        | 82.7 (105 mm: 91 -> 84.8)    |
+|                               | mud guards            | 8         | 5                            |
+| M4A4, M4A4 Tulip              | nose                  | 51        | 44.1                         |
+|                               | glacis                | class     | 50.8                         |
+|                               | belly                 | class     | 12.5                         |
+|                               | turret front / sides  | 76 / 51   | 69.2 / 44.3, roof 21.0       |
+|                               | gun shield / collar   | 89        | 82.7 / 44.3                  |
+|                               | mud guards            | 8 (T: 35) | 5                            |
+| M4, M4A1, M4A1 eng, M4A2,     | hull and turret       | class     | own blocks: M4 nose 103.5,   |
+| M4A2 76W (old model)          |                       | values    | glacis 50.8, sides 38.1;     |
+|                               |                       |           | M4A1 cast glacis 44.1, cast  |
+|                               |                       |           | sides 32.3; M4A2 nose 44.1;  |
+|                               |                       |           | 76W glacis 63.5, turret 56.4 |
+
+Not changed: m36b1 (open-topped, own pass), m4a3m (mine roller), engine box inside, M4A3C rocket tubes.
+M4A2 76W: the RobZ model has the 56 degree hull; the figures of the real 47 degree hull were brought over.
+
+### Late Shermans
+
+Folders: m4a1_76w, m4a1_76w_eng, m4a3e8, m4a3e8_fury, m4a3e2_jumbo, m4a3e2_jumbo_76, m4a4_firefly. 11 defs, data
+only.
+
+| tank                     | part                    | old      | new                             |
+|--------------------------|-------------------------|----------|---------------------------------|
+| M4A3E8, Fury             | nose                    | 64       | 103.5 (cast 107.9)              |
+|                          | glacis                  | 51       | 63.5                            |
+|                          | sides / roof / belly    | class    | 38.1 / 19.5 / 25.4              |
+|                          | turret (T23)            | 64       | 56.4 (cast 63.5), roof 18.3     |
+|                          | mantlet, rotor block    | 89       | 83.8                            |
+| Jumbo, Jumbo 76, veteran | nose                    | 102      | 139.7                           |
+|                          | glacis                  | 114      | 101.6                           |
+|                          | upper / lower sides     | 38 / 76  | 76.2 / 38.1                     |
+|                          | turret                  | class    | 152.4, front roof 56.4, roof 21 |
+|                          | mantlet                 | 178      | 178 (kept)                      |
+| Firefly (3 defs), Tulip  | nose                    | 51       | 44.1                            |
+|                          | glacis / belly          | class    | 50.8 / 12.5                     |
+|                          | turret front / sides    | 76 / 51  | 69.2 / 44.3, rotor 82.7         |
+|                          | mantlet                 | 89       | 44.3                            |
+|                          | second "plate1" block   | read 0   | plate2, 25.4                    |
+| M4A1(76)W, eng           | glacis / sides (cast)   | class    | 56.4 / 32.3, nose 103.5         |
+|                          | turret / gun shield box | class    | 56.4 / 83.8                     |
+|                          | engine                  | 25       | its own plates                  |
+
+Left for lack of a slot or volume: Jumbo final drives 114.3, Firefly side applique 63.5, turret front roof on the
+m4a1 and Fury models. Kept at the Gates of Hell figure: Firefly hood top 44.1, hull roof 19.5.
+
+### German mediums
+
+Folders: pz3f, pz4f, stug3e, stug3f, stug3f_8, stug4g, nashorn, hummel. 14 defs and incs, 8 .vol files.
+Model edits (side bytes of .vol files only, file sizes unchanged): pz3f body1 and body2; pz4f body1; stug4g body1;
+stug3f and stug3f_8 body and body2. Hetzer and Hetzer ger2 were split before.
+
+| tank                      | part                       | old          | new                          |
+|---------------------------|----------------------------|--------------|------------------------------|
+| Panzer III E / F / F ger2 | hull rear                  | 50 (E: 21)   | 20                           |
+|                           | roof / glacis / belly      | 22 / 30 / 22 | 16 / 25 / 16                 |
+|                           | mantlet ("mantled")        | read 0       | 20, layered                  |
+| Panzer IV D / E / F       | glacis                     | 30 to 50     | 20                           |
+|                           | belly / roof               | 22 / 22      | 10 / 12                      |
+|                           | mantlet ("mantled")        | read 0       | 35 / 35 / 50, layered        |
+| Panzer IV E [I]           | nose / driver plate / side | class        | 50 / 60 (30+30) / 40 (20+20) |
+|                           | turret front / sides       | 50 / 30      | 30 / 20                      |
+| StuG III E                | roof                       | 17           | 10, glacis 25, deck 16       |
+| StuG III F, F/8           | hull volume "body"         | not declared | declared: glacis 25, roof    |
+|                           |                            |              | 10, belly 15                 |
+| StuG III F/8              | front / mantlet            | class / 80   | 80 (50+30 [I]) / 50          |
+| StuG IV, veteran [I]      | glacis                     | 80           | 20                           |
+|                           | belly, deck / rear / roof  | 30 / 30 / 30 | 10 / 20 / 10                 |
+|                           | mantlet / side shields     | 0 / 10       | 50 / 5                       |
+| Nashorn (2 defs), Hummel  | compartment walls          | 20 / 30      | 10                           |
+|                           | compartment top            | 15           | 0.1 (open)                   |
+|                           | hull rear / gun shield     | 20 / 20      | 10 / 15                      |
+
+Left: engine volumes still on the class value (Nashorn and Hummel 30 all round, Panzer IV E top 22); StuG IV cab
+roof 30 and casemate floor 30 (no source). Kept at the Gates of Hell figure: Panzer IV D hull side 30 (real 20),
+Panzer III rear 20 (real 21). Bolted-on plates are entered as one summed figure, as on the built StuG III G.
+
+### German heavies
+
+Folders (tank_heavy, pz5d in tank_medium): pz5d, sdkfz182b, jagdtiger, elefant, sturmtiger, pzkpfw756. 8 defs.
+Records: E:/arsenal-tmp/wave18/splits/gerheavy.records.md. pz6e_205 is a skin folder without a def.
+Model edits: elefant.mdl + boxes body5, body6; sturmtiger.mdl + box body6; pzkpfw756.mdl + boxes body4, body5,
+body6; pzkpfw756 engine.vol: 2 deck triangles re-tagged rear -> top. Not run in the game [T].
+
+| tank                    | part                       | old              | new                           |
+|-------------------------|----------------------------|------------------|-------------------------------|
+| Panther D               | hull front / side / rear   | 85 / 82 / 62     | 80 / 80 / 60, roof 16, belly  |
+|                         |                            |                  | 30                            |
+|                         | turret                     | class            | 100 / 45 / 45 / 17            |
+|                         | mantlet                    | 100              | 94.7 (cast 100), layered      |
+|                         | skirts                     | 8                | 5                             |
+| Tiger II, early turret  | belly                      | 40               | 25                            |
+|                         | turret front               | 110              | 100                           |
+|                         | mantlet                    | 110              | 117.4 (cast 120)              |
+|                         | skirts                     | 10               | 5                             |
+| Jagdtiger (2 defs)      | hull, one value per side   | 250 / 150 / 150  | per plate: casemate front 250,|
+|                         |                            |                  | glacis 50, lower front 100,   |
+|                         |                            |                  | sides 80, belly 25            |
+|                         | mantlet                    | 500              | 200                           |
+|                         | skirts                     | 8                | 5                             |
+| Elefant (2 defs)        | nose, driver plate         | 200              | 100 base + 100 own layer      |
+|                         | sponson floors             | class            | 25                            |
+|                         | mantlet                    | 125              | 123.3 (cast)                  |
+| Sturmtiger              | sides upper / lower        | class            | 80 / 60                       |
+|                         | glacis / belly, deck       | class            | 60 / 25                       |
+|                         | lower nose                 | class            | 100 base + 50 own layer       |
+|                         | skirts                     | 8                | 4 [I]                         |
+| Captured KV-1 1942      | hull front / rear / sides  | class            | 75 / 75 / 90, roof 40         |
+|                         | add-on plates (3 boxes)    | in the base value| 25.0 / 20.7 / 20.7 (cast)     |
+|                         | turret / turret roof       | 75               | 100.2 (cast) / 34             |
+|                         | engine box                 | 40 75 60 40      | 10 90 60 30, deck reads 30    |
+|                         | skirts                     | 25               | 5                             |
+
+Left: no cupola volume on Panther D and Tiger II; Sturmtiger MG port 150 (no volume); Elefant glacis strip 40, gun
+shield 80, belly 50 kept; captured KV-1 mantlet 90 kept (one volume for centre 50 and cheeks 105).
+
+### T-34 family
+
+Folders (entity/-vehicle/tank_medium): t34_0, t34_1, t34_3, t34_3_43, t34_3_fin, t34_3_ger2, t34_41, t34_42, t34m,
+su85, su100, su122. 19 defs and incs. Records: E:/arsenal-tmp/wave18/splits/t34.records.md.
+Model edits (side bytes of .vol files only): t34_3, t34_3_43, t34_3_fin body1 and turret1; t34_41 and t34_42 body1
+and body2; t34m body1. Cast: 45 -> 38.6, 53 -> 46.2, 75 -> 68, 90 -> 83.8, 100 -> 94.7. Not run in the game [T].
+
+| tank                              | part                     | old               | new                       |
+|-----------------------------------|--------------------------|-------------------|---------------------------|
+| T-34 1940 (t34_0), T-34-57 (t34_1)| hull                     | class             | as t34_2, nose beam 94.7  |
+|                                   | turret / roof            | 52                | 45 / 15                   |
+|                                   | mantlet                  | class             | 12.2 (t34_0), 45 (t34_1)  |
+| T-34-85 (t34_3, guard, OT, ger2)  | turret front / side /    | 90 / 75 / 75 / 22 | 83.8 / 68 / 45.2 / 16.4   |
+|                                   | rear / roof              |                   |                           |
+|                                   | mantlet                  | class             | 83.8, layered             |
+| T-34-85 (elite, 1943, Finnish)    | hull and turret          | class             | own blocks: hull 45, roof |
+|                                   |                          |                   | and deck 20, turret as    |
+|                                   |                          |                   | above                     |
+| T-34 1941, 1942, STZ              | upper hull side          | 16 / 22 (belly)   | 40                        |
+|                                   | hull rear / deck         | class             | 40 / 16                   |
+|                                   | turret                   | 52                | 45 welded (1941, STZ [I]),|
+|                                   |                          |                   | 46.2 cast (1942)          |
+|                                   | turret roof              | class             | 15 / 12.2                 |
+| T-34 tractor (t34m)               | hull                     | class             | 45, upper side 40, deck 16|
+| SU-85, SU-100, SU-122, guards     | front                    | class             | 45 / 75 / 45              |
+|                                   | driver hatch             | class             | 68                        |
+|                                   | mantlet                  | 75 / 75 / 65      | 45.2 / 68 / 45.2, layered |
+|                                   | spare track              | 15                | 10                        |
+
+Left: no MG port, cupola or mud guard volumes on these models; glacis and nose share one slot on t34-85.mdl and
+the SU-85 / SU-100; SU-100 engine box front still reads 110; the built t34_2 hull (ot34__body1.vol) still has the
+upper side on the belly slot. The 1943 T-34-85 uses the 1944 figures of Gates of Hell.
+
+### KV family and Soviet light tanks
+
+Folders: tank_heavy kv1, kv1_41 (also KV-1S, KV-8, SU-152), kv2, kv85; tank_light t70, su76, bt5, bt7, bt7a, t26,
+zis30. 25 defs, data only (no model edit). Records: E:/arsenal-tmp/wave18/splits/kv.records.md. Not run [T].
+
+| tank                         | part                      | old       | new                              |
+|------------------------------|---------------------------|-----------|----------------------------------|
+| KV-1 1942 (3 defs)           | lower front               | 100       | 94.0 (cast, 75+25)               |
+|                              | glacis / driver plate     | 75 / 100  | 54.9 / 97.5                      |
+|                              | sides                     | 75        | 90                               |
+|                              | turret (cast)             | 75        | 100.2                            |
+|                              | mantlet / gun             | 90 / 30   | 83.8 and 68.0, layered / 25      |
+| KV-1 1940, 1941, KV-8        | driver plate, lower front | 75        | 94.0                             |
+|                              | glacis / roof / deck      | class     | 54.9 / 40 / 30, upper rear 52    |
+|                              | turret                    | class     | 75 / 90 / 90                     |
+|                              | mantlet                   | 120       | 68.0 or 83.8                     |
+|                              | screens (kv1_40)          | class     | turret 30, hull 25               |
+| KV-1S (3 defs)               | glacis / nose             | class     | 65.3 / 75.3                      |
+|                              | turret (cast)             | class     | 75.3 / 68.0, roof 25             |
+|                              | mantlet                   | class     | 83.8 face / 48.1                 |
+| KV-2                         | nose                      | 75        | 90.0, glacis 54.9, belly 20      |
+|                              | turret / mantlet          | 75 / 110  | 75 (roof 30) / 90 face, 75       |
+| KV-85 (2 defs)               | nose                      | 100       | 75.3, glacis 65.3, sides 60      |
+|                              | turret / mantlet          | class / 95| 94.7 (roof 25) / 100             |
+| SU-152                       | casemate front / sides    | class     | 75 / 60, nose 75                 |
+|                              | mantlet                   | 60        | 94.7 (cast)                      |
+| T-70 (2 defs)                | glacis                    | 15        | 35 [I]                           |
+|                              | turret front / mantlet    | class     | 50 / 43.3 (cast)                 |
+| SU-76M (2 defs)              | glacis, casemate front    | class     | 25, casemate sides 10            |
+|                              | gun                       | 25        | 20                               |
+| BT-7 (4 defs), BT-7A         | hull                      | class     | nose 20, sides 15, glacis 15,    |
+|                              |                           |           | rear 13, roof 10, belly 6        |
+|                              | turret                    | class     | 15 / 13                          |
+| T-26                         | deck / belly / roof       | class     | 7 / 6 / 10                       |
+| ZiS-30                       | cab front / rest / shield | class     | 10 / 7 (deck 5) / 8              |
+| BT-5                         | turret                    | class     | front 20, sides and rear 15      |
+
+Left: SU-152 has no lower hull volume; kv1_41 and KV-8 screens stay 25; SU-76M lower nose shares the glacis slot;
+BT-5 hull kept as it was (no sure source).
+
+Wave 18a in all: 88 defs and incs, 20 .vol side re-tags, 3 .mdl (6 new boxes), 54 unit folders.
+
+### Wave 18b: US tanks
+
+Folders: m8, m24, m15_contraereo, lvt4, grant_m3, m3grant, m3stuart_early, m26_pershing, m26e4. 11 files, 13
+defs, data only. Records: E:/arsenal-tmp/wave18/splits/ustank.records.md. Not run in the game [T].
+
+| tank                    | part                        | old            | new                            |
+|-------------------------|-----------------------------|----------------|--------------------------------|
+| M8 HMC                  | lower nose / sides / roof   | 38 / 28 / 10   | 63.5 / 28.5 / 12.7             |
+|                         | turret top (open)           | 25             | 0.1                            |
+|                         | turret front, gun face      | class          | 38.1                           |
+|                         | fenders / gun               | 2.5 / 15       | 5 / 25                         |
+| M24                     | belly / turret roof         | 13 / 25        | 19 / 13                        |
+| LVT(A)(4)               | hull front                  | 38             | 12.7 [I]                       |
+|                         | sides, rear, roof           | 25 / 6         | 6.35 [I]                       |
+|                         | turret top (open) / track   | 6 / 20         | 0.1 / 15                       |
+| M15/42 contraereo       | open top                    | 42             | 0.1                            |
+| M3 Lee                  | hull nose / roof / belly    | 51 / 51 / 51   | 44.1 (cast) / 22 / 25          |
+|                         | turret                      | 76 / 51 / 32   | 44.1 / 32.3 / 18.3 (cast)      |
+|                         | sponson mantlet             | 76             | 38.1                           |
+| Grant                   | hull front / roof / belly   | class / 51     | 50.8 / 12.7 / 25               |
+|                         | turret front / roof / rear  | class          | 69.2 / 26.6 / 44.1 (cast)      |
+|                         | mantlet                     | 76             | 38.1                           |
+| M3 Stuart early         | front / roof / belly        | 29             | 44.4 / 15.8 / 10               |
+|                         | turret front / sides / gun  | 25 / 15        | 38.1 / 31.8 / 20               |
+| M26 Pershing (2 defs)   | glacis / sides              | 102 / 76       | 96.9 / 69 (cast)               |
+|                         | roof / belly / firewall     | class / 102    | 18.1 / 20.7 / 40               |
+|                         | turret / rotor / mantlet    | class / 114    | 96.9 and 69 / 102 / 110.5      |
+| M26E4 (2 defs)          | as the Pershing, and        |                |                                |
+|                         | boiler plates               | 8 (read)       | 13                             |
+|                         | shield5 / counterweight     | class / 6      | 80 / 50                        |
+|                         | mantlet                     | 127            | 110.5                          |
+
+Left: M15/42 has no source; Lee and Grant hull front is one slot, their gun area stays 20; M24 sides one slot;
+M26E4 turret side plates and track links have no volumes.
+
+### Wave 18b: German light carriers
+
+Folders: ostwind, welberwind, kblitz, sig33b, sdkfz138_1, grille, marder_3h, marder_3m, wespe (sdkfz303, the
+Goliath, skipped). 11 defs and incs. Model edits (side bytes of .vol files only): kblitz body1; grille body1,
+body5; marder_3m body10, body9. Records: E:/arsenal-tmp/wave18/splits/gerlight.records.md. Not run [T].
+
+| vehicle                   | part                         | old            | new                          |
+|---------------------------|------------------------------|----------------|------------------------------|
+| Ostwind (2), Wirbelwind   | hull, every slot             | 80 / 30 / 30 / | nose 80, walls 30, glacis 20,|
+|                           |                              | 20             | rear 20, belly 10, roof 12   |
+|                           | turret / open top            | 20             | 25 or 16 / 0.1               |
+| Kugelblitz                | glacis, rear / belly         | 30 / 20        | 20 / 10 (Panzer IV J hull)   |
+| sIG 33 B                  | casemate sides / deck / belly| 30 / 22 / 22   | 50 / 25 / 15                 |
+| Grille M, Marder III M    | hull front / glacis / belly  | 50             | 15 / 10 / 8                  |
+|                           | compartment walls            | 50 / 15        | 10 outside, 0.1 inside       |
+|                           | mud guards                   | class          | 4 [I]                        |
+| Grille H                  | front / open top             | 50             | 15 / 0.1 (Grille M figures)  |
+| Marder III H              | glacis / roof                | 15             | 12 / 8                       |
+|                           | compartment walls, mantlet   | 15             | 10                           |
+| Wespe (2)                 | walls / glacis / belly       | 20 / 30 / 15   | 15 / 20 / 8                  |
+|                           | cab / open top               | class          | 20 and 8 / 0.1               |
+
+Left: engine volumes on the class value; Ostwind and Wirbelwind mantlet reads 0; sIG 33 B deck also runs under
+the casemate; Marder III H side shield boxes 15; Kugelblitz turret 30 (no source).
+
+### Wave 18b: US tank destroyers and carriers
+
+Folders: m10wolverine, m36, m18, m7, m12gmc, m19, m4a3m, and m4a3_75/m36b1.def. 15 defs, data only. Records:
+E:/arsenal-tmp/wave18/splits/ustd.records.md. Not run in the game [T].
+
+| vehicle                 | part                          | old          | new                           |
+|-------------------------|-------------------------------|--------------|-------------------------------|
+| M10 (3 defs)            | nose / glacis                 | 38 / 51      | 44.1 (cast) / 38.1            |
+|                         | lower / upper sides           | 19 / 25      | 25.4 / 19.05                  |
+|                         | deck                          | 223          | 9.5                           |
+|                         | turret front / top            | 35 / 19      | 57.15 / 0.1                   |
+|                         | counterweights                | class        | 43.3 (50 cast)                |
+| M36 (2 defs)            | nose / upright faces          | class        | 44.1 / 103.4                  |
+|                         | turret / top / bustle         | 32 / 127     | 31.7 / 0.1 / 25.4             |
+| M36B1                   | glacis / sides / nose         | 64 / 51      | 63.5 / 38.1 / 44.3 (cast)     |
+|                         | turret / bustle / skirts      | class / 8    | 31.7 / 25.4 / 5               |
+| M18                     | hull / floor                  | 32 / 8       | 12.7 / 8                      |
+|                         | turret front / sides / top    | class        | 25.4 / 12.7 / 0.1             |
+|                         | mantlet                       | 19           | 25.4                          |
+| M7 (2 defs)             | nose                          | 64           | 44.1                          |
+|                         | superstructure front / sides  | 38           | 50.8 / 12.7, top 0.1          |
+| M12 (2 defs)            | nose / sides / cab front      | 19           | 44.1 / 38.1 / 50.8            |
+| M19                     | class areas                   | class        | 0: own 12.7 / 25.4 / 13 [I]   |
+| M4A3M mine roller (3)   | nose / glacis / roof          | 64 / 51      | 44.1 / 50.8 / 19.5            |
+|                         | driver hoods / shields        | 0            | 32.3, 44.1, 15.9 / 5          |
+
+Left: M10 belly and M36B1 nose hold two plates in one slot; M36B1 engine bottom 19.5 (real 9.5); M18 shields 10;
+engine boxes and gun barrels not touched.
+
+Owner 2026-11-30 "74.1 a / 74.2 a": the M10 upright nose faces stay 44.1. The 1942 M10 (m10wolverine_42.def) has
+no counterweights: volumes turret2 and turret3 are switched off for shells, blasts and thrown things; the turret
+rear behind them is 25.4. The model still shows them. The other two M10 defs keep the 43.3 counterweights.
+
+### Wave 18b: British tanks
+
+Folders: churchill_avre, churchill_crocodile, churchill_mk_vii, challenger_a30, cometa34, crusaderaa1,
+crusaderaa2, crusaderi, achilles, archer, matildamk1, mk4, mk6. 24 files (23 defs, 1 inc), data only. Records:
+E:/arsenal-tmp/wave18/splits/british.records.md. Not run in the game [T].
+
+| tank                       | part                          | old          | new                           |
+|----------------------------|-------------------------------|--------------|-------------------------------|
+| Churchill VII, Crocodile   | nose / driver plate           | 152          | 139.7 / 152.4                 |
+|                            | sides / pannier               | 95           | 82.55 and 57.15 / 95.25       |
+|                            | turret front / sides / roof   | class        | 152.4 / 89.4 (cast) / 20      |
+| Churchill AVRE             | front / sides                 | 152 / class  | 76.2 and 89 / 50.8 and 63.5   |
+|                            | turret front / sides          | 152          | 82.7 / 69.2                   |
+|                            | engine side                   | 95           | 63.5                          |
+| Churchill IV, IV 1942,     | driver plate / glacis / nose  | class        | 89 / 38 / 76.2                |
+| V CS, IX, Kangaroo         | sides                         | class        | 50.8 / 38.1                   |
+|                            | Kangaroo hull                 | 152          | 89 [I]                        |
+| Comet (2 defs)             | hull front upper / nose       | 76           | 76.2 / 63.5                   |
+|                            | sides / turret front, sides   | 43 / class   | 36.1, 42.5 (cast) / 102, 63.5 |
+| Challenger (2 defs)        | hull / sides                  | 64 / 51      | 63.5 / 29                     |
+|                            | turret front / sides          | 101 / 20     | 102 / 63                      |
+| Crusader I, I CS, II       | hull front / sides            | 28, 32 / 27  | 20, 34.3 / 14                 |
+|                            | turret / mantlet              | class / 20   | 20, 31.75 / 33.1 (cast)       |
+| Crusader III (2 defs)      | hull and turret / mantlet     | 46, 27 / 32  | per plate 14 to 40.2 / 50.8   |
+| Crusader AA I / AA II      | turret                        | 25 / 49      | 6 (open shield) / 50.8        |
+|                            | AA II mantlet                 | 20           | 44.1                          |
+| Achilles (2 defs)          | nose / engine deck / mantlet  | 38 / 223 / 57| 44.1 (cast) / 10 / 50.2       |
+|                            | counterweights / open top     | 25 (read)    | 43.3 (50 cast) / 0.1          |
+| Archer                     | nose / sides / open top       | 60 / 15      | 20 / 20 / 0.1                 |
+| Matilda I                  | front / sides                 | 60 / 30      | 65 / 60                       |
+|                            | turret walls / roof           | class        | 60 / 12                       |
+
+Left: the Churchill IV family pannier wall 63.5 has no volume (side reads 38.1); Challenger belly 10 shares the
+roof slot; no volume for the Crusader outer 14 side plates, the Comet hull MG mount, the Crusader III cast
+mantlet 88.9, the AVRE 178 plate; Mk IX and Kangaroo have no Gates of Hell file.
+
+### Wave 18b: left-overs of 18a and the Set 72 answers
+
+22 defs and incs, 2 .vol side re-tags (ot34__body1, su76 body), 4 .mdl with 11 new boxes (su152 1, pz4e 3,
+stug3f8 3, stug4g 4). Records: E:/arsenal-tmp/wave18/splits/leftover.records.md. Not run in the game [T].
+
+| vehicle                    | part                          | old          | new                           |
+|----------------------------|-------------------------------|--------------|-------------------------------|
+| Nashorn, Hummel            | engine box (inner)            | class 30     | sides 20, front, rear, deck   |
+|                            |                               |              | 10, belly 15                  |
+| Panzer IV E                | engine box (inner)            | 30/30/20/22  | 10 / 10 / 20 / 30             |
+| SU-100 (2 defs)            | engine box front (inner)      | 110          | 10                            |
+| OT-34 (ot34_2)             | hull body1 / body2            | class        | 45, 40, 20 / 40, 45, 16       |
+| SU-152                     | lower hull (new box body4)    | none         | 60 all round, belly 40        |
+| SU-76M (2 defs)            | glacis / walls / lower nose   | one slot     | 25 / 15 / 30                  |
+| M4A3 75, Zippo, M4A3 (c)   | three nose slots              | 44.3 / 103.5 | 44.1 (cast 50.8)              |
+| M4A1, M4A1 76 (4 defs)     | hull volume name              | "body1"      | "body" (figures unchanged)    |
+| Panzer IV E                | driver plate                  | 60           | 30 + box 30                   |
+|                            | superstructure sides          | 40           | 20 + boxes 20                 |
+| StuG III F/8               | nose (2 faces), casemate front| 80           | 50 + boxes 30                 |
+| StuG IV G (2 defs)         | nose, lower nose, cab front,  | 80           | 50 + boxes 30                 |
+|                            | casemate front                |              |                               |
+
+Left: SU-152 cast nose band 85 has no volume; Panzer IV E angled front corners and the engine-bay length of the
+side walls read 20 (were 40); StuG lower nose kept at 50 + 30 to hold the total [I]; StuG IV casemate front box:
+base face shows 0 % exposed on the sheet [T]. An engine box behind a hull plate counts that plate twice (as on
+all built tanks).
+
+Wave 18b in all: 83 defs and incs, 7 .vol side re-tags, 4 .mdl (11 new boxes).
+
+### Wave 18c: Italian tanks
+
+Folders: m1139, m149, m7518, m9053, p40, L35Lf, l335, l335c. 10 defs, data only. Gates of Hell has no Italian
+vehicle, so no figure is sourced: the class figures were moved onto the face they name. Records:
+E:/arsenal-tmp/wave18/splits/italy.records.md. Not run in the game [T].
+
+| vehicle                 | part                          | old          | new                           |
+|-------------------------|-------------------------------|--------------|-------------------------------|
+| L3/35, L3 cc            | glacis, front, nose           | 10           | 13                            |
+|                         | roofs / one side              | 13 / 6       | 6 / 10                        |
+|                         | engine deck                   | 5            | 6                             |
+| L3 Lf                   | inner joints                  | 10 to 14     | 0.1                           |
+| P26/40                  | turret front / roof           | 45 / 60      | 60 / 20                       |
+|                         | turret rear / sides           | 45 / 40, 20  | 40 / 45                       |
+|                         | hull and engine floors        | 14 / 20      | 0.1 (inner faces)             |
+| M11/39                  | turret roof                   | 30           | 7                             |
+| Semovente 149/40, 90/53 | gun platform top, bottom      | 20           | 0.1 (open, inner)             |
+| Semovente 75/18         | nose / belly                  | 50 / 15      | 30 / 6 [I]                    |
+
+Left: L3 lower hull holds belly and lower nose in one slot (6 used); L3 MG mantlets read 0; M11/39 turret front
+wall reads 14 (class 30); engine boxes keep the plate figures.
+
+### Wave 18c: Hungarian, Romanian, Finnish
+
+Folders: turan1, turan2, turan3, zrinyi1, zrinyi2, toldi1, toldi2, nimrod (not changed), tacam_r2, tacam_t60,
+bt42, bm_8_24. 15 defs, data only. Gates of Hell files for the BT-42, BM-8-24, T-60 and Pz 35(t) hulls; the
+Hungarian figures are from the web [I]. Records: E:/arsenal-tmp/wave18/splits/minor.records.md. Not run [T].
+
+| vehicle                 | part                          | old          | new                           |
+|-------------------------|-------------------------------|--------------|-------------------------------|
+| Turan I, I 1944         | hull sides / rear             | 30 / 50      | 25 / 25                       |
+| Turan I to III          | inner joints                  | 20 to 22     | 0.1                           |
+| Zrinyi I, II            | casemate roof                 | 22           | 13                            |
+| Toldi I (+ rocket)      | front, turret front, mantlet  | 20           | 13 (upper bound of 7 to 13)   |
+| BT-42                   | sides / glacis / belly        | 13 / 10 / 10 | 15 / 15 / 6                   |
+|                         | turret / roof / gun           | 20 / 20 / 15 | 15, 15, 13 / 10 / 30          |
+| BM-8-24                 | lower front, driver plate     | 35           | 20                            |
+|                         | rear / roof / belly           | 25 / 15 / 15 | 15 / 13 / 10                  |
+|                         | launcher rails                | 15           | 2.5                           |
+| TACAM T-60              | sides / roof / engine deck    | 10 / 10 / 20 | 15 / 13 / 10                  |
+| TACAM R-2               | glacis / roof / tracks        | 25 / 8 / 20  | 16 / 12 / 15                  |
+|                         | casemate open top             | 17           | 0.1                           |
+
+Left: Nimrod 28 all round (no source); Turan front 50 is 35 + 15 riveted, to be built as two layers; Turan roof
+and belly 22, Zrinyi belly, Toldi deck unsourced.
+
+### Wave 18c: Japanese tanks
+
+Folders: chi-ri, ho-ri, ho-ri_1, chi-he, chi-nu, chi-to, ho-i, chi-ha57, ha-go, ho-ni, ho-ni_3, ho-ro, ke-nu,
+shinhoto; ss-d not changed. 18 defs, data only. Gates of Hell has no Japanese vehicle. A slot got a real figure
+where one is sure [I], 0.1 on inner faces and open tops, an older own figure of the def only where it is lower
+than what was read, else what was read before. Records: E:/arsenal-tmp/wave18/splits/japan.records.md.
+Not run in the game [T].
+
+| vehicle                 | part                          | old          | new                           |
+|-------------------------|-------------------------------|--------------|-------------------------------|
+| Ha-Go, Ke-Nu            | glacis / engine wall          | 12 / 12      | 9 / 10                        |
+|                         | deck and floors               | 9            | 6                             |
+| Ke-Nu                   | turret rear / roof            | 12 / 8       | 25 / 10                       |
+| Chi-Ha 57               | sides / rear / glacis         | 15 / 7 / 15  | 20 lower, 25 upper / 20 / 12  |
+|                         | turret rear / cupola          | 12 / 25      | 25 / 17                       |
+| Shinhoto 47, 120        | upper sides / glacis          | 20 / 20      | 25 / 12                       |
+| Ho-Ni I, II, III        | lower side / rear             | 25 / 7, 12   | 20 / 20                       |
+| Ho-Ni I, II             | shield front                  | 10           | 25                            |
+| Ho-Ro                   | side / rear / open top        | class        | 20 / 20 / 0.1                 |
+| Chi-He                  | sides / rear / glacis         | 30 / 8 / 30  | 25, 20 / 20 / 12              |
+|                         | turret sides / rear / cupola  | 45 / 12 / 50 | 25 / 25 / 25                  |
+| Chi-Nu, Ho-I            | sides / roof / belly          | 30 / 22 / 22 | 25, 20 / 12 / 9               |
+| Ho-I                    | turret front                  | 60           | 50                            |
+| Chi-To (2 defs)         | rear, glacis / floors         | 35 / 20      | 20 / 10                       |
+|                         | firewall                      | 75           | 10                            |
+| Chi-Ri, Ho-Ri, Ho-Ri I  | inner faces / engine wall     | class        | 0.1 / 10                      |
+
+Left (would read higher, no source): Chi-Ri front 100 (reads 75), Ho-Ri casemate front 180 (75), Ho-Ri I 150
+(125), Chi-To cheeks 50 (35), roofs 30 (20).
+
+Wave 18c in all: 43 defs, no model edits.
+
+### Source order for plate figures (owner 2026-11-30)
+
+Owner: "Use mace goh mod for another reference. War thunder wiki isn't the best but can give more info."
+
+| order | source                                   | tag | used for                                         |
+|-------|------------------------------------------|-----|--------------------------------------------------|
+| 1     | base game Gates of Hell                  | [G] | every vehicle it has ("Assume goh is right")     |
+| 2     | MACE mod for Gates of Hell               | [M] | vehicles the base game lacks (all Japanese)      |
+| 3     | historical sources on the real vehicle   | [H] | where 1 and 2 have nothing (Italian, Hungarian)  |
+| 4     | War Thunder wiki (last backup)           | [W] | only where 1 to 3 have nothing                   |
+
+Owner, later the same day: "The war thunder is only a backup if you cant find historical sources or nothing in goh
+or mace." [H] = published reference figures for the real vehicle, two references that agree ([H1] = one only).
+A [W] figure may replace an unsourced figure; it never replaces a [G], [M] or [H] figure. Reference only: figures and
+plate layout are read, no file is copied. Gates of Hell and MACE numbers go through the Gates of Hell scale rule.
+
+### Wave 18d: German armoured cars
+
+11 defs, 4 .vol re-tags (np_sdkfz231 body3 and turret, np_sdkfz234_3 and _4 body), all figures [G].
+Records: E:/arsenal-tmp/wave18/splits/gercars.records.md. Not run in the game [T].
+
+| vehicle            | part                           | old            | new                          |
+|--------------------|--------------------------------|----------------|------------------------------|
+| 222, 223           | walls / roof / belly           | 8 / 8 / 5      | 9 / 6 / 4                    |
+|                    | turret walls / top             | 15 / 15        | 10 / 0.1 (open)              |
+| 234/1, /3, /4      | body roof (inner face)         | 18, 13         | 0.1                          |
+|                    | rear / engine deck / belly     | 10 / 8 / 5     | 14.5 / 5 / 8                 |
+| 234/1              | turret walls                   | 14.5           | 8, open top 0.1              |
+| 234/3              | gun shield                     | 20             | 14.5                         |
+| 234/2 Puma         | turret front / walls / roof    | read 10 / 15   | 30 / 14.5 / 8                |
+|                    | hull walls / under-hull front  | 10 / 30        | 8 / 10                       |
+| np_234_3, np_234_4 | walls / nose                   | read 30 / 10   | 8 / 30, glacis 15            |
+| np_231 (6-Rad)     | hull (no block, read 0)        | 0              | 8 sides, 14.5 front, 5.5 top |
+
+Left: Puma and np_234_1 glacis 15 shares the 30 nose slot; no volume for the Puma cast mantlet.
+
+### Wave 18d: German half-tracks
+
+13 folders, 1 .vol re-tag (np_sdkfz250_11 engine deck). [G], Wanze and the 251/9 shield [M].
+Records: E:/arsenal-tmp/wave18/splits/gerhalf.records.md. Not run in the game [T].
+
+| vehicle                | part                            | old         | new                         |
+|------------------------|---------------------------------|-------------|-----------------------------|
+| np 251 family (7 defs) | sides, rear / nose / driver     | 15 all      | 8 / 14.5 / 10               |
+|                        | deck / MG shield                | 15 / 15     | 10 / 8                      |
+| np 251/9               | gun shield and mantlet          | 20          | 14.5 [M]                    |
+| np 251/17              | gun shield                      | 20          | 10                          |
+| np 250 family          | driver plate / engine deck      | 14.5 / 8    | 10 / 6                      |
+| np 250/9               | turret                          | 8           | 10, open top 0.1            |
+| 250/1, 250/11 (Godny)  | belly / deck / MG shield        | 6 / 8 / 6   | 8 / 6 / 8                   |
+| 251/1 (Godny), Stuka   | driver plate / hood / belly     | 8 / 8 / 6   | 10 / 10 / 8                 |
+| Wanze                  | front / sides, top / belly      | class 10    | 20 / 10 / 5 [M]             |
+|                        | launcher shields                | 10          | 5 [M]                       |
+| Sd.Kfz. 8, 8 flak      | cab / roof / gun shield         | 8, 15 / 6, 8 / 25 | 14.5 / 8 / 10         |
+
+Left: sdkfz7, steyr_rso (soft), zgkw303f, sdkfz4 (no source), sdkfz7_2 (volume file not in the mod);
+np_8_flak soft parts and engine 15 (Gates of Hell 5).
+
+### Wave 18d: other nations' armoured cars
+
+8 files, data only. Records: E:/arsenal-tmp/wave18/splits/othercars.records.md. Not run in the game [T].
+
+| vehicle         | part                          | old        | new                 | source |
+|-----------------|-------------------------------|------------|---------------------|--------|
+| Lancia 1ZM      | all plates                    | 15         | 9                   | [I]    |
+| AB 41           | turret sides, rear            | 9          | 8 (front 18 stays)  | [W]    |
+| Csaba 39M, 40M  | hull roof, sides, belly, rear | 10         | 7 (front 13 stays)  | [W]    |
+| Panhard         | gun                           | 7          | 20                  | [G]    |
+| Type 93         | roofs / belly / rear          | 6 / 5 / 8  | 4 / 4 / 4           | [M]    |
+|                 | nose                          | read 0.1   | 8                   | [M]    |
+| Ho-Ha           | fronts / cab roofs            | 12 / 6     | 8 / 8, open top 0.1 | [M]    |
+| Ha-To           | walls / deck, roof, belly     | class 15, 8 | 12 / 8             | [M]    |
+
+### Wave 18d: Allied armoured cars and half-tracks
+
+31 files (28 defs, 3 incs), data only, [G] except the T-20 roof and deck 7 [I].
+Records: E:/arsenal-tmp/wave18/splits/alliedcars.records.md. Not run in the game [T].
+
+| vehicle                         | part                          | new                              |
+|---------------------------------|-------------------------------|----------------------------------|
+| US half-tracks (M2 to M16, T19, T48) | walls / windscreen, radiator | 6.35 / 12.7                    |
+|                                 | open tops, inner faces        | 0.1                              |
+| M8, M20                         | roof / sponson front          | 6.35 / 9.5                       |
+| Staghound Mk I, E1, Mk III      | turret front / mantlet        | cast 38.6 / 25                   |
+| Humber                          | hull / roof / floor           | 10 / 8 / 4 (were 12 to 15)       |
+|                                 | turret front                  | 14 (was 15)                      |
+| Daimler                         | front                         | 14 (was 16)                      |
+| T-20, Universal Carrier, Wasp   | tub / open tops               | 10 / 0.1 (class areas now 0)     |
+
+Left: BA-11 (no source); np_t15 and np_t48 turret and gun 10 (no source).
+
+### Set 75 answers built: Churchill IV family and Challenger
+
+13 files. Records: E:/arsenal-tmp/wave18/splits/british2.records.md. Not run in the game [T].
+
+| vehicle                              | part                     | old              | new                      |
+|--------------------------------------|--------------------------|------------------|--------------------------|
+| Churchill Mk IV, IV 1942, Mk V CS    | pannier outer wall       | none (side 38.1) | own thin box 63.5 [G]    |
+| Churchill Mk IX, Kangaroo            | pannier outer wall       | none (side 38.1) | own thin box 63.5 [I]    |
+| Challenger A30 (2 defs)              | belly                    | 29 (roof slot 20) | 10, own bottom slot [G] |
+
+The hull side behind the pannier wall stays 38.1 as its own plate. Archer nose 20 proven from Gates of Hell.
+Crusader AA II turret stays 50.8: Gates of Hell and the War Thunder wiki agree (51).
+
+### Sourced pass: Italian tanks (War Thunder wiki)
+
+8 defs, data only, every figure [W]. The wiki gives one line per vehicle (hull and turret front / side / rear).
+Records: E:/arsenal-tmp/wave18/splits/italy2.records.md. Not run in the game [T].
+
+| vehicle           | part                          | old          | new          |
+|-------------------|-------------------------------|--------------|--------------|
+| L3/35, L3 cc      | glacis, front, nose / rears   | 13 / 10      | 14 / 8       |
+| L3 Lf             | rears                         | 10           | 8            |
+| P26/40            | turret front / turret rear    | 60 / 40      | 50 / 45      |
+| Semovente 75/18   | hull rear                     | 25           | 27           |
+| Semovente 90/53   | hull front / sides, rear      | 40 / 20      | 30 / 25      |
+|                   | gun platform sides            | 20           | 15           |
+
+Kept though the wiki differs: L3 sides 10 (wiki 14), 90/53 platform front and rear 20. No page: Semovente 149/40.
+
+### Sourced pass: Hungarian tanks (War Thunder wiki)
+
+6 defs, data only, every figure [W]. Records: E:/arsenal-tmp/wave18/splits/hungary2.records.md.
+Not run in the game [T].
+
+| vehicle          | part                           | old            | new        |
+|------------------|--------------------------------|----------------|------------|
+| Turan I 1944     | turret sides, rear / engine box | 30 / 30, 30, 50 | 25 / 25   |
+| Turan III        | hull front / hull sides        | 80 / 30        | 75 / 35    |
+|                  | turret sides                   | 30             | 35         |
+| Toldi I, IIa     | hull rear                      | 13             | 9          |
+
+Confirmed as they were: Turan I and II 50 / 25 / 25 (one front plate of 50; 35 + 15 not confirmed), Zrinyi
+75 / 25 / 25. Kept though the wiki differs: Turan III turret front 50 (wiki 75), hull rear 20 (wiki 35).
+No page: Nimrod (28 all round), Toldi I (rear taken from the Toldi IIA page, same hull).
+
+### Sourced pass: Japanese tanks (MACE)
+
+18 defs, data only, every figure [M] (MACE .ext, real mm; file and line in each def comment).
+Records: E:/arsenal-tmp/wave18/splits/japan2.records.md. Not run in the game [T].
+
+| vehicle                       | part                           | old            | new            |
+|-------------------------------|--------------------------------|----------------|----------------|
+| Ha-Go, Ke-Nu                  | hull rear / floors             | 6 / 6          | 10 / 9         |
+| Ke-Nu                         | turret front / roof            | 25 / 10        | 32 / 11        |
+| Chi-Ha 57, Shinhoto, Ho-Ni    | lower side / nose              | 20 / 25        | 25 / 20        |
+|                               | front deck / belly / roofs     | 12 / 8 / 10    | 25 / 12 / 11   |
+| Chi-Ha 57, Shinhoto           | cupola / mantlet               | 17 / 25, 30    | 25 / 35        |
+| Ho-Ni I, II                   | shield front / sides           | 25 / 10        | 50 / 25        |
+| Ho-Ni III                     | casemate rear / roof           | 12 / 8         | 25 / 12        |
+| Ho-Ro                         | lower side / nose / roof       | 20 / 25 / 8    | 25 / 20 / 12   |
+| Chi-He, Chi-Nu, Ho-I          | upper side / engine deck       | 20 / 10        | 25 / 12        |
+| Chi-He                        | upper rear                     | 8              | 20             |
+| Chi-To (2 defs)               | cheeks / rear / belly          | 35 / 20 / 10   | 50 / 35 / 20   |
+|                               | cupola (cast)                  | 75             | 68             |
+| Chi-Ri (2 defs)               | glacis                         | 35             | 20             |
+| Ho-Ri                         | hull front / casemate front    | 75 / 75        | 120 / 200      |
+|                               | glacis / lower side            | 55 / 55        | 50 / 75        |
+| Ho-Ri I                       | hull front / casemate front    | 125 / 125      | 120 / 200      |
+
+Confirmed by MACE: Chi-Ri front 75 and roofs 20. Kept: mantlets with no MACE volume (Chi-Ri 100, Ho-Ri 250,
+Chi-To 75, Chi-He 50), Shinhoto turret front 25, open tops 0.1. SS-Ki not split (needs a .vol re-tag).
+
+Follow-up the same day (owner "77.8 yes", "77.9 adjust both to 32"), not run in the game [T]:
+
+| vehicle        | part                                   | old          | new                    |
+|----------------|----------------------------------------|--------------|------------------------|
+| SS-Ki (4 defs) | sides                                  | 25           | 8 [M]                  |
+|                | fronts / superstructure, sponson rears | 25           | 25 [M]                 |
+|                | roofs, floors / inner faces            | 10           | 10 [M] / 0.1           |
+|                | engine box rear                        | 25           | 8 (no MACE line, asked) |
+| Chi-Ha 57      | turret front                           | 25           | 32 [M ke_nu.ext]       |
+
+The SS-Ki volumes are six re-tagged copies of the game's files in the mod folder (sizes unchanged).
+
+### Historical check of the wiki figures (owner: "The war thunder is only a backup")
+
+11 defs. [H] two references agree, [H1] one. Records: E:/arsenal-tmp/wave18/splits/hist.records.md.
+Not run in the game [T].
+
+| vehicle                  | part                        | old (source)   | new                           |
+|--------------------------|-----------------------------|----------------|-------------------------------|
+| P26/40                   | turret front                | 50 [W]         | 60 [H] Wikipedia, OnWar       |
+| Turan III (2 defs)       | hull sides, engine box sides | 35 [W]        | 25 [H1] Hungarian Wikipedia   |
+| Semovente 75/18          | hull rear                   | 27 [W]         | 25 [H] Wikipedia, OnWar       |
+| Semovente 90/53 (2 defs) | gun platform sides          | 15 [W]         | 10 [H1] OnWar                 |
+| Semovente 149/40 (2 defs) | hull sides                 | 20             | 14 [H1] Wikipedia             |
+| M11/39                   | hull, superstructure rear   | 14             | 8 [H1] Wikipedia              |
+| 40M Nimrod               | hull sides / rear           | 16 / 14        | 10 / 7 [H1] Wikipedia         |
+| AB 41                    | hull front                  | 15             | 15 confirmed [H1]             |
+
+Still wiki only: L3 fronts 14 and rears 8; AB 41 turret sides and rear 8; Turan III turret sides 35 and rear 25;
+Toldi hull rear 9; Semovente 90/53 hull rear 25. Open choices: Set 78 in the open items.
+
+### Ho-Ri casemate front and Puma glacis (owner answers of 17:14)
+
+Not run in the game [T].
+
+| vehicle                    | part              | old                  | new                         |
+|----------------------------|-------------------|----------------------|-----------------------------|
+| Ho-Ri (2 defs)             | casemate front    | 200 [M]              | 125 [H1] Takizawa           |
+| Puma (2 defs), 234/1       | glacis            | 30 (with the nose)   | 15 [G], own slot (re-tag)   |
+|                            | nose, driver plate | 30                  | 30 [G]                      |
+|                            | side walls        | 8 (two slots)        | 8 (one slot)                |
+
+### Set 78 (owner: "78.1 historical", the rest by Claude)
+
+13 defs and one re-tagged volume. Not run in the game [T].
+
+| vehicle                    | part                          | old        | new                           |
+|----------------------------|-------------------------------|------------|-------------------------------|
+| Crusader AA Mk II          | turret front / sides / rear   | 50.8 [G]   | 30 / 14 / 17 [H1] Bingham     |
+| Turan III (2 defs)         | turret front                  | 50         | 75 [H1] English Wikipedia     |
+| M11/39                     | turret front / sides, rear    | 14         | 30 [H1] / 14 [I]              |
+|                            | turret roof                   | 7          | 6 [H1]                        |
+|                            | hull roof, deck, belly        | 10         | 6 [H1]                        |
+| 40M Nimrod                 | hull front                    | 20         | 13 [H1]                       |
+| Turan I, II, III (6 defs)  | belly                         | 22         | 14 [H1]                       |
+| Semovente 149/40 (2 defs)  | deck, driver box roof         | 10         | 6 [H1]                        |
+| Semovente 90/53 (2 defs)   | belly                         | 10         | 6 [H1]                        |
 
 ## 0zzq. Small arms against soft vehicles, MG mounts and gun shields
 

@@ -4,25 +4,49 @@
 	{volume "body1"
 		{tags "body"}
 		{component "body"}
-		{thickness 30
-			{front  30}
-			{top	20}
-			{bottom	20}
+		;{thickness 30
+			;{front  30}
+			;{top	20}
+			;{bottom	20}
+		;}
+		{thickness 25	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living m9053 figures (same volume; front,left,right,rear = the living class area figure); was 30/20/25/25/25/20 (front/top/left/right/rear/bottom)
+			{front 30}	; was 30
+			{top 10}	; was 20
+			{bottom 6}	; was 20
 		}
 	}
 	{volume "body2"
 		{tags "body"}
 		{component "body"}
-		{thickness 30
-			{front  30}
-			{top	20}
-			{bottom	20}
+		;{thickness 30
+			;{front  30}
+			;{top	20}
+			;{bottom	20}
+		;}
+		{thickness 25	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living m9053 figures (same volume; front,left,right,rear = the living class area figure); was 30/20/25/25/25/20 (front/top/left/right/rear/bottom)
+			{front 30}	; was 30
+			{top 10}	; was 20
+			{bottom 0.1}	; was 20
 		}
 	}
 	{volume "turret"
-		{thickness 14 0.3
-			{front  14}
-			{rear   14}
+		;{thickness 14 0.3
+			;{front  14}
+			;{rear   14}
+		;}
+		{thickness 10	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living m9053 figures (same volume; front,left,right,rear = the living class area figure); was 20/14/10/10/20/14 (front/top/left/right/rear/bottom)
+			{front 20}	; was 20
+			{top 0.1}	; was 14
+			{rear 20}	; was 20
+			{bottom 0.1}	; was 14
+		}
+	}
+	{volume "Inventory"	; 2026-12-03 (owner: "get all the entities done"): added, the wreck read 0/0/0/0/0/0 here
+		{thickness 0.1	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living m9053 figures (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "Crew"	; 2026-12-03 (owner: "get all the entities done"): added, the wreck read 0/0/0/0/0/0 here
+		{thickness 1	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living m9053 figures (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
 		}
 	}
 }

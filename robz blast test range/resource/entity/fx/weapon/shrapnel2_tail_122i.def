@@ -1,0 +1,22 @@
+; shrapnel2_tail_122i.def: TEST ONLY tail of the M-30 Sh-460 shrapnel in howitzer mode (block "robz_sh460" of 122mm_m30). Shrapnel plan 2 (shrapnel_v3 2026-11-30, owner: "Deploy the sharpnel test with the 122 and 76 indirect and direct").
+; Emits one shrapnel2_probe_122i every 50 ms where the shell is, along the flight of the shell at that moment.
+; Engine: eParticleGeneratorEntity.cpp:60-134, eParticleGenerator.cpp:251-256, 319-340 [V code]. Not run [T].
+{fx
+	{particleview "probe"
+		{entitygenerator
+			{emissionarea
+				{alpha0 0}	; along the flight line of the shell
+				{alpha1 0}
+				{radius 0.01}	; start on the line; 0 is guarded in AS64 only
+				{speed 0.4}	; emission rate: 0.4 x 0.05 = 0.02 per ms = one probe per 50 ms. Never 0 (endless loop)
+			}
+			{particleinit
+				{speed 169.95}	; m/s; the shell flies 169.95. The probe script scales gravity to keep the arc
+				{lifetime 0.24}	; s: the engine calls the probe effect "delete" then; arming 0.1 s + 2 steps of shell flight
+			}
+			{entity "shrapnel2_probe_122i"}
+			{totalparticles 400}	; 20 s of flight at most
+			{particlesinblock 1}
+		}
+	}
+}

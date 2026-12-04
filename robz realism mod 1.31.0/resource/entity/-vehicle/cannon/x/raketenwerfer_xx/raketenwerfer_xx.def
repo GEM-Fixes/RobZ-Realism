@@ -8,4 +8,14 @@
 	}
 	{Volume "turret"
 	}
+	{volume "wheelleft"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0.5/0.5/0.5/0.5/0.5/0.5 before
+		{tags "wheel"}	; living tags of the copied volume, was none
+		{thickness 0.5	; 2026-12-03 (owner: "Copy them"): wreck volume = the living raketenwerfer volume (same shape), takes what the living reads now; was 0.5/0.5/0.5/0.5/0.5/0.5 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "wheelright"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0.5/0.5/0.5/0.5/0.5/0.5 before
+		{tags "wheel"}	; living tags of the copied volume, was none
+		{thickness 0.5	; 2026-12-03 (owner: "Copy them"): wreck volume = the living raketenwerfer volume (same shape), takes what the living reads now; was 0.5/0.5/0.5/0.5/0.5/0.5 (front/top/left/right/rear/bottom)
+		}
+	}
 }

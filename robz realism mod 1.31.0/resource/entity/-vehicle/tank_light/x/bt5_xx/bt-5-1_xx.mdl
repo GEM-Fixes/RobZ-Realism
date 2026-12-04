@@ -211,11 +211,13 @@
 		}
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living bt-5-1.mdl volume "body1" replaces the wreck volume of that name
 {Volume "body1"
 	{Polyhedron "body1.vol"}
 	{Bone "body"}
 	{Position 20.4142	0.0075427	-11.3375}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living bt-5-1.mdl volume "body2" replaces the wreck volume of that name
 {Volume "body2"
 	{Box 18.6991 22.6199 3.5343}
 	{Bone "body"}
@@ -226,23 +228,26 @@
 		37.9397	0.00754251	4.45524
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living bt-5-1.mdl volume "body3" replaces the wreck volume of that name
 {Volume "body3"
 	{Polyhedron "body3.vol"}
 	{Bone "body"}
 	{Position 25.3082	0.00754201	13.2792}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living bt-5-1.mdl volume "gun" replaces the wreck volume of that name
 {Volume "gun"
 	{Cylinder 1.48873 25.3937}
 	{Bone "gun"}
 	{Matrix34
-		0.000584677	0	-1
-		0.00144293	0.999999	0
-		0.999999	-0.00144289	0.000584915
-		-3.37545	-0.0174311	0.0185388
+		0.000569987	0	-1
+		0.00144291	0.999999	0
+		0.999999	-0.00144291	0.000570033
+		-3.37544	-0.0174314	0.0183537
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living bt-5-1.mdl volume "gun_rot" replaces the wreck volume of that name; .vol gun_rot.vol copied as gun_rot_live.vol
 {Volume "gun_rot"
-	{Polyhedron "gun_rot.vol"}
+	{Polyhedron "gun_rot_live.vol"}
 	{Bone "gun_rot"}
 	{Matrix34
 		1	0	0
@@ -296,53 +301,87 @@
 	{Bone "part6"}
 	{Position -1.07125	0.00754356	-1.91635}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living bt-5-1.mdl volume "shieldl1" replaces the wreck volume of that name
 {Volume "shieldl1"
 	{Box 29.0413 9.84252 0.787402}
 	{Bone "shieldl1"}
 	{Matrix34
-		0.975261	0.212612	-0.0605061
+		0.975262	0.212612	-0.0605061
 		-0.0143157	0.333889	0.942504
 		0.22059	-0.918321	0.328673
 		3.1256	-3.56965	-0.0848384
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living bt-5-1.mdl volume "shieldr1" replaces the wreck volume of that name
 {Volume "shieldr1"
 	{Box 29.0413 9.84252 0.787402}
 	{Bone "shieldr1"}
 	{Matrix34
-		0.975914	-0.206927	-0.069091
+		0.975914	-0.206927	-0.0690911
 		0.0147964	0.378759	-0.925377
 		0.217654	0.902066	0.372698
 		3.19021	3.48668	0.0211784
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living bt-5-1.mdl volume "trackleft" replaces the wreck volume of that name
 {Volume "trackleft"
-	{Box 108.661 5.30575 16.7323}
+	{Box 112.067 5.30575 19.7279}
 	{Bone "wheelsl"}
 	{Matrix34
 		1	0	0
 		0	-1	0
 		0	0	1
-		1.29426	-19.1529	-0.0932999
+		1.29426	-19.1529	0.448765
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living bt-5-1.mdl volume "trackright" replaces the wreck volume of that name
 {Volume "trackright"
-	{Box 108.661 5.30575 16.7323}
+	{Box 112.067 5.30575 19.7279}
 	{Bone "wheelsr"}
 	{Matrix34
 		1	0	0
 		0	-1	0
 		0	0	1
-		1.29427	19.1145	-0.0932999
+		1.29427	19.1145	0.448767
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living bt-5-1.mdl volume "turret" replaces the wreck volume of that name; .vol turret.vol copied as turret_live.vol
 {Volume "turret"
-	{Polyhedron "turret.vol"}
+	{Polyhedron "turret_live.vol"}
 	{Bone "turret"}
 	{Matrix34
 		0.999798	0.0155358	0.0127416
 		0.0157238	-0.999767	-0.0147904
 		-0.0125089	-0.0149877	0.999809
 		12.2172	0.186183	-0.10743
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living bt-5-1.mdl volume "crew" added
+{Volume "crew"
+	{Box 13.8227 14.7609 28.9779}
+	{Bone "body"}
+	{Position 12.3121	0.00754153	11.7578}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living bt-5-1.mdl volume "engine" added
+{Volume "engine"
+	{Box 31.3117 11.1869 16.5382}
+	{Bone "engine"}
+	{Position 2.67634	0	-9.14787}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living bt-5-1.mdl volume "inventory" added
+{Volume "inventory"
+	{Box 13.6858 14.7609 15.1767}
+	{Bone "body"}
+	{Position 1.90437	0.00754233	7.47011}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living bt-5-1.mdl volume "ram" added
+{Volume "ram"
+	{Polyhedron "ram.vol"}
+	{Bone "body"}
+	{Matrix34
+		1	0	0
+		0	0	1
+		0	-1	0
+		-1.33615	0.00754219	0.423532
 	}
 }

@@ -19,13 +19,13 @@
 
 		{component "body"}
 
-		{thickness 15
-
-			{front 20}
-
-			{top 7}
-
-			{bottom 7}
+		{thickness 15	; 2026-11-30 (owner: "yes begin doing it", armour split): base; [G] hull side 15 (p204_f.ext)
+			{front	20}	; 2026-11-30 (owner: "yes begin doing it", armour split): [G] nose and upper front 20, one slot (glacis 15 + front 20) (p204_f.ext); was read 20
+			{rear	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split): inner face (against body2 and body3); was read 15
+			{left	15}	; 2026-11-30 (owner: "yes begin doing it", armour split): [G] hull side 15 (p204_f.ext); was read 15
+			{right	15}	; 2026-11-30 (owner: "yes begin doing it", armour split): [G] hull side 15 (p204_f.ext); was read 15
+			{top	7}	; 2026-11-30 (owner: "yes begin doing it", armour split): [G] roof 7 (p204_f.ext); was read 7
+			{bottom	7}	; 2026-11-30 (owner: "yes begin doing it", armour split): [G] belly 7 (p204_f.ext); was read 7
 		}
 
 	}
@@ -35,13 +35,13 @@
 
 		{component "body"}
 
-		{thickness 15
-
-			{front 20}
-
-			{top 7}
-
-			{bottom 7}
+		{thickness 15	; 2026-11-30 (owner: "yes begin doing it", armour split): base; [G] superstructure side and rear 15 (p204_f.ext)
+			{front	20}	; 2026-11-30 (owner: "yes begin doing it", armour split): [G] upper front 20 at the sides of body1; slot also holds the inner face behind body1, kept 20 (p204_f.ext); was read 20
+			{rear	15}	; 2026-11-30 (owner: "yes begin doing it", armour split): [G] superstructure side and rear 15 (p204_f.ext); was read 15
+			{left	15}	; 2026-11-30 (owner: "yes begin doing it", armour split): [G] superstructure side and rear 15 (p204_f.ext); was read 15
+			{right	15}	; 2026-11-30 (owner: "yes begin doing it", armour split): [G] superstructure side and rear 15 (p204_f.ext); was read 15
+			{top	7}	; 2026-11-30 (owner: "yes begin doing it", armour split): [G] roof 7 (p204_f.ext); was read 7
+			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split): inner face (on body3); was read 7
 		}
 	}
 
@@ -51,14 +51,13 @@
 
 		{component "body"}
 
-		{thickness 15
-
-			{front 20}
-
-			{top 7}
-
-			{bottom 7}
-
+		{thickness 15	; 2026-11-30 (owner: "yes begin doing it", armour split): base; [G] lower hull side and rear 15 (engine 15) (p204_f.ext)
+			{front	20}	; 2026-11-30 (owner: "yes begin doing it", armour split): lower front corners at the sides of body1, kept as read before ([G] front 20 / glacis 15); slot also holds the inner face behind body1; was read 20
+			{rear	15}	; 2026-11-30 (owner: "yes begin doing it", armour split): [G] lower hull side and rear 15 (engine 15) (p204_f.ext); was read 15
+			{left	15}	; 2026-11-30 (owner: "yes begin doing it", armour split): [G] lower hull side and rear 15 (engine 15) (p204_f.ext); was read 15
+			{right	15}	; 2026-11-30 (owner: "yes begin doing it", armour split): [G] lower hull side and rear 15 (engine 15) (p204_f.ext); was read 15
+			{top	7}	; 2026-11-30 (owner: "yes begin doing it", armour split): [G] deck 7; slot also holds the joint under body2 (p204_f.ext); was read 7
+			{bottom	7}	; 2026-11-30 (owner: "yes begin doing it", armour split): [G] belly 7 (p204_f.ext); was read 7
 		}
 
 	}
@@ -69,12 +68,13 @@
 
 		{tags "turret" "body"}
 
-		{thickness 15
-
-			{front 26}
-
-			{top 7}
-
+		{thickness 15	; 2026-11-30 (owner: "yes begin doing it", armour split): base; [G] turret side and rear 15 (p204_f.ext)
+			{front	26}	; 2026-11-30 (owner: "yes begin doing it", armour split): [G] turret front 26 (p204_f.ext); was read 26
+			{rear	15}	; 2026-11-30 (owner: "yes begin doing it", armour split): [G] turret side and rear 15 (p204_f.ext); was read 15
+			{left	15}	; 2026-11-30 (owner: "yes begin doing it", armour split): [G] turret side and rear 15 (p204_f.ext); was read 15
+			{right	15}	; 2026-11-30 (owner: "yes begin doing it", armour split): [G] turret side and rear 15 (p204_f.ext); was read 15
+			{top	7}	; 2026-11-30 (owner: "yes begin doing it", armour split): [G] turret roof 7 (p204_f.ext); was read 7
+			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split): inner face (turret floor on the hull roof); was read 15
 		}
 
 	}
@@ -105,7 +105,14 @@
 
 	{Volume "Gun"
 
-		{thickness 7}
+		{thickness 20	; 2026-11-30 (owner: "yes begin doing it", armour split): base; [G] gun 20 (p204_f.ext)
+			{front	20}	; 2026-11-30 (owner: "yes begin doing it", armour split): [G] gun 20 (p204_f.ext); was read 7
+			{rear	20}	; 2026-11-30 (owner: "yes begin doing it", armour split): [G] gun 20 (p204_f.ext); was read 7
+			{left	20}	; 2026-11-30 (owner: "yes begin doing it", armour split): [G] gun 20 (p204_f.ext); was read 7
+			{right	20}	; 2026-11-30 (owner: "yes begin doing it", armour split): [G] gun 20 (p204_f.ext); was read 7
+			{top	20}	; 2026-11-30 (owner: "yes begin doing it", armour split): [G] gun 20 (p204_f.ext); was read 7
+			{bottom	20}	; 2026-11-30 (owner: "yes begin doing it", armour split): [G] gun 20 (p204_f.ext); was read 7
+		}
 
 	}
 

@@ -6,10 +6,50 @@
 
 	{extender "enumerator"}
 
-	("vol_body_part_lower" name(body1))
-	("vol_body_part_lower" name(body2))
-	("vol_body_part_lower" name(body3))
-	("vol_body_part_lower" name(body4))
+	; 2026-11-30 armour split (owner: "yes begin doing it"; "Assume goh is right"): own plates per hull part, read because the body area of
+	;   armor_spa_light below is now all 0 (eGameEntityArmor.cpp:135; as the built hetzer). Figures from [G] Gates of Hell stug3b.ext
+	;   (Gates of Hell has no Ausf E: Ausf B figures, same plates [K] 50 / 30 / 10, brought over: owner "If versions are different and the only option in robz then just bring the info over and note it"). Real mm, not cast. No re-tag needed: every slot holds one plate.
+	;   Was ("vol_body_part_lower" name(body1..4)): every slot from the body area 50 30 30 17.
+	{volume "body1"	; casemate
+		{tags "body"}
+		{component "body"}
+		{thickness 30	; casemate side walls, [G] Gates of Hell stug3b.ext:29 base 30; was 30 (body area)
+			{front	50}	; casemate front, [G] Gates of Hell stug3b.ext:30; was 50 (body area)
+			{top	10}	; casemate roof, [G] Gates of Hell stug3b.ext:31; was 17 (body area)
+			{rear	30}	; casemate rear, [G] Gates of Hell stug3b.ext:32; was 30 (body area)
+			{bottom	0.1}	; inner face inside body3 (not exposed); was 17 (body area)
+		}
+	}
+	{volume "body2"	; engine deck box
+		{tags "body"}
+		{component "body"}
+		{thickness 30	; engine deck box sides, [G] Gates of Hell stug3b.ext:52 base 30; was 30 (body area)
+			{front	0.1}	; inner face inside the casemate (not exposed); was 50 (body area)
+			{top	16}	; engine deck, [G] Gates of Hell stug3b.ext:54; was 17 (body area)
+			{rear	16}	; rear deck slope (74 deg, faces up), engine deck figure [G] Gates of Hell stug3b.ext:54 [I]; was 30 (body area)
+			{bottom	0.1}	; inner face over body3 (not exposed); was 17 (body area)
+		}
+	}
+	{volume "body3"	; upper hull band
+		{tags "body"}
+		{component "body"}
+		{thickness 30	; hull side walls, [G] Gates of Hell stug3b.ext:21 base 30; was 30 (body area)
+			{front	50}	; upper nose plate, [G] Gates of Hell stug3b.ext:22; was 50 (body area)
+			{top	25}	; glacis deck in front of the casemate (the rest lies under body1 / body2), [G] Gates of Hell stug3b.ext:23 (top 25 "Glacis"); was 17 (body area)
+			{rear	30}	; upper rear plate, [G] Gates of Hell stug3b.ext:55 (engine rear 30); was 30 (body area)
+			{bottom	0.1}	; inner face over body4 (not exposed); was 17 (body area)
+		}
+	}
+	{volume "body4"	; lower hull
+		{tags "body"}
+		{component "body"}
+		{thickness 30	; hull side walls, [G] Gates of Hell stug3b.ext:21 base 30; was 30 (body area)
+			{front	50}	; lower nose, [G] Gates of Hell stug3b.ext:22; was 50 (body area)
+			{top	0.1}	; inner face under body3 (not exposed); was 17 (body area)
+			{rear	30}	; lower rear plate, [G] Gates of Hell stug3b.ext:55 (engine rear 30; its hull rear 10 :24 is the small lower edge); was 30 (body area)
+			{bottom	15}	; belly, [G] Gates of Hell stug3b.ext:25; was 17 (body area)
+		}
+	}
 
 	("crew_4_human")
 
@@ -25,7 +65,8 @@
 	}
 	("gunner_visible")
 
-	("armor_spa_light" armor(50 30 30 17))
+	; 2026-11-30 armour split (owner: "yes begin doing it"; "Assume goh is right"): body area all 0 so the own plates above are read
+	("armor_spa_light" armor(0 0 0 0))	; was armor(50 30 30 17)
 	("armor_mantlet" t(50))
 	("armor_engine"  t(10 30 30 17))
 

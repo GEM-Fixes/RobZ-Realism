@@ -13,11 +13,12 @@
 		{component "body"}
 		{tags "body"}
 		{able {holed}}
-		{thickness 57.15
-			{front	139.7}
-			{rear	50.8}
-			{top	0.1}	;внутренн€€ стенка
-			{bottom	25.4}
+		{thickness 38.1	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): nose side 38.1 (Gates of Hell churchill_mk4_avre.ext); base; was 57.15
+			{right	38}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): glacis 38 (Gates of Hell churchill_mk4_avre.ext); was own 57.15, read 95 (area body)
+			{front	76.2}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): nose plate 76.2 (Gates of Hell churchill_mk4_avre.ext); was own 139.7, read 152 (area body)
+			{rear	50.8}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): rear plate 50.8 (Gates of Hell churchill_mk4_avre.ext); own value now read; was own 50.8, read 51 (area body)
+			{top	0.1}	;внутренн€€ стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; own value now read; was own 0.1, read 20 (area body)
+			{bottom	19.05}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): belly 19.05 (Gates of Hell churchill_mk4_avre.ext); was own 25.4, read 20 (area body)
 		;	{right	57.15}	;гласис
 		}
 	}
@@ -25,59 +26,60 @@
 		{component "body"}
 		{tags "body"}
 		{able {holed}}
-		{thickness 82.55
-			{front	152.4}
-			{rear	0.1}	;внутренн€€ стенка
-			{top	19.05}
-			{bottom	0.1}	;внутренн€€ стенка
+		{thickness 50.8	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): side 50.8 (Gates of Hell churchill_mk4_avre.ext); base; was 82.55
+			{front	89}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): driver plate 89 (Gates of Hell churchill_mk4_avre.ext); was own 152.4, read 152 (area body)
+			{rear	0.1}	;внутренн€€ стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; own value now read; was own 0.1, read 51 (area body)
+			{top	19.05}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): roof 19.05 (Gates of Hell churchill_mk4_avre.ext 19); own value now read; was own 19.05, read 20 (area body)
+			{bottom	0.1}	;внутренн€€ стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; own value now read; was own 0.1, read 20 (area body)
 		}
 	}
 	{volume "body3"	;моторное
 		{component "body"}
 		{tags "body"}
 		{able {holed}}
-		{thickness 82.55
-			{front	10}
-			{rear	50.8}
-			{top	15.88}	;мто
-			{bottom	19.05}
+		{thickness 50.8	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): side 50.8 (Gates of Hell churchill_mk4_avre.ext); base; was 82.55
+			{right	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; was own 82.55, read 95 (area body)
+			{front	20}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): bulkhead 20 (Gates of Hell churchill_mk4_avre.ext); was own 10, read 152 (area body)
+			{rear	50.8}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): rear plate 50.8 (Gates of Hell churchill_mk4_avre.ext); own value now read; was own 50.8, read 51 (area body)
+			{top	15.88}	;мто	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine deck 15.88 (Gates of Hell churchill_mk4_avre.ext 16); own value now read; was own 15.88, read 20 (area body)
+			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; was own 19.05, read 20 (area body)
 		}
 	}
 	{volume "body4"	;левый спонсон
 		{component "body"}
 		{tags "body"}
-		{thickness 95.25
-			{front	63.5}
-			{rear	50.8}
-			{top	15.88}
-			{bottom	15.88}
-			{right	0.1}	;внутренн€€ стенка
+		{thickness 63.5	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): outer side (pannier) 63.5 (Gates of Hell churchill_mk4_avre.ext); base; was 95.25
+			{front	38.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): pannier front 38.1 (Gates of Hell churchill_mk4_avre.ext); was own 63.5, read 152 (area body)
+			{rear	20}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): pannier rear 20 (Gates of Hell churchill_mk4_avre.ext); was own 50.8, read 51 (area body)
+			{top	15.88}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): pannier top 15.88 (Gates of Hell churchill_mk4_avre.ext 16); own value now read; was own 15.88, read 20 (area body)
+			{bottom	15.88}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): pannier bottom 15.88 (Gates of Hell churchill_mk4_avre.ext 15.9); own value now read; was own 15.88, read 20 (area body)
+			{right	0.1}	;внутренн€€ стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; own value now read; was own 0.1, read 95 (area body)
 		}
 	}
 	{volume "body5"	;правый спонсон
 		{component "body"}
 		{tags "body"}
-		{thickness 95.25
-			{front	63.5}
-			{rear	50.8}
-			{top	15.88}
-			{bottom	15.88}
-			{right	0.1}	;внутренн€€ стенка
+		{thickness 63.5	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): outer side (pannier) 63.5 (Gates of Hell churchill_mk4_avre.ext); base; was 95.25
+			{front	38.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): pannier front 38.1 (Gates of Hell churchill_mk4_avre.ext); was own 63.5, read 152 (area body)
+			{rear	20}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): pannier rear 20 (Gates of Hell churchill_mk4_avre.ext); was own 50.8, read 51 (area body)
+			{top	15.88}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): pannier top 15.88 (Gates of Hell churchill_mk4_avre.ext 16); own value now read; was own 15.88, read 20 (area body)
+			{bottom	15.88}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): pannier bottom 15.88 (Gates of Hell churchill_mk4_avre.ext 15.9); own value now read; was own 15.88, read 20 (area body)
+			{right	0.1}	;внутренн€€ стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; own value now read; was own 0.1, read 95 (area body)
 		}
 	}
 	{Volume "turret"
 		{component "turret"}
 		{tags "turret"}
-		{thickness 95.25
-			{front	152.4}
+		{thickness 69.2	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret side and rear, cast (Gates of Hell churchill_mk4_avre.ext); cast: nominal 76.2 mm x 0.9085 = 69.2; base; was 95.25
+			{front	82.7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret front, cast (Gates of Hell churchill_mk4_avre.ext); cast: nominal 89 mm x 0.9290 = 82.7; was own 152.4, read 152 (area turret)
 			;	{rear	95.25}
-			{top	20}
-			{bottom	28.57}
+			{top	29.5}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret roof, cast (Gates of Hell churchill_mk4_avre.ext); cast: nominal 35 mm x 0.8426 = 29.5; was own 20, read 20 (area turret)
+			{bottom	26.6}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret floor ring, cast (Gates of Hell churchill_mk4_avre.ext); cast: nominal 31.75 mm x 0.8374 = 26.6; was own 28.57, read 20 (area turret)
 		}
 	}
 	("vol_body_hole_only" name(hole_bod))
 	{volume "engine"
-		{thickness 10}
+		;{thickness 10}	; 2026-12-03 (owner: "get all the entities done, dont stop"): hidden: the class area reads front 10, top 20, left 63.5, right 63.5, rear 51, bottom 20 on every side (area wins over the own slot, eGameEntityArmor.cpp:135), so this own value was read by nothing; was {thickness 10} on engine, read values unchanged
 	}
 	{volume "trackleft"
 		{able {holed}}
@@ -118,9 +120,11 @@
 		{thickness 6}
 	}
 	; --- end Godny hitbox armor ---
-	("armor_heavy" turret(152 95 95 20) body(152 95 51 20) body2(57 95 51 20) body3(140 95 51 25))
-	("armor_engine"  t(10 95 51 20))
-	("armor_mantlet" t(110))
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): class macro sides set to 0 so the own per-slot plates below are read (eGameEntityArmor.cpp:135); AVRE is a Mk IV; was ("armor_heavy" turret(152 95 95 20) body(152 95 51 20) body2(57 95 51 20) body3(140 95 51 25))
+	("armor_heavy" turret(0 0 0 0) body(0 0 0 0) body2(57 95 51 20) body3(140 95 51 25))
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine side 95 is the Mk VII figure, AVRE is a Mk IV: side 63.5 (Gates of Hell churchill_mk4_avre.ext); was ("armor_engine"  t(10 95 51 20))
+	("armor_engine"  t(10 63.5 51 20))
+	;("armor_mantlet" t(110))	; 2026-12-03 (owner: "get all the entities done, dont stop"): dead line, model churchill_avre.mdl has no volume mantlet (armour tool: not in the model; the gun sits in the cast turret front, no own mantlet part); was armor_mantlet t(110), read by nothing
 	("eng_3x_sight")
 
 	("shield" args 8)

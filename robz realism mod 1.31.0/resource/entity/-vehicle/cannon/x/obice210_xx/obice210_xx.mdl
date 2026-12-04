@@ -168,21 +168,24 @@
 		}
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living obice210.mdl volume "body" replaces the wreck volume of that name
 {Volume "body"
 	{Box 25 26.5915 16}
 	{Bone "body"}
 	{Position -14.4471	-0.136917	-2.59104}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living obice210.mdl volume "gun_rot" replaces the wreck volume of that name; .vol gun_rot.vol copied as gun_rot_live.vol
 {Volume "gun_rot"
-	{Polyhedron "gun_rot.vol"}
+	{Polyhedron "gun_rot_live.vol"}
 	{Bone "gun_rot"}
 	{Matrix34
 		1	0	0
 		0	0	-1
 		0	1	0
-		21.7881	-7.02141	-0.0849919
+		21.7881	-7.02141	-0.0849918
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living obice210.mdl volume "gun" replaces the wreck volume of that name
 {Volume "gun"
 	{Cylinder 4.1 101}
 	{Bone "gun"}
@@ -190,9 +193,10 @@
 		0	-1	0
 		0	0	1
 		-1	0	0
-		-3.80207	0.462354	-5.31285
+		-3.80206	0.462354	-5.31285
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living obice210.mdl volume "standl" replaces the wreck volume of that name
 {Volume "standl"
 	{Polyhedron "standl.vol"}
 	{Bone "standl"}
@@ -203,6 +207,7 @@
 		-33.4286	21.9272	-5.69517
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living obice210.mdl volume "standr" replaces the wreck volume of that name
 {Volume "standr"
 	{Polyhedron "standr.vol"}
 	{Bone "standr"}
@@ -213,48 +218,53 @@
 		-34.0759	-21.9804	-5.89795
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living obice210.mdl volume "turret" replaces the wreck volume of that name
 {Volume "turret"
 	{Box 24.0384 23.0714 10.5}
 	{Bone "turret"}
 	{Position -0.660505	0.314205	3.3763}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living obice210.mdl volume "wheelleft1" replaces the wreck volume of that name
 {Volume "wheelleft1"
 	{Cylinder 10.2 5.2}
-	{Bone "wheelle1"}
+	{Bone "pivot_front"}
 	{Matrix34
-		-0.5	0.866026	0
-		0.866026	0.5	0
-		0	0	-1
-		-0.00670215	0.43549	-0.0922456
+		1	0	0
+		0	0	1
+		0	-1	0
+		14.175	15.8749	-5.80322
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living obice210.mdl volume "wheelleft2" replaces the wreck volume of that name
 {Volume "wheelleft2"
 	{Cylinder 10.2 5.2}
-	{Bone "wheelle2"}
+	{Bone "pivot_front"}
 	{Matrix34
-		-1	0	0
-		0	1	0
-		0	0	-1
-		-0.0669805	0.21194	-0.0922439
+		1	0	0
+		0	0	1
+		0	-1	0
+		-10.2615	16.0423	-5.02144
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living obice210.mdl volume "wheelright1" replaces the wreck volume of that name
 {Volume "wheelright1"
 	{Cylinder 10.2 5.2}
-	{Bone "wheelri1"}
+	{Bone "pivot_front"}
 	{Matrix34
-		-1	0	0
-		0	1	0
-		0	0	-1
-		0.0344952	-0.0129535	-0.204353
+		1	0	0
+		0	0	1
+		0	-1	0
+		13.9718	-16.0024	-6.02812
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living obice210.mdl volume "wheelright2" replaces the wreck volume of that name
 {Volume "wheelright2"
 	{Cylinder 10.2 5.2}
-	{Bone "wheelri2"}
+	{Bone "pivot_front"}
 	{Matrix34
-		-0.5	0.866025	0
-		0.866025	0.5	0
-		0	0	-1
-		0.053741	-0.118993	-0.204355
+		1	0	0
+		0	0	1
+		0	-1	0
+		-10.2466	-16.0024	-6.02812
 	}
 }

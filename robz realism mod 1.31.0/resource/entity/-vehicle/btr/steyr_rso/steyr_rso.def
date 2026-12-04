@@ -9,8 +9,8 @@
 	{patherId "tank.light"}
 	{tag "heavy_tow"}
 
-	("armor_medium" turret(0) body(7 7 7 7))
-	("armor_engine"  t(7 7 7 7))
+	("armor_medium" turret(0) body(0 0 0 0))	; 2026-12-03 (owner: "get all the entities done"; soft vehicle with no reference: Opel Blitz family figures): body area 0 so the own plates below count (the area 7 hid body 6 and bodyback 5); was body(7 7 7 7)
+	("armor_engine"  t(0 0 0 0))	; 2026-12-03 (owner: "get all the entities done"; soft vehicle with no reference: Opel Blitz family figures): engine area 0 so the own engine value counts (the area 7 hid the own 10); was t(7 7 7 7)
 
 	{boarder
 		{anm "left"
@@ -88,22 +88,22 @@
 
 	{Extension "steyr_rso.mdl"}
 	; --- Godny hitbox armor (ported from GodnyMod: steyr_rso.def) ---
-	("vol_body_plate" name(body) mm(6))
+	("vol_body_plate" name(body) mm(2))	; 2026-12-03 (owner: "get all the entities done"; soft vehicle with no reference: Opel Blitz family figures): body 2; was mm(6)
 	{Volume "bodyback"
 		;	{tags "body"}
 		{component "bodyback"}
-		{thickness 5}
+		{thickness 2}	; 2026-12-03 (owner: "get all the entities done"; soft vehicle with no reference: Opel Blitz family figures): cargo body 2; was 5
 	}
 	{Volume "cabin"
 		;	{tags "body"}
 		{component "cabin"}
-		{thickness 3}
+		{thickness 2}	; 2026-12-03 (owner: "get all the entities done"; soft vehicle with no reference: Opel Blitz family figures): cab 2; was 3
 	}
 	{Volume "engine"
 		{component "engine"}
-		{thickness 10}
+		{thickness 1.5}	; 2026-12-03 (owner: "get all the entities done"; soft vehicle with no reference: Opel Blitz family figures): engine 1.5; was 10
 	}
-	("vol_body_plate" name(fuel) mm(1))
+	("vol_body_plate" name(fuel) mm(2))	; 2026-12-03 (owner: "get all the entities done"; soft vehicle with no reference: Opel Blitz family figures): fuel tank 2; was mm(1)
 	{Volume "shield"
 		{component "shield"}
 		{thickness 1}
@@ -125,10 +125,10 @@
 	;		{component "bodyback"}
 	}
 	{Volume "trackleft"
-		{thickness 5}
+		;{thickness 5}	; 2026-12-03 (owner: "get all the entities done"): own 5 was hidden by the class track area 20 (tank_unarmed.ext armor_medium); tracks stay as they are (owner "59.5"), so the area 20 is the one figure; was live
 	}
 	{Volume "trackright"
-		{thickness 5}
+		;{thickness 5}	; 2026-12-03 (owner: "get all the entities done"): own 5 was hidden by the class track area 20 (tank_unarmed.ext armor_medium); tracks stay as they are (owner "59.5"), so the area 20 is the one figure; was live
 	}
 	{component "cabin"}
 	{component "bodyback"}

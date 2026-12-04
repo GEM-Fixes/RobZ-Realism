@@ -4,30 +4,63 @@
 {props "vehicle" "cannon" "wheeled" "vision_cannon_high" "muzzle_large" "gun_mode_change"}
 {PatherID "cannon.large"}
 {collider "cannon_heavy"}
-("armor_heavy")
+; 2026-11-30 armour split ("Then keep working on the armor updates"): ("armor_heavy") written out with Gates of Hell figures, source goh 88mm_flak18.def / 88mm_flak36.def;
+; threshold and durability numbers kept from armor_heavy; areas: turret, gun, shield, wheel, body
+{armor
+	{setting "turret"
+		{thickness 7}	; 2026-11-30 armour split ("Then keep working on the armor updates"): unchanged 7, no real figure for the top carriage (goh has only the class figure 8), owner 2026-12-03 "use actual"
+		{threshold  {blast {value 7}}}
+		{durability {blast {value 20}}}
+		{volumes "turret*"}
+	}
+	{setting "gun"
+		{thickness 30}	; 2026-11-30 armour split ("Then keep working on the armor updates"): barrel [G] :25, was 7
+		{threshold  {blast {value 5.6}}}
+		{durability {blast {value 16}}}
+		{volumes "gun*"}
+	}
+	{setting "shield"
+		{thickness 10}	; 2026-11-30 armour split ("Then keep working on the armor updates"): gun shield front 10 (hinge side 6 not mapped) [G] :26,:33-37, was 10
+		{durability
+			{blast {value 21}}
+			{pierce {value 999}}
+		}
+		{volumes "shield*"}
+	}
+	{setting "wheel"
+		{thickness 0.5}	; 2026-11-30 armour split ("Then keep working on the armor updates"): tyre [G] :20-23, was 14
+		{volumes "wheel*"}
+	}
+	{setting "body"
+		{thickness 10}	; 2026-11-30 armour split ("Then keep working on the armor updates"): unchanged 10, no real figure for the carriage and platform (goh has only the class figure 8), owner 2026-12-03 "use actual"
+		{threshold  {blast {value 7}}}
+		{durability {blast {value 20}}}
+		{volumes "body*"}
+	}
+}
 
 {placer
 	{place "gunner" {visor "main"} {useVision 0}}
 }
 
 {Volume "body1"
-	{thickness 30}
+	;{thickness 30}	; 2026-12-03 ("get all the entities done"): leftover own 30 hidden by the area body 10 that the sheet reads; kept by 85.1 "use actual"; no source for 30; was own 30
 	{tags "body"}
 	{component "body"}
 }
 {Volume "body2"
-	{thickness 30}
+	;{thickness 30}	; 2026-12-03 ("get all the entities done"): leftover own 30 hidden by the area body 10 that the sheet reads; kept by 85.1 "use actual"; no source for 30; was own 30
 	{tags "body"}
 	{component "body"}
 }
 {Volume "turret"
-	{thickness 10}
+	;{thickness 10}	; 2026-12-03 ("get all the entities done"): leftover own 10 hidden by the area turret 7 that the sheet reads; kept by 85.1 "use actual"; was own 10
 }
 {volume "shield_front"
-	{thickness 25}
+	;{thickness 25}	; 2026-12-03 ("get all the entities done"): leftover own 25 hidden by the area shield 10 [G] 88mm_flak36.def that the sheet reads; the [G] figure stands; was own 25
 }
 {Volume "gun"
-	{thickness 10}
+	;{thickness 10}	; 2026-12-03 ("get all the entities done"): leftover own 10 hidden by the area gun 30 [G] 88mm_flak36.def that the sheet reads; the [G] figure stands; was own 10
 }
 
 {component "shield_front"

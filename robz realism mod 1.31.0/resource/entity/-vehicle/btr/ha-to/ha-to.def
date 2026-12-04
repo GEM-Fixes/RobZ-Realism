@@ -12,41 +12,49 @@
 	{volume "body1"	;днище
 		{tags "body"}
 		{component "body"}
-		{thickness 12
-			{front	25}
-			;	{rear	12}
-			{top	6}
-			{bottom	4}
+		{thickness 12	; 2026-11-30 (owner: "yes begin doing it", armour split): base; [M] side 12 (MACE ha_to.def :22-37)
+			{front	12}	; 2026-11-30 (owner: "yes begin doing it", armour split): [M] lower nose 12 (MACE ha_to.def :22-37); was read 15
+			{rear	8}	; 2026-11-30 (owner: "yes begin doing it", armour split): [M] belly 8, slot rear faces down (MACE ha_to.def :22-37); was read 8
+			{left	12}	; 2026-11-30 (owner: "yes begin doing it", armour split): [M] side 12 (MACE ha_to.def :22-37); was read 8
+			{right	12}	; 2026-11-30 (owner: "yes begin doing it", armour split): [M] side 12 (MACE ha_to.def :22-37); was read 8
+			{top	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split): inner face (under body2); was read 8
+			{bottom	12}	; 2026-11-30 (owner: "yes begin doing it", armour split): [M] lower rear 12, slot bottom faces back (MACE ha_to.def :22-37); was read 8
 		}
 	}
 	{volume "body2"	;средн€€ часть корпуса
 		{tags "body"}
 		{component "body"}
-		{thickness 12
-			{front	25}
-			;	{rear	12}
-			{top	6}
-			{bottom	4}
+		{thickness 12	; 2026-11-30 (owner: "yes begin doing it", armour split): base; [M] side 12 (MACE ha_to.def :22-37)
+			{front	8}	; 2026-11-30 (owner: "yes begin doing it", armour split): [M] deck 8, slot front faces up (MACE ha_to.def :22-37); was read 15
+			{rear	12}	; 2026-11-30 (owner: "yes begin doing it", armour split): [M] side 12 (MACE ha_to.def :22-37); was read 8
+			{left	12}	; 2026-11-30 (owner: "yes begin doing it", armour split): [M] rear plate 12, slot left faces back (MACE ha_to.def :22-37); was read 8
+			{right	12}	; 2026-11-30 (owner: "yes begin doing it", armour split): [M] front plate 12, slot right faces forward (MACE ha_to.def :22-37); was read 8
+			{top	8}	; 2026-11-30 (owner: "yes begin doing it", armour split): [M] underside 8; slot mostly the joint over body1, also the overhangs (MACE ha_to.def :22-37); was read 8
+			{bottom	12}	; 2026-11-30 (owner: "yes begin doing it", armour split): [M] side 12 (MACE ha_to.def :22-37); was read 8
 		}
 	}
 	{volume "body3"	;кабина
 		{tags "body"}
 		{component "body"}
-		{thickness 12
-			{front	25}
-			;	{rear	12}
-			{top	6}
-			{bottom	4}
+		{thickness 12	; 2026-11-30 (owner: "yes begin doing it", armour split): base; [M] cab side and rear 12 (MACE ha_to.def :22-37)
+			{front	12}	; 2026-11-30 (owner: "yes begin doing it", armour split): [M] cab front 12; lower part sits behind body4 (MACE ha_to.def :22-37); was read 15
+			{rear	12}	; 2026-11-30 (owner: "yes begin doing it", armour split): [M] cab side and rear 12 (MACE ha_to.def :22-37); was read 8
+			{left	12}	; 2026-11-30 (owner: "yes begin doing it", armour split): [M] cab side and rear 12 (MACE ha_to.def :22-37); was read 8
+			{right	12}	; 2026-11-30 (owner: "yes begin doing it", armour split): [M] cab side and rear 12 (MACE ha_to.def :22-37); was read 8
+			{top	8}	; 2026-11-30 (owner: "yes begin doing it", armour split): [M] cab roof 8 (MACE ha_to.def :22-37); was read 8
+			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split): inner face (cab floor in body2); was read 8
 		}
 	}
 	{volume "body4"	;моторное
 		{tags "body"}
 		{component "body"}
-		{thickness 12
-			{front	15}
-			;	{rear	12}
-			{top	6}
-			{bottom	4}
+		{thickness 12	; 2026-11-30 (owner: "yes begin doing it", armour split): base; [M] engine compartment side 12 (MACE ha_to.def :22-37)
+			{front	12}	; 2026-11-30 (owner: "yes begin doing it", armour split): [M] engine front plate 12 (MACE ha_to.def :22-37); was read 15
+			{rear	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split): inner face (against the cab front); was read 8
+			{left	12}	; 2026-11-30 (owner: "yes begin doing it", armour split): [M] engine compartment side 12 (MACE ha_to.def :22-37); was read 8
+			{right	12}	; 2026-11-30 (owner: "yes begin doing it", armour split): [M] engine compartment side 12 (MACE ha_to.def :22-37); was read 8
+			{top	8}	; 2026-11-30 (owner: "yes begin doing it", armour split): [M] engine deck 8 (MACE ha_to.def :22-37); was read 8
+			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split): inner face (on the body2 deck); was read 8
 		}
 	}
 	{volume "turret"
@@ -60,7 +68,7 @@
 		{thickness 2}
 	}
 
-	("armor_spa_heavy" armor(15 8 8 8))
+	("armor_spa_heavy" armor(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split): body area 0, own blocks on body1-4 hold the MACE figures on the faces they name; was armor(15 8 8 8)
 	("armor_engine"  t(15 8 8 8))
 
 	("crew_2_human")

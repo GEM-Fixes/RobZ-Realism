@@ -5,12 +5,33 @@
 	{props "medium" "turret_rotator"  "vision_vehicle_medium" "muzzle_large_sides"}
 
 	("vol_body_part_component_first" name(body))
+	{volume "body"	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own plates for every slot (the class macro sides are 0)
+		{thickness 29	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): hull side 29 (Gates of Hell challenger_a30.ext); base
+			{front	63.5}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): hull front 63.5 (Gates of Hell challenger_a30.ext); was read 64 (area body)
+			{rear	38}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): rear plate 38 (Gates of Hell challenger_a30.ext); was read 51 (area body)
+			{left	29}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): hull side 29 (Gates of Hell challenger_a30.ext); was read 51 (area body)
+			{right	29}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): hull side 29 (Gates of Hell challenger_a30.ext); was read 51 (area body)
+			{top	20}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): roof 20 (Gates of Hell challenger_a30.ext); was read 38 (area body); 2026-11-30 (owner 2026-11-30: "75.4 yes", belly re-tagged to the bottom slot (form b)): the belly faces of body.vol now sit in the bottom slot, so this slot holds the roof only
+			{bottom	10}	; 2026-11-30 (owner 2026-11-30: "75.4 yes", belly re-tagged to the bottom slot (form b)): belly 10 (Gates of Hell challenger_a30.ext:38, body2 bottom hull 10); body.vol triangles 0, 1 re-tagged top -> bottom; was 29 (no triangle in this slot before)
+		}
+	}
+	{volume "turret"	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own plates for every slot (the class macro sides are 0)
+		{thickness 63	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret side 63 (Gates of Hell challenger_a30.ext); base
+			{front	102}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret front 102 (Gates of Hell challenger_a30.ext); was read 101 (area turret)
+			{rear	40}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret rear 40 (Gates of Hell challenger_a30.ext); was read 40 (area turret)
+			{left	63}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret side 63 (Gates of Hell challenger_a30.ext); was read 20 (area turret)
+			{right	63}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret side 63 (Gates of Hell challenger_a30.ext); was read 20 (area turret)
+			{top	20}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret roof 20 (Gates of Hell challenger_a30.ext); was read 40 (area turret)
+			{bottom	22}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret floor ring 22 (Gates of Hell challenger_a30.ext); was read 40 (area turret)
+		}
+	}
 	;{volume "body1"
 	;	{component "body"}
 	;	{tags "body"}
 	;}
 
-	("armor_medium" turret(101 20 40 40) body(64 51 51 38))
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): class macro sides set to 0 so the own per-slot plates below are read (eGameEntityArmor.cpp:135); was ("armor_medium" turret(101 20 40 40) body(64 51 51 38))
+	("armor_medium" turret(0 0 0 0) body(0 0 0 0))
 	("armor_engine"  t(38 38 38 38))
 	("eng_6x_sight")
 

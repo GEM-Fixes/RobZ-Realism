@@ -1,0 +1,39 @@
+; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then").
+; Copied from the base game (same virtual path) on 2026-12-03 so that this mod copy overrides the base wreck def.
+; Why: after the armour split the living pz1b_ger2 reads its plate figures on its own volumes and its class area
+; sides are 0, so the base wreck (no own thickness lines) read 0 or low there after death. The volumes below
+; take the figures the living def reads now (wave22 wrecks3). Only this .def is copied; model files stay in the base game.
+{game_entity
+	{volume "body"
+		{tags "body"}
+		{component "body"}
+		;{thickness 13
+			;{top	10}
+			;{bottom	 6}
+		;}
+		{thickness 5	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): wreck takes what the living pz1b_ger2 reads now (geometry differs, mapped by face direction [I], living volume body1; right kept: living 0.1 is an inner face there but this wreck face is outer (7 pct covered); bottom 5 [I]: living 0.1 is an inner face there but this wreck face is outer (0 pct covered), takes the plate figure of the same direction); was 13/10/13/13/13/6 (front/top/left/right/rear/bottom)
+			{left 13}	; was 13
+			{right 13}	; was 13
+			{rear 13}	; was 13
+		}
+	}
+	{volume "turret"
+		;{thickness 15}
+		{thickness 13	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): wreck takes what the living pz1b_ger2 reads now (geometry differs, mapped by face direction [I]); was 15/15/15/15/15/15 (front/top/left/right/rear/bottom)
+			{front 8}	; was 15
+			{top 5}	; was 15
+			{bottom 5}	; was 15
+		}
+	}
+	{Extension "pz1b_xx.mdl"}
+	{volume "body2"	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): block added, the wreck read 0/0/0/0/0/0 here
+		{thickness 13	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): wreck takes what the living pz1b_ger2 reads now (geometry differs, mapped by face direction [I]); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{top 5}	; was 0
+			{bottom 5}	; was 0
+		}
+	}
+	{volume "crew"	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): block added, the wreck read 0/0/0/0/0/0 here
+		{thickness 1	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): wreck takes what the living pz1b_ger2 reads now (index (no geometry)); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+}

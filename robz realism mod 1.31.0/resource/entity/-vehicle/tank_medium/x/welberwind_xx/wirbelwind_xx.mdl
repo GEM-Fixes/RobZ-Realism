@@ -1,0 +1,441 @@
+;Exported by: IROKEZ
+;Date:        Thu Dec 19 15:08:34 2013
+;File:        F:\My Job\3D's max\scenes\wirbelwind\wirbelwind_xx.max
+{Skeleton
+	{bone "basis"
+		{Orientation
+			1	0	0
+			0	-1	0
+			0	0	1
+		}
+		{bone "wheelsr"
+			{parameters "ID=trackright;"}
+			{Matrix34
+				-1	0	0
+				0	0	1
+				0	1	0
+				1.42039	-19.7825	5.53128
+			}
+			{VolumeView "wheelsr.ply"}
+			{bone revolute "wheelr3"
+				{parameters "ID=trackright;"}
+				{Matrix34
+					1	0	0
+					0	1	0
+					0	0	-1
+					-25.4335	0.482679	-3.9082
+				}
+				{VolumeView "wheelr3.ply"}
+			}
+			{bone "trackr"
+				{parameters "CommonMesh;ID=trackright;"}
+				{Matrix34
+					1	0	0
+					0	1	0
+					0	0	-1
+					0.880336	5.99318	-3.84353
+				}
+				{VolumeView "trackr.ply"}
+			}
+		}
+		{bone "wheelsl"
+			{parameters "ID=trackleft;"}
+			{Matrix34
+				-1	0	0
+				0	0	1
+				0	1	0
+				1.42039	19.7825	5.53128
+			}
+			{VolumeView "wheelsl.ply"}
+			{bone revolute "wheell2"
+				{parameters "ID=trackleft;"}
+				{Matrix34
+					-1	0	0
+					0	-1	0
+					0	0	1
+					-35.4586	0.482681	3.90821
+				}
+				{VolumeView "wheell2.ply"}
+			}
+			{bone "trackl"
+				{parameters "CommonMesh;ID=trackleft;"}
+				{Position 0.880334	5.99318	3.84353}
+				{VolumeView "trackl.ply"}
+			}
+		}
+		{bone "body"
+			{parameters "ID=body;"}
+			{animation
+				{sequence "break" {file "body_b.anm"}}
+			}
+			{Matrix34
+				0.999862	-6.43641e-005	-0.0166261
+				0	0.999993	-0.00386994
+				0.0166263	0.00386941	0.999854
+				-0.219418	0	21.713
+			}
+			{VolumeView "body.ply"}
+			{bone revolute "wheell11"
+				{parameters "ID=trackleft;"}
+				{Matrix34
+					1	0	0
+					0	0	-1
+					0	1	0
+					-29.1789	23.626	-3.51001
+				}
+				{VolumeView "wheell11.ply"}
+			}
+			{bone revolute "wheell14"
+				{parameters "ID=trackleft;"}
+				{Matrix34
+					1	0	0
+					0	0	-1
+					0	1	0
+					28.9629	23.626	-2.49592
+				}
+				{VolumeView "wheell14.ply"}
+			}
+			{bone revolute "wheell10"
+				{parameters "ID=trackleft;"}
+				{Matrix34
+					1	0	0
+					0	0	-1
+					0	1	0
+					-46.5995	23.5408	-10.2529
+				}
+				{VolumeView "wheell10.ply"}
+			}
+			{bone revolute "wheell1"
+				{parameters "ID=trackleft;"}
+				{Matrix34
+					-1	0	0
+					0	0	1
+					0	-1	0
+					47.7806	23.626	-6.88246
+				}
+				{VolumeView "wheell1.ply"}
+			}
+			{bone revolute "wheelr1"
+				{parameters "ID=trackright;"}
+				{Matrix34
+					1	0	0
+					0	0	-1
+					0	1	0
+					47.7806	-23.626	-6.88246
+				}
+				{VolumeView "wheelr1.ply"}
+			}
+			{bone revolute "wheelr14"
+				{parameters "ID=trackright;"}
+				{Matrix34
+					-1	0	0
+					0	0	1
+					0	-1	0
+					28.9629	-23.626	-2.49592
+				}
+				{VolumeView "wheelr14.ply"}
+			}
+			{bone "engine"
+				{parameters "ID=engine;"}
+				{animation
+					{sequence "break" {file "engine_b.anm"}}
+				}
+				{Position -33.4593	0	15.4421}
+				{VolumeView "engine.ply"}
+				{bone "part2"
+					{parameters "ID=engine;"}
+					{Matrix34
+						0.99863	0	0.0523357
+						0	1	0
+						-0.0523357	0	0.99863
+						-0.0562592	-17.9175	-3.95259
+					}
+					{VolumeView "part2.ply"}
+				}
+			}
+			{bone revolute "mgun_rot1"
+				{limits -10 10}
+				{Matrix34
+					1	0	0
+					0	0	1
+					0	-1	0
+					34.1676	-11.3815	7.06304
+				}
+				{bone revolute "mgun_rot"
+					{parameters "ID=mgun;"}
+					{limits -10 15}
+					{Matrix34
+						1	0	0
+						0	0	-1
+						0	1	0
+						0	0	0
+					}
+					{VolumeView "mgun_rot.ply"}
+					{bone "mgun1"
+						{parameters "ID=mgun;"}
+						{Position 3.92844	-0.259729	-0.0586452}
+						{VolumeView "mgun1.ply"}
+					}
+				}
+			}
+			{bone revolute "turret"
+				{parameters "ID=turret;"}
+				{animation
+					{sequence "break" {file "turret_b.anm"}}
+				}
+				{Matrix34
+					0.999862	0	0.0166261
+					-6.43719e-005	0.999993	0.00386941
+					-0.0166259	-0.00386994	0.999854
+					-2.94538	1.28551	11.344
+				}
+				{VolumeView "turret.ply"}
+				{bone "turret_base"
+					{parameters "ID=turret;"}
+					{Matrix34
+						-0.989054	-0.144441	0.0301354
+						0.0303741	0.000552278	0.999538
+						-0.144391	0.989513	0.00384103
+						-1.83041	-0.528749	8.38946
+					}
+					{VolumeView "turret_base.ply"}
+					{bone revolute "gun_rot"
+						{parameters "ID=gun_rot;"}
+						{Matrix34
+							-0.989054	0.0303745	-0.144391
+							-0.144441	0.00055252	0.989513
+							0.0301358	0.999538	0.00384085
+							-2.5282	3.7569	0.555482
+						}
+						{VolumeView "gun_rot.ply"}
+						{bone "gun3"
+							{parameters "ID=gun;"}
+							{Matrix34
+								0.144391	-0.989513	-0.00384091
+								0.0883952	0.00903243	0.996045
+								0.985565	0.144159	-0.0887724
+								0.761657	-5.21965	-0.0202675
+							}
+							{VolumeView "gun3.ply"}
+						}
+						{bone "gun4"
+							{parameters "ID=gun;"}
+							{Matrix34
+								0.144391	-0.989513	-0.00384091
+								0.0883952	0.00903243	0.996045
+								0.985565	0.144159	-0.0887724
+								0.234321	-5.27354	-5.96235
+							}
+							{VolumeView "gun4.ply"}
+						}
+						{bone "gun2"
+							{parameters "ID=gun;"}
+							{Matrix34
+								-0.144391	0.989513	0.00384091
+								0.0883951	0.00903242	0.996045
+								0.985565	0.144159	-0.0887723
+								-0.666706	4.56895	0.0177383
+							}
+							{VolumeView "gun2.ply"}
+						}
+						{bone "gun1"
+							{parameters "ID=gun;"}
+							{Matrix34
+								-0.144391	0.989513	0.00384091
+								0.0883951	0.00903242	0.996045
+								0.985565	0.144159	-0.0887723
+								-1.19404	4.51507	-5.92435
+							}
+							{VolumeView "gun1.ply"}
+						}
+					}
+				}
+			}
+			{bone "part1"
+				{parameters "ID=body;"}
+				{animation
+					{sequence "break" {file "body_b.anm"}}
+				}
+				{Matrix34
+					0.999862	0	0.0166261
+					-6.44721e-005	0.999993	0.00386942
+					-0.0166259	-0.00386996	0.999854
+					24.4298	-12.2743	11.6038
+				}
+				{VolumeView "part1.ply"}
+			}
+		}
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living wirbelwind.mdl volume "body1" replaces the wreck volume of that name; .vol body1.vol copied as body1_live.vol
+{Volume "body1"
+	{Polyhedron "body1_live.vol"}
+	{Bone "body"}
+	{Position 0.0	0.0	0.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living wirbelwind.mdl volume "body2" replaces the wreck volume of that name; .vol body2.vol copied as body2_live.vol
+{Volume "body2"
+	{Polyhedron "body2_live.vol"}
+	{Bone "body"}
+	{Position 0.0	0.0	0.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living wirbelwind.mdl volume "gun1" replaces the wreck volume of that name
+{Volume "gun1"
+	{Cylinder 0.787402 23.6612}
+	{Bone "gun1"}
+	{Position 1.89955	1.48105	26.1272}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living wirbelwind.mdl volume "gun2" replaces the wreck volume of that name
+{Volume "gun2"
+	{Cylinder 0.787402 23.6612}
+	{Bone "gun2"}
+	{Position 1.89955	1.45149	26.1272}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living wirbelwind.mdl volume "gun3" replaces the wreck volume of that name
+{Volume "gun3"
+	{Cylinder 0.787402 23.6612}
+	{Bone "gun3"}
+	{Matrix34
+		-1	0	0
+		0	1	0
+		0	0	1
+		1.84748	1.45149	26.1272
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living wirbelwind.mdl volume "gun4" replaces the wreck volume of that name
+{Volume "gun4"
+	{Cylinder 0.787402 23.6612}
+	{Bone "gun4"}
+	{Matrix34
+		-1	0	0
+		0	1	0
+		0	0	1
+		1.84748	1.48105	26.1272
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living wirbelwind.mdl volume "mantlet" replaces the wreck volume of that name; .vol mantlet.vol copied as mantlet_live.vol
+{Volume "mantlet"
+	{Polyhedron "mantlet_live.vol"}
+	{Bone "turret"}
+	{Position 1.93329	0.537656	0.0348663}
+}
+{Volume "part1"
+	{Box 10.4843 8.38052 0.622483}
+	{Bone "part1"}
+	{Matrix34
+		0	1	0
+		-0.996248	0	0.0865467
+		0.0865467	0	0.996248
+		-0.33861	-0.183195	-0.275272
+	}
+}
+{Volume "part2"
+	{Box 24.0015 12.3998 0.617157}
+	{Bone "part2"}
+	{Matrix34
+		0.999997	-0.000148296	0.00253726
+		0.000148302	1	0
+		-0.00253722	0	0.999997
+		-0.288705	6.59217	-0.262632
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living wirbelwind.mdl volume "sticky" replaces the wreck volume of that name; .vol sticky.vol copied as sticky_live.vol
+{Volume "sticky"
+	{Polyhedron "sticky_live.vol"}
+	{Bone "turret"}
+	{Position 0.0	0.0	0.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living wirbelwind.mdl volume "trackleft" replaces the wreck volume of that name
+{Volume "trackleft"
+	{Polyhedron "trackleft.vol"}
+	{Bone "wheelsl"}
+	{Matrix34
+		0	0	-1
+		0	-1	0
+		-1	0	0
+		56.2414	6.15333	3.88901
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living wirbelwind.mdl volume "trackright" replaces the wreck volume of that name
+{Volume "trackright"
+	{Polyhedron "trackright.vol"}
+	{Bone "wheelsr"}
+	{Matrix34
+		0	0	-1
+		0	-1	0
+		-1	0	0
+		56.2413	6.15334	-3.87678
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living wirbelwind.mdl volume "turret" replaces the wreck volume of that name; .vol turret.vol copied as turret_live.vol
+{Volume "turret"
+	{Polyhedron "turret_live.vol"}
+	{Bone "turret"}
+	{Position 0.0	0.0	0.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living wirbelwind.mdl volume "body3" added
+{Volume "body3"
+	{Polyhedron "body3.vol"}
+	{Bone "body"}
+	{Position 0.0	0.0	0.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living wirbelwind.mdl volume "inbody" added
+{Volume "inbody"
+	{Box 48.0 33.0 21.0}
+	{Bone "body"}
+	{Position 8.0	0.0	0.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living wirbelwind.mdl volume "inbody1" added
+{Volume "inbody1"
+	{Box 9.0 33.0 12.0}
+	{Bone "body"}
+	{Position 36.0	0.0	-4.5}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living wirbelwind.mdl volume "engine" added
+{Volume "engine"
+	{Box 24.0 32.0 21.0}
+	{Bone "engine"}
+	{Position 2.0	-0.8	-15.5}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living wirbelwind.mdl volume "inventory" added
+{Volume "inventory"
+	{Box 4.0 14.0 14.0}
+	{Bone "body"}
+	{Position 14.0	9.0	-3.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living wirbelwind.mdl volume "inventory1" added
+{Volume "inventory1"
+	{Box 4.0 14.0 14.0}
+	{Bone "body"}
+	{Position -16.0	9.0	-3.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living wirbelwind.mdl volume "inventory2" added
+{Volume "inventory2"
+	{Box 4.0 14.0 14.0}
+	{Bone "body"}
+	{Position -16.0	-9.0	-3.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living wirbelwind.mdl volume "ram" added
+{Volume "ram"
+	{Polyhedron "ram.vol"}
+	{Bone "body"}
+	{Position 4.8115	0	-16.2142}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living wirbelwind.mdl volume "hole_tur" added
+{Volume "hole_tur"
+	{Polyhedron "hole_tur.vol"}
+	{Bone "turret"}
+	{Position 0.0	0.0	0.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living wirbelwind.mdl volume "inturret" added
+{Volume "inturret"
+	{Cylinder 14.0 10.0}
+	{Bone "turret"}
+	{Position 0.0	0.0	2.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living wirbelwind.mdl volume "highlights_mto" added
+{Volume "highlights_mto"
+	{Box 24.0 36.0 20.0}
+	{Bone "engine"}
+	{Position 2.0	0.0	-12.8}
+}

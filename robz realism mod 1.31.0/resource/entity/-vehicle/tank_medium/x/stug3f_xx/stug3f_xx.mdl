@@ -208,21 +208,25 @@
 		}
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living stug3f.mdl volume "body2" replaces the wreck volume of that name; .vol body2.vol copied as body2_live.vol
 {Volume "body2"
-	{Polyhedron "body2.vol"}
+	{Polyhedron "body2_live.vol"}
 	{Bone "body"}
 	{Position 8.63911	-0.00958487	5.91116}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living stug3f.mdl volume "body3" replaces the wreck volume of that name
 {Volume "body3"
 	{Polyhedron "body3.vol"}
 	{Bone "body"}
 	{Position -33.0212	0.0342901	5.95743}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living stug3f.mdl volume "body" replaces the wreck volume of that name; .vol body.vol copied as body_live.vol
 {Volume "body"
-	{Polyhedron "body.vol"}
+	{Polyhedron "body_live.vol"}
 	{Bone "body"}
 	{Position -1.55537	-0.0349592	-12.596}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living stug3f.mdl volume "gun" replaces the wreck volume of that name
 {Volume "gun"
 	{Polyhedron "gun.vol"}
 	{Bone "gun"}
@@ -233,6 +237,7 @@
 		13.6773	0.0435567	-0.0109921
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living stug3f.mdl volume "gunrot" replaces the wreck volume of that name
 {Volume "gunrot"
 	{Cylinder 2.87884 12.5}
 	{Bone "gun_rot"}
@@ -243,6 +248,7 @@
 		21.1141	0.0194683	-0.0284119
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living stug3f.mdl volume "mantlet" replaces the wreck volume of that name
 {Volume "mantlet"
 	{Polyhedron "mantlet.vol"}
 	{Bone "gun_rot"}
@@ -274,24 +280,37 @@
 		-4.34182	-1.1078	-1.18104
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living stug3f.mdl volume "trackleft" replaces the wreck volume of that name
 {Volume "trackleft"
-	{Box 101.107 22 8.7601}
+	{Box 101.107 22.9442 8.7601}
 	{Bone "wheelsl"}
 	{Matrix34
 		-1	0	0
 		0	0	1
 		0	1	0
-		-3.00631	3.79628	4.4626
+		-3.00631	3.79628	4.10845
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living stug3f.mdl volume "trackright" replaces the wreck volume of that name
 {Volume "trackright"
-	{Box 101.107 22 8.7601}
+	{Box 101.107 22.9442 8.7601}
 	{Bone "wheelsr"}
 	{Matrix34
 		-1	0	0
 		0	0	1
 		0	1	0
-		-4.82719	-3.86212	4.4626
+		-4.82719	-3.86212	4.10845
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living stug3f.mdl volume "engine" added
+{Volume "engine"
+	{Box 21.3959 12.9158 20.2217}
+	{Bone "engine"}
+	{Matrix34
+		-1	0	0
+		0	0	1
+		0	1	0
+		1.76604	-0.14613	-1.85008
 	}
 }
 

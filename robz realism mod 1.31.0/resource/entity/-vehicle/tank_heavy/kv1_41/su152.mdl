@@ -660,6 +660,13 @@
 		50.8547	1.76962	14.5312
 	}
 }
+; 2026-11-30 (owner: "yes begin doing it", armour split wave 18b): new box body4 on bone body, the lower hull between the tracks (form c),
+;   world x -3.30..2.98 m, y -0.92..0.92 m, z 0.40..1.12 m (hull mesh body_su.ply); thickness in su152.def; was: no volume
+{Volume "body4"
+	{Box 125.6 36.8 14.4}
+	{Bone "body"}
+	{Position -1.10849	0	-4.1927}
+}
 {Volume "crew"
 	{Box 29.7938 23.3434 12.0458}
 	{Bone "body"}

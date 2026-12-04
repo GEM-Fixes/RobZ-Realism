@@ -1,0 +1,48 @@
+; TEST COPY of RobZ set/stuff/gun/76mm_f34 (blast test range, canister_v2 2026-11-30, build/canister_v2.js)
+{from "pattern gun"		; "t34_2"
+	{filling "bullet76 rus"}
+	{fireSound "gun/50to76_cal/76mm_l11"}
+	{reloadSound "gun_r01"}
+	{rechargeTime 8}
+	("range_short")
+
+	{range 190 190}
+	("speed_all" speed(680) apcr(950) fg(680) heat(355))
+	("caliber_medium")
+	{projectileDamage 86}
+	("damage_170" at20(86) at100(74) at170(67) at215(57) at250(38) max(190))
+	{parameters "br350b"
+		("damage_170" at20(91) at100(79) at170(67) at215(57) at250(48) max(190))
+	}
+	{parameters "apbc"
+		("damage_170" at20(92) at100(77) at170(73) at215(64) at250(55) max(190))
+	}
+	{parameters "apcr"
+		("damage_170" at20(116) at100(102) at170(92) at215(78) at250(60) max(190))
+	}
+	{parameters "heat"
+		("damage_heat" damage(87) max(190))
+	}
+	{parameters "fg"
+		{range 180 180}
+	}
+	{parameters "canister"	; Soviet Shch-350, 76 mm (549 lead balls), design C: the shell is a real bullet, its tail spawns the ring carrier (canister build 2026-11-29)
+		("scale_canister" real_m(300))	; range 95 m = 45 + 300 / 6 (range_scale group canister; real effective range 300 m) 2026-11-29
+		{speed 5}	; TEST canister_v9 2026-11-30 (owner: "hard stop them at 1.5x range."): the shell crawls. The carriers are born where the shell is when its tail first runs; in the game that was up to 165 m out with the shell at 150 m/s, so the pattern, made to end at 1.5 x range, ended far past it. At 5 m/s the same wait puts them at most about 5 m out. Was 150 | TEST canister_v2 2026-11-30 (owner: "a bit inconsistent even into a group and long range. Also needs to keep going passed max range"): the carriers start where the shell is on the first step of its tail, up to one step of shell flight past the muzzle (34 m at 680 m/s in multiplayer, 7.5 m at 150) [I]. Was 680 | = this gun's HE speed: rule v = v_HE x (m_HE / m_canister)^0.25, masses near equal, so the canister leaves at the HE speed (owner 30.1 / 30.2 "do some more research online, general ballistics works"; notes/robz-canister-speed-research.md sec 3-4); was 550 assumed; range stays 95, no own gravity 2026-11-29
+		{gravity 0.001667}	; TEST canister_v9 2026-11-30 (owner: "hard stop them at 1.5x range."): 1.5 x (5 / 150) squared, the same flight line at the lower speed. Was 1.5 from the range macro of the gun
+		{healthDamage 0}	; canister_v2 2026-11-30 (owner: "The actual bullet should not be killing stuff"): the shell itself harms nobody, the rings do all the killing. Was 500 (the man the shell itself strikes dies 2026-11-29)
+		{projectileDamage 3}	; pierce at the muzzle, mm (study 9.3) 2026-11-29
+		{projectileDamageTable {0 3} {16 2} {32 1}}	; study 9.3 real 0 / 50 / 100 m x k 0.3167 (game m per real m) 2026-11-29
+		{bullet_view "canister_shot" {tail "canister_tail_76" "root"}}	; TEST canister_v2 2026-11-30 (owner: "the fx of the shell is there for caniser, which it needs to not be, the actual skeleton of the dummy canister boxes need to look like a giant array of bullets"): the flying shell has no model (entity canister_shot); was howitzer_shell |	; the tail fx emits canister_carrier_76 2026-11-29 | 2026-11-30 (owner: "the zones are not working"): tail bone "root", was "basis". The shell model has no bone basis, so the engine left the tail off and no carrier was made (eEntityAPI.cpp:177-180)
+	}
+	("accuracy_medium_10m_he")
+	{parameters "shrapnel"	; Sh-354, fixed time fuze: bursts at 89.17 m game, zone ends at 180 m = HE range 180 - nothing raised (shrapnel build 2026-11-29).
+		{range 180 180}	; = this gun's HE {parameters "fg"} range: no range raised 2026-11-29
+		{speed 680}	; = this gun's HE speed 2026-11-29
+		{gravity 1.5}	; = this gun's HE gravity (range_short); was 10, a shrapnel build error fixed 2026-11-29 (KT-28 follow-up); the carrier keeps this arc
+		{healthDamage 500}	; the man the head itself strikes dies, as the canister round 2026-11-29
+		{projectileDamage 3}	; head pierce, mm: the 76 mm canister ball pierce (owner S8 "use the penetration you made for the canister balls") 2026-11-29
+		{projectileDamageTable {0 3} {16 2} {32 1}}	; as the 76 mm canister block (study 9.3 real 0 / 50 / 100 m x k) 2026-11-29
+		{bullet_view "howitzer_shell" {tail "shrapnel_tail_76" "root"}}	; the tail fx emits shrapnel_carrier_76 2026-11-29 | 2026-11-30 (owner: "the zones are not working"): tail bone "root", was "basis". The shell model has no bone basis, so the engine left the tail off and no carrier was made (eEntityAPI.cpp:177-180)
+	}
+}

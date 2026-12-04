@@ -7,8 +7,61 @@
 	{targetClass "light_tank"}
 	{patherId "tank.light"}
 
-	("armor_light" turret(15) body(13 10 10 6))
-	("armor_engine"  t(5 10 10 6))
+	("armor_light" turret(15) body(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split): body area 0 so the own plates below are read (eGameEntityArmor.cpp:135); the .vol slots are rotated (front = roof); was body(13 10 10 6)
+	("armor_engine"  t(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split): engine area 0, own plates below; was t(5 10 10 6)
+	{volume "mantlet"	{thickness 14}}	; 2026-12-03 (owner: "get all the entities done"): mantlet = machine gun mount in the superstructure front (bone gun_rot), 14 = [W] War Thunder wiki L3/33 CC superstructure front, the plate it sits in (same source as the hull figures here); was 0, no figure
+	{volume "mantlet1"	{thickness 14}}	; 2026-12-03 (owner: "get all the entities done"): mantlet1 = machine gun mount in the superstructure front (bone gun_rot), 14 = [W] War Thunder wiki L3/33 CC superstructure front, the plate it sits in (same source as the hull figures here); was 0, no figure
+	; 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): [W] War Thunder wiki L3/33 CC (hull 14/14/8, superstructure 14/14/14; L3/33 version, same hull family): fronts 13 -> 14, rear plates 10 -> 8; sides kept 10 ([W] 14 is 40 percent above, listed); roofs and belly 6 have no [W] figure; MG mantlets read 0, no [W] figure
+	{volume "body"	; 2026-11-30 (owner: "yes begin doing it", armour split): nose volume; own plates (class body area 0)
+		{thickness 10	; 2026-11-30 (owner: "yes begin doing it", armour split): base; [class] side 10 (class side)
+			{front	6}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] roof 6 (class top); slot also holds the inner face toward body3; was read 13
+			{rear	10}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] side 10 (class side); was read 10
+			{left	10}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] rear plate 10 (class rear), slot left faces back; was read 10
+			{right	14}	; 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): nose 14 [W] War Thunder wiki L3/33 CC (hull 14/14/8, superstructure 14/14/14; L3/33 version, same hull family); was read 13; first pass: 2026-11-30 (owner: "yes begin doing it", armour split): [class] nose plate 13 (class front); was read 10
+			{top	6}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] belly 6 (class top); slot also holds the lower nose (13), one slot; was read 6
+			{bottom	10}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] side 10 (class side); was read 6
+		}
+	}
+	{volume "body1"	; 2026-11-30 (owner: "yes begin doing it", armour split): glacis volume; own plates
+		{thickness 10	; 2026-11-30 (owner: "yes begin doing it", armour split): base; [class] side 10 (class side)
+			{front	10}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] side 10 (class side); was read 13
+			{rear	10}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] side sliver 10; was read 10
+			{left	10}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] side 10 (class side); was read 10
+			{right	14}	; 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): glacis 14 [W] War Thunder wiki L3/33 CC (hull 14/14/8, superstructure 14/14/14; L3/33 version, same hull family); was read 13; first pass: 2026-11-30 (owner: "yes begin doing it", armour split): [class] glacis 13 (class front), slot right faces up and forward; was read 10
+			{top	10}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] side 10 (class side); was read 6
+			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split): inner face (rests on body3, faces body2); slot also holds a 0.06 m2 side sliver over the track; was read 6
+		}
+	}
+	{volume "body2"	; 2026-11-30 (owner: "yes begin doing it", armour split): superstructure; own plates
+		{thickness 10	; 2026-11-30 (owner: "yes begin doing it", armour split): base; [class] side 10 (class side)
+			{front	6}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] roof 6 (class top), slot front faces up; was read 13
+			{rear	10}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] side 10 (class side); was read 10
+			{left	8}	; 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): superstructure rear 8 [W] War Thunder wiki L3/33 CC (hull 14/14/8, superstructure 14/14/14; L3/33 version, same hull family); was read 10; first pass: 2026-11-30 (owner: "yes begin doing it", armour split): [class] rear plate 10 (class rear), slot left faces back; was read 10
+			{right	14}	; 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): superstructure front 14 [W] War Thunder wiki L3/33 CC (hull 14/14/8, superstructure 14/14/14; L3/33 version, same hull family); was read 13; first pass: 2026-11-30 (owner: "yes begin doing it", armour split): [class] front plate 13 (class front), slot right faces forward; was read 10
+			{top	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split): inner face (joint inside the hull); was read 6
+			{bottom	10}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] side 10 (class side); was read 6
+		}
+	}
+	{volume "body3"	; 2026-11-30 (owner: "yes begin doing it", armour split): lower hull; own plates
+		{thickness 10	; 2026-11-30 (owner: "yes begin doing it", armour split): base; [class] side 10 (class side)
+			{front	6}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] roof and engine deck 6 (class top); was read 13
+			{rear	10}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] side 10 (class side); was read 10
+			{left	8}	; 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): hull rear 8 [W] War Thunder wiki L3/33 CC (hull 14/14/8, superstructure 14/14/14; L3/33 version, same hull family); was read 10; first pass: 2026-11-30 (owner: "yes begin doing it", armour split): [class] rear plate 10 (class rear), slot left faces back; was read 10
+			{right	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split): inner face (faces the nose volume body); was read 10
+			{top	6}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] belly 6 (class top), slot top faces down; was read 6
+			{bottom	10}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] side 10 (class side); was read 6
+		}
+	}
+	{volume "engine"	; 2026-11-30 (owner: "yes begin doing it", armour split): engine; own plates (armor_engine area 0)
+		{thickness 10	; 2026-11-30 (owner: "yes begin doing it", armour split): base; [class] side 10 (class side)
+			{front	6}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] engine deck and floor 6 (class body top); slot front holds both; was read 5
+			{rear	10}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] side 10 (class engine side); was read 10
+			{left	8}	; 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): engine rear plate 8 [W] War Thunder wiki L3/33 CC (hull 14/14/8, superstructure 14/14/14; L3/33 version, same hull family); was read 10; first pass: 2026-11-30 (owner: "yes begin doing it", armour split): [class] rear plate 10 (class engine rear); was read 10
+			{right	10}	; 2026-11-30 (owner: "yes begin doing it", armour split): firewall inside the hull, engine convention kept (armor_engine side 10); was read 10
+			{top	6}	; 2026-11-30 (owner: "yes begin doing it", armour split): no face; was read 6
+			{bottom	10}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] side 10 (class engine side); was 6 from the top figure; was read 6
+		}
+	}
 
 	("crew_2_human_inside_left")
 

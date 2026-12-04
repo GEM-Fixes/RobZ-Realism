@@ -229,8 +229,9 @@
 		}
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living pz4d.mdl volume "body1" replaces the wreck volume of that name; .vol body1.vol copied as body1_live.vol
 {Volume "body1"
-	{Polyhedron "body1.vol"}
+	{Polyhedron "body1_live.vol"}
 	{Bone "body"}
 	{Matrix34
 		1	0	0
@@ -239,6 +240,7 @@
 		-6.92276	0	-11.9721
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living pz4d.mdl volume "body2" replaces the wreck volume of that name
 {Volume "body2"
 	{Polyhedron "body2.vol"}
 	{Bone "body"}
@@ -249,6 +251,7 @@
 		-6.92276	0	7.77097
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living pz4d.mdl volume "gun" replaces the wreck volume of that name
 {Volume "gun"
 	{Cylinder 1.89253 25}
 	{Bone "gun"}
@@ -259,14 +262,15 @@
 		-25	0	0
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living pz4d.mdl volume "mantled" replaces the wreck volume of that name; .vol mantled.vol copied as mantled_live.vol
 {Volume "mantled"
-	{Polyhedron "mantled.vol"}
+	{Polyhedron "mantled_live.vol"}
 	{Bone "gun_rot"}
 	{Matrix34
 		0	0	-1
 		0	1	0
 		1	0	0
-		3.79277	0.134197	0.0407334
+		3.79277	0.134201	0.0407333
 	}
 }
 {Volume "part1"
@@ -289,6 +293,7 @@
 		0.0528183	-2.77111	-0.149125
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living pz4d.mdl volume "trackleft" replaces the wreck volume of that name
 {Volume "trackleft"
 	{Box 7.67162 23.5773 110.929}
 	{Bone "wheelsl"}
@@ -299,6 +304,7 @@
 		0.776798	6.15335	3.889
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living pz4d.mdl volume "trackright" replaces the wreck volume of that name
 {Volume "trackright"
 	{Box 7.67162 23.5773 110.929}
 	{Bone "wheelsr"}
@@ -309,13 +315,25 @@
 		0.776794	6.15335	-3.78244
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living pz4d.mdl volume "turret" replaces the wreck volume of that name; .vol turret.vol copied as turret_live.vol
 {Volume "turret"
-	{Polyhedron "turret.vol"}
+	{Polyhedron "turret_live.vol"}
 	{Bone "turret"}
 	{Matrix34
 		1	0	0
 		0	0	1
 		0	-1	0
 		-1.48211	-0.0259999	5.93373
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living pz4d.mdl volume "engine" added
+{Volume "engine"
+	{Box 20.6883 13.411 26.0232}
+	{Bone "engine"}
+	{Matrix34
+		1	0	0
+		0	0	1
+		0	-1	0
+		-2.17156	0	-12.2688
 	}
 }

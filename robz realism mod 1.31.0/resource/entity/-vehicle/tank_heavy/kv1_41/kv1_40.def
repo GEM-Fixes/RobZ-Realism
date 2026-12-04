@@ -8,33 +8,188 @@
 	{tag "diesel_exhaust"}
 
 	("vol_body_part" name(body1))
+	{volume "body1"
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): body1, superstructure band (driver plate, roof); [G] kv1_40.ext:30, :71
+		{thickness 75
+			; cast: nominal 100 mm x 0.9403 (Gates of Hell cast-steel formula at a 75 mm shell, CastSteel 0.8 hull_armor3 kv1_40.ext:71, applique 25 + upper plate 75; owner 2026-11-29 "As recommended") = 94
+			{front	94}	; driver plate 75 + 25 applique, was 75
+			{rear	0.1}	; inner wall against the engine volume, was 70
+			{top	40}	; hull roof 40 [G] body2, was 30
+			{bottom	0.1}	; inner face over body2, was 30
+			{left	75}	; upper hull side 75, was 75
+			{right	75}	; upper hull side 75, was 75
+		}
+	}
 	{Volume "body2"
 		{tags "body2"}
 		{component "body"}
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): body2, middle band (glacis, rear band); [G] kv1_40.ext:57
+		{thickness 75
+			; cast: nominal 65 mm x 0.8443 (Gates of Hell cast-steel formula at a 75 mm shell, CastSteel 0.76 hull_armor1 kv1_40.ext:57, applique 25 + glacis 40; owner 2026-11-29 "As recommended") = 54.9
+			{front	54.9}	; glacis 40 + 25 applique (the near-flat plate ahead of the driver plate), was 75
+			{rear	70}	; rear plate 70 [G] engine1 rear (which band is 70 and which 52 is [I]), was 70
+			{top	0.1}	; inner face under body1 / engine, was 30
+			{bottom	0.1}	; inner face over body3, was 30
+			{left	75}	; hull side 75, was 75
+			{right	75}	; hull side 75, was 75
+		}
 	}
 	{Volume "body3"
 		{tags "body3"}
 		{component "body"}
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): body3, lower hull; [G] kv1_40.ext:20, :65
+		{thickness 75
+			; cast: nominal 100 mm x 0.9403 (Gates of Hell cast-steel formula at a 75 mm shell, CastSteel 0.8 hull_armor2 kv1_40.ext:65, applique 25 + lower plate 75; owner 2026-11-29 "As recommended") = 94
+			{front	94}	; lower front plate 75 + 25 applique, was 75
+			{rear	70}	; lower rear plate 70 [G] engine1, was 70
+			{top	0.1}	; inner face under body2, was 30
+			{bottom	40}	; belly 40 [G] body1 (rear belly 30 shares the slot), was 30
+			{left	75}	; lower hull side 75, was 75
+			{right	75}	; lower hull side 75, was 75
+		}
 	}
 	("vol_turret_part" name(turret1))
+	{volume "turret1"
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret1, welded turret; [G] kv1_40.ext:86 (turret1 75, top 40, bottom 40)
+		{thickness 75
+			{front	75}	; turret front 75, was 75
+			{rear	75}	; turret rear 75 (turret6 90 not placed: no RobZ volume known for it), was 75
+			{top	40}	; turret roof 40, was 35
+			{bottom	40}	; turret floor 40, was 35
+			{left	75}	; turret side 75, was 75
+			{right	75}	; turret side 75, was 75
+		}
+	}
 	("vol_turret_part" name(turret2))
+	{volume "turret2"
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret2, cast gun mount around the mantlet; [G] kv1_40.ext:100 (turret4 / turret5 75, CastSteel 0.8063)
+		{thickness 68
+			; cast: nominal 75 mm x 0.9066 (Gates of Hell cast-steel formula at a 75 mm shell, CastSteel 0.8063; owner 2026-11-29 "As recommended") = 68
+			{front	68}	; gun mount 75 cast, was 75
+			{rear	0.1}	; inner face inside turret1, was 75
+			{top	68}	; gun mount (no face), was 35
+			{bottom	68}	; gun mount (no face), was 35
+			{left	68}	; gun mount side 75 cast, was 75
+			{right	68}	; gun mount side 75 cast, was 75
+		}
+	}
 
 	{Volume "engine"
 		{tags "engine"}
 		{component "engine"}
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine, engine compartment top; [G] kv1_40.ext:48
+		{thickness 75
+			{front	0.1}	; inner wall against body1, was 40
+			{rear	52}	; upper rear plate 52 [G] engine2 rear, was 60
+			{top	30}	; engine deck 30 [G] engine2 top, was 40
+			{bottom	0.1}	; inner face over body2, was 40
+			{left	75}	; hull side 75, was 75
+			{right	75}	; hull side 75, was 75
+		}
 	}
 
-	("armor_heavy" turret(75 75 75 35) body(75 75 70 30) body2(40 75 70 30) body3(75 75 70 30))
+	{volume "mantlet"
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet (mantlet_40.vol: the front faces carry the right tag, the inner face the left tag); [G] kv1_40.ext:111 (barrel1 75, CastSteel); layered: in front of turret2
+		{thickness 0.1
+			{front	68}	; mantlet top face 75 cast, was 120
+			{rear	68}	; mantlet side 75 cast, was 120
+			{top	68}	; mantlet bottom face 75 cast, was 120
+			{bottom	68}	; mantlet side 75 cast, was 120
+			{left	0.1}	; inner face inside turret2, was 120
+			; cast: nominal 75 mm x 0.9066 (Gates of Hell cast-steel formula at a 75 mm shell, CastSteel 0.8063; owner 2026-11-29 "As recommended") = 68
+			{right	68}	; mantlet front faces 75 cast, was 120
+		}
+	}
+	{volume "shieldl10"
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): shieldl10, turret screen 30 [G] kv1_40e.ext:10-15, :102-119 (spaced: own volume)
+		{thickness 30
+			{front	30}	; turret screen 30 [G] kv1_40e.ext:10-15, :102-119 (spaced: own volume), was 25
+			{rear	30}	; turret screen 30 [G] kv1_40e.ext:10-15, :102-119 (spaced: own volume), was 25
+			{top	30}	; turret screen 30 [G] kv1_40e.ext:10-15, :102-119 (spaced: own volume), was 25
+			{bottom	30}	; turret screen 30 [G] kv1_40e.ext:10-15, :102-119 (spaced: own volume), was 25
+			{left	30}	; turret screen 30 [G] kv1_40e.ext:10-15, :102-119 (spaced: own volume), was 25
+			{right	30}	; turret screen 30 [G] kv1_40e.ext:10-15, :102-119 (spaced: own volume), was 25
+		}
+	}
+	{volume "shieldr10"
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): shieldr10, turret screen 30 [G] kv1_40e.ext:10-15, :102-119 (spaced: own volume)
+		{thickness 30
+			{front	30}	; turret screen 30 [G] kv1_40e.ext:10-15, :102-119 (spaced: own volume), was 25
+			{rear	30}	; turret screen 30 [G] kv1_40e.ext:10-15, :102-119 (spaced: own volume), was 25
+			{top	30}	; turret screen 30 [G] kv1_40e.ext:10-15, :102-119 (spaced: own volume), was 25
+			{bottom	30}	; turret screen 30 [G] kv1_40e.ext:10-15, :102-119 (spaced: own volume), was 25
+			{left	30}	; turret screen 30 [G] kv1_40e.ext:10-15, :102-119 (spaced: own volume), was 25
+			{right	30}	; turret screen 30 [G] kv1_40e.ext:10-15, :102-119 (spaced: own volume), was 25
+		}
+	}
+	{volume "shieldl1"
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): shieldl1, hull side screen 25 [G] kv1_40e.ext:16-26, :120-147
+		{thickness 25
+			{front	25}	; hull side screen 25 [G] kv1_40e.ext:16-26, :120-147, was 25
+			{rear	25}	; hull side screen 25 [G] kv1_40e.ext:16-26, :120-147, was 25
+			{top	25}	; hull side screen 25 [G] kv1_40e.ext:16-26, :120-147, was 25
+			{bottom	25}	; hull side screen 25 [G] kv1_40e.ext:16-26, :120-147, was 25
+			{left	25}	; hull side screen 25 [G] kv1_40e.ext:16-26, :120-147, was 25
+			{right	25}	; hull side screen 25 [G] kv1_40e.ext:16-26, :120-147, was 25
+		}
+	}
+	{volume "shieldl2"
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): shieldl2, hull side screen 25 [G] kv1_40e.ext:16-26, :120-147
+		{thickness 25
+			{front	25}	; hull side screen 25 [G] kv1_40e.ext:16-26, :120-147, was 25
+			{rear	25}	; hull side screen 25 [G] kv1_40e.ext:16-26, :120-147, was 25
+			{top	25}	; hull side screen 25 [G] kv1_40e.ext:16-26, :120-147, was 25
+			{bottom	25}	; hull side screen 25 [G] kv1_40e.ext:16-26, :120-147, was 25
+			{left	25}	; hull side screen 25 [G] kv1_40e.ext:16-26, :120-147, was 25
+			{right	25}	; hull side screen 25 [G] kv1_40e.ext:16-26, :120-147, was 25
+		}
+	}
+	{volume "shieldr1"
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): shieldr1, hull side screen 25 [G] kv1_40e.ext:16-26, :120-147
+		{thickness 25
+			{front	25}	; hull side screen 25 [G] kv1_40e.ext:16-26, :120-147, was 25
+			{rear	25}	; hull side screen 25 [G] kv1_40e.ext:16-26, :120-147, was 25
+			{top	25}	; hull side screen 25 [G] kv1_40e.ext:16-26, :120-147, was 25
+			{bottom	25}	; hull side screen 25 [G] kv1_40e.ext:16-26, :120-147, was 25
+			{left	25}	; hull side screen 25 [G] kv1_40e.ext:16-26, :120-147, was 25
+			{right	25}	; hull side screen 25 [G] kv1_40e.ext:16-26, :120-147, was 25
+		}
+	}
+	{volume "shieldr2"
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): shieldr2, hull side screen 25 [G] kv1_40e.ext:16-26, :120-147
+		{thickness 25
+			{front	25}	; hull side screen 25 [G] kv1_40e.ext:16-26, :120-147, was 25
+			{rear	25}	; hull side screen 25 [G] kv1_40e.ext:16-26, :120-147, was 25
+			{top	25}	; hull side screen 25 [G] kv1_40e.ext:16-26, :120-147, was 25
+			{bottom	25}	; hull side screen 25 [G] kv1_40e.ext:16-26, :120-147, was 25
+			{left	25}	; hull side screen 25 [G] kv1_40e.ext:16-26, :120-147, was 25
+			{right	25}	; hull side screen 25 [G] kv1_40e.ext:16-26, :120-147, was 25
+		}
+	}
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): macro areas set to 0 so the own slots of the body and turret volumes show (area 0 = own slot,
+	;   eGameEntityArmor.cpp:135-137); was turret(75 75 75 35) body(75 75 70 30) body2(40 75 70 30) body3(75 75 70 30)
+	("armor_heavy" turret(0 0 0 0) body(0 0 0 0) body2(0 0 0 0) body3(0 0 0 0))
 	; 2026-11-29 (owner: "yes", per-unit track figure; "5.2 change to gates", "Assume goh is right"): tracks 20, [G] kv1_40.ext:10 (kv1_40e.ext:28 also 20); was 30
 	;   (class macro armor_heavy, properties/tank_unarmed.ext). The own slot of trackleft / trackright is hidden while the
 	;   area is non-zero (eGameEntityArmor.cpp:135-137), so the "track" area is named again here: same-name settings merge
 	;   and the later {thickness} wins (eGameEntityArmor.cpp:316-329, :433-448); patterns, durability, threshold stay.
 	{armor {setting "track" {thickness 20}}}
-	("armor_engine"  t(40 75 60 40))
-	("armor_mantlet" t(120))
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): gun barrel 25, [G] kv1_40.ext:11; was 30 (class macro armor_heavy). Named again as the
+	;   track area above: same-name settings merge and the later {thickness} wins
+	{armor {setting "gun" {thickness 25}}}
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine area 0 so the engine volume (deck, upper rear) shows its own slots; was t(40 75 60 40)
+	("armor_engine"  t(0 0 0 0))
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet area 0 so its own slots show; was t(120)
+	("armor_mantlet" t(0))
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): the mantlet has a plate behind it (turret2 gun mount 68.0), so it is part of the gun
+	;   (owner 2026-11-29: "use layered plates and move the mantlet to gun group , remove it from the spalling"): the tag
+	;   "mantlet_gun" takes it out of the spall rows and the turret hit rows; "-turret" drops the turret tag set by
+	;   armor_mantlet; was: counted as turret
+	{volume "mantlet" {tags "-turret mantlet_gun"}}
 	("rus_2-5x_sight")
 
-	("shield" args 25)
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): shield area 0 so the screens show their own figures (turret 30, hull 25, kv1_40e.ext); was 25
+	("shield" args 0)
 
 	{extender "shield"
 		(mod "mp"

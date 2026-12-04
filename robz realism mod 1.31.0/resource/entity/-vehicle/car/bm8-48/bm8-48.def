@@ -7,6 +7,12 @@
 	{targetSelector "cannon_rocket"}
 
 	("armor_medium" args 1.0)
+	{armor ; 2026-12-03 (owner 86.6: "give accurate numbers where possible and ask about unknowns") soft parts per def from Gates of Hell; merges with the car.ext settings of the same name, car.ext untouched
+		{setting "body" {thickness 2.5}} ; 2026-12-03 (owner 86.6: "give accurate numbers where possible and ask about unknowns") body, bed and cab sheet 2.5 [G] zis6_bm8_48.def car_thickness body 2.5, was 4 (car.ext area body*)
+		{setting "cabin" {thickness 2.5}} ; 2026-12-03 (owner 86.6: "give accurate numbers where possible and ask about unknowns") cab sheet 2.5 [G] zis6_bm8_48.def car_thickness (GoH cab is part of body), was 1.5 (car.ext area cabin*)
+		{setting "engine" {thickness 1.5}} ; 2026-12-03 (owner 86.6: "give accurate numbers where possible and ask about unknowns") bonnet and engine 1.5 [G] zis6_bm8_48.def car_thickness engine 1.5, was 6 (car.ext area engine*)
+		{setting "wheel" {thickness 0.5}} ; 2026-12-03 (owner 86.6: "give accurate numbers where possible and ask about unknowns"; 86.1 tyres) pneumatic tyre 0.5 [G] zis6_bm8_48.def wheel macro (vehicle.ext 0.5), was 2 (car.ext area wheel*)
+	}
 
 	("crew_2_human")
 	("board_animation" place(driver) board_begin(board_big-midcar_driver) board_end(seat_driver_car) base(doorleft))
@@ -51,23 +57,24 @@
 		{RepairTime 12}
 	}
 	{volume "cabin"
-		{thickness 6}
+		;{thickness 6}	; 2026-12-03 armour check ("get all the entities done, dont stop"): own 6 hidden by the area cabin figure 2.5 of this def, which is what the volume reads (said once there); was 6
 	}
 	{component "engine"
 		{RepairTime 12}
 	}
 	{volume "engine"
-		{thickness 6}
+		;{thickness 6}	; 2026-12-03 armour check ("get all the entities done, dont stop"): own 6 hidden by the area engine figure 1.5 of this def, which is what the volume reads (said once there); was 6
 	}
-	{Volume "fuel"
-		{thickness 1}
-	}
-	("vol_body_plate" name(body) mm(7))
-	("vol_body_plate" name(body2) mm(10))
+	; 2026-12-03 armour check ("get all the entities done, dont stop"): dead lines below, the model has no volume "fuel"; was thickness 1
+;	{Volume "fuel"
+;		{thickness 1}
+;	}
+	("vol_body_part" name(body))	; 2026-12-03 armour check ("get all the entities done, dont stop"): own mm(7) hidden by the area body figure 2.5 of this def, which is what the volume reads (said once there); was "vol_body_plate" mm(7)
+	("vol_body_part" name(body2))	; 2026-12-03 armour check ("get all the entities done, dont stop"): own mm(10) hidden by the area body figure 2.5 of this def, which is what the volume reads (said once there); was "vol_body_plate" mm(10)
 	{Volume "gun2"
 		{tags "gun"}
 		{component "gun"}
-		{thickness 10}
+		{thickness 2} ; 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right") launch rails 2 [G] zis6_bm8_48.def gun thickness(2), was 10
 	}
 	{Volume "gun_rot"
 		{tags "gun"}
@@ -77,12 +84,12 @@
 	{Volume "gun"
 		{tags "gun"}
 		{component "gun"}
-		{thickness 10}
+		{thickness 2} ; 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right") launch rails 2 [G] zis6_bm8_48.def gun thickness(2), was 10
 	}
 	{Volume "turret"
 		{tags "turret"}
 		{component "turret"}
-		{thickness 10}
+		{thickness 2} ; 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right") launcher frame 2 [G] family bm13_studebaker.def / bm31_12.def turret 2, was 10
 	}
 	{Extension "bm8-48.mdl"}
 	{bone "turret"

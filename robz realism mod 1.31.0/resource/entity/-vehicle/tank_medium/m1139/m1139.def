@@ -9,7 +9,39 @@
 	("vol_body_part" name(Body1))
 	("vol_body_part" name(Body2))
 
-	("armor_medium" turret(30 14 14 7) body(30 14 14 10))
+	("armor_medium" turret(0 0 14 7) body(30 14 8 0))	; 2026-11-30 (owner: "The war thunder is only a backup", historical check): body rear 14 -> 8 [H1] Wikipedia Fiat M11/39 (rear armour 8); hull front 30 confirmed [H] (Wikipedia, Lone Sentry); turret front kept (Wikipedia turret 30 not split by face); first passes: 2026-11-30 (owner: "yes begin doing it", armour split): turret front 0 (the turret.vol front slot is the roof, read 30), body top 0 (superstructure floor inner); was turret(30 14 14 7) body(30 14 14 10) | 2026-11-30 (owner: "do as you think best for the rest of the 78 set"): turret area side 14 -> 0 so the own turret slots are read; turret.vol re-tagged (form b, SIDE bytes only): front wall on the right slot (30), rear walls on the rear slot (area rear 14 [I] kept), side walls and cheeks stay on the left slot (14 [I]); was turret(0 14 14 7)
+	; 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): [W] War Thunder wiki M11/39 (hull 30/14/14, turret 30/14/14): hull 30 / 14 / 14 confirmed; turret walls 14 confirmed, turret front wall reads 14 against [W] 30 (owner decision, needs a turret.vol re-tag); roofs 10 / 7, belly 10 no [W] figure
+	{volume "turret"	; 2026-11-30 (owner: "yes begin doing it", armour split): own roof (turret area front 0); walls keep the area 14, floor 7
+		{thickness 7	; 2026-11-30 (owner: "yes begin doing it", armour split): base; [class] turret roof 7 (class top)
+			{front	6}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] turret roof 7 (class top); slot front is the upper roof (faces up); was read 30 | 2026-11-30 (owner: "do as you think best for the rest of the 78 set"): turret roof 6 [H1] Wikipedia Fiat M11/39 (turret roof 6); was 7
+			; 2026-12-03 (owner: "get all the entities done"): old own turret rear 7 never read: the class area line of this def gives this slot 14 (the area figure is the one with the source); turned into a comment, was a live line
+			;{rear	7}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] turret roof 7 (class top); was read 14
+			{left	14}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] turret roof 7 (class top); was read 14 | 2026-11-30 (owner: "do as you think best for the rest of the 78 set"): turret side walls and cheeks 14 [I] as the hull sides (Wikipedia gives turret armour 30 only; front 30, sides and rear 14 is the coordinator reading); was own 7, read 14 (area turret side)
+			{right	30}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] turret roof 7 (class top); was read 14 | 2026-11-30 (owner: "do as you think best for the rest of the 78 set"): turret front wall 30 [H1] Wikipedia Fiat M11/39 (turret armour 30, read as the front by the coordinator); turret.vol triangles 8 and 9 moved here from the left slot (form b); was own 7, read 14 (area turret side)
+			{top	7}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] turret roof 7 (class top); was read 7
+			{bottom	7}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] turret roof 7 (class top); was read 7
+		}
+	}
+	{volume "body1"	; 2026-11-30 (owner: "yes begin doing it", armour split): lower hull; own plates (body area top 0)
+		{thickness 14	; 2026-11-30 (owner: "yes begin doing it", armour split): base; [class] hull side 14
+			{front	30}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] hull front 30; was read 30
+			{rear	8}	; 2026-11-30 (owner: "The war thunder is only a backup", historical check): hull rear 8 [H1] Wikipedia Fiat M11/39; was read 14; first pass: [class] hull side 14
+			{left	14}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] hull side 14; was read 14
+			{right	14}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] hull side 14; was read 14
+			{top	6}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] belly 10 (class top); box is mirrored, slot top faces down; was read 10 | 2026-11-30 (owner: "do as you think best for the rest of the 78 set"): belly 6 [H1] Wikipedia Fiat M11/39 (roof and floor 6; Lone Sentry repeats it); was 10
+			{bottom	6}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] deck 10 (class top); slot bottom faces up; was read 10 | 2026-11-30 (owner: "do as you think best for the rest of the 78 set"): deck 6 [H1] Wikipedia Fiat M11/39 (roof and floor 6; Lone Sentry repeats it); was 10
+		}
+	}
+	{volume "body2"	; 2026-11-30 (owner: "yes begin doing it", armour split): superstructure; own plates (body area top 0)
+		{thickness 14	; 2026-11-30 (owner: "yes begin doing it", armour split): base; [class] superstructure side 14
+			{front	30}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] superstructure front 30; was read 30
+			{rear	8}	; 2026-11-30 (owner: "The war thunder is only a backup", historical check): superstructure rear 8 [H1] Wikipedia Fiat M11/39; was read 14; first pass: [class] superstructure side 14
+			{left	14}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] superstructure side 14; was read 14
+			{right	14}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] superstructure side 14; was read 14
+			{top	6}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] roof 10 (class top); was read 10 | 2026-11-30 (owner: "do as you think best for the rest of the 78 set"): roof 6 [H1] Wikipedia Fiat M11/39 (roof and floor 6; Lone Sentry repeats it); was 10
+			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split): inner face (joint inside the hull); was read 10
+		}
+	}
 
 	("crew_3_human")
 	{boarder

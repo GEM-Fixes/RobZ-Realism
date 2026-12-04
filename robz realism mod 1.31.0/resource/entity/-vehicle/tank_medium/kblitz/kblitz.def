@@ -5,8 +5,32 @@
 	{props "medium" "turret_rotator" "flak" "turret" "vision_vehicle_high" "muzzle_zenite"}
 	{Extension "kblitz.mdl"}
 
-	("vol_body_part_lower" name(body1))
-	("vol_body_part_lower" name(body2))
+	; 2026-11-30 armour split (owner: "yes begin doing it"; "Assume goh is right"): own plates per hull part, read because the body area below
+	;   is 0 now (eGameEntityArmor.cpp:135). Gates of Hell has no Kugelblitz: the Panzer IV J hull is brought over (owner: "If
+	;   versions are different and the only option in robz then just bring the info over and note it"). Form b on body1.vol
+	;   (E:/arsenal-tmp/wave18/splits/gerlight/apply_vol.js): both walls on the left slot, glacis on the right slot.
+	;   Was ("vol_body_part_lower" name(body1)) and (... name(body2)): every slot from the body area 80 30 30 20.
+	{volume "body1"	; lower hull
+		{tags "body"}
+		{component "body"}
+		{thickness 30	; 2026-11-30 armour split ("yes begin doing it"): hull sides (left slot, both walls), [G] Gates of Hell panzer4j.ext:49; was 30 (body area)
+			{front	80}	; 2026-11-30 armour split ("yes begin doing it"): nose 50 + 30 (one figure), [G] Gates of Hell panzer4j.ext:50; was 80 (area body)
+			{rear	20}	; 2026-11-30 armour split ("yes begin doing it"): lower rear plate, [G] Gates of Hell panzer4j.ext:66 (engine1 rear); was 30 (area body)
+			{right	20}	; 2026-11-30 armour split ("yes begin doing it"): glacis (form b, own slot), [G] Gates of Hell panzer4j.ext:51; was 30 (area body)
+			{top	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner face under body2 and the engine box (not exposed) [I]; was 20 (area body)
+			{bottom	10}	; 2026-11-30 armour split ("yes begin doing it"): belly, [G] Gates of Hell panzer4j.ext:53; was 20 (area body)
+		}
+	}
+	{volume "body2"	; superstructure
+		{tags "body"}
+		{component "body"}
+		{thickness 30	; 2026-11-30 armour split ("yes begin doing it"): superstructure sides, [G] Gates of Hell panzer4j.ext:57; was 30 (body area)
+			{front	80}	; 2026-11-30 armour split ("yes begin doing it"): driver plate 50 + 30 (one figure), [G] Gates of Hell panzer4j.ext:58; was 80 (area body)
+			{rear	10}	; 2026-11-30 armour split ("yes begin doing it"): superstructure rear (firewall to the engine box), [G] Gates of Hell panzer4j.ext:60; was 30 (area body)
+			{top	12}	; 2026-11-30 armour split ("yes begin doing it"): roof, [G] Gates of Hell panzer4j.ext:59; was 20 (area body)
+			{bottom	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner face on body1 (not exposed); was 20 (area body)
+		}
+	}
 	{volume "gun1"
 		{tags "gun"}
 		{component "gun"}
@@ -19,11 +43,20 @@
 		{tags "turret"}
 		{component "turret"}
 	}
-	{volume "turre"
-		{thickness 20}
-	}
+	; 2026-12-03 (owner: "get all the entities done"): misspelt name "turre" (the model kblitz.mdl has "turret"); under the right name this own 20 would still never read, because the class area turret(30) gives every turret slot 30, so the block is turned into a comment and the turret reads 30 as before (no source for the Kugelblitz turret, listed for the owner); was a live block naming no volume
+	;{volume "turre"
+		;{thickness 20}
+	;}
 
-	("armor_medium" turret(30) body(80 30 30 20))
+	; 2026-11-30 armour split (owner: "yes begin doing it"; "Assume goh is right"): body area 0, own plates above; turret 30 kept (no source for the
+	;   Kugelblitz turret found, listed). Was turret(30) body(80 30 30 20).
+	; 2026-12-03 (owner task: "kblitz turret reads class 30 with no source: look it up"): the model is the Flakpanzer IV Kugelblitz (Pz IV hull, twin 3 cm MK 103 in a ball
+	;   turret). Turret armour [H]: ball 20 mm, outer housing around it 30 mm (historyofwar.org Kugelblitz armour table front 30 + 20,
+	;   sides 20 + 20; armedconflicts.com topic 19200: walls 20 mm, outer mantlet 30 mm, Jentz / Doyle Panzer Tracts 12 listed).
+	;   Model: "turret" = the ball (tall, about 1.4 m), "gun_rot" = the wide flat housing ring (about 2 m) [I] by shape. gun_rot gets
+	;   its own area 30 before the class gun area (first matching area wins); was the class gun area 25
+	{armor {setting "gun_rot" {thickness 30} {volumes "gun_rot"}}}
+	("armor_medium" turret(20) body(0 0 0 0))	; was turret(30) body(80 30 30 20) ; 2026-12-03 (owner task: kblitz lookup): turret (ball) 20 [H], see the comment above; was turret(30), no source
 	("armor_engine"  t(30 30 30 20))
 	("shield" args 20)
 

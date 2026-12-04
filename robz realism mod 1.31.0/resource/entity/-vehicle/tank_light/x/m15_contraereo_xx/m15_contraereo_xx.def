@@ -2,25 +2,59 @@
 	{volume "body1"
 		{component "body"}
 		{tags "body"}
-		{thickness 30
-			{front 30}
-			{bottom 6}
+		;{thickness 30
+			;{front 30}
+			;{bottom 6}
+		;}
+		{thickness 25	; 2026-12-03 (owner: "get all the entities done"): own 30 mm was hidden by the living class area; the def now gives the figures the wreck reads there
+			{front 30}	; was 30
+			{top 6}	; was 30
+			{bottom 6}	; was 30
 		}
 	}
 	{volume "body2"
 		{component "body"}
 		{tags "body"}
-		{thickness 30
-			{front 30}
-			{bottom 6}
+		;{thickness 30
+			;{front 30}
+			;{bottom 6}
+		;}
+		{thickness 25	; 2026-12-03 (owner: "get all the entities done"): own 30 mm was hidden by the living class area; the def now gives the figures the wreck reads there
+			{front 30}	; was 30
+			{top 6}	; was 30
+			{bottom 6}	; was 30
 		}
 	}
 	{volume "turret"
-		{thickness 64 0.3
-			{front	30}
-			{rear 	6}
+		;{thickness 64 0.3
+			;{front	30}
+			;{rear 	6}
+		;}
+		{thickness 25	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living m15_contraereo figures (same volume; top,left,right,rear,bottom = the living class area figure); was 30/6/25/25/25/6 (front/top/left/right/rear/bottom)
+			{front 0.1}	; was 30
+			{top 6}	; was 6
+			{bottom 6}	; was 6
 		}
 	}
 	{obstacleId "tank"}
 	{Extension "m15_contraereo_xx.mdl"}
+	{volume "Inventory"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{tags "explosive"}	; living tags of the copied volume, was none
+		{thickness 0.1	; 2026-12-03 (owner: "Copy them"): wreck volume = the living m15_contraereo volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "Crew"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{thickness 1	; 2026-12-03 (owner: "Copy them"): wreck volume = the living m15_contraereo volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "gun"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 25/25/25/25/25/25 before
+		{tags "no_target"}	; living tags of the copied volume, was none
+		{thickness 25	; 2026-12-03 (owner: "Copy them"): wreck volume = the living m15_contraereo volume (same shape), takes what the living reads now; was 25/25/25/25/25/25 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "sticky"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{tags "grenade_fg_target"}	; living tags of the copied volume, was none
+		{thickness 0	; 2026-12-03 (owner: "Copy them"): wreck volume = the living m15_contraereo volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
 }

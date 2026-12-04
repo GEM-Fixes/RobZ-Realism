@@ -605,3 +605,226 @@ Historical burst settings for the trace-back distance [I: the common gunnery rul
 shrapnel burst about 50 m (real) short of the target, at a height of about 3 thousandths of the range. Howitzer
 shrapnel bursts with a shorter interval because the fall is steeper. Trace-back d (real) = interval / cos(fall
 angle); in game metres, times k = 0.33 (zone 90.83 game m / 275 real m). Per-round values wait for the build.
+
+## 11. Plan 2: a burst that follows the landing point, flat and lobbed fire (2026-11-30, plan only)
+
+Owner 2026-11-30, after firing the ZiS-3 on the range: "The shrapnel is not setup properly for both artillery and
+indirect. Plan this." Nothing of this section is built.
+
+### 11.1 What is wrong with stage 1 (section 10)
+
+- The burst sits at a fixed 89 m from the gun, whatever the aim. Aim nearer than about 95 m: the carrier meets the
+  ground first and fires nothing (alert robz_shrapnel_carrier_stopped_before_burst, seen in the owner's log). Aim
+  farther: the balls still fall on 91 to 140 m.
+- Lobbed fire: RobZ ranges run up to a 45 degree shot. The carrier leaves along the barrel, and a flying body in
+  this engine has air drag (time constant 2 s) while a shell has none. The carrier falls far short of the shell
+  and its rings land where nobody aimed, or in the sky.
+- So stage 1 is right only for a flat shot at about 95 to 140 m.
+
+### 11.2 Engine facts read for this plan (Claude, in the code) [V code]
+
+| fact                                                                         | cite                               |
+|------------------------------------------------------------------------------|------------------------------------|
+| air drag of a flying body is a fixed 2 s constant, no data key               | eRigidBody.cpp:25-26, CRigidBody   |
+|                                                                              | .cpp:920-941 (ApplyDamping)        |
+| a shell's burst fires its damage effects along the flight, but the effect    | eBullet.cpp:436-457; game/damage   |
+| kinds are blastwave, cumulative, fire, flash: none makes an entity           | (4 effect files)                   |
+| the terrain burst script gets the hit point and the bullet; a spawn there    | eIA_Generic.cpp:284-307            |
+| can face the surface normal or the gun's speed, never the shell's flight     |                                    |
+| a spawn on a bone takes the bone's POSITION too, so "at the hit, facing as   | eEntitySpawn.cpp:153-171           |
+| the barrel" is not possible                                                  |                                    |
+| the shell's tracer is moved onto the true arc and turned along the true      | eBullet.cpp:521-531                |
+| velocity every step; tail views ride it                                      |                                    |
+| a tail entity generator emits again and again while its count is under the   | eParticleGeneratorEntity.cpp:60-65 |
+| total, spaced by its rate, each time from the emit matrix of that moment     | , 128-131                          |
+| spawn ... dir_velocity turns the new entity's X axis along the velocity of   | eIA_Generic.cpp:302-307            |
+| the entity that runs the script                                              |                                    |
+| blastwave ... bone "basis" offset x y z is placed in that bone's frame       | eIA_GameEntity.cpp:323-331         |
+
+So: the shell itself can tell a script where it landed but not from which direction, and a helper that flies
+with the shell from the muzzle drifts off on any long or high arc. What does know the flight line at every step
+is the shell's tail.
+
+### 11.3 The design: probe stream and trace back (one way for every gun and every arc)
+
+1. The shell flies its real arc, as today. It harms only what it strikes itself.
+2. The tail of the shrapnel shell emits one small invisible probe entity per game step, where the shell is, along
+   the shell's flight, at the shell's speed. A probe lives about one and a half steps, then deletes itself. At any
+   moment one or two probes fly beside the shell. Drag does not matter over 0.1 s.
+3. When the shell lands, the probe of that step meets the ground (or the wall, vehicle, gun) with it. Its script
+   (on ground_hit, on contact) spawns a pointer at that point, turned along the probe's velocity: the fall line.
+4. The pointer fires the ball cone at once, as spheres of constant energy (the canister ring codes) strung along
+   its own axis: from the burst point B, d metres back up the fall line, forward through the landing point L and
+   on to the end of the ball zone. Sphere radius = distance from B x tan(cone half-angle).
+5. The spheres ARE the cone. Where they cut the ground is where men die, so the fall angle sorts itself out:
+   - flat shot (2 to 5 degrees): B is 16 m short and under a metre up. A strip that starts a few metres short
+     of L and runs far past it, widening. Spheres past L sit just under the ground and still reach the surface.
+   - lobbed shot (30 to 45 degrees): B is high above and behind. A small ellipse around L; spheres past L are
+     deep underground and reach nobody. This is what a steep shrapnel burst did.
+6. The kill roll is the canister one (human.inc canister_ring / canister_kill): no new handler.
+7. The look: a puff at B (an fx spawned from the pointer with a local offset); the ball cloud of the canister
+   carriers can be thrown from B along the line later.
+
+What goes away: the eight fixed-fuze carriers of stage 1 and their ring lines. What comes: per round family one
+probe, one pointer, one sphere list (generated by a build script from the cone, as canister_v2.js does).
+
+### 11.4 Numbers per round (to set at the build) [I]
+
+- d, burst short of the landing point: 50 m real x 0.33 = 16.5 game m for field guns; shorter for howitzers.
+- cone half-angle 8 degrees; ball zone from B: 275 real m = 90.8 game m (as stage 1).
+- chance along the axis: from the ball count and the cone area at that distance (as the canister pattern),
+  falling with the square of the distance from B.
+- footprint check: flat shot at 2 degrees, B 0.6 m up, strip up to 25 m wide at its far end; 45 degree shot,
+  B 11.7 m up, ellipse about 5 m by 7 m around L. A steep burst is small on purpose (the cone is narrow); if
+  the owner wants more from lobbed shrapnel, d grows for high fall angles by a second, longer sphere list.
+- {range} of the round: the gun's real shrapnel range in the range scale, no longer 180 fixed.
+
+### 11.5 Not known until fired on the range [T]
+
+- P1 the tail generator keeps emitting in flight at one probe per step (a counter print per probe landing).
+- P2 exactly one probe lands per shot, or two (then two bursts: tune the probe life, or halve the chances).
+- P3 the pointer faces along the fall line (a visible marker spawned at B by local offset).
+- P4 a blast at a bone offset sits where the marker is.
+- P5 a blast whose centre is under the ground still reaches men on the surface.
+- P6 single-player step length against the 50 ms multiplayer step (probe life).
+- P7 the probe speed unit (generator speed taken as m/s, as the canister carriers).
+- P8 a shell that strikes a tank, a wall or a tree: burst traced back from there; nothing if the probe is gone.
+The fuze test rounds of 2026-11-29 (trace, steep) cover P3 and P4 in part; they were never fired.
+
+### 11.6 Steps
+
+1. Probe test on the range, sub-mod only: one test round on the ZiS-3 (probe, pointer, marker at B, prints for
+   P1 to P7). The owner fires flat at 40, 100 and 170 m and one lobbed shot. Claude reads the log.
+2. Sphere list from the cone (build script), kill prints by lane row. The owner fires on the 76 mm lane.
+3. On the owner's go: the eight shrapnel rounds of the main mod change over, stage 1 carriers are removed, the
+   round ranges are set, alerts named in robz-script-alerts.md. New pack.
+
+### 11.7 Not in this plan
+
+- Balls against light armour (owner 23.3, the pierce entity): needs two stuff types the game data never used,
+  crash risk; after step 2.
+- A real time fuze set by the range to the target: engine work, entry 16 of robz-as64-engine-ideas.md.
+- Shrapnel for the howitzers that have none today (only the Japanese 105 mm direct mount carries it).
+
+### 11.8 Build record: steps 1 and 2 on the test range (2026-11-30, not run [T])
+
+Owner 2026-11-30: "build the shrapnel plan". Built by build/shrapnel_v2.js of the blast test range sub-mod (run
+after canister_v2.js; safe to run twice). The main mod is not touched. Copied to the game 16:17; the running
+editor has not loaded it (restart asked as 73.1).
+
+What differs from 11.3, and why (engine code read at the build):
+
+- Probe spacing: the tail has {speed 0.4} in its emission area. The engine reads that key x 0.05 and emits one
+  entity per 1 / rate ms (eParticleGenerator.cpp:251-256, eParticleGeneratorEntity.cpp:128-131): one probe per
+  50 ms, in single player too (there the game step follows the frame time).
+- Probe speed: at most 170 m/s, with gravity scaled by (probe speed / shell speed)^2 so the arc stays the same.
+  Ground contact of a body is found after the move (eBodySimulator.cpp:95-150), so a probe at the shell's 680
+  m/s would be found up to 34 m past the landing point; at 170 m/s it is 8.5 m.
+- Probe life covers the arming stretch plus two steps of shell flight (air drag counted): 0.61 s for the ZiS-3
+  round, 0.24 s for the lob round. Two or three probes reach the landing point; never none.
+- Arming: a probe younger than 0.1 s fires nothing. A probe that touches the own gun at the muzzle, or ground
+  right ahead of it, cannot burst on the crew. Shots landing nearer than about 17 m get no burst.
+- The cone is not fired from bone offsets of the pointer (a bone matrix can be stale right after a spawn) but
+  from node entities placed along the pointer's X axis (spawn ... no_position local_offset), one blast each.
+- An own roll handler "shrapnel_ring" in human.inc (11.3 item 6 said none): a man rolls once per burst, so
+  overlapping spheres and a second landed probe do not roll again. Own energy band 0.00005 to 0.0001, under the
+  canister band, so the two never mix. The kill is still "canister_kill".
+
+Numbers:
+
+| item                         | value                                                                        |
+|------------------------------|------------------------------------------------------------------------------|
+| ZiS-3 round                  | shell 680 m/s, gravity 1.5; probe 170 m/s, gravity 0.9197 m/s2, life 0.61 s  |
+| lob test round               | shell 100 m/s, gravity 10; probe 100 m/s, gravity 98.1 m/s2, life 0.24 s     |
+| burst point B                | 16.5 m back up the fall line (50 real m x 0.33)                              |
+| cone                         | half-angle 8 degrees; 29 spheres from 2.0 m to 79.5 m from B, each 1.14 x    |
+|                              | farther than the one before; radius 0.28 m to 11.17 m                        |
+| chance per sphere            | 1 - exp(-260 x 0.5 / cross-section area), in real m, steps of 0.05, at most  |
+|                              | 0.90: 0.90 out to 9.7 m from B, 0.50 at the landing point, 0.25 at 11 m past |
+|                              | it, 0.10 at 25 to 30 m past, 0.05 from 37 m to 63 m past                     |
+| energy code                  | 0.00005 x (1 + p): 0.0000525 to 0.000095                                     |
+
+Files (all in the sub-mod): entity/fx/weapon/shrapnel2_tail_76.def, shrapnel2_tail_lob.def;
+entity/service/robz_test/shrapnel2_probe_76.def, shrapnel2_probe_lob.def, shrapnel2_pointer.def,
+shrapnel2_node.def; set/interaction_entity/robz_shrapnel2.inc (new), entity.set and human.inc (patched);
+set/stuff/gun/76mm_zis3 (shrapnel block: new tail; new block "robz_shr_lob");
+set/stuff/shell/bullet76.rus.robz_shr_lob.ammo; the mission 0.mi (20 lob rounds for the lane ZiS-3).
+
+Test: open items T-66. Limits: L-20, L-21. Alerts and prints: robz-script-alerts.md, last paragraphs.
+
+### 11.9 Build record: 76 mm and 122 mm, direct and indirect (2026-11-30, not run [T])
+
+Owner, 2026-11-30: "Deploy the sharpnel test with the 122 and 76 indirect and direct". On the rounds: "use
+whatever the historical large shrapnel rounds were that we added and or discussed prior". So the 122 mm round
+is the Sh-460 of 4.3 (named as the historical round, test range only) and the Japanese 105 mm shrapnel round
+added at stage 1 is a fifth case. Built by build/shrapnel_v3.js of the blast test range, run after
+shrapnel_v2.js. Full order: post.js, canister_test.js, fuze_test.js, canister_v2.js, lane76.js, shrapnel_v2.js,
+shrapnel_v3.js. The order from canister_v2.js on was run twice; the second run left all 275 files of the
+sub-mod byte for byte the same.
+
+Fix first. The owner fired 11.8: two probe_spawn lines, two probe_not_deleted alerts at 0.91 s, no landing.
+Cause, read in the engine code [V code]:
+- The tail {lifetime} is a timer that calls the probe script effect named "delete"
+  (eParticleGeneratorEntity.cpp:108-112, eInteractionEntity.cpp:81-93, 145-147). The probe script had no
+  {on "delete"}, so the timer did nothing and only the 0.91 s alert deleted the probes.
+- {on ground_hit} is raised only over 2.5 m/s into the ground (eBodySimulator.cpp:470-476). A flat probe
+  grazes in under that, and the grenade simulator cuts its speed to 15 per cent at the first touch
+  (:219-231), so it never came. {on grounded on} is raised at the first touch at any speed (:477-480).
+- Two probes only: the shell flew 50 to 100 ms before it hit something [I].
+Fix, for every probe, the 76 mm flat one included (shared text now in build/shrapnel_lib.js): {on "delete"}
+with a test print robz_shrapnel2_probe_expired; the burst moved to {on grounded on}; a tag robz_shr2_done
+and the alert robz_shrapnel2_probe_second_burst stop a second burst from one probe.
+
+Cases (rows: 5 men across, 3 m apart, facing the gun; distance east of the gun origin):
+
+| case | gun, tag              | mode to fire          | item                        | rows (m)          |
+|------|-----------------------|-----------------------|-----------------------------|-------------------|
+| 76d  | ZiS-3, rb_g_l76b      | gun mode (first)      | bullet76 rus shrapnel       | T-34 lane, 20-185 |
+| 76i  | ZiS-3, rb_g_s3_76i    | arty mode (switch)    | bullet76 rus robz_sh354 art | 120-345 every 25  |
+| 122i | M-30, rb_g_s3_122i    | howitzer mode (first) | bullet122 rus robz_sh460    | 150-375 every 25  |
+| 122d | M-30, rb_g_s3_122d    | direct mode (switch)  | bullet122 rus robz_sh460    | 20-185 every 15   |
+| 105d | Type 91, rb_g_s3_105d | direct mode (switch)  | bullet105 jap shrapnel      | 20-185 every 15   |
+
+Where (game m): 76i gun x -165 y -155, men y -161 to -149; 122i gun x -200 y 70, men y 64 to 76; 122d gun
+x -200 y 20, men y 14 to 26; 105d gun x -150 y -70, men y -76 to -64. Each lane sits in a strip with no other
+units within 4 m; a far sphere (radius up to 14.5 m) can still reach a man of a next lane [I]. Row tags
+rb_s3_<case>_r01 and up; a ball kill prints robz_ring_kill_row with lane, row and distance. Rounds added by
+the start trigger: 30 (76i), 20 each (122i, 122d, 105d); whether the boxes hold them all is [T].
+
+Numbers per case (L-20 per case in the last two columns):
+
+| case | shell m/s | gravity | probe m/s | probe g m/s2 | life s | cone                      | no burst  | found past |
+|------|-----------|---------|-----------|--------------|--------|---------------------------|-----------|------------|
+| 76d  | 680       | 1.5     | 170       | 0.9197       | 0.61   | 260 balls, 8 deg, 29 sph. | < 16.6 m  | 8.5 m      |
+| 76i  | 224.4     | 11.66   | 170       | 65.6477      | 0.28   | 260 balls, 8 deg, 29 sph. | < 16.6 m  | 8.5 m      |
+| 122i | 169.95    | 7.54165 | 169.95    | 73.9836      | 0.24   | 478 balls, 9 deg, 27 sph. | < 16.6 m  | 8.5 m      |
+| 122d | 515       | 4       | 170       | 4.2758       | 0.48   | 478 balls, 9 deg, 27 sph. | < 16.6 m  | 8.5 m      |
+| 105d | 546       | 4       | 170       | 3.804        | 0.50   | 260 balls, 8 deg, 29 sph. | < 16.6 m  | 8.5 m      |
+
+122 mm cone: 478 balls [H1 ww2data, 4.3], ball about 18.3 g (8.75 kg / 478) [I]; half-angle 9 degrees [K];
+zone end 120.45 m from B (365 real m x 0.33) [I]; B 16.5 m back as the 76 mm [I]; spheres 2.0 m to 91.5 m
+from B, radius 0.32 m to 14.48 m; p 0.90 out to 11.7 m from B, 0.70 at the landing point, 0.30 at 12 m past,
+0.10 at 34 to 42 m past, 0.05 from 52 m to 75 m past. 105 mm: the 76 mm cone, as stage 1 did [I].
+
+Files (all in the sub-mod): new entity/fx/weapon/shrapnel2_tail_76i, _122i, _122d, _105.def;
+entity/service/robz_test/shrapnel2_probe_76i, _122i, _122d, _105.def; set/interaction_entity/robz_shrapnel3.inc;
+set/stuff/shell/bullet76.rus.robz_sh354.art.ammo, bullet122.rus.robz_sh460.ammo; gun copies (main-mod file plus
+a test block, rebuilt each run) set/stuff/gun/76mm_zis3_2 (block robz_sh354), 122mm_m30 and 122mm_m30_2 (block
+robz_sh460), 105mm_type91_2 (tail of block shrapnel). Patched: 76mm_zis3 (block robz_sh354 = the flat Sh-354,
+for the arty item fired in gun mode), entity.set, human.inc (row prints only), 0.mi (4 guns, 15 crew, 220 men,
+rounds). Changed by v3 in v2 and its outputs: shrapnel_lib.js split out, robz_shrapnel2.inc probe scripts fixed.
+
+What differs from 11.8 and why:
+- The probe script fixes above (11.8 could not land or expire).
+- Each mode has its own probe numbers, from that mode's speed and gravity: a block's {speed} and {gravity}
+  set the shell arc, and the probe must follow the same arc.
+- A new item for the ZiS-3 arty mode: its filling "bullet76 rus art" cannot take "bullet76 rus shrapnel".
+- The 122 mm cone is wider (9 degrees) and longer (365 real m) than the 76 mm one: a heavier ball keeps its
+  killing speed longer, and a slow howitzer shell opens a wider cone [I]. Both are owner decisions.
+- The lob round of 11.8 is kept (a fixed slow arc that shows the steep case at 50 to 90 m); it can go once 76i
+  and 122i have been fired.
+
+[I] in this build: the 122 mm half-angle, zone and d; the 105 mm ball count; that the probes, slowed by air
+drag, land at most a little short of the shell; that the boxes hold the added rounds; that the ZiS-3 arty mode
+and the M-30 reach the elevation the far rows need (76i 26 degrees at 345 m, 122i 37 degrees at 375 m).
+Test: open items T-66. Limits: L-20, L-21. Alerts and prints: robz-script-alerts.md, last paragraphs.

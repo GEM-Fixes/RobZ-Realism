@@ -4,7 +4,40 @@
 	{props "vehicle" "cannon" "wheeled" "round_sandbag2" "vision_cannon_high" "muzzle_large_nodust" "gun_mode_change_art"}
 	{PatherId "cannon.large"}
 
-	("armor_medium")
+	; 2026-11-30 (owner: "Then keep working on the armor updates"): armour split. Was ("armor_medium") = armor_cannon tur(7) t_thr(6) t_dur(15) s(4) b(10) w(14)
+	; (properties/cannon_armor.ext:66-70), written out here so each part reads its own figure; thresholds and durabilities unchanged.
+	{armor
+		{setting "turret"
+			{thickness 7}	; 2026-11-30 (owner: "Then keep working on the armor updates"): upper carriage or mount, no source figure; unchanged, was 7
+			{threshold  {blast {value 6}}}
+			{durability {blast {value 15}}}
+			{volumes "turret*"}
+		}
+		{setting "gun"
+			{thickness 0}	; 2026-11-30 (owner: "Then keep working on the armor updates"): area 0, so each gun volume reads its own thickness (set below); was 7 for all gun volumes
+			{threshold  {blast {value 4.8}}}
+			{durability {blast {value 12}}}
+			{volumes "gun*"}
+		}
+		{setting "shield"
+			{thickness 4}	; 2026-11-30 (owner: "Then keep working on the armor updates"): [M] gun shield 4, shield1..shield6 4 (MACE +japan/cannon/100mm_type91/100mm_type91.def:15-20): one RobZ shield volume, one plate figure, unchanged; was 4
+			{durability
+				{blast {value 21}}
+				{pierce {value 999}}
+			}
+			{volumes "shield*"}
+		}
+		{setting "wheel"
+			{thickness 10}	; 2026-11-30 (owner: "Then keep working on the armor updates"): [M] wheel 10, solid_wheel (GoH properties/vehicle.ext:560-572) on wheelleft / wheelright (MACE +japan/cannon/100mm_type91/100mm_type91.def:11-12); was 14
+			{volumes "wheel*"}
+		}
+		{setting "body"
+			{thickness 10}	; 2026-11-30 (owner: "Then keep working on the armor updates"): no real figure for this part of this gun (owner 2026-12-03, item 85.1: "use actual", no Gates of Hell class figure); kept; was 10
+			{threshold  {blast {value 6}}}
+			{durability {blast {value 15}}}
+			{volumes "body*"}
+		}
+	}
 
 	("wheel" args "wheelright")
 	("wheel" args "wheelleft")
@@ -92,11 +125,13 @@
 	; --- end Godny hitbox armor ---
 	{Volume "body"
 	}
-	("vol_gun_part" name(gun_rot))
-	("vol_gun_part" name(gun))
+	{Volume "gun_rot" {tags "gun"} {component "gun"} {thickness 7}}	; 2026-11-30 (owner: "Then keep working on the armor updates"): cradle and recoil gear, no source figure; kept 7 (was 7 by the gun area); was ("vol_gun_part" name(gun_rot))
+	{Volume "gun" {tags "gun"} {component "gun"} {thickness 30}}	; 2026-11-30 (owner: "Then keep working on the armor updates"): [M] barrel 30, gun thickness(30) (MACE +japan/cannon/100mm_type91/100mm_type91.def:14); was 7 by the gun area; was ("vol_gun_part" name(gun))
 	{Volume "standl"
+		{thickness 7}	; 2026-12-03 ("get all the entities done, dont stop"; owner 93.2: "old carriage"): trail or stand standl 7, the old carriage figure; was 0 (empty block, no area)
 	}
 	{Volume "standr"
+		{thickness 7}	; 2026-12-03 ("get all the entities done, dont stop"; owner 93.2: "old carriage"): trail or stand standr 7, the old carriage figure; was 0 (empty block, no area)
 	}
 	{Volume "turret"
 	}

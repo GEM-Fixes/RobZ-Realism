@@ -67,26 +67,28 @@
 			{bottom	20}
 		}
 	}
-	{volume "body5"	;правый угол бо
-		{component "body"}
-		{tags "body"}
-		{thickness 60
-			;	{front	60}
-			;	{rear	60}
-			{top	10}
-			{bottom	0.1}	;стык body1 и body5
-		}
-	}
-	{volume "body6"	;левый угол бо
-		{component "body"}
-		{tags "body"}
-		{thickness 60
-			;	{front	60}
-			;	{rear	60}
-			{top	10}
-			{bottom	0.1}	;стык body1 и body6
-		}
-	}
+	; 2026-12-03 (owner: "get all the entities done"): the model mk3.mdl has no volume body5, so this block was dead (never read); turned into a comment, was a live block
+	;{volume "body5"	;правый угол бо
+		;{component "body"}
+		;{tags "body"}
+		;{thickness 60
+			;;	{front	60}
+			;;	{rear	60}
+			;{top	10}
+			;{bottom	0.1}	;стык body1 и body5
+		;}
+	;}
+	; 2026-12-03 (owner: "get all the entities done"): the model mk3.mdl has no volume body6, so this block was dead (never read); turned into a comment, was a live block
+	;{volume "body6"	;левый угол бо
+		;{component "body"}
+		;{tags "body"}
+		;{thickness 60
+			;;	{front	60}
+			;;	{rear	60}
+			;{top	10}
+			;{bottom	0.1}	;стык body1 и body6
+		;}
+	;}
 	{volume "turret"
 		{tags "turret"}
 		{component "turret"}
@@ -132,13 +134,15 @@
 	;   branch only (damage_process_pierce); "-turret" drops a turret tag if one is set; was: counted as turret (BALANCE.md 0zq)
 	{volume "mantlet" {tags "-turret mantlet_gun"}}
 	("vol_turret_hole_only" name(hole_man))
-	{volume "engine"
-		{thickness 10}
-	}
-	{volume "zip1"
-		{component "zip1"}
-		{thickness 6}
-	}
+	; 2026-12-03 (owner: "get all the entities done"): old own engine lines (thickness 10) never read: the class area engine gives every slot (25); turned into a comment, was a live line
+	;{volume "engine"
+		;{thickness 10}
+	;}
+	; 2026-12-03 (owner: "get all the entities done"): the model mk3.mdl has no volume zip1, so this block was dead (never read); turned into a comment, was a live block
+	;{volume "zip1"
+		;{component "zip1"}
+		;{thickness 6}
+	;}
 	{volume "zipr1"
 		{component "zipr1"}
 		; 2026-11-29 (owner: "if they have a hit box and or armor then they need to be in the split"): zipr1 turret bin = Gates of Hell basket 4, [G] valentine_mk3.ext:95-96; was 6
@@ -154,7 +158,8 @@
 	;   it keeps today's values here; was the macro 65 / 60 / 65 / 20
 	; 2026-11-29 (owner, asked "The turret drive is an internal box that reads turret armour (up to 102). Set it to 0 like other internal modules?": "3.2 0"): turret_drive own slots 0, so it reads 0 like internal_components / transmission
 	;   (no own value, no area) wherever its turret area side is 0; was own 60, front 65, rear 65, top 20, bottom 20
-	{volume "turret_drive"	{thickness 0}}	; was 60, front 65, rear 65, top 20, bottom 20; internal part, owner 2026-11-29: "0 for now store otherwise"
+	; 2026-12-03 (owner: "get all the entities done"): the model mk3.mdl has no volume turret_drive, so this block was dead (never read); turned into a comment, was a live block
+	;{volume "turret_drive"	{thickness 0}}	; was 60, front 65, rear 65, top 20, bottom 20; internal part, owner 2026-11-29: "0 for now store otherwise"
 	("eng_1-9x_sight")
 
 	("crew_4_human")

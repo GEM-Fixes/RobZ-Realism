@@ -294,36 +294,43 @@
         }
     }
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living matildamk1.mdl volume "body1" replaces the wreck volume of that name
 {Volume "body1"
 	{Polyhedron "body1.vol"}
 	{Bone "body"}
 	{Position 37.8	-0.2	-10.8}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living matildamk1.mdl volume "body" replaces the wreck volume of that name
 {Volume "body"
 	{Polyhedron "body.vol"}
 	{Bone "body"}
 	{Position 2.5	-0.2	-10.88}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living matildamk1.mdl volume "engine" replaces the wreck volume of that name
 {Volume "engine"
 	{Polyhedron "engine.vol"}
 	{Bone "engine"}
 	{Position -26.5	-0.2	-10.88}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living matildamk1.mdl volume "turret" replaces the wreck volume of that name
 {Volume "turret"
     {Polyhedron "turret.vol"}
     {Bone "turret"}
     {Position -1.3688 -0.1230 13.4369}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living matildamk1.mdl volume "mantlet" replaces the wreck volume of that name
 {Volume "mantlet"
     {Polyhedron "mantlet.vol"}
     {Bone "turret"}
     {Position 10.2000 0.0000 14.3100}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living matildamk1.mdl volume "trackleft" replaces the wreck volume of that name
 {Volume "trackleft"
     {Box 92.3421 4.7179 17.6710}
     {Bone "wheelsl"}
-    {Position 0.0659 -20.4912 -9.0236}
+    {Position 0.4659 19.3088 -9.0236}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living matildamk1.mdl volume "trackright" replaces the wreck volume of that name
 {Volume "trackright"
     {Box 92.3421 4.7179 17.6709}
     {Bone "wheelsr"}
@@ -331,6 +338,34 @@
         1.0000 0.0000 0.0000
         0.0000 1.0000 0.0000
         0.0000 0.0000 1.0000
-        0.2659 20.1823 -8.8237
+        0.2659 -19.8177 -9.0237
     }
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living matildamk1.mdl volume "ram" added
+{Volume "ram"
+    {Polyhedron "ram.vol"}
+    {Bone "body"}
+     {Matrix34
+        0.7037 0.0000 0.0000
+        0.0000 1.0612 0.0000
+        0.0000 0.0000 0.9738
+        1.8334 -1.2735 1.0155
+    }
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living matildamk1.mdl volume "crew" added
+{Volume "crew"
+    {Box 12.0000 12.0000 12.0000}
+    {Bone "body"}
+    {Matrix34
+        2.2083 0.0000 0.0000
+        0.0000 1.0000 0.0000
+        0.0000 0.0000 0.9511
+        13.2495 0.0000 -0.3804
+    }
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living matildamk1.mdl volume "inventory" added
+{Volume "inventory"
+    {Box 15.0000 15.0000 15.0000}
+    {Bone "body"}
+    {Position -5.2000 0.0000 -0.2000}
 }

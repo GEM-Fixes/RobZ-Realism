@@ -1,0 +1,9 @@
+; canister_shot.def: TEST ONLY (canister_v2 2026-11-30, build/canister_v2.js). The flying canister shell without a model
+; (owner: "the fx of the shell is there for caniser, which it needs to not be, the actual skeleton of the dummy canister boxes need to look like a giant array of bullets"). Named as the bullet_view of the canister blocks
+; of the test gun copies; the tail that starts the carriers hangs on the engine's bone "root". Not run in the game [T].
+{game_entity
+	{lodclass "stuff_small"}
+	{Extension "canister_shot.mdl"}
+	{constrain none}
+	{fogable never}
+}

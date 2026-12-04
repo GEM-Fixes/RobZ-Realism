@@ -3,6 +3,12 @@
 	(include "/properties/cannon.ext")
 	{props "vehicle" "cannon" "wheeled" "round_sandbag2" "vision_cannon_high" "muzzle_medium" "big_weapons"}
 	("armor_medium")
+	{armor	; 2026-11-30 armour split (owner: "Then keep working on the armor updates"; "Assume goh is right"): per-part figures, merged by name into the armor_medium areas (DMG-23); source [G] 76mm_m5_m1.def and 76mm_m5_m6.def
+		; 2026-12-03 (owner item 85.1: "use actual"): carriage keep the armor_medium value (body 10): the Gates of Hell figure is a class figure, no real figure for this part
+		{setting "turret" {thickness 8}}	; 2026-11-30 ("Then keep working on the armor updates") gun shield plates (turret1-3 are thin plates on the turret bone) 8 mm, [G] 76mm_m5_m1.def and 76mm_m5_m6.def shield_group 8; was 7 (armor_medium class figure)
+		{setting "gun" {thickness 30}}	; 2026-11-30 ("Then keep working on the armor updates") barrel and cradle with recoil gear 30 mm, [G] 76mm_m5_m1.def and 76mm_m5_m6.def gun thickness(30); was 7 (armor_medium class figure)
+		{setting "wheel" {thickness 0.5}}	; 2026-11-30 ("Then keep working on the armor updates") pneumatic tyres 0.5 mm, [G] 76mm_m5_m1.def and 76mm_m5_m6.def wheel 0.5; was 14 (armor_medium class figure)
+	}
 	("vol_gun_part" name(gun))
 	("vol_gun_part" name(gun2))
 	("vol_turret_part" name(turret1))
@@ -55,6 +61,8 @@
 		}
 	}
 	{mass 2215}
+	{volume "standl" {thickness 7}}	; 2026-12-03 ("get all the entities done, dont stop"; owner 93.2: "old carriage"): trail or stand standl 7, the old carriage figure; was 0 (no area, no own figure)
+	{volume "standr" {thickness 7}}	; 2026-12-03 ("get all the entities done, dont stop"; owner 93.2: "old carriage"): trail or stand standr 7, the old carriage figure; was 0 (no area, no own figure)
 	{Extension "m5.mdl"}
 	(include "/properties/selection/cannon.inc"  scale(0.7))
 	{bone "basis"

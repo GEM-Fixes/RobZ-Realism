@@ -2,6 +2,7 @@
 	(include "/properties/cannon.ext")
 	{props "vehicle" "cannon" "wheeled" "round_sandbag2" "vision_cannon_medium" "muzzle_medium"}
 	("armor_medium")
+	; 2026-11-30 (owner: "Then keep working on the armor updates", armour split): no value changed; shield reads area s 4 = [H1] difesa.it fact sheet 75/27 mod. 1911: shield 4 mm
 
 
 	("wheel" args "wheelright")
@@ -68,6 +69,7 @@
 		}
 	}
 	{mass 900}
+	{armor {setting "wheel" {thickness 10}}}	; 2026-12-03 ("get all the entities done"): wooden spoked wheels with steel tyres 10 mm, [G] vehicle.ext solid_wheel 10 (the figure Gates of Hell gives such wheels; flag); was 14 (class armor_medium w 14, no source)
 	{Extension "cannone7527.mdl"}
 	(include "/properties/selection/cannon.inc"  scale(0.7))
 	{bone "basis"

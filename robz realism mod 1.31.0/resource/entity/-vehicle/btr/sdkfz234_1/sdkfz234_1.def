@@ -17,8 +17,8 @@
 		{thickness 8	;борта
 			{front	30}	;влд, нлд
 			{rear	0.1}	;стык body с body1 и body2
-			;	{top	8}
-			{bottom	5}	;дно
+			{top	5}	; 2026-11-30 armour split ("yes begin doing it"): roof strip ahead of the engine deck, [G] Gates of Hell sdkfz234_1.ext:69; was 8 (line was commented out)
+			{bottom	8}	;дно	; 2026-11-30 armour split ("yes begin doing it"): belly, [G] Gates of Hell sdkfz234_1.ext:33 (base 8); was 5
 			{right	15}	;гласис
 		}
 	}
@@ -27,8 +27,8 @@
 		{component "body"}
 		{thickness 8
 			{front	30}	;мехвод
-			{rear	10}
-			{top	18}	;усилена +10мм
+			{rear	14.5}	; 2026-11-30 armour split ("yes begin doing it"): superstructure rear, [G] Gates of Hell sdkfz234_1.ext:54; was 10
+			{top	0.1}	;усилена +10мм	; 2026-11-30 armour split ("yes begin doing it"): inner face: turret ring area under the open turret (raised +10 by Godny, not historical); was 18
 			{bottom	0.1}	;внутренн€€ стенка на пересечении
 		}
 	}
@@ -38,18 +38,18 @@
 		{thickness 8	;борта
 			{front	10}	;стенка моторного
 			{rear	10}
-			;	{top	8}
-			{bottom	5}
+			{top	5}	; 2026-11-30 armour split ("yes begin doing it"): engine deck, [G] Gates of Hell sdkfz234_1.ext:69; was 8 (line was commented out)
+			{bottom	8}	; 2026-11-30 armour split ("yes begin doing it"): belly, [G] Gates of Hell sdkfz234_1.ext:33 (base 8); was 5
 		}
 	}
 	{volume "turret"
 		{component "turret"}
 		{tags "turret"}
-		{thickness 14.5
+		{thickness 8	; 2026-11-30 armour split ("yes begin doing it"): turret sides and rear, [G] Gates of Hell sdkfz234_1.ext:61; was base 14.5
 			{front 30}
 			;	{rear	14.5}
-			{top	10}
-			{bottom	5}
+			{top	0.1}	; 2026-11-30 armour split ("yes begin doing it"): open top, wire mesh screens only; was 10
+			{bottom	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner face, turret floor on the hull; was 5
 		}
 	}
 	{Volume "Gun"

@@ -13,56 +13,57 @@
 	{Volume "body1"	;нижн€€ часть корпуса
 		{tags "body"}
 		{component "body"}
-		{thickness 25.4
-			{front	44}	;нлд
+		{thickness 28.5	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): lower hull side, [G] Gates of Hell m8_hmc.ext:32; base; was 25.4
+			{rear	25.4}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): lower rear plate (engine1 rear), [G] Gates of Hell m8_hmc.ext:55; was own 25.4, read 25 (area body)
+			{front	63.5}	;нлд	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): lower nose, [G] Gates of Hell m8_hmc.ext:34; was own 44, read 38 (area body)
 			;	{rear	25.4}
-			{top	0.1}	;стык body1 и body2
-			{bottom	13}
-			{right	28.5}	;гласис
+			{top	0.1}	;стык body1 и body2	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face (joint inside the hull), 0.1; own value now read; was own 0.1, read 10 (area body)
+			{bottom	12.7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): belly, [G] Gates of Hell m8_hmc.ext:36; was own 13, read 10 (area body)
+			{right	28.5}	;гласис	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): glacis (front upper), [G] Gates of Hell m8_hmc.ext:33; own value now read; was own 28.5, read 28 (area body)
 		}
 	}
 	{Volume "body2"	;верхн€€ часть корпуса
 		{tags "body"}
 		{component "body"}
-		{thickness 25.4
+		{thickness 28.5	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): upper hull side, [G] Gates of Hell m8_hmc.ext:40; base; was 25.4
 			;	{front	25.4}
-			{rear	0.1}	;стык body1 и body3
-			{top	13}
-			{bottom	13}
+			{rear	0.1}	;стык body1 и body3	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face (joint inside the hull), 0.1; own value now read; was own 0.1, read 25 (area body)
+			{top	12.7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): hull roof, [G] Gates of Hell m8_hmc.ext:41; was own 13, read 10 (area body)
+			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face (joint inside the hull), 0.1; was own 13, read 10 (area body)
 		}
 	}
 	{Volume "body3"	;моторное верх
 		{tags "body"}
 		{component "body"}
-		{thickness 25.4
-			{front	0.1}	;стык body2 и body3
+		{thickness 28.5	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine compartment side (engine3), [G] Gates of Hell m8_hmc.ext:65; base; was 25.4
+			{front	0.1}	;стык body2 и body3	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face (joint inside the hull), 0.1; own value now read; was own 0.1, read 38 (area body)
 			;	{rear	25.4}
-			{top	13}
-			{bottom	13}
+			{top	12.7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine deck, [G] Gates of Hell m8_hmc.ext:61; was own 13, read 10 (area body)
+			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face (joint inside the hull), 0.1; was own 13, read 10 (area body)
 		}
 	}
-	{volume "body4"	;бронировка воздухозаборника на мто
-		{component "body"}
-		{tags  "body"}
-		{thickness 13
-			{rear	6}
-		}
-	}
+	;{volume "body4"	;бронировка воздухозаборника на мто	; 2026-12-03 (owner: "get all the entities done"): dead line, the model (M8.mdl) has no volume "body4"; commented out, was active (lines 45-51)
+		;{component "body"}
+		;{tags  "body"}
+		;{thickness 13
+			;{rear	6}
+		;}
+	;}
 	{volume "turret"	;башн€
 		{component "turret"}
 		{tags "turret"}
 		{able {holed}}
-		{thickness 25.4
-			{front	38}
+		{thickness 25.4	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret side and rear, [G] Gates of Hell m8_hmc.ext:70; base, own value now read on rear, left; was read rear 25 (area turret), left 25 (area turret)
+			{front	38.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret front, [G] Gates of Hell m8_hmc.ext:72; was own 38, read 38 (area turret)
 			;	{rear	25.4}
-			{top	13}
-			{bottom	13}
-			{right	15}	;брон€ от оруди€
+			{top	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): open-topped turret, no roof plate (Gates of Hell turret1 top 12.7 at m8_hmc.ext:71 is not a real roof); was own 13, read 25 (area turret)
+			{bottom	25.4}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret floor at the ring (turret2), [G] Gates of Hell m8_hmc.ext:77; was own 13, read 25 (area turret)
+			{right	38.1}	;брон€ от оруди€	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret front piece beside the gun (turret5), [G] Gates of Hell m8_hmc.ext:92; was own 15, read 25 (area turret)
 		}
 	}
 	("vol_turret_hole_only" name(hole_tur))
 	{volume "mantlet"
-		{thickness 38
+		{thickness 38.1	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): gun mantlet, [G] Gates of Hell m8_hmc.ext:100; base; was 38
 			;	{front	38}
 			{rear	0.1}	;маска отстоит от основной брони
 		}
@@ -72,23 +73,43 @@
 	}
 	{volume "shieldl1"
 		{component "shieldl1"}
-		{thickness 2.5}
+		{thickness 5	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): fender / sand shield, outer face, [G] Gates of Hell m8_hmc.ext:9; base; was 2.5
+			{front	5}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): fender / sand shield, outer face, [G] Gates of Hell m8_hmc.ext:9; was own 2.5, read 2.5 own
+			{rear	5}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): fender / sand shield, outer face, [G] Gates of Hell m8_hmc.ext:9; was own 2.5, read 2.5 own
+			{left	5}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): fender / sand shield, outer face, [G] Gates of Hell m8_hmc.ext:9; was own 2.5, read 2.5 own
+			{right	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): fender inner face; was own 2.5, read 2.5 own
+			{top	5}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): fender / sand shield, outer face, [G] Gates of Hell m8_hmc.ext:9; was own 2.5, read 2.5 own
+			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): fender under face; was own 2.5, read 2.5 own
+		}
 	}
 	{volume "shieldr1"
 		{component "shieldr1"}
-		{thickness 2.5}
+		{thickness 5	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): fender / sand shield, outer face, [G] Gates of Hell m8_hmc.ext:9; base; was 2.5
+			{front	5}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): fender / sand shield, outer face, [G] Gates of Hell m8_hmc.ext:9; was own 2.5, read 2.5 own
+			{rear	5}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): fender / sand shield, outer face, [G] Gates of Hell m8_hmc.ext:9; was own 2.5, read 2.5 own
+			{left	5}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): fender / sand shield, outer face, [G] Gates of Hell m8_hmc.ext:9; was own 2.5, read 2.5 own
+			{right	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): fender inner face; was own 2.5, read 2.5 own
+			{top	5}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): fender / sand shield, outer face, [G] Gates of Hell m8_hmc.ext:9; was own 2.5, read 2.5 own
+			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): fender under face; was own 2.5, read 2.5 own
+		}
 	}
 	; --- end Godny hitbox armor ---
-	("vol_body_part_component_first" name(body))
-	("vol_turret_part_component_first" name(turret1))
-	("vol_turret_part_component_first" name(turret2))
-	("vol_turret_part_component_first" name(turret3))
-	("vol_turret_part_component_first" name(turret4))
-	("vol_turret_part_component_first" name(turret5))
-	("vol_turret_part_component_first" name(turret6))
+	;("vol_body_part_component_first" name(body))	; 2026-12-03 (owner: "get all the entities done"): dead line, the model (M8.mdl) has no volume "body"; commented out, was active
+	;("vol_turret_part_component_first" name(turret1))	; 2026-12-03 (owner: "get all the entities done"): dead line, the model (M8.mdl) has no volume "turret1"; commented out, was active
+	;("vol_turret_part_component_first" name(turret2))	; 2026-12-03 (owner: "get all the entities done"): dead line, the model (M8.mdl) has no volume "turret2"; commented out, was active
+	;("vol_turret_part_component_first" name(turret3))	; 2026-12-03 (owner: "get all the entities done"): dead line, the model (M8.mdl) has no volume "turret3"; commented out, was active
+	;("vol_turret_part_component_first" name(turret4))	; 2026-12-03 (owner: "get all the entities done"): dead line, the model (M8.mdl) has no volume "turret4"; commented out, was active
+	;("vol_turret_part_component_first" name(turret5))	; 2026-12-03 (owner: "get all the entities done"): dead line, the model (M8.mdl) has no volume "turret5"; commented out, was active
+	;("vol_turret_part_component_first" name(turret6))	; 2026-12-03 (owner: "get all the entities done"): dead line, the model (M8.mdl) has no volume "turret6"; commented out, was active
 
-	("armor_light" turret(38 25) body(38 28 25 10))
+	("armor_light" turret(0 0 0 0) body(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): sides 0, own plates read (eGameEntityArmor.cpp:135); was turret(38 25) body(38 28 25 10)
 	("armor_engine"  t(10))
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): gun barrel 25, [G] Gates of Hell m8_hmc.ext:23; was 15 (class macro armor_light). Same-name settings merge, the later {thickness} wins
+	{armor {setting "gun" {thickness 25}}}
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): the mantlet has a plate behind it (turret front 38.1 behind the gun opening), so it is part of the gun
+	;   (owner 2026-11-29: "move the mantlet to gun group , remove it from the spalling"): "-turret" drops the turret tag,
+	;   "mantlet_gun" sends a pierce to the gun rows only (tank.inc); was: counted as turret or as nothing
+	{volume "mantlet" {tags "-turret mantlet_gun"}}
 	("us_3x_sight")
 
 	{boarder

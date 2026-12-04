@@ -5,7 +5,9 @@
 	{targetSelector "cannon_rocket"}
 	{patherId "cannon.carried"}
 
-	("armor_mortar")
+	; 2026-12-03 owner 93.1 "get all the entities done": armor_mortar with the wheel area at 0.5 instead of 10 (owner 86.1 tyres 0.5; [G] GoH 120mm_pm38 /
+	; 120mm_sgrw42 use the "wheel" macro, tyre 0.5). Other areas as armor_mortar (turret 5, shield 3, body 5): class, unsourced.
+	("armor_cannon" tur(5) t_thr(3) t_dur(8) s(3) b(5) w(0.5))	; 2026-12-03 owner 93.1 "get all the entities done": was ("armor_mortar"), wheels read 10
 	("crew_gun")
 	("crew_2_human")
 	("crew_human" place(driver1) bone(driver1)	door(emit1) animation(driver1))
@@ -85,6 +87,7 @@
 	{Volume "gun"
 	}
 	{Volume "telega"
+		{thickness 7}	; 2026-12-03 owner 93.2 "old carriage" (93.1 "get all the entities done"): wheeled carriage (telega), no source, 7 the old carriage figure; was 0 (no area, no own value)
 	}
 	{Volume "wheelleft"
 	}

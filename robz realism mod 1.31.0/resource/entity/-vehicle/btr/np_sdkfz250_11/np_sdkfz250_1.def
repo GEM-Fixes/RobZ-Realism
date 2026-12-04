@@ -1,6 +1,7 @@
 (include "/properties/robz/volumes.inc")
 {entity
 	(include "/properties/armoredcar.ext")
+	{volume "shield" {thickness 8}}	; 2026-12-03 (owner: "get all the entities done"; "Assume goh is right"): model volume read 0 with no figure; MG shield 8 [G] GoH sdkfz250a_1.ext mg_shield 8; was no line (read 0)
 	(include "/properties/selection/vehicle.inc" scale(1.0))
 	{props "vehicle" "armored_car" "tank" "turret" "wheeled_8" "explosion_throw_crew"  "vision_cannon_medium" "switch_mgun"}
 	{Extension "sdkfz250_1.mdl"}
@@ -49,16 +50,41 @@
 	{targetSelector "tank"}
 
 
-	("vol_body_plate_lower" name(body) mm(8))
-	("vol_body_plate_lower" name(body1) mm(14.5))
+	; 2026-11-30 armour split ("yes begin doing it"): hull plates of the Sd.Kfz. 250 from [G] sdkfz250a_1.ext:16-46; own
+	;   figures are read (armoredcar.ext sets no area figure). Slots mapped on the model (gerhalf/geo). engine.vol: the deck
+	;   was re-tagged from the front slot (with the nose) to the top slot (gerhalf/apply_vol.js).
+	{volume "body"	; lower hull tub
+		{tags "body"}
+		{component "body"}
+		{thickness 8	; 2026-11-30 armour split ("yes begin doing it"): sides, belly, lower rear, [G] sdkfz250a_1.ext:17; was 8
+			{right	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner face against the nose box; was 8
+			{bottom	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner face: compartment floor (open top above); was 8
+		}
+	}
+	("vol_body_plate_lower" name(body1) mm(10))	; 2026-11-30 armour split ("yes begin doing it"): driver front plate (upper hull front), [G] sdkfz250a_1.ext:27; was 14.5
 	("vol_body_plate_lower" name(body2) mm(8))
-	("vol_body_plate_lower" name(body3) mm(8))
-	("vol_body_plate_lower" name(body4) mm(8))
+	{volume "body3"	; hull side
+		{tags "body"}
+		{component "body"}
+		{thickness 8	; 2026-11-30 armour split ("yes begin doing it"): upper and lower side plates, [G] sdkfz250a_1.ext:21; was 8
+			{right	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner face against the nose box; was 8
+			{bottom	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner face (wall inside the hull); was 8
+		}
+	}
+	{volume "body4"	; hull side
+		{tags "body"}
+		{component "body"}
+		{thickness 8	; 2026-11-30 armour split ("yes begin doing it"): upper and lower side plates, [G] sdkfz250a_1.ext:21; was 8
+			{right	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner face against the nose box; was 8
+			{bottom	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner face (wall inside the hull); was 8
+		}
+	}
 	("vol_body_plate_lower" name(body5) mm(8))
 	{volume "engine"
 		{tags "engine"}
 		{component "engine"}
 		{thickness 8
+			{top	6}	; 2026-11-30 armour split ("yes begin doing it"): engine deck (form b, own slot), [G] sdkfz250a_1.ext:41; was 8
 			{front	14.5}
 		}
 	}

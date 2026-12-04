@@ -11,9 +11,68 @@
 	("vol_body_part_lower" name(body1))
 	("vol_body_part_lower" name(body2))
 	("vol_body_part_lower" name(body3))
-	("armor_spa_light" armor(25 16 15 8))
-	("armor_engine"  t(10 16 15 8))
-	("vol_body_plate_lower" name(hull) mm(17))
+	("armor_spa_light" armor(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): sides 0, own plates read (eGameEntityArmor.cpp:135); was armor(25 16 15 8)
+	{volume "engine"	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own plates for every slot (the class macro sides are 0)
+		{thickness 16	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine compartment side, [G] Gates of Hell pz35t.ext:41; base
+			{front	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face (joint inside the hull), 0.1; was read 10 (area engine)
+			{rear	12}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): sloped rear deck, [G] Gates of Hell pz35t.ext:43; was read 15 (area engine)
+			{left	16}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine compartment side, [G] Gates of Hell pz35t.ext:41; was read 16 (area engine)
+			{right	16}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine compartment side, [G] Gates of Hell pz35t.ext:41; was read 16 (area engine)
+			{top	12}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine deck, [G] Gates of Hell pz35t.ext:43; was read 8 (area engine)
+			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face (joint inside the hull), 0.1; was read 8 (area engine)
+		}
+	}
+	{volume "body"	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own plates for every slot (the class macro sides are 0)
+		{thickness 16	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): superstructure side, [G] Gates of Hell pz35t.ext:34; base
+			{front	25}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): superstructure front, [G] Gates of Hell pz35t.ext:35; was read 25 (area body)
+			{rear	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face (joint inside the hull), 0.1; was read 15 (area body)
+			{left	16}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): superstructure side, [G] Gates of Hell pz35t.ext:34; was read 16 (area body)
+			{right	16}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): superstructure side, [G] Gates of Hell pz35t.ext:34; was read 16 (area body)
+			{top	12}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): superstructure roof (under the gun casemate), [G] Gates of Hell pz35t.ext:36; was read 8 (area body)
+			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face (joint inside the hull), 0.1; was read 8 (area body)
+		}
+	}
+	{volume "body1"	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own plates for every slot (the class macro sides are 0)
+		{thickness 16	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): hull side band, [G] Gates of Hell pz35t.ext:19; base
+			{front	16}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): glacis, [G] Gates of Hell pz35t.ext:21; was read 25 (area body)
+			{rear	12}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): rear deck (slot faces up and back), [G] Gates of Hell pz35t.ext:43; was read 15 (area body)
+			{left	16}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): hull side band, [G] Gates of Hell pz35t.ext:19; was read 16 (area body)
+			{right	16}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): hull side band, [G] Gates of Hell pz35t.ext:19; was read 16 (area body)
+			{top	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face (joint inside the hull), 0.1; was read 8 (area body)
+			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face (joint inside the hull), 0.1; was read 8 (area body)
+		}
+	}
+	{volume "body2"	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own plates for every slot (the class macro sides are 0)
+		{thickness 16	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): upper hull side, [G] Gates of Hell pz35t.ext:29; base
+			{front	25}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): upper hull front, [G] Gates of Hell pz35t.ext:28; was read 25 (area body)
+			{rear	16}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): rear plate (engine1 base), [G] Gates of Hell pz35t.ext:41; was read 15 (area body)
+			{left	16}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): upper hull side, [G] Gates of Hell pz35t.ext:29; was read 16 (area body)
+			{right	16}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): upper hull side, [G] Gates of Hell pz35t.ext:29; was read 16 (area body)
+			{top	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face (joint inside the hull), 0.1; was read 8 (area body)
+			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face (joint inside the hull), 0.1; was read 8 (area body)
+		}
+	}
+	{volume "body3"	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own plates for every slot (the class macro sides are 0)
+		{thickness 16	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): lower hull side, [G] Gates of Hell pz35t.ext:19; base
+			{front	25}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): lower nose, [G] Gates of Hell pz35t.ext:20; was read 25 (area body)
+			{rear	16}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): lower rear (engine1 base), [G] Gates of Hell pz35t.ext:41; was read 15 (area body)
+			{left	16}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): lower hull side, [G] Gates of Hell pz35t.ext:19; was read 16 (area body)
+			{right	16}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): lower hull side, [G] Gates of Hell pz35t.ext:19; was read 16 (area body)
+			{top	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face (joint inside the hull), 0.1; was read 8 (area body)
+			{bottom	8}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): belly, [G] Gates of Hell pz35t.ext:23; was read 8 (area body)
+		}
+	}
+	("armor_engine"  t(0))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine area 0, own plates read (the engine volume is the outer rear hull here); was t(10 16 15 8)
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): tracks 15, [G] Gates of Hell pz35t.ext:10; was 20 (class macro armor_spa_light); same-name settings merge, the later {thickness} wins
+	{armor {setting "track" {thickness 15}}}
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): casemate shield box as a full block (was ("vol_body_plate_lower" name(hull) mm(17)), same tags and component);
+	;   hull.vol labels: front = top opening, top = floor, right = front shield, left = rear, rear / bottom = the two sides
+	{volume "hull" {tags "body"} {component "body"}
+		{thickness 17	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): shield walls 17 kept: no sure source; base; was 17
+			{front	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): open top of the casemate (owner: open tops read 0.1); was own 17, read 17
+			{top	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): casemate floor over the hull roof, inner face; was own 17, read 17
+		}
+	}
 	{boarder
 		{anm "driver"
 			{forward	{begin	"board_tank_right"}}

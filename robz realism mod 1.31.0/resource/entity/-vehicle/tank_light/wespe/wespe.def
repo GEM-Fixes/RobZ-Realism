@@ -14,19 +14,19 @@
 		{component "body"}
 		{tags "body"}
 		{able {holed}}
-		{thickness 14.5
+		{thickness 15	; 2026-11-30 armour split ("yes begin doing it"): hull sides and lower rear, [G] Gates of Hell wespe.ext:28, :36; was base 14.5
 			{front	30}
 			;	{rear	14.5}
 			{top	0.1}	;внутренн€€ стенка
-			{bottom	6}
+			{bottom	8}	; 2026-11-30 armour split ("yes begin doing it"): belly, [G] Gates of Hell wespe.ext:32; was 15 (area body)
 		}
 	}
 	{Volume "body2"	;гласис
 		{component "body"}
 		{tags "body"}
 		{able {holed}}
-		{thickness 14.5
-			;	{front	14.5}
+		{thickness 15	; 2026-11-30 armour split ("yes begin doing it"): edges, [G] Gates of Hell wespe.ext:28; was base 14.5
+			{front	20}	; 2026-11-30 armour split ("yes begin doing it"): glacis, [G] Gates of Hell wespe.ext:30; was 30 (area body) (line was commented out: {front	14.5})
 			{rear	0.1}	;внутренн€€ стенка
 			{bottom	0.1}	;внутренн€€ стенка
 		}
@@ -34,32 +34,32 @@
 	{Volume "body3"	;мехвод
 		{component "body"}
 		{tags "body"}
-		{thickness 14.5
-			{front	30}
+		{thickness 15	; 2026-11-30 armour split ("yes begin doing it"): driver cab sides, [G] Gates of Hell wespe.ext:53; was base 14.5
+			{front	20}	; 2026-11-30 armour split ("yes begin doing it"): driver front plate, [G] Gates of Hell wespe.ext:55; was 30 (area body)
 			{rear	0.1}	;внутренн€€ стенка
-			{top	10}
+			{top	8}	; 2026-11-30 armour split ("yes begin doing it"): cab roof, [G] Gates of Hell wespe.ext:54; was 15 (area body)
 			{bottom	0.1}	;внутренн€€ стенка
 		}
 	}
 	{Volume "body4"	;моторное верхнее
 		{component "body"}
 		{tags "body"}
-		{thickness 14.5
-			{front	10}	;стенка моторного
-			{rear	10}	;стенка моторного
-			{top	10}
-			{bottom	6}
+		{thickness 15	; 2026-11-30 armour split ("yes begin doing it"): engine deck box sides, [G] Gates of Hell wespe.ext:67; was base 14.5
+			{front	6}	;стенка моторного	; 2026-11-30 armour split ("yes begin doing it"): [G] Gates of Hell wespe.ext:68; was 30 (area body)
+			{rear	6}	;стенка моторного	; 2026-11-30 armour split ("yes begin doing it"): engine bulkhead, [G] Gates of Hell wespe.ext:70; was 20 (area body)
+			{top	8}	; 2026-11-30 armour split ("yes begin doing it"): engine deck, [G] Gates of Hell wespe.ext:69; was 15 (area body)
+			{bottom	8}	; 2026-11-30 armour split ("yes begin doing it"): [G] Gates of Hell wespe.ext:71; was 15 (area body)
 		}
 	}
 	{Volume "body5"	;нижн€€ часть рубки
 		{component "body"}
 		{tags "body"}
 		{able {holed}}
-		{thickness 10
+		{thickness 15	; 2026-11-30 armour split ("yes begin doing it"): lower superstructure sides, [G] Gates of Hell wespe.ext:44; was base 10
 			{front	0.1}	;внутренн€€ стенка
-			;	{rear	10}
+			{rear	10}	; 2026-11-30 armour split ("yes begin doing it"): rear plate, [G] Gates of Hell wespe.ext:47; was 20 (area body) (line was commented out: {rear	10})
 			{top	0.1}	;внутренн€€ стенка
-			{bottom	6}
+			{bottom	8}	; 2026-11-30 armour split ("yes begin doing it"): [G] Gates of Hell wespe.ext:48; was 15 (area body)
 		}
 	}
 	{Volume "body6"	;верхн€€ часть рубки
@@ -67,6 +67,7 @@
 		{tags "body"}
 		{able {holed}}
 		{thickness 10
+			{top	0.1}	; 2026-11-30 armour split ("yes begin doing it"): open-topped fighting compartment, no roof plate (as Nashorn / Hummel); was 15 (area body)
 			{bottom	0.1}	;внутренн€€ стенка
 		}
 	}
@@ -103,23 +104,25 @@
 		{thickness 7.5}
 	}
 	; --- end Godny hitbox armor ---
-	{Volume "body7"
-		{component "body"}
-		{tags "body"}
-	}
-	{Volume "body8"
-		{component "body"}
-		{tags "body"}
-	}
-	{Volume "body9"
-		{component "body"}
-		{tags "body"}
-	}
+	;{Volume "body7"	; 2026-12-03 (owner: "get all the entities done"): dead line, the model (wespe.mdl) has no volume "body7"; commented out, was active (lines 107-110)
+		;{component "body"}
+		;{tags "body"}
+	;}
+	;{Volume "body8"	; 2026-12-03 (owner: "get all the entities done"): dead line, the model (wespe.mdl) has no volume "body8"; commented out, was active (lines 111-114)
+		;{component "body"}
+		;{tags "body"}
+	;}
+	;{Volume "body9"	; 2026-12-03 (owner: "get all the entities done"): dead line, the model (wespe.mdl) has no volume "body9"; commented out, was active (lines 115-118)
+		;{component "body"}
+		;{tags "body"}
+	;}
 
 
 
 
-	("armor_spa_light" armor(30 20 20 15))
+	; 2026-11-30 armour split (owner: "yes begin doing it"; "Assume goh is right"): body area 0 so the own slots of body1-6 above are
+	;   read (eGameEntityArmor.cpp:135). Was armor(30 20 20 15): every hull slot read 30 / 20 / 20 / 15, the inner faces too.
+	("armor_spa_light" armor(0 0 0 0))	; was armor(30 20 20 15)
 	; 2026-11-29 (owner: "yes", per-unit track figure; "5.2 change to gates", "Assume goh is right"): tracks 15, [G] wespe.ext:19; was 20
 	;   (class macro armor_spa_light, properties/tank_unarmed.ext). The own slot of trackleft / trackright is hidden while the
 	;   area is non-zero (eGameEntityArmor.cpp:135-137), so the "track" area is named again here: same-name settings merge

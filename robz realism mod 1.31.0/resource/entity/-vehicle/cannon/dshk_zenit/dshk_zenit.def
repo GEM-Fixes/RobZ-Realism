@@ -9,8 +9,8 @@
 	{collider "cannon_small"}
 
 
-	("wheel" args "wheelright")
-	("wheel" args "wheelleft")
+	;("wheel" args "wheelright")	; 2026-12-03 ("get all the entities done"): dead line, the model has no volume wheelright (the model has body and stan1 to stan3 only, the tripod has no wheels); was a live line
+	;("wheel" args "wheelleft")	; 2026-12-03 ("get all the entities done"): dead line, the model has no volume wheelleft (the model has body and stan1 to stan3 only, the tripod has no wheels); was a live line
 
 	("crew_wheeled_gun")
 	{boarder
@@ -43,6 +43,7 @@
 		}
 	}
 	{mass 250}
+	{armor {setting "stand" {thickness 7} {volumes "stan*"}}}	; 2026-12-03 ("get all the entities done"); owner 93.2 "old carriage": tripod legs stan1 to stan3 7 mm, the old carriage figure; was 0 (no area, no own value)
 	{Extension "dshk_zenit.mdl"}
 	(include "/properties/selection/cannon.inc"  scale(0.7))
 	{bone "basis"

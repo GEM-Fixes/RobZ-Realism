@@ -1,5 +1,6 @@
 {game_entity
 	(include "/properties/armoredcar.ext")
+	{volume "gun" {thickness 25}}	; 2026-12-03 (owner: "get all the entities done"; "Assume goh is right"): model volume read 0 with no figure; 75 mm gun barrel 25 [G] GoH cromwell4.ext gun thickness(25), same 75 mm gun in a tank; was no line (read 0)
 	(include "/properties/selection/vehicle.inc"  scale(1.0))
 	(include "/properties/tank_crew.ext")
 	{props "vehicle" "armored_car" "tank" "turret" "wheeled" "with_gun" "vision_vehicle_low" "muzzle_medium_sides" "switch_mgun"}
@@ -12,18 +13,41 @@
 		{tags "body"}
 		{component "body"}
 		{thickness 19
+			{rear	10}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): rear 10 [G] staghound_mk1.ext body1; was own 19, read 19 own
+			{top	13}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): roof 13 [G] staghound_mk1.ext body1; was own 19, read 19 own
+			{bottom	8}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): floor 8 [G] staghound_mk1.ext body1; was own 19, read 19 own
 			{front	22}
 		}
 	}
 	{volume "turret"
-		{thickness 23
-			{front	42}
+		{thickness 23.5	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret side 23.5 [G] staghound_mk3.ext turret1 left; base; was 23
+			{rear	29.7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret rear 29.7 [G] staghound_mk3.ext turret1 rear; was own 23, read 23 own
+			{top	12.7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret roof 12.7 [G] staghound_mk3.ext turret1 top; was own 23, read 23 own
+			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, turret floor inside the hull; was own 23, read 23 own
+			{front	50.8}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret front 50.8 [G] staghound_mk3.ext turret4; was own 42, read 42 own
 		}
 	}
 	{Volume "mantlet"
-		{thickness 20}
+		{thickness 25	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet 25 [G] staghound_mk3.ext mantlet; base; was one-line {thickness 20}
+			{front	25}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet 25 [G] staghound_mk3.ext mantlet; was own 20, read 20 own
+			{rear	25}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet 25 [G] staghound_mk3.ext mantlet; was own 20, read 20 own
+			{left	25}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet 25 [G] staghound_mk3.ext mantlet; was own 20, read 20 own
+			{right	25}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet 25 [G] staghound_mk3.ext mantlet; was own 20, read 20 own
+			{top	25}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet 25 [G] staghound_mk3.ext mantlet; was own 20, read 20 own
+			{bottom	25}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet 25 [G] staghound_mk3.ext mantlet; was own 20, read 20 own
+		}
 	}
 	("armor_medium" args 1.2)
+	{volume "engine"	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own plates for every slot (one block per plate, merged with the macro volume above)
+		{thickness 19	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine bay side 19 [G] staghound_mk1.ext engine1 left 19; base
+			{front	10}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): upper rear slope 10 [G] staghound_mk1.ext engine1 rear 10; was read 15 own
+			{rear	19}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine bay side 19 [G] staghound_mk1.ext engine1 left 19; was read 15 own
+			{left	10}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): rear plate 10 [G] staghound_mk1.ext engine1 rear 10 (outer, sticks out behind the hull rear); was read 15 own
+			{right	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the hull; was read 15 own
+			{top	8}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): downward face, floor 8 [G] staghound_mk1.ext engine1 bottom 8; was read 15 own
+			{bottom	19}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine bay side 19 [G] staghound_mk1.ext engine1 left 19; was read 15 own
+		}
+	}
 	("eng_3x_sight")
 
 	{boarder

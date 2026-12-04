@@ -101,29 +101,32 @@
 		}
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living 280br5.mdl volume "body1" replaces the wreck volume of that name
 {Volume "body1"
-	{Box 82.4498 24.636 10.0661}
+	{Box 56.7515 19.5397 31.5121}
+	{Bone "body"}
+	{Position 17.2967	-0.301551	5.6114}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living 280br5.mdl volume "body" replaces the wreck volume of that name
+{Volume "body"
+	{Box 146.617 27.8822 7.72356}
 	{Bone "body"}
 	{Matrix34
-		0.994415	0	0.105545
+		0.998442	0	0.0557987
 		0	1	0
-		-0.105545	0	0.994415
-		-54.8881	-0.746943	-15.0455
+		-0.0557987	0	0.998442
+		-23.8861	0	-12.2549
 	}
 }
-{Volume "body"
-	{Box 61.0163 43.498 16.3938}
-	{Bone "body"}
-	{Position 16.6227	-0.746943	-13.484}
-}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living 280br5.mdl volume "gun" replaces the wreck volume of that name
 {Volume "gun"
 	{Cylinder 4.34953 100.689}
 	{Bone "gun_rot"}
 	{Matrix34
 		0	0	-1
-		0.0142926	0.999898	0
-		0.999898	-0.0142926	0
-		33.1083	1.66065	-0.430003
+		0	1	0
+		1	0	0
+		33.1126	2.26507	-0.430003
 	}
 }
 {Volume "part1"
@@ -169,5 +172,39 @@
 		0	1	0
 		0.999695	0	0.0246765
 		0.563409	-0.305414	-4.69097
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living 280br5.mdl volume "engine" added
+{Volume "engine"
+	{Box 35.0081 13.3948 10.0425}
+	{Bone "body"}
+	{Position 15.6848	0.0648704	-7.6772}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living 280br5.mdl volume "inventory" added
+{Volume "inventory"
+	{Box 32.4368 6.6181 18.0127}
+	{Bone "body"}
+	{Position 6.54905	0.0648703	-6.72031}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living 280br5.mdl volume "trackl" added
+{Volume "trackl"
+	{Box 69.3075 20.2886 11.4549}
+	{Bone "wheelsl"}
+	{Matrix34
+		0	1	0
+		1	0	0
+		0	0	-1
+		-4.83464	4.78515	2.10558
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living 280br5.mdl volume "trackr" added
+{Volume "trackr"
+	{Box 69.3075 20.2886 11.4549}
+	{Bone "wheelsr"}
+	{Matrix34
+		0	1	0
+		1	0	0
+		0	0	-1
+		-4.83465	4.78514	-1.83246
 	}
 }

@@ -1,28 +1,53 @@
 {game_entity
 	{Extension "wasp_xx.mdl"}
 	{Volume "body10"
+		{thickness 10	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living wasp figures (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
 	}
 	{Volume "body11"
+		{thickness 10	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living wasp figures (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
 	}
 	{Volume "body12"
+		{thickness 10	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living wasp figures (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
 	}
 	{Volume "body1"
+		{thickness 10	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living wasp figures (geometry differs, slots agree); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
 	}
 	{Volume "body2"
+		{thickness 10	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living wasp figures (geometry differs, slots agree); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
 	}
 	{Volume "body3"
+		{thickness 10	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living wasp figures (geometry differs, slots agree); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
 	}
 	{Volume "body4"
+		{thickness 10	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living wasp figures (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
 	}
 	{Volume "body5"
+		{thickness 10	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living wasp figures (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
 	}
 	{Volume "body6"
+		{thickness 10	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living wasp figures (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
 	}
 	{Volume "body7"
+		{thickness 10	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living wasp figures (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
 	}
 	{Volume "body9"
+		{thickness 10	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living wasp figures (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
 	}
 	{Volume "body"
+		{thickness 10	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living wasp figures (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{front 7}	; was 0
+		}
 	}
 	{Volume "part1"
 	}
@@ -39,5 +64,10 @@
 	{Volume "trackleft"
 	}
 	{Volume "trackright"
+	}
+	{volume "inventory"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{tags "explosive"}	; living tags of the copied volume, was none
+		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living wasp volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
 	}
 }

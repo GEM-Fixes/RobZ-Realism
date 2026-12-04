@@ -1,0 +1,13 @@
+; bullet76.rus.robz_shr_lob.ammo: TEST ONLY lob round for shrapnel plan 2 (shrapnel_v2 2026-11-30, owner: "build the shrapnel plan").
+; Item "bullet76 rus robz_shr_lob"; the filling "bullet76 rus" of the ZiS-3 takes it. Its flight is the block
+; {parameters "robz_shr_lob"} in the test copy of set/stuff/gun/76mm_zis3: 100 m/s on a high arc, so the cone
+; can be seen coming down steeply at 50 to 90 m. Values as bullet76.rus.shrapnel.ammo of the main mod.
+{bullet
+	{tag "ammo small stackable shell_minimum"}
+	{inventory
+		{size 5 1}
+	}
+	{mass 8.2}
+	{entity "shell_fg_76_zis3"}
+	{detonationThickness 1}
+}

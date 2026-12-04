@@ -1,0 +1,108 @@
+; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then").
+; Copied from the base game (same virtual path) on 2026-12-03 so that this mod copy overrides the base wreck def.
+; Why: after the armour split the living sturmtiger reads its plate figures on its own volumes and its class area
+; sides are 0, so the base wreck (no own thickness lines) read 0 or low there after death. The volumes below
+; take the figures the living def reads now (wave22 wrecks3). Only this .def is copied; model files stay in the base game.
+{game_entity
+	{Extension "sturmtiger_xx.mdl"}
+	{Volume "body1"
+		;{thickness 80	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): wreck takes what the living sturmtiger reads now (geometry differs, slots agree; bottom kept: living 0.1 is an inner face there but this wreck face is outer (0 pct covered)); was 150/0/80/80/80/0 (front/top/left/right/rear/bottom)
+			;{front 150}	; was 150
+			;{top 40}	; was 0
+			;{bottom 0}	; was 0
+		;}
+		{thickness 80	; 2026-12-03 (owner: "Copy them"): wreck volume = the living sturmtiger volume (same shape), takes what the living reads now; was 150/40/80/80/80/0 (front/top/left/right/rear/bottom)
+			{front 150}	; was 150
+			{top 40}	; was 40
+			{bottom 0.1}	; was 0
+		}
+	}
+	{Volume "body2"
+		{thickness 80	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): wreck takes what the living sturmtiger reads now (same volume; top 0.1 inner on the wreck model too, 100 pct covered by body3; rear 0.1 inner on the wreck model too, 100 pct covered by engine); was 150/0/80/80/0/0 (front/top/left/right/rear/bottom)
+			{front 150}	; was 150
+			{top 0.1}	; was 0
+			{rear 0.1}	; was 0
+			{bottom 25}	; was 0
+		}
+	}
+	{Volume "body3"
+		{thickness 60	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): wreck takes what the living sturmtiger reads now (geometry differs, slots agree; bottom 0.1 inner on the wreck model too, 100 pct covered by body2); was 0/0/0/0/80/0 (front/top/left/right/rear/bottom)
+			{front 100}	; was 0
+			{rear 80}	; was 80
+			{bottom 0.1}	; was 0
+		}
+	}
+	{Volume "engine"
+	}
+	{Volume "part1"
+	}
+	{Volume "part2"
+	}
+	{Volume "part4"
+	}
+	{Volume "part5"
+	}
+	{Volume "part6"
+	}
+	{volume "body6"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{tags "body"}	; living tags of the copied volume, was none
+		{thickness 50	; 2026-12-03 (owner: "Copy them"): wreck volume = the living sturmtiger volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{rear 0.1}	; was 0
+		}
+	}
+	{volume "body4"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 82/0/0/0/80/0 before
+		{tags "body"}	; living tags of the copied volume, was none
+		{thickness 60	; 2026-12-03 (owner: "Copy them"): wreck volume = the living sturmtiger volume (same shape), takes what the living reads now; was 82/0/0/0/80/0 (front/top/left/right/rear/bottom)
+			{front 82}	; was 82
+			{top 0.1}	; was 0
+			{rear 80}	; was 80
+			{bottom 25}	; was 0
+		}
+	}
+	{volume "body5"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{tags "body"}	; living tags of the copied volume, was none
+		{thickness 80	; 2026-12-03 (owner: "Copy them"): wreck volume = the living sturmtiger volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{front 0.1}	; was 0
+			{top 25}	; was 0
+			{bottom 25}	; was 0
+		}
+	}
+	{volume "inbody"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living sturmtiger volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "inbody1"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{tags "inbody"}	; living tags of the copied volume, was none
+		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living sturmtiger volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "gun1"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 80/80/80/80/80/80 before
+		{tags "gun"}	; living tags of the copied volume, was none
+		{thickness 80	; 2026-12-03 (owner: "Copy them"): wreck volume = the living sturmtiger volume (same shape), takes what the living reads now; was 80/80/80/80/80/80 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "gun2"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 80/80/80/80/80/80 before
+		{tags "mantlet"}	; living tags of the copied volume, was none
+		{thickness 80	; 2026-12-03 (owner: "Copy them"): wreck volume = the living sturmtiger volume (same shape), takes what the living reads now; was 80/80/80/80/80/80 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "inventory"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{tags "explosive"}	; living tags of the copied volume, was none
+		{thickness 0.1	; 2026-12-03 (owner: "Copy them"): wreck volume = the living sturmtiger volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "trackleft"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 30/30/30/30/30/30 before
+		{tags "mover track"}	; living tags of the copied volume, was none
+		{thickness 30	; 2026-12-03 (owner: "Copy them"): wreck volume = the living sturmtiger volume (same shape), takes what the living reads now; was 30/30/30/30/30/30 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "trackright"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 30/30/30/30/30/30 before
+		{tags "mover track"}	; living tags of the copied volume, was none
+		{thickness 30	; 2026-12-03 (owner: "Copy them"): wreck volume = the living sturmtiger volume (same shape), takes what the living reads now; was 30/30/30/30/30/30 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "incasemate"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living sturmtiger volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+}

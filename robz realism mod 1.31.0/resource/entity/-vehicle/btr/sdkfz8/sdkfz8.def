@@ -51,10 +51,10 @@
 		{tags "body"}
 		{component "body"}
 		{able {holed}}
-		{thickness 8
+		{thickness 14.5	; 2026-11-30 armour split ("yes begin doing it"): armoured cab, [G] sdkfz8_flak18.ext:29; was base 8
 			{front	0.1}	;внутренняя стенка
 			;	{rear	8}
-			;	{top	8}
+			{top	8}	; 2026-11-30 armour split ("yes begin doing it"): cab roof, [G] sdkfz8_flak18.ext:30; was 8 (line was commented out)
 			{bottom	6}
 		}
 	}
@@ -62,10 +62,10 @@
 		{tags "body"}
 		{component "body"}
 		{able {holed}}
-		{thickness 8
+		{thickness 14.5	; 2026-11-30 armour split ("yes begin doing it"): driver hatch box, [G] sdkfz8_flak18.ext:35-42; was base 8
 			;	{front	8}
 			;	{rear	8}
-			{top	6}
+			{top	8}	; 2026-11-30 armour split ("yes begin doing it"): roof, [G] sdkfz8_flak18.ext:42; was 6
 			{bottom	0.1}	;внутренняя стенка
 		}
 	}
@@ -73,10 +73,10 @@
 		{tags "body"}
 		{component "body"}
 		{able {holed}}
-		{thickness 8
+		{thickness 14.5	; 2026-11-30 armour split ("yes begin doing it"): driver hatch box, [G] sdkfz8_flak18.ext:35-42; was base 8
 			;	{front	8}
 			;	{rear	8}
-			{top	6}
+			{top	8}	; 2026-11-30 armour split ("yes begin doing it"): roof, [G] sdkfz8_flak18.ext:42; was 6
 			{bottom	0.1}	;внутренняя стенка
 		}
 	}
@@ -118,7 +118,8 @@
 	{volume "shield"
 		{component "gun"}
 		{tags "gun"}
-		{thickness 25}
+		{thickness 10	; 2026-11-30 armour split ("yes begin doing it"): gun shield, [G] sdkfz8_flak18.ext:12 (shield1 10); was 25
+		}
 	}
 
 	("wheel" args "wheelright1")

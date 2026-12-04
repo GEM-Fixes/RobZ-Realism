@@ -24,10 +24,46 @@
 	}
 	("vol_turret_part" name(turret1))
 	("vol_turret_part" name(mantlet))
-	("armor_medium" turret(76 51 64 25) body(51 38 38 22) body2(51 38 38 22))
-	("armor_engine"  t(40 38 38 22))
-	("armor_mantlet" t(89))
-	("shield" args 10)
+	("armor_medium" turret(0 0 0 0) body(0 0 0 0) body2(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): sides 0, own plates read (below); was turret(76 51 64 25) body(51 38 38 22) body2(51 38 38 22)
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): M4A2 (76)W; the RobZ model has the 56 deg hull, the real tank and Gates of Hell the 47 deg hull with the one-piece nose: figures brought over ("If versions are different and the only option in robz then just bring the info over and note it.").
+	;   Class macro sides 0 (line below), so the own plates written here are read (eGameEntityArmor.cpp:135). Figures:
+	;   Gates of Hell m4a2_76w_early_rus.ext, real nominal mm; cast parts = nominal x (0.7866 + 0.0016 x mm). Inner faces 0.1. Not run in the game.
+	{volume "body"	; upper hull (crew compartment)
+		{thickness 38.1	; upper sides, [G] Gates of Hell m4a2_76w_early_rus.ext:31; was read 38 (body area)
+			{front	63.5}	; glacis, [G] Gates of Hell m4a2_76w_early_rus.ext:32; was read 51 (body area)
+			{rear	0.1}	; inner face against the engine volume; was read 38 (body area)
+			{top	19.5}	; hull roof, [G] Gates of Hell m4a2_76w_early_rus.ext:33; was read 22 (body area)
+			{bottom	9.5}	; sponson floor (the rest is the inner face over body2), [G] Gates of Hell m4a2_76w_early_rus.ext:34; was read 22 (body area)
+		}
+	}
+	{volume "body2"	; lower hull
+		{thickness 38.1	; lower sides and lower rear, [G] Gates of Hell m4a2_76w_early_rus.ext:44; was read 38 (body area)
+			{front	103.5}	; nose (front slot: upright, 40 deg and the 60 deg top strip), cast: nominal 107.9 mm x 0.9592, [G] Gates of Hell m4a2_76w_early_rus.ext:23; was read 51 (body area)
+			{top	0.1}	; inner face under body and engine; was read 22 (body area)
+			{bottom	25.4}	; belly, [G] Gates of Hell m4a2_76w_early_rus.ext:47; was read 22 (body area)
+		}
+	}
+	{volume "body3"	{thickness 103.5}}	; final drive housing end of the nose, cast: nominal 107.9 mm x 0.9592, [G] Gates of Hell m4a2_76w_early_rus.ext:52, :58; was read 51 front (body area)
+	{volume "body4"	{thickness 103.5}}	; final drive housing end of the nose, cast: nominal 107.9 mm x 0.9592, [G] Gates of Hell m4a2_76w_early_rus.ext:52, :58; was read 51 front (body area)
+	{volume "turret1"	; turret
+		{thickness 56.4	; turret sides and rear, cast: nominal 63.5 mm x 0.8882, [G] Gates of Hell m4a2_76w_early_rus.ext:83, :90; was read 51 sides / 64 rear (turret area)
+			{front	56.4}	; turret front, cast: nominal 63.5 mm x 0.8882, [G] Gates of Hell m4a2_76w_early_rus.ext:94 (turret3 base 63.5; its front 90 and turret4 90 have no own volume here); was read 76 (turret area)
+			{top	18.3}	; turret roof, cast: nominal 22.2 mm x 0.8221, [G] Gates of Hell m4a2_76w_early_rus.ext:84; was read 25 (turret area)
+			{bottom	18.3}	; turret floor on the ring, kept equal to the roof; was read 25 (turret area top)
+		}
+	}
+	{volume "turret2"	; box behind the gun shield (turret front plate round the gun)
+		{thickness 56.4	; turret front plate behind the gun shield, cast: nominal 63.5 mm x 0.8882, [G] Gates of Hell m4a2_76w_early_rus.ext:83 (turret plate 63.5); was read 76 front / 51 sides (turret area)
+			{rear	0.1}	; inner face; was read 64 (turret area)
+			{bottom	0.1}	; inner face; was read 25 (turret area top)
+		}
+	}
+	("armor_engine"  t(19.5 38.1 38.1 25.4))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine compartment (outer rear hull): firewall, sides, rear, deck, [G] Gates of Hell m4a2_76w_early_rus.ext:70, :69, :71; the bottom reads the deck figure (mostly the inner face over body2); was t(40 38 38 22)
+	("armor_mantlet" t(83.8))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): gun shield, cast: nominal 90 mm x 0.9306, [G] Gates of Hell m4a2_76w_early_rus.ext:107; was 89
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): layered mantlet: the turret front plate sits behind the gun shield, so it is
+	;   part of the gun as on the built tanks: tag "mantlet_gun" takes it out of the spall and turret hit rows (tank.inc).
+	{volume "mantlet" {tags "-turret mantlet_gun"}}
+	("shield" args 5)	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): front mud guards, [G] Gates of Hell m4a3_75_early.ext:12-17 (5; m4a2_76w_early_rus.ext has none); was 10
 	("us_5x_sight")
 	{extender "shield"
 		{on}

@@ -8,13 +8,56 @@
 		{digit_folder "ger"}
 	}
 
-	("vol_body_part_lower" name(body1))
-	("vol_body_part_lower" name(body2))
+	; 2026-11-30 armour split (owner: "yes begin doing it"; "Assume goh is right"): own plates per hull part, read because the body macro below
+	;   now has side and top 0 (eGameEntityArmor.cpp:135). In pz3e.mdl body1 is the upper hull (superstructure) and body2 the
+	;   lower hull. Form b on body1.vol / body2.vol (E:/arsenal-tmp/wave18/splits/germedium/apply_vol.js, the same moves as the
+	;   built pz3j): both side walls on the left slot; body1 right = floor of the rear overhang, body2 right = glacis.
+	;   Gates of Hell body1 "Hull" = RobZ body2, its body2 "Superstructure" = RobZ body1. Real mm, not cast.
+	;   Was ("vol_body_part_lower" name(body1)) and (... name(body2)): every slot from the body area 30 30 21 17.
+	{volume "body1"	; upper hull (superstructure)
+		{tags "body"}
+		{component "body"}
+		{thickness 30	; side walls (left slot, both sides), [G] Gates of Hell panzer3e.ext:27 base 30; was 30 (body area)
+			{front	30}	; driver plate, [G] Gates of Hell panzer3e.ext:27 (base 30, no front key); was 30 (body area, it stays the area value)
+			{top	16}	; hull roof, engine deck and its rear slope, [G] Gates of Hell panzer3e.ext:28, :36; was 17 (body area)
+			{right	16}	; floor of the rear overhang (form b, own slot), [G] Gates of Hell panzer3e.ext:38 (engine bottom); was 17 (body area, bottom slot)
+			{rear	20}	; upper rear plate and rear deck slope, [G] Gates of Hell panzer3e.ext:37 (engine rear 20; real 21 [K]); was 21 (body area)
+			{bottom	0.1}	; inner face over body2 (not exposed), as the built pz3j; was 17 (body area)
+		}
+	}
+	{volume "body2"	; lower hull
+		{tags "body"}
+		{component "body"}
+		{thickness 30	; side walls (left slot, both sides), [G] Gates of Hell panzer3e.ext:18 base 30; was 30 (body area)
+			{front	30}	; upper and lower nose, [G] Gates of Hell panzer3e.ext:19 (Hull front 30); was 30 (body area, it stays the area value)
+			{top	0.1}	; inner face under body1 (not exposed); was 17 (body area)
+			{right	25}	; glacis (form b, own slot), [G] Gates of Hell panzer3e.ext:20 (top 25 "Glacis"); was 30 (body area, left slot)
+			{rear	20}	; lower rear plate, [G] Gates of Hell panzer3e.ext:37 (engine rear 20; real 21 [K]); was 21 (body area)
+			{bottom	16}	; belly, [G] Gates of Hell panzer3e.ext:22; was 17 (body area)
+		}
+	}
 
 
-	("armor_medium" turret(30 30 30 12) body(30 30 21 17))
+	; 2026-11-30 armour split (owner: "yes begin doing it"; "Assume goh is right"): body side and top 0 so the own plates of body1 and body2 above
+	;   are read; front 30 and rear 20 stay on the area (rear 20 = [G] Gates of Hell panzer3e.ext:37 engine rear; was 21).
+	;   Turret 30 30 30 10 = [G] Gates of Hell panzer3e.ext:42-44 turret1 (base 30, top 10).
+	("armor_medium" turret(30 30 30 10) body(30 0 20 0))	; was turret(30 30 30 12) body(30 30 21 17)
 	("armor_engine"  t(10 30 21 17))
 	("armor_mantlet" t(37))
+	; 2026-11-30 armour split (owner: "yes begin doing it"; "Assume goh is right"): the model names its mantlet "mantled", which the "mantlet*" area does not cover
+	;   (its first tag is the model name "mantled"): it read 0 on every slot. Own figure 20 on every slot (layered,
+	;   owner: "use layered plates"), [G] Gates of Hell panzer3f.ext:56-58 mantlet1 base 20 (front 30 where it lies over the turret front); Gates of Hell panzer3e has no mantlet volume, the F figure is brought over (owner: "If versions are different and the only option in robz then just bring the info over and note it"); not cast; as pz3j.def and pz4g.def; was 0.
+	;   The armor_mantlet line above is left as it is: the model has no "mantlet" volume, so it covers nothing.
+	{volume "mantled"
+		{tags "mantlet"}
+		{component "mantlet"}
+		{thickness 20}
+	}
+	; 2026-11-30 (owner: "yes begin doing it"; "move the mantlet to gun group , remove it from the spalling"): mantled has a plate
+	;   behind it (turret front 30, 49 of 49 rays; model ray check E:/arsenal-tmp/wave18/splits/germedium/behind.before.txt), so it is part
+	;   of the gun: the volume tag "mantlet_gun" takes it out of the spall rows and the turret hit rows (tank.inc
+	;   damage_process_bullet_hit); "-turret" drops a turret tag if one is set; was: no armour and no mantlet tag
+	{volume "mantled" {tags "-turret mantlet mantlet_gun"}}
 
 	("crew_4_human")
 

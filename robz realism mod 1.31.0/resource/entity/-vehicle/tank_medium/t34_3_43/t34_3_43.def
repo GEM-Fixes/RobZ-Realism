@@ -10,13 +10,49 @@
 	("vol_body_part_component_first" name(body1))
 	("vol_body_part_component_first" name(body2))
 	{Volume "Gun"
-		{thickness 30}
+		;	{thickness 30}	2026-12-03 (owner 2026-12-03: "get all the entities done, dont stop"): leftover own figure, hidden by the "gun" area (front 30 reads 25, top 30 reads 25, left 30 reads 25, right 30 reads 25, rear 30 reads 25, bottom 30 reads 25; eGameEntityArmor.cpp:135), now a comment; the figure read does not change
 	}
 	("vol_turret_part_component_first" name(turret1))
 	("vol_turret_part_component_first" name(turret2))
 	("vol_turret_part_component_first" name(turret3))
 
-	("armor_medium"  turret(90 75 75 20) body(45 45 45 20))
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own plates of body1; version note: T-34-85 1943 (D-5T); Gates of Hell has the 1944 T-34-85 only (t3485_44), same hull and turret plates, brought over and noted (owner: "If versions are different and the only option in robz then just bring the info over and note it")
+	{volume "body1"
+		{thickness 45	; base: lower hull side 45, [G] Gates of Hell t3485_44.ext:32; read on front, rear, left, right; was front 45, rear 45, left 45, right 45
+			{top	0.1}	; top inner top under body2 (re-tagged from front, form b), not a plate 0.1, method (exit face test); was 20
+			{bottom	20}	; bottom belly 20, [G] Gates of Hell t3485_44.ext:32; was 20
+		}
+	}
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own plates of body2; version note: T-34-85 1943 (D-5T); Gates of Hell has the 1944 T-34-85 only (t3485_44), same hull and turret plates, brought over and noted (owner: "If versions are different and the only option in robz then just bring the info over and note it")
+	{volume "body2"
+		{thickness 45	; base: upper hull side 45, [G] Gates of Hell t3485_44.ext:40; read on front, rear, left, right; was front 45, rear 45, left 45, right 45
+			{top	20}	; top engine deck and hull roof in one slot (deck 20 taken; roof 16 left, one slot) 20, [G] Gates of Hell t3485_44.ext:76; was 20
+			{bottom	20}	; bottom inner floor of the superstructure 20, [G] Gates of Hell t3485_44.ext:40; was 20
+		}
+	}
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own plates of turret1; version note: T-34-85 1943 (D-5T); Gates of Hell has the 1944 T-34-85 only (t3485_44), same hull and turret plates, brought over and noted (owner: "If versions are different and the only option in robz then just bring the info over and note it")
+	{volume "turret1"
+		{thickness 68	; base: cast turret side 68 (cast: nominal 75 mm x 0.9066 (0.7866 + 0.0016 x 75, capped at 1; owner 2026-11-29 "As recommended") = 68, owner: "Build the cast factor in but comment it"), [G] Gates of Hell t3485_44.ext:92; read on left, right, bottom; was left 75, right 75, bottom 20
+			{front	83.8}	; front turret front (re-tagged from top, form b) 83.8 (cast: nominal 90 mm x 0.9306 (0.7866 + 0.0016 x 90, capped at 1; owner 2026-11-29 "As recommended") = 83.8, owner: "Build the cast factor in but comment it"), [G] Gates of Hell t3485_44.ext:92; was 90
+			{rear	45.2}	; rear turret rear 45.2 (cast: nominal 52 mm x 0.8698 (0.7866 + 0.0016 x 52, capped at 1; owner 2026-11-29 "As recommended") = 45.2, owner: "Build the cast factor in but comment it"), [G] Gates of Hell t3485_44.ext:92; was 75
+			{top	16.4}	; top turret roof and front roof slope 16.4 (cast: nominal 20 mm x 0.8186 (0.7866 + 0.0016 x 20, capped at 1; owner 2026-11-29 "As recommended") = 16.4, owner: "Build the cast factor in but comment it"), [G] Gates of Hell t3485_44.ext:92; was 20
+		}
+	}
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own plates of turret2; version note: T-34-85 1943 (D-5T); Gates of Hell has the 1944 T-34-85 only (t3485_44), same hull and turret plates, brought over and noted (owner: "If versions are different and the only option in robz then just bring the info over and note it")
+	{volume "turret2"
+		{thickness 83.8	; base: gun mantlet block (front and cheeks) 83.8 (cast: nominal 90 mm x 0.9306 (0.7866 + 0.0016 x 90, capped at 1; owner 2026-11-29 "As recommended") = 83.8, owner: "Build the cast factor in but comment it"), [G] Gates of Hell t3485_44.ext:101; read on front, left, right, top, bottom; was front 90, left 75, right 75, top 20, bottom 20
+			{rear	0.1}	; rear inner face against the turret front, not a plate 0.1, method (exit face test); was 75
+		}
+	}
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own plates of turret3; version note: T-34-85 1943 (D-5T); Gates of Hell has the 1944 T-34-85 only (t3485_44), same hull and turret plates, brought over and noted (owner: "If versions are different and the only option in robz then just bring the info over and note it")
+	{volume "turret3"
+		{thickness 68	; base: turret ring (cylinder: one slot for all sides) 68 (cast: nominal 75 mm x 0.9066 (0.7866 + 0.0016 x 75, capped at 1; owner 2026-11-29 "As recommended") = 68, owner: "Build the cast factor in but comment it"), [G] Gates of Hell t3485_44.ext:84; read on front, rear, left, right, top, bottom; was front 90, rear 75, left 75, right 75, top 20, bottom 20
+		}
+	}
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret_drive (internal module box) own 0, as on t34_2 (owner 2026-11-29 "3.2 0"); was the turret area
+	; 2026-12-03 (owner 2026-12-03: "get all the entities done, dont stop"): t34-85_43.mdl has no volume "turret_drive", so this line set nothing (armour tool: not in the model); now a comment, no figure changes; was a 1-line volume block
+	;	{volume "turret_drive"	{thickness 0}}
+	("armor_medium"  turret(0 0 0 0) body(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): sides 0, own plates below read (eGameEntityArmor.cpp:135); was turret(90 75 75 20) body(45 45 45 20)
 	("armor_mantlet" t(90))
 	("armor_engine"  t(45 45 45 20))
 	("rus_4x_sight")

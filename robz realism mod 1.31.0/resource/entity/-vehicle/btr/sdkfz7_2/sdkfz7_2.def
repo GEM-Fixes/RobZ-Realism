@@ -25,27 +25,27 @@
 	{volume "body1"	;кабина
 		{tags "body"}
 		{component "body"}
-		{thickness 8
+		{thickness 14.5	; 2026-12-03 (owner: "get all the entities done"; "Assume goh is right"): armoured cab 14.5 [G] GoH sdkfz7_2.ext body2, body3 14.5; was 8
 			;	{front	8}
 			;	{rear	8}
-			{top	6}
+			{top	8}	; 2026-12-03 (owner: "get all the entities done"; "Assume goh is right"): cab roof 8 [G] GoH sdkfz7_2.ext body3 top 8; was 6
 			{bottom	6}
 		}
 	}
 	{volume "body2"	;моторное не бронировано
 		{tags "body"}
 		{component "body"}
-		{thickness 3}
+		{thickness 4}	; 2026-12-03 (owner: "get all the entities done"; "Assume goh is right"): bonnet 4 [G] GoH sdkfz7_2.ext body1, body4-9 4; was 3
 	}
 	{volume "body3"	;пол кузова
 		{tags "body"}
 		{component "body"}
-		{thickness 3}
+		{thickness 4}	; 2026-12-03 (owner: "get all the entities done"; "Assume goh is right"): cargo bed floor 4 [G] GoH sdkfz7_2.ext body4-9 4; was 3
 	}
 	{volume "mantlet"
 		{component "turret"}
 		{tags "turret"}
-		{thickness 7}
+		{thickness 4.5}	; 2026-12-03 (owner: "get all the entities done"; "Assume goh is right"): Flak 36 gun shield 4.5 [G] GoH sdkfz7_2.ext shield, shield_gun 4.5; was 7
 	}
 	{Volume "gun"
 		{thickness 10}
@@ -53,10 +53,10 @@
 		{able {Visible 0} {Obstacle 0} {Contact 0}}
 	}
 	{volume "turret"
-		{thickness 10}
+		{thickness 8}	; 2026-12-03 (owner: "get all the entities done"; "Assume goh is right"): gun mount 8 [G] GoH sdkfz7_2.ext turret1-4 8; was 10
 	}
 	{volume "engine"
-		{thickness 2}
+		{thickness 4}	; 2026-12-03 (owner: "get all the entities done"; "Assume goh is right"): engine 4 [G] GoH sdkfz7_2.ext engine1, engine2 4; was 2
 	}
 	; --- end Godny hitbox armor ---
 	{component "sticky_body"}
@@ -71,7 +71,7 @@
 	{extender "shield"
 		{on}
 	}
-	("shield" args 10)
+	("shield" args 4.5)	; 2026-12-03 (owner: "get all the entities done"; "Assume goh is right"): side shields shieldl1, shieldr1 4.5 [G] GoH sdkfz7_2.ext shield, shield_gun 4.5; was args 10
 	{component "shieldl1" {tags "shield"}}
 	{component "shieldr1" {tags "shield"}}
 

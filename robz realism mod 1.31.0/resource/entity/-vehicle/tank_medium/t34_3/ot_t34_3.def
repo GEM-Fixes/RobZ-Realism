@@ -14,6 +14,7 @@
 		{thickness 45	;нижний борт 45мм
 			;	{front	45}
 			;	{rear	45}
+			; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): top inner top under body2, not a plate 0.1, method (exit face test); was 20 (own 0.1)
 			{top	0.1}	;внутренн€€ стенка
 			{bottom	20}
 		}
@@ -24,8 +25,10 @@
 		{able {holed}}
 		{thickness 45
 			;	{front	45}
+			; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): rear inner bulkhead 10, [G] Gates of Hell t3485_44.ext:40; was 45 (own 10)
 			{rear	10}	;стенка мто
-			{top	20}
+			; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): top hull roof 16, [G] Gates of Hell t3485_44.ext:40; was 20
+			{top	16}
 			{bottom	20}
 		}
 	}
@@ -33,6 +36,7 @@
 		{tags "body"}
 		{component "body"}
 		{thickness 45
+			; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): front inner bulkhead 10, [G] Gates of Hell t3485_44.ext:76; was 45 (own 10)
 			{front	10}	;стенка мто
 			;	{rear	45}
 			{top	20}	;мто
@@ -42,8 +46,10 @@
 	{volume "body4"	;люк мехвода
 		{tags "body"}
 		{component "body"}
-		{thickness 75
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): base driver hatch 68 (cast: nominal 75 mm x 0.9066 (0.7866 + 0.0016 x 75, capped at 1; owner 2026-11-29 "As recommended") = 68, owner: "Build the cast factor in but comment it"), [G] Gates of Hell t3485_44.ext:64; read on front, left, right, top, bottom; was front 45, left 45, right 45, top 20, bottom 20 (own base 75)
+		{thickness 68
 			;	{front	75}
+			; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): rear inner wall, not a plate 0.1, method (exit face test); was 45 (own 0.1)
 			{rear	0.1}	;внутренн€€ стенка
 		}
 	}
@@ -51,34 +57,48 @@
 		{tags "turret"}
 		{component "turret"}
 		{able {holed}}
-		{thickness 75
-			{front	90}
-			{rear	52}
-			{top	20}
-			{bottom	20}
-			{right	40}	;лобовой скос крыши
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): base cast turret side 68 (cast: nominal 75 mm x 0.9066 (0.7866 + 0.0016 x 75, capped at 1; owner 2026-11-29 "As recommended") = 68, owner: "Build the cast factor in but comment it"), [G] Gates of Hell t3485_44.ext:92; read on left; was left 75 (own base 75)
+		{thickness 68
+			; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): front turret front 83.8 (cast: nominal 90 mm x 0.9306 (0.7866 + 0.0016 x 90, capped at 1; owner 2026-11-29 "As recommended") = 83.8, owner: "Build the cast factor in but comment it"), [G] Gates of Hell t3485_44.ext:92; was 90
+			{front	83.8}
+			; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): rear turret rear 45.2 (cast: nominal 52 mm x 0.8698 (0.7866 + 0.0016 x 52, capped at 1; owner 2026-11-29 "As recommended") = 45.2, owner: "Build the cast factor in but comment it"), [G] Gates of Hell t3485_44.ext:92; was 75 (own 52)
+			{rear	45.2}
+			; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): top turret roof 16.4 (cast: nominal 20 mm x 0.8186 (0.7866 + 0.0016 x 20, capped at 1; owner 2026-11-29 "As recommended") = 16.4, owner: "Build the cast factor in but comment it"), [G] Gates of Hell t3485_44.ext:92; was 20
+			{top	16.4}
+			; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): bottom turret floor at the ring (no own figure, base) 68 (cast: nominal 75 mm x 0.9066 (0.7866 + 0.0016 x 75, capped at 1; owner 2026-11-29 "As recommended") = 68, owner: "Build the cast factor in but comment it"), [G] Gates of Hell t3485_44.ext:92; was 20
+			{bottom	68}
+			; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): right turret front roof slope (roof plate) 16.4 (cast: nominal 20 mm x 0.8186 (0.7866 + 0.0016 x 20, capped at 1; owner 2026-11-29 "As recommended") = 16.4, owner: "Build the cast factor in but comment it"), [G] Gates of Hell t3485_44.ext:92; was 75 (own 40)
+			{right	16.4}	;лобовой скос крыши
 		}
 	}
 	{volume "turret1"	;барбет
 		{tags "turret"}
 		{component "turret"}
-		{thickness 75
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): base turret ring band 68 (cast: nominal 75 mm x 0.9066 (0.7866 + 0.0016 x 75, capped at 1; owner 2026-11-29 "As recommended") = 68, owner: "Build the cast factor in but comment it"), [G] Gates of Hell t3485_44.ext:84; read on left, right; was left 75, right 75 (own base 75)
+		{thickness 68
 			;	{front	75}
 			;	{rear	75}
+			; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): top inner top, not a plate 0.1, method (exit face test); was 20 (own 0.1)
 			{top	0.1}	;внутренн€€ стенка
-			{bottom	20}
+			; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): bottom ring 68 (cast: nominal 75 mm x 0.9066 (0.7866 + 0.0016 x 75, capped at 1; owner 2026-11-29 "As recommended") = 68, owner: "Build the cast factor in but comment it"), [G] Gates of Hell t3485_44.ext:84; was 20
+			{bottom	68}
+			; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): rear ring rear 45.2 (cast: nominal 52 mm x 0.8698 (0.7866 + 0.0016 x 52, capped at 1; owner 2026-11-29 "As recommended") = 45.2, owner: "Build the cast factor in but comment it"), [G] Gates of Hell t3485_44.ext:84; was 75
+			{rear	45.2}
+			; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): front ring front 83.8 (cast: nominal 90 mm x 0.9306 (0.7866 + 0.0016 x 90, capped at 1; owner 2026-11-29 "As recommended") = 83.8, owner: "Build the cast factor in but comment it"), [G] Gates of Hell t3485_44.ext:84; was 90
+			{front	83.8}
 		}
 	}
 	("vol_body_hole_only" name(hole_bod))
 	("vol_turret_hole_only" name(hole_man))
 	{volume "mantlet"
-		{thickness 90
+		; 2026-12-03 (owner 2026-12-03: "get all the entities done, dont stop"): leftover own figure, hidden by the "mantlet" area (front 90 reads 83.8, top 90 reads 83.8, left 90 reads 83.8, right 90 reads 83.8, bottom 90 reads 83.8; eGameEntityArmor.cpp:135), now a comment; the figure read does not change
+		;	{thickness 90
 			;	{front	90}
-			{rear	15}	;орудие дает небольшую броню
-		}
+			;	{rear	15}	;орудие дает небольшую броню	2026-12-03 (owner 2026-12-03: "get all the entities done, dont stop"): leftover own figure, hidden by the "mantlet" area (rear 15 reads 83.8; eGameEntityArmor.cpp:135), now a comment; the figure read does not change
+		;	}
 	}
 	{volume "engine"
-		{thickness 10}
+		;	{thickness 10}	2026-12-03 (owner 2026-12-03: "get all the entities done, dont stop"): leftover own figure, hidden by the "engine" area (front 10 reads 45, top 10 reads 20, left 10 reads 45, right 10 reads 45, rear 10 reads 45, bottom 10 reads 20; eGameEntityArmor.cpp:135), now a comment; the figure read does not change
 	}
 	{volume "inventory"
 		{thickness 5}
@@ -90,13 +110,24 @@
 	}
 	; --- end Godny hitbox armor ---
 	{Volume "Gun"
-		{thickness 30}
+		;	{thickness 30}	2026-12-03 (owner 2026-12-03: "get all the entities done, dont stop"): leftover own figure, hidden by the "gun" area (front 30 reads 25, top 30 reads 25, left 30 reads 25, right 30 reads 25, rear 30 reads 25, bottom 30 reads 25; eGameEntityArmor.cpp:135), now a comment; the figure read does not change
 	}
-	("vol_turret_part_component_first" name(turret2))
-	("vol_turret_part_component_first" name(turret3))
+	;	("vol_turret_part_component_first" name(turret2))	; 2026-12-03 (owner 2026-12-03: "get all the entities done, dont stop"): t34-85.mdl has no volume "turret2", so this line set nothing; now a comment, no figure changes
+	;	("vol_turret_part_component_first" name(turret3))	; 2026-12-03 (owner 2026-12-03: "get all the entities done, dont stop"): t34-85.mdl has no volume "turret3", so this line set nothing; now a comment, no figure changes
 
-	("armor_medium"  turret(90 75 75 20) body(45 45 45 20))
-	("armor_mantlet" t(90))
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret2, turret3 (no shape in the model, vol_turret_part_component_first) are in the turret area;
+	;   with its sides 0 they get own values: cast turret 68 (nominal 75 x 0.9066), roof 16.4 (nominal 20 x 0.8186), cast factor 0.7866 + 0.0016 x mm, owner: "Build the cast factor in but comment it", [G] Gates of Hell t3485_44.ext:92; was the turret area
+	; 2026-12-03 (owner 2026-12-03: "get all the entities done, dont stop"): t34-85.mdl has no volume "turret2", so this line set nothing (armour tool: not in the model); now a comment, no figure changes; was a 1-line volume block
+	;	{volume "turret2"	{thickness 68 {top 16.4}}}
+	; 2026-12-03 (owner 2026-12-03: "get all the entities done, dont stop"): t34-85.mdl has no volume "turret3", so this line set nothing (armour tool: not in the model); now a comment, no figure changes; was a 1-line volume block
+	;	{volume "turret3"	{thickness 68 {top 16.4}}}
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret_drive (internal module box) own 0, as on t34_2 (owner 2026-11-29 "3.2 0"); was the turret area
+	; 2026-12-03 (owner 2026-12-03: "get all the entities done, dont stop"): t34-85.mdl has no volume "turret_drive", so this line set nothing (armour tool: not in the model); now a comment, no figure changes; was a 1-line volume block
+	;	{volume "turret_drive"	{thickness 0}}
+	("armor_medium"  turret(0 0 0 0) body(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): sides 0, own plates read (eGameEntityArmor.cpp:135); was turret(90 75 75 20) body(45 45 45 20)
+	("armor_mantlet" t(83.8))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet gun mantlet 83.8 (cast: nominal 90 mm x 0.9306 (0.7866 + 0.0016 x 90, capped at 1; owner 2026-11-29 "As recommended") = 83.8, owner: "Build the cast factor in but comment it"), [G] Gates of Hell t3485_44.ext:101; was 90
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"), layered mantlet (owner 2026-11-29: "move the mantlet to gun group , remove it from the spalling"): mantlet has a plate behind it (turret front 83.8; ray check E:/arsenal-tmp/wave6/mantlet/behind.js, 100 % of rays), so it is part of the gun; was counted as turret
+	{volume "mantlet" {tags "-turret mantlet_gun"}}
 	("armor_engine"  t(45 45 45 20))
 	("rus_4x_sight")
 

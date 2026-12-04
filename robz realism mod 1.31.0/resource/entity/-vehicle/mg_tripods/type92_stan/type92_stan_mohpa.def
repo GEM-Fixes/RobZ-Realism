@@ -4,5 +4,7 @@
 	; 2026-11-30 owner: "59.6 a": body (tripod or stand frame) 10 -> 3 mm, tube and sheet steel of the mount [I], design 6.1;
 	; calibre 12 gate: rifle-calibre rounds add no wear (eGameEntityArmor.cpp:156-157), coordinator interim until a wear system;
 	; durability pierce 9: a 12.7 mm or AT rifle round that passes wears 3/9 of one spot, not the whole body at once
-	{armor {setting "body" {thickness 3} {threshold {pierce {calibre 12}}} {durability {pierce {value 9}}}}}
+	{armor {setting "body" {thickness 5} {threshold {pierce {calibre 12}}} {durability {pierce {value 9}}}}}
+	; 2026-12-03 owner: "Assume goh is right" (MACE same rule): body area 3 -> 5 [M] MACE +japan/cannon/stationary_type_92_hmg_short/stationary_type_92_hmg_short.def:6-14 (leg1-3 thickness 5);
+	; body2-4 are the tripod legs, body1 the centre post (no own figure, takes the area: listed); was 3 (owner "59.6 a")
 }

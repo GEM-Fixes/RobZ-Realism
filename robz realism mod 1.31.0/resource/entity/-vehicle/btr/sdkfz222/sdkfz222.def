@@ -15,17 +15,21 @@
 	{volume "body1"	;верхн€€ часть бо
 		{tags "body"}
 		{component "body"}
-		{thickness 8
+		{thickness 9	; 2026-11-30 armour split ("yes begin doing it"): hull upper walls, [G] Gates of Hell sdkfz222a.ext:19; was base 8
+			{top	6}	; 2026-11-30 armour split ("yes begin doing it"): roof (runs on under the open turret), [G] Gates of Hell sdkfz222a.ext:20; was 8
+			{rear	6}	; 2026-11-30 armour split ("yes begin doing it"): [G] Gates of Hell sdkfz222a.ext:22; was 8
 			{front	15}
-			{bottom	5}
+			{bottom	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner face on body2; was 5
 		}
 	}
 	{volume "body2"	;нижн€€ часть корпуса
 		{tags "body"}
 		{component "body"}
-		{thickness 8
+		{thickness 9	; 2026-11-30 armour split ("yes begin doing it"): lower hull walls, [G] Gates of Hell sdkfz222a.ext:26; was base 8
+			{top	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner face under body1; was 8
+			{rear	6}	; 2026-11-30 armour split ("yes begin doing it"): firewall to the engine, [G] Gates of Hell sdkfz222a.ext:27; was 8
 			{front	15}
-			{bottom	5}
+			{bottom	4}	; 2026-11-30 armour split ("yes begin doing it"): belly, [G] Gates of Hell sdkfz222a.ext:28; was 5
 		}
 	}
 	{Volume "body3"	;дно, рама
@@ -36,14 +40,18 @@
 	{Volume "body4"	;моторное
 		{tags "body"}
 		{component "body"}
-		{thickness 8
-			{front	5}
-			{bottom	5}
+		{thickness 9	; 2026-11-30 armour split ("yes begin doing it"): engine compartment sides, [G] Gates of Hell sdkfz222a.ext:53; was base 8
+			{top	6}	; 2026-11-30 armour split ("yes begin doing it"): engine deck, [G] Gates of Hell sdkfz222a.ext:54; was 8
+			{rear	4}	; 2026-11-30 armour split ("yes begin doing it"): engine rear, [G] Gates of Hell sdkfz222a.ext:56; was 8
+			{front	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner face on the firewall (body2 rear); was 5
+			{bottom	4}	; 2026-11-30 armour split ("yes begin doing it"): [G] Gates of Hell sdkfz222a.ext:57; was 5
 		}
 	}
 	{volume "turret"
-		{thickness 8
-			{front	15}
+		{thickness 10	; 2026-11-30 armour split ("yes begin doing it"): turret walls, [G] Gates of Hell sdkfz222a.ext:61; was base 8
+			{bottom	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner face, turret ring on the hull; was 8
+			{top	0.1}	; 2026-11-30 armour split ("yes begin doing it"): open top, wire mesh screens only; was 8
+			{front	10}	; 2026-11-30 armour split ("yes begin doing it"): all turret walls sit on the front slot of this vol, [G] Gates of Hell sdkfz222a.ext:61; was 15
 		}
 	}
 	{Volume "Gun"
@@ -59,12 +67,12 @@
 		{thickness 6}
 	}
 	; --- end Godny hitbox armor ---
-	{Volume "doorturret1"
-		{thickness 3}
-	}
-	{Volume "doorturret"
-		{thickness 3}
-	}
+	;{Volume "doorturret1"	; 2026-12-03 (owner: "get all the entities done"): dead line, sdkfz222.mdl has no volume doorturret1; kept as a comment, was live
+		;{thickness 3}
+	;}
+	;{Volume "doorturret"	; 2026-12-03 (owner: "get all the entities done"): dead line, sdkfz222.mdl has no volume doorturret; kept as a comment, was live
+		;{thickness 3}
+	;}
 	("armor_medium" args 1.2)
 
 	{extender "inventory"

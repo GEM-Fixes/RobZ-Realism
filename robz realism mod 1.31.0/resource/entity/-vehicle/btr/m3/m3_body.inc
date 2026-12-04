@@ -20,6 +20,8 @@
 	{tags "body"}
 	{able {holed}}
 	{thickness 6.35
+			{rear	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, cab opens into the rear compartment; was own 6.35, read 6.35 own
+			{top	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): open cab top (owner rule: open tops 0.1); was own 6.35, read 6.35 own
 		{front	12.7}
 		;	{rear	6.35}
 		;	{top	6.35}
@@ -32,6 +34,7 @@
 	{component "body"}
 	{able {holed}}
 	{thickness 6.35
+			{top	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): open rear compartment top (owner rule: open tops 0.1); was own 6.35, read 6.35 own
 		{front	0.1}	;внутренн€€ стенка
 	;	{rear	6.35}
 	;	{top	6.35}
@@ -63,6 +66,7 @@
 	{component "body"}
 	{able {holed}}
 	{thickness 6.35
+			{top	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): open MG pulpit top (owner rule: open tops 0.1); was own 6.35, read 6.35 own
 		;	{front	6.35}
 		;	{rear	6.35}
 		;	{top	6.35}
@@ -89,11 +93,11 @@
 ; --- end Godny hitbox armor ---
 {component "sticky_body"}
 
-("vol_body_plate_lower" name(body6) mm(15))
-("vol_body_plate_lower" name(body7) mm(15))
-{Volume "fuel"
-	{thickness 1}
-}
+;("vol_body_plate_lower" name(body6) mm(15))	; 2026-12-03 (owner: "get all the entities done"): dead line, its model (body, body1-5) has no volume body6; kept as a comment, was live
+;("vol_body_plate_lower" name(body7) mm(15))	; 2026-12-03 (owner: "get all the entities done"): dead line, its model (body, body1-5) has no volume body7; kept as a comment, was live
+;{Volume "fuel"	; 2026-12-03 (owner: "get all the entities done"): dead line, its model has no volume fuel; kept as a comment, was live
+	;{thickness 1}
+;}
 
 ("armor_light_btr" args 1.0)
 

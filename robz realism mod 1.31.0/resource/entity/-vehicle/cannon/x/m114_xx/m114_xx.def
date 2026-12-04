@@ -1,0 +1,25 @@
+; 2026-12-03 (owner: "Copy them"): wreck job 4.
+; Copied from the base game (same virtual path) on 2026-12-03 so that this mod copy overrides the base wreck def.
+; Why: the wreck model now carries the hit volumes of the living m114 (mod copy of the wreck .mdl); each volume
+; below takes the figures the living def reads now. Only this .def and the .mdl are copied; meshes, textures and animations stay in the base game.
+{game_entity
+	{Extension "m114_xx.mdl"}
+	{Volume "gun_rot"
+	}
+	{Volume "gun"
+	}
+	{Volume "part1"
+	}
+	{Volume "part2"
+	}
+	{Volume "part3"
+	}
+	{Volume "part4"
+	}
+	{Volume "turret"
+	}
+	{Volume "wheelleft"
+	}
+	{Volume "wheelright"
+	}
+}

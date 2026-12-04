@@ -3,30 +3,54 @@
 	(include "/properties/selection/vehicle.inc"  scale(1.2))
 	{props "medium"  "turret_rotator" "vision_vehicle_medium" "muzzle_medium"}
 
-	("armor_medium_custom" turret(76 51 51 32) body(51 38 38 51))
+	("armor_medium_custom" turret(0 0 0 0) body(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): sides 0, own plates read (eGameEntityArmor.cpp:135); was turret(76 51 51 32) body(51 38 38 51)
 	("armor_engine"  t(40 38 38 25))
-	("armor_mantlet" t(76))
+	("armor_mantlet" t(38.1))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): 37 mm turret gun shield, [G] Gates of Hell grant.ext:103 (barrel1 38.1); was 76
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): the mantlet has a plate behind it (turret front 69.2), so it is part of the gun
+	;   (owner 2026-11-29: "move the mantlet to gun group , remove it from the spalling"): "-turret" drops the turret tag,
+	;   "mantlet_gun" sends a pierce to the gun rows only (tank.inc); was: counted as turret or as nothing
+	{volume "mantlet" {tags "-turret mantlet_gun"}}
+	{volume "turret"	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own plates for every slot (the class macro sides are 0)
+		{thickness 44.1	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): cast turret side, [G] Gates of Hell grant.ext:84; cast: nominal 50.8 mm x 0.8679 = 44.1; base
+			{front	26.6}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): cast turret roof (front slot faces up), [G] Gates of Hell grant.ext:86; cast: nominal 31.8 mm x 0.8375 = 26.6; was read 76 (area turret)
+			{rear	44.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): cast turret side, [G] Gates of Hell grant.ext:84; cast: nominal 50.8 mm x 0.8679 = 44.1; was read 51 (area turret)
+			{left	44.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): cast turret rear (left slot faces back), [G] Gates of Hell grant.ext:84; cast: nominal 50.8 mm x 0.8679 = 44.1; was read 51 (area turret)
+			{right	69.2}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): cast turret front (right slot faces forward), [G] Gates of Hell grant.ext:85; cast: nominal 76.2 mm x 0.9085 = 69.2; was read 51 (area turret)
+			{top	44.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret floor at the ring (top slot faces down), [G] Gates of Hell grant.ext:84; cast: nominal 50.8 mm x 0.8679 = 44.1; was read 32 (area turret)
+			{bottom	44.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): cast turret side, [G] Gates of Hell grant.ext:84; cast: nominal 50.8 mm x 0.8679 = 44.1; was read 32 (area turret)
+		}
+	}
 	("us_3x_sight")
 
 	{volume "body"
 		{component "body"}
-		{thickness 51}
+		{thickness 38.1	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): hull side, [G] Gates of Hell grant.ext:35; base; was 51
+			{front	50.8}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): front: one slot holds the cast nose (44.1 cast), upper front 50.8 and the driver glacis 38.1; upper front figure kept, [G] Gates of Hell grant.ext:36; was own 51, read 51 (area body)
+			{rear	38.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): rear plate (engine3), [G] Gates of Hell grant.ext:77; was own 51, read 38 (area body)
+			{left	38.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): hull side, [G] Gates of Hell grant.ext:35; was own 51, read 38 (area body)
+			{right	38.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): hull side, [G] Gates of Hell grant.ext:35; was own 51, read 38 (area body)
+			{top	12.7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): hull roof and engine deck (one slot), [G] Gates of Hell grant.ext:44; was own 51, read 51 (area body)
+			{bottom	25}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): belly, [G] Gates of Hell grant.ext:39; was own 51, read 51 (area body)
+		}
 		{tags "body"}
 	}
 	{volume "gun"
 		{component "gun"}
-		{thickness 10}
+		; 2026-12-03 (owner: "get all the entities done"): old own gun thickness (thickness 10) never read: the class area gun gives every slot (20); turned into a comment, was a live line
+		;{thickness 10}
 	}
 	{volume "gun2"
 		{component "gun2"}
-		{thickness 10}
+		; 2026-12-03 (owner: "get all the entities done"): old own gun2 thickness (thickness 10) never read: the class area gun gives every slot (20); turned into a comment, was a live line
+		;{thickness 10}
 	}
 	{component "gun2"
 		{RepairTime 10}
 	}
 	{volume "engine"
 		{component "engine"}
-		{thickness 38}
+		; 2026-12-03 (owner: "get all the entities done"): old own engine thickness (thickness 38) never read: the class area engine gives every slot (40/25/38); turned into a comment, was a live line
+		;{thickness 38}
 	}
 
 	("crew_61_human")

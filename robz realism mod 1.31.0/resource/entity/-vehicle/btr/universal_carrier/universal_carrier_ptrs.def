@@ -10,46 +10,47 @@
 	("vol_sticky_grenade_target" name(sticky))
 	{Volume "body"	;нижн€€ часть корпуса
 		{able {holed}}
-		{thickness 8
-			{front	10}
+		{thickness 10	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): plate 10 [G] universal_carrier_mk1.ext body1-5 base 10; base; was 8
+			{front	10}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): plate 10 [G] universal_carrier_mk1.ext body1-5 base 10; own value now read; was own 10, read 12 (area body)
 			;	{rear	8}
-			{top	6}
-			{bottom	4}
-			{right	6}	;гласис ?мм
+			{top	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, under body1 and body2; was own 6, read 8 (area body)
+			{bottom	10}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): plate 10 [G] universal_carrier_mk1.ext body1-5 base 10; was own 4, read 8 (area body)
+			{right	10}	;гласис ?мм	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): plate 10 [G] universal_carrier_mk1.ext body1-5 base 10; was own 6, read 8 (area body)
 		}
 	}
 	{volume "body1"	;десантное
 		{component "body"}
 		{tags "body"}
 		{able {holed}}
-		{thickness 8
+		{thickness 10	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): plate 10 [G] universal_carrier_mk1.ext body1-5 base 10; base; was 8
+			{front	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; was own 8, read 12 (area body)
 			;	{front	8}
 			;	{rear	8}
-			{top	6}
-			{bottom	4}
+			{top	7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): top 7 [G] universal_carrier_mk1.ext body1 top 7 (engine cover and open rear bays in one slot); was own 6, read 8 (area body)
+			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; was own 4, read 8 (area body)
 		}
 	}
 	{volume "body2"	;отделение управлени€
 		{component "body"}
 		{tags "body"}
 		{able {holed}}
-		{thickness 8
-			{front	10}
-			{rear	0.1}	;внутренн€€ стенка
-			{top	6}
-			{bottom	4}
-			{right	0.1}	;внутренн€€ стенка
+		{thickness 10	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): plate 10 [G] universal_carrier_mk1.ext body1-5 base 10; base; was 8
+			{front	10}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): plate 10 [G] universal_carrier_mk1.ext body1-5 base 10; own value now read; was own 10, read 12 (area body)
+			{rear	0.1}	;внутренн€€ стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; own value now read; was own 0.1, read 8 (area body)
+			{top	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): open crew compartment (owner rule: open tops 0.1); was own 6, read 8 (area body)
+			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; was own 4, read 8 (area body)
+			{right	0.1}	;внутренн€€ стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; own value now read; was own 0.1, read 8 (area body)
 		}
 	}
 	{volume "body3"	;место стрелка
 		{component "body"}
 		{tags "body"}
 		{able {holed}}
-		{thickness 10
+		{thickness 10	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): plate 10 [G] universal_carrier_mk1.ext body1-5 base 10; base, own value now read on front, left, right; was read front 12 (area body), left 8 (area body), right 8 (area body)
 			;	{front	10}
-			{rear	0.1}	;внутренн€€ стенка
-			{top	6}
-			{bottom	0.1}	;внутренн€€ стенка
+			{rear	0.1}	;внутренн€€ стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; own value now read; was own 0.1, read 8 (area body)
+			{top	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): open gunner box (owner rule: open tops 0.1); was own 6, read 8 (area body)
+			{bottom	0.1}	;внутренн€€ стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; own value now read; was own 0.1, read 8 (area body)
 		}
 	}
 	{Volume "hole_bod1"	;отделение управлени€
@@ -78,17 +79,17 @@
 		}
 	}
 	; --- end Godny hitbox armor ---
-	("vol_body_plate_component_first" name(body4) mm(8))
-	("vol_body_plate_component_first" name(body5) mm(8))
-	("vol_body_plate_component_first" name(body6) mm(8))
-	("vol_body_plate_component_first" name(body7) mm(8))
-	("vol_body_plate_component_first" name(body8) mm(8))
-	("vol_body_plate_component_first" name(body9) mm(8))
-	("vol_body_plate_component_first" name(body10) mm(8))
-	("vol_body_plate_component_first" name(body11) mm(8))
-	("vol_body_plate_component_first" name(body12) mm(8))
+	;("vol_body_plate_component_first" name(body4) mm(8))	; 2026-12-03 (owner: "get all the entities done"): dead line, universal_carrier.mdl (body, body1-3) has no volume body4; kept as a comment, was live
+	;("vol_body_plate_component_first" name(body5) mm(8))	; 2026-12-03 (owner: "get all the entities done"): dead line, universal_carrier.mdl (body, body1-3) has no volume body5; kept as a comment, was live
+	;("vol_body_plate_component_first" name(body6) mm(8))	; 2026-12-03 (owner: "get all the entities done"): dead line, universal_carrier.mdl (body, body1-3) has no volume body6; kept as a comment, was live
+	;("vol_body_plate_component_first" name(body7) mm(8))	; 2026-12-03 (owner: "get all the entities done"): dead line, universal_carrier.mdl (body, body1-3) has no volume body7; kept as a comment, was live
+	;("vol_body_plate_component_first" name(body8) mm(8))	; 2026-12-03 (owner: "get all the entities done"): dead line, universal_carrier.mdl (body, body1-3) has no volume body8; kept as a comment, was live
+	;("vol_body_plate_component_first" name(body9) mm(8))	; 2026-12-03 (owner: "get all the entities done"): dead line, universal_carrier.mdl (body, body1-3) has no volume body9; kept as a comment, was live
+	;("vol_body_plate_component_first" name(body10) mm(8))	; 2026-12-03 (owner: "get all the entities done"): dead line, universal_carrier.mdl (body, body1-3) has no volume body10; kept as a comment, was live
+	;("vol_body_plate_component_first" name(body11) mm(8))	; 2026-12-03 (owner: "get all the entities done"): dead line, universal_carrier.mdl (body, body1-3) has no volume body11; kept as a comment, was live
+	;("vol_body_plate_component_first" name(body12) mm(8))	; 2026-12-03 (owner: "get all the entities done"): dead line, universal_carrier.mdl (body, body1-3) has no volume body12; kept as a comment, was live
 
-	("armor_medium" turret(0) body(12 8 8 8))
+	("armor_medium" turret(0) body(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): class macro body area set to 0 so the own per-slot plates are read (eGameEntityArmor.cpp:135); was ("armor_medium" turret(0) body(12 8 8 8))
 
 
 	{boarder

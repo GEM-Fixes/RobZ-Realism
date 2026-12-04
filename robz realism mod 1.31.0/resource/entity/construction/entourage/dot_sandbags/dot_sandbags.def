@@ -1,6 +1,13 @@
 {game_entity
 	(include "/properties/construction.inc")
 	{Extension "dot_sandbags.mdl"}
+	; armour 2026-12-03, owner "get all the entities done" (bunkers: "included"). Read before changing a figure:
+	; body* and roof* volumes here are ray cast (construction_generic.inc armor_construction, the same rule as
+	; Gates of Hell construction_generic.inc [G]): thickness = path through the volume x steelEquivalent of the
+	; material x 1000. Material here: sand 1 (set/material.set has no figure: engine default), so 1 m reads 1000 mm.
+	; The mm() / Thickness figures of body* volumes below are not read (left as they were).
+	; Modelled: 0.34-0.39 m = 336-388 mm (+5 .vol shapes not measured).
+	; Sand reads 1000 mm per metre: set/material.set needs a sand steelEquivalent (Gates of Hell 0.15). Listed.
 	{props "sand" "sandbag" "heap" "parts" "construction" "burning" "no_destroyed_stamp"}
 	{obstacleID "small_building"}
 	{placer

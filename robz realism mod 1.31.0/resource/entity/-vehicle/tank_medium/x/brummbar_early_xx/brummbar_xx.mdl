@@ -305,8 +305,9 @@
 		}
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living brummbar.mdl volume "body1" replaces the wreck volume of that name; .vol body1.vol copied as body1_live.vol
 {Volume "body1"
-	{Polyhedron "body1.vol"}
+	{Polyhedron "body1_live.vol"}
 	{Bone "body"}
 	{Matrix34
 		1	0	0
@@ -315,11 +316,13 @@
 		-6.92276	0	-11.9721
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living brummbar.mdl volume "body2" replaces the wreck volume of that name
 {Volume "body2"
 	{Polyhedron "body2.vol"}
 	{Bone "body"}
 	{Position 8.00121	0.0184525	3.41368}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living brummbar.mdl volume "engine" replaces the wreck volume of that name
 {Volume "engine"
 	{Box 20.6883 13.411 26.0232}
 	{Bone "engine"}
@@ -330,6 +333,7 @@
 		-2.17156	0	-12.2688
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living brummbar.mdl volume "gun" replaces the wreck volume of that name
 {Volume "gun"
 	{Cylinder 3.25194 15}
 	{Bone "gun"}
@@ -340,6 +344,7 @@
 		-1.85094	0.0374093	-0.0261882
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living brummbar.mdl volume "mantlet" replaces the wreck volume of that name
 {Volume "mantlet"
 	{Sphere 7.48687}
 	{Bone "body"}
@@ -360,36 +365,40 @@
 		-0.170681	6.2775	-0.30534
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living brummbar.mdl volume "shieldl1" replaces the wreck volume of that name; .vol shieldl1.vol copied as shieldl1_live.vol
 {Volume "shieldl1"
-	{Polyhedron "shieldl1.vol"}
+	{Polyhedron "shieldl1_live.vol"}
 	{Bone "shieldl1"}
 	{Matrix34
 		-1	0	0
 		0	0.0211785	0.999776
 		0	0.999776	-0.0211785
-		0.0407181	0.0658989	-0.00865746
+		0.0407143	0.065897	-0.00865555
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living brummbar.mdl volume "shieldl3" replaces the wreck volume of that name
 {Volume "shieldl3"
 	{Box 19.3989 26.1521 0.665514}
 	{Bone "shieldl3"}
 	{Matrix34
 		1	0	0
-		0	0.999776	-0.0211784
-		0	0.0211783	0.999776
-		0.0191881	0.0268574	0.0128087
+		0	0.999776	-0.0211783
+		0	0.0211784	0.999776
+		0.0191882	0.0268593	0.0128125
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living brummbar.mdl volume "shieldl4" replaces the wreck volume of that name; .vol shieldl4.vol copied as shieldl4_live.vol
 {Volume "shieldl4"
-	{Polyhedron "shieldl4.vol"}
+	{Polyhedron "shieldl4_live.vol"}
 	{Bone "shieldl4"}
 	{Matrix34
 		-1	0	0
 		0	0.0211786	0.999776
 		0	0.999776	-0.0211786
-		0.00197411	0.0116348	0.0141869
+		0.0019722	0.0116367	0.0141869
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living brummbar.mdl volume "shieldr3" replaces the wreck volume of that name
 {Volume "shieldr3"
 	{Box 19.3989 26.1521 0.665514}
 	{Bone "shieldr3"}
@@ -397,11 +406,12 @@
 		1	0	0
 		0	0.999776	-0.0211783
 		0	0.0211784	0.999776
-		0.019196	0.0262889	-0.0137683
+		0.0191958	0.0262909	-0.0137645
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living brummbar.mdl volume "shieldr5" replaces the wreck volume of that name; .vol shieldr5.vol copied as shieldr5_live.vol
 {Volume "shieldr5"
-	{Polyhedron "shieldr5.vol"}
+	{Polyhedron "shieldr5_live.vol"}
 	{Bone "shieldr5"}
 	{Matrix34
 		-1	0	0
@@ -410,6 +420,7 @@
 		-0.0239792	0.0048275	-0.0211525
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living brummbar.mdl volume "trackleft" replaces the wreck volume of that name
 {Volume "trackleft"
 	{Polyhedron "trackleft.vol"}
 	{Bone "wheelsl"}
@@ -420,6 +431,7 @@
 		56.2414	6.15333	3.88901
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living brummbar.mdl volume "trackright" replaces the wreck volume of that name
 {Volume "trackright"
 	{Polyhedron "trackright.vol"}
 	{Bone "wheelsr"}
@@ -428,5 +440,33 @@
 		0	-1	0
 		-1	0	0
 		56.2413	6.15334	-3.87678
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living brummbar.mdl volume "ram" added
+{Volume "ram"
+	{Polyhedron "ram.vol"}
+	{Bone "body"}
+	{Position 4.8115	0	-16.2142}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living brummbar.mdl volume "detail5" added
+{Volume "detail5"
+	{Box 4.6 9.08 10.08}
+	{Bone "detail8"}
+	{Matrix34
+		0	0.9873	0.1586
+		-1	0	0
+		0	-0.1586	0.9873
+		-0.0005	-0.4215	-0.0781
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living brummbar.mdl volume "detail7" added
+{Volume "detail7"
+	{Box 4.6 9.08 10.08}
+	{Bone "detail7"}
+	{Matrix34
+		0	0.9873	0.1586
+		-1	0	0
+		0	-0.1586	0.9873
+		0.0032	-0.4215	-0.0781
 	}
 }

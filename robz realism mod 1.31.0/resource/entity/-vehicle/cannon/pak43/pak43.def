@@ -6,6 +6,8 @@
 	{collider "cannon_heavy"}
 
 	("armor_heavy")
+	{armor {setting "gun" {thickness 30}}}	; 2026-12-03 armour split ("Then keep working on the armor updates"; 85.1 "use actual"): gun 30 [G] 88mm_pak4341.def:19 barrel (Pak 43/41, the split-trail version of the same gun), was 7
+	{armor {setting "wheel" {thickness 0.5}}}	; 2026-12-03 armour split ("Then keep working on the armor updates"; 85.1 "use actual"): wheel 0.5 [G] vehicle.ext:546 pneumatic wheel, was 14
 
 	; --- Godny hitbox armor (ported from GodnyMod: pak43.def) ---
 	("vol_gun_part" name(gun2))
@@ -15,7 +17,7 @@
 	; --- end Godny hitbox armor ---
 	("vol_gun_part" name(gun))
 	{Volume "shield"
-		{thickness 5}
+		; {thickness 5}	; 2026-12-03 ("get all the entities done, dont stop"): setup fault d, own 5 was hidden by the shield area 10 and never read; the area figure stays ([G] 88mm_pak4341.def shield 10)
 	}
 
 	("wheel" args "wheelright")
@@ -68,6 +70,8 @@
 		}
 	}
 	{mass 1500}
+	{volume "standl" {thickness 7}}	; 2026-12-03 ("get all the entities done, dont stop"; owner 93.2: "old carriage"): trail or stand standl 7, the old carriage figure; was 0 (no area, no own figure)
+	{volume "standr" {thickness 7}}	; 2026-12-03 ("get all the entities done, dont stop"; owner 93.2: "old carriage"): trail or stand standr 7, the old carriage figure; was 0 (no area, no own figure)
 	{Extension "pak43.mdl"}
 	(include "/properties/selection/cannon.inc"  scale(0.7))
 

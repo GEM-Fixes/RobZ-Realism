@@ -30,17 +30,17 @@
 	{Volume "body"
 		{tags "body"}
 		{able{obstacle 0}} ;{blast 0}
-		{thickness 2}
+		;{thickness 2}	; 2026-12-03 ("get all the entities done"): leftover own 2 hidden by the area body 3 (owner 59.6 a) that the sheet reads; no source for either figure, the read one kept and listed; was own 2
 		{component "body"}
 	}
-	("vol_body_plate_no_obstacle_blast" name(body1) mm(2))
-	("vol_body_plate_no_obstacle_blast" name(body2) mm(2))
-	("vol_body_plate_no_obstacle_blast" name(body3) mm(2))
-	{Volume "body4"
-		{tags "body"}
-		{able{obstacle 0}}
-		{thickness 2}
-		{component "body"}
-	}
+	{Volume "body1" {tags "body"} {able {obstacle 0} {blast 0}} {component "body"}}	; 2026-12-03 ("get all the entities done"): leftover own 2 hidden by the area body 3 (owner 59.6 a) that the sheet reads; no source for either figure, the read one kept and listed; was own 2 (vol_body_plate_no_obstacle_blast mm 2)
+	{Volume "body2" {tags "body"} {able {obstacle 0} {blast 0}} {component "body"}}	; 2026-12-03 ("get all the entities done"): leftover own 2 hidden by the area body 3 (owner 59.6 a) that the sheet reads; no source for either figure, the read one kept and listed; was own 2 (vol_body_plate_no_obstacle_blast mm 2)
+	{Volume "body3" {tags "body"} {able {obstacle 0} {blast 0}} {component "body"}}	; 2026-12-03 ("get all the entities done"): leftover own 2 hidden by the area body 3 (owner 59.6 a) that the sheet reads; no source for either figure, the read one kept and listed; was own 2 (vol_body_plate_no_obstacle_blast mm 2)
+	;{Volume "body4"	; 2026-12-03 ("get all the entities done"): dead line, the model has no volume body4; was a live line
+		;{tags "body"}
+		;{able{obstacle 0}}
+		;{thickness 2}
+		;{component "body"}
+	;}
 ; --- end Godny hitbox armor ---
 }

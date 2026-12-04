@@ -66,8 +66,9 @@
 		}
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living nimrod.mdl volume "body1" replaces the wreck volume of that name; .vol body1.vol copied as body1_live.vol
 {Volume "body1"
-	{Polyhedron "body1.vol"}
+	{Polyhedron "body1_live.vol"}
 	{Bone "body"}
 	{Matrix34
 		1	0	0
@@ -76,8 +77,9 @@
 		0.0701297	13.7061	-1.60436
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living nimrod.mdl volume "body2" replaces the wreck volume of that name; .vol body2.vol copied as body2_live.vol
 {Volume "body2"
-	{Polyhedron "body2.vol"}
+	{Polyhedron "body2_live.vol"}
 	{Bone "body"}
 	{Matrix34
 		1	0	0
@@ -86,13 +88,15 @@
 		29.1485	13.7064	5.50781
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living nimrod.mdl volume "body3" replaces the wreck volume of that name; .vol body3.vol copied as body3_live.vol
 {Volume "body3"
-	{Polyhedron "body3.vol"}
+	{Polyhedron "body3_live.vol"}
 	{Bone "body"}
-	{Position 1.94908	0.000195146	1.35317}
+	{Position 1.94908	0.000195101	1.35317}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living nimrod.mdl volume "body4" replaces the wreck volume of that name; .vol body4.vol copied as body4_live.vol
 {Volume "body4"
-	{Polyhedron "body4.vol"}
+	{Polyhedron "body4_live.vol"}
 	{Bone "body"}
 	{Matrix34
 		1	0	0
@@ -175,4 +179,80 @@
 	{Polyhedron "turret.vol"}
 	{Bone "turret"}
 	{Position -1.14026	0.249777	-7.01637}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living nimrod.mdl volume "crew" added
+{Volume "crew"
+	{Box 12.4515 21.8521 10.4923}
+	{Bone "body"}
+	{Position 18.2164	-0.522517	-0.692654}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living nimrod.mdl volume "inventory" added
+{Volume "inventory"
+	{Box 26.7775 21.8521 10.0559}
+	{Bone "body"}
+	{Position -6.19832	-0.522515	-0.91087}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living nimrod.mdl volume "ram" added
+{Volume "ram"
+	{Polyhedron "ram.vol"}
+	{Bone "body"}
+	{Position -2.69069	-0.113429	-0.639845}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living nimrod.mdl volume "turret1" added
+{Volume "turret1"
+	{Polyhedron "turret1.vol"}
+	{Bone "turret"}
+	{Matrix34
+		0.91949	0	0.393114
+		0	1	0
+		-0.393114	0	0.91949
+		25.8763	-0.124474	2.63071
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living nimrod.mdl volume "turret2" added
+{Volume "turret2"
+	{Polyhedron "turret2.vol"}
+	{Bone "turret"}
+	{Matrix34
+		1	0	0
+		0	1	0
+		0	0	1
+		17.2799	8.37308	8.57917
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living nimrod.mdl volume "turret3" added
+{Volume "turret3"
+	{Polyhedron "turret3.vol"}
+	{Bone "turret"}
+	{Position 7.71858	17.7629	8.57917}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living nimrod.mdl volume "turret4" added
+{Volume "turret4"
+	{Polyhedron "turret4.vol"}
+	{Bone "turret"}
+	{Position -13.0891	17.5281	8.6776}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living nimrod.mdl volume "turret5" added
+{Volume "turret5"
+	{Polyhedron "turret5.vol"}
+	{Bone "turret"}
+	{Position -25.1194	-0.0732175	8.57917}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living nimrod.mdl volume "turret6" added
+{Volume "turret6"
+	{Polyhedron "turret6.vol"}
+	{Bone "turret"}
+	{Position -12.9906	-17.9094	8.57917}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living nimrod.mdl volume "turret7" added
+{Volume "turret7"
+	{Polyhedron "turret7.vol"}
+	{Bone "turret"}
+	{Position 7.71858	-17.9094	8.57917}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living nimrod.mdl volume "turret8" added
+{Volume "turret8"
+	{Polyhedron "turret8.vol"}
+	{Bone "turret"}
+	{Position 17.2799	-8.51953	8.57917}
 }

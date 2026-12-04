@@ -1,0 +1,7 @@
+; shrapnel2_node.def: TEST ONLY node: one blast sphere of the ball cone is fired at it. Shrapnel plan 2 (shrapnel_v2 2026-11-30, owner: "build the shrapnel plan").
+; Not simulated, no volume, no mesh. Its script {"shrapnel2_node"} in robz_shrapnel2.inc deletes it after 2 s.
+; Form: robz_test_pointer.def.
+{game_entity
+	{extension "/properties/piece.ext"}	; basis bone only
+	{obstacleID "nothing"}
+}

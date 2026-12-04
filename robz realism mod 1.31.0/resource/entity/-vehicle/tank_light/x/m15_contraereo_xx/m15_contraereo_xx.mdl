@@ -369,6 +369,7 @@
         }
      }
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m15_contraereo.mdl volume "trackleft" replaces the wreck volume of that name
 {Volume "trackleft"
     {Box 99.2021 6.0868 22.4604}
     {Bone "wheelsl"}
@@ -379,6 +380,7 @@
         -2.4585 3.9150 0.1754
     }
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m15_contraereo.mdl volume "trackright" replaces the wreck volume of that name
 {Volume "trackright"
     {Box 98.3268 5.9055 22.3622}
     {Bone "wheelsr"}
@@ -389,6 +391,7 @@
         -2.4290 4.0375 0.0982
     }
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m15_contraereo.mdl volume "body1" replaces the wreck volume of that name
 {Volume "body1"
     {Box 90.9920 32.8196 14.2131}
     {Bone "body"}
@@ -399,6 +402,7 @@
         -1.1641 -0.2301 -5.2171
     }
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m15_contraereo.mdl volume "body2" replaces the wreck volume of that name
 {Volume "body2"
     {Polyhedron "body2.vol"}
     {Bone "body"}
@@ -409,13 +413,55 @@
         4.8327 0.5006 -0.1748
     }
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m15_contraereo.mdl volume "Engine" replaces the wreck volume of that name
 {Volume "Engine"
     {Box 15.6506 33.0759 15.4736}
     {Bone "Body"}
     {Position -26.5445 0.0203 -2.9919}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m15_contraereo.mdl volume "turret" replaces the wreck volume of that name
 {Volume "turret"
 	{Polyhedron "turret.vol"}
 	{Bone "turret"}
 	{Position -2.75425	0.046747	-7.16845}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m15_contraereo.mdl volume "ram" added
+{Volume "ram"
+    {Polyhedron "ram.vol"}
+    {Bone "body"}
+    {Matrix34
+        0.9304 0.0000 0.3665
+        0.0000 1.0000 0.0000
+        -0.3665 0.0000 0.9304
+        34.8874 0.0000 -7.9620
+    }
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m15_contraereo.mdl volume "Inventory" added
+{Volume "Inventory"
+    {Box 14.7610 30.5118 17.2593}
+    {Bone "Body"}
+    {Position 9.2065 0.0203 -3.0471}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m15_contraereo.mdl volume "Crew" added
+{Volume "Crew"
+    {Box 19.6814 19.6850 22.1273}
+    {Bone "Body"}
+    {Position 2.3026 0.0203 11.9452}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m15_contraereo.mdl volume "gun" added
+{Volume "gun"
+	{Box 9.65263 11.276 6.80071}
+	{Bone "gun_rot"}
+	{Matrix34
+		1	0	0
+		0	0	-1
+		0	1	0
+		2.89412	-0.611618	0.0139956
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m15_contraereo.mdl volume "sticky" added
+{Volume "sticky"
+	{Box 15.6863 25.6 17}
+	{Bone "turret"}
+	{Position -3.10752	-0.0786962	1.15149}
 }

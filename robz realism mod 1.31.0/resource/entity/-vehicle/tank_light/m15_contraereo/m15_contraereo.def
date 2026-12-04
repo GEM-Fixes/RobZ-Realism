@@ -13,7 +13,11 @@
 
 	{component "sticky_body"}
 
-	("armor_medium" turret(42 25 25 6) body(30 25 25 6))
+	("armor_medium" turret(0 25 25 6) body(30 25 25 6))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret front area 0 so the turret own front slot reads (eGameEntityArmor.cpp:135); that slot is the open top of the AA turret (turret.vol, faces up); was turret(42 25 25 6)
+	{volume "turret"	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own slot for the open top only (the other turret sides keep the class values)
+		{thickness 0.1	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): open-topped AA turret, no roof plate; the turret.vol front slot is the top opening (normal up); was read 42 (area turret)
+		}
+	}
 	("crew_4_human")
 
 	{boarder

@@ -7,7 +7,7 @@
 	("armor_light" args 1)
 
 	; --- Godny hitbox armor (ported from GodnyMod: kubel_mgun.def) ---
-	("vol_body_plate" name(Body) mm(7))
+	("vol_body_part" name(Body))	; 2026-12-03 armour check ("get all the entities done, dont stop"): own mm(7) hidden by the area body figure 1.5 of this def, which is what the volume reads (said once there); was "vol_body_plate" mm(7)
 	; --- end Godny hitbox armor ---
 	("wheel" args "wheelright1")
 	("wheel" args "wheelleft1")
@@ -91,4 +91,9 @@
 		{speed 0.005}
 		{limits -20 37}
 	}
+	; 2026-12-03 armour split ("give accurate numbers where possible and ask about unknowns"): Gates of Hell figures for this vehicle or its family, owner item 86.6
+	{armor {setting "body" {thickness 1.5}}}	; 2026-12-03 armour split ("give accurate numbers where possible and ask about unknowns"): area body 4 -> 1.5 mm, [G] Gates of Hell germany/car/kubelwagen_mg.def:19 car_thickness body(1.5) (real mm 1:1); was 4 (properties/car.ext 0zzq)
+	{armor {setting "engine" {thickness 1.5}}}	; 2026-12-03 armour split ("give accurate numbers where possible and ask about unknowns"): area engine 6 -> 1.5 mm, [G] Gates of Hell germany/car/kubelwagen_mg.def:19 car_thickness engine(1.5) (real mm 1:1); was 6 (properties/car.ext 0zzq)
+	{armor {setting "wheel" {thickness 0.5}}}	; 2026-12-03 armour split ("give accurate numbers where possible and ask about unknowns"): area wheel 2 -> 0.5 mm, [G] Gates of Hell properties/vehicle.ext:546-548 wheel macro thickness 0.5 (real mm 1:1); was 2 (properties/car.ext 0zzq)
+	{volume "fuel" {thickness 2}}	; 2026-12-03 armour split ("give accurate numbers where possible and ask about unknowns"): volume fuel -> 2 mm, [G] Gates of Hell properties/vehicle.ext:440-444 internals (fuel) thickness 2; was 1 (own)
 }

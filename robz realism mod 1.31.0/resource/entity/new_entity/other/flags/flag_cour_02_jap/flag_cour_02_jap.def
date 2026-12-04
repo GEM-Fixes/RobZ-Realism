@@ -4,5 +4,6 @@
 	{props "flag" "one" "burning" "construction"}
 	{Volume "body"
 		{Tags  "fire" "body"}
+		{material "wood"}	; 2026-12-03 owner "get all the entities done": added: no material tag, so the ray cast read the fallback steelEquivalent 1.0 (100 x wood); flag_cour_01 and GoH flag_hanging are wood [G]
 	}
 }

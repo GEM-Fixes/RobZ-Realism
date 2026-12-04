@@ -5,6 +5,13 @@
 	{collider "truck"}
 	{props "vehicle" "car" "wheeled" "katusha" "turret_rotator" "truck" "vision_vehicle_high"}
 	("armor_medium" args 1.0)
+	{armor ; 2026-12-03 (owner 86.6: "give accurate numbers where possible and ask about unknowns") soft parts per def from Gates of Hell; merges with the car.ext settings of the same name, car.ext untouched
+		{setting "body" {thickness 2.5}} ; 2026-12-03 (owner 86.6: "give accurate numbers where possible and ask about unknowns") body, bed and cab sheet 2.5 [G] bm13_studebaker.def car_thickness body 2.5, was 4 (car.ext area body*)
+		{setting "cabin" {thickness 2.5}} ; 2026-12-03 (owner 86.6: "give accurate numbers where possible and ask about unknowns") cab sheet 2.5 [G] bm13_studebaker.def car_thickness (GoH cab is part of body), was 1.5 (car.ext area cabin*)
+		{setting "engine" {thickness 1.5}} ; 2026-12-03 (owner 86.6: "give accurate numbers where possible and ask about unknowns") bonnet and engine 1.5 [G] bm13_studebaker.def car_thickness engine 1.5, was 6 (car.ext area engine*)
+		{setting "wheel" {thickness 0.5}} ; 2026-12-03 (owner 86.6: "give accurate numbers where possible and ask about unknowns"; 86.1 tyres) pneumatic tyre 0.5 [G] bm13_studebaker.def wheel macro (vehicle.ext 0.5), was 2 (car.ext area wheel*)
+	}
+	{volume "fuel" {thickness 2}} ; 2026-12-03 (owner 86.6: "give accurate numbers where possible and ask about unknowns"; 86.1 tyres) fuel tank 2 [G] bm13_studebaker.def fuel macro (vehicle.ext internals 2), was 1 (car.ext volume fuel)
 
 	("crew_2_human")
 	("board_animation" place(driver) board_begin(board_big-midcar_driver) board_end(seat_driver_car) base(doorleft))
@@ -25,15 +32,15 @@
 	{Volume "cabin1"
 		{tags "cabin"}
 		{component "cabin"}
-		{thickness 1}
+		;{thickness 1}	; 2026-12-03 armour check ("get all the entities done, dont stop"): own 1 hidden by the area cabin figure 2.5 of this def, which is what the volume reads (said once there); was 1
 	}
 	{volume "turret"
 		{component "turret"}
-		{thickness 1}
+		{thickness 2} ; 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right") launcher frame 2 [G] bm13_studebaker.def turret 2, was 1
 	}
 	{volume "gun"
 		{able {bullet 0} {visible 0}}
-		{thickness 6}
+		{thickness 2} ; 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right") launch rails 2 [G] bm13_studebaker.def gun thickness(2), was 6
 	}
 	; --- end Godny hitbox armor ---
 	{extender "inventory"

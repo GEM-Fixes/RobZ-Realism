@@ -5,7 +5,7 @@
 //                                                          and its own blast carries three constant layers
 //     resource/set/stuff/gun/37mm_m3                       copy of the RobZ file + a {parameters "g1test"} block
 //     resource/set/interaction_entity/human.inc            copy of the RobZ file + the G1 bands in the blast_hit dispatcher
-//     resource/entity/fx/weapon/canister_tail_37.def       copy of the RobZ tail with a visible smoke trail on the carrier
+//   Then run fuze_test.js and canister_v2.js (in that order): they patch the gun and human.inc copies written here.
 //   The copies go stale when RobZ changes those files: run this script again after any change there.
 //   Nothing here is in RobZ itself. Not run in the game [T].
 // ============================================================================================================
@@ -91,10 +91,6 @@ ${G1.map((l, i) => `	{damage ${i ? 'add ' : ''}blastwave	; layer ${i + 1}: radiu
   wr('set/interaction_entity/human.inc', t);
 }
 
-// 4. visible carrier: the RobZ tail with a smoke trail fx on the spawned carrier (to see its flight and where it stops)
-{
-  let t = rd('entity/fx/weapon/canister_tail_37.def');
-  t = '; TEST COPY of RobZ entity/fx/weapon/canister_tail_37.def: the carrier trails smoke (blast test range, ' + D + ')\n' + t;
-  t = once(t, '\t\t\t{entity "canister_carrier_37"}\n', '\t\t\t{entity "canister_carrier_37"\n\t\t\t\t{fx "rocket_smoke_rp3"}\t; TEST ONLY: visible trail\n\t\t\t}\n', 'tail');
-  wr('entity/fx/weapon/canister_tail_37.def', t);
-}
+// 4. (removed 2026-11-30, owner: "You can drop the smoke trail") the smoke trail copy of the tail is no longer written
+//    here. The test copy of entity/fx/weapon/canister_tail_37.def, the test copy of dummy.inc, the ring look and the
+//    harmless shell come from build/canister_v2.js: run it after this script and after fuze_test.js.

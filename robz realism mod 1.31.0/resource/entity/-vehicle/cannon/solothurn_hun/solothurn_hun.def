@@ -2,10 +2,12 @@
 	(include "/properties/cannon.ext")
 	{props "vehicle" "cannon" "cannon_small" "wheeled" "vision_cannon_minimum" "muzzle_minimum"}
 	{collider "cannon_small"}
-	("armor_light")
+	; 2026-11-30 (owner: "Then keep working on the armor updates", armour split): was ("armor_light") = same arguments with b(10); body 10 -> 6:
+	; [M] MACE solothurn_s18_100.def (same gun, German S18-100) armor_light_cannon -> Gates of Hell armor.ext:620-622 cannon_thickness 6 on body and stands
+	("armor_cannon" tur(7) t_thr(3) t_dur(10) s(4) b(6) w(10))
 
-	("wheel" args "wheelright")
-	("wheel" args "wheelleft")
+	; ("wheel" args "wheelright")	; 2026-12-03 ("get all the entities done, dont stop"): setup fault a, dead line made a comment: the model has no wheel volume (volumes body, gun only); was a wheel volume line
+	; ("wheel" args "wheelleft")	; 2026-12-03 ("get all the entities done, dont stop"): setup fault a, dead line made a comment: the model has no wheel volume (volumes body, gun only); was a wheel volume line
 
 	("crew_wheeled_gun")
 

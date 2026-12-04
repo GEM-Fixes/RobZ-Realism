@@ -1,0 +1,346 @@
+;Exported by: sasha
+;Date:        Mon Jul 21 16:43:04 2008
+;File:        D:\-Projects-\-3DWork-\-Vehicles-\engineers\gmc_tech_xx.max
+{Skeleton
+	{bone "basis"
+		{Orientation
+			1	0	0
+			0	-1	0
+			0	0	1
+		}
+		{bone "body"
+			{parameters "ID=body;"}
+			{Position 0	0	29.8586}
+			{VolumeView "body.ply"}
+			{bone "engine"
+				{parameters "ID=engine;"}
+				{Position 34.1315	-0.369154	-6.77495}
+				{VolumeView "engine.ply"}
+			}
+			{bone "part1"
+				{Position 44.5871	13.2601	-12.4938}
+				{VolumeView "part1.ply"}
+			}
+			{bone "part2"
+				{Position 56.9407	3.52248	-8.03445}
+				{VolumeView "part2.ply"}
+			}
+			{bone "cabin"
+				{parameters "ID=cabin;"}
+				{Matrix34
+					0.99986	0	0.0167505
+					-0.0167505	0	0.99986
+					0	-1	0
+					21.6028	0.424994	-0.85228
+				}
+				{VolumeView "cabin.ply"}
+			}
+			{bone "part3"
+				{Matrix34
+					0.813303	-0.579364	-0.0536247
+					0.277369	0.305041	0.911052
+					-0.511474	-0.755835	0.408788
+					25.9163	17.6676	-0.43104
+				}
+				{VolumeView "part3.ply"}
+			}
+			{bone "bodyback"
+				{parameters "ID=bodyback;"}
+				{VolumeView "bodyback.ply"}
+				{bone "part5"
+					{Position -65.4621	-4.16017	8.30892}
+					{VolumeView "part5.ply"}
+				}
+				{bone "part4"
+					{Position -28.7238	0.437426	23.011}
+					{VolumeView "part4.ply"}
+				}
+				{bone "part6"
+					{Position -68.3936	12.5815	2.63918}
+					{VolumeView "part6.ply"}
+				}
+			}
+		}
+		{bone "pivot_back"
+			{parameters "ID=body;"}
+			{Position -47.7962	-2.49693	9.14454}
+			{VolumeView "pivot_back.ply"}
+			{bone revolute "spring_l"
+				{Matrix34
+					0.999847	0	0.0175169
+					0	1	0
+					-0.0175169	0	0.999847
+					-0.727226	12.0909	-1.37202
+				}
+				{bone revolute "wheell2"
+					{parameters "ID=wheelleft2;"}
+					{Matrix34
+						-0.999847	0	0.0175167
+						0.0175167	0	0.999847
+						0	1	0
+						23.1804	6.5613	0.880021
+					}
+					{VolumeView "wheell2.ply"}
+				}
+				{bone revolute "wheelr3"
+					{parameters "ID=wheelleft3;"}
+					{Matrix34
+						-0.999847	0	0.0175167
+						0.0175167	0	0.999847
+						0	1	0
+						1.18205	-25.1227	1.26543
+					}
+					{VolumeView "wheelr3.ply"}
+				}
+			}
+			{bone revolute "spring_r"
+				{Matrix34
+					0.999847	0	0.0175169
+					0	1	0
+					-0.0175169	0	0.999847
+					-0.733818	-10.6728	-1.62397
+				}
+				{bone revolute "wheelr2"
+					{parameters "ID=wheelright2;"}
+					{Matrix34
+						0.999847	0	-0.0175171
+						-0.0175171	0	-0.999847
+						0	1	0
+						23.1915	-2.35903	1.13181
+					}
+					{VolumeView "wheelr2.ply"}
+				}
+			}
+		}
+		{bone "pivot_front"
+			{parameters "ID=body;"}
+			{Position 45.515	0.11078	9.14454}
+			{VolumeView "pivot_front.ply"}
+			{bone revolute "steer_l"
+				{Matrix34
+					-0.999848	0	0.0174524
+					0	1	0
+					-0.0174524	0	-0.999848
+					0.0985069	14.8029	-1.93756
+				}
+				{bone revolute "wheell1"
+					{parameters "ID=wheelleft1;"}
+					{Matrix34
+						0.999848	0	0.017452
+						0.0171868	0.173648	-0.984658
+						-0.00303082	0.984808	0.173621
+						0.319988	3.33408	-1.84617
+					}
+					{VolumeView "wheell1.ply"}
+				}
+			}
+			{bone revolute "steer_r"
+				{Matrix34
+					-1	0	0
+					0	1	0
+					0	0	-1
+					0.111965	-14.917	-1.94665
+				}
+				{bone revolute "wheelr1"
+					{parameters "ID=wheelright1;"}
+					{Matrix34
+						-1	0	0
+						0	0	1
+						0	1	0
+						0.301182	-2.87776	-1.86057
+					}
+					{VolumeView "wheelr1.ply"}
+				}
+			}
+		}
+	}
+}
+{Volume "body1"
+	{Box 118.344 34.7741 16.4901}
+	{Bone "body"}
+	{Position -4.20846	-0.317653	-10.6666}
+}
+{Volume "body2"
+	{Box 11.811 36.4173 11.811}
+	{Bone "body"}
+	{Matrix34
+		0.707107	0	-0.707107
+		0	-1	0
+		-0.707107	0	-0.707107
+		-62.283	0.00963682	-10.3228
+	}
+}
+{Volume "body3"
+	{Box 11.811 36.4173 11.811}
+	{Bone "body"}
+	{Matrix34
+		0.707107	0	-0.707107
+		0	-1	0
+		-0.707107	0	-0.707107
+		52.3036	0.00963682	-10.3228
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living gmc_eng.mdl volume "bodyback" replaces the wreck volume of that name
+{Volume "bodyback"
+	{Polyhedron "bodyback.vol"}
+	{Bone "bodyback"}
+	{Position -28.0248	0.382595	-10.7858}
+}
+{Volume "part1"
+	{Box 25.4609 12.9623 3.28926}
+	{Bone "part1"}
+	{Matrix34
+		0.999825	0	-0.0186859
+		0	1	0
+		0.0186859	0	0.999825
+		0.0585828	1.16517	2.42393
+	}
+}
+{Volume "part2"
+	{Box 0.690456 19.3262 11.7378}
+	{Bone "part2"}
+	{Position 0	0	0}
+}
+{Volume "part3"
+	{Box 15.0233 25.8173 1.46678}
+	{Bone "part3"}
+	{Position 0	0	0}
+}
+{Volume "part4"
+	{Box 75.0351 40.9672 5.84077}
+	{Bone "part4"}
+	{Position 0	0	4.40696}
+}
+{Volume "part5"
+	{Box 2.46532 14.737 34.8615}
+	{Bone "part5"}
+	{Position 0	0	0}
+}
+{Volume "part6"
+	{Box 2.41323 10.7666 26.6317}
+	{Bone "part6"}
+	{Matrix34
+		0.996195	0	-0.0871557
+		0	1	0
+		0.0871558	0	0.996195
+		0	0	0
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living gmc_eng.mdl volume "wheelleft1" replaces the wreck volume of that name
+{Volume "wheelleft1"
+	{Cylinder 9.48242 4.95941}
+	{Bone "wheell1"}
+	{Matrix34
+		-0.719384	-0.694612	0
+		-0.694612	0.719384	0
+		0	0	-1
+		0	0	-0.051455
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living gmc_eng.mdl volume "wheelleft2" replaces the wreck volume of that name
+{Volume "wheelleft2"
+	{Cylinder 9.33071 8.94553}
+	{Bone "wheell2"}
+	{Matrix34
+		-0.999846	0.0175164	0
+		0.0175163	0.999847	0
+		0	0	-1
+		0	0	0
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living gmc_eng.mdl volume "wheelright1" replaces the wreck volume of that name
+{Volume "wheelright1"
+	{Cylinder 9.48242 4.32863}
+	{Bone "wheelr1"}
+	{Matrix34
+		-0.694612	0.719385	0
+		0.719384	0.694612	0
+		0	0	-1
+		1.3505e-005	0	0.119301
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living gmc_eng.mdl volume "wheelright2" replaces the wreck volume of that name
+{Volume "wheelright2"
+	{Cylinder 9.33071 8.94553}
+	{Bone "wheelr2"}
+	{Matrix34
+		0.999847	0.0175161	0
+		-0.017516	0.999847	0
+		0	0	1
+		1.68749e-005	-3.23789e-005	-0.0381246
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living gmc_eng.mdl volume "wheelright3" replaces the wreck volume of that name
+{Volume "wheelright3"
+	{Cylinder 9.33071 8.94553}
+	{Bone "wheelr3"}
+	{Matrix34
+		0.999847	0.0175161	0
+		-0.017516	0.999847	0
+		0	0	1
+		0.00773021	-3.43988e-005	-0.0381265
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living gmc_eng.mdl volume "body" added
+{Volume "body"
+	{Box 130.48 20.469 6.0}
+	{Bone "body"}
+	{Position 0.218642	0.0	-14.4273}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living gmc_eng.mdl volume "cabin" added
+{Volume "cabin"
+	{Box 20.0 26.0 30.0}
+	{Bone "cabin"}
+	{Matrix34
+		0.999999	0.000507309	-5.10442e-005
+		-5.10413e-005	0	-0.999999
+		-0.000507321	0.999998	0
+		-1.42445	0.0	0.0
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living gmc_eng.mdl volume "cabin1" added
+{Volume "cabin1"
+	{Box 27.0 22. 14.0}
+	{Bone "cabin"}
+	{Matrix34
+		0.999999	0.000507309	-5.10442e-005
+		-5.10413e-005	0	-0.999999
+		-0.000507321	0.999998	0
+		22.0	-5.0	0.0
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living gmc_eng.mdl volume "inbody" added
+{Volume "inbody"
+	{Box 6.0 12.0 11.0}
+	{Bone "cabin"}
+	{Position 9.0	-5.0	-5.4}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living gmc_eng.mdl volume "engine" added
+{Volume "engine"
+	{Box 19.0 12.0 13.0}
+	{Bone "engine"}
+	{Position 10.0	0.1	-1.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living gmc_eng.mdl volume "fuel" added
+{Volume "fuel"
+	{Box 14.8243 11.9334 7.52468}
+	{Bone "body"}
+	{Matrix34
+		0.999999	0	0
+		0	0.999999	0
+		0	0	0.999998
+		-2.27861	-15.4374	-16.4143
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living gmc_eng.mdl volume "inventory" added
+{Volume "inventory"
+	{Box 63.5718 35.1761 18.4128}
+	{Bone "bodyback"}
+	{Position -28.128	-1.00901	0.231828}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living gmc_eng.mdl volume "highlights_mto" added
+{Volume "highlights_mto"
+	{Box 27.0 24.0 14.0}
+	{Bone "engine"}
+	{Position 9.8	0.1	2.0}
+}

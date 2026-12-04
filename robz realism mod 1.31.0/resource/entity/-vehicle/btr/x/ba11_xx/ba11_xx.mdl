@@ -1,0 +1,422 @@
+;Exported by: IROKEZ
+;Date:        Sun May 25 19:37:46 2014
+;File:        F:\My Job\DMS\Models\ba-11\Ba-11_xx.max
+{Skeleton
+	{bone "basis"
+		{Orientation
+			1	0	0
+			0	-1	0
+			0	0	1
+		}
+		{bone "body"
+			{parameters "ID=body;"}
+			{Matrix34
+				0.999999	0.000253871	-0.00130602
+				-0.000287399	0.999669	-0.0257363
+				0.00129906	0.0257367	0.999668
+				-0.0228553	1.04904e-005	20.6066
+			}
+			{VolumeView "body.ply"}
+			{bone revolute "turret"
+				{parameters "ID=turret;"}
+				{Matrix34
+					0.990218	0.131978	-0.0452875
+					-0.131957	0.99125	0.00347094
+					0.0453493	0.00253901	0.998968
+					-28.7548	-1.04904e-005	11.511
+				}
+				{VolumeView "turret.ply"}
+				{bone revolute "gun_rot"
+					{parameters "ID=gun_rot;"}
+					{limits -10 10}
+					{Matrix34
+						1	0	0
+						0	0.173648	0.984808
+						0	-0.984808	0.173648
+						13.3914	0	4.74506
+					}
+					{VolumeView "gun_rot.ply"}
+					{bone "gun"
+						{parameters "ID=gun;"}
+						{Matrix34
+							0	0.173648	-0.984808
+							0	0.984808	0.173648
+							1	0	0
+							16.0883	0.606731	0.106986
+						}
+						{VolumeView "gun.ply"}
+					}
+					{bone "mgun1"
+						{parameters "ID=mgun;"}
+						{Matrix34
+							-1	0	0
+							0	0.984808	0.173648
+							0	0.173648	-0.984808
+							0	0	0
+						}
+						{VolumeView "mgun1.ply"}
+					}
+				}
+				{bone "part1"
+					{parameters "ID=turret;"}
+					{Position 1.09124	0	10.9414}
+					{VolumeView "part1.ply"}
+				}
+			}
+			{bone "engine"
+				{parameters "ID=engine;"}
+				{Position 32.0333	0.539323	-5.14314}
+				{VolumeView "engine.ply"}
+				{bone "part5"
+					{parameters "ID=engine;"}
+					{Matrix34
+						-0.977179	0.183919	0.106279
+						-0.0414963	-0.655971	0.753645
+						0.208325	0.732036	0.648633
+						0.616781	7.89179	7.6544
+					}
+					{VolumeView "part5.ply"}
+				}
+				{bone "part6"
+					{parameters "ID=engine;"}
+					{Matrix34
+						-0.976526	-0.186833	0.107192
+						-0.0397155	0.645289	0.762906
+						0.211706	-0.74074	0.637562
+						0.616781	-8.97046	7.6544
+					}
+					{VolumeView "part6.ply"}
+				}
+			}
+			{bone "part2"
+				{parameters "ID=body;"}
+				{Matrix34
+					0.426117	0.813648	0.395475
+					0.0259987	-0.447983	0.893664
+					0.904294	-0.370524	-0.212047
+					4.73986	13.8871	5.67326
+				}
+				{VolumeView "part2.ply"}
+			}
+			{bone "part3"
+				{parameters "ID=body;"}
+				{Matrix34
+					-0.799444	-0.527402	0.287638
+					0.0259985	0.447983	0.893664
+					0.600178	-0.721913	0.344426
+					4.73986	-13.8871	5.67326
+				}
+				{VolumeView "part3.ply"}
+			}
+			{bone revolute "mgun_rot1"
+				{limits -10 10}
+				{Matrix34
+					1	0	0
+					0	0	1
+					0	-1	0
+					8.63132	-5.95012	8.79658
+				}
+				{bone revolute "mgun_rot"
+					{parameters "ID=mgun;"}
+					{limits -15 15}
+					{Matrix34
+						1	0	0
+						0	0	-1
+						0	1	0
+						0	0	0
+					}
+					{VolumeView "mgun_rot.ply"}
+					{bone "mgun"
+						{parameters "ID=mgun;"}
+						{Position 4.01322	-0.0377488	0.0246506}
+						{VolumeView "mgun.ply"}
+					}
+				}
+			}
+			{bone "part4"
+				{parameters "ID=body;"}
+				{Position -48.7153	0	-10.6081}
+				{VolumeView "part4.ply"}
+			}
+		}
+		{bone "pivot_front"
+			{parameters "ID=pivot_front;"}
+			{Position 39.7349	-0.0299963	8.56666}
+			{VolumeView "pivot_front.ply"}
+			{bone revolute "steerr1"
+				{parameters "ID=body;"}
+				{Matrix34
+					-1	0	0
+					0	0.996195	0.0871559
+					0	0.0871559	-0.996195
+					0.291878	-15.9731	0.288403
+				}
+				{VolumeView "steerr1.ply"}
+			}
+			{bone revolute "steerl1"
+				{parameters "ID=body;"}
+				{Matrix34
+					1	0	0
+					0	-0.996195	0.0871556
+					0	-0.0871556	-0.996195
+					0.291908	16.2114	0.2952
+				}
+				{VolumeView "steerl1.ply"}
+			}
+			{bone "suspension_front"
+				{parameters "ID=body;"}
+				{Position -0.0986633	0.0299953	1.01856}
+				{VolumeView "suspension_front.ply"}
+			}
+		}
+		{bone "pivot_back"
+			{parameters "ID=pivot_back;"}
+			{Position -30.5947	0	8.8083}
+			{VolumeView "pivot_back.ply"}
+			{bone "suspension_back"
+				{parameters "ID=pivot_back;"}
+				{Position 0.158199	0	1.17824}
+				{VolumeView "suspension_back.ply"}
+			}
+		}
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living ba11.mdl volume "body1" replaces the wreck volume of that name; .vol body1.vol copied as body1_live.vol
+{Volume "body1"
+	{Polyhedron "body1_live.vol"}
+	{Bone "body"}
+	{Position 0.0	0.0	0.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living ba11.mdl volume "body2" replaces the wreck volume of that name; .vol body2.vol copied as body2_live.vol
+{Volume "body2"
+	{Polyhedron "body2_live.vol"}
+	{Bone "body"}
+	{Position 0.0	0.0	0.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living ba11.mdl volume "body3" replaces the wreck volume of that name; .vol body3.vol copied as body3_live.vol
+{Volume "body3"
+	{Polyhedron "body3_live.vol"}
+	{Bone "body"}
+	{Position 0.0	0.0	0.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living ba11.mdl volume "body4" replaces the wreck volume of that name; .vol body4.vol copied as body4_live.vol
+{Volume "body4"
+	{Polyhedron "body4_live.vol"}
+	{Bone "body"}
+	{Position 0.0	0.0	0.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living ba11.mdl volume "body5" replaces the wreck volume of that name; .vol body5.vol copied as body5_live.vol
+{Volume "body5"
+	{Polyhedron "body5_live.vol"}
+	{Bone "body"}
+	{Position 0.0	0.0	0.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living ba11.mdl volume "body6" replaces the wreck volume of that name; .vol body6.vol copied as body6_live.vol
+{Volume "body6"
+	{Polyhedron "body6_live.vol"}
+	{Bone "body"}
+	{Position 0.0	0.0	0.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living ba11.mdl volume "body7" replaces the wreck volume of that name
+{Volume "body7"
+	{Polyhedron "body7.vol"}
+	{Bone "body"}
+	{Position 0.0	0.0	0.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living ba11.mdl volume "gun" replaces the wreck volume of that name
+{Volume "gun"
+	{Cylinder 0.941432 24.0133}
+	{Bone "gun"}
+	{Position 0	0	-0.949317}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living ba11.mdl volume "mantlet" replaces the wreck volume of that name; .vol mantlet.vol copied as mantlet_live.vol
+{Volume "mantlet"
+	{Polyhedron "mantlet_live.vol"}
+	{Bone "turret"}
+	{Position 0	0	0.0}
+}
+{Volume "part1"
+	{Box 9.58189 18.4986 0.441264}
+	{Bone "part1"}
+	{Position -5.24414	0	0.0960633}
+}
+{Volume "part2"
+	{Box 11.1701 14.3503 0.475709}
+	{Bone "part2"}
+	{Position 6.17269	-1.30242	0.237844}
+}
+{Volume "part3"
+	{Box 11.1701 14.3503 0.475709}
+	{Bone "part3"}
+	{Matrix34
+		-1	0	0
+		0	-0.999999	0
+		0	0	-1
+		5.52964	-0.9727	0.076675
+	}
+}
+{Volume "part4"
+	{Box 22.4462 9.95438 0.654245}
+	{Bone "part4"}
+	{Matrix34
+		0	1	0
+		-0.165906	0	0.986142
+		0.986142	0	0.165906
+		-0.0281988	0.110432	0.19531
+	}
+}
+{Volume "part5"
+	{Polyhedron "part5.vol"}
+	{Bone "part5"}
+	{Matrix34
+		0.999954	-0.00965766	0
+		0.00965776	0.999953	0
+		0	0	1
+		0.251022	-3.35182	0.00620842
+	}
+}
+{Volume "part6"
+	{Polyhedron "part6.vol"}
+	{Bone "part6"}
+	{Matrix34
+		-0.999856	0.0169942	0
+		0.0169941	0.999856	0
+		0	0	1
+		0.343149	-3.31369	-0.00852966
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living ba11.mdl volume "turret" replaces the wreck volume of that name; .vol turret.vol copied as turret_live.vol
+{Volume "turret"
+	{Polyhedron "turret_live.vol"}
+	{Bone "turret"}
+	{Position 0	0	0.0}
+}
+{Volume "wheelleft1"
+	{Cylinder 4.2761 2.16193}
+	{Bone "steerl1"}
+	{Matrix34
+		1	0	0
+		0	0	1
+		0	-1	0
+		-0.172699	0.391708	-0.0426278
+	}
+}
+{Volume "wheelleft2"
+	{Cylinder 4.27609 3.57203}
+	{Bone "pivot_back"}
+	{Matrix34
+		-1	0	0
+		0	0	1
+		0	1	0
+		10.6701	14.2925	0.0183045
+	}
+}
+{Volume "wheellleft3"
+	{Cylinder 4.2761 3.57203}
+	{Bone "pivot_back"}
+	{Matrix34
+		-1	0	0
+		0	0	1
+		0	1	0
+		-10.6467	14.2925	0.0183045
+	}
+}
+{Volume "wheelr1"
+	{Cylinder 4.2761 2.86502}
+	{Bone "steerr1"}
+	{Matrix34
+		1	0	0
+		0	0	-1
+		0	1	0
+		0.172657	0.00469077	-0.0649391
+	}
+}
+{Volume "wheelright2"
+	{Cylinder 4.2761 3.57203}
+	{Bone "pivot_back"}
+	{Matrix34
+		-1	0	0
+		0	0	1
+		0	1	0
+		10.6701	-14.5128	0.0183045
+	}
+}
+{Volume "wheelright3"
+	{Cylinder 4.2761 3.57203}
+	{Bone "pivot_back"}
+	{Matrix34
+		-1	0	0
+		0	0	1
+		0	1	0
+		-10.6467	-14.5128	0.0183045
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living ba11.mdl volume "inbody" added
+{Volume "inbody"
+	{Cylinder 12.0 16.0}
+	{Bone "body"}
+	{Position -31.0	0.0	3.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living ba11.mdl volume "inbody1" added
+{Volume "inbody1"
+	{Box 14.0 18.0 17.0}
+	{Bone "body"}
+	{Position -2.0	0.0	3.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living ba11.mdl volume "inbody2" added
+{Volume "inbody2"
+	{Box 6.0 18.0 11.0}
+	{Bone "body"}
+	{Position 8.0	0.0	0.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living ba11.mdl volume "engine" added
+{Volume "engine"
+	{Box 22.0 12.0 11.0}
+	{Bone "engine"}
+	{Position 0.0	-0.54	1.2}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living ba11.mdl volume "inventory1" added
+{Volume "inventory1"
+	{Box 24.6063 2.16535 9.05512}
+	{Bone "body"}
+	{Matrix34
+		1	0	0
+		0	-0.906308	-0.422618
+		0	0.422618	-0.906308
+		-24.6063	14.422	6.25297
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living ba11.mdl volume "inventory" added
+{Volume "inventory"
+	{Box 24.6063 2.16535 9.05512}
+	{Bone "body"}
+	{Matrix34
+		1	0	0
+		0	0.906308	-0.422618
+		0	0.422618	0.906308
+		-24.6063	-14.422	6.25297
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living ba11.mdl volume "ram" added
+{Volume "ram"
+	{Polyhedron "ram.vol"}
+	{Bone "body"}
+	{Position 4.8115	0	-13.426}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living ba11.mdl volume "inturret" added
+{Volume "inturret"
+	{Cylinder 10.0 12.0}
+	{Bone "turret"}
+	{Position 0.0	0.0	4.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living ba11.mdl volume "highlights_mto" added
+{Volume "highlights_mto"
+	{Box 22.0 15.0 13.8}
+	{Bone "engine"}
+	{Matrix34
+		0.994522	0	-0.104529
+		0	1	0
+		0.104529	0	0.994522
+		0.0	-0.54	2.4
+	}
+}

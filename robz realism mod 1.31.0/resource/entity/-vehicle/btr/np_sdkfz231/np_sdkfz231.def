@@ -12,14 +12,36 @@
 		{tags "body"}
 		{component "body"}
 		{thickness 8
+			{top	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner face under the hull floor (body2); was 8
 			{front	15}
+		}
+	}
+	{volume "body2"	; 2026-11-30 armour split ("yes begin doing it"): lower hull, had no def block (read 0)
+		{tags "body"}
+		{component "body"}
+		{thickness 8	; 2026-11-30 armour split ("yes begin doing it"): lower hull sides (rear and bottom slots), [G] Gates of Hell sdkfz231.ext:34; was 0 (none)
+			{front	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner faces under body3; was 0 (none)
+			{right	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner faces under the engine bonnet; was 0 (none)
+			{top	5.5}	; 2026-11-30 armour split ("yes begin doing it"): hull floor (top slot of this vol), [G] Gates of Hell sdkfz231.ext:37; was 0 (none)
+		}
+	}
+	{volume "body3"	; 2026-11-30 armour split ("yes begin doing it"): upper hull, had no def block (read 0)
+		{tags "body"}
+		{component "body"}
+		{thickness 8	; 2026-11-30 armour split ("yes begin doing it"): superstructure walls (rear slot after form b), [G] Gates of Hell sdkfz231.ext:43; was 0 (none)
+			{front	5.5}	; 2026-11-30 armour split ("yes begin doing it"): roof (front slot of this vol), [G] Gates of Hell sdkfz231.ext:45; was 0 (none)
+			{right	14.5}	; 2026-11-30 armour split ("yes begin doing it"): superstructure front plate (right slot), [G] Gates of Hell sdkfz231.ext:44; was 0 (none)
+			{top	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner faces on body2 and the engine bonnet; was 0 (none)
+			{bottom	5.5}	; 2026-11-30 armour split ("yes begin doing it"): rear plates (bottom slot after form b), [G] Gates of Hell sdkfz231.ext:47; was 0 (none)
 		}
 	}
 	{volume "turret"
 		{component "turret"}
 		{tags "turret" "body"}
 		{thickness 8
-			{front 15}
+			{top	0.1}	; 2026-11-30 armour split ("yes begin doing it"): turret floor (top slot of this vol), inner face; was 8
+			{right	14.5}	; 2026-11-30 armour split ("yes begin doing it"): turret front plate (right slot after form b), [G] Gates of Hell sdkfz231.ext:63; was 8
+			{front	5.5}	; 2026-11-30 armour split ("yes begin doing it"): turret roof (front slot of this vol), [G] Gates of Hell sdkfz231.ext:64; was 15
 		}
 	}
 	;{volume "crew"
@@ -28,8 +50,12 @@
 
 
 	{volume "engine"
-		{thickness 10
-			{rear	15}
+		{thickness 8	; 2026-11-30 armour split ("yes begin doing it"): bonnet sides, [G] Gates of Hell sdkfz231.ext:34 (this vol is the bonnet armour itself); was base 10
+			{top	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner face on body2 (top slot of this vol is its floor); was 10
+			{right	14.5}	; 2026-11-30 armour split ("yes begin doing it"): nose plate (right slot of this vol), [G] Gates of Hell sdkfz231.ext:35; was 10
+			{left	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner face on body3; was 10
+			{front	5.5}	; 2026-11-30 armour split ("yes begin doing it"): bonnet top (front slot of this vol), [G] Gates of Hell sdkfz231.ext:36; was 10
+			{rear	8}	; 2026-11-30 armour split ("yes begin doing it"): bonnet side (rear slot of this vol), [G] Gates of Hell sdkfz231.ext:34; was 15
 		}
 	}
 	{Volume "Gun"

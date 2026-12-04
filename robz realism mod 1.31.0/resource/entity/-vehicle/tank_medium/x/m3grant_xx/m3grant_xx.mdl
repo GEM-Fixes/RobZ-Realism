@@ -279,13 +279,15 @@
 		}
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m3grant.mdl volume "body" replaces the wreck volume of that name
 {Volume "body"
 	{Polyhedron "body.vol"}
 	{Bone "body"}
 	{Position 3.69793	-0.348026	-23.268}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m3grant.mdl volume "engine" replaces the wreck volume of that name; .vol engine.vol copied as engine_live.vol
 {Volume "engine"
-	{Polyhedron "engine.vol"}
+	{Polyhedron "engine_live.vol"}
 	{Bone "body"}
 	{Matrix34
 		0.988523	0	0.151068
@@ -294,44 +296,48 @@
 		-35.4085	0.169487	4.84326
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m3grant.mdl volume "gun2_rot" replaces the wreck volume of that name; .vol gun2_rot.vol copied as gun2_rot_live.vol
 {Volume "gun2_rot"
-	{Polyhedron "gun2_rot.vol"}
+	{Polyhedron "gun2_rot_live.vol"}
 	{Bone "gun_rot2"}
 	{Matrix34
 		1	0	0
 		0	0.999997	-0.00226116
 		0	0.00226116	0.999997
-		1.64686	-0.480045	-2.21599
+		1.64686	-0.480043	-2.21599
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m3grant.mdl volume "gun2" replaces the wreck volume of that name
 {Volume "gun2"
 	{Cylinder 1.53525 21.8528}
 	{Bone "gun2"}
 	{Matrix34
-		-0.999984	-1.91703e-005	-0.00561714
-		0	0.999994	-0.00339961
-		0.00561721	-0.00339907	-0.999978
-		-0.189856	-0.041187	10.1774
+		-0.999984	-1.92385e-005	-0.00561721
+		0	0.999994	-0.00339941
+		0.00561716	-0.00339934	-0.999978
+		-0.189855	-0.0411861	10.1774
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m3grant.mdl volume "gun" replaces the wreck volume of that name
 {Volume "gun"
 	{Cylinder 0.9 21}
 	{Bone "gun"}
 	{Matrix34
-		0	0.999999	0.00174577
-		0.999988	0	-0.004875
-		-0.00487553	0.0017456	-0.999987
-		-0.0589674	0.0233451	4.1589
+		0	0.999998	0.0017457
+		0.999988	0	-0.00487495
+		-0.0048755	0.00174568	-0.999987
+		-0.0589633	0.023345	4.1589
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m3grant.mdl volume "mantlet" replaces the wreck volume of that name; .vol mantlet.vol copied as mantlet_live.vol
 {Volume "mantlet"
-	{Polyhedron "mantlet.vol"}
+	{Polyhedron "mantlet_live.vol"}
 	{Bone "gun_rot"}
 	{Matrix34
 		1	0	0
-		0	1	-0.00093744
-		0	0.000937477	1
-		1.30218	0.623367	-0.186652
+		0	1	-0.000937462
+		0	0.000937462	1
+		1.30218	0.623371	-0.186652
 	}
 }
 {Volume "part1"
@@ -369,28 +375,31 @@
 		0.0943934	-0.0592613	0.10292
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m3grant.mdl volume "trackleft" replaces the wreck volume of that name; .vol trackleft.vol copied as trackleft_live.vol
 {Volume "trackleft"
-	{Polyhedron "trackleft.vol"}
-	{Bone "wheelsl"}
+	{Polyhedron "trackleft_live.vol"}
+	{Bone "wheelsL"}
 	{Matrix34
 		-1	0	0
 		0	-1	0
 		0	0	1
-		-2.46055	1.62248	-3.95663
+		-2.46055	0.910056	-3.95663
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m3grant.mdl volume "trackright" replaces the wreck volume of that name; .vol trackright.vol copied as trackright_live.vol
 {Volume "trackright"
-	{Polyhedron "trackright.vol"}
-	{Bone "wheelsr"}
+	{Polyhedron "trackright_live.vol"}
+	{Bone "wheelsR"}
 	{Matrix34
 		-1	0	0
 		0	-1	0
 		0	0	-1
-		-2.46054	-1.08946	7.29044
+		-2.46054	0.910062	6.81883
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m3grant.mdl volume "turret" replaces the wreck volume of that name; .vol turret.vol copied as turret_live.vol
 {Volume "turret"
-	{Polyhedron "turret.vol"}
+	{Polyhedron "turret_live.vol"}
 	{Bone "turret"}
 	{Position -0.153288	0.356246	-0.96833}
 }

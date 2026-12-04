@@ -7,7 +7,8 @@
 	{digit_folder "ger"}
 }
 
-("vol_body_plate_component_first" name(body1) mm(60))
+; 2026-12-03 (owner: "get all the entities done"): the model hetzer.mdl has no volume body1, so this line was dead (never read); turned into a comment, was a live line
+;("vol_body_plate_component_first" name(body1) mm(60))
 ; 2026-11-29 (owner: "split them", "Assume goh is right"): body2 = lower hull, own plates from Gates of Hell hetzer.ext (real mm 1:1);
 ;   was ("vol_body_plate_component_first" name(body2) mm(60)), every slot 60 and hidden by the area 60 15 15 6
 {volume "body2" {component "body"} {tags "body"}

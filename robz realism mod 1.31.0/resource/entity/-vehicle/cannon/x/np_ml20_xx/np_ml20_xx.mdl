@@ -119,6 +119,7 @@
 		}
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living np_ml20.mdl volume "body1" replaces the wreck volume of that name
 {Volume "body1"
 	{Box 30.1 1.5 1.5}
 	{Bone "body"}
@@ -129,6 +130,7 @@
 		-0.613573	-0.328987	-0.629139
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living np_ml20.mdl volume "body" replaces the wreck volume of that name
 {Volume "body"
 	{Box 10.7634 15.2042 2.48385}
 	{Bone "body"}
@@ -139,6 +141,7 @@
 		4.0985	0.111066	0.708176
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living np_ml20.mdl volume "gun_rot" replaces the wreck volume of that name
 {Volume "gun_rot"
 	{Box 57.5899 7.63623 5.409}
 	{Bone "gun_rot"}
@@ -149,16 +152,18 @@
 		0.958385	2.50139	0.105877
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living np_ml20.mdl volume "gun" replaces the wreck volume of that name; .vol gun.vol copied as gun_live.vol
 {Volume "gun"
-	{Polyhedron "gun.vol"}
+	{Polyhedron "gun_live.vol"}
 	{Bone "gun"}
 	{Matrix34
-		0.00544003	0.999983	0.00201273
-		0.999985	-0.00543882	-0.000610198
-		-0.000599244	0.00201602	-0.999998
-		0.0509739	-0.199364	76.1045
+		0.00544004	0.999983	0.00201273
+		0.999985	-0.00543882	-0.000610436
+		-0.000599481	0.00201602	-0.999998
+		0.0509586	-0.199364	76.1045
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living np_ml20.mdl volume "standl" replaces the wreck volume of that name
 {Volume "standl"
 	{Polyhedron "standl.vol"}
 	{Bone "standl"}
@@ -169,6 +174,7 @@
 		-30.4531	10.8835	-8.21725
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living np_ml20.mdl volume "standr" replaces the wreck volume of that name
 {Volume "standr"
 	{Polyhedron "standr.vol"}
 	{Bone "standr"}
@@ -189,6 +195,7 @@
 		-4.23955	-0.222014	7.91424
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living np_ml20.mdl volume "turret2" replaces the wreck volume of that name
 {Volume "turret2"
 	{Polyhedron "turret2.vol"}
 	{Bone "turret"}
@@ -209,6 +216,7 @@
 		-0.0873013	-0.0533312	0.15757
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living np_ml20.mdl volume "wheelright" replaces the wreck volume of that name
 {Volume "wheelright"
 	{Cylinder 12.3 5}
 	{Bone "wheelr"}

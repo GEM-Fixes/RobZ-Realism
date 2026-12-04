@@ -1,0 +1,142 @@
+;Exported by: ubrashaev
+;Date:        Wed May 17 15:51:22 2006
+;File:        D:\-Projects1_5-\-work-\3d\-Model-\-Пушки\25pdr\25pdr_xx.max
+{Skeleton
+	{bone "basis"
+		{Orientation
+			1	0	0
+			0	-1	0
+			0	0	1
+		}
+		{bone "body"
+			{parameters "ID=body;"}
+			{Position 0	0	0}
+			{bone "turret"
+				{Position 0	0	0}
+				{VolumeView "turret.ply"}
+			}
+			{bone "round"
+				{Position 0	0	-0.340705}
+				{VolumeView "round.ply"}
+			}
+			{bone "pivot_back"
+				{Position -33.9006	0.285527	3.86713}
+			}
+			{bone revolute "part4"
+				{parameters "ID=gun;"}
+				{Matrix34
+					1	0	0
+					0	0	1
+					0	-1	0
+					1.29593	0	22.8756
+				}
+				{VolumeView "part4.ply"}
+			}
+		}
+		{bone "part1"
+			{Position -53.6404	2.61066	6.45745}
+			{VolumeView "part1.ply"}
+		}
+		{bone "part2"
+			{Position -28.3646	-6.90249	7.38496}
+			{VolumeView "part2.ply"}
+		}
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living pdr25.mdl volume "body" replaces the wreck volume of that name
+{Volume "body"
+	{Box 25.0 25.0 5.86258}
+	{Bone "body"}
+	{Position 0	0	5.0}
+}
+{Volume "part1"
+	{Box 31.641 12.6606 2.2975}
+	{Bone "part1"}
+	{Matrix34
+		0.896968	0.298597	0.32602
+		-0.315854	0.948808	0
+		-0.30933	-0.102975	0.945363
+		-0.404822	0.0720915	-1.21906
+	}
+}
+{Volume "part2"
+	{Box 45.7048 3.55848 3.1356}
+	{Bone "part2"}
+	{Matrix34
+		0.983492	0	0.180952
+		0	1	0
+		-0.180952	0	0.983492
+		-2.84963	-1.20449	2.28078
+	}
+}
+{Volume "part4"
+	{Box 60.0502 8.4372 11.3626}
+	{Bone "part4"}
+	{Position 10.8912	1.74636	0.132101}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living pdr25.mdl volume "turret" replaces the wreck volume of that name
+{Volume "turret"
+	{Box 14.0 14.0 12.0}
+	{Bone "turret"}
+	{Matrix34
+		0.999877	0	-0.0156828
+		0	1	0
+		0.0156828	0	0.999877
+		-4.9021	0.407131	15.7109
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living pdr25.mdl volume "turret1" added
+{Volume "turret1"
+	{Cylinder 1.77239 45.145}
+	{Bone "turret"}
+	{Matrix34
+		-0.0843311	0.995166	-0.0503168
+		-0.111879	0.0407209	0.992888
+		0.990137	0.0893604	0.107905
+		-32.6275	-8.08741	8.15035
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living pdr25.mdl volume "turret2" added
+{Volume "turret2"
+	{Cylinder 1.77239 42.7723}
+	{Bone "turret"}
+	{Matrix34
+		0.0918475	0.994288	-0.0543678
+		-0.100935	0.0636134	0.992858
+		0.990644	-0.085704	0.106201
+		-29.0871	6.9644	8.26898
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living pdr25.mdl volume "turret3" added
+{Volume "turret3"
+	{Box 17.3256 15.9422 2.6327}
+	{Bone "turret"}
+	{Matrix34
+		0.951909	0	0.30638
+		0	1	0
+		-0.30638	0	0.951909
+		-59.8005	0	1.66964
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living pdr25.mdl volume "turret_repair" added
+{Volume "turret_repair"
+	{Box 18.0 18.0 14.0}
+	{Bone "turret"}
+	{Matrix34
+		0.999877	0	-0.0156828
+		0	1	0
+		0.0156828	0	0.999877
+		-6.9021	0.407131	15.7109
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living pdr25.mdl volume "shield" added
+{Volume "shield"
+	{Box 2.59456 34.2853 31.2697}
+	{Bone "turret"}
+	{Matrix34
+		0.906308	0	0.422618
+		0	1	0
+		-0.422618	0	0.906308
+		7.16188	0.407132	16.5236
+	}
+}

@@ -4,8 +4,8 @@
 	{collider "cannon_small"}
 	;{targetSelector "cannon_aa"}
 
-	("wheel" args "wheelright")
-	("wheel" args "wheelleft")
+	("wheel" args "wheelr")	; 2026-12-03 ("get all the entities done"): name fix, the model has the volume wheelr (this line said wheelright, which the model does not have); was wheelright
+	("wheel" args "wheell")	; 2026-12-03 ("get all the entities done"): name fix, the model has the volume wheell (this line said wheelleft, which the model does not have); was wheelleft
 
 	("armor_light")
 
@@ -36,6 +36,9 @@
 
 	{mass 307}
 
+	{armor {setting "stand" {thickness 7} {volumes "stan*"}}}	; 2026-12-03 ("get all the entities done"); owner 93.2 "old carriage": carriage frame stanina 7 mm, the old carriage figure; was 0 (no area, no own value)
+	{armor {setting "support" {thickness 7} {volumes "support*"}}}	; 2026-12-03 ("get all the entities done"); owner 93.2 "old carriage": carriage legs support01 to support03 7 mm, the old carriage figure; was 0 (no area, no own value)
+	{armor {setting "wheel" {thickness 0.5}}}	; 2026-12-03 ("get all the entities done"); owner 86.1 tyres 0.5: pneumatic tyres of the towed carriage ([I] from photos); was 10 (class armor_light w 10, no source)
 	{Extension "20_mm_breda_1935.mdl"}
 	(include "/properties/selection/vehicle.inc"  scale(0.7))
 

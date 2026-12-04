@@ -5,6 +5,11 @@
 	{collider "cannon_heavy"}
 
 	("armor_heavy")
+	{armor	; 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right"): per-part figures, Gates of Hell 152mm_ml20.def (real mm)
+		{setting "shield" {thickness 8}}	; 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right"): shield 8 [G] 152mm_ml20.def shield 8; was 10 (armor_heavy class)
+		{setting "gun" {thickness 30}}	; 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right"): barrel 30 [G] 152mm_ml20.def ("gun" thickness 30); was 7
+		{setting "wheel" {thickness 0.5}}	; 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right"): tyres 0.5 [G] vehicle.ext wheel macro thickness 0.5; was 14 (class figure against rifle bullets)
+	}
 
 	("crew_wheeled_gun")
 	{boarder
@@ -55,6 +60,8 @@
 
 	{mass 3000}
 
+	{volume "standl" {thickness 7}}	; 2026-12-03 ("get all the entities done, dont stop"; owner 93.2: "old carriage"): trail or stand standl 7, the old carriage figure; was 0 (no area, no own figure)
+	{volume "standr" {thickness 7}}	; 2026-12-03 ("get all the entities done, dont stop"; owner 93.2: "old carriage"): trail or stand standr 7, the old carriage figure; was 0 (no area, no own figure)
 	{Extension "np_ml20.mdl"}
 	(include "/properties/selection/cannon.inc"  scale(0.7))
 

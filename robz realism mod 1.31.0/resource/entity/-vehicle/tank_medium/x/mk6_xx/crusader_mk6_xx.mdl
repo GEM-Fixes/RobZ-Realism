@@ -1,0 +1,424 @@
+;Exported by: Артем
+;Date:        Sat Jul 12 11:20:09 2014
+;File:        D:\Autodesk\Low poly\freelance\DMS\Tanks\Crusader\expo\Crusader_xx.max
+{Skeleton
+	{bone "basis"
+		{Orientation
+			1	0	0
+			0	-1	0
+			0	0	1
+		}
+		{bone "wheelsr"
+			{parameters "wheelsR;"}
+			{Position -6.77732	-17.4406	8.70772}
+			{bone revolute "wheelr6"
+				{parameters "ID=trackRight;Radius=0.4;"}
+				{Matrix34
+					1	0	0
+					0	0	-1
+					0	1	0
+					-34.0064	-5.90551	0
+				}
+				{VolumeView "wheelr6.ply"}
+			}
+			{bone revolute "wheelr4"
+				{parameters "ID=trackRight;Radius=0.4;"}
+				{Matrix34
+					0.983255	-0.182236	0
+					0	0	-1
+					0.182236	0.983255	0
+					0	-5.90551	0
+				}
+				{VolumeView "wheelr6.ply"}
+			}
+			{bone revolute "part3"
+				{parameters "ID=trackRight;Radius=0.4;"}
+				{Matrix34
+					0.991445	0.130526	0
+					0	0	-1
+					-0.130526	0.991445	0
+					17.0445	-5.90551	0
+				}
+				{VolumeView "wheelr6.ply"}
+			}
+			{bone revolute "wheelr2"
+				{parameters "ID=trackRight;Radius=0.4;"}
+				{Matrix34
+					0.991664	0.103685	-0.0765045
+					-0.0938055	0.17386	-0.980292
+					-0.0883407	0.979297	0.182137
+					34.3485	-5.90552	0
+				}
+				{VolumeView "wheelr6.ply"}
+			}
+		}
+		{bone "wheelsl"
+			{parameters "wheelsL;"}
+			{Position -6.77732	15.9254	8.70773}
+			{bone revolute "wheell2"
+				{parameters "ID=trackleft;Radius=0.4;"}
+				{Matrix34
+					0.995396	-0.0958458	0
+					0	0	-1
+					0.0958458	0.995396	0
+					34.3485	5.90551	0
+				}
+				{VolumeView "wheell2.ply"}
+			}
+			{bone revolute "wheell4"
+				{parameters "ID=trackleft;Radius=0.4;"}
+				{Matrix34
+					0.993572	0.113203	0
+					-0.0225691	0.198086	-0.979925
+					-0.110931	0.973626	0.199368
+					0	5.90551	0
+				}
+				{VolumeView "wheell2.ply"}
+			}
+			{bone revolute "wheell5"
+				{parameters "ID=trackleft;Radius=0.4;"}
+				{Matrix34
+					1	0	0
+					0	0.233445	-0.97237
+					0	0.97237	0.233445
+					-16.8203	5.90551	0
+				}
+				{VolumeView "wheell2.ply"}
+			}
+		}
+		{bone "body"
+			{parameters "ID=body;"}
+			{Matrix34
+				0.999049	-0.00114142	-0.0435985
+				-0.00152203	0.998136	-0.0610082
+				0.0435869	0.0610165	0.997185
+				-8.731	-0.757568	17.0721
+			}
+			{VolumeView "body.ply"}
+			{bone revolute "turret"
+				{parameters "ID=turret;"}
+				{speed 0.01}
+				{Matrix34
+					0.675725	-0.737106	0.00835456
+					0.735311	0.673193	-0.0782891
+					0.0520831	0.0590451	0.996896
+					4.9956	0.180109	12.9819
+				}
+				{VolumeView "turret.ply"}
+				{bone revolute "gun_rot"
+					{limits -10 10}
+					{speed 0.015}
+					{Matrix34
+						0.953326	-0.219985	-0.206824
+						0.200477	-0.051051	0.978367
+						-0.225785	-0.974167	-0.00456627
+						13.6179	1.99543	0.948013
+					}
+					{VolumeView "gun_rot.ply"}
+					{bone "gun"
+						{Matrix34
+							0.973095	0.0521262	-0.224431
+							-0.0374163	0.996894	0.0693077
+							0.227347	-0.0590456	0.972022
+							22.2463	1.05025	-2.98629
+						}
+						{VolumeView "gun.ply"}
+					}
+				}
+				{bone "cover1"
+					{Matrix34
+						-0.134866	0.948265	0.287409
+						-0.078263	0.278959	-0.957109
+						-0.987768	-0.151575	0.0365921
+						-11.8477	6.70182	7.77833
+					}
+					{VolumeView "cover1.ply"}
+				}
+				{bone "cover2"
+					{Matrix34
+						0.990762	-0.134243	0.0192256
+						0.133647	0.942494	-0.30634
+						-0.0230039	-0.306079	-0.951728
+						-11.2348	-7.82269	6.78699
+					}
+					{VolumeView "cover2.ply"}
+				}
+			}
+			{bone revolute "wheell1"
+				{parameters "ID=trackleft;Radius=0.25;"}
+				{Matrix34
+					0.999968	-0.00796832	0.00045203
+					-0.00100628	-0.182061	-0.983287
+					0.00791747	0.983255	-0.182064
+					53.8618	22.5342	-3.9355
+				}
+				{VolumeView "wheell1.ply"}
+			}
+			{bone revolute "part1"
+				{parameters "ID=trackleft;Radius=0.36;"}
+				{Matrix34
+					0.993255	0.107319	0.043894
+					0.0472107	-0.0285607	-0.998477
+					-0.105902	0.993814	-0.0334347
+					-47.4404	22.6165	-5.45068
+				}
+				{VolumeView "part1.ply"}
+			}
+			{bone revolute "wheelr7"
+				{parameters "ID=trackRight;Radius=0.36;"}
+				{Matrix34
+					0.999982	-0.00608105	0.000212185
+					-0.000635397	-0.13904	-0.990287
+					0.0060515	0.990268	-0.139041
+					-47.4404	-22.6165	-5.45068
+				}
+				{VolumeView "wheelr7.ply"}
+			}
+			{bone revolute "wheelr1"
+				{parameters "ID=trackRight;Radius=0.25;"}
+				{Matrix34
+					1	0	0
+					0	0	-1
+					0	1	0
+					53.8628	-22.5342	-3.93538
+				}
+				{VolumeView "wheelr1.ply"}
+			}
+			{bone "part2"
+				{Position -56.567	-1.20401e-005	8.37775}
+				{VolumeView "part2.ply"}
+			}
+			{bone "shieldr3"
+				{parameters "ID=shieldR3;"}
+				{Position -52.5043	-22.3445	-0.769319}
+				{VolumeView "shieldr3.ply"}
+			}
+			{bone "shieldl2"
+				{parameters "ID=shieldL2;"}
+				{Position 40.8016	25.6981	2.4028}
+				{VolumeView "shieldl2.ply"}
+			}
+			{bone "engine"
+				{parameters "CommonMesh;ID=engine;"}
+				{Position -40.1442	-0.409513	8.85507}
+				{VolumeView "engine.ply"}
+			}
+		}
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living crusader_mk6.mdl volume "body1" replaces the wreck volume of that name; .vol body1.vol copied as body1_live.vol
+{Volume "body1"
+	{Polyhedron "body1_live.vol"}
+	{Bone "body"}
+	{Position 0.0	0.0	0.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living crusader_mk6.mdl volume "body2" replaces the wreck volume of that name; .vol body2.vol copied as body2_live.vol
+{Volume "body2"
+	{Polyhedron "body2_live.vol"}
+	{Bone "body"}
+	{Position 0.0	0.0	0.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living crusader_mk6.mdl volume "body3" replaces the wreck volume of that name; .vol body3.vol copied as body3_live.vol
+{Volume "body3"
+	{Polyhedron "body3_live.vol"}
+	{Bone "body"}
+	{Position 0.0	0.0	0.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living crusader_mk6.mdl volume "box2" replaces the wreck volume of that name; .vol box2.vol copied as box2_live.vol
+{Volume "box2"
+	{Polyhedron "box2_live.vol"}
+	{Bone "body"}
+	{Matrix34
+		-1	0	0
+		0	0	1
+		0	1	0
+		1.15031	15.8817	8.19576
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living crusader_mk6.mdl volume "box3" replaces the wreck volume of that name; .vol box3.vol copied as box3_live.vol
+{Volume "box3"
+	{Polyhedron "box3_live.vol"}
+	{Bone "body"}
+	{Matrix34
+		-1	0	0
+		0	0	1
+		0	1	0
+		1.15031	-25.4342	8.19576
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living crusader_mk6.mdl volume "engine" replaces the wreck volume of that name
+{Volume "engine"
+	{Box 30.0 26.0 16.0}
+	{Bone "engine"}
+	{Position 11.0	0.0	-5.6}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living crusader_mk6.mdl volume "gun" replaces the wreck volume of that name
+{Volume "gun"
+	{Cylinder 1.33912 44.1969}
+	{Bone "gun_rot"}
+	{Matrix34
+		0	0	1
+		0	1	0
+		-1	0	0
+		16.3099	-0.000825898	2.093
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living crusader_mk6.mdl volume "mantlet" replaces the wreck volume of that name; .vol mantlet.vol copied as mantlet_live.vol
+{Volume "mantlet"
+	{Polyhedron "mantlet_live.vol"}
+	{Bone "turret"}
+	{Matrix34
+		0	1	0
+		0	0	1
+		1	0	0
+		20.3426	-0.27896	-0.387074
+	}
+}
+{Volume "part1"
+	{Cylinder 7.13469 5.70811}
+	{Bone "part1"}
+	{Position -0.00213259	0.00175654	-0.00189948}
+}
+{Volume "part2"
+	{Cylinder 4.68226 22.579}
+	{Bone "part2"}
+	{Matrix34
+		1	0	0
+		0	0	1
+		0	-1	0
+		-0.523151	0.00309086	0.00561295
+	}
+}
+{Volume "part3"
+	{Cylinder 8.24342 5.70811}
+	{Bone "part3"}
+	{Position 0	0	0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living crusader_mk6.mdl volume "trackleft" replaces the wreck volume of that name; .vol trackleft.vol copied as trackleft_live.vol
+{Volume "trackleft"
+	{Polyhedron "trackleft_live.vol"}
+	{Bone "wheelsl"}
+	{Matrix34
+		-1	0	0
+		0	0	1
+		0	1	0
+		0.0382586	4.44913	1.89519
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living crusader_mk6.mdl volume "trackright" replaces the wreck volume of that name; .vol trackright.vol copied as trackright_live.vol
+{Volume "trackright"
+	{Polyhedron "trackright_live.vol"}
+	{Bone "wheelsr"}
+	{Matrix34
+		-1	0	0
+		0	0	1
+		0	1	0
+		0.0382566	-7.33977	1.89519
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living crusader_mk6.mdl volume "turret" replaces the wreck volume of that name; .vol turret.vol copied as turret_live.vol
+{Volume "turret"
+	{Polyhedron "turret_live.vol"}
+	{Bone "turret"}
+	{Position 0.311405	-0.00178826	-5.83797}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living crusader_mk6.mdl volume "body4" added
+{Volume "body4"
+	{Polyhedron "body4.vol"}
+	{Bone "body"}
+	{Position 0.0	0.0	0.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living crusader_mk6.mdl volume "body5" added
+{Volume "body5"
+	{Polyhedron "body5.vol"}
+	{Bone "body"}
+	{Position 0.0	0.0	0.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living crusader_mk6.mdl volume "body6" added
+{Volume "body6"
+	{Polyhedron "body6.vol"}
+	{Bone "body"}
+	{Position 0.0	0.0	0.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living crusader_mk6.mdl volume "body7" added
+{Volume "body7"
+	{Polyhedron "body7.vol"}
+	{Bone "body"}
+	{Position 0.0	0.0	0.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living crusader_mk6.mdl volume "inbody" added
+{Volume "inbody"
+	{Box 30.0 30.0 17.0}
+	{Bone "body"}
+	{Position 13.0	0.0	-1.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living crusader_mk6.mdl volume "inbody1" added
+{Volume "inbody1"
+	{Box 14.0 15.0 13.0}
+	{Bone "body"}
+	{Position 35.0	-7.5	-3.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living crusader_mk6.mdl volume "inbody2" added
+{Volume "inbody2"
+	{Box 8.0 12.4 5.0}
+	{Bone "body"}
+	{Position 35.0	-8.6	6.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living crusader_mk6.mdl volume "inventory" added
+{Volume "inventory"
+	{Box 14.0 10.0 12.0}
+	{Bone "body"}
+	{Position 0.0	9.0	-3.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living crusader_mk6.mdl volume "inventory1" added
+{Volume "inventory1"
+	{Box 14.0 10.0 12.0}
+	{Bone "body"}
+	{Position 0.0	-9.0	-3.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living crusader_mk6.mdl volume "inventory2" added
+{Volume "inventory2"
+	{Box 14.0 12.0 12.0}
+	{Bone "body"}
+	{Position 34.0	8.0	-3.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living crusader_mk6.mdl volume "ram" added
+{Volume "ram"
+	{Polyhedron "ram.vol"}
+	{Bone "body"}
+	{Position -0.284827	0	-13.3142}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living crusader_mk6.mdl volume "shieldl2" added
+{Volume "shieldl2"
+	{Polyhedron "shieldl2.vol"}
+	{Bone "shieldl2"}
+	{Matrix34
+		-1	0	0
+		0	0	1
+		0	1	0
+		-0.216297	-0.217897	-0.982386
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living crusader_mk6.mdl volume "shieldr3" added
+{Volume "shieldr3"
+	{Polyhedron "shieldr3.vol"}
+	{Bone "shieldr3"}
+	{Matrix34
+		-1	0	0
+		0	0	1
+		0	1	0
+		0.513214	-3.52743	0.0848484
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living crusader_mk6.mdl volume "inturret" added
+{Volume "inturret"
+	{Box 22.0 18.0 14.0}
+	{Bone "turret"}
+	{Position 0.0	0.0	-1.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living crusader_mk6.mdl volume "highlights_mto" added
+{Volume "highlights_mto"
+	{Box 34.0 26.0 16.0}
+	{Bone "engine"}
+	{Position 8.0	0.0	-3.6}
+}

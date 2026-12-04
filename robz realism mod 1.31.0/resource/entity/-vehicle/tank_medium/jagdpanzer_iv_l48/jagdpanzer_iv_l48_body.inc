@@ -53,7 +53,8 @@
 {Volume "mantlet"
 	{tags "gun"}
 	{component "gun"}
-	{thickness 80}
+	; 2026-12-03 (owner: "get all the entities done"): old own mantlet thickness (thickness 80) never read: the class area mantlet gives every slot (68); turned into a comment, was a live line
+	;{thickness 80}
 }
 ; 2026-11-29 (owner: "40.1 approved", armour split; "Assume goh is right"): the mantlet has a plate behind it (gun housing body5 75 and the casemate
 ;   front 60), so it is part of the gun as on the other split tanks (T-27): the tag "mantlet_gun" takes it out of the spall and

@@ -4,6 +4,12 @@
 	{props "vehicle" "cannon" "wheeled" "round_sandbag2" "vision_cannon_maximum" "muzzle_large" "turret" "turret_rotator"}
 	{PatherID  "cannon.large"}
 	("armor_heavy")
+	{armor	; 2026-11-30 armour split (owner: "Then keep working on the armor updates"; "Assume goh is right"): per-part figures, merged by name into the armor_heavy areas (DMG-23); source [G] 155mm_schneider_us.def
+		; 2026-12-03 (owner item 85.1: "use actual"): carriage and top carriage or mount keep the armor_heavy value (body 10, turret 7): the Gates of Hell figure is a class figure, no real figure for this part
+		{setting "gun" {thickness 30}}	; 2026-11-30 ("Then keep working on the armor updates") barrel and cradle with recoil gear 30 mm, [G] 155mm_schneider_us.def gun thickness(30); was 7 (armor_heavy class figure)
+		{setting "shield" {thickness 4}}	; 2026-11-30 ("Then keep working on the armor updates") gun shield (three side by side plates, not spaced) 4 mm, [G] 155mm_schneider_us.def shield 4; was 10 (armor_heavy class figure)
+		{setting "wheel" {thickness 10}}	; 2026-11-30 ("Then keep working on the armor updates") steel wheels 10 mm, [G] 155mm_schneider_us.def solid_wheel 10; was 14 (armor_heavy class figure)
+	}
 
 	{Volume "shield"
 		{tags "shield"}

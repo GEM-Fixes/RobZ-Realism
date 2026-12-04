@@ -1,6 +1,7 @@
 (include "/properties/robz/volumes.inc")
 {game_entity
 	(include "/properties/marine.ext")
+	{armor {setting "body" {thickness 0}}}	; 2026-12-03 (owner: "get all the entities done"): marine.ext armor_medium put a 55 mm class area on every body* volume and hid the own plates; area 0 so the own values below count; was no line (55 read)
 	(include "/properties/selection/vehicle.inc" scale(1.5))
 	{mass 15000}
 	{props "vehicle" "marine" "emit_on_sink" "open_with_land" "explosion_throw_crew" "car"  }
@@ -31,27 +32,27 @@
 	{Volume "body_l"
 		{tags "body"}
 		{component "body"}
-		{thickness 20}
+		{thickness 6.35}	; 2026-12-03 (owner: "get all the entities done"): side armour [H] 1/4 inch STS on ramp and sides (insidelst.com LCVP specification; historyofwar.org: about 0.2 inch STS on the hull sides); was 20 (read 55)
 		{able {touch 0}}
 	}
 	{Volume "body_r"
 		{tags "body"}
 		{component "body"}
-		{thickness 20}
+		{thickness 6.35}	; 2026-12-03 (owner: "get all the entities done"): side armour [H] 1/4 inch STS on ramp and sides (insidelst.com LCVP specification; historyofwar.org: about 0.2 inch STS on the hull sides); was 20 (read 55)
 		{able {touch 0}}
 	}
 	{Volume "door"
 		{tags "body"}
 		{component "body"}
-		{thickness 10}
+		{thickness 6.35}	; 2026-12-03 (owner: "get all the entities done"): steel bow ramp [H] 1/4 inch STS on ramp and sides (insidelst.com LCVP specification; historyofwar.org: about 0.2 inch STS on the hull sides); was 10
 		{able {touch 0}}
 	}
 	; --- end Godny hitbox armor ---
-	{Volume "body_B"
-		{tags "body"}
-		{thickness 20}
-		{able {touch 0}}
-	}
+	;{Volume "body_B"	; 2026-12-03 (owner: "get all the entities done"): dead line, lcvp.mdl (body_l, body_r, body_rear, door) has no volume body_B; kept as a comment, was live
+		;{tags "body"}
+		;{thickness 20}
+		;{able {touch 0}}
+	;}
 	{component "body_front"} ;to _x view
 	{component "body_rear"}
 

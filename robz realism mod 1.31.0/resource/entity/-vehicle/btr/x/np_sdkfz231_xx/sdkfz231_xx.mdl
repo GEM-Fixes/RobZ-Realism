@@ -256,59 +256,67 @@
 		}
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz231.mdl volume "body2" replaces the wreck volume of that name; .vol body2.vol copied as body2_live.vol
 {Volume "body2"
-	{Polyhedron "body2.vol"}
+	{Polyhedron "body2_live.vol"}
 	{Bone "body"}
 	{Position -1.01011	0.183103	3.65663}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz231.mdl volume "body3" replaces the wreck volume of that name; .vol body3.vol copied as body3_live.vol
 {Volume "body3"
-	{Polyhedron "body3.vol"}
+	{Polyhedron "body3_live.vol"}
 	{Bone "body"}
-	{Position -25.4758	0.0584717	20.8416}
+	{Position -25.4757	0.0584717	20.8416}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz231.mdl volume "body" replaces the wreck volume of that name
 {Volume "body"
 	{Box 103.707 15 6.57296}
 	{Bone "body"}
-	{Position 1.66649	0.0825163	0.226788}
+	{Position 1.66649	0.0825163	0.226786}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz231.mdl volume "engine" replaces the wreck volume of that name; .vol engine.vol copied as engine_live.vol
 {Volume "engine"
-	{Polyhedron "engine.vol"}
+	{Polyhedron "engine_live.vol"}
 	{Bone "engine"}
 	{Position 33.6033	0.130135	3.61295}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz231.mdl volume "gun" replaces the wreck volume of that name
 {Volume "gun"
 	{Cylinder 1.25 21}
 	{Bone "gun"}
-	{Position 0.00618176	0.00938781	-7.60824}
+	{Position 0.00618172	0.0093837	-7.60825}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz231.mdl volume "turret" replaces the wreck volume of that name; .vol turret.vol copied as turret_live.vol
 {Volume "turret"
-	{Polyhedron "turret.vol"}
+	{Polyhedron "turret_live.vol"}
 	{Bone "turret"}
 	{Matrix34
 		0.866025	0.5	0
 		-0.5	0.866025	0
 		0	0	1
-		-0.520361	0.205565	-0.230209
+		-0.520359	0.205565	-0.230209
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz231.mdl volume "wheelleft2" replaces the wreck volume of that name
 {Volume "wheelleft2"
-	{Cylinder 7.4 9.6}
-	{Bone "wheelleft2"}
+	{Cylinder 10.35 9.6}
+	{Bone "pivot_back"}
 	{Matrix34
-		-0.999999	0.000315545	-0.000994298
-		0.000313385	0.999997	0.0022427
-		0.000995001	0.00224241	-0.999997
-		-0.114885	-0.00671999	-13.484
+		0.999996	0	-0.00266217
+		0.00266226	-0.0044737	0.999986
+		-1.22281e-005	-0.99999	-0.00447371
+		10.7319	15.1488	-0.0741692
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz231.mdl volume "wheelleft3" replaces the wreck volume of that name
 {Volume "wheelleft3"
-	{Cylinder 7.4 9.6}
-	{Bone "wheelleft3"}
+	{Cylinder 10.35 9.6}
+	{Bone "pivot_back"}
 	{Matrix34
-		-0.999999	0.000315548	-0.000993885
-		0.000313382	0.999997	0.0022427
-		0.000994588	0.00224241	-0.999997
-		0.293757	0.039384	-13.4835
+		0.999996	0	-0.00266232
+		0.0026624	-0.00447367	0.999986
+		-1.23175e-005	-0.99999	-0.00447372
+		-9.43044	15.1486	0.0257206
 	}
 }
 {Volume "wheelleft"
@@ -321,33 +329,47 @@
 		-0.0347567	-0.0200577	-0.145953
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz231.mdl volume "wheelright1" replaces the wreck volume of that name
 {Volume "wheelright1"
-	{Cylinder 7.4 4.5}
+	{Cylinder 10.35 4.5}
 	{Bone "wheelright1"}
 	{Matrix34
-		-0.999974	0.000296974	0.00721638
-		0.000313166	0.999997	0.00224267
-		-0.00721572	0.00224485	-0.999972
-		-0.0044327	0.00928093	0.113653
+		-1	0	0
+		0	0.999848	0.0174522
+		0	0.0174522	-0.999848
+		-0.078046	0.0111637	0.199
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz231.mdl volume "wheelright2" replaces the wreck volume of that name
 {Volume "wheelright2"
-	{Cylinder 7.4 9.6}
-	{Bone "wheelright2"}
+	{Cylinder 10.35 9.6}
+	{Bone "pivot_back"}
 	{Matrix34
-		-1	0.000315681	-0.000993724
-		0.000313419	0.999997	0.00224315
-		-0.000994439	-0.00224279	0.999997
-		-0.122943	-0.0200737	-2.65114
+		0.999997	0	-0.00266176
+		0.00266238	-0.00447395	0.999986
+		-1.2228e-005	-0.99999	-0.00447368
+		10.7288	-15.5255	-0.20047
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz231.mdl volume "wheelright3" replaces the wreck volume of that name
 {Volume "wheelright3"
-	{Cylinder 7.4 9.6}
-	{Bone "wheelright3"}
+	{Cylinder 10.35 9.6}
+	{Bone "pivot_back"}
 	{Matrix34
-		-1	0.000315681	-0.000993724
-		0.000313419	0.999997	0.00224315
-		-0.000994439	-0.00224279	0.999997
-		0.272445	-0.020201	-2.65069
+		0.999997	0	-0.00266176
+		0.00266238	-0.00447395	0.999986
+		-1.2228e-005	-0.99999	-0.00447368
+		-9.42034	-15.5255	-0.146817
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz231.mdl volume "wheelleft1" added
+{Volume "wheelleft1"
+	{Cylinder 10.35 4.8}
+	{Bone "wheelleft1"}
+	{Matrix34
+		-1	0	0
+		0	0.999848	0.0174529
+		0	-0.0174529	0.999848
+		-0.106484	-0.0152954	0.000298023
 	}
 }

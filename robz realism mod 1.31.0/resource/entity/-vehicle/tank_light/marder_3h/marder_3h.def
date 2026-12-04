@@ -19,7 +19,7 @@
 			;	{rear	15}
 			{top	0.1}	;внутренн€€ стенка
 			{bottom	8}
-			{right	13}	;гласис
+			{right	12}	;гласис	; 2026-11-30 armour split ("yes begin doing it"): glacis, [G] Gates of Hell pz38t_g.ext:29 (the small lower nose shares the slot: listed); was 15 (area body)
 		}
 	}
 	{Volume "body2"	;передн€€ верхн€€ часть корпуса, бо
@@ -28,18 +28,18 @@
 		{able {holed}}
 		{thickness 15
 			{front	50}
-			;	{rear	15}
+			{rear	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner face at body3; was 15 (area body) (line was commented out: {rear	15})
 			{top	8}
-			{bottom	8}
+			{bottom	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner face on body1 (not exposed); was 15 (area body)
 		}
 	}
 	{volume "body3"	;моторное верх
 		{tags "body"}
 		{component "body"}
 		{thickness 15
-			;	{front	15}
+			{front	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner face at body2; was 50 (area body) (line was commented out: {front	15})
 			;	{rear	15}
-			{top	8}
+			{top	10}	; 2026-11-30 armour split ("yes begin doing it"): engine deck, [G] Gates of Hell pz38t_g.ext:54; was 15 (area body)
 			{bottom	8}
 		}
 	}
@@ -47,48 +47,53 @@
 		{component "body"}
 		{tags "body"}
 		{able {holed}}
-		{thickness 11
+		{thickness 10	; 2026-11-30 armour split ("yes begin doing it"): fighting compartment walls, [G] Gates of Hell marder3m.ext:14-20 (Marder III M, brought over); was base 11
 			;	{front	11}
 			;	{rear	11}
-			;	{top	11}
+			{top	0.1}	; 2026-11-30 armour split ("yes begin doing it"): open-topped fighting compartment (as Nashorn / Hummel); was 15 (area body) (line was commented out: {top	11})
 			{bottom	8}
 			{right	0.1}	;внутренн€€ стенка
 		}
 	}
 	{volume "mantlet"
-		{thickness 8
-			;	{front	8}
-			{rear	15}	;орудие дает небольшую броню
-		}
+		;{thickness 8	; 2026-12-03 (owner: "get all the entities done"): leftover own line of "mantlet", hidden on every slot by the mantlet area (reads 10 10 10 10 10 10); commented out, read values unchanged
+			;;	{front	8}
+			;{rear	15}	;орудие дает небольшую броню
+		;}
 	}
 	("vol_body_hole_only" name(hole_bod1))
 	("vol_body_hole_only" name(hole_bod2))
 	{volume "engine"
-		{thickness 10}
+		;{thickness 10}	; 2026-12-03 (owner: "get all the entities done"): leftover own line of "engine", hidden on every slot by the engine area (reads 15 15 15 15 15 15); commented out, read values unchanged
 	}
 	{Volume "shieldl1"
 		{component "shieldl1"}
-		{thickness 3}
+		;{thickness 3}	 ; 2026-12-03 (owner: "get all the entities done"): leftover own line of "shieldl1", hidden on every slot by the shield area (reads the shield figure); commented out, read values unchanged
 	}
-	{Volume "shieldl1"
-		{component "shieldl1"}
-		{thickness 3}
+	{Volume "shieldr1"	 ; 2026-12-03 (owner: "get all the entities done"): misspelling fixed: second "shieldl1" block is the right side shield, the model (marder_3h.mdl:606) has shieldr1 and no other block names it; was "shieldl1"
+		{component "shieldr1"}	 ; 2026-12-03 (owner: "get all the entities done"): same fix, component of the right side shield; was "shieldl1"
+		;{thickness 3}	 ; 2026-12-03 (owner: "get all the entities done"): leftover own line of "shieldr1", hidden on every slot by the shield area (reads the shield figure); commented out, read values unchanged
 	}
 	; --- end Godny hitbox armor ---
 	{component "sticky_body"}
 
-	("armor_medium_custom" turret(10 10 10 10) body(50 15 15 15) body2(50 15 15 15) body3(15 15 15 15))
+	; 2026-11-30 armour split (owner: "yes begin doing it"; "Assume goh is right"): body area 0 so the own slots of body1-4 above are
+	;   read (eGameEntityArmor.cpp:135). Hull = Panzer 38(t) hull, [G] Gates of Hell pz38t_g.ext:26-55 brought over; fighting compartment and gun
+	;   shield from [G] Gates of Hell marder3m.ext:9-20 (owner: "If versions are different and the only option in robz then just bring the info over
+	;   and note it"). body2(..) and body3(..) are not read by armor_medium_custom (it passes only body and turret), left as they
+	;   are. Was body(50 15 15 15): every hull slot read 50 / 15 / 15 / 15, the inner faces too.
+	("armor_medium_custom" turret(10 10 10 10) body(0 0 0 0) body2(50 15 15 15) body3(15 15 15 15))	; was body(50 15 15 15)
 	; 2026-11-29 (owner: "yes", per-unit track figure; "5.2 change to gates", "Assume goh is right"): tracks 15, [G] marder3m.ext:22 (Marder III M; Gates of Hell has no Marder III H); was 20
 	;   (class macro armor_medium_custom, properties/tank_unarmed.ext). The own slot of trackleft / trackright is hidden while the
 	;   area is non-zero (eGameEntityArmor.cpp:135-137), so the "track" area is named again here: same-name settings merge
 	;   and the later {thickness} wins (eGameEntityArmor.cpp:316-329, :433-448); patterns, durability, threshold stay.
 	{armor {setting "track" {thickness 15}}}
 	("armor_engine"  t(15 15 15 15))
-	("armor_mantlet" t(15))
+	("armor_mantlet" t(10))	; 2026-11-30 armour split ("yes begin doing it"): gun shield 10, [G] Gates of Hell marder3m.ext:9 (Marder III M, brought over); was t(15)
 	("ger_5x8_sight")
 
 
-	("shield" args 15)
+	("shield" args 10)	 ; 2026-12-03 (owner: "get all the entities done"): fighting compartment side shields shieldl1 / shieldr1 10, [G] Gates of Hell marder3m.ext:13-19 tshield1-7 10 (Gates of Hell has no Marder III H; M brought over as for the gun shield above); was 15, no source | 2026-12-03 (owner 103.3: "yes"): owner confirmed the side shields 10 (Marder III M figure); value unchanged
 	("crew_4_human")
 
 	{boarder

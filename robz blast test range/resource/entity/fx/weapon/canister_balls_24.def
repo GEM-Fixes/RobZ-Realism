@@ -1,0 +1,116 @@
+; canister_balls_24.def: TEST ONLY (canister_v2 2026-11-30, build/canister_v2.js). The look of one canister ring of up to 24 m radius
+; (owner: "You can drop the smoke trail. All the subzones need to look like an array of bullets fx"): 60 dirt kicks and 12 small puffs scattered over a level disk of 24 m radius around the ring point.
+; The two views are the small bullet strike of RobZ (entity/fx/detonation/ex_bul_sm.def), spread over the ring;
+; no sound and no ground mark. Spawned by the carrier scripts in the test copy of dummy.inc at each ring.
+; TEST canister_v7 2026-11-30: the emit radius is in engine units, 20 per metre: 240 +- 240 = 0 to 24 m. It was written as 12 12 before,
+; which kept all the dust of a ring within 1.20 m of its centre.
+{fx
+	{#+ particleview
+		{generator
+
+			{emissionarea
+				{radius 240 240}
+				{alpha0 0}
+				{alpha1 180}
+			}
+			{particleinit
+				{speed 0.5 0.5}
+				{lifetime 1}
+			}
+			{axisz}
+			{totalparticles 12}
+			{timetolive 0.1}
+		}
+		{mover
+			{gravity
+				{value -0.05}
+			}
+			{damping 0.71}
+			{collisions
+				{terrain}
+				{restitution 0.4}
+			}
+		}
+		{visualizer
+			{stage
+				{sprite "$/_bmp/smoke/pil2.ebm"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{visibility 1
+						{linear
+							{min 1 0.5}
+							{max 0}
+						}
+					}
+					{scale 0.15 0.15}
+					{preturn -90}
+				}
+			}
+		}
+	}
+	{#+ particleview dirt
+		{generator
+			{emissionarea
+				{radius 240 240}
+				{alpha0 0}
+				{alpha1 20}
+			}
+			{particleinit
+				{speed 5 4}
+				{lifetime 2.5 0.5}
+			}
+			{axisz}
+			{timetolive 0.1}
+			{totalparticles 60}
+			{particlesinblock 60}
+		}
+		{mover
+			{gravity
+				{value 0.15}
+			}
+			{damping 0.9}
+			{collisions
+				{terrain}
+				{restitution 0.1}
+			}
+			{nodependonwind}
+		}
+		{visualizer
+			{stage
+				{sprite "$/particle/grunt2"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 90 90}
+					{turn 1
+						{linear
+							{min 90 20}
+							{max 5 10}
+						}
+					}
+					{scale 0.105 0.085}
+					{visibility 1}
+				}
+				{sprite "$/particle/rock"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{preturn 90 90}
+					{turn 1
+						{linear
+							{min 90 20}
+							{max 5 10}
+						}
+					}
+					{scale 0.045 0.005}
+					{visibility 1}
+				}
+			}
+		}
+		{notifyowner}
+	}
+}

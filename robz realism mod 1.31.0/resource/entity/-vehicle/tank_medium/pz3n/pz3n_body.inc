@@ -29,7 +29,7 @@
 	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): superstructure side 30 now read from the own base, [G] Gates of Hell panzer3n.ext:55; was 30 (body area)
 	{thickness 30
 		{front	50}
-		{rear	10}	;внутренн€€ стенка мто
+		;	{rear	10}	;внутренн€€ стенка мто	2026-12-03 (owner 2026-12-03: "get all the entities done, dont stop"): leftover own figure, hidden by the "body" area (rear 10 reads 50; eGameEntityArmor.cpp:135), now a comment; the figure read does not change
 		{top	16}	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): hull roof, [G] Gates of Hell panzer3n.ext:57; was 22 (body area), own 10
 		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): inner floor, now read (body top 0), Godny value kept; was 22 (body area)
 		{bottom	0.1}	;внутренн€ стенка
@@ -40,7 +40,7 @@
 	{component "body"}
 	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): engine bay side 30 now read from the own base, [G] Gates of Hell panzer3n.ext:62 (engine); was 30 (body area)
 	{thickness 30	;борта и скос между верхней и задними стенками мто
-		{front	0.1}	;внутренн€€ и нижн€€ стенки
+		;	{front	0.1}	;внутренн€€ и нижн€€ стенки	2026-12-03 (owner 2026-12-03: "get all the entities done, dont stop"): leftover own figure, hidden by the "body" area (front 0.1 reads 50; eGameEntityArmor.cpp:135), now a comment; the figure read does not change
 		;	{rear	30}
 		{top	16}	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): engine deck, [G] Gates of Hell panzer3n.ext:64; was 22 (body area), own 15
 		{bottom	16}	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): floor of the rear overhang, [G] Gates of Hell panzer3n.ext:66; was 22 (body area), own 10
@@ -53,7 +53,7 @@
 	{thickness 30
 		{front	50}
 		;	{rear	30}
-		{top	16}
+		;	{top	16}	2026-12-03 (owner 2026-12-03: "get all the entities done, dont stop"): leftover own figure, hidden by the "turret" area (top 16 reads 10; eGameEntityArmor.cpp:135), now a comment; the figure read does not change
 		{bottom	10}
 	}
 }
@@ -64,19 +64,20 @@
 	{thickness 30
 		;	{front	30}
 		;	{rear	30}
-		{top	16}
+		;	{top	16}	2026-12-03 (owner 2026-12-03: "get all the entities done, dont stop"): leftover own figure, hidden by the "turret" area (top 16 reads 10; eGameEntityArmor.cpp:135), now a comment; the figure read does not change
 		{bottom	10}
 	}
 }
 ("vol_turret_hole_only" name(hole_man))
 {volume "mantlet"
-	{thickness 50
+	; 2026-12-03 (owner 2026-12-03: "get all the entities done, dont stop"): leftover own figure, hidden by the "mantlet" area (front 50 reads 30, top 50 reads 30, left 50 reads 30, right 50 reads 30, bottom 50 reads 30; eGameEntityArmor.cpp:135), now a comment; the figure read does not change
+	;	{thickness 50
 		;	{front	50}
-		{rear	15}	;орудие дает небольшую броню
-	}
+		;	{rear	15}	;орудие дает небольшую броню	2026-12-03 (owner 2026-12-03: "get all the entities done, dont stop"): leftover own figure, hidden by the "mantlet" area (rear 15 reads 30; eGameEntityArmor.cpp:135), now a comment; the figure read does not change
+	;	}
 }
 {volume "engine"
-	{thickness 10}
+	;	{thickness 10}	2026-12-03 (owner 2026-12-03: "get all the entities done, dont stop"): leftover own figure, hidden by the "engine" area (front 10 reads 30, top 10 reads 20, left 10 reads 30, right 10 reads 30, rear 10 reads 50, bottom 10 reads 20; eGameEntityArmor.cpp:135), now a comment; the figure read does not change
 }
 {volume "zip1"
 	{component "zip1"}

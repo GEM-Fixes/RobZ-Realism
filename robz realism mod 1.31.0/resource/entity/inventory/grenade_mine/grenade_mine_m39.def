@@ -3,7 +3,7 @@
 	{Extension "grenade_mine.mdl"}
 	{props "grenade_mine" "-collectable"}
 	{volume "detector" {thickness 0.2}}
-	{volume "body" {thickness 2}}
+	;{volume "body" {thickness 2}}	; 2026-12-03 (owner: "get all the entities done"): dead, the armor setting "body" (volumes body*) of /properties/stuff_mine.ext gives 20 and a nonzero area wins over a volume value; Gates of Hell stuff_mine.ext and stuff_grenade_mine.ext give the same 20 [G]; was 2
 	{extender "stuff"
 		{item "m39 grenade"}
 	}

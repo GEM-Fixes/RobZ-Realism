@@ -3,25 +3,75 @@
 	{volume "body1"
 		{component "body"}
 		{tags "body"}
-		{thickness 45
-			{front 50}
-			{bottom 14}
+		;{thickness 45
+			;{front 50}
+			;{bottom 14}
+		;}
+		;{thickness 45	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living p40 figures (geometry differs, mapped by face direction; front,left,right,rear = the living class area figure); was 50/45/45/45/40/14 (front/top/left/right/rear/bottom)
+			;{front 50}	; was 50
+			;{top 0.1}	; was 45
+			;{rear 40}	; was 40
+			;{bottom 0.1}	; was 14
+		;}
+		{thickness 45	; 2026-12-03 (owner: "Copy them"): wreck volume = the living p40 volume (same shape), takes what the living reads now; was 50/0.1/45/45/40/0.1 (front/top/left/right/rear/bottom)
+			{front 50}	; was 50
+			{top 14}	; was 0.1
+			{rear 40}	; was 40
+			{bottom 0.1}	; was 0.1
 		}
 	}
 	{volume "body2"
 		{component "body"}
 		{tags "body"}
-		{thickness 45
-			{front 50}
-			{bottom 14}
+		;{thickness 45
+			;{front 50}
+			;{bottom 14}
+		;}
+		{thickness 14	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living p40 figures (geometry differs, mapped by face direction; front,left,right,rear = the living class area figure); was 50/45/45/45/40/14 (front/top/left/right/rear/bottom)
+			{front 50}	; was 50
+			{left 45}	; was 45
+			{right 45}	; was 45
+			{rear 40}	; was 40
 		}
 	}
 	{volume "turret"
-		{thickness 45 0.3
-			{front	60}
-			{rear 	40}
+		;{thickness 45 0.3
+			;{front	60}
+			;{rear 	40}
+		;}
+		{thickness 45	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living p40 figures (same volume); was 60/45/45/45/40/45 (front/top/left/right/rear/bottom)
+			{front 20}	; was 60
+			{top 20}	; was 45
+			{right 60}	; was 45
 		}
 	}
 	{obstacleId "tank"}
 	{Extension "p40_xx.mdl"}
+	{volume "Engine"	; 2026-12-03 (owner: "get all the entities done"): added, the wreck read 10/0/32/32/32/0 here
+		;{thickness 32	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living p40 figures (geometry differs, mapped by face direction; front,left,right,rear = the living class area figure); was 10/0/32/32/32/0 (front/top/left/right/rear/bottom)
+			;{front 10}	; was 10
+			;{top 0.1}	; was 0
+			;{bottom 0.1}	; was 0
+		;}
+		{thickness 32	; 2026-12-03 (owner: "Copy them"): wreck volume = the living p40 volume (same shape), takes what the living reads now; was 10/0.1/32/32/32/0.1 (front/top/left/right/rear/bottom)
+			{front 10}	; was 10
+			{top 20}	; was 0.1
+			{bottom 0.1}	; was 0.1
+		}
+	}
+	{volume "mantlet"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{tags "turret -turret mantlet_gun"}	; living tags of the copied volume, was none
+		{thickness 60	; 2026-12-03 (owner: "Copy them"): wreck volume = the living p40 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{left 0.1}	; was 0
+		}
+	}
+	{volume "Crew"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{thickness 1	; 2026-12-03 (owner: "Copy them"): wreck volume = the living p40 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "Inventory"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{tags "explosive"}	; living tags of the copied volume, was none
+		{thickness 0.1	; 2026-12-03 (owner: "Copy them"): wreck volume = the living p40 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
 }

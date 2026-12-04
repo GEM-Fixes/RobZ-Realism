@@ -127,32 +127,37 @@
 		}
 	)
 
-	("vol_body_plate" name(body) mm(15))
-	("vol_body_plate" name(body2) mm(15))
+	("vol_body_plate" name(body) mm(14.5))	; 2026-11-30 (owner: "Then keep working on the armor updates"; "Assume goh is right"): chassis frame and lower hull, [G] Gates of Hell germany/btr/sdkfz8_flak18/sdkfz8_flak18.ext:25-26 (body1 14.5, the long frame box); was 15
+	("vol_body_plate" name(body2) mm(14.5))	; 2026-11-30 (owner: "Then keep working on the armor updates"; "Assume goh is right"): rear gun platform, [G] Gates of Hell germany/btr/sdkfz8_flak18/sdkfz8_flak18.ext:50-52 (body6 14.5, the flat platform box); was 15
 	{component "cabin"
 		{RepairTime 7}
 	}
 	{Volume "cabin2"
 		{tags "cabin"}
 		{component "cabin"}
-		{thickness 15}
+		{thickness 14.5	; 2026-11-30 armour split ("yes begin doing it"): driver hatch box, [G] sdkfz8_flak18.ext:35-42; was 15
+		}
 	}
 	{Volume "cabin"
 		{tags "cabin"}
 		{component "cabin"}
-		{thickness 15}
+		{thickness 14.5	; 2026-11-30 armour split ("yes begin doing it"): armoured cab, [G] sdkfz8_flak18.ext:29; was 15
+			{front	8}	; 2026-11-30 armour split ("yes begin doing it"): cab roof (this slot faces up), [G] sdkfz8_flak18.ext:30; was 15
+		}
 	}
 	{component "engine"
 		{RepairTime 10}
 	}
 	{volume "engine"
-		{thickness 15}
+		{thickness 5	; 2026-11-30 (owner: "Then keep working on the armor updates"; "Assume goh is right"): engine bonnet, [G] Gates of Hell germany/btr/sdkfz8_flak18/sdkfz8_flak18.ext:57-58 (engine1 5); was 15
+		}
 	}
 	{Volume "turret"
 		{thickness 10}
 	}
 	{volume "shield_front"
-		{thickness 25}
+		{thickness 10	; 2026-11-30 armour split ("yes begin doing it"): gun shield, [G] sdkfz8_flak18.ext:12 (shield1 10); was 25
+		}
 	}
 	{Volume "gun"
 		{thickness 10}

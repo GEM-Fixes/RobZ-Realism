@@ -4,11 +4,11 @@
 	{props "wheeled" "cannon" "vision_cannon_minimum" "cannon_small"}
 	{collider "cannon_small"}
 
-	("vol_body_plate_no_obstacle_blast" name(body) mm(1))
+	{Volume "body" {tags "body"} {able {obstacle 0} {blast 0}} {component "body"}}	; 2026-12-03 ("get all the entities done"): leftover own 1 hidden by the area body 10 that the sheet reads; no source for either figure, the read one kept and listed; was own 1 (vol_body_plate_no_obstacle_blast mm 1)
 	("vol_gun_part" name(gun2))
-	{volume "turret"
-		{thickness 3}
-	}
+	;{volume "turret"	; 2026-12-03 ("get all the entities done"): dead line, the model has no volume turret (it has turret only as a bone; own 3 was hidden by the class area 7); was a live line
+		;{thickness 3}
+	;}
 	{component "turret"
 		{RepairTime 15}
 	}
@@ -55,6 +55,7 @@
 		{on}
 	}
 
+	{armor {setting "stand" {thickness 7} {volumes "stan*"}}}	; 2026-12-03 ("get all the entities done"); owner 93.2 "old carriage": launcher frame stanina 7 mm, the old carriage figure; was 0 (no area, no own value)
 	{Extension "44m_buzoganyveto.mdl"}
 
 	{bone "turret"

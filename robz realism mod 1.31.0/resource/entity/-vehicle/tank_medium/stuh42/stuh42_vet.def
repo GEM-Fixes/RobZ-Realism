@@ -25,7 +25,7 @@
 		{component "body"}
 		{able {holed}}
 		{thickness 30
-			{front	50}
+			;	{front	50}	2026-12-03 (owner 2026-12-03: "get all the entities done, dont stop"): leftover own figure, hidden by the "body" area (front 50 reads 80; eGameEntityArmor.cpp:135), now a comment; the figure read does not change
 			;	{rear	30}
 			{top	0.1}	;внутренняя стенка
 			{bottom	0.1}	;внутренняя стенка
@@ -35,7 +35,7 @@
 		{tags "body"}
 		{component "body"}
 		{thickness 30
-			{front	50}
+			;	{front	50}	2026-12-03 (owner 2026-12-03: "get all the entities done, dont stop"): leftover own figure, hidden by the "body" area (front 50 reads 80; eGameEntityArmor.cpp:135), now a comment; the figure read does not change
 			;	{rear	30}
 			{top	10}
 			{bottom	0.1}	;внутренняя стенка
@@ -46,7 +46,7 @@
 		{tags "body"}
 		{component "body"}
 		{thickness 30
-			{front	0.1}	;внутренняя стенка
+			;	{front	0.1}	;внутренняя стенка	2026-12-03 (owner 2026-12-03: "get all the entities done, dont stop"): leftover own figure, hidden by the "body" area (front 0.1 reads 80; eGameEntityArmor.cpp:135), now a comment; the figure read does not change
 			{rear	50}
 			{top	16}
 			{bottom	15}
@@ -116,17 +116,18 @@
 		{able {holed}}	;дырка от брони тормозных
 		{thickness 50
 			;	{front	50}
-			{rear	1}
+			;	{rear	1}	2026-12-03 (owner 2026-12-03: "get all the entities done, dont stop"): leftover own figure, hidden by the "mantlet" area (rear 1 reads 50; eGameEntityArmor.cpp:135), now a comment; the figure read does not change
 		}
 	}
 	{volume "mantlet"
-		{thickness 80
+		; 2026-12-03 (owner 2026-12-03: "get all the entities done, dont stop"): leftover own figure, hidden by the "mantlet" area (front 80 reads 50, top 80 reads 50, left 80 reads 50, right 80 reads 50, bottom 80 reads 50; eGameEntityArmor.cpp:135), now a comment; the figure read does not change
+		;	{thickness 80
 			;	{front	80}
-			{rear	15}	;орудие дает небольшую броню
-		}
+			;	{rear	15}	;орудие дает небольшую броню	2026-12-03 (owner 2026-12-03: "get all the entities done, dont stop"): leftover own figure, hidden by the "mantlet" area (rear 15 reads 50; eGameEntityArmor.cpp:135), now a comment; the figure read does not change
+		;	}
 	}
 	{volume "engine"
-		{thickness 10}
+		;	{thickness 10}	2026-12-03 (owner 2026-12-03: "get all the entities done, dont stop"): leftover own figure, hidden by the "engine" area (front 10 reads 30, top 10 reads 17, left 10 reads 30, right 10 reads 30, rear 10 reads 30, bottom 10 reads 17; eGameEntityArmor.cpp:135), now a comment; the figure read does not change
 	}
 	{volume "mgun_shield1"
 		; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): MG shield 6, [G] stuh42.ext:72-73 (mgunshield); was 5
@@ -142,7 +143,7 @@
 	{Volume "gun2"
 		{tags "gun"}
 		{component "gun"}
-		{thickness 10}
+		;	{thickness 10}	2026-12-03 (owner 2026-12-03: "get all the entities done, dont stop"): leftover own figure, hidden by the "gun" area (front 10 reads 25, top 10 reads 25, left 10 reads 25, right 10 reads 25, rear 10 reads 25, bottom 10 reads 25; eGameEntityArmor.cpp:135), now a comment; the figure read does not change
 	}
 	; 2026-11-29 wave8 boxes (owner: "if they can stop an he shell or affect pen keep them"): new volume "cupola" (a box on the body bone, added
 	;   to the .mdl), the commander cupola on the casemate roof. Tag body, not turret: this vehicle has no turret (props "-turret")

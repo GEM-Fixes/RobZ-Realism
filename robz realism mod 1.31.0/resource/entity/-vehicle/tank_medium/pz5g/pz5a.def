@@ -9,28 +9,48 @@
 		{digit_folder "ger"}
 	}
 
+	; 2026-12-03 armour split (owner 2026-12-03: "get all the entities done, dont stop"; "Assume goh is right"): pz5a.mdl has its own hull volumes (pz5a__body1-3.vol, read only by pz5a.mdl):
+	;   body1 = superstructure (glacis front, sloped sides, roof, a step face at the rear over the engine deck), body2 = lower hull
+	;   (lower glacis front, vertical sides, engine deck top behind body1, lower rear, belly), body3 = nose (lower nose, belly).
+	;   Front, side and rear come from the body macro below (per volume, _advanced); top and bottom from these own slots where
+	;   the macro top is 0. Was ("vol_body_part" name(body1..3)): no own figure, every slot from the class macro.
 	("vol_body_part" name(body1))
+	{volume "body1" {thickness 40 {top 16} {bottom 17}}}	; roof 16, [G] Gates of Hell panzer5a.ext:67 (was 17, macro top); bottom = hidden join over body2, keeps 17; was 17
 	("vol_body_part" name(body2))
 	("vol_body_part" name(body3))
+	{volume "body3" {thickness 40 {top 25} {bottom 16}}}	; belly 16, [G] Gates of Hell panzer5a.ext:61 (was 25, macro top); top = hidden join under body2, keeps 25; was 25
 	("vol_turret_part" name(turret1))
 	("vol_turret_part" name(turret2))
 	("vol_turret_part" name(mantlet))
 
 
 
-	("armor_heavy_advanced" turret(100 45 45 17) body_mm(85 40 40 17) body2(82 40 40 17) body3(62 40 40 25))
+	; 2026-12-03 armour split (owner 2026-12-03: "get all the entities done, dont stop"; "Assume goh is right"): body_mm = body1: glacis 80 [G] Gates of Hell panzer5a.ext:59,66 (was 85), sloped side 40 [G] Gates of Hell panzer5a.ext:65
+	;   (was 40), rear 40 = the step face over the engine deck, no real plate found, kept (was 40), top 0 so the own slots above count
+	;   (was 17). body2: lower glacis 80 [G] Gates of Hell panzer5a.ext:59 (was 82), side 40 [G] Gates of Hell panzer5a.ext:57 (was 40), lower rear 40 [G] Gates of Hell panzer5a.ext:77 engine1 base
+	;   (was 40), top = engine deck and hidden join 16 [G] Gates of Hell panzer5a.ext:79, bottom = belly 16 [G] Gates of Hell panzer5a.ext:61 (was 17, both). body3: lower nose 60
+	;   [G] Gates of Hell panzer5a.ext:58 (was 62), side 40 [G] Gates of Hell panzer5a.ext:57 (was 40), top 0 so the own slots above count (was 25). turret: front 100, side and
+	;   rear 45 [G] Gates of Hell panzer5a.ext:91-92 (was the same), roof 16 [G] Gates of Hell panzer5a.ext:93 (was 17). Real mm, not cast (rolled plates).
+	("armor_heavy_advanced" turret(100 45 45 16) body_mm(80 40 40 0) body2(80 40 40 16) body3(60 40 40 0))	; was turret(100 45 45 17) body_mm(85 40 40 17) body2(82 40 40 17) body3(62 40 40 25)
 	; 2026-11-29 (owner: "yes", per-unit track figure; "5.2 change to gates", "Assume goh is right"): tracks 20, [G] panzer5a.ext:43; was 30
 	;   (class macro armor_heavy_advanced, properties/tank_unarmed.ext). The own slot of trackleft / trackright is hidden while the
 	;   area is non-zero (eGameEntityArmor.cpp:135-137), so the "track" area is named again here: same-name settings merge
 	;   and the later {thickness} wins (eGameEntityArmor.cpp:316-329, :433-448); patterns, durability, threshold stay.
 	{armor {setting "track" {thickness 20}}}
 	("armor_engine"  t(40 40 40 17))
-	("armor_mantlet" t(110))
+	; 2026-12-03 armour split (owner 2026-12-03: "get all the entities done, dont stop"; "Assume goh is right"); "Build the cast factor in but comment it"): mantlet, cast: nominal 100 mm x 0.9466
+	;   (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 100, as the built pz5g / pz5d) = 94.7, [G] Gates of Hell panzer5a.ext:104-105; was 110
+	("armor_mantlet" t(94.7))
+	; 2026-12-03 (owner 2026-12-03: "get all the entities done, dont stop"; "Assume goh is right"); "move the mantlet to gun group , remove it from the spalling"): pz5a.mdl places turret1.vol, turret2.vol and
+	;   mantlet.vol exactly as pz5g.mdl (same files, same matrices), where the model ray check found the turret2 front 100 behind the
+	;   mantlet (E:/arsenal-tmp/wave6/mantlet/behind/), so it is part of the gun as on the built pz5g: tag "mantlet_gun"; was: counted as turret
+	{volume "mantlet" {tags "-turret mantlet_gun"}}
 	("ger_2-5x_sight")
 	("ger_5x_sight")
 
 
-	("shield" args 8)
+	; 2026-12-03 armour split (owner 2026-12-03: "get all the entities done, dont stop"; "Assume goh is right"); "Spaced plates are their own thing"): Schuerzen, own shield* volumes, 5, [G] Gates of Hell panzer5a.ext:7,26-40; was 8
+	("shield" args 5)
 	{extender "shield"
 		{on}
 	}

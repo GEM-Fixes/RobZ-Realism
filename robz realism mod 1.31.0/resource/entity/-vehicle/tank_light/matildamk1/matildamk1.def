@@ -8,14 +8,57 @@
 	{targetClass "light_tank"}
 	{patherId "tank.light"}
 
-	("armor_medium" turret(60 60 60 60) body(60 30 30 10))
-	("armor_engine"  t(30 30 30 15))
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): class macro sides set to 0 so the own per-slot plates below are read (eGameEntityArmor.cpp:135); was ("armor_medium" turret(60 60 60 60) body(60 30 30 10))
+	("armor_medium" turret(0 0 0 0) body(0 0 0 0))
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): class macro sides set to 0 so the own per-slot plates below are read (eGameEntityArmor.cpp:135); was ("armor_engine"  t(30 30 30 15))
+	("armor_engine"  t(0 0 0 0))
 
 	("armor_mantlet" t(60))
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet has a plate behind it (the turret front wall 60), so it is part of the gun
+	;   (owner 2026-11-29: "move the mantlet to gun group , remove it from the spalling"): "-turret" drops the turret tag of
+	;   armor_mantlet, "mantlet_gun" sends a pierce to the gun rows only (tank.inc); was: counted as turret
+	{volume "mantlet" {tags "-turret mantlet_gun"}}
 	("vol_body_part_lower" name(body))
 	("vol_body_part_lower" name(body1))
+	{volume "body1"	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own plates for every slot (the class macro sides are 0)
+		{thickness 60	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): nose side 60 (Gates of Hell matilda1.ext); base
+			{front	65}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): nose plate 65 (Gates of Hell matilda1.ext); was read 60 (area body)
+			{rear	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; was read 30 (area body)
+			{left	60}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): nose side 60 (Gates of Hell matilda1.ext); was read 30 (area body)
+			{right	60}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): nose side 60 (Gates of Hell matilda1.ext); was read 30 (area body)
+			{top	60}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): top 60 (Gates of Hell matilda1.ext); was read 10 (area body)
+			{bottom	20}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): floor 20 (Gates of Hell matilda1.ext); was read 10 (area body)
+		}
+	}
+	{volume "body"	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own plates for every slot (the class macro sides are 0)
+		{thickness 60	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): superstructure side 60 (Gates of Hell matilda1.ext); base
+			{front	60}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): front 60 (Gates of Hell matilda1.ext); was read 60 (area body)
+			{rear	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; was read 30 (area body)
+			{left	60}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): superstructure side 60 (Gates of Hell matilda1.ext); was read 30 (area body)
+			{right	60}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): superstructure side 60 (Gates of Hell matilda1.ext); was read 30 (area body)
+			{top	20}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): roof 20 (Gates of Hell matilda1.ext); was read 10 (area body)
+			{bottom	20}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): floor 20 (Gates of Hell matilda1.ext); was read 10 (area body)
+		}
+	}
+	{volume "turret"	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own plates for every slot (the class macro sides are 0)
+		{thickness 60	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret wall 60 (Gates of Hell matilda1.ext); base
+			{front	12}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret roof 12: this vol tags the roof as front (Gates of Hell matilda1.ext); was read 60 (area turret)
+			{rear	60}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret wall 60 (Gates of Hell matilda1.ext); was read 60 (area turret)
+			{left	60}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret wall 60 (Gates of Hell matilda1.ext); was read 60 (area turret)
+			{right	60}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret wall 60 (Gates of Hell matilda1.ext); was read 60 (area turret)
+			{top	60}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret floor ring 60: this vol tags the floor as top (Gates of Hell matilda1.ext) [I by geometry]; was read 60 (area turret)
+			{bottom	60}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret wall 60 (Gates of Hell matilda1.ext); was read 60 (area turret)
+		}
+	}
 	{volume "engine"
-		{thickness 112}
+		{thickness 60	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine bay side 60 (Gates of Hell matilda1.ext); base; was one-line {thickness 112}
+			{front	10}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): bulkhead 10 (Gates of Hell matilda1.ext); was own 112, read 30 (area engine)
+			{rear	60}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): rear plate 60 (Gates of Hell matilda1.ext); was own 112, read 30 (area engine)
+			{left	60}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine bay side 60 (Gates of Hell matilda1.ext); was own 112, read 30 (area engine)
+			{right	60}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine bay side 60 (Gates of Hell matilda1.ext); was own 112, read 30 (area engine)
+			{top	20}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine deck 20 (Gates of Hell matilda1.ext); was own 112, read 15 (area engine)
+			{bottom	12}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): floor 12 (Gates of Hell matilda1.ext); was own 112, read 15 (area engine)
+		}
 	}
 	("crew_2_human_inside_left")
 

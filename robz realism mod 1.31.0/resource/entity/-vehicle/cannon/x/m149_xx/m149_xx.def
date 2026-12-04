@@ -4,25 +4,49 @@
 	{volume "body1"
 		{tags "body"}
 		{component "body"}
-		{thickness 30
-			{front  30}
-			{top	20}
-			{bottom	20}
+		;{thickness 30
+			;{front  30}
+			;{top	20}
+			;{bottom	20}
+		;}
+		{thickness 14	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living m149 figures (same volume; front,left,right,rear = the living class area figure); was 40/20/14/14/20/20 (front/top/left/right/rear/bottom)
+			{front 40}	; was 40
+			{top 6}	; was 20
+			{rear 20}	; was 20
+			{bottom 10}	; was 20
 		}
 	}
 	{volume "body2"
 		{tags "body"}
 		{component "body"}
-		{thickness 30
-			{front  30}
-			{top	20}
-			{bottom	20}
+		;{thickness 30
+			;{front  30}
+			;{top	20}
+			;{bottom	20}
+		;}
+		{thickness 14	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living m149 figures (same volume; front,left,right,rear = the living class area figure); was 40/20/14/14/20/20 (front/top/left/right/rear/bottom)
+			{front 40}	; was 40
+			{top 6}	; was 20
+			{rear 20}	; was 20
+			{bottom 0.1}	; was 20
 		}
 	}
 	{volume "turret"
-		{thickness 14 0.3
-			{front  14}
-			{rear   14}
+		;{thickness 14 0.3
+			;{front  14}
+			;{rear   14}
+		;}
+		{thickness 20	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living m149 figures (same volume; front,left,right,rear = the living class area figure); was 20/14/20/20/20/14 (front/top/left/right/rear/bottom)
+			{top 0.1}	; was 14
+			{bottom 0.1}	; was 14
+		}
+	}
+	{volume "Inventory"	; 2026-12-03 (owner: "get all the entities done"): added, the wreck read 0/0/0/0/0/0 here
+		{thickness 0.1	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living m149 figures (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "Crew"	; 2026-12-03 (owner: "get all the entities done"): added, the wreck read 0/0/0/0/0/0 here
+		{thickness 1	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living m149 figures (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
 		}
 	}
 }

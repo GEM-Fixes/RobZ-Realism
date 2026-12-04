@@ -396,31 +396,37 @@
 		}
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living 3ro.mdl volume "body2" replaces the wreck volume of that name
 {Volume "body2"
 	{Box 57.4337 49.3417 0.5}
 	{Bone "body"}
 	{Position -30.4545	-0.131695	4.76251}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living 3ro.mdl volume "body" replaces the wreck volume of that name
 {Volume "body"
 	{Box 95 20 3.5}
 	{Bone "body"}
 	{Position -15.7551	-0.174359	-2.53987}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living 3ro.mdl volume "cabine" replaces the wreck volume of that name; .vol cabine.vol copied as cabine_live.vol
 {Volume "cabine"
-	{Polyhedron "cabine.vol"}
+	{Polyhedron "cabine_live.vol"}
 	{Bone "cabin"}
-	{Position 0.78474	-0.107472	-20.3658}
+	{Position 0.784742	-0.107472	-20.3658}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living 3ro.mdl volume "engine" replaces the wreck volume of that name; .vol engine.vol copied as engine_live.vol
 {Volume "engine"
-	{Polyhedron "engine.vol"}
+	{Polyhedron "engine_live.vol"}
 	{Bone "engine"}
-	{Position 0.224525	-0.0942777	-13.2239}
+	{Position 0.224529	-0.0942777	-13.2239}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living 3ro.mdl volume "gun_stand" replaces the wreck volume of that name; .vol gun_stand.vol copied as gun_stand_live.vol
 {Volume "gun_stand"
-	{Polyhedron "gun_stand.vol"}
+	{Polyhedron "gun_stand_live.vol"}
 	{Bone "gun_stand"}
 	{Position 0.021122	-0.822262	-7.88208}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living 3ro.mdl volume "gun" replaces the wreck volume of that name
 {Volume "gun"
 	{Cylinder 2 100}
 	{Bone "gun"}
@@ -428,9 +434,10 @@
 		0	-1	0
 		0	0	1
 		-1	0	0
-		2.13548	0.301759	0.0147069
+		2.13549	0.301759	0.0147035
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living 3ro.mdl volume "gunrot" replaces the wreck volume of that name
 {Volume "gunrot"
 	{Box 34.4915 8.65335 17.4286}
 	{Bone "gun_rot"}
@@ -438,9 +445,10 @@
 		1	0	0
 		0	0	-1
 		0	1	0
-		10.4783	1.14181	-0.0385214
+		10.4783	1.14181	-0.0385217
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living 3ro.mdl volume "shield" replaces the wreck volume of that name
 {Volume "shield"
 	{Box 47.367 36.597 7.5}
 	{Bone "shield"}
@@ -448,14 +456,16 @@
 		0	-1	0
 		0	0	1
 		-1	0	0
-		9.68739	-0.0505391	0.101356
+		9.68739	-0.0505388	0.10136
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living 3ro.mdl volume "turret" replaces the wreck volume of that name
 {Volume "turret"
 	{Box 27.5676 15.0627 10.7997}
 	{Bone "turret"}
-	{Position 0.000751536	-0.000772637	4.74026}
+	{Position 0.000751495	-0.000772819	4.74026}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living 3ro.mdl volume "wheelleft1" replaces the wreck volume of that name
 {Volume "wheelleft1"
 	{Cylinder 10.85 5.5}
 	{Bone "wheell1"}
@@ -466,6 +476,7 @@
 		0.027289	0.0343146	0.0411892
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living 3ro.mdl volume "wheelleft2" replaces the wreck volume of that name
 {Volume "wheelleft2"
 	{Cylinder 10.85 11.4}
 	{Bone "wheell2"}
@@ -476,6 +487,7 @@
 		0.00853076	-0.0717258	-0.0192633
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living 3ro.mdl volume "wheelright1" replaces the wreck volume of that name
 {Volume "wheelright1"
 	{Cylinder 10.85 5.5}
 	{Bone "wheelr1"}
@@ -486,6 +498,7 @@
 		0.0680454	0.0697445	-0.0713615
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living 3ro.mdl volume "wheelright2" replaces the wreck volume of that name
 {Volume "wheelright2"
 	{Cylinder 10.85 11.4}
 	{Bone "wheelr2"}

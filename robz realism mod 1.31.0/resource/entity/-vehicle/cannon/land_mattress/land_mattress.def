@@ -3,7 +3,40 @@
 	{props "vehicle" "cannon" "nebelwerfer" "round_sandbag2" "wheeled" "vision_cannon_maximum"}
 	{targetSelector "cannon_rocket"}
 
-	("armor_light")
+	; 2026-11-30 owner: "Then keep working on the armor updates", armour split, "Assume goh is right": ("armor_light") written out as its armor_cannon areas, thickness per real part, thresholds and
+	; durability as the macro gave them (tur 7 thr 3 dur 10); old line: ("armor_light")
+	{armor
+		{setting "turret"
+			{thickness 7}	; 2026-12-03 owner: "use actual" (item 85.1): top carriage stays 7, no real figure (2026-11-30 had set the Gates of Hell class figure, cannon_thickness)
+			{threshold  {blast {value 3}}}
+			{durability {blast {value 10}}}
+			{volumes "turret*"}
+		}
+		{setting "gun"
+			{thickness 6}	; 2026-11-30 owner: "Then keep working on the armor updates", armour split, "Assume goh is right": launcher frame 6 ("gun" thickness) [G] goh 76mm_land_mattress.def armor_carried_cannon; was 7 (armor_light)
+			{threshold  {blast {value (* 0.8 3)}}}
+			{durability {blast {value (* 0.8 10)}}}
+			{volumes "gun*"}
+		}
+		{setting "shield"
+			{thickness 4}	; as the class macro gave it (no goh shield figure for this gun or no shield volume)
+			{durability
+				{blast {value (* 7 3)}}
+				{pierce {value 999}}
+			}
+			{volumes "shield*"}
+		}
+		{setting "wheel"
+			{thickness 0.5}	; 2026-11-30 owner: "Then keep working on the armor updates", armour split, "Assume goh is right": tyre 0.5 ("wheel" macro); old figure raised against rifle bullets [G] goh 76mm_land_mattress.def armor_carried_cannon; was 10 (armor_light)
+			{volumes "wheel*"}
+		}
+		{setting "body"
+			{thickness 10}	; 2026-12-03 owner: "use actual" (item 85.1): carriage and trails stay 10, no real figure (2026-11-30 had set the Gates of Hell class figure, cannon_thickness)
+			{threshold  {blast {value 3}}}
+			{durability {blast {value 10}}}
+			{volumes "body*"}
+		}
+	}
 
 	; --- Godny hitbox armor (ported from GodnyMod: land_mattress.def) ---
 	{volume "body1"	;сошка левая

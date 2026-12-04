@@ -1,4 +1,8 @@
 ; same as the other 1 def here; body in 303_vickers_mki_body.inc
 {game_entity
 	(include "303_vickers_mki_body.inc")
+	{volume "body"	; 2026-12-03 (owner 104.1: "check realistic figure"): tripod frame keeps its own 3 now that the class body area is 0 on the living tripod: added, the wreck read 0/0/0/0/0/0 here
+		{thickness 3	; 2026-12-03 (owner 104.1: "check realistic figure"): tripod frame keeps its own 3 now that the class body area is 0 on the living tripod: wave22 re-run, wreck takes what the living 303_vickers_mkiv reads now (index (box)); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
 }

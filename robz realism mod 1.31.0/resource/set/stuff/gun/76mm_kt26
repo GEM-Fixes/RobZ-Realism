@@ -18,7 +18,7 @@
 		{healthDamage 500}	; the man the head itself strikes dies, as the canister round 2026-11-29
 		{projectileDamage 3}	; head pierce, mm: the 76 mm canister ball pierce (owner S8 "use the penetration you made for the canister balls") 2026-11-29
 		{projectileDamageTable {0 3} {16 2} {32 1}}	; as the 76 mm canister block (study 9.3 real 0 / 50 / 100 m x k) 2026-11-29
-		{bullet_view "howitzer_shell" {tail "shrapnel_tail_76reg" "basis"}}	; the tail fx emits shrapnel_carrier_76reg 2026-11-29
+		{bullet_view "howitzer_shell" {tail "shrapnel_tail_76reg" "root"}}	; the tail fx emits shrapnel_carrier_76reg 2026-11-29 | 2026-11-30 (owner: "the zones are not working"): tail bone "root", was "basis". The shell model has no bone basis, so the engine left the tail off and no carrier was made (eEntityAPI.cpp:177-180)
 	}
 	{parameters "canister"	; Soviet Shch-350 in the regimental round, the form of the 76 mm canister blocks (76mm_f34) (owner "add canister data", 2026-11-29)
 		("scale_canister" real_m(300))	; range 95 m = 45 + 300 / 6, as every 76 mm canister block (range_scale group canister) 2026-11-29
@@ -26,6 +26,6 @@
 		{healthDamage 500}	; the man the shell itself strikes dies, as the 76 mm canister blocks 2026-11-29
 		{projectileDamage 3}	; pierce at the muzzle, mm, as the 76 mm canister blocks (study 9.3) 2026-11-29
 		{projectileDamageTable {0 3} {16 2} {32 1}}	; as the 76 mm canister blocks (study 9.3) 2026-11-29
-		{bullet_view "howitzer_shell" {tail "canister_tail_76" "basis"}}	; the tail fx emits canister_carrier_76 (100 m/s, independent of the shell speed) 2026-11-29
+		{bullet_view "howitzer_shell" {tail "canister_tail_76" "root"}}	; the tail fx emits canister_carrier_76 (100 m/s, independent of the shell speed) 2026-11-29 | 2026-11-30 (owner: "the zones are not working"): tail bone "root", was "basis". The shell model has no bone basis, so the engine left the tail off and no carrier was made (eEntityAPI.cpp:177-180)
 	}
 }

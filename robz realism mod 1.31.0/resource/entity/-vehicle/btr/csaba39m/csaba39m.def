@@ -14,8 +14,13 @@
 	{volume "body"
 		{tags "body"}
 		{component "body"}
-		{thickness 10
-			{front	13}
+		{thickness 7	; 2026-11-30 (owner: "yes begin doing it", armour split): base; [W] hull side 7 (War Thunder wiki 39M Csaba; histories say 9 mm plate)
+			{front	13}	; 2026-11-30 (owner: "yes begin doing it", armour split): [W] hull front 13, kept (War Thunder wiki 39M Csaba; histories say 9 mm plate); was read 13
+			{rear	7}	; 2026-11-30 (owner: "yes begin doing it", armour split): [W] hull rear 7 (War Thunder wiki 39M Csaba; histories say 9 mm plate); was read 10
+			{left	7}	; 2026-11-30 (owner: "yes begin doing it", armour split): [W] hull sides 7; slot also holds the belly (no source) (War Thunder wiki 39M Csaba; histories say 9 mm plate); was read 10
+			{right	7}	; 2026-11-30 (owner: "yes begin doing it", armour split): [W] hull side 7 (War Thunder wiki 39M Csaba; histories say 9 mm plate); was read 10
+			{top	7}	; 2026-11-30 (owner: "yes begin doing it", armour split): [W] roof and rear deck 7 (War Thunder wiki 39M Csaba; histories say 9 mm plate); was read 10
+			{bottom	7}	; 2026-11-30 (owner: "yes begin doing it", armour split): [W] hull side 7 (War Thunder wiki 39M Csaba; histories say 9 mm plate); was read 10
 		}
 	}
 	{volume "turret"

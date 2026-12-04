@@ -1,10 +1,17 @@
 {game_entity
 	{Extension "lancia1zm_xx.mdl"}
 	{Volume "body1"
+		{thickness 9	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living lancia1zm figures (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{rear 0.1}	; was 0
+		}
 	}
 	{Volume "body2"
+		{thickness 9	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living lancia1zm figures (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
 	}
 	{Volume "turret"
+		{thickness 9	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living lancia1zm figures (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
 	}
 	{Volume "wheell1"
 	}
@@ -13,5 +20,18 @@
 	{Volume "wheelr1"
 	}
 	{Volume "wheelr2"
+	}
+	{volume "fuel"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living lancia1zm volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "inventory"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{tags "explosive"}	; living tags of the copied volume, was none
+		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living lancia1zm volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "crew"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{thickness 1	; 2026-12-03 (owner: "Copy them"): wreck volume = the living lancia1zm volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
 	}
 }

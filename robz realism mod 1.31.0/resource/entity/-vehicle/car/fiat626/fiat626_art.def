@@ -43,15 +43,15 @@
 		{RepairTime 12}
 	}
 	{volume "cabin"
-		{thickness 3}
+		;{thickness 3}	; 2026-12-03 armour check ("get all the entities done, dont stop"): own 3 hidden by the area cabin figure 2 of this def, which is what the volume reads (said once there); was 3
 	}
 	{component "engine"
 		{RepairTime 10}
 	}
 	{volume "engine"
-		{thickness 3}
+		;{thickness 3}	; 2026-12-03 armour check ("get all the entities done, dont stop"): own 3 hidden by the area engine figure 1.5 of this def, which is what the volume reads (said once there); was 3
 	}
-	("vol_body_plate" name(body) mm(7))
+	("vol_body_part" name(body))	; 2026-12-03 armour check ("get all the entities done, dont stop"): own mm(7) hidden by the area body figure 2 of this def, which is what the volume reads (said once there); was "vol_body_plate" mm(7)
 
 	{Placer
 		{place "attach01"
@@ -182,4 +182,9 @@
 	{Extension "fiat626_art.mdl"}
 	(include "/properties/resupply_generic.inc")
 	("truck_ammo_axm_art")
+	; 2026-12-03 armour split ("give them opel"): Opel Blitz figures for this soft truck or car as a family, [G family Opel Blitz] Gates of Hell car.ext:198 (body(2.0) engine(1.5), cab part of body), vehicle.ext:546 (wheel 0.5), vehicle.ext:440 (fuel 2)
+	{armor {setting "body" {thickness 2}}}	; 2026-12-03 armour split ("give them opel"): area body (body*, bed) 4 -> 2 mm; was 4
+	{armor {setting "cabin" {thickness 2}}}	; 2026-12-03 armour split ("give them opel"): area cabin 1.5 -> 2 mm; was 1.5
+	{armor {setting "engine" {thickness 1.5}}}	; 2026-12-03 armour split ("give them opel"): area engine 6 -> 1.5 mm; was 6
+	{armor {setting "wheel" {thickness 0.5}}}	; 2026-12-03 armour split ("give them opel"): area wheel 2 -> 0.5 mm; was 2
 }

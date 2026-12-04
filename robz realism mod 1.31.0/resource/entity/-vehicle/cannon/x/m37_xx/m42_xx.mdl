@@ -93,19 +93,21 @@
 		}
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m42.mdl volume "body" replaces the wreck volume of that name
 {Volume "body"
-	{Box 7.44664 23.2465 7.56862}
+	{Box 4.0 23.2465 3.0}
 	{Bone "body"}
-	{Position -0.65804	0.00429482	-1.75544}
+	{Position 0.0	0.0	2.0}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m42.mdl volume "gun" replaces the wreck volume of that name
 {Volume "gun"
-	{Cylinder 1.4155 42.3972}
+	{Cylinder 1.4155 56.3972}
 	{Bone "gun"}
 	{Matrix34
-		0.00323597	0	-0.999995
+		0.00323591	0	-0.999995
 		0	1	0
-		0.999995	0	0.00323644
-		20.2173	-8.40273e-005	0.0686091
+		0.999995	0	0.00323635
+		27.2173	-8.31621e-005	0.0686062
 	}
 }
 {Volume "part1"
@@ -118,6 +120,7 @@
 		-0.905191	-0.539774	-0.593161
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m42.mdl volume "standl" replaces the wreck volume of that name
 {Volume "standl"
 	{Cylinder 1.41791 44.6594}
 	{Bone "standl"}
@@ -128,43 +131,59 @@
 		-20.0014	9.36408	-3.29754
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m42.mdl volume "standr" replaces the wreck volume of that name
 {Volume "standr"
 	{Cylinder 1.41791 44.6594}
 	{Bone "standr"}
 	{Matrix34
 		-0.416281	0.908576	-0.0346429
 		-0.148607	-0.0303993	0.988429
-		0.897009	0.416613	0.147675
+		0.89701	0.416613	0.147675
 		-20.0671	-8.92021	-3.29754
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m42.mdl volume "turret" replaces the wreck volume of that name
 {Volume "turret"
-	{Box 3.95085 15.8273 9.72216}
+	{Box 5.0 7.0 5.0}
 	{Bone "turret"}
-	{Matrix34
-		0.757339	0.15033	0.635483
-		-0.115159	0.988636	-0.0966304
-		-0.642787	0	0.766045
-		1.49995	2.15528	5.1988
-	}
+	{Position -1.0	0.0	6.0}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m42.mdl volume "wheelleft" replaces the wreck volume of that name
 {Volume "wheelleft"
-	{Cylinder 6.12528 3.22803}
+	{Cylinder 8.3908 3.22803}
 	{Bone "wheell"}
 	{Matrix34
-		-0.978713	-0.0557016	0.197528
-		0	-0.962464	-0.271411
-		0.205232	-0.265633	0.941976
-		0.483311	-0.47698	-1.06503
+		-1	0	0
+		0	-1	0
+		0	0	1
+		0.152063	-0.0482455	0.314913
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m42.mdl volume "wheelright" replaces the wreck volume of that name
 {Volume "wheelright"
-	{Cylinder 6.20919 3.22803}
+	{Cylinder 8.3908 3.22803}
 	{Bone "wheelr"}
 	{Matrix34
 		-1	0	0
-		0	-0.994526	-0.104491
-		0	-0.104491	0.994526
-		0.152064	-0.216893	-0.0457326
+		0	-1	0
+		0	0	1
+		0.152064	-0.0482448	-0.0368973
 	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m42.mdl volume "shield" added
+{Volume "shield"
+	{Box 3.95085 19.7841 18.3437}
+	{Bone "turret"}
+	{Matrix34
+		0.766045	0	0.642788
+		0	1	0
+		-0.642788	0	0.766045
+		-1.05597	0	8.98299
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m42.mdl volume "turret_repair" added
+{Volume "turret_repair"
+	{Box 6.0 17.0 6.0}
+	{Bone "turret"}
+	{Position -2.0	0.0	6.0}
 }

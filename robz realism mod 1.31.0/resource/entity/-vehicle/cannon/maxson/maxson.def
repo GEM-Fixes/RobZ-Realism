@@ -8,13 +8,13 @@
 	{Volume "body"
 		{tags "body"}
 		{able{obstacle 0}} ;{blast 0}
-		{thickness 2}
+		;{thickness 2}	; 2026-12-03 ("get all the entities done"): leftover own 2 hidden by the area body 10 that the sheet reads; kept by 85.1 "use actual"; no source for 2; was own 2
 		{component "body"}
 	}
 	{Volume "body1"
 		{tags "body"}
 		{able{obstacle 0}}
-		{thickness 2}
+		;{thickness 2}	; 2026-12-03 ("get all the entities done"): leftover own 2 hidden by the area body 10 that the sheet reads; kept by 85.1 "use actual"; no source for 2; was own 2
 		{component "body"}
 	}
 	{Volume "turret"
@@ -22,6 +22,11 @@
 	}
 	; --- end Godny hitbox armor ---
 	("armor_medium")
+	{armor	; 2026-11-30 armour split (owner: "Then keep working on the armor updates"; "Assume goh is right"): per-part figures, merged by name into the armor_medium areas (DMG-23); source [G] 50cal_quad_m45.def
+		; 2026-12-03 (owner item 85.1: "use actual"): carriage and top carriage or mount keep the armor_medium value (body 10, turret 7): the Gates of Hell figure is a class figure, no real figure for this part
+		{setting "shield" {thickness 5}}	; 2026-11-30 ("Then keep working on the armor updates") mount shield 5 mm, [G] 50cal_quad_m45.def shield_group 5; was 4 (armor_medium class figure)
+		{setting "wheel" {thickness 0.5}}	; 2026-11-30 ("Then keep working on the armor updates") pneumatic tyres 0.5 mm, [G] 50cal_quad_m45.def wheel 0.5; was 14 (armor_medium class figure)
+	}
 
 	("crew_inside")
 	("crew_human" place(driver) bone(driver)	door(emit1) animation(driver))

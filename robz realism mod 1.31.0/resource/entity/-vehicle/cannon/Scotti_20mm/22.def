@@ -5,9 +5,10 @@
 	{collider "cannon_small"}
 	;{targetSelector "cannon_aa"}
 	("armor_medium")
+	{armor {setting "wheel" {thickness 0.5}}}	; 2026-12-03 ("get all the entities done, dont stop"; owner 86.1: "yes, some tires were puncture resistant"): tyres 0.5, two-wheel carriage with tyres; the wheel area now reads the tyre figure, so the own 0.5 on the wheel lines counts; was 14 (armor_medium class figure)
 
-	("wheel" args "wheelright")
-	("wheel" args "wheelleft")
+	("wheel" args "wheelr")	; 2026-12-03 ("get all the entities done, dont stop"): setup fault a, the model names this wheel wheelr; was "wheelright" (no such volume); the wheel setting 0.5 after the armor_medium line makes this own 0.5 count (owner 86.1 tyres)
+	("wheel" args "wheell")	; 2026-12-03 ("get all the entities done, dont stop"): setup fault a, the model names this wheel wheell; was "wheelleft" (no such volume); the wheel setting 0.5 after the armor_medium line makes this own 0.5 count (owner 86.1 tyres)
 
 	("crew_wheeled_gun")
 	{boarder
@@ -46,6 +47,8 @@
 		}
 	}
 	{mass 502}
+	{volume "standl" {thickness 7}}	; 2026-12-03 ("get all the entities done, dont stop"; owner 93.2: "old carriage"): trail or stand standl 7, the old carriage figure; was 0 (no area, no own figure)
+	{volume "standr" {thickness 7}}	; 2026-12-03 ("get all the entities done, dont stop"; owner 93.2: "old carriage"): trail or stand standr 7, the old carriage figure; was 0 (no area, no own figure)
 	{Extension "20mmScotti.mdl"}
 	(include "/properties/selection/cannon.inc"  scale(0.7))
 	{extender "cannon"

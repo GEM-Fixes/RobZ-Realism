@@ -67,6 +67,7 @@
 		}
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living 37mm_bofors.mdl volume "body" replaces the wreck volume of that name
 {Volume "body"
 	{Polyhedron "body.vol"}
 	{Bone "body"}
@@ -122,8 +123,9 @@
 		-1.09111	1.68377	12.5313
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living 37mm_bofors.mdl volume "turret" replaces the wreck volume of that name; .vol turret.vol copied as turret_live.vol
 {Volume "turret"
-	{Polyhedron "turret.vol"}
+	{Polyhedron "turret_live.vol"}
 	{Bone "turret"}
 	{Matrix34
 		1	0	0

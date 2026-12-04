@@ -1,0 +1,31 @@
+; 2026-12-03 (owner: "Copy them"): wreck job 4.
+; Copied from the base game (same virtual path) on 2026-12-03 so that this mod copy overrides the base wreck def.
+; Why: the wreck model now carries the hit volumes of the living 203b4 (mod copy of the wreck .mdl); each volume
+; below takes the figures the living def reads now. Only this .def and the .mdl are copied; meshes, textures and animations stay in the base game.
+{game_entity
+	{Extension "203b4_xx.mdl"}
+	{Volume "body1"
+	}
+	{Volume "body"
+	}
+	{Volume "gun"
+	}
+	{Volume "part1"
+	}
+	{Volume "part2"
+	}
+	{Volume "part3"
+	}
+	{Volume "part4"
+	}
+	{Volume "part5"
+	}
+	{volume "shieldl1"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{thickness 8	; 2026-12-03 (owner: "Copy them"): wreck volume = the living 203b4 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "shieldr1"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{thickness 8	; 2026-12-03 (owner: "Copy them"): wreck volume = the living 203b4 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+}

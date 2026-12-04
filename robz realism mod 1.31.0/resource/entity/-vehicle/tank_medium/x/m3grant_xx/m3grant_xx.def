@@ -1,6 +1,11 @@
 {game_entity
 	{Extension "m3grant_xx.mdl"}
 	{Volume "body"
+		{thickness 38.1	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living m3grant figures (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{front 50.8}	; was 0
+			{top 12.7}	; was 0
+			{bottom 25}	; was 0
+		}
 	}
 	{Volume "engine"
 	}
@@ -13,5 +18,9 @@
 	{Volume "mantlet"
 	}
 	{Volume "turret"
+		{thickness 44.1	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living m3grant figures (geometry differs, slots agree); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{front 26.6}	; was 0
+			{right 69.2}	; was 0
+		}
 	}
 }

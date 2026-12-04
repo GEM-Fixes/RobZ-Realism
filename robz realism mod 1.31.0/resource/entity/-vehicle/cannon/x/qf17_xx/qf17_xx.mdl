@@ -1,0 +1,189 @@
+;Exported by: garry
+;Date:        Mon May 26 10:47:15 2008
+;File:        D:\-Projects-\-3DWork-\Model\Пушки\76mm QF17Pounder MkIIL55\QF17_2_xx.max
+{Skeleton
+	{bone revolute "basis"
+		{Orientation
+			1	0	0
+			0	-1	0
+			0	0	1
+		}
+		{bone "body"
+			{parameters "ID=body;"}
+			{Matrix34
+				0.991179	0.00730933	-0.132328
+				0.0171231	0.983046	0.182558
+				0.131418	-0.183214	0.974249
+				-1.93953	0	8.18599
+			}
+			{VolumeView "body.ply"}
+			{bone revolute "turret"
+				{parameters "ID=turret;"}
+				{Position 0.169246	0	2.1758}
+				{VolumeView "turret.ply"}
+				{bone "gun_rot"
+					{parameters "ID=gun;"}
+					{Matrix34
+						-0.108518	-0.186371	-0.976468
+						0.0754454	0.977892	-0.195027
+						0.991227	-0.094834	-0.0920582
+						6.40971	0.424654	6.02872
+					}
+					{VolumeView "gun_rot.ply"}
+					{bone "gun"
+						{parameters "ID=gun;"}
+						{Matrix34
+							-0.0120588	0.0468592	0.998829
+							0.426674	0.903638	-0.0372422
+							-0.904325	0.425725	-0.0308904
+							-3.47415	0	-17.4217
+						}
+						{VolumeView "gun.ply"}
+					}
+				}
+			}
+			{bone "standr"
+				{parameters "ID=body;"}
+				{Position 0.355115	-9.1049	-5.07601}
+				{VolumeView "standr.ply"}
+			}
+			{bone "standl"
+				{parameters "ID=body;"}
+				{Matrix34
+					0.939749	0.341865	0
+					-0.341865	0.939749	0
+					0	0	1
+					0.709985	9.1007	-5.07601
+				}
+				{VolumeView "standl.ply"}
+			}
+			{bone revolute "wheell"
+				{parameters "ID=wheelleft;Support;Radius=0.5;"}
+				{Matrix34
+					1	0	0
+					0	0	-1
+					0	1	0
+					2.17951	16.1417	-1.62755
+				}
+				{VolumeView "wheell.ply"}
+			}
+			{bone revolute "wheelr"
+				{parameters "ID=wheelright;Support;Radius=0.5;"}
+				{Matrix34
+					1	0	0
+					0	0	-1
+					0	1	0
+					2.17436	-15.7899	-1.61797
+				}
+				{VolumeView "wheelr.ply"}
+			}
+			{bone "part2"
+				{Position -57.0921	-34.186	-5.07601}
+				{VolumeView "part2.ply"}
+			}
+			{bone "part1"
+				{Position 13.5394	-10.2039	10.5136}
+				{VolumeView "part1.ply"}
+			}
+		}
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living qf17.mdl volume "body" replaces the wreck volume of that name
+{Volume "body"
+	{Box 7.0 27.0 5.0}
+	{Bone "body"}
+	{Position 4.0	0.2	-1.5}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living qf17.mdl volume "gun" replaces the wreck volume of that name
+{Volume "gun"
+	{Cylinder 2.03183 80.6753}
+	{Bone "gun"}
+	{Matrix34
+		0	0	1
+		0	-1	0
+		1	0	0
+		39.5067	-0.0334931	-0.221577
+	}
+}
+{Volume "part1"
+	{Box 3.75662 16.051 31.6119}
+	{Bone "part1"}
+	{Matrix34
+		0.961989	0.0431059	0.269666
+		-0.0112821	0.992894	-0.118466
+		-0.272856	0.110921	0.955639
+		-0.611977	-1.18333	-0.503808
+	}
+}
+{Volume "part2"
+	{Box 37.2247 5.97644 5.29341}
+	{Bone "part2"}
+	{Matrix34
+		0.898743	0.399881	0.179879
+		-0.359766	0.907019	-0.218826
+		-0.250658	0.131953	0.959041
+		-0.663412	0.349248	2.5383
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living qf17.mdl volume "standl" replaces the wreck volume of that name
+{Volume "standl"
+	{Box 86.7126 4.13386 6.92913}
+	{Bone "standl"}
+	{Matrix34
+		0.924428	-0.380566	0.024568
+		0.381004	0.924425	-0.01655
+		-0.0164129	0.0246598	0.999561
+		-29.1938	11.3818	3.40598
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living qf17.mdl volume "standr" replaces the wreck volume of that name
+{Volume "standr"
+	{Box 86.7171 4.12938 6.92913}
+	{Bone "standr"}
+	{Matrix34
+		0.922522	0.384722	0.0306843
+		-0.385273	0.922688	0.0144944
+		-0.022736	-0.0251933	0.999424
+		-29.3742	-12.062	3.55966
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living qf17.mdl volume "turret" replaces the wreck volume of that name
+{Volume "turret"
+	{Box 10.0 12.0 10.0}
+	{Bone "turret"}
+	{Position 4.0	0.0	4.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living qf17.mdl volume "wheelleft" replaces the wreck volume of that name
+{Volume "wheelleft"
+	{Cylinder 9.44291 4.88207}
+	{Bone "wheell"}
+	{Matrix34
+		-1	0	0
+		0	-1	0
+		0	0	1
+		0	0	-0.0339897
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living qf17.mdl volume "wheelright" replaces the wreck volume of that name
+{Volume "wheelright"
+	{Cylinder 9.44882 4.88189}
+	{Bone "wheelr"}
+	{Position 0	0	0.173086}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living qf17.mdl volume "shield" added
+{Volume "shield"
+	{Box 3.47675 40.321 33.3148}
+	{Bone "turret"}
+	{Matrix34
+		0.866026	0	0.5
+		0	1	0
+		-0.5	0	0.866026
+		11.4147	0.424654	6.77883
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living qf17.mdl volume "turret_repair" added
+{Volume "turret_repair"
+	{Box 12.0 26.0 12.0}
+	{Bone "turret"}
+	{Position 3.0	0.0	5.0}
+}

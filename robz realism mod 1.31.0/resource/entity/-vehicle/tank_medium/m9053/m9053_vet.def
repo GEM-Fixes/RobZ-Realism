@@ -12,11 +12,43 @@
 	("vol_body_part" name(Body1))
 	("vol_body_part" name(Body2))
 	{volume "turret"
+		{thickness 20	; 2026-11-30 (owner: "yes begin doing it", armour split): base; gun platform walls 20 [class turret], area still read for front, sides, rear
+			{top	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split): open top of the gun platform (owner "yes": open tops 0.1); was read 20
+			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split): inner face (rests on body1); the rear 0.2 m overhangs the hull; was read 20
+		}
 		{tags "turret"}
 		{component "turret"}
 	}
 
-	("armor_light" turret(20 20 20 20) body(40 20 20 10))
+	("armor_light" turret(20 10 20 0) body(30 25 25 0))	; 2026-11-30 (owner: "The war thunder is only a backup", historical check): gun platform sides 15 -> 10 [H1] OnWar Semovente M41M da 90/53 data (superstructure side 10); hull front 30 and sides 25 confirmed [H] (OnWar hull 30 / 25, Wikipedia 30); platform front 20 (OnWar 41) and hull rear 25 (OnWar open) kept, listed; sourced pass: 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): [W] War Thunder wiki 90/53 M41M (hull 30/25/25, gun platform 30/15/0): hull and driver box front 30, side 25, rear 25 (was body(40 20 20 0)); gun platform sides 15 (was turret(20 20 20 0)), its front 20 and rear 20 kept ([W] 30 and 0 are far off, listed); belly 10, deck 10, engine box no [W] figure; first pass: 2026-11-30 (owner: "yes begin doing it", armour split): turret top 0 (open platform, own top 0.1), body top 0 (own deck, driver box floor inner); was turret(20 20 20 20) body(40 20 20 10)
+	{volume "body1"	; 2026-11-30 (owner: "yes begin doing it", armour split): hull; own top and bottom (body area top 0)
+		{thickness 20	; 2026-11-30 (owner: "yes begin doing it", armour split): base; [class] hull side 20
+			; 2026-12-03 (owner: "get all the entities done"): old own body1 front 20 never read: the class area line of this def gives this slot 30 (the area figure is the one with the source); turned into a comment, was a live line
+			;{front	20}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] hull side 20; was read 40
+			; 2026-12-03 (owner: "get all the entities done"): old own body1 rear 20 never read: the class area line of this def gives this slot 25 (the area figure is the one with the source); turned into a comment, was a live line
+			;{rear	20}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] hull side 20; was read 20
+			; 2026-12-03 (owner: "get all the entities done"): old own body1 left 20 never read: the class area line of this def gives this slot 25 (the area figure is the one with the source); turned into a comment, was a live line
+			;{left	20}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] hull side 20; was read 20
+			; 2026-12-03 (owner: "get all the entities done"): old own body1 right 20 never read: the class area line of this def gives this slot 25 (the area figure is the one with the source); turned into a comment, was a live line
+			;{right	20}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] hull side 20; was read 20
+			{top	10}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] deck 10 (class top); was read 10
+			{bottom	6}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] belly 10 (class top); was read 10 | 2026-11-30 (owner: "do as you think best for the rest of the 78 set"): belly 6 [H1] OnWar Semovente M41M da 90/53 data (hull top and bottom 6); was 10
+		}
+	}
+	{volume "body2"	; 2026-11-30 (owner: "yes begin doing it", armour split): driver box; own top and bottom (body area top 0)
+		{thickness 20	; 2026-11-30 (owner: "yes begin doing it", armour split): base; [class] driver box side 20
+			; 2026-12-03 (owner: "get all the entities done"): old own body2 front 20 never read: the class area line of this def gives this slot 30 (the area figure is the one with the source); turned into a comment, was a live line
+			;{front	20}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] driver box side 20; was read 40
+			; 2026-12-03 (owner: "get all the entities done"): old own body2 rear 20 never read: the class area line of this def gives this slot 25 (the area figure is the one with the source); turned into a comment, was a live line
+			;{rear	20}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] driver box side 20; was read 20
+			; 2026-12-03 (owner: "get all the entities done"): old own body2 left 20 never read: the class area line of this def gives this slot 25 (the area figure is the one with the source); turned into a comment, was a live line
+			;{left	20}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] driver box side 20; was read 20
+			; 2026-12-03 (owner: "get all the entities done"): old own body2 right 20 never read: the class area line of this def gives this slot 25 (the area figure is the one with the source); turned into a comment, was a live line
+			;{right	20}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] driver box side 20; was read 20
+			{top	10}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] driver box roof 10 (class top); was read 10
+			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split): inner face (joint inside the hull); was read 10
+		}
+	}
 	("armor_engine"  t(10 32 32 20))
 	("crew_4_human")
 

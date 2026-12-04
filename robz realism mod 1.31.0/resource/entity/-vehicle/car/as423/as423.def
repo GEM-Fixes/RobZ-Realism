@@ -9,9 +9,9 @@
 	("armor_medium" args 1.0)
 	{collider "truck"}
 
-	("vol_body_plate_lower" name(body1) mm(15))
-	("vol_body_plate_lower" name(body2) mm(15))
-	("vol_body_plate_lower" name(body3) mm(15))
+	("vol_body_part_lower" name(body1))	; 2026-12-03 armour check ("get all the entities done, dont stop"): own mm(15) hidden by the area body figure 2 of this def, which is what the volume reads (said once there); was "vol_body_plate_lower" mm(15)
+	("vol_body_part_lower" name(body2))	; 2026-12-03 armour check ("get all the entities done, dont stop"): own mm(15) hidden by the area body figure 2 of this def, which is what the volume reads (said once there); was "vol_body_plate_lower" mm(15)
+	("vol_body_part_lower" name(body3))	; 2026-12-03 armour check ("get all the entities done, dont stop"): own mm(15) hidden by the area body figure 2 of this def, which is what the volume reads (said once there); was "vol_body_plate_lower" mm(15)
 	; 2026-11-30 owner: "57.1 adjust it properly either direction" - body4 is the engine deck plate (it fills the engine.ply
 	; mesh box), a hull plate: part body, was component engine (every piercing deck hit broke the engine at once).
 	; The engine box under it still breaks the engine (car.inc engine branch). 15 mm kept, the hull value of this unit.
@@ -20,7 +20,7 @@
 		{component "body"}
 		; 2026-11-30 owner: "59.8 a": body4 (engine deck) 15 -> 4 mm, sources gave 3 / 8.5 / 17 mm: the AS.42 was unarmoured, 3 mm
 		; sheet [I]; set 4 to stay above the body pierce threshold 3. The car.ext body area gives 4 to all body* anyway
-		{thickness 4} ; engine deck
+		;{thickness 4} ; engine deck	; 2026-12-03 armour check ("get all the entities done, dont stop"): own 4 hidden by the area body figure 2 of this def, which is what the volume reads (said once there); was 4
 	}
 	("wheel" args "wheelright1")
 	("wheel" args "wheelleft1")
@@ -154,4 +154,11 @@
 	}
 	{Extension "as423.mdl"}
 ;("turret_speed_medium")
+	; 2026-12-03 armour split ("give them opel"): Opel Blitz figures for this soft truck or car as a family, [G family Opel Blitz] Gates of Hell car.ext:198 (body(2.0) engine(1.5), cab part of body), vehicle.ext:546 (wheel 0.5), vehicle.ext:440 (fuel 2)
+	{armor {setting "body" {thickness 2}}}	; 2026-12-03 armour split ("give them opel"): area body (body*, bed) 4 -> 2 mm; was 4
+	{armor {setting "engine" {thickness 1.5}}}	; 2026-12-03 armour split ("give them opel"): area engine 6 -> 1.5 mm; was 6
+	{armor {setting "wheel" {thickness 0.5}}}	; 2026-12-03 armour split ("give them opel"): area wheel 2 -> 0.5 mm; was 2
+	{volume "fuel" {thickness 2}}	; 2026-12-03 armour split ("give them opel"): fuel tank 1 -> 2 mm; was 1 (own)
+	{volume "turret" {thickness 7}}	; 2026-12-03 (owner 108.1: "108.1 estimate"): turret is the 47/32 gun cradle and mount block under the barrel (model box on bone turret, not a shield): a cradle or stand, 7 [E] = owner rule 93.2 old carriage figure; was 0 (no line)
+	{volume "gun" {thickness 20}}	; 2026-12-03 (owner 108.1: "108.1 estimate"): 47/32 barrel 20 [E] = the like 47 mm barrel in this mod, cannon/pak47/pak47.def gun 20 [M] 47mm_type1_at.def:15; was 0 (no line)
 }

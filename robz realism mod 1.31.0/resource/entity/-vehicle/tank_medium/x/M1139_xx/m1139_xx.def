@@ -2,25 +2,52 @@
 	{volume "body1"
 		{component "body"}
 		{tags "body"}
-		{thickness 30
-			{front 30}
-			{bottom 6}
+		;{thickness 30
+			;{front 30}
+			;{bottom 6}
+		;}
+		{thickness 6	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living m1139 figures (same volume; front,left,right,rear = the living class area figure); was 30/30/14/14/8/6 (front/top/left/right/rear/bottom)
+			{front 30}	; was 30
+			{left 14}	; was 14
+			{right 14}	; was 14
+			{rear 8}	; was 8
 		}
 	}
 	{volume "body2"
 		{component "body"}
 		{tags "body"}
-		{thickness 30
-			{front 30}
-			{bottom 6}
+		;{thickness 30
+			;{front 30}
+			;{bottom 6}
+		;}
+		{thickness 14	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living m1139 figures (same volume; front,left,right,rear = the living class area figure); was 30/30/14/14/8/6 (front/top/left/right/rear/bottom)
+			{front 30}	; was 30
+			{top 6}	; was 30
+			{rear 8}	; was 8
+			{bottom 0.1}	; was 6
 		}
 	}
 	{volume "turret"
-		{thickness 64 0.3
-			{front	30}
-			{rear 	6}
+		;{thickness 64 0.3
+			;{front	30}
+			;{rear 	6}
+		;}
+		{thickness 7	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living m1139 figures (geometry differs, slots agree; top,rear,bottom = the living class area figure); was 30/7/64/64/14/7 (front/top/left/right/rear/bottom)
+			{front 6}	; was 30
+			{left 14}	; was 64
+			{right 30}	; was 64
+			{rear 14}	; was 14
 		}
 	}
 	{obstacleId "tank"}
 	{Extension "m1139_xx.mdl"}
+	{volume "Inventory"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{tags "explosive"}	; living tags of the copied volume, was none
+		{thickness 0.1	; 2026-12-03 (owner: "Copy them"): wreck volume = the living m1139 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "Crew"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{thickness 1	; 2026-12-03 (owner: "Copy them"): wreck volume = the living m1139 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
 }

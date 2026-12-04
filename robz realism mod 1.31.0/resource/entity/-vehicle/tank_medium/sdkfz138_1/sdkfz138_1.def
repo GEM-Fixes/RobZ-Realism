@@ -16,11 +16,11 @@
 		{tags "body"}
 		{able {holed}}
 		{thickness 15
-			;	{front	15}
-			{rear	10}	;стенка моторного
+			{front	15}	; 2026-11-30 armour split ("yes begin doing it"): nose, [G] Gates of Hell grille_m.ext:33; was 50 (area body) (line was commented out: {front	15})
+			{rear	6}	;стенка моторного	; 2026-11-30 armour split ("yes begin doing it"): engine bulkhead, [G] Gates of Hell grille_m.ext:62 (engine1 front); was 15 (area body)
 			{top	8}
-			{bottom	10}
-			{right	11}	;гласис
+			{bottom	8}	; 2026-11-30 armour split ("yes begin doing it"): belly, [G] Gates of Hell grille_m.ext:36; was 15 (area body)
+			{right	10}	;гласис	; 2026-11-30 armour split ("yes begin doing it"): glacis, [G] Gates of Hell grille_m.ext:34; was 15 (area body)
 		}
 	}
 	{Volume "body2"	;нижн€€ средн€€ часть корпуса
@@ -30,17 +30,17 @@
 			{front	0.1}	;внутренн€€ стенка
 			{rear	0.1}	;внутренн€€ стенка
 			{top	0.1}	;внутренн€€ стенка
-			{bottom	10}
+			{bottom	8}	; 2026-11-30 armour split ("yes begin doing it"): belly under the engine, [G] Gates of Hell grille_m.ext:65; was 15 (area body)
 		}
 	}
 	{volume "body3"	;верхн€€ средн€€ часть корпуса
 		{component "body"}
 		{tags "body"}
 		{thickness 15
-			;	{front	15}
+			{front	6}	; 2026-11-30 armour split ("yes begin doing it"): engine deck front edge, [G] Gates of Hell grille_m.ext:70; was 50 (area body) (line was commented out: {front	15})
 			{rear	0.1}	;внутренн€€ стенка
 			{top	8}
-			{bottom	10}
+			{bottom	8}	; 2026-11-30 armour split ("yes begin doing it"): [G] Gates of Hell grille_m.ext:73 (engine2 bottom); was 15 (area body)
 			{right	0.1}	;внутренн€€ стенка
 		}
 	}
@@ -49,21 +49,21 @@
 		{tags "body"}
 		;	{able {holed}}
 		{thickness 15
-			{front	10}	;стенка моторного
+			{front	6}	;стенка моторного	; 2026-11-30 armour split ("yes begin doing it"): engine bulkhead, [G] Gates of Hell grille_m.ext:46; was 50 (area body)
 			{rear	10}
 			{top	0.1}	;внутренн€€ стенка
-			{bottom	10}
+			{bottom	8}	; 2026-11-30 armour split ("yes begin doing it"): belly, [G] Gates of Hell grille_m.ext:49; was 15 (area body)
 		}
 	}
 	{volume "body5"	;нижн€€ часть рубки
 		{component "body"}
 		{tags "body"}
 		{able {holed}}
-		{thickness 10
-			;	{front	10}	;стенка моторного
-			;	{rear	10}
+		{thickness 15	; 2026-11-30 armour split ("yes begin doing it"): lower superstructure sides, [G] Gates of Hell grille_m.ext:53; was base 10
+			{front	6}	;стенка моторного	; 2026-11-30 armour split ("yes begin doing it"): [G] Gates of Hell grille_m.ext:55; was 50 (area body) (line was commented out: {front	10})
+			{rear	10}	; 2026-11-30 armour split ("yes begin doing it"): rear plate, [G] Gates of Hell grille_m.ext:48; was 15 (area body) (line was commented out: {rear	10})
 			{top	0.1}	;внутренн€€ стенка
-			{bottom	10}
+			{bottom	8}	; 2026-11-30 armour split ("yes begin doing it"): [G] Gates of Hell grille_m.ext:56; was 15 (area body)
 		}
 	}
 	{volume "body6"	;верхн€€ часть рубки
@@ -73,17 +73,17 @@
 		{thickness 10
 			;	{front	10}
 			;	{rear	10}
-			;	{top	10}
+			{top	0.1}	; 2026-11-30 armour split ("yes begin doing it"): open-topped fighting compartment, no roof plate (as Nashorn / Hummel); was 15 (area body) (line was commented out: {top	10})
 			{bottom	0.1}	;внутренн€€ стенка
 		}
 	}
 	{Volume "body7"	;мехвод
 		{component "body"}
 		{tags "body"}
-		{thickness 10
+		{thickness 15	; 2026-11-30 armour split ("yes begin doing it"): driver cab, [G] Gates of Hell grille_m.ext:40; was base 10
 			{front	15}
 			{rear	0.1}	;внутренн€€ стенка
-			{top	15}
+			{top	8}	; 2026-11-30 armour split ("yes begin doing it"): cab roof, [G] Gates of Hell grille_m.ext:41; was 15 (area body)
 			{bottom	0.1}	;внутренн€€ стенка
 		}
 	}
@@ -100,7 +100,7 @@
 		{component "body"}
 	}
 	{volume "engine"
-		{thickness 10}
+		;	{thickness 10}	2026-12-03 (owner 2026-12-03: "get all the entities done, dont stop"): leftover own figure, hidden by the "engine" area (front 10 reads 15, top 10 reads 15, left 10 reads 15, right 10 reads 15, rear 10 reads 15, bottom 10 reads 15; eGameEntityArmor.cpp:135), now a comment; the figure read does not change
 	}
 	{volume "inventory"	;права€ боеукладка
 		{component "inventory"}
@@ -133,7 +133,11 @@
 	}
 	; --- end Godny hitbox armor ---
 	{component "sticky_body"}
-	("armor_medium" body(50 15 15 15) turret(15 15 15 15))
+	; 2026-11-30 armour split (owner: "yes begin doing it"; "Assume goh is right"): body area 0 so the own slots of body1-7 above are
+	;   read (eGameEntityArmor.cpp:135). Gates of Hell has no Grille H: the Grille M figures are brought over (owner: "If versions
+	;   are different and the only option in robz then just bring the info over and note it"); the Godny front 15 agrees.
+	;   Was body(50 15 15 15): every hull slot read 50 / 15 / 15 / 15, the inner faces too.
+	("armor_medium" body(0 0 0 0) turret(15 15 15 15))	; was body(50 15 15 15) turret(15 15 15 15)
 	("armor_engine"  t(15 15 15 15))
 
 	{extender "inventory"

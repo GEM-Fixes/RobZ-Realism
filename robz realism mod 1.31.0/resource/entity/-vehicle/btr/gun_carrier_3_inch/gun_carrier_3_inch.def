@@ -8,24 +8,34 @@
 
 	("vol_sticky_grenade_target" name(sticky))
 
-	("vol_body_plate_component_first" name(body1) mm(8))
-	("vol_body_plate_component_first" name(body2) mm(8))
-	("vol_body_plate_component_first" name(body3) mm(8))
-	("vol_body_plate_component_first" name(body4) mm(8))
-	("vol_body_plate_component_first" name(body5) mm(8))
-	("vol_body_plate_component_first" name(body6) mm(8))
-	("vol_body_plate_component_first" name(body7) mm(8))
-	("vol_body_plate_component_first" name(body8) mm(8))
-	("vol_body_plate_component_first" name(body9) mm(8))
-	("vol_body_plate_component_first" name(body10) mm(8))
-	("vol_body_plate_component_first" name(body11) mm(8))
-	("vol_body_plate_component_first" name(body12) mm(8))
+	("vol_body_plate_component_first" name(body1) mm(10))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): wall plate 10 [G] universal_carrier_mk1.ext body1-5 (mortar_carrier_mk1 same hull) base 10; was ("vol_body_plate_component_first" name(body1) mm(8))
+	("vol_body_plate_component_first" name(body2) mm(10))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): wall plate 10 [G] universal_carrier_mk1.ext body1-5 (mortar_carrier_mk1 same hull) base 10; was ("vol_body_plate_component_first" name(body2) mm(8))
+	("vol_body_plate_component_first" name(body3) mm(10))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): wall plate 10 [G] universal_carrier_mk1.ext body1-5 (mortar_carrier_mk1 same hull) base 10; was ("vol_body_plate_component_first" name(body3) mm(8))
+	("vol_body_plate_component_first" name(body4) mm(10))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): wall plate 10 [G] universal_carrier_mk1.ext body1-5 (mortar_carrier_mk1 same hull) base 10; was ("vol_body_plate_component_first" name(body4) mm(8))
+	("vol_body_plate_component_first" name(body5) mm(10))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): wall plate 10 [G] universal_carrier_mk1.ext body1-5 (mortar_carrier_mk1 same hull) base 10; was ("vol_body_plate_component_first" name(body5) mm(8))
+	("vol_body_plate_component_first" name(body6) mm(10))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): wall plate 10 [G] universal_carrier_mk1.ext body1-5 (mortar_carrier_mk1 same hull) base 10; was ("vol_body_plate_component_first" name(body6) mm(8))
+	("vol_body_plate_component_first" name(body7) mm(10))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): wall plate 10 [G] universal_carrier_mk1.ext body1-5 (mortar_carrier_mk1 same hull) base 10; was ("vol_body_plate_component_first" name(body7) mm(8))
+	;("vol_body_plate_component_first" name(body8) mm(10))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): wall plate 10 [G] universal_carrier_mk1.ext body1-5 (mortar_carrier_mk1 same hull) base 10; was ("vol_body_plate_component_first" name(body8) mm(8))	; 2026-12-03 (owner: "get all the entities done"): dead line, gun_carrier.mdl (body1-7, body9-12) has no volume body8; kept as a comment, was live
+	("vol_body_plate_component_first" name(body9) mm(10))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): wall plate 10 [G] universal_carrier_mk1.ext body1-5 (mortar_carrier_mk1 same hull) base 10; was ("vol_body_plate_component_first" name(body9) mm(8))
+	("vol_body_plate_component_first" name(body10) mm(10))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): wall plate 10 [G] universal_carrier_mk1.ext body1-5 (mortar_carrier_mk1 same hull) base 10; was ("vol_body_plate_component_first" name(body10) mm(8))
+	("vol_body_plate_component_first" name(body11) mm(10))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): wall plate 10 [G] universal_carrier_mk1.ext body1-5 (mortar_carrier_mk1 same hull) base 10; was ("vol_body_plate_component_first" name(body11) mm(8))
+	("vol_body_plate_component_first" name(body12) mm(10))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): wall plate 10 [G] universal_carrier_mk1.ext body1-5 (mortar_carrier_mk1 same hull) base 10; was ("vol_body_plate_component_first" name(body12) mm(8))
+	{volume "body"	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own plates for every slot (one block per plate, merged with the macro volume above)
+		{thickness 10	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): hull tub 10 [G] universal_carrier_mk1.ext body1-5 (mortar_carrier_mk1 same hull) base 10; base
+			{front	7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): upward tub face 7 [G] universal_carrier_mk1.ext body1 top 7 (engine cover and open bays in one slot); was read 12 (area body)
+			{rear	10}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): hull tub 10 [G] universal_carrier_mk1.ext body1-5 (mortar_carrier_mk1 same hull) base 10; was read 8 (area body)
+			{left	10}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): hull tub 10 [G] universal_carrier_mk1.ext body1-5 (mortar_carrier_mk1 same hull) base 10; was read 8 (area body)
+			{right	10}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): hull tub 10 [G] universal_carrier_mk1.ext body1-5 (mortar_carrier_mk1 same hull) base 10; was read 8 (area body)
+			{top	10}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): hull tub 10 [G] universal_carrier_mk1.ext body1-5 (mortar_carrier_mk1 same hull) base 10; was read 8 (area body)
+			{bottom	10}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): hull tub 10 [G] universal_carrier_mk1.ext body1-5 (mortar_carrier_mk1 same hull) base 10; was read 8 (area body)
+		}
+	}
 
 	{volume "inventory"
 		{thickness 2}
 	}
 
-	("armor_medium" turret(0) body(12 8 8 8))
+	("armor_medium" turret(0) body(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): class macro body area set to 0 so the own per-slot plates are read (eGameEntityArmor.cpp:135); was ("armor_medium" turret(0) body(12 8 8 8))
 
 
 	{boarder

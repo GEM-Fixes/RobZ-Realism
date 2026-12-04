@@ -6,12 +6,12 @@
 	{tag "heavy_tow"}
 	{extender "enumerator"}
 
-	("armor_medium_advanced" turret(0) body(64 38 38 22) body2(51 38 38 22) body3(51 38 38 22))
+	("armor_medium_advanced" turret(0) body(0 0 0 0) body2(0 0 0 0) body3(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): sides 0, own plates read; was body(64 38 38 22) body2(51 38 38 22) body3(51 38 38 22)
 	("armor_engine"  t(40 38 38 22))
-	("shield" args 10)
+	("shield" args 5)	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mud guards, [G] Gates of Hell m4a3_75_early.ext:12-17 (5); was 10
 	("us_3x_sight")
 
-	("shield" args 8)
+	("shield" args 5)	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mud guards, [G] Gates of Hell m4a3_75_early.ext:12-17 (5); was 8 (the later line wins)
 	{extender "shield"
 		{on}
 	}
@@ -22,9 +22,36 @@
 	; --- end Godny hitbox armor ---
 	("vol_body_part_component_first" name(body1))
 	("vol_body_part_component_first" name(body2))
+	; 2026-12-03 (owner: "get all the entities done"): model volumes hole_bod1 and hole_bod2 (hatch openings on the hull roof) were named nowhere, so shells hit them and read 0 mm; set up as hatch holes like every other tank here (archer, m4a4: vol_body_hole_only); was: not declared
+	("vol_body_hole_only" name(hole_bod1))
+	("vol_body_hole_only" name(hole_bod2))
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): the model has no own thickness, so each volume gets its plates here
+	;   (eGameEntityArmor.cpp:135). Figures: Gates of Hell m4a3_75_early.ext (M4A3 56 deg hull with cast hatch hoods, real mm).
+	;   Cast parts = nominal x (0.7866 + 0.0016 x mm), commented. Not run in the game.
+	{volume "body1"	; lower hull
+		{thickness 38.1	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): lower sides and lower rear, [G] Gates of Hell m4a3_75_early.ext:37, :84; was read 38 (body area)
+			{front	44.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): nose (front slot), cast: nominal 50.8 mm x 0.8679, [G] Gates of Hell m4a3_75_early.ext:30-34; was read 64 (body area)
+			{top	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner top; was read 22 (body area)
+			{bottom	12.5}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): belly, [G] Gates of Hell m4a3_75_early.ext:39, :87; was read 22 (body area)
+		}
+	}
+	{volume "body2"	; upper hull, 56 deg
+		{thickness 38.1	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): upper sides, [G] Gates of Hell m4a3_75_early.ext:52; was read 38 (body2 area)
+			{front	50.8}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): glacis 56 deg, [G] Gates of Hell m4a3_75_early.ext:53; was read 51 (body2 area)
+			{right	19.5}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): sloped roof edges (right slot), [G] Gates of Hell m4a3_75_early.ext:54 (roof 19.5); was read 38 (body2 area)
+			{top	19.5}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): hull roof, [G] Gates of Hell m4a3_75_early.ext:54; was read 22 (body2 area)
+			{bottom	25.4}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): sponson floor (the bottom slot also holds the inner rear face), [G] Gates of Hell m4a3_75_early.ext:55; was read 22 (body2 area)
+		}
+	}
+	{volume "body4" {thickness 32.3 {front 44.1} {top 15.9} {bottom 0.1}}}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): hatch hood, cast: sides 38.1 x 0.8476, front 50.8 x 0.8679, top 19.5 x 0.8178, [G] Gates of Hell m4a3_75_early.ext:43-49 (body14 CastSteel); was no value (0)
+	{volume "body5" {thickness 32.3 {front 44.1} {top 15.9} {bottom 0.1}}}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): hatch hood, cast: sides 38.1 x 0.8476, front 50.8 x 0.8679, top 19.5 x 0.8178, [G] Gates of Hell m4a3_75_early.ext:43-49 (body14 CastSteel); was no value (0)
 	{volume "body3"
 		{component "body"}
-		{thickness 81}
+		{thickness 38.1	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine bay sides and upper rear, [G] Gates of Hell m4a3_75_early.ext:109 (engine2 38.1); was 81 own (hidden), read 38 (body3 area)
+			{front	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face against body2 (the firewall reads the body2 bottom slot); was read 51 (body3 area)
+			{top	19.5}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine deck, [G] Gates of Hell m4a3_75_early.ext:111; was read 22 (body3 area)
+			{bottom	25.4}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): sponson floor over the engine, [G] Gates of Hell m4a3_75_early.ext:112; was read 22 (body3 area)
+		}
 		{tags "body"}
 	}
 	{volume "engine"

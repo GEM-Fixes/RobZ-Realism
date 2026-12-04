@@ -133,7 +133,7 @@ Paths are under `set/interaction_entity/`. Cost: what the alert adds to the norm
 
 | name                                   | file and handler | what unexpected thing it catches | what it means and what to check | cost | severity |
 |----------------------------------------|------------------|----------------------------------|---------------------------------|------|----------|
-| robz_canister_ring_no_band             | human.inc {on "canister_ring"}, final `else` | a sourceless blast of energy 0.0001-0.0001025 on a man: inside the dispatcher's ring band but below the lowest ring code 0.000105 | a carrier code was changed below 0.000105, or a man stood in the 1 cm falloff edge (r0..r1) of a 0.000105 layer, or a scripted sourceless blast falls off through the band. Check the carrier codes (robz_static_canister_code_off_band); a few lines per match are the falloff edge, many lines mean a wrong code | none | low |
+| robz_canister_ring_no_band             | human.inc {on "canister_ring"}, final `else` | a sourceless blast of energy 0.0001-0.0001005 (0.0001-0.0001025 before the fine codes of 2026-11-30, canister fifth build) on a man: inside the dispatcher's ring band but below the lowest ring code 0.000105 | a carrier code was changed below 0.000105, or a man stood in the 1 cm falloff edge (r0..r1) of a 0.000105 layer, or a scripted sourceless blast falls off through the band. Check the carrier codes (robz_static_canister_code_off_band); a few lines per match are the falloff edge, many lines mean a wrong code | none | low |
 | robz_canister_ring_code_above_band     | human.inc {on "canister_ring"}, top band (`min_energy 0.0001925`), inner test `min_energy 0.0001975` | a sourceless blast of 0.0001975-0.0002 on a man: above the top ring code 0.000195 | the top band takes it as p 0.95 (code 0.000195), so a code set above 0.000195 is silently capped. A ring's falloff only lowers its energy, so a real ring never reaches this. Check the carrier codes (robz_static_canister_code_off_band). The kill roll is unchanged | one test per top-band ring hit | medium |
 | robz_canister_ring_with_source         | human.inc {on blast_hit} dispatcher, `stuff ""` branch (sourced blasts) | a blast of 0.0002 or less on a man that carries the canister round (tag "canister") as its source | rings are sourceless on both games (eInflictor.cpp:38-70) [V code]: a ring with a source goes to blast_hit_main and kills nobody. The canister rounds have no blast of their own (no `blast` / `damage` in bullet37.canister (renamed bullet37.us.canister by 0zv), bullet45.rus.canister, bullet76.rus.canister) [V], so this is quiet on the normal path [I]. Check the carrier (an engine or data change gave it a source) | one test per sourced blast on a man | high |
 | robz_ring_guard_sourced                | the 8 ring-energy guards `{if min_energy 0.0002 ...}`: cannon.inc longtom_script blast_hit; dummy.inc flesh part blast, small part blast_hit, medium part blast_hit; flora.inc tree blast, cabbage blast_hit; fortify.inc trench blast_hit; tank/safeties/blast_safety.inc blast_hit. New `else stuff "canister"` before the guard's end | a canister-tagged blast of 0.0002 or less at a guard | the same finding as robz_canister_ring_with_source, seen on an object instead of a man: rings should carry no source. The guard's skip is unchanged. Since W12 (BALANCE 0zze) blast_safety.inc is retired (not included), so its guard no longer runs | one test per weak blast (0.0002 or less) on these objects | high |
@@ -270,7 +270,7 @@ storage tag but no zone tag) had no other trigger. Both are gone from safety_fir
 
 | name                              | what it reads                                   | what it catches | result 2026-11-29 (wave 4) | severity |
 |-----------------------------------|-------------------------------------------------|-----------------|-------------------|----------|
-| robz_static_canister_code_off_band | dummy.inc, every `blastwave c4` in a `canister_carrier_*` block | a ring code that is not one of the 19 codes 0.0001 x (1 + p), p = 0.05..0.95: a code above 0.000195 is capped at p 0.95 (and raises robz_canister_ring_code_above_band above 0.0001975), one below 0.000105 raises robz_canister_ring_no_band | 104 blastwaves, 0 off band [V] | high |
+| robz_static_canister_code_off_band | dummy.inc, every `blastwave c4` in a `canister_carrier_*` block | a ring code that is not one of the 19 codes 0.0001 x (1 + p), p = 0.05..0.95 (test range since 2026-11-30: also the 4 codes p = 0.01..0.04 past the range end): a code above 0.000195 is capped at p 0.95 (and raises robz_canister_ring_code_above_band above 0.0001975), one below 0.000105 raises robz_canister_ring_no_band | 104 blastwaves, 0 off band [V] | high |
 | robz_static_pierce_class_both     | every set/stuff/**/*.ammo with its pattern's tags | a round with a filled class and its no-filler class (shell_small / _medium / _big + _no_filler): it rolls BOTH odds blocks in the class files (tank.inc damage_process_pierce), while penetration_safety.inc takes only the no-filler step | 487 ammo files, 0 found [V] | high |
 | robz_static_pierce_class_none     | the same files                                   | a round tagged "shell" with none of the 23 classes that is not a non-piercing type. Non-piercing types left out: fg, hefg, sm, smoke, medium_smoke, wp, incendiary, incendiary_med, ic (`incendiary_med` and `ic` added in wave 4 for mortar120.rus.inc, an incendiary bomb). Such a round reaches robz_pierce_class_missing on every vehicle pierce | 487 ammo files, 323 tagged shell, 0 found [V] (wave 3: 8; part classtags gave 7 of them their tags, the 8th is the incendiary bomb above) | high |
 | robz_static_canister_chain        | every set/stuff/gun/** with a `{tail "canister_*"}`, its entity/fx/weapon/<tail>.def, the `{entity}` it names, entity/service/slicer/<entity>.def, the dummy.inc block of that name | a missing fx def, carrier def or dummy.inc block; a carrier block with no ring blastwave or no timed `{delete}`; a tail lifetime that differs from the carrier's delete time (covers "carrier spawned with no ring" and "tail with no carrier", where no script runs) | 287 gun files, 8 canister tails, 0 faults [V]: 37mm_m3, 37mm_m5 (canister_tail_37 -> carrier_37, 0.833 s); 45mm_20k, 45mm_m42 (0.917 s); 76mm_f32, 76mm_f34, 76mm_l11, 76mm_zis3 (1 s) | high |
@@ -320,3 +320,118 @@ robz_spall_after_pierce (section 6.1).
 | thick-armour HE wear (r 0.2-0.35)               | robz_blast_wear_class_missing: a blast class with no wear row (final `else` of the class chain) |
 | the damage counter's first counted hit          | if the owner wants it: an explicit first-hit branch so robz_damage_counter_no_row logs only case (b) (open question). Built 2026-11-29: Wave 7b part 3 (BALANCE 0zt section 19), case (b) only |
 | static checks in the tools repo                 | move static.js into `C:\dev\as64\src\tools` (a `robz` check group) so the mod checker runs it |
+
+2026-11-30, blast test range only: robz_canister_carrier_not_deleted is also in the two blocks of the test copy
+of dummy.inc written by build/canister_v2.js: canister_near_37 (prints after 1.3 s, its end is 0.580 s) and
+canister_carrier_37 (prints after 2.0 s, its end is 1.256 s). Same meaning: the carrier outlived its own delete.
+
+2026-11-30, blast test range only, a test print and not an alert: ROBZ-TEST robz_ring_kill_row, in the test copy
+of human.inc, on "canister_kill" (written by build/canister_v2.js, part 7). Prints "ring kill on the 76 mm lane,
+row NN, D m from the muzzle" when a ring of a canister or shrapnel carrier kills a living man tagged rb_l76_men
+(tags rb_l76_r01 to r23 from build/lane76.js). Cost: one or two tag tests per ring kill, up to 23 on the lane.
+It changes nothing. Owner: "Cannister is also still killing way passed its max range". Take it out with the lane.
+
+2026-11-30, blast test range only, shrapnel plan 2 (owner: "build the shrapnel plan"; written by
+build/shrapnel_v2.js). Three alerts:
+
+| alert                              | where                              | it means                               |
+|------------------------------------|------------------------------------|----------------------------------------|
+| robz_shrapnel2_probe_not_deleted   | robz_shrapnel2.inc, on spawn of    | a probe is alive 0.3 s past the life   |
+|                                    | shrapnel2_probe_76 and _lob        | of its tail def; the script deletes it |
+| robz_shrapnel_ring_no_band         | test copy of human.inc,            | a sourceless blast of 0.00005 to       |
+|                                    | "shrapnel_ring", last else         | 0.00005125 on a man: no sphere code    |
+| robz_shrapnel_ring_code_above_band | test copy of human.inc,            | a sourceless blast of 0.00009625 to    |
+|                                    | "shrapnel_ring", first band        | 0.0001 on a man: taken as chance 0.90  |
+
+The existing robz_shrapnel_ring_with_source also covers plan 2: it prints if a sphere reaches a man carrying the
+shrapnel round as its source (then nobody rolls).
+
+Test prints (ROBZ-TEST, not alerts; they change nothing; to be cut for the main mod):
+robz_shrapnel2_probe_spawn (every probe, one per 50 ms of shell flight), robz_shrapnel2_probe_landed and
+robz_shrapnel2_probe_contact (an armed probe met the ground or a solid thing: a burst follows),
+robz_shrapnel2_probe_unarmed (a probe younger than 0.1 s met something: no burst), robz_shrapnel2_pointer_spawn
+(the pointer's own script ran), robz_shrapnel2_ball_kill (a man lost his roll, with the chance).
+
+2026-11-30, blast test range only, shrapnel plan 2, third build (owner: "Deploy the sharpnel test with the 122
+and 76 indirect and direct"; probe script text in build/shrapnel_lib.js, used by build/shrapnel_v2.js and
+build/shrapnel_v3.js). The probe scripts of robz_shrapnel2.inc (probes 76, lob) and robz_shrapnel3.inc (probes
+76i, 122i, 122d, 105) changed: the burst handler is now {on grounded on} (was {on ground_hit}, raised only over
+2.5 m/s into the ground), and each probe has {on "delete"}, the effect the tail life timer calls. One new alert:
+
+| alert                              | where                              | it means                               |
+|------------------------------------|------------------------------------|----------------------------------------|
+| robz_shrapnel2_probe_second_burst  | robz_shrapnel2.inc and             | a probe that already burst met the     |
+|                                    | robz_shrapnel3.inc, on grounded on | ground or a solid thing again (its     |
+|                                    | and on contact of every probe      | delete did not take); no second burst, |
+|                                    |                                    | the script deletes it                  |
+| robz_shrapnel2_probe_not_deleted   | as before, now also in             | as before; with {on "delete"} in place |
+|                                    | robz_shrapnel3.inc                 | it should no longer print              |
+
+New test print (ROBZ-TEST, not an alert): robz_shrapnel2_probe_expired, in {on "delete"} of every probe: a
+probe reached its life without landing (one per 50 ms of shell flight, as the spawn print). The print
+robz_ring_kill_row now also covers the lanes of shrapnel_v3 (men tagged rb_s3_men, rows rb_s3_<case>_rNN):
+"ball kill on the <case> shrapnel lane, row NN, D m from the gun". Changes nothing. Take it out with the lanes.
+
+## Blast knock down v1, test range only (2026-12-03, build/knockdown_v1.js, human.inc)
+
+| alert                              | where                              | means                                  |
+|------------------------------------|------------------------------------|----------------------------------------|
+| robz_kd_no_band                    | human.inc, on robz_kd_band         | a spared man in the knock down band    |
+|                                    |                                    | matched no energy band                 |
+| robz_kd_not_down                   | human.inc, on robz_kd_do           | 0.1 s after the knock down call the    |
+|                                    |                                    | man is alive, not down, not in water   |
+| robz_kd_heavy_down                 | human.inc, on robz_kd_heavy        | the heavy roll found the man dead or   |
+|                                    |                                    | already down                           |
+| robz_kd_low_stale                  | human.inc, define robz_kd_health   | the low health tag was left over when  |
+|                                    |                                    | a new health probe began               |
+
+Test prints (ROBZ-TEST, not alerts): robz_knockdown (each knock down: universal band and x, or heavy band,
+chance, first or second roll); robz_kd_lowhp (the health probe found 40 HP or less).
+
+## Blast knock down v2: small rounds (test range, build/knockdown_v2.js, 2026-12-03)
+
+| alert                              | where                              | means                                  |
+|------------------------------------|------------------------------------|----------------------------------------|
+| robz_kd_mark_late                  | human.inc, on robz_kd_mark         | the small round marker reached a man   |
+|                                    |                                    | after his ladder event of the same     |
+|                                    |                                    | burst, so his roll ran without it      |
+
+Test print (ROBZ-TEST, not an alert): robz_kd_small (a man spared by a 20 to 57 mm round got no knock down roll).
+
+## Blast knock down v3: pressure rule with posture (test range, build/knockdown_v3.js, 2026-12-03)
+
+| alert                              | where                              | means                                  |
+|------------------------------------|------------------------------------|----------------------------------------|
+| robz_kd_heavy_stale                | human.inc, on robz_kd_heavy        | the dropped heavy far band was called  |
+|                                    |                                    | (tag robz_kd_far was set)              |
+
+v3 drops the second low health roll; robz_kd_no_band and robz_kd_heavy_down may no longer be reachable.
+Test print robz_knockdown now names the class: running, injured, standing, lying or other.
+
+Removed 2026-12-03 with the v2 markers (owner: "remove them"): alert robz_kd_mark_late, print robz_kd_small.
+
+## Damage script audit (main mod, set/interaction_entity, 2026-12-03)
+
+| alert                                   | where                                   | means                          |
+|-----------------------------------------|-----------------------------------------|--------------------------------|
+| robz_vertical_drive_no_part             | tank.inc, damage_process_pierce turret  | the roll found no              |
+|                                         | roll                                    | vertical_drive part to destroy |
+| robz_gun_breech_vertical_drive_missing  | tank/general_scripts_defines.inc,       | the breech fire roll found no  |
+|                                         | gun_breech_fire                         | vertical_drive part to break   |
+
+Known: in multiplayer the vertical_drive part may not exist; then the first alert prints on every such roll.
+
+## Damage script fixes, wave 22 (main mod, set/interaction_entity, 2026-12-03)
+
+| alert                          | where                                     | means                              |
+|--------------------------------|-------------------------------------------|------------------------------------|
+| robz_human_two_bullet_classes  | human.inc, process bullet hit, body       | a hmgun round carries a second     |
+|                                |                                           | class tag                          |
+| robz_dead_tag_returned         | human.inc link_weapon; generic.inc        | a weapon or round carries a tag    |
+|                                | bullet_hit and pierce; dummy.inc big part | removed as dead (bolt_r280 etc.)   |
+| robz_shield_part_unlisted      | tank/general_scripts_defines.inc, break   | shieldl11 or shieldr11 broke, not  |
+|                                |                                           | in the cut_shield_part list        |
+| robz_mantlet1_tagged_body      | tank.inc, bullet hit spall gate           | a mantlet1 volume is also tagged   |
+|                                |                                           | body                               |
+| robz_stand_link_twice          | cannon.inc, bullet_hit and do_armor_break | link1 torn a second time after a   |
+|                                |                                           | leg (run-time tag stand_link_torn) |

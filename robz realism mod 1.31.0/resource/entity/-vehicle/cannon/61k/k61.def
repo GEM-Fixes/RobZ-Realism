@@ -4,6 +4,10 @@
 	{Extension "61k.mdl"}
 	{PatherID "cannon.large"}
 	("armor_medium")
+	{armor	; 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right"): per-part figures, Gates of Hell 37mm_61k.def (real mm), no shield
+		{setting "gun" {thickness 20}}	; 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right"): barrel 20 [G] 37mm_61k.def ("gun" thickness 20); was 7
+		{setting "wheel" {thickness 0.5}}	; 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right"): tyres 0.5 [G] vehicle.ext wheel macro thickness 0.5; was 14 (class figure against rifle bullets)
+	}
 	{tag "full_auto_mode"}
 
 	{placer
@@ -22,19 +26,19 @@
 		{component "body"}
 	}
 	{Volume "turret"
-		{thickness 10}
+		;{thickness 10}	; 2026-12-03 ("get all the entities done"): leftover own 10 hidden by the area turret 7 that the sheet reads; kept by 85.1 "use actual"; was own 10
 	}
 	{Volume "gun"
-		{thickness 10}
+		;{thickness 10}	; 2026-12-03 ("get all the entities done"): leftover own 10 hidden by the area gun 20 [G] 37mm_61k.def that the sheet reads; the [G] figure stands; was own 10
 	}
 	; --- end Godny hitbox armor ---
 	;	{volume "shield_front"
 	;		{thickness 15}
 	;	}
-	("wheel" args "wheelright1")
-	("wheel" args "wheelright2")
-	("wheel" args "wheelleft1")
-	("wheel" args "wheelleft2")
+	("wheel" args "wheelr1")	; 2026-12-03 ("get all the entities done"): name fix, the model has the volume wheelr1 (this line said wheelright1, which the model does not have); was wheelright1
+	("wheel" args "wheelr2")	; 2026-12-03 ("get all the entities done"): name fix, the model has the volume wheelr2 (this line said wheelright2, which the model does not have); was wheelright2
+	("wheel" args "wheell1")	; 2026-12-03 ("get all the entities done"): name fix, the model has the volume wheell1 (this line said wheelleft1, which the model does not have); was wheelleft1
+	("wheel" args "wheell2")	; 2026-12-03 ("get all the entities done"): name fix, the model has the volume wheell2 (this line said wheelleft2, which the model does not have); was wheelleft2
 
 	("crew_wheeled_gun")
 	{boarder

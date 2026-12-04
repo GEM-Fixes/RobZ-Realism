@@ -11,22 +11,49 @@
 	("vol_sticky_grenade_target" name(sticky))
 	{component "sticky_body"}
 
-	("vol_body_plate_lower" name(body1) mm(10))
-	("vol_body_plate_lower" name(body2) mm(10))
-	("vol_body_plate_lower" name(body3) mm(15))
-	("vol_body_plate_lower" name(body4) mm(15))
-	("vol_body_plate_lower" name(body5) mm(15))
-	("vol_body_plate_lower" name(body6) mm(15))
+	("vol_body_plate_lower" name(body1) mm(6.35))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): scuttle between engine and cab: 1/4 inch plate 6.35 [G] m5_halftrack.ext body 6.4; was ("vol_body_plate_lower" name(body1) mm(10))
+	{volume "body1"	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own plates for every slot (one block per plate, merged with the macro volume above)
+		{thickness 6.35	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): 1/4 inch plate 6.35 [G] m5_halftrack.ext body 6.4; base
+			{front	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the engine volume; was read not drawn (armorview finds no model for this def)
+			{rear	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the cab; was read not drawn (armorview finds no model for this def)
+			{left	6.35}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): 1/4 inch plate 6.35 [G] m5_halftrack.ext body 6.4; was read not drawn (armorview finds no model for this def)
+			{right	6.35}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): 1/4 inch plate 6.35 [G] m5_halftrack.ext body 6.4; was read not drawn (armorview finds no model for this def)
+			{top	6.35}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): 1/4 inch plate 6.35 [G] m5_halftrack.ext body 6.4; was read not drawn (armorview finds no model for this def)
+			{bottom	6.35}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): 1/4 inch plate 6.35 [G] m5_halftrack.ext body 6.4; was read not drawn (armorview finds no model for this def)
+		}
+	}
+	("vol_body_plate_lower" name(body2) mm(6.35))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): cab: 1/4 inch plate 6.35 [G] m5_halftrack.ext body 6.4; was ("vol_body_plate_lower" name(body2) mm(10))
+	{volume "body2"	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own plates for every slot (one block per plate, merged with the macro volume above)
+		{thickness 6.35	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): 1/4 inch plate 6.35 [G] m5_halftrack.ext body 6.4; base
+			{front	12.7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): windscreen armour 12.7 [G] m5_halftrack.ext armor1 (slot also holds the inner joint below it); was read not drawn (armorview finds no model for this def)
+			{rear	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, cab opens into the rear compartment; was read not drawn (armorview finds no model for this def)
+			{left	6.35}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): 1/4 inch plate 6.35 [G] m5_halftrack.ext body 6.4; was read not drawn (armorview finds no model for this def)
+			{right	6.35}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): 1/4 inch plate 6.35 [G] m5_halftrack.ext body 6.4; was read not drawn (armorview finds no model for this def)
+			{top	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): open cab top (owner rule: open tops 0.1); was read not drawn (armorview finds no model for this def)
+			{bottom	6.35}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): 1/4 inch plate 6.35 [G] m5_halftrack.ext body 6.4; was read not drawn (armorview finds no model for this def)
+		}
+	}
+	("vol_body_plate_lower" name(body3) mm(6.35))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): left wall of the rear compartment: 1/4 inch plate 6.35 [G] m5_halftrack.ext body 6.4; was ("vol_body_plate_lower" name(body3) mm(15))
+	("vol_body_plate_lower" name(body4) mm(6.35))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): rear door wall: 1/4 inch plate 6.35 [G] m5_halftrack.ext body 6.4; was ("vol_body_plate_lower" name(body4) mm(15))
+	("vol_body_plate_lower" name(body5) mm(6.35))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): right wall of the rear compartment: 1/4 inch plate 6.35 [G] m5_halftrack.ext body 6.4; was ("vol_body_plate_lower" name(body5) mm(15))
+	("vol_body_plate_lower" name(body6) mm(6.35))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): rear compartment floor: 1/4 inch plate 6.35 [G] m5_halftrack.ext body 6.4; was ("vol_body_plate_lower" name(body6) mm(15))
 	{volume "roll"
 		{thickness 15}
 	}
-	("vol_body_plate_lower" name(body7) mm(15))
+	("vol_body_plate_lower" name(body7) mm(6.35))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): lower rear body under the floor: 1/4 inch plate 6.35 [G] m5_halftrack.ext body 6.4; was ("vol_body_plate_lower" name(body7) mm(15))
 	{volume "engine"
-		{thickness 10}
+		{thickness 6.35	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): bonnet 6.35 [G] m5_halftrack.ext engine 6.4; base; was one-line {thickness 10}
+			{front	12.7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): radiator armour 12.7 [G] m5_halftrack.ext armor1; was own 10, read not drawn (armorview finds no model for this def)
+			{rear	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the scuttle; was own 10, read not drawn (armorview finds no model for this def)
+			{left	6.35}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): bonnet 6.35 [G] m5_halftrack.ext engine 6.4; was own 10, read not drawn (armorview finds no model for this def)
+			{right	6.35}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): bonnet 6.35 [G] m5_halftrack.ext engine 6.4; was own 10, read not drawn (armorview finds no model for this def)
+			{top	6.35}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): bonnet 6.35 [G] m5_halftrack.ext engine 6.4; was own 10, read not drawn (armorview finds no model for this def)
+			{bottom	6.35}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): bonnet 6.35 [G] m5_halftrack.ext engine 6.4; was own 10, read not drawn (armorview finds no model for this def)
+		}
 	}
-	{Volume "fuel"
-		{thickness 1}
-	}
+	;{Volume "fuel"	; 2026-12-03 (owner: "get all the entities done"): dead line, its model has no volume fuel; kept as a comment, was live
+		;{thickness 1}
+	;}
 
 	("armor_light_btr" args 1.0)
 

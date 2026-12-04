@@ -174,7 +174,7 @@
 	;   branch only (damage_process_pierce); "-turret" drops a turret tag if one is set; was: counted as turret (BALANCE.md 0zq)
 	{volume "mantlet" {tags "-turret mantlet_gun"}}
 	{volume "engine"
-		{thickness 10}
+		;{thickness 10}	; 2026-12-03 (owner: "get all the entities done, dont stop"): hidden: the class area reads front 10, top 20, left 50, right 50, rear 30, bottom 20 on every side (area wins over the own slot, eGameEntityArmor.cpp:135), so this own value was read by nothing; was {thickness 10} on engine, read values unchanged
 	}
 	{volume "detail3"
 		{component "detail7"}

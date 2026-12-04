@@ -1,0 +1,30 @@
+; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then").
+; Copied from the base game (same virtual path) on 2026-12-03 so that this mod copy overrides the base wreck def.
+; Why: after the armour split the living t90_75m reads its plate figures on its own volumes and its class area
+; sides are 0, so the base wreck (no own thickness lines) read 0 or low there after death. The volumes below
+; take the figures the living def reads now (wave22 wrecks3). Only this .def is copied; model files stay in the base game.
+{game_entity
+	{Extension "t90_75m_xx.mdl"}
+	{Volume "body"
+	}
+	{Volume "gun_rot"
+		{thickness 7	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): wreck takes what the living t90_75m reads now (geometry differs, slots agree); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{Volume "gun"
+		{thickness 30	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): wreck takes what the living t90_75m reads now (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{Volume "mount"
+	}
+	{Volume "standl"
+	}
+	{Volume "standr"
+	}
+	{Volume "turret"
+	}
+	{Volume "wheell"
+	}
+	{Volume "wheelr"
+	}
+}

@@ -1,0 +1,21 @@
+; shrapnel2_probe_105.def: TEST ONLY probe of the Type 91 105 mm shrapnel in direct mode (block "shrapnel" of 105mm_type91_2). Shrapnel plan 2 (shrapnel_v3 2026-11-30, owner: "Deploy the sharpnel test with the 122 and 76 indirect and direct").
+; Invisible, small, simulated. Emitted by shrapnel2_tail_105; its script {"shrapnel2_probe_105"} in
+; set/interaction_entity/robz_shrapnel3.inc fires the ball cone where it lands. Form: canister_carrier_76.def.
+{game_entity
+	{extension "/properties/piece.ext"}	; basis bone only, no mesh
+	{simulation {able 1} {state 1}}
+	{constrain none}
+	{obstacleID "nothing"}
+	{collider "stuff"}	; meets walls, sandbags, trees, guns, vehicles; passes men
+	{simulatorId "grenade"}	; swept contacts
+	{volume "body"
+		{sphere 0.1}
+		{able clear {contact 1} {contact_ground 1}}
+		{bone "basis"}
+		{material "dummy"}
+	}
+	{body
+		{proper body}
+		{permit body}
+	}
+}

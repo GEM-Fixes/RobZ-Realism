@@ -6,13 +6,13 @@
 	{TexMods
 		{"ambush" "1"}
 	}
-	("vol_body_plate_lower" name(body1) mm(11))
-	("vol_body_plate_lower" name(body2) mm(11))
+	("vol_body_part_lower" name(body1))	; 2026-12-03 ("get all the entities done, dont stop"): setup fault d, was ("vol_body_plate_lower" name(body1) mm(11)): own 11 hidden by the body area 10 and never read; no source for either, the area 10 stays
+	("vol_body_part_lower" name(body2))	; 2026-12-03 ("get all the entities done, dont stop"): setup fault d, was ("vol_body_plate_lower" name(body2) mm(11)): own 11 hidden by the body area 10 and never read; no source for either, the area 10 stays
 	{Volume "turret"
-		{thickness 11}
+		; {thickness 11}	; 2026-12-03 ("get all the entities done, dont stop"): setup fault d, own 11 was hidden by the turret area 7 and never read; the area figure stays (the turret volume is the gun shield; [H1] quartermastersection Type 41 shield 3 mm, far from 7 and one source only: kept, listed for the owner)
 	}
 	{Volume "gun"
-		{thickness 13}
+		; {thickness 13}	; 2026-12-03 ("get all the entities done, dont stop"): setup fault d, own 13 was hidden by the gun area 7 and never read; the area figure stays (no source for the barrel; kept)
 	}
 
 	("armor_medium")

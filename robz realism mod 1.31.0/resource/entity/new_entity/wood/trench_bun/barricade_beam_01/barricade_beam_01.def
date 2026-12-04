@@ -1,10 +1,11 @@
 (include "/properties/robz/volumes.inc")
 {game_entity
 	(include "/properties/construction.inc")
-	("armor_light" args 0.5)
+	; ("armor_light" args 0.5)
+	;   2026-12-03 owner "get all the entities done, dont stop", bunkers and fortifications "included": dead first class call, the later class call sets the same body and roof areas again and wins (eAreas::Read merges areas by name)
 	{Extension "barricade_beam_01.mdl"}
 	{props "construction" "parts" "wood" "no_destroyed_stamp" "disable_area" "small" "burning"}
-	("armor_heavy" args 0.8)
+	("armor_heavy" args 0.8)	; 2026-12-03 kept (owner "get all the entities done, dont stop"): no Gates of Hell class for a log barricade, its log_barrier has none and a flat volume thickness 40; listed for the owner
 	{obstacleID "small_building"}
-	("vol_body_visible" name(body) mm(50))
+	("vol_body_visible" name(body) mm(50))	; 2026-12-03 thickness not read: body area uses ray_cast_thickness (owner "get all the entities done, dont stop")
 }

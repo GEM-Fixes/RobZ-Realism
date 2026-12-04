@@ -95,24 +95,27 @@
 		}
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living toldi1_rocket.mdl volume "body1" replaces the wreck volume of that name
 {Volume "body1"
 	{Polyhedron "body1.vol"}
 	{Bone "body"}
 	{Position -6.77724	-0.0412488	5.69643}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living toldi1_rocket.mdl volume "body2" replaces the wreck volume of that name
 {Volume "body2"
 	{Polyhedron "body2.vol"}
 	{Bone "body"}
 	{Position 0.215663	0.00227639	-3.12734}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living toldi1_rocket.mdl volume "mantlet" replaces the wreck volume of that name; .vol mantlet.vol copied as mantlet_live.vol
 {Volume "mantlet"
-	{Polyhedron "mantlet.vol"}
-	{Bone "turret"}
+	{Polyhedron "mantlet_live.vol"}
+	{Bone "mantlet"}
 	{Matrix34
+		0	0	-1
 		0	-1	0
-		0	0	1
 		-1	0	0
-		16.9954	1.57389	4.12639
+		1.1406	0.0500641	-0.0181892
 	}
 }
 {Volume "part1"
@@ -175,8 +178,27 @@
 	{Bone "body"}
 	{Position 0.987442	-17.9685	-4.24003}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living toldi1_rocket.mdl volume "turret" replaces the wreck volume of that name; .vol turret.vol copied as turret_live.vol
 {Volume "turret"
-	{Polyhedron "turret.vol"}
+	{Polyhedron "turret_live.vol"}
 	{Bone "turret"}
-	{Position -5.75827	0	3.53522}
+	{Position -5.75827	0	3.53521}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living toldi1_rocket.mdl volume "crew" added
+{Volume "crew"
+	{Box 13.5577 17.8318 21.5335}
+	{Bone "body"}
+	{Position 5.2817	-0.0790975	1.90866}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living toldi1_rocket.mdl volume "inventory" added
+{Volume "inventory"
+	{Box 13.5577 23.1582 12.5927}
+	{Bone "body"}
+	{Position -9.06856	-0.0790975	-2.56175}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living toldi1_rocket.mdl volume "ram" added
+{Volume "ram"
+	{Polyhedron "ram.vol"}
+	{Bone "body"}
+	{Position 0.119819	-0.032187	-17.2173}
 }

@@ -1,0 +1,167 @@
+;Exported by: ubrashaev
+;Date:        Fri Oct 10 18:04:42 2008
+;File:        D:\-Projects1_5-\-work-\3d\-Model-\japan\exporter_Type 90_75m_xx.max
+{Skeleton
+	{bone revolute "basis"
+		{Orientation
+			1	0	0
+			0	-1	0
+			0	0	1
+		}
+		{bone "body"
+			{parameters "ID=body;"}
+			{Position 7.0233	0.253743	7.7322}
+			{VolumeView "body.ply"}
+			{bone "part1"
+				{parameters "ID=body;"}
+				{Position 0.244678	-12.9907	3.85131}
+				{VolumeView "part1.ply"}
+			}
+			{bone "part2"
+				{parameters "ID=body;"}
+				{Position 0.0897112	13.1716	3.93771}
+				{VolumeView "part2.ply"}
+			}
+			{bone revolute "part3"
+				{Position -25.7103	15.7274	-3.22426}
+				{VolumeView "part3.ply"}
+			}
+			{bone revolute "part4"
+				{Position -25.7103	-15.8232	-3.22426}
+				{VolumeView "part4.ply"}
+			}
+			{bone revolute "turret"
+				{parameters "ID=turret;"}
+				{Position -2.91623	-0.234628	9.88007}
+				{VolumeView "turret.ply"}
+				{bone revolute "gun_rot"
+					{parameters "ID=gun;"}
+					{Matrix34
+						1	0	0
+						0	1	0
+						0	0	1
+						0.45155	0.0784806	-2.47884
+					}
+					{VolumeView "gun_rot.ply"}
+					{bone "gun"
+						{parameters "ID=gun;"}
+						{Matrix34
+							1	0	0
+							0	1	0
+							0	0	1
+							20.4663	0.193932	0.781137
+						}
+						{VolumeView "gun.ply"}
+					}
+				}
+			}
+			{bone "pivot_front"
+				{parameters "ID=body;"}
+				{Position 0	0	0}
+				{VolumeView "pivot_front.ply"}
+			}
+		}
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living t90_75m.mdl volume "body" replaces the wreck volume of that name
+{Volume "body"
+	{Box 22.0 3.25017 5.55015}
+	{Bone "body"}
+	{Matrix34
+		0	-1	0
+		0	0	1
+		-1	0	0
+		1.062	0.0	-0.0248657
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living t90_75m.mdl volume "gun_rot" replaces the wreck volume of that name
+{Volume "gun_rot"
+	{Box 42.0 3.0 5.0}
+	{Bone "gun_rot"}
+	{Position -3.20705	-1.931541	0.0749807}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living t90_75m.mdl volume "gun" replaces the wreck volume of that name
+{Volume "gun"
+	{Cylinder 1.50464 56.7}
+	{Bone "gun"}
+	{Matrix34
+		0	-1	0
+		0	0	1
+		-1	0	0
+		-2.71839	-0.0803876	0.0558001
+	}
+}
+{Volume "part1"
+	{Box 11.9164 4.24918 8.70292}
+	{Bone "part1"}
+	{Matrix34
+		0.962081	0.272762	0
+		-0.272762	0.962081	0
+		0	0	1
+		0	0	0
+	}
+}
+{Volume "part2"
+	{Box 11.3162 4.23095 8.87572}
+	{Bone "part2"}
+	{Matrix34
+		0.864788	-0.228895	-0.446933
+		0.255872	0.966711	0
+		0.432054	-0.114358	0.894568
+		0	0	0
+	}
+}
+{Volume "part3"
+	{Polyhedron "part3.vol"}
+	{Bone "part3"}
+	{Position -0.467649	-0.127125	0.198169}
+}
+{Volume "part4"
+	{Polyhedron "part4.vol"}
+	{Bone "part4"}
+	{Position 0.124643	0.444225	0.426312}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living t90_75m.mdl volume "turret" replaces the wreck volume of that name
+{Volume "turret"
+	{Box 6.0 8.0 8.0}
+	{Bone "turret"}
+	{Matrix34
+		0.881819	0	0.471588
+		-0.47159	0	0.881818
+		0	-1	0
+		-2.5	0.0	-2.0
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living t90_75m.mdl volume "mount" added
+{Volume "mount"
+	{Box 22.5229 3.98634 5.1588}
+	{Bone "body"}
+	{Matrix34
+		0	-1	0
+		0	0	1
+		-1	0	0
+		1.95468	-0.220331	0.978616
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living t90_75m.mdl volume "shield" added
+{Volume "shield"
+	{Box 2.0 19.0 24.0}
+	{Bone "turret"}
+	{Matrix34
+		0.881819	0	0.471588
+		-0.47159	0	0.881818
+		0	-1	0
+		0.8	0.0	1.0
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living t90_75m.mdl volume "turret_repair" added
+{Volume "turret_repair"
+	{Box 8.0 8.0 20.0}
+	{Bone "turret"}
+	{Matrix34
+		0.881819	0	0.471588
+		-0.47159	0	0.881818
+		0	-1	0
+		-3.5	0.0	-2.0
+	}
+}

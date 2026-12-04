@@ -1,0 +1,72 @@
+; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then").
+; Copied from the base game (same virtual path) on 2026-12-03 so that this mod copy overrides the base wreck def.
+; Why: after the armour split the living sdkfz251_1_stuka reads its plate figures on its own volumes and its class area
+; sides are 0, so the base wreck (no own thickness lines) read 0 or low there after death. The volumes below
+; take the figures the living def reads now (wave22 wrecks3). Only this .def is copied; model files stay in the base game.
+{game_entity
+	{Extension "sdkfz251_1_stuka_xx.mdl"}
+	{Volume "body1"
+		{thickness 8	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): wreck takes what the living sdkfz251_1_stuka reads now (geometry differs, slots agree; front kept: living 0.1 is an inner face there but this wreck face is outer (40 pct covered); top kept: living 0.1 is an inner face there but this wreck face is outer (0 pct covered)); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{front 0}	; was 0
+			{top 0}	; was 0
+		}
+	}
+	{Volume "body2"
+		{thickness 8	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): wreck takes what the living sdkfz251_1_stuka reads now (geometry differs, slots agree; top 0.1 as the living face (open or no-plate face there, top 0 pct covered); bottom 0.1 inner on the wreck model too, 100 pct covered by body6+body5); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{front 10}	; was 0
+			{top 0.1}	; was 0
+			{bottom 0.1}	; was 0
+		}
+	}
+	{Volume "body3"
+		{thickness 0	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): wreck takes what the living sdkfz251_1_stuka reads now (geometry differs, slots agree; front kept: living 0.1 is an inner face there but this wreck face is outer (14 pct covered); rear kept: living 0.1 is an inner face there but this wreck face is outer (0 pct covered); bottom kept: living 0.1 is an inner face there but this wreck face is outer (93 pct covered)); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{top 10}	; was 0
+			{left 8}	; was 0
+			{right 8}	; was 0
+		}
+	}
+	{Volume "body4"
+		{thickness 0	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): wreck takes what the living sdkfz251_1_stuka reads now (geometry differs, mapped by face direction [I]; top kept: living 0.1 is an inner face there but this wreck face is outer (0 pct covered); left kept: living 0.1 is an inner face there but this wreck face is outer (0 pct covered); right kept: living 0.1 is an inner face there but this wreck face is outer (0 pct covered); rear kept: living 0.1 is an inner face there but this wreck face is outer (0 pct covered)); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{front 14.5}	; was 0
+			{bottom 8}	; was 0
+		}
+	}
+	{Volume "body5"
+		{thickness 4	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): wreck takes what the living sdkfz251_1_stuka reads now (geometry differs, slots agree, living volume body); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{Volume "body6"
+		{thickness 4	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): wreck takes what the living sdkfz251_1_stuka reads now (geometry differs, slots agree, living volume body); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{Volume "engine1"
+		{thickness 10	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): wreck takes what the living sdkfz251_1_stuka reads now (geometry differs, slots agree, living volume engine); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{Volume "engine2"
+		{thickness 10	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): wreck takes what the living sdkfz251_1_stuka reads now (geometry differs, slots agree, living volume engine); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{Volume "part1"
+	}
+	{Volume "part2"
+	}
+	{Volume "part3"
+	}
+	{Volume "part4"
+	}
+	{Volume "part5"
+	}
+	{Volume "trackleft"
+		{thickness 20	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): wreck takes what the living sdkfz251_1_stuka reads now (geometry differs, slots agree); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{Volume "trackright"
+		{thickness 20	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): wreck takes what the living sdkfz251_1_stuka reads now (geometry differs, slots agree); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{Volume "wheelleft1"
+	}
+	{Volume "wheelright1"
+	}
+}

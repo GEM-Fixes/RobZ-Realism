@@ -279,13 +279,15 @@
 		}
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living pak44.mdl volume "body2" replaces the wreck volume of that name; .vol body2.vol copied as body2_live.vol
 {Volume "body2"
-	{Polyhedron "body2.vol"}
+	{Polyhedron "body2_live.vol"}
 	{Bone "body"}
 	{Position 3.90117	-13.428	-5.85843}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living pak44.mdl volume "body" replaces the wreck volume of that name; .vol body.vol copied as body_live.vol
 {Volume "body"
-	{Polyhedron "body.vol"}
+	{Polyhedron "body_live.vol"}
 	{Bone "body"}
 	{Matrix34
 		1	0	0
@@ -294,24 +296,26 @@
 		-0.558004	3.43771	1.05111
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living pak44.mdl volume "gun_rot" replaces the wreck volume of that name
 {Volume "gun_rot"
 	{Box 43.3 5.4 8.3}
 	{Bone "gun_rot"}
 	{Matrix34
-		0.999999	0.00121259	0
-		-0.00121257	0.999992	-0.00394295
-		-1.05035e-005	0.00394297	0.999992
-		12.8617	-1.14055	-0.0457125
+		0.999999	0.0012126	0
+		-0.00121256	0.999992	-0.00394295
+		-1.05032e-005	0.00394295	0.999992
+		12.8617	-1.14055	-0.0457129
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living pak44.mdl volume "gun" replaces the wreck volume of that name; .vol gun.vol copied as gun_live.vol
 {Volume "gun"
-	{Polyhedron "gun.vol"}
+	{Polyhedron "gun_live.vol"}
 	{Bone "gun"}
 	{Matrix34
-		-1	0	-2.01915e-005
+		-1	0	-2.01909e-005
 		0	0.999999	0.00121203
-		2.01901e-005	0.00121203	-0.999999
-		-0.0742247	-0.0838127	-7.82122
+		2.01905e-005	0.00121203	-0.999999
+		-0.0742247	-0.0838108	-7.82122
 	}
 }
 {Volume "part1"
@@ -359,26 +363,29 @@
 		0.0950127	0.0561768	-1.27595
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living pak44.mdl volume "pivot_back" replaces the wreck volume of that name
 {Volume "pivot_back"
 	{Box 3.5 8 28}
 	{Bone "pivot_back"}
 	{Matrix34
 		0.999866	0.0163899	0
-		-0.0163904	0.999866	0
+		-0.0163903	0.999866	0
 		0	0	1
-		-0.057849	-0.0813794	0.0836859
+		-0.0578492	-0.0813764	0.0836859
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living pak44.mdl volume "pivot_front" replaces the wreck volume of that name
 {Volume "pivot_front"
 	{Box 3.5 8 28}
 	{Bone "pivot_front"}
 	{Matrix34
-		-1	0.00041466	0
-		0.000414692	1	0
+		-1	0.000414557	0
+		0.000414881	1	0
 		0	0	1
-		0.252801	-0.0165648	0.0206032
+		0.252801	-0.0165656	0.0206032
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living pak44.mdl volume "standl" replaces the wreck volume of that name
 {Volume "standl"
 	{Box 7 35 4}
 	{Bone "standl"}
@@ -386,17 +393,18 @@
 		1	0	0
 		0	-1	0
 		0	0	1
-		-0.0244892	-11.2988	-0.237462
+		-0.0244891	-11.2988	-0.237463
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living pak44.mdl volume "turret2" replaces the wreck volume of that name; .vol turret2.vol copied as turret2_live.vol
 {Volume "turret2"
-	{Polyhedron "turret2.vol"}
+	{Polyhedron "turret2_live.vol"}
 	{Bone "turret"}
 	{Matrix34
 		1	0	0
 		0	0	1
 		0	-1	0
-		-1.04785	7.67177	3.37674
+		-1.04785	7.67178	3.37674
 	}
 }
 {Volume "wheell1"
@@ -417,5 +425,16 @@
 		-0.0152566	-0.999884	-4.04418e-005
 		-6.21231e-005	-3.94843e-005	1
 		-0.00530951	-0.0395672	2.82118
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living pak44.mdl volume "turret1" added
+{Volume "turret1"
+	{Polyhedron "turret1.vol"}
+	{Bone "turret"}
+	{Matrix34
+		0.823144	0	-0.567832
+		0	1	0
+		0.567832	0	0.823144
+		5.72213	-0.139769	13.9329
 	}
 }

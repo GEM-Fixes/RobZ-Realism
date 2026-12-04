@@ -16,7 +16,7 @@
 		{tags "body"}
 		{component "body"}
 		{thickness 15	;бока
-			{front	35}
+			;{front	35}	; 2026-12-03 (owner: "get all the entities done"): leftover own front of "body1", hidden by the body area front 20 ([G] t60.ext:18, see below); commented out, read values unchanged
 			; 2026-11-29 (owner: "5.5 rec", rear pass; "Assume goh is right"): hull rear 15, [G] Gates of Hell t60.ext:33-37 (engine1 rear 15, :37); was 25
 			{rear	15}
 			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): roof 13 now read (body top side 0), [G] Gates of Hell t60.ext:19; was 10 (body area)
@@ -30,7 +30,7 @@
 		{tags "body"}
 		{component "body"}
 		{thickness 15
-			{front	35}
+			;{front	35}	; 2026-12-03 (owner: "get all the entities done"): leftover own front of "body2", hidden by the body area front 20 ([G] t60.ext:26, see below); commented out, read values unchanged
 			{top	13}	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): driver plate roof, [G] Gates of Hell t60.ext:27; was 10 (body area)
 			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): inner face on the glacis (Godny 0.1,
 			;   Gates of Hell body2 bottom 5, t60.ext:28), kept at the 10 it read so no face loses armour; was 0.1 own, read 10
@@ -41,40 +41,40 @@
 		{component "turret"}
 		{tags "turret"}
 		{able {holed}}
-		{thickness 25
-			;	{front	25}
-			;	{rear	25}
-			{top	10}
-			{bottom	10}
-		}
+		;{thickness 25	; 2026-12-03 (owner: "get all the entities done"): leftover own line of "turret1", hidden on every slot by the turret area (reads 15 10 15 15 15 10); commented out, read values unchanged
+			;;	{front	25}
+			;;	{rear	25}
+			;{top	10}
+			;{bottom	10}
+		;}
 	}
 	{Volume "turret2"
 		{tags "turret"}
 		{component "turret"}
 		{able {holed}}
-		{thickness 25
-			{front	35}
-			{rear	0.1}	;стык turret1 и turret2
-			{top	10}
-			{bottom	10}
-		}
+		;{thickness 25	; 2026-12-03 (owner: "get all the entities done"): leftover own line of "turret2", hidden on every slot by the turret area (reads 15 10 15 15 15 10); commented out, read values unchanged
+			;{front	35}
+			;{rear	0.1}	;стык turret1 и turret2
+			;{top	10}
+			;{bottom	10}
+		;}
 	}
 	{volume "mantlet"
-		{thickness 35
-			;	{front	35}
-			{rear	10}	;орудие дает небольшую броню
-		}
+		;{thickness 35	; 2026-12-03 (owner: "get all the entities done"): leftover own line of "mantlet", hidden on every slot by the mantlet area (reads 20 20 20 20 20 20); commented out, read values unchanged
+			;;	{front	35}
+			;{rear	10}	;орудие дает небольшую броню
+		;}
 	}
 	("vol_turret_hole_only" name(hole_tur))
 	("vol_body_hole_only" name(hole_bod))
 	{volume "engine"
-		{thickness 10}
+		;{thickness 10}	; 2026-12-03 (owner: "get all the entities done"): leftover own line of "engine", hidden on every slot by the engine area (reads 30 10 15 15 25 10); commented out, read values unchanged
 	}
 	("vol_gun_part" name(gun1))
 	("vol_gun_part" name(gun2))
 	; --- end Godny hitbox armor ---
-	("vol_body_plate_lower" name(body3) mm(15))
-	("vol_body_plate_lower" name(body4) mm(15))
+	;("vol_body_plate_lower" name(body3) mm(15))	; 2026-12-03 (owner: "get all the entities done"): dead line, the model (t60.mdl) has no volume "body3"; commented out, was active
+	;("vol_body_plate_lower" name(body4) mm(15))	; 2026-12-03 (owner: "get all the entities done"): dead line, the model (t60.mdl) has no volume "body4"; commented out, was active
 	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): body top side 0 so the roof (13) and
 	;   the belly (10) read their own slots, [G] Gates of Hell t60.ext:16-29; was 10. Front 20 (:18, driver plate :26), side 15 kept, rear 15 (below);
 	;   turret 15 / roof 10 (:47-59) and mantlet 20 (:61-67) as decided (owner Q4)

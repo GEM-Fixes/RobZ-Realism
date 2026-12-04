@@ -1,6 +1,8 @@
 (include "/properties/robz/volumes.inc")
 {entity
 	(include "/properties/armoredcar.ext")
+	{volume "turret1" {thickness 10}}	; 2026-12-03 (owner: "get all the entities done"; "Assume goh is right"): model volume read 0 with no figure; turret 10 [G] GoH sdkfz250a_9.ext turret1 10; was no line (read 0)
+	{volume "gun" {thickness 20}}	; 2026-12-03 (owner: "get all the entities done"; "Assume goh is right"): model volume read 0 with no figure; gun 20 [G] GoH sdkfz250a_9.ext gun thickness(20); was no line (read 0)
 	(include "/properties/selection/vehicle.inc" scale(1.0))
 	{props "vehicle" "armored_car" "tank" "turret" "zenite" "wheeled_8" "explosion_throw_crew"  "vision_cannon_medium" "muzzle_zenite" "switch_mgun"}
 	{targetSelector "tank"}
@@ -39,13 +41,18 @@
 		{tags "engine"}
 		{component "engine"}
 		{thickness 8
+			{top	6}	; 2026-11-30 armour split ("yes begin doing it"): engine deck, [G] sdkfz250a_9.ext:46; was 8
+			{rear	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner face against the hull body; was 8
 			{front	14.5}
 		}
 	}
 	{volume "turret"
 		{tags "turret"}
 		{component "turret"}
-		{thickness 8}
+		{thickness 10	; 2026-11-30 armour split ("yes begin doing it"): turret, [G] sdkfz250a_9.ext:54; was 8
+			{front	0.1}	; 2026-11-30 armour split ("yes begin doing it"): open top (mesh screens 0.5 in Gates of Hell); was 8
+			{top	0.1}	; 2026-11-30 armour split ("yes begin doing it"): turret floor on the hull roof (inner); was 8
+		}
 	}
 
 	("armor_light_btr" turret(8) body(14.5 8 8 8))

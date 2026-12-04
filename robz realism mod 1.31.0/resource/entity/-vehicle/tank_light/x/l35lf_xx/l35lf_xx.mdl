@@ -287,35 +287,23 @@
         }
     }
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living l35lf.mdl volume "body1" replaces the wreck volume of that name; .vol body1.vol copied as body1_live.vol
 {Volume "body1"
-    {Polyhedron "body1.vol"}
-    {Bone "body"}
-    {Matrix34
-        1.0000 0.0000 0.0000
-        0.0000 0.0000 -1.0000
-        0.0000 1.0000 0.0000
-        -0.4924 0.0051 -3.1626
-    }
+	{Polyhedron "body1_live.vol"}
+	{Bone "body"}
+	{Position -0.481963	0.0403267	-16.0279}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living l35lf.mdl volume "body2" replaces the wreck volume of that name; .vol body2.vol copied as body2_live.vol
 {Volume "body2"
-    {Polyhedron "body2.vol"}
-    {Bone "body"}
-    {Matrix34
-        1.0000 0.0000 0.0000
-        0.0000 0.0000 -1.0000
-        0.0000 1.0000 0.0000
-        0.0376 0.3151 -3.6426
-    }
+	{Polyhedron "body2_live.vol"}
+	{Bone "body"}
+	{Position -0.481963	0.0403267	-16.0279}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living l35lf.mdl volume "body3" replaces the wreck volume of that name; .vol body3.vol copied as body3_live.vol
 {Volume "body3"
-    {Polyhedron "body3.vol"}
-    {Bone "body"}
-    {Matrix34
-        1.0000 0.0000 0.0000
-        0.0000 0.0000 -1.0000
-        0.0000 1.0000 0.0000
-        -0.0124 0.1951 -3.4326
-    }
+	{Polyhedron "body3_live.vol"}
+	{Bone "body"}
+	{Position 7.68868	0.13604	-6.14795}
 }
 {Volume "body"
     {Polyhedron "body.vol"}
@@ -327,6 +315,7 @@
         -0.0424 -0.1549 -3.4326
     }
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living l35lf.mdl volume "engine" replaces the wreck volume of that name
 {Volume "engine"
     {Polyhedron "engine.vol"}
     {Bone "engine"}
@@ -337,6 +326,7 @@
         -23.2630 0.5425 -6.5810
     }
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living l35lf.mdl volume "mantlet1" replaces the wreck volume of that name
 {Volume "mantlet1"
     {Polyhedron "mantlet1.vol"}
     {Bone "gun_rot"}
@@ -347,6 +337,7 @@
         0.3084 0.1771 3.3631
     }
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living l35lf.mdl volume "mantlet" replaces the wreck volume of that name
 {Volume "mantlet"
     {Polyhedron "mantlet.vol"}
     {Bone "gun_rot"}
@@ -357,11 +348,13 @@
         0.0184 0.1471 3.5031
     }
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living l35lf.mdl volume "ram" replaces the wreck volume of that name
 {Volume "ram"
     {Polyhedron "ram.vol"}
     {Bone "body"}
     {Position -0.3000 -0.1562 -4.8352}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living l35lf.mdl volume "trackleft" replaces the wreck volume of that name
 {Volume "trackleft"
     {Box 62.6571 2.7265 14.3758}
     {Bone "wheelsl"}
@@ -372,13 +365,49 @@
         0.2080 10.3293 -8.9656
     }
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living l35lf.mdl volume "trackright" replaces the wreck volume of that name
 {Volume "trackright"
     {Box 62.6571 2.7265 14.3758}
     {Bone "wheelsr"}
     {Position 0.1979 -11.8184 -8.8655}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living l35lf.mdl volume "gun_rot1" replaces the wreck volume of that name
 {Volume "gun_rot1"
     {Box 7.6326 7.5310 2.5357}
     {Bone "gun_rot1"}
     {Position 2.4736 0.0000 2.2535}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living l35lf.mdl volume "body4" added; .vol body4.vol copied as body4_live.vol
+{Volume "body4"
+	{Polyhedron "body4_live.vol"}
+	{Bone "body"}
+	{Position -3.77849	0.0371665	-7.22158}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living l35lf.mdl volume "body5" added
+{Volume "body5"
+	{Polyhedron "body5.vol"}
+	{Bone "body"}
+	{Position -11.4071	0.0545033	-7.2302}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living l35lf.mdl volume "crew" added
+{Volume "crew"
+    {Box 8.9995 9.3495 8.3495}
+    {Bone "body"}
+    {Matrix34
+        1.0000 0.0000 0.0000
+        0.0000 0.0000 1.0000
+        0.0000 -1.0000 0.0000
+        -4.5922 0.5919 -1.2598
+    }
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living l35lf.mdl volume "inventory" added
+{Volume "inventory"
+    {Box 8.7495 4.4998 6.1497}
+    {Bone "body"}
+    {Matrix34
+        1.0000 0.0000 0.0000
+        0.0000 0.0000 1.0000
+        0.0000 -1.0000 0.0000
+        -3.3606 -2.9056 -9.5705
+    }
 }

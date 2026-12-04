@@ -4,7 +4,17 @@
 	{obstacleid "unbreakable" "construction" }
 	{props "wood" "shed" "delete_after_blast" "burning"}
 	{Extension "palatka_radio_tent.mdl"}
-	("vol_body_visible" name(body) mm(10))
-	("vol_body_visible" name(body_vol2) mm(10))
+	; armour 2026-12-03, owner "get all the entities done" (bunkers: "included"). Read before changing a figure:
+	; body* and roof* volumes here are ray cast (construction_generic.inc armor_construction, the same rule as
+	; Gates of Hell construction_generic.inc [G]): thickness = path through the volume x steelEquivalent of the
+	; material x 1000. Material here: wood 0.01, so 1 m reads 10 mm.
+	; The mm() / Thickness figures of body* volumes below are not read (left as they were).
+	; Modelled: 0.45-1.63 m = 4-16 mm.
+	; A tent on wood: the other tents use armor_fabric 0.2 own thickness. Owner to decide. Listed.
+	; 2026-12-03 owner 109.3 "fabric, also fabric seems too high?": now on armor_fabric like the other tents (was ray cast, wood 0.015 x 0.76-1.98 m = 11-30 mm)
+	("armor_fabric")
+	("armor_use_volume_thickness")
+	("vol_body_visible" name(body) mm(0.01))	; 2026-12-03 owner 109.3 "fabric, also fabric seems too high?": was 10 (not read); canvas of about 1 mm stops nothing; ray cast at fabric 0.001 would read the whole tent box (1.3-3.6 m of mostly air) as 1.3-3.6 mm, so a flat own 0.01 (least figure the mod uses, no zero: engine warns) [E]
+	("vol_body_visible" name(body_vol2) mm(0.01))	; 2026-12-03 owner 109.3 "fabric, also fabric seems too high?": was 10 (not read)
 	{lodclass "decor_small"}
 }

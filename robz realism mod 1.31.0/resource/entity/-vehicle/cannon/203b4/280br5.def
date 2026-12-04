@@ -3,10 +3,10 @@
 	(include "/properties/tank.ext")
 	{props "heavy" "-turret" "vision_cannon_maximum"  "muzzle_maximum_nodust" "gun_mode_change_art"}
 
-	("vol_body_plate_lower" name(body1) mm(30))
-	("vol_body_plate_lower" name(body) mm(30))
+	{volume "body1" {tags "body"} {component "body"}}	; 2026-12-03 ("get all the entities done"): leftover own 30 hidden by the area body 10 that the sheet reads; kept by 85.1 "use actual"; no source for 30; was own 30 (vol_body_plate_lower mm 30)
+	{volume "body" {tags "body"} {component "body"}}	; 2026-12-03 ("get all the entities done"): leftover own 30 hidden by the area body 10 that the sheet reads; kept by 85.1 "use actual"; no source for 30; was own 30 (vol_body_plate_lower mm 30)
 	{volume "gun"
-		{thickness 3}
+		;{thickness 3}	; 2026-12-03 ("get all the entities done"): leftover own 3 hidden by the area gun 30 [G] 280mm_br5.def that the sheet reads; the [G] figure stands; was own 3
 	}
 
 	{Volume "trackl"
@@ -17,6 +17,9 @@
 	}
 
 	("armor_medium" turret(10 10) body(10 10 10 10))
+	{armor	; 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right"): per-part figures, Gates of Hell 280mm_br5.def (real mm); tracks 20 kept, GoH 20 agrees; this model has no shield volume
+		{setting "gun" {thickness 30}}	; 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right"): barrel 30 [G] 280mm_br5.def ("gun" thickness 30); was 25
+	}
 
 
 	{extender "inventory"

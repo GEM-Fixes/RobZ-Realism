@@ -5,6 +5,11 @@
 	{PatherId "cannon.large"}
 
 	("armor_medium")
+	{armor	; 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right"): per-part figures, Gates of Hell 122mm_m30.def (real mm)
+		{setting "shield" {thickness 10}}	; 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right"): shield 10 [G] 122mm_m30.def shield1-4 10; was 4 (armor_medium class)
+		{setting "gun" {thickness 30}}	; 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right"): barrel 30 [G] 122mm_m30.def ("gun" thickness 30); was 7
+		{setting "wheel" {thickness 0.5}}	; 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right"): tyres 0.5 [G] vehicle.ext wheel macro thickness 0.5; was 14 (class figure against rifle bullets)
+	}
 
 	; --- Godny hitbox armor (ported from GodnyMod: m30_1938.def) ---
 	("vol_gun_part" name(gun2))
@@ -70,6 +75,7 @@
 		}
 	}
 	{mass 1500}
+	{armor {setting "stand" {thickness 7} {volumes "stand*"}}}	; 2026-12-03 ("get all the entities done"); owner 93.2 "old carriage": trails standl and standr 7 mm, the old carriage figure; was 0 (no area, no own value)
 	{Extension "m30_1938.mdl"}
 	(include "/properties/selection/cannon.inc"  scale(0.7))
 

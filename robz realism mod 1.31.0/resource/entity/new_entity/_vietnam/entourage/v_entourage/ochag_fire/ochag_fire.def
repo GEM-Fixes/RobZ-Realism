@@ -4,6 +4,7 @@
 	{props "wood" "parts" "small" "parts" "ochag_fire" "ochag_wood" "construction" "burning" "break_on_burn" "no_destroyed_stamp"}
 	{collider "particle"}
 	("armor_fabric")
+	("armor_use_volume_thickness")	; 2026-12-03 owner "get all the entities done": added: GoH armor_fabric reads the volume thickness [G]; before, the ray cast (path x wood 0.01) hid the mm(1) below; 1 mm itself has no source, kept
 	{mass 50}
 
 	{Extension "ochag_fire.mdl"}

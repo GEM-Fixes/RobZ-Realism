@@ -4,17 +4,22 @@
 	{PatherId "cannon.large"}
 	{collider "cannon_heavy"}
 	("armor_heavy")
+	{armor	; 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right"): per-part figures, MACE d1.def (+ussr/cannon/d-1, GoH scale = real mm)
+		{setting "shield" {thickness 10}}	; 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right"): shield 10 [M] MACE d1.def shield1-4 10; was 10 (armor_heavy class), now sourced
+		{setting "gun" {thickness 30}}	; 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right"): barrel 30 [M] MACE d1.def ("gun" thickness 30); was 7
+		{setting "wheel" {thickness 0.5}}	; 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right"): tyres 0.5 [M] MACE d1.def wheel macro, [G] vehicle.ext wheel thickness 0.5; was 14 (class figure against rifle bullets)
+	}
 
 
 	; --- Godny hitbox armor (ported from GodnyMod: d1.def) ---
-	{Volume "turret_1"
-		{tags "body"}
-		{component "turret"}
-	}
-	{Volume "turret_2"
-		{tags "body"}
-		{component "turret"}
-	}
+	;{Volume "turret_1"	; 2026-12-03 ("get all the entities done"): dead line, the model has no volume turret_1; was a live line
+		;{tags "body"}
+		;{component "turret"}
+	;}
+	;{Volume "turret_2"	; 2026-12-03 ("get all the entities done"): dead line, the model has no volume turret_2; was a live line
+		;{tags "body"}
+		;{component "turret"}
+	;}
 	; --- end Godny hitbox armor ---
 	("crew_wheeled_gun")
 	{boarder
@@ -67,6 +72,7 @@
 
 	{mass 3000}
 
+	{armor {setting "stand" {thickness 7} {volumes "stand*"}}}	; 2026-12-03 ("get all the entities done"); owner 93.2 "old carriage": trails standl and standr 7 mm, the old carriage figure; was 0 (no area, no own value)
 	{Extension "d1.mdl"}
 	(include "/properties/selection/cannon.inc"  scale(0.7))
 

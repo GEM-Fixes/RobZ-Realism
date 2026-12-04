@@ -1,8 +1,23 @@
 {game_entity
 	{Extension "t34_42stz_xx.mdl"}
 	{Volume "body1"
+		;{thickness 45	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living t34_42m figures (geometry differs, mapped by face direction); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			;{top 0.1}	; was 0
+			;{rear 40}	; was 0
+			;{bottom 0.1}	; was 0
+		;}
+		{thickness 45	; 2026-12-03 (owner: "Copy them"): wreck volume = the living t34_42m volume (same shape), takes what the living reads now; was 45/0.1/45/45/40/0.1 (front/top/left/right/rear/bottom)
+			{top 0.1}	; was 0.1
+			{rear 40}	; was 40
+			{bottom 20}	; was 0.1
+		}
 	}
 	{Volume "body2"
+		{thickness 40	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living t34_42m figures (geometry differs, slots agree); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{front 45}	; was 0
+			{top 16}	; was 0
+			{bottom 16}	; was 0
+		}
 	}
 	{Volume "gun"
 	}
@@ -21,13 +36,42 @@
 	{Volume "trackright"
 	}
 	{Volume "turret1"
+		{thickness 45	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living t34_42m figures (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{top 15}	; was 0
+			{rear 0.1}	; was 0
+		}
 	}
 	{Volume "turret2"
+		{thickness 45	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living t34_42m figures (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{front 0.1}	; was 0
+			{top 15}	; was 0
+			{rear 0.1}	; was 0
+		}
 	}
 	{Volume "turret3"
+		{thickness 45	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living t34_42m figures (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{front 0.1}	; was 0
+			{top 15}	; was 0
+			{rear 0.1}	; was 0
+		}
 	}
 	{Volume "turret4"
+		{thickness 45	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living t34_42m figures (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{front 0.1}	; was 0
+			{top 15}	; was 0
+		}
 	}
 	{Volume "turret5"
+		{thickness 45	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living t34_42m figures (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "crew"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{thickness 1	; 2026-12-03 (owner: "Copy them"): wreck volume = the living t34_42m volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "inventory"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{tags "explosive"}	; living tags of the copied volume, was none
+		{thickness 0.1	; 2026-12-03 (owner: "Copy them"): wreck volume = the living t34_42m volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
 	}
 }

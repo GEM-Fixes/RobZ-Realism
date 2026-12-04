@@ -5,10 +5,15 @@
 	{props "vehicle" "car" "wheeled" "turn_over" "vision_vehicle_low"}
 	{PatherId "vehicle.small"}
 	("armor_light" args 1.0)
+	{armor ; 2026-12-03 (owner 86.6: "give accurate numbers where possible and ask about unknowns") soft parts per def from Gates of Hell; merges with the car.ext settings of the same name, car.ext untouched
+		{setting "body" {thickness 1.5}} ; 2026-12-03 (owner 86.6: "give accurate numbers where possible and ask about unknowns") body, bed and cab sheet 1.5 [G] willys_mb.def car_thickness body 1.5, was 4 (car.ext area body*)
+		{setting "engine" {thickness 1.5}} ; 2026-12-03 (owner 86.6: "give accurate numbers where possible and ask about unknowns") bonnet and engine 1.5 [G] willys_mb.def car_thickness engine 1.5, was 6 (car.ext area engine*)
+		{setting "wheel" {thickness 0.5}} ; 2026-12-03 (owner 86.6: "give accurate numbers where possible and ask about unknowns"; 86.1 tyres) pneumatic tyre 0.5 [G] willys_mb.def wheel macro (vehicle.ext 0.5), was 2 (car.ext area wheel*)
+	}
 
 	{extender "enumerator"}
 
-	("vol_body_plate" name(Body) mm(7))
+	("vol_body_part" name(Body))	; 2026-12-03 armour check ("get all the entities done, dont stop"): own mm(7) hidden by the area body figure 1.5 of this def, which is what the volume reads (said once there); was "vol_body_plate" mm(7)
 
 	("wheel" args "wheelright1")
 	("wheel" args "wheelleft1")

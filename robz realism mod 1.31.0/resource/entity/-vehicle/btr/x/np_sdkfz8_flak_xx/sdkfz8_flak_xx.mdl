@@ -463,18 +463,21 @@
 		}
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz8_flak.mdl volume "body2" replaces the wreck volume of that name; .vol body2.vol copied as body2_live.vol
 {Volume "body2"
-	{Polyhedron "body2.vol"}
-	{Bone "body1"}
-	{Position -19.8989	21.9817	-0.240351}
+	{Polyhedron "body2_live.vol"}
+	{Bone "body"}
+	{Position -19.8989	21.9817	-0.240353}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz8_flak.mdl volume "body" replaces the wreck volume of that name; .vol body.vol copied as body_live.vol
 {Volume "body"
-	{Polyhedron "body.vol"}
-	{Bone "body1"}
+	{Polyhedron "body_live.vol"}
+	{Bone "body"}
 	{Position -7.44695	-0.581953	-5.75237}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz8_flak.mdl volume "cabin2" replaces the wreck volume of that name; .vol cabin2.vol copied as cabin2_live.vol
 {Volume "cabin2"
-	{Polyhedron "cabin2.vol"}
+	{Polyhedron "cabin2_live.vol"}
 	{Bone "cabin"}
 	{Matrix34
 		1	0	0
@@ -483,8 +486,9 @@
 		-1.41188	5.06884	9.66569
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz8_flak.mdl volume "cabin" replaces the wreck volume of that name; .vol cabin.vol copied as cabin_live.vol
 {Volume "cabin"
-	{Polyhedron "cabin.vol"}
+	{Polyhedron "cabin_live.vol"}
 	{Bone "cabin"}
 	{Matrix34
 		1	0	0
@@ -493,48 +497,87 @@
 		-1.45299	-8.43407	18.7216
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz8_flak.mdl volume "engine" replaces the wreck volume of that name; .vol engine.vol copied as engine_live.vol
 {Volume "engine"
-	{Polyhedron "engine.vol"}
+	{Polyhedron "engine_live.vol"}
 	{Bone "engine"}
 	{Matrix34
 		1	0	0
 		0	0.035431	-0.999372
 		0	0.999372	0.035431
-		0.960453	2.31551	-17.4951
+		0.960449	2.3155	-17.4951
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz8_flak.mdl volume "inventory" replaces the wreck volume of that name; .vol inventory.vol copied as inventory_live.vol
 {Volume "inventory"
-	{Polyhedron "inventory.vol"}
+	{Polyhedron "inventory_live.vol"}
 	{Bone "inven_box"}
 	{Position 0	0	0}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz8_flak.mdl volume "trackleft" replaces the wreck volume of that name
 {Volume "trackleft"
 	{Polyhedron "trackleft.vol"}
 	{Bone "wheelsl"}
-	{Position 10.8938	6.24745	0.59526}
+	{Position 6.77103	6.24744	0.595234}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz8_flak.mdl volume "trackright" replaces the wreck volume of that name
 {Volume "trackright"
 	{Polyhedron "trackright.vol"}
 	{Bone "wheelsr"}
-	{Position 10.7128	-0.247087	0.857018}
+	{Position 6.59003	-0.247088	0.856993}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz8_flak.mdl volume "wheelleft1" replaces the wreck volume of that name; .vol wheelleft1.vol copied as wheelleft1_live.vol
 {Volume "wheelleft1"
-	{Polyhedron "wheelleft1.vol"}
+	{Polyhedron "wheelleft1_live.vol"}
 	{Bone "wheell1"}
 	{Matrix34
-		-0.99996	-0.00899017	0
+		-0.99996	-0.00899026	0
 		0	0	1
-		-0.00899017	0.99996	0
-		-0.4258	0.117245	2.74735
+		-0.00899026	0.99996	0
+		-0.4258	0.117247	2.74735
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz8_flak.mdl volume "wheelright1" replaces the wreck volume of that name; .vol wheelright1.vol copied as wheelright1_live.vol
 {Volume "wheelright1"
-	{Polyhedron "wheelright1.vol"}
+	{Polyhedron "wheelright1_live.vol"}
 	{Bone "wheelr1"}
 	{Matrix34
 		-1	0	0
 		0	0	1
 		0	1	0
-		-0.329407	0.298946	2.43882
+		-0.329403	0.298946	2.43882
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz8_flak.mdl volume "gun" added
+{Volume "gun"
+	{Cylinder 1.97459 103.708}
+	{Bone "gun"}
+	{Matrix34
+		0	1	0
+		0	0	1
+		1	0	0
+		0.0839329	-0.0371902	0.0844872
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz8_flak.mdl volume "shield_front" added
+{Volume "shield_front"
+	{Polyhedron "shield_front.vol"}
+	{Bone "shield_front"}
+	{Matrix34
+		1	0	0
+		0	1	0
+		0	0	1
+		9.16525	-0.0417	0.0439301
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz8_flak.mdl volume "turret" added
+{Volume "turret"
+	{Polyhedron "turret.vol"}
+	{Bone "turret"}
+	{Matrix34
+		1	0	0
+		0	1	0
+		0	0	1
+		-2.54565	-0.0556729	11.3196
 	}
 }

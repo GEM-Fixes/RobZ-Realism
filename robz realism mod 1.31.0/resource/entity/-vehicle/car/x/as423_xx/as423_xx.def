@@ -2,24 +2,66 @@
 {game_entity
 	;© 2011 Zeke Wolff & Ngvede.
 	{Extension "as423_xx.mdl"}
-	("vol_body_plate_lower" name(body1) mm(5))
-	("vol_body_plate_lower" name(body2) mm(5))
-	("vol_body_plate_lower" name(body3) mm(5))
-	("vol_body_plate_lower" name(body4) mm(5))
+	;("vol_body_plate_lower" name(body1) mm(5))	; 2026-12-03 (owner: "get all the entities done"): macro line replaced by the block below
+	{volume "body1"
+		{tags "body"}
+		{component "body"}
+		{thickness 2	; 2026-12-03 (owner: "get all the entities done"): own 5 mm was hidden by the living class area; the def now gives the figures the wreck reads there
+		}
+	}
+	;("vol_body_plate_lower" name(body2) mm(5))	; 2026-12-03 (owner: "get all the entities done"): macro line replaced by the block below
+	{volume "body2"
+		{tags "body"}
+		{component "body"}
+		{thickness 2	; 2026-12-03 (owner: "get all the entities done"): own 5 mm was hidden by the living class area; the def now gives the figures the wreck reads there
+		}
+	}
+	;("vol_body_plate_lower" name(body3) mm(5))	; 2026-12-03 (owner: "get all the entities done"): macro line replaced by the block below
+	{volume "body3"
+		{tags "body"}
+		{component "body"}
+		{thickness 2	; 2026-12-03 (owner: "get all the entities done"): own 5 mm was hidden by the living class area; the def now gives the figures the wreck reads there
+		}
+	}
+	;("vol_body_plate_lower" name(body4) mm(5))	; 2026-12-03 (owner: "get all the entities done"): macro line replaced by the block below
+	{volume "body4"
+		{tags "body"}
+		{component "body"}
+		{thickness 2	; 2026-12-03 (owner: "get all the entities done"): own 5 mm was hidden by the living class area; the def now gives the figures the wreck reads there
+		}
+	}
 	{Volume "turret"
-		{thickness 5
+		;{thickness 5
+		;}
+		{thickness 7	; 2026-12-03 (owner 108.1: "108.1 estimate"): wave22 re-run, wreck takes what the living as423 reads now (same volume); was 5/5/5/5/5/5 (front/top/left/right/rear/bottom)
 		}
 	}
 	{volume "engine"
-		{thickness 5
+		;{thickness 5
+		;}
+		{thickness 1.5	; 2026-12-03 (owner: "get all the entities done"): own 5 mm was hidden by the living class area; the def now gives the figures the wreck reads there
 		}
 	}
-	{Volume "wheell1"
+	{Volume "wheelleft1"	; 2026-12-03 (owner: "get all the entities done"): name was "wheell1" (misspelt), the wreck model calls it "wheelleft1"; reads the living wheel area 0.5
 	}
-	{Volume "wheell2"
+	{Volume "wheelleft2"	; 2026-12-03 (owner: "get all the entities done"): name was "wheell2" (misspelt), the wreck model calls it "wheelleft2"; reads the living wheel area 0.5
 	}
-	{Volume "wheelr1"
+	{Volume "wheelright1"	; 2026-12-03 (owner: "get all the entities done"): name was "wheelr1" (misspelt), the wreck model calls it "wheelright1"; reads the living wheel area 0.5
 	}
-	{Volume "wheelr2"
+	{Volume "wheelright2"	; 2026-12-03 (owner: "get all the entities done"): name was "wheelr2" (misspelt), the wreck model calls it "wheelright2"; reads the living wheel area 0.5
+	}
+	{volume "gun"	; 2026-12-03 (owner 108.1: "108.1 estimate"): added, the wreck read 0/0/0/0/0/0 here
+		{thickness 20	; 2026-12-03 (owner 108.1: "108.1 estimate"): wave22 re-run, wreck takes what the living as423 reads now (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "fuel"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 2/2/2/2/2/2 before
+		{tags "explosive"}	; living tags of the copied volume, was none
+		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living as423 volume (same shape), takes what the living reads now; was 2/2/2/2/2/2 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "inventory"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{tags "explosive"}	; living tags of the copied volume, was none
+		{thickness 0.2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living as423 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
 	}
 }

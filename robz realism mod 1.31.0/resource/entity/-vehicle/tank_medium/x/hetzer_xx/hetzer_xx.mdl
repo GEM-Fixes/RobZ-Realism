@@ -353,6 +353,7 @@
 		}
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living hetzer.mdl volume "body3" replaces the wreck volume of that name
 {Volume "body3"
 	{Polyhedron "body3.vol"}
 	{Bone "body"}
@@ -363,21 +364,25 @@
 		31.4792	-0.544738	7.96576
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living hetzer.mdl volume "body2" replaces the wreck volume of that name
 {Volume "body2"
 	{Polyhedron "body2.vol"}
 	{Bone "body"}
 	{Position 2.6092	-0.135589	-15.0554}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living hetzer.mdl volume "body" replaces the wreck volume of that name; .vol body.vol copied as body_live.vol
 {Volume "body"
-	{Polyhedron "body.vol"}
+	{Polyhedron "body_live.vol"}
 	{Bone "body"}
 	{Position 0.422509	-0.0160151	-1.20573}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living hetzer.mdl volume "engine" replaces the wreck volume of that name
 {Volume "engine"
 	{Box 25 14 15}
 	{Bone "engine"}
 	{Position -0.354246	-0.11199	-6.14807}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living hetzer.mdl volume "gun" replaces the wreck volume of that name
 {Volume "gun"
 	{Cylinder 1.05 32.5}
 	{Bone "gun"}
@@ -388,6 +393,7 @@
 		4.73232	0.0376556	0.0475786
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living hetzer.mdl volume "mantlet" replaces the wreck volume of that name
 {Volume "mantlet"
 	{Polyhedron "mantlet.vol"}
 	{Bone "gun_rot"}
@@ -399,6 +405,7 @@
 	}
 }
 
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living hetzer.mdl volume "shieldl1" replaces the wreck volume of that name
 {Volume "shieldl1"
 	{Box 23 6.5 0.6}
 	{Bone "shieldl1"}
@@ -409,6 +416,7 @@
 		0.0389786	0.259387	-3.05729
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living hetzer.mdl volume "shieldl2" replaces the wreck volume of that name
 {Volume "shieldl2"
 	{Box 23 6.5 0.6}
 	{Bone "shieldl2"}
@@ -419,6 +427,7 @@
 		-0.0182642	0.259387	-3.05729
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living hetzer.mdl volume "shieldl3" replaces the wreck volume of that name
 {Volume "shieldl3"
 	{Box 23 6.5 0.6}
 	{Bone "shieldl3"}
@@ -429,6 +438,7 @@
 		-0.373867	0.259387	-3.05677
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living hetzer.mdl volume "shieldr1" replaces the wreck volume of that name
 {Volume "shieldr1"
 	{Box 23 6.5 0.6}
 	{Bone "shieldr1"}
@@ -439,6 +449,7 @@
 		0.0389786	-0.249492	-3.0564
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living hetzer.mdl volume "shieldr2" replaces the wreck volume of that name
 {Volume "shieldr2"
 	{Box 23 6.5 0.6}
 	{Bone "shieldr2"}
@@ -449,6 +460,7 @@
 		-0.0182642	-0.250831	-3.05714
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living hetzer.mdl volume "shieldr3" replaces the wreck volume of that name
 {Volume "shieldr3"
 	{Box 23 6.5 0.6}
 	{Bone "shieldr3"}
@@ -459,24 +471,22 @@
 		-0.373867	-0.25388	-3.05774
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living hetzer.mdl volume "trackleft" replaces the wreck volume of that name
 {Volume "trackleft"
-	{Box 90 8 20}
+	{Polyhedron "trackleft.vol"}
 	{Bone "wheelsl"}
-	{Matrix34
-		-1	0	0
-		0	1	0
-		0	0	1
-		-1.10105	1.86843	0.724
-	}
+	{Position 0	0	0}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living hetzer.mdl volume "trackright" replaces the wreck volume of that name
 {Volume "trackright"
-	{Box 90 8 20}
+	{Polyhedron "trackright.vol"}
 	{Bone "wheelsr"}
-	{Matrix34
-		-1	0	0
-		0	1	0
-		0	0	1
-		-1.09647	-1.8803	0.724
-	}
+	{Position 0	0	0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living hetzer.mdl volume "detail5" added
+{Volume "detail5"
+	{Box 8.54 6.39 4.45}
+	{Bone "mgun_turret"}
+	{Position -3.0601	0.7214	0.0003}
 }
 

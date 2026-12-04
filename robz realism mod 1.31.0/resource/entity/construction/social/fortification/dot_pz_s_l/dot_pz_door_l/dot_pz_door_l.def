@@ -5,5 +5,9 @@
 	{props "steel" "big" "parts" "construction"}
 	{mass 50000}
 
+	; armour 2026-12-03, owner "get all the entities done" (bunkers: "included"): volume door is not body*, so no ray cast: own 50 mm is read.
+	; Steel door 0.15 m deep in the model. Real door type not identified: 50 kept, unsourced, listed.
+	; 2026-12-03 owner 107.5 "do it": door* is now in the ray cast body area (properties/construction_generic.inc), so mm(50) below
+	;   is not read: the door reads 0.148 m x steel 0.3 = 44 mm (was own 50) [I] door type still not identified.
 	("vol_body_visible" name(door) mm(50))
 }

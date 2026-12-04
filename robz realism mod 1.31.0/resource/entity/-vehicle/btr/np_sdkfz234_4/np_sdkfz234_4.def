@@ -19,25 +19,34 @@
 		{place "driver" {visor "driver"}}
 		{place "gunner" {useVision} {visor "gunner"}}
 	}
-	{volume "body1"
+	{volume "body2"	; 2026-11-30 armour split ("yes begin doing it"): was "body1", a name the model does not have (body2 read 0)
 		{tags "body"}
 		{component "body"}
-		{thickness 10
-			{front	30}
+		{thickness 8	; 2026-11-30 armour split ("yes begin doing it"): lower hull under the belly, [G] Gates of Hell sdkfz234.ext:38 (234/2, same chassis); was base 10
+			{bottom	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner face under the belly (bottom slot of this vol is its top); was 0 (none)
+			{right	10}	; 2026-11-30 armour split ("yes begin doing it"): front (right slot of this vol), [G] Gates of Hell sdkfz234.ext:39; was 0 (none)
+			{front	8}	; 2026-11-30 armour split ("yes begin doing it"): side wall (front slot of this vol), [G] Gates of Hell sdkfz234.ext:38; was 0 (none)
 		}
 	}
 	{volume "body"
 		{tags "body"}
 		{component "body"}
-		{thickness 10
+		{thickness 8	; 2026-11-30 armour split ("yes begin doing it"): walls (top slot after form b), [G] Gates of Hell sdkfz234_4.ext:35; was base 10
+			{bottom	5}	; 2026-11-30 armour split ("yes begin doing it"): engine deck and casemate top (bottom slot of this vol), [G] Gates of Hell sdkfz234_4.ext:59; was 10
+			{right	15}	; 2026-11-30 armour split ("yes begin doing it"): glacis (right slot), [G] Gates of Hell sdkfz234_4.ext:37; was 10
+			{left	10}	; 2026-11-30 armour split ("yes begin doing it"): hull rear and casemate rear (left slot after form b), [G] Gates of Hell sdkfz234_4.ext:60; was 10
+			{rear	8}	; 2026-11-30 armour split ("yes begin doing it"): belly (rear slot of this vol), [G] Gates of Hell sdkfz234_4.ext:35; was 10
 			{front	30}
 		}
 	}
 	{volume "turret"
 		{component "turret"}
 		{tags "turret"}
-		{thickness 10
-			{front 15}
+		{thickness 8	; 2026-11-30 armour split ("yes begin doing it"): gun shield walls, [G] Gates of Hell sdkfz234_4.ext:22; was base 10
+			{bottom	0.1}	; 2026-11-30 armour split ("yes begin doing it"): open top (bottom slot of this vol is the roof); was 10
+			{left	0.1}	; 2026-11-30 armour split ("yes begin doing it"): open rear of the gun shield (left slot of this vol); was 10
+			{rear	0.1}	; 2026-11-30 armour split ("yes begin doing it"): floor (rear slot of this vol), inner face; was 10
+			{front	8}	; 2026-11-30 armour split ("yes begin doing it"): side wall (front slot of this vol), [G] Gates of Hell sdkfz234_4.ext:22; was 15
 		}
 	}
 	{component "turret"

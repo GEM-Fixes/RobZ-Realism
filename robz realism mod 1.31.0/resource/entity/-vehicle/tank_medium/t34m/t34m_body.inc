@@ -4,7 +4,7 @@
 {tag "heavy_tow"}
 {extender "enumerator"}
 
-("armor_medium" turret(0) body(45 45 45 20))
+("armor_medium" turret(0) body(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): body sides 0, own plates read (eGameEntityArmor.cpp:135); hull figures Gates of Hell t3476_43 (T-34 hull, the tractor has no Gates of Hell model); was body(45 45 45 20)
 ("armor_engine"  t(45 45 45 20))
 ("rus_2-5x_sight")
 
@@ -14,33 +14,44 @@
 	{tags "body"}
 	{thickness 45
 		{front	45}
-		{rear	45}
-		{top	16}
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): rear lower rear plate 40, [G] Gates of Hell t3476_43.ext:67; was 45
+		{rear	40}
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): top inner top under body2, not a plate 0.1, method (exit face test); was 20 (own 16)
+		{top	0.1}
 		{bottom	20}
 	}
 }
 {volume "body2"	;верхн€€ часть корпуса
 	{component "body"}
 	{tags "body"}
-	{thickness 45
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): base upper hull side 40, [G] Gates of Hell t3476_43.ext:38; read on left, right; was left 45, right 45 (own base 45)
+	{thickness 40
 		{front	45}
-		{rear	45}
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): rear inner bulkhead 10, [G] Gates of Hell t3476_43.ext:38; was 45
+		{rear	10}
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): top hull roof 16, [G] Gates of Hell t3476_43.ext:38; was 20 (own 16)
 		{top	16}
-		{bottom	20}
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): bottom inner floor of the superstructure 16, [G] Gates of Hell t3476_43.ext:38; was 20
+		{bottom	16}
 	}
 }
 {volume "body3"	;моторное верх
 	{tags "body"}
 	{component "body"}
-	{thickness 45
-		{front	45}
-		{rear	45}
-		{top	10}	;мто
-		{bottom	20}
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): base engine bay side 40, [G] Gates of Hell t3476_43.ext:75; read on left, right; was left 45, right 45 (own base 45)
+	{thickness 40
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): front inner bulkhead 10, [G] Gates of Hell t3476_43.ext:75; was 45
+		{front	10}
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): rear upper rear plate 40, [G] Gates of Hell t3476_43.ext:67; was 45
+		{rear	40}
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): top engine deck 16, [G] Gates of Hell t3476_43.ext:75; was 20 (own 10)
+		{top	16}	;мто
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): bottom inner floor of the engine bay 13, [G] Gates of Hell t3476_43.ext:75; was 20
+		{bottom	13}
 	}
 }
 {volume "engine"
-	{thickness 10}
+	;	{thickness 10}	2026-12-03 (owner 2026-12-03: "get all the entities done, dont stop"): leftover own figure, hidden by the "engine" area (front 10 reads 45, top 10 reads 20, left 10 reads 45, right 10 reads 45, rear 10 reads 45, bottom 10 reads 20; eGameEntityArmor.cpp:135), now a comment; the figure read does not change
 }
 ; 2026-11-30 owner: "57.2 add realistic shears and thicknesses to that and the t34m" - PT-3 roller discs: was 150 mm with no part; now 30 mm
 ; (estimate [I]: PT-3 weighs 4.8 t, two groups of discs, disc 1.26 m across in this model) and part roller

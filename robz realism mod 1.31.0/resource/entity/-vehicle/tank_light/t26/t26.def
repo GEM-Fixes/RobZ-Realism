@@ -11,11 +11,49 @@
 	{extender "enumerator"}
 
 	("vol_body_part" name(Body1))
-	("vol_body_part" name(Body2))
+	;("vol_body_part" name(Body2))	; 2026-12-03 (owner: "get all the entities done"): dead line, the model (t-26_1939.mdl) has no volume "Body2"; commented out, was active
 
-	("armor_light" turret(15 15 15 10) body(15 15 15 15))
+	{volume "body"
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): body, hull (its .vol side tags are turned: bottom = upper surface, rear = belly, front = rear plate, top = nose); [G] t26_39.ext:15-40
+		{thickness 15
+			{front	15}	; rear plate 15, was 15
+			{rear	6}	; belly 6 [G] body1 bottom, was 15
+			{top	15}	; nose plates 15, was 15
+			{bottom	7}	; glacis and engine deck 7 [G] body1 top "Glacis" (engine top 6), was 15
+			{left	15}	; hull side 15, was 15
+			{right	15}	; hull side 15, was 15
+		}
+	}
+	{volume "body1"
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): body1, superstructure (tags turned: front = roof, top = floor, bottom / rear = sides, left = rear, right = front); [G] t26_39.ext:22-26 (body2 15, top 10)
+		{thickness 15
+			{front	10}	; superstructure roof 10, was 15
+			{rear	15}	; superstructure side 15, was 15
+			{top	0.1}	; inner floor on the hull, was 15
+			{bottom	15}	; superstructure side 15, was 15
+			{left	15}	; superstructure rear 15, was 15
+			{right	15}	; superstructure front 15, was 15
+		}
+	}
+	{volume "turret"
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret (tags turned: front = roof, top = floor, left = all walls); [G] t26_39.ext:41-58 (turret 15, top 10)
+		{thickness 15
+			{front	10}	; turret roof 10, was 15
+			{rear	15}	; no face, was 15
+			{top	10}	; turret floor 10, was 10
+			{bottom	15}	; no face, was 10
+			{left	15}	; turret walls 15, was 15
+			{right	15}	; no face, was 15
+		}
+	}
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): macro areas set to 0 so the own slots of body, body1 and turret show (area 0 = own slot, eGameEntityArmor.cpp:135-137); was ("armor_light" turret(15 15 15 10) body(15 15 15 15))
+	("armor_light" turret(0 0 0 0) body(0 0 0 0))
 	("armor_mantlet" t(15))
 	("armor_engine"  t(13))
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): the mantlet has a plate behind it (turret front 15), so it is part of the gun
+	;   (owner 2026-11-29: "use layered plates and move the mantlet to gun group , remove it from the spalling"): the tag
+	;   "mantlet_gun" takes it out of the spall rows and the turret hit rows; "-turret" drops the turret tag; was: counted as turret
+	{volume "mantlet" {tags "-turret mantlet_gun"}}
 	("rus_2-5x_sight")
 
 	("crew_2_human_inside_left")

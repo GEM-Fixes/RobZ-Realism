@@ -1,0 +1,29 @@
+; 2026-12-03 (owner: "Copy them"): wreck job 4.
+; Copied from the base game (same virtual path) on 2026-12-03 so that this mod copy overrides the base wreck def.
+; Why: the wreck model now carries the hit volumes of the living d1 (mod copy of the wreck .mdl); each volume
+; below takes the figures the living def reads now. Only this .def and the .mdl are copied; meshes, textures and animations stay in the base game.
+{game_entity
+	{Extension "d1_xx.mdl"}
+	{Volume "body_1"
+	}
+	{Volume "body"
+	}
+	{Volume "part1"
+	}
+	{Volume "part2"
+	}
+	{Volume "part3"
+	}
+	{Volume "part4"
+	}
+	{Volume "part5"
+	}
+	{Volume "part6_1"
+	}
+	{Volume "part6_2"
+	}
+	{Volume "part6_3"
+	}
+	{Volume "standr"
+	}
+}

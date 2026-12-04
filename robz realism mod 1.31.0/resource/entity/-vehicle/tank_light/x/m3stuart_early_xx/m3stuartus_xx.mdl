@@ -228,6 +228,7 @@
         }
     }
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m3stuartus.mdl volume "body" replaces the wreck volume of that name
 {Volume "body"
     {Polyhedron "body.vol"}
     {Bone "body"}
@@ -238,6 +239,7 @@
         5.6029 0.0000 -13.5851
     }
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m3stuartus.mdl volume "body2" replaces the wreck volume of that name
 {Volume "body2"
     {Box 45.0000 25.0000 10.0000}
     {Bone "body"}
@@ -248,6 +250,7 @@
         2.4959 0.0000 9.4555
     }
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m3stuartus.mdl volume "body3" replaces the wreck volume of that name
 {Volume "body3"
     {Box 45.0000 25.0000 10.0000}
     {Bone "body"}
@@ -258,6 +261,7 @@
         -29.2588 0.0000 9.6123
     }
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m3stuartus.mdl volume "gun" replaces the wreck volume of that name
 {Volume "gun"
     {Cylinder 2.33537 22.55910}
     {Bone "gun"}
@@ -268,6 +272,7 @@
         -11.4996 1.6382 1.6098
     }
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m3stuartus.mdl volume "trackleft" replaces the wreck volume of that name
 {Volume "trackleft"
     {Box 75.8496 7.0024 20.8640}
     {Bone "wheelsl"}
@@ -278,6 +283,7 @@
         -8.1873 19.2512 -12.1915
     }
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m3stuartus.mdl volume "trackright" replaces the wreck volume of that name
 {Volume "trackright"
     {Box 75.8496 7.0024 20.8640}
     {Bone "wheelsr"}
@@ -288,13 +294,53 @@
         -8.0333 -19.2523 -12.0024
     }
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m3stuartus.mdl volume "Turret" replaces the wreck volume of that name; .vol Turret.vol copied as turret.vol
 {Volume "Turret"
-    {Polyhedron "Turret.vol"}
+    {Polyhedron "turret.vol"}
     {Bone "Turret"}
     {Matrix34
         -0.9005 -0.0002 -0.0094
         -0.0001 0.9870 -0.0036
         0.0108 -0.0021 -1.0330
         -1.0322 0.3848 25.6159
+    }
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m3stuartus.mdl volume "crew" added
+{Volume "crew"
+    {Box 13.9127 25.6078 17.3892}
+    {Bone "body"}
+    {Matrix34
+        1.0202 0.0000 0.0000
+        0.0000 1.0000 0.0000
+        0.0000 0.0000 1.0303
+        8.7733 0.0000 3.7090
+    }
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m3stuartus.mdl volume "engine" added
+{Volume "engine"
+    {Box 25.5513 23.2798 17.3892}
+    {Bone "engine"}
+    {Matrix34
+        0.0000 0.0000 -1.0000
+        0.0000 1.0000 0.0000
+        1.0000 0.0000 0.0000
+        4.2126 0.0155 -15.5259
+    }
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m3stuartus.mdl volume "inventory" added
+{Volume "inventory"
+    {Box 21.4631 23.2798 17.3892}
+    {Bone "body"}
+    {Position -2.8160 -0.0130 0.8483}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m3stuartus.mdl volume "ram" added
+{Volume "ram"
+    {Polyhedron "ram.vol"}
+    {Bone "body"}
+    {Matrix34
+        -0.9296 0.0000 0.3686
+        0.0000 -1.0000 0.0000
+        0.3686 0.0000 0.9296
+        11.2135 -0.5431 -17.9239
     }
 }

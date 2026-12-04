@@ -491,16 +491,19 @@
 	}
 	{Rotate}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living t-26_1939.mdl volume "body1" replaces the wreck volume of that name
 {Volume "body1"
 	{Polyhedron "body1_39.vol"}
 	{Bone "body"}
 	{Position 1.58095	-0.168649	10.3885}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living t-26_1939.mdl volume "body" replaces the wreck volume of that name; .vol body.vol copied as body_live.vol
 {Volume "body"
-	{Polyhedron "body.vol"}
+	{Polyhedron "body_live.vol"}
 	{Bone "body"}
-	{Position 0.252104	-0.0704353	-0.729959}
+	{Position 0.252104	-0.0704353	-0.72996}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living t-26_1939.mdl volume "engine" replaces the wreck volume of that name
 {Volume "engine"
 	{Box 22.3599 11.6631 31.561}
 	{Bone "engine"}
@@ -508,9 +511,10 @@
 		1	0	0
 		0	0	1
 		0	-1	0
-		5.27067	-0.0124607	-7.09762
+		5.27067	-0.0124617	-7.09762
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living t-26_1939.mdl volume "gun" replaces the wreck volume of that name
 {Volume "gun"
 	{Cylinder 1.23078 25.5906}
 	{Bone "gun"}
@@ -561,9 +565,10 @@
 		-16.1448	0.403363	-2.51202
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living t-26_1939.mdl volume "trackleft" replaces the wreck volume of that name
 {Volume "trackleft"
 	{Polyhedron "trackleft.vol"}
-	{Bone "wheelsl"}
+	{Bone "wheelsL"}
 	{Matrix34
 		1	0	0
 		0	0	1
@@ -571,9 +576,10 @@
 		-1.55798	-0.275593	10.8107
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living t-26_1939.mdl volume "trackright" replaces the wreck volume of that name
 {Volume "trackright"
 	{Polyhedron "trackright.vol"}
-	{Bone "wheelsr"}
+	{Bone "wheelsR"}
 	{Matrix34
 		1	0	0
 		0	0	1
@@ -581,6 +587,7 @@
 		-1.55798	0.268536	10.8107
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living t-26_1939.mdl volume "mantlet" replaces the wreck volume of that name
 {Volume "mantlet"
 	{Cylinder 4.62049 14.3413}
 	{Bone "turret"}
@@ -591,9 +598,16 @@
 		11.4011	-0.0404513	5.22936
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living t-26_1939.mdl volume "turret" replaces the wreck volume of that name
 {Volume "turret"
 	{Polyhedron "turret_39.vol"}
 	{Bone "turret"}
 	{Position -0.416874	0.578674	5.00434}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living t-26_1939.mdl volume "ram" added
+{Volume "ram"
+	{Polyhedron "ram.vol"}
+	{Bone "body"}
+	{Position 6.40871	0.0631266	-1.58043}
 }
 

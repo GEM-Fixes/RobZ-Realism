@@ -14,7 +14,7 @@
 		{tags "body"}
 		{component "body"}
 		{thickness 40	;нижний борт 40мм
-			{front	80}	;влд
+			{front	80}	;влд ; 2026-12-03 (owner 110.3: "yes"): own front 80 now read (body area front 0); reading unchanged 80
 			;	{rear	40}
 			{top	0.1}	;внутренн€€ стенка
 			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): body1 bottom = belly, 25 [G] jagdpanther.ext:43 (front hull; rear belly 16 at :63 shares this slot); was 30 (hidden, read 25)
@@ -28,7 +28,7 @@
 		{component "body"}
 		{able {holed}}
 		{thickness 50
-			{front	80}
+			{front	80} ; 2026-12-03 (owner 110.3: "yes"): own front 80 now read (body area front 0); reading unchanged 80
 			{rear	40}
 			{top	25}
 			{bottom	17}
@@ -39,7 +39,8 @@
 		{tags "body"}
 		{component "body"}
 		{thickness 50
-			{front	10}	;внутренн€€ стенка
+			; 2026-12-03 (owner: "get all the entities done"): old own body3 front 10 never read: the class area line of this def gives this slot 80 (the area figure is the one with the source); turned into a comment, was a live line
+			{front	0.1}	;внутренн€€ стенка ; 2026-12-03 (owner 110.3: "yes"): inner face (engine deck box front against the casemate rear wall, covered by body2 over its whole area in the model) 0.1; read 80 before (body area front); was a comment (old own 10)
 			{rear	40}
 			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): body3 top = engine deck roof, 25 [G] jagdpanther.ext:69; was 17 (hidden, read 25)
 			{top	25}
@@ -47,15 +48,17 @@
 		}
 	}
 	("vol_body_hole_only" name(hole_man))
-	{volume "mantlet"
-		{thickness 100
-			;	{front	100}
-			{rear	15}	;орудие дает небольшую броню
-		}
-	}
-	{volume "engine"
-		{thickness 10}
-	}
+	; 2026-12-03 (owner: "get all the entities done"): old own mantlet lines (thickness 100 rear 15) never read: the class area mantlet gives every slot (120); turned into a comment, was a live line
+	;{volume "mantlet"
+		;{thickness 100
+			;;	{front	100}
+			;{rear	15}	;орудие дает небольшую броню
+		;}
+	;}
+	; 2026-12-03 (owner: "get all the entities done"): old own engine lines (thickness 10) never read: the class area engine gives every slot (30); turned into a comment, was a live line
+	;{volume "engine"
+		;{thickness 10}
+	;}
 	; 2026-11-29 wave8 boxes (owner: "if they can stop an he shell or affect pen keep them"): new volumes "detail1" (left, 3 runs) and "detail2"
 	;   (right, 2 runs), boxes on the body bone added to jagdpanther.mdl: the spare tracks on the sloped rear hull sides.
 	;   Gates of Hell jagdpanther.ext:11-12 ("shield_track" args "shield1" / "shield2" 20), shield_track = CastSteel 0.5, so
@@ -65,7 +68,7 @@
 	{volume "detail2" {thickness 10}}
 	; --- end Godny hitbox armor ---
 	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): side and top args 0 so the own {thickness} slots above are used (eGameEntityArmor.cpp:135); body1 lower side 40 [G] :39, body2 casemate side 50 [G] :47, body2 roof 25 [G] :56, body3 side 50 [G] :67; was armor(80 50 40 25)
-	("armor_spa_heavy" armor(80 0 40 0))
+	("armor_spa_heavy" armor(0 0 40 0)) ; 2026-12-03 (owner 110.3: "yes"): inner-face fix: body area front 0, every body volume reads its own front: body1 80 and body2 80 (outer, own lines, reading unchanged), body3 front 0.1 (inner face, model check E:/arsenal-tmp/wave22/tanks/scripts/inner.js); was armor(80 0 40 0)
 ; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): mantlet, layered: mantlet 120 in front of body2 (casemate front) 80 (owner 2026-11-29: "use layered plates"); Gates of Hell base 120,
 ;   rolled [G] jagdpanther.ext:73-77 (its face figure 250 is not used: the plate behind takes the shell next, eBullet.cpp:696-720, :893);
 ;   was 250 (full-thickness rule, replaced for a mantlet with a plate behind it)

@@ -9,28 +9,51 @@
 	{extender "enumerator"
 		{digit_folder "ger2"}
 	}
-	("vol_body_plate_lower" name(body) mm(15))
-	("vol_body_plate_lower" name(body2) mm(15))
-	("vol_body_plate_lower" name(body3) mm(15))
-	("vol_body_plate_lower" name(body4) mm(15))
-	("vol_body_plate_lower" name(body5) mm(15))
-	("vol_body_plate_lower" name(body6) mm(15))
-	("vol_body_plate_lower" name(body7) mm(15))
-	("vol_body_plate_lower" name(body8) mm(15))
-	("vol_body_plate_lower" name(body9) mm(15))
-	("vol_body_plate_lower" name(body10) mm(15))
-	("vol_body_plate_lower" name(body11) mm(15))
-	("vol_body_plate_lower" name(body12) mm(15))
-	("vol_body_plate_lower" name(body13) mm(15))
+	; 2026-11-30 armour split ("yes begin doing it"): hull plates of the Sd.Kfz. 251 from [G] sdkfz251d_1.ext:17-36 (lower hull 8,
+	;   nose 14.5, upper front 10, hood front 14.5, hood top 10). The armour macro of armoredcar.ext sets no area figure, so these own
+	;   figures are read. Slots mapped on the model (E:/arsenal-tmp/wave18/splits/gerhalf/geo). Was 15 on every plate.
+	{volume "body"	; lower hull tub
+		{tags "body"}
+		{component "body"}
+		{thickness 8	; 2026-11-30 armour split ("yes begin doing it"): hull sides (top and front slots), belly (rear slot) and lower rear (left slot), [G] sdkfz251d_1.ext:18; was 15
+			{right	14.5}	; 2026-11-30 armour split ("yes begin doing it"): lower nose, [G] sdkfz251d_1.ext:19; was 15
+			{bottom	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner face: top of the tub is the compartment floor (open top above); was 15
+		}
+	}
+	{volume "body2"	; engine hood
+		{tags "body"}
+		{component "body"}
+		{thickness 8	; 2026-11-30 armour split ("yes begin doing it"): hood sides (top and front slots), [G] sdkfz251d_1.ext:34; was 15
+			{rear	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner face under the hood; was 15
+			{left	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner face at the driver compartment; was 15
+			{right	14.5}	; 2026-11-30 armour split ("yes begin doing it"): upper nose plate, [G] sdkfz251d_1.ext:35; was 15
+			{bottom	10}	; 2026-11-30 armour split ("yes begin doing it"): engine deck (this slot faces up), [G] sdkfz251d_1.ext:36; was 15
+		}
+	}
+	("vol_body_plate_lower" name(body3) mm(8))	; 2026-11-30 armour split ("yes begin doing it"): side plate, [G] sdkfz251d_1.ext:18; was 15
+	("vol_body_plate_lower" name(body4) mm(8))	; 2026-11-30 armour split ("yes begin doing it"): side plate, [G] sdkfz251d_1.ext:18; was 15
+	("vol_body_plate_lower" name(body5) mm(10))	; 2026-11-30 armour split ("yes begin doing it"): driver front plate (upper hull front), [G] sdkfz251d_1.ext:24; was 15
+	("vol_body_plate_lower" name(body6) mm(8))	; 2026-11-30 armour split ("yes begin doing it"): side plate, [G] sdkfz251d_1.ext:18; was 15
+	("vol_body_plate_lower" name(body7) mm(8))	; 2026-11-30 armour split ("yes begin doing it"): side plate, [G] sdkfz251d_1.ext:18; was 15
+	("vol_body_plate_lower" name(body8) mm(8))	; 2026-11-30 armour split ("yes begin doing it"): rear plate, [G] sdkfz251d_1.ext:18; was 15
+	("vol_body_plate_lower" name(body9) mm(8))	; 2026-11-30 armour split ("yes begin doing it"): rear plate, [G] sdkfz251d_1.ext:18; was 15
+	("vol_body_plate_lower" name(body10) mm(8))	; 2026-11-30 armour split ("yes begin doing it"): rear plate, [G] sdkfz251d_1.ext:18; was 15
+	("vol_body_plate_lower" name(body11) mm(8))	; 2026-11-30 armour split ("yes begin doing it"): rear plate, [G] sdkfz251d_1.ext:18; was 15
+	("vol_body_plate_lower" name(body12) mm(8))	; 2026-11-30 armour split ("yes begin doing it"): rear plate, [G] sdkfz251d_1.ext:18; was 15
+	("vol_body_plate_lower" name(body13) mm(8))	; 2026-11-30 armour split ("yes begin doing it"): rear plate, [G] sdkfz251d_1.ext:18; was 15
 	{volume "engine"
 		{tags "engine"}
 		{component "engine"}
-		{thickness 15}
+		{thickness 8	; 2026-11-30 armour split ("yes begin doing it"): nose box sides, [G] sdkfz251d_1.ext:29 (engine1, engine2 base); was 15
+			{front	14.5}	; 2026-11-30 armour split ("yes begin doing it"): nose, [G] sdkfz251d_1.ext:30; was 15
+			{top	10}	; 2026-11-30 armour split ("yes begin doing it"): top, [G] sdkfz251d_1.ext:36; was 15
+			{bottom	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner face over the hull tub (the nose box is the outer face here, so it takes the nose plates; the built tanks keep the plate figure on an engine box behind a hull plate); was 15
+		}
 	}
-	("vol_body_plate" name(body_l) mm(10))
-	("vol_body_plate" name(body_r) mm(10))
-	("vol_body_plate" name(mgun_turret) mm(10))
-	("vol_body_plate" name(shield) mm(15))
+	("vol_body_plate" name(body_l) mm(8))	; 2026-11-30 armour split ("yes begin doing it"): side stowage box, [G] sdkfz251d_1.ext:54 (armor1, armor2); was 10
+	("vol_body_plate" name(body_r) mm(8))	; 2026-11-30 armour split ("yes begin doing it"): side stowage box, [G] sdkfz251d_1.ext:54 (armor1, armor2); was 10
+	;("vol_body_plate" name(mgun_turret) mm(10))	; 2026-12-03 (owner: "get all the entities done"): dead line, its model (MG shield is shield) has no volume mgun_turret; kept as a comment, was live
+	("vol_body_plate" name(shield) mm(8))	; 2026-11-30 armour split ("yes begin doing it"): MG shield, [G] sdkfz251d_1.ext:40; was 15
 	{Volume "gun01"
 		{tags "gun"}
 		{component "gun"}

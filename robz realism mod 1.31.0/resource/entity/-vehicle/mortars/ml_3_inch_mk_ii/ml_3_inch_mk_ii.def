@@ -8,15 +8,21 @@
 	{patherId "cannon.carried"}
 
 	("armor_mortar")
+	{Volume "noga_l" {thickness 7}}	; 2026-12-03 owner 93.2 "old carriage" (93.1 "get all the entities done"): bipod leg left, no source, 7 the old carriage figure; was 0 (no area, no own value)
+	{Volume "noga_r" {thickness 7}}	; 2026-12-03 owner 93.2 "old carriage" (93.1 "get all the entities done"): bipod leg right, no source, 7 the old carriage figure; was 0 (no area, no own value)
+	{Volume "stan" {thickness 7}}	; 2026-12-03 owner 93.2 "old carriage" (93.1 "get all the entities done"): bipod column (stan), no source, 7 the old carriage figure; was 0 (no area, no own value)
 
-	("vol_body_plate_lower" name(body) mm(15))
+	; 2026-12-03 owner 93.1 "get all the entities done": fault d, own body 15 and gun 15 were hidden by the armor_mortar areas (body 5, gun 5) and never read.
+	; Base plate (body) and tube (gun) have no source ([G] / [M] give only class figures, no [H] found): the area figure 5
+	; that reads in game stays (unsourced, listed); 15 is not historical for a plate or tube wall (raised against rifle bullets).
+	{volume "body" {tags "body"} {component "body"}}	; 2026-12-03 owner 93.1 "get all the entities done": was ("vol_body_plate_lower" name(body) mm(15)), own 15 hidden by area 5
 	{Volume "gun"
-		{thickness 15}
+	;	{thickness 15}	; 2026-12-03 owner 93.1 "get all the entities done": was 15, hidden by the gun area 5; tube kept at 5 (barrels kept, owner 86.2)
 		{able {Contact 1}}
 	}
 
-	("wheel" args "wheelright")
-	("wheel" args "wheelleft")
+	;("wheel" args "wheelright")	; 2026-12-03 owner 93.1 "get all the entities done": fault a, the model has no wheelright volume (no wheels on this mortar); line off, was a 0.5 tyre volume that never existed
+	;("wheel" args "wheelleft")	; 2026-12-03 owner 93.1 "get all the entities done": fault a, the model has no wheelleft volume (no wheels on this mortar); line off, was a 0.5 tyre volume that never existed
 
 	("crew_gun")
 

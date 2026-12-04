@@ -1,0 +1,1817 @@
+; canister_near_76.mdl: TEST ONLY (canister_v2 2026-11-30, build/canister_v2.js). The look of the 76 mm canister carrier canister_near_76
+; (owner: "the fx of the shell is there for caniser, which it needs to not be, the actual skeleton of the dummy canister boxes need to look like a giant array of bullets"):
+; Fourth build (owner: "the bullets in the skeletons are spinning, way to large, and not numerous enough"):
+; 200 balls of 6 cm in a round, level cloud 3.2 m across and up to 1.3 m high (the pattern width at 13.8 m; this
+; carrier flies 3.5 to 20.7 m). Round because the engine does not turn the carrier along the shot: it looks the
+; same from every firing direction. The mesh is the game's own shell mesh, scaled, named by path. The width is
+; fixed: a model cannot grow in flight. Units of 1/20 m. Not run in the game [T].
+{Skeleton
+	{bone "basis"
+		{Matrix34
+			1	0	0
+			0	-1	0
+			0	0	1
+			0	0	0
+		}
+		{bone "ball001"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-16.4	9.5	2.6
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball002"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				6.7	21.9	4.6
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball003"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-13.2	-20.4	-1.3
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball004"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				9.9	-18.4	-0.2
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball005"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				13.1	17.5	4.6
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball006"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-10.1	4.4	-7.0
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball007"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-14.3	5.5	-9.3
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball008"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				15.8	-18.7	0.7
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball009"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				26.6	5.6	-6.7
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball010"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-26.0	11.7	4.8
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball011"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-16.5	-15.8	-5.9
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball012"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				15.7	10.6	-4.4
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball013"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-13.6	-4.7	9.0
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball014"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-0.6	15.2	3.6
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball015"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				20.7	15.3	0.7
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball016"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				23.2	17.8	-4.5
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball017"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-26.2	15.5	-2.6
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball018"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				3.5	18.5	7.4
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball019"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				9.3	13.8	-2.0
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball020"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-19.7	11.0	-0.5
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball021"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				17.6	4.8	-0.3
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball022"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-1.7	-3.4	-8.3
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball023"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				11.3	15.9	-2.5
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball024"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				28.3	13.5	0.5
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball025"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				14.2	-10.8	-1.5
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball026"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				1.1	9.4	2.3
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball027"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				19.3	18.4	-5.8
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball028"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-2.7	-9.7	6.4
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball029"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-14.9	21.1	-5.4
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball030"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				19.8	19.0	-6.4
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball031"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				5.9	-2.2	11.4
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball032"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				1.1	10.7	8.7
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball033"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-0.4	-18.8	-7.3
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball034"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-13.0	-5.8	3.6
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball035"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				7.5	20.4	-7.6
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball036"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-8.3	-11.5	-7.1
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball037"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-12.0	-12.1	7.5
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball038"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-14.4	18.8	2.0
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball039"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				7.3	-27.9	3.1
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball040"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-12.7	-2.6	-5.4
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball041"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				14.1	-22.4	6.5
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball042"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-2.1	15.3	-6.4
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball043"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				4.1	26.5	0.5
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball044"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				22.3	6.2	-2.7
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball045"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				3.4	-7.1	-11.4
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball046"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				11.4	26.8	4.7
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball047"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				19.2	14.4	-0.6
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball048"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				25.5	-11.0	1.6
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball049"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-20.7	13.5	-4.8
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball050"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				9.9	16.3	7.1
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball051"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-16.2	-17.8	-7.0
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball052"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				3.8	26.9	2.3
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball053"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-12.4	-2.4	-0.2
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball054"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				20.4	19.4	-4.4
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball055"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-10.5	10.4	4.0
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball056"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-5.6	-4.3	-2.6
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball057"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-12.3	-1.8	-11.4
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball058"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				1.3	23.6	-7.6
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball059"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-7.0	3.2	-7.2
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball060"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				18.1	6.5	-0.7
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball061"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-26.9	-14.2	2.4
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball062"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-20.7	-1.5	-7.6
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball063"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				1.0	30.0	-0.5
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball064"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-7.8	-10.8	-7.9
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball065"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				13.8	6.2	-2.1
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball066"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-6.7	-18.8	-0.3
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball067"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-29.1	5.8	-3.4
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball068"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				16.5	3.8	-1.5
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball069"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-5.9	20.2	-5.7
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball070"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				16.2	13.4	1.7
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball071"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-28.3	-8.0	-0.8
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball072"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-14.9	17.8	1.7
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball073"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				4.1	-16.4	-1.0
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball074"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-5.6	-0.1	10.3
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball075"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-25.1	7.7	0.6
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball076"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-20.2	-1.9	-8.9
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball077"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				5.3	-24.3	4.2
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball078"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-28.1	0.7	5.7
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball079"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				16.0	16.1	3.6
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball080"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-25.1	4.5	5.8
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball081"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-7.1	-20.1	-1.4
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball082"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-29.2	-4.9	0.3
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball083"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				4.1	16.8	-3.7
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball084"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-18.3	12.4	-1.0
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball085"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				9.8	-4.7	-4.0
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball086"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-8.0	17.6	-3.9
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball087"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-8.5	22.3	2.8
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball088"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-3.0	-26.7	-4.0
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball089"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-0.5	12.1	3.6
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball090"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				6.3	-4.4	6.7
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball091"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				11.6	1.4	-8.9
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball092"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				23.3	12.4	-0.6
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball093"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				5.5	9.9	-1.2
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball094"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				3.5	-8.4	3.2
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball095"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				21.9	-9.9	-4.4
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball096"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				16.7	-0.1	-10.6
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball097"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				4.1	6.5	3.5
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball098"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				0.6	-20.7	-4.3
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball099"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				2.0	-3.2	1.7
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball100"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-11.5	1.2	0.0
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball101"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-8.1	-16.9	-5.4
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball102"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-1.7	-4.7	-0.1
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball103"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-6.3	2.3	11.1
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball104"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				12.3	-20.3	-3.2
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball105"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-12.6	17.6	0.7
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball106"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-10.9	5.1	-0.3
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball107"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-1.6	15.9	-7.1
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball108"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				4.1	-16.0	5.8
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball109"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				7.4	24.3	5.5
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball110"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-11.0	0.5	7.6
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball111"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-11.2	-8.6	-8.4
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball112"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				14.2	-12.5	-1.3
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball113"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-8.1	-10.2	-0.4
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball114"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				10.2	-20.3	1.7
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball115"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				21.5	-17.1	5.0
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball116"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				5.7	1.9	3.5
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball117"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-17.0	25.6	0.7
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball118"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				9.2	-8.9	7.7
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball119"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-26.1	-2.6	-1.2
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball120"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-7.2	-8.1	-11.3
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball121"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				11.9	17.0	-8.2
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball122"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-5.4	-17.6	-1.3
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball123"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				11.5	13.2	-3.7
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball124"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				7.6	10.8	-9.1
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball125"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-6.9	11.6	7.0
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball126"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-3.7	-17.0	7.2
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball127"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-6.6	15.6	1.1
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball128"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-10.0	-7.3	8.7
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball129"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				19.6	0.5	-9.5
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball130"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				19.9	-2.6	-3.2
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball131"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-8.0	-22.3	4.7
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball132"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-17.3	-21.9	-0.5
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball133"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-1.9	-3.6	11.0
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball134"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-9.1	13.1	-7.6
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball135"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				7.1	26.2	-6.1
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball136"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				9.3	2.3	9.8
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball137"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				3.5	12.7	-11.6
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball138"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				4.6	25.8	-2.3
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball139"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-22.6	-12.7	6.6
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball140"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-21.6	20.4	-0.2
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball141"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				12.6	-10.9	-3.0
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball142"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-0.5	-9.1	-2.3
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball143"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-10.6	-4.6	-2.7
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball144"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-0.5	-0.4	-4.6
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball145"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				25.4	-2.6	-6.8
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball146"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				4.1	6.3	-2.4
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball147"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				1.0	-1.9	-4.5
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball148"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-8.1	11.5	-2.2
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball149"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				0.0	3.1	3.6
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball150"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-16.7	-15.5	7.6
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball151"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-12.3	-2.3	4.8
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball152"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				3.6	-29.0	-4.4
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball153"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				24.6	18.3	0.2
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball154"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-24.4	12.8	-3.8
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball155"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-16.8	-20.9	-1.6
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball156"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-4.9	27.2	-4.0
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball157"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				28.5	1.4	2.1
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball158"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-5.4	-28.1	2.4
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball159"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-18.7	15.8	4.6
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball160"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-24.1	-14.2	0.8
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball161"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				13.8	-19.8	-4.4
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball162"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-16.6	21.6	3.0
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball163"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-5.1	-12.3	-4.5
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball164"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				15.9	11.5	2.9
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball165"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-14.0	22.5	1.2
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball166"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-18.4	-21.8	-2.6
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball167"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-1.2	-15.5	-1.4
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball168"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-6.6	9.4	-9.7
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball169"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				14.3	-5.9	6.2
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball170"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-6.3	24.9	4.9
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball171"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				18.8	-22.2	1.4
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball172"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-14.0	-24.2	2.6
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball173"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				9.4	5.2	-9.1
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball174"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				13.3	-23.7	-6.3
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball175"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-1.4	3.7	-11.6
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball176"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-16.0	-9.1	-8.1
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball177"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-30.2	-3.5	3.8
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball178"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				28.6	-2.2	-2.6
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball179"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				8.5	10.6	-2.5
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball180"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-12.6	-9.7	-10.0
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball181"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-18.5	6.8	-2.9
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball182"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				0.6	-10.3	11.5
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball183"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				21.1	17.6	-4.2
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball184"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				3.5	11.9	10.5
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball185"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				7.9	13.4	-9.1
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball186"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-10.7	-14.5	-3.4
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball187"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				13.0	28.7	0.2
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball188"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				14.1	-11.7	-9.7
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball189"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-23.1	-20.7	1.0
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball190"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				16.5	-15.5	-3.8
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball191"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-5.0	-17.9	6.9
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball192"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-26.3	-2.0	5.8
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball193"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				10.3	-3.5	-10.0
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball194"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-18.4	-21.0	-1.3
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball195"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-20.2	-3.7	9.5
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball196"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				7.0	-16.9	-5.2
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball197"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				24.7	0.1	-6.2
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball198"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				8.7	17.5	-4.6
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball199"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-3.2	16.5	-7.0
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+		{bone "ball200"
+			{Matrix34
+				0.0987	0	0
+				0	0.4444	0
+				0	0	0.4444
+				-8.8	9.3	-7.0
+			}
+			{VolumeView "/entity/inventory/-ammo/howitzer_shell/howitzer_shell_lod1.ply"}
+		}
+	}
+}

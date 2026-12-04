@@ -20,7 +20,7 @@
 			;   0 (macro0: E:/arsenal-tmp/wave5/armour/MACRO0.md); [G] isu122s.ext:37 body1 front 90 (version note: Gates of Hell has the ISU-122S only, hull plates the same); was macro front 90
 			{front	90}
 			;	{front	90}	;нижн€€ часть рубки
-			{rear	60}
+			{rear	60} ; 2026-12-03 (owner 105.1: "fix"): own rear 60 now read (body area rear 0); outer face, reading unchanged 60
 			{top	0.1}	;внутренн€€ стенка
 			{bottom	20}
 		}
@@ -33,7 +33,7 @@
 			;   0; [G] isu122s.ext:37 body1 front 90 (version note: Gates of Hell has the ISU-122S only, hull plates the same); was macro front 90
 			{front	90}
 			;	{front	90}	;нлд
-			{rear	0.1}	;внутренн€€ стенка
+			{rear	0.1}	;внутренн€€ стенка	; 2026-12-03 (owner: "get all the entities done, dont stop"): hidden: the class area reads 60 on the rear side of body2 (area wins over the own slot, eGameEntityArmor.cpp:135), so this own value was read by nothing; was rear 0.1, read value unchanged ; 2026-12-03 (owner 105.1: "fix"): inner face (lower nose box rear against body1, covered over its whole area in the model) 0.1 now read; read 60 before (body area rear)
 			;	{top	90}	;влд и гласис едина€ часть, лоб сварной
 			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): body2 top, upper nose (57-60 deg), own 60
 			;   ([G] isu122s.ext:38 body1 top 60, DECIDED owner); the flat roof strip in front of the casemate (2 triangles,
@@ -54,7 +54,7 @@
 			; 2026-11-29 follow-up (owner: "40.1 approved", armour split; "Assume goh is right"): body3 (engine deck) front, inner bulkhead, 20, read now that the body macro
 			;   front is 0; [G] isu122s.ext:64 engine2 front 20 (as the IS-2 body3 front, T-23) (version note: Gates of Hell has the ISU-122S only, hull plates the same); was own 10 (Godny), read macro 90
 			{front	20}	;внутренн€€ стенка мто
-			{rear	60}
+			{rear	60} ; 2026-12-03 (owner 105.1: "fix"): own rear 60 now read (body area rear 0); outer face, reading unchanged 60
 			{top	30}
 			{bottom	20}
 		}
@@ -65,7 +65,7 @@
 		{able {holed}}
 		{thickness 75
 			{front	90}
-			{rear	60}
+			{rear	60} ; 2026-12-03 (owner 105.1: "fix"): own rear 60 now read (body area rear 0); outer face, reading unchanged 60
 			{top	30}
 			{bottom	20}
 		}
@@ -82,18 +82,19 @@
 			;   macro front is 0 (the comment above, front stays the macro 90, is out of date); [G] isu122s.ext:51 body3 65 (version note: Gates of Hell has the ISU-122S only, hull plates the same); was macro front 90
 			{front	65}
 			;	{front	65}
-			{rear	0.1}	;внутренн€€ стенка
+			{rear	0.1}	;внутренн€€ стенка	; 2026-12-03 (owner: "get all the entities done, dont stop"): hidden: the class area reads 60 on the rear side of body5 (area wins over the own slot, eGameEntityArmor.cpp:135), so this own value was read by nothing; was rear 0.1, read value unchanged ; 2026-12-03 (owner 105.1: "fix"): inner face (gun housing rear against the casemate body4, covered over its whole area in the model) 0.1 now read; read 60 before (body area rear)
 		}
 	}
 	("vol_body_hole_only" name(hole_man))
 	{volume "mantlet"
-		{thickness 100
-			;	{front	100}
-			{rear	15}	;орудие дает небольшую броню
-		}
+		; 2026-12-03 (owner: "get all the entities done, dont stop"): hidden: the class area reads front 94.7, top 94.7, left 94.7, right 94.7, rear 94.7, bottom 94.7 on every side of mantlet (area wins over the own slot, eGameEntityArmor.cpp:135), so this own block was read by nothing; was thickness 100, rear 15, read values unchanged
+		;{thickness 100
+		;	;	{front	100}
+		;	{rear	15}	;орудие дает небольшую броню
+		;}
 	}
 	{volume "engine"
-		{thickness 10}
+		;{thickness 10}	; 2026-12-03 (owner: "get all the entities done, dont stop"): hidden: the class area reads front 40, top 30, left 75, right 75, rear 60, bottom 30 on every side (area wins over the own slot, eGameEntityArmor.cpp:135), so this own value was read by nothing; was {thickness 10} on engine, read values unchanged
 	}
 	; 2026-11-29 wave8 boxes last (owner: "if they can stop an he shell or affect pen keep them"): new volumes detail5 (right rear), detail6 (right front), detail7
 	;   (left front) and detail2_1 (left rear) for the four external fuel tanks of the detail4 mesh, boxes on bone detail4
@@ -117,7 +118,7 @@
 	; 2026-11-29 follow-up (owner: "40.1 approved", armour split; "Assume goh is right"): macro front 90 -> 0 so every body volume shows its own front (body1 90, body2 90,
 	;   body3 20, body4 90, body5 65, all set above; no face falls to 0); rear 60 stays on the area; the older comments that say
 	;   front 90 stays or body5 front reads the macro 90 are out of date; was armor(90 0 60 0)
-	("armor_spa_heavy" armor(0 0 60 0))
+	("armor_spa_heavy" armor(0 0 0 0)) ; 2026-12-03 (owner 105.1: "fix"): inner-face fix: body area rear 0, every body volume reads its own rear: body1, body3, body4 60 (outer, own lines, reading unchanged), body2 and body5 rear 0.1 (inner faces, model check E:/arsenal-tmp/wave22/tanks/scripts/inner.js); was armor(0 0 60 0)
 	; 2026-11-29 (owner: "yes", per-unit track figure; "5.2 change to gates", "Assume goh is right"): tracks 30, [G] isu122s.ext:11 (ISU-122S, the other version: Gates of Hell has no plain ISU-122); was 20
 	;   (class macro armor_spa_heavy, properties/tank_unarmed.ext). The own slot of trackleft / trackright is hidden while the
 	;   area is non-zero (eGameEntityArmor.cpp:135-137), so the "track" area is named again here: same-name settings merge

@@ -4,5 +4,13 @@
 	{props "cornered" "steel" "parts" "construction" "wall" "burning"}
 	("armor_heavy" args 1.0)
 	{Extension "bunker_01_door_01.mdl"}
+	; armour 2026-12-03, owner "get all the entities done" (bunkers: "included"). Read before changing a figure:
+	; body* and roof* volumes here are ray cast (construction_generic.inc armor_construction, the same rule as
+	; Gates of Hell construction_generic.inc [G]): thickness = path through the volume x steelEquivalent of the
+	; material x 1000. Material here: steel 0.1, so 1 m reads 100 mm.
+	; The mm() / Thickness figures of body* volumes below are not read (left as they were).
+	; Modelled: 0.06 m = 6 mm.
+	; Steel reads 0.1 per mm in this game (Gates of Hell 0.35): a 60 mm leaf reads 6 mm. Real: gas-lock doors about 1 in [H1].
+	; set/material.set steel steelEquivalent is the place to fix it, not this def. Listed.
 	("vol_body_tagged" name(body) mm(50))
 }

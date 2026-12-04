@@ -5,9 +5,11 @@
 	{targetSelector "cannon_rocket"}
 
 	("armor_medium")
+	{armor {setting "gun" {thickness 6}}}	; 2026-12-03 armour split ("Then keep working on the armor updates"; 85.1 "use actual"): gun 6 [G] 150mm_nebelwerfer41.def:14 tubes, was 7
+	{armor {setting "wheel" {thickness 0.5}}}	; 2026-12-03 armour split ("Then keep working on the armor updates"; 85.1 "use actual"): wheel 0.5 [G] 150mm_nebelwerfer41.def:11-12 pneumatic wheel, was 14
 
 	; --- Godny hitbox armor (ported from GodnyMod: nebelwerfer41.def) ---
-	("vol_body_part_lower" name(body2))
+	("vol_body_part_lower" name(body))	; 2026-12-03 ("get all the entities done, dont stop"): setup fault a, the model has one carriage volume "body"; was name(body2) (no such volume)
 	; --- end Godny hitbox armor ---
 	("wheel" args "wheelright")
 	("wheel" args "wheelleft")
@@ -60,6 +62,10 @@
 	}
 
 	{mass 770}
+	{volume "standl" {thickness 7}}	; 2026-12-03 ("get all the entities done, dont stop"; owner 93.2: "old carriage"): trail or stand standl 7, the old carriage figure; was 0 (no area, no own figure)
+	{volume "standr" {thickness 7}}	; 2026-12-03 ("get all the entities done, dont stop"; owner 93.2: "old carriage"): trail or stand standr 7, the old carriage figure; was 0 (no area, no own figure)
+	{volume "sup1" {thickness 7}}	; 2026-12-03 ("get all the entities done, dont stop"; owner 93.2: "old carriage"): support leg sup1 7, the old carriage figure; was 0 (no area, no own figure)
+	{volume "sup2" {thickness 7}}	; 2026-12-03 ("get all the entities done, dont stop"; owner 93.2: "old carriage"): support leg sup2 7, the old carriage figure; was 0 (no area, no own figure)
 	{Extension "Nebelwerfer41.mdl"}
 	(include "/properties/selection/cannon.inc"  scale(0.7))
 

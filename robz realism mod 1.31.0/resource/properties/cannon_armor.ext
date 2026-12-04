@@ -50,13 +50,22 @@
 			{durability {blast {value %t_dur}}}
 			{volumes "body*"}
 		}
+		; 2026-12-03 owner: "106.4 yes all" (answers 107.4, areas for volumes no area catches) and owner 93.2 "old carriage": gun stands and trails
+		; standl*, standr*, stand* 7 mm, the old carriage figure; last in order, so it takes no volume another area wins; defs with their own
+		; {setting "stand"} merge into this area (same name, eGameEntityArmor.cpp:314-328); was no area (stands read their own line or 0)
+		{setting "stand"
+			{thickness 7} ; stand area
+			{volumes "standl*" "standr*" "stand*"}
+		}
 	}
 )
 
 ; armor_mortar: calls "armor_cannon"
 ;   e.g. ("armor_mortar")
 (define "armor_mortar"
-	("armor_cannon" tur(5) t_thr(3) t_dur(8) s(3) b(5) w(10))
+	; 2026-12-03 owner 86.1: "yes, some tires were puncture resistant": mortar wheels w 10 -> 0.5, pneumatic tyre figure; the only armor_mortar defs
+	; with wheel volumes are type4_200mm and type4_200mm_elite (no source for those wheels, listed); was w(10)
+	("armor_cannon" tur(5) t_thr(3) t_dur(8) s(3) b(5) w(0.5))
 )
 ; armor_light: calls "armor_cannon"
 ;   e.g. ("armor_light" args 0.5)

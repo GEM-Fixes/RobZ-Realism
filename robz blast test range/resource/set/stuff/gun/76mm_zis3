@@ -1,0 +1,40 @@
+; TEST COPY of RobZ set/stuff/gun/76mm_zis3, unchanged (blast test range, canister_v2 2026-11-30, build/canister_v2.js): owner "sharpnel needs an artillery piece to test"
+{from "pattern gun"      ; "zis3", "su76"
+	{filling "bullet76 rus"}
+	{fireSound "gun/50to76_cal/76mm_zis3"}
+	{reloadSound "gun_r00"}
+	{rechargeTime 7}
+	("range_short")
+
+	{range 190 190}
+	("speed_all" speed(680) apcr(950) fg(680) heat(355))
+	("caliber_medium")
+	{projectileDamage 81}
+	("damage_170" at20(86) at100(74) at170(67) at215(57) at250(38) max(190))
+	{parameters "br350b"
+		("damage_170" at20(91) at100(79) at170(67) at215(57) at250(48) max(190))
+	}
+	{parameters "apbc"
+		("damage_170" at20(92) at100(77) at170(73) at215(64) at250(55) max(190))
+	}
+	{parameters "heat"
+		("damage_heat" damage(87) max(190))
+	}
+	{parameters "apcr"
+		("damage_170" at20(116) at100(102) at170(92) at215(78) at250(60) max(190))
+	}
+	{parameters "fg"
+		{range 180 180}
+	}
+	; canister block removed: owner 32.2 "drop the zis then" 2026-11-29; no canister for the ZiS-3; F-32, F-34, ZiS-5 and L-11 keep bullet76 rus canister (notes/robz-canister-speed-research.md sec 4)
+	("accuracy_medium_10m_he")
+	{parameters "shrapnel"	; Sh-354, fixed time fuze: bursts at 89.17 m game, zone ends at 180 m = HE range 180 - nothing raised (shrapnel build 2026-11-29).
+		{range 180 180}	; = this gun's HE {parameters "fg"} range: no range raised 2026-11-29
+		{speed 680}	; = this gun's HE speed 2026-11-29
+		{gravity 1.5}	; = this gun's HE gravity (range_short); was 10, a shrapnel build error fixed 2026-11-29 (KT-28 follow-up); the carrier keeps this arc
+		{healthDamage 500}	; the man the head itself strikes dies, as the canister round 2026-11-29
+		{projectileDamage 3}	; head pierce, mm: the 76 mm canister ball pierce (owner S8 "use the penetration you made for the canister balls") 2026-11-29
+		{projectileDamageTable {0 3} {16 2} {32 1}}	; as the 76 mm canister block (study 9.3 real 0 / 50 / 100 m x k) 2026-11-29
+		{bullet_view "howitzer_shell" {tail "shrapnel_tail_76" "root"}}	; the tail fx emits shrapnel_carrier_76 2026-11-29 | 2026-11-30 (owner: "the zones are not working"): tail bone "root", was "basis". The shell model has no bone basis, so the engine left the tail off and no carrier was made (eEntityAPI.cpp:177-180)
+	}
+}

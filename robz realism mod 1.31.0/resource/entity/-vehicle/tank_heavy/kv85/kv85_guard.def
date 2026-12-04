@@ -10,81 +10,117 @@
 	{volume "body1"	;нижн€€ часть корпуса
 		{tags "body"}
 		{component "body"}
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): body1, lower hull; [G] kv85.ext:22-29, :57-64
 		{thickness 60
-			{front	75}	;нлд
-			{rear	75}
-			{top	0.1}	;внутренн€€ стенка
-			{bottom	30}
-			{right	40}	;гласис
+			; cast: nominal 85 mm x 0.8863 (Gates of Hell cast-steel formula at a 75 mm shell, CastSteel 0.77 hull_armor kv85.ext:57, applique 25 + lower nose 60; owner 2026-11-29 "As recommended") = 75.3
+			{front	75.3}	; lower nose 60 + 25 applique, was 100 | old note:нлд
+			{rear	60}	; lower rear plates 60 [G] engine1 :44, was 75
+			{top	0.1}	; inner face under body2 / body3, was 40 | old note:внутренн€€ стенка
+			{bottom	30}	; belly 30 [G] body1 :22, was 40
+			{left	60}	; hull sides 60 (both sides), was 75
+			; cast: nominal 75 mm x 0.8703 (Gates of Hell cast-steel formula at a 75 mm shell, CastSteel 0.77 hull_armor kv85.ext:57 top, applique 25 + glacis 50; owner 2026-11-29 "As recommended") = 65.3
+			{right	65.3}	; upper glacis 50 + 25 applique (the faces ahead of the driver plate), was 75 | old note:гласис
 		}
 	}
 	{volume "body2"	;верхн€€ часть корпуса
 		{tags "body"}
 		{component "body"}
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): body2, fighting compartment; [G] kv85.ext:30-37
 		{thickness 60
-			{front	75}	;мехвод
-			{rear	10}	;внутренн€€ стенка мто
-			{top	40}
-			{bottom	0.1}	;внутренн€€ стенка
+			{front	75}	; driver plate 75 [G] body2 :30, was 100 | old note:мехвод
+			{rear	0.1}	; inner wall against body3, was 75 | old note:внутренн€€ стенка мто
+			{top	40}	; hull roof 40 [G] body2 top, was 40
+			{bottom	0.1}	; inner face over body1, was 40 | old note:внутренн€€ стенка
+			{left	60}	; upper hull side 60, was 75
+			{right	60}	; upper hull side 60, was 75
 		}
 	}
 	{volume "body3"	;моторное верх
 		{tags "body"}
 		{component "body"}
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): body3, engine compartment top; [G] kv85.ext:50-56
 		{thickness 60
-			{front	0.1}	;внутренн€€ стенка
-			{rear	40}
-			{top	30}
-			{bottom	20}
+			{front	0.1}	; inner faces (floor over body1, wall against body2), was 100 | old note:внутренн€€ стенка
+			{rear	60}	; upper rear plate 60 [G] engine2 :50, was 75
+			{top	30}	; engine deck 30 [G] engine2 top, was 40
+			{bottom	60}	; underside of the rear overhang, part of the rear plates 60, was 40
+			{left	60}	; hull side 60, was 75
+			{right	60}	; hull side 60, was 75
 		}
 	}
 	{volume "body4"	;погон башни
 		{tags "body"}
 		{component "body"}
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): body4, turret ring cheeks; [G] kv85.ext:38-43 (body3 / body4 cheek 40)
+		; old commented line kept:{top 40}
 		{thickness 40
-			{front	0.1}	;внутренн€€ стенка
-			{rear	10}	;внутренн€€ стенка мто
-			;	{top	40}
-			{bottom	30}
+			{front	0.1}	; inner face, was 100 | old note:внутренн€€ стенка
+			{rear	0.1}	; inner face, was 75 | old note:внутренн€€ стенка мто
+			{top	40}	; cheek 40, was 40
+			{bottom	40}	; cheek 40, was 40
+			{left	40}	; cheek 40, was 75
+			{right	40}	; cheek 40, was 75
 		}
 	}
 	{volume "turret"
 		{tags "turret"}
 		{component "turret"}
 		{able {holed}}
-		{thickness 100
-			;	{front	100}
-			;	{rear	100}
-			{top	40}
-			{bottom	20}
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret, cast IS-85 turret; [G] kv85.ext:65-77 (turret1 / turret2 100, top 30, CastSteel 0.8063); as the IS-1 build
+		; old commented line kept:{front 100}
+		; old commented line kept:{rear 100}
+		{thickness 94.7
+			; cast: nominal 100 mm x 0.9466 (Gates of Hell cast-steel formula at a 75 mm shell, CastSteel 0.8063; owner 2026-11-29 "As recommended") = 94.7
+			{front	94.7}	; cast turret front 100, was 100
+			{rear	94.7}	; cast turret rear 100, was 60
+			; cast: nominal 30 mm x 0.8346 (Gates of Hell cast-steel formula at a 75 mm shell, CastSteel 0.8063; owner 2026-11-29 "As recommended") = 25
+			{top	25}	; turret roof 30 cast, was 20
+			{bottom	94.7}	; ring faces read as turret wall (as the IS-1 build), was 20
+			{left	94.7}	; cast turret side 100, was 90
+			{right	94.7}	; cast turret side 100, was 90
 		}
 	}
 	("vol_turret_hole_only" name(hole_man))
 	{volume "mantlet"
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet, own slots now shown (mantlet macro 0); [G] kv85.ext:75 (turret3 100, not cast); layered: in front of turret 94.7
+		; old commented line kept:{front 100}
 		{thickness 100
-			;	{front	100}
-			{rear	15}	;орудие дает небольшую броню
+			{front	100}	; mantlet 100, was 95
+			{rear	0.1}	; inner face inside the turret (IS-1 kept 100 here: macro t(100)), was 95 | old note:орудие дает небольшую броню
+			{top	100}	; mantlet 100, was 95
+			{bottom	100}	; mantlet 100, was 95
+			{left	100}	; mantlet 100, was 95
+			{right	100}	; mantlet 100, was 95
 		}
 	}
 	{volume "engine"
-		{thickness 10}
+		;{thickness 10}	; 2026-12-03 (owner: "get all the entities done, dont stop"): hidden: the class area reads front 40, top 70, left 60, right 60, rear 75, bottom 70 on every side (area wins over the own slot, eGameEntityArmor.cpp:135), so this own value was read by nothing; was {thickness 10} on engine, read values unchanged
 	}
 	; --- end Godny hitbox armor ---
-	{volume "turret1"
-		{tags "turret"}
-		{component "turret"}
-	}
-	{volume "turret2"
-		{tags "turret"}
-		{component "turret"}
-	}
-	{volume "turret3"
-		{tags "turret"}
-		{component "turret"}
-	}
-	("armor_heavy" turret(100 90 60 20) body(100 75 75 40))
+	; 2026-12-03 (owner: "get all the entities done, dont stop"): dead line, model kv-85.mdl has no volume turret1, turret2, turret3 (armour tool: not in the model; no part of that name or spelling); was tag turret and component only, no figure
+	;{volume "turret1"
+	;	{tags "turret"}
+	;	{component "turret"}
+	;}
+	;{volume "turret2"
+	;	{tags "turret"}
+	;	{component "turret"}
+	;}
+	;{volume "turret3"
+	;	{tags "turret"}
+	;	{component "turret"}
+	;}
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): macro areas set to 0 so the own slots of body1-4 and turret show (area 0 = own slot,
+	;   eGameEntityArmor.cpp:135-137); was turret(100 90 60 20) body(100 75 75 40)
+	("armor_heavy" turret(0 0 0 0) body(0 0 0 0))
 	("armor_engine"  t(40 60 75 70))
-	("armor_mantlet" t(95))
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet area 0 so its own slots show (100, inner rear 0.1); was t(95)
+	("armor_mantlet" t(0))
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): the mantlet has a plate behind it (turret front 94.7), so it is part of the gun
+	;   (owner 2026-11-29: "use layered plates and move the mantlet to gun group , remove it from the spalling"): the tag
+	;   "mantlet_gun" takes it out of the spall rows and the turret hit rows; "-turret" drops the turret tag set by
+	;   armor_mantlet; was: counted as turret
+	{volume "mantlet" {tags "-turret mantlet_gun"}}
 	("rus_2-5x_sight")
 
 	{extender "enumerator"}

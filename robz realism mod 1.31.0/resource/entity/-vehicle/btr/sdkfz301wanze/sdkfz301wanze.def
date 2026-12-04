@@ -7,7 +7,9 @@
 	{targetSelector "cannon_rocket"}
 	{patherId "tank.light"}
 
-	("armor_medium" turret(0) body(10 10 10 10))
+	; 2026-11-30 armour split ("yes begin doing it"): body area 0 so the own slots of body1-3 below are read
+	;   (eGameEntityArmor.cpp:135). Figures from [M] MACE wanze.ext:27-52 (Gates of Hell has no Wanze). Was body(10 10 10 10).
+	("armor_medium" turret(0) body(0 0 0 0))	; was body(10 10 10 10)
 	("armor_engine"  t(10 10 10 10))
 	{boarder
 		{anm "driver"
@@ -76,22 +78,49 @@
 		)
 	}
 	{Extension "sdkfz301wanze.mdl"}
-	("vol_body_part_component_first" name(body1))
-	("vol_body_part_component_first" name(body2))
-	("vol_body_part_component_first" name(body3))
+	; 2026-11-30 armour split ("yes begin doing it"): own plates; slots mapped on the model (gerhalf/geo); every slot read 10 (body area).
+	{volume "body1"	; rear deck plate over the engine
+		{component "body"}
+		{tags "body"}
+		{thickness 10	; 2026-11-30 armour split ("yes begin doing it"): deck and its edges, [M] MACE wanze.ext:30 (top 10); was 10 (body area)
+			{front	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner face (this slot faces down, onto the engine); was 10 (body area)
+		}
+	}
+	{volume "body2"	; hull
+		{component "body"}
+		{tags "body"}
+		{thickness 10	; 2026-11-30 armour split ("yes begin doing it"): sides (top and front slots) and rear (left slot), [M] MACE wanze.ext:28; was 10 (body area)
+			{rear	5}	; 2026-11-30 armour split ("yes begin doing it"): belly (this slot faces down), [M] MACE wanze.ext:31; was 10 (body area)
+			{right	20}	; 2026-11-30 armour split ("yes begin doing it"): front plate, [M] MACE wanze.ext:29; was 10 (body area)
+			{bottom	10}	; 2026-11-30 armour split ("yes begin doing it"): hull top (this slot faces up), [M] MACE wanze.ext:30; was 10 (body area)
+		}
+	}
+	{volume "body3"	; driver box at the nose
+		{component "body"}
+		{tags "body"}
+		{thickness 10	; 2026-11-30 armour split ("yes begin doing it"): sides, [M] MACE wanze.ext:42; was 10 (body area)
+			{front	20}	; 2026-11-30 armour split ("yes begin doing it"): front, [M] MACE wanze.ext:43; was 10 (body area)
+			{rear	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner face on the hull; was 10 (body area)
+			{top	10}	; 2026-11-30 armour split ("yes begin doing it"): roof, [M] MACE wanze.ext:44; was 10 (body area)
+		}
+	}
 	{Volume "engine"
 		{component "engine"}
 	}
 	{volume "inventory"
 		{thickness 1}
 	}
+	{Volume "shieldl3" {thickness 5}}	; 2026-12-03 (owner: "get all the entities done"; "Assume goh is right"): model volume read 0 with no figure; launcher shield, left 3, as shieldr1-3: 5 [M] MACE wanze.ext:15-25; was no line (read 0)
 	{Volume "shieldr1"
-		{thickness 10}
+		{thickness 5	; 2026-11-30 armour split ("yes begin doing it"): launcher shield, [M] MACE wanze.ext:15-25; was 10
+		}
 	}
 	{Volume "shieldr2"
-		{thickness 10}
+		{thickness 5	; 2026-11-30 armour split ("yes begin doing it"): launcher shield, [M] MACE wanze.ext:15-25; was 10
+		}
 	}
 	{Volume "shieldr3"
-		{thickness 10}
+		{thickness 5	; 2026-11-30 armour split ("yes begin doing it"): launcher shield, [M] MACE wanze.ext:15-25; was 10
+		}
 	}
 }

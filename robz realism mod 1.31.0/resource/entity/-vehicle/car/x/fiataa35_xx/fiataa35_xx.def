@@ -17,7 +17,19 @@
 	{Volume "part1"
 	}
 	{volume "turret"
-		{thickness 5
+		;{thickness 5
+		;}
+		;{thickness 15	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living fiataa35 figures (same volume); was 5/5/5/5/5/5 (front/top/left/right/rear/bottom)
+		;}
+		{thickness 2	; 2026-12-03 (owner: "get all the entities done, dont stop"): wave22 re-run, wreck takes what the living fiataa35 reads now (same volume); was 15/15/15/15/15/15 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "gun"	; 2026-12-03 (owner: "get all the entities done"): added, the wreck read 0/0/0/0/0/0 here
+		{thickness 15	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living fiataa35 figures (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "gun_rot"	; 2026-12-03 (owner: "get all the entities done, dont stop"): added, the wreck read 0/0/0/0/0/0 here
+		{thickness 2	; 2026-12-03 (owner: "get all the entities done, dont stop"): wave22 re-run, wreck takes what the living fiataa35 reads now (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
 		}
 	}
 }

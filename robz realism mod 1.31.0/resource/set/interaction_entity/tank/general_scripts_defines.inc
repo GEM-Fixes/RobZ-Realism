@@ -1396,7 +1396,11 @@
 		}
 		{damage_report "internal" "Internal damage caused by broken gun breech"}
 		{if rand 0.5
-			{components "gun_drive" break}
+			; 2026-12-03 Owner 2026-12-03: "Also make sure all the properties, tags, and components and all their relevant scripting makes sense."
+			; was {components "gun_drive" break}: no def, model or component list has gun_drive, so the roll did nothing;
+			; the report beside it names the vertical drive.
+			{components "vertical_drive" break}
+			{if not broken "vertical_drive" 1 {if not destroyed "vertical_drive" 1 {con "ROBZ-ALERT robz_gun_breech_vertical_drive_missing: gun_breech_fire found no vertical_drive part to break, general_scripts_defines.inc"}}}
 			{damage_report "vertical_drive" "<c(FFFF00)>Vertical gun drive damaged<c(FFFFFF)>"}
 		}
 		{if rand 0.35
@@ -1591,13 +1595,20 @@
             ("cut_shield_part" args "shieldr7")
             ("cut_shield_part" args "shieldr8")
             ("cut_shield_part" args "shieldr9")
+            ("cut_shield_part" args "shieldr10")	; 2026-12-03 (owner: "102.2 yes", fix the plain faults): shieldr10 added, models have it; was not listed
             ("cut_shield_part" args "shieldl1")
             ("cut_shield_part" args "shieldl2")
             ("cut_shield_part" args "shieldl3")
             ("cut_shield_part" args "shieldl4")
             ("cut_shield_part" args "shieldl5")
             ("cut_shield_part" args "shieldl6")
+            ("cut_shield_part" args "shieldl7")	; 2026-12-03 (owner: "102.2 yes", fix the plain faults): shieldl7 added, models have it; was not listed
             ("cut_shield_part" args "shieldl8")
+            ("cut_shield_part" args "shieldl9")	; 2026-12-03 (owner: "102.2 yes", fix the plain faults): shieldl9 added, models have it; was not listed
+            ("cut_shield_part" args "shieldl10")	; 2026-12-03 (owner: "102.2 yes", fix the plain faults): shieldl10 added, models have it; was not listed
+            ; ALERT robz_shield_part_unlisted (2026-12-03): a broken shield part numbered past this list (shieldl11, shieldr11) is not torn
+            ;   off; add it to the list. Costs two part tests per shield break.
+            {if component "shieldl11" {con "ROBZ-ALERT robz_shield_part_unlisted: shield part shieldl11 broke but is not in the cut_shield_part list, in general_scripts_defines.inc break"} else component "shieldr11" {con "ROBZ-ALERT robz_shield_part_unlisted: shield part shieldr11 broke but is not in the cut_shield_part list, in general_scripts_defines.inc break"}}
 
        else component "armor_hull"
 			("cut_shield_part" args "armor_hull")

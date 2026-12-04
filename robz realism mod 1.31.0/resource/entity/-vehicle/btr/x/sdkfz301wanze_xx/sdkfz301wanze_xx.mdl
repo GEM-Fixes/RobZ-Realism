@@ -49,15 +49,17 @@
 		}
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz301wanze.mdl volume "body1" replaces the wreck volume of that name; .vol body1.vol copied as body1_live.vol
 {Volume "body1"
-	{Polyhedron "body1.vol"}
+	{Polyhedron "body1_live.vol"}
 	{Bone "body"}
 	{Position -21.4628	-0.0798272	15.3272}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz301wanze.mdl volume "body2" replaces the wreck volume of that name; .vol body2.vol copied as body2_live.vol
 {Volume "body2"
-	{Polyhedron "body2.vol"}
+	{Polyhedron "body2_live.vol"}
 	{Bone "body"}
-	{Position -0.212248	-0.0452634	6.6025}
+	{Position -0.212248	-0.0452633	6.6025}
 }
 {Volume "part1"
 	{Polyhedron "part1.vol"}
@@ -103,4 +105,27 @@
 		-0.0540871	-0.0283917	0.998132
 		4.56069	-15.716	1.83025
 	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz301wanze.mdl volume "body3" added
+{Volume "body3"
+	{Polyhedron "body3.vol"}
+	{Bone "body"}
+	{Position 26.3144	0.0136493	7.95502}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz301wanze.mdl volume "inventory" added
+{Volume "inventory"
+	{Box 14.203 9.3334 8.97833}
+	{Bone "body"}
+	{Matrix34
+		1	0	0
+		0	0	1
+		0	-1	0
+		3.22496	5.19552	8.63937
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz301wanze.mdl volume "ram" added
+{Volume "ram"
+	{Polyhedron "ram.vol"}
+	{Bone "body"}
+	{Position -1.12699	-0.109798	-7.39265}
 }

@@ -30,11 +30,21 @@
 			{threshold {pierce {calibre %calibre}}}
 			{ray_cast_thickness}
 			{volumes "body*"}
+			{volumes "box*" "wire*" "wires*" "wood*" "door*"}	; 2026-12-03 owner 107.5 "do it": added, was body* only; Gates of Hell construction_generic.inc covers these names [G]
 		}
 		{setting "roof"
 			{threshold {pierce {calibre %calibre}}}
 			{ray_cast_thickness}
 			{volumes "roof*"}
+			{volumes "floor*"}	; 2026-12-03 owner 107.5 "do it": added, was roof* only; floors read path x the props material [G] Gates of Hell roof area
+		}
+		; 2026-12-03 owner 107.5 "do it": window area added, windows were on no area and read their own Thickness (vanilla 0.2).
+		; A window is a glass pane of 3-4 mm: at glass steelEquivalent 0.001 that is about 0.004 mm, so it stops nothing.
+		; The area gives that as a flat figure; 0.01 is the least figure the mod uses (no zero: the engine warns on 0) [E].
+		; Not ray cast: an area cannot name a material, and the props material (concrete, wood) would read the opening as wall.
+		{setting "window"
+			{volumes "window*"}
+			{thickness 0.01}
 		}
 	}
 )

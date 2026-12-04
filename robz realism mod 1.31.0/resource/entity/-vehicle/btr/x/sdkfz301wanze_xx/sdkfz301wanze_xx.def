@@ -1,8 +1,15 @@
 {game_entity
 	{Extension "sdkfz301wanze_xx.mdl"}
 	{Volume "body1"
+		{thickness 10	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living sdkfz301wanze figures (geometry differs, slots agree); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{front 0.1}	; was 0
+		}
 	}
 	{Volume "body2"
+		{thickness 10	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living sdkfz301wanze figures (geometry differs, slots agree); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{right 20}	; was 0
+			{rear 5}	; was 0
+		}
 	}
 	{Volume "part1"
 	}
@@ -13,5 +20,17 @@
 	{Volume "trackleft"
 	}
 	{Volume "trackright"
+	}
+	{volume "body3"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{tags "body"}	; living tags of the copied volume, was none
+		{thickness 10	; 2026-12-03 (owner: "Copy them"): wreck volume = the living sdkfz301wanze volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{front 20}	; was 0
+			{rear 0.1}	; was 0
+		}
+	}
+	{volume "inventory"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{tags "explosive"}	; living tags of the copied volume, was none
+		{thickness 1	; 2026-12-03 (owner: "Copy them"): wreck volume = the living sdkfz301wanze volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
 	}
 }

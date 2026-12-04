@@ -3,17 +3,48 @@
 	{volume "body"
 		{tags "body"}
 		{component "body"}
-		{thickness 30
-			{front 	60}
-			{top 	60}
-			{bottom	15}
-			{rear	30}
+		;{thickness 30
+			;{front 	60}
+			;{top 	60}
+			;{bottom	15}
+			;{rear	30}
+		;}
+		{thickness 60	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living matildamk1 figures (same volume); was 60/60/30/30/30/15 (front/top/left/right/rear/bottom)
+			{top 20}	; was 60
+			{rear 0.1}	; was 30
+			{bottom 20}	; was 15
 		}
 	}
 	{volume "turret"
-		{thickness 60 0.3
-			{top	25}
+		;{thickness 60 0.3
+			;{top	25}
+		;}
+		{thickness 60	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living matildamk1 figures (same volume); was 60/25/60/60/60/60 (front/top/left/right/rear/bottom)
+			{front 12}	; was 60
 		}
 	}
 	{Extension "matildamk1_xx.mdl"}
+	{volume "body1"	; 2026-12-03 (owner: "get all the entities done"): added, the wreck read 0/0/0/0/0/0 here
+		{thickness 60	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living matildamk1 figures (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{front 65}	; was 0
+			{rear 0.1}	; was 0
+			{bottom 20}	; was 0
+		}
+	}
+	{volume "engine"	; 2026-12-03 (owner: "get all the entities done"): added, the wreck read 0/0/0/0/0/0 here
+		{thickness 60	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living matildamk1 figures (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{front 10}	; was 0
+			{top 20}	; was 0
+			{bottom 12}	; was 0
+		}
+	}
+	{volume "crew"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{thickness 1	; 2026-12-03 (owner: "Copy them"): wreck volume = the living matildamk1 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "inventory"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{tags "explosive"}	; living tags of the copied volume, was none
+		{thickness 0.1	; 2026-12-03 (owner: "Copy them"): wreck volume = the living matildamk1 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
 }

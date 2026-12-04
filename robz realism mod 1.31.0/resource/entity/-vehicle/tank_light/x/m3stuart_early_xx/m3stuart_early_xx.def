@@ -3,37 +3,66 @@
 	{volume "body"
 		{tags "body"}
 		{component "body"}
-		{thickness 25
-			{front 	44}
-			{top 	13}
-			{bottom	13}
-			{rear	25}
+		;{thickness 25
+			;{front 	44}
+			;{top 	13}
+			;{bottom	13}
+			;{rear	25}
+		;}
+		{thickness 25.4	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living m3stuart_early figures (same volume); was 44/13/25/25/25/13 (front/top/left/right/rear/bottom)
+			{front 44.4}	; was 44
+			{top 15.8}	; was 13
+			{bottom 10}	; was 13
 		}
 	}
 	{volume "body2"
 		{tags "body"}
 		{component "body"}
-		{thickness 25
-			{front 	44}
-			{top 	13}
-			{bottom	13}
-			{rear	25}
+		;{thickness 25
+			;{front 	44}
+			;{top 	13}
+			;{bottom	13}
+			;{rear	25}
+		;}
+		{thickness 25.4	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living m3stuart_early figures (same volume); was 44/13/25/25/25/13 (front/top/left/right/rear/bottom)
+			{front 38.1}	; was 44
+			{top 12.7}	; was 13
+			{rear 0.1}	; was 25
+			{bottom 0.1}	; was 13
 		}
 	}
 	{volume "body3"
 		{tags "body"}
 		{component "body"}
-		{thickness 25
-			{front 	44}
-			{top 	13}
-			{bottom	13}
-			{rear	25}
+		;{thickness 25
+			;{front 	44}
+			;{top 	13}
+			;{bottom	13}
+			;{rear	25}
+		;}
+		{thickness 25.4	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living m3stuart_early figures (same volume); was 44/13/25/25/25/13 (front/top/left/right/rear/bottom)
+			{front 0.1}	; was 44
+			{top 12.7}	; was 13
+			{bottom 0.1}	; was 13
 		}
 	}
 	{volume "turret"
-		{thickness 25 0.3
-			{front	38}
+		;{thickness 25 0.3
+			;{front	38}
+		;}
+		{thickness 31.8	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living m3stuart_early figures (same volume); was 38/25/25/25/25/25 (front/top/left/right/rear/bottom)
+			{rear 38.1}	; was 25
+			{bottom 12.7}	; was 25
 		}
 	}
 	{Extension "m3stuartus_xx.mdl"}
+	{volume "crew"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{thickness 1	; 2026-12-03 (owner: "Copy them"): wreck volume = the living m3stuart_early volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "inventory"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{tags "explosive"}	; living tags of the copied volume, was none
+		{thickness 0.1	; 2026-12-03 (owner: "Copy them"): wreck volume = the living m3stuart_early volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
 }

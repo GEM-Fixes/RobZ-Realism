@@ -383,6 +383,7 @@
         }
     }
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living p40.mdl volume "trackleft" replaces the wreck volume of that name
 {Volume "trackleft"
     {Box 99.2021 6.0868 22.4604}
     {Bone "wheelsl"}
@@ -393,6 +394,7 @@
         -2.3578 2.6485 0.5266
     }
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living p40.mdl volume "trackright" replaces the wreck volume of that name
 {Volume "trackright"
     {Box 98.3268 5.9055 22.3622}
     {Bone "wheelsr"}
@@ -403,6 +405,7 @@
         -2.4290 2.7775 -2.0918
     }
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living p40.mdl volume "gun" replaces the wreck volume of that name
 {Volume "gun"
     {Cylinder 2.23652 25.66140}
     {Bone "Gun"}
@@ -413,26 +416,19 @@
         -12.1358 0.0764 -0.2733
     }
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living p40.mdl volume "body1" replaces the wreck volume of that name; .vol body1.vol copied as body1_live.vol
 {Volume "body1"
-    {Polyhedron "body1.vol"}
-    {Bone "body"}
-    {Matrix34
-        1.2401 0.0000 0.0000
-        0.0000 1.2107 0.0000
-        0.0000 0.0000 1.2321
-        0.7440 0.0000 2.7106
-    }
+	{Polyhedron "body1_live.vol"}
+	{Bone "body"}
+	{Position 15.0981	-0.328997	2.21176}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living p40.mdl volume "body2" replaces the wreck volume of that name; .vol body2.vol copied as body2_live.vol
 {Volume "body2"
-    {Polyhedron "body2.vol"}
-    {Bone "body"}
-    {Matrix34
-        1.3502 0.0000 0.0000
-        0.0000 1.0614 0.0000
-        0.0000 0.0000 1.3086
-        0.0000 0.0000 0.0000
-    }
+	{Polyhedron "body2_live.vol"}
+	{Bone "body"}
+	{Position 0.145582	-0.0581026	-13.3351}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living p40.mdl volume "turret" replaces the wreck volume of that name
 {Volume "turret"
     {Polyhedron "turret.vol"}
     {Bone "turret"}
@@ -443,14 +439,44 @@
         -6.8429 0.0000 3.1760
     }
 }
-{Volume "Engine"
-    {Polyhedron "engine.vol"}
-    {Bone "Body"}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living p40.mdl volume "engine" replaces the wreck volume of that name; .vol engine.vol copied as engine_live.vol
+{Volume "engine"
+	{Polyhedron "engine_live.vol"}
+	{Bone "body"}
+	{Position -33.0122	-0.352642	3.52958}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living p40.mdl volume "mantlet" added
+{Volume "mantlet"
+    {Polyhedron "mantlet.vol"}
+    {Bone "gun_rot"}
     {Matrix34
-        1.0916 0.0000 0.0000
-        0.0000 1.2498 0.0000
-        0.0000 0.0000 1.7424
-        -2.1795 0.0000 -3.3493
+        1.0000 0.0000 0.0000
+        0.0000 0.0042 -1.1858
+        0.0000 1.0227 0.0036
+        -22.3900 -15.7093 -0.6409
+    }
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living p40.mdl volume "Crew" added
+{Volume "Crew"
+    {Box 19.6814 19.6850 22.1273}
+    {Bone "Body"}
+    {Position 10.5026 0.0203 2.6452}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living p40.mdl volume "Inventory" added
+{Volume "Inventory"
+    {Box 14.7610 30.5118 17.2593}
+    {Bone "Body"}
+    {Position -7.9935 0.0203 2.1529}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living p40.mdl volume "ram" added
+{Volume "ram"
+    {Polyhedron "ram.vol"}
+    {Bone "body"}
+    {Matrix34
+        0.9304 0.0000 0.3665
+        0.0000 1.0000 0.0000
+        -0.3665 0.0000 0.9304
+        34.8874 0.0000 -7.9620
     }
 }
 

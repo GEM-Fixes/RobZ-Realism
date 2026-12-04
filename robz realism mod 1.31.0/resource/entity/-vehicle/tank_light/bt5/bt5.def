@@ -17,11 +17,11 @@
 	("vol_gun_part" name(gun_rot))
 	{Volume "gun"
 		{tags "gun"}
-		{thickness 10}
+		;{thickness 10}	; 2026-12-03 (owner: "get all the entities done"): leftover own line of "gun", hidden on every slot by the gun area (reads 15 15 15 15 15 15); commented out, read values unchanged
 	}
 	{volume "engine"
 		{tags "engine"}
-		{thickness 10}
+		;{thickness 10}	; 2026-12-03 (owner: "get all the entities done"): leftover own line of "engine", hidden on every slot by the engine area (reads 13 13 13 13 13 13); commented out, read values unchanged
 	}
 	{volume "crew"
 		{able {contact_ground 0}}
@@ -29,7 +29,19 @@
 
 	("shield" args 10)
 
-	("armor_light" turret(13 13 13 10) body(13 13 13 10))
+	{volume "turret"
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret; [G] bt5.ext:58-71 (turret1 15 top 10, turret2 front 20, turret3 rear 15 top 10 bottom 10)
+		{thickness 15
+			{front	20}	; turret front 20 [G] turret2, was 13
+			{rear	15}	; turret rear 15 [G] turret3, was 13
+			{top	10}	; turret roof 10, was 10
+			{bottom	10}	; turret overhang underside 10 [G] turret3 bottom, was 10
+			{left	15}	; turret side 15, was 13
+			{right	15}	; turret side 15, was 13
+		}
+	}
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret area 0 so the own turret slots show (area 0 = own slot, eGameEntityArmor.cpp:135-137); body area kept (hull not split, listed); was ("armor_light" turret(13 13 13 10) body(13 13 13 10))
+	("armor_light" turret(0 0 0 0) body(13 13 13 10))
 	("armor_mantlet" t(13))
 	("armor_engine"  t(13))
 	("rus_2-5x_sight")

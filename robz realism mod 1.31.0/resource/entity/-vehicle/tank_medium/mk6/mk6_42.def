@@ -20,85 +20,86 @@
 	{volume "body2"	;корпус (передн€€ часть и гласис)
 		{tags "body"}
 		{component "body"}
-		{thickness 28.3	;14+14,27
-			{front	32.7}	;20+12,7
-			{rear	0.1}	;внутренн€€ стенка
-			{right	20}	;верхний гласис 20мм
+		{thickness 14.3	;14+14,27	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): nose side 14.3 (Gates of Hell crusader_mk3.ext); base; was 28.3
+			{front	32.7}	;20+12,7	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): nose plate 32.7, kept (Gates of Hell crusader_mk3.ext); own value now read; was own 32.7, read 46 (area body)
+			{rear	0.1}	;внутренн€€ стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; own value now read; was own 0.1, read 27 (area body)
+			{right	20}	;верхний гласис 20мм	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): kept; own value now read; was own 20, read 27 (area body)
 			{top	9}	;верх 9мм
-			{bottom	20}	;нижний гласис 20мм
+			{bottom	20}	;нижний гласис 20мм	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): kept; own value now read; was own 20, read 9 (area body)
 		}
 	}
 	{volume "body3"	;верхн€€ часть (боевое отделение)
 		{tags "body"}
 		{component "body"}
-		{thickness 28.3	;14+14,27
-			{front	34.3}	;20+9,52+4,75
-			{rear	14}
-			{top	12}
-			{bottom	0.1}	;внутренн€€ стенка
+		{thickness 14	;14+14,27	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): superstructure side 14 (Gates of Hell crusader_mk3.ext); base; was 28.3
+			{front	34.3}	;20+9,52+4,75	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): upper front 34.3, kept (Gates of Hell crusader_mk3.ext); own value now read; was own 34.3, read 46 (area body)
+			{rear	14}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): kept; own value now read; was own 14, read 27 (area body)
+			{top	7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): roof 7 (Gates of Hell crusader_mk3.ext); was own 12, read 9 (area body)
+			{bottom	0.1}	;внутренн€€ стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; own value now read; was own 0.1, read 9 (area body)
 		}
 	}
 	{volume "body4"	;моторное верх
 		{tags "body"}
 		{component "body"}
-		{thickness 28.3
-			{front	0.1}	;внутренн€€ стенка
-			{rear	14}
-			{top	7}
-			{bottom	6.35}
+		{thickness 14	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine bay side 14 (Gates of Hell crusader_mk3.ext); base; was 28.3
+			{front	0.1}	;внутренн€€ стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; own value now read; was own 0.1, read 46 (area body)
+			{rear	28.2}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): rear plate 28.2 (Gates of Hell crusader_mk3.ext); was own 14, read 27 (area body)
+			{top	7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine deck 7 (Gates of Hell crusader_mk3.ext); own value now read; was own 7, read 9 (area body)
+			{bottom	6.35}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): kept; own value now read; was own 6.35, read 9 (area body)
 		}
 	}
 	{volume "body5"	;мехвод
 		{tags "body"}
 		{component "body"}
-		{thickness 28.3	;14+14,27
-			{front	40.2}	;18+22,22
-			{rear	0.1}	;внутренн€€ стенка
-			{top	12}
-			{bottom	0.1}	;внутренн€€ стенка
+		{thickness 28.3	;14+14,27	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): pannier side 14 + 14.3 kept (Godny); base, own value now read on left, right; was read left 27 (area body), right 27 (area body)
+			{front	40.2}	;18+22,22	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): driver plate 40.2, kept (Gates of Hell crusader_mk3.ext); own value now read; was own 40.2, read 46 (area body)
+			{rear	0.1}	;внутренн€€ стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; own value now read; was own 0.1, read 27 (area body)
+			{top	12}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): kept; own value now read; was own 12, read 9 (area body)
+			{bottom	0.1}	;внутренн€€ стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; own value now read; was own 0.1, read 9 (area body)
 		}
 	}
 	{volume "body6"	;права€ часть корпуса
 		{tags "body"}
 		{component "body"}
-		{thickness 14.27	;внешн€€ плита
-			{front	0.1}	;внутренн€€ стенка
-			{rear	14}
-			{top	12}
-			{bottom	0.1}	;внутренн€€ стенка
-			{right	14}	;внутренн€€ плита
+		{thickness 14.27	;внешн€€ плита	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): kept; base, own value now read on left; was read left 27 (area body)
+			{front	9}	;внутренн€€ стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): front 9 (Gates of Hell crusader_mk3.ext); was own 0.1, read 46 (area body)
+			{rear	14}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): kept; own value now read; was own 14, read 27 (area body)
+			{top	4}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): louvre top 4 (Gates of Hell crusader_mk3.ext); was own 12, read 9 (area body)
+			{bottom	0.1}	;внутренн€€ стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; own value now read; was own 0.1, read 9 (area body)
+			{right	14.3}	;внутренн€€ плита	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner side 14.3 (Gates of Hell crusader_mk3.ext); was own 14, read 27 (area body)
 		}
 	}
 	{volume "body7"	;лева€ часть корпуса
 		{tags "body"}
 		{component "body"}
-		{thickness 14.27	;внешн€€ плита
-			{front	0.1}	;внутренн€€ стенка
-			{rear	14}
-			{top	12}
-			{bottom	0.1}	;внутренн€€ стенка
-			{right	14}	;внутренн€€ плита
+		{thickness 14.27	;внешн€€ плита	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): kept; base, own value now read on left; was read left 27 (area body)
+			{front	9}	;внутренн€€ стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): front 9 (Gates of Hell crusader_mk3.ext); was own 0.1, read 46 (area body)
+			{rear	14}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): kept; own value now read; was own 14, read 27 (area body)
+			{top	4}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): louvre top 4 (Gates of Hell crusader_mk3.ext); was own 12, read 9 (area body)
+			{bottom	0.1}	;внутренн€€ стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; own value now read; was own 0.1, read 9 (area body)
+			{right	14.3}	;внутренн€€ плита	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner side 14.3 (Gates of Hell crusader_mk3.ext); was own 14, read 27 (area body)
 		}
 	}
 	{Volume "turret"
 		{component "turret"}
 		{tags "turret"}
-		{thickness 25
-			{front	0.1}	;31,75+19,05 передн€€ плита перенесена в маску
-			{rear	29.7}	;17+12,7
+		{thickness 23.5	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret side 23.5 (Gates of Hell crusader_mk3.ext); base; was 25
+			{front	0.1}	;31,75+19,05 передн€€ плита перенесена в маску	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; own value now read; was own 0.1, read 51 (area turret)
+			{rear	29.7}	;17+12,7	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret rear 29.7, kept (Gates of Hell crusader_mk3.ext); own value now read; was own 29.7, read 29 (area turret)
 			{top	12}
-			{bottom	9}
+			{bottom	9}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): kept; own value now read; was own 9, read 12 (area turret)
 		}
 	}
 	{Volume "mantlet"
-		{thickness 31.75
+		{thickness 50.8	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret front plate 50.8 (Gates of Hell crusader_mk3.ext); the 88.9 cast mantlet has no volume, listed; base; was 31.75
 			;	{front	31.75}	;31,75+19,05 передн€€ плита
 			{rear	19.05}
 		}
 	}
-	{volume "engine"
-		{thickness 10}
-	}
+	; 2026-12-03 (owner: "get all the entities done"): old own engine lines (thickness 10) never read: the class area engine gives every slot (30/7/27); turned into a comment, was a live line
+	;{volume "engine"
+		;{thickness 10}
+	;}
 	{volume "box2"	;€щик зип слева
 		{component "box2"}
 		{thickness 6}
@@ -120,7 +121,8 @@
 	{component "shieldr2" {tags "shield"}}
 	{component "shieldr3" {tags "shield"}}
 
-	("armor_medium" turret(51 24 29 12) body(46 27 27 9))
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): class macro sides set to 0 so the own per-slot plates below are read (eGameEntityArmor.cpp:135); was ("armor_medium" turret(51 24 29 12) body(46 27 27 9))
+	("armor_medium" turret(0 0 0 0) body(0 0 0 0))
 	("armor_engine"  t(30 27 27 7))
 	("eng_3x_sight")
 

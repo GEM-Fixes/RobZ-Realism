@@ -9,6 +9,6 @@
 	{extender "structure_bone"
 		{hold "30"}
 	}
-	("vol_body_fire_hidden" name(roof1))
-	("vol_body_fire_hidden" name(roof2))
+	{Volume "roof1" {Tags "body" "fire"} {able {visible 0} {obstacle 0}} {material "straw"}}	; 2026-12-03 (owner: "get all the entities done"): thatched roof reads material straw (steelEquivalent 0.001) as the thatched roofs of Gates of Hell ukr_hut4 do [G]; was ("vol_body_fire_hidden" name(roof1)), which read wood 0.01 through the "wood" prop
+	{Volume "roof2" {Tags "body" "fire"} {able {visible 0} {obstacle 0}} {material "straw"}}	; 2026-12-03 (owner: "get all the entities done"): thatched roof reads material straw (steelEquivalent 0.001) as the thatched roofs of Gates of Hell ukr_hut4 do [G]; was ("vol_body_fire_hidden" name(roof2)), which read wood 0.01 through the "wood" prop
 }

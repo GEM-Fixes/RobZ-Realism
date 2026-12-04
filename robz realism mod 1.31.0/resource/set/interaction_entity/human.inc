@@ -251,7 +251,9 @@
 		}
 		{kill_flags piercing}
 		{if	stuff "rifle"	{kill_flags rifle}}
-		{if	stuff "assault_rifle"	{kill_flags rifle}}
+		; 2026-12-03 (owner: "102.3 remove after verifying they are really dead when robz loads on top of vanilla"): removed, no ammunition, weapon or def in RobZ over vanilla
+		;   carries the tag assault_rifle (file-name tags, {tag} and {from} inheritance counted). Was:
+		;{if	stuff "assault_rifle"	{kill_flags rifle}}
 		{if	stuff "stg"	{kill_flags rifle}}
 		{if	stuff "carbine"	{kill_flags rifle}}
 		{if	stuff "mgun"	{kill_flags mgun}}
@@ -293,6 +295,9 @@
 						else stuff "30_carbine" {if rand 0.8 ("health_damage" c(400))}
 						else stuff "7-92_kurz" {if rand 0.85 ("health_damage" c(500))}
 						else stuff "6-5_rifle" {if rand 0.85 ("health_damage" c(500))}
+						; 2026-12-03 (owner: "102.2 yes", fix the plain faults): 6_5mgun and 6_5rifle ammo carry the tag 6_5mm, not 6-5_rifle, so a
+						;   helmet hit took the else c(500) every time; the 6_5mm line gives them the 6-5_rifle figures (0.85, c500). Was: no 6_5mm line.
+						else stuff "6_5mm" {if rand 0.85 ("health_damage" c(500))}
 						else stuff "7-62_rifle" {if rand 0.95 ("health_damage" c(500))}
 						else stuff "7-7_rifle" {if rand 0.95 ("health_damage" c(500))}
 						else stuff "7-92_rifle" {if rand 0.95 ("health_damage" c(500))}
@@ -335,7 +340,13 @@
 			{if stuff "7-92_kurz" {if rand 0.12 {call "body_bleed"}}}
 			{if stuff "6-5_rifle" {if rand 0.1 {call "body_bleed"}}}
 			{if stuff "7-62_rifle" {if rand 0.15 {call "body_bleed"}}}
-			{if stuff "7-7_rifle" {if rand 0.15 {call "body_bleed"}}}
+			; 2026-12-03 (owner: "102.2 yes", fix the plain faults): one roll per round, the heavier class wins. 13x96 carries hmgun and 7-7_rifle
+			;   and rolled the hmgun 0.2 bleed and this 0.15 bleed; an hmgun round now skips this line (empty hmgun branch). Chances unchanged.
+			;   Was: {if stuff "7-7_rifle" {if rand 0.15 {call "body_bleed"}}}
+			{if stuff "hmgun" else stuff "7-7_rifle" {if rand 0.15 {call "body_bleed"}}}
+			; ALERT robz_human_two_bullet_classes (2026-12-03, owner: "102.2 yes", fix the plain faults): a round with hmgun and a second class tag other than
+			;   7-7_rifle would still roll twice in the body and feet lists (13x96 hmgun 7-7_rifle is handled). Costs one tag test per body hit.
+			{if stuff "hmgun" {if stuff "7-62_rifle" {con "ROBZ-ALERT robz_human_two_bullet_classes: a round carries hmgun and 7-62_rifle, body and feet damage roll twice, in human.inc process_bullet_hit"} else stuff "7-92_rifle" {con "ROBZ-ALERT robz_human_two_bullet_classes: a round carries hmgun and 7-92_rifle, body and feet damage roll twice, in human.inc process_bullet_hit"} else stuff "6-5_rifle" {con "ROBZ-ALERT robz_human_two_bullet_classes: a round carries hmgun and 6-5_rifle, body and feet damage roll twice, in human.inc process_bullet_hit"} else stuff "rifle" {con "ROBZ-ALERT robz_human_two_bullet_classes: a round carries hmgun and rifle, body and feet damage roll twice, in human.inc process_bullet_hit"} else stuff "mgun" {con "ROBZ-ALERT robz_human_two_bullet_classes: a round carries hmgun and mgun, body and feet damage roll twice, in human.inc process_bullet_hit"} else stuff "6_5mm" {con "ROBZ-ALERT robz_human_two_bullet_classes: a round carries hmgun and 6_5mm, feet damage rolls twice, in human.inc process_bullet_hit"}}}
 			{if stuff "7-92_rifle" {if rand 0.15 {call "body_bleed"}}}
 			{if dead
 				{if stuff "stg" {spawn "bloodspark_small03"}{spawn "blood_hit"}}
@@ -475,7 +486,11 @@
 					}
 					{if rand 0.15 {tags add "human_bleeding"}{call "bleeding"}}
 				}
-				{if stuff "7-7_rifle"
+				; 2026-12-03 (owner: "102.2 yes", fix the plain faults): one roll per round, the heavier class wins. An hmgun round (13x96 also
+				;   carries 7-7_rifle) takes only the hmgun damage roll below; the empty hmgun branch skips this one. Figures unchanged.
+				;   Was: {if stuff "7-7_rifle" with the same body}
+				{if stuff "hmgun"
+					else stuff "7-7_rifle"
 					{spawn "blood_hit"}
 					{if rand 0.675
 						("rand_damage" args 67 77 87 97 107)
@@ -559,7 +574,9 @@
 				{if stuff "rifle"  		{if rand 0.5 ("rand_damage2" dmg(50))} {if rand 0.1 {tags add "human_bleeding"}{call "bleeding"}}}
 				{if stuff "6-5_rifle"  	{if rand 0.5 ("rand_damage2" dmg(35))} {if rand 0.07 {tags add "human_bleeding"}{call "bleeding"}}}
 				{if stuff "7-62_rifle"  {if rand 0.5 ("rand_damage2" dmg(50))} {if rand 0.1 {tags add "human_bleeding"}{call "bleeding"}}}
-				{if stuff "7-7_rifle"  	{if rand 0.5 ("rand_damage2" dmg(50))} {if rand 0.1 {tags add "human_bleeding"}{call "bleeding"}}}
+				; 2026-12-03 (owner: "102.2 yes", fix the plain faults): one roll per round, the heavier class wins (13x96 hmgun 7-7_rifle takes
+				;   only the hmgun line). Was: {if stuff "7-7_rifle" ...} alone, figures unchanged.
+				{if stuff "hmgun" else stuff "7-7_rifle"  	{if rand 0.5 ("rand_damage2" dmg(50))} {if rand 0.1 {tags add "human_bleeding"}{call "bleeding"}}}
 				{if stuff "7-92_rifle"  {if rand 0.5 ("rand_damage2" dmg(50))} {if rand 0.1 {tags add "human_bleeding"}{call "bleeding"}}}
 				{if stuff "sniper" 		{if rand 0.5 ("rand_damage2" dmg(50))} {if rand 0.1 {tags add "human_bleeding"}{call "bleeding"}}}
 				{if stuff "mgun"   		{if rand 0.5 ("rand_damage2" dmg(50))} {if rand 0.1 {tags add "human_bleeding"}{call "bleeding"}}}
@@ -583,7 +600,9 @@
 				{if stuff "rifle"  		{if rand 0.5 ("rand_damage2" dmg(50))} {if rand 0.1 {tags add "human_bleeding"}{call "bleeding"}}}
 				{if stuff "6-5_rifle"  	{if rand 0.5 ("rand_damage2" dmg(35))} {if rand 0.07 {tags add "human_bleeding"}{call "bleeding"}}}
 				{if stuff "7-62_rifle"  {if rand 0.5 ("rand_damage2" dmg(50))} {if rand 0.1 {tags add "human_bleeding"}{call "bleeding"}}}
-				{if stuff "7-7_rifle"  	{if rand 0.5 ("rand_damage2" dmg(50))} {if rand 0.1 {tags add "human_bleeding"}{call "bleeding"}}}
+				; 2026-12-03 (owner: "102.2 yes", fix the plain faults): one roll per round, the heavier class wins (13x96 hmgun 7-7_rifle takes
+				;   only the hmgun line). Was: {if stuff "7-7_rifle" ...} alone, figures unchanged.
+				{if stuff "hmgun" else stuff "7-7_rifle"  	{if rand 0.5 ("rand_damage2" dmg(50))} {if rand 0.1 {tags add "human_bleeding"}{call "bleeding"}}}
 				{if stuff "7-92_rifle"  {if rand 0.5 ("rand_damage2" dmg(50))} {if rand 0.1 {tags add "human_bleeding"}{call "bleeding"}}}
 				{if stuff "sniper" 		{if rand 0.5 ("rand_damage2" dmg(50))} {if rand 0.1 {tags add "human_bleeding"}{call "bleeding"}}}
 				{if stuff "mgun"   		{if rand 0.5 ("rand_damage2" dmg(50))} {if rand 0.1 {tags add "human_bleeding"}{call "bleeding"}}}
@@ -1583,8 +1602,12 @@
 			{tags add "bolt_r140"}
 			else stuff "bolt_r220"
 			{tags add "bolt_r220"}
-			else stuff "bolt_r280"
-			{tags add "bolt_r280"}
+			; 2026-12-03 (owner: "102.3 remove after verifying they are really dead when robz loads on top of vanilla"): branch removed, no weapon, ammunition or
+			;   def in RobZ over vanilla carries bolt_r280 (inherited tags counted), so the entity tag was never added.
+			;   Was: else stuff "bolt_r280" {tags add "bolt_r280"}
+			; ALERT robz_dead_tag_returned (2026-12-03): a weapon carries bolt_r280 again; its bolt branch (recoveryTime 2.80 s) was removed,
+			;   so the gun takes the bolt_action fallback speed. Costs one tag test, only for a weapon that matched no class above.
+			else stuff "bolt_r280" {con "ROBZ-ALERT robz_dead_tag_returned: a weapon carries bolt_r280, its removed bolt branch is needed again, in human.inc link_weapon"}
 		}
 		; jamweapon-20261128: which gun model is in hand now, and is it jammed? jam_cur sets
 		; cur_<model> (human_jam_models.inc), jam_recheck switches hand_right off for a
@@ -2090,27 +2113,29 @@
 					}
 				}
 			}
-			else tagged "bolt_r280"	; recoveryTime 2.80s
-			{delay 0.2 "start_bolt"
-				{if tagged "cover_stand"
-					{ani_wind "stand_assault-fire_rifle_up" end}
-					{ani_wind "stand_assault-fire_rifle_down" end}
-					{ani_play "bolt_gun" 0.73}
-					else not lying
-					{ani_play "bolt_gun" 0.73}
-					else
-					{ani_play "bolt_gun_lie" 0.53}
-				}
-				{delay 2.60 "reset_recoil_ani"
-					{if not tagged "moving"
-						{if lying
-							{ani_wind "lie_from_squat_gun" end}
-							else tagged "cover_stand"
-							{ani_wind "cover_from_snipe_gun" begin}
-						}
-					}
-				}
-			}
+			; 2026-12-03 (owner: "102.3 remove after verifying they are really dead when robz loads on top of vanilla"): branch removed with the bolt_r280 stuff test
+			;   (the entity tag bolt_r280 is never added any more). Was, line by line:
+;			else tagged "bolt_r280"	; recoveryTime 2.80s
+;			{delay 0.2 "start_bolt"
+;				{if tagged "cover_stand"
+;					{ani_wind "stand_assault-fire_rifle_up" end}
+;					{ani_wind "stand_assault-fire_rifle_down" end}
+;					{ani_play "bolt_gun" 0.73}
+;					else not lying
+;					{ani_play "bolt_gun" 0.73}
+;					else
+;					{ani_play "bolt_gun_lie" 0.53}
+;				}
+;				{delay 2.60 "reset_recoil_ani"
+;					{if not tagged "moving"
+;						{if lying
+;							{ani_wind "lie_from_squat_gun" end}
+;							else tagged "cover_stand"
+;							{ani_wind "cover_from_snipe_gun" begin}
+;						}
+;					}
+;				}
+;			}
 			else tagged "bolt_action"	; fallback: original mod speed
 			{delay 0.2 "start_bolt"
 				{if tagged "cover_stand"

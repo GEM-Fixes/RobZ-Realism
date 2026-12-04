@@ -1,14 +1,42 @@
 {game_entity
 	{Extension "jpz4l48_xx.mdl"}
 	{Volume "body1"
+		{thickness 20	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living jagdpanzer_iv_l48 figures (same volume; front,left,right,rear = the living class area figure); was 60/0/40/40/30/0 (front/top/left/right/rear/bottom)
+			{front 60}	; was 60
+			{left 40}	; was 40
+			{right 40}	; was 40
+			{rear 30}	; was 30
+		}
 	}
 	{Volume "body2"
+		{thickness 30	; 2026-12-03 (owner: "Copy them"): wreck volume = the living jagdpanzer_iv_l48 volume (same shape), takes what the living reads now; was 60/0/30/30/30/0 (front/top/left/right/rear/bottom)
+			{front 60}	; was 60
+			{top 0.1}	; was 0
+			{bottom 0.1}	; was 0
+		}
 	}
 	{Volume "body3"
+		{thickness 30	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living jagdpanzer_iv_l48 figures (geometry differs, slots agree; front,left,right,rear = the living class area figure); was 60/0/30/30/30/0 (front/top/left/right/rear/bottom)
+			{front 60}	; was 60
+			{top 20}	; was 0
+			{bottom 0.1}	; was 0
+		}
 	}
 	{Volume "body4"
+		{thickness 30	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living jagdpanzer_iv_l48 figures (geometry differs, slots agree; front,left,right = the living class area figure); was 50/0/30/30/0/0 (front/top/left/right/rear/bottom)
+			{front 50}	; was 50
+			{top 0.1}	; was 0
+			{rear 0.1}	; was 0
+			{bottom 20}	; was 0
+		}
 	}
 	{Volume "engine"
+		{thickness 1	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living jagdpanzer_iv_l48 figures (index (no geometry); front,left,right,rear = the living class area figure); was 10/0/30/30/22/0 (front/top/left/right/rear/bottom)
+			{front 10}	; was 10
+			{left 30}	; was 30
+			{right 30}	; was 30
+			{rear 22}	; was 22
+		}
 	}
 	{Volume "gun"
 	}
@@ -45,5 +73,37 @@
 	{Volume "trackleft"
 	}
 	{Volume "trackright"
+	}
+	{volume "body5"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 75/0/0/0/0/0 before
+		{tags "body"}	; living tags of the copied volume, was none
+		{thickness 75	; 2026-12-03 (owner: "Copy them"): wreck volume = the living jagdpanzer_iv_l48 volume (same shape), takes what the living reads now; was 75/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "crew"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{thickness 1	; 2026-12-03 (owner: "Copy them"): wreck volume = the living jagdpanzer_iv_l48 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "engine1"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 10/0/30/30/22/0 before
+		{tags "engine"}	; living tags of the copied volume, was none
+		{thickness 20	; 2026-12-03 (owner: "Copy them"): wreck volume = the living jagdpanzer_iv_l48 volume (same shape), takes what the living reads now; was 10/0/30/30/22/0 (front/top/left/right/rear/bottom)
+			{front 10}	; was 10
+			{left 30}	; was 30
+			{right 30}	; was 30
+			{rear 22}	; was 22
+		}
+	}
+	{volume "engine2"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 10/0/30/30/22/0 before
+		{tags "engine"}	; living tags of the copied volume, was none
+		{thickness 30	; 2026-12-03 (owner: "Copy them"): wreck volume = the living jagdpanzer_iv_l48 volume (same shape), takes what the living reads now; was 10/0/30/30/22/0 (front/top/left/right/rear/bottom)
+			{front 10}	; was 10
+			{top 0.1}	; was 0
+			{rear 22}	; was 22
+			{bottom 20}	; was 0
+		}
+	}
+	{volume "inventory"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{tags "explosive"}	; living tags of the copied volume, was none
+		{thickness 0.1	; 2026-12-03 (owner: "Copy them"): wreck volume = the living jagdpanzer_iv_l48 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
 	}
 }

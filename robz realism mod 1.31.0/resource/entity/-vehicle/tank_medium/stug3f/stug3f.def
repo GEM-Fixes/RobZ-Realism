@@ -8,12 +8,52 @@
 	;{digit_folder "ger"}
 	}
 
-	("vol_body_part_lower" name(body1))
-	("vol_body_part_lower" name(body2))
-	("vol_body_part_lower" name(body3))
+	; 2026-11-30 armour split (owner: "yes begin doing it"; "Assume goh is right"): own plates per hull part, read because the body area of
+	;   armor_spa_light below is now all 0 (eGameEntityArmor.cpp:135; as the built hetzer). stug3f.mdl names its hull "body" (no
+	;   body1: armorview notInModel); body2 = casemate, body3 = engine deck box. Form b (E:/arsenal-tmp/wave18/splits/germedium/
+	;   apply_vol.js): body.vol right wall -> left, glacis deck -> right; body2.vol left wall -> right, the sloped front roof keeps
+	;   the left slot alone. Real mm, not cast. Was ("vol_body_part_lower" name(body1..3)): every slot from the body area 50 30 30 17.
+	{volume "body"	; lower hull (was not declared here: name(body1) is not in the model)
+		{tags "body"}
+		{component "body"}
+		{thickness 30	; hull side walls (left slot, both sides), [G] Gates of Hell stug3f.ext:18 base 30; was 30 (body area)
+			{front	50}	; nose and lower nose, [G] Gates of Hell stug3f.ext:19; was 50 (body area)
+			{top	0.1}	; inner face under body2 / body3 (not exposed); was 17 (body area)
+			{right	25}	; glacis deck (form b, own slot), [G] Gates of Hell stug3f.ext:20 (top 25 "Glacis"); was 30 (body area, left slot)
+			{rear	30}	; rear plate and lower rear slope, [G] Gates of Hell stug3f.ext:46 (engine rear 30); was 30 (body area)
+			{bottom	15}	; belly, [G] Gates of Hell stug3f.ext:22; was 17 (body area)
+		}
+	}
+	{volume "body2"	; casemate
+		{tags "body"}
+		{component "body"}
+		{thickness 30	; casemate side walls (right slot, both sides), [G] Gates of Hell stug3f.ext:26 base 30; was 30 (body area)
+			{front	50}	; casemate front, [G] Gates of Hell stug3f.ext:27; was 50 (body area)
+			{top	10}	; casemate roof, [G] Gates of Hell stug3f.ext:28; was 17 (body area)
+			{left	30}	; sloped front roof over the casemate front (own slot after form b), [G] Gates of Hell stug3f.ext:33, :38 (body3 / body4 base 30), as the built stug3g (30); was 30 (body area)
+			{rear	30}	; casemate rear, [G] Gates of Hell stug3f.ext:29; was 30 (body area)
+			{bottom	0.1}	; inner face over body (not exposed); was 17 (body area)
+		}
+	}
+	{volume "body3"	; engine deck box
+		{tags "body"}
+		{component "body"}
+		{thickness 30	; engine deck box sides, [G] Gates of Hell stug3f.ext:43 base 30; was 30 (body area)
+			{front	0.1}	; inner face against the casemate rear (not exposed); was 50 (body area)
+			{top	16}	; engine deck and its rear slope, [G] Gates of Hell stug3f.ext:45; was 17 (body area)
+			{rear	30}	; rear edge, [G] Gates of Hell stug3f.ext:46; was 30 (body area)
+			{bottom	0.1}	; inner face over body (not exposed); was 17 (body area)
+		}
+	}
 
-	("armor_spa_light" armor(50 30 30 17))
+	; 2026-11-30 armour split (owner: "yes begin doing it"; "Assume goh is right"): body area all 0 so the own plates above are read
+	("armor_spa_light" armor(0 0 0 0))	; was armor(50 30 30 17)
 	("armor_mantlet" t(50))
+	; 2026-11-30 (owner: "yes begin doing it"; "move the mantlet to gun group , remove it from the spalling"): the mantlet has a
+	;   plate behind it (body2 sloped front roof 24 rays, body3 11 rays, 35 of 35; model ray check
+	;   E:/arsenal-tmp/wave18/splits/germedium/behind.before.txt), so it is part of the gun: "mantlet_gun" takes it out of the
+	;   spall rows and the turret hit rows (tank.inc damage_process_bullet_hit); "-turret" drops the turret tag of armor_mantlet; was: counted as turret
+	{volume "mantlet" {tags "-turret mantlet_gun"}}
 	("armor_engine"  t(50 30 30 17))
 	("ger_5x8_sight")
 

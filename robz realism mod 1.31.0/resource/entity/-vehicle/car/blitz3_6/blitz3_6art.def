@@ -37,16 +37,17 @@
 	{Volume "cabin1"
 		{tags "cabin"}
 		{component "cabin"}
-		{thickness 1}
+		;{thickness 1}	; 2026-12-03 armour check ("get all the entities done, dont stop"): own 1 hidden by the area cabin figure 2 of this def, which is what the volume reads (said once there); was 1
 	}
 	{Volume "bodyback"	;кузов
-		{thickness 3}
+		;{thickness 3}	; 2026-12-03 armour check ("get all the entities done, dont stop"): own 3 hidden by the area body figure 2 of this def, which is what the volume reads (said once there); was 3
 		{able {nowounddecal}}
 	}
-	{volume "shield"	;тент
-		{able {nowounddecal}}
-		{thickness hollow 0.3}
-	}
+	; 2026-12-03 armour check ("get all the entities done, dont stop"): dead lines below, the model has this tarp volume switched off ({## Volume "shield"} at blitz3_6.mdl:479, model not changed); was thickness 0.3
+;	{volume "shield"	;тент
+;		{able {nowounddecal}}
+;		{thickness hollow 0.3}
+;	}
 	; --- end Godny hitbox armor ---
 	{mass 2000}
 	{Chassis
@@ -89,4 +90,10 @@
 	}
 	(include "/properties/resupply_generic.inc")
 	("truck_ammo_ger_art")
+	; 2026-12-03 armour split ("give accurate numbers where possible and ask about unknowns"): Gates of Hell figures for this vehicle or its family, owner item 86.6
+	{armor {setting "body" {thickness 2}}}	; 2026-12-03 armour split ("give accurate numbers where possible and ask about unknowns"): area body 4 -> 2 mm, [G] Gates of Hell properties/car.ext:198 car_thickness body(2.0), read by germany/car/blitz3_6_art_ammo (cab is part of its body) (real mm 1:1); was 4 (properties/car.ext 0zzq)
+	{armor {setting "cabin" {thickness 2}}}	; 2026-12-03 armour split ("give accurate numbers where possible and ask about unknowns"): area cabin 1.5 -> 2 mm, [G] Gates of Hell properties/car.ext:198 body(2.0): the cab is body in germany/car/blitz3_6_art_ammo (real mm 1:1); was 1.5 (properties/car.ext 0zzq)
+	{armor {setting "engine" {thickness 1.5}}}	; 2026-12-03 armour split ("give accurate numbers where possible and ask about unknowns"): area engine 6 -> 1.5 mm, [G] Gates of Hell properties/car.ext:198 car_thickness engine(1.5), germany/car/blitz3_6_art_ammo (real mm 1:1); was 6 (properties/car.ext 0zzq)
+	{armor {setting "wheel" {thickness 0.5}}}	; 2026-12-03 armour split ("give accurate numbers where possible and ask about unknowns"): area wheel 2 -> 0.5 mm, [G] Gates of Hell properties/vehicle.ext:546-548 wheel macro thickness 0.5 (real mm 1:1); was 2 (properties/car.ext 0zzq)
+	{volume "fuel" {thickness 2}}	; 2026-12-03 armour split ("give accurate numbers where possible and ask about unknowns"): volume fuel -> 2 mm, [G] Gates of Hell properties/vehicle.ext:440-444 internals (fuel) thickness 2; was 1 (own)
 }

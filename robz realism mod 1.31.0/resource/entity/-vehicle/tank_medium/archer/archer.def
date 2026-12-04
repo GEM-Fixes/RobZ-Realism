@@ -12,58 +12,60 @@
 		{component "body"}
 		{tags "body"}
 		{able {holed}}
-		{thickness 20
-			{front	60}	;нлд
-			{rear	0.1}	;внутренн€€ стенка
-			{top	10}
-			{bottom	7}
-			{right	15}	;гласис
+		{thickness 20	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): side 20 (Gates of Hell archer.ext); base, own value now read on left; was read left 15 (area body)
+			{front	20}	;нлд	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): compartment rear plate 20 (Gates of Hell archer.ext); was own 60, read 30 (area body)
+			{rear	0.1}	;внутренн€€ стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; own value now read; was own 0.1, read 15 (area body)
+			{top	14}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): top 14 (Gates of Hell archer.ext); was own 10, read 15 (area body)
+			{bottom	10}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): floor 10 (Gates of Hell archer.ext); was own 7, read 15 (area body)
+			{right	14}	;гласис	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): sloped plate 14 (Gates of Hell archer.ext); was own 15, read 15 (area body)
 		}
 	}
 	{volume "body2"	;моторное
 		{component "body"}
 		{tags "body"}
-		{thickness 20
-			{front	60}
-			{rear	10}	;стенка моторного
-			{top	10}
-			{bottom	7}
-			{right	0.1}	;внутренн€€ стенка
+		{thickness 20	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): side 20 (Gates of Hell archer.ext); base, own value now read on left; was read left 15 (area body)
+			{front	20}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): plate 20 (Gates of Hell archer.ext); was own 60, read 30 (area body)
+			{rear	10}	;стенка моторного	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): plate 10 (Gates of Hell archer.ext); own value now read; was own 10, read 15 (area body)
+			{top	10}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): top 10 (Gates of Hell archer.ext); own value now read; was own 10, read 15 (area body)
+			{bottom	10}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): floor 10 (Gates of Hell archer.ext); was own 7, read 15 (area body)
+			{right	0.1}	;внутренн€€ стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; own value now read; was own 0.1, read 15 (area body)
 		}
 	}
 	{volume "body3"	;нижн€€ часть рубки
 		{component "body"}
 		{tags "body"}
-		{thickness 20
-			{front	0.1}	;внутренн€€ стенка
+		{thickness 20	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): side 20 (Gates of Hell archer.ext); base, own value now read on left, right; was read left 15 (area body), right 15 (area body)
+			{front	0.1}	;внутренн€€ стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; own value now read; was own 0.1, read 30 (area body)
 			;	{rear	20}
-			{top	10}
-			{bottom	20}	;днище усилено?
+			{top	10}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): top 10 (Gates of Hell archer.ext); own value now read; was own 10, read 15 (area body)
+			{bottom	10}	;днище усилено?	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): floor 10 (Gates of Hell archer.ext); was own 20, read 15 (area body)
 		}
 	}
 	{volume "body4"	;рубка верхн€€ часть
 		{component "body"}
 		{tags "body"}
 		{able {holed}}
-		{thickness 20
+		{thickness 20	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): fighting compartment wall 20 (Gates of Hell archer.ext); base, own value now read on front, rear, left, right; was read front 30 (area body), rear 15 (area body), left 15 (area body), right 15 (area body)
 			;	{front	20}
 			;	{rear	20}
-			{top	10}
-			{bottom	10}
+			{top	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): open top; was own 10, read 15 (area body)
+			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; was own 10, read 15 (area body)
 		}
 	}
 	{volume "body5"	;решетка моторного
 		{component "body"}
 		{tags "body"}
-		{thickness 20
-			{front	60}
-			{rear	0.1}	;внутренн€€ стенка
-			{top	7}
-			{bottom	0.1}	;внутренн€€ стенка
+		{thickness 20	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): side 20 (Gates of Hell archer.ext); base, own value now read on left, right; was read left 15 (area body), right 15 (area body)
+			{front	14}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): plate 14 (Gates of Hell archer.ext); was own 60, read 30 (area body)
+			{rear	0.1}	;внутренн€€ стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; own value now read; was own 0.1, read 15 (area body)
+			{top	10}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): top 10 (Gates of Hell archer.ext); was own 7, read 15 (area body)
+			{bottom	0.1}	;внутренн€€ стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; own value now read; was own 0.1, read 15 (area body)
 		}
 	}
 	{volume "turret"
 		{thickness 20
+			{top	10}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): shield top 10 (Gates of Hell archer.ext); was own 20, read 20 own
+			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; was own 20, read 20 own
 			;	{front	20}
 			{rear	15}	;орудие дает небольшую броню
 		}
@@ -71,9 +73,10 @@
 	("vol_body_hole_only" name(hole_bod1))
 	("vol_body_hole_only" name(hole_bod2))
 	("vol_body_hole_only" name(hole_man))
-	{volume "engine"
-		{thickness 10}
-	}
+	; 2026-12-03 (owner: "get all the entities done"): old own engine lines (thickness 10) never read: the class area engine gives every slot (20); turned into a comment, was a live line
+	;{volume "engine"
+		;{thickness 10}
+	;}
 	{volume "inventory"
 		{thickness 2}
 	}
@@ -94,10 +97,13 @@
 		{thickness 6}
 	}
 	; --- end Godny hitbox armor ---
-	("vol_body_plate_component_first" name(body6) mm(30))
-	("vol_body_plate_component_first" name(body7) mm(30))
+	; 2026-12-03 (owner: "get all the entities done"): the model archer.mdl has no volume body6, so this line was dead (never read); turned into a comment, was a live line
+	;("vol_body_plate_component_first" name(body6) mm(30))
+	; 2026-12-03 (owner: "get all the entities done"): the model archer.mdl has no volume body7, so this line was dead (never read); turned into a comment, was a live line
+	;("vol_body_plate_component_first" name(body7) mm(30))
 
-	("armor_spa_light" armor(30 15 15 15))
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): class macro sides set to 0 so the own per-slot plates below are read (eGameEntityArmor.cpp:135); was ("armor_spa_light" armor(30 15 15 15))
+	("armor_spa_light" armor(0 0 0 0))
 	("armor_mantlet" t(30))
 	("eng_6x_sight")
 

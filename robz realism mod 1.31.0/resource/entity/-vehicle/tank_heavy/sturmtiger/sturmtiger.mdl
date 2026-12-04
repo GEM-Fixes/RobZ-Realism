@@ -664,6 +664,17 @@
 	{Bone "body"}
 	{Position 4.99489	-0.383927	25.6536}
 }
+; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; "Spaced plates are their own thing"): new box body6 on bone body, the 50 mm plate bolted on the lower nose (face of body3 side 1, tilt 25.098 deg), sized on that face, 1 units (0.05 m) thick, outside it; thickness in the def; was: no volume
+{Volume "body6"
+	{Box 1 37.5821 13.2513}
+	{Bone "body"}
+	{Matrix34
+		0.9056	0	-0.4242
+		0	1	0
+		0.4242	0	0.9056
+		59.5777	-0.0066	-8.3654
+	}
+}
 {Volume "body4"
 	{Polyhedron "body4.vol"}
 	{Bone "body"}

@@ -1,8 +1,18 @@
 {game_entity
 	{Extension "pz1b_xx.mdl"}
 	{Volume "body2"
+		{thickness 13	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living pz1b figures (geometry differs, mapped by face direction); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{top 5}	; was 0
+			{bottom 5}	; was 0
+		}
 	}
 	{Volume "body"
+		{thickness 5	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living pz1b figures (geometry differs, mapped by face direction, living volume body1); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{left 13}	; was 0
+			{right 0.1}	; was 0
+			{rear 13}	; was 0
+			{bottom 0.1}	; was 0
+		}
 	}
 	{Volume "engine"
 	}
@@ -13,5 +23,14 @@
 	{Volume "trackright"
 	}
 	{Volume "turret"
+		{thickness 13	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living pz1b figures (geometry differs, mapped by face direction); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{front 8}	; was 0
+			{top 5}	; was 0
+			{bottom 5}	; was 0
+		}
+	}
+	{volume "crew"	; 2026-12-03 (owner: "get all the entities done"): added, the wreck read 0/0/0/0/0/0 here
+		{thickness 1	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living pz1b figures (index (no geometry)); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
 	}
 }

@@ -4,6 +4,7 @@
 	{Extension "porch2_hm1.mdl"}
 	{props "cornered" "wood" "parts" "construction" "burning" "wall" "no_destroyed_stamp"}
 	("armor_house_wood")
+	; 2026-12-03 armour check (owner: "get all the entities done"): body* and roof* volumes read ray_cast_thickness from properties/construction_generic.inc = path length in the volume x material steelEquivalent x 1000 (wood 0.01, 10 cm of wood reads 1 mm), the same rule Gates of Hell uses for its wood houses and bunkers [G]; the mm and Thickness figures below are not read for them and stay nonzero against the engine thickness warning; was: no note
 	{mass 100}
 	{obstacleID "small_building"}
 

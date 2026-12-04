@@ -235,44 +235,48 @@
 		}
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living 52k.mdl volume "body1" replaces the wreck volume of that name; .vol body1.vol copied as body1_live.vol
 {Volume "body1"
-	{Polyhedron "body1.vol"}
+	{Polyhedron "body1_live.vol"}
 	{Bone "body"}
 	{Matrix34
 		0.999969	-0.00784485	0
-		0	-2.35438e-005	1
-		-0.00784484	-0.999969	-2.35587e-005
+		0	-2.35303e-005	1
+		-0.00784484	-0.999969	-2.3528e-005
 		0.103325	7.34279	6.58932
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living 52k.mdl volume "body" replaces the wreck volume of that name
 {Volume "body"
 	{Box 81 0 7}
 	{Bone "body"}
 	{Matrix34
 		0.999955	-0.00780468	-0.00537305
-		0.00537304	-2.34246e-005	0.999986
-		-0.00780469	-0.999969	1.85668e-005
+		0.00537304	-2.33831e-005	0.999986
+		-0.00780469	-0.999969	1.85526e-005
 		1.17273	-0.128484	-4.8662
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living 52k.mdl volume "gun_rot" replaces the wreck volume of that name
 {Volume "gun_rot"
 	{Box 33 11 4}
 	{Bone "gun_rot"}
 	{Matrix34
 		0.999969	0	0.00784485
-		0	1	0.000259191
-		-0.00784484	-0.000259548	0.999969
+		0	1	0.000259395
+		-0.00784484	-0.000259383	0.999969
 		16.1107	-1.04945	0.180511
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living 52k.mdl volume "gun" replaces the wreck volume of that name
 {Volume "gun"
 	{Box 83 3 3}
 	{Bone "gun"}
 	{Matrix34
-		-0.0153793	-0.0351963	0.999262
-		-0.000345349	0.99938	0.0351951
-		-0.999882	0.000195593	-0.0153819
-		-0.692764	-1.50777	35.2728
+		-0.00583352	-0.00896297	0.999943
+		-6.82924e-005	0.99996	0.00896272
+		-0.999983	-1.60484e-005	-0.00583389
+		-0.221376	-0.212451	35.2865
 	}
 }
 {Volume "part1"
@@ -335,24 +339,26 @@
 		0.000395828	-0.110051	0.383524
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living 52k.mdl volume "stand_back" replaces the wreck volume of that name
 {Volume "stand_back"
 	{Box 2 6 2}
 	{Bone "stand_back"}
 	{Matrix34
-		0.999982	-4.00505e-005	-0.00604284
-		0.00604284	-4.2066e-005	0.999982
-		-4.03072e-005	-1	-4.19319e-005
-		-0.106219	0.0992074	-1.79287
+		0.999982	-4.00571e-005	-0.00604284
+		0.00604284	-4.21287e-005	0.999982
+		-4.03028e-005	-1	-4.18849e-005
+		-0.106226	0.0992075	-1.79287
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living 52k.mdl volume "stand_front" replaces the wreck volume of that name
 {Volume "stand_front"
 	{Box 2 6 2}
 	{Bone "stand_front"}
 	{Matrix34
-		0.999982	-4.00505e-005	-0.00604284
-		0.00604284	-4.2066e-005	0.999982
-		-4.03072e-005	-1	-4.19319e-005
-		-0.209116	-0.00257885	-1.79476
+		0.999982	-4.00571e-005	-0.00604284
+		0.00604284	-4.21287e-005	0.999982
+		-4.03028e-005	-1	-4.18849e-005
+		-0.209112	-0.00257879	-1.79476
 	}
 }
 {Volume "stand_left1"
@@ -385,33 +391,58 @@
 		12.7933	2.38001	-0.0320575
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living 52k.mdl volume "susp_back" replaces the wreck volume of that name
 {Volume "susp_back"
 	{Box 2.9 13 32.5}
 	{Bone "susp_back"}
 	{Matrix34
-		1	-1.91333e-005	2.48551e-005
-		1.89245e-005	0.999986	0.00536219
-		-2.48551e-005	-0.00536229	0.999986
-		0.0264649	0.160158	0.122965
+		1	-1.91331e-005	2.4797e-005
+		1.88947e-005	0.999986	0.0053622
+		-2.48956e-005	-0.00536227	0.999986
+		0.0264662	0.160158	0.122961
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living 52k.mdl volume "susp_front" replaces the wreck volume of that name
 {Volume "susp_front"
 	{Box 2.9 13 32.5}
 	{Bone "susp_front"}
 	{Matrix34
-		1	2.26945e-005	-1.508e-005
-		-2.30372e-005	1	-1.05761e-005
-		1.53035e-005	1.03898e-005	1
-		0.0936163	0.111253	-0.0637436
+		1	2.29925e-005	-1.51742e-005
+		-2.2769e-005	1	-1.05521e-005
+		1.51885e-005	1.04462e-005	1
+		0.0936153	0.11125	-0.0637379
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living 52k.mdl volume "turret" replaces the wreck volume of that name
 {Volume "turret"
 	{Box 20 10 11}
 	{Bone "turret"}
 	{Matrix34
-		0.939663	-0.00736414	-0.342021
-		0.34201	-0.00270523	0.939693
-		-0.00784527	-0.999969	-2.35161e-005
-		-3.25118	-0.181242	4.48249
+		0.939664	-0.00736413	-0.342021
+		0.34201	-0.00270528	0.939692
+		-0.00784527	-0.999969	-2.34537e-005
+		-3.25118	-0.181241	4.48249
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living 52k.mdl volume "wheelleft1" added
+{Volume "wheelleft1"
+	{Cylinder 8.8 5.3}
+	{Bone "wheell1"}
+	{Matrix34
+		-0.999896	0.014376	-0.000426313
+		0.0143776	0.999891	-0.00335739
+		-0.000377961	0.00336302	0.999995
+		0.163702	-0.0655566	-0.153529
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living 52k.mdl volume "wheelright2" added
+{Volume "wheelright2"
+	{Cylinder 8.8 5.3}
+	{Bone "wheelr2"}
+	{Matrix34
+		-0.999975	-0.00686392	-0.00143194
+		-0.00686053	0.999973	-0.00220562
+		-0.00144705	0.00219554	0.999997
+		-0.0295991	0.0567034	0.0616806
 	}
 }

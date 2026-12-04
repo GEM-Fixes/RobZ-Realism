@@ -1,26 +1,36 @@
 {game_entity
 	(include "/properties/building.inc")
 	{props "one" "staged" "wood" "construction" "disable_area" "no_destroyed_stamp" "burning"}
-	("armor_heavy" args 0.8)
+	; 2026-12-03 owner "get all the entities done, dont stop", bunkers and fortifications "included": was ("armor_heavy" args 0.8).
+	; [G] Gates of Hell earth_pillbox (log and earth pillbox, the like object) is on armor_medium, "57mm HE will break",
+	; above its grenade value; the RobZ tier that does the same is armor_medium plus frag_grenade_protection.
+	; Wood and earth walls read no plate figure: the body and roof areas use ray_cast_thickness, path through the
+	; volume x material steelEquivalent (props wood: 0.01 in set/material.set, 1 m of logs = 10 mm steel).
+	("armor_medium")
+	("frag_grenade_protection")
+	("armor_use_volume_thickness")	; 2026-12-03 owner 100.1 "keep and fix", 101.3 "yes": added. The ray cast above read the logs only (path x wood), the earth
+	;   or sand that the real structure carries is not in the model, so the volumes now read own figures:
+	;   23: coconut logs 0.63 m x wood 0.015 + sand and coral 0.45 m x sand 0.03 = 23 [E] ([H] Lone Sentry, Betio defences: logs covered by 1 to 2.5 ft of sand)
+	;   Class (armor_medium + frag_grenade_protection, blast and wear) unchanged.
 	{Extension "jap_bunker_roof_land_mort_open.mdl"}
 	{Volume "body1"
 		{Tags  "body" "fire"}
-		{Thickness 10}
+		{Thickness 23}	; 2026-12-03 owner 100.1 "keep and fix", 101.3 "yes": own 23, was 10 not read (ray cast logs 24.1 mm at wood 0.015)
 		{able {visible 0}{obstacle 0}}
 	}
 	{Volume "body2"
 		{Tags  "body" "fire"}
-		{Thickness 10}
+		{Thickness 23}	; 2026-12-03 owner 100.1 "keep and fix", 101.3 "yes": own 23, was 10 not read (ray cast logs 24.1 mm at wood 0.015)
 		{able {visible 0}{obstacle 0}}
 	}
 	{Volume "body3"
 		{Tags  "body" "fire"}
-		{Thickness 10}
+		{Thickness 23}	; 2026-12-03 owner 100.1 "keep and fix", 101.3 "yes": own 23, was 10 not read (ray cast logs 37.6 mm at wood 0.015)
 		{able {visible 0}{obstacle 0}}
 	}
 	{Volume "body4"
 		{Tags  "body" "fire"}
-		{Thickness 10}
+		{Thickness 23}	; 2026-12-03 owner 100.1 "keep and fix", 101.3 "yes": own 23, was 10 not read (ray cast logs 19.7 mm at wood 0.015)
 		{able {visible 0}{obstacle 0}}
 	}
 }

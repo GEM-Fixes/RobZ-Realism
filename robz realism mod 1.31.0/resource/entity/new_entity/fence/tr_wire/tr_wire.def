@@ -2,11 +2,12 @@
 	(include "/properties/construction.inc")
 	{props "one" "staged" "steel" "construction" "disable_area" "no_destroyed_stamp"}
 	("armor_disable_damage_acc")
+	("armor_use_volume_thickness")	; 2026-12-03 owner "get all the entities done": added: the wire was read by ray cast as a solid steel body (path x steel 0.1, about 50 mm through a coil); GoH barbed_fence_1 reads volume thickness [G]
 	{Extension "tr_wire.mdl"}
 	{ObstacleId "construction"}
 	{Volume "body"
 		{Tags  "body"}
-		{thickness 3}
+		{thickness 4}	; 2026-12-03 owner "get all the entities done": was 3 (not read under ray cast); GoH barbed_fence_1 wire 4 [G]
 		{able {bullet 1} {visible 0}}
 	}
 	{lodclass "decor_medium"}

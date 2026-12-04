@@ -11,7 +11,7 @@
 	{tag "heavy_tow"}
 
 
-	("armor_medium" turret(0) body(10 10 10 7))
+	("armor_medium" turret(0) body(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): class macro body area set to 0 so the own per-slot plates are read (eGameEntityArmor.cpp:135); was ("armor_medium" turret(0) body(10 10 10 7))
 	("armor_engine"  t(10 10 10 7))
 
 	; --- Godny hitbox armor (ported from GodnyMod: t20.def) ---
@@ -19,7 +19,9 @@
 		{tags "body"}
 		{component "body"}
 		{able {holed}}
-		{thickness 7
+		{thickness 10	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): plate 10 [G] t20.ext body1-2 base 10; base; was 7
+			{top	7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): roof 7, kept the old read [I] (GoH states only a base 10); was own 7, read 7 (area body)
+			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; was own 7, read 7 (area body)
 			{front	10}
 		;	{rear	7}
 		;	{top	7}
@@ -29,31 +31,32 @@
 	{volume "body2"	;корпус под кабиной, гласис
 		{tags "body"}
 		{component "body"}
-		{thickness 7
+		{thickness 10	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): plate 10 [G] t20.ext body1-2 base 10; base; was 7
+			{rear	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; was own 7, read 10 (area body)
 			{front	10}
 			;	{rear	7}	;стенка моторного
-			{top	0.1}
-			{bottom	17}	;днище усилено 7+10мм?
+			{top	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; own value now read; was own 0.1, read 7 (area body)
+			{bottom	7}	;днище усилено 7+10мм?	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): floor 7 [G] t20.ext body1-2 bottom 7 (own 17 had no source); was own 17, read 7 (area body)
 		;	{right	7}
 		}
 	}
 	{volume "body3"	;нижн€€ задн€€ часть корпуса
 		{tags "body"}
 		{component "body"}
-		{thickness 7
-			{front	0.1}
+		{thickness 10	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): plate 10 [G] t20.ext body1-2 base 10; base; was 7
+			{front	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; own value now read; was own 0.1, read 10 (area body)
 			;	{rear	7}
-			{top	0.1}
-			{bottom	17}	;днище усилено 7+10мм?
+			{top	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, under the deck plate body7 and the seats; own value now read; was own 0.1, read 7 (area body)
+			{bottom	7}	;днище усилено 7+10мм?	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): floor 7 [G] t20.ext body1-2 bottom 7 (own 17 had no source); was own 17, read 7 (area body)
 		;	{right	7}
 		}
 	}
 	{volume "body4"	;амбразура пулемета
 		{tags "body"}
 		{component "body"}
-		{thickness 7
+		{thickness 10	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): plate 10 [G] t20.ext body1-2 base 10; base; was 7
 			{front	10}
-			{rear	0.1}
+			{rear	10}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): plate 10 [G] t20.ext body1-2 base 10; was own 0.1, read 10 (area body)
 		;	{top	7}
 		;	{bottom	7}
 		;	{right	7}
@@ -62,22 +65,37 @@
 	{volume "body5"	;задн€€ стенка
 		{tags "body"}
 		{component "body"}
-		{thickness 7}
+		{thickness 10	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): rear plate 10 [G] t20.ext body1-2 base 10; base; was one-line {thickness 7}
+			{front	10}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): rear plate 10 [G] t20.ext body1-2 base 10; was own 7, read 10 (area body)
+			{rear	10}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): rear plate 10 [G] t20.ext body1-2 base 10; was own 7, read 10 (area body)
+			{left	10}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): rear plate 10 [G] t20.ext body1-2 base 10; was own 7, read 10 (area body)
+			{right	10}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): rear plate 10 [G] t20.ext body1-2 base 10; was own 7, read 10 (area body)
+			{top	10}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): rear plate 10 [G] t20.ext body1-2 base 10; was own 7, read 7 (area body)
+			{bottom	10}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): rear plate 10 [G] t20.ext body1-2 base 10; was own 7, read 7 (area body)
+		}
 	}
 	{volume "body6"	;крышка моторного
 		{component "body"}
 		{tags "body"}
-		{thickness 7
-			{front	0.1}
-			{rear	0.1}
+		{thickness 7	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): seat box 7, Godny own value kept [I]; base, own value now read on left, right; was read left 10 (area body), right 10 (area body)
+			{top	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): open seats (owner rule: open tops 0.1); was own 7, read 7 (area body)
+			{front	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; own value now read; was own 0.1, read 10 (area body)
+			{rear	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; own value now read; was own 0.1, read 10 (area body)
 			;	{top	7}
-			{bottom	0.1}
+			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; own value now read; was own 0.1, read 7 (area body)
 		}
 	}
 	{volume "body7"	;пол десантного
 		{tags "body"}
 		{component "body"}
-		{thickness 7}
+		{thickness 7	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): deck plate 7, Godny own value kept [I] (= the old read); base; was one-line {thickness 7}
+			{front	7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): deck plate 7, Godny own value kept [I] (= the old read); was own 7, read 10 (area body)
+			{rear	7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): deck plate 7, Godny own value kept [I] (= the old read); was own 7, read 10 (area body)
+			{left	7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): deck plate 7, Godny own value kept [I] (= the old read); was own 7, read 10 (area body)
+			{right	7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): deck plate 7, Godny own value kept [I] (= the old read); was own 7, read 10 (area body)
+			{top	7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): deck plate 7, Godny own value kept [I] (= the old read); was own 7, read 7 (area body)
+			{bottom	7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): deck plate 7, Godny own value kept [I] (= the old read); was own 7, read 7 (area body)
+		}
 	}
 	("vol_body_hole_only" name(hole_bod))
 	{volume "engine"

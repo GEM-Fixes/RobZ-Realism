@@ -417,16 +417,19 @@
 		}
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living t15.mdl volume "body1" replaces the wreck volume of that name
 {Volume "body1"
-	{Polyhedron "body1.vol"}
+	{Polyhedron "t15__body1.vol"}
 	{Bone "body"}
 	{Position 25.6344	-0.0398679	-3.98921}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living t15.mdl volume "body2" replaces the wreck volume of that name
 {Volume "body2"
-	{Polyhedron "body2.vol"}
+	{Polyhedron "t15__body2.vol"}
 	{Bone "body"}
 	{Position 25.6344	-0.0398679	-3.98921}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living t15.mdl volume "body3" replaces the wreck volume of that name
 {Volume "body3"
 	{Box 1.16302 16.4131 54.5276}
 	{Bone "body"}
@@ -437,6 +440,7 @@
 		-28.047	19.2981	15.6494
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living t15.mdl volume "body4" replaces the wreck volume of that name
 {Volume "body4"
 	{Box 39.7368 16.4131 1.09055}
 	{Bone "body"}
@@ -444,9 +448,10 @@
 		0	-1	0
 		0	0	1
 		-1	0	0
-		-54.8747	-0.0612448	15.6494
+		-54.8747	-0.0612449	15.6494
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living t15.mdl volume "body5" replaces the wreck volume of that name
 {Volume "body5"
 	{Box 1.16302 16.4131 54.5276}
 	{Bone "body"}
@@ -457,6 +462,7 @@
 		-28.047	-19.4631	15.6494
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living t15.mdl volume "body6" replaces the wreck volume of that name
 {Volume "body6"
 	{Box 39.7368 1.31305 54.4845}
 	{Bone "body"}
@@ -467,6 +473,7 @@
 		-27.6596	-0.0612405	7.27164
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living t15.mdl volume "body7" replaces the wreck volume of that name
 {Volume "body7"
 	{Box 23.2604 9.43651 54.4401}
 	{Bone "body"}
@@ -477,11 +484,13 @@
 		-27.9977	0.0100796	1.9924
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living t15.mdl volume "engine" replaces the wreck volume of that name; .vol engine.vol copied as engine_live.vol
 {Volume "engine"
-	{Polyhedron "engine.vol"}
-	{Bone "body"}
-	{Position 25.2823	0.591718	-1.81336}
+	{Polyhedron "engine_live.vol"}
+	{Bone "engine"}
+	{Position -12.7406	-0.0247598	-8.90917}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living t15.mdl volume "gun" replaces the wreck volume of that name
 {Volume "gun"
 	{Cylinder 2 56}
 	{Bone "gun"}
@@ -492,6 +501,7 @@
 		0.00160365	-0.00457939	-24.765
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living t15.mdl volume "stand" replaces the wreck volume of that name
 {Volume "stand"
 	{Polyhedron "stand_t15.vol"}
 	{Bone "gun_stand"}
@@ -512,6 +522,7 @@
 	{Bone "part5"}
 	{Position 0	0	0}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living t15.mdl volume "trackleft" replaces the wreck volume of that name
 {Volume "trackleft"
 	{Polyhedron "trackleft.vol"}
 	{Bone "wheelsl"}
@@ -522,6 +533,7 @@
 		-6.25584	-3.18103	3.96123
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living t15.mdl volume "trackright" replaces the wreck volume of that name
 {Volume "trackright"
 	{Polyhedron "trackright.vol"}
 	{Bone "wheelsr"}
@@ -532,6 +544,7 @@
 		-6.25584	-9.92348	3.96123
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living t15.mdl volume "turret0" replaces the wreck volume of that name
 {Volume "turret0"
 	{Polyhedron "turret0_t15.vol"}
 	{Bone "turret"}
@@ -542,6 +555,7 @@
 		-0.891706	0.104904	-0.132439
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living t15.mdl volume "turret1" replaces the wreck volume of that name
 {Volume "turret1"
 	{Polyhedron "turret1_t15.vol"}
 	{Bone "turret"}
@@ -552,6 +566,7 @@
 		-6.97623	0.24727	17.361
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living t15.mdl volume "turret2" replaces the wreck volume of that name
 {Volume "turret2"
 	{Polyhedron "turret2_t15.vol"}
 	{Bone "turret"}
@@ -562,6 +577,7 @@
 		-1.24605	14.4224	9.51118
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living t15.mdl volume "turret3" replaces the wreck volume of that name
 {Volume "turret3"
 	{Polyhedron "turret3_t15.vol"}
 	{Bone "turret"}
@@ -572,6 +588,7 @@
 		-1.2456	-13.5532	9.66013
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living t15.mdl volume "turret4" replaces the wreck volume of that name
 {Volume "turret4"
 	{Box 16.1817 14.937 0.5}
 	{Bone "turret"}
@@ -582,6 +599,7 @@
 		2.24724	0.345505	9.18908
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living t15.mdl volume "turret5" replaces the wreck volume of that name
 {Volume "turret5"
 	{Polyhedron "turret5_t15.vol"}
 	{Bone "turret"}
@@ -592,6 +610,7 @@
 		-9.35405	-18.909	12.8268
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living t15.mdl volume "turret6" replaces the wreck volume of that name
 {Volume "turret6"
 	{Polyhedron "turret6_t15.vol"}
 	{Bone "turret"}
@@ -602,23 +621,58 @@
 		-9.35467	20.1525	12.6189
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living t15.mdl volume "wheelleft1" replaces the wreck volume of that name
 {Volume "wheelleft1"
-	{Cylinder 8.14308 5.30124}
+	{Cylinder 10.0787 5}
 	{Bone "wheell1"}
 	{Matrix34
-		1	0	0
+		-1	0	0
 		0	-1	0
-		0	0	-1
-		-0.132782	-0.0872584	-0.836494
+		0	0	1
+		0	0	-0.63305
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living t15.mdl volume "wheelright1" replaces the wreck volume of that name
 {Volume "wheelright1"
-	{Cylinder 8.14308 5.30124}
+	{Cylinder 10.0787 5}
 	{Bone "wheelr1"}
 	{Matrix34
-		1	0	0
+		-1	0	0
 		0	-1	0
-		0	0	-1
-		-0.132782	-0.0872539	0.620093
+		0	0	1
+		0	0	0.653625
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living t15.mdl volume "gun_rot" added
+{Volume "gun_rot"
+	{Box 33.3302 6.4129 3.54397}
+	{Bone "gun_rot"}
+	{Matrix34
+		0.999999	0	-0.00126079
+		-0.00126079	-0.000551862	-0.999999
+		0	1	-0.000551861
+		15.2544	-3.86162	-0.0835146
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living t15.mdl volume "roll" added
+{Volume "roll"
+	{Cylinder 3.44573 17.5242}
+	{Bone "body"}
+	{Matrix34
+		-1	0	0
+		0	0	1
+		0	1	0
+		60.2748	-0.0312586	-0.177451
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living t15.mdl volume "sticky" added
+{Volume "sticky"
+	{Box 53.022 9.93283 36.4944}
+	{Bone "body"}
+	{Matrix34
+		-1	0	0
+		0	0	1
+		0	1	0
+		-27.6575	0.012125	23.0718
 	}
 }

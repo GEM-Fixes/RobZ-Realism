@@ -21,7 +21,7 @@
 			{front	30}	;влд, нлд
 			{rear	0.1}	;стык body с body1 и body2
 			;	{top	8}
-			{bottom	5}	;дно
+			{bottom	8}	;дно	; 2026-11-30 armour split ("yes begin doing it"): belly, [G] Gates of Hell sdkfz234_4.ext:35 (base 8); was 5
 			{right	15}	;гласис
 		}
 	}
@@ -32,7 +32,7 @@
 		{thickness 8
 			{front	30}	;мехвод
 			{rear	0.1}	;внутренн€€ стенка на пересечении
-			;	{top	8}
+			{top	5}	; 2026-11-30 armour split ("yes begin doing it"): driver roof, [G] Gates of Hell sdkfz234_4.ext:49; was 8 (line was commented out)
 			{bottom	0.1}	;внутренн€€ стенка на пересечении
 		}
 	}
@@ -42,8 +42,8 @@
 		{thickness 8	;борта
 			{front	10}	;стенка моторного
 			{rear	10}
-			;	{top	8}
-			{bottom	5}
+			{top	5}	; 2026-11-30 armour split ("yes begin doing it"): engine deck, [G] Gates of Hell sdkfz234_4.ext:59; was 8 (line was commented out)
+			{bottom	8}	; 2026-11-30 armour split ("yes begin doing it"): belly, [G] Gates of Hell sdkfz234_4.ext:35 (base 8); was 5
 		}
 	}
 	{volume "body3"	;рубка
@@ -53,14 +53,14 @@
 		{thickness 14.5	;борта
 			;	{front	14.5}
 			;	{rear	14.5}
-			{top	8}
+			{top	0.1}	; 2026-11-30 armour split ("yes begin doing it"): open-topped fighting compartment; was 8
 			{bottom	0.1}	;внутренн€€ стенка на пересечении
 		}
 	}
 	{volume "turret"
 		{component "turret"}
 		{tags "turret"}
-		{thickness 8
+		{thickness 0.1	; 2026-11-30 armour split ("yes begin doing it"): gun mount inside the gun shield: inner faces and open top; was base 8
 			{front	0.1}	;внутренн€€ стенка на пересечении
 		}
 	}
@@ -76,7 +76,11 @@
 	}
 	{volume "shield1"	;щиток оруди€
 		{component "shield1"}
-		{thickness 8}
+		{thickness 8
+			{bottom	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner face on the platform; was 8
+			{top	0.1}	; 2026-11-30 armour split ("yes begin doing it"): open top of the gun shield; was 8
+			{rear	0.1}	; 2026-11-30 armour split ("yes begin doing it"): open rear of the gun shield; was 8
+		}
 	}
 	{volume "shieldr1"	;юбка
 		{component "shieldr1"}

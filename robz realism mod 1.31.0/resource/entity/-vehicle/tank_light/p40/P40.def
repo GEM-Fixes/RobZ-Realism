@@ -9,11 +9,57 @@
 	("vol_body_part_component_first" name(body1))
 	("vol_body_part_component_first" name(body2))
 	{volume "turret"
+		{thickness 45	; 2026-11-30 (owner: "yes begin doing it", armour split): base; turret side 45 [class side]
+			{front	20}	; 2026-11-30 (owner: "yes begin doing it", armour split): turret roof 20 [class top], slot front faces up; was read 60
+			{rear	45}	; 2026-11-30 (owner: "yes begin doing it", armour split): turret side 45 [class side], slot rear faces the right side; was read 40
+			{left	45}	; 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): turret rear 45 [W] War Thunder wiki P40 (hull 50/45/40, turret 50/45/45), slot left faces back; was read 40; first pass: 2026-11-30 (owner: "yes begin doing it", armour split): turret rear 40 [class rear], slot left faces back; was read 45
+			{right	60}	; 2026-11-30 (owner: "The war thunder is only a backup", historical check): turret front 60 [H] Wikipedia P26/40 tank and OnWar P40 data (turret front 60, mantlet 60); was read 50; sourced pass: turret front 50 [W] War Thunder wiki P40 (hull 50/45/40, turret 50/45/45), slot right faces forward; was read 60; first pass: 2026-11-30 (owner: "yes begin doing it", armour split): turret front 60 [class front], slot right faces forward; was read 45
+			{top	20}	; 2026-11-30 (owner: "yes begin doing it", armour split): turret floor (slot top faces down), kept as read; was read 20
+			{bottom	45}	; 2026-11-30 (owner: "yes begin doing it", armour split): turret side 45 [class side], slot bottom faces the left side; was read 20
+		}
 		{component "turret"}
 	}
-	("armor_medium" turret(60 45 40 20) body(50 45 40 14))
-	("armor_mantlet" t(60))
-	("armor_engine"  t(10 32 32 20))
+	("armor_medium" turret(0 0 0 0) body(50 45 40 0))	; 2026-11-30 (owner: "yes begin doing it", armour split): turret area 0 (rotated .vol slots, own plates in the turret block), body top 0 (own roof and inner floors); was turret(60 45 40 20) body(50 45 40 14)
+	; 2026-11-30 (owner: "The war thunder is only a backup", historical check): confirmed [H] (Wikipedia P26/40 tank, OnWar P40 data): mantlet 60, turret sides 45, turret roof 20, hull front 50, hull rear 40; turret rear 45 (Wikipedia) or 40 (OnWar) and belly 14 or 15 differ, kept
+	("armor_mantlet" t(0))	; 2026-11-30 (owner: "yes begin doing it", armour split): mantlet area 0, own plates below; was t(60)
+	("armor_engine"  t(10 32 32 0))	; 2026-11-30 (owner: "yes begin doing it", armour split): engine top 0, own deck and inner floor below; was t(10 32 32 20)
+	; 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): [W] War Thunder wiki P40 (hull 50/45/40, turret 50/45/45): hull 50 / 45 / 40 and turret sides 45 confirmed; turret front 60 -> 50, rear 40 -> 45; mantlet 60, roofs 14 / 20, belly 14 have no [W] figure
+	{volume "body1"	; 2026-11-30 (owner: "yes begin doing it", armour split): upper hull; own plates (body area top 0)
+		{thickness 45	; 2026-11-30 (owner: "yes begin doing it", armour split): base; [class] hull side 45 (class side)
+			{front	50}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] upper front 50 (class front); was read 50
+			{rear	40}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] rear 40 (class rear); was read 40
+			{left	45}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] hull side 45 (class side); was read 45
+			{right	45}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] hull side 45 (class side); was read 45
+			{top	14}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] roof 14 (class top); was read 14
+			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split): inner face (joint inside the hull); was read 14
+		}
+	}
+	{volume "body2"	; 2026-11-30 (owner: "yes begin doing it", armour split): lower hull; own plates (body area top 0)
+		{thickness 45	; 2026-11-30 (owner: "yes begin doing it", armour split): base; [class] hull side 45 (class side)
+			{front	50}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] lower front 50 (class front); was read 50
+			{rear	40}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] rear 40 (class rear); was read 40
+			{left	45}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] hull side 45 (class side); was read 45
+			{right	45}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] hull side 45 (class side); was read 45
+			{top	14}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] deck 14 (class top), kept; mostly under body1 and engine; was read 14
+			{bottom	14}	; 2026-11-30 (owner: "yes begin doing it", armour split): [class] belly 14 (class top); was read 14
+		}
+	}
+	{volume "engine"	; 2026-11-30 (owner: "yes begin doing it", armour split): engine; own top and bottom (armor_engine top 0)
+		{thickness 32	; 2026-11-30 (owner: "yes begin doing it", armour split): base; engine side 32 (armor_engine), convention kept
+			{front	10}	; 2026-11-30 (owner: "yes begin doing it", armour split): firewall 10 (armor_engine front), convention kept; was read 10
+			{rear	32}	; 2026-11-30 (owner: "yes begin doing it", armour split): engine side 32 (armor_engine), convention kept; was read 32
+			{left	32}	; 2026-11-30 (owner: "yes begin doing it", armour split): engine side 32 (armor_engine), convention kept; was read 32
+			{right	32}	; 2026-11-30 (owner: "yes begin doing it", armour split): engine side 32 (armor_engine), convention kept; was read 32
+			{top	20}	; 2026-11-30 (owner: "yes begin doing it", armour split): engine deck 20 (armor_engine top), kept; was read 20
+			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split): inner face (joint inside the hull); was read 20
+		}
+	}
+	{volume "mantlet"	; 2026-11-30 (owner: "yes begin doing it", armour split): the mantlet has a plate behind it (turret front 60), so it is part of the gun; own plates (mantlet area 0)
+		{tags "-turret mantlet_gun"}
+		{thickness 60	; 2026-11-30 (owner: "yes begin doing it", armour split): base; mantlet 60 [class armor_mantlet]; was read 60
+			{left	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split): back face of the mantlet (slot left faces back), inner; was read 60
+		}
+	}
 	("crew_4_human")
 	{boarder
 		{anm "left"

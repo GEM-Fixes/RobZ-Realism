@@ -325,6 +325,10 @@
 					("robz_shatter_roll" chance(%shell_shatter))
 					else volume "mantled"
 					("robz_shatter_roll" chance(%shell_shatter))
+					; 2026-12-03 (owner: "102.2 yes", fix the plain faults): mantlet1 counts as mantlet (l335, l335c, l35lf name it without a tag); a mantlet1 the def tags gun (ho-ri_1) keeps
+					;   the gun result (no roll). Was: mantlet1 fell to the else below, no roll.
+					else volume "mantlet1"
+					{if volume "gun" ("robz_shatter_none") else ("robz_shatter_roll" chance(%shell_shatter))}
 					else	; 2026-11-29 (owner: "do R1 for now is fine"): engine, gun and every other volume, no roll; was a roll (engine, gun) or a roll + alert
 					("robz_shatter_none")
 				}
@@ -344,6 +348,9 @@
 						else volume "gun"
 						{damage_report "penetration" "<c(FF1F00)>Penetration<c(FFFFFF)>"}
 						else volume "mantlet"
+						{damage_report "penetration" "<c(FF1F00)>Penetration<c(FFFFFF)>"}
+						; 2026-12-03 (owner: "102.2 yes", fix the plain faults): mantlet1 counts as mantlet; was no report for it
+						else volume "mantlet1"
 						{damage_report "penetration" "<c(FF1F00)>Penetration<c(FFFFFF)>"}
 					}
 				}
@@ -657,7 +664,11 @@
 					{if rand (* %pierce_gun_drive_break 0.4)
 						{if not "vertical_drive_destroyed"
 							{set "vertical_drive_destroyed" 1}
-							{components "turret_drive" destroy}
+							; 2026-12-03 Owner 2026-12-03: "Also make sure all the properties, tags, and components and all their relevant scripting makes sense."
+							; was {components "turret_drive" destroy}: this roll sets vertical_drive_destroyed and reports the vertical drive,
+							; the else branch breaks vertical_drive, so the turret drive was destroyed by mistake.
+							{components "vertical_drive" destroy}
+							{if not destroyed "vertical_drive" 1 {con "ROBZ-ALERT robz_vertical_drive_no_part: no vertical_drive part was destroyed (none on this tank, or mp without the part), tank.inc damage_process_pierce turret roll"}}
 							{damage_report "vertical_drive" "<c(FF1F00)>Vertical gun drive destroyed<c(FFFFFF)>"}
 							{ik_enable "gun_rot" 0}
 						}
@@ -800,6 +811,24 @@
 					;{if rand %pierce_turret_front__turret_brake
 					;   {components "turret" break}
 					;}
+					; 2026-12-03 (owner: "102.2 yes", fix the plain faults): mantlet1 counts as mantlet (l335, l335c, l35lf name it without a tag); a mantlet1 the def tags gun (ho-ri_1) keeps
+					;   the gun result (nothing). Same rows as the mantlet branch above. Was: mantlet1 matched no branch here.
+					else volume "mantlet1"
+					{if not volume "gun"
+						{burn fx "smoke_dead_tank3" fake}
+						{if rand (* %pierce_mantlet__gun_destroy 0.1)
+							{if not "gun_destroyed"
+								{set "gun_destroyed" 1}
+								{components "gun" destroy}
+								{damage_report "gun" "component/gun_destroyed"}
+							}
+							else rand (* %pierce_mantlet__gun_brake 0.7)
+							{if work "gun"
+								{components "gun" break}
+								{damage_report "gun" "component/gun_broken"}
+							}
+						}
+					}
 					else volume "explosive"
 					{if rand (* %pierce_inventory__explosive 0.8)
 						{call "explosion"}
@@ -996,6 +1025,8 @@
 			{if volume "mantlet"
 				{damage_report "hit_mantlet" "Hit: Mantlet"}
 			}
+			; 2026-12-03 (owner: "102.2 yes", fix the plain faults): mantlet1 counts as mantlet unless the def tags it gun (then Hit: Main gun below); was no report
+			{if volume "mantlet1" {if not volume "gun" {damage_report "hit_mantlet" "Hit: Mantlet"}}}
 			{if volume "mantled"
 				{damage_report "hit_mantlet" "Hit: Mantlet"}
 			}
@@ -1139,6 +1170,11 @@
 				{if not volume "mantlet" {con "ROBZ-ALERT robz_mantlet_gun_no_mantlet_tag: a volume tagged mantlet_gun has no mantlet tag, so a pierce misses the gun branch; add mantlet to its def tag block, in tank.inc damage_process_bullet_hit"}}
 				else volume "mantlet" {tags add "spall_zone"}
 				else volume "mantlet2" {tags add "spall_zone"}
+				; 2026-12-03 (owner: "102.2 yes", fix the plain faults): mantlet1 counts as mantlet (l335, l335c, l35lf name it without a tag); a mantlet1 the def tags gun (ho-ri_1) keeps
+				;   the gun result (no spall). Was: mantlet1 went on to the part tests and the else below.
+				; ALERT robz_mantlet1_tagged_body (2026-12-03): a mantlet1 that also carries the body tag counts as turret here but as body in
+				;   the pierce and hit chains (body is tested first there). Costs one tag test per mantlet1 hit.
+				else volume "mantlet1" {if volume "gun" {tags remove "spall_zone"} else {tags add "spall_zone"}} {if volume "body" {con "ROBZ-ALERT robz_mantlet1_tagged_body: a volume named mantlet1 also carries the body tag, spall and pierce disagree on its group, fix the def tag block, in tank.inc damage_process_bullet_hit"}}
 				else volume "mantled" {tags add "spall_zone"}
 				else volume "hole_man" {tags add "spall_zone"}
 				else volume "body" {tags add "spall_zone"}
@@ -1173,6 +1209,7 @@
 			{tags add "sp_pend sp_due"}
 			{if volume "mantlet" {tags add "sp_v_turret sp_v_ok"}
 				else volume "mantlet2" {tags add "sp_v_turret sp_v_ok"}
+				else volume "mantlet1" {if not volume "gun" {tags add "sp_v_turret sp_v_ok"}}	; 2026-12-03 (owner: "102.2 yes", fix the plain faults): mantlet1 counts as mantlet; was no capture
 				else volume "mantled" {tags add "sp_v_turret sp_v_ok"}
 				else volume "hole_man" {tags add "sp_v_turret sp_v_ok"}
 				else volume "body" {tags add "sp_v_body sp_v_ok"}
@@ -1566,6 +1603,25 @@
 					{components "turret" destroy}
 					else rand %hit_turret__turret_brake
 					{components "turret" break}
+				}
+				; 2026-12-03 (owner: "102.2 yes", fix the plain faults): mantlet1 counts as mantlet (l335, l335c, l35lf name it without a tag); a mantlet1 the def tags gun (ho-ri_1) keeps
+				;   the gun result (nothing). Same rows as the mantlet branch above. Was: mantlet1 matched no branch here.
+				else volume "mantlet1"
+				{if not volume "gun"
+					{if rand %hit_turret__explosive
+						{call "explosion"}
+					}
+					{if rand %hit_turret_front__gun_brake
+						{if work "gun"
+							{components "gun" break}
+							{damage_report "gun" "component/gun_broken"}
+						}
+					}
+					{if rand %hit_turret__turret_destroy
+						{components "turret" destroy}
+						else rand %hit_turret__turret_brake
+						{components "turret" break}
+					}
 				}
 			}
 		;};if hit_angle end

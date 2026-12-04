@@ -44,14 +44,14 @@
 		{rotate_ik_Limit 0}
 	}
 
-	{Volume "body1"
-		{tags "body"}
-		{able{obstacle 0}}
-		{thickness 1}
-		{component "body"}
-	}
-	("vol_body_plate_no_obstacle_blast" name(body2) mm(1))
-	("vol_body_plate_no_obstacle_blast" name(body3) mm(1))
+	;{Volume "body1"	; 2026-12-03 ("get all the entities done"): dead line, the model has no volume body1 (it has body only); was a live line
+		;{tags "body"}
+		;{able{obstacle 0}}
+		;{thickness 1}
+		;{component "body"}
+	;}
+	;("vol_body_plate_no_obstacle_blast" name(body2) mm(1))	; 2026-12-03 ("get all the entities done"): dead line, the model has no volume body2 (it has body only); was a live line
+	;("vol_body_plate_no_obstacle_blast" name(body3) mm(1))	; 2026-12-03 ("get all the entities done"): dead line, the model has no volume body3 (it has body only); was a live line
 	; 2026-11-30 owner: "56.3 a"
 	; damage audit: mgun = 0 mm cylinder with no part on a bone that draws nothing, mostly outside the mesh
 	{volume "mgun" {able clear}}

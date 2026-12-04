@@ -8,12 +8,12 @@
 	{mass 300}
 
 	{Extension "ukazatel_lageria.mdl"}
-	("vol_body_fire" name(body1) mm(15))
+	{Volume "body1" {Tags "body" "fire"}}	; 2026-12-03 owner "get all the entities done": was ("vol_body_fire" name(body1) mm(15)), mm not read: the ray cast area body* (construction armor_medium) reads path length x material wood 0.01 [G same convention]
 	{Volume "body2"
 		{Tags  "body" "fire"}
 		{able {obstacle 0}}
-		{Thickness 15}
+		;{Thickness 15}	; 2026-12-03 owner "get all the entities done": line made a comment, not read: the ray cast area body* (construction armor_medium) reads path length x material wood 0.01
 	}
-	("vol_body_fire" name(body) mm(15))
+	{Volume "body" {Tags "body" "fire"}}	; 2026-12-03 owner "get all the entities done": was ("vol_body_fire" name(body) mm(15)), mm not read: the ray cast area body* (construction armor_medium) reads path length x material wood 0.01 [G same convention]
 	{lodclass "decor_medium"}
 }

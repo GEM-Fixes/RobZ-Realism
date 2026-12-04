@@ -1,0 +1,139 @@
+;Exported by: ubrashaev
+;Date:        Tue May 17 11:59:48 2005
+;File:        D:\-Projects1_5-\-work-\3d\-Model-\-Пушки\zis3\zis3_xx.max
+{Skeleton
+	{bone "basis"
+		{Orientation
+			1	0	0
+			0	-1	0
+			0	0	1
+		}
+		{bone "body"
+			{parameters "ID=body;"}
+			{VolumeView "body.ply"}
+			{bone "turret"
+				{parameters "ID=turret;"}
+				{Position -1.54005	-1.39597	18.6282}
+				{VolumeView "turret.ply"}
+				{bone "gun_rot"
+					{parameters "ID=gun;"}
+					{Matrix34
+						1	0	0
+						0	-4.37114e-008	1
+						0	-1	-4.37114e-008
+						-6.77318	-0.230078	-4.47802
+					}
+					{VolumeView "gun_rot.ply"}
+					{bone "gun"
+						{parameters "ID=gun;"}
+						{Matrix34
+							1	-5.6426e-007	-3.25841e-007
+							-3.25841e-007	-7.54977e-008	-1
+							5.6426e-007	1	-7.54979e-008
+							26.7459	4.14787	0.35499
+						}
+						{VolumeView "gun.ply"}
+					}
+				}
+			}
+			{bone "part1"
+				{Position -24.8835	20.4149	5.36678}
+				{VolumeView "part1.ply"}
+			}
+			{bone "part2"
+				{Position -24.2296	-21.608	5.11326}
+				{VolumeView "part2.ply"}
+			}
+			{bone "part3"
+				{Position 1.50846	1.90317	16.431}
+				{VolumeView "part3.ply"}
+			}
+		}
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living zis3.mdl volume "body" replaces the wreck volume of that name
+{Volume "body"
+	{Box 4.0 27.3335 2.0}
+	{Bone "body"}
+	{Position 0.728392	-1.34133	9.40626}
+}
+{Volume "part3"
+	{Box 8.57934 6.52503 12.8636}
+	{Bone "part3"}
+	{Position 1.38871	-3.4263	9.53674e-007}
+}
+{Volume "part2"
+	{Box 57.1128 2.70321 2.96792}
+	{Bone "part2"}
+	{Matrix34
+		0.890655	0.443401	0.100648
+		-0.454672	0.869907	0.191144
+		-0.00280075	-0.216005	0.976388
+		0.0124674	0.961629	0.839857
+	}
+}
+{Volume "part1"
+	{Box 57.1128 2.70321 2.96792}
+	{Bone "part1"}
+	{Matrix34
+		0.869076	-0.484895	0.0978983
+		0.462717	0.866828	0.18575
+		-0.17493	-0.116132	0.977708
+		0.202953	-0.888036	0.853095
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living zis3.mdl volume "turret" replaces the wreck volume of that name
+{Volume "turret"
+	{Box 8.0 8.0 6.0}
+	{Bone "turret"}
+	{Matrix34
+		0.9659	0	0.2588
+		0	1	0
+		-0.2588	0	0.9659
+		-5.0	0	-5.0
+	}
+}
+{Volume "gun_rot"
+	{Box 37.7424 6.46507 9.21161}
+	{Bone "gun_rot"}
+	{Position 6.54329	2.9274	-1.48337}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living zis3.mdl volume "gun" added
+{Volume "gun"
+	{Cylinder 1.73245 68.7957}
+	{Bone "gun"}
+	{Matrix34
+		0	0	1
+		0	-1	0
+		1	0	0
+		0.188457	0	0
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living zis3.mdl volume "shield1" added
+{Volume "shield1"
+	{Box 2.0 26.0 6.0}
+	{Bone "body"}
+	{Position 1.728392	-1.1	5.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living zis3.mdl volume "shield" added
+{Volume "shield"
+	{Box 1.15866 30.9234 18.5985}
+	{Bone "turret"}
+	{Matrix34
+		0.903098	0	0.429435
+		0	1	0
+		-0.429435	0	0.903098
+		-1.81216	0	1.80305
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living zis3.mdl volume "turret_repair" added
+{Volume "turret_repair"
+	{Box 9.0 20.0 7.0}
+	{Bone "turret"}
+	{Matrix34
+		0.9659	0	0.2588
+		0	1	0
+		-0.2588	0	0.9659
+		-5.0	0	-5.0
+	}
+}

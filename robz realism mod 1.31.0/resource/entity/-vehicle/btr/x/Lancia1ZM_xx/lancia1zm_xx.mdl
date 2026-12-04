@@ -132,6 +132,7 @@
             }
         }
     }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living lancia1zm.mdl volume "body1" replaces the wreck volume of that name
 {Volume "body1"
     {Polyhedron "body1.vol"}
     {Bone "body"}
@@ -142,6 +143,7 @@
         14.4666 0.0000 5.6343
     }
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living lancia1zm.mdl volume "body2" replaces the wreck volume of that name
 {Volume "body2"
     {Polyhedron "body2.vol"}
     {Bone "body"}
@@ -162,11 +164,13 @@
         37.9594 0.0000 -3.6495
     }
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living lancia1zm.mdl volume "turret" replaces the wreck volume of that name
 {Volume "turret"
     {Cylinder 17.50000 10.00000}
     {Bone "turret"}
     {Position -0.1000 0.0000 24.3000}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living lancia1zm.mdl volume "wheelleft1" replaces the wreck volume of that name
 {Volume "wheelleft1"
     {Cylinder 10.00000 2.00000}
     {Bone "WheelL1"}
@@ -177,6 +181,7 @@
         0.0000 0.0000 0.0000
     }
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living lancia1zm.mdl volume "wheelright1" replaces the wreck volume of that name
 {Volume "wheelright1"
     {Cylinder 10.00000 2.00000}
     {Bone "WheelR1"}
@@ -187,6 +192,7 @@
         0.0356 0.0086 -0.0372
     }
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living lancia1zm.mdl volume "wheelright2" replaces the wreck volume of that name
 {Volume "wheelright2"
     {Cylinder 10.00000 4.40000}
     {Bone "WheelR2"}
@@ -197,6 +203,7 @@
         -0.1316 0.0128 -0.0371
     }
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living lancia1zm.mdl volume "wheelleft2" replaces the wreck volume of that name
 {Volume "wheelleft2"
     {Cylinder 10.00000 4.40000}
     {Bone "WheelL2"}
@@ -205,5 +212,38 @@
         0.0000 1.1355 0.0119
         0.0000 0.0152 -1.4451
         -0.1916 -0.1567 0.1138
+    }
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living lancia1zm.mdl volume "fuel" added
+{Volume "fuel"
+    {Box 16.6790 27.0599 5.7882}
+    {Bone "body"}
+    {Matrix34
+        0.0000 -1.9301 -0.0000
+        0.7967 0.0000 0.0000
+        0.0000 0.0000 1.0000
+        -8.1695 -0.2482 7.7286
+    }
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living lancia1zm.mdl volume "inventory" added
+{Volume "inventory"
+    {Box 7.5014 15.9814 12.7662}
+    {Bone "Body"}
+    {Matrix34
+        4.0140 0.0000 0.0000
+        0.0000 1.5730 0.0000
+        0.0000 0.0000 1.9805
+        -18.1780 0.0000 19.0128
+    }
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living lancia1zm.mdl volume "crew" added
+{Volume "crew"
+    {Box 20.0000 20.0000 20.0000}
+    {Bone "body"}
+    {Matrix34
+        1.8321 0.0000 0.0000
+        0.0000 1.0000 0.0000
+        0.0000 0.0000 1.0723
+        -1.0993 0.0000 17.5861
     }
 }

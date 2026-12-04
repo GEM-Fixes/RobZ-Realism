@@ -52,6 +52,22 @@
 			;do nothing
 			else volume "wheelr"
 			;do nothing
+			; 2026-12-03 (owner: "102.2 yes", fix the plain faults): numbered gun wheels as wheel, trail legs and outriggers as stand: no crew harm,
+			;   no smoke. Was: they fell to the else below (smoke, crew kill rolls).
+			else volume "wheell1"	;do nothing
+			else volume "wheell2"	;do nothing
+			else volume "wheell3"	;do nothing
+			else volume "wheell4"	;do nothing
+			else volume "wheelr1"	;do nothing
+			else volume "wheelr2"	;do nothing
+			else volume "wheelr3"	;do nothing
+			else volume "wheelr4"	;do nothing
+			else volume "standl1"	;do nothing
+			else volume "standl2"	;do nothing
+			else volume "standr1"	;do nothing
+			else volume "standr2"	;do nothing
+			else volume "stand_back"	;do nothing
+			else volume "stand_front"	;do nothing
 			else volume "gun"
 			{if rand (* %pierce_turret__gun_brake 0.5)
 				{components "gun" destroy}
@@ -191,6 +207,14 @@
 				}
 			}
 		}
+		; 2026-12-03 (owner: "102.2 yes", fix the plain faults): the numbered trail legs (standl1, standl2, standr1, standr2: vickers, oerlikon) tear like
+		;   standl and standr: a left leg sets standl_tear, a right leg standr_tear, and one torn leg on each side drops the gun. Was: no branch.
+		; ALERT robz_stand_link_twice (2026-12-03): the gun body (bone link1) is torn a second time, so the first tear did not remove it
+		;   (the model has no bone link1). Costs one tag test, only when a leg tear finds both sides torn.
+		{if volume "standl1" {if stuff "shell" {if not stuff "zenite" ("tear_bone" bone(standl1)) {tags add "standl_tear"} {if tagged "standr_tear" {if tagged "stand_link_torn" {con "ROBZ-ALERT robz_stand_link_twice: the gun body link1 is torn a second time after leg standl1, the first tear did not remove it, in cannon.inc"}} {tags add "stand_link_torn"} {tear "piece_medium_steel" bone "link1" {impulse up 0 1} {delete}}}}}}
+		{if volume "standl2" {if stuff "shell" {if not stuff "zenite" ("tear_bone" bone(standl2)) {tags add "standl_tear"} {if tagged "standr_tear" {if tagged "stand_link_torn" {con "ROBZ-ALERT robz_stand_link_twice: the gun body link1 is torn a second time after leg standl2, the first tear did not remove it, in cannon.inc"}} {tags add "stand_link_torn"} {tear "piece_medium_steel" bone "link1" {impulse up 0 1} {delete}}}}}}
+		{if volume "standr1" {if stuff "shell" {if not stuff "zenite" ("tear_bone" bone(standr1)) {tags add "standr_tear"} {if tagged "standl_tear" {if tagged "stand_link_torn" {con "ROBZ-ALERT robz_stand_link_twice: the gun body link1 is torn a second time after leg standr1, the first tear did not remove it, in cannon.inc"}} {tags add "stand_link_torn"} {tear "piece_medium_steel" bone "link1" {impulse up 0 1} {delete}}}}}}
+		{if volume "standr2" {if stuff "shell" {if not stuff "zenite" ("tear_bone" bone(standr2)) {tags add "standr_tear"} {if tagged "standl_tear" {if tagged "stand_link_torn" {con "ROBZ-ALERT robz_stand_link_twice: the gun body link1 is torn a second time after leg standr2, the first tear did not remove it, in cannon.inc"}} {tags add "stand_link_torn"} {tear "piece_medium_steel" bone "link1" {impulse up 0 1} {delete}}}}}}
 		{if volume "standr"
 			{if stuff "shell"
 				{if not stuff "zenite"
@@ -283,6 +307,14 @@
 				}
 			}
 		}
+		; 2026-12-03 (owner: "102.2 yes", fix the plain faults): the numbered trail legs (standl1, standl2, standr1, standr2: vickers, oerlikon) tear like
+		;   standl and standr: a left leg sets standl_tear, a right leg standr_tear, and one torn leg on each side drops the gun. Was: no branch.
+		; ALERT robz_stand_link_twice (2026-12-03): the gun body (bone link1) is torn a second time, so the first tear did not remove it
+		;   (the model has no bone link1). Costs one tag test, only when a leg tear finds both sides torn.
+		{if volume "standl1" {if min_energy 2.5 ("tear_bone" bone(standl1)) {tags add "standl_tear"} {if tagged "standr_tear" {if tagged "stand_link_torn" {con "ROBZ-ALERT robz_stand_link_twice: the gun body link1 is torn a second time after leg standl1, the first tear did not remove it, in cannon.inc"}} {tags add "stand_link_torn"} {tear "piece_medium_steel" bone "link1" {impulse up 0 1} {delete}}}}}
+		{if volume "standl2" {if min_energy 2.5 ("tear_bone" bone(standl2)) {tags add "standl_tear"} {if tagged "standr_tear" {if tagged "stand_link_torn" {con "ROBZ-ALERT robz_stand_link_twice: the gun body link1 is torn a second time after leg standl2, the first tear did not remove it, in cannon.inc"}} {tags add "stand_link_torn"} {tear "piece_medium_steel" bone "link1" {impulse up 0 1} {delete}}}}}
+		{if volume "standr1" {if min_energy 2.5 ("tear_bone" bone(standr1)) {tags add "standr_tear"} {if tagged "standl_tear" {if tagged "stand_link_torn" {con "ROBZ-ALERT robz_stand_link_twice: the gun body link1 is torn a second time after leg standr1, the first tear did not remove it, in cannon.inc"}} {tags add "stand_link_torn"} {tear "piece_medium_steel" bone "link1" {impulse up 0 1} {delete}}}}}
+		{if volume "standr2" {if min_energy 2.5 ("tear_bone" bone(standr2)) {tags add "standr_tear"} {if tagged "standl_tear" {if tagged "stand_link_torn" {con "ROBZ-ALERT robz_stand_link_twice: the gun body link1 is torn a second time after leg standr2, the first tear did not remove it, in cannon.inc"}} {tags add "stand_link_torn"} {tear "piece_medium_steel" bone "link1" {impulse up 0 1} {delete}}}}}
 		{if volume "standr"
 			{if min_energy 2.5
 				("tear_bone" bone(standr))

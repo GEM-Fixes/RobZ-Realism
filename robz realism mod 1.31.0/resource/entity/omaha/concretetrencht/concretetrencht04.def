@@ -3,10 +3,10 @@
 	{Extension "concretetrencht04.mdl"}
 	{props "wood"}
 	("boneLand"  args "trench_ground5")
-	("volume" args "body15")
-	("volume" args "body16")
-	("volume" args "body17")
-	("volume" args "body18")
-	("volume" args "body19")
-	("volume" args "body20")
+	{Volume "body15" {thickness 30} {tags "body"} {material "concrete"} {able {contact 0} {obstacle 1}}}	; 2026-12-03 owner 100.4 "figur it out": was ("volume" args) own 20, material props wood; concrete-lined trench (texture concretetrench): modelled wall 0.37-0.51 m x concrete 0.07 = 26-36, 30 [E]; trench.inc has no armour area, so a flat own figure
+	{Volume "body16" {thickness 30} {tags "body"} {material "concrete"} {able {contact 0} {obstacle 1}}}	; 2026-12-03 owner 100.4 "figur it out": was ("volume" args) own 20, material props wood
+	{Volume "body17" {thickness 30} {tags "body"} {material "concrete"} {able {contact 0} {obstacle 1}}}	; 2026-12-03 owner 100.4 "figur it out": was ("volume" args) own 20, material props wood
+	{Volume "body18" {thickness 30} {tags "body"} {material "concrete"} {able {contact 0} {obstacle 1}}}	; 2026-12-03 owner 100.4 "figur it out": was ("volume" args) own 20, material props wood
+	{Volume "body19" {thickness 30} {tags "body"} {material "concrete"} {able {contact 0} {obstacle 1}}}	; 2026-12-03 owner 100.4 "figur it out": was ("volume" args) own 20, material props wood
+	{Volume "body20" {thickness 30} {tags "body"} {material "concrete"} {able {contact 0} {obstacle 1}}}	; 2026-12-03 owner 100.4 "figur it out": was ("volume" args) own 20, material props wood
 }

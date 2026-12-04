@@ -276,7 +276,7 @@ const BLOCK = (id, s, tl, what) => [
   `\t\t{gravity ${s.g}}`,
   '\t\t{healthDamage 0}\t; the shell itself should harm nobody (the dud round checks it) [I]',
   '\t\t{projectileDamage 0}',
-  `\t\t{bullet_view "howitzer_shell"${tl ? ` {tail "robz_test_tail_${tl}" "basis"}` : ''}}`,
+  `\t\t{bullet_view "howitzer_shell"${tl ? ` {tail "robz_test_tail_${tl}" "root"}` : ''}}`,
   '\t}'].join(CR) + CR;
 ed('resource/set/stuff/gun/37mm_m3', t => {
   t = t.replace(/\t\{parameters "robz_test_[\s\S]*?\r\n\t\}\r\n/g, '');   // idempotent: drop an earlier copy

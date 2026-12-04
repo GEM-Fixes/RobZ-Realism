@@ -1,0 +1,33 @@
+; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then").
+; Copied from the base game (same virtual path) on 2026-12-03 so that this mod copy overrides the base wreck def.
+; Why: after the armour split the living m4a3m reads its plate figures on its own volumes and its class area
+; sides are 0, so the base wreck (no own thickness lines) read 0 or low there after death. The volumes below
+; take the figures the living def reads now (wave22 wrecks3). Only this .def is copied; model files stay in the base game.
+{game_entity
+	{Extension "m4a3m_xx.mdl"}
+	{Volume "part6"
+	}
+	{Volume "part5"
+	}
+	{Volume "part4"
+	}
+	{Volume "part3"
+	}
+	{Volume "part2"
+	}
+	{Volume "part1"
+	}
+	{Volume "body"
+		{thickness 38.1	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): wreck takes what the living m4a3m reads now (geometry differs, mapped by face direction [I], living volume body1; front kept: living 0.1 is an inner face there but this wreck face is outer (7 pct covered)); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{front 0}	; was 0
+			{top 12.5}	; was 0
+			{right 44.1}	; was 0
+		}
+	}
+	{Volume "engine"
+	}
+	{Volume "trackright"
+	}
+	{Volume "trackleft"
+	}
+}

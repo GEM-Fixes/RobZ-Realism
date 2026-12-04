@@ -9,14 +9,25 @@
 	{tag "diesel_exhaust"}
 
 
-	("armor_engine"  t(50 75 60 30))
-	("armor_spa_heavy" armor(75 60 60 30))
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine area 0 (it was hidden anyway by the later engine area 30 of armor_spa_heavy); was t(50 75 60 30)
+	("armor_engine"  t(0 0 0 0))
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): body area 0 so the own slots of body1-3 show (area 0 = own slot, eGameEntityArmor.cpp:135-137); was armor(75 60 60 30)
+	("armor_spa_heavy" armor(0 0 0 0))
 	; 2026-11-29 (owner: "yes", per-unit track figure; "5.2 change to gates", "Assume goh is right"): tracks 30, [G] su152.ext:15; was 20
 	;   (class macro armor_spa_heavy, properties/tank_unarmed.ext). The own slot of trackleft / trackright is hidden while the
 	;   area is non-zero (eGameEntityArmor.cpp:135-137), so the "track" area is named again here: same-name settings merge
 	;   and the later {thickness} wins (eGameEntityArmor.cpp:316-329, :433-448); patterns, durability, threshold stay.
 	{armor {setting "track" {thickness 30}}}
-	("armor_mantlet" t(60))
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine area 0 so the engine volume shows its own slots; armor_spa_heavy sets the
+	;   engine area to 30 after armor_engine, so it is named again here (later {thickness} wins); was 30
+	{armor {setting "engine" {thickness 0}}}
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet area 0 so its own slots show (94.7 cast, inner rear 0.1); was t(60)
+	("armor_mantlet" t(0))
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): the mantlet has a plate behind it (casemate front 75), so it is part of the gun
+	;   (owner 2026-11-29: "use layered plates and move the mantlet to gun group , remove it from the spalling"): the tag
+	;   "mantlet_gun" takes it out of the spall rows and the turret hit rows; "-turret" drops the turret tag set by
+	;   armor_mantlet; was: counted as turret
+	{volume "mantlet" {tags "-turret mantlet_gun"}}
 	("rus_2-5x_sight")
 
 	("crew_4_human")
@@ -101,9 +112,55 @@
 	}
 
 	{Extension "su152.mdl"}
-	("vol_body_part_lower" name(body))
+	{volume "body1"
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): body1, hull band under the casemate (model has no lower-hull volume); [G] su152.ext:29-35, :46-52
+		{thickness 60
+			{front	0.1}	; inner face behind the nose block body3, was 75
+			{rear	0.1}	; inner wall against the engine volume, was 60
+			{top	20}	; hull roof 20 [G] engine1 top, was 30
+			; 2026-11-30 (owner: "yes begin doing it", armour split wave 18b; "Assume goh is right"): the new lower hull box body4 now lies under this face, so it is an inner face (method: the old face a new box covers goes to 0.1); the belly 40 moved to body4; was belly 40
+			{bottom	0.1}	; inner face over the lower hull box body4
+			{left	60}	; hull side 60, was 60
+			{right	60}	; hull side 60, was 60
+		}
+	}
+	("vol_body_part_lower" name(body1))	; 2026-12-03 (owner: "get all the entities done, dont stop"): model su152.mdl has no volume body, its hull band is body1 (its own block above has no tags or component), so the name is corrected; was name(body) (read by nothing)
 	("vol_body_part_lower" name(body2))
+	{volume "body2"
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): body2, casemate; [G] su152.ext:36-42 (body3 superstructure 60, front 75, top 20, bottom 25)
+		{thickness 60
+			{front	75}	; casemate front 75, was 75
+			{rear	60}	; casemate rear 60, was 60
+			{top	20}	; casemate roof 20, was 30
+			{bottom	25}	; casemate floor 25 [G] body3 bottom, was 30
+			{left	60}	; casemate side 60, was 60
+			{right	60}	; casemate side 60, was 60
+		}
+	}
 	("vol_body_part_lower" name(body3))
+	{volume "body3"
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): body3, nose block (the .vol side tags are turned: front holds a side, left holds the forward faces); [G] su152.ext:43-45 (body4 superstructure nose 75)
+		{thickness 75
+			{front	75}	; nose side faces 75, was 75
+			{rear	0.1}	; inner face (back, under the casemate), was 60
+			{top	75}	; nose side faces 75, was 30
+			{bottom	75}	; nose 75 (no face), was 30
+			{left	75}	; nose forward faces 75, was 60
+			{right	0.1}	; inner face (back, under the casemate), was 60
+		}
+	}
+	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18b; "Assume goh is right"): new volume body4, the lower hull between the tracks
+	;   (form c; box in su152.mdl, x -3.30..2.98 m, z 0.40..1.12 m, width 1.84 m, sized on the hull mesh body_su.ply); the model had
+	;   no volume below z 1.12 m, so the lower front plate, the lower hull sides and the belly could not be hit as plates.
+	;   Gates of Hell su152.ext:26-34, :46-50 (body1 "Hull Nose" 60, body2 "Hull" 60 belly 40, engine1 60 belly 30); was: no volume
+	{volume "body4" {tags "body"} {component "body"}
+		{thickness 60	; lower hull sides 60 behind the tracks, [G] su152.ext:30 (body2 base), :47 (engine1 base); read on left, right
+			{front	60}	; lower front plate 60, [G] su152.ext:26-27 (body1 Hull Nose 60; the cast nose band hull_armor1 85 at its top edge has no own volume: listed)
+			{rear	60}	; lower rear plate 60, [G] su152.ext:47 (engine1 base)
+			{top	0.1}	; inner face under body1 and the engine, not a plate, method (exit face test)
+			{bottom	40}	; belly 40, [G] su152.ext:33 (body2 bottom; the rear belly under the engine, engine1 bottom 30 :50, shares the slot)
+		}
+	}
 
 
 	{volume "trackleft"
@@ -117,10 +174,30 @@
 	}
 
 	{Volume "engine"
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine, rear hull band; [G] su152.ext:46-59 (engine1 / engine2 60, roof 20-30, bottom 30)
+		{thickness 60
+			{front	0.1}	; inner wall against body1, was 30
+			{rear	60}	; rear plates 60, was 30
+			{top	30}	; engine deck 30 [G] engine2 top, was 30
+			; 2026-11-30 (owner: "yes begin doing it", armour split wave 18b; "Assume goh is right"): the new lower hull box body4 now lies under this face, so it is an inner face (method); was belly 30
+			{bottom	0.1}	; inner face over the lower hull box body4
+			{left	60}	; hull side 60, was 30
+			{right	60}	; hull side 60, was 30
+		}
 	}
 	{Volume "gun"
 	}
 	{Volume "mantlet"
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet; [G] su152.ext:70-75 (mantlet1 100, CastSteel 0.8063); layered: in front of the casemate front 75
+		{thickness 94.7
+			; cast: nominal 100 mm x 0.9466 (Gates of Hell cast-steel formula at a 75 mm shell, CastSteel 0.8063; owner 2026-11-29 "As recommended") = 94.7
+			{front	94.7}	; mantlet 100 cast, was 60
+			{rear	0.1}	; inner face, was 60
+			{top	94.7}	; mantlet 100 cast, was 60
+			{bottom	94.7}	; mantlet 100 cast, was 60
+			{left	94.7}	; mantlet 100 cast, was 60
+			{right	94.7}	; mantlet 100 cast, was 60
+		}
 	}
 	{bone "turret"
 		{speed 0.0005}

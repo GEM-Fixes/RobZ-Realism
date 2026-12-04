@@ -6,13 +6,19 @@
 	{PatherId "vehicle.small"}
 	{targetSelector "cannon_rocket"}
 	("armor_light" args 2.3)
+	{armor ; 2026-12-03 (owner 86.6: "give accurate numbers where possible and ask about unknowns") soft parts per def from Gates of Hell; merges with the car.ext settings of the same name, car.ext untouched
+		{setting "body" {thickness 1.5}} ; 2026-12-03 (owner 86.6: "give accurate numbers where possible and ask about unknowns") body, bed and cab sheet 1.5 [G] willys_mb.def car_thickness body 1.5, was 4 (car.ext area body*)
+		{setting "engine" {thickness 1.5}} ; 2026-12-03 (owner 86.6: "give accurate numbers where possible and ask about unknowns") bonnet and engine 1.5 [G] willys_mb.def car_thickness engine 1.5, was 6 (car.ext area engine*)
+		{setting "wheel" {thickness 0.5}} ; 2026-12-03 (owner 86.6: "give accurate numbers where possible and ask about unknowns"; 86.1 tyres) pneumatic tyre 0.5 [G] willys_mb.def wheel macro (vehicle.ext 0.5), was 2 (car.ext area wheel*)
+		{setting "shields" {thickness 6}} ; 2026-12-03 (owner 86.6: "give accurate numbers where possible and ask about unknowns") MG / bazooka shield 6 [M] MACE willys_mb_shield_50cal.def, willys_mb_bazooka.def shield_group 6, was 5 (car.ext area shields)
+	}
 
 	{extender "enumerator"}
 
-	("vol_body_plate" name(body) mm(7))
-	("vol_body_plate" name(body2) mm(7))
+	("vol_body_part" name(body))	; 2026-12-03 armour check ("get all the entities done, dont stop"): own mm(7) hidden by the area body figure 1.5 of this def, which is what the volume reads (said once there); was "vol_body_plate" mm(7)
+	("vol_body_part" name(body2))	; 2026-12-03 armour check ("get all the entities done, dont stop"): own mm(7) hidden by the area body figure 1.5 of this def, which is what the volume reads (said once there); was "vol_body_plate" mm(7)
 
-	("shield" args 8)
+	("shield" args 6) ; 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right") shield 6 [M] MACE willys_mb_shield_50cal.def / willys_mb_bazooka.def shield_group 6, was 8
 	{extender "shield"
 		{on}
 	}

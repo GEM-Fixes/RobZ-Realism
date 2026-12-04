@@ -28,7 +28,7 @@
 		{component "body"}
 		{thickness 50
 			{front	82}
-			{rear	10}	;внутренн€€ стенка мто
+			;	{rear	10}	;внутренн€€ стенка мто	2026-12-03 (owner 2026-12-03: "get all the entities done, dont stop"): leftover own figure, hidden by the "body2" area (rear 10 reads 40; eGameEntityArmor.cpp:135), now a comment; the figure read does not change
 			{top	17}
 			{bottom	17}
 		}
@@ -37,7 +37,7 @@
 		{tags "body"}
 		{component "body"}
 		{thickness 50	;G - 50мм/30град, D - 40мм/40град
-			{front	0.1}	;внутренн€€ стенка
+			;	{front	0.1}	;внутренн€€ стенка	2026-12-03 (owner 2026-12-03: "get all the entities done, dont stop"): leftover own figure, hidden by the "body3" area (front 0.1 reads 62; eGameEntityArmor.cpp:135), now a comment; the figure read does not change
 			{rear	40}
 			; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): body3 top = engine deck roof, 16 [G] panzer5g.ext:71; was 17 (hidden, read 25)
 			{top	16}
@@ -52,7 +52,7 @@
 			{front	100}
 			;	{rear	45}
 			{top	30}	;D-17мм, G-30мм
-			{bottom	17}
+			;	{bottom	17}	2026-12-03 (owner 2026-12-03: "get all the entities done, dont stop"): leftover own figure, hidden by the "turret" area (bottom 17 reads 30; eGameEntityArmor.cpp:135), now a comment; the figure read does not change
 		}
 	}
 	{Volume "turret2"
@@ -61,20 +61,21 @@
 		{able {holed}}
 		{thickness 45
 			;	{front	45}
-			{rear	0.1}	;внутренн€€ стенка
+			;	{rear	0.1}	;внутренн€€ стенка	2026-12-03 (owner 2026-12-03: "get all the entities done, dont stop"): leftover own figure, hidden by the "turret" area (rear 0.1 reads 45; eGameEntityArmor.cpp:135), now a comment; the figure read does not change
 			{top	30}
-			{bottom	17}
+			;	{bottom	17}	2026-12-03 (owner 2026-12-03: "get all the entities done, dont stop"): leftover own figure, hidden by the "turret" area (bottom 17 reads 30; eGameEntityArmor.cpp:135), now a comment; the figure read does not change
 		}
 	}
 	("vol_turret_hole_only" name(hole_man))
 	{volume "mantlet"
-		{thickness 110
+		; 2026-12-03 (owner 2026-12-03: "get all the entities done, dont stop"): leftover own figure, hidden by the "mantlet" area (front 110 reads 105.9, top 110 reads 105.9, left 110 reads 105.9, right 110 reads 105.9, bottom 110 reads 105.9; eGameEntityArmor.cpp:135), now a comment; the figure read does not change
+		;	{thickness 110
 			;	{front	110}
-			{rear	15}	;орудие дает небольшую броню
-		}
+			;	{rear	15}	;орудие дает небольшую броню	2026-12-03 (owner 2026-12-03: "get all the entities done, dont stop"): leftover own figure, hidden by the "mantlet" area (rear 15 reads 105.9; eGameEntityArmor.cpp:135), now a comment; the figure read does not change
+		;	}
 	}
 	{volume "engine"
-		{thickness 10}
+		;	{thickness 10}	2026-12-03 (owner 2026-12-03: "get all the entities done, dont stop"): leftover own figure, hidden by the "engine" area (front 10 reads 40, top 10 reads 17, left 10 reads 50, right 10 reads 50, rear 10 reads 40, bottom 10 reads 17; eGameEntityArmor.cpp:135), now a comment; the figure read does not change
 	}
 	; --- end Godny hitbox armor ---
 	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): side (and body1, body3 top) args 0 so the own {thickness} slots above are used (eGameEntityArmor.cpp:135); body1 lower side 40 [G] :42, body2 upper side 50 [G] :50, body3 side 50 [G] :69; was body_mm(82 50 40 17) body2(82 40 40 17) body3(62 40 40 25)

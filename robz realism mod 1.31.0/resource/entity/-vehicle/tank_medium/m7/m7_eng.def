@@ -7,35 +7,38 @@
 	{extender "enumerator"}
 
 	; --- Godny hitbox armor (ported from GodnyMod: m7_eng.def) ---
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): body macro sides 0 below, so the own plates of each volume are read
+	;   (eGameEntityArmor.cpp:135). Figures: Gates of Hell m7_hmc.ext (real mm); open top 0.1. Cast parts = nominal x (0.7866 + 0.0016 x mm),
+	;   commented. Not run in the game.
 	("vol_sticky_grenade_target" name(sticky))
 	{volume "body1"	;нижн€€ часть корпуса
 		{component "body"}
 		{tags "body"}
-		{thickness 38
-			{front	64}	;трансмисси€
-			{rear	38}
-			{top	0.1}	;внутренн€€ стенка
-			{bottom	19}
+		{thickness 38.1	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): lower sides 38.1, [G] Gates of Hell m7_hmc.ext:33 (body3 38.1); was 38 own, read 38 (body area)
+			{front	44.1}	;трансмисси€	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): three-piece nose, cast: nominal 50.8 mm x 0.8679, [G] Gates of Hell m7_hmc.ext:26-30 (body1, body2 50.8); was 64 own, read 64 (body area)
+			{rear	12.7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): lower rear, [G] Gates of Hell m7_hmc.ext:90 (engine1 rear 12.7); was 38 own, read 38 (body area)
+			{top	0.1}	;внутренн€€ стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner top 0.1 now read; was read 20 (body area)
+			{bottom	25}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): belly, [G] Gates of Hell m7_hmc.ext:36 (body3 bottom 25); was 19 own, read 20 (body area)
 		}
 	}
 	{volume "body2"	;моторное верх
 		{component "body"}
 		{tags "body"}
-		{thickness 38
-			{front	0.1}	;внутренн€€ стенка
-			{rear	19}
-			{top	19}
-			{bottom	13}
+		{thickness 12.7	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): upper engine bay sides (superstructure), [G] Gates of Hell m7_hmc.ext:93-94 (engine2 12.7); was 38 own, read 38 (body area)
+			{front	0.1}	;внутренн€€ стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face to the fighting compartment 0.1 now read; was read 64 (body area)
+			{rear	12.7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): upper rear, [G] Gates of Hell m7_hmc.ext:94, :99 (engine2, engine3 12.7); was 19 own, read 38 (body area)
+			{top	12.7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine deck, [G] Gates of Hell m7_hmc.ext:94 (engine2 12.7); was 19 own, read 20 (body area)
+			{bottom	25}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): floor of the upper engine bay, [G] Gates of Hell m7_hmc.ext:95 (engine2 bottom 25); was 13 own, read 20 (body area)
 		}
 	}
 	{volume "body3"	;нижн€€ права€ часть рубки
 		{component "body"}
 		{tags "body"}
 		{able {holed}}
-		{thickness 13
-		;	{front	13}
+		{thickness 12.7	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): lower superstructure sides, [G] Gates of Hell m7_hmc.ext:39-58 (body4-10 12.7); was 13 own, read 38 (body area)
+		{front	50.8}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): sloped upper front plate, [G] Gates of Hell m7_hmc.ext:60-62 (body11 front 50.8); was commented, read 64 (body area)
 		;	{rear	13}
-		;	{top	13}
+		{top	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner top under the upper superstructure volume; was commented, read 20 (body area)
 		;	{bottom	13}
 		;	{right	0.1}	;внутренн€€ стенка - тонкой не делать, начинает выбиватьс€ пехотными гранатами
 		}
@@ -44,10 +47,10 @@
 		{component "body"}
 		{tags "body"}
 		{able {holed}}
-		{thickness 13
-		;	{front	13}
+		{thickness 12.7	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): lower superstructure sides, [G] Gates of Hell m7_hmc.ext:39-58 (body4-10 12.7); was 13 own, read 38 (body area)
+		{front	50.8}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): sloped upper front plate, [G] Gates of Hell m7_hmc.ext:60-62 (body11 front 50.8); was commented, read 64 (body area)
 		;	{rear	13}
-		;	{top	13}
+		{top	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner top under the upper superstructure volume; was commented, read 20 (body area)
 		;	{bottom	13}
 		;	{right	0.1}	;внутренн€€ стенка
 		}
@@ -56,10 +59,10 @@
 		{component "body"}
 		{tags "body"}
 		{able {holed}}
-		{thickness 13
+		{thickness 12.7	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): upper superstructure front and sides, [G] Gates of Hell m7_hmc.ext:39-58, :68-85 (12.7); was 13 own, read 64 front / 38 sides (body area)
 		;	{front	13}
 		;	{rear	13}
-		;	{top	13}
+		{top	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): open top: anything passes (owner rule for open-topped vehicles); was commented, read 20 (body area)
 		;	{bottom	13}
 		;	{right	0.1}	;внутренн€€ стенка
 		}
@@ -68,10 +71,10 @@
 		{component "body"}
 		{tags "body"}
 		{able {holed}}
-		{thickness 13
+		{thickness 12.7	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): upper superstructure front and sides, [G] Gates of Hell m7_hmc.ext:39-58, :68-85 (12.7); was 13 own, read 64 front / 38 sides (body area)
 		;	{front	13}
 		;	{rear	13}
-		;	{top	13}
+		{top	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): open top: anything passes (owner rule for open-topped vehicles); was commented, read 20 (body area)
 		;	{bottom	13}
 		;	{right	0.1}	;внутренн€€ стенка
 		}
@@ -83,9 +86,10 @@
 			{rear	15}	;орудие дает небольшую броню
 		}
 	}
-	{volume "engine"
-		{thickness 10}
-	}
+	; 2026-12-03 (owner: "get all the entities done"): old own engine lines (thickness 10) never read: the class area engine gives every slot (30/20/38); turned into a comment, was a live line
+	;{volume "engine"
+		;{thickness 10}
+	;}
 	{Volume "mgun_rot"
 		{component "body"}
 		{tags "body"}
@@ -96,31 +100,35 @@
 	{component "sticky_body"}
 
 
-	{volume "shield1"
-		{thickness 30}
-		{component "body"}
-		{tags "body"}
-	}
-	{volume "shield2"
-		{thickness 13}
-		{component "body"}
-		{tags "body"}
-	}
-	{volume "shield3"
-		{thickness 13}
-		{component "body"}
-		{tags "body"}
-	}
-	{volume "shield4"
-		{thickness 13}
-		{component "body"}
-		{tags "body"}
-	}
+	; 2026-12-03 (owner: "get all the entities done"): the model M7.mdl has no volume shield1, so this block was dead (never read); turned into a comment, was a live block
+	;{volume "shield1"
+		;{thickness 30}
+		;{component "body"}
+		;{tags "body"}
+	;}
+	; 2026-12-03 (owner: "get all the entities done"): the model M7.mdl has no volume shield2, so this block was dead (never read); turned into a comment, was a live block
+	;{volume "shield2"
+		;{thickness 13}
+		;{component "body"}
+		;{tags "body"}
+	;}
+	; 2026-12-03 (owner: "get all the entities done"): the model M7.mdl has no volume shield3, so this block was dead (never read); turned into a comment, was a live block
+	;{volume "shield3"
+		;{thickness 13}
+		;{component "body"}
+		;{tags "body"}
+	;}
+	; 2026-12-03 (owner: "get all the entities done"): the model M7.mdl has no volume shield4, so this block was dead (never read); turned into a comment, was a live block
+	;{volume "shield4"
+		;{thickness 13}
+		;{component "body"}
+		;{tags "body"}
+	;}
 	{volume "inventory"
 		{thickness 2}
 	}
 
-	("armor_spa_heavy" armor(64 38 38 20))
+	("armor_spa_heavy" armor(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): sides 0, own plates read; was armor(64 38 38 20)
 	("armor_engine"  t(30 38 38 20))
 
 	{boarder

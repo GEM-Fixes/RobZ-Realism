@@ -12,6 +12,7 @@
 	}
 
 	; --- Godny hitbox armor (ported from GodnyMod: sdkfz4.def) ---
+	; 2026-12-03 (owner: "get all the entities done"; "Assume goh is right"): source check, values kept: body1-3 base 8 and tops 6 = [G] GoH panzerwerfer42.ext (Sd.Kfz. 4/1) body1, body2 8, top 6; turret base 10 = turret1 10
 	{volume "body1"	;основна€ (задн€€) часть корпуса
 		{tags "body"}
 		{component "body"}
@@ -44,8 +45,8 @@
 	}
 	{volume "turret"
 		{thickness 10
-			{top	6}
-			{bottom	6}
+			{top	10}	; 2026-12-03 (owner: "get all the entities done"; "Assume goh is right"): launcher box 10 [G] GoH panzerwerfer42.ext (Sd.Kfz. 4/1) turret1 10 on every face; was 6
+			{bottom	10}	; 2026-12-03 (owner: "get all the entities done"; "Assume goh is right"): launcher box 10 [G] GoH panzerwerfer42.ext (Sd.Kfz. 4/1) turret1 10 on every face; was 6
 		}
 	}
 	{Volume "Gun"
@@ -54,7 +55,7 @@
 		{thickness 8}
 	}
 	{volume "engine"
-		{thickness 10}
+		{thickness 8}	; 2026-12-03 (owner: "get all the entities done"; "Assume goh is right"): engine 8 [G] GoH panzerwerfer42.ext (Sd.Kfz. 4/1) engine1 8; was 10
 	}
 	{volume "zipl1"
 		{component "zipl1"}

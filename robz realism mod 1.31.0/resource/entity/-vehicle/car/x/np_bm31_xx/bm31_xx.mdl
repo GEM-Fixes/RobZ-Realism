@@ -292,6 +292,7 @@
 		}
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living bm31.mdl volume "body" replaces the wreck volume of that name
 {Volume "body"
 	{Box 115 3.3 19}
 	{Bone "body"}
@@ -299,9 +300,10 @@
 		0.999655	-0.0117772	0.0234596
 		-0.0234473	0.00118773	0.999724
 		-0.0118019	-0.999929	0.000911179
-		-11.5204	0.800313	0.532496
+		-11.5204	0.800312	0.532496
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living bm31.mdl volume "cabin" replaces the wreck volume of that name
 {Volume "cabin"
 	{Box 16.0447 28.7698 30}
 	{Bone "cabin"}
@@ -312,14 +314,15 @@
 		-4.35602	-0.106609	2.60794
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living bm31.mdl volume "engine" replaces the wreck volume of that name
 {Volume "engine"
-	{Box 28.5 12.5 19.3073}
+	{Box 28.5 16.3745 19.3073}
 	{Bone "engine"}
 	{Matrix34
 		0.999883	0.00981849	-0.0116534
 		0.0116636	-0.000987147	0.999931
 		0.00980631	-0.99995	-0.00110163
-		-1.0143	-0.221498	-2.26881
+		-0.995503	-0.223083	-0.657287
 	}
 }
 {Volume "part10"
@@ -440,5 +443,38 @@
 		0	0.999721	0.0235943
 		0	-0.0235943	0.999722
 		-0.00465872	-0.0993944	-0.397285
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living bm31.mdl volume "glass_lightl" added; bone glass_lightl missing on the wreck, re-hung on cabin via glass_lightl (matrix composed from the living rest pose)
+{Volume "glass_lightl"
+    {Cylinder 2 0.25}
+    {Bone "cabin"}
+    {Matrix34
+        0.009814441 -0.99995093 -0.00127915018
+        0.014181559 -0.0011398457 0.99989871
+        -0.9998505 -0.009831819 0.014169689
+        29.7727404 10.1160816 0.39880167
+    }
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living bm31.mdl volume "glass_lightr" added; bone glass_lightr missing on the wreck, re-hung on cabin via glass_lightr (matrix composed from the living rest pose)
+{Volume "glass_lightr"
+    {Cylinder 2 0.25}
+    {Bone "cabin"}
+    {Matrix34
+        0.009814441 -0.99995093 -0.00127915018
+        0.014181559 -0.0011398457 0.99989871
+        -0.9998505 -0.009831819 0.014169689
+        29.939213 -9.9821182 0.36136085
+    }
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living bm31.mdl volume "shield" added
+{Volume "shield"
+	{Box 0.5 18 26.5}
+	{Bone "shield"}
+	{Matrix34
+		0.999996	-0.00302409	0
+		0	0.00119124	0.999999
+		-0.0030241	-0.999995	0.00119116
+		-2.28826	0.659177	34.0576
 	}
 }

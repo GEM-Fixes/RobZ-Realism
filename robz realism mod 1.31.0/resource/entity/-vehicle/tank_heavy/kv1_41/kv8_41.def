@@ -8,30 +8,119 @@
 	{tag "diesel_exhaust"}
 
 	("vol_body_part" name(body1))
+	{volume "body1"
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): body1, superstructure band (driver plate, roof); [G] kv8.ext:30, :71
+		{thickness 75
+			; cast: nominal 100 mm x 0.9403 (Gates of Hell cast-steel formula at a 75 mm shell, CastSteel 0.8 hull_armor3 kv8.ext:71, applique 25 + upper plate 75; owner 2026-11-29 "As recommended") = 94
+			{front	94}	; driver plate 75 + 25 applique, was 100
+			{rear	0.1}	; inner wall against the engine volume, was 70
+			{top	40}	; hull roof 40 [G] body2, was 30
+			{bottom	0.1}	; inner face over body2, was 30
+			{left	75}	; upper hull side 75, was 75
+			{right	75}	; upper hull side 75, was 75
+		}
+	}
 	{Volume "body2"
 		{tags "body2"}
 		{component "body"}
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): body2, middle band (glacis, rear band); [G] kv8.ext:57
+		{thickness 75
+			; cast: nominal 65 mm x 0.8443 (Gates of Hell cast-steel formula at a 75 mm shell, CastSteel 0.76 hull_armor1 kv8.ext:57, applique 25 + glacis 40; owner 2026-11-29 "As recommended") = 54.9
+			{front	54.9}	; glacis 40 + 25 applique (the near-flat plate ahead of the driver plate), was 100
+			{rear	70}	; rear plate 70 [G] engine1 rear (which band is 70 and which 52 is [I]), was 70
+			{top	0.1}	; inner face under body1 / engine, was 30
+			{bottom	0.1}	; inner face over body3, was 30
+			{left	75}	; hull side 75, was 75
+			{right	75}	; hull side 75, was 75
+		}
 	}
 	{Volume "body3"
 		{tags "body3"}
 		{component "body"}
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): body3, lower hull; [G] kv8.ext:20, :65
+		{thickness 75
+			; cast: nominal 100 mm x 0.9403 (Gates of Hell cast-steel formula at a 75 mm shell, CastSteel 0.8 hull_armor2 kv8.ext:65, applique 25 + lower plate 75; owner 2026-11-29 "As recommended") = 94
+			{front	94}	; lower front plate 75 + 25 applique, was 100
+			{rear	70}	; lower rear plate 70 [G] engine1, was 70
+			{top	0.1}	; inner face under body2, was 30
+			{bottom	40}	; belly 40 [G] body1 (rear belly 30 shares the slot), was 30
+			{left	75}	; lower hull side 75, was 75
+			{right	75}	; lower hull side 75, was 75
+		}
 	}
 	("vol_turret_part" name(turret1))
+	{volume "turret1"
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret1, welded turret; [G] kv8.ext:98 (turret1 90, top 40, bottom 40)
+		{thickness 90
+			{front	90}	; turret front 90, was 90
+			{rear	90}	; turret rear 90 (turret6 90 not placed: no RobZ volume known for it), was 75
+			{top	40}	; turret roof 40, was 35
+			{bottom	40}	; turret floor 40, was 35
+			{left	90}	; turret side 90, was 75
+			{right	90}	; turret side 90, was 75
+		}
+	}
 	("vol_turret_part" name(turret2))
+	{volume "turret2"
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret2, cast gun mount around the mantlet; [G] kv8.ext:112 (turret4 / turret5 90, CastSteel 0.8063)
+		{thickness 83.8
+			; cast: nominal 90 mm x 0.9306 (Gates of Hell cast-steel formula at a 75 mm shell, CastSteel 0.8063; owner 2026-11-29 "As recommended") = 83.8
+			{front	83.8}	; gun mount 90 cast, was 90
+			{rear	0.1}	; inner face inside turret1, was 75
+			{top	83.8}	; gun mount (no face), was 35
+			{bottom	83.8}	; gun mount (no face), was 35
+			{left	83.8}	; gun mount side 90 cast, was 75
+			{right	83.8}	; gun mount side 90 cast, was 75
+		}
+	}
 
 	{Volume "engine"
 		{tags "engine"}
 		{component "engine"}
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine, engine compartment top; [G] kv8.ext:48
+		{thickness 75
+			{front	0.1}	; inner wall against body1, was 40
+			{rear	52}	; upper rear plate 52 [G] engine2 rear, was 60
+			{top	30}	; engine deck 30 [G] engine2 top, was 40
+			{bottom	0.1}	; inner face over body2, was 40
+			{left	75}	; hull side 75, was 75
+			{right	75}	; hull side 75, was 75
+		}
 	}
 
-	("armor_heavy" turret(90 75 75 35) body(100 75 70 30) body2(40 75 70 30) body3(100 75 70 30))
+	{volume "mantlet"
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet (mantlet_8.vol: front faces on the right tag, inner face on the left tag); [G] kv8.ext:123-127 (barrel1 75, front 90, CastSteel); layered: in front of turret2
+		{thickness 0.1
+			; cast: nominal 75 mm x 0.9066 (Gates of Hell cast-steel formula at a 75 mm shell, CastSteel 0.8063; owner 2026-11-29 "As recommended") = 68
+			{front	68}	; mantlet side 75 cast, was 120
+			{rear	68}	; mantlet underside 75 cast, was 120
+			{top	68}	; mantlet side 75 cast, was 120
+			{bottom	68}	; mantlet top face 75 cast, was 120
+			{left	0.1}	; inner face inside turret2, was 120
+			; cast: nominal 90 mm x 0.9306 (Gates of Hell cast-steel formula at a 75 mm shell, CastSteel 0.8063; owner 2026-11-29 "As recommended") = 83.8
+			{right	83.8}	; mantlet front faces 90 cast, was 120
+		}
+	}
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): macro areas set to 0 so the own slots of the body and turret volumes show (area 0 = own slot,
+	;   eGameEntityArmor.cpp:135-137); was turret(90 75 75 35) body(100 75 70 30) body2(40 75 70 30) body3(100 75 70 30)
+	("armor_heavy" turret(0 0 0 0) body(0 0 0 0) body2(0 0 0 0) body3(0 0 0 0))
 	; 2026-11-29 (owner: "yes", per-unit track figure; "5.2 change to gates", "Assume goh is right"): tracks 20, [G] kv8.ext:10; was 30
 	;   (class macro armor_heavy, properties/tank_unarmed.ext). The own slot of trackleft / trackright is hidden while the
 	;   area is non-zero (eGameEntityArmor.cpp:135-137), so the "track" area is named again here: same-name settings merge
 	;   and the later {thickness} wins (eGameEntityArmor.cpp:316-329, :433-448); patterns, durability, threshold stay.
 	{armor {setting "track" {thickness 20}}}
-	("armor_engine"  t(40 75 60 40))
-	("armor_mantlet" t(120))
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): gun barrel 25, [G] kv8.ext:11; was 30 (class macro armor_heavy). Named again as the
+	;   track area above: same-name settings merge and the later {thickness} wins
+	{armor {setting "gun" {thickness 25}}}
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine area 0 so the engine volume (deck, upper rear) shows its own slots; was t(40 75 60 40)
+	("armor_engine"  t(0 0 0 0))
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet area 0 so its own slots show; was t(120)
+	("armor_mantlet" t(0))
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): the mantlet has a plate behind it (turret2 gun mount 83.8), so it is part of the gun
+	;   (owner 2026-11-29: "use layered plates and move the mantlet to gun group , remove it from the spalling"): the tag
+	;   "mantlet_gun" takes it out of the spall rows and the turret hit rows; "-turret" drops the turret tag set by
+	;   armor_mantlet; was: counted as turret
+	{volume "mantlet" {tags "-turret mantlet_gun"}}
 	("rus_2-5x_sight")
 
 	("shield" args 25)

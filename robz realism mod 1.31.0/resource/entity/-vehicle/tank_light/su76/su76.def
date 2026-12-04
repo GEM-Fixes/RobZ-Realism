@@ -10,7 +10,7 @@
 
 	{extender "enumerator"}
 
-	("vol_sticky_grenade_target" name(sticky))
+	;("vol_sticky_grenade_target" name(sticky))	; 2026-12-03 (owner: "get all the entities done"): dead line, the model (su76m.mdl) has no volume "sticky"; commented out, was active
 	("vol_body_plate_component_first" name(body1) mm(15))
 	("vol_body_plate_component_first" name(body2) mm(15))
 	("vol_body_plate_component_first" name(body3) mm(15))
@@ -22,14 +22,70 @@
 	("vol_body_plate_component_first" name(body8) mm(15))
 	("vol_body_plate_component_first" name(body9) mm(15))
 
-	("armor_spa_light" armor(30 15 15 7))
+	{volume "body"
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): body, hull; [G] su76.ext:26-35 (body1 15, front 30 lower hull, top 25 glacis, rear 15, bottom and top 7)
+		{thickness 15
+			; 2026-11-30 (owner: "yes begin doing it", armour split wave 18b; "Assume goh is right"): the lower nose faces left this slot (body.vol triangles 12, 13 re-tagged front to right, form b); was 25 on glacis and lower nose
+			{front	25}	; upper glacis 25 [G] su76.ext:29 (body1 top "Glacis")
+			{rear	15}	; rear plate 15, was 15
+			{top	7}	; engine deck 7 [G] "Bottom and Top" 7, was 7
+			{bottom	7}	; belly 7, was 7
+			; 2026-11-30 (owner: "yes begin doing it", armour split wave 18b; "Assume goh is right"): both hull sides now on this slot (body.vol triangles 8-11 re-tagged right to left, form b); was 15 (left wall only)
+			{left	15}	; both hull sides 15 [G] su76.ext:27 (body1 base)
+			; 2026-11-30 (owner: "yes begin doing it", armour split wave 18b; "Assume goh is right"): lower nose plate 30 on the freed slot (body.vol triangles 12, 13 re-tagged front to right, form b), [G] su76.ext:28 (body1 front "Lower Hull" 30); was 15 (right wall)
+			{right	30}	; lower nose plate 30 [G] su76.ext:28
+		}
+	}
+	{volume "body1"
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): body1, front plate of the open casemate; [G] su76.ext:8 (tshield1 25)
+		{thickness 25
+			{front	25}	; casemate front plate 25, was 30
+			{rear	25}	; edge 25, was 15
+			{top	25}	; casemate front plate 25 (outer face), was 7
+			{bottom	25}	; edge 25, was 7
+			{left	25}	; edge 25, was 15
+			{right	25}	; edge 25, was 15
+		}
+	}
+	{volume "body3"
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): body3, casemate side plate; [G] su76.ext:9-10 (tshield2 / tshield3 10)
+		{thickness 10
+			{front	10}	; casemate side 10, was 30
+			{rear	10}	; edge 10, was 15
+			{top	10}	; casemate side 10, was 7
+			{bottom	10}	; edge 10, was 7
+			{left	10}	; edge 10, was 15
+			{right	10}	; edge 10, was 15
+		}
+	}
+	{volume "body4"
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): body4, casemate side plate; [G] su76.ext:9-10 (tshield2 / tshield3 10)
+		{thickness 10
+			{front	10}	; casemate side 10, was 30
+			{rear	10}	; edge 10, was 15
+			{top	10}	; casemate side 10, was 7
+			{bottom	10}	; edge 10, was 7
+			{left	10}	; edge 10, was 15
+			{right	10}	; edge 10, was 15
+		}
+	}
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): body area 0 so the own slots of body and the casemate plates body1-9 show (area 0 = own slot, eGameEntityArmor.cpp:135-137);
+	;   body2, body5-9 now read their own 15 (vol_body_plate_component_first mm(15)); was ("armor_spa_light" armor(30 15 15 7))
+	("armor_spa_light" armor(0 0 0 0))
 	; 2026-11-29 (owner: "yes", per-unit track figure; "5.2 change to gates", "Assume goh is right"): tracks 15, [G] su76.ext:15; was 20
 	;   (class macro armor_spa_light, properties/tank_unarmed.ext). The own slot of trackleft / trackright is hidden while the
 	;   area is non-zero (eGameEntityArmor.cpp:135-137), so the "track" area is named again here: same-name settings merge
 	;   and the later {thickness} wins (eGameEntityArmor.cpp:316-329, :433-448); patterns, durability, threshold stay.
 	{armor {setting "track" {thickness 15}}}
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): gun barrel 20, [G] su76.ext:16; was 25
+	;   (class macro armor_spa_light). Named again as the track area above: same-name settings merge, later {thickness} wins
+	{armor {setting "gun" {thickness 20}}}
 	("armor_engine"  t(10 15 15 7))
 	("armor_mantlet" t(10))
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): the mantlet has a plate behind it (casemate front 25), so it is part of the gun
+	;   (owner 2026-11-29: "use layered plates and move the mantlet to gun group , remove it from the spalling"): the tag
+	;   "mantlet_gun" takes it out of the spall rows and the turret hit rows; "-turret" drops the turret tag; was: counted as turret
+	{volume "mantlet" {tags "-turret mantlet_gun"}}
 	("rus_2-5x_sight")
 
 	{Volume "mantlet"

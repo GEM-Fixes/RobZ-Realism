@@ -8,16 +8,77 @@
 	{props "light" "-turret" "vision_vehicle_high" "muzzle_maximum_nodust" "gun_mode_change_art" "opened"}
 	{extension "crew.ext"}
 
-	("vol_body_part_lower" name(body1))
-	("vol_body_part_lower" name(body2))
-	("vol_body_part_lower" name(body3))
-	("vol_body_part_lower" name(body4))
-	("vol_body_part_lower" name(body5))
-	("vol_body_part_lower" name(body6))
-	("vol_body_part_lower" name(body7))
-	("vol_body_part_lower" name(body8))
+	; 2026-11-30 armour split (owner: "yes begin doing it"; "Assume goh is right"): own plates per hull part, read because the body area below
+	;   is 0 now (eGameEntityArmor.cpp:135). Form b on body1.vol and body5.vol (E:/arsenal-tmp/wave18/splits/gerlight/apply_vol.js).
+	;   Was ("vol_body_part_lower" name(body1)) ... (name(body8)): every slot from the body area 50 15 15 8.
+	{volume "body1"	; front hull and driver cab
+		{tags "body"}
+		{component "body"}
+		{thickness 15	; 2026-11-30 armour split ("yes begin doing it"): hull sides (right slot, both walls after form b), [G] Gates of Hell grille_m.ext:32
+			{front	15}	; 2026-11-30 armour split ("yes begin doing it"): nose and cab front, [G] Gates of Hell grille_m.ext:33; was 50 (area body)
+			{rear	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner face at the engine (form b moved the wall out); was 15 (area body)
+			{top	10}	; 2026-11-30 armour split ("yes begin doing it"): glacis, [G] Gates of Hell grille_m.ext:34 (cab roof 8, :41, shares the slot: listed); was 8 (area body)
+			{bottom	8}	; 2026-11-30 armour split ("yes begin doing it"): belly, [G] Gates of Hell grille_m.ext:36; was 8 (area body)
+		}
+	}
+	{volume "body2"	; front wall of the fighting compartment (thin plate)
+		{tags "body"}
+		{component "body"}
+		{thickness 10	; 2026-11-30 armour split ("yes begin doing it"): fighting compartment wall, [G] Gates of Hell grille_m.ext:11-20 (shield plates 10)
+			{front	10}	; 2026-11-30 armour split ("yes begin doing it"): outer face, [G] Gates of Hell grille_m.ext:11-20; was 50 (area body)
+			{rear	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner face of the same thin plate (counted once); was 15 (area body)
+			{bottom	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner face (sits on the engine deck); was 8 (area body)
+		}
+	}
+	{volume "body3"	; left wall of the fighting compartment (thin plate)
+		{tags "body"}
+		{component "body"}
+		{thickness 10	; 2026-11-30 armour split ("yes begin doing it"): fighting compartment wall, [G] Gates of Hell grille_m.ext:11-20 (shield plates 10)
+			{left	10}	; 2026-11-30 armour split ("yes begin doing it"): outer face, [G] Gates of Hell grille_m.ext:11-20; was 15 (area body)
+			{right	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner face of the same thin plate (counted once); was 15 (area body)
+			{bottom	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner face (sits on body5); was 8 (area body)
+		}
+	}
+	{volume "body4"	; right wall of the fighting compartment (thin plate)
+		{tags "body"}
+		{component "body"}
+		{thickness 10	; 2026-11-30 armour split ("yes begin doing it"): fighting compartment wall, [G] Gates of Hell grille_m.ext:11-20 (shield plates 10)
+			{left	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner face of the same thin plate (counted once); was 15 (area body)
+			{right	10}	; 2026-11-30 armour split ("yes begin doing it"): outer face, [G] Gates of Hell grille_m.ext:11-20; was 15 (area body)
+			{bottom	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner face (sits on body5); was 8 (area body)
+		}
+	}
+	{volume "body5"	; rear lower hull
+		{tags "body"}
+		{component "body"}
+		{thickness 15	; 2026-11-30 armour split ("yes begin doing it"): hull sides, [G] Gates of Hell grille_m.ext:45
+			{front	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner face at the engine; was 50 (area body)
+			{rear	10}	; 2026-11-30 armour split ("yes begin doing it"): rear plate (form b, own slot), [G] Gates of Hell grille_m.ext:48; was 15 (area body)
+			{top	6}	; 2026-11-30 armour split ("yes begin doing it"): floor of the fighting compartment, [G] Gates of Hell grille_m.ext:47; was 8 (area body)
+			{bottom	8}	; 2026-11-30 armour split ("yes begin doing it"): belly, [G] Gates of Hell grille_m.ext:49; was 8 (area body)
+		}
+	}
+	{volume "body6"	; small plate box in front of the gun
+		{tags "body"}
+		{component "body"}
+		{thickness 10	; 2026-11-30 armour split ("yes begin doing it"): superstructure plate, [G] Gates of Hell grille_m.ext:11-20 [I] (which plate it stands for)
+		}
+	}
+	{volume "body7"	; mud guard
+		{tags "body"}
+		{component "body"}
+		{thickness 4	; 2026-11-30 armour split ("yes begin doing it"): mud guard, thin sheet; Gates of Hell notes "mud guards 4mm" (m5a1_stuart.ext, cromwell6.ext) [I]
+		}
+	}
+	{volume "body8"	; mud guard
+		{tags "body"}
+		{component "body"}
+		{thickness 4	; 2026-11-30 armour split ("yes begin doing it"): mud guard, thin sheet; Gates of Hell notes "mud guards 4mm" (m5a1_stuart.ext, cromwell6.ext) [I]
+		}
+	}
 
-	("armor_light" turret(10 10) body(50 15 15 8))
+	; 2026-11-30 armour split (owner: "yes begin doing it"; "Assume goh is right"): body area 0, own plates above. Was turret(10 10) body(50 15 15 8).
+	("armor_light" turret(10 10) body(0 0 0 0))	; was turret(10 10) body(50 15 15 8)
 	("armor_engine"  t(10))
 
 	{component "engine"

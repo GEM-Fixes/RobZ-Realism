@@ -3,7 +3,7 @@
 	{extender "stuff"
 		{item "native_shield2"}
 	}
-	{volume "armor"
+	{volume "body"	; 2026-12-03 (owner: "get all the entities done"): was "armor", a volume the model native_shield2.mdl does not have; its only plate volume is "body" (the shield); thickness 2 kept, no source
 		{able {visible 0}}
 		{thickness 2}
 	}

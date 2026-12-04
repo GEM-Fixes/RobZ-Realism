@@ -1,4 +1,65 @@
 ; same as the other 2 defs here; body in np_t48_body.inc
 {game_entity
 	(include "np_t48_body.inc")
+	{volume "body1"	; 2026-12-03 (owner: "get all the entities done"): added, the wreck read 0/0/0/0/0/0 here
+		{thickness 6.35	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living np_t48_us figures (geometry differs, slots agree); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{front 0.1}	; was 0
+			{rear 0.1}	; was 0
+		}
+	}
+	{volume "body2"	; 2026-12-03 (owner: "get all the entities done"): added, the wreck read 0/0/0/0/0/0 here
+		{thickness 6.35	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living np_t48_us figures (geometry differs, slots agree); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{front 12.7}	; was 0
+			{top 0.1}	; was 0
+			{rear 0.1}	; was 0
+		}
+	}
+	{volume "body3"	; 2026-12-03 (owner: "get all the entities done"): added, the wreck read 0/0/0/0/0/0 here
+		{thickness 6.35	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living np_t48_us figures (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "body4"	; 2026-12-03 (owner: "get all the entities done"): added, the wreck read 0/0/0/0/0/0 here
+		{thickness 6.35	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living np_t48_us figures (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "body5"	; 2026-12-03 (owner: "get all the entities done"): added, the wreck read 0/0/0/0/0/0 here
+		{thickness 6.35	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living np_t48_us figures (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "body6"	; 2026-12-03 (owner: "get all the entities done"): added, the wreck read 0/0/0/0/0/0 here
+		{thickness 6.35	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living np_t48_us figures (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "body7"	; 2026-12-03 (owner: "get all the entities done"): added, the wreck read 0/0/0/0/0/0 here
+		{thickness 6.35	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living np_t48_us figures (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "engine"	; 2026-12-03 (owner: "get all the entities done"): added, the wreck read 0/0/0/0/0/0 here
+		{thickness 6.35	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living np_t48_us figures (geometry differs, slots agree); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{front 12.7}	; was 0
+			{rear 0.1}	; was 0
+		}
+	}
+	{volume "trackleft"	; 2026-12-03 (owner: "get all the entities done"): added, the wreck read 0/0/0/0/0/0 here
+		{thickness 20	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living np_t48_us figures (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "trackright"	; 2026-12-03 (owner: "get all the entities done"): added, the wreck read 0/0/0/0/0/0 here
+		{thickness 20	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living np_t48_us figures (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "inventory"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{tags "explosive"}	; living tags of the copied volume, was none
+		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living np_t48_us volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "roll"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{thickness 15	; 2026-12-03 (owner: "Copy them"): wreck volume = the living np_t48_us volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "sticky"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{tags "grenade_fg_target"}	; living tags of the copied volume, was none
+		{thickness 0	; 2026-12-03 (owner: "Copy them"): wreck volume = the living np_t48_us volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
 }

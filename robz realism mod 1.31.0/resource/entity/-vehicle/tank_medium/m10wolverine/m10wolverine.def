@@ -9,42 +9,45 @@
 	{extender "enumerator"}
 
 	; --- Godny hitbox armor (ported from GodnyMod: m10wolverine.def) ---
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret, body, body2 and body3 macro sides 0 below, so the own
+	;   plates of each volume are read (eGameEntityArmor.cpp:135). Figures: Gates of Hell m10_gmc.ext (real mm); open top 0.1.
+	;   Cast parts = nominal x (0.7866 + 0.0016 x mm), commented. Not run in the game.
 	("vol_sticky_grenade_target" name(sticky))
 	{volume "body1"	;нижн€€ часть корпуса
 		{component "body"}
 		{tags "body"}
-		{thickness 25.4	;борта и корма
-			{front	50.8}	;трансмисси€
-			{rear	85}	;промежуточна€ брон€ на фронте трансмиссии
-			{right	114}	;максимальна€ брон€ на фронте трансмиссии
-			{top	0.1}	;внутренн€€ стенка
-			{bottom	12.7}
+		{thickness 25.4	;борта и корма	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): lower sides and lower rear 25.4 now read, [G] Gates of Hell m10_gmc.ext:29 (body2 lower 25.4); was read 19 sides / 20 rear (body area)
+			{front	44.1}	;трансмисси€	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): nose upper and lower curve (front slot, 60 deg), cast: nominal 50.8 mm x 0.8679, [G] Gates of Hell m10_gmc.ext:30 (body2 front 50.8); was 50.8 own, read 38 (body area)
+			{rear	44.1}	;промежуточна€ брон€ на фронте трансмиссии	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): nose middle (rear slot, 40 deg), cast: nominal 50.8 mm x 0.8679, [G] Gates of Hell m10_gmc.ext:30; was 85 own, read 20 (body area)
+			{right	44.1}	;максимальна€ брон€ на фронте трансмиссии	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): nose front (right slot, upright), cast: nominal 50.8 mm x 0.8679, [G] Gates of Hell m10_gmc.ext:30; was 114 own, read 19 (body area)
+			{top	0.1}	;внутренн€€ стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner top 0.1 now read; was read 22 (body area)
+			{bottom	12.7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): belly 12.7 kept, now read; one slot for two plates: Gates of Hell m10_gmc.ext:29 front belly 25.4, :41 rear belly 12.7; was read 22 (body area)
 		}
 	}
 	{volume "body2"	;верхн€€ часть корпуса
 		{component "body"}
 		{tags "body"}
-		{thickness 19.05
-			{front	38.1}
-			{rear	10}	;внутренн€€ стенка
-			;	{top	19.05}
-			{bottom	12.7}
+		{thickness 19.05	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): upper sides 19.05 now read, [G] Gates of Hell m10_gmc.ext:23 (body1 19); was read 25 (body2 area)
+			{front	38.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): glacis 38.1 now read, [G] Gates of Hell m10_gmc.ext:24 (38); was read 51 (body2 area)
+			{rear	0.1}	;внутренн€€ стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face against body3 (the firewall is body3 front); was 10 own, read 20 (body2 area)
+			{top	19.05}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): hull roof 19.05, [G] Gates of Hell m10_gmc.ext:23 (body1 base 19); was commented, read 22 (body2 area)
+			{bottom	12.7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): sponson floor 12.7 kept, now read (Gates of Hell has no own value there); was read 22 (body2 area)
 		}
 	}
 	{volume "body3"	;мто
 		{component "body"}
 		{tags "body"}
-		{thickness 19.05
-			{front	10}	;внутренн€€ стенка
+		{thickness 19.05	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine bay sides and upper rear 19.05 now read, [G] Gates of Hell m10_gmc.ext:35 (engine1 19); was read 19 / 20 (body3 area)
+			{front	10}	;внутренн€€ стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): firewall 10 now read, [G] Gates of Hell m10_gmc.ext:25, :36 (5 + 5); was read 38 (body3 area)
 			;	{rear	19.05}
-			{top	9.5}
-			{bottom	12.7}
+			{top	9.5}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine deck 9.5 now read, [G] Gates of Hell m10_gmc.ext:37 (engine1 top 10); was read 223 (body3 area, no macro value)
+			{bottom	12.7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): sponson floor over the engine 12.7 kept, now read; was read 223 (body3 area, no macro value)
 		}
 	}
 	{volume "body4"	;подбашенное кольцо
 		{component "body"}
 		{tags "body"}
-		{thickness 38.1
+		{thickness 20	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret ring guard 20, [G] Gates of Hell m10_gmc.ext:56-57 (turret3 ring 20); was 38.1 own
 			{bottom	0.1}	;внутренн€€ стенка
 		}
 	}
@@ -52,50 +55,53 @@
 		{component "turret"}
 		{tags "turret"}
 		{able {holed}}
-		{thickness 25.4
-			;	{front	25.4}
+		{thickness 25.4	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret sides and rear 25.4 now read, [G] Gates of Hell m10_gmc.ext:47 (turret1 25.4); was read 25 (turret area)
+			{front	57.15}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret front plates 57.15, [G] Gates of Hell m10_gmc.ext:53 (turret2 front part, front 57.15); was commented, read 35 (turret area)
 			;	{rear	25.4}
-			;	{top	25.4}
-			{bottom	12.7}
+			{top	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): open top: anything passes (owner rule for open-topped vehicles); was commented, read 19 (turret area)
+			{bottom	12.7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret floor 12.7 kept, now read; was read 19 (turret area)
 		}
 	}
 	{Volume "turret1"	;бронировка цапф
 		{component "turret"}
 		{tags "turret"}
 		{able {holed}}
-		{thickness 25.4
+		{thickness 25.4	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): trunnion housing sides 25.4 now read, [G] Gates of Hell m10_gmc.ext:47; was read 25 (turret area)
+			{front	57.15}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): trunnion front behind the gun shield, [G] Gates of Hell m10_gmc.ext:50-53 (turret2 front part, front 57.15); was read 35 (turret area)
 			{rear	0.1}	;внутренн€€ стенка
 		}
 	}
 	{Volume "turret2"	;противовес и брон€ задней части башни
 		{component "turret"}
 		{tags "turret"}
-		{thickness 100
+		{thickness 43.3	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): counterweight on the turret rear, cast: nominal 50 mm x 0.8666, [G] Gates of Hell m10_gmc.ext:89-99 (basket1, basket2 50, CastSteel); was 100 own, read 25 / 35 (turret area)
 			{front	0.1}	;внутренн€€ стенка
-			{top	50}
-			{bottom	50}
+			{top	43.3}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): cast: nominal 50 mm x 0.8666, [G] Gates of Hell m10_gmc.ext:89-99; was 50 own, read 19 (turret area)
+			{bottom	43.3}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): cast: nominal 50 mm x 0.8666, [G] Gates of Hell m10_gmc.ext:89-99; was 50 own, read 19 (turret area)
 		}
 	}
 	{Volume "turret3"	;противовес и брон€ задней части башни
 		{component "turret"}
 		{tags "turret"}
-		{thickness 100
+		{thickness 43.3	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): counterweight on the turret rear, cast: nominal 50 mm x 0.8666, [G] Gates of Hell m10_gmc.ext:89-99 (basket1, basket2 50, CastSteel); was 100 own, read 25 / 35 (turret area)
 			{front	0.1}	;внутренн€€ стенка
-			{top	50}
-			{bottom	50}
+			{top	43.3}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): cast: nominal 50 mm x 0.8666, [G] Gates of Hell m10_gmc.ext:89-99; was 50 own, read 19 (turret area)
+			{bottom	43.3}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): cast: nominal 50 mm x 0.8666, [G] Gates of Hell m10_gmc.ext:89-99; was 50 own, read 19 (turret area)
 		}
 	}
 	("vol_turret_hole_only" name(hole_man))
 	("vol_turret_hole_only" name(hole_tur))
-	{volume "mantlet"
-		{thickness 57
-			;	{front	57}
-			{rear	15}	;орудие дает небольшую броню
-		}
-	}
-	{volume "engine"
-		{thickness 10}
-	}
+	; 2026-12-03 (owner: "get all the entities done"): old own mantlet lines (thickness 57 rear 15) never read: the class area mantlet gives every slot (57); turned into a comment, was a live line
+	;{volume "mantlet"
+		;{thickness 57
+			;;	{front	57}
+			;{rear	15}	;орудие дает небольшую броню
+		;}
+	;}
+	; 2026-12-03 (owner: "get all the entities done"): old own engine lines (thickness 10) never read: the class area engine gives every slot (40/19/25); turned into a comment, was a live line
+	;{volume "engine"
+		;{thickness 10}
+	;}
 	{volume "shield1"	;задн€€ часть юбки
 		{component "shield1"}
 		{thickness 5
@@ -111,13 +117,20 @@
 		{thickness 5}
 	}
 	; --- end Godny hitbox armor ---
-	("vol_turret_part" name(turret4))
-	("vol_turret_part" name(turret5))
-	("vol_turret_part" name(turret6))
-	("vol_turret_part" name(turret7))
-	("armor_medium_advanced" turret(35 25 25 19) body(38 19 20 22) body2(51 25 20 22))
+	; 2026-12-03 (owner: "get all the entities done"): the model m10wolverine.mdl has no volume turret4, so this line was dead (never read); turned into a comment, was a live line
+	;("vol_turret_part" name(turret4))
+	; 2026-12-03 (owner: "get all the entities done"): the model m10wolverine.mdl has no volume turret5, so this line was dead (never read); turned into a comment, was a live line
+	;("vol_turret_part" name(turret5))
+	; 2026-12-03 (owner: "get all the entities done"): the model m10wolverine.mdl has no volume turret6, so this line was dead (never read); turned into a comment, was a live line
+	;("vol_turret_part" name(turret6))
+	; 2026-12-03 (owner: "get all the entities done"): the model m10wolverine.mdl has no volume turret7, so this line was dead (never read); turned into a comment, was a live line
+	;("vol_turret_part" name(turret7))
+	("armor_medium_advanced" turret(0 0 0 0) body(0 0 0 0) body2(0 0 0 0) body3(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): sides 0, own plates read; was turret(35 25 25 19) body(38 19 20 22) body2(51 25 20 22), body3 not given
 	("armor_engine"  t(40 25 25 19))
 	("armor_mantlet" t(57))
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): layered mantlet: the gun shield has turret1 (trunnion housing) behind it, so it is
+	;   part of the gun as on the built tanks: tag "mantlet_gun" takes it out of the spall and turret hit rows (tank.inc).
+	{volume "mantlet" {tags "-turret mantlet_gun"}}
 	("us_5x_sight")
 
 	("crew_4_human")

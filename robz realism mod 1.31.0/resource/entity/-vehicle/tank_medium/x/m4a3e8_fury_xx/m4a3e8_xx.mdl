@@ -79,18 +79,21 @@
 		}
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m4a3e8.mdl volume "body1" replaces the wreck volume of that name; .vol body1.vol copied as body1_live.vol
 {Volume "body1"
-	{Polyhedron "body1.vol"}
+	{Polyhedron "body1_live.vol"}
 	{Bone "body"}
-	{Position -6.8408	0.0233267	8.27398}
+	{Position -6.8408	0.0233268	8.27398}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m4a3e8.mdl volume "body2" replaces the wreck volume of that name; .vol body2.vol copied as body2_live.vol
 {Volume "body2"
-	{Polyhedron "body2.vol"}
+	{Polyhedron "body2_live.vol"}
 	{Bone "body"}
 	{Position 4.63498	0.257316	-5.63031}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m4a3e8.mdl volume "body3" replaces the wreck volume of that name; .vol body3.vol copied as body3_live.vol
 {Volume "body3"
-	{Polyhedron "body3.vol"}
+	{Polyhedron "body3_live.vol"}
 	{Bone "body"}
 	{Position -52.5473	0.0219901	-0.00959587}
 }
@@ -159,8 +162,33 @@
 		0.820994	-21.2134	-9.4762
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m4a3e8.mdl volume "turret" replaces the wreck volume of that name; .vol turret.vol copied as turret_live.vol
 {Volume "turret"
-	{Polyhedron "turret.vol"}
+	{Polyhedron "turret_live.vol"}
 	{Bone "turret"}
-	{Position -4.96111	1.43051e-005	-2.30568}
+	{Position -4.96111	1.40443e-005	-2.30568}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m4a3e8.mdl volume "crew" added
+{Volume "crew"
+	{Box 22.877 24.3786 28.2792}
+	{Bone "body"}
+	{Position -0.782441	0.0815571	3.35231}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m4a3e8.mdl volume "inventory" added
+{Volume "inventory"
+	{Box 14.4131 29.8135 19.8427}
+	{Bone "body"}
+	{Position -20.7242	-0.531703	1.10931}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m4a3e8.mdl volume "ram" added
+{Volume "ram"
+	{Polyhedron "ram.vol"}
+	{Bone "body"}
+	{Position -0.904371	0.14927	-21.6191}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m4a3e8.mdl volume "turret2" added
+{Volume "turret2"
+	{Polyhedron "turret2.vol"}
+	{Bone "turret"}
+	{Position -7.8147	-8.53694	6.58157}
 }

@@ -1,13 +1,31 @@
 (include "/properties/robz/volumes.inc")
 {game_entity
 
-	("vol_body_plate_lower" name(body1) mm(9))
-	("vol_body_plate_lower" name(body2) mm(9))
+	;("vol_body_plate_lower" name(body1) mm(9))	; 2026-12-03 (owner: "get all the entities done"): macro line replaced by the block below, was mm(9) on every side
+	{volume "body1"
+		{tags "body"}
+		{component "body"}
+		{thickness 15	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living ab41 figures (same volume); was 9/9/9/9/9/9 (front/top/left/right/rear/bottom)
+			{rear 0.1}	; was 9
+		}
+	}
+	;("vol_body_plate_lower" name(body2) mm(9))	; 2026-12-03 (owner: "get all the entities done"): macro line replaced by the block below, was mm(9) on every side
+	{volume "body2"
+		{tags "body"}
+		{component "body"}
+		{thickness 15	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living ab41 figures (same volume); was 9/9/9/9/9/9 (front/top/left/right/rear/bottom)
+		}
+	}
 	{volume "turret"
 		{component "turret"}
 		{tags "turret" "body"}
-		{thickness 9
-			{front 18}
+		;{thickness 9
+			;{front 18}
+		;}
+		{thickness 8	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living ab41 figures (same volume); was 18/9/9/9/9/9 (front/top/left/right/rear/bottom)
+			{front 18}	; was 18
+			{top 9}	; was 9
+			{bottom 0.1}	; was 9
 		}
 	}
 	{Volume "wheelright1"
@@ -20,4 +38,27 @@
 	}
 	{Extension "ab41_xx.mdl"}
 
+	{volume "engine"	; 2026-12-03 (owner: "get all the entities done"): added, the wreck read 0/0/0/0/0/0 here
+		{thickness 10	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living ab41 figures (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{front 0.1}	; was 0
+			{rear 15}	; was 0
+		}
+	}
+	{volume "gun"	; 2026-12-03 (owner 110.5: "110.5 yes"): added, the wreck read 0/0/0/0/0/0 here
+		{thickness 20	; 2026-12-03 (owner 110.5: "110.5 yes"): wave22 re-run, wreck takes what the living ab41 reads now (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "crew"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{thickness 1	; 2026-12-03 (owner: "Copy them"): wreck volume = the living ab41 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "fuel"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living ab41 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "inventory"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{tags "explosive"}	; living tags of the copied volume, was none
+		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living ab41 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
 }

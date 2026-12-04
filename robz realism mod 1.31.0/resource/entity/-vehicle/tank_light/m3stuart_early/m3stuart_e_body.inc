@@ -9,8 +9,50 @@
 ("vol_body_part_lower" name(body))
 ("vol_body_part_lower" name(body2))
 ("vol_body_part_lower" name(body3))
+	{volume "Turret"	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own plates for every slot (the class macro sides are 0)
+		{thickness 31.8	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret side, [G] Gates of Hell m3_stuart_early.ext:58; base
+			{front	31.8}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret rear (front slot faces back), [G] Gates of Hell m3_stuart_early.ext:58; was read 38 (area turret)
+			{rear	38.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret front (rear slot faces forward), [G] Gates of Hell m3_stuart_early.ext:60; was read 25 (area turret)
+			{left	31.8}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret side, [G] Gates of Hell m3_stuart_early.ext:58; was read 25 (area turret)
+			{right	31.8}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret side, [G] Gates of Hell m3_stuart_early.ext:58; was read 25 (area turret)
+			{top	31.8}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret floor at the ring (top slot faces down), [G] Gates of Hell m3_stuart_early.ext:64; was read 13 (area turret)
+			{bottom	12.7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret roof (bottom slot faces up), [G] Gates of Hell m3_stuart_early.ext:59; was read 13 (area turret)
+		}
+	}
+	{volume "body3"	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own plates for every slot (the class macro sides are 0)
+		{thickness 25.4	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine compartment side (engine2), [G] Gates of Hell m3_stuart_early.ext:53; base
+			{front	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face (joint inside the hull), 0.1; was read 29 (area body)
+			{rear	25.4}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): upper rear plate (engine2), [G] Gates of Hell m3_stuart_early.ext:53; was read 25 (area body)
+			{left	25.4}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine compartment side (engine2), [G] Gates of Hell m3_stuart_early.ext:53; was read 25 (area body)
+			{right	25.4}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine compartment side (engine2), [G] Gates of Hell m3_stuart_early.ext:53; was read 25 (area body)
+			{top	12.7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine deck, [G] Gates of Hell m3_stuart_early.ext:54; was read 13 (area body)
+			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face (joint inside the hull), 0.1; was read 13 (area body)
+		}
+	}
+	{volume "body2"	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own plates for every slot (the class macro sides are 0)
+		{thickness 25.4	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): superstructure side, [G] Gates of Hell m3_stuart_early.ext:27; base
+			{front	38.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): superstructure front, [G] Gates of Hell m3_stuart_early.ext:29; was read 29 (area body)
+			{rear	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face (joint inside the hull), 0.1; was read 25 (area body)
+			{left	25.4}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): superstructure side, [G] Gates of Hell m3_stuart_early.ext:27; was read 25 (area body)
+			{right	25.4}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): superstructure side, [G] Gates of Hell m3_stuart_early.ext:27; was read 25 (area body)
+			{top	12.7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): superstructure roof, [G] Gates of Hell m3_stuart_early.ext:28; was read 13 (area body)
+			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face (joint inside the hull), 0.1; was read 13 (area body)
+		}
+	}
+	{volume "body"	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own plates for every slot (the class macro sides are 0)
+		{thickness 25.4	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): lower hull side, [G] Gates of Hell m3_stuart_early.ext:19; base
+			{front	44.4}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): nose, [G] Gates of Hell m3_stuart_early.ext:21; was read 29 (area body)
+			{rear	25.4}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): lower rear plate (engine1), [G] Gates of Hell m3_stuart_early.ext:46; was read 25 (area body)
+			{left	25.4}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): lower hull side, [G] Gates of Hell m3_stuart_early.ext:19; was read 25 (area body)
+			{right	25.4}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): lower hull side, [G] Gates of Hell m3_stuart_early.ext:19; was read 25 (area body)
+			{top	15.8}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): front deck / top of the lower hull, [G] Gates of Hell m3_stuart_early.ext:20; was read 13 (area body)
+			{bottom	10}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): belly, [G] Gates of Hell m3_stuart_early.ext:23; was read 13 (area body)
+		}
+	}
 
-("armor_light" turret(38 25 25 13) body(29 25 25 13))
+("armor_light" turret(0 0 0 0) body(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): sides 0, own plates read (eGameEntityArmor.cpp:135); was turret(38 25 25 13) body(29 25 25 13)
+; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): gun barrel 20, [G] Gates of Hell m3_stuart_early.ext:10; was 15 (class macro armor_light). Same-name settings merge, the later {thickness} wins
+{armor {setting "gun" {thickness 20}}}
 ("us_3x_sight")
 
 ("crew_4_human")

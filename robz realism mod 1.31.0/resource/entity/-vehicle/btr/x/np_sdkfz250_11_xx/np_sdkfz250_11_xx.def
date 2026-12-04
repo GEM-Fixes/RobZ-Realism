@@ -1,21 +1,63 @@
 {game_entity
 	{Extension "sdkfz250_11_xx.mdl"}
 	{Volume "body"
+		{thickness 4	; 2026-12-03 (owner: "106.1 yes"): no living def of this name; wreck takes the figures of base vehicle sdkfz250_11 (np_ copy of the Sd.Kfz. 250/11, living sdkfz250_11 uses the same sdkfz250_11 model family; index (no geometry)); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
 	}
 	{Volume "engine"
+		{thickness 10	; 2026-12-03 (owner: "106.1 yes"): no living def of this name; wreck takes the figures of base vehicle sdkfz250_11 (np_ copy of the Sd.Kfz. 250/11, living sdkfz250_11 uses the same sdkfz250_11 model family; geometry differs, slots agree); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
 	}
 	{Volume "gun_rot"
 	}
 	{Volume "gun"
+		{thickness 8	; 2026-12-03 (owner: "106.1 yes"): no living def of this name; wreck takes the figures of base vehicle sdkfz250_11 (np_ copy of the Sd.Kfz. 250/11, living sdkfz250_11 uses the same sdkfz250_11 model family; geometry differs, slots agree); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
 	}
 	{Volume "part1"
 	}
 	{Volume "trackleft"
+		{thickness 20	; 2026-12-03 (owner: "106.1 yes"): no living def of this name; wreck takes the figures of base vehicle sdkfz250_11 (np_ copy of the Sd.Kfz. 250/11, living sdkfz250_11 uses the same sdkfz250_11 model family; geometry differs, slots agree); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
 	}
 	{Volume "trackright"
+		{thickness 20	; 2026-12-03 (owner: "106.1 yes"): no living def of this name; wreck takes the figures of base vehicle sdkfz250_11 (np_ copy of the Sd.Kfz. 250/11, living sdkfz250_11 uses the same sdkfz250_11 model family; geometry differs, slots agree); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
 	}
 	{Volume "turret"
 	}
 	{Volume "wheelleft1"
+	}
+	{volume "body1"	; 2026-12-03 (owner: "106.1 yes"): added, the wreck read 0/0/0/0/0/0 here
+		{thickness 8	; 2026-12-03 (owner: "106.1 yes"): no living def of this name; wreck takes the figures of base vehicle sdkfz250_11 (np_ copy of the Sd.Kfz. 250/11, living sdkfz250_11 uses the same sdkfz250_11 model family; geometry differs, mapped by face direction); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{right 14.5}	; was 0
+		}
+	}
+	{volume "body2"	; 2026-12-03 (owner: "106.1 yes"): added, the wreck read 0/0/0/0/0/0 here
+		{thickness 0.1	; 2026-12-03 (owner: "106.1 yes"): no living def of this name; wreck takes the figures of base vehicle sdkfz250_11 (np_ copy of the Sd.Kfz. 250/11, living sdkfz250_11 uses the same sdkfz250_11 model family; geometry differs, mapped by face direction); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{front 14.5}	; was 0
+			{left 6}	; was 0
+			{bottom 14.5}	; was 0
+		}
+	}
+	{volume "body3"	; 2026-12-03 (owner: "106.1 yes"): added, the wreck read 0/0/0/0/0/0 here
+		{thickness 0.1	; 2026-12-03 (owner: "106.1 yes"): no living def of this name; wreck takes the figures of base vehicle sdkfz250_11 (np_ copy of the Sd.Kfz. 250/11, living sdkfz250_11 uses the same sdkfz250_11 model family; geometry differs, mapped by face direction); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{front 8}	; was 0
+			{rear 8}	; was 0
+		}
+	}
+	{volume "body4"	; 2026-12-03 (owner: "106.1 yes"): added, the wreck read 0/0/0/0/0/0 here
+		{thickness 8	; 2026-12-03 (owner: "106.1 yes"): no living def of this name; wreck takes the figures of base vehicle sdkfz250_11 (np_ copy of the Sd.Kfz. 250/11, living sdkfz250_11 uses the same sdkfz250_11 model family; geometry differs, mapped by face direction); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{top 0.1}	; was 0
+			{right 0.1}	; was 0
+			{bottom 0.1}	; was 0
+		}
+	}
+	{volume "body5"	; 2026-12-03 (owner: "106.1 yes"): added, the wreck read 0/0/0/0/0/0 here
+		{thickness 0.1	; 2026-12-03 (owner: "106.1 yes"): no living def of this name; wreck takes the figures of base vehicle sdkfz250_11 (np_ copy of the Sd.Kfz. 250/11, living sdkfz250_11 uses the same sdkfz250_11 model family; geometry differs, mapped by face direction); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{front 10}	; was 0
+			{left 10}	; was 0
+			{right 8}	; was 0
+		}
 	}
 }

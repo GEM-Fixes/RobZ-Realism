@@ -4,19 +4,39 @@
 	{volume "body1"
 		{tags "body"}
 		{component "body"}
-		{thickness 30
-			{front  80}
-			{top	20}
-			{bottom	20}
+		;{thickness 30
+			;{front  80}
+			;{top	20}
+			;{bottom	20}
+		;}
+		{thickness 30	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living sig33b figures (same volume); was 80/20/30/30/30/20 (front/top/left/right/rear/bottom)
+			{front 80}	; was 80
+			{top 25}	; was 20
+			{bottom 15}	; was 20
 		}
 	}
 	{volume "body2"
 		{tags "body"}
 		{component "body"}
-		{thickness 30
-			{front  80}
-			{top	20}
-			{bottom	20}
+		;{thickness 30
+			;{front  80}
+			;{top	20}
+			;{bottom	20}
+		;}
+		{thickness 50	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living sig33b figures (same volume); was 80/20/30/30/30/20 (front/top/left/right/rear/bottom)
+			{front 80}	; was 80
+			{top 20}	; was 20
+			{rear 30}	; was 30
+			{bottom 0.1}	; was 20
+		}
+	}
+	{volume "Inventory"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{tags "explosive"}	; living tags of the copied volume, was none
+		{thickness 0.1	; 2026-12-03 (owner: "Copy them"): wreck volume = the living sig33b volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "Crew"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{thickness 1	; 2026-12-03 (owner: "Copy them"): wreck volume = the living sig33b volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
 		}
 	}
 }

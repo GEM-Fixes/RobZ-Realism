@@ -5,14 +5,15 @@
 	{Extension "camo_tent_trench_02.mdl"}
 	{props "construction" "parts" "wood" "no_destroyed_stamp" "small" "burning"}
 	("armor_heavy" args 0.8)
+	("armor_use_volume_thickness")	; 2026-12-03 owner "get all the entities done": added: the net body_cam was read by ray cast (path up to 4 m x wood 0.01 = up to 40 mm); GoH tent canvas reads its volume thickness [G]
 	{obstacleID "small_building"}
 	{Volume "body_cam"
 		{tags "body" "fire"}
-		{Thickness 1}
+		{Thickness 0.01}	; 2026-12-03 owner "get all the entities done": was 1 (not read under ray cast); GoH tent1 canvas 0.01 [G]
 		{able {visible 0}{obstacle 0}}
 	}
-	("vol_body_visible" name(body) mm(50))
+	;("vol_body_visible" name(body) mm(50))	; 2026-12-03 owner "get all the entities done": line made a comment: the model has no volume body, only body_cam
 
-	("vol_body_visible" name(body2) mm(50))
+	;("vol_body_visible" name(body2) mm(50))	; 2026-12-03 owner "get all the entities done": line made a comment: the model has no volume body2, only body_cam
 
 }

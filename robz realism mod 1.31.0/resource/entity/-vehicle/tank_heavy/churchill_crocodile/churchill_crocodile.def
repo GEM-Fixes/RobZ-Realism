@@ -14,11 +14,11 @@
 		{component "body"}
 		{tags "body"}
 		{able {holed}}
-		{thickness 57.15
-			{front	139.7}
-			{rear	50.8}
-			{top	0.1}	;внутренн€€ стенка
-			{bottom	25.4}
+		{thickness 57.15	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): nose side plate 57.15 (Gates of Hell churchill_mk7_croc.ext body1 side); base, own value now read on left; was read left 95 (area body)
+			{front	139.7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): nose plate 139.7 (Gates of Hell churchill_mk7_croc.ext); own value now read; was own 139.7, read 152 (area body)
+			{rear	50.8}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): rear plate 50.8 (Gates of Hell churchill_mk7_croc.ext engine2 rear); own value now read; was own 50.8, read 51 (area body)
+			{top	0.1}	;внутренн€€ стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; own value now read; was own 0.1, read 20 (area body)
+			{bottom	19.05}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): belly 19.05 (Gates of Hell churchill_mk7_croc.ext); was own 25.4, read 20 (area body)
 		;	{right	57.15}	;гласис
 		}
 	}
@@ -26,59 +26,60 @@
 		{component "body"}
 		{tags "body"}
 		{able {holed}}
-		{thickness 82.55
-			{front	152.4}
-			{rear	0.1}	;внутренн€€ стенка
-			{top	19.05}
-			{bottom	0.1}	;внутренн€€ стенка
+		{thickness 82.55	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): side 82.55 (Gates of Hell churchill_mk7_croc.ext); base, own value now read on left, right; was read left 95 (area body), right 95 (area body)
+			{front	152.4}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): driver plate 152.4 (Gates of Hell churchill_mk7_croc.ext 152); own value now read; was own 152.4, read 152 (area body)
+			{rear	0.1}	;внутренн€€ стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; own value now read; was own 0.1, read 51 (area body)
+			{top	19.05}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): roof 19.05 (Gates of Hell churchill_mk7_croc.ext); own value now read; was own 19.05, read 20 (area body)
+			{bottom	0.1}	;внутренн€€ стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; own value now read; was own 0.1, read 20 (area body)
 		}
 	}
 	{volume "body3"	;моторное
 		{component "body"}
 		{tags "body"}
 		{able {holed}}
-		{thickness 82.55
-			{front	10}
-			{rear	50.8}
-			{top	15.88}	;мто
-			{bottom	19.05}
+		{thickness 82.55	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): side 82.55 (Gates of Hell churchill_mk7_croc.ext); base, own value now read on left; was read left 95 (area body)
+			{right	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; was own 82.55, read 95 (area body)
+			{front	20}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): bulkhead 20 (Gates of Hell churchill_mk7_croc.ext); was own 10, read 152 (area body)
+			{rear	50.8}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): rear plate 50.8 (Gates of Hell churchill_mk7_croc.ext); own value now read; was own 50.8, read 51 (area body)
+			{top	15.88}	;мто	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine deck 15.88 (Gates of Hell churchill_mk7_croc.ext 15.9); own value now read; was own 15.88, read 20 (area body)
+			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; was own 19.05, read 20 (area body)
 		}
 	}
 	{volume "body4"	;левый спонсон
 		{component "body"}
 		{tags "body"}
-		{thickness 95.25
-			{front	63.5}
-			{rear	50.8}
-			{top	15.88}
-			{bottom	15.88}
-			{right	0.1}	;внутренн€€ стенка
+		{thickness 95.25	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): outer side (pannier) 95.25 (Gates of Hell churchill_mk7_croc.ext); base, own value now read on left; was read left 95 (area body)
+			{front	63.5}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): pannier front 63.5 (Gates of Hell churchill_mk7_croc.ext); own value now read; was own 63.5, read 152 (area body)
+			{rear	19.05}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): pannier rear 19.05 (Gates of Hell churchill_mk7_croc.ext 19); was own 50.8, read 51 (area body)
+			{top	15.88}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): pannier top 15.88 (Gates of Hell churchill_mk7_croc.ext); own value now read; was own 15.88, read 20 (area body)
+			{bottom	15.88}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): pannier bottom 15.88 (Gates of Hell churchill_mk7_croc.ext); own value now read; was own 15.88, read 20 (area body)
+			{right	0.1}	;внутренн€€ стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; own value now read; was own 0.1, read 95 (area body)
 		}
 	}
 	{volume "body5"	;правый спонсон
 		{component "body"}
 		{tags "body"}
-		{thickness 95.25
-			{front	63.5}
-			{rear	50.8}
-			{top	15.88}
-			{bottom	15.88}
-			{right	0.1}	;внутренн€€ стенка
+		{thickness 95.25	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): outer side (pannier) 95.25 (Gates of Hell churchill_mk7_croc.ext); base, own value now read on left; was read left 95 (area body)
+			{front	63.5}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): pannier front 63.5 (Gates of Hell churchill_mk7_croc.ext); own value now read; was own 63.5, read 152 (area body)
+			{rear	19.05}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): pannier rear 19.05 (Gates of Hell churchill_mk7_croc.ext 19); was own 50.8, read 51 (area body)
+			{top	15.88}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): pannier top 15.88 (Gates of Hell churchill_mk7_croc.ext); own value now read; was own 15.88, read 20 (area body)
+			{bottom	15.88}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): pannier bottom 15.88 (Gates of Hell churchill_mk7_croc.ext); own value now read; was own 15.88, read 20 (area body)
+			{right	0.1}	;внутренн€€ стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, joins the next volume; own value now read; was own 0.1, read 95 (area body)
 		}
 	}
 	{Volume "turret"
 		{component "turret"}
 		{tags "turret"}
-		{thickness 95.25
-			{front	152.4}
+		{thickness 89.4	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret side and rear, cast (Gates of Hell churchill_mk7_croc.ext); cast: nominal 95.25 mm x 0.9390 = 89.4; base; was 95.25
+			{front	152.4}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret front, cast (Gates of Hell churchill_mk7_croc.ext 152); cast: nominal 152.4 mm x 1 (capped) = 152.4; own value now read; was own 152.4, read 152 (area turret)
 			;	{rear	95.25}
 			{top	20}
-			{bottom	28.57}
+			{bottom	21}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret floor ring, cast (Gates of Hell churchill_mk7_croc.ext); cast: nominal 25.4 mm x 0.8272 = 21; was own 28.57, read 20 (area turret)
 		}
 	}
 	("vol_body_hole_only" name(hole_bod))
 	{volume "engine"
-		{thickness 10}
+		;{thickness 10}	; 2026-12-03 (owner: "get all the entities done, dont stop"): hidden: the class area reads front 10, top 20, left 95, right 95, rear 51, bottom 20 on every side (area wins over the own slot, eGameEntityArmor.cpp:135), so this own value was read by nothing; was {thickness 10} on engine, read values unchanged
 	}
 	{volume "trackleft"
 		{able {holed}}
@@ -119,9 +120,10 @@
 		{thickness 6}
 	}
 	; --- end Godny hitbox armor ---
-	("armor_heavy" turret(152 95 95 20) body(152 95 51 20) body2(57 95 51 20) body3(140 95 51 25))
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): class macro sides set to 0 so the own per-slot plates below are read (eGameEntityArmor.cpp:135); was ("armor_heavy" turret(152 95 95 20) body(152 95 51 20) body2(57 95 51 20) body3(140 95 51 25))
+	("armor_heavy" turret(0 0 0 0) body(0 0 0 0) body2(57 95 51 20) body3(140 95 51 25))
 	("armor_engine"  t(10 95 51 20))
-	("armor_mantlet" t(110))
+	;("armor_mantlet" t(110))	; 2026-12-03 (owner: "get all the entities done, dont stop"): dead line, model churchill_crocodile.mdl has no volume mantlet (armour tool: not in the model; the gun sits in the cast turret front, no own mantlet part); was armor_mantlet t(110), read by nothing
 	("eng_3x_sight")
 
 	("shield" args 8)

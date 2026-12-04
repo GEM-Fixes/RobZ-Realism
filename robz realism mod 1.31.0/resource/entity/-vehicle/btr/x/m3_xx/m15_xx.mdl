@@ -446,13 +446,15 @@
 		}
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m15.mdl volume "body1" replaces the wreck volume of that name
 {Volume "body1"
-	{Polyhedron "body1.vol"}
+	{Polyhedron "m15__body1.vol"}
 	{Bone "body"}
 	{Position 25.6344	-0.0398679	-3.98921}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m15.mdl volume "body2" replaces the wreck volume of that name
 {Volume "body2"
-	{Polyhedron "body2.vol"}
+	{Polyhedron "m15__body2.vol"}
 	{Bone "body"}
 	{Position 25.6344	-0.0398679	-3.98921}
 }
@@ -496,6 +498,7 @@
 		-27.6596	-0.0612405	7.27164
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m15.mdl volume "body7" replaces the wreck volume of that name
 {Volume "body7"
 	{Box 23.2604 9.43651 54.4401}
 	{Bone "body"}
@@ -506,11 +509,13 @@
 		-27.9977	0.0100796	1.9924
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m15.mdl volume "engine" replaces the wreck volume of that name; .vol engine.vol copied as engine_live.vol
 {Volume "engine"
-	{Polyhedron "engine.vol"}
-	{Bone "body"}
-	{Position 25.2823	0.591718	-1.81336}
+	{Polyhedron "engine_live.vol"}
+	{Bone "engine"}
+	{Position -12.7406	-0.0247598	-8.90917}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m15.mdl volume "gun" replaces the wreck volume of that name
 {Volume "gun"
 	{Cylinder 0.916497 31.5}
 	{Bone "gun"}
@@ -531,11 +536,13 @@
 	{Bone "part5"}
 	{Position 0	0	0}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m15.mdl volume "turret" replaces the wreck volume of that name
 {Volume "turret"
 	{Polyhedron "turret.vol"}
 	{Bone "turret"}
 	{Position -0.323685	-0.00636617	3.22119}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m15.mdl volume "trackleft" replaces the wreck volume of that name
 {Volume "trackleft"
 	{Polyhedron "trackleft.vol"}
 	{Bone "wheelsl"}
@@ -546,6 +553,7 @@
 		-6.25584	-3.18103	3.96123
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m15.mdl volume "trackright" replaces the wreck volume of that name
 {Volume "trackright"
 	{Polyhedron "trackright.vol"}
 	{Bone "wheelsr"}
@@ -556,23 +564,36 @@
 		-6.25584	-9.92348	3.96123
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m15.mdl volume "wheelleft1" replaces the wreck volume of that name
 {Volume "wheelleft1"
-	{Cylinder 8.14308 5.30124}
+	{Cylinder 10.0787 5}
 	{Bone "wheell1"}
 	{Matrix34
-		1	0	0
+		-1	0	0
 		0	-1	0
-		0	0	-1
-		-0.132782	-0.0872584	-0.836494
+		0	0	1
+		0	0	-0.63305
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m15.mdl volume "wheelright1" replaces the wreck volume of that name
 {Volume "wheelright1"
-	{Cylinder 8.14308 5.30124}
+	{Cylinder 10.0787 5}
 	{Bone "wheelr1"}
 	{Matrix34
-		1	0	0
+		-1	0	0
 		0	-1	0
-		0	0	-1
-		-0.132782	-0.0872539	0.620093
+		0	0	1
+		0	0	0.653625
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m15.mdl volume "roll" added
+{Volume "roll"
+	{Cylinder 3.44573 17.5242}
+	{Bone "body"}
+	{Matrix34
+		-1	0	0
+		0	0	1
+		0	1	0
+		60.2748	-0.0312586	-0.177451
 	}
 }

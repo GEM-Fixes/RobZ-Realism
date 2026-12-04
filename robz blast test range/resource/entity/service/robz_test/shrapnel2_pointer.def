@@ -1,0 +1,7 @@
+; shrapnel2_pointer.def: TEST ONLY pointer at the landing point, X axis along the fall line; the nodes are placed in its frame. Shrapnel plan 2 (shrapnel_v2 2026-11-30, owner: "build the shrapnel plan").
+; Not simulated, no volume, no mesh. Its script {"shrapnel2_pointer"} in robz_shrapnel2.inc deletes it after 2 s.
+; Form: robz_test_pointer.def.
+{game_entity
+	{extension "/properties/piece.ext"}	; basis bone only
+	{obstacleID "nothing"}
+}

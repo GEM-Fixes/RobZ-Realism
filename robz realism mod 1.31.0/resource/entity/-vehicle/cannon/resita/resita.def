@@ -4,27 +4,48 @@
 	{props "vehicle" "cannon" "wheeled" "round_sandbag2" "vision_cannon_medium" "muzzle_medium_sides" "gun_mode_change" "medium_weapons"}
 
 
-	("armor_medium")
+	; 2026-11-30 (owner: "Then keep working on the armor updates", armour split): was ("armor_medium") = same arguments with s(4); s(0) so the shield volumes read their own lines;
+	; [H] Wikipedia 75 mm Resita Model 1943 + valka.cz: shield two 6 mm plates with a 20 mm gap (spaced, one volume per face here)
+	("armor_cannon" tur(7) t_thr(6) t_dur(15) s(0) b(10) w(14))
+	{armor {setting "wheel" {thickness 0.5}}}	; 2026-12-03 ("get all the entities done, dont stop"; owner 86.1: "yes, some tires were puncture resistant"): tyres 0.5, pneumatic tyres, Pak 40 style carriage; the wheel area now reads the tyre figure, so the own 0.5 on the wheel lines counts; was 14 (w(14) on the armor_cannon line)
 
-	("vol_body_part_lower" name(body1))
-	("vol_body_part_lower" name(body2))
+	("vol_body_part_lower" name(body))	; 2026-12-03 ("get all the entities done, dont stop"): setup fault a, the model has one carriage volume "body"; was name(body1) (no such volume)
+	; ("vol_body_part_lower" name(body2))	; 2026-12-03 ("get all the entities done, dont stop"): setup fault a, dead line made a comment: the model has no volume body2 (one carriage volume "body", named on the line above)
 	{component "shield"
 		{RepairTime 20}
 	}
 	{volume "shield1"
 		{tags "shield"}
 		{component "shield"}
-		{thickness 20}
+		{thickness 6}	; 2026-11-30 (owner: "Then keep working on the armor updates", armour split): was 20 (read 4 through area s); [H] one 6 mm plate of the spaced shield, not the sum
 	}
 	{volume "shield2"
 		{tags "shield"}
 		{component "shield"}
-		{thickness 20}
+		{thickness 6}	; 2026-11-30 (owner: "Then keep working on the armor updates", armour split): was 20 (read 4 through area s); [H] one 6 mm plate of the spaced shield, not the sum
+	}
+	; 2026-12-03 (owner: "double", Resita spaced shield): rear plate shieldb (new box in resita.mdl) behind shield, 20 mm gap; [H] 6 mm; was: no volume
+	{volume "shieldb"
+		{tags "shield"}
+		{component "shield"}
+		{thickness 6}
+	}
+	; 2026-12-03 (owner: "double", Resita spaced shield): rear plate shield1b (new box in resita.mdl) behind shield1, 20 mm gap; [H] 6 mm; was: no volume
+	{volume "shield1b"
+		{tags "shield"}
+		{component "shield"}
+		{thickness 6}
+	}
+	; 2026-12-03 (owner: "double", Resita spaced shield): rear plate shield2b (new box in resita.mdl) behind shield2, 20 mm gap; [H] 6 mm; was: no volume
+	{volume "shield2b"
+		{tags "shield"}
+		{component "shield"}
+		{thickness 6}
 	}
 	{volume "shield"
 		{tags "shield"}
 		{component "shield"}
-		{thickness 20}
+		{thickness 6}	; 2026-11-30 (owner: "Then keep working on the armor updates", armour split): was 20 (read 4 through area s); [H] one 6 mm plate of the spaced shield, not the sum
 	}
 
 	("crew_wheeled_gun")
@@ -78,6 +99,8 @@
 	}
 
 	{mass 1760}
+	{volume "standl" {thickness 7}}	; 2026-12-03 ("get all the entities done, dont stop"; owner 93.2: "old carriage"): trail or stand standl 7, the old carriage figure; was 0 (no area, no own figure)
+	{volume "standr" {thickness 7}}	; 2026-12-03 ("get all the entities done, dont stop"; owner 93.2: "old carriage"): trail or stand standr 7, the old carriage figure; was 0 (no area, no own figure)
 	{Extension "resita.mdl"}
 	(include "/properties/selection/cannon.inc"  scale(0.7))
 

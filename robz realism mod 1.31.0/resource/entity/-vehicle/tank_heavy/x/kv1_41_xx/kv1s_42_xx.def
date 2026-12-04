@@ -2,4 +2,65 @@
 ; same as the other 1 def here; body in kv1s_body.inc
 {game_entity
 	(include "kv1s_body.inc")
+	{volume "body1"	; 2026-12-03 (owner: "get all the entities done"): added, the wreck read 0/0/0/0/0/0 here
+		{thickness 60	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living kv1s_42 figures (geometry differs, slots agree); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{front 75}	; was 0
+			{top 40}	; was 0
+			{rear 0.1}	; was 0
+			{bottom 0.1}	; was 0
+		}
+	}
+	{volume "body2"	; 2026-12-03 (owner: "get all the entities done"): added, the wreck read 0/0/0/0/0/0 here
+		;{thickness 60	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living kv1s_42 figures (geometry differs, mapped by face direction); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			;{front 0.1}	; was 0
+			;{top 0.1}	; was 0
+			;{bottom 0.1}	; was 0
+		;}
+		{thickness 60	; 2026-12-03 (owner: "Copy them"): wreck volume = the living kv1s_42 volume (same shape), takes what the living reads now; was 0.1/0.1/60/60/60/0.1 (front/top/left/right/rear/bottom)
+			{front 65.3}	; was 0.1
+			{top 0.1}	; was 0.1
+			{bottom 0.1}	; was 0.1
+		}
+	}
+	{volume "body3"	; 2026-12-03 (owner: "get all the entities done"): added, the wreck read 0/0/0/0/0/0 here
+		{thickness 60	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living kv1s_42 figures (geometry differs, slots agree); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{front 75.3}	; was 0
+			{top 0.1}	; was 0
+			{bottom 40}	; was 0
+		}
+	}
+	{volume "crew"	; 2026-12-03 (owner: "get all the entities done"): added, the wreck read 0/0/0/0/0/0 here
+		{thickness 1	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living kv1s_42 figures (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "engine"	; 2026-12-03 (owner: "get all the entities done"): added, the wreck read 0/0/0/0/0/0 here
+		{thickness 60	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living kv1s_42 figures (geometry differs, slots agree); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{front 0.1}	; was 0
+			{top 30}	; was 0
+			{bottom 0.1}	; was 0
+		}
+	}
+	{volume "mantlet"	; 2026-12-03 (owner: "get all the entities done"): added, the wreck read 0/0/0/0/0/0 here
+		{thickness 48.1	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living kv1s_42 figures (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{left 0.1}	; was 0
+			{right 83.8}	; was 0
+		}
+	}
+	{volume "mantlet2"	; 2026-12-03 (owner: "get all the entities done"): added, the wreck read 0/0/0/0/0/0 here
+		{thickness 75.3	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living kv1s_42 figures (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{left 0.1}	; was 0
+			{right 4}	; was 0
+		}
+	}
+	{volume "turret"	; 2026-12-03 (owner: "get all the entities done"): added, the wreck read 0/0/0/0/0/0 here
+		{thickness 68	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living kv1s_42 figures (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{front 75.3}	; was 0
+			{top 25}	; was 0
+		}
+	}
+	{volume "inventory"	; 2026-12-03 (owner: "Copy them"): block added, wreck volume replaced by the living one; read 0/0/0/0/0/0 before
+		{tags "explosive"}	; living tags of the copied volume, was none
+		{thickness 0.1	; 2026-12-03 (owner: "Copy them"): wreck volume = the living kv1s_42 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
 }

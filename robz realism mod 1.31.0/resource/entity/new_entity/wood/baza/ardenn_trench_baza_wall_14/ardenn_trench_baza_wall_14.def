@@ -1,11 +1,22 @@
 (include "/properties/robz/volumes.inc")
 {game_entity
 	(include "/properties/construction.inc")
-	("armor_light" args 0.5)
+	; ("armor_light" args 0.5)
+	;   2026-12-03 owner "get all the entities done, dont stop", bunkers and fortifications "included": dead first class call, the later class call sets the same body and roof areas again and wins (eAreas::Read merges areas by name)
 	{Extension "ardenn_trench_baza_wall_14.mdl"}
 	{props "construction" "parts" "wood" "no_destroyed_stamp" "disable_area" "small" "burning"}
-	("armor_heavy" args 0.8)
+	; 2026-12-03 owner "get all the entities done, dont stop", bunkers and fortifications "included": was ("armor_heavy" args 0.8).
+	; [G] Gates of Hell earth_pillbox (log and earth pillbox, the like object) is on armor_medium, "57mm HE will break",
+	; above its grenade value; the RobZ tier that does the same is armor_medium plus frag_grenade_protection.
+	; Wood and earth walls read no plate figure: the body and roof areas use ray_cast_thickness, path through the
+	; volume x material steelEquivalent (props wood: 0.01 in set/material.set, 1 m of logs = 10 mm steel).
+	("armor_medium")
+	("frag_grenade_protection")
+	("armor_use_volume_thickness")	; 2026-12-03 owner 100.1 "keep and fix", 101.3 "yes": added. The ray cast above read the logs only (path x wood), the earth
+	;   or sand that the real structure carries is not in the model, so the volumes now read own figures:
+	;   20: log wall 0.20 m x wood 0.015 + earth bank 0.85 m x ground 0.02 = 20 [E] (S1 field works: logs 8 in or more, earth outside)
+	;   Class (armor_medium + frag_grenade_protection, blast and wear) unchanged.
 	{obstacleID "small_building"}
-	("vol_body_visible" name(body) mm(50))
-	("vol_body_visible" name(body1) mm(50))
+	("vol_body_visible" name(body) mm(20))	; 2026-12-03 owner 100.1 "keep and fix", 101.3 "yes": own 20, was mm(50) not read (ray cast logs 5.4 mm at wood 0.015)
+	("vol_body_visible" name(body1) mm(20))	; 2026-12-03 owner 100.1 "keep and fix", 101.3 "yes": own 20, was mm(50) not read (ray cast logs 6.2 mm at wood 0.015)
 }

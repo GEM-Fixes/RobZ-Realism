@@ -4,7 +4,14 @@
 	; 2026-11-30 owner: "59.6 a": body (tripod or stand frame) 10 -> 3 mm, tube and sheet steel of the mount [I], design 6.1;
 	; calibre 12 gate: rifle-calibre rounds add no wear (eGameEntityArmor.cpp:156-157), coordinator interim until a wear system;
 	; durability pierce 9: a 12.7 mm or AT rifle round that passes wears 3/9 of one spot, not the whole body at once
-	{armor {setting "body" {thickness 3} {threshold {pierce {calibre 12}}} {durability {pierce {value 9}}}}}
+	{armor {setting "body" {thickness 0} {threshold {pierce {calibre 12}}} {durability {pierce {value 9}}}}}
+	; 2026-12-03 (owner 104.1: "check realistic figure"): body area thickness 3 -> 0 so the own figures below count (an area that is not 0 hides own figures, eGameEntityArmor.cpp:89-141; same means as wave21 steyr_rso); threshold and durability kept; frame body keeps 3 as own, legs body1-3 take 5
+	{armor {setting "shield" {thickness 6}}}
+	; 2026-12-03 owner: "Assume goh is right": shield 4 -> 6 [G] ussr/cannon/ds39_stand/ds39_stand.def:7 ("shield" args "shield" 6); was 4, armor_light class of cannon_mgun.ext
+	{volume "ammo_box" {thickness 2}}
+	; 2026-12-03 owner: "Assume goh is right": ammunition box read 0, now 2 [G] ussr/cannon/ds39_stand/ds39_stand.def:9-10 (ammo_box thickness 2)
+	{volume "ammo_box01" {thickness 2}}
+	; 2026-12-03 owner: "Assume goh is right": ammunition box read 0, now 2 [G] ussr/cannon/ds39_stand/ds39_stand.def:9-10 (ammo_box thickness 2)
 	{collider "cannon_small"}
 	{props"cannon_small" "round_sandbag2" "vision_cannon_minimum" "mgun_tripod"}
 
@@ -57,12 +64,16 @@
 	{Volume "body"
 		{tags "body"}
 		{able{obstacle 0}}
-		{thickness 1}
+		; {thickness 1} 2026-12-03 owner: "get all the entities done": own 1 was hidden by the body area (armor setting body above); the area figure stands, said once
+		{thickness 3}	; 2026-12-03 (owner 104.1: "check realistic figure"): frame body keeps its figure 3 (owner "59.6 a" [I]), now as own figure because the body area is 0; was 3 by the area
 		{component "body"}
 	}
-	("vol_body_plate_no_obstacle_blast" name(body1) mm(1))
-	("vol_body_plate_no_obstacle_blast" name(body2) mm(1))
-	("vol_body_plate_no_obstacle_blast" name(body3) mm(1))
+	{Volume "body1" {tags "body"} {able {obstacle 0} {blast 0}} {component "body"} {thickness 5}}	; 2026-12-03 (owner 104.1: "check realistic figure"): body1 is a tripod leg, tripod leg 7 -> 5 [E]: a steel tube or pressed steel leg, a shot through it crosses two thin walls, so a few mm of steel; the one game figure for MG tripod legs is MACE Type 92 tripod leg1-3 5 [M] (stationary_type_92_hmg_short.def:6-14); one figure for every MG tripod leg; was 3 (body area)
+	; 2026-12-03 owner: "get all the entities done": was ("vol_body_plate_no_obstacle_blast" name(body1) mm(1)), own 1 hidden by the body area (armor setting body above); same volume without the dead figure
+	{Volume "body2" {tags "body"} {able {obstacle 0} {blast 0}} {component "body"} {thickness 5}}	; 2026-12-03 (owner 104.1: "check realistic figure"): body2 is a tripod leg, tripod leg 7 -> 5 [E]: a steel tube or pressed steel leg, a shot through it crosses two thin walls, so a few mm of steel; the one game figure for MG tripod legs is MACE Type 92 tripod leg1-3 5 [M] (stationary_type_92_hmg_short.def:6-14); one figure for every MG tripod leg; was 3 (body area)
+	; 2026-12-03 owner: "get all the entities done": was ("vol_body_plate_no_obstacle_blast" name(body2) mm(1)), own 1 hidden by the body area (armor setting body above); same volume without the dead figure
+	{Volume "body3" {tags "body"} {able {obstacle 0} {blast 0}} {component "body"} {thickness 5}}	; 2026-12-03 (owner 104.1: "check realistic figure"): body3 is a tripod leg, tripod leg 7 -> 5 [E]: a steel tube or pressed steel leg, a shot through it crosses two thin walls, so a few mm of steel; the one game figure for MG tripod legs is MACE Type 92 tripod leg1-3 5 [M] (stationary_type_92_hmg_short.def:6-14); one figure for every MG tripod leg; was 3 (body area)
+	; 2026-12-03 owner: "get all the entities done": was ("vol_body_plate_no_obstacle_blast" name(body3) mm(1)), own 1 hidden by the body area (armor setting body above); same volume without the dead figure
 
 	{Texmod "bo4"}
 }

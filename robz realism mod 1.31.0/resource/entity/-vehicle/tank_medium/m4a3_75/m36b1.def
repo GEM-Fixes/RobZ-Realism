@@ -23,19 +23,58 @@
 	("vol_turret_part" name(turret1))
 	("vol_turret_part" name(turret2))
 	("vol_turret_part" name(turret3))
-	("vol_turret_part" name(turret4))
-	("vol_turret_part" name(turret5))
-	("vol_turret_part" name(turret6))
-	("vol_turret_part" name(turret7))
+	; 2026-12-03 (owner: "get all the entities done"): the model m36b1.mdl has no volume turret4, so this line was dead (never read); turned into a comment, was a live line
+	;("vol_turret_part" name(turret4))
+	; 2026-12-03 (owner: "get all the entities done"): the model m36b1.mdl has no volume turret5, so this line was dead (never read); turned into a comment, was a live line
+	;("vol_turret_part" name(turret5))
+	; 2026-12-03 (owner: "get all the entities done"): the model m36b1.mdl has no volume turret6, so this line was dead (never read); turned into a comment, was a live line
+	;("vol_turret_part" name(turret6))
+	; 2026-12-03 (owner: "get all the entities done"): the model m36b1.mdl has no volume turret7, so this line was dead (never read); turned into a comment, was a live line
+	;("vol_turret_part" name(turret7))
 	("vol_turret_part" name(mantlet))
 
-	("armor_medium_advanced" turret(32 32 127 15) body(64 38 38 22) body2(51 38 38 22) body3(51 38 38 22))
-	("armor_engine"  t(40 38 38 22))
+	("armor_medium_advanced" turret(0 0 0 0) body(0 0 0 0) body2(0 0 0 0) body3(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): sides 0, own plates read; was turret(32 32 127 15) body(64 38 38 22) body2(51 38 38 22) body3(51 38 38 22)
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): the model has no own thickness, so each volume gets its plates here
+	;   (eGameEntityArmor.cpp:135). Figures: Gates of Hell m36b1_gmc.ext (M4A3 47 deg hull, real mm); open top 0.1.
+	;   Cast parts = nominal x (0.7866 + 0.0016 x mm), commented. Not run in the game.
+	{volume "body1"	; upper hull, 47 deg
+		{thickness 38.1	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): upper sides, [G] Gates of Hell m36b1_gmc.ext:32 (body2 38.1); was read 38 (body area)
+			{front	63.5}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): glacis 47 deg, [G] Gates of Hell m36b1_gmc.ext:33; was read 64 (body area)
+			{top	19.5}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): hull roof and its sloped edges, [G] Gates of Hell m36b1_gmc.ext:34; was read 22 (body area)
+			{rear	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face against the engine volume; was read 38 (body area)
+			{bottom	9.5}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): sponson floor, [G] Gates of Hell m36b1_gmc.ext:35; was read 22 (body area)
+		}
+	}
+	{volume "body2"	; lower hull with the one-piece cast nose
+		{thickness 38.1	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): lower sides and lower rear, [G] Gates of Hell m36b1_gmc.ext:50 (body7 38.1), :69 (engine1 38.1); was read 38 (body2 area)
+			{front	44.3}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): nose, one slot: upper curve (most of it) with the upright face and the lower curve, cast: nominal 51 mm x 0.8682, [G] Gates of Hell m36b1_gmc.ext:25 (top 51; upright 107.9 at :24 shares the slot); was read 51 (body2 area)
+			{top	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner top; was read 22 (body2 area)
+			{bottom	25.4}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): belly, [G] Gates of Hell m36b1_gmc.ext:27, :53, :71; was read 22 (body2 area)
+		}
+	}
+	{volume "body3"	; slab between lower and upper hull, its top face carries the front slot
+		{thickness 38.1	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): strip of the lower sides and rear, [G] Gates of Hell m36b1_gmc.ext:50 (body7 38.1); was read 38 (body3 area)
+			{front	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): top face (front slot), inner under body1 and the engine volume; was read 51 (body3 area)
+			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face over body2; was read 22 (body3 area)
+		}
+	}
+	{volume "turret1"	; open turret ring, its front slot covers front, sides and rear
+		{thickness 31.7	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret walls, [G] Gates of Hell m36b1_gmc.ext:88-89 (turret1 main part 31.7); was read 32 (turret area)
+			{top	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): open top: anything passes (owner rule for open-topped vehicles); was read 15 (turret area)
+			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret floor face on the hull roof, inner; was read 15 (turret area)
+		}
+	}
+	{volume "turret2" {thickness 31.7}}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): trunnion block behind the gun shield, [G] Gates of Hell m36b1_gmc.ext:95-96 (turret3 31.7); was read 32 / 127 (turret area)
+	{volume "turret3" {thickness 25.4}}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): rear bustle (all its faces carry the rear slot), [G] Gates of Hell m36b1_gmc.ext:92-93 (turret2 rear part 25.4); was read 127 (turret area)
+	("armor_engine"  t(10 38.1 38.1 19.5))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): the engine volume is the outer upper engine bay here: firewall 10, sides and rear 38.1, deck 19.5 (bottom reads the deck figure, real 9.5), [G] Gates of Hell m36b1_gmc.ext:74-78, :69; was t(40 38 38 22)
 	("armor_mantlet" t(76))
-	("shield" args 10)
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): layered mantlet: the gun shield has turret2 (trunnion block) behind it, so it is
+	;   part of the gun as on the built tanks: tag "mantlet_gun" takes it out of the spall and turret hit rows (tank.inc).
+	{volume "mantlet" {tags "-turret mantlet_gun"}}
+	("shield" args 5)	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mud guards, [G] Gates of Hell m4a3_75_late.ext:12-17 (5); was 10
 	("us_5x_sight")
 
-	("shield" args 8)
+	("shield" args 5)	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mud guards, [G] Gates of Hell m4a3_75_late.ext:12-17 (5); was 8 (the later line wins)
 	{extender "shield"
 		{on}
 	}

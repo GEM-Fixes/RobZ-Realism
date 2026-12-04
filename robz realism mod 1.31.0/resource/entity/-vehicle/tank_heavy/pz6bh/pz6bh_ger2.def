@@ -28,7 +28,7 @@
 		{component "body"}
 		{thickness 80
 			{front	150}	;влд
-			{rear	10}	;внутренн€€ стенка мто
+			{rear	0.1}	;внутренн€€ стенка мто	; 2026-12-03 (owner: "get all the entities done, dont stop"): hidden: the class area reads 80 on the rear side of body2 (area wins over the own slot, eGameEntityArmor.cpp:135), so this own value was read by nothing; was rear 10, read value unchanged ; 2026-12-03 (owner 105.1: "fix"): inner face (superstructure rear against the engine deck box body3, covered over its whole area in the model) 0.1 now read; read 80 before (area body2 rear); was a comment (old own 10)
 			{top	40}
 			{bottom	40}
 		}
@@ -37,9 +37,9 @@
 		{tags "body"}
 		{component "body"}
 		{thickness 80
-			{front	0.1}	;внутренн€€ и нижн€€ стенки
+			{front	0.1}	;внутренн€€ и нижн€€ стенки	; 2026-12-03 (owner: "get all the entities done, dont stop"): hidden: the class area reads 100 on the front side of body3 (area wins over the own slot, eGameEntityArmor.cpp:135), so this own value was read by nothing; was front 0.1, read value unchanged ; 2026-12-03 (owner 105.1: "fix"): inner face (engine deck box front against body2, covered over its whole area) 0.1 now read; read 100 before (area body3 front)
 			;	{rear	80}
-			{top	30}	;крышка моторного
+			;{top	30}	;крышка моторного	; 2026-12-03 (owner: "get all the entities done, dont stop"): hidden: the class area reads 40 on the top side of body3 (area wins over the own slot, eGameEntityArmor.cpp:135), so this own value was read by nothing; was top 30, read value unchanged
 			{bottom	40}
 		}
 	}
@@ -48,22 +48,23 @@
 		{component "turret"}
 		{able {holed}}
 		{thickness 80
-			{front	180}
+			;{front	180}	; 2026-12-03 (owner: "get all the entities done, dont stop"): hidden: the class area reads 185 on the front side of turret (area wins over the own slot, eGameEntityArmor.cpp:135), so this own value was read by nothing; was front 180, read value unchanged
 			{rear	80}
 			{top	40}
-			{bottom	25}
+			;{bottom	25}	; 2026-12-03 (owner: "get all the entities done, dont stop"): hidden: the class area reads 40 on the bottom side of turret (area wins over the own slot, eGameEntityArmor.cpp:135), so this own value was read by nothing; was bottom 25, read value unchanged
 			{right	40}	;верхний передний скос
 		}
 	}
 	("vol_turret_hole_only" name(hole_man))
 	{volume "mantlet"
-		{thickness 180
-			;	{front	180}
-			{rear	15}	;орудие дает небольшую броню
-		}
+		; 2026-12-03 (owner: "get all the entities done, dont stop"): hidden: the class area reads front 105.9, top 105.9, left 105.9, right 105.9, rear 105.9, bottom 105.9 on every side of mantlet (area wins over the own slot, eGameEntityArmor.cpp:135), so this own block was read by nothing; was thickness 180, rear 15, read values unchanged
+		;{thickness 180
+		;	;	{front	180}
+		;	{rear	15}	;орудие дает небольшую броню
+		;}
 	}
 	{volume "engine"
-		{thickness 10}
+		;{thickness 10}	; 2026-12-03 (owner: "get all the entities done, dont stop"): hidden: the class area reads front 40, top 40, left 80, right 80, rear 80, bottom 40 on every side (area wins over the own slot, eGameEntityArmor.cpp:135), so this own value was read by nothing; was {thickness 10} on engine, read values unchanged
 	}
 	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): turret_drive, the internal 10 x 10 x 10 box of tank_unarmed.ext:252, falls in the turret area ("turret*")
 	;   and has no own thickness, so with the turret macro side at 0 it would read 0 on left and right;
@@ -75,7 +76,7 @@
 	{volume "turret_drive"	{thickness 0}}	; was 80, front 185, top 40, bottom 40; internal part, owner 2026-11-29: "0 for now store otherwise"
 	; --- end Godny hitbox armor ---
 	; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"): turret side and body1 side and top args 0 so the own {thickness} slots above are used (eGameEntityArmor.cpp:135); turret right = turret front roof 40 [G] tiger2h.ext:82, turret side 80 [G] :80, body1 lower side 80 [G] :44; was turret(185 80 80 40) body_mm(150 80 80 40)
-	("armor_heavy_advanced" turret(185 0 80 40) body_mm(150 0 80 0) body2(150 80 80 40) body3(100 80 80 40))
+	("armor_heavy_advanced" turret(185 0 80 40) body_mm(150 0 80 0) body2(150 80 0 40) body3(0 80 80 40)) ; 2026-12-03 (owner 105.1: "fix"): inner-face fix: area body2 rear 0 and area body3 front 0, so body2 rear and body3 front read their own 0.1 (inner faces, model check E:/arsenal-tmp/wave22/tanks/scripts/inner.js); every outer face reads as before; was body2(150 80 80 40) body3(100 80 80 40)
 ; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"); "Build the cast factor in but comment it": mantlet,
 ;   layered: mantlet 105.9 in front of turret 185 (owner 2026-11-29: "use layered plates");
 ;   cast: nominal 110 mm x 0.9626 (Gates of Hell cast-steel formula at a 75 mm shell: (0.8063 - 0.0197) + 0.0016 x 110, capped at 1; owner 2026-11-29 "As recommended") = 105.9,

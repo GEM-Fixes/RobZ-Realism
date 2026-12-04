@@ -4,10 +4,32 @@
 	(include "/properties/selection/vehicle.inc"  scale(1.2))
 	{props "medium" "-turret" "vision_vehicle_high" "muzzle_maximum"}
 
-	("vol_body_part_lower" name(body1))
-	("vol_body_part_lower" name(body2))
+	; 2026-11-30 armour split (owner: "yes begin doing it"; "Assume goh is right"): own plates per hull part, read because the body area below
+	;   is 0 now (eGameEntityArmor.cpp:135). RobZ body1 = Gates of Hell body1 (hull), RobZ body2 = its body2 + body3 (casemate).
+	;   Was ("vol_body_part_lower" name(body1)) and (... name(body2)): every slot from the body area 80 30 30 22.
+	{volume "body1"	; lower hull
+		{tags "body"}
+		{component "body"}
+		{thickness 30	; 2026-11-30 armour split ("yes begin doing it"): hull sides, [G] Gates of Hell sig33b.ext:17; was 30 (body area)
+			{front	80}	; 2026-11-30 armour split ("yes begin doing it"): upper and lower nose 50 + 30, [G] Gates of Hell sig33b.ext:18; was 80 (area body)
+			{rear	30}	; 2026-11-30 armour split ("yes begin doing it"): hull rear, [G] Gates of Hell sig33b.ext:20; was 30 (area body)
+			{top	25}	; 2026-11-30 armour split ("yes begin doing it"): front deck in front of the casemate, [G] Gates of Hell sig33b.ext:19 (the same slot runs under the casemate and the engine box: listed); was 22 (area body)
+			{bottom	15}	; 2026-11-30 armour split ("yes begin doing it"): belly, [G] Gates of Hell sig33b.ext:21; was 22 (area body)
+		}
+	}
+	{volume "body2"	; casemate
+		{tags "body"}
+		{component "body"}
+		{thickness 50	; 2026-11-30 armour split ("yes begin doing it"): casemate sides, [G] Gates of Hell sig33b.ext:33; was 30 (body area)
+			{front	80}	; 2026-11-30 armour split ("yes begin doing it"): casemate front 50 + 30, [G] Gates of Hell sig33b.ext:34; was 80 (area body)
+			{rear	30}	; 2026-11-30 armour split ("yes begin doing it"): casemate rear, [G] Gates of Hell sig33b.ext:36; was 30 (area body)
+			{top	20}	; 2026-11-30 armour split ("yes begin doing it"): casemate roof, [G] Gates of Hell sig33b.ext:35; was 22 (area body)
+			{bottom	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner face on body1 (not exposed); was 22 (area body)
+		}
+	}
 
-	("armor_spa_heavy" armor(80 30 30 22))
+	; 2026-11-30 armour split (owner: "yes begin doing it"; "Assume goh is right"): body area 0, own plates above. Was armor(80 30 30 22).
+	("armor_spa_heavy" armor(0 0 0 0))	; was armor(80 30 30 22)
 	("armor_mantlet" t(30))
 	("armor_engine"  t(10 30 30 12))
 	("shield" args 10)

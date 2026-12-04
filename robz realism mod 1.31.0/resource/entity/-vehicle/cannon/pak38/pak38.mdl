@@ -328,3 +328,37 @@
 		0	0	0.809349
 	}
 }
+; 2026-12-03 armour split (owner 88.1 "two"): rear 4 mm plate behind the centre of shield (turret.vol), 25 mm gap; was: no volume
+{Volume "shieldb"
+	{Box 0.12 13.73 13.698921}
+	{Bone "turret"}
+	{Matrix34
+		0.869266	0	0.494345
+		0	1	0
+		-0.494345	0	0.869266
+		4.551351	0.001092	1.005667
+	}
+}
+; 2026-12-03 armour split (owner 88.1 "two"): rear 4 mm plate behind the local +x wing of shield (turret.vol), 25 mm gap, wing approximated by a rectangle; was: no volume
+{Volume "shieldbl"
+	{Box 0.12 6.573519 12.351096}
+	{Bone "turret"}
+	{Matrix34
+		0.582771	0.741984	0.331418
+		-0.644981	0.670417	-0.366797
+		-0.494345	0	0.869266
+		2.239434	8.654081	0.511097
+	}
+}
+; 2026-12-03 armour split (owner 88.1 "two"): rear 4 mm plate behind the local -x wing of shield (turret.vol), 25 mm gap, wing approximated by a rectangle; was: no volume
+{Volume "shieldbr"
+	{Box 0.12 6.573519 12.351096}
+	{Bone "turret"}
+	{Matrix34
+		0.582771	-0.741984	0.331418
+		-0.644981	-0.670417	-0.366797
+		0.494345	0	-0.869266
+		2.239434	-8.651897	0.511097
+	}
+}
+; 2026-12-03 (owner on the Pak 38 / Pak 40 lower apron: "single"): rear apron plate removed, the lower apron is one 4 mm plate again (volume shield1, 4); was: Volume "shield1b" {Box 0.12 22.6 8} on bone body, a second 4 mm plate 25 mm behind shield1 (added earlier today, owner 88.1 "two")

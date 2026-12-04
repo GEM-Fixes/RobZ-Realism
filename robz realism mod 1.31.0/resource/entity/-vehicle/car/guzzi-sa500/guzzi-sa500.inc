@@ -2,6 +2,8 @@
 (include "/properties/moto.ext")
 ; 2026-11-30 owner: "59.1 b": wheels (moto.ext area wheel*) 5 -> 2 mm, tyre and spoked rim [I]; same rule as car wheels
 {armor {setting "wheel" {thickness 2}}}
+; 2026-12-03 armour split ("bmw numbers"): area body (moto.ext setting "body", volumes body* engine*) 1 -> 1.5, as the BMW motorcycles: [G] Gates of Hell moto.ext:101 body(1.5) engine(1.5) (bmw_r71, m72); was 1 (vanilla moto.ext:160)
+{armor {setting "body" {thickness 1.5}}}
 (include "/properties/selection/vehicle.inc"  scale(0.7))
 {props "explosion_throw_crew" "turn_over" "vision_vehicle_minimum"}
 {able "emit_on_attack"}

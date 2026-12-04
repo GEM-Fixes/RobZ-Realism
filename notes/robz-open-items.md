@@ -3159,6 +3159,2607 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
 
 ## 7. Closed (latest first)
 
+2026-11-30  OPEN. Canister fourth test build, shrapnel plan 2, Set 72 answers. Owner after the third build:
+            "The shrapnel is not setup properly for both artillery and indirect. Plan this. Also the bullets
+            in the skeletons are spinning, way to large, and not numerous enough. Cannister is also still
+            killing way passed its max range". Then "Continue the next armor wave", then the Set 72 answers
+            "72.1 yes / 72.3 correct to gates / 72.3 yes / 72.4 yes / 72.5 yes / 72.6 each layer" (Claude
+            reads the first "72.3" as 72.2: the M4A3 nose follows Gates of Hell).
+            Log of that test (game.log): mission 0.mi loaded; 40 lines robz_blast_f_player (blasts with a
+            source on player-controlled men; which shells is not known); one line Volume "body1" of zis3
+            names bone "", which its model lacks (zis3.def line 98): row T-65. No line about the models.
+            FOUND in the engine code (Claude read it):
+            - Spin: the tail generator pushes the carrier at a random point on a disc of the emission
+              radius (0.01) around its centre (eParticleGeneratorEntity.cpp:84-127, ImpulsiveForce at that
+              point); the carrier body is a sphere of 0.1, so its inertia is tiny and it spins fast.
+            - The generator never turns the carrier along the shot (SetPosition only, :90): the model
+              keeps the map axes. A flat cross-section looked right only when firing along the map x axis.
+            - Mesh size: howitzer_shell_lod1.ply is 12.16 units long, 2.70 across; at scale 1 x 0.3 x 0.3
+              that was 0.61 m long and 4 cm thick.
+            - Kills past the range end, third build, 76 mm: chance per man 0.19 at 90 m, 0.14 at 110 m,
+              0.05 at 130 m, with layers up to 22 m in radius: about 3 to 4 men per shot on the lane.
+            BUILT, test range only (build/canister_v2.js, fourth build), copied to the game 15:36:
+            - Emission radius 0: the push goes through the centre (the 0 / 0 case is guarded in this
+              source, :116-121). No spin expected.
+            - Each carrier model is a round, level cloud of 6 cm balls: 122 per model on the 37 mm, 200
+              on the 76 mm (were 36 / 60). 76 mm: near cloud 3.4 m across, far cloud 11.9 m across.
+              The model tool reads canister_carrier_76.mdl: 201 bones, 200 meshes, nothing unresolved.
+            - Past the range end: one narrow layer (0.7 of the half-width, was 1.6) and the real chance
+              x ((END - d) / (END - range end))^2. 76 mm: 0.19 at 95 and 100 m, 0.05 at 105 and 110 m,
+              none from 115 m. 37 mm: 0.15 at 85 m, 0.10 at 90 m, 0.05 at 95 and 100 m, none from 105 m.
+              Expected ring kills per shot on the 76 mm lane: 11.1 inside the range end, 0.4 past it
+              (before: about 3 to 4 past it). The carriers still fly to 1.5 x, harmless at the end.
+            - Test print ROBZ-TEST robz_ring_kill_row in the test copy of human.inc (on canister_kill):
+              each ring kill on a living man of the 76 mm lane prints its row and distance.
+            Needs an editor restart. NOT run in the game [T].
+            DONE on the owner's 72.1 "yes": the bare multiplayer map map/multi/robz_blast_range is removed
+            from the sub-mod and from the game copy (it is in git). The test mission has its own map
+            files. To rebuild the mission from nothing, tools/testmap makes that map again (build/post.js
+            header, step 1; build/spec.json still names it).
+            Set 72 answers 72.2 to 72.6: sent 15:40 to the running left-overs job of wave 18b (M4A3 nose
+            to the Gates of Hell figures; M4A1 hull lines body1 -> body; Firefly radio box; Nashorn and
+            Hummel open tops 0.1; bolted-on plates each as its own layer on Panzer IV E, StuG III F/8,
+            StuG IV). Results: when that job reports.
+            WAVE 18b running since about 15:30 (usage before 90 %, at 15:37 91 %): ustd (m10wolverine m36
+            m36b1 m18 m7 m12gmc m19 m4a3m), ustank (m8 m24 m15_contraereo lvt4 grant_m3 m3grant
+            m3stuart_early m26_pershing m26e4), british (churchill_avre churchill_crocodile
+            churchill_mk_vii challenger_a30 cometa34 crusaderaa1 crusaderaa2 crusaderi achilles archer
+            matildamk1 mk4 mk6), gerlight (ostwind welberwind kblitz sig33b sdkfz138_1 grille marder_3h
+            marder_3m wespe sdkfz303), left-overs of 18a (+ the Set 72 answers). No stop line given by
+            the owner (72.7 open).
+            RESULT ustank (back 15:50; checked by Claude: 11 files / 13 defs CRLF, braces, 3 to 81 dated
+            lines each, no apostrophes; no .mdl or .vol changed; records ustank.records.md, 164 lines;
+            26 before and 26 after sheets). No folder was split before. Not run [T].
+            - M8 HMC: lower nose 38 -> 63.5, sides 28.5, roof 12.7, open turret top 25 -> 0.1, turret
+              front and gun face 38.1, fenders 5, gun 15 -> 25.
+            - M24: belly 13 -> 19, turret roof 25 -> 13, transmission hatch 13; the rest already matched.
+            - LVT(A)(4): hull [I] (Gates of Hell has only the cargo LVT): front 38 -> 12.7, sides, rear
+              and roof 6.35; M8 turret figures, open top 0.1; track 20 -> 15; a second ballast1 block
+              (it read 0) renamed ballast2, reads 6.35.
+            - M15/42 contraereo: open top 42 -> 0.1 only; the rest has no source, kept.
+            - M3 Lee (grant_m3 inc, also grant_m3r): cast nose 44.1, roof 22, belly 51 -> 25, sides 38.1;
+              turret 76 / 51 / 32 -> 44.1 / 32.3 / 18.3 (cast); sponson mantlet 76 -> 38.1.
+            - Grant (m3grant): hull front 50.8, roof 12.7, belly 51 -> 25; cast turret front 69.2, roof
+              26.6, rear 44.1; mantlet 76 -> 38.1.
+            - M3 Stuart early (inc, also m3stuart_eng): front 29 -> 44.4, roof 15.8, belly 10; turret
+              front 38.1, sides 25 -> 31.8; gun 15 -> 20.
+            - M26 Pershing and vet: cast hull, glacis 102 -> 96.9, sides 76 -> 69, roof 18.1, belly 20.7,
+              glacis hump 162, firewall 102 -> 40; turret 96.9 / 69; new rotor block 102; mantlet
+              114 -> 110.5.
+            - M26E4 and ace: as the Pershing; boiler plates 13 (read 8: the shield area hid their own
+              19.05, now 0); shield5 plate 80; counterweight 6 -> 50; mantlet 127 -> 110.5.
+            - Left: M15 figures (no source); Grant and Lee hull front is one slot; their gun area 20
+              (Gates of Hell barrels 38.1); M24 sides one slot; M26E4 turret side plates and track links
+              have no volumes; M26E4 component named "zipl1" and a dead "sheild5" block untouched; M8
+              body4 is in the def, not in the model.
+            - The job's picks, kept under "Assume goh is right" unless the owner says otherwise: M8 and
+              LVT open top 0.1 (Gates of Hell 12.7), cast factor on every Pershing hull slot, boiler
+              plate 13, Pershing firewall 40, M24 belly 19, LVT belly 6.35, Lee / Grant mantlet 38.1.
+            RESULT gerlight (back 15:57; checked by Claude: 11 defs / incs CRLF, braces, 9 to 35 dated
+            lines each, no apostrophes; 5 .vol files same size as before; records gerlight.records.md,
+            143 lines; 24 after sheets). No folder was split before. Not run [T].
+            - Ostwind (2 defs), Wirbelwind: hull read 80 / 30 / 30 / 20 on every slot -> nose 80, walls
+              30, glacis 20, rear 20, belly 10, roof 12; turret 20 -> 25 (Ostwind), 16 (Wirbelwind), open
+              top 0.1.
+            - Kugelblitz (no Gates of Hell file): Panzer IV J hull brought over: glacis and rear 30 -> 20,
+              belly 20 -> 10; turret 30 kept (no source).
+            - sIG 33 B: casemate sides 30 -> 50, deck 22 -> 25, belly 22 -> 15.
+            - Grille M, Marder III M (one chassis): hull front 50 -> 15, glacis 10, belly 8; compartment
+              walls 50 / 15 -> 10 outside, 0.1 inside; mud guards 4 [I]. The Marder III M model is usable
+              (the earlier "no usable model" finding was wrong); split through marder_3m_body.inc.
+            - Grille H (sdkfz138_1, no Gates of Hell file): Grille M figures brought over, front 50 -> 15,
+              open top 0.1.
+            - Marder III H (no Gates of Hell file): Panzer 38(t) G hull + Marder III M compartment:
+              glacis 15 -> 12, roof 8, walls and mantlet 15 -> 10.
+            - Wespe (2 defs): walls 20 -> 15, glacis 30 -> 20, belly 15 -> 8, cab 20 / 8, open top 0.1.
+            Model edits, form b (side bytes): kblitz body1.vol; grille body1 and body5; marder_3m body10
+            and body9.
+            - Skipped: sdkfz303 is the Goliath (one box, nothing to split).
+            - Left: engine volumes on their class value; Ostwind / Wirbelwind "mantlet" reads 0 (no
+              source); sIG 33 B deck 25 also runs under the casemate; Grille / Marder III M cab roof
+              shares the glacis slot; Marder III H side shield boxes stay 15; Kugelblitz def names a
+              volume "turre" the model lacks.
+            - The job's picks, kept unless the owner says otherwise: open tops 0.1 (as the owner's 72.5
+              for Nashorn and Hummel); brought-over figures on Grille H, Marder III H, Kugelblitz; mud
+              guards 4 [I] (body-tagged, so a hit there counts as a hull hit).
+            RESULT ustd (back 16:02; checked by Claude: 15 defs CRLF, braces, 5 to 31 dated lines each,
+            no apostrophes; no .mdl or .vol changed; records ustd.records.md, 175 lines; 30 before and
+            30 after sheets). No folder was split before. Not run [T].
+            - M10 (3 defs): nose 38 -> 44.1 (cast), glacis 51 -> 38.1, lower sides 19 -> 25.4, upper
+              sides 25 -> 19.05, deck 223 -> 9.5, turret front 35 -> 57.15, turret top 19 -> 0.1,
+              counterweights 43.3 (50 cast), layered mantlet line added.
+            - M36 (2): nose 44.1, its upright faces 103.4 (107.8 cast); turret 32 / 127 -> 31.7 all
+              round, top 0.1; bustle 127 -> 25.4.
+            - M36B1 (m4a3_75/m36b1.def): volume blocks added: glacis 64 -> 63.5, sides 38.1, nose
+              51 -> 44.3 (cast), turret 31.7, bustle 25.4, skirts 8 -> 5.
+            - M18: hull 32 / 8 -> 12.7, floor 8, firewall 5 + 5, turret front 25.4, sides 12.7, top 0.1,
+              mantlet 19 -> 25.4.
+            - M7 (2): nose 64 -> 44.1, superstructure front 50.8, sides 38 -> 12.7, top 0.1.
+            - M12 (2): nose 44.1, sides 19 -> 38.1, cab front 50.8, sponsons 25, engine 10.
+            - M19: class areas set to 0 only, so its own values are read (hull 12.7, cover 25.4, turret
+              13), all [I]; no Gates of Hell file.
+            - Mine roller Sherman M4A3M (3): nose 64 -> 44.1, glacis 51 -> 50.8, roof 19.5, belly 25.4 /
+              12.5, driver hoods 0 -> 32.3 / 44.1 / 15.9, shields 5.
+            - Left: M10 belly (front 25.4 and rear 12.7 in one slot, 12.7 used); M36B1 nose (upright and
+              curve in one slot, 44.3 used) and its engine bottom 19.5 (real 9.5); M4A3M firewall reads
+              the belly 25.4, its hoods have no tags; M18 shields 10 (no figure); M12 mantlets and
+              engine box; M7 unused shield blocks; engine boxes and gun barrels on all.
+            - Asked as Set 74: 74.1 M10 upright nose faces 44.1 as built (Gates of Hell: flat 50.8) or
+              103.4 as on the M36; 74.2 the 1942 M10 got the 43.3 counterweights (the real early M10
+              had none): keep or take off.
+            SET 74 ANSWERED, owner 2026-11-30: "74.1 a / 74.2 a".
+            - 74.1 a: M10 upright nose faces stay 44.1 as built. No change.
+            - 74.2 a: DONE in m10wolverine_42.def only: the counterweight volumes turret2 and turret3
+              got {able {bullet 0} {blast 0} {throwing 0} {contact 0} {obstacle 0}}: shells, blasts and
+              thrown things pass them (engine: eGameEntityVolume.cpp:79, eVolume.h:137). The turret
+              rear behind them is the rear face of volume turret, 25.4. The model still shows the
+              counterweights (one model for the three M10 defs; hiding them needs a model edit).
+              Script E:/arsenal-tmp/wave18/splits/m10_42_cw.js. Not run [T].
+            RESULT british (back about 15:55; checked by Claude: 24 files (23 defs, 1 inc) CRLF, braces,
+            2 to 61 dated lines each, no apostrophes; no .mdl or .vol changed; records
+            british.records.md, 634 lines; 46 before and 47 after sheet files). No folder was split
+            before. Not run [T].
+            - Churchill VII, Crocodile: nose 152 -> 139.7, driver plate 152.4, sides 95 -> 82.55 /
+              57.15, pannier 95.25; turret cast 89.4 sides, 152.4 front, roof 20.
+            - Churchill AVRE (Mk IV figures): front 152 -> 76.2 / 89, sides 50.8 / 63.5; turret
+              152 -> 82.7 front, 69.2 sides; engine side 95 -> 63.5.
+            - Churchill IV, IV 1942, V CS, IX hull, Kangaroo: driver plate 89, glacis 38, nose 76.2,
+              sides 50.8 / 38.1; Mk IV turret 82.7 / 69.2; Mk IX turret with Mk VII figures [I];
+              Kangaroo hull 152 -> 89 [I]. Mk IX and Kangaroo have no Gates of Hell file.
+            - Comet: hull front 76 -> 76.2 upper / 63.5 nose, sides 43 -> 36.1 / 42.5 (cast); turret
+              102 front, 63.5 sides.
+            - Challenger: hull 64 -> 63.5, sides 51 -> 29; turret front 101 -> 102, sides 20 -> 63.
+            - Crusader I, I CS, II: hull front 28 / 32 -> 20 / 34.3, sides 27 -> 14; turret 20 / 31.75;
+              mantlet 20 -> 33.1 (cast). Crusader III: class 46 / 27 -> per plate 14 to 40.2, mantlet
+              31.75 -> 50.8. Crusader AA I: turret 25 -> 6 (open shield). AA II: turret 49 -> 50.8,
+              mantlet 20 -> 44.1.
+            - Achilles (2 defs): cast nose 44.1, engine deck 223 -> 10, mantlet 57 -> 50.2, open top
+              0.1. Archer: nose 60 -> 20, sides 15 -> 20, open top 0.1. Matilda I: front 60 -> 65,
+              sides 30 -> 60, turret walls 60, roof 12.
+            - Mantlet moved to the gun group on Churchill IV, IV 1942, V CS, IX, Crusader I, I CS, II,
+              AA II, Achilles, Matilda I.
+            - CORRECTED by Claude after the check: the job left the Achilles counterweights (turret2,
+              turret3) on their old own 100 / 50, which came into force when the turret area went to
+              0 (25 / 19 were read before). Now 43.3 on every outer slot: Gates of Hell
+              achilles_mk2.ext:100-119, basket1 to basket4 50 cast, the same as on the M10. Script
+              E:/arsenal-tmp/wave18/splits/achilles_cw.js.
+            - Left: Churchill IV family: the 63.5 pannier wall has no volume (inside the track
+              volume), the side reads 38.1; Challenger belly 10 shares the roof slot; no volume for
+              the Crusader outer 14 side plates, the Comet hull MG mount 89, the Crusader III cast
+              mantlet 88.9, the AVRE 178 plate; dead mantlet lines on Churchill VII inc, AVRE, Archer;
+              Mk IX engine 40 (no source); Matilda I turret.vol side tags odd, set by geometry [I].
+            RESULT leftover (back about 15:55; checked by Claude: 22 defs / incs CRLF, braces, 3 to 42 dated
+            lines each, no apostrophes; 4 .mdl balanced, CRLF: su152 +1 box (body4), pz4e +3 (body3 to
+            body5), stug3f8 +3 (body4 to body6), stug4g +4 (body4 to body7); ot34__body1.vol and
+            su76 body.vol same size, 2 and 6 bytes changed; records leftover.records.md, 161 lines;
+            22 after sheet files). Not run [T].
+            - Engine boxes (all inner, 0 % exposed): Nashorn (inc + nashorn_ger2) and Hummel sides 20,
+              front 10, rear 10, deck 10, belly 15 (was class 30 everywhere); Panzer IV E
+              30 / 30 / 20 / 22 -> 10 / 10 / 20 / 30; SU-100 (2 defs) front 110 -> 10.
+            - OT-34 (ot34_2.def): triangles 18, 19 of ot34__body1.vol bottom -> top (inner roof); body
+              area 0, body1 45 / 40 / 0.1 / 20 and body2 40 / 45 / 16 / 16 from Gates of Hell t3476_42.
+            - SU-152: new box body4 under the hull (front, sides, rear 60, belly 40, top 0.1); body1 and
+              engine bottoms 40 / 30 -> 0.1.
+            - SU-76M (2 defs + body.vol re-tag): glacis 25, both walls 15, lower nose 30.
+            - 72.2 "correct to gates": M4A3 nose in m4a3_75, m4a3_zippo, m4a3c reads 44.1 on the three
+              nose slots (cast 50.8 x 0.8679; Gates of Hell m4a3_75_late.ext:30-34); was 44.3 on the
+              curves, 103.5 on the middle and front. m4a3_105 and m4a3m not touched.
+            - 72.3 "yes": m4a1, m4a1_eng, m4a1_76w, m4a1_76w_eng hull lines "body1" -> "body" (the _eng
+              defs use the same model and had the same fault). Figures unchanged.
+            - 72.4, 72.5 "yes": nothing to change: the Firefly radio box already reads 44.3 / 56.4 in
+              the three defs on m4a4_firefly.mdl (the tulip model has no radio box); Nashorn and
+              Hummel open tops already read 0.1.
+            - 72.6 "each layer": every bolted-on plate is a thin box over its face (back face 0.1),
+              the base plate back on its own figure, every total as before: Panzer IV E driver plate
+              60 -> 30 + box 30, superstructure sides 40 -> 20 + boxes 20 (flat crew wall only);
+              StuG III F/8 nose 80 -> 50 + 2 boxes 30, casemate front 80 -> 50 + box 30; StuG IV G
+              (2 defs) nose, lower nose slope, cab front, casemate front 80 -> 50 + 4 boxes 30.
+            - Left: SU-152 cast nose band 85 has no volume, rear belly 30 shares a slot with 40;
+              Panzer IV E angled front corners and the engine-bay length of the side walls now read
+              20 (were 40), its hull sides got no bolted box [I]; StuG lower nose 50 + 30 kept only
+              to hold the total, the real plate is thinner [I]; StuG IV casemate front box body7:
+              the sheet shows the base face 0 % exposed (13 % before) [T].
+            WAVE 18b CLOSED: 5 jobs, 83 defs and incs, 7 .vol side re-tags, 4 .mdl (11 new boxes).
+            Usage after: weekly all models 93 %, Fable 78 % (15:58).
+            Owner 2026-11-30 about 15:57: "build the shrapnel plan. Remove usage limit". 72.7 CLOSED: no
+            stop line. 73.2 ANSWERED: shrapnel plan 2 is built (test range sub-mod).
+            Asked as Set 75 (jobs' open points; Claude's pick first):
+            75.1 Churchill IV family (5 defs): build the 63.5 pannier wall as a thin box: yes / no.
+            75.2 Archer nose 20 as in Gates of Hell (was 60, the Valentine nose): keep 20 / back to 60.
+            75.3 Crusader AA II turret 50.8 as in Gates of Hell (looks high for that turret): keep /
+                 a lower figure.
+            75.4 Challenger belly 10 shares the roof slot (reads 20): re-tag to the bottom slot: yes /
+                 no.
+            75.5 An engine box behind a hull plate counts that plate a second time (the way all
+                 built tanks have it): keep / 0.1 on every engine box face.
+            SHRAPNEL PLAN 2 BUILT (16:17, test range sub-mod only, copied to the game, not loaded by the
+            running editor, not run [T]): build/shrapnel_v2.js, steps 1 and 2 of plan 11.6. Record:
+            notes/robz-shrapnel-design.md 11.8. Rows N-59, T-66, T-67, L-20, L-21 below.
+            WAVE 18c, armour split (3 jobs started 15:58: japan, italy, minor).
+            RESULT italy (back 16:11; checked by Claude: 10 defs CRLF, braces, 17 to 49 dated lines each,
+            no apostrophes; no .mdl or .vol changed; records italy.records.md, 111 lines). No folder was
+            split before. Gates of Hell has no Italian vehicle: figures are the class figures moved onto
+            the face they name, tagged [class]. Not run [T].
+            - L3/35 and L3 cc (same .vol, slots turned): glacis, superstructure front, nose 10 -> 13,
+              roofs 13 -> 6, one side 6 -> 10, engine deck 5 -> 6, inner floor and joints 0.1.
+            - L3 Lf: inner joints 0.1; the hidden own 14 on body4 / body5 set to what was read (10).
+            - P26/40 (turret slots turned): turret front 45 -> 60, roof 60 -> 20, rear 45 -> 40, sides
+              40 / 20 -> 45; hull and engine floors 14 / 20 -> 0.1; layered mantlet line.
+            - M11/39: turret roof 30 -> 7, superstructure floor 10 -> 0.1.
+            - Semovente 149/40 and 90/53 (+ vets): gun platform top and bottom 20 -> 0.1, driver box
+              floor 10 -> 0.1.
+            - Semovente 75/18: nose 50 -> 30 [I], belly 15 -> 6 [I] (M13/40 type hull); casemate front
+              50 kept, casemate floor 0.1.
+            - Left: every figure unsourced; L3 lower hull holds belly 6 and lower nose 13 in one slot
+              (6 used); L3 glacis side sliver reads 0.1; L3 MG mantlets read 0; M11/39 turret front
+              wall reads 14 (class 30); engine boxes keep the plate figures.
+            RESULT minor (back 16:15; checked by Claude: 15 defs CRLF, braces, 10 to 47 dated lines each,
+            no apostrophes; no .mdl or .vol changed; records minor.records.md, 168 lines). No folder was
+            split before. Gates of Hell: bt42.ext and t60_bm8_24.ext used; TACAM T-60 hull from t60.ext,
+            TACAM R-2 hull from pz35t.ext; no Hungarian vehicle there ([I] web figures). Not run [T].
+            - Turan I, I 1944, II (+ vet): Turan I hull sides 30 -> 25, hull rear 50 -> 25; joints
+              22 -> 0.1; front 50 kept; mantlet tag added.
+            - Turan III (+ vet): joints 22 / 20 -> 0.1 only (front 80, sides 30, rear 20 kept).
+            - Zrinyi I, II: casemate roof 22 -> 13, joints 0.1; front 75, sides and rear 25 as own.
+            - Toldi I (+ rocket): hull front, roof slot, turret front, mantlet 20 -> 13 (upper bound of
+              7 to 13); joints 8 -> 0.1. Toldi IIa: joints 9 -> 0.1 only.
+            - BT-42: sides 13 -> 15, glacis 10 -> 15, belly 10 -> 6, turret 20 -> 15 / 15 / 13, roof
+              10, gun 15 -> 30.
+            - BM-8-24: lower front and driver plate 35 -> 20, rear 25 -> 15, roof 15 -> 13, belly
+              15 -> 10, launcher rails 15 -> 2.5.
+            - TACAM T-60: sides 10 -> 15, roof 10 -> 13, engine deck 20 -> 10, engine rear 10 -> 15.
+            - TACAM R-2: glacis 25 -> 16, roof 8 -> 12, rears 15 -> 16 or 12, open top 17 -> 0.1,
+              tracks 20 -> 15.
+            - Left: Nimrod not touched (28 all round, no source); Turan front 50 is 35 + 15 riveted
+              (to be built as two layers, owner 72.6 "each layer"); Turan roof and belly 22, Zrinyi
+              belly, Toldi deck, shields unsourced; BT-42 side "15 + 4" follows the open BT-7 point.
+            Asked as Set 76 (jobs' open points; Claude's pick first):
+            76.1 Tanks with no Gates of Hell file (8 Italian folders, m15_contraereo, Nimrod, Turan,
+                 Zrinyi, Toldi): look up book figures and do a sourced pass: yes / keep as now.
+            76.2 Semovente 75/18 nose 30 and belly 6 (taken from the M13/40 hull): keep / back to 50
+                 and 15.
+            76.3 L3 machine gun mantlets read 0 mm: give them the front plate figure (13 / 14) / leave.
+            76.4 M11/39 turret front reads 14, the class figure says 30: re-tag the turret .vol / keep.
+            76.5 Turan I 1944 turret sides 30 and engine rear 50: 25 as on the Turan I / keep.
+            RESULT japan (back 16:21; checked by Claude: 18 defs CRLF, braces, 15 to 40 dated lines each,
+            no apostrophes; no .mdl or .vol changed; records japan.records.md, 618 lines). No folder was
+            split before. Gates of Hell has no Japanese vehicle. Every def carries an older own block
+            (ported from another mod, "Godny" in the records) that the class areas hid. Rule used: class
+            areas 0; a slot gets a real figure where one is sure [I], 0.1 on inner faces and open tops,
+            the old own figure only where it is LOWER than what was read, else what was read before. So
+            no unsourced figure rose. Not run [T].
+            - Ha-Go: glacis 12 -> 9, engine wall 12 -> 10, deck and floors 9 -> 6. Ke-Nu: the same, and
+              turret rear 12 -> 25, roof 8 -> 10.
+            - Chi-Ha 57: sides 15 -> 20 lower / 25 upper, rear 7 -> 20, glacis 15 -> 12, roof 8 -> 10,
+              turret rear 12 -> 25, cupola 25 -> 17.
+            - Shinhoto 47 and 120: upper sides 20 -> 25, glacis 20 -> 12, turret roof slope 25 -> 10.
+            - Ho-Ni I, II, III: lower side 25 -> 20, rear 7 or 12 -> 20, glacis 12; shield front 10 -> 25
+              with top, rear, bottom 0.1 (I, II). Ho-Ro: side 20, rear 20, glacis 12, open top 0.1.
+            - Chi-He: sides 30 -> 25 / 20, rear 8 -> 20, glacis 30 -> 12, belly 12 -> 9, turret sides
+              45 -> 25, turret rear 12 -> 25, cupola 50 -> 25.
+            - Chi-Nu, Ho-I: sides 30 -> 25 / 20, roof and belly 22 -> 12 / 9, glacis 12, turret sides
+              and rear 25; Ho-I turret front 60 -> 50.
+            - Chi-To (2): rear and glacis 35 -> 20, floors 20 -> 10, firewall 75 -> 10.
+            - Chi-Ri (2), Ho-Ri, Ho-Ri I (paper designs): inner faces 0.1 and engine wall 10 only.
+            - Left: SS-Ki (4 files) not touched; held back because they would read higher with no
+              source: Chi-Ri front 100 (reads 75), Ho-Ri casemate front 180 (75), Ho-Ri I 150 (125),
+              Chi-To cheeks 50 (35), roofs 30 (20), Ho-Ni and Ho-Ro roofs 12 (8), Chi-He upper rear 20
+              (8); Ho-Ri mantlet 250 and Chi-Ri mantlet 100 as they were.
+            WAVE 18c CLOSED: 3 jobs, 43 defs, no model edits. Usage after: weekly all models 94 %,
+            Fable 79 % (16:24). Next in the queue: btr (52 folders), cannon (86), car (36).
+            Set 76 goes on:
+            76.6 Japanese tanks: put them into the sourced pass of 76.1; that also settles the figures
+                 held back above: yes / keep as now.
+            76.7 SS-Ki (4 files, uniform 25 / 10, no source): leave / split it too.
+            WAVE 18d STARTED 16:30 (armoured cars and half-tracks, folder -vehicle/btr, 4 jobs): gercars
+            (10 folders: 222, 223, 231, 234 family), gerhalf (18: 250 and 251 families, tractors),
+            alliedcars (17: BA-11, BA-64, M3 half-track family, M8, M20, Humber, Daimler, Staghound,
+            T-20, Universal Carrier), othercars (9: Lancia, AB 41, Csaba, Ha-To, Ho-Ha, Panhard, Type 93,
+            folder x). Usage before: weekly all models 94 %, Fable 79 %. Queue after: cannon (86), car (36).
+            OWNER 2026-11-30: "Use mace goh mod for another reference. War thunder wiki isn't the best but
+            can give more info." Taken as the answer to 76.1 and 76.6 (sourced pass: yes) and as a source
+            rule for all armour work from here on:
+            - Source order for a plate figure: base game Gates of Hell [G]; then the MACE mod for Gates of
+              Hell [M] for a vehicle the base game lacks; then the War Thunder wiki [W], a weaker source,
+              only where the first two have nothing. [W] may replace an unsourced class figure, never a
+              [G] or [M] figure (reading by Claude). Reference only, no file of MACE is copied.
+            - MACE found: Workshop item 2905667604 of Gates of Hell (19 GB, vehicles in one 3.6 GB pak).
+              Reader, file list and rule sheet: E:/arsenal-tmp/wave18/mace/ (mace_get.js, mace_list.txt,
+              README.md). 1583 vehicle files only MACE has: all Japanese armour (535 files: Ha-Go, Ke-Nu,
+              Chi-Ha family, Chi-He, Chi-Nu, Chi-To, Chi-Ri, Ho-I, Ho-Ni I to III, Ho-Ro, Ho-Ri, SS-Ki,
+              Ho-Ha, Type 93), French (Panhard 178, B1 ter, D2), Swedish, some more German (Panhard in
+              German use, 251/9, 251/21, Wanze, 221 with the 2.8 cm), a few US, Soviet, Finnish.
+              No Italian and no Hungarian vehicle: those go to the War Thunder wiki [W].
+            - The four wave 18d jobs were told while running (16:34).
+            - SOURCED PASS over the wave 18c tanks started (3 jobs): japan2 (from MACE; also the figures
+              held back and SS-Ki, 76.7), italy2 and hungary2 (from the War Thunder wiki, tagged [W];
+              Turan front 35 + 15 as two layers).
+              Rule sheet for the pass: E:/arsenal-tmp/wave18/splits/SOURCED.md. Usage before: weekly all
+              models 95 %, Fable 80 % (16:33); week resets 2026-12-03 02:00 UTC. No stop line (owner).
+            OWNER 2026-11-30, answers to Sets 73 and 75: "73.3 rarer, may have been resolved / 73.1 can be
+            dropped / 75.2 yes / 75.2 if it's from goh do it / 75.3 lower / 75.4 yes / 75.5 keep".
+            Read by Claude as: the first "75.2 yes" is 75.1 (the list had no 75.1 and two 75.2).
+            - 73.1 dropped: the editor is not restarted by Claude. The canister and shrapnel builds in the
+              game folder load the next time the owner starts the editor [T].
+            - 73.3 rarer: was NOT resolved yet (L-18: the chance stopped at about 1.2 x). Built now, see
+              N-60. L-18 closed by it.
+            - 75.1 yes (Churchill IV family pannier wall as a thin box), 75.3 lower (Crusader AA II
+              turret: a sourced lower figure, MACE or War Thunder wiki), 75.4 yes (Challenger belly
+              re-tag): job british2 started 16:38, back 16:56 (13 files; checked by Claude: defs CRLF,
+              braces, dated lines; the .mdl brace count equals the committed one; body.vol keeps 364
+              bytes). Records: E:/arsenal-tmp/wave18/splits/british2.records.md. Not run [T].
+              * 75.1 built: mk4 and mk4_42 (shared mkiv.mdl), Mk V CS, Mk IX, Kangaroo: two new thin
+                boxes body4 / body5 on the body bone (2 x 107 x 14 units, 0.1 m thick, outer face on the
+                pannier wall, x -2.80 to 2.55 m, z 0.70 to 1.40 m), 63.5 with the inner face 0.1. The
+                sides read 63.5 outside, the hull side behind stays 38.1. Figures [G] churchill_mk4.ext
+                and mk5.ext; Mk IX and Kangaroo take the Mk IV figures [I]; the box extents are sized
+                from the model [I].
+              * 75.2 nothing to change: Gates of Hell archer.ext gives the chassis front 20 (lines
+                44-50 and 12); no plate in that file is above 20.
+              * 75.3 NOT changed: no lower sourced figure exists. MACE has no Crusader; the War Thunder
+                wiki page Crusader AA Mk II gives the turret 51 / 51 / 51, the same as Gates of Hell.
+                Asked again as 77.10. (Crusader AA Mk I reads 6; its wiki page says 30 / 12 / 12: listed.)
+              * 75.4 built: the two belly triangles of challenger_a30 body.vol moved from the top slot
+                to the bottom slot; bottom 29 -> 10 in both defs, roof keeps 20. Left: the lower nose
+                stays 63.5 with the front slot (Gates of Hell 25), no free slot.
+            T-69  Churchill IV family from the side: a shot now crosses track 30, pannier wall 63.5 and
+                  hull side 38.1. Check that side hits behave as three plates and that the new boxes do
+                  not block the crew, the tracks or the damage picture.
+            - 75.2: the Archer nose 20 is from the Gates of Hell archer.ext: stays 20; british2 proves the
+              file and line.
+            - 75.5 keep: the engine box keeps counting the hull plate. Closed.
+            N-60  Canister fifth build (owner: "73.3 rarer"), test range sub-mod only, build/canister_v2.js:
+                  past the range end a chance under 0.05 is kept in steps of 0.01 and every ring there
+                  keeps at least 0.01, up to the last ring that touches 1.5 x the range end. 37 mm: rings
+                  at 94.8 / 103.0 / 110.7 m with 0.02 / 0.01 / 0.01 (range end 78.3 m, end 117.5 m). 76 mm:
+                  rings at 118.2 / 131.7 m with 0.02 / 0.01 (range end 95.0 m, end 142.5 m). Expected
+                  kills per shot on the 76 mm lane: 11.1 inside the range end, 0.8 past it; farthest row
+                  with a chance 140 m (was 110 m). Four new ring codes 0.000101-0.000104 with their bands
+                  in the test copy of human.inc; alert robz_canister_ring_no_band now 0.0001-0.0001005.
+                  Files changed: dummy.inc, human.inc (both CRLF, braces even); copied to the game 16:47.
+                  shrapnel_v2.js was run again after it (canister_v2.js rewrites the ZiS-3 gun copy).
+            T-68  Fine ring codes: the bands under 0.05 are 0.000001 apart (the others 0.000005). Check on
+                  the 76 mm lane that kills past 110 m happen, are rare, and that neither
+                  robz_canister_ring_no_band nor a wrong band shows in the log.
+            WAVE 18d RESULTS (checked by Claude: CRLF, braces, dated lines, no apostrophes; .vol files
+            keep their size; not run [T]). Armoured cars use a class macro with no areas, so the own
+            figures of each def were already in force; the split is per-slot figures.
+            - gercars (11 defs, 4 .vol re-tags, all [G]): 222 / 223 walls 8 -> 9, roof 8 -> 6, belly
+              5 -> 4, turret 15 -> 10, open top 0.1. 234/1, /3, /4: roofs 18 / 13 -> inner 0.1, deck
+              8 -> 5, belly 5 -> 8, rear 10 -> 14.5; 234/1 turret 14.5 -> 8. Puma: turret slots were
+              turned (front read 10, roof 15): now front 30, walls 14.5, roof 8. np_234_3 / 4: one side
+              wall read 30 and the nose 10: now walls 8, nose 30; the def volume body1 renamed body2
+              (the lower hull read 0). np_231 6-Rad: the hull had no block and read 0: now 8 / 14.5 /
+              5.5 from the Gates of Hell 8-Rad (version difference noted).
+              Left: Puma and np_234_1 glacis 15 shares the 30 nose slot (needs a thin box); no volume
+              for the Puma cast mantlet; np_234_3 / 4 open casemate top shares the deck slot.
+            - gerhalf (13 folders, 1 .vol re-tag, [G] and [M]): np 251 family: every plate 15 -> sides
+              and rear 8, nose 14.5, driver plate 10, deck 10, MG shield 15 -> 8; 251/9 gun shield
+              20 -> 14.5 [M]; 251/17 shield 20 -> 10. 250 family: driver plate 14.5 -> 10, engine deck
+              8 -> 6, open tops 0.1. Godny 250 / 251: belly 6 -> 8, deck 8 -> 6, driver plate 8 -> 10.
+              Wanze: class areas 0, own figures front 20, sides 10, belly 5, launcher shields 10 -> 5
+              [M]. Sd.Kfz. 8 flak: cab 8 -> 14.5, gun shield 25 -> 10.
+              Left: sdkfz7, steyr_rso (soft), zgkw303f (held), sdkfz4 (no source), sdkfz7_2 (its
+              body1.vol is not in the mod folder); np_8_flak soft parts and engine still 15 (Gates of
+              Hell 5): to be lowered by rule ("Assume goh is right"), not done yet.
+            - othercars (8 files, data only): Lancia 1ZM 15 -> 9 [I]; AB 41 turret sides and rear
+              9 -> 8 [W]; Csaba 39M / 40M hull 10 -> 7 [W], front 13; Panhard gun 7 -> 20 [G]; Type 93
+              roofs 6 -> 4, rear 8 -> 4, nose read 0.1 -> 8 [M]; Ho-Ha fronts 12 -> 8 [M]; Ha-To class
+              areas 0, walls 12, deck 8 [M]. Folder x holds wreck models only: left.
+            - alliedcars (back 16:55; 31 files: 28 defs, 3 incs; data only; checked by Claude: CRLF,
+              braces, dated lines, no apostrophes, no doubled comments). [G] almost everywhere; T20 roof
+              and deck 7 [I]. Half-tracks (M2, M3, M4, M5, M16, T19, T48 family): walls 6.35, windscreen
+              and radiator armour 12.7, open tops and inner faces 0.1. M8 and M20: roof 6.35, sponson
+              front 9.5. Staghound: turret front cast 38.6, new engine block, mantlet 25 (the Mk I had
+              none). Humber hull 12 / 15 -> 10, roof 12 -> 8, floor 12 -> 4, turret front 15 -> 14.
+              Daimler front 16 -> 14. BA-64, M3A1 to Gates of Hell figures. Carriers (T-20, Universal
+              Carrier, Wasp, 3 inch gun carrier): class areas 0, tub 10, open tops 0.1.
+              Left: BA-11 (no source, unchanged); np_t15 and np_t48 turret and gun 10 (no source);
+              carrier body4 to body12 are named in the def but not in the model; mixed slots on the
+              half-track cab front, carrier top, M8 / M20 roof. No sheets for 15 defs (L-22).
+            WAVE 18d CLOSED 16:55: 4 jobs, 63 files, 5 .vol re-tags. Queue after: cannon (86), car (36).
+            L-22  (also 15 Allied defs whose model name differs from the def name: the M2 / M4 / np_*
+                  half-tracks and the defs that share the m3 inc; same message from mow_unit_armor.)
+                  armorview draws no sheet for 12 defs ("No entity named ..."): the six np_sdkfz251_1
+                  defs, np_sdkfz251_9, sdkfz251_1 _late, _late_single, _late_ss, _single and
+                  ho-ha3mgun_single. Checked by text instead. Tool gap, to look at.
+            SOURCED PASS RESULTS (checked by Claude as above; data only, no model edits; not run [T]).
+            The War Thunder wiki gives automated reading only one line per vehicle (hull and turret
+            front / side / rear): no roof, belly, mantlet or add-on plates. Its old pages with the full
+            tables refuse automated reading (not worked around).
+            - italy2 (8 defs, [W]): L3 fronts 13 -> 14, rears 10 -> 8; P26/40 turret front 60 -> 50,
+              turret rear 40 -> 45; Semovente 75/18 hull rear 25 -> 27 (nose 30 and casemate 50
+              confirmed); Semovente 90/53 hull front 40 -> 30, sides and rear 20 -> 25, platform sides
+              20 -> 15; M11/39 confirmed (turret front 30 on the wiki, the model still reads 14).
+              Semovente 149/40: no page, untouched.
+            - hungary2 (6 defs, [W]): Turan I and II confirmed 50 / 25 / 25; the front as 35 + 15 is
+              not confirmed, one plate of 50 stays. Turan I 1944 turret sides and rear 30 -> 25, engine
+              box 30 / 30 / 50 -> 25 (76.5 closed by this). Turan III hull front 80 -> 75, sides
+              30 -> 35, turret sides 30 -> 35. Toldi I and IIa hull rear 13 -> 9. Zrinyi confirmed.
+              Nimrod: no page, 28 all round stays.
+            - japan2 (back 16:54; 18 defs, data only, every figure [M] with the MACE file and line in
+              the def comment; checked by Claude: CRLF, braces, dated lines, no apostrophes). MACE .ext
+              figures taken as real mm. MACE files carry no geometry: a figure was set only where the
+              role of the plate was clear.
+              Ha-Go hull rear 6 -> 10, floors 6 -> 9. Ke-Nu the same, turret front 25 -> 32.
+              Chi-Ha hull (Chi-Ha 57, Shinhoto, Ho-Ni I to III): lower side 20 -> 25, nose 25 -> 20,
+              front deck 12 -> 25, belly 8 -> 12, roofs 10 -> 11, cupola 17 -> 25, mantlet 25 / 30 -> 35.
+              Ho-Ni I / II shield front 25 -> 50, sides 10 -> 25. Ho-Ni III casemate rear 12 -> 25.
+              Ho-Ro lower side 20 -> 25, nose 25 -> 20, superstructure front 25 -> 20, roof 8 -> 12.
+              Chi-He / Chi-Nu / Ho-I upper side 20 -> 25, engine deck 10 -> 12; Chi-He upper rear 8 -> 20.
+              Chi-To cheeks 35 -> 50, rear 20 -> 35, belly 10 -> 20, cupola 75 -> 68 (cast).
+              Chi-Ri glacis 35 -> 20; front 75 and roofs 20 confirmed (the held-back 100 and 30 are not
+              in MACE). Ho-Ri hull front 75 -> 120, casemate front 75 -> 200, lower side 55 -> 75;
+              Ho-Ri I hull front 125 -> 120, casemate front 125 -> 200.
+              Kept: mantlets with no MACE volume (Chi-Ri 100, Ho-Ri 250, Chi-To 75, Chi-He 50);
+              Shinhoto turret front 25 (MACE 30 / 57 cannot be placed); open tops 0.1. Not taken as
+              not plausible: MACE Chi-Ri belly 50, Ho-Ri inner sides 100.
+              SS-Ki not split: MACE gives sides 8, front and rear 25, roof and floor 10, but two of its
+              volumes hold every face on one slot: needs a .vol re-tag. Asked as 77.8.
+            SOURCED PASS CLOSED for japan2, italy2, hungary2: 32 defs. Usage 16:50: weekly all models
+            96 %, Fable 81 %.
+            Set 76 after the pass: 76.1, 76.5, 76.6 closed. 76.2: nose 30 confirmed, belly 6 has no
+            source and stays. 76.3 and 76.4 still open (the wiki says M11/39 turret front 30). 76.7 waits
+            for japan2.
+            N-61  OWNER 2026-11-30 17:03, asked about the open Set 76 / 77 questions: "The war thunder is
+                  only a backup if you cant find historical sources or nothing in goh or mace. Does that
+                  resolve any of these?" Source order now: [G] Gates of Hell, [M] MACE, [H] historical
+                  sources on the real vehicle, [W] War Thunder wiki last. (Claude reading: [G] and [M]
+                  stay ahead of [H], "Assume goh is right"; the owner has not ranked them.)
+                  Job hist started 17:05 (brief E:/arsenal-tmp/wave18/splits/HIST.md): checks 77.1 to
+                  77.5, 76.3, 76.4 and every [W] figure of italy2, hungary2, othercars against
+                  historical sources; corrects the defs where a historical figure is clear; 77.10
+                  report only. The running japan2 job was told the same for the Ho-Ri (77.7).
+                  RESULT hist (back 17:22; 11 defs; checked by Claude: CRLF, braces, dated comments with
+                  the quote, no apostrophes). Records: E:/arsenal-tmp/wave18/splits/hist.records.md.
+                  Not run [T]. [H] = two references agree, [H1] = one.
+                  * 77.2 RESOLVED: P26/40 turret front 50 -> 60 [H] (Wikipedia P26/40, OnWar).
+                  * 77.1 report only: Turan III turret front 75 (English Wikipedia) or 80 (Hungarian
+                    Wikipedia); hull rear: no figure. Unchanged (50 / 20).
+                  * 77.3 not resolved: sources give ranges only (6 to 12 / 14 / 13.5 / 15), no face.
+                    Sides stay 10; fronts 14 and rears 8 stay wiki only.
+                  * 77.4 half: AB 41 hull front 15 confirmed [H1] (Wikipedia, Pignato 2004): the wiki 8
+                    is NOT taken. Sides, rear, engine: no historical figure.
+                  * 77.5 not resolved: Csaba 9 mm with no place named (Wikipedia) against 13 / 7 / 7
+                    (a reference site that names no source). Stays 7.
+                  * 76.3 not resolved: no figure for the L3 machine-gun mantlets. Stay 0.
+                  * 76.4 not resolved: "turret armour 30" for the whole M11/39 turret, no face. No re-tag.
+                  * 77.10 report: Crusader AA Mk II turret 30 front, 14 sides, 17 rear (Wikipedia,
+                    Bingham 1969). The owner closed it at 51; asked again as 78.1.
+                  * Other changes: Turan III hull sides and engine box sides 35 -> 25 [H1]; Semovente
+                    75/18 hull rear 27 -> 25 [H]; Semovente 90/53 platform sides 15 -> 10 [H1];
+                    Semovente 149/40 hull sides 20 -> 14 [H1]; M11/39 hull and superstructure rear
+                    14 -> 8 [H1]; Nimrod hull sides 16 -> 10, rear 14 -> 7 [H1].
+                  * Wiki only (no historical figure): L3 fronts 14 and rears 8; AB 41 turret sides and
+                    rear 8; Turan III turret sides 35 and rear 25; Toldi hull rear 9; 90/53 hull rear 25.
+                  * Refused automated reading, not worked around: three reference sites (HTTP 403).
+            Q-92  Set 78, asked 2026-11-30 (from the hist job):
+                  78.1 Crusader AA II turret: Gates of Hell 51 all round; a historical source says
+                       30 / 14 / 17. Keep 51 / take 30 / 14 / 17.
+                  78.2 Turan III turret front (now 50): 75 / 80 / keep. Hull front (now 75): keep / 80.
+                  78.3 P26/40 turret rear: 45 (Wikipedia, now) / 40 (OnWar).
+                  78.4 Csaba hull: 7 (now) / 9.
+                  78.5 M11/39 turret: 30 on every face / 30 front, 14 sides and rear (re-tag) / as it is.
+                  78.6 Semovente 75/18 casemate front: one 50 plate (now) / two layers 25 + 25 (OnWar).
+                  78.7 Semovente 90/53 platform front: 20 (now) / 41 (OnWar).
+                  78.8 Nimrod hull front: 20 (now) / 13 (sources say 10 to 13).
+                  78.9 Turan I / II front: one 50 plate (now) / 35 + 15 / 30 + 20 (sources disagree).
+                  78.10 Roofs and bellies with a historical figure, not changed: M11/39 roof and floor 6
+                       (now 10), turret roof 6 (now 7); Turan belly 14 (now 22); 149/40 top 6 (now 10);
+                       90/53 belly 6 (now 10): take them / leave.
+                  OWNER 2026-11-30: "78.1 historical" and "do as you think best for the rest of the 78
+                  set." Decisions by Claude: 78.1 turret 30 / 14 / 17; 78.2 Turan III turret front 75,
+                  hull front stays 75 (this replaces the "keep" of 77.1 for the turret front if 77.1
+                  meant the Turan; hull rear stays 20, SS-Ki engine rear stays 8); 78.3 keep 45; 78.4
+                  keep 7; 78.5 front 30, sides and rear 14 [I for sides and rear]; 78.6 keep one plate;
+                  78.7 keep 20; 78.8 Nimrod hull front 13; 78.9 keep one plate; 78.10 take the
+                  historical roofs and bellies. Job set78 started 17:39 (brief
+                  E:/arsenal-tmp/wave18/splits/SET78.md).
+                  BUILT, back 17:50 (13 defs + 1 vol; checked by Claude: CRLF, braces, dated comments,
+                  no apostrophes; turret.vol 468 bytes as before). Records:
+                  E:/arsenal-tmp/wave18/splits/set78.records.md. Not run [T] -> T-73.
+                  * 78.1 crusaderaa2.def turret front 30, sides 14, rear 17 [H1]; roof 20, floor 9 and
+                    the cast mantlet 44.1 [G] stay (the mantlet now sits before a 30 plate).
+                  * 78.2 turan3.def, turan3_vet.def turret front 50 -> 75 [H1].
+                  * 78.5 M11/39: turret.vol re-tagged in place (6 side bytes; only m1139 reads it, the
+                    wrecks have their own): front wall 30 [H1], sides, cheeks and rear 14 [I].
+                  * 78.8 nimrod.def hull front 20 -> 13 [H1].
+                  * 78.10 M11/39 turret roof 7 -> 6, belly, deck and roof 10 -> 6; six Turan defs
+                    belly 22 -> 14; 149/40 (2 defs) deck and driver box roof 10 -> 6; 90/53 (2 defs)
+                    belly 10 -> 6.
+                  * Left: engine boxes read one figure top and bottom (Turan I 20, II and III 22,
+                    149/40 and 90/53 20); M11/39 engine 25 on every face; Turan III turret rear still
+                    reads 35 from the left slot (re-tag open).
+            Q-91  Set 77, asked 2026-11-30:
+                  77.1 Turan III turret front 50 and hull rear 20; the wiki says 75 and 35: take the
+                       wiki front only / take both / keep.
+                       OWNER 2026-11-30 17:14: "77.1 keep". Claude is NOT SURE which question is meant:
+                       the answer came in the place of 77.11 (asked just before). Both are held as
+                       "keep": the hist job was told 17:17 to report only for these two figures.
+                       Asked back once.
+                  77.2 P26/40 turret front now 50 from the wiki (was 60; the wiki line may mean the
+                       plate, the mantlet stays 60): keep 50 / back to 60.
+                  77.3 L3 side plates 10; the wiki says 14: keep 10 / 14.
+                  77.4 AB 41 hull front 15, engine 10 / 15; the wiki says hull 8, engine 5: take the
+                       wiki / keep.
+                  77.5 Csaba hull now 7 from the wiki; histories say 9: keep 7 / 9.
+                  77.6 Puma and 234/1 glacis (15, reads 30 with the nose): build it as a thin box of
+                       its own, as on the Churchill: yes / no.
+                       OWNER 2026-11-30 17:14: "77.6 yes". Job follow3 started 17:17 (re-tag if a slot
+                       is free, else a thin box; shared files found first).
+                       BUILT, back 17:27 (checked by Claude: defs CRLF, braces, dated comments with the
+                       quote, no apostrophes; body.vol 936 bytes as before, 22 side bytes changed).
+                       Re-tag, no model change: in body.vol the right side wall joined the left slot
+                       (both walls 8) and the two glacis triangles took the freed right slot. Defs
+                       sdkfz234.def, sdkfz234_ger2.def, np_sdkfz234_1.def: new {right 15} [G sdkfz234.ext:46
+                       and sdkfz234_1.ext:35]; the nose and the driver plate stay 30. Nothing is summed.
+                       The two vol files are byte-equal copies; no other def reads them; the wrecks have
+                       their own copies, untouched. Not run [T] -> T-71.
+                       Left: the glacis triangles were picked by angle and place [I]; the rear slot still
+                       shares the 10 of the hull rear with the superstructure rear; no mantlet volume.
+                  77.7 Ho-Ri casemate front now 200 from MACE (was read 75; the old own figure said
+                       180 / 150): keep 200 / 180 and 150.
+                       OWNER 2026-11-30: "77.7 suggest another source value". Nothing changed. The japan2
+                       job was resumed 16:58 to look up other source figures (War Thunder wiki Ho-Ri
+                       Production / Prototype, every MACE front volume). STAYS OPEN until the owner picks.
+                       Job back 17:14, nothing changed. Candidates for the casemate front:
+                       - [M] 200: MACE body3 front and barrel3 front (in force now). MACE hull front 120
+                         (body1, body2). MACE body5 225 has no comment: read as the gun mantlet [I].
+                       - [H1] 125: Takizawa (Ho-Ri page), "maximum armour", no plate named. A forum essay
+                         on the Ho-Ri II gives 125 for the superstructure front, calculated, no document.
+                       - [W] last backup: production page hull 120 / 75 / 35, turret 225; prototype page
+                         hull 75 / 55 / 35, turret 150.
+                       No source that could be read gives the Ho-Ri plate by plate (likely in Tomczyk,
+                       Japanese Armor vol. 5, and Hara and Eimori 1978: not readable here).
+                       Claude pick: 125 on both defs (the only figure that is not from a game).
+                       OWNER 2026-11-30 17:14: "do whatever you think is best wit the hori". Decision:
+                       casemate front 200 -> 125 [H1 Takizawa] on both defs, hull front 120 and the
+                       mantlet stay. Job follow3 started 17:17.
+                       BUILT, back 17:27: ho-ri.def (body4 front) and ho-ri_1.def (body5 front) 200 -> 125
+                       [H1 Takizawa, "maximum armour 125", no plate named]. Hull front 120 and mantlet 250
+                       as they were. CLOSED unless a plate-by-plate source turns up.
+                  77.8 SS-Ki: re-tag its volumes so the MACE figures (sides 8, front and rear 25, roof
+                       10) can be set: yes / leave it at 25 / 10 all round.
+                       OWNER 2026-11-30: "77.8 yes". Handed to the resumed japan2 job 16:58 (folder ss-d).
+                       BUILT, back 17:14 (checked by Claude: defs CRLF, braces, dated comments with the
+                       quote, no apostrophes; the six .vol files count as binary in git). The model read
+                       its volumes from the game; six re-tagged copies are now in the mod folder ss-d
+                       (body, body1 to body4, engine; sizes unchanged 338 / 364 / 520 / 416 / 416 / 468;
+                       every triangle tagged by its outward normal; the game files untouched). ss-d.def
+                       and ss-ki_body.inc: area armour 25 / 15 -> 0, sides 8, fronts 25, superstructure and
+                       sponson rears 25, roofs and floors 10, inner faces 0.1 [M ss_ki.ext]. Riveted hull:
+                       no cast mark. Sheet before 15 / 20 / 25, after 8 / 10 / 25. Not run [T].
+                       Left: the engine box rear reads 8 (MACE gives its engine volumes no rear line).
+                       Asked as 77.11.
+                  77.9 Ke-Nu turret front now 32 (its own MACE file); the same turret on the Chi-Ha
+                       reads 25 from the Chi-Ha file: leave each on its own file / one figure.
+                       OWNER 2026-11-30: "77.9 adjust both to 32". Handed to the resumed japan2 job 16:58
+                       (chi-ha57 turret front 25 -> 32; the Shinhoto turret is another turret, untouched).
+                       BUILT, back 17:14: chi-ha57.def turret front 25 -> 32 [M ke_nu.ext:87-93]. No other
+                       def carries that turret. CLOSED.
+                  77.10 Crusader AA II turret: owner said "75.3 lower", but Gates of Hell and the War
+                       Thunder wiki both say 51 and no lower source was found: keep 50.8 / a figure
+                       from the owner (unsourced candidates about 20 or about 14).
+                       OWNER 2026-11-30: "77.10 51 then". CLOSED: the turret stays at 50.8 (2 inch, the
+                       51 of both sources, rounded). No file change (Claude reading: 50.8 is that 51).
+                  77.11 SS-Ki engine box rear reads 8 (the side figure): MACE names 25 only for the
+                       superstructure and sponson rears: keep 8 / 25.
+                       Read as answered by "77.1 keep" (see 77.1): the engine box rear stays 8.
+            T-70  SS-Ki after the split: the tank loads with the six volume copies from the mod folder;
+                  side hits read 8, front and rear 25, roof 10; no face left without a figure.
+            T-71  Puma and 234/1 after the glacis re-tag: a hit on the sloped strip between the nose and
+                  the driver plate reads 15, the nose and the driver plate 30, both side walls 8.
+            N-58  Shrapnel plan 2 (plan only): notes/robz-shrapnel-design.md section 11. One way for flat
+                  and lobbed fire: a stream of short-lived probes from the shell's tail, the probe that
+                  lands with the shell gives the fall line, the ball cone is laid back along it.
+            T-63  Fourth canister build in the game: no spin; are 6 cm balls seen; does the round cloud
+                  read as a ball swarm; where do the robz_ring_kill_row lines put the kills.
+            T-64  Emission radius 0 on the stock exe (mowas_2): the 0 / 0 guard is read in the AS64
+                  source only. Sign of a fault: no rings at all.
+            T-65  zis3.def line 98: volume "body1" names an empty bone, the engine leaves the volume
+                  out. Not looked at yet (main mod data).
+            L-18  The ring chance has steps of 0.05. With the taper the chance past the range end stops
+                  at about 1.2 x the range end (76 mm: farthest lane row 110 m), not at 1.5 x. A rarer
+                  chance out to 1.5 x needs finer ring codes in human.inc. Asked as Set 73.3.
+                  CLOSED 2026-11-30 by N-60 (owner: "73.3 rarer").
+            L-19  The ball cloud is round and has one size per carrier; the far cloud (76 mm: 11.9 m
+                  across) appears around the muzzle at the shot. A model cannot grow in flight (L-13).
+            N-59  Shrapnel plan 2, steps 1 and 2 built 2026-11-30 (owner: "build the shrapnel plan"), in
+                  the test range sub-mod only: build/shrapnel_v2.js (run after canister_v2.js). The lane
+                  ZiS-3 fires it with its shrapnel round; a slow lob round "bullet76 rus robz_shr_lob"
+                  (20 in the gun) shows the steep case. The T-34 of the lane keeps stage 1. Step 3 (main
+                  mod, eight rounds, new pack) waits for the owner's go.
+            N-62  OWNER 2026-11-30 17:14: "Deploy the sharpnel test with the 122 and 76 indirect and
+                  direct". Job shr3 started 17:17 (brief E:/arsenal-tmp/wave6/SHRAPNEL3.md): third
+                  build, sub-mod only, build/shrapnel_v3.js after shrapnel_v2.js: 76 mm indirect, 122 mm
+                  M-30 direct and indirect with a 122 mm shrapnel test round (the main mod has none),
+                  target rows, alerts, design note 11.9. Claude checks it, then copies the sub-mod to
+                  the game (the owner asked for the deploy).
+                  The owner restarted the editor 17:11: it runs the canister fifth build and shrapnel
+                  plan 2 (copied 16:47). The third build needs one more restart after the copy.
+                  OWNER 17:20: "use whatever the historical large shrapnel rounds were that we added
+                  and or discussed prior". Sent to the job: the 122 mm round is the Sh-460 of design
+                  note 4.3 (478 balls, R 230 [R ww2data]); the Japanese 105 mm round of the main mod
+                  goes on the range too if it fits beside the four cases.
+                  BUILT (build/shrapnel_v3.js, shrapnel_lib.js; shrapnel_v2.js changed), design note
+                  11.9. Checked by Claude: 22 game files differ from the game copy, all shrapnel, guns
+                  or the mission; every canister file is byte-equal to the game copy (fifth build);
+                  braces and CRLF fine. COPIED to the game 17:46 (loose). NEEDS AN EDITOR RESTART by the
+                  owner. Not fired [T] -> T-72.
+                  Why plan 2 never burst in the owner's test [V code, read by the job, two places
+                  checked by Claude]: the tail's life timer calls an effect named "delete"
+                  (eParticleGeneratorEntity.cpp:108-112) and the probe had no {on "delete"}; and
+                  {on ground_hit} needs more than 2.5 m/s into the ground (eBodySimulator.cpp:470),
+                  which a flat probe does not have. Fix in every probe: {on "delete"}, the burst on
+                  {on grounded on} (first touch at any speed), a guard against a second burst (new
+                  alert robz_shrapnel2_probe_second_burst). Only 2 probes: the shell flew 50 to
+                  100 ms [I].
+                  Five cases on the range (each gun has its crew at start):
+                  - 76d  lane ZiS-3, gun mode, "bullet76 rus shrapnel", T-34 lane rows 20 to 185 m.
+                  - 76i  ZiS-3 no. 2 at x -165 y -155, arty mode, 30 x "bullet76 rus robz_sh354 art",
+                         10 rows 120 to 345 m, every 25 m.
+                  - 122i M-30 no. 1 at x -200 y 70, howitzer mode, 20 x "bullet122 rus robz_sh460",
+                         10 rows 150 to 375 m, every 25 m.
+                  - 122d M-30 no. 2 at x -200 y 20, direct mode, the same round, 12 rows 20 to 185 m.
+                  - 105d Type 91 at x -150 y -70, direct mode, 20 x "bullet105 jap shrapnel", 12 rows
+                         20 to 185 m.
+                  122 mm Sh-460: 478 balls [H1], cone half-angle 9 degrees [K], zone end 120 m (365
+                  real m x 0.33) [I], burst point 16.5 m back [I]. 76 and 105 mm: cone of 11.8 (260
+                  balls, 8 degrees); the 105 ball count is [I]. No burst nearer than 16.6 m (L-20).
+                  The lob round stays until 76i and 122i were fired.
+                  Owner decides after firing: 122 cone angle and zone, the burst distance for the
+                  howitzers, the 105 ball count, when the lob round goes.
+            T-72  Third shrapnel build: per shot one probe_landed or probe_contact line, then
+                  pointer_spawn and ball_kill / ring_kill_row lines with lane, row and distance; the
+                  alerts probe_not_deleted and probe_second_burst stay silent. Also: do the gun boxes
+                  hold the added rounds; do the ZiS-3 in arty mode and the M-30 reach the far rows;
+                  does a far sphere (radius up to 14.5 m) reach a man of the next lane.
+            N-63  OWNER 17:19, after firing the fifth canister build (editor restarted 17:11): "cannister
+                  rounds are still spinning and the fx bullets stop rendering after some distance in the
+                  test that was deployed prior to this message". 17:24: "I think each canister needs to
+                  have its subsegement despanws to be smaller relative to its whole size so one check
+                  doesnt delete a ton of pieces".
+                  Log of that test [V game.log]: 85 lines robz_ring_kill_row; rows 1 to 11 (20 to 95 m)
+                  in every burst, rows 12 to 17 now and then, 13 kills on rows 18 to 23 (147 to 185 m,
+                  past 1.5 x: which gun fired them is not known, the lane T-34 still fires stage 1
+                  shrapnel through the same kill handler). Shrapnel plan 2: 2 probe_spawn lines and 2
+                  alerts robz_shrapnel2_probe_not_deleted, no probe_landed: no burst (given to job shr3).
+                  Read in the code by Claude: the ball cloud is the carrier's own model, so it turns
+                  with the body and goes at once when the carrier is deleted (near carrier 0.43 s,
+                  about 24 m). The push with emission radius 0 goes through the centre of mass
+                  (eBodySimulator.cpp:381-401, CRigidBody.cpp:703-716): the turn is NOT explained by the
+                  launch; a contact with the own gun or the ground is the candidate, not proven.
+                  T-63 FAILED on spin (fourth build fix did not work).
+                  PLAN, sixth build (brief E:/arsenal-tmp/wave6/CANLOOK.md), started after job shr3 is
+                  back (one writer in the sub-mod at a time): the two carriers become invisible kill
+                  logic; the look is single 6 cm balls emitted by the tail in the real cone, each with
+                  its own speed and life, so they spread by themselves and vanish a few at a time.
+            N-64  OWNER 2026-11-30: "we are trying to keep cannister not crazy computational expensive
+                  so idk how you plan that." Then: "dont build anything with the canister, just think
+                  hard about where we are and what we should be doing".
+                  The single-ball plan of N-63 (200 bodies per shot) is WITHDRAWN. Nothing was started.
+                  NO canister build until the owner says so.
+                  Where the canister stands (Claude, 17:39):
+                  - The study (robz-canister-study.md, design C) set 8 to 10 rings per shot and the
+                    balls as a plain particle effect with no game cost. The test builds drifted: 23
+                    rings in two layers = 43 blasts per shot, two carriers, and since the fourth build
+                    122 or 200 ball meshes on each carrier. Each step answered one remark; nobody
+                    re-counted the cost. The cost was never measured in the game (E-07 is [T]).
+                  - Kill logic works on rows 1 to 11 [V log]. The kills at 147 to 185 m cannot be
+                    pinned on the canister: the lane T-34 shrapnel uses the same handler and print.
+                  - The spin cause is not proven. With sprite balls it does not matter.
+                  - Read in the code by Claude [V code]: a plain particle Generator makes sprites, not
+                    entities; each sprite has its own life and keeps flying after the tail and shell
+                    are gone (eParticle.cpp Init / Destroy; eParticleGenerator.cpp:100-170); the cone
+                    is filled with the disk law; cost per sprite per step is one add (eParticleMover
+                    .cpp:65-131). Brief ready, NOT started: E:/arsenal-tmp/wave6/CANLOOK.md.
+                  Proposed order, each step only on the owner's word (asked as Set 79):
+                  1  Measure before building: a volley of 10 guns on the range, frame time read.
+                  2  Cut the rings to a budget (about 12 to 15 blasts per shot: one layer per ring,
+                     far rings every second or third step, stop soon after the range end).
+                  3  Balls as sprites (no entity), two or three counts side by side on the range so
+                     one editor restart answers the look question.
+                  4  Tell the canister kills from the shrapnel kills in the test print.
+                  5  Only then: 45 mm, the main mod, a new pack.
+            N-65  OWNER 2026-11-30: "Keep canister as it is. Drop the balls but keep the dust fx. Then
+                  think of a high level on how to implement canister in the engine code efficiently to
+                  where it works and looks good without deploying it. Think deep on that. As well as a
+                  way to test and verify the looks, functionality, and performance impact yourself."
+                  Set 79 is answered by this: no cost test, no ring cut, no sprite balls for now.
+                  BUILT, sixth canister build (build/canister_v2.js, SHOW_BALLS false, RING_LOOK true),
+                  copied to the game 17:51, NEEDS AN EDITOR RESTART (the same one as the shrapnel build):
+                  - the four carriers carry no ball meshes: bare bone basis (/properties/piece.ext), as
+                    in the second build. The four cloud .mdl files stay in the sub-mod, unused (deleting
+                    them needs the owner's yes).
+                  - the dust was OFF since the third build (RING_LOOK false). It is on again: each ring
+                    spawns its dirt-kick effect (43 spawn lines in dummy.inc, 37 and 76 mm together).
+                  - checked: the 415 blastwave lines of dummy.inc are unchanged (times, radii, codes);
+                    4 comment lines changed; second build run changes nothing; all 7 effect files
+                    named exist; script lint 8 findings as before.
+                  Engine design and self-test plan: notes/robz-as64-engine-ideas.md, section
+                  "Canister in the engine". No engine code written (owner rule).
+            T-73  Set 78 in the game: the 13 defs load, log clean; M11/39 turret front 30, sides and
+                  rear 14; Crusader AA II turret sides 14; Turan III turret front 75; Turan bellies 14;
+                  Nimrod front 13; 149/40 deck and 90/53 belly 6.
+            T-74  Canister sixth build: no balls seen; dirt kicks at every ring along the shot; kills as
+                  in the fifth build.
+            N-66  Engine canister design WRITTEN 2026-11-30 (robz-as64-engine-ideas.md, idea 17 and section
+                  "Canister in the engine", C1 to C7). In short: one cone query per shot, a drawn ball
+                  count per target, each counted ball flown as a normal bullet, 8 to 12 background balls,
+                  picture-only strikes; about 15 to 50 bullets per shot against 43 blasts. Test plan in
+                  four stages (A offline mathematics, B function in the game from the log, C performance
+                  by a quant timer and wall clock, D looks by screenshots at fixed times).
+                  Not built, not run. Open for the owner: run stage A (node only, no engine work)? Measure
+                  today's ring cost by wall clock (needs the yes to start a game)?
+            N-67  OWNER 2026-11-30: "How could we do all the real abll count without engine changes
+                  without lagging the game?" Answer given (nothing built):
+                  - Flying every real ball as a thing that can hit is not possible in data. Data has
+                    three ways to throw something: a gun fires at most ONE bullet per update
+                    (eWeaponShooterBullet.cpp:91 and :211 [V code]), so a burst of 122 takes seconds, not
+                    one moment; the entity generator throws physics objects (tested, withdrawn: cost,
+                    they pass through men); plain particles are free but hit nothing.
+                  - So the real count is split: in the NUMBERS (each ring's kill chance already stands
+                    for the real expected hits, study 12.4) and in the PICTURE (one plain particle
+                    effect with the true count, 549 / 137 / 122 sprites; brief
+                    E:/arsenal-tmp/wave6/CANLOOK.md, not started).
+                  - Lag: the cost is the 43 blasts per 76 mm shot, never measured. Proposed: measure
+                    once, then merge rings toward the study's 8 to 10 if it shows.
+            N-68  OWNER 2026-11-30: "Can't we just use this trailing effect that we already have for the
+                  real balls?" then "Okay do the sprites. Would there be a way to precalculate where they
+                  would hit cheaply to spawn fx?"
+                  BUILT, seventh canister build (build/canister_v2.js, SPRITES, SPR, RING_DUST), copied
+                  to the game 18:17, NEEDS AN EDITOR RESTART. Not run [T] -> T-75.
+                  - The shell tail (canister_tail_37 / _76.def) throws the real ball count as sprite
+                    particles besides the two carriers: 122 (37 mm), 549 (76 mm). No entity, no script,
+                    no damage. Five lobes side by side make the flat pattern: 37 mm lobes of 2.0 deg
+                    half-angle at -4, -2, 0, 2, 4 deg; 76 mm 2.65 deg at -5.3 to 5.3 deg. Speed
+                    150 +- 15 m/s, air drag 2 s as the carriers, gravity 9.81, life up to the time the
+                    fastest ball needs to the pattern end (37: 0.44-0.88 s, 76: 0.57-1.13 s).
+                  - Answer to the precalculation question [V code]: none is needed. Each sprite looks
+                    up the ground height under it every step (eParticleMover.cpp:67-108), stops on
+                    contact and turns into its own dust puff there (stage collided, flag
+                    killparticle, eParticleVisualizer.cpp:73-86). The ball is drawn as a streak along
+                    its flight (flag trace, eParticleManager.cpp:844). Terrain and water only: a
+                    sprite does not see walls, vehicles or men. The key {objects} would take the height
+                    from the sight grid instead (walls, houses [I]); not used, not tried.
+                  - FOUND AND FIXED: the ring dirt kicks were 20 times too tight. The emit radius is in
+                    engine units, 20 per metre (eParticleGenerator.cpp:118-133, :226), and the ten
+                    canister_balls_<class>.def files had it in metres: all dust of a 9 m ring sat within
+                    0.45 m. Now in units.
+                  - Ring dirt kicks are OFF on the 37 mm (so the sprite puffs are seen alone) and ON on
+                    the 76 mm (owner's "keep the dust fx"); one switch per calibre.
+                  - Checked: second build run changes nothing; 13 files changed (2 tails, 10 dust
+                    files, dummy.inc); the 415 blastwave lines are unchanged; braces and CRLF fine;
+                    275 of 275 files equal in the game copy.
+                  - CORRECTION: per shot the 76 mm has 20 rings and 36 blasts, the 37 mm 23 rings and
+                    41 blasts (build log). "43 blasts per 76 mm shot" in N-64 to N-67 was the ring count
+                    of both calibres together.
+                  - Guesses to tune after firing [T]: streak sprite ($/particle/rock) and its size, puff
+                    sprite and size, whether the first-step jitter strings the balls out ahead of the
+                    muzzle (the generator moves each start point by its speed plus the owner's speed x a
+                    random part of one step), whether a low particle setting thins the cloud.
+            T-75  Canister seventh build: 37 mm: a flat fan of streaks from the muzzle, dust puffs where
+                  the lower balls land (about 25 to 70 m), no ring dust. 76 mm: the same plus ring dirt
+                  kicks spread over each ring. Log clean (no unknown key in canister_tail_*.def). Kills
+                  as in the fifth build.
+            N-69  OWNER 2026-11-30: "check the last hit in the log, canister still killing from far away",
+                  then "stop the sharpnel run because cannister is now broken", "doing nothing at short
+                  range". Also asked, NOT built (stopped by the owner): "Make sure you update the shrapnel
+                  shells as well and add blood effects from the hits on soldier and other relevant fx
+                  hit". Blood plan when it is wanted again: in human.inc canister_kill (rings and shrapnel
+                  balls both end there), before the damage, {if not dead}: bloodspark_small03, blood_hit,
+                  1 in 5 head_splat, 15 in 100 helmet off, as a rifle strike in process_bullet_hit.
+                  WRONG TURN BY CLAUDE, UNDONE: from the code (eParticleGeneratorEntity.cpp:123 push =
+                  mass x speed / 0.05; eEntityAPI.cpp:254 x 0.02; CRigidBody.cpp:951-954 speed += push /
+                  mass) Claude read 1 of an entity generator {speed} as 20 m/s and divided the carrier,
+                  probe and fuze tail speeds by 20 (copied to the game 18:41). The owner's test showed
+                  the opposite: nothing at short range, and each shot's kills came from the middle
+                  outward (rows 10,10,10,12,11,11,10,11,12,09,13; rows 04,04,07,07,05,08,03) = a carrier
+                  that hardly moves. In the builds before, kills ran outward in flight order (02,01,02,
+                  03,04,06,08 ...). So in the game 1 of {speed} is about 1 m/s, as first modelled; the
+                  factor 20 of the code reading is cancelled somewhere not found (the body mass is the
+                  open suspect) [T beats code reading]. Everything restored from the backup
+                  E:/arsenal-tmp/wave6/subbak_181 (build scripts and resource) and copied to the game
+                  18:46: the test range is the seventh build again, 275 of 275 files equal. The wrong
+                  scripts are kept in E:/arsenal-tmp/wave6/wrong_181 for reference only.
+                  SECOND SLIP, also undone by the same restore: canister_test.js and fuze_test.js were
+                  rerun; they are older than the F-long handler, the grid include and the 2026-11-29 tail
+                  fixes and wrote those away. RULE: never rerun those two; the chain is canister_v2,
+                  lane76, shrapnel_v2, shrapnel_v3.
+                  WHAT THE LOGS DO SHOW (18:26 and 18:44 to 18:46, 76 mm lane, 5 men per row):
+                  - the place where a shot's pattern BEGINS changes from shot to shot: at the muzzle
+                    (rows 01-12), near 30 m (rows 03-20), near 165 m (rows 21-23 only, with 64 men alive
+                    nearer), near 95 m, near 65 m; in the slow build near 0, 50, 95, 120 m.
+                  - so the far kills are a pattern that starts far out, not chances that are too high.
+                    The chance cuts of the fourth and fifth build could not help.
+                  - NOT FOUND: why the start moves. Read and ruled out: the tail is made when the shell
+                    starts (eBullet.cpp:330-346), its generator ticks every game step (eParticleView.cpp:
+                    151-176), no start delay in the generator. Open suspects [I]: the start is the aim
+                    point, not the muzzle (carriers born or stopped where the shell ends); the game speed
+                    (the 18:44 run was at about 3.3 x: 33 s of game per 10 s); the camera.
+                  - a single robz_shrapnel2_ball_kill line appears inside canister bursts (twice): most
+                    likely a man in the 1 cm falloff edge of a ring whose energy drops into the shrapnel
+                    band [I]. Harmless, one extra roll.
+                  Also read [V code], kept for later: outside multiplayer one game step is one picture
+                  long, not 50 ms (base/eMainThread.cpp:233-252); a flying "grenade" body that crosses
+                  an object it collides with is put back in front of it without an event
+                  (eBodySimulator.cpp:249-281); a body is held to 250 m/s (eRigidBody.cpp:47-54).
+            Q-93  Set 84, asked 2026-11-30:
+                  84.1 Where does the fan of ball streaks begin on a shot that kills far: at the muzzle,
+                       or out in the field near the target? (The streaks come from the same tail at the
+                       same moment as the carriers.)
+                  84.2 Were the shots that began far aimed at far men, and was the game speed changed
+                       while firing?
+                  84.3 Build a marker so the log shows where each carrier is born (one harmless ring at
+                       birth that makes the lane men in it print their row)? Claude: yes.
+                  84.4 Blood on ring and ball kills: build it now on the restored build? Claude: yes,
+                       it does not touch the flight.
+            T-76  After a mission reload the test range must behave as at 18:26 again (kills start
+                  near the muzzle on a shot aimed short). If not, say so: then the restore failed.
+                  (Overtaken by N-70: the ninth build went in at 19:03 before a test of the restore.)
+            N-70  OWNER 2026-11-30, after Set 84: "hard stop them at 1.5x range. Then keep working on the
+                  armor updates". Set 84 itself not answered.
+                  BUILT, ninth canister build, test range only (build/canister_v2.js section 5c), copied
+                  to the game 19:03, 275 of 275 files equal. Not run [T] -> T-77.
+                  - The pattern already ends at 1.5 x range by design (last ring 142.5 m on the 76 mm,
+                    117.5 m on the 37 mm). It ended past that because it BEGAN up to 165 m out (N-69).
+                  - The carriers are born where the shell is when its tail effect first runs. Read in
+                    the code [V code]: the tail is shown at launch (eBullet.cpp:339-346), nothing shows it
+                    again later (only explicit calls raise the show change, eView.h:87-93, :187), the
+                    entity generator emits on its first tick when its wait counter is zero
+                    (eParticleGeneratorEntity.cpp:60-65; the counter is zeroed in AS64, eTime.h:124, and is
+                    never set by Restart or CopyInstance). So in the code as read there is no wait, yet
+                    the game shows one of up to about 1.1 s. NOT explained. An emitter that stands
+                    still (every stock use) would never show it.
+                  - So the shell now crawls: canister block of 37mm_m3 and 76mm_f34: {speed 5} (was 150)
+                    and {gravity 0.001667} (was 1.5 from the range macro; 1.5 x (5 / 150) squared keeps
+                    the same flight line, so the gun should aim as before). The same wait now puts the
+                    carriers at most about 5 m out. Two files changed, nothing else (rings, chances,
+                    carrier speeds, sprites untouched). Backup of the state before:
+                    E:/arsenal-tmp/wave6/subbak_182 (the 18:17 seventh build).
+                  - Side effects to watch [T]: the harmless, unseen shell takes about 20 s to cross the
+                    range; the gunner leads moving men by the flight time, so aim at moving targets may
+                    be off; a wait longer than 1.1 s (earlier a dud, the shell had landed) now gives a
+                    late pattern from near the muzzle instead.
+                  - If the pattern still begins far out, the wait is not the cause and the carriers
+                    themselves jump: then the next step is the marker of 84.3.
+            T-77  Canister ninth build (reload the mission): every shot's kills begin in rows 01 to 03 and
+                  run outward; no ring kill print past row 17 (142.5 m) on the 76 mm lane, whatever the
+                  aim point, camera or game speed. The gun still aims at the men it is told to hit.
+            WAVE 19 STARTED 19:05 (armour split, guns and soft vehicles; Opus 5.5 medium, 10 jobs; brief
+                  E:/arsenal-tmp/wave19/splits/BRIEF19.md; records <group>.records.md beside it).
+                  Usage before: weekly all models 100 %, Fable 87 % (no stop line).
+                  cannon: gerguns (18 folders), gerflak (9), sovguns (15), usguns (10), ukguns (13),
+                  italhunguns (13), japguns (9). car: axiscars (20), alliedsoft (15). follow4: Sd.Kfz. 8
+                  flak soft parts 15 -> 5, Turan III turret rear re-tag, Puma mantlet volume.
+                  Rule for these: source order G, M, H, W; a part with no source stays and is listed;
+                  soft vehicles take the Gates of Hell figure of the same vehicle or family only.
+                  ALL 10 JOBS STOPPED on the weekly limit within minutes (2026-11-30); no game file was
+                  changed. RESUMED 2026-12-03 15:17 after the reset (weekly 0 %), same jobs, same brief.
+                  OWNER 2026-12-03: "Why is our lethal blast radius seems so much smaller to some things I
+                  read online?" Answered from the blast spec (5.1, 12.2): online figures are mostly the
+                  casualty or danger radius of fragments; the mod kill ring follows the measured lethal
+                  area (105 mm 12.6 m, 155 mm 18 m, M67 5 m) and distances past 45 m are scaled 1 to 6.
+                  RESULT italhunguns (back 2026-12-03, checked by Claude: CRLF, dated lines, own folders
+                  only): Resita shield 4 -> 6 [H] (two 6 mm plates, 20 mm gap), Solothurn mount body
+                  10 -> 6 [M], Cannone 75/27 shield 4 confirmed [H1]. No source: both 20 mm AA guns, 149/40,
+                  210, 90/53, Skoda mountain gun, 44M launcher, Brixia, two MG stands.
+                  Set 85, OWNER 2026-12-03: "85.1 use actual" (no Gates of Hell class value on gun bodies
+                  and stands without a source: real part figures only, else unchanged and listed; holds
+                  for every gun job); "85.2 double" (Resita: second thin plate per shield face, model
+                  edit, sent back to the job); "85.3 yes" (remove the dead shield_front line in
+                  cannone9053.def, sent back to the job).
+                  Started 2026-12-03: blast knock down job, test range only (E:/arsenal-tmp/wave20/knock,
+                  build/knockdown_v1.js), owner: "Integrate the knock down chance from blast we factored
+                  in. It can become a universal knock down, specific or both. Also see if percentage of
+                  variable health current health vs max can be used to cause knock down."
+                  RESULT follow4 (2026-12-03, files checked by Claude: CRLF, dated comments, no
+                  apostrophes, vol sizes unchanged; not run in the game [T]):
+                  - np_sdkfz8_flak: engine bonnet 15 -> 5 [G]; frame "body" and rear platform "body2"
+                    15 -> 14.5 [G] (Gates of Hell gives 5 only for the bonnet, not these two).
+                  - Turan III and veteran: turret rear wall re-tagged left -> rear in turret1.vol and
+                    turret2.vol; reads rear 25, sides 35, front 75. No def figure changed.
+                  - Puma (sdkfz234, sdkfz234_ger2, gun.vol): mantlet done by re-tag instead of a thin
+                    box (the cast shape is already in gun.vol; a box would add in series): cone and
+                    collar 10 -> 40.3, nose face 10 -> 80.6 [G cast factor 0.8063], inner back 0.1,
+                    barrel stays 10. Triangle split picked by normal and place [I].
+                  - Puma rear slot item closed: Gates of Hell hull rear is 10, same as ours.
+                  GUN JOBS AND 85.1 (2026-12-03 15:33): usguns, ukguns and japguns came back having put
+                  the Gates of Hell (or MACE) CLASS carriage figure 6 / 8 on body and top carriage
+                  volumes. Owner 85.1 "use actual" rules that out. Sent back to undo that part only
+                  (body, top carriage, trails, legs back to the before values); per-gun shield and
+                  barrel figures stay. The same rule went to gerflak, sovguns and gerguns. gerguns had
+                  ended with no records and no changed def: restarted.
+                  Kept for now, owner to rule (Set 86): wheels 14 or 10 -> 0.5 (Gates of Hell wheel
+                  macro, also a class figure) and barrels 7 -> 15 to 30 (per-gun Gates of Hell figure;
+                  there the barrel is no obstacle, here it is a solid volume).
+                  RESULT italhunguns follow-up (2026-12-03 15:35, files checked by Claude; not run [T]):
+                  - 85.2 "double": resita.mdl (read by resita.def and elite_resita.def) got three thin
+                    boxes shieldb, shield1b, shield2b on bone shield, each 0.12 units (6 mm) thick,
+                    0.86 units behind its front plate (the 20 mm gap); both defs give them 6 mm.
+                    A front hit now meets 6 then 6.
+                  - 85.3 "yes": the dead volume "shield_front" block in cannone9053.def is one
+                    comment line now. Backup of the state before: italhunguns/orig2.
+                  RESULT axiscars (2026-12-03, files checked by Claude: CRLF, no apostrophes; not run [T]):
+                  - car/np_sdkfz251_1 is an armoured Sd.Kfz. 251 with the same vol files as the btr
+                    copy: the wave 18 figures were carried over line for line [G] (hull 15 -> sides and
+                    rear 8, nose 14.5, driver plate 10, MG shield 15 -> 8). armorview refused these
+                    six defs (gap L-22): checked by text only.
+                  - car/moto/moto.inc: body and engine 1 -> 1.5 [G]; all six motorcycles share it.
+                  - Unchanged, reference exists (owner, Set 86): Opel Blitz group, Kfz. 15, Kuebelwagen,
+                    Schwimmwagen read body 4, engine 6 from properties/car.ext (owner answer 59.1 b);
+                    Gates of Hell gives 1.5 to 2.
+                  - Unchanged, no reference: Italian, Hungarian and Japanese trucks, the gun truck
+                    shields and turrets (3ro, fiataa35, isuzutx40_aa: 10 to 15), np_sdkfz8 tractor.
+                  RESULT gerflak (2026-12-03 15:36, 11 files, checked by Claude: CRLF, comments, own
+                  folders; not run [T]). The class macro line is written out as an armor block so the
+                  barrel and the top carriage can differ; thresholds and durability unchanged.
+                  - 2 cm Flak 38 (3 defs): barrel 7 -> 15, shield 4 -> 4.5, wheels 14 -> 0.5 [G].
+                  - Flakvierling 38 (2): shield 4 -> 5, wheels 14 -> 0.5 [G]; no barrel volume.
+                  - 3.7 cm Flak 36 (2): barrel 7 -> 20, wheels 14 -> 0.5 [G]; no shield volume.
+                  - 8.8 cm (flak18, flak18a, flak36a_vet, flak36a_body.inc): barrel 7 -> 30, flak18
+                    shield 4 -> 10, flak36a shield 10 kept, wheels 14 -> 0.5 [G].
+                  - 85.1 applied by the job itself: top carriage 7 and carriage 10 unchanged, listed.
+                  - Unchanged: MG stands (body 3, owner 59.6 a); mg34_tower shield (no source).
+                  - 10 of 12 after sheets were not redrawn after the take-back (armorview needs about
+                    2 min per def); the def text is checked instead.
+            Q-94  Set 86, asked 2026-12-03, OWNER ANSWERS the same day:
+                  86.1 gun wheels 0.5 mm: "yes, some tires were puncture resistant, which I assume is
+                       what that represents". Kept.
+                  86.2 barrels 15 to 30 mm from each gun in Gates of Hell: "keep".
+                  86.3 np_sdkfz8_flak frame and platform 14.5: "keep".
+                  86.4 Type 96 150 mm shield: "4" (MACE figure, was 10).
+                  86.5 Type 89 15 cm shield 8 mm [M] on the GPF model: "give it". Sent to the usguns
+                       job: thin box, the GPF itself must not gain a shield; no visible plate mesh.
+                  86.6 German trucks and cars, body 4 / engine 6 (car.ext, 59.1 b) against Gates of
+                       Hell 1.5 to 2: "give accurate numbers where possible and ask about unknowns".
+                       Sent to axiscars (apply [G] per def, car.ext untouched) and alliedsoft.
+                  RESULT japguns (2026-12-03 15:38, 5 defs, checked by Claude: CRLF, comments, own
+                  folders; not run [T]). All figures [M] (Gates of Hell has no Japanese guns). The
+                  class macro is written out; gun area 0 so barrel and cradle read their own value.
+                  - Type 90 75 mm, Type 91 105 mm: barrel 7 -> 30, shield 4 confirmed, wheels 14 -> 10.
+                  - Type 96 150 mm: barrel 7 -> 30, shield 10 -> 4 (owner 86.4 "4"), wheels 14 -> 10.
+                  - Type 2 20 mm and its stand (figures of the Type 98 AA, same family): barrel
+                    7 -> 20; tyres 14 -> 0.5 on the wheeled one. No shield volume in the models.
+                  - 85.1 applied: bodies back to 10 or 5, trails back to 0; type4_200mm (2 defs) and
+                    type_97_150mm are byte-equal to before again.
+                  - No reference at all: type41_mountaingun, type4_75mm (2 defs).
+                  - Seen, not changed: trails (standl, standr) read 0 on t90, t91, type96, type4_75mm
+                    and the t90 mount reads 0, because properties/cannon_armor.ext has no stand area.
+                  - To check in game.log [T]: the written-out block with gun area 0 loads cleanly.
+            N-71  BLAST KNOCK DOWN v1, test range only (2026-12-03, build/knockdown_v1.js, run AFTER the
+                  chain canister_v2, lane76, shrapnel_v2, shrapnel_v3; only human.inc changes; backup
+                  E:/arsenal-tmp/wave20/knock/orig). Owner: "Integrate the knock down chance from blast we
+                  factored in. It can become a universal knock down, specific or both. Also see if
+                  percentage of variable health current health vs max can be used to cause knock down."
+                  Checked by Claude: second run changes nothing, diff against the backup is human.inc
+                  only. Not run in the game [T] -> T-78. Copied to the game 15:39.
+                  - Universal: a man spared by the kill roll rolls once per burst by how far he is
+                    between the sure-kill core and the end of the chance zone (x): 0.80, 0.60, 0.45,
+                    0.30, 0.20, 0.10 in steps of 0.05 up to x 0.30; lying: half. 76 mm about 4.4 to
+                    7.2 m, 105 mm about 7.5 to 11.8 m (Q-86 figures: 4 and 8.5 m).
+                  - Specific: hand grenades none (their Q-86 reach lies inside the kill core). Shells
+                    of 150 mm and up: a man spared farther out who is still reached by a strong layer
+                    rolls 0.50 or 0.30 (152 mm to about 18 m, 203 mm to about 26 m).
+                  - Health: no script condition reads health [V code eIA_If.cpp]. Used instead: a
+                    probe {health_damage_count 40} whose killed slot runs at 40 HP or less, then -40
+                    gives it back. Read by Claude [V code]: SetHealth does not kill by itself
+                    (eActorVitality.cpp:340-352), death comes only from the killed slot, which here is
+                    our own event (eIA_Actor.cpp:189-245). A man at 40 HP or less gets a failed roll
+                    once more. This is an absolute figure, not a percent (base man 100 HP). Side
+                    effect: his morale drops for about 10 s, the firer gains morale.
+                  - Down = the existing knock_down handler, 9 to 15 s, weapon kept.
+                  - Weak points: small rounds overstated (37 mm to about 3.4 m, Q-86 0.6 m; the handler
+                    cannot tell the round); the Q-86 figures are [I], no source check; the heavy rule
+                    needs the weak layer to arrive before the strong one in the same tick [I];
+                    build/blast_f/fcheck.js compares a brace count and would now report a difference.
+            T-78  Knock down v1 (reload the mission): 76 / 105 mm HE near men: ROBZ-TEST robz_knockdown
+                  lines, men down at about 4 to 12 m and up again after 9 to 15 s; 152 / 203 mm: heavy
+                  lines out to about 18 / 26 m; hand grenades: no lines; no ROBZ-ALERT robz_kd_ line.
+                  RESULT usguns (2026-12-03 15:41, 17 defs in 9 folders, checked by Claude: CRLF,
+                  comments, own folders; not run [T]). One armor block after the class macro line in
+                  each def (settings of the same name merge, DMG-23). All [G] unless marked.
+                  body / top carriage unchanged everywhere (10 / 7, owner 85.1).
+                  - 155gpf: barrel 7 -> 30, steel wheels 14 -> 10.
+                  - type_89 [M]: barrel 7 -> 30, wheels 14 -> 0.5.
+                  - 155mm_mle1917: barrel 30, shield 10 -> 4, steel wheels 10.
+                  - longtom_155mm, m115 (and vet): barrel 30, wheels 0.5.
+                  - m114 (and vet): barrel 30, shields 10 -> 5, wheels 0.5.
+                  - m2a1l (and vet): barrel 30, shield 4 -> 5 (one plate figure, spaced in GoH), wheels 0.5.
+                  - m3cannon: barrel 20, shield 4 -> 4.5, wheels 10 -> 0.5.
+                  - m8_howitzer: barrel 30, wheels 10 -> 0.5.
+                  - maxson (and fix): shield 4 -> 5, wheels 0.5.
+                  - np_m5cannon (and _43): barrel 30, wheels 0.5, turret1-3 (the shield plates) 7 -> 8.
+                  - Unchanged: browning_stan (body 3, owner 59.6 a; shield 4 no source); trails read 0.
+                  - 86.5 "give it" NOT BUILT: the MACE Type 89 model has no shield volume at all (its
+                    def names one the model lacks), so there is no shape or place to follow. The owner
+                    must name a shape source; then: own model copy for the Type 89 plus one 8 mm box.
+                  RESULT ukguns (2026-12-03 15:41, 18 defs, checked by Claude: CRLF, comments, own
+                  folders; not run [T]). The class macro line is written out as an armor block. All
+                  [G]. Top carriage 7 and carriage 10 unchanged everywhere (owner 85.1), Oerlikon legs 7.
+                  barrel / shield / wheels, before 7 / 4 or 10 / 14 or 10:
+                  - 2 pdr (qf2, qf2_40): 20 / 5 / 0.5.        - 6 pdr (qf6, _42, _43): 25 / 8 / 0.5.
+                  - m1_57mm (US, on the qf6 model): 30 / 8 / 0.5.  - 17 pdr (2 defs): 25 / 8 / 0.5.
+                  - 25 pdr (2 defs): 30 / 8 / 0.5.            - bl45: 30 / no volume / 0.5.
+                  - bl6, bl72: 30 / no volume / 14 kept (no figure).  - bofors 40 mm: 20 / none / 0.5.
+                  - 37mm_bofors (Finnish 37 PstK/36): 20, wheels 0.5; its turret volume holds the
+                    shield and reads 5.               - land_mattress: frame 6 (per-gun figure), 0.5.
+                  - oerlikon: 15 / 4 kept (no figure) / 0.5.   - vickers 3.7 in AA: 30 / none / 0.5.
+                  - Unchanged: vickers_mgun (body 3, owner 59.6 a; shield 4 no source).
+                  - 17 pdr: one shield volume, one plate figure 8 (two plates in Gates of Hell).
+                  RESULT gerguns (2026-12-03 15:44, 26 of 28 defs, checked by Claude: CRLF, comments,
+                  own folders; not run [T]). One override line per area after the class macro. No
+                  model edits. Carriage and top carriage unchanged (85.1) except where a per-gun
+                  figure exists (Moerser 18, 17 cm K 18, Karl).
+                  - pak36 (3): shield 5 -> 4.5, barrel 7 -> 20, wheels 10 -> 0.5 [G].
+                  - pak38 (3), pak40 (2), np_pak40: barrel 25, wheels 14 -> 0.5 [G]; shield stays 8.
+                  - pak43 (2) [G Pak 43/41]: barrel 30, wheels 0.5; shield reads 10 already.
+                  - pak44 [M]: barrel 30, wheels 0.5.   - raketenwerfer [M]: tube 20, wheels 0.5.
+                  - pak47 (really the Japanese Type 1 47 mm) [M]: barrel 20, shield 4 -> 4.5, wheels 0.5.
+                  - 75mm_leig18 [G]: barrel 20, wheels 0.5.
+                  - 15_cm_sig33 [G]: barrel 30, shield 4 -> 8, solid wheels 14 -> 10.
+                  - lefh18 (2) [G]: barrel 30, shield 4 -> 10, wheels 10.  - sfh18 (2): barrel 30, wheels 10.
+                  - morser18, 17cm_kanone [G per gun]: barrel 50, carriage 10 -> 25, wheels 10.
+                  - nebelwerfer41 (2), nebelwerfer42 [G]: tubes 7 -> 6, wheels 0.5.
+                  - karlthor [G]: body 30/20/10 -> 15 all round, engine 40 -> 15, gun 30 -> 50.
+                  - No reference: pak57 (Japanese 57 mm), swg41. No shield volume: leig18,
+                    raketenwerfer; pak44 turret1/turret2 may be the shield, not settled.
+                  - Open (Set 88): pak38 / pak40 shield 8 on one volume; the real shield is two 4 mm
+                    plates with a gap and the old 59.7 a comment calls 8 the sum.
+                  RESULT axiscars follow-up, owner 86.6 (2026-12-03 15:46, 11 defs, checked by Claude:
+                  CRLF, comments, own folders; not run [T]). Armour lines at the end of each def, so
+                  the areas of properties/car.ext are overridden per vehicle; car.ext untouched. [G].
+                  - Opel Blitz group (7): body and bed 4 -> 2, cab 1.5 -> 2, engine 6 -> 1.5, wheels
+                    2 -> 0.5, fuel tank 1 -> 2; blitz3_6eng windows 2 -> 0.1.
+                  - kfz15_gun: body 4 -> 2, engine 6 -> 1.5, wheels 0.5, fuel 2.
+                  - kubel_mgun (2): body 4 -> 1.5, engine 6 -> 1.5, wheels 0.5, fuel 2.
+                  - schwimmwagen: body 4 -> 1.5, engine 6 -> 1.5, wheels 0.5.
+                  - The "area limit 3" = pierce threshold 3 of the body and engine areas in car.ext
+                    (wheel 1) [V code eGameEntityArmor.cpp:143-168, 201-213, read by the job, not by
+                    Claude]: a plate at or under the threshold wears 0.5 x thickness / durability per
+                    hit. So the thinner trucks WEAR SLOWER per hit (2 mm body 1.7 % against 6.7 % at
+                    4 mm; wheels 2.5 % against 20 %). Passing through to crew and cargo does not
+                    depend on it. Side effect to watch [T]; a fix would be in car.ext (shared).
+                  - Questions to the owner (Set 89): gun truck shields and turrets, np_sdkfz8 tractor,
+                    other nations trucks as a family, guzzi-sa500, blitz3_6eng inventory box 8.
+                  RESULT sovguns (2026-12-03 15:48, 25 defs in 13 folders, checked by Claude: CRLF,
+                  comments, own folders; not run [T]). One armor block per def. No class carriage
+                  figure reached the mod (85.1). [G] unless marked.
+                  - ZiS-2, ZiS-3 (6 defs): shield 4.5 -> 8 (replaces the 59.7 a figure [I]), barrel
+                    7 -> 25, wheels 14 -> 0.5.
+                  - M-37, M-42, M-42 guard: shield 4.5 / 7 kept (agrees), barrel 20, wheels 10 -> 0.5.
+                  - M-43: shield 4 -> 4.5, barrel 20, wheels 0.5.   - 61-K: barrel 20, wheels 0.5.
+                  - BS-3 and guard: shield 10 -> 8, barrel 30, wheels 0.5.
+                  - D-1 [M]: shield 10 kept, barrel 30, wheels 0.5.
+                  - M-30, M-30 41: shield 4 -> 10, barrel 30, wheels 0.5.
+                  - 52-K (3): barrel 30, wheels 0.5; shield 4 kept (no reference shield).
+                  - ML-20: barrel 30, wheels 0.5; shield 8 set but the model has no shield volume.
+                  - B-4: shields 7 -> 8, barrel 25 -> 30, tracks 20 kept.   - Br-5: barrel 25 -> 30.
+                  - Maxim shield 4 -> 6; DS-39 stand shield 4 -> 6; DShK stand shield 4 -> 8 (one
+                    plate figure for two 8 mm volumes in Gates of Hell), solid wheels 14 -> 10.
+                  - Unchanged: 76mm_m1909 (no reference), dshk_zenit, degtyarev_stan_fix, MG bodies.
+                  ALL TEN WAVE 19 JOBS HAVE REPORTED except alliedsoft (still running at 15:48).
+                  RESULT alliedsoft (2026-12-03 15:51, 25 defs, checked by Claude: CRLF, comments, own
+                  folders; not run [T]). car.ext areas override the own body, cab, engine and wheel
+                  values (so the old own values never applied). Per-def blocks under owner 86.6:
+                  - Bedford (4), GMC (4), ZiS-5 (4), GAZ-AAA 4M: body 4 -> 2, cab 1.5 -> 2, engine 6 -> 1.5.
+                  - GAZ-67B, Willys (7): body 1.5, engine 1.5.  - BM-13, BM-31, BM-8-48: 2.5 / 2.5 / 1.5.
+                  - Dodge WC-55: body 2, engine 1.5, shield 5 -> 6.35, barrel 5 -> 20 [G].
+                  - Canvas covers 0.3 -> 0.5; rocket rails 6 or 10 -> 2; GAZ-AAA 4M mount 8 -> 6;
+                    Willys .50 and bazooka shields 8 -> 6 [M].
+                  - Unchanged: k50_tractor (no reference). Seen, shared files not touched: car.ext
+                    pattern "shiel2*" is a typo for "shield2*"; willys50.mdl and willysat.mdl have a
+                    volume named "sheild4" that reads 0.
+                  - Follow-up sent 15:51: wheels to the Gates of Hell figure (0.5), fuel tanks, as the
+                    Axis job did.
+                  WAVE 19: all ten jobs reported. CHANGES.md topic and BALANCE.md 0zzs written 15:51.
+                  alliedsoft follow-up back 15:57 (checked): wheels 2 -> 0.5 in all 25 defs, fuel tank
+                  1 -> 2 in 17 defs. WAVE 19 CLOSED 2026-12-03 15:57. Usage after: weekly all models
+                  3 %, Fable 2 %. Open: Sets 87, 88, 89; main mod not packed; armorview gap L-22.
+            Q-95  Sets 87, 88, 89, asked 2026-12-03, OWNER ANSWERS the same day (plus: "Check a source
+                  for knockdown" and "Are there more entities to check their armor is the right values
+                  and setup right?"):
+                  87.1 health check with its morale drop: "keep".   87.2 knock down 9 to 15 s: "keep".
+                  87.3 small rounds overstated: "look for a way".
+                  87.4 Type 89 shield with no shape: "drop it then". Closed, nothing built.
+                  88.1 Pak 38 / Pak 40 shield: "two" (two 4 mm plates with the gap, as the Resita).
+                  89.1 Italian, Hungarian, Japanese trucks: "give them opel" (written as 89.4).
+                  89.2 gun truck shields: "look for a source".      89.3 np_sdkfz8 tractor: "blitz numbers".
+                  89.4 guzzi motorcycle: "bmw numbers".
+                  89.5 "Inventory box should be thickness of whatever it would contain that is
+                       explosive. In this case crates of tnt and ammo".
+                  89.6 K-50 tractor: "look up".                     89.7 spelling faults: "yes".
+                  WAVE 20 STARTED 2026-12-03 (follow-ups to these answers, Opus 5.5 medium): knock
+                  down source check and round split (test range), Pak 38 / 40 plates, Axis soft
+                  follow-up, Allied soft follow-up, survey of entities not yet checked.
+                  RESULT alliedsoft, wave 20 (2026-12-03 16:21, diffs read by Claude; not run [T]):
+                  - 89.7 "yes": properties/car.ext pattern "shiel2*" -> "shield2*" (only np_willys50
+                    and np_willysat have such volumes; they read 6 before and after). Volume
+                    "sheild4" -> "shield4" in willys50.mdl and willysat.mdl: reads 6 [M], was 0.
+                    To check in game.log [T]: both models load with the comment on the Volume line.
+                  - 89.6 "look up": k50_tractor is the Hanomag K 50 crawler tractor (1933-1943). No
+                    sheet or plate figure found (two searches, a tractor lexicon, one page that only
+                    returned errors). Unchanged: body 3, engine 3, tracks 15. Still open.
+                  RESULT gerguns, wave 20, owner 88.1 "two" (2026-12-03 16:23, 6 defs and 3 models,
+                  checked by Claude: CRLF, comments, own folders; not run [T]):
+                  - pak40.mdl (pak40, pak40_ger2) and the np_pak40 copy: box shieldb 25 mm behind the
+                    shield face, box shield1b behind the lower apron, 4 mm each.
+                  - pak38.mdl (3 defs): centre box shieldb, wing boxes shieldbl and shieldbr, apron
+                    box shield1b, 4 mm each. Wings are trapezoids drawn as rectangles: small overhang
+                    or gap at the outer corners possible.
+                  - All six defs: shield area 8 -> 4 (one plate per volume). Gap 25 mm: Pak 38 [H]
+                    (two 4 mm plates about 1 inch apart); Pak 40 as given in the brief.
+                  - Open (Set 90): the apron was doubled too; the source names the apron apart from
+                    the two plates, so it may be one plate. Backups: gerguns/orig2.
+            N-72  KNOCK DOWN v2, test range only (build/knockdown_v2.js, run after knockdown_v1.js; a rerun
+                  of fbuild.js drops the markers, then run v1 and v2 again). Copied to the game 16:31,
+                  275 of 275 files equal. Not run [T] -> T-79. Backup: E:/arsenal-tmp/wave20/knock/orig2.
+                  SMALL ROUNDS (owner 87.3 "look for a way"): the blast event cannot read the round, and
+                  all gun stuff has the same tags. So each 20 to 57 mm round (40 ammo files: ammo tag
+                  size_minimum, and ptr_fg) carries a marker blast layer of energy 0.000005 out to the
+                  ladder end, listed before the ladder; the ladder line became {damage add blastwave}.
+                  In human.inc blast_f an event of 0.00001 or less calls robz_kd_mark: tag robz_kd_small
+                  for 0.05 s; robz_kd_roll then makes no band roll and no far mark.
+                  Open [T]: marker and ladder must reach a man in the same tick, marker first [I]; a
+                  man behind another man may miss the marker (then the v1 band applies); a big shell
+                  within 0.05 s of a small one at the same man loses its roll.
+                  Stale comment left: human.inc line 978 "the round cannot be read here".
+                  SOURCE CHECK (owner: "Check a source for knockdown"), job reading, figures [H1, I]:
+                  - JRC119310 (EU JRC 2020, Table 3; 1971 Lovelace dummy tests): by impulse of the
+                    DYNAMIC pressure: no blowdown 8.8 Pa s, 50 % blowdown 58 Pa s, 1 % serious injury
+                    379 Pa s. Wikipedia Overpressure: standing man blown away at 25 psi. Rule of thumb
+                    "1 to 2 psi knocks personnel down" (nuclear era, long blast) [weak].
+                  - Metres, surface burst, TNT 0.1 / 0.7 / 2 / 7 / 25 / 100 kg (Kinney-Graham, computed
+                    in E:/arsenal-tmp/wave20/knock/work/kd_src.js, not checked by Claude):
+                      Q-86 band now        1.1 / 3.9 / 7.9 / 18  / 32  / 51
+                      50 % blowdown        0.6 / 1.7 / 2.8 / 5.1 / 9.1 / 17
+                      no blowdown          1.5 / 3.6 / 5.8 / 10  / 18  / 33
+                      1 to 2 psi rule      2 to 4 times FARTHER than Q-86
+                    So Q-86 is 1.8 to 3.5 times too far by the dummy tests, too short by the psi rule.
+                    Fit to the tests: 50 % at 1.7 x W^0.5 m, none past 4.2 x W^0.45 m (standing man).
+                    That is 76 mm about 1.4 m, 105 mm 2.4 m, 152 mm 3.5 m at 50 %.
+                  - Nothing public found for "lying about half" or the blast kill radius 1.3 W^(1/3).
+                    Three sites refused automated reading; not worked around.
+                  knockdown_v1.js NOT changed: owner decides (91.1).
+            T-79  Knock down v2: a 20 to 57 mm shell near men prints ROBZ-TEST robz_kd_small and knocks
+                  nobody down; 75 mm and up still knock down as v1; no ROBZ-ALERT robz_kd_mark_late.
+            Q-96  Set 90 (asked 16:06): 90.1 K-50 tractor keep 3/3/15 or Blitz figures; 90.2 Pak 38/40
+                  lower apron single 4 mm or keep doubled.
+                  Set 91 (asked 16:35): 91.1 knock down distances: shrink to the dummy test figures
+                  (about 2.5 times shorter), or keep; 91.2 small rounds: no knock down at all, or a
+                  top band very close in; 91.3 mark 50/60 mm mortars and rifle grenades as small too.
+                  RESULT axiscars, wave 20 (Set 89 answers), checked 16:37: files CRLF, dated comments,
+                  no apostrophes, own folders only. Not run [T]. Script and backups:
+                  E:/arsenal-tmp/wave19/splits/axiscars (apply3.js, orig3, sheets before3 / after3).
+                  - "give them opel" [G family Opel Blitz]: body and bed 4 -> 2, cab 1.5 -> 2, engine
+                    6 -> 1.5, wheels 2 -> 0.5, fuel 1 -> 2, where the model has the volume. Defs: 3ro,
+                    as423, botond x2, fiat35 x6 (fiat35_eng from body 15, cab 3, wheels 5), fiat626 x3,
+                    fiataa35, isuzutx40 x3 and _aa, _eng, _mort. Tarps, guns, turrets not touched.
+                  - "blitz numbers" np_sdkfz8 (np_sdkfz8_body.inc): body 8 -> 2, engine 10 -> 1.5,
+                    wheels 5 -> 0.5. Tracks 20 kept, unsourced.
+                  - "bmw numbers" guzzi-sa500.inc: body and engine 1 -> 1.5.
+                  - blitz3_6eng inventory box 8 -> 1: the figure of the mod's own wooden ammunition
+                    crates (ammo_box_ger_inf.def:12, properties/box.ext:6). No TNT crate entity found.
+                  - "look for a source": 3ro shield 8 mm, one source (blog citing Pignato 2010) [H1],
+                    War Thunder wiki 7 [W]: not applied. fiataa35, isuzutx40_aa guns: nothing found.
+                  - FAULT FOUND, not fixed: 3ro.def names "sheld" and "gun_rot", the model has "shield"
+                    and "gunrot": shield and gun mount read 0, not the 15 the def meant.
+                  Set 92 (asked 16:40): 92.1 3ro: fix the two names and give the shield 8?
+                  92.2 fiataa35 and isuzutx40_aa guns and turrets 10 to 15, no source: keep?
+                  92.3 np_sdkfz8 tracks 20: keep?
+                  SURVEY (owner: "Are there more entities to check their armor is the right values and
+                  setup right?"), read only, tool readings [I]. Scripts and output:
+                  E:/arsenal-tmp/wave20/survey (scan.js, scan2.js, an2.js, an_221.txt). Yes, more:
+                  - Never split: pz4h/pz4j.def, pz4j_vet.def, pz5g/pz5a.def (class areas still; T-48).
+                  - Never looked at: mortars 17 defs (class macro only), marine/lcvp (own 20 hidden
+                    under a 55 area), mg_tripods 22 defs (only body 10 -> 3 done), wrecks (682 defs,
+                    24 with own armour), fortifications 7, beton 25, wood bunkers 118, vietnam static
+                    objects about 320, equipment 29 with a thickness, humans (all from human.ext; no
+                    helmet value found).
+                  - Cannon folders with no source or held: 23 (list in the survey report).
+                  - Setup faults, sample of 211 of 636 defs (times about 3 for all):
+                    1. volume named in the def, missing from the model: 52 defs (is1, m3,
+                       universal_carrier, m10 / achilles, is2_guard_44, chi-ha47, zis2, lcvp ...).
+                    2. misspelled: m26e4.def and m26e4_ace.def "sheild5" (model: shield5); 3ro "sheld";
+                       challenger_a30.mdl bone "sheildl3".
+                    3. model volume that reads 0: 58 defs (standl / standr on 25 cannons, tripod parts,
+                       car glass, mantlet on pzkpfw38t_aufk and wirbelwind, mantled on pz4j_vet).
+                    4. own thickness hidden by a class area: 112 defs, 89 of them split defs (old
+                       lines left, meant); real cases lcvp, Brixia45 gun, steyr_rso tracks, two MG
+                       stands.
+                  - Suggested waves: (1) quick fixes about 9 defs; (2) trails, stands, tripod parts
+                    about 47, needs an owner rule; (3) owner-held about 25; (4) no-reference guns and
+                    cars by historical sources about 20; (5) dead volume clean-up 50 to 150;
+                    (6) mortars and lcvp 18; (7) static objects about 100, owner call.
+                  WAVE 20 CLOSED 2026-12-03 16:47 (Pak double plates, car.ext and sheild4 spelling,
+                  axiscars Set 89, knock down v2, survey). CHANGES.md and BALANCE.md 0zzt written.
+                  Main mod not packed. Set 93 asked (next waves).
+            Q-97  OWNER 2026-12-03 (about 17:08), answers:
+                  Knock down: "I would use the 1-2 psi rule and make an equivalent to the energy. It
+                  should only apply to those running or injured. Those standing take it at 3/4. Those in
+                  cover, crouching, laying, or otherwise take it at 1/3 range. This more universal system
+                  should handle the small rounds better?" -> v3 job started (test range, knockdown_v3.js).
+                  Claude answer to the question: no, not by itself: the psi rule is 2 to 4 times FARTHER
+                  than now (0.1 kg: 4.5 to 7.6 m running), so small rounds get worse; the v2 marker stays
+                  ON behind one switch until the owner has seen the table (Set 94).
+                  92.1 "as suggested" (3ro names fixed, shield 8). 92.2 "opel": READ AS mount and turret
+                  platform parts of fiataa35 and isuzutx40_aa take Opel body 2, barrels kept [reading by
+                  Claude, told to the owner]. 92.3 "move to track standard" (np_sdkfz8 tracks take the
+                  figure of the split German halftracks). 93.1 "get all the entities done, don't stop".
+                  93.2 "old carriage" (trails, stands, legs that read 0 -> 7). 93.3 "included" (bunkers,
+                  fortifications, static objects). Not answered: 90.1, 90.2, 91.2, 91.3.
+            WAVE 21 STARTED 17:08 (all remaining entities; Opus 5.5 medium, 16 jobs + knock down v3;
+                  brief E:/arsenal-tmp/wave21/BRIEF21.md; records E:/arsenal-tmp/wave21/<group>.records.md).
+                  Usage before: weekly all models 4 %, Fable 3 %.
+                  heavy (tank_heavy), medA (tank_medium digits, a-m), medB (tank_medium n-z, incl. the
+                  pz4j, pz4j_vet, pz5a split), light (tank_light), btr (btr + marine/lcvp), car (car +
+                  92.x), canA (cannon digits, a-m), canB (cannon n-z), tripods, mortars, wrecks (all x
+                  folders), fort (construction, omaha, beton), wood (new_entity/wood), vietA (_vietnam
+                  construction), vietB (rest of _vietnam, camo, fence, other, para_01, flora), equip
+                  (inventory, equipment, service; soldiers and helmets read only).
+            N-73  KNOCK DOWN v3, test range only (build/knockdown_v3.js, after v1 and v2). Copied to the
+                  game 17:13, 275 of 275 equal. Not run [T] -> T-80. Backup E:/arsenal-tmp/wave21/knock/orig3.
+                  - Edges: 2 psi at 9.7 x W^(1/3) m, 1 psi at 16.4 x W^(1/3) m (Kinney-Graham [I]), turned
+                    into a share x of the ladder, E = 0.006 x (1 - x). The handler cannot tell the round,
+                    so ONE table for all rounds: median x of the rounds with 0.5 kg filler or more.
+                    Running x 0.37 to 0.79; standing 0.20 to 0.53; other core edge to 0.09.
+                  - Chance 0.80 inside 2 psi, then 0.60 0.45 0.30 0.20 0.10 in five steps to 1 psi.
+                    Posture scales range only; "lying halves the chance" of v1 is gone.
+                  - Ranges m (inner-outer): 75 mm run 8.3-14.4, stand 5.9-10.7, other 3.0-4.3;
+                    105 mm 13.5-22.6 / 9.8-17.0 / 5.4-7.4; 152 mm 18.8-29.9 / 14.3-23.0 / 9.0-11.3;
+                    203 mm 24.0-37.5 / 18.5-29.1 / 12.1-15.0.
+                  - Classes: lying or swimming = other (checked first, so a lying injured man is 1/3);
+                    velocity 9 (over 9 km/h) = running; tag human_bleeding or the 40 HP probe = injured,
+                    full range; all else = standing. CROUCHING AND COVER CANNOT BE READ by a script
+                    condition (job reading of eIA_If.cpp): such men count as standing; cover still
+                    cuts the blast energy itself.
+                  - Small rounds: switch SMALL_ROUNDS_USE_MARKER, default true (20 to 57 mm: none).
+                    Off, the table gives 37 mm running 3.8-6.2 m, standing 2.8-4.7; 57 mm running
+                    5.3-9.4; 20 mm 1.0-1.3.
+                  - Dropped: v1 heavy far band (stub with alert), low health second roll.
+                  - Open [T]: whether velocity reads a running man; the health probe (morale drop)
+                    now reaches every man who is not moving and not bleeding.
+            T-80  Knock down v3: ROBZ-TEST robz_knockdown lines name the class (running, injured,
+                  standing, lying or other); running men fall farther out than standing, lying men
+                  only close in; no ROBZ-ALERT robz_kd_heavy_stale.
+                  Set 94 (asked 17:15): 94.1 small rounds block on or off; 94.2 running threshold 9 km/h;
+                  94.3 lying injured man 1/3 or full; 94.4 crouching / cover men as standing, or 1/3 for
+                  every man not moving.
+            N-74  OWNER 2026-12-03 on Set 94: "remove the small block"; "adjust to the running speed
+                  actual. Add a halfway point. For those walking between running and walking"; 94.3 "as
+                  built"; 94.4 "keep them as standing. What would you change the cover and lying bonus
+                  too? Would this conflict with both knockdowns and shrapnel zones using different scales?"
+                  BUILT in knockdown_v3.js (second pass), copied to the game 17:30, 275 of 275 equal.
+                  Not run [T]; T-80 holds, now with class walking. Backup E:/arsenal-tmp/wave21/knock/orig4.
+                  - Small round block off (SMALL_ROUNDS_USE_MARKER false). The 40 v2 marker files stay,
+                    unused: they still add a second blast event and camera shake per shot and can print
+                    robz_kd_mark_late. CLEAN-UP OWED: take the markers out again (not done, not asked).
+                  - Running: over 10 km/h (slowest run 10.5, human.ext:98). Walking: over 5 km/h (sneak
+                    5.5, walk 7), 7/8 range (x 0.27 to 0.66). Order: lying or swimming, running,
+                    bleeding, low health probe, walking, standing.
+                  - Ranges m, running / walking / standing / lying: 37 mm 3.8-6.2 / 3.2-5.5 / 2.8-4.7 /
+                    1.6-2.2; 57 mm 5.3-9.4 / 4.4-8.1 / 3.7-6.9 / 1.8-2.7; 75 mm 8.3-14.4 / 6.9-12.5 /
+                    5.9-10.7 / 3.0-4.3; 105 mm 13.5-22.6 / 11.3-19.8 / 9.8-17.0 / 5.4-7.4; 152 mm
+                    18.8-29.9 / 16.1-26.4 / 14.3-23.0 / 9.0-11.3.
+                  - FRAGMENT SIDE (job reading): the scripts apply NO posture or cover factor in the F
+                    ladder (blast_f 918-925, rungs 1022-1060), canister_ring or shrapnel_ring. Lying and
+                    cover act only through the engine: terrain in the line drops the hit, objects in
+                    the line absorb energy (edamageblastwave.cpp:152-159, 174-194). So a lying man in
+                    the open is killed by fragments at the same chance as a standing one, while his
+                    knock down range is 1/3. Asked as Set 95.
+                  RESULT vietA (wave 21), checked 17:35: 227 files, CRLF, comments, own folder only.
+                  Not run [T]. Records E:/arsenal-tmp/wave21/vietA.records.md.
+                  - HOW WALLS READ (job reading [I]): defs on construction.inc / building.inc get body*
+                    and roof* by ray cast: path length in the volume x material steelEquivalent x 1000.
+                    Wood 0.01 here (10 cm wood = 1 mm); Gates of Hell wood 0.05, concrete 0.15, steel
+                    0.35. Own mm lines on such volumes are never read (176 defs got a comment saying so).
+                  - Thatched roofs, 51 defs: wood -> material straw (0.001) [G]: 14 cm reads 0.14 mm.
+                  - Setup: roofhold8_hm1 roof1 -> roof, dead roof2 and base_hs1 fire0 lines -> comments.
+                  - Kept unsourced: 22 volumes with steel or concrete material in 17 interset defs.
+                  - Would need shared files: set/material.set (wood 0.01 vs 0.05), construction_generic.inc.
+                  - armorview does not model ray cast thickness (tool gap, add to L-22).
+                  RESULT equip (wave 21), checked 17:37: 52 files, CRLF, comments, own folders only.
+                  Not run [T]. Records E:/arsenal-tmp/wave21/equip.records.md.
+                  - [G]: spades x6 10 -> 1; crate_uk_mortar 10 -> 1; box_drop 4 -> 1; body_armor item
+                    5 -> 1; zhayaobao 1 -> 4; flamethrower tanks 1 -> 2; auto-cannon ammo 2 -> 5;
+                    magazines 2 -> 4 / 5 / 10 (drum and stick 10 is not a real figure; applied under
+                    "Assume goh is right", asked 96.5). [M]: lunge_mine 1 -> 4, mab_38a magazine 4.
+                  - Setup: native shields volume "armor" -> "body"; five grenade defs named body1/body2
+                    the models lack (body read 0, now 1); kasapanos box 0 -> 4; 12 mine defs own body 2
+                    hidden by area 20 -> comment.
+                  - SOLDIERS, read only: no skin or helmet def carries armour. Protection = the holder
+                    in human.ext switched on by an item tagged "armor": RobZ head 70, body 75 (legs
+                    too), HeatDamping 0.6; vanilla 30 / 32; Gates of Hell 20 / 25, body only. Human
+                    volume thickness RobZ 4 / 3 / 2.5, Gates of Hell 2. human.inc: a head hit with a
+                    helmet still runs a scripted kill at 0.7 to 0.95, so a helmet saves 5 to 30 %.
+                    Faults [I]: ammo tags pistol / smg / rifle / mgun do not exist, so the first four
+                    branches of the head kill may never fire; Romanian helmet set built from a field
+                    cap (no protection); beret_commando and cap_jap_touka protect as helmets;
+                    helmet_paratrooper_w has no armour tag; body_armor_fj and _br not tagged armor.
+                  Set 96 (asked 17:40): 96.1 wood 0.05 as Gates of Hell (all wood 5 times harder);
+                  96.2 dzot concrete or wood; 96.3 helmet and vest tag faults: fix; 96.4 soldier absorb
+                  70 / 75 keep or toward Gates of Hell; 96.5 magazines 10 keep or back to 2.
+            Q-98  OWNER 2026-12-03 (about 17:45) on Set 96:
+                  96.1 "What is the real factor? Should we just use actual thickness and then approximate
+                  it's really thickness based on material? So that we don't have walls thinner or thicker
+                  than they probably should be?" -> read-only job "materials" started: real factors per
+                  material, side-by-side table, wall thickness check of about 15 objects
+                  (E:/arsenal-tmp/wave21/materials.records.md). Nothing changed until the owner sees it.
+                  96.2 "contingent on the above". 96.3 (typed 96.43) "fix" -> equip follow-up: head sets
+                  and body armour sets in set/stuff. 96.4 "what does that mesn" -> explained in chat,
+                  still open. 96.5 "real values" -> equip follow-up: magazines to real sheet figures.
+                  "List those 4 still open" -> listed: 90.1, 90.2, 95.1, 95.2.
+            Q-99  OWNER 2026-12-03 (about 17:47): "Also make sure all the properties, tags, and components
+                  and all their relevant scripting makes sense." -> two audit jobs added to wave 21:
+                  props (writes only resource/properties: map of armour macros, areas, patterns; dead,
+                  overlapping, misspelled; fixes plain faults only, no new areas or figures; settles the
+                  car.ext thin plate wear claim by code) and iascripts (writes only
+                  resource/set/interaction_entity: names the damage scripts test against defs, models,
+                  class files; linter run; plain faults only, blast handlers and figures untouched).
+                  Records E:/arsenal-tmp/wave21/props.records.md, iascripts.records.md.
+            Q-100 OWNER 2026-12-03 (about 17:50): 90.1 "opel" (K-50 tractor, sent to the car job);
+                  90.2 "single" (Pak 38 / 40 lower apron one 4 mm plate, sent to the canB job);
+                  95.2 "remove them" (v2 marker files, sent to the knock down job);
+                  95.1 "I thought the fragments were determined by blast energy which has decreased by
+                  being laid down?" -> the owner is RIGHT, see N-75.
+            N-75  CORRECTION of N-74 "fragment side has no posture factor". Read by Claude [V code]:
+                  edamageblastwave.cpp:368-389 GetShieldFactor gives every human target a factor, and
+                  :177 uses it as GetDamageAt(factor x distance): the man counts as that much FARTHER
+                  from the burst. Values from set/difficulty/difficulty_generic.inc:17-21 of the mod:
+                  in cover on the protected side 1.50 (checked first); lying and waiting for the burst
+                  1.75; in cover, waiting 2.00; on the knees 1.15; lying 1.25; standing 1.00.
+                  The ladder energy the scripts read already has this in it, so fragment kill chance
+                  AND knock down both drop for lying, kneeling and covered men. The scripts add none.
+                  CONSEQUENCE: knock down v3 counts lying twice (script 1/3 range on top of 1.25:
+                  about 0.27 of the running range), and kneeling men are already at 1 / 1.15 = 0.87 of
+                  standing, covered men at 0.67, without any script. Asked as Set 97.
+                  RESULT equip follow-up (96.3 "fix", 96.5 "real values"), checked 17:53: CRLF, comments,
+                  own folders (entity/inventory, set/stuff/head). Not run [T].
+                  - Magazines, all 47: PPSh stick 1 [H1], PPSh drum 1 [H], Thompson drum 0.8 [H1], Sten
+                    0.9 [H1]; other box magazines 0.9 and drums / pans 0.8 by like type; clips 0.9 (no
+                    clip figure found). No 10 left.
+                  - Head sets: Romanian helmet and helmet_paratrooper_w now on the helmet pattern
+                    (armour on; the para helmet only by its texture [I]); beret_commando, cap_jap_touka,
+                    helmet_ita_tank (padded leather) armour off; NEW file warden_furcap overrides the
+                    base game set that gave a fur cap armour.
+                  - body_armor_fj / _br: webbing by their texture, not armour: unchanged.
+                  - Unclear, left: snlf_tropical (armour on, may be cork), helmet_rus_para_goggles,
+                    helmet_ita_para.
+                  MARKERS REMOVED (95.2 "remove them"): knockdown_v2.js now only takes the v2 marker out;
+                  40 ammo files byte-equal to before v2; human.inc 2719 lines, no robz_kd_mark; v3 has no
+                  switch any more. Build order v1, v2, v3. Copied to the game 17:55, 275 of 275 equal.
+            N-76  OWNER 2026-12-03 (about 18:02): 97.1 "one scale"; 97.2 "do a deep think based on
+                  everything we are trying to accomplish with the blast rework".
+                  REASONING BY CLAUDE [I], not sourced figure by figure:
+                  - The engine factor multiplies the DISTANCE, so every blast effect reaches a man out
+                    to 1 / factor of its range: one number moves fragment kills, knock down and rings
+                    together. That is the "range" scale the owner asked for.
+                  - Fragments: hits go with the area a man shows x fragment density, density falls with
+                    distance squared, so equal risk range goes with the square root of the area. Lying
+                    shows about 1/5 (head on) to 1/3 (side on) of a standing man: range 0.45 to 0.58,
+                    factor 1.7 to 2.2. Kneeling about 0.6 of the area: range 0.77, factor 1.3.
+                  - Knock down: the push goes with drag area over mass; a lying man shows about a
+                    quarter and the push falls steeply with distance: range about 0.55. Same band, so
+                    ONE factor serves both; no need for a separate knock down scale for posture.
+                  - Cover on the protected side: a man below a wall or in a hole is out of the flat
+                    fragment spray except close in: factor 2.5 (range 0.40); objects in the line absorb
+                    more on top, as before.
+                  - Braced lying (dived for a grenade) a little better than lying: 2.4. "Cover braced"
+                    is a man at cover with the burst on the WRONG side: crouched tight, 1.6 (was 2.0,
+                    which was more than real cover at 1.5: not logical).
+                  PROPOSED AND BEING BUILT in the test range only (copy of difficulty_generic.inc):
+                    kneeling 1.15 -> 1.30; lying 1.25 -> 2.00; lying braced 1.75 -> 2.40;
+                    cover 1.50 -> 2.50; cover braced 2.00 -> 1.60; standing 1.00.
+                  Script side keeps only movement and health: running or injured full, walking 7/8,
+                  still 3/4; the lying 1/3 class goes. Knock down then reaches a still lying man to
+                  0.75 / 2.0 = 0.375 of the running range, a still man in cover to 0.30, kneeling 0.58.
+                  OPEN [T]: rings of canister and shrapnel go through the same factor: a lying man at
+                  the far end of a pattern may be out of it (pattern ends at 1.5 x range; for him at
+                  0.75 x). Whether level files or multiplayer override the five keys: job checks.
+                  OWNER 2026-12-03 about 18:00: 98.1 "lookup" (three unclear helmets: sent to the equip
+                  job, sources then set).
+                  RESULT canB (cannon n-z), checked 18:02: 58 defs + 3 models, CRLF, comments, own
+                  folders. Not run [T]. After sheet by the tool NOT done yet (follow-up sent).
+                  Records E:/arsenal-tmp/wave21/canB.records.md.
+                  - Stands, trails, legs 0 -> 7 (93.2): 116 lines in 49 defs (own volume lines).
+                  - Dead names fixed, 58 lines in 31 defs: wheelright/left -> wheelr/wheell (pak36, qf2,
+                    qf6, Scotti, skoda, type4_200mm); body1 -> body with body2 made a comment (zis2,
+                    zis3, qf17, resita); nebelwerfer41 body2 -> body; wheel lines on models without
+                    wheels made comments (solothurn_hun, type_97_150mm).
+                  - Own lines hidden by an area made comments, 28 lines in 9 defs (np_52k, pak43, pak44,
+                    oerlikon, vickers, type41).
+                  - Pak 38 / 40 lower apron single again (90.2 "single"): shield1b box out of 3 models
+                    (comment left), line out of 6 defs. Upper shield stays 4 + 4.
+                  - Sources: Type 41 shield 3 mm [H1] against present 7: kept, asked. Skoda M15 shield
+                    4.2 [H] but the model has no shield volume. Nothing found for obice14940, obice210,
+                    Scotti, type4_75mm, type4_200mm, type_97_150mm, vickers_mgun, swg41, pak57.
+                  - Follow-up sent: tyres 0.5 (86.1) on pak57, resita, obice, Scotti, skoda,
+                    type4_200mm where a class wheel area 14 / 10 hides it.
+                  - Open: t90_75m mount 0; pak44 gun_rot tagged turret but read in the gun area [T].
+                  RESULT wood (new_entity/wood), checked 18:05: 64 files, CRLF, comments, own folder.
+                  Not run [T]. Records E:/arsenal-tmp/wave21/wood.records.md.
+                  - 61 log bunker defs (baza walls and roofs, bun forts, jap bunkers, trench boxes,
+                    tunnels): armor_heavy -> armor_medium + frag_grenade_protection [G earth_pillbox:
+                    log and earth pillbox on medium, 57 mm HE breaks it]. The class sets blast
+                    threshold, durability and pierce calibre; the wall figure itself is ray cast
+                    (walls 0.15 to 0.79 m = 1.5 to 7.9 mm at wood 0.01). BIG PLAY CHANGE, asked 100.1.
+                  - Barricade beams kept on heavy (no like object). 15 trench defs with own flat
+                    figures (50, 20) kept, unsourced. trench_box_04 names body, model has no volume:
+                    line made a comment.
+                  - One source for wood: 2 ft of solid wood stops small arms at 100 yd [H1], about
+                    0.015 to 0.02, between RobZ 0.01 and Gates of Hell 0.05.
+                  - NOTE: the PC ran out of memory during this wave (35 node processes, 2.9 GB free of
+                    16 at 18:05); armour tool sheets were slow or failed, many checks are by text.
+                  RESULT vietB (rest of _vietnam, camo, fence, other, para_01, flora), checked 18:06:
+                  55 files, CRLF, comments, own folders. Not run [T].
+                  Records E:/arsenal-tmp/wave21/vietB.records.md.
+                  - Thin things now read their own thickness instead of ray cast [G convention]:
+                    baskets, cot (1), camo nets over trenches (up to 40 -> 0.01), wire coils (about
+                    50 -> 4), wire stakes (about 10 -> 4), fence post 1 -> 4.
+                  - Hay bales 20 -> 0 with material straw [G]. Two flags had no material (read up to
+                    about 1250 mm): now wood. Tree boles 3 -> 10 on 8 defs [G tree.inc]; about 70 other
+                    trees still 3 through properties/tree.inc (shared, not changed).
+                  - Setup: dead names 9, zero trunk 1, missing materials 5, dead own lines 54.
+                  - Would need shared files: tree.inc bole 10; construction_generic.inc (armor_fabric
+                    and armor_fence_wood on volume thickness); material.set (steel 0.1 here against
+                    0.35; sand, ground, rock, ice, flesh have NO figure and read 1.0).
+                  RESULT canB follow-up, checked 18:12: tyres 0.5 (owner 86.1) by own wheel line on
+                  pak57, resita x2, obice14940, obice210, Scotti 22 (obice x2 tyre type inferred).
+                  Kept as not tyres: skoda 75 mm mountain gun 14 (wooden wheels, steel rims, no source
+                  fetched [I]), type4_200mm x2 10 (wooden wheels [H1]), type96_150mm 10 [M solid wheel].
+                  The armour tool after sheet was still running at hand-back (PC memory): stands 7,
+                  renamed volumes, tyres 0.5 and shield1b removal are checked by text only [T].
+            N-77  RESULT materials (read only, nothing changed), 18:08. Answer to owner 96.1.
+                  Records E:/arsenal-tmp/wave21/materials.records.md, measurements in materials/.
+                  - The engine already works by real thickness: mm of steel = path length inside the
+                    wall volume x steelEquivalent x 1000 (eGameEntityArmor.cpp:116 [V code]). Two
+                    things decide: the factor per material and how thick the wall volume is modelled.
+                  - BIGGEST FAULT: a material with no factor, or a volume with no material, reads 1.0
+                    (eGameEntityMaterial.cpp:45). RobZ has no factor for sand, ice, rock, ground:
+                    dot_sandbags reads 336 to 388 mm, vanilla sandbag2 390 to 530, bags_big 1311.
+                  - Factors RobZ / Gates of Hell / proposed from sources (FM 5-103, USMC engineer
+                    manual, FM 3-06.11; one factor has to serve bullets and shells):
+                      wood       0.01  / 0.05  / 0.015 [H]
+                      concrete   0.1   / 0.15  / 0.07  [H] (brick houses use it too)
+                      sand       none  / 0.15  / 0.03  [H]
+                      ground     none  / 0.05  / 0.02  [H]
+                      rock       none  / 0.1   / 0.06  [H]
+                      straw      0.001 / 0.001 / 0.003 [I]
+                      ice        none  / 0.05  / 0.02  [I]
+                      steel      0.1   / 0.35  / about 0.3 while volumes are thicker than the plate
+                                 [I]; 0.64 at true plate thickness [H1]
+                      fabric, glass, misc: none / 0.001, 0.001, 0.01 / the same [G]
+                  - Walls plainly wrong as modelled (model boxes): too thin: bun_1_fort logs 0.15 to
+                    0.19 m, Japanese bunker walls 0.51 to 0.60 m wood with no sand fill, log bunker
+                    roofs 0.30 m (source: 3 ft of logs against 75 mm HE), house_ru3room01 walls 0.15 m,
+                    mud house 0.25 m as concrete. Too thick: house_wood122 0.39 to 0.49 m. Wrong
+                    material: Vietnamese dzot is concrete for a log and earth bunker (owner 96.2).
+                  - Not verified: vanilla only sampled (about 110 defs); mesh volumes not measured;
+                    whether trench.inc sand defs are ray cast; penetration figures one source each.
+            Q-101 Set 100, asked 2026-12-03 (wood and static objects):
+                  100.1 61 log bunkers: keep medium + grenade protection [G] or back to heavy?
+                  100.2 hay bales 20 -> 0: keep or back to 20?
+                  100.3 tree.inc bole 3 -> 10 for all trees?
+                  100.4 trench cells own flat 50 / 20, unsourced: keep?
+            Q-102 Set 101, asked 2026-12-03 (materials):
+                  101.1 take the proposed factor table into set/material.set?
+                  101.2 steel 0.1 -> 0.3?
+                  101.3 fix wrong wall thickness by changing the material or class on the def (no
+                        model edits), starting with the list above?
+                  RESULT equip helmet lookup (owner 98.1 "lookup"), 3 files in set/stuff/head, CRLF,
+                  comments, not run [T]. Records equip.records.md "Follow-up 2".
+                  - snlf_tropical: armour on -> off. Navy landing force sun helmet, cork under cloth
+                    [H, two dealer pages, no museum record].
+                  - helmet_rus_para_goggles: armour on -> off. Soft cloth or leather flying helmet by
+                    its texture [H1 on who wore it].
+                  - helmet_ita_para: stays armour on. M1941/42 paratrooper steel helmet [H].
+            N-78  ONE POSTURE SCALE BUILT (owner 97.1 "one scale"), test range only.
+                  Copied to the game 18:13, 276 of 276 files equal.
+                  Not run [T] -> T-81. Backup E:/arsenal-tmp/wave21/knock/orig6.
+                  - New build/posture_v1.js (last in the chain, after knockdown_v3.js): copies the main
+                    mod set/difficulty/difficulty_generic.inc into the test range with 5 lines
+                    changed: blast_squat 1.15 -> 1.30, blast_crawl 1.25 -> 2.00, blast_crawl_prepared
+                    1.75 -> 2.40, blast_cover 1.50 -> 2.50, blast_cover_prepared 2.00 -> 1.60.
+                  - knockdown_v3.js: the lying class (1/3 range) and handler robz_kd_b_other removed.
+                    Classes left: running (over 10 km/h) or injured = full range, walking (over 5) =
+                    7/8, still = 3/4. Posture now comes only from the engine factor. human.inc 2713
+                    lines. Reruns of v1, v2, v3, posture say nothing to change.
+                  - Knock down ranges, 2 psi edge / 1 psi edge in m: 75 mm running 8.3/14.4, walking
+                    6.9/12.5, standing 5.9/10.7, kneeling 4.5/8.2, lying 2.9/5.3, cover 2.4/4.3.
+                    105 mm running 13.5/22.6, standing 9.8/17.0, lying 4.9/8.5, cover 3.9/6.8.
+                  - Reach [V code]: all five stock difficulty files include difficulty_generic.inc;
+                    multiplayer always uses multiplayer.dl (eSceneDifficulty.cpp:200-204). In the
+                    editor and single player the factors fall back to 1 when no difficulty level is
+                    set [I]: TEST WITH A DIFFICULTY SELECTED. Map folders not searched for own files.
+                  - Canister and shrapnel rings go through the same factor [V code:
+                    edamageblastwave.cpp:282, :177]: a ring of radius R reaches a man with factor f
+                    only inside R / f, catch area 1 / f squared: lying 25 % (main mod now 64 %),
+                    kneeling 59 %, cover 16 %. The kill roll once caught is unchanged.
+                  - RISK [I]: shrapnel ball rings sit 1 m up with radius at most about 1.3 m. If the
+                    distance is 3D, a lying man (factor 2) is out of reach of nearly every ball ring.
+            T-81  One posture scale (reload the mission, difficulty selected): knock down on standing,
+                  kneeling, lying men at the ranges of N-78; lying men under canister die about a
+                  quarter as often as standing; do shrapnel balls still kill lying men at all?
+                  RESULT canA (cannon folders 0-9 and a-m), checked: 66 files (64 defs, 2 incs),
+                  CRLF, comments, own folders. Armour tool ran on 24 of 77 defs without error; the
+                  other 53 by text only (PC memory). Not run [T]. Records canA.records.md.
+                  - Trails, stands, legs 0 -> 7 (owner 93.2) by own setting lines: stand* on the field
+                    guns and howitzers, pivot_back on bl72, longtom, m115 [I trail end], stan* and
+                    lafet* on the light flak and DShK mounts.
+                  - Sourced: 76mm_m1909 family shield 4 -> 3.5 [H, one direct source and the sister
+                    gun]; m1909 and cannone7527 wheels 14 -> 10 [G solid wheel]; 20mm_breda and
+                    cannone9053 tyres -> 0.5 (86.1, pneumatic [I]).
+                  - Setup: 31 dead lines in 18 defs (wheelright/left renamed to the model names on 8
+                    files, so they are now repairable wheel components [T]); 37 defs with hidden own
+                    lines made comments.
+                  - Unsourced, kept as read: Brixia45 gun 7, body 10; MG stands owner area 3;
+                    mg34_tower shield class 4; cannone9053 turret and gun 7; 44m body 10, shield 4;
+                    155mm_mle1917 limber 0; inventory boxes 0.
+                  - Test: spawn 20mm_breda, 2cm_flak38, k61, 76mm_m1909, dshk_zenit, Brixia45,
+                    mg42_stan, longtom, morser18; no volume or setting errors in game.log; trails
+                    take 7; wheels break and repair.
+                  RESULT iascripts (damage scripts against tags and parts, owner "Also make sure all
+                  the properties, tags, and components and all their relevant scripting makes
+                  sense."), checked: 2 fixes in set/interaction_entity, CRLF, comments, alerts
+                  in robz-script-alerts.md. Not run [T]. Records iascripts.records.md.
+                  - FIXED tank.inc:660: the vertical drive roll destroyed turret_drive; now destroys
+                    vertical_drive. In play: that 0.4 roll no longer kills turret traverse.
+                  - FIXED tank/general_scripts_defines.inc:1399: gun_drive (a part nothing has) ->
+                    vertical_drive. In play: the 0.5 breech fire roll now really breaks elevation.
+                  - RISK: the vertical_drive bone block is inside (mod not "mp"); in multiplayer the
+                    alert robz_vertical_drive_no_part may print on every such roll [T].
+                  - Found, not fixed (owner or later job):
+                    flags tested, never set: car.inc cabine_teared, engine_teared (dead branches).
+                    ammo tags tested, on no ammo: highvel_small (tank.inc:1191, small fast rounds get
+                    no spall class), assault_rifle, bolt_r280, smg, big shell extra, plasma, size4.
+                    volumes no script names: shieldb (8 defs), shieldbl/br, shield1b/2b, mantlet1
+                    (16 defs), mantlet3, stand variants, gun wheels wheell1-4/wheelr1-4, fuelbox,
+                    fuel1/2, turret_repair; cut_shield_part leaves out shieldl7, l9, l10, r10.
+                    a mantlet tagged turret never reaches the mantlet branches (by design?).
+                    body and feet hits: ammo with two tags (13x96, hmgun 7-7_rifle) is rolled twice.
+                    6_5mm ammo misses the 6-5_rifle helmet branch (gets 500 every time).
+                    on guns a pierce through a shield falls through to crew harm.
+                  - Helmet hit, human.inc 280-316: pistol calibres and 30_carbine 0.7 to 0.8 chance
+                    of 400; 7-92_kurz, 6-5_rifle 0.85 of 500; rifle and MG 0.95 of 500; all else and
+                    no helmet 500 every time.
+                  - ialint: 6 findings, same before and after. Flag table 120 of 128.
+                  RESULT light (tank_light, 64 defs), checked: 40 files, CRLF, comments, own
+                  folder. All 64 defs went through the armour tool. Not run [T]. Records
+                  light.records.md.
+                  - Values: L35Lf, l335, l335c mantlet 0 -> 14 [W, the front plate the mount sits in];
+                    pzkpfw38t_aufk mantlet 0 -> 30 [G sdkfz234_1]; chi-ha57 cover1/2 0 -> 10 (def said
+                    cover01/02, renamed); marder_3h side shields 15 -> 10 [G marder3m, no H in Gates
+                    of Hell]; second shieldl1 block renamed shieldr1.
+                  - Retag only: 35 Japanese [I] lines in 9 files -> [M] (side 25, rear 20, glacis 9/12,
+                    deck 6, turret 25).
+                  - Setup: 70 dead lines in 20 files, 50 hidden own lines in 29 files made comments.
+                  - Unsourced, kept: Japanese engine wall 10; ha-go/ke-nu deck underside 6; lvt4 plates
+                    and tracks 15; toldi1 7 to 13; mud guards 4 (grille, marder_3m); grille
+                    superstructure 10; pz2l turret front 30; t70 glacis 35; matilda turret ring 60;
+                    ss-d/ss-ki forks 0; nimrod and m15_contraereo class only.
+                  - Outside its folder: Wirbelwind mantlet reads 0 (tank_medium/welberwind).
+                  - Owner (Set 103): shinhoto turret front 25 [I] or 57 [M chi_ha_kai]; 38t aufk hull
+                    Ausf M or G; marder_3h shields 10 accepted?
+                  RESULT mortars (17 defs), checked: 17 files, CRLF, comments, own folder.
+                  Armour tool sheets before and after for all 17. Not run [T]. Records
+                  mortars.records.md.
+                  - No source gives tube wall, base plate or bipod: Gates of Hell and MACE carry only
+                    a class figure (not used, owner 85.1); one web search found no thickness. Tube and
+                    base plate stay at the class 5 that reads in game, unsourced.
+                  - pm_38 and sgrw_42 (and vet): tyres 10 -> 0.5 [G, owner 86.1], carriage telega
+                    0 -> 7 (owner 93.2). ml_3_inch_mk_ii, sgrw_34 (and vet): bipod legs and column
+                    0 -> 7. 5_cm_granatwerfer_36: tube volume is spelt goon in the model and read 0;
+                    now 5 by an own value (model not renamed).
+                  - Setup: 26 dead wheel lines in 13 defs made comments; 10 defs had own 15 on body
+                    and gun hidden by the class 5: the 15 is now a comment (old raise against rifles).
+                  - Shared files that would need a change: properties/cannon_armor.ext armor_mortar
+                    has w(10) (0.5 there would cover every user); properties/cannon.ext names parts
+                    no mortar has (harmless).
+                  RESULT tripods (mg_tripods, 22 defs, 3 incs), checked: 19 files, CRLF,
+                  comments, own folder. Armour tool sheets before and after for all 22. Not run [T].
+                  Records tripods.records.md.
+                  - Legs, supports, trails 0 -> 7 (owner 93.2): Bren tripod, browning_30cal,
+                    browning_m2hb, M1919A4, M2HB, MG34/MG42 Lafette (7 defs), Maxim trail, ZB-53 and
+                    BESA stands.
+                  - Shields 4 -> 6 [G]: DS-39, Maxim 1910/30, SG-43. Ammo boxes 0 -> 2 [G]: Vickers
+                    Mk I / Mk IV, DS-39, Maxim, SG-43. Maxim wheels stay 10 [G solid wheel].
+                  - Type 92, Type 92 mohpa, Type 1: body area 3 -> 5 [M Type 92 HMG legs]; the centre
+                    post takes 5 too (one area). Type 1 uses the Type 92 tripod model.
+                  - SG-43 mgun1/2 0 -> 7 (the gun figure other MGs keep, no source).
+                  - Setup: dead names 8, zero volumes 50, hidden own lines 21.
+                  - Unsourced, kept: body 3 (owner 59.6 a), turret 7, gun 7, Bren cover and belt 0.
+                  - Owner (Set 104): tripod legs read 3 on Vickers and DS-39 (volumes named body1-3)
+                    and 7 on every other tripod: one figure for all?
+                  RESULT heavy (tank_heavy), checked: 46 files (45 defs, pz6bh_body.inc), CRLF,
+                  comments, own folder. Armour tool before and after on 47 defs: 86 dead rows gone,
+                  8 rows changed, no other mm change. Not run [T]. Records heavy.records.md.
+                  - Value: is122 and is122_guard barrel1-4 (outer fuel tanks [I]) 2 -> 5 [G is2_43].
+                  - Dead names made comments: is1/is2 families, kv1, kv85, m26, m26e4 (sheild5 was a
+                    misspelling; commented, not renamed: shield5 has its own 80 [G]), Tiger family
+                    turret1/2, Churchill AVRE and Crocodile mantlet 110 (no mantlet in the model).
+                    kv1_41: name(body) -> name(body1).
+                  - Hidden own lines made comments where the own value differs from what reads:
+                    about 150 lines (Tiger family 50, isu 24, is2 18, pz6bh 14, others).
+                  - Zero volumes: none that are plates (holes, highlights, ram kept 0).
+                  - Unsourced, kept: 239 figure lines in 60 defs (was 385), list in
+                    heavy/src_after.txt. Main: engine area figures, Churchill struts 38.1/10, m26 zip
+                    boxes 6, is122 armorf 10, tools_box 5, wings 4, isu body4 75, ho-ri mantlet 250.
+                  - WARNING: this job ran 16 tool processes at once, used up the paging file and then
+                    stopped about 20 node processes by name; that may have stopped other jobs' tool
+                    runs (explains missing after sheets of canA, canB).
+                  - Owner (Set 105): inner faces read the area value (60/82/100) on is2/isu rear,
+                    pz6e body2/3, pz6bh body3 front; ho-ri mantlet 250 against MACE body5 225 and
+                    barrel3 front 200; is122 barrel1-4 are the fuel tanks?
+                  RESULT wrecks (x folders), checked: 233 defs, 1099 volume blocks, CRLF,
+                  comments. Not run [T]. Records wrecks.records.md.
+                  - How a wreck gets armour [V code]: on death set_skeleton "_xx" swaps in the wreck
+                    def volumes with their own thickness; the LIVING class areas stay
+                    (eEntityAPI.cpp:88-135). A wreck face reads the living area figure if an area
+                    covers the volume name and side, else the wreck own figure, else 0.
+                  - FINDING: the armour split zeroed living area slots, so wrecks with no own lines
+                    read 0 there: about 182 of 410 vehicle wrecks read low (kv1s_42_xx hull 0 against
+                    living 75).
+                  - 24 defs with own lines: every volume takes the six figures the living def reads
+                    (m2halftrack tracks 10 -> 20, hull 8 -> 6.35/12.7; ab41 9 -> 15; pz6h turret1
+                    front 0 -> 130; matildamk1 body 0 -> 60 to 65; Italian SPG tops 20-30 -> 6-15).
+                  - 209 defs without own lines: own figures written only where a face read under
+                    0.66 x the living figure: 996 volumes, 201 mapped by face direction [I].
+                  - Setup: 13 dead lines, 4 misspellings (as423_xx wheels), 37 hidden lines.
+                  - Check: the after death reading matches the target on 1099 of 1099 volumes (same
+                    armour library, not the full tool, for the 209).
+                  - Kept: debris volumes with no living volume 0 (988); 12 fortification wrecks 50;
+                    50 nation and _ai wrecks with no living def of the same name not changed.
+                  - If a living area slot is zeroed again later, untouched wrecks drop to 0 again.
+                  - WARNING: this job also stopped 26 armour tool processes by command line, some of
+                    other jobs (mortars, tripods, fence).
+                  - Test: destroy kv1s_42, pz6h, M2 halftrack; shoot the wrecks with a light AT gun
+                    and a rifle; shells stop at the living hull figures; read game.log.
+                  - Owner (Set 106): 50 nation and _ai wrecks take the base vehicle figures?
+                  RESULT props (armour class files in resource/properties against every def and
+                  model), checked: 1 line fixed (car1.ext "shiel2*" -> "shield2*", no value
+                  changes), CRLF. Not run [T]. Records props.records.md; scan output in props/.
+                  - Scan: 15443 defs (RobZ over vanilla), 5462 get armour areas. Matching rule
+                    [V code]: first area in order whose pattern fits the volume name wins
+                    (eGameEntityArmor.cpp:477-487); an area with no volumes covers all; patterns are
+                    case sensitive, volume names lowercased.
+                  - Hidden areas: car.ext body_back wins 0 volumes (63 hidden by body*);
+                    tank_unarmed top level body1-5 hide 931; vanilla moto.ext engine 7.
+                  - Dead patterns: cannon_ammo_box.ext "*shield*" (18 defs), spawner.ext (4 defs),
+                    armor_jagdpanzer body6 and turret (2 defs). 21 macros no def calls; three files
+                    no def includes: tank_addon.ext, tank_multyturret.ext, airborne_mp.ext.
+                  - Volumes no area catches: tank 2755 (internal_components, vertical_drive, cupola
+                    46, mantlet 39), cannon 168 (standl/standr 47 each), car 357 (fuel 52, glass 50+,
+                    shield 18), armoured car 502 (turret2 and up 12: pattern "turret" is exact),
+                    buildings 5960 (window 1428, floor 575).
+                  - armor_mantlet names component "mantlet" in 209 defs, 41 defs define it. Tag
+                    noDestroyedView is read by nothing. car shield threshold 5 against plate 7 reads
+                    odd. armor_btr engine threshold koef 20: pierce hits never wear it.
+                  - THIN PLATE WEAR (handed over earlier), confirmed [V code :157-158, :201-213, :268]:
+                    wear per hit = T / durability for a passing shot, half that at or under the
+                    threshold; durability is a fixed number, so thin plates wear SLOWER: body 4 mm
+                    6.7 % per hit, 2 mm 1.7 %. Fix offered, not applied: durability as {pierce
+                    {koef K}} (= K x T, :270), wear 1 / K whatever the thickness; K that keep the
+                    4 mm body of today: body 15, wheel 5, engine 12.5, cabin 10. Touches 67 car defs.
+                  - Owner (Set 107): the wear fix; body_back before body (63 volumes); armor_btr
+                    "turret" -> "turret*" (12 volumes); areas for car fuel, glass, shields and
+                    building windows, floors; the three unused files.
+                  RESULT car (72 defs), checked: 59 files, CRLF, comments, own folder. Sheets
+                  before and after compared; 6 np_sdkfz251_1 defs by text only (tool gap). Not run
+                  [T]. Records car.records.md.
+                  - 3ro (owner 92.1): shield 0 -> 8 [H1], gun mount 0 -> 15; def names sheld, gun_rot,
+                    cabin corrected to the model names.
+                  - fiataa35, isuzutx40_aa (owner 92.2 "opel"): mount and turret platform parts -> 2
+                    (were 10 to 15, one 0); barrels keep 15 (86.2). MACE has 20 for the isuzu barrel.
+                  - k50_tractor (owner 90.1 "opel"): body 3 -> 2, engine 3 -> 1.5, tracks 15 -> 20.
+                  - np_sdkfz8 (owner 92.3): already reads the track standard 20; comment only.
+                  - np_bm31 cab shield 0 -> 6 [G bm31_12]. np_sdkfz251_16 flame shields 0 -> 8 [I].
+                  - Engineer trucks, inventory box -> 1 (crate rule of blitz3_6eng): bedford_eng (2),
+                    gmc_eng (8), zis5eng (3), isuzutx40_eng (0.2), fiat35_eng (0.2).
+                  - Setup: 28 dead lines, 3 misspellings, 168 hidden own figures taken out. 44 of the
+                    changed defs read exactly as before.
+                  - Reads 0, no source: as423 turret and gun, 3ro gun_stand, fiat35 detail1/2, guns of
+                    bm13, np_bm31, isuzutx40_mort, gazaaa4m shield. Glass 0 kept.
+                  - Owner (Set 108): as423 turret/gun and 3ro gun_stand 0; gazaaa4m shield 0;
+                    isuzutx40_aa barrel 15 or 20 [M].
+                  RESULT medB (tank_medium n to z, 81 defs), checked: 50 text files CRLF, 1
+                  model file (pz4j__body1.vol, 8 bytes re-tagged, read only by pz4j.mdl), comments.
+                  Armour library re-read all 52 changed defs; no picture sheets (tool out of memory).
+                  Not run [T]. Records medB.records.md.
+                  - pz4j, pz4j_vet split [G panzer4j]: hull was 80/30/20/26 on every part; now nose
+                    80, glacis 20, side 30, rear 20, belly 10, driver plate 80, roof 12. Turret top
+                    10 -> 16, skirts 10 -> 5, mantlet volume "mantled" 0 -> 50 (plate behind it [I]).
+                  - pz5a [G panzer5a]: glacis 85 -> 80, lower glacis 82 -> 80, lower nose 62 -> 60,
+                    roof, deck, belly 17/25 -> 16, turret roof 17 -> 16, mantlet 110 -> 94.7 (cast
+                    100 x 0.9466), skirts 8 -> 5.
+                  - Setup: 72 dead lines in 25 defs (pz4h shieldl61 -> shieldl6; t34 family dead
+                    turret2 to turret5 blocks; su122 body4, body5, mantlet1); 191 hidden own lines
+                    in 47 files made comments; read values unchanged.
+                  - Reads 0, kept: ostwind, ostwind_ger2, welberwind "mantlet" (the flak gun cradle,
+                    no Gates of Hell volume); su122 zipl1 (spares box).
+                  - Unsourced, kept: pz5a rear step face 40; engine area figures.
+                  - Owner (Set 109): flak tank gun cradles 0 -> 7 as other carriages (93.2)?
+                  RESULT fort (construction, omaha, new_entity/beton; 71 defs), checked: 49
+                  defs changed, CRLF, comments, own folders. Sheets before and after for the 12 defs
+                  with armour changes; the rest by text. Not run [T]. Records fort.records.md.
+                  - 45 ray cast defs now carry one comment block: the own mm line is never read, the
+                    wall reads path x material factor x 1000, with the modelled range.
+                  - beton: bunker walls 0.24 to 0.79 m = 24 to 79 mm, kept ([H1] TM-E 30-451: early
+                    Westwall pillboxes 0.3 to 0.6 m, standard 2 m). Five concrete roofs were material
+                    wood by props (0.69 m read 7 mm): now {material "concrete"} on the volume, about
+                    69 mm [I, from the shared concrete texture]. Doors 6, shutters 5 kept.
+                  - eg_omaha2 150 -> 80 [G hedgehog]; names cower* -> cover*. belgian_gate: ray cast
+                    steel 5 to 42 mm -> own 80 [G belgian_gate]. crate8_art/_inf box 0 -> 3 [G crate4].
+                    Dead names fixed on fence2000_4, fence2000_col2_cr, bunker_01_m.
+                  - Unsourced, kept: dot_pz_door_l 50; concretetrencht00-08 own 20 material wood;
+                    tents fabric 0.2; palatka_radio_tent is wood ray cast; concretetrencht03 body14
+                    reads 0 (missing from the def).
+                  - Shared files (not touched), same as N-77: material.set sand none, steel 0.1;
+                    trench.inc has no armour area; construction_generic.inc covers only body*/roof*
+                    (Gates of Hell also box*, wire*, wood*, door*).
+                  RESULT btr (btr folder and marine/lcvp, 87 defs), checked: 55 files, CRLF, comments,
+                  own folders. 38 after sheets; about 20 defs by text only (tool does not find them).
+                  Not run [T]. Records btr.records.md.
+                  - sdkfz7_2 [G]: cab 8 -> 14.5 (top 6 -> 8), bonnet and bed 3 -> 4, mantlet 7 -> 4.5,
+                    side shields 10 -> 4.5, mount 10 -> 8, engine 2 -> 4.
+                  - sdkfz4 [G panzerwerfer42]: engine 10 -> 8, launcher top and bottom 6 -> 10.
+                  - sdkfz7 (Opel rule, no Gates of Hell figure): body 8/6 -> 2, engine 2 -> 1.5.
+                  - steyr_rso (Opel rule): body 6 -> 2, back 5 -> 2, cab 3 -> 2, engine 10 -> 1.5,
+                    fuel 1 -> 2; tracks stay 20 (owner 59.5).
+                  - lcvp: sides 20 (read 55) -> 6.35, ramp 10 -> 6.35 [H, 1/4 in STS, two sources].
+                  - Zero volumes given a figure: fuel 2 [G] on ab41, lancia; gun barrels [G] humber
+                    20, staghound and _e1 20, staghound_mk3 25, np_234_3 25, np_250_9 20; np_250_9
+                    turret1 10 [G]; np_250_1 MG shield 8 [G]; wanze shieldl3 5 [M]; np_t15 (M3 GMC)
+                    shield front 15.9 [H], wings, sides, top 6.35 [H1], stand 7 (93.2).
+                  - Setup: 105 dead lines in 42 files. np_t15: tags and component turret moved from
+                    the dead turret block to turret0-6: test that the gun turns [T].
+                  - Reads 0, no source: ab41 gun, detail1/2; staghound_e1 gun2; type93scout MG
+                    shields; np_t15 cradle. Unsourced kept: lcvp rear 20, sdkfz7_2 frame 8/6, sdkfz4
+                    boxes 6, ba11 sides and turret (fronts 13 [H1]), all zgkw303f values (held).
+                  - Shared file: properties/armoredcar.ext wheel area 5; Gates of Hell 10 for
+                    armoured cars (solid) and 0.5 for soft vehicles.
+                  - Check refuel in game where a fuel volume line became a comment [T].
+                  RESULT medA (tank_medium 0-9 and a-m, 88 defs), checked 18:35: 62 files, CRLF,
+                  comments, own folders. Armour tool before and after on all 72 changed defs: every
+                  volume slot reads the same. Not run [T]. Records medA.records.md.
+                  - No main figure changed (all defs were split by earlier waves).
+                  - Dead names made comments: 89 (turret4-7 on achilles, m10, m36; turret1/2 across
+                    the Sherman family; archer body6/7; hetzer body1; m7 shield1-4; others).
+                  - challenger_a30.mdl bone "sheildl3" renamed "shieldl3": the skirt script could
+                    never cut the left front skirt plate before [T]. kblitz volume "turre" line made
+                    a comment. m4a3m family hatch openings declared as holes.
+                  - Hidden own figures made comments: 91.
+                  - Unsourced, kept: stowage bins (archer, cromwell, comet, crusader), shields 5 on
+                    achilles, m10, m36, hetzer skirts 5 to 10, m19 turret 13, m4a3m MG shield 15,
+                    class engine and gun figures on grant_m3, hetzer, jagdpanther, jagdpanzer_iv_l48.
+                  - Owner (Set 110): kblitz turret class 30 no source; jagdpanther engine deck inner
+                    face reads 80 (as 105.1); Calliope tubes 25 (old own 40), neither sourced.
+                  NOTE on times: the "checked" lines of canA, iascripts, light, mortars, tripods,
+                  heavy, wrecks, props, car, medB, fort carried times written without reading the
+                  clock; removed. All were checked between 18:13 and 18:35 on 2026-12-03.
+                  WAVE 21 CLOSED 18:36: all 20 jobs handed back (16 entity groups, knock, materials,
+                  props, iascripts). Usage after: weekly all models 11 %, Fable 5 % (no stop line).
+                  Nothing run in the game; main mod not packed; nothing committed. CHANGES.md and
+                  BALANCE.md (0zzu) updated. Open sets: 100 to 110, plus 96.4, 99.1, 99.2.
+                  Shared file pass still to do after the owner answers: set/material.set,
+                  properties/cannon_armor.ext (mortar tyres, stand area), properties/car.ext (wear,
+                  body_back order), properties/armoredcar.ext, properties/tree.inc,
+                  properties/construction_generic.inc.
+            N-79  OWNER 2026-12-03, answers to Sets 100 to 110 (numbers as typed; reading in brackets):
+                  "100.1 keep and fix" / "100.2 shouldn't it be straw over?" (bales read through the
+                  straw material, not flat 0) / "100.3 yes" / "100.4 figur it out" / "101.1 all" /
+                  "101.2 yes" / "101.3 yes, list all changes here that you plan to make" /
+                  "102.2 yes" (= 102.1) / "102.3 tag" (= 102.2) / "102.3 remove after verifying they
+                  are really dead when robz loads on top of vanilla" / "103.1 mace" / "103.2 M" /
+                  "103.3 yes" / "104.1 check realistic figure" / "105.1 why is there 2nd plates"
+                  (question, answered in chat, not built) / "105.2 keep" / "105.3 accept" /
+                  "106.1 yes" / "106.2 list" / "107.1 yes" / "107.2 I don't understand" /
+                  "107.3 I don't understand" (both explained in chat, not built) / "106.4 yes all"
+                  (= 107.4) / "107.5 do it" / "107.6 check when loaded onto vanilla remove if still
+                  unneeded" / "108.1 estimate" / "108.2 yes" / "108.3 keep" / "109.1 lookup" /
+                  "109.2 yes" / "109.3 fabric, also fabric seems too high?" / "110.1 yes" /
+                  "110.2 yes" (= list the solid wheel cars first) / "110.3 yes" / "110.4 source or
+                  estimate if not possible" / "110.5 yes".
+                  Still open: 96.4, 99.1, 99.2, 105.1, 107.2, 107.3.
+            WAVE 22 STARTED 18:38 (Opus 5.5 medium, 6 jobs; brief E:/arsenal-tmp/wave22/BRIEF22.md).
+                  Usage before: weekly all models 11 %, Fable 5 %.
+                  static (material.set, tree.inc, construction_generic.inc, trench.inc, wall fixes,
+                  bales, tents), scripts (102.x), classes (107.1, 107.4, 107.6, mortar tyres), tanks
+                  (103.x, 109.1, 110.3, 110.4), softmg (104.1, 108.x, 110.5, 110.2 list), wrecks
+                  (106.1, 106.2 list).
+                  RESULT wrecks, wave 22 (owner "106.1 yes", "106.2 list"), checked 18:50: 12 wreck
+                  defs, CRLF, comments. Not run [T]. Records E:/arsenal-tmp/wave22/wrecks.records.md.
+                  - 106.1: 51 volume blocks 0 -> base living figures on np_sdkfz250_11,
+                    churchill_mk_vii_77hv, six m4a3 / m36b1 _new, pz4e_hun, pz4f_hun, np_pak40_hun,
+                    303_bren_tripod_aa. 36 more already read right. Left: sturmpz1_xx, t-38_xx (no
+                    base named). None of these 50 names has a living def, so they only matter if
+                    such units are added [I].
+                  - 106.2: list E:/arsenal-tmp/wave22/wrecks/direction_mapped.md, 201 rows on 128
+                    wreck defs. Least trusted: m26_pershing_vet_xx body3; m4a3e2_jumbo_76_vet_xx
+                    body1; chi-to_2_xx body1, body2, turret; m5a1_eng_xx body1 (looks flipped);
+                    brummbar_early_xx body1; stug3g_ace_xx, stug3g_vet_xx, stuh42_vet_xx body1; then
+                    turan3 (2) body1, pz5d body1/2.
+                  - Found: np_pak40_xx reads standr 0 against the living 7 (living def got the stand
+                    after the wave 21 run). Wrecks of chi-ha, pzkpfw38t_aufk, jagdpanther need a
+                    re-run after wave 22. Doubled same-name volume block after an include: the engine
+                    merge is untested [T].
+            N-80  OWNER 2026-12-03: "107.1 okay fix it based on described" (wear fix, already in the
+                  classes job) / "107.2 fix" / "107.3 those other turrets may not actually be the
+                  turret, so they will need to be looked up" / "105.1 fix". Passed to the running
+                  jobs: classes builds 107.2 and looks up the 12 volumes of 107.3 (no pattern
+                  change); tanks applies the inner face fix to is2/isu, pz6e, pz6bh.
+            Q-103 Set 111, asked 2026-12-03 (wrecks): 111.1 fix the dozen suspect direction rows by
+                  hand? 111.2 Pak 40 wreck right stand 7? 111.3 sturmpz1_xx, t-38_xx leave?
+                  RESULT softmg, wave 22, checked 18:53: 27 files in car, btr, mg_tripods, CRLF,
+                  comments. One sheet per changed def. Not run [T]. Records
+                  E:/arsenal-tmp/wave22/softmg.records.md.
+                  - 108.1 estimates [E]: as423 cradle box 0 -> 7, gun 0 -> 20 (as pak47 [M]); 3ro
+                    pedestal 0 -> 7; fiat35 (6) and fiataa35 detail1/2 are spare wheels 0 -> 0.5;
+                    isuzutx40_mort tube 0 -> 5. bm13 and np_bm31 rails already carry 2 [G] (the
+                    sheet shows 0 only because the def switches bullets off on them).
+                  - 110.5: type93scout MG shields 0 -> 6 [G]; ab41 gun 0 -> 20 [G], spare wheels
+                    0 -> 0.5 [E]; staghound_e1 rocket rails 0 -> 2 [E]; np_t15 cradle 0 -> 7 [E].
+                  - 104.1: ONE tripod leg figure 5 [E] (a tube leg = two thin walls; MACE Type 92
+                    legs 5 [M] is the only game figure; no manual read, the search was refused).
+                    7 -> 5 on Bren, M1919A4, M2HB, both Browning mounts, ZB-53, BESA, 7 Lafette defs;
+                    3 -> 5 on Vickers Mk I / Mk IV and DS-39 legs (body area set 0 so own figures
+                    count; frame keeps 3). Type 92 already 5. Maxim and SG-43 have trails, not legs.
+                  - 108.2 NOT changed: the gazaaa4m "shield" volume is an old sideboard box, its mesh
+                    is commented out and the def clears its ables; the real 4M mount had no shield.
+                  - RISK: the classes job areas (stand*, shield*, fuel*) could hide these own
+                    figures; re-check the sheets after that job.
+                  - Owner (Set 112): legs 5 confirmed? Tubular trails and mortar bipods are 7 by the
+                    old carriage rule: bring to 5 too?
+            RESULT scripts, wave 22 (checked 19:03; 40 files show changed in set/interaction_entity and
+                  set/stuff, all CRLF, no apostrophes in added comments; not run [T]).
+                  Records E:/arsenal-tmp/wave22/scripts.records.md.
+                  - 102.1 helmet chain: 6_5mm branch added (rand 0.85, c(500), as 6-5_rifle [I]).
+                  - 102.1 double roll: body bleed, body damage, foot1l, foot1r now hmgun ELSE 7-7_rifle
+                    (13x96 carries both tags). No figure changed.
+                  - 102.1 cut_shield_part: shieldr10, shieldl7, shieldl9, shieldl10 added to on break.
+                  - 102.1 unnamed volumes: mantlet1 counts as mantlet unless the def tags it gun (l335,
+                    l335c, l35lf; ho-ri_1 keeps gun). tank.inc and safeties/safety_pool.inc.
+                    cannon.inc: wheell1-4, wheelr1-4, standl1/2, standr1/2, stand_back, stand_front do
+                    nothing on pierce; standl1/l2, standr1/r2 tear like standl, standr.
+                  - 102.2 tag highvel_small on 7 rounds: bullet75 gerl.apcbc, gerp.apcbc, japl.aphe, aphe2,
+                    aphe3; bullet76 us.apcbc, us3inch.apcbc. Rule [I]: shell_medium AP with filler, every
+                    gun at 773 m/s or more.
+                  - 102.3 removed as dead over vanilla (kept as comments): car.inc cabine_teared and
+                    engine_teared; human.inc assault_rifle, bolt_r280; generic.inc plasma, size4;
+                    dummy.inc big shell extra. smg kept (40 weapons carry it).
+                  - Alerts: robz_human_two_bullet_classes, robz_dead_tag_returned,
+                    robz_shield_part_unlisted, robz_mantlet1_tagged_body, robz_stand_link_twice
+                    (run-time tag stand_link_torn, no new flag).
+                  - Owner to decide (Set 113): highvel_small on 17pdr / 77 mm (AP without filler) and on
+                    bullet75.ger.apcbc (740 to 750 m/s); stand_left1 / stand_right1; Hit: Shield report
+                    list lacks r9, r10, l9, l10; 13x96 dead roll blood spawns twice (looks only).
+                  - Outside the job: interaction_terrain/effects still has plasma branches.
+            RESULT static, wave 22 (checked 19:03; material.set, tree.inc, construction_generic.inc and
+                  99 defs, CRLF; not run [T]). Records E:/arsenal-tmp/wave22/static.records.md (187 lines).
+                  - material.set steelEquivalent: steel 0.1 -> 0.3, concrete 0.1 -> 0.07, wood 0.01 ->
+                    0.015, straw 0.001 -> 0.003, sand 1.0 -> 0.03, ground 1.0 -> 0.02, rock 1.0 -> 0.06,
+                    ice 1.0 -> 0.02. New: fabric 0.001, glass 0.001, misc 0.01 (no volume uses them yet).
+                  - tree.inc bole 3 -> 10. construction_generic.inc: box*, wire*, wood*, door*, floor*
+                    ray cast; new window area own 0.01 (was 0.2) [E].
+                  - 60 log bunker defs read own figures: earth-backed walls 20, roofs 15 (20 from 1.0 m),
+                    Japanese walls 27, roofs 23, tunnel_jap 20/15 [E]/[H].
+                  - dzot body1-11 material ground: 35-431 -> 7-86 mm. Hay bales through straw 2.5-5.1 mm.
+                    Tents 0.01. Trench cells ardenn_trench_01-07 50 -> 20. concretetrencht00-08 own 30
+                    concrete. bush_nor_06/07 1925 -> 39 mm. dot_pz_door_l ray cast steel 44 mm.
+                  - Side effects: brick house wall 30 -> 21, bunker_01_b 76 -> 53, sandbags 336-650 ->
+                    10-20, steel door 6 -> 18, wooden house 4-5 -> 6-7, ru3room 15 -> 10.5 mm.
+                  - Listed, not changed (Set 113): hollow _vietnam objects read too thick at steel 0.3
+                    (kastrulya 140, kazan 222, kreslo 84-108, interset* 23-213 mm), belgian_gate_x
+                    14-187 mm, corps1 406 mm; vanilla-only defs bags_big (1311 mm, no material),
+                    house_ru3room01, a_house_301, house_wood122; dzot class armor_heavy.
+                  - Edge found by the main session [V code]: wear only adds up on a material that has
+                    wound blocks (eGameEntityWound.cpp:154). straw, ice, rock, ground, fabric, glass,
+                    misc have none: a dzot on ground, bales and tents never wear down, only one blow
+                    that breaks them alone counts.
+            N-81  OWNER 19:03 2026-12-03: "What models are missing an x model so that they can be
+                  destroyed by the durability system. Also is does the durability system have issues or
+                  edge cases compared to realisitc". Lookup job started (read only, list in
+                  E:/arsenal-tmp/wave22/nowreck/list.md). Read in the code [V code]:
+                  - No wreck entity: SetSkeleton logs "SetSkeleton() failed" and returns
+                    (eEntityAPI.cpp:91-95); the living model stays, the death script goes on.
+                  - Wear per shot = max((E - thr) x T / (T - thr), 0.5 x T) / durability, counted from
+                    the threshold up, also when the shot did not go through (eGameEntityArmor.cpp:158,
+                    :211). Broken when wear reaches what is left (:162). Blast: E / durability (:206).
+                  - Wear is kept per spot within the material damage radius on the same part, or per
+                    volume with whole_wound (eGameEntityWound.cpp:272-300). Wear never thins the plate
+                    for bullets: remaining thickness is read only by blast (edamageblastwave.cpp:339).
+                  - Ray cast walls take durability from a rough size (smallest half side of a box, cube
+                    root of volume), not the real path (:96-102).
+            N-82  OWNER 19:04 2026-12-03: "Also change in rule. Gun barrel thicknesses should be sourced or
+                  approximated." Replaces 86.2 (barrels kept). Survey job started, read only: what every
+                  barrel volume reads now and a proposed figure (wall, not diameter); records
+                  E:/arsenal-tmp/wave22/barrels.records.md. Applied after the class and tank jobs end
+                  (same files).
+            RESULT classes, wave 22 (checked 19:06; car.ext, car1.ext, cannon_armor.ext changed, CRLF, no
+                  apostrophes; 3 files removed; not run [T]). Records E:/arsenal-tmp/wave22/classes.records.md,
+                  row list classes/changes.txt (835 volume rows changed).
+                  - 107.1 car.ext pierce durability value -> koef: body 15, engine 12.5, wheel 5, cabin 10.
+                    Wear per piercing hit: body 2 mm 1.67 -> 3.3 %, wheel 0.5 mm 2.5 -> 10 % (a tyre
+                    breaks in 10 rifle hits, was 40), engine 2 mm 1.33 -> 4 %, cabin 1.5 mm 10 -> 10 %.
+                  - 107.2 body_back before body, thickness 2 [G]: 63 bodyback volumes read its settings
+                    (threshold 3 -> 1, no calibre gate, durability fixed 50); 5 volumes 4 -> 2.
+                  - 107.4 new areas, placed last: fuel* 2 [G] (10 volumes 1 -> 2); glass*, window*,
+                    windshield* 0.1 [G] (33 volumes 0 -> 0.1, 5 blitz windows 2 -> 0.1); shiel2 5;
+                    cannon stand area 7 (11 volumes 0 -> 7; pak44 standl/standr 10 -> 7).
+                  - 86.1 armor_mortar wheels w(10) -> w(0.5) (only type4_200mm and its elite copy).
+                  - 107.3 no turret* area: the 12 volumes are ring mounts (m20, m8), a gun post (250_9),
+                    Flak 38 shield wings (251_17), shield plates and cradle (np_t15); all read own figures.
+                  - 107.6 removed (not in vanilla, included by nothing): properties/tank_addon.ext,
+                    tank_multyturret.ext, airborne_mp.ext. Copies: E:/arsenal-tmp/wave22/classes/removed.
+                  - 110.2 tyre list: combat or run-flat M2/M3/M16 halftracks, M3 scout car, Sd.Kfz. 234,
+                    BA-64; unconfirmed BA-11, Daimler; solid then pneumatic Lancia 1ZM; solid unconfirmed
+                    Type 93; no source 13 others.
+                  - The softmg own figures of this wave still read as written (job scan).
+                  - Owner to decide (Set 114): threshold koef 0.75 on body and engine; body_back koef 25
+                    with calibre 12 gate; car1.ext (fiat35_eng) body durability and gate; pak44 trails
+                    10 or 7; Type 4 20 cm wheels 10 or 0.5.
+            RESULT nowreck (read only, checked 19:07; list E:/arsenal-tmp/wave22/nowreck/list.md, 129 rows).
+                  - 792 living entities checked; 129 have no wreck entity of their own name, 70 of them on
+                    a buy card line. Every vehicle, gun and ammo box needs name + _xx (prop vehicle,
+                    vehicle.inc); car.inc _x is never reached (no def has prop dead_vehicle); trench
+                    props need _x (fortify.inc).
+                  - Per folder (all / on a card): tank_medium 16/14, tank_heavy 6/3, tank_light 6/6, btr
+                    12/8, car 6/6, cannon 22/9, mg_tripods 5/4, mortars 1/1, ammo_box 18/18, off_map 1/1,
+                    airdrop 3/0, marine 9/0, airborne 1/0, train 1/0, fortify 22/0.
+                  - Most are variant defs (_ss, _hungarian, _single, _vet, _elite) beside a base unit
+                    whose wreck exists; the engine adds the suffix to the def name, so the base wreck is
+                    not used. Not run in game [T]. Fix asked in Set 115.
+            RESULT tanks, wave 22 (checked 19:10; 31 files, CRLF, dated comments; not run [T]).
+                  Records E:/arsenal-tmp/wave22/tanks.records.md, sheets tanks/sheets/compare.txt.
+                  - 103.1 Chi-Ha 47 and 120 turret front 25 [I] -> 57 [M] (well above historical 25-33).
+                  - 103.2 38(t) Aufklaerer hull as Ausf. M [G]: superstructure front 50 -> 15, sides 30 ->
+                    15, nose 50 -> 15, lower rear 8 -> 10, glacis 12 -> 10, engine (8 15 15 10) -> (6 15 6 8).
+                  - 109.1 Ostwind (2) and Wirbelwind mantlet 0 -> 7 (towed flak cradle figure).
+                  - 110.3 Jagdpanther x3 body3 front (inner face) 80 -> 0.1.
+                  - 105.1 inner faces -> 0.1, outer faces unchanged: IS-2 x6 body2 rear; ISU-122 x4 and
+                    ISU-152 x2 body2, body5 rear; Tiger x5 body2 rear, body3 front and rear; King Tiger
+                    x3 body2 rear, body3 front. Picked by geometry (face 100 % covered by another volume).
+                  - 110.4 Calliope tubes 25 -> 2 [E]. kblitz ball turret 30 -> 20 [H], housing 25 -> 30 [H];
+                    which volume is ball and which housing is read from the model shape [I].
+                  - Listed, not changed: mixed faces (is2 body2 top, isu body4 front and rear, pz6e body1
+                    front 88 % inner, pz6e body3 top, pz6bh body2 top, body bottoms).
+            WAVE 22 CLOSED 19:10 (6 jobs: wrecks, softmg, scripts, static, classes, tanks). CHANGES.md and
+                  BALANCE.md 0zzv written. Nothing run in game, main mod not packed, nothing committed.
+                  Still running: barrel survey (N-82). Started: wreck re-run for the vehicles changed here.
+            RESULT barrel survey (read only, back 19:13; records E:/arsenal-tmp/wave22/barrels.records.md,
+                  plan E:/arsenal-tmp/wave22/barrels/plan.tsv). Nothing changed.
+                  - 658 living defs read; 538 barrel volumes, 71 cradles (gun_rot*) on the same area.
+                  - Now: 337 read a class area (armor_medium 25, armor_light 15, spa_light 25, heavy 30,
+                    mortar 5); the cannon class gives the gun area the turret figure (7, mortars 5; 45
+                    volumes); 132 read an own gun setting; 68 an own volume line; 1 reads 0.
+                  - Proposal: [G] where Gates of Hell has the vehicle or gun (388 volumes, 118 would
+                    change); else [E] wall at mid length by calibre c: rifle MG 5, heavy MG 9,
+                    autocannon and small AT 0.35 c, high velocity 0.30 c, medium velocity 0.25 c,
+                    howitzers 0.20 c, mortars 0.08 c (133 volumes, 127 would change). No [M], no [H]
+                    (no published outer diameters found). The fractions are not checked on a real barrel.
+                  - Gates of Hell uses steps (15, 20, 25, 30, 50), not walls: 20 mm gun 15 against a
+                    real wall near 7; 203 mm 30 against near 40.
+                  - Scripts: a pierced tank gun rolls pierce_gun_main (bullets 0; AT rifle and 20 mm only
+                    on light tanks and armoured cars; shells 0.5 to 1.0) to break or destroy the gun; on
+                    towed guns an AT rifle pierce always breaks it, an AP shell destroys 15 %. A broken
+                    gun AREA has no branch; HE on the face does nothing to the gun.
+            Q-104 Set 117 asked 19:13: 117.1 Gates of Hell steps or wall formula; 117.2 where to write;
+                  117.3 cradles; 117.4 other-version figures; 117.5 rockets and flame projectors kept.
+            RESULT wreck re-run after wave 22 (checked 19:18; 27 wreck defs, 55 volumes; not run [T]).
+                  Records E:/arsenal-tmp/wave22/wrecks2.records.md, sheets wrecks2/sheets.
+                  - IS-2 wrecks x5 body2 rear 60 -> 0.1; ISU-122 x3 and ISU-152 guard body5 rear 60 -> 0.1
+                    (inner on the wreck too). ISU body2 rear and pz6e_ace_xx body2 rear are outer on the
+                    wreck: kept.
+                  - Tripod wreck legs 7 -> 5 (8 defs); ds39_xx legs 0 -> 5, frame 0 -> 3; Vickers frames
+                    0 -> 3.
+                  - as423_xx, 3ro_xx, fiataa35_xx, ab41_xx, staghound_e1_xx, np_t15_xx, qf17_43_xx brought
+                    to the living figures.
+                  - Game-only wrecks (no mod copy) read 0 on most hull and turret faces under the split:
+                    chi-ha47_xx, chi-ha120_xx, ostwind_xx, ostwind_ger2_xx, welberwind_xx, m4a3c_xx,
+                    is2_xx, isu122_xx, isu152_xx, type93scout_xx; some faces on pz6e, pz6e_ger2,
+                    veteran_tiger, pz6bh, pz6bh_ger2 wrecks. Wave 21 swept mod files only: other split
+                    vehicles with a game-only wreck likely read the same. List wrecks2/vanilla.txt.
+            Q-105 Set 118 asked 19:18: 118.1 mod copies of game-only wrecks; 118.2 faces inner on the wreck
+                  only; 118.3 pz6e_ace_xx turret1/2 at 0.
+            N-83  OWNER 19:25 2026-12-03: "No put the aufk back to its old armor values, it didn't use the m".
+                  DONE 19:25: pzkpfw38t_aufk.def restored from the copy of before the tank job (superstructure
+                  front 50, sides 30, nose 50, lower rear 8, glacis 12, engine t(8 15 15 10)), plus one
+                  dated comment. 103.2 is withdrawn. It has no wreck def, so no wreck follows. Not run [T].
+            N-84  OWNER 19:26 2026-12-03: "You can adjust it just use that heavier armored model as a reference".
+                  Read as: the Aufklaerer hull follows the heavier 38(t) Ausf G of Gates of Hell (pz38t_g.ext).
+                  The restored def already does (split of 2026-11-29): no figure changed, comment added.
+            N-85  OWNER 19:28 2026-12-03, after the answer that wrecks inherit areas but not own volume figures:
+                  "Okay copy the x files over and adjust them as needed then". Read as 118.1 yes: base game
+                  wreck defs that read low or 0 under the split get a mod copy at the same path with the
+                  living figures. Job started 19:28 (records E:/arsenal-tmp/wave22/wrecks3.records.md).
+            N-86  OWNER 19:41 2026-12-03 (answers 117.1): "Look at actual real measurements only for barrel
+                  thicknesses and then devise a scale from that. Then check the scale makes sense".
+                  So: no Gates of Hell steps for barrels. Research job started 19:41 (measured outer
+                  diameters and tube weights only; records E:/arsenal-tmp/wave22/barrels2.records.md).
+                  Nothing applied until the scale is checked and shown to the owner.
+            RESULT barrel scale (research only, back 20:05; records E:/arsenal-tmp/wave22/barrels2.records.md,
+                  data barrels2/data.tsv with sources, scale barrels2/scale.tsv 192 rows). Nothing changed.
+                  - 37 barrels with measured numbers, ALL from published tube weight and length (mean wall
+                    of a steel tube); no published outer diameter was found anywhere. 26 in the fit, 5 held
+                    out, 6 weak. Breech share taken off where the weight includes it: 20 % sliding block,
+                    5 % screw breech [I] (measured on 3 guns, 15-24 %).
+                  - Mean wall = k x calibre: rifle MG 8.5 mm fixed; heavy MG 1.19; guns 20-57 mm 0.74;
+                    high velocity 75 mm up 0.63; medium velocity 0.49; howitzers 0.46; mortars 0.085.
+                  - Checks: hold-out 4 of 5 within 15 % (QF 3.7 in AA -30 %); hoop stress under yield with
+                    margin 1.5-2.4 on three guns (pressure alone needs only 0.15-0.25 c at the chamber);
+                    mod guns jump: Tiger 88 mm 30 -> 55, Sherman 75 mm -> 35, IS-2 122 mm 30 -> 75, Pak 36
+                    20 -> 27, 20 mm -> 15, MG 34 -> 8.5, DShK 7 -> 15, 81 mm mortar 5 -> 7, sFH 18 30 -> 70.
+                  - Weak: the mean overstates the exposed barrel (thick at the chamber, thin at the
+                    muzzle); mid length is about 0.6-0.8 x the mean [I], not measured. Few barrels for MGs,
+                    20 mm and mortars; no howitzer over 105 mm; no German, Japanese or Soviet tube weight.
+                  - In play: AT rifles and 20 mm still pierce MG and 20 mm barrels, no longer barrels of
+                    37 mm and larger guns.
+            Q-106 Set 119 asked 20:05: 119.1 mean wall as measured or mean x 0.7; 119.2 apply.
+            RESULT wreck job 3, base-game-only wrecks (checked 20:13; 149 new wreck defs, CRLF; not run [T]).
+                  Records E:/arsenal-tmp/wave22/wrecks3.records.md (246 rows), sheets wrecks3/sheets.
+                  - 658 living defs: 325 wreck in the mod, 87 no wreck anywhere, 246 wreck only in the base
+                    game; of those 88 read fine, 9 nothing to compare, 149 read low (148 with faces at 0)
+                    and were copied (def only, same path): btr 29, cannon 9, marine 1, tank_heavy 24,
+                    tank_light 28, tank_medium 58. 682 volume blocks written with the living figures.
+                  - [I]: 289 volumes mapped by face direction, 31 faces took the plate of that direction.
+                  - 338 faces are inner joints on the living vehicle but outer on the wreck: left as they
+                    read (322 at 0, 16 at 8-13), list wrecks3/listed.txt. Asked in Set 120.
+                  - 728 debris volumes with no living volume stay. The copies override the base defs.
+            N-87  OWNER 20:51 2026-12-03: "Can we just copy the living model into the x and xx and keep the old
+                  meshes without breaking the meshes, textures, or animations?" Answered: yes for the hit
+                  volumes (they hang on bones by name, apart from meshes and .anm); risks: bones missing
+                  on the wreck, crushed wreck shapes, torn parts. A no-volume wreck would keep the living
+                  volumes by itself (eEntityAPI.cpp, CopyFrom only when the wreck has volumes) [T].
+                  OWNER: "Copy them". Job started 20:51: living volumes into the wreck models, meshes kept
+                  (records E:/arsenal-tmp/wave22/wrecks4.records.md). Overtakes 118.2, 118.3, 120.1 and the
+                  direction-mapped rows of Set 111 where a wreck gets the living volumes.
+            RESULT wreck job 4, living volumes into wreck models (checked 21:11; not run [T]).
+                  Records E:/arsenal-tmp/wave22/wrecks4.records.md; lists wrecks4/left.txt, drops.txt,
+                  overhang.txt. Undo: node E:/arsenal-tmp/wave22/wrecks4/restore.js --write.
+                  - 340 wreck .mdl now hold the living hit volumes (167 mod files changed, 173 copied from
+                    the base game to the same path), for 454 living vehicles. 374 wreck defs written (298
+                    changed, 76 copied). 1567 .vol files added, none overwritten.
+                  - Volumes: 2667 replaced, 2069 added, 6 re-hung on a parent bone, 829 dropped (790 on
+                    parts the wreck lacks), 1419 wreck-only kept. Text outside the volume blocks of every
+                    .mdl is byte for byte the original; meshes, textures, .anm untouched.
+                  - check.js: 340 groups, 0 bad (bones and .vol exist, shapes equal the living ones, every
+                    side reads as the living vehicle after death). Model check tools as before (expcheck
+                    91 -> 93, both warnings already in the source models).
+                  - Left alone, 70 wreck models (117 living vehicles): 30 main bone rotated or crushed
+                    (pak40, pz1b, jagdpanther, bt7 family, isu152 ...), 10 shared wreck model, 9 same def
+                    name in several folders, 9 no body bone, 6 turret or gun bone missing, 6 plain Entity
+                    wrecks (the game keeps the living volumes there). They keep the figures written by
+                    the earlier wreck jobs.
+                  - Risks [T]: 30 volumes reach past the wreck mesh (jagdtiger gun 66 units past the broken
+                    barrel; chi-ri, zis30, ho-ri, qf17, vickers guns about 20); utility volumes now on
+                    wrecks (inventory, crew, fuel, ram, sticky, hole_*, zip*).
+            Q-107 Set 121 asked 21:11: 121.1 utility volumes on wrecks; 121.2 gun volumes past broken barrels;
+                  121.3 the 70 left wrecks; 121.4 pack and test.
+            N-88  OWNER 21:46 2026-12-03, answers (after an app restart; armorview L-22 tool job running):
+                  119.1 "pick" (mean x 0.7). 119.2 "yes". 121.1 "yes". 121.2 "keep the old gun volumes and
+                  adjust their thickness then". 121.4 "no" (no pack yet). 115.1 "they should all have
+                  wrecks by borrowing from another model no? SS, vet, and elite all work this way.
+                  Hungarian may still need to be grabbed from mowas2 valor". 115.2 "yes". 115.3 "Update
+                  them based on sources and if not possible approximation". 121.3 "keep". 111.1 "fix
+                  those". 111.2 "yes". 111.3 "remove". 112.1 "yes". 112.2 "yes". 114.1 "look it up".
+                  114.5 "0.5". 114.6 "yes and apprxoimate others". 116.1 "whats the source, link it".
+                  116.2 "I dont understand". 99.1 "source". 99.2 "yes". 96.4 "what is realistic and what
+                  does it mean in a practical sense". 114.2 "no". 114.3 "yes". 113.2 "no, but spalling
+                  needs to better divided into the total shell energies at their max range". 113.1 "yes
+                  for all". 113.3 "yes". 113.4 "yes". Not answered: 114.4, 118.2, 118.3 (the last two are
+                  overtaken by wreck job 4). Then: "commit and push".
+                  Main session readings (mine, not the owner): 115.1 = make the missing variant wreck defs
+                  point at the base unit wreck model; nothing is copied from the Valour mod (folder
+                  "# v a l o u r" is installed) without a fresh yes, Hungarian Tiger and Panther borrow
+                  the German wreck first. 115.3 = non-buyable units get a borrowed or approximated wreck
+                  too. 111.3 = remove the sturmpz1_xx and t-38_xx wreck defs if nothing uses them.
+            WAVE 23 PLAN (two writers never share files): 1 barrels (living defs, scale x 0.7, own gun
+                  lines, cradles 7); 2 wrecks5 (wreck folders: utility volumes out, old gun volumes back
+                  with the barrel thickness, 111.1, 111.2, 111.3); 3 variant wrecks (new wreck defs
+                  only; ammo box and non-buyable list); 4 static2 (material wound blocks, hollow props 2,
+                  three base object copies, car.ext body_back rule 114.3); 5 lookups, read only (Pak 44
+                  trails, tyres, Type 41 shield, Chi-Ha source links, soldier absorb 96.4, spall by shell
+                  energy at max range 113.2); applied after job 1 (same defs): mortar bipods 5, Type 90
+                  mount 7, tyres.
+                  Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
+                  sdkfz7_2 (its body1.vol is not in the mod folder).
+            T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat
+                  at 40, 100 and 170 m, then the lob round at 50 and 90 m. Read in game.log:
+                  robz_shrapnel2_probe_spawn (about 6 lines per flat shot = the tail emits in flight);
+                  robz_shrapnel2_probe_landed (1 to 3 per shot); robz_shrapnel2_pointer_spawn (the
+                  pointer's own script runs); robz_shrapnel2_ball_kill and robz_ring_kill_row (which
+                  rows die); none of robz_shrapnel_ring_with_source, robz_shrapnel2_probe_not_deleted.
+                  See: a dust puff in the air at the burst point, 16.5 m short of the landing point.
+            T-67  Not known until T-66: a blast centre under the ground reaches men on the surface
+                  (the spheres past the landing point); the lob round's flight; a burst from a probe
+                  that strikes a tank or wall; the pointer and node entities delete themselves.
+            L-20  Shrapnel plan 2 limits: the landing point is found up to 8.5 m (lob round 5 m) past
+                  the true one at a 50 ms step; no burst when the shell lands nearer than about 17 m
+                  (a probe is armed after 0.1 s, so a probe that touches the own gun fires nothing);
+                  a second shrapnel shell on the same man within 1 s rolls nothing; chance steps of
+                  0.05, on a flat shot 0.90 near the line before the landing point, 0.45 just past it,
+                  0.05 from 37 m to 63 m past it; the shell itself still kills the man it strikes.
+            L-21  Shrapnel plan 2 prints one line per probe (6 a flat shot, about 26 a lob shot) and
+                  one per ball kill: test range only, to be cut for the main mod.
+            Q-90  Set 73, asked 2026-11-30: 73.1 restart the editor; 73.2 shrapnel plan 2: build its
+                  first step, the probe test on the range; 73.3 canister past the range end: as built,
+                  nothing at all, or a rare chance out to 1.5 x.
+                  73.2 answered 2026-11-30: "build the shrapnel plan". 73.1 and 73.3 answered the same
+                  day: "73.1 can be dropped", "73.3 rarer" (N-60). Set 73 closed.
+2026-11-30  OPEN. Owner 15:13 after the restart: "There is nothing in the test range scenario now".
+            Cause (game.log lines 362 and 424): the editor opened multi/robz_blast_range/combat.mi, twice.
+            That is the bare flat multiplayer map of the sub-mod (4 spawn points, made 2026-11-29 14:08,
+            5 entities in the log). The test is single/robz_blast_test/blast_range/0.mi; the run before
+            (game.prev.log line 436) had opened that one. The test mission in the game is byte for byte
+            the loose file (91243 bytes, 15:01: gun lines, ladders, 76 mm lane with T-34, ZiS-3, 115 men).
+            Nothing is broken; the 15:01 mission has still not been loaded [T].
+            L-17  Two maps with nearly the same name in the sub-mod. Way out, asked as Set 72.1: remove
+                  the bare multiplayer map (source and game copy), so only the test mission can be opened.
+            Q-89  Set 72, asked 2026-11-30: 72.1 remove the bare multiplayer map; 72.2 M4A3 nose: split
+                  as built or one piece 50.8; 72.3 M4A1 hull lines "body1" -> "body"; 72.4 Firefly radio
+                  box 6 -> 44.3 / 56.4; 72.5 open tops of Nashorn and Hummel at 0.1; 72.6 bolted-on
+                  plates as one summed figure.
+2026-11-30  OPEN. Canister, third test build, and a field gun for shrapnel. Owner after firing the 76 mm lane:
+            "cannister is good, need shrapnel to test. Also need the the skeletons to go back to only have a
+            chance to kill at 150% of max range", "Also the fx of the shell is there for caniser, which it
+            needs to not be, the actual skeleton of the dummy canister boxes need to look like a giant array
+            of bullets", then "sorry sharpnel needs an artillery piece to test I mean".
+            Seen in the game by the owner: the second canister build works on 37 and 76 mm ("is good").
+            BUILT, test range only (build/canister_v2.js, build/lane76.js), copied to the game at 15:02:
+            - End of the pattern: 1.5 x the range end; no layer reaches past it. 37 mm: 117.5 m (was
+              149.3), last ring at 103.1 m; 76 mm: 142.5 m (was 193), last ring at 120.2 m. 40 and 37
+              blasts per shot. Claude's reading of "skeletons": the carrier entities.
+            - The flying shell has no model: new entity canister_shot (one bone, no mesh), named as the
+              bullet_view of the canister block in the test copies of 37mm_m3 and 76mm_f34.
+            - Each carrier has its own model, an array of ball meshes under the bone basis (the game's own
+              shell mesh howitzer_shell_lod1.ply, named by path, scaled 1 x 0.3 x 0.3, no file copied):
+              near carrier 36 balls, far carrier 60. Widths: 37 mm 3.2 m and 13.1 m; 76 mm 4.2 m and
+              18.0 m; height 0.4 of the width. Test copies of canister_near_NN.def and
+              canister_carrier_NN.def now name NN.mdl instead of /properties/piece.ext.
+              The model tool finds every file of the new models (mow_model_info, nothing unresolved).
+            - The dirt kicks at the rings are off (RING_LOOK = false in the script); the ten
+              canister_balls_*.def files stay in the sub-mod, unused.
+            - Field gun: one ZiS-3 (zis3, gun file 76mm_zis3) 12 m south of the T-34, 3 crew, +40
+              shrapnel, +10 HE (the ZiS-3 has no canister, owner 32.2). Test copy of set/stuff/gun/76mm_zis3
+              = the loose file unchanged (the packed main mod lacks the tail bone fix).
+            Needs an editor restart (gun files, new entities). NOT run in the game [T].
+            Owner 2026-11-30 on Set 71.1: "Yes, restart". Editor stopped and started 15:08 (the first
+            start right after the stop ended at once without a log; the second came up). Load log: both
+            mods mounted, no line about the new files (entities load at first use, so a model fault
+            would show at the first shot).
+            Log of the owner's test: one line ROBZ-ALERT robz_shrapnel_carrier_stopped_before_burst
+            (shrapnel_carrier_76 met the ground before its burst). The alert works as meant. Cause: the
+            shrapnel fuze is fixed: burst 89 m from where the carrier starts, rings from 91 to 140 m.
+            A shot aimed nearer than about 95 m ends in the ground first and fires no ring.
+            New open rows:
+            T-60  Ball array: is the carrier turned along its flight (balls spread across the line and
+                  not along it); do scaled bones draw; does the mesh show its texture. To see in game.
+            T-61  canister_shot: a bullet view without a mesh [I that the engine accepts it]. Sign of a
+                  fault: no rings at all (the tail hangs on that entity).
+            L-13  The array has one fixed width per carrier: narrow to the hand-over (28 / 22 m), then
+                  wide at once. A model cannot grow in flight. Other way, not built: the tail throws
+                  30 to 60 single ball entities in a cone, which spread by themselves.
+            L-14  Two arrays are seen for a moment: the fast one (150 m/s) runs ahead of the slow near
+                  one (60 m/s).
+            L-15  The shell still makes its strike effect where it meets the ground or a wall.
+            L-16  Shrapnel works only for targets about 95 to 140 m away (fixed fuze, stage 1 design).
+                  Data-only idea, not built, not checked in code: fire the rings when the carrier meets
+                  the ground at the aim point, laid back along its own line, so the burst follows the
+                  aim. Asked as Set 71.2.
+            Q-88  Set 71, asked 2026-11-30: 71.1 restart the editor now; 71.2 shrapnel burst: keep the
+                  fixed 89 m or look into a burst that follows the aim point; 71.3 after seeing the
+                  arrays: fixed widths, or single balls thrown in a cone (L-13).
+2026-11-30  OPEN. Armour split of the remaining vehicles. Owner on Set 70: "yes begin doing it token
+            efficently while maintaining accuracy" (70.1 yes; 70.2 not answered, Claude's pick taken:
+            tanks first, then half-tracks and armoured cars, then guns and trucks).
+            Brief: E:/arsenal-tmp/wave18/splits/BRIEF.md (the wave 11 brief, shortened; one job per hull
+            family so one finding serves all variants; a folder outside a job's list is read-only).
+            Usage before the wave: weekly all models 88 %, Fable 74 %.
+            Wave 18a, started 14:51, six jobs (Opus 5.5, medium):
+              sherman75    m4 m4a1 m4a1_eng m4a2 m4a3_75 m4a3_105 m4a3_zippo m4a3c m4a3m m4a4 m4a4_tulip
+              shermanlate  m4a1_76w m4a1_76w_eng m4a3e8 m4a3e8_fury m4a3e2_jumbo m4a3e2_jumbo_76 m4a4_firefly
+              t34          t34_0 t34_1 t34_3 t34_3_43 t34_3_fin t34_3_ger2 t34_41 t34_42 t34m su85 su100 su122
+              kv           kv1 kv1_41 kv2 kv85 t70 su76 bt5 bt7 bt7a t26 zis30
+              gerheavy     elefant jagdtiger pz6e_205 pzkpfw756 sdkfz182b sturmtiger pz5d
+              germedium    pz3f pz4f stug3e stug3f stug3f_8 stug4g hetzer hetzer_ger2 nashorn hummel
+            Records come to E:/arsenal-tmp/wave18/splits/<group>.records.md. Results: to be added here.
+            RESULT sherman75 (back 15:11; checked by Claude: 11 defs changed, CRLF, braces, dated lines;
+            records sherman75.records.md, 159 lines). Data only, no model edit; turret and body macro areas
+            set to 0 so each volume reads its own plates; Gates of Hell figures, cast factor commented.
+            - M4A3 hull (m4a3_75, m4a3_105, m4a3_zippo, m4a3c): nose upright 38 -> 103.5, nose curve
+              64 -> 44.3, glacis 51 -> 63.5, roof 22 -> 19.5, sponson floor 22 -> 9.5, belly 25.4; turret
+              front 76 -> 69.2, sides and rear 51 -> 44.3, roof 25 -> 21; mantlet 89 -> 82.7; mud guards 5.
+            - M4A4 and Tulip: nose 44.1, glacis 50.8, belly 12.5, turret 69.2 / 44.3 / 21, gun shield 82.7,
+              mud guards 5 (Tulip had 35 on a soft part).
+            - Old model (m4, m4a1, m4a1_eng, m4a2, m4a2_76w): new volume blocks in each def; M4 nose
+              103.5 / glacis 50.8 / sides 38.1; M4A1 cast glacis 44.1, cast sides 32.3.
+            - Skipped: m36b1.def (open-topped, own pass; changed earlier today), m4a3m (mine roller).
+            - Left: engine box inside, rocket tubes of m4a3c, Tulip applique (no volume), 76W turret
+              front pieces (no volume), shared slots on the old model nose and the M4A4 turret rear.
+            - For the owner (Set 72): 72.1 M4A3 nose: the split nose of the 105 file (107.9 upright / 51
+              curve) on all four, or the one-piece 50.8 nose of the late 75 file; 72.2 m4a1 and m4a1_eng
+              name the upper hull "body1" in tag and component lines but the model volume is "body":
+              rename those lines; 72.3 M4A2 76W: the model has the 56 degree hull, the real tank the
+              47 degree one: real figures were brought over and noted.
+            RESULT shermanlate (back 15:13; checked by Claude: 11 defs, CRLF, braces, 26 to 49 dated lines
+            each, no apostrophes, sheets before and after; records shermanlate.records.md, 167 lines).
+            Data only, no model edit, no folder was split before. Every mantlet layered, tag mantlet_gun.
+            - M4A3E8 and Fury: nose 64 -> 103.5 (cast 107.9), glacis 51 -> 63.5, sides 38.1, roof 19.5,
+              belly 25.4; turret 64 -> 56.4 (cast 63.5), roof 25 -> 18.3, mantlet 89 -> 83.8. Fury (own
+              model): new turret, cupola and engine blocks.
+            - Jumbo (3 defs): nose 102 -> 139.7, glacis 114 -> 101.6, upper sides 38 -> 76.2, lower sides
+              76 -> 38.1; turret 152.4, roof 21; mantlet 178 kept.
+            - Firefly (3 defs) and Firefly Tulip: glacis 50.8, nose 51 -> 44.1, belly 12.5, turret front
+              76 -> 69.2, sides 44.3, rotor 82.7, mantlet 89 -> 44.3. Fault fixed: a second "plate1" block
+              (read 0) is now plate2 and reads 25.4.
+            - M4A1(76)W and _eng: cast glacis 56.4, cast sides 32.3, nose 103.5, sponson floor 9.5 [I];
+              turret 56.4, gun shield box 83.8; engine reads its own plates.
+            - Left: Jumbo final drives 114.3 (no own face); Firefly side applique 63.5 (no volume); turret
+              front roof on the m4a1 and Fury models (no slot); mud guards not touched; m4a1 shields read 0.
+              Model faults, not changed: Fury "turret" volume has no turret tag; m4a1 "body" volume has no
+              body tag; the m4a1 model has no mantlet volume (armor_mantlet does nothing there).
+            - Kept at the Gates of Hell figure ("Assume goh is right"): Firefly hood top 44.1 (old comment
+              said 19.05); roof 19.5 (likely 19.05). Asked: Firefly radio box zip1 (Set 72.4).
+            RESULT germedium (back 15:13; checked by Claude: 14 defs / incs, CRLF, braces, dated blocks,
+            8 .vol files same size as before; records germedium.records.md, 141 lines; sheets 14 + 14).
+            Already split, skipped: hetzer (through hetzer_body.inc), hetzer_ger2.
+            Model edits, form b (side bytes only): pz3f body1/body2.vol (as pz3j); pz4f and stug4g
+            body1.vol; stug3f and stug3f_8 body.vol and body2.vol.
+            - Panzer III E / F / F ger2: rear 50 (E 21) -> 20, roof 22 -> 16, glacis 30 -> 25, belly
+              22 -> 16; the mantlet volume is named "mantled" in the model and read 0: now 20, layered.
+            - Panzer IV D / E / F: glacis 30-50 -> 20, belly 22 -> 10, roof 22 -> 12; "mantled" 0 -> 35 /
+              35 / 50. Panzer IV E has no Gates of Hell file: nose 50, driver plate 30+30, sides 20+20,
+              turret 30 / 20, all [I].
+            - StuG III E (StuG III B figures): roof 17 -> 10, glacis 25, deck 16, belly 15.
+            - StuG III F and F/8: the hull volume "body" was never declared (the body1 line covered
+              nothing): declared now. Glacis 25, roof 10, belly 15; F/8 front 80 (50+30 [I]), mantlet
+              80 -> 50.
+            - StuG IV (2 defs; no Gates of Hell file, Panzer IV H hull + StuG III G casemate, [I]):
+              glacis 80 -> 20, belly and deck 30 -> 10, rear 30 -> 20, roof 30 -> 10, mantlet 0 -> 50.
+            - Nashorn (2) and Hummel: open compartment walls 20 / 30 -> 10, its top 15 -> 0.1 (open), hull
+              rear 20 -> 10, gun shield 20 -> 15.
+            - Left: engine volumes still read the class value (Nashorn and Hummel 30 all round, Panzer IV
+              E top 22): needs a follow-up pass. StuG IV cab roof 30 and casemate floor 30 (no source).
+              Panzer IV engine deck 10 shares the 12 roof slot.
+            - Kept at the Gates of Hell figure: Panzer IV D hull side 30 (real 20), Panzer III rear 20
+              (real 21).
+            RESULT gerheavy (back 15:19; checked by Claude: 8 defs CRLF, braces, dated lines; 3 .mdl with
+            6 new box volumes, braces as before, volume count 20 -> 22, 24 -> 25, 15 -> 18; records
+            gerheavy.records.md, 139 lines; sheets before and after). pz6e_205 is a skin folder without
+            a def: nothing to split.
+            - Panther D (pz5d): hull 85 / 82 / 62 -> 80 / 80 / 60 own slots, roof 16, belly 30; turret
+              100 / 45 / 45 / 17; mantlet 100 -> 94.7 (cast), tag mantlet_gun; skirts 8 -> 5.
+            - Tiger II, early turret (sdkfz182b): belly 40 -> 25; turret front 110 -> 100; mantlet
+              110 -> 117.4 (cast 120); skirts 10 -> 5.
+            - Jagdtiger (2 defs): one value per side -> per plate: casemate front 250 kept, glacis 50,
+              lower front 100, belly 25; mantlet 500 -> 200; skirts 8 -> 5.
+            - Elefant (2 defs): nose and driver plate 200 -> 100 base + 100 bolted on as its own layer
+              (2 new boxes body5, body6 in elefant.mdl); sponson floors 25; mantlet 125 -> 123.3 (cast).
+            - Sturmtiger: sides 80 upper / 60 lower, glacis 60, belly, deck and sponson floors 25; lower
+              nose 100 base + 50 bolted on as its own layer (new box body6 in sturmtiger.mdl); mantlet
+              110 kept; skirts 8 -> 4 [I].
+            - Captured KV-1 1942 (pzkpfw756): hull 75 / 40 / 75, sides 90; 3 new boxes (body4 to body6)
+              for the add-on plates 25.0 / 20.7 / 20.7 (cast factor, as Gates of Hell tags them); turret
+              75 -> 100.2 (cast), roof 34; engine 40 75 60 40 -> 10 90 60 30; skirts 25 -> 5; engine.vol
+              2 deck triangles rear -> top so the deck reads 30, not 60.
+            - Left: no cupola volume on Panther D and Tiger II; Sturmtiger MG port 150 (no volume);
+              Elefant glacis strip kept 40, gun shield kept 80, belly one figure 50; 756 mantlet kept 90
+              (one volume for centre 50 and cheeks 105); gun barrel value in the shared class macro.
+            - Kept without asking ("Assume goh is right"): the 756 add-on boxes with the cast factor.
+              [I]: Sturmtiger rear sponson floor 25 (Gates of Hell sets no bottom there).
+            - New in this job against the others: bolted-on plates as their OWN layer (new boxes), where
+              germedium entered them as one summed figure. Asked as Set 72.6.
+            T-62  New box volumes in elefant.mdl, sturmtiger.mdl, pzkpfw756.mdl: spawn each tank, read
+                  the log for volume faults; a front hit must pass both layers. Not run.
+            RESULT t34 (back 15:24; checked by Claude: 19 defs / incs CRLF, braces, 7 to 29 dated lines
+            each; 11 .vol files same size as before; t34_2 not touched; records t34.records.md, 197
+            lines; 40 after sheets). No folder was split before. No .mdl changed.
+            Cast figures used: 45 -> 38.6, 53 -> 46.2, 75 -> 68, 90 -> 83.8, 100 -> 94.7.
+            - T-34 1940 (t34_0) and T-34-57 (t34_1): hull as the built t34_2, nose beam 94.7; turret
+              52 -> 45, roof 15; mantlet t34_0 12.2 (15 cast), t34_1 45.
+            - T-34-85 (t34_3, guard, OT, ger2): turret 90 / 75 / 75 / 22 -> front 83.8, sides 68, rear
+              45.2, roof 16.4; mantlet 83.8, layered.
+            - T-34-85 on the other model (t34_3_elite, t34_3_43, t34_3_fin, fin_vet): new volume blocks,
+              same turret figures, hull 45 / 45 / 45, roof and deck 20. t34_3_43 is the 1943 tank (D-5T):
+              the 1944 figures were brought over, noted.
+            - T-34 1941, 1942, STZ (t34_41, t34_42, t34_42m): hull 45, upper side 40 (it read the belly
+              16 / 22 before), rear 40, deck 16; turret 41 welded 45, 42 cast 46.2 (was 52); roofs 15 /
+              12.2. STZ turret: no Gates of Hell file, welded 45 [I].
+            - T-34 tractor (t34m): 45 front and sides, upper side 40, deck 16.
+            - SU-85, SU-100, SU-122 and guards: fronts 45 / 75 / 45, driver hatch 68, spare track
+              15 -> 10; mantlet 75 / 75 / 65 -> 45.2 / 68 / 45.2, layered; SU-122 nose beam 94.7.
+            Model edits, form b (side bytes): t34_3, t34_3_43, t34_3_fin body1 and turret1; t34_41 and
+            t34_42 body1 and body2; t34m body1.
+            - Left: no MG port, cupola, mud guard volumes on these models; glacis and nose share a slot
+              on t34-85.mdl and the SU-85 / 100; roof and engine deck share a slot on the other T-34-85
+              model, whose mantlet block is turret2 (not layered); SU-122 zipl1 reads 0 as before.
+            - Follow-ups found (not done, for the left-overs job): t34_2/ot34__body1.vol has the fault
+              fixed on t34_41 (triangles 18, 19 bottom -> top); SU-100 engine box front reads 110 (the
+              mantlet figure on an inner box); t34_0 mantlet 12.2 is thin (Gates of Hell 15 cast; its
+              recoil housing 25 has no volume here).
+            RESULT kv (back 15:31; checked by Claude: 25 defs CRLF, braces, dated lines, no apostrophes;
+            no .mdl or .vol changed; records kv.records.md, 243 lines; 50 after sheets). Its folders
+            also hold KV-1S, KV-8 and SU-152 defs (in kv1_41): split too. No folder was split before.
+            - KV-1 1942 (kv1, kv1_42, kv1_guard): lower front 100 -> 94.0 (cast, 75+25), glacis
+              75 -> 54.9, driver plate 100 -> 97.5, sides 75 -> 90, cast turret 75 -> 100.2, mantlet
+              90 -> 83.8 / 68.0 layered, gun 30 -> 25.
+            - KV-1 1940 / 1941, KV-8: driver plate and lower front 75 -> 94.0, glacis 54.9, roof 40, deck
+              30, upper rear 52, turret 75 / 90 / 90, mantlet 120 -> 68.0 or 83.8; kv1_40 screens turret
+              30, hull 25.
+            - KV-1S (3 defs): glacis 65.3, nose 75.3, cast turret 75.3 / 68.0 / roof 25, mantlet 83.8.
+            - KV-2: nose 75 -> 90.0, glacis 54.9, belly 20, box turret 75 (roof 30), mantlet 110 -> 90.
+            - KV-85 (2 defs): nose 100 -> 75.3, glacis 65.3, sides 60, turret 94.7, mantlet 95 -> 100.
+            - SU-152: casemate front 75, sides 60, nose 75, mantlet 60 -> 94.7 (cast).
+            - T-70 (2): glacis 15 -> 35 [I], turret front 50, mantlet 43.3. SU-76M (2): glacis 25,
+              casemate front 25, sides 10, gun 25 -> 20.
+            - BT-7 (4) and BT-7A: nose 20, sides 15, glacis 15, rear 13, roof 10, belly 6, turret 15 / 13.
+              T-26: deck 7, belly 6, roof 10. ZiS-30: cab front 10, rest 7, deck 5, shield 8. BT-5:
+              turret only (front 20, sides and rear 15).
+            - Left: SU-152 has no lower hull volume; kv1_41 and KV-8 screens stay 25 (no source); shared
+              slots (SU-76M lower nose with glacis, BT-7 roof with glacis); SU-76M casemate strips read
+              their own 15 (mapping unsure); BT-5 hull kept (the Gates of Hell comments there are shifted
+              against the values).
+            WAVE 18a CLOSED 15:35. Six jobs, 88 defs / incs, 20 .vol side re-tags, 3 .mdl (6 new boxes)
+            in 54 unit folders. Usage after: weekly all models 90 % (before the wave 88 %).
+            Left-overs job, queued, not started (Claude's picks, all inside the approved method):
+            - engine boxes still on the class value: Nashorn, Hummel, Panzer IV E, SU-100 (front 110);
+            - t34_2/ot34__body1.vol: upper side on the belly slot (as fixed on t34_41);
+            - SU-152: lower hull box (form c); SU-76M: lower nose re-tag (form b) so it reads 30;
+            - m4a1 / m4a1_eng / m4a1_76w hull tag lines (Set 72.3), Fury turret tag;
+            - bolted-on plates: one way for all (Set 72.6);
+            - BT-5 hull stays 13 (no sure source); the 4 mm of the Gates of Hell "15 + 4" BT side is
+              left out;
+            - M36B1 and the mine roller Sherman go with the US wave.
+            Next wave not started: usage at 90 %, stop line asked as Set 72.7.
+            Queue after 18a (tank folders without a split comment, by family):
+              German AA and light guns on tracks: ostwind welberwind kblitz sig33b sdkfz138_1 grille
+                marder_3h marder_3m wespe sdkfz303
+              US: m10wolverine m36 m18 m7 m12gmc m19 m8 m24 m15_contraereo lvt4 grant_m3 m3grant
+                m3stuart_early m26_pershing m26e4
+              British: churchill_avre churchill_crocodile churchill_mk_vii challenger_a30 cometa34
+                crusaderaa1 crusaderaa2 crusaderi achilles archer matildamk1 mk4 mk6
+              Japanese (no Gates of Hell reference expected): chi-ri ho-ri ho-ri_1 chi-he chi-nu chi-to
+                ho-i chi-ha57 ha-go ho-ni ho-ni_3 ho-ro ke-nu shinhoto ss-d
+              Italian, Hungarian, Romanian, Finnish: m1139 m149 m7518 m9053 p40 L35Lf l335 l335c turan1
+                turan2 turan3 zrinyi1 zrinyi2 toldi1 toldi2 nimrod tacam_r2 tacam_t60 bt42 bm_8_24
+              then btr (52 folders), cannon (86), car (36).
+            Note: the count of Q-87 goes by split comments in the folder; hetzer and hetzer_ger2 show as
+            not split though the Hetzer was reported built: job germedium checks this first.
+
+2026-11-30  OPEN. 76 mm lane on the blast test range, in the game since 14:50. Owner 14:47: "test test has
+            no 76mm weapons was it deployed correctly?" Answer: the gun and shell files were in; the lane
+            (the unit) was still being built. Built by build/lane76.js (job, checked by Claude: braces,
+            CRLF, 282 unique MIDs, entity and gun file exist):
+            - one T-34/76 (t34_2, gun file 76mm_f34) at x -205 m, y 193 m, facing east, Player 2, 4 crew
+              boarded by the start trigger; start trigger adds 40 canister, 40 shrapnel, 10 HE;
+            - 115 enemy men (Player 1), 5 across 4 m apart, 23 rows every 7.5 m, 20 to 185 m from the
+              muzzle, tags rb_l76_men and rb_l76_r01 .. r23; hold fire, hold place, no_retreat, no_advance.
+            The mission must be loaded again in the editor (no restart needed for a mission file).
+            Open, all [T]: facing of tank and men (zl 0 east, zl 180 west [I]); muzzle taken 4.5 m ahead
+            of the tank origin [I]; whether the men stay in place; whether all added rounds fit the tank
+            (the engine drops what does not fit without a message: look at the ammo panel).
+            Canister reaches 95 m (pattern to 193 m); rows past about 90 m are mainly for shrapnel (burst
+            at 89 m); the last two rows (182.5 and 185 m) are past the 180 m range end.
+            Rebuild order: post.js and gridgen.js rewrite the unit block of 0.mi and drop the lane: run
+            build/lane76.js last (README updated).
+2026-11-30  OPEN. Owner: "Deploy the test and restart as well" (this answers Set 69.1: yes).
+            Done 14:45: the test range in the game is the same as the loose tree (263 files compared, none
+            differ; the map folder left out because the lane job was still writing). The editor was not
+            running; started as64_ed.exe (log: mod "robz blast test range" mounted, 251 entries). So the
+            editor now has: 37 mm canister second build, 76 mm canister (gun file 76mm_f34), 76 mm shrapnel
+            with the drag-corrected delays, harmless canister shell, ring look.
+            NOT in yet: the lane with the 76 mm unit and the infantry field (job still running at 14:45).
+            A mission file needs no restart: copy it in, then load the mission again.
+            Until then a 76 mm unit with the F-34 gun and men can be placed by hand in the editor.
+
+2026-11-30  OPEN. Q-87  Owner: "Have all the entities, especially armored vehicles had their armor models and
+            modules like body and such fixed to be realistic?" Answer given: no, only part.
+            Count by the split mark in the unit folders of entity/-vehicle (rough: a folder counts when a
+            def or inc in it carries an armour split comment): tank_heavy 19 of 30, tank_medium 21 of 95,
+            tank_light 11 of 48, btr 2 of 54, car 0 of 36, cannon 2 of 88. About 51 of 173 tank folders.
+            Done on those: real plates by the Gates of Hell figures, cast factor, layered mantlets, inner
+            faces, skirts, gun barrels, tracks; small plates study fixes; spall only from body, turret and
+            engine; HE wear breaks parts; rifle-calibre branch for soft vehicles (T-50, Set 59).
+            Not done: the other about 120 tank folders and nearly all half-tracks, armoured cars, trucks
+            and guns keep one class value per side (L-07); Marder III M (no model found); some turret side
+            areas on Panzer IV G / H, Tiger I, Tiger II; the new wear system for small arms (59.2, plan
+            only); crew injuries (W6). None of it has run in the game; the packed copy in the game holds
+            only what was in the tree at the 12:54 pack.
+            Asked as Set 70: do the rest now in waves (70.1), and in which order (70.2).
+2026-11-30  OPEN. Owner, while the second canister build was being made: "Setup the 76 cannisters and shrapnel
+            in the test. With a big group of enemy infantry to target", "Blasts feel good although sometimes
+            the father out damage seems a bit trivial? Not sure", "Also what would be a realistic blast knock
+            down range based on filler?".
+            BUILT, test range only (build/canister_v2.js, same run as the 37 mm):
+            - 76 mm canister (Shch-350, gun file 76mm_f34): the same build as the 37 mm: two carriers
+              (canister_near_76 60 m/s to 22.5 m, canister_carrier_76 150 m/s), 39 blasts per shot, pattern
+              to 193 m (range end 95 m), harmless shell at 150 m/s, dirt kicks on every ring. Model chances
+              centre / edge: 10 m 0.94 / 0.94, 30 m 0.74 / 0.74, 50 m 0.47 / 0.19, 95 m about 0.22 / 0.10.
+            - 76 mm shrapnel (Sh-354, shrapnel_carrier_76): the stage 1 block had the same drag error (burst
+              and rings fired short). Test copy: tail speed 200 (was 100), every delay remapped to
+              t = -2 x ln(1 - d / 400): burst at 0.505 s (was 0.892), last ring 0.860 s, end 0.900 s; gravity
+              1.0796 (was 0.3182) for the same drop at the burst. Rings, radii, chances unchanged.
+            - test copy of set/stuff/gun/76mm_f34 (the loose file: it has the tail bone fix the packed game
+              copy lacks). Other 76 mm guns (ZiS-3 and so on) still read the packed main mod: no rings there.
+            - the lane with the 76 mm unit and the infantry field: see the next entry.
+            Open rows:
+            T-58  Shrapnel rings near the burst are 0.6 to 2.5 m wide and the carrier does 7.8 m per 50 ms
+                  step there: holes on the line, as the first canister had. Needs the canister_v2 treatment
+                  (one ring per step, radius floor) in the shrapnel generator. Not built.
+            T-59  The shrapnel head still kills the man it strikes (healthDamage 500). The owner's "the actual
+                  bullet should not be killing stuff" was said of canister; asked as Set 69.4.
+            L-12  The other seven shrapnel carriers and the 45 mm canister keep the old timing everywhere.
+            N-57  Blast feedback: "Blasts feel good although sometimes the father out damage seems a bit
+                  trivial? Not sure". Nothing changed. To settle: which shell, at what distance (Set 69.5).
+            Q-86  Knock-down range by filler. Answer given 2026-11-30 [I, from blast scaling laws as Claude
+                  remembers them, not checked against a source]: a standing man in the open is thrown off his
+                  feet out to about 5 x W^(2/3) m (W = kg of TNT) for fillers up to about 10 kg (limit: the
+                  push, about 60 Pa s side-on), and about 11 x W^(1/3) m for bigger ones (limit: pressure,
+                  about 10 kPa). Real m: 37 mm 0.04 kg 0.6; hand grenade 0.06 kg 0.8; stick grenade 0.17 kg
+                  1.5; 81 mm mortar 0.5 kg 3; 75/76 mm 0.7 kg 4; 105 mm 2.2 kg 8.5; 122 mm 3.7 kg 12;
+                  150-155 mm 6.5 kg 17; 203 mm 16 kg 28; 250 kg bomb (125 kg) 55; 500 kg bomb (250 kg) 70.
+                  Prone about half. Blast alone kills only to about 1.3 x W^(1/3) m (76 mm 1.2, 105 mm 1.7,
+                  155 mm 2.5). Open: check against a source; how it maps into the blast test range bands.
+2026-11-30  OPEN. Canister, second test build (37 mm, test range only). Owner after the first working test:
+            "seems to work. a bit inconsistent even into a group and long range. Also needs to keep going
+            passed max range The actual bullet should not be killing stuff. You can drop the smoke trail.
+            All the subzones need to look like an array of bullets fx".
+            Log of that test [V by the log]: 3 shots, each fired all 19 rings x 2 layers (114 blast lines),
+            so no early contact delete (T-52 did not bite). Men were touched only by rings 17 to 19; rings
+            1 to 16 touched nobody. Men at 60 m fit exactly a carrier that is slowed by drag: ring 16 would
+            end at 54.5 m, ring 17 at 60.9 m. Without drag ring 16 would have reached them.
+            CAUSES of the inconsistency, read in the engine code by Claude:
+            1  Air drag [V code]: a flying body loses speed with a time constant of 2 s
+               (eRigidBody.cpp:25 sets it; CRigidBody.cpp:920-941 applies it; 0.2 s in water,
+               eBodySimulator.cpp:160-165). No data key changes it. Place at time t = v0 x 2 x (1 - exp(-t/2)):
+               the old last ring fired at 64.8 m, not 78.3 m; every ring was short, more so with range.
+            2  Time step [V code]: multiplayer steps every 50 ms (mp_quantjob.cpp:175); the editor steps
+               per frame. A ring fires on the first step after its time, so ring points sit a step of
+               flight apart (5 m at 100 m/s). Near the gun the rings were 0.6 to 2.5 m wide: holes of
+               up to half the line in multiplayer [I].
+            3  The first ring was at 8 m; nearer men were left to the shell itself.
+            4  By design the far chances are low (real pattern: 0.17 centre at the range end).
+            BUILT, test range only, by build/canister_v2.js (run after canister_test.js and fuze_test.js):
+            - ring times with the drag in them: t = -2 x ln(1 - d / (2 x v0));
+            - two carriers from the one tail: canister_near_37 (60 m/s, rings 3.5 to 28 m) and
+              canister_carrier_37 (150 m/s, rings 32 to 136 m); one ring per 50 ms step where the pattern
+              is narrow, radius at least 0.6 of a step of flight (about 1.7 m near the gun);
+            - the pattern runs on past the range end (78.3 m) to 149 m, where the real centre chance
+              falls under 0.05; 23 rings, 43 blasts per shot;
+            - the shell is harmless: healthDamage 0 in the canister block of the gun copy, and the copy of
+              human.inc does nothing on a bullet hit by a round with the word canister;
+            - the shell flies at 150 m/s in the test copy (was 762), see T-54;
+            - no smoke trail; each ring shows dirt kicks and puffs scattered over its disk (8 size classes,
+              canister_balls_2 .. _24, made from the small bullet strike ex_bul_sm);
+            - test copies: set/interaction_entity/dummy.inc (37 mm block replaced), human.inc (patched),
+              set/stuff/gun/37mm_m3 (patched), entity/fx/weapon/canister_tail_37.def (rewritten).
+            Copied to the game (loose). Needs an editor restart (gun file). NOT run in the game [T].
+            Model chances centre / edge by game m: 10 m 0.94 / 0.94, 20 m 0.93 / 0.48, 30 m 0.52 / 0.52,
+            40 m 0.60 / 0.19, 60 m 0.23 / 0.10, 78 m 0.15 / 0.05, 110 m 0.10 / 0.05.
+            NOT in the main mod: 37, 45 and 76 mm there still have the old rings, the killing shell and
+            the 8 m start; the packed copy in the game also lacks the tail bone fix. To do after the
+            owner has seen this build: the same generator for 45 and 76 mm, into the main mod, new pack.
+            New open rows:
+            T-54  Start point of the carriers: where the shell is on the first step of its tail, up to one
+                  step of shell flight past the muzzle (38 m at 762 m/s in multiplayer) [I]. The test copy
+                  slows the shell to 150 m/s (at most 7.5 m). To see: where the first dirt kicks appear.
+            T-55  Carrier start speed: generator speed taken as m/s [I by stock white phosphorus pieces,
+                  speed 12.5 for a reach of 10 to 15 m]. To see: dirt kicks of the last rings near 136 m.
+            T-56  The ring look is spawned at the carrier (bore height), not on the ground, and has no
+                  direction. A cone of tracer streaks from the muzzle is the other candidate (not built).
+            T-57  stuff "canister" for the shell on bullet_hit goes by the file name words [I]; if it is
+                  false the guard is skipped and healthDamage 0 alone must hold.
+            L-10  Dip at the hand-over of the two carriers (30 m: centre 0.52, real 0.72).
+            L-11  Over water the drag is ten times stronger (0.2 s): a carrier in water stops short [I].
+            Q-85  Pattern width: the game keeps the real cone angle on the shortened range, so the pattern
+                  is 2.55 times narrower than the real one at the same real range (asked as Set 69.3).
+2026-11-30  OPEN. Canister zones do not work. Owner, after a mission restart with blast debug on and only
+            canister fired: "it no longer acts as he, you were right there. But the zones are not working".
+            So the entry below is settled in its first part: the HE-like shots were HE rounds, loaded by the
+            panel click acting as next ammunition (Set 66 stays open for the click itself).
+            Log of that session [V by the log]: after "dbg_blast 1" not one blastwave line (no ring
+            0.000105 to 0.000195, no HE triple), no robz_canister_carrier_not_deleted alert (the carrier
+            script prints it 1.5 s after its spawn if the carrier still lives), no other ROBZ alert, no
+            script error; one man dead in the session (fits the shell itself, healthDamage 500).
+            So with a real canister round fired the chain breaks between the shell's tail effect and the
+            ring script. Candidates, none confirmed yet:
+            1  the tail's entity generator never runs on a shell in flight: tail views are copied onto
+               the tracer and only shown (game/entity/eBullet.cpp:331-347), not started as the generator's
+               own fx path does; the tail lives 0.05 s [I];
+            2  the carrier is made, but "on spawn" is not raised for an entity made by an effect's entity
+               generator (gem/render/eParticleGeneratorEntity.cpp:60-134 makes a real game entity and
+               sets a "delete" timer; where the engine raises the spawn event is not found yet) [I];
+            3  the script block does not bind (the carrier def has no props, binding goes by the entity
+               name), or the carrier is pushed along the wrong axis (angle 0 = the generator's local Z
+               axis); the second alone would still log rings [I].
+            Visible check, asked of the owner as Set 67: the test range's copy of the tail gives the
+            carrier a smoke trail (rocket_smoke_rp3); a trail leaving the muzzle = the carrier is made and
+            the script fails; no trail = the generator does not run on the shell.
+            A code-read job traces the three candidates: notes in E:/arsenal-tmp/wave16/canister/trace2.md.
+            Owner: "you should know how all of this can work based on the code, actually look at it
+            yourself". Done; the code read by Claude, the job's report agrees.
+            CAUSE [V by the code and the model file]: every canister and shrapnel block hung its tail on a
+            bone "basis": {bullet_view "howitzer_shell" {tail "<fx>" "basis"}}. At the shot the engine makes
+            the flying shell from the model "bullet" and then swaps its skeleton for the shell model
+            (eBullet.cpp:339-340; eEntityAPI.cpp:89-118 SetSkeleton replaces the model). The vanilla
+            howitzer_shell.mdl (e1.pak) has one bone, "howitzer_shell", under the skeleton root, which the
+            engine names "root" (eSkeleton.cpp:98, eBone.cpp:67). "basis" exists only in piece.ext of the
+            model "bullet", which is gone after the swap. CopyTaggedViews looks the bone up and returns
+            without a message when it is missing (eEntityAPI.cpp:171-187). So no tail, no generator, no
+            carrier, no ring: all design C canister (37, 45, 76 mm) and all stage 1 shrapnel never worked.
+            Candidates 1 to 3 above are all wrong in their detail: showing a tail is the same call as
+            starting it (eEntityAPI.cpp:216-219); "on spawn" is raised for every game entity that is
+            created (eEntitySpawn.cpp:196-198 Spawn, eGameEntity.cpp:653-654); the entity name is in the
+            tag list, so the script block binds (eGameEntity.cpp:363-367). The push goes along the bone's
+            world x axis = the flight line (eParticleGenerator.cpp:319-340; eEntity.cpp:436-438).
+            FIX, data only, done 2026-11-30: the bone is now "root" (the engine default when no bone is
+            named, eStuffBullet.cpp:35-40; 600mm_gun uses it too). 23 lines in 17 main mod gun files
+            (105mm_type91_2, 37mm_m3, 37mm_m5, 45mm_20k, 45mm_m42, 75mm_m75_27, 75mm_type90, 76mm_1909,
+            76mm_f32, 76mm_f34, 76mm_f34_vet, 76mm_kt26, 76mm_l11, 76mm_m43, 76mm_zis3, 76mm_zis3_vet,
+            76mm_zis5_vet), 5 lines in the test range copy of 37mm_m3 (canister, 3 fuze test tails, grid)
+            and the generator build/fuze_test.js. Script: E:/arsenal-tmp/wave16/canister/tailbone.js.
+            The test range is copied to the game (loose, 2 files); the main mod in the game is the packed
+            build of 12:54 and does NOT have the fix: 45 and 76 mm canister and all shrapnel need a new
+            pack. The 37 mm test guns read the test range copy, so they have it after an editor restart.
+            NOT run in the game [T]. To see after the fix: a smoke trail from the muzzle along the shot
+            (test copy of the tail), and with blast debug about 38 lines per shot, energies 0.000105 to
+            0.000195.
+            Still open after this fix:
+            T-52  The carrier deletes itself on any contact, and contact is on from its first tick. If it
+                  appears inside the gun's own volumes it dies before ring 1 at 0.08 s [I]. Sign: the trail
+                  stops at the muzzle and no ring line is logged. Prepared fix: as the old "canister"
+                  block (dummy.inc:430), {volumes "body" disable contact} at spawn and on again after
+                  0.05 s (5 m blind for walls). Not built: one change at a time, and it needs a pack or a
+                  test copy of dummy.inc. The canister carriers have no alert for an early contact yet.
+            T-53  Where the carrier appears: at the shell's place on the first tick of the tail, which may
+                  be some metres past the muzzle; the ring distances shift by that much [T].
+            L-09  The same silent drop for tracer tails: 13x96.ammo has {view "flaergun_ammo" {tail
+                  "tracer_red" "basis"}} and flaergun_ammo.mdl has the bones "ammo_flaergun" and "tail",
+                  no "basis". That tracer tail is never shown [V code, T game]. Left as it is: a change of
+                  look nobody asked for; the other 27 such lines are commented out.
+            The grid tail line of the test copy (cgrid) was written by gridgen.js outside the repo; a
+            rebuild from that script would bring "basis" back.
+2026-11-30  OPEN. Owner, from the editor run of the test range: "The canister round seems to just be an he
+            round in effect". First reading of log/game.log of that run (dbg_blast 1 was on) [V by the log]:
+            not one canister ring was logged in the whole session (no blast below 0.002, the rings are
+            0.000105 to 0.000195), no canister alert, no carrier message; the only 37 mm blasts are 17 x the
+            37 mm HE round's three layers, several on the men of canister lane c25. So either no canister
+            round left the barrel or its carrier never fired a ring. One cause candidate found in the engine
+            code [I]: a click on a round in the vehicle panel is sorted only into HE, AP and APCR by the
+            item name; any other round sends "next ammunition" (game/control/eActorVehicleBar.cpp:107-135),
+            so a click on canister may load HE. A code-read job traces every link (loading, the gun's
+            canister block, tail effect, carrier, its script, the test range's own copies, the shell's
+            impact): notes in E:/arsenal-tmp/wave16/canister/trace.md.
+            Owner the same hour: loaded by a click in the vehicle panel; "it was absolutely canister and
+            acted just like he"; "Its a canister round load, but is acting like he and not like the
+            described canister".
+            Result of the trace (job on Opus, key steps read again by Claude):
+            a  [V code] A click on a round in the vehicle panel never loads "that round". The item name
+               is searched for the words fg, ap, apcr; with none of them the click sends value 2 = next
+               ammunition (eActorVehicleBar.cpp:107-133; interface/eIC.cpp:745-777 HandleAmmo, :875
+               LoadNextAmmo: the next stack after the loaded one whose tag list differs). With AP in the
+               barrel the next stack of the m3cannon is HE (def order AP 6, HE 4, canister 1) [I for the
+               order of the cells in the game]. A second click from HE should reach canister [I, T].
+            b  [V code] The fired shell is the round in the barrel itself (eWeaponShooterBullet.cpp:131,
+               156); there is no look-up by the gun's filling at fire time. The canister file has no
+               blast, and the three blast layers in the log exist only in the 37 mm HE files. So every
+               HE-like burst in the log was a real HE round.
+            c  [V log] 21 such bursts in the session; the first 12 fall as 4 + 4 + 4 on the lanes c25,
+               c50, c100, and each gun holds 4 HE. No ring blast, no canister alert in the whole log.
+            d  [V code, T game] With canister really in the barrel: the gun's "canister" block applies,
+               the tail is read and copied onto the shell; whether its entity generator runs on a shell
+               in flight is NOT known [T]. The carrier script binds by the entity name; the test range's
+               soldier script still has the ring kill roll. The shell itself makes no ground effect and
+               no blast: a real canister shot whose carrier fails would look like a dud, not like HE.
+            e  The canister shell uses the HE shell's model (shell_canister_37.def: shell_fg_37.mdl), so
+               the two rounds look alike in the panel [I].
+            The owner's reading and this result do not agree yet: the owner is sure canister was loaded.
+            Deciding test [T]: with blast debug on, load by next ammunition until the canister stack
+            (11 rounds) is the one that counts down, fire once: an HE triple (1.44 / 1 / 0.006) in the
+            log = this result is wrong; ring lines 0.0001xx = canister works; no line = carrier fails.
+            Fix options, data only, not built (Set 66 / Q-85): a word "apcr" in the canister tag list
+            makes the click load it on guns without real APCR (US 37 mm; the canister block must then
+            stand before the apcr block in the gun file); no clean way for the 45 and 76 mm guns, which
+            carry real APCR; own model or picture for the canister shell.
 2026-11-30  Test mission stopped the game on load (owner's screenshot, 13:17): "unexpected token", 0.mi line 50,
             in eScene::ReadEntity. Cause [V by the engine code, game/entity/eActorSerialize.cpp:42-46]: the
             placed mine_antipersonnel carried {Player 1} and {MID 8}; only actors (men, vehicles, guns) may

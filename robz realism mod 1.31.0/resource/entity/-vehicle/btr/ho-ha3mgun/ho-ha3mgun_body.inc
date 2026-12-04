@@ -18,59 +18,77 @@
 {volume "body"	;днище корпуса
 	{tags "body"}
 	{component "body"}
-	{thickness 8}
+	{thickness 8	; 2026-11-30 (owner: "yes begin doing it", armour split): base; [M] lower hull 8 (MACE ho_ha.ext :17 :22 :27 :32, all hull volumes 8)
+		{front	8}	; 2026-11-30 (owner: "yes begin doing it", armour split): [M] lower hull 8 (MACE ho_ha.ext :17 :22 :27 :32, all hull volumes 8); was read 8
+		{rear	8}	; 2026-11-30 (owner: "yes begin doing it", armour split): [M] lower hull 8 (MACE ho_ha.ext :17 :22 :27 :32, all hull volumes 8); was read 8
+		{left	8}	; 2026-11-30 (owner: "yes begin doing it", armour split): [M] lower hull 8 (MACE ho_ha.ext :17 :22 :27 :32, all hull volumes 8); was read 8
+		{right	8}	; 2026-11-30 (owner: "yes begin doing it", armour split): [M] lower hull 8 (MACE ho_ha.ext :17 :22 :27 :32, all hull volumes 8); was read 8
+		{top	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split): inner face (under body1, body2, body5); was read 8
+		{bottom	8}	; 2026-11-30 (owner: "yes begin doing it", armour split): [M] lower hull 8 (MACE ho_ha.ext :17 :22 :27 :32, all hull volumes 8); was read 8
+	}
 }
 {volume "body1"	;кабина, передн€€ часть
 	{tags "body"}
 	{component "body"}
-	{thickness 8
-		{front	12}
-		;	{rear	8}
-		{top	6}
-		{bottom	6}
+	{thickness 8	; 2026-11-30 (owner: "yes begin doing it", armour split): base; [M] cab 8 (MACE ho_ha.ext :17 :22 :27 :32, all hull volumes 8)
+		{front	8}	; 2026-11-30 (owner: "yes begin doing it", armour split): [M] cab front (slot also holds the joint with the engine volumes) 8 (MACE ho_ha.ext :17 :22 :27 :32, all hull volumes 8); was read 12
+		{rear	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split): inner face (joint with body2); was read 8
+		{left	8}	; 2026-11-30 (owner: "yes begin doing it", armour split): [M] cab 8 (MACE ho_ha.ext :17 :22 :27 :32, all hull volumes 8); was read 8
+		{right	8}	; 2026-11-30 (owner: "yes begin doing it", armour split): [M] cab 8 (MACE ho_ha.ext :17 :22 :27 :32, all hull volumes 8); was read 8
+		{top	8}	; 2026-11-30 (owner: "yes begin doing it", armour split): [M] cab 8 (MACE ho_ha.ext :17 :22 :27 :32, all hull volumes 8); was read 6
+		{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split): inner face (on body); was read 6
 	}
 }
 {volume "body2"	;кабина, лоб корпуса
 	{tags "body"}
 	{component "body"}
 	{able {holed}}
-	{thickness 8
-		{front	12}
-		;	{rear	8}
-		{top	6}
-		{bottom	6}
-		{right	0.1}	;внутренн€€ стенка
+	{thickness 8	; 2026-11-30 (owner: "yes begin doing it", armour split): base; [M] cab 8 (MACE ho_ha.ext :17 :22 :27 :32, all hull volumes 8)
+		{front	8}	; 2026-11-30 (owner: "yes begin doing it", armour split): [M] cab front upper plate 8 (MACE ho_ha.ext :17 :22 :27 :32, all hull volumes 8); was read 12
+		{rear	8}	; 2026-11-30 (owner: "yes begin doing it", armour split): [M] cab 8 (MACE ho_ha.ext :17 :22 :27 :32, all hull volumes 8); was read 8
+		{left	8}	; 2026-11-30 (owner: "yes begin doing it", armour split): [M] cab 8 (MACE ho_ha.ext :17 :22 :27 :32, all hull volumes 8); was read 8
+		{right	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split): inner face (Godny, joint with body1); was read 0.1
+		{top	8}	; 2026-11-30 (owner: "yes begin doing it", armour split): [M] cab 8 (MACE ho_ha.ext :17 :22 :27 :32, all hull volumes 8); was read 6
+		{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split): inner face (on body); was read 6
 	}
+	; Godny note of the old line kept: внутренн€€ стенка
 }
 {volume "body3"	;моторное верх
 	{tags "body"}
 	{component "body"}
-	{thickness 8
-		{front	12}
-		;	{rear	8}
-		{top	8} 	;гласис
-		{bottom	6}
+	{thickness 8	; 2026-11-30 (owner: "yes begin doing it", armour split): base; [M] engine hood 8 (MACE ho_ha.ext :17 :22 :27 :32, all hull volumes 8)
+		{front	8}	; 2026-11-30 (owner: "yes begin doing it", armour split): [M] engine hood 8 (MACE ho_ha.ext :17 :22 :27 :32, all hull volumes 8); was read 12
+		{rear	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split): inner face (against body1); was read 8
+		{left	8}	; 2026-11-30 (owner: "yes begin doing it", armour split): [M] engine hood 8 (MACE ho_ha.ext :17 :22 :27 :32, all hull volumes 8); was read 8
+		{right	8}	; 2026-11-30 (owner: "yes begin doing it", armour split): [M] engine hood 8 (MACE ho_ha.ext :17 :22 :27 :32, all hull volumes 8); was read 8
+		{top	8}	; 2026-11-30 (owner: "yes begin doing it", armour split): [M] engine hood 8 (MACE ho_ha.ext :17 :22 :27 :32, all hull volumes 8); was read 8
+		{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split): inner face (joint with body4); was read 6
 	}
+	; Godny note of the old line kept: гласис
 }
 {volume "body4"	;моторное низ
 	{tags "body"}
 	{component "body"}
-	{thickness 8
-		{front	12}
-		;	{rear	8}
-		{top	6}
-		{bottom	6}
+	{thickness 8	; 2026-11-30 (owner: "yes begin doing it", armour split): base; [M] lower engine 8 (MACE ho_ha.ext :17 :22 :27 :32, all hull volumes 8)
+		{front	8}	; 2026-11-30 (owner: "yes begin doing it", armour split): [M] lower engine 8 (MACE ho_ha.ext :17 :22 :27 :32, all hull volumes 8); was read 12
+		{rear	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split): inner face (inside body1); was read 8
+		{left	8}	; 2026-11-30 (owner: "yes begin doing it", armour split): [M] lower engine 8 (MACE ho_ha.ext :17 :22 :27 :32, all hull volumes 8); was read 8
+		{right	8}	; 2026-11-30 (owner: "yes begin doing it", armour split): [M] lower engine 8 (MACE ho_ha.ext :17 :22 :27 :32, all hull volumes 8); was read 8
+		{top	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split): inner face (joint with body3); was read 6
+		{bottom	8}	; 2026-11-30 (owner: "yes begin doing it", armour split): [M] lower engine 8 (MACE ho_ha.ext :17 :22 :27 :32, all hull volumes 8); was read 6
 	}
 }
 {volume "body5"	;десантное
 	{tags "body"}
 	{component "body"}
 	{able {holed}}
-	{thickness 8
-		;	{front	8}
-		;	{rear	8}
-		{top	6}
-		{bottom	6}
+	{thickness 8	; 2026-11-30 (owner: "yes begin doing it", armour split): base; [M] troop compartment 8 (MACE ho_ha.ext :17 :22 :27 :32, all hull volumes 8)
+		{front	8}	; 2026-11-30 (owner: "yes begin doing it", armour split): [M] troop compartment 8 (MACE ho_ha.ext :17 :22 :27 :32, all hull volumes 8); was read 8
+		{rear	8}	; 2026-11-30 (owner: "yes begin doing it", armour split): [M] troop compartment 8 (MACE ho_ha.ext :17 :22 :27 :32, all hull volumes 8); was read 8
+		{left	8}	; 2026-11-30 (owner: "yes begin doing it", armour split): [M] troop compartment 8 (MACE ho_ha.ext :17 :22 :27 :32, all hull volumes 8); was read 8
+		{right	8}	; 2026-11-30 (owner: "yes begin doing it", armour split): [M] troop compartment 8 (MACE ho_ha.ext :17 :22 :27 :32, all hull volumes 8); was read 8
+		{top	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split): open top of the troop compartment (owner: open tops read 0.1); was read 6
+		{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split): inner face (on body); was read 6
 	}
 }
 {volume "engine"
@@ -105,21 +123,21 @@
 }
 ("vol_body_hole_only" name(hole_bod))
 ; --- end Godny hitbox armor ---
-{volume "cabin"
-	{tags "cabin"}
-	{component "cabin"}
-	{thickness 15}
-}
-{volume "door"
-	{tags "door"}
-	{component "door"}
-	{thickness 15}
-}
-{volume "cargo"
-	{tags "cargo"}
-	{component "cargo"}
-	{thickness 15}
-}
+;{volume "cabin"	; 2026-12-03 (owner: "get all the entities done"): dead line, ho-ha3mgun.mdl has no volume cabin; kept as a comment, was live
+	;{tags "cabin"}
+	;{component "cabin"}
+	;{thickness 15}
+;}
+;{volume "door"	; 2026-12-03 (owner: "get all the entities done"): dead line, ho-ha3mgun.mdl has no volume door; kept as a comment, was live
+	;{tags "door"}
+	;{component "door"}
+	;{thickness 15}
+;}
+;{volume "cargo"	; 2026-12-03 (owner: "get all the entities done"): dead line, ho-ha3mgun.mdl has no volume cargo; kept as a comment, was live
+	;{tags "cargo"}
+	;{component "cargo"}
+	;{thickness 15}
+;}
 ("armor_light_btr" args 1.0)
 
 

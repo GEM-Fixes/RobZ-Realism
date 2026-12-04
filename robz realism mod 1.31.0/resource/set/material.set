@@ -25,7 +25,7 @@
 			{friction  1.0}
 			{restitution 0.4}
 		}
-		{steelEquivalent 0.1}
+		{steelEquivalent 0.3}	; 2026-12-03 owner 101.1 "all", 101.2 "yes": steelEquivalent steel, was 0.1; 0.3 = mild steel 0.64 of armour [H1] S5 with the volume thicker than the plate [I] (fill-factor compromise)
 		{durability
 			{pierce 1}
 			{blast 1}
@@ -86,7 +86,7 @@
 			{friction  2.0}
 			{restitution 0.4}
 		}
-		{steelEquivalent 0.1}
+		{steelEquivalent 0.07}	; 2026-12-03 owner 101.1 "all", 101.2 "yes": steelEquivalent concrete, was 0.1; plain concrete vs 50-88 mm 0.068-0.073, also brick houses (wave21 materials.records.md section 4 [H] S1 S2 S3, [E] weighting there)
 		{durability
 			{pierce 10}
 			{blast 1}
@@ -141,7 +141,7 @@
 			{friction  1.0}
 			{restitution 0.4}
 		}
-		{steelEquivalent 0.01}
+		{steelEquivalent 0.015}	; 2026-12-03 owner 101.1 "all", 101.2 "yes": steelEquivalent wood, was 0.01; pine protect 0.010 to perforation 0.014-0.02 (wave21 materials.records.md section 4 [H] S1 S2 S3, [E] weighting there)
 		{durability
 			{pierce 10}
 			{blast 1}
@@ -182,7 +182,7 @@
 			{friction  2.0}
 			{restitution 0.2}
 		}
-		{steelEquivalent 0.001}
+		{steelEquivalent 0.003}	; 2026-12-03 owner 101.1 "all", 101.2 "yes": steelEquivalent straw, was 0.001; thatch by density against wood [I] (wave21 materials.records.md section 4 [H] S1 S2 S3, [E] weighting there)
 		{durability
 			{pierce 20}
 			{blast 1}
@@ -192,6 +192,7 @@
 	{"flesh"		{physics {friction 1.0} {restitution 0.1}}}
 	{"sand"
 		{physics {friction 7.0}	{restitution 0.1}}
+		{steelEquivalent 0.03}	; 2026-12-03 owner 101.1 "all", 101.2 "yes": steelEquivalent sand, was none (engine default 1.0, 1 m of sandbags read 1000 mm); sandbags and dry fill 0.012-0.047 (wave21 materials.records.md section 4 [H] S1 S2 S3, [E] weighting there)
 
 		{damage
 			{radius 1.5}
@@ -251,6 +252,7 @@
 			{gravityScale 2}
 		}
 		{physics {friction 0.5} {restitution 0.4}}
+		{steelEquivalent 0.02}	; 2026-12-03 owner 101.1 "all", 101.2 "yes": steelEquivalent ice, was none (engine default 1.0); frozen soil and ice-concrete against ball 0.01-0.015 [I] (wave21 materials.records.md section 4 [H] S1 S2 S3, [E] weighting there)
 	}
 	{"rock"
 		{ricochet
@@ -267,6 +269,7 @@
 			{gravityScale 1.2}
 		}
 		{physics {friction 1.0} {restitution 0.4}}
+		{steelEquivalent 0.06}	; 2026-12-03 owner 101.1 "all", 101.2 "yes": steelEquivalent rock, was none (engine default 1.0); stone masonry against shells 0.038-0.066 (wave21 materials.records.md section 4 [H] S1 S2 S3, [E] weighting there)
 	}
 	{"ground"
 		{ricochet
@@ -297,6 +300,7 @@
 			{gravityScale 2}
 		}
 		{physics {friction 3.0} {restitution 0.1}}
+		{steelEquivalent 0.02}	; 2026-12-03 owner 101.1 "all", 101.2 "yes": steelEquivalent ground, was none (engine default 1.0); packed earth 0.010 small arms, 0.027 AT rifle (wave21 materials.records.md section 4 [H] S1 S2 S3, [E] weighting there)
 	}
 	{"water"
 		{ricochet
@@ -338,6 +342,27 @@
 			{gravityScale 1.1}
 		}
 		{physics {friction 0.5} {restitution 3.0}}
+	}
+
+	; 2026-12-03 owner 101.1 "all", 101.2 "yes": fabric, glass, misc added, were not defined (a volume naming them got
+	; "Unknown material" and fell back to the props material). Figures as Gates of Hell set\material.set [G].
+	{"fabric"
+		{physics {friction 1.0} {restitution 0.1}}
+		{steelEquivalent 0.001}	; canvas and cloth stop nothing [G]
+	}
+	{"glass"
+		{ricochet
+			{chance
+				{0	0}
+				{90	0}
+			}
+		}
+		{physics {friction 1.0} {restitution 0.3}}
+		{steelEquivalent 0.001}	; window glass, no ricochet [G]
+	}
+	{"misc"
+		{physics {friction 1.0} {restitution 0.3}}
+		{steelEquivalent 0.01}	; light mixed objects [G]
 	}
 
 	{"dummy"}

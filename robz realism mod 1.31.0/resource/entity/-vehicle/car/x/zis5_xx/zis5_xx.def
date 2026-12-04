@@ -1,0 +1,44 @@
+; 2026-12-03 (owner: "Copy them"): wreck job 4.
+; Copied from the base game (same virtual path) on 2026-12-03 so that this mod copy overrides the base wreck def.
+; Why: the wreck model now carries the hit volumes of the living zis5 (mod copy of the wreck .mdl); each volume
+; below takes the figures the living def reads now. Only this .def and the .mdl are copied; meshes, textures and animations stay in the base game.
+{game_entity
+	{Extension "zis5_xx.mdl"}
+	{Volume "wheelleft1"
+	}
+	{Volume "wheelright1"
+	}
+	{Volume "wheelright2"
+	}
+	{Volume "wheelleft2"
+	}
+	{Volume "part5"
+	}
+	{Volume "part4"
+	}
+	{Volume "part1"
+	}
+	{Volume "part2"
+	}
+	{Volume "body"
+		{tags "body"}
+		{thickness 7}   
+	}
+	{Volume "body"
+		{tags "body"}
+		{thickness 7}   
+	}
+	{Volume "engine"
+		{tags "body"}
+		{thickness 6}   
+	}
+	{Volume "part6"
+	}
+	{Volume "part3"
+	}
+	{volume "fuel"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 2/2/2/2/2/2 before
+		{tags "explosive"}	; living tags of the copied volume, was none
+		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living zis5 volume (same shape), takes what the living reads now; was 2/2/2/2/2/2 (front/top/left/right/rear/bottom)
+		}
+	}
+}

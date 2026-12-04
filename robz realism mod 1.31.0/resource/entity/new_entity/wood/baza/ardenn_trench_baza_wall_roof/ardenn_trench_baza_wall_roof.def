@@ -1,11 +1,21 @@
 {game_entity
 	(include "/properties/building.inc")
 	{props "one" "staged" "wood" "construction" "disable_area" "no_destroyed_stamp" "burning"}
-	("armor_heavy" args 0.8)
+	; 2026-12-03 owner "get all the entities done, dont stop", bunkers and fortifications "included": was ("armor_heavy" args 0.8).
+	; [G] Gates of Hell earth_pillbox (log and earth pillbox, the like object) is on armor_medium, "57mm HE will break",
+	; above its grenade value; the RobZ tier that does the same is armor_medium plus frag_grenade_protection.
+	; Wood and earth walls read no plate figure: the body and roof areas use ray_cast_thickness, path through the
+	; volume x material steelEquivalent (props wood: 0.01 in set/material.set, 1 m of logs = 10 mm steel).
+	("armor_medium")
+	("frag_grenade_protection")
+	("armor_use_volume_thickness")	; 2026-12-03 owner 100.1 "keep and fix", 101.3 "yes": added. The ray cast above read the logs only (path x wood), the earth
+	;   or sand that the real structure carries is not in the model, so the volumes now read own figures:
+	;   15: roof 2 log layers 0.40 m x wood 0.015 + earth 0.45 m x ground 0.02 = 15 [E] (S1: 3 ft of logs for a shellproof roof, field roofs less)
+	;   Class (armor_medium + frag_grenade_protection, blast and wear) unchanged.
 	{Extension "ardenn_trench_baza_wall_roof.mdl"}
 	{Volume "body"
 		{Tags  "body" "fire"}
-		{Thickness 10}
+		{Thickness 15}	; 2026-12-03 owner 100.1 "keep and fix", 101.3 "yes": own 15, was 10 not read (ray cast logs 41.2 mm at wood 0.015)
 		{able {visible 0}{obstacle 0}}
 	}
 }

@@ -370,36 +370,42 @@
 		}
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living challenger_a30.mdl volume "body" replaces the wreck volume of that name; .vol body.vol copied as body_live.vol
 {Volume "body"
-	{Polyhedron "body.vol"}
+	{Polyhedron "body_live.vol"}
 	{Bone "body"}
-	{Position -0.495804	-0.108246	-6.51717}
+	{Position -0.495803	-0.108246	-6.51717}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living challenger_a30.mdl volume "engine" replaces the wreck volume of that name
 {Volume "engine"
 	{Box 26.8824 19.9834 15.2254}
 	{Bone "engine"}
 	{Position -38.8455	212.549	8.03637}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living challenger_a30.mdl volume "gun" replaces the wreck volume of that name
 {Volume "gun"
 	{Cylinder 1.9 70}
 	{Bone "gun"}
 	{Matrix34
-		0	-1	0.000872623
-		0	0.000872603	1
+		0	-1	0.000872612
+		0	0.000872612	1
 		-1	0	0
-		34.4682	-0.0130817	-0.0129489
+		34.4682	-0.0130817	-0.0129452
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living challenger_a30.mdl volume "trackleft" replaces the wreck volume of that name
 {Volume "trackleft"
 	{Box 136 8.5 19}
 	{Bone "wheelsl"}
 	{Position -4.12767	3.80819	0.0561218}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living challenger_a30.mdl volume "trackright" replaces the wreck volume of that name
 {Volume "trackright"
 	{Box 136 8.5 19}
 	{Bone "wheelsr"}
 	{Position -4.109	-4.19956	0.218674}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living challenger_a30.mdl volume "turret" replaces the wreck volume of that name
 {Volume "turret"
 	{Polyhedron "turret.vol"}
 	{Bone "turret"}

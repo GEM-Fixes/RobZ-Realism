@@ -1,0 +1,426 @@
+;Exported by: Mauzer
+;Date:        Sat Aug 14 13:07:22 2010
+;File:        E:\Autodesk\Low poly\freelance\DMS\Sherman\M4A3 Zippo xx.max
+{Skeleton
+	{bone "basis"
+		{Orientation
+			1	0	0
+			0	-1	0
+			0	0	1
+		}
+		{bone "body"
+			{parameters "ID=body;"}
+			{Matrix34
+				1	0	0
+				0	-1	0
+				0	0	1
+				-5.06875	-0.0762555	23.2678
+			}
+			{VolumeView "body.ply"}
+			{bone revolute "turret"
+				{parameters "ID=turret;"}
+				{speed 0.01}
+				{Matrix34
+					1	0	0
+					0	-1	0
+					0	0	1
+					4.04613	-0.0254024	14.5747
+				}
+				{VolumeView "turret.ply"}
+				{bone "part1"
+					{Matrix34
+						0.992546	-0.121869	0
+						-0.121869	-0.992546	0
+						0	0	1
+						-8.26425	-14.1337	16.8451
+					}
+					{VolumeView "part1.ply"}
+				}
+				{bone revolute "gun_rot"
+					{parameters "ID=gun;"}
+					{limits -10 15}
+					{speed 0.01}
+					{Matrix34
+						1	0	0
+						0	0	1
+						0	-1	0
+						15.5713	0.0508304	5.44846
+					}
+					{VolumeView "gun_rot.ply"}
+					{bone "gun"
+						{parameters "ID=gun;"}
+						{Matrix34
+							1	0	0
+							0	0	1
+							0	1	0
+							20.4263	-0.255917	-0.659359
+						}
+						{VolumeView "gun.ply"}
+					}
+				}
+			}
+			{bone revolute "part5"
+				{parameters "ID=trackRight;Radius=0.33;"}
+				{Matrix34
+					1	0	0
+					0	0	-1
+					0	1	0
+					52.5261	21.8466	-8.7166
+				}
+				{VolumeView "part5.ply"}
+			}
+			{bone revolute "wheelr8"
+				{parameters "ID=trackRight;Radius=0.4;"}
+				{Matrix34
+					1	0	0
+					0	0	-1
+					0	1	0
+					-43.4218	21.7025	-8.83069
+				}
+				{VolumeView "wheelr8.ply"}
+			}
+			{bone revolute "wheell1"
+				{parameters "ID=trackleft;Radius=0.33;"}
+				{Matrix34
+					1	0	0
+					0	0	-1
+					0	-1	0
+					52.5261	-21.848	-8.71657
+				}
+				{VolumeView "wheell1.ply"}
+			}
+			{bone revolute "part4"
+				{parameters "ID=trackleft;Radius=0.4;"}
+				{Matrix34
+					1	0	0
+					0	0	-1
+					0	-1	0
+					-43.4218	-21.7038	-8.83067
+				}
+				{VolumeView "part4.ply"}
+			}
+			{bone revolute "wheell9"
+				{parameters "ID=trackleft;Radius=0.14;"}
+				{Matrix34
+					1	0	0
+					0	0	-1
+					0	-1	0
+					33.8839	-19.4155	-5.11379
+				}
+				{VolumeView "wheell9.ply"}
+			}
+			{bone revolute "wheell10"
+				{parameters "ID=trackleft;Radius=0.17;"}
+				{Matrix34
+					1	0	0
+					0	0	-1
+					0	-1	0
+					20.1107	-21.4967	-5.5907
+				}
+				{VolumeView "wheell10.ply"}
+			}
+			{bone revolute "wheelr12"
+				{parameters "ID=trackRight;Radius=0.17;"}
+				{Matrix34
+					1	0	0
+					0	0	-1
+					0	1	0
+					-8.65122	21.4953	-5.59072
+				}
+				{VolumeView "wheelr12.ply"}
+			}
+			{bone revolute "wheelr11"
+				{parameters "ID=trackRight;Radius=0.14;"}
+				{Matrix34
+					1	0	0
+					0	0	-1
+					0	1	0
+					5.59058	19.4141	-5.11382
+				}
+				{VolumeView "wheelr11.ply"}
+			}
+			{bone revolute "wheelr10"
+				{parameters "ID=trackRight;Radius=0.17;"}
+				{Matrix34
+					1	0	0
+					0	0	-1
+					0	1	0
+					20.1107	21.4953	-5.59072
+				}
+				{VolumeView "wheelr12.ply"}
+			}
+			{bone revolute "mgun_rot2"
+				{limits -15 15}
+				{Matrix34
+					1	0	0
+					0	0	1
+					0	1	0
+					41.4762	9.65834	4.65157
+				}
+			}
+			{bone "engine"
+				{parameters "CommonMesh;ID=engine;"}
+				{Position -33.0404	-0.12022	13.5561}
+				{VolumeView "engine.ply"}
+			}
+			{bone "part2"
+				{parameters "ID=body;"}
+				{Position -54.7654	0.00515211	5.8135}
+				{VolumeView "part2.ply"}
+			}
+			{bone "part3"
+				{parameters "ID=body;"}
+				{Position 5.54014	-21.3942	-12.4736}
+				{VolumeView "part3.ply"}
+			}
+		}
+		{bone "wheelsr"
+			{parameters "wheelsR;"}
+			{Position -0.425221	-21.2665	0}
+			{bone revolute "wheelr4"
+				{parameters "ID=trackRight;Radius=0.26;"}
+				{Matrix34
+					1	0	0
+					0	0	-1
+					0	-1	0
+					9.58032	-0.461578	6.6147
+				}
+				{VolumeView "wheelr4.ply"}
+			}
+			{bone revolute "part6"
+				{parameters "ID=trackRight;Radius=0.26;"}
+				{Matrix34
+					1	0	0
+					0	0	-1
+					0	-1	0
+					-19.0034	-0.461571	6.6147
+				}
+				{VolumeView "wheelr4.ply"}
+			}
+		}
+		{bone "wheelsl"
+			{parameters "wheelsL;"}
+			{Position -0.42522	21.3735	0}
+			{bone revolute "wheell2"
+				{parameters "ID=trackleft;Radius=0.26;"}
+				{Matrix34
+					1	0	0
+					0	0	-1
+					0	1	0
+					37.9794	0.203419	6.61473
+				}
+				{VolumeView "wheell2.ply"}
+			}
+			{bone revolute "wheell6"
+				{parameters "ID=trackleft;Radius=0.26;"}
+				{Matrix34
+					1	0	0
+					0	0	-1
+					0	1	0
+					-19.0153	0.203457	6.61473
+				}
+				{VolumeView "wheell2.ply"}
+			}
+		}
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m4a3_zippo.mdl volume "body1" replaces the wreck volume of that name; .vol body1.vol copied as body1_live.vol
+{Volume "body1"
+	{Polyhedron "body1_live.vol"}
+	{Bone "body"}
+	{Position 0.0	0.0	0.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m4a3_zippo.mdl volume "body2" replaces the wreck volume of that name; .vol body2.vol copied as body2_live.vol
+{Volume "body2"
+	{Polyhedron "body2_live.vol"}
+	{Bone "body"}
+	{Position 0.0	0.0	0.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m4a3_zippo.mdl volume "body3" replaces the wreck volume of that name; .vol body3.vol copied as body3_live.vol
+{Volume "body3"
+	{Polyhedron "body3_live.vol"}
+	{Bone "body"}
+	{Position 0.0	0.0	0.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m4a3_zippo.mdl volume "engine" replaces the wreck volume of that name
+{Volume "engine"
+	{Box 26.0 28.0 21.0}
+	{Bone "engine"}
+	{Position 5.0	0.0	-13.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m4a3_zippo.mdl volume "gun1" replaces the wreck volume of that name
+{Volume "gun1"
+	{Cylinder 1.64495 33.7967}
+	{Bone "gun_rot"}
+	{Matrix34
+		0	0	-1
+		0	1	0
+		1	0	0
+		11	-0.255917	-0.0283745
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m4a3_zippo.mdl volume "gun2" replaces the wreck volume of that name
+{Volume "gun2"
+	{Cylinder 1.29558 25.3908}
+	{Bone "gun_rot"}
+	{Matrix34
+		0	0	-1
+		0	1	0
+		1	0	0
+		12	2.00812	6.84035
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m4a3_zippo.mdl volume "mantlet" replaces the wreck volume of that name; .vol mantlet.vol copied as mantlet_live.vol
+{Volume "mantlet"
+	{Polyhedron "mantlet_live.vol"}
+	{Bone "gun_rot"}
+	{Position 0.0	0.0	0.0}
+}
+{Volume "part1"
+	{Cylinder 5.45803 1.36884}
+	{Bone "part1"}
+	{Matrix34
+		-1	0	0
+		0	-1	0
+		0	0	-1
+		1.42996	-5.90072	-0.335154
+	}
+}
+{Volume "part2"
+	{Box 6.00492 27.6582 6.91954}
+	{Bone "part2"}
+	{Matrix34
+		0.913605	0.0203001	-0.406096
+		0.0236872	-0.999714	0.00331562
+		0.405913	0.0126484	0.913825
+		0.0545638	0.193379	1.00981
+	}
+}
+{Volume "part3"
+	{Box 17.997 9.9167 7.46151}
+	{Bone "part3"}
+	{Matrix34
+		-0.999993	0.00380697	-2.87587e-005
+		0	0.00852537	0.999964
+		-0.00380708	-0.999956	0.00852536
+		-0.00581572	-0.049633	-0.0104131
+	}
+}
+{Volume "part4"
+	{Cylinder 6.1023 7.34543}
+	{Bone "part4"}
+	{Position -0.0117496	-0.0827057	-0.0221071}
+}
+{Volume "part5"
+	{Cylinder 6.88048 7.49794}
+	{Bone "part5"}
+	{Matrix34
+		-1	0	0
+		0	-1	0
+		0	0	-1
+		0.0332718	0.0345173	-0.00124454
+	}
+}
+{Volume "part6"
+	{Cylinder 5.49791 7.58535}
+	{Bone "part6"}
+	{Matrix34
+		-1	0	0
+		0	-1	0
+		0	0	-1
+		0	0	0
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m4a3_zippo.mdl volume "trackleft" replaces the wreck volume of that name; .vol trackleft.vol copied as trackleft_live.vol
+{Volume "trackleft"
+	{Polyhedron "trackleft_live.vol"}
+	{Bone "wheelsl"}
+	{Matrix34
+		-1	0	0
+		0	0	1
+		0	1	0
+		-0.601598	-5.54719	11.2712
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m4a3_zippo.mdl volume "trackright" replaces the wreck volume of that name; .vol trackright.vol copied as trackright_live.vol
+{Volume "trackright"
+	{Polyhedron "trackright_live.vol"}
+	{Bone "wheelsr"}
+	{Matrix34
+		-1	0	0
+		0	0	1
+		0	1	0
+		-0.601595	-5.95936	11.2712
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m4a3_zippo.mdl volume "turret1" replaces the wreck volume of that name; .vol turret1.vol copied as turret1_live.vol
+{Volume "turret1"
+	{Polyhedron "turret1_live.vol"}
+	{Bone "turret"}
+	{Position 0.0	0.0	0.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m4a3_zippo.mdl volume "body4" added
+{Volume "body4"
+	{Polyhedron "body4.vol"}
+	{Bone "body"}
+	{Position 0.0	0.0	0.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m4a3_zippo.mdl volume "inbody" added
+{Volume "inbody"
+	{Box 44.0 28.0 24.0}
+	{Bone "body"}
+	{Position 12.0	0.0	0.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m4a3_zippo.mdl volume "inbody1" added
+{Volume "inbody1"
+	{Box 9.0 28.0 17.0}
+	{Bone "body"}
+	{Position 38.0	0.0	-3.5}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m4a3_zippo.mdl volume "inventory" added
+{Volume "inventory"
+	{Box 14.0 12.0 10.0}
+	{Bone "body"}
+	{Position -6.0	-8.0	-7.5}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m4a3_zippo.mdl volume "inventory1" added
+{Volume "inventory1"
+	{Box 12.0 10.0 10.0}
+	{Bone "body"}
+	{Position 22.0	-19.0	6.4}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m4a3_zippo.mdl volume "inventory2" added
+{Volume "inventory2"
+	{Box 12.0 10.0 10.0}
+	{Bone "body"}
+	{Position 26.0	19.0	6.4}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m4a3_zippo.mdl volume "turret" added
+{Volume "turret"
+	{Polyhedron "turret.vol"}
+	{Bone "turret"}
+	{Position 0.0	0.0	0.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m4a3_zippo.mdl volume "hole_man" added
+{Volume "hole_man"
+	{Box 20.0 17.0 6.6}
+	{Bone "turret"}
+	{Position 14.0	0.0	5.4}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m4a3_zippo.mdl volume "inturret" added
+{Volume "inturret"
+	{Cylinder 13.6 17.0}
+	{Bone "turret"}
+	{Position -2.7	0.0	3.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m4a3_zippo.mdl volume "highlights_mto" added
+{Volume "highlights_mto"
+	{Box 30.0 34.0 20.0}
+	{Bone "engine"}
+	{Matrix34
+		0.990268	0	0.139173
+		0	1	0
+		-0.139173	0	0.990268
+		2.0	0	-9.0
+	}
+}

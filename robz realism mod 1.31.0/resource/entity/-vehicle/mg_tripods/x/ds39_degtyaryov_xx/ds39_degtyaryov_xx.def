@@ -1,14 +1,24 @@
 {game_entity
 	{Extension "ds39_degtyaryov_xx.mdl"}
 	{Volume "ammo_box01"
+		{thickness 2	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living ds39_degtyaryov figures (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
 	}
 	{Volume "body1"
+		{thickness 5	; 2026-12-03 (owner 104.1: "check realistic figure"): MG tripod leg 5 [E] as the living tripod: wave22 re-run, wreck takes what the living ds39_degtyaryov reads now (index (cyl)); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
 	}
 	{Volume "body2"
+		{thickness 5	; 2026-12-03 (owner 104.1: "check realistic figure"): MG tripod leg 5 [E] as the living tripod: wave22 re-run, wreck takes what the living ds39_degtyaryov reads now (index (cyl)); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
 	}
 	{Volume "body3"
+		{thickness 5	; 2026-12-03 (owner 104.1: "check realistic figure"): MG tripod leg 5 [E] as the living tripod: wave22 re-run, wreck takes what the living ds39_degtyaryov reads now (index (cyl)); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
 	}
 	{Volume "body"
+		{thickness 3	; 2026-12-03 (owner 104.1: "check realistic figure"): tripod frame keeps its own 3 now that the class body area is 0 on the living tripod: wave22 re-run, wreck takes what the living ds39_degtyaryov reads now (geometry differs, slots agree); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
 	}
 	{Volume "shield"
 	}

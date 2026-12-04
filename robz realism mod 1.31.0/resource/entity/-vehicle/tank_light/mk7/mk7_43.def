@@ -93,7 +93,7 @@
 	;   branch only (damage_process_pierce); "-turret" drops a turret tag if one is set; was: counted as turret (BALANCE.md 0zq)
 	{volume "mantlet" {tags "-turret mantlet_gun"}}
 	{volume "engine"
-		{thickness 10}
+		;{thickness 10}	; 2026-12-03 (owner: "get all the entities done"): leftover own line of "engine", hidden on every slot by the engine area (reads 16 16 16 16 16 16); commented out, read values unchanged
 	}
 	{volume "zipl1"
 		; 2026-11-29 wave8 boxes allied (owner: "Gates of Hell is taken as right"; "if they have a hit box and or armor then they need to be in the split"): track guard left (zipl1), Gates of Hell tetrarch_mk7.ext:95-100 armor3 / armor4 4 (rolled, same place: x -5.7..13.8 over the track); was 6

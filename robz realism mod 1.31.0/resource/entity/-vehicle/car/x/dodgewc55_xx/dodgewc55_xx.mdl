@@ -1,0 +1,264 @@
+;Exported by: garry
+;Date:        Fri Mar 14 15:47:07 2008
+;File:        D:\-Projects-\-3DWork-\Model\Авто-мото\Dodge WC51\WC 55\DodgeWC55_xx.max
+{Skeleton
+	{bone "basis"
+		{Orientation
+			1	0	0
+			0	-1	0
+			0	0	1
+		}
+		{bone "body"
+			{parameters "ID=body;"}
+			{Position 1.92418	0	21.5848}
+			{VolumeView "body.ply"}
+			{bone revolute "steerrudder"
+				{parameters "WheelRadius=0.2;"}
+				{Matrix34
+					0.642788	0	0.766044
+					0	1	0
+					-0.766044	0	0.642788
+					9.89842	6.75918	0.435654
+				}
+				{VolumeView "steerrudder.ply"}
+			}
+			{bone "part1"
+				{parameters "ID=body;"}
+				{Position 3.55657	16.8242	-2.07981}
+				{VolumeView "part1.ply"}
+			}
+			{bone "part3"
+				{parameters "ID=body;"}
+				{Position 0.774092	-6.17923	-1.55947}
+				{VolumeView "part3.ply"}
+			}
+			{bone "gun_body"
+				{parameters "ID=body;"}
+				{Position -12.1934	0.242259	-6.56898}
+				{VolumeView "gun_body.ply"}
+				{bone revolute "turret"
+					{parameters "ID=turret;"}
+					{Position -0.00510406	-0.00137036	17.6167}
+					{VolumeView "turret.ply"}
+					{bone revolute "gun_rot"
+						{parameters "ID=gun;"}
+						{Matrix34
+							0.984808	-0.0449436	-0.167731
+							0.173648	0.254887	0.951251
+							0	-0.965926	0.258819
+							1.79712	0	-0.186399
+						}
+						{VolumeView "gun_rot.ply"}
+						{bone "gun"
+							{parameters "ID=gun;"}
+							{Matrix34
+								-1	0	0
+								0	0	1
+								0	1	0
+								-10.0131	2.80904	0.153834
+							}
+							{VolumeView "gun.ply"}
+						}
+					}
+					{bone "part4"
+						{Matrix34
+							0.996311	-0.0858212	0
+							0.0858214	0.996311	0
+							0	0	1
+							0.92253	0.056336	12.0026
+						}
+						{VolumeView "part4.ply"}
+					}
+					{bone "part2"
+						{Position -9.99262	1.43893	0.503644}
+						{VolumeView "part2.ply"}
+					}
+				}
+			}
+		}
+		{bone "pivot_back"
+			{Position -21.2802	0.166303	8.30848}
+			{VolumeView "pivot_back.ply"}
+			{bone "spring_l"
+				{Position 0.0485001	15.956	0.0555611}
+				{bone "wheell2"
+					{parameters "ID=wheelleft2;"}
+					{Orientation
+						0	0	1
+						1	0	0
+						0	1	0
+					}
+					{VolumeView "wheell2.ply"}
+				}
+			}
+			{bone "spring_r"
+				{Position 0.0484962	-16.2289	0.0555582}
+				{bone "wheelr2"
+					{parameters "ID=wheelright2;"}
+					{Matrix34
+						0	0	1
+						1	0	0
+						0	1	0
+						0	0	0
+					}
+					{VolumeView "wheelr2.ply"}
+				}
+			}
+		}
+		{bone "pivot_front"
+			{Position 26.881	0.166303	8.30848}
+			{VolumeView "pivot_front.ply"}
+			{bone revolute "steer_l"
+				{Matrix34
+					-1	0	0
+					0	1	0
+					0	0	-1
+					0.0547466	15.956	0.055563
+				}
+				{bone "wheell1"
+					{parameters "ID=wheelleft1;"}
+					{Matrix34
+						1	0	0
+						0	0	-1
+						0	1	0
+						0	0	0
+					}
+					{VolumeView "wheell1.ply"}
+				}
+			}
+			{bone revolute "steer_r"
+				{Matrix34
+					-1	0	0
+					0	1	0
+					0	0	-1
+					0.0547428	-16.2158	0.055562
+				}
+				{bone "wheelr1"
+					{parameters "ID=wheelright1;"}
+					{Matrix34
+						1	0	0
+						0	0	-1
+						0	1	0
+						0	0	0
+					}
+					{VolumeView "wheelr1.ply"}
+				}
+			}
+		}
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living dodgewc55.mdl volume "body" replaces the wreck volume of that name
+{Volume "body"
+	{Box 52.0 42.0 10.672}
+	{Bone "body"}
+	{Position -16.0	0	-5.26079}
+}
+{Volume "part1"
+	{Cylinder 8.45826 4.83183}
+	{Bone "part1"}
+	{Matrix34
+		1	0	0
+		0	0	-1
+		0	1	0
+		0	0.0166421	0
+	}
+}
+{Volume "part2"
+	{Box 16.5145 3.94798 1.31599}
+	{Bone "part2"}
+	{Matrix34
+		-0.997359	0.0726301	0
+		0	0	1
+		0.0726303	0.997359	0
+		0.0477941	0.212463	0
+	}
+}
+{Volume "part3"
+	{Box 11.5585 8.67577 4.26178}
+	{Bone "part3"}
+	{Position 0.6816	0	-3.95737}
+}
+{Volume "part4"
+	{Polyhedron "part4.vol"}
+	{Bone "part4"}
+	{Matrix34
+		0.873389	0.0501438	-0.484434
+		-0.00855828	0.996112	0.0876778
+		0.486948	-0.0724306	0.870423
+		3.71506	0	-1.35563
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living dodgewc55.mdl volume "wheell1" replaces the wreck volume of that name
+{Volume "wheell1"
+	{Cylinder 8.45826 4.89421}
+	{Bone "wheell1"}
+	{Matrix34
+		0	1	0
+		-1	0	0
+		0	0	1
+		0	0	0
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living dodgewc55.mdl volume "wheell2" replaces the wreck volume of that name
+{Volume "wheell2"
+	{Cylinder 8.45826 4.89421}
+	{Bone "wheell2"}
+	{Position 0	0	0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living dodgewc55.mdl volume "wheelr1" replaces the wreck volume of that name
+{Volume "wheelr1"
+	{Cylinder 8.45826 4.89421}
+	{Bone "wheelr1"}
+	{Orientation
+		0	1	0
+		-1	0	0
+		0	0	1
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living dodgewc55.mdl volume "wheelr2" replaces the wreck volume of that name
+{Volume "wheelr2"
+	{Cylinder 8.45826 4.89421}
+	{Bone "wheelr2"}
+	{Position 0	0	0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living dodgewc55.mdl volume "body1" added
+{Volume "body1"
+	{Box 5.0 30.0 14.672}
+	{Bone "body"}
+	{Position 12.5	0	-3.26079}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living dodgewc55.mdl volume "body2" added
+{Volume "body2"
+	{Box 28.0 20.0 4.0}
+	{Bone "body"}
+	{Position 28.6	0	-8.2}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living dodgewc55.mdl volume "body3" added
+{Volume "body3"
+	{Polyhedron "engine.vol"}
+	{Bone "body"}
+	{Position 26.0	0	-5.6}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living dodgewc55.mdl volume "inbody" added
+{Volume "inbody"
+	{Box 6.0 10.0 10.0}
+	{Bone "body"}
+	{Position 12.0	6.6	-2.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living dodgewc55.mdl volume "gun" added
+{Volume "gun"
+	{Cylinder 0.996956 33.8888}
+	{Bone "gun"}
+	{Matrix34
+		0	-1	0
+		0	0	-1
+		1	0	0
+		-16.2918	0.0041251	0.00123397
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living dodgewc55.mdl volume "turret" added
+{Volume "turret"
+	{Polyhedron "turret.vol"}
+	{Bone "turret"}
+	{Position 2.78318	-0.124457	-12.009}
+}

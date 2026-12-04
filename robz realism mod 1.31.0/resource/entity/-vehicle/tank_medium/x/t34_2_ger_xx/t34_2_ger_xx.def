@@ -6,4 +6,29 @@
 	}
 	{Volume "part3"
 	}
+	{volume "body1"	; 2026-12-03 (owner: "get all the entities done"): added, the wreck read 0/0/0/0/0/0 here
+		{thickness 45	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living t34_2_ger figures (geometry differs, mapped by face direction); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{top 0.1}	; was 0
+			{rear 40}	; was 0
+			{bottom 0.1}	; was 0
+		}
+	}
+	{volume "body2"	; 2026-12-03 (owner: "get all the entities done"): added, the wreck read 0/0/0/0/0/0 here
+		{thickness 16	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living t34_2_ger figures (geometry differs, slots agree); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{front 45}	; was 0
+			{left 40}	; was 0
+			{right 40}	; was 0
+			{rear 10}	; was 0
+		}
+	}
+	{volume "turret1"	; 2026-12-03 (owner: "get all the entities done"): added, the wreck read 0/0/0/0/0/0 here
+		{thickness 46.2	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living t34_2_ger figures (index (cyl)); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{top 0.1}	; was 0
+		}
+	}
+	{volume "turret2"	; 2026-12-03 (owner: "get all the entities done"): added, the wreck read 0/0/0/0/0/0 here
+		{thickness 46.2	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living t34_2_ger figures (index (no geometry)); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{top 12.2}	; was 0
+		}
+	}
 }

@@ -4,19 +4,38 @@
 	{volume "body1"
 		{tags "body"}
 		{component "body"}
-		{thickness 30
-			{front  50}
-			{top	20}
-			{bottom	20}
+		;{thickness 30
+			;{front  50}
+			;{top	20}
+			;{bottom	20}
+		;}
+		{thickness 25	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living m7518 figures (same volume; left,right = the living class area figure); was 50/20/25/25/30/20 (front/top/left/right/rear/bottom)
+			{front 30}	; was 50
+			{top 15}	; was 20
+			{bottom 6}	; was 20
 		}
 	}
 	{volume "body2"
 		{tags "body"}
 		{component "body"}
-		{thickness 30
-			{front  50}
-			{top	20}
-			{bottom	20}
+		;{thickness 30
+			;{front  50}
+			;{top	20}
+			;{bottom	20}
+		;}
+		{thickness 25	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living m7518 figures (same volume; left,right = the living class area figure); was 50/20/25/25/30/20 (front/top/left/right/rear/bottom)
+			{front 50}	; was 50
+			{top 15}	; was 20
+			{bottom 0.1}	; was 20
+		}
+	}
+	{volume "Inventory"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{tags "explosive"}	; living tags of the copied volume, was none
+		{thickness 0.1	; 2026-12-03 (owner: "Copy them"): wreck volume = the living m7518 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "Crew"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{thickness 1	; 2026-12-03 (owner: "Copy them"): wreck volume = the living m7518 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
 		}
 	}
 }

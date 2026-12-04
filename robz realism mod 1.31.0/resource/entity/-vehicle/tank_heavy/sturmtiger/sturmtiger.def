@@ -13,44 +13,62 @@
 	{Volume "body1"	;рубка
 		{tags "body"}
 		{component "body"}
-		{thickness 82
+		; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; "Assume goh is right"): body1 sides = upper hull side 80 [G] sturmtiger.ext:39 (superstructure bottom); was 82
+		{thickness 80
 			{front	150}
 			{top	40}
-			{bottom	28}
+			; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; "Assume goh is right"): body1 bottom = inner face on the lower hull, 0.1 (method: inner faces); was 28 (hidden by the macro, read 40)
+			{bottom	0.1}
 		}
 	}
 	{Volume "body2"	;верхн€€ часть корпуса
 		{tags "body"}
 		{component "body"}
-		{thickness 82
+		; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; "Assume goh is right"): body2 sides = upper hull side 80 [G] sturmtiger.ext:39; was 82
+		{thickness 80
 			{front	150}
-			{top	28}
-			{bottom	28}
+			; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; "Assume goh is right"): body2 top = inner face under the casemate, 0.1 (method: inner faces); was 28 (hidden by the macro, read 40)
+			{top	0.1}
+			; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; "Assume goh is right"): body2 bottom = sponson floor over the tracks 25 [G] sturmtiger.ext:41 (superstructure bottom); the middle part sits on the lower hull; was 28 (hidden by the macro, read 40); first set 0.1 in this wave, fixed after the after sheet
+			{bottom	25}
+			; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; "Assume goh is right"): body2 rear = inner wall against the engine bay, 0.1 (method: inner faces); was no rear slot (read 82)
+			{rear	0.1}
 		}
 	}
 	{Volume "body3"	;нижн€€ передн€€ часть корпуса и гласис
 		{tags "body"}
 		{component "body"}
-		{thickness 82
+		; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; "Assume goh is right"): body3 sides = lower hull side 60 [G] sturmtiger.ext:32 (hull); was 82
+		{thickness 60
 			{front	100}
-			{top	62}	;гласис
-			{bottom	28}
+			; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; "Assume goh is right"): body3 top = glacis 60 [G] sturmtiger.ext:34; was 62
+			{top	60}	;гласис
+			; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; "Assume goh is right"): body3 bottom = inner face on body4, 0.1 (method: inner faces); was 28 (hidden by the macro, read 62)
+			{bottom	0.1}
 		}
 	}
 	{Volume "body4"	;дно и нижн€€ задн€€ часть корпуса
 		{tags "body"}
 		{component "body"}
-		{thickness 62
-			{top	28}
-			{bottom	28}
+		; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; "Assume goh is right"): body4 sides = lower hull side 60 [G] sturmtiger.ext:32; was 62
+		{thickness 60
+			; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; "Assume goh is right"): body4 top = inner face under body3 / body1, 0.1 (method: inner faces); was 28 (hidden by the macro, read 70)
+			{top	0.1}
+			; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; "Assume goh is right"): body4 bottom = belly 25 [G] sturmtiger.ext:35; was 28 (hidden by the macro, read 70)
+			{bottom	25}
 		}
 	}
 	{volume "body5"	;моторное верх
 		{component "body"}
 		{tags "body"}
-		{thickness 82
-			{top	28}
-			{bottom	28}
+		; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; "Assume goh is right"): body5 (engine deck superstructure) sides and rear = 80 [G] sturmtiger.ext:62, :65; was 82
+		{thickness 80
+			; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; "Assume goh is right"): body5 top = engine deck 25 [G] sturmtiger.ext:64; was 28
+			{top	25}
+			; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; "Assume goh is right"): body5 bottom = rear sponson floor over the tracks 25, same plate as body2 [G] sturmtiger.ext:41 [I] (Gates of Hell engine2 sets no bottom); was 28; first set 0.1 in this wave, fixed after the after sheet
+			{bottom	25}
+			; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; "Assume goh is right"): body5 front = inner wall against the casemate, 0.1 (method: inner faces); was no front slot (read 82)
+			{front	0.1}
 		}
 	}
 	("vol_gun_part" name(gun1))
@@ -61,20 +79,30 @@
 	{volume "mantlet"
 		{thickness 110
 			;	{front	110}
-			{rear	15}	;орудие дает небольшую броню
+			;{rear	15}	;орудие дает небольшую броню	; 2026-12-03 (owner: "get all the entities done, dont stop"): hidden: the class area reads 110 on the rear side of mantlet (area wins over the own slot, eGameEntityArmor.cpp:135), so this own value was read by nothing; was rear 15, read value unchanged
 		}
 	}
 	{volume "engine"
-		{thickness 10}
+		;{thickness 10}	; 2026-12-03 (owner: "get all the entities done, dont stop"): hidden: the class area reads front 40, top 40, left 82, right 82, rear 82, bottom 40 on every side (area wins over the own slot, eGameEntityArmor.cpp:135), so this own value was read by nothing; was {thickness 10} on engine, read values unchanged
 	}
 	; --- end Godny hitbox armor ---
-	("armor_spa_heavy_sturmtiger" body_mm(150 82 82 40) body2(150 82 82 40) body3(150 62 82 62) body4(62 62 82 70))
+	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; "Assume goh is right"): areas (front side rear top): casemate front 150 [G] sturmtiger.ext:40, :46, upper side 80 [G] :39, rear 80 [G] :57, :65; lower nose base 100 in the own slot of body3 (the bolted-on 50 is the new volume body6); lower front plate under the nose 82 carried over from the built Tiger I E (pz6e, tiger1h.ext:40); a 0 lets the own slot be read (eGameEntityArmor.cpp:135-137); was body_mm(150 82 82 40) body2(150 82 82 40) body3(150 62 82 62) body4(62 62 82 70)
+	("armor_spa_heavy_sturmtiger" body_mm(150 80 80 0) body2(150 80 0 0) body3(0 0 80 0) body4(82 0 80 0))
+	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; "Spaced plates are their own thing"): new volume body6, the 50 mm plate bolted on the lower nose,
+	;   its own layer in front of the 100 mm base plate of body3 (form c; box in sturmtiger.mdl); "100mm base + 50mm plate bolted on" [G] sturmtiger.ext:33;
+	;   tag and component body; the body6 name has no class area, so its own slots are read; outer face and edges 50, back face 0.1; was: no volume
+	{volume "body6" {tags "body"} {component "body"} {thickness 50 {rear 0.1}}}
 	("armor_mantlet" t(110))
+	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; owner 2026-11-29 "move the mantlet to gun group , remove it from the spalling"): the 110 mantlet
+	;   ring [G] sturmtiger.ext:69 (not cast in Gates of Hell, so no cast factor) sits in front of the 150 casemate front, so it is part of the gun:
+	;   "mantlet_gun" takes it out of the spall rows and the turret hit rows (tank.inc); figure 110 kept; was: counted as turret
+	{volume "mantlet" {tags "-turret mantlet_gun"}}
 	("armor_engine"  t(40 82 82 40))
 	("ger_5x8_sight")
 
 
-	("shield" args 8)
+	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; "Assume goh is right"): mud guards and side fenders 4 [I] (thin sheet, as on the built Tiger I E; owner: thick plates on soft parts get the real value); was 8
+	("shield" args 4)
 	{extender "shield"
 		{on}
 	}

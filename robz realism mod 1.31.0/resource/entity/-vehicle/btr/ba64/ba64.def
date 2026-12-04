@@ -14,6 +14,7 @@
 		{tags "body"}
 		{component "body"}
 		{thickness 9
+			{rear	6}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): rear 6 [G] ba64.ext body rear; was own 9, read 9 own
 			{front	15}	;лоб 15 мм
 			;	{rear	9}
 			{top	6}
@@ -25,19 +26,26 @@
 		{component "body"}
 		{thickness 9
 			;	{front	9}	;лоб моторного 9 мм
-			{rear	6}
+			{rear	4}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): firewall 4 [G] ba64.ext engine rear; was own 6, read 6 own
 			{top	6}	;гласисы верхний и нижний
 			{bottom	4}
 		}
 	}
 	{volume "turret"
-		{thickness 10}
+		{thickness 10	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret 10 [G] ba64.ext turret; base; was one-line {thickness 10}
+			{front	10}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret 10 [G] ba64.ext turret; was own 10, read 10 own
+			{rear	10}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret 10 [G] ba64.ext turret; was own 10, read 10 own
+			{left	10}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret 10 [G] ba64.ext turret; was own 10, read 10 own
+			{right	10}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret 10 [G] ba64.ext turret; was own 10, read 10 own
+			{top	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): open top (owner rule: open tops 0.1); was own 10, read 10 own
+			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, turret floor inside the hull; was own 10, read 10 own
+		}
 	}
 	{volume "engine"
 		{thickness 10}
 	}
 	; --- end Godny hitbox armor ---
-	("vol_body_plate_lower" name(body) mm(9))
+	;("vol_body_plate_lower" name(body) mm(9))	; 2026-12-03 (owner: "get all the entities done"): dead line, ba64.mdl (body1, body2 only) has no volume body; kept as a comment, was live
 	{volume "crew"
 		{able {contact_ground 0}}
 	}

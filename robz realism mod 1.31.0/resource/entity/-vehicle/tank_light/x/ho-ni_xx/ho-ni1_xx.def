@@ -1,0 +1,131 @@
+; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then").
+; Copied from the base game (same virtual path) on 2026-12-03 so that this mod copy overrides the base wreck def.
+; Why: after the armour split the living ho-ni1 reads its plate figures on its own volumes and its class area
+; sides are 0, so the base wreck (no own thickness lines) read 0 or low there after death. The volumes below
+; take the figures the living def reads now (wave22 wrecks3). Only this .def is copied; model files stay in the base game.
+{Game_entity
+	{Extension "ho-ni1_xx.mdl"}
+	{Volume "body01"
+		{thickness 20	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): wreck takes what the living ho-ni1 reads now (geometry differs, slots agree; top 0.1 inner on the wreck model too, 100 pct covered by body02+engine01); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{top 0.1}	; was 0
+			{left 25}	; was 0
+			{right 25}	; was 0
+			{bottom 12}	; was 0
+		}
+		{able {holed}}
+	}
+	{Volume "body02"
+		;{thickness 25	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): wreck takes what the living ho-ni1 reads now (geometry differs, slots agree; right kept: living 0.1 is an inner face there but this wreck face is outer (0 pct covered); rear 0.1 inner on the wreck model too, 100 pct covered by engine01); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			;{top 11}	; was 0
+			;{right 0}	; was 0
+			;{rear 0.1}	; was 0
+			;{bottom 8}	; was 0
+		;}
+		{thickness 25	; 2026-12-03 (owner: "Copy them"): wreck volume = the living ho-ni1 volume (same shape), takes what the living reads now; was 25/11/25/0/0.1/8 (front/top/left/right/rear/bottom)
+			{top 11}	; was 11
+			{right 0.1}	; was 0
+			{rear 0.1}	; was 0.1
+			{bottom 8}	; was 8
+		}
+		{able {holed}}
+	}
+	{Volume "body05"
+		{thickness 25	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): wreck takes what the living ho-ni1 reads now (index (cyl)); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{front 10}	; was 0
+			{top 11}	; was 0
+			{rear 20}	; was 0
+			{bottom 8}	; was 0
+		}
+	}
+	{Volume "engine01"
+	}
+	{Volume "engine02"
+	}
+	{Volume "gun01"
+	}
+	{Volume "hole01"
+		{able clear {hole}}
+	}
+	{Volume "hole02"
+		{able clear {hole}}
+	}
+	{Volume "part1"
+	}
+	{Volume "part2"
+	}
+	{Volume "part3"
+	}
+	{Volume "part4"
+	}
+	{Volume "part5"
+	}
+	{Volume "part6"
+	}
+	{Volume "shield"
+		;{thickness 25	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): wreck takes what the living ho-ni1 reads now (geometry differs, slots agree; top 0.1 as the living face (open or no-plate face there, top 0 pct covered); rear 0.1 as the living face (open or no-plate face there, rear 0 pct covered); bottom kept: living 0.1 is an inner face there but this wreck face is outer (0 pct covered)); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			;{front 50}	; was 0
+			;{top 0.1}	; was 0
+			;{rear 0.1}	; was 0
+			;{bottom 0}	; was 0
+		;}
+		{thickness 0.1	; 2026-12-03 (owner: "Copy them"): wreck volume = the living ho-ni1 volume (same shape), takes what the living reads now; was 50/0.1/25/25/0.1/0 (front/top/left/right/rear/bottom)
+			{front 50}	; was 50
+			{left 25}	; was 25
+			{right 25}	; was 25
+		}
+		{able {holed}}
+	}
+	{Volume "trackleft"
+	}
+	{Volume "trackright"
+	}
+	{volume "body03"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{tags "body"}	; living tags of the copied volume, was none
+		{thickness 0.1	; 2026-12-03 (owner: "Copy them"): wreck volume = the living ho-ni1 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{top 11}	; was 0
+			{left 25}	; was 0
+			{bottom 8}	; was 0
+		}
+	}
+	{volume "body04"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{tags "body"}	; living tags of the copied volume, was none
+		{thickness 25	; 2026-12-03 (owner: "Copy them"): wreck volume = the living ho-ni1 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{top 11}	; was 0
+			{rear 0.1}	; was 0
+			{bottom 8}	; was 0
+		}
+	}
+	{volume "body06"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{tags "body"}	; living tags of the copied volume, was none
+		{thickness 25	; 2026-12-03 (owner: "Copy them"): wreck volume = the living ho-ni1 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{front 0.1}	; was 0
+			{top 11}	; was 0
+			{rear 20}	; was 0
+			{bottom 8}	; was 0
+		}
+	}
+	{volume "inbody"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living ho-ni1 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "inbody1"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{tags "inbody"}	; living tags of the copied volume, was none
+		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living ho-ni1 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "gun"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 25/25/25/25/25/25 before
+		{tags "no_target"}	; living tags of the copied volume, was none
+		{thickness 25	; 2026-12-03 (owner: "Copy them"): wreck volume = the living ho-ni1 volume (same shape), takes what the living reads now; was 25/25/25/25/25/25 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "inventory"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{tags "explosive"}	; living tags of the copied volume, was none
+		{thickness 0.1	; 2026-12-03 (owner: "Copy them"): wreck volume = the living ho-ni1 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "inventory1"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{tags "explosive"}	; living tags of the copied volume, was none
+		{thickness 0.1	; 2026-12-03 (owner: "Copy them"): wreck volume = the living ho-ni1 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+}

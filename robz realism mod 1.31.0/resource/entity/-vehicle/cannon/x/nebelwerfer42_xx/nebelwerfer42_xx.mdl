@@ -1,0 +1,122 @@
+;Exported by: ubrashaev
+;Date:        Wed Sep 21 15:31:20 2005
+;File:        D:\-Projects1_5-\-work-\3d\-Model-\-Пушки\nebelwerfer42\nebel42_xx.max
+{Skeleton
+	{bone "basis"
+		{Orientation
+			1	0	0
+			0	-1	0
+			0	0	1
+		}
+		{bone "body"
+			{Position 1.28542	0.201505	8.90051}
+			{VolumeView "body.ply"}
+			{bone "turret"
+				{Matrix34
+					0.984808	0	0.173649
+					-0.173649	0	0.984808
+					0	-1	0
+					-6.97864	0.227712	2.7142
+				}
+				{VolumeView "turret.ply"}
+				{bone "gun"
+					{Position 0	0	0}
+					{VolumeView "gun.ply"}
+				}
+			}
+			{bone "part1"
+				{Matrix34
+					-1	0	0
+					0	0	1
+					0	1	0
+					-0.901302	-15.8198	5.11146
+				}
+				{VolumeView "part1.ply"}
+			}
+			{bone "part2"
+				{Matrix34
+					0.984808	0	0.173649
+					-0.173649	0	0.984808
+					0	-1	0
+					-6.97864	0.22771	2.7142
+				}
+				{VolumeView "part2.ply"}
+			}
+		}
+	}
+}
+{Volume "part2"
+	{Box 5.04773 8.47185 7.08454}
+	{Bone "part2"}
+	{Position 14.6258	14.5504	-13.2}
+}
+{Volume "part1"
+	{Box 14.7929 5.76885 6.02596}
+	{Bone "part1"}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living nebelwerfer42.mdl volume "body" replaces the wreck volume of that name
+{Volume "body"
+	{Box 17.2512 5.04635 22.5833}
+	{Bone "body"}
+	{Matrix34
+		-0.984808	0	-0.173648
+		0.173648	0	-0.984808
+		0	-1	0
+		0.611349	1.20944	-1.82659
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living nebelwerfer42.mdl volume "turret" replaces the wreck volume of that name
+{Volume "turret"
+	{Box 8.45648 3.45451 14.8574}
+	{Bone "turret"}
+	{Matrix34
+		-1	0	0
+		0	-1	0
+		0	0	1
+		-1.59761	0.148755	-0.0929165
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living nebelwerfer42.mdl volume "gun" replaces the wreck volume of that name
+{Volume "gun"
+	{Box 23.4653 14.5462 24.0913}
+	{Bone "gun"}
+	{Matrix34
+		-1	0	0
+		0	-1	0
+		0	0	1
+		9.91946	10.0387	-0.191735
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living nebelwerfer42.mdl volume "body1" added
+{Volume "body1"
+	{Cylinder 1.21062 40.1926}
+	{Bone "body"}
+	{Matrix34
+		0.288295	-0.95619	0.0508675
+		-0.173761	0	0.984788
+		-0.941644	-0.292748	-0.166148
+		-27.0496	6.28224	-3.90489
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living nebelwerfer42.mdl volume "body2" added
+{Volume "body2"
+	{Cylinder 1.21062 40.1926}
+	{Bone "body"}
+	{Matrix34
+		-0.338439	-0.932218	-0.128175
+		-0.190827	-0.0653892	0.979443
+		-0.921436	0.355942	-0.155762
+		-28.761	-6.10016	-4.31864
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living nebelwerfer42.mdl volume "turret_repair" added
+{Volume "turret_repair"
+	{Box 9.0 4.0 22.0}
+	{Bone "turret"}
+	{Matrix34
+		-1	0	0
+		0	-1	0
+		0	0	1
+		-1.59761	0.148755	-0.0929165
+	}
+}

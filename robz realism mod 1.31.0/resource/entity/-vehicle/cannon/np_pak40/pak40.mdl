@@ -321,3 +321,15 @@
 		0.152064	-0.0482446	-0.0368965
 	}
 }
+; 2026-12-03 armour split (owner 88.1 "two"): rear 4 mm plate of the spaced shield, 25 mm behind the front face of shield; was: no volume
+{Volume "shieldb"
+	{Box 0.12 32 17.5928}
+	{Bone "turret"}
+	{Matrix34
+		0.906308	0	0.422618
+		0	1	0
+		-0.422618	0	0.906308
+		10.289593	0.01428	5.95057
+	}
+}
+; 2026-12-03 (owner on the Pak 38 / Pak 40 lower apron: "single"): rear apron plate removed, the lower apron is one 4 mm plate again (volume shield1, 4); was: Volume "shield1b" {Box 0.12 32 5} on bone body, a second 4 mm plate 25 mm behind shield1 (added earlier today, owner 88.1 "two")

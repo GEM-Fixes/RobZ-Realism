@@ -8,8 +8,8 @@
 
 	("armor_mortar")
 
-	("wheel" args "wheelright")
-	("wheel" args "wheelleft")
+	;("wheel" args "wheelright")	; 2026-12-03 owner 93.1 "get all the entities done": fault a, the model has no wheelright volume (no wheels on this mortar); line off, was a 0.5 tyre volume that never existed
+	;("wheel" args "wheelleft")	; 2026-12-03 owner 93.1 "get all the entities done": fault a, the model has no wheelleft volume (no wheels on this mortar); line off, was a 0.5 tyre volume that never existed
 
 	("crew_inside")
 	("crew_human" place(driver) bone(driver)	door(emit1) animation(driver))
@@ -73,5 +73,7 @@
 	{Volume "body"
 	}
 	{Volume "goon"
+		{thickness 5}	; 2026-12-03 owner 93.1 "get all the entities done": fault b, the tube volume is spelt goon in the model, so the gun* area (5) missed it and it read 0;
+		; given the figure every other RobZ mortar tube reads (class gun area 5, unsourced, barrels kept 86.2); model not renamed (wreck copies in x)
 	}
 }

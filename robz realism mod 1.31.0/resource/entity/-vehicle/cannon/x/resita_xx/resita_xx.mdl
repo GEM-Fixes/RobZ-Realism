@@ -74,10 +74,11 @@
 		}
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living resita.mdl volume "body" replaces the wreck volume of that name
 {Volume "body"
-	{Box 8.43103 21.7789 12.6518}
+	{Box 2.25849 27.3335 12.6326}
 	{Bone "body"}
-	{Position -1.98414	-1.41066	8.36455}
+	{Position 0.728392	-1.34133	6.40626}
 }
 {Volume "gun_rot"
 	{Box 37.7424 6.46507 9.21161}
@@ -109,6 +110,7 @@
 		0.202953	-0.888036	0.853095
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living resita.mdl volume "shield1" replaces the wreck volume of that name
 {Volume "shield1"
 	{Box 8 13.7251 0.8}
 	{Bone "shield"}
@@ -119,6 +121,7 @@
 		0.41481	-13.6805	9.90346
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living resita.mdl volume "shield2" replaces the wreck volume of that name
 {Volume "shield2"
 	{Box 8 13.7251 0.8}
 	{Bone "shield"}
@@ -129,6 +132,7 @@
 		0.477182	10.8727	9.87801
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living resita.mdl volume "shield" replaces the wreck volume of that name
 {Volume "shield"
 	{Box 19.5 21 0.8}
 	{Bone "shield"}
@@ -139,8 +143,53 @@
 		4.44948	-1.39722	7.76686
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living resita.mdl volume "turret" replaces the wreck volume of that name
 {Volume "turret"
 	{Box 8 10 6}
 	{Bone "turret"}
 	{Position -3.95803	-0.190366	-6.64078}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living resita.mdl volume "gun" added
+{Volume "gun"
+	{Cylinder 1.73245 68.7957}
+	{Bone "gun"}
+	{Matrix34
+		0	0	1
+		0	-1	0
+		1	0	0
+		27.188457	0	0
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living resita.mdl volume "shieldb" added
+{Volume "shieldb"
+	{Box 19.5 21 0.12}
+	{Bone "shield"}
+	{Matrix34
+		0	-1	0
+		-0.431194	0	0.902259
+		-0.902259	0	-0.431194
+		3.67354	-1.39722	7.39603
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living resita.mdl volume "shield1b" added
+{Volume "shield1b"
+	{Box 8 13.7251 0.12}
+	{Bone "shield"}
+	{Matrix34
+		-0.639366	-0.707469	-0.301162
+		-0.423805	-0.00255979	0.90575
+		-0.641561	0.70674	-0.298192
+		-0.13693	-13.0727	9.64701
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living resita.mdl volume "shield2b" added
+{Volume "shield2b"
+	{Box 8 13.7251 0.12}
+	{Bone "shield"}
+	{Matrix34
+		0.643618	-0.700696	0.307867
+		-0.432416	-0.00102065	0.901674
+		-0.631484	-0.713461	-0.303649
+		-0.06589	10.25912	9.61687
+	}
 }

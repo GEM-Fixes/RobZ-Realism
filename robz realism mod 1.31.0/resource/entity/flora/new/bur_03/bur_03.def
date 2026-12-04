@@ -11,5 +11,6 @@
 
 	{Extension "bur_03.mdl"}
 
-	("volume" args "body")
+	{Volume "body" {thickness 1} {tags "body"} {material "straw"} {able {contact 0} {obstacle 1}}}	; 2026-12-03 owner 100.2 "shouldnt it be straw over?": thickness not read under the ray cast; was ("volume" args "body") = own 20 with no material
+	{armor {setting "body" {ray_cast_thickness} {volumes "body*"}}}	; 2026-12-03 owner 100.2 "shouldnt it be straw over?": added, was no armour area (own figure read); bale reads path x straw 0.003: 0.8-1.7 m = 2.5-5 mm [E]
 }

@@ -507,6 +507,7 @@
 		}
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz251_17.mdl volume "body" replaces the wreck volume of that name
 {Volume "body"
 	{Polyhedron "body_2.vol"}
 	{Bone "body"}
@@ -517,6 +518,7 @@
 		-20.3333	15.5464	1.05163
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz251_17.mdl volume "body2" replaces the wreck volume of that name
 {Volume "body2"
 	{Polyhedron "body_3.vol"}
 	{Bone "body"}
@@ -527,6 +529,7 @@
 		-11.9128	-12.6061	-9.42623
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz251_17.mdl volume "bodyl" replaces the wreck volume of that name
 {Volume "bodyl"
 	{Polyhedron "bodyl.vol"}
 	{Bone "left_side"}
@@ -537,6 +540,7 @@
 		-0.170864	7.9571	0.217613
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz251_17.mdl volume "bodyr" replaces the wreck volume of that name
 {Volume "bodyr"
 	{Polyhedron "bodyr.vol"}
 	{Bone "right_side"}
@@ -547,6 +551,7 @@
 		0.118578	7.96285	0.584553
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz251_17.mdl volume "engine" replaces the wreck volume of that name
 {Volume "engine"
 	{Polyhedron "engine_2.vol"}
 	{Bone "engine"}
@@ -557,28 +562,31 @@
 		40.4005	13.5726	1.09352
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz251_17.mdl volume "gun_rot" replaces the wreck volume of that name; .vol gun_rot.vol copied as gun_rot_live.vol
 {Volume "gun_rot"
-	{Polyhedron "gun_rot.vol"}
+	{Polyhedron "gun_rot_live.vol"}
 	{Bone "gun_rot"}
 	{Matrix34
-		1	0	-0.000271264
-		0	0.999999	0.00149728
-		0.000271275	-0.00149763	0.999999
-		8.03776	-0.343136	-2.11053
+		1	0	-0.000271184
+		0	0.999999	0.00149727
+		0.000271433	-0.00149763	0.999999
+		8.03776	-0.343132	-2.11053
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz251_17.mdl volume "gun" replaces the wreck volume of that name
 {Volume "gun"
 	{Cylinder 0.867052 30}
 	{Bone "gun"}
 	{Matrix34
-		-0.999995	-0.00315284	0.000293663
-		-0.00315348	0.999992	-0.00269295
-		-0.000285226	-0.00269447	-0.999996
-		-0.0115187	-0.12481	18.9957
+		-0.999995	-0.00315302	0.00029366
+		-0.00315326	0.999991	-0.00269305
+		-0.000285341	-0.00269437	-0.999996
+		-0.0115203	-0.124808	18.9957
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz251_17.mdl volume "mgun_turret" replaces the wreck volume of that name; .vol mgun_turret.vol copied as mgun_turret_live.vol
 {Volume "mgun_turret"
-	{Polyhedron "mgun_turret.vol"}
+	{Polyhedron "mgun_turret_live.vol"}
 	{Bone "mgun1_turret"}
 	{Matrix34
 		1	0	0
@@ -587,73 +595,81 @@
 		4.5664	0.369169	2.08305
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz251_17.mdl volume "shield" replaces the wreck volume of that name; .vol shield.vol copied as shield_live.vol
 {Volume "shield"
-	{Polyhedron "shield.vol"}
+	{Polyhedron "shield_live.vol"}
 	{Bone "turret"}
 	{Matrix34
-		0.00622741	-0.999979	-0.00167982
-		-0.205268	-0.00292198	0.978701
-		-0.978686	-0.00574993	-0.205282
-		-0.157139	-8.8273	14.928
+		0.00622752	-0.999979	-0.00167984
+		-0.205268	-0.00292197	0.978701
+		-0.978686	-0.00574987	-0.205282
+		-0.157141	-8.8273	14.928
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz251_17.mdl volume "stand" replaces the wreck volume of that name
 {Volume "stand"
 	{Box 20.0716 21.1218 11}
 	{Bone "stand"}
-	{Position -0.141205	-0.00941736	5.43528}
+	{Position -0.141207	-0.00941737	5.43528}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz251_17.mdl volume "trackleft" replaces the wreck volume of that name
 {Volume "trackleft"
-	{Box 3.1 0.667323 0.275591}
-	{Bone "wheelsl"}
+	{Box 72 15.25 6.4}
+	{Bone "wheelsL"}
 	{Matrix34
-		23.2267	-5.53334e-005	0.000145885
-		5.524e-005	23.2267	0.0215635
-		-0.000214357	-0.01511	23.2267
-		16.3023	0.985925	-3.00659
+		1	0	0
+		0	0	1
+		0	-1	0
+		16.3451	3.76536	0.229666
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz251_17.mdl volume "trackright" replaces the wreck volume of that name
 {Volume "trackright"
-	{Box 3.1 0.665354 0.275591}
-	{Bone "wheelsr"}
+	{Box 72 15.25 6.4}
+	{Bone "wheelsR"}
 	{Matrix34
-		23.2267	-5.53334e-005	0.000145885
-		5.524e-005	23.2267	0.0215635
-		-0.000214357	-0.01511	23.2267
-		16.1418	1.0024	4.35
+		1	0	0
+		0	0	1
+		0	-1	0
+		16.2442	-3.41029	0.257301
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz251_17.mdl volume "turret1" replaces the wreck volume of that name; .vol turret1.vol copied as turret1_live.vol
 {Volume "turret1"
-	{Polyhedron "turret1.vol"}
+	{Polyhedron "turret1_live.vol"}
 	{Bone "turret"}
 	{Matrix34
-		0.00622728	-0.999979	-0.00167967
-		0	-0.00167925	0.999999
-		-0.999981	-0.00622725	-1.05985e-005
-		14.5624	8.19948	8.81369
+		0.00622737	-0.999979	-0.00167978
+		0	-0.0016793	0.999999
+		-0.999981	-0.00622715	-1.06646e-005
+		14.5624	8.19948	8.8137
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz251_17.mdl volume "turret2" replaces the wreck volume of that name; .vol turret2.vol copied as turret2_live.vol
 {Volume "turret2"
-	{Polyhedron "turret2.vol"}
+	{Polyhedron "turret2_live.vol"}
 	{Bone "turret"}
 	{Matrix34
-		0.00622728	-0.999979	-0.00167967
-		0	-0.00167925	0.999999
-		-0.999981	-0.00622725	-1.05985e-005
+		0.00622737	-0.999979	-0.00167978
+		0	-0.0016793	0.999999
+		-0.999981	-0.00622715	-1.06646e-005
 		14.6632	-7.98264	8.78651
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz251_17.mdl volume "turret" replaces the wreck volume of that name; .vol turret.vol copied as turret_live.vol
 {Volume "turret"
-	{Polyhedron "turret.vol"}
+	{Polyhedron "turret_live.vol"}
 	{Bone "turret"}
 	{Matrix34
-		0.999981	0.00622752	1.05649e-005
-		-0.00622768	0.999979	0.00167968
+		0.999981	0.00622741	1.06054e-005
+		-0.00622782	0.999979	0.00167969
 		0	-0.00167936	0.999999
-		3.12018	-0.114336	-0.104612
+		3.12018	-0.114337	-0.104614
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz251_17.mdl volume "wheelleft1" replaces the wreck volume of that name
 {Volume "wheelleft1"
-	{Cylinder 6.75 3.8}
+	{Cylinder 9.25 3.8}
 	{Bone "steerl"}
 	{Matrix34
 		0.999993	0.00385966	0
@@ -662,13 +678,36 @@
 		0.622625	-2.23497	-0.477493
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz251_17.mdl volume "wheelright1" replaces the wreck volume of that name
 {Volume "wheelright1"
-	{Cylinder 6.75 3.8}
+	{Cylinder 9.25 3.8}
 	{Bone "steerr"}
 	{Matrix34
 		1	0	0
 		0	0	1
 		0	1	0
 		0.553616	2.171	0.0507721
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz251_17.mdl volume "gun_rot1" added; .vol gun_rot1.vol copied as gun_rot1_live.vol
+{Volume "gun_rot1"
+	{Polyhedron "gun_rot1_live.vol"}
+	{Bone "gun_rot"}
+	{Matrix34
+		1	0	-0.000271184
+		0	0.999999	0.00149727
+		0.000271433	-0.00149763	0.999999
+		-3.76779	-1.29478	-2.11526
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz251_17.mdl volume "ram" added
+{Volume "ram"
+	{Polyhedron "ram.vol"}
+	{Bone "body"}
+	{Matrix34
+		1	0	0
+		0	1	0
+		0	0	1
+		-0.32997	0.055831	-13.9784
 	}
 }

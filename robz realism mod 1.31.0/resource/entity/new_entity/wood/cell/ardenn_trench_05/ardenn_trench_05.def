@@ -3,9 +3,9 @@
 	(include "/properties/trench_new.inc")
 	{Extension "ardenn_trench_05.mdl"}
 	{props "wood"}
-	("vol_body_visible" name(body1) mm(50))
-	("vol_body_visible" name(body2) mm(50))
-	("vol_body_visible" name(body4) mm(50))
+	("vol_body_visible" name(body1) mm(20))	; 2026-12-03 owner 100.4 "figur it out": was 50, no source; log or plank lined cell in earth: revetment 0.10 m x wood 0.015 + earth parapet 0.9 m x ground 0.02 = 19.5, 20 [E] (S1 S2: 24 in earth stops rifle ball; S3: .50 cal pierces 28 in packed earth)
+	("vol_body_visible" name(body2) mm(20))	; 2026-12-03 owner 100.4 "figur it out": was 50, no source
+	("vol_body_visible" name(body4) mm(20))	; 2026-12-03 owner 100.4 "figur it out": was 50, no source
 	{Extender "land_patch"
 	}
 }

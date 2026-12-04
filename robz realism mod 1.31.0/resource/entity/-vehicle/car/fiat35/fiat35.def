@@ -60,12 +60,12 @@
 	{component "shield01"
 		{RepairTime 15}
 	}
-	("vol_body_plate_lower" name(body) mm(3))
-	("vol_body_plate_lower" name(body1) mm(3))
+	("vol_body_part_lower" name(body))	; 2026-12-03 armour check ("get all the entities done, dont stop"): own mm(3) hidden by the area body figure 2 of this def, which is what the volume reads (said once there); was "vol_body_plate_lower" mm(3)
+	("vol_body_part_lower" name(body1))	; 2026-12-03 armour check ("get all the entities done, dont stop"): own mm(3) hidden by the area body figure 2 of this def, which is what the volume reads (said once there); was "vol_body_plate_lower" mm(3)
 	{volume "cabin"
 		{tags "cabin"}
 		{component "cabin"}
-		{thickness 3}
+		;{thickness 3}	; 2026-12-03 armour check ("get all the entities done, dont stop"): own 3 hidden by the area cabin figure 2 of this def, which is what the volume reads (said once there); was 3
 	}
 
 	{extender "inventory"
@@ -104,4 +104,11 @@
 	}
 
 	{Extension "fiat35.mdl"}
+	{volume "detail1" {thickness 0.5}}	; 2026-12-03 (owner 108.1: "108.1 estimate"): detail1 is the spare wheel on the cab side (fiat35.mdl, same cylinder as the road wheels): a tyre, 0.5 [E] = owner 86.1 tyre figure; was 0 (no line)
+	{volume "detail2" {thickness 0.5}}	; 2026-12-03 (owner 108.1: "108.1 estimate"): detail2 is the spare wheel on the other cab side: a tyre, 0.5 [E] = owner 86.1 tyre figure; was 0 (no line)
+	; 2026-12-03 armour split ("give them opel"): Opel Blitz figures for this soft truck or car as a family, [G family Opel Blitz] Gates of Hell car.ext:198 (body(2.0) engine(1.5), cab part of body), vehicle.ext:546 (wheel 0.5), vehicle.ext:440 (fuel 2)
+	{armor {setting "body" {thickness 2}}}	; 2026-12-03 armour split ("give them opel"): area body (body*, bed) 4 -> 2 mm; was 4
+	{armor {setting "cabin" {thickness 2}}}	; 2026-12-03 armour split ("give them opel"): area cabin 1.5 -> 2 mm; was 1.5
+	{armor {setting "wheel" {thickness 0.5}}}	; 2026-12-03 armour split ("give them opel"): area wheel 2 -> 0.5 mm; was 2
+	{volume "fuel" {thickness 2}}	; 2026-12-03 armour split ("give them opel"): fuel tank 1 -> 2 mm; was 1 (own)
 }

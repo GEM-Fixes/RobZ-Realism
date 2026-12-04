@@ -75,8 +75,9 @@
 		}
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living 37_mm_flak_36.mdl volume "body" replaces the wreck volume of that name; .vol body.vol copied as body_live.vol
 {Volume "body"
-	{Polyhedron "body.vol"}
+	{Polyhedron "body_live.vol"}
 	{Bone "body"}
 	{Position -0.608414	8.40441	0.773942}
 }
@@ -120,18 +121,20 @@
 		-0.455452	-0.898534	-0.0627223
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living 37_mm_flak_36.mdl volume "turret1" replaces the wreck volume of that name; .vol turret1.vol copied as turret1_live.vol
 {Volume "turret1"
-	{Polyhedron "turret1.vol"}
+	{Polyhedron "turret1_live.vol"}
 	{Bone "turret"}
 	{Matrix34
 		1	0	0
 		0	0	1
 		0	-1	0
-		14.0267	-9.78403	11.3425
+		15.076	14.4248	10.7055
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living 37_mm_flak_36.mdl volume "turret" replaces the wreck volume of that name; .vol turret.vol copied as turret_live.vol
 {Volume "turret"
-	{Polyhedron "turret.vol"}
+	{Polyhedron "turret_live.vol"}
 	{Bone "turret"}
 	{Matrix34
 		1	0	0
@@ -139,4 +142,21 @@
 		0	-1	0
 		-5.11091	4.07507	6.27899
 	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living 37_mm_flak_36.mdl volume "turret2" added
+{Volume "turret2"
+	{Polyhedron "turret2.vol"}
+	{Bone "turret"}
+	{Matrix34
+		1	0	0
+		0	0	1
+		0	-1	0
+		15.0761	-15.3243	10.7054
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living 37_mm_flak_36.mdl volume "lafet" added
+{Volume "lafet"
+	{Box 87.6011 48.5175 8.89488}
+	{Bone "lafet"}
+	{Position -21.0522	-1.73146	2.90658}
 }

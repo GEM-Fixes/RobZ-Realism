@@ -11,22 +11,29 @@
 	{volume "body2"
 		{tags "body"}
 		{component "body"}
-		{thickness 10
-			{front	30}
+		{thickness 8	; 2026-11-30 armour split ("yes begin doing it"): lower hull under the belly, [G] Gates of Hell sdkfz234_1.ext:41; was base 10
+			{top	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner face under the belly; was 10
+			{front	10}	; 2026-11-30 armour split ("yes begin doing it"): [G] Gates of Hell sdkfz234.ext:39 (234/2, same chassis); was 30
 		}
 	}
 	{volume "body"
 		{tags "body"}
 		{component "body"}
-		{thickness 10
-			{front	30}
+		{thickness 8	; 2026-11-30 armour split ("yes begin doing it"): hull and superstructure sides, [G] Gates of Hell sdkfz234_1.ext:33; was base 10
+			{bottom	8}	; 2026-11-30 armour split ("yes begin doing it"): belly, [G] Gates of Hell sdkfz234_1.ext:33; was 10
+			{top	5}	; 2026-11-30 armour split ("yes begin doing it"): roof and engine deck, [G] Gates of Hell sdkfz234_1.ext:47, :69; was 10
+			{rear	10}	; 2026-11-30 armour split ("yes begin doing it"): hull rear (superstructure rear shares the slot), [G] Gates of Hell sdkfz234_1.ext:70; was 10
+			{front	30}	; 2026-11-30 (owner: "77.6 yes"): nose and driver front plate, [G] Gates of Hell sdkfz234_1/sdkfz234_1.ext:34, :46; value unchanged 30, the glacis left this slot (form b, body.vol triangles 52, 53 -> right slot)
+			{right	15}	; 2026-11-30 (owner: "77.6 yes"): glacis, own slot after form b (body.vol triangles 52, 53 front -> right; side walls 0-19 right -> left, both 8), [G] Gates of Hell sdkfz234_1/sdkfz234_1.ext:35 (body1 top 15); was 30 (read through the front slot with the nose)
 		}
 	}
 	{volume "turret"
 		{component "turret"}
 		{tags "turret"}
 		{thickness 8
-			{front 30}
+			{top	0.1}	; 2026-11-30 armour split ("yes begin doing it"): turret floor (top slot of this vol), inner face; was 8
+			{right	30}	; 2026-11-30 armour split ("yes begin doing it"): turret front (right slot of this vol), [G] Gates of Hell sdkfz234_1.ext:62; was 8
+			{front	0.1}	; 2026-11-30 armour split ("yes begin doing it"): open top (front slot of this vol is the roof), wire mesh only; was 30
 		}
 	}
 	{component "turret"

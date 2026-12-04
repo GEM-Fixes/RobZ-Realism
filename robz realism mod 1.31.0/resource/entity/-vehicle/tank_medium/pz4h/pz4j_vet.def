@@ -8,20 +8,61 @@
 		{digit_folder "ger"}
 	}
 
-	("vol_body_plate_lower" name(body1) mm(30))
-	("vol_body_plate_lower" name(body2) mm(30))
-	{volume "shieldl61"
+	; 2026-12-03 armour split (owner 2026-12-03: "get all the entities done, dont stop"; "Assume goh is right"): own plates per hull part, read because the body macro below
+	;   is now 0 on side and top (eGameEntityArmor.cpp:135; as the built pz4h / pz4f). body1 = lower hull, body2 = superstructure.
+	;   Form b on pz4j__body1.vol (read only by pz4j.mdl; E:/arsenal-tmp/wave21/medB/scripts/pz4j_vol.js): right wall -> left (both
+	;   walls on the left slot), glacis -> right (own slot), lower nose slope -> front (as the pz4f / pz4g / pz4h re-tag). Real mm.
+	;   Was ("vol_body_plate_lower" name(body1) mm(30)) and (... name(body2) mm(30)): every slot from the body area 80 30 20 26.
+	{volume "body1"	; lower hull
+		{tags "body"}
+		{component "body"}
+		{thickness 30	; hull side walls (left slot, both sides), [G] Gates of Hell panzer4j.ext:49 base 30; was 30 (body area)
+			{front	80}	; nose and lower nose slope (form b), [G] Gates of Hell panzer4j.ext:50; was 80 (body area; lower nose slope 26, bottom slot)
+			{top	0.1}	; inner face under body2 (body2 covers it end to end), as the built pz4f / pz4g; was 26 (body area)
+			{right	20}	; glacis (form b, own slot), [G] Gates of Hell panzer4j.ext:51; was 80 (body area, front slot)
+			{rear	20}	; lower rear plate, [G] Gates of Hell panzer4j.ext:66 (engine1 rear); was 20 (body area)
+			{bottom	10}	; belly, [G] Gates of Hell panzer4j.ext:53; was 26 (body area)
+		}
+	}
+	{volume "body2"	; superstructure
+		{tags "body"}
+		{component "body"}
+		{thickness 30	; superstructure sides and angled front corners, [G] Gates of Hell panzer4j.ext:57 base 30 (engine bay upper side 20, Gates of Hell panzer4j.ext:71, shares the slot); was 30 (body area)
+			{front	80}	; driver plate, [G] Gates of Hell panzer4j.ext:58; was 80 (body area)
+			{top	12}	; roof and engine deck (deck 10, [G] Gates of Hell panzer4j.ext:73, not split: no free slot), [G] Gates of Hell panzer4j.ext:59; was 26 (body area)
+			{rear	20}	; upper rear plate, [G] Gates of Hell panzer4j.ext:74 (engine2 rear); was 20 (body area)
+			{bottom	26}	; hidden join over body1 and the floor over the tracks, keeps the figure it read, as the built pz4f / pz4g; was 26 (body area)
+		}
+	}
+	; 2026-12-03 (owner 2026-12-03: "get all the entities done, dont stop"; "Assume goh is right"): the def named "shieldl61" and "shieldl62", which pz4j.mdl does not have; the model has the part as
+	;   "shieldl6" (bone shieldl6, ID=shieldL6), so the name is corrected and the second copy is a comment; was {volume "shieldl61"} and {volume "shieldl62"}
+	{volume "shieldl6"
 		{tags "shield"}
 		{component "shieldl6"}
 	}
-	{volume "shieldl62"
-		{tags "shield"}
-		{component "shieldl6"}
-	}
-	("armor_medium" turret(50 30 30 10) body(80 30 20 26))
+	; {volume "shieldl62" {tags "shield"} {component "shieldl6"}}	; 2026-12-03: second copy of the same part, see above
+	; 2026-12-03 armour split (owner 2026-12-03: "get all the entities done, dont stop"; "Assume goh is right"): body area 0 on side and top so the own plates of body1 and body2 above are read; front 80
+	;   and rear 20 stay ([G] Gates of Hell panzer4j.ext:50,58 / :66,74). Turret top 0 so the own turret slots below are read. turret front 50, side 30,
+	;   rear 30 = [G] Gates of Hell panzer4j.ext:78-79 (rear 25 at :81 is the flat rear roof part, as the built pz4h). Was turret(50 30 30 10) body(80 30 20 26)
+	("armor_medium" turret(50 30 30 0) body(80 0 20 0))	; was turret(50 30 30 10) body(80 30 20 26)
+	; 2026-12-03 armour split (owner 2026-12-03: "get all the entities done, dont stop"; "Assume goh is right"): turret roof 16, [G] Gates of Hell panzer4j.ext:80; was 10 (turret area). Bottom (turret ring, hidden) keeps 10; was 10
+	{volume "turret" {thickness 30 {top 16} {bottom 10}}}
 	("armor_engine"  t(30 30 20 26))
 	("armor_mantlet" t(50))
-	("shield" args 10)
+	; 2026-12-03 armour split (owner 2026-12-03: "get all the entities done, dont stop"; "Assume goh is right"): the model names its mantlet "mantled", which the "mantlet*" area does not cover:
+	;   it read 0 on every slot. Own figure 50 on every slot, [G] Gates of Hell panzer4j.ext:85 mantlet 50 (mantlet1 front 50 at :89 is the gun mount); not
+	;   cast; as the built pz4f / pz4g; was 0. The armor_mantlet line above is left as it is: the model has no "mantlet" volume.
+	{volume "mantled"
+		{tags "mantlet"}
+		{component "mantlet"}
+		{thickness 50}
+	}
+	; 2026-12-03 (owner 2026-12-03: "get all the entities done, dont stop"; "Assume goh is right"); "move the mantlet to gun group , remove it from the spalling"): the turret front 50 sits behind the mantlet
+	;   as on the built pz4f / pz4h (same family; no own ray check for pz4j, [I]), so it is part of the gun: tag "mantlet_gun" takes
+	;   it out of the spall rows and the turret hit rows (tank.inc); "-turret" drops a turret tag if one is set; was: no mantlet tag
+	{volume "mantled" {tags "-turret mantlet mantlet_gun"}}
+	; 2026-12-03 armour split (owner 2026-12-03: "get all the entities done, dont stop"; "Assume goh is right"); "Spaced plates are their own thing"): skirts, own shield* volumes, 5, [G] Gates of Hell panzer4j.ext:7,25-35; was 10
+	("shield" args 5)
 
 	{extender "shield"
 		{on}

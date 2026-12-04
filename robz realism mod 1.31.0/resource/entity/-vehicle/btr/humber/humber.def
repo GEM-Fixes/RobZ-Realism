@@ -1,5 +1,6 @@
 {ArmoredCar
 	(include "/properties/armoredcar.ext")
+	{volume "Gun" {thickness 20}}	; 2026-12-03 (owner: "get all the entities done"; "Assume goh is right"): model volume read 0 with no figure; gun barrel 20 [G] GoH humber_mk2.ext gun thickness(20); was no line (read 0)
 	(include "/properties/selection/vehicle.inc"  scale(1.0))
 	(include "/properties/tank_crew.ext")
 	{extension "crew.ext"}
@@ -8,22 +9,26 @@
 	{volume "body1"
 		{tags "body"}
 		{component "body"}
-		{thickness 12
-			{front	15}
+		{thickness 10	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): hull 10 [G] humber_mk2.ext body1 front, left, rear 10; base; was 12
+			{top	8}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): roof 8 [G] humber_mk2.ext body1 top; was own 12, read 12 own
+			{bottom	4}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): floor 4 [G] humber_mk2.ext body1 bottom; was own 12, read 12 own
+			{front	10}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): hull 10 [G] humber_mk2.ext body1 front, left, rear 10; was own 15, read 15 own
 		}
 	}
-	{volume "body2"
-		{tags "body"}
-		{component "body"}
-		{thickness 12
-			{front	15}
-		}
-	}
+	;{volume "body2"	; 2026-12-03 (owner: "get all the entities done"): dead line, humber.mdl (Body1 only) has no volume body2; kept as a comment, was live
+		;{tags "body"}
+		;{component "body"}
+		;{thickness 12
+			;{front	15}
+		;}
+	;}
 	{volume "turret"
 		{component "turret"}
 		{tags "turret"}
 		{thickness 12
-			{front 15}
+			{top	8}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret roof 8 [G] humber_mk2.ext turret3 top; was own 12, read 12 own
+			{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face, turret floor inside the hull; was own 12, read 12 own
+			{front 14}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret front 14 [G] humber_mk2.ext turret3; was own 15, read 15 own
 		}
 	}
 	{volume "crew"

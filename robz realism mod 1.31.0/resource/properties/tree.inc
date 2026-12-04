@@ -2,7 +2,7 @@ game_entity
 (include "seasons.inc")
 {volume "bole"
 	{able {touch 0} {visible 0}}
-	{thickness 3}
+	{thickness 10}	; 2026-12-03 owner 100.3 "yes": was 3; Gates of Hell properties/tree.inc bole 10 [G]
 }
 {volume "crown"
 	{able

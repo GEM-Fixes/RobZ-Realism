@@ -10,7 +10,19 @@
 ; To switch W2 OFF: make the body below empty. Then strong layers do nothing to a man, which also removes ALL
 ; blast damage of rounds not on the ladder (HEAT, AP, mines, charges): do not ship W2 OFF without group tags.
 (define "robz_blast_f_w2"
-	{if not tagged "blast_f_lock" {call "blast_hit_main"}}
+	{if not tagged "blast_f_lock" {call "blast_hit_main"} else tagged "robz_kd_far" {call "robz_kd_heavy"}}	; 2026-12-03 owner: "Integrate the knock down chance from blast we factored in" (knockdown_v1.js): a strong layer on a man spared past the universal band rolls the heavy knock down (robz_kd_heavy); was {if not tagged "blast_f_lock" {call "blast_hit_main"}}
+)
+; ---- KNOCK DOWN v1 2026-12-03 (knockdown_v1.js) ----------------------------------------------------------------------
+; owner: "Integrate the knock down chance from blast we factored in. It can become a universal knock down, specific or both. Also see if percentage of variable health current health vs max can be used to cause knock down."
+; Health probe [V code eIA_Actor.cpp:189-245, eInteractionInfo.cpp:87-88]: no condition reads health; a health_damage_count
+; of 40 runs its killed slot when current health is 40 or less, the -40 at once gives the 40 back (the SDL reader takes a
+; sign, eSDLParser.cpp:62). Side effect [V code eSceneStats.cpp:569-580, eHumanBrain.cpp:867-892]: morale of the man
+; falls to his health % less 40 points and is held 10 s; the firer gains morale. To switch the health rule OFF: make
+; the body below empty (then only bleeding counts as injured, knockdown_v3.js).
+(define "robz_kd_health"
+	{if tagged "robz_kd_lowhp" {tags remove "robz_kd_lowhp"} {con "ROBZ-ALERT robz_kd_low_stale: the low health tag robz_kd_lowhp was still set when a new health probe began, in human.inc define robz_kd_health"}}	; 2026-12-03 owner: "Integrate the knock down chance from blast we factored in" (knockdown_v1.js): ALERT robz_kd_low_stale
+	{health_damage_count 40 {effects "" "" "" "robz_kd_low" ""}}	; 2026-12-03 owner: "Integrate the knock down chance from blast we factored in" (knockdown_v1.js): probe, killed slot = current health 40 or less
+	{health_damage_count -40 {effects "" "" "" "" ""}}	; 2026-12-03 owner: "Integrate the knock down chance from blast we factored in" (knockdown_v1.js): gives the 40 of the probe back at once
 )
 {"human"
 	{inflammation_time 0.25}
@@ -191,7 +203,9 @@
 		{call "bleed_quiet_reset"}	; bleedfix-20261128: a bullet hit restarts the bleeding quiet time
 		{kill_flags reset}
 		;{spawn "ex_bul_sm"}		; to generate hit signal
-		{if stuff "shell fg"
+		{if stuff "canister"	; TEST canister_v2 2026-11-30 (owner: "The actual bullet should not be killing stuff"): the canister shell does nothing to the man it strikes; the rings of its carriers do the killing
+			{kill_flags reset}
+			else stuff "shell fg"
 			{bullet_detonate}
 			else stuff "bazooka"
 			{bullet_detonate}
@@ -733,6 +747,7 @@
 				{if stuff "shrapnel" {if not min_energy 0.0002 {con "ROBZ-ALERT robz_shrapnel_ring_with_source: a blast of 0.0002 or less carrying the shrapnel round as its source reached a man: a ring with a source goes to blast_hit_main and kills nobody, in human.inc blast_hit"}}}	; ALERT 2026-11-29 (shrapnel build 2026-11-29): as the canister alert above
 			else min_energy 0.0002	{call "blast_hit_main"}	; sourceless, stronger than any ring code: as before 2026-11-29
 			else min_energy 0.0001	{call "canister_ring"}	; ring codes 0.000105-0.000195 2026-11-29
+			else min_energy 0.00005	{call "shrapnel_ring"}	; TEST shrapnel_v2 2026-11-30 (owner: "build the shrapnel plan"): sphere codes 0.0000525-0.000095 of shrapnel plan 2
 			else	{call "blast_hit_main"}	; weaker than any ring code: as before 2026-11-29
 		}
 	}
@@ -757,13 +772,134 @@
 			else min_energy 0.0001175 {if rand 0.20 {call "canister_kill"}}	; code 0.00012 = p 0.20
 			else min_energy 0.0001125 {if rand 0.15 {call "canister_kill"}}	; code 0.000115 = p 0.15
 			else min_energy 0.0001075 {if rand 0.10 {call "canister_kill"}}	; code 0.00011 = p 0.10
-			else min_energy 0.0001025 {if rand 0.05 {call "canister_kill"}}	; code 0.000105 = p 0.05
-			else	; ALERT robz_canister_ring_no_band (2026-11-29, notes/robz-script-alerts.md): energy 0.0001-0.0001025, below the lowest ring code; reached only when no band above holds
-			{con "ROBZ-ALERT robz_canister_ring_no_band: sourceless blast of 0.0001-0.0001025 on a man matches no ring band, in human.inc canister_ring"}
+			else min_energy 0.0001045 {if rand 0.05 {call "canister_kill"}}	; code 0.000105 = p 0.05. TEST canister_v5 2026-11-30 (owner: "73.3 rarer"): fine ring codes past the range end: this band began at 0.0001025
+			else min_energy 0.0001035 {if rand 0.04 {call "canister_kill"}}	; code 0.000104 = p 0.04. TEST canister_v5 2026-11-30 (owner: "73.3 rarer"): fine ring codes past the range end
+			else min_energy 0.0001025 {if rand 0.03 {call "canister_kill"}}	; code 0.000103 = p 0.03. TEST canister_v5 2026-11-30 (owner: "73.3 rarer"): fine ring codes past the range end
+			else min_energy 0.0001015 {if rand 0.02 {call "canister_kill"}}	; code 0.000102 = p 0.02. TEST canister_v5 2026-11-30 (owner: "73.3 rarer"): fine ring codes past the range end
+			else min_energy 0.0001005 {if rand 0.01 {call "canister_kill"}}	; code 0.000101 = p 0.01. TEST canister_v5 2026-11-30 (owner: "73.3 rarer"): fine ring codes past the range end
+			else	; ALERT robz_canister_ring_no_band (2026-11-29, notes/robz-script-alerts.md): energy 0.0001-0.0001005 (was 0.0001-0.0001025 before the fine codes of canister_v5 2026-11-30), below the lowest ring code; reached only when no band above holds
+			{con "ROBZ-ALERT robz_canister_ring_no_band: sourceless blast of 0.0001-0.0001005 on a man matches no ring band, in human.inc canister_ring"}
+		}
+	}
+	; TEST shrapnel_v2 2026-11-30 (owner: "build the shrapnel plan"): ball cone of shrapnel plan 2 (robz_shrapnel2.inc). A sourceless blast of
+	; 0.00005-0.0001 is one sphere of the cone: code E = 0.00005 x (1 + p), p = 0.05-0.90 in steps of 0.05; each
+	; threshold sits halfway between two codes. One roll per man per burst: the first sphere that holds him
+	; rolls, the tag robz_shr_rolled shuts out the other spheres and a second landed probe for 1 s. Limit: a
+	; second shrapnel shell on the same man within 1 s does nothing. The kill is the canister one.
+	{on "shrapnel_ring"
+		{if not tagged "robz_shr_rolled"
+			{tags add "robz_shr_rolled"}
+			{delay 1 {tags remove "robz_shr_rolled"}}
+			{if min_energy 0.00009375 {if min_energy 0.00009625 {con "ROBZ-ALERT robz_shrapnel_ring_code_above_band: sourceless blast of 0.00009625-0.0001 on a man, above the top sphere code 0.000095, taken as p 0.90, in human.inc shrapnel_ring"}} {if rand 0.90 {con "ROBZ-TEST robz_shrapnel2_ball_kill: a shrapnel ball roll was won at p 0.90"} {call "canister_kill"}}	; code 0.000095 = p 0.90. ALERT robz_shrapnel_ring_code_above_band (2026-11-30, notes/robz-script-alerts.md)
+				else min_energy 0.00009125 {if rand 0.85 {con "ROBZ-TEST robz_shrapnel2_ball_kill: a shrapnel ball roll was won at p 0.85"} {call "canister_kill"}}	; code 0.0000925 = p 0.85
+				else min_energy 0.00008875 {if rand 0.80 {con "ROBZ-TEST robz_shrapnel2_ball_kill: a shrapnel ball roll was won at p 0.80"} {call "canister_kill"}}	; code 0.00009 = p 0.80
+				else min_energy 0.00008625 {if rand 0.75 {con "ROBZ-TEST robz_shrapnel2_ball_kill: a shrapnel ball roll was won at p 0.75"} {call "canister_kill"}}	; code 0.0000875 = p 0.75
+				else min_energy 0.00008375 {if rand 0.70 {con "ROBZ-TEST robz_shrapnel2_ball_kill: a shrapnel ball roll was won at p 0.70"} {call "canister_kill"}}	; code 0.000085 = p 0.70
+				else min_energy 0.00008125 {if rand 0.65 {con "ROBZ-TEST robz_shrapnel2_ball_kill: a shrapnel ball roll was won at p 0.65"} {call "canister_kill"}}	; code 0.0000825 = p 0.65
+				else min_energy 0.00007875 {if rand 0.60 {con "ROBZ-TEST robz_shrapnel2_ball_kill: a shrapnel ball roll was won at p 0.60"} {call "canister_kill"}}	; code 0.00008 = p 0.60
+				else min_energy 0.00007625 {if rand 0.55 {con "ROBZ-TEST robz_shrapnel2_ball_kill: a shrapnel ball roll was won at p 0.55"} {call "canister_kill"}}	; code 0.0000775 = p 0.55
+				else min_energy 0.00007375 {if rand 0.50 {con "ROBZ-TEST robz_shrapnel2_ball_kill: a shrapnel ball roll was won at p 0.50"} {call "canister_kill"}}	; code 0.000075 = p 0.50
+				else min_energy 0.00007125 {if rand 0.45 {con "ROBZ-TEST robz_shrapnel2_ball_kill: a shrapnel ball roll was won at p 0.45"} {call "canister_kill"}}	; code 0.0000725 = p 0.45
+				else min_energy 0.00006875 {if rand 0.40 {con "ROBZ-TEST robz_shrapnel2_ball_kill: a shrapnel ball roll was won at p 0.40"} {call "canister_kill"}}	; code 0.00007 = p 0.40
+				else min_energy 0.00006625 {if rand 0.35 {con "ROBZ-TEST robz_shrapnel2_ball_kill: a shrapnel ball roll was won at p 0.35"} {call "canister_kill"}}	; code 0.0000675 = p 0.35
+				else min_energy 0.00006375 {if rand 0.30 {con "ROBZ-TEST robz_shrapnel2_ball_kill: a shrapnel ball roll was won at p 0.30"} {call "canister_kill"}}	; code 0.000065 = p 0.30
+				else min_energy 0.00006125 {if rand 0.25 {con "ROBZ-TEST robz_shrapnel2_ball_kill: a shrapnel ball roll was won at p 0.25"} {call "canister_kill"}}	; code 0.0000625 = p 0.25
+				else min_energy 0.00005875 {if rand 0.20 {con "ROBZ-TEST robz_shrapnel2_ball_kill: a shrapnel ball roll was won at p 0.20"} {call "canister_kill"}}	; code 0.00006 = p 0.20
+				else min_energy 0.00005625 {if rand 0.15 {con "ROBZ-TEST robz_shrapnel2_ball_kill: a shrapnel ball roll was won at p 0.15"} {call "canister_kill"}}	; code 0.0000575 = p 0.15
+				else min_energy 0.00005375 {if rand 0.10 {con "ROBZ-TEST robz_shrapnel2_ball_kill: a shrapnel ball roll was won at p 0.10"} {call "canister_kill"}}	; code 0.000055 = p 0.10
+				else min_energy 0.00005125 {if rand 0.05 {con "ROBZ-TEST robz_shrapnel2_ball_kill: a shrapnel ball roll was won at p 0.05"} {call "canister_kill"}}	; code 0.0000525 = p 0.05
+				else	; ALERT robz_shrapnel_ring_no_band (2026-11-30, notes/robz-script-alerts.md): energy 0.00005-0.00005125, below the lowest sphere code
+				{con "ROBZ-ALERT robz_shrapnel_ring_no_band: sourceless blast of 0.00005-0.00005125 on a man matches no sphere band, in human.inc shrapnel_ring"}
+			}
 		}
 	}
 	; one ring kill (2026-11-29): the same damage as a canister ball strike (effector "canister" in process_bullet_hit above)
 	{on "canister_kill"
+		{if tagged "rb_l76_men"	; TEST canister_v4 2026-11-30 (owner: "Cannister is also still killing way passed its max range"): print where a ring kill lands on the 76 mm lane. Test print robz_ring_kill_row, notes/robz-script-alerts.md. Changes nothing
+			{if not dead
+				{if tagged "rb_l76_r01" {con "ROBZ-TEST robz_ring_kill_row: ring kill on the 76 mm lane, row 01, 20.0 m from the muzzle"}
+				else tagged "rb_l76_r02" {con "ROBZ-TEST robz_ring_kill_row: ring kill on the 76 mm lane, row 02, 27.5 m from the muzzle"}
+				else tagged "rb_l76_r03" {con "ROBZ-TEST robz_ring_kill_row: ring kill on the 76 mm lane, row 03, 35.0 m from the muzzle"}
+				else tagged "rb_l76_r04" {con "ROBZ-TEST robz_ring_kill_row: ring kill on the 76 mm lane, row 04, 42.5 m from the muzzle"}
+				else tagged "rb_l76_r05" {con "ROBZ-TEST robz_ring_kill_row: ring kill on the 76 mm lane, row 05, 50.0 m from the muzzle"}
+				else tagged "rb_l76_r06" {con "ROBZ-TEST robz_ring_kill_row: ring kill on the 76 mm lane, row 06, 57.5 m from the muzzle"}
+				else tagged "rb_l76_r07" {con "ROBZ-TEST robz_ring_kill_row: ring kill on the 76 mm lane, row 07, 65.0 m from the muzzle"}
+				else tagged "rb_l76_r08" {con "ROBZ-TEST robz_ring_kill_row: ring kill on the 76 mm lane, row 08, 72.5 m from the muzzle"}
+				else tagged "rb_l76_r09" {con "ROBZ-TEST robz_ring_kill_row: ring kill on the 76 mm lane, row 09, 80.0 m from the muzzle"}
+				else tagged "rb_l76_r10" {con "ROBZ-TEST robz_ring_kill_row: ring kill on the 76 mm lane, row 10, 87.5 m from the muzzle"}
+				else tagged "rb_l76_r11" {con "ROBZ-TEST robz_ring_kill_row: ring kill on the 76 mm lane, row 11, 95.0 m from the muzzle"}
+				else tagged "rb_l76_r12" {con "ROBZ-TEST robz_ring_kill_row: ring kill on the 76 mm lane, row 12, 102.5 m from the muzzle"}
+				else tagged "rb_l76_r13" {con "ROBZ-TEST robz_ring_kill_row: ring kill on the 76 mm lane, row 13, 110.0 m from the muzzle"}
+				else tagged "rb_l76_r14" {con "ROBZ-TEST robz_ring_kill_row: ring kill on the 76 mm lane, row 14, 117.5 m from the muzzle"}
+				else tagged "rb_l76_r15" {con "ROBZ-TEST robz_ring_kill_row: ring kill on the 76 mm lane, row 15, 125.0 m from the muzzle"}
+				else tagged "rb_l76_r16" {con "ROBZ-TEST robz_ring_kill_row: ring kill on the 76 mm lane, row 16, 132.5 m from the muzzle"}
+				else tagged "rb_l76_r17" {con "ROBZ-TEST robz_ring_kill_row: ring kill on the 76 mm lane, row 17, 140.0 m from the muzzle"}
+				else tagged "rb_l76_r18" {con "ROBZ-TEST robz_ring_kill_row: ring kill on the 76 mm lane, row 18, 147.5 m from the muzzle"}
+				else tagged "rb_l76_r19" {con "ROBZ-TEST robz_ring_kill_row: ring kill on the 76 mm lane, row 19, 155.0 m from the muzzle"}
+				else tagged "rb_l76_r20" {con "ROBZ-TEST robz_ring_kill_row: ring kill on the 76 mm lane, row 20, 162.5 m from the muzzle"}
+				else tagged "rb_l76_r21" {con "ROBZ-TEST robz_ring_kill_row: ring kill on the 76 mm lane, row 21, 170.0 m from the muzzle"}
+				else tagged "rb_l76_r22" {con "ROBZ-TEST robz_ring_kill_row: ring kill on the 76 mm lane, row 22, 177.5 m from the muzzle"}
+				else tagged "rb_l76_r23" {con "ROBZ-TEST robz_ring_kill_row: ring kill on the 76 mm lane, row 23, 185.0 m from the muzzle"}
+				}
+			}
+		}
+		{if tagged "rb_s3_men"	; TEST shrapnel_v3 2026-11-30 (owner: "Deploy the sharpnel test with the 122 and 76 indirect and direct"): print where a ball kill lands on the lanes of shrapnel_v3. Test print robz_ring_kill_row. Changes nothing
+			{if not dead
+				{if tagged "rb_s3_76i_men"
+					{if tagged "rb_s3_76i_r01" {con "ROBZ-TEST robz_ring_kill_row: ball kill on the 76i shrapnel lane, row 01, 120 m from the gun"}
+					else tagged "rb_s3_76i_r02" {con "ROBZ-TEST robz_ring_kill_row: ball kill on the 76i shrapnel lane, row 02, 145 m from the gun"}
+					else tagged "rb_s3_76i_r03" {con "ROBZ-TEST robz_ring_kill_row: ball kill on the 76i shrapnel lane, row 03, 170 m from the gun"}
+					else tagged "rb_s3_76i_r04" {con "ROBZ-TEST robz_ring_kill_row: ball kill on the 76i shrapnel lane, row 04, 195 m from the gun"}
+					else tagged "rb_s3_76i_r05" {con "ROBZ-TEST robz_ring_kill_row: ball kill on the 76i shrapnel lane, row 05, 220 m from the gun"}
+					else tagged "rb_s3_76i_r06" {con "ROBZ-TEST robz_ring_kill_row: ball kill on the 76i shrapnel lane, row 06, 245 m from the gun"}
+					else tagged "rb_s3_76i_r07" {con "ROBZ-TEST robz_ring_kill_row: ball kill on the 76i shrapnel lane, row 07, 270 m from the gun"}
+					else tagged "rb_s3_76i_r08" {con "ROBZ-TEST robz_ring_kill_row: ball kill on the 76i shrapnel lane, row 08, 295 m from the gun"}
+					else tagged "rb_s3_76i_r09" {con "ROBZ-TEST robz_ring_kill_row: ball kill on the 76i shrapnel lane, row 09, 320 m from the gun"}
+					else tagged "rb_s3_76i_r10" {con "ROBZ-TEST robz_ring_kill_row: ball kill on the 76i shrapnel lane, row 10, 345 m from the gun"}
+					}
+				else tagged "rb_s3_122i_men"
+					{if tagged "rb_s3_122i_r01" {con "ROBZ-TEST robz_ring_kill_row: ball kill on the 122i shrapnel lane, row 01, 150 m from the gun"}
+					else tagged "rb_s3_122i_r02" {con "ROBZ-TEST robz_ring_kill_row: ball kill on the 122i shrapnel lane, row 02, 175 m from the gun"}
+					else tagged "rb_s3_122i_r03" {con "ROBZ-TEST robz_ring_kill_row: ball kill on the 122i shrapnel lane, row 03, 200 m from the gun"}
+					else tagged "rb_s3_122i_r04" {con "ROBZ-TEST robz_ring_kill_row: ball kill on the 122i shrapnel lane, row 04, 225 m from the gun"}
+					else tagged "rb_s3_122i_r05" {con "ROBZ-TEST robz_ring_kill_row: ball kill on the 122i shrapnel lane, row 05, 250 m from the gun"}
+					else tagged "rb_s3_122i_r06" {con "ROBZ-TEST robz_ring_kill_row: ball kill on the 122i shrapnel lane, row 06, 275 m from the gun"}
+					else tagged "rb_s3_122i_r07" {con "ROBZ-TEST robz_ring_kill_row: ball kill on the 122i shrapnel lane, row 07, 300 m from the gun"}
+					else tagged "rb_s3_122i_r08" {con "ROBZ-TEST robz_ring_kill_row: ball kill on the 122i shrapnel lane, row 08, 325 m from the gun"}
+					else tagged "rb_s3_122i_r09" {con "ROBZ-TEST robz_ring_kill_row: ball kill on the 122i shrapnel lane, row 09, 350 m from the gun"}
+					else tagged "rb_s3_122i_r10" {con "ROBZ-TEST robz_ring_kill_row: ball kill on the 122i shrapnel lane, row 10, 375 m from the gun"}
+					}
+				else tagged "rb_s3_122d_men"
+					{if tagged "rb_s3_122d_r01" {con "ROBZ-TEST robz_ring_kill_row: ball kill on the 122d shrapnel lane, row 01, 20 m from the gun"}
+					else tagged "rb_s3_122d_r02" {con "ROBZ-TEST robz_ring_kill_row: ball kill on the 122d shrapnel lane, row 02, 35 m from the gun"}
+					else tagged "rb_s3_122d_r03" {con "ROBZ-TEST robz_ring_kill_row: ball kill on the 122d shrapnel lane, row 03, 50 m from the gun"}
+					else tagged "rb_s3_122d_r04" {con "ROBZ-TEST robz_ring_kill_row: ball kill on the 122d shrapnel lane, row 04, 65 m from the gun"}
+					else tagged "rb_s3_122d_r05" {con "ROBZ-TEST robz_ring_kill_row: ball kill on the 122d shrapnel lane, row 05, 80 m from the gun"}
+					else tagged "rb_s3_122d_r06" {con "ROBZ-TEST robz_ring_kill_row: ball kill on the 122d shrapnel lane, row 06, 95 m from the gun"}
+					else tagged "rb_s3_122d_r07" {con "ROBZ-TEST robz_ring_kill_row: ball kill on the 122d shrapnel lane, row 07, 110 m from the gun"}
+					else tagged "rb_s3_122d_r08" {con "ROBZ-TEST robz_ring_kill_row: ball kill on the 122d shrapnel lane, row 08, 125 m from the gun"}
+					else tagged "rb_s3_122d_r09" {con "ROBZ-TEST robz_ring_kill_row: ball kill on the 122d shrapnel lane, row 09, 140 m from the gun"}
+					else tagged "rb_s3_122d_r10" {con "ROBZ-TEST robz_ring_kill_row: ball kill on the 122d shrapnel lane, row 10, 155 m from the gun"}
+					else tagged "rb_s3_122d_r11" {con "ROBZ-TEST robz_ring_kill_row: ball kill on the 122d shrapnel lane, row 11, 170 m from the gun"}
+					else tagged "rb_s3_122d_r12" {con "ROBZ-TEST robz_ring_kill_row: ball kill on the 122d shrapnel lane, row 12, 185 m from the gun"}
+					}
+				else tagged "rb_s3_105d_men"
+					{if tagged "rb_s3_105d_r01" {con "ROBZ-TEST robz_ring_kill_row: ball kill on the 105d shrapnel lane, row 01, 20 m from the gun"}
+					else tagged "rb_s3_105d_r02" {con "ROBZ-TEST robz_ring_kill_row: ball kill on the 105d shrapnel lane, row 02, 35 m from the gun"}
+					else tagged "rb_s3_105d_r03" {con "ROBZ-TEST robz_ring_kill_row: ball kill on the 105d shrapnel lane, row 03, 50 m from the gun"}
+					else tagged "rb_s3_105d_r04" {con "ROBZ-TEST robz_ring_kill_row: ball kill on the 105d shrapnel lane, row 04, 65 m from the gun"}
+					else tagged "rb_s3_105d_r05" {con "ROBZ-TEST robz_ring_kill_row: ball kill on the 105d shrapnel lane, row 05, 80 m from the gun"}
+					else tagged "rb_s3_105d_r06" {con "ROBZ-TEST robz_ring_kill_row: ball kill on the 105d shrapnel lane, row 06, 95 m from the gun"}
+					else tagged "rb_s3_105d_r07" {con "ROBZ-TEST robz_ring_kill_row: ball kill on the 105d shrapnel lane, row 07, 110 m from the gun"}
+					else tagged "rb_s3_105d_r08" {con "ROBZ-TEST robz_ring_kill_row: ball kill on the 105d shrapnel lane, row 08, 125 m from the gun"}
+					else tagged "rb_s3_105d_r09" {con "ROBZ-TEST robz_ring_kill_row: ball kill on the 105d shrapnel lane, row 09, 140 m from the gun"}
+					else tagged "rb_s3_105d_r10" {con "ROBZ-TEST robz_ring_kill_row: ball kill on the 105d shrapnel lane, row 10, 155 m from the gun"}
+					else tagged "rb_s3_105d_r11" {con "ROBZ-TEST robz_ring_kill_row: ball kill on the 105d shrapnel lane, row 11, 170 m from the gun"}
+					else tagged "rb_s3_105d_r12" {con "ROBZ-TEST robz_ring_kill_row: ball kill on the 105d shrapnel lane, row 12, 185 m from the gun"}
+					}
+				}
+			}
+		}
 		{health_damage_count 500
 			{effects "" "hit" "hit" "die" "die"}
 		}
@@ -829,7 +965,88 @@
 			{tags add "human_bleeding"}
 			{call "bleeding"}
 		}
+		{call "robz_kd_roll"}	; 2026-12-03 owner: "Integrate the knock down chance from blast we factored in" (knockdown_v1.js): the knock down roll of a spared man, once per burst (the lock of blast_f_core and blast_f_ladder)
 	}
+	; ==== KNOCK DOWN v1 2026-12-03 (knockdown_v1.js) =====================================================================
+	; owner: "Integrate the knock down chance from blast we factored in. It can become a universal knock down, specific or both. Also see if percentage of variable health current health vs max can be used to cause knock down."
+	; ==== KNOCK DOWN v3 2026-12-03 (knockdown_v3.js) (rebuilt by knockdown_v3.js; edit the script, not this block) ==========
+	; owner: "I would use the 1-2 psi rule and make an equivalent to the energy. It should only apply to those running or injured. Those standing take it at 3/4. Those in cover, crouching, laying, or otherwise take it at 1/3 range."
+	; Rule [I]: Kinney-Graham, surface burst: 2 psi at 9.7 x W^(1/3) m, 1 psi at 16.4 x W^(1/3) m (W kg TNT). Range
+	; by class: running or injured 1, standing 3/4, lying or other 1/3. Each edge is turned into the ladder share
+	; x = (r - c) / (rz - c) (ladder energy E = 0.006 x (1 - x), linear from the core edge c to the ladder end rz,
+	; flib.js), median over the rounds of 0.5 kg filler and up (spread about +-0.05 in x); the handler cannot read the
+	; round because stuff reads the launcher (edamageblastwave.cpp:317-319), so one table serves all rounds.
+	; Chance: 0.80 inside 2 psi, then 0.60 0.45 0.30 0.20 0.10 in five equal steps to the 1 psi edge, none past it.
+	; Running: x 0.37 / 0.79 (76 mm 8.2 / 14.2 m, 105 mm 13.5 / 22.6 m); walking x 0.27 / 0.66 (76 mm 6.8 / 12.3 m);
+	; standing x 0.20 / 0.53 (76 mm 5.8 / 10.5 m). These are for a standing upright man; posture is left to the engine.
+	; Owner 2026-12-03: "one scale". The engine shrinks the blast for kneeling, lying and cover men by the factor of
+	; set/difficulty (GetShieldFactor, edamageblastwave.cpp:368-389, used at :177 as GetDamageAt(factor x distance)),
+	; so the lying or other class (1/3 range) is removed: it counted lying twice. Factors: posture_v1.js.
+	; Owner 2026-12-03: "adjust to the running speed actual. Add a halfway point. For those walking between running and
+	; walking": running above 10 km/h, walking above 5 km/h (human.ext Run block);
+	; crouching and cover "keep them as standing" (the engine factor still applies to them).
+	; Small rounds 20-57 mm roll on the same table; the v2 marker files were removed again (owner 2026-12-03: "remove them").
+	; Classes: swimming -> no roll; velocity above 10 km/h -> running; tag human_bleeding or the health probe
+	; (40 HP or less) -> injured; velocity above 5 km/h -> walking; else standing. Crouching and cover cannot be read (no condition): they count as
+	; standing. Knock down = knock_down: {knockdown 12 3}, 9-15 s senseless, weapon and grenades kept, a rocket
+	; launcher or other held item dropped, unseated (eIA_Actor.cpp:650-665, eHuman.cpp:186-209, 351-372) [V code].
+	; Not run in the game [T].
+	{on "robz_kd_roll"	; 2026-12-03 owner: "I would use the 1-2 psi rule and make an equivalent to the energy" (knockdown_v3.js): picks the class of a spared man, once per burst
+		{if dead	; 2026-12-03 owner: "I would use the 1-2 psi rule and make an equivalent to the energy" (knockdown_v3.js): killed by the spared damage, no roll
+			else senseless	; 2026-12-03 owner: "I would use the 1-2 psi rule and make an equivalent to the energy" (knockdown_v3.js): already down
+			else stuff "throwable"	; 2026-12-03 owner: "I would use the 1-2 psi rule and make an equivalent to the energy" (knockdown_v3.js): hand grenades: 1-2 psi of a hand grenade lies at or inside the F core, no roll
+			else swimming	; 2026-12-03 owner: "I would use the 1-2 psi rule and make an equivalent to the energy" (knockdown_v3.js): swimming, no roll (owner 2026-12-03 "one scale": no range class; knock_down in water is not wanted)
+			else velocity 10	{call "robz_kd_b_run"}	; 2026-12-03 owner: "I would use the 1-2 psi rule and make an equivalent to the energy" (knockdown_v3.js): running, full range
+			else tagged "human_bleeding"	{call "robz_kd_b_injured"}	; 2026-12-03 owner: "I would use the 1-2 psi rule and make an equivalent to the energy" (knockdown_v3.js): injured (bleeding), full range
+			else	("robz_kd_health") {if tagged "robz_kd_lowhp" {tags remove "robz_kd_lowhp"} {call "robz_kd_b_injured"} else velocity 5 {call "robz_kd_b_walk"} else {call "robz_kd_b_stand"}}	; 2026-12-03 owner: "I would use the 1-2 psi rule and make an equivalent to the energy" (knockdown_v3.js): injured (40 HP or less) full range, else walking 7/8, else standing 3/4 range
+		}	; 2026-12-03 owner: "I would use the 1-2 psi rule and make an equivalent to the energy" (knockdown_v3.js)
+	}	; 2026-12-03 owner: "I would use the 1-2 psi rule and make an equivalent to the energy" (knockdown_v3.js)
+	{on "robz_kd_b_run"	; 2026-12-03 owner: "I would use the 1-2 psi rule and make an equivalent to the energy" (knockdown_v3.js): class running (full range), band x 0-0.79
+		{if min_energy 0.00378	{if rand 0.80 {con "ROBZ-TEST robz_knockdown: class running (full range), inside 2 psi, ladder E 0.00378-0.00599 (x 0.00-0.37), chance 0.80"} {call "robz_kd_do"}}	; 2026-12-03 owner: "I would use the 1-2 psi rule and make an equivalent to the energy" (knockdown_v3.js): x 0.00-0.37 chance 0.80
+			else min_energy 0.003276	{if rand 0.60 {con "ROBZ-TEST robz_knockdown: class running (full range), 2-1 psi step 1, ladder E 0.003276-0.00378 (x 0.37-0.45), chance 0.60"} {call "robz_kd_do"}}	; 2026-12-03 owner: "I would use the 1-2 psi rule and make an equivalent to the energy" (knockdown_v3.js): x 0.37-0.45 chance 0.60
+			else min_energy 0.002772	{if rand 0.45 {con "ROBZ-TEST robz_knockdown: class running (full range), 2-1 psi step 2, ladder E 0.002772-0.003276 (x 0.45-0.54), chance 0.45"} {call "robz_kd_do"}}	; 2026-12-03 owner: "I would use the 1-2 psi rule and make an equivalent to the energy" (knockdown_v3.js): x 0.45-0.54 chance 0.45
+			else min_energy 0.002268	{if rand 0.30 {con "ROBZ-TEST robz_knockdown: class running (full range), 2-1 psi step 3, ladder E 0.002268-0.002772 (x 0.54-0.62), chance 0.30"} {call "robz_kd_do"}}	; 2026-12-03 owner: "I would use the 1-2 psi rule and make an equivalent to the energy" (knockdown_v3.js): x 0.54-0.62 chance 0.30
+			else min_energy 0.001764	{if rand 0.20 {con "ROBZ-TEST robz_knockdown: class running (full range), 2-1 psi step 4, ladder E 0.001764-0.002268 (x 0.62-0.71), chance 0.20"} {call "robz_kd_do"}}	; 2026-12-03 owner: "I would use the 1-2 psi rule and make an equivalent to the energy" (knockdown_v3.js): x 0.62-0.71 chance 0.20
+			else min_energy 0.00126	{if rand 0.10 {con "ROBZ-TEST robz_knockdown: class running (full range), 2-1 psi step 5, ladder E 0.00126-0.001764 (x 0.71-0.79), chance 0.10"} {call "robz_kd_do"}}	; 2026-12-03 owner: "I would use the 1-2 psi rule and make an equivalent to the energy" (knockdown_v3.js): x 0.71-0.79 chance 0.10
+		}	; 2026-12-03 owner: "I would use the 1-2 psi rule and make an equivalent to the energy" (knockdown_v3.js): past x 0.79 (1 psi edge of the class) no knock down
+	}	; 2026-12-03 owner: "I would use the 1-2 psi rule and make an equivalent to the energy" (knockdown_v3.js)
+	{on "robz_kd_b_injured"	; 2026-12-03 owner: "I would use the 1-2 psi rule and make an equivalent to the energy" (knockdown_v3.js): class injured (full range), band x 0-0.79
+		{if min_energy 0.00378	{if rand 0.80 {con "ROBZ-TEST robz_knockdown: class injured (full range), inside 2 psi, ladder E 0.00378-0.00599 (x 0.00-0.37), chance 0.80"} {call "robz_kd_do"}}	; 2026-12-03 owner: "I would use the 1-2 psi rule and make an equivalent to the energy" (knockdown_v3.js): x 0.00-0.37 chance 0.80
+			else min_energy 0.003276	{if rand 0.60 {con "ROBZ-TEST robz_knockdown: class injured (full range), 2-1 psi step 1, ladder E 0.003276-0.00378 (x 0.37-0.45), chance 0.60"} {call "robz_kd_do"}}	; 2026-12-03 owner: "I would use the 1-2 psi rule and make an equivalent to the energy" (knockdown_v3.js): x 0.37-0.45 chance 0.60
+			else min_energy 0.002772	{if rand 0.45 {con "ROBZ-TEST robz_knockdown: class injured (full range), 2-1 psi step 2, ladder E 0.002772-0.003276 (x 0.45-0.54), chance 0.45"} {call "robz_kd_do"}}	; 2026-12-03 owner: "I would use the 1-2 psi rule and make an equivalent to the energy" (knockdown_v3.js): x 0.45-0.54 chance 0.45
+			else min_energy 0.002268	{if rand 0.30 {con "ROBZ-TEST robz_knockdown: class injured (full range), 2-1 psi step 3, ladder E 0.002268-0.002772 (x 0.54-0.62), chance 0.30"} {call "robz_kd_do"}}	; 2026-12-03 owner: "I would use the 1-2 psi rule and make an equivalent to the energy" (knockdown_v3.js): x 0.54-0.62 chance 0.30
+			else min_energy 0.001764	{if rand 0.20 {con "ROBZ-TEST robz_knockdown: class injured (full range), 2-1 psi step 4, ladder E 0.001764-0.002268 (x 0.62-0.71), chance 0.20"} {call "robz_kd_do"}}	; 2026-12-03 owner: "I would use the 1-2 psi rule and make an equivalent to the energy" (knockdown_v3.js): x 0.62-0.71 chance 0.20
+			else min_energy 0.00126	{if rand 0.10 {con "ROBZ-TEST robz_knockdown: class injured (full range), 2-1 psi step 5, ladder E 0.00126-0.001764 (x 0.71-0.79), chance 0.10"} {call "robz_kd_do"}}	; 2026-12-03 owner: "I would use the 1-2 psi rule and make an equivalent to the energy" (knockdown_v3.js): x 0.71-0.79 chance 0.10
+		}	; 2026-12-03 owner: "I would use the 1-2 psi rule and make an equivalent to the energy" (knockdown_v3.js): past x 0.79 (1 psi edge of the class) no knock down
+	}	; 2026-12-03 owner: "I would use the 1-2 psi rule and make an equivalent to the energy" (knockdown_v3.js)
+	{on "robz_kd_b_walk"	; 2026-12-03 owner: "I would use the 1-2 psi rule and make an equivalent to the energy" (knockdown_v3.js): class walking (7/8 range), band x 0-0.66
+		{if min_energy 0.00438	{if rand 0.80 {con "ROBZ-TEST robz_knockdown: class walking (7/8 range), inside 2 psi, ladder E 0.00438-0.00599 (x 0.00-0.27), chance 0.80"} {call "robz_kd_do"}}	; 2026-12-03 owner: "I would use the 1-2 psi rule and make an equivalent to the energy" (knockdown_v3.js): x 0.00-0.27 chance 0.80
+			else min_energy 0.003912	{if rand 0.60 {con "ROBZ-TEST robz_knockdown: class walking (7/8 range), 2-1 psi step 1, ladder E 0.003912-0.00438 (x 0.27-0.35), chance 0.60"} {call "robz_kd_do"}}	; 2026-12-03 owner: "I would use the 1-2 psi rule and make an equivalent to the energy" (knockdown_v3.js): x 0.27-0.35 chance 0.60
+			else min_energy 0.003444	{if rand 0.45 {con "ROBZ-TEST robz_knockdown: class walking (7/8 range), 2-1 psi step 2, ladder E 0.003444-0.003912 (x 0.35-0.43), chance 0.45"} {call "robz_kd_do"}}	; 2026-12-03 owner: "I would use the 1-2 psi rule and make an equivalent to the energy" (knockdown_v3.js): x 0.35-0.43 chance 0.45
+			else min_energy 0.002976	{if rand 0.30 {con "ROBZ-TEST robz_knockdown: class walking (7/8 range), 2-1 psi step 3, ladder E 0.002976-0.003444 (x 0.43-0.50), chance 0.30"} {call "robz_kd_do"}}	; 2026-12-03 owner: "I would use the 1-2 psi rule and make an equivalent to the energy" (knockdown_v3.js): x 0.43-0.50 chance 0.30
+			else min_energy 0.002508	{if rand 0.20 {con "ROBZ-TEST robz_knockdown: class walking (7/8 range), 2-1 psi step 4, ladder E 0.002508-0.002976 (x 0.50-0.58), chance 0.20"} {call "robz_kd_do"}}	; 2026-12-03 owner: "I would use the 1-2 psi rule and make an equivalent to the energy" (knockdown_v3.js): x 0.50-0.58 chance 0.20
+			else min_energy 0.00204	{if rand 0.10 {con "ROBZ-TEST robz_knockdown: class walking (7/8 range), 2-1 psi step 5, ladder E 0.00204-0.002508 (x 0.58-0.66), chance 0.10"} {call "robz_kd_do"}}	; 2026-12-03 owner: "I would use the 1-2 psi rule and make an equivalent to the energy" (knockdown_v3.js): x 0.58-0.66 chance 0.10
+		}	; 2026-12-03 owner: "I would use the 1-2 psi rule and make an equivalent to the energy" (knockdown_v3.js): past x 0.66 (1 psi edge of the class) no knock down
+	}	; 2026-12-03 owner: "I would use the 1-2 psi rule and make an equivalent to the energy" (knockdown_v3.js)
+	{on "robz_kd_b_stand"	; 2026-12-03 owner: "I would use the 1-2 psi rule and make an equivalent to the energy" (knockdown_v3.js): class standing (3/4 range), band x 0-0.53
+		{if min_energy 0.0048	{if rand 0.80 {con "ROBZ-TEST robz_knockdown: class standing (3/4 range), inside 2 psi, ladder E 0.0048-0.00599 (x 0.00-0.20), chance 0.80"} {call "robz_kd_do"}}	; 2026-12-03 owner: "I would use the 1-2 psi rule and make an equivalent to the energy" (knockdown_v3.js): x 0.00-0.20 chance 0.80
+			else min_energy 0.004404	{if rand 0.60 {con "ROBZ-TEST robz_knockdown: class standing (3/4 range), 2-1 psi step 1, ladder E 0.004404-0.0048 (x 0.20-0.27), chance 0.60"} {call "robz_kd_do"}}	; 2026-12-03 owner: "I would use the 1-2 psi rule and make an equivalent to the energy" (knockdown_v3.js): x 0.20-0.27 chance 0.60
+			else min_energy 0.004008	{if rand 0.45 {con "ROBZ-TEST robz_knockdown: class standing (3/4 range), 2-1 psi step 2, ladder E 0.004008-0.004404 (x 0.27-0.33), chance 0.45"} {call "robz_kd_do"}}	; 2026-12-03 owner: "I would use the 1-2 psi rule and make an equivalent to the energy" (knockdown_v3.js): x 0.27-0.33 chance 0.45
+			else min_energy 0.003612	{if rand 0.30 {con "ROBZ-TEST robz_knockdown: class standing (3/4 range), 2-1 psi step 3, ladder E 0.003612-0.004008 (x 0.33-0.40), chance 0.30"} {call "robz_kd_do"}}	; 2026-12-03 owner: "I would use the 1-2 psi rule and make an equivalent to the energy" (knockdown_v3.js): x 0.33-0.40 chance 0.30
+			else min_energy 0.003216	{if rand 0.20 {con "ROBZ-TEST robz_knockdown: class standing (3/4 range), 2-1 psi step 4, ladder E 0.003216-0.003612 (x 0.40-0.46), chance 0.20"} {call "robz_kd_do"}}	; 2026-12-03 owner: "I would use the 1-2 psi rule and make an equivalent to the energy" (knockdown_v3.js): x 0.40-0.46 chance 0.20
+			else min_energy 0.00282	{if rand 0.10 {con "ROBZ-TEST robz_knockdown: class standing (3/4 range), 2-1 psi step 5, ladder E 0.00282-0.003216 (x 0.46-0.53), chance 0.10"} {call "robz_kd_do"}}	; 2026-12-03 owner: "I would use the 1-2 psi rule and make an equivalent to the energy" (knockdown_v3.js): x 0.46-0.53 chance 0.10
+		}	; 2026-12-03 owner: "I would use the 1-2 psi rule and make an equivalent to the energy" (knockdown_v3.js): past x 0.53 (1 psi edge of the class) no knock down
+	}	; 2026-12-03 owner: "I would use the 1-2 psi rule and make an equivalent to the energy" (knockdown_v3.js)
+	{on "robz_kd_heavy"	; 2026-12-03 owner: "I would use the 1-2 psi rule and make an equivalent to the energy" (knockdown_v3.js): stub, the v1 heavy far band is dropped (1 psi lies inside every ladder); the W2 define still calls it on tag robz_kd_far
+		{tags remove "robz_kd_far"} {con "ROBZ-ALERT robz_kd_heavy_stale: the dropped heavy far band was called (tag robz_kd_far set by something), no roll, in human.inc robz_kd_heavy"}	; 2026-12-03 owner: "I would use the 1-2 psi rule and make an equivalent to the energy" (knockdown_v3.js): ALERT robz_kd_heavy_stale
+	}	; 2026-12-03 owner: "I would use the 1-2 psi rule and make an equivalent to the energy" (knockdown_v3.js)
+	{on "robz_kd_low"	; 2026-12-03 owner: "Integrate the knock down chance from blast we factored in" (knockdown_v1.js): killed slot of the health probe: current health 40 or less
+		{tags add "robz_kd_lowhp"}	; 2026-12-03 owner: "Integrate the knock down chance from blast we factored in" (knockdown_v1.js)
+		{con "ROBZ-TEST robz_kd_lowhp: health probe found 40 HP or less on a man in the knock down band"}	; 2026-12-03 owner: "Integrate the knock down chance from blast we factored in" (knockdown_v1.js)
+	}	; 2026-12-03 owner: "Integrate the knock down chance from blast we factored in" (knockdown_v1.js)
+	{on "robz_kd_do"	; 2026-12-03 owner: "Integrate the knock down chance from blast we factored in" (knockdown_v1.js): the knock down, through the existing handler
+		{if not dead {if not senseless {call "knock_down"} {delay 0.1 {if not dead {if not senseless {if not water_level -0.1 {con "ROBZ-ALERT robz_kd_not_down: a man was not down 0.1 s after a knock down from blast (not dead, not senseless, not in water), in human.inc robz_kd_do"}}}}}}}	; 2026-12-03 owner: "Integrate the knock down chance from blast we factored in" (knockdown_v1.js): ALERT robz_kd_not_down
+	}	; 2026-12-03 owner: "Integrate the knock down chance from blast we factored in" (knockdown_v1.js)
 	; 32 rungs, E0 0.006, from flib.js (shared table, 2026-11-30); chance = band mean of the shared F-long curve
 	{on "blast_f_rungs"
 		{if min_energy 0.0056265	; rungs 1-8

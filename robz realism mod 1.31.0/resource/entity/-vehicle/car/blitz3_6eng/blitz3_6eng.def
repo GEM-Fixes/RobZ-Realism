@@ -8,34 +8,35 @@
 	{Volume "cabin1"
 		{tags "cabin"}
 		{component "cabin"}
-		{thickness 1}
+		;{thickness 1}	; 2026-12-03 armour check ("get all the entities done, dont stop"): own 1 hidden by the area cabin figure 2 of this def, which is what the volume reads (said once there); was 1
 	}
 	{Volume "bodyback"	;кузов
-		{thickness 3}
+		;{thickness 3}	; 2026-12-03 armour check ("get all the entities done, dont stop"): own 3 hidden by the area body figure 2 of this def, which is what the volume reads (said once there); was 3
 	;	{able {nowounddecal}}
 	}
-	{volume "shield"	;тент
-		{able {nowounddecal}}
-		{thickness hollow 0.3}
-	}
+	; 2026-12-03 armour check ("get all the entities done, dont stop"): dead lines below, the model has no volume "shield" (no tarp or shield volume in this model); was thickness 0.3
+;	{volume "shield"	;тент
+;		{able {nowounddecal}}
+;		{thickness hollow 0.3}
+;	}
 	{Volume "window1"
-		{Thickness 0.2}
+		;{Thickness 0.2}	; 2026-12-03 armour check ("get all the entities done, dont stop"): old line, the window lines at the end (0.1 [G] glass) say the figure once; was 0.2
 		{able {visible 0}{window}}
 	}
 	{Volume "window2"
-		{Thickness 0.2}
+		;{Thickness 0.2}	; 2026-12-03 armour check ("get all the entities done, dont stop"): old line, the window lines at the end (0.1 [G] glass) say the figure once; was 0.2
 		{able {visible 0}{window}}
 	}
 	{Volume "window3"
-		{Thickness 0.2}
+		;{Thickness 0.2}	; 2026-12-03 armour check ("get all the entities done, dont stop"): old line, the window lines at the end (0.1 [G] glass) say the figure once; was 0.2
 		{able {visible 0}{window}}
 	}
 	{Volume "window4"
-		{Thickness 0.2}
+		;{Thickness 0.2}	; 2026-12-03 armour check ("get all the entities done, dont stop"): old line, the window lines at the end (0.1 [G] glass) say the figure once; was 0.2
 		{able {visible 0}{window}}
 	}
 	{Volume "window5"
-		{Thickness 0.2}
+		;{Thickness 0.2}	; 2026-12-03 armour check ("get all the entities done, dont stop"): old line, the window lines at the end (0.1 [G] glass) say the figure once; was 0.2
 		{able {visible 0}{window}}
 	}
 	; --- end Godny hitbox armor ---
@@ -107,7 +108,7 @@
 	{Volume "body"
 	}
 	{Volume "bodyback"
-		{Thickness 8}
+		;{Thickness 8}	; 2026-12-03 armour check ("get all the entities done, dont stop"): own 8 hidden by the area body figure 2 of this def, which is what the volume reads (said once there); was 8
 	}
 	{Volume "cabin"
 	}
@@ -118,7 +119,7 @@
 	{Volume "glass"
 	}
 	{Volume "inventory"
-		{Thickness 8}
+		;{Thickness 8}	; 2026-12-03 armour check ("get all the entities done, dont stop"): old line, the inventory line at the end (1, owner crate rule) says the figure once; was 8
 	}
 	{Volume "pivot_back"
 	}
@@ -129,35 +130,47 @@
 	{Volume "pivot_front_vol01"
 	}
 	{Volume "wheelleft1"
-		{Thickness 4}
+		;{Thickness 4}	; 2026-12-03 armour check ("get all the entities done, dont stop"): own 4 hidden by the area wheel figure 0.5 of this def, which is what the volume reads (said once there); was 4
 	}
 	{Volume "wheelleft2"
-		{Thickness 4}
+		;{Thickness 4}	; 2026-12-03 armour check ("get all the entities done, dont stop"): own 4 hidden by the area wheel figure 0.5 of this def, which is what the volume reads (said once there); was 4
 	}
 	{Volume "wheelright1"
-		{Thickness 4}
+		;{Thickness 4}	; 2026-12-03 armour check ("get all the entities done, dont stop"): own 4 hidden by the area wheel figure 0.5 of this def, which is what the volume reads (said once there); was 4
 	}
 	{Volume "wheelright2"
-		{Thickness 4}
+		;{Thickness 4}	; 2026-12-03 armour check ("get all the entities done, dont stop"): own 4 hidden by the area wheel figure 0.5 of this def, which is what the volume reads (said once there); was 4
 	}
 	{Volume "window1"
-		{Thickness 2}
+		;{Thickness 2}	; 2026-12-03 armour check ("get all the entities done, dont stop"): old line, the window lines at the end (0.1 [G] glass) say the figure once; was 2
 		{able {visible 0}{window}}
 	}
 	{Volume "window2"
-		{Thickness 2}
+		;{Thickness 2}	; 2026-12-03 armour check ("get all the entities done, dont stop"): old line, the window lines at the end (0.1 [G] glass) say the figure once; was 2
 		{able {visible 0}{window}}
 	}
 	{Volume "window3"
-		{Thickness 2}
+		;{Thickness 2}	; 2026-12-03 armour check ("get all the entities done, dont stop"): old line, the window lines at the end (0.1 [G] glass) say the figure once; was 2
 		{able {visible 0}{window}}
 	}
 	{Volume "window4"
-		{Thickness 2}
+		;{Thickness 2}	; 2026-12-03 armour check ("get all the entities done, dont stop"): old line, the window lines at the end (0.1 [G] glass) say the figure once; was 2
 		{able {visible 0}{window}}
 	}
 	{Volume "window5"
-		{Thickness 2}
+		;{Thickness 2}	; 2026-12-03 armour check ("get all the entities done, dont stop"): old line, the window lines at the end (0.1 [G] glass) say the figure once; was 2
 		{able {visible 0}{window}}
 	}
+	; 2026-12-03 armour split ("give accurate numbers where possible and ask about unknowns"): Gates of Hell figures for this vehicle or its family, owner item 86.6
+	{armor {setting "body" {thickness 2}}}	; 2026-12-03 armour split ("give accurate numbers where possible and ask about unknowns"): area body 4 -> 2 mm, [G] Gates of Hell properties/car.ext:198 car_thickness body(2.0), read by germany/car/blitz3_6_engineering (cab is part of its body) (real mm 1:1); was 4 (properties/car.ext 0zzq)
+	{armor {setting "cabin" {thickness 2}}}	; 2026-12-03 armour split ("give accurate numbers where possible and ask about unknowns"): area cabin 1.5 -> 2 mm, [G] Gates of Hell properties/car.ext:198 body(2.0): the cab is body in germany/car/blitz3_6_engineering (real mm 1:1); was 1.5 (properties/car.ext 0zzq)
+	{armor {setting "engine" {thickness 1.5}}}	; 2026-12-03 armour split ("give accurate numbers where possible and ask about unknowns"): area engine 6 -> 1.5 mm, [G] Gates of Hell properties/car.ext:198 car_thickness engine(1.5), germany/car/blitz3_6_engineering (real mm 1:1); was 6 (properties/car.ext 0zzq)
+	{armor {setting "wheel" {thickness 0.5}}}	; 2026-12-03 armour split ("give accurate numbers where possible and ask about unknowns"): area wheel 2 -> 0.5 mm, [G] Gates of Hell properties/vehicle.ext:546-548 wheel macro thickness 0.5 (real mm 1:1); was 2 (properties/car.ext 0zzq)
+	{volume "fuel" {thickness 2}}	; 2026-12-03 armour split ("give accurate numbers where possible and ask about unknowns"): volume fuel -> 2 mm, [G] Gates of Hell properties/vehicle.ext:440-444 internals (fuel) thickness 2; was 1 (own)
+	{volume "window1" {thickness 0.1}}	; 2026-12-03 armour split ("give accurate numbers where possible and ask about unknowns"): volume window1 -> 0.1 mm, [G] Gates of Hell properties/vehicle.ext:502-504 glass macro thickness 0.1; was 2 (own)
+	{volume "window2" {thickness 0.1}}	; 2026-12-03 armour split ("give accurate numbers where possible and ask about unknowns"): volume window2 -> 0.1 mm, [G] Gates of Hell properties/vehicle.ext:502-504 glass macro thickness 0.1; was 2 (own)
+	{volume "window3" {thickness 0.1}}	; 2026-12-03 armour split ("give accurate numbers where possible and ask about unknowns"): volume window3 -> 0.1 mm, [G] Gates of Hell properties/vehicle.ext:502-504 glass macro thickness 0.1; was 2 (own)
+	{volume "window4" {thickness 0.1}}	; 2026-12-03 armour split ("give accurate numbers where possible and ask about unknowns"): volume window4 -> 0.1 mm, [G] Gates of Hell properties/vehicle.ext:502-504 glass macro thickness 0.1; was 2 (own)
+	{volume "window5" {thickness 0.1}}	; 2026-12-03 armour split ("give accurate numbers where possible and ask about unknowns"): volume window5 -> 0.1 mm, [G] Gates of Hell properties/vehicle.ext:502-504 glass macro thickness 0.1; was 2 (own)
+	{volume "inventory" {thickness 1}}	; 2026-12-03 armour split ("Inventory box should be thickness of whatever it would contain that is explosive. In this case crates of tnt and ammo"): inventory box 8 -> 1 mm, the wooden ammunition crate figure of this mod: entity/-vehicle/ammo_box/ammo_box_ger_inf.def:12 body1 thickness 1 and properties/box.ext:6 (small ammo boxes); was 8 (own)
 }

@@ -16,11 +16,28 @@
 
 
 	{volume "engine"
-		{thickness 15}
+		{thickness 15	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine compartment, [G] Gates of Hell t60.ext:37; base; was 15
+			{front	10}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine deck (front slot faces up), [G] Gates of Hell t60.ext:36; was own 15, read 20 (area engine)
+			{rear	15}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine compartment, [G] Gates of Hell t60.ext:37; was own 15, read 10 (area engine)
+			{left	15}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): rear plate (left slot faces back), [G] Gates of Hell t60.ext:37; was own 15, read 10 (area engine)
+			{right	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face (joint inside the hull), 0.1; was own 15, read 10 (area engine)
+			{top	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face (joint inside the hull), 0.1; was own 15, read 10 (area engine)
+			{bottom	15}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine compartment, [G] Gates of Hell t60.ext:37; was own 15, read 10 (area engine)
+		}
 	}
-	("armor_light" turret(15 10) body(20 10 10 10))
+	("armor_light" turret(15 10) body(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): sides 0, own plates read (eGameEntityArmor.cpp:135); was body(20 10 10 10)
+	{volume "body"	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): own plates for every slot (the class macro sides are 0)
+		{thickness 15	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): hull side, [G] Gates of Hell t60.ext:17; base
+			{front	20}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): driver plate 20 ([G] Gates of Hell t60.ext:26) and glacis 15 (:17) share the front slot; kept 20 (value read before); was read 20 (area body)
+			{rear	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face (joint inside the hull), 0.1; was read 10 (area body)
+			{left	15}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): hull side, [G] Gates of Hell t60.ext:17; was read 10 (area body)
+			{right	15}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): hull side, [G] Gates of Hell t60.ext:17; was read 10 (area body)
+			{top	13}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): hull roof (slot also holds the joint under the engine deck), [G] Gates of Hell t60.ext:19; was read 10 (area body)
+			{bottom	10}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): belly (slot also holds the lower nose 20 and lower rear), [G] Gates of Hell t60.ext:21; was read 10 (area body)
+		}
+	}
 	("armor_mantlet" t(20))
-	("armor_engine" t(20 10 10 10))
+	("armor_engine" t(0))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine area 0, own plates read (the engine volume is the outer rear hull here), [G] Gates of Hell t60.ext:33-38; was t(20 10 10 10)
 
 	("shield" args 15)
 

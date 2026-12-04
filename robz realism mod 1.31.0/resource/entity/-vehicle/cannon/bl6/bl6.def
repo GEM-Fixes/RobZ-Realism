@@ -2,7 +2,40 @@
 {game_entity
 	(include "/properties/cannon.ext")
 	{props "vehicle" "cannon" "wheeled" "round_sandbag2" "vision_cannon_maximum" "muzzle_maximum_nodust" "gun_mode_change_art"}
-	("armor_heavy")
+	; 2026-11-30 owner: "Then keep working on the armor updates", armour split, "Assume goh is right": ("armor_heavy") written out as its armor_cannon areas, thickness per real part, thresholds and
+	; durability as the macro gave them (tur 7 thr 7 dur 20); old line: ("armor_heavy")
+	{armor
+		{setting "turret"
+			{thickness 7}	; 2026-12-03 owner: "use actual" (item 85.1): top carriage stays 7, no real figure (2026-11-30 had set the Gates of Hell class figure, cannon_thickness)
+			{threshold  {blast {value 7}}}
+			{durability {blast {value 20}}}
+			{volumes "turret*"}
+		}
+		{setting "gun"
+			{thickness 30}	; 2026-11-30 owner: "Then keep working on the armor updates", armour split, "Assume goh is right": barrel and cradle 30 ("gun" thickness) [G] goh 152mm_bl_6.def armor_heavy_cannon; was 7 (armor_heavy)
+			{threshold  {blast {value (* 0.8 7)}}}
+			{durability {blast {value (* 0.8 20)}}}
+			{volumes "gun*"}
+		}
+		{setting "shield"
+			{thickness 10}	; as the class macro gave it (no goh shield figure for this gun or no shield volume)
+			{durability
+				{blast {value (* 7 3)}}
+				{pierce {value 999}}
+			}
+			{volumes "shield*"}
+		}
+		{setting "wheel"
+			{thickness 14}	; as the class macro gave it (goh gives this gun no wheel figure)
+			{volumes "wheel*"}
+		}
+		{setting "body"
+			{thickness 10}	; 2026-12-03 owner: "use actual" (item 85.1): carriage and trails stay 10, no real figure (2026-11-30 had set the Gates of Hell class figure, cannon_thickness)
+			{threshold  {blast {value 7}}}
+			{durability {blast {value 20}}}
+			{volumes "body*"}
+		}
+	}
 
 	; --- Godny hitbox armor (ported from GodnyMod: bl6.def) ---
 	("vol_body_part_lower" name(body))

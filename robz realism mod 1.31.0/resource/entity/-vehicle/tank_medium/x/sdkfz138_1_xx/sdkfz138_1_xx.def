@@ -1,0 +1,129 @@
+; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then").
+; Copied from the base game (same virtual path) on 2026-12-03 so that this mod copy overrides the base wreck def.
+; Why: after the armour split the living sdkfz138_1 reads its plate figures on its own volumes and its class area
+; sides are 0, so the base wreck (no own thickness lines) read 0 or low there after death. The volumes below
+; take the figures the living def reads now (wave22 wrecks3). Only this .def is copied; model files stay in the base game.
+{game_entity
+	{Extension "sdkfz138_1_xx.mdl"}
+	{Volume "body1"
+		;{thickness 15	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): wreck takes what the living sdkfz138_1 reads now (geometry differs, mapped by face direction [I]); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			;{top 8}	; was 0
+			;{rear 6}	; was 0
+			;{bottom 8}	; was 0
+		;}
+		{thickness 8	; 2026-12-03 (owner: "Copy them"): wreck volume = the living sdkfz138_1 volume (same shape), takes what the living reads now; was 15/8/15/15/6/8 (front/top/left/right/rear/bottom)
+			{front 15}	; was 15
+			{left 15}	; was 15
+			{right 10}	; was 15
+			{rear 6}	; was 6
+		}
+	}
+	{Volume "body2"
+		;{thickness 0	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): wreck takes what the living sdkfz138_1 reads now (geometry differs, slots agree; front kept: living 0.1 is an inner face there but this wreck face is outer (28 pct covered); top kept: living 0.1 is an inner face there but this wreck face is outer (0 pct covered); rear kept: living 0.1 is an inner face there but this wreck face is outer (0 pct covered)); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			;{left 15}	; was 0
+			;{right 15}	; was 0
+			;{bottom 8}	; was 0
+		;}
+		{thickness 0.1	; 2026-12-03 (owner: "Copy them"): wreck volume = the living sdkfz138_1 volume (same shape), takes what the living reads now; was 0/0/15/15/0/8 (front/top/left/right/rear/bottom)
+			{left 15}	; was 15
+			{right 15}	; was 15
+			{bottom 8}	; was 8
+		}
+	}
+	{Volume "body3"
+		;{thickness 8	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): wreck takes what the living sdkfz138_1 reads now (geometry differs, mapped by face direction [I]; left 0.1 inner on the wreck model too, 100 pct covered by body1+body2; right 0.1 inner on the wreck model too, 100 pct covered by body1); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			;{left 0.1}	; was 0
+			;{right 0.1}	; was 0
+			;{rear 15}	; was 0
+			;{bottom 15}	; was 0
+		;}
+		{thickness 8	; 2026-12-03 (owner: "Copy them"): wreck volume = the living sdkfz138_1 volume (same shape), takes what the living reads now; was 8/8/0.1/0.1/15/15 (front/top/left/right/rear/bottom)
+			{front 6}	; was 8
+			{left 15}	; was 0.1
+			{right 0.1}	; was 0.1
+			{rear 0.1}	; was 15
+		}
+	}
+	{Volume "body4"
+		;{thickness 15	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): wreck takes what the living sdkfz138_1 reads now (geometry differs, mapped by face direction [I]; front kept: living 0.1 is an inner face there but this wreck face is outer (0 pct covered)); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			;{front 0}	; was 0
+			;{top 8}	; was 0
+			;{right 6}	; was 0
+		;}
+		{thickness 15	; 2026-12-03 (owner: "Copy them"): wreck volume = the living sdkfz138_1 volume (same shape), takes what the living reads now; was 0/8/15/6/15/15 (front/top/left/right/rear/bottom)
+			{front 6}	; was 0
+			{top 0.1}	; was 8
+			{rear 10}	; was 15
+			{bottom 8}	; was 15
+		}
+	}
+	{Volume "engine"
+	}
+	{Volume "gun"
+	}
+	{Volume "inventory"
+		{thickness 5	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): wreck takes what the living sdkfz138_1 reads now (geometry differs, slots agree; top 0.1 inner on the wreck model too, 100 pct covered by body2; left 0.1 inner on the wreck model too, 100 pct covered by body1); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{top 0.1}	; was 0
+			{left 0.1}	; was 0
+		}
+	}
+	{Volume "sticky"
+	}
+	{volume "body5"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{tags "body"}	; living tags of the copied volume, was none
+		{thickness 15	; 2026-12-03 (owner: "Copy them"): wreck volume = the living sdkfz138_1 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{front 6}	; was 0
+			{top 0.1}	; was 0
+			{rear 10}	; was 0
+			{bottom 8}	; was 0
+		}
+	}
+	{volume "body6"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{tags "body"}	; living tags of the copied volume, was none
+		{thickness 10	; 2026-12-03 (owner: "Copy them"): wreck volume = the living sdkfz138_1 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{top 0.1}	; was 0
+			{bottom 0.1}	; was 0
+		}
+	}
+	{volume "body7"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{tags "body"}	; living tags of the copied volume, was none
+		{thickness 15	; 2026-12-03 (owner: "Copy them"): wreck volume = the living sdkfz138_1 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{top 8}	; was 0
+			{rear 0.1}	; was 0
+			{bottom 0.1}	; was 0
+		}
+	}
+	{volume "inbody"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living sdkfz138_1 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "inbody1"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{tags "inbody"}	; living tags of the copied volume, was none
+		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living sdkfz138_1 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "inventory1"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{tags "explosive"}	; living tags of the copied volume, was none
+		{thickness 5	; 2026-12-03 (owner: "Copy them"): wreck volume = the living sdkfz138_1 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{top 0.1}	; was 0
+			{left 0.1}	; was 0
+		}
+	}
+	{volume "inventory2"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{tags "explosive"}	; living tags of the copied volume, was none
+		{thickness 5	; 2026-12-03 (owner: "Copy them"): wreck volume = the living sdkfz138_1 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{top 0.1}	; was 0
+			{right 0.1}	; was 0
+		}
+	}
+	{volume "trackleft"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 20/20/20/20/20/20 before
+		{tags "mover track"}	; living tags of the copied volume, was none
+		{thickness 20	; 2026-12-03 (owner: "Copy them"): wreck volume = the living sdkfz138_1 volume (same shape), takes what the living reads now; was 20/20/20/20/20/20 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "trackright"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 20/20/20/20/20/20 before
+		{tags "mover track"}	; living tags of the copied volume, was none
+		{thickness 20	; 2026-12-03 (owner: "Copy them"): wreck volume = the living sdkfz138_1 volume (same shape), takes what the living reads now; was 20/20/20/20/20/20 (front/top/left/right/rear/bottom)
+		}
+	}
+}

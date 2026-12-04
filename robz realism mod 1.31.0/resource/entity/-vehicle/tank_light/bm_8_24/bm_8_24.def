@@ -14,41 +14,44 @@
 		{tags "body"}
 		{component "body"}
 		{thickness 15	;бока
-			{front	35}
-			{rear	25}
-			{top	15}
-			{bottom	10}	;дно и верхн€€ задн€€ деталь
+			{front	20}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): lower hull front, [G] Gates of Hell t60_bm8_24.ext:18; was own 35, read 35 (area body)
+			{rear	15}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): rear plate (engine2), [G] Gates of Hell t60_bm8_24.ext:63; was own 25, read 25 (area body)
+			{top	13}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): hull roof and engine deck, [G] Gates of Hell t60_bm8_24.ext:27; was own 15, read 15 (area body)
+			{bottom	10}	;дно и верхн€€ задн€€ деталь	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): belly and upper rear deck, [G] Gates of Hell t60_bm8_24.ext:21; own value now read; was own 10, read 15 (area body)
 			{right	15}	;гласис
 		}
 	}
 	{volume "body2"	;рубка водител€
 		{tags "body"}
 		{component "body"}
-		{thickness 15
-			{front	35}
+		{thickness 20	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): driver cab side, [G] Gates of Hell t60_bm8_24.ext:36; base; was 15
+			{top	13}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): driver cab roof, [G] Gates of Hell t60_bm8_24.ext:37; was own 15, read 15 (area body)
+			{front	20}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): driver front plate (body3), [G] Gates of Hell t60_bm8_24.ext:36; was own 35, read 35 (area body)
 			;	{top	15}
-			{bottom	0.1}	;стык body1 и body2
+			{bottom	0.1}	;стык body1 и body2	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): joint of body1 and body2, inner face; own value now read; was own 0.1, read 15 (area body)
 		}
 	}
 	{Volume "turret"
-		{thickness 20}
+		;{thickness 20}	; 2026-12-03 (owner: "get all the entities done"): leftover own line of "turret", hidden on every slot by the turret area (reads 20 10 20 20 20 10); commented out, read values unchanged
 	}
 	{Volume "gun"
-		{thickness 20}
+		;{thickness 20}	; 2026-12-03 (owner: "get all the entities done"): leftover own line of "gun", hidden on every slot by the gun area (reads 2.5 2.5 2.5 2.5 2.5 2.5); commented out, read values unchanged
 	}
 	{Volume "gun2"
 		{tags "gun"}
 		{component "gun"}
-		{thickness 20}
+		;{thickness 20}	; 2026-12-03 (owner: "get all the entities done"): leftover own line of "gun2", hidden on every slot by the gun area (reads 2.5 2.5 2.5 2.5 2.5 2.5); commented out, read values unchanged
 	}
 	("vol_body_hole_only" name(hole_bod))
 	{volume "engine"
-		{thickness 10}
+		;{thickness 10}	; 2026-12-03 (owner: "get all the entities done"): leftover own line of "engine", hidden on every slot by the engine area (reads 12 12 12 12 12 12); commented out, read values unchanged
 	}
 	; --- end Godny hitbox armor ---
-	("vol_body_part_lower" name(body3))
-	("vol_body_part_lower" name(body4))
-	("armor_light" turret(20 20 20 10) body(35 15 25 15))
+	;("vol_body_part_lower" name(body3))	; 2026-12-03 (owner: "get all the entities done"): dead line, the model (bm_8_24.mdl) has no volume "body3"; commented out, was active
+	;("vol_body_part_lower" name(body4))	; 2026-12-03 (owner: "get all the entities done"): dead line, the model (bm_8_24.mdl) has no volume "body4"; commented out, was active
+	("armor_light" turret(20 20 20 10) body(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): sides 0, own plates read (eGameEntityArmor.cpp:135); was body(35 15 25 15)
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): launcher rails 2.5, [G] Gates of Hell t60_bm8_24.ext:10 (gun 2.5); was 15 (class macro armor_light). Same-name settings merge, the later {thickness} wins
+	{armor {setting "gun" {thickness 2.5}}}
 
 	("crew_2_human_inside_left")
 

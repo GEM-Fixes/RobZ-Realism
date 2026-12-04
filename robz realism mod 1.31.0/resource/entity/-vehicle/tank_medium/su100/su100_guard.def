@@ -13,8 +13,11 @@
 		{tags "body"}
 		{component "body"}
 		{able {holed}}
-		{thickness 40
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): base gun housing behind the mantlet (rear mantlet) 75, [G] Gates of Hell su100.ext:75; read on front, left, top, bottom; was front 75, left 45, top 22, bottom 22 (own base 40)
+		{thickness 75
+			; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): rear inner wall, not a plate 0.1, method (exit face test); was 45 (own 0.1)
 			{rear	0.1}	;внутренн€€ стенка
+			; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): right inner wall, not a plate 0.1, method (exit face test); was 45 (own 0.1)
 			{right	0.1}	;внутренн€€ стенка
 		}
 	}
@@ -24,8 +27,10 @@
 		{thickness 45
 			{front	75}
 			;	{rear	45}
+			; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): top inner top under body2, not a plate 0.1, method (exit face test); was 22 (own 0.1)
 			{top	0.1}	;внутренн€€ стенка
-			{bottom	15}
+			; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): bottom belly 20, [G] Gates of Hell su100.ext:33; was 22 (own 15)
+			{bottom	20}
 		}
 	}
 	{volume "body2"	;рубка
@@ -35,35 +40,47 @@
 		{thickness 45
 			{front	75}
 			;	{rear	45}
+			; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): top casemate roof 20, [G] Gates of Hell su100.ext:41; was 22 (own 20)
 			{top	20}
+			; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): bottom inner floor of the casemate 20, [G] Gates of Hell su100.ext:41; was 22 (own 20)
 			{bottom	20}
+			; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): right inner wall, not a plate 0.1, method (exit face test); was 45 (own 0.1)
 			{right	0.1}	;внутренн€€ стенка
 		}
 	}
 	{volume "body3"	;моторное верх
 		{tags "body"}
 		{component "body"}
-		{thickness 40
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): base engine bay side 45, [G] Gates of Hell su100.ext:61; read on left, right; was left 45, right 45 (own base 40)
+		{thickness 45
+			; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): front inner bulkhead 10, [G] Gates of Hell su100.ext:61; was 75 (own 10)
 			{front	10}	;внутренн€€ стенка
 			{rear	45}
+			; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): top engine deck 20, [G] Gates of Hell su100.ext:61; was 22 (own 20)
 			{top	20}
+			; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): bottom inner floor of the engine bay 20, [G] Gates of Hell su100.ext:61; was 22 (own 20)
 			{bottom	20}
 		}
 	}
 	{volume "body4"	;люк мехвода
 		{tags "body"}
 		{component "body"}
-		{thickness 75
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): base driver hatch 68 (cast: nominal 75 mm x 0.9066 (0.7866 + 0.0016 x 75, capped at 1; owner 2026-11-29 "As recommended") = 68, owner: "Build the cast factor in but comment it"), [G] Gates of Hell su100.ext:49; read on front, left, right, top, bottom; was front 75, left 45, right 45, top 22, bottom 22 (own base 75)
+		{thickness 68
 			;	{front	75}
+			; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): rear inner wall, not a plate 0.1, method (exit face test); was 45 (own 0.1)
 			{rear	0.1}	;внутренн€€ стенка
 		}
 	}
 	{volume "body5"	;люк в крыше
 		{tags "body"}
 		{component "body"}
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): base commander cupola bulge 45, [G] Gates of Hell su100.ext:81; read on front, rear, left, right; was front 75, rear 45, left 45, right 45
 		{thickness 45
 			;	{front	45}
+			; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): top cupola top 20, [G] Gates of Hell su100.ext:81; was 22 (own 20)
 			{top	20}
+			; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): bottom inner wall, not a plate 0.1, method (exit face test); was 22 (own 0.1)
 			{bottom	0.1}	;внутренн€€ стенка
 		}
 	}
@@ -71,10 +88,11 @@
 	("vol_body_hole_only" name(hole_bod))
 	("vol_body_hole_only" name(hole_bod2))
 	{volume "mantlet"
-		{thickness 75
+		; 2026-12-03 (owner 2026-12-03: "get all the entities done, dont stop"): leftover own figure, hidden by the "mantlet" area (front 75 reads 68, top 75 reads 68, left 75 reads 68, right 75 reads 68, bottom 75 reads 68; eGameEntityArmor.cpp:135), now a comment; the figure read does not change
+		;	{thickness 75
 			;	{front	75}
-			{rear	15}	;орудие дает небольшую броню
-		}
+			;	{rear	15}	;орудие дает небольшую броню	2026-12-03 (owner 2026-12-03: "get all the entities done, dont stop"): leftover own figure, hidden by the "mantlet" area (rear 15 reads 68; eGameEntityArmor.cpp:135), now a comment; the figure read does not change
+		;	}
 	}
 	{volume "engine"
 		{thickness 10}
@@ -86,14 +104,18 @@
 	}
 	{volume "detail1"	;трак на морде
 		{component "detail1"}
-		{thickness 15
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): base nose spare track = Gates of Hell shield_track 20 x CastSteel 0.5, as t34_2 detail5 10, [G] Gates of Hell su100.ext:10; read on front, left, right, top, bottom; was front 15, left 15, right 15, top 15, bottom 15 (own base 15)
+		{thickness 10
 			{rear	0.1}	;внутренн€€ стенка
 		}
 	}
 	; --- end Godny hitbox armor ---
-	("armor_spa_light" armor(75 45 45 22))
-	("armor_engine"  t(110 45 45 20))
-	("armor_mantlet" t(75))
+	("armor_spa_light" armor(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): sides 0, own plates read (eGameEntityArmor.cpp:135); was armor(75 45 45 22)
+	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18b; "Assume goh is right"): engine box (inside the hull, every face covered): front is the bulkhead to the fighting compartment 10 [G] su100.ext:56, :63 (engine1 / engine2 front); sides 45 :55, rear 45 :55, deck 20 :64, belly 20 :57 unchanged; was t(110 45 45 20), front 110 = the mantlet figure
+	("armor_engine"  t(10 45 45 20))
+	("armor_mantlet" t(68))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet front mantlet 68 (cast: nominal 75 mm x 0.9066 (0.7866 + 0.0016 x 75, capped at 1; owner 2026-11-29 "As recommended") = 68, owner: "Build the cast factor in but comment it"), [G] Gates of Hell su100.ext:69; was 75
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"), layered mantlet (owner 2026-11-29: "move the mantlet to gun group , remove it from the spalling"): mantlet has a plate behind it (gun housing body 75 and casemate front 75; ray check E:/arsenal-tmp/wave6/mantlet/behind.js, 100 % of rays), so it is part of the gun; was counted as turret
+	{volume "mantlet" {tags "-turret mantlet_gun"}}
 	("rus_4x_sight")
 
 	("crew_4_human_extended")

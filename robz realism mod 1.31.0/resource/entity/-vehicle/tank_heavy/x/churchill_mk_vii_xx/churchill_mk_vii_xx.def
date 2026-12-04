@@ -1,0 +1,69 @@
+; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then").
+; Copied from the base game (same virtual path) on 2026-12-03 so that this mod copy overrides the base wreck def.
+; Why: after the armour split the living churchill_mk_vii reads its plate figures on its own volumes and its class area
+; sides are 0, so the base wreck (no own thickness lines) read 0 or low there after death. The volumes below
+; take the figures the living def reads now (wave22 wrecks3). Only this .def is copied; model files stay in the base game.
+{game_entity
+	{Extension "churchill_mk_vii_xx.mdl"}
+	{Volume "body2"
+		{thickness 19.05	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): wreck takes what the living churchill_mk_vii reads now (geometry differs, mapped by face direction [I]; rear kept: living 0.1 is an inner face there but this wreck face is outer (79 pct covered); bottom 0.1 inner on the wreck model too, 100 pct covered by body3); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{left 82.55}	; was 0
+			{right 82.55}	; was 0
+			{rear 0}	; was 0
+			{bottom 0.1}	; was 0
+		}
+	}
+	{Volume "body3"
+		{thickness 82.55	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): wreck takes what the living churchill_mk_vii reads now (geometry differs, mapped by face direction [I]; bottom kept: living 0.1 is an inner face there but this wreck face is outer (0 pct covered)); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{front 20}	; was 0
+			{top 15.88}	; was 0
+			{rear 50.8}	; was 0
+			{bottom 0}	; was 0
+		}
+	}
+	{Volume "body"
+		{thickness 57.15	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): wreck takes what the living churchill_mk_vii reads now (geometry differs, slots agree, living volume body1; top kept: living 0.1 is an inner face there but this wreck face is outer (36 pct covered)); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{front 139.7}	; was 0
+			{top 0}	; was 0
+			{rear 50.8}	; was 0
+			{bottom 19.05}	; was 0
+		}
+	}
+	{Volume "engine"
+		{thickness 20	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): wreck takes what the living churchill_mk_vii reads now (geometry differs, slots agree); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{front 10}	; was 0
+			{left 95}	; was 0
+			{right 95}	; was 0
+			{rear 51}	; was 0
+		}
+	}
+	{Volume "gun"
+	}
+	{Volume "mantlet"
+	}
+	{Volume "part1"
+	}
+	{Volume "part2"
+	}
+	{Volume "part3"
+	}
+	{Volume "part4"
+	}
+	{Volume "part5"
+	}
+	{Volume "part6"
+	}
+	{Volume "part7"
+	}
+	{Volume "trackleft"
+	}
+	{Volume "trackright"
+	}
+	{Volume "turret"
+		{thickness 89.4	; 2026-12-03 (owner: "Okay copy the x files over and adjust them as needed then"): wreck takes what the living churchill_mk_vii reads now (geometry differs, slots agree); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{front 152.4}	; was 0
+			{top 20}	; was 0
+			{bottom 21}	; was 0
+		}
+	}
+}

@@ -3,17 +3,18 @@
 	(include "/properties/building.inc")
 	{props "steel" "parts" "construction" "burning" "cornered"}
 	("armor_heavy" args 1.0)
+	("armor_use_volume_thickness")	; 2026-12-03 owner "get all the entities done": added: stakes were read by ray cast (0.1 m x steel 0.1 = about 10 mm); GoH barbed_fence_1 posts read volume thickness [G]
 	{Extension "trench_wire_01.mdl"}
 	{placer}
 	{extender "structure"
 		{place "basic" "trench_wire_01_a"}
 	}
-	("vol_body_visible" name(body01) mm(50))
-	("vol_body_visible" name(body02) mm(50))
-	("vol_body_visible" name(body03) mm(50))
-	("vol_body_visible" name(body04) mm(50))
-	("vol_body_visible" name(body05) mm(50))
-	("vol_body_visible" name(body06) mm(50))
-	("vol_body_visible" name(body07) mm(50))
-	("vol_body_visible" name(body08) mm(50))
+	("vol_body_visible" name(body01) mm(4))	; 2026-12-03 owner "get all the entities done": was mm(50) (not read under ray cast); GoH barbed_fence_1 posts 4 [G]
+	("vol_body_visible" name(body02) mm(4))	; 2026-12-03 owner "get all the entities done": was mm(50) (not read under ray cast); GoH barbed_fence_1 posts 4 [G]
+	("vol_body_visible" name(body03) mm(4))	; 2026-12-03 owner "get all the entities done": was mm(50) (not read under ray cast); GoH barbed_fence_1 posts 4 [G]
+	("vol_body_visible" name(body04) mm(4))	; 2026-12-03 owner "get all the entities done": was mm(50) (not read under ray cast); GoH barbed_fence_1 posts 4 [G]
+	("vol_body_visible" name(body05) mm(4))	; 2026-12-03 owner "get all the entities done": was mm(50) (not read under ray cast); GoH barbed_fence_1 posts 4 [G]
+	("vol_body_visible" name(body06) mm(4))	; 2026-12-03 owner "get all the entities done": was mm(50) (not read under ray cast); GoH barbed_fence_1 posts 4 [G]
+	("vol_body_visible" name(body07) mm(4))	; 2026-12-03 owner "get all the entities done": was mm(50) (not read under ray cast); GoH barbed_fence_1 posts 4 [G]
+	("vol_body_visible" name(body08) mm(4))	; 2026-12-03 owner "get all the entities done": was mm(50) (not read under ray cast); GoH barbed_fence_1 posts 4 [G]
 }

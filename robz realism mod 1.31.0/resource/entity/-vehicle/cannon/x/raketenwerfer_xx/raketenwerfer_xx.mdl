@@ -83,16 +83,18 @@
 		}
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living raketenwerfer.mdl volume "body2" replaces the wreck volume of that name
 {Volume "body2"
 	{Box 8.44078 18.1428 4.07486}
 	{Bone "body"}
 	{Matrix34
-		0.99998	0	0.00625274
+		0.999981	0	0.00625272
 		0	1	0
-		-0.00625271	0	0.999981
-		-0.298718	-0.0753008	-2.42764
+		-0.00625272	0	0.999981
+		-0.298718	-0.0753009	-2.42764
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living raketenwerfer.mdl volume "body" replaces the wreck volume of that name
 {Volume "body"
 	{Box 32.8101 3.7952 3}
 	{Bone "body"}
@@ -103,23 +105,47 @@
 		-12.7468	-0.191579	-0.931929
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living raketenwerfer.mdl volume "gun" replaces the wreck volume of that name
 {Volume "gun"
 	{Cylinder 1.26723 34}
 	{Bone "gun"}
 	{Matrix34
 		0	-1	0
-		0.00289749	0	0.999996
-		-0.999996	0	0.00289738
+		0.00289744	0	0.999996
+		-0.999996	0	0.00289744
 		14.418	0.0402752	-0.0234631
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living raketenwerfer.mdl volume "turret" replaces the wreck volume of that name
 {Volume "turret"
 	{Box 16.7007 12.6294 0.75}
 	{Bone "turret"}
 	{Matrix34
 		0	-1	0
-		0.00344276	0	0.999994
-		-0.999994	0	0.00344266
+		0.00344272	0	0.999994
+		-0.999994	0	0.00344272
 		5.54575	0.0993301	2.99163
 	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living raketenwerfer.mdl volume "wheelleft" added
+{Volume "wheelleft"
+    {Cylinder 10.75150 12.03320}
+    {Bone "wheell"}
+    {Matrix34
+        -1.0000 0.0000 0.0000
+        0.0000 1.0060 0.0000
+        0.0000 0.0000 -0.3273
+        0.0266 0.1099 3.1206
+    }
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living raketenwerfer.mdl volume "wheelright" added
+{Volume "wheelright"
+    {Cylinder 10.75150 12.03320}
+    {Bone "wheelr"}
+    {Matrix34
+        -1.0093 0.0000 0.0000
+        0.0000 1.0269 0.0000
+        0.0000 0.0000 -0.3437
+        -0.0434 -0.1402 -3.2498
+    }
 }

@@ -5,6 +5,8 @@
 	{targetSelector "cannon_rocket"}
 
 	("armor_light")
+	{armor {setting "gun" {thickness 6}}}	; 2026-12-03 armour split ("Then keep working on the armor updates"; 85.1 "use actual"): gun 6 [G] 210mm_nebelwerfer42.def:14 tubes (300mm same), was 7
+	{armor {setting "wheel" {thickness 0.5}}}	; 2026-12-03 armour split ("Then keep working on the armor updates"; 85.1 "use actual"): wheel 0.5 [G] 210mm_nebelwerfer42.def:11-12 pneumatic wheel, was 10
 
 	; --- Godny hitbox armor (ported from GodnyMod: nebelwerfer42.def) ---
 	("vol_body_part_lower" name(body1))

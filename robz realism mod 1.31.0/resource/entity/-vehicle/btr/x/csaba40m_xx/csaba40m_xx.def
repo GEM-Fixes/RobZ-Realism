@@ -1,6 +1,9 @@
 {game_entity
 	{Extension "csaba40m_xx.mdl"}
 	{Volume "body"
+		{thickness 7	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living csaba40m figures (geometry differs, slots agree); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{front 13}	; was 0
+		}
 	}
 	{Volume "part1"
 	}
@@ -11,5 +14,8 @@
 	{Volume "part4"
 	}
 	{Volume "turret"
+		{thickness 10	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living csaba40m figures (geometry differs, slots agree); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{front 13}	; was 0
+		}
 	}
 }

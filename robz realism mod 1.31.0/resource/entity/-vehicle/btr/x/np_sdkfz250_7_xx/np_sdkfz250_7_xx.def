@@ -1,14 +1,26 @@
 {game_entity
 	{Extension "sdkfz250_7_xx.mdl"}
 	{Volume "body"
+		{thickness 8	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living np_sdkfz250_7 figures (geometry differs, slots agree); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{front 10}	; was 0
+			{top 0.1}	; was 0
+		}
 	}
 	{Volume "engine"
+		{thickness 8	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living np_sdkfz250_7 figures (geometry differs, slots agree); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{front 14.5}	; was 0
+			{top 6}	; was 0
+		}
 	}
 	{Volume "part1"
 	}
 	{Volume "trackleft"
+		{thickness 20	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living np_sdkfz250_7 figures (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
 	}
 	{Volume "trackright"
+		{thickness 20	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living np_sdkfz250_7 figures (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
 	}
 	{Volume "wheelleft1"
 	}

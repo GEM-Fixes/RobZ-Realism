@@ -1,0 +1,192 @@
+;Exported by: sergienko
+;Date:        Mon Jul 31 18:17:03 2006
+;File:        D:\-projets1_5\3dwork\anima\vehicle\M114\m114_xx.max
+{Skeleton
+	{bone revolute "basis"
+		{Orientation
+			1	0	0
+			0	-1	0
+			0	0	1
+		}
+		{bone "body"
+			{parameters "ID=body;"}
+			{Position 0.161062	-0.0236884	10.2887}
+			{VolumeView "body.ply"}
+			{bone "part2"
+				{parameters "ID=body;"}
+				{Position -38.0702	-32.6034	-6.08516}
+				{VolumeView "part2.ply"}
+			}
+			{bone "part1"
+				{Position -38.0702	32.6508	-6.08516}
+				{VolumeView "part1.ply"}
+			}
+			{bone revolute "turret"
+				{parameters "ID=turret;"}
+				{Position -0.174065	0.0171741	3.89218}
+				{VolumeView "turret.ply"}
+				{bone revolute "gun_rot"
+					{parameters "ID=gun;"}
+					{Matrix34
+						0.946347	0	0.323152
+						-0.323152	0	0.946347
+						0	-1	0
+						-13.5833	-0.0171707	14.0263
+					}
+					{VolumeView "gun_rot.ply"}
+					{bone "gun"
+						{parameters "ID=gun;"}
+						{Matrix34
+							1	0	0
+							0	0	-1
+							0	1	0
+							26.803	1.97027	-0.0297353
+						}
+						{VolumeView "gun.ply"}
+					}
+				}
+				{bone "shield_left"
+					{parameters "ID=shield_left;"}
+					{Position 1.76092	11.0334	10.643}
+				}
+				{bone "shield_right"
+					{parameters "ID=shield_left;"}
+					{Position 3.45242	-11.0678	10.643}
+				}
+			}
+			{bone revolute "wheell"
+				{parameters "ID=wheelleft;"}
+				{Matrix34
+					1	0	0
+					0	0	-1
+					0	1	0
+					-0.106728	19.7441	0.26729
+				}
+				{VolumeView "wheell.ply"}
+			}
+			{bone revolute "wheelr"
+				{parameters "ID=wheelright;"}
+				{Matrix34
+					1	0	0
+					0	0	-1
+					0	1	0
+					-0.106725	-19.7441	0.26729
+				}
+				{VolumeView "wheelr.ply"}
+			}
+			{bone "part3"
+				{parameters "ID=body;"}
+				{Position 1.58685	11.0506	14.5351}
+				{VolumeView "part3.ply"}
+			}
+			{bone "part4"
+				{parameters "ID=body;"}
+				{Position 3.27836	-11.0506	14.5352}
+				{VolumeView "part4.ply"}
+			}
+		}
+	}
+}
+{Volume "gun_rot"
+	{Box 37.0886 10.058 6.35007}
+	{Bone "gun_rot"}
+	{Position 17.525	1.30633	-0.0568526}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m114.mdl volume "gun" replaces the wreck volume of that name
+{Volume "gun"
+	{Cylinder 2.31901 75.4639}
+	{Bone "gun_rot"}
+	{Matrix34
+		0	0	-1
+		0	1	0
+		1	0	0
+		27.1649	1.32691	-0.0479008
+	}
+}
+{Volume "part1"
+	{Box 72.1561 5.32686 6.57531}
+	{Bone "part1"}
+	{Matrix34
+		0.817352	-0.570271	0.0820134
+		0.572199	0.820115	0
+		-0.0672604	0.046928	0.996631
+		-0.431325	-0.178523	3.05735
+	}
+}
+{Volume "part2"
+	{Box 72.1561 6.39223 6.19423}
+	{Bone "part2"}
+	{Matrix34
+		0.817227	0.569428	0.0888357
+		-0.571689	0.820471	0
+		-0.0728871	-0.0507864	0.996046
+		-0.331804	0.363522	3.07484
+	}
+}
+{Volume "part3"
+	{Box 3.20384 16.3499 20.1492}
+	{Bone "part3"}
+	{Position 1.51482	0	0}
+}
+{Volume "part4"
+	{Box 2.94906 16.3499 20.1492}
+	{Bone "part4"}
+	{Position 0	0	0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m114.mdl volume "turret" replaces the wreck volume of that name
+{Volume "turret"
+	{Box 19.2274 14.3336 7.29954}
+	{Bone "turret"}
+	{Matrix34
+		0.642788	0	-0.766044
+		0	1	0
+		0.766044	0	0.642788
+		-7.76401	0.946307	7.51741
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m114.mdl volume "wheelleft" replaces the wreck volume of that name
+{Volume "wheelleft"
+	{Cylinder 10.509 7.10478}
+	{Bone "wheell"}
+	{Matrix34
+		1	0	0
+		0	-1	0
+		0	0	-1
+		0	0	-0.0940626
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m114.mdl volume "wheelright" replaces the wreck volume of that name
+{Volume "wheelright"
+	{Cylinder 10.509 7.10478}
+	{Bone "wheelr"}
+	{Matrix34
+		1	0	0
+		0	-1	0
+		0	0	-1
+		0	0	0.1089
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m114.mdl volume "body" added
+{Volume "body"
+	{Box 14.7903 29.4931 7.60369}
+	{Bone "body"}
+	{Position -0.292508	0.963481	-0.258801}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m114.mdl volume "shield_left" added
+{Volume "shield_left"
+	{Box 1.86358 16.0442 21.3542}
+	{Bone "shield_left"}
+	{Position 1.12668	2.9401	-0.402979}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m114.mdl volume "shield_right" added
+{Volume "shield_right"
+	{Box 1.86358 16.0442 21.3542}
+	{Bone "shield_right"}
+	{Position -0.392602	-2.99734	-0.402983}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living m114.mdl volume "turret_repair" added
+{Volume "turret_repair"
+	{Box 12.0 28.0 18.0}
+	{Bone "turret"}
+	{Position -6.0	0.0	7.0}
+}

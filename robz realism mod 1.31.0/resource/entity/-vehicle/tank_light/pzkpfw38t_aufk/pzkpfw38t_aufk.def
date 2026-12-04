@@ -15,11 +15,16 @@
 	;   Hell marder3m.ext:31-74): owner to decide. Turret (Haengelafette 38, as the Sd.Kfz. 234/1): front 30, sides, rear 8,
 	;   Gates of Hell sdkfz234_1.ext:60-63, kept; its open roof has a mesh screen, read 8 as Gates of Hell turret1 base 8.
 	;   was body(50 30 30 15)
+	; 2026-12-03 (owner: "put the aufk back to its old armor values"): the Ausf M hull figures of the same day
+	;   (front 15, sides 15, glacis 10, engine t(6 15 6 8)) were taken out again; this vehicle is not on the M hull.
+	; 2026-12-03 (owner: "You can adjust it just use that heavier armored model as a reference"): the hull reference stays the
+	;   Gates of Hell 38(t) Ausf G (pz38t_g.ext, front 50, sides 15 + 15); every hull figure below already follows it, none changed.
 	("armor_light" turret(30 8 8 8) body(50 0 0 0))
 	; 2026-11-29 (owner: "40.1 approved", armour split; "Assume goh is right"): engine compartment, front (inner bulkhead) 8, sides 15,
 	;   rear 15, deck 10 (also the floor under it), pz38t_g.ext:44-56 (engine1, engine2), as on pzkpfw38t_b (T-24);
 	;   was 12 on every side (armor_light en(12)); only the thickness of the same-named setting is replaced
 	("armor_engine" t(8 15 15 10))
+	{volume "mantlet"	{thickness 30}}	; 2026-12-03 (owner: "get all the entities done"): mantlet = mount of the 2 cm gun in the Haengelafette 38 turret front, 30 = [G] Gates of Hell sdkfz234_1.ext:60 turret1 front 30 (same turret, no separate mantlet there); was 0, no figure
 
 	{volume "body1"
 		{tags "body"}
@@ -48,9 +53,9 @@
 		}
 	}
 	{volume "engine"
-		{thickness 30
-			{top	15}
-		}
+		;{thickness 30	; 2026-12-03 (owner: "get all the entities done"): leftover own line of "engine", hidden on every slot by the engine area (reads 8 10 15 15 15 10); commented out, read values unchanged
+			;{top	15}
+		;}
 	}
 	{volume "turret"
 		{component "turret"}
@@ -60,7 +65,7 @@
 		}
 	}
 	{Volume "Gun"
-		{thickness 10}
+		;{thickness 10}	; 2026-12-03 (owner: "get all the entities done"): leftover own line of "gun", hidden on every slot by the gun area (reads 15 15 15 15 15 15); commented out, read values unchanged
 	}
 	{component "Gun"
 		{RepairTime 20}

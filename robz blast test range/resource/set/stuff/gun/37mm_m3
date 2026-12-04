@@ -19,11 +19,12 @@
 	}
 	{parameters "canister"	; US Canister M2, 37 mm (122 steel balls), design C: the shell is a real bullet, its tail spawns the ring carrier (canister build 2026-11-29)
 		("scale_canister" real_m(200))	; range 78.3 m = 45 + 200 / 6 (range_scale group canister; real effective range 200 m) 2026-11-29
-		{speed 762}	; ball v0 762 m/s (study 9.1) [I] 2026-11-29
-		{healthDamage 500}	; the man the shell itself strikes dies 2026-11-29
+		{speed 5}	; TEST canister_v9 2026-11-30 (owner: "hard stop them at 1.5x range."): the shell crawls. The carriers are born where the shell is when its tail first runs; in the game that was up to 165 m out with the shell at 150 m/s, so the pattern, made to end at 1.5 x range, ended far past it. At 5 m/s the same wait puts them at most about 5 m out. Was 150 | TEST canister_v2 2026-11-30 (owner: "a bit inconsistent even into a group and long range. Also needs to keep going passed max range"): the carriers start where the shell is on the first step of its tail, up to one step of shell flight past the muzzle (38 m at 762 m/s in multiplayer, 7.5 m at 150) [I]. Was 762 (ball v0, study 9.1)
+		{gravity 0.001667}	; TEST canister_v9 2026-11-30 (owner: "hard stop them at 1.5x range."): 1.5 x (5 / 150) squared, the same flight line at the lower speed. Was 1.5 from the range macro of the gun
+		{healthDamage 0}	; canister_v2 2026-11-30 (owner: "The actual bullet should not be killing stuff"): the shell itself harms nobody, the rings do all the killing. Was 500 (the man the shell itself strikes dies 2026-11-29)
 		{projectileDamage 4}	; pierce at the muzzle, mm (study 9.3) 2026-11-29
 		{projectileDamageTable {0 4} {20 2} {39 1}}	; study 9.3 real 0 / 50 / 100 m x k 0.3917 (game m per real m) 2026-11-29
-		{bullet_view "howitzer_shell" {tail "canister_tail_37" "basis"}}	; the tail fx emits canister_carrier_37 2026-11-29
+		{bullet_view "canister_shot" {tail "canister_tail_37" "root"}}	; TEST canister_v2 2026-11-30 (owner: "the fx of the shell is there for caniser, which it needs to not be, the actual skeleton of the dummy canister boxes need to look like a giant array of bullets"): the flying shell has no model (entity canister_shot); was howitzer_shell |	; the tail fx emits canister_carrier_37 2026-11-29 | 2026-11-30 (owner: "the zones are not working"): tail bone "root", was "basis". The shell model has no bone basis, so the engine left the tail off and no carrier was made (eEntityAPI.cpp:177-180)
 	}
 	{parameters "g1test"	; TEST ONLY: G1 canister, as the canister block without the carrier tail (2026-11-29)
 		("scale_canister" real_m(200))
@@ -39,7 +40,7 @@
 		{gravity 1}
 		{healthDamage 0}	; the shell itself should harm nobody (the dud round checks it) [I]
 		{projectileDamage 0}
-		{bullet_view "howitzer_shell" {tail "robz_test_tail_air" "basis"}}
+		{bullet_view "howitzer_shell" {tail "robz_test_tail_air" "root"}}	; 2026-11-30 (owner: "the zones are not working"): tail bone "root", was "basis". The shell model has no bone basis, so the engine left the tail off and no carrier was made (eEntityAPI.cpp:177-180)
 	}
 	{parameters "robz_test_trace"	; TEST ONLY T2 flat trace-back (owner 30.3 "build the test set", 2026-11-29)
 		{range 160 160}
@@ -47,7 +48,7 @@
 		{gravity 1}
 		{healthDamage 0}	; the shell itself should harm nobody (the dud round checks it) [I]
 		{projectileDamage 0}
-		{bullet_view "howitzer_shell" {tail "robz_test_tail_trace" "basis"}}
+		{bullet_view "howitzer_shell" {tail "robz_test_tail_trace" "root"}}	; 2026-11-30 (owner: "the zones are not working"): tail bone "root", was "basis". The shell model has no bone basis, so the engine left the tail off and no carrier was made (eEntityAPI.cpp:177-180)
 	}
 	{parameters "robz_test_steep"	; TEST ONLY T2 plunging trace-back (owner 30.3 "build the test set", 2026-11-29)
 		{range 40 40}
@@ -55,7 +56,7 @@
 		{gravity 9}
 		{healthDamage 0}	; the shell itself should harm nobody (the dud round checks it) [I]
 		{projectileDamage 0}
-		{bullet_view "howitzer_shell" {tail "robz_test_tail_steep" "basis"}}
+		{bullet_view "howitzer_shell" {tail "robz_test_tail_steep" "root"}}	; 2026-11-30 (owner: "the zones are not working"): tail bone "root", was "basis". The shell model has no bone basis, so the engine left the tail off and no carrier was made (eEntityAPI.cpp:177-180)
 	}
 	{parameters "robz_test_dud"	; TEST ONLY control, no tail (owner 30.3 "build the test set", 2026-11-29)
 		{range 160 160}
@@ -71,7 +72,7 @@
 		{healthDamage 500}
 		{projectileDamage 4}
 		{projectileDamageTable {0 4} {20 2} {39 1}}
-		{bullet_view "howitzer_shell" {tail "canister_grid_37" "basis"}}	; 5 cells, gridgen.js
+		{bullet_view "howitzer_shell" {tail "canister_grid_37" "root"}}	; 5 cells, gridgen.js | 2026-11-30 (owner: "the zones are not working"): tail bone "root", was "basis". The shell model has no bone basis, so the engine left the tail off and no carrier was made (eEntityAPI.cpp:177-180)
 	}
 	("accuracy_low")
 }

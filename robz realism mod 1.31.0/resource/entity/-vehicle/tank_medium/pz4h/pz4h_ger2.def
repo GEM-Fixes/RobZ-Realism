@@ -39,7 +39,7 @@
 		{tags "body"}
 		{component "body"}
 		{thickness 20
-			{front	0.1}	;внутренняя стенка
+			;	{front	0.1}	;внутренняя стенка	2026-12-03 (owner 2026-12-03: "get all the entities done, dont stop"): leftover own figure, hidden by the "body" area (front 0.1 reads 80; eGameEntityArmor.cpp:135), now a comment; the figure read does not change
 			{rear	20}
 			; 2026-11-29 (owner: "split them", "Assume goh is right"): engine deck 10 (GoH engine2 top 10 :72; was 8, area 22 counted); engine compartment
 			;   side base 20 now counts (GoH engine2 base 20 :70; was area 30); bottom hidden join, kept 22; was 10
@@ -67,7 +67,8 @@
 	;   (no own value, no area) wherever its turret area side is 0; was own 30, front 50, top 10, bottom 10
 	;   front / left / right / rear still read the turret area (50 / 30 / 30 / 30): the area wins over the own slot
 	;   (eGameEntityArmor.cpp:135-137) and is picked by the name "turret*" (:477-487); a def cannot make them 0
-	{volume "turret_drive"	{thickness 0}}	; was 30, front 50, top 10, bottom 10; internal part, owner 2026-11-29: "0 for now store otherwise"
+	; 2026-12-03 (owner 2026-12-03: "get all the entities done, dont stop"): pz4h.mdl has no volume "turret_drive", so this line set nothing (armour tool: not in the model); now a comment, no figure changes; was a 1-line volume block
+	;	{volume "turret_drive"	{thickness 0}}	; was 30, front 50, top 10, bottom 10; internal part, owner 2026-11-29: "0 for now store otherwise"
 	{Volume "turret1"
 		{component "turret"}
 		{tags "turret"}
@@ -83,11 +84,11 @@
 	{volume "mantlet"
 		{thickness 50
 			;	{front	50}
-			{rear	15}	;орудие дает небольшую броню
+			;	{rear	15}	;орудие дает небольшую броню	2026-12-03 (owner 2026-12-03: "get all the entities done, dont stop"): leftover own figure, hidden by the "mantlet" area (rear 15 reads 50; eGameEntityArmor.cpp:135), now a comment; the figure read does not change
 		}
 	}
 	{volume "engine"
-		{thickness 10}
+		;	{thickness 10}	2026-12-03 (owner 2026-12-03: "get all the entities done, dont stop"): leftover own figure, hidden by the "engine" area (front 10 reads 30, top 10 reads 22, left 10 reads 30, right 10 reads 30, rear 10 reads 20, bottom 10 reads 22; eGameEntityArmor.cpp:135), now a comment; the figure read does not change
 	}
 	{volume "zip1"
 		; 2026-11-29 (owner: "if they have a hit box and or armor then they need to be in the split"): zip1 turret bin = Gates of Hell basket 5, [G] panzer4h.ext:97-98; was 6
@@ -107,14 +108,17 @@
 	;   "shield1" 20, "shield2" 20; two wheel cylinders in panzer4h.mdl, the file's note says "spare tracks 20mm"), plain
 	;   "shield" macro, no CastSteel, so 20 as it is; own name (no armour area), no "shield" tag (as detail7); was: no volume
 	{volume "detail4" {component "detail4"} {thickness 20}}
-	{volume "shieldl61"
+	; 2026-12-03 (owner 2026-12-03: "get all the entities done, dont stop"): the def named "shieldl61", which pz4h.mdl does not have (armour tool: not in the model); the model has
+	;   the part as "shieldl6", so the name is corrected; the "shieldl62" copy below is a comment; was {volume "shieldl61"}
+	{volume "shieldl6"
 		{tags "shield"}
 		{component "shieldl6"}
 	}
-	{volume "shieldl62"
-		{tags "shield"}
-		{component "shieldl6"}
-	}
+	; 2026-12-03 (owner 2026-12-03: "get all the entities done, dont stop"): pz4h.mdl has no volume "shieldl62", so this line set nothing (armour tool: not in the model); now a comment, no figure changes; was a 4-line volume block
+	;	{volume "shieldl62"
+		;	{tags "shield"}
+		;	{component "shieldl6"}
+	;	}
 	; --- end Godny hitbox armor ---
 	; 2026-11-29 (owner: "split them", "Assume goh is right"): armour split, Gates of Hell panzer4h.ext (real mm 1:1)
 	;   turret top and body side + top area values set to 0 so each volume's own slot counts

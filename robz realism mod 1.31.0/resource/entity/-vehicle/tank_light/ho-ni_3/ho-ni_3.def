@@ -6,7 +6,7 @@
 
 	{extender "enumerator"}
 
-	("armor_spa_light" armor(25 25 12 8))
+	("armor_spa_light" armor(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): sides 0, own plates read (eGameEntityArmor.cpp:135); was armor(25 25 12 8)
 	("armor_engine"  t(25 25 17 18))
 	("shield" args 10)
 
@@ -14,12 +14,13 @@
 	{Volume "body1"	;нижн€€ часть корпуса
 		{component "body"}
 		{tags "body"}
-		{thickness 25	;нижн€€ боковина 25мм
+		{thickness 25	;нижн€€ боковина 25мм	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): [I] lower hull side 20 (Type 97 Chi-Ha; Godny chi-ha57.def the same); base; was 25 | 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): [M] lower hull side 25, body1 base (MACE +japan/tank_medium/ho_ni_iii/ho_ni_iii.ext:23); base (sides and every slot without its own line); was 20
+			{front	20}	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): [I] hull front 25 (Type 97 Chi-Ha); was own 25, read 25 (area body) | 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): [M] lower hull front (nose) 20, body1 front (MACE +japan/tank_medium/ho_ni_iii/ho_ni_iii.ext:23); was 25
 			;	{front	25}
-			{rear	20}
-			{top	0.1}	;внутренн€€ стенка
-			{bottom	10}
-			{right	12}	;гласис
+			{rear	20}	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): [I] hull rear 20 (Type 97 Chi-Ha; Godny chi-ha57.def the same); own value now read; was own 20, read 12 (area body) | 2026-12-03 (owner: "get all the entities done"): [M] hull rear 20, engine rear (MACE +japan/tank_medium/ho_ni_iii/ho_ni_iii.ext:86); value unchanged, was 20 [I]
+			{top	0.1}	;внутренн€€ стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): inner face (joint inside the hull), 0.1; own value now read; was own 0.1, read 8 (area body)
+			{bottom	12}	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): [I] belly 8 (Type 97 Chi-Ha; Godny has 10); was own 10, read 8 (area body) | 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): [M] belly 12, body1 bottom (MACE +japan/tank_medium/ho_ni_iii/ho_ni_iii.ext:23); was 8
+			{right	25}	;гласис	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): [I] glacis (front deck), Godny figure (chi-ha57.def), lower than read before; own value now read; was own 12, read 25 (area body) | 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): [M] front deck (glacis) 25, body1 top (lower hull top = front deck, Gates of Hell layout) (MACE +japan/tank_medium/ho_ni_iii/ho_ni_iii.ext:23); was 12
 		}
 	}
 	{Volume "body2"	;верхн€€ лева€ часть корпуса
@@ -27,21 +28,21 @@
 		{tags "body"}
 		{thickness 25	;верхн€€ боковина 20мм
 			;	{front	25}
-			{rear	0.1}	;внутренн€€ стенка
-			{top	12}
-			{bottom	10}
-			{right	0.1}	;внутренн€€ стенка
+			{rear	0.1}	;внутренн€€ стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): inner face (joint inside the hull), 0.1; own value now read; was own 0.1, read 12 (area body)
+			{top	11}	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): unsourced, kept as read before; was own 12, read 8 (area body) | 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): [M] hull roof 11, body2..body7 top (MACE +japan/tank_medium/ho_ni_iii/ho_ni_iii.ext:30); was 8
+			{bottom	8}	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): unsourced, kept as read before; was own 10, read 8 (area body)
+			{right	0.1}	;внутренн€€ стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): inner face (joint inside the hull), 0.1; own value now read; was own 0.1, read 25 (area body)
 		}
 	}
 	{Volume "body3"	;верхн€€ права€ часть корпуса
 		{component "body"}
 		{tags "body"}
 		{thickness 25
-			{front	0.1}	;внутренн€€ стенка
-			{rear	0.1}	;внутренн€€ стенка
-			{top	12}
-			{bottom	10}
-			{right	0.1}	;внутренн€€ стенка
+			{front	0.1}	;внутренн€€ стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): inner face (joint inside the hull), 0.1; own value now read; was own 0.1, read 25 (area body)
+			{rear	0.1}	;внутренн€€ стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): inner face (joint inside the hull), 0.1; own value now read; was own 0.1, read 12 (area body)
+			{top	11}	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): unsourced, kept as read before; was own 12, read 8 (area body) | 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): [M] hull roof 11, body2..body7 top (MACE +japan/tank_medium/ho_ni_iii/ho_ni_iii.ext:30); was 8
+			{bottom	8}	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): unsourced, kept as read before; was own 10, read 8 (area body)
+			{right	0.1}	;внутренн€€ стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): inner face (joint inside the hull), 0.1; own value now read; was own 0.1, read 25 (area body)
 		}
 	}
 	{Volume "body4"	;мехвод
@@ -49,9 +50,9 @@
 		{tags "body"}
 		{thickness 25
 			;	{front	25}
-			{rear	0.1}	;внутренн€€ стенка
-			{top	12}
-			{bottom	10}
+			{rear	0.1}	;внутренн€€ стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): inner face (joint inside the hull), 0.1; own value now read; was own 0.1, read 12 (area body)
+			{top	11}	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): [I] hull roof 10 (Type 97 Chi-Ha; Godny has 12); was own 12, read 8 (area body) | 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): [M] hull roof 11, body2..body7 top (MACE +japan/tank_medium/ho_ni_iii/ho_ni_iii.ext:30); was 10
+			{bottom	8}	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): unsourced, kept as read before; was own 10, read 8 (area body)
 		}
 	}
 	{Volume "body5"	;рубка
@@ -59,30 +60,31 @@
 		{tags "body"}
 		{able {holed}}
 		{thickness 25
+			{rear	25}	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): unsourced, kept as read before; was own 25, read 12 (area body) | 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): [M] casemate rear 25, body14 base (rear by the base) (MACE +japan/tank_medium/ho_ni_iii/ho_ni_iii.ext:79); was 12
 			;	{front	25}
 			;	{rear	25}
-			{top	12}
-			{bottom	10}
+			{top	12}	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): unsourced, kept as read before; was own 12, read 8 (area body) | 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): [M] casemate roof 12, body14 top (shield_roof1/2 12 the same, :126-129) (MACE +japan/tank_medium/ho_ni_iii/ho_ni_iii.ext:79); was 8
+			{bottom	10}	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): unsourced, kept as read before; was own 10, read 8 (area body) | 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): [M] casemate floor 10, body14 bottom (MACE +japan/tank_medium/ho_ni_iii/ho_ni_iii.ext:79); was 8
 		}
 	}
 	{Volume "body6"	;моторное верхнее передн€€ часть
 		{component "body"}
 		{tags "body"}
 		{thickness 25	;верхн€€ боковина 25мм
-			{front	10}	;стенка моторного
-			{rear	20}
-			{top	12}
-			{bottom	10}
+			{front	10}	;стенка моторного	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): [I] engine wall, Godny figure (chi-ha57.def), lower than read before; own value now read; was own 10, read 25 (area body)
+			{rear	20}	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): [I] hull rear 20 (Type 97 Chi-Ha; Godny chi-ha57.def the same); own value now read; was own 20, read 12 (area body) | 2026-12-03 (owner: "get all the entities done"): [M] hull rear 20, engine rear (MACE +japan/tank_medium/ho_ni_iii/ho_ni_iii.ext:86); value unchanged, was 20 [I]
+			{top	11}	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): [I] hull roof 10 (Type 97 Chi-Ha; Godny has 12); was own 12, read 8 (area body) | 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): [M] engine deck 11, engine top (MACE +japan/tank_medium/ho_ni_iii/ho_ni_iii.ext:86); was 10
+			{bottom	8}	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): unsourced, kept as read before; was own 10, read 8 (area body)
 		}
 	}
 	{Volume "body7"	;моторное верхнее задн€€ часть
 		{component "body"}
 		{tags "body"}
 		{thickness 25
-			{front	0.1}	;внутренн€€ стенка
-			{rear	20}
-			{top	12}
-			{bottom	10}
+			{front	0.1}	;внутренн€€ стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): inner face (joint inside the hull), 0.1; own value now read; was own 0.1, read 25 (area body)
+			{rear	20}	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): [I] hull rear 20 (Type 97 Chi-Ha; Godny chi-ha57.def the same); own value now read; was own 20, read 12 (area body) | 2026-12-03 (owner: "get all the entities done"): [M] hull rear 20, engine rear (MACE +japan/tank_medium/ho_ni_iii/ho_ni_iii.ext:86); value unchanged, was 20 [I]
+			{top	11}	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): [I] hull roof 10 (Type 97 Chi-Ha; Godny has 12); was own 12, read 8 (area body) | 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): [M] engine deck 11, engine top (MACE +japan/tank_medium/ho_ni_iii/ho_ni_iii.ext:86); was 10
+			{bottom	8}	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): unsourced, kept as read before; was own 10, read 8 (area body)
 		}
 	}
 	("vol_body_hole_only" name(hole_man))
@@ -93,18 +95,18 @@
 		}
 	}
 	{volume "engine"
-		{thickness 10}
+		;{thickness 10}	; 2026-12-03 (owner: "get all the entities done"): leftover own line of "engine", hidden on every slot by the engine area (reads 25 18 25 25 17 18); commented out, read values unchanged
 	}
 	; --- end Godny hitbox armor ---
 	("vol_gun_part" name(gun))
-	{volume "engine1"
-		{tags "engine"}
-		{component "engine"}
-	}
-	{volume "engine2"
-		{tags "engine"}
-		{component "engine"}
-	}
+	;{volume "engine1"	; 2026-12-03 (owner: "get all the entities done"): dead line, the model (ho-ni_3.mdl) has no volume "engine1"; commented out, was active (lines 102-105)
+		;{tags "engine"}
+		;{component "engine"}
+	;}
+	;{volume "engine2"	; 2026-12-03 (owner: "get all the entities done"): dead line, the model (ho-ni_3.mdl) has no volume "engine2"; commented out, was active (lines 106-109)
+		;{tags "engine"}
+		;{component "engine"}
+	;}
 
 	("crew_4_human")
 

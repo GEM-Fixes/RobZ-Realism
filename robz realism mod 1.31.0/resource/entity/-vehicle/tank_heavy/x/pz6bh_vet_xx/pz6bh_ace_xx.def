@@ -1,4 +1,27 @@
 ; same as the other 1 def here; body in pz6bh_body.inc
 {game_entity
 	(include "pz6bh_body.inc")
+	{volume "body3"	; 2026-12-03 (owner: "get all the entities done"): added, the wreck read 100/0/80/80/80/0 here
+		{thickness 80	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living pz6bh_ace figures (geometry differs, slots agree; front,left,right,rear = the living class area figure); was 100/0/80/80/80/0 (front/top/left/right/rear/bottom)
+			{front 100}	; was 100
+			{top 40}	; was 0
+			{bottom 25}	; was 0
+		}
+	}
+	{volume "crew"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{thickness 1	; 2026-12-03 (owner: "Copy them"): wreck volume = the living pz6bh_ace volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "inventory"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{tags "explosive"}	; living tags of the copied volume, was none
+		{thickness 0.1	; 2026-12-03 (owner: "Copy them"): wreck volume = the living pz6bh_ace volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "cupola"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{tags "turret"}	; living tags of the copied volume, was none
+		{thickness 150	; 2026-12-03 (owner: "Copy them"): wreck volume = the living pz6bh_ace volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{top 34}	; was 0
+			{bottom 20.7}	; was 0
+		}
+	}
 }

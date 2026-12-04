@@ -731,6 +731,39 @@
 		-6.92276	0	7.77097
 	}
 }
+; 2026-11-30 (owner: "yes begin doing it", armour split wave 18b; owner Set 72: "each layer"): new box body3 on bone body, the 30 mm bolted-on plate over the driver plate (face of body2 side 1, tilt 9.9146 deg, 2 triangles), sized on that face, 0.6 units thick, outside it; thickness in the def; was: no volume
+{Volume "body3"
+	{Box 0.6 36.9074 8.3716}
+	{Bone "body"}
+	{Matrix34
+		0.9851	0	0.1722
+		0	1	0
+		-0.1722	0	0.9851
+		34.5028	-0.0001	7.879
+	}
+}
+; 2026-11-30 (owner: "yes begin doing it", armour split wave 18b; owner Set 72: "each layer"): new box body4 on bone body, the 20 mm bolted-on plate over the left superstructure wall, crew compartment only (x from -25.3) (face of body2 side 3, tilt 0 deg, 2 triangles), sized on that face, 0.4 units thick, outside it; thickness in the def; was: no volume
+{Volume "body4"
+	{Box 0.4 38.1509 8.2465}
+	{Bone "body"}
+	{Matrix34
+		0	1	0
+		-1	0	0
+		0	0	1
+		-6.2245	23.6821	7.8273
+	}
+}
+; 2026-11-30 (owner: "yes begin doing it", armour split wave 18b; owner Set 72: "each layer"): new box body5 on bone body, the 20 mm bolted-on plate over the right superstructure wall, crew compartment only (x from -25.3) (face of body2 side 4, tilt 0 deg, 2 triangles), sized on that face, 0.4 units thick, outside it; thickness in the def; was: no volume
+{Volume "body5"
+	{Box 0.4 38.1509 8.2465}
+	{Bone "body"}
+	{Matrix34
+		0	-1	0
+		1	0	0
+		0	0	1
+		-6.2245	-23.682	7.8273
+	}
+}
 {Volume "engine"
 	{Box 20.6883 13.411 26.0232}
 	{Bone "engine"}

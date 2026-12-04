@@ -321,8 +321,9 @@
 		}
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living t34-85_fin.mdl volume "body1" replaces the wreck volume of that name; .vol body1.vol copied as body1_live.vol
 {Volume "body1"
-	{Polyhedron "body1.vol"}
+	{Polyhedron "body1_live.vol"}
 	{Bone "body"}
 	{Matrix34
 		-1	0	0
@@ -331,8 +332,9 @@
 		-29.0473	0	-3.76539
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living t34-85_fin.mdl volume "body2" replaces the wreck volume of that name; .vol body2.vol copied as body2_live.vol
 {Volume "body2"
-	{Polyhedron "body2.vol"}
+	{Polyhedron "body2_live.vol"}
 	{Bone "body"}
 	{Matrix34
 		-1	0	0
@@ -341,6 +343,7 @@
 		-29.0473	0	-3.76539
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living t34-85_fin.mdl volume "gun" replaces the wreck volume of that name
 {Volume "gun"
 	{Cylinder 1.68497 64.9632}
 	{Bone "gun"}
@@ -411,6 +414,7 @@
 		2.80808	-0.000120163	-0.334629
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living t34-85_fin.mdl volume "trackleft" replaces the wreck volume of that name
 {Volume "trackleft"
 	{Box 10.942 20.7713 115.611}
 	{Bone "wheelsl"}
@@ -421,6 +425,7 @@
 		-5.3646	3.03592	0.731559
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living t34-85_fin.mdl volume "trackright" replaces the wreck volume of that name
 {Volume "trackright"
 	{Box 10.942 20.7713 115.611}
 	{Bone "wheelsr"}
@@ -431,18 +436,60 @@
 		-5.3646	2.98483	0.731559
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living t34-85_fin.mdl volume "turret1" replaces the wreck volume of that name; .vol turret1.vol copied as turret1_live.vol
 {Volume "turret1"
-	{Polyhedron "turret1.vol"}
+	{Polyhedron "turret1_live.vol"}
 	{Bone "turret"}
 	{Position -5.25948	0	-3.2496}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living t34-85_fin.mdl volume "turret2" replaces the wreck volume of that name
 {Volume "turret2"
 	{Polyhedron "turret2.vol"}
 	{Bone "turret"}
 	{Position -5.25948	0	-3.2496}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living t34-85_fin.mdl volume "turret3" replaces the wreck volume of that name
 {Volume "turret3"
 	{Cylinder 18.9828 3.13429}
 	{Bone "turret"}
 	{Position 0	0	-1.44509}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living t34-85_fin.mdl volume "crew" added
+{Volume "crew"
+	{Box 19.7241 17.3151 24.0345}
+	{Bone "body"}
+	{Matrix34
+		-1	0	0
+		0	0	1
+		0	1	0
+		17.1864	4.30265	-1.51539
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living t34-85_fin.mdl volume "engine" added
+{Volume "engine"
+	{Box 22.4138 16.6667 23.5632}
+	{Bone "engine"}
+	{Matrix34
+		-1	0	0
+		0	0	1
+		0	1	0
+		1.47198	0	1.67993
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living t34-85_fin.mdl volume "inventory" added
+{Volume "inventory"
+	{Box 14.709 16.2297 18.4129}
+	{Bone "body"}
+	{Matrix34
+		-1	0	0
+		0	0	1
+		0	1	0
+		-1.43191	0	-2.388
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living t34-85_fin.mdl volume "ram" added
+{Volume "ram"
+	{Polyhedron "ram.vol"}
+	{Bone "body"}
+	{Position 4.8115	0	-16.3286}
 }

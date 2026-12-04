@@ -1,4 +1,42 @@
 ; same as the other 1 def here; body in pz4j_body.inc
 {game_entity
 	(include "pz4j_body.inc")
+	{volume "body1"	; 2026-12-03 (owner: "get all the entities done"): added, the wreck read 80/0/0/0/20/0 here
+		;{thickness 30	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living pz4j figures (geometry differs, mapped by face direction; front,rear = the living class area figure); was 80/0/0/0/20/0 (front/top/left/right/rear/bottom)
+			;{front 80}	; was 80
+			;{top 0.1}	; was 0
+			;{rear 20}	; was 20
+			;{bottom 10}	; was 0
+		;}
+		{thickness 20	; 2026-12-03 (owner: "Copy them"): wreck volume = the living pz4j volume (same shape), takes what the living reads now; was 80/0.1/30/30/20/10 (front/top/left/right/rear/bottom)
+			{front 80}	; was 80
+			{top 0.1}	; was 0.1
+			{left 30}	; was 30
+			{bottom 10}	; was 10
+		}
+	}
+	{volume "body2"	; 2026-12-03 (owner: "get all the entities done"): added, the wreck read 80/0/0/0/20/0 here
+		{thickness 30	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living pz4j figures (same volume; front,rear = the living class area figure); was 80/0/0/0/20/0 (front/top/left/right/rear/bottom)
+			{front 80}	; was 80
+			{top 12}	; was 0
+			{rear 20}	; was 20
+			{bottom 26}	; was 0
+		}
+	}
+	{volume "mantled"	; 2026-12-03 (owner: "get all the entities done"): added, the wreck read 0/0/0/0/0/0 here
+		{thickness 50	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living pz4j figures (geometry differs, slots agree); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "turret"	; 2026-12-03 (owner: "get all the entities done"): added, the wreck read 50/0/30/30/30/0 here
+		{thickness 30	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living pz4j figures (geometry differs, slots agree; front,left,right,rear = the living class area figure); was 50/0/30/30/30/0 (front/top/left/right/rear/bottom)
+			{front 50}	; was 50
+			{top 16}	; was 0
+			{bottom 10}	; was 0
+		}
+	}
+	{volume "shieldl6"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 5/5/5/5/5/5 before
+		{tags "shield"}	; living tags of the copied volume, was none
+		{thickness 5	; 2026-12-03 (owner: "Copy them"): wreck volume = the living pz4j volume (same shape), takes what the living reads now; was 5/5/5/5/5/5 (front/top/left/right/rear/bottom)
+		}
+	}
 }

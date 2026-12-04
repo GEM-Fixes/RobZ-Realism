@@ -135,26 +135,8 @@ actor
 ;   e.g. ("armor_car_v2" body_mm(15) k(%0) bb(0.5))
 (define "armor_car_v2"
 	{armor
-		{setting "body"
-			{thickness (* %body_mm %k)}
-			{threshold
-				{blast
-					{value 5}
-				}
-				{pierce
-					{value 3}
-				}
-			}
-			;{durability
-			;	{blast
-			;		{value 1}
-			;	}
-			;	{pierce
-			;		{value 20}
-			;	}
-			;}
-			{volumes "body*"}
-		}
+		; 2026-12-03 owner: "107.2 fix": area body_back moved before area body, so it wins the bodyback* volumes (first area in order that fits wins,
+		; eGameEntityArmor.cpp:477-487); was after body, where body* took them; the one def on this file (fiat35_eng) has no bodyback volume
 		{setting "body_back"
 			{thickness %bb}
 			{threshold
@@ -174,6 +156,26 @@ actor
 				}
 			}
 			{volumes "bodyback*"}
+		}
+		{setting "body"
+			{thickness (* %body_mm %k)}
+			{threshold
+				{blast
+					{value 5}
+				}
+				{pierce
+					{value 3}
+				}
+			}
+			;{durability
+			;	{blast
+			;		{value 1}
+			;	}
+			;	{pierce
+			;		{value 20}
+			;	}
+			;}
+			{volumes "body*"}
 		}
 		{setting "engine"
 			{thickness (* 2.5 %body_mm)}
@@ -252,7 +254,19 @@ actor
 					{value 22}
 				}
 			}
-			{volumes "shield1*" "shiel2*" "shield3*"}
+			{volumes "shield1*" "shield2*" "shield3*"} ; 2026-12-03 props check (owner: "Also make sure all the properties, tags, and components and all their relevant scripting makes sense."): pattern shiel2* -> shield2* (typo, as fixed in car.ext), was "shiel2*"; the one def on this file (fiat35_eng) has no shield2 volume, so no value changes
+		}
+		; 2026-12-03 owner: "106.4 yes all" (answers 107.4, areas for volumes no area catches): fuel tanks fuel* 2 mm, the Opel Blitz figure [G]
+		; (Gates of Hell properties/vehicle.ext:440-444 internals fuel 2, as cited in blitz3_6.def); thickness only; was no area (own line 1, or 2 per def)
+		{setting "fuel"
+			{thickness 2} ; fuel area
+			{volumes "fuel*"}
+		}
+		; 2026-12-03 owner: "106.4 yes all" (answers 107.4; "give glass a real figure, about 0.1 to 0.2 steel equivalent for 4 to 6 mm glass"): glass and windows 0.1 mm,
+		; [G] Gates of Hell properties/vehicle.ext:502-504 glass macro 0.1 (as cited in blitz3_6eng.def), inside the owner range [E]; thickness only; was no area
+		{setting "glass"
+			{thickness 0.1} ; glass area
+			{volumes "glass*" "window*" "windshield*"}
 		}
 	}
 	{sensor

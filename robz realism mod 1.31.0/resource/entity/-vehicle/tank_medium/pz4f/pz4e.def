@@ -8,11 +8,64 @@
 		{digit_folder "ger"}
 	}
 
-	("vol_body_plate_lower" name(body1) mm(30))
-	("vol_body_plate_lower" name(body2) mm(30))
-	("armor_medium" turret(50 30 30 10) body(50 30 20 22))
-	("armor_engine"  t(30 30 20 22))
+	; 2026-11-30 armour split (owner: "yes begin doing it"; "Assume goh is right"): own plates per hull part, read because the body macro below
+	;   is now all 0 (eGameEntityArmor.cpp:135; as the built hetzer). body1 = lower hull, body2 = superstructure. Form b on body1.vol
+	;   (shared by pz4d / pz4e / pz4f.mdl; E:/arsenal-tmp/wave18/splits/germedium/apply_vol.js): right wall -> left (both walls on
+	;   the left slot), glacis -> right (own slot), lower nose slope -> front (as the pz4g re-tag). Real mm, not cast.
+	;   Was ("vol_body_plate_lower" name(body1) mm(30)) and (... name(body2) mm(30)): every slot from the body area 50 30 20 22.
+	{volume "body1"	; lower hull
+		{tags "body"}
+		{component "body"}
+		{thickness 30	; hull side walls (left slot, both sides), [G] Gates of Hell panzer4d.ext:20 base 30, the D figure brought over (real 20 [K]) [I]; was 30 (body area)
+			{front	50}	; nose and lower nose slope (form b), Ausf E nose 50 [K] Jentz and Doyle, Panzer Tracts 4 [I] (Gates of Hell has no Ausf E); was 50 (body area; lower nose slope 22, bottom slot)
+			{top	0.1}	; inner face under body2 (body2 covers it end to end), as the built pz4g; was 22 (body area)
+			{right	20}	; glacis (form b, own slot), [G] Gates of Hell panzer4d.ext:22, the D figure brought over [I]; was 50 (body area, front slot)
+			{rear	20}	; lower rear plate, [G] Gates of Hell panzer4d.ext:46, D figure [I]; was 20 (body area)
+			{bottom	10}	; belly, [G] Gates of Hell panzer4d.ext:24, D figure [I]; was 22 (body area)
+		}
+	}
+	{volume "body2"	; superstructure
+		{tags "body"}
+		{component "body"}
+		{thickness 20	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18b; owner Set 72: "each layer"): base plate 20, the bolted-on 20 is its own box now on the crew compartment walls (body4 / body5; the angled front corners and the engine bay length read the base 20); superstructure sides and angled front corners, superstructure sides 20 + bolted-on 20 = 40 [K] Panzer Tracts 4 [I], one figure as Gates of Hell enters bolted plates; was 30 (body area); was 40
+			{front	30}	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18b; owner Set 72: "each layer"): base plate 30, the bolted-on 30 is its own box now (body3); driver plate, driver plate 30 + bolted-on 30 = 60 [K] Panzer Tracts 4 [I], one figure as Gates of Hell enters bolted plates (stug3g.ext:33 "50mm base + 30mm plate" = 80); was 50 (body area); was 60
+			{top	12}	; roof and engine deck (deck 10, [G] Gates of Hell panzer4f1.ext:47, not split: no free slot), [G] Gates of Hell panzer4d.ext:30, D figure [I]; was 22 (body area)
+			{rear	20}	; upper rear plate, [G] Gates of Hell panzer4d.ext:54, D figure [I]; was 20 (body area)
+			{bottom	22}	; hidden join over body1 and the floor over the tracks, keeps the figure it read, as the built pz4g; was 22 (body area)
+		}
+	}
+	; 2026-11-30 armour split (owner: "yes begin doing it"; "Assume goh is right"): body area all 0 so the own plates of body1 and body2 above
+	;   are read (was body(50 30 20 22)). turret 30 20 20 10 = [G] Gates of Hell panzer4d.ext:57-60, the D figure brought over (real Ausf E turret front 30, sides 20 [K]; the F brought 50 / 30) [I]; was 50 30 30 10, the Ausf F figures.
+	("armor_medium" turret(30 20 20 10) body(0 0 0 0))	; was turret(50 30 30 10) body(50 30 20 22)
+	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18b; owner Set 72: "each layer"): new volume body3, the 30 mm bolted-on plate over the driver plate, its own layer in front of the
+	;   base plate (form c; box in pz4e.mdl); driver plate 30 + bolted-on 30 [K] Jentz and Doyle, Panzer Tracts 4 [I] (Gates of Hell has no Ausf E); rolled plate, real mm; tag and component body; the body area is 0, so its
+	;   own slots are read: outer face and edges, back face 0.1 (inner); was: no volume, the plate counted in the base figure
+	{volume "body3" {tags "body"} {component "body"} {thickness 30 {rear 0.1}}}
+	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18b; owner Set 72: "each layer"): new volume body4, the 20 mm bolted-on plate over the left superstructure wall (crew compartment), its own layer in front of the
+	;   base plate (form c; box in pz4e.mdl); superstructure side 20 + bolted-on 20 [K] Jentz and Doyle, Panzer Tracts 4 [I] (Gates of Hell has no Ausf E); rolled plate, real mm; tag and component body; the body area is 0, so its
+	;   own slots are read: outer face and edges, back face 0.1 (inner); was: no volume, the plate counted in the base figure
+	{volume "body4" {tags "body"} {component "body"} {thickness 20 {rear 0.1}}}
+	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18b; owner Set 72: "each layer"): new volume body5, the 20 mm bolted-on plate over the right superstructure wall (crew compartment), its own layer in front of the
+	;   base plate (form c; box in pz4e.mdl); superstructure side 20 + bolted-on 20 [K] Jentz and Doyle, Panzer Tracts 4 [I] (Gates of Hell has no Ausf E); rolled plate, real mm; tag and component body; the body area is 0, so its
+	;   own slots are read: outer face and edges, back face 0.1 (inner); was: no volume, the plate counted in the base figure
+	{volume "body5" {tags "body"} {component "body"} {thickness 20 {rear 0.1}}}
+	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18b; "Assume goh is right"): engine box (inside the hull, every face covered; turned: area front = bulkhead, side = deck and belly faces, rear = rear, top = hull side faces), Gates of Hell engine plates panzer4d.ext:43-55 = panzer4f1.ext:37-49 (no Ausf E: brought over [I]): bulkhead 10 [G] 4d:45, deck 10 :53 and belly 10 :47, rear 20 :46, side 30 :44 (engine1 hull side; the superstructure band above, engine2 base 20 :51, shares the face); was t(30 30 20 22): bulkhead 30, deck and belly 30, rear 20, sides 22
+	("armor_engine"  t(10 10 20 30))
 	("armor_mantlet" t(50))
+	; 2026-11-30 armour split (owner: "yes begin doing it"; "Assume goh is right"): the model names its mantlet "mantled", which the "mantlet*" area does not cover
+	;   (its first tag is the model name "mantled"): it read 0 on every slot. Own figure 35 on every slot (layered,
+	;   owner: "use layered plates"), [G] Gates of Hell panzer4d.ext:63-64 mantlet 35, the D figure brought over (real Ausf E 35 [K]) [I]; not cast; as pz3j.def and pz4g.def; was 0.
+	;   The armor_mantlet line above is left as it is: the model has no "mantlet" volume, so it covers nothing.
+	{volume "mantled"
+		{tags "mantlet"}
+		{component "mantlet"}
+		{thickness 35}
+	}
+	; 2026-11-30 (owner: "yes begin doing it"; "move the mantlet to gun group , remove it from the spalling"): mantled has a plate
+	;   behind it (turret front 30 after this change, 49 of 49 rays; model ray check E:/arsenal-tmp/wave18/splits/germedium/behind.before.txt), so it is part
+	;   of the gun: the volume tag "mantlet_gun" takes it out of the spall rows and the turret hit rows (tank.inc
+	;   damage_process_bullet_hit); "-turret" drops a turret tag if one is set; was: no armour and no mantlet tag
+	{volume "mantled" {tags "-turret mantlet mantlet_gun"}}
 
 	("crew_4_human_extended")
 	{boarder

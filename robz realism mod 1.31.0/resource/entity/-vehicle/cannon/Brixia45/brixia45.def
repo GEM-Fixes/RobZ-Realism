@@ -11,14 +11,14 @@
 
 	("armor_medium")
 
-	("vol_body_plate_lower" name(body) mm(15))
+	{volume "body" {tags "body"} {component "body"}}	; 2026-12-03 ("get all the entities done"): leftover own 15 hidden by the area body 10 that the sheet reads; no source for either figure, the read one kept and listed; was own 15 (vol_body_plate_lower mm 15)
 	{Volume "gun"
-		{thickness 15}
+		;{thickness 15}	; 2026-12-03 ("get all the entities done"): leftover own 15 hidden by the area gun 7 that the sheet reads; no source for either figure, the read one kept and listed; was own 15
 		{able {Contact 1}}
 	}
 
-	("wheel" args "wheelright")
-	("wheel" args "wheelleft")
+	;("wheel" args "wheelright")	; 2026-12-03 ("get all the entities done"): dead line, the model has no volume wheelright (the model has body and gun only, the mortar has no wheels); was a live line
+	;("wheel" args "wheelleft")	; 2026-12-03 ("get all the entities done"): dead line, the model has no volume wheelleft (the model has body and gun only, the mortar has no wheels); was a live line
 
 	("crew_gun")
 

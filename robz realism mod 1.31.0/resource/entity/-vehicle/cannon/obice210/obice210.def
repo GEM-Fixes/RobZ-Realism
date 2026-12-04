@@ -4,6 +4,7 @@
 	{props "vehicle" "cannon" "round_sandbag4" "vision_cannon_maximum" "flak" "muzzle_maximum_nodust" "turret" "turret_rotator"}
 	{PatherID  "cannon.large"}
 	("armor_heavy")
+	{armor {setting "wheel" {thickness 0.5}}}	; 2026-12-03 ("get all the entities done, dont stop"; owner 86.1: "yes, some tires were puncture resistant"): tyres 0.5, rubber-tyred road wheels [I], tyre type not confirmed by a source; the wheel area now reads the tyre figure, so the own 0.5 on the wheel lines counts; was 14 (armor_heavy class figure)
 	{placer
 		{place "gunner" {visor "main"} {useVision 0}}
 		{place "commander" {visor "main"} {useVision 0}}
@@ -98,6 +99,8 @@
 			{bone "commander"}
 		}
 	}
+	{volume "standl" {thickness 7}}	; 2026-12-03 ("get all the entities done, dont stop"; owner 93.2: "old carriage"): trail or stand standl 7, the old carriage figure; was 0 (no area, no own figure)
+	{volume "standr" {thickness 7}}	; 2026-12-03 ("get all the entities done, dont stop"; owner 93.2: "old carriage"): trail or stand standr 7, the old carriage figure; was 0 (no area, no own figure)
 	{Extension "obice210.mdl"}
 	(include "/properties/selection/cannon.inc"  scale(0.7))
 	(mod "mp"

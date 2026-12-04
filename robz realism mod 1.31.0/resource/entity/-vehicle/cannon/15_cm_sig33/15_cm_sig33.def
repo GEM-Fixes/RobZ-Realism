@@ -6,6 +6,9 @@
 
 
 	("armor_medium")
+	{armor {setting "gun" {thickness 30}}}	; 2026-12-03 armour split ("Then keep working on the armor updates"; 85.1 "use actual"): gun 30 [G] 150mm_sig33.def:13 barrel and cradle, was 7
+	{armor {setting "wheel" {thickness 10}}}	; 2026-12-03 armour split ("Then keep working on the armor updates"; 85.1 "use actual"): wheel 10 [G] 150mm_sig33.def:10-11 solid wheel, was 14
+	{armor {setting "shield" {thickness 8}}}	; 2026-12-03 armour split ("Then keep working on the armor updates"; 85.1 "use actual"): shield 8 [G] 150mm_sig33.def:14, was 4
 
 	("wheel" args "wheelright")
 	("wheel" args "wheelleft")

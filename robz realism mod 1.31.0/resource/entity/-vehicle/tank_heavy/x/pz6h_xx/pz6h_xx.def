@@ -2,26 +2,71 @@
 	{volume "body1"
 		{tags "body"}
 		{component "body"}
-		{thickness 82
-			{front  100}
-			{bottom	26}
-			{top    26}
+		;{thickness 82
+			;{front  100}
+			;{bottom	26}
+			;{top    26}
+		;}
+		{thickness 25	; 2026-12-03 (owner: "get all the entities done"): own 82 mm was hidden by the living class area; the def now gives the figures the wreck reads there
+			{front 102}	; was 82
+			{left 82}	; was 82
+			{right 82}	; was 82
+			{rear 80}	; was 82
 		}
 	}
 	{volume "body2"
 		{tags "body"}
 		{component "body"}
-		{thickness 82
-			{front  100}
-			{bottom	26}
-			{top    26}
+		;{thickness 82
+			;{front  100}
+			;{bottom	26}
+			;{top    26}
+		;}
+		{thickness 62	; 2026-12-03 (owner: "get all the entities done"): own 82 mm was hidden by the living class area; the def now gives the figures the wreck reads there
+			{top 25}	; was 82
+			{rear 82}	; was 82
+			{bottom 25}	; was 82
 		}
 	}
-	{volume "turret"
-		{thickness 40 0.3
-			{front  100}
-			{rear 26}
-		}
-	}
+	;{volume "turret"	; 2026-12-03 (owner: "get all the entities done"): the wreck model has no volume "turret", line kept as a comment
+		;{thickness 40 0.3
+			;{front  100}
+			;{rear 26}
+		;}
+	;}
 	{Extension "pz6h_xx.mdl"}
+	{volume "crew"	; 2026-12-03 (owner: "get all the entities done"): added, the wreck read 0/0/0/0/0/0 here
+		{thickness 1	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living pz6h figures (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "inventory"	; 2026-12-03 (owner: "get all the entities done"): added, the wreck read 0/0/0/0/0/0 here
+		{thickness 0.1	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living pz6h figures (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "turret1"	; 2026-12-03 (owner: "get all the entities done"): added, the wreck read 0/26/82/82/82/26 here
+		{thickness 82	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living pz6h figures (geometry differs, slots agree; top,left,right,rear,bottom = the living class area figure); was 0/26/82/82/82/26 (front/top/left/right/rear/bottom)
+			{front 130}	; was 0
+			{top 26}	; was 26
+			{bottom 26}	; was 26
+		}
+	}
+	{volume "body3"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 102/25/62/62/82/25 before
+		{tags "body"}	; living tags of the copied volume, was none
+		{thickness 25	; 2026-12-03 (owner: "Copy them"): wreck volume = the living pz6h volume (same shape), takes what the living reads now; was 102/25/62/62/82/25 (front/top/left/right/rear/bottom)
+			{front 102}	; was 102
+			{left 62}	; was 62
+			{right 62}	; was 62
+			{rear 82}	; was 82
+		}
+	}
+	{volume "zip1"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{thickness 5	; 2026-12-03 (owner: "Copy them"): wreck volume = the living pz6h volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "cupola"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{tags "turret"}	; living tags of the copied volume, was none
+		{thickness 73.2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living pz6h volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{top 21.5}	; was 0
+		}
+	}
 }

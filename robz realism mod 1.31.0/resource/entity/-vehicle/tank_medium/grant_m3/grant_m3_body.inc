@@ -4,92 +4,98 @@
 
 {extender "enumerator"}
 
-("armor_medium_custom" turret(76 51 51 32) body(51 38 38 51) body2(51 38 38 25) body3(51 38 38 25) body4(38 38 38 25) body5(51 38 38 25))
+("armor_medium_custom" turret(0 0 0 0) body(0 0 0 0) body2(0 0 0 0) body3(0 0 0 0) body4(0 0 0 0) body5(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): sides 0, own plates read (eGameEntityArmor.cpp:135); was turret(76 51 51 32) body(51 38 38 51) body2(51 38 38 25) body3(51 38 38 25) body4(38 38 38 25) body5(51 38 38 25)
 ("armor_engine"  t(40 38 38 25))
-("armor_mantlet" t(76))
+("armor_mantlet" t(38.1))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): 75 mm sponson gun shield, [G] Gates of Hell m3_lee.ext:87 (barrel11 38.1); was 76
+; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): the mantlet has a plate behind it (sponson front 38.1), so it is part of the gun
+;   (owner 2026-11-29: "move the mantlet to gun group , remove it from the spalling"): "-turret" drops the turret tag,
+;   "mantlet_gun" sends a pierce to the gun rows only (tank.inc); was: counted as turret or as nothing
+{volume "mantlet" {tags "-turret mantlet_gun"}}
 ("us_3x_sight")
 
 ; --- Godny hitbox armor (ported from GodnyMod: grant_m3.def) ---
 {volume "body1"	;нижняя часть корпуса
 	{component "body"}
 	{tags "body"}
-	{thickness 38.1
-		{front	50.8}
+	{thickness 38.1	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): lower hull side, [G] Gates of Hell m3_lee.ext:22; base, own value now read on left, right; was read left 38 (area body), right 38 (area body)
+		{front	44.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): cast nose (transmission cover), [G] Gates of Hell m3_lee.ext:23; cast: nominal 50.8 mm x 0.8679 = 44.1; was own 50.8, read 51 (area body)
 		;	{rear	38.1}
-		{top	25.4}	;крыша ходовой голая около орудийного спонсона
-		{bottom	12.7}
+		{top	22}	;крыша ходовой голая около орудийного спонсона	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): top of the lower hull, [G] Gates of Hell m3_lee.ext:24; was own 25.4, read 51 (area body)
+		{bottom	25}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): belly, [G] Gates of Hell m3_lee.ext:26; was own 12.7, read 51 (area body)
 	}
 }
 {volume "body2"	;правая верхняя часть корпуса со спонсоном
 	{component "body"}
 	{tags "body"}
 	{able {holed}}
-	{thickness 38.1
+	{thickness 38.1	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): sponson side (body3), [G] Gates of Hell m3_lee.ext:36; base, own value now read on right; was read right 38 (area body)
 		;	{front	38.1}
 		;	{rear	38.1}
-		{top	12.7}
-		{bottom	12.7}
-		{left	0.1}	;стык body2 и body3
+		{top	12.7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): superstructure roof, [G] Gates of Hell m3_lee.ext:37; own value now read; was own 12.7, read 51 (area body)
+		{bottom	25}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): sponson floor, [G] Gates of Hell m3_lee.ext:38; was own 12.7, read 51 (area body)
+		{left	0.1}	;стык body2 и body3	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face (joint inside the hull), 0.1; own value now read; was own 0.1, read 38 (area body)
 	}
 }
 {volume "body3"	;левая верхняя часть корпуса
 	{component "body"}
 	{tags "body"}
-	{thickness 38.1
-		{front	50.8}
+	{thickness 38.1	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): superstructure side, [G] Gates of Hell m3_lee.ext:30; base, own value now read on left; was read left 38 (area body)
+		{front	50.8}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): upper front plate (body4 front), [G] Gates of Hell m3_lee.ext:43; own value now read; was own 50.8, read 51 (area body)
 		;	{rear	38.1}
-		{top	12.7}
-		{bottom	12.7}
-		{right	0.1}	;стык body2 и body3
+		{top	12.7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): superstructure roof, [G] Gates of Hell m3_lee.ext:31; own value now read; was own 12.7, read 51 (area body)
+		{bottom	25}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): sponson floor, [G] Gates of Hell m3_lee.ext:32; was own 12.7, read 51 (area body)
+		{right	0.1}	;стык body2 и body3	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face (joint inside the hull), 0.1; own value now read; was own 0.1, read 38 (area body)
 	}
 }
 {volume "body4"	;передняя нижняя часть мехвода
 	{component "body"}
 	{tags "body"}
-	{thickness 38.1
+	{thickness 38.1	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): driver glacis (body5), [G] Gates of Hell m3_lee.ext:48; base, own value now read on left, right, top; was read left 38 (area body), right 38 (area body), top 51 (area body)
 		;	{front	38.1}	;гласис
-		{rear	0.1}	;стык body3 и body4
-		{bottom	8}
+		{rear	0.1}	;стык body3 и body4	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face (joint inside the hull), 0.1; own value now read; was own 0.1, read 38 (area body)
+		{bottom	0.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face (joint inside the hull), 0.1; was own 8, read 51 (area body)
 	}
 }
 {volume "body5"	;моторное верх
 	{component "body"}
 	{tags "body"}
-	{thickness 38.1
-		{front	0.1}	;стык body2 и body5
+	{thickness 38.1	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine compartment side (engine2), [G] Gates of Hell m3_lee.ext:58; base, own value now read on left, right; was read left 38 (area body), right 38 (area body)
+		{front	0.1}	;стык body2 и body5	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): inner face (joint inside the hull), 0.1; own value now read; was own 0.1, read 51 (area body)
 		;	{rear	38.1}
-		{top	12.7}
-		{bottom	12.7}
+		{top	12.7}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine deck, [G] Gates of Hell m3_lee.ext:60; own value now read; was own 12.7, read 51 (area body)
+		{bottom	25}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine sponson floor (as body2 floor), [G] Gates of Hell m3_lee.ext:32; was own 12.7, read 51 (area body)
 	}
 }
 {volume "turret"
 	{component "turret"}
 	{tags "turret"}
-	{thickness 38.1
-		{front	50.8}
+	{thickness 44.1	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): cast 37 mm turret side, rear and front, [G] Gates of Hell m3_lee.ext:71; cast: nominal 50.8 mm x 0.8679 = 44.1; base; was 38.1
+		{front	44.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): cast 37 mm turret side, rear and front, [G] Gates of Hell m3_lee.ext:71; cast: nominal 50.8 mm x 0.8679 = 44.1; was own 50.8, read 76 (area turret)
 		;	{rear	38.1}
-		{top	25.4}
-		{bottom	12.7}
-		{right	38.1}	;наклонный лоб/маска орудия
+		{top	18.3}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): cast turret roof and cupola, [G] Gates of Hell m3_lee.ext:72; cast: nominal 22.2 mm x 0.8221 = 18.3; was own 25.4, read 32 (area turret)
+		{bottom	44.1}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret floor at the ring, [G] Gates of Hell m3_lee.ext:71; cast: nominal 50.8 mm x 0.8679 = 44.1; was own 12.7, read 32 (area turret)
+		{right	32.3}	;наклонный лоб/маска орудия	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): cast turret front slope at the gun (turret2 front), [G] Gates of Hell m3_lee.ext:77; cast: nominal 38.1 mm x 0.8476 = 32.3; was own 38.1, read 51 (area turret)
 	}
 }
 {Volume "mantlet"
 	{tags "gun"}
 	{component "gun"}
-	{thickness 38.1
-		;	{front	38.1}
-		{rear	15}	;орудие дает небольшую броню
-		{top	12.7}
-		{bottom	12.7}
-	}
+	; 2026-12-03 (owner: "get all the entities done"): old own mantlet thickness (thickness 38.1 rear 15 top 12.7 bottom 12.7) never read: the class area mantlet gives every slot (38.1); turned into a comment, was a live line
+	;{thickness 38.1
+		;;	{front	38.1}
+		;{rear	15}	;орудие дает небольшую броню
+		;{top	12.7}
+		;{bottom	12.7}
+	;}
 }
 {Volume "hole_bod"	;дырка под орудие
 	{able clear {hole}}
 	{component "body"}
 }
-{volume "engine"
-	{thickness 10}
-}
+; 2026-12-03 (owner: "get all the entities done"): old own engine lines (thickness 10) never read: the class area engine gives every slot (40/25/38); turned into a comment, was a live line
+;{volume "engine"
+	;{thickness 10}
+;}
 ; --- end Godny hitbox armor ---
 ("crew_inside_left")
 ("crew_human" place(gunner)		door1(emit1) door2(emit2) visor(main))

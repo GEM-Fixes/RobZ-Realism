@@ -8,16 +8,23 @@
 	;	{extender "enumerator"}
 	{extension "crew_m3.ext"}
 
-	("vol_body_plate_lower" name(body1) mm(8))
-	("vol_body_plate_lower" name(body2) mm(8))
-	("vol_body_plate_lower" name(body3) mm(8))
-	("vol_body_plate_lower" name(body4) mm(8))
-	("vol_body_plate" name(doorl) mm(8))
-	("vol_body_plate" name(doorr) mm(8))
+	("vol_body_plate_lower" name(body1) mm(6.35))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): 1/4 inch plate [G] m3a1_scout.ext body1-9 6.4; was ("vol_body_plate_lower" name(body1) mm(8))
+	("vol_body_plate_lower" name(body2) mm(6.35))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): 1/4 inch plate [G] m3a1_scout.ext body1-9 6.4; was ("vol_body_plate_lower" name(body2) mm(8))
+	("vol_body_plate_lower" name(body3) mm(6.35))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): 1/4 inch plate [G] m3a1_scout.ext body1-9 6.4; was ("vol_body_plate_lower" name(body3) mm(8))
+	("vol_body_plate_lower" name(body4) mm(6.35))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): 1/4 inch plate [G] m3a1_scout.ext body1-9 6.4; was ("vol_body_plate_lower" name(body4) mm(8))
+	("vol_body_plate" name(doorl) mm(6.35))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): door 1/4 inch [G] m3a1_scout.ext body1-9 6.4; was ("vol_body_plate" name(doorl) mm(8))
+	("vol_body_plate" name(doorr) mm(6.35))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): door 1/4 inch [G] m3a1_scout.ext body1-9 6.4; was ("vol_body_plate" name(doorr) mm(8))
 	{volume "engine"
 		{tags "engine"}
 		{component "engine"}
-		{thickness 8}
+		{thickness 6.35	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): bonnet 1/4 inch [G] m3a1_scout.ext engine1-2 6.4; base; was one-line {thickness 8}
+			{front	6.35}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): bonnet 1/4 inch [G] m3a1_scout.ext engine1-2 6.4; was own 8, read 8 own
+			{rear	6.35}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): bonnet 1/4 inch [G] m3a1_scout.ext engine1-2 6.4; was own 8, read 8 own
+			{left	6.35}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): bonnet 1/4 inch [G] m3a1_scout.ext engine1-2 6.4; was own 8, read 8 own
+			{right	6.35}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): bonnet 1/4 inch [G] m3a1_scout.ext engine1-2 6.4; was own 8, read 8 own
+			{top	6.35}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): bonnet 1/4 inch [G] m3a1_scout.ext engine1-2 6.4; was own 8, read 8 own
+			{bottom	6.35}	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): bonnet 1/4 inch [G] m3a1_scout.ext engine1-2 6.4; was own 8, read 8 own
+		}
 	}
 	{Volume "fuel"
 		{thickness 1}

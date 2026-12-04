@@ -10,7 +10,7 @@
 		{"crushed" "crushed"}
 	}
 	{lodclass "decor_medium"}
-	("vol_body_fire" name(body) mm(0.2))
+	("vol_body_fire" name(body) mm(0.01))	; 2026-12-03 owner 109.3 "fabric, also fabric seems too high?": was 0.2; canvas of about 1 mm stops nothing; ray cast at fabric 0.001 would read the whole tent box (1.3-3.6 m of mostly air) as 1.3-3.6 mm, so a flat own 0.01 (least figure the mod uses, no zero: engine warns) [E]
 	("armor_fabric")
 	("armor_use_volume_thickness")
 }

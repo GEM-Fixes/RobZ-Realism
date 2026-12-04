@@ -336,8 +336,9 @@
 		}
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living churchill_kangaroo.mdl volume "body2" replaces the wreck volume of that name
 {Volume "body2"
-	{Polyhedron "body2.vol"}
+	{Polyhedron "churchill_kangaroo__body2.vol"}
 	{Bone "body"}
 	{Matrix34
 		-1	0	0
@@ -346,8 +347,9 @@
 		-15.0885	-0.254995	2.80544
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living churchill_kangaroo.mdl volume "body3" replaces the wreck volume of that name
 {Volume "body3"
-	{Polyhedron "body3.vol"}
+	{Polyhedron "churchill_kangaroo__body3.vol"}
 	{Bone "body"}
 	{Matrix34
 		-1	0	0
@@ -366,14 +368,15 @@
 		-15.0885	-0.254995	2.80544
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living churchill_kangaroo.mdl volume "engine" replaces the wreck volume of that name; .vol engine.vol copied as engine_live.vol
 {Volume "engine"
-	{Polyhedron "engine.vol"}
-	{Bone "body"}
+	{Polyhedron "engine_live.vol"}
+	{Bone "engine"}
 	{Matrix34
 		-1	0	0
 		0	0	1
 		0	-1	0
-		-51.7197	-1.23999	7.23515
+		-7.44166	-0.0182247	-6.97784
 	}
 }
 
@@ -438,8 +441,9 @@
 		0.140147	0.156242	0.46015
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living churchill_kangaroo.mdl volume "trackleft" replaces the wreck volume of that name
 {Volume "trackleft"
-	{Polyhedron "trackleft.vol"}
+	{Polyhedron "churchill_kangaroo__trackleft.vol"}
 	{Bone "wheelsl"}
 	{Matrix34
 		-0.999391	0	-0.034898
@@ -448,14 +452,70 @@
 		-0.7772	-0.028944	5.68847
 	}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living churchill_kangaroo.mdl volume "trackright" replaces the wreck volume of that name
 {Volume "trackright"
-	{Polyhedron "trackright.vol"}
+	{Polyhedron "churchill_kangaroo__trackright.vol"}
 	{Bone "wheelsr"}
 	{Matrix34
 		-1	0	0
 		0	0	1
 		0	-1	0
 		-0.578207	-0.131435	5.71213
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living churchill_kangaroo.mdl volume "body1" added
+{Volume "body1"
+	{Polyhedron "churchill_kangaroo__body1.vol"}
+	{Bone "body"}
+	{Matrix34
+		-1	0	0
+		0	0	1
+		0	-1	0
+		-15.0885	-0.254995	2.80544
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living churchill_kangaroo.mdl volume "body4" added
+{Volume "body4"
+	{Box 2 107 14}
+	{Bone "body"}
+	{Matrix34
+		0	-1	0
+		1	0	0
+		0	0	1
+		-2.094	-26.055	3.4555
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living churchill_kangaroo.mdl volume "body5" added
+{Volume "body5"
+	{Box 2 107 14}
+	{Bone "body"}
+	{Matrix34
+		0	1	0
+		-1	0	0
+		0	0	1
+		-2.094	25.945	3.4555
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living churchill_kangaroo.mdl volume "crew" added
+{Volume "crew"
+	{Box 25.9021 24.5327 11.8791}
+	{Bone "body"}
+	{Matrix34
+		1	0	0
+		0	-1	0
+		0	0	1
+		0.878879	0.267307	4.62556
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living churchill_kangaroo.mdl volume "inventory" added
+{Volume "inventory"
+	{Box 18.3884 7.45794 7.30021}
+	{Bone "body"}
+	{Matrix34
+		1	0	0
+		0	-1	0
+		0	0	1
+		-1.15618	-7.52428	3.21318
 	}
 }
 

@@ -54,8 +54,14 @@
 {Volume "body"
 }
 {Volume "stan1"
+	{thickness 5}	; 2026-12-03 (owner 104.1: "check realistic figure"): stan1 tripod leg 7 -> 5 [E]: a steel tube or pressed steel leg, a shot through it crosses two thin walls, so a few mm of steel; the one game figure for MG tripod legs is MACE Type 92 tripod leg1-3 5 [M] (stationary_type_92_hmg_short.def:6-14); one figure for every MG tripod leg; was 7
+	; 2026-12-03 owner 93.2: "old carriage": stan1 tripod leg read 0 (no figure), now 7
 }
 {Volume "stan2"
+	{thickness 5}	; 2026-12-03 (owner 104.1: "check realistic figure"): stan2 tripod leg 7 -> 5 [E]: a steel tube or pressed steel leg, a shot through it crosses two thin walls, so a few mm of steel; the one game figure for MG tripod legs is MACE Type 92 tripod leg1-3 5 [M] (stationary_type_92_hmg_short.def:6-14); one figure for every MG tripod leg; was 7
+	; 2026-12-03 owner 93.2: "old carriage": stan2 tripod leg read 0 (no figure), now 7
 }
 {Volume "stan3"
+	{thickness 5}	; 2026-12-03 (owner 104.1: "check realistic figure"): stan3 tripod leg 7 -> 5 [E]: a steel tube or pressed steel leg, a shot through it crosses two thin walls, so a few mm of steel; the one game figure for MG tripod legs is MACE Type 92 tripod leg1-3 5 [M] (stationary_type_92_hmg_short.def:6-14); one figure for every MG tripod leg; was 7
+	; 2026-12-03 owner 93.2: "old carriage": stan3 tripod leg read 0 (no figure), now 7
 }

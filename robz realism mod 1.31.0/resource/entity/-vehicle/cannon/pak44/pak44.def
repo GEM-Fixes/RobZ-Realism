@@ -7,6 +7,8 @@
 	{PatherID "cannon.large"}
 
 	("armor_heavy")
+	{armor {setting "gun" {thickness 30}}}	; 2026-12-03 armour split ("Then keep working on the armor updates"; 85.1 "use actual"): gun 30 [M] pak_44.def:20 barrel and cradle (MACE, assumes base Gates of Hell macros), was 7
+	{armor {setting "wheel" {thickness 0.5}}}	; 2026-12-03 armour split ("Then keep working on the armor updates"; 85.1 "use actual"): wheel 0.5 [M] pak_44.def:28-31 pneumatic wheel, was 14
 	{placer
 		{place "gunner" {visor "main"} {useVision 0}}
 		{place "commander" {visor "main"} {useVision 0}}
@@ -22,20 +24,20 @@
 		{component "body"}
 	}
 	{Volume "turret1"
-		{thickness 15}
+		; {thickness 15}	; 2026-12-03 ("get all the entities done, dont stop"): setup fault d, own 15 was hidden by the turret area 7 and never read; the area figure stays (top carriage or shield not told apart, no source placed)
 		{tags "turret"}
 		{component "turret"}
 	}
 	{Volume "turret2"
-		{thickness 10}
+		; {thickness 10}	; 2026-12-03 ("get all the entities done, dont stop"): setup fault d, own 10 was hidden by the turret area 7 and never read; the area figure stays (top carriage, no source)
 		{tags "turret"}
 		{component "turret"}
 	}
 	{Volume "gun"
-		{thickness 10}
+		; {thickness 10}	; 2026-12-03 ("get all the entities done, dont stop"): setup fault d, own 10 was hidden by the gun area 30 and never read; the area figure stays ([M] pak_44.def barrel 30)
 	}
 	{Volume "gun_rot"
-		{thickness 10}
+		; {thickness 10}	; 2026-12-03 ("get all the entities done, dont stop"): setup fault d, own 10 was hidden by the gun area 30 (armour tool reads gun_rot in the gun area) and never read; the area figure stays ([M] pak_44.def barrel 30)
 		{tags "turret"}
 		{component "turret"}
 	}

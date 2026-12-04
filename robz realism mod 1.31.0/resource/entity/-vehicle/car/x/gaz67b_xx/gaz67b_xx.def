@@ -1,0 +1,44 @@
+; 2026-12-03 (owner: "Copy them"): wreck job 4.
+; Copied from the base game (same virtual path) on 2026-12-03 so that this mod copy overrides the base wreck def.
+; Why: the wreck model now carries the hit volumes of the living gaz67b (mod copy of the wreck .mdl); each volume
+; below takes the figures the living def reads now. Only this .def and the .mdl are copied; meshes, textures and animations stay in the base game.
+{game_entity
+	{Extension "gaz67b_xx.mdl"}
+	{Volume "pivot_front"
+	}
+	{Volume "wheelright1"
+	}
+	{Volume "wheelleft1"
+	}
+	{Volume "wheelleft2"
+	}
+	{Volume "wheelright2"
+	}
+	{Volume "part5"
+	}
+	{Volume "part3"
+	}
+	{Volume "part1"
+	}
+	{Volume "part4"
+	}
+	{Volume "part2"
+	}
+	{Volume "inventory"
+		{thickness 0.2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living gaz67b volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{Volume "body"
+	}
+	{Volume "engine"
+	}
+	{volume "body1"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 1.5/1.5/1.5/1.5/1.5/1.5 before
+		{tags "body"}	; living tags of the copied volume, was none
+		{thickness 1.5	; 2026-12-03 (owner: "Copy them"): wreck volume = the living gaz67b volume (same shape), takes what the living reads now; was 1.5/1.5/1.5/1.5/1.5/1.5 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "inbody"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living gaz67b volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+}

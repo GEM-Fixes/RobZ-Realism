@@ -634,6 +634,39 @@
 	{Bone "body"}
 	{Position -1.55537	-0.0349592	-12.596}
 }
+; 2026-11-30 (owner: "yes begin doing it", armour split wave 18b; owner Set 72: "each layer"): new box body4 on bone body, the 30 mm bolted-on plate over the upright nose plate (face of body side 1, tilt 0.3882 deg, 2 triangles), sized on that face, 0.6 units thick, outside it; thickness in the def; was: no volume
+{Volume "body4"
+	{Box 0.6 37.9595 6.9198}
+	{Bone "body"}
+	{Matrix34
+		1	0	0.0068
+		0	1	0
+		-0.0068	0	1
+		49.2112	-0.035	-1.0465
+	}
+}
+; 2026-11-30 (owner: "yes begin doing it", armour split wave 18b; owner Set 72: "each layer"): new box body5 on bone body, the 30 mm bolted-on plate over the lower nose plate (face of body side 1, tilt 20.0425 deg, 2 triangles), sized on that face, 0.6 units thick, outside it; thickness in the def; was: no volume
+{Volume "body5"
+	{Box 0.6 37.9595 8.609}
+	{Bone "body"}
+	{Matrix34
+		0.9394	0	-0.3427
+		0	1	0
+		0.3427	0	0.9394
+		47.7412	-0.035	-8.655
+	}
+}
+; 2026-11-30 (owner: "yes begin doing it", armour split wave 18b; owner Set 72: "each layer"): new box body6 on bone body, the 30 mm bolted-on plate over the casemate front (face of body2 side 1, tilt 17.4788 deg, 2 triangles), sized on that face, 0.6 units thick, outside it; thickness in the def; was: no volume
+{Volume "body6"
+	{Box 0.6 38.0798 5.7378}
+	{Bone "body"}
+	{Matrix34
+		0.9538	0	0.3004
+		0	1	0
+		-0.3004	0	0.9538
+		32.615	-0.0096	8.7377
+	}
+}
 {Volume "engine"
 	{Box 21.3959 12.9158 20.2217}
 	{Bone "engine"}

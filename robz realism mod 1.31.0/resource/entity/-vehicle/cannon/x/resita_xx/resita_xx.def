@@ -2,4 +2,31 @@
 	{Extension "resita_xx.mdl"}
 	{Volume "part3"
 	}
+	{volume "shield1"	; 2026-12-03 (owner: "get all the entities done"): added, the wreck read 0/0/0/0/0/0 here
+		{thickness 6	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living resita figures (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "shield2"	; 2026-12-03 (owner: "get all the entities done"): added, the wreck read 0/0/0/0/0/0 here
+		{thickness 6	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living resita figures (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "shield"	; 2026-12-03 (owner: "get all the entities done"): added, the wreck read 0/0/0/0/0/0 here
+		{thickness 6	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living resita figures (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "shieldb"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{tags "shield"}	; living tags of the copied volume, was none
+		{thickness 6	; 2026-12-03 (owner: "Copy them"): wreck volume = the living resita volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "shield1b"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{tags "shield"}	; living tags of the copied volume, was none
+		{thickness 6	; 2026-12-03 (owner: "Copy them"): wreck volume = the living resita volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "shield2b"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{tags "shield"}	; living tags of the copied volume, was none
+		{thickness 6	; 2026-12-03 (owner: "Copy them"): wreck volume = the living resita volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
 }

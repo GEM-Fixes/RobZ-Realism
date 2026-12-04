@@ -45,35 +45,60 @@
 
 
 
-	("vol_body_plate_lower" name(body) mm(8))
-	("vol_body_plate_lower" name(body1) mm(14.5))
+	; 2026-11-30 armour split ("yes begin doing it"): hull plates of the Sd.Kfz. 250 from [G] sdkfz250a_1.ext:16-46; own
+	;   figures are read (armoredcar.ext sets no area figure). Slots mapped on the model (gerhalf/geo). engine.vol: the deck
+	;   was re-tagged from the front slot (with the nose) to the top slot (gerhalf/apply_vol.js).
+	{volume "body"	; lower hull tub
+		{tags "body"}
+		{component "body"}
+		{thickness 8	; 2026-11-30 armour split ("yes begin doing it"): sides, belly, lower rear, [G] sdkfz250a_1.ext:17; was 8
+			{right	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner face against the nose box; was 8
+			{bottom	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner face: compartment floor (open top above); was 8
+		}
+	}
+	("vol_body_plate_lower" name(body1) mm(10))	; 2026-11-30 armour split ("yes begin doing it"): driver front plate (upper hull front), [G] sdkfz250a_1.ext:27; was 14.5
 	("vol_body_plate_lower" name(body2) mm(8))
-	("vol_body_plate_lower" name(body3) mm(8))
-	("vol_body_plate_lower" name(body4) mm(8))
+	{volume "body3"	; hull side
+		{tags "body"}
+		{component "body"}
+		{thickness 8	; 2026-11-30 armour split ("yes begin doing it"): upper and lower side plates, [G] sdkfz250a_1.ext:21; was 8
+			{right	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner face against the nose box; was 8
+			{bottom	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner face (wall inside the hull); was 8
+		}
+	}
+	{volume "body4"	; hull side
+		{tags "body"}
+		{component "body"}
+		{thickness 8	; 2026-11-30 armour split ("yes begin doing it"): upper and lower side plates, [G] sdkfz250a_1.ext:21; was 8
+			{right	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner face against the nose box; was 8
+			{bottom	0.1}	; 2026-11-30 armour split ("yes begin doing it"): inner face (wall inside the hull); was 8
+		}
+	}
 	("vol_body_plate_lower" name(body5) mm(8))
 	{volume "engine"
 		{tags "engine"}
 		{component "engine"}
 		{thickness 8
+			{top	6}	; 2026-11-30 armour split ("yes begin doing it"): engine deck (form b, own slot), [G] sdkfz250a_1.ext:41; was 8
 			{front	14.5}
 		}
 	}
-	{volume "turret"
-		{tags "turret"}
-		{component "turret"}
-		{thickness 8}
-	}
+	;{volume "turret"	; 2026-12-03 (owner: "get all the entities done"): dead line, sdkfz250_10.mdl (gun only) has no volume turret; kept as a comment, was live
+		;{tags "turret"}
+		;{component "turret"}
+		;{thickness 8}
+	;}
 	{volume "gun"
 		{thickness 8}
 	}
 	{component "gun"
 		{RepairTime 20}
 	}
-	{volume "gun_rot"
-		{tags "gun"}
-		{component "gun"}
-		{thickness 8}
-	}
+	;{volume "gun_rot"	; 2026-12-03 (owner: "get all the entities done"): dead line, sdkfz250_10.mdl (gun only) has no volume gun_rot; kept as a comment, was live
+		;{tags "gun"}
+		;{component "gun"}
+		;{thickness 8}
+	;}
 	("armor_medium" args 1.0)
 	{Placer
 		{place "attach01"

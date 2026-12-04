@@ -101,14 +101,15 @@
 	{Bone "body"}
 	{Position 21.1242	-0.353829	7.74285}
 }
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living botond.mdl volume "body" replaces the wreck volume of that name
 {Volume "body"
-	{Box 107.419 12.0142 16.8974}
+	{Box 107.419 6.23595 16.8974}
 	{Bone "body"}
 	{Matrix34
 		1	0	0
 		0	0	1
 		0	-1	0
-		0.868175	-0.358598	-5.19565
+		0.90882	0.00536334	-1.55608
 	}
 }
 {Volume "part1"
@@ -160,4 +161,22 @@
 		0	-0.0468172	0.998903
 		2.6792	1.10644	-2.49139
 	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living botond.mdl volume "fuel" added
+{Volume "fuel"
+	{Box 7.69648 27.3428 5.9749}
+	{Bone "body"}
+	{Position 15.8649	-0.142917	4.27111}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living botond.mdl volume "inventory" added
+{Volume "inventory"
+	{Box 7.69648 27.3428 5.9749}
+	{Bone "body"}
+	{Position 3.25863	-0.142918	4.27111}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living botond.mdl volume "ram" added
+{Volume "ram"
+	{Polyhedron "ram.vol"}
+	{Bone "body"}
+	{Position -0.00976014	0.000488799	-15.2896}
 }

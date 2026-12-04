@@ -3,6 +3,11 @@
 	{Volume "body1"
 	}
 	{Volume "body2"
+		{thickness 30	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living stug3f_8 figures (geometry differs, slots agree); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{front 50}	; was 0
+			{top 10}	; was 0
+			{bottom 0.1}	; was 0
+		}
 	}
 	{Volume "gun"
 	}
@@ -19,5 +24,43 @@
 	{Volume "trackleft"
 	}
 	{Volume "trackright"
+	}
+	{volume "body3"	; 2026-12-03 (owner: "get all the entities done"): added, the wreck read 0/0/0/0/0/0 here
+		{thickness 30	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living stug3f_8 figures (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{front 0.1}	; was 0
+			{top 16}	; was 0
+			{bottom 0.1}	; was 0
+		}
+	}
+	{volume "body"	; 2026-12-03 (owner: "get all the entities done"): added, the wreck read 0/0/0/0/0/0 here
+		;{thickness 30	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living stug3f_8 figures (geometry differs, mapped by face direction); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			;{front 50}	; was 0
+			;{top 0.1}	; was 0
+			;{bottom 15}	; was 0
+		;}
+		{thickness 30	; 2026-12-03 (owner: "Copy them"): wreck volume = the living stug3f_8 volume (same shape), takes what the living reads now; was 50/0.1/30/30/30/15 (front/top/left/right/rear/bottom)
+			{front 50}	; was 50
+			{top 0.1}	; was 0.1
+			{right 25}	; was 30
+			{bottom 15}	; was 15
+		}
+	}
+	{volume "body4"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{tags "body"}	; living tags of the copied volume, was none
+		{thickness 30	; 2026-12-03 (owner: "Copy them"): wreck volume = the living stug3f_8 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{rear 0.1}	; was 0
+		}
+	}
+	{volume "body5"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{tags "body"}	; living tags of the copied volume, was none
+		{thickness 30	; 2026-12-03 (owner: "Copy them"): wreck volume = the living stug3f_8 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{rear 0.1}	; was 0
+		}
+	}
+	{volume "body6"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{tags "body"}	; living tags of the copied volume, was none
+		{thickness 30	; 2026-12-03 (owner: "Copy them"): wreck volume = the living stug3f_8 volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{rear 0.1}	; was 0
+		}
 	}
 }

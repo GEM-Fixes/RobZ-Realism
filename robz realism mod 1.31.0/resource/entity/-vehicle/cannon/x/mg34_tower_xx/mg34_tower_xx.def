@@ -1,0 +1,28 @@
+; 2026-12-03 (owner: "Copy them"): wreck job 4.
+; Copied from the base game (same virtual path) on 2026-12-03 so that this mod copy overrides the base wreck def.
+; Why: the wreck model now carries the hit volumes of the living mg34_tower (mod copy of the wreck .mdl); each volume
+; below takes the figures the living def reads now. Only this .def and the .mdl are copied; meshes, textures and animations stay in the base game.
+{game_entity
+	{Extension "mg34_tower_xx.mdl"}
+	{Volume "part1"
+	}
+	{Volume "part2"
+	}
+	{Volume "stan"
+	}
+	{volume "body1"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 3/3/3/3/3/3 before
+		{tags "body"}	; living tags of the copied volume, was none
+		{thickness 3	; 2026-12-03 (owner: "Copy them"): wreck volume = the living mg34_tower volume (same shape), takes what the living reads now; was 3/3/3/3/3/3 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "body2"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 3/3/3/3/3/3 before
+		{tags "body"}	; living tags of the copied volume, was none
+		{thickness 3	; 2026-12-03 (owner: "Copy them"): wreck volume = the living mg34_tower volume (same shape), takes what the living reads now; was 3/3/3/3/3/3 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "body3"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 3/3/3/3/3/3 before
+		{tags "body"}	; living tags of the copied volume, was none
+		{thickness 3	; 2026-12-03 (owner: "Copy them"): wreck volume = the living mg34_tower volume (same shape), takes what the living reads now; was 3/3/3/3/3/3 (front/top/left/right/rear/bottom)
+		}
+	}
+}

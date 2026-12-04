@@ -3,43 +3,106 @@
 	{Extension "m2_xx.mdl"}
 	{Volume "trackleft"
 		{tags "body"}
-		{thickness 10}
+		;{thickness 10}
+		{thickness 20	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living m2halftrack figures (same volume); was 10/10/10/10/10/10 (front/top/left/right/rear/bottom)
+		}
 	}
 	{Volume "trackright"
 		{tags "body"}
-		{thickness 10}
+		;{thickness 10}
+		{thickness 20	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living m2halftrack figures (same volume); was 10/10/10/10/10/10 (front/top/left/right/rear/bottom)
+		}
 	}
 	{Volume "wheelright1"
 		{tags "body"}
-		{thickness 6}
+		;{thickness 6}
+		{thickness 5	; 2026-12-03 (owner: "get all the entities done"): own 6 mm was hidden by the living class area; the def now gives the figures the wreck reads there
+		}
 	}
 	{Volume "wheelleft1"
 		{tags "body"}
-		{thickness 6}
+		;{thickness 6}
+		{thickness 5	; 2026-12-03 (owner: "get all the entities done"): own 6 mm was hidden by the living class area; the def now gives the figures the wreck reads there
+		}
 	}
-	("vol_body_plate" name(body2) mm(8))
-	("vol_body_plate" name(body1) mm(8))
-	("vol_body_plate" name(body3) mm(8))
-	("vol_body_plate" name(body4) mm(8))
+	;("vol_body_plate" name(body2) mm(8))	; 2026-12-03 (owner: "get all the entities done"): macro line replaced by the block below, was mm(8) on every side
+	{volume "body2"
+		{tags "body"}
+		{component "body"}
+		{thickness 6.35	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living m2halftrack figures (geometry differs, slots agree); was 8/8/8/8/8/8 (front/top/left/right/rear/bottom)
+			{front 12.7}	; was 8
+			{top 0.1}	; was 8
+			{rear 0.1}	; was 8
+		}
+	}
+	;("vol_body_plate" name(body1) mm(8))	; 2026-12-03 (owner: "get all the entities done"): macro line replaced by the block below, was mm(8) on every side
+	{volume "body1"
+		{tags "body"}
+		{component "body"}
+		{thickness 6.35	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living m2halftrack figures (geometry differs, slots agree); was 8/8/8/8/8/8 (front/top/left/right/rear/bottom)
+			{front 0.1}	; was 8
+			{rear 0.1}	; was 8
+		}
+	}
+	;("vol_body_plate" name(body3) mm(8))	; 2026-12-03 (owner: "get all the entities done"): macro line replaced by the block below, was mm(8) on every side
+	{volume "body3"
+		{tags "body"}
+		{component "body"}
+		{thickness 6.35	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living m2halftrack figures (same volume); was 8/8/8/8/8/8 (front/top/left/right/rear/bottom)
+		}
+	}
+	;("vol_body_plate" name(body4) mm(8))	; 2026-12-03 (owner: "get all the entities done"): macro line replaced by the block below, was mm(8) on every side
+	{volume "body4"
+		{tags "body"}
+		{component "body"}
+		{thickness 6.35	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living m2halftrack figures (same volume); was 8/8/8/8/8/8 (front/top/left/right/rear/bottom)
+		}
+	}
 	("vol_body_plate" name(part5) mm(8))
-	{Volume "Part1"
-		{tags "body"}
-		{thickness 8}
-	}
-	{Volume "part4"
-		{tags "body"}
-		{thickness 8}
-	}
+	;{Volume "Part1"	; 2026-12-03 (owner: "get all the entities done"): the wreck model has no volume "Part1", line kept as a comment
+		;{tags "body"}
+		;{thickness 8}
+	;}
+	;{Volume "part4"	; 2026-12-03 (owner: "get all the entities done"): the wreck model has no volume "part4", line kept as a comment
+		;{tags "body"}
+		;{thickness 8}
+	;}
 	{Volume "part3"
 		{tags "body"}
 		{thickness 8}
 	}
-	{Volume "part2"
-		{tags "body"}
-		{thickness 8}
-	}
+	;{Volume "part2"	; 2026-12-03 (owner: "get all the entities done"): the wreck model has no volume "part2", line kept as a comment
+		;{tags "body"}
+		;{thickness 8}
+	;}
 	{Volume "engine"
 		{tags "body"}
-		{thickness 8}
+		;{thickness 8}
+		{thickness 6.35	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living m2halftrack figures (geometry differs, slots agree); was 8/8/8/8/8/8 (front/top/left/right/rear/bottom)
+			{front 12.7}	; was 8
+			{rear 0.1}	; was 8
+		}
+	}
+	{volume "body5"	; 2026-12-03 (owner: "get all the entities done"): added, the wreck read 0/0/0/0/0/0 here
+		{thickness 6.35	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living m2halftrack figures (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "body6"	; 2026-12-03 (owner: "get all the entities done"): added, the wreck read 0/0/0/0/0/0 here
+		{thickness 6.35	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living m2halftrack figures (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "body7"	; 2026-12-03 (owner: "get all the entities done"): added, the wreck read 0/0/0/0/0/0 here
+		{thickness 6.35	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living m2halftrack figures (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "inventory"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{tags "explosive"}	; living tags of the copied volume, was none
+		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living m2halftrack volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "sticky"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{tags "grenade_fg_target"}	; living tags of the copied volume, was none
+		{thickness 0	; 2026-12-03 (owner: "Copy them"): wreck volume = the living m2halftrack volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
 	}
 }

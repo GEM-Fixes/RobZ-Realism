@@ -156,6 +156,9 @@ Build order: post.js, canister_test.js, fuze_test.js, gridgen.js --write, then `
 `node build/blast_f/fcheck.js`. fbuild.js keeps build/blast_f/fbuild-manifest.txt (the ammo files it wrote) and on
 each run deletes the copies in it whose RobZ file is gone or no longer converted (RobZ renames); fcheck.js fails on
 any ladder copy without a RobZ file of the same path.
+Then, 2026-11-30: `node build/canister_v2.js` (second canister build for 37 and 76 mm, corrected 76 mm shrapnel;
+run it after every script that writes human.inc, the gun copies or dummy.inc) and last `node build/lane76.js` (the
+76 mm lane: T-34/76 and 115 men; post.js and gridgen.js rewrite the unit block of 0.mi and drop the lane).
 canister_test.js writes human.inc too: run after it, the F handler is gone and the G1 bands come back; run
 fbuild.js again after it. With the F human.inc the g1test round (sourced 0.00101-0.00103) reads as
 ladder rung 32 (about 2 % kill), not as G1.

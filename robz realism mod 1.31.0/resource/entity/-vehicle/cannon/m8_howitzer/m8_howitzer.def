@@ -3,6 +3,11 @@
 	{props "vehicle" "cannon" "cannon_small" "wheeled" "vision_cannon_low" "muzzle_medium_no_blast" "gun_mode_change" "medium_weapons"}
 	{PatherID "cannon.small"}
 	("armor_light")
+	{armor	; 2026-11-30 armour split (owner: "Then keep working on the armor updates"; "Assume goh is right"): per-part figures, merged by name into the armor_light areas (DMG-23); source [G] 75mm_m1a1.def
+		; 2026-12-03 (owner item 85.1: "use actual"): carriage keep the armor_light value (body 10): the Gates of Hell figure is a class figure, no real figure for this part
+		{setting "gun" {thickness 30}}	; 2026-11-30 ("Then keep working on the armor updates") barrel and cradle with recoil gear 30 mm, [G] 75mm_m1a1.def gun thickness(30); was 7 (armor_light class figure)
+		{setting "wheel" {thickness 0.5}}	; 2026-11-30 ("Then keep working on the armor updates") pneumatic tyres 0.5 mm, [G] 75mm_m1a1.def wheel 0.5; was 10 (armor_light class figure)
+	}
 	{collider "cannon_small"}
 
 	; --- Godny hitbox armor (ported from GodnyMod: m8_howitzer.def) ---

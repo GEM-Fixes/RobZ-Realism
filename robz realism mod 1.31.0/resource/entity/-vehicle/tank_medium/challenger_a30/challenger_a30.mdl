@@ -279,7 +279,8 @@
 				{Position 66.6387	25.2969	-1.25259}
 				{VolumeView "shieldl1.ply"}
 			}
-			{bone "sheildl3"
+			; 2026-12-03 (owner: "get all the entities done"): bone name misspelt "sheildl3": the skirt scripts cut "shieldl3" by bone name (general_scripts_defines.inc cut_shield_part), so this left skirt plate was never cut; name corrected, the mesh file sheildl3.ply is kept as it is; only this folder reads this model; was "sheildl3"
+			{bone "shieldl3"
 				{Position 49.672	29.6431	-1.88942}
 				{VolumeView "sheildl3.ply"}
 			}

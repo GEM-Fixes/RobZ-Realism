@@ -32,7 +32,7 @@
 		{healthDamage 500}	; the man the shell itself strikes dies 2026-11-29
 		{projectileDamage 4}	; pierce at the muzzle, mm (study 9.3) 2026-11-29
 		{projectileDamageTable {0 4} {20 2} {39 1}}	; study 9.3 real 0 / 50 / 100 m x k 0.3917 (game m per real m) 2026-11-29
-		{bullet_view "howitzer_shell" {tail "canister_tail_37" "basis"}}	; the tail fx emits canister_carrier_37 2026-11-29
+		{bullet_view "howitzer_shell" {tail "canister_tail_37" "root"}}	; the tail fx emits canister_carrier_37 2026-11-29 | 2026-11-30 (owner: "the zones are not working"): tail bone "root", was "basis". The shell model has no bone basis, so the engine left the tail off and no carrier was made (eEntityAPI.cpp:177-180)
 	}
 
 	("accuracy_low")

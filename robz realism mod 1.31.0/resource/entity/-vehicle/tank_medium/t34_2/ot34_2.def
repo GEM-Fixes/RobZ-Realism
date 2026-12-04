@@ -9,13 +9,30 @@
 
 	("vol_body_part_component_first" name(body1))
 	("vol_body_part_component_first" name(body2))
+	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18b; "Assume goh is right"): own plates of body1 (lower hull); Gates of Hell t3476_42 (OT-34 hull = T-34/76 1942, as the mantlet line of this def); was every slot from the class area body(47 47 47 22)
+	{volume "body1"
+		{thickness 45	; base: lower hull side 45 and the lower glacis and nose (front) 45, [G] t3476_42.ext:31-32; read on front, left, right; was 47
+			{rear	40}	; lower rear plate 40, [G] t3476_42.ext:67 (engine1 rear); was 47
+			{top	0.1}	; inner top under body2 (triangles 18, 19 re-tagged from bottom, form b), not a plate, method (exit face test); was 22
+			{bottom	20}	; belly 20, [G] t3476_42.ext:34; was 22
+		}
+	}
+	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18b; "Assume goh is right"): own plates of body2 (superstructure); Gates of Hell t3476_42 (OT-34 hull = T-34/76 1942, as the mantlet line of this def); was every slot from the class area body(47 47 47 22)
+	{volume "body2"
+		{thickness 40	; base: upper hull side 40, [G] t3476_42.ext:39, and the upper rear plate 40, :67; read on rear, left, right; was 47
+			{front	45}	; glacis 45, [G] t3476_42.ext:40; was 47
+			{top	16}	; hull roof and engine deck 16, [G] t3476_42.ext:41; was 22
+			{bottom	16}	; inner floor of the superstructure 16, [G] t3476_42.ext:43; was 22
+		}
+	}
 	{Volume "Gun"
-		{thickness 30}
+		;	{thickness 30}	2026-12-03 (owner 2026-12-03: "get all the entities done, dont stop"): leftover own figure, hidden by the "gun" area (front 30 reads 25, top 30 reads 25, left 30 reads 25, right 30 reads 25, rear 30 reads 25, bottom 30 reads 25; eGameEntityArmor.cpp:135), now a comment; the figure read does not change
 	}
 	("vol_turret_part_component_first" name(turret1))
 	("vol_turret_part_component_first" name(turret2))
 
-	("armor_medium" turret(70 52 52 20) body(47 47 47 22))
+	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18b; "Assume goh is right"): body area 0 so the own plates of body1 and body2 above are read (area 0 = own slot, eGameEntityArmor.cpp:135-137); turret area not changed (not part of this job); was body(47 47 47 22)
+	("armor_medium" turret(70 52 52 20) body(0 0 0 0))
 	("armor_mantlet" t(40))
 	; 2026-11-29 (owner: "fix it"; "Assume goh is right"): ot34.mdl names its mantlet "mantled", which the "mantlet*" area does not
 	;   cover (its first tag is the model name "mantled"): it read 0 on every slot. Own figure 45 on every slot (layered,

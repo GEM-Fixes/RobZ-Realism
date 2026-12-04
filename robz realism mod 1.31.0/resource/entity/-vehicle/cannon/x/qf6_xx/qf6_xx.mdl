@@ -1,0 +1,194 @@
+;Exported by: dementor
+;Date:        Mon Apr 21 17:13:55 2008
+;File:        D:\ASL7000\-Model-\QF6\QF_6_6_xx.max
+{Skeleton
+	{bone "basis"
+		{Orientation
+			1	0	0
+			0	-1	0
+			0	0	1
+		}
+		{bone "body"
+			{parameters "CommonMesh;ID=body;"}
+			{Matrix34
+				0.996195	0	0.0871557
+				0	1	0
+				-0.0871557	0	0.996195
+				-2.92309	-1.73515	9.51601
+			}
+			{VolumeView "body.ply"}
+			{bone revolute "turret"
+				{parameters "ID=turret;"}
+				{animation
+					{sequence "break" {file "turret_b.anm"}}
+				}
+				{Matrix34
+					0.999885	0.0151344	-0.00131903
+					-0.0151344	0.984808	-0.172987
+					-0.00131907	0.172987	0.984923
+					0.0432925	0.182825	-0.217317
+				}
+				{VolumeView "turret.ply"}
+				{bone revolute "gun_rot"
+					{parameters "ID=gun;"}
+					{animation
+						{sequence "break" {file "gun_b.anm"} {speed 0.8}}
+					}
+					{Matrix34
+						0.338194	0.00582711	0.941059
+						-0.940035	-0.0449428	0.338104
+						0.0442639	-0.998973	-0.00972164
+						0.972896	0.156866	7.93874
+					}
+					{VolumeView "gun_rot.ply"}
+					{bone "gun"
+						{parameters "ID=gun;"}
+						{Matrix34
+							0	1	0
+							-1	0	0
+							0	0	1
+							-6.64175	-13.2068	0.172647
+						}
+						{VolumeView "gun.ply"}
+					}
+				}
+			}
+			{bone revolute "wheelr"
+				{parameters "ID=wheelright;Radius=0.4;"}
+				{Matrix34
+					-0.984808	0	0.173648
+					0.173648	0	0.984808
+					0	1	0
+					2.89137	-14.937	-2.02086
+				}
+				{VolumeView "wheelr.ply"}
+			}
+			{bone "standl"
+				{parameters "ID=standL;"}
+				{Matrix34
+					0.5	0.866026	0
+					-0.866026	0.5	0
+					0	0	1
+					0.043293	0.182825	-0.217317
+				}
+				{VolumeView "standl.ply"}
+			}
+			{bone "standr"
+				{parameters "ID=standR;"}
+				{Matrix34
+					-0.5	0.866025	0
+					-0.866025	-0.5	0
+					0	0	1
+					0.043293	0.182825	-0.217317
+				}
+				{VolumeView "standr.ply"}
+			}
+			{bone revolute "wheell"
+				{parameters "ID=wheelleft;Radius=0.4;"}
+				{Matrix34
+					1	0	0
+					0	0	-1
+					0	1	0
+					2.89138	15.079	-2.02086
+				}
+				{VolumeView "wheell.ply"}
+			}
+		}
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living qf6.mdl volume "body" replaces the wreck volume of that name
+{Volume "body"
+	{Box 5.0 24.0 4.0}
+	{Bone "body"}
+	{Position 0.0	0.0	0.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living qf6.mdl volume "gun_rot" replaces the wreck volume of that name; .vol gun_rot.vol copied as gun_rot_live.vol
+{Volume "gun_rot"
+	{Polyhedron "gun_rot_live.vol"}
+	{Bone "gun_rot"}
+	{Matrix34
+		0	0	-1
+		0	1	0
+		1	0	0
+		-17.2374	-48.6494	29.6734
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living qf6.mdl volume "gun" replaces the wreck volume of that name
+{Volume "gun"
+	{Cylinder 1.52956 50.0648}
+	{Bone "gun"}
+	{Matrix34
+		0	0	-1
+		0	-1	0
+		-1	0	0
+		3.11219	-7.93503	-0.0925981
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living qf6.mdl volume "standl" replaces the wreck volume of that name
+{Volume "standl"
+	{Polyhedron "standl.vol"}
+	{Bone "standl"}
+	{Position -29.5166	-49.6223	-9.2987}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living qf6.mdl volume "standr" replaces the wreck volume of that name
+{Volume "standr"
+	{Polyhedron "standr.vol"}
+	{Bone "standr"}
+	{Position -29.5166	-49.6223	-9.2987}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living qf6.mdl volume "turret" replaces the wreck volume of that name
+{Volume "turret"
+	{Box 6.0 9.0 8.0}
+	{Bone "turret"}
+	{Position -2.0	0.0	6.0}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living qf6.mdl volume "wheell" replaces the wreck volume of that name
+{Volume "wheell"
+	{Cylinder 6.71019 3.22878}
+	{Bone "wheell"}
+	{Matrix34
+		0.996195	0.0871557	0
+		0.0871557	-0.996195	0
+		0	0	-1
+		0.0182595	-0.0477463	-0.145545
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living qf6.mdl volume "wheelr" replaces the wreck volume of that name
+{Volume "wheelr"
+	{Cylinder 6.71019 3.22878}
+	{Bone "wheelr"}
+	{Matrix34
+		-0.996195	0.0871556	0
+		0.0871556	0.996195	0
+		0	0	-1
+		-0.00970993	0.0501864	0.0394015
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living qf6.mdl volume "shield1" added; .vol turret.vol copied as turret_live.vol
+{Volume "shield1"
+	{Polyhedron "turret_live.vol"}
+	{Bone "turret"}
+	{Matrix34
+		0	1	0
+		-0.996195	0	0.0871557
+		0.0871557	0	0.996195
+		-1.57693	-0.0123613	-9.20087
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living qf6.mdl volume "shield2" added
+{Volume "shield2"
+	{Polyhedron "body.vol"}
+	{Bone "body"}
+	{Matrix34
+		0	1	0
+		-1	0	0
+		0	0	1
+		7.28412	-2.68028	-3.6627
+	}
+}
+; 2026-12-03 wreck job 4 (owner: "Copy them"): living qf6.mdl volume "turret_repair" added
+{Volume "turret_repair"
+	{Box 10.0 23.0 9.0}
+	{Bone "turret"}
+	{Position -6.0	0.0	6.0}
+}

@@ -1,0 +1,342 @@
+; TEST COPY of RobZ entity/fx/weapon/canister_tail_76.def (canister_v2 2026-11-30, build/canister_v2.js).
+; Tail fx of the 76 mm canister shell. Emits two carriers along the line of the shell: canister_near_76 (60 m/s, rings
+; 3.5 to 22.5 m) and canister_carrier_76 (150 m/s, rings from there to 142.5 m). No smoke trail.
+; TEST canister_v7 2026-11-30 (owner: "Okay do the sprites. Would there be a way to precalculate where they would hit cheaply to spawn fx?"): views balls_1 to balls_5 throw the real ball count, 549, as sprite particles: no entity,
+; no script, no damage (the rings of the carriers do the killing). Each ball is a short streak; where it meets the ground it
+; stops and turns into a dust puff. Balls still in the air at the end of their life just end. Not run in the game.
+{fx
+	{particleview "near"
+		{entitygenerator
+			{emissionarea
+				{alpha0 0}	; along the shell's line
+				{alpha1 0}
+				{radius 0}	; 2026-11-30 (owner: "the bullets in the skeletons are spinning, way to large, and not numerous enough"): the push goes through the carrier's centre, so it cannot spin; was 0.01 (a random point 0.01 m off the centre) |
+			}
+			{particleinit
+				{speed 60}	; m/s at the start; air drag slows it (time constant 2 s), ring times allow for that
+				{lifetime 0.428}	; s
+			}
+			{entity "canister_near_76"}	; 2026-11-30 (owner: "You can drop the smoke trail. All the subzones need to look like an array of bullets fx"): no smoke trail any more
+			{totalparticles 1}	; one carrier per shot
+			{particlesinblock 1}
+			{timetolive 0.05}	; emits at the muzzle only
+		}
+	}
+	{particleview "carrier"
+		{entitygenerator
+			{emissionarea
+				{alpha0 0}	; along the shell's line
+				{alpha1 0}
+				{radius 0}	; 2026-11-30 (owner: "the bullets in the skeletons are spinning, way to large, and not numerous enough"): the push goes through the carrier's centre, so it cannot spin; was 0.01 (a random point 0.01 m off the centre) |
+			}
+			{particleinit
+				{speed 150}	; m/s at the start; air drag slows it (time constant 2 s), ring times allow for that
+				{lifetime 1.206}	; s
+			}
+			{entity "canister_carrier_76"}	; 2026-11-30 (owner: "You can drop the smoke trail. All the subzones need to look like an array of bullets fx"): no smoke trail any more
+			{totalparticles 1}	; one carrier per shot
+			{particlesinblock 1}
+			{timetolive 0.05}	; emits at the muzzle only
+		}
+	}
+	{particleview "balls_1"	; TEST canister_v7 2026-11-30 (owner: "Okay do the sprites. Would there be a way to precalculate where they would hit cheaply to spawn fx?"): 77 of the 549 balls, lobe 1 of 5
+		{generator
+			{emissionarea
+				{radius 0}	; all from the point of the shell
+				{alpha0 0}
+				{alpha1 1.3233 1.3233}	; degrees off the line of the lobe: 0 to 2.65 (0.4 of the pattern half-width angle 6.62)
+				{psi -5.2934 0}	; degrees to the side of the line of the shell
+			}
+			{particleinit
+				{speed 60 6}	; x 2.5 = m/s: 150 +- 15
+				{lifetime 0.848 0.283}	; s: the fastest ball ends at 142.5 m at the latest
+			}
+			{totalparticles 77}
+			{particlesinblock 77}	; all in the first step
+			{timetolive 0.05}
+		}
+		{mover
+			{gravity
+				{value 0.0785}	; x 125 = m/s2: 9.81
+			}
+			{damping 0.99}	; air drag, time constant 2 s as the carriers
+			{collisions
+				{terrain}	; one ground height lookup per ball and step
+				{once}
+				{restitution 0}
+			}
+			{nodependonwind}
+		}
+		{visualizer
+			{stage initial
+				{flags trace }	; drawn as a streak along its flight
+				{sprite "$/particle/rock"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{scalex 0.5 0.1}
+					{scaley 0.05 0.01}
+					{visibility 1}
+				}
+			}
+			{stage collided
+				{flags killparticle }	; on the ground: the ball stops and becomes this puff
+				{sprite "$/_bmp/smoke/pil2.ebm"
+					{timer
+						{mode play }
+						{duration 0.8}
+					}
+					{visibility 1
+						{linear
+							{min 1 0.5}
+							{max 0}
+						}
+					}
+					{scale 0.25 0.1}
+					{preturn -90}
+				}
+			}
+		}
+	}
+	{particleview "balls_2"	; TEST canister_v7 2026-11-30 (owner: "Okay do the sprites. Would there be a way to precalculate where they would hit cheaply to spawn fx?"): 121 of the 549 balls, lobe 2 of 5
+		{generator
+			{emissionarea
+				{radius 0}	; all from the point of the shell
+				{alpha0 0}
+				{alpha1 1.3233 1.3233}	; degrees off the line of the lobe: 0 to 2.65 (0.4 of the pattern half-width angle 6.62)
+				{psi -2.6467 0}	; degrees to the side of the line of the shell
+			}
+			{particleinit
+				{speed 60 6}	; x 2.5 = m/s: 150 +- 15
+				{lifetime 0.848 0.283}	; s: the fastest ball ends at 142.5 m at the latest
+			}
+			{totalparticles 121}
+			{particlesinblock 121}	; all in the first step
+			{timetolive 0.05}
+		}
+		{mover
+			{gravity
+				{value 0.0785}	; x 125 = m/s2: 9.81
+			}
+			{damping 0.99}	; air drag, time constant 2 s as the carriers
+			{collisions
+				{terrain}	; one ground height lookup per ball and step
+				{once}
+				{restitution 0}
+			}
+			{nodependonwind}
+		}
+		{visualizer
+			{stage initial
+				{flags trace }	; drawn as a streak along its flight
+				{sprite "$/particle/rock"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{scalex 0.5 0.1}
+					{scaley 0.05 0.01}
+					{visibility 1}
+				}
+			}
+			{stage collided
+				{flags killparticle }	; on the ground: the ball stops and becomes this puff
+				{sprite "$/_bmp/smoke/pil2.ebm"
+					{timer
+						{mode play }
+						{duration 0.8}
+					}
+					{visibility 1
+						{linear
+							{min 1 0.5}
+							{max 0}
+						}
+					}
+					{scale 0.25 0.1}
+					{preturn -90}
+				}
+			}
+		}
+	}
+	{particleview "balls_3"	; TEST canister_v7 2026-11-30 (owner: "Okay do the sprites. Would there be a way to precalculate where they would hit cheaply to spawn fx?"): 153 of the 549 balls, lobe 3 of 5
+		{generator
+			{emissionarea
+				{radius 0}	; all from the point of the shell
+				{alpha0 0}
+				{alpha1 1.3233 1.3233}	; degrees off the line of the lobe: 0 to 2.65 (0.4 of the pattern half-width angle 6.62)
+				{psi 0 0}	; degrees to the side of the line of the shell
+			}
+			{particleinit
+				{speed 60 6}	; x 2.5 = m/s: 150 +- 15
+				{lifetime 0.848 0.283}	; s: the fastest ball ends at 142.5 m at the latest
+			}
+			{totalparticles 153}
+			{particlesinblock 153}	; all in the first step
+			{timetolive 0.05}
+		}
+		{mover
+			{gravity
+				{value 0.0785}	; x 125 = m/s2: 9.81
+			}
+			{damping 0.99}	; air drag, time constant 2 s as the carriers
+			{collisions
+				{terrain}	; one ground height lookup per ball and step
+				{once}
+				{restitution 0}
+			}
+			{nodependonwind}
+		}
+		{visualizer
+			{stage initial
+				{flags trace }	; drawn as a streak along its flight
+				{sprite "$/particle/rock"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{scalex 0.5 0.1}
+					{scaley 0.05 0.01}
+					{visibility 1}
+				}
+			}
+			{stage collided
+				{flags killparticle }	; on the ground: the ball stops and becomes this puff
+				{sprite "$/_bmp/smoke/pil2.ebm"
+					{timer
+						{mode play }
+						{duration 0.8}
+					}
+					{visibility 1
+						{linear
+							{min 1 0.5}
+							{max 0}
+						}
+					}
+					{scale 0.25 0.1}
+					{preturn -90}
+				}
+			}
+		}
+	}
+	{particleview "balls_4"	; TEST canister_v7 2026-11-30 (owner: "Okay do the sprites. Would there be a way to precalculate where they would hit cheaply to spawn fx?"): 121 of the 549 balls, lobe 4 of 5
+		{generator
+			{emissionarea
+				{radius 0}	; all from the point of the shell
+				{alpha0 0}
+				{alpha1 1.3233 1.3233}	; degrees off the line of the lobe: 0 to 2.65 (0.4 of the pattern half-width angle 6.62)
+				{psi 2.6467 0}	; degrees to the side of the line of the shell
+			}
+			{particleinit
+				{speed 60 6}	; x 2.5 = m/s: 150 +- 15
+				{lifetime 0.848 0.283}	; s: the fastest ball ends at 142.5 m at the latest
+			}
+			{totalparticles 121}
+			{particlesinblock 121}	; all in the first step
+			{timetolive 0.05}
+		}
+		{mover
+			{gravity
+				{value 0.0785}	; x 125 = m/s2: 9.81
+			}
+			{damping 0.99}	; air drag, time constant 2 s as the carriers
+			{collisions
+				{terrain}	; one ground height lookup per ball and step
+				{once}
+				{restitution 0}
+			}
+			{nodependonwind}
+		}
+		{visualizer
+			{stage initial
+				{flags trace }	; drawn as a streak along its flight
+				{sprite "$/particle/rock"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{scalex 0.5 0.1}
+					{scaley 0.05 0.01}
+					{visibility 1}
+				}
+			}
+			{stage collided
+				{flags killparticle }	; on the ground: the ball stops and becomes this puff
+				{sprite "$/_bmp/smoke/pil2.ebm"
+					{timer
+						{mode play }
+						{duration 0.8}
+					}
+					{visibility 1
+						{linear
+							{min 1 0.5}
+							{max 0}
+						}
+					}
+					{scale 0.25 0.1}
+					{preturn -90}
+				}
+			}
+		}
+	}
+	{particleview "balls_5"	; TEST canister_v7 2026-11-30 (owner: "Okay do the sprites. Would there be a way to precalculate where they would hit cheaply to spawn fx?"): 77 of the 549 balls, lobe 5 of 5
+		{generator
+			{emissionarea
+				{radius 0}	; all from the point of the shell
+				{alpha0 0}
+				{alpha1 1.3233 1.3233}	; degrees off the line of the lobe: 0 to 2.65 (0.4 of the pattern half-width angle 6.62)
+				{psi 5.2934 0}	; degrees to the side of the line of the shell
+			}
+			{particleinit
+				{speed 60 6}	; x 2.5 = m/s: 150 +- 15
+				{lifetime 0.848 0.283}	; s: the fastest ball ends at 142.5 m at the latest
+			}
+			{totalparticles 77}
+			{particlesinblock 77}	; all in the first step
+			{timetolive 0.05}
+		}
+		{mover
+			{gravity
+				{value 0.0785}	; x 125 = m/s2: 9.81
+			}
+			{damping 0.99}	; air drag, time constant 2 s as the carriers
+			{collisions
+				{terrain}	; one ground height lookup per ball and step
+				{once}
+				{restitution 0}
+			}
+			{nodependonwind}
+		}
+		{visualizer
+			{stage initial
+				{flags trace }	; drawn as a streak along its flight
+				{sprite "$/particle/rock"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{scalex 0.5 0.1}
+					{scaley 0.05 0.01}
+					{visibility 1}
+				}
+			}
+			{stage collided
+				{flags killparticle }	; on the ground: the ball stops and becomes this puff
+				{sprite "$/_bmp/smoke/pil2.ebm"
+					{timer
+						{mode play }
+						{duration 0.8}
+					}
+					{visibility 1
+						{linear
+							{min 1 0.5}
+							{max 0}
+						}
+					}
+					{scale 0.25 0.1}
+					{preturn -90}
+				}
+			}
+		}
+	}
+}

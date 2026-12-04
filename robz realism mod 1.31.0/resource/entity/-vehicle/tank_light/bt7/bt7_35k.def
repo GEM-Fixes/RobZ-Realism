@@ -12,8 +12,54 @@
 	("vol_body_part" name(Body1))
 	("vol_body_part" name(Body2))
 
-	("armor_light" turret(15 15 15 10) body(20 13 13 10))
-	("armor_engine"  t(13))
+	{volume "body1"
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): body1, hull front and fighting compartment; [G] bt7.ext:22-29 (body1 19 = 15 + 4, front 20, top 15 glacis, rear 6, bottom 6)
+		{thickness 15
+			{front	20}	; nose 20, was 20
+			{rear	0.1}	; inner wall against the engine volume, was 13
+			{top	15}	; glacis 15 (the hull roof 10 shares this slot: listed), was 10
+			{bottom	6}	; belly 6, was 10
+			{left	15}	; hull side 15 (Gates of Hell 19 = 15 + 4: the 4 is a separate plate, not added, owner rule), was 13
+			{right	15}	; hull side 15 (as left), was 13
+		}
+	}
+	{volume "body2"
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): body2, driver box; [G] bt7.ext:30-37 (body2 19 = 15 + 4, front 20, top 10)
+		{thickness 15
+			{front	20}	; driver plate 20, was 20
+			{rear	0.1}	; no face, was 13
+			{top	10}	; driver box roof 10 (its underside on the glacis shares the slot), was 10
+			{bottom	0.1}	; no face, was 10
+			{left	15}	; driver box side 15, was 13
+			{right	15}	; driver box side 15, was 13
+		}
+	}
+	{volume "engine"
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine, rear hull; [G] bt7.ext:38-45 (engine 19 = 15 + 4, front 5, top 10, rear 13, bottom 6)
+		{thickness 15
+			{front	0.1}	; inner wall against body1, was 13
+			{rear	13}	; rear plates 13, was 13
+			{top	10}	; engine deck 10, was 13
+			{bottom	6}	; belly 6, was 13
+			{left	15}	; hull side 15 (+4 not added), was 13
+			{right	15}	; hull side 15 (+4 not added), was 13
+		}
+	}
+	{volume "turret"
+		; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): turret; [G] bt7.ext:46-59 (turret1 15 top 10, turret2 front 15, turret3 rear 13 top 10 bottom 10)
+		{thickness 15
+			{front	15}	; turret front 15, was 15
+			{rear	13}	; turret rear 13 [G] turret3, was 15
+			{top	10}	; turret roof 10, was 10
+			{bottom	10}	; turret overhang underside 10, was 10
+			{left	15}	; turret side 15, was 15
+			{right	15}	; turret side 15, was 15
+		}
+	}
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): macro areas set to 0 so the own slots of body1-2 and turret show (area 0 = own slot, eGameEntityArmor.cpp:135-137); was ("armor_light" turret(15 15 15 10) body(20 13 13 10))
+	("armor_light" turret(0 0 0 0) body(0 0 0 0))
+	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): engine area 0 so the rear hull (engine volume) shows its own slots; was ("armor_engine"  t(13))
+	("armor_engine"  t(0))
 	("rus_2-5x_sight")
 
 	{extender "enumerator"}

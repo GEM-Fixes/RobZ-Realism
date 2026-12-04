@@ -1,4 +1,4 @@
-Last updated: 2026-11-30
+Last updated: 2026-12-03
 
 This file is a short summary of all work on RobZ Realism 1.31.0 since the import of the original mod; it is kept up to date with every change to the mod.
 
@@ -6,6 +6,237 @@ This file is a short summary of all work on RobZ Realism 1.31.0 since the import
 
 Baseline: the imported mod (git "Start (part N/28)"). Covered: 2026-11-16 to 2026-11-19, up to commit 2566d233a, plus the not yet committed work of 2026-11-19 evening (small shovel for every breed, 60 mm call-in price).
 Every balance and gameplay value is listed in BALANCE.md. Nothing has been tested in the game yet.
+
+## Wave 22: owner answers to Sets 100 to 110 (2026-12-03, loose tree only, not run in game)
+
+- Materials: steel, concrete, wood, straw, sand, ground, rock and ice got real steel-equivalent factors; new
+  fabric, glass and misc. Tree trunks 3 -> 10. 60 log bunkers read own wall figures. Hay bales, tents, trench
+  cells, concrete trenches and the earth bunker were brought to realistic readings.
+- Damage scripts: 6.5 mm helmet row, no double roll for the 13 mm round, four more shield pieces, mantlet1 on
+  three tankettes, gun wheels and trail legs harmless to the crew, high velocity tag on seven 75 / 76 mm rounds,
+  six dead branches removed. Five new alerts (notes/robz-script-alerts.md).
+- Class files: truck wear now scales with plate thickness; cargo beds read their own area; new fuel, glass and
+  gun stand areas; mortar wheels 0.5. Removed, unused and not in the base game: properties/tank_addon.ext,
+  tank_multyturret.ext, airborne_mp.ext.
+- Soft vehicles and MG tripods: tripod legs 5; gun cradles, pedestals, rails and spare wheels that read 0 got
+  figures.
+- Tanks: Chi-Ha turret front, MACE (38(t) Aufklaerer Ausf. M hull tried and put back), flak cradles 7, inner faces on
+  Jagdpanther, IS-2, ISU, Tiger and King Tiger set to 0.1, Calliope tubes 2, Kugelblitz turret from sources.
+- Wrecks: 12 wreck defs brought to the base figures of their living vehicle; 27 more after the tank changes; 149
+  base game wreck defs copied into the mod (def only) and given the living figures, since they read 0.
+- Wreck models: 340 wrecks now carry the hit volumes of their living vehicle (owner: "Copy them"); meshes,
+  textures and animations untouched; 173 wreck models and 76 defs copied from the base game for this. 70 wreck
+  models were left as they were (bones differ). Undo script in the notes.
+- Nothing here was tested in the game. See "Not yet loaded in the game".
+
+## Armour check, wave 21: every entity group, setup faults, wrecks (2026-12-03, loose tree only, not run in game)
+
+- Owner: "get all the entities done, don't stop". Every vehicle, gun, wreck, fortification and static object folder
+  was checked for: dead volume names, misspellings, volumes that read 0, own figures hidden by a class area.
+  About 900 files changed; most changes are comments and do not alter what reads in the game.
+- Trails, stands, bipods and legs that read 0 now read 7 on towed guns, mortars and machine gun tripods (owner:
+  "old carriage"). Tyres 0.5 on more guns and the wheeled mortars.
+- Wrecks (233 defs): the armour split had left about 182 wrecks reading 0 on hull faces; they now carry the figures
+  of the living vehicle.
+- Tanks: Pz IV J and Panther A split by plate from Gates of Hell; IS-2 outer fuel tanks 2 -> 5; L3 tankette and
+  Pz 38(t) scout mantlets no longer 0; Marder III H side shields 15 -> 10.
+- Halftracks and boats: Sd.Kfz. 7/2 and Sd.Kfz. 4 on Gates of Hell figures; Sd.Kfz. 7 and Steyr RSO on Opel figures;
+  LCVP sides 20 -> 6.35; M3 GMC gun shield from historical figures; several gun barrels and fuel tanks no longer 0.
+- Cars and trucks: Lancia 3Ro shield 8; anti-aircraft truck mounts 2; K-50 tractor on Opel figures; engineer truck
+  inventory boxes 1.
+- Machine gun tripods: DS-39, Maxim, SG-43 shields 4 -> 6; ammunition boxes 0 -> 2; Type 92 tripod 3 -> 5.
+- Static objects: 61 log bunkers from armor_heavy to armor_medium with grenade protection; five concrete bunker
+  roofs were material wood, now concrete; hedgehog 150 -> 80; Belgian gate now 80; thin objects (nets, wire, baskets)
+  read their own small thickness; hay bales 20 -> 0; Vietnam thatch roofs are straw.
+- Equipment: spades 10 -> 1, magazines on real figures; helmet armour switched on or off per real item (Romanian and
+  Italian paratrooper helmets on; berets, cloth and cork helmets off).
+- Scripts: the vertical drive roll in tank.inc destroyed the turret drive, now the vertical drive; the breech fire
+  roll named a part nothing has, now the vertical drive. Two named alerts. car1.ext shield pattern spelling fixed.
+- Test range sub-mod only: knock down v3 on the 1 to 2 psi rule; one posture scale through the engine blast factors
+  (kneeling 1.30, lying 2.00, lying braced 2.40, cover 2.50, cover braced 1.60).
+
+## Armour split, wave 20: Pak double shields, Axis trucks, spelling (2026-12-03, loose tree only, not run in game)
+
+- Pak 38 and Pak 40 (6 defs, 3 models): the spaced shield is two real 4 mm plates 25 mm apart (owner: "two").
+  Shield area 8 -> 4; new thin boxes behind the shield faces and the lower apron. Apron doubling is an open question.
+- Italian, Hungarian and Japanese trucks (3ro, as423, botond, fiat35, fiat626, fiataa35, isuzutx40 and variants):
+  Opel Blitz figures as a family (owner: "give them opel"): body 2, cab 2, engine 1.5, wheels 0.5, fuel 2.
+- np_sdkfz8 tractor: body 8 -> 2, engine 10 -> 1.5, wheels 5 -> 0.5 (owner: "blitz numbers"). Tracks 20 kept.
+- guzzi-sa500: body and engine 1 -> 1.5 (owner: "bmw numbers").
+- blitz3_6eng inventory box: 8 -> 1, the figure of the wooden ammunition crates.
+- properties/car.ext: shield area line now names shield2* (was a misspelled name). Willys 50 and AT models: volume
+  "sheild4" renamed "shield4", it now reads the shield figure 6.
+- Test range sub-mod only: blast knock down v1 and v2 (20 to 57 mm rounds knock nobody down).
+
+## Armour split, wave 19: towed guns, soft vehicles, follow-ups (2026-12-03, loose tree only, not run in the game)
+- Owner: "Then keep working on the armor updates". Source order: Gates of Hell, then MACE, then historical sources,
+  War Thunder wiki only as the last backup. Rule 85.1 "use actual": no class figure on gun carriages, top carriages,
+  trails or stands; those keep their old values (10 / 7) and are listed as unsourced. [T]
+- Towed guns, all nations (about 135 defs): barrels 7 -> 15 to 30 (50 on Moerser 18, 17 cm K 18 and Karl) and
+  tyres 14 or 10 -> 0.5 (solid wheels 10), each from the same gun in Gates of Hell or MACE (owner 86.1, 86.2).
+  Shields per gun, for example Pak 36 5 -> 4.5, ZiS-2 / ZiS-3 4.5 -> 8, 6 pdr / 17 pdr / 25 pdr 4 -> 8, leFH 18 and
+  M-30 4 -> 10, M114 10 -> 5, BS-3 10 -> 8, Type 96 150 mm 10 -> 4 (owner 86.4), Flak 18 4 -> 10.
+- Resita 75 mm: shield 4 -> 6 and a second 6 mm plate 20 mm behind each face (owner 85.2 "double"; 3 new boxes in
+  resita.mdl). Solothurn body 10 -> 6. Dead shield line removed from cannone9053.def (owner 85.3).
+- Soft vehicles (owner 86.6 "give accurate numbers where possible and ask about unknowns"): German, US, British
+  and Soviet trucks and cars take the Gates of Hell sheet figures per def: body and bed 4 -> 1.5 to 2.5, engine
+  6 -> 1.5, cab 1.5 -> 2, wheels 2 -> 0.5, fuel tank 1 -> 2. Rocket trucks: rails 6 or 10 -> 2.
+  M6 GMC shield 5 -> 6.35, barrel 5 -> 20. Jeep gun shields 8 -> 6. Motorcycles 1 -> 1.5.
+- Sd.Kfz. 251 copies in the car folder follow the half-track figures of wave 18 (hull 15 -> 8 / 14.5 / 10).
+- Follow-ups: Sd.Kfz. 8 flak bonnet 15 -> 5, frame and platform 14.5 (owner 86.3); Turan III turret rear wall
+  re-tagged (reads 25); Puma cast mantlet 10 -> 40.3 cone / 80.6 nose by re-tag of gun.vol.
+- No reference, unchanged: Italian, Hungarian and Japanese trucks, gun truck shields, several Italian and Japanese
+  guns, the 76 mm M1909, K-50 tractor. Type 89 15 cm shield not built (no shape to follow).
+
+## Armour split, wave 18: Shermans, German mediums (2026-11-30, loose tree only, not run in the game)
+- Owner, asked to split the remaining vehicles in waves: "yes begin doing it token efficently while maintaining
+  accuracy". Same method as the built tanks: Gates of Hell figures in real mm, cast factor, inner faces 0.1, layered
+  mantlets; every changed line has a dated comment with the old value. [T]
+- Shermans with the 75 mm and 105 mm (11 defs): M4A3 nose 38 -> 103.5 upright / 44.3 curve, glacis 51 -> 63.5,
+  turret front 76 -> 69.2, sides 51 -> 44.3, mantlet 89 -> 82.7; M4A4 nose 51 -> 44.1; old model (M4, M4A1, M4A2):
+  own volume blocks; mud guards 5 (the Tulip had 35).
+- Late Shermans (11 defs): M4A3E8 and Fury turret 64 -> 56.4, mantlet 83.8; Jumbo nose 102 -> 139.7, glacis
+  114 -> 101.6, upper sides 38 -> 76.2, lower sides 76 -> 38.1; Firefly turret front 69.2, mantlet 89 -> 44.3, a
+  plate block that read 0 now reads 25.4; M4A1(76)W cast glacis 56.4, cast sides 32.3.
+- German mediums (14 defs and incs, 8 .vol side re-tags): Panzer III E / F and Panzer IV D / E / F: glacis, roof,
+  belly at their real plates, the gun mantlet (it read 0) now 20 / 35 / 50; StuG III E, F, F/8 and StuG IV: thin
+  glacis deck, roof and belly (StuG IV glacis 80 -> 20, roof 30 -> 10), the StuG III F hull volume declared at all;
+  Nashorn and Hummel: compartment walls 20 / 30 -> 10, open top 0.1, gun shield 15.
+- German heavies (8 defs, 3 models with 6 new box volumes, 1 .vol re-tag): Panther D mantlet 100 -> 94.7; Tiger II
+  early turret front 110 -> 100, belly 40 -> 25; Jagdtiger per plate (glacis 50, lower front 100), mantlet 500 ->
+  200; Elefant and Sturmtiger fronts as base plate + bolted-on plate in two layers (200 -> 100 + 100; 100 + 50);
+  captured KV-1: add-on plates as own boxes, turret 75 -> 100.2, engine deck 30.
+- T-34 family (19 defs and incs, 11 .vol side re-tags): T-34-85 turret 90 / 75 / 75 / 22 -> 83.8 / 68 / 45.2 /
+  16.4, mantlet 83.8; T-34 1940 to 1942 turret 52 -> 45 (welded) or 46.2 (cast), upper hull side 40 (it read the
+  belly 16 / 22), deck 16; SU-85 / SU-100 / SU-122 fronts 45 / 75 / 45, mantlets 75 / 75 / 65 -> 45.2 / 68 / 45.2.
+- KV family and Soviet light tanks (25 defs, data only): KV-1 lower front 94.0, glacis 75 -> 54.9, sides 75 -> 90,
+  cast turret 75 -> 100.2; KV-2 nose 75 -> 90, mantlet 110 -> 90; KV-85 nose 100 -> 75.3, turret 94.7; KV-1S, KV-8,
+  SU-152 (mantlet 60 -> 94.7); T-70 glacis 15 -> 35; SU-76M, BT-7, BT-7A, T-26, ZiS-30 at their real thin plates.
+- Not done in these: M36B1, mine roller Sherman, engine boxes of Nashorn, Hummel, Panzer IV E, SU-100; the same
+  hull side fault on the built T-34 1941 (t34_2); SU-152 lower hull; BT-5 hull. Details: BALANCE.md topic 0zzr.
+- Wave 18b, US tanks (13 defs, data only): M26 Pershing cast hull glacis 102 -> 96.9, sides 76 -> 69, mantlet
+  114 -> 110.5; M26E4 boiler plates 13, mantlet 127 -> 110.5; M3 Lee and Grant belly 51 -> 25, mantlet 76 -> 38.1,
+  cast turrets; M3 Stuart early front 29 -> 44.4; M8 HMC lower nose 38 -> 63.5, open top 0.1; M24 belly 19; LVT(A)(4)
+  front 38 -> 12.7. M15/42 contraereo: only the open top (no source for the rest).
+- Wave 18b, German light carriers (11 defs and incs, 5 .vol side re-tags): Ostwind and Wirbelwind hull per plate
+  (glacis 20, belly 10, roof 12), turrets 25 / 16; Grille M, Grille H and Marder III M hull front 50 -> 15,
+  compartment walls 10; Marder III H glacis 15 -> 12; Wespe walls 20 -> 15, glacis 30 -> 20; sIG 33 B casemate sides
+  30 -> 50; Kugelblitz with the Panzer IV J hull. Open tops read 0.1. Goliath skipped.
+- Wave 18b, US tank destroyers and carriers (15 defs, data only): M10 glacis 51 -> 38.1, turret front 35 -> 57.15,
+  deck 9.5; M36 turret 32 / 127 -> 31.7 all round, bustle 127 -> 25.4; M36B1 own volume blocks; M18 hull 32 / 8 ->
+  12.7; M7 nose 64 -> 44.1, superstructure sides 38 -> 12.7; M12 sides 19 -> 38.1; mine roller Sherman nose 64 ->
+  44.1, driver hoods 0 -> 32.3 / 44.1 / 15.9; M19 reads its own values. Open tops read 0.1.
+- Owner "74.2 a": the 1942 M10 has no counterweights: its two counterweight volumes are switched off for shells,
+  blasts and thrown things (m10wolverine_42.def). The model still shows them. "74.1 a": M10 upright nose faces
+  stay 44.1.
+- Wave 18b, British tanks (24 files, data only): Churchill VII nose 152 -> 139.7, sides 95 -> 82.55 / 57.15;
+  Churchill IV family driver plate 89, sides 50.8 / 38.1; AVRE on the Mk IV figures; Comet sides 43 -> 36.1,
+  turret 102 / 63.5; Challenger sides 51 -> 29, turret sides 20 -> 63; Crusader hull front 20 / 34.3, sides
+  27 -> 14; Crusader III per plate; Achilles engine deck 223 -> 10, counterweights 43.3; Archer nose 60 -> 20;
+  Matilda I sides 30 -> 60. Open tops read 0.1.
+- Wave 18b, left-overs and Set 72 answers (22 defs and incs, 2 .vol re-tags, 4 .mdl with 11 new boxes): engine
+  boxes of Nashorn, Hummel, Panzer IV E, SU-100 on their own plates; OT-34 hull per plate; SU-152 lower hull box
+  60 / 40; SU-76M glacis 25, lower nose 30; M4A3 nose 44.1 on all three nose slots ("correct to gates"); M4A1 hull
+  lines name the volume the model has; bolted-on plates of Panzer IV E, StuG III F/8 and StuG IV G each as an own
+  30 or 20 mm box over a 50, 30 or 20 base plate ("each layer"), totals unchanged.
+- Wave 18c, Italian tanks (10 defs, data only; no Gates of Hell file, class figures moved onto the right face):
+  L3/35 front plates 10 -> 13, roofs 13 -> 6; P26/40 turret front 45 -> 60, roof 60 -> 20; M11/39 turret roof
+  30 -> 7; Semovente 75/18 nose 50 -> 30, belly 15 -> 6; open gun platforms and inner faces 0.1.
+- Wave 18c, Hungarian, Romanian, Finnish (15 defs, data only): Turan I hull sides 30 -> 25, rear 50 -> 25; Zrinyi
+  roof 22 -> 13; Toldi I front 20 -> 13; BT-42 sides 13 -> 15, turret 20 -> 15, gun 15 -> 30; BM-8-24 front
+  35 -> 20, rails 15 -> 2.5; TACAM T-60 sides 10 -> 15; TACAM R-2 glacis 25 -> 16, open top 0.1. Nimrod as it was.
+- Wave 18c, Japanese tanks (18 defs, data only; no Gates of Hell file): Chi-Ha sides 15 -> 20 / 25, rear 7 -> 20,
+  glacis 15 -> 12; Chi-He sides 30 -> 25 / 20, glacis 30 -> 12, turret sides 45 -> 25; Chi-Nu roof 22 -> 12; Chi-To
+  rear and glacis 35 -> 20; Ha-Go glacis 12 -> 9; Ho-Ni shield front 10 -> 25; open tops 0.1. No unsourced figure
+  rose. SS-Ki as it was.
+- Source order for plate figures (owner: "Use mace goh mod for another reference. War thunder wiki isn't the best but
+  can give more info."): Gates of Hell [G], then the MACE mod [M], then the War Thunder wiki [W] as the weaker one.
+- Wave 18d, German armoured cars (11 defs, 4 .vol re-tags, [G]): 222 / 223 walls 8 -> 9, turret 15 -> 10; 234 family
+  roofs 18 / 13 -> 0.1 inner faces, belly 5 -> 8; Puma turret front now 30 (read 10); np_231 hull read 0, now armoured.
+- Wave 18d, German half-tracks (13 folders, [G] and [M]): np 251 plates 15 -> 8 sides, 14.5 nose, 10 driver plate;
+  250 driver plate 14.5 -> 10; Wanze own figures front 20, sides 10; Sd.Kfz. 8 flak cab 8 -> 14.5, shield 25 -> 10.
+- Wave 18d, other nations (8 files): Lancia 15 -> 9; AB 41 turret sides 9 -> 8 [W]; Csaba hull 10 -> 7 [W]; Type 93
+  roofs 6 -> 4 [M]; Ho-Ha fronts 12 -> 8 [M]; Ha-To walls 12, deck 8 [M]; Panhard gun 7 -> 20 [G].
+- Wave 18d, Allied armoured cars and half-tracks (31 files, [G]): half-track walls 6.35, windscreen and radiator
+  armour 12.7, open tops 0.1; M8 / M20 roof 6.35; Staghound turret front cast 38.6, mantlet 25; Humber hull 10, roof 8,
+  floor 4; Daimler front 16 -> 14; carriers tub 10, open tops 0.1. BA-11 as it was.
+- Churchill IV family (mk4, mk4_42, Mk V CS, Mk IX, Kangaroo), owner "75.1 yes": the 63.5 pannier wall is now its
+  own thin plate on each side (two new boxes in four models); the hull side behind stays 38.1.
+- Challenger, owner "75.4 yes": belly re-tagged to the bottom slot of body.vol, bottom 29 -> 10; roof keeps 20.
+- Archer nose stays 20 (Gates of Hell). Crusader AA II turret stays 50.8: no lower source found.
+- Sourced pass, Italian tanks (8 defs, [W]): L3 fronts 13 -> 14, rears 10 -> 8; P26/40 turret front 60 -> 50;
+  Semovente 90/53 hull front 40 -> 30, sides 20 -> 25; Semovente 75/18 hull rear 25 -> 27.
+- Sourced pass, Hungarian tanks (6 defs, [W]): Turan I 1944 turret sides 30 -> 25; Turan III hull front 80 -> 75,
+  sides 30 -> 35; Toldi hull rear 13 -> 9.
+- Sourced pass, Japanese tanks (18 defs, [M] MACE): Chi-Ha hull lower side 20 -> 25, front deck 12 -> 25, belly
+  8 -> 12, mantlet 35; Ho-Ni I / II shield front 25 -> 50; Chi-To cheeks 35 -> 50, rear 20 -> 35; Chi-He upper rear
+  8 -> 20; Ho-Ri hull front 120, casemate front 200; Chi-Ri glacis 35 -> 20. SS-Ki as it was.
+- SS-Ki, owner "77.8 yes": split by plate (six re-tagged volume copies in the mod folder): sides 8, front and rear 25,
+  roof and floor 10 [M]; it read 25 / 10 on every face before.
+- Chi-Ha 57, owner "77.9 adjust both to 32": turret front 25 -> 32, the same as the Ke-Nu that carries that turret.
+- Historical check of the War Thunder wiki figures (owner: "The war thunder is only a backup if you cant find
+  historical sources or nothing in goh or mace"), 11 defs: P26/40 turret front back to 60; Turan III hull sides 25;
+  Semovente 75/18 hull rear 25; Semovente 90/53 platform sides 10; Semovente 149/40 hull sides 14; M11/39 hull rear 8;
+  Nimrod hull sides 10, rear 7. AB 41 hull front 15 confirmed.
+- Ho-Ri (both defs), owner "do whatever you think is best wit the hori": casemate front 200 -> 125 (the one figure
+  that is not from a game). Hull front 120 and mantlet unchanged.
+- Puma (2 defs) and Sd.Kfz. 234/1, owner "77.6 yes": the glacis is its own plate of 15 (Gates of Hell); it read 30
+  together with the nose before. Done by re-tagging body.vol, no model change.
+- Set 78 (owner: "78.1 historical", "do as you think best for the rest of the 78 set"): Crusader AA II turret 30
+  front, 14 sides, 17 rear (was 50.8 all round); Turan III turret front 75; M11/39 turret 30 front, 14 sides and
+  rear; Nimrod hull front 13; historical roofs and bellies on the M11/39, all Turans, Semovente 149/40 and 90/53.
+
+## Canister past the range end, fifth build (2026-11-30, test range only, not run)
+
+- Owner: "73.3 rarer". Past the range end the canister chance falls off as before, but no longer to nothing at
+  about 1.2 x: every ring there keeps at least 1 in 100, up to 1.5 x the range end; beyond that nothing.
+- 37 mm: 0.02 / 0.01 / 0.01 at 95 / 103 / 111 m (range end 78 m). 76 mm: 0.02 / 0.01 at 118 / 132 m (range end 95 m).
+- Four new ring codes (p 0.01 to 0.04) and their bands in the test copy of human.inc. Main mod not touched.
+
+## Shrapnel plan 2, steps 1 and 2 (2026-11-30, test range only, not run)
+- Owner: "The shrapnel is not setup properly for both artillery and indirect. Plan this." then "build the shrapnel
+  plan". Built in the blast test range sub-mod by build/shrapnel_v2.js; the main mod is not changed.
+- The ZiS-3 shrapnel shell now bursts 16.5 m short of where it lands, on any arc: its tail drops a probe every
+  50 ms, the probe that lands with the shell gives the fall line, and 29 blast spheres laid along that line are
+  the ball cone (8 degrees half-angle). A man in the cone rolls once per burst; chance 0.90 near the line before
+  the landing point, 0.50 at it, 0.05 at 37 to 63 m past it on a flat shot. A steep shot gives a small patch.
+- New test round "bullet76 rus robz_shr_lob" on the lane ZiS-3: slow and high, to see the steep case.
+- New alerts robz_shrapnel2_probe_not_deleted, robz_shrapnel_ring_no_band, robz_shrapnel_ring_code_above_band.
+
+## Canister, second test build: drag, time step, harmless shell, ring look (2026-11-30, test range only, not run)
+- Owner after the first working test: "a bit inconsistent even into a group and long range. Also needs to keep going
+  passed max range The actual bullet should not be killing stuff. You can drop the smoke trail. All the subzones
+  need to look like an array of bullets fx".
+- Found in the engine code: flying bodies are slowed by air drag (time constant 2 s), so every ring fired short of
+  its place (17 % at the last ring); and in multiplayer ring points can only sit one 50 ms step of flight apart.
+- Built for the 37 mm in the blast test range (build/canister_v2.js): ring times with the drag in them, a slow and a
+  fast carrier, rings from 3.5 m, the pattern carried on past the range end to 149 m with a fading chance, the shell
+  harmless, no smoke trail, dirt kicks scattered over every ring.
+- The main mod is not changed yet: 37, 45 and 76 mm there keep the old rings until the owner has seen this build.
+- Same day, fourth build, owner: "the bullets in the skeletons are spinning, way to large, and not numerous enough.
+  Cannister is also still killing way passed its max range". The carriers are pushed through their centre (no
+  spin); each is drawn as a round cloud of 6 cm balls, 122 (37 mm) or 200 (76 mm) per model; past the range end the
+  chance is tapered (76 mm: about 0.4 expected kills per shot on the lane past 95 m, was 3 to 4; none from 115 m);
+  ring kills on the 76 mm lane print their row. The bare multiplayer map of the sub-mod is removed (owner: "72.1
+  yes"). Not run in the game.
+- Same day, third build, owner: "cannister is good", "only have a chance to kill at 150% of max range", "the fx of
+  the shell is there for caniser, which it needs to not be, the actual skeleton of the dummy canister boxes need to
+  look like a giant array of bullets", "sharpnel needs an artillery piece to test". The pattern ends at 1.5 x the
+  range end (37 mm 117.5 m, 76 mm 142.5 m); the flying shell has no model; each carrier is drawn as an array of ball
+  meshes; the dirt kicks are off; a ZiS-3 with shrapnel stands beside the T-34 on the lane. Not run in the game.
+- Same day, owner: "Setup the 76 cannisters and shrapnel in the test. With a big group of enemy infantry to target".
+  The same build for the 76 mm canister (gun file 76mm_f34, pattern to 193 m), the 76 mm shrapnel carrier with its
+  delays corrected for the drag (tail speed 200, burst at 0.505 s), and a new lane on the range with a 76 mm unit
+  and a field of enemy infantry. Test range only, not run.
+
+## Canister and shrapnel: the tail effect was never attached (2026-11-30; 37 mm ran on the test range)
+- Owner, after firing canister on the test range: "the zones are not working". No ring was ever started.
+- Cause: all canister and shrapnel blocks hung their tail effect on a bone "basis". The shell model
+  (howitzer_shell) has no such bone, and the engine leaves a tail off without a message when the bone is missing.
+  So the invisible carrier that makes the rings was never created, for any canister or shrapnel round.
+- Fix: the bone is "root" now, in 23 lines of 17 gun files under set/stuff/gun (37, 45, 75, 76, 105 mm) and in
+  the test range copy of 37mm_m3 (5 lines) with its generator build/fuze_test.js.
+- The test range is copied to the game. The packed main mod in the game does not have the fix until a new pack.
 
 ## Blast test range: mission load fix (2026-11-30, sub-mod only, load after the fix not yet seen in the game)
 - The test mission stopped the game on load with "unexpected token" (0.mi line 50). The placed anti-personnel

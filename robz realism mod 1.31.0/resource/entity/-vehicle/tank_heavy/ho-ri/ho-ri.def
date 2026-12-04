@@ -11,32 +11,34 @@
 	{Volume "body1"	;нижн€€ часть корпуса и гласис
 		{tags "body"}
 		{component "body"}
-		{thickness 50
-			{front	100}
+		{thickness 75	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): unsourced, kept as read before; base; was 50 | 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): [M] lower hull side 75, body1 base (MACE +japan/tank_heavy/ho_ri_production/ho_ri_production.ext:37); base (sides and every slot without its own line); was 55
+			{rear	35}	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): unsourced, kept as read before; was own 50, read 35 (area body)
+			{front	120}	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): unsourced, kept as read before; was own 100, read 75 (area body) | 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): [M] hull front 120, body1 front (MACE +japan/tank_heavy/ho_ri_production/ho_ri_production.ext:37); was 75
 			;	{rear	50}
-			{top	0.1}	;внутренн€€ стенка
+			{top	0.1}	;внутренн€€ стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): inner face (joint inside the hull), 0.1; own value now read; was own 0.1, read 20 (area body)
 			{bottom	20}
-			{right	30}	;гласис
+			{right	50}	;гласис	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): unsourced, kept as read before; was own 30, read 55 (area body) | 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): [M] glacis 50, body1 top (marked "front lower" there) (MACE +japan/tank_heavy/ho_ri_production/ho_ri_production.ext:37); was 55
 		}
 	}
 	{Volume "body2"	;верхн€€ часть корпуса
 		{tags "body"}
 		{component "body"}
-		{thickness 50
-			{front	100}
-			{rear	0.1}	;внутренн€€ стенка
-			{top	30}
+		{thickness 55	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): unsourced, kept as read before; base; was 50
+			{front	120}	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): unsourced, kept as read before; was own 100, read 75 (area body) | 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): [M] superstructure front 120, body2 front (MACE +japan/tank_heavy/ho_ri_production/ho_ri_production.ext:44); was 75
+			{rear	0.1}	;внутренн€€ стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): inner face (joint inside the hull), 0.1; own value now read; was own 0.1, read 35 (area body)
+			{top	20}	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): unsourced, kept as read before; was own 30, read 20 (area body)
 			{bottom	20}
-			{right	75}	;щеки
+			{right	55}	;щеки	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): unsourced, kept as read before; was own 75, read 55 (area body)
 		}
 	}
 	{Volume "body3"	;моторное верх
 		{tags "body"}
 		{component "body"}
-		{thickness 50
-			{front	10}	;стенка моторного
+		{thickness 55	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): unsourced, kept as read before; base; was 50
+			{rear	35}	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): unsourced, kept as read before; was own 50, read 35 (area body)
+			{front	10}	;стенка моторного	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): [I] engine wall, Godny figure (ho-ri.def), lower than read before; own value now read; was own 10, read 75 (area body)
 			;	{rear	50}
-			{top	30}
+			{top	20}	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): unsourced, kept as read before; was own 30, read 20 (area body)
 			{bottom	20}
 		}
 	}
@@ -44,25 +46,26 @@
 		{tags "body"}
 		{component "body"}
 		{able {holed}}
-		{thickness 100
-			{front	180}
-			{rear	75}
-			{top	30}
-			{bottom	0.1}	;внутренн€€ стенка
+		{thickness 55	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): unsourced, kept as read before; base; was 100
+			{front	125}	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): unsourced, kept as read before; was own 180, read 75 (area body) | 2026-11-30 (owner: "Use mace goh mod for another reference", sourced pass): [M] casemate front 200, body3 front (body3 = casemate: sides lower 55 / upper 50, rear 35) (MACE +japan/tank_heavy/ho_ri_production/ho_ri_production.ext:51); was 75 | 2026-11-30 (owner: "do whatever you think is best wit the hori"): [H1] Takizawa, Ho-Ri page, "maximum armour 125" (takihomepage.web.fc2.com/ho-ri.htm); was 200 [M]
+			{rear	35}	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): unsourced, kept as read before; was own 75, read 35 (area body)
+			{top	20}	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): unsourced, kept as read before; was own 30, read 20 (area body)
+			{bottom	0.1}	;внутренн€€ стенка	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): inner face (joint inside the hull), 0.1; own value now read; was own 0.1, read 20 (area body)
 		}
 	}
 	("vol_turret_hole_only" name(hole_man))
 	{volume "mantlet"
-		{thickness 120
-			;	{front	120}
-			{rear	15}	;орудие дает небольшую броню
-		}
+		; 2026-12-03 (owner: "get all the entities done, dont stop"): hidden: the class area reads front 250, top 250, left 250, right 250, rear 250, bottom 250 on every side of mantlet (area wins over the own slot, eGameEntityArmor.cpp:135), so this own block was read by nothing; was thickness 120, rear 15, read values unchanged
+		;{thickness 120
+		;	;	{front	120}
+		;	{rear	15}	;орудие дает небольшую броню
+		;}
 	}
 	{volume "engine"
-		{thickness 10}
+		;{thickness 10}	; 2026-12-03 (owner: "get all the entities done, dont stop"): hidden: the class area reads front 10, top 40, left 80, right 80, rear 80, bottom 40 on every side (area wins over the own slot, eGameEntityArmor.cpp:135), so this own value was read by nothing; was {thickness 10} on engine, read values unchanged
 	}
 	; --- end Godny hitbox armor ---
-	("armor_spa_heavy" armor(75 55 35 20))
+	("armor_spa_heavy" armor(0 0 0 0))	; 2026-11-30 (owner: "yes begin doing it", armour split; no Gates of Hell file for Japanese tanks): sides 0, own plates read (eGameEntityArmor.cpp:135); was armor(75 55 35 20)
 	("armor_engine"  t(10 80 80 40))
 	("armor_mantlet" t(250))
 

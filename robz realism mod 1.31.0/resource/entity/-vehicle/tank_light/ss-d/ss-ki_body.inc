@@ -12,65 +12,66 @@
 {volume "body"	;нижн€€ часть корпуса
 	{tags "body"}
 	{component "body"}
-	{thickness 25
-		;	{front	25}
-		;	{rear	25}
-		{top	10}
-		{bottom	10}
+	{thickness 8	; 2026-11-30 (owner: "77.8 yes", SS-Ki split; slots follow the re-tagged .vol faces; riveted hull, MACE cast mark not copied): [M] lower hull sides, MACE body1 base 8 (MACE +japan/tank_medium/ss_ki/ss_ki.ext:19); was own 25, read front 25 / other 15 (area body)
+		{front	25}	; 2026-11-30 (owner: "77.8 yes", SS-Ki split; slots follow the re-tagged .vol faces; riveted hull, MACE cast mark not copied): [M] lower hull front, MACE body1 front 25 (MACE +japan/tank_medium/ss_ki/ss_ki.ext:20); was own 25, read 25 (area body)
+		{rear	0.1}	; 2026-11-30 (owner: "77.8 yes", SS-Ki split; slots follow the re-tagged .vol faces; riveted hull, MACE cast mark not copied): inner face (hull rear inside engine.vol (body5)), not exposed; was own 25, read 15 (area body)
+		{top	0.1}	; 2026-11-30 (owner: "77.8 yes", SS-Ki split; slots follow the re-tagged .vol faces; riveted hull, MACE cast mark not copied): inner face (hull top under body1 to body4), not exposed; was own 10, read 15 (area body)
+		{bottom	10}	; 2026-11-30 (owner: "77.8 yes", SS-Ki split; slots follow the re-tagged .vol faces; riveted hull, MACE cast mark not copied): [M] hull floor, MACE body1 bottom 10 (MACE +japan/tank_medium/ss_ki/ss_ki.ext:22); was own 10, read 15 (area body)
 	}
 }
 {volume "body1"	;верхн€€ передн€€ часть корпуса
 	{tags "body"}
 	{component "body"}
-	{thickness 25
-		;	{front	25}
-		;	{rear	25}
-		{top	10}
-		{bottom	10}
+	{thickness 8	; 2026-11-30 (owner: "77.8 yes", SS-Ki split; slots follow the re-tagged .vol faces; riveted hull, MACE cast mark not copied): [M] upper hull sides, MACE body1 base 8 (MACE +japan/tank_medium/ss_ki/ss_ki.ext:19); was own 25, read front 25 / other 15 (area body)
+		{front	25}	; 2026-11-30 (owner: "77.8 yes", SS-Ki split; slots follow the re-tagged .vol faces; riveted hull, MACE cast mark not copied): [M] upper front plate, MACE body1 front 25 (MACE +japan/tank_medium/ss_ki/ss_ki.ext:20); was own 25, read 25 (area body)
+		{rear	0.1}	; 2026-11-30 (owner: "77.8 yes", SS-Ki split; slots follow the re-tagged .vol faces; riveted hull, MACE cast mark not copied): inner face (rear face against body3 / body4), not exposed; was own 25, read 15 (area body)
+		{top	10}	; 2026-11-30 (owner: "77.8 yes", SS-Ki split; slots follow the re-tagged .vol faces; riveted hull, MACE cast mark not copied): [M] roof, MACE body1 top 10 (MACE +japan/tank_medium/ss_ki/ss_ki.ext:21); was own 10, read 15 (area body)
+		{bottom	0.1}	; 2026-11-30 (owner: "77.8 yes", SS-Ki split; slots follow the re-tagged .vol faces; riveted hull, MACE cast mark not copied): inner face (floor on the hull top), not exposed; was own 10, read 15 (area body)
 	}
 }
 {volume "body2"	;верхн€€ задн€€ часть корпуса
 	{tags "body"}
 	{component "body"}
-	{thickness 25
-		;	{front	25}
-		;	{rear	25}
-		{top	10}
-		{bottom	10}
+	{thickness 8	; 2026-11-30 (owner: "77.8 yes", SS-Ki split; slots follow the re-tagged .vol faces; riveted hull, MACE cast mark not copied): [M] superstructure sides, MACE body2 base 8 (MACE +japan/tank_medium/ss_ki/ss_ki.ext:27); was own 25, read front 25 / other 15 (area body)
+		{front	0.1}	; 2026-11-30 (owner: "77.8 yes", SS-Ki split; slots follow the re-tagged .vol faces; riveted hull, MACE cast mark not copied): inner face (front face against body3 / body4), not exposed; was own 25, read 25 (area body)
+		{rear	25}	; 2026-11-30 (owner: "77.8 yes", SS-Ki split; slots follow the re-tagged .vol faces; riveted hull, MACE cast mark not copied): [M] superstructure rear, MACE body2 rear 25 (MACE +japan/tank_medium/ss_ki/ss_ki.ext:31); was own 25, read 15 (area body)
+		{top	10}	; 2026-11-30 (owner: "77.8 yes", SS-Ki split; slots follow the re-tagged .vol faces; riveted hull, MACE cast mark not copied): [M] roof, MACE body2 top 10 (MACE +japan/tank_medium/ss_ki/ss_ki.ext:29); was own 10, read 15 (area body)
+		{bottom	0.1}	; 2026-11-30 (owner: "77.8 yes", SS-Ki split; slots follow the re-tagged .vol faces; riveted hull, MACE cast mark not copied): inner face (floor on the hull top), not exposed; was own 10, read 15 (area body)
 	}
 }
 {volume "body3"	;лева€ консоль
 	{tags "body"}
 	{component "body"}
-	{thickness 25
-		;	{front	25}
-		;	{rear	25}
-		{top	10}
-		{bottom	10}
+	{thickness 8	; 2026-11-30 (owner: "77.8 yes", SS-Ki split; slots follow the re-tagged .vol faces; riveted hull, MACE cast mark not copied): [M] sponson outer side (right), MACE body3 base 8 (MACE +japan/tank_medium/ss_ki/ss_ki.ext:36); was own 25, read front 25 / other 15 (area body)
+		{front	25}	; 2026-11-30 (owner: "77.8 yes", SS-Ki split; slots follow the re-tagged .vol faces; riveted hull, MACE cast mark not copied): [M] sponson front, MACE body3 front 25 (MACE +japan/tank_medium/ss_ki/ss_ki.ext:37); was own 25, read 25 (area body)
+		{rear	25}	; 2026-11-30 (owner: "77.8 yes", SS-Ki split; slots follow the re-tagged .vol faces; riveted hull, MACE cast mark not copied): [M] sponson rear, MACE body3 rear 25 (MACE +japan/tank_medium/ss_ki/ss_ki.ext:40); was own 25, read 15 (area body)
+		{left	0.1}	; 2026-11-30 (owner: "77.8 yes", SS-Ki split; slots follow the re-tagged .vol faces; riveted hull, MACE cast mark not copied): inner face (faces against body4, body1, body2 and the hull top), not exposed; was own 25, read 15 (area body)
+		{top	10}	; 2026-11-30 (owner: "77.8 yes", SS-Ki split; slots follow the re-tagged .vol faces; riveted hull, MACE cast mark not copied): [M] sponson roof, MACE body3 top 10 (MACE +japan/tank_medium/ss_ki/ss_ki.ext:38); was own 10, read 15 (area body)
+		{bottom	10}	; 2026-11-30 (owner: "77.8 yes", SS-Ki split; slots follow the re-tagged .vol faces; riveted hull, MACE cast mark not copied): [M] sponson floor over the track, MACE body3 bottom 10 (MACE +japan/tank_medium/ss_ki/ss_ki.ext:39); was own 10, read 15 (area body)
 	}
 }
 {volume "body4"	;права€ консоль
 	{tags "body"}
 	{component "body"}
-	{thickness 25
-		;	{front	25}
-		;	{rear	25}
-		{top	10}
-		{bottom	10}
+	{thickness 8	; 2026-11-30 (owner: "77.8 yes", SS-Ki split; slots follow the re-tagged .vol faces; riveted hull, MACE cast mark not copied): [M] sponson outer side (left), MACE body3 base 8 (MACE +japan/tank_medium/ss_ki/ss_ki.ext:36); was own 25, read front 25 / other 15 (area body)
+		{front	25}	; 2026-11-30 (owner: "77.8 yes", SS-Ki split; slots follow the re-tagged .vol faces; riveted hull, MACE cast mark not copied): [M] sponson front, MACE body3 front 25 (MACE +japan/tank_medium/ss_ki/ss_ki.ext:37); was own 25, read 25 (area body)
+		{rear	25}	; 2026-11-30 (owner: "77.8 yes", SS-Ki split; slots follow the re-tagged .vol faces; riveted hull, MACE cast mark not copied): [M] sponson rear, MACE body3 rear 25 (MACE +japan/tank_medium/ss_ki/ss_ki.ext:40); was own 25, read 15 (area body)
+		{right	0.1}	; 2026-11-30 (owner: "77.8 yes", SS-Ki split; slots follow the re-tagged .vol faces; riveted hull, MACE cast mark not copied): inner face (faces against body3, body1, body2 and the hull top), not exposed; was own 25, read 15 (area body)
+		{top	10}	; 2026-11-30 (owner: "77.8 yes", SS-Ki split; slots follow the re-tagged .vol faces; riveted hull, MACE cast mark not copied): [M] sponson roof, MACE body3 top 10 (MACE +japan/tank_medium/ss_ki/ss_ki.ext:38); was own 10, read 15 (area body)
+		{bottom	10}	; 2026-11-30 (owner: "77.8 yes", SS-Ki split; slots follow the re-tagged .vol faces; riveted hull, MACE cast mark not copied): [M] sponson floor over the track, MACE body3 bottom 10 (MACE +japan/tank_medium/ss_ki/ss_ki.ext:39); was own 10, read 15 (area body)
 	}
 }
 {volume "body5"	;задн€€ часть корпуса
 	{tags "body"}
 	{component "body"}
-	{thickness 25
-		;	{front	25}
-		;	{rear	25}
-		{top	10}
-		{bottom	10}
+	{thickness 8	; 2026-11-30 (owner: "77.8 yes", SS-Ki split; slots follow the re-tagged .vol faces; riveted hull, MACE cast mark not copied): [M] engine compartment rear and sides, MACE engine1 to engine3 base 8 (MACE +japan/tank_medium/ss_ki/ss_ki.ext:45); was own 25, read front 25 / other 15 (area body)
+		{front	0.1}	; 2026-11-30 (owner: "77.8 yes", SS-Ki split; slots follow the re-tagged .vol faces; riveted hull, MACE cast mark not copied): inner face (front face inside the lower hull (body)), not exposed; was own 25, read 25 (area body)
+		{top	10}	; 2026-11-30 (owner: "77.8 yes", SS-Ki split; slots follow the re-tagged .vol faces; riveted hull, MACE cast mark not copied): [M] engine deck, MACE engine1 to engine3 top 10 (MACE +japan/tank_medium/ss_ki/ss_ki.ext:46); was own 10, read 15 (area body)
+		{bottom	10}	; 2026-11-30 (owner: "77.8 yes", SS-Ki split; slots follow the re-tagged .vol faces; riveted hull, MACE cast mark not copied): [M] lower rear plate and belly, MACE engine1 to engine3 bottom 10 (MACE +japan/tank_medium/ss_ki/ss_ki.ext:47); was own 10, read 15 (area body)
 	}
 }
 {Volume "engine"
-	{thickness 10}
+	;{thickness 10}	; 2026-12-03 (owner: "get all the entities done"): leftover own line of "engine", hidden on every slot by the engine area (reads 20 20 20 20 20 20); commented out, read values unchanged
 }
 {volume "fork"
 	{able clear {bullet} {select} {contact_ground} {touch} {contact}}
@@ -81,8 +82,8 @@
 	{thickness 800}
 }
 ; --- end Godny hitbox armor ---
-("vol_body_part_lower" name(body6))
-("armor_spa_light" armor(25 15))
+;("vol_body_part_lower" name(body6))	; 2026-12-03 (owner: "get all the entities done"): dead line, the model (ss-d.mdl) has no volume "body6"; commented out, was active
+("armor_spa_light" armor(0 0))	; 2026-11-30 (owner: "77.8 yes", SS-Ki split; slots follow the re-tagged .vol faces; riveted hull, MACE cast mark not copied): area 0, own plates read (eGameEntityArmor.cpp:135); was armor(25 15)
 ("shield" args 10)
 
 {extender "inventory"

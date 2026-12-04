@@ -7,6 +7,10 @@
 	{collider "cannon_heavy"}
 
 	("armor_medium")
+	{armor	; 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right"): per-part figures, Gates of Hell 85mm_52k.def (real mm); shield kept, GoH 52-K has no shield volume
+		{setting "gun" {thickness 30}}	; 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right"): barrel 30 [G] 85mm_52k.def ("gun" thickness 30); was 7
+		{setting "wheel" {thickness 0.5}}	; 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right"): tyres 0.5 [G] vehicle.ext wheel macro thickness 0.5; was 14 (class figure against rifle bullets)
+	}
 	{placer
 		{place "gunner" {visor "main"} {useVision 0}}
 		{place "commander" {visor "main"} {useVision 0}}
@@ -17,13 +21,13 @@
 		{component "body"}
 	}
 	{Volume "turret"
-		{thickness 10}
+		; {thickness 10}	; 2026-12-03 ("get all the entities done, dont stop"): setup fault d, own 10 was hidden by the turret area 7 and never read; the area figure stays (top carriage, no source)
 	}
 	{volume "shield"
-		{thickness 10}
+		; {thickness 10}	; 2026-12-03 ("get all the entities done, dont stop"): setup fault d, own 10 was hidden by the shield area 4 and never read; the area figure stays (no Gates of Hell or MACE shield figure for the 52-K)
 	}
 	{Volume "gun"
-		{thickness 10}
+		; {thickness 10}	; 2026-12-03 ("get all the entities done, dont stop"): setup fault d, own 10 was hidden by the gun area 30 and never read; the area figure stays ([G] 85mm_52k.def barrel 30)
 	}
 
 	{component "shield"
@@ -60,6 +64,10 @@
 			{forward {end "pose_seat_cannon_right" 10}}
 		}
 	}
+	{volume "stand_back" {thickness 7}}	; 2026-12-03 ("get all the entities done, dont stop"; owner 93.2: "old carriage"): outrigger stand_back 7, the old carriage figure; was 0 (no area, no own figure)
+	{volume "stand_front" {thickness 7}}	; 2026-12-03 ("get all the entities done, dont stop"; owner 93.2: "old carriage"): outrigger stand_front 7, the old carriage figure; was 0 (no area, no own figure)
+	{volume "susp_back" {thickness 7}}	; 2026-12-03 ("get all the entities done, dont stop"; owner 93.2: "old carriage"): outrigger arm susp_back 7, the old carriage figure; was 0 (no area, no own figure)
+	{volume "susp_front" {thickness 7}}	; 2026-12-03 ("get all the entities done, dont stop"; owner 93.2: "old carriage"): outrigger arm susp_front 7, the old carriage figure; was 0 (no area, no own figure)
 	{Extension "52k.mdl"}
 	{extender "inventory"
 		{box

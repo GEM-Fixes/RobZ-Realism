@@ -6,9 +6,33 @@
 	{props "heavy" "turret_rotator" "vision_vehicle_high" "muzzle_medium_sides" "kv1"}
 	{tag "diesel_exhaust"}
 
-	("vol_body_part_lower" name(body1))
-	("vol_body_part_lower" name(body2))
-	("vol_body_part_lower" name(body3))
+	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; "Assume goh is right"): own block for body1 (upper hull: upper front plate and superstructure), so each slot reads its plate; the body area of the macro is 0 (eGameEntityArmor.cpp:135-137); was ("vol_body_part_lower" name(body1)), every slot from the class area body(100 75 75 40)
+	{volume "body1" {tags "body"} {component "body"}
+			{thickness 90	; sides 90 [G] pz756r.ext:27-28
+				{front	75}	; upper front plate base 75 [G] :71 (30 + 75)
+				{rear	0.1}	; inner wall
+				{top	30}	; hull roof 30 [G] :35
+				{bottom	0.1}	; inner face
+			}
+		}
+	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; "Assume goh is right"): own block for body2 (nose and glacis, rear plate), so each slot reads its plate; the body area of the macro is 0 (eGameEntityArmor.cpp:135-137); was ("vol_body_part_lower" name(body2)), every slot from the class area body(100 75 75 40)
+	{volume "body2" {tags "body"} {component "body"}
+			{thickness 90	; sides 90 [G] pz756r.ext:27-28
+				{front	40}	; glacis base 40 [G] :26, :58 (25 + 40)
+				{rear	70}	; lower rear plate 70 [G] :45
+				{top	0.1}	; inner face
+				{bottom	0.1}	; inner face
+			}
+		}
+	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; "Assume goh is right"): own block for body3 (lower hull: lower front plate and belly), so each slot reads its plate; the body area of the macro is 0 (eGameEntityArmor.cpp:135-137); was ("vol_body_part_lower" name(body3)), every slot from the class area body(100 75 75 40)
+	{volume "body3" {tags "body"} {component "body"}
+			{thickness 90	; sides 90 [G] pz756r.ext:27-28
+				{front	75}	; lower front plate base 75 [G] :25, :65 (25 + 75)
+				{rear	70}	; lower rear plate 70 [G] :45
+				{top	0.1}	; inner face
+				{bottom	40}	; belly 40 [G] :30
+			}
+		}
 	{volume "turret1"
 		{tags "turret"}
 		{component "turret"}
@@ -21,10 +45,29 @@
 		{tags "gun"}
 		{component "gun"}
 	}
-	("armor_heavy" turret(75 75 60 35) body(100 75 75 40))
-	("armor_engine"  t(40 75 60 40))
+	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; "Assume goh is right"): turret, cast: nominal 105 mm x 0.9546 = 100.2 all round [G] pz756r.ext:101-110 (CastSteel), roof cast: nominal 40 mm x 0.8506 = 34.0; body area 0 so the own slots of body1-6 are read; was turret(75 75 60 35) body(100 75 75 40)
+	("armor_heavy" turret(100.2 100.2 100.2 34.0) body(0 0 0 0))
+	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; "Spaced plates are their own thing"): new volume body4, the 30 mm applique plate over the upper front plate,
+	;   its own layer in front of the base plate (form c; box in pzkpfw756.mdl); 30 + 75 [G] pz756r.ext:70-72; cast: nominal 30 mm x 0.8346 (Gates of Hell marks it CastSteel);
+	;   tag and component body; the body area is 0, so its own slots are read; outer face and edges, back face 0.1; was: no volume
+	{volume "body4" {tags "body"} {component "body"} {thickness 25 {rear 0.1}}}
+	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; "Spaced plates are their own thing"): new volume body5, the 25 mm applique plate over the nose and glacis,
+	;   its own layer in front of the base plate (form c; box in pzkpfw756.mdl); 25 cast + 40 [G] pz756r.ext:56-60; cast: nominal 25 mm x 0.8266 (Gates of Hell marks it CastSteel);
+	;   tag and component body; the body area is 0, so its own slots are read; outer face and edges, back face 0.1; was: no volume
+	{volume "body5" {tags "body"} {component "body"} {thickness 20.7 {rear 0.1}}}
+	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; "Spaced plates are their own thing"): new volume body6, the 25 mm applique plate over the lower front plate,
+	;   its own layer in front of the base plate (form c; box in pzkpfw756.mdl); 25 + 75 [G] pz756r.ext:64-66; cast: nominal 25 mm x 0.8266 (Gates of Hell marks it CastSteel);
+	;   tag and component body; the body area is 0, so its own slots are read; outer face and edges, back face 0.1; was: no volume
+	{volume "body6" {tags "body"} {component "body"} {thickness 20.7 {rear 0.1}}}
+	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; "Assume goh is right"): engine (front side rear top): front 10 inner wall [G] pz756r.ext:44, sides 90 [G] :43, rear 60 [G] :53, deck 30 [G] :52 (deck roof faces re-tagged top in engine.vol); was t(40 75 60 40)
+	("armor_engine"  t(10 90 60 30))
 	("armor_mantlet" t(90))
-	("shield" args 25)
+	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; owner 2026-11-29 "move the mantlet to gun group , remove it from the spalling"): the mantlet
+	;   sits in front of the turret front plate, so it is part of the gun: "mantlet_gun" takes it out of the spall rows and the turret hit rows
+	;   (tank.inc); figure 90 kept (one volume holds the Gates of Hell centre 50 and the cheeks and top 105, pz756r.ext:97-99); was: counted as turret
+	{volume "mantlet" {tags "-turret mantlet_gun"}}
+	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; "Assume goh is right"): fenders and stowage boxes 5 [G] pz756r.ext:10 (thick plates on soft parts get the real value); was 25
+	("shield" args 5)
 	; 2026-11-30 owner: "56.3 a"
 	; damage audit: engine2 sits on the engine bone in the engine area but named a part that does not exist
 	{volume "engine2" {component "engine"}}

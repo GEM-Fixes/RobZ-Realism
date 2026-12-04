@@ -4,6 +4,8 @@
 	{props "vehicle" "cannon" "wheeled" "vision_cannon_medium" "muzzle_minimum" "medium_weapons"}
 
 	("armor_medium")
+	{armor {setting "gun" {thickness 20}}}	; 2026-12-03 armour split ("Then keep working on the armor updates"; 85.1 "use actual"): gun 20 [M] 88mm-raketenwerfer43.def:17 barrel, was 7
+	{armor {setting "wheel" {thickness 0.5}}}	; 2026-12-03 armour split ("Then keep working on the armor updates"; 85.1 "use actual"): wheel 0.5 [M] 88mm-raketenwerfer43.def:22-23 wheel (last wheel line wins), was 14
 
 	("crew_wheeled_gun")
 

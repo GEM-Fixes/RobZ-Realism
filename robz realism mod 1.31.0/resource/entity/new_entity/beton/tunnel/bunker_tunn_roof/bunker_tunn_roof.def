@@ -4,6 +4,14 @@
 	{props "one" "staged" "wood" "construction" "disable_area" "no_destroyed_stamp" "burning"}
 	("armor_heavy" args 0.8)
 	{Extension "bunker_tunn_roof.mdl"}
+	; armour 2026-12-03, owner "get all the entities done" (bunkers: "included"). Read before changing a figure:
+	; body* and roof* volumes here are ray cast (construction_generic.inc armor_construction, the same rule as
+	; Gates of Hell construction_generic.inc [G]): thickness = path through the volume x steelEquivalent of the
+	; material x 1000. Material here: concrete 0.1, so 1 m reads 100 mm.
+	; The mm() / Thickness figures of body* volumes below are not read (left as they were).
+	; Modelled: 0.69 m = 69 mm.
+	; Roof slab uses the concrete wall texture bun_01 but props say wood (0.01, a tenth of concrete: a 0.69 m slab read 7 mm).
+	; Below the volume carries {material "concrete"} (Gates of Hell sets {material} per volume the same way) [I]. Props kept.
 	{placer}
 	{extender "structure"
 		{place "gr_01" "cane3" "cane2" "ash_tree_bush1" "fern_bush" "grass3"}
@@ -12,6 +20,6 @@
 		{place "gr_04" "cane2" "cane3" "ash_tree_bush1" "grass3a" "grass3" "fern_bush"}
 		{place "gr_05" "cane3" "cane2" "ash_tree_bush1" "bush10b" "grass3" "delphinium"}
 	}
-	("vol_body_hidden" name(body_r) mm(150))
+	{Volume "body_r" {Tags "body"} {Thickness 150} {able {visible 0} {obstacle 0}} {material "concrete"}}	; 2026-12-03 owner "get all the entities done": was ("vol_body_hidden" name(body_r) mm(150)), material wood from props, now concrete [I]
 
 }

@@ -382,9 +382,13 @@
 		}
 	}
 	{on bullet_hit
-		{if stuff "big shell extra"
-			{impulse up 5 1 dir 5 1}
-			else stuff "shell"
+		; 2026-12-03 (owner: "102.3 remove after verifying they are really dead when robz loads on top of vanilla"): first branch removed, no ammunition,
+		;   weapon or def in RobZ over vanilla carries the tags big, shell and extra together (no stuff carries extra at all). Was: the chain
+		;   opened with stuff "big shell extra" {impulse up 5 1 dir 5 1}, then else stuff "shell".
+		; ALERT robz_dead_tag_returned (2026-12-03): a round carries the tag extra again; the removed big shell extra branch may be needed.
+		;   Costs one tag test per bullet hit on a big part.
+		{if stuff "extra" {con "ROBZ-ALERT robz_dead_tag_returned: a round carries extra, the removed big shell extra branch may be needed again, in dummy.inc big part bullet_hit"}}
+		{if stuff "shell"
 			{impulse up 1 0.3 dir 1 0.5}
 			else stuff "zenite"
 			{impulse up 0.2 0.1 dir 0.1 0.05}

@@ -243,6 +243,7 @@
 	{if volume "mantlet_gun"	; gun group: no pool
 		else volume "mantlet" {tags add "sg_p_turret sg_p_any"}
 		else volume "mantlet2" {tags add "sg_p_turret sg_p_any"}
+		else volume "mantlet1" {if not volume "gun" {tags add "sg_p_turret sg_p_any"}}	; 2026-12-03 (owner: "102.2 yes", fix the plain faults): mantlet1 counts as mantlet unless the def tags it gun; was no branch
 		else volume "mantled" {tags add "sg_p_turret sg_p_any"}
 		else volume "hole_man" {tags add "sg_p_turret sg_p_any"}
 		else volume "body" {tags add "sg_p_body sg_p_any"}

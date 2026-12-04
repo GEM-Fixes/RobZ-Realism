@@ -2,14 +2,40 @@
 	{Extension "humber_xx.mdl"}
 	{volume "body1"
 		{tags "body"}
-		{thickness 10
-			{front	15}
+		;{thickness 10
+			;{front	15}
+		;}
+		{thickness 10	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living humber figures (same volume); was 15/10/10/10/10/10 (front/top/left/right/rear/bottom)
+			{top 8}	; was 10
+			{bottom 4}	; was 10
 		}
 	}
 	{volume "turret"
 		{component "turret"}
-		{thickness 16
-			{rear 10}
+		;{thickness 16
+			;{rear 10}
+		;}
+		{thickness 12	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living humber figures (same volume); was 16/16/16/16/10/16 (front/top/left/right/rear/bottom)
+			{front 14}	; was 16
+			{top 8}	; was 16
+			{bottom 0.1}	; was 16
+		}
+	}
+	{volume "Crew"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{thickness 1	; 2026-12-03 (owner: "Copy them"): wreck volume = the living humber volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "engine"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{thickness 15	; 2026-12-03 (owner: "Copy them"): wreck volume = the living humber volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "inventory"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{tags "explosive"}	; living tags of the copied volume, was none
+		{thickness 2	; 2026-12-03 (owner: "Copy them"): wreck volume = the living humber volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "Gun"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{thickness 20	; 2026-12-03 (owner: "Copy them"): wreck volume = the living humber volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
 		}
 	}
 }

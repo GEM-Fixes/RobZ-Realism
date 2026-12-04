@@ -1,8 +1,18 @@
 {game_entity
 	{Extension "toldi1_rocket_xx.mdl"}
 	{Volume "body1"
+		{thickness 13	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living toldi1_rocket figures (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{top 8}	; was 0
+			{rear 9}	; was 0
+			{bottom 0.1}	; was 0
+		}
 	}
 	{Volume "body2"
+		{thickness 13	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living toldi1_rocket figures (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+			{top 0.1}	; was 0
+			{rear 9}	; was 0
+			{bottom 8}	; was 0
+		}
 	}
 	{Volume "mantlet"
 	}
@@ -17,5 +27,14 @@
 	{Volume "trackright"
 	}
 	{Volume "turret"
+	}
+	{volume "crew"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{thickness 1	; 2026-12-03 (owner: "Copy them"): wreck volume = the living toldi1_rocket volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
+	}
+	{volume "inventory"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 0/0/0/0/0/0 before
+		{tags "explosive"}	; living tags of the copied volume, was none
+		{thickness 0.1	; 2026-12-03 (owner: "Copy them"): wreck volume = the living toldi1_rocket volume (same shape), takes what the living reads now; was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		}
 	}
 }

@@ -6,6 +6,11 @@
 	{collider "cannon_heavy"}
 
 	("armor_heavy")
+	{armor	; 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right"): per-part figures, Gates of Hell 100mm_bs3.def (real mm)
+		{setting "shield" {thickness 8}}	; 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right"): shield 8 [G] 100mm_bs3.def shield, shield_lower 8; was 10 (armor_heavy class; own 5 hidden by the area)
+		{setting "gun" {thickness 30}}	; 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right"): barrel 30 [G] 100mm_bs3.def ("gun" thickness 30); was 7
+		{setting "wheel" {thickness 0.5}}	; 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right"): tyres 0.5 [G] vehicle.ext wheel macro thickness 0.5; was 14 (class figure against rifle bullets)
+	}
 
 	; --- Godny hitbox armor (ported from GodnyMod: bs3.def) ---
 	("vol_gun_part" name(gun2))
@@ -15,7 +20,7 @@
 	; --- end Godny hitbox armor ---
 	("vol_gun_part" name(gun))
 	{Volume "shield"
-		{thickness 5}
+		;{thickness 5}	; 2026-12-03 ("get all the entities done"): leftover own 5 hidden by the area shield 8 [G] 100mm_bs3.def that the sheet reads; the [G] figure stands; was own 5
 	}
 	("wheel" args "wheelright1")
 	("wheel" args "wheelleft1")
@@ -68,6 +73,7 @@
 		}
 	}
 	{mass 1500}
+	{armor {setting "stand" {thickness 7} {volumes "stand*"}}}	; 2026-12-03 ("get all the entities done"); owner 93.2 "old carriage": trails standl and standr 7 mm, the old carriage figure; was 0 (no area, no own value)
 	{Extension "bs3.mdl"}
 	(include "/properties/selection/cannon.inc"  scale(0.7))
 
