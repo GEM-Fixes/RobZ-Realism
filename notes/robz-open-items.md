@@ -6753,6 +6753,28 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   as outside; np 250/9 turret.vol has three rear facets in the front slot (0.1 mm),
                   a shell there counts as on the mesh; AP hit on the mesh opens a 0.3 s window.
                   Plan row A9.6 ("no inside-burst case" for mesh tops) is out of date: to update.
+            N-147 RESULT 04:13 2026-12-04 seat bones, job otbones, owner: "Add bones for the models
+                  missing them". 13 files (7 mdl, 6 def), no base copies, checked and committed.
+                  [T] not run in the game. Records: E:/arsenal-tmp/wave23/otbones.records.md.
+                  7 seats now have a link bone: t19 commander (driver bone mirrored across the
+                  cab); m15_contraereo commander (turret rear centre, one link with the layers
+                  pose added); m36b1 loader; m19 commander; crusaderaa1 commander; crusaderaa2
+                  commander; lvt4 commander (upright bone at the unused tilted "charger" bone).
+                  Bones sit at the height of the neighbouring crew bones with the same pose (a
+                  seat bone places the figure; chest height would make him float).
+                  Ray test: all 7 from "inside, no bone" to active, grenade caught at each.
+                  Left alone: m2_2 gunner, gunner1, gunner2 (standing MG pose under a canvas top
+                  0.8 to 1.2 m high; grenades rest on the canvas; seated bones possible later, fit
+                  by eye in game); universal carrier gunner and np 250/7 gunner1 (dead seats, no
+                  door); Wanze gunner2 (macro seat the 2-man crew never had). Under armour or not
+                  in a compartment: 251 commanders (5 defs), t20 gunner, zis30 commander, m9053
+                  and m18 commanders, grille gunner3, marder_3h charger, m149 commander.
+                  Engine finding [V code]: a seat whose link bone is named but missing from the
+                  model is marked broken on the first model change and its occupant is freed
+                  (ePlacer::BreakSeats from ePlacer::Update). Hits the 251 commander, the m2_2
+                  gunners and the Wanze gunner2. OPEN: fix these three.
+                  Open: m15 commander position misses the inside-burst box; m19 and crusaderaa1
+                  commanders may clip the breech at low elevation [T].
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat

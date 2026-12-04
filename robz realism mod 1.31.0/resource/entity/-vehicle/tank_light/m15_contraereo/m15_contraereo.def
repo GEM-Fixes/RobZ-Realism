@@ -164,5 +164,17 @@
 		{speed 0.004}
 	}
 ;("turret_speed_light")
+	; 2026-12-04 owner: "Add bones for the models missing them": commander on the new turret bone commander. His links (left, right) carry no end pose,
+	;   so one link with the gun layer pose is added; the engine poses a seated man from his links (eBoarder::PoseOccupant)
+	{placer
+		{place "commander" {LinkBone "commander"}}
+	}
+	{boarder
+		{anm "commander_open"
+			{forward	{begin	"board_tank_left"} {end "pose_mgun_stan"}}
+			{reverse	{end	"emit_tank_1_hold"}}
+		}
+		{link "emit1" "commander" {anm "commander_open"} {forward putoff} {reverse puton}}
+	}
 	{tag "sgf_30 sgr_25"}	; SAFETYGEN: hidden wear pool rungs, front 30 mm, rear 25 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 }

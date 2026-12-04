@@ -503,6 +503,11 @@
 				}
 				{VolumeView "enumerator.ply"}
 			}
+			; 2026-12-04 owner: "Add bones for the models missing them": commander seat bone in the open cab, the driver bone mirrored across the cab
+			;   (driver + seat_commander - seat_driver); pose seat_driver_car from crew_t19.ext, as the driver
+			{bone "commander"
+				{Position 5.3093	-10.7681	-2.88614}
+			}
 			{bone "driver"
 				{Position 5.3093	10.4717	-2.85044}
 			}

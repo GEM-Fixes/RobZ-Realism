@@ -84,6 +84,16 @@
 				{bone "visor1"
 					{Position 15.7687	-0.0644021	13.2356}
 				}
+				; 2026-12-04 owner: "Add bones for the models missing them": commander bone in the open turret at the place of the unused charger bone,
+				;   upright like the gunner bone (the charger bone is tilted 19 degrees)
+				{bone "commander"
+					{Matrix34
+						1	0	0
+						0	1	0
+						0	0	1
+						9.26473	5.84827	-18.6132
+					}
+				}
 				{bone "charger"
 					{Matrix34
 						0.881334	-0.349621	0.317829

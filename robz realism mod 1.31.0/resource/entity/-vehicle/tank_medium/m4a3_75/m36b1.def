@@ -229,6 +229,10 @@
 	{bone "gun_rot"
 		{speed 0.0005}
 	}
+	; 2026-12-04 owner: "Add bones for the models missing them": loader (charger) on the new turret bone charger; pose from his links left, right (pose_mgun_pz6)
+	{placer
+		{place "charger" {LinkBone "charger"}}
+	}
 	{tag "sgf_30 sgr_25"}	; SAFETYGEN: hidden wear pool rungs, front 30 mm, rear 25 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 }
 

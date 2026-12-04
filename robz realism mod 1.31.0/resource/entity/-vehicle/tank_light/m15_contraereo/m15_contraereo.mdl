@@ -407,6 +407,11 @@
 						}
 					}
 				}
+				; 2026-12-04 owner: "Add bones for the models missing them": commander bone in the open turret, rear centre behind the two gun layers,
+				;   same height as their bones (turns with the turret)
+				{bone "commander"
+					{Position -16.0255	0	-30.9076}
+				}
 				{bone "gunner"
 					{Matrix34
 						0.938977	-0.34398	0
