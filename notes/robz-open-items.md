@@ -6589,6 +6589,36 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   after hearing it (1.4 = +3 dB, 0.7 = -3 dB; no clipping below 2.5). [T] by ear.
                   Side find: vehicle/engine/folder.set names loudness "engine", which sound.set does
                   not define. Not looked at further.
+            N-139 SURVEY 03:03 2026-12-04, owner: "are all open topped vehicles holed and suffer correct
+                  damage from explosives landing in the holed?" and "the open top question was mostly
+                  about explosives landing directly inside as a whole. Especially grenades and other
+                  handheld explosives ... Research to see if any vehicle are missing the open top and
+                  holes if they should". READ-ONLY, nothing changed. Files: E:/arsenal-tmp/wave23/
+                  opentop.records.md, opentop/opentop.tsv, opentop/missing.tsv.
+                  93 models were open topped in reality (81 fully, 11 partly, 1 unsure: m149).
+                  Hole volume + "opened" marking: both 15, hole only 13, marking only 19, neither 46.
+                  So 59 lack the marking (every half-track and scout car, the np 234/250/251 models,
+                  M8 HMC, M19, Wirbelwind, LVT-4, Churchill Kangaroo, the car.inc copies) and 65 lack
+                  the hole. A grenade is caught inside on 28 models (hole volume -> in_hole); 19 have
+                  an open gap but no hole volume; 39 are mixed (some seats under a roof or a 0.1 mm
+                  top); in 6 nothing lands inside (m15, sdkfz301wanze, m15_contraereo, tacam_t60,
+                  zsu37, m9053). No model is marked open that was closed (ho-ni_3 borderline).
+                  Mechanics [V code]: a timed grenade on in_hole is attached to the nearest crewman
+                  whose seat has a bone and bursts on him (grenade.inc:21-24); seats without a bone
+                  are untouchable. Contact grenades and molotovs burst on first contact. NO script
+                  treats a burst inside differently from one beside the hull: the vehicle roll reads
+                  the energy band only (safety_open.inc:39-40 "inside burst not built"); an inside
+                  burst never rolls an ammunition fire; car.inc:131 has no open-top logic;
+                  tank_armoredcar.inc:1609 contusion is commented out; a blast break of a 0.1 mm top
+                  kills each seat at 50 % and destroys the vehicle (general_scripts_defines.inc:
+                  1497-1512, [T]).
+                  Proposal (NOT built, about 140 files): "opened" on about 70 defs; hole volumes with
+                  the vol_body_hole_only macro and roofs over open crews removed; seat bones on open
+                  seats; interior boxes tagged; an inside-burst rule (grenade tags its host on
+                  in_hole, blast_hit runs the inside table; alerts robz_open_inside_no_host,
+                  robz_open_inside_tag_stuck; host reach is [T]); armoured car contusion back on.
+                  Unsure real status: m149, t15, sdkfz234 base, ss-d. Open-gap models traced by ray,
+                  not in the game [T].
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat
