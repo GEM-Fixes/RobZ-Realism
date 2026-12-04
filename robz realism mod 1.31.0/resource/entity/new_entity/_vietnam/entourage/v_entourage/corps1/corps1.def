@@ -5,17 +5,22 @@
 	{Extension "corps1.mdl"}
 	{Volume "body1"
 		{Tags  "body" "fire"}
+		{Thickness 2.2}	; 2026-12-03 owner 123.3 "yes fix them": own 2.2 = the ray cast reading kept (wooden pole, wood 0.015) [E]; was none (ray cast)
 	}
 	{Volume "body2"
 		{Tags  "body" "fire"}
+		{Thickness 2.2}	; 2026-12-03 owner 123.3 "yes fix them": own 2.2 = the ray cast reading kept (wooden pole, wood 0.015) [E]; was none (ray cast)
 	}
 	{Volume "body3"
 		{Tags  "body" "fire"}
+		{Thickness 1.3}	; 2026-12-03 owner 123.3 "yes fix them": own 1.3 = the ray cast reading kept (wooden pole, wood 0.015) [E]; was none (ray cast)
 	}
 	{Volume "body4"
 		{Tags  "body" "fire"}
+		{Thickness 3}	; 2026-12-03 owner 123.3 "yes fix them": own 3 [E] a body (soft tissue, flesh has no steelEquivalent: 1.0) read 405.8 mm across by ray cast; rifle and MG fire go through a body; was none (ray cast)
 		{able {obstacle 0}}
 		{material "flesh"}
 	}
+	("armor_use_volume_thickness")	; 2026-12-03 owner 123.3 "yes fix them": volumes read their own figures; was ray cast on body*
 }
 

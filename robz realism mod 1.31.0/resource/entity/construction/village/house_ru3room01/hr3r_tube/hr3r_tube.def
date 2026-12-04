@@ -1,0 +1,37 @@
+; 2026-12-03 owner 123.3 "yes fix them": copy of the base game def (Men of War Assault Squad 2 resource/entity/c2.pak, same path), it had no mod copy;
+; only the dated lines differ from the base game text
+{game_entity
+	(include "/properties/building.inc")
+	{props "cornered" "concrete" "parts" "construction" "wall" "burning" "no_destroyed_stamp" "flue"}
+	("armor_house_concrete_light")
+	{mass 50000}
+	{Extension "hr3r_tube.mdl"}
+
+	{extender "structure_bone"
+		{hold "01"}
+		{hold "02" "03" "04"}
+		{hold "05" "06"}
+	}
+
+	{Volume "body0"
+		{Tags  "body"}
+		{Thickness 34.3}	; 2026-12-03 owner 123.3 "yes fix them": own 34.3 [E] = the ray cast reading kept: brick chimney 0.49 m x concrete 0.07; was 100 (not read, ray cast)
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "roof0"
+		{Tags  "body" "fire"}
+		{Thickness 1}	; 2026-12-03 owner 123.3 "yes fix them": own 1 [E] roof volume around the chimney, read solid concrete by ray cast (214.6 mm across, 180 mm top-down); timber roof as the hr3r_c roof volumes (owner 113.4); was 20 (not read, ray cast)
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "roof1"
+		{Tags  "body" "fire"}
+		{Thickness 1}	; 2026-12-03 owner 123.3 "yes fix them": own 1 [E] roof volume around the chimney, read solid concrete by ray cast (85 mm across, 185 mm top-down); timber roof as the hr3r_c roof volumes (owner 113.4); was 20 (not read, ray cast)
+		{able {visible 0}{obstacle 0}}
+	}
+	{Volume "roof2"
+		{Tags  "body" "fire"}
+		{Thickness 1}	; 2026-12-03 owner 123.3 "yes fix them": own 1 [E] roof volume around the chimney, read solid concrete by ray cast (156.5 mm across, 149.7 mm top-down); timber roof as the hr3r_c roof volumes (owner 113.4); was 20 (not read, ray cast)
+		{able {visible 0}{obstacle 0}}
+	}
+	("armor_use_volume_thickness")	; 2026-12-03 owner 123.3 "yes fix them": volumes read their own figures (the roof volumes read 85-215 mm solid by ray cast); was ray cast on body* and roof*
+}

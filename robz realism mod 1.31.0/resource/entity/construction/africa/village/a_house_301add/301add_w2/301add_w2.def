@@ -1,0 +1,19 @@
+; 2026-12-03 owner 123.2 "yes and fix it": copy of the base game def (Men of War Assault Squad 2 resource/entity/c1.pak, same path), it had no mod copy;
+; only the dated lines differ from the base game text
+{game_entity
+	(include "/properties/building.inc")
+	{volume defaultmaterial "ground"}	; 2026-12-03 owner 123.2 "yes and fix it": adobe (mud brick) walls read as ground 0.02 like a_house_301 (the clay house rule), ray cast kept; was props concrete 0.07
+	{Extension "301add_w2.mdl"}
+	{props "cornered" "concrete" "parts" "construction" "windowed" "wall" "no_destroyed_stamp"}
+	("armor_medium" args 0.2)
+	{mass 1000}
+	{extender "structure_bone"	
+		{hold "01"}
+	}
+
+	{Volume "body1"
+		{Tags  "body"}
+		{Thickness 20}
+		{able {visible 1}{obstacle 0}}
+	}
+}

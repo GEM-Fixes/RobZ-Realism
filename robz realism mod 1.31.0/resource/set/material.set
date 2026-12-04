@@ -224,6 +224,14 @@
 	{"sand"
 		{physics {friction 7.0}	{restitution 0.1}}
 		{steelEquivalent 0.03}	; 2026-12-03 owner 101.1 "all", 101.2 "yes": steelEquivalent sand, was none (engine default 1.0, 1 m of sandbags read 1000 mm); sandbags and dry fill 0.012-0.047 (wave21 materials.records.md section 4 [H] S1 S2 S3, [E] weighting there)
+		; 2026-12-03 owner 123.1 "yes as you think is fit": durability block added, was none (engine base pierce 1 and blast 1, eGameEntityMaterial.cpp:44-45).
+		; Read only where the armour area of the volume sets no durability of its own (eGameEntityArmor.cpp:249-278); construction.inc sandbags keep their area figures (armor_medium pierce 350, blast 15).
+		; sand [E]: loose sand in bags takes a bullet without cracking: pierce 50, a hit that goes through wears 1/50 (2 percent) of the 1.5 m spot, a stopped rifle hit at most 1 percent;
+		; blast 1 (the engine base, now written): a direct 75 mm HE hit breaks a 20 mm sand volume. Damage radius 1.5 m and the four wound blocks below were already there, unchanged
+		{durability
+			{pierce 50}
+			{blast 1}
+		}
 
 		{damage
 			{radius 1.5}

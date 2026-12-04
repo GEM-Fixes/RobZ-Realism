@@ -3,6 +3,7 @@
 	(include "/properties/building.inc")
 	{props "cornered" "steel" "parts" "construction" "wall" "burning"}
 	("armor_heavy" args 0.8)
+	("armor_use_volume_thickness")	; 2026-12-03 owner 123.3 "yes fix them": the shutter reads its own figure; was ray cast steel 0.3 (path through the tilted 0.05 m plate, 15-22 mm; the box read 123 mm across in the tool)
 	{Extension "bunker_win_02.mdl"}
 	; armour 2026-12-03, owner "get all the entities done" (bunkers: "included"). Read before changing a figure:
 	; body* and roof* volumes here are ray cast (construction_generic.inc armor_construction, the same rule as
@@ -12,5 +13,5 @@
 	; Modelled: 0.05 m = 5 mm.
 	; Steel reads 0.1 per mm in this game (Gates of Hell 0.35): a 60 mm leaf reads 6 mm. Real: gas-lock doors about 1 in [H1].
 	; set/material.set steel steelEquivalent is the place to fix it, not this def. Listed.
-	("vol_body_hidden" name(body) mm(50))
+	("vol_body_hidden" name(body) mm(15))	; 2026-12-03 owner 123.3 "yes fix them": own 15 [E] = the modelled 0.05 m plate x steel 0.3, as the bunker_win_01 shutter (15 mm); was 50 (not read under ray cast)
 }
