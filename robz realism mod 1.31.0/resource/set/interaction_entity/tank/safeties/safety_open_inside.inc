@@ -53,6 +53,13 @@
 ;                              gunner, charger, commander, driver, gunner2 taken (other seat names): no wound
 ;   robz_open_inside_dead      robz_open_inside_burst: the inside mark was set on a knocked-out vehicle at a
 ;                              burst; no roll, mark cleared
+; 2026-12-04 owner: "The floor should just be made to not interact with bullets no? Why are we artificially raising thicknesses" (otfloor)
+;   robz_open_floor_hull_tag   opened pierce: a pierced op_in volume also carries body, turret or engine (contract 2
+;                              forbids it); its hull rows were skipped
+;   robz_open_floor_bullet_burst opened bullet_hit: a round with the bullet tag and the tag grenade or mortar struck an
+;                              op_in volume; bullets give no inside mark, so its burst counts as outside
+;   Pierce on op_in volumes: {on pierce overload} below runs nothing for them (no thickness needed on the boxes).
+;   The shell mark skips solid shot (ap apcr apcbc apc apds apbc) as well as bullets: robz_oi_mark.
 
 ; ---- mesh-screened turrets (Sd.Kfz. 222, 223, 234/1, np 234/1, np 250/9), added by otmesh ----
 ; 2026-12-04 owner: "no but blast hits and fire to it should approximate the effect internally from the impact there"
@@ -144,6 +151,32 @@
 	}
 )
 
+; ---- the shell / mortar bomb mark of {on bullet_hit} in the block below: the first struck volume is inside the bay ----
+; 2026-12-04 owner: "The floor should just be made to not interact with bullets no? Why are we artificially raising thicknesses"
+;   (otfloor): moved here unchanged from {on bullet_hit}, so the round test there can call it from more than one row
+(define "robz_oi_mark"
+	{if volume "op_in"
+		{tags add "op_in_s"}
+		{delay 0.3 {tags remove "op_in_s"}}
+		else volume "op_bay"
+		{if hit_side top
+			{tags add "op_in_s"}
+			{delay 0.3 {tags remove "op_in_s"}}
+		}
+		; 2026-12-04 owner: "no but blast hits and fire to it should approximate the effect internally from the impact there" (otmesh): the mesh face of a mesh-screened turret, struck first
+		else volume "op_mesh_top"
+		{if hit_side top
+			{tags add "op_in_s"}
+			{delay 0.3 {tags remove "op_in_s"}}
+		}
+		else volume "op_mesh_front"
+		{if hit_side front
+			{tags add "op_in_s"}
+			{delay 0.3 {tags remove "op_in_s"}}
+		}
+	}
+)
+
 ; ---- burst on the wire mesh of a mesh-screened turret: taken as a burst inside, in {on blast_hit} before
 ;      robz_open_inside_burst (otmesh) ----
 ; 2026-12-04 owner: "no but blast hits and fire to it should approximate the effect internally from the impact there"
@@ -206,6 +239,29 @@
 		}
 	}
 
+	; 2026-12-04 owner: "The floor should just be made to not interact with bullets no? Why are we artificially raising thicknesses"
+	;   (otfloor): a round piercing an op_in volume (floor box ot_floor, ot_floor2, bay_floor, interior boxes inbody,
+	;   inventory, inturret, crew, sticky ...) runs no pierce rows: no hull, engine, crew, fire or ammunition roll, no
+	;   spall blast (generic.inc), no destroyed beyond repair. The engine carries a passed round on to the next volume
+	;   with its energy less what the box took (eBullet.cpp:876-911, HIT_SPENT), so what lies behind the box is hit as
+	;   before. Every other pierce runs the whole lower chain unchanged ({inherited}, eInteractionInfo.cpp:91-97,
+	;   eInteractionEntityInfo.cpp:136-148). This block is the last one with {on pierce} for the open defs except the
+	;   name blocks {"wasp tank"} (new/tank_sounds.inc, body only) and {"np_sdkfz8_flak tank"} (new/tank_sounds_year.inc,
+	;   guarded there). Replaces the thickness 27 of otfinal on the floor boxes.
+	{on pierce overload
+		{if volume "op_in"
+			{if volume "body"
+				{con "ROBZ-ALERT robz_open_floor_hull_tag: a pierced op_in volume also carries body, turret or engine, its hull pierce rows were skipped, in safety_open_inside.inc opened pierce"}
+				else volume "turret"
+				{con "ROBZ-ALERT robz_open_floor_hull_tag: a pierced op_in volume also carries body, turret or engine, its hull pierce rows were skipped, in safety_open_inside.inc opened pierce"}
+				else volume "engine"
+				{con "ROBZ-ALERT robz_open_floor_hull_tag: a pierced op_in volume also carries body, turret or engine, its hull pierce rows were skipped, in safety_open_inside.inc opened pierce"}
+			}
+			else
+			{inherited}
+		}
+	}
+
 	; shell / mortar bomb mark: the first struck volume is inside the open bay
 	{on bullet_hit
 		; 2026-12-04 owner: "no but blast hits and fire to it should approximate the effect internally from the impact there" (otmesh): mesh_cap must not take rounds (def: able contact and blast only)
@@ -216,27 +272,39 @@
 				{con "ROBZ-ALERT robz_open_mesh_cap_bullet: a round struck the mesh_cap box, its def line is missing, in safety_open_inside.inc opened bullet_hit"}
 			}
 		}
-		{if not stuff "bullet"
+		; 2026-12-04 owner: "The floor should just be made to not interact with bullets no? Why are we artificially raising thicknesses"
+		;   (otfloor): the mark is for rounds that burst. Rifle and MG bullets (tag bullet) and solid shot (tags ap apcr
+		;   apcbc apc apds apbc) give none: solid shot piercing steel makes the spall blast of generic.inc, which came as a
+		;   blast_hit inside the 0.3 s and ran the inside table. Bursting rounds that carry a solid-shot tag are kept by the
+		;   rows before it: fg (heavy HE on pattern ap), rocketlauncher (HEAT rifle grenades tagged ap), mortar_flame
+		;   (ampulomet), sm (smoke on pattern ap), size_maximum (bullet305). Tags read from the ammo files, mod over base [V].
+		;   Was: {if not stuff "bullet" <the volume tests now in robz_oi_mark>}
+		{if stuff "bullet"
 			{if volume "op_in"
-				{tags add "op_in_s"}
-				{delay 0.3 {tags remove "op_in_s"}}
-				else volume "op_bay"
-				{if hit_side top
-					{tags add "op_in_s"}
-					{delay 0.3 {tags remove "op_in_s"}}
-				}
-				; 2026-12-04 owner: "no but blast hits and fire to it should approximate the effect internally from the impact there" (otmesh): the mesh face of a mesh-screened turret, struck first
-				else volume "op_mesh_top"
-				{if hit_side top
-					{tags add "op_in_s"}
-					{delay 0.3 {tags remove "op_in_s"}}
-				}
-				else volume "op_mesh_front"
-				{if hit_side front
-					{tags add "op_in_s"}
-					{delay 0.3 {tags remove "op_in_s"}}
+				{if stuff "grenade"
+					{con "ROBZ-ALERT robz_open_floor_bullet_burst: a round with the bullet tag and a bursting tag (grenade or mortar) struck an op_in volume and gave no inside mark, in safety_open_inside.inc opened bullet_hit"}
+					else stuff "mortar"
+					{con "ROBZ-ALERT robz_open_floor_bullet_burst: a round with the bullet tag and a bursting tag (grenade or mortar) struck an op_in volume and gave no inside mark, in safety_open_inside.inc opened bullet_hit"}
 				}
 			}
+			else stuff "fg"
+			("robz_oi_mark")
+			else stuff "rocketlauncher"
+			("robz_oi_mark")
+			else stuff "mortar_flame"
+			("robz_oi_mark")
+			else stuff "sm"
+			("robz_oi_mark")
+			else stuff "size_maximum"
+			("robz_oi_mark")
+			else stuff "ap"
+			else stuff "apcr"
+			else stuff "apcbc"
+			else stuff "apc"
+			else stuff "apds"
+			else stuff "apbc"
+			else
+			("robz_oi_mark")
 		}
 	}
 

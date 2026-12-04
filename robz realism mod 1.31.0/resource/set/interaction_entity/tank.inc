@@ -140,74 +140,9 @@
 			{set "penetrated" 0}
 		}
 	)
-	; 2026-12-04 owner: "Rounds and scripts": calibre class of a bullet pierce, for the split bullet row of tank/tank_light, tank_medium, tank_heavy and
-	;   tank_armoredcar.inc. The scripts see only the stuff tags of the bullet ammo (file-name parts + {tag} words,
-	;   eStuffs.cpp LoadStuff, eStuff.cpp:193, eIA_If.cpp:332), so the class comes from tags already in use: hmgun, inc, ap,
-	;   bullet15, the pistol calibre tags and the rifle calibre tags. No new flag. Values in the class files, all [E].
-	; robz_sa_class: adds one vehicle tag sac_pis / sac_rb / sac_rap / sac_rinc / sac_hmg / sac_hinc for a bullet pierce
-	;   (none for any other stuff); robz_sa_class_clear removes them again at the end of the bullet rows.
-	;   e.g. ("robz_sa_class") ... ("robz_sa_class_clear")
-	(define "robz_sa_class"
-		{if tagged "sac_pis" {tags remove "sac_pis"} {con "ROBZ-ALERT robz_sa_tag_stale: calibre class tag sac_pis was still on the vehicle at the next pierce, robz_sa_class_clear did not run, in tank.inc robz_sa_class"}}
-		{if tagged "sac_rb" {tags remove "sac_rb"} {con "ROBZ-ALERT robz_sa_tag_stale: calibre class tag sac_rb was still on the vehicle at the next pierce, robz_sa_class_clear did not run, in tank.inc robz_sa_class"}}
-		{if tagged "sac_rap" {tags remove "sac_rap"} {con "ROBZ-ALERT robz_sa_tag_stale: calibre class tag sac_rap was still on the vehicle at the next pierce, robz_sa_class_clear did not run, in tank.inc robz_sa_class"}}
-		{if tagged "sac_rinc" {tags remove "sac_rinc"} {con "ROBZ-ALERT robz_sa_tag_stale: calibre class tag sac_rinc was still on the vehicle at the next pierce, robz_sa_class_clear did not run, in tank.inc robz_sa_class"}}
-		{if tagged "sac_hmg" {tags remove "sac_hmg"} {con "ROBZ-ALERT robz_sa_tag_stale: calibre class tag sac_hmg was still on the vehicle at the next pierce, robz_sa_class_clear did not run, in tank.inc robz_sa_class"}}
-		{if tagged "sac_hinc" {tags remove "sac_hinc"} {con "ROBZ-ALERT robz_sa_tag_stale: calibre class tag sac_hinc was still on the vehicle at the next pierce, robz_sa_class_clear did not run, in tank.inc robz_sa_class"}}
-		{if stuff "bullet"
-			{if stuff "shell" {con "ROBZ-ALERT robz_sa_bullet_shell: an ammo tagged both bullet and shell pierced, the bullet rows and the shell rows both run, in tank.inc robz_sa_class"}}
-			{if stuff "hmgun inc"
-				{tags add "sac_hinc"}
-				else stuff "hmgun"
-				{tags add "sac_hmg"}
-				else stuff "bullet15"
-				{tags add "sac_hmg"}
-				else stuff "9_pistol"
-				{tags add "sac_pis"}
-				else stuff "45_pistol"
-				{tags add "sac_pis"}
-				else stuff "7-62_pistol"
-				{tags add "sac_pis"}
-				else stuff "8_pistol"
-				{tags add "sac_pis"}
-				else stuff "pistol"
-				{tags add "sac_pis"}
-				else stuff "shotgun"
-				{tags add "sac_pis"}
-				else stuff "stab"
-				{tags add "sac_pis"}
-				else stuff "inc"
-				{tags add "sac_rinc"}
-				else stuff "ap"
-				{tags add "sac_rap"}
-				else stuff "7-92_rifle"
-				{tags add "sac_rb"}
-				else stuff "7-62_rifle"
-				{tags add "sac_rb"}
-				else stuff "7-7_rifle"
-				{tags add "sac_rb"}
-				else stuff "6-5_rifle"
-				{tags add "sac_rb"}
-				else stuff "7-92_kurz"
-				{tags add "sac_rb"}
-				else stuff "30_carbine"
-				{tags add "sac_rb"}
-				else stuff "6_5mm"
-				{tags add "sac_rb"}
-				else stuff "mgun"
-				{tags add "sac_rb"}
-				else stuff "rifle"
-				{tags add "sac_rb"}
-				else
-				{tags add "sac_rb"}
-				{con "ROBZ-ALERT robz_sa_class_unknown: a bullet without a known calibre tag pierced a tank, it is taken as rifle ball; give its ammo file a calibre tag, in tank.inc robz_sa_class"}
-			}
-		}
-	)
-	(define "robz_sa_class_clear"
-		{tags remove "sac_pis"} {tags remove "sac_rb"} {tags remove "sac_rap"}
-		{tags remove "sac_rinc"} {tags remove "sac_hmg"} {tags remove "sac_hinc"}
-	)
+	; 2026-12-04 owner: "Fix the cars as well": the defines robz_sa_class and robz_sa_class_clear (calibre class of a bullet pierce, owner
+	;   "Rounds and scripts") moved unchanged to robz_sa_class.inc, included by entity.set before car.inc, so the car
+	;   and bike pierce rows can call them too (a define is seen only by text after it). Was: both defines here.
 	(define "damage_process_pierce"
 		;=================================
 		; 2026-11-29 W5 (owner: "31.4 drop"; plan W5 and A6 step 2): a shell that went through removes the spall mark sp_pend

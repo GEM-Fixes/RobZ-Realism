@@ -46,14 +46,54 @@
 		{if stuff "bullet"
 			; ALERT robz_smallarms_shell_tag (notes/robz-script-alerts.md): one test
 			{if stuff "shell" {con "ROBZ-ALERT robz_smallarms_shell_tag: a round with both bullet and shell tags took the small arms branch, car.inc car on pierce"}}
+			; 2026-12-04 owner: "Fix the cars as well": the bullet row is split by calibre class (robz_sa_class.inc reads the ammo
+			;   tags). Values [E] per pass through the engine volume: engine break / fire (call _burn, the trigger of the old row).
+			;   sac_pis  pistol / SMG                         0.03 / 0.00
+			;   sac_rb   rifle / MG ball (Kurz, .30 Carbine)  0.10 / 0.00
+			;   sac_rap  rifle-calibre AP                     0.15 / 0.00
+			;   sac_rinc rifle incendiary / API               0.10 / 0.10
+			;   sac_hmg  HMG 12.7-15 mm                       0.30 / 0.05
+			;   sac_hinc HMG 12.7-15 mm incendiary            0.30 / 0.20
+			;   Crew, tyre and glass rows are elsewhere and unchanged. Was: engine break 0.10 for every bullet, fire 0.10
+			;   for a bullet tagged inc: {if volume "engine" {if rand 0.1 break} {if stuff "inc" {if rand 0.1 _burn}}}
+			("robz_sa_class")
 			{if volume "engine"
-				; radiator, ignition or fuel line hit: 10 in 100 per pass (owner "59.3 b"; the pilot used 5)
-				{if rand 0.1 {components "engine" break}}
-				; incendiary bullet (tag inc: .50 inc belt, every DShK belt): fire 10 in 100 per pass
-				{if stuff "inc"
+				{if tagged "sac_pis"
+					{if rand 0.03 {components "engine" break}}
+				}
+				{if tagged "sac_rb"
+					{if rand 0.1 {components "engine" break}}
+				}
+				{if tagged "sac_rap"
+					{if rand 0.15 {components "engine" break}}
+				}
+				{if tagged "sac_rinc"
+					{if rand 0.1 {components "engine" break}}
 					{if rand 0.1 {call "_burn"}}
 				}
+				{if tagged "sac_hmg"
+					{if rand 0.3 {components "engine" break}}
+					{if rand 0.05 {call "_burn"}}
+				}
+				{if tagged "sac_hinc"
+					{if rand 0.3 {components "engine" break}}
+					{if rand 0.2 {call "_burn"}}
+				}
 			}
+			; ALERT robz_sa_car_row_missed: no calibre class tag on a bullet pierce, so no row above ran
+			{if not tagged "sac_pis" {if not tagged "sac_rb" {if not tagged "sac_rap" {if not tagged "sac_rinc" {if not tagged "sac_hmg" {if not tagged "sac_hinc"
+				{con "ROBZ-ALERT robz_sa_car_row_missed: a bullet pierce got no calibre class tag, no bullet row ran, in car.inc car pierce"}
+			}}}}}}
+			("robz_sa_class_clear")
+			else stuff "ptr"
+			; 2026-12-04 owner: "Fix the cars as well": AT rifle row [E] (tag ptr, no bullet tag): engine break 0.50 and fire 0.10 per pass through
+			;   the engine volume; body break 0.50 as the zenite row below. Was: the rows below (zenite: engine break every
+			;   pass, fire 0.40, after a 0.30 roll of break plus fire for any round).
+			{if volume "engine"
+				{if rand 0.5 {components "engine" break}}
+				{if rand 0.1 {call "_burn"}}
+			}
+			{if rand 0.5 {components "body" break}}
 			else
 		{if volume "engine"
 			{if rand 0.3
@@ -91,11 +131,22 @@
 				{if stuff "bullet"
 					; ALERT robz_smallarms_shell_tag: one test
 					{if stuff "shell" {con "ROBZ-ALERT robz_smallarms_shell_tag: a round with both bullet and shell tags took the small arms branch, car.inc car on break_armor fuel"}}
-					{if stuff "inc"
-						{call "pierce_fuel"}
-						else rand 0.2
-						{call "pierce_fuel"}
-					}
+					; 2026-12-04 owner: "Fix the cars as well": fuel tank fire by calibre class [E]. pierce_fuel burns 50 in 100, so each roll here is
+					;   twice the fire chance: sac_rb 0.2 (fire 0.10, the ball chance on the fuel tank volume, kept), sac_rinc 0.2
+					;   (0.10), sac_hmg 0.1 (0.05), sac_hinc 0.4 (0.20), sac_pis and sac_rap none; AT rifle (ptr) 0.2 (0.10).
+					;   Was: inc always pierce_fuel (fire 0.50), every other bullet rand 0.2 (0.10), ptr always (0.50).
+					("robz_sa_class")
+					{if tagged "sac_rb" {if rand 0.2 {call "pierce_fuel"}}}
+					{if tagged "sac_rinc" {if rand 0.2 {call "pierce_fuel"}}}
+					{if tagged "sac_hmg" {if rand 0.1 {call "pierce_fuel"}}}
+					{if tagged "sac_hinc" {if rand 0.4 {call "pierce_fuel"}}}
+					; ALERT robz_sa_car_row_missed: no calibre class tag on a bullet pierce, so no row above ran
+					{if not tagged "sac_pis" {if not tagged "sac_rb" {if not tagged "sac_rap" {if not tagged "sac_rinc" {if not tagged "sac_hmg" {if not tagged "sac_hinc"
+						{con "ROBZ-ALERT robz_sa_car_row_missed: a bullet pierce got no calibre class tag, no bullet row ran, in car.inc car break_armor fuel"}
+					}}}}}}
+					("robz_sa_class_clear")
+					else stuff "ptr"
+					{if rand 0.2 {call "pierce_fuel"}}
 					else
 					{call "pierce_fuel"}
 				}

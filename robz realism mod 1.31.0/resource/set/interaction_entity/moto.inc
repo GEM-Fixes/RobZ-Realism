@@ -56,10 +56,47 @@
 			{if stuff "bullet"
 				; ALERT robz_smallarms_shell_tag (notes/robz-script-alerts.md): one test
 				{if stuff "shell" {con "ROBZ-ALERT robz_smallarms_shell_tag: a round with both bullet and shell tags took the small arms branch, moto.inc moto on pierce"}}
-				{if rand 0.1 {components "engine" break}}
-				{if stuff "inc"
+				; 2026-12-04 owner: "Fix the cars as well": split by calibre class (robz_sa_class.inc). Values [E] per pass through the
+				;   engine volume: engine break / fire (call _burn), the same as the car rows:
+				;   sac_pis  pistol / SMG                         0.03 / 0.00
+				;   sac_rb   rifle / MG ball (Kurz, .30 Carbine)  0.10 / 0.00
+				;   sac_rap  rifle-calibre AP                     0.15 / 0.00
+				;   sac_rinc rifle incendiary / API               0.10 / 0.10
+				;   sac_hmg  HMG 12.7-15 mm                       0.30 / 0.05
+				;   sac_hinc HMG 12.7-15 mm incendiary            0.30 / 0.20
+				;   Was: engine break 0.10 for every bullet, fire 0.10 for a bullet tagged inc.
+				("robz_sa_class")
+				{if tagged "sac_pis"
+					{if rand 0.03 {components "engine" break}}
+				}
+				{if tagged "sac_rb"
+					{if rand 0.1 {components "engine" break}}
+				}
+				{if tagged "sac_rap"
+					{if rand 0.15 {components "engine" break}}
+				}
+				{if tagged "sac_rinc"
+					{if rand 0.1 {components "engine" break}}
 					{if rand 0.1 {call "_burn"}}
 				}
+				{if tagged "sac_hmg"
+					{if rand 0.3 {components "engine" break}}
+					{if rand 0.05 {call "_burn"}}
+				}
+				{if tagged "sac_hinc"
+					{if rand 0.3 {components "engine" break}}
+					{if rand 0.2 {call "_burn"}}
+				}
+				; ALERT robz_sa_moto_row_missed: no calibre class tag on a bullet pierce, so no row above ran
+				{if not tagged "sac_pis" {if not tagged "sac_rb" {if not tagged "sac_rap" {if not tagged "sac_rinc" {if not tagged "sac_hmg" {if not tagged "sac_hinc"
+					{con "ROBZ-ALERT robz_sa_moto_row_missed: a bullet pierce got no calibre class tag, no bullet row ran, in moto.inc moto pierce"}
+				}}}}}}
+				("robz_sa_class_clear")
+				else stuff "ptr"
+				; 2026-12-04 owner: "Fix the cars as well": AT rifle row [E] (tag ptr): engine break 0.50, fire 0.10. The zenite body row below
+				;   still runs for it. Was: the zenite row (engine break every pass, fire 0.40).
+				{if rand 0.5 {components "engine" break}}
+				{if rand 0.1 {call "_burn"}}
 				else stuff "zenite"
 				{components "engine" break}
 				{if rand 0.4

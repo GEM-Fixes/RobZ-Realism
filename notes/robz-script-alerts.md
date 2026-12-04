@@ -519,3 +519,11 @@ The alert robz_moto_contact_class (section above) was removed with the old bike 
 |                                |                                           | as rifle ball                      |
 | robz_sa_row_missed             | tank_light / medium / heavy /             | a bullet pierce got no class tag;  |
 |                                | armoredcar.inc, on pierce                 | no bullet row ran                  |
+| robz_open_floor_hull_tag       | safety_open_inside.inc, on pierce         | a pierced op_in volume also has a  |
+|                                |                                           | hull tag; its hull rows skipped    |
+| robz_open_floor_bullet_burst   | safety_open_inside.inc                    | a bursting round tagged bullet hit |
+|                                |                                           | an op_in volume; no inside mark    |
+| robz_sa_car_row_missed         | car.inc, car pierce                       | a bullet pierce got no class tag;  |
+|                                |                                           | no bullet row ran                  |
+| robz_sa_moto_row_missed        | moto.inc, moto pierce                     | a bullet pierce got no class tag;  |
+|                                |                                           | no bullet row ran                  |

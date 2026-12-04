@@ -102,7 +102,11 @@
 		}
 	}
 	{on pierce
-		{if stuff "shell_maximum"
+		; 2026-12-04 owner: "The floor should just be made to not interact with bullets no? Why are we artificially raising thicknesses"
+		;   (otfloor): this name block runs after {"opened"}, so its rows need their own op_in test: a pierce on an op_in
+		;   volume (the bay_floor of np_sdkfz8_flak) breaks nothing. Was: the row started at stuff "shell_maximum"
+		{if volume "op_in"
+			else stuff "shell_maximum"
 			{components "body" break}
 			else stuff "shell_verybig"
 			{components "body" break}

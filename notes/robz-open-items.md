@@ -6887,6 +6887,49 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   Dead seats (Set 151): "Are the gunner seats possibly used for something. Add
                   boarders to the rider seats. Add the lcvp seats. Keep the rest". Running: job
                   otseats (rider and LCVP bones), read-only check of the gunner2 seats.
+            N-154 RESULT 05:22 2026-12-04 floor boxes thin and car bullet rule, job otfloor: 67 files
+                  (1 new), checked and committed. [T] not run in the game. Records:
+                  E:/arsenal-tmp/wave23/otfloor.records.md.
+                  Thickness: 63 op_in floor or interior boxes in 60 files off 27: 32 bay_floor
+                  back to 1, 12 older ot_floor back to 2, 19 boxes new in otfinal now 1.
+                  Floor rule (safety_open_inside.inc, block "opened"): new {on pierce overload}: a
+                  pierce on an op_in volume runs nothing, every other pierce runs as before
+                  through {inherited} (engine: eBullet.cpp:876-911, eInteractionInfo.cpp:91-97).
+                  The inside mark now skips solid shot (ap, apcr, apcbc, apc, apds, apbc): its
+                  spall blast had set off the inside rule. np_sdkfz8_flak got an op_in guard.
+                  Cars, owner: "Fix the cars as well": robz_sa_class defines moved from tank.inc to
+                  new set/interaction_entity/robz_sa_class.inc (entity.set includes it before
+                  car.inc). car.inc engine and fuel tank rows and moto.inc engine rows split by
+                  calibre class plus an AT rifle row. Numbers [E], engine break / fire: pistol
+                  0.03 / 0; rifle ball 0.10 / 0.10 on the fuel tank (kept); rifle AP 0.15 / 0;
+                  rifle incendiary 0.10 / 0.10; heavy MG 0.30 / 0.05; heavy MG incendiary 0.30 /
+                  0.20; AT rifle 0.50 / 0.10. Fuel tank fire for incendiary and AT rifle was 0.50.
+                  Alerts: robz_open_floor_hull_tag, robz_open_floor_bullet_burst,
+                  robz_sa_car_row_missed, robz_sa_moto_row_missed.
+                  Open: comment in the 4 tank class files still says "robz_sa_class in tank.inc";
+                  [I] which ammo file the .50 incendiary belt uses (hmgun.inc assumed).
+            N-155 NOTE   05:22 2026-12-04 three read-only checks, nothing changed.
+                  gunner2 seats (E:/arsenal-tmp/wave23/gunner2/): from macro gunner_visible
+                  (tank_crew.ext:225) or crew_human_visible in the def; dead in the base game
+                  too. No weapon on 31 of 35; the four m4a1 defs bind an empty mgun_aa place.
+                  general_scripts_defines.inc:111 {if has_place "gunner2" {tags add "com_mode"}}
+                  is true for a dead seat: jagdpanzer_iv hull MG and churchill_mk_v_cs coaxial MG
+                  (both named "mgun") pause about 11 s after hits [I]. Crew panel counts the
+                  seat. 138 {State "gunner2" {Broken}} lines in 60 map files, 2 mission links.
+                  Removing the seat leaves visor "top" always on [I/T]. OPEN: Set 152.
+                  Roof MGs by sources (E:/arsenal-tmp/wave23/roofmg/roof-mg.md): factory standard
+                  only on M4A1 75 (.50, from 1942) and M4A1(76)W (from 1944); KV-1 1940/41 DT
+                  mount seldom used; Churchill Lakeman Bren and Cromwell fits rare; none on
+                  Pz IV D-G early, StuG III E, Jagdpanzer IV, KV-1S, Ho-Ni III. churchill_mk_vii
+                  model has roof MG bones but no gun item. Def m4a3c is the Calliope.
+                  AP issue by sources, owner: "No use actual sources for where so was given out",
+                  "Ap*" (E:/arsenal-tmp/wave23/apissue/ap-issue.md): only the USA has documented
+                  shares (TM 9-731B: tank .30 and .50 80 % AP, 20 % tracer; ground .30 4 AP : 1
+                  tracer from July 1943; ground .50 80 % AP-type). Germany: S.m.K. about 8 % of
+                  output, one 50-round drum per squad MG from 1941 (weak), S.m.K.(H) stopped
+                  21 March 1942. USSR: DShK has no ball round. UK: BESA AP from late 1941.
+                  TO DO (after otseats): replace the flat 20 % by the per-nation rule; shares
+                  with no source stay small and tagged [E].
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat

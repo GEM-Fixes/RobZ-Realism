@@ -208,10 +208,11 @@
 	{volume "inventory1" {tags "op_in"}}
 	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst), job otmedium:
 	;   ot_floor = interior floor box on the platform floor (op_in), at the sticky box.
-	; 2026-12-04 owner: "Do all of it for all" (open tops, shell path test otfinal): ot_floor thickness 2 -> 27, so rifle and MG bullets (up to 26 mm,
-	;   .50 and 15 mm BESA AP) stop on the floor box: a bullet piercing it ran the generic pierce rows (transmission and
-	;   turret drive destroyed -> destroyed beyond repair, tank.inc damage_process_pierce); shells still strike it first
-	{volume "ot_floor" {able clear {bullet} {blast} {NoWoundDecal}} {tags "op_in"} {thickness 27}}
+	; 2026-12-04 owner: "The floor should just be made to not interact with bullets no? Why are we artificially raising thicknesses": inside floor box
+	;   thickness back from 27 (otfinal) to its value before (new otfinal boxes: 1). A round piercing an op_in volume
+	;   now runs no pierce rows at all (safety_open_inside.inc, block opened, on pierce overload), so no thickness is
+	;   needed to stop bullets. ot_floor 2 (as before otfinal)
+	{volume "ot_floor" {able clear {bullet} {blast} {NoWoundDecal}} {tags "op_in"} {thickness 2}}
 	{Extension "m12_gmc.mdl"}
 
 	{bone "mantlet"

@@ -8,6 +8,7 @@
 	(include "fauna.inc")
 	(include "human.inc")
 	(include "robz_crash.inc")	; 2026-12-04 owner: "Make the vehicle crash more realistic and universal": the shared crash rule, defines only, before its users. Was: none
+	(include "robz_sa_class.inc")	; 2026-12-04 owner: "Fix the cars as well": calibre class defines (moved from tank.inc), before car.inc and moto.inc. Was: none
 	(include "vehicle.inc")
 	(include "car.inc")
 	(include "moto.inc")
