@@ -5341,6 +5341,27 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   - Left for the owner (Q-109): sand has no durability block; a_house_301add;
                     hr3r entr0 / entr1 own 100 outside any area; hr3r_tube roofs; proposals for
                     belgian_gate_x, corps1 (406 mm), bunker_win_02, budda statues.
+            RESULT variantwrecks, wave 23 (checked 22:12; 96 new files: 73 defs CRLF with dated header,
+                  23 model files from Valour; committed and pushed; not run [T]).
+                  Records E:/arsenal-tmp/wave23/variantwrecks.records.md.
+                  - Recheck of the 129: none had a wreck under any name. 18 ammo boxes, 5 meant to
+                    have none, 106 truly missing: 73 now have a wreck, 33 still do not.
+                  - Defs: btr 13, cannon 16, car 5, mg_tripods 5, mortars 1, tank_heavy 6, tank_light
+                    5, tank_medium 14, marine 2, train 1, fortify _x 5. Def in the base wreck folder
+                    pointing at the base wreck model, figures = what the living def reads.
+                  - Corrections: pz3_m_ss -> pz3n_xx/pz3_m_xx.mdl; bredam31 wreck def is 21_xx;
+                    solothurn_hun has solothurn_s18_100_hun_xx; crane_rail1 -> crane_rail_xx.mdl;
+                    pzkpfw38t_aufk -> pz38t_b_xx (38(t) B turret on the wreck [I]).
+                  - Valour copies (owner N-89, backup only): skoda_75mm_gebirgskanone 16 files,
+                    4_2_inch_mortar_m_2 7 files (from 107mm_m_2_xx). List in
+                    E:/arsenal-tmp/wave23/variantwrecks/valour_copies.md. Hungarian Tiger and
+                    Turan borrow pz6e_xx and turan1_xx (Valour has exact ones, not copied).
+                  - Still no wreck: kblitz; 7 vanilla gun pieces; ships bk1124_k, s100_k, u-boat,
+                    ya5_k, destroyer_k, adn_destroyer, lci(l); 18 fortify pieces.
+                  - Ammo boxes (crate7.mdl, no wreck anywhere): candidates crate_x, crate1_x to
+                    crate5_x (base entourage/x), trench_box_01_x to 04_x (mod). Nothing created.
+                  - Q-110 (Set 124): Valour exact wrecks for pz6e_hun, pz6e_hun_vet, turan1_44 or
+                    keep borrowed; ships own _x model after a test; which crate wreck for the boxes.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat
