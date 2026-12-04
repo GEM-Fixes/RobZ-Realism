@@ -5712,6 +5712,8 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                     make the spared loss a share of the man own health.
                   - Main mod (not reworked): flat 300 / 250 / 200 steps, cliff near 330 HP (F4 in
                     robz-blast-units.md); a player-controlled hardy level 5 veteran is past it.
+            N-100 OWNER 23:33 2026-12-03, Set 133: "Keep flat". Closed: in the blast rework the health loss of a
+                  spared man stays the flat figure sized on the 150 HP man; no share of own health.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat
