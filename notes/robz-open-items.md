@@ -6359,6 +6359,16 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   form all (speedwrite.records.md; owns vehicle defs, moto.inc speed lines), climb
                   merges for six defs and the bolt-action cover fix in human.inc
                   (integrate2.records.md). Results: to be added. Not checked, not committed yet.
+            N-127 OWNER 02:10 2026-12-04 on Set 146: "146.1 crushable / 146.2 Add to the damage script, also
+                  maybe increase some objects pather costs? / 146.3 answered / 146.4 your pick". So:
+                  the 56 objects become crushable by tanks (armored_fence pieces by medium and heavy
+                  tanks only, my pick stated in Set 146); cars and half-tracks keep breaking concrete
+                  walls but take crash damage for it (wall row of robz_crash.inc; missing tags on the
+                  wall defs are added); pather costs: a proposal table only, pather.set and
+                  obstacles.reg are not written until the profile plan; thick trees need a medium or
+                  heavy tank (146.4 my pick); wheeled vehicles and trees unchanged (N-126).
+                  Write job started (records E:/arsenal-tmp/wave23/crushfix.records.md). Results: to
+                  be added. Not checked, not committed yet.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat
