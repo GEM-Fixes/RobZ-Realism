@@ -1,4 +1,4 @@
-Last updated: 2026-12-03
+Last updated: 2026-12-04
 
 This file is a short summary of all work on RobZ Realism 1.31.0 since the import of the original mod; it is kept up to date with every change to the mod.
 
@@ -6,6 +6,251 @@ This file is a short summary of all work on RobZ Realism 1.31.0 since the import
 
 Baseline: the imported mod (git "Start (part N/28)"). Covered: 2026-11-16 to 2026-11-19, up to commit 2566d233a, plus the not yet committed work of 2026-11-19 evening (small shovel for every breed, 60 mm call-in price).
 Every balance and gameplay value is listed in BALANCE.md. Nothing has been tested in the game yet.
+
+Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothing built since the 2026-11-30 pack
+has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-143). Not in these entries
+yet: the open-top job for medium tanks and the map picture batch, both still running.
+
+## Open tops, models: light tanks, Kangaroo, carriers, half-tracks, scout cars (2026-12-04, not run in the game)
+
+- Owner on the open-top survey (N-139): "Do all of it for all". Three of the four model jobs are in; the medium
+  tank job is still running and is not part of this entry.
+- Light tanks and Churchill Kangaroo (38 files, 1 base copy zsu37.mdl): new hole volumes in 14 models; Ho-Ni I and
+  II, Wespe and Marder III H got volume tags only (they already caught grenades). Prop "opened" added to M15, M8,
+  ZSU-37, Kangaroo and LVT-4, and taken off Ho-Ni III (taken as a closed casemate [I]). Seat bones: TACAM R-2
+  seat01-03 -> seat1-3; ZSU-37 commander linked.
+- Non-German carriers, car/universal and the K-50 tractor (44 files): "opened" on 28 defs; 26 new hole volumes
+  in 15 models; 14 volumes reshaped (the M2 / M3 family boxes were a lid 1.6 to 2.1 m over the troops, now on the
+  floor and holed). Grenades now rest at floor height (0.45 to 1.13 m). Seat bones on the gun carrier and the
+  universal carrier. Ha-To cab taken as enclosed [I].
+- German half-tracks and scout cars (68 files): "opened" on 42 of 44 defs; the two Sd.Kfz. 234 base defs stay
+  closed (the model is the 234/2 Puma). 23 models got a catch box "bay", its hole "hole_bay" and a floor box
+  "bay_floor" tagged op_in. Seat bones fixed on Sd.Kfz. 222, 234/1 and np 251/9. Mesh-screened turrets (222, 223,
+  234/1, np 234/1, np 250/9): marking only, no hole.
+- Left with known faults (notes N-141 to N-143): old side leaks on the M3 and Ho-Ha holes, some seats with no
+  bone (no crew link), LVT-4 body not holed, the Wespe hole bottom below the holed volumes, interior boxes that a
+  grenade rests on (M15, M8, Kangaroo, Grille, Marder III M).
+
+## Open tops: inside-burst rule, armoured car contusion (2026-12-04, loose tree only, not run in the game)
+
+- New tank/safeties/safety_open_inside.inc, block {"opened"}, included once at the end of tank.inc. It sets
+  op_top for every vehicle class, runs the open-top roll for car/universal and the Wanze (no class block), and
+  gives armoured cars outside the tank block the roll handlers. car.inc not edited.
+- An inside burst is told two ways: grenades and molotovs through in_hole in grenade.inc; shells and mortar bombs
+  when the first volume struck is tagged op_in, or op_bay on its top face. The next blast then runs the inside
+  table once. Effects: BALANCE.md 0zzzg.
+- safety_open.inc / general_scripts_defines.inc: the kill and destroy rows of a blast break of a 0.1 mm top on
+  op_bay volumes now need blast energy over 4.
+- tank_armoredcar.inc: contusion back on with the base game rows; it had been off since the first commit, with no
+  reason in the files.
+- New alerts: robz_open_inside_no_host, robz_open_inside_tag_stuck, robz_open_inside_no_seat,
+  robz_open_inside_dead (notes/robz-script-alerts.md).
+- Limits: car/universal and np_sdkfz8 have no ammunition fire handlers (crew roll only); the roll picks only the
+  seats gunner, charger, commander, driver, gunner2; the engine drops bullet hits on holed volumes inside a hole
+  span, so the shell path through op_bay may never fire.
+
+## Player summary WHATS-NEW.md (2026-12-04, no game file)
+
+- New WHATS-NEW.md at the repo root: a short section for players on each reworked system (32 systems).
+
+## Paradrop sound: own folder and loudness class (2026-12-04, loose tree only, not run in the game)
+
+- Owner: "Make sure it continues to loop. It should have the highest priority." sound/vehicle/paraflight.wav
+  moved to sound/environment/paradrop/ with a new folder.set (tag environment, loudness "paradrop", volume 1.0).
+- sound/sound.set: new class {loudness "paradrop" 150 0 100}. tank.inc: the three link_sound "flying_sound" lines
+  point at "environment/paradrop"; the loop (play_sound ... 1) is unchanged.
+- Measured afterwards (N-138), nothing changed: paraflight.wav is the quietest loop in the mod (average -20.7 dB).
+  The volume in the folder.set is to be set by ear in a test.
+
+## Collision rule for vehicles and guns, Set 145 (2026-12-04, loose tree only, not run in the game)
+
+- Owner on Set 145: "145.1 all 4 / 145.2 your pick / 145.3 your pick / 145.4 your pick", after a research report
+  (no WW2 source gives a speed, so every speed and chance is an estimate [E]). 182 files.
+- robz_crash.inc: gun tables, a quiet wreck (no blast, smoke or cook-off), crush from 5 km/h, the engine on a
+  front hit, a 3 s stall, a push. 180 gun defs carry a weight class tag robz_gun_g0 to g4 (or fixed).
+- cannon.inc: a tank touching a gun no longer crushes it with the explosion call; the gun follows its class row.
+  Guns get the 10 s spawn grace. Ammunition boxes are crushed quietly by a truck or anything heavier above 5 km/h.
+- Could not be built: side hits (a contact knows only the front or back half), a radiator part (the engine stands
+  in), a real stall action (chassis work off for 3 s instead). 203b4, 280br5 and karlthor carry tank props, so
+  they run the tank table and the gun rule.
+- New alerts: robz_gun_two_classes, robz_gun_unclassed, robz_crash_gun_striker_unclassed,
+  robz_crash_wreck_failed. Replaces the first crash rule of the same night (entry further down). Numbers:
+  BALANCE.md 0zzzc.
+
+## New multiplayer bot; tank pits on the trench class (2026-12-04, loose tree only, not run in the game)
+
+- Owner: "batch integrate just the non test lua scripts from here with credit" (Workshop 3756666257, AI Spawn
+  Improved for RobZ 1.30.x, MIT licence). bot.lua and bot.data.lua replaced; flag_sectors.lua and gun_ratings.lua
+  added. The tests folder and the rest of that mod were not taken. credit.md section 4.
+- It replaces the RobZ bot (no shared code). The owner cleared script/multiplayer ("149.2 yes I did"), so
+  bot.maps.lua, bot.units.lua and the 246 maps/*.lua files are deleted; the last commit that holds them is
+  4f6168b11.
+- 38 unit names changed to the 1.31.0 card names; all 389 names exist as cards except riflemans2(axis_minor).
+- Owner "149.3 a": removed from bot.lua the printing of environment values (user name, profile and home paths) to
+  game.log, the log scan that printed the profile path, and the write of aispawn_probe.txt into the game folder.
+  The map name lookup stays (flag_sectors needs it; it prints nothing of the path).
+- Tank pits trench_tank, trench_tank_ls, trench_tank_rs: ObstacleID "unbreakable" -> "trench_wall", as the
+  trench_tank_2 pieces (owner on Set 148).
+
+## Crush fixes, Set 146 (2026-12-04, loose tree only, not run in the game)
+
+- Owner: "146.1 crushable / 146.2 Add to the damage script, also maybe increase some objects pather costs? /
+  146.4 your pick". 102 files, 61 of them base game def copies.
+- 55 of the 56 objects that no vehicle could crush now crush (who crushes what: BALANCE.md 0zzzd). eg2 (anti-tank
+  hedgehog) left for the owner.
+- Thick trees (trunk 0.50 m or more on the trunk volume): 36 trees (15 base, 21 mod) got props "big"; new
+  flora.inc block "tree big". New alert robz_tree_big_tank_unclassed.
+- Wall row of robz_crash.inc: props construction added to 10 concrete defs (137 of 270 concrete rows fire it;
+  109 miss it because of props "small").
+- Not built: the pather cost proposal and a fence row for small concrete and steel (they wait for the one path
+  profile plan). Crates crate6/7/8 and the kitchen still break for tanks only. Wheeled vehicles keep passing
+  through trees (owner: on purpose, for pathfinding).
+
+## vehicle.inc: stray F removed (2026-12-04, loose tree only, not run in the game)
+
+- Owner "Drop the f": set/interaction_entity/vehicle.inc line 2 read {on "_explosion"F since the first RobZ
+  commit (not in the base game). The F is gone, with a dated comment. The effect of the old line was never known.
+
+## Vehicle top speeds: real figures, one speed form (2026-12-04, loose tree only, not run in the game)
+
+- Owner: "139.1 full speed"; governor rule (firm): "no govenor if known to not have one at that time, otherwise
+  govenor". 450 files. 471 of 474 tank, carrier and car rows now read a sourced top speed; each line has a dated
+  comment with its tag ([H], [H1], [E]) and the old value.
+- Form: Normal = Fast = MaxSpeed, so every order reaches full road speed; Slow 0.45 x; top gear 1.
+- Hand edits: motorcycles (moto.inc) and Churchills (churchill_mk_vii.inc) take the speed as an include argument
+  (%maxspeed; a new def that includes them without maxspeed(N) breaks); 13 multiplayer block lines; 14 defs with
+  a top gear below 1; fiat35_eng own Gears line.
+- 16 base game defs copied in and set (7 in buy sets, 9 used by maps or lists). is3, pz3m, pz3m_ger2 left out.
+- Open: a flat tyre caps the vehicle at Slow = 0.45 x top speed both ways (owner "147.1 leave it"); removing low
+  top gears also removed slow-downs that may have been on purpose (Hungarian Tigers, Finnish T-34). Numbers:
+  BALANCE.md 0zzzb.
+
+## Soldier animations: climbing, cover, leaning; credit.md (2026-12-04, loose tree only, not run in the game)
+
+- Owner: "batch integrate the following mods and make a credit.md file. You can ignore the no copy rule for
+  theses". New credit.md at the repo root names the three mods.
+- Get Over It - SDT (S.P.E.C.T.R. Development Team): 97 files added unchanged (42 def, 48 mdl, 2 ply, 2 mtl, the
+  climb action, its cursor, getover_middle_1.anm). Soldiers climb fences, walls and crates; tall walls become
+  boardable. One obstacle change: dot_element_omaha07.mdl Obb2 extent 16.1 -> 13. getover_middle_1.anm is also
+  the LCVP crew jump-out animation.
+- Six RobZ defs merged by hand with the climb lines: fence2000_3, 3a, 4, town_wall_cr2, cr3, box_metall2. RobZ
+  thickness, _1vol lines and obstacles kept.
+- Cover Snipe Re-animation: 10 blocks merged into properties/animation/human/human_anm.ext (kneel instead of
+  turning in cover, slower fire animations, lean speed 1.2 -> 1.6; five standing fire sequences commented out).
+  Its human_fsm/stand.inc is not taken (owner: drop it). human.inc not changed.
+- Leaning Animation Replacement: RobZ already held its 4 animations byte for byte; credit only.
+
+## Obstacles: wreck obstacles, trench class, ids (2026-12-04, loose tree only, not run in the game)
+
+- Owner 140.2: "also make sure everything has the correct obstacle id". 174 wreck models got their own wreck
+  obstacle sized to the hull; 22 flat wrecks let men step over.
+- properties/trench_new.inc carries obstacleid trench_wall (91 defs); 7 trench cut entities lose the unbreakable
+  override; Rotate added to bl45, obice210, fence_gate_1m1, 022_corner2 and 022_corner4; archangel = construction,
+  sugar_001 / 002 = no obstacle; 18 base files copied in. Scotti 20 mm wreck model path case fixed.
+- obscheck after the change: missing ids 34 -> 2, obstacles too big 271 -> 113, objects that hold a man off past
+  their solid edge 251 -> 87.
+- Open: tank ditches use trench_wall with tank cost 0, so tanks cross them. A new obstacle class that stops
+  vehicles is approved (Set 148.3) but not built: it goes with the one path profile plan.
+
+## German and SS buy cards in their own files (2026-12-04, loose tree only, not run in the game)
+
+- Owner: "batch split up all the ger from ger_ss buys into their own groups and folders". 116 SS squad and soldier
+  cards moved byte for byte into new set/multiplayer/units/ger_ss/squads_40..44.set; units_41, 42, 43, 44-45 and
+  45 include them before ger_ss/vehicles. 13 old commented s(ger) lines moved into the German files.
+- No price, group, button, tag or name changed; order per side unchanged. Group names stay shared by both sides
+  (cooldowns are kept per player, so this changes nothing in play).
+
+## First shared vehicle crash rule; motorcycles (2026-12-04, loose tree only, not run in the game)
+
+- Motorcycles (moto.inc), owner: "Make the bikes not explode when touching eachother, or way too easily in
+  general". Bike against bike breaks nothing; other vehicles break the touched part from 20 km/h, no explosion; a
+  blast explodes a bike only from energy 3.
+- Then, owner: "Make the vehicle crash more realistic and universal". New robz_crash.inc (defines, included by
+  entity.set); moto.inc, car.inc, tank.inc and railway.inc call its tables; vehicle.inc gives a new vehicle a 10 s
+  spawn grace (tag robz_crash_grace). No explosion or fire from contact; the fuel cistern no longer explodes at a
+  touch (shots still do); test_heavy_contact is a stub with an alert.
+- Alerts: robz_crash_armored_with_class, robz_crash_tank_unclassed, robz_crash_vehicle_unclassed,
+  robz_crash_car_heavy_self, robz_crash_old_heavy_contact. Superseded the same night by the Set 145 rule above.
+
+## Selection marks sized to each unit; safety pool tags (2026-12-04, loose tree only, not run in the game)
+
+- Owner: "do 1-5 and implement it". Own selection mark: corner brackets and a front triangle, 12 size classes, 28
+  new files properties/selection/robz_selbox_* (nothing from Gates of Hell). Box = hull footprint + 2 x (0.4 m +
+  4 %), at least 1.8 x 1.8 m. Written on 648 vehicle and gun marks; cannon_mgun.ext and cannon_mgun_1.ext copied
+  in from the base game.
+- Owner: "bren tripod is off center": side shift written from 0.05 m on 48 defs; 39 MG stand defs got an own
+  line. The mark is only a picture: it does not change pathfinding.
+- Owner "137.1 do": safetygen wrote the front and rear rung tags {tag "sgf_<mm> sgr_<mm>"} on 381 vehicle defs
+  from the armour of today (main plate = the figure over the largest area), with a dated comment;
+  safety_rungs.inc regenerated. Exceptions by hand: pzkpfw756 75 / 70, churchill_avre 76.2 / 50.8.
+
+## Ammo box wreck, Narva map, first map pictures (2026-12-03 / 2026-12-04, loose tree only, not run in the game)
+
+- Owner: "crate_x is the only one that looks good". A destroyed ammunition box now leaves the base game crate_x
+  debris instead of being deleted: new folder entity/-vehicle/ammo_box/wreck (crate_x_ammo.mdl with the root bone
+  scaled 0.26, 4 meshes and 3 materials from the base game, 18 defs). cannon.inc block ammo_box: end sets tag
+  destroyed and swaps the skeleton. Alert robz_ammo_box_end_twice.
+- Narva (map/multi/5v5_narva/01.mi): the two T-38 entities, which have no def, are now T-26 (owner "131 do 1");
+  crews, links and the intro trigger kept.
+- Map pictures: recon style preview and small preview for the first 18 maps. The rest of that batch and the
+  minimaps are not committed yet.
+
+## Rocks, cobbles, sandbags, flesh, props (2026-12-03, loose tree only, not run in the game)
+
+- Owner: "Rocks should not be 1000 they need to be the accurate thicknesses". New mod copy of
+  properties/big_stone.inc (36 base defs include it): default material rock and a ray cast body area, so rocks
+  read the real path through rock. Its own 1000 figures are now 20 (read only if a trace fails).
+- Cobble debris (x/cobble1_x to 3_x) and mine_cave read through rock too (owner 132.2, 132.3).
+- Sandbags (owner "128 yes"): one line on 12 construction sandbag defs (11 base copies) puts them on the sand
+  material wear rate. Thickness readings unchanged.
+- material.set: sand durability block (pierce 50, blast 1); flesh steel equivalent 0.001 (owner "drop flesh to
+  1mm"; it had none, which the engine reads as 1.0).
+- Props (owner Set 123): a_house_301add and hr3r_tube copied and set; belgian_gate_x, corps1, bunker_win_02, the
+  Buddha statues and the hr3r_c01 entrances set.
+- Gun wheels (owner "yes to the disc"): Pak 38, Pak 40 and the Soviet guns on sponge filled tyres take the disc
+  wheel figure 4 (26 defs).
+
+## Base game objects brought in line (2026-12-03, loose tree only, not run in the game)
+
+- Owner: "Sweep the base game objects that are not already updated by the mod", then "Fix set 126 and 127". 371
+  base game defs copied into the mod at the same paths and set by the mod material table; construction_generic.inc
+  reads wall* volumes in the body area (base game objects only).
+- Kept on purpose: solid blocks, the 22 fire and smoke helper volumes, 43 own figures capped at 100.
+
+## Tyres, gun wheels, fortification pieces (2026-12-03, loose tree only, not run in the game)
+
+- Owner on 122.2: "maybe keep a script to cause shot tires by classes to go damaged ...". car.inc tyre script for
+  wheeled, wheeled_6, wheeled_8: a bullet, fragment or 20 mm hit makes a hole, tyres go flat, then shred while
+  driving. Tags robz_tyre_combat (39 defs) and robz_tyre_solid (no def yet). Owner: "shredded can be repaired":
+  a shredded tyre stays broken, not destroyed. Alerts robz_tyre_unknown_wheel, robz_tyre_two_classes,
+  robz_tyre_tags_left.
+- Cradles by geometry on Elefant, StuG III F and BT-5 (122.1); the 25 defs the old armour reader skipped checked
+  and set.
+- Gun carriage wheels by wheel type (Set 126): cannon_armor.ext wheel area durability koef 10, class wheel 0.5;
+  30 defs with an own armour block got the same line; own lines for full steel, disc, spoked and cart wheels.
+- Fortification pieces (owner: "flatten them like how the trenches in the trench script do"): 17 pieces, 14 of
+  which had no volume and could never break, got a blast sensor box and a flattened _x model (no same-shape broken
+  model exists). Damage tiers per kind in fortify.inc. Alerts robz_trench_hit_after_break,
+  robz_trench_kind_clash. flora/new/bur_01-03 now read as the new_entity/fence copies (owner "130 do as you
+  think").
+
+## Wave 23 first round: barrels, wrecks, materials, apply (2026-12-03, loose tree only, not run in the game)
+
+- Barrels: barrel = measured mean barrel wall x 0.7 [E] on 438 living defs (495 barrel volumes changed); cradles
+  7 (55 changed). Rocket rails and a flame projector kept.
+- Wreck fixes (owner 121.1, 121.2, 111.1 to 111.3): 1215 utility volumes that the earlier wreck job had added
+  taken out of 260 wreck models, 289 unused .vol files deleted; 125 wreck gun volumes back to the original wreck
+  shape; wreck barrels read the barrel figure; 28 wreck defs corrected by geometry; np_pak40_xx stand 7;
+  sturmpz1_xx.def and t-38_xx.def removed.
+- Variant wrecks: 73 new wreck defs borrowed from the base unit; two units by owner exception from the Valour mod
+  (Skoda mountain gun, 4.2 inch mortar) where nothing else could be borrowed. 33 units still have no wreck.
+- Own wreck models for the Aufklaerer 38(t) and the Kugelblitz (wreck hull + living turret, burnt sheets made
+  from the living ones). sturmpz1_x, sturmpz1_xx, t-38_x and t-38_xx removed (140 files; nothing names them).
+- Materials and props (static2): wound blocks for straw, ice, rock, ground, fabric, glass, misc; 17 hollow props;
+  house_ru3room01 and a_house_301 parts copied and set; car.ext body_back calibre 12 gate; car1.ext (fiat35_eng)
+  in line with car.ext (owner 114.4).
+- Apply: mortar bipods 5, Type 90 mount 7, Type 41 shield 3, Pak 44 trails 10; armoured car tyres off the old
+  class 5; spall tags of 47 AP rounds set by energy at the range end.
 
 ## Wave 22: owner answers to Sets 100 to 110 (2026-12-03, loose tree only, not run in game)
 

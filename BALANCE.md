@@ -1,4 +1,4 @@
-Last updated: 2026-11-30
+Last updated: 2026-12-04
 
 This file lists every change to RobZ Realism 1.31.0 that affects balance or gameplay since the import of the original mod; it is kept up to date with every change to the mod.
 
@@ -15,6 +15,17 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 
 ## Topics (newest first)
 
+0zzzg. Open tops: grenades and shells that burst inside the fighting compartment, contusion (2026-12-04)
+0zzzf. Paradrop sound: own loudness class, heard from any distance (2026-12-04)
+0zzze. Bot: AI Spawn Improved replaces the RobZ bot (2026-12-04)
+0zzzd. Crushing objects and trees, tank pits, obstacles (2026-12-04)
+0zzzc. Collisions between vehicles, tanks against guns, motorcycles (2026-12-04)
+0zzzb. Vehicle top speeds at real figures, every order at full road speed (2026-12-04)
+0zzza. Soldier animations: climbing, kneeling in cover, leaning (2026-12-04)
+0zzz. Safety pool rung tags from the armour of today; selection marks (2026-12-04)
+0zzy. Fortification pieces, ammo box wrecks, base game objects, rocks, sandbags, flesh (2026-12-03/04)
+0zzx. Tyres that go flat and shred; gun carriage wheels by wheel type (2026-12-03)
+0zzw. Wave 23 first round: barrels, cradles, wrecks, spall tags, bipods, tyres of armoured cars (2026-12-03)
 0zzv. Wave 22: materials, walls, truck wear, tripod legs, tank follow-ups (2026-12-03)
 0zzu. Armour check, wave 21: every entity group, wrecks, static objects, helmets (2026-12-03)
 0zzt. Armour split, wave 20: Pak double shields, Axis trucks on Opel figures (2026-12-03)
@@ -82,6 +93,303 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzg. Open tops: grenades and shells that burst inside the fighting compartment, contusion
+
+Owner 2026-12-04 on the open-top survey: "Do all of it for all". Loose tree only, not run in the game [T]. Every
+chance is unsupported [I] (tank/safeties/safety_open_inside.inc). Medium tanks are not marked yet (job running).
+
+| what                                         | before                           | after                            |
+|----------------------------------------------|----------------------------------|----------------------------------|
+| burst inside an open compartment (grenade,   | same roll as a burst beside the  | crew stunned 3 s; 8 times in 10  |
+| molotov, shell, mortar bomb)                 | hull (energy band only)          | one killed and one badly hurt    |
+| ammunition at an inside burst                | never rolled                     | rolled by the load aboard, every |
+|                                              |                                  | zone of the compartment          |
+| molotov that breaks inside                   | outside roll                     | compartment fire half the time   |
+| blast break of a 0.1 mm top (op_bay volumes) | 50 % per seat, vehicle destroyed | only with blast energy over 4    |
+| armoured car contusion (tank_armoredcar.inc) | off since the first commit       | on, base game rows               |
+| prop "opened" (open-top rules apply)         | missing on about 59 open models  | light tanks M15, M8, ZSU-37,     |
+|                                              |                                  | Kangaroo, LVT-4; 28 non-German   |
+|                                              |                                  | and 42 German carrier, car defs  |
+| prop "opened" on Ho-Ni III                   | set                              | removed (closed casemate [I])    |
+
+How it plays: a grenade thrown into a half-track, carrier or open tank destroyer now lands on the floor, rests
+by a crewman with a seat bone and bursts inside; the same grenade beside the hull gets only the outside roll. A
+burst outside while a live grenade lies in the bay counts as inside (small window, 6 s). Seats with no bone
+cannot be reached (see CHANGES.md). Only the seats gunner, charger, commander, driver and gunner2 are rolled.
+
+## 0zzzf. Paradrop sound: own loudness class, heard from any distance
+
+Owner 2026-12-04: "It should have the highest priority. It also needs to get quieter as you go farther away but
+should be background quiet audible from any distance". Loose tree only, not run in the game [T].
+
+| sound class   | full volume inside | cut-off distance | priority | group               |
+|---------------|--------------------|------------------|----------|---------------------|
+| paradrop      | 150 m              | none (0)         | 100      | environment         |
+| blast big     | (unchanged)        | (unchanged)      | 40       | for comparison      |
+
+Level at the camera, dB below full scale, measured from the files (N-138, nothing changed by it):
+
+| distance | paradrop | engine | talk  | gun shot | big blast |
+|----------|----------|--------|-------|----------|-----------|
+| 50 m     | -20.7    | -17.9  | -16.3 | -7.2     | -2.1      |
+| 150 m    | -20.7    | -27.4  | -25.9 | -15.2    | -5.6      |
+| 300 m    | -26.7    | -33.4  | -31.9 | -21.2    | -11.6     |
+| 600 m    | -32.7    | -39.4  | off   | -27.2    | -17.7     |
+| 1500 m   | -40.7    | -47.4  | off   | -35.2    | -25.6     |
+
+From 150 m out the drop is about 6 dB over an engine and 6 dB under a gun shot. Four or more environment sounds
+much nearer than the drop can still push the loop out of the buffers; it restarts when a buffer frees.
+
+## 0zzze. Bot: AI Spawn Improved replaces the RobZ bot
+
+Workshop item 3756666257 (AI Spawn Improved for RobZ 1.30.x, MIT), integrated 2026-12-04 by owner order. Loose
+tree only, not run in the game [T].
+
+- The bot of the main mod is now this script (bot.lua, bot.data.lua, flag_sectors.lua, gun_ratings.lua). The
+  old RobZ bot and its 246 per-map files are gone.
+- Buy lists: 389 unit names; 38 renamed to the 1.31.0 card names (m3_usa_seq -> m3_seq(usa) is [I]); every name
+  exists as a card except riflemans2(axis_minor).
+- The lists hold mostly 1944-45 cards, so in 1941 to 1943 presets the bot may buy little [I].
+- No income boost for the AI comes with the script.
+
+## 0zzzd. Crushing objects and trees, tank pits, obstacles
+
+Owner 2026-12-04 on Set 146: "146.1 crushable", "146.4 your pick"; Set 148: tank pits on the trench class. Loose
+tree only, not run in the game [T]. Crushing is yes or no per obstacle class and path profile; mass plays no part.
+
+| object                                              | before            | after                              |
+|-----------------------------------------------------|-------------------|------------------------------------|
+| armored_fence_h / h2 / h3 (12 pieces)               | no vehicle        | medium and heavy tanks             |
+| tents, sheds, ovens, bowers, tubes, flags, wire     | no vehicle        | every vehicle                      |
+| pieces, switches, br_fence1-5, small props          |                   |                                    |
+| reichstag_column, rock06, ruin_stuff                | no vehicle        | tanks and half-tracks              |
+| crate6/7/8, kitchen                                 | no vehicle        | tanks only (script, open)          |
+| thick trees, trunk 0.50 m or more (36 trees)        | any tank fells it | medium and heavy tanks; light      |
+|                                                     |                   | tanks are stopped                  |
+| thin trees                                          | any tank          | unchanged                          |
+| trees against wheeled vehicles                      | pass through      | unchanged (owner, for pathfinding) |
+| concrete walls hit by cars and half-tracks          | break; crash row  | break; crash row now on 137 of 270 |
+|                                                     | where tagged      | concrete rows (10 defs tagged)     |
+| tank pits trench_tank, _ls, _rs                     | unbreakable       | trench_wall (as trench_tank_2)     |
+| tank ditches (trench_wall, tank cost 0)             | tanks cross       | unchanged; blocking class approved,|
+|                                                     |                   | not built                          |
+| wreck obstacles (174 wreck models)                  | too small or none | sized to the hull                  |
+| flat wrecks (22)                                    | block men         | men step over                      |
+
+Watch in play: infantry lose cover at armored fences, tents and sheds; trucks and cars may plan through former
+small_building clutter; door_switch and switcher can be crushed (mission risk); light tanks still plan through
+thick trees (cost 300) and stop there.
+
+## 0zzzc. Collisions between vehicles, tanks against guns, motorcycles
+
+Owner 2026-12-04: "Make the vehicle crash more realistic and universal", then Set 145 after a research report.
+Loose tree only, not run in the game [T]. Every speed and chance is an estimate [E] (robz_crash.inc). Speeds in
+km/h: "striker" = own speed toward the other, "closing" = closing speed. Spawn grace: 10 s for vehicles and guns.
+
+Class ladder, light to heavy: bike, car (under 2500 kg), truck (from 2500 kg), armoured car or half-track, light,
+medium, heavy tank, train. Concrete and steel constructions count as heavier than any vehicle.
+
+Guns by weight class (180 defs): g0 under 150 kg (46), g1 150 to 600 kg (31), g2 0.6 to 2 t (40), g3 2 to 8 t
+(35), g4 over 8 t (16), fixed 12.
+
+| striker              | wrecks the gun | disables the gun | heavier guns                              |
+|----------------------|----------------|------------------|-------------------------------------------|
+| heavy tank           | g0 to g3       | g4               | none heavier                              |
+| medium tank          | g0 to g2       | g3               | g4: blocked, a touched part from 20       |
+| light tank           | g0, g1         | g2               | g3, g4: blocked, a touched part from 20   |
+| train                | all            |                  |                                           |
+| truck, armoured car, | g0 from 5      |                  | g1 wheel above 20, any part above 40;     |
+| half-track           |                |                  | g2 wheel above 40                         |
+| car                  |                |                  | g0 any part above 20, g1 wheel above 40   |
+
+"Blocked" as built: nothing below 20 closing. A towed gun takes nothing below 20.
+
+| case                                   | outcome                                                                    |
+|----------------------------------------|----------------------------------------------------------------------------|
+| gun wrecked                            | quiet wreck: no blast, smoke or cook-off; gun crew thrown, unharmed        |
+| tank against bike, car, truck          | crushed from 5 (a light tank crushes bike and car, disables a truck)      |
+| tank against armoured car / half-track | wheels and the touched part break, pushed aside                            |
+| tank against tank                      | touched track from 20; both stall 3 s above 40; two classes heavier breaks |
+|                                        | any touched part. A tank never crushes a tank                              |
+| tank over a truck or a g2+ gun         | own touched track breaks, chance 0.15, from 20                             |
+| wheeled against wheeled                | wheel or engine roll 0.3 at 10, parts at 20, wrecked above 40              |
+| crew thrown (from 40 closing)          | death 0.05 closed cab or truck; 0.15 bike or open car (under 1500 kg)      |
+| bike against bike                      | nothing breaks                                                             |
+| ammunition box                         | crushed quietly by a truck or heavier above 5; cars and bikes do not       |
+| any contact                            | never an explosion or fire; fuel cistern no longer explodes at a touch     |
+
+Before: a tank touching a gun at any speed destroyed it with the explosion call; a car was crushed by anything
+tagged tank; tanks and armoured cars took random engine, body or track breaks at 12 to 30; any vehicle touching
+a bike over 5 broke a part, a body touch made it explode, and each rider died at 50 %; any blast exploded a
+bike (now from energy 3, the car figure). Could not be built: side hits (front or back half only), a radiator
+part (the engine stands in).
+
+## 0zzzb. Vehicle top speeds at real figures, every order at full road speed
+
+Owner 2026-12-04: "139.1 full speed"; governor rule: the governed figure unless the variant is known to have had
+no governor at its time. Loose tree only, not run in the game [T]. 471 of 474 tank, carrier and car rows; source
+tags on the def lines: [H] 274, [H1] 109, [E] 50 (counted over the 433 MaxSpeed lines of the speedset write).
+
+Form: Normal = Fast = MaxSpeed (a plain move order and a run order both reach full road speed), Slow 0.45 x
+MaxSpeed, top gear 1. Off-road speed still follows the path profile ground factor (unchanged).
+
+| vehicle                         | before km/h | after km/h | tag  |
+|---------------------------------|-------------|------------|------|
+| Willys jeep                     | 35          | 105        | [E]  |
+| Sd.Kfz. 234 family              | 38          | 90         | [H]  |
+| M8 Greyhound                    | 42          | 89         | [H]  |
+| M18 Hellcat                     | 40          | 89         | [H]  |
+| Opel Blitz 3.6 family           | 36          | 85         | [H]  |
+| M2 half-track                   | 35          | 72         | [H]  |
+| Cromwell Mk IV                  | 38          | 64         | [H1] |
+| M5A1 Stuart                     | 35          | 58         | [H1] |
+| T-34 (t34_0)                    | 36          | 54         | [E]  |
+| BT-7 (on tracks)                | 38 to 43    | 52         | [H]  |
+| Sd.Kfz. 251/1                   | 33          | 52.5       | [H]  |
+| Sd.Kfz. 7                       | 33          | 50         | [H]  |
+| M26 Pershing                    | 27          | 48         | [H]  |
+| M10 Wolverine                   | 34          | 48         | [H1] |
+| Panther G, Panther A            | 34          | 46         | [H]  |
+| Panther D (no governor yet)     | 36          | 55         | [H]  |
+| Tiger I Ausf H (pz6h)           | 28          | 45         | [H]  |
+| Tiger I Ausf E (pz6e family)    | 25 to 28    | 38         | [H1] |
+| Tiger II (pz6bh)                | 24          | 41.5       | [H1] |
+| Pz IV H                         | 27          | 38         | [H]  |
+| M4A1 Sherman                    | 28          | 39         | [H]  |
+| IS-2                            | 29          | 37         | [H]  |
+| Sturmtiger                      | 24          | 37.5       | [H1] |
+| Churchill AVRE                  | 13          | 24.9       | [H]  |
+| SU-76M (governed)               | 36          | 30         | [H1] |
+| M9053                           | 29          | 25         | [H]  |
+| sIG 33 B                        | 30          | 20         | [H1] |
+| Steyr RSO                       | 20          | 17         | [H]  |
+| Sd.Kfz. 303 Goliath             | 18          | 11.5       | [H]  |
+| K-50 tractor                    | 18          | 7          | [H1] |
+
+Slower than before: Steyr RSO, K-50, Goliath, SU-76, ZSU-37 (30), M9053, sIG 33 B. A flat tyre caps a wheeled
+vehicle at Slow = 0.45 x its new top speed, both ways (owner "147.1 leave it"). Towed guns, planes, boats, trains
+and animals keep their speeds for now (owner 139.3, 139.4).
+
+## 0zzza. Soldier animations: climbing, kneeling in cover, leaning
+
+Three mods integrated by owner order 2026-12-04 (credit.md). Loose tree only, not run in the game [T].
+
+- Soldiers climb fences, walls and crates (Get Over It - SDT); tall walls become boardable. Six RobZ fence, wall
+  and crate defs got the climb lines too.
+- In cover a soldier kneels instead of turning; fire animations are slower; lean speed 1.2 -> 1.6 (Cover Snipe
+  Re-animation). After working a bolt in chest-high cover he returns to the kneel.
+- LCVP crews jump out with the getover_middle_1 animation.
+
+## 0zzz. Safety pool rung tags from the armour of today; selection marks
+
+Owner 2026-12-04: "134.1 run it", "137.1 do". Loose tree only, not run in the game [T].
+
+- The wear pool (safety_pool.inc) now reads a front and a rear rung per vehicle on 381 defs, taken from the main
+  plate (the figure over the largest area) of the armour after waves 19 to 23. Before, every vehicle ran on the
+  class figure (armoured car 16, light 20, medium 50, heavy 90 mm front).
+- Examples, front / rear mm: IS-2 94.7 / 60, M4A3 75 44.3 / 38.1, Jumbo 101.6 / 38.1, M10 44.1 / 19, Sd.Kfz. 251/1
+  14.5 / 8, M5A1 28.5 / 25.4; by hand pzkpfw756 75 / 70 and Churchill AVRE 76.2 / 50.8. Sd.Kfz. 7 and Steyr RSO
+  (2 mm) sit on rung 5.
+- Six units with no rear face on the hull (bt7_35, bt7_35k, bt7_37_0, bt7_37_1, bt42, matildamk1) keep the class
+  figure.
+- Selection marks (look only): each vehicle and gun shows a mark sized to its hull footprint + 2 x (0.4 m + 4 %),
+  at least 1.8 x 1.8 m, with a front triangle. Pathfinding unchanged.
+
+## 0zzy. Fortification pieces, ammo box wrecks, base game objects, rocks, sandbags, flesh
+
+Owner 2026-12-03 / 04 (Sets 123, 127, 128, 130, 132, 135; "drop flesh to 1mm"). Loose tree only, not run in the
+game [T]. All figures [E] unless tagged. Thickness readings in mm.
+
+| object                                    | before                    | after                                 |
+|-------------------------------------------|---------------------------|---------------------------------------|
+| fortification pieces (17)                 | 14 could never break      | blast sensor, flatten when broken     |
+| trench_bunker (Japanese floors)           | never                     | one 122 mm up, two 105, six 75 mm     |
+| trench_ditch (tank ditch)                 | never                     | four 122-152 mm or two 203 mm         |
+| trench_fragile (bonfire)                  | never                     | any shell or grenade                  |
+| bur_01-03 (trench_weak)                   | as before                 | one 105 mm class                      |
+| trench_ground, bun_01 (default)           | never                     | 75 mm 11, 105 mm 4, 122-152 mm 2,     |
+|                                           |                           | 203 mm 1                              |
+| ammunition box destroyed                  | deleted                   | leaves crate_x debris                 |
+| natural rocks (big_stone.inc, 36 defs)    | 1000, 500 or 50 own       | path through rock, 60 per metre:      |
+|                                           |                           | rock01-08 19-286, stone1-12 75-349    |
+| cobble debris cobble1_x to 3_x            | 0                         | 11-84                                 |
+| mine_cave                                 | 135-404                   | 115-346                               |
+| base game objects out of line (371 defs)  | e.g. ue_concrete 1387,    | 42, 12, 10; monastery walls and       |
+|                                           | ship_part2 1237, bridge   | fences 0 -> 23-74                     |
+|                                           | parts 1181                |                                       |
+| sandbags, construction class (12 defs)    | own armor_medium wear     | sand material wear (pierce 50,        |
+|                                           |                           | blast 1)                              |
+| flesh (material.set)                      | none = engine 1.0         | 0.001 (1 mm per metre)                |
+| hollow props (17 defs)                    | 22.8 to 213.5             | 2                                     |
+| belgian_gate_x / corps1 / bunker_win_02   | 13.8-187 / 405.8 / 50     | 10 / 3 / 15                           |
+
+Sandbag hits to break one spot, before -> after: rifle never (calibre gate 12); .50 calibre 2-9 -> 5; 20 mm
+1 -> 1; 75 mm HE direct 1 -> 1; near miss 3 -> 1 on thin sacks, 4 on bags_big. AP and APCR give no energy to the
+fortification tiers; 105 mm HEAT counts as one 105 mm HE step; bullets nothing.
+
+## 0zzx. Tyres that go flat and shred; gun carriage wheels by wheel type
+
+Owner 2026-12-03 on 122.2, Set 126, Set 129 ("yes to the disc") and "shredded can be repaired". Loose tree only,
+not run in the game [T]. All figures [E].
+
+| tyre (car.inc script)    | holes to go flat | flat after | shredded after (driving over 5 km/h) | repair       |
+|--------------------------|------------------|------------|--------------------------------------|--------------|
+| ordinary                 | 1                | 5-19 s     | about 60 s                           | field repair |
+| combat (39 defs)         | 3                | 60-180 s   | about 10 min                         | field repair |
+| solid (tag, no def yet)  | never            |            |                                      |              |
+
+A hole = a bullet, fragment or 20 mm hit; other shells tear the wheel off as before (destroyed). Movement: 4
+wheels, 1 down = slower, 2 = stop; 6 wheels 2 / 3; 8 wheels 3 / 5; half-track, any tyre down = slower. Combat
+tyre pierce durability 96 -> 240 (about 120 hits to break, was 48).
+
+| gun wheel type                                  | figure mm | examples                                      |
+|-------------------------------------------------|-----------|-----------------------------------------------|
+| pneumatic (class line, was 10 or 14)            | 0.5       | most guns (class line), BL 6 inch, 44M        |
+| steel disc, solid or sponge filled rubber       | 4         | sIG 33, leFH 18, sFH 18, Pak 38, Pak 40,      |
+|                                                 |           | ZiS-2, ZiS-3, M-30, ML-20, BS-3               |
+| full steel                                      | 6         | 155 GPF, 155 mm mle 1917                      |
+| steel cart wheel                                | 3         | DShK mount, Maxim, SG-43                      |
+| wooden spoked                                   | 1         | 76 mm M1909, Cannone 75/27, Type 91, Type 41  |
+
+Wheel area durability koef 10. Hits to break head-on: pneumatic tyre rifle 10, MG AP 20, DShK 10 (was 1 / 2 / 1);
+disc 4: rifle 10 at 0 m, 20 at 62 m, none at 125 m. sFH 18 and leFH 18 go from the Gates of Hell 10 to the disc
+4 (owner: by wheel type).
+
+## 0zzw. Wave 23 first round: barrels, cradles, wrecks, spall tags, bipods, tyres of armoured cars
+
+Owner 2026-12-03 (Sets 111 to 116, 121). Loose tree only, not run in the game [T]. Values in mm.
+
+| what                                     | before          | after                | source         |
+|------------------------------------------|-----------------|----------------------|----------------|
+| gun barrels (495 volumes, 438 defs)      | class figure    | barrel wall x 0.7    | [E] on the 0.7 |
+| e.g. Tiger / Panther / Pak 40            | 30 / 30 / 25    | 39 / 33 / 33         |                |
+| e.g. IS 122 / ISU-152 / sFH 18           | 30 / 30 / 30    | 54 / 52 / 48         |                |
+| e.g. Pak 36 / Flak 38 / DShK / Maxim     | 20 / 15 / 7 / 7 | 19 / 10 / 11 / 6     |                |
+| gun cradles (55 volumes)                 | various         | 7                    | owner 93.2     |
+| cradles Elefant / StuG III F / BT-5      | 7               | 123.3 / 47 / 13      | [G] / [I] / [I]|
+| wreck barrels (475 volumes)              | various         | living barrel figure | [E]            |
+| wreck utility volumes (1215)             | added by job 4  | removed              | owner 121.1    |
+| Jagdpanther wreck top                    | 40              | 25                   | [I] geometry   |
+| t34_2_ger, t34_3_43 wreck bottom         | 0.1             | 20                   | [I] geometry   |
+| Turan III wreck front                    | 0.1             | 75                   | [I] geometry   |
+| np_pak40_xx stand                        | 0               | 7                    | owner 111.2    |
+| new wreck defs (73 units)                | no wreck        | borrowed wreck       | owner          |
+| mortar bipods (3 defs, 9 volumes)        | 7               | 5                    | [E]            |
+| Type 90 75 mm mount                      | 0               | 7                    | owner 99.2     |
+| Type 41 shield                           | 7               | 3                    | [H1]           |
+| Pak 44 trails                            | 7               | 10                   | [E]            |
+| armoured car tyres (armoredcar.ext:172)  | 5 (broke in 3-5)| 0.5; combat 2 (39    | [H] / [H1] /   |
+|                                          |                 | defs), about 48 hits | [I]            |
+| AP round spall tags (47 rounds)          | none or lower   | by energy at the     | [I] drag model |
+|                                          |                 | range end            |                |
+| car.ext body_back pierce durability      | value 50        | koef 25, calibre 12  | owner 114.3    |
+| fiat35_eng body wear per passing hit     | 50 % any calibre| 3.3 % from calibre 12| owner 114.4    |
+
+Spall tag by energy at the range end: under 0.5 MJ none; 0.5-1.25 highvel_small; 1.25-2.4 highvel_medium; 2.4-4
+highvel_big; 4 up highvel_verybig. Changed: 24 none -> small, 10 none -> medium, 3 none -> big, 4 small ->
+medium, 3 medium -> big, 3 big -> verybig. The tags add crew-kill and ammo-fire chances on hits that do not go
+through (tank classes only).
 
 ## 0zzv. Wave 22: materials, walls, truck wear, tripod legs, tank follow-ups
 
