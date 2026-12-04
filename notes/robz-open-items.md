@@ -5385,6 +5385,23 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                     their wreck model.
                   - Q-111 (Set 125): delete the now unused sturmpz1_x and t-38 folder assets;
                     map/multi/5v5_narva/01.mi places Entity t-38 twice, which has no def (old).
+            RESULT apply, wave 23 (checked 22:22; 93 files: 45 living defs, armoredcar.ext, 47 ammo
+                  files; CRLF, no apostrophes in added comments; committed and pushed; not run [T]).
+                  Records E:/arsenal-tmp/wave23/apply.records.md.
+                  - 112.2 mortar bipods 7 -> 5 [E]: ml_3_inch_mk_ii, sgrw_34, sgrw_34_vet (9 volumes).
+                    pm_38 wheeled carriage counts as a trail, stays 7.
+                  - 99.2 t90_75m mount 0 -> 7. 99.1 Type 41 shield 7 -> 3 [H1] (it read 7 from the
+                    turret area, not 3 as the notes said). 114.1 pak44 standl / standr 7 -> 10 [E].
+                  - 114.6 tyres: found that armoredcar.ext:172 still gave every armoured car tyre 5
+                    (82 defs, 272 volumes); wave 22 reached only car.ext. Now class line 0.5; 158
+                    volumes in 39 defs read 2 with wheel pierce durability 96 [E]; 114 volumes in 43
+                    defs read 0.5. Hits to break about 48 either way; the old 5 broke in 3 to 5.
+                  - 113.2 spall tags by energy at max range: 47 AP rounds: 24 none -> small, 10 none
+                    -> medium, 3 none -> big, 4 small -> medium, 3 medium -> big, 3 big -> verybig.
+                    Tags read only by tank_light / tank_medium / tank_heavy.inc and tank.inc. The
+                    tag blocks add crew-kill and ammo-fire chances on hits that do not go through.
+                  - Reader proof: 286 readings changed, all named above; no barrel, mantlet, breech.
+                  - Open: Type 4 75 mm (2 defs) and Type 41 wheels read 14 from the cannon class.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat
