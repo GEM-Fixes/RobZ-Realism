@@ -2,6 +2,7 @@
 	(include "/properties/tank.ext")
 	;(include "/properties/shadow/tank.inc"  scale(1.2))
 	{props "medium" "-turret" "vision_vehicle_maximum" "muzzle_maximum_nodust"}
+	{props "robz_gun_fixed"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class fixed (emplaced or fixed stand): Karl-Geraet 040 (emplaced), 124000 kg [H1r], rules in robz_crash.inc
 
 	; --- Godny hitbox armor (ported from GodnyMod: karlthor.def) ---
 	{Volume "body"

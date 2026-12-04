@@ -2,6 +2,7 @@
 	(include "/properties/cannon.ext")
 
 	{props "vehicle" "cannon" "cannon_small" "mortar_light" "vision_cannon_minimum"}
+	{props "robz_gun_g0"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g0 (under 150 kg): mortar to 81 mm, 60 kg [H1r], rules in robz_crash.inc
 	{collider "cannon_small"}
 	{targetSelector "cannon_rocket"}
 	{patherId "cannon.carried"}

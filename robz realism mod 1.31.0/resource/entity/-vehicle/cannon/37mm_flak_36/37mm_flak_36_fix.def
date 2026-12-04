@@ -2,6 +2,7 @@
 {game_entity
 	(include "/properties/cannon.ext")
 	{props "vehicle" "cannon" "flak" "barrel1" "turret" "turret_rotator" "vision_cannon_medium" "muzzle_zenite" "medium_weapons"}
+	{props "robz_gun_fixed"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class fixed (emplaced or fixed stand): 3.7 cm Flak 36 fixed, 1550 kg [H1], rules in robz_crash.inc
 
 	; 2026-11-30 armour split ("Then keep working on the armor updates"): ("armor_medium") written out with Gates of Hell figures, source goh 37mm_flak37.def (Flak 36 and 37 share mount and carriage);
 	; threshold and durability numbers kept from armor_medium; areas: turret, gun, shield, wheel, body

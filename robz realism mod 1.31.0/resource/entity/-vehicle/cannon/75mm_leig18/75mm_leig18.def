@@ -1,6 +1,7 @@
 {entity
 	(include "/properties/cannon.ext")
 	{props "vehicle" "cannon" "cannon_small" "wheeled" "vision_cannon_medium" "round_sandbag2" "muzzle_medium" "gun_mode_change" "medium_weapons"}
+	{props "robz_gun_g1"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g1 (150 to 600 kg): 7.5 cm leIG 18, 400 kg [H1r], rules in robz_crash.inc
 	{PatherID "cannon.small"}
 	("armor_medium")
 	; earlier: 2026-12-03 armour split ("Then keep working on the armor updates"; 85.1 "use actual"): gun 20 [G] 75mm_leig18.def:12 barrel, was 7

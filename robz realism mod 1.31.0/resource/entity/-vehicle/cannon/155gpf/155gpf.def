@@ -1,6 +1,7 @@
 {game_entity
 	(include "/properties/cannon.ext")
 	{props "vehicle" "cannon" "wheeled" "vision_cannon_maximum" "muzzle_maximum_nodust"}
+	{props "robz_gun_g4"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g4 (over 8 t): Canon de 155 GPF, 13000 kg [H1r], rules in robz_crash.inc
 	{PatherID  "cannon.large"}
 	; --- Godny hitbox armor (ported from GodnyMod: 155gpf.def) ---
 

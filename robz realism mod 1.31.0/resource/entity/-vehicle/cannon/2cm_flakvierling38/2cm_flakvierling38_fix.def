@@ -1,6 +1,7 @@
 {game_entity
 	(include "/properties/cannon.ext")
 	{props "vehicle" "cannon" "flak" "vision_cannon_low"  "muzzle_zenite" "medium_weapons"}
+	{props "robz_gun_fixed"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class fixed (emplaced or fixed stand): 2 cm Flakvierling 38 fixed, 1509 kg [H1], rules in robz_crash.inc
 
 	; 2026-11-30 armour split ("Then keep working on the armor updates"): ("armor_medium") written out with Gates of Hell figures, source goh 20mm_flakvierling38.def;
 	; threshold and durability numbers kept from armor_medium; areas: turret, gun, shield, wheel, body

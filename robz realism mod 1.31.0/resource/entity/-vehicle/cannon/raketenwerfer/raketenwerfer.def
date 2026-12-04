@@ -2,6 +2,7 @@
 	(include "/properties/cannon.ext")
 	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l1w1.ebm") sx(0.173) sy(0.2325) ox(-11.4))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 1.97 x 1.28 m [I] from the model, box 2.93 x 2.18 m, class l1w1, centre -0.57 m fore; was (include "/properties/selection/vehicle.inc" scale(0.9))
 	{props "vehicle" "cannon" "wheeled" "vision_cannon_medium" "muzzle_minimum" "medium_weapons"}
+	{props "robz_gun_g0"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g0 (under 150 kg): 8.8 cm Raketenwerfer 43, 143 kg [H1], rules in robz_crash.inc
 
 	("armor_medium")
 	{armor {setting "gun" {thickness 20}}}	; 2026-12-03 armour split ("Then keep working on the armor updates"; 85.1 "use actual"): gun 20 [M] 88mm-raketenwerfer43.def:17 barrel, was 7

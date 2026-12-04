@@ -1,6 +1,7 @@
 {entity
 	(include "/properties/cannon.ext")
 	{props "vehicle" "cannon" "wheeled" "vision_cannon_medium" "muzzle_medium" "gun_mode_change" "medium_weapons"}
+	{props "robz_gun_g1"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g1 (150 to 600 kg): 76 mm regimental gun M1943, 600 kg [H1], rules in robz_crash.inc
 
 	; --- Godny hitbox armor (ported from GodnyMod: m43.def) ---
 

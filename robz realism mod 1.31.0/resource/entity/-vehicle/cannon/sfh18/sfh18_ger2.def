@@ -2,6 +2,7 @@
 {game_entity
 	(include "/properties/cannon.ext")
 	{props "vehicle" "cannon" "wheeled" "round_sandbag2" "vision_cannon_maximum" "muzzle_maximum_nodust" "gun_mode_change_art"}
+	{props "robz_gun_g3"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g3 (2 to 8 t): 15 cm sFH 18, 5512 kg [H1r], rules in robz_crash.inc
 	{PatherID  "cannon.large"}
 	("armor_heavy")
 	; earlier: 2026-12-03 armour split ("Then keep working on the armor updates"; 85.1 "use actual"): gun 30 [G] 150mm_sfh18.def:13 barrel and cradle, was 7

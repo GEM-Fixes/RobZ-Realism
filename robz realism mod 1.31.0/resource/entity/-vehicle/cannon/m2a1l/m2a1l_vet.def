@@ -2,6 +2,7 @@
 {game_entity
 	(include "/properties/cannon.ext")
 	{props "vehicle" "cannon" "wheeled" "round_sandbag2" "vision_cannon_high" "muzzle_large_nodust" "gun_mode_change_art"}
+	{props "robz_gun_g3"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g3 (2 to 8 t): 105 mm howitzer M2A1, 2260 kg [H1], rules in robz_crash.inc
 	{PatherId "cannon.large"}
 
 	; --- Godny hitbox armor (ported from GodnyMod: m2a1l.def) ---

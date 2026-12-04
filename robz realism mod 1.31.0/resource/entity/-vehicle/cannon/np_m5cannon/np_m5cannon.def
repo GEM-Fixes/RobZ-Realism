@@ -2,6 +2,7 @@
 {game_entity
 	(include "/properties/cannon.ext")
 	{props "vehicle" "cannon" "wheeled" "round_sandbag2" "vision_cannon_high" "muzzle_medium" "big_weapons"}
+	{props "robz_gun_g3"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g3 (2 to 8 t): 3 inch Gun M5, 2210 kg [H1], rules in robz_crash.inc
 	("armor_medium")
 	{armor	; 2026-11-30 armour split (owner: "Then keep working on the armor updates"; "Assume goh is right"): per-part figures, merged by name into the armor_medium areas (DMG-23); source [G] 76mm_m5_m1.def and 76mm_m5_m6.def
 		; 2026-12-03 (owner item 85.1: "use actual"): carriage keep the armor_medium value (body 10): the Gates of Hell figure is a class figure, no real figure for this part

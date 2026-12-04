@@ -2,6 +2,7 @@
 {game_entity
 	(include "/properties/cannon.ext")
 	{props "vehicle" "cannon" "wheeled" "round_sandbag2" "vision_cannon_medium_vet" "muzzle_small" "medium_weapons"}
+	{props "robz_gun_g2"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g2 (0.6 to 2 t): 57 mm ZiS-2, 1250 kg [H1r], rules in robz_crash.inc
 
 	("armor_medium")
 	; 2026-11-30 owner: "59.7 a": shield (area shield*) 4 -> 4.5 mm, ZiS-2 shares the ZiS-3 carriage and shield, 4.5 mm [I]

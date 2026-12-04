@@ -6,6 +6,7 @@
 	; durability pierce 9: a 12.7 mm or AT rifle round that passes wears 3/9 of one spot, not the whole body at once
 	{armor {setting "body" {thickness 3} {threshold {pierce {calibre 12}}} {durability {pierce {value 9}}}}}
 	{props "vision_cannon_low_vet" "cannon" "cannon_small" "mgun_tripod"}
+	{props "robz_gun_g0"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g0 (under 150 kg): machine gun on tripod or wheeled mount, 60 kg [H1r], rules in robz_crash.inc
 	{collider "cannon_small"}
 
 	{Weaponry

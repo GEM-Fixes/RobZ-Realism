@@ -11,6 +11,7 @@
 	{volume "ammo" {thickness 2}}
 	; 2026-12-03 owner: "Assume goh is right": ammunition box read 0, now 2 [G] eng/cannon/vickers_mg/vickers_mg.def:6-7 (ammo_box 2)
 	{props "vision_cannon_low" "cannon" "round_sandbag" "cannon_small" "mgun_tripod"}
+	{props "robz_gun_g0"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g0 (under 150 kg): machine gun on tripod or wheeled mount, 60 kg [H1r], rules in robz_crash.inc
 	{collider "cannon_small"}
 
 	{Weaponry

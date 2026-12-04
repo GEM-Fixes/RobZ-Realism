@@ -2,6 +2,7 @@
 	(include "/properties/cannon.ext")
 
 	{props "vehicle" "cannon" "round_sandbag4" "vision_cannon_maximum" "flak" "muzzle_maximum_nodust" "turret" "turret_rotator"}
+	{props "robz_gun_g4"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g4 (over 8 t): Obice da 210/22 mod 35, 15885 kg [H1r], rules in robz_crash.inc
 	{PatherID  "cannon.large"}
 	("armor_heavy")
 	{armor {setting "gun" {thickness 0}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 0 so each gun volume reads its own line below, area was 7/7/7/7

@@ -2,6 +2,7 @@
 {game_entity
 	(include "/properties/cannon.ext")
 	{props "vehicle" "cannon" "cannon_small" "nebelwerfer" "no_exp_blast" "round_sandbag2" "vision_cannon_minimum"}
+	{props "robz_gun_g0"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g0 (under 150 kg): Brixia mod 35 45 mm mortar, 16 kg [H1r], rules in robz_crash.inc
 	{collider "cannon_small"}
 	;{targetSelector "cannon_rocket"}
 

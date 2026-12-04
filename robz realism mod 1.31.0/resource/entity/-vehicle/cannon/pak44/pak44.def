@@ -1,6 +1,7 @@
 {entity
 	(include "/properties/cannon.ext")
 	{props "vehicle" "cannon" "wheeled" "round_sandbag2" "vision_cannon_maximum" "muzzle_maximum" "gun_mode_change"}
+	{props "robz_gun_g4"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g4 (over 8 t): 12.8 cm Pak 44 (K 81), 10160 kg [H1r], rules in robz_crash.inc
 	{collider "cannon_heavy"}
 
 

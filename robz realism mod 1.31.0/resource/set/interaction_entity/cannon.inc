@@ -329,8 +329,11 @@
 		}
 	}
 	{on "cut_parts"
-		{add_view "smoke_dead_norm" "deathfx" "FXfire1"}
-		{view start "deathfx"}
+		; 2026-12-04 owner: "More damage should probably be done in collisions no? Especially when forced on by a tank. Things like a gun should get wrecked if its in the way": no death smoke and no parts thrown when the gun was wrecked in a crash (flag crush, robz_crash.inc robz_crash_wreck). Was: always
+		{if not "crush"
+			{add_view "smoke_dead_norm" "deathfx" "FXfire1"}
+			{view start "deathfx"}
+		}
 		; cut_part_call: {tear "piece_medium_steel" {impulse} {call}}
 		;   %0 - {tear}, [?]
 		;   e.g. ("cut_part_call" args "part1")
@@ -340,13 +343,15 @@
 				{call "check_delete_part"}
 			}
 		)
-		("cut_part_call" args "part1")
-		("cut_part_call" args "part2")
-		("cut_part_call" args "part3")
-		("cut_part_call" args "part4")
-		("cut_part_call" args "part5")
-		("cut_part_call" args "part6")
-		{delay 14 {view stop "deathfx"}}
+		{if not "crush"	; 2026-12-04 owner: "More damage should probably be done in collisions no? Especially when forced on by a tank. Things like a gun should get wrecked if its in the way": as above
+			("cut_part_call" args "part1")
+			("cut_part_call" args "part2")
+			("cut_part_call" args "part3")
+			("cut_part_call" args "part4")
+			("cut_part_call" args "part5")
+			("cut_part_call" args "part6")
+			{delay 14 {view stop "deathfx"}}
+		}
 	}
 	{on operatable on
 		{if tagged "standl_tear"
@@ -429,19 +434,19 @@
 			{if effector "killzone_maximum"
 				{call "explosion"}
 			}
+			; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": the tank crush moved to the gun class blocks at the end of this file
+			;   (robz_crash.inc robz_crash_gun_g0 to g4, fixed: by striker class and speed, quiet wreck). Was: a tank (not
+			;   an armoured car) at any speed destroyed the touched part, a body touch crushed the gun with an explosion call.
 			{if not effector "armored_car"
-				{if effector "tank"
-					{component destroy}
-					{if volume "body"
-						{set "crush" 1}
-						{call "explosion"}
-					}
-					else effector "big part"
-					{if effector_velocity 3
-						{component break}
+				{if not effector "tank"
+					{if effector "big part"	; unchanged: a big part (debris) above 3 km/h breaks the touched part
+						{if effector_velocity 3
+							{component break}
+						}
 					}
 				}
 			}
+			("robz_gun_unclassed_check")	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": alert robz_gun_unclassed, a gun with no class word
 		}
 	}
 	("handle_ik")
@@ -615,19 +620,10 @@
 			{if effector "killzone_maximum"
 				{call "explosion"}
 			}
-			{if effector "tank"
-				{component destroy}
-				{if volume "body"
-					{set "crush" 1}
-					{call "explosion"}
-				}
-				else effector "armored_car"
-				{component destroy}
-				{if volume "body"
-					{set "crush" 1}
-					{call "explosion"}
-				}
-			}
+			; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": the crush moved to the gun class blocks at the end of this file
+			;   (robz_crash.inc). Was: a tank or armoured car at any speed destroyed the touched part, a body touch crushed
+			;   the stand with an explosion call. Ammunition boxes (also cannon_small) have their own rule in block ammo_box.
+			("robz_gun_unclassed_check")	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": alert robz_gun_unclassed, a gun with no class word
 		}
 	}
 }
@@ -636,6 +632,9 @@
 ; crate_x scaled to 0.26) instead of being deleted. The wreck keeps the props of the box, so every caller of end below
 ; is guarded by the tag destroyed (set here, and by vehicle.inc vehicle _explosion); end running twice is an alert.
 {"ammo_box"
+	{on spawn	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": new, marks the box, skipped by the robz_gun_unclassed alert (a box carries the cannon prop)
+		{tags add "robz_ammo_box"}
+	}
 	{on contact
 		{if not tagged "destroyed"	; 2026-12-03 owner: "135, crate_x is the only one that looks good" - new guard: a box that is already a wreck (tag destroyed) does not run the death again (was: always ran, the box was deleted at once)
 			{if not impregnable
@@ -648,10 +647,20 @@
 				{if effector "killzone_maximum"
 					{call "explosion"}
 				}
-				{if effector "tank"
-					{call "end"}
-					else effector "armored_car"
-					{call "end"}
+				; 2026-12-04 owner: "More damage should probably be done in collisions no? Especially when forced on by a tank. Things like a gun should get wrecked if its in the way"
+				;   (rule 10): a train, tank, armoured car or truck above 5 km/h toward the box crushes it, quietly (robz_crash.inc
+				;   robz_crash_box: flag crush, no blastwave, no smoke), cars and bikes do not. Was: a tank or armoured car at
+				;   any speed, end with its explosion call and blastwave.
+				{if effector_velocity 5
+					{if effector "railway"
+						("robz_crash_box")
+						else effector "tank"
+						("robz_crash_box")
+						else effector "armored_car"
+						("robz_crash_box")
+						else effector "truck"
+						("robz_crash_box")
+					}
 				}
 			}
 		}
@@ -825,11 +834,14 @@
 		{call "spawn_shell"}
 	}
 	{on "cut_parts" overload
-		{spawn "tank_die" "Basis"}
-		{add_view "smoke_aero_big" "deathfx1" "fx_smoke1"}
-		{add_view "smoke_black" "deathfx2" "fx_smoke2"}
-		{view start "deathfx1"}
-		{view start "deathfx2"}
+		; 2026-12-04 owner: "More damage should probably be done in collisions no? Especially when forced on by a tank. Things like a gun should get wrecked if its in the way": no death smoke and no parts thrown when the gun was wrecked in a crash (flag crush, robz_crash.inc robz_crash_wreck). Was: always
+		{if not "crush"
+			{spawn "tank_die" "Basis"}
+			{add_view "smoke_aero_big" "deathfx1" "fx_smoke1"}
+			{add_view "smoke_black" "deathfx2" "fx_smoke2"}
+			{view start "deathfx1"}
+			{view start "deathfx2"}
+		}
 		; cut_part_piece_big_steel: {tear "piece_big_steel" {impulse} {call}}
 		;   %0 - {tear}, [?]
 		;   e.g. ("cut_part_piece_big_steel" args "part1")
@@ -839,14 +851,16 @@
 				{call "check_delete_part"}
 			}
 		)
-		("cut_part_piece_big_steel" args "part1")
-		("cut_part_piece_big_steel" args "part2")
-		("cut_part_piece_big_steel" args "part3")
-		("cut_part_piece_big_steel" args "part4")
-		("cut_part_piece_big_steel" args "part5")
-		("cut_part_piece_big_steel" args "part6")
-		{delay 10 2 {view stop "deathfx1"}}
-		{delay 6 2 {view stop "deathfx2"}}
+		{if not "crush"	; 2026-12-04 owner: "More damage should probably be done in collisions no? Especially when forced on by a tank. Things like a gun should get wrecked if its in the way": as above
+			("cut_part_piece_big_steel" args "part1")
+			("cut_part_piece_big_steel" args "part2")
+			("cut_part_piece_big_steel" args "part3")
+			("cut_part_piece_big_steel" args "part4")
+			("cut_part_piece_big_steel" args "part5")
+			("cut_part_piece_big_steel" args "part6")
+			{delay 10 2 {view stop "deathfx1"}}
+			{delay 6 2 {view stop "deathfx2"}}
+		}
 	}
 	{on ik begin "gun_rot"
 		{play_sound "rotate_gun" 1}
@@ -1180,4 +1194,61 @@
 }
 {"bl72"
 	("gun_mode_reloadtimer" gun_reload(80) gun1_2_reload(55))
+}
+
+; ============================================================================================================
+; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules"; "More damage should probably be done in collisions no? Especially when forced on by a tank. Things like a gun should get wrecked if its in the way"; "145.1 all 4".
+; Gun crash class blocks: each gun def under entity/-vehicle/cannon, mortars and mg_tripods carries one class
+; word (props robz_gun_g0 to robz_gun_g4 or robz_gun_fixed, by real travelling weight, every class line an estimate
+; [E]; table E:/arsenal-tmp/wave23/crash2/gun_weights.tsv). The rules are in robz_crash.inc (section GUNS).
+; Last in the file so they run after every other gun block; inherit, so the blocks above still run first.
+; New, was: a tank crushed any gun at any speed (blocks cannon, cannon_small above).
+; ============================================================================================================
+{"robz_gun_g0"
+	{on spawn
+		("robz_gun_spawn")
+	}
+	{on contact
+		("robz_crash_gun_g0")
+	}
+}
+{"robz_gun_g1"
+	{on spawn
+		("robz_gun_spawn")
+	}
+	{on contact
+		("robz_crash_gun_g1")
+	}
+}
+{"robz_gun_g2"
+	{on spawn
+		("robz_gun_spawn")
+	}
+	{on contact
+		("robz_crash_gun_g2")
+	}
+}
+{"robz_gun_g3"
+	{on spawn
+		("robz_gun_spawn")
+	}
+	{on contact
+		("robz_crash_gun_g3")
+	}
+}
+{"robz_gun_g4"
+	{on spawn
+		("robz_gun_spawn")
+	}
+	{on contact
+		("robz_crash_gun_g4")
+	}
+}
+{"robz_gun_fixed"
+	{on spawn
+		("robz_gun_spawn")
+	}
+	{on contact
+		("robz_crash_gun_fixed")
+	}
 }

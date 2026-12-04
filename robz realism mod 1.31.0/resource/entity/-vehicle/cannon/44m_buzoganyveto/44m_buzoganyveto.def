@@ -3,6 +3,7 @@
 	(include "/properties/selection/robz_selbox_vehicle_xy.inc" tex("robz_selbox_l1w1.ebm") sx(0.1444) sy(0.1802) ox(-5.4) oy(-3.6))	; 2026-12-04 selbox (owner: "bren tripod is off center but otherwise looks good"): hull 1.36 x 0.94 m [I] from the model, box 2.27 x 1.82 m, class l1w1, centre -0.27 m fore, centre -0.18 m along model Y; was the class line of /properties/cannon_mgun.ext: (include "/properties/selection/robz_selbox_vehicle.inc" tex("robz_selbox_l2w2.ebm") sx(0.2278) sy(0.2452))
 	(include "/properties/cannon_mgun.ext")
 	{props "wheeled" "cannon" "vision_cannon_minimum" "cannon_small"}
+	{props "robz_gun_g0"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g0 (under 150 kg): 44M Buzoganyveto rocket launcher, 50 kg [E], rules in robz_crash.inc
 	{collider "cannon_small"}
 
 	{Volume "body" {tags "body"} {able {obstacle 0} {blast 0}} {component "body"}}	; 2026-12-03 ("get all the entities done"): leftover own 1 hidden by the area body 10 that the sheet reads; no source for either figure, the read one kept and listed; was own 1 (vol_body_plate_no_obstacle_blast mm 1)

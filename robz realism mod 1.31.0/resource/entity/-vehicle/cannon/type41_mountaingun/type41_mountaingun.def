@@ -2,6 +2,7 @@
 {entity
 	(include "/properties/cannon.ext")
 	{props  "cannon"   "wheeled"   "vehicle"  "vision_cannon_low" "muzzle_small" "medium_weapons" "gun_mode_change"}
+	{props "robz_gun_g1"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g1 (150 to 600 kg): Type 41 75 mm mountain gun, 544 kg [H1r], rules in robz_crash.inc
 
 	{TexMods
 		{"ambush" "1"}

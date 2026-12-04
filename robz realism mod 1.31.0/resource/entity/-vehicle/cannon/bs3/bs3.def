@@ -2,6 +2,7 @@
 {entity
 	(include "/properties/cannon.ext")
 	{props "vehicle" "cannon" "wheeled" "round_sandbag2" "vision_cannon_maximum" "muzzle_large_sides_reduced"}
+	{props "robz_gun_g3"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g3 (2 to 8 t): 100 mm BS-3, 3650 kg [H1r], rules in robz_crash.inc
 	{PatherId "cannon.large"}
 	{collider "cannon_heavy"}
 

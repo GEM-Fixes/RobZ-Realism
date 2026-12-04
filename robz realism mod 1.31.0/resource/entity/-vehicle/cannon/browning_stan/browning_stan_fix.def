@@ -7,6 +7,7 @@
 	; durability pierce 9: a 12.7 mm or AT rifle round that passes wears 3/9 of one spot, not the whole body at once
 	{armor {setting "body" {thickness 3} {threshold {pierce {calibre 12}}} {durability {pierce {value 9}}}}}
 	{props "vision_cannon_minimum" "cannon_small"}
+	{props "robz_gun_fixed"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class fixed (emplaced or fixed stand): Browning MG on a fixed stand, 50 kg [E], rules in robz_crash.inc
 	{collider "cannon_small"}
 
 	{Weaponry

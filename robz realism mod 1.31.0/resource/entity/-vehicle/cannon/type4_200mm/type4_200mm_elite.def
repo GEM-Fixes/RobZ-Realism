@@ -2,6 +2,7 @@
 	(include "/properties/cannon.ext")
 
 	{props "vehicle" "cannon" "cannon_small" "nebelwerfer" "no_exp_blast"  "round_sandbag" "vision_cannon_medium_vet"}
+	{props "robz_gun_g1"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g1 (150 to 600 kg): Type 4 20 cm rocket launcher, 227 kg [H1], rules in robz_crash.inc
 	{collider "cannon_small"}
 	{targetSelector "cannon_rocket"}
 	{patherId "cannon.carried"}

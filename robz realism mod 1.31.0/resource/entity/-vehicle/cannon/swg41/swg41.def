@@ -2,6 +2,7 @@
 {game_entity
 	(include "/properties/cannon.ext")
 	{props "vehicle" "cannon" "nebelwerfer" "wheeled" "round_sandbag2" "vision_cannon_medium"}
+	{props "robz_gun_g2"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g2 (0.6 to 2 t): 28/32 cm Nebelwerfer 41 (wheeled), 1130 kg [H1r][I], rules in robz_crash.inc
 	{targetSelector "cannon_rocket"}
 
 	("armor_light")

@@ -2,6 +2,7 @@
 {game_entity
 	(include "/properties/tank.ext")
 	{props "heavy" "-turret" "vision_cannon_maximum"  "muzzle_maximum_nodust" "gun_mode_change_art"}
+	{props "robz_gun_g4"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g4 (over 8 t): 203 mm B-4 howitzer (tracked carriage), 17700 kg [H1r], rules in robz_crash.inc
 
 	; --- Godny hitbox armor (ported from GodnyMod: 203b4.def) ---
 	{volume "body1" {tags "body"} {component "body"}}	; 2026-12-03 ("get all the entities done"): leftover own 30 hidden by the area body 10 that the sheet reads; kept by 85.1 "use actual"; no source for 30; was own 30 (vol_body_plate_lower mm 30)

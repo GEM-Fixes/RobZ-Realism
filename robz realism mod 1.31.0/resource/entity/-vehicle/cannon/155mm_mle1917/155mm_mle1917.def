@@ -2,6 +2,7 @@
 {game_entity
 	(include "/properties/cannon.ext")
 	{props "vehicle" "cannon" "wheeled" "round_sandbag2" "vision_cannon_maximum" "muzzle_large" "turret" "turret_rotator"}
+	{props "robz_gun_g3"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g3 (2 to 8 t): Canon de 155 C mle 1917 Schneider, 3300 kg [H1r], rules in robz_crash.inc
 	{PatherID  "cannon.large"}
 	("armor_heavy")
 	{armor	; 2026-11-30 armour split (owner: "Then keep working on the armor updates"; "Assume goh is right"): per-part figures, merged by name into the armor_heavy areas (DMG-23); source [G] 155mm_schneider_us.def

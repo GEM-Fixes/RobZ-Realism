@@ -17,6 +17,7 @@
 	; 2026-12-03 owner 93.2: "old carriage": stanina (trail of the Sokolov mount) read 0 (no figure), now 7; Gates of Hell maxim.def gives no per-def figure
 
 	{props "cannon" "vision_cannon_minimum" "cannon_small" "mgun_tripod"}
+	{props "robz_gun_g0"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g0 (under 150 kg): machine gun on tripod or wheeled mount, 60 kg [H1r], rules in robz_crash.inc
 	{collider "cannon_small"}
 
 	{Weaponry

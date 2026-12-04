@@ -1,6 +1,7 @@
 {entity
 	(include "/properties/cannon.ext")
 	{props "vehicle" "cannon" "cannon_small" "wheeled" "vision_cannon_low" "muzzle_minimum"}
+	{props "robz_gun_g1"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g1 (150 to 600 kg): Bofors 37 mm anti-tank gun, 370 kg [H1r], rules in robz_crash.inc
 	{collider "cannon_small"}
 	; 2026-11-30 owner: "Then keep working on the armor updates", armour split, "Assume goh is right": ("armor_light") written out as its armor_cannon areas, thickness per real part, thresholds and
 	; durability as the macro gave them (tur 7 thr 3 dur 10); old line: ("armor_light")

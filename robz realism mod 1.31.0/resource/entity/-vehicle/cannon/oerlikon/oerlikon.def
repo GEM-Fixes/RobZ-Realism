@@ -2,6 +2,7 @@
 {game_entity
 	(include "/properties/cannon.ext")
 	{props "vehicle" "cannon" "cannon_small" "flak" "barrel1" "wheeled" "vision_cannon_low" "muzzle_zenite" "medium_weapons" "switch_cannon"}
+	{props "robz_gun_g1"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g1 (150 to 600 kg): Oerlikon 20 mm on a field mount, 300 kg [E], rules in robz_crash.inc
 	{collider "cannon_small"}
 
 	("wheel" args "wheelright")

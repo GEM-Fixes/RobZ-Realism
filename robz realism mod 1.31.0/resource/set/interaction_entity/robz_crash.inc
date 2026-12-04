@@ -1,123 +1,270 @@
 ; ============================================================================================================
-; robz_crash.inc - the one crash rule for every vehicle family (RobZ Realism 1.31.0, AS64)
+; robz_crash.inc - the one crash rule for every vehicle family and every gun (RobZ Realism 1.31.0, AS64)
 ; ============================================================================================================
 ; 2026-12-04 owner: "Make the vehicle crash more realistic and universal" (after, the same day: "Make the bikes
 ;   not explode when touching eachother, or way too easily in general"). New file, defines only; included by
 ;   entity.set before vehicle.inc. Was: a different crash rule in each family (moto.inc, car.inc, tank.inc,
 ;   railway.inc). Records: E:/arsenal-tmp/wave23/crash.records.md
+; 2026-12-04 owner, second pass: "All cannons and towed guns should all get their own realistic crash rules" and
+;   "More damage should probably be done in collisions no? Especially when forced on by a tank. Things like a
+;   gun should get wrecked if its in the way"; answers "145.1 all 4 / 145.2 your pick / 145.3 your pick /
+;   145.4 your pick". Adds the gun tables, the quiet wreck, crush from 5 km/h, the engine on a front hit, the
+;   stall and the push. Records: E:/arsenal-tmp/wave23/crash2.records.md, owner table crash2/rule-table.md
+;
+; EVERY SPEED AND CHANCE IN THIS FILE IS AN ESTIMATE [E]: km/h figures picked for a realistic feel, not measured.
 ;
 ; HOW IT RUNS
 ;   Each family calls its table from its own {on contact}: moto.inc ("robz_crash_moto"), car.inc
 ;   ("robz_crash_car"), tank.inc ("robz_crash_armored", "robz_crash_light", "robz_crash_medium",
-;   "robz_crash_heavy"), railway.inc cistern ("robz_crash_train"). The engine sends a contact to BOTH vehicles,
-;   each with the other one as effector (game/entity/eGameEntityPhysics.cpp:432-434, 627-650), so each side
-;   judges only the damage to itself; both sides are reached.
+;   "robz_crash_heavy"), railway.inc cistern ("robz_crash_train"), cannon.inc gun class blocks
+;   ("robz_crash_gun_g0" to "robz_crash_gun_g4", "robz_crash_gun_fixed"). The engine sends a contact to BOTH
+;   sides, each with the other one as effector (game/entity/eGameEntityPhysics.cpp:432-434, 627-650), so each
+;   side judges only the damage to itself; both sides are reached.
 ;   Speeds:  closing  = min_speed, the closing speed along the contact normal, either way, km/h
 ;                       (eGameEntityPhysics.cpp:328, 432; game/interaction/eIA_If.cpp:418-430)
-;            striker  = effector_velocity, the striker own speed toward this vehicle, km/h (eIA_If.cpp:583-599)
-;   A new vehicle carries the tag robz_crash_grace for 10 s (vehicle.inc, block vehicle, on spawn): no crash
-;   damage then, so one group spawned touching can start together unharmed.
-;   Guns, ammunition boxes and machine gun stands keep their own rules in cannon.inc (crushed by a tank).
-;   Real weapon hits and blasts are not touched here: contact only.
+;            striker  = effector_velocity, the striker own speed toward this side, km/h (eIA_If.cpp:583-599)
+;   A new vehicle or gun carries the tag robz_crash_grace for 10 s (vehicle.inc block vehicle, and
+;   robz_gun_spawn below for guns): no crash damage then. A wreck (tag destroyed) takes no crash rule.
+;   Real weapon hits, blasts and the killzone lines in cannon.inc are not touched here: contact only.
 ;
-; THE RULE (figures in the tables below, the reason for each figure in the records)
-;   class ladder, light to heavy: moto 200 kg | car below 2500 kg | truck from 2500 kg | armoured car or
-;   halftrack | light tank | medium tank | heavy tank | train. Striker class from its props, this vehicle
-;   class from the table its family calls (car or truck by own mass, min_mass).
-;   - crush:   striker above 10 km/h toward this vehicle: the touched part is destroyed, a body touch crushes
-;              (no blast, flag crush as before). Only train over anything up to an armoured car, a tank over a
-;              bike, car or truck, an armoured car over a bike.
-;   - 20 km/h: closing above 20: a touched wheel or track breaks when the striker is as heavy or heavier.
-;              Bike: any touched part, as the moto rule of the same day. Tank against tank: nothing.
-;   - 40 km/h: closing above 40: any touched part breaks when the striker is as heavy or heavier; a wheel or
-;              track when it is one class lighter. Tanks: a touched track only, by a tank of the class next
-;              below or heavier. The rider of a bike, the crew of an open car (below 1500 kg) are thrown
-;              off: each may die, chance 0.25 on a bike, 0.15 in an open car, never a sure kill.
+; GUN CLASSES (one props word on each gun def, real travelling weight, table crash2/gun_weights.tsv)
+;   robz_gun_g0 under 150 kg | g1 150 to 600 kg | g2 0.6 to 2 t | g3 2 to 8 t | g4 over 8 t
+;   robz_gun_fixed  emplaced or on a fixed stand: treated as g4
+;
+; THE RULE (figures in the tables below)
+;   class ladder, light to heavy: bike | car below 2500 kg | truck from 2500 kg | armoured car or halftrack |
+;   light tank | medium tank | heavy tank | train. Striker class from its props; a gun striker by its gun class.
+;   - wreck:   the vehicle or gun dies quietly: no blast, no fire, no ammunition going off (robz_crash_wreck).
+;   - crush:   a tank above 5 km/h toward a bike, car or truck (light tank: bike and car only), a train above
+;              10: the touched part is destroyed, a body touch wrecks it.
+;   - disable: wheels and the touched part break (light tank on a truck, heavy or medium tank on an armoured
+;              car, a tank on a gun one step too heavy to wreck).
+;   - closing 10 to 20, wheeled of similar weight: a touched wheel breaks; else a hit on the front half may
+;              break the engine (chance 0.3: there is no radiator part, the engine stands in for it).
+;   - closing 20 to 40: any touched part. Above 40: a bike, car or truck is wrecked, armoured cars lose parts.
+;   - tanks:   never crushed. Tank against tank from 20 closing: the touched track breaks; above 40 both
+;              engines stall for 3 s. Struck by a tank two classes heavier: any touched part from 20.
+;              A tank over a truck or a gun of class g2 or heavier above 20: the touched track breaks, 0.15.
+;   - crews:   thrown off from 40 closing and before any wreck, death chance 0.05 in a closed cab or truck,
+;              0.15 on a bike or in an open car (below 1500 kg). Gun crews are thrown with no death chance.
+;   - guns:    see the gun tables. A linked (limbered) gun takes nothing below 20 closing. Guns, bikes and
+;              cars never harm a fixed or g4 gun. A gun striker never crushes (it does not move by itself).
 ;   - walls:   a construction of concrete or steel (not small debris) counts as heavier than any vehicle.
 ;   - never:   an explosion or fire from a contact. Bike against bike breaks nothing.
 ;
 ; ALERTS (ROBZ-ALERT, console)
-;   robz_crash_armored_with_class  striker has armored_car and a tank class: treated as armoured car
-;   robz_crash_tank_unclassed      striker has tank but no light, medium or heavy: treated as light tank
-;   robz_crash_vehicle_unclassed   striker is a vehicle of no class (not gun, boat or plane): row other
-;   robz_crash_car_heavy_self      a car block vehicle weighs over 20 t: uses the truck table
-;   robz_crash_old_heavy_contact   the retired moto event test_heavy_contact was called (moto.inc)
+;   robz_crash_armored_with_class      striker has armored_car and a tank class: treated as armoured car
+;   robz_crash_tank_unclassed          striker has tank but no light, medium or heavy: treated as light tank
+;   robz_crash_vehicle_unclassed       striker is a vehicle of no class (not gun, boat or plane): row other
+;   robz_crash_gun_striker_unclassed   striker has cannon but no robz_gun class word: treated as g0
+;   robz_crash_car_heavy_self          a car block vehicle weighs over 20 t: uses the truck table
+;   robz_crash_wreck_failed            the quiet wreck ran but the vehicle or gun is not tagged destroyed
+;   robz_gun_two_classes               a gun def carries two robz_gun class words (robz_gun_spawn)
+;   robz_gun_unclassed                 a gun touched something with no class word (cannon.inc, once per gun)
+;   robz_crash_old_heavy_contact       the retired moto event test_heavy_contact was called (moto.inc)
 ; ============================================================================================================
 
-; robz_crash_hit: one row of a table, run on the struck vehicle.
-;   args 0 crush - striker above this km/h toward this vehicle crushes it, 999 = never
-;        1 light - closing above this km/h breaks a touched wheel or track, 999 = never
-;        2 all   - closing above this km/h breaks any touched part, 999 = never
-;        3 crew  - closing above this km/h throws the crew off, 999 = never
-;        4 die   - chance for each thrown man to die, 0 to 1
-;   e.g. ("robz_crash_hit" args 10 20 40 40 0.15)
-(define "robz_crash_hit"
-	{if effector_velocity %0
-		{component destroy}
-		{if volume "body"
-			{set "crush" 1}
-			{call "explosion"}
+
+; ------------------------------------------------------------------------------------------------------------
+; SHARED ACTIONS
+; ------------------------------------------------------------------------------------------------------------
+
+; robz_crash_wreck: the quiet death (2026-12-04 owner: "Things like a gun should get wrecked if its in the way").
+;   Crew thrown first, then the energy overload death of vehicle.inc (break_all, crush sound, wreck model): no
+;   explosion, no blastwave, no cook-off. Tag energy_overload stops the car death smoke (car.inc cut_parts);
+;   flag crush stops the gun death smoke and torn parts (cannon.inc cut_parts). able exploded blocks a later
+;   explosion call. Precedent: tank.inc armored_car blast_hit energy overload.
+;   args 0 die - chance for each thrown man to die, 0 to 1
+(define "robz_crash_wreck"
+	{if not tagged "destroyed"
+		{crew_throw_off up 1.5 0.5 dir 2 1 forward 2 1 turn 0 30 rnd_die %0}
+		{tags add "energy_overload"}
+		{set "crush" 1}
+		{able "exploded" 1}
+		{call "destroy_energy_overload"}
+		{if not tagged "destroyed"
+			{con "ROBZ-ALERT robz_crash_wreck_failed: the quiet wreck ran but the entity is not tagged destroyed, robz_crash.inc robz_crash_wreck"}
 		}
-		else min_speed %2
-		{component break}
-		else min_speed %1
-		{if component "wheel"
-			{component break}
-			else component "track"
-			{component break}
-		}
-	}
-	{if min_speed %3
-		{crew_throw_off up 1.5 0.5 dir 2 1 forward 2 1 turn 0 30 rnd_die %4}
 	}
 )
 
-; robz_crash_chain: picks the row by the striker class, first match wins.
-;   rail armored heavy medium light truck car moto other wall - one row each, five figures as robz_crash_hit
+; robz_crash_stall: both tanks stall for 3 s after a hard tank against tank hit. Restart as tank.inc crew
+;   shock (same checks: mover works, no engine brake, engine on, no wheel torn); not while that shock holds.
+(define "robz_crash_stall"
+	{if not tagged "robz_crash_stall"
+		{if work "mover"
+			{tags add "robz_crash_stall"}
+			{chassis_work 0}
+			{delay 3
+				{tags remove "robz_crash_stall"}
+				{if not tagged "stopped"
+					{if work "mover"
+						{if not tagged "engine_brake"
+							{if "engine_on"
+								{if not "wheel_teared"
+									{chassis_work 1}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+)
+
+; robz_crash_push: a tank shoves an armoured car aside, once a second while touching. impulse uses the synced
+;   shared random, safe in multiplayer; the push follows the contact direction [I]. Precedent: tank.inc
+;   armored_car blast_hit {impulse up 0.1 0.1 dir 1 0.2}.
+(define "robz_crash_push"
+	{if not tagged "robz_crash_pushed"
+		{tags add "robz_crash_pushed"}
+		{delay 1 {tags remove "robz_crash_pushed"}}
+		{impulse up 0.1 0.1 dir 1 0.2}
+	}
+)
+
+; robz_crash_box: an ammunition box crushed by a truck or heavier: the crate wreck of cannon.inc end, quiet
+;   (flag crush: no blastwave in vehicle.inc explosion_sound, no smoke in cannon.inc cut_parts).
+(define "robz_crash_box"
+	{set "crush" 1}
+	{call "end"}
+)
+
+
+; ------------------------------------------------------------------------------------------------------------
+; VEHICLES
+; ------------------------------------------------------------------------------------------------------------
+
+; robz_crash_hit: one row of a vehicle table, run on the struck vehicle. First damage step that matches wins.
+;   args 0 crush  - striker above this km/h toward this vehicle: touched part destroyed, body touch wrecks
+;        1 wreck  - closing above this km/h: the vehicle is wrecked (robz_crash_wreck)
+;        2 dis    - striker above this km/h toward this vehicle: all wheels and the touched part break
+;        3 all    - closing above this km/h: any touched part breaks
+;        4 light  - closing above this km/h: a touched wheel or track breaks, at chance 5
+;        5 chance - chance for 4, 0 to 1, rolled once per 2 s of touching
+;        6 front  - closing above this km/h: a touched wheel breaks; else a hit on the front half rolls the
+;                   engine at chance 0.3 (on a contact hit_side tells only front half from back half, no side,
+;                   eIA_If.cpp:922-940, limits INT-07)
+;        7 crew   - closing above this km/h: the crew is thrown off
+;        8 die    - chance for each thrown man to die, 0 to 1
+;        9 stall  - closing above this km/h: the engine stalls for 3 s (robz_crash_stall)
+;       10 push   - striker above this km/h toward this vehicle: pushed aside (robz_crash_push)
+;   999 = never. e.g. ("robz_crash_hit" args 5 40 999 20 999 1 999 40 0.15 999 999)
+(define "robz_crash_hit"
+	{if min_speed %7
+		{crew_throw_off up 1.5 0.5 dir 2 1 forward 2 1 turn 0 30 rnd_die %8}
+	}
+	{if effector_velocity %0
+		{component destroy}
+		{if volume "body"
+			("robz_crash_wreck" args %8)
+		}
+		else min_speed %1
+		("robz_crash_wreck" args %8)
+		else effector_velocity %2
+		{component break}
+		{components "wheel" break}
+		else min_speed %3
+		{component break}
+		else min_speed %4
+		{if not tagged "robz_crash_rolled"
+			{tags add "robz_crash_rolled"}
+			{delay 2 {tags remove "robz_crash_rolled"}}
+			{if rand %5
+				{if component "wheel"
+					{component break}
+					else component "track"
+					{component break}
+				}
+			}
+		}
+		else min_speed %6
+		{if component "wheel"
+			{component break}
+			else hit_side front
+			{if not tagged "robz_crash_rolled"
+				{tags add "robz_crash_rolled"}
+				{delay 2 {tags remove "robz_crash_rolled"}}
+				{if rand 0.3
+					{components "engine" break}
+				}
+			}
+		}
+	}
+	{if min_speed %9
+		("robz_crash_stall")
+	}
+	{if effector_velocity %10
+		("robz_crash_push")
+	}
+)
+
+; robz_crash_chain: picks the vehicle row by the striker class, first match wins.
+;   rows: rail armored heavy medium light g0 g1 g2 g3 g4 fixed truck car moto other wall, eleven figures each
+;   as robz_crash_hit. Tank rows come before the gun rows: the tracked guns 203b4, 280br5 and karlthor carry
+;   tank props and strike as tanks. An ammunition box striker does nothing.
 (define "robz_crash_chain"
 	{if not impregnable
 		{if not tagged "robz_crash_grace"
-			{if effector "railway"
-				("robz_crash_hit" args %rail)
-				else effector "armored_car"
-				{if effector "light tank"
-					{con "ROBZ-ALERT robz_crash_armored_with_class: striker has armored_car and light tank, treated as armoured car, robz_crash.inc robz_crash_chain"}
-					else effector "medium tank"
-					{con "ROBZ-ALERT robz_crash_armored_with_class: striker has armored_car and medium tank, treated as armoured car, robz_crash.inc robz_crash_chain"}
+			{if not tagged "destroyed"
+				{if effector "railway"
+					("robz_crash_hit" args %rail)
+					else effector "armored_car"
+					{if effector "light tank"
+						{con "ROBZ-ALERT robz_crash_armored_with_class: striker has armored_car and light tank, treated as armoured car, robz_crash.inc robz_crash_chain"}
+						else effector "medium tank"
+						{con "ROBZ-ALERT robz_crash_armored_with_class: striker has armored_car and medium tank, treated as armoured car, robz_crash.inc robz_crash_chain"}
+						else effector "heavy tank"
+						{con "ROBZ-ALERT robz_crash_armored_with_class: striker has armored_car and heavy tank, treated as armoured car, robz_crash.inc robz_crash_chain"}
+					}
+					("robz_crash_hit" args %armored)
 					else effector "heavy tank"
-					{con "ROBZ-ALERT robz_crash_armored_with_class: striker has armored_car and heavy tank, treated as armoured car, robz_crash.inc robz_crash_chain"}
-				}
-				("robz_crash_hit" args %armored)
-				else effector "heavy tank"
-				("robz_crash_hit" args %heavy)
-				else effector "medium tank"
-				("robz_crash_hit" args %medium)
-				else effector "light tank"
-				("robz_crash_hit" args %light)
-				else effector "tank"
-				{con "ROBZ-ALERT robz_crash_tank_unclassed: striker has tank but no light, medium or heavy, treated as light tank, robz_crash.inc robz_crash_chain"}
-				("robz_crash_hit" args %light)
-				else effector "truck"
-				("robz_crash_hit" args %truck)
-				else effector "car"
-				("robz_crash_hit" args %car)
-				else effector "moto"
-				("robz_crash_hit" args %moto)
-				else effector "airborne"
-				; a plane: vehicle.inc block vehicle, contact_airborne, as before
-				else effector "vehicle"
-				{if not effector "cannon"
+					("robz_crash_hit" args %heavy)
+					else effector "medium tank"
+					("robz_crash_hit" args %medium)
+					else effector "light tank"
+					("robz_crash_hit" args %light)
+					else effector "tank"
+					{con "ROBZ-ALERT robz_crash_tank_unclassed: striker has tank but no light, medium or heavy, treated as light tank, robz_crash.inc robz_crash_chain"}
+					("robz_crash_hit" args %light)
+					else effector "ammo_box"
+					; an ammunition box: nothing
+					else effector "robz_gun_g0"
+					("robz_crash_hit" args %g0)
+					else effector "robz_gun_g1"
+					("robz_crash_hit" args %g1)
+					else effector "robz_gun_g2"
+					("robz_crash_hit" args %g2)
+					else effector "robz_gun_g3"
+					("robz_crash_hit" args %g3)
+					else effector "robz_gun_g4"
+					("robz_crash_hit" args %g4)
+					else effector "robz_gun_fixed"
+					("robz_crash_hit" args %fixed)
+					else effector "cannon"
+					{con "ROBZ-ALERT robz_crash_gun_striker_unclassed: striker has cannon but no robz_gun class word, treated as g0, robz_crash.inc robz_crash_chain"}
+					("robz_crash_hit" args %g0)
+					else effector "truck"
+					("robz_crash_hit" args %truck)
+					else effector "car"
+					("robz_crash_hit" args %car)
+					else effector "moto"
+					("robz_crash_hit" args %moto)
+					else effector "airborne"
+					; a plane: vehicle.inc block vehicle, contact_airborne, as before
+					else effector "vehicle"
 					{if not effector "marine"
 						{con "ROBZ-ALERT robz_crash_vehicle_unclassed: striker is a vehicle of no crash class, row other used, robz_crash.inc robz_crash_chain"}
 					}
-				}
-				("robz_crash_hit" args %other)
-				else effector "construction"
-				{if not effector "small"
-					{if effector "concrete"
-						("robz_crash_hit" args %wall)
-						else effector "steel"
-						("robz_crash_hit" args %wall)
+					("robz_crash_hit" args %other)
+					else effector "construction"
+					{if not effector "small"
+						{if effector "concrete"
+							("robz_crash_hit" args %wall)
+							else effector "steel"
+							("robz_crash_hit" args %wall)
+						}
 					}
 				}
 			}
@@ -126,71 +273,98 @@
 )
 
 ; ------------------------------------------------------------------------------------------------------------
-; THE TABLES: one per struck class. Columns: crush, light, all, crew, die (see robz_crash_hit).
-; 10 = crush speed [E], 20 = medium, 40 = high [E], 999 = never.
+; VEHICLE TABLES: one per struck class. 999 = never. Columns as robz_crash_hit:
+;   crush wreck dis all light chance front crew die stall push
+; Gun rows: g0 nothing; g1 as the car row, g2 as the truck row, g3 as the light tank row, g4 and fixed as the
+; wall row (2026-12-04 owner: "145.1 all 4"), with closing speeds only (a gun does not drive into anything);
+; a tank over a truck or a g2 or heavier gun: touched track at 0.15 from 20.
 ; ------------------------------------------------------------------------------------------------------------
 
-; struck: motorcycle (moto.inc). Bike against bike breaks nothing (owner, same day). Any touched part from 20.
+; struck: motorcycle (moto.inc). Bike against bike breaks nothing. Rider thrown above 40, dies at 0.15.
 (define "robz_crash_moto"
 	("robz_crash_chain"
-		rail(10   20   20   40   0.25)
-		armored(10   20   20   40   0.25)
-		heavy(10   20   20   40   0.25)
-		medium(10   20   20   40   0.25)
-		light(10   20   20   40   0.25)
-		truck(999  20   20   40   0.25)
-		car(999  20   20   40   0.25)
-		moto(999  999  999  40   0.25)
-		other(999  40   40   40   0.25)
-		wall(999  20   20   40   0.25)
+		rail(    10   999  999  20   999  1     999  40   0.15  999  999)
+		armored( 10   999  999  20   999  1     999  40   0.15  999  999)
+		heavy(   5    999  999  20   999  1     999  40   0.15  999  999)
+		medium(  5    999  999  20   999  1     999  40   0.15  999  999)
+		light(   5    999  999  20   999  1     999  40   0.15  999  999)
+		g0(      999  999  999  999  999  1     999  999  0     999  999)
+		g1(      999  999  999  20   999  1     999  40   0.15  999  999)
+		g2(      999  999  999  20   999  1     999  40   0.15  999  999)
+		g3(      999  999  999  20   999  1     999  40   0.15  999  999)
+		g4(      999  999  999  20   999  1     999  40   0.15  999  999)
+		fixed(   999  999  999  20   999  1     999  40   0.15  999  999)
+		truck(   999  999  999  20   999  1     999  40   0.15  999  999)
+		car(     999  999  999  20   999  1     999  40   0.15  999  999)
+		moto(    999  999  999  999  999  1     999  40   0.15  999  999)
+		other(   999  999  999  40   999  1     999  40   0.15  999  999)
+		wall(    999  999  999  20   999  1     999  40   0.15  999  999)
 	)
 )
 
-; struck: open car below 1500 kg (jeep, kubelwagen, schwimmwagen): crew may be thrown above 40.
+; struck: open car below 1500 kg (jeep, kubelwagen, schwimmwagen): crew thrown above 40, dies at 0.15.
 (define "robz_crash_car_open"
 	("robz_crash_chain"
-		rail(10   20   40   40   0.15)
-		armored(999  20   40   40   0.15)
-		heavy(10   20   40   40   0.15)
-		medium(10   20   40   40   0.15)
-		light(10   20   40   40   0.15)
-		truck(999  20   40   40   0.15)
-		car(999  20   40   40   0.15)
-		moto(999  40   999  999  0)
-		other(999  40   999  999  0)
-		wall(999  20   40   40   0.15)
+		rail(    10   40   999  20   999  1     999  40   0.15  999  999)
+		armored( 999  40   999  20   999  1     10   40   0.15  999  999)
+		heavy(   5    40   999  20   999  1     999  40   0.15  999  999)
+		medium(  5    40   999  20   999  1     999  40   0.15  999  999)
+		light(   5    40   999  20   999  1     999  40   0.15  999  999)
+		g0(      999  999  999  999  999  1     999  999  0     999  999)
+		g1(      999  40   999  20   999  1     10   40   0.15  999  999)
+		g2(      999  40   999  20   999  1     10   40   0.15  999  999)
+		g3(      999  40   999  20   999  1     999  40   0.15  999  999)
+		g4(      999  40   999  20   999  1     999  40   0.15  999  999)
+		fixed(   999  40   999  20   999  1     999  40   0.15  999  999)
+		truck(   999  40   999  20   999  1     10   40   0.15  999  999)
+		car(     999  40   999  20   999  1     10   40   0.15  999  999)
+		moto(    999  999  999  999  40   1     999  999  0     999  999)
+		other(   999  999  999  999  40   1     999  999  0     999  999)
+		wall(    999  40   999  20   999  1     999  40   0.15  999  999)
 	)
 )
 
-; struck: closed car 1500 to 2500 kg: as the open car, crew stays inside.
+; struck: closed car 1500 to 2500 kg: as the open car, crew dies at 0.05.
 (define "robz_crash_car_closed"
 	("robz_crash_chain"
-		rail(10   20   40   999  0)
-		armored(999  20   40   999  0)
-		heavy(10   20   40   999  0)
-		medium(10   20   40   999  0)
-		light(10   20   40   999  0)
-		truck(999  20   40   999  0)
-		car(999  20   40   999  0)
-		moto(999  40   999  999  0)
-		other(999  40   999  999  0)
-		wall(999  20   40   999  0)
+		rail(    10   40   999  20   999  1     999  40   0.05  999  999)
+		armored( 999  40   999  20   999  1     10   40   0.05  999  999)
+		heavy(   5    40   999  20   999  1     999  40   0.05  999  999)
+		medium(  5    40   999  20   999  1     999  40   0.05  999  999)
+		light(   5    40   999  20   999  1     999  40   0.05  999  999)
+		g0(      999  999  999  999  999  1     999  999  0     999  999)
+		g1(      999  40   999  20   999  1     10   40   0.05  999  999)
+		g2(      999  40   999  20   999  1     10   40   0.05  999  999)
+		g3(      999  40   999  20   999  1     999  40   0.05  999  999)
+		g4(      999  40   999  20   999  1     999  40   0.05  999  999)
+		fixed(   999  40   999  20   999  1     999  40   0.05  999  999)
+		truck(   999  40   999  20   999  1     10   40   0.05  999  999)
+		car(     999  40   999  20   999  1     10   40   0.05  999  999)
+		moto(    999  999  999  999  40   1     999  999  0     999  999)
+		other(   999  999  999  999  40   1     999  999  0     999  999)
+		wall(    999  40   999  20   999  1     999  40   0.05  999  999)
 	)
 )
 
-; struck: truck from 2500 kg. A car is one class lighter: wheels only, from 40.
+; struck: truck from 2500 kg. A light tank disables it (wheels and touched part), heavier tanks crush it.
 (define "robz_crash_truck"
 	("robz_crash_chain"
-		rail(10   20   40   999  0)
-		armored(999  20   40   999  0)
-		heavy(10   20   40   999  0)
-		medium(10   20   40   999  0)
-		light(10   20   40   999  0)
-		truck(999  20   40   999  0)
-		car(999  40   999  999  0)
-		moto(999  999  999  999  0)
-		other(999  999  999  999  0)
-		wall(999  20   40   999  0)
+		rail(    10   40   999  20   999  1     999  40   0.05  999  999)
+		armored( 999  40   999  20   999  1     10   40   0.05  999  999)
+		heavy(   5    40   999  20   999  1     999  40   0.05  999  999)
+		medium(  5    40   999  20   999  1     999  40   0.05  999  999)
+		light(   999  40   5    20   999  1     999  40   0.05  999  999)
+		g0(      999  999  999  999  999  1     999  999  0     999  999)
+		g1(      999  999  999  999  40   1     999  999  0     999  999)
+		g2(      999  40   999  20   999  1     10   40   0.05  999  999)
+		g3(      999  40   999  20   999  1     999  40   0.05  999  999)
+		g4(      999  40   999  20   999  1     999  40   0.05  999  999)
+		fixed(   999  40   999  20   999  1     999  40   0.05  999  999)
+		truck(   999  40   999  20   999  1     10   40   0.05  999  999)
+		car(     999  999  999  999  40   1     999  999  0     999  999)
+		moto(    999  999  999  999  999  1     999  999  0     999  999)
+		other(   999  999  999  999  999  1     999  999  0     999  999)
+		wall(    999  40   999  20   999  1     999  40   0.05  999  999)
 	)
 )
 
@@ -208,82 +382,307 @@
 	}
 )
 
-; struck: armoured car or halftrack (tank.inc block armored_car). Not crushed by tanks, as before.
+; struck: armoured car or halftrack (tank.inc block armored_car). Never crushed by a tank: a heavy or medium
+;   tank breaks the wheels and touched part from 5 and pushes it aside; a light tank breaks parts from 20.
 (define "robz_crash_armored"
 	("robz_crash_chain"
-		rail(10   20   40   999  0)
-		armored(999  20   40   999  0)
-		heavy(999  20   40   999  0)
-		medium(999  20   40   999  0)
-		light(999  20   40   999  0)
-		truck(999  40   999  999  0)
-		car(999  999  999  999  0)
-		moto(999  999  999  999  0)
-		other(999  999  999  999  0)
-		wall(999  40   999  999  0)
+		rail(    10   999  999  40   20   1     999  999  0     999  999)
+		armored( 999  999  999  20   999  1     10   999  0     999  999)
+		heavy(   999  999  5    999  999  1     999  999  0     999  5)
+		medium(  999  999  5    999  999  1     999  999  0     999  5)
+		light(   999  999  999  20   999  1     999  999  0     999  5)
+		g0(      999  999  999  999  999  1     999  999  0     999  999)
+		g1(      999  999  999  999  999  1     999  999  0     999  999)
+		g2(      999  999  999  999  40   1     999  999  0     999  999)
+		g3(      999  999  999  20   999  1     999  999  0     999  999)
+		g4(      999  999  999  999  40   1     999  999  0     999  999)
+		fixed(   999  999  999  999  40   1     999  999  0     999  999)
+		truck(   999  999  999  999  40   1     999  999  0     999  999)
+		car(     999  999  999  999  999  1     999  999  0     999  999)
+		moto(    999  999  999  999  999  1     999  999  0     999  999)
+		other(   999  999  999  999  999  1     999  999  0     999  999)
+		wall(    999  999  999  999  40   1     999  999  0     999  999)
 	)
 )
 
-; struck: light tank. Tanks: a touched track only, from 40; a train breaks tracks from 20, any part from 40.
+; struck: light tank. Any tank from 20: touched track; above 40 both stall; a heavy tank: any touched part.
 (define "robz_crash_light"
 	("robz_crash_chain"
-		rail(999  20   40   999  0)
-		armored(999  40   999  999  0)
-		heavy(999  40   999  999  0)
-		medium(999  40   999  999  0)
-		light(999  40   999  999  0)
-		truck(999  999  999  999  0)
-		car(999  999  999  999  0)
-		moto(999  999  999  999  0)
-		other(999  999  999  999  0)
-		wall(999  40   999  999  0)
+		rail(    999  999  999  40   20   1     999  999  0     999  999)
+		armored( 999  999  999  999  40   1     999  999  0     999  999)
+		heavy(   999  999  999  20   999  1     999  999  0     40   999)
+		medium(  999  999  999  999  20   1     999  999  0     40   999)
+		light(   999  999  999  999  20   1     999  999  0     40   999)
+		g0(      999  999  999  999  999  1     999  999  0     999  999)
+		g1(      999  999  999  999  999  1     999  999  0     999  999)
+		g2(      999  999  999  999  20   0.15  999  999  0     999  999)
+		g3(      999  999  999  999  20   0.15  999  999  0     999  999)
+		g4(      999  999  999  999  20   0.15  999  999  0     999  999)
+		fixed(   999  999  999  999  20   0.15  999  999  0     999  999)
+		truck(   999  999  999  999  20   0.15  999  999  0     999  999)
+		car(     999  999  999  999  999  1     999  999  0     999  999)
+		moto(    999  999  999  999  999  1     999  999  0     999  999)
+		other(   999  999  999  999  999  1     999  999  0     999  999)
+		wall(    999  999  999  999  40   1     999  999  0     999  999)
 	)
 )
 
 ; struck: medium tank.
 (define "robz_crash_medium"
 	("robz_crash_chain"
-		rail(999  20   40   999  0)
-		armored(999  999  999  999  0)
-		heavy(999  40   999  999  0)
-		medium(999  40   999  999  0)
-		light(999  40   999  999  0)
-		truck(999  999  999  999  0)
-		car(999  999  999  999  0)
-		moto(999  999  999  999  0)
-		other(999  999  999  999  0)
-		wall(999  40   999  999  0)
+		rail(    999  999  999  40   20   1     999  999  0     999  999)
+		armored( 999  999  999  999  999  1     999  999  0     999  999)
+		heavy(   999  999  999  999  20   1     999  999  0     40   999)
+		medium(  999  999  999  999  20   1     999  999  0     40   999)
+		light(   999  999  999  999  20   1     999  999  0     40   999)
+		g0(      999  999  999  999  999  1     999  999  0     999  999)
+		g1(      999  999  999  999  999  1     999  999  0     999  999)
+		g2(      999  999  999  999  20   0.15  999  999  0     999  999)
+		g3(      999  999  999  999  20   0.15  999  999  0     999  999)
+		g4(      999  999  999  999  20   0.15  999  999  0     999  999)
+		fixed(   999  999  999  999  20   0.15  999  999  0     999  999)
+		truck(   999  999  999  999  20   0.15  999  999  0     999  999)
+		car(     999  999  999  999  999  1     999  999  0     999  999)
+		moto(    999  999  999  999  999  1     999  999  0     999  999)
+		other(   999  999  999  999  999  1     999  999  0     999  999)
+		wall(    999  999  999  999  40   1     999  999  0     999  999)
 	)
 )
 
 ; struck: heavy tank.
 (define "robz_crash_heavy"
 	("robz_crash_chain"
-		rail(999  20   40   999  0)
-		armored(999  999  999  999  0)
-		heavy(999  40   999  999  0)
-		medium(999  40   999  999  0)
-		light(999  999  999  999  0)
-		truck(999  999  999  999  0)
-		car(999  999  999  999  0)
-		moto(999  999  999  999  0)
-		other(999  999  999  999  0)
-		wall(999  40   999  999  0)
+		rail(    999  999  999  40   20   1     999  999  0     999  999)
+		armored( 999  999  999  999  999  1     999  999  0     999  999)
+		heavy(   999  999  999  999  20   1     999  999  0     40   999)
+		medium(  999  999  999  999  20   1     999  999  0     40   999)
+		light(   999  999  999  999  20   1     999  999  0     40   999)
+		g0(      999  999  999  999  999  1     999  999  0     999  999)
+		g1(      999  999  999  999  999  1     999  999  0     999  999)
+		g2(      999  999  999  999  20   0.15  999  999  0     999  999)
+		g3(      999  999  999  999  20   0.15  999  999  0     999  999)
+		g4(      999  999  999  999  20   0.15  999  999  0     999  999)
+		fixed(   999  999  999  999  20   0.15  999  999  0     999  999)
+		truck(   999  999  999  999  20   0.15  999  999  0     999  999)
+		car(     999  999  999  999  999  1     999  999  0     999  999)
+		moto(    999  999  999  999  999  1     999  999  0     999  999)
+		other(   999  999  999  999  999  1     999  999  0     999  999)
+		wall(    999  999  999  999  40   1     999  999  0     999  999)
 	)
 )
 
 ; struck: railway car (railway.inc cistern): nothing breaks on a train in a crash.
 (define "robz_crash_train"
 	("robz_crash_chain"
-		rail(999  999  999  999  0)
-		armored(999  999  999  999  0)
-		heavy(999  999  999  999  0)
-		medium(999  999  999  999  0)
-		light(999  999  999  999  0)
-		truck(999  999  999  999  0)
-		car(999  999  999  999  0)
-		moto(999  999  999  999  0)
-		other(999  999  999  999  0)
-		wall(999  999  999  999  0)
+		rail(    999  999  999  999  999  1     999  999  0     999  999)
+		armored( 999  999  999  999  999  1     999  999  0     999  999)
+		heavy(   999  999  999  999  999  1     999  999  0     999  999)
+		medium(  999  999  999  999  999  1     999  999  0     999  999)
+		light(   999  999  999  999  999  1     999  999  0     999  999)
+		g0(      999  999  999  999  999  1     999  999  0     999  999)
+		g1(      999  999  999  999  999  1     999  999  0     999  999)
+		g2(      999  999  999  999  999  1     999  999  0     999  999)
+		g3(      999  999  999  999  999  1     999  999  0     999  999)
+		g4(      999  999  999  999  999  1     999  999  0     999  999)
+		fixed(   999  999  999  999  999  1     999  999  0     999  999)
+		truck(   999  999  999  999  999  1     999  999  0     999  999)
+		car(     999  999  999  999  999  1     999  999  0     999  999)
+		moto(    999  999  999  999  999  1     999  999  0     999  999)
+		other(   999  999  999  999  999  1     999  999  0     999  999)
+		wall(    999  999  999  999  999  1     999  999  0     999  999)
+	)
+)
+
+
+; ------------------------------------------------------------------------------------------------------------
+; GUNS (2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules")
+; ------------------------------------------------------------------------------------------------------------
+
+; robz_gun_spawn: run by each gun class block of cannon.inc on spawn. Marks the gun as classed (read by the
+;   robz_gun_unclassed alert), flags a second class word, and gives the gun the 10 s crash grace when no
+;   vehicle.inc spawn gave it (the spawn overloads of cannon.inc blocks mortar, cannon flak, small cannon).
+(define "robz_gun_spawn"
+	{if tagged "robz_gun_class_now"
+		{con "ROBZ-ALERT robz_gun_two_classes: a gun def carries two robz_gun class words, both rules run, fix the def, robz_crash.inc robz_gun_spawn"}
+	}
+	{tags add "robz_gun_class_now"}
+	{delay 1 {tags remove "robz_gun_class_now"}}
+	{tags add "robz_gun_classed"}
+	{if not tagged "robz_crash_grace"
+		{tags add "robz_crash_grace"}
+		{delay 10 {tags remove "robz_crash_grace"}}
+	}
+)
+
+; robz_gun_unclassed_check: run by cannon.inc blocks cannon and cannon_small on contact. A gun with no class
+;   word gets no gun crash rule at all: said once per gun. Ammunition boxes carry the cannon prop and are
+;   skipped (tag robz_ammo_box, cannon.inc block ammo_box on spawn).
+(define "robz_gun_unclassed_check"
+	{if not tagged "robz_gun_classed"
+		{if not tagged "robz_ammo_box"
+			{if not tagged "robz_gun_unclassed_said"
+				{tags add "robz_gun_unclassed_said"}
+				{con "ROBZ-ALERT robz_gun_unclassed: a gun with the cannon prop has no robz_gun class word, no gun crash rule runs, add one to its def, robz_crash.inc robz_gun_unclassed_check"}
+			}
+		}
+	}
+)
+
+; robz_crash_gun_hit: one row of a gun table, run on the struck gun. First damage step that matches wins.
+;   args 0 wreck - striker above this km/h toward the gun: the gun is wrecked, crew thrown unharmed
+;        1 dis   - striker above this km/h toward the gun: crew thrown unharmed, wheels and touched part break
+;        2 all   - closing above this km/h: any touched part breaks
+;        3 wheel - closing above this km/h: a touched wheel breaks
+;   999 = never. e.g. ("robz_crash_gun_hit" args 5 999 999 999)
+(define "robz_crash_gun_hit"
+	{if effector_velocity %0
+		("robz_crash_wreck" args 0)
+		else effector_velocity %1
+		{crew_throw_off up 1.5 0.5 dir 2 1 forward 2 1 turn 0 30}
+		{component break}
+		{components "wheel" break}
+		else min_speed %2
+		{component break}
+		else min_speed %3
+		{if component "wheel"
+			{component break}
+		}
+	}
+)
+
+; robz_crash_gun_pick: picks the gun row by the striker class, first match wins.
+;   rows: rail heavy medium light armored truck car, four figures each as robz_crash_gun_hit.
+;   Bikes, guns, ammunition boxes and planes do nothing to a gun.
+(define "robz_crash_gun_pick"
+	{if effector "railway"
+		("robz_crash_gun_hit" args %rail)
+		else effector "armored_car"
+		("robz_crash_gun_hit" args %armored)
+		else effector "heavy tank"
+		("robz_crash_gun_hit" args %heavy)
+		else effector "medium tank"
+		("robz_crash_gun_hit" args %medium)
+		else effector "light tank"
+		("robz_crash_gun_hit" args %light)
+		else effector "tank"
+		{con "ROBZ-ALERT robz_crash_tank_unclassed: striker has tank but no light, medium or heavy, treated as light tank, robz_crash.inc robz_crash_gun_pick"}
+		("robz_crash_gun_hit" args %light)
+		else effector "cannon"
+		; a gun or an ammunition box: nothing
+		else effector "truck"
+		("robz_crash_gun_hit" args %truck)
+		else effector "car"
+		("robz_crash_gun_hit" args %car)
+		else effector "moto"
+		; a bike: nothing
+		else effector "airborne"
+		; a plane: as before
+		else effector "vehicle"
+		{if not effector "marine"
+			{con "ROBZ-ALERT robz_crash_vehicle_unclassed: striker is a vehicle of no crash class, nothing done to the gun, robz_crash.inc robz_crash_gun_pick"}
+		}
+	}
+)
+
+; robz_crash_gun_chain: guards, then the pick. A linked (limbered) gun takes nothing below 20 closing.
+(define "robz_crash_gun_chain"
+	{if not impregnable
+		{if not tagged "robz_crash_grace"
+			{if not tagged "destroyed"
+				{if linked
+					{if min_speed 20
+						("robz_crash_gun_pick" rail(%rail) armored(%armored) heavy(%heavy) medium(%medium) light(%light) truck(%truck) car(%car))
+					}
+					else
+					("robz_crash_gun_pick" rail(%rail) armored(%armored) heavy(%heavy) medium(%medium) light(%light) truck(%truck) car(%car))
+				}
+			}
+		}
+	}
+)
+
+; ------------------------------------------------------------------------------------------------------------
+; GUN TABLES: one per gun class. 999 = never. Columns as robz_crash_gun_hit: wreck dis all wheel
+;   heavy tank wrecks g0 to g3, disables g4; medium wrecks g0 to g2, disables g3, blocked by g4; light wrecks
+;   g0 and g1, disables g2, blocked by g3 and g4. Blocked: nothing below 20 closing, from 20 a touched part.
+;   Armoured car, halftrack, truck: g0 crushed from 5, g1 wheel above 20 and any part above 40, g2 wheel
+;   above 40. Car: g0 any part above 20, g1 wheel above 40. Train: wrecks every gun from 5.
+; ------------------------------------------------------------------------------------------------------------
+
+; struck: gun under 150 kg (tripods, mortars to 81 mm)
+(define "robz_crash_gun_g0"
+	("robz_crash_gun_chain"
+		rail(    5    999  999  999)
+		heavy(   5    999  999  999)
+		medium(  5    999  999  999)
+		light(   5    999  999  999)
+		armored( 5    999  999  999)
+		truck(   5    999  999  999)
+		car(     999  999  20   999)
+	)
+)
+
+; struck: gun 150 to 600 kg
+(define "robz_crash_gun_g1"
+	("robz_crash_gun_chain"
+		rail(    5    999  999  999)
+		heavy(   5    999  999  999)
+		medium(  5    999  999  999)
+		light(   5    999  999  999)
+		armored( 999  999  40   20)
+		truck(   999  999  40   20)
+		car(     999  999  999  40)
+	)
+)
+
+; struck: gun 0.6 to 2 t
+(define "robz_crash_gun_g2"
+	("robz_crash_gun_chain"
+		rail(    5    999  999  999)
+		heavy(   5    999  999  999)
+		medium(  5    999  999  999)
+		light(   999  5    999  999)
+		armored( 999  999  999  40)
+		truck(   999  999  999  40)
+		car(     999  999  999  999)
+	)
+)
+
+; struck: gun 2 to 8 t
+(define "robz_crash_gun_g3"
+	("robz_crash_gun_chain"
+		rail(    5    999  999  999)
+		heavy(   5    999  999  999)
+		medium(  999  5    999  999)
+		light(   999  999  20   999)
+		armored( 999  999  999  999)
+		truck(   999  999  999  999)
+		car(     999  999  999  999)
+	)
+)
+
+; struck: gun over 8 t
+(define "robz_crash_gun_g4"
+	("robz_crash_gun_chain"
+		rail(    5    999  999  999)
+		heavy(   999  5    999  999)
+		medium(  999  999  20   999)
+		light(   999  999  20   999)
+		armored( 999  999  999  999)
+		truck(   999  999  999  999)
+		car(     999  999  999  999)
+	)
+)
+
+; struck: emplaced gun or fixed stand: as g4 [E]
+(define "robz_crash_gun_fixed"
+	("robz_crash_gun_chain"
+		rail(    5    999  999  999)
+		heavy(   999  5    999  999)
+		medium(  999  999  20   999)
+		light(   999  999  20   999)
+		armored( 999  999  999  999)
+		truck(   999  999  999  999)
+		car(     999  999  999  999)
 	)
 )

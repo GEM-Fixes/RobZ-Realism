@@ -1,6 +1,7 @@
 {game_entity
 	(include "/properties/cannon.ext")
 	{props "vehicle" "cannon" "cannon_small" "flak" "turret_rotator" "vision_cannon_low" "medium_weapons" "switch_mgun"}
+	{props "robz_gun_g2"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g2 (0.6 to 2 t): M45 quadmount (Maxson), 1087 kg [H1], rules in robz_crash.inc
 	{collider "cannon_small"}
 	{targetSelector "cannon_bullet"}
 

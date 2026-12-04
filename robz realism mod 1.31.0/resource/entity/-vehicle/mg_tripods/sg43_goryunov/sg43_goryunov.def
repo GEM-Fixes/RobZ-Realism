@@ -19,6 +19,7 @@
 	; 2026-12-03 owner: "get all the entities done": gun body mgun2 read 0 (its name misses the gun area), now 7 = the gun figure every other gun here keeps (owner 86.2 "barrels kept"); no Gates of Hell figure; owner to confirm
 
 	{props "cannon" "vision_cannon_minimum" "cannon_small" "mgun_tripod"}
+	{props "robz_gun_g0"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g0 (under 150 kg): machine gun on tripod or wheeled mount, 60 kg [H1r], rules in robz_crash.inc
 	{collider "cannon_small"}
 
 	{Weaponry

@@ -489,3 +489,11 @@ The alert robz_moto_contact_class (section above) was removed with the old bike 
 | robz_tree_big_tank_unclassed   | flora.inc, tree big                       | a tank with none of the props      |
 |                                |                                           | light, medium, heavy touched a     |
 |                                |                                           | thick tree; it falls as before     |
+| robz_gun_two_classes           | robz_crash.inc, robz_gun_spawn            | a gun def carries two robz_gun     |
+|                                |                                           | class words; both rules run        |
+| robz_gun_unclassed             | robz_crash.inc, robz_gun_unclassed_check  | a gun with the cannon prop has no  |
+|                                |                                           | class word; no gun crash rule runs |
+| robz_crash_gun_striker_unclassed | robz_crash.inc, robz_crash_chain        | striker is a gun with no class     |
+|                                |                                           | word; treated as g0                |
+| robz_crash_wreck_failed        | robz_crash.inc, robz_crash_wreck          | the quiet wreck ran but the entity |
+|                                |                                           | is not tagged destroyed            |

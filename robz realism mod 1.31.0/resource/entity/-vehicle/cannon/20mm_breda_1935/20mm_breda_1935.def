@@ -1,6 +1,7 @@
 {entity
 	(include "/properties/cannon.ext")
 	{props "vehicle" "cannon" "cannon_small" "flak" "barrel1" "wheeled" "with_gun" "vision_cannon_low" "round_sandbag2" "muzzle_zenite" "turret" "turret_rotator"}
+	{props "robz_gun_g1"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g1 (150 to 600 kg): Breda 20/65 mod 35, 307 kg [H1r], rules in robz_crash.inc
 	{collider "cannon_small"}
 	;{targetSelector "cannon_aa"}
 

@@ -2,6 +2,7 @@
 {game_entity
 	(include "/properties/cannon.ext")
 	{props "vehicle" "cannon" "wheeled" "round_sandbag2" "vision_cannon_maximum" "muzzle_large" "gun_mode_change_art"}
+	{props "robz_gun_g3"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g3 (2 to 8 t): Type 96 15 cm howitzer, 4140 kg [H1r], rules in robz_crash.inc
 	{PatherID  "cannon.large"}
 	; 2026-11-30 (owner: "Then keep working on the armor updates"): armour split. Was ("armor_heavy") = armor_cannon tur(7) t_thr(7) t_dur(20) s(10) b(10) w(14)
 	; (properties/cannon_armor.ext:71-75), written out here so each part reads its own figure; thresholds and durabilities unchanged.

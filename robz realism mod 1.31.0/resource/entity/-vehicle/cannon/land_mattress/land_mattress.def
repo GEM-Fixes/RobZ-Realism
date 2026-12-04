@@ -1,6 +1,7 @@
 {game_entity
 	(include "/properties/cannon.ext")
 	{props "vehicle" "cannon" "nebelwerfer" "round_sandbag2" "wheeled" "vision_cannon_maximum"}
+	{props "robz_gun_g2"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g2 (0.6 to 2 t): Land Mattress launcher, 1118 kg [H1r], rules in robz_crash.inc
 	{targetSelector "cannon_rocket"}
 
 	; 2026-11-30 owner: "Then keep working on the armor updates", armour split, "Assume goh is right": ("armor_light") written out as its armor_cannon areas, thickness per real part, thresholds and

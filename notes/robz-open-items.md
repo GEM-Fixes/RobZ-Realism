@@ -6511,6 +6511,37 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   1944-45 cards (41 to 43 presets may buy little, [I]); no AI income boost.
                   Rule for me: one question per matter; an answer to one number covers the linked
                   number. Do not list the other half as open.
+            N-136 RESULT 02:39 2026-12-04 collision rule job (Set 145), 182 files, checked (paths,
+                  CRLF, comments, brace delta 0) and committed. [T] not run in the game; every speed
+                  and chance is [E]. Records and the 10 game tests: E:/arsenal-tmp/wave23/
+                  crash2.records.md; owner table crash2/rule-table.md; weights crash2/gun_weights.tsv.
+                  (1) Guns by weight class (180 defs: g0 46, g1 31, g2 40, g3 35, g4 16, fixed 12):
+                  heavy tank wrecks g0-g3 and disables g4; medium wrecks g0-g2, disables g3; light
+                  wrecks g0-g1, disables g2; trains wreck all. "Blocked" as built: nothing below 20
+                  closing, a touched part from 20. Trucks, armoured cars, half-tracks wreck g0 from
+                  5; g1 wheel above 20, any part above 40; g2 wheel above 40. Cars: any g0 part above
+                  20, g1 wheel above 40. A towed gun takes nothing below 20. Guns get the 10 s
+                  spawn grace. A wreck is quiet (no blast, smoke, cook-off); gun crews survive.
+                  (2) Vehicles: tanks crush bikes, cars, trucks from 5 (light tank disables trucks);
+                  armoured cars lose wheels and the touched part and are pushed. Tank on tank: track
+                  from 20, both stall 3 s above 40, two classes heavier breaks any part. Tank over a
+                  truck or g2+ gun: track loss 0.15. Wheeled on wheeled: wheel or engine roll 0.3 at
+                  10, parts at 20, wrecked above 40, crew death 0.05 closed / 0.15 open or bike.
+                  Ammo boxes crushed quietly by truck or heavier above 5.
+                  (3) Could not build: side hits (a contact only knows front or back half, so a
+                  touched wheel breaks first, else the front half rolls the engine); no radiator
+                  part (engine stands in); no stall action (chassis_work 0 for 3 s); push direction
+                  unverified; a crushed bike still shows its own death smoke (moto.inc not touched);
+                  203b4, 280br5, karlthor carry tank props: struck, they run the tank table and the
+                  gun rule; as strikers they count as tanks.
+                  (4) Weights near a class line or unsure: ML-20 7930 kg (g3), vz.38 590, M1943 600,
+                  M2 4.2 mortar 151, M-42 / M1909 / Skoda M15 about 615-627 (g2); Flak 36 37 mm 2400
+                  travel (g3); leFH 18 1985 combat. Identity unsure: swg41 (taken as NbW 41, 1130),
+                  pak57, Obice 149/40, Type 4 75 mm. No figure [E]: Oerlikon field mount, 44M, MG
+                  stands.
+                  (5) New alerts, rows added: robz_gun_two_classes, robz_gun_unclassed,
+                  robz_crash_gun_striker_unclassed, robz_crash_wreck_failed.
+                  Still open from the crush job: crates and kitchen break for tanks only.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat

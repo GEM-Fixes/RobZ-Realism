@@ -1,6 +1,7 @@
 {game_entity
 	(include "/properties/cannon.ext")
 	{props "vehicle" "cannon" "cannon_small" "wheeled" "vision_cannon_low" "muzzle_minimum" "medium_weapons"}
+	{props "robz_gun_g1"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g1 (150 to 600 kg): 3.7 cm Pak 36, 327 kg [H1r], rules in robz_crash.inc
 	{collider "cannon_small"}
 	; --- Godny hitbox armor (ported from GodnyMod: pak36_ger2.def) ---
 

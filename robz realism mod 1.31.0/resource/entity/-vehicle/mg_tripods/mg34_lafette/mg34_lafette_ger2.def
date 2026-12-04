@@ -1,5 +1,6 @@
 ; same as the other 2 defs here; body in mg34_lafette_body.inc
 {actor
+	{props "robz_gun_g0"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g0 (under 150 kg): machine gun on tripod or wheeled mount, 60 kg [H1r], rules in robz_crash.inc
 	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l1w1.ebm") sx(0.1429) sy(0.2048) ox(-2))	; 2026-12-04 selbox (owner: "bren tripod is off center but otherwise looks good"): hull 1.65 x 0.78 m [I] from the model, box 2.58 x 1.80 m (minimum size), class l1w1, centre -0.10 m fore; was the class line of mg34_lafette_body.inc: (include "/properties/selection/robz_selbox_vehicle.inc" tex("robz_selbox_l2w2.ebm") sx(0.2278) sy(0.2452))
 	(include "mg34_lafette_body.inc")
 	; 2026-11-30 owner: "59.6 a": body (tripod or stand frame) 10 -> 3 mm, tube and sheet steel of the mount [I], design 6.1;

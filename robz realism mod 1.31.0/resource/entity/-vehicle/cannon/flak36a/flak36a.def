@@ -1,5 +1,6 @@
 ; same as the other 1 def here; body in flak36a_body.inc
 {game_entity
+	{props "robz_gun_g3"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g3 (2 to 8 t): 8.8 cm Flak 36, 7407 kg [H1], rules in robz_crash.inc
 	(include "flak36a_body.inc")
 	{armor {setting "gun" {thickness 39}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 39 (gun 39 = 88mm_flak36 mean wall 55.5 (hv scale, measured) x 0.7 [E], was 30/30/30/30/30/30)
 }

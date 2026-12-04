@@ -1,6 +1,7 @@
 {game_entity
 	(include "/properties/cannon.ext")
 	{props "vehicle" "cannon" "flak" "barrel1" "wheeled" "turret" "turret_rotator" "vision_cannon_medium" "muzzle_zenite" "medium_weapons"}
+	{props "robz_gun_g3"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g3 (2 to 8 t): 37 mm 61-K, 2100 kg [H1], rules in robz_crash.inc
 	{Extension "61k.mdl"}
 	{PatherID "cannon.large"}
 	("armor_medium")

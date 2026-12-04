@@ -1,6 +1,7 @@
 {game_entity
 	(include "/properties/cannon.ext")
 	{props "vehicle" "cannon" "cannon_small" "flak" "turret" "round_sandbag" "vision_cannon_low" "muzzle_zenite" "medium_weapons"}
+	{props "robz_gun_fixed"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class fixed (emplaced or fixed stand): Type 2 20 mm on a fixed stand, 550 kg [H1], rules in robz_crash.inc
 
 	{collider "cannon_small"}
 

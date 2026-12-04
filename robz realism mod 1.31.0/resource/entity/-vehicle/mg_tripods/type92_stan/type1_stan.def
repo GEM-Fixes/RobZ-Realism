@@ -10,6 +10,7 @@
 	; body2-4 are the tripod legs, body1 the centre post (no own figure, takes the area: listed); was 3 (owner "59.6 a"); Type 1 HMG uses this Type 92 tripod model here
 	{collider "cannon_small"}
 	{props"cannon_small" "round_sandbag2" "vision_cannon_minimum" "mgun_tripod"}
+	{props "robz_gun_g0"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g0 (under 150 kg): machine gun on tripod or wheeled mount, 60 kg [H1r], rules in robz_crash.inc
 
 	{Weaponry
 		{place "mgun"
