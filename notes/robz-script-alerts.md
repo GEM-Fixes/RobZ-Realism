@@ -497,3 +497,11 @@ The alert robz_moto_contact_class (section above) was removed with the old bike 
 |                                |                                           | word; treated as g0                |
 | robz_crash_wreck_failed        | robz_crash.inc, robz_crash_wreck          | the quiet wreck ran but the entity |
 |                                |                                           | is not tagged destroyed            |
+| robz_open_inside_no_host      | grenade.inc, robz_open_inside_nohost      | armed grenade in the hole of a     |
+|                                |                                           | vehicle without the prop opened    |
+| robz_open_inside_tag_stuck    | safety_open_inside.inc,                   | grenade mark still set after 15 s  |
+|                                | robz_open_inside_mark                     | (a dud in the bay); cleared        |
+| robz_open_inside_no_seat      | safety_open_inside.inc,                   | inside roll on a crewed vehicle,   |
+|                                | robz_open_inside_ks                       | none of the 5 seats taken          |
+| robz_open_inside_dead         | safety_open_inside.inc,                   | inside mark on a knocked-out       |
+|                                | robz_open_inside_burst                    | vehicle at a burst; no roll        |

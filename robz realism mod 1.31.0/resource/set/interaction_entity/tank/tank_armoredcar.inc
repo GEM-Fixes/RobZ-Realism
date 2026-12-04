@@ -1606,7 +1606,10 @@
 	)
 }; end of bullet_hit
 
-{##on blast ;higher energy must be first
+; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): contusion turned back on for the
+;   armoured car block (open half-tracks and carriers got no crew shock from blast). It was a disabled block (##on blast)
+;   in RobZ 1.31.0 as shipped (no reason in the files); rows as the base game armoured car. Was: ##on blast (disabled)
+{on blast ;higher energy must be first
 	("blast_damage_contusion"
 		blast_rand_contusion(1.00)
 		blast_energy(8)

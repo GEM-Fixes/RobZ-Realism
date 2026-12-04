@@ -38,6 +38,11 @@
 ;   effect of the pressure band of an open top (E4 only since 2026-11-30, "60.6 a"); it is not a wound outcome.
 ;   Not built: the mortar x 2 and the case-mass factor (no shell class tag on a blast), the inside burst (no volume
 ;   vol_open_top), the far tail band (W8). See the records of wave14 safety79.
+; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst):
+;   the inside burst is built in tank/safeties/safety_open_inside.inc (block {"opened"}, tags op_in / op_bay, not a
+;   volume vol_open_top). The roll and pick handler bodies below are now defines (robz_open_roll_body,
+;   robz_open_pick_body) so that block can give the same handlers to open vehicles outside the "tank" block; the
+;   roll gives no outside outcome while the inside rule holds the burst (tag oi_lock). Was: the bodies in the handlers.
 ;
 ; Wounds: every outcome goes through ONE call, robz_open_wound. W6 (crew injuries) takes it over.
 ;
@@ -212,11 +217,14 @@
 ;   the roll (a later layer or another burst within 0.05 s). No roll. Costs one tag test per roll.
 ; ALERT robz_open_evac_with_crew (2026-11-30): the evacuated state ex_evac is set while the vehicle is operatable
 ;   (a man is seated): the operatable on event did not clear it. No roll; the tag is removed.
-{on "robz_open_roll"
+; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): body as a define, used by the handler below and by
+;   safety_open_inside.inc; oi_lock (inside rule took this burst) gives no outside outcome. Was: the body in the handler.
+(define "robz_open_roll_body"
 	{if not tagged "op_on"
 		{con "ROBZ-ALERT robz_open_double_roll: a second exposure roll ran for one burst, no outcome, in safety_open.inc robz_open_roll"}
 		else tagged "destroyed"
 		{con "ROBZ-ALERT robz_open_dead_vehicle: the vehicle was knocked out before the exposure roll, no roll, in safety_open.inc robz_open_roll"}
+		else tagged "oi_lock"
 		else tagged "op_e3"
 		{if operatable
 			{con "ROBZ-ALERT robz_open_evac_with_crew: evacuated state set on a crewed vehicle, state cleared, in safety_open.inc robz_open_roll"}
@@ -229,11 +237,13 @@
 		else tagged "op_e1" ("robz_open_e1")
 	}
 	{tags remove "op_on op_e1 op_e2 op_e3 op_e4 op_b1 op_b2 op_b3 op_b4 op_b5"}
-}
+)
+{on "robz_open_roll" ("robz_open_roll_body")}
 
 ; robz_open_pick: the seat of the man hit (plan A9.4): E4 any seat, E2 the man at the door [I: driver or
 ;   commander], E1 the man turned out (gunner2).
-{on "robz_open_pick"
+; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): body as a define (see robz_open_roll_body). Was: the body in the handler.
+(define "robz_open_pick_body"
 	{if tagged "op_e4"
 		{if rand 0.2 ("robz_open_wound" place(gunner))
 			else rand 0.25 ("robz_open_wound" place(charger))
@@ -248,4 +258,5 @@
 		else ("robz_open_wound" place(gunner2))
 	}
 	{tags remove "ow_k ow_s ow_l"}
-}
+)
+{on "robz_open_pick" ("robz_open_pick_body")}

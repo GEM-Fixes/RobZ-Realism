@@ -1497,7 +1497,13 @@
 ;============================================================================
     {on break_armor
         {if name "blast"
-            {if volume "body"
+            ; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): an op_bay volume (holed body over an
+            ;   open crew, top face may be 0.1 mm) breaks under any small burst; there the kill and destroy rows below need a
+            ;   heavy burst (energy over 4). Every other body volume as before. Was: the volume "body" test only.
+            {if volume "op_bay" {if not min_energy 4 {tags add "op_bay_soft"}}}
+            {if tagged "op_bay_soft"
+                {tags remove "op_bay_soft"}
+                else volume "body"
                 {if rand 0.5 {kill_crew "gunner"}}
                 {if rand 0.5 {kill_crew "charger"}}
                 {if rand 0.5 {kill_crew "commander"}}

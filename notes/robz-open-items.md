@@ -6619,6 +6619,33 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   robz_open_inside_tag_stuck; host reach is [T]); armoured car contusion back on.
                   Unsure real status: m149, t15, sdkfz234 base, ss-d. Open-gap models traced by ray,
                   not in the game [T].
+            N-140 OWNER 03:31 2026-12-04 on the open-top survey (N-139): "Do all of it for all". Five
+                  jobs: scripts (otscript) and four model jobs (otbtr_a, otbtr_b, otlight, otmedium).
+                  Contract between them: E:/arsenal-tmp/wave23/opentop2/contract.md (prop "opened" for
+                  every vehicle block; interior volumes tag op_in; holed body over an open crew tag
+                  op_bay). The owner also asked for a player summary (WHATS-NEW.md, being written).
+                  SCRIPT JOB RESULT, 6 files, checked (CRLF, comments, brace delta 0) and committed;
+                  [T] nothing run in the game. Records: E:/arsenal-tmp/wave23/otscript.records.md
+                  (8 game tests).
+                  (1) New tank/safeties/safety_open_inside.inc, block {"opened"}, included once at
+                  the end of tank.inc: sets op_top for every class, runs the open-top roll for
+                  vehicles with no class block (car/universal, sdkfz301wanze) and gives armoured
+                  cars outside the tank block the handlers. car.inc not edited.
+                  (2) Inside burst: grenades and molotovs through in_hole in grenade.inc (the vehicle
+                  is the instigator there, [V code] not in game); shells and mortar bombs through
+                  bullet_hit when the first volume struck is op_in, or op_bay on its top face (less
+                  sure: a round bursting after it pierced a side plate is not caught). Effect: crew
+                  stunned 3 s, 80 % one killed + one badly hurt, ammunition roll by load (no stowage
+                  factor), a molotov inside starts a compartment fire half the time; the outside
+                  roll gives nothing for the same burst.
+                  (3) Blast break of a 0.1 mm top: on op_bay volumes the kill / destroy rows now need
+                  blast energy over 4. (4) Armoured car contusion on again (tank_armoredcar.inc),
+                  base-game rows; it had been off since the first commit, no reason in the files.
+                  (5) Alerts, rows added: robz_open_inside_no_host, _tag_stuck, _no_seat, _dead.
+                  Limits: car/universal and np_sdkfz8 have no ammunition-fire handlers (crew roll
+                  only); the roll picks only seats gunner, charger, commander, driver, gunner2; an
+                  outside burst within 6 s of a live grenade in the bay counts as inside; gap-only
+                  models give no grenade mark until the model jobs add hole volumes.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat

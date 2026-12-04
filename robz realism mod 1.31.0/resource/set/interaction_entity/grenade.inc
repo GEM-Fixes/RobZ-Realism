@@ -1,3 +1,29 @@
+; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst):
+;   robz_open_inside_hole: the last action of an {on "in_hole"} handler (it swaps target and instigator). An armed
+;   grenade lying in the hole of an open-topped vehicle (prop "opened") marks the vehicle for the inside-burst rule
+;   (tank/safeties/safety_open_inside.inc, handler robz_open_inside_mark). The engine sends in_hole to the grenade
+;   with the vehicle as instigator (eGameEntityPhysics.cpp eCollisionPair::Collide) [V]; with_effector runs the call
+;   on the vehicle [V eIA_Generic.cpp eAction_WithEffector]; in game [T].
+; ALERT robz_open_inside_no_host (2026-12-04): an armed grenade lies in the hole of a tank or armoured car that has no
+;   prop "opened", so no inside rule runs: an open vehicle the marking missed. Once per grenade (tag gr_nohost).
+(define "robz_open_inside_hole"
+	{if stuff_activated
+		{if effector "opened"
+			{with_effector {call "robz_open_inside_mark"}}
+			else effector "tank"
+			("robz_open_inside_nohost")
+			else effector "armored_car"
+			("robz_open_inside_nohost")
+		}
+	}
+)
+(define "robz_open_inside_nohost"
+	{if not tagged "gr_nohost"
+		{tags add "gr_nohost"}
+		{con "ROBZ-ALERT robz_open_inside_no_host: an armed grenade lies in the hole of a tank or armoured car without the prop opened, no inside rule, in grenade.inc in_hole"}
+	}
+)
+
 {"grenade"
 	{on spawn
 	;		{add_view "grenade_p" "trace" "root"}
@@ -21,6 +47,8 @@
 	{on "in_hole"
 		{break_window_in_hole}
 		{link_grenade_to_nearest_human}
+		; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): inside mark, last action. Was: none
+		("robz_open_inside_hole")
 	}
 	{on ground_hit
 	;		{view stop "trace"}
@@ -45,7 +73,8 @@
 			}
 		}
 	}
-	{on "in_hole" overload}
+	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): inside mark only (no seat link for contact grenades and fire bottles). Was: {on "in_hole" overload} (empty)
+	{on "in_hole" overload ("robz_open_inside_hole")}
 	{on contact
 		{if stuff_activated
 			{call "contact_detonate"}
@@ -475,6 +504,12 @@
 			;	{fire radius 1.5 time 2 heating 20 effector follow}
 			{fire radius 0.7 time 0.7 heating 30 effector}
 			{call "detonate"}
+		}
+		; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): a fire bottle that breaks on an open-topped vehicle
+		;   while the vehicle carries the inside mark (the bottle lay in the bay) runs the inside fire rule there
+		;   (safety_open_inside.inc robz_open_inside_fire). Last action: with_effector swaps target and instigator. Was: none
+		{if effector "opened"
+			{with_effector {call "robz_open_inside_fire"}}
 		}
 	}
 }

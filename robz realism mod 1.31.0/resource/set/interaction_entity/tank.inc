@@ -5136,5 +5136,8 @@
 }
 
 
+; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): block {"opened"} and the inside-burst rule. Was: none
+(include "tank/safeties/safety_open_inside.inc")
+
 (include "new/tank_sounds.inc")
 (include "new/tank_sounds_year.inc")
