@@ -1,0 +1,23 @@
+; 2026-12-03 owner "132.3 rock": copy of the base game file (Men of War Assault Squad 2 resource paks, same path), it had no mod copy;
+; only the dated lines differ from the base game text
+{game_entity
+	(include "/properties/construction.inc")
+	{props "concrete"}
+	{volume defaultmaterial "rock"}	; 2026-12-03 owner "132.3 rock": added, was concrete 0.07 from the props tag; cave rock reads rock 0.06, ray cast area of armor_construction kept; props concrete kept for scripts and effects that test the tag [V code eGameEntityVolumes.cpp:61-71]
+	{Extension "mine_cave.mdl"}
+	{Volume "body03"
+		{Tags  "body"}
+		{Thickness 10}
+		{able {obstacle 0}}
+	}
+	{Volume "body02"
+		{Tags  "body"}
+		{Thickness 10}
+		{able {obstacle 0}}
+	}
+	{Volume "body01"
+		{Tags  "body"}
+		{Thickness 10}
+		{able {obstacle 0}}
+	}
+}

@@ -5681,6 +5681,14 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   - Tests: rifle and MG stopped by rock01, stone5, a stone_gr edge; 75 mm AP passes
                     a 1 m edge, not the middle; landslip support still starts the slide; no
                     Unknown material in game.log.
+            N-97  OWNER 23:26 2026-12-03, Set 132: "132.1 keep"; "132.2 rock and fix"; "132.3 rock". Closed.
+                  4 new def copies (checked: CRLF, braces balance, no apostrophes; not run [T]).
+                  - 132.1: rock keeps its wear blocks, nothing changed.
+                  - 132.2: x/cobble1_x, cobble2_x, cobble3_x: default material rock + ray cast body
+                    area; readings 0 -> 11-31, 19-84, 17-41 mm.
+                  - 132.3: mine_coal/mine_cave: default material rock (props concrete kept for
+                    scripts and effects); 135-404 -> 115-346 mm.
+                  - Test: rifle fire stopped by cobble debris; no Unknown material in game.log.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat
