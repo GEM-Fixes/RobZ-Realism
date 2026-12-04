@@ -156,6 +156,8 @@
 {"arisaka7-7_clip" "5-round 7.7x58mm Arisaka clip"}
 ; [new] stuff ammo/magazines/bar_mag.ammo | weight 5 | used by bar, bar_rifle
 {"bar_mag" "BAR Magazine (.30-06 Springfield 7.62x63mm)"}
+; 2026-12-04 owner: "use actual sources for where AP was given out": name of the new AP round
+{"bar_mag ap" "BAR Magazine (.30-06 Springfield 7.62x63mm) [<c(ff0000)>AP</c> M2]"}
 ; [new] stuff ammo/magazines/bren_mag.ammo | weight 3.5714 | used by bren
 {"bren_mag" "Bren Magazine (.303 British 7.7x56mmR w/tracer)"}
 ; [new] stuff ammo/magazines/british303_belt.ammo | weight 1 | used by vickers_mgun, vickers_mki, vickers_mkiv
@@ -170,6 +172,8 @@
 {"fg42_mag" "FG42 Magazine (7.92x57mm Mauser)"}
 ; [new] stuff ammo/magazines/garand_clip.ammo | weight 12.5 | used by garand
 {"garand_clip" "8-round Garand clip (.30-06 Springfield 7.62x63mm)"}
+; 2026-12-04 owner: "use actual sources for where AP was given out": name of the new AP round
+{"garand_clip ap" "8-Round Garand Clip (.30-06 Springfield 7.62x63mm) [<c(ff0000)>AP</c> M2]"}
 ; [new] stuff ammo/magazines/lewis_mag.ammo | weight 2.12 | used by lewis_gun
 {"lewis_mag" "Lewis gun Magazine (.303 British 7.7x56mmR w/tracer)"}
 ; [new] stuff ammo/magazines/m1carbine_mag.ammo | weight 6.666666 | used by m1_carbine, m1a1_carbine
@@ -212,6 +216,8 @@
 {"ppsh41_mag" "PPSh-41 Stick Magazine (7.62x25mm Tokarev)"}
 ; [new] stuff ammo/magazines/springfield_clip.ammo | weight 10 | used by johnson, m1903, m1903a4
 {"springfield_clip" "5-round .30-06 Springfield 7.62x63mm clip"}
+; 2026-12-04 owner: "use actual sources for where AP was given out": name of the new AP round
+{"springfield_clip ap" "5-Round .30-06 Springfield 7.62x63mm Clip [<c(ff0000)>AP</c> M2]"}
 ; [new] stuff ammo/magazines/springfield_belt.ammo | weight 1 | used by browning_m19, browning_m19_optic, browning_m19a6
 {"springfield_belt" ".30-06 Springfield 7.62x63mm belt w/tracer"}
 ; [new] stuff ammo/magazines/sten_mag.ammo | weight 3.125 | used by sten, sten_v, sten_v_silencer
