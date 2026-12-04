@@ -5279,6 +5279,49 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                     list of copies in E:/arsenal-tmp/wave23/variantwrecks/valour_copies.md.
                   - 114.4: Fiat truck class file follows car.ext (areas, wear koefs, calibre gate).
                     Passed to the static2 job.
+            N-90  OWNER 22:01 2026-12-03: "batch commit and push"; "Are all non wreck entities updated then?";
+                  "you can drop the chi ha 120 source check"; "Sweep the base game objects that are not
+                  already updated by the mod".
+                  - Commit and push: each wave 23 job as its own batch once checked (my reading).
+                  - 116.1 Chi-Ha source check dropped; turret front 57 [M] stays. Lookups job told.
+                  - Sweep job started (read only): base-game static objects with no mod copy, readings
+                    under the mod material table; lists in E:/arsenal-tmp/wave23/sweep/ (all.tsv,
+                    wrong.tsv). Fixes only after the owner sees the list.
+            RESULT barrels, wave 23 (checked 22:08; 438 living defs, CRLF, no apostrophes in added
+                  comments; committed and pushed as 8ef7271c9; not run [T]).
+                  Records E:/arsenal-tmp/wave23/barrels.records.md, table barrels/final.tsv (609 rows).
+                  - Barrel = measured mean wall x 0.7 [E on the 0.7]: 495 changed (hv 179, small 131,
+                    how 93, mv 66, mortar 15, rifle MG 7, heavy MG 4), 16 already right.
+                  - Cradles 7: 55 changed, 16 already 7. Kept: 26 rocket volumes, 1 flame projector.
+                  - Examples: Tiger 30 -> 39, Panther 30 -> 33, Pak 40 25 -> 33, Sherman 75 25 -> 26,
+                    IS 122 30 -> 54, ISU-152 30 -> 52, Pak 36 20 -> 19, Flak 38 15 -> 10, DShK 7 -> 11,
+                    Maxim 7 -> 6, sFH 18 30 -> 48.
+                  - Form: 143 defs one own gun area line; 256 defs gun area 0 plus own volume lines
+                    (barrel N, cradle 7, breech kept); sdkfz234 Gun volume: barrel faces 26, Saukopf
+                    faces kept. Reader proof: 550 readings changed, all barrel or cradle; 269 mantlet
+                    and 212 breech volumes unchanged.
+                  - Open: wreck barrel figures follow in job wrecks5.
+            RESULT lookups, wave 23 (read only, checked 22:08). Records E:/arsenal-tmp/wave23/
+                  lookups.records.md, plan lookups/plan.tsv (184 rows), lookups/ap_energy.tsv.
+                  - 114.1 Pak 44 trails: no published figure; estimate 10 [E] (beam strength).
+                  - 114.6 tyres: combat group 2: [H] M2, M3 family, M16, M3A1 scout, Sd.Kfz. 234;
+                    [H1] BA-64; [I] M4 half-track, M8, M20, Staghound, Daimler II, Humber, BA-11.
+                    Others 0.5. A 2 tyre breaks after about 6 hits against 48 unless wheel
+                    durability rises: 96 keeps 48 hits, 240 about five times that.
+                  - 99.1 Type 41 shield 3 [H1]; like guns agree (Type 94 1/8 in, Type 92 4 mm).
+                  - 116.1 dropped by the owner; 57 = 25 + 32 mantlet [I], stays.
+                  - 96.4 absorb: damage = max(damage x energy share - absorb, 0), only with an item
+                    tagged armor. Rifle, MG, pistol damage 15 to 35: 70 and 75 both block all; they
+                    differ only for the HMG (75 damage: 5 through at 70, 0 at 75). Head script still
+                    kills a helmeted man 95 % (rifle, MG), 70 % (pistol). Real helmet about 30 to 32.
+                  - 113.2 spall by energy at max range (MJ): under 0.5 none; 0.5-1.25 highvel_small;
+                    1.25-2.4 highvel_medium; 2.4-4 highvel_big; 4 up highvel_verybig. 104 AP rounds:
+                    44 stay none, 13 keep their tag, 47 change. Drag model simplified [I].
+                  Apply job started 22:08: bipods 7 -> 5, Type 90 mount 7, Type 41 shield 3, Pak 44
+                  trails 10 [E], tyres (2 with durability 96 [E]), spall tags per the table.
+            Q-108 (Set 122, asked 22:08): 122.1 cradles around the barrel root on Elefant, StuG III F,
+                  BT-5: 7 (now) or the barrel figure. 122.2 combat tyre toughness: 96 (same hits as
+                  before, now) or 240. 122.3 helmet and vest absorb: keep 70 / 75 or real 30 / 32.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat
