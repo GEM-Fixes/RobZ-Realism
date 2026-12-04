@@ -17,6 +17,7 @@
 
 	("armor_medium")
 	{armor {setting "gun" {thickness 24}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 24 (gun 24 = 75mm_type41 mean wall 34.3 (how scale, measured) x 0.7 [E], was 7/7/7/7/7/7)
+	{armor {setting "turret" {thickness 3}}}	; 2026-12-03 (owner 99.1 "source"): turret volume = the gun shield, 3 [H1] quartermastersection Type 41 shield 3 mm; family agrees: Type 94 mountain gun shield 1/8 in, Krupp 7.5 cm M.08 3 to 3.5 mm (Wikipedia); was 7 (armor_medium turret area, no source)
 
 	("crew_wheeled_gun")
 

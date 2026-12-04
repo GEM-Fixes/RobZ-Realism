@@ -1,5 +1,6 @@
 {from "pattern ap"
-	{tag "big" "size_small" "shell_big_no_filler" "pierce"}	; 2026-11-29 (owner: "Add the big caliber no filler and fit it in design"): QF 3.7-inch AP shot, no filler: GoH base gun/94mm_qf3_7_aa shell(ap) filler(0); was "shell_big"
+	; earlier: 2026-11-29 (owner: "Add the big caliber no filler and fit it in design"): QF 3.7-inch AP shot, no filler: GoH base gun/94mm_qf3_7_aa shell(ap) filler(0); was "shell_big"
+	{tag "big" "size_small" "shell_big_no_filler" "highvel_big" "pierce"}	; 2026-12-03 (owner 113.2 "no, but spalling needs to better divided into the total shell energies at their max range"): highvel_big by energy at max range, KE 2.62 MJ at 1840 m (93mm_vickers, 793 m/s, 12.700 kg, mass I) [E]; classes under 0.5 MJ none, 0.5-1.25 small, 1.25-2.4 medium, 2.4-4 big, 4 up verybig; was {tag "big" "size_small" "shell_big_no_filler" "pierce"}
 	{inventory
 		{size 5 1}
 	}

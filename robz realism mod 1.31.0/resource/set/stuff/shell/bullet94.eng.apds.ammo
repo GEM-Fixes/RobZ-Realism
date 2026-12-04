@@ -1,5 +1,6 @@
 {from "pattern apds"
-	{tag "big" "size_small" "shell_big_apcr" "pierce"}	; 2026-11-29 (owner: "2 yes", class tags for the 8 classless rounds): shell_big_apcr, as the 85-90 mm sub-calibre rounds (bullet88.ger.apcr, bullet90.us.hvap); was "shell_big_apds" (no reader in the mod)
+	; earlier: 2026-11-29 (owner: "2 yes", class tags for the 8 classless rounds): shell_big_apcr, as the 85-90 mm sub-calibre rounds (bullet88.ger.apcr, bullet90.us.hvap); was "shell_big_apds" (no reader in the mod)
+	{tag "big" "size_small" "shell_big_apcr" "highvel_small" "pierce"}	; 2026-12-03 (owner 113.2 "no, but spalling needs to better divided into the total shell energies at their max range"): highvel_small by energy at max range, KE 0.52 MJ at 1840 m (93mm_vickers, 793 m/s, 5.700 kg, mass I) [E]; classes under 0.5 MJ none, 0.5-1.25 small, 1.25-2.4 medium, 2.4-4 big, 4 up verybig; was {tag "big" "size_small" "shell_big_apcr" "pierce"}
 	{inventory
 		{size 5 1}
 	}
