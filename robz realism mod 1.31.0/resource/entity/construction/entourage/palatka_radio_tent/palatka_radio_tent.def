@@ -17,4 +17,5 @@
 	("vol_body_visible" name(body) mm(0.01))	; 2026-12-03 owner 109.3 "fabric, also fabric seems too high?": was 10 (not read); canvas of about 1 mm stops nothing; ray cast at fabric 0.001 would read the whole tent box (1.3-3.6 m of mostly air) as 1.3-3.6 mm, so a flat own 0.01 (least figure the mod uses, no zero: engine warns) [E]
 	("vol_body_visible" name(body_vol2) mm(0.01))	; 2026-12-03 owner 109.3 "fabric, also fabric seems too high?": was 10 (not read)
 	{lodclass "decor_small"}
+	{obstacleID "construction"}	; 2026-12-04 owner 146.1 "Are there entities missing on crush effect that probably should have them, be generous with allowing things to pass since its binary" (146.1 "crushable"): tent; any vehicle may crush it, was building (building.inc)
 }

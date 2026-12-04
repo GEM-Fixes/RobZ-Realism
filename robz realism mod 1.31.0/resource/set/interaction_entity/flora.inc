@@ -177,6 +177,27 @@
 	}
 }
 
+; 2026-12-04 owner 146.4 "your pick" (146.1 "Are there entities missing on crush effect that probably should have them, be generous with allowing things to pass since its binary"): thick trees (props "big", bole 0.50 m or wider) fall only for a medium or heavy tank;
+; a light tank is stopped, other effectors as in the "tree" block above; replaces its contact handler for these trees
+{"tree big"
+	{on contact overload
+		{call "stir"}
+		{if effector "tank"
+			{if effector "medium"
+				{call "start_fall"}
+				else effector "heavy"
+				{call "start_fall"}
+				else effector "light"
+				; light tank: the tree stands and stops it
+				else
+				{con "ROBZ-ALERT robz_tree_big_tank_unclassed: a tank with none of the props light, medium, heavy touched a thick tree; it falls as before, in flora.inc tree big"}
+				{call "start_fall"}
+			}
+			else effector "airborne"
+			{call "start_fall"}
+		}
+	}
+}
 {"bush"
 	{inflammation_time 3}
 	{on "burn" overload

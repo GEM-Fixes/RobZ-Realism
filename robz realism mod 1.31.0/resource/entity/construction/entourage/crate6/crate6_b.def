@@ -13,4 +13,5 @@
 		{component "body"}
 	}
 	{volume "box01" {thickness 3}}	; 2026-12-03 owner "Fix set 126 and 127": F: steel sheet or wheel [E], was none (own, read 0.0)
+	{obstacleID "construction"}	; 2026-12-04 owner 146.1 "Are there entities missing on crush effect that probably should have them, be generous with allowing things to pass since its binary" (146.1 "crushable"): class of the same model base crate6, was tank (cannon_mgun.ext)
 }

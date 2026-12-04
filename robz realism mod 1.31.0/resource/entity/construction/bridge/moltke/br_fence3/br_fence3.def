@@ -1,0 +1,14 @@
+; 2026-12-04 owner 146.1 "Are there entities missing on crush effect that probably should have them, be generous with allowing things to pass since its binary" (146.1 "crushable"): copy of the base game def (Men of War Assault Squad 2 resource/entity paks, same path), it had no mod copy;
+; only the dated lines differ from the base game text
+{game_entity
+	(include "/properties/bridge.inc")
+	{Extension "br_fence3.mdl"}
+	{props "cornered" "concrete" "construction" "parts" "no_destroyed_stamp"}
+
+	{Volume "body1"
+		{Tags  "body"}
+		{Thickness 50}
+		{able {visible 0}}
+	}
+	{props "fence"}	; 2026-12-04 owner 146.1 "Are there entities missing on crush effect that probably should have them, be generous with allowing things to pass since its binary" (146.1 "crushable"): the concrete fence break deletes it on a crush (no _x model), props added (were not there)
+}

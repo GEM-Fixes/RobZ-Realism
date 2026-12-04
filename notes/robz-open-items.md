@@ -6468,6 +6468,32 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   wheeled vehicles for ditch_tank, ditch_tank_side, ditch_tank_turn; to be built
                   with the ONE profile plan (set/pather.set, set/registry/obstacles.reg). NOT BUILT.
                   Still open: Set 148.2 (tank pits: both sets on the trench class) and Set 149.
+            N-134 RESULT 02:37 2026-12-04 crush fix job (Set 146), 102 files (61 base copies), checked
+                  (paths, CRLF, comments, brace delta 0) and committed. [T] not run in the game.
+                  Records: E:/arsenal-tmp/wave23/crushfix.records.md, folder crushfix/.
+                  (1) 146.1: 55 of the 56 objects crush now. armored_fence_h / h2 / h3 (12 pieces)
+                  break for medium and heavy tanks only (small_hedgehog); tents, sheds, ovens, bowers,
+                  tubes, flags, wire pieces, switches, br_fence1-5 and small props break for every
+                  vehicle; reichstag_column, rock06, ruin_stuff for tanks and half-tracks. crate6/7/8
+                  and kitchen are class construction, but their script still breaks them for tanks
+                  only (open, with the gun crash job). eg2 (anti-tank hedgehog) left for the owner.
+                  (2) 146.4: thick tree = trunk 0.50 m or more on the trunk volume; 36 trees got
+                  props "big" (15 base, 21 mod); flora.inc block "tree big": medium and heavy tanks
+                  fell them, light tanks are stopped. Thin trees and wheeled vehicles unchanged.
+                  New alert robz_tree_big_tank_unclassed (row added to the alert list).
+                  (3) 146.2: the crash wall row fires for 137 of 270 concrete rows; props
+                  construction added to 10 defs; 109 miss it because of props "small". Proposal
+                  (not built): crushfix/pending-crash.md, a fence row for small concrete and steel
+                  and lower wall thresholds (car wheel at 10 km/h, any part at 25; truck 15 / 40;
+                  armoured 20).
+                  (4) Cost proposal (not built, goes into the ONE profile plan):
+                  crushfix/cost-proposal.md. Construction for armoured cars and half-tracks 100 ->
+                  250, small_building 250 -> 400; option 2 adds classes heavy_construction and
+                  tree_big (about 240 base copies, needs the owner).
+                  Side effects to watch: infantry lose cover at armored fences, tents, sheds; trucks
+                  and cars plan through former small_building clutter; shells and fire can delete
+                  props that now carry "fence"; door_switch and switcher can be crushed (mission
+                  risk); light tanks still plan through thick trees (cost 300) and stop there.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat

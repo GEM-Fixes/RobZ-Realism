@@ -1,0 +1,19 @@
+; 2026-12-04 owner 146.1 "Are there entities missing on crush effect that probably should have them, be generous with allowing things to pass since its binary" (146.1 "crushable"): copy of the base game def (Men of War Assault Squad 2 resource/entity paks, same path), it had no mod copy;
+; only the dated lines differ from the base game text
+{game_entity
+	(include "/properties/building.inc")
+	{Extension "armored_fence_h3a.mdl"}
+	{props "cornered" "concrete" "parts" "construction" "no_destroyed_stamp"}
+ 	("armor_medium" args 1.0)
+	{obstacleID "small_hedgehog"}	; 2026-12-04 owner 146.1 "Are there entities missing on crush effect that probably should have them, be generous with allowing things to pass since its binary" (146.1 "crushable"): medium and heavy tanks only; cornered wall as in armored_fence_h and h2, so the parts.inc crush handler acts, was unbreakable
+
+	{Volume "body"
+		{Tags  "body"}
+		{Thickness 50}
+		{able {visible 1}{holed}}
+	}
+	{Volume "hole1"
+		{able clear {hole}}
+	}
+	{props "cornered" "wall"}	; 2026-12-04 owner 146.1 "Are there entities missing on crush effect that probably should have them, be generous with allowing things to pass since its binary" (146.1 "crushable"): medium and heavy tanks only; cornered wall as in armored_fence_h and h2, so the parts.inc crush handler acts, props added (were not there)
+}

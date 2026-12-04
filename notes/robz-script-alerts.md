@@ -486,3 +486,6 @@ The alert robz_moto_contact_class (section above) was removed with the old bike 
 |                                |                                           | 20 t; truck table used             |
 | robz_crash_old_heavy_contact   | moto.inc, test_heavy_contact (stub)       | the retired wall crash event was   |
 |                                |                                           | called                             |
+| robz_tree_big_tank_unclassed   | flora.inc, tree big                       | a tank with none of the props      |
+|                                |                                           | light, medium, heavy touched a     |
+|                                |                                           | thick tree; it falls as before     |

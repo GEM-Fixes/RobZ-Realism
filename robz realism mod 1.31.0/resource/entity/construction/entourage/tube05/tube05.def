@@ -4,7 +4,7 @@
 	(include "/properties/construction.inc")
 
 	{props "steel"}
-	{obstacleID "unbreakable"}
+	{obstacleID "construction"}	; 2026-12-04 owner 146.1 "Are there entities missing on crush effect that probably should have them, be generous with allowing things to pass since its binary" (146.1 "crushable"): the steel fence break deletes it on a crush, was unbreakable
 	{Extension "tube05.mdl"}
 	{Volume "body"
 		{thickness 5}	; 2026-12-03 owner "Fix set 126 and 127": B: pipe wall, big pipe 5, small 3 [E], was {thickness 50}
@@ -14,4 +14,5 @@
 	}
 	{lodclass "decor_medium"}
 	{armor {setting "body" {ray_cast_thickness 0}}}	; 2026-12-03 owner "Fix set 126 and 127": ray cast off for area body, so the own volume figures are read [E], was ray cast on
+	{props "fence"}	; 2026-12-04 owner 146.1 "Are there entities missing on crush effect that probably should have them, be generous with allowing things to pass since its binary" (146.1 "crushable"): the steel fence break deletes it on a crush, props added (were not there)
 }

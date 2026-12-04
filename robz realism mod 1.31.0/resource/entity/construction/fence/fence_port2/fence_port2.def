@@ -1,0 +1,24 @@
+; 2026-12-04 owner 146.2 "Add to the damage script, also maybe increase some objects pather costs?": copy of the base game def (Men of War Assault Squad 2 resource/entity paks, same path), it had no mod copy;
+; only the dated lines differ from the base game text
+{game_entity
+	(include "/properties/construction.inc")
+	{Extension "fence_port2.mdl"}
+	{props "fence" "concrete" "animated_crush"}
+	("armor_use_volume_thickness")
+
+	{Volume "body3"
+		{Tags "body" "climb"}
+		{thickness	10}
+		{able {visible 0}{bullet 0}{touch 1}}
+	}
+	{Volume "body2"
+		{thickness	10}
+		{able {visible 0}{bullet 0}{touch}}
+	}
+	{Volume "body1"
+		{thickness	10}
+		{able {visible 0}{bullet 0}{touch}}
+	}
+	{lodclass "decor_small"}
+	{props "construction"}	; 2026-12-04 owner 146.2 "Add to the damage script, also maybe increase some objects pather costs?": so the robz_crash.inc wall row fires and a car or halftrack that breaks it takes crash damage, props added (were not there)
+}

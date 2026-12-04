@@ -1,0 +1,9 @@
+; 2026-12-04 owner 146.4 "your pick" (146.1 "Are there entities missing on crush effect that probably should have them, be generous with allowing things to pass since its binary"): copy of the base game def (Men of War Assault Squad 2 resource/entity paks, same path), it had no mod copy;
+; only the dated lines differ from the base game text
+{game_entity
+	(include "/properties/tree.inc")
+    {props "invisible_crown" "normal_light"}
+	{Extension "palm_chamaerops.mdl"}
+	{NoGroupMesh 1}
+	{props "big"}	; 2026-12-04 owner 146.4 "your pick" (146.1 "Are there entities missing on crush effect that probably should have them, be generous with allowing things to pass since its binary"): thick tree, bole 0.85 m wide (limit 0.50 m): only a medium or heavy tank fells it, props added (were not there)
+}

@@ -1,0 +1,14 @@
+; 2026-12-04 owner 146.1 "Are there entities missing on crush effect that probably should have them, be generous with allowing things to pass since its binary" (146.1 "crushable"): copy of the base game def (Men of War Assault Squad 2 resource/entity paks, same path), it had no mod copy;
+; only the dated lines differ from the base game text
+{game_entity
+	(include "/properties/construction.inc")
+	("armor_medium" args 1.5)
+	{Extension "reichstag_column.mdl"}
+	{obstacleID "small_building"}	; 2026-12-04 owner 146.1 "Are there entities missing on crush effect that probably should have them, be generous with allowing things to pass since its binary" (146.1 "crushable"): small parts crush handler can act, was unbreakable
+	{props "concrete" "small" "cornered" "parts" "construction"}
+	{Volume "body"
+		{Thickness 50}
+		{tags  "body"}
+	}
+	{lodclass "decor_medium"}
+}

@@ -1,0 +1,16 @@
+; 2026-12-04 owner 146.1 "Are there entities missing on crush effect that probably should have them, be generous with allowing things to pass since its binary" (146.1 "crushable"): copy of the base game def (Men of War Assault Squad 2 resource/entity paks, same path), it had no mod copy;
+; only the dated lines differ from the base game text
+{game_entity
+    (include "/properties/construction.inc")
+	{Extension "bower1_roof.mdl"}
+	{obstacleID "construction"}	; 2026-12-04 owner 146.1 "Are there entities missing on crush effect that probably should have them, be generous with allowing things to pass since its binary" (146.1 "crushable"): small parts crush handler; lets trucks and cars through, was small_building
+	{props "wood" "burning" "parts" "construction" "no_destroyed_stamp"}
+	("armor_medium" args 0.7)
+
+	{Volume "body6"
+		{Tags "body" "fire"}
+		{Thickness 10}
+		{able {visible 0}}
+	}            
+	{props "small"}	; 2026-12-04 owner 146.1 "Are there entities missing on crush effect that probably should have them, be generous with allowing things to pass since its binary" (146.1 "crushable"): small parts crush handler; lets trucks and cars through, props added (were not there)
+}

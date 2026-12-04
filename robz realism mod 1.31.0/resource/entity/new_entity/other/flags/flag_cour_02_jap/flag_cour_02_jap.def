@@ -6,4 +6,5 @@
 		{Tags  "fire" "body"}
 		{material "wood"}	; 2026-12-03 owner "get all the entities done": added: no material tag, so the ray cast read the fallback steelEquivalent 1.0 (100 x wood); flag_cour_01 and GoH flag_hanging are wood [G]
 	}
+	{props "fence" "wood"}	; 2026-12-04 owner 146.1 "Are there entities missing on crush effect that probably should have them, be generous with allowing things to pass since its binary" (146.1 "crushable"): the wood fence break deletes it on a crush, props added (were not there)
 }

@@ -1,0 +1,15 @@
+; 2026-12-04 owner 146.1 "Are there entities missing on crush effect that probably should have them, be generous with allowing things to pass since its binary" (146.1 "crushable"): copy of the base game def (Men of War Assault Squad 2 resource/entity paks, same path), it had no mod copy;
+; only the dated lines differ from the base game text
+{game_entity
+	(include "/properties/construction.inc")
+	{Extension "switcher.mdl"}
+	{props "switch" "steel"}
+	{obstacleID "stuff"}	; 2026-12-04 owner 146.1 "Are there entities missing on crush effect that probably should have them, be generous with allowing things to pass since its binary" (146.1 "crushable"): the steel fence break deletes it on a crush, was unbreakable
+	("armor_disable_damage_acc")
+	{Volume "switch"
+		{Tags  "lock"}
+		{Thickness 50}
+		{able {touch 1}}
+	}
+	{props "fence"}	; 2026-12-04 owner 146.1 "Are there entities missing on crush effect that probably should have them, be generous with allowing things to pass since its binary" (146.1 "crushable"): the steel fence break deletes it on a crush, props added (were not there)
+}
