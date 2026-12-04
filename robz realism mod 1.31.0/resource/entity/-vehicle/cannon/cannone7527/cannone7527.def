@@ -70,7 +70,8 @@
 		}
 	}
 	{mass 900}
-	{armor {setting "wheel" {thickness 10}}}	; 2026-12-03 ("get all the entities done"): wooden spoked wheels with steel tyres 10 mm, [G] vehicle.ext solid_wheel 10 (the figure Gates of Hell gives such wheels; flag); was 14 (class armor_medium w 14, no source)
+	; earlier: 2026-12-03 ("get all the entities done"): wooden spoked wheels with steel tyres 10 mm, [G] vehicle.ext solid_wheel 10 (the figure Gates of Hell gives such wheels; flag); was 14 (class armor_medium w 14, no source)
+	{armor {setting "wheel" {thickness 1}}}	; 2026-12-03 (owner: "Fix set 126 and 127", Set 126 gun wheels by type): steel-rimmed wooden spoked wheel 1 [E]: mostly gaps, wood behind the rim; the volume reads steel, so 1 mm steel = about 65 mm wood (wood steel equivalent 0.015); [I] Cannone da 75/27 wooden spoked wheels with steel tyres (the old line says so); was 10
 	{Extension "cannone7527.mdl"}
 	(include "/properties/selection/cannon.inc"  scale(0.7))
 	{bone "basis"

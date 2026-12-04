@@ -8,7 +8,8 @@
 	{armor {setting "body" {thickness 3} {threshold {pierce {calibre 12}}} {durability {pierce {value 9}}}}}
 	{armor	; 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right"): per-part figures, Gates of Hell dshk_stan.def (real mm); one shield volume here; GoH shield1 and shield2 are both 8, one plate figure set, never a sum
 		{setting "shield" {thickness 8}}	; 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right"): shield 8 [G] dshk_stan.def shield1, shield2 8; was 4 (armor_medium class)
-		{setting "wheel" {thickness 10}}	; 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right"): solid wheels 10 [G] vehicle.ext solid_wheel macro thickness 10; was 14 (class figure against rifle bullets)
+		; earlier: 2026-11-30 (owner: "Then keep working on the armor updates", armour split; "Assume goh is right"): solid wheels 10 [G] vehicle.ext solid_wheel macro thickness 10; was 14 (class figure against rifle bullets)
+		{setting "wheel" {thickness 3}}	; 2026-12-03 (owner: "Fix set 126 and 127", Set 126 gun wheels by type): small steel spoked cart wheel 3 [E]: thin steel spokes and a narrow steel rim, mostly gaps; [I] DShK wheeled mount (Kolesnikov), small steel spoked wheels; was 10
 	}
 	{collider "cannon_small"}
 

@@ -32,6 +32,7 @@
 		}
 		{setting "wheel"
 			{thickness 0.5}	; 2026-11-30 (owner: "Then keep working on the armor updates"): [M] tyre 0.5, wheel macro (GoH properties/vehicle.ext:546-558) on wheelleft1 / wheelright1 (Type 98, same family: MACE +japan/cannon/20mm_type_98_aa/20mm_type_98_aa.def:11-12); was 14
+			{durability {pierce {koef 10}}}	; 2026-12-03 (owner: "Fix set 126 and 127", Set 126 gun wheels by type): wheel pierce wear koef 10 [E], as the class wheel area in cannon_armor.ext (this block does not use the class macro); a rifle round that harms the wheel wears 1/10 to 1/20 of it; was none (thickness x steel 1: one or two rifle hits broke the wheel)
 			{volumes "wheel*"}
 		}
 		{setting "body"

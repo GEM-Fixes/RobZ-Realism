@@ -27,7 +27,9 @@
 			{volumes "shield*"}
 		}
 		{setting "wheel"
-			{thickness 10}	; 2026-11-30 (owner: "Then keep working on the armor updates"): [M] wheel 10, solid_wheel (GoH properties/vehicle.ext:560-572) on wheelleft / wheelright (MACE +japan/cannon/150mm_type_96/150mm_type_96.def:11-12); was 14
+			; earlier: 2026-11-30 (owner: "Then keep working on the armor updates"): [M] wheel 10, solid_wheel (GoH properties/vehicle.ext:560-572) on wheelleft / wheelright (MACE +japan/cannon/150mm_type_96/150mm_type_96.def:11-12); was 14
+			{thickness 4}	; 2026-12-03 (owner: "Fix set 126 and 127", Set 126 gun wheels by type): steel disc or cast wheel with a solid rubber tyre 4 [E]: the disc counts (3 to 5 mm), the rubber adds no steel; [I] Type 96 15 cm howitzer, motor towed: steel wheels with solid rubber tyres (low confidence); was 10
+			{durability {pierce {koef 10}}}	; 2026-12-03 (owner: "Fix set 126 and 127", Set 126 gun wheels by type): wheel pierce wear koef 10 [E], as the class wheel area in cannon_armor.ext (this block does not use the class macro); a rifle round that harms the wheel wears 1/10 to 1/20 of it; was none (thickness x steel 1: one or two rifle hits broke the wheel)
 			{volumes "wheel*"}
 		}
 		{setting "body"

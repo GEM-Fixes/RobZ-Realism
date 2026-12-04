@@ -5504,6 +5504,30 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                     preview_small.dds; minimap.dds in the base game minimap style; header.dds out.
                   - material.set flesh: steelEquivalent 0.001 added (was none = engine 1.0, 1000 mm
                     per metre by ray cast); now 1 mm per metre [E]. Main session edit, not run [T].
+            RESULT gunwheels, wave 23 second round, Set 126 (checked 22:45; 48 files, +77 -21 lines, CRLF,
+                  no apostrophes; not run [T]). Records E:/arsenal-tmp/wave23/gunwheels.records.md,
+                  table gunwheels/table.tsv (121 defs), originals gunwheels/orig/.
+                  - Cause [V code]: the gun wheel area had a thickness and no durability, so one hit
+                    that could harm a wheel wore half or all of it (0.5 mm tyre: 1 rifle hit).
+                  - cannon_armor.ext: wheel area durability pierce koef 10 [E]; class wheel figure
+                    light 10 -> 0.5, medium and heavy 14 -> 0.5 (pneumatic, 100 of 121 defs).
+                    30 defs with an own armour block got the same koef 10 line.
+                  - Own lines by type [E]: full steel 6 (155gpf, 155mm_mle1917); steel disc with
+                    solid rubber 4 (sIG 33, leFH 18 x2, Moerser 18, 17 cm K18, sFH 18 x2, Type 90,
+                    Type 96); wooden spoked 1 (76 mm M1909 x3, Cannone 75/27, Type 91, Type 41);
+                    steel cart wheel 3 (DShK mount, cannon/maxim, maxim_1910_30, SG-43);
+                    pneumatic 0.5 (BL 6 inch, BL 7.2 inch, Type 4 75 mm x2, 44M, sWG 41).
+                  - Hits to break head-on: pneumatic rifle 10, MG AP 20, DShK 10 (was 1 / 2 / 1);
+                    disc 4 rifle 10 at 0 m, 20 at 62 m, none at 125 m; full steel 6 rifle 10 at 0 m.
+                  - Note: sFH 18, leFH 18 and others go from 10 [G] to 4 [E]: the type figure
+                    replaces the Gates of Hell solid wheel figure (owner order: by wheel type).
+                  - Limit [V code]: wear per hit is capped, an AP shell wears a wheel like a rifle
+                    ball; blast durability = thickness, so former 10 / 14 wheels break easier to blast.
+                  - cannon.inc unchanged (main script does nothing on a wheel hit; bs3 tears wheels).
+                  - Q-115 (Set 129): Pak 38 / Pak 40 and the Soviet sponge tyre guns stay 0.5 or go
+                    to disc 4; type_89 0.5 against 155gpf 6 (same model); type4_200mm, Type 91,
+                    Type 96 low confidence.
+                  - Test: gun tyre about 10 rifle hits; sFH 18 wheel unharmed by rifles past 70 m.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat

@@ -42,6 +42,7 @@
 		}
 		{setting "wheel"
 			{thickness %w}
+			{durability {pierce {koef 10}}}	; 2026-12-03 (owner: "Fix set 126 and 127", Set 126 gun wheels by type): wheel pierce wear koef 10 [E], durability = 10 x wheel thickness: a rifle round that harms a wheel wears 1/10 to 1/20 of it (eGameEntityArmor.cpp:201-213, threshold = thickness / projectileDamageThreshold), so a pneumatic tyre goes after 10 rifle or 20 machine gun hits, as the car tyres (car.ext koef 5, threshold 1, about 10 hits); was none (engine default thickness x steel 1: one or two rifle hits broke any gun wheel); blast unchanged
 			{volumes "wheel*"}
 		}
 		{setting "body"
@@ -70,17 +71,20 @@
 ; armor_light: calls "armor_cannon"
 ;   e.g. ("armor_light" args 0.5)
 (define "armor_light"
-	("armor_cannon" tur(7) t_thr(3) t_dur(10) s(4) b(10) w(10))
+	; 2026-12-03 (owner: "Fix set 126 and 127", Set 126 gun wheels by type): w 10 -> 0.5, pneumatic tyre, the most common gun wheel; other wheel types by an own line in the def; was w(10)
+	("armor_cannon" tur(7) t_thr(3) t_dur(10) s(4) b(10) w(0.5))
 )
 ; armor_medium: calls "armor_cannon"
 ;   e.g. ("armor_medium" args 1.0)
 (define "armor_medium"
-	("armor_cannon" tur(7) t_thr(6) t_dur(15) s(4) b(10) w(14))
+	; 2026-12-03 (owner: "Fix set 126 and 127", Set 126 gun wheels by type): w 14 -> 0.5, pneumatic tyre, the most common gun wheel; other wheel types by an own line in the def; was w(14)
+	("armor_cannon" tur(7) t_thr(6) t_dur(15) s(4) b(10) w(0.5))
 )
 ; armor_heavy: calls "armor_cannon"
 ;   e.g. ("armor_heavy" args 0.8)
 (define "armor_heavy"
-	("armor_cannon" tur(7) t_thr(7) t_dur(20) s(10) b(10) w(14))
+	; 2026-12-03 (owner: "Fix set 126 and 127", Set 126 gun wheels by type): w 14 -> 0.5, pneumatic tyre, the most common gun wheel; other wheel types by an own line in the def; was w(14)
+	("armor_cannon" tur(7) t_thr(7) t_dur(20) s(10) b(10) w(0.5))
 )
 
 

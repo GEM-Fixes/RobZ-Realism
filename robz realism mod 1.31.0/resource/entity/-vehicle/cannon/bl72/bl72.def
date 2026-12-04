@@ -26,7 +26,9 @@
 			{volumes "shield*"}
 		}
 		{setting "wheel"
-			{thickness 14}	; as the class macro gave it (goh gives this gun no wheel figure)
+			; earlier: as the class macro gave it (goh gives this gun no wheel figure)
+			{thickness 0.5}	; 2026-12-03 (owner: "Fix set 126 and 127", Set 126 gun wheels by type): pneumatic tyre 0.5 (owner 86.1 tyre figure, same as vehicle tyres); [I] BL 7.2 inch howitzer, large pneumatic tyres (six wheel volumes in the model); was 14
+			{durability {pierce {koef 10}}}	; 2026-12-03 (owner: "Fix set 126 and 127", Set 126 gun wheels by type): wheel pierce wear koef 10 [E], as the class wheel area in cannon_armor.ext (this block does not use the class macro); a rifle round that harms the wheel wears 1/10 to 1/20 of it; was none (thickness x steel 1: one or two rifle hits broke the wheel)
 			{volumes "wheel*"}
 		}
 		{setting "body"

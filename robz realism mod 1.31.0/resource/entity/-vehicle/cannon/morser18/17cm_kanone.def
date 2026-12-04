@@ -13,7 +13,8 @@
 	{volume "gun_rot" {thickness 7}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_rot 7 cradle/mount (119.2: cradles at 7), was 50/50/50/50/50/50
 	{volume "gunback" {thickness 7}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gunback 7 cradle/mount (119.2: cradles at 7), was 50/50/50/50/50/50
 	{armor {setting "body" {thickness 25}}}	; 2026-12-03 armour split ("Then keep working on the armor updates"; 85.1 "use actual"): body 25 [G] 170mm_k18.def:16 cannon_thickness 25, per-def figure of this gun (not the class 8), was 10
-	{armor {setting "wheel" {thickness 10}}}	; 2026-12-03 armour split ("Then keep working on the armor updates"; 85.1 "use actual"): wheel 10 [G] 170mm_k18.def:10-13 solid wheel, was 14
+	; earlier: 2026-12-03 armour split ("Then keep working on the armor updates"; 85.1 "use actual"): wheel 10 [G] 170mm_k18.def:10-13 solid wheel, was 14
+	{armor {setting "wheel" {thickness 4}}}	; 2026-12-03 (owner: "Fix set 126 and 127", Set 126 gun wheels by type): steel disc or cast wheel with a solid rubber tyre 4 [E]: the disc counts (3 to 5 mm), the rubber adds no steel; [I] cast steel road wheels with solid rubber tyres (GoH sorts it solid_wheel); was 10
 	{placer
 		{place "gunner" {visor "main"} {useVision 0}}
 		{place "commander" {visor "main"} {useVision 0}}
