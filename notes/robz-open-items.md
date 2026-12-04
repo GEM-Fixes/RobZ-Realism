@@ -6242,6 +6242,14 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   Three tank crew breeds under set/breed/mp/ger use the skin ger_ss_tankman with
                   nation ger2 (listed only). TEST: Germany shows no SS infantry card, ger_ss shows all
                   of them in the old order, game.log has no include error.
+            N-120 OWNER 01:54 2026-12-04: "More damage should probably be done in collisions no? Especially
+                  when forced on by a tank. Things like a gun should get wrecked if its in the way,
+                  although idk if guns collide right now". Answer given: guns do take contact today
+                  (cannon.inc on contact: a tank touching the body destroys the gun at any speed) [V
+                  script]. Set 143 is replaced by Set 144, a harder version: a tank that keeps
+                  driving wrecks what is in its way from 5 km/h (guns up to its own weight class,
+                  cars, trucks, bikes), more part damage between vehicles of like weight, the
+                  striker pays too. NOTHING WRITTEN: waits for the owner yes (describe first, N-118).
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat
