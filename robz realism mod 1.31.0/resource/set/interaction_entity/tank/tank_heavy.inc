@@ -1998,35 +1998,37 @@
 		hit_tank__tank_destroy(0)
 		hit_engine__engine_brake(0)
 	)
-	("damage_process_bullet_hit"
-		staff(highvel_medium)
-
-		hit_body__explosive(0)
-		hit_body__engine_burn(0)
-		hit_body__body_destroy(0)
-		hit_body__body_brake(0)
-
-		hit_tank__inter_spall(0.075)
-		hit_tank__kill_charger(0.1)
-		hit_tank__kill_gunner(0.1)
-		hit_tank__kill_driver(0.1)
-		hit_tank__kill_commander(0.1)
-		hit_tank__kill_gunner2(0.1)
-
-		hit_body__ammo_fire(0.0132)
-		hit_turret__ammo_fire(0.0066)
-		;--------------------------
-		hit_body__engine_brake(0)
-		crew_shock_time(6)
-		;--------------------------
-		hit_turret__explosive(0)
-		hit_turret_front__gun_brake(0)
-		hit_turret__turret_destroy(0)
-		hit_turret__turret_brake(0)
-		imp(0)
-		hit_tank__tank_destroy(0)
-		hit_engine__engine_brake(0)
-	)
+	; 2026-12-04 owner: "Fix the proven faults" (review leftovers 4): this row was an exact copy of the highvel_medium row above (same staff,
+	;   same values), so a medium high-velocity hit rolled spall and seat kills twice. Copy commented out. Was:
+;	("damage_process_bullet_hit"
+;		staff(highvel_medium)
+;
+;		hit_body__explosive(0)
+;		hit_body__engine_burn(0)
+;		hit_body__body_destroy(0)
+;		hit_body__body_brake(0)
+;
+;		hit_tank__inter_spall(0.075)
+;		hit_tank__kill_charger(0.1)
+;		hit_tank__kill_gunner(0.1)
+;		hit_tank__kill_driver(0.1)
+;		hit_tank__kill_commander(0.1)
+;		hit_tank__kill_gunner2(0.1)
+;
+;		hit_body__ammo_fire(0.0132)
+;		hit_turret__ammo_fire(0.0066)
+;		;--------------------------
+;		hit_body__engine_brake(0)
+;		crew_shock_time(6)
+;		;--------------------------
+;		hit_turret__explosive(0)
+;		hit_turret_front__gun_brake(0)
+;		hit_turret__turret_destroy(0)
+;		hit_turret__turret_brake(0)
+;		imp(0)
+;		hit_tank__tank_destroy(0)
+;		hit_engine__engine_brake(0)
+;	)
 	("damage_process_bullet_hit"
 		staff(highvel_small)
 

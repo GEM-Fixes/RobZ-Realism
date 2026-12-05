@@ -444,6 +444,15 @@
 				{delay 4{crew_emit}{call "engine stop view"}}
 				{delay 6{crew_emit}{call "engine stop view"}}
 			}
+			; 2026-12-04 owner: "Fix the proven faults" (review leftovers 1): the knock-out ends as a wreck, as the tank.inc knock-outs (review
+			;   fixes A4) and safety_fire.inc robz_fire_ko: mp_destroy 1 s after the last crew_emit (6 s). Was: tag destroyed
+			;   only, no mp_destroy, so the hull stayed whole.
+			; ALERT robz_turret_ko_crew_left: the crew is still aboard (operatable) when the wreck is made. Costs one test per
+			;   turret knock-out.
+			{delay 7
+				{if operatable {con "ROBZ-ALERT robz_turret_ko_crew_left: crew still aboard 7 s after the turret knock-out, wreck made anyway, in general_scripts_defines.inc turret_destroyed"}}
+				{call "mp_destroy"}
+			}
 		}
 	}
 	; crew_bail: {delay {call} {able} {if}}
@@ -618,6 +627,15 @@
 		{call "burn_emit"}
 		("crew_bail")
 		{tags add "destroyed"}
+		; 2026-12-04 owner: "Fix the proven faults" (review leftovers 1): the fire knock-out ends as a wreck, as the tank.inc knock-outs (review
+		;   fixes A4): mp_destroy 1 s after the last crew_emit. crew_bail starts after 2-6 s and emits at +2, +4, +6, so
+		;   the last emit comes at 12 s at most: 13 s here. Was: tag destroyed only, no mp_destroy.
+		; ALERT robz_fuel_fire_ko_crew_left: the crew is still aboard (operatable) when the wreck is made. Costs one test
+		;   per fire knock-out.
+		{delay 13
+			{if operatable {con "ROBZ-ALERT robz_fuel_fire_ko_crew_left: crew still aboard 13 s after the fire knock-out, wreck made anyway, in general_scripts_defines.inc fuel_fire_2"}}
+			{call "mp_destroy"}
+		}
 		{set "fuel_leak" 1}
 		{delay 300 50
 			{if rand 0.5

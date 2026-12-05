@@ -27,6 +27,11 @@ yet: the map picture batch, still running.
   launcher rounds, rounds the engine counts as 0 left out, unresolved item names reported. 156 defs rewritten;
   13 explode / burn-out answers changed (Stuka zu Fuss, Nebelwerfer 42 and s.W.G. 41 now explode). 49 sub-mod
   copies of robz shrapnel canister regenerated. Values: BALANCE.md 0zzzv. Open: notes/robz-open-items.md N-179.
+- Leftovers (owner: "Fix the proven faults"): a tank knocked out by a turret kill or an engine fire now also ends
+  as a wreck (mp_destroy after the crew bails); heavy tanks no longer roll spall twice for a medium high-velocity
+  hit (a copied row); two empty handlers and two copied unit.reg blocks commented out. Two new alerts. Not
+  changed: the M5A1 engineer tank override (its explosion already goes through the load gate; owner question),
+  the fire band rule (table for the owner). N-180.
 
 ## Slow cook-off and propellant (cookoff build 1 and 2, 2026-12-04, not run in the game)
 

@@ -165,6 +165,17 @@ game [T]. Records: E:\arsenal-tmp\wave23\review\fix.records.md. Open: notes/robz
 - Alerts: robz_car_blast_ko_failed, robz_moto_blast_ko_failed, robz_goliath_twice, robz_sturmtiger_no_gate;
   robz_pierce_ko_twice changed.
 
+Leftovers (2026-12-04, owner: "Fix the proven faults"; N-180, not run in the game). turret_destroyed and
+fuel_fire_2 (tank/general_scripts_defines.inc) end in mp_destroy, 1 s after the last crew emit (7 s and 13 s);
+was tag destroyed only. tank_heavy.inc: the second, identical highvel_medium bullet_hit row is commented out, so
+crew kill 0.1 per seat, inter spall 0.075 and ammo fire 0.0132 / 0.0066 roll once per hit (were rolled twice).
+tank.inc: the two empty {on bullet_hit} of light tank turret and light_turret commented out (no effect). unit.reg:
+second copies of bedford_eng and crusaderaa1 commented out (same lines); type1hmg_stan_fix keeps two different
+blocks (structure type1hmg_stan_fix, then mgun_stan; the last is used [I]). Not changed: mp_destroy kills no crew
+and comes after the bail-out; m5a1_eng mp_destroy override (explosion, already gated; owner question); the fire
+band against the class propellant reference (98 defs under 40 % or over 160 %: E:\arsenal-tmp\wave23\review\left\
+fireband.md). Alerts: robz_turret_ko_crew_left, robz_fuel_fire_ko_crew_left.
+
 ## 0zzzu. Slow cook-off of burning vehicles; propellant drives the ammunition fire chance
 
 Owner 2026-12-04: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general."; then "Handle propellants as well"; then (Build 2) "Yes, tanks too".

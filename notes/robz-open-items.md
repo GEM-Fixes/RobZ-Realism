@@ -7314,6 +7314,29 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   Game tests: Goliath killed once and twice; Stuka zu Fuss hit (explodes); a car killed by HE (quiet
                   wreck); T-34 engine hit (diesel fire rate); MG jam then fix; game.log free of the new ROBZ-ALERT
                   lines.
+            N-180 RESULT 2026-12-04 review leftovers, owner: "Fix the proven faults". Each leftover of N-179 read in the
+                  files first. BALANCE 0zzzv (leftovers), alerts: notes/robz-script-alerts.md (review leftovers).
+                  Nothing run in game.
+                  Held, fixed: 1 turret_destroyed and fuel_fire_2 (gsd) now call mp_destroy 1 s after the last crew_emit
+                  (7 s, 13 s), alerts robz_turret_ko_crew_left and robz_fuel_fire_ko_crew_left; 4 tank_heavy.inc second
+                  highvel_medium row was an exact copy (rolled twice), commented out; tank_light.inc shell_big fg rows
+                  differ (1885 and 2030), left; 5 the two empty {on bullet_hit} in tank.inc commented out; 7 unit.reg
+                  second copies of bedford_eng and crusaderaa1 commented out; 8 alert rows corrected: canister ring
+                  band, fire fill (define not called), fire class reference, 7 line references.
+                  Did not hold: 2 m5a1_eng mp_destroy override calls explosion, which goes through the gate in
+                  vehicle.inc (robz_nx_check), so no explosion without a passing load; 3 mp_destroy kills no crew
+                  (kill_crew commented out) and comes 1 s after the last emit.
+                  Listed only: 6 dead include files (nothing includes them): human_backup.inc, human_full_test.inc,
+                  tank/safeties/blast_safety.inc, contact_safety.inc, combat_capable_check_blast.inc,
+                  damage_counter_blast_add1-10.inc; 7 type1hmg_stan_fix has two different blocks (last wins [I]:
+                  mgun_stan); 9 fire band table, 98 defs under 40 % or over 160 % of the class reference
+                  (E:\arsenal-tmp\wave23\review\left\fireband.md).
+                  Open (owner): m5a1_eng override makes every knock-out of a loaded M5A1 engineer tank explode (over 2
+                  kg) or burn out (under), now also from the knock-outs that call mp_destroy; comment it out as on m5a1?
+                  fire band rule for vehicles far from their class; robz_fire_load_class_missing alert text still says
+                  250; pb_a edge above pb_b in some propellant rows [I].
+                  Game tests: turret knocked out (crew out, then wreck, no alert); engine fire (wreck after the crew);
+                  heavy tank hit by medium high-velocity rounds (spall rate).
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

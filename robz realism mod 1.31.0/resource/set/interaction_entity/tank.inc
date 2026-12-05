@@ -2116,7 +2116,8 @@
 ;			}
 ;		}
 ;	}
-	{on bullet_hit}
+	; 2026-12-04 owner: "Fix the proven faults" (review leftovers 5): empty handler left by the tear rule job, nothing depends on it. Was:
+	;{on bullet_hit}
 }
 
 {"light_turret" ; turret for btr, car, ...
@@ -2128,7 +2129,8 @@
 ;			}
 ;		}
 ;	}
-	{on bullet_hit}
+	; 2026-12-04 owner: "Fix the proven faults" (review leftovers 5): empty handler left by the tear rule job, nothing depends on it. Was:
+	;{on bullet_hit}
 }
 
 {"armored_car"
