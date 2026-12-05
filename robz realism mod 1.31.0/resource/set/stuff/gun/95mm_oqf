@@ -23,6 +23,12 @@
 			{PrepareCursor "cannon_shot"}
 		}
 	)
+	{gravity 12.128}	; 2026-12-05 directgrav (owner: "Direct fire guns should use the scaled max range where 250 equals 2km vs their actual full range scaled to determine the amount of gravity needed. Only exception is there should be a cap like things like the brumbar had so things cant hill camp"): 45 deg range = real max range 7315 m [H] x 0.125 (250 game m = 2000 real m) = 914.4 m; gravity = 330^2 / (9.82 x 914.4) at speed 330; was gravity 8 (blocks with their own gravity now follow this line: fg 10)
+	{parameters "heat" {gravity 28.177}}	; 2026-12-05 directgrav (owner: "Direct fire guns should use the scaled max range where 250 equals 2km vs their actual full range scaled to determine the amount of gravity needed. Only exception is there should be a cap like things like the brumbar had so things cant hill camp"): heat speed 503, same 45 deg range 914.4 m; was gravity 8
+	{parameters "heata" {gravity 28.177}}	; 2026-12-05 directgrav (owner: "Direct fire guns should use the scaled max range where 250 equals 2km vs their actual full range scaled to determine the amount of gravity needed. Only exception is there should be a cap like things like the brumbar had so things cant hill camp"): heata speed 503, same 45 deg range 914.4 m; was gravity 8
+	{parameters "heatb" {gravity 28.177}}	; 2026-12-05 directgrav (owner: "Direct fire guns should use the scaled max range where 250 equals 2km vs their actual full range scaled to determine the amount of gravity needed. Only exception is there should be a cap like things like the brumbar had so things cant hill camp"): heatb speed 503, same 45 deg range 914.4 m; was gravity 8
+	{parameters "heatc" {gravity 28.177}}	; 2026-12-05 directgrav (owner: "Direct fire guns should use the scaled max range where 250 equals 2km vs their actual full range scaled to determine the amount of gravity needed. Only exception is there should be a cap like things like the brumbar had so things cant hill camp"): heatc speed 503, same 45 deg range 914.4 m; was gravity 8
+	{parameters "heat_shell" {gravity 28.177}}	; 2026-12-05 directgrav (owner: "Direct fire guns should use the scaled max range where 250 equals 2km vs their actual full range scaled to determine the amount of gravity needed. Only exception is there should be a cap like things like the brumbar had so things cant hill camp"): heat_shell speed 503, same 45 deg range 914.4 m; was gravity 8
 }
 
 

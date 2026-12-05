@@ -12,4 +12,5 @@
 	{parameters "fg" {range 120 130}}
 
 
+	{gravity 366.6}	; 2026-12-05 directgrav (owner: "Direct fire guns should use the scaled max range where 250 equals 2km vs their actual full range scaled to determine the amount of gravity needed. Only exception is there should be a cap like things like the brumbar had so things cant hill camp"): 45 deg range = real max range 1800 m [H] x 0.125 (250 game m = 2000 real m) = 225 m; gravity = 900^2 / (9.82 x 225) at speed 900; was gravity none (engine default) (blocks with their own gravity now follow this line: wp 10, fg 10)
 }

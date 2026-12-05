@@ -8091,6 +8091,28 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   now tighten; max range unchanged; 2-PC MP no out of sync.
                   Notes: robz-vetaudit.md (last section). BALANCE.md 0zzzzzb.
                   Records: E:/arsenal-tmp/wave23/vetbonus.records.md.
+            N-229 RESULT 02:33 2026-12-05 direct-fire gun gravity (job directgrav), owner: "Direct fire
+                  guns should use the scaled max range where 250 equals 2km vs their actual full range scaled to
+                  determine the amount of gravity needed. Only exception is there should be a cap like things like
+                  the brumbar had so things can't hill camp". DONE [T]: 194 gun files of the rangescale groups
+                  direct_hv (136) and direct_lowvel (58), 1191 lines appended (default {gravity} plus {parameters
+                  "tag" {gravity}} per round speed, 31 of them for preset-set blocks in 14 vet / elite files):
+                  gravity = speed^2 / (9.82 x R45), R45 = real max range x 0.125; capped at 1466 m = the Brummbar 45
+                  deg range before (150mm_stuh43 speed 240 gravity 4; no explicit cap exists) on 84 files; raised on
+                  17 files so the aimed range needs no more than the lowest elevation limit minus 1 deg; 93 on the
+                  rule. Real ranges: 149 [H], 6 [I] twin guns, 39 [E] ((v / v ref)^1.5 from a sourced gun). Aimed
+                  ranges, aa_autocannon (25), 125mm_ampulomet, 290mm_mortar and indirect modes unchanged. 75mm_41m
+                  and 75mm_41m_vet included. rangescale check counts unchanged (535 ok, 61 exception, 4 off, 3
+                  noreal); tools/rangescale/lib.js reads the nearest scale block per ammo (test 137 PASS).
+                  OPEN: (1) OWNER: the cap = the old Brummbar 45 deg range, 1466 m (11.7 km real)? my pick yes. (2)
+                  OWNER: AA guns and autocannons (aa_autocannon) under the same rule? my pick leave out. (3) OWNER:
+                  keep the elevation floor (17 guns, mostly published ranges that look like effective ranges: 2-pdr,
+                  PaK 38, 25 mm, QF 3-inch)? my pick keep. (4) game: shot drop at the aimed range for a low velocity
+                  gun (Brummbar, KwK 37) and a high velocity gun (Pak 40, Flak 36): hits land, arc top 5 to 8 m;
+                  reach from a 20 m hill (Pak 40 aimed at 200 m lands near 320 m, was 1400 m); elevation floor guns
+                  still fire at their aimed range; AI duels do not hit near cover more; game.log clean.
+                  Notes: robz-direct-gravity.md, robz-weapon-scales.md (last bullet). BALANCE.md 0zzzzzc.
+                  Records: E:/arsenal-tmp/wave23/directgrav.records.md.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

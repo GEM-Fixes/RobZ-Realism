@@ -366,3 +366,9 @@ A new group needs: a name (a-z 0-9 _), an aim (direct, adaptive, curved or prese
   - raketenwerfer43 (range 120, group cap 90): keep 120 and name a tier for the carriage launcher, or lower it. Real effective range 230 m against 150 m for the Panzerschreck (game 75), so 120 keeps the same half scale.
   - rifle grenades em3_mark1 65, garand_grenade 75, type99rifle_at 75 against the 95 of rifle_grenade.pattern: name them a second tier (65 to 75) or raise them.
 - Still open from the gun audit (notes/robz-gunaxis.md, Finding 5): range and velocity values that differ from the real data (sIG 33, leIG 18, M43, Type 38, Type 41, Resita, GPF, obice 149/40, M7, Skoda).
+- Owner order of 2026-12-05 ("Direct fire guns should use the scaled max range where 250 ..."), done (BALANCE.md
+  0zzzzzc, notes/robz-direct-gravity.md, open item N-229) [computed, not run in the game]: the direct groups
+  `direct_hv` and `direct_lowvel` (194 files) get gravity per round = speed^2 / (9.82 x R45), R45 = real max range x
+  0.125, capped at 1466 m (the Brummbar 45 deg range before) and raised where the gun elevation limit would block the
+  aimed range. Aimed ranges unchanged; `aa_autocannon` and the indirect groups unchanged. The group notes in
+  range_scale.rules.inc say so; tools/rangescale reads the new per-ammo lines.

@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzc. Direct-fire guns: gravity from the real max range x 0.125, capped at the Brummbar range (2026-12-05)
 0zzzzzb. Veteran and elite guns: zeroing for artillery, stealth for cannons (2026-12-05)
 0zzzzza. Price model: anchors dropped, card prices from the formula alone (2026-12-05)
 0zzzzx. Price model: specialist classes, anchors, radio by calibre, Japan sequences, cards refreshed (2026-12-05)
@@ -142,6 +143,36 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzc. Direct-fire guns: gravity from the real max range x 0.125, capped at the Brummbar range
+
+Owner 2026-12-05: "Direct fire guns should use the scaled max range where 250 equals 2km vs their actual full range
+scaled to determine the amount of gravity needed. Only exception is there should be a cap like things like the brumbar
+had so things can't hill camp". Not run in the game [T]. Full table: notes/robz-direct-gravity.md.
+
+Rule [I]: gravity per round = speed^2 / (9.82 x R45); R45 = real max range x 0.125 (250 game m = 2000 real m);
+real muzzle velocity kept; aimed ranges unchanged. Cap [I]: R45 at most 1466 m, the Brummbar 45 deg range before
+(speed 240, gravity 4); no explicit Brummbar cap exists. Elevation floor: R45 raised where the aimed range would
+need more than the lowest gun elevation limit minus 1 deg.
+
+| group         | files | rule | capped | elevation floor | old gravity, default round       | new gravity  |
+|---------------|-------|------|--------|-----------------|----------------------------------|--------------|
+| direct_hv     |   136 |   60 |     60 |              16 | 1.5 (129), 1.44 (1), none (6)    | 14.6 to 720  |
+| direct_lowvel |    58 |   33 |     24 |               1 | 4 (54), 1, 4.44, 6, 8 (1 each)   | 9.5 to 53.2  |
+
+| example        | real m      | R45 m  | speed | gravity old -> new | from a 20 m hill, aimed at A, lands at |
+|----------------|-------------|--------|-------|--------------------|----------------------------------------|
+| 75mm_pak40     |  7678 [H]   |  959.8 |   792 | 1.5 -> 66.555      | A 200: 319 m (was 1409 m)              |
+| 88mm_flak36    | 14860 [H]   | 1466 c |   810 | 1.5 -> 45.575      | A 230: 382 m (was 1455 m)              |
+| 75mm_kwk37     |  6200 [H]   |  775.0 |   440 | 4 -> 25.439        | A 180: 287 m (was 543 m)               |
+| 150mm_stuh43   |  4572 [H]   |  571.5 |   240 | 4 -> 10.263        | A 190: 272 m (was 355 m)               |
+| 75mm_41m       |  6876 [E]   |  859.5 |   450 | 4 -> 23.992        | A 190: 302 m (was 559 m)               |
+| 50mm_pak38     |  2700 [H]   | 433.4 f|   835 | 1.5 -> 163.81      | A 200: launch 13 deg                   |
+
+c = capped, f = elevation floor. 39 of 194 real ranges are estimates [E]. Not changed: aa_autocannon (25),
+125mm_ampulomet, 290mm_mortar, indirect groups. Open: cap reading (pick 1466 m); AA and autocannons (pick leave
+out); elevation floor (pick keep); effective-like published ranges (pick keep). Records:
+E:/arsenal-tmp/wave23/directgrav.records.md.
 
 ## 0zzzzzb. Veteran and elite guns: zeroing for artillery, stealth for cannons
 

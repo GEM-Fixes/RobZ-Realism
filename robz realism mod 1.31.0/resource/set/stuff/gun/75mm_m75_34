@@ -7,4 +7,6 @@
 		("damage_heat" damage(70) max(200))
 	}
 	{parameters "ap"	{speed 700}	{gravity 1.887635}}	; 2026-12-05 owner: "Fix the Axis minor guns": was 624 m/s (the 75/32) and gravity 1.5; 75/34 AP about 700 m/s [H en.wikipedia Carro Armato P 40]; HE and EP stay 624; gravity 1.5 x (700 / 624)^2 rounded down, 45 deg range 26434 m kept [T]
+	{gravity 27.047}	; 2026-12-05 directgrav (owner: "Direct fire guns should use the scaled max range where 250 equals 2km vs their actual full range scaled to determine the amount of gravity needed. Only exception is there should be a cap like things like the brumbar had so things cant hill camp"): 45 deg range = real max range 12500 m [H] x 0.125 (250 game m = 2000 real m) = 1562.5 m, capped at 1466 m (the Brummbar 45 deg range before: speed 240 gravity 4); gravity = 624^2 / (9.82 x 1466) at speed 624; was gravity 1.5 (blocks with their own gravity now follow this line: wp 10, fg 10)
+	{parameters "ap" {gravity 34.037}}	; 2026-12-05 directgrav (owner: "Direct fire guns should use the scaled max range where 250 equals 2km vs their actual full range scaled to determine the amount of gravity needed. Only exception is there should be a cap like things like the brumbar had so things cant hill camp"): ap speed 700, same 45 deg range 1466 m; was gravity 1.887635
 }

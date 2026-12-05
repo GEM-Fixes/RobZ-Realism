@@ -11,6 +11,20 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Direct-fire guns: gravity from the real max range, capped at the Brummbar range (2026-12-05, not run in the game)
+
+Owner 2026-12-05: "Direct fire guns should use the scaled max range where 250 equals 2km vs their actual full range
+scaled to determine the amount of gravity needed. Only exception is there should be a cap like things like the brumbar
+had so things can't hill camp".
+- 194 direct-fire gun files (rangescale groups direct_hv and direct_lowvel): gravity per round = speed^2 /
+  (9.82 x R45), R45 = real max range x 0.125; capped at 1466 m (the Brummbar 45 deg range before; 84 files);
+  raised where the elevation limit would block the aimed range (17 files). 1191 lines appended, each with a
+  dated comment and the old value. Aimed ranges, AA guns, autocannons and indirect modes unchanged.
+- Shells now arc: a Pak 40 on a 20 m hill aimed at 200 m lands about 320 m out (was about 1400 m).
+- range_scale.rules.inc group notes; tools/rangescale reads the new per-ammo lines (check counts unchanged).
+- Notes N-229; BALANCE 0zzzzzc; notes/robz-direct-gravity.md; records E:/arsenal-tmp/wave23/directgrav.records.md.
+
+
 ## Kamikaze card: hand price 18 (2026-12-05, not run in the game)
 
 Owner 2026-12-05: "Kamikazes are a special case as well and should be 18mp".
