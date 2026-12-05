@@ -117,4 +117,5 @@
 
 	{tag "robz_tear_no_wheel"}	; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally": the four wheel volumes ride bone pivot_front (the front carriage), so a wheel tear would throw the carriage: flat only. Was: none
 	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: shells 210 mm)
+	{tag "robz_nxt_120 robz_nxr_3"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 282.6 kg (count 730.8, other 0), explodes over 42.39 kg = count 109.62 (bucket 120), 2.59 counts per kg (bucket 3); was the gate robz_he_load over 37.5. build/loadgate/loadgate_gen.js, regenerated, do not edit
 }

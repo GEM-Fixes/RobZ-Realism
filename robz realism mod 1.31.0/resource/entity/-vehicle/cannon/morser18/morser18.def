@@ -122,4 +122,5 @@
 		{speed 0.0005}	; cannonarc2-20261128: as sFH 18 / leFH 18 turret
 	}	; cannonarc2-20261128
 	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: shells 210 mm)
+	{tag "robz_nxt_12 robz_nxr_2"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 34.7 kg (count 84.4, other 0), explodes over 5.21 kg = count 12.66 (bucket 12), 2.43 counts per kg (bucket 2); was the gate robz_he_load over 37.5. build/loadgate/loadgate_gen.js, regenerated, do not edit
 }

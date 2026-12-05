@@ -15,6 +15,8 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 
 ## Topics (newest first)
 
+0zzzt. Vehicle load gate: each vehicle explodes and blasts by its own base load (2026-12-04)
+0zzzs. Ammunition load: AP and HEAT on the HE scale (2026-12-04)
 0zzzr. Half-tracks: front tyre parts, wheel blocks, real masses, M3 speed, real gun loads (2026-12-04)
 0zzzq. Shrapnel and canister rounds moved to the sub-mod robz shrapnel canister; HE counts back (2026-12-04)
 0zzzp. One piece tear rule by cause: gun shields, wheels, trail legs, carriages, tank turrets (2026-12-04)
@@ -104,6 +106,86 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzt. Vehicle load gate: each vehicle explodes and blasts by its own base load
+
+Owner 2026-12-04: "set blast loads thresholds and sizes based on individual vehicles and their base loads".
+Standing rules kept: vehicles without meaningful explosives do not explode; engineer trucks and small guns do not;
+ammunition trucks and crates always do; shell blasts unchanged; no stowage factor; no engine change; tags only.
+Nothing in this topic has run in the game [T]. Table of every def: notes/robz-vehicle-load-gates.md.
+
+### The rule
+
+- B = kg of explosive that can detonate in the vehicle's base load: HE filler, HEAT charges, AP bursters (kg per
+  round from notes/robz-ammo-load-counts.md, 9 rounds estimated [E]), mortar bombs, rockets. Mines, charges and
+  launcher rounds in the own box count only on a vehicle with a gun. Not in B: the dynamite every tank carries,
+  frag and AT grenades, 20-25 mm rounds, small arms, passengers and their kit.
+- Gate: the vehicle may explode while its load is over max(2 kg, 0.15 x B), turned into engine counts with the
+  vehicle's own counts per kg; what is aboard but not in B (dynamite 21, belts) is added, so it cancels. Rounded to
+  the nearest E12 bucket (up to about 10 % off, median 5 %). B of 2 kg or less: never; it burns out, a gun gets
+  the quiet wreck.
+- Mortars (gun class: folder mortars/, prop mortar or truck_mortar; 15 defs incl. the Type 97 150 mm): always
+  robz_nxt_never whatever B, so the quiet wreck of cannon.inc (owner, standing:
+  "small guns and mortars neither explode nor burn out").
+- Blast: 0.65 x the kg still aboard, on the steps 2, 5, 10, 20, 40, 80, 160 kg (two blastwaves each on the
+  cube-root curve of 0zf, near c4 13.7 to 58.9, far c4 6.2 to 26.5, far radius 5 to 22 m). Was: one class blast
+  per tank class (c4 3 to 15 plus the overload row), none for cars and guns.
+- In practice: a gun tank with its full load explodes; it burns out instead only when nearly all of its rounds
+  are gone (the "gone" column). The blast shrinks as rounds are fired. A light tank or armoured car with a 20-37 mm gun
+  mostly has under 2 kg and never explodes (M5A1 with 2.7 kg just passes).
+
+### Ten well-known vehicles (full load)
+
+| def            | B kg  | gate kg | gate count | rounds gone before it burns out | blast step (kg) |
+|----------------|-------|---------|------------|---------------------------------|-----------------|
+| pz4h           | 28.1  | 4.2     | 68         | 73 of 86                        | 4 (20)          |
+| pz5g           | 23.1  | 3.5     | 68         | 70 of 82                        | 3 (10)          |
+| pz6e           | 43.5  | 6.5     | 120        | 77 of 91                        | 4 (20)          |
+| t34_3          | 30.4  | 4.6     | 82         | 48 of 55                        | 4 (20)          |
+| kv1            | 55.9  | 8.4     | 100        | 96 of 113                       | 4 (20)          |
+| is2            | 66.3  | 9.9     | 120        | 24 of 27                        | 5 (40)          |
+| m4a1           | 31.9  | 4.8     | 68         | 74 of 87                        | 4 (20)          |
+| cromwell_mk_iv | 23.0  | 3.5     | 56         | 53 of 63                        | 3 (10)          |
+| m5a1           | 2.7   | 2.0     | 220        | 37 of 146                       | 1 (2)           |
+| pak40          | 7.7   | 2.0     | 22         | 14 of 19                        | 1 (2)           |
+
+Gate count = engine count incl. the dynamite and other non-B items (IS-2: 71). Steps of all tagged defs at full
+load: s1 56, s2 53, s3 96, s4 92, s5 29, s6 11, s7 5.
+
+### Changed answers at full load (46 of 565)
+
+- Now burn out (34): armoured cars np_t48, m8grayhound, mk2daimler (3), staghound; cars botond, fiat35; light
+  tanks m15_contraereo, m3stuart_early, m3stuart_eng, mk7, mk7_43, pz1_ger2, pz2f, pz2l, pzkpfw38t_aufk, t60,
+  toldi1, toldi2; medium crusaderaa2, crusaderi, crusaderii, kblitz, welberwind, mk2a, mk3, mk3_43, turan1,
+  m4a3m (3), t34m (2).
+- Now explode (3): qf17, qf17_43, type4_75mm (were quiet wrecks; B 2.4 / 2.8 kg, just over the floor).
+- Now quiet wreck (9 mortars, by the mortar rule; they exploded before): 4_2_inch_mk_ii,
+  4_2_inch_mortar_m_2, 81mm_brandt_usa, pm_38, pm_38_vet, sgrw_42, sgrw_42_vet, type97mortar, type_97_150mm.
+  bm_37 (2), ml_3_inch_mk_ii and sgrw_34 (2) stay quiet wrecks.
+
+### Files and alerts
+
+- Generator build/loadgate/loadgate_gen.js, calculation build/loadgate/loadcalc.js (needs the ARSENAL tools).
+- Def tags robz_nxt_<bucket> robz_nxr_<ratio> (17 + 21 buckets), one dated line per def; include
+  set/interaction_entity/robz_loadgate.inc (generated); entity.set, vehicle.inc (robz_nx_check, explosion,
+  _explosion), tank.inc (class blasts skipped for tagged defs).
+- Alerts: robz_nx_base_tag_missing, robz_nx_step_missing, robz_nx_ratio_tag_missing, robz_nx_blast_step_none,
+  robz_nx_load_over_base (notes/robz-script-alerts.md).
+- Open: box mines and charges of gunless vehicles left out (--box-explosives=count: 451 tagged, 71 changed); the
+  0.65 share, 2 kg floor and blast height are estimates [E]; the test range entity.set copy is stale.
+
+## 0zzzs. Ammunition load: AP and HEAT on the HE scale
+
+Owner 2026-12-04: "make sure heat and ap rounds have a realistic ammo load and scales with the he system well".
+Nothing in this topic has run in the game [T].
+
+- explosive_amount sums every blastwave layer of every carried round; area 0 0 layers count but do nothing.
+- HE line: count = 8.39 x kg^0.49 of the filler (116 HE shells). AP / APHE by burster (under 10 g: 0), HEAT by
+  charge, solid shot and APCR 0 in principle; no negative layers, so their live ring stays (1.2 / 1.0 residual).
+- Gates (37.5 / 45 / 54) and cook-off refs (250 / 300 / 360) unchanged by this step; the gates were then replaced
+  per vehicle (0zzzt). Full loads: p10 -17 %, median 0 %.
+- Open: fire bands should read propellant, not explosive_amount (prop_load tag, not built).
+- Generator and check: E:/arsenal-tmp/wave23/loadgate/b1/b1gen.js --check; table notes/robz-ammo-load-counts.md.
 
 ## 0zzzr. Half-tracks: front tyre parts, wheel blocks, real masses, M3 speed, real gun loads
 

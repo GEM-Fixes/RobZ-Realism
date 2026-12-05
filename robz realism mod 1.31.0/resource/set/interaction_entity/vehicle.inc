@@ -972,16 +972,41 @@
 	;     real shell load. A unit that fired its rounds away falls below and burns out.
 	;   Everything else: no explosion, burn-out (robz_nx_burnout). The zone tags fz_* are NOT read here: safety_fire.inc
 	;     gives every armoured car fz_hf fz_fr at run time by its class fallback.
+	; 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads" (job loadgate C):
+	;   generated rows first. robz_nx_gate_gen (robz_loadgate.inc, included by entity.set before this file) reads the
+	;   def tags robz_nxt_<n> and robz_nxr_<r> written by build/loadgate/loadgate_gen.js: the vehicle may explode while
+	;   its load is over max(2 kg, 0.15 x the kg of explosive of its own base load), counted with its own counts per
+	;   kg; the dynamite of every tank and other items outside that kg are added to n, so they cancel. It sets nx_gen,
+	;   and nx_ok plus the blast step when over. robz_nxt_never: never explodes. A def with nx_gen skips the class lines
+	;   (else tagged "nx_gen"). Defs without the tags keep the class lines, values unchanged.
+	;   Was: the class lines for every def, no generated rows.
+	; ALERT robz_nx_base_tag_missing: a def without generated tags passed an old class line (light, medium, heavy tank
+	;   or robz_he_load) and explodes by the class rule; expected only for defs outside the multiplayer lists, else
+	;   rerun the generator. One message per such death.
+	; ALERT robz_nx_step_missing (robz_loadgate.inc robz_nx_drift_check): a def with a robz_nxr_ tag matched no
+	;   generated threshold row (generator drift); it falls to the class lines.
+	(define "robz_nx_base_tag_missing"
+		{con "ROBZ-ALERT robz_nx_base_tag_missing: a def without generated load tags passed an old class line, explodes by the class rule, rerun build/loadgate/loadgate_gen.js, in vehicle.inc robz_nx_check"}
+	)
 	(define "robz_nx_check"
+		{if not tagged "nx_ok"
+			{if not tagged "nx_gen"
+				("robz_nx_gate_gen")
+				{if not tagged "nx_gen"
+					("robz_nx_drift_check")
+				}
+			}
+		}
 		{if tagged "nx_ok"
 			else tagged "robz_nx_free" {tags add "nx_ok"}
 			else tagged "robz_ammo_box" {tags add "nx_ok"}
 			else tagged "robz_he_stock" {tags add "nx_ok"}
 			else "train" {tags add "nx_ok"}
-			else "light_tank" {if explosive_amount 37.5 {tags add "nx_ok"}}
-			else "medium_tank" {if explosive_amount 45 {tags add "nx_ok"}}
-			else "heavy_tank" {if explosive_amount 54 {tags add "nx_ok"}}
-			else tagged "robz_he_load" {if explosive_amount 37.5 {tags add "nx_ok"}}
+			else tagged "nx_gen"
+			else "light_tank" {if explosive_amount 37.5 {tags add "nx_ok"} ("robz_nx_base_tag_missing")}
+			else "medium_tank" {if explosive_amount 45 {tags add "nx_ok"} ("robz_nx_base_tag_missing")}
+			else "heavy_tank" {if explosive_amount 54 {tags add "nx_ok"} ("robz_nx_base_tag_missing")}
+			else tagged "robz_he_load" {if explosive_amount 37.5 {tags add "nx_ok"} ("robz_nx_base_tag_missing")}
 		}
 	)
 	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (job noexplode):
@@ -1052,6 +1077,16 @@
 					{if not able "exploded"
 						{con "ROBZ-ALERT robz_nx_burnout_failed: burn-out ran but the vehicle is not marked exploded, it explodes after all, in vehicle.inc vehicle explosion"}
 					}
+				}
+			}
+		}
+		; 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads" (job loadgate C):
+		;   the blast step is picked again from the load still aboard (robz_loadgate.inc robz_nx_step_repick). A box
+		;   a cook-off has cleared keeps the step picked at the gate; a capped step (nx_cap) stays. Was: none.
+		{if tagged "nx_ok"
+			{if tagged "nx_gen"
+				{if not tagged "nx_cap"
+					("robz_nx_step_repick")
 				}
 			}
 		}
@@ -1143,6 +1178,15 @@
 				{blastwave c4 22.1 r0 0.5 r1 0.5}
 				{blastwave c4 6.6 r0 3 r1 12}
 				{spawn "tank_die" "basis"}
+				; 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads" (job loadgate C):
+				;   defs with generated load tags (nx_gen) that passed the gate (nx_ok): the load blast of the step picked
+				;   from the load aboard (robz_loadgate.inc robz_nx_blast_gen, two blastwaves on the cube-root curve of
+				;   BALANCE 0zf); tank.inc skips its class blasts for them. Not on a crush. Was: the class blasts of
+				;   tank.inc for tanks and armoured cars, none for cars and guns (only the vehicle blast c4 3 r0 3 r1 8).
+				else tagged "nx_gen"
+				{if tagged "nx_ok"
+					("robz_nx_blast_gen")
+				}
 			}
 		}
 

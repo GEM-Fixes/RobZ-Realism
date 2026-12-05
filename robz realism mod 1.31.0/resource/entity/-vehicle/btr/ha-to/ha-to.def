@@ -186,4 +186,5 @@
 	;   now runs no pierce rows at all (safety_open_inside.inc, block opened, on pierce overload), so no thickness is
 	;   needed to stop bullets. ot_floor 1 (new box of otfinal, written then with 27)
 	{volume "ot_floor" {able clear {bullet} {blast} {NoWoundDecal}} {tags "op_in"} {thickness 1}}
+	{tag "robz_nxt_100 robz_nxr_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 450 kg (count 533.7, other 21), explodes over 67.5 kg = count 101.06 (bucket 100), 1.19 counts per kg (bucket 1); was the gate medium_tank over 45. build/loadgate/loadgate_gen.js, regenerated, do not edit
 }

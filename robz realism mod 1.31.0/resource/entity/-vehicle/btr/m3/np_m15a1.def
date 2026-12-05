@@ -148,4 +148,5 @@
 	;   needed to stop bullets. ot_floor 1 (new box of otfinal, written then with 27)
 	{volume "ot_floor" {able clear {bullet} {blast} {NoWoundDecal}} {tags "op_in"} {thickness 1}}
 	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: shells 37 mm)
+	{tag "robz_nxt_100 robz_nxr_56"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 3.9 kg (count 210, other 0), explodes over 2 kg = count 107.69 (bucket 100), 53.85 counts per kg (bucket 56); was the gate robz_he_load over 37.5. build/loadgate/loadgate_gen.js, regenerated, do not edit
 }

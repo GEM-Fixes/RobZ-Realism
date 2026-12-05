@@ -5,4 +5,5 @@
 	{volume "gun" {thickness 19}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 19 = 37mm_m6 mean wall 27.3 (small scale, measured) x 0.7 [E], was 20/20/20/20/20/20
 	{volume "gun_breech" {thickness 20}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 20/20/20/20/20/20 (reading unchanged)
 	{tag "sgf_30 sgr_25"}	; SAFETYGEN: hidden wear pool rungs, front 30 mm, rear 25 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
+	{tag "robz_nxt_never"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 1.25 kg, not over the 2 kg floor: never explodes; was the gate light_tank over 37.5. build/loadgate/loadgate_gen.js, regenerated, do not edit
 }

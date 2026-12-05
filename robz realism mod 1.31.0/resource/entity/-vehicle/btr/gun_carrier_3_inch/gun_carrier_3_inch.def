@@ -144,4 +144,5 @@
 	{volume "ot_floor2" {able clear {bullet} {blast} {NoWoundDecal}} {tags "op_in"} {thickness 1}}
 	{placer {place "gunner2" {linkbone "seat01"}}}
 	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: rockets r:mortar81)
+	{tag "robz_nxt_56 robz_nxr_8"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 24.2 kg (count 213.84, other 21), explodes over 3.63 kg = count 53.08 (bucket 56), 8.84 counts per kg (bucket 8); was the gate robz_he_load over 37.5. build/loadgate/loadgate_gen.js, regenerated, do not edit
 }

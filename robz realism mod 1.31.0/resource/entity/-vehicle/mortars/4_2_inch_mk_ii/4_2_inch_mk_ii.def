@@ -86,4 +86,5 @@
 	(include "/properties/selection/robz_selbox_cannon_off.inc" tex("robz_selbox_l1w1.ebm") sx(0.1429) sy(0.2246) ox(12.2))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 1.88 x 0.75 m [I] from the model, box 2.83 x 1.80 m (minimum size), class l1w1, centre 0.61 m fore; was (include "/properties/selection/cannon.inc" scale(0.7))
 	{Texmod "middle_bronze_green"}
 	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: rockets r:mortar107)
+	{tag "robz_nxt_never"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 21.84 kg, mortar: never explodes, quiet wreck (owner, standing: "small guns and mortars neither explode nor burn out"); was the gate robz_he_load over 37.5. build/loadgate/loadgate_gen.js, regenerated, do not edit
 }

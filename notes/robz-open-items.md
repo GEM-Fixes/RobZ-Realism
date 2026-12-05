@@ -7239,8 +7239,40 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   and blast size from the live load in steps 2..160 kg, generated tags
                   robz_nxt_* / robz_nxr_*. My picks: dynamite left out of the base; Set 160
                   (owner asked, open): box mines / charges of gunless vehicles do not count.
+            N-177 RESULT 19:06 2026-12-04 job B1 (AP / HEAT load counts, committed 3ba79edd9): AP macros
+                  dead layer 0, 68 ammo files one generated dead layer on the HE scale, table
+                  notes/robz-ammo-load-counts.md (153 rounds), generator
+                  E:/arsenal-tmp/wave23/loadgate/b1/b1gen.js. No negative layers (my pick): solid
+                  shot keeps 1.2, APCR 1.0 per round. Unsure: bullet50.gerl.heat taken as a
+                  2.42 kg stick grenade type [E] (makes the Pak 38 explode); several HEAT
+                  charges [E]; BR-471 and M82 bursters from memory; bullet155.us.aphe got a
+                  damage block (new flash at impact). Not done: shrapnel rounds of the sub-mod.
+                  Job C (N-176): my correction after the build: all 15 mortar defs
+                  robz_nxt_never = quiet wreck (owner rule "small guns and mortars neither
+                  explode nor burn out"); the 17-pdr (2 defs) and type4_75mm explode as
+                  generated (not small, over 2 kg). Test range entity.set copy: include
+                  robz_loadgate.inc added by me (wave6/trinc344.js).
+                  OWNER on Set 160 (box mines, grenades, charges of gunless vehicles): "they
+                  should have a slow cook off mode based on actual historical sources. Old robz
+                  system had something like this but in general."; then "Handle propellants as
+                  well". Running, read only: E:/arsenal-tmp/wave23/cookoff/survey.md (old
+                  1.30.10 system, sources, design incl. a propellant figure per round driving
+                  fire chance, burn and cook-off events). Build follows. Until then those
+                  vehicles burn out (generator default --box-explosives=skip).
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
+            N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on
+                  individual vehicles and their base loads". build/loadgate/loadgate_gen.js tagged 424 of 565
+                  fielded defs (82 robz_nxt_never); include robz_loadgate.inc; table notes/robz-vehicle-load-
+                  gates.md; BALANCE 0zzzt. 46 full-load answers changed. Not run in the game [T]: the gate
+                  and blast steps, the repick at the explosion, the 5 new alerts (none should print).
+                  Mortars: all 15 mortar defs get robz_nxt_never = quiet wreck (coordinator follow-up, owner
+                  standing rule "small guns and mortars neither explode nor burn out");
+                  9 of them exploded before (pm_38 x2, sgrw_42 x2, 4.2 inch x2, 81 mm Brandt, Type 97 x2).
+                  Open for the owner: (a) qf17 x2 and type4_75mm now explode (B 2.4 / 2.8 kg, just over the
+                  2 kg floor); keep? (b) box mines and charges of gunless vehicles left out (Set 160 pick); the
+                  generator option --box-explosives=count turns them on (451 tagged, 71 changed). (c) the test
+                  range copy of entity.set lacks the include line: rerun its build/fuze_test.js (not done).
             T-66  First firing of shrapnel plan 2 (needs the editor restart, 73.1). Fire the ZiS-3 flat
                   at 40, 100 and 170 m, then the lob round at 50 and 90 m. Read in game.log:
                   robz_shrapnel2_probe_spawn (about 6 lines per flat shot = the tail emits in flight);

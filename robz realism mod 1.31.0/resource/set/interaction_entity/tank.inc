@@ -2165,7 +2165,10 @@
 		}
 	}
 	{on "_explosion"
-		{blastwave c4 3 r0 2.5 r1 10}
+		; 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads" (job loadgate C):
+		;   not for defs with generated load tags (nx_gen): vehicle.inc _explosion makes their load blast
+		;   (robz_loadgate.inc). Was: the blast c4 3 r0 2.5 r1 10 for every def of the class.
+		{if not tagged "nx_gen" {blastwave c4 3 r0 2.5 r1 10}}
 		{impulse up 0.1 0.1 dir 0.2 0.1}
 	}
 	{on "cut_parts"
@@ -2281,9 +2284,13 @@
 	}
 	{on "_explosion"
 		{damage_report "ammo" "<c(FF1F00)>Ammunition destroyed<c(FFFFFF)>"}
-		{blastwave c4 5 r0 2.5 r1 10 offset 0 0 60}
+		; 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads" (job loadgate C):
+		;   not for defs with generated load tags (nx_gen): vehicle.inc _explosion makes their load blast
+		;   (robz_loadgate.inc). Was: the blast c4 5 r0 2.5 r1 10 and the load row below for every def of the class.
+		{if not tagged "nx_gen" {blastwave c4 5 r0 2.5 r1 10 offset 0 0 60}}
 		{impulse up 0.1}
-		{if tagged "ammo_overload"
+		{if tagged "nx_gen"
+			else tagged "ammo_overload"
 			{blastwave c4 2 r0 10 r1 20 offset 0 0 60}
 			else tagged "ammo_normal_load"
 			{blastwave c4 2 r0 6 r1 12 offset 0 0 60}
@@ -2399,9 +2406,13 @@
 	}
 	{on "_explosion"
 		{damage_report "ammo" "<c(FF1F00)>Ammunition destroyed<c(FFFFFF)>"}
-		{blastwave c4 10 r0 2.5 r1 10 offset 0 0 75}
+		; 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads" (job loadgate C):
+		;   not for defs with generated load tags (nx_gen): vehicle.inc _explosion makes their load blast
+		;   (robz_loadgate.inc). Was: the blast c4 10 r0 2.5 r1 10 and the load row below for every def of the class.
+		{if not tagged "nx_gen" {blastwave c4 10 r0 2.5 r1 10 offset 0 0 75}}
 		{impulse up 0.1 0.1 dir 0.2 0.1}
-		{if tagged "ammo_overload"
+		{if tagged "nx_gen"
+			else tagged "ammo_overload"
 			{blastwave c4 2 r0 15 r1 25 offset 0 0 75}
 			else tagged "ammo_normal_load"
 			{blastwave c4 2 r0 10 r1 15 offset 0 0 75}
@@ -2547,9 +2558,13 @@
 	}
 	{on "_explosion"
 		{damage_report "ammo" "<c(FF1F00)>Ammunition destroyed<c(FFFFFF)>"}
-		{blastwave c4 15 r0 2.5 r1 10 offset 0 0 75}
+		; 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads" (job loadgate C):
+		;   not for defs with generated load tags (nx_gen): vehicle.inc _explosion makes their load blast
+		;   (robz_loadgate.inc). Was: the blast c4 15 r0 2.5 r1 10 and the load row below for every def of the class.
+		{if not tagged "nx_gen" {blastwave c4 15 r0 2.5 r1 10 offset 0 0 75}}
 		{impulse up 0.1 0.1 dir 0.1 0.1}
-		{if tagged "ammo_overload"
+		{if tagged "nx_gen"
+			else tagged "ammo_overload"
 			{blastwave c4 2 r0 20 r1 30 offset 0 0 75}
 			else tagged "ammo_normal_load"
 			{blastwave c4 2 r0 10 r1 20 offset 0 0 75}

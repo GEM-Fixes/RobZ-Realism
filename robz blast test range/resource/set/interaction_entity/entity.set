@@ -17,6 +17,7 @@
 	(include "robz_crash.inc")	; 2026-12-04 owner: "Make the vehicle crash more realistic and universal": the shared crash rule, defines only, before its users. Was: none
 	(include "robz_sa_class.inc")	; 2026-12-04 owner: "Fix the cars as well": calibre class defines (moved from tank.inc), before car.inc and moto.inc. Was: none
 	(include "robz_tear.inc")	; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally": the one piece tear rule (defines only), before car.inc, moto.inc and cannon.inc. Was: none
+	(include "robz_loadgate.inc")	; 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": same include as the main mod, this copy was behind
 	(include "vehicle.inc")
 	(include "car.inc")
 	(include "moto.inc")

@@ -560,3 +560,25 @@ The alert robz_moto_contact_class (section above) was removed with the old bike 
 | robz_tear_turret_live          | tank.inc, tear_turret handlers            | turret toss asked of a live tank   |
 | robz_tear_tank_parts_no_load   | tank/general_scripts_defines.inc,         | parts on a tank death with no      |
 |                                | cut_parts                                 | nx_ok and no energy_overload       |
+
+## Vehicle load gate, loadgate C (main mod, set/interaction_entity, 2026-12-04)
+
+Owner 2026-12-04: "set blast loads thresholds and sizes based on individual vehicles and their base loads".
+Rows and tags come from build/loadgate/loadgate_gen.js; robz_loadgate.inc is generated, do not edit.
+
+| alert                          | where                                     | means                              |
+|--------------------------------|-------------------------------------------|------------------------------------|
+| robz_nx_base_tag_missing       | vehicle.inc, robz_nx_check                | a def without generated load tags  |
+|                                |                                           | passed an old class line and       |
+|                                |                                           | explodes by the class rule; rerun  |
+|                                |                                           | the generator                      |
+| robz_nx_step_missing           | robz_loadgate.inc, robz_nx_drift_check    | a def with a robz_nxr_ tag matched |
+|                                |                                           | no generated threshold row         |
+|                                |                                           | (drift); class lines used          |
+| robz_nx_ratio_tag_missing      | robz_loadgate.inc, robz_nx_step_pick      | a def with a robz_nxt_ tag has no  |
+|                                |                                           | robz_nxr_ row; no load blast       |
+| robz_nx_blast_step_none        | robz_loadgate.inc, robz_nx_blast_gen      | a gated vehicle reached its load   |
+|                                |                                           | blast with no nx_step tag; no      |
+|                                |                                           | load blast                         |
+| robz_nx_load_over_base         | robz_loadgate.inc, robz_nx_gate_gen       | load aboard is over 1.5 x the base |
+|                                |                                           | load of its bucket; step capped    |

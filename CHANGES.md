@@ -11,6 +11,37 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Each vehicle explodes by its own load (loadgate C, 2026-12-04, not run in the game)
+
+- Owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads".
+  Before: one gate per class (count 37.5 light tank, 45 medium, 54 heavy, 37.5 robz_he_load) and one class blast.
+- Now: B = kg of explosive that can detonate in the base load (shells 37 mm and up, HEAT, AP bursters, mortar
+  bombs, rockets; mines, charges and launcher rounds in the own box only on a vehicle with a gun). The vehicle may
+  explode while its load is over max(2 kg, 0.15 x B); the dynamite of every tank and other non-B items cancel.
+  B of 2 kg or less: never explodes (burns out; a gun gets the quiet wreck). Blast: 0.65 x the kg aboard on 7
+  cube-root steps 2 to 160 kg, picked at the gate and again at the explosion.
+- Generator build/loadgate/loadgate_gen.js (--plan / --apply / --check) tagged 424 of 565 fielded defs (68
+  robz_nxt_never); new include set/interaction_entity/robz_loadgate.inc (entity.set, before vehicle.inc);
+  vehicle.inc and tank.inc use it for tagged defs, untagged defs keep the class lines. 39 sub-mod copies of
+  robz shrapnel canister regenerated. Table: notes/robz-vehicle-load-gates.md. Values: BALANCE.md 0zzzt.
+- 46 full-load answers changed: 34 now burn out (light tanks and armoured cars with small guns, 20-30 mm flak tanks,
+  Mk II / Mk III, Crusader I / II, M4A3 and T-34 variants with no gun explosive), 3 now explode (QF 17-pdr x2,
+  Type 4 75 mm), 9 mortars now get the quiet wreck instead of exploding.
+- Mortars (15 defs, incl. the Type 97 150 mm) always get robz_nxt_never whatever their load: the quiet wreck of
+  cannon.inc (owner, standing: "small guns and mortars neither explode nor burn out").
+- Ammo trucks, crates, robz_he_stock, robz_nx_free and trains unchanged. Shell blasts unchanged.
+- Test range sub-mod: its copy of entity.set lacks the new include; rerun its build/fuze_test.js before using it.
+
+## AP and HEAT rounds on the HE load scale (loadgate B1, 2026-12-04, not run in the game)
+
+- Owner: "make sure heat and ap rounds have a realistic ammo load and scales with the he system well".
+- AP, APHE and HEAT rounds now add to the vehicle load what an HE shell of their real explosive adds (count =
+  8.39 x kg^0.49). Only the dead area 0 0 layer moved: shell/.presets AP macros dead layer 0, 68 ammo files got
+  one load layer. What a round does at the target is unchanged. Solid shot and APCR keep their live ring
+  (1.2 / 1.0), no negative layers. Pak 36, Pak 38, Raketenwerfer then exploded; QF 17-pdr (2 defs) and Type 4
+  75 mm burned out (both changed again by loadgate C above). Table: notes/robz-ammo-load-counts.md. Values:
+  BALANCE.md 0zzzs.
+
 ## Half-tracks set up the same way across each family (2026-12-04, not run in the game)
 
 - Owner: "Make sure all the half-tracks are setup correctly." An audit of the 56 half-track defs found 22 points
