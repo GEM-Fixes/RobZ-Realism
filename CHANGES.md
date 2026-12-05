@@ -11,6 +11,21 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Resupply: special rounds only at the special box, smoke at normal supply for half (2026-12-05, not run in the game)
+
+Owner 2026-12-05: "Yes move them except smoke. All smoke goes to normal ammo but is half price"
+- resource/properties/resupply_generic.inc: APCR and incendiary rows that sat in ordinary trucks, halftracks and
+  boxes are commented out there and now only in the army special box (box_ammo_<army>_special): German 2.8 cm
+  bullet28 apcr and nebel incendiary, British bullet40lj apcr, US hmgun inc, Axis minor bullet75 ger apcr and
+  bullet85 rus apcr. 18 rows out, 6 added to the special boxes. Gun HEAT was already special-only.
+- Smoke: the WP rows of the US, British, Japanese and Soviet special boxes moved to the ordinary lists of that
+  army (gun WP to the art truck and box, mortar WP wherever the mortar HE is). 18 rows out, 58 added.
+- Every smoke row (sm and wp) now costs half its supply value, rounded up (the game reads it as a whole
+  number): 63 old rows repriced, the 58 moved rows set at half.
+- Not moved: infantry launcher and rifle grenade rounds (panzershreck, bazooka, M18, PIAT, type 4, rifle
+  grenades, the US WP launcher rounds in the special box).
+- Notes notes/robz-resupply.md, BALANCE.md 0zzzzzg, N-234; records E:/arsenal-tmp/wave23/specialcrate.records.md.
+
 ## Towed guns and mortars: hit volumes checked so they die the same way (2026-12-05, not run in the game)
 
 Owner 2026-12-05: "Also check that all cannons have proper volume placement so that they die consistently"

@@ -37,9 +37,9 @@
 			{item "panzershreck" "ammo" 1 {max 6}}
 			{item "mortar50" "ger" "fg" "ammo" 2 {max 100}{value 2}}
 			{item "mortar81" "ger" "fg" "ammo" 2 {max 100}{value 3}}
-			{item "mortar81" "ger" "sm" "ammo" 2 {max 100}{value 3}}
+			{item "mortar81" "ger" "sm" "ammo" 2 {max 100}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 3 (engine reads value as an integer, rounded up)
 			{item "mortar120" "ger" "fg" "ammo" 1 {max 100}{value 6}}
-			{item "mortar120" "ger" "sm" "ammo" 1 {max 100}{value 6}}
+			{item "mortar120" "ger" "sm" "ammo" 1 {max 100}{value 3}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 6 (engine reads value as an integer, rounded up)
 			;
 			{item "bullet20" "ger" "zenite" "ap" "ammo" 10 {max 1000}{value 2}}
 			{item "bullet20" "ger" "zenite" "fg" "ammo" 10 {max 1600}{value 2}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 1000}
@@ -60,7 +60,7 @@
 
 			{item "bullet75" "gers" "apc" "ammo" 2 {max 50}{value 3}}
 			{item "bullet75" "gers" "fg" "ammo" 2 {max 50}{value 3}}
-			{item "bullet75" "gers" "sm" "ammo" 1 {max 6}{value 3}}	; 2026-11-29 (rounds-axis-2): KwK 37 smoke
+			{item "bullet75" "gers" "sm" "ammo" 1 {max 6}{value 2}}	; 2026-11-29 (rounds-axis-2): KwK 37 smoke; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 3 (engine reads value as an integer, rounded up)
 
 			{item "bullet75" "ger" "apcbc" "ammo" 2 {max 50}{value 4}}
 			{item "bullet75" "ger" "fg" "ammo" 2 {max 50}{value 4}}
@@ -79,28 +79,28 @@
 
 			{item "bullet105" "ger" "apc" "ammo" 1 {max 10}{value 6}}
 			{item "bullet105" "ger" "fg" "ammo" 1 {max 30}{value 6}}
-			{item "bullet105" "ger" "sm" "ammo" 1 {max 9}{value 6}}
+			{item "bullet105" "ger" "sm" "ammo" 1 {max 9}{value 3}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 6 (engine reads value as an integer, rounded up)
 
 			{item "bullet128" "ger" "apc" "ammo" 1 {max 25}{value 10}}
 			{item "bullet128" "ger" "apcbc" "ammo" 1 {max 25}{value 10}}
 			{item "bullet128" "ger" "fg" "ammo" 1 {max 14}{value 10}}
 			;
 			{item "bullet150" "ger" "fg" "ammo" 1 {max 15}{value 15}}
-			{item "bullet150" "ger" "sm" "ammo" 1 {max 6}{value 15}}
+			{item "bullet150" "ger" "sm" "ammo" 1 {max 6}{value 8}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 15 (engine reads value as an integer, rounded up)
 			{item "bullet150" "gers" "fg" "ammo" 1 {max 29}{value 15}}
-			{item "bullet150" "gers" "sm" "ammo" 1 {max 6}{value 15}}
+			{item "bullet150" "gers" "sm" "ammo" 1 {max 6}{value 8}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 15 (engine reads value as an integer, rounded up)
 			;
 			{item "bullet170" "ger" "fg" "ammo" 1 {max 5}{value 15}}
 			;
 			{item "bullet210" "ammo" 1 {max 3}{value 40}}
 
 			{item "nebel41" "fg" "ammo" 1 {max 30}{value 10}}
-			{item "nebel41" "sm" "ammo" 1 {max 20}{value 10}}
+			{item "nebel41" "sm" "ammo" 1 {max 20}{value 5}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 10 (engine reads value as an integer, rounded up)
 			{item "nebel42" "ammo" 1 {max 30}{value 15}}
 			{item "nebel" "fg" "ammo" 1 {max 30}{value 25}}
-			{item "nebel" "incendiary" "ammo" 1 {max 30}{value 25}}
+			;{item "nebel" "incendiary" "ammo" 1 {max 30}{value 25}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - special round, moved to box_ammo_ger_special only; this row was here: count 1, max 30, value 25
 			{item "8cm_wurfgranate" "ammo" 4 {max 48}{value 10}}
-			{item "8cm_wurfgranate" "sm" "ammo" 4 {max 48}{value 10}}
+			{item "8cm_wurfgranate" "sm" "ammo" 4 {max 48}{value 5}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 10 (engine reads value as an integer, rounded up)
 
 			{item "sturmtiger" "ammo" 1 {max 30}{value 50}}
 			{item "bullet600" "60cm_light" "ammo" 1 {max 30}{value 75}}
@@ -111,7 +111,7 @@
 			{item "bullet30" "ger" "zenite" "ap" "ammo" 10 {max 1000}{value 2}}
 			{item "bullet30" "ger" "zenite" "fg" "ammo" 10 {max 1000}{value 2}}
 			{item "bullet37" "ger" "apcbc" "ammo" 3 {max 100}{value 3}}
-			{item "bullet28" "apcr" "ammo" 3 {max 100}{value 3}}
+			;{item "bullet28" "apcr" "ammo" 3 {max 100}{value 3}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - special round, moved to box_ammo_ger_special only; this row was here: count 3, max 100, value 3
 			{item "bullet28" "fg" "ammo" 3 {max 100}{value 3}}
 			{item "k98_grenade" "ap2" "ammo" 1 {max 5}{value 2}}
 			{item "k98_grenade" "ap3" "ammo" 1 {max 5}{value 2}}
@@ -146,9 +146,9 @@
 		{resupply
 			{item "mortar50" "ger" "fg" "ammo" 2 {max 30}{value 2}}
 			{item "mortar81" "ger" "fg" "ammo" 2 {max 30}{value 3}}
-			{item "mortar81" "ger" "sm" "ammo" 2 {max 30}{value 3}}
+			{item "mortar81" "ger" "sm" "ammo" 2 {max 30}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 3 (engine reads value as an integer, rounded up)
 			{item "mortar120" "ger" "fg" "ammo" 1 {max 10}{value 6}}
-			{item "mortar120" "ger" "sm" "ammo" 1 {max 10}{value 6}}
+			{item "mortar120" "ger" "sm" "ammo" 1 {max 10}{value 3}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 6 (engine reads value as an integer, rounded up)
 			{item "mortar_flaer" "ammo" 1 {max 5}{value 15}}
 			;
 			{item "bullet20" "ger" "zenite" "ap" "ammo" 10 {max 100}{value 2}}
@@ -188,16 +188,16 @@
 
 			{item "bullet105" "ger" "apc" "ammo" 1 {max 6}{value 6}}
 			{item "bullet105" "ger" "fg" "ammo" 1 {max 6}{value 6}}
-			{item "bullet105" "ger" "sm" "ammo" 1 {max 6}{value 6}}
+			{item "bullet105" "ger" "sm" "ammo" 1 {max 6}{value 3}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 6 (engine reads value as an integer, rounded up)
 
 			{item "bullet128" "ger" "apc" "ammo" 1 {max 6}{value 10}}
 			{item "bullet128" "ger" "apcbc" "ammo" 1 {max 6}{value 10}}
 			{item "bullet128" "ger" "fg" "ammo" 1 {max 6}{value 10}}
 			;
 			{item "bullet150" "ger" "fg" "ammo" 1 {max 5}{value 15}}
-			{item "bullet150" "ger" "sm" "ammo" 1 {max 5}{value 15}}
+			{item "bullet150" "ger" "sm" "ammo" 1 {max 5}{value 8}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 15 (engine reads value as an integer, rounded up)
 			{item "bullet150" "gers" "fg" "ammo" 1 {max 5}{value 15}}
-			{item "bullet150" "gers" "sm" "ammo" 1 {max 5}{value 15}}
+			{item "bullet150" "gers" "sm" "ammo" 1 {max 5}{value 8}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 15 (engine reads value as an integer, rounded up)
 			;
 			{item "bullet170" "ger" "fg" "ammo" 1 {max 5}{value 15}}
 			;
@@ -224,6 +224,7 @@
 		{resupply
 			;
 			{item "bullet20" "ger" "zenite" "apcr" "ammo" 20 {max 80}{value 2}}
+			{item "bullet28" "apcr" "ammo" 1 {max 10}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - special round, was in truck_ammo_ger_art, box_ammo_ger_art; numbers as the like row bullet37 ger apcr of this crate
 
 			{item "bullet37" "ger" "apcr" "ammo" 1 {max 10}{value 2}}
 			{item "bullet37" "ger" "heat" "ammo" 1 {max 10}{value 2}}
@@ -262,6 +263,7 @@
 			{item "bullet105" "ger" "heat" "ammo" 1 {max 6}{value 8}}
 
 			{item "bullet150" "gers" "heat" "ammo" 1 {max 9}{value 15}}	; 2026-11-30 owner: "50.3 ... yes raise the limit" - max was 3
+			{item "nebel" "incendiary" "ammo" 1 {max 20}{value 25}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - special round, was in truck_ammo_ger_art, box_ammo_ger_art; no like row here: own numbers of the box_ammo_ger_art row
 
 			; 2026-11-30 owner: "45.1 a but make captured or lend lease stuff 10x as expensive and comment it"
 			; added lines for ammo with no line on this side; captured or lend-lease ammo at 10 x the home value
@@ -287,9 +289,9 @@
 		{resupply
 			{item "mortar50" "ger" "fg" "ammo" 2 {max 30}{value 2}}
 			{item "mortar81" "ger" "fg" "ammo" 2 {max 30}{value 3}}
-			{item "mortar81" "ger" "sm" "ammo" 2 {max 30}{value 3}}
+			{item "mortar81" "ger" "sm" "ammo" 2 {max 30}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 3 (engine reads value as an integer, rounded up)
 			{item "mortar120" "ger" "fg" "ammo" 1 {max 10}{value 6}}
-			{item "mortar120" "ger" "sm" "ammo" 1 {max 10}{value 6}}
+			{item "mortar120" "ger" "sm" "ammo" 1 {max 10}{value 3}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 6 (engine reads value as an integer, rounded up)
 			{item "mortar_flaer" "ammo" 1 {max 5}{value 15}}
 			;
 			{item "bullet20" "ger" "zenite" "ap" "ammo" 10 {max 100}{value 2}}
@@ -329,34 +331,34 @@
 
 			{item "bullet105" "ger" "apc" "ammo" 1 {max 6}{value 6}}
 			{item "bullet105" "ger" "fg" "ammo" 1 {max 6}{value 6}}
-			{item "bullet105" "ger" "sm" "ammo" 1 {max 6}{value 6}}
+			{item "bullet105" "ger" "sm" "ammo" 1 {max 6}{value 3}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 6 (engine reads value as an integer, rounded up)
 
 			{item "bullet128" "ger" "apc" "ammo" 1 {max 6}{value 10}}
 			{item "bullet128" "ger" "apcbc" "ammo" 1 {max 6}{value 10}}
 			{item "bullet128" "ger" "fg" "ammo" 1 {max 6}{value 10}}
 			;
 			{item "bullet150" "ger" "fg" "ammo" 1 {max 5}{value 15}}
-			{item "bullet150" "ger" "sm" "ammo" 1 {max 5}{value 15}}
+			{item "bullet150" "ger" "sm" "ammo" 1 {max 5}{value 8}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 15 (engine reads value as an integer, rounded up)
 			;
 			{item "bullet150" "gers" "fg" "ammo" 1 {max 5}{value 15}}
-			{item "bullet150" "gers" "sm" "ammo" 1 {max 5}{value 15}}
+			{item "bullet150" "gers" "sm" "ammo" 1 {max 5}{value 8}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 15 (engine reads value as an integer, rounded up)
 			;
 			{item "bullet170" "ger" "fg" "ammo" 1 {max 5}{value 15}}
 			;
 			{item "bullet210" "ammo" 1 {max 3}{value 40}}
 
 			{item "nebel41" "fg" "ammo" 1 {max 20}{value 10}}
-			{item "nebel41" "sm" "ammo" 1 {max 20}{value 10}}
+			{item "nebel41" "sm" "ammo" 1 {max 20}{value 5}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 10 (engine reads value as an integer, rounded up)
 			{item "nebel42" "ammo" 1 {max 20}{value 15}}
 			{item "nebel" "fg" "ammo" 1 {max 20}{value 25}}
-			{item "nebel" "incendiary" "ammo" 1 {max 20}{value 25}}
+			;{item "nebel" "incendiary" "ammo" 1 {max 20}{value 25}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - special round, moved to box_ammo_ger_special only; this row was here: count 1, max 20, value 25
 
 			; 2026-11-30 owner: "45.1 a but make captured or lend lease stuff 10x as expensive and comment it"
 			; added lines for ammo with no line on this side; captured or lend-lease ammo at 10 x the home value
 			{item "bullet30" "ger" "zenite" "ap" "ammo" 10 {max 200}{value 2}}
 			{item "bullet30" "ger" "zenite" "fg" "ammo" 10 {max 800}{value 2}}
 			{item "bullet37" "ger" "apcbc" "ammo" 3 {max 10}{value 3}}
-			{item "bullet28" "apcr" "ammo" 3 {max 10}{value 3}}
+			;{item "bullet28" "apcr" "ammo" 3 {max 10}{value 3}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - special round, moved to box_ammo_ger_special only; this row was here: count 3, max 10, value 3
 			{item "bullet28" "fg" "ammo" 3 {max 10}{value 3}}
 			{item "bullet76" "rus" "br350b" "ammo" 2 {max 42}{value 40}}	; captured: value 10 x 4; 2026-11-30 owner: "49.2 cap to load" - max was 7
 			{item "bullet76" "rus" "fg" "ammo" 2 {max 46}{value 40}}	; captured: value 10 x 4; 2026-11-30 owner: "49.2 cap to load" - max was 7
@@ -406,7 +408,7 @@
 			{item "panzershreck" "ammo" 1 {max 6}}
 			{item "mortar50" "ger" "fg" "ammo" 2 {max 100}{value 2}}
 			{item "mortar81" "ger" "fg" "ammo" 2 {max 100}{value 3}}
-			{item "mortar81" "ger" "sm" "ammo" 2 {max 100}{value 3}}
+			{item "mortar81" "ger" "sm" "ammo" 2 {max 100}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 3 (engine reads value as an integer, rounded up)
 			{item "bullet37" "ger" "ap" "ammo" 3 {max 100}{value 3}}
 			{item "bullet37" "ger" "fg" "ammo" 3 {max 100}{value 3}}
 
@@ -465,7 +467,7 @@
 			{item "panzershreck" "ammo" 1 {max 6}}
 			{item "mortar50" "ger" "fg" "ammo" 2 {max 10}{value 2}}
 			{item "mortar81" "ger" "fg" "ammo" 2 {max 10}{value 3}}
-			{item "mortar81" "ger" "sm" "ammo" 2 {max 10}{value 3}}
+			{item "mortar81" "ger" "sm" "ammo" 2 {max 10}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 3 (engine reads value as an integer, rounded up)
 			{item "bullet37" "ger" "ap" "ammo" 3 {max 10}{value 3}}
 			{item "bullet37" "ger" "fg" "ammo" 3 {max 10}{value 3}}
 		}
@@ -512,7 +514,7 @@
 			{item "panzershreck" "ammo" 1 {max 6}}
 			{item "mortar50" "ger" "fg" "ammo" 2 {max 10}{value 2}}
 			{item "mortar81" "ger" "fg" "ammo" 2 {max 10}{value 3}}
-			{item "mortar81" "ger" "sm" "ammo" 2 {max 10}{value 3}}
+			{item "mortar81" "ger" "sm" "ammo" 2 {max 10}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 3 (engine reads value as an integer, rounded up)
 		}
 		{radius 			6}		;resupply radius in meter
 		{resupplyPeriod 	5}		;resupply period in seconds
@@ -557,7 +559,7 @@
 			{item "panzershreck" "ammo" 1 {max 6}}
 			{item "mortar50" "ger" "fg" "ammo" 2 {max 10}{value 2}}
 			{item "mortar81" "ger" "fg" "ammo" 2 {max 10}{value 3}}
-			{item "mortar81" "ger" "sm" "ammo" 2 {max 10}{value 3}}
+			{item "mortar81" "ger" "sm" "ammo" 2 {max 10}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 3 (engine reads value as an integer, rounded up)
 			{item "bullet37" "ger" "ap" "ammo" 3 {max 10}{value 3}}
 			{item "bullet37" "ger" "fg" "ammo" 3 {max 10}{value 3}}
 
@@ -633,6 +635,7 @@
 
 			{item "bullet75" "japs" "aphe" "ammo" 2 {max 50}{value 3}}
 			{item "bullet75" "japs" "fg" "ammo" 2 {max 50}{value 3}}
+			{item "bullet75" "japs" "wp" "ammo" 1 {max 10}{value 3}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_jap_special (there count 1, max 10, value 5); value 5 halved to 3 (engine reads value as an integer, rounded up)
 
 			;{item "bullet75" "jap" "ap" "ammo" 2 {max 50}{value 4}}
 			{item "bullet75" "jap" "aphe" "ammo" 2 {max 50}{value 4}}
@@ -658,6 +661,7 @@
 			{item "bullet120" "jap" "fg" "ammo" 1 {max 30}{value 10}}
 
 			{item "bullet150" "jap" "fg" "ammo" 1 {max 30}{value 15}}
+			{item "bullet150" "jap" "wp" "ammo" 1 {max 5}{value 8}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_jap_special (there count 1, max 5, value 15); value 15 halved to 8 (engine reads value as an integer, rounded up)
 
 			{item "20cm_rocket" "ammo" 1 {max 10}{value 20}}
 			;
@@ -688,7 +692,7 @@
 			{item "bullet57" "jap" "heat" "ammo" 1 {max 10}{value 3}}
 
 			{item "bullet75" "japs" "heat" "ammo" 1 {max 10}{value 5}}
-			{item "bullet75" "japs" "wp" "ammo" 1 {max 10}{value 5}}
+			;{item "bullet75" "japs" "wp" "ammo" 1 {max 10}{value 5}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved to the ordinary lists truck_ammo_jap_art, box_ammo_jap_art at half price; this row was here: value 5
 
 			{item "bullet75" "japl" "aphe3" "ammo" 1 {max 48}{value 5}}	; 2026-11-30 owner: "49.4 a" - max was 10, raised to the start load
 
@@ -696,7 +700,7 @@
 
 			{item "bullet120" "jap" "heat" "ammo" 1 {max 6}{value 10}}
 
-			{item "bullet150" "jap" "wp" "ammo" 1 {max 5}{value 15}}
+			;{item "bullet150" "jap" "wp" "ammo" 1 {max 5}{value 15}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved to the ordinary lists truck_ammo_jap_art, box_ammo_jap_art at half price; this row was here: value 15
 		}
 		{radius 			6}
 		{resupplyPeriod 	5}
@@ -735,6 +739,7 @@
 
 			{item "bullet75" "japs" "aphe" "ammo" 2 {max 7}{value 3}}
 			{item "bullet75" "japs" "fg" "ammo" 2 {max 12}{value 3}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 7}
+			{item "bullet75" "japs" "wp" "ammo" 1 {max 10}{value 3}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_jap_special (there count 1, max 10, value 5); value 5 halved to 3 (engine reads value as an integer, rounded up)
 
 			;{item "bullet75" "jap" "ap" "ammo" 2 {max 7}{value 4}}
 			{item "bullet75" "jap" "aphe" "ammo" 2 {max 7}{value 4}}
@@ -760,6 +765,7 @@
 			{item "bullet120" "jap" "fg" "ammo" 1 {max 6}{value 10}}
 
 			{item "bullet150" "jap" "fg" "ammo" 1 {max 5}{value 15}}
+			{item "bullet150" "jap" "wp" "ammo" 1 {max 5}{value 8}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_jap_special (there count 1, max 5, value 15); value 15 halved to 8 (engine reads value as an integer, rounded up)
 
 			{item "20cm_rocket" "ammo" 1 {max 3}{value 20}}
 			;
@@ -1000,13 +1006,16 @@
 			{item "shotgun" "ammo" 3 {max 20}}
 			{item "hmgun" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 400, capped at 250 (machine gun resupply)
 			{item "hmgun" "ap" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 400, capped at 250 (machine gun resupply)
-			{item "hmgun" "inc" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 800, capped at 250 (machine gun resupply)
+			;{item "hmgun" "inc" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 800, capped at 250 (machine gun resupply); 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - special round, moved to box_ammo_us_special only; this row was here: count 30, max 250, value 2
 			{item "mortar60" "us" "fg" "ammo" 2 {max 100}{value 2}}
+			{item "mortar60" "us" "wp" "ammo" 1 {max 10}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_us_special (there count 1, max 10, value 4); value 4 halved to 2 (engine reads value as an integer, rounded up)
 			{item "mortar81" "us" "fg" "light" "ammo" 2 {max 100}{value 3}}
 			{item "mortar81" "us" "fg" "heavy" "ammo" 1 {max 100}{value 2}}
-			{item "mortar81" "us" "sm" "ammo" 2 {max 100}{value 3}}
-			{item "mortar107" "us" "sm" "ammo" 1 {max 100}{value 5}}
+			{item "mortar81" "us" "sm" "ammo" 2 {max 100}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 3 (engine reads value as an integer, rounded up)
+			{item "mortar81" "us" "wp" "ammo" 1 {max 10}{value 3}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_us_special (there count 1, max 10, value 6); value 6 halved to 3 (engine reads value as an integer, rounded up)
+			{item "mortar107" "us" "sm" "ammo" 1 {max 100}{value 3}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 5 (engine reads value as an integer, rounded up)
 			{item "mortar107" "us" "fg" "ammo" 1 {max 100}{value 5}}
+			{item "mortar107" "us" "wp" "ammo" 1 {max 10}{value 4}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_us_special (there count 1, max 10, value 8); value 8 halved to 4 (engine reads value as an integer, rounded up)
 			;
 			{item "bullet37" "us_aa" "zenite" "ap" "ammo" 10 {max 1000}{value 2}}	; 2026-11-30 owner: "Set 53 default" - was "bullet37" "us" "zenite"
 			{item "bullet37" "us_aa" "zenite" "fg" "ammo" 10 {max 1000}{value 2}}	; 2026-11-30 owner: "Set 53 default" - was "bullet37" "us" "zenite"
@@ -1023,10 +1032,12 @@
 			{item "bullet57" "us-eng" "us" "fg" "ammo" 3 {max 100}{value 3}}
 
 			{item "bullet75" "usm8" "fg" "ammo" 2 {max 30}{value 3}}
+			{item "bullet75" "usm8" "wp" "ammo" 1 {max 16}{value 3}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_us_special (there count 1, max 16, value 6); value 6 halved to 3 (engine reads value as an integer, rounded up)
 
 			{item "bullet75" "us" "ap" "ammo" 2 {max 50}{value 4}}
 			{item "bullet75" "us" "apcbc" "ammo" 2 {max 50}{value 4}}
 			{item "bullet75" "us" "fg" "ammo" 2 {max 50}{value 4}}
+			{item "bullet75" "us" "wp" "ammo" 1 {max 16}{value 4}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_us_special (there count 1, max 16, value 7); value 7 halved to 4 (engine reads value as an integer, rounded up)
 
 			{item "bullet76" "us3inch" "ap" "ammo" 2 {max 50}{value 4}}
 			{item "bullet76" "us3inch" "apcbc" "ammo" 2 {max 50}{value 4}}
@@ -1043,10 +1054,12 @@
 			{item "bullet90" "usl" "fg" "ammo" 2 {max 40}{value 6}}
 			;
 			{item "bullet105" "us" "fg" "ammo" 1 {max 45}{value 10}}
-			{item "bullet105" "us" "sm" "ammo" 1 {max 9}{value 10}}
+			{item "bullet105" "us" "sm" "ammo" 1 {max 9}{value 5}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 10 (engine reads value as an integer, rounded up)
+			{item "bullet105" "us" "wp" "ammo" 1 {max 6}{value 5}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_us_special (there count 1, max 6, value 10); value 10 halved to 5 (engine reads value as an integer, rounded up)
 			{item "bullet155" "us" "fg" "ammo" 1 {max 7}{value 15}}
 			{item "bullet155" "us" "aphe" "ammo" 1 {max 6}{value 15}}	; 2026-11-30 owner: "52.1 a" - max was 3
-			{item "bullet155" "us" "sm" "ammo" 1 {max 6}{value 15}}
+			{item "bullet155" "us" "sm" "ammo" 1 {max 6}{value 8}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 15 (engine reads value as an integer, rounded up)
+			{item "bullet155" "us" "wp" "ammo" 1 {max 4}{value 8}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_us_special (there count 1, max 4, value 16); value 16 halved to 8 (engine reads value as an integer, rounded up)
 			{item "bullet203" "us" "ammo" 1 {max 3}{value 40}}
 			;
 			{item "calliope" "ammo" 4 {max 120}{value 10}}
@@ -1054,7 +1067,7 @@
 			; 2026-11-30 owner: "45.1 a but make captured or lend lease stuff 10x as expensive and comment it"
 			; added lines for ammo with no line on this side; captured or lend-lease ammo at 10 x the home value
 			{item "ptr" "ammo" 5 {max 15}{value 10}}	; lend-lease: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 25
-			{item "bullet76" "us" "sm" "ammo" 1 {max 6}{value 4}}
+			{item "bullet76" "us" "sm" "ammo" 1 {max 6}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 4 (engine reads value as an integer, rounded up)
 		}
 		{radius 			10}
 		{resupplyPeriod 	5}
@@ -1076,17 +1089,18 @@
 		{resupply
 			{item "m1garand_grenade" "wp" 1 {max 3}{value 4}}
 			{item "m18recoilless" "wp" "ammo" 1 {max 3}}
-			{item "mortar60" "us" "wp" "ammo" 1 {max 10}{value 4}}
-			{item "mortar81" "us" "wp" "ammo" 1 {max 10}{value 6}}
-			{item "mortar107" "us" "wp" "ammo" 1 {max 10}{value 8}}
+			;{item "mortar60" "us" "wp" "ammo" 1 {max 10}{value 4}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved to the ordinary lists truck_ammo_us_art, box_ammo_us_art, truck_ammo_us_inf, halftrack_ammo_us_inf, box_ammo_small_us, box_ammo_us_inf at half price; this row was here: value 4
+			;{item "mortar81" "us" "wp" "ammo" 1 {max 10}{value 6}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved to the ordinary lists truck_ammo_us_art, box_ammo_us_art, truck_ammo_us_inf, halftrack_ammo_us_inf, box_ammo_small_us, box_ammo_us_inf at half price; this row was here: value 6
+			;{item "mortar107" "us" "wp" "ammo" 1 {max 10}{value 8}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved to the ordinary lists truck_ammo_us_art, box_ammo_us_art at half price; this row was here: value 8
+			{item "hmgun" "inc" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - special round, was in truck_ammo_us_art, truck_ammo_us_inf, halftrack_ammo_us_inf, box_ammo_small_us, box_ammo_us_inf; no like row here: own numbers of the old rows
 
 			{item "bullet57" "eng" "apcr" "ammo" 1 {max 10}{value 4}}
 			{item "bullet57" "eng" "apds" "ammo" 1 {max 10}{value 4}}
 
 			{item "bullet75" "usm8" "heat" "ammo" 1 {max 10}{value 5}}
-			{item "bullet75" "usm8" "wp" "ammo" 1 {max 16}{value 6}}	; 2026-11-30 owner: "50.3 ... yes raise the limit" - max was 10
+			;{item "bullet75" "usm8" "wp" "ammo" 1 {max 16}{value 6}}	; 2026-11-30 owner: "50.3 ... yes raise the limit" - max was 10; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved to the ordinary lists truck_ammo_us_art, box_ammo_us_art at half price; this row was here: value 6
 
-			{item "bullet75" "us" "wp" "ammo" 1 {max 16}{value 7}}	; 2026-11-30 owner: "50.3 ... yes raise the limit" - max was 10
+			;{item "bullet75" "us" "wp" "ammo" 1 {max 16}{value 7}}	; 2026-11-30 owner: "50.3 ... yes raise the limit" - max was 10; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved to the ordinary lists truck_ammo_us_art, box_ammo_us_art at half price; this row was here: value 7
 
 			{item "bullet76" "us3inch" "hvap" "ammo" 1 {max 10}{value 6}}
 
@@ -1097,9 +1111,9 @@
 			{item "bullet90" "usl" "hvap" "ammo" 1 {max 10}{value 8}}
 
 			{item "bullet105" "us" "heat" "ammo" 1 {max 6}{value 8}}
-			{item "bullet105" "us" "wp" "ammo" 1 {max 6}{value 10}}
+			;{item "bullet105" "us" "wp" "ammo" 1 {max 6}{value 10}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved to the ordinary lists truck_ammo_us_art, box_ammo_us_art at half price; this row was here: value 10
 
-			{item "bullet155" "us" "wp" "ammo" 1 {max 4}{value 16}}
+			;{item "bullet155" "us" "wp" "ammo" 1 {max 4}{value 16}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved to the ordinary lists truck_ammo_us_art, box_ammo_us_art at half price; this row was here: value 16
 
 			; 2026-11-30 owner: "45.1 a but make captured or lend lease stuff 10x as expensive and comment it"
 			; added lines for ammo with no line on this side; captured or lend-lease ammo at 10 x the home value
@@ -1124,11 +1138,14 @@
 	{extender "supply_zone"
 		{resupply
 			{item "mortar60" "us" "fg" "ammo" 2 {max 30}{value 2}}
+			{item "mortar60" "us" "wp" "ammo" 1 {max 10}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_us_special (there count 1, max 10, value 4); value 4 halved to 2 (engine reads value as an integer, rounded up)
 			{item "mortar81" "us" "fg" "light" "ammo" 2 {max 30}{value 3}}
 			{item "mortar81" "us" "fg" "heavy" "ammo" 1 {max 30}{value 2}}
-			{item "mortar81" "us" "sm" "ammo" 2 {max 30}{value 3}}
-			{item "mortar107" "us" "sm" "ammo" 1 {max 10}{value 5}}
+			{item "mortar81" "us" "sm" "ammo" 2 {max 30}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 3 (engine reads value as an integer, rounded up)
+			{item "mortar81" "us" "wp" "ammo" 1 {max 10}{value 3}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_us_special (there count 1, max 10, value 6); value 6 halved to 3 (engine reads value as an integer, rounded up)
+			{item "mortar107" "us" "sm" "ammo" 1 {max 10}{value 3}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 5 (engine reads value as an integer, rounded up)
 			{item "mortar107" "us" "fg" "ammo" 1 {max 10}{value 5}}
+			{item "mortar107" "us" "wp" "ammo" 1 {max 10}{value 4}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_us_special (there count 1, max 10, value 8); value 8 halved to 4 (engine reads value as an integer, rounded up)
 			{item "mortar_60_flare" "ammo" 1 {max 5}{value 10}}
 			{item "mortar_flaer" "ammo" 1 {max 5}{value 15}}
 			{item "artillery_105_flare" "ammo" 1 {max 5}{value 50}}
@@ -1150,10 +1167,12 @@
 			{item "bullet57" "us" "fg" "ammo" 3 {max 8}{value 3}}
 
 			{item "bullet75" "usm8" "fg" "ammo" 2 {max 7}{value 3}}
+			{item "bullet75" "usm8" "wp" "ammo" 1 {max 16}{value 3}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_us_special (there count 1, max 16, value 6); value 6 halved to 3 (engine reads value as an integer, rounded up)
 
 			{item "bullet75" "us" "ap" "ammo" 2 {max 7}{value 4}}
 			{item "bullet75" "us" "apcbc" "ammo" 2 {max 7}{value 4}}
 			{item "bullet75" "us" "fg" "ammo" 2 {max 7}{value 4}}
+			{item "bullet75" "us" "wp" "ammo" 1 {max 16}{value 4}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_us_special (there count 1, max 16, value 7); value 7 halved to 4 (engine reads value as an integer, rounded up)
 
 			{item "bullet76" "us3inch" "ap" "ammo" 2 {max 7}{value 4}}
 			{item "bullet76" "us3inch" "apcbc" "ammo" 2 {max 7}{value 4}}
@@ -1170,17 +1189,19 @@
 			{item "bullet90" "usl" "fg" "ammo" 2 {max 7}{value 6}}
 			;
 			{item "bullet105" "us" "fg" "ammo" 1 {max 6}{value 8}}
-			{item "bullet105" "us" "sm" "ammo" 1 {max 6}{value 8}}
+			{item "bullet105" "us" "sm" "ammo" 1 {max 6}{value 4}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 8 (engine reads value as an integer, rounded up)
+			{item "bullet105" "us" "wp" "ammo" 1 {max 6}{value 5}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_us_special (there count 1, max 6, value 10); value 10 halved to 5 (engine reads value as an integer, rounded up)
 			{item "bullet155" "us" "fg" "ammo" 1 {max 5}{value 15}}
 			{item "bullet155" "us" "aphe" "ammo" 1 {max 6}{value 15}}	; 2026-11-30 owner: "52.1 a" - max was 3
-			{item "bullet155" "us" "sm" "ammo" 1 {max 5}{value 15}}
+			{item "bullet155" "us" "sm" "ammo" 1 {max 5}{value 8}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 15 (engine reads value as an integer, rounded up)
+			{item "bullet155" "us" "wp" "ammo" 1 {max 4}{value 8}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_us_special (there count 1, max 4, value 16); value 16 halved to 8 (engine reads value as an integer, rounded up)
 			{item "bullet203" "us" "ammo" 1 {max 3}{value 40}}
 			;
 			{item "calliope" "ammo" 4 {max 120}{value 10}}
 
 			; 2026-11-30 owner: "45.1 a but make captured or lend lease stuff 10x as expensive and comment it"
 			; added lines for ammo with no line on this side; captured or lend-lease ammo at 10 x the home value
-			{item "bullet76" "us" "sm" "ammo" 1 {max 6}{value 4}}
+			{item "bullet76" "us" "sm" "ammo" 1 {max 6}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 4 (engine reads value as an integer, rounded up)
 		}
 		{radius 			6}
 		{resupplyPeriod 	5}
@@ -1227,11 +1248,13 @@
 			{item "m18recoilless" "fg" "ammo" 1 {max 3}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 6}
 			{item "shotgun" "ammo" 3 {max 20}}
 			{item "mortar60" "us" "fg" "ammo" 2 {max 100}{value 2}}
+			{item "mortar60" "us" "wp" "ammo" 1 {max 10}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_us_special (there count 1, max 10, value 4); value 4 halved to 2 (engine reads value as an integer, rounded up)
 			{item "mortar81" "us" "fg" "light" "ammo" 2 {max 100}{value 3}}
-			{item "mortar81" "us" "sm" "ammo" 2 {max 100}{value 3}}
+			{item "mortar81" "us" "sm" "ammo" 2 {max 100}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 3 (engine reads value as an integer, rounded up)
+			{item "mortar81" "us" "wp" "ammo" 1 {max 10}{value 3}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_us_special (there count 1, max 10, value 6); value 6 halved to 3 (engine reads value as an integer, rounded up)
 			{item "hmgun" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 400, capped at 250 (machine gun resupply)
 			{item "hmgun" "ap" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 400, capped at 250 (machine gun resupply)
-			{item "hmgun" "inc" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 800, capped at 250 (machine gun resupply)
+			;{item "hmgun" "inc" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 800, capped at 250 (machine gun resupply); 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - special round, moved to box_ammo_us_special only; this row was here: count 30, max 250, value 2
 			{item "bullet37" "us" "ap" "ammo" 3 {max 100}{value 3}}
 			{item "bullet37" "us" "fg" "ammo" 3 {max 100}{value 3}}
 			; 2026-12-04 SC-S07 owner: "batch you can split the shrapnel and canister files into their own mod": row {item "bullet37" "us" "canister" "ammo" 1 {max 10}{value 3}} moved to the sub-mod robz shrapnel canister
@@ -1286,11 +1309,13 @@
 			{item "m18recoilless" "fg" "ammo" 1 {max 3}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 6}
 			{item "shotgun" "ammo" 3 {max 20}}
 			{item "mortar60" "us" "fg" "ammo" 2 {max 10}{value 2}}
+			{item "mortar60" "us" "wp" "ammo" 1 {max 10}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_us_special (there count 1, max 10, value 4); value 4 halved to 2 (engine reads value as an integer, rounded up)
 			{item "mortar81" "us" "fg" "light" "ammo" 2 {max 10}{value 3}}
-			{item "mortar81" "us" "sm" "ammo" 2 {max 10}{value 3}}
+			{item "mortar81" "us" "sm" "ammo" 2 {max 10}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 3 (engine reads value as an integer, rounded up)
+			{item "mortar81" "us" "wp" "ammo" 1 {max 10}{value 3}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_us_special (there count 1, max 10, value 6); value 6 halved to 3 (engine reads value as an integer, rounded up)
 			{item "hmgun" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 400, capped at 250 (machine gun resupply)
 			{item "hmgun" "ap" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 400, capped at 250 (machine gun resupply)
-			{item "hmgun" "inc" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 800, capped at 250 (machine gun resupply)
+			;{item "hmgun" "inc" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 800, capped at 250 (machine gun resupply); 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - special round, moved to box_ammo_us_special only; this row was here: count 30, max 250, value 2
 			{item "bullet37" "us" "ap" "ammo" 3 {max 10}{value 3}}
 			{item "bullet37" "us" "fg" "ammo" 3 {max 10}{value 3}}
 			; 2026-12-04 SC-S08 owner: "batch you can split the shrapnel and canister files into their own mod": row {item "bullet37" "us" "canister" "ammo" 1 {max 2}{value 3}} moved to the sub-mod robz shrapnel canister
@@ -1340,11 +1365,13 @@
 			{item "m18recoilless" "fg" "ammo" 1 {max 3}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 6}
 			{item "shotgun" "ammo" 3 {max 20}}
 			{item "mortar60" "us" "fg" "ammo" 2 {max 10}{value 2}}
+			{item "mortar60" "us" "wp" "ammo" 1 {max 10}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_us_special (there count 1, max 10, value 4); value 4 halved to 2 (engine reads value as an integer, rounded up)
 			{item "mortar81" "us" "fg" "light" "ammo" 2 {max 10}{value 3}}
-			{item "mortar81" "us" "sm" "ammo" 2 {max 10}{value 3}}
+			{item "mortar81" "us" "sm" "ammo" 2 {max 10}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 3 (engine reads value as an integer, rounded up)
+			{item "mortar81" "us" "wp" "ammo" 1 {max 10}{value 3}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_us_special (there count 1, max 10, value 6); value 6 halved to 3 (engine reads value as an integer, rounded up)
 			{item "hmgun" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 400, capped at 250 (machine gun resupply)
 			{item "hmgun" "ap" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 400, capped at 250 (machine gun resupply)
-			{item "hmgun" "inc" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 800, capped at 250 (machine gun resupply)
+			;{item "hmgun" "inc" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 800, capped at 250 (machine gun resupply); 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - special round, moved to box_ammo_us_special only; this row was here: count 30, max 250, value 2
 		}
 		{radius 			6}		;resupply radius in meter
 		{resupplyPeriod 	5}		;resupply period in seconds
@@ -1439,11 +1466,13 @@
 			{item "m18recoilless" "fg" "ammo" 1 {max 3}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 6}
 			{item "shotgun" "ammo" 3 {max 20}}
 			{item "mortar60" "us" "fg" "ammo" 2 {max 10}{value 2}}
+			{item "mortar60" "us" "wp" "ammo" 1 {max 10}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_us_special (there count 1, max 10, value 4); value 4 halved to 2 (engine reads value as an integer, rounded up)
 			{item "mortar81" "us" "fg" "light" "ammo" 2 {max 10}{value 3}}
-			{item "mortar81" "us" "sm" "ammo" 2 {max 10}{value 3}}
+			{item "mortar81" "us" "sm" "ammo" 2 {max 10}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 3 (engine reads value as an integer, rounded up)
+			{item "mortar81" "us" "wp" "ammo" 1 {max 10}{value 3}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_us_special (there count 1, max 10, value 6); value 6 halved to 3 (engine reads value as an integer, rounded up)
 			{item "hmgun" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 400, capped at 250 (machine gun resupply)
 			{item "hmgun" "ap" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 400, capped at 250 (machine gun resupply)
-			{item "hmgun" "inc" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 800, capped at 250 (machine gun resupply)
+			;{item "hmgun" "inc" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 800, capped at 250 (machine gun resupply); 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - special round, moved to box_ammo_us_special only; this row was here: count 30, max 250, value 2
 			{item "bullet37" "us" "ap" "ammo" 3 {max 10}{value 3}}
 			{item "bullet37" "us" "fg" "ammo" 3 {max 10}{value 3}}
 			; 2026-12-04 SC-S09 owner: "batch you can split the shrapnel and canister files into their own mod": row {item "bullet37" "us" "canister" "ammo" 1 {max 2}{value 3}} moved to the sub-mod robz shrapnel canister
@@ -1501,11 +1530,14 @@
 			{item "hmgun" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
 			{item "bullet15" "ammo" 25 {max 200}{value 2}}
 			{item "mortar50" "eng" "fg" "ammo" 2 {max 100}{value 2}}
-			{item "mortar50" "eng" "sm" "ammo" 2 {max 100}{value 2}}
+			{item "mortar50" "eng" "sm" "ammo" 2 {max 100}{value 1}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 2 (engine reads value as an integer, rounded up)
+			{item "mortar50" "eng" "wp" "ammo" 1 {max 10}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_eng_special (there count 1, max 10, value 4); value 4 halved to 2 (engine reads value as an integer, rounded up)
 			{item "mortar81" "eng" "fg" "ammo" 2 {max 100}{value 3}}
-			{item "mortar81" "eng" "sm" "ammo" 2 {max 100}{value 3}}
-			{item "mortar107" "eng" "sm" "ammo" 1 {max 100}{value 5}}
+			{item "mortar81" "eng" "sm" "ammo" 2 {max 100}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 3 (engine reads value as an integer, rounded up)
+			{item "mortar81" "eng" "wp" "ammo" 1 {max 10}{value 3}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_eng_special (there count 1, max 10, value 6); value 6 halved to 3 (engine reads value as an integer, rounded up)
+			{item "mortar107" "eng" "sm" "ammo" 1 {max 100}{value 3}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 5 (engine reads value as an integer, rounded up)
 			{item "mortar107" "eng" "fg" "ammo" 1 {max 100}{value 5}}
+			{item "mortar107" "eng" "wp" "ammo" 1 {max 10}{value 4}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_eng_special (there count 1, max 10, value 8); value 8 halved to 4 (engine reads value as an integer, rounded up)
 
 			;
 			{item "bullet20" "eng" "zenite" "ap" "ammo" 10 {max 1000}{value 2}}
@@ -1519,7 +1551,7 @@
 
 			{item "bullet40" "eng" "ap" "ammo" 3 {max 100}{value 3}}
 			{item "bullet40" "eng" "apcbc" "ammo" 3 {max 100}{value 3}}
-			{item "bullet40lj" "eng" "apcr" "ammo" 3 {max 100}{value 3}}	; Littlejohn APSV, as the APCBC line (rounds audit 2026-11-29)
+			;{item "bullet40lj" "eng" "apcr" "ammo" 3 {max 100}{value 3}}	; Littlejohn APSV, as the APCBC line (rounds audit 2026-11-29); 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - special round, moved to box_ammo_eng_special only; this row was here: count 3, max 100, value 3
 			{item "bullet40" "eng" "fg" "ammo" 3 {max 100}{value 3}}	; 2-pdr HE, as the APCBC line (rounds audit N5 2026-11-29)
 
 			{item "bullet57" "us-eng" "eng" "ap" "ammo" 3 {max 100}{value 3}}
@@ -1557,14 +1589,16 @@
 			{item "bullet94" "eng" "fg" "ammo" 2 {max 40}{value 6}}
 
 			{item "bullet95" "eng" "fg" "ammo" 2 {max 40}{value 6}}
-			{item "bullet95" "eng" "sm" "ammo" 2 {max 40}{value 6}}	; 95 mm smoke, as the HE line (rounds audit N4 2026-11-29)
+			{item "bullet95" "eng" "sm" "ammo" 2 {max 40}{value 3}}	; 95 mm smoke, as the HE line (rounds audit N4 2026-11-29); 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 6 (engine reads value as an integer, rounded up)
 			;
 			{item "bullet105" "us" "fg" "ammo" 1 {max 45}{value 6}}
+			{item "bullet105" "us" "wp" "ammo" 1 {max 4}{value 5}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_eng_special (there count 1, max 4, value 10); value 10 halved to 5 (engine reads value as an integer, rounded up)
 			{item "bullet114" "eng" "fg" "ammo" 1 {max 8}{value 10}}
 			{item "bullet152" "eng" "fg" "ammo" 1 {max 6}{value 15}}
 			{item "bullet155" "us" "fg" "ammo" 1 {max 5}{value 15}}
 			{item "bullet155" "us" "aphe" "ammo" 1 {max 5}{value 15}}
-			{item "bullet155" "us" "sm" "ammo" 1 {max 5}{value 15}}
+			{item "bullet155" "us" "sm" "ammo" 1 {max 5}{value 8}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 15 (engine reads value as an integer, rounded up)
+			{item "bullet155" "us" "wp" "ammo" 1 {max 4}{value 8}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_eng_special (there count 1, max 4, value 16); value 16 halved to 8 (engine reads value as an integer, rounded up)
 			{item "bullet183" "ammo" 1 {max 3}{value 35}}
 			;
 			{item "lm_ammo" "ammo" 4 {max 64}{value 15}}
@@ -1574,7 +1608,7 @@
 			; 2026-11-30 owner: "45.1 a but make captured or lend lease stuff 10x as expensive and comment it"
 			; added lines for ammo with no line on this side; captured or lend-lease ammo at 10 x the home value
 			; 2026-12-04 SC-S10 owner: "batch you can split the shrapnel and canister files into their own mod": row {item "bullet37" "us" "canister" "ammo" 1 {max 15}{value 30}} moved to the sub-mod robz shrapnel canister
-			{item "bullet88" "eng" "sm" "ammo" 2 {max 30}{value 5}}
+			{item "bullet88" "eng" "sm" "ammo" 2 {max 30}{value 3}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 5 (engine reads value as an integer, rounded up)
 		}
 		{radius 			10}
 		{resupplyPeriod 	5}
@@ -1594,12 +1628,13 @@
 (define "box_ammo_eng_special"
 	{extender "supply_zone"
 		{resupply
-			{item "mortar50" "eng" "wp" "ammo" 1 {max 10}{value 4}}
-			{item "mortar81" "eng" "wp" "ammo" 1 {max 10}{value 6}}
-			{item "mortar107" "eng" "wp" "ammo" 1 {max 10}{value 8}}
+			;{item "mortar50" "eng" "wp" "ammo" 1 {max 10}{value 4}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved to the ordinary lists truck_ammo_eng_art, box_ammo_eng_art, truck_ammo_eng_inf, halftrack_ammo_eng_inf, kangaroo_eng, box_ammo_small_eng, box_ammo_eng_inf at half price; this row was here: value 4
+			;{item "mortar81" "eng" "wp" "ammo" 1 {max 10}{value 6}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved to the ordinary lists truck_ammo_eng_art, box_ammo_eng_art, truck_ammo_eng_inf, halftrack_ammo_eng_inf, kangaroo_eng, box_ammo_small_eng, box_ammo_eng_inf at half price; this row was here: value 6
+			;{item "mortar107" "eng" "wp" "ammo" 1 {max 10}{value 8}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved to the ordinary lists truck_ammo_eng_art, box_ammo_eng_art at half price; this row was here: value 8
 
 			{item "bullet57" "us-eng" "eng" "apcr" "ammo" 1 {max 10}{value 4}}
 			{item "bullet57" "us-eng" "eng" "apds" "ammo" 1 {max 10}{value 4}}
+			{item "bullet40lj" "eng" "apcr" "ammo" 1 {max 10}{value 4}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - special round, was in truck_ammo_eng_art, box_ammo_eng_art, truck_ammo_eng_inf, halftrack_ammo_eng_inf, box_ammo_eng_inf; numbers as the like rows bullet57 apcr / apds of this crate
 
 			{item "bullet76" "eng" "apds" "ammo" 1 {max 10}{value 6}}
 
@@ -1608,8 +1643,8 @@
 			{item "bullet94" "eng" "apds" "ammo" 1 {max 10}{value 7}}
 
 			{item "bullet95" "eng" "heat" "ammo" 1 {max 10}{value 7}}
-			{item "bullet105" "us" "wp" "ammo" 1 {max 4}{value 10}}
-			{item "bullet155" "us" "wp" "ammo" 1 {max 4}{value 16}}
+			;{item "bullet105" "us" "wp" "ammo" 1 {max 4}{value 10}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved to the ordinary lists truck_ammo_eng_art, box_ammo_eng_art at half price; this row was here: value 10
+			;{item "bullet155" "us" "wp" "ammo" 1 {max 4}{value 16}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved to the ordinary lists truck_ammo_eng_art, box_ammo_eng_art at half price; this row was here: value 16
 		}
 		{radius 			6}
 		{resupplyPeriod 	5}
@@ -1630,11 +1665,14 @@
 	{extender "supply_zone"
 		{resupply
 			{item "mortar50" "eng" "fg" "ammo" 2 {max 30}{value 2}}
-			{item "mortar50" "eng" "sm" "ammo" 2 {max 30}{value 2}}
+			{item "mortar50" "eng" "sm" "ammo" 2 {max 30}{value 1}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 2 (engine reads value as an integer, rounded up)
+			{item "mortar50" "eng" "wp" "ammo" 1 {max 10}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_eng_special (there count 1, max 10, value 4); value 4 halved to 2 (engine reads value as an integer, rounded up)
 			{item "mortar81" "eng" "fg" "ammo" 2 {max 30}{value 3}}
-			{item "mortar81" "eng" "sm" "ammo" 2 {max 30}{value 3}}
-			{item "mortar107" "eng" "sm" "ammo" 1 {max 10}{value 5}}
+			{item "mortar81" "eng" "sm" "ammo" 2 {max 30}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 3 (engine reads value as an integer, rounded up)
+			{item "mortar81" "eng" "wp" "ammo" 1 {max 10}{value 3}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_eng_special (there count 1, max 10, value 6); value 6 halved to 3 (engine reads value as an integer, rounded up)
+			{item "mortar107" "eng" "sm" "ammo" 1 {max 10}{value 3}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 5 (engine reads value as an integer, rounded up)
 			{item "mortar107" "eng" "fg" "ammo" 1 {max 10}{value 5}}
+			{item "mortar107" "eng" "wp" "ammo" 1 {max 10}{value 4}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_eng_special (there count 1, max 10, value 8); value 8 halved to 4 (engine reads value as an integer, rounded up)
 			;
 			{item "bullet20" "eng" "zenite" "ap" "ammo" 10 {max 100}{value 2}}
 			{item "bullet20" "eng" "zenite" "fg" "ammo" 10 {max 500}{value 2}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 100}
@@ -1647,7 +1685,7 @@
 
 			{item "bullet40" "eng" "ap" "ammo" 3 {max 10}{value 3}}
 			{item "bullet40" "eng" "apcbc" "ammo" 3 {max 10}{value 3}}
-			{item "bullet40lj" "eng" "apcr" "ammo" 3 {max 10}{value 3}}	; Littlejohn APSV, as the APCBC line (rounds audit 2026-11-29)
+			;{item "bullet40lj" "eng" "apcr" "ammo" 3 {max 10}{value 3}}	; Littlejohn APSV, as the APCBC line (rounds audit 2026-11-29); 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - special round, moved to box_ammo_eng_special only; this row was here: count 3, max 10, value 3
 			{item "bullet40" "eng" "fg" "ammo" 3 {max 10}{value 3}}	; 2-pdr HE, as the APCBC line (rounds audit N5 2026-11-29)
 
 			{item "bullet57" "us-eng" "eng" "ap" "ammo" 3 {max 8}{value 3}}
@@ -1685,14 +1723,16 @@
 			{item "bullet94" "eng" "fg" "ammo" 2 {max 7}{value 6}}
 
 			{item "bullet95" "eng" "fg" "ammo" 2 {max 7}{value 6}}
-			{item "bullet95" "eng" "sm" "ammo" 2 {max 7}{value 6}}	; 95 mm smoke, as the HE line (rounds audit N4 2026-11-29)
+			{item "bullet95" "eng" "sm" "ammo" 2 {max 7}{value 3}}	; 95 mm smoke, as the HE line (rounds audit N4 2026-11-29); 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 6 (engine reads value as an integer, rounded up)
 			;
 			{item "bullet105" "us" "fg" "ammo" 1 {max 6}{value 6}}
+			{item "bullet105" "us" "wp" "ammo" 1 {max 4}{value 5}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_eng_special (there count 1, max 4, value 10); value 10 halved to 5 (engine reads value as an integer, rounded up)
 			{item "bullet114" "eng" "fg" "ammo" 1 {max 6}{value 10}}
 			{item "bullet152" "eng" "fg" "ammo" 1 {max 5}{value 15}}
 			{item "bullet155" "us" "fg" "ammo" 1 {max 5}{value 15}}
 			{item "bullet155" "us" "aphe" "ammo" 1 {max 5}{value 15}}
-			{item "bullet155" "us" "sm" "ammo" 1 {max 5}{value 15}}
+			{item "bullet155" "us" "sm" "ammo" 1 {max 5}{value 8}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 15 (engine reads value as an integer, rounded up)
+			{item "bullet155" "us" "wp" "ammo" 1 {max 4}{value 8}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_eng_special (there count 1, max 4, value 16); value 16 halved to 8 (engine reads value as an integer, rounded up)
 			{item "bullet183" "ammo" 1 {max 3}{value 35}}
 			;
 			{item "lm_ammo" "ammo" 4 {max 64}{value 15}}
@@ -1702,7 +1742,7 @@
 			; 2026-11-30 owner: "45.1 a but make captured or lend lease stuff 10x as expensive and comment it"
 			; added lines for ammo with no line on this side; captured or lend-lease ammo at 10 x the home value
 			; 2026-12-04 SC-S11 owner: "batch you can split the shrapnel and canister files into their own mod": row {item "bullet37" "us" "canister" "ammo" 1 {max 15}{value 30}} moved to the sub-mod robz shrapnel canister
-			{item "bullet88" "eng" "sm" "ammo" 2 {max 7}{value 5}}
+			{item "bullet88" "eng" "sm" "ammo" 2 {max 7}{value 3}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 5 (engine reads value as an integer, rounded up)
 		}
 		{radius 			6}
 		{resupplyPeriod 	5}
@@ -1747,12 +1787,14 @@
 			{item "hmgun" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
 			{item "bullet15" "ammo" 25 {max 200}{value 2}}
 			{item "mortar50" "eng" "fg" "ammo" 2 {max 100}{value 2}}
-			{item "mortar50" "eng" "sm" "ammo" 2 {max 100}{value 2}}
+			{item "mortar50" "eng" "sm" "ammo" 2 {max 100}{value 1}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 2 (engine reads value as an integer, rounded up)
+			{item "mortar50" "eng" "wp" "ammo" 1 {max 10}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_eng_special (there count 1, max 10, value 4); value 4 halved to 2 (engine reads value as an integer, rounded up)
 			{item "mortar81" "eng" "fg" "ammo" 2 {max 100}{value 3}}
-			{item "mortar81" "eng" "sm" "ammo" 2 {max 100}{value 3}}
+			{item "mortar81" "eng" "sm" "ammo" 2 {max 100}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 3 (engine reads value as an integer, rounded up)
+			{item "mortar81" "eng" "wp" "ammo" 1 {max 10}{value 3}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_eng_special (there count 1, max 10, value 6); value 6 halved to 3 (engine reads value as an integer, rounded up)
 			{item "bullet40" "eng" "ap" "ammo" 3 {max 100}{value 3}}
 			{item "bullet40" "eng" "apcbc" "ammo" 3 {max 100}{value 3}}
-			{item "bullet40lj" "eng" "apcr" "ammo" 3 {max 100}{value 3}}	; Littlejohn APSV, as the APCBC line (rounds audit 2026-11-29)
+			;{item "bullet40lj" "eng" "apcr" "ammo" 3 {max 100}{value 3}}	; Littlejohn APSV, as the APCBC line (rounds audit 2026-11-29); 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - special round, moved to box_ammo_eng_special only; this row was here: count 3, max 100, value 3
 			{item "bullet40" "eng" "fg" "ammo" 3 {max 100}{value 3}}	; 2-pdr HE, as the APCBC line (rounds audit N5 2026-11-29)
 
 			; 2026-11-30 owner: "45.1 a but make captured or lend lease stuff 10x as expensive and comment it"
@@ -1802,12 +1844,14 @@
 			{item "hmgun" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
 			{item "bullet15" "ammo" 25 {max 200}{value 2}}
 			{item "mortar50" "eng" "fg" "ammo" 2 {max 10}{value 2}}
-			{item "mortar50" "eng" "sm" "ammo" 2 {max 10}{value 2}}
+			{item "mortar50" "eng" "sm" "ammo" 2 {max 10}{value 1}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 2 (engine reads value as an integer, rounded up)
+			{item "mortar50" "eng" "wp" "ammo" 1 {max 10}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_eng_special (there count 1, max 10, value 4); value 4 halved to 2 (engine reads value as an integer, rounded up)
 			{item "mortar81" "eng" "fg" "ammo" 2 {max 10}{value 3}}
-			{item "mortar81" "eng" "sm" "ammo" 2 {max 10}{value 3}}
+			{item "mortar81" "eng" "sm" "ammo" 2 {max 10}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 3 (engine reads value as an integer, rounded up)
+			{item "mortar81" "eng" "wp" "ammo" 1 {max 10}{value 3}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_eng_special (there count 1, max 10, value 6); value 6 halved to 3 (engine reads value as an integer, rounded up)
 			{item "bullet40" "eng" "ap" "ammo" 3 {max 10}{value 3}}
 			{item "bullet40" "eng" "apcbc" "ammo" 3 {max 10}{value 3}}
-			{item "bullet40lj" "eng" "apcr" "ammo" 3 {max 10}{value 3}}	; Littlejohn APSV, as the APCBC line (rounds audit 2026-11-29)
+			;{item "bullet40lj" "eng" "apcr" "ammo" 3 {max 10}{value 3}}	; Littlejohn APSV, as the APCBC line (rounds audit 2026-11-29); 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - special round, moved to box_ammo_eng_special only; this row was here: count 3, max 10, value 3
 			{item "bullet40" "eng" "fg" "ammo" 3 {max 10}{value 3}}	; 2-pdr HE, as the APCBC line (rounds audit N5 2026-11-29)
 		}
 		{radius 			8}		;resupply radius in meter
@@ -1853,9 +1897,11 @@
 			{item "hmgun" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
 			{item "bullet15" "ammo" 25 {max 200}{value 2}}
 			{item "mortar50" "eng" "fg" "ammo" 2 {max 10}{value 2}}
-			{item "mortar50" "eng" "sm" "ammo" 2 {max 10}{value 2}}
+			{item "mortar50" "eng" "sm" "ammo" 2 {max 10}{value 1}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 2 (engine reads value as an integer, rounded up)
+			{item "mortar50" "eng" "wp" "ammo" 1 {max 10}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_eng_special (there count 1, max 10, value 4); value 4 halved to 2 (engine reads value as an integer, rounded up)
 			{item "mortar81" "eng" "fg" "ammo" 2 {max 10}{value 3}}
-			{item "mortar81" "eng" "sm" "ammo" 2 {max 10}{value 3}}
+			{item "mortar81" "eng" "sm" "ammo" 2 {max 10}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 3 (engine reads value as an integer, rounded up)
+			{item "mortar81" "eng" "wp" "ammo" 1 {max 10}{value 3}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_eng_special (there count 1, max 10, value 6); value 6 halved to 3 (engine reads value as an integer, rounded up)
 		}
 		{radius 			8}		;resupply radius in meter
 		{resupplyPeriod 	5}		;resupply period in seconds
@@ -1900,9 +1946,11 @@
 			{item "hmgun" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
 			{item "bullet15" "ammo" 25 {max 200}{value 2}}
 			{item "mortar50" "eng" "fg" "ammo" 2 {max 10}{value 2}}
-			{item "mortar50" "eng" "sm" "ammo" 2 {max 10}{value 2}}
+			{item "mortar50" "eng" "sm" "ammo" 2 {max 10}{value 1}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 2 (engine reads value as an integer, rounded up)
+			{item "mortar50" "eng" "wp" "ammo" 1 {max 10}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_eng_special (there count 1, max 10, value 4); value 4 halved to 2 (engine reads value as an integer, rounded up)
 			{item "mortar81" "eng" "fg" "ammo" 2 {max 10}{value 3}}
-			{item "mortar81" "eng" "sm" "ammo" 2 {max 10}{value 3}}
+			{item "mortar81" "eng" "sm" "ammo" 2 {max 10}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 3 (engine reads value as an integer, rounded up)
+			{item "mortar81" "eng" "wp" "ammo" 1 {max 10}{value 3}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_eng_special (there count 1, max 10, value 6); value 6 halved to 3 (engine reads value as an integer, rounded up)
 		}
 		{radius 			6}		;resupply radius in meter
 		{resupplyPeriod 	5}		;resupply period in seconds
@@ -1947,12 +1995,14 @@
 			{item "hmgun" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
 			{item "bullet15" "ammo" 25 {max 200}{value 2}}
 			{item "mortar50" "eng" "fg" "ammo" 2 {max 10}{value 2}}
-			{item "mortar50" "eng" "sm" "ammo" 2 {max 10}{value 2}}
+			{item "mortar50" "eng" "sm" "ammo" 2 {max 10}{value 1}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 2 (engine reads value as an integer, rounded up)
+			{item "mortar50" "eng" "wp" "ammo" 1 {max 10}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_eng_special (there count 1, max 10, value 4); value 4 halved to 2 (engine reads value as an integer, rounded up)
 			{item "mortar81" "eng" "fg" "ammo" 2 {max 10}{value 3}}
-			{item "mortar81" "eng" "sm" "ammo" 2 {max 10}{value 3}}
+			{item "mortar81" "eng" "sm" "ammo" 2 {max 10}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 3 (engine reads value as an integer, rounded up)
+			{item "mortar81" "eng" "wp" "ammo" 1 {max 10}{value 3}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_eng_special (there count 1, max 10, value 6); value 6 halved to 3 (engine reads value as an integer, rounded up)
 			{item "bullet40" "eng" "ap" "ammo" 3 {max 10}{value 3}}
 			{item "bullet40" "eng" "apcbc" "ammo" 3 {max 10}{value 3}}
-			{item "bullet40lj" "eng" "apcr" "ammo" 3 {max 10}{value 3}}	; Littlejohn APSV, as the APCBC line (rounds audit 2026-11-29)
+			;{item "bullet40lj" "eng" "apcr" "ammo" 3 {max 10}{value 3}}	; Littlejohn APSV, as the APCBC line (rounds audit 2026-11-29); 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - special round, moved to box_ammo_eng_special only; this row was here: count 3, max 10, value 3
 			{item "bullet40" "eng" "fg" "ammo" 3 {max 10}{value 3}}	; 2-pdr HE, as the APCBC line (rounds audit N5 2026-11-29)
 
 			; 2026-11-30 owner: "45.1 a but make captured or lend lease stuff 10x as expensive and comment it"
@@ -2003,8 +2053,10 @@
 			{item "dshk_belt" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
 			{item "dshk_belt" "ap" "ammo" 30 {max 250}{value 2}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 300}; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 1000, capped at 250 (machine gun resupply)
 			{item "mortar82" "rus" "fg" "ammo" 2 {max 100}{value 3}}
+			{item "mortar82" "rus" "wp" "ammo" 1 {max 10}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_rus_special (there count 1, max 10, value 4); value 4 halved to 2 (engine reads value as an integer, rounded up)
 			{item "mortar120" "rus" "fg" "ammo" 1 {max 100}{value 6}}
 			{item "mortar120" "rus" "hefg" "ammo" 1 {max 100}{value 6}}
+			{item "mortar120" "rus" "wp" "ammo" 1 {max 10}{value 5}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_rus_special (there count 1, max 10, value 10); value 10 halved to 5 (engine reads value as an integer, rounded up)
 			{item "mortar_flaer" "ammo" 1 {max 5}{value 15}}
 			;
 			{item "bullet20" "rus" "zenite" "ap" "ammo" 10 {max 1000}{value 2}}
@@ -2024,6 +2076,7 @@
 			{item "bullet76" "rus" "br350b" "ammo" 2 {max 50}{value 4}}
 			{item "bullet76" "rus" "br350sp" "ammo" 2 {max 50}{value 4}}
 			{item "bullet76" "rus" "fg" "ammo" 2 {max 64}{value 4}}
+			{item "bullet76" "rus" "wp" "ammo" 1 {max 12}{value 4}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_rus_special (there count 1, max 12, value 7); value 7 halved to 4 (engine reads value as an integer, rounded up)
 			{item "bullet76" "rusreg" "fg" "ammo" 2 {max 64}{value 4}}	; 2026-11-29 (merge, owner "it probably had its own rounds check goh"): regimental round of 76mm_kt26 / 76mm_m43, as the row above
 			; 2026-12-04 SC-S13 owner: "batch you can split the shrapnel and canister files into their own mod": row {item "bullet76" "rus" "canister" "ammo" 1 {max 10}{value 4}} moved to the sub-mod robz shrapnel canister
 			; 2026-12-04 SC-S14 owner: "batch you can split the shrapnel and canister files into their own mod": row {item "bullet76" "rus" "shrapnel" "ammo" 1 {max 10}{value 4}} moved to the sub-mod robz shrapnel canister
@@ -2039,6 +2092,7 @@
 			{item "bullet100" "rus" "fg" "ammo" 1 {max 30}{value 6}}
 
 			{item "bullet122" "rus" "fg" "ammo" 1 {max 28}{value 10}}
+			{item "bullet122" "rus" "wp" "ammo" 1 {max 6}{value 6}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_rus_special (there count 1, max 6, value 12); value 12 halved to 6 (engine reads value as an integer, rounded up)
 
 			{item "bullet122" "rusl" "aphe" "ammo" 1 {max 20}{value 10}}
 			{item "bullet122" "rusl" "aphebc" "ammo" 1 {max 20}{value 10}}
@@ -2095,22 +2149,22 @@
 (define "box_ammo_rus_special"
 	{extender "supply_zone"
 		{resupply
-			{item "mortar82" "rus" "wp" "ammo" 1 {max 10}{value 4}}
-			{item "mortar120" "rus" "wp" "ammo" 1 {max 10}{value 10}}
+			;{item "mortar82" "rus" "wp" "ammo" 1 {max 10}{value 4}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved to the ordinary lists truck_ammo_rus_art, box_ammo_rus_art, truck_ammo_rus_inf, halftrack_ammo_rus_inf, box_ammo_small_rus, box_ammo_rus_inf at half price; this row was here: value 4
+			;{item "mortar120" "rus" "wp" "ammo" 1 {max 10}{value 10}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved to the ordinary lists truck_ammo_rus_art, box_ammo_rus_art at half price; this row was here: value 10
 			{item "mortar120" "rus" "inc" "ammo" 1 {max 10}{value 10}}
 
 			{item "bullet45" "rus" "apcr" "ammo" 1 {max 10}{value 3}}
 
 			{item "bullet57" "rus" "apcr" "ammo" 1 {max 10}{value 4}}
 
-			{item "bullet76" "rus" "wp" "ammo" 1 {max 12}{value 7}}	; 2026-11-30 owner: "50.3 ... yes raise the limit" - max was 10
+			;{item "bullet76" "rus" "wp" "ammo" 1 {max 12}{value 7}}	; 2026-11-30 owner: "50.3 ... yes raise the limit" - max was 10; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved to the ordinary lists truck_ammo_rus_art, box_ammo_rus_art at half price; this row was here: value 7
 			{item "bullet76" "rus" "apcr" "ammo" 1 {max 10}{value 6}}
 			{item "bullet76" "rus" "heat" "ammo" 1 {max 10}{value 6}}
 			{item "bullet76" "rusreg" "heat" "ammo" 1 {max 10}{value 6}}	; 2026-11-29 (merge, owner "it probably had its own rounds check goh"): regimental round of 76mm_kt26 / 76mm_m43, as the row above
 
 			{item "bullet85" "rus" "apcr" "ammo" 1 {max 10}{value 7}}
 
-			{item "bullet122" "rus" "wp" "ammo" 1 {max 6}{value 12}}
+			;{item "bullet122" "rus" "wp" "ammo" 1 {max 6}{value 12}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved to the ordinary lists truck_ammo_rus_art, box_ammo_rus_art at half price; this row was here: value 12
 			{item "bullet122" "rus" "heat" "ammo" 1 {max 6}{value 10}}
 
 		;{item "bullet152" "rusl" "heat" "ammo" 1 {max 100}{value 7}};not used ww2
@@ -2134,8 +2188,10 @@
 	{extender "supply_zone"
 		{resupply
 			{item "mortar82" "rus" "fg" "ammo" 2 {max 30}{value 3}}
+			{item "mortar82" "rus" "wp" "ammo" 1 {max 10}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_rus_special (there count 1, max 10, value 4); value 4 halved to 2 (engine reads value as an integer, rounded up)
 			{item "mortar120" "rus" "fg" "ammo" 1 {max 10}{value 6}}
 			{item "mortar120" "rus" "hefg" "ammo" 1 {max 10}{value 6}}
+			{item "mortar120" "rus" "wp" "ammo" 1 {max 10}{value 5}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_rus_special (there count 1, max 10, value 10); value 10 halved to 5 (engine reads value as an integer, rounded up)
 			{item "mortar_flaer" "ammo" 1 {max 5}{value 15}}
 			;
 			{item "bullet20" "rus" "zenite" "ap" "ammo" 10 {max 100}{value 2}}
@@ -2155,6 +2211,7 @@
 			{item "bullet76" "rus" "br350b" "ammo" 2 {max 7}{value 4}}
 			{item "bullet76" "rus" "br350sp" "ammo" 2 {max 7}{value 4}}
 			{item "bullet76" "rus" "fg" "ammo" 2 {max 7}{value 4}}
+			{item "bullet76" "rus" "wp" "ammo" 1 {max 12}{value 4}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_rus_special (there count 1, max 12, value 7); value 7 halved to 4 (engine reads value as an integer, rounded up)
 			{item "bullet76" "rusreg" "fg" "ammo" 2 {max 7}{value 4}}	; 2026-11-29 (merge, owner "it probably had its own rounds check goh"): regimental round of 76mm_kt26 / 76mm_m43, as the row above
 			; 2026-12-04 SC-S18 owner: "batch you can split the shrapnel and canister files into their own mod": row {item "bullet76" "rus" "canister" "ammo" 1 {max 2}{value 4}} moved to the sub-mod robz shrapnel canister
 			; 2026-12-04 SC-S19 owner: "batch you can split the shrapnel and canister files into their own mod": row {item "bullet76" "rus" "shrapnel" "ammo" 1 {max 2}{value 4}} moved to the sub-mod robz shrapnel canister
@@ -2170,6 +2227,7 @@
 			{item "bullet100" "rus" "fg" "ammo" 1 {max 6}{value 6}}
 
 			{item "bullet122" "rus" "fg" "ammo" 1 {max 6}{value 10}}
+			{item "bullet122" "rus" "wp" "ammo" 1 {max 6}{value 6}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_rus_special (there count 1, max 6, value 12); value 12 halved to 6 (engine reads value as an integer, rounded up)
 
 			{item "bullet122" "rusl" "aphe" "ammo" 1 {max 6}{value 10}}
 			{item "bullet122" "rusl" "aphebc" "ammo" 1 {max 6}{value 10}}
@@ -2241,6 +2299,7 @@
 			{item "bandage"	1 {max 3}}
 			{item "ptr" "ammo" 5 {max 20}}
 			{item "mortar82" "rus" "fg" "ammo" 2 {max 100}{value 3}}
+			{item "mortar82" "rus" "wp" "ammo" 1 {max 10}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_rus_special (there count 1, max 10, value 4); value 4 halved to 2 (engine reads value as an integer, rounded up)
 			{item "hmgun" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
 			{item "dshk_belt" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
 			{item "dshk_belt" "ap" "ammo" 30 {max 250}{value 2}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 300}; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 1000, capped at 250 (machine gun resupply)
@@ -2295,6 +2354,7 @@
 			{item "bandage"	1 {max 3}}
 			{item "ptr" "ammo" 5 {max 20}}
 			{item "mortar82" "rus" "fg" "ammo" 2 {max 30}{value 3}}
+			{item "mortar82" "rus" "wp" "ammo" 1 {max 10}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_rus_special (there count 1, max 10, value 4); value 4 halved to 2 (engine reads value as an integer, rounded up)
 			{item "hmgun" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
 			{item "dshk_belt" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
 			{item "dshk_belt" "ap" "ammo" 30 {max 250}{value 2}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 300}; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 1000, capped at 250 (machine gun resupply)
@@ -2340,6 +2400,7 @@
 			{item "bandage"	1 {max 3}}
 			{item "ptr" "ammo" 5 {max 20}}
 			{item "mortar82" "rus" "fg" "ammo" 2 {max 30}{value 3}}
+			{item "mortar82" "rus" "wp" "ammo" 1 {max 10}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_rus_special (there count 1, max 10, value 4); value 4 halved to 2 (engine reads value as an integer, rounded up)
 			{item "hmgun" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
 			{item "dshk_belt" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
 			{item "dshk_belt" "ap" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
@@ -2382,6 +2443,7 @@
 			{item "bandage"	1 {max 3}}
 			{item "ptr" "ammo" 5 {max 20}}
 			{item "mortar82" "rus" "fg" "ammo" 2 {max 30}{value 3}}
+			{item "mortar82" "rus" "wp" "ammo" 1 {max 10}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke, moved here from box_ammo_rus_special (there count 1, max 10, value 4); value 4 halved to 2 (engine reads value as an integer, rounded up)
 			{item "hmgun" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
 			{item "dshk_belt" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
 			{item "dshk_belt" "ap" "ammo" 30 {max 250}{value 2}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 300}; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 1000, capped at 250 (machine gun resupply)
@@ -2423,9 +2485,9 @@
 		{resupply
 			{item "mortar50" "ger" "fg" "ammo" 2 {max 100}{value 2}}
 			{item "mortar81" "ger" "fg" "ammo" 2 {max 100}{value 3}}
-			{item "mortar81" "ger" "sm" "ammo" 2 {max 100}{value 3}}
+			{item "mortar81" "ger" "sm" "ammo" 2 {max 100}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 3 (engine reads value as an integer, rounded up)
 			{item "mortar120" "ger" "fg" "ammo" 1 {max 100}{value 6}}
-			{item "mortar120" "ger" "sm" "ammo" 1 {max 100}{value 6}}
+			{item "mortar120" "ger" "sm" "ammo" 1 {max 100}{value 3}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 6 (engine reads value as an integer, rounded up)
 			{item "bullet75" "gers" "apc" "ammo" 2 {max 20}{value 2}}	; 2026-11-30 owner: "45.3 yes" - was "bullet75_kwk37_ger" "ap"
 			{item "bullet75" "gers" "fg" "ammo" 2 {max 15}{value 2}}	; 2026-11-30 owner: "45.3 yes" - was "bullet75_kwk37_ger" "fg"
 ;			{item "bullet75_350r_ger" "cu" "ammo" 2 {max 20}{value 2}}	; 2026-12-05 owner: "Fix the Axis minor guns": was this row; no such round file and no PaK 97/38 or PaK 36(r) gun in the mod; the nearest rounds already have rows (bullet75 gers fg, bullet76 rus fg)
@@ -2491,7 +2553,7 @@
 
 			{item "bullet75" "ger" "fg" "ammo" 2 {max 40}{value 5}}
 			{item "bullet75" "ger" "apcbc" "ammo" 2 {max 40}{value 5}}	; 2026-11-30 owner: "45.3 yes" - was "apcb"
-			{item "bullet75" "ger" "apcr" "ammo" 2 {max 40}{value 5}}
+			;{item "bullet75" "ger" "apcr" "ammo" 2 {max 40}{value 5}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - special round, moved to box_ammo_axm_special only; this row was here: count 2, max 40, value 5
 			{item "bullet75" "gerl" "apcbc" "ammo" 2 {max 50}{value 5}}
 			{item "bullet75" "gerl" "fg" "ammo" 2 {max 50}{value 5}}
 			{item "bullet88" "gerl" "apcbc" "ammo" 2 {max 50}{value 5}}
@@ -2547,9 +2609,9 @@
 
 			{item "mortar50" "ger" "fg" "ammo" 2 {max 100}{value 2}}
 			{item "mortar81" "ger" "fg" "ammo" 2 {max 100}{value 3}}
-			{item "mortar81" "ger" "sm" "ammo" 2 {max 100}{value 3}}
+			{item "mortar81" "ger" "sm" "ammo" 2 {max 100}{value 2}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 3 (engine reads value as an integer, rounded up)
 			{item "mortar120" "ger" "fg" "ammo" 1 {max 100}{value 6}}
-			{item "mortar120" "ger" "sm" "ammo" 1 {max 100}{value 6}}
+			{item "mortar120" "ger" "sm" "ammo" 1 {max 100}{value 3}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - smoke at half price: value was 6 (engine reads value as an integer, rounded up)
 			{item "bullet75" "gers" "apc" "ammo" 2 {max 20}{value 2}}	; 2026-11-30 owner: "45.3 yes" - was "bullet75_kwk37_ger" "ap"
 			{item "bullet75" "gers" "fg" "ammo" 2 {max 15}{value 2}}	; 2026-11-30 owner: "45.3 yes" - was "bullet75_kwk37_ger" "fg"
 ;			{item "bullet75_350r_ger" "cu" "ammo" 2 {max 20}{value 2}}	; 2026-12-05 owner: "Fix the Axis minor guns": was this row; no such round file and no PaK 97/38 or PaK 36(r) gun in the mod; the nearest rounds already have rows (bullet75 gers fg, bullet76 rus fg)
@@ -2598,13 +2660,13 @@
 			{item "bullet155_fra" "fg" "ammo" 3 {max 25}{value 2}}
 			{item "bullet75" "ger" "apcbc" "ammo" 3 {max 30}{value 2}}	; 2026-12-05 owner: "Fix the Axis minor guns": was "bullet75_ger" (no such round); now the Resita rounds bullet75 ger, which this crate did not carry
 			{item "bullet75" "ger" "fg" "ammo" 3 {max 30}{value 2}}	; 2026-12-05 owner: "Fix the Axis minor guns": was "bullet75_ger" (no such round); now the Resita rounds bullet75 ger, which this crate did not carry
-			{item "bullet75" "ger" "apcr" "ammo" 3 {max 30}{value 2}}	; 2026-12-05 owner: "Fix the Axis minor guns": was "bullet75_ger" (no such round); now the Resita rounds bullet75 ger, which this crate did not carry
+			;{item "bullet75" "ger" "apcr" "ammo" 3 {max 30}{value 2}}	; 2026-12-05 owner: "Fix the Axis minor guns": was "bullet75_ger" (no such round); now the Resita rounds bullet75 ger, which this crate did not carry; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - special round, moved to box_ammo_axm_special only; this row was here: count 3, max 30, value 2
 			{item "bullet75" "gerl" "apcbc" "ammo" 2 {max 50}{value 5}}
 
 			{item "bullet75" "gerl" "fg" "ammo" 2 {max 50}{value 5}}
 			{item "bullet85" "rus" "aphebc" "ammo"   3 {max 30}{value 2}}	; 2026-11-30 owner: "45.3 yes" - was "bullet85_rus" "aphebc"
 			{item "bullet85" "rus" "fg" "ammo"   3 {max 30}{value 2}}	; 2026-11-30 owner: "45.3 yes" - was "bullet85_rus" "fg"
-			{item "bullet85" "rus" "apcr" "ammo"  3 {max 30}{value 2}}	; 2026-11-30 owner: "45.3 yes" - was "bullet85_rus" "apcr"
+			;{item "bullet85" "rus" "apcr" "ammo"  3 {max 30}{value 2}}	; 2026-11-30 owner: "45.3 yes" - was "bullet85_rus" "apcr"; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - special round, moved to box_ammo_axm_special only; this row was here: count 3, max 30, value 2
 			{item "bullet88" "ger" "apcbc" "ammo" 2 {max 50}{value 5}}
 			{item "bullet88" "ger" "fg" "ammo" 2 {max 40}{value 5}}
 			{item "bullet88" "gerl" "apcbc" "ammo" 2 {max 50}{value 5}}
@@ -2616,7 +2678,7 @@
 
 			{item "bullet75" "ger" "fg" "ammo" 2 {max 40}{value 5}}
 			{item "bullet75" "ger" "apcbc" "ammo" 2 {max 40}{value 5}}	; 2026-11-30 owner: "45.3 yes" - was "apcb"
-			{item "bullet75" "ger" "apcr" "ammo" 2 {max 40}{value 5}}
+			;{item "bullet75" "ger" "apcr" "ammo" 2 {max 40}{value 5}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - special round, moved to box_ammo_axm_special only; this row was here: count 2, max 40, value 5
 
 			; 2026-11-30 owner: "45.1 a but make captured or lend lease stuff 10x as expensive and comment it"
 			; added lines for ammo with no line on this side; captured or lend-lease ammo at 10 x the home value
@@ -2830,6 +2892,8 @@
 			{item "bullet88" "gerl" "apcr" "ammo" 1 {max 10}{value 7}}
 			{item "bullet88" "gerl" "heat" "ammo" 1 {max 10}{value 7}}
 			{item "bullet75" "gerl" "apcr" "ammo" 1 {max 10}{value 6}}
+			{item "bullet75" "ger" "apcr" "ammo" 1 {max 10}{value 5}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - special round, was in truck_ammo_axm_art, box_ammo_axm_art; numbers as the same round in box_ammo_ger_special
+			{item "bullet85" "rus" "apcr" "ammo" 1 {max 10}{value 7}}	; 2026-12-05 owner: "Yes move them except smoke. All smoke goes to normal ammo but is half price" - special round, was in box_ammo_axm_art; numbers as the same round in box_ammo_rus_special
 
 			; 2026-11-30 owner: "45.1 a but make captured or lend lease stuff 10x as expensive and comment it"
 			; added lines for ammo with no line on this side; captured or lend-lease ammo at 10 x the home value

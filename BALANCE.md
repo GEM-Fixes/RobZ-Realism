@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzg. Resupply: special rounds only at the special crate, all smoke at normal supply for half the cost (2026-12-05)
 0zzzzze. Machine gun ammunition resupply: at most 250 rounds per row, count and max (2026-12-05)
 0zzzzzd. Multiplayer maps: swamp removed, former swamp cells move and pass as normal ground (2026-12-05)
 0zzzzzc. Direct-fire guns: gravity from the real max range x 0.125, capped at the Brummbar range (2026-12-05)
@@ -145,6 +146,32 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzg. Resupply: special rounds only at the special crate, all smoke at normal supply for half the cost
+
+Owner 2026-12-05, asked whether HEAT / APCR / HVAP / smoke / incendiary were special-crate only: "Yes move them
+except smoke. All smoke goes to normal ammo but is half price". Not run in the game [T]. Full notes:
+notes/robz-resupply.md. File: resource/properties/resupply_generic.inc.
+
+Row {item <ammo> <count> {max M}{value V}}: V = what one resupply takes from the zone limit (truck 500, box 75),
+read as an integer (default 1) [V code]. Special list = box_ammo_<army>_special.
+
+| change                                          | rounds                                               | rows        |
+|-------------------------------------------------|------------------------------------------------------|-------------|
+| APCR / incendiary out of ordinary lists         | bullet28 apcr, bullet40lj apcr, bullet75 ger apcr    | 18 out      |
+| (commented out), added to the special list      | (axm), bullet85 rus apcr (axm), hmgun inc, nebel inc | 6 added     |
+| smoke (WP) out of the special lists, into the   | US, British, Japanese, Soviet mortar and gun WP      | 18 out      |
+| ordinary lists of the army, at half value       | (count and max kept)                                 | 58 added    |
+| smoke already in the ordinary lists: half value | every sm row (ger, axm, us, eng)                     | 63 repriced |
+
+Half value = ceil(V / 2): 2 -> 1, 3 -> 2, 4 -> 2, 5 -> 3, 6 -> 3, 7 -> 4, 8 -> 4, 10 -> 5, 12 -> 6, 15 -> 8,
+16 -> 8. WP counted as smoke (smoke cloud about 60 s, fire part 0.5 s). Gun HEAT was already special-only.
+Left alone: launcher and rifle grenade rounds (panzershreck, bazooka incl. its HEAT and WP, m18recoilless, PIAT,
+type 4, rifle grenades, m1garand_grenade wp). Numbers per list: notes/robz-resupply.md.
+
+Effect [I]: a tank gets APCR / HVAP / APDS and gun HEAT only at a special box; a truck or ammo box of the army
+now hands out WP too, and every smoke round costs half the zone supply it did.
+Records: E:/arsenal-tmp/wave23/specialcrate.records.md.
 
 ## 0zzzzze. Machine gun ammunition resupply: at most 250 rounds per row, count and max
 

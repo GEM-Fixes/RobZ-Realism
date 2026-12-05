@@ -134,3 +134,134 @@ machine gun ammunition; after a resupply they can only be topped back up to 250 
 2. A German MG34 gunner at an ammo box: belts refill to his kit count (at most 250), 50 per period.
 3. M3 halftrack (supply zone) next to an M4 with empty .50: hmgun ap stops at 250.
 4. Hungarian tank at truck_ammo_axm_art: 8x56 stops at 250. game.log clean after loading a match.
+
+# Special rounds only in the special crates; all smoke in normal supply at half price
+
+Job "specialcrate", 2026-12-05. Owner question, 2026-12-05: "All heat/apcr/hvap/smoke/incendiary are localized to
+special crates only for resupply correct?" It was not. Owner decision, 2026-12-05: "Yes move them except smoke.
+All smoke goes to normal ammo but is half price". File: resource/properties/resupply_generic.inc (now 3098 lines).
+Everything here is [T]: nothing was run in game.
+
+## Rule
+
+- Special list = box_ammo_<army>_special (ger, jap, us, eng, rus, axm). Ordinary lists = every other list of
+  that army (truck / halftrack / box art and inf, small box, Kangaroo).
+- APCR / HVAP / APDS, gun HEAT (heat, heata, heatb, heatc, cu) and incendiary (inc, incendiary): only in the
+  special list. Old ordinary rows are commented out with a dated note, not deleted.
+- Smoke (sm, wp): only in the ordinary lists. Gun smoke goes to the art lists (truck, halftrack, box) that hold
+  the gun HE row; mortar smoke goes to every list that holds that mortar HE row. Every smoke row now costs half:
+  {value V} -> {value ceil(V / 2)}.
+- value is an integer: eSupplyZoneExtender.cpp eResupplies::Read 60-65 reads it with ReadInt, and
+  eSDLReader::ReadInt raises "Integer expected!" on a decimal [V code]. So halves are rounded UP (3 -> 2,
+  15 -> 8). A row without {value} costs 1 (eResupply() m_value(1), eSupplyZoneExtender.h 25) [V code]; every
+  smoke row already had a value, so no default case came up.
+- What a row hands out: the item words resolve to ONE stuff, the first loaded stuff whose tags hold all the
+  words (eItemCount::Read -> GetStuff -> FindStuff, eStuffs.cpp 27-55) [V code]. So "hmgun ammo" gives plain
+  hmgun, not hmgun inc [I: load order = file order].
+
+## What counts as what [V data unless tagged]
+
+- APCR / HVAP / APDS: words apcr, hvap, apds (set/stuff/shell: pattern apcr or apds).
+- HEAT: heat, heata, heatb, heatc (pattern heat), cu (pattern cu, cumulative 0.7: the Italian EP rounds).
+  cumulative_small is the tag of the bazooka and M18 recoilless rounds (launchers, see below).
+- Incendiary: inc (hmgun inc, mortar120 rus inc), incendiary (nebel incendiary). No flame or other fire round
+  sits in any resupply list.
+- Smoke: sm (all calibres, 8cm_wurfgranate sm, nebel41 sm) and wp. WP counts as SMOKE here: its hit effect
+  ex_wp / ex_wp_big is a smoke cloud with particles living about 60 s, and the fire part is tiny (damage fire
+  radius 6 - 8 m, heating 0.5, time 0.5 s, e.g. bullet76.us.wp.ammo); the real rounds were issued as
+  smoke rounds (US "Smoke, WP") [H].
+- Not special: br350sp (solid APBC shot), hefg (HE-frag), aphe2 / aphe3, f674 / f674k (280 mm HE / concrete).
+
+## Rows moved out of the ordinary lists (commented out there, added to the special list)
+
+List key (army in brackets): T-art / T-inf = truck_ammo_<army>_art / _inf, H-inf = halftrack_ammo_<army>_inf,
+B-art / B-inf = box_ammo_<army>_art / _inf, S = box_ammo_small_<army>, K = kangaroo_eng, SP = box_ammo_<army>_special.
+Numbers are count / max / value.
+
+| round               | left (old numbers)                                   | to      | added (why)                   |
+|---------------------|------------------------------------------------------|---------|-------------------------------|
+| bullet28 apcr       | T-art 3/100/3, B-art 3/10/3 (ger)                    | SP ger  | 1/10/2 (as bullet37 apcr)     |
+| nebel incendiary    | T-art 1/30/25, B-art 1/20/25 (ger)                   | SP ger  | 1/20/25 (own, box row)        |
+| hmgun inc           | T-art T-inf H-inf S B-inf, all 30/250/2 (us)         | SP us   | 30/250/2 (own, no like row)   |
+| bullet40lj eng apcr | T-art T-inf 3/100/3; B-art H-inf B-inf 3/10/3 (eng)  | SP eng  | 1/10/4 (as bullet57 apcr)     |
+| bullet75 ger apcr   | T-art 2/40/5; B-art twice 3/30/2 and 2/40/5 (axm)    | SP axm  | 1/10/5 (as in SP ger)         |
+| bullet85 rus apcr   | B-art 3/30/2 (axm)                                   | SP axm  | 1/10/7 (as in SP rus)         |
+
+18 rows commented out, 6 rows added. Gun HEAT was already only in the special lists.
+
+## Smoke moved out of the special lists (commented out there, added to the ordinary lists at half price)
+
+Count and max kept from the special row; value halved, rounded up. 18 rows commented out, 58 rows added.
+
+| smoke round        | special value | added to (army)                              | value now |
+|--------------------|---------------|----------------------------------------------|-----------|
+| mortar60 us wp     | 4             | T-art B-art T-inf H-inf S B-inf (us)         | 2         |
+| mortar81 us wp     | 6             | T-art B-art T-inf H-inf S B-inf (us)         | 3         |
+| mortar107 us wp    | 8             | T-art B-art (us)                             | 4         |
+| bullet75 usm8 wp   | 6             | T-art B-art (us)                             | 3         |
+| bullet75 us wp     | 7             | T-art B-art (us)                             | 4         |
+| bullet105 us wp    | 10            | T-art B-art (us)                             | 5         |
+| bullet155 us wp    | 16            | T-art B-art (us)                             | 8         |
+| mortar50 eng wp    | 4             | T-art B-art T-inf H-inf K S B-inf (eng)      | 2         |
+| mortar81 eng wp    | 6             | T-art B-art T-inf H-inf K S B-inf (eng)      | 3         |
+| mortar107 eng wp   | 8             | T-art B-art (eng)                            | 4         |
+| bullet105 us wp    | 10            | T-art B-art (eng)                            | 5         |
+| bullet155 us wp    | 16            | T-art B-art (eng)                            | 8         |
+| bullet75 japs wp   | 5             | T-art B-art (jap)                            | 3         |
+| bullet150 jap wp   | 15            | T-art B-art (jap)                            | 8         |
+| mortar82 rus wp    | 4             | T-art B-art T-inf H-inf S B-inf (rus)        | 2         |
+| mortar120 rus wp   | 10            | T-art B-art (rus)                            | 5         |
+| bullet76 rus wp    | 7             | T-art B-art (rus)                            | 4         |
+| bullet122 rus wp   | 12            | T-art B-art (rus)                            | 6         |
+
+## Smoke already in the ordinary lists: half price (63 rows)
+
+| smoke round                     | value before -> now | rows | lists                                          |
+|---------------------------------|---------------------|------|------------------------------------------------|
+| mortar81 ger sm                 | 3 -> 2              | 9    | ger art / inf lists, axm art                    |
+| mortar120 ger sm                | 6 -> 3              | 5    | truck / halftrack / box ger art, axm art        |
+| bullet75 gers sm                | 3 -> 2              | 1    | truck_ger_art                                   |
+| bullet105 ger sm                | 6 -> 3              | 3    | truck / halftrack / box ger art                 |
+| bullet150 ger sm, gers sm       | 15 -> 8             | 6    | truck / halftrack / box ger art                 |
+| nebel41 sm                      | 10 -> 5             | 2    | truck / box ger art                             |
+| 8cm_wurfgranate sm              | 10 -> 5             | 1    | truck_ger_art                                   |
+| mortar81 us sm                  | 3 -> 2              | 6    | all US lists with the 81 mm                     |
+| mortar107 us sm                 | 5 -> 3              | 2    | truck / box us art                              |
+| bullet76 us sm                  | 4 -> 2              | 2    | truck / box us art                              |
+| bullet105 us sm                 | 10 -> 5, 8 -> 4     | 2    | truck_us_art, box_us_art                        |
+| bullet155 us sm                 | 15 -> 8             | 4    | truck / box us art, truck / box eng art         |
+| mortar50 eng sm                 | 2 -> 1              | 7    | all British lists                               |
+| mortar81 eng sm                 | 3 -> 2              | 7    | all British lists                               |
+| mortar107 eng sm                | 5 -> 3              | 2    | truck / box eng art                             |
+| bullet88 eng sm                 | 5 -> 3              | 2    | truck / box eng art                             |
+| bullet95 eng sm                 | 6 -> 3              | 2    | truck / box eng art                             |
+
+Japan and Soviet lists had no sm rows. Per list, every changed line: E:/arsenal-tmp/wave23/specialcrate.records.md.
+
+## Left alone: infantry launcher and rifle grenade rounds (owner may decide)
+
+These are the weapon's normal round even where HEAT or WP; not moved, not repriced:
+- HEAT launchers in the ordinary lists: panzershreck (cumulative), bazooka "ap cumulative_small" (US truck art,
+  truck inf, halftrack inf, small box, box inf), plain bazooka (para, generic trucks), m18recoilless (HEAT) and
+  m18recoilless fg, piatrocket, type_4, rifle_grenade_at; k98_grenade fg / ap / ap2 / ap3 and rifle_grenade.
+- WP launcher rounds that stay in box_ammo_us_special: m1garand_grenade wp (value 4), m18recoilless wp (no value,
+  costs 1), bazooka wp (no value, costs 1).
+
+## Seen, not changed
+
+- Generic lists para_ammo, truck_ammo, truck_ammo_art (vanilla macros, no army, no special list): no special or
+  smoke row of their own. Rows like "bullet20 zenite ammo" or "bullet40_hun zenite ammo" (axm art) name no type;
+  they resolve to the first loaded stuff with those words (an AP or HE round by file order), not to the special
+  one [I].
+- The 2.8 cm sPzB 41 fires only APCR (and HE): its AP round is now a special-crate round.
+
+## Game checks [T]
+
+1. A German tank with APCR spent next to truck_ammo_ger_art: no APCR comes back; next to a German special box
+   (box_ammo_ger_special): APCR refills.
+2. US M3 halftrack or truck next to an M4 with the .50 empty: hmgun and hmgun ap refill, hmgun inc does not; at
+   the US special box it does.
+3. A 105 mm howitzer next to truck_ammo_us_art: smoke (sm) and WP refill, the zone limit drops by half the old
+   cost (5 per 105 sm round, not 10).
+4. A British 3 inch mortar team at box_ammo_eng_inf: WP refills (new), at value 3.
+5. game.log clean after loading a match with every crate type.

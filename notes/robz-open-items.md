@@ -8197,6 +8197,27 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   the fix 3 legs: no smoke, no crew deaths; AP through shield / carriage still kills crew; tank
                   ram on the flakvierling wrecks it; game.log clean; all players on the same build.
                   Notes: robz-gun-damage-volumes.md (new). Records: E:/arsenal-tmp/wave23/cannonvol.records.md.
+            N-234 RESULT 03:18 2026-12-05 special rounds and smoke in resupply (job specialcrate), owner: "All
+                  heat/apcr/hvap/smoke/incendiary are localized to special crates only for resupply correct?" -
+                  it was not - then "Yes move them except smoke. All smoke goes to normal ammo but is half price".
+                  DONE [T]: resupply_generic.inc. APCR / incendiary out of the ordinary lists (18 rows commented
+                  out) and into box_ammo_<army>_special (6 rows): bullet28 apcr, nebel incendiary (ger),
+                  bullet40lj apcr (eng), hmgun inc (us), bullet75 ger apcr, bullet85 rus apcr (axm). Gun HEAT was
+                  already special-only. WP moved out of the us / eng / jap / rus special boxes (18 rows) into the
+                  ordinary lists (58 rows; gun WP to art truck / halftrack / box, mortar WP where the mortar HE
+                  is). Every smoke row (sm, wp) at half value, rounded up (value is read as an integer, default
+                  1): 63 old rows repriced. WP counted as smoke (60 s smoke cloud, 0.5 s fire). sdllint 0
+                  findings, braces balance, CRLF kept. Left alone: launcher and rifle grenade rounds
+                  (panzershreck, bazooka incl. its HEAT and WP, m18recoilless, PIAT, type 4, rifle grenades,
+                  m1garand_grenade wp). OPEN: (1) OWNER: the US WP launcher rounds (m1garand_grenade wp, bazooka
+                  wp, m18recoilless wp) stay in the US special box at full value; move them to normal supply at
+                  half value like the other WP? my pick yes. (2) OWNER: the 2.8 cm sPzB 41 AP round is its APCR,
+                  now special-crate only; keep it so? my pick yes (owner rule). (3) game: a German tank with APCR
+                  spent at truck_ammo_ger_art gets no APCR, at box_ammo_ger_special it does. (4) game: a US .50 at
+                  a US truck refills hmgun and hmgun ap, not hmgun inc. (5) game: a 105 mm howitzer at
+                  truck_ammo_us_art refills sm and WP, the zone limit drops by 5 per 105 sm round (was 10).
+                  (6) game.log clean with every crate type. Notes: robz-resupply.md, BALANCE.md 0zzzzzg.
+                  Records: E:/arsenal-tmp/wave23/specialcrate.records.md.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on
