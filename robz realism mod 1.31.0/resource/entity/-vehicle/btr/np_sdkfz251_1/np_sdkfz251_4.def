@@ -3,6 +3,8 @@
 	(include "/properties/armoredcar.ext")
 	(include "/properties/selection/robz_selbox_vehicle.inc" tex("robz_selbox_l3w2.ebm") sx(0.2524) sy(0.5659))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 5.86 x 2.20 m [I] from the model, box 7.13 x 3.18 m, class l3w2; was (include "/properties/selection/vehicle.inc" scale(1.0))
 	{Extension "sdkfz251_1.mdl"}
+	{bone "foresight4" {Matrix34 -1 0 0 0 -0.999995 0.00327491 0 0.00327491 0.999995 -8 2.10789 0.274943}}	; 2026-12-05 owner: "Build the checker and fix" (selffire): rear MG bore turned to the rear: foresight4 in sdkfz251_1.mdl pointed forward from the rear mount through the standing rear gunner (selffire: hit in every aim, 0.4 m from the muzzle) while the gun mesh and the gunner face rear; rear MG mount fired to the rear and up [H]; was the model matrix with X forward
+	{bone "mgun1_rot" {limits -15 10}}	; 2026-12-05 owner: "Build the checker and fix" (selffire): with the bore turned, mgun1_rot plus now lowers the rear barrel: -15 10 keeps the drawn rear arc of -10 down to +15 up [E]; was the model limits -10 15
 	{extension "crew3.ext"}
 	{props "vehicle" "armored_car" "tank" "turret" "wheeled_8" "explosion_throw_crew" "vision_vehicle_medium" "opened"}
 	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): "opened" marks the

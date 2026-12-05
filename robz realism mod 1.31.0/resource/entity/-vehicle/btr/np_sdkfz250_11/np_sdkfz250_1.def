@@ -16,6 +16,7 @@
 	;   needed to stop bullets. bay_floor 1 (as before otfinal)
 	{volume "bay_floor" {able clear {bullet}} {tags "op_in"} {thickness 1}}
 	{Extension "sdkfz250_1.mdl"}
+	{bone "foresight4" {Matrix34 0.999994 3.42446e-005 -0.00350618 0 -0.999958 -0.00911543 -0.00350634 0.00911536 -0.999952 10.9918 3.51189 0.296475}}	; 2026-12-05 owner: "Build the checker and fix" (selffire): rear MG bore turned to the rear: foresight4 in sdkfz250_1.mdl pointed forward from the rear mount through the rear gunner (selffire: hit in 89 percent of aims, 1.2 m from the muzzle) while the mount, the gun mesh and the gunner face rear; rear MG mount fired to the rear and up [H]; limits unchanged (the mount bones already face rear); was the model matrix with X forward
 
 	{boarder
 		{anm "passengers"

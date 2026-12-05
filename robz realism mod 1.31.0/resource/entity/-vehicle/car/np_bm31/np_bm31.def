@@ -85,7 +85,7 @@
 	}
 
 	{bone "gun_rot"
-		{limits 0.0000 48.0000}
+		{limits 10 48}	; 2026-12-05 owner: "Build the checker and fix" (selffire): BM-31-12 on the Studebaker: elevation +10 to +48 [H] (missilery.info); below +10 the rockets went through the cab crew (selffire: hit at 0 to 9 deg, 3.5 m from the frame); was {limits 0.0000 48.0000}
 		{speed 0.002}
 	}
 	{extender "shield"

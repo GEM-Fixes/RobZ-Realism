@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzr. Own fire: selffire checker, rear MG bores, BM-31 elevation (2026-12-05)
 0zzzzv. Vehicle smoke launchers: launcher scale, historical fit list, patterns (2026-12-05)
 0zzzzu. Auto smoke: 20 mm blast floor for soldiers, vehicle auto smoke (2026-12-05)
 0zzzzt. Tree line: trees picked by the ground under them, copies of the map trees (2026-12-05)
@@ -135,6 +136,43 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzr. Own fire: selffire checker, rear MG bores, BM-31 elevation
+
+Owner 2026-12-05: "Some units can shoot themselves like the dodge 37mm truck. How would you fix this?" then "I think
+it can also hit like attached machine guns. Build the checker and fix".
+Not run in the game: every figure below is [T]. Records: E:/arsenal-tmp/wave23/selffire.records.md.
+
+Engine: the bullet skips only its owner, the vehicle; crew, riders and seat props are hit like anyone (a shot that
+starts inside a man box hits too). HE blasts take every entity in range, the shooter included.
+
+Checker (whole mod, 655 units, 1011 weapon places): places that hit own men or props 313 -> 303 (units 215 -> 205).
+
+    unit / file                               bone         old                      new                  source
+    np_sdkfz251_1 (+ _late, _4)               foresight4   X forward (model)        X rear (half turn)   [H]
+                                              mgun1_rot    limits -10 15 (model)    -15 10               [E]
+    np_sdkfz251_1_late_single (body .inc)     foresight4   X forward                X rear               [H]
+                                              mgun1_rot    limits -10 15            -15 10               [E]
+    np_sdkfz251_hun                           foresight4   X forward                X rear               [H]
+                                              mgun1_rot    limits -10 15            -15 10               [E]
+    np_sdkfz251_10                            foresight3   X forward                X rear               [H]
+                                              mgun1_rot    limits -10 15            -15 10               [E]
+    np_sdkfz251_9                             foresight3   X forward                X rear               [H]
+                                              mgun1_rot    limits -10 15            -15 10               [E]
+    np_sdkfz251_16                            foresight6   X forward                X rear               [H]
+                                              mgun3_rot    limits -10 15            -15 10               [E]
+    np_sdkfz250_1                             foresight4   X forward                X rear               [H]
+    np_sdkfz250_10                            foresight3   X forward                X rear               [H]
+    np_bm31                                   gun_rot      limits 0 48              10 48                [H]
+
+    [H] rear MG mounts fired to the rear; the gun mesh and the gunner face rear in the models.
+    [H] BM-31-12 on the Studebaker: elevation +10 to +48, traverse +-10 (missilery.info).
+    [E] -15 10: with the bore turned, plus lowers the rear barrel; keeps the drawn rear arc -10 down, +15 up.
+
+Held: Dodge WC55 37 mm (bore clear, muzzle 0.3 m from the cab heads; check with v_bulletPath in game); riders on
+tank decks in the turret path (270 places, real turrets turned over riders too); 25 gun and mortar crews (poses not
+resolved); 5 rider seats on other vehicles; rifle props on np_sdkfz251_17; BM-31 graze at exactly +10 deg.
+Side finding: the Dodge commander Vickers K (mgun2) names foresight5, which the model lacks (cannot aim).
 
 ## 0zzzzv. Vehicle smoke launchers: launcher scale, historical fit list, patterns
 

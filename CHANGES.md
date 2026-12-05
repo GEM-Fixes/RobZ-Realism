@@ -11,6 +11,31 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Buy Officers bell: clock counts only buying time (2026-12-05, not run in the game)
+
+Owner 2026-12-05: "Prep time only matters if it pauses the unit buy list. Frontlines does not but the lobby settings
+for others does."
+
+- Checked in the engine: the lobby Preparation time of battle_zones and combat holds the whole game, so the game time
+  the two bell triggers count does not run until buying opens; frontline buys during its preparation and counts it.
+- No value changed: the bells stay at 600 s and 2400 s of game time. The comment in
+  resource/map/_robz_all_missions.inc now says why (notes/robz-all-maps-include.md, "When the clock starts").
+
+## Own fire: rear MG bores of the half-tracks turned to the rear, BM-31 elevation (2026-12-05, not run in the game)
+
+Owner 2026-12-05: "Some units can shoot themselves like the dodge 37mm truck. How would you fix this?" then "I think
+it can also hit like attached machine guns. Build the checker and fix".
+
+- New checker tools/selffire (tools repo): sweeps every weapon of every vehicle and gun through its limits and tests
+  the bore against the own crew, riders and seat props (the bullet skips only the vehicle itself).
+- Rear MG of the half-tracks shot forward through its own rear gunner (the aim bone faced forward while the gun and
+  gunner face rear): aim bone turned to the rear by a def bone line on np_sdkfz251_1, _1_late, _4, _hun, _10, _9,
+  _16, the body include of np_sdkfz251_1_late_single, np_sdkfz250_1 and np_sdkfz250_10; on the 251s the elevation
+  limits mirrored to -15 10 so the drawn rear arc -10..+15 stays.
+- np_bm31: launcher elevation 0..48 -> 10..48 (historical), the rockets no longer go through the cab.
+- Dodge 37 mm truck: no bore hit found (muzzle 0.3 m from the cab heads); held for an in-game check. Riders on tanks,
+  gun crews and props: held (BALANCE.md 0zzzzr).
+
 ## Historical vehicle smoke launchers on a launcher scale (2026-12-05, not run in the game)
 
 Owner 2026-12-05: "do deep research into what vehicles had smoke launchers and their pattern. Use the current games

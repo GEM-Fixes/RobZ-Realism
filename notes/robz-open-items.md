@@ -7889,6 +7889,30 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   Japanese range 280 real and 2 candles a tank [my pick]. (3) rear emitters left out (one button). (4)
                   Panther A keeps its cup meshes but gets the NVW. (5) ranges assume g 9.81, no drag: measure.
                   Records: E:/arsenal-tmp/wave23/launchers.records.md.
+            N-211 RESULT 01:23 2026-12-05 own fire, owner: "Some units can shoot themselves like the dodge 37mm truck.
+                  How would you fix this?" then "I think it can also hit like attached machine guns. Build the
+                  checker and fix". Checker tools/selffire built (test PASS). Places hitting own men or props 313 ->
+                  303. FIXED [T]: rear MG aim bone faced forward through its own rear gunner on 10 half-tracks
+                  (np_sdkfz251_1, _late, _late_single, _4, _hun, _10, _9, _16, np_sdkfz250_1, _10): turned to the rear
+                  by def bone lines, 251 elevation limits mirrored -15 10 [E]; np_bm31 elevation 0..48 -> 10..48 [H].
+                  OPEN: (1) Dodge 37 mm not reproduced (bore clear, muzzle 0.3 m from the cab heads): check in game
+                  with v_bulletPath; HE blast close by is the other suspect. (2) Riders on tanks in the turret path,
+                  270 places: needs an AI hold-fire rule, not limits. (3) 25 gun and mortar crews: pose names not
+                  resolved by the tool. (4) Dodge Vickers K names foresight5, missing in the model (cannot aim).
+                  (5) game checks of all fixes. Notes: BALANCE.md 0zzzzr. Records:
+                  E:/arsenal-tmp/wave23/selffire.records.md.
+            N-223 RESULT 01:24 2026-12-05 Buy Officers clock (N-215 open item 3), owner: "Prep time only
+                  matters if it pauses the unit buy list. Frontlines does not but the lobby settings for others
+                  does." NO CHANGE NEEDED [V code]: the lobby Preparation time (battle_zones 0-180 s, default 20;
+                  combat advanced 0-60 s, default 15) holds the whole game at its first update on every PC
+                  (mp_gamecompetitive.cpp:248-261, mp_service_gameclient.cpp:172-180): no game time, no trigger
+                  check, no buying, bots wait (eBotExports.cpp:48). The triggers delay on game time
+                  (eQuantExecutor.cpp:72-82, eQuantControl.cpp:238-243, eScene.cpp:757-760), so 600 s / 2400 s
+                  already count from when buying opens. Frontline (no such setting, 180 s phase is game time with
+                  buying open) runs from the start, as wanted. No trigger-readable signal exists and none is needed:
+                  no fallback, no alert. Only the comment in _robz_all_missions.inc changed.
+                  OPEN: game check: battle_zones with Preparation time 180, bell at 10:00 after the countdown ends.
+                  Records: E:/arsenal-tmp/wave23/officerclock.records.md.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on
