@@ -1,0 +1,61 @@
+;Exported by: sana
+;Date:        Sat Apr 22 10:12:26 2006
+;File:        D:\ClipArt\3DVD\-3DWork-\Poligontrees\pine_small_anim.max
+; 2026-12-05 owner: "you can add the bones and ladder. Its simple. Just infer from the one the script already uses" (job treeseat)
+; robz_tree_pine_small.mdl: copy of base game entity/e1.pak flora/conifer/pine_small/pine_small.mdl as of 2026-12-05.
+; Mesh and stir animation read from the original folder by relative path (../ from this folder); the .mtl files the
+; mesh names are copied here (the engine looks them up in the folder of this .mdl). Added: 4 seat bones, Volume attach01.
+; Seat 41.5087 units (2.08 m), rule: mesh-top fraction (cap). Numbers: job treeseat geometry.json.
+{Skeleton
+	{animation
+		{sequence "stir" {file "../../../flora/conifer/pine_small/stir.anm"}}
+	}
+	{bone "group03"
+		{parameters "CommonMesh;"}
+		{Orientation
+			1	0	0
+			0	-1	0
+			0	0	1
+		}
+		{VolumeView "../../../flora/conifer/pine_small/group03.ply"}
+		; 2026-12-05 owner: "you can add the bones and ladder. Its simple. Just infer from the one the script already uses" (job treeseat): seat + ladder bones of base game flora/tree/tree_attach, placed on this tree
+		{bone "1"
+			{Position -2.33432	0.845652	41.5087}
+		}
+		{bone "door01"
+			{Position -2.33432	0.845652	2.13353}
+		}
+		{bone "node_ladder_bottom"
+			{Position -2.33432	0.845652	12.0756}
+		}
+		{bone "node_ladder_top"
+			{Position -2.33432	0.845652	31.1101}
+		}
+	}
+}
+{Volume "bole"
+	{Box 4.21835 4.84403 61.2232}
+	{Bone "group03"}
+	{Position 0.420258	0.946602	27.3264}
+}
+{Volume "crown"
+	{Box 41.3386 72.8802 41.3386}
+	{Bone "group03"}
+	{Matrix34
+		0	-1	0
+		0	0	1
+		-1	0	0
+		0.934019	2.35372	39.7362
+	}
+}
+; 2026-12-05 owner: "you can add the bones and ladder. Its simple. Just infer from the one the script already uses" (job treeseat): sniper place volume, size and turn as tree_attach, same offset from bone "1"
+{Volume "attach01"
+	{Box 28.7954 30.9772 22.1953}
+	{Bone "group03"}
+	{Matrix34
+		0	-1	0
+		0	0	1
+		-1	0	0
+		-3.08707	0.749172	52.2811
+	}
+}

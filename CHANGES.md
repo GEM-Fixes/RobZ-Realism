@@ -11,6 +11,18 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Tree line trees get the sniper seat and ladder (2026-12-05, not run in the game)
+
+Owner 2026-12-05: "you can add the bones and ladder. Its simple. Just infer from the one the script already uses".
+
+- The 10 tree copies of the tree line (robz_tree_<type> in resource/entity/service/flora_spawn) now have the sniper
+  seat and ladder of the base game tree_attach: each copy has its own robz_tree_<type>.mdl = the original tree model
+  plus the bones 1, door01, node_ladder_bottom, node_ladder_top and the place volume attach01; the def has the
+  attach01 volume, placer and ladder boarder blocks of tree_attach.def. Mesh and stir animation are read from the
+  original tree folder by relative path; the small .mtl files of each tree are copied next to the model (the game
+  looks a mesh material up in the folder of the .mdl). Seat height per tree from its own volumes and mesh: see
+  BALANCE.md section 0zzzzt. Falling, crushing and burning are unchanged. [T] not run in the game.
+
 ## Vehicle auto smoke button picture (2026-12-05, not seen in the game)
 
 - New resource/interface/scene/panel_control/auto_smoke_vehicle_00..03.tga (normal, hover, pressed,

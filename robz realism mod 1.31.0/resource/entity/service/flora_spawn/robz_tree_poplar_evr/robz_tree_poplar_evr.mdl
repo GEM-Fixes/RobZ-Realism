@@ -1,0 +1,69 @@
+;Exported by: sana
+;Date:        Wed Dec 14 09:52:14 2005
+;File:        D:\-Project-\-3DWork-\Floramax\new_poplar_euro_anim.max
+; 2026-12-05 owner: "you can add the bones and ladder. Its simple. Just infer from the one the script already uses" (job treeseat)
+; robz_tree_poplar_evr.mdl: copy of base game entity/e1.pak flora/tree/poplar_evr/poplar_evr.mdl as of 2026-12-05.
+; Mesh and stir animation read from the original folder by relative path (../ from this folder); the .mtl files the
+; mesh names are copied here (the engine looks them up in the folder of this .mdl). Added: 4 seat bones, Volume attach01.
+; Seat 114.572 units (5.73 m), rule: mesh-top fraction (cap). Numbers: job treeseat geometry.json.
+{Skeleton
+	{animation
+		{sequence "stir" {file "../../../flora/tree/poplar_evr/stir.anm"}}
+	}
+	{bone "tree"
+		{parameters "CommonMesh;"}
+		{Orientation
+			1	0	0
+			0	-1	0
+			0	0	1
+		}
+		{VolumeView "../../../flora/tree/poplar_evr/tree.ply"}
+		; 2026-12-05 owner: "you can add the bones and ladder. Its simple. Just infer from the one the script already uses" (job treeseat): seat + ladder bones of base game flora/tree/tree_attach, placed on this tree
+		{bone "1"
+			{Position -4.68754	-0.18264	114.572}
+		}
+		{bone "door01"
+			{Position -4.68754	-0.18264	2.13353}
+		}
+		{bone "node_ladder_bottom"
+			{Position -4.68754	-0.18264	33.3312}
+		}
+		{bone "node_ladder_top"
+			{Position -4.68754	-0.18264	85.8701}
+		}
+	}
+}
+{Obstacle "bole"
+	{Obb2
+		{Center -0.108373 0.0148215}
+		{Extent 3.99371 3.53888}
+		{Axis 1 0}
+	}
+	{Rotate}
+}
+{Volume "bole"
+	{Box 7.98743 7.07776 187.268}
+	{Bone "tree"}
+	{Position -0.108373	-0.0148215	93.7644}
+}
+{Volume "crown"
+	{Box 49.2126 135.615 49.2126}
+	{Bone "tree"}
+	{Matrix34
+		0	-1	0
+		0	0	1
+		-1	0	0
+		0.832239	0.0341045	120.872
+	}
+}
+; 2026-12-05 owner: "you can add the bones and ladder. Its simple. Just infer from the one the script already uses" (job treeseat): sniper place volume, size and turn as tree_attach, same offset from bone "1"
+{Volume "attach01"
+	{Box 28.7954 30.9772 22.1953}
+	{Bone "tree"}
+	{Matrix34
+		0	-1	0
+		0	0	1
+		-1	0	0
+		-5.44029	-0.27912	125.345
+	}
+}

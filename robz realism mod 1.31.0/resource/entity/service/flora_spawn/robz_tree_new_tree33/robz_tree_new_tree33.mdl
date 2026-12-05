@@ -1,0 +1,57 @@
+;Exported by: sana
+;Date:        Thu Oct 27 10:22:00 2005
+;File:        D:\-Project-\-3DWork-\Floramax\new_tree33_new_test02.max
+; 2026-12-05 owner: "you can add the bones and ladder. Its simple. Just infer from the one the script already uses" (job treeseat)
+; robz_tree_new_tree33.mdl: copy of base game entity/e1.pak flora/tree/new_tree33/new_tree33.mdl as of 2026-12-05.
+; Mesh and stir animation read from the original folder by relative path (../ from this folder); the .mtl files the
+; mesh names are copied here (the engine looks them up in the folder of this .mdl). Added: 4 seat bones, Volume attach01.
+; Seat 99.9138 units (5.00 m), rule: mesh-top fraction (cap). Numbers: job treeseat geometry.json.
+{Skeleton
+	{bone "tree"
+		{Orientation
+			1	0	0
+			0	-1	0
+			0	0	1
+		}
+		{VolumeView "../../../flora/tree/new_tree33/tree.ply"}
+		; 2026-12-05 owner: "you can add the bones and ladder. Its simple. Just infer from the one the script already uses" (job treeseat): seat + ladder bones of base game flora/tree/tree_attach, placed on this tree
+		{bone "1"
+			{Position -6.68371	-0.71661	99.9138}
+		}
+		{bone "door01"
+			{Position -6.68371	-0.71661	2.13353}
+		}
+		{bone "node_ladder_bottom"
+			{Position -6.68371	-0.71661	29.0667}
+		}
+		{bone "node_ladder_top"
+			{Position -6.68371	-0.71661	74.8837}
+		}
+	}
+}
+{Volume "bole"
+	{Box 12.0432 124.245 10.8253}
+	{Bone "tree"}
+	{Matrix34
+		1	0	0
+		0	0	1
+		0	-1	0
+		0.267337	-0.461867	60.2033
+	}
+}
+{Volume "crown"
+	{Box 81.7001 84.0304 99.4025}
+	{Bone "tree"}
+	{Position -1.4427	4.01104	96.1948}
+}
+; 2026-12-05 owner: "you can add the bones and ladder. Its simple. Just infer from the one the script already uses" (job treeseat): sniper place volume, size and turn as tree_attach, same offset from bone "1"
+{Volume "attach01"
+	{Box 28.7954 30.9772 22.1953}
+	{Bone "tree"}
+	{Matrix34
+		0	-1	0
+		0	0	1
+		-1	0	0
+		-7.43646	-0.81309	110.686
+	}
+}

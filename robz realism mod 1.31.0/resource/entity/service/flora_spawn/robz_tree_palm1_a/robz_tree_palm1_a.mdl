@@ -1,0 +1,56 @@
+;Exported by: Ekaterina
+;Date:        Mon Apr 07 14:05:34 2008
+;File:        D:\-Project-\-3DWork-\WORK\Palm_5\palm_5_anim.max
+; 2026-12-05 owner: "you can add the bones and ladder. Its simple. Just infer from the one the script already uses" (job treeseat)
+; robz_tree_palm1_a.mdl: copy of base game entity/e1.pak flora/tree/palm1_a/palm1_a.mdl as of 2026-12-05.
+; Mesh and stir animation read from the original folder by relative path (../ from this folder); the .mtl files the
+; mesh names are copied here (the engine looks them up in the folder of this .mdl). Added: 4 seat bones, Volume attach01.
+; Seat 39.4078 units (1.97 m), rule: trunk: min(crown bottom, bole top) - 10. Numbers: job treeseat geometry.json.
+{Skeleton
+	{animation
+		{sequence "stir" {file "../../../flora/tree/palm1_a/stir.anm"}}
+	}
+	{bone "palm_5"
+		{parameters "CommonMesh;"}
+		{Orientation
+			1	0	0
+			0	-1	0
+			0	0	1
+		}
+		{VolumeView "../../../flora/tree/palm1_a/palm_5.ply"}
+		; 2026-12-05 owner: "you can add the bones and ladder. Its simple. Just infer from the one the script already uses" (job treeseat): seat + ladder bones of base game flora/tree/tree_attach, placed on this tree
+		{bone "1"
+			{Position -3.95397	-1.98134	39.4078}
+		}
+		{bone "door01"
+			{Position -3.95397	-1.98134	2.13353}
+		}
+		{bone "node_ladder_bottom"
+			{Position -3.95397	-1.98134	11.4644}
+		}
+		{bone "node_ladder_top"
+			{Position -3.95397	-1.98134	29.5355}
+		}
+	}
+}
+{Volume "bole"
+	{Box 6.19048 5.93407 100.337}
+	{Bone "palm_5"}
+	{Position -0.268629	-1.84628	47.7529}
+}
+{Volume "crown"
+	{Box 72.1612 71.6117 62.8205}
+	{Bone "palm_5"}
+	{Position -0.822607	-4.50196	80.8181}
+}
+; 2026-12-05 owner: "you can add the bones and ladder. Its simple. Just infer from the one the script already uses" (job treeseat): sniper place volume, size and turn as tree_attach, same offset from bone "1"
+{Volume "attach01"
+	{Box 28.7954 30.9772 22.1953}
+	{Bone "palm_5"}
+	{Matrix34
+		0	-1	0
+		0	0	1
+		-1	0	0
+		-4.70672	-2.07782	50.1803
+	}
+}

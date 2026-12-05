@@ -7861,6 +7861,18 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   Sheet: C:/dev/as64/src/plan/reports/robz-img/auto_smoke_vehicle_icon_sheet.png.
                   Scripts: E:/arsenal-tmp/wave23/asvicon.
                   OPEN: game check, the button shows the picture in all 4 states.
+            N-216 RESULT 01:09 2026-12-05 tree line sniper seat, owner: "you can add the bones and ladder.
+                  Its simple. Just infer from the one the script already uses". DONE [T]: the 10 robz_tree_<type>
+                  copies (job treematch) each got robz_tree_<type>.mdl = original model + bones 1, door01,
+                  node_ladder_bottom, node_ladder_top + Volume attach01 (tree_attach pattern, scaled per tree from
+                  its bole/crown volumes and mesh height), and the attach01, placer and ladder boarder blocks of
+                  tree_attach.def. Mesh and stir.anm by relative path to the original folder; the .mtl files copied
+                  (engine reads a mesh material from the mdl folder, eMeshPart.cpp:152). Seat heights: BALANCE.md
+                  0zzzzt. Checks: own verify PASS, treematch verify PASS, sdllint/defcheck/binhdr no new finding.
+                  Records: E:/arsenal-tmp/wave23/treeseat.records.md.
+                  OPEN: game check (sniper climbs and sits on each type, tree falls with a man in it); no ladder
+                  mesh added (if tree_attach.ply draws one, the copies lack it [I]); palm1_a seat low: 2.0 m
+                  (its fronds hang to 2.5 m).
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

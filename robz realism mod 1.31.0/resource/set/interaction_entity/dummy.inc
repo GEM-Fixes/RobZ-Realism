@@ -67,7 +67,7 @@
 ;   Branch actions follow the condition directly (eIA_If.cpp eAction_If::Read, no extra braces).
 ;   Branch actions follow each condition directly, no extra braces (eIA_If.cpp eAction_If::Read).
 ;   one roll per tree, weighted by the census counts; a rand in an else chain is a fresh roll, so p2 = w2 / (w2 + w3).
-;   robz_tree_<type> = copies of the map trees (resource/entity/service/flora_spawn), they have NO sniper seat.
+;   robz_tree_<type> = copies of the map trees (resource/entity/service/flora_spawn); since 2026-12-05 each has the sniper seat and ladder of tree_attach (owner: "you can add the bones and ladder", job treeseat: own robz_tree_<type>.mdl with the 4 seat bones).
 ;   Any other ground (shallow_water, mud, ice, puddle, swamp, bridge, undefined): the plain tree_attach as before (seat kept).
 ;   Fallback: a spawn whose entity is not made runs nothing and has no else branch, and a tree can not report back to the
 ;   line (the delay command has no instigator), so no check after the spawn is possible from data. Safety instead: every

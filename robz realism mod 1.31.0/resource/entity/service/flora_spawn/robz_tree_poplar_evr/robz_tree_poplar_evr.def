@@ -4,16 +4,17 @@
 ;                 maps most often stand this tree type (table: notes BALANCE.md section 0zzzzt).
 ; 2026-12-05 owner: "Add a copy / Have a fall back in case it didnt spawn" (job treematch)
 ;   Copy of base game entity/e1.pak flora/tree/poplar_evr/poplar_evr.def
-;   as of 2026-12-05; only the Extension line differs: it points at the original model, no model files copied.
-;   Sniper seat: NONE. The original model has no seat bones (1, door01, node_ladder_bottom, node_ladder_top) and
-;   no attach volume, so the placer and ladder boarder of tree_attach can not be added; only tree_attach has the seat.
+;   as of 2026-12-05; the Extension line differs (own model robz_tree_poplar_evr.mdl, job treeseat) and the seat blocks are added.
+;   Sniper seat: YES since 2026-12-05 (job treeseat, owner: "you can add the bones and ladder"): robz_tree_poplar_evr.mdl = the
+;   original model plus the bones 1, door01, node_ladder_bottom, node_ladder_top and Volume attach01 of tree_attach;
+;   the placer and ladder boarder below are copied from base game flora/tree/tree_attach/tree_attach.def.
 ;   If the original def changes later, copy the change here too.
 ;=====================================================================================================================
 
 {game_entity
     (include "/properties/tree.inc")
 	{props  "normal_light" "invisible_crown"}
-	{Extension "../../../flora/tree/poplar_evr/poplar_evr.mdl"}	; 2026-12-05 owner: "Add a copy / Have a fall back in case it didnt spawn": the original tree model by path (vanilla pattern ../x/x.mdl, the model reads its own files from its own folder)
+	{Extension "robz_tree_poplar_evr.mdl"}	; 2026-12-05 owner: "you can add the bones and ladder. Its simple. Just infer from the one the script already uses" (job treeseat): own model = original model by path plus the seat bones (was ../../../flora/tree/poplar_evr/poplar_evr.mdl, job treematch)
 	{Volume "crown"
 	{able {visible 0}}
 	}
@@ -21,4 +22,31 @@
 		{able {bullet 0}}
 	}
     {NoGroupMesh 1}	
+	; 2026-12-05 owner: "you can add the bones and ladder. Its simple. Just infer from the one the script already uses" (job treeseat): sniper seat and ladder, copied from base game flora/tree/tree_attach.def
+	{Volume "attach01"
+		{Tags  "attach" "1"}
+		{able clear {touch 1}}
+		{density 0}
+	}
+	{placer
+		{place "1" {attach squat_lie} {linkbone "1"} {stealth}}
+	}
+	{boarder
+		{door "door01" {queue 0}}
+		{node "node_ladder_bottom"}
+		{node "node_ladder_top"}
+
+		{anm "ladder_bind"
+			{forward	{begin	"stand_climb_stairs"}}
+			{reverse	{end	"stand_climb_stairs" -1}}
+		}
+		{anm "ladder"
+			{forward {speed 1.2} {loop "stand_upstairs"} {fix_orientation}}
+			{reverse {speed 1.2} {loop "stand_upstairs" -1} {fix_orientation}}
+		}
+
+		{link "door01" "node_ladder_bottom"	{anm "ladder"}}
+		{link "node_ladder_bottom" "node_ladder_top" {anm "ladder"}}
+		{link "node_ladder_top" "1" {anm "ladder"}}
+	}
 }

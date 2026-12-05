@@ -1,0 +1,65 @@
+;Exported by: sana
+;Date:        Sat Nov 12 12:01:06 2005
+;File:        D:\-Project-\-3DWork-\Floramax\new_up_poplar.max
+; 2026-12-05 owner: "you can add the bones and ladder. Its simple. Just infer from the one the script already uses" (job treeseat)
+; robz_tree_topol02.mdl: copy of base game entity/e1.pak flora/tree/topol02/topol02.mdl as of 2026-12-05.
+; Mesh and stir animation read from the original folder by relative path (../ from this folder); the .mtl files the
+; mesh names are copied here (the engine looks them up in the folder of this .mdl). Added: 4 seat bones, Volume attach01.
+; Seat 114.572 units (5.73 m), rule: mesh-top fraction (cap). Numbers: job treeseat geometry.json.
+{Skeleton
+	{bone "tree2"
+		{Orientation
+			1	0	0
+			0	-1	0
+			0	0	1
+		}
+		{VolumeView "../../../flora/tree/topol02/tree2.ply"}
+		; 2026-12-05 owner: "you can add the bones and ladder. Its simple. Just infer from the one the script already uses" (job treeseat): seat + ladder bones of base game flora/tree/tree_attach, placed on this tree
+		{bone "1"
+			{Position -4.87628	-0.176965	114.572}
+		}
+		{bone "door01"
+			{Position -4.87628	-0.176965	2.13353}
+		}
+		{bone "node_ladder_bottom"
+			{Position -4.87628	-0.176965	33.3312}
+		}
+		{bone "node_ladder_top"
+			{Position -4.87628	-0.176965	85.8701}
+		}
+	}
+}
+{Obstacle "bole"
+	{Obb2
+		{Center 0.508789 -0.0203881}
+		{Extent 4.42913 4.42913}
+		{Axis 1 0}
+	}
+	{Rotate}
+}
+{Volume "bole"
+	{Box 8.85827 8.85827 187.268}
+	{Bone "tree2"}
+	{Position 0.508789	0.0203883	93.7644}
+}
+{Volume "crown"
+	{Box 53.4242 162.738 50.3421}
+	{Bone "tree2"}
+	{Matrix34
+		0	-1	0
+		0	0	1
+		-1	0	0
+		-0.17131	-0.337335	119.19
+	}
+}
+; 2026-12-05 owner: "you can add the bones and ladder. Its simple. Just infer from the one the script already uses" (job treeseat): sniper place volume, size and turn as tree_attach, same offset from bone "1"
+{Volume "attach01"
+	{Box 28.7954 30.9772 22.1953}
+	{Bone "tree2"}
+	{Matrix34
+		0	-1	0
+		0	0	1
+		-1	0	0
+		-5.62903	-0.273445	125.345
+	}
+}

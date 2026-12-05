@@ -1,0 +1,59 @@
+;Exported by: sana
+;Date:        Sat Aug 25 10:03:46 2007
+;File:        D:\-Project-\-3DWork-\Floramax\palm_new3.max
+; 2026-12-05 owner: "you can add the bones and ladder. Its simple. Just infer from the one the script already uses" (job treeseat)
+; robz_tree_palm4.mdl: copy of base game entity/e1.pak flora/tree/palm4/palm4.mdl as of 2026-12-05.
+; Mesh and stir animation read from the original folder by relative path (../ from this folder); the .mtl files the
+; mesh names are copied here (the engine looks them up in the folder of this .mdl). Added: 4 seat bones, Volume attach01.
+; Seat 111.022 units (5.55 m), rule: trunk: min(crown bottom, bole top) - 10. Numbers: job treeseat geometry.json.
+{Skeleton
+	{animation
+		{sequence "stir" {file "../../../flora/tree/palm4/stir.anm"}}
+	}
+	{bone "palm4"
+		{parameters "CommonMesh;"}
+		{Orientation
+			1	0	0
+			0	-1	0
+			0	0	1
+		}
+		{LODView
+			{VolumeView "../../../flora/tree/palm4/palm4.ply"}
+			{VolumeView "../../../flora/tree/palm4/palm4_lod1.ply"}
+		}
+		; 2026-12-05 owner: "you can add the bones and ladder. Its simple. Just infer from the one the script already uses" (job treeseat): seat + ladder bones of base game flora/tree/tree_attach, placed on this tree
+		{bone "1"
+			{Position -7.77292	0.980763	111.022}
+		}
+		{bone "door01"
+			{Position -7.77292	0.980763	2.13353}
+		}
+		{bone "node_ladder_bottom"
+			{Position -7.77292	0.980763	32.2983}
+		}
+		{bone "node_ladder_top"
+			{Position -7.77292	0.980763	83.2092}
+		}
+	}
+}
+{Volume "bole"
+	{Cylinder 7.88607 130.935}
+	{Bone "palm4"}
+	{Position 1.81519	1.33215	65.4676}
+}
+{Volume "crown"
+	{Box 107.277 111.062 65.4356}
+	{Bone "palm4"}
+	{Position 3.13672	-0.83606	153.74}
+}
+; 2026-12-05 owner: "you can add the bones and ladder. Its simple. Just infer from the one the script already uses" (job treeseat): sniper place volume, size and turn as tree_attach, same offset from bone "1"
+{Volume "attach01"
+	{Box 28.7954 30.9772 22.1953}
+	{Bone "palm4"}
+	{Matrix34
+		0	-1	0
+		0	0	1
+		-1	0	0
+		-8.52567	0.884283	121.795
+	}
+}

@@ -1,0 +1,56 @@
+;Exported by: sana
+;Date:        Wed Sep 14 13:59:23 2005
+;File:        D:\ClipArt\3DVD\-3DWork-\Poligontrees\fir_256.max
+; 2026-12-05 owner: "you can add the bones and ladder. Its simple. Just infer from the one the script already uses" (job treeseat)
+; robz_tree_fir.mdl: copy of base game entity/e1.pak flora/conifer/fir/fir.mdl as of 2026-12-05.
+; Mesh and stir animation read from the original folder by relative path (../ from this folder); the .mtl files the
+; mesh names are copied here (the engine looks them up in the folder of this .mdl). Added: 4 seat bones, Volume attach01.
+; Seat 67.4265 units (3.37 m), rule: crown fraction. Numbers: job treeseat geometry.json.
+{Skeleton
+	{animation
+		{sequence "stir" {file "../../../flora/conifer/fir/stir.anm"}}
+	}
+	{bone "group02"
+		{parameters "CommonMesh;"}
+		{Orientation
+			1	0	0
+			0	-1	0
+			0	0	1
+		}
+		{VolumeView "../../../flora/conifer/fir/group02.ply"}
+		; 2026-12-05 owner: "you can add the bones and ladder. Its simple. Just infer from the one the script already uses" (job treeseat): seat + ladder bones of base game flora/tree/tree_attach, placed on this tree
+		{bone "1"
+			{Position -4.27477	-3.62189	67.4265}
+		}
+		{bone "door01"
+			{Position -4.27477	-3.62189	2.13353}
+		}
+		{bone "node_ladder_bottom"
+			{Position -4.27477	-3.62189	19.6156}
+		}
+		{bone "node_ladder_top"
+			{Position -4.27477	-3.62189	50.535}
+		}
+	}
+}
+{Volume "bole"
+	{Box 5.90551 5.90551 133.991}
+	{Bone "group02"}
+	{Position -0.684723	-3.49032	67.346}
+}
+{Volume "crown"
+	{Box 52.6337 52.6543 117.766}
+	{Bone "group02"}
+	{Position 0.113312	-1.87661	58.883}
+}
+; 2026-12-05 owner: "you can add the bones and ladder. Its simple. Just infer from the one the script already uses" (job treeseat): sniper place volume, size and turn as tree_attach, same offset from bone "1"
+{Volume "attach01"
+	{Box 28.7954 30.9772 22.1953}
+	{Bone "group02"}
+	{Matrix34
+		0	-1	0
+		0	0	1
+		-1	0	0
+		-5.02752	-3.71837	78.1989
+	}
+}

@@ -1,0 +1,57 @@
+;Exported by: ?????
+;Date:        Wed Jun 01 23:20:13 2016
+;File:        C:\Users\?????\Documents\3DS MAX Scenes\OLD\american_pine.max
+; 2026-12-05 owner: "you can add the bones and ladder. Its simple. Just infer from the one the script already uses" (job treeseat)
+; robz_tree_new_fir2.mdl: copy of the mod file flora/conifer/new_fir2/pine.mdl as of 2026-12-05.
+; Mesh and stir animation read from the original folder by relative path (../ from this folder); the .mtl files the
+; mesh names are copied here (the engine looks them up in the folder of this .mdl). Added: 4 seat bones, Volume attach01.
+; Seat 167.87 units (8.39 m), rule: mesh-top fraction (cap). Numbers: job treeseat geometry.json.
+{Skeleton
+	{bone "tree"
+		
+		{Orientation
+			1	0	0
+			0	-1	0
+			0	0	1
+		}
+		{LODView
+			{VolumeView "../../../flora/conifer/new_fir2/tree.ply"}
+			{VolumeView "../../../flora/conifer/new_fir2/tree_lod.ply"}
+			{VolumeView "../../../flora/conifer/new_fir2/tree_lod_1.ply"}
+		}
+		; 2026-12-05 owner: "you can add the bones and ladder. Its simple. Just infer from the one the script already uses" (job treeseat): seat + ladder bones of base game flora/tree/tree_attach, placed on this tree
+		{bone "1"
+			{Position -5.10948	-0.382933	167.87}
+		}
+		{bone "door01"
+			{Position -5.10948	-0.382933	2.13353}
+		}
+		{bone "node_ladder_bottom"
+			{Position -5.10948	-0.382933	48.8363}
+		}
+		{bone "node_ladder_top"
+			{Position -5.10948	-0.382933	125.815}
+		}
+	}
+}
+{Volume "bole"
+	{Cylinder 4.74152 320.845}
+	{Bone "tree"}
+	{Position 0.655396	-0.171661	160.422}
+}
+{Volume "crown"
+	{Cylinder 41.4441 215.634}
+	{Bone "tree"}
+	{Position 2.39722	4.16876	218.102}
+}
+; 2026-12-05 owner: "you can add the bones and ladder. Its simple. Just infer from the one the script already uses" (job treeseat): sniper place volume, size and turn as tree_attach, same offset from bone "1"
+{Volume "attach01"
+	{Box 28.7954 30.9772 22.1953}
+	{Bone "tree"}
+	{Matrix34
+		0	-1	0
+		0	0	1
+		-1	0	0
+		-5.86223	-0.479413	178.642
+	}
+}

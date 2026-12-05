@@ -225,6 +225,25 @@ Fallback: a spawn whose entity is not made runs nothing and has no else; a spawn
 data. Instead: verify.js checks at build time that each spawned name has a def, its model and the model files
 exist (PASS, 11 names, 5 bones), and the final else spawns tree_attach. Item use unchanged.
 
+Sniper seat (2026-12-05, owner: "you can add the bones and ladder", job treeseat, [T]): every tree copy has the
+tree_attach seat. Pattern from tree_attach: seat at 57% up the crown, at most 51% of the tree height, beside the trunk
+(1.22 x trunk radius, same side); palms and cropped_tree: on the trunk 0.5 m below the crown. Ladder nodes at 29% and
+75% of the seat height, door at the foot. Records: E:/arsenal-tmp/wave23/treeseat.records.md.
+
+| tree         | tree height | seat height | rule                         |
+|--------------|-------------|-------------|------------------------------|
+| tree_attach  | 9.3 m       | 4.7 m       | (the pattern)                |
+| fir          | 7.3 m       | 3.4 m       | 57% up the crown             |
+| pine_small   | 4.1 m       | 2.1 m       | 51% of the tree height (cap) |
+| fir_small    | 4.4 m       | 2.2 m       | 57% up the crown             |
+| new_tree33   | 9.8 m       | 5.0 m       | 51% of the tree height (cap) |
+| palm4        | 11.3 m      | 5.6 m       | trunk, under the crown       |
+| palm1_a      | 6.0 m       | 2.0 m       | trunk, under the crown       |
+| cropped_tree | 5.6 m       | 2.6 m       | trunk, under the crown       |
+| poplar_evr   | 11.2 m      | 5.7 m       | 51% of the tree height (cap) |
+| topol02      | 11.2 m      | 5.7 m       | 51% of the tree height (cap) |
+| new_fir2     | 16.4 m      | 8.4 m       | 51% of the tree height (cap) |
+
 ## 0zzzzs. Axis minor guns: 41.M speed, gravity refit after the speed fixes
 
 Owner 2026-12-05: "Pick the real speed for the 41.m and its vet". Standing owner rule: the max range of a round

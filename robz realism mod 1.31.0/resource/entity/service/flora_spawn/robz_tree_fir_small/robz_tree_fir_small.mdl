@@ -1,0 +1,56 @@
+;Exported by: sana
+;Date:        Mon May 01 16:44:16 2006
+;File:        D:\ClipArt\3DVD\-3DWork-\Poligontrees\fir_small256.max
+; 2026-12-05 owner: "you can add the bones and ladder. Its simple. Just infer from the one the script already uses" (job treeseat)
+; robz_tree_fir_small.mdl: copy of base game entity/e1.pak flora/conifer/fir_small/fir_small.mdl as of 2026-12-05.
+; Mesh and stir animation read from the original folder by relative path (../ from this folder); the .mtl files the
+; mesh names are copied here (the engine looks them up in the folder of this .mdl). Added: 4 seat bones, Volume attach01.
+; Seat 43.3732 units (2.17 m), rule: crown fraction. Numbers: job treeseat geometry.json.
+{Skeleton
+	{animation
+		{sequence "stir" {file "../../../flora/conifer/fir_small/stir.anm"}}
+	}
+	{bone "group05"
+		{parameters "CommonMesh;"}
+		{Orientation
+			1	0	0
+			0	-1	0
+			0	0	1
+		}
+		{VolumeView "../../../flora/conifer/fir_small/group05.ply"}
+		; 2026-12-05 owner: "you can add the bones and ladder. Its simple. Just infer from the one the script already uses" (job treeseat): seat + ladder bones of base game flora/tree/tree_attach, placed on this tree
+		{bone "1"
+			{Position -1.23786	0.508086	43.3732}
+		}
+		{bone "door01"
+			{Position -1.23786	0.508086	2.13353}
+		}
+		{bone "node_ladder_bottom"
+			{Position -1.23786	0.508086	12.618}
+		}
+		{bone "node_ladder_top"
+			{Position -1.23786	0.508086	32.5074}
+		}
+	}
+}
+{Volume "bole"
+	{Box 2.87552 3.02388 80.1996}
+	{Bone "group05"}
+	{Position 0.555307	0.573802	40.0475}
+}
+{Volume "crown"
+	{Box 29.4606 30.7054 75.7549}
+	{Bone "group05"}
+	{Position -0.180794	0.456218	37.8774}
+}
+; 2026-12-05 owner: "you can add the bones and ladder. Its simple. Just infer from the one the script already uses" (job treeseat): sniper place volume, size and turn as tree_attach, same offset from bone "1"
+{Volume "attach01"
+	{Box 28.7954 30.9772 22.1953}
+	{Bone "group05"}
+	{Matrix34
+		0	-1	0
+		0	0	1
+		-1	0	0
+		-1.99061	0.411606	54.1456
+	}
+}
