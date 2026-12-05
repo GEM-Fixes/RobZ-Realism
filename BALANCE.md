@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzi. Self-propelled artillery MP and CP x 1.25; US 81 mm heavy HE resupply +25 %; WP back to special (2026-12-05)
 0zzzzzh. Towed guns, mortars and MG stands: blast wear pool, many near misses now kill (2026-12-05)
 0zzzzzg. Resupply: special rounds only at the special crate, all smoke at normal supply for half the cost (2026-12-05)
 0zzzzze. Machine gun ammunition resupply: at most 250 rounds per row, count and max (2026-12-05)
@@ -148,6 +149,40 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
 
+## 0zzzzzi. Self-propelled artillery MP and CP x 1.25; US 81 mm heavy HE resupply +25 %; WP back to special
+
+Owner 2026-12-05: "Increase self propelled artillery guns mp and CP cost by 25 percent.", "Increase us 81mm heavy
+ammo resupply cost by 25 percent." and "White and yellow phosphorus go back to special ammo". Not run in the game
+[T]. Full notes: notes/robz-price-rule.md, notes/robz-price-model-current.md, notes/robz-resupply.md.
+
+Self-propelled artillery = vehicle card tagged artillery whose gun has an indirect (barrage) mode. Card cost and
+points (CP) x 1.25, nearest whole; the SS and Guards info cards take their CP from the base card.
+
+| vehicle (army)                | MP old -> new (by year file)                  | CP old -> new            |
+|-------------------------------|-----------------------------------------------|--------------------------|
+| Bishop (eng)                  | 600 -> 750                                    | 15 -> 19                 |
+| M7 Priest (eng)               | 850 -> 1063, 920 -> 1150                      | 15 -> 19                 |
+| Wespe (ger, ger2, ger_ss)     | 800 -> 1000, 750 -> 938                       | 15 -> 19                 |
+| Grille (ger, ger2 sdkfz138_1) | 850 -> 1063, 1040 -> 1300                     | 15 -> 19                 |
+| Hummel (ger, ger_ss)          | 1150 -> 1438, 1280 -> 1600                    | 20 -> 25                 |
+| Ho-Ni II (jap)                | 780 -> 975                                    | 20 -> 25                 |
+| Ho-Ro (jap)                   | 960 -> 1200                                   | 25 -> 31                 |
+| SU-122 (rus)                  | 700 -> 875, 600 -> 750, 550 -> 688            | 15 -> 19, 10 -> 13       |
+| SU-122 (rus_guard)            | 650 -> 813                                    | from SU-122              |
+| SU-152 (rus)                  | 900 -> 1125, 750 -> 938                       | 15 -> 19                 |
+| ISU-152 (rus, rus_guard)      | 1000 -> 1250, 900 -> 1125; guard 1000 -> 1250 | 20 -> 25; guard 25 -> 31 |
+| T19 HMC (usa)                 | 720 -> 900                                    | 15 -> 19, 20 -> 25       |
+| M7 Priest (usa)               | 765 -> 956, 920 -> 1150                       | 15 -> 19, 20 -> 25       |
+| M12 GMC (usa)                 | 1125 -> 1406, 1350 -> 1688                    | 20 -> 25, 25 -> 31       |
+| M12 veteran hero (usa)        | hero points unchanged                         | 20 -> 25                 |
+
+Left out: rocket launchers on vehicles (Panzerwerfer sdkfz4, Calliope m4a3c, Wurfrahmen, Katyusha trucks),
+mortar carriers (Karl, Ha-To), Sturmtiger, StuIG 33B, StuH 42, KV-2, M8 HMC, M4 105, SU-76 (direct-fire cards).
+
+US 81 mm heavy HE (mortar81 us fg heavy): value 2 -> 3 per round in truck_ammo_us_art and box_ammo_us_art (2.5 is
+not allowed; value is a whole number). WP: topic 0zzzzzg corrected, 18 special rows live again at full value,
+58 ordinary half-price rows commented out. Records: E:/arsenal-tmp/wave23/spartcost.records.md.
+
 ## 0zzzzzh. Towed guns, mortars and MG stands: blast wear pool, many near misses now kill
 
 Owner 2026-12-05, asked whether the old blast safety that made guns die from many blasts is still in: "Add the
@@ -205,6 +240,11 @@ type 4, rifle grenades, m1garand_grenade wp). Numbers per list: notes/robz-resup
 
 Effect [I]: a tank gets APCR / HVAP / APDS and gun HEAT only at a special box; a truck or ammo box of the army
 now hands out WP too, and every smoke round costs half the zone supply it did.
+
+CORRECTED 2026-12-05 (topic 0zzzzzi, job spartcost). Owner: "White and yellow phosphorus go back to special
+ammo". Phosphorus is special ammo, not smoke: the 18 WP rows of the special boxes are live again at full value,
+the 58 half-price WP rows in the ordinary lists are commented out. Only sm smoke stays in the ordinary lists at
+half value. The WP rows of the table above no longer hold.
 Records: E:/arsenal-tmp/wave23/specialcrate.records.md.
 
 ## 0zzzzze. Machine gun ammunition resupply: at most 250 rounds per row, count and max

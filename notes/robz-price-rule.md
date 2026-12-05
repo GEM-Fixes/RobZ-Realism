@@ -98,3 +98,25 @@ The options as written on 2026-12-04:
   to call, not by the flare gun item; needs a new rules line such as {call_in_breed "usa/devil_brigade_radio"
   {tier "60"} {why "owner 2026-12-04"}} (rules.js has no breed-level tier line today [V rules.js header]).
 - or give the 1942 breed the 60 mm flare gun (mortar_60_flaregun) like the 43-45 breed: changes play, owner call.
+
+## Self-propelled artillery cards: MP cost and CP x 1.25 (2026-12-05, job spartcost)
+
+Owner, 2026-12-05: "Increase self propelled artillery guns mp and CP cost by 25 percent." (notes N-237)
+
+Path used: the card values themselves. Vehicle and gun cards are hand priced and price_model.inc / the
+calculator do not cover them (no ;{price} line, pricecheck counts infantry cards only), so a factor in the model
+would do nothing. The rule, repeatable for any new card of the class:
+
+    new cost(N)   = round(old cost x 1.25)     nearest whole, half up (850 -> 1062.5 -> 1063)
+    new points(N) = round(old points x 1.25)   the card CP; 10 -> 13, 15 -> 19, 20 -> 25, 25 -> 31
+
+- The class: a self-propelled vehicle card tagged artillery whose main gun has an indirect (barrage) mode, a
+  "<gun>_2" weapon place in the vehicle def (Bishop: a single gun with the abm_howitzer ability) [V data].
+  Rocket launchers on vehicles, mortar carriers (Karl, Ha-To), towed guns and direct-fire assault guns are out.
+- Card CP = the sum of its content (mp_unit.cpp 215-247 [V code]): a unit_tank card adds its own points() and
+  its crew (tankman cp 0). A *_info_sided / *_sided card (ger_ss wespe_ss, hummel_ss, rus_guard su122_guard)
+  has no points of its own: it takes the CP of the base card of the same vehicle, so only its cost was changed.
+  The veteran M12 hero card takes its CP from vehicles_x.set {"m12gmc_vet" ... cp(20)}: now cp(25).
+- score() (kill score) was left as it was. Hero point costs (cost(13.0) etc.) are not MP and were not changed.
+- Each changed card line carries `; 2026-12-05 owner: "..." - ... was cost(N) points(N)`.
+- Full card table: robz-price-model-current.md section "Self-propelled artillery x 1.25".

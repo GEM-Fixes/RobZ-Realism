@@ -11,6 +11,22 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Self-propelled artillery and US 81 mm heavy HE dearer, WP back to the special crate (2026-12-05, not run in game)
+
+Owner 2026-12-05: "Increase self propelled artillery guns mp and CP cost by 25 percent.", "Increase us 81mm heavy
+ammo resupply cost by 25 percent." and "White and yellow phosphorus go back to special ammo"
+- 39 self-propelled artillery cards (Bishop, M7, Wespe, Grille, Hummel, Ho-Ni II, Ho-Ro, SU-122, SU-152, ISU-152,
+  T19, M12; every year file, SS and Guards copies): cost and CP x 1.25, nearest whole (600 -> 750, 15 -> 19 CP).
+  The veteran M12 hero card CP 20 -> 25 (vehicles_x.set). Card lines changed directly: vehicle cards are hand
+  priced, the price model does not cover them. Rockets, mortar carriers and direct-fire guns left out.
+- resupply_generic.inc: mortar81 us fg heavy value 2 -> 3 per round (2.5 is not allowed) in truck_ammo_us_art and
+  box_ammo_us_art.
+- resupply_generic.inc: WP is special ammo again: 18 WP rows live again in the US, British, Japanese and Soviet
+  special boxes at full value; the 58 half-price WP copies in the ordinary lists commented out. Smoke (sm) stays
+  in the ordinary lists at half value. US WP launcher rounds untouched.
+- Notes: BALANCE.md 0zzzzzi (0zzzzzg corrected), notes/robz-price-rule.md, notes/robz-price-model-current.md,
+  notes/robz-resupply.md, N-237 (and N-234); records E:/arsenal-tmp/wave23/spartcost.records.md.
+
 ## Towed guns, mortars and MG stands: blast wear pool (2026-12-05, not run in the game)
 
 Owner 2026-12-05: "Add the wear pool"

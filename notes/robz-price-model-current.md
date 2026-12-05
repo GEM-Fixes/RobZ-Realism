@@ -326,3 +326,55 @@ cards changed price (8 of them the new Japanese 1942-43 sequence cards); the 153
 | all        | 443         | 8         | 113       | 58659     | 59340     | 1.2 %   |
 
 The card by card list (hand price before 2026-12-04 -> anchored -> now) is in robz-price-model-moves.md.
+
+## Self-propelled artillery x 1.25 (2026-12-05, job spartcost, N-237)
+
+Owner, 2026-12-05: "Increase self propelled artillery guns mp and CP cost by 25 percent." Hand priced vehicle
+cards, changed on the card lines (rule: robz-price-rule.md). All [T], not run in game.
+
+| file                         | card         | MP old -> new | CP old -> new |
+|------------------------------|--------------|---------------|---------------|
+| eng/vehicles_42.set          | bishop       | 600 -> 750    | 15 -> 19      |
+| eng/vehicles_42.set          | m7_eng       | 850 -> 1063   | 15 -> 19      |
+| eng/vehicles_43-44.set       | m7_eng       | 920 -> 1150   | 15 -> 19      |
+| eng/vehicles_45.set          | bishop       | 600 -> 750    | 15 -> 19      |
+| eng/vehicles_45.set          | m7_eng       | 850 -> 1063   | 15 -> 19      |
+| ger/vehicles_43.set          | grille       | 850 -> 1063   | 15 -> 19      |
+| ger/vehicles_43.set          | wespe        | 800 -> 1000   | 15 -> 19      |
+| ger/vehicles_43.set          | hummel       | 1150 -> 1438  | 20 -> 25      |
+| ger/vehicles_44.set          | wespe        | 750 -> 938    | 15 -> 19      |
+| ger/vehicles_44.set          | grille       | 1040 -> 1300  | 15 -> 19      |
+| ger/vehicles_44.set          | hummel       | 1280 -> 1600  | 20 -> 25      |
+| ger/vehicles_45.set          | grille       | 850 -> 1063   | 15 -> 19      |
+| ger/vehicles_45.set          | wespe        | 800 -> 1000   | 15 -> 19      |
+| ger/vehicles_45.set          | hummel       | 1150 -> 1438  | 20 -> 25      |
+| ger2/vehicles_all.set        | wespe_ger2   | 750 -> 938    | 15 -> 19      |
+| ger2/vehicles_all.set        | sdkfz138_1   | 850 -> 1063   | 15 -> 19      |
+| ger_ss/vehicles_43.set       | wespe_ss     | 800 -> 1000   | from wespe    |
+| ger_ss/vehicles_43.set       | hummel_ss    | 1150 -> 1438  | from hummel   |
+| ger_ss/vehicles_44.set       | wespe_ss     | 750 -> 938    | from wespe    |
+| ger_ss/vehicles_44.set       | hummel_ss    | 1280 -> 1600  | from hummel   |
+| ger_ss/vehicles_45.set       | wespe_ss     | 800 -> 1000   | from wespe    |
+| ger_ss/vehicles_45.set       | hummel_ss    | 1150 -> 1438  | from hummel   |
+| jap/vehicles_all.set         | ho-ni2       | 780 -> 975    | 20 -> 25      |
+| jap/vehicles_all.set         | ho-ro        | 960 -> 1200   | 25 -> 31      |
+| rus/vehicles_42.set          | su122        | 700 -> 875    | 15 -> 19      |
+| rus/vehicles_43.set          | su122        | 600 -> 750    | 10 -> 13      |
+| rus/vehicles_43.set          | su152        | 900 -> 1125   | 15 -> 19      |
+| rus/vehicles_43.set          | isu152       | 1000 -> 1250  | 20 -> 25      |
+| rus/vehicles_44-45.set       | su122        | 550 -> 688    | 10 -> 13      |
+| rus/vehicles_44-45.set       | su152        | 750 -> 938    | 15 -> 19      |
+| rus/vehicles_44-45.set       | isu152       | 900 -> 1125   | 20 -> 25      |
+| rus_guard/vehicles_43-45.set | su122_guard  | 650 -> 813    | from su122    |
+| rus_guard/vehicles_43-45.set | isu152_guard | 1000 -> 1250  | 25 -> 31      |
+| usa/vehicles_42.set          | np_t19       | 720 -> 900    | 15 -> 19      |
+| usa/vehicles_42.set          | m7           | 765 -> 956    | 15 -> 19      |
+| usa/vehicles_42.set          | m12gmc       | 1125 -> 1406  | 20 -> 25      |
+| usa/vehicles_43-45.set       | np_t19       | 720 -> 900    | 20 -> 25      |
+| usa/vehicles_43-45.set       | m7           | 920 -> 1150   | 20 -> 25      |
+| usa/vehicles_43-45.set       | m12gmc       | 1350 -> 1688  | 25 -> 31      |
+| vehicles_x.set               | m12gmc_vet   | (hero card)   | 20 -> 25      |
+
+Rounding of CP: 15 -> 19 is +26.7 %, 10 -> 13 is +30 %, 25 -> 31 is +24 %, 20 -> 25 exact.
+Side effects through content CP: two_m7_priest_artillery_tanks_hero (2 x m7) 30 -> 38 (1942), 40 -> 50 (43-45);
+isu_122_hero in rus/vehicles_43.set and rus_guard/vehicles_43.set uses the isu152 entity: 20 -> 25 [I].

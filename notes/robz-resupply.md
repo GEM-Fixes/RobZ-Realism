@@ -148,6 +148,9 @@ Everything here is [T]: nothing was run in game.
   that army (truck / halftrack / box art and inf, small box, Kangaroo).
 - APCR / HVAP / APDS, gun HEAT (heat, heata, heatb, heatc, cu) and incendiary (inc, incendiary): only in the
   special list. Old ordinary rows are commented out with a dated note, not deleted.
+- CORRECTED 2026-12-05 (job spartcost, owner: "White and yellow phosphorus go back to special ammo"): WP is
+  special ammo, not smoke. WP is only in box_ammo_<army>_special at full value; see the section "Phosphorus back
+  in the special crates" below. The smoke rule below now holds for sm only.
 - Smoke (sm, wp): only in the ordinary lists. Gun smoke goes to the art lists (truck, halftrack, box) that hold
   the gun HE row; mortar smoke goes to every list that holds that mortar HE row. Every smoke row now costs half:
   {value V} -> {value ceil(V / 2)}.
@@ -190,6 +193,10 @@ Numbers are count / max / value.
 18 rows commented out, 6 rows added. Gun HEAT was already only in the special lists.
 
 ## Smoke moved out of the special lists (commented out there, added to the ordinary lists at half price)
+
+UNDONE 2026-12-05 by job spartcost (owner: "White and yellow phosphorus go back to special ammo"): every row of
+this table is WP; the 18 special rows are live again at full value and the 58 ordinary rows are commented out.
+The table stays as the record of what job specialcrate did.
 
 Count and max kept from the special row; value halved, rounded up. 18 rows commented out, 58 rows added.
 
@@ -265,3 +272,81 @@ These are the weapon's normal round even where HEAT or WP; not moved, not repric
    cost (5 per 105 sm round, not 10).
 4. A British 3 inch mortar team at box_ammo_eng_inf: WP refills (new), at value 3.
 5. game.log clean after loading a match with every crate type.
+
+# Phosphorus back in the special crates
+
+Job "spartcost" part C, 2026-12-05. Owner, 2026-12-05: "White and yellow phosphorus go back to special ammo".
+File: resource/properties/resupply_generic.inc. Everything here is [T]: nothing was run in game.
+
+## Rule
+
+- Every white phosphorus round (word wp) is supplied ONLY by box_ammo_<army>_special, at its full value, with the
+  count and max it had there before commit 17c1c7190 (job specialcrate). No yellow phosphorus round (yp or any
+  other word) exists in the mod data [V: set/stuff file names, resupply_generic.inc, vehicle and gun defs].
+- Plain smoke (sm) stays as job specialcrate left it: ordinary lists, half value.
+- The three US WP launcher rounds (m1garand_grenade wp value 4, bazooka wp, m18recoilless wp) stay in
+  box_ammo_us_special, untouched (closes owner question Set 185: not moved).
+- Rows were commented out, not deleted; each changed row carries a dated comment quoting the owner.
+
+## Rows live again in the special boxes (18, count / max / value as before 17c1c7190)
+
+| army | special list         | rounds (count / max / value)                                                       |
+|------|----------------------|------------------------------------------------------------------------------------|
+| jap  | box_ammo_jap_special | bullet75 japs wp 1/10/5, bullet150 jap wp 1/5/15                                    |
+| us   | box_ammo_us_special  | mortar60 us wp 1/10/4, mortar81 us wp 1/10/6, mortar107 us wp 1/10/8,              |
+|      |                      | bullet75 usm8 wp 1/16/6, bullet75 us wp 1/16/7, bullet105 us wp 1/6/10,            |
+|      |                      | bullet155 us wp 1/4/16                                                              |
+| eng  | box_ammo_eng_special | mortar50 eng wp 1/10/4, mortar81 eng wp 1/10/6, mortar107 eng wp 1/10/8,           |
+|      |                      | bullet105 us wp 1/4/10, bullet155 us wp 1/4/16                                      |
+| rus  | box_ammo_rus_special | mortar82 rus wp 1/10/4, mortar120 rus wp 1/10/10, bullet76 rus wp 1/12/7,          |
+|      |                      | bullet122 rus wp 1/6/12                                                             |
+
+## Rows commented out in the ordinary lists (58, the half-price copies job specialcrate added)
+
+| army | rows | lists                                                                                       |
+|------|------|---------------------------------------------------------------------------------------------|
+| jap  | 4    | truck_ammo_jap_art, box_ammo_jap_art (bullet75 japs wp, bullet150 jap wp)                   |
+| us   | 22   | truck / box us art (all 7 rounds); truck_ammo_us_inf, halftrack_ammo_us_inf,                |
+|      |      | box_ammo_small_us, box_ammo_us_inf (mortar60 us wp, mortar81 us wp)                         |
+| eng  | 20   | truck / box eng art (all 5 rounds); truck / halftrack eng inf, kangaroo_eng,                |
+|      |      | box_ammo_small_eng, box_ammo_eng_inf (mortar50 eng wp, mortar81 eng wp)                     |
+| rus  | 12   | truck / box rus art (all 4 rounds); truck / halftrack rus inf, box_ammo_small_rus,          |
+|      |      | box_ammo_rus_inf (mortar82 rus wp)                                                          |
+
+No WP row sat in an ordinary list before 17c1c7190 (only commented m1garand_grenade wp rows, left as they are).
+Germany and the minor axis have no WP round. No phosphorus round needed a new special row.
+
+## Seen, not added
+
+- bullet76 us wp (set/stuff/shell/bullet76.us.wp.ammo) and mortar76 wp: no resupply row before or now; no
+  vehicle or gun carries them (the 76 mm M1 gun filling "bullet76 us" could take the WP round if it were
+  supplied) [V grep of defs]. Not added: adding a row would hand out a round the mod never supplied.
+- Scenery shell props (entity/inventory/-ammo_skr ... "bullet105_ger wp", "bullet75_usa wp" and the like) are
+  pick-up props, not supplied rounds.
+
+## Game checks [T]
+
+1. A US 81 mm mortar team at box_ammo_us_inf / truck_ammo_us_art: HE and smoke refill, WP does not; at
+   box_ammo_us_special WP refills and costs 6 per round.
+2. A Soviet 122 mm howitzer at truck_ammo_rus_art: no WP; at box_ammo_rus_special WP refills (value 12).
+3. game.log clean after loading a match with every crate type.
+
+# US 81 mm heavy HE: resupply value +25 percent
+
+Job "spartcost" part B, 2026-12-05. Owner, 2026-12-05: "Increase us 81mm heavy ammo resupply cost by 25
+percent." File: resource/properties/resupply_generic.inc. [T]: not run in game.
+
+- The round: mortar81 us fg heavy (set/stuff/reactive/mortar81/mortar81.us.fg.heavy.ammo), the heavy HE of the
+  US M1 81 mm mortar; the data names it heavy, so there was no doubt which round is meant. Not changed: mortar81
+  us fg light, mortar81 us sm, mortar81 us wp (part C), other armies 81 / 82 mm rounds.
+- value must be a whole number (ReadInt, see above), so 2 x 1.25 = 2.5 is rounded to the nearest whole, 3: a
+  rise of 50 percent, the smallest whole step up. Heavy and light HE now both cost 3 per round.
+
+| list              | row                                    | count | max | value old -> new |
+|-------------------|----------------------------------------|-------|-----|------------------|
+| truck_ammo_us_art | mortar81 us fg heavy                   | 1     | 100 | 2 -> 3           |
+| box_ammo_us_art   | mortar81 us fg heavy                   | 1     | 30  | 2 -> 3           |
+
+Those are the only two rows of the round (the US infantry lists do not hold the heavy round).
+Game check [T]: an 81 mm mortar team at truck_ammo_us_art refills heavy HE and the zone limit drops by 3 per
+round (was 2).

@@ -8219,6 +8219,10 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   truck_ammo_us_art refills sm and WP, the zone limit drops by 5 per 105 sm round (was 10).
                   (6) game.log clean with every crate type. Notes: robz-resupply.md, BALANCE.md 0zzzzzg.
                   Records: E:/arsenal-tmp/wave23/specialcrate.records.md.
+                  LATER 03:34 2026-12-05 (job spartcost): owner "White and yellow phosphorus go back to special
+                  ammo". WP is special ammo again: the 18 special-box WP rows are live again at full value, the 58
+                  half-price WP rows in the ordinary lists are commented out; sm smoke unchanged. Question (1)
+                  closed: the US WP launcher rounds stay in the US special box (not moved). See N-237.
             N-235 RESULT 03:23 2026-12-05 blast wear pool for guns (job gunwear), owner asked: "Old robz had a
                   safety with cannons for blast it make sure they still died and they also worse are those still
                   in?" - it was not (tanks only) - then "Add the wear pool". DONE [T]: new robz_gun_wear.inc
@@ -8240,6 +8244,27 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   blast no source). (8) game: canister at a gun: no wear. (9) game.log: no robz_gw_ alert in a
                   normal match. Notes: robz-safety-redesign-plan.md Part 5, robz-script-alerts.md, BALANCE.md
                   0zzzzzh. Records: E:/arsenal-tmp/wave23/gunwear.records.md.
+            N-237 RESULT 03:34 2026-12-05 self-propelled artillery x 1.25, US 81 mm heavy HE resupply, WP back to
+                  special (job spartcost), owner: "Increase self propelled artillery guns mp and CP cost by 25
+                  percent.", "Increase us 81mm heavy ammo resupply cost by 25 percent.", "White and yellow
+                  phosphorus go back to special ammo". DONE [T]: (A) 39 card lines in units/*/vehicles_*.set: cost
+                  and points (CP) x 1.25 rounded to nearest whole, the class = artillery-tagged vehicle card whose
+                  gun has an indirect mode (Bishop, M7, Wespe, Grille, Hummel, Ho-Ni II, Ho-Ro, SU-122, SU-152,
+                  ISU-152, T19, M12; SS / Guards info cards cost only, CP from the base card); vehicles_x.set
+                  m12gmc_vet cp 20 -> 25. Direct card edits: vehicle cards are hand priced, price_model.inc does
+                  not cover them; pricecheck --check OK (769 cards, infantry only). (B) resupply_generic.inc
+                  mortar81 us fg heavy value 2 -> 3 (2.5 not allowed) in truck_ammo_us_art and box_ammo_us_art.
+                  (C) 18 WP special rows live again, 58 ordinary WP rows commented out. OPEN: (1) OWNER: Karl and
+                  Ha-To (mortar carriers), Panzerwerfer / Calliope / Wurfrahmen / Katyusha (rockets) left as they
+                  were; raise them too? my pick no. (2) OWNER: hero cards (two M7 hero 13 / 14, veteran M12 hero
+                  12 hero points) keep their point cost, their CP rose with the base cards; raise the points too?
+                  my pick no. (3) OWNER: 81 mm heavy HE is now 3 per round, +50 % (smallest whole step), same as
+                  the light HE; keep? my pick yes. (4) game: buy panel of a 1943 German game shows Wespe 1000 MP,
+                  19 CP; SS Wespe 1000 MP, 19 CP; Hummel 1438 / 25. (5) game: Soviet 1943 SU-122 750 / 13, Guards
+                  SU-122 813 / 13. (6) game: US 81 mm mortar at truck_ammo_us_art: heavy HE takes 3 per round
+                  from the zone limit; WP only at box_ammo_us_special (6 per round). (7) game.log clean.
+                  Notes: robz-price-rule.md, robz-price-model-current.md, robz-resupply.md, BALANCE.md 0zzzzzi
+                  and 0zzzzzg. Records: E:/arsenal-tmp/wave23/spartcost.records.md.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on
