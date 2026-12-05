@@ -58,7 +58,7 @@
 
 ;   Button support 2    artillery guns
 
-;{price {rule squad} {members 54.4} {cost 110} {manual} {calc 54}}
+;{price {rule squad} {hand "light_mortar"} {cost 110}}
 ("unit_light_mortar" side(ger2) name(5_cm_granatwerfer_36_ger2) breed1(ost_light_mortar) breed2(ost_light_mortar_assist) charge(10) tags(all 44 45 mortar) group(c5) button(v22) level(1) cost(110) fore(-2.0))		;30sec ; 2026-12-04 hand price kept (owner: "manually priced since they are specialist equipment"); calculator said 54
 ("unit_vehicle_supporters" side(ger2) name(sgrw_34_vet) breed(vehicle_supporter) crew(2) charge(10) tags(44 45 mortar) group(c6) button(v22) score(420) weight(2) points(5) level(1) cost(420) fore(-2.0))		;30sec
 ("unit_vehicle_supporters" side(ger2) name(sgrw_42_vet) breed(vehicle_supporter) crew(2) charge(60) tags(44 45 mortar) group(c7) button(v22) score(770) weight(2) points(10) level(1) cost(770) fore(-9.0))	;600sec

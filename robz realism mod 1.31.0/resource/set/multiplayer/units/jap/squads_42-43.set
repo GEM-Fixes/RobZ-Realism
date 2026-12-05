@@ -8,41 +8,57 @@
 ;같캳quads같�
 ;------------------------------home guards | vet 1--------------------------------------------------------------
 
-;{price {rule squad} {members 105.75} {cost 106}}
-("squad_2" side(jap) name(home_guards_42) member1(charger_rifle:8) member2(charger_smg:7) charge(15) tags(42 43) group(squad_1) button(squad1) level(1) cost(106) fore(1.0)) ; 2026-12-04 was cost(125)
+;{price {rule squad} {members 105.75} {anchor "jap_42_43" 0.9806} {cost 104}}
+("squad_2" side(jap) name(home_guards_42) member1(charger_rifle:8) member2(charger_smg:7) charge(15) tags(42 43) group(squad_1) button(squad1) level(1) cost(104) fore(1.0)) ; 2026-12-04 was cost(125) ; 2026-12-05 was cost(106) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists")
 
 ;------------------------------assault infantry || vet 2/3/4--------------------------------------------------------
 
-;{price {rule squad} {members 125.1} {cost 125}}
-("squad_4" side(jap) name(smgs_42) member1(squadleader2:1) member2(rifle2:1) member3(rifle2b:3) member4(smg2:10) charge(60) tags(42 43) group(squad_2) button(squad1) level(1) cost(125) fore(1.0)) ; 2026-12-04 was cost(140)
+;{price {rule squad} {members 125.1} {anchor "jap_42_43" 0.9806} {cost 123}}
+("squad_4" side(jap) name(smgs_42) member1(squadleader2:1) member2(rifle2:1) member3(rifle2b:3) member4(smg2:10) charge(60) tags(42 43) group(squad_2) button(squad1) level(1) cost(123) fore(1.0)) ; 2026-12-04 was cost(140) ; 2026-12-05 was cost(125) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists")
 
 ;------------------------------regular squad || vet 2/3/4-----------------------------------------------------------
 
-;{price {rule squad} {members 163.17} {cost 163}}
-("squad_6" side(jap) name(riflemans_t96_42) member1(squadleader:1) member2(rifle:3) member3(rifleb:7) member4(smg:2) member5(mgun2:1) member6(rifle_grenadier_he:1) charge(0) tags(42 43) group(squad_3) button(squad1) level(1) cost(163) fore(1.0)) ; 2026-11-29 jgrenade, owner: "use mace as reference": one rifleman -> HE rifle grenadier rifle_grenadier_he (MACE regular rifle squad has one); was squad_5, rifle:4 ; 2026-12-04 was cost(160)
+;{price {rule sequence} {members 163.17} {anchor "jap_42_43" 0.9806} {step 1} {of 5} {percent 100} {base 160} {cost 160} {avg 137.6}}
+("squad_6_sequence" side(jap) name(riflemans_t96_42) member1(squadleader:1) member2(rifle:3) member3(rifleb:7) member4(smg:2) member5(mgun2:1) member6(rifle_grenadier_he:1) charge(0) tags(42 43) group(squad_3) button(squad1) icon(34) level(1) cost(160) fore(1.0)) ; 2026-11-29 jgrenade, owner: "use mace as reference": one rifleman -> HE rifle grenadier rifle_grenadier_he (MACE regular rifle squad has one); was squad_5, rifle:4 ; 2026-12-04 was cost(160) ; 2026-12-05 pricemodel, owner 2026-12-04 "Japan also had sequence pricing discounts on its regular infantry": buy 1 of a 5-buy sequence (was squad_6, no icon) ; 2026-12-05 was cost(163) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists")
+;{price {rule sequence} {members 163.17} {anchor "jap_42_43" 0.9806} {step 2} {of 5} {percent 90} {base 160} {cost 144} {avg 137.6}}
+("squad_6_sequence" side(jap) name(riflemans_t96_42_2) member1(squadleader:1) member2(rifle:3) member3(rifleb:7) member4(smg:2) member5(mgun2:1) member6(rifle_grenadier_he:1) charge(0) tags(42 43) group(squad_3) button(squad1) icon(34) level(1) cost(144) fore(1.0)) ; 2026-12-05 pricemodel, owner 2026-12-04 "Japan also had sequence pricing discounts on its regular infantry": new card, buy 2 of the sequence (was no card)
+;{price {rule sequence} {members 163.17} {anchor "jap_42_43" 0.9806} {step 3} {of 5} {percent 90} {base 160} {cost 144} {avg 137.6}}
+("squad_6_sequence" side(jap) name(riflemans_t96_42_3) member1(squadleader:1) member2(rifle:3) member3(rifleb:7) member4(smg:2) member5(mgun2:1) member6(rifle_grenadier_he:1) charge(0) tags(42 43) group(squad_3) button(squad1) icon(34) level(1) cost(144) fore(1.0)) ; 2026-12-05 pricemodel, owner 2026-12-04 "Japan also had sequence pricing discounts on its regular infantry": new card, buy 3 of the sequence (was no card)
+;{price {rule sequence} {members 163.17} {anchor "jap_42_43" 0.9806} {step 4} {of 5} {percent 80} {base 160} {cost 128} {avg 137.6}}
+("squad_6_sequence" side(jap) name(riflemans_t96_42_4) member1(squadleader:1) member2(rifle:3) member3(rifleb:7) member4(smg:2) member5(mgun2:1) member6(rifle_grenadier_he:1) charge(0) tags(42 43) group(squad_3) button(squad1) icon(34) level(1) cost(128) fore(1.0)) ; 2026-12-05 pricemodel, owner 2026-12-04 "Japan also had sequence pricing discounts on its regular infantry": new card, buy 4 of the sequence (was no card)
+;{price {rule sequence} {members 163.17} {anchor "jap_42_43" 0.9806} {step 5} {of 5} {percent 70} {base 160} {cost 112} {avg 137.6}}
+("squad_6_sequence" side(jap) name(riflemans_t96_42_5) member1(squadleader:1) member2(rifle:3) member3(rifleb:7) member4(smg:2) member5(mgun2:1) member6(rifle_grenadier_he:1) charge(0) tags(42 43) group(squad_3) button(squad1) icon(34) level(1) cost(112) fore(1.0)) ; 2026-12-05 pricemodel, owner 2026-12-04 "Japan also had sequence pricing discounts on its regular infantry": new card, buy 5 of the sequence (was no card)
 
-;{price {rule squad} {members 163.17} {cost 163}}
-("squad_6" side(jap) name(riflemans_42) member1(squadleader:1) member2(rifle:3) member3(rifleb:7) member4(smg:2) member5(mgun:1) member6(rifle_grenadier_he:1) charge(0) tags(42 43) group(squad_3) button(squad1) level(1) cost(163) fore(1.0)) ; 2026-11-29 jgrenade, owner: "use mace as reference": one rifleman -> HE rifle grenadier rifle_grenadier_he (MACE regular rifle squad has one); was squad_5, rifle:4 ; 2026-12-04 was cost(160)
+;{price {rule sequence} {members 163.17} {anchor "jap_42_43" 0.9806} {step 1} {of 5} {percent 100} {base 160} {cost 160} {avg 137.6}}
+("squad_6_sequence" side(jap) name(riflemans_42) member1(squadleader:1) member2(rifle:3) member3(rifleb:7) member4(smg:2) member5(mgun:1) member6(rifle_grenadier_he:1) charge(0) tags(42 43) group(squad_3) button(squad1) icon(35) level(1) cost(160) fore(1.0)) ; 2026-11-29 jgrenade, owner: "use mace as reference": one rifleman -> HE rifle grenadier rifle_grenadier_he (MACE regular rifle squad has one); was squad_5, rifle:4 ; 2026-12-04 was cost(160) ; 2026-12-05 pricemodel, owner 2026-12-04 "Japan also had sequence pricing discounts on its regular infantry": buy 1 of a 5-buy sequence (was squad_6, no icon) ; 2026-12-05 was cost(163) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists")
+;{price {rule sequence} {members 163.17} {anchor "jap_42_43" 0.9806} {step 2} {of 5} {percent 90} {base 160} {cost 144} {avg 137.6}}
+("squad_6_sequence" side(jap) name(riflemans_42_2) member1(squadleader:1) member2(rifle:3) member3(rifleb:7) member4(smg:2) member5(mgun:1) member6(rifle_grenadier_he:1) charge(0) tags(42 43) group(squad_3) button(squad1) icon(35) level(1) cost(144) fore(1.0)) ; 2026-12-05 pricemodel, owner 2026-12-04 "Japan also had sequence pricing discounts on its regular infantry": new card, buy 2 of the sequence (was no card)
+;{price {rule sequence} {members 163.17} {anchor "jap_42_43" 0.9806} {step 3} {of 5} {percent 90} {base 160} {cost 144} {avg 137.6}}
+("squad_6_sequence" side(jap) name(riflemans_42_3) member1(squadleader:1) member2(rifle:3) member3(rifleb:7) member4(smg:2) member5(mgun:1) member6(rifle_grenadier_he:1) charge(0) tags(42 43) group(squad_3) button(squad1) icon(35) level(1) cost(144) fore(1.0)) ; 2026-12-05 pricemodel, owner 2026-12-04 "Japan also had sequence pricing discounts on its regular infantry": new card, buy 3 of the sequence (was no card)
+;{price {rule sequence} {members 163.17} {anchor "jap_42_43" 0.9806} {step 4} {of 5} {percent 80} {base 160} {cost 128} {avg 137.6}}
+("squad_6_sequence" side(jap) name(riflemans_42_4) member1(squadleader:1) member2(rifle:3) member3(rifleb:7) member4(smg:2) member5(mgun:1) member6(rifle_grenadier_he:1) charge(0) tags(42 43) group(squad_3) button(squad1) icon(35) level(1) cost(128) fore(1.0)) ; 2026-12-05 pricemodel, owner 2026-12-04 "Japan also had sequence pricing discounts on its regular infantry": new card, buy 4 of the sequence (was no card)
+;{price {rule sequence} {members 163.17} {anchor "jap_42_43" 0.9806} {step 5} {of 5} {percent 70} {base 160} {cost 112} {avg 137.6}}
+("squad_6_sequence" side(jap) name(riflemans_42_5) member1(squadleader:1) member2(rifle:3) member3(rifleb:7) member4(smg:2) member5(mgun:1) member6(rifle_grenadier_he:1) charge(0) tags(42 43) group(squad_3) button(squad1) icon(35) level(1) cost(112) fore(1.0)) ; 2026-12-05 pricemodel, owner 2026-12-04 "Japan also had sequence pricing discounts on its regular infantry": new card, buy 5 of the sequence (was no card)
 
 ;------------------------------imperial guards ||| --------------------------------------------------------------
 
-;{price {rule squad} {members 245.65} {cost 246}}
-("squad_5" side(jap) name(elites_ig_42) member1(elite_ig1:4) member2(elite_ig1b:6) member3(elite_ig2:2) member4(elite_ig3:2) member5(elite_ig4:1) charge(60) tags(42 43) group(squad_55) button(squad1) level(1) cost(246) fore(1.0)) ; 2026-12-04 was cost(250)
+;{price {rule squad} {members 245.65} {anchor "jap_42_43" 0.9806} {cost 241}}
+("squad_5" side(jap) name(elites_ig_42) member1(elite_ig1:4) member2(elite_ig1b:6) member3(elite_ig2:2) member4(elite_ig3:2) member5(elite_ig4:1) charge(60) tags(42 43) group(squad_55) button(squad1) level(1) cost(241) fore(1.0)) ; 2026-12-04 was cost(250) ; 2026-12-05 was cost(246) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists")
 
 ;------------------------------elite squads ||| vet 3/4-----------------------------------------------------------
 
-;{price {rule squad} {members 242.05} {cost 242}}
-("squad_4" side(jap) name(elites_42_takasago) member1(elite_takasago_rifle:4) member2(elite_takasago_rifle2:4) member3(elite_takasago_smg:5) member4(elite_takasago_lmg:2) charge(360) tags(42 43) group(squad_5) button(squad1) level(1) cost(242) fore(1.0)) ; 2026-12-04 was cost(275)
+;{price {rule squad} {members 282.05} {anchor "jap_42_43" 0.9806} {cost 277}}
+("squad_4" side(jap) name(elites_42_takasago) member1(elite_takasago_rifle:4) member2(elite_takasago_rifle2:4) member3(elite_takasago_smg:5) member4(elite_takasago_lmg:2) charge(360) tags(42 43) group(squad_5) button(squad1) level(1) cost(277) fore(1.0)) ; 2026-12-04 was cost(275) ; 2026-12-05 was cost(242) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists")
 
-;{price {rule squad} {members 256.9} {cost 257}}
-("squad_4" side(jap) name(elites_42) member1(elite:6) member2(elite2:3) member3(elite3:2) member4(elite4:4) charge(360) tags(42 43) group(squad_5) button(squad1) level(1) cost(257) fore(1.0)) ; 2026-12-04 was cost(300)
-;{price {rule squad} {add "para"} {add_price 50} {members 310.9} {cost 400} {manual} {calc 361}}
-("squad_with4types_vehicle" side(jap) name(elites_42_drop) c(900) g(squad_5) v1(airborne_spawner) c1(elite:6) c2(elite2:3) c3(elite3:2) c4(elite4:4) b(squad1) t(42 43 only-one) level(1) cost(400) f(1.0)) ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was squad_6_vehicle with member5(a:0) member6(a:0) (no breed a)
+;{price {rule squad} {members 310.9} {anchor "jap_42_43" 0.9806} {cost 305}}
+("squad_4" side(jap) name(elites_42) member1(elite:6) member2(elite2:3) member3(elite3:2) member4(elite4:4) charge(360) tags(42 43) group(squad_5) button(squad1) level(1) cost(305) fore(1.0)) ; 2026-12-04 was cost(300) ; 2026-12-05 was cost(257) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists")
+;{price {rule squad} {add "para"} {add_price 62.18} {members 310.9} {anchor "jap_42_43" 0.9806} {cost 366}}
+("squad_with4types_vehicle" side(jap) name(elites_42_drop) c(900) g(squad_5) v1(airborne_spawner) c1(elite:6) c2(elite2:3) c3(elite3:2) c4(elite4:4) b(squad1) t(42 43 only-one) level(1) cost(366) f(1.0)) ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was squad_6_vehicle with member5(a:0) member6(a:0) (no breed a) ; 2026-12-05 was cost(400) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists")
 
 ;------------------------------stormtroopers |||| vet 6---------------------------------------------------------
 
-;{price {rule squad} {members 287.6} {cost 288}}
-("squad_5" side(jap) name(stormtroopers_42) member1(sturmovik:4) member2(sturmovik2:2) member3(sturmovik3:1) member4(sturmovik4:5) member5(sturmovik6b:3) charge(360) tags(42 43) group(squad_5) button(squad1) level(1) cost(288) fore(1.0)) ; 2026-12-04 was cost(325)
+;{price {rule squad} {members 335.6} {anchor "jap_42_43" 0.9806} {cost 329}}
+("squad_5" side(jap) name(stormtroopers_42) member1(sturmovik:4) member2(sturmovik2:2) member3(sturmovik3:1) member4(sturmovik4:5) member5(sturmovik6b:3) charge(360) tags(42 43) group(squad_5) button(squad1) level(1) cost(329) fore(1.0)) ; 2026-12-04 was cost(325) ; 2026-12-05 was cost(288) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists")
 
 ;------------------------------stormtrooper halftrack |||| vet 3/4----------------------------------------------
 
@@ -50,85 +66,85 @@
 
 ;------------------------------AP and AT miners, sappers || vet 2-----------------------------------------------
 
-;{price {rule squad} {members 32} {cost 100} {manual} {calc 32}}
+;{price {rule squad} {hand "miners"} {cost 100}}
 ("squad_1" side(jap) name(ap_miners) member1(ap_miner:4) charge(0) tags(all inf_only engineers mines 39 40 41 42 43 44 45) group(squad_7) button(squad1) level(20) cost(100) fore(0)) ; 2026-12-04 hand price kept (owner: "manually priced since they are specialist equipment"); calculator said 32
 
-;{price {rule squad} {members 32} {cost 150} {manual} {calc 32}}
+;{price {rule squad} {hand "miners"} {cost 150}}
 ("squad_1" side(jap) name(at_miners) member1(at_miner:4) charge(0) tags(all inf_only engineers mines 39 40 41 42 43 44 45) group(squad_8) button(squad1) level(25) cost(150) fore(0)) ; 2026-12-04 hand price kept (owner: "manually priced since they are specialist equipment"); calculator said 32
 
-;{price {rule squad} {members 32} {cost 50} {manual} {calc 32}}
+;{price {rule squad} {hand "mine_disposal"} {cost 50}}
 ("squad_1" side(jap) name(sappers) member1(saper:2) charge(0) tags(all inf_only engineers 39 40 41 42 43 44 45) group(squad_9) button(squad1) level(1) cost(50) fore(0)) ; 2026-12-04 hand price kept (owner: "manually priced since they are specialist equipment"); calculator said 32
 
 ;------------------------------tank and support crews || vet 2--------------------------------------------------
 
-;{price {rule squad} {members 20} {cost 40} {manual} {calc 20}}
+;{price {rule squad} {hand "vehicle_crew"} {cost 40}}
 ("squad_1" side(jap) name(vehic_supporter) member1(vehicle_supporter:2) charge(0) tags(all inf_only 39 40 41 42 43 44 45) group(soldier_3) button(squad1) level(1) cost(40) fore(-1.0)) ; 2026-12-04 hand price kept (owner: "manually priced since they are specialist equipment"); calculator said 20
 
-;{price {rule squad} {members 11} {cost 70} {manual} {calc 11}}
+;{price {rule squad} {hand "tank_crew"} {cost 70}}
 ("squad_2" side(jap) name(tankmans) member1(tankman2:1) member2(tankman:4) charge(0) tags(all inf_only tankmans 39 40 41 42 43 44 45) group(soldier_3) button(squad1) level(1) cost(70) fore(-1.0)) ; 2026-12-04 hand price kept (owner: "manually priced since they are specialist equipment"); calculator said 11
 
 ;같캳ingle Soldiers같�
 
 ;------------------------------rifleman and smg || vet 2--------------------------------------------------------
 
-;{price {rule single} {members 9.05} {mult 1.15} {cost 10}}
+;{price {rule single} {members 9.05} {mult 1.15} {anchor "jap_42_43" 0.9806} {cost 10}}
 ("squad_1" side(jap) name(riflemans2b) member1(rifleb:1) charge(0) tags(all inf_only 39 40 41 42 43 44 45) group(soldier_1) button(squad2) level(1) cost(10) fore(1.0)) ; 2026-12-04 was cost(9)
-;{price {rule single} {members 9.05} {mult 1.15} {cost 10}}
+;{price {rule single} {members 9.05} {mult 1.15} {anchor "jap_42_43" 0.9806} {cost 10}}
 ("squad_1" side(jap) name(riflemans2) member1(rifle:1) charge(0) tags(all inf_only 39 40 41 42 43 44 45) group(soldier_1) button(squad2) level(1) cost(10) fore(1.0)) ; 2026-12-04 was cost(9)
 
-;{price {rule single} {members 11.16} {mult 1.15} {cost 13}}
+;{price {rule single} {members 11.16} {mult 1.15} {anchor "jap_42_43" 0.9806} {cost 13}}
 ("squad_1" side(jap) name(smgs2) member1(smg:1) charge(0) tags(all inf_only 39 40 41 42 43 44 45) group(soldier_2) button(squad2) level(1) cost(13) fore(1.0)) ; 2026-12-04 was cost(9)
-;{price {rule single} {members 9.2} {mult 1.15} {cost 11}}
-("squad_1" side(jap) name(smg3) member1(smg3:1) charge(30) tags(all inf_only 42 43 44 45) group(soldier_99) button(squad2) level(1) cost(11) fore(1.0)) ; 2026-12-04 was cost(12)
+;{price {rule single} {members 9.2} {mult 1.15} {anchor "jap_42_43" 0.9806} {cost 10}}
+("squad_1" side(jap) name(smg3) member1(smg3:1) charge(30) tags(all inf_only 42 43 44 45) group(soldier_99) button(squad2) level(1) cost(10) fore(1.0)) ; 2026-12-04 was cost(12) ; 2026-12-05 was cost(11) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists")
 
 ;------------------------------Kamikaze & type 89 mortar-------------------------------------------------------------------------
 
-;{price {rule single} {members 20} {mult 1.15} {cost 90} {manual} {calc 23}}
+;{price {rule single} {hand "light_mortar"} {cost 90}}
 ("squad_1" side(jap) name(type89mortarinf) member1(light_mortar:1) charge(180) tags(all inf_only 42 43 44 45) group(soldier_89) button(squad2) level(1) cost(90) fore(1.0)) ; 2026-12-04 hand price kept (owner: "manually priced since they are specialist equipment"); calculator said 23
-;{price {rule squad} {members 24.1} {cost 24}}
+;{price {rule squad} {members 24.1} {anchor "jap_42_43" 0.9806} {cost 24}}
 ("squad_1" side(jap) name(kamikaze) member1(kamikaze:2) charge(0) tags(all inf_only 42 43 44 45) group(soldier_5) button(squad2) level(1) cost(24) fore(1.0)) ; 2026-12-04 was cost(50)
 
 ;------------------------------AT rifles and bazookas || vet 2--------------------------------------------------
 
-;{price {rule squad} {members 42.2} {cost 42}}
-("squad_2" side(jap) name(at_rifles) member1(at_rifle:1) member2(at_rifle2:1) charge(0) tags(all inf_only 39 40 41 42 43 44 45) group(soldier_4) button(squad2) level(1) cost(42) fore(1.0)) ; 2026-12-04 was cost(100)
+;{price {rule squad} {members 42.2} {anchor "jap_42_43" 0.9806} {cost 41}}
+("squad_2" side(jap) name(at_rifles) member1(at_rifle:1) member2(at_rifle2:1) charge(0) tags(all inf_only 39 40 41 42 43 44 45) group(soldier_4) button(squad2) level(1) cost(41) fore(1.0)) ; 2026-12-04 was cost(100) ; 2026-12-05 was cost(42) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists")
 
 ;------------------------------MG infantry || vet 2-------------------------------------------------------------
 
-;{price {rule single} {members 30} {mult 1.15} {cost 35}}
-("squad_1" side(jap) name(mg3) member1(mgun3:1) charge(30) tags(all inf_only 39 40 41 42 43 44 45) group(soldier_6) button(squad2) level(1) cost(35) fore(1.0)) ; 2026-12-04 was cost(32)
-;{price {rule single} {members 30} {mult 1.15} {cost 35}}
-("squad_1" side(jap) name(mg2) member1(mgun2:1) charge(60) tags(all inf_only 39 40 41 42 43 44 45) group(soldier_6) button(squad2) level(1) cost(35) fore(1.0)) ; 2026-12-04 was cost(36)
-;{price {rule single} {members 30} {mult 1.15} {cost 35}}
-("squad_1" side(jap) name(mgs2) member1(mgun:1) charge(90) tags(all inf_only 39 40 41 42 43 44 45) group(soldier_6) button(squad2) level(1) cost(35) fore(1.0)) ; 2026-12-04 was cost(36)
+;{price {rule single} {members 30} {mult 1.15} {anchor "jap_42_43" 0.9806} {cost 34}}
+("squad_1" side(jap) name(mg3) member1(mgun3:1) charge(30) tags(all inf_only 39 40 41 42 43 44 45) group(soldier_6) button(squad2) level(1) cost(34) fore(1.0)) ; 2026-12-04 was cost(32) ; 2026-12-05 was cost(35) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists")
+;{price {rule single} {members 30} {mult 1.15} {anchor "jap_42_43" 0.9806} {cost 34}}
+("squad_1" side(jap) name(mg2) member1(mgun2:1) charge(60) tags(all inf_only 39 40 41 42 43 44 45) group(soldier_6) button(squad2) level(1) cost(34) fore(1.0)) ; 2026-12-04 was cost(36) ; 2026-12-05 was cost(35) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists")
+;{price {rule single} {members 30} {mult 1.15} {anchor "jap_42_43" 0.9806} {cost 34}}
+("squad_1" side(jap) name(mgs2) member1(mgun:1) charge(90) tags(all inf_only 39 40 41 42 43 44 45) group(soldier_6) button(squad2) level(1) cost(34) fore(1.0)) ; 2026-12-04 was cost(36) ; 2026-12-05 was cost(35) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists")
 
 ;------------------------------elite3
 
-;{price {rule squad} {members 71.05} {cost 71}}
-("squad_2" side(jap) name(elite_ig2) member1(elite_ig2:1) member2(elite_ig1:3) charge(230) tags(all inf_only 39 40 41 42 43 44 45) group(squad_4) button(squad2) level(1) cost(71) fore(0.9)) ; 2026-12-04 was cost(96)
+;{price {rule squad} {members 71.05} {anchor "jap_42_43" 0.9806} {cost 70}}
+("squad_2" side(jap) name(elite_ig2) member1(elite_ig2:1) member2(elite_ig1:3) charge(230) tags(all inf_only 39 40 41 42 43 44 45) group(squad_4) button(squad2) level(1) cost(70) fore(0.9)) ; 2026-12-04 was cost(96) ; 2026-12-05 was cost(71) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists")
 
-;{price {rule squad} {members 76.4} {cost 76}}
-("squad_2" side(jap) name(elite3) member1(elite_takasago_lmg:1) member2(elite_takasago_rifle2:3) charge(260) tags(all inf_only 39 40 41 42 43 44 45) group(squad_4) button(squad2) level(1) cost(76) fore(0.9)) ; 2026-12-04 was cost(103)
+;{price {rule squad} {members 91.4} {anchor "jap_42_43" 0.9806} {cost 90}}
+("squad_2" side(jap) name(elite3) member1(elite_takasago_lmg:1) member2(elite_takasago_rifle2:3) charge(260) tags(all inf_only 39 40 41 42 43 44 45) group(squad_4) button(squad2) level(1) cost(90) fore(0.9)) ; 2026-12-04 was cost(103) ; 2026-12-05 was cost(76) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists")
 
 ;------------------------------------------------
 
-;{price {rule squad} {members 81.85} {cost 82}}
-("squad_2" side(jap) name(stormtrooper6) member1(sturmovik6:1) member2(sturmovik6b:3) charge(300) tags(all inf_only 40 41 42 43 44 45) group(squad_4) button(squad2) level(1) cost(82) fore(0.9)) ; 2026-12-04 was cost(123)
+;{price {rule squad} {members 99.85} {anchor "jap_42_43" 0.9806} {cost 98}}
+("squad_2" side(jap) name(stormtrooper6) member1(sturmovik6:1) member2(sturmovik6b:3) charge(300) tags(all inf_only 40 41 42 43 44 45) group(squad_4) button(squad2) level(1) cost(98) fore(0.9)) ; 2026-12-04 was cost(123) ; 2026-12-05 was cost(82) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists")
 
 ;------------------------------flamer, sniper and officer || vet2/3/4----------------------------------------------
 
-;{price {rule squad} {members 48.15} {cost 48}}
-("squad_2" side(jap) name(flamers) member1(flamer:1) member2(flamer2:1) charge(150) tags(all flamethrower inf_only 39 40 41 42 43 44 45) group(soldier_8) button(squad2) level(1) cost(48) fore(0)) ; 2026-12-04 was cost(75)
+;{price {rule squad} {members 48.15} {anchor "jap_42_43" 0.9806} {cost 47}}
+("squad_2" side(jap) name(flamers) member1(flamer:1) member2(flamer2:1) charge(150) tags(all flamethrower inf_only 39 40 41 42 43 44 45) group(soldier_8) button(squad2) level(1) cost(47) fore(0)) ; 2026-12-04 was cost(75) ; 2026-12-05 was cost(48) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists")
 
-;{price {rule single} {members 60} {mult 1.5} {cost 90}}
-("squad_1" side(jap) name(snipers2) member1(sniper2:1) charge(90) tags(all sniper inf_only 39 40 41 42 43 44 45) group(soldier_9) button(squad2) level(1) cost(90) fore(0)) ; 2026-12-04 was cost(40)
-;{price {rule single} {members 60} {mult 1.5} {cost 90}}
-("squad_1" side(jap) name(snipers) member1(sniper:1) charge(90) tags(all sniper inf_only 39 40 41 42 43 44 45) group(soldier_9) button(squad2) level(1) cost(90) fore(0)) ; 2026-12-04 was cost(60)
+;{price {rule single} {members 60} {mult 1.5} {anchor "jap_42_43" 0.9806} {cost 88}}
+("squad_1" side(jap) name(snipers2) member1(sniper2:1) charge(90) tags(all sniper inf_only 39 40 41 42 43 44 45) group(soldier_9) button(squad2) level(1) cost(88) fore(0)) ; 2026-12-04 was cost(40) ; 2026-12-05 was cost(90) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists")
+;{price {rule single} {members 60} {mult 1.5} {anchor "jap_42_43" 0.9806} {cost 88}}
+("squad_1" side(jap) name(snipers) member1(sniper:1) charge(90) tags(all sniper inf_only 39 40 41 42 43 44 45) group(soldier_9) button(squad2) level(1) cost(88) fore(0)) ; 2026-12-04 was cost(60) ; 2026-12-05 was cost(90) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists")
 
-;{price {rule single} {members 0.25} {mult 1.15} {cost 0}}
+;{price {rule single} {members 0} {mult 1.15} {anchor "jap_42_43" 0.9806} {cost 0}}
 ("squad_1" side(jap) name(officers) member1(oficer:1) charge(150) tags(all officer inf_only 39 40 41 42 43 44 45) group(soldier_10) button(squad2) level(1) cost(0) fore(0))
 
 
-;{price {rule single} {members 60} {mult 1.5} {cost 90}}
-("squad_1" side(jap) name(snipers_d) member1(sniper:1) charge(0) tags(sniper_duell) group(soldier_12) button(squad2) level(1) cost(90) fore(0)) ; 2026-12-04 was cost(100)
+;{price {rule single} {members 60} {mult 1.5} {anchor "jap_42_43" 0.9806} {cost 88}}
+("squad_1" side(jap) name(snipers_d) member1(sniper:1) charge(0) tags(sniper_duell) group(soldier_12) button(squad2) level(1) cost(88) fore(0)) ; 2026-12-04 was cost(100) ; 2026-12-05 was cost(90) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists")
 

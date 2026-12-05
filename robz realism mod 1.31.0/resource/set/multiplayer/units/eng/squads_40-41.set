@@ -8,97 +8,97 @@
 ;같캳quads같�
 ;------------------------------assault infantry || vet 2/3/4--------------------------------------------------------
 
-;{price {rule squad} {members 123.2} {cost 123}}
-("squad_3" side(eng) name(smgs_40) member1(squadleader2_40:1) member2(rifle2_40:5) member3(smg2_40:4) charge(0) tags(40 41) group(squad_2) button(squad1) level(1) cost(123) fore(1.0)) ; 2026-12-04 was cost(111)
+;{price {rule squad} {members 123.25} {anchor "eng_40_41" 0.9469} {cost 117}}
+("squad_3" side(eng) name(smgs_40) member1(squadleader2_40:1) member2(rifle2_40:5) member3(smg2_40:4) charge(0) tags(40 41) group(squad_2) button(squad1) level(1) cost(117) fore(1.0)) ; 2026-12-04 was cost(111) ; 2026-12-05 was cost(123) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists")
 
 ;------------------------------regular squad || vet 2/3/4-----------------------------------------------------------
 
-;{price {rule squad} {members 147.8} {cost 148}}
-("squad_3" side(eng) name(riflemans_40) member1(squadleader_40:1) member2(rifle_40:8) member3(mgun_40:1) charge(0) tags(40 41) group(squad_3) button(squad1) level(1) cost(148) fore(1.0)) ; 2026-12-04 was cost(140)
-;{price {rule squad} {members 147.8} {cost 148}}
-("squad_3" side(eng) name(riflemans_can) member1(squadleader_can:1) member2(rifle3:8) member3(mgun2:1) charge(60) tags(all inf_only 40 41 42 43 44 45) group(squad_3) button(squad1) level(1) cost(148) fore(1.0)) ; 2026-12-04 was cost(147)
-;{price {rule squad} {members 178.8} {cost 179}}
-("squad_3" side(eng) name(riflemans_scot) member1(squadleader_scot:1) member2(rifle_scot:8) member3(mgun_scot:1) charge(60) tags(all inf_only 40 41 42 43 44 45) group(squad_3) button(squad1) level(1) cost(179) fore(1.0)) ; 2026-12-04 was cost(188)
+;{price {rule squad} {members 147.85} {anchor "eng_40_41" 0.9469} {cost 140}}
+("squad_3" side(eng) name(riflemans_40) member1(squadleader_40:1) member2(rifle_40:8) member3(mgun_40:1) charge(0) tags(40 41) group(squad_3) button(squad1) level(1) cost(140) fore(1.0)) ; 2026-12-04 was cost(140) ; 2026-12-05 was cost(148) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists")
+;{price {rule squad} {members 147.85} {anchor "eng_40_41" 0.9469} {cost 140}}
+("squad_3" side(eng) name(riflemans_can) member1(squadleader_can:1) member2(rifle3:8) member3(mgun2:1) charge(60) tags(all inf_only 40 41 42 43 44 45) group(squad_3) button(squad1) level(1) cost(140) fore(1.0)) ; 2026-12-04 was cost(147) ; 2026-12-05 was cost(148) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists")
+;{price {rule squad} {members 176.85} {anchor "eng_40_41" 0.9469} {cost 167}}
+("squad_3" side(eng) name(riflemans_scot) member1(squadleader_scot:1) member2(rifle_scot:8) member3(mgun_scot:1) charge(60) tags(all inf_only 40 41 42 43 44 45) group(squad_3) button(squad1) level(1) cost(167) fore(1.0)) ; 2026-12-04 was cost(188) ; 2026-12-05 was cost(179) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists")
 
 ;------------------------------elite squads ||| vet 3/4-----------------------------------------------------------
 
-;{price {rule squad} {members 212.67} {cost 213}}
-("squad_4" side(eng) name(elites_40) member1(elite_cpl:1) member2(elite_40:3) member3(elite2_40:4) member4(elite3:2) charge(300) tags(40 41 42) group(squad_5) button(squad1) level(1) cost(213) fore(1.0)) ; 2026-12-04 was cost(209)
+;{price {rule squad} {members 213.21} {anchor "eng_40_41" 0.9469} {cost 202}}
+("squad_4" side(eng) name(elites_40) member1(elite_cpl:1) member2(elite_40:3) member3(elite2_40:4) member4(elite3:2) charge(300) tags(40 41 42) group(squad_5) button(squad1) level(1) cost(202) fore(1.0)) ; 2026-12-04 was cost(209) ; 2026-12-05 was cost(213) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists")
 
 ;------------------------------stormtroopers |||| vet 6---------------------------------------------------------
 
-;{price {rule squad} {members 262.22} {cost 262}}
-("squad_6" side(eng) name(paratroopers) member1(para_cpl:1) member2(para_2ic:1) member3(para2:3) member4(para4:2) member5(para:2) member6(para_mortar:1) charge(330) tags(all inf_only 40 41 42 43 44 45) group(squad_5) button(squad1) level(1) cost(262) fore(1.0)) ; 2026-12-04 was cost(270)
-;{price {rule squad} {members 274.4} {cost 274}}
-("squad_7" side(eng) name(stormtroopers) member1(sturmovik_cpl:1) member2(sturmovik:1) member3(sturmovik2:1) member4(sturmovik3:1) member5(sturmovik4:1) member6(sturmovik6:1) member7(sturmovik6b:4) charge(360) tags(all inf_only 41 42 43 44 45) group(squad_5) button(squad1) level(1) cost(274) fore(1.0)) ; 2026-12-04 was cost(297)
-;{price {rule squad} {add "para"} {members 262.22} {cost 312}}
-("squad_6_vehicle" side(eng) name(paratroopers_drop) vehicle1(airborne_spawner) member1(para_cpl:1) member2(para_2ic:1) member3(para2:3) member4(para4:2) member5(para:2) member6(para_mortar:1) charge(900) tags(all inf_only 40 41 42 43 44 45 only-one) group(squad_5) button(squad1) level(1) cost(312) fore(1.0)) ; 2026-12-04 was cost(370)
-;{price {rule squad} {add "para"} {members 274.3} {cost 324}}
-("squad_6_vehicle" side(eng) name(stormtroopers_drop) vehicle1(airborne_spawner) member1(sturmovik:2) member2(sturmovik2:1) member3(sturmovik3:1) member4(sturmovik4:1) member5(sturmovik6:1) member6(sturmovik6b:4) charge(900) tags(all inf_only 41 42 43 44 45 only-one) group(squad_5) button(squad1) level(1) cost(324) fore(1.0)) ; 2026-12-04 was cost(397)
+;{price {rule squad} {members 262.72} {anchor "eng_40_41" 0.9469} {cost 249}}
+("squad_6" side(eng) name(paratroopers) member1(para_cpl:1) member2(para_2ic:1) member3(para2:3) member4(para4:2) member5(para:2) member6(para_mortar:1) charge(330) tags(all inf_only 40 41 42 43 44 45) group(squad_5) button(squad1) level(1) cost(249) fore(1.0)) ; 2026-12-04 was cost(270) ; 2026-12-05 was cost(262) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists")
+;{price {rule squad} {members 274.75} {anchor "eng_40_41" 0.9469} {cost 260}}
+("squad_7" side(eng) name(stormtroopers) member1(sturmovik_cpl:1) member2(sturmovik:1) member3(sturmovik2:1) member4(sturmovik3:1) member5(sturmovik4:1) member6(sturmovik6:1) member7(sturmovik6b:4) charge(360) tags(all inf_only 41 42 43 44 45) group(squad_5) button(squad1) level(1) cost(260) fore(1.0)) ; 2026-12-04 was cost(297) ; 2026-12-05 was cost(274) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists")
+;{price {rule squad} {add "para"} {add_price 52.54} {members 262.72} {anchor "eng_40_41" 0.9469} {cost 299}}
+("squad_6_vehicle" side(eng) name(paratroopers_drop) vehicle1(airborne_spawner) member1(para_cpl:1) member2(para_2ic:1) member3(para2:3) member4(para4:2) member5(para:2) member6(para_mortar:1) charge(900) tags(all inf_only 40 41 42 43 44 45 only-one) group(squad_5) button(squad1) level(1) cost(299) fore(1.0)) ; 2026-12-04 was cost(370) ; 2026-12-05 was cost(312) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists")
+;{price {rule squad} {add "para"} {add_price 54.93} {members 274.65} {anchor "eng_40_41" 0.9469} {cost 312}}
+("squad_6_vehicle" side(eng) name(stormtroopers_drop) vehicle1(airborne_spawner) member1(sturmovik:2) member2(sturmovik2:1) member3(sturmovik3:1) member4(sturmovik4:1) member5(sturmovik6:1) member6(sturmovik6b:4) charge(900) tags(all inf_only 41 42 43 44 45 only-one) group(squad_5) button(squad1) level(1) cost(312) fore(1.0)) ; 2026-12-04 was cost(397) ; 2026-12-05 was cost(324) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists")
 
 ;------------------------------AP and AT miners, sappers || vet 2-----------------------------------------------
 
-;{price {rule squad} {members 44} {cost 100} {manual} {calc 44}}
+;{price {rule squad} {hand "miners"} {cost 100}}
 ("squad_1" side(eng) name(ap_miners) member1(ap_miner:4) charge(0) tags(all inf_only engineers mines 39 40 41 42 43 44 45) group(squad_7) button(squad1) level(20) cost(100) fore(0)) ; 2026-12-04 hand price kept (owner: "manually priced since they are specialist equipment"); calculator said 44
 
-;{price {rule squad} {members 44} {cost 150} {manual} {calc 44}}
+;{price {rule squad} {hand "miners"} {cost 150}}
 ("squad_1" side(eng) name(at_miners) member1(at_miner:4) charge(0) tags(all inf_only engineers mines 39 40 41 42 43 44 45) group(squad_8) button(squad1) level(25) cost(150) fore(0)) ; 2026-12-04 hand price kept (owner: "manually priced since they are specialist equipment"); calculator said 44
 
-;{price {rule squad} {members 38} {cost 50} {manual} {calc 38}}
+;{price {rule squad} {hand "mine_disposal"} {cost 50}}
 ("squad_1" side(eng) name(sappers) member1(saper:2) charge(0) tags(all inf_only engineers 39 40 41 42 43 44 45) group(squad_9) button(squad1) level(1) cost(50) fore(0)) ; 2026-12-04 hand price kept (owner: "manually priced since they are specialist equipment"); calculator said 38
 
 ;------------------------------tank and support crews || vet 2--------------------------------------------------
 
-;{price {rule squad} {members 16} {cost 40} {manual} {calc 16}}
+;{price {rule squad} {hand "vehicle_crew"} {cost 40}}
 ("squad_1" side(eng) name(vehic_supporter_40) member1(vehicle_supporter_40:2) charge(0) tags(39 40 41) group(soldier_3) button(squad1) level(1) cost(40) fore(-1.0)) ; 2026-12-04 hand price kept (owner: "manually priced since they are specialist equipment"); calculator said 16
 
-;{price {rule squad} {members 11} {cost 70} {manual} {calc 11}}
+;{price {rule squad} {hand "tank_crew"} {cost 70}}
 ("squad_2" side(eng) name(tankmans) member1(tankman2:1) member2(tankman:4) charge(0) tags(all inf_only tankmans 39 40 41 42 43 44 45) group(soldier_3) button(squad1) level(1) cost(70) fore(-1.0)) ; 2026-12-04 hand price kept (owner: "manually priced since they are specialist equipment"); calculator said 11
 
-;{price {rule squad} {members 56} {cost 120} {manual} {calc 56}}
+;{price {rule squad} {hand "tank_crew"} {cost 120}}
 ("squad_2" side(eng) name(elite_tankmans) member1(vet_tankman2:1) member2(vet_tankman:4) charge(0) tags(all inf_only tankmans 39 40 41 42 43 44 45) group(soldier_3) button(squad1) level(1) cost(120) fore(-1.0)) ; 2026-12-04 hand price kept (owner: "manually priced since they are specialist equipment"); calculator said 56
 
 ;같캳ingle Soldiers같�
 
 ;------------------------------rifleman and smg || vet 2--------------------------------------------------------
 
-;{price {rule single} {members 13.05} {mult 1.15} {cost 15}}
-("squad_1" side(eng) name(riflemans2_40) member1(rifle_40:1) charge(10) tags(39 40 41) group(soldier_1) button(squad2) level(1) cost(15) fore(1.0)) ; 2026-12-04 was cost(11)
+;{price {rule single} {members 13.05} {mult 1.15} {anchor "eng_40_41" 0.9469} {cost 14}}
+("squad_1" side(eng) name(riflemans2_40) member1(rifle_40:1) charge(10) tags(39 40 41) group(soldier_1) button(squad2) level(1) cost(14) fore(1.0)) ; 2026-12-04 was cost(11) ; 2026-12-05 was cost(15) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists")
 
-;{price {rule single} {members 11.15} {mult 1.15} {cost 13}}
-("squad_1" side(eng) name(smgs2_40) member1(smg_40:1) charge(10) tags(39 40 41) group(soldier_2) button(squad2) level(1) cost(13) fore(1.0)) ; 2026-12-04 was cost(9)
+;{price {rule single} {members 11.15} {mult 1.15} {anchor "eng_40_41" 0.9469} {cost 12}}
+("squad_1" side(eng) name(smgs2_40) member1(smg_40:1) charge(10) tags(39 40 41) group(soldier_2) button(squad2) level(1) cost(12) fore(1.0)) ; 2026-12-04 was cost(9) ; 2026-12-05 was cost(13) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists")
 
 ;------------------------------AT rifles and bazookas || vet 2--------------------------------------------------
 
-;{price {rule squad} {members 32.35} {cost 32}}
-("squad_2" side(eng) name(at_rifles) member1(at_rifle:1) member2(at_rifle2:1) charge(0) tags(all inf_only 39 40 41 42 43 44 45) group(soldier_4) button(squad2) level(1) cost(32) fore(1.0)) ; 2026-12-04 was cost(70)
+;{price {rule squad} {members 32.45} {anchor "eng_40_41" 0.9469} {cost 31}}
+("squad_2" side(eng) name(at_rifles) member1(at_rifle:1) member2(at_rifle2:1) charge(0) tags(all inf_only 39 40 41 42 43 44 45) group(soldier_4) button(squad2) level(1) cost(31) fore(1.0)) ; 2026-12-04 was cost(70) ; 2026-12-05 was cost(32) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists")
 
 ;------------------------------MG infantry || vet 2-------------------------------------------------------------
 
-;{price {rule single} {members 30} {mult 1.15} {cost 35}}
-("squad_1" side(eng) name(mgs2_40) member1(mgun_40:1) charge(90) tags(39 40 41) group(soldier_6) button(squad2) level(1) cost(35) fore(1.0)) ; 2026-12-04 was cost(40)
+;{price {rule single} {members 30} {mult 1.15} {anchor "eng_40_41" 0.9469} {cost 33}}
+("squad_1" side(eng) name(mgs2_40) member1(mgun_40:1) charge(90) tags(39 40 41) group(soldier_6) button(squad2) level(1) cost(33) fore(1.0)) ; 2026-12-04 was cost(40) ; 2026-12-05 was cost(35) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists")
 
 ;------------------------------elite3
 
-;{price {rule squad} {members 75.24} {cost 75}}
-("squad_2" side(eng) name(elite3) member1(elite3:1) member2(elite2:2) charge(260) tags(all inf_only 40 41 42 43 44 45) group(squad_4) button(squad2) level(1) cost(75) fore(0.9)) ; 2026-12-04 was cost(91)
+;{price {rule squad} {members 75.41} {anchor "eng_40_41" 0.9469} {cost 71}}
+("squad_2" side(eng) name(elite3) member1(elite3:1) member2(elite2:2) charge(260) tags(all inf_only 40 41 42 43 44 45) group(squad_4) button(squad2) level(1) cost(71) fore(0.9)) ; 2026-12-04 was cost(91) ; 2026-12-05 was cost(75) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists")
 
 ;------------------------------------------------
 
-;{price {rule squad} {members 81.95} {cost 82}}
-("squad_2" side(eng) name(stormtrooper6) member1(sturmovik6:1) member2(sturmovik6b:2) charge(300) tags(all inf_only 40 41 42 43 44 45) group(squad_4) button(squad2) level(1) cost(82) fore(0.9)) ; 2026-12-04 was cost(105)
+;{price {rule squad} {members 82.05} {anchor "eng_40_41" 0.9469} {cost 78}}
+("squad_2" side(eng) name(stormtrooper6) member1(sturmovik6:1) member2(sturmovik6b:2) charge(300) tags(all inf_only 40 41 42 43 44 45) group(squad_4) button(squad2) level(1) cost(78) fore(0.9)) ; 2026-12-04 was cost(105) ; 2026-12-05 was cost(82) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists")
 
 ;------------------------------flamer, sniper and officer || vet2/3/4----------------------------------------------
 
-;{price {rule squad} {members 51.25} {cost 51}}
-("squad_2" side(eng) name(flamers) member1(flamer:1) member2(flamer2:1) charge(150) tags(all flamethrower inf_only 39 40 41 42 43 44 45) group(soldier_8) button(squad2) level(1) cost(51) fore(0)) ; 2026-12-04 was cost(75)
+;{price {rule squad} {members 51.3} {anchor "eng_40_41" 0.9469} {cost 49}}
+("squad_2" side(eng) name(flamers) member1(flamer:1) member2(flamer2:1) charge(150) tags(all flamethrower inf_only 39 40 41 42 43 44 45) group(soldier_8) button(squad2) level(1) cost(49) fore(0)) ; 2026-12-04 was cost(75) ; 2026-12-05 was cost(51) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists")
 
-;{price {rule single} {members 70} {mult 1.5} {cost 105}}
-("squad_1" side(eng) name(snipers) member1(sniper:1) charge(150) tags(all sniper inf_only 39 40 41 42 43 44 45) group(soldier_9) button(squad2) level(1) cost(105) fore(0)) ; 2026-12-04 was cost(81)
+;{price {rule single} {members 70} {mult 1.5} {anchor "eng_40_41" 0.9469} {cost 99}}
+("squad_1" side(eng) name(snipers) member1(sniper:1) charge(150) tags(all sniper inf_only 39 40 41 42 43 44 45) group(soldier_9) button(squad2) level(1) cost(99) fore(0)) ; 2026-12-04 was cost(81) ; 2026-12-05 was cost(105) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists")
 
-;{price {rule single} {members 0.25} {mult 1.15} {cost 0}}
+;{price {rule single} {members 0} {mult 1.15} {anchor "eng_40_41" 0.9469} {cost 0}}
 ("squad_1" side(eng) name(officers) member1(oficer:1) charge(150) tags(all officer inf_only 39 40 41 42 43 44 45) group(soldier_10) button(squad2) level(1) cost(0) fore(0))
 
 
-;{price {rule single} {members 70} {mult 1.5} {cost 105}}
-("squad_1" side(eng) name(snipers_d) member1(sniper:1) charge(0) tags(sniper_duell) group(soldier_12) button(squad2) level(1) cost(105) fore(0)) ; 2026-12-04 was cost(100)
+;{price {rule single} {members 70} {mult 1.5} {anchor "eng_40_41" 0.9469} {cost 99}}
+("squad_1" side(eng) name(snipers_d) member1(sniper:1) charge(0) tags(sniper_duell) group(soldier_12) button(squad2) level(1) cost(99) fore(0)) ; 2026-12-04 was cost(100) ; 2026-12-05 was cost(105) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists")

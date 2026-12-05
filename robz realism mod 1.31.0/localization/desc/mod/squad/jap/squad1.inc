@@ -53,8 +53,24 @@
 ; -- group squad_3 --
 ; [new] card "riflemans_t96_42(jap)" cost 160 lvl 1 | soldiers squadleader, rifle x4, rifleb x7, smg x2, mgun2 | tags infantry 42 43 | units/jap/squads_42-43.set:13
 {"riflemans_t96_42(jap)" "Regular Infantry Section W/ Type 96 LMG"}
+; [new] 2026-12-05 pricemodel, owner 2026-12-04 "Japan also had sequence pricing discounts on its regular infantry": buy-k card of the sequence (was no card) | units/jap/squads_42-43.set
+{"riflemans_t96_42_2(jap)" "Regular Infantry Section W/ Type 96 LMG"}
+; [new] 2026-12-05 pricemodel, owner 2026-12-04 "Japan also had sequence pricing discounts on its regular infantry": buy-k card of the sequence (was no card) | units/jap/squads_42-43.set
+{"riflemans_t96_42_3(jap)" "Regular Infantry Section W/ Type 96 LMG"}
+; [new] 2026-12-05 pricemodel, owner 2026-12-04 "Japan also had sequence pricing discounts on its regular infantry": buy-k card of the sequence (was no card) | units/jap/squads_42-43.set
+{"riflemans_t96_42_4(jap)" "Regular Infantry Section W/ Type 96 LMG"}
+; [new] 2026-12-05 pricemodel, owner 2026-12-04 "Japan also had sequence pricing discounts on its regular infantry": buy-k card of the sequence (was no card) | units/jap/squads_42-43.set
+{"riflemans_t96_42_5(jap)" "Regular Infantry Section W/ Type 96 LMG"}
 ; [new] card "riflemans_42(jap)" cost 160 lvl 1 | soldiers squadleader, rifle x4, rifleb x7, smg x2, mgun | tags infantry 42 43 | units/jap/squads_42-43.set:15
 {"riflemans_42(jap)" "Regular Infantry Section W/ Type 99 LMG"}
+; [new] 2026-12-05 pricemodel, owner 2026-12-04 "Japan also had sequence pricing discounts on its regular infantry": buy-k card of the sequence (was no card) | units/jap/squads_42-43.set
+{"riflemans_42_2(jap)" "Regular Infantry Section W/ Type 99 LMG"}
+; [new] 2026-12-05 pricemodel, owner 2026-12-04 "Japan also had sequence pricing discounts on its regular infantry": buy-k card of the sequence (was no card) | units/jap/squads_42-43.set
+{"riflemans_42_3(jap)" "Regular Infantry Section W/ Type 99 LMG"}
+; [new] 2026-12-05 pricemodel, owner 2026-12-04 "Japan also had sequence pricing discounts on its regular infantry": buy-k card of the sequence (was no card) | units/jap/squads_42-43.set
+{"riflemans_42_4(jap)" "Regular Infantry Section W/ Type 99 LMG"}
+; [new] 2026-12-05 pricemodel, owner 2026-12-04 "Japan also had sequence pricing discounts on its regular infantry": buy-k card of the sequence (was no card) | units/jap/squads_42-43.set
+{"riflemans_42_5(jap)" "Regular Infantry Section W/ Type 99 LMG"}
 ; -- group squad_55 --
 ; [new] card "elites_ig_42(jap)" cost 250 lvl 1 | soldiers elite_ig1 x4, elite_ig1b x6, elite_ig2 x2, elite_ig3 x2, elite_ig4 | tags infantry 42 43 | units/jap/squads_42-43.set:19
 {"elites_ig_42(jap)" "Imperial Guard Section"}

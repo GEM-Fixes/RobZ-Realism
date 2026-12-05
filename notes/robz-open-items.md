@@ -7996,6 +7996,21 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   panels per army, Japan 42-43 sequence cycles, devils 256, game.log clean. Notes:
                   robz-price-model-current.md, robz-price-model-moves.md, robz-price-rule.md.
                   BALANCE.md 0zzzzx. Records: E:/arsenal-tmp/wave23/pricemodel.records.md.
+            N-221 RESULT 01:47 2026-12-05 maps repainted, owner: "Repaint the maps" (after "does using the fx help
+                  if its just ground?"). DONE [T]: per-cell material = map.net MAP1 table + 1 byte per cell
+                  (eHeightmap.cpp:96-230) [V code]; writer round trip byte-identical on all 186 mod maps [V data].
+                  Material read from the texture over each cell by the editor Texture Fill rule (eLE_Terrain.cpp,
+                  textures.set; 96-99.7% agreement on painted maps). 26 of the 29 ground-only maps rewritten: only
+                  ground cells whose texture says grass, sand or snow; types, heights, roads, water kept. Burnt x2
+                  and Stalingrad tractor factory unchanged (dirt textures). Speed and pathing unchanged (speed reads
+                  the type byte, eChassis.cpp:151) [V code]. Tree line now gives palms on the desert maps, snow firs
+                  on the winter maps. Side effects: step sounds, impact FX, sand/snow physics, lying jam on sand
+                  0.0045 / snow 0.0055 (mod rule, lobby option). Undo: E:/arsenal-tmp/wave23/repaint/orig.
+                  OPEN: (1) more mostly-ground maps under the 95% line (gazala, advance2, arad x2, spaetburgunder):
+                  same repaint? (2) grass still gives conifers (census). (3) rock/ice/road textures left ground.
+                  (4) Game test: load each map (no unknown terrain_fx), sand/snow steps and FX, palms on desert,
+                  2-PC MP no out of sync. All players need the same repacked paks.
+                  Records: E:/arsenal-tmp/wave23/repaint.records.md.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

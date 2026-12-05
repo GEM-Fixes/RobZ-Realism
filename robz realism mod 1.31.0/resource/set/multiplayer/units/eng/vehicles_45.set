@@ -40,7 +40,7 @@
 ("unit_vehicle_supporters" side(eng) name(303_bren_tripod) breed(vehicle_supporter) crew(2) charge(10) tags(all 43 44 45) group(c1) button(v2) score(100) weight(2) points(5) level(1) cost(100) fore(-2.0))		;30sec
 ("unit_vehicle_supporters" side(eng) name(303_vickers_mkiv) breed(vehicle_supporter) crew(2) charge(10) tags(all 43 44 45) group(c2) button(v2) score(125) weight(2) points(5) level(1) cost(125) fore(-2.0))		;30sec
 ("unit_vehicle_supporters" side(eng) name(oerlikon) breed(vehicle_supporter) crew(1) charge(30) tags(all 43 44 45) group(c3) button(v2) score(170) weight(2) points(5) level(1) cost(170) fore(-4.0))			;150sec
-;{price {rule squad} {members 49.05} {cost 170} {manual} {calc 49}}
+;{price {rule squad} {hand "light_mortar"} {cost 170}}
 ("unit_light_mortar_2" side(eng) name(light_mortar_eng) charge(10) tags(all 43 44 45 mortar) group(c4) button(v2) level(1) cost(170) fore(-2.0))		;30sec ; 2026-12-04 hand price kept (owner: "manually priced since they are specialist equipment"); calculator said 49
 ("unit_vehicle_supporters" side(eng) name(ml_3_inch_mk_ii) breed(vehicle_supporter) crew(2) charge(10) tags(all 43 44 45 mortar) group(c5) button(v2) score(340) weight(2) points(5) level(1) cost(340) fore(-2.0))		;30sec
 ("unit_vehicle_supporters" side(eng) name(4_2_inch_mk_ii) breed(vehicle_supporter) crew(2) charge(60) tags(all 43 44 45 mortar) group(c6) button(v2) score(620) weight(2) points(10) level(1) cost(620) fore(-9.0))	;600sec
@@ -136,7 +136,7 @@
 
 ;°°°Button Hero°°°
 
-;{price {rule hero_squad} {paid "sp"} {cost 1} {add "truck"} {add_price 16} {members 114}}
+;{price {rule hero_squad} {paid "sp"} {cost 1} {add "truck"} {add_price 16} {members 81}}
 ("unit_vehicle_members_sided" side(eng) name(royal_engineers_hero) vehicle1(dodge) member1(saper2:3) member2(saper3:3) charge(120) tags(all hero 41 42 43 44 45) group(h1) button(hero) level(1) cost(1.0) fore(-0.5))
 ("unit_vehicle_members_sided_vehicles1_members1" side(eng) name(universal_carrier_wasp_hero) vehicle1(wasp) member1(vehicle_supporter:2) charge(120) tags(all hero 41 42 43 44 45) group(h2) button(hero) level(1) cost(2.0) fore(-0.5))	; 2026-11-29 cardfix pass2, owner: "wasp should just have to the two tank crew" - was unit_vehicle_members_sided ... member2(saper3:0) (count 0)
 

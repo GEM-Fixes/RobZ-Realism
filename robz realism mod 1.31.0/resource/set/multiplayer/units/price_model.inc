@@ -60,6 +60,9 @@
 
 	; ---- weapon groups (sheet MP / CP tables; Items column -> tiers) ----
 	{weapon_group "radio" {label "Radio"} {skill "rifle"} {sole 1}
+		; 2026-12-05 job pricemodel, owner 2026-12-05 "Do the price model changes. Also give me a table of the current updated model." Plan step 3: a radio is priced by the calibre the squad calls.
+		; owner 2026-12-04 "the radioman for devils uses the 60mm price for the radio." The 1942 breed carries mortar_flaergun (tier 81).
+		{call_in_breed "usa/devil_brigade_radio" {tier "60"} {why "owner 2026-12-04: the radioman for devils uses the 60mm price for the radio"}}
 		{tier "60" {label "call-in 60 [I] sheet Radio row 1 = calibre, row 2 = MP; cp = sheet singles Radio"}
 			{mp 20 20 20 20 20 20 20 20 20 20}
 			{cp 5 5 5 5 5 5 5 5 5 5}
@@ -493,7 +496,8 @@
 			}
 		}
 	}
-	{weapon_group "pzf" {label "pzf"} {skill "rocketlauncher"} {addon 1}
+	; 2026-12-05 job pricemodel, owner 2026-12-05 "Do the price model changes. Also give me a table of the current updated model." Plan step 5: panzerfausts priced per piece carried (was: counted once, at most 1).
+	{weapon_group "pzf" {label "pzf"} {skill "rocketlauncher"} {addon 1} {per_piece 1}
 		{tier "low" {label "Low"}
 			{mp 0.75 1.5 1.75 2 2 2 2 2 2 2}
 			{cp 0.4 0.4 0.7 1.14 1.61 2.11 2.63 3.17 3.73 4.3}
@@ -733,7 +737,7 @@
 			"small_shovel"	; stuff special/small_shovel, the item of interface/action/scrape.set
 		}
 	}
-	{group "shovel" {label "shovel / spade"} {price 8}	; [I] sheet "Shovel" 8
+	{group "shovel" {label "shovel / spade"} {price 2.5}	; [I] sheet "Shovel" 8; 2026-12-05 job pricemodel plan step 5: trench spade 8 -> 2.5 [E] (plan: about 2 or 3), was price 8
 		{items
 			"small_inf_shovel"	; [I] no stuff file found; group by name
 			"spider_hole_spade"	; [I] stuff special/spider_hole_spade
@@ -1070,11 +1074,13 @@
 	{fixed_cp "radio" {match "radio"} {single 5} {not_single 0}}
 
 	{squad
-		{addon "halftrack" {price 58} {match "halftrack" "^m3" "^m5" "m3a1" "m5a1" "m16"}}	; sheet "M5/3 Halftrack Cost" [I] vehicle name patterns
-		{addon "251" {price 50} {match "251" "sdkfz_?251" "sd_kfz_251"}}	; sheet "Sdfkz 251" [I] vehicle name patterns
-		{addon "truck" {price 16} {match "truck" "opel" "blitz" "gaz" "zis" "studebaker" "bedford" "gmc" "isuzu" "dodge"}}	; sheet "Truck" [I] vehicle name patterns
-		{addon "para" {price 50} {match "airborne" "para" "spawner"}}	; sheet "Para" [I] vehicle name patterns
-		{addon "250" {price 50} {match "sdkfz_?250" "sd_kfz_250"}}	; [I] no sheet column: priced as "251" (owner 2026-11-28: the 250 costs as the 251)
+		{addon "halftrack" {price 58} {crew "(^|_)vehicle_supporter$"} {match "halftrack" "^m3" "^m5" "m3a1" "m5a1" "m16"}}	; sheet "M5/3 Halftrack Cost" [I] vehicle name patterns
+		{addon "251" {price 50} {crew "(^|_)vehicle_supporter$"} {match "251" "sdkfz_?251" "sd_kfz_251"}}	; sheet "Sdfkz 251" [I] vehicle name patterns
+		{addon "truck" {price 16} {crew "(^|_)vehicle_supporter$"} {match "truck" "opel" "blitz" "gaz" "zis" "studebaker" "bedford" "gmc" "isuzu" "dodge"}}	; sheet "Truck" [I] vehicle name patterns
+		; 2026-12-05 job pricemodel, owner 2026-12-05 "Do the price model changes. Also give me a table of the current updated model." Plan step 6: drop surcharge = 20 % of the member sum [E] (was a flat price 50);
+		; vehicle add-ons include their driver: vehicle_supporter members of a card with a vehicle add-on are left out of the sum (was: both).
+		{addon "para" {price 0} {share 0.2} {match "airborne" "para" "spawner"}}	; sheet "Para" [I] vehicle name patterns; was {price 50}
+		{addon "250" {price 50} {crew "(^|_)vehicle_supporter$"} {match "sdkfz_?250" "sd_kfz_250"}}	; [I] no sheet column: priced as "251" (owner 2026-11-28: the 250 costs as the 251)
 		{single "at_launcher" {classes "at"} {mult 2}}
 		{single "sniper_flame_at_rifle" {classes "snipers" "flame" "at_rifles"} {mult 1.5}}
 		{single "elite" {classes "*"} {min_level 6} {mult 1.3}}	; [I] elite = breed skill level 6+
@@ -1094,8 +1100,41 @@
 		{modifier "rus_assault" {label "assualt rifle"} {sides "rus"} {cards "^riflemans_rifle(v[2-5])?$" "^riflemans_rifle_mot$"} {scale 0.88} {on_sequence "percent"}}	; sheet "assualt rifle" 0.88
 		{modifier "rus_guard_sapper" {label "sapper"} {sides "rus_guard"} {cards "^sapper_squad$"} {scale 1.2}}	; sheet "sapper" 1.2
 		; {modifier "jap_knee"} not written (sheet "knee mortar seq" 0.5): the knee mortar is an infantry sequence: its 0.5 is the jap_knee {average}
-		{modifier "ger2_elites" {label "elite jager"} {sides "ger2"} {cards "^elites$"} {scale 0.8}}	; sheet "elite jager" 0.9 (rules scale wins); owner 2026-11-28: 0.8
+		{modifier "ger2_elites" {label "elite jager"} {sides "ger2"} {cards "^elites$" "^stormtroopers$"} {scale 0.8}}	; sheet "elite jager" 0.9 (rules scale wins); owner 2026-11-28: 0.8; 2026-12-05 plan step 6: ger2 stormtroopers in the elite class (was not scaled) [I]
 		{modifier "ger2_elites_para" {label "elite fallschirm"} {sides "ger2"} {cards "^elites_para$"} {scale 0.8}}	; sheet "elite fallschirm" 0.9 (rules scale wins); owner 2026-11-28: 0.8
 		{modifier "ger2_mech_gebirgs" {label "mech gebirgs"} {sides "ger2"} {cards "^storm_mech_ost$"} {scale 0.9}}	; sheet "mech gebirgs" 0.9
+		; ---- 2026-12-05 job pricemodel, owner 2026-12-05 "Do the price model changes. Also give me a table of the current updated model."
+		; Plan step 3: hand priced specialist classes. Owner 2026-12-04: "Things like miners, light mortars, and tankmen, radiomen,
+		; mine disposals in the singlebuys are manually priced since they are specialist equipment." (was: {manual} {calc N} per card)
+		{hand_priced "miners" {label "AP / AT miners"} {cards "^(ap|at)_miners$"} {why "owner 2026-12-04: specialist equipment, hand priced"}}
+		{hand_priced "tank_crew" {label "tank crew"} {cards "^(elite_)?tankmans$" "^(vet_)?tankcrew$"} {why "owner 2026-12-04: specialist equipment, hand priced"}}
+		{hand_priced "light_mortar" {label "light mortar team"} {cards "^light_mortar_(eng|ger)$" "^5_cm_granatwerfer_36" "^type89mortarinf"} {why "owner 2026-12-04: specialist equipment, hand priced"}}
+		{hand_priced "mine_disposal" {label "mine disposal (2-man sappers)"} {cards "^sappers$"} {why "owner 2026-12-04: specialist equipment, hand priced"}}
+		{hand_priced "vehicle_crew" {label "vehicle crew"} {cards "^vehic_supporter"} {why "owner 2026-12-04: specialist equipment, hand priced"}}
+		{hand_priced "radioman" {label "radioman (call-in single)"} {cards "^radioman"} {why "owner 2026-12-04: specialist equipment, hand priced"}}
+		; Plan step 1: anchors. One standard rifle squad per army and year set; its hand price (the price before job priceimpl,
+		; 2026-12-04 "was cost(N)", or the live price when priceimpl left it) scales every model priced card of that army and year.
+		{anchor "axis_minor" {side "axis_minor"} {files "/axis_minor/"} {card "romanian_rifle_squad"} {price 114}}
+		{anchor "eng_40_41" {side "eng"} {files "/eng/[a-z_]+_(40|41|40-41)[.]set$"} {card "riflemans_40"} {price 140}}
+		{anchor "eng_42_45" {side "eng"} {files "/eng/[a-z_]+_(42|43|44|45|42-45|43-44)[.]set$"} {card "riflemans"} {price 163}}
+		{anchor "ger_40" {side "ger"} {files "/ger/[a-z_]+_40[.]set$"} {card "grenadiers_40"} {price 161}}
+		{anchor "ger_41" {side "ger"} {files "/ger/[a-z_]+_41[.]set$"} {card "grenadiers_40"} {price 161}}
+		{anchor "ger_42" {side "ger"} {files "/ger/[a-z_]+_42[.]set$"} {card "grenadiers_42"} {price 176}}
+		{anchor "ger_43" {side "ger"} {files "/ger/[a-z_]+_43[.]set$"} {card "grenadiers_43"} {price 176}}
+		{anchor "ger_44_45" {side "ger"} {files "/ger/[a-z_]+_4[45][.]set$"} {card "grenadiers_44"} {price 152}}
+		{anchor "ger2" {side "ger2"} {files "/ger2/"} {card "riflemans"} {price 176}}
+		{anchor "ger_ss_40_41" {side "ger_ss"} {files "/ger_ss/[a-z_]+_4[01][.]set$"} {card "grenadiers_41"} {price 183}}
+		{anchor "ger_ss_42" {side "ger_ss"} {files "/ger_ss/[a-z_]+_42[.]set$"} {card "grenadiers_42"} {price 196}}
+		{anchor "ger_ss_43" {side "ger_ss"} {files "/ger_ss/[a-z_]+_43[.]set$"} {card "grenadiers_43"} {price 198}}
+		{anchor "ger_ss_44_45" {side "ger_ss"} {files "/ger_ss/[a-z_]+_4[45][.]set$"} {card "grenadiers_44"} {price 184}}
+		{anchor "jap_42_43" {side "jap"} {files "/jap/squads_42-43[.]set$"} {card "riflemans_42"} {price 160}}
+		{anchor "jap_44_45" {side "jap"} {files "/jap/(squads_44-45|vehicles_all)[.]set$"} {card "riflemans"} {price 163}}
+		{anchor "rus_41_42" {side "rus"} {files "/rus/[a-z_]+_(41|42|41-42)[.]set$"} {card "riflemans_41"} {price 123}}
+		{anchor "rus_43_45" {side "rus"} {files "/rus/[a-z_]+_(43|44-45|43-45)[.]set$"} {card "riflemans"} {price 142}}
+		{anchor "rus_guard" {side "rus_guard"} {files "/rus_guard/"} {card "specialinf_rifle"} {price 183}}
+		{anchor "usa_42" {side "usa"} {files "/usa/[a-z_]+_42[.]set$"} {card "riflemans"} {price 164}}
+		{anchor "usa_43_45" {side "usa"} {files "/usa/[a-z_]+_43-45[.]set$"} {card "riflemans"} {price 171}}
+		; Plan step 2: a model price more than 15 % [E] from the live price is listed for review (finding STEP_OVER_CAP)
+		{step_cap {percent 15}}
 	}
 }

@@ -70,7 +70,7 @@
 
 ;   Button support 2    artillery guns
 
-;{price {rule squad} {members 54.4} {cost 110} {manual} {calc 54}}
+;{price {rule squad} {hand "light_mortar"} {cost 110}}
 ("unit_light_mortar" side(ger) name(light_mortar_ger) breed1(ger_light_mortar) breed2(ger_light_mortar_assist) charge(10) tags(all 44 mortar) group(c56) button(v22) level(1) cost(110) fore(-2.0))		;30sec ; 2026-12-04 hand price kept (owner: "manually priced since they are specialist equipment"); calculator said 54
 
 ("unit_vehicle_supporters_info" side(ger) name(sgrw_34_ger) vehicle1(sgrw_34) crew(2) charge(10) tags(all 39 40 41 42 43 44 45 mortar) group(c6) button(v22) level(1) cost(320) fore(-2.0))		;30sec
@@ -180,7 +180,7 @@
 ("unit_vehicles2_members1_sided" side(ger) name(two_flak_18_artillery_guns_hero) vehicle1(np_sdkfz8) vehicle2(flak18a) member1(vehicle_supporter:2) charge(600) tags(all hero artillery 44) group(h8) button(hero) level(1) cost(7.0) fore(-0.5))
 ("unit_vehicle_pair_sided" side(ger) name(pak_44_w_sdkfz_8_hero) vehicle1(np_sdkfz8) vehicle2(pak44) member1(vehicle_supporter:2) member2(vehicle_supporter:2) charge(900) tags(all hero 44) group(h7) button(hero) level(1) cost(9.0) fore(-0.5))
 
-;{price {rule hero_squad} {paid "sp"} {cost 6} {add "251+251"} {add_price 100} {members 471.5} {note "vehicle not in the sum: nebelwerfer41_2 x2"}}
+;{price {rule hero_squad} {paid "sp"} {cost 6} {add "251+251"} {add_price 100} {members 549.9} {note "item in no price group: ammo mg_mauser belt ap (ger_pzgren_pio_mg_asst); vehicle not in the sum: nebelwerfer41_2 x2"}}
 {"sturmkampfgruppe_hero(ger)"        ("v229" c(540) c1(nebelwerfer41_2) c2(sdkfz251_1_late) n1(vehicle_supporter:2) n2(ger_pzgren_pio_sl) n3(ger_pzgren_pio1) n4(ger_pzgren_pio2) n5(ger_pzgren_pio3) n6(ger_pzgren_pio_flamer) n7(ger_pzgren_pio_mg:2) n8(ger_pzgren_pio_mg_asst) n9(ger_pzgren_pio_at:1)	t(all hero artillery rocket 44) s(ger) g(h4) b(hero)) {level 1} {cost 6.0} {fore -0.5}} ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was n9 with no count - v229 glues it to the group close
 
 ("unit_vehicle_members_sided" side(ger) name(veteran_tiger_hero) vehicle1(veteran_tiger) member1(vet_tankman:4) member2(vet_tankman2:1) charge(950) tags(hero 44) group(h10) button(hero) level(1) cost(14.0) fore(-0.99)) ;1890sec
