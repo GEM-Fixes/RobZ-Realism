@@ -265,7 +265,25 @@
 			else min_energy 25
 			{impulse up 0.8 0.3 dir 0.8 0.3}
 		}
-		{call "explosion"}
+		; 2026-12-04 owner: "Launch a couple of negatively biased fable agents to see if there are any errors in our systems from a high level." (review fixes A2):
+		;   through the explosion gate first (vehicle.inc robz_nx_check), as tank.inc armored_car blast_hit. A car that
+		;   may not explode (no nx_ok) is wrecked quietly by the energy overload (destroy_energy_overload), as a
+		;   blast kill of a car without a load; a car already dead stays as it is. Covers every blast_body caller (the
+		;   blast_hit row over energy 2 and the blast rows of break_armor). Was: {call "explosion"} for every car, which
+		;   burnt out a car without a load.
+		; ALERT robz_car_blast_ko_failed: the quiet wreck ran but the car is not tagged destroyed. Should never run.
+		("robz_nx_check")
+		{if tagged "nx_ok"
+			{call "explosion"}
+			else able "exploded"
+			else tagged "destroyed"
+			else
+			{tags add "energy_overload"}
+			{call "destroy_energy_overload"}
+			{if not tagged "destroyed"
+				{con "ROBZ-ALERT robz_car_blast_ko_failed: the quiet blast wreck ran but the car is not tagged destroyed, in car.inc blast_body"}
+			}
+		}
 	}
 	{on "pierce_fuel"
 		; 2026-12-04 owner: "Fuel tanks should themselves not cause a fire for now. Engine fires are fine"; Set 153 answer 2 "Shells too" (job nofuelfire): no row calls

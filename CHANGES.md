@@ -11,6 +11,23 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Review fixes (wave 23, 2026-12-04, not run in the game)
+
+- Owner: "Launch a couple of negatively biased fable agents to see if there are any errors in our systems from a
+  high level." Three hostile reviews; each claimed fault was read in the files first, fixed only if it held.
+- Scripts: tank knock-outs (8 places in tank.inc, the pierce knock-out) now end in a wreck (mp_destroy); a car or
+  motorcycle killed by a blast with the load gate shut gets the quiet wreck; the tank hull fuel leak roll is off
+  again; the Goliath blasts once; the Sturmtiger keeps only its generated blast; a burning ammunition truck or
+  crate always explodes; a burned vehicle burns out properly; armoured cars throw the turret only on an
+  ammunition detonation; crash wrecks keep the chassis only with a working engine; the crew bail timer stays off
+  on a dead tank; MG jam modifiers are cleared again. Four new named alerts, one changed (notes/robz-script-alerts.md).
+- Data: lcvp includes armor.inc; item names fixed in 7 defs (37 mm, 88 mm, 17-pdr, 32 cm incendiary rocket);
+  a stray paren in blitz3_6eng_ger2; the para crate crate8_inf is an ammunition crate; ff_diesel on 91 diesel defs.
+- Generator build/loadgate: all 674 local defs (was the 565 fielded), real filler kg for 22 rockets, bombs and
+  launcher rounds, rounds the engine counts as 0 left out, unresolved item names reported. 156 defs rewritten;
+  13 explode / burn-out answers changed (Stuka zu Fuss, Nebelwerfer 42 and s.W.G. 41 now explode). 49 sub-mod
+  copies of robz shrapnel canister regenerated. Values: BALANCE.md 0zzzv. Open: notes/robz-open-items.md N-179.
+
 ## Slow cook-off and propellant (cookoff build 1 and 2, 2026-12-04, not run in the game)
 
 - Owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general."; then "Handle propellants as well"; then, asked whether tanks that explode today get the slow tail too:

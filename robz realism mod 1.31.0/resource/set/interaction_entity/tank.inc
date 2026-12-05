@@ -410,6 +410,7 @@
 								{delay 2{crew_emit}}
 								{delay 4{crew_emit}}
 								{delay 6{crew_emit}}
+								{delay 7 {call "mp_destroy"}}	; 2026-12-04 owner: "Launch a couple of negatively biased fable agents to see if there are any errors in our systems from a high level." (review fixes A4): the knock-out ends as a wreck, as safety_fire.inc robz_fire_ko. Was: tag destroyed only, no mp_destroy
 							}
 						}
 					}
@@ -646,6 +647,7 @@
 								{delay 2{crew_emit}}
 								{delay 4{crew_emit}}
 								{delay 6{crew_emit}}
+								{delay 7 {call "mp_destroy"}}	; 2026-12-04 owner: "Launch a couple of negatively biased fable agents to see if there are any errors in our systems from a high level." (review fixes A4): the knock-out ends as a wreck, as safety_fire.inc robz_fire_ko. Was: tag destroyed only, no mp_destroy
 							}
 						}
 					}
@@ -853,9 +855,14 @@
 					;   HMG ball rows) starts no fire, also not the worn +0.05 of safety_fire.inc. rand above 1 is always true
 					;   (as safety_fire.inc robz_fire_engine_pierce). Was the call without the test.
 					{if rand (* %fire_engine 1000000) ("robz_fire_engine_pierce" petrol(%fire_engine))}
-					{if rand (* %pierce_engine__fuel_leak 0.7)
-						{call "fuel_leak"}
-					}
+					; 2026-12-04 owner: "Launch a couple of negatively biased fable agents to see if there are any errors in our systems from a high level." (review fixes A3):
+					;   the fuel leak roll is off: fuel tanks start no fire (owner rule, job nofuelfire), and fuel_leak of
+					;   tank/general_scripts_defines.inc ends in a fuel fire. This was its only live caller; the handler, its defines
+					;   fuel_leak_fire and fuel_leak_explosion and the pierce_engine__fuel_leak arguments stay unchanged so the row
+					;   can come back. Was the three lines below.
+					;{if rand (* %pierce_engine__fuel_leak 0.7)
+					;	{call "fuel_leak"}
+					;}
 					{if rand (* %pierce_engine__engine_brake 0.3)
 						{if work "engine"
 							{components "engine" destroy}
@@ -960,6 +967,7 @@
 								{delay 2{crew_emit}}
 								{delay 4{crew_emit}}
 								{delay 6{crew_emit}}
+								{delay 7 {call "mp_destroy"}}	; 2026-12-04 owner: "Launch a couple of negatively biased fable agents to see if there are any errors in our systems from a high level." (review fixes A4): the knock-out ends as a wreck, as safety_fire.inc robz_fire_ko. Was: tag destroyed only, no mp_destroy
 							}
 						}
 					}
@@ -1365,6 +1373,7 @@
 											{delay 2{crew_emit}}
 											{delay 4{crew_emit}}
 											{delay 6{crew_emit}}
+											{delay 7 {call "mp_destroy"}}	; 2026-12-04 owner: "Launch a couple of negatively biased fable agents to see if there are any errors in our systems from a high level." (review fixes A4): the knock-out ends as a wreck, as safety_fire.inc robz_fire_ko. Was: tag destroyed only, no mp_destroy
 										}
 									}
 								}
@@ -1449,6 +1458,7 @@
 											{delay 2{crew_emit}}
 											{delay 4{crew_emit}}
 											{delay 6{crew_emit}}
+											{delay 7 {call "mp_destroy"}}	; 2026-12-04 owner: "Launch a couple of negatively biased fable agents to see if there are any errors in our systems from a high level." (review fixes A4): the knock-out ends as a wreck, as safety_fire.inc robz_fire_ko. Was: tag destroyed only, no mp_destroy
 										}
 									}
 								}
@@ -1533,6 +1543,7 @@
 											{delay 2{crew_emit}}
 											{delay 4{crew_emit}}
 											{delay 6{crew_emit}}
+											{delay 7 {call "mp_destroy"}}	; 2026-12-04 owner: "Launch a couple of negatively biased fable agents to see if there are any errors in our systems from a high level." (review fixes A4): the knock-out ends as a wreck, as safety_fire.inc robz_fire_ko. Was: tag destroyed only, no mp_destroy
 										}
 									}
 								}
@@ -2172,6 +2183,15 @@
 		{impulse up 0.1 0.1 dir 0.2 0.1}
 	}
 	{on "cut_parts"
+		; 2026-12-04 owner: "Launch a couple of negatively biased fable agents to see if there are any errors in our systems from a high level." (review fixes A13):
+		;   the tank rule (light tank cut_parts): an ammunition detonation throws the turret (tear_turret_high or _low of
+		;   the turret block, which keeps its own alert robz_tear_turret_live). Tags from vehicle.inc ammunition_loads2.
+		;   Was: armoured cars never lost the turret.
+		{if tagged "ammo_overload"
+			{call "tear_turret_high"}
+			else tagged "ammo_normal_load"
+			{call "tear_turret_low"}
+		}
 		{if not tagged "energy_overload"
 			{add_view "smoke_black_big2a" "deathfx" "basis"}
 			{view start "deathfx"}
@@ -2457,6 +2477,7 @@
 						{delay 2{crew_emit}}
 						{delay 4{crew_emit}}
 						{delay 6{crew_emit}}
+						{delay 7 {call "mp_destroy"}}	; 2026-12-04 owner: "Launch a couple of negatively biased fable agents to see if there are any errors in our systems from a high level." (review fixes A4): the knock-out ends as a wreck, as safety_fire.inc robz_fire_ko. Was: tag destroyed only, no mp_destroy
 					}
 				}
 			}
@@ -2609,6 +2630,7 @@
 						{delay 2{crew_emit}}
 						{delay 4{crew_emit}}
 						{delay 6{crew_emit}}
+						{delay 7 {call "mp_destroy"}}	; 2026-12-04 owner: "Launch a couple of negatively biased fable agents to see if there are any errors in our systems from a high level." (review fixes A4): the knock-out ends as a wreck, as safety_fire.inc robz_fire_ko. Was: tag destroyed only, no mp_destroy
 					}
 				}
 			}
@@ -2782,7 +2804,12 @@
 	{on fire "charge"
 		{call "explosion"}
 	}
-	{on "explosion"
+	; 2026-12-04 owner: "Launch a couple of negatively biased fable agents to see if there are any errors in our systems from a high level." (review fixes A6):
+	;   overload: the Goliath blasts once, with its own charge (the three blastwaves below), then is deleted. Was
+	;   inherit: the vehicle explosion of vehicle.inc ran first (robz_he_stock: c4 20 r0 10 r1 25, train_die, c4 3) and
+	;   the light tank class blast c4 5, then this one: three blasts. Tag robz_nx_free alone would not stop that.
+	; ALERT robz_goliath_twice: explosion asked again before the delete took effect; nothing more happens.
+	{on "explosion" overload
 		{if not "exploded"
 			{set "exploded" 1}
 			{if terrain_fx "snow"
@@ -2798,6 +2825,8 @@
 			{blastwave c4 15 r0 15 r1 20 offset 0 0 20}
 			{blastwave c4 1.5 r0 25 r1 35 offset 0 0 20}
 			{delete}
+			else
+			{con "ROBZ-ALERT robz_goliath_twice: Goliath explosion asked again before the delete, nothing more happens, in tank.inc sdkfz303 tank explosion"}
 		}
 	}
 	("burn_by_engine" args 0.3)
@@ -4207,7 +4236,14 @@
 	("burn_by_engine" args 0.3)
 	("smoke_launcher_ger_hull")
 	{on "_explosion"
-		{blastwave c4 5 r0 4 r1 15}
+		; 2026-12-04 owner: "Launch a couple of negatively biased fable agents to see if there are any errors in our systems from a high level." (review fixes A7):
+		;   a def with generated load tags (nx_gen) gets only its load blast (vehicle.inc _explosion, robz_loadgate.inc),
+		;   as the class blasts of tank.inc. Was: this blast on top of the load blast for every Sturmtiger.
+		; ALERT robz_sturmtiger_no_gate: a Sturmtiger def without generated load tags died; the old blast runs.
+		{if not tagged "nx_gen"
+			{con "ROBZ-ALERT robz_sturmtiger_no_gate: Sturmtiger def without generated load tags, old blast c4 5 used, rerun build/loadgate/loadgate_gen.js, in tank.inc sturmtiger tank _explosion"}
+			{blastwave c4 5 r0 4 r1 15}
+		}
 	}
 	{on fire "gun"
 		{spawn "sturmtiger_fire" inv_normal}

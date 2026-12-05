@@ -412,8 +412,15 @@
 			{if not "turret_destroyed"
 				{if not "fuel_fire"
 					{if not "ammo_cooked"
-						{able select 1}
-						{able repaired 1}
+						; 2026-12-04 owner: "Launch a couple of negatively biased fable agents to see if there are any errors in our systems from a high level." (review fixes A1):
+						;   select and repair come back only on a live vehicle: not knocked out (tag destroyed), not exploded or
+						;   burnt out (able exploded). Was: both turned back on after 20 s also on a vehicle that died meanwhile.
+						{if not tagged "destroyed"
+							{if not able "exploded"
+								{able select 1}
+								{able repaired 1}
+							}
+						}
 					}
 				}
 			}

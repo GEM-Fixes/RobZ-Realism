@@ -1,4 +1,5 @@
 (include "/properties/robz/volumes.inc")
+(include "/properties/robz/armor.inc")	; 2026-12-04 owner: "Launch a couple of negatively biased fable agents to see if there are any errors in our systems from a high level." (review fixes B16): abm_mgun below calls accuracy_by_motion, defined in this file; marine.ext (base game) does not include it, as tank_unarmed.ext and armoredcar.ext do. Was: no include, the call had no define
 {game_entity
 	(include "/properties/marine.ext")
 	{armor {setting "body" {thickness 0}}}	; 2026-12-03 (owner: "get all the entities done"): marine.ext armor_medium put a 55 mm class area on every body* volume and hid the own plates; area 0 so the own values below count; was no line (55 read)
@@ -114,4 +115,5 @@
 			{TurnTime		45} ; время на разворот на 360 градусов при макс. скорости разворота, seconds
 		}
 	}
+	{tag "robz_ckv robz_pm_lcvp robz_prk_0"}	; LOADGATE 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general.": no load gate tag (tag pass boat, unchanged); cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 0 kg only (tag pass). build/loadgate/loadgate_gen.js, regenerated, do not edit
 }

@@ -170,8 +170,23 @@
 			;			{if volume "body"
 			; 2026-12-04 owner: "Make the bikes not explode when touching eachother, or way too easily in general"
 			; a blast explodes the bike only from energy 3 up (the car figure, car.inc); weaker blasts break the part only. was: any blast
+			; 2026-12-04 owner: "Launch a couple of negatively biased fable agents to see if there are any errors in our systems from a high level." (review fixes A2):
+			;   through the explosion gate first (vehicle.inc robz_nx_check), as car.inc blast_body. A bike that may not
+			;   explode (no nx_ok) is wrecked quietly (destroy_energy_overload). Was: {call "explosion"} for every bike.
+			; ALERT robz_moto_blast_ko_failed: the quiet wreck ran but the bike is not tagged destroyed. Should never run.
 			{if min_energy 3
-				{call "explosion"}
+				("robz_nx_check")
+				{if tagged "nx_ok"
+					{call "explosion"}
+					else able "exploded"
+					else tagged "destroyed"
+					else
+					{tags add "energy_overload"}
+					{call "destroy_energy_overload"}
+					{if not tagged "destroyed"
+						{con "ROBZ-ALERT robz_moto_blast_ko_failed: the quiet blast wreck ran but the bike is not tagged destroyed, in moto.inc break_armor"}
+					}
+				}
 			}
 		;			}
 		}

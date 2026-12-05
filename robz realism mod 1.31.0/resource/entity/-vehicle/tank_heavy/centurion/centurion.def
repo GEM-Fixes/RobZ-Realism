@@ -79,9 +79,10 @@
 
 	{extender "inventory"
 		{box
-			{item "ammo bullet76 ap" 43}
-			{item "ammo bullet76 fg" 27}
-			{item "ammo bullet76 apcr" 5}
+			; 2026-12-04 owner: "Launch a couple of negatively biased fable agents to see if there are any errors in our systems from a high level." (review fixes B18): the 17-pdr rounds (gun 76mm_mk4, filling bullet76 eng): files bullet76.eng.ap / fg / apds; the 17-pdr sub-calibre round was APDS. Was a request that matched no file exactly
+			{item "ammo bullet76 eng ap" 43}	; was {item ammo bullet76 ap 43}
+			{item "ammo bullet76 eng fg" 27}	; was {item ammo bullet76 fg 27}
+			{item "ammo bullet76 eng apds" 5}	; was {item ammo bullet76 apcr 5}
 			{item "browning" filled {user "mgun"}}
 			{item "ammo hmgun" 650}
 			{item "ammo mgun" 2500}
@@ -91,7 +92,7 @@
 		("restore_ik_time")
 		{place "gun"
 			{RestoreIKAfterAim}
-			{weapon "76mm_mk4" filling "ammo bullet76 ap" 1}	
+			{weapon "76mm_mk4" filling "ammo bullet76 eng ap" 1}	; was {weapon 76mm_mk4 filling ammo bullet76 ap 1}
 			("abm_high")
 		}
 
@@ -154,5 +155,5 @@
 		{speed 0.03}
 		{terminator}
 	}
-	{tag "robz_nxt_68 robz_nxr_18 robz_ckv robz_pm_centurion robz_prk_180 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet76_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 16.77 kg (count 306.89, other 21), explodes over 2.52 kg = count 67.03 (bucket 68), 18.3 counts per kg (bucket 18); was the gate heavy_tank over 54; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 184.5 kg, events s8 d1 + small arms, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	{tag "robz_nxt_47 robz_nxr_15 robz_ckv robz_pm_centurion robz_prk_180 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet76_eng_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 12.96 kg (count 184.85, other 21), explodes over 2 kg = count 49.53 (bucket 47), 14.26 counts per kg (bucket 15); was the gate heavy_tank over 54; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 184.5 kg, events s8 d1 + small arms, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
 }

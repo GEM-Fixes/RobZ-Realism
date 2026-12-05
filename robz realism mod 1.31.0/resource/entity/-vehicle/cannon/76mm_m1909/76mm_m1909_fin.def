@@ -121,4 +121,5 @@
 
 	{Texmod "camo1"}
 	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: shells 76 mm)
+	{tag "robz_nxt_82 robz_nxr_10"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 62.1 kg (count 567, other 0), explodes over 9.32 kg = count 85.05 (bucket 82), 9.13 counts per kg (bucket 10); was the gate robz_he_load over 37.5. build/loadgate/loadgate_gen.js, regenerated, do not edit
 }

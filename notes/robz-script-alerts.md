@@ -153,7 +153,7 @@ Paths are under `set/interaction_entity/`. Cost: what the alert adds to the norm
 | robz_pool_half_unknown                 | tank/safeties/safety_pool.inc robz_pool_direct and {on blast_hit}, final `else` of the side test | a direct HE hit or a blast without a side | no wear for that hit; a bullet always carries its side and a blast its position, so it should never run | nothing on the normal path (file comment) | not given (record) |
 | robz_pool_ko_twice                     | tank/safeties/safety_pool.inc {on "robz_pool_ko"} | a pool reached step 10 on a unit already destroyed | another knock-out came first; no second knock-out | one tag test per knock-out (file comment) | not given (record) |
 | robz_blast_counter_retired_call        | tank.inc {on "delay_tag"} (stub) | delay_tag called; only the retired counter did that | a retired file is back in use or a new caller came in | nothing unless called (file comment) | not given (record) |
-| robz_pierce_ko_twice                   | tank/safeties/combat_capable_check.inc cumulative_damage_knockout | pierce KO on a unit already destroyed | the wear pool or another knock-out came first; still runs as before, alert only | not given (record) | not given (record) |
+| robz_pierce_ko_twice                   | tank/safeties/combat_capable_check.inc cumulative_damage_knockout | pierce KO on a unit already destroyed | the wear pool or another knock-out came first; the body is skipped and only mp_destroy runs (2026-12-04 review fixes A4; was: ran again, alert only) | not given (record) | not given (record) |
 | robz_module_volume_unknown             | tank/safeties/safety_modules.inc robz_modules_front / _rear (W3, BALANCE 0zzf) | a wear event without a part tag | not given (record) | not given (record) | not given (record) |
 | robz_module_destroyed_repaired         | tank.inc {on repair}, permanence test :1654-1660, define robz_module_repaired_alert :1650 (W3, BALANCE 0zzf) | a part destroyed by the wear rules is being repaired | not given (record); game test 1 expects no such line | not given (record) | not given (record) |
 | robz_hew_lodged_no_half                | tank.inc damage_process_bullet_hit, spall roll, lodged branch :1197-1213 (W4, BALANCE 0zzf) | a lodged burst with no face tag | not given (record) | not given (record) | not given (record) |
@@ -638,3 +638,26 @@ hand-written. Nothing has run in the game [T]; none of these should print in a n
 | robz_fire_explode_zero_load    | tank/safeties/safety_fire.inc,            | changed text: ammunition fire with |
 |                                | robz_fire_ammo                            | no propellant aboard (was: no      |
 |                                |                                           | rounds); no explosion, burns out   |
+
+## Review fixes, wave 23 (main mod, set/interaction_entity, 2026-12-04)
+
+Owner 2026-12-04: "Launch a couple of negatively biased fable agents to see if there are any errors in our systems
+from a high level." Three hostile reviews; the faults that held were fixed (BALANCE.md 0zzzv, open items N-179).
+Nothing has run in the game [T]; none of these should print in a normal match.
+
+| alert                          | where                                     | means                              |
+|--------------------------------|-------------------------------------------|------------------------------------|
+| robz_car_blast_ko_failed       | car.inc, {on "blast_body"}, the quiet     | the gate was shut, the quiet blast |
+|                                | wreck branch (review fixes A2)            | wreck ran, but the car is still    |
+|                                |                                           | not tagged destroyed               |
+| robz_moto_blast_ko_failed      | moto.inc, break_armor blast row           | the same for a motorcycle          |
+|                                | (min_energy 3, review fixes A2)           |                                    |
+| robz_goliath_twice             | tank.inc, sdkfz303 {on "explosion"        | the Goliath explosion was asked    |
+|                                | overload} (review fixes A6)               | again before the delete; nothing   |
+|                                |                                           | more happens (was: up to 3 blasts) |
+| robz_sturmtiger_no_gate        | tank.inc, sturmtiger _explosion           | the def has no generated load tags |
+|                                | (review fixes A7)                         | (nx_gen); the old c4 5 blast runs; |
+|                                |                                           | rerun build/loadgate/loadgate_gen  |
+| robz_pierce_ko_twice (changed) | tank/safeties/combat_capable_check.inc,   | pierce knock-out on a vehicle      |
+|                                | cumulative_damage_knockout (review fixes  | already knocked out: body skipped, |
+|                                | A4)                                       | mp_destroy only (was: ran again)   |

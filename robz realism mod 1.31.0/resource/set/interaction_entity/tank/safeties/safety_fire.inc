@@ -281,12 +281,16 @@
 ;   The old line does not set fr_ammo and does not knock out by robz_fire_ko (as before W7) [I]. The electrical
 ;   roll and the step-8 check of the new rule still run (robz_fire_pierce_elec).
 ; ALERT robz_fire_small_row_mismatch (2026-11-30): a row with fire_old_ammo 1 ran for a round with none of the
-;   stuff tags ptr, 20mm, shell_small_apcr: the argument sits on the wrong row of a class file. The old line still
+;   stuff tags ptr, 20mm, shell_small_apcr, bullet (bullet added 2026-12-04, review fixes A5): the argument sits on the wrong row of a class file. The old line still
 ;   runs. Costs up to three stuff tests per small-round pierce.
 (define "robz_fire_small_check"
 	{if stuff "ptr"
 		else stuff "20mm"
 		else stuff "shell_small_apcr"
+		; 2026-12-04 owner: "Launch a couple of negatively biased fable agents to see if there are any errors in our systems from a high level." (review fixes A5): the bullet rows of tank/tank_armoredcar.inc (sac_pis, sac_rb, sac_rap,
+		;   sac_rinc, sac_hmg, sac_hinc) pass fire_old_ammo 1 on purpose; a rifle or MG round is accepted here. Was: they
+		;   raised robz_fire_small_row_mismatch on every pierce. Behaviour unchanged (the old line ran before too).
+		else stuff "bullet"
 		else
 		{con "ROBZ-ALERT robz_fire_small_row_mismatch: a pierce row with fire_old_ammo 1 ran for a round that is not ptr, 20mm or shell_small_apcr, old ammunition line used, in safety_fire.inc robz_fire_small_check"}
 	}

@@ -75,9 +75,10 @@
 
 	{extender "inventory"
 		{box
-			{item "ammo bullet76 ap" 43}
-			{item "ammo bullet76 fg" 27}
-			{item "ammo bullet76 apcr" 10}
+			; 2026-12-04 owner: "Launch a couple of negatively biased fable agents to see if there are any errors in our systems from a high level." (review fixes B18): the 17-pdr rounds (gun 76mm_mk4, filling bullet76 eng): files bullet76.eng.ap / fg / apds; the 17-pdr sub-calibre round was APDS. Was a request that matched no file exactly
+			{item "ammo bullet76 eng ap" 43}	; was {item ammo bullet76 ap 43}
+			{item "ammo bullet76 eng fg" 27}	; was {item ammo bullet76 fg 27}
+			{item "ammo bullet76 eng apds" 10}	; was {item ammo bullet76 apcr 10}
 			{item "ammo mgun" 3150}
 		}
 	}
@@ -85,7 +86,7 @@
 		("restore_ik_time")
 		{place "gun"
 			{RestoreIKAfterAim}
-			{weapon "76mm_mk4" filling "ammo bullet76 ap" 1}	
+			{weapon "76mm_mk4" filling "ammo bullet76 eng ap" 1}	; was {weapon 76mm_mk4 filling ammo bullet76 ap 1}
 			("abm_medium")
 		}
 
@@ -133,5 +134,6 @@
 		{speed {Normal 17.7} {Fast 17.7}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 10} {Slow 16}}
 	}
 
+	{tag "robz_nxt_47 robz_nxr_15 robz_ckv robz_pm_black_prince robz_prk_180 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet76_eng_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 12.96 kg (count 189.85, other 21), explodes over 2 kg = count 50.3 (bucket 47), 14.65 counts per kg (bucket 15); was the gate heavy_tank over 54; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 196.8 kg, events s8 d1 + small arms, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
 }
 

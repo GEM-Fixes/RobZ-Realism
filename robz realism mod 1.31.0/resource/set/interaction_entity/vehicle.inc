@@ -963,7 +963,8 @@
 	;   grenades of the passengers or in kit boxes, 20-25 mm rounds, flame fuel (flame vehicles burn, no blast).
 	;   Passes by tag alone: robz_nx_free (boats, aircraft; set on spawn at the end of this file), robz_ammo_box
 	;     (ammunition crates: cannon.inc ammo_box on spawn, or the def tag of a crate entity), flag train, def tag
-	;     robz_he_stock (ammunition, supply and engineer trucks, artillery ammunition carriers).
+	;     robz_he_stock (ammunition and supply trucks, artillery ammunition carriers; engineer trucks were taken off,
+;     job noexplode2; comment fixed 2026-12-04, review fixes A15).
 	;     owner: "Ammo trucks and crates can explode too, assume always full for now, fairly large explosions": assumed always full for now;
 	;     a live load test for these would go in this define later (their resupply stock is not visible to scripts).
 	;   Passes by class flag and live load (explosive_amount over 0.15 x the class reference 250 / 300 / 360, the
@@ -989,12 +990,18 @@
 		{con "ROBZ-ALERT robz_nx_base_tag_missing: a def without generated load tags passed an old class line, explodes by the class rule, rerun build/loadgate/loadgate_gen.js, in vehicle.inc robz_nx_check"}
 	)
 	(define "robz_nx_check"
+		; 2026-12-04 owner: "Launch a couple of negatively biased fable agents to see if there are any errors in our systems from a high level." (review fixes A8):
+		;   while nx_ok is not set, the generated gate runs again at every check, with the load aboard now: nx_gen, nx_cap
+		;   and the step tags of an earlier check are cleared first, so a vehicle that was under its threshold at an early
+		;   check (fire, cook-off roll) and over it at the explosion is judged and stepped at the explosion. Was: the gate
+		;   ran only once (nx_gen kept), the first answer stayed.
 		{if not tagged "nx_ok"
+			{tags remove "nx_gen"}
+			{tags remove "nx_cap"}
+			("robz_nx_step_clear")
+			("robz_nx_gate_gen")
 			{if not tagged "nx_gen"
-				("robz_nx_gate_gen")
-				{if not tagged "nx_gen"
-					("robz_nx_drift_check")
-				}
+				("robz_nx_drift_check")
 			}
 		}
 		{if tagged "nx_ok"
@@ -1023,7 +1030,24 @@
 			{if tagged "nx_ok"
 				{con "ROBZ-ALERT robz_nx_burnout_on_ok: burn-out asked for a vehicle that passed the explosion gate, burns out anyway, in vehicle.inc vehicle robz_nx_burnout"}
 			}
-			{call "_burn"}
+			; 2026-12-04 owner: "Launch a couple of negatively biased fable agents to see if there are any errors in our systems from a high level." (review fixes A11):
+			;   a vehicle that burnt before (tag burned) gets its flame started here: _burn does nothing a second time.
+			;   Was: {call "_burn"} only, so such a burn-out had no fire.
+			{if tagged "burned"
+				{add_view "smoke_black" "burn_fire" "FXfire1"}
+				{view start "burn_fire"}
+				{burn time 12}
+				{play_sound "flame" 1}
+				{set "burn_fire" 1}
+				{delay 12
+					{view stop "burn_fire"}
+					{stop_sound "flame"}
+					{set "burn_fire" 0}
+					{call "check_burn_emit"}
+				}
+				else
+				{call "_burn"}
+			}
 			{able "exploded" 1}
 			{tags remove "ammo_overload"}
 			{tags remove "ammo_normal_load"}
@@ -1163,9 +1187,10 @@
 		{kick_entity_manager}
 		{call "explosion_sound"}
 		; 2026-12-04 owner: "Ammo trucks and crates can explode too, assume always full for now, fairly large explosions" (job noexplode):
-		;   ammunition, supply and engineer trucks (def tag robz_he_stock): the big blast of car.inc katusha and
+		;   ammunition and supply trucks (def tag robz_he_stock): the big blast of car.inc katusha and
 		;   cannon.inc nebelwerfer __explosion, blastwave c4 20 r0 10 r1 25 and the FX train_die; ammunition crates (tag
-		;   robz_ammo_box): the heavy tank cook-off, blastwave c4 15 r0 2.5 r1 10 plus c4 2 r0 20 r1 30 and tank_die.
+		;   robz_ammo_box): 5.5 rounds of 75 mm HE, c4 22.1 r0 0.5 r1 0.5 plus c4 6.6 r0 3 r1 12 and tank_die (job
+		;   noexplode2, below). Comment fixed 2026-12-04 (review fixes A15): it named engineer trucks and the old crate blast.
 		;   For comparison a medium tank cook-off is c4 10 r0 2.5 r1 10 plus c4 2 r0 10 r1 15 (normal load). Values [E].
 		;   Not on a crush (flag crush). Was: trucks only the vehicle blast c4 3 r0 3 r1 8, crates no blast at all.
 		{if not "crush"
@@ -1301,7 +1326,14 @@
 					{stop_sound "flame"}
 					{set "burn_fire" 0}
 					{call "check_burn_emit"}
-					{if rand 0.5
+					; 2026-12-04 owner: "Launch a couple of negatively biased fable agents to see if there are any errors in our systems from a high level." (review fixes A10):
+					;   ammunition trucks (robz_he_stock) and crates (robz_ammo_box) always explode at the end of the fire (owner rule:
+					;   they always explode when shot or burnt). Was: rand 0.5 for them too.
+					{if tagged "robz_he_stock"
+						{call "explosion"}
+						else tagged "robz_ammo_box"
+						{call "explosion"}
+						else rand 0.5
 						{call "explosion"}
 						else
 						{able "burning" 0}

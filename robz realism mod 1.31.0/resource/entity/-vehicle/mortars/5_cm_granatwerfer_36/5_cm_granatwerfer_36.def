@@ -78,4 +78,5 @@
 		; given the figure every other RobZ mortar tube reads (class gun area 5, unsourced, barrels kept 86.2); model not renamed (wreck copies in x)
 	}
 	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: rockets r:mortar50)
+	{tag "robz_nxt_never"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 0.6 kg, mortar: never explodes, quiet wreck (owner, standing: "small guns and mortars neither explode nor burn out"); was the gate robz_he_load over 37.5. build/loadgate/loadgate_gen.js, regenerated, do not edit
 }

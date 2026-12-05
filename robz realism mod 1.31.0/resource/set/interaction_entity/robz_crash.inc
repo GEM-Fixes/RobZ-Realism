@@ -102,7 +102,11 @@
 						{if not tagged "engine_brake"
 							{if "engine_on"
 								{if not "wheel_teared"
-									{chassis_work 1}
+									; 2026-12-04 owner: "Launch a couple of negatively biased fable agents to see if there are any errors in our systems from a high level." (review fixes A9): the engine must work too; flag engine_on is not cleared when the
+									;   engine dies, so a dead engine was restarted. Was: {chassis_work 1} without the engine test.
+									{if work "engine"
+										{chassis_work 1}
+									}
 								}
 							}
 						}

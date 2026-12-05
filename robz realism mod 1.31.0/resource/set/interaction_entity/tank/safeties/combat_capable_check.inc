@@ -1,30 +1,36 @@
 ; 2026-11-29 W2 (owner: "31.4 drop"; O4 knocked out = crew bails as today and the vehicle is dead): mp_destroy
 ;   after the last crew_emit. Was: tag-only knock-out, the hull stayed a live target.
 ; ALERT robz_pierce_ko_twice (2026-11-29): the pierce knock-out ran on a vehicle already tagged destroyed - the
-;   wear pool or another knock-out came first. It still runs as before; the alert only says so.
+;   wear pool or another knock-out came first. The body is skipped and only mp_destroy runs (review fixes A4).
+; 2026-12-04 owner: "Launch a couple of negatively biased fable agents to see if there are any errors in our systems from a high level." (review fixes A4):
+;   the body runs only on a vehicle not yet knocked out. On one already knocked out only mp_destroy runs: a no-op
+;   when it ran already (its body_destroyed guard), else it makes the wreck of a tag-only knock-out (turret_destroyed,
+;   fuel_fire_2 of tank/general_scripts_defines.inc). Was: the body ran again (second report, crew emit, mp_destroy).
 {on "cumulative_damage_knockout"
 	{if tagged "destroyed"
-		{con "ROBZ-ALERT robz_pierce_ko_twice: the pierce knock-out ran on a vehicle already knocked out, in combat_capable_check.inc cumulative_damage_knockout"}
-	}
-	{damage_report "penetration" "<c(FF1F00)>Knocked Out From Total Damage<c(FFFFFF)>"}
-	{reset_manual_control}
-	{able select 0}
-	{able repaired 0}
-	{call "notify_break"}
-	{tags add "destroyed"}
-	{delay 3 1
-		{call "engine stop view"}
-		{crew_emit}
-		{delay 2
+		{con "ROBZ-ALERT robz_pierce_ko_twice: the pierce knock-out ran on a vehicle already knocked out, body skipped, mp_destroy only, in combat_capable_check.inc cumulative_damage_knockout"}
+		{call "mp_destroy"}
+		else
+		{damage_report "penetration" "<c(FF1F00)>Knocked Out From Total Damage<c(FFFFFF)>"}
+		{reset_manual_control}
+		{able select 0}
+		{able repaired 0}
+		{call "notify_break"}
+		{tags add "destroyed"}
+		{delay 3 1
+			{call "engine stop view"}
 			{crew_emit}
+			{delay 2
+				{crew_emit}
+			}
+			{delay 4
+				{crew_emit}
+			}
+			{delay 6
+				{crew_emit}
+			}
+			{delay 7 {call "mp_destroy"}}	; W2 O4: after the last crew_emit [T]
 		}
-		{delay 4
-			{crew_emit}
-		}
-		{delay 6
-			{crew_emit}
-		}
-		{delay 7 {call "mp_destroy"}}	; W2 O4: after the last crew_emit [T]
 	}
 }
 

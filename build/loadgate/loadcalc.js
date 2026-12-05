@@ -56,25 +56,45 @@ for (const k of allKeys) {
   if (parts.length > 1) add(parts.slice(0, -1).join(' '));
 }
 const TYPE_WORDS = /^(ammo|grenade|mine|pattern|weapon|shell)\s+/;
+// 2026-12-04 review fixes B18 (owner: "Launch a couple of negatively biased fable agents to see if there are any errors in
+//   our systems from a high level."): a request that starts with a type word ("ammo nebel") resolves only to files of that
+//   type (.ammo); the stem of another type no longer answers it. Was: "ammo nebel" -> reactive/nebel.weapon (count 0)
+//   through the stem "nebel", so the Stuka zu Fuss carried no rockets in the gate. Resolution facts per request name are
+//   kept in resolveInfo (stage exact / strip / prefix / words, candidate count) for the --plan and --check report.
+const TYPE_EXT = { ammo: '.ammo', shell: '.ammo', grenade: '.grenade', mine: '.mine', weapon: '.weapon', pattern: '.pattern' };
 const prefixHits = new Map();
+const resolveInfo = new Map();   // request name -> { stage, cands, hit }
 // local (mod) key wins; then the shortest path
 function stuffKey(name) {
   const n0 = lc(name).trim().replace(/\s+/g, ' ');
-  let list = stuffByName.get(n0) || stuffByName.get(n0.replace(TYPE_WORDS, ''));
+  const tw = (TYPE_WORDS.exec(n0) || [])[1], ext = tw ? TYPE_EXT[tw] : null, bare = n0.replace(TYPE_WORDS, '');
+  // with a type word: keep only keys of that file type (a key with no dot is its own name and always kept)
+  const typed = l => !l ? l : !ext ? l : (l.filter(k => k.toLowerCase().endsWith(ext) || !k.slice(k.lastIndexOf('/') + 1).includes('.')).length ? l.filter(k => k.toLowerCase().endsWith(ext) || !k.slice(k.lastIndexOf('/') + 1).includes('.')) : null);
+  let stage = 'exact', cands = 1;
+  let list = stuffByName.get(n0);
+  if (!list) { stage = 'strip'; list = typed(stuffByName.get(bare)); }
   if (!list) { // prefix: "ammo bullet75 us fg" -> bullet75.us.fg.art.ammo [I]; the shortest name that starts with the request
-    const p = n0.replace(TYPE_WORDS, '') + ' ';
-    const hit = [...stuffByName.keys()].filter(n => n.startsWith(p) || n.startsWith('ammo ' + p)).sort((a, b) => a.length - b.length)[0];
-    if (hit) { list = stuffByName.get(hit); prefixHits.set(n0, hit); }
+    stage = 'prefix';
+    const p = bare + ' ';
+    const all = [...stuffByName.keys()].filter(n => (n.startsWith(p) || n.startsWith('ammo ' + p)) && typed(stuffByName.get(n))).sort((a, b) => a.length - b.length);
+    const hit = all[0];
+    if (hit) { list = typed(stuffByName.get(hit)); prefixHits.set(n0, hit); cands = new Set(all.filter(n => n.length === hit.length).flatMap(n => typed(stuffByName.get(n)))).size; }
   }
   if (!list) { // word set: every requested word in the name ("bullet57 eng apcbc" -> bullet57.us-eng.eng.apcbc.ammo) [I]
-    const w = n0.replace(TYPE_WORDS, '').split(' ');
-    const hit = [...stuffByName.keys()].filter(n => { const s = new Set(n.split(' ')); return w.every(x => s.has(x)); }).sort((a, b) => a.length - b.length)[0];
-    if (hit) { list = stuffByName.get(hit); prefixHits.set(n0, 'words: ' + hit); }
+    stage = 'words';
+    const w = bare.split(' ');
+    const all = [...stuffByName.keys()].filter(n => { const s = new Set(n.split(' ')); return w.every(x => s.has(x)) && typed(stuffByName.get(n)); }).sort((a, b) => a.length - b.length);
+    const hit = all[0];
+    if (hit) { list = typed(stuffByName.get(hit)); prefixHits.set(n0, 'words: ' + hit); cands = new Set(all.flatMap(n => typed(stuffByName.get(n)))).size; }
   }
-  if (!list) return null;
+  if (!list) { resolveInfo.set(n0, { stage: 'unresolved', cands: 0, hit: null }); return null; }
   const loc = list.filter(k => src.local.has(k));
-  return (loc.length ? loc : list).slice().sort((a, b) => a.length - b.length)[0];
+  const hit = (loc.length ? loc : list).slice().sort((a, b) => a.length - b.length)[0];
+  resolveInfo.set(n0, { stage, cands, hit });
+  return hit;
 }
+// ambiguous: the prefix or word stage chose among more than one file (the shortest name won)
+const isAmbiguous = n => { const r = resolveInfo.get(lc(n).trim().replace(/\s+/g, ' ')); return !!r && r.cands > 1 && (r.stage === 'prefix' || r.stage === 'words'); };
 
 // ------------------------------------------------------------------ real explosive mass (kg) per item
 // Seed rows of tools/blastscale (filler kg with source tags V/G/GM/H/R/A/I); AP bursters from the table below.
@@ -242,7 +262,8 @@ for (const k of allKeys) {
   if (!k.startsWith('resource/set/multiplayer/units/')) continue;
   const b = src.get(k); if (!b) continue;
   const t = b.toString('latin1').replace(/;[^\n]*/g, '');
-  let m; const re = /\b(?:name|vehicle\d*|unit\d*|gun\d*|cannon\d*|entity\d*)\(([A-Za-z0-9_\-]+)\)/g;
+  // 2026-12-04 review fixes B17: also the short lines v1(...) / v2(...) of the unit lists. Was: not read.
+  let m; const re = /\b(?:name|vehicle\d*|unit\d*|gun\d*|cannon\d*|entity\d*|v\d+)\(([A-Za-z0-9_\-]+)\)/g;
   while ((m = re.exec(t))) fielded.add(lc(m[1]));
 }
 
@@ -342,9 +363,11 @@ for (const k of defKeys) {
   let L = 0, kgTot = 0, kgUnknown = 0, rounds = 0;
   // 2026-12-04 job cookoff build 1: every inventory line with its mass, small arms and kit included (min_mass rows)
   const all = []; let unresolvedN = 0;
+  const unresolvedItems = [], ambiguousItems = [];   // 2026-12-04 review fixes B18: names per def for --plan / --check
   for (const it of d.items) {
     const sk = stuffKey(it.name);
-    if (!sk) { unresolved.set(it.name, (unresolved.get(it.name) || 0) + 1); unresolvedN += it.count; continue; }
+    if (!sk) { unresolved.set(it.name, (unresolved.get(it.name) || 0) + 1); unresolvedN += it.count; unresolvedItems.push(it.name); continue; }
+    if (isAmbiguous(it.name)) ambiguousItems.push(it.name + ' -> ' + sk.slice(STUFF.length));
     const c = charge(sk); c.carried++;
     let fm = 0;
     if (it.fill) { const fk = stuffKey(it.fill), fc = fk && charge(fk); if (fc && fc.mass > 0) fm = fc.mass * it.fillCount; }
@@ -380,6 +403,7 @@ for (const k of defKeys) {
     c_threshold_kg: r2(thrKg), c_threshold_count: thrCount, c_explodes: kgTot > thrKg, c_full_step: step,
     c_full_blast: kgTot > FLOOR_KG ? blastStep(kgTot * 0.65) : 'none', fillings: d.fillings, errs: d.errs,
     mass: d.mass, all, unresolved_n: unresolvedN,   // 2026-12-04 job cookoff build 1
+    unresolved_items: unresolvedItems, ambiguous_items: ambiguousItems,   // 2026-12-04 review fixes B18
   });
 }
 

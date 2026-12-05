@@ -1476,7 +1476,9 @@
 	}
 	{on "jam_modifiers_menu"
 		{if "ingame_jam_modifiers" {if tagged "jamca" {if tagged "js" {if rand 0.7 {tags remove "js"}{tags remove "winterjam"}{delay 0.2{damage_report "body" "<c(00ff18)>."}}}}}} ;decrease jam
-		{if "ingame_jam_modifiers" {if tagged "jamre" {if tagged "js" {if rand 0.0055 {tags add "js"}{delay 0.2{damage_report "body" "<c(ff0000)>."}}}}}} ;increase jam
+		; 2026-12-04 owner: "Launch a couple of negatively biased fable agents to see if there are any errors in our systems from a high level." (review fixes A12b): the increase adds js only when it is not set yet. Was {if tagged "js"},
+		;   which added a tag already present, so a damaged gun never jammed more.
+		{if "ingame_jam_modifiers" {if tagged "jamre" {if not tagged "js" {if rand 0.0055 {tags add "js"}{delay 0.2{damage_report "body" "<c(ff0000)>."}}}}}} ;increase jam
 	}
 	;;;;;;;;;;;;;;;;;;;;; ;;;;;;;;;;;;;;;;;;;;; ;;;;;;;;;;;;;;;;;;;;; ;;;;;;;;;;;;;;;;;;; ;;;;;;;;;;;;;;;;
 	;;;;;;;;;;;;;;;;;;;;; ;;;;;;;;;;;;;;;;;;;;; ;;;;;;;;;;;;;;;;;;;;; ;;;;;;;;;;;;;;;;;;; ;;;;;;;;;;;;;;;;
@@ -1516,6 +1518,10 @@
 
 
 	{on "link_weapon"
+		; 2026-12-04 owner: "Launch a couple of negatively biased fable agents to see if there are any errors in our systems from a high level." (review fixes A12c): ptrw is cleared on every weapon link and set again only
+		;   for an anti-tank rifle below; no other branch removed it, so a soldier who once held one never threw a spent case.
+		;   Was: none.
+		{tags remove "ptrw"}
 
 		{if stuff "pistol" ;pistol
 			{tags add "pistolw"} ;;;;;;;;;;;JAMMABLE;;;;;;;;;;;
@@ -1913,6 +1919,11 @@
 		{talk "jubilation"} ;soldier "get ready for medals!"
 		{if not dead {if able "select" {if not senseless
 			{damage_report "body" "<c(00ff00)>jam fixed"}
+			; 2026-12-04 owner: "Launch a couple of negatively biased fable agents to see if there are any errors in our systems from a high level." (review fixes A12a): the pending clear of this jam is cancelled and the
+			;   old modifier is used up here, then the new roll stands until the next jam. Was: no cancel, the clear came later.
+			{kill_delay "robz_jam_mod_clear"}
+			{tags remove "jamca"}
+			{tags remove "jamre"}
 			{if "ingame_jam_modifiers"
 				{if rand 0.1
 					{damage_report "body" "<c(00ff00)>gun fixed: less jam"}{tags add "jamca"} ;jamca as in cautious
@@ -2193,7 +2204,11 @@
 							{delay 0.8 {if able "select" {if rand 0.5 {start_sound "gui/misc_gui_select"}}}} ;the soldier repeats pulling the trigger, thinking he/she may have a fatigued finger, giving as much force the next time.
 							{delay 1.4 {if able "select" {if rand 0.5 {start_sound "gui/misc_gui_select"}}}}
 							; jamweapon-20261128: "jammed" is shown at once in jam_start now (it was here, 1.6 s late)
-							{delay 1.6 {delay 5 1 {if tagged "jamca" {if rand 0.1 {damage_report "body" "<c(9e8af6)>it still jammed!?"}} {tags remove "jamca"}}{if tagged "jamre" {if rand 0.1 {damage_report "body" "<c(9e8af6)>jammed again huh"}} {tags remove "jamre"}}}}
+							; 2026-12-04 owner: "Launch a couple of negatively biased fable agents to see if there are any errors in our systems from a high level." (review fixes A12a):
+							;   the clear of the jam modifiers is one named delay (robz_jam_mod_clear, same 6.6 s +- 1 s); jam_fix cancels
+							;   it, so a modifier rolled by the fix of this jam is no longer removed by the clear of this same jam. Was:
+							;   {delay 1.6 {delay 5 1 ...}} unnamed, which removed the new jamca or jamre of a fix made within 6.6 s.
+							{delay 6.6 1 "robz_jam_mod_clear" {if tagged "jamca" {if rand 0.1 {damage_report "body" "<c(9e8af6)>it still jammed!?"}} {tags remove "jamca"}}{if tagged "jamre" {if rand 0.1 {damage_report "body" "<c(9e8af6)>jammed again huh"}} {tags remove "jamre"}}}
 							{delay 2.0 {talk "injuring"}} ;Jimmies have been rustled.
 							{delay 2.1 {if able "select" {if rand 0.8 {start_sound "gui/misc_gui_select"}}}}
 							{delay 2.2 {if able "select" {if rand 0.7 {start_sound "gui/misc_gui_select"}}}}

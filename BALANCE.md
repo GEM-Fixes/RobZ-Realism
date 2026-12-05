@@ -15,6 +15,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 
 ## Topics (newest first)
 
+0zzzv. Review fixes: knock-outs end in a wreck, blast gate for cars, real filler of rockets, diesel engines (2026-12-04)
 0zzzu. Slow cook-off of burning vehicles; propellant drives the ammunition fire chance (2026-12-04)
 0zzzt. Vehicle load gate: each vehicle explodes and blasts by its own base load (2026-12-04)
 0zzzs. Ammunition load: AP and HEAT on the HE scale (2026-12-04)
@@ -107,6 +108,62 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzv. Review fixes: knock-outs end in a wreck, blast gate for cars, real filler of rockets, diesel engines
+
+Owner 2026-12-04: "Launch a couple of negatively biased fable agents to see if there are any errors in our systems from a high level."
+Three hostile reviews of the mod; each claimed fault was read in the files first and fixed only if it held.
+Standing rules kept (no engine change, tags only, shell blasts unchanged). Nothing in this topic has run in the
+game [T]. Records: E:\arsenal-tmp\wave23\review\fix.records.md. Open: notes/robz-open-items.md N-179.
+
+### Scripts (set/interaction_entity)
+
+| fix | file                                  | was                                        | now                                        |
+|-----|---------------------------------------|--------------------------------------------|--------------------------------------------|
+| A1  | tank/general_scripts_defines.inc      | crew bail timer re-enabled on a dead tank  | only while not destroyed and not exploded  |
+| A2  | car.inc blast_body, moto.inc          | a blast death called the class explosion   | gate open: explosion; shut: quiet wreck    |
+|     | break_armor                           | even with the load gate shut               | (destroy_energy_overload)                  |
+| A3  | tank.inc                              | hull fuel leak roll still ran (could fire) | roll off ("fuel tanks start no fire")      |
+| A4  | tank.inc (8 knock-outs),              | crew bailed, the hull stayed a live target | mp_destroy 1 s after the last crew_emit;   |
+|     | tank/safeties/combat_capable_check.inc| pierce knock-out could run twice           | a second one only calls mp_destroy         |
+| A5  | tank/safeties/safety_fire.inc         | bullets reached the small-load fire roll   | bullets skipped (behaviour unchanged)      |
+| A6  | tank.inc sdkfz303 (Goliath)           | up to 3 blasts (class layers inherited)    | one blast (overload)                       |
+| A7  | tank.inc sturmtiger                   | old c4 5 blast on top of the load gate     | old blast only without generated tags      |
+| A8  | vehicle.inc robz_nx_check             | gate rows read once; stale nx_ok missing   | step tags cleared and the gate rows rerun  |
+| A9  | robz_crash.inc                        | crash wreck set chassis_work 1 always      | only with a working engine                 |
+| A10 | vehicle.inc _burn                     | ammo truck or crate fire: 0.5 to explode   | ammo trucks and crates always explode      |
+| A11 | vehicle.inc robz_nx_burnout           | a burned vehicle called _burn (refused)    | starts the flame itself                    |
+| A12 | human.inc                             | jam modifier kept after a fix; increase    | named clear delay, jam_fix clears it; no   |
+|     |                                       | while js; ptrw left after a weapon change  | increase while js; ptrw cleared            |
+| A13 | tank.inc armored_car cut_parts        | turret toss on any death                   | only on ammo_overload / ammo_normal_load   |
+| A14 | crate8_inf.def                        | para crate without a pass tag              | robz_ammo_box (grenades, rockets, bombs)   |
+| A15 | vehicle.inc                           | old comments (engineer trucks, old crate)  | current figures (c4 22.1 / 6.6)            |
+
+### Data and generator
+
+- B16 lcvp.def includes properties/robz/armor.inc (its accuracy_by_motion call had no define).
+- B17 build/loadgate/loadgate_gen.js reads all 674 local defs, fielded or not (was 565 fielded); 156 defs
+  rewritten, 474 tagged (84 robz_nxt_never).
+- B18 item names that matched no stuff file: np_sdkfz251_10 (37 mm), pz6e_hun and pz6e_hun_vet (88 mm),
+  centurion and black_prince (17-pdr, APDS), np_sdkfz251_1w (32 cm incendiary). The generator now lists
+  unresolved and ambiguous names; --check fails on a new unresolved name.
+- B19 filler kg of 22 rockets, bombs and launcher rounds (H historical, I inferred, E estimate), e.g. 28 cm
+  rocket 50 kg [H], Goliath 75 kg [H], 32 cm incendiary 1 kg [I], 8 cm Wurfgranate 0.64 kg [I]. Was: the HE
+  line estimate (0.23 kg for a Stuka zu Fuss load, 138 kg for the Goliath).
+- B20 rounds the engine counts as 0 (smoke, WP, tiny bursters) are left out of B.
+- B21 blitz3_6eng_ger2.def: stray close paren in Locomotion removed.
+- B22 {tag "ff_diesel"} on 91 diesel defs (T-34, KV, IS, SU, M4A2, M10, Achilles, Valentine, Bishop, Archer,
+  Matilda II, Japanese tanks, M11/39, Semovente 90/53 and 75/18 [I], Sd.Kfz. 234): engine fire chance 0.4 x
+  petrol (safety_fire.inc).
+
+### Answers changed (full load)
+
+- Now explode: np_sdkfz251_1w (btr and car), sdkfz251_1_stuka, nebelwerfer42, swg41, np_sdkfz251_10, gmc_fuel
+  (60 calliope rockets), 44m_buzoganyveto, np_m5cannon_43.
+- Now burn out: np_t48_en, np_t48_us, l335c, turan1_44.
+- 7 of these 13 had no tags before (class gate). sub-mod robz shrapnel canister: 49 copies regenerated.
+- Alerts: robz_car_blast_ko_failed, robz_moto_blast_ko_failed, robz_goliath_twice, robz_sturmtiger_no_gate;
+  robz_pierce_ko_twice changed.
 
 ## 0zzzu. Slow cook-off of burning vehicles; propellant drives the ammunition fire chance
 
@@ -259,8 +316,8 @@ load: s1 56, s2 53, s3 96, s4 92, s5 29, s6 11, s7 5.
   robz_nx_load_over_base (notes/robz-script-alerts.md).
 - Open: the 0.65 share, 2 kg floor and blast height are estimates [E]. 2026-12-04 (cookoff build 1): box mines,
   charges and launcher rounds never open the gate (option removed); they feed the slow cook-off (0zzzu). The test
-  range entity.set copy has the include lines. Was: box mines and charges of gunless vehicles left out
-  (--box-explosives=count: 451 tagged, 71 changed); launcher rounds and box mines counted on vehicles with a gun.
+  range entity.set copy is in sync now (same include lines as the main mod, checked 2026-12-04, 0zzzv).
+  Was: box mines and charges of gunless vehicles left out (--box-explosives=count: 451 tagged, 71 changed); launcher rounds and box mines counted on vehicles with a gun.
 
 ## 0zzzs. Ammunition load: AP and HEAT on the HE scale
 
@@ -589,6 +646,10 @@ robz_nx_big_load_untagged can not fire for them (it runs only inside the tank bl
 |                                              |                               | blast, fire, smoke or torn parts  |
 | death above the gate (robz_he_load over 37.5)| explodes from its ammunition  | unchanged                         |
 | ammunition boxes                             | always explode                | unchanged                         |
+|                                              |                               | (0zzzv: ammunition trucks and     |
+|                                              |                               | crates always explode when shot   |
+|                                              |                               | or burnt; crushed they stay quiet |
+|                                              |                               | (0zzzc))                          |
 | vehicle fire (_burn) called on a gun         | the gun burns                 | refused, with an alert            |
 | fire bottle or flamethrower                  | 5 s fake fire on the hit part | unchanged; no vehicle fire, no    |
 |                                              |                               | burnt wreck; crew burns as        |

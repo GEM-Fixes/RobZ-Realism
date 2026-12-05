@@ -7280,6 +7280,40 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   (fast cook-off as before, pops from about 250 s on); Pz IV H after 75 of 86 rounds
                   fired (burn-out with propellant flashes); Sd.Kfz. 234/1 (20 mm pops only); take items
                   from a burning half-track (robz_ck_box_looted once); game.log free of ROBZ-ALERT lines.
+            N-179 RESULT 2026-12-04 review fixes, owner: "Launch a couple of negatively biased fable agents to see if
+                  there are any errors in our systems from a high level." Three hostile reviews; every claimed fault was
+                  read in the files first. BALANCE 0zzzv, alerts: notes/robz-script-alerts.md (review fixes). Nothing
+                  run in game.
+                  Held, fixed: A1 crew bail timer no longer re-enabled on a destroyed or exploded tank (gsd); A2 car and
+                  motorcycle blast deaths with the gate shut get the quiet wreck (car.inc blast_body, moto.inc
+                  break_armor); A3 tank hull fuel leak roll off again (tank.inc); A4 the 8 crew_emit knock-outs of
+                  tank.inc and the pierce knock-out end in mp_destroy, a second pierce knock-out skips its body; A5
+                  bullets never start the small-load fire (same behaviour, check made explicit); A6 Goliath one blast
+                  (overload, was up to 3); A7 Sturmtiger old blast only without generated tags; A8 robz_nx_check reruns
+                  the gate rows when nx_ok is missing; A9 crash keeps chassis_work only with a working engine; A10 _burn
+                  end: ammo trucks and crates always explode; A11 robz_nx_burnout on a burned vehicle starts the flame
+                  itself; A12 jam modifier cleared by a named delay and by jam_fix, no jam increase while js, ptrw
+                  cleared on link_weapon; A13 armoured car turret toss only on an ammunition load tag; A14 para
+                  crate8_inf tagged robz_ammo_box; A15 stale comments; B16 lcvp includes armor.inc; B17 generator reads
+                  all 674 local defs (was 565 fielded), 156 defs rewritten; B18 item names in 7 defs, generator lists
+                  unresolved and ambiguous names, --check fails on a new unresolved one; B19 filler kg table (22
+                  rockets, bombs, launcher rounds, Goliath 75 kg, s.W.G. 41 50 kg); B20 rounds the engine counts as 0
+                  left out of B; B21 blitz3_6eng_ger2 stray paren; B22 ff_diesel on 91 diesel defs. 14 sub-mod copies
+                  asked, gen_copies.js wrote all 49 (29 changed). Test range entity.set include lines match the main
+                  mod.
+                  Did not hold: A6 flag part (the block sets its own flag); claimed counts (A4 said 3 sites, 8 found; A5
+                  said 9 bullet rows, 6 found).
+                  Answers changed: now explode np_sdkfz251_1w (btr and car), sdkfz251_1_stuka, nebelwerfer42, swg41,
+                  np_sdkfz251_10, gmc_fuel (60 calliope rockets), 44m_buzoganyveto, np_m5cannon_43; now burn out
+                  np_t48_en, np_t48_us, l335c, turan1_44 (the last 7 were not tagged before).
+                  Open: 18 defs with an ambiguous item name (20 mm "zenite" read as .zenite.ap, mg_mauser as the belt)
+                  [I]; filler kg tags E and I; m7518 diesel [I]; m5a1_eng overrides mp_destroy with explosion;
+                  mp_destroy at 7 s may come while crew are still inside [T]; turret_destroyed and fuel_fire_2 (gsd) tag
+                  destroyed without mp_destroy; fuel_leak handlers left in place, now unreachable; 44m_buzoganyveto (B 6
+                  kg) explodes as a gun.
+                  Game tests: Goliath killed once and twice; Stuka zu Fuss hit (explodes); a car killed by HE (quiet
+                  wreck); T-34 engine hit (diesel fire rate); MG jam then fix; game.log free of the new ROBZ-ALERT
+                  lines.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

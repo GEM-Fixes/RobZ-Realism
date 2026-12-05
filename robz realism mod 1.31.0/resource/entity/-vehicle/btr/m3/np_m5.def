@@ -140,4 +140,5 @@
 	;   now runs no pierce rows at all (safety_open_inside.inc, block opened, on pierce overload), so no thickness is
 	;   needed to stop bullets. ot_floor 1 (new box of otfinal, written then with 27)
 	{volume "ot_floor" {able clear {bullet} {blast} {NoWoundDecal}} {tags "op_in"} {thickness 1}}
+	{tag "robz_ckv robz_pm_np_m5 robz_prk_0 robz_cksa robz_ckg_6 robz_cki_g_f1 robz_ckt_6 robz_cki_t_rpg40 robz_ckd_1 robz_ckk_12 robz_ckq_small"}	; LOADGATE 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general.": no load gate tag (no tag: B 0 kg, no class gate); cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 0 kg, events g6 t6 d1 + small arms, box 11.1 kg, mass small. build/loadgate/loadgate_gen.js, regenerated, do not edit
 }

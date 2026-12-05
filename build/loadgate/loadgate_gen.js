@@ -4,7 +4,7 @@
 // (job loadgate C, design (c) of the survey E:\arsenal-tmp\wave23\loadgate\survey.md).
 //
 // What it does
-//   For every fielded vehicle and gun def of the main mod it works out B = the kg of explosive that can detonate
+//   For every vehicle and gun def of the main mod (all local defs since 2026-12-04, review fixes B17) it works out B = the kg of explosive that can detonate
 //   in its base load (HE filler, HEAT charges, AP bursters, mortar bombs, rockets; kg per round from the data core
 //   loadcalc.js, the same figures as notes/robz-ammo-load-counts.md) and writes two tags into the def:
 //     robz_nxt_<n>   the vehicle may explode while explosive_amount (the engine count) is over n.
@@ -42,7 +42,7 @@
 //   Owner 2026-12-04 on mines, grenades and charges in a vehicle's own box: "they should have a slow cook off mode
 //   based on actual historical sources. Old robz system had something like this but in general."; then: "Handle
 //   propellants as well". Design: E:\arsenal-tmp\wave23\cookoff\survey.md section 3 (Build 1 + propellant).
-//   For every fielded def that is not a gun or mortar the same tag line also carries (gun class: none):
+//   For every def that is not a gun or mortar the same tag line also carries (gun class: none):
 //     robz_ckv            the def was tagged by this generator (cook-off and propellant)
 //     robz_pm_<id>        per-def key of the generated rows (propellant min_mass bands, explosive share bands)
 //     robz_prk_<kg>       base propellant kg (E12 bucket), robz_prk_0 = no gun rounds with propellant
@@ -112,12 +112,43 @@ try {
     if (m) B1KG.set(m[1].toLowerCase(), +m[2]);
   }
 } catch (e) { console.error('WARN: notes/robz-ammo-load-counts.md not read: ' + e.message); }
+// 2026-12-04 review fixes B19 (owner: "Launch a couple of negatively biased fable agents to see if there are any errors in
+//   our systems from a high level."): real filler kg of rockets, mortar bombs, launcher rounds and charges that have no
+//   seed row and no B1 row. After the B1 table, before the seed. Tags: H historical figure, I inferred from a close
+//   type, E estimate (0.15 x round mass for a bomb, the type it copies for a rocket). Was: the HE-line estimate
+//   (kg from the engine count), which gave the Goliath 138 kg and the 32 cm incendiary rocket a full HE head.
+const FILLER = new Map([
+  // [file under set/stuff/, kg, tag, source]
+  ['reactive/nebel.incendiary.ammo',              1.0,   'I', '32 cm Wurfkoerper Flamm: about 50 l of oil and a burster of about 1 kg; the oil is not explosive'],
+  ['reactive/goliath.ammo',                      75,     'H', 'Goliath Sd.Kfz. 303a charge 75 kg (303b 100 kg, 302 60 kg)'],
+  ['reactive/swg41.ammo',                        50,     'H', '28 cm Wurfkoerper Spreng of the s.W.G. 41, 50 kg (as nebel.fg, round mass 82 kg)'],
+  ['reactive/8cm_wurfgranate.fg.ammo',            0.64,  'I', '8 cm Raketen-Vielfachwerfer round, a copy of the Soviet M-8 (0.64 kg)'],
+  ['reactive/5cm_grenade_brixia.fg.ammo',         0.07,  'H', 'Brixia M35 45 mm bomb, 465 g with about 70 g of TNT'],
+  ['reactive/arl.ammo',                           4.9,   'I', 'rocket of the M-13 size (round mass 42 kg as katusha.ammo, 4.9 kg)'],
+  ['reactive/mortar.fg.ammo',                     0.3,   'E', 'generic bomb, 0.15 x round mass 2 kg'],
+  ['reactive/mortar50/mortar50.fg.ammo',          0.1,   'E', 'generic 50 mm bomb, as the German 5 cm (0.1 kg)'],
+  ['reactive/mortar60/mortar60.fg.ammo',          0.15,  'E', 'generic 60 mm bomb, as the US M49A2 (0.15 kg)'],
+  ['reactive/mortar76/mortar76.fg.ammo',          0.48,  'E', 'generic 76 mm bomb, 0.15 x round mass 3.2 kg'],
+  ['reactive/mortar81/mortar81.fg.ammo',          0.5,   'E', 'generic 81 mm bomb, as the German Wgr 34 (0.5 kg)'],
+  ['reactive/mortar81/mortar81.wgr38deut.ammo',   0.5,   'E', 'Wgr 38 (Deut) target bomb, as Wgr 34'],
+  ['reactive/mortar120/mortar120.fg.ammo',        2.789, 'H', '12 cm Wgr 42 / OF-843, as the seed rows of mortar120.ger.fg and .rus.fg'],
+  ['reactive/mortar120/mortar120.wgr42.ammo',     2.789, 'H', '12 cm Wgr 42, as mortar120.ger.fg'],
+  ['reactive/mortar120/mortar120.rus.inc.ammo',   0.3,   'E', 'incendiary bomb, burster only; the incendiary filling is not explosive'],
+  ['bazooka/panzerfaust.ammo',                    0.8,   'H', 'Panzerfaust 30 / 60 head, 0.8 kg TNT-RDX'],
+  ['bazooka/panzerfaust60.ammo',                  0.8,   'H', 'Panzerfaust 60 head, 0.8 kg'],
+  ['bazooka/piatrocket.ammo',                     0.34,  'H', 'PIAT bomb, about 0.34 kg (0.75 lb)'],
+  ['bazooka/type_4.ammo',                         0.6,   'E', 'Japanese Type 4 70 mm launcher rocket, estimate'],
+  ['bazooka/m18recoilless.ammo',                  0.2,   'I', '57 mm M307 HEAT, about 0.2 kg'],
+  ['bazooka/m18recoilless.fg.ammo',               0.3,   'I', '57 mm M306 HE, about 0.3 kg'],
+  ['bazooka/uber_bazooka.ammo',                   0.23,  'E', 'as bazooka.ammo (M6A1, 0.23 kg)'],
+].map(([k, kg, tag, src]) => [k, [kg, tag, src]]));   // value = [kg, tag, source]
 // rounds with a count but no kg anywhere (no seed row, not in the B1 table): kg from the HE line backwards,
 // kg = (count / a)^(1 / b) [E]; listed by --plan under "kg estimated"
 const ESTIMATED = new Map();
 for (const v of C.vehicles) for (const r of v.items) {
   const k = r.key.slice(STUFF.length).toLowerCase();
   if (B1KG.has(k)) r.kg = B1KG.get(k);
+  else if (FILLER.has(k)) { r.kg = FILLER.get(k)[0]; r.kgFillerTag = FILLER.get(k)[1]; }
   else if (r.kg == null && r.per > 0 && /^(he|mortar|rocket|heat|aphe)$/.test(r.type) && !/^(grenade|explosive)\//.test(k)) {
     r.kg = Math.round(Math.pow(r.per / C.fit.a, 1 / C.fit.b) * 1000) / 1000; r.kgEst = true;
     ESTIMATED.set(k, { kg: r.kg, count: r.per, type: r.type });
@@ -144,7 +175,9 @@ const ROUND_TYPES = /^(he|aphe|ap_solid|apcr|heat|smoke|wp|canister|shrapnel|mor
 const rows = [];
 const VOF = new Map();
 for (const v of C.vehicles) {
-  if (!v.fielded || !v.local) continue;
+  // 2026-12-04 review fixes B17: every local def of the mod, fielded or not (a def outside the unit lists can still be
+  //   spawned by a mission, a sub-mod or the editor). Was: fielded local defs only, so 109 local defs kept the class lines.
+  if (!v.local) continue;
   const tags = new Set(v.tags);
   const pass = tags.has('robz_nx_free') ? 'robz_nx_free' : tags.has('robz_ammo_box') ? 'robz_ammo_box' : tags.has('robz_he_stock') ? 'robz_he_stock'
     : v.cls === 'train' ? 'train' : v.cls === 'boat' ? 'boat' : null;
@@ -156,7 +189,9 @@ for (const v of C.vehicles) {
   for (const { r, kind } of kinds) {
     // 2026-12-04 job cookoff build 1 (owner: box explosives feed the slow cook-off): only the gun load is in B.
     //   Was: kit_mine and kit_launcher in B on a vehicle with a gun (skip mode).
-    const inB = kind === 'gun';
+    // 2026-12-04 review fixes B20: a round the engine counts as 0 (smoke, WP, bursters under 10 g) is not in B or Bc:
+    //   it adds nothing to explosive_amount, so its kg would only lower the counts per kg. Was: in B by its kg.
+    const inB = kind === 'gun' && r.per > 0;
     if (kind === 'unknown') unknown += r.n;
     if (!inB) continue;
     B += (r.kg || 0) * r.n; Bc += r.per * r.n;
@@ -164,7 +199,8 @@ for (const v of C.vehicles) {
   }
   const full = v.explosive_amount, offset = r2(full - Bc);
   const o = { def: v.def, name: v.name, cls: v.cls, pass, hasGun, B: r2(B), Bc: r2(Bc), full, offset, rounds, unknown,
-    before: v.result.startsWith('pass') ? 'explodes' : 'burns out', gateBefore: v.gate, tags: null };
+    before: v.result.startsWith('pass') ? 'explodes' : 'burns out', gateBefore: v.gate, tags: null,
+    unresolvedItems: v.unresolved_items || [], ambiguousItems: v.ambiguous_items || [] };   // review fixes B18
   VOF.set(o, { v, kinds });   // job cookoff build 1: the def behind each row
   if (pass) { o.now = 'explodes'; o.note = 'tag pass ' + pass + ', unchanged'; rows.push(o); continue; }
   const thrKg = Math.max(FLOOR_KG, SHARE * B);
@@ -230,7 +266,7 @@ const KIT_KINDS = ['g', 't', 'r', 'b', 'a', 'm', 'd'];   // the own box (box kg,
 const fmt2 = x => (Math.round(x * 100) / 100).toFixed(2).replace(/\.?0+$/, '');
 const bucketDown = n => CK_BUCKETS.filter(b => b <= n).pop() || 0;
 const e12 = x => nearest(x, T_BUCKETS);
-const kgOfRow = a => { const k0 = a.key.slice(STUFF.length).toLowerCase(); return B1KG.has(k0) ? B1KG.get(k0) : ESTIMATED.has(k0) ? ESTIMATED.get(k0).kg : a.kg; };
+const kgOfRow = a => { const k0 = a.key.slice(STUFF.length).toLowerCase(); return B1KG.has(k0) ? B1KG.get(k0) : FILLER.has(k0) ? FILLER.get(k0)[0] : ESTIMATED.has(k0) ? ESTIMATED.get(k0).kg : a.kg; };   // FILLER: review fixes B19
 const sane = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
 
 // cook-off kind of one inventory row (null = not an event kind)
@@ -442,7 +478,7 @@ function includeText() {
   const q = `owner: "${OWNER}"`;
   L.push(`; robz_loadgate.inc - GENERATED by build/loadgate/loadgate_gen.js (${DATE}); do not edit, rerun the generator.`);
   L.push(`; ${DATE} ${q} (job loadgate C).`);
-  L.push(';   Each fielded vehicle and gun def carries robz_nxt_<n> (explode while explosive_amount is over n) and robz_nxr_<r>');
+  L.push(';   Each vehicle and gun def of the mod carries robz_nxt_<n> (explode while explosive_amount is over n) and robz_nxr_<r>');
   L.push(';   (counts per kg of its own load). n = max(2 kg, 0.15 x the kg of explosive of its base load) in counts plus the');
   L.push(';   count of what is aboard but not part of it (the dynamite of every tank, frag grenades, 20-25 mm rounds, kit).');
   L.push(';   robz_nxt_never: 2 kg or less, or a mortar (owner, standing: "small guns and mortars neither explode nor burn');
@@ -653,11 +689,11 @@ function notesText() {
   const changed = rows.filter(o => o.before !== o.now);
   L.push('## Counts');
   L.push('');
-  L.push(`- Fielded vehicle and gun defs: ${n}. Tagged with a threshold: ${nt}; robz_nxt_never: ${nn}; tag pass (unchanged):`);
+  L.push(`- Vehicle and gun defs of the mod (fielded or not): ${n}. Tagged with a threshold: ${nt}; robz_nxt_never: ${nn}; tag pass (unchanged):`);
   L.push(`  ${rows.filter(o => o.pass).length}; no tag (no class gate, B not over 2 kg): ${rows.filter(o => !o.tags && !o.pass).length}.`);
   L.push(`- Answer at full load changed: ${changed.length} (to explode: ${changed.filter(o => o.now === 'explodes').length}, to burn out or quiet wreck: ${changed.filter(o => o.now !== 'explodes').length}).`);
   L.push('');
-  L.push('## Table (fielded defs, path under resource/entity/-vehicle/)');
+  L.push('## Table (every def of the mod, path under resource/entity/-vehicle/)');
   L.push('');
   const H = ['def', 'class', 'B kg', 'base count', 'other', 'thr kg', 'thr count', 'tag', 'ratio', 'step', 'gone', 'before', 'now', 'prop kg', 'box kg by kind', 'cook-off'];
   const W = [44, 12, 7, 10, 6, 6, 9, 15, 5, 4, 5, 11, 11, 7, 24, 16];
@@ -683,13 +719,24 @@ const relMod = abs => path.relative(MODDIR, abs).split(path.sep).join('/');
 
 // ------------------------------------------------------------------ report
 const changed = rows.filter(o => o.before !== o.now);
-console.log(`loadgate_gen ${MODE}: fielded defs ${rows.length}, tagged ${tagged.length} (never ${tagged.filter(o => o.tags[0] === 'robz_nxt_never').length}), threshold buckets ${Tused.length}, ratio buckets ${Rused.length}, box ${BOX}`);
+console.log(`loadgate_gen ${MODE}: local defs ${rows.length} (fielded ${rows.filter(o => VOF.get(o).v.fielded).length}), tagged ${tagged.length} (never ${tagged.filter(o => o.tags[0] === 'robz_nxt_never').length}), threshold buckets ${Tused.length}, ratio buckets ${Rused.length}, box ${BOX}`);
 console.log(`answer at full load changed: ${changed.length}`);
 const ckR = rows.filter(o => o.ckTags), byCls = {}; for (const o of rows) byCls[o.ckClass] = (byCls[o.ckClass] || 0) + 1;
 console.log(`cook-off: defs with cook-off tags ${ckR.length}, with propellant ${ckR.filter(o => o.ck.P > 0).length}; by class: ${Object.entries(byCls).map(([k, n]) => k + ' ' + n).join(', ')}; item rows ${[...ITEMS.values()].reduce((s, m) => s + m.size, 0)}`);
 for (const o of changed) console.log(`  ${pad(o.def, 50)} ${pad(o.cls, 12)} B ${pad(o.B, 7)} ${o.before} -> ${o.now}`);
 console.log(`files to write: ${files.length} (${files.filter(f => /\.def$/i.test(f.abs)).length} defs)`);
 for (const p of problems) console.log('PROBLEM: ' + p);
+// 2026-12-04 review fixes B18: every unresolved or ambiguous item name, per def, in every mode; --check fails on an
+//   unresolved name that is not in KNOWN_UNRESOLVED (names with no stuff file anywhere and no obvious right file; they
+//   carry no explosive). Was: one global list of the first 30 names in loadcalc only, and --check never failed on them.
+const KNOWN_UNRESOLVED = new Map([
+  ['ammo_box_inf_axm', 'car/fiat35/fiat35.def: no stuff file in the mod or the base game (ammo_box_small_axm exists, not the same thing); a capacity item, no explosive'],
+]);
+const unresRows = rows.filter(o => o.unresolvedItems.length), ambRows = rows.filter(o => o.ambiguousItems.length);
+console.log(`item names: unresolved in ${unresRows.length} defs, ambiguous in ${ambRows.length} defs`);
+for (const o of unresRows) console.log(`  unresolved  ${pad(o.def, 50)} ${o.unresolvedItems.map(n => '"' + n + '"' + (KNOWN_UNRESOLVED.has(n.toLowerCase()) ? ' (known)' : '')).join(', ')}`);
+for (const o of ambRows) console.log(`  ambiguous   ${pad(o.def, 50)} ${o.ambiguousItems.join(', ')}`);
+const unresBad = unresRows.flatMap(o => o.unresolvedItems.filter(n => !KNOWN_UNRESOLVED.has(n.toLowerCase())).map(n => o.def + ' "' + n + '"'));
 const di = argv.indexOf('--dump');            // --dump <file>: every row as JSON (outside the mod), any mode
 if (di >= 0) fs.writeFileSync(argv[di + 1], JSON.stringify({ T: Tused, R: Rused, rows }, null, 1));
 if (MODE === 'plan') {
@@ -712,6 +759,7 @@ if (MODE === 'check') {
     }
   }
   for (const f of files) problems.push('differs from a fresh run: ' + relRoot(f.abs));
+  for (const u of unresBad) problems.push('unresolved item name (fix the def or add it to KNOWN_UNRESOLVED with a reason): ' + u);   // review fixes B18
   if (problems.length) { for (const p of problems) console.log('FAIL: ' + p); C.close(); process.exit(1); }
   console.log('check ok: tags, include and table match the loads'); C.close(); process.exit(0);
 }
