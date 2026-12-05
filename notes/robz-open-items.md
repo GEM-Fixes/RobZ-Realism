@@ -7673,6 +7673,22 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   90 / 80 / 70 % (168, 151, 151, 135 or 130 by hand, 114); jap/squads_42-43.set has
                   one rifle card per type (163 planned, 160 live), no sequence. Price model plan:
                   sequence discounts stay and count as part of the side when sides are compared.
+            N-202 RESULT 23:51 2026-12-04 action icons, owner: "Are all missing an icon. Plan out like an
+                  expert how to make icons that match the exsisitng action icons. Scrape also needs
+                  its own icon"; "build an MVP for one of the action buttons so I can examine it".
+                  Built one: interface/scene/panel_control/throw_smoke_mass_00..03.tga (44 x 44, 32
+                  bit, normal / hover / pressed / disabled). Used by throw_smoke_mass.set and both
+                  auto_throw_smoke_mass files. Made by script E:/arsenal-tmp/wave6/icon361.js: the
+                  tile is taken from base game button frames, the object is the base game smoke
+                  grenade three times with a dark outline. [T] not seen in game (game copy is
+                  packed). STILL MISSING: throw_smoke_mass_from_point, throw_smoke_mass_on_self,
+                  call_84_smoke, tunnel, tree_line, scrape (now shows trench_low), enginetoggle;
+                  hedgehog_big files are named hedgehog_big00.tga without the underscore, so the
+                  game cannot find them (rename owed, owner to say).
+            N-203 OWNER  23:51 2026-12-04 "Check the curve on all. Are you certain the italian 90mm is
+                  correct?" Not certain: the 90/53 source gave no plate angle. Running: job
+                  axiscurve, read only, all five table points of every axis minor gun against
+                  sourced figures; results E:/arsenal-tmp/wave23/axiscurve/curves.tsv.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

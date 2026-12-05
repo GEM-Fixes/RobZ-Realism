@@ -11,6 +11,14 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Action icon for the mass smoke throw, first sample (2026-12-04, not seen in the game)
+
+Owner: "build an MVP for one of the action buttons so I can examine it".
+
+- New: interface/scene/panel_control/throw_smoke_mass_00.tga to _03.tga (normal, hover, pressed, disabled).
+  Three smoke grenades on the base game button tile. The button showed the blank stub before.
+- Six other action buttons still have no picture; see notes/robz-open-items.md N-202.
+
 ## Map names: quality colour from the owner list, S mark removed (2026-12-04, not seen in the game)
 
 Owner: "Update only the Q color code in all multiplayer map localizations based on this list. Ignore the ones
