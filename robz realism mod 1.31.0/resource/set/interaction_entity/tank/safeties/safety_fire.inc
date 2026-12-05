@@ -14,6 +14,9 @@
 ;   Ammunition fire: only when a pierce reaches a rack zone that holds rounds. More rounds aboard = more zones
 ;   loaded and a higher chance. The fire is a knock-out: the fire and explosion sequence of today by the load, the
 ;   crew bails, the vehicle is dead (mp_destroy).
+;   2026-12-05 owner: "do the ammunition reload rework if it still needs done" (job ammorework): the fire burns the
+;   vehicle out, or on a roll by the load aboard (0.10 to 0.40) it detonates 10 to 90 s later (robz_af_start).
+;   Was: the fire and explosion sequence by the load, an explosion in nearly every branch.
 ;   Engine fire: a chance on every engine pierce and on a big HE burst on the engine deck; half are put out in
 ;   10 s, the rest spread into the fighting compartment.
 ;   Electrical fire: small chance on a hull or turret pierce and once when a wear pool reaches step 8; 70 % are
@@ -36,6 +39,8 @@
 ;   fb_c  0.5-1.0    every zone                 0.8    0.34
 ;   fb_d  1.0-1.5    every zone                 1.0    0.425
 ;   fb_e  over 1.5   every zone                 1.0    0.425    instant detonation 0.3 (not halved)
+;   2026-12-05 owner: "do the ammunition reload rework if it still needs done" (job ammorework): the instant detonation
+;   0.3 is gone; what a fire leads to is one roll by the blast step of the load (robz_af_start). Was: as above.
 ;   Was before "60.1 is it realistic not to factor shell size/type/hit location? Should half it for now": twice these
 ;   (0.85 x share). The same table serves the fighting compartment spread (robz_fire_spread). The E3 contents roll
 ;   (robz_fire_contents, plain 0.05) is a separate rule and is NOT halved (asked).
@@ -390,23 +395,15 @@
 		{tags add "fr_ammo"}
 		("robz_fire_fill_class")
 		{damage_report "ammo" "<c(FF1F00)>Ammunition fire: knocked out<c(FFFFFF)>"}
-		{if tagged "fb_e"	; over 1.5 x reference: instant detonation 0.3, else the fire sequence then the explosion
-			{tags add "ammo_overload"}
-			; 2026-12-04 owner: "Handle propellants as well" (job cookoff build 1, with "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general."): the band is propellant now; the instant chance stays on the explosive count (only over the explosion
-			;   gate, robz_nx_check nx_ok). Was: rand 0.3 on every fb_e load.
-			("robz_nx_check")
-			{if tagged "nx_ok" {if rand 0.3 {tags add "instant_explosion"}}}
-			{call "pre_explosion"}
-			else tagged "fb_d"
-			{tags add "ammo_overload"}
-			{call "pre_cookoff_call"}
-			else tagged "fb_c"
-			{tags add "ammo_normal_load"}
-			{call "pre_cookoff_call"}
-			else tagged "fb_b"
-			{call "pre_cookoff_call"}
-			else tagged "fb_a"
-			{call "pre_cookoff_call"}
+		; 2026-12-05 owner: "do the ammunition reload rework if it still needs done" (job ammorework; plan of the answer to
+		;   "Plan a rework of the ammo load system then based on what you stated in 162 - 1. Extrapolate
+		;   based on loads of various tanks causing more risk."): one roll decides the outcome (robz_af_start below):
+		;   burn-out by default, detonation on a chance that grows with the blast step of the load aboard.
+		;   Was: by the propellant band: fb_e tags ammo_overload, instant detonation 0.3 when the gate was open
+		;   (robz_nx_check nx_ok), then pre_explosion; fb_d ammo_overload, fb_c ammo_normal_load, fb_b and fb_a: then
+		;   pre_cookoff_call. Their old sequences ended in an explosion in nearly every branch.
+		{if tagged "fb_any"
+			{call "robz_af_start"}
 			else
 			{con "ROBZ-ALERT robz_fire_explode_zero_load: an ammunition fire started with no propellant aboard, no explosion, burns out, in safety_fire.inc robz_fire_ammo"}
 			{view start "fire_test"}
@@ -414,6 +411,154 @@
 		("robz_fire_ko")
 		{tags remove "fb_a fb_b fb_c fb_d fb_e fb_any"}
 	}
+}
+
+; ---- ammunition fire outcome (job ammorework, 2026-12-05) ----
+; 2026-12-05 owner: "do the ammunition reload rework if it still needs done" (job ammorework). The plan it carries out
+;   was the answer to the owner: "Plan a rework of the ammo load system then based on what you stated in 162 - 1.
+;   Extrapolate based on loads of various tanks causing more risk." (Set 162 point 1: burn out by default, detonate
+;   on a roll that grows with the load). Was: none; an ammunition fire over the explosion gate ran the old
+;   pre_explosion / pre_cookoff_call sequences (general_scripts_defines.inc), which ended in an explosion in nearly
+;   every branch.
+; What it does (nothing here has run in the game [T]; every chance is an estimate [E])
+;   1 One roll per ammunition fire, made once when the fire starts (robz_af_start), from both lines: the zone rule of
+;     this file (robz_fire_ammo) and the old small-round and spall line (general_scripts_defines.inc pre_explosion and
+;     pre_cookoff_call come here when the gate is open). The chance that a pierce starts an ammunition fire at all
+;     stays on the propellant band (above); this only decides what the fire leads to.
+;   2 The roll reads the explosive aboard at that moment through the blast step of the load gate (robz_loadgate.inc,
+;     tags nx_step1..7, picked again from the live load). A half-empty vehicle sits on a lower step: less risk.
+;   3 Chance by step (explosive aboard, about; examples at full load):
+;       step  kg aboard     chance  examples at full load
+;       1     2 to 8        0.10    M5A1 (2.7 kg)
+;       2     8 to 15       0.15    Pz III J (8)
+;       3     15 to 31      0.20    StuG III G (17), Panther G (23), Pz IV H (28)
+;       4     31 to 62      0.25    M4A1 (32), Tiger I (44), KV-1 (56)
+;       5     62 to 123     0.30    IS-2 (66), SU-152 (90), M4A3 105 (115)
+;       6     123 to 246    0.35    KV-2 and Brummbaer (198)
+;       7     over 246      0.40    Sturmtiger
+;     Ammunition trucks and crates (robz_he_stock, robz_ammo_box): always (owner rule). Gate shut: burn-out
+;     (vehicle.inc robz_nx_burnout), as before. The same chances: build/loadgate/loadgate_gen.js AF_CHANCE (table
+;     column "det p" of notes/robz-vehicle-load-gates.md); keep both in step.
+;   4 The outcome is kept as a tag: af_det or af_burn (af_roll = the roll was made).
+;   5 Detonation: the crew bails (robz_fire_ko), the rounds burn at the hatches (robz_af_vent), and 10 to 90 s later
+;     the vehicle explodes (vehicle.inc explosion: blast of the step aboard then; the turret is thrown as before).
+;   6 Burn-out: the crew bails, the fast cook-off burns at the hatches (no explosion in it); at 11 s the rounds are gone
+;     (robz_ck_snap, then the box is cleared), the wreck is a burnt hull with its turret on; at 250 s the slow tail of
+;     single rounds (robz_cookoff.inc robz_ck_tail). vehicle.inc explosion does nothing on such a wreck (af_burn).
+;   Not built (owner question, plan point 4): a direct hit on the rack by a shell with a burster or a HEAT jet
+;     doubling the chance (cap 0.8). Plain chance for every cause until the owner answers.
+; Tags (entity tags only, no flag name): af_roll af_det af_burn, scratch af_go. Delays: robz_af_dt robz_af_bo robz_af_tl.
+; ALERT robz_af_roll_twice: the outcome roll was asked a second time for one vehicle; the first outcome stays.
+; ALERT robz_af_step_none: the gate is open but no blast step tag is set (a def without generated load tags, or a
+;   tag-pass vehicle that is not a truck or crate): chance 0.25 used.
+; ALERT robz_af_det_gate_shut: a detonation came due on a vehicle whose explosion gate is not open (af_det without
+;   nx_ok); it burns out instead (robz_nx_burnout).
+; ALERT robz_af_det_on_burnt (vehicle.inc explosion): an explosion was asked of a vehicle that burnt out after its
+;   ammunition fire (af_burn); nothing happens.
+
+; robz_af_roll: sets af_det or af_burn from the step tag of the live load.
+(define "robz_af_roll"
+	{tags remove "af_go"}
+	{if tagged "robz_he_stock" {tags add "af_go"}
+		else tagged "robz_ammo_box" {tags add "af_go"}
+		else tagged "nx_step7" {if rand 0.40 {tags add "af_go"}}
+		else tagged "nx_step6" {if rand 0.35 {tags add "af_go"}}
+		else tagged "nx_step5" {if rand 0.30 {tags add "af_go"}}
+		else tagged "nx_step4" {if rand 0.25 {tags add "af_go"}}
+		else tagged "nx_step3" {if rand 0.20 {tags add "af_go"}}
+		else tagged "nx_step2" {if rand 0.15 {tags add "af_go"}}
+		else tagged "nx_step1" {if rand 0.10 {tags add "af_go"}}
+		else
+		{con "ROBZ-ALERT robz_af_step_none: ammunition fire over the gate but no blast step is set, chance 0.25 used, in safety_fire.inc robz_af_roll"}
+		{if rand 0.25 {tags add "af_go"}}
+	}
+	{if tagged "af_go" {tags add "af_det"} else {tags add "af_burn"}}
+	{tags remove "af_go"}
+)
+
+; robz_af_vent: the fast cook-off at the hatches, the burning part of cookoff_hatch (general_scripts_defines.inc)
+;   without its clear_inventory, kill_crew and explosion paths. Both outcomes start with it.
+(define "robz_af_vent"
+	{link_sound "cook_off" "detonation/cook_off"}
+	{link_sound "burnup_ammo" "detonation/burnup_ammo"}
+	{view start "fire_test"}
+	{fire radius 4 time 20 heating 0.2}
+	{if rand 0.35 {view start "smoke4_7"} {play_sound "cook_off" 1}
+		else rand 0.30 {view start "smoke_cook_high_1a"} {play_sound "cook_off" 1} {play_sound "burnup_ammo" 1}
+		else {view start "smoke_cook_high_1b"} {play_sound "cook_off" 1} {play_sound "burnup_ammo" 1}
+	}
+	{if rand 0.5 {view start "smoke4_turret"} {set "turret_flame" 1}}
+	{if rand 0.3 ("small_expl_rand_cookoff")}
+	{delay 8 3 ("small_expl_rand_cookoff")}
+	{delay 15 5
+		{view stop "smoke4_7"}
+		{view stop "smoke_cook_high_1a"}
+		{view stop "smoke_cook_high_1b"}
+		{view stop "smoke4_turret"}
+		{view start "smoke4_5"}
+		{if "turret_flame" {view start "smoke4_15"}}
+		{stop_sound "burnup_ammo"}
+		{stop_sound "cook_off"}
+		{delay 9 {view start "smoke4_9"}}
+	}
+)
+
+; robz_af_start: the one roll and its outcome. Callers: robz_fire_ammo (above), pre_explosion and pre_cookoff_call
+;   (general_scripts_defines.inc, gate open, not yet rolled).
+{on "robz_af_start"
+	{if tagged "af_roll"
+		{con "ROBZ-ALERT robz_af_roll_twice: the ammunition fire outcome was asked twice, the first outcome stays, in safety_fire.inc robz_af_start"}
+		else
+		{tags add "af_roll"}
+		{if not tagged "fr_ammo"	; the old small-round and spall line comes here without robz_fire_ammo
+			{tags add "fr_ammo"}
+			{damage_report "ammo" "<c(FF1F00)>Ammunition fire: knocked out<c(FFFFFF)>"}
+		}
+		("robz_nx_check")
+		{if tagged "nx_ok"
+			{if tagged "nx_gen" {if not tagged "nx_cap" ("robz_nx_step_repick")}}	; the step of the load aboard now
+			("robz_af_roll")
+			("robz_fire_ko")
+			("robz_af_vent")
+			{if tagged "af_det"
+				{delay 50 40 "robz_af_dt" {call "robz_af_detonate"}}	; 10 to 90 s
+				else
+				{delay 11 "robz_af_bo" {call "robz_af_burnt"}}	; after the last crew_emit of robz_fire_ko (9 s)
+				{delay 250 "robz_af_tl"
+					{view stop "smoke4_9"}
+					{view start "smoke4_13"}
+					{call "robz_ck_tail"}
+				}
+			}
+			else
+			{call "robz_nx_burnout"}
+		}
+	}
+}
+; robz_af_detonate: the detonation, 10 to 90 s after the fire started.
+{on "robz_af_detonate"
+	{if able "exploded"	; exploded meanwhile (an outside blast): nothing more
+		else not tagged "nx_ok"
+		{con "ROBZ-ALERT robz_af_det_gate_shut: a detonation came due but the explosion gate is not open, burns out instead, in safety_fire.inc robz_af_detonate"}
+		{call "robz_nx_burnout"}
+		else
+		{stop_sound "cook_off"}
+		{stop_sound "burnup_ammo"}
+		{call "explosion"}
+	}
+}
+; robz_af_burnt: the burnt hull, 11 s after the fire started: the rounds are gone, the turret stays on.
+{on "robz_af_burnt"
+	{kill_crew}
+	{call "robz_ck_snap"}
+	{clear_inventory}
+	{set "ammo_cooked" 1}
+	{tags add "destroyed"}
+	{damage_report "body" "<c(FF8C00)>Burnt out<c(FFFFFF)>"}
+	{call "engine fullstop"}
+	{components destroy}
+	{set "no_burn_volumes" 1}
+	{set_skeleton "_xx" sync}
 }
 
 ; ALERT robz_fire_out_but_burning (2026-11-30): the engine fire was put out while the old fuel chain

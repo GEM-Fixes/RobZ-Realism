@@ -14,6 +14,8 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzz. Bleeding for rounds with no damage roll: AT rifles, shotgun, bayonet, beam rifle (2026-12-05)
+0zzzzw. Ammunition fire rework: burn out by default, detonation on a roll by load step (2026-12-05)
 0zzzzr. Own fire: selffire checker, rear MG bores, BM-31 elevation (2026-12-05)
 0zzzzv. Vehicle smoke launchers: launcher scale, historical fit list, patterns (2026-12-05)
 0zzzzu. Auto smoke: 20 mm blast floor for soldiers, vehicle auto smoke (2026-12-05)
@@ -136,6 +138,67 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzz. Bleeding for rounds with no damage roll: AT rifles, shotgun, bayonet, beam rifle
+
+Owner 2026-12-05, asked whether to add damage rows for the shotgun and the anti-tank rifles:
+"these are generally already lethal but they can get bleeding".
+Not run in the game: every figure below is [T]. Records: E:/arsenal-tmp/wave23/bleedrows.records.md.
+
+Why they did not bleed: in human.inc process_bullet_hit bleeding starts only inside a class row (a row picked by
+the ammo class tag). These rounds carry no class tag, so they only do the engine pierce damage. [V]
+
+New step (end of process_bullet_hit; the man is alive after the hit; any body part; one roll per hit):
+
+    round tag   rounds                                   weapons                         major   else    source
+    ptr20/ptr   ptr.ammo, ptr_fg.ammo                    PTRD, PTRS, PzB 39, Boys,       0.3     minor   [E] as hmgun
+                                                         Type 97 (all anti-tank rifles)
+    shotgun     shotgun.ammo (base game)                 Winchester M12                  0.15    minor   [E] as rifle
+    stab        durability_melee.ammo                    Type 99 bayonet (melee)         0.15    minor   [E] as rifle
+    beam        beam.ammo                                beam rifle                      0.05    minor   [E] as pistol
+
+Was: no bleeding at all from these rounds. Damage, damage rows and foot damage: unchanged (none). Major and minor
+bleeding run as before (major 10 HP and minor 2.5 HP every 5 s, minor turns major on the third start).
+Caveats: the beam rifle does at most 20 HP a hit and may fall under 10 at range, it still starts minor bleeding
+[I]; the bayonet does 5000 HP, so a survivor is almost impossible; head hits by all of them kill (500 HP).
+
+## 0zzzzw. Ammunition fire rework: burn out by default, detonation on a roll by load step
+
+Owner 2026-12-05: "do the ammunition reload rework if it still needs done"; plan of the answer to
+"Plan a rework of the ammo load system then based on what you stated in 162 - 1.
+Extrapolate based on loads of various tanks causing more risk."
+Not run in the game: every figure below is [T]. Records: E:/arsenal-tmp/wave23/ammorework.records.md. Open item N-219.
+
+Chance that an ammunition fire ends in a detonation, by the blast step of the explosive aboard at that moment
+(robz_nx_step_repick on the live load; steps from the load gate, after the 0.65 factor):
+
+    step     explosive aboard    det p    vehicles at full load
+    nx_step1   2 to 8 kg          0.10     27
+    nx_step2   8 to 15 kg         0.15     46
+    nx_step3  15 to 31 kg         0.20     94
+    nx_step4  31 to 62 kg         0.25     85
+    nx_step5  62 to 123 kg        0.30     28
+    nx_step6 123 to 246 kg        0.35     10
+    nx_step7  over 246 kg         0.40      9
+    truck / crate (robz_he_stock, robz_ammo_box)  1   24
+    no step tag (alert robz_af_step_none)         0.25
+
+    [E] chances; examples at full load: Pz IV H, T-34, M4A1, KV-1 0.25; StuG III G 0.2; Pz III J 0.15;
+    IS-2 0.3; KV-2 0.35; Sturmtiger 0.4; M5A1 0.1. Per vehicle: notes/robz-vehicle-load-gates.md "det p".
+
+Flow (safety_fire.inc robz_af_start, one roll per vehicle, tag af_roll):
+- Fire start chance stays on the propellant (fill bands fb_a to fb_e unchanged); crew knock-out as before
+  (robz_fire_ko). Below the gate: burn-out as before (robz_nx_burnout).
+- Detonation (af_det): 50 +- 40 s later (10 to 90 s), blast of the step aboard then, turret thrown.
+- Burn-out (af_burn): fast cook-off at the hatches (no explosion), burnt hull at 11 s, turret on, inventory cleared;
+  slow tail (robz_ck_tail) at 250 s. A later explosion call on the wreck does nothing (vehicle.inc).
+- Was: fb_e detonated at once on 0.3, then pre_explosion; fb_a to fb_d went through pre_cookoff_call; nearly every
+  branch ended in an explosion. Blast overload from outside, the fuel chain, slope table and blast scaling untouched.
+
+Open: owner question, a direct rack hit by a burster shell or HEAT jet doubles the chance (cap 0.8); not built,
+pick yes. Game checks: Pz IV H, T-34/85, Sherman, KV-2 x 20 ammunition fires each (about 0.25 / 0.25 / 0.25 / 0.35),
+half-empty tank, crew bails before the blast, burnt hull keeps its turret, slow tail at 250 s, MP sync, _xx wreck
+skeleton on every tank, a truck or crate always explodes.
 
 ## 0zzzzr. Own fire: selffire checker, rear MG bores, BM-31 elevation
 

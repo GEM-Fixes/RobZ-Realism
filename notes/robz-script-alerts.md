@@ -828,3 +828,43 @@ Checked and not alerted: a missing bone (turret, body, smoke_launcher_left / _ri
 script: the spawn does nothing or starts at the model origin [I]; the fit list was checked against the models
 instead (E:/arsenal-tmp/wave23/launchers/check_fit1.js). An empty launcher and a press while reloading are normal
 play (messages, not alerts). The MDSh trail stops quietly when the tank is destroyed (normal).
+
+## Bleeding for rounds with no damage roll, wave 23 (main mod, set/interaction_entity/human.inc, 2026-12-05)
+
+Owner 2026-12-05: "these are generally already lethal but they can get bleeding" (BALANCE.md 0zzzzz, open items N-224).
+Nothing has run in the game [T]; this should not print in a normal match.
+
+| alert                          | where                                     | means                              |
+|--------------------------------|-------------------------------------------|------------------------------------|
+| robz_bleed_noroll_has_class    | human.inc {on "robz_bleed_noroll_check"}, | a no-roll round (tag ptr20, ptr,   |
+|                                | called from the no-roll step at the end   | shotgun, stab or beam) also        |
+|                                | of process_bullet_hit (names the tag)     | carries a class tag: bleeding      |
+|                                |                                           | rolls twice on one hit             |
+
+Cost: up to 23 tag tests, only on hits by the five no-roll rounds; no test on any other hit. This is over the
+one-test rule of section 1 for those rare hits; the owner may have it cut to a static check instead.
+
+## Ammunition fire outcome, ammorework (main mod, set/interaction_entity, 2026-12-05)
+
+Owner 2026-12-05: "do the ammunition reload rework if it still needs done" (BALANCE.md 0zzzzw, open items N-219).
+Nothing has run in the game [T]; none of these should print in a normal match.
+
+| alert                          | where                                     | means                              |
+|--------------------------------|-------------------------------------------|------------------------------------|
+| robz_af_roll_twice             | tank/safeties/safety_fire.inc             | a second ammunition fire start on  |
+|                                | {on "robz_af_start"}, first line          | a vehicle already rolled (tag      |
+|                                |                                           | af_roll); a caller skipped the     |
+|                                |                                           | af_roll test; nothing happens      |
+| robz_af_step_none              | safety_fire.inc define robz_af_roll,      | gate open but no blast step tag    |
+|                                | final else of the step chain              | nx_step1..7 after the repick;      |
+|                                |                                           | chance 0.25 used                   |
+| robz_af_det_gate_shut          | safety_fire.inc {on "robz_af_detonate"}   | detonation timer ran but nx_ok is  |
+|                                |                                           | missing; burns out instead         |
+|                                |                                           | (robz_nx_burnout)                  |
+| robz_af_det_on_burnt           | vehicle.inc {on "explosion"}, first test  | explosion asked of a vehicle that  |
+|                                |                                           | burnt out (tag af_burn): an outside|
+|                                |                                           | blast or old cook-off timer;       |
+|                                |                                           | nothing happens                    |
+
+Checked and not alerted: a fire below the gate (no nx_ok) burns out as before, normal play; a detonation timer on a
+vehicle that already exploded (able exploded) does nothing, normal.

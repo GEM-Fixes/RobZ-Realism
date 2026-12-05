@@ -1233,7 +1233,20 @@
 			{call "robz_nx_burnout"}
 		}
 	}
+	; 2026-12-05 owner: "do the ammunition reload rework if it still needs done" (job ammorework): a vehicle that burnt out
+	;   after its ammunition fire (tag af_burn, safety_fire.inc robz_af_start) does not explode later: its rounds burnt
+	;   (the box is cleared) and the wreck is a burnt hull with its turret on. Every other call runs the vehicle explosion
+	;   below unchanged, renamed robz_nx_explosion. Was: the body below was {on "explosion"} itself.
+	; ALERT robz_af_det_on_burnt: an explosion was asked of a vehicle that burnt out after its ammunition fire; nothing
+	;   happens. An outside blast on the burning wreck, or a leftover timer of an old cook-off path, can print it.
 	{on "explosion"
+		{if tagged "af_burn"
+			{con "ROBZ-ALERT robz_af_det_on_burnt: explosion asked of a vehicle that burnt out after its ammunition fire, nothing happens, in vehicle.inc vehicle explosion"}
+			else
+			{call "robz_nx_explosion"}
+		}
+	}
+	{on "robz_nx_explosion"
 		; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (job noexplode): the gate at the single choke point.
 		;   A vehicle that may not explode (robz_nx_check gave no nx_ok) burns out instead (robz_nx_burnout sets able
 		;   exploded, so the old body below is skipped). A crush (flag crush, car.inc crush) passes as before.

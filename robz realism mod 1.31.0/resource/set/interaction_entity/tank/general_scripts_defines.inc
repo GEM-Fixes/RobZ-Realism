@@ -983,7 +983,10 @@
 	{on "pre_explosion"
 		("robz_nx_check")
 		{if tagged "nx_ok"
-			{call "robz_nx_pre_explosion"}
+			; 2026-12-05 owner: "do the ammunition reload rework if it still needs done" (job ammorework): an ammunition fire over
+			;   the gate goes to the one outcome roll (safety_fire.inc robz_af_start); once rolled (tag af_roll), a later call
+			;   (the old small-round or spall line on the burning wreck) does nothing. Was: {call "robz_nx_pre_explosion"}.
+			{if tagged "af_roll" else {call "robz_af_start"}}
 			else
 			{if tagged "instant_explosion"
 				{con "ROBZ-ALERT robz_nx_big_load_untagged: an instant explosion was asked for a vehicle not marked as a shell carrier, it burns out, check its def tag, in general_scripts_defines.inc pre_explosion"}
@@ -1111,7 +1114,10 @@
 	{on "pre_cookoff_call"
 		("robz_nx_check")
 		{if tagged "nx_ok"
-			{call "robz_nx_pre_cookoff_call"}
+			; 2026-12-05 owner: "do the ammunition reload rework if it still needs done" (job ammorework): an ammunition fire over
+			;   the gate goes to the one outcome roll (safety_fire.inc robz_af_start); once rolled (tag af_roll), a later call
+			;   (the old small-round or spall line on the burning wreck) does nothing. Was: {call "robz_nx_pre_cookoff_call"}.
+			{if tagged "af_roll" else {call "robz_af_start"}}
 			else
 			{call "robz_nx_burnout"}
 		}

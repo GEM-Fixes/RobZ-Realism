@@ -644,6 +644,20 @@ const ckOld = fs.existsSync(ckAbs) ? fs.readFileSync(ckAbs, 'latin1') : null;
 if (ckOld !== ckNew) files.push({ abs: ckAbs, old: ckOld, new: ckNew });
 
 function pad(s, n) { s = String(s == null ? '-' : s); return s.length >= n ? s : s + ' '.repeat(n - s.length); }
+// 2026-12-05 job ammorework, owner: "do the ammunition reload rework if it still needs done" (plan of the answer to
+//   "Plan a rework of the ammo load system then based on what you stated in 162 - 1. Extrapolate based on loads of
+//   various tanks causing more risk."): chance that an ammunition fire detonates, by the blast step of the load aboard
+//   when the fire starts. The same figures are in safety_fire.inc robz_af_roll (keep both in step). Values [E].
+//   afChance: the chance at full load for the notes table; guns have no ammunition fire roll; tag pass rows: trucks
+//   and crates 1 (always explode), others no roll. Was: none (every ammunition fire over the gate detonated).
+const AF_CHANCE = [0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40];
+const AF_OWNER = 'do the ammunition reload rework if it still needs done';
+const AF_OWNER0 = 'Plan a rework of the ammo load system then based on what you stated in 162 - 1. Extrapolate based on loads of various tanks causing more risk.';
+function afChance(o) {
+  if (o.pass) return (o.pass === 'robz_he_stock' || o.pass === 'robz_ammo_box') ? 1 : '-';
+  if (o.cls === 'gun' || o.now !== 'explodes' || !o.step) return '-';
+  return AF_CHANCE[o.step - 1];
+}
 function notesText() {
   const L = [];
   L.push('# RobZ vehicle load gates (explode or burn out, and blast size, per vehicle)');
@@ -679,6 +693,16 @@ function notesText() {
   L.push('- Build 2 (owner ' + DATE + ': "' + CK_OWNER3 + '"): a vehicle whose gate can open (tag robz_cktail) keeps the fast');
   L.push('  cook-off and then gets the slow tail of single events (no mass event), unless it exploded.');
   L.push('');
+  L.push('## Ammunition fire outcome (job ammorework, 2026-12-05)');
+  L.push('');
+  L.push('- Owner 2026-12-05: "' + AF_OWNER + '".');
+  L.push('  Plan answer to: "' + AF_OWNER0 + '"');
+  L.push('- An ammunition fire in a vehicle whose gate is open no longer always detonates: one roll when the fire starts');
+  L.push('  (safety_fire.inc robz_af_start) by the blast step of the load aboard at that moment. Burn-out: fast cook-off,');
+  L.push('  then the slow tail, turret stays on. Detonation: after 10 to 90 s, blast of the step aboard then, turret thrown.');
+  L.push('- Chance by step [E]: ' + AF_CHANCE.map((p, i) => 's' + (i + 1) + ' ' + p).join(', ') + '. Ammunition trucks and crates: 1.');
+  L.push('  Column "det p" = the chance at full load (step column); "-" = no ammunition fire roll (gate shut, gun, or pass).');
+  L.push('');
   L.push('## Blast steps');
   L.push('');
   L.push('| step | kg after 0.65 | near blast           | far blast            |');
@@ -695,14 +719,14 @@ function notesText() {
   L.push('');
   L.push('## Table (every def of the mod, path under resource/entity/-vehicle/)');
   L.push('');
-  const H = ['def', 'class', 'B kg', 'base count', 'other', 'thr kg', 'thr count', 'tag', 'ratio', 'step', 'gone', 'before', 'now', 'prop kg', 'box kg by kind', 'cook-off'];
-  const W = [44, 12, 7, 10, 6, 6, 9, 15, 5, 4, 5, 11, 11, 7, 24, 16];
+  const H = ['def', 'class', 'B kg', 'base count', 'other', 'thr kg', 'thr count', 'tag', 'ratio', 'step', 'gone', 'before', 'now', 'prop kg', 'box kg by kind', 'cook-off', 'det p'];
+  const W = [44, 12, 7, 10, 6, 6, 9, 15, 5, 4, 5, 11, 11, 7, 24, 16, 5];
   const boxKinds = o => !o.ck ? '-' : KIT_KINDS.filter(k => o.ck.kg[k] > 0).map(k => k + ' ' + r2(o.ck.kg[k])).join(', ') || '-';
   L.push('| ' + H.map((x, i) => pad(x, W[i])).join(' | ') + ' |');
   L.push('|' + W.map(w => '-'.repeat(w + 2)).join('|') + '|');
   for (const o of rows.slice().sort((a, b) => a.def < b.def ? -1 : 1)) {
     const tag = o.pass ? o.pass : !o.tags ? '-' : o.tags[0] === 'robz_nxt_never' ? 'never' : 'nxt_' + o.T;
-    L.push('| ' + [o.def, o.cls, o.B, o.full, o.offset, o.thrKg, o.T ? o.T : '-', tag, o.R || '-', o.step || '-', o.gone == null ? '-' : o.gone, o.before, o.now, o.ck ? o.ck.P : '-', boxKinds(o), o.ckClass || '-'].map((x, i) => pad(x, W[i])).join(' | ') + ' |');
+    L.push('| ' + [o.def, o.cls, o.B, o.full, o.offset, o.thrKg, o.T ? o.T : '-', tag, o.R || '-', o.step || '-', o.gone == null ? '-' : o.gone, o.before, o.now, o.ck ? o.ck.P : '-', boxKinds(o), o.ckClass || '-', afChance(o)].map((x, i) => pad(x, W[i])).join(' | ') + ' |');
   }
   L.push('');
   return L.join('\n');
