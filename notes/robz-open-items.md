@@ -7689,6 +7689,30 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   correct?" Not certain: the 90/53 source gave no plate angle. Running: job
                   axiscurve, read only, all five table points of every axis minor gun against
                   sourced figures; results E:/arsenal-tmp/wave23/axiscurve/curves.tsv.
+            N-204 RESULT 23:58 2026-12-04 smoke actions and panel, owner: "Adjust the auto scripts and add
+                  them in to infantry bar. Then generate all the icons. Also move all the
+                  fortifications into their own fortification sub tab instead of under the gear.
+                  Needs its own icon"; "Adjust all the axis minors problems you found".
+                  DONE [T]: interface/action "auto_throw_smoke_mass_on self.set" renamed to
+                  auto_throw_smoke_mass_on_self.set (nothing referenced the old name), now effect
+                  throw_smoke_on_self and button throw_smoke_mass_on_self (it was a plain copy of
+                  the auto throw). set/panel_control/right_attack.set: auto_throw_smoke_mass and
+                  auto_throw_smoke_mass_on_self added after the three squad smoke buttons.
+                  scrape.set: button scrape (was trench_low). hedgehog_big00..03.tga renamed
+                  hedgehog_big_00..03.tga (the game looks for the underscore). Hint texts added in
+                  localization/dlg_ingame/mod/actionbar.inc for throw_smoke_mass,
+                  throw_smoke_mass_from_point, throw_smoke_mass_on_self (from_point text [I]).
+                  OPEN: (1) the attack group has 4 free cells for a soldier and now 5 squad smoke
+                  buttons, all without a fixed cell: the last in file order
+                  (auto_throw_smoke_mass_on_self) is hidden when all five are offered. (2) the two
+                  auto actions are still the same as the hand ones (same target click, same
+                  effect); what "auto" should do differently is not written anywhere. (3)
+                  FORTIFICATION TAB NOT DONE: the engine loads three groups only (right_main,
+                  right_attack, right_useitem; game/control/eGC_PanelCommand.cpp:289 [V code]);
+                  gc_cp_browse_special exists but its group is never loaded and its picture is the
+                  gear picture cp_use, hard coded (eGC_PanelState.cpp:1037). A fourth tab with its
+                  own icon needs an AS64 engine change; owner rule today is no engine work for
+                  RobZ. Asked. Icons: job icons running. Axis minor fixes: after job axiscurve.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

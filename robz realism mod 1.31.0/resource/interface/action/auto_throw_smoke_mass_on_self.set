@@ -4,7 +4,7 @@
 	{fx "flashblue"}
 	{item "smoke grenade"}
 	{item_in_box}
-	{button "throw_smoke_mass"}
+	{button "throw_smoke_mass_on_self"}	; 2026-12-04 owner: "Adjust the auto scripts and add them in to infantry bar": was button throw_smoke_mass (file was named with a space, now with _)
 	{apply_to_all}
 	{ShowCount}
 	{instructions
@@ -14,7 +14,7 @@
 		{reserve_hands}
 
 		{fsm_request "throw"}
-		{effect "throw_smoke"} ; event of unit doing it
+		{effect "throw_smoke_on_self"}	; 2026-12-04 was effect throw_smoke, the same as the plain auto throw ; event of unit doing it
 
 		{unreserve_hands}
 		{install "x" 0 exact_placement}

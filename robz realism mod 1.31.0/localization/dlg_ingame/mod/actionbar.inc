@@ -14,6 +14,19 @@
 {"enginetoggle"
 {"action" "Toggle the engine on and off"}
 }
+; 2026-12-04 owner: "Adjust the auto scripts and add them in to infantry bar": hint texts for the squad smoke buttons
+{"throw_smoke_mass" "Squad smoke screen"}
+{"throw_smoke_mass"
+{"action" "Every selected soldier with a smoke grenade throws one towards the clicked point"}
+}
+{"throw_smoke_mass_from_point" "Squad smoke screen from a point"}
+{"throw_smoke_mass_from_point"
+{"action" "Every selected soldier with a smoke grenade moves to the clicked point and throws one from there"}
+}
+{"throw_smoke_mass_on_self" "Squad smoke on own position"}
+{"throw_smoke_mass_on_self"
+{"action" "Every selected soldier with a smoke grenade drops one at their feet"}
+}
 {"call_84_smoke" "25LB Smoke Barrage"}
 {"call_84_smoke"
 {"action" "Click once in position to call off map battery of 8 25LB guns each firing 3 smoke shells each"}

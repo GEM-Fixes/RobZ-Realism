@@ -11,6 +11,19 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Squad smoke buttons: auto actions fixed and on the infantry bar (2026-12-04, not run in the game)
+
+Owner: "Adjust the auto scripts and add them in to infantry bar."
+
+- interface/action: "auto_throw_smoke_mass_on self.set" is now auto_throw_smoke_mass_on_self.set and really drops
+  the smoke on the squad (effect throw_smoke_on_self, button throw_smoke_mass_on_self). It was a copy of the
+  plain auto throw.
+- set/panel_control/right_attack.set: auto_throw_smoke_mass and auto_throw_smoke_mass_on_self added.
+- scrape.set uses its own button name scrape (picture follows); hedgehog_big pictures renamed with the
+  underscore so the game finds them.
+- Hint texts for the three squad smoke buttons (localization/dlg_ingame/mod/actionbar.inc).
+- Not done: a fortification tab of its own. The game loads three button groups only; see open items N-204.
+
 ## Action icon for the mass smoke throw, first sample (2026-12-04, not seen in the game)
 
 Owner: "build an MVP for one of the action buttons so I can examine it".
