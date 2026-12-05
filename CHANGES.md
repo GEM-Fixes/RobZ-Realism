@@ -13,6 +13,11 @@ yet: the map picture batch, still running.
 
 ## Direct-fire guns: gravity from the real max range, capped at the Brummbar range (2026-12-05, not run in the game)
 
+UNDONE the same day. Owner 2026-12-05: "No undo that. Keep the direct fire guns on the scale they were on. Just note this for
+future theory."
+The 194 gun files and range_scale.rules.inc are back to their state before commit a7b0341c8. The rule stays
+written down in notes/robz-direct-gravity.md as theory only. The entry below is kept as the record of the try.
+
 Owner 2026-12-05: "Direct fire guns should use the scaled max range where 250 equals 2km vs their actual full range
 scaled to determine the amount of gravity needed. Only exception is there should be a cap like things like the brumbar
 had so things can't hill camp".

@@ -12,5 +12,4 @@
 		("damage_heat" damage(100) max(180))
 	}
 	("accuracy_curve_direct_howitz_180m" r1(0.475) heat(0.625) ap(0.55)) ;0,65 0,75 0,7
-	{gravity 21.953}	; 2026-12-05 directgrav (owner: "Direct fire guns should use the scaled max range where 250 equals 2km vs their actual full range scaled to determine the amount of gravity needed. Only exception is there should be a cap like things like the brumbar had so things cant hill camp"): 45 deg range = real max range 7022 m [H] x 0.125 (250 game m = 2000 real m) = 877.8 m; gravity = 435^2 / (9.82 x 877.8) at speed 435; was gravity 4 (blocks with their own gravity now follow this line: fg 10)
 }

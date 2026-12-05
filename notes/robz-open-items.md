@@ -8091,6 +8091,9 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   now tighten; max range unchanged; 2-PC MP no out of sync.
                   Notes: robz-vetaudit.md (last section). BALANCE.md 0zzzzzb.
                   Records: E:/arsenal-tmp/wave23/vetbonus.records.md.
+            N-229 CLOSED 2026-12-05, UNDONE. Owner: "No undo that. Keep the direct fire guns on the scale they
+            were on. Just note this for future theory." Gun files restored; rule kept in
+            notes/robz-direct-gravity.md as theory only; nothing to test. The result below is the record.
             N-229 RESULT 02:33 2026-12-05 direct-fire gun gravity (job directgrav), owner: "Direct fire
                   guns should use the scaled max range where 250 equals 2km vs their actual full range scaled to
                   determine the amount of gravity needed. Only exception is there should be a cap like things like

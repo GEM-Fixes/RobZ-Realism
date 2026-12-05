@@ -372,3 +372,5 @@ A new group needs: a name (a-z 0-9 _), an aim (direct, adaptive, curved or prese
   0.125, capped at 1466 m (the Brummbar 45 deg range before) and raised where the gun elevation limit would block the
   aimed range. Aimed ranges unchanged; `aa_autocannon` and the indirect groups unchanged. The group notes in
   range_scale.rules.inc say so; tools/rangescale reads the new per-ammo lines.
+  UNDONE 2026-12-05 (owner: "Keep the direct fire guns on the scale they were on. Just note this for future
+  theory."): the bullet above is not live; direct-fire guns keep their earlier gravity.

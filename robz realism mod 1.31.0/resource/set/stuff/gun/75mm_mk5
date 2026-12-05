@@ -17,8 +17,5 @@
 		{range 170 170}
 	}
 	("accuracy_medium")
-	{gravity 26.616}	; 2026-12-05 directgrav (owner: "Direct fire guns should use the scaled max range where 250 equals 2km vs their actual full range scaled to determine the amount of gravity needed. Only exception is there should be a cap like things like the brumbar had so things cant hill camp"): 45 deg range = real max range 12802 m [H] x 0.125 (250 game m = 2000 real m) = 1600.3 m, capped at 1466 m (the Brummbar 45 deg range before: speed 240 gravity 4); gravity = 619^2 / (9.82 x 1466) at speed 619; was gravity 1.5
-	{parameters "wp" {gravity 14.891}}	; 2026-12-05 directgrav (owner: "Direct fire guns should use the scaled max range where 250 equals 2km vs their actual full range scaled to determine the amount of gravity needed. Only exception is there should be a cap like things like the brumbar had so things cant hill camp"): wp speed 463, same 45 deg range 1466 m; was gravity 10
-	{parameters "fg" {gravity 14.891}}	; 2026-12-05 directgrav (owner: "Direct fire guns should use the scaled max range where 250 equals 2km vs their actual full range scaled to determine the amount of gravity needed. Only exception is there should be a cap like things like the brumbar had so things cant hill camp"): fg speed 463, same 45 deg range 1466 m; was gravity 10
 }
 

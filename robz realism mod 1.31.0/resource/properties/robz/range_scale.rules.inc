@@ -220,7 +220,7 @@
 			 "90mm_m3_m36" "90mm_m3_m36_vet" "90mm_m3_vet" "90mm_m90_53" "90mm_m90_53_vet" "93mm_vickers" "np_76mm_f22"}
 		; 40mm_oqf2pdr_lj (Littlejohn 2-pdr, rounds audit 2026-11-29): tier minimum 170 as the plain 2-pdr (1/8 of 1400 m real effective);
 		; speed = real APSV Mk II MV 1189 m/s; the calibre x MV fit would give 190, too long for a 1400 m gun [V numbers, I reason]
-		{note "tiers 170-250 by calibre and MV, +10 veteran, +20 elite; speed = the AP muzzle velocity; gravity per round = speed^2 / (9.82 x R45), R45 = real max range x 0.125 (250 game m = 2000 real m), capped at 1466 m (the Brummbar 45 deg range before), raised where the gun elevation limit would block the aimed range (directgrav 2026-12-05, notes/robz-weapon-scales.md) [I, T]"}	; 2026-12-05 directgrav: note was gravity 1.5 [I]
+		{note "tiers 170-250 by calibre and MV, +10 veteran, +20 elite; speed = the AP muzzle velocity; gravity 1.5 [I]"}
 		{exception "28mm_spzb41" {why "squeeze-bore 1400 m/s: range_minimum 150 [V]; the calibre x MV fit overshoots (tier 190)"}}
 		{exception "47mm_m47_32" {why "speed scale 1.43 vs class median 1.00"}}
 		{exception "57mm_type97" {why "speed 355 = the real low-velocity 57 mm [V]; range 180, a range_minimum tier inside the HV group"}}
@@ -258,7 +258,7 @@
 			 "210mm_mrs18_2" "280mm_gun_2" "75mm_41m" "75mm_kwk37" "75mm_kwk37_2" "75mm_leig18" "75mm_m2" "75mm_m2a" "75mm_stuk37"
 			 "75mm_type41" "75mm_type99" "76mm_1909" "76mm_kt26" "76mm_m43" "76mm_qf13" "76mm_qf3" "88mm_oqfmk2_2" "88mm_oqfmk2_2_vet"
 			 "95mm_oqf" "qf45"}
-		{note "tiers 180-210; gravity per round = speed^2 / (9.82 x R45), R45 = real max range x 0.125 (250 game m = 2000 real m), capped at 1466 m (the Brummbar 45 deg range before), raised where the gun elevation limit would block the aimed range (directgrav 2026-12-05, notes/robz-weapon-scales.md) [I, T]"}	; 2026-12-05 directgrav: note was gravity 4 [I]
+		{note "tiers 180-210; gravity 4 [I]"}
 		{exception "105mm_stuh42" {why "base speed 390 vs HE 470: fg speed 470 = real [V]; 390 is the HEAT base [I]"}}
 		{exception "105mm_stuh42_vet" {why "same as 105mm_stuh42"}}
 		{exception "120mm_type97" {why "gravity 6 [V]"}}

@@ -17,5 +17,4 @@
 	}
 	; canister block removed: owner 32.4 "drop it" 2026-11-29; Italian 37/40: no canister for this gun (the old block set range 100 only) (notes/robz-canister-speed-research.md sec 4)
 	("accuracy_low")
-	{gravity 87.938}	; 2026-12-05 directgrav (owner: "Direct fire guns should use the scaled max range where 250 equals 2km vs their actual full range scaled to determine the amount of gravity needed. Only exception is there should be a cap like things like the brumbar had so things cant hill camp"): 45 deg range = real max range 5811 m [E] x 0.125 (250 game m = 2000 real m) = 726.4 m; gravity = 792^2 / (9.82 x 726.4) at speed 792; was gravity none (engine default) (blocks with their own gravity now follow this line: wp 10, fg 10)
 }

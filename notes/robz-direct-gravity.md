@@ -1,5 +1,12 @@
 # RobZ Realism 1.31.0: gravity of the direct-fire guns (directgrav, 2026-12-05)
 
+STATUS: NOT IN THE MOD. FUTURE THEORY ONLY.
+Owner 2026-12-05: "No undo that. Keep the direct fire guns on the scale they were on. Just note this for
+future theory."
+The change (commit a7b0341c8) was undone the same day: all 194 gun files and range_scale.rules.inc are back to
+their state before it, byte for byte, and the direct-fire guns keep the gravity scale they had. Everything below
+describes the rule as it was tried, for later reference. Do not apply it without a new owner go.
+
 What this is : the gravity rule for direct-fire guns and direct modes, the cap, and every value set.
 Owner words  : "Direct fire guns should use the scaled max range where 250 equals 2km vs their actual full range
                scaled to determine the amount of gravity needed. Only exception is there should be a cap like

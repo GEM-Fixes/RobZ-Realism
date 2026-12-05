@@ -146,6 +146,10 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 
 ## 0zzzzzc. Direct-fire guns: gravity from the real max range x 0.125, capped at the Brummbar range
 
+NOT IN THE MOD (undone 2026-12-05). Owner 2026-12-05: "No undo that. Keep the direct fire guns on the scale they were on. Just note this for
+future theory."
+No value below is live: the direct-fire guns keep the gravity they had before. Kept as theory only.
+
 Owner 2026-12-05: "Direct fire guns should use the scaled max range where 250 equals 2km vs their actual full range
 scaled to determine the amount of gravity needed. Only exception is there should be a cap like things like the brumbar
 had so things can't hill camp". Not run in the game [T]. Full table: notes/robz-direct-gravity.md.
