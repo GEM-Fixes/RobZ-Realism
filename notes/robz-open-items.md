@@ -7814,6 +7814,18 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   gravity 1 (no round). (3) Game test: AS42, Semovente 75/18, Turan II and vet, Semovente 90/53
                   vet fire AP and HE at 100-250 m, shots land on target.
                   Records: E:/arsenal-tmp/wave23/axisgrav.records.md.
+            N-213 RESULT 00:44 2026-12-05 Tree line matches the map trees, owner: "Trees / Add a copy /
+                  Have a fall back in case it didnt spawn". DONE [T]: tree_attach_line picks per tree by terrain_fx
+                  (ground under the line): 3 types per ground for grass, ground, snow, sand, road, country_road,
+                  rock from a census of 227265 trees on 243 MP maps; other grounds keep tree_attach. 10 copies
+                  robz_tree_<type> point at the original models; NONE has a sniper seat (models lack seat bones).
+                  Fallback: no runtime check of a failed spawn is possible in data; build-time verify.js (PASS) +
+                  final else tree_attach. Alert robz_tree_line_in_water. BALANCE.md 0zzzzt.
+                  OPEN: (1) seat on matched trees needs new models with seat bones and ladder (owner call). (2) Ground-
+                  only maps (29 of 186, some desert) get firs. (3) No season texture on spawned trees. (4) Game test:
+                  put a tree line on grass, snow, sand, road and on a ground-only map: 5 trees of the table types
+                  stand, no Resource not found in game.log; on shallow water or mud: tree_attach with a working seat.
+                  Records: E:/arsenal-tmp/wave23/treematch.records.md.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

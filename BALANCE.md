@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzt. Tree line: trees picked by the ground under them, copies of the map trees (2026-12-05)
 0zzzzs. Axis minor guns: 41.M speed, gravity refit after the speed fixes (2026-12-05)
 0zzzzq. Axis minor guns: AP and HEAT tables and speeds set from the two surveys, dead blocks removed (2026-12-05)
 0zzzzp. Squad auto smoke: a readied grenade goes off when the man is hit (2026-12-05)
@@ -132,6 +133,54 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzt. Tree line: trees picked by the ground under them, copies of the map trees
+
+Owner 2026-12-05: "Trees / Add a copy / Have a fall back in case it didnt spawn". Asked: how should the trees
+of the tree action match the trees on the map, and the terrain type where there are none. Not run in the game [T].
+Records: E:/arsenal-tmp/wave23/treematch.records.md.
+
+How: the script condition terrain_fx reads the ground material of the map cell under the tree line entity
+(eIA_If.cpp eCondition_TerrainFX, the target is the line itself), so one material decides all 5 trees. Trees
+standing nearby can not be read from data. Census: every tree entity (flora/tree and flora/conifer defs) on the 243
+multiplayer maps the mod offers (186 mod map folders, 57 base game maps it does not replace), material of the
+map.net cell under each tree [V file read]. Picks: the 3 most common types per ground, leaving out tree_attach
+(the default), fir_bush and pine_smallest (bush forms), tree_broken1 and the cactuses. Each tree rolls once,
+weighted by the counts. Grounds with fewer than 500 map trees keep tree_attach.
+
+| ground (terrain_fx) | map trees | tree 1 (count)        | tree 2 (count)        | tree 3 (count)          |
+|---------------------|-----------|-----------------------|-----------------------|-------------------------|
+| grass               |     88789 | fir (16964)           | pine_small (11462)    | fir_small (6250)        |
+| ground              |     70013 | fir (7538)            | pine_small (5228)     | new_tree33 (5194)       |
+| snow                |     59857 | fir (20654)           | fir_small (6255)      | pine_small (4684)       |
+| sand                |      5202 | palm4 (1526)          | palm1_a (961)         | cropped_tree (617)      |
+| road                |      1450 | poplar_evr (288)      | new_tree33 (156)      | topol02 (107)           |
+| country_road        |       701 | fir (98)              | pine_small (65)       | fir_small (50)          |
+| rock                |       657 | fir (91)              | pine_small (75)       | new_fir2 (71)           |
+| shallow_water       |       353 | tree_attach (default) | too few map trees     |                         |
+| mud                 |        57 | tree_attach (default) | too few map trees     |                         |
+| ice                 |        39 | tree_attach (default) | too few map trees     |                         |
+| bridge              |        28 | tree_attach (default) | too few map trees     |                         |
+| puddle              |        10 | tree_attach (default) | too few map trees     |                         |
+| water               |         3 | tree_attach (default) | too few map trees     |                         |
+| bridge_wood         |         2 | tree_attach (default) | too few map trees     |                         |
+
+Limits: 29 of the 186 mod maps are painted as plain "ground" almost everywhere (95% or more of the cells), among
+them desert maps (2v2_sidi_el-barrani, 3v3_tobruk_outskirts, 6v6_desert_plains): there a line gets the ground
+picks (fir, pine_small, new_tree33). terrain_fx can not tell the climate; no season or map condition exists.
+The spawned trees take no season texture (map trees carry a TexMod such as winter variants).
+
+Copies: robz_tree_fir, _pine_small, _fir_small, _new_tree33, _palm4, _palm1_a, _cropped_tree, _poplar_evr,
+_topol02, _new_fir2. Each is the effective def (mod copy where the mod has one, else base game) with the
+Extension pointed at the original model (../../../flora/<group>/<type>/<model>.mdl, the vanilla ../ pattern of
+shell_ap_28.def). Sniper seat: none of the 10. The seat of tree_attach needs bones 1, door01,
+node_ladder_bottom, node_ladder_top and an attach volume; no map tree model has them, so lines on the 7 grounds
+have no sniper seat. Giving them one needs a new model per tree (seat bones and the ladder added), owner call.
+
+Fallback: a spawn whose entity is not made runs nothing and has no else; a spawned tree can not reach the line
+(the delay command has no instigator); no condition reads nearby entities. So no check after the spawn exists in
+data. Instead: verify.js checks at build time that each spawned name has a def, its model and the model files
+exist (PASS, 11 names, 5 bones), and the final else spawns tree_attach. Item use unchanged.
 
 ## 0zzzzs. Axis minor guns: 41.M speed, gravity refit after the speed fixes
 

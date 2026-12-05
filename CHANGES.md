@@ -11,6 +11,22 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Tree line: trees picked by the ground under them, copies of the map trees (2026-12-05, not run in the game)
+
+Owner 2026-12-05, asked how the tree line action should match the trees of the map:
+"Trees / Add a copy / Have a fall back in case it didnt spawn".
+
+- The tree line (item "tree", entity tree_attach_line) now spawns, per tree, one of the 3 tree types that maps
+  most often stand on the ground material under the line: grass, ground, snow, sand, road, country_road, rock.
+  Count of 227265 map trees on 243 multiplayer maps (186 mod maps, 57 base game maps the mod does not replace).
+  Any other ground keeps the plain tree_attach (with its sniper seat). Table: BALANCE.md 0zzzzt.
+- 10 new tree entities robz_tree_<type> (resource/entity/service/flora_spawn): copies of the map tree defs that
+  point at the original models. None has a sniper seat: the map tree models have no seat bones.
+- Fallback: a script can not see that a spawn failed, so every name is checked at build time (verify.js) and every
+  ground not in the table spawns tree_attach. New alert robz_tree_line_in_water (line put down on water).
+- Files: set/interaction_entity/dummy.inc (tree_attach_line block), 10 new defs. Records:
+  E:/arsenal-tmp/wave23/treematch.records.md.
+
 ## Axis minor guns: 41.M speed, gravity refit after the speed fixes (2026-12-05, not run in the game)
 
 Owner 2026-12-05: "Pick the real speed for the 41.m and its vet". Owner rule: the max range of a round is its

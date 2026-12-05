@@ -1,0 +1,24 @@
+;=====================================================================================================================
+; robz_tree_topol02.def   RobZ Realism: tree for the tree line action (entity tree_attach_line, script in
+;                 resource/set/interaction_entity/dummy.inc), picked when the ground under the line is one where
+;                 maps most often stand this tree type (table: notes BALANCE.md section 0zzzzt).
+; 2026-12-05 owner: "Add a copy / Have a fall back in case it didnt spawn" (job treematch)
+;   Copy of base game entity/e1.pak flora/tree/topol02/topol02.def
+;   as of 2026-12-05; only the Extension line differs: it points at the original model, no model files copied.
+;   Sniper seat: NONE. The original model has no seat bones (1, door01, node_ladder_bottom, node_ladder_top) and
+;   no attach volume, so the placer and ladder boarder of tree_attach can not be added; only tree_attach has the seat.
+;   If the original def changes later, copy the change here too.
+;=====================================================================================================================
+
+{game_entity
+    (include "/properties/tree.inc")
+	{props  "normal_light" "invisible_crown"}
+	{Extension "../../../flora/tree/topol02/topol02.mdl"}	; 2026-12-05 owner: "Add a copy / Have a fall back in case it didnt spawn": the original tree model by path (vanilla pattern ../x/x.mdl, the model reads its own files from its own folder)
+	{Volume "crown"
+	{able {visible 0}}
+	}
+	{Volume "bole"
+		{able {bullet 0}}
+	}
+	{NoGroupMesh 1}
+}

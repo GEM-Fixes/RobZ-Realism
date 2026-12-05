@@ -720,3 +720,18 @@ Nothing has run in the game [T]; none of these should print in a normal match.
 | robz_auto_smoke_deploy_no_     | human.inc {on "robz_auto_smoke_deploy"},  | the deploy ran without the 20 s    |
 | cooldown                       | first line                                | cooldown tag: called from          |
 |                                |                                           | somewhere else                     |
+
+## Tree line, treematch (main mod, set/interaction_entity/dummy.inc, 2026-12-05)
+
+Owner 2026-12-05: "Trees / Add a copy / Have a fall back in case it didnt spawn" (BALANCE.md 0zzzzt, open items N-213).
+Nothing has run in the game [T]; it should not print in a normal match.
+
+| alert                          | where                                     | means                              |
+|--------------------------------|-------------------------------------------|------------------------------------|
+| robz_tree_line_in_water        | dummy.inc {"tree_attach_line"} {on spawn},| a tree line was put down on a cell |
+|                                | the terrain_fx "water" and "deep_water"   | whose ground is water or deep      |
+|                                | branches (free: only after the 7 ground   | water; the plain tree_attach trees |
+|                                | tests failed, once per line)              | spawn there as before              |
+
+Checked and not alerted: a spawn that makes no entity runs nothing and has no else, so a failed tree can not
+raise an alert from data; the names are checked at build time instead (verify.js, records).

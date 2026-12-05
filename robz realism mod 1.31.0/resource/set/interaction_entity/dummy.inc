@@ -61,14 +61,83 @@
 		}
 	}
 } ;long trench
-{"tree_attach_line"
+{"tree_attach_line"	; 2026-12-05 owner: "Add a copy / Have a fall back in case it didnt spawn" (job treematch): each of the 5 trees is picked by the ground material under the line
+;   (terrain_fx tests the ground under the line entity itself, eIA_If.cpp eCondition_TerrainFX: one material for all 5).
+;   Per ground: the 3 tree types maps stand most on that ground (census of 243 multiplayer maps, notes BALANCE.md 0zzzzt),
+;   Branch actions follow the condition directly (eIA_If.cpp eAction_If::Read, no extra braces).
+;   Branch actions follow each condition directly, no extra braces (eIA_If.cpp eAction_If::Read).
+;   one roll per tree, weighted by the census counts; a rand in an else chain is a fresh roll, so p2 = w2 / (w2 + w3).
+;   robz_tree_<type> = copies of the map trees (resource/entity/service/flora_spawn), they have NO sniper seat.
+;   Any other ground (shallow_water, mud, ice, puddle, swamp, bridge, undefined): the plain tree_attach as before (seat kept).
+;   Fallback: a spawn whose entity is not made runs nothing and has no else branch, and a tree can not report back to the
+;   line (the delay command has no instigator), so no check after the spawn is possible from data. Safety instead: every
+;   robz_tree_ name below was checked at build time to resolve to a def whose model exists (job treematch verify.js),
+;   and every ground not in the table spawns tree_attach. The item is used up as before.
 	{on spawn
 		{delay 0.2
-			{spawn "tree_attach" "tree1" x }
-			{spawn "tree_attach" "tree2" x }
-			{spawn "tree_attach" "tree3" x }
-			{spawn "tree_attach" "tree4" x }
-			{spawn "tree_attach" "tree5" x }
+			{if terrain_fx "grass"	; fir 16964, pine_small 11462, fir_small 6250 of 88789 map trees on grass
+					{if rand 0.49 {spawn "robz_tree_fir" "tree1" x} else rand 0.65 {spawn "robz_tree_pine_small" "tree1" x} else {spawn "robz_tree_fir_small" "tree1" x}}
+					{if rand 0.49 {spawn "robz_tree_fir" "tree2" x} else rand 0.65 {spawn "robz_tree_pine_small" "tree2" x} else {spawn "robz_tree_fir_small" "tree2" x}}
+					{if rand 0.49 {spawn "robz_tree_fir" "tree3" x} else rand 0.65 {spawn "robz_tree_pine_small" "tree3" x} else {spawn "robz_tree_fir_small" "tree3" x}}
+					{if rand 0.49 {spawn "robz_tree_fir" "tree4" x} else rand 0.65 {spawn "robz_tree_pine_small" "tree4" x} else {spawn "robz_tree_fir_small" "tree4" x}}
+					{if rand 0.49 {spawn "robz_tree_fir" "tree5" x} else rand 0.65 {spawn "robz_tree_pine_small" "tree5" x} else {spawn "robz_tree_fir_small" "tree5" x}}
+			 else terrain_fx "ground"	; fir 7538, pine_small 5228, new_tree33 5194 of 70013 map trees on ground
+					{if rand 0.42 {spawn "robz_tree_fir" "tree1" x} else rand 0.50 {spawn "robz_tree_pine_small" "tree1" x} else {spawn "robz_tree_new_tree33" "tree1" x}}
+					{if rand 0.42 {spawn "robz_tree_fir" "tree2" x} else rand 0.50 {spawn "robz_tree_pine_small" "tree2" x} else {spawn "robz_tree_new_tree33" "tree2" x}}
+					{if rand 0.42 {spawn "robz_tree_fir" "tree3" x} else rand 0.50 {spawn "robz_tree_pine_small" "tree3" x} else {spawn "robz_tree_new_tree33" "tree3" x}}
+					{if rand 0.42 {spawn "robz_tree_fir" "tree4" x} else rand 0.50 {spawn "robz_tree_pine_small" "tree4" x} else {spawn "robz_tree_new_tree33" "tree4" x}}
+					{if rand 0.42 {spawn "robz_tree_fir" "tree5" x} else rand 0.50 {spawn "robz_tree_pine_small" "tree5" x} else {spawn "robz_tree_new_tree33" "tree5" x}}
+			 else terrain_fx "snow"	; fir 20654, fir_small 6255, pine_small 4684 of 59857 map trees on snow
+					{if rand 0.65 {spawn "robz_tree_fir" "tree1" x} else rand 0.57 {spawn "robz_tree_fir_small" "tree1" x} else {spawn "robz_tree_pine_small" "tree1" x}}
+					{if rand 0.65 {spawn "robz_tree_fir" "tree2" x} else rand 0.57 {spawn "robz_tree_fir_small" "tree2" x} else {spawn "robz_tree_pine_small" "tree2" x}}
+					{if rand 0.65 {spawn "robz_tree_fir" "tree3" x} else rand 0.57 {spawn "robz_tree_fir_small" "tree3" x} else {spawn "robz_tree_pine_small" "tree3" x}}
+					{if rand 0.65 {spawn "robz_tree_fir" "tree4" x} else rand 0.57 {spawn "robz_tree_fir_small" "tree4" x} else {spawn "robz_tree_pine_small" "tree4" x}}
+					{if rand 0.65 {spawn "robz_tree_fir" "tree5" x} else rand 0.57 {spawn "robz_tree_fir_small" "tree5" x} else {spawn "robz_tree_pine_small" "tree5" x}}
+			 else terrain_fx "sand"	; palm4 1526, palm1_a 961, cropped_tree 617 of 5202 map trees on sand
+					{if rand 0.49 {spawn "robz_tree_palm4" "tree1" x} else rand 0.61 {spawn "robz_tree_palm1_a" "tree1" x} else {spawn "robz_tree_cropped_tree" "tree1" x}}
+					{if rand 0.49 {spawn "robz_tree_palm4" "tree2" x} else rand 0.61 {spawn "robz_tree_palm1_a" "tree2" x} else {spawn "robz_tree_cropped_tree" "tree2" x}}
+					{if rand 0.49 {spawn "robz_tree_palm4" "tree3" x} else rand 0.61 {spawn "robz_tree_palm1_a" "tree3" x} else {spawn "robz_tree_cropped_tree" "tree3" x}}
+					{if rand 0.49 {spawn "robz_tree_palm4" "tree4" x} else rand 0.61 {spawn "robz_tree_palm1_a" "tree4" x} else {spawn "robz_tree_cropped_tree" "tree4" x}}
+					{if rand 0.49 {spawn "robz_tree_palm4" "tree5" x} else rand 0.61 {spawn "robz_tree_palm1_a" "tree5" x} else {spawn "robz_tree_cropped_tree" "tree5" x}}
+			 else terrain_fx "road"	; poplar_evr 288, new_tree33 156, topol02 107 of 1450 map trees on road
+					{if rand 0.52 {spawn "robz_tree_poplar_evr" "tree1" x} else rand 0.59 {spawn "robz_tree_new_tree33" "tree1" x} else {spawn "robz_tree_topol02" "tree1" x}}
+					{if rand 0.52 {spawn "robz_tree_poplar_evr" "tree2" x} else rand 0.59 {spawn "robz_tree_new_tree33" "tree2" x} else {spawn "robz_tree_topol02" "tree2" x}}
+					{if rand 0.52 {spawn "robz_tree_poplar_evr" "tree3" x} else rand 0.59 {spawn "robz_tree_new_tree33" "tree3" x} else {spawn "robz_tree_topol02" "tree3" x}}
+					{if rand 0.52 {spawn "robz_tree_poplar_evr" "tree4" x} else rand 0.59 {spawn "robz_tree_new_tree33" "tree4" x} else {spawn "robz_tree_topol02" "tree4" x}}
+					{if rand 0.52 {spawn "robz_tree_poplar_evr" "tree5" x} else rand 0.59 {spawn "robz_tree_new_tree33" "tree5" x} else {spawn "robz_tree_topol02" "tree5" x}}
+			 else terrain_fx "country_road"	; fir 98, pine_small 65, fir_small 50 of 701 map trees on country_road
+					{if rand 0.46 {spawn "robz_tree_fir" "tree1" x} else rand 0.57 {spawn "robz_tree_pine_small" "tree1" x} else {spawn "robz_tree_fir_small" "tree1" x}}
+					{if rand 0.46 {spawn "robz_tree_fir" "tree2" x} else rand 0.57 {spawn "robz_tree_pine_small" "tree2" x} else {spawn "robz_tree_fir_small" "tree2" x}}
+					{if rand 0.46 {spawn "robz_tree_fir" "tree3" x} else rand 0.57 {spawn "robz_tree_pine_small" "tree3" x} else {spawn "robz_tree_fir_small" "tree3" x}}
+					{if rand 0.46 {spawn "robz_tree_fir" "tree4" x} else rand 0.57 {spawn "robz_tree_pine_small" "tree4" x} else {spawn "robz_tree_fir_small" "tree4" x}}
+					{if rand 0.46 {spawn "robz_tree_fir" "tree5" x} else rand 0.57 {spawn "robz_tree_pine_small" "tree5" x} else {spawn "robz_tree_fir_small" "tree5" x}}
+			 else terrain_fx "rock"	; fir 91, pine_small 75, new_fir2 71 of 657 map trees on rock
+					{if rand 0.38 {spawn "robz_tree_fir" "tree1" x} else rand 0.51 {spawn "robz_tree_pine_small" "tree1" x} else {spawn "robz_tree_new_fir2" "tree1" x}}
+					{if rand 0.38 {spawn "robz_tree_fir" "tree2" x} else rand 0.51 {spawn "robz_tree_pine_small" "tree2" x} else {spawn "robz_tree_new_fir2" "tree2" x}}
+					{if rand 0.38 {spawn "robz_tree_fir" "tree3" x} else rand 0.51 {spawn "robz_tree_pine_small" "tree3" x} else {spawn "robz_tree_new_fir2" "tree3" x}}
+					{if rand 0.38 {spawn "robz_tree_fir" "tree4" x} else rand 0.51 {spawn "robz_tree_pine_small" "tree4" x} else {spawn "robz_tree_new_fir2" "tree4" x}}
+					{if rand 0.38 {spawn "robz_tree_fir" "tree5" x} else rand 0.51 {spawn "robz_tree_pine_small" "tree5" x} else {spawn "robz_tree_new_fir2" "tree5" x}}
+			 else terrain_fx "water"	; ALERT robz_tree_line_in_water, notes/robz-script-alerts.md
+					{con "ROBZ-ALERT robz_tree_line_in_water: tree line put down on water (terrain_fx water), plain tree_attach trees spawned as before, in dummy.inc tree_attach_line"}
+					{spawn "tree_attach" "tree1" x }
+					{spawn "tree_attach" "tree2" x }
+					{spawn "tree_attach" "tree3" x }
+					{spawn "tree_attach" "tree4" x }
+					{spawn "tree_attach" "tree5" x }
+			 else terrain_fx "deep_water"	; ALERT robz_tree_line_in_water
+					{con "ROBZ-ALERT robz_tree_line_in_water: tree line put down on deep water (terrain_fx deep_water), plain tree_attach trees spawned as before, in dummy.inc tree_attach_line"}
+					{spawn "tree_attach" "tree1" x }
+					{spawn "tree_attach" "tree2" x }
+					{spawn "tree_attach" "tree3" x }
+					{spawn "tree_attach" "tree4" x }
+					{spawn "tree_attach" "tree5" x }
+			 else	; default: no ground in the table, the plain tree_attach (with the sniper seat) as before
+					{spawn "tree_attach" "tree1" x }
+					{spawn "tree_attach" "tree2" x }
+					{spawn "tree_attach" "tree3" x }
+					{spawn "tree_attach" "tree4" x }
+					{spawn "tree_attach" "tree5" x }
+			}
 		}
 	}
 }
