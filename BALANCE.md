@@ -161,9 +161,9 @@ set/interaction_entity/robz_karl.inc (new, Karl only), entity.set, entity/-vehic
 | gun wear pool                | g1 table, 5 steps, then explosion      | none (props robz_gun_fixed out)              |
 | crash, struck                | medium tank AND gun fixed rows (a      | medium tank rows only: tracks, stall, never  |
 |                              | heavy tank at 3.33 km/h disabled it)   | a wreck                                      |
-| end of the tank wear pool    | wreck                                  | dead hulk: immobile, gun out, crew out, not  |
-|                              |                                        | exploded, cannot be crewed                   |
-| other knock-outs (pierce     | wreck                                  | dead hulk                                    |
+| end of the tank wear pool    | wreck                                  | quiet death: stock death script (kill and    |
+|                              |                                        | loss count), crew out, no explosion          |
+| other knock-outs (pierce     | wreck                                  | quiet death                                  |
 | rows, electrical fire, burn) |                                        |                                              |
 | wreck                        | any knock-out or explosion             | own ammunition fire or detonation, 150 mm+   |
 |                              |                                        | direct hit, bomb hit or bomb burst over E 10 |
@@ -183,7 +183,9 @@ set/interaction_entity/robz_karl.inc (new, Karl only), entity.set, entity/-vehic
 
 Engine: HMG engine pierce already stops it at 0.30 per pierce (tank_medium.inc), unchanged. Wear rung answered
 (owner: "wear by its real plates"; near-miss counts by step in notes/robz-karl.md). Open owner questions in N-238
-(hull pierce knock-outs as a hulk; ammunition fire counts as own ammunition).
+(hull pierce knock-outs; ammunition fire counts as own ammunition). Owner 2026-12-05: "it should still run
+the death script like everything so kills are attributed": the first-build hulk (kept alive, not counted)
+became the quiet death; the kill goes to the shooter of the last hit (notes/robz-karl.md section 3).
 
 ## 0zzzzzi. Self-propelled artillery MP and CP x 1.25; US 81 mm heavy HE resupply +25 %; WP back to special
 

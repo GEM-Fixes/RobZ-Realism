@@ -17,7 +17,10 @@
 ; ---- HARD TO KILL ----
 ;   rule                                              how it is built here
 ;   1 no gun wear pool, tank pool only               karlthor.def: props robz_gun_fixed commented out
-;   2 end of the tank pool = dead hulk                mp_destroy overload: no wreck cause -> robz_karl_hulk
+;   2 end of the tank pool = quiet death              mp_destroy overload: robz_karl_quiet, then the stock death script
+;     2026-12-05 owner: "it should still run the death script like everything so kills are attributed":
+;     every knock-out runs the stock mp_destroy (body break, kill credit, body destroy) in its quiet form. Was: a
+;     scripted hulk (abandoned, player -1, body kept) that the game did not count as lost.
 ;   3 wreck only from own ammunition or a big hit     wreck causes below; explosion overload holds every other explosion
 ;   4 no armour raised, fuel never burns              no armour line; fuel_leak, fuel_fire, fuel_fire_2, robz_fire_engine held
 ;
@@ -58,19 +61,18 @@
 ;   2      one track breaks (random side, the other if it is broken)  rk_w2
 ;   4      loading gear: component gun breaks, the gun cannot fire    rk_w4
 ;   6      engine breaks, the vehicle stops                           rk_w6
-;   10     the pool knock-out: crew out, then the hulk (rule 2)
+;   10     the pool knock-out: crew out, then the quiet death (rule 2)
 ;
 ; ---- Tags (entity tags only, no flag name) ----
-;   robz_karl_hulk     the vehicle is a dead hulk (rule 2), never removed
+;   robz_karl_hulk     the quiet death ran (rule 2), never removed (name kept from the first build)
 ;   robz_karl_wreck    a big hit came (rule 3), never removed
 ;   rk_w2 rk_w4 rk_w6  rung results given, never removed
 ;   rk_pass rk_tl rk_tr rk_sz rk_sm rk_hull rk_s2 rk_s4 rk_s6   scratch of one event, removed in the same event
-;   Existing tags set here: destroyed, abandoned, op_top. Existing flag set here: broken.
+;   Existing tags set here: destroyed, op_top. Flags: none set here (notify_break sets notified_broken).
 ;
 ; ---- Alerts ----
 ;   robz_karl_explosion_held   an explosion was asked with no wreck cause: held. Sources: a stock pierce row with an
 ;                              explosive chance, the end of a burn, a second airborne contact. Nothing happens.
-;   robz_karl_hulk_crew_left   9 s after the hulk a man is still aboard (a last crew_emit runs anyway).
 ;   robz_karl_track_blast_untagged  a blast over 3.0 on a track carried none of the size tags: the
 ;                              size tags may not reach blast_hit, or a sourceless script blast; no track break.
 ;   robz_karl_fuel_held        a fuel or engine fire was asked: none starts (rule 4).
@@ -92,14 +94,19 @@
 	}
 )
 
-; ---- the dead hulk (rule 2): immobile, gun out, crew out, not exploded, not crewable again ----
-;   abandoned: the engine refuses crew for an abandoned vehicle (eActorFSM.cpp:133-140). player -1 as
-;   vehicle.inc leave_unit, after the crew is out [I].
-(define "robz_karl_hulk"
+; ---- the quiet death (rule 2): 2026-12-05 owner: "it should still run the death script like everything so kills are attributed" ----
+;   Runs once (tag robz_karl_hulk), then the caller runs the stock mp_destroy (general_scripts_defines.inc): body
+;   break, stat_break, body destroy. No explosion, blast, shell hole or turret toss: those are only in the explosion
+;   path. Kill credit: notify_break here = stat_notify break once (flag notified_broken; stat_break and
+;   stat_body_break test the same flag, so a later death or wreck never counts again) [V files]. The killer is the
+;   engine damage source of the moment: the round or blast whose handler made this call; from a delay (fire,
+;   burn, pool ko at 7 s) none is set and the stats take the last enemy hitter of the Karl (eSceneStats.cpp
+;   OnKill / TakeInflictor, OnHit) [V engine read, T in game]. Was (first build): a hulk kept alive, abandoned,
+;   flag broken, player -1 at 10 s.
+(define "robz_karl_quiet"
 	{if not tagged "robz_karl_hulk"
-		{tags add "robz_karl_hulk destroyed abandoned"}
-		{damage_report "body" "<c(FF8C00)>Disabled: Abandoned Hulk<c(FFFFFF)>"}
-		{set "broken" 1}
+		{tags add "robz_karl_hulk destroyed"}
+		{damage_report "body" "<c(FF8C00)>Knocked Out<c(FFFFFF)>"}
 		{reset_manual_control}
 		{drop_orders}
 		{able select 0}
@@ -113,32 +120,25 @@
 		{call "engine fullstop"}
 		{crew_emit}
 		{delay 2 {crew_emit}}
-		{delay 4 {crew_emit}}
-		{delay 6 {crew_emit}}
-		{delay 9
-			{if operatable
-				{con "ROBZ-ALERT robz_karl_hulk_crew_left: a man was still aboard the Karl hulk 9 s after it was disabled, put out again, in robz_karl.inc robz_karl_hulk"}
-			}
-			{crew_emit}
-		}
-		{delay 10 {player -1}}	; kick_entity_manager left out: a no-op in this engine (ialint INT_KICK_NOOP, limits INT-15)
 	}
 )
 
-; ---- big hit (rule 3): the wreck, at once on a hulk, after the crew is out on a live Karl ----
+; ---- big hit (rule 3): the wreck, crew out first, then the stock death script ----
+;   2026-12-05 owner: "it should still run the death script like everything so kills are attributed": notify_break
+;   runs at once, inside the hit handler, so the shooter of the big hit gets the kill (skipped by its flag when the
+;   quiet death already ran). At 5 s mp_destroy (rule 2 overload: quiet death, then the stock body destroy; a no-op
+;   on a Karl already dead). No explosion here: robz_karl_wreck only lets a later explosion request pass.
+;   Was: on a hulk mp_destroy at once; on a live Karl destroyed, notify_break, crew out, mp_destroy at 5 s.
 (define "robz_karl_big"
 	{if tagged "robz_karl_wreck"
 		else
 		{tags add "robz_karl_wreck"}
 		{damage_report "body" "<c(FF1F00)>Wrecked By A Heavy Hit<c(FFFFFF)>"}
-		{if tagged "robz_karl_hulk"
-			{call "mp_destroy"}
-			else
-			{tags add "destroyed"}
+		{call "notify_break"}
+		{if not tagged "robz_karl_hulk"
 			{reset_manual_control}
 			{able select 0}
 			{able repaired 0}
-			{call "notify_break"}
 			{crew_emit}
 			{delay 2 {crew_emit}}
 			{delay 4 {crew_emit}}
@@ -290,14 +290,13 @@
 			("robz_open_pick_body")
 		}
 	}
-	; rule 2 and 3: every knock-out ends here; only a wreck cause passes on to the stock wreck
+	; rule 2: every knock-out runs the stock death script in its quiet form, once.
+	;   2026-12-05 owner: "it should still run the death script like everything so kills are attributed". Was: no wreck cause -> the hulk define, no stock death.
 	{on "mp_destroy" overload
-		("robz_karl_wreck_cause")
-		{if tagged "rk_pass"
-			{tags remove "rk_pass"}
-			{inherited}
+		{if tagged "robz_karl_hulk"	; the quiet death already ran: nothing (stock guard body_destroyed comes 2 s later)
 			else
-			("robz_karl_hulk")
+			("robz_karl_quiet")
+			{inherited}
 		}
 	}
 	; rule 3 and 4: an explosion only for a wreck cause or the crew scuttle
@@ -307,7 +306,7 @@
 			{tags remove "rk_pass"}
 			{inherited}
 			else tagged "robz_karl_hulk"
-			{con "ROBZ-ALERT robz_karl_explosion_held: an explosion was asked of the Karl hulk with no wreck cause, held, in robz_karl.inc explosion"}
+			{con "ROBZ-ALERT robz_karl_explosion_held: an explosion was asked of the dead Karl with no wreck cause, held, in robz_karl.inc explosion"}
 			else tagged "abandoned"
 			{inherited}
 			else

@@ -34,17 +34,22 @@ lines). No other unit is touched: the block is named by the entity. Open item N-
 | 1 | no gun wear pool, tank pool only              | `{props "robz_gun_fixed"}` commented out in the def. Crash:    |
 |   |                                               | struck as a medium tank only (tracks break from 13.33 closing, |
 |   |                                               | stall from 26.67, never a wreck)                               |
-| 2 | end of the tank pool is a dead hulk           | mp_destroy overload: without a wreck cause it makes a hulk     |
+| 2 | end of the tank pool is a quiet death         | mp_destroy overload: robz_karl_quiet, then the stock death     |
+|   |                                               | script (stock mp_destroy), once                                |
 | 3 | wreck only from own ammunition or a big hit   | mp_destroy and explosion pass on only for a wreck cause        |
 | 4 | no armour raised; fuel never burns; no        | no armour line changed; fuel_leak, fuel_fire, fuel_fire_2 and  |
 |   | explosion from contact                        | robz_fire_engine do nothing; the airborne contact explosion is |
 |   |                                               | held by the explosion gate                                     |
 
-The hulk: tags robz_karl_hulk, destroyed, abandoned; flag broken 1; tracks, engine and gun destroyed; gun off;
-orders dropped; not selectable, not repairable; crew put out at 0, 2, 4, 6 and 9 s; player -1 at 10 s. Not
-exploded, body not destroyed. The engine refuses crew for an abandoned vehicle (eActorFSM.cpp:133-140) [V].
+The quiet death (owner 2026-12-05: "it should still run the death script like everything so kills are attributed"):
+every mp_destroy on the Karl runs robz_karl_quiet once (tag robz_karl_hulk; destroyed; "Knocked Out"; orders
+dropped; not selectable, not repairable; tracks, engine and gun destroyed; gun off; notify_break; crew put out
+at 0 and 2 s), then {inherited}: the stock mp_destroy (general_scripts_defines.inc) body break, stat_break, body
+destroy. No explosion, blast or turret toss (those are only in the explosion path). It counts as lost, the kill
+is credited, the AI stops on it. Was (first build): a hulk kept alive (abandoned, flag broken, player -1 at
+10 s, body kept), which blocked stat_break and the stock death, so the kill and loss did not count.
 
-Wreck causes (anything else that asks for mp_destroy or an explosion gets the hulk or nothing):
+Explosion causes (any other explosion request is held; mp_destroy always gives the quiet death):
 
 | cause                                   | test                                                         |
 |-----------------------------------------|--------------------------------------------------------------|
@@ -57,7 +62,8 @@ Wreck causes (anything else that asks for mp_destroy or an explosion gets the hu
 
 Big hit [E]: on any volume but the two tracks, a direct hit (bullet_hit) by a round tagged shell_maximum (149 mm
 and up, big rockets, Goliath, the 600 mm Karl rounds) or bomb, or a blast tagged bomb over energy 10. On a live
-Karl: crew out at 0, 2, 4 s, wreck at 5 s. On a hulk: wreck at once.
+Karl: notify_break at once (the big hit shooter gets the kill), crew out at 0, 2, 4 s, the quiet death and stock
+body destroy at 5 s. On a Karl already dead: report only (it is already a destroyed body).
 
 A blast that wears the 15 mm body plate through (break_armor / break_armor_again, name blast, volume body) no
 longer calls mp_destroy; each of the five open seats rolls 0.5 to die, as the stock row.
@@ -94,7 +100,7 @@ Wear rungs (highest step of either pool half; each result once per Karl):
 | 2    | one track breaks (random side; the other if it is broken)    | rk_w2 |
 | 4    | loading gear: component gun breaks, the gun cannot fire      | rk_w4 |
 | 6    | engine breaks, the vehicle stops                             | rk_w6 |
-| 10   | the pool knock-out, then the hulk                            |       |
+| 10   | the pool knock-out, then the quiet death                     |       |
 
 Repair (def `{component ... {RepairTime}}` after the armour macro; a later component line updates the part,
 eActorSerialize.cpp:266-283 [V], precedent m16.def):
@@ -131,8 +137,17 @@ still breaks a track by the track rows (section 2), not by the pool.
 
 ## 3. Not built, and why
 
-- Kill credit for a hulk: the hulk does not call stat_break (a later wreck would count twice) [T: who gets the
-  kill]. kick_entity_manager left out: a no-op in this engine (limits INT-15).
+- Kill credit (closed in files, owner "it should still run the death script like everything so kills are attributed"):
+  stat_notify break takes the engine damage source of the moment (eIA_GameEntity.cpp:830-848), set only while a
+  round or blast hits (eBullet.cpp:701-707, edamageblastwave.cpp:236-239); with none, the stats take the last
+  enemy hitter of the Karl (eSceneStats.cpp:200-202, 382-401, TakeInflictor / OnHit) [V engine read].
+  Pool step 10 and big hit: notify_break inside bullet_hit / blast_hit, so the shooter [V files]. Stock pierce
+  knock-out rows: mp_destroy inside the hit, so the shooter [V files]. Fire, burn and other delayed calls: the
+  last enemy hitter [V code]. Crew killed alone: no vehicle death. A held explosion: no death, nothing counted.
+  Who the game shows as killer: [T]. Twice never: tag robz_karl_hulk stops a second quiet death; the stock
+  body_destroyed tag guards mp_destroy; flag notified_broken guards notify_break, stat_break and
+  stat_body_break (general_scripts_defines.inc:225, vehicle.inc:1525) [V files]. kick_entity_manager left out:
+  a no-op in this engine (limits INT-15).
 - Wear rung tag: done after the owner answer, see section 2 "Wear rung: the real plates".
 - No new ammunition path: the Karl rounds in the inventory volume do not detonate on a hit there (no stock row
   does that today); ammunition fire comes only from the existing safety_fire.inc and cook-off paths.
@@ -142,17 +157,19 @@ still breaks a track by the track rows (section 2), not by the pool.
 
 ## 4. Alerts (notes/robz-script-alerts.md)
 
-robz_karl_explosion_held, robz_karl_hulk_crew_left, robz_karl_track_blast_untagged, robz_karl_fuel_held,
+robz_karl_explosion_held, robz_karl_track_blast_untagged, robz_karl_fuel_held (robz_karl_hulk_crew_left gone
+with the hulk, 2026-12-05),
 robz_karl_op_top_preset.
 
 ## 5. Game checks [T]
 
 1. Spawn a Karl, hit it with 75 mm HE near the hull until the pool rises: a track breaks at step 2, "Loading
-   Gear Damaged" at step 4, "Engine Damaged" at step 6; at step 10 the crew leaves, "Disabled: Abandoned Hulk",
-   no explosion, no wreck model; the hulk cannot be crewed or selected.
+   Gear Damaged" at step 4, "Engine Damaged" at step 6; at step 10 "Knocked Out", the crew leaves, wreck model,
+   no explosion, no thrown turret; the score shows the kill for the shooter and a loss for the owner [T].
 2. 75 mm HE 1 m from a track: the track breaks; 37 mm HE: never.
 3. AP pierce of a track: it breaks at once.
-4. 152 mm HE direct hit on the hull: "Wrecked By A Heavy Hit", crew out, wreck at 5 s. Same on a hulk: wreck.
+4. 152 mm HE direct hit on the hull: "Wrecked By A Heavy Hit", crew out, wreck at 5 s, kill to that gun. On a
+   dead Karl: no second kill or loss.
 5. Bomb burst next to the Karl: wreck; a 105 mm burst: no wreck.
 6. HMG on the engine deck: the engine may stop; no fire ever starts.
 7. A Panther at 20 km/h into the Karl: tracks may break, never disabled outright, never a wreck.

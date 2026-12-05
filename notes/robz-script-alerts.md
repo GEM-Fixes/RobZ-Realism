@@ -928,12 +928,9 @@ in the game [T]. Each alert branch holds only the con line.
 | alert                          | where                                     | means                              |
 |--------------------------------|-------------------------------------------|------------------------------------|
 | robz_karl_explosion_held       | robz_karl.inc, {on "explosion" overload}, | an explosion was asked with no     |
-|                                | final else (two lines: hulk, live Karl)   | wreck cause: held. Expected after  |
+|                                | final else (two lines: dead, live Karl)   | wreck cause: held. Expected after  |
 |                                |                                           | stock pierce explosive rows, a     |
 |                                |                                           | burn end, an airborne contact      |
-| robz_karl_hulk_crew_left       | robz_karl.inc, robz_karl_hulk, delay 9    | a man is still aboard 9 s after    |
-|                                |                                           | the hulk: crew_emit did not empty  |
-|                                |                                           | it (a last crew_emit runs anyway)  |
 | robz_karl_track_blast_untagged | robz_karl.inc, blast_hit on a track       | a blast over 3.0 on a track had no |
 |                                | volume, robz_karl_untagged                | size tag: size tags may not reach  |
 |                                |                                           | blast_hit, or a sourceless script  |
@@ -943,5 +940,8 @@ in the game [T]. Each alert branch holds only the con line.
 | robz_karl_op_top_preset        | robz_karl.inc, spawn                      | the Karl already had op_top at     |
 |                                |                                           | spawn: another rule marks it open  |
 
-Checked and not alerted: a second mp_destroy on a hulk does nothing (burn and pool paths call it more than once,
-normal). A big hit on a wreck does nothing (tag robz_karl_wreck). The rung results fire once each by their tags.
+Checked and not alerted: a second mp_destroy on a dead Karl does nothing (burn and pool paths call it more than
+once, normal). A big hit on a wreck does nothing (tag robz_karl_wreck). The rung results fire once each by their
+tags. 2026-12-05: robz_karl_hulk_crew_left removed with the hulk, owner:
+"it should still run the death script like everything so kills are attributed":
+the Karl now dies by the stock mp_destroy.

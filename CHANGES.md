@@ -18,14 +18,17 @@ change that." then "Batch".
 - New block {"karlthor tank"} in set/interaction_entity/robz_karl.inc (entity.set: one include after cannon.inc);
   no other unit changes.
 - Hard to kill: no gun wear pool (def props robz_gun_fixed out; crashes as a medium tank only). Every knock-out
-  without a wreck cause ends as a dead hulk (immobile, gun out, crew out, not exploded, cannot be crewed). A wreck
+  without a wreck cause ends in the quiet death (stock death script, crew out, not exploded, see below). A wreck
   only from its own ammunition fire or detonation, a 150 mm and up direct hit, or a bomb. No fuel or engine fire;
   explosions without a cause are held; a blast through the body plate no longer wrecks it. No armour changed.
 - Easy to disable: any pierce breaks a track; HE 75 mm and up next to a track breaks it [E]; wear step 2 a track,
   4 the loading gear (gun cannot fire), 6 the engine; open crew (op_top); track repair 190 s, gun 265 s.
 - Wear by its real plates (owner: "wear by its real plates"): def tag sgf_16 sgr_16, was the medium fallback
-  50 / 30. A 105 mm burst within 1 m now adds 3 steps on either half (front was 2); 4 such bursts make the hulk.
-- Notes: notes/robz-karl.md, BALANCE.md 0zzzzzj, robz-script-alerts.md (5 alerts), N-238.
+  50 / 30. A 105 mm burst within 1 m now adds 3 steps on either half (front was 2); 4 such bursts knock it out.
+- Quiet death (owner: "it should still run the death script like everything so kills are attributed"):
+  the dead hulk is gone; every knock-out runs the stock death script once (kill to the shooter, counted lost,
+  wreck model, repair off), crew out, no explosion or thrown turret. Alert robz_karl_hulk_crew_left removed.
+- Notes: notes/robz-karl.md, BALANCE.md 0zzzzzj, robz-script-alerts.md (4 alerts), N-238.
 
 ## Editor blast and fragmentation test spawners (editor only, 2026-12-05, not run in game)
 

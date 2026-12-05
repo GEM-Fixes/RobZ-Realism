@@ -8324,6 +8324,15 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   sgr_30. Near misses to steps 2 / 4 / 6 / 10 [E]: 105 mm within 1 m 1 / 2 / 2 / 4 (front was
                   1 / 2 / 3 / 5); 150 mm within 2 m 1 / 2 / 2 / 4 (same); 75 mm only within 0.2 m 1 / 2 / 2 / 4
                   (front was about 4 / 8 / 12 / never, rear 1 / 2 / 3 / 5). sdllint 6 / 6. Table: robz-karl.md.
+            N-238 ANSWERED 04:15 2026-12-05 owner on the dead hulk: "it should still run the death script like
+                  everything so kills are attributed". DONE [T]: robz_karl.inc mp_destroy overload runs robz_karl_quiet
+                  once (crew out, parts out, repair off, notify_break), then the stock mp_destroy (stat_break, body
+                  destroy): no explosion, no thrown turret. The hulk (abandoned, flag broken, player -1) is gone; it
+                  blocked stat_break. Big hit: notify_break in the hit, stock death at 5 s. Kill credit [V engine read]:
+                  the damage source of the moment, else the last enemy hitter; pool step 10, big hit and pierce rows run
+                  inside the hit = the shooter; game result [T]. No double count: tag robz_karl_hulk, stock
+                  body_destroyed, flag notified_broken [V files]. Alert robz_karl_hulk_crew_left removed. ialint 9 / 9,
+                  sdllint 6 / 6.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on
