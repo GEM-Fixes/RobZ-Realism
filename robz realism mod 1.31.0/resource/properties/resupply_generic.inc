@@ -2428,9 +2428,9 @@
 			{item "mortar120" "ger" "sm" "ammo" 1 {max 100}{value 6}}
 			{item "bullet75" "gers" "apc" "ammo" 2 {max 20}{value 2}}	; 2026-11-30 owner: "45.3 yes" - was "bullet75_kwk37_ger" "ap"
 			{item "bullet75" "gers" "fg" "ammo" 2 {max 15}{value 2}}	; 2026-11-30 owner: "45.3 yes" - was "bullet75_kwk37_ger" "fg"
-			{item "bullet75_350r_ger" "cu" "ammo" 2 {max 20}{value 2}}
-			{item "bullet75_350r_ger" "fg" "ammo" 2 {max 20}{value 2}}
-			{item "bullet76_ger" "fg" "ammo" 2 {max 15}{value 2}}
+;			{item "bullet75_350r_ger" "cu" "ammo" 2 {max 20}{value 2}}	; 2026-12-05 owner: "Fix the Axis minor guns": was this row; no such round file and no PaK 97/38 or PaK 36(r) gun in the mod; the nearest rounds already have rows (bullet75 gers fg, bullet76 rus fg)
+;			{item "bullet75_350r_ger" "fg" "ammo" 2 {max 20}{value 2}}	; 2026-12-05 owner: "Fix the Axis minor guns": was this row; no such round file and no PaK 97/38 or PaK 36(r) gun in the mod; the nearest rounds already have rows (bullet75 gers fg, bullet76 rus fg)
+;			{item "bullet76_ger" "fg" "ammo" 2 {max 15}{value 2}}	; 2026-12-05 owner: "Fix the Axis minor guns": was this row; no such round file and no PaK 97/38 or PaK 36(r) gun in the mod; the nearest rounds already have rows (bullet75 gers fg, bullet76 rus fg)
 			{item "bullet75" "gerlg" "fg" "ammo" 2 {max 10}{value 3}}
 
 			{item "bullet75_ita" "ap" "ammo" 2 {max 20}{value 2}}
@@ -2472,9 +2472,9 @@
 			{item "bullet37_fin" "ap" "ammo" 3 {max 30}{value 2}}
 			{item "bullet37_fin" "fg" "ammo" 3 {max 25}{value 2}}
 			{item "bullet155_fra" "fg" "ammo" 3 {max 25}{value 2}}
-			{item "bullet75_ger" "apcbc" "ammo" 3 {max 30}{value 2}}
-			{item "bullet75_ger" "fg" "ammo" 3 {max 30}{value 2}}
-			{item "bullet75_ger" "apcr" "ammo" 3 {max 30}{value 2}}
+;			{item "bullet75_ger" "apcbc" "ammo" 3 {max 30}{value 2}}	; 2026-12-05 owner: "Fix the Axis minor guns": was this row; bullet75_ger is no round; it doubles the "bullet75" "ger" rows below
+;			{item "bullet75_ger" "fg" "ammo" 3 {max 30}{value 2}}	; 2026-12-05 owner: "Fix the Axis minor guns": was this row; bullet75_ger is no round; it doubles the "bullet75" "ger" rows below
+;			{item "bullet75_ger" "apcr" "ammo" 3 {max 30}{value 2}}	; 2026-12-05 owner: "Fix the Axis minor guns": was this row; bullet75_ger is no round; it doubles the "bullet75" "ger" rows below
 			{item "bullet85" "rus" "aphebc" "ammo"   3 {max 30}{value 2}}	; 2026-11-30 owner: "45.3 yes" - was "bullet85_rus" "aphebc"
 			{item "bullet85" "rus" "fg" "ammo"   3 {max 30}{value 2}}	; 2026-11-30 owner: "45.3 yes" - was "bullet85_rus" "fg"
 			{item "bullet88" "ger" "apcbc" "ammo" 2 {max 50}{value 5}}
@@ -2552,9 +2552,9 @@
 			{item "mortar120" "ger" "sm" "ammo" 1 {max 100}{value 6}}
 			{item "bullet75" "gers" "apc" "ammo" 2 {max 20}{value 2}}	; 2026-11-30 owner: "45.3 yes" - was "bullet75_kwk37_ger" "ap"
 			{item "bullet75" "gers" "fg" "ammo" 2 {max 15}{value 2}}	; 2026-11-30 owner: "45.3 yes" - was "bullet75_kwk37_ger" "fg"
-			{item "bullet75_350r_ger" "cu" "ammo" 2 {max 20}{value 2}}
-			{item "bullet75_350r_ger" "fg" "ammo" 2 {max 20}{value 2}}
-			{item "bullet76_ger" "fg" "ammo" 2 {max 15}{value 2}}
+;			{item "bullet75_350r_ger" "cu" "ammo" 2 {max 20}{value 2}}	; 2026-12-05 owner: "Fix the Axis minor guns": was this row; no such round file and no PaK 97/38 or PaK 36(r) gun in the mod; the nearest rounds already have rows (bullet75 gers fg, bullet76 rus fg)
+;			{item "bullet75_350r_ger" "fg" "ammo" 2 {max 20}{value 2}}	; 2026-12-05 owner: "Fix the Axis minor guns": was this row; no such round file and no PaK 97/38 or PaK 36(r) gun in the mod; the nearest rounds already have rows (bullet75 gers fg, bullet76 rus fg)
+;			{item "bullet76_ger" "fg" "ammo" 2 {max 15}{value 2}}	; 2026-12-05 owner: "Fix the Axis minor guns": was this row; no such round file and no PaK 97/38 or PaK 36(r) gun in the mod; the nearest rounds already have rows (bullet75 gers fg, bullet76 rus fg)
 			{item "5cm_grenade_brixia" "fg" "ammo" 4 {max 8}{value 2}}
 			{item "bullet75" "gerlg" "fg" "ammo" 2 {max 10}{value 3}}
 
@@ -2596,9 +2596,9 @@
 			{item "bullet37_fin" "ap" "ammo" 3 {max 30}{value 2}}
 			{item "bullet37_fin" "fg" "ammo" 3 {max 25}{value 2}}
 			{item "bullet155_fra" "fg" "ammo" 3 {max 25}{value 2}}
-			{item "bullet75_ger" "apcbc" "ammo" 3 {max 30}{value 2}}
-			{item "bullet75_ger" "fg" "ammo" 3 {max 30}{value 2}}
-			{item "bullet75_ger" "apcr" "ammo" 3 {max 30}{value 2}}
+			{item "bullet75" "ger" "apcbc" "ammo" 3 {max 30}{value 2}}	; 2026-12-05 owner: "Fix the Axis minor guns": was "bullet75_ger" (no such round); now the Resita rounds bullet75 ger, which this crate did not carry
+			{item "bullet75" "ger" "fg" "ammo" 3 {max 30}{value 2}}	; 2026-12-05 owner: "Fix the Axis minor guns": was "bullet75_ger" (no such round); now the Resita rounds bullet75 ger, which this crate did not carry
+			{item "bullet75" "ger" "apcr" "ammo" 3 {max 30}{value 2}}	; 2026-12-05 owner: "Fix the Axis minor guns": was "bullet75_ger" (no such round); now the Resita rounds bullet75 ger, which this crate did not carry
 			{item "bullet75" "gerl" "apcbc" "ammo" 2 {max 50}{value 5}}
 
 			{item "bullet75" "gerl" "fg" "ammo" 2 {max 50}{value 5}}
@@ -2836,7 +2836,7 @@
 			{item "bullet47_ita" "cu" "ammo" 1 {max 10}{value 5}}
 			{item "bullet75_ita" "cu" "ammo" 1 {max 10}{value 5}}
 			{item "bullet114_fin" "heat" "ammo" 1 {max 10}{value 5}}
-			{item "bullet40_hun" "apcr" "ammo" 1 {max 10}{value 5}}
+;			{item "bullet40_hun" "apcr" "ammo" 1 {max 10}{value 5}}	; 2026-12-05 owner: "Fix the Axis minor guns": was this row; no Hungarian 40 mm APCR in Gates of Hell or the sources found [G][W]
 			{item "bullet75_hun" "apcr" "ammo" 1 {max 10}{value 5}}
 			{item "bullet76" "rus" "apcr" "ammo" 1 {max 2}{value 60}}	; captured: value 10 x 6; 2026-11-30 owner: "49.2 cap to load" - max was 10
 

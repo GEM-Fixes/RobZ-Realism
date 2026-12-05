@@ -4,14 +4,15 @@
 	{reloadSound "gun_r03"}
 	{rechargeTime 6.8}
 	("range_medium")
+	{gravity 2.72}	; 2026-12-05 owner: "Fix the Axis minor guns": was gravity 1.5 from range_medium; the same fitted gravity as the ap block at the end, set here too so the range check reads it (worst spread roll top under the 204.8 m sky ceiling); the HE block keeps its own gravity
 	("caliber_medium")
 	("speed" s(450))	; 2026-12-05 owner: "Pick the real speed for the 41.m and its vet": was s(425); 450 m/s for AP and HE [W] (War Thunder wiki shell table 42/36.M and general references; medium confidence, no primary figure found), as 75mm_41m; the HE block below is already 450, APCR 476 not changed (held)
 	{projectileDamage 50}
 	("damage" a(56) b(50) c(45) d(40) e(36))	; 2026-12-05 owner: "Adjust all the axis minors problems you found": was a(48) b(41) c(36) d(32) e(29); one table for the AP round of the 41.M, as 75mm_41m: [H] miniatures.de 59 at 10 m / [G] GoH 75mm_41m converted
-	{parameters "apcr"
-		("speed" s(476))
-		("damage" a(59) b(49) c(39) d(30) e(26))
-	}
+;	{parameters "apcr"	; 2026-12-05 owner: "Fix the Axis minor guns": was this block; 75 mm 41.M APCR: Gates of Hell 75mm_41m apcr(1), no such round [G]; nothing issues it; the bullet75_hun.apcr round stays for the 43.M
+;		("speed" s(476))
+;		("damage" a(59) b(49) c(39) d(30) e(26))
+;	}
 ;	{parameters "cu"	; 2026-12-05 owner: "Adjust all the axis minors problems you found": was this block; dead: no bullet75_hun.cu round (and a falling HEAT table)
 ;		("speed" s(400))
 ;		("damage" a(100) b(0) c(0) d(0) e(0))
@@ -20,5 +21,6 @@
 		("speed" s(450))
 	}
 	("accuracy_medium")
-	{parameters "ap"	{gravity 1.68166}}	; 2026-12-05 gravity refit after the axis minor speed fixes (owner rule: max range = scaled real 45 degree range, only gravity adjusted): was gravity 1.5 (range_medium) at 425 m/s; AP now 450 m/s: 1.5 x (450 / 425)^2 rounded down, 45 deg range 12275 m kept [T]
+	{parameters "ap"	{gravity 2.72}}	; 2026-12-05 owner: "Fix the Axis minor guns": was gravity 1.68166 (45 deg refit at 450 m/s, 45 deg range 12262 m); its worst spread roll top was 312 m, above the 204.8 m sky ceiling; 2.72 is the lowest gravity that fits (top about 199.5 m), range 200 kept, only gravity changed; 45 deg range now about 7581 m: the ceiling wins here [T]
+				; before: 2026-12-05 gravity refit after the axis minor speed fixes (owner rule: max range = scaled real 45 degree range, only gravity adjusted): was gravity 1.5 (range_medium) at 425 m/s; AP now 450 m/s: 1.5 x (450 / 425)^2 rounded down, 45 deg range 12275 m kept [T]
 }

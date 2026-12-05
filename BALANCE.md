@@ -14,6 +14,8 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzx. Price model: specialist classes, anchors, radio by calibre, Japan sequences, cards refreshed (2026-12-05)
+0zzzzy. Axis minor guns: the held items fixed (Resita, 40 mm, 43.M, 20 mm, APCR, crates) (2026-12-05)
 0zzzzz. Bleeding for rounds with no damage roll: AT rifles, shotgun, bayonet, beam rifle (2026-12-05)
 0zzzzw. Ammunition fire rework: burn out by default, detonation on a roll by load step (2026-12-05)
 0zzzzr. Own fire: selffire checker, rear MG bores, BM-31 elevation (2026-12-05)
@@ -138,6 +140,91 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzx. Price model: specialist classes, anchors, radio by calibre, Japan sequences, cards refreshed
+
+Owner 2026-12-05: "Do the price model changes. Also give me a table of the current updated model." Owner answers:
+"yes adjust to the calculator if not specialists"; snipers, AT launchers, AT rifles, flamethrowers, engineer squads
+with special kit, lunge mine: "none for now" (calculator priced). Not run in the game [T].
+Full model with every number and worked examples: notes/robz-price-model-current.md.
+Card by card list: notes/robz-price-model-moves.md.
+
+| term                          | before                         | now                                          |
+|-------------------------------|--------------------------------|----------------------------------------------|
+| specialist cards (153)        | {manual} per card              | 6 hand priced classes, price kept            |
+| devils_brigade radioman radio | tier 81 (200 MP), card by hand | tier 60 (20 MP) by breed, card 256 / 247     |
+| army / year level             | none                           | 20 anchors, factor 0.8582 - 1.3595           |
+| step cap                      | none                           | 15 % [E], review list only                   |
+| panzerfaust add-on            | once per soldier               | per piece carried                            |
+| spade / shovel                | 8 MP                           | 2.5 MP [E]                                   |
+| transport add-on driver       | driver summed + add-on         | add-on includes driver (4 cards)             |
+| para drop                     | 50 flat                        | 20 % of the member sum [E]                   |
+| ger2 stormtroopers            | no modifier                    | 0.8 elite class [I]                          |
+| Japan 42-43 rifle sections    | single card 163                | sequence 160/144/144/128/112                 |
+| Japan 44-45 rifle sections    | sequence                       | sequence 163/147/147/130/114                 |
+
+| army       | cards moved | new | over 15 % | old total | new total | change  |
+|------------|-------------|-----|-----------|-----------|-----------|---------|
+| axis_minor | 22          | 0   | 3         | 2276      | 2227      | -2.2 %  |
+| eng        | 42          | 0   | 3         | 6105      | 5437      | -10.9 % |
+| ger        | 114         | 0   | 44        | 14994     | 16070     | 7.2 %   |
+| ger2       | 19          | 0   | 7         | 2364      | 1970      | -16.7 % |
+| ger_ss     | 83          | 0   | 18        | 11394     | 11678     | 2.5 %   |
+| jap        | 52          | 8   | 12        | 6434      | 6675      | 3.7 %   |
+| rus        | 55          | 0   | 24        | 5613      | 6075      | 8.2 %   |
+| rus_guard  | 17          | 0   | 1         | 2632      | 2553      | -3.0 %  |
+| usa        | 39          | 0   | 1         | 6847      | 6655      | -2.8 %  |
+| all        | 443         | 8   | 113       | 58659     | 59340     | 1.2 %   |
+
+Open: keep the anchors at the pre-priceimpl hand prices (rus 1941-42 rises about a third)? Pick: yes, owner reviews
+the 113 cards over 15 %. Plan step 7 (price against effect) not built.
+Records: E:/arsenal-tmp/wave23/pricemodel.records.md.
+
+## 0zzzzy. Axis minor guns: the held items fixed (Resita, 40 mm, 43.M, 20 mm, APCR, crates)
+
+Owner 2026-12-05: "Fix the Axis minor guns" (after "check the ap/heat shell performance values vs real
+adjusted to scale for all axis minors weapons. See if they have any bugs." and "Adjust all the axis minors
+problems you found").
+Standing rules: max range = scaled real 45 degree range, only gravity adjusted; shells follow base Gates of Hell by
+year; nothing raised above the best source. Not run in the game [T]. Records: E:/arsenal-tmp/wave23/axisfix2.records.md.
+Tables: mm at 0 deg at real 10/500/1000/1500/2000 m (game 20/100/170/215/250 m).
+
+| file (set/stuff/gun/) | round    | field   | old -> new                                 | source               |
+|-----------------------|----------|---------|--------------------------------------------|----------------------|
+| 75mm_dt, _elite       | AP apcbc | speed   | 792 -> 1030, gravity 1.5 -> 2.53697        | [H] wikipedia Resita |
+| 75mm_dt, _elite       | AP apcbc | table   | 121/110/97/84/72 -> 175/160/142/126/112    | [H] floor, [E]       |
+| 75mm_dt, _elite       | APCR     | table   | 145/129/111/92/75 -> 195/170/144/121/102   | [G] PzGr 40 floor    |
+| 75mm_dt, _elite       | APCR     | speed   | 792 -> 1030, gravity 1.5 -> 2.53697        | [E] = AP             |
+| 40mm_41M              | AP, HE   | speed   | 1010 -> 812, g 1.5/10 -> 0.969528/6.463523 | [H] [W]              |
+| 40mm_41M              | AP       | table   | 82/63/46/34/24 -> 63/52/43/35/29           | [W] 36.M, [G]        |
+| 40mm_42M              | AP, HE   | speed   | 1010 -> 800, g 1.5/10 -> 0.941084/6.273894 | [W]                  |
+| 40mm_42M              | AP       | table   | 82/63/46/34/24 -> 62/51/42/34/28           | [W]                  |
+| 40mm_41M, _42M        | APCR     | block   | removed (commented out)                    | [G] [W] none         |
+| 75mm_41m_vet          | APCR     | block   | removed (commented out)                    | [G] apcr(1)          |
+| 75mm_41m_vet          | AP       | gravity | 1.68166 -> 2.72 (top-level too)            | ceiling fit          |
+| 75mm_43m, _vet        | AP       | speed   | 750 -> 770, gravity 1.5 -> 1.581066        | [H] [W]              |
+| 20mm_m35              | AP       | table   | 38/22/16/8/3 -> 36/23/13/8/5               | [H] [G] [E]          |
+| 20mm_breda_m35        | AP       | table   | 41/29/20/13/7 -> 36/23/13/8/5              | [H] [G] [E]          |
+| 20mm_Scotti, _x4      | AP       | table   | 38/22/16/8/3 -> 36/23/13/8/5               | [H] [G] [E]          |
+| 75mm_m75_27 unused    | AP       | table   | 121/106/91/79/68 -> 71/64/58/52/47         | [H] 71, [E] fall     |
+| 75mm_m75_27 unused    | EP       | block   | AP table -> own block 70 flat              | [H] Pignato          |
+| 75mm_m75_32 unused    | AP       | table   | 86/72/64/56/33 -> 86/77/69/62/56           | [H] 86, [E] fall     |
+| 75mm_m75_34 unused    | AP       | table   | 90/82/68/56/33 -> 90/81/73/66/59           | [H] 90, [E] fall     |
+| 75mm_m75_34 unused    | AP       | speed   | 624 -> 700, gravity 1.5 -> 1.887635        | [H] wikipedia P40    |
+
+- 45 degree ranges kept by each refit (m): Resita AP/APCR 42584, 40 mm AP 69253 and HE 10388, 43.M AP 38187,
+  75/34 AP 26434. 41.M vet AP 12262 -> 7581: the sky ceiling wins there (only gravity changed, range 200 kept).
+- Removed loads and rows: turan1.def and turan1_44.def 5 x bullet40_hun apcr each (commented out, not refilled);
+  resupply_generic.inc box_ammo_axm_special bullet40_hun apcr. Finnish 37 mm APCR: no gun block, no load, nothing
+  issues it (37mm_bofors.def load already commented out on 2026-11-29); round file kept.
+- resupply_generic.inc: truck_ammo_axm_art 3 x "bullet75_ger" out (doubles of the "bullet75" "ger" rows);
+  box_ammo_axm_art 3 x renamed to "bullet75" "ger" (the crate now resupplies the Resita); both defines:
+  "bullet75_350r_ger" cu / fg and "bullet76_ger" fg out (no such rounds, no PaK 97/38 or PaK 36(r) gun).
+- Not changed: 76 mm ZiS-3 file (TACAM fires the same Soviet rounds as the zis3 / su76, so no split is needed;
+  its BR-350 / BR-354P curves stay an owner call for the Soviet side). Resita HE 792 (no figure found).
+  projectileDamage (hit damage to men) not changed. 75/18 and 75/32 / 75/34 worst rolls above the sky ceiling
+  (971.6 and 544 m, flat-class guns, not flagged by the check) left for the owner.
+- Checks: resolver diff over all gun files: only these 14 guns changed; rangescale check: no new finding.
 
 ## 0zzzzz. Bleeding for rounds with no damage roll: AT rifles, shotgun, bayonet, beam rifle
 

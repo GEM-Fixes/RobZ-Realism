@@ -6,13 +6,13 @@
 	("range_short")
 	("speed" s(502))
 	("caliber_medium")
-	("damage_170" at20(121) at100(106) at170(91) at215(79) at250(68) max(190))
-	{parameters "aphebc"
-		{cursorReloading "cannon_reload_aphebc"}
-	}
-	{parameters "apcr"
-		("damage_170" at20(185) at100(147) at170(111) at215(84) at250(64) max(190))
-	}
+	("damage_170" at20(71) at100(64) at170(58) at215(52) at250(47) max(190))	; 2026-12-05 owner: "Fix the Axis minor guns": was at20(121) at100(106) at170(91) at215(79) at250(68); 75/27 AP 71 mm close [H miniatures.de], fall [E] as the 75/32 shape; gun file not used by any unit now (kept)
+;	{parameters "aphebc"	; 2026-12-05 owner: "Fix the Axis minor guns": was this block; dead: no bullet75_ita aphebc round
+;		{cursorReloading "cannon_reload_aphebc"}
+;	}
+;	{parameters "apcr"	; 2026-12-05 owner: "Fix the Axis minor guns": was this block; dead: no bullet75_ita apcr round (no Italian 75 mm APCR)
+;		("damage_170" at20(185) at100(147) at170(111) at215(84) at250(64) max(190))
+;	}
 	{parameters "fg"
 		{range 180 180}
 	}
@@ -28,5 +28,9 @@
 		{projectileDamage 3}	; head pierce, mm: the 76 mm canister ball pierce (owner S8 "use the penetration you made for the canister balls") 2026-11-29
 		{projectileDamageTable {0 3} {16 2} {32 1}}	; as the 76 mm canister block (study 9.3 real 0 / 50 / 100 m x k) 2026-11-29
 		{bullet_view "howitzer_shell" {tail "shrapnel_tail_75ita" "root"}}	; the tail fx emits shrapnel_carrier_75ita 2026-11-29 | 2026-11-30 (owner: "the zones are not working"): tail bone "root", was "basis". The shell model has no bone basis, so the engine left the tail off and no carrier was made (eEntityAPI.cpp:177-180)
+	}
+	{parameters "cu"	; 2026-12-05 owner: "Fix the Axis minor guns": new block; the EP round took the AP table before; 70 mm flat, Pignato via Cappellano [H], as the 75/32
+		{projectileDamage 70}
+		("damage_heat" damage(70) max(190))
 	}
 }

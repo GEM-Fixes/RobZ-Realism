@@ -11,6 +11,42 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Price model changes: specialist classes, anchors, Japan sequences, cards refreshed (2026-12-05, not run in the game)
+
+Owner 2026-12-05: "Do the price model changes. Also give me a table of the current updated model." Owner answer on
+out-of-date prices: "yes adjust to the calculator if not specialists".
+
+- price_model.inc and the price calculator (ARSENAL tools/pricecalc): six hand priced specialist classes named by
+  card (miners, tank crew, light mortar, mine disposal, vehicle crew, radioman; 153 cards keep their price).
+- Radio priced by the calibre it calls: devils_brigade radioman at the 60 mm price (owner 2026-12-04).
+- One anchor per army and year (standard rifle squad at its hand price); other cards scale with it. 15 % step cap
+  [E] lists bigger moves for review (113).
+- Panzerfaust priced per piece; spade 8 -> 2.5 MP [E]; transport add-on includes its driver; para drop 50 flat ->
+  20 % of the members [E]; ger2 stormtroopers get the 0.8 elite discount [I].
+- Japan 1942-43 regular rifle sections are a buy sequence like 1944-45: 160/144/144/128/112 (8 new cards, names).
+- 443 cards set to the new calculator price (rus 1941-42 up about a third, ger2 down 17 %, eng down 11 %).
+  Tables: notes/robz-price-model-current.md, notes/robz-price-model-moves.md. BALANCE.md 0zzzzx.
+
+## Axis minor guns: the held items fixed (2026-12-05, not run in the game)
+
+Owner 2026-12-05: "Fix the Axis minor guns" (after "check the ap/heat shell performance values vs real
+adjusted to scale for all axis minors weapons. See if they have any bugs." and "Adjust all the axis minors
+problems you found").
+
+- Resita 75 mm M1943 (+ elite): AP 1030 m/s [H], AP table 175/160/142/126/112 [E], APCR the PaK 40 PzGr 40 table
+  195/170/144/121/102 [G] at 1030 m/s [E]. HE stays 792.
+- 40 mm 41.M (Turan I): 812 m/s [H][W], table 63/52/43/35/29 [W][G]. 40 mm 42.M (Toldi IIa): 800 m/s, 62/51/42/34/28
+  [W]. Hungarian 40 mm APCR removed: gun blocks, Turan I and Turan I 44 loads (5 each), special crate row.
+- 75 mm 41.M vet: APCR block removed (no such round, [G]); AP gravity 1.68166 -> 2.72 so the worst spread roll stays
+  under the 204.8 m sky ceiling (top 312 -> 199.4 m, range 200 kept). 75 mm 43.M and vet: AP 750 -> 770 m/s [H][W].
+- 20 mm Breda / Scotti (20mm_m35, 20mm_breda_m35, 20mm_Scotti, 20mm_scotti_x4): 36/23/13/8/5 [H][G][E].
+- Unused 75/27, 75/32, 75/34 files corrected (kept): 75/27 AP 71/64/58/52/47 + own EP block 70, dead aphebc and APCR
+  blocks out; 75/32 86/77/69/62/56; 75/34 90/81/73/66/59 and AP 700 m/s [H].
+- resupply_generic.inc: 6 "bullet75_ger" rows (3 truck rows out as doubles, 3 crate rows renamed to bullet75 ger),
+  4 "bullet75_350r_ger" and 2 "bullet76_ger" rows out (no such rounds), the bullet40_hun apcr row out.
+- Every speed change keeps the 45 degree range: gravity x (new / old speed)^2. ZiS-3 file not split.
+  Table: BALANCE.md 0zzzzy.
+
 ## Bleeding for anti-tank rifles, the shotgun, the bayonet and the beam rifle (2026-12-05, not run in the game)
 
 Owner 2026-12-05, asked whether the shotgun and the anti-tank rifles should get damage rows:

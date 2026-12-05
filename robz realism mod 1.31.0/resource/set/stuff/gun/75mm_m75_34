@@ -1,9 +1,10 @@
 {from "75mm_m75_32"     ; Semovente M75_34
-	("damage" a(90) b(82) c(68) d(56) e(33))
+	("damage" a(90) b(81) c(73) d(66) e(59))	; 2026-12-05 owner: "Fix the Axis minor guns": was a(90) b(82) c(68) d(56) e(33) (a cliff at 2000 m); 75/34 AP 90 mm close [H miniatures.de], fall [E] (70 mm at 500 m in the P40 article, angle not given); gun file not used by any unit now (kept)
 	{parameters "cu"	; 2026-11-29 (rounds-axis N9): EP round now exists (bullet75_ita.cu), flat with range
 						; 2026-11-29 (rounds-axis-2): 72 -> 70, the one Italian-sourced 75 mm EP figure (Pignato via Cappellano);
 						; Panzergranate table 120, game data 100 not taken (unsourced)
 		{projectileDamage 70}
 		("damage_heat" damage(70) max(200))
 	}
+	{parameters "ap"	{speed 700}	{gravity 1.887635}}	; 2026-12-05 owner: "Fix the Axis minor guns": was 624 m/s (the 75/32) and gravity 1.5; 75/34 AP about 700 m/s [H en.wikipedia Carro Armato P 40]; HE and EP stay 624; gravity 1.5 x (700 / 624)^2 rounded down, 45 deg range 26434 m kept [T]
 }

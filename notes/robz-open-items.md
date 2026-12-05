@@ -7965,6 +7965,37 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   [T] nothing run in the game. Game test: PTRS and M12 hits on a player man who lives (far
                   range): bleeding report, robz_bleed lines in game.log, no ROBZ-ALERT. BALANCE 0zzzzz.
                   Records: E:/arsenal-tmp/wave23/bleedrows.records.md.
+            N-222 RESULT 01:44 2026-12-05 axis minor held items (job axisfix2), owner: "Fix the Axis minor guns"
+                  (after "check the ap/heat shell performance values vs real adjusted to scale for all axis minors
+                  weapons. See if they have any bugs." and "Adjust all the axis minors problems you found").
+                  DONE [T]: Resita + elite AP 1030 m/s, AP 175/160/142/126/112, APCR 195/170/144/121/102 at 1030;
+                  40 mm 41.M 812 m/s 63/52/43/35/29, 42.M 800 m/s 62/51/42/34/28; Hungarian 40 mm APCR out (gun
+                  blocks, turan1 + turan1_44 loads, special crate row); 41.M vet APCR block out, AP gravity 2.72
+                  (worst roll top 312 -> 199.4 m); 43.M + vet AP 770 m/s; 20 mm Breda / Scotti 36/23/13/8/5 (4
+                  files); unused 75/27, 75/32, 75/34 corrected and kept; resupply_generic.inc 13 bad rows fixed or
+                  out. Gravity refits keep each 45 deg range. ZiS-3 not split (same rounds both sides).
+                  OPEN: (1) OWNER: Turan I loads lose 5 APCR: refill as 5 AP? my pick no. (2) ZiS-3 BR-350 /
+                  BR-354P curves (Soviet side). (3) 75/18, 75/32, 75/34 flat-gun worst rolls above the ceiling.
+                  (4) game: Resita, Turan I / Toldi IIa, Zrinyi, Turan II vet, Breda / Scotti fire AP at 50-200 m
+                  and hit; Turan I has no APCR button; Resita refills from the axis minor art crate.
+                  BALANCE.md 0zzzzy. Records: E:/arsenal-tmp/wave23/axisfix2.records.md.
+            N-220 RESULT 01:46 2026-12-05 price model changes (job pricemodel), owner: "Do the price model
+                  changes. Also give me a table of the current updated model." (after "the radioman for devils uses the
+                  60mm price for the radio", "Japan also had sequence pricing discounts on its regular infantry", the
+                  specialists rule, and "yes adjust to the calculator if not specialists").
+                  DONE [T]: price_model.inc + tools/pricecalc (rules, model, calc): 6 hand priced classes by card name
+                  (153 cards untouched); radio priced by the calibre called ({call_in_breed} devils radio = 60 mm, MP
+                  20); 20 anchors (one rifle squad per army / year at its hand price, factor 0.86 - 1.36); 15 % step
+                  cap [E] = review list; panzerfaust per piece; spade 8 -> 2.5 [E]; transport add-on includes its
+                  driver (4 cards); para drop 50 flat -> 20 % of the members [E]; ger2 stormtroopers in the 0.8 elite
+                  class [I]. Japan 1942-43 rifle sequences 160/144/144/128/112 (8 new cards + desc texts), 44-45
+                  163/147/147/130/114. 443 cards moved to the calculator price (113 over 15 %), pricecheck OK (769).
+                  Big moves: rus 41-42 x1.36 (riflemans_41 90 -> 123), ger2 -16.7 %, eng -10.9 %, devils 256 / 247.
+                  OPEN: (1) OWNER: keep the anchors at the pre-priceimpl hand prices (rus 41-42 up a third)? my
+                  pick yes, review the 113 list. (2) plan step 7 price vs effect check not built. (3) game: buy
+                  panels per army, Japan 42-43 sequence cycles, devils 256, game.log clean. Notes:
+                  robz-price-model-current.md, robz-price-model-moves.md, robz-price-rule.md.
+                  BALANCE.md 0zzzzx. Records: E:/arsenal-tmp/wave23/pricemodel.records.md.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

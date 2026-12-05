@@ -9,19 +9,23 @@
 	{range 180 180}
 
 
-	("speed" s(1010))
+	("speed" s(800))	; 2026-12-05 owner: "Fix the Axis minor guns": was s(1010); 42.M 40 mm L/45 (Toldi IIa) AP 800 m/s [W]; HE takes the same speed (no own HE figure found) [E]
 	("caliber_minimum")
 	{projectileDamage 68}
-	("damage_170" at20(82) at100(63) at170(46) at215(34) at250(24) max(180))	; 2026-12-05 owner: "Adjust all the axis minors problems you found": was ("damage" a(70) b(63) c(55) d(48) e(41)); one table for bullet40_hun.ap: the 40mm_41M table, the better sourced one ([H] miniatures.de 80 at 0-100 m)
+	("damage_170" at20(62) at100(51) at170(42) at215(34) at250(28) max(180))	; 2026-12-05 owner: "Fix the Axis minor guns": was at20(82) at100(63) at170(46) at215(34) at250(24); 42.M L/45 APHEBC 62/51/42/34/28 mm at 10/500/1000/1500/2000 m, 0 deg [W]
+				; before: 2026-12-05 owner: "Adjust all the axis minors problems you found": was ("damage" a(70) b(63) c(55) d(48) e(41)); one table for bullet40_hun.ap: the 40mm_41M table, the better sourced one ([H] miniatures.de 80 at 0-100 m)
 
-	{parameters "apcr"
-		("damage_100" at20(101) at100(78) at170(55) at215(39) at250(26) max(160))	; 2026-12-05 owner: "Adjust all the axis minors problems you found": was at20(93) at100(49) at170(23) at215(11) at250(5), below AP from 500 m; one table for bullet40_hun.apcr: the 40mm_41M table [E], round existence held for the owner
-		{range 160 160}
-	}
+;	{parameters "apcr"	; 2026-12-05 owner: "Fix the Axis minor guns": was this block; no Hungarian 40 mm APCR in base Gates of Hell (no Hungarian 40 mm gun there) or in the sources found (36.M APHEBC, 39.M HE, 43.M APBC only) [G][W]: round removed from the gun, the Turan I load and the special crate
+;		("damage_100" at20(101) at100(78) at170(55) at215(39) at250(26) max(160))	; 2026-12-05 owner: "Adjust all the axis minors problems you found": was at20(93) at100(49) at170(23) at215(11) at250(5), below AP from 500 m; one table for bullet40_hun.apcr: the 40mm_41M table [E], round existence held for the owner
+;		{range 160 160}
+;	}
 
 	{parameters "fg"
 		{range 170 170}
 	}
 
 	("accuracy_minimum")
+	{parameters "ap"	{gravity 0.941084}}	; 2026-12-05 owner: "Fix the Axis minor guns": gravity refit (owner rule: max range = scaled real 45 degree range, only gravity adjusted): was gravity 1.5 at 1010 m/s; now 800 m/s: 1.5 x (800 / 1010)^2 rounded down, 45 deg range 69253 m kept [T]
+	{parameters "fg"	{gravity 6.273894}}	; 2026-12-05 owner: "Fix the Axis minor guns": gravity refit (owner rule: max range = scaled real 45 degree range, only gravity adjusted): was gravity 10 at 1010 m/s; now 800 m/s: 10 x (800 / 1010)^2 rounded down, 45 deg range 10388 m kept [T]
+	{parameters "heat"	{gravity 0.941084}}	; 2026-12-05 owner: "Fix the Axis minor guns": gravity refit (owner rule: max range = scaled real 45 degree range, only gravity adjusted): was gravity 1.5 at 1010 m/s; now 800 m/s: 1.5 x (800 / 1010)^2 rounded down, 45 deg range 69253 m kept [T]
 }
