@@ -15,6 +15,10 @@ yet: the map picture batch, still running.
 
 Owner 2026-12-05: "veteran and elite artillery get zeroing bonuses and veteran and elite cannons get stealth
 bonuses. Make sure those are all applied".
+2026-12-05 kamikaze hand price (owner: "Kamikazes are a special case as well and should be 18mp"):
+- jap kamikaze card, 42-43 and 44-45: cost 18 (was 24 and 12 from the calculator, 50 before 2026-12-04).
+- price_model.inc: seventh {hand_priced} class "kamikaze". pricecheck --check OK. Not run in game [T].
+
 
 - Zeroing: the veteran zeroing list the US veteran howitzers and the elite Type 4 rocket launcher already had
   (spread down to x0.6 by the tenth shot at one target) is now on 11 more units: 25-pdr veteran, Semovente 149

@@ -225,11 +225,16 @@ comment line reads ;{price {rule R} {hand "class"} {cost N}} and the calculator 
 | mine_disposal | sappers (2-man)                                  | 19    | 50 - 100  | detector and charges price 0  |
 | vehicle_crew  | vehic_supporter (_40, _41)                       | 19    | 25 - 50   | repair kit prices at 0        |
 | radioman      | radioman, radioman_mortar, _105, _155, _240      | 15    | 200 - 700 | call-in value, not the man    |
+| kamikaze      | jap kamikaze (pair), 42-43 and 44-45             | 2     | 18        | owner set price, 2026-12-05   |
 | all           |                                                  | 153   |           |                               |
 
 153 = the 148 cards of job specprice + 5 that were already hand priced (jap type89mortarinfx3 - x5, usa radioman_105,
 radioman_155). Owner answer on the rest ("none for now"): snipers, AT launchers, AT rifles, flamethrowers, engineer
 squads with special kit and the lunge mine stay calculator priced.
+
+Owner, 2026-12-05: "Kamikazes are a special case as well and should be 18mp". Seventh class, kamikaze: both jap
+kamikaze cards cost 18 (calculator said 24 for 42-43 and 12 for 44-45; before 2026-12-04 both were 50). The count
+row above (153) is the first six classes; with the 2 kamikaze cards 155 cards are hand priced. [T]
 
 ## 10. Worked examples
 

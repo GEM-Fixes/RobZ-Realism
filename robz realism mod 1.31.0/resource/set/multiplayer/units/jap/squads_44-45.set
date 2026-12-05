@@ -120,8 +120,8 @@
 ;{price {rule sequence} {hand "light_mortar"} {cost 10}}
 ("squad_1_sequence" side(jap) name(type89mortarinfx5) member1(jap_light_mortar:1) charge(180) tags(all inf_only 42 43 44 45) group(soldier_89) button(squad2) icon(1) level(1) cost(10) fore(1.0))
 
-;{price {rule squad} {members 12} {cost 12}}
-("squad_1" side(jap) name(kamikaze) member1(jap_kamikaze:2) charge(0) tags(all inf_only 42 43 44 45) group(soldier_5) button(squad2) level(1) cost(12) fore(1.0)) ; 2026-12-04 was cost(50)
+;{price {rule squad} {hand "kamikaze"} {cost 18}}
+("squad_1" side(jap) name(kamikaze) member1(jap_kamikaze:2) charge(0) tags(all inf_only 42 43 44 45) group(soldier_5) button(squad2) level(1) cost(18) fore(1.0)) ; 2026-12-05 hand price (owner: "Kamikazes are a special case as well and should be 18mp"); was cost(12) calculator, before 2026-12-04 cost(50)
 
 ;------------------------------AT rifles and bazookas || vet 2--------------------------------------------------
 

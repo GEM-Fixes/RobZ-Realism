@@ -1112,6 +1112,7 @@
 		{hand_priced "mine_disposal" {label "mine disposal (2-man sappers)"} {cards "^sappers$"} {why "owner 2026-12-04: specialist equipment, hand priced"}}
 		{hand_priced "vehicle_crew" {label "vehicle crew"} {cards "^vehic_supporter"} {why "owner 2026-12-04: specialist equipment, hand priced"}}
 		{hand_priced "radioman" {label "radioman (call-in single)"} {cards "^radioman"} {why "owner 2026-12-04: specialist equipment, hand priced"}}
+		{hand_priced "kamikaze" {label "kamikaze pair"} {cards "^kamikaze$"} {why "owner 2026-12-05: special case, set at 18"}}	; 2026-12-05 hand price (owner: "Kamikazes are a special case as well and should be 18mp")
 		; 2026-12-05 job noanchor, owner 2026-12-05 "No drop the an hors. It all comes from the formula and a few set specialist price".
 		; The 20 {anchor} rows of job pricemodel (plan step 1, one rifle squad per army and year at its old hand price, scaling every
 		; calculator priced card of that army and year by 0.86 to 1.36) are gone: card price = formula only; the six {hand_priced}
