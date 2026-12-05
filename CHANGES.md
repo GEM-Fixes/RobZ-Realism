@@ -11,6 +11,13 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Vehicle auto smoke button picture (2026-12-05, not seen in the game)
+
+- New resource/interface/scene/panel_control/auto_smoke_vehicle_00..03.tga (normal, hover, pressed,
+  disabled): the smoke_launcher button picture with the same amber disc and bold letter A (automatic) bottom
+  left as the soldier auto smoke button. Same size and file layout as smoke_launcher. The auto_smoke_vehicle
+  button no longer shows a blank stub. No game value changed. [T] not seen in game.
+
 ## Auto smoke: 20 mm blast floor for soldiers, vehicle auto smoke ON/OFF (2026-12-05, not run in the game)
 
 Owner 2026-12-05: "The auto smoke should trigger on 20mm + energy blasts. What about adding a zone around humans,

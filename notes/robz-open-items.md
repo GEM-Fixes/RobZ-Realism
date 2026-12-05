@@ -7850,6 +7850,17 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   launcher define in tank.inc and new/tank_sounds.inc: one launch may spend two charges (old).
                   (3) Game test: see records. (4) Thresholds [E] for the owner to tune.
                   Records: E:/arsenal-tmp/wave23/autosmoke2.records.md.
+            N-218 RESULT 01:05 2026-12-05 vehicle auto smoke button picture (N-214 open item 1:
+                  pictures auto_smoke_vehicle_00..03.tga owed), owner: "Build the auto smoke out based on plan."
+                  DONE [T]: auto_smoke_vehicle_00..03.tga in resource/interface/scene/panel_control =
+                  smoke_launcher_00..03 (the manual launcher button, picture name of smoke_launcher.set) plus the
+                  same amber "A" disc as auto_throw_smoke_mass (N-210): same drawing code, centre 9.0,34.4 radius
+                  6.4, same state rules (hover brighter + glow, disabled grey at half strength). Each file keeps
+                  its base layout: 44x44 32 bit TGA type 10 RLE, descriptor 8, TGA 2.0 extension area and footer
+                  (offset moved). Badge pixels match the soldier button in states 0-2 (max 1 step).
+                  Sheet: C:/dev/as64/src/plan/reports/robz-img/auto_smoke_vehicle_icon_sheet.png.
+                  Scripts: E:/arsenal-tmp/wave23/asvicon.
+                  OPEN: game check, the button shows the picture in all 4 states.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on
