@@ -1,0 +1,137 @@
+# RobZ Realism: the Karl-Geraet 040 (karlthor) - hard to kill, easy to disable
+
+Written 2026-12-05 (wave 23, job karlrule). Loose tree `robz realism mod 1.31.0` only. Nothing here has run in the
+game: every result below is [T]. Tags: [V] read in a file or the engine source, [I] inferred, [E] estimate.
+
+Owner 2026-12-05: "Karl is a massive vehicle that should be hard to kill, but easy to disable. Suggest how to
+change that." Answer to the suggestion: "Batch".
+
+Files: `resource/set/interaction_entity/robz_karl.inc` (new, one block `{"karlthor tank"}`), `entity.set` (one
+include line after cannon.inc), `resource/entity/-vehicle/cannon/karlthor/karlthor.def` (props line, 3 repair
+lines). No other unit is touched: the block is named by the entity. Open item N-238; BALANCE.md 0zzzzzj.
+
+## 1. What reached the Karl before this job (step 0, read from the files)
+
+| rule set          | how it reached the Karl                                    | result                              |
+|-------------------|------------------------------------------------------------|-------------------------------------|
+| tank wear pool    | def props tank + medium -> {"tank"} safety_pool.inc        | 10 steps per half, rung by class    |
+|                   | no sgf_ / sgr_ tag, not in safetygen list                  | fallback medium sgf_50 / sgr_30     |
+| gun wear pool     | props robz_gun_fixed -> cannon.inc robz_gun_fixed block    | g1 table, 5 steps, then explosion   |
+| crash (struck)    | robz_crash_medium AND robz_crash_gun_fixed                 | heavy tank at 3.33 km/h disabled it |
+| crash (striker)   | tank rows first                                            | strikes as a medium tank            |
+| cannon death rule | no cannon prop                                             | does not reach it                   |
+| knock-outs        | pool, pierce rows, fire, burn: all end in mp_destroy       | wreck (body destroy)                |
+| explosions        | pierce explosive rows, burn end, airborne contact, scuttle | wreck by explosion                  |
+| crew exposure     | no op_top tag                                              | crew treated as enclosed            |
+| engine, tracks    | stock tank_medium.inc pierce rows                          | as any medium tank                  |
+
+## 2. The rule as built
+
+### Hard to kill
+
+| # | owner point                                   | built                                                          |
+|---|-----------------------------------------------|----------------------------------------------------------------|
+| 1 | no gun wear pool, tank pool only              | `{props "robz_gun_fixed"}` commented out in the def. Crash:    |
+|   |                                               | struck as a medium tank only (tracks break from 13.33 closing, |
+|   |                                               | stall from 26.67, never a wreck)                               |
+| 2 | end of the tank pool is a dead hulk           | mp_destroy overload: without a wreck cause it makes a hulk     |
+| 3 | wreck only from own ammunition or a big hit   | mp_destroy and explosion pass on only for a wreck cause        |
+| 4 | no armour raised; fuel never burns; no        | no armour line changed; fuel_leak, fuel_fire, fuel_fire_2 and  |
+|   | explosion from contact                        | robz_fire_engine do nothing; the airborne contact explosion is |
+|   |                                               | held by the explosion gate                                     |
+
+The hulk: tags robz_karl_hulk, destroyed, abandoned; flag broken 1; tracks, engine and gun destroyed; gun off;
+orders dropped; not selectable, not repairable; crew put out at 0, 2, 4, 6 and 9 s; player -1 at 10 s. Not
+exploded, body not destroyed. The engine refuses crew for an abandoned vehicle (eActorFSM.cpp:133-140) [V].
+
+Wreck causes (anything else that asks for mp_destroy or an explosion gets the hulk or nothing):
+
+| cause                                   | test                                                         |
+|-----------------------------------------|--------------------------------------------------------------|
+| big hit (below)                         | tag robz_karl_wreck                                          |
+| a detonation already under way          | able exploded                                                |
+| ammunition fire (safety_fire.inc)       | tags af_roll, fr_ammo, af_burn                               |
+| cook-off load roll                      | tags instant_explosion, ammo_overload, ammo_normal_load      |
+| ammunition cooked                       | flag ammo_cooked                                             |
+| crew scuttle (leave_unit)               | tag abandoned without robz_karl_hulk (explosion only)        |
+
+Big hit [E]: on any volume but the two tracks, a direct hit (bullet_hit) by a round tagged shell_maximum (149 mm
+and up, big rockets, Goliath, the 600 mm Karl rounds) or bomb, or a blast tagged bomb over energy 10. On a live
+Karl: crew out at 0, 2, 4 s, wreck at 5 s. On a hulk: wreck at once.
+
+A blast that wears the 15 mm body plate through (break_armor / break_armor_again, name blast, volume body) no
+longer calls mp_destroy; each of the five open seats rolls 0.5 to die, as the stock row.
+
+### Easy to disable
+
+| # | owner point                                   | built                                                          |
+|---|-----------------------------------------------|----------------------------------------------------------------|
+| 5 | tracks from HE near miss 75 mm+ and any pierce| pierce on trackleft / trackright breaks it; blast rows below   |
+| 6 | engine (15 mm) stops from HMG fire            | not changed: tank_medium.inc HMG and HMG incendiary engine      |
+|   |                                               | pierce brake chance 0.30 [V read]; does 12.7 mm pierce 15 mm?  |
+|   |                                               | [T]                                                            |
+| 7 | rungs: step 2 track, 4 loading gear, 6 engine | robz_karl_rungs after each bullet_hit and blast_hit            |
+| 8 | crew in the open                              | tag op_top on spawn (safety_open.inc state E4, pressure and    |
+|   |                                               | fragments 1.0); the seat pick uses the five Karl seats         |
+| 9 | track and loading gear repair 3 x a tank      | def: tracks 190 s, gun 265 s                                   |
+
+Track blast rows [E] (blast_hit on a track volume, the blast carries a size tag of 75 mm and up: size_small,
+size_medium, size_big, size_maximum, shell_maximum, shell_verybig, big, bomb):
+
+| energy at the track | result                              |
+|---------------------|-------------------------------------|
+| over 3.0            | the track breaks                    |
+| over 1.0            | the track breaks at chance 0.5      |
+| size_minimum        | never (20-57 mm)                    |
+
+Rough reach from the fg presets (set/stuff/shell/.presets) [I]: 75 mm core over 3 to about 0.5 m, its 3.6 layer
+to 1.5-2 m, its 1.2 layer to about 0.5 x (%0 + 5) m; 105 mm 3.6 to 2.5-3 m; 150 mm core to 2 m.
+
+Wear rungs (highest step of either pool half; each result once per Karl):
+
+| step | result                                                       | tag   |
+|------|--------------------------------------------------------------|-------|
+| 2    | one track breaks (random side; the other if it is broken)    | rk_w2 |
+| 4    | loading gear: component gun breaks, the gun cannot fire      | rk_w4 |
+| 6    | engine breaks, the vehicle stops                             | rk_w6 |
+| 10   | the pool knock-out, then the hulk                            |       |
+
+Repair (def `{component ... {RepairTime}}` after the armour macro; a later component line updates the part,
+eActorSerialize.cpp:266-283 [V], precedent m16.def):
+
+| part                 | before (armor_heavy repair 3) | medium tank (repair 2.5) | now (3 x medium) |
+|----------------------|-------------------------------|--------------------------|------------------|
+| trackleft, trackright| 75 s                          | 62.5 s                   | 190 s            |
+| gun (loading gear)   | 105 s                         | 87.5 s                   | 265 s            |
+
+## 3. Not built, and why
+
+- Kill credit for a hulk: the hulk does not call stat_break (a later wreck would count twice) [T: who gets the
+  kill]. kick_entity_manager left out: a no-op in this engine (limits INT-15).
+- Wear rung tag: the Karl keeps the class fallback rung (medium 50 / 30). Its real plates are 15 mm (rung 16),
+  which would wear it to the hulk about three times faster. Owner question in N-238.
+- No new ammunition path: the Karl rounds in the inventory volume do not detonate on a hit there (no stock row
+  does that today); ammunition fire comes only from the existing safety_fire.inc and cook-off paths.
+- The model has no gun_breech volume: the def line `{volume "gun_breech" {thickness 50}}` is dead (not touched).
+- robz_crash.inc:215 comment still names karlthor among the tracked guns with gun props (other job file, a
+  comment only).
+
+## 4. Alerts (notes/robz-script-alerts.md)
+
+robz_karl_explosion_held, robz_karl_hulk_crew_left, robz_karl_track_blast_untagged, robz_karl_fuel_held,
+robz_karl_op_top_preset.
+
+## 5. Game checks [T]
+
+1. Spawn a Karl, hit it with 75 mm HE near the hull until the pool rises: a track breaks at step 2, "Loading
+   Gear Damaged" at step 4, "Engine Damaged" at step 6; at step 10 the crew leaves, "Disabled: Abandoned Hulk",
+   no explosion, no wreck model; the hulk cannot be crewed or selected.
+2. 75 mm HE 1 m from a track: the track breaks; 37 mm HE: never.
+3. AP pierce of a track: it breaks at once.
+4. 152 mm HE direct hit on the hull: "Wrecked By A Heavy Hit", crew out, wreck at 5 s. Same on a hulk: wreck.
+5. Bomb burst next to the Karl: wreck; a 105 mm burst: no wreck.
+6. HMG on the engine deck: the engine may stop; no fire ever starts.
+7. A Panther at 20 km/h into the Karl: tracks may break, never disabled outright, never a wreck.
+8. A near 105 mm burst wounds the open crew (driver, chargers, gunners) and stuns the vehicle 2-3 s.
+9. Track repair about 190 s, gun about 265 s.
+10. game.log: no robz_karl_ alert in a normal match except robz_karl_explosion_held after hull pierces.

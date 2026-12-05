@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzj. Karl-Geraet: hard to kill, easy to disable (2026-12-05)
 0zzzzzi. Self-propelled artillery MP and CP x 1.25; US 81 mm heavy HE resupply +25 %; WP back to special (2026-12-05)
 0zzzzzh. Towed guns, mortars and MG stands: blast wear pool, many near misses now kill (2026-12-05)
 0zzzzzg. Resupply: special rounds only at the special crate, all smoke at normal supply for half the cost (2026-12-05)
@@ -148,6 +149,38 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzj. Karl-Geraet: hard to kill, easy to disable
+
+Owner 2026-12-05: "Karl is a massive vehicle that should be hard to kill, but easy to disable. Suggest how to
+change that." then "Batch". Not run in the game [T]. Full notes: notes/robz-karl.md. Files:
+set/interaction_entity/robz_karl.inc (new, Karl only), entity.set, entity/-vehicle/cannon/karlthor/karlthor.def.
+
+| point                           | old                                         | new                                          |
+|---------------------------------|---------------------------------------------|----------------------------------------------|
+| gun wear pool                   | g1 table, 5 steps, then explosion           | none (props robz_gun_fixed out)              |
+| crash, struck                   | medium tank AND gun fixed rows (a heavy     | medium tank rows only: tracks, stall, never  |
+|                                 | tank at 3.33 km/h disabled it)              | a wreck                                      |
+| end of the tank wear pool       | wreck                                       | dead hulk: immobile, gun out, crew out, not  |
+|                                 |                                             | exploded, cannot be crewed                   |
+| other knock-outs (pierce rows,  | wreck                                       | dead hulk                                    |
+| electrical fire, burn)          |                                             |                                              |
+| wreck                           | any knock-out or explosion                  | own ammunition fire or detonation, 150 mm+   |
+|                                 |                                             | direct hit, bomb hit or bomb burst over E 10 |
+| fuel and engine fire            | stock chances                               | never                                        |
+| explosion from contact          | second airborne contact exploded it         | held                                         |
+| blast wears the body plate      | mp_destroy (wreck)                          | crew roll 0.5 per seat only                  |
+| tracks                          | stock pierce and crash rows                 | + any pierce breaks it; HE 75 mm+ on the     |
+|                                 |                                             | track: E over 3 breaks, over 1 at 0.5 [E]    |
+| wear rungs                      | none                                        | step 2 track, 4 gun (loading gear), 6 engine |
+| crew exposure                   | enclosed                                    | open top (op_top, E4), the five Karl seats   |
+| track repair                    | 75 s                                        | 190 s (3 x medium tank 62.5) [E]             |
+| gun (loading gear) repair       | 105 s                                       | 265 s (3 x medium tank 87.5) [E]             |
+| armour                          | body 15, engine 15, turret 30               | unchanged                                    |
+
+Engine: HMG engine pierce already stops it at 0.30 per pierce (tank_medium.inc), unchanged. Open owner
+questions in N-238 (wear rung 15 mm or the class fallback; hull pierce knock-outs as a hulk; ammunition fire
+counts as own ammunition).
 
 ## 0zzzzzi. Self-propelled artillery MP and CP x 1.25; US 81 mm heavy HE resupply +25 %; WP back to special
 

@@ -8299,6 +8299,26 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   gun. (9) Stop then Start fires again. Gaps: APHE in-armour burst and HEAT jet, burn-out, flamethrower,
                   world fuel objects, mine triggers. Notes: robz-blast-test-spawners.md, robz-script-alerts.md. Records:
                   E:/arsenal-tmp/wave23/blastspawn.records.md.
+            N-238 RESULT 04:00 2026-12-05 Karl-Geraet hard to kill, easy to disable (job karlrule), owner: "Karl
+                  is a massive vehicle that should be hard to kill, but easy to disable. Suggest how to change
+                  that." then "Batch". DONE [T]: new set/interaction_entity/robz_karl.inc, block {"karlthor tank"}
+                  (entity.set include after cannon.inc); karlthor.def props robz_gun_fixed commented out (no gun
+                  wear pool, crash as a medium tank only), track repair 190 s, gun 265 s. mp_destroy and explosion
+                  overloads: without a wreck cause (ammunition fire or cook-off tags, exploded, big hit) a
+                  knock-out is a dead hulk (abandoned, immobile, gun out, crew out) and an explosion is held. Big
+                  hit: shell_maximum or bomb direct hit, bomb blast over E 10, not on tracks. Fuel and engine fire
+                  held. Tracks: any pierce; blast of 75 mm+ size tags over E 3, over E 1 at 0.5. Rungs: step 2
+                  track, 4 loading gear, 6 engine. op_top + Karl seats in the open-top pick. Blast through the body
+                  plate: crew roll only. Lint: ialint 9 / 9, sdllint 6 / 6 findings before / after, none in the
+                  new files. OPEN: (1) OWNER: wear rung: keep the class fallback 50 / 30 (today) or the real 15 mm
+                  plate (rung 16, about three times faster to the hulk and to each disable step)? my pick keep
+                  50 / 30. (2) OWNER: stock hull pierce knock-out rows (body destroy) now make a hulk, not nothing;
+                  keep? my pick keep. (3) OWNER: an ammunition fire (safety_fire.inc) counts as its own ammunition
+                  and wrecks it; my pick yes. (4) finding: the 132 mm Katusha rocket carries the bomb tag, so it
+                  counts as a big hit; my pick accept. (5) finding: the crew scuttle (leave_unit) still explodes
+                  it; my pick keep. (6) game: checks 1-10 in notes/robz-karl.md section 5. (7) game.log: only
+                  robz_karl_explosion_held after hull pierces. Notes: robz-karl.md, robz-script-alerts.md,
+                  BALANCE.md 0zzzzzj. Records: E:/arsenal-tmp/wave23/karlrule.records.md.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

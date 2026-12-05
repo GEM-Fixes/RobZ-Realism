@@ -2,7 +2,7 @@
 	(include "/properties/tank.ext")
 	;(include "/properties/shadow/tank.inc"  scale(1.2))
 	{props "medium" "-turret" "vision_vehicle_maximum" "muzzle_maximum_nodust"}
-	{props "robz_gun_fixed"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class fixed (emplaced or fixed stand): Karl-Geraet 040 (emplaced), 124000 kg [H1r], rules in robz_crash.inc
+	;{props "robz_gun_fixed"}	; 2026-12-05 owner: "Karl is a massive vehicle that should be hard to kill, but easy to disable. Suggest how to change that." then "Batch" (job karlrule): no gun wear pool, the Karl crashes as a medium tank only, rules in robz_karl.inc. Was live: {props "robz_gun_fixed"}, note of that line: 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class fixed (emplaced or fixed stand): Karl-Geraet 040 (emplaced), 124000 kg [H1r], rules in robz_crash.inc
 
 	; --- Godny hitbox armor (ported from GodnyMod: karlthor.def) ---
 	{Volume "body"
@@ -34,6 +34,9 @@
 	{volume "gun_rot" {thickness 7}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_rot 7 cradle/mount (119.2: cradles at 7), was 50/50/50/50/50/50
 	{volume "gun_breech" {thickness 50}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 50/50/50/50/50/50 (reading unchanged)
 	("shield" args 15)
+	{component "trackleft" {RepairTime 190}}	; 2026-12-05 owner: "Karl is a massive vehicle that should be hard to kill, but easy to disable. Suggest how to change that." then "Batch" (job karlrule): track repair 3 x a medium tank (62.5 s x 3 = 187.5) [E]. Was 75 (components_tank 25 x armor_heavy repair 3)
+	{component "trackright" {RepairTime 190}}	; 2026-12-05 owner: "Karl is a massive vehicle that should be hard to kill, but easy to disable. Suggest how to change that." then "Batch" (job karlrule): track repair 3 x a medium tank (62.5 s x 3 = 187.5) [E]. Was 75 (components_tank 25 x armor_heavy repair 3)
+	{component "gun" {RepairTime 265}}	; 2026-12-05 owner: "Karl is a massive vehicle that should be hard to kill, but easy to disable. Suggest how to change that." then "Batch" (job karlrule): loading gear (component gun) repair 3 x a medium tank gun (87.5 s x 3 = 262.5) [E]. Was 105 (components_tank 35 x armor_heavy repair 3)
 
 
 	{extender "inventory"

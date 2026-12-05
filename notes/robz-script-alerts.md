@@ -918,3 +918,30 @@ Editor test objects only; nothing has run in the game [T]. None of these should 
 
 Checked and not alerted: a spawner placed but never started does nothing, normal. The defines it calls keep
 their own alerts (robz_nx_blast_step_none, robz_ck_item_row_missing, the dummy.inc carrier alerts).
+
+## Karl hard to kill, easy to disable, karlrule (main mod, set/interaction_entity/robz_karl.inc, 2026-12-05)
+
+Owner 2026-12-05: "Karl is a massive vehicle that should be hard to kill, but easy to disable. Suggest how to
+change that." then "Batch" (open items N-238, notes/robz-karl.md). Block {"karlthor tank"} only. Nothing has run
+in the game [T]. Each alert branch holds only the con line.
+
+| alert                          | where                                     | means                              |
+|--------------------------------|-------------------------------------------|------------------------------------|
+| robz_karl_explosion_held       | robz_karl.inc, {on "explosion" overload}, | an explosion was asked with no     |
+|                                | final else (two lines: hulk, live Karl)   | wreck cause: held. Expected after  |
+|                                |                                           | stock pierce explosive rows, a     |
+|                                |                                           | burn end, an airborne contact      |
+| robz_karl_hulk_crew_left       | robz_karl.inc, robz_karl_hulk, delay 9    | a man is still aboard 9 s after    |
+|                                |                                           | the hulk: crew_emit did not empty  |
+|                                |                                           | it (a last crew_emit runs anyway)  |
+| robz_karl_track_blast_untagged | robz_karl.inc, blast_hit on a track       | a blast over 3.0 on a track had no |
+|                                | volume, robz_karl_untagged                | size tag: size tags may not reach  |
+|                                |                                           | blast_hit, or a sourceless script  |
+|                                |                                           | blast; no track break from it      |
+| robz_karl_fuel_held            | robz_karl.inc, overloads fuel_leak,       | a fuel or engine fire was asked of |
+|                                | fuel_fire, fuel_fire_2, robz_fire_engine  | the Karl: none starts (rule 4)     |
+| robz_karl_op_top_preset        | robz_karl.inc, spawn                      | the Karl already had op_top at     |
+|                                |                                           | spawn: another rule marks it open  |
+
+Checked and not alerted: a second mp_destroy on a hulk does nothing (burn and pool paths call it more than once,
+normal). A big hit on a wreck does nothing (tag robz_karl_wreck). The rung results fire once each by their tags.

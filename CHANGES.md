@@ -11,6 +11,20 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Karl-Geraet: hard to kill, easy to disable (2026-12-05, not run in game)
+
+Owner 2026-12-05: "Karl is a massive vehicle that should be hard to kill, but easy to disable. Suggest how to
+change that." then "Batch".
+- New block {"karlthor tank"} in set/interaction_entity/robz_karl.inc (entity.set: one include after cannon.inc);
+  no other unit changes.
+- Hard to kill: no gun wear pool (def props robz_gun_fixed out; crashes as a medium tank only). Every knock-out
+  without a wreck cause ends as a dead hulk (immobile, gun out, crew out, not exploded, cannot be crewed). A wreck
+  only from its own ammunition fire or detonation, a 150 mm and up direct hit, or a bomb. No fuel or engine fire;
+  explosions without a cause are held; a blast through the body plate no longer wrecks it. No armour changed.
+- Easy to disable: any pierce breaks a track; HE 75 mm and up next to a track breaks it [E]; wear step 2 a track,
+  4 the loading gear (gun cannot fire), 6 the engine; open crew (op_top); track repair 190 s, gun 265 s.
+- Notes: notes/robz-karl.md, BALANCE.md 0zzzzzj, robz-script-alerts.md (5 alerts), N-238.
+
 ## Editor blast and fragmentation test spawners (editor only, 2026-12-05, not run in game)
 
 Owner 2026-12-05: "Add a bunch of blasts and fragmentation test spawners to the mod so I can test in the editor.
