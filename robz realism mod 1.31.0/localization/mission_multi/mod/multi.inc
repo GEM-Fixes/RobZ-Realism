@@ -174,9 +174,10 @@
 {"3v3_wetland_remix"
 {"name" "6P <c(FF0000)>Q</c> <c(00ff0aff)>S</c> Wetland R <e(shadow)><c(FF0000)>1v1</c> (GSM)"}
 }
-{"3v3_alexandria"
-{"name" "6P <c(D3D3D3)>Q</c> <c(D3D3D3)>S</c> Alexandria <e(shadow)><c(00ff0aff)>3v3</c> (RMP)"}
-}
+; 2026-12-04 owner: "Remove alexandria from the map list": map folder moved out of the mod, name text off
+;{"3v3_alexandria"
+;{"name" "6P <c(D3D3D3)>Q</c> <c(D3D3D3)>S</c> Alexandria <e(shadow)><c(00ff0aff)>3v3</c> (RMP)"}
+;}
 {"3v3_anzio"
 {"name" "6P <c(D3D3D3)>Q</c> <c(D3D3D3)>S</c> Anzio <e(shadow)><c(00ff0aff)>3v3</c> (RMP)"}
 }
