@@ -104,12 +104,36 @@ eActorSerialize.cpp:266-283 [V], precedent m16.def):
 | trackleft, trackright| 75 s                          | 62.5 s                   | 190 s            |
 | gun (loading gear)   | 105 s                         | 87.5 s                   | 265 s            |
 
+### Wear rung: the real plates (owner, 2026-12-05)
+
+Question 1 of N-238 closed. Owner: "wear by its real plates". karlthor.def now carries `{tag "sgf_16 sgr_16"}`:
+the rung nearest the real 15 mm plates (safetygen rounds to the nearest rung by ratio: 15 / 16 beats 15 / 13).
+Was: no rung tag, so the pool used the class fallback medium sgf_50 front / sgr_30 rear. Nothing else changed.
+
+Near misses that reach each step, before (50 / 30) and now (16 / 16) [E, reasoned from the fg presets and the
+rung table, one counted layer per burst on one part]. A blast counts only above energy 3.6 (ring guard), so only
+the core of a shell counts: 75 mm (fg_minimum 3.5) core 4.0 within 0.1-0.2 m (a near miss beyond that never
+counts); 105 mm (fg_medium about 6.5) core 7.5 within 0.8-1.0 m; 150 mm (fg_heavy 10.7-18, 14 typical) core 14
+within 2 m. d = 3 steps, h = 2 steps, l1 = 0.5 chance of one step (ceiling 9).
+
+| shell, where        | band before front / rear| band now | step 2       | step 4       | step 6       | step 10      |
+|                     |                         |          | before / now | before / now | before / now | before / now |
+|---------------------|-------------------------|----------|--------------|--------------|--------------|--------------|
+| 75 mm, 0.2 m and out| none / none             | none     | never / never| never / never| never / never| never / never|
+| 75 mm, within 0.2 m | l1 / h                  | d        | ~4, 1 / 1    | ~8, 2 / 2    | ~12, 3 / 2   | never, 5 / 4 |
+| 105 mm, within 1 m  | h / d                   | d        | 1, 1 / 1     | 2, 2 / 2     | 3, 2 / 2     | 5, 4 / 4     |
+| 150 mm, within 2 m  | d / d                   | d        | 1 / 1        | 2 / 2        | 2 / 2        | 4 / 4        |
+
+"before" gives front, rear where the halves differ. Direct HE hits follow the same pattern (sg_hit: 75 mm was l1
+front / h rear, now d; 105 mm was h front / d rear, now d); a 150 mm direct hit is a big hit and wrecks it.
+So: the front of the Karl now wears like its rear, and 75 mm contact bursts count fully. The 75 mm near miss
+still breaks a track by the track rows (section 2), not by the pool.
+
 ## 3. Not built, and why
 
 - Kill credit for a hulk: the hulk does not call stat_break (a later wreck would count twice) [T: who gets the
   kill]. kick_entity_manager left out: a no-op in this engine (limits INT-15).
-- Wear rung tag: the Karl keeps the class fallback rung (medium 50 / 30). Its real plates are 15 mm (rung 16),
-  which would wear it to the hulk about three times faster. Owner question in N-238.
+- Wear rung tag: done after the owner answer, see section 2 "Wear rung: the real plates".
 - No new ammunition path: the Karl rounds in the inventory volume do not detonate on a hit there (no stock row
   does that today); ammunition fire comes only from the existing safety_fire.inc and cook-off paths.
 - The model has no gun_breech volume: the def line `{volume "gun_breech" {thickness 50}}` is dead (not touched).

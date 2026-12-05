@@ -8319,6 +8319,11 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   it; my pick keep. (6) game: checks 1-10 in notes/robz-karl.md section 5. (7) game.log: only
                   robz_karl_explosion_held after hull pierces. Notes: robz-karl.md, robz-script-alerts.md,
                   BALANCE.md 0zzzzzj. Records: E:/arsenal-tmp/wave23/karlrule.records.md.
+            N-238 ANSWERED 04:06 2026-12-05 OPEN (1), owner: "wear by its real plates". DONE [T]: karlthor.def
+                  {tag "sgf_16 sgr_16"} (nearest rung to the 15 mm plates), was no tag = medium fallback sgf_50 /
+                  sgr_30. Near misses to steps 2 / 4 / 6 / 10 [E]: 105 mm within 1 m 1 / 2 / 2 / 4 (front was
+                  1 / 2 / 3 / 5); 150 mm within 2 m 1 / 2 / 2 / 4 (same); 75 mm only within 0.2 m 1 / 2 / 2 / 4
+                  (front was about 4 / 8 / 12 / never, rear 1 / 2 / 3 / 5). sdllint 6 / 6. Table: robz-karl.md.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

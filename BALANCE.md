@@ -156,31 +156,34 @@ Owner 2026-12-05: "Karl is a massive vehicle that should be hard to kill, but ea
 change that." then "Batch". Not run in the game [T]. Full notes: notes/robz-karl.md. Files:
 set/interaction_entity/robz_karl.inc (new, Karl only), entity.set, entity/-vehicle/cannon/karlthor/karlthor.def.
 
-| point                           | old                                         | new                                          |
-|---------------------------------|---------------------------------------------|----------------------------------------------|
-| gun wear pool                   | g1 table, 5 steps, then explosion           | none (props robz_gun_fixed out)              |
-| crash, struck                   | medium tank AND gun fixed rows (a heavy     | medium tank rows only: tracks, stall, never  |
-|                                 | tank at 3.33 km/h disabled it)              | a wreck                                      |
-| end of the tank wear pool       | wreck                                       | dead hulk: immobile, gun out, crew out, not  |
-|                                 |                                             | exploded, cannot be crewed                   |
-| other knock-outs (pierce rows,  | wreck                                       | dead hulk                                    |
-| electrical fire, burn)          |                                             |                                              |
-| wreck                           | any knock-out or explosion                  | own ammunition fire or detonation, 150 mm+   |
-|                                 |                                             | direct hit, bomb hit or bomb burst over E 10 |
-| fuel and engine fire            | stock chances                               | never                                        |
-| explosion from contact          | second airborne contact exploded it         | held                                         |
-| blast wears the body plate      | mp_destroy (wreck)                          | crew roll 0.5 per seat only                  |
-| tracks                          | stock pierce and crash rows                 | + any pierce breaks it; HE 75 mm+ on the     |
-|                                 |                                             | track: E over 3 breaks, over 1 at 0.5 [E]    |
-| wear rungs                      | none                                        | step 2 track, 4 gun (loading gear), 6 engine |
-| crew exposure                   | enclosed                                    | open top (op_top, E4), the five Karl seats   |
-| track repair                    | 75 s                                        | 190 s (3 x medium tank 62.5) [E]             |
-| gun (loading gear) repair       | 105 s                                       | 265 s (3 x medium tank 87.5) [E]             |
-| armour                          | body 15, engine 15, turret 30               | unchanged                                    |
+| point                        | old                                    | new                                          |
+|------------------------------|----------------------------------------|----------------------------------------------|
+| gun wear pool                | g1 table, 5 steps, then explosion      | none (props robz_gun_fixed out)              |
+| crash, struck                | medium tank AND gun fixed rows (a      | medium tank rows only: tracks, stall, never  |
+|                              | heavy tank at 3.33 km/h disabled it)   | a wreck                                      |
+| end of the tank wear pool    | wreck                                  | dead hulk: immobile, gun out, crew out, not  |
+|                              |                                        | exploded, cannot be crewed                   |
+| other knock-outs (pierce     | wreck                                  | dead hulk                                    |
+| rows, electrical fire, burn) |                                        |                                              |
+| wreck                        | any knock-out or explosion             | own ammunition fire or detonation, 150 mm+   |
+|                              |                                        | direct hit, bomb hit or bomb burst over E 10 |
+| fuel and engine fire         | stock chances                          | never                                        |
+| explosion from contact       | second airborne contact exploded it    | held                                         |
+| blast wears the body plate   | mp_destroy (wreck)                     | crew roll 0.5 per seat only                  |
+| tracks                       | stock pierce and crash rows            | + any pierce breaks it; HE 75 mm+ on the     |
+|                              |                                        | track: E over 3 breaks, over 1 at 0.5 [E]    |
+| wear rungs                   | none                                   | step 2 track, 4 gun (loading gear), 6 engine |
+| crew exposure                | enclosed                               | open top (op_top, E4), the five Karl seats   |
+| track repair                 | 75 s                                   | 190 s (3 x medium tank 62.5) [E]             |
+| gun (loading gear) repair    | 105 s                                  | 265 s (3 x medium tank 87.5) [E]             |
+| armour                       | body 15, engine 15, turret 30          | unchanged                                    |
+| wear pool rung (owner "wear  | class fallback medium front 50 / rear  | sgf_16 / sgr_16, the real 15 mm plates: 105  |
+| by its real plates")         | 30 (105 mm burst within 1 m: front 2   | mm burst within 1 m 3 steps either half [E]  |
+|                              | steps)                                 |                                              |
 
-Engine: HMG engine pierce already stops it at 0.30 per pierce (tank_medium.inc), unchanged. Open owner
-questions in N-238 (wear rung 15 mm or the class fallback; hull pierce knock-outs as a hulk; ammunition fire
-counts as own ammunition).
+Engine: HMG engine pierce already stops it at 0.30 per pierce (tank_medium.inc), unchanged. Wear rung answered
+(owner: "wear by its real plates"; near-miss counts by step in notes/robz-karl.md). Open owner questions in N-238
+(hull pierce knock-outs as a hulk; ammunition fire counts as own ammunition).
 
 ## 0zzzzzi. Self-propelled artillery MP and CP x 1.25; US 81 mm heavy HE resupply +25 %; WP back to special
 
