@@ -11,6 +11,32 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Tow points: last 3 tractors fixed, base game models copied (wave 23, 2026-12-04, not run in the game)
+
+- Owner: "Fix all the clips". Follow-up to the tow point entry below (job towbone).
+- dodge, gmc_cckw and universal had their models only in the base game. Their .mdl text files are now copied
+  from the base game (resource/entity/e2.pak) into the mod at the same path, byte for byte except the link2 bone
+  translation and one dated comment line above it. Origin: Men of War: Assault Squad 2 base game files.
+  Meshes, textures and animations still come from the base game (the mod already does this for 419 models).
+- link2 moved straight back by the worst allowed clip + 0.1 m: dodge 0.50 m, gmc_cckw 0.60 m, universal 0.62 m.
+- Allowed tractor x gun pairs that clip: 165 -> 0 (straight 89 -> 0); since towbone 5958 -> 0 of 11406.
+  Beyond the tow limit (information only): 67 -> 28.
+- Gun hitches left as they were (m2a1l, np_m5cannon, m5, type2_20mm, type41_mountaingun): no pair clips now.
+- Notes notes/robz-tow-points.md; BALANCE 0zzzzk; open items N-196. Records E:/arsenal-tmp/wave23/towbase.records.md.
+
+## Specialist cards keep their hand prices; devils radio at the 60 mm price (wave 23, 2026-12-04, not run in the game)
+
+- Owner: "Things like miners, light mortars, and tankmen, radiomen, mine disposals in the singlebuys are manually
+  priced since they are specialist equipment."
+- 148 card lines back at their price before job priceimpl: miners 40, tank crew 37, light mortar teams 20,
+  mine disposal (2-man sappers) 19, vehicle crews 19, radiomen 13. Sum 8620 -> 17065 (as before the price job).
+- Each comment line marked {cost <hand>} {manual} {calc <calculator>}; card line says "hand price kept".
+  Five more cards of these kinds were already manual (jap knee mortar x3 to x5, usa 1942 radioman 105 / 155).
+- Owner: "the radioman for devils uses the 60mm price for the radio."
+  1942 devils_brigade 435 -> 255 (radio at 20, not the 81 mm 200).
+- pricecheck --check OK. Snipers, AT, flamers, engineer squads: owner not decided, unchanged.
+- Rule: notes/robz-price-rule.md "Hand priced specialist cards"; BALANCE.md 0zzzzm; open items N-198.
+
 ## Infantry bullets checked for the damage randomizer, 4 moved to their calibre row (wave 23, 2026-12-04, not run)
 
 - Owner: "Make sure new infantry bullets are tagged properly for the damage randomizer".

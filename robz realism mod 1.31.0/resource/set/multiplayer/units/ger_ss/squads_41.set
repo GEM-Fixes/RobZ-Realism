@@ -48,25 +48,25 @@
 
 ;------------------------------AP and AT miners, sappers || vet 2-----------------------------------------------
 
-;{price {rule squad} {members 48.8} {cost 49}}
-("squad_1" side(ger_ss) name(ap_miners) member1(ap_miner:4) charge(0) tags(all inf_only engineers mines 41 42 43 44 45) group(squad_7) button(squad1) level(20) cost(49) fore(0)) ; 2026-12-04 was cost(100)
+;{price {rule squad} {members 48.8} {cost 100} {manual} {calc 49}}
+("squad_1" side(ger_ss) name(ap_miners) member1(ap_miner:4) charge(0) tags(all inf_only engineers mines 41 42 43 44 45) group(squad_7) button(squad1) level(20) cost(100) fore(0)) ; 2026-12-04 hand price kept (owner: "manually priced since they are specialist equipment"); calculator said 49
 
-;{price {rule squad} {members 48.8} {cost 49}}
-("squad_1" side(ger_ss) name(at_miners) member1(at_miner:4) charge(0) tags(all inf_only engineers mines 41 42 43 44 45) group(squad_8) button(squad1) level(25) cost(49) fore(0)) ; 2026-12-04 was cost(150)
+;{price {rule squad} {members 48.8} {cost 150} {manual} {calc 49}}
+("squad_1" side(ger_ss) name(at_miners) member1(at_miner:4) charge(0) tags(all inf_only engineers mines 41 42 43 44 45) group(squad_8) button(squad1) level(25) cost(150) fore(0)) ; 2026-12-04 hand price kept (owner: "manually priced since they are specialist equipment"); calculator said 49
 
-;{price {rule squad} {members 40.4} {cost 40}}
-("squad_1" side(ger_ss) name(sappers) member1(saper:2) charge(0) tags(all inf_only engineers 41 42 43 44 45) group(squad_9) button(squad1) level(1) cost(40) fore(0)) ; 2026-12-04 was cost(50)
+;{price {rule squad} {members 40.4} {cost 50} {manual} {calc 40}}
+("squad_1" side(ger_ss) name(sappers) member1(saper:2) charge(0) tags(all inf_only engineers 41 42 43 44 45) group(squad_9) button(squad1) level(1) cost(50) fore(0)) ; 2026-12-04 hand price kept (owner: "manually priced since they are specialist equipment"); calculator said 40
 
 ;------------------------------tank and support crews || vet 2--------------------------------------------------
 
-;{price {rule squad} {members 16} {cost 16}}
-("squad_1" side(ger_ss) name(vehic_supporter) member1(vehicle_supporter:2) charge(0) tags(all inf_only 41 42 43 44 45) group(soldier_3) button(squad1) level(1) cost(16) fore(-1.0)) ; 2026-12-04 was cost(50)
+;{price {rule squad} {members 16} {cost 50} {manual} {calc 16}}
+("squad_1" side(ger_ss) name(vehic_supporter) member1(vehicle_supporter:2) charge(0) tags(all inf_only 41 42 43 44 45) group(soldier_3) button(squad1) level(1) cost(50) fore(-1.0)) ; 2026-12-04 hand price kept (owner: "manually priced since they are specialist equipment"); calculator said 16
 
-;{price {rule squad} {members 12} {cost 12}}
-("squad_2" side(ger_ss) name(tankmans) member1(tankman2:1) member2(tankman:4) charge(0) tags(all inf_only tankmans 41 42 43 44 45) group(soldier_3) button(squad1) level(1) cost(12) fore(-1.0)) ; 2026-12-04 was cost(80)
+;{price {rule squad} {members 12} {cost 80} {manual} {calc 12}}
+("squad_2" side(ger_ss) name(tankmans) member1(tankman2:1) member2(tankman:4) charge(0) tags(all inf_only tankmans 41 42 43 44 45) group(soldier_3) button(squad1) level(1) cost(80) fore(-1.0)) ; 2026-12-04 hand price kept (owner: "manually priced since they are specialist equipment"); calculator said 12
 
-;{price {rule squad} {members 14} {cost 14}}
-("squad_2" side(ger_ss) name(elite_tankmans) member1(vet_tankman2:1) member2(vet_tankman:4) charge(0) tags(all inf_only tankmans 41 42 43 44 45) group(soldier_3) button(squad1) level(1) cost(14) fore(-1.0)) ; 2026-12-04 was cost(130)
+;{price {rule squad} {members 14} {cost 130} {manual} {calc 14}}
+("squad_2" side(ger_ss) name(elite_tankmans) member1(vet_tankman2:1) member2(vet_tankman:4) charge(0) tags(all inf_only tankmans 41 42 43 44 45) group(soldier_3) button(squad1) level(1) cost(130) fore(-1.0)) ; 2026-12-04 hand price kept (owner: "manually priced since they are specialist equipment"); calculator said 14
 
 ;°°°Single Soldiers°°°
 

@@ -74,22 +74,22 @@
 
 ;------------------------------AP and AT miners, sappers || vet 2-----------------------------------------------
 
-;{price {rule squad} {members 48} {cost 48}}
-("squad_1" side(jap) name(ap_miners) member1(jap_ap_miner:6) charge(0) tags(all inf_only engineers mines 39 40 41 42 43 44 45) group(squad_7) button(squad1) level(20) cost(48) fore(0)) ; 2026-12-04 was cost(100)
+;{price {rule squad} {members 48} {cost 100} {manual} {calc 48}}
+("squad_1" side(jap) name(ap_miners) member1(jap_ap_miner:6) charge(0) tags(all inf_only engineers mines 39 40 41 42 43 44 45) group(squad_7) button(squad1) level(20) cost(100) fore(0)) ; 2026-12-04 hand price kept (owner: "manually priced since they are specialist equipment"); calculator said 48
 
-;{price {rule squad} {members 48} {cost 48}}
-("squad_1" side(jap) name(at_miners) member1(jap_at_miner:6) charge(0) tags(all inf_only engineers mines 39 40 41 42 43 44 45) group(squad_8) button(squad1) level(25) cost(48) fore(0)) ; 2026-12-04 was cost(150)
+;{price {rule squad} {members 48} {cost 150} {manual} {calc 48}}
+("squad_1" side(jap) name(at_miners) member1(jap_at_miner:6) charge(0) tags(all inf_only engineers mines 39 40 41 42 43 44 45) group(squad_8) button(squad1) level(25) cost(150) fore(0)) ; 2026-12-04 hand price kept (owner: "manually priced since they are specialist equipment"); calculator said 48
 
-;{price {rule squad} {members 32} {cost 32}}
-("squad_1" side(jap) name(sappers) member1(jap_saper:2) charge(0) tags(all inf_only engineers 39 40 41 42 43 44 45) group(squad_9) button(squad1) level(1) cost(32) fore(0)) ; 2026-12-04 was cost(70)
+;{price {rule squad} {members 32} {cost 70} {manual} {calc 32}}
+("squad_1" side(jap) name(sappers) member1(jap_saper:2) charge(0) tags(all inf_only engineers 39 40 41 42 43 44 45) group(squad_9) button(squad1) level(1) cost(70) fore(0)) ; 2026-12-04 hand price kept (owner: "manually priced since they are specialist equipment"); calculator said 32
 
 ;------------------------------tank and support crews || vet 2--------------------------------------------------
 
-;{price {rule squad} {members 20} {cost 20}}
-("squad_1" side(jap) name(vehic_supporter) member1(vehicle_supporter_single:2) charge(0) tags(all inf_only 39 40 41 42 43 44 45) group(soldier_3) button(squad1) level(1) cost(20) fore(-1.0)) ; 2026-12-04 was cost(25)
+;{price {rule squad} {members 20} {cost 25} {manual} {calc 20}}
+("squad_1" side(jap) name(vehic_supporter) member1(vehicle_supporter_single:2) charge(0) tags(all inf_only 39 40 41 42 43 44 45) group(soldier_3) button(squad1) level(1) cost(25) fore(-1.0)) ; 2026-12-04 hand price kept (owner: "manually priced since they are specialist equipment"); calculator said 20
 
-;{price {rule squad} {members 11} {cost 11}}
-("squad_2" side(jap) name(tankmans) member1(jap_tankman2_single:1) member2(jap_tankman_single:4) charge(0) tags(all inf_only tankmans 39 40 41 42 43 44 45) group(soldier_3) button(squad1) level(1) cost(11) fore(-1.0)) ; 2026-12-04 was cost(70)
+;{price {rule squad} {members 11} {cost 70} {manual} {calc 11}}
+("squad_2" side(jap) name(tankmans) member1(jap_tankman2_single:1) member2(jap_tankman_single:4) charge(0) tags(all inf_only tankmans 39 40 41 42 43 44 45) group(soldier_3) button(squad1) level(1) cost(70) fore(-1.0)) ; 2026-12-04 hand price kept (owner: "manually priced since they are specialist equipment"); calculator said 11
 
 ;   Single Soldiers
 
@@ -109,10 +109,10 @@
 
 ;------------------------------Kamikaze & type 89 mortar-------------------------------------------------------------------------
 
-;{price {rule sequence} {members 20} {step 1} {of 2} {percent 100} {base 20} {cost 20} {avg 28}}
-("squad_1_sequence" side(jap) name(type89mortarinf) member1(jap_light_mortar:1) charge(180) tags(all inf_only 42 43 44 45) group(soldier_89) button(squad2) icon(1) level(1) cost(20) fore(1.0)) ; 2026-12-04 was cost(40)
-;{price {rule sequence} {members 20} {step 2} {of 5} {percent 50} {base 20} {cost 10} {avg 10}}
-("squad_1_sequence" side(jap) name(type89mortarinfx2) member1(jap_light_mortar:1) charge(180) tags(all inf_only 42 43 44 45) group(soldier_89) button(squad2) icon(1) level(1) cost(10) fore(1.0)) ; 2026-12-04 was cost(20)
+;{price {rule sequence} {members 20} {step 1} {of 5} {percent 100} {base 20} {cost 40} {manual} {calc 20} {avg 10}}
+("squad_1_sequence" side(jap) name(type89mortarinf) member1(jap_light_mortar:1) charge(180) tags(all inf_only 42 43 44 45) group(soldier_89) button(squad2) icon(1) level(1) cost(40) fore(1.0)) ; 2026-12-04 hand price kept (owner: "manually priced since they are specialist equipment"); calculator said 20
+;{price {rule sequence} {members 20} {step 2} {of 5} {percent 50} {base 20} {cost 20} {manual} {calc 10} {avg 10}}
+("squad_1_sequence" side(jap) name(type89mortarinfx2) member1(jap_light_mortar:1) charge(180) tags(all inf_only 42 43 44 45) group(soldier_89) button(squad2) icon(1) level(1) cost(20) fore(1.0)) ; 2026-12-04 hand price kept (owner: "manually priced since they are specialist equipment"); calculator said 10
 ;{price {rule sequence} {members 20} {step 3} {of 5} {percent 50} {base 20} {cost 20} {manual} {calc 10} {avg 10}}
 ("squad_1_sequence" side(jap) name(type89mortarinfx3) member1(jap_light_mortar:1) charge(180) tags(all inf_only 42 43 44 45) group(soldier_89) button(squad2) icon(1) level(1) cost(20) fore(1.0))
 ;{price {rule sequence} {members 20} {step 4} {of 5} {percent 25} {base 20} {cost 10} {manual} {calc 5} {avg 10}}

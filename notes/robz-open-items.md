@@ -7624,6 +7624,31 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   rifle row for a .45); SKS 7.62x39 in 7-62_rifle (fits 7-92_kurz by energy, name differs);
                   rifle_fg has no foot / helmet / bleed line. robz blast test range keeps its stale human.inc.
                   [T] nothing run in the game. Game test: MG 13 / ZB vz.26 / Breda-SAFAT hits on men; log clean.
+            N-198 RESULT 23:40 2026-12-04 specialist cards hand priced (job specprice), owner: "Things like
+                  miners, light mortars, and tankmen, radiomen, mine disposals in the singlebuys are manually priced
+                  since they are specialist equipment." DONE: 148 card lines back at the live price from before
+                  5aef2c0e2: miners 40, tank crew 37, light mortar 20, 2-man sappers 19, vehicle crews 19, radiomen
+                  13; sum 8620 -> 17065. Comment lines {manual} {calc N} by pricecheck --sync (it touched only
+                  these cards); --check OK. Five more cards of these kinds were already manual. Owner, during the
+                  job: "the radioman for devils uses the 60mm price for the radio." 1942 devils_brigade 435 -> 255
+                  (11 men 235.38 + radio tier 60 = MP 20 [V]).
+                  OPEN: owner to decide the candidates (snipers, AT launchers / rifles, flamers, engineer squads,
+                  lunge mine); calculator rule for devils not changed (proposal in notes/robz-price-rule.md); the
+                  1942 devils radioman still carries the 81 mm flare gun in game. [T] not run in the game.
+                  Game tests: buy AT miners (150), tankmen (70), a light mortar (150), 1942 devils (255).
+            N-196 RESULT 23:42 2026-12-04 last tow point clips (job towbase), owner: "Fix all the clips".
+                  dodge, gmc_cckw, universal: models only in the base game. Their .mdl text files copied from
+                  e2.pak into the mod at the same path (origin: base game files), only link2 changed + one dated
+                  comment line. link2 back (clip + 0.1 m): dodge 0.50, gmc_cckw 0.60, universal 0.62 m.
+                  Allowed pairs clipping 165 -> 0 (straight 89 -> 0); since towbone 5958 -> 0 of 11406. Beyond
+                  the limit (info) 67 -> 28. Gun hitches (m2a1l, np_m5cannon, m5, type2_20mm, type41) not the
+                  cause of any clip now: left. m5 not copied.
+                  .mdl-only override: 419 mod .mdl files already load base game .ply beside them (e.g. car/gmc/
+                  gmc.mdl since the import); engine registers files one by one [V TST-11]; works in game [I].
+                  OPEN: closest clear pairs 0.01 m or less (sdkfz250 family, m20, m8grayhound with 75mm_leig18)
+                  from towbone moves: clear, under the 0.1 m margin. [T] nothing run in the game.
+                  Game tests: dodge, GMC CCKW, Universal carrier towing M30 / M2A1 / Pak 40, straight and a
+                  sharp turn: no gun inside the body; model, wheels and textures look as before; log clean.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

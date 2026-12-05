@@ -14,6 +14,8 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzk. Tow points: dodge, gmc_cckw, universal hitches moved back (base game models copied) (2026-12-04)
+0zzzzm. Specialist cards keep their hand prices (owner rule); devils radio at the 60 mm price (2026-12-04)
 0zzzzi. Small shovel: 1x2 in the inventory, picture framed to fit (2026-12-04)
 
 0zzzzl. Infantry bullets and the damage randomizer: calibre rows checked, 4 rounds moved (2026-12-04)
@@ -125,6 +127,54 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzk. Tow points: dodge, gmc_cckw, universal hitches moved back (base game models copied)
+
+Owner 2026-12-04: "Fix all the clips". Follow-up to 0zzzzb (same rule: link2 straight back by the deepest clip of any
+allowed gun at the widest swing, plus 0.1 m; never sideways; tow lists kept).
+The three models existed only in the base game. Their .mdl files are copies of the Men of War: Assault Squad 2
+base game files (e2.pak), changed only in the link2 translation plus one dated comment line. Meshes and
+textures still load from the base game.
+
+| tractor   | model file (resource/entity/-vehicle/) | hitch x before | move back | hitch x now | gap behind body |
+|-----------|----------------------------------------|----------------|-----------|-------------|-----------------|
+| dodge     | car/dodge/dodge.mdl                    | -2.08 m        | 0.50 m    | -2.58 m     | 0.53 m          |
+| gmc_cckw  | car/gmc_cckw/gmc_cckw.mdl              | -3.24 m        | 0.60 m    | -3.84 m     | 0.44 m          |
+| universal | car/universal/universal.mdl            | -1.76 m        | 0.62 m    | -2.38 m     | 0.93 m          |
+
+| what                          | before this job | now |
+|-------------------------------|-----------------|-----|
+| allowed pairs that clip       | 165 of 11406    | 0   |
+| ... even when straight        | 89              | 0   |
+| pairs beyond the limit (info) | 67              | 28  |
+
+Worst pairs before: dodge m2a1l 0.40 m at 7 deg; gmc_cckw m30_1938 0.50 m at 43.5 deg; universal m30_1938 0.52 m
+at 44 deg. Undo: delete the three copied .mdl files (the base game ones load again). Nothing run in the game [T].
+
+## 0zzzzm. Specialist cards keep their hand prices (owner rule); devils radio at the 60 mm price
+
+Owner 2026-12-04: "Things like miners, light mortars, and tankmen, radiomen, mine disposals in the singlebuys are
+manually priced since they are specialist equipment." Not run in the game [T].
+Every card of the six groups is back at its live price from just before 0zzzzc (git 5aef2c0e2^); the
+calculator price is kept on the comment line as {calc N}, {manual} marks the hand price. Records:
+E:/arsenal-tmp/wave23/specprice.records.md; undo: E:/arsenal-tmp/wave23/specprice/orig/ or git.
+
+| group                      | cards | sum before 0zzzzc | sum planned (0zzzzc) | sum now |
+|----------------------------|------:|------------------:|---------------------:|--------:|
+| miners (ap / at)           |    40 |              5050 |                 1796 |    5050 |
+| tank crew                  |    37 |              3445 |                  568 |    3445 |
+| light mortar team          |    20 |              2650 |                  946 |    2650 |
+| mine disposal (2 sappers)  |    19 |              1140 |                  728 |    1140 |
+| vehicle crew (supporters)  |    19 |               680 |                  326 |     680 |
+| radioman (call-in singles) |    13 |              4100 |                 4256 |    4100 |
+| all six                    |   148 |             17065 |                 8620 |   17065 |
+| devils_brigade usa 1942    |     1 |               225 |                  435 |     255 |
+
+devils_brigade, owner: "the radioman for devils uses the 60mm price for the radio."
+11 men 235.38 + radio 20 (price_model.inc radio tier "60")
+= 255.38 -> 255. The 1942 radioman carries the 81 mm flare gun (calculator 200). The 43-45 card is 255 already.
+Already {manual} before, not changed: jap type89mortarinfx3 / x4 / x5, usa/squads_42 radioman_105 / radioman_155.
+Not decided by the owner, unchanged: snipers, AT launchers, AT rifles, flamethrowers, engineer squads, lunge mine.
 
 ## 0zzzzi. Small shovel: 1x2 in the inventory, picture framed to fit
 
@@ -412,6 +462,7 @@ ruling of 2026-11-28 came later (ger2 elites / elites_para 0.8, storm_mech_ost 0
 sapper 1.2, rus sequence percents 88 / 82). Hero cards keep their point costs. Soldier values (soldiers.set level_N
 defines) unchanged. Rule: notes/robz-price-rule.md, build/pricecheck/pricecheck.js. Nothing run in the game [T].
 Records: E:/arsenal-tmp/wave23/priceimpl.records.md; undo: E:/arsenal-tmp/wave23/priceimpl/orig/ or git. Open: N-188.
+Later 2026-12-04 (0zzzzm, job specprice): 148 specialist cards back at their hand prices ({manual}), devils 255.
 
 Totals per army (old = price before; for the nine mpprice cards the price before job mpprice):
 
