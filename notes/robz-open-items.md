@@ -8504,6 +8504,19 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   rangescale seed has no group row for 120mm_l50 / 88mm_flak41 (tool repo, fix-later). Load first in the
                   game: 07_eng-narvik, 01_usa-overlord, 06_rus-tarnopol, 00_tutorial, a radioman and a scout mission;
                   read game.log. Not in any deploy. Records: E:/arsenal-tmp/wave23/spinplace.records.md.
+            N-248 RESULT 09:12 2026-12-05 deploy scripts (job deployscripts), owner: "Write a script that for the
+                  deployment to mods folder of the game from it current location. Write another script that strips
+                  all the comment lines fron all files and then does the same as above". DONE: build/deploy/
+                  deploy.js, deploy-stripped.js, lib.js, strip.js, README.md. Preview by default, --write swaps with
+                  a dated backup (build/deploy/backup, last 2). Tested: both previews OK against the game folder (read
+                  and lock test only), both --write OK into E:/arsenal-tmp/wave23/deployscripts/out (plain, stripped);
+                  stripped: 10624 files, 75615 lines, 0 check failures; --trailing proven on the tree, default off.
+                  NEVER RUN against the game folder: owner holds "do not pack yet". OPEN: (1) OWNER: licence files
+                  (26, incl. the 4 bot .lua) kept whole and 36 credit comment lines kept in the stripped copy; my pick
+                  keep. (2) a deploy run fails verify when another job writes the tree during the 15-25 min pack; run
+                  it when the wave is quiet. (3) swap rollback path (exit 6) not forced in a test [T]. (4) game: start
+                  the stripped copy once, read game.log for parse errors [T]. Records:
+                  E:/arsenal-tmp/wave23/deployscripts.records.md.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

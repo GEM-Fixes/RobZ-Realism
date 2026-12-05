@@ -11,6 +11,18 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Deploy scripts: pack the mod into the game, plain or comment lines stripped (2026-12-05, not run on the game)
+
+Owner 2026-12-05: "Write a script that for the deployment to mods folder of the game from it current location.
+Write another script that strips all the comment lines fron all files and then does the same as above".
+- build/deploy/deploy.js: packer --package from the loose tree into E:/arsenal-tmp staging, verify (7 role paks,
+  mod.info, every pak opens, file lists and sizes match), preview by default; --write swaps the copy in under temp
+  names, old files to build/deploy/backup/<date> (last 2 kept). README.md has commands, flags, going back.
+- build/deploy/deploy-stripped.js (+ strip.js): a stripped copy in staging (whole comment lines only; licence
+  files and credit lines kept; each file re-checked), then the same path. 10624 files, 75615 lines, 6.4 MB.
+- Tested to test folders only (both OK). Not run on the game folder: owner holds "do not pack yet" (N-248).
+- A stripped and an unstripped copy differ: players in one multiplayer game need the same one.
+
 ## Single-player missions: original breeds and units back, updated in place (2026-12-05, not run in game)
 
 Owner 2026-12-05:
