@@ -17,6 +17,8 @@
 ;   2026-12-05 owner: "do the ammunition reload rework if it still needs done" (job ammorework): the fire burns the
 ;   vehicle out, or on a roll by the load aboard (0.10 to 0.40) it detonates 10 to 90 s later (robz_af_start).
 ;   Was: the fire and explosion sequence by the load, an explosion in nearly every branch.
+;   2026-12-05 owner: "Yes double it" (job ammorework2): a burster shell or HEAT jet in the rack zone doubles that
+;   chance, cap 0.8 (robz_af_rack_mark). Was: 0.10 to 0.40 for every cause.
 ;   Engine fire: a chance on every engine pierce and on a big HE burst on the engine deck; half are put out in
 ;   10 s, the rest spread into the fighting compartment.
 ;   Electrical fire: small chance on a hull or turret pierce and once when a wear pool reaches step 8; 70 % are
@@ -182,6 +184,52 @@
 	}
 )
 
+; ---- direct rack hit (job ammorework2, 2026-12-05) ----
+; 2026-12-05 owner: "Yes double it" (asked: should a direct hit on the ammunition rack by a burster shell or H
+;   EAT double the detonation chance, capped at 0.8; plan point 4 of the ammunition fire rework). Was: none, every cause used the plain chance.
+; robz_af_rack_mark: on a pierce that reached an ammunition zone (fz_go), tag af_rack when the round bursts inside:
+;   a HEAT jet (heat pattern tag heat_shell, cumulative of the cu pattern and the launcher rounds, heat_small /
+;   heat_medium / heat_big) or a shell with a burster (pattern tags aphe aphe2 aphe3 aphebc, and ap apbc apc apcbc when
+;   the round has no shell_*_no_filler tag; fg = HE). Plain chance: APCR and APDS, solid shot (*_no_filler), 20 mm,
+;   anti-tank rifles, bullets, smoke and WP. Tags read from the ammo files and their patterns [I]. Known gap [I]: a
+;   few small solid AP rounds carry no no_filler tag (bullet40.eng.ap, bullet37.us.ap) and count as bursting.
+;   The tag lives for this pierce only: robz_af_roll reads it (the call chain is synchronous) and the pierce defines
+;   remove it after. A fire from the old small-round line, a spall, an engine fire or a burst outside: plain chance.
+; ALERT robz_af_rack_round_unknown: a round that reached an ammunition zone carries none of the tags above (a new
+;   ammo file or pattern); plain chance used. Costs nothing on a normal round (the chain stops at its tag).
+(define "robz_af_rack_mark"
+	{tags remove "af_rack"}
+	{if stuff "heat_shell" {tags add "af_rack"}
+		else stuff "cumulative" {tags add "af_rack"}
+		else stuff "heat_small" {tags add "af_rack"}
+		else stuff "heat_medium" {tags add "af_rack"}
+		else stuff "heat_big" {tags add "af_rack"}
+		else stuff "medium_smoke"
+		else stuff "big_smoke"
+		else stuff "smoke"
+		else stuff "wp"
+		else stuff "apcr"
+		else stuff "apds"
+		else stuff "20mm"
+		else stuff "ptr"
+		else stuff "bullet"
+		else stuff "shell_small_no_filler"
+		else stuff "shell_medium_no_filler"
+		else stuff "shell_big_no_filler"
+		else stuff "aphe" {tags add "af_rack"}
+		else stuff "aphe2" {tags add "af_rack"}
+		else stuff "aphe3" {tags add "af_rack"}
+		else stuff "aphebc" {tags add "af_rack"}
+		else stuff "apcbc" {tags add "af_rack"}
+		else stuff "apc" {tags add "af_rack"}
+		else stuff "apbc" {tags add "af_rack"}
+		else stuff "ap" {tags add "af_rack"}
+		else stuff "fg" {tags add "af_rack"}
+		else
+		{con "ROBZ-ALERT robz_af_rack_round_unknown: a round reached an ammunition zone with no known burster, HEAT or solid tag, plain chance used, in safety_fire.inc robz_af_rack_mark"}
+	}
+)
+
 ; ---- the ammunition roll (needs the fb_* tag of this event) ----
 (define "robz_fire_try" {if rand %p {call "robz_fire_ammo"}})
 ; 2026-11-30 owner: "60.1 is it realistic not to factor shell size/type/hit location? Should half it for now": every p below halved (base 0.85 -> 0.425).
@@ -253,8 +301,10 @@
 			("robz_fire_fill_class")
 			{if tagged "fb_any"	; 2026-12-04 owner: "Handle propellants as well" (job cookoff build 1, with "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general."): propellant aboard (fb_any), was explosive_amount 0
 				("robz_fire_face_body")
-				{if tagged "fz_go" ("robz_fire_ammo_roll")}
-				{tags remove "fz_go fb_a fb_b fb_c fb_d fb_e fb_any"}
+				; 2026-12-05 owner: "Yes double it" (job ammorework2): a burster or HEAT round in the ammunition zone tags af_rack
+				;   (robz_af_rack_mark) before the roll. Was: {if tagged "fz_go" ("robz_fire_ammo_roll")} and no af_rack in the remove.
+				{if tagged "fz_go" ("robz_af_rack_mark")("robz_fire_ammo_roll")}
+				{tags remove "fz_go fb_a fb_b fb_c fb_d fb_e fb_any af_rack"}
 			}
 		}
 	}
@@ -270,8 +320,10 @@
 			("robz_fire_fill_class")
 			{if tagged "fb_any"	; 2026-12-04 owner: "Handle propellants as well" (job cookoff build 1, with "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general."): propellant aboard (fb_any), was explosive_amount 0
 				("robz_fire_face_turret")
-				{if tagged "fz_go" ("robz_fire_ammo_roll")}
-				{tags remove "fz_go fb_a fb_b fb_c fb_d fb_e fb_any"}
+				; 2026-12-05 owner: "Yes double it" (job ammorework2): a burster or HEAT round in the ammunition zone tags af_rack
+				;   (robz_af_rack_mark) before the roll. Was: {if tagged "fz_go" ("robz_fire_ammo_roll")} and no af_rack in the remove.
+				{if tagged "fz_go" ("robz_af_rack_mark")("robz_fire_ammo_roll")}
+				{tags remove "fz_go fb_a fb_b fb_c fb_d fb_e fb_any af_rack"}
 			}
 		}
 	}
@@ -445,9 +497,13 @@
 ;   6 Burn-out: the crew bails, the fast cook-off burns at the hatches (no explosion in it); at 11 s the rounds are gone
 ;     (robz_ck_snap, then the box is cleared), the wreck is a burnt hull with its turret on; at 250 s the slow tail of
 ;     single rounds (robz_cookoff.inc robz_ck_tail). vehicle.inc explosion does nothing on such a wreck (af_burn).
-;   Not built (owner question, plan point 4): a direct hit on the rack by a shell with a burster or a HEAT jet
-;     doubling the chance (cap 0.8). Plain chance for every cause until the owner answers.
-; Tags (entity tags only, no flag name): af_roll af_det af_burn, scratch af_go. Delays: robz_af_dt robz_af_bo robz_af_tl.
+;   7 Direct rack hit (plan point 4; 2026-12-05 owner: "Yes double it", job ammorework2): a burster shell or HEAT jet
+;     that pierces into an ammunition zone doubles the chance, cap 0.8 (robz_af_rack_mark, robz_af_roll_rack).
+;     Was: not built, plain chance for every cause until the owner answered.
+; Tags (entity tags only, no flag name): af_roll af_det af_burn, scratch af_go af_rack. Delays: robz_af_dt robz_af_bo
+;   robz_af_tl.
+; ALERT robz_af_rack_round_unknown (robz_af_rack_mark, above the ammunition roll section): a round in an ammunition
+;   zone with no known burster, HEAT or solid tag; plain chance.
 ; ALERT robz_af_roll_twice: the outcome roll was asked a second time for one vehicle; the first outcome stays.
 ; ALERT robz_af_step_none: the gate is open but no blast step tag is set (a def without generated load tags, or a
 ;   tag-pass vehicle that is not a truck or crate): chance 0.25 used.
@@ -457,11 +513,11 @@
 ;   ammunition fire (af_burn); nothing happens.
 
 ; robz_af_roll: sets af_det or af_burn from the step tag of the live load.
-(define "robz_af_roll"
-	{tags remove "af_go"}
-	{if tagged "robz_he_stock" {tags add "af_go"}
-		else tagged "robz_ammo_box" {tags add "af_go"}
-		else tagged "nx_step7" {if rand 0.40 {tags add "af_go"}}
+; 2026-12-05 owner: "Yes double it" (job ammorework2): with af_rack (a direct rack hit, robz_af_rack_mark) every chance
+;   is doubled, cap 0.8: s1 0.20, s2 0.30, s3 0.40, s4 0.50, s5 0.60, s6 0.70, s7 0.80, no step 0.50 [E]. Trucks and
+;   crates stay at 1. Was: the plain chances below for every cause; af_rack did not exist.
+(define "robz_af_roll_plain"
+	{if tagged "nx_step7" {if rand 0.40 {tags add "af_go"}}
 		else tagged "nx_step6" {if rand 0.35 {tags add "af_go"}}
 		else tagged "nx_step5" {if rand 0.30 {tags add "af_go"}}
 		else tagged "nx_step4" {if rand 0.25 {tags add "af_go"}}
@@ -472,8 +528,29 @@
 		{con "ROBZ-ALERT robz_af_step_none: ammunition fire over the gate but no blast step is set, chance 0.25 used, in safety_fire.inc robz_af_roll"}
 		{if rand 0.25 {tags add "af_go"}}
 	}
-	{if tagged "af_go" {tags add "af_det"} else {tags add "af_burn"}}
+)
+(define "robz_af_roll_rack"
+	{if tagged "nx_step7" {if rand 0.80 {tags add "af_go"}}
+		else tagged "nx_step6" {if rand 0.70 {tags add "af_go"}}
+		else tagged "nx_step5" {if rand 0.60 {tags add "af_go"}}
+		else tagged "nx_step4" {if rand 0.50 {tags add "af_go"}}
+		else tagged "nx_step3" {if rand 0.40 {tags add "af_go"}}
+		else tagged "nx_step2" {if rand 0.30 {tags add "af_go"}}
+		else tagged "nx_step1" {if rand 0.20 {tags add "af_go"}}
+		else
+		{con "ROBZ-ALERT robz_af_step_none: ammunition fire over the gate but no blast step is set, chance 0.50 used (direct rack hit), in safety_fire.inc robz_af_roll"}
+		{if rand 0.50 {tags add "af_go"}}
+	}
+)
+(define "robz_af_roll"
 	{tags remove "af_go"}
+	{if tagged "robz_he_stock" {tags add "af_go"}
+		else tagged "robz_ammo_box" {tags add "af_go"}
+		else tagged "af_rack" ("robz_af_roll_rack")
+		else ("robz_af_roll_plain")
+	}
+	{if tagged "af_go" {tags add "af_det"} else {tags add "af_burn"}}
+	{tags remove "af_go af_rack"}
 )
 
 ; robz_af_vent: the fast cook-off at the hatches, the burning part of cookoff_hatch (general_scripts_defines.inc)

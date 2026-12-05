@@ -11,6 +11,17 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Ammunition fire: a direct rack hit doubles the detonation chance (2026-12-05, not run in the game)
+
+Owner 2026-12-05, asked whether a direct hit on the ammunition rack by a burster shell or HEAT should double the
+detonation chance, capped at 0.8: "Yes double it"
+
+- tank/safeties/safety_fire.inc: a pierce into an ammunition zone by a shell with a burster (APHE, filled AP, HE) or
+  a HEAT jet tags af_rack (robz_af_rack_mark); the one roll then uses 2 x the chance, cap 0.8 (0.20 at step 1 to
+  0.80 at step 7). Solid shot, APCR, spall, the old small-round line and engine fires keep the plain chance; trucks
+  and crates still always explode. Was: the plain chance for every cause.
+- notes/robz-vehicle-load-gates.md: new column "rack p". BALANCE.md 0zzzzw, open item N-219.
+
 ## Axis minor guns: 41.M veteran range by the standard veteran bonus (2026-12-05, not run in the game)
 
 Owner 2026-12-05: "Set the veteran range to the standard veteran bonus". Standard veteran bonus of the direct guns

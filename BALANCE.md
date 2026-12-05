@@ -17,7 +17,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 0zzzzx. Price model: specialist classes, anchors, radio by calibre, Japan sequences, cards refreshed (2026-12-05)
 0zzzzy. Axis minor guns: the held items fixed (Resita, 40 mm, 43.M, 20 mm, APCR, crates) (2026-12-05)
 0zzzzz. Bleeding for rounds with no damage roll: AT rifles, shotgun, bayonet, beam rifle (2026-12-05)
-0zzzzw. Ammunition fire rework: burn out by default, detonation on a roll by load step (2026-12-05)
+0zzzzw. Ammunition fire rework: burn out by default, detonation on a roll by load step, rack hit x2 (2026-12-05)
 0zzzzr. Own fire: selffire checker, rear MG bores, BM-31 elevation (2026-12-05)
 0zzzzv. Vehicle smoke launchers: launcher scale, historical fit list, patterns (2026-12-05)
 0zzzzu. Auto smoke: 20 mm blast floor for soldiers, vehicle auto smoke (2026-12-05)
@@ -253,7 +253,7 @@ bleeding run as before (major 10 HP and minor 2.5 HP every 5 s, minor turns majo
 Caveats: the beam rifle does at most 20 HP a hit and may fall under 10 at range, it still starts minor bleeding
 [I]; the bayonet does 5000 HP, so a survivor is almost impossible; head hits by all of them kill (500 HP).
 
-## 0zzzzw. Ammunition fire rework: burn out by default, detonation on a roll by load step
+## 0zzzzw. Ammunition fire rework: burn out by default, detonation on a roll by load step, rack hit x2
 
 Owner 2026-12-05: "do the ammunition reload rework if it still needs done"; plan of the answer to
 "Plan a rework of the ammo load system then based on what you stated in 162 - 1.
@@ -263,19 +263,27 @@ Not run in the game: every figure below is [T]. Records: E:/arsenal-tmp/wave23/a
 Chance that an ammunition fire ends in a detonation, by the blast step of the explosive aboard at that moment
 (robz_nx_step_repick on the live load; steps from the load gate, after the 0.65 factor):
 
-    step     explosive aboard    det p    vehicles at full load
-    nx_step1   2 to 8 kg          0.10     27
-    nx_step2   8 to 15 kg         0.15     46
-    nx_step3  15 to 31 kg         0.20     94
-    nx_step4  31 to 62 kg         0.25     85
-    nx_step5  62 to 123 kg        0.30     28
-    nx_step6 123 to 246 kg        0.35     10
-    nx_step7  over 246 kg         0.40      9
-    truck / crate (robz_he_stock, robz_ammo_box)  1   24
-    no step tag (alert robz_af_step_none)         0.25
+    step     explosive aboard    det p    rack p   vehicles at full load
+    nx_step1   2 to 8 kg          0.10     0.20     27
+    nx_step2   8 to 15 kg         0.15     0.30     46
+    nx_step3  15 to 31 kg         0.20     0.40     94
+    nx_step4  31 to 62 kg         0.25     0.50     85
+    nx_step5  62 to 123 kg        0.30     0.60     28
+    nx_step6 123 to 246 kg        0.35     0.70     10
+    nx_step7  over 246 kg         0.40     0.80      9
+    truck / crate (robz_he_stock, robz_ammo_box)  1   1   24
+    no step tag (alert robz_af_step_none)         0.25   0.50
+
+    rack p (owner 2026-12-05, asked whether a direct rack hit by a burster shell or HEAT should double the chance,
+    capped at 0.8: "Yes double it"; was: det p for every cause): a pierce into an ammunition zone by a shell with
+    a burster (pattern tags aphe, aphe2, aphe3, aphebc; ap, apbc, apc, apcbc without a *_no_filler tag; fg) or a HEAT
+    jet (heat_shell, cumulative, heat_small / medium / big) tags af_rack (safety_fire.inc robz_af_rack_mark).
+    Solid shot, APCR, APDS, 20 mm, anti-tank rifles, bullets, smoke, WP, spall, the old small-round line and engine
+    fires use det p. Gap [I]: small solid AP without a no_filler tag (bullet40.eng.ap, bullet37.us.ap) counts as
+    bursting. Alert robz_af_rack_round_unknown: a round with none of these tags, det p used.
 
     [E] chances; examples at full load: Pz IV H, T-34, M4A1, KV-1 0.25; StuG III G 0.2; Pz III J 0.15;
-    IS-2 0.3; KV-2 0.35; Sturmtiger 0.4; M5A1 0.1. Per vehicle: notes/robz-vehicle-load-gates.md "det p".
+    IS-2 0.3; KV-2 0.35; Sturmtiger 0.4; M5A1 0.1. Per vehicle: notes/robz-vehicle-load-gates.md "det p", "rack p".
 
 Flow (safety_fire.inc robz_af_start, one roll per vehicle, tag af_roll):
 - Fire start chance stays on the propellant (fill bands fb_a to fb_e unchanged); crew knock-out as before
@@ -286,8 +294,9 @@ Flow (safety_fire.inc robz_af_start, one roll per vehicle, tag af_roll):
 - Was: fb_e detonated at once on 0.3, then pre_explosion; fb_a to fb_d went through pre_cookoff_call; nearly every
   branch ended in an explosion. Blast overload from outside, the fuel chain, slope table and blast scaling untouched.
 
-Open: owner question, a direct rack hit by a burster shell or HEAT jet doubles the chance (cap 0.8); not built,
-pick yes. Game checks: Pz IV H, T-34/85, Sherman, KV-2 x 20 ammunition fires each (about 0.25 / 0.25 / 0.25 / 0.35),
+Owner question answered 2026-12-05 ("Yes double it"): rack p above, built (job ammorework2). Game checks: a direct
+HEAT or APHE hit on the rack of a Pz IV H x 20 (about 0.5), an APCR hit on it (0.25); Pz IV H, T-34/85, Sherman,
+KV-2 x 20 ammunition fires each (about 0.25 / 0.25 / 0.25 / 0.35),
 half-empty tank, crew bails before the blast, burnt hull keeps its turret, slow tail at 250 s, MP sync, _xx wreck
 skeleton on every tank, a truck or crate always explodes.
 

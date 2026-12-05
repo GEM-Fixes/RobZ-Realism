@@ -7946,6 +7946,16 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   each (expect about 0.25 / 0.25 / 0.25 / 0.35 detonations), half-empty tank, crew bails before the
                   blast, burnt hull keeps turret, slow tail at 250 s, MP sync. (3) _xx wreck skeleton on every tank.
                   BALANCE.md 0zzzzw. Records: E:/arsenal-tmp/wave23/ammorework.records.md.
+                  FOLLOW-UP 02:00 2026-12-05 (job ammorework2), owner on open point (1): "Yes double it". BUILT [T]:
+                  a pierce into an ammunition zone by a burster shell (pattern tags aphe*, ap / apbc / apc / apcbc
+                  without a *_no_filler tag, fg) or a HEAT jet (heat_shell, cumulative, heat_*) tags af_rack
+                  (safety_fire.inc robz_af_rack_mark); robz_af_roll then doubles the chance, cap 0.8: s1 0.20 .. s7
+                  0.80, no step 0.50 [E]. Trucks, crates 1; solid shot, APCR / APDS, 20 mm, spall, the old small-round
+                  line, engine fires: plain chance. Alert robz_af_rack_round_unknown. Generator column "rack p".
+                  OPEN: (4) gap [I]: small solid AP without a no_filler tag (bullet40.eng.ap, bullet37.us.ap) counts
+                  as bursting; (5) game check: direct HEAT / APHE hit on the rack of a Pz IV H x 20 (expect about
+                  0.5), and an APCR hit (plain 0.25). (6) loadgate --check now fails on 3 files changed by other jobs
+                  (turan1.def, turan1_44.def, robz_cookoff_gen.inc: not regenerated here, only the notes table).
             N-224 RESULT 01:39 2026-12-05 bleeding for the rounds with no damage roll (job bleedrows), owner:
                   "these are generally already lethal but they can get bleeding".
                   (Asked: add damage rows for the shotgun and the AT rifles?)

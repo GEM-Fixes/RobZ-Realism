@@ -658,6 +658,17 @@ function afChance(o) {
   if (o.cls === 'gun' || o.now !== 'explodes' || !o.step) return '-';
   return AF_CHANCE[o.step - 1];
 }
+// 2026-12-05 job ammorework2, owner: "Yes double it" (asked: should a direct hit on the ammunition rack by a burster
+//   shell or HEAT double the detonation chance, capped at 0.8): afRack = the chance on a direct rack hit, 2 x det p,
+//   cap 0.8 (safety_fire.inc robz_af_roll_rack); trucks and crates stay 1. Was: none (plain chance for every cause).
+const AF_RACK_FACTOR = 2, AF_RACK_CAP = 0.8;
+const AF_OWNER2 = 'Yes double it';
+function afRack(o) {
+  const p = afChance(o);
+  if (typeof p !== 'number') return p;
+  if (p >= 1) return 1;
+  return Math.min(AF_RACK_CAP, Math.round(p * AF_RACK_FACTOR * 100) / 100);
+}
 function notesText() {
   const L = [];
   L.push('# RobZ vehicle load gates (explode or burn out, and blast size, per vehicle)');
@@ -702,6 +713,9 @@ function notesText() {
   L.push('  then the slow tail, turret stays on. Detonation: after 10 to 90 s, blast of the step aboard then, turret thrown.');
   L.push('- Chance by step [E]: ' + AF_CHANCE.map((p, i) => 's' + (i + 1) + ' ' + p).join(', ') + '. Ammunition trucks and crates: 1.');
   L.push('  Column "det p" = the chance at full load (step column); "-" = no ammunition fire roll (gate shut, gun, or pass).');
+  L.push('- Direct rack hit (owner 2026-12-05: "' + AF_OWNER2 + '"): a burster shell or HEAT jet that pierces into an');
+  L.push('  ammunition zone doubles the chance, cap ' + AF_RACK_CAP + ' (safety_fire.inc robz_af_rack_mark, robz_af_roll_rack). Column');
+  L.push('  "rack p" = that chance at full load. Solid shot, APCR, a spall, the old small-round line or an engine fire: det p.');
   L.push('');
   L.push('## Blast steps');
   L.push('');
@@ -719,14 +733,14 @@ function notesText() {
   L.push('');
   L.push('## Table (every def of the mod, path under resource/entity/-vehicle/)');
   L.push('');
-  const H = ['def', 'class', 'B kg', 'base count', 'other', 'thr kg', 'thr count', 'tag', 'ratio', 'step', 'gone', 'before', 'now', 'prop kg', 'box kg by kind', 'cook-off', 'det p'];
-  const W = [44, 12, 7, 10, 6, 6, 9, 15, 5, 4, 5, 11, 11, 7, 24, 16, 5];
+  const H = ['def', 'class', 'B kg', 'base count', 'other', 'thr kg', 'thr count', 'tag', 'ratio', 'step', 'gone', 'before', 'now', 'prop kg', 'box kg by kind', 'cook-off', 'det p', 'rack p'];
+  const W = [44, 12, 7, 10, 6, 6, 9, 15, 5, 4, 5, 11, 11, 7, 24, 16, 5, 6];
   const boxKinds = o => !o.ck ? '-' : KIT_KINDS.filter(k => o.ck.kg[k] > 0).map(k => k + ' ' + r2(o.ck.kg[k])).join(', ') || '-';
   L.push('| ' + H.map((x, i) => pad(x, W[i])).join(' | ') + ' |');
   L.push('|' + W.map(w => '-'.repeat(w + 2)).join('|') + '|');
   for (const o of rows.slice().sort((a, b) => a.def < b.def ? -1 : 1)) {
     const tag = o.pass ? o.pass : !o.tags ? '-' : o.tags[0] === 'robz_nxt_never' ? 'never' : 'nxt_' + o.T;
-    L.push('| ' + [o.def, o.cls, o.B, o.full, o.offset, o.thrKg, o.T ? o.T : '-', tag, o.R || '-', o.step || '-', o.gone == null ? '-' : o.gone, o.before, o.now, o.ck ? o.ck.P : '-', boxKinds(o), o.ckClass || '-', afChance(o)].map((x, i) => pad(x, W[i])).join(' | ') + ' |');
+    L.push('| ' + [o.def, o.cls, o.B, o.full, o.offset, o.thrKg, o.T ? o.T : '-', tag, o.R || '-', o.step || '-', o.gone == null ? '-' : o.gone, o.before, o.now, o.ck ? o.ck.P : '-', boxKinds(o), o.ckClass || '-', afChance(o), afRack(o)].map((x, i) => pad(x, W[i])).join(' | ') + ' |');
   }
   L.push('');
   return L.join('\n');

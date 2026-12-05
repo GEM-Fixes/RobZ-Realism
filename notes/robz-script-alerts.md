@@ -865,6 +865,10 @@ Nothing has run in the game [T]; none of these should print in a normal match.
 |                                |                                           | burnt out (tag af_burn): an outside|
 |                                |                                           | blast or old cook-off timer;       |
 |                                |                                           | nothing happens                    |
+| robz_af_rack_round_unknown     | safety_fire.inc define robz_af_rack_mark, | a round pierced into an ammunition |
+|                                | final else (job ammorework2, owner "Yes   | zone with no known burster, HEAT   |
+|                                | double it"; one chain per zone pierce)    | or solid tag (new ammo file or     |
+|                                |                                           | pattern); plain chance used        |
 
 Checked and not alerted: a fire below the gate (no nx_ok) burns out as before, normal play; a detonation timer on a
 vehicle that already exploded (able exploded) does nothing, normal.
