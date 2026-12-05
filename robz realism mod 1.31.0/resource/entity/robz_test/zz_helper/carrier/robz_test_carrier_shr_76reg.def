@@ -1,0 +1,26 @@
+; robz_test_carrier_shr_76reg.def
+; TEST OBJECT, not for multiplayer rosters: stand-in body for the shrapnel_carrier_76reg script of dummy.inc
+; 2026-12-05 owner: "Add a bunch of blasts and fragmentation test spawners to the mod so I can test in the editor. Describe what each representent. Make sure it covers all cases." (job blastspawn). Was: none (new file).
+; The props tag binds the real carrier block {"shrapnel_carrier_76reg"} of set/interaction_entity/dummy.inc to this body (blocks bind
+;   by tag subset, eInteractionEntityInfo.cpp FindEntityInfo) [V src]: its gravity, rings, stops and alerts run unchanged.
+; The carrier defs of the robz shrapnel canister sub-mod are not in this mod, so this body stands in for them;
+;   collider, simulator and volume written to the same engine keys as those carriers [T].
+{game_entity
+	{extension "/properties/piece.ext"}	; basis bone only
+	{simulation {able 1} {state 1}}	; rigid body from the spawn on
+	{constrain none}
+	{obstacleID "nothing"}	; no pather obstacle
+	{collider "stuff"}	; stops on walls, sandbags, trees, guns and vehicles, passes men
+	{simulatorId "grenade"}	; swept contacts
+	{props "shrapnel_carrier_76reg"}	; binds the real carrier script
+	{volume "body"
+		{sphere 0.1}
+		{able clear {contact 1} {contact_ground 1}}
+		{bone "basis"}
+		{material "dummy"}
+	}
+	{body
+		{proper body}
+		{permit body}
+	}
+}

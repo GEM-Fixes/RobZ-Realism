@@ -20,6 +20,7 @@
 	(include "moto.inc")
 	(include "tank.inc")
 	(include "cannon.inc")
+	(include "robz_karl.inc")	; 2026-12-05 owner: "Karl is a massive vehicle that should be hard to kill, but easy to disable. Suggest how to change that." then "Batch" (job karlrule): the Karl block {"karlthor tank"}, a level above the tank blocks. Was: none
 	(include "airborne.inc")
 	(include "marine.inc")
 	(include "railway.inc")
@@ -41,4 +42,5 @@
 	(include "construction/burning.inc")
 	(include "construction/bridge.inc")
 	(include "robz_asv.inc")	; 2026-12-05 owner: "Build the auto smoke out based on plan." (autosmoke2): vehicle auto smoke hit hooks, last so its block "vehicle" is the highest level. Was: none
+	(include "robz_test_blast.inc")	; 2026-12-05 owner: "Add a bunch of blasts and fragmentation test spawners to the mod so I can test in the editor. Describe what each representent. Make sure it covers all cases." (blastspawn): editor test spawners robz_test_blast_, test objects only, not in any roster. Was: none
 }

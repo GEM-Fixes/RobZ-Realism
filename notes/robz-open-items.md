@@ -8278,6 +8278,27 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   280, M4 81 mm halftrack 265, Sd.Kfz 250/7 255, Panzerwerfer 310, zgkw303f 300; raise them? my
                   pick no (rockets and mortars, the owner said artillery guns). (9) game: Soviet 1943 SU-122
                   600 MP 10 CP again; US 1943 two M7 hero card 18 hero points, M12 veteran hero 15.
+            N-236 RESULT 03:57 2026-12-05 blast and fragmentation test spawners for the editor (job blastspawn), owner:
+                  "Add a bunch of blasts and fragmentation test spawners to the mod so I can test in the editor.
+                  Describe what each representent. Make sure it covers all cases." DONE [T]: 168 spawners
+                  robz_test_blast_<name> in entity/robz_test/blast/<16 group folders>, one folder each; script
+                  set/interaction_entity/robz_test_blast.inc (entity.set: one include line, last). Each is the base
+                  post-wood3 by path; on Start it waits 5 s, writes ROBZ-TEST lines and fires. Kinds: 94 charge (the
+                  real item via stuff_detonate on an invisible charge, 89 items), 9 drop, 7 call-in, 3 thrown, 11
+                  canister / shrapnel (the real dummy.inc carrier blocks bound by props to a stand-in body, launched
+                  east at 100 m/s by a test fx: substitute launch), 44 script (vehicle and cook-off lines and defines,
+                  sourceless as in play). Alerts robz_test_charge_not_detonated, _drop_not_landed, _callin_still_alive,
+                  _thrown_left. Lint: sdllint, ialint, defcheck, refcheck clean for the new files. OPEN: (1) OWNER:
+                  repeat timers only on the g16 and ck_series spawners, not on every one; my pick keep it so. (2)
+                  finding: items air_bombju87, air_Bomb_500lb, air_new_bomb have no stuff file anywhere (No Stuff found
+                  on use). (3) item "dynamite" also matches the Ladung and the satchel, load order picks [I]. (4) game:
+                  editor tree robz_test / blast shows 16 groups, one item per spawner; post model shows. (5) game: Start
+                  fires each 5 s later, no ROBZ-ALERT robz_test_ line. (6) game: he_075 hurts men at 2-8 m as a 75 mm HE
+                  shell; can_76 and shr_76 rings hit men east of the post, shrapnel bursts about 89 m out. (7) game:
+                  veh_nx7, ck_s075, call_105, drop_105 as in play. (8) game: rep_he075 steps the wear pool of a towed
+                  gun. (9) Stop then Start fires again. Gaps: APHE in-armour burst and HEAT jet, burn-out, flamethrower,
+                  world fuel objects, mine triggers. Notes: robz-blast-test-spawners.md, robz-script-alerts.md. Records:
+                  E:/arsenal-tmp/wave23/blastspawn.records.md.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

@@ -1,0 +1,24 @@
+; robz_test_launch_shr_76l11.def
+; TEST OBJECT, not for multiplayer rosters: launcher fx that throws one robz_test_carrier_shr_76l11 at 100 m/s, as the tail fx of the shell does
+; 2026-12-05 owner: "Add a bunch of blasts and fragmentation test spawners to the mod so I can test in the editor. Describe what each representent. Make sure it covers all cases." (job blastspawn). Was: none (new file).
+; Spawned with no direction, the fx faces +X (eEntitySpawn.cpp Create: UNIT_X, AlignZ) and emits along its z axis
+;   (eParticleGeneratorEntity.cpp Emit, alpha 0), so the carrier flies toward map east (+X) whatever the post faces [I, T].
+{fx
+	{particleview "carrier"
+		{entitygenerator
+			{emissionarea
+				{alpha0 0}	; straight along the axis
+				{alpha1 0}
+				{radius 0.01}	; not 0: a radius of 0 is guarded in AS64 only
+			}
+			{particleinit
+				{speed 100}	; m/s, the speed the ring times of dummy.inc assume
+				{lifetime 1.45}	; s, the end delay of the carrier script
+			}
+			{entity "robz_test_carrier_shr_76l11"}
+			{totalparticles 1}	; one carrier
+			{particlesinblock 1}
+			{timetolive 0.05}
+		}
+	}
+}

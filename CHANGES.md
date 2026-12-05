@@ -11,6 +11,22 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Editor blast and fragmentation test spawners (editor only, 2026-12-05, not run in game)
+
+Owner 2026-12-05: "Add a bunch of blasts and fragmentation test spawners to the mod so I can test in the editor.
+Describe what each representent. Make sure it covers all cases."
+- 168 test spawners in the editor entity list, folder robz_test / blast, 16 groups: gun HE by calibre step, AP,
+  HEAT, smoke / WP / incendiary, mortars, rockets, hand, AT and rifle grenades, mines, charges, bombs and
+  call-ins, canister and shrapnel, vehicle death (load steps, trucks, crates, fuel, flame, old class lines),
+  cook-off events and the mass event, repeat fire for the gun wear pool. Each is a base game wooden post
+  (model by path) that fires 5 s after Start and names itself in the console.
+- Real paths: the real stuff item goes off (stuff_detonate), real falling shells, bombs and call-ins, the real
+  thrown items, the real canister and shrapnel scripts (launched by a test fx), the same vehicle and cook-off
+  script lines. Test objects only: no buy card, not for multiplayer rosters.
+- New: resource/entity/robz_test/ (279 files), set/interaction_entity/robz_test_blast.inc; entity.set one
+  include line. A packed build changes the file check: all players need the same build.
+- Notes: notes/robz-blast-test-spawners.md, robz-script-alerts.md, N-236.
+
 ## Self-propelled artillery price rise corrected: SU and ISU out, US veteran cards in (2026-12-05, not run in game)
 
 Owner 2026-12-05: "SU and ISU series were not to be included in those changes. This is specifically about units

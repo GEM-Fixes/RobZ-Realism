@@ -895,3 +895,26 @@ Nothing has run in the game [T]; none of these should print in a normal match.
 Checked and not alerted: a gun with no class word gets no feed at all; robz_gun_unclassed (robz_crash.inc) already
 says so on contact. A gun with two class words wears twice; robz_gun_two_classes already says so on spawn. A blast
 with no source (script muzzle blasts, crate and vehicle explosions) wears nothing, by design [I].
+
+## Blast test spawners, blastspawn (main mod, set/interaction_entity/robz_test_blast.inc, 2026-12-05)
+
+Owner 2026-12-05: "Add a bunch of blasts and fragmentation test spawners to the mod so I can test in the editor.
+Describe what each representent. Make sure it covers all cases." (open items N-236).
+Editor test objects only; nothing has run in the game [T]. None of these should print when a spawner works.
+
+| alert                          | where                                     | means                              |
+|--------------------------------|-------------------------------------------|------------------------------------|
+| robz_test_charge_not_detonated | robz_test_blast.inc, every charge         | the charge still exists 2 s after  |
+|                                | spawner, delay 2 in the spawned charge    | its spawn: stuff_detonate did not  |
+|                                |                                           | run (bad item?); charge deleted    |
+| robz_test_drop_not_landed      | robz_test_blast.inc, drop spawners (bomb_ | the dropped shell or bomb still    |
+|                                | air, drop_), delay 10 in the spawned drop | exists 10 s after the drop: no     |
+|                                |                                           | ground hit; explosion called now   |
+| robz_test_callin_still_alive   | robz_test_blast.inc, call_ spawners,      | the call-in entity still exists    |
+|                                | delay 20 to 90 in the spawned call-in     | after its last shell should have   |
+|                                |                                           | landed (its own delete never ran)  |
+| robz_test_thrown_left          | robz_test_blast.inc, gr_molotov, chg_     | the thrown item still exists after |
+|                                | kamikaze (3 s), smk_grenade (120 s)       | its handler or smoke should be over|
+
+Checked and not alerted: a spawner placed but never started does nothing, normal. The defines it calls keep
+their own alerts (robz_nx_blast_step_none, robz_ck_item_row_missing, the dummy.inc carrier alerts).

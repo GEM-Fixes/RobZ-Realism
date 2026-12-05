@@ -1,0 +1,12 @@
+; robz_test_charge_f1_grenade.def
+; TEST OBJECT, not for multiplayer rosters: invisible charge that carries the real item grenade/01 grenade_ap/f1.grenade and sets it off with stuff_detonate
+; 2026-12-05 owner: "Add a bunch of blasts and fragmentation test spawners to the mod so I can test in the editor. Describe what each representent. Make sure it covers all cases." (job blastspawn). Was: none (new file).
+; Spawned only by the robz_test_blast_ spawners (robz_test_blast.inc); placed by hand it would sit still and never fire.
+; stuff_detonate spawns every damage layer of the item and its terrain detonate effect, then deletes this entity
+;   (eIA_Actor.cpp:1150, eEntityStuff.cpp:106) [V src]. Same body as the call-in entities of entity/service/damage.
+{game_entity
+	{Skeleton}	; no model
+	{extender "stuff"
+		{item "f1 grenade"}	; grenade/01 grenade_ap/f1.grenade, all name parts so no other file matches
+	}
+}

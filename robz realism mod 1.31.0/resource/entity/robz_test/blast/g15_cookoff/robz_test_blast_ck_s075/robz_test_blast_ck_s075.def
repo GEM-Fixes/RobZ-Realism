@@ -1,0 +1,11 @@
+; robz_test_blast_ck_s075.def
+; TEST OBJECT, not for multiplayer rosters: Cook-off event s: one 75 mm HE round
+; 2026-12-05 owner: "Add a bunch of blasts and fragmentation test spawners to the mod so I can test in the editor. Describe what each representent. Make sure it covers all cases." (job blastspawn). Was: none (new file).
+; Stands for: gun load HE of 75 mm.
+; Script: set/interaction_entity/robz_test_blast.inc, block "robz_test_blast_ck_s075" (bound by this file name).
+; Place it in the editor and press Start: it fires 5 s later. Notes: notes/robz-blast-test-spawners.md.
+; Marker: the base game wooden post, referenced by path (no copy); its volumes are switched off on spawn [T].
+{game_entity
+	{extension "/entity/construction/entourage/post/post-wood3/post-wood3.mdl"}	; base game post-wood3, about 6 m tall [T: path from the def]
+	{obstacleID "nothing"}	; no pather obstacle
+}
