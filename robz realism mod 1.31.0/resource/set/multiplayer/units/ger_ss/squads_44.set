@@ -20,59 +20,59 @@
 ;   Squads
 ;------------------------------volks, VT infantry || vet 2--------------------------------------------------------
 
-;{price {rule squad} {members 88.7} {anchor "ger_ss_44_45" 0.9685} {cost 86}}
-("squad_5" side(ger_ss) name(ssvts_44) member1(ss_ssvt_sl:1) member2(ss_ssvt_sl_asst:1) member3(ss_ssvt_rifle:5) member4(ss_ssvt_mg:1) member5(ss_ssvt_mg_asst:1) charge(120) tags(all inf_only 44 45) group(squad_1) button(squad1) level(1) cost(86) fore(1.0)) ; 2026-12-04 was cost(85) ; 2026-12-05 was cost(89) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists")
+;{price {rule squad} {members 88.7} {cost 89}}
+("squad_5" side(ger_ss) name(ssvts_44) member1(ss_ssvt_sl:1) member2(ss_ssvt_sl_asst:1) member3(ss_ssvt_rifle:5) member4(ss_ssvt_mg:1) member5(ss_ssvt_mg_asst:1) charge(120) tags(all inf_only 44 45) group(squad_1) button(squad1) level(1) cost(89) fore(1.0)) ; 2026-12-04 was cost(85) ; 2026-12-05 was cost(89) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(86) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price")
 
-;{price {rule squad} {members 93} {anchor "ger_ss_44_45" 0.9685} {cost 90}}
-("squad_6" side(ger_ss) name(kosaken_44) member1(ss_kosaken_sl:1) member2(ss_kosaken_sl_asst:1) member3(ss_kosaken_smg:1) member4(ss_kosaken_rifle:4) member5(ss_kosaken_mg:1) member6(ss_kosaken_mg_asst:1) charge(120) tags(all inf_only 44 45) group(squad_1) button(squad1) level(1) cost(90) fore(1.0)) ; 2026-12-05 was cost(93) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists")
+;{price {rule squad} {members 93} {cost 93}}
+("squad_6" side(ger_ss) name(kosaken_44) member1(ss_kosaken_sl:1) member2(ss_kosaken_sl_asst:1) member3(ss_kosaken_smg:1) member4(ss_kosaken_rifle:4) member5(ss_kosaken_mg:1) member6(ss_kosaken_mg_asst:1) charge(120) tags(all inf_only 44 45) group(squad_1) button(squad1) level(1) cost(93) fore(1.0)) ; 2026-12-05 was cost(93) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(90) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price")
 
 ;------------------------------regular/veteran squad || vet 4/5-----------------------------------------------------------
 
-;{price {rule squad} {members 189.98} {anchor "ger_ss_44_45" 0.9685} {cost 184}}
-("squad_8" side(ger_ss) name(grenadiers_44) member1(ss_grenadier_sl:1) member2(ss_grenadier_sl_asst_44:1) member3(ss_grenadier_stg:1) member4(ss_grenadier_sa_44:2) member5(ss_grenadier_pzfst:1) member6(ss_grenadier_mg:1) member7(ss_grenadier_mg_asst:1) member8(ss_grenadier_rifle_grenadier3:1) charge(0) tags(all inf_only 44 45) group(squad_3) button(squad1) level(1) cost(184) fore(1.0)) ; 2026-12-04 was cost(184) ; 2026-12-05 was cost(200) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists")
+;{price {rule squad} {members 189.98} {cost 190}}
+("squad_8" side(ger_ss) name(grenadiers_44) member1(ss_grenadier_sl:1) member2(ss_grenadier_sl_asst_44:1) member3(ss_grenadier_stg:1) member4(ss_grenadier_sa_44:2) member5(ss_grenadier_pzfst:1) member6(ss_grenadier_mg:1) member7(ss_grenadier_mg_asst:1) member8(ss_grenadier_rifle_grenadier3:1) charge(0) tags(all inf_only 44 45) group(squad_3) button(squad1) level(1) cost(190) fore(1.0)) ; 2026-12-04 was cost(184) ; 2026-12-05 was cost(200) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(184) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price")
 
-;{price {rule squad} {members 214.33} {anchor "ger_ss_44_45" 0.9685} {cost 208}}
-("squad_7" side(ger_ss) name(sturmgrens) member1(ss_sturmgren_sl:1) member2(ss_sturmgren_sl_asst:1) member3(ss_ss_sturmgren_stg:2) member4(ss_sturmgren_stg_pzf:1) member5(ss_sturmgren_smg:2) member6(ss_sturmgren_sa:1) member7(ss_sturmgren_sa_scope:1) charge(60) tags(all inf_only 44 45) group(squad_sturm) button(squad1) level(1) cost(208) fore(1.0)) ; 2026-12-04 was cost(203) ; 2026-12-05 was cost(229) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists")
+;{price {rule squad} {members 214.33} {cost 214}}
+("squad_7" side(ger_ss) name(sturmgrens) member1(ss_sturmgren_sl:1) member2(ss_sturmgren_sl_asst:1) member3(ss_ss_sturmgren_stg:2) member4(ss_sturmgren_stg_pzf:1) member5(ss_sturmgren_smg:2) member6(ss_sturmgren_sa:1) member7(ss_sturmgren_sa_scope:1) charge(60) tags(all inf_only 44 45) group(squad_sturm) button(squad1) level(1) cost(214) fore(1.0)) ; 2026-12-04 was cost(203) ; 2026-12-05 was cost(229) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(208) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price")
 
-;{price {rule squad} {members 294.74} {anchor "ger_ss_44_45" 0.9685} {cost 285}}
-("squad_7" side(ger_ss) name(sturmgrens_heavy) member1(ss_sturmgren_sl:1) member2(ss_sturmgren_sl_asst:1) member3(ss_ss_sturmgren_stg:1) member4(ss_sturmgren_stg_pzf:1) member5(ss_sturmgren_mg:2) member6(ss_sturmgren_mg_asst:2) member7(ss_sturmgren_sa_scope:1) charge(60) tags(all inf_only 44 45) group(squad_sturm) button(squad1) level(1) cost(285) fore(1.0)) ; 2026-12-04 was cost(268) ; 2026-12-05 was cost(310) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists")
+;{price {rule squad} {members 294.74} {cost 295}}
+("squad_7" side(ger_ss) name(sturmgrens_heavy) member1(ss_sturmgren_sl:1) member2(ss_sturmgren_sl_asst:1) member3(ss_ss_sturmgren_stg:1) member4(ss_sturmgren_stg_pzf:1) member5(ss_sturmgren_mg:2) member6(ss_sturmgren_mg_asst:2) member7(ss_sturmgren_sa_scope:1) charge(60) tags(all inf_only 44 45) group(squad_sturm) button(squad1) level(1) cost(295) fore(1.0)) ; 2026-12-04 was cost(268) ; 2026-12-05 was cost(310) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(285) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price")
 
-;{price {rule squad} {members 133} {anchor "ger_ss_44_45" 0.9685} {cost 129}}
-("squad_6" side(ger_ss) name(gebirgs_44) member1(ss_gebirgs_sl:1) member2(ss_gebirgs_sl_asst_k98:1) member3(ss_gebirgs_pzfst:2) member4(ss_gebirgs_rifle:3) member5(ss_gebirgs_mg:1) member6(ss_gebirgs_mg_asst:1) charge(0) tags(all inf_only 44 45) group(squad_3) button(squad1) level(1) cost(129) fore(1.0)) ; 2026-12-04 was cost(124) ; 2026-12-05 was cost(148) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists")
+;{price {rule squad} {members 133} {cost 133}}
+("squad_6" side(ger_ss) name(gebirgs_44) member1(ss_gebirgs_sl:1) member2(ss_gebirgs_sl_asst_k98:1) member3(ss_gebirgs_pzfst:2) member4(ss_gebirgs_rifle:3) member5(ss_gebirgs_mg:1) member6(ss_gebirgs_mg_asst:1) charge(0) tags(all inf_only 44 45) group(squad_3) button(squad1) level(1) cost(133) fore(1.0)) ; 2026-12-04 was cost(124) ; 2026-12-05 was cost(148) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(129) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price")
 
-;{price {rule squad} {members 164.75} {anchor "ger_ss_44_45" 0.9685} {cost 160}}
-("squad_6" side(ger_ss) name(gebirgs_cqc_44) member1(ss_gebirgs_sl:1) member2(ss_gebirgs_sl_asst:1) member3(ss_gebirgs_pzfst_ber:2) member4(ss_gebirgs_smg:3) member5(ss_gebirgs_mg:1) member6(ss_gebirgs_mg_asst:1) charge(240) tags(all inf_only 44 45) group(squad_3) button(squad1) level(1) cost(160) fore(1.0)) ; 2026-12-04 was cost(155) ; 2026-12-05 was cost(177) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists")
+;{price {rule squad} {members 164.75} {cost 165}}
+("squad_6" side(ger_ss) name(gebirgs_cqc_44) member1(ss_gebirgs_sl:1) member2(ss_gebirgs_sl_asst:1) member3(ss_gebirgs_pzfst_ber:2) member4(ss_gebirgs_smg:3) member5(ss_gebirgs_mg:1) member6(ss_gebirgs_mg_asst:1) charge(240) tags(all inf_only 44 45) group(squad_3) button(squad1) level(1) cost(165) fore(1.0)) ; 2026-12-04 was cost(155) ; 2026-12-05 was cost(177) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(160) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price")
 
-;{price {rule squad} {members 251.35} {anchor "ger_ss_44_45" 0.9685} {cost 243}}
-("squad_9" side(ger_ss) name(sturmpios) member1(ss_sturmpio_sl:1) member2(ss_sturmpio1:1) member3(ss_sturmpio2:1) member4(ss_sturmpio3:1) member5(ss_sturmpio4:2) member6(ss_sturmpio_flamer:1) member7(ss_sturmpio_mg:1) member8(ss_sturmpio_mg_asst:1) member9(ss_sturmpio_at:1) charge(60) tags(all inf_only 44 45) group(squad_3) button(squad1) level(1) cost(243) fore(1.0)) ; 2026-12-04 was cost(249) ; 2026-12-05 was cost(280) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists")
+;{price {rule squad} {members 251.35} {cost 251}}
+("squad_9" side(ger_ss) name(sturmpios) member1(ss_sturmpio_sl:1) member2(ss_sturmpio1:1) member3(ss_sturmpio2:1) member4(ss_sturmpio3:1) member5(ss_sturmpio4:2) member6(ss_sturmpio_flamer:1) member7(ss_sturmpio_mg:1) member8(ss_sturmpio_mg_asst:1) member9(ss_sturmpio_at:1) charge(60) tags(all inf_only 44 45) group(squad_3) button(squad1) level(1) cost(251) fore(1.0)) ; 2026-12-04 was cost(249) ; 2026-12-05 was cost(280) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(243) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price")
 
 ;------------------------------german SS pzgren ||| vet 5----------------------------------------------------
 
-;{price {rule squad} {members 225.55} {anchor "ger_ss_44_45" 0.9685} {cost 218}}
-("squad_7" side(ger_ss) name(pzgrens_44) member1(ss_pzgren_sl_stg:1) member2(ss_pzgren_sl_asst_pzfst:1) member3(ss_pzgren_stg:1) member4(ss_pzgren_pzfst_sa:1) member5(ss_pzgren_pzfst:1) member6(ss_pzgren_mg:2) member7(ss_pzgren_mg_asst:2) charge(60) tags(all inf_only 44 45) group(squad_55) button(squad1) level(1) cost(218) fore(1.0)) ; 2026-12-04 was cost(205) ; 2026-12-05 was cost(266) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists")
+;{price {rule squad} {members 225.55} {cost 226}}
+("squad_7" side(ger_ss) name(pzgrens_44) member1(ss_pzgren_sl_stg:1) member2(ss_pzgren_sl_asst_pzfst:1) member3(ss_pzgren_stg:1) member4(ss_pzgren_pzfst_sa:1) member5(ss_pzgren_pzfst:1) member6(ss_pzgren_mg:2) member7(ss_pzgren_mg_asst:2) charge(60) tags(all inf_only 44 45) group(squad_55) button(squad1) level(1) cost(226) fore(1.0)) ; 2026-12-04 was cost(205) ; 2026-12-05 was cost(266) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(218) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price")
 
-;{price {rule squad} {add "251"} {add_price 50} {crew_out "ger_ss/vehicle_supporter:2"} {members 225.55} {anchor "ger_ss_44_45" 0.9685} {cost 267}}
-("squad_8_vehicle" side(ger_ss) name(pzgren_mech) vehicle1(np_sdkfz251_1_late) member1(vehicle_supporter:2) member2(ss_pzgren_sl_stg:1) member3(ss_pzgren_sl_asst_pzfst:1) member4(ss_pzgren_stg:1) member5(ss_pzgren_pzfst_sa:1) member6(ss_pzgren_pzfst:1) member7(ss_pzgren_mg:2) member8(ss_pzgren_mg_asst:2) charge(60) tags(all inf_only 44 45) group(squad_55) button(squad1) level(1) cost(267) fore(0.0)) ; 2026-12-04 was cost(272) ; 2026-12-05 was cost(332) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists")
+;{price {rule squad} {add "251"} {add_price 50} {crew_out "ger_ss/vehicle_supporter:2"} {members 225.55} {cost 276}}
+("squad_8_vehicle" side(ger_ss) name(pzgren_mech) vehicle1(np_sdkfz251_1_late) member1(vehicle_supporter:2) member2(ss_pzgren_sl_stg:1) member3(ss_pzgren_sl_asst_pzfst:1) member4(ss_pzgren_stg:1) member5(ss_pzgren_pzfst_sa:1) member6(ss_pzgren_pzfst:1) member7(ss_pzgren_mg:2) member8(ss_pzgren_mg_asst:2) charge(60) tags(all inf_only 44 45) group(squad_55) button(squad1) level(1) cost(276) fore(0.0)) ; 2026-12-04 was cost(272) ; 2026-12-05 was cost(332) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(267) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price")
 
 ;------------------------------german SS TK pzgren |||| vet 6------------------------------------------------------
 
-;{price {rule squad} {members 365.2} {anchor "ger_ss_44_45" 0.9685} {cost 354}}
-("squad_9" side(ger_ss) name(tk_pzgrens_44) member1(ss_tk_pzgren_sl:1) member2(ss_tk_pzgren_sl_asst:1) member3(ss_tk_pzgren_pzfst_stg:1) member4(ss_tk_pzgren_sa:1) member5(ss_tk_pzgren_pzfst60_sa:1) member6(ss_tk_pzgren_pzfst:1) member7(ss_tk_pzgren_rifle:1) member8(ss_tk_pzgren_mg:2) member9(ss_tk_pzgren_mg_asst:2) charge(60) tags(all inf_only 44 45) group(squad_5) button(squad1) level(1) cost(354) fore(1.0)) ; 2026-12-04 was cost(295) ; 2026-12-05 was cost(395) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists")
+;{price {rule squad} {members 365.2} {cost 365}}
+("squad_9" side(ger_ss) name(tk_pzgrens_44) member1(ss_tk_pzgren_sl:1) member2(ss_tk_pzgren_sl_asst:1) member3(ss_tk_pzgren_pzfst_stg:1) member4(ss_tk_pzgren_sa:1) member5(ss_tk_pzgren_pzfst60_sa:1) member6(ss_tk_pzgren_pzfst:1) member7(ss_tk_pzgren_rifle:1) member8(ss_tk_pzgren_mg:2) member9(ss_tk_pzgren_mg_asst:2) charge(60) tags(all inf_only 44 45) group(squad_5) button(squad1) level(1) cost(365) fore(1.0)) ; 2026-12-04 was cost(295) ; 2026-12-05 was cost(395) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(354) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price")
 
 ;------------------------------german SS LSSAH pzgren |||| vet 7------------------------------------------------------
 
-;{price {rule squad} {members 432.65} {anchor "ger_ss_44_45" 0.9685} {cost 419}}
-("squad_9" side(ger_ss) name(lssah_pzgrens_44) member1(ss_lssah_pzgren_sl_stg:1) member2(ss_lssah_pzgren_sl_asst_sa:1) member3(ss_lssah_pzgren_pzfst_stg:1) member4(ss_lssah_pzgren_pzfst:1) member5(ss_lssah_pzgren_pzfst60_sa:1) member6(ss_lssah_pzgren_mg:2) member7(ss_lssah_pzgren_mg_asst:2) member8(ss_lssah_pzgren_at:1) member9(ss_lssah_pzgren_at2:1) charge(60) tags(all inf_only 44 45) group(squad_5) button(squad1) level(1) cost(419) fore(1.0)) ; 2026-12-04 was cost(377) ; 2026-12-05 was cost(463) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists")
+;{price {rule squad} {members 432.65} {cost 433}}
+("squad_9" side(ger_ss) name(lssah_pzgrens_44) member1(ss_lssah_pzgren_sl_stg:1) member2(ss_lssah_pzgren_sl_asst_sa:1) member3(ss_lssah_pzgren_pzfst_stg:1) member4(ss_lssah_pzgren_pzfst:1) member5(ss_lssah_pzgren_pzfst60_sa:1) member6(ss_lssah_pzgren_mg:2) member7(ss_lssah_pzgren_mg_asst:2) member8(ss_lssah_pzgren_at:1) member9(ss_lssah_pzgren_at2:1) charge(60) tags(all inf_only 44 45) group(squad_5) button(squad1) level(1) cost(433) fore(1.0)) ; 2026-12-04 was cost(377) ; 2026-12-05 was cost(463) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(419) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price")
 
-;{price {rule squad} {add "251"} {add_price 50} {crew_out "ger_ss/vehicle_supporter"} {members 432.65} {anchor "ger_ss_44_45" 0.9685} {cost 467}}
-("squad_10_vehicle" side(ger_ss) name(lssah_mech) vehicle1(np_sdkfz251_1_late) member01(vehicle_supporter:1) member02(ss_lssah_pzgren_sl_asst_sa:1) member03(ss_lssah_pzgren_sl_stg:1) member04(ss_lssah_pzgren_pzfst_stg:1) member05(ss_lssah_pzgren_pzfst:1) member06(ss_lssah_pzgren_pzfst60_sa:1) member07(ss_lssah_pzgren_mg:2) member08(ss_lssah_pzgren_mg_asst:2) member09(ss_lssah_pzgren_at:1) member10(ss_lssah_pzgren_at2:1) charge(60) tags(all inf_only 44 45) group(squad_5) button(squad1) level(1) cost(467) fore(1.0)) ; 2026-12-04 was cost(391) ; 2026-12-05 was cost(521) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists")
+;{price {rule squad} {add "251"} {add_price 50} {crew_out "ger_ss/vehicle_supporter"} {members 432.65} {cost 483}}
+("squad_10_vehicle" side(ger_ss) name(lssah_mech) vehicle1(np_sdkfz251_1_late) member01(vehicle_supporter:1) member02(ss_lssah_pzgren_sl_asst_sa:1) member03(ss_lssah_pzgren_sl_stg:1) member04(ss_lssah_pzgren_pzfst_stg:1) member05(ss_lssah_pzgren_pzfst:1) member06(ss_lssah_pzgren_pzfst60_sa:1) member07(ss_lssah_pzgren_mg:2) member08(ss_lssah_pzgren_mg_asst:2) member09(ss_lssah_pzgren_at:1) member10(ss_lssah_pzgren_at2:1) charge(60) tags(all inf_only 44 45) group(squad_5) button(squad1) level(1) cost(483) fore(1.0)) ; 2026-12-04 was cost(391) ; 2026-12-05 was cost(521) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(467) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price")
 
 ;------------------------------german gebirgs and fallschirmj ger |||| vet 7------------------------------------
 
-;{price {rule squad} {members 262.3} {anchor "ger_ss_44_45" 0.9685} {cost 254}}
-("squad_6" side(ger_ss) name(elites_44) member1(ss_fallschirm_sl:1) member2(ss_fallschirm_sl_asst_smg:1) member3(ss_fallschirm_smg:2) member4(ss_fallschirm_rifle:4) member5(ss_fallschirm_mg:2) member6(ss_fallschirm_mg_asst:2) charge(60) tags(all inf_only 44 45) group(squad_6) button(squad1) level(1) cost(254) fore(0.5)) ; 2026-12-04 was cost(246) ; 2026-12-05 was cost(268) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists")
-;{price {rule squad} {add "para"} {add_price 52.46} {members 262.3} {anchor "ger_ss_44_45" 0.9685} {cost 305}}
-("squad_with6types_vehicle" side(ger_ss) name(elites_44_drop) c(900) g(squad_6) v1(airborne_spawner) c1(ss_fallschirm_sl:1) c2(ss_fallschirm_sl_asst_smg:1) c3(ss_fallschirm_smg:2) c4(ss_fallschirm_rifle:4) c5(ss_fallschirm_mg:2) c6(ss_fallschirm_mg_asst:2) b(squad1) t(all inf_only 44 45 only-one) level(1) cost(305) f(0.0)) ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was squad_with7types_vehicle (c7 unset: mp/ger_ss/9007) ; 2026-12-04 was cost(296) ; 2026-12-05 was cost(318) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists")
+;{price {rule squad} {members 262.3} {cost 262}}
+("squad_6" side(ger_ss) name(elites_44) member1(ss_fallschirm_sl:1) member2(ss_fallschirm_sl_asst_smg:1) member3(ss_fallschirm_smg:2) member4(ss_fallschirm_rifle:4) member5(ss_fallschirm_mg:2) member6(ss_fallschirm_mg_asst:2) charge(60) tags(all inf_only 44 45) group(squad_6) button(squad1) level(1) cost(262) fore(0.5)) ; 2026-12-04 was cost(246) ; 2026-12-05 was cost(268) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(254) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price")
+;{price {rule squad} {add "para"} {add_price 52.46} {members 262.3} {cost 315}}
+("squad_with6types_vehicle" side(ger_ss) name(elites_44_drop) c(900) g(squad_6) v1(airborne_spawner) c1(ss_fallschirm_sl:1) c2(ss_fallschirm_sl_asst_smg:1) c3(ss_fallschirm_smg:2) c4(ss_fallschirm_rifle:4) c5(ss_fallschirm_mg:2) c6(ss_fallschirm_mg_asst:2) b(squad1) t(all inf_only 44 45 only-one) level(1) cost(315) f(0.0)) ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was squad_with7types_vehicle (c7 unset: mp/ger_ss/9007) ; 2026-12-04 was cost(296) ; 2026-12-05 was cost(318) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(305) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price")
 
 ;------------------------------AP and AT miners, sappers || vet 2-----------------------------------------------
 
@@ -100,60 +100,60 @@
 
 ;------------------------------rifleman and smg || vet 2--------------------------------------------------------
 
-;{price {rule single} {members 10.21} {mult 1.15} {anchor "ger_ss_44_45" 0.9685} {cost 11}}
-("squad_1" side(ger_ss) name(riflemans2) member1(ss_grenadier_rifle:1) charge(10) tags(all inf_only 41 42 43 44 45) group(soldier_1) button(squad2) level(1) cost(11) fore(1.0)) ; 2026-12-05 was cost(12) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists")
+;{price {rule single} {members 10.21} {mult 1.15} {cost 12}}
+("squad_1" side(ger_ss) name(riflemans2) member1(ss_grenadier_rifle:1) charge(10) tags(all inf_only 41 42 43 44 45) group(soldier_1) button(squad2) level(1) cost(12) fore(1.0)) ; 2026-12-05 was cost(12) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(11) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price")
 
-;{price {rule single} {members 15.21} {mult 1.15} {anchor "ger_ss_44_45" 0.9685} {cost 17}}
+;{price {rule single} {members 15.21} {mult 1.15} {cost 17}}
 ("squad_1" side(ger_ss) name(grenadier_sa) member1(ss_grenadier_sa:1) charge(30) tags(all inf_only 43 44 45) group(soldier_sa) button(squad2) level(1) cost(17) fore(1.0))
 
-;{price {rule single} {members 14.21} {mult 1.15} {anchor "ger_ss_44_45" 0.9685} {cost 16}}
+;{price {rule single} {members 14.21} {mult 1.15} {cost 16}}
 ("squad_1" side(ger_ss) name(smgs2_40) member1(ss_grenadier_smg:1) charge(10) tags(all inf_only 41 42 43 44 45) group(soldier_2) button(squad2) level(1) cost(16) fore(1.0))
 
-;{price {rule single} {members 20.84} {mult 1.15} {anchor "ger_ss_44_45" 0.9685} {cost 23}}
-("squad_1" side(ger_ss) name(grenadier_stg) member1(ss_grenadier_stg:1) charge(30) tags(all inf_only 44 45) group(soldier_stg) button(squad2) level(1) cost(23) fore(1.0)) ; 2026-12-04 was cost(23) ; 2026-12-05 was cost(26) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists")
+;{price {rule single} {members 20.84} {mult 1.15} {cost 24}}
+("squad_1" side(ger_ss) name(grenadier_stg) member1(ss_grenadier_stg:1) charge(30) tags(all inf_only 44 45) group(soldier_stg) button(squad2) level(1) cost(24) fore(1.0)) ; 2026-12-04 was cost(23) ; 2026-12-05 was cost(26) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(23) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price")
 
-;{price {rule squad} {members 67.65} {anchor "ger_ss_44_45" 0.9685} {cost 66}}
-("squad_2" side(ger_ss) name(at_rifles) member1(ss_at_rifle:1) member2(ss_at_rifleassist:1) charge(0) tags(all inf_only 41 42 43 44 45) group(soldier_4) button(squad2) level(1) cost(66) fore(1.0)) ; 2026-12-04 was cost(104) ; 2026-12-05 was cost(68) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists")
+;{price {rule squad} {members 67.65} {cost 68}}
+("squad_2" side(ger_ss) name(at_rifles) member1(ss_at_rifle:1) member2(ss_at_rifleassist:1) charge(0) tags(all inf_only 41 42 43 44 45) group(soldier_4) button(squad2) level(1) cost(68) fore(1.0)) ; 2026-12-04 was cost(104) ; 2026-12-05 was cost(68) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(66) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price")
 
-;{price {rule squad} {members 71.6} {anchor "ger_ss_44_45" 0.9685} {cost 69}}
-("squad_2" side(ger_ss) name(bazookers) member1(ss_panzershreck:1) member2(ss_panzershreckassist:1) charge(0) tags(all inf_only 43 44 45) group(soldier_5) button(squad2) level(1) cost(69) fore(1.0)) ; 2026-12-04 was cost(103) ; 2026-12-05 was cost(67) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists")
+;{price {rule squad} {members 71.6} {cost 72}}
+("squad_2" side(ger_ss) name(bazookers) member1(ss_panzershreck:1) member2(ss_panzershreckassist:1) charge(0) tags(all inf_only 43 44 45) group(soldier_5) button(squad2) level(1) cost(72) fore(1.0)) ; 2026-12-04 was cost(103) ; 2026-12-05 was cost(67) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(69) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price")
 
-;{price {rule squad} {members 30.9} {anchor "ger_ss_44_45" 0.9685} {cost 30}}
-("squad_1" side(ger_ss) name(bazooker3) member1(ss_panzerfaust:2) charge(0) tags(all inf_only 44 45) group(soldier_5) button(squad2) level(1) cost(30) fore(1.0)) ; 2026-12-04 was cost(69) ; 2026-12-05 was cost(41) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists")
+;{price {rule squad} {members 30.9} {cost 31}}
+("squad_1" side(ger_ss) name(bazooker3) member1(ss_panzerfaust:2) charge(0) tags(all inf_only 44 45) group(soldier_5) button(squad2) level(1) cost(31) fore(1.0)) ; 2026-12-04 was cost(69) ; 2026-12-05 was cost(41) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(30) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price")
 
 ;------------------------------MG infantry || vet 2-------------------------------------------------------------
 
-;{price {rule squad} {members 59.2} {anchor "ger_ss_44_45" 0.9685} {cost 57}}
-("squad_2" side(ger_ss) name(mg2) member1(ss_grenadier_mg_39:1) member2(ss_grenadier_mg_asst:1) charge(60) tags(all inf_only 41 42 43 44 45) group(soldier_6) button(squad2) level(1) cost(57) fore(1.0)) ; 2026-12-04 was cost(69) ; 2026-12-05 was cost(59) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists")
+;{price {rule squad} {members 59.2} {cost 59}}
+("squad_2" side(ger_ss) name(mg2) member1(ss_grenadier_mg_39:1) member2(ss_grenadier_mg_asst:1) charge(60) tags(all inf_only 41 42 43 44 45) group(soldier_6) button(squad2) level(1) cost(59) fore(1.0)) ; 2026-12-04 was cost(69) ; 2026-12-05 was cost(59) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(57) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price")
 
-;{price {rule squad} {members 69.2} {anchor "ger_ss_44_45" 0.9685} {cost 67}}
-("squad_2" side(ger_ss) name(mgs2) member1(ss_grenadier_mg:1) member2(ss_grenadier_mg_asst:1) charge(60) tags(all inf_only 42 43 44 45) group(soldier_6) button(squad2) level(1) cost(67) fore(1.0)) ; 2026-12-04 was cost(78) ; 2026-12-05 was cost(69) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists")
+;{price {rule squad} {members 69.2} {cost 69}}
+("squad_2" side(ger_ss) name(mgs2) member1(ss_grenadier_mg:1) member2(ss_grenadier_mg_asst:1) charge(60) tags(all inf_only 42 43 44 45) group(soldier_6) button(squad2) level(1) cost(69) fore(1.0)) ; 2026-12-04 was cost(78) ; 2026-12-05 was cost(69) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(67) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price")
 
 ;------------------------------elite and assault MG teams------------------------------------------
 
-;{price {rule squad} {members 80.9} {anchor "ger_ss_44_45" 0.9685} {cost 78}}
-("squad_2" side(ger_ss) name(tk_pzgren_mg_39) member1(ss_tk_pzgren_mg_39:1) member2(ss_tk_pzgren_mg_asst:2) charge(60) tags(all inf_only 41 42 43 44 45) group(squad_4) button(squad2) level(1) cost(78) fore(1.0)) ; 2026-12-04 was cost(105) ; 2026-12-05 was cost(81) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists")
+;{price {rule squad} {members 80.9} {cost 81}}
+("squad_2" side(ger_ss) name(tk_pzgren_mg_39) member1(ss_tk_pzgren_mg_39:1) member2(ss_tk_pzgren_mg_asst:2) charge(60) tags(all inf_only 41 42 43 44 45) group(squad_4) button(squad2) level(1) cost(81) fore(1.0)) ; 2026-12-04 was cost(105) ; 2026-12-05 was cost(81) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(78) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price")
 
-;{price {rule squad} {members 93.4} {anchor "ger_ss_44_45" 0.9685} {cost 90}}
-("squad_2" side(ger_ss) name(tk_pzgren_mg) member1(ss_tk_pzgren_mg:1) member2(ss_tk_pzgren_mg_asst:2) charge(60) tags(all inf_only 42 43 44 45) group(squad_4) button(squad2) level(1) cost(90) fore(1.0)) ; 2026-12-04 was cost(116) ; 2026-12-05 was cost(93) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists")
+;{price {rule squad} {members 93.4} {cost 93}}
+("squad_2" side(ger_ss) name(tk_pzgren_mg) member1(ss_tk_pzgren_mg:1) member2(ss_tk_pzgren_mg_asst:2) charge(60) tags(all inf_only 42 43 44 45) group(squad_4) button(squad2) level(1) cost(93) fore(1.0)) ; 2026-12-04 was cost(116) ; 2026-12-05 was cost(93) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(90) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price")
 
-;{price {rule squad} {members 89.9} {anchor "ger_ss_44_45" 0.9685} {cost 87}}
-("squad_2" side(ger_ss) name(lssah_pzgren_mg_39) member1(ss_lssah_pzgren_mg_39:1) member2(ss_lssah_pzgren_mg_asst:2) charge(60) tags(all inf_only 41 42 43 44 45) group(squad_4) button(squad2) level(1) cost(87) fore(1.0)) ; 2026-12-04 was cost(140) ; 2026-12-05 was cost(90) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists")
+;{price {rule squad} {members 89.9} {cost 90}}
+("squad_2" side(ger_ss) name(lssah_pzgren_mg_39) member1(ss_lssah_pzgren_mg_39:1) member2(ss_lssah_pzgren_mg_asst:2) charge(60) tags(all inf_only 41 42 43 44 45) group(squad_4) button(squad2) level(1) cost(90) fore(1.0)) ; 2026-12-04 was cost(140) ; 2026-12-05 was cost(90) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(87) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price")
 
-;{price {rule squad} {members 99.9} {anchor "ger_ss_44_45" 0.9685} {cost 97}}
-("squad_2" side(ger_ss) name(lssah_pzgren_mg) member1(ss_lssah_pzgren_mg:1) member2(ss_lssah_pzgren_mg_asst:2) charge(60) tags(all inf_only 42 43 44 45) group(squad_4) button(squad2) level(1) cost(97) fore(1.0)) ; 2026-12-04 was cost(127) ; 2026-12-05 was cost(100) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists")
+;{price {rule squad} {members 99.9} {cost 100}}
+("squad_2" side(ger_ss) name(lssah_pzgren_mg) member1(ss_lssah_pzgren_mg:1) member2(ss_lssah_pzgren_mg_asst:2) charge(60) tags(all inf_only 42 43 44 45) group(squad_4) button(squad2) level(1) cost(100) fore(1.0)) ; 2026-12-04 was cost(127) ; 2026-12-05 was cost(100) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(97) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price")
 
 ;------------------------------flamer, sniper and officer || vet2/3/4----------------------------------------------
 
-;{price {rule squad} {members 52.35} {anchor "ger_ss_44_45" 0.9685} {cost 51}}
-("squad_2" side(ger_ss) name(flamers) member1(ss_flamer:1) member2(ss_flamerassist:1) charge(60) tags(all flamer inf_only 41 42 43 44 45) group(soldier_8) button(squad2) level(1) cost(51) fore(1.0)) ; 2026-12-04 was cost(81) ; 2026-12-05 was cost(52) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists")
+;{price {rule squad} {members 52.35} {cost 52}}
+("squad_2" side(ger_ss) name(flamers) member1(ss_flamer:1) member2(ss_flamerassist:1) charge(60) tags(all flamer inf_only 41 42 43 44 45) group(soldier_8) button(squad2) level(1) cost(52) fore(1.0)) ; 2026-12-04 was cost(81) ; 2026-12-05 was cost(52) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(51) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price")
 
-;{price {rule single} {members 70} {mult 1.5} {anchor "ger_ss_44_45" 0.9685} {cost 102}}
-("squad_1" side(ger_ss) name(snipers) member1(ss_sniper_mauser:1) charge(60) tags(all sniper inf_only 39 40 41 42 43 44 45) group(soldier_9) button(squad2) level(1) cost(102) fore(1.0)) ; 2026-12-04 was cost(109) ; 2026-12-05 was cost(105) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists")
-;{price {rule single} {members 70} {mult 1.5} {anchor "ger_ss_44_45" 0.9685} {cost 102}}
-("squad_1" side(ger_ss) name(sniper3) member1(ss_g43scope_sniper:1) charge(60) tags(all sniper inf_only 43 44 45) group(soldier_9) button(squad2) level(1) cost(102) fore(1.0)) ; 2026-12-04 was cost(109) ; 2026-12-05 was cost(105) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists")
+;{price {rule single} {members 70} {mult 1.5} {cost 105}}
+("squad_1" side(ger_ss) name(snipers) member1(ss_sniper_mauser:1) charge(60) tags(all sniper inf_only 39 40 41 42 43 44 45) group(soldier_9) button(squad2) level(1) cost(105) fore(1.0)) ; 2026-12-04 was cost(109) ; 2026-12-05 was cost(105) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(102) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price")
+;{price {rule single} {members 70} {mult 1.5} {cost 105}}
+("squad_1" side(ger_ss) name(sniper3) member1(ss_g43scope_sniper:1) charge(60) tags(all sniper inf_only 43 44 45) group(soldier_9) button(squad2) level(1) cost(105) fore(1.0)) ; 2026-12-04 was cost(109) ; 2026-12-05 was cost(105) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(102) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price")
 
-;{price {rule sequence} {members 0} {anchor "ger_ss_44_45" 0.9685} {step 1} {of 2} {percent 100} {base 0} {cost 0} {avg 0}}
+;{price {rule sequence} {members 0} {step 1} {of 2} {percent 100} {base 0} {cost 0} {avg 0}}
 ("squad_1_x4_sequence" side(ger_ss) name(officers) member1(ss_officer:1) charge(1) tags(all officer inf_only 39 40 41 42 43 44 45) group(soldier_10) button(squad2) icon(10002) level(1) cost(0) fore(-599.0)) ;10 minutes
-;{price {rule sequence} {members 0} {anchor "ger_ss_44_45" 0.9685} {step 2} {of 2} {percent 90} {base 0} {cost 0} {avg 0}}
+;{price {rule sequence} {members 0} {step 2} {of 2} {percent 90} {base 0} {cost 0} {avg 0}}
 ("squad_1_x4_sequence" side(ger_ss) name(officers_40) member1(ss_officer:1) charge(1800) tags(all officer inf_only 39 40 41 42 43 44 45) group(soldier_10) button(squad2) icon(10002) level(1) cost(0) fore(-2399.0)) ;40 minutes

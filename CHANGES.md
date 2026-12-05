@@ -11,6 +11,23 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Price model: anchors dropped, every card price from the formula (2026-12-05, not run in the game)
+
+Owner 2026-12-05: "No drop the an hors. It all comes from the formula and a few set specialist price".
+
+- The 20 army / year anchors of the price model are gone (they held one rifle squad per army and year at its old
+  hand price and scaled every calculator priced card of that army and year by 0.86 to 1.36). Card price is now
+  members + add-on, x single buy multiplier, x modifier, x sequence percent, nothing else. The six hand priced
+  specialist classes (153 cards) keep their set prices; radios stay priced by calibre (Devils Brigade radioman at
+  the 60 mm price).
+- 451 of 532 calculator priced cards changed (each line ends "2026-12-05 was cost(N) (noanchor ...)"); totals by
+  army and year from -26.6 % (Soviet 1941-42, anchor was 1.36) to +16.4 % (British 1942-45, anchor was 0.86).
+  Japan 1942-43 rifle sequences are now 163/147/147/131/114, 1944-45 168/151/151/135/118.
+- Against the hand prices from before 2026-12-04: 221 of 494 cards differ by more than 15 % (63 up, 158 down;
+  biggest down are mostly single AT launcher and AT rifle cards). List: notes/robz-price-model-moves.md.
+- price_model.inc and the ARSENAL calculator (tools/pricecalc) no longer know anchors; pricecheck OK (769 cards).
+  Notes N-227; BALANCE 0zzzzza; records E:/arsenal-tmp/wave23/noanchor.records.md.
+
 ## Action buttons: names and descriptions checked, auto smoke messages localized (2026-12-05, not seen in the game)
 
 Owner 2026-12-05: "Are all the actions have proper descriptions now?" then "And are localized".

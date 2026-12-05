@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzza. Price model: anchors dropped, card prices from the formula alone (2026-12-05)
 0zzzzx. Price model: specialist classes, anchors, radio by calibre, Japan sequences, cards refreshed (2026-12-05)
 0zzzzy. Axis minor guns: the held items fixed (Resita, 40 mm, 43.M, 20 mm, APCR, crates) (2026-12-05)
 0zzzzz. Bleeding for rounds with no damage roll: AT rifles, shotgun, bayonet, beam rifle (2026-12-05)
@@ -140,6 +141,56 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzza. Price model: anchors dropped, card prices from the formula alone
+
+Owner 2026-12-05: "No drop the an hors. It all comes from the formula and a few set specialist price"
+(no anchors; every card price from the formula, except the hand priced specialist classes, which keep their set
+prices). Not run in the game [T].
+Model: notes/robz-price-model-current.md. Card by card (hand price before 2026-12-04, anchored, now):
+notes/robz-price-model-moves.md.
+
+| term                         | before (0zzzzx)                    | now                                        |
+|------------------------------|------------------------------------|--------------------------------------------|
+| army / year level            | 20 anchors, factor 0.8582 - 1.3595 | none: formula only                         |
+| specialist cards (153)       | 6 hand priced classes              | unchanged                                  |
+| radios                       | by calibre, devils radioman 60 mm  | unchanged                                  |
+| devils_brigade               | 256 (1942) / 247 (43-45)           | 255 / 255                                  |
+| Japan 42-43 rifle sequences  | 160/144/144/128/112                | 163/147/147/131/114                        |
+| Japan 44-45 rifle sequences  | 163/147/147/130/114                | 168/151/151/135/118                        |
+| Soviet 43-45 rifle sequence  | 142/125/125/116/116                | 141/124/124/115/115                        |
+| ger 42 grenadiers_42         | 176                                | 164                                        |
+| eng 42-45 riflemans          | 163                                | 190                                        |
+
+| army year       | cards | moved | anchored total | new total | anchor shift | vs hand | over 15 % |
+|-----------------|------:|------:|---------------:|----------:|-------------:|--------:|----------:|
+| axis_minor      |    28 |    22 |           2290 |      2331 |       +1.8 % |  -7.8 % |        14 |
+| eng 40-41       |    19 |    18 |           2372 |      2505 |       +5.6 % |  -7.6 % |         8 |
+| eng 42-45       |    26 |    24 |           3065 |      3568 |      +16.4 % |  -4.6 % |        11 |
+| ger 40          |    15 |    14 |           2106 |      1752 |      -16.8 % |  -9.4 % |         9 |
+| ger 41          |    17 |    16 |           2445 |      2033 |      -16.9 % |  -7.4 % |         9 |
+| ger 42          |    24 |    22 |           3137 |      2916 |       -7.0 % |  +0.1 % |        10 |
+| ger 43          |    28 |    26 |           3827 |      3559 |       -7.0 % |  -0.7 % |        13 |
+| ger 44          |    38 |    35 |           4577 |      4903 |       +7.1 % |  -2.1 % |        12 |
+| ger2            |    21 |    19 |           1970 |      2253 |      +14.4 % | -11.3 % |        10 |
+| ger_ss 40       |     2 |     1 |            126 |       105 |      -16.7 % | +29.6 % |         1 |
+| ger_ss 41       |    16 |    15 |           2035 |      1691 |      -16.9 % |  -7.3 % |         9 |
+| ger_ss 42       |    20 |    19 |           2448 |      2209 |       -9.8 % |  -3.6 % |        11 |
+| ger_ss 43       |    21 |    19 |           2482 |      2344 |       -5.6 % |  -5.3 % |         9 |
+| ger_ss 44       |    33 |    29 |           4632 |      4784 |       +3.3 % |  +1.3 % |        10 |
+| jap 42-43       |    34 |    29 |           3900 |      3978 |       +2.0 % |  -4.1 % |         9 |
+| jap 44-45       |    40 |    34 |           4292 |      4429 |       +3.2 % |  +0.6 % |        14 |
+| rus 41-42       |    21 |    20 |           1882 |      1382 |      -26.6 % | -21.4 % |        14 |
+| rus 43-45       |    42 |    33 |           4329 |      4292 |       -0.9 % |  -6.9 % |        15 |
+| rus_guard 43-45 |    23 |    17 |           2619 |      2671 |       +2.0 % |  -7.6 % |         6 |
+| usa 42          |    27 |     6 |           2927 |      2921 |       -0.2 % | -10.7 % |        14 |
+| usa 43-45       |    37 |    33 |           5250 |      5441 |       +3.6 % |  -7.6 % |        13 |
+| all             |   532 |   451 |          62711 |     62067 |       -1.0 % |  -5.3 % |       221 |
+
+Anchor shift = now total / anchored total; vs hand = now total / hand total before 2026-12-04 (cards above 0).
+Open: single AT launcher and AT rifle cards fell 50 to 68 % from their old hand prices; add them to the hand priced
+classes? Pick: no (owner "none for now" on 2026-12-05), check them in game first.
+Records: E:/arsenal-tmp/wave23/noanchor.records.md.
 
 ## 0zzzzx. Price model: specialist classes, anchors, radio by calibre, Japan sequences, cards refreshed
 

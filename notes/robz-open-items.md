@@ -8050,6 +8050,19 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   my pick yes. (3) OWNER: launcher messages (95 texts, robz_smoke_launchers.inc) to keys after the
                   launcher job? my pick yes. (4) game: hover every button, auto smoke messages, game.log clean.
                   Records: E:/arsenal-tmp/wave23/actiontexts.records.md.
+            N-227 RESULT 02:07 2026-12-05 price model anchors dropped (job noanchor), owner: "No drop the an
+                  hors. It all comes from the formula and a few set specialist price". DONE [T]: the 20 {anchor}
+                  rows are out of price_model.inc and tools/pricecalc (rules.js, model.js, calc.js, pricecalc.js,
+                  rules/robz.rules.inc; an {anchor} block now gives RULES_ / MODEL_ANCHOR_DROPPED). 451 of 532
+                  calculator priced cards repriced to the formula ("2026-12-05 was cost(N) (noanchor ...)"); 153
+                  hand priced cards, radios by calibre, devils 60 mm radio unchanged. Japan 42-43 sequence
+                  163/147/147/131/114, 44-45 168/151/151/135/118. Anchor shift by army / year -26.6 % (rus 41-42)
+                  to +16.4 % (eng 42-45), all -1.0 %. Against the hand prices before 2026-12-04: 221 of 494 over
+                  15 % (63 up, 158 down), total -5.3 %. pricecheck --sync / --check OK (769); pricecalc test PASS.
+                  OPEN: (1) OWNER: single AT launcher / AT rifle cards 50 - 68 % under their old hand prices: hand
+                  price them? my pick no for now, check in game. (2) game: buy panels per army, Japan 42-43
+                  sequence cycles, devils 255, game.log clean. Notes: robz-price-model-current.md, -moves.md,
+                  robz-price-rule.md. BALANCE.md 0zzzzza. Records: E:/arsenal-tmp/wave23/noanchor.records.md.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

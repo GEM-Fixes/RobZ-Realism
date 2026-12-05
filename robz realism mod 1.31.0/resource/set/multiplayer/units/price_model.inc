@@ -1112,28 +1112,14 @@
 		{hand_priced "mine_disposal" {label "mine disposal (2-man sappers)"} {cards "^sappers$"} {why "owner 2026-12-04: specialist equipment, hand priced"}}
 		{hand_priced "vehicle_crew" {label "vehicle crew"} {cards "^vehic_supporter"} {why "owner 2026-12-04: specialist equipment, hand priced"}}
 		{hand_priced "radioman" {label "radioman (call-in single)"} {cards "^radioman"} {why "owner 2026-12-04: specialist equipment, hand priced"}}
-		; Plan step 1: anchors. One standard rifle squad per army and year set; its hand price (the price before job priceimpl,
-		; 2026-12-04 "was cost(N)", or the live price when priceimpl left it) scales every model priced card of that army and year.
-		{anchor "axis_minor" {side "axis_minor"} {files "/axis_minor/"} {card "romanian_rifle_squad"} {price 114}}
-		{anchor "eng_40_41" {side "eng"} {files "/eng/[a-z_]+_(40|41|40-41)[.]set$"} {card "riflemans_40"} {price 140}}
-		{anchor "eng_42_45" {side "eng"} {files "/eng/[a-z_]+_(42|43|44|45|42-45|43-44)[.]set$"} {card "riflemans"} {price 163}}
-		{anchor "ger_40" {side "ger"} {files "/ger/[a-z_]+_40[.]set$"} {card "grenadiers_40"} {price 161}}
-		{anchor "ger_41" {side "ger"} {files "/ger/[a-z_]+_41[.]set$"} {card "grenadiers_40"} {price 161}}
-		{anchor "ger_42" {side "ger"} {files "/ger/[a-z_]+_42[.]set$"} {card "grenadiers_42"} {price 176}}
-		{anchor "ger_43" {side "ger"} {files "/ger/[a-z_]+_43[.]set$"} {card "grenadiers_43"} {price 176}}
-		{anchor "ger_44_45" {side "ger"} {files "/ger/[a-z_]+_4[45][.]set$"} {card "grenadiers_44"} {price 152}}
-		{anchor "ger2" {side "ger2"} {files "/ger2/"} {card "riflemans"} {price 176}}
-		{anchor "ger_ss_40_41" {side "ger_ss"} {files "/ger_ss/[a-z_]+_4[01][.]set$"} {card "grenadiers_41"} {price 183}}
-		{anchor "ger_ss_42" {side "ger_ss"} {files "/ger_ss/[a-z_]+_42[.]set$"} {card "grenadiers_42"} {price 196}}
-		{anchor "ger_ss_43" {side "ger_ss"} {files "/ger_ss/[a-z_]+_43[.]set$"} {card "grenadiers_43"} {price 198}}
-		{anchor "ger_ss_44_45" {side "ger_ss"} {files "/ger_ss/[a-z_]+_4[45][.]set$"} {card "grenadiers_44"} {price 184}}
-		{anchor "jap_42_43" {side "jap"} {files "/jap/squads_42-43[.]set$"} {card "riflemans_42"} {price 160}}
-		{anchor "jap_44_45" {side "jap"} {files "/jap/(squads_44-45|vehicles_all)[.]set$"} {card "riflemans"} {price 163}}
-		{anchor "rus_41_42" {side "rus"} {files "/rus/[a-z_]+_(41|42|41-42)[.]set$"} {card "riflemans_41"} {price 123}}
-		{anchor "rus_43_45" {side "rus"} {files "/rus/[a-z_]+_(43|44-45|43-45)[.]set$"} {card "riflemans"} {price 142}}
-		{anchor "rus_guard" {side "rus_guard"} {files "/rus_guard/"} {card "specialinf_rifle"} {price 183}}
-		{anchor "usa_42" {side "usa"} {files "/usa/[a-z_]+_42[.]set$"} {card "riflemans"} {price 164}}
-		{anchor "usa_43_45" {side "usa"} {files "/usa/[a-z_]+_43-45[.]set$"} {card "riflemans"} {price 171}}
+		; 2026-12-05 job noanchor, owner 2026-12-05 "No drop the an hors. It all comes from the formula and a few set specialist price".
+		; The 20 {anchor} rows of job pricemodel (plan step 1, one rifle squad per army and year at its old hand price, scaling every
+		; calculator priced card of that army and year by 0.86 to 1.36) are gone: card price = formula only; the six {hand_priced}
+		; specialist classes above keep their set prices. The rows were (id, anchor card price):
+		;   axis_minor 114, eng_40_41 140, eng_42_45 163, ger_40 161, ger_41 161,
+		;   ger_42 176, ger_43 176, ger_44_45 152, ger2 176, ger_ss_40_41 183,
+		;   ger_ss_42 196, ger_ss_43 198, ger_ss_44_45 184, jap_42_43 160, jap_44_45 163,
+		;   rus_41_42 123, rus_43_45 142, rus_guard 183, usa_42 164, usa_43_45 171.
 		; Plan step 2: a model price more than 15 % [E] from the live price is listed for review (finding STEP_OVER_CAP)
 		{step_cap {percent 15}}
 	}

@@ -1,7 +1,10 @@
 # RobZ Realism: the current price model (buy card prices)
 
-State on 2026-12-05 after job pricemodel (open item N-220, BALANCE topic 0zzzzx).
+State on 2026-12-05 after job noanchor (open item N-227, BALANCE topic 0zzzzza), which follows job pricemodel
+(N-220, BALANCE 0zzzzx).
 Owner, 2026-12-05: "Do the price model changes. Also give me a table of the current updated model."
+Owner, 2026-12-05, later: "No drop the an hors. It all comes from the formula and a few set specialist price"
+(read: no anchors; every card price comes from the formula alone, except the hand priced specialist classes).
 
 Where the model lives:
 - resource/set/multiplayer/units/price_model.inc: the model itself. No game exe reads it; the ARSENAL price
@@ -17,12 +20,14 @@ Nothing here has been run in game: buy panel prices are [T].
     soldier MP  = weapon table MP at the soldier's level + add-on weapons + kit + throwables + stats (weights 0)
     member sum  = sum over the card's soldiers of soldier MP x count (vehicle crew of a transport left out)
     add-on      = transport price (or drop share x member sum)
-    card total  = (member sum + add-on) x single mult x modifier x anchor factor
+    card total  = (member sum + add-on) x single mult x modifier
     sequence    = buy k of a family costs (buy 1 price) x percent k / 100
     cost(N)     = card total rounded to a whole MP point
 
-Hand priced specialist cards skip all of this: their live price is the price (section 9).
-Vehicle and gun cards are hand priced by their own rule and are not touched by the calculator.
+The rule: every infantry card price comes from this formula alone, plus a few set specialist prices. Hand priced
+specialist cards skip the formula: their live price is the price (section 9). Vehicle and gun cards are hand priced
+by their own rule and are not touched by the calculator. There is no army or year scale on top: the anchor factors
+of job pricemodel (one rifle squad per army and year held at its old hand price) were dropped on 2026-12-05.
 
 ## 2. Soldier level and veterancy
 
@@ -177,55 +182,28 @@ The para drop was a flat 50; it is now 20 % of the member sum, so a bigger drop 
 
 | army   | years | cards (buy 1 price)                        | percent         | prices              |
 |--------|-------|--------------------------------------------|-----------------|---------------------|
-| jap    | 42-43 | riflemans_t96_42, riflemans_42 (new)       | 100 90 90 80 70 | 160 144 144 128 112 |
-| jap    | 44-45 | riflemans_t96, riflemans                   | 100 90 90 80 70 | 163 147 147 130 114 |
+| jap    | 42-43 | riflemans_t96_42, riflemans_42 (new)       | 100 90 90 80 70 | 163 147 147 131 114 |
+| jap    | 44-45 | riflemans_t96, riflemans                   | 100 90 90 80 70 | 168 151 151 135 118 |
 | jap    | 44-45 | type89mortarinf (knee mortar, hand priced) | 100 50 50 25 25 | 40 20 20 10 10      |
-| rus    | 43-45 | riflemans (rifle squad)                    | 100 88 88 82 82 | 142 125 125 116 116 |
-| rus    | 43-45 | riflemans_rifle (assault rifle squad)      | 100 88 88 82 82 | 132 116 116 108 108 |
-| rus    | 43-45 | smgs (smg squad)                           | 100 88 88 82 82 | 124 109 109 102 102 |
-| rus    | 43-45 | at_rifles                                  | 100 90 90 80 70 | 45 40 40 36 31      |
+| rus    | 43-45 | riflemans (rifle squad)                    | 100 88 88 82 82 | 141 124 124 115 115 |
+| rus    | 43-45 | riflemans_rifle (assault rifle squad)      | 100 88 88 82 82 | 131 115 115 107 107 |
+| rus    | 43-45 | smgs (smg squad)                           | 100 88 88 82 82 | 123 108 108 101 101 |
+| rus    | 43-45 | at_rifles                                  | 100 90 90 80 70 | 44 40 40 35 31      |
 | others | all   | officer (hero points, not MP)              | -               | -                   |
 
 Owner, 2026-12-04: "Japan also had sequence pricing discounts on its regular infantry". Japan 44-45 already had
-them; 42-43 now has them too with the same percent list (8 new cards). Soviet sequences keep the 0.88 average
-(100 88 88 82 82). Every other infantry sequence uses the model default 100 90 90 80 70 [I].
+them; 42-43 now has them too with the same percent list (8 new cards). Buy 1 is the formula price of the squad
+(163.17 MP for 42-43, 168.22 for 44-45); the earlier 160 / 163 were anchor prices. Soviet sequences keep the 0.88
+average (100 88 88 82 82). Every other infantry sequence uses the model default 100 90 90 80 70 [I].
 No other army has an infantry sequence today; vehicle and gun sequences are hand priced.
 
-### 7.5 Anchors: one standard rifle squad per army and year (plan step 1)
-
-The anchor card is set to its hand price (the price before job priceimpl, 2026-12-04) and every calculator-priced
-card of the same army and file group is scaled by the same factor = hand price / calculator price of the anchor.
-
-| anchor       | files                  | anchor card          | price | factor |
-|--------------|------------------------|----------------------|-------|--------|
-| axis_minor   | axis_minor/*           | romanian_rifle_squad | 114   | 0.9836 |
-| eng_40_41    | eng/*_40, _41          | riflemans_40         | 140   | 0.9469 |
-| eng_42_45    | eng/*_42 to _45        | riflemans            | 163   | 0.8582 |
-| ger_40       | ger/*_40               | grenadiers_40        | 161   | 1.2022 |
-| ger_41       | ger/*_41               | grenadiers_40        | 161   | 1.2022 |
-| ger_42       | ger/*_42               | grenadiers_42        | 176   | 1.0751 |
-| ger_43       | ger/*_43               | grenadiers_43        | 176   | 1.0751 |
-| ger_44_45    | ger/*_44, _45          | grenadiers_44        | 152   | 0.9338 |
-| ger2         | ger2/*                 | riflemans            | 176   | 0.8744 |
-| ger_ss_40_41 | ger_ss/*_40, _41       | grenadiers_41        | 183   | 1.2034 |
-| ger_ss_42    | ger_ss/*_42            | grenadiers_42        | 196   | 1.1082 |
-| ger_ss_43    | ger_ss/*_43            | grenadiers_43        | 198   | 1.0596 |
-| ger_ss_44_45 | ger_ss/*_44, _45       | grenadiers_44        | 184   | 0.9685 |
-| jap_42_43    | jap/squads_42-43       | riflemans_42         | 160   | 0.9818 |
-| jap_44_45    | jap/squads_44-45, veh. | riflemans            | 163   | 0.9701 |
-| rus_41_42    | rus/*_41-42            | riflemans_41         | 123   | 1.3595 |
-| rus_43_45    | rus/*_43-45, _44-45    | riflemans            | 142   | 1.0082 |
-| rus_guard    | rus_guard/*            | specialinf_rifle     | 183   | 0.9802 |
-| usa_42       | usa/*_42               | riflemans            | 164   | 1.0029 |
-| usa_43_45    | usa/*_43-45            | riflemans            | 171   | 0.9653 |
-
-The factor also scales the add-on and the single buy price of that file group.
-
-### 7.6 Step cap (plan step 2)
+### 7.5 Step cap (plan step 2)
 
 {step_cap {percent 15}} [E]: a card whose calculator price is more than 15 % from its live price is listed for
-review (finding STEP_OVER_CAP). It does not block: on the owner's answer "yes adjust to the calculator if not
-specialists" every non-specialist card was set to the calculator price; 113 of them moved more than 15 %.
+review (finding STEP_OVER_CAP). It does not block. Every non-specialist card is set to the formula price (owner
+answers "yes adjust to the calculator if not specialists" and "No drop the an hors"). Against the hand prices from
+before 2026-12-04, 221 of the 494 comparable calculator priced cards now differ by more than 15 % (63 up, 158 down);
+list in robz-price-model-moves.md.
 
 ## 8. Rounding
 
@@ -235,7 +213,8 @@ Card cost = round(card total) to a whole MP point. Sequence buy k = round(buy 1 
 
 Owner, 2026-12-04: "Things like miners, light mortars, and tankmen, radiomen, mine disposals in the singlebuys are
 manually priced since they are specialist equipment." The model names them as classes ({hand_priced}); their
-comment line reads ;{price {rule R} {hand "class"} {cost N}} and the calculator keeps the live price.
+comment line reads ;{price {rule R} {hand "class"} {cost N}} and the calculator keeps the live price. These are the
+"few set specialist price" of the owner rule of 2026-12-05; job noanchor did not touch them.
 
 | class         | cards                                            | count | price     | calculator is off because     |
 |---------------|--------------------------------------------------|-------|-----------|-------------------------------|
@@ -254,7 +233,7 @@ squads with special kit and the lunge mine stay calculator priced.
 
 ## 10. Worked examples
 
-### 10.1 Squad card: ger/squads_42.set grenadiers_42 (anchor of ger_42)
+### 10.1 Squad card: ger/squads_42.set grenadiers_42
 
 | member                    | weapon (tier, level)               | weapon MP | throwables | MP each | count | MP     |
 |---------------------------|------------------------------------|-----------|------------|---------|-------|--------|
@@ -267,31 +246,66 @@ squads with special kit and the lunge mine stay calculator priced.
 | grenadier_mg_asst         | Mauser (rifles low, L3)            | 9         | 0          | 9.00    | 1     | 9.00   |
 | member sum                |                                    |           |            |         | 10    | 163.71 |
 
-Squad rule: mult 1, no modifier, no add-on. Anchor ger_42 factor 1.0751 (= 176 / 163.71).
-163.71 x 1.0751 = 176.0 -> cost(176). Comment line: ;{price {rule squad} {members 163.71} {anchor "ger_42" 1.0751}
-{cost 176}}.
+Squad rule: mult 1, no modifier, no add-on: 163.71 -> cost(164) (was 176 with the ger_42 anchor 1.0751).
+Comment line: ;{price {rule squad} {members 163.71} {cost 164}}.
 
 ### 10.2 Single card: ger/squads_42.set snipers (one sniper)
 
 sniper: Mauser scoped (snipers medium, level 6) = 70 MP, no throwables, kit 0 -> 70.
-Single rule sniper_flame_at_rifle mult 1.5; anchor ger_42 1.0751: 70 x 1.5 x 1.0751 = 112.9 -> cost(113).
-A regular single (riflemans2: one grenadier_rifle 9.21): 9.21 x 1.15 x 1.0751 = 11.4 -> cost(11).
+Single rule sniper_flame_at_rifle mult 1.5: 70 x 1.5 = 105 -> cost(105) (was 113).
+A regular single (riflemans2: one grenadier_rifle 9.21): 9.21 x 1.15 = 10.6 -> cost(11) (unchanged).
 
 ### 10.3 Transport and drop
 
-eng/squads_42-45.set mech_rifles: members 189.93 + halftrack 58 = 247.93; x anchor eng_42_45 0.8582 = 212.8 -> 213.
-ger/squads_42.set elites_42_drop: members 408.2 + drop 20 % (81.64) = 489.84; x 1.0751 = 526.6 -> 527.
+eng/squads_42-45.set mech_rifles: members 189.93 + halftrack 58 = 247.93 -> cost(248) (was 213).
+ger/squads_42.set elites_42_drop: members 408.2 + drop 20 % (81.64) = 489.84 -> cost(490) (was 527).
 
 ### 10.4 Sequence: jap/squads_42-43.set riflemans_42
 
-Buy 1 = members x anchor jap_42_43 0.9818 = 160; buy 2 and 3 = 160 x 0.90 = 144; buy 4 = 128; buy 5 = 112.
+Buy 1 = members 163.17 -> 163; buy 2 and 3 = 163.17 x 0.90 = 146.9 -> 147; buy 4 = x 0.80 = 130.5 -> 131;
+buy 5 = x 0.70 = 114.2 -> 114. (Was 160 / 144 / 144 / 128 / 112 from the jap_42_43 anchor 0.9818.)
 
 ### 10.5 devils_brigade (usa)
 
-11 men 235.38 + radioman at the 60 mm radio price 20 = 255.38. 1942 file: x usa_42 1.0029 = 256.1 -> 256 (was 255,
-hand set). 43-45 file: x usa_43_45 0.9653 = 246.5 -> 247 (was 255).
+11 men 235.38 + radioman at the 60 mm radio price 20 = 255.38 -> cost(255) in both the 1942 and the 43-45 file
+(was 256 and 247 with the anchors; 255 hand set before 2026-12-04).
 
-## 11. What changed on 2026-12-05 (job pricemodel)
+## 11. What changed on 2026-12-05
+
+### 11.1 Job noanchor: anchors dropped
+
+Owner: "No drop the an hors. It all comes from the formula and a few set specialist price". The 20 {anchor} rows
+(factors 0.8582 to 1.3595) are gone from price_model.inc and from the calculator; 451 of the 532 calculator priced
+cards changed price (8 of them the new Japanese 1942-43 sequence cards); the 153 hand priced cards did not.
+"anchor shift" = new total / anchored total of the file group; "vs hand" = new total / the hand prices from before
+2026-12-04 (cards with a hand price above 0 only).
+
+| army year       | cards | moved | anchored total | new total | anchor shift | vs hand | over 15 % |
+|-----------------|------:|------:|---------------:|----------:|-------------:|--------:|----------:|
+| axis_minor      |    28 |    22 |           2290 |      2331 |       +1.8 % |  -7.8 % |        14 |
+| eng 40-41       |    19 |    18 |           2372 |      2505 |       +5.6 % |  -7.6 % |         8 |
+| eng 42-45       |    26 |    24 |           3065 |      3568 |      +16.4 % |  -4.6 % |        11 |
+| ger 40          |    15 |    14 |           2106 |      1752 |      -16.8 % |  -9.4 % |         9 |
+| ger 41          |    17 |    16 |           2445 |      2033 |      -16.9 % |  -7.4 % |         9 |
+| ger 42          |    24 |    22 |           3137 |      2916 |       -7.0 % |  +0.1 % |        10 |
+| ger 43          |    28 |    26 |           3827 |      3559 |       -7.0 % |  -0.7 % |        13 |
+| ger 44          |    38 |    35 |           4577 |      4903 |       +7.1 % |  -2.1 % |        12 |
+| ger2            |    21 |    19 |           1970 |      2253 |      +14.4 % | -11.3 % |        10 |
+| ger_ss 40       |     2 |     1 |            126 |       105 |      -16.7 % | +29.6 % |         1 |
+| ger_ss 41       |    16 |    15 |           2035 |      1691 |      -16.9 % |  -7.3 % |         9 |
+| ger_ss 42       |    20 |    19 |           2448 |      2209 |       -9.8 % |  -3.6 % |        11 |
+| ger_ss 43       |    21 |    19 |           2482 |      2344 |       -5.6 % |  -5.3 % |         9 |
+| ger_ss 44       |    33 |    29 |           4632 |      4784 |       +3.3 % |  +1.3 % |        10 |
+| jap 42-43       |    34 |    29 |           3900 |      3978 |       +2.0 % |  -4.1 % |         9 |
+| jap 44-45       |    40 |    34 |           4292 |      4429 |       +3.2 % |  +0.6 % |        14 |
+| rus 41-42       |    21 |    20 |           1882 |      1382 |      -26.6 % | -21.4 % |        14 |
+| rus 43-45       |    42 |    33 |           4329 |      4292 |       -0.9 % |  -6.9 % |        15 |
+| rus_guard 43-45 |    23 |    17 |           2619 |      2671 |       +2.0 % |  -7.6 % |         6 |
+| usa 42          |    27 |     6 |           2927 |      2921 |       -0.2 % | -10.7 % |        14 |
+| usa 43-45       |    37 |    33 |           5250 |      5441 |       +3.6 % |  -7.6 % |        13 |
+| all             |   532 |   451 |          62711 |     62067 |       -1.0 % |  -5.3 % |       221 |
+
+### 11.2 Job pricemodel (earlier the same day, anchored prices)
 
 | army       | cards moved | new cards | over 15 % | old total | new total | change  |
 |------------|-------------|-----------|-----------|-----------|-----------|---------|
@@ -306,4 +320,4 @@ hand set). 43-45 file: x usa_43_45 0.9653 = 246.5 -> 247 (was 255).
 | usa        | 39          | 0         | 1         | 6847      | 6655      | -2.8 %  |
 | all        | 443         | 8         | 113       | 58659     | 59340     | 1.2 %   |
 
-The card by card list (old -> new) is in robz-price-model-moves.md.
+The card by card list (hand price before 2026-12-04 -> anchored -> now) is in robz-price-model-moves.md.

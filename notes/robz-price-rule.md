@@ -23,11 +23,11 @@ calculator (ARSENAL `tools/pricecalc`):
 | {cost}             | the price the card has: MUST equal the live cost(N) of the card line          |
 | {manual} {calc N}  | the live price was set by hand; {calc} = what the calculator says instead     |
 | {hand "class"}     | hand priced specialist class of price_model.inc: the live price is the price  |
-| {anchor "id" F}    | army / year anchor factor F applied to the card total (2026-12-05)            |
+| ({anchor "id" F})  | gone: army / year anchor factor of job pricemodel, dropped 2026-12-05 later   |
 | {crew_out ...}     | transport driver left out of the member sum (the add-on includes him)         |
 
 The whole current model, every term with its numbers and worked examples: robz-price-model-current.md
-(job pricemodel, 2026-12-05). Card moves of that job: robz-price-model-moves.md.
+(jobs pricemodel and noanchor, 2026-12-05). Card moves: robz-price-model-moves.md.
 
 Hero cards are paid in hero points: their {cost} is the live point cost, never the MP sum.
 A trailing `; 2026-12-04 was cost(N)` on a card line = its price before job priceimpl.
@@ -71,12 +71,13 @@ mine detectors, demolition charges and hedgehog kits at 0, and a tankman carries
 Owner answer "none for now" (2026-12-05): snipers, AT launchers, AT rifles, flamethrowers, engineer squads with
 special kit and the lunge mine stay calculator priced (devils_brigade: radio price set by the owner, below).
 
-## Anchors and the step cap (2026-12-05, job pricemodel)
+## No anchors; the step cap (2026-12-05, jobs pricemodel and noanchor)
 
-Owner, 2026-12-05: "Do the price model changes" (plan steps 1 and 2). One standard rifle squad per army and year
-keeps its hand price (price before job priceimpl); every calculator-priced card of that army and year is scaled by
-the same factor (table in robz-price-model-current.md, section 7.5). A calculator price more than 15 % [E] from the
-live price is listed by the calculator as STEP_OVER_CAP for review; it does not block the change.
+Job pricemodel (plan step 1) scaled every calculator-priced card of an army and year so that one standard rifle
+squad kept its hand price. Owner, 2026-12-05, later: "No drop the an hors. It all comes from the formula and a few
+set specialist price". Job noanchor removed the anchors from price_model.inc and the calculator: every card price is
+the formula alone, except the six hand priced specialist classes. A calculator price more than 15 % [E] from the
+live price is listed by the calculator as STEP_OVER_CAP for review (plan step 2); it does not block the change.
 
 ### devils_brigade: the radio at the 60 mm price
 
@@ -87,8 +88,8 @@ MP 20 [V]) = 255.38, squad rule, no scale -> 255; marked {manual} {calc 435}. Th
 1942 breed devil_brigade_radio carries mortar_flaergun, which the rules put in radio tier "81" (MP 200, sole rule).
 The 43-45 card is already 255: its usa_devil_brigade_radio carries mortar_60_flaregun.
 Done 2026-12-05 (job pricemodel): the general form below is now in the model and the rules,
-{call_in_breed "usa/devil_brigade_radio" {tier "60"}}; the card is calculator priced again: 255.38 x the usa_42
-anchor 1.0029 = 256 (1942), 255.38 x usa_43_45 0.9653 = 247 (43-45). {manual} is gone.
+{call_in_breed "usa/devil_brigade_radio" {tier "60"}}; the card is calculator priced again: 255.38 -> 255 in both
+files since job noanchor (with the anchors it was 256 for 1942 and 247 for 43-45). {manual} is gone.
 The options as written on 2026-12-04:
 - data only, in price_model.inc: a fixed-price block {special "radio_60_devils" {label "owner 2026-12-04: devils
   radio at the 60 mm price"} {mp 20} {cp 5} {cw 5} {breeds "usa/devil_brigade_radio"}}; a {special} breed wins
