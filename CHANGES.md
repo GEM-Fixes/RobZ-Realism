@@ -11,15 +11,17 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
-## Veteran and elite guns: zeroing bonus on every veteran artillery piece (2026-12-05, not run in the game)
+## Kamikaze card: hand price 18 (2026-12-05, not run in the game)
 
-Owner 2026-12-05: "veteran and elite artillery get zeroing bonuses and veteran and elite cannons get stealth
-bonuses. Make sure those are all applied".
-2026-12-05 kamikaze hand price (owner: "Kamikazes are a special case as well and should be 18mp"):
+Owner 2026-12-05: "Kamikazes are a special case as well and should be 18mp".
 - jap kamikaze card, 42-43 and 44-45: cost 18 (was 24 and 12 from the calculator, 50 before 2026-12-04).
 - price_model.inc: seventh {hand_priced} class "kamikaze". pricecheck --check OK. Not run in game [T].
 
 
+## Veteran and elite guns: zeroing bonus on every veteran artillery piece (2026-12-05, not run in the game)
+
+Owner 2026-12-05: "veteran and elite artillery get zeroing bonuses and veteran and elite cannons get stealth
+bonuses. Make sure those are all applied".
 - Zeroing: the veteran zeroing list the US veteran howitzers and the elite Type 4 rocket launcher already had
   (spread down to x0.6 by the tenth shot at one target) is now on 11 more units: 25-pdr veteran, Semovente 149
   veteran, the four veteran and guard mortars (PM-38, sGrW 42, sGrW 34, BM-37), and the artillery modes of the
