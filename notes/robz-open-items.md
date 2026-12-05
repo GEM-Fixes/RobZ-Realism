@@ -8449,6 +8449,11 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   ace; my pick keep. (4) not changed, candidates among the 40 unpriced: stug4g_vet, m4a4_firefly_vet,
                   type4_75mm_elite, Elite_Resita (vet or elite presets, base priced under another name); my pick a later
                   job gives them the same rule. Records: E:/arsenal-tmp/wave23/acescore2.records.md.
+                  ACESCORE3 05:58 2026-12-05 (job acescore3), owner on the candidates: "Yes same rule". DONE [T]:
+                  stug4g_vet 700 -> 688, m4a4_firefly_vet 1000 -> 1125 (veteran 1.25 x), type4_75mm_elite 1000 -> 900,
+                  Elite_Resita 500 -> 450 (elite 1.5 x); stug4g base 550 (575 / 550 by era, tie = the lower); scorecheck
+                  rule A3 with a HERO_BASE table, --check OK (1209 on the rule, 0 off, 46 not checked). Open (4) closed.
+                  Records: E:/arsenal-tmp/wave23/acescore3.records.md.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

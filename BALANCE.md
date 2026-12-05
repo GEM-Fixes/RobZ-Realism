@@ -201,6 +201,17 @@ build/scorecheck/scorecheck.js --check (rules A0, A1, A2). Replaces the hero par
 - 11 of the 24 are not tanks (SP artillery, tank destroyers, assault gun, towed guns, MG, rocket launchers); the
   owner may exclude them (table with kinds in the note).
 
+- Four more, owner "Yes same rule" (job acescore3, scorecheck rule A3, base from its HERO_BASE table):
+
+| entity              | weapon preset        | class    | base, MP         | old  | now  |
+|---------------------|----------------------|----------|------------------|------|------|
+| Elite_Resita        | 75mm_dt_elite        | ace 1.5  | resita 300       |  500 |  450 |
+| stug4g_vet          | 75mm_stuk40_vet      | vet 1.25 | stug4g 550       |  700 |  688 |
+| type4_75mm_elite    | 75mm_type5_elite     | ace 1.5  | type4_75mm 600   | 1000 |  900 |
+| m4a4_firefly_vet    | 76mm_mk4_vet         | vet 1.25 | m4a4_firefly 900 | 1000 | 1125 |
+
+- stug4g base: 575 (1944-45 SS card) and 550 (1945 own card), tie -> the lower, 550.
+
 ## 0zzzzzq. Vehicle kill score = price; capture weight of cannons, cars and armoured cars
 
 Job scorecap, 2026-12-05. Not run in the game [T]. Details notes/robz-score-and-capture.md, records

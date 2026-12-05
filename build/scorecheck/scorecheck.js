@@ -24,6 +24,8 @@
 //       Owner 2026-12-05: "Veterans that do not have an mp buy equivalent to service score should be 125% of base"
 //   A0  same, no ace or vet weapon preset: score = base MP price. Owner 2026-12-05: "Also this is only for u[nits]
 //       with the ace or vet weapon presets". (jobs acescore, acescore2; notes/robz-score-and-capture.md section 2b)
+//   A3  same rules for the hero-only vehicles in the HERO_BASE table (base found by the table, not by name).
+//       Owner 2026-12-05: "Yes same rule" (job acescore3)
 //   MP price of an entity in one era list (units_41 .. units_45.set), first that applies:
 //     1 own card: the card named as the entity, sold on a v-button, holding only that entity: its cost
 //     2 single cards: cards on a v-button holding only that entity (later sequence buys seqx2 / seq2 / x2 left out
@@ -85,6 +87,19 @@ function presetOf(name) {
   return { cls: ace ? 'ace' : vet ? 'vet' : 'none', weapon: ace || vet || null, weapons,
     def: path.relative(MOD, def).split(path.sep).join('/') };
 }
+// HERO_BASE: hero-only vehicles whose base the price steps can not find (owner 2026-12-05 "Yes same rule", job
+// acescore3). Key = extra line name (lower case), value = base entity. Base price = most common over the era lists,
+// tie = the lower (scorecap convention). Why each needs the table:
+//   stug4g_vet        -> stug4g        sold by no card, so step 3 never sees it (base 44-45 = 575, 45 = 550 -> 550)
+//   m4a4_firefly_vet  -> m4a4_firefly  sold by no card (base 900)
+//   type4_75mm_elite  -> type4_75mm    base priced only by step 4 (gun with tractor), after step 3 ran (base 600)
+//   elite_resita      -> resita        prefix name elite_, step 3 strips suffixes only (base 300, card resita_seq)
+const HERO_BASE = {
+  stug4g_vet:       'stug4g',
+  m4a4_firefly_vet: 'm4a4_firefly',
+  type4_75mm_elite: 'type4_75mm',
+  elite_resita:     'resita',
+};
 const heroFactor = name => { const p = presetOf(name); return { f: p.cls === 'ace' ? ACE : p.cls === 'vet' ? VET : 1, p }; };
 
 // ---------------------------------------------------------------------------------------------------- era lists
@@ -241,7 +256,17 @@ function sourceLines(cards, price, classOf) {
         else if (!r.eras.length) { r.skip = 'read by no era list'; }
         else {
           const ps = r.eras.map(er => ({ er, p: price[er].m.get(r.name) })).filter(x => x.p);
-          if (!ps.length) r.skip = 'no MP price (hero or tractor only)';
+          const hb = HERO_BASE[r.name.toLowerCase()];
+          if (!ps.length && hb) {                                              // A3: hero base by the table
+            const bs = ERAS.map(er => price[er].m.get(hb)).filter(Boolean);
+            if (!bs.length) r.skip = 'HERO_BASE ' + hb + ' has no MP price';
+            else {
+              const { f, p } = heroFactor(r.name);
+              r.base = mostCommon(bs.map(x => x.p)); r.target = Math.round(f * r.base); r.preset = p.cls;
+              r.why = p.cls + ' preset ' + (p.weapon || '-') + ': ' + f + ' x MP price of ' + hb + ' (HERO_BASE table) ' + r.base;
+              r.spread = [...new Set(bs.map(x => x.p))].length > 1 ? ERAS.filter(er => price[er].m.get(hb)).map(er => er + '=' + price[er].m.get(hb).p).join(' ') : '';
+            }
+          } else if (!ps.length) r.skip = 'no MP price (hero or tractor only)';
           else {
             r.target = mostCommon(ps.map(x => x.p.p)); r.why = ps[0].p.how; r.spread = [...new Set(ps.map(x => x.p.p))].length > 1 ? ps.map(x => x.er + '=' + x.p.p).join(' ') : '';
             if (ps.every(x => /^hero, base /.test(x.p.how))) {

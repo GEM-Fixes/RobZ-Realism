@@ -60,7 +60,7 @@
 {"staghound_e1"  		("extra" t() sc(350) cw(0) cp(5))}	;9
 {"wasp"  				("extra" t() sc(350) cw(0) cp(5))}	;9
 
-{"Elite_Resita"  		("extra" t() sc(500) cw(2) cp(5))}
+{"Elite_Resita"  		("extra" t() sc(450) cw(2) cp(5))}	; 2026-12-05 owner: "Yes same rule" (hero vehicles with an elite weapon preset: 1.5 x the base vehicle MP price) - weapon preset 75mm_dt_elite, kill score = 1.5 x MP price of the base vehicle resita (300): was sc(500)
 {"toldi1_rocket"  		("extra" t() sc(500) cw(0) cp(10))}
 {"m149_vet"  		("extra" t() sc(1375) cw(0) cp(15))}	; 2026-12-05 owner: "The ace tanks should be 150 percent of base mp" / "Base score*", "Veterans that do not have an mp buy equivalent to service score should be 125% of base", "Also this is only for u[nits] with the ace or vet weapon presets" - veteran weapon preset 149mm_obice_vet, kill score = 1.25 x MP price of the base vehicle m149 (1100): was sc(1100) before the scorecap job, sc(1650) before this change
 {"m9053_vet"  		("extra" t() sc(1063) cw(0) cp(18))}	; 2026-12-05 owner: "The ace tanks should be 150 percent of base mp" / "Base score*", "Veterans that do not have an mp buy equivalent to service score should be 125% of base", "Also this is only for u[nits] with the ace or vet weapon presets" - veteran weapon preset 90mm_m90_53_vet, kill score = 1.25 x MP price of the base vehicle m9053 (850): was sc(850) before the scorecap job, sc(1275) before this change
@@ -96,13 +96,13 @@
 
 
 {"pz3_l"		("extra" t() sc(370) cw(0) cp(15))}	; 2026-12-05 owner: "Make sure all the score are setup based on price for vehicles" - kill score = MP price of the vehicle card (most common over era lists 42=425 43=370): was sc(290)
-{"stug4g_vet"		("extra" t() sc(700) cw(0) cp(15))}
+{"stug4g_vet"		("extra" t() sc(688) cw(0) cp(15))}	; 2026-12-05 owner: "Yes same rule" (hero vehicles with a veteran weapon preset: 1.25 x the base vehicle MP price) - weapon preset 75mm_stuk40_vet, kill score = 1.25 x MP price of the base vehicle stug4g (44-45=575 45=550: most common, tie = the lower, 550): was sc(700)
 {"stug3g_ace"		("extra" t() sc(825) cw(0) cp(15))}	; 2026-12-05 owner: "Make sure all the score are setup based on price for vehicles" - kill score = MP price of the base vehicle stug3g (hero only vehicle): was sc(950)	; 2026-12-05 owner: "The ace tanks should be 150 percent of base mp" / "Base score*", "Veterans that do not have an mp buy equivalent to service score should be 125% of base", "Also this is only for u[nits] with the ace or vet weapon presets" - ace weapon preset 75mm_stuk40_ace, kill score = 1.5 x MP price of the base vehicle stug3g (550): was sc(950) before the scorecap job, sc(825) before this change
 
 {"ho-ni_3"        	("extra" t() sc(320) cw(0) cp(10))}	;2	; 2026-12-05 owner: "Make sure all the score are setup based on price for vehicles" - kill score = MP price of the vehicle card: was sc(340)
 {"type_97_150mm"        ("extra" t() sc(590) cw(0) cp(15))}	;3
 {"chi-ha120"        	("extra" t() sc(500) cw(0) cp(15))}	;3
-{"type4_75mm_elite"     ("extra" t() sc(1000) cw(0) cp(10))}	;5
+{"type4_75mm_elite"     ("extra" t() sc(900) cw(0) cp(10))}	;5	; 2026-12-05 owner: "Yes same rule" (hero vehicles with an elite weapon preset: 1.5 x the base vehicle MP price) - weapon preset 75mm_type5_elite, kill score = 1.5 x MP price of the base vehicle type4_75mm (600): was sc(1000)
 {"type4_200mm"        	("extra" t() sc(600) cw(0) cp(15))}	;5
 {"ho-ri_1"        	("extra" t() sc(1200) cw(0) cp(35))}	;9
 {"chi-ri_2"        	("extra" t() sc(750) cw(0) cp(25))}	;9	; 2026-12-05 owner: "Make sure all the score are setup based on price for vehicles" - kill score = MP price of the base vehicle chi-ri (hero only vehicle): was sc(775)	; 2026-12-05 owner: "The ace tanks should be 150 percent of base mp" / "Base score*", "Veterans that do not have an mp buy equivalent to service score should be 125% of base", "Also this is only for u[nits] with the ace or vet weapon presets" - no ace or vet weapon preset (weapons 75mm_type5a 37mm_hori type97_mg), kill score = MP price of the base vehicle chi-ri (750): was sc(775) before the scorecap job, sc(1125) before this change
@@ -117,7 +117,7 @@
 {"m26e4"    		("extra" t() sc(2100) cw(0) cp(35))}	;6
 
 {"m4a4_firefly_tulip"   ("extra" t() sc(1125) cw(0) cp(20))}	;6	; 2026-12-05 owner: "Make sure all the score are setup based on price for vehicles" - kill score = MP price of the base vehicle m4a4_firefly (hero only vehicle): was sc(400)	; 2026-12-05 owner: "The ace tanks should be 150 percent of base mp" / "Base score*", "Veterans that do not have an mp buy equivalent to service score should be 125% of base", "Also this is only for u[nits] with the ace or vet weapon presets" - veteran weapon preset 76mm_mk4_vet, kill score = 1.25 x MP price of the base vehicle m4a4_firefly (900): was sc(400) before the scorecap job, sc(1350) before this change
-{"m4a4_firefly_vet"    	("extra" t() sc(1000) cw(0) cp(20))}	;6
+{"m4a4_firefly_vet"    	("extra" t() sc(1125) cw(0) cp(20))}	;6	; 2026-12-05 owner: "Yes same rule" (hero vehicles with a veteran weapon preset: 1.25 x the base vehicle MP price) - weapon preset 76mm_mk4_vet, kill score = 1.25 x MP price of the base vehicle m4a4_firefly (900): was sc(1000)
 
 {"gaz67"  		("extra" t() sc(240) cw(0) cp(0))}	;9
 {"203b4"  		("extra" t() sc(1200) cw(0) cp(25))}	; 2026-12-05 owner: "Make sure all the score are setup based on price for vehicles" - kill score = MP price of the vehicle card (most common over era lists 41=1200 42=1200 43=1200 44-45=1300 45=1300): was sc(1600)

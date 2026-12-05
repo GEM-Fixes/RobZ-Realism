@@ -85,6 +85,23 @@ Owner, 2026-12-05:
 |  207 | nebelwerfer41_2     | -                    | none 1   | nebelwerfer41     |      450 |  450 | rocket launcher
 |  254 | type4_200mm_elite   | t4_20cm_elite        | ace 1.5  | type4_200mm       |      600 |  900 | rocket launcher
 
+Four more (job acescore3), owner 2026-12-05 "Yes same rule" (asked about the four candidates):
+
+- Same preset rule; their base is not found by the price steps, so scorecheck takes it from its HERO_BASE table
+  (rule A3): stug4g_vet and m4a4_firefly_vet are sold by no card, type4_75mm is priced only as a gun with its
+  tractor (step 4, after the hero step), elite_resita has the elite_ prefix.
+- stug4g has two era prices (44-45 575 by the SS card, 45 550 by its own card): most common, tie = the lower, 550
+  (scorecap convention).
+- stug4g_vet and m4a4_firefly_vet are bought by no card at all, so their score shows only if a mission or script
+  spawns them.
+
+| line | entity              | weapon preset        | class    | base vehicle (MP)                   | old  | now  |
+|------|---------------------|----------------------|----------|-------------------------------------|------|------|
+|   63 | Elite_Resita        | 75mm_dt_elite        | ace 1.5  | resita 300                          |  500 |  450 |
+|   99 | stug4g_vet          | 75mm_stuk40_vet      | vet 1.25 | stug4g 44-45=575 45=550 -> 550      |  700 |  688 |
+|  105 | type4_75mm_elite    | 75mm_type5_elite     | ace 1.5  | type4_75mm 600                      | 1000 |  900 |
+|  120 | m4a4_firefly_vet    | 76mm_mk4_vet         | vet 1.25 | m4a4_firefly 900                    | 1000 | 1125 |
+
 ## 3. What changed (A)
 
 - 94 score lines: 36 card lines in the side files, 58 lines in vehicles_x.set. 1205 of 1255 lines now follow

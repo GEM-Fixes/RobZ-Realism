@@ -22,6 +22,8 @@ Details notes/robz-score-and-capture.md section 2b, BALANCE.md 0zzzzzr.
   1656, M26 veteran 1688), ordinary weapons the base price (3: T-34-85 captured 625, Chi-Ri 750,
   Nebelwerfer 450).
 - build/scorecheck/scorecheck.js --check reads the preset from the entity def (rules A0, A1, A2).
+- Owner "Yes same rule": four more hero vehicles follow it: veteran StuG IV 700 -> 688, veteran Firefly 1000 -> 1125,
+  elite Type 4 75 mm 1000 -> 900, elite Resita 500 -> 450.
 
 ## Vehicle kill score follows price; cannons, cars and armoured cars can take flags (2026-12-05, not run in game)
 
