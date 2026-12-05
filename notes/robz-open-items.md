@@ -7783,6 +7783,26 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   OPEN: (1) captureflag.set deleted, so the 17 captureflag.mi of the mod are not in the lobby either
                   [I code]; owner choice. (2) Game test: start the tutorial with the mod, game.log clean.
                   Records: E:/arsenal-tmp/wave23/miinclude2.records.md.
+            N-210 RESULT 00:24 2026-12-05 auto smoke button picture (N-206 open item 3).
+                  DONE [T]: auto_throw_smoke_mass_00..03.tga in resource/interface/scene/panel_control, 44x44
+                  32 bit TGA type 2, descriptor 8, same as throw_smoke_mass_on_self. Look: on_self picture (3 grenades,
+                  helmet with smoke) plus an amber "A" disc bottom left. Contact sheet beside the 3 sibling sets:
+                  E:/arsenal-tmp/wave23/autosmokeicon_sheet.png. Scripts: E:/arsenal-tmp/wave23/autosmokeicon/src.
+                  OPEN: game check, the button shows the picture in all 4 states.
+            N-207 RESULT 00:24 2026-12-05 axis minor guns, owner: "Adjust all the axis minors problems you found".
+                  DONE [T]: 18 gun files; 13 guns resolve to new AP tables or speeds (90/53 + vet, 75/18, 37/40, 47/40
+                  AP speed and EP block, 75 mm 41.M + vet, 40 mm 42.M, Nimrod, Fin 37 mm Bofors, 25 mm SA 35, Scotti
+                  + x4); dead blocks commented out; resolver diff: no other gun changed. Table: BALANCE.md 0zzzzq.
+                  OPEN (held for the owner): (1) Resita AP/APCR curve and speed. (2) 40 mm 41.M/42.M AP curve and
+                  speed 1010. (3) APCR rounds with no evidence: Hungarian 40 mm, Finnish 37 mm, 75 mm 41.M (vet APCR
+                  now below AP). (4) 41.M vet speed 425 vs plain 475, HE 450 vs 570. (5) Breda/Scotti new curve,
+                  20 mm Solothurn scale. (6) 75/27, 75/32, 75/34 (no roster). (7) 47/40 AP table, 47/40 HE 946.
+                  (8) 76 mm ZiS-3 BR-350A/B and BR-354P: shared with the Soviet side. 75 mm 43.M speed 770.
+                  (9) pd not changed (41.M pd 132). (10) crate/truck rows bullet75_ger (delete, duplicates),
+                  bullet75_350r_ger and bullet76_ger (no such round). (11) 45 deg range shorter after the speed cuts
+                  (47/40 AP x0.64, 75/18 x0.32, 41.M x0.40, 90/53 vet x0.75): gravity refit is an owner call.
+                  (12) Game test: AS42, Semovente 75/18, Turan II, Semovente 90/53, Nimrod, Toldi IIa fire at armour.
+                  Records: E:/arsenal-tmp/wave23/axisfix.records.md.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

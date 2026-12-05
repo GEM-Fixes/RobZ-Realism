@@ -11,6 +11,24 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Axis minor guns: AP tables and speeds from the two surveys (2026-12-05, not run in the game)
+
+Owner 2026-12-05: "Adjust all the axis minors problems you found".
+
+- 18 gun files in resource/set/stuff/gun. AP tables set from sources: 90/53 and vet, 75/18, 37/40,
+  75 mm 41.M (it had no AP table at all) and vet, Nimrod, Finnish 37 mm Bofors, 25 mm SA 35.
+- Speeds: 47/40 AP 946 -> 755, 75/18 792 -> 450, 75 mm 41.M AP 750 -> 475, 90/53 vet 1000 -> 865.
+- 47/40 EP round has its own block again (60 flat, 450 m/s); the 47/40 speed line had overwritten it.
+- One table per round: Scotti takes the Breda table, 40 mm 42.M takes the 41.M AP and APCR tables.
+- Dead blocks commented out (no round used them). Held items and the full table: BALANCE.md 0zzzzq.
+
+## Auto smoke button picture (2026-12-05, not seen in the game)
+
+- New resource/interface/scene/panel_control/auto_throw_smoke_mass_00..03.tga (normal, hover, pressed,
+  disabled), 44x44 32 bit TGA like the sibling smoke buttons. Picture: the three smoke grenades and the helmet
+  with smoke of throw_smoke_mass_on_self, plus an amber disc with a bold letter A (automatic) bottom left.
+  The auto_throw_smoke_mass button no longer shows a blank stub. No game value changed.
+
 ## Shared mission script: the base game tutorial reads it too (2026-12-05, not run in the game)
 
 Owner: "IF the maps are not patched out, so they are still playable. Then add them to the mod so we can do it".
