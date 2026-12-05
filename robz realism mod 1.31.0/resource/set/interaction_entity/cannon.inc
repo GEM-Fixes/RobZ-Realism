@@ -1529,3 +1529,40 @@
 		("robz_gw_feed_fixed")
 	}
 }
+
+; ============================================================================================================
+; 2026-12-05 owner: "186 add wear classes". Wear-only class props of the fixed guns (props robz_gun_wear_g0 .. g4 in the
+; def, next to robz_gun_fixed). They only set the wear class tag gw_size_<c> on spawn; robz_gw_feed_fixed
+; (robz_gun_wear.inc) runs that table. No crash rule and no spawn mark here: robz_gun_fixed keeps the crash rules.
+; New, was: every fixed gun on the g1 table (5 steps).
+; ============================================================================================================
+{"robz_gun_wear_g0"
+	{on spawn
+		("robz_gw_size_check")
+		{tags add "gw_size_g0"}
+	}
+}
+{"robz_gun_wear_g1"
+	{on spawn
+		("robz_gw_size_check")
+		{tags add "gw_size_g1"}
+	}
+}
+{"robz_gun_wear_g2"
+	{on spawn
+		("robz_gw_size_check")
+		{tags add "gw_size_g2"}
+	}
+}
+{"robz_gun_wear_g3"
+	{on spawn
+		("robz_gw_size_check")
+		{tags add "gw_size_g3"}
+	}
+}
+{"robz_gun_wear_g4"
+	{on spawn
+		("robz_gw_size_check")
+		{tags add "gw_size_g4"}
+	}
+}

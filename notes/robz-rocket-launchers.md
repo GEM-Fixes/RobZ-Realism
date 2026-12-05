@@ -78,6 +78,10 @@ bm13 and np_bm31: the rail volume was {able {bullet 0}} (could not be hit); now 
 44m_buzoganyveto got a launcher component {component "gun" {RepairTime 20}} [E] (they had none).
 Not covered (no own tube volume): toldi1_rocket, m4a4_tulip, m4a4_firefly_tulip, staghound_e1. Out of scope:
 Sturmtiger, Ha-To (guns, not launchers).
+Correction 2026-12-05 (job answers193), owner: "I thought we already established that it is supposed to the the
+nebel 28/32?": nebelwerfer42 wall 3 -> 5 [E]. The 28/32 cm Wurfkoerper fire from their packing crates on the
+frame, as on swg41 and the Wurfrahmen 40 (5); the 3 was set as thin tubes of a tube launcher. Still breaks on any
+hit. Its crash / wear class g1 comes from the 21 cm weight (550 kg), the def mass is 1130 kg: question in N-242.
 
 ## 4. Part 3: rockets in their filler groups
 
@@ -112,6 +116,12 @@ Lines, the midpoints between the class masses (same as the shells): size_small b
 
 Aircraft RP-3 is a script blastwave with no stuff (explosive.inc rp3_rocket_dropping): no group to set.
 Finding: nebelwerfer42 (21 cm) fires "ammo nebel" (the 28 cm round), not nebel42. Not changed; question in N-242.
+NOT A FAULT, owner 2026-12-05: "I thought we already established that it is supposed to the the nebel 28/32?".
+The unit nebelwerfer42 is the 28/32 cm Nebelwerfer 41 since 2026-11-29 (owner: "Nebelwerfer 42 is actually the
+28/32 so change it and its name and local as such."; BALANCE.md 0zg; CHANGES.md "Nebelwerfer 41 (28/32 cm) and
+Ha-To muzzle blast"): "ammo nebel" is its right round, the nebel42 switch is withdrawn. Do not raise it again.
+Checked for the 28/32 cm weapon: nebel.fg shell_maximum (28 cm Wurfkoerper Spreng, about 50 kg) fits;
+nebel.incendiary (32 cm Flamm) no group fits; item row robz_cki_s_nebel_fg and 6 rockets fit.
 
 Effects followed:
 - Karl (robz_karl.inc): the big hit keyed on the word "bomb" (set on M-13, Wgr 41 of panzerwerfer42, 20 and 30 cm,

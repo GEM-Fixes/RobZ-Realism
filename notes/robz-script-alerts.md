@@ -896,6 +896,16 @@ Checked and not alerted: a gun with no class word gets no feed at all; robz_gun_
 says so on contact. A gun with two class words wears twice; robz_gun_two_classes already says so on spawn. A blast
 with no source (script muzzle blasts, crate and vehicle explosions) wears nothing, by design [I].
 
+Added 2026-12-05 (job answers193), owner: "186 add wear classes" (BALANCE.md 0zzzzzo, N-243):
+
+| alert                          | where                                     | means                              |
+|--------------------------------|-------------------------------------------|------------------------------------|
+| robz_gw_fixed_unsized          | robz_gun_wear.inc define                  | a blast reached a robz_gun_fixed   |
+|                                | robz_gw_feed_fixed, final else (once per  | gun with no wear-only prop         |
+|                                | gun)                                      | robz_gun_wear_g0..g4: old g1 table |
+| robz_gw_two_sizes              | robz_gun_wear.inc define                  | a def carries two wear-only props; |
+|                                | robz_gw_size_check (spawn)                | the smallest class wins            |
+
 ## Blast test spawners, blastspawn (main mod, set/interaction_entity/robz_test_blast.inc, 2026-12-05)
 
 Owner 2026-12-05: "Add a bunch of blasts and fragmentation test spawners to the mod so I can test in the editor.

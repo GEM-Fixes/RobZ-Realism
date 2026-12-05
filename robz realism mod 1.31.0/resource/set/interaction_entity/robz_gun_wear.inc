@@ -38,17 +38,28 @@
 ;   g3    4     7  0.2324  0.5     0.8283  1.414   1.859   2.598   4       2 to 8 t: Pak 43, 17 pdr, sFH 18, ML-20, 88 mm flak (35)
 ;   g4    4     8  0.2324  0.5     0.8283  1.414   1.859   2.598   4       over 8 t: Long Tom, 8 inch, 21 cm Morser 18, Pak 44 (16)
 ;   fixed 2     5  0.1162  0.25    0.4141  0.7071  0.9295  1.299   2       fixed mounts: MG stands, 20 and 37 mm flak, Karl; g1 table (12)
+;   2026-12-05 owner: "186 add wear classes": each fixed def now carries a wear-only prop robz_gun_wear_g0 .. g4 (blocks at the end of
+;     cannon.inc, tag gw_size_<c> on spawn) and robz_gw_feed_fixed runs the table of that class: MG stands and the
+;     MG tower g0 (4 steps), 2 cm Flak 38 and Type 2 20 mm g1 (5), Flakvierling, 3.7 cm Flak 36 and M45 g2 (6).
+;     The class prop robz_gun_fixed stays for the crash rules. The fixed row above is now only the fallback of a
+;     fixed gun with no wear-only prop (alert robz_gw_fixed_unsized). Was: every fixed def on the g1 table.
 ;   E_k is todays one-blast kill line of the class: g0 = small_weapons and mgun_tripod 1.1 (cannon.inc),
 ;   g1 = armor_light 2.0, g2 = armor_medium 3.0, g3 and g4 = armor_heavy 4.0 (engine break of one layer,
 ;   properties/cannon_armor.ext). Band d starts at E_k: there the one-blast kill of today usually comes first.
 ;
 ; TAGS (entity tags only, no flag names): gw_1 .. gw_8 step; gw_go scratch of one layer; gw_unspawned_said (alert said once).
+; 2026-12-05 owner: "186 add wear classes": tags gw_size_g0 .. gw_size_g4 (wear class of a fixed gun), gw_size_any (scratch), gw_size_said (alert said once).
 ;
 ; ALERTS
 ;   robz_gw_ko_dead      a pool reached its knock-out step on a gun already dead: no second death.
 ;   robz_gw_ko_failed    the knock-out called explosion but 1 s later the gun is neither exploded nor destroyed.
 ;   robz_gw_unspawned    a blast reached a class feed but the gun has no robz_gun_classed tag: its class block
 ;                        spawn did not run (the pool still runs). Unclassed guns: robz_gun_unclassed (robz_crash.inc).
+;   2026-12-05 owner: "186 add wear classes":
+;   robz_gw_fixed_unsized a blast reached a fixed gun with no wear-only prop robz_gun_wear_g0 .. g4: the g1 table
+;                        (old fixed table) is used, add the prop to its def. Said once per gun.
+;   robz_gw_two_sizes    a def carries two wear-only props robz_gun_wear_*: the first spawned tag wins in the
+;                        dispatch (smallest class first), fix the def.
 ; ============================================================================================================
 
 
@@ -368,8 +379,8 @@
 		else {tags add "gw_1"}
 	}
 )
-; robz_gw_feed_fixed: called by cannon.inc block robz_gun_fixed on blast_hit
-(define "robz_gw_feed_fixed"
+; robz_gw_feed_fixed_g1: fallback of robz_gw_feed_fixed for a fixed gun with no wear class tag (g1 numbers). 2026-12-05 owner: "186 add wear classes": was robz_gw_feed_fixed, called by cannon.inc block robz_gun_fixed
+(define "robz_gw_feed_fixed_g1"	; 2026-12-05 owner: "186 add wear classes": renamed, was (define "robz_gw_feed_fixed"
 	("robz_gw_gate")
 	{if tagged "gw_go"
 		{if min_energy 2 ("robz_gw_up_fixed")("robz_gw_up_fixed")("robz_gw_up_fixed")	; d: three steps
@@ -382,5 +393,39 @@
 		}
 	}
 	{tags remove "gw_go"}
+)
+
+; robz_gw_feed_fixed: called by cannon.inc block robz_gun_fixed on blast_hit. 2026-12-05 owner: "186 add wear classes": new dispatcher,
+;   runs the table of the wear class tag set by the wear-only prop of the def (robz_gun_wear_g0 .. g4, cannon.inc);
+;   no tag = the old fixed table (g1 numbers) and alert robz_gw_fixed_unsized once. Was: the g1 table for all.
+(define "robz_gw_feed_fixed"
+	{if tagged "gw_size_g0" ("robz_gw_feed_g0")
+	else tagged "gw_size_g1" ("robz_gw_feed_g1")
+	else tagged "gw_size_g2" ("robz_gw_feed_g2")
+	else tagged "gw_size_g3" ("robz_gw_feed_g3")
+	else tagged "gw_size_g4" ("robz_gw_feed_g4")
+	else
+		{if not tagged "gw_size_said"
+			{tags add "gw_size_said"}
+			{con "ROBZ-ALERT robz_gw_fixed_unsized: a blast reached a fixed gun with no wear-only prop robz_gun_wear_g0 to g4, the old fixed table (g1 numbers) is used, add the prop to its def, in robz_gun_wear.inc robz_gw_feed_fixed"}
+		}
+		("robz_gw_feed_fixed_g1")
+	}
+)
+
+; robz_gw_size_check: run by the wear-only blocks robz_gun_wear_g0 .. g4 (cannon.inc) on spawn, before their own
+;   tag goes on. 2026-12-05 owner: "186 add wear classes": new. Alert robz_gw_two_sizes when a wear class tag is already there.
+(define "robz_gw_size_check"
+	{tags remove "gw_size_any"}
+	{if tagged "gw_size_g0" {tags add "gw_size_any"}
+	else tagged "gw_size_g1" {tags add "gw_size_any"}
+	else tagged "gw_size_g2" {tags add "gw_size_any"}
+	else tagged "gw_size_g3" {tags add "gw_size_any"}
+	else tagged "gw_size_g4" {tags add "gw_size_any"}
+	}
+	{if tagged "gw_size_any"
+		{con "ROBZ-ALERT robz_gw_two_sizes: a gun def carries two wear-only props robz_gun_wear_g0 to g4, the smallest class wins in the dispatch, fix the def, in robz_gun_wear.inc robz_gw_size_check"}
+	}
+	{tags remove "gw_size_any"}
 )
 

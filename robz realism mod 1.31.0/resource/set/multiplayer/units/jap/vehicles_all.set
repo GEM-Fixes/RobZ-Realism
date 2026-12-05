@@ -42,7 +42,7 @@
 ;   Button support 2    artillery guns
 
 ("unit_vehicle_supporters" side(jap) name(type97mortar) breed(vehicle_supporter) crew(2) charge(10) tags(all cannon mortar 42 43 44 45) group(c3) button(v22) score(390) weight(2) points(10) level(1) cost(390) fore(-2.0))	;30sec
-("unit_vehicle_supporters" side(jap) name(isuzutx40_mort) breed(vehicle_supporter) crew(3) charge(10) tags(all 42 43 44 45 mortar) group(b2) button(v22) score(470) weight(0) points(10) level(1) cost(470) fore(-31.0))	;320sec
+("unit_vehicle_supporters" side(jap) name(isuzutx40_mort) breed(vehicle_supporter) crew(3) charge(10) tags(all 42 43 44 45 mortar) group(b2) button(v22) score(470) weight(0) points(13) level(1) cost(470) fore(-31.0))	;320sec	; 2026-12-05 owner: "189 only increase the cp by 25 percent" - points (CP) x 1.25 rounded to nearest whole, halves up; cost (MP) unchanged: was points(10)
 ("unit_vehicle_supporters" side(jap) name(type_97_150mm) breed(vehicle_supporter) crew(2) charge(60) tags(all cannon mortar 42 43 44 45) group(c4) button(v22) score(590) weight(2) points(15) level(1) cost(590) fore(-9.0))	;600sec
 
 ("unit_vehicle_supporters" side(jap) name(type4_200mm) breed(vehicle_supporter) crew(2) charge(60) tags(all cannon mortar artillery heavycan 43 44 45) group(c14) button(v22) score(600) weight(0) points(20) level(1) cost(600) fore(-9.0))	;600sec
@@ -56,7 +56,7 @@
 ("unit_howitzer_tractor" side(jap) name(type_89_towed) vehicle1(ss-ki) vehicle2(type_89) breed1(vehicle_supporter) breed2(vehicle_supporter) charge(60) tags(all artillery heavyart 42 43 44 45) group(c10) button(v22) level(1) cost(880) fore(-19.0))		;1200sec
 ("unit_tank" side(jap) name(ho-ni2) breed1(tankman) breed2(tankman2) crew1(2) crew2(1) charge(60) tags(all artillery 43 44 45) group(11) button(v22) score(780) weight(0) points(25) level(1) cost(975) fore(-14.0))	;900sec	; 2026-12-05 owner: "Increase self propelled artillery guns mp and CP cost by 25 percent." - cost and points (CP) x 1.25 rounded to nearest whole: was cost(780) points(20)
 ("unit_tank" side(jap) name(ho-ro) breed1(tankman) breed2(tankman2) crew1(2) crew2(1) charge(60) tags(all artillery heavyart 43 44 45) group(12) button(v22) score(960) weight(0) points(31) level(1) cost(1200) fore(-14.0))	;1200sec	; 2026-12-05 owner: "Increase self propelled artillery guns mp and CP cost by 25 percent." - cost and points (CP) x 1.25 rounded to nearest whole: was cost(960) points(25)
-("unit_vehicle_supporters" side(jap) name(ha-to) breed(vehicle_supporter) crew(5) charge(600) tags(all artillery heavyart 43 44 45) group(13) button(v22) score(1100) weight(0) points(25) level(1) cost(1100) fore(-1.0))		;1200sec
+("unit_vehicle_supporters" side(jap) name(ha-to) breed(vehicle_supporter) crew(5) charge(600) tags(all artillery heavyart 43 44 45) group(13) button(v22) score(1100) weight(0) points(31) level(1) cost(1100) fore(-1.0))		;1200sec	; 2026-12-05 owner: "189 only increase the cp by 25 percent" - points (CP) x 1.25 rounded to nearest whole, halves up; cost (MP) unchanged: was points(25)
 
 ;   Button 3
 

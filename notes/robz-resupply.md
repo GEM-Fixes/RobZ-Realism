@@ -350,3 +350,5 @@ percent." File: resource/properties/resupply_generic.inc. [T]: not run in game.
 Those are the only two rows of the round (the US infantry lists do not hold the heavy round).
 Game check [T]: an 81 mm mortar team at truck_ammo_us_art refills heavy HE and the zone limit drops by 3 per
 round (was 2).
+Closed 2026-12-05 (job answers193), owner: "188 sure": the heavy HE stays at 3 per round (+50 %, same as the
+light HE). N-237.

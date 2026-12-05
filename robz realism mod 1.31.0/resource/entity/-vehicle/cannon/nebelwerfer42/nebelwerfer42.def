@@ -9,7 +9,8 @@
 
 	("armor_light")
 	; 2026-12-05 owner: "Rocket tube thicknesses should be adjusted and be easy to break. If hit by high energy very close its ammo should cook off if loaded" (job gunrocket): six thin rolled steel tubes, about 3 mm [E] (no measured wall found; the 6 was the GoH launcher figure taken raw); easy to break; was 6
-	{armor {setting "gun" {thickness 3}}}	; 2026-12-03 armour split ("Then keep working on the armor updates"; 85.1 "use actual"): gun 6 [G] 210mm_nebelwerfer42.def:14 tubes (300mm same), was 7
+	; 2026-12-05 owner: "I thought we already established that it is supposed to the the nebel 28/32?" (job answers193): this unit is the 28/32 cm Nebelwerfer 41 (owner 2026-11-29, BALANCE 0zg), whose Wurfkoerper fire from their packing crates on the frame, not from rolled steel tubes: wall 5 [E] as the same weapon on swg41 and the Wurfrahmen 40 (job gunrocket); still easy to break (any tube hit breaks it). Was 3 (set as thin tubes of a tube launcher)
+	{armor {setting "gun" {thickness 5}}}	; 2026-12-03 armour split ("Then keep working on the armor updates"; 85.1 "use actual"): gun 6 [G] 210mm_nebelwerfer42.def:14 tubes (300mm same), was 7
 	{armor {setting "wheel" {thickness 0.5}}}	; 2026-12-03 armour split ("Then keep working on the armor updates"; 85.1 "use actual"): wheel 0.5 [G] 210mm_nebelwerfer42.def:11-12 pneumatic wheel, was 10
 
 	; --- Godny hitbox armor (ported from GodnyMod: nebelwerfer42.def) ---

@@ -8380,6 +8380,34 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   pick yes. (2) finding: nebelwerfer42 (21 cm) fires the 28 cm round "ammo nebel"; switch to nebel42? my
                   pick yes, a later job. Notes: robz-rocket-launchers.md section 4, BALANCE 0zzzzzm, robz-karl.md
                   correction line.
+            N-237 ANSWERED 05:06 2026-12-05 OPEN (3), owner: "188 sure". The US 81 mm heavy HE supply value
+                  stays 3 (truck_ammo_us_art, box_ammo_us_art). Closed, nothing changed. robz-resupply.md.
+            N-237 ANSWERED 05:06 2026-12-05 OPEN (8), owner: "189 only increase the cp by 25 percent". Built,
+                  see N-243 (CP only, MP unchanged).
+            N-238 ANSWERED 05:06 2026-12-05 owner: "191 quiet". A 150 mm and larger direct hit (shell_maximum
+                  big hit) on the Karl stays the quiet death: no explosion. Closed, nothing changed. robz-karl.md.
+            N-241 / N-242 ANSWERED 05:06 2026-12-05 finding "nebelwerfer42 (21 cm) fires the 28 cm round": NOT A
+                  FAULT, owner 2026-12-05: "I thought we already established that it is supposed to the the
+                  nebel 28/32?". Settled 2026-11-29 (owner "Nebelwerfer 42 is actually the 28/32 so change it and
+                  its name and local as such.", BALANCE 0zg, CHANGES "Nebelwerfer 41 (28/32 cm) and Ha-To muzzle
+                  blast"). Do not raise it again. Checked: rocket nebel.fg shell_maximum (about 50 kg filler) and
+                  nebel.incendiary no group fit the 28/32 cm rounds; item row robz_cki_s_nebel_fg, 6 rockets fit.
+                  Wall corrected 3 -> 5 [E] (crates on a frame, as swg41 and Wurfrahmen 40; 3 was set as thin
+                  tubes). OPEN: (1) OWNER: its crash and wear class is g1 from the 21 cm weight 550 kg, the def
+                  mass is 1130 kg (28/32 cm): move it to g2? my pick yes.
+            N-243 RESULT 05:06 2026-12-05 fixed gun wear classes and CP x 1.25 (job answers193), owner: "186
+                  add wear classes", "189 only increase the cp by 25 percent". DONE [T]: (A) 11 fixed defs got a
+                  wear-only prop robz_gun_wear_g0 .. g4 (tag gw_size_<c> on spawn, blocks at the end of
+                  cannon.inc); robz_gw_feed_fixed dispatches to that table, no prop = old g1 table + alert
+                  robz_gw_fixed_unsized; robz_gun_fixed kept for crash. MG stands and tower g0 (5 -> 4 steps),
+                  2 cm Flak 38 fix and Type 2 g1 (5), Flakvierling, 3.7 cm Flak 36, M45 fixed g2 (5 -> 6). Karl
+                  untouched. ialint 26 findings, none in the new lines. (B) 35 card lines points() x 1.25 (10 ->
+                  13, 15 -> 19, 20 -> 25, 25 -> 31), MP unchanged; vehicles_x.set zgkw303f 15 -> 19, karlthor
+                  25 -> 31 (Karl hero, hero points kept). pricecheck --check OK. OPEN: (1) game: buy panel
+                  Soviet 1943 bm13 850 MP 25 CP, Guards bm13 25 CP; US 1944 Calliope 900 / 25. (2) game: an MG 42
+                  fixed stand dies at the 4th wear step (81 mm at 6 m, about 4 bombs), an M45 fixed takes 6.
+                  (3) game.log: no robz_gw_fixed_unsized, no robz_gw_two_sizes. Notes: BALANCE 0zzzzzo,
+                  robz-script-alerts.md, robz-price-rule.md. Records: E:/arsenal-tmp/wave23/answers193.records.md.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

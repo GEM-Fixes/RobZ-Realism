@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzo. Fixed guns: wear class by real weight; Artillery tab rocket and mortar cards CP x 1.25 (2026-12-05)
 0zzzzzn. Guns: permanent loss only after a much larger hit (2026-12-05)
 0zzzzzm. Rockets counted in their filler groups (2026-12-05)
 0zzzzzl. Rocket launchers: thin tubes, easy to break, loaded rockets cook off (2026-12-05)
@@ -153,6 +154,60 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzo. Fixed guns: wear class by real weight; Artillery tab rocket and mortar cards CP x 1.25
+
+Job answers193, 2026-12-05. Not run in the game [T]. Records: E:/arsenal-tmp/wave23/answers193.records.md.
+
+### Wear classes of the fixed guns (owner: "186 add wear classes")
+
+The class prop robz_gun_fixed stays on every fixed def for the crash rules (emplaced, not pushed). A second,
+wear-only prop robz_gun_wear_g0 .. g4 (blocks at the end of cannon.inc) sets the tag gw_size_<c> on spawn, and
+robz_gw_feed_fixed (robz_gun_wear.inc) now runs the table of that class. Class by real weight as the towed guns
+(g0 under 150 kg, g1 150-600 kg, g2 0.6-2 t). A fixed gun with no wear-only prop keeps the old g1 table and
+says robz_gw_fixed_unsized once. The Karl is out of the gun pool (robz_karl.inc) and is not touched.
+
+| def (entity/-vehicle/cannon)               | real weight | old table  | new table  | steps to knock-out |
+|--------------------------------------------|-------------|------------|------------|--------------------|
+| browning_stan/browning_stan_fix            | 50 kg [E]   | g1 (fixed) | g0         | 5 -> 4             |
+| browning_stan/vickers_stan_fix             | 50 kg [E]   | g1 (fixed) | g0         | 5 -> 4             |
+| degtyarev_stan/degtyarev_stan_fix          | 50 kg [E]   | g1 (fixed) | g0         | 5 -> 4             |
+| mg34_tower/mg34_tower                      | 50 kg [E]   | g1 (fixed) | g0         | 5 -> 4             |
+| mg42_stan/mg42_stan_fix                    | 50 kg [E]   | g1 (fixed) | g0         | 5 -> 4             |
+| mg42_stan/type1hmg_stan_fix                | 50 kg [E]   | g1 (fixed) | g0         | 5 -> 4             |
+| 2cm_flak38/2cm_flak38_fix                  | 405 kg [H]  | g1 (fixed) | g1         | 5 (same)           |
+| type2_20mm_stand/type2_20mm_stand          | 550 kg [H]  | g1 (fixed) | g1         | 5 (same)           |
+| maxson/maxson_fix                          | 1087 kg [H] | g1 (fixed) | g2         | 5 -> 6             |
+| 2cm_flakvierling38/2cm_flakvierling38_fix  | 1509 kg [H] | g1 (fixed) | g2         | 5 -> 6             |
+| 37mm_flak_36/37mm_flak_36_fix              | 1550 kg [H] | g1 (fixed) | g2         | 5 -> 6             |
+
+Band lines follow the class (g0 kill line E 1.1, g1 2.0, g2 3.0; robz_gun_wear.inc table). The one-blast kill
+lines of the defs (armour props) are unchanged. New alerts: robz_gw_fixed_unsized, robz_gw_two_sizes.
+
+### CP x 1.25 of the Artillery tab rockets and mortars (owner: "189 only increase the cp by 25 percent")
+
+Cards in the Artillery tab (button v22) with range past 250 that the self-propelled artillery job (0zzzzzi) left
+out. Only points() (CP) x 1.25, nearest whole, halves up; cost (MP) unchanged. Info, Guards and SS cards take
+the CP of their base card; hero cards keep their hero point cost.
+
+| card               | files (units/)                                   | MP (kept)     | CP old -> new  |
+|--------------------|--------------------------------------------------|---------------|----------------|
+| gun_carrier_3_inch | eng/vehicles_40, 41, 42, 43-44, 45               | 390 / 490     | 10 -> 13       |
+| np_sdkfz250_7      | ger/vehicles_40 .. 45 (SS card from base)        | 370 / 430     | 10 -> 13       |
+| karlthor           | ger/vehicles_41, 42, 43, 45                      | 1600          | 20 -> 25       |
+| sdkfz4             | ger/vehicles_44, 45 (SS card from base)          | 650           | 20 -> 25       |
+| isuzutx40_mort     | jap/vehicles_all                                 | 470           | 10 -> 13       |
+| ha-to              | jap/vehicles_all                                 | 1100          | 25 -> 31       |
+| bm_8_24, bm8-48    | rus/vehicles_41, 42, 43, 44-45 (Guards from base)| 500, 650      | 10 -> 13       |
+| bm13               | rus/vehicles_41, 42, 43, 44-45 (Guards from base)| 850 / 900     | 20 -> 25       |
+| np_bm31            | rus/vehicles_44-45 (Guards from base)            | 1450          | 20 -> 25       |
+| m4halftrack        | usa/vehicles_42; usa/vehicles_43-45              | 435; 535      | 10 -> 13; 15 -> 19 |
+| m4a3c (Calliope)   | usa/vehicles_43-45                               | 900           | 20 -> 25       |
+| zgkw303f (SS card) | vehicles_x.set extra                             | -             | 15 -> 19       |
+| Karl hero (axm)    | vehicles_x.set extra karlthor                    | 12 hero pts   | 25 -> 31       |
+
+Rounding: 10 -> 13 is +30 %, 15 -> 19 +26.7 %, 25 -> 31 +24 %, 20 -> 25 exact. Through content [I]: Stalin
+organ hero (bm13) and BM-31 hero (np_bm31) CP rise with the base card. pricecheck --check OK (infantry only).
 
 ## 0zzzzzn. Guns: permanent loss only after a much larger hit
 

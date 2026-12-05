@@ -70,6 +70,9 @@ Big hit [E]: on any volume but the two tracks, a direct hit (bullet_hit) by a ro
 and up, big rockets, Goliath, the 600 mm Karl rounds) or bomb, or a blast tagged bomb over energy 10. On a live
 Karl: notify_break at once (the big hit shooter gets the kill), crew out at 0, 2, 4 s, the quiet death and stock
 body destroy at 5 s. On a Karl already dead: report only (it is already a destroyed body).
+Closed 2026-12-05 (job answers193), owner: "191 quiet": a 150 mm and larger direct hit (big hit, shell_maximum)
+stays the quiet death, no explosion. N-238. Note [I]: robz_karl_wreck still lets a later explosion request pass
+(for example an ammunition fire roll that starts after the big hit); the big hit itself never calls one.
 
 A blast that wears the 15 mm body plate through (break_armor / break_armor_again, name blast, volume body) no
 longer calls mp_destroy; each of the five open seats rolls 0.5 to die, as the stock row.

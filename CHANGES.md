@@ -11,6 +11,21 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Fixed guns wear by size; rocket and mortar cards CP x 1.25; Nebelwerfer wall (2026-12-05, not run in game)
+
+Owner 2026-12-05: "186 add wear classes", "189 only increase the cp by 25 percent", "188 sure", "191 quiet",
+and on the Nebelwerfer: "I thought we already established that it is supposed to the the nebel 28/32?".
+- Fixed guns: a wear-only prop robz_gun_wear_g0 .. g4 on the 11 fixed defs picks the wear table by real weight
+  (MG stands and tower g0, 4 steps; 2 cm Flak 38 and Type 2 g1, 5; Flakvierling, 3.7 cm Flak 36, M45 g2, 6).
+  robz_gun_fixed stays for the crash rules. robz_gun_wear.inc dispatcher, 5 blocks in cannon.inc, 2 alerts.
+- CP x 1.25 (MP unchanged) on 35 card lines and 2 vehicles_x extras: Katyusha family, BM-31, 3 inch carrier,
+  Sd.Kfz 250/7, Karl, Panzerwerfer, Isuzu mortar truck, Ha-To, M4 halftrack, Calliope, zgkw303f (SS).
+- Nebelwerfer 42 unit (the 28/32 cm Nebelwerfer 41) launcher wall 3 -> 5, as the same weapon on swg41 and the
+  Wurfrahmen 40; the "fires the 28 cm round" finding is not a fault.
+- Closed: US 81 mm heavy HE supply value stays 3; a big hit on the Karl stays the quiet death.
+- Notes: BALANCE.md 0zzzzzo, N-243, robz-price-rule.md, robz-resupply.md, robz-karl.md,
+  robz-rocket-launchers.md, robz-script-alerts.md.
+
 ## Rockets counted in their filler groups (2026-12-05, not run in game)
 
 Owner 2026-12-05: "rockets should be counted in their correct filler groups".

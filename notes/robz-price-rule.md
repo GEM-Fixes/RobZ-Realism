@@ -119,6 +119,10 @@ would do nothing. The rule, repeatable for any new card of the class:
   on their cost (hero points, nearest whole) and on CP.
 - Rocket launchers, mortar carriers and other cards in the tab with range past 250 were not raised (owner
   question in N-237).
+- Answered 2026-12-05 (job answers193), owner: "189 only increase the cp by 25 percent": those cards (Katyusha
+  family, BM-31, 3 inch carrier, Sd.Kfz 250/7, Karl, Panzerwerfer, Isuzu mortar truck, Ha-To, M4 halftrack,
+  Calliope, zgkw303f) got points() x 1.25 only, cost unchanged; vehicles_x.set zgkw303f cp 15 -> 19 and
+  karlthor cp 25 -> 31 (Karl hero card, hero points kept). Table: BALANCE.md 0zzzzzo.
 - Card CP = the sum of its content (mp_unit.cpp 215-247 [V code]): a unit_tank card adds its own points() and
   its crew (tankman cp 0). A *_info_sided / *_sided card (ger_ss wespe_ss, hummel_ss, rus_guard su122_guard)
   has no points of its own: it takes the CP of the base card of the same vehicle, so only its cost was changed.

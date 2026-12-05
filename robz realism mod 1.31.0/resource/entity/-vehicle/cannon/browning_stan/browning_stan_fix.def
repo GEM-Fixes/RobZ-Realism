@@ -8,6 +8,7 @@
 	{armor {setting "body" {thickness 3} {threshold {pierce {calibre 12}}} {durability {pierce {value 9}}}}}
 	{props "vision_cannon_minimum" "cannon_small"}
 	{props "robz_gun_fixed"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class fixed (emplaced or fixed stand): Browning MG on a fixed stand, 50 kg [E], rules in robz_crash.inc
+	{props "robz_gun_wear_g0"}	; 2026-12-05 owner: "186 add wear classes": wear class g0 of the gun blast wear pool (robz_gun_wear.inc, 4 steps to the knock-out), by real weight like the towed classes: Browning MG on a fixed stand, 50 kg [E]. robz_gun_fixed above stays for the crash rules (emplaced, not pushed). Was: none, the fixed class used the g1 table (5 steps)
 	{collider "cannon_small"}
 
 	{Weaponry
