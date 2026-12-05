@@ -236,6 +236,8 @@
 {"usa_bazookerassist" "<c(c3baae)>Bazooka Support Infantry"}
 ; [new] first in card "paramarines(usa)" usa/squad1 cost 278 | units/usa/squads_43-45.set:34
 {"usa_paramarine_boys" "<c(c3baae)>Paramarine AT Infantry"}
+; [new] 2026-12-04 owner: "Paramarines 20 in all years name a normal non specialist rifle man as an assistant." atrload | first in card "paramarines(usa)" | units/usa/squads_43-45.set | pattern of usa_paramarine3_asst
+{"usa_paramarine_boys_asst" "<c(c3baae)>Paramarine AT Rifle Asst."}
 ; [new] first in card "riflemans(usa)" usa/squad1 cost 171 | units/usa/squads_43-45.set:8 | in 2 cards
 {"usa_rifle_at" "<c(c3baae)>Rifleman {AT}"}
 ; [new] first in card "stormtroopers(usa)" usa/squad1 cost 269 | units/usa/squads_43-45.set:39 | in 3 cards

@@ -11,6 +11,21 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Anti-tank rifle loads: SAS and Paramarines, named assistants (wave 23, 2026-12-04, not run in the game)
+
+- Owner: "give sas 20,20 in all years name a normal non specialist rifle man as an assistant."
+  Owner: "Paramarines 20 in all years name a normal non specialist rifle man as an assistant."
+- Read as: the Boys rifle gunner carries 20 rounds; one ordinary rifleman of the squad keeps his rifle and kit and
+  becomes the named assistant (SAS: also 20 rounds; Paramarines: no rounds). No man added, card cost unchanged.
+- SAS stormtroopers and stormtroopers_drop (eng, 1943-45): eng_sas_at_rifle 15 -> 20; one of the 2 eng_sas_rifle1
+  is now eng_sas_at_rifle_assist "SAS Commando AT Rifle Asst." with 20 rounds.
+- Paramarines (usa, 43-45 list): usa_paramarine_boys 15 -> 20; one of the 3 usa_paramarineb is now
+  usa_paramarine_boys_asst "Paramarine AT Rifle Asst." without rounds. Left: paramarines_drop and the 1942
+  paramarine cards (no anti-tank rifle man in them).
+- Files: set/breed/mp/eng/eng_sas_at_rifle.set, eng_sas_at_rifle_assist.set (new), usa/usa_paramarine_boys.set,
+  usa_paramarine_boys_asst.set (new), set/multiplayer/units/eng/squads_42-45.set, usa/squads_43-45.set,
+  soldiers.set, localization desc/mod/human/eng.inc and usa.inc. BALANCE 0zzzz; open: N-185.
+
 ## MP buy prices: single buy multiplier, Ost front elite discount (wave 23, 2026-12-04, not run in the game)
 
 - Owner: "Some single buys do not have their price modifier in mp." Six single cards cost the bare soldier MP; they now carry the

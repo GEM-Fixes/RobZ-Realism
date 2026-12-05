@@ -286,6 +286,8 @@
 {"eng_sas_at_rifle" "<c(c3baae)>SAS Commando"}
 ; [new] first in card "stormtroopers(eng)" eng/squad1 cost 302 | units/eng/squads_42-45.set:27 | in 2 cards
 {"eng_sas_rifle1" "<c(c3baae)>SAS Commando"}
+; [new] 2026-12-04 owner: "give sas 20,20 in all years name a normal non specialist rifle man as an assistant." atrload | first in card "stormtroopers(eng)" | units/eng/squads_42-45.set | pattern of eng_sas_bren2_assist
+{"eng_sas_at_rifle_assist" "<c(c3baae)>SAS Commando AT Rifle Asst."}
 ; [new] first in card "stormtrooper5(eng)" eng/squad2 cost 143 | units/eng/squads_42-45.set:63
 {"eng_sas_piat" "<c(c3baae)>SAS Commando"}
 ; [new] first in card "stormtrooper5(eng)" eng/squad2 cost 143 | units/eng/squads_42-45.set:63

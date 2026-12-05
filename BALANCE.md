@@ -15,6 +15,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 
 ## Topics (newest first)
 
+0zzzz. Anti-tank rifle loads: SAS 20 + 20, Paramarines 20, named rifleman assistants (2026-12-04)
 0zzzy. MP buy prices: single buy multiplier on six singles, ger2 (Ost front) elite discount (2026-12-04)
 0zzzx. Ricochet tables: bounce chance by real angles, less energy after a bounce (2026-12-04)
 0zzzv. Review fixes: knock-outs end in a wreck, blast gate for cars, real filler of rockets, diesel engines (2026-12-04)
@@ -110,6 +111,27 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzz. Anti-tank rifle loads: SAS 20 + 20, Paramarines 20, named rifleman assistants
+
+Owner 2026-12-04: "give sas 20,20 in all years name a normal non specialist rifle man as an assistant."
+Owner 2026-12-04: "Paramarines 20 in all years name a normal non specialist rifle man as an assistant."
+Read as: gunner 20 rounds; one ordinary rifleman (not NCO, gunner, assistant of another weapon) keeps his rifle
+and kit and is named the anti-tank rifle assistant; SAS assistant also carries 20, the Paramarine one none.
+Squad size and card cost do not change. Nothing in this topic has run in the game [T].
+Records: E:\arsenal-tmp\wave23\atrload\ (survey.md, atrload.records.md). Open: N-185. Undo: ...\atrload\orig\.
+
+| card (set/multiplayer/units/)              | gunner              | was | now | assistant (new breed)        | rounds |
+|--------------------------------------------|---------------------|-----|-----|------------------------------|--------|
+| stormtroopers(eng), eng/squads_42-45.set   | eng_sas_at_rifle    | 15  | 20  | eng_sas_at_rifle_assist      | 20     |
+| stormtroopers_drop(eng), same file         | eng_sas_at_rifle    | 15  | 20  | eng_sas_at_rifle_assist      | 20     |
+| paramarines(usa), usa/squads_43-45.set     | usa_paramarine_boys | 15  | 20  | usa_paramarine_boys_asst     | 0      |
+
+Assistants are copies of eng_sas_rifle1 (EM3 rifle) and usa_paramarineb (M1 Garand), each card has one of those
+riflemen less. Names follow the group: "SAS Commando AT Rifle Asst.", "Paramarine AT Rifle Asst." (English only).
+Registered in soldiers.set at the level of the rifleman they copy.
+Not changed: paramarines_drop(usa) 43-45 and both 1942 paramarine cards (usa/squads_42.set) have no anti-tank
+rifle man; SAS PIAT and Bren cards have none either.
 
 ## 0zzzy. MP buy prices: single buy multiplier on six singles, ger2 (Ost front) elite discount
 

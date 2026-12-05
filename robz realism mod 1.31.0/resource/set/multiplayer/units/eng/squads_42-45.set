@@ -34,14 +34,16 @@
 ;{price {rule squad} {members 262.22} {cost 262}}
 ("squad_6" side(eng) name(paratroopers) member1(eng_paratrooper_cpl_smg:1) member2(eng_paratrooper_sic:1) member3(eng_paratrooper_bren:3) member4(eng_paratrooper_carbine:2) member5(eng_paratrooper_smg:2) member6(eng_paratrooper_lightmortar:1) charge(60) tags(all inf_only 40 41 42 43 44 45) group(squad_5) button(squad1) level(1) cost(237) fore(1.0))
 
+; 2026-12-04 owner: "give sas 20,20 in all years name a normal non specialist rifle man as an assistant." atrload: one eng_sas_rifle1 of 2 swapped for eng_sas_at_rifle_assist (20 rounds); was member7(eng_sas_rifle1:2); men and cost unchanged
 ;{price {rule squad} {members 270.3} {cost 270}}
-("squad_7" side(eng) name(stormtroopers) member1(eng_sas_cpl:1) member2(eng_sas_2ic:1) member3(eng_sas_bran_assist:1) member4(eng_sas_at_rifle:1) member5(eng_sas_bren2:2) member6(eng_sas_bren2_assist:2) member7(eng_sas_rifle1:2) charge(60) tags(all inf_only 43 44 45) group(squad_5) button(squad1) level(1) cost(302) fore(1.0))
+("squad_7" side(eng) name(stormtroopers) member1(eng_sas_cpl:1) member2(eng_sas_2ic:1) member3(eng_sas_bran_assist:1) member4(eng_sas_at_rifle:1) member5(eng_sas_bren2:2) member6(eng_sas_bren2_assist:2) member7(eng_sas_rifle1:1) member8(eng_sas_at_rifle_assist:1) charge(60) tags(all inf_only 43 44 45) group(squad_5) button(squad1) level(1) cost(302) fore(1.0))
 
 ;{price {rule squad} {add "para"} {members 262.22} {cost 312}}
 ("squad_6_vehicle" side(eng) name(paratroopers_drop) vehicle1(airborne_spawner) member1(eng_paratrooper_cpl_smg:1) member2(eng_paratrooper_sic:1) member3(eng_paratrooper_bren:3) member4(eng_paratrooper_carbine:2) member5(eng_paratrooper_smg:2) member6(eng_paratrooper_lightmortar:1) charge(900) tags(all inf_only 40 41 42 43 44 45) group(squad_5) button(squad1) level(1) cost(237) fore(0.5))
 
+; 2026-12-04 owner: "give sas 20,20 in all years name a normal non specialist rifle man as an assistant." atrload: one eng_sas_rifle1 of 2 swapped for eng_sas_at_rifle_assist (20 rounds); was member7(eng_sas_rifle1:2); men and cost unchanged
 ;{price {rule squad} {add "para"} {members 270.3} {cost 320}}
-("squad_7_vehicle" side(eng) name(stormtroopers_drop) vehicle1(airborne_spawner) member1(eng_sas_cpl:1) member2(eng_sas_2ic:1) member3(eng_sas_bran_assist:1) member4(eng_sas_at_rifle:1) member5(eng_sas_bren2:2) member6(eng_sas_bren2_assist:2) member7(eng_sas_rifle1:2) charge(900) tags(all inf_only 43 44 45) group(squad_5) button(squad1) level(1) cost(302) fore(0.5))
+("squad_7_vehicle" side(eng) name(stormtroopers_drop) vehicle1(airborne_spawner) member1(eng_sas_cpl:1) member2(eng_sas_2ic:1) member3(eng_sas_bran_assist:1) member4(eng_sas_at_rifle:1) member5(eng_sas_bren2:2) member6(eng_sas_bren2_assist:2) member7(eng_sas_rifle1:1) member8(eng_sas_at_rifle_assist:1) charge(900) tags(all inf_only 43 44 45) group(squad_5) button(squad1) level(1) cost(302) fore(0.5))
 
 ;------------------------------AP and AT miners, sappers || vet 2-----------------------------------------------
 

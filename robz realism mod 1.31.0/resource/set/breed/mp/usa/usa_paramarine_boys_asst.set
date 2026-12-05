@@ -1,0 +1,24 @@
+; 2026-12-04 owner: "Paramarines 20 in all years name a normal non specialist rifle man as an assistant."
+; atrload: new breed, copy of usa_paramarineb (ordinary Paramarine rifleman, rifle and kit kept) named
+; Paramarine AT Rifle Asst. for usa_paramarine_boys; carries no anti-tank rifle rounds (owner: gunner 20 only)
+(include "/set/breed/breed_macros.inc")
+{breed
+	("breed_look" skin(usa-paramarine-pvt) portrait(usa_elite2) icon(elite5) priority(4) nation(usa))
+	("breed_armor_vest" vest(ammo_us2) head(helmet_marine_usa))
+	{perks
+		("soldier_rifle_6" rocket(1) body(line) sight(soldier))
+	}
+	("breed_vet" table(elite) start(1))
+	{inventory
+		("rifle_garand")
+		{item "bandage" 5}
+		("give" item(grenade m61) count(2))
+		;{item "grenade n73at" 1}
+		("give_1_or_2" item(grenade smoke))
+		("give_chance" item(grenade m15_smoke) chance(50))
+		("give" item(dynamite) count(1))
+		{item "sandbag_kit" 1}
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

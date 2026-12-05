@@ -7396,6 +7396,22 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   and elite tankmen have no multiplier anywhere; rus 0.88 and sapper 1.2 scale modifiers are not in
                   their literals either (not touched, owner to say).
                   Game tests: buy panel prices of the 9 cards in 1944-45 and 1943 (rus); buy each once.
+            N-185 RESULT 2026-12-04 anti-tank rifle loads, owner: "give sas 20,20 in all years name
+                  a normal non specialist rifle man as an assistant." and
+                  "Paramarines 20 in all years name a normal non specialist rifle man as an assistant."
+                  Records E:/arsenal-tmp/wave23/atrload/; CHANGES, BALANCE 0zzzz. [T] nothing run in the game.
+                  READING (main session): gunner carries 20 rounds; one ordinary rifleman of the squad, not a
+                  specialist, keeps rifle and kit and is named the AT rifle assistant; SAS assistant carries 20
+                  more, Paramarine assistant none. No man added, card cost unchanged.
+                  DONE: SAS stormtroopers + stormtroopers_drop (eng 1943-45): eng_sas_at_rifle 15 -> 20, one of
+                  2 eng_sas_rifle1 -> new eng_sas_at_rifle_assist (20). Paramarines (usa 43-45 list):
+                  usa_paramarine_boys 15 -> 20, one of 3 usa_paramarineb -> new usa_paramarine_boys_asst (0).
+                  LEFT ALONE: paramarines_drop (43-45 list; no AT rifle man in it), 1942 paramarines and
+                  paramarines_drop (usa/squads_42.set; no AT rifle man), SAS PIAT and Bren cards (no AT rifle).
+                  Owner to say if the drop and 1942 Paramarine cards should get a Boys gunner.
+                  Open [T]: do 20 rounds plus kit fit each inventory (SAS assistant also has 56 Bren rounds);
+                  ptr round weight and stamina; price comment rows of the two cards not re-run (cost fixed).
+                  Game tests: buy each card, check both names in the unit panel and 20 rounds in the inventories.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on
