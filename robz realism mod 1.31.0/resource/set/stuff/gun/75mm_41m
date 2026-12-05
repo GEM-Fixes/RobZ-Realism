@@ -9,17 +9,18 @@
 
 
 
-	("speed_all" speed(750) apcr(930) fg(570) heat(450))
+	("speed_all" speed(475) apcr(930) fg(570) heat(450))	; 2026-12-05 owner: "Adjust all the axis minors problems you found": was speed(750); [E] real AP MV 450-500 m/s for the L/25 (miniatures.de / web 500, GoH 75mm_41m about 450), mid value; apcr fg heat not changed
 
 	("caliber_medium")
 	{projectileDamage 132}
+	("damage_170" at20(56) at100(50) at170(45) at215(40) at250(36) max(190))	; 2026-12-05 owner: "Adjust all the axis minors problems you found": was no table for the AP round (pd 132 x curve gun_std, 132 mm at 19 m); [H] 56 at 10 m miniatures.de 59 / [G] GoH 75mm_41m 52/48/44/40/37 converted
 
-	{parameters "apc"
-		("damage_170" at20(70) at100(61) at170(51) at215(44) at250(37) max(200))
-	}
-	{parameters "heatb"
-		("damage_heat" damage(87) max(200))
-	}
+;	{parameters "apc"	; 2026-12-05 owner: "Adjust all the axis minors problems you found": was this block; dead: no bullet75_hun.apc round, it held the only table
+;		("damage_170" at20(70) at100(61) at170(51) at215(44) at250(37) max(200))
+;	}
+;	{parameters "heatb"	; 2026-12-05 owner: "Adjust all the axis minors problems you found": was this block; dead: no bullet75_hun heat round
+;		("damage_heat" damage(87) max(200))
+;	}
 
 	{parameters "fg"
 		{range 180 180}

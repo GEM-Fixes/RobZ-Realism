@@ -5,18 +5,18 @@
 	{rechargeTime 4.5}
 	{reloadSound "61k_reload"}
 	{AimingTolerance 3}
-	{parameters "heat"
-		("damage_heat" damage(180) max(100))
-		{range 100 100}
-		{rechargeTime 12}
-	}
-	{parameters "apc"
-		("damage_170" at20(97) at100(79) at170(62) at215(49) at250(38) max(190))
-		{cursorReloading "cannon_reload_apc"}
-	}
-	{parameters "apcr"
-		("damage_170" at20(150) at100(108) at170(72) at215(48) at250(32) max(190))
-	}
+;	{parameters "heat"	; 2026-12-05 owner: "Adjust all the axis minors problems you found": was these blocks; overwritten by the top-level speed and damage below (engine copies late defaults into every block) and dead: no zenite apc or apcr round, the zenite heat round is not carried (commented in nimrod.def)
+;		("damage_heat" damage(180) max(100))
+;		{range 100 100}
+;		{rechargeTime 12}
+;	}
+;	{parameters "apc"
+;		("damage_170" at20(97) at100(79) at170(62) at215(49) at250(38) max(190))
+;		{cursorReloading "cannon_reload_apc"}
+;	}
+;	{parameters "apcr"
+;		("damage_170" at20(150) at100(108) at170(72) at215(48) at250(32) max(190))
+;	}
 
 	{Automatic}
 	{burst
@@ -28,6 +28,6 @@
 	("caliber_minimum")
 	("range_zenite_long")
 	{projectileDamage 70}
-	("damage" a(70) b(55) c(48) d(39) e(23))
+	("damage" a(70) b(57) c(47) d(39) e(32))	; 2026-12-05 owner: "Adjust all the axis minors problems you found": was a(70) b(55) c(48) d(39) e(23); [G] GoH 40mm_itk38 65/57/48/41/35 and [W] 72/58/46/37/29, mean
 ;{RelaxationTime 10}
 }

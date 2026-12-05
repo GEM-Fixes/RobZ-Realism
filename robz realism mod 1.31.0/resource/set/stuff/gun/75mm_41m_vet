@@ -7,15 +7,15 @@
 	("caliber_medium")
 	("speed" s(425))
 	{projectileDamage 50}
-	("damage" a(48) b(41) c(36) d(32) e(29))
+	("damage" a(56) b(50) c(45) d(40) e(36))	; 2026-12-05 owner: "Adjust all the axis minors problems you found": was a(48) b(41) c(36) d(32) e(29); one table for the AP round of the 41.M, as 75mm_41m: [H] miniatures.de 59 at 10 m / [G] GoH 75mm_41m converted
 	{parameters "apcr"
 		("speed" s(476))
 		("damage" a(59) b(49) c(39) d(30) e(26))
 	}
-	{parameters "cu"
-		("speed" s(400))
-		("damage" a(100) b(0) c(0) d(0) e(0))
-	}
+;	{parameters "cu"	; 2026-12-05 owner: "Adjust all the axis minors problems you found": was this block; dead: no bullet75_hun.cu round (and a falling HEAT table)
+;		("speed" s(400))
+;		("damage" a(100) b(0) c(0) d(0) e(0))
+;	}
 	{parameters "fg"
 		("speed" s(450))
 	}

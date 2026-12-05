@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzq. Axis minor guns: AP and HEAT tables and speeds set from the two surveys, dead blocks removed (2026-12-05)
 0zzzzp. Squad auto smoke: a readied grenade goes off when the man is hit (2026-12-05)
 0zzzzo. One shared mission script for all maps and missions (no game value changed) (2026-12-05)
 0zzzzn. Map names: Q colour from the owner list, S mark removed (no game value changed) (2026-12-04)
@@ -130,6 +131,58 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzq. Axis minor guns: AP and HEAT tables and speeds set from the two surveys, dead blocks removed
+
+Owner 2026-12-05: "Adjust all the axis minors problems you found". Not run in the game [T].
+Table points: real 10/500/1000/1500/2000 m, mm of flat plate at 0 deg. Sources: E:/arsenal-tmp/wave23
+axisap/bugs.tsv and axiscurve/curves.tsv. Resolved before and after with the engine rules (s2_guns.js).
+
+| gun                | round            | old                      | new                | src    | how sure         |
+|--------------------|------------------|--------------------------|--------------------|--------|------------------|
+| 47/40 (AS42)       | AP speed         | 946 m/s                  | 755 m/s            | [H]    | high             |
+| 47/40 (AS42)       | EP (cu)          | AP table 71..24, 946 m/s | 60 flat, 450 m/s   | [E]    | high (code)      |
+| 75/18 Semovente    | AP, EP, HE speed | 792 m/s                  | 450 m/s            | [H]    | high             |
+| 75/18 Semovente    | AP               | 45/44/39/33/25           | 57/51/46/41/37     | [H][G] | low-medium       |
+| 90/53              | AP               | 137/120/102/89/78        | 155/140/120/105/92 | [H][E] | medium           |
+| 90/53 vet          | AP               | 137/120/102/89/78        | 155/140/120/105/92 | [H][E] | medium           |
+| 90/53 vet          | AP speed, pd     | 1000 m/s, pd 236         | 865 m/s, pd 137    | parent | high (code)      |
+| 90/53 vet          | HE speed         | 820 m/s                  | 865 m/s            | parent | high (code)      |
+| 37/40 (M11/39)     | AP               | 78/69/59/51/43           | 58/46/36/29/23     | [H][E] | medium-low       |
+| 20 mm Scotti, x4   | AP (zenite)      | 46/33/23/15/11           | 38/22/16/8/3       | Breda  | medium           |
+| 75 mm 41.M         | AP               | no table (132 at 19 m)   | 56/50/45/40/36     | [H][G] | medium           |
+| 75 mm 41.M         | AP speed         | 750 m/s                  | 475 m/s            | [E]    | medium           |
+| 75 mm 41.M vet     | AP               | 48/41/36/32/29           | 56/50/45/40/36     | [H][G] | medium           |
+| 40 mm 42.M         | AP               | 70/63/55/48/41           | 82/63/46/34/24     | 41.M   | high (one table) |
+| 40 mm 42.M         | APCR             | 93/49/23/11/5            | 101/78/55/39/26    | 41.M   | high (one table) |
+| 40 mm 36.M Nimrod  | AP (zenite)      | 70/55/48/39/23           | 70/57/47/39/32     | [G][W] | medium           |
+| 37 mm Bofors (Fin) | AP (+ APCR)      | 56/45/36/32/25           | 58/46/35/27/21     | [H][G] | medium           |
+| 25 mm SA 35        | AP               | 92/56/40/32/25           | 47/38/29/21/16     | [G]    | medium           |
+
+No value change, dead or overwritten blocks commented out: 75 mm 41.M (apc held the only table, heatb),
+41.M vet (cu), 90/53 vet (apcbc, apcr, heat; now built from 90mm_m90_53, not 88mm_kwk43), 40 mm 41.M
+(apcbc), Nimrod (heat, apc, apcr), 75 mm 43.M + vet (apc, heatb, heatc), Resita + elite (cu).
+HE rounds with no table of their own follow the AP table, as before.
+
+Held, not changed (owner to decide):
+
+- Resita M1943 (+ elite): AP and APCR curve and speed. Only a floor is sourced (low).
+- 40 mm 41.M / 42.M: new AP curve 64/53/43/35/29 and AP speed 1010 (real about 800-850). Estimates (low).
+- APCR with no evidence it existed: Hungarian 40 mm (turan1 carries 5; tables only unified), Finnish
+  37 mm (takes the AP table, not loaded by the def), 75 mm 41.M (930 m/s, takes the AP table, not carried;
+  the 41.M vet APCR 59/49/39/30/26 is now below AP from 1000 m, not carried either).
+- 75 mm 41.M vet AP speed 425 (plain now 475) and HE 450 (plain 570): one MV for both, owner to pick.
+- 20 mm Breda / Scotti new curve about 38/24/15/9/5 (low). 20 mm Solothurn scale question.
+- 75/27, 75/32, 75/34: in no multiplayer roster (cannone7527.def, P40.def exist). Estimates (low-medium).
+- 47/40 AP table kept (survey 2: borderline). 47/40 HE kept at 946 m/s (its real MV is not in the notes).
+- 76 mm ZiS-3 (TACAM) BR-350A/B 82/74/66/58/50 and BR-354P 120/90/60/40/27: file shared with the Soviet
+  zis3 and su76, so held. 75 mm 43.M speed 770 [W] (low).
+- projectileDamage (hit damage to men) not changed: 75 mm 41.M keeps pd 132 (survey said 60).
+- Ammo crate and truck lists (resupply_generic.inc, box_ammo_axm_art, truck_ammo_axm_art): "bullet75_ger"
+  rows: right name is bullet75 ger, but those rows are already there, so the fix is to delete them;
+  "bullet75_350r_ger" and "bullet76_ger": no such round in the mod. Owner to decide.
+- Lower speeds shorten the 45 deg range (gravity not touched): 47/40 AP x0.64, 75/18 x0.32,
+  75 mm 41.M AP x0.40, 90/53 vet AP x0.75. A gravity refit would be an owner call.
 
 ## 0zzzzp. Squad auto smoke: a readied grenade goes off when the man is hit
 

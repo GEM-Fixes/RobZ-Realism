@@ -1,20 +1,20 @@
-{from "88mm_kwk43"    ; "90_53"
+{from "90mm_m90_53"    ; "90_53"	; 2026-12-05 owner: "Adjust all the axis minors problems you found": was from "88mm_kwk43" (KwK 43 speed 1000 and pd 236 reached the 90/53); built from the plain 90/53 as the German vet files are, the vet keeps reload x0.85, range 250, accuracy_max_vet
 	{filling "bullet90_ita"}
 	{fireSound "gun/85to100_cal/88mm_flak41"}
 	{rechargeTime 7.65}
 	{range 250 250}
 	("accuracy_max_vet")
-	("damage_215" at20(137) at100(120) at170(102) at215(89) at250(78) max(250))
-	{parameters "apcbc"
-		("damage_215" at20(157) at100(142) at170(124) at215(111) at250(105) max(250))
-	}
-	{parameters "apcr"
-		("damage_215" at20(188) at100(173) at170(158) at215(145) at250(133) max(250))
-	}
-	{parameters "heat"
-		("damage_heat" damage(110) max(250))
-		{range 250 250}
-	}
+	("damage_215" at20(155) at100(140) at170(120) at215(105) at250(92) max(250))	; 2026-12-05 owner: "Adjust all the axis minors problems you found": was at20(137) at100(120) at170(102) at215(89) at250(78); as 90mm_m90_53, [H] Cappellano and Battistelli 2012, a d e [E]
+;	{parameters "apcbc"	; 2026-12-05 owner: "Adjust all the axis minors problems you found": was these blocks; dead: no bullet90_ita apcbc, apcr or heat round
+;		("damage_215" at20(157) at100(142) at170(124) at215(111) at250(105) max(250))
+;	}
+;	{parameters "apcr"
+;		("damage_215" at20(188) at100(173) at170(158) at215(145) at250(133) max(250))
+;	}
+;	{parameters "heat"
+;		("damage_heat" damage(110) max(250))
+;		{range 250 250}
+;	}
 	{parameters "fg"
 		{range 250 250}
 	}

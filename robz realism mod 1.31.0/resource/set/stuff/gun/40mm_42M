@@ -12,10 +12,10 @@
 	("speed" s(1010))
 	("caliber_minimum")
 	{projectileDamage 68}
-	("damage" a(70) b(63) c(55) d(48) e(41))
+	("damage_170" at20(82) at100(63) at170(46) at215(34) at250(24) max(180))	; 2026-12-05 owner: "Adjust all the axis minors problems you found": was ("damage" a(70) b(63) c(55) d(48) e(41)); one table for bullet40_hun.ap: the 40mm_41M table, the better sourced one ([H] miniatures.de 80 at 0-100 m)
 
 	{parameters "apcr"
-		("damage_100" at20(93) at100(49) at170(23) at215(11) at250(5) max(160))
+		("damage_100" at20(101) at100(78) at170(55) at215(39) at250(26) max(160))	; 2026-12-05 owner: "Adjust all the axis minors problems you found": was at20(93) at100(49) at170(23) at215(11) at250(5), below AP from 500 m; one table for bullet40_hun.apcr: the 40mm_41M table [E], round existence held for the owner
 		{range 160 160}
 	}
 

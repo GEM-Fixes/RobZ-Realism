@@ -3,11 +3,11 @@
 	{fireSound "gun/50to76_cal/75mm_obice75"}
 	{reloadSound "gun_r03"}
 	{rechargeTime 8}
-	("speed" s(792))
+	("speed" s(450))	; 2026-12-05 owner: "Adjust all the axis minors problems you found": was s(792); [H] real MV about 450 m/s (en.wikipedia Semovente da 75/18); AP, EP and HE all take it
 	{range 190 190}
 
 	("caliber_medium")
-	("damage_170" at20(45) at100(44) at170(39) at215(33) at250(25) max(190))
+	("damage_170" at20(57) at100(51) at170(46) at215(41) at250(37) max(190))	; 2026-12-05 owner: "Adjust all the axis minors problems you found": was at20(45) at100(44) at170(39) at215(33) at250(25); [H] miniatures.de 59 at 0-100 m 0 deg, fall [G] GoH 75mm_41m L/25 shape
 	{parameters "aphebc"
 		{cursorReloading "cannon_reload_aphebc"}
 	}
