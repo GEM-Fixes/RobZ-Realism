@@ -14,12 +14,16 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzh. Map 3v3_alexandria taken out of the mod (2026-12-04)
+
 0zzzzg. 8.8 cm Pak 43 and 100 mm BS-3: gun traverse 0.0005 -> 0.0007 (2026-12-04)
 
+0zzzzf. Paramarines: Boys AT rifle gunner and assistant in every squad card, no man added (2026-12-04)
 0zzzze. Lobby map names: player count set to the real lobby limit on 4 maps (2026-12-04)
 
 0zzzzd. Multiplayer spawn points: every mode of 21 maps up to its lobby size (2026-12-04)
 0zzzzc. Buy card prices set from their ;{price} comment lines; price rule and pricecheck (2026-12-04)
+0zzzzb. Tow points: hitches moved back so towed guns do not clip (2026-12-04)
 0zzzza. Bleeding in two classes: minor at 1/4, worsening to major, fragment wounds by blast zone (2026-12-04)
 0zzzz. Anti-tank rifle loads: SAS 20 + 20, Paramarines 20, named rifleman assistants (2026-12-04)
 0zzzy. MP buy prices: single buy multiplier on six singles, ger2 (Ost front) elite discount (2026-12-04)
@@ -118,6 +122,13 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
 
+## 0zzzzh. Map 3v3_alexandria taken out of the mod
+
+Owner 2026-12-04: "Remove alexandria from the map list". Not run in the game [T].
+The folder map/multi/3v3_alexandria (combat and assault zones) is moved to removed-maps/3v3_alexandria at the
+repo root, outside the mod, so the lobby no longer lists it and it is not packed. Nothing was deleted. Its name
+text is commented out in localization/mission_multi/mod/multi.inc; its line is gone from map/multi/filenames.txt.
+
 ## 0zzzzg. 8.8 cm Pak 43 and 100 mm BS-3: gun traverse 0.0005 -> 0.0007
 
 Owner 2026-12-04: "increase pak43 and BS3 gun traverse from 0.0005 to 0.0007". Not run in the game [T].
@@ -127,7 +138,36 @@ Owner 2026-12-04: "increase pak43 and BS3 gun traverse from 0.0005 to 0.0007". N
 | entity/-vehicle/cannon/pak43/pak43.def | {bone "turret"} speed  | 0.0005 | 0.0007 |
 | entity/-vehicle/cannon/bs3/bs3.def     | {bone "turret"} speed  | 0.0005 | 0.0007 |
 
+| entity/-vehicle/cannon/pak43/pak43_vet.def | {bone "turret"} speed | 0.0008 | 0.0011 |
+| entity/-vehicle/cannon/bs3/bs3_guard.def   | {bone "turret"} speed | 0.0008 | 0.0011 |
+
+Owner 2026-12-04, later: "adjust the vet values of those guns accordingly". The veteran and Guards guns keep
+their ratio of 1.6 to the base gun (0.0007 x 1.6 = 0.00112, written 0.0011). The next line dates from the
+first change and no longer holds for these two files.
+
 Not changed: pak43_vet.def, bs3_guard.def (they carry their own higher speeds), the elevation speed (gun_rot).
+
+## 0zzzzf. Paramarines: Boys AT rifle gunner and assistant in every squad card, no man added
+
+Owner 2026-12-04: "paramarines have a guy with a boys at rifle", then "The assitant then becomes the at
+rifleman. He is added to all squads. Another rifleman becomes an assistant."
+Read as (agreed): in every Paramarine squad card two plain riflemen become the Boys gunner (20 rounds) and the
+named assistant (no AT rounds). No man is added. Nothing in this topic has run in the game [T].
+Records: E:\arsenal-tmp\wave23\paraboys.records.md. Open: N-191. Undo: E:\arsenal-tmp\wave23\paraboys\orig\.
+
+| card (set/multiplayer/units/)     | swapped riflemen       | form before -> after               | men | cost       |
+|-----------------------------------|------------------------|------------------------------------|-----|------------|
+| paramarines, usa/squads_43-45.set | none (fix of the form) | squad_8 -> squad_9                 | 12  | 219 -> 237 |
+| paramarines_drop, same file       | usa_paramarineb 3 -> 1 | squad_7_vehicle -> squad_9_vehicle | 11  | 263 -> 269 |
+| paramarines, usa/squads_42.set    | paramarineb 5 -> 3     | squad_5 -> squad_7                 | 12  | 215 -> 220 |
+| paramarines_drop, same file       | paramarineb 5 -> 3     | squad_5_vehicle -> squad_7_vehicle | 12  | 265 -> 270 |
+
+squad_N reads member1 to memberN only: the 43-45 card had member9 (assistant from 0zzzz) under squad_8, so he
+never spawned and the price line counted 11 men. 1943-45 cards use usa_paramarine_boys and usa_paramarine_boys_asst;
+1942 cards use the new 1942 breeds paramarine_boys (M1A1 carbine, Boys "boyes", "ammo ptr" 20, the kit of
+usa_paramarine_boys without the small shovel the 1942 breeds lack) and paramarine_boys_asst (copy of paramarineb),
+registered vet_6 in years_soldiers.set like the other 1942 paramarine breeds. Names: "Paramarine AT Infantry"
+(same text as usa_paramarine_boys) and "Paramarine AT Rifle Asst.". Costs: pricecheck --sync, live = {cost}.
 
 ## 0zzzze. Lobby map names: player count set to the real lobby limit on 4 maps
 
@@ -283,6 +323,30 @@ The nine cards of job mpprice:
 | rifle_sa(rus) | 13 | 15 | 15 |
 | smgs2(rus) | 12 | 14 | 14 |
 
+## 0zzzzb. Tow points: hitches moved back so towed guns do not clip
+
+Owner 2026-12-04: "Adjust the tow bones on vehicles so that they never clip with anything they can tow by their limit".
+Tow point = bone link2 in the tractor model; gun eye = bone link1 in the gun model. While towed the gun origin
+hangs from link2 at the 3D length of link1 and swings freely up to 45 deg each side [V]. The limit of what a
+tractor may tow: heavy_tow tractors tow every gun, the others every gun except collider cannon_heavy.
+Rule: link2 moves straight back by the deepest clip of any allowed gun at the widest swing, plus 0.1 m.
+
+| what                          | before                 | now                         |
+|-------------------------------|------------------------|-----------------------------|
+| allowed pairs that clip       | 5958 of 11406          | 165 (3 base-game models)    |
+| ... even when straight        | 2986                   | 89                          |
+| tractor models moved          | -                      | 77, by 0.34 to 1.29 m       |
+| m4a3m / churchill_kangaroo    | -                      | 1.29 / 1.05 m back          |
+| jeeps / Bedford / Sd.Kfz.251  | -                      | 0.76 / 0.71 / 0.82 m back   |
+| gun eyes moved (own trail)    | -                      | d1 0.26, 61k 0.48, maxson   |
+|                               |                        | 0.20, flak38_wheeled 0.15 m |
+| base-game models not fixed    | dodge, gmc_cckw,       | need 0.50, 0.60, 0.62 m     |
+|                               | universal              | (copy into the mod: owner)  |
+
+Per tractor and per pair: notes/robz-tow-points.md. Trade-off: many hitches sit 0.5 to 1.2 m behind the body,
+the hook mesh did not move. Undo: E:/arsenal-tmp/wave23/towbone/orig/ or the dated comment above each bone
+line. Nothing run in the game [T].
+
 ## 0zzzza. Bleeding in two classes: minor at 1/4, worsening to major, fragment wounds by blast zone
 
 Owner 2026-12-04: "All damage over 10 should cause a new minor bleeding class at 1/4 damage rate. Minor bleeding can worsen to major bleeding if the tag is prompted multiple times. Both end the same way. They cannot stack. The blast zones fragmentation percent chance should also chance bleeding based on the established realistic amounts of receiving some shrapnel"
@@ -351,6 +415,9 @@ riflemen less. Names follow the group: "SAS Commando AT Rifle Asst.", "Paramarin
 Registered in soldiers.set at the level of the rifleman they copy.
 Not changed: paramarines_drop(usa) 43-45 and both 1942 paramarine cards (usa/squads_42.set) have no anti-tank
 rifle man; SAS PIAT and Bren cards have none either.
+Later 2026-12-04 (0zzzzf, job paraboys): the 43-45 paramarines card used the 8-member form squad_8, so the
+assistant (member9) was not read and the card held 11 men; now squad_9, back to its old size of 12 men, cost
+219 -> 237. The other three Paramarine squad cards got the gunner and assistant too (see 0zzzzf).
 
 ## 0zzzy. MP buy prices: single buy multiplier on six singles, ger2 (Ost front) elite discount
 

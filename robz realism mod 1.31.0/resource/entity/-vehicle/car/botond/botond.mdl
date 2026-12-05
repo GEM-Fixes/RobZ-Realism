@@ -261,12 +261,13 @@
 			{bone "headlightr"
 				{Position 51.9801	-12.7848	4.64001}
 			}
+			; 2026-12-04 towbone (owner: "Adjust the tow bones on vehicles so that they never clip with anything they can tow by their limit"): tow point link2 moved 0.67 m straight back to clear the worst allowed trailer (obice210, 0.57 m into the body at 44.3 deg) plus 0.1 m; translation was -54.0001 0.1047 -1.4446
 			{bone "link2"
 				{Matrix34
 					-1	0	0
 					0	-1	0
 					0	0	1
-					-54.0001	0.104735	-1.44456
+					-67.4001	0.104735	-1.44456
 				}
 			}
 			{bone "enumerator01"

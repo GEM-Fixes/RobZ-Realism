@@ -7542,6 +7542,51 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
             N-192 RESULT 23:19 2026-12-04 owner: "increase pak43 and BS3 gun traverse from 0.0005 to 0.0007". Done in
                   pak43.def and bs3.def ({bone "turret"} speed), committed. [T] not run in the game.
                   pak43_vet.def and bs3_guard.def left: own values, not 0.0005.
+            N-187 RESULT 2026-12-04 tow points (job towbone), owner: "Adjust the tow bones on vehicles so that
+                  they never clip with anything they can tow by their limit". Records E:/arsenal-tmp/wave23/
+                  towbone.records.md; survey E:/arsenal-tmp/wave23/towbone/survey.md; notes/robz-tow-points.md;
+                  CHANGES, BALANCE 0zzzzb. [T] nothing run in the game.
+                  ENGINE [V]: gun origin = link2 + dir x |link1|, dir clamped to 45 deg (3D) of the link2 x axis
+                  (eChassisTrack.cpp:344-393); hook needs tags tractor / trailer, bones link2 / link1, 12 m, no
+                  size check (eIC.cpp:459-538). Travel pose = last frame of close.anm.
+                  LIMIT: heavy_tow tractors tow all; others all but collider cannon_heavy (dummy.inc tow_checker;
+                  only bs3 / bs3_guard refuse in cannon.inc, the rest is intent [I]).
+                  DONE: link2 moved straight back on 77 tractor models (worst clip + 0.1 m, 0.34 to 1.29 m);
+                  link1 moved on d1 0.26, 61k 0.48, maxson 0.20, flak38_wheeled 0.15 m (eye inside own trail).
+                  Allowed pairs clipping: 5958 -> 165 (straight 2986 -> 89), left only on base-game models.
+                  BASE GAME, not copied (owner to say): dodge 0.50 m, gmc_cckw 0.60 m, universal 0.62 m needed.
+                  OPEN: gun hitches not changed: m2a1l, np_m5cannon (one trail 0.48 / 0.42 m past the eye), m5
+                  base model 0.52 m, type2_20mm eye 0.05 m high, type41_mountaingun no close.anm.
+                  OPEN [I]: close.anm pose lifts trails ~10 deg; flat ground; 0.25 m hook zone and 0.1 m margin
+                  [E]; steep hitches (2cm_flak38, churchill_kangaroo 1.56 m) approximate. Gap > 0.5 m behind
+                  the body on many (m4a3m 1.0, 3ro 1.17); hook mesh not moved.
+                  Game tests: M5, M2A1, ZiS-3 behind jeep, Bedford, M4A3M, Sd.Kfz.251, straight and sharp turn;
+                  gap behind the hook; d1, 61k, maxson, flak38_wheeled hook up and sit right; game.log clean.
+            N-191 RESULT 23:21 2026-12-04 Paramarine AT rifle in every squad (job paraboys), owner: "paramarines
+                  have a guy with a boys at rifle", then "The assitant then becomes the at rifleman. He is
+                  added to all squads. Another rifleman becomes an assistant."
+                  Read (agreed): two plain riflemen per card become Boys gunner (20) + assistant; no man added.
+                  Records E:/arsenal-tmp/wave23/paraboys.records.md; CHANGES, BALANCE 0zzzzf (+ note 0zzzz).
+                  [T] nothing run in the game.
+                  FOUND: atrload put the 43-45 assistant as member9 on a squad_8 card (reads member1-8): he never
+                  spawned, card held 11. Now squad_9, 12 men as before atrload.
+                  DONE: 43-45 paramarines (squad_9) 219 -> 237; 43-45 paramarines_drop usa_paramarineb 3 -> 1 +
+                  gunner + asst (squad_9_vehicle) 263 -> 269; 1942 paramarines and _drop paramarineb 5 -> 3 + new
+                  paramarine_boys + paramarine_boys_asst (squad_7 / squad_7_vehicle) 215 -> 220, 265 -> 270.
+                  New breeds in breed/mp/usa (vet_6 rows in years_soldiers.set, names in human/usa.inc).
+                  CHECK: pricecheck --sync then --check OK (only these 4 comment lines changed); braces 0/0;
+                  every member resolves (breed file, one soldier row, name); men 12/11/12/12.
+                  OPEN [T]: 1942 gunner name reuses "Paramarine AT Infantry" (usa_paramarine_boys text) rather
+                  than "Paramarine AT Rifle"; inventory room for 20 ptr rounds; 1942 Boys gunner at vet_6.
+                  Game tests: buy each of the 4 cards (1942 and 1944), count 12/11/12/12 men, gunner has the
+                  Boys and 20 rounds, assistant named; game.log clean.
+            N-193 RESULT 23:22 2026-12-04 owner: "adjust the vet values of those guns accordingly. Remove
+                  alexandria from the map list". pak43_vet.def and bs3_guard.def turret speed
+                  0.0008 -> 0.0011 (ratio 1.6 to the base gun kept; my reading of "accordingly").
+                  3v3_alexandria: folder moved to removed-maps/ at the repo root (my choice over
+                  deleting; not packed), name text commented out, filenames.txt line removed.
+                  Committed. [T] not run in the game. The packed game copy still has the map
+                  until the next pack.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

@@ -155,12 +155,13 @@
 					}
 				}
 			}
+			; 2026-12-04 towbone (owner: "Adjust the tow bones on vehicles so that they never clip with anything they can tow by their limit"): trail eye link1 moved 0.20 m toward the tractor: in the travel pose (close.anm end) the body reached 0.30 m past it, the eye sat inside its own carriage; now 0.10 m short of the tip; translation was -30.2775 2.049 4.6205
 			{bone "link1"
 				{Matrix34
 					0.991513	0	-0.130006
 					0	1	0
 					0.130006	0	0.991513
-					-30.2775	2.049	4.62047
+					-34.2545	2.049	4.1925
 				}
 			}
 			{bone "pivot_back"

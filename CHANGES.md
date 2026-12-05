@@ -11,6 +11,48 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Paramarines: Boys anti-tank rifle gunner and assistant in every squad card (wave 23, 2026-12-04, not run in the game)
+
+- Owner: "The assitant then becomes the at rifleman. He is added to all squads. Another rifleman becomes an assistant."
+- Read as: in each Paramarine squad card two plain riflemen become the Boys gunner (20 rounds) and the named
+  assistant (no AT rounds); no man added, squad sizes stay as they were.
+- usa/squads_43-45.set paramarines: card form squad_8 -> squad_9. Under squad_8 the assistant added by atrload
+  (member9) was never read, the card spawned 11 men; now 12 as before atrload. Cost 219 -> 237.
+- usa/squads_43-45.set paramarines_drop: 2 usa_paramarineb -> usa_paramarine_boys + usa_paramarine_boys_asst
+  (squad_7_vehicle -> squad_9_vehicle), 11 men. Cost 263 -> 269.
+- usa/squads_42.set paramarines and paramarines_drop: 2 paramarineb -> new 1942 breeds paramarine_boys and
+  paramarine_boys_asst (squad_5 -> squad_7, squad_5_vehicle -> squad_7_vehicle), 12 men. Cost 215 -> 220, 265 -> 270.
+- New breeds breed/mp/usa/paramarine_boys.set (M1A1 carbine, Boys, 20 rounds, as usa_paramarine_boys) and
+  paramarine_boys_asst.set (copy of paramarineb); vet_6 rows in years_soldiers.set; names in desc/mod/human/usa.inc
+  "Paramarine AT Infantry" (text of usa_paramarine_boys) and "Paramarine AT Rifle Asst.".
+- Prices: pricecheck --sync then --check OK; live cost = new comment {cost}, oldest "was cost(N)" kept.
+- BALANCE.md topic 0zzzzf (note under 0zzzz), open items N-191. Records E:/arsenal-tmp/wave23/paraboys.records.md.
+
+## Tow points: hitches moved back so towed guns do not clip (wave 23, 2026-12-04, not run in the game)
+
+- Owner: "Adjust the tow bones on vehicles so that they never clip with anything they can tow by their limit".
+- Engine [V]: the gun origin hangs from link2 at the 3D length of link1, inside a 45 deg cone around the link2
+  x axis (backward); the gun takes its close.anm travel pose. No size check in the engine; the RobZ limit is
+  heavy_tow tractors for cannon_heavy guns (scripts; only the BS-3 is actually refused).
+- Measured 14625 tractor x gun pairs on the 3D meshes, straight and at the widest swing. Allowed pairs that
+  clipped: 5958 before (2986 even straight), 165 after, all on 3 base-game models (dodge, gmc_cckw, universal).
+- 77 tractor models: link2 moved straight back by the worst clip + 0.1 m (0.34 to 1.29 m; m4a3m 1.29,
+  churchill_kangaroo 1.05, 3ro 1.00, jeeps 0.76, Bedford 0.71, Sd.Kfz.251 0.82). Never sideways; tow lists kept.
+- 4 guns had the eye inside their own trail: link1 moved toward the tractor on d1 0.26, 61k 0.48, maxson 0.20,
+  flak38_wheeled 0.15 m (now 0.10 m short of the trail tip).
+- Trade-off: many hitches now sit 0.5 to 1.2 m behind the body; the hook mesh stays, so small guns hang behind it.
+- Files: 81 .mdl (one bone line each, dated comment above with the old translation). Notes
+  notes/robz-tow-points.md; BALANCE 0zzzzb; open: N-187. Records E:/arsenal-tmp/wave23/towbone.records.md.
+
+## Map 3v3_alexandria taken out; veteran Pak 43 and Guards BS-3 traverse (wave 23, 2026-12-04, not run in the game)
+
+- Owner: "adjust the vet values of those guns accordingly. Remove alexandria from the map list".
+- pak43_vet.def and bs3_guard.def: {bone "turret"} {speed 0.0008 -> 0.0011} (ratio 1.6 to the base gun kept).
+- resource/map/multi/3v3_alexandria moved out of the mod to removed-maps/3v3_alexandria (repo root, not packed,
+  nothing deleted). Name text in localization/mission_multi/mod/multi.inc commented out; line removed from
+  resource/map/multi/filenames.txt. To bring it back: move the folder back and uncomment the name.
+- BALANCE.md topics 0zzzzg (rows added) and 0zzzzh, open items N-193.
+
 ## 8.8 cm Pak 43 and 100 mm BS-3: faster gun traverse (wave 23, 2026-12-04, not run in the game)
 
 - Owner: "increase pak43 and BS3 gun traverse from 0.0005 to 0.0007".
