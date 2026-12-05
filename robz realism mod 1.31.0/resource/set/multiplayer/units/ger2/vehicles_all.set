@@ -2,6 +2,12 @@
 ; ger2/vehicles_all.set - buy cards of the side ger2 - Germany 2 - vehicles and heroes
 ; 2026-12-04 owner: "batch split up all the ger from ger_ss buys into their own groups and folders"
 ;           1 commented card of the side ger moved to ger/vehicles_44.set; nothing active changed.
+; 2026-12-04 priceimpl, owner: "no you edited the wrong breed numbers. You are changing the commented line above
+;           which is the numbers soon to be implemented. In fact just implement them and then put the old price
+;           as a comment. Keep the old comment line but have a rule to keep it updated when actual prices change."
+;           Live cost(N) = {cost} of the ;{price} line above each card; "was cost(N)" on a card = its price before.
+; Price rule: notes/robz-price-rule.md - after any price, soldier load or card member change run
+;           node build/pricecheck/pricecheck.js --sync, then --check (comment {cost} and live cost must match)
 ;==============================================================================================================
 ;----- Germany 2 -----
 
@@ -53,7 +59,7 @@
 ;   Button support 2    artillery guns
 
 ;{price {rule squad} {members 54.4} {cost 54}}
-("unit_light_mortar" side(ger2) name(5_cm_granatwerfer_36_ger2) breed1(ost_light_mortar) breed2(ost_light_mortar_assist) charge(10) tags(all 44 45 mortar) group(c5) button(v22) level(1) cost(110) fore(-2.0))		;30sec
+("unit_light_mortar" side(ger2) name(5_cm_granatwerfer_36_ger2) breed1(ost_light_mortar) breed2(ost_light_mortar_assist) charge(10) tags(all 44 45 mortar) group(c5) button(v22) level(1) cost(54) fore(-2.0))		;30sec ; 2026-12-04 was cost(110)
 ("unit_vehicle_supporters" side(ger2) name(sgrw_34_vet) breed(vehicle_supporter) crew(2) charge(10) tags(44 45 mortar) group(c6) button(v22) score(420) weight(2) points(5) level(1) cost(420) fore(-2.0))		;30sec
 ("unit_vehicle_supporters" side(ger2) name(sgrw_42_vet) breed(vehicle_supporter) crew(2) charge(60) tags(44 45 mortar) group(c7) button(v22) score(770) weight(2) points(10) level(1) cost(770) fore(-9.0))	;600sec
 

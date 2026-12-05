@@ -1,35 +1,39 @@
+; 2026-12-04 priceimpl, owner: "no you edited the wrong breed numbers. You are changing the commented line above
+;           which is the numbers soon to be implemented. In fact just implement them and then put the old price
+;           as a comment. Keep the old comment line but have a rule to keep it updated when actual prices change."
+;           Live cost(N) = {cost} of the ;{price} line above each card; "was cost(N)" on a card = its price before.
+; Price rule: notes/robz-price-rule.md - after any price, soldier load or card member change run
+;           node build/pricecheck/pricecheck.js --sync, then --check (comment {cost} and live cost must match)
 
 ;   Squads
 
 ;{price {rule squad} {members 64.25} {cost 64}}
-("squad_3" side(ger2) name(home_guards) member1(ost_recon_sl:1) member2(ost_recon_pzfst:1) member3(ost_recon_mg:1) charge(0) tags(all 44 45 inf_only) group(squad_1) button(squad1) level(1) cost(56) fore(1.0))
+("squad_3" side(ger2) name(home_guards) member1(ost_recon_sl:1) member2(ost_recon_pzfst:1) member3(ost_recon_mg:1) charge(0) tags(all 44 45 inf_only) group(squad_1) button(squad1) level(1) cost(64) fore(1.0)) ; 2026-12-04 was cost(56)
 
 ;{price {rule squad} {members 136.43} {cost 136}}
-("squad_5" side(ger2) name(home_guards2) member1(ost_recon_sl_stg:1) member2(ost_recon_sa:1) member3(ost_recon_pzfst:1) member4(ost_recon_rifle:1) member5(ost_recon_mg:2) charge(0) tags(all 44 45 inf_only) group(squad_1) button(squad1) level(1) cost(119) fore(1.0))
+("squad_5" side(ger2) name(home_guards2) member1(ost_recon_sl_stg:1) member2(ost_recon_sa:1) member3(ost_recon_pzfst:1) member4(ost_recon_rifle:1) member5(ost_recon_mg:2) charge(0) tags(all 44 45 inf_only) group(squad_1) button(squad1) level(1) cost(136) fore(1.0)) ; 2026-12-04 was cost(119)
 
 
 ;{price {rule squad} {members 192.53} {cost 193}}
-("squad_8" side(ger2) name(smgs) member1(ost_squadleader2:1) member2(ost_sl_asst:1) member3(ost_smg2:1) member4(ost_stg:1) member5(ost_smg3:2) member6(ost_rifle_pzfst:1) member7(ost_mgun:1) member8(ost_mgun_asst:1) charge(0) tags(all 44 45 inf_only) group(squad_2) button(squad1) level(1) cost(179) fore(1.0))
+("squad_8" side(ger2) name(smgs) member1(ost_squadleader2:1) member2(ost_sl_asst:1) member3(ost_smg2:1) member4(ost_stg:1) member5(ost_smg3:2) member6(ost_rifle_pzfst:1) member7(ost_mgun:1) member8(ost_mgun_asst:1) charge(0) tags(all 44 45 inf_only) group(squad_2) button(squad1) level(1) cost(193) fore(1.0)) ; 2026-12-04 was cost(179)
 
 ;{price {rule squad} {members 199.55} {cost 200}}
-("squad_8" side(ger2) name(riflemans) member1(ost_squadleader:1) member2(ost_sl_asst:1) member3(ost_stg:1) member4(ost_rifle2:1) member5(ost_rifle_pzfst:2) member6(ost_rifle_grenadier:1) member7(ost_mgun:1) member8(ost_mgun_asst:1) charge(0) tags(all 44 45 inf_only) group(squad_3) button(squad1) level(1) cost(176) fore(1.0))
+("squad_8" side(ger2) name(riflemans) member1(ost_squadleader:1) member2(ost_sl_asst:1) member3(ost_stg:1) member4(ost_rifle2:1) member5(ost_rifle_pzfst:2) member6(ost_rifle_grenadier:1) member7(ost_mgun:1) member8(ost_mgun_asst:1) charge(0) tags(all 44 45 inf_only) group(squad_3) button(squad1) level(1) cost(200) fore(1.0)) ; 2026-12-04 was cost(176)
 
 
 
-; 2026-12-04 mpprice: owner 2026-12-04: "Ost front is missing their high tier price discount." (ostfront is ger2) elite jager x0.8 (price_model.inc, owner 2026-11-28): 207 x 0.8 = 165.6 -> 166; cost was 207
-;{price {rule squad} {members 248.57} {cost 249}}
-("squad_8" side(ger2) name(elites) member1(ost_jager_sl_stg:1) member2(ost_jager_sl_stg_asst:1) member3(ost_jager_stg:1) member4(ost_jager_smg:3) member5(ost_jager_sa:1) member6(ost_jager_pzfst:1) member7(ost_jager_mg:1) member8(ost_jager_mg_asst:1) charge(0) tags(all 44 45 inf_only 44 45) group(squad_4) button(squad1) level(1) cost(166) fore(1.0))
+;{price {rule squad} {members 235.26} {scale 0.8} {modifier "ger2_elites"} {cost 188}}
+("squad_8" side(ger2) name(elites) member1(ost_jager_sl_stg:1) member2(ost_jager_sl_stg_asst:1) member3(ost_jager_stg:1) member4(ost_jager_smg:3) member5(ost_jager_sa:1) member6(ost_jager_pzfst:1) member7(ost_jager_mg:1) member8(ost_jager_mg_asst:1) charge(0) tags(all 44 45 inf_only 44 45) group(squad_4) button(squad1) level(1) cost(188) fore(1.0)) ; 2026-12-04 was cost(207), job mpprice had set 166, undone
 
 ;{price {rule squad} {members 353.25} {cost 353}}
-("squad_8" side(ger2) name(stormtroopers) member1(ost_pzgren_sl:1) member2(ost_pzgren_slassist:1) member3(ost_pzgren_sg44_pzfuast:1) member4(ost_pzgren_smg_pzfaust:2) member5(ost_pzgren_pzfaust_rifle:2) member6(ost_pzgren_g43scope:1) member7(ost_pzgren_mg34:1) member8(ost_pzgren_mgassist:1) charge(0) tags(all 44 45 inf_only) group(squad_6) button(squad1) level(8) cost(315) fore(1.0))
+("squad_8" side(ger2) name(stormtroopers) member1(ost_pzgren_sl:1) member2(ost_pzgren_slassist:1) member3(ost_pzgren_sg44_pzfuast:1) member4(ost_pzgren_smg_pzfaust:2) member5(ost_pzgren_pzfaust_rifle:2) member6(ost_pzgren_g43scope:1) member7(ost_pzgren_mg34:1) member8(ost_pzgren_mgassist:1) charge(0) tags(all 44 45 inf_only) group(squad_6) button(squad1) level(8) cost(353) fore(1.0)) ; 2026-12-04 was cost(315)
 
-; 2026-12-04 mpprice: owner 2026-12-04: "Ost front is missing their high tier price discount." (ostfront is ger2) elite fallschirm x0.8 (price_model.inc, owner 2026-11-28): 374 x 0.8 = 299.2 -> 299; cost was 374
-;{price {rule squad} {members 520.15} {cost 520}}
-("squad_7" side(ger2) name(elites_para) member1(ost_fallschirm_sl:1) member2(ost_fallschirm_sl_asst_fg_44:1) member3(ost_fallschirm_sniper:1) member4(ost_fallschirm_grenadier:2) member5(ost_fallschirm_pzfst_fg:1) member6(ost_fallschirm_mg:2) member7(ost_fallschirm_mg_asst:2) charge(0) tags(all inf_only 44 45) group(squad_6) button(squad1) level(1) cost(299) fore(1.0))
+;{price {rule squad} {members 514.05} {scale 0.8} {modifier "ger2_elites_para"} {cost 411}}
+("squad_7" side(ger2) name(elites_para) member1(ost_fallschirm_sl:1) member2(ost_fallschirm_sl_asst_fg_44:1) member3(ost_fallschirm_sniper:1) member4(ost_fallschirm_grenadier:2) member5(ost_fallschirm_pzfst_fg:1) member6(ost_fallschirm_mg:2) member7(ost_fallschirm_mg_asst:2) charge(0) tags(all inf_only 44 45) group(squad_6) button(squad1) level(1) cost(411) fore(1.0)) ; 2026-12-04 was cost(374), job mpprice had set 299, undone
 ("card_price" side(ger2) name(elites_para) rule(squad) scale(0.8) percent(100) add() add_price(0))
 
-; 2026-12-04 mpprice: owner 2026-12-04: "Ost front is missing their high tier price discount." (ostfront is ger2) mech gebirgs x0.9 (price_model.inc) on card incl. 250 add-on: 182 x 0.9 = 163.8 -> 164; cost was 182
-("unit_vehicles1_crews3_sided" side(ger2) name(storm_mech_ost) vehicle1(sdkfz250_1) crew1(3) crew2(1) crew3(2) charge(1) tags(all 44 45 inf_only) group(squad_7) button(squad1) level(12) cost(164) fore(-159.0))
+;{price {rule squad} {add "250"} {add_price 50} {members 113.01} {scale 0.9} {modifier "ger2_mech_gebirgs"} {cost 147}}
+("unit_vehicles1_crews3_sided" side(ger2) name(storm_mech_ost) vehicle1(sdkfz250_1) crew1(3) crew2(1) crew3(2) charge(1) tags(all 44 45 inf_only) group(squad_7) button(squad1) level(12) cost(147) fore(-159.0)) ; 2026-12-04 was cost(182), job mpprice had set 164, undone
 ("card_price" side(ger2) name(storm_mech_ost) rule(squad) scale(0.9) percent(100) add(250) add_price(50))
 
 
@@ -37,50 +41,50 @@
 
 
 ;{price {rule squad} {members 48.8} {cost 49}}
-("squad_1" side(ger2) name(ap_miners) member1(ost_ap_miner:4) charge(0) tags(all 44 45 inf_only engineers mines) group(squad_8) button(squad1) level(11) cost(150) fore(0))
+("squad_1" side(ger2) name(ap_miners) member1(ost_ap_miner:4) charge(0) tags(all 44 45 inf_only engineers mines) group(squad_8) button(squad1) level(11) cost(49) fore(0)) ; 2026-12-04 was cost(150)
 
 ;{price {rule squad} {members 48.8} {cost 49}}
-("squad_1" side(ger2) name(at_miners) member1(ost_at_miner:4) charge(0) tags(all 44 45 inf_only engineers mines) group(squad_9) button(squad1) level(14) cost(200) fore(0))
+("squad_1" side(ger2) name(at_miners) member1(ost_at_miner:4) charge(0) tags(all 44 45 inf_only engineers mines) group(squad_9) button(squad1) level(14) cost(49) fore(0)) ; 2026-12-04 was cost(200)
 
 ;{price {rule squad} {members 40.4} {cost 40}}
-("squad_1" side(ger2) name(sappers) member1(ost_saper:2) charge(0) tags(all 44 45 inf_only engineers) group(squad_10) button(squad1) level(1) cost(100) fore(0))
+("squad_1" side(ger2) name(sappers) member1(ost_saper:2) charge(0) tags(all 44 45 inf_only engineers) group(squad_10) button(squad1) level(1) cost(40) fore(0)) ; 2026-12-04 was cost(100)
 
 
 
 ;   Single Soldiers
 
 ;{price {rule single} {members 10.23} {mult 1.15} {cost 12}}
-("squad_1" side(ger2) name(riflemans2) member1(ost_rifle_single:1) charge(0) tags(all 44 45 inf_only single) group(soldier_1) button(squad2) level(1) cost(16) fore(1.0))
+("squad_1" side(ger2) name(riflemans2) member1(ost_rifle_single:1) charge(0) tags(all 44 45 inf_only single) group(soldier_1) button(squad2) level(1) cost(12) fore(1.0)) ; 2026-12-04 was cost(16)
 
 ;{price {rule single} {members 16.23} {mult 1.15} {cost 19}}
-("squad_1" side(ger2) name(smgs2) member1(ost_smg:1) charge(0) tags(all 44 45 inf_only single) group(soldier_2) button(squad2) level(1) cost(16) fore(1.0))
+("squad_1" side(ger2) name(smgs2) member1(ost_smg:1) charge(0) tags(all 44 45 inf_only single) group(soldier_2) button(squad2) level(1) cost(19) fore(1.0)) ; 2026-12-04 was cost(16)
 
 ;{price {rule squad} {members 12} {cost 12}}
-("squad_2" side(ger2) name(tankmans) member1(ost_tankman2:1) member2(ost_tankman:4) charge(0) tags(all 44 45 inf_only tankmans) group(soldier_3) button(squad2) level(1) cost(125) fore(1.0))
+("squad_2" side(ger2) name(tankmans) member1(ost_tankman2:1) member2(ost_tankman:4) charge(0) tags(all 44 45 inf_only tankmans) group(soldier_3) button(squad2) level(1) cost(12) fore(1.0)) ; 2026-12-04 was cost(125)
 
 ;{price {rule squad} {members 67.65} {cost 68}}
-("squad_2" side(ger2) name(at_rifles) member1(ost_at_rifle:1) member2(ost_at_rifleassist:1) charge(0) tags(all 44 45 inf_only) group(soldier_4) button(squad2) level(1) cost(104) fore(1.0))
+("squad_2" side(ger2) name(at_rifles) member1(ost_at_rifle:1) member2(ost_at_rifleassist:1) charge(0) tags(all 44 45 inf_only) group(soldier_4) button(squad2) level(1) cost(68) fore(1.0)) ; 2026-12-04 was cost(104)
 ;{price {rule squad} {members 67.65} {cost 68}}
-("squad_2" side(ger2) name(at_rifles2) member1(ost_at_rifle_ptrd:1) member2(ost_at_rifleassist:1) charge(0) tags(all 44 45 inf_only) group(soldier_4) button(squad2) level(1) cost(104) fore(1.0))
+("squad_2" side(ger2) name(at_rifles2) member1(ost_at_rifle_ptrd:1) member2(ost_at_rifleassist:1) charge(0) tags(all 44 45 inf_only) group(soldier_4) button(squad2) level(1) cost(68) fore(1.0)) ; 2026-12-04 was cost(104)
 
 ;{price {rule squad} {members 36.9} {cost 37}}
-("squad_1" side(ger2) name(bazookers) member1(ost_panzerfaust:2) charge(0) tags(all 44 45 inf_only) group(soldier_5) button(squad2) level(1) cost(78) fore(1.0))
+("squad_1" side(ger2) name(bazookers) member1(ost_panzerfaust:2) charge(0) tags(all 44 45 inf_only) group(soldier_5) button(squad2) level(1) cost(37) fore(1.0)) ; 2026-12-04 was cost(78)
 ;{price {rule squad} {members 63.15} {cost 63}}
-("squad_2" side(ger2) name(bazooker3) member1(ost_panzershreck:1) member2(ost_panzershreckassist:1) charge(0) tags(all inf_only 44 45) group(soldier_55) button(squad2) level(1) cost(103) fore(1.0))
+("squad_2" side(ger2) name(bazooker3) member1(ost_panzershreck:1) member2(ost_panzershreckassist:1) charge(0) tags(all inf_only 44 45) group(soldier_55) button(squad2) level(1) cost(63) fore(1.0)) ; 2026-12-04 was cost(103)
 
 ;{price {rule squad} {members 78} {cost 78}}
-("squad_2" side(ger2) name(mgs2) member1(ost_mgun:1) member2(ost_mgun_asst:2) charge(0) tags(all 44 45 inf_only) group(soldier_6) button(squad2) level(1) cost(69) fore(1.0))
+("squad_2" side(ger2) name(mgs2) member1(ost_mgun:1) member2(ost_mgun_asst:2) charge(0) tags(all 44 45 inf_only) group(soldier_6) button(squad2) level(1) cost(78) fore(1.0)) ; 2026-12-04 was cost(69)
 
 
 
 ;{price {rule squad} {members 72.4} {cost 72}}
-("squad_2" side(ger2) name(stormtroopers2) member1(ost_pzgren_pzfaust_g43:1) member2(ost_pzgren_pzfaust_rifle:1) charge(0) tags(all 44 45 inf_only) group(soldier_5) button(squad2) level(14) cost(125) fore(1.0))
+("squad_2" side(ger2) name(stormtroopers2) member1(ost_pzgren_pzfaust_g43:1) member2(ost_pzgren_pzfaust_rifle:1) charge(0) tags(all 44 45 inf_only) group(soldier_5) button(squad2) level(14) cost(72) fore(1.0)) ; 2026-12-04 was cost(125)
 
 ;{price {rule squad} {members 93.5} {cost 94}}
-("squad_2" side(ger2) name(stormtroopers3) member1(ost_pzgren_mg34:1) member2(ost_pzgren_mgassist:2) charge(0) tags(all 44 45 inf_only) group(soldier_6) button(squad2) level(21) cost(127) fore(0.9))
+("squad_2" side(ger2) name(stormtroopers3) member1(ost_pzgren_mg34:1) member2(ost_pzgren_mgassist:2) charge(0) tags(all 44 45 inf_only) group(soldier_6) button(squad2) level(21) cost(94) fore(0.9)) ; 2026-12-04 was cost(127)
 
 ;{price {rule squad} {members 52.35} {cost 52}}
-("squad_2" side(ger2) name(flamers) member1(ost_flamer:1) member2(ost_flamerassist:1) charge(0) tags(all 44 45 flamer inf_only) group(soldier_8) button(squad2) level(3) cost(81) fore(0))
+("squad_2" side(ger2) name(flamers) member1(ost_flamer:1) member2(ost_flamerassist:1) charge(0) tags(all 44 45 flamer inf_only) group(soldier_8) button(squad2) level(3) cost(52) fore(0)) ; 2026-12-04 was cost(81)
 
 ;{price {rule single} {members 72.5} {mult 1.5} {cost 109}}
 ("squad_1" side(ger2) name(snipers) member1(ost_sniper:1) charge(0) tags(all 44 45 sniper_only inf_only) group(soldier_9) button(squad2) level(8) cost(109) fore(0))

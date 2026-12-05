@@ -15,6 +15,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 
 ## Topics (newest first)
 
+0zzzzc. Buy card prices set from their ;{price} comment lines; price rule and pricecheck (2026-12-04)
 0zzzza. Bleeding in two classes: minor at 1/4, worsening to major, fragment wounds by blast zone (2026-12-04)
 0zzzz. Anti-tank rifle loads: SAS 20 + 20, Paramarines 20, named rifleman assistants (2026-12-04)
 0zzzy. MP buy prices: single buy multiplier on six singles, ger2 (Ost front) elite discount (2026-12-04)
@@ -113,6 +114,102 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
 
+## 0zzzzc. Buy card prices set from their ;{price} comment lines; price rule and pricecheck
+
+Owner 2026-12-04: "no you edited the wrong breed numbers. You are changing the commented line above which is the numbers
+soon to be implemented. In fact just implement them and then put the old price as a comment. Keep the old comment line
+but have a rule to keep it updated when actual prices change."
+What: every priced buy card (squad, single, sequence) now costs the {cost} of the price calculator line above it
+(tools/pricecalc, written 2026-11-19 and not implemented since). Old price: "; 2026-12-04 was cost(N)" on the card line.
+Stale lines refreshed with the calculator first (30): card members changed later (eng SAS stormtroopers and drop,
+usa paramarines, jap riflemans_t96_4, type89mortarinfx2, eng paratrooper_platoon_hero comment only) or an owner card
+ruling of 2026-11-28 came later (ger2 elites / elites_para 0.8, storm_mech_ost 0.9, rus 0.88 cards, rus and rus_guard
+sapper 1.2, rus sequence percents 88 / 82). Hero cards keep their point costs. Soldier values (soldiers.set level_N
+defines) unchanged. Rule: notes/robz-price-rule.md, build/pricecheck/pricecheck.js. Nothing run in the game [T].
+Records: E:/arsenal-tmp/wave23/priceimpl.records.md; undo: E:/arsenal-tmp/wave23/priceimpl/orig/ or git. Open: N-188.
+
+Totals per army (old = price before; for the nine mpprice cards the price before job mpprice):
+
+| army | cards changed | sum old | sum new | sum change | median change | rises | falls |
+|---|---|---|---|---|---|---|---|
+| axis_minor | 32 | 3102 | 2636 | -466 | -7 | 11 | 21 |
+| eng | 56 | 7803 | 6203 | -1600 | -16 | 15 | 41 |
+| ger | 152 | 19965 | 16979 | -2986 | -13.5 | 45 | 107 |
+| ger2 | 23 | 3116 | 2459 | -657 | -33 | 8 | 15 |
+| ger_ss | 111 | 14171 | 12293 | -1878 | -11 | 33 | 78 |
+| jap | 71 | 7544 | 6376 | -1168 | -6 | 27 | 44 |
+| rus | 68 | 7408 | 6106 | -1302 | -12.5 | 19 | 49 |
+| rus_guard | 22 | 3246 | 2698 | -548 | -10.5 | 9 | 13 |
+| usa | 72 | 11847 | 10736 | -1111 | -10.5 | 19 | 53 |
+| all | 607 | 78202 | 66486 | -11716 | -11 | 186 | 421 |
+
+Biggest rises:
+
+| card | file | old | new | change |
+|---|---|---|---|---|
+| devils_brigade(usa) | usa/squads_42.set | 225 | 435 | +210 |
+| lssah_mech(ger_ss) | ger_ss/squads_44.set | 391 | 521 | +130 |
+| radioman_240(usa) | usa/squads_43-45.set | 700 | 805 | +105 |
+| tk_pzgrens_44(ger_ss) | ger_ss/squads_44.set | 295 | 395 | +100 |
+| lssah_pzgrens_44(ger_ss) | ger_ss/squads_44.set | 377 | 463 | +86 |
+| radioman_155(usa) | usa/squads_43-45.set | 550 | 633 | +83 |
+| paratroopers_drop(eng) | eng/squads_42-45.set | 237 | 312 | +75 |
+| pzgren_pios(ger) | ger/squads_44.set | 223 | 294 | +71 |
+| radioman_105(usa) | usa/squads_43-45.set | 450 | 518 | +68 |
+| elites_43(ger) | ger/squads_43.set | 349 | 413 | +64 |
+| pzgrens_44(ger_ss) | ger_ss/squads_44.set | 205 | 266 | +61 |
+| pzgren_mech(ger_ss) | ger_ss/squads_44.set | 272 | 332 | +60 |
+| elites_42(ger) | ger/squads_42.set | 337 | 395 | +58 |
+| lssah_pzgrens_43(ger_ss) | ger_ss/squads_43.set | 359 | 411 | +52 |
+| lssah_pzgrens_42(ger_ss) | ger_ss/squads_42.set | 320 | 371 | +51 |
+| snipers2(jap) | jap/squads_42-43.set | 40 | 90 | +50 |
+| elite_guards_shock_assault(rus_guard) | rus_guard/squads_43-45.set | 186 | 231 | +45 |
+| tk_pzgrens_42(ger_ss) | ger_ss/squads_42.set | 284 | 328 | +44 |
+| tk_pzgrens_43(ger_ss) | ger_ss/squads_43.set | 284 | 328 | +44 |
+| sturmgrens_heavy(ger_ss) | ger_ss/squads_44.set | 268 | 310 | +42 |
+| grenadiers_elite_43(ger) | ger/squads_43.set | 300 | 341 | +41 |
+
+Biggest falls (the calculator prices miners, tank crews, light mortars and vehicle crews far below the old
+hand prices; owner to look at these first):
+
+| card | file | old | new | change |
+|---|---|---|---|---|
+| at_miners(ger2) | ger2/squads.set | 200 | 49 | -151 |
+| light_mortar_eng(eng) | eng/vehicles_40.set | 170 | 49 | -121 |
+| light_mortar_eng(eng) | eng/vehicles_41.set | 170 | 49 | -121 |
+| light_mortar_eng(eng) | eng/vehicles_42.set | 170 | 49 | -121 |
+| light_mortar_eng(eng) | eng/vehicles_45.set | 170 | 49 | -121 |
+| at_miners(jap) | jap/squads_42-43.set | 150 | 32 | -118 |
+| elite_tankmans(ger_ss) | ger_ss/squads_41.set | 130 | 14 | -116 |
+| elite_tankmans(ger_ss) | ger_ss/squads_42.set | 130 | 14 | -116 |
+| elite_tankmans(ger_ss) | ger_ss/squads_43.set | 130 | 14 | -116 |
+| at_miners(rus) | rus/squads_41-42.set | 150 | 36 | -114 |
+| at_miners(rus) | rus/squads_43-45.set | 150 | 36 | -114 |
+| at_miners(rus_guard) | rus_guard/squads_43-45.set | 150 | 36 | -114 |
+| tankmans(ger2) | ger2/squads.set | 125 | 12 | -113 |
+| at_miners(eng) | eng/squads_40-41.set | 150 | 44 | -106 |
+| at_miners(eng) | eng/squads_42-45.set | 150 | 44 | -106 |
+| elite_tankmans(ger) | ger/squads_40.set | 120 | 14 | -106 |
+| elite_tankmans(ger) | ger/squads_41.set | 120 | 14 | -106 |
+| elite_tankmans(ger) | ger/squads_42.set | 120 | 14 | -106 |
+| elite_tankmans(ger) | ger/squads_43.set | 120 | 14 | -106 |
+| elite_tankmans(usa) | usa/squads_42.set | 120 | 14 | -106 |
+| at_miners(jap) | jap/squads_44-45.set | 150 | 48 | -102 |
+
+The nine cards of job mpprice:
+
+| card | pre-job | job | now |
+|---|---|---|---|
+| orita(axis_minor) | 13 | 15 | 14 |
+| smgs2_40(ger) | 14 | 16 | 14 |
+| elites(ger2) | 207 | 166 | 188 |
+| elites_para(ger2) | 374 | 299 | 411 |
+| storm_mech_ost(ger2) | 182 | 164 | 147 |
+| smgs2(jap) | 11 | 13 | 13 |
+| smgs2b(jap) | 10 | 13 | 13 |
+| rifle_sa(rus) | 13 | 15 | 15 |
+| smgs2(rus) | 12 | 14 | 14 |
+
 ## 0zzzza. Bleeding in two classes: minor at 1/4, worsening to major, fragment wounds by blast zone
 
 Owner 2026-12-04: "All damage over 10 should cause a new minor bleeding class at 1/4 damage rate. Minor bleeding can worsen to major bleeding if the tag is prompted multiple times. Both end the same way. They cannot stack. The blast zones fragmentation percent chance should also chance bleeding based on the established realistic amounts of receiving some shrapnel"
@@ -183,6 +280,8 @@ Not changed: paramarines_drop(usa) 43-45 and both 1942 paramarine cards (usa/squ
 rifle man; SAS PIAT and Bren cards have none either.
 
 ## 0zzzy. MP buy prices: single buy multiplier on six singles, ger2 (Ost front) elite discount
+
+REPLACED 2026-12-04 by 0zzzzc: the nine costs below were the wrong reading (owner: implement the ;{price} comment numbers); see 0zzzzc.
 
 Owner 2026-12-04: "Some single buys do not have their price modifier in mp."
 Owner 2026-12-04: "Ost front is missing their high tier price discount." Clarified the same day: "ostfront is ger2".

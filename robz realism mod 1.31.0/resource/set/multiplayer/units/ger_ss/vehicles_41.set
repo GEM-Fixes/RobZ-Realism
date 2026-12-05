@@ -1,3 +1,9 @@
+; 2026-12-04 priceimpl, owner: "no you edited the wrong breed numbers. You are changing the commented line above
+;           which is the numbers soon to be implemented. In fact just implement them and then put the old price
+;           as a comment. Keep the old comment line but have a rule to keep it updated when actual prices change."
+;           Live cost(N) = {cost} of the ;{price} line above each card; "was cost(N)" on a card = its price before.
+; Price rule: notes/robz-price-rule.md - after any price, soldier load or card member change run
+;           node build/pricecheck/pricecheck.js --sync, then --check (comment {cost} and live cost must match)
 ; ported from Robz realism mod 1.28.6 (year presets)
 ;----- Germany -----
 
@@ -29,7 +35,7 @@
 ("unit_vehicle_supporters_noinfo_sided" side(ger_ss) name(37mm_flak_36_ss) vehicle1(37mm_flak_36) crew(2) charge(30) tags(all 39 40 41 42 43 44 45) group(c5) button(v2) level(1) cost(300) fore(-5.0))	;180sec
 
 ;{price {rule squad} {members 54.4} {cost 54}}
-("unit_light_mortar_sided" side(ger_ss) name(5_cm_granatwerfer_36_ss) charge(10) tags(all 41 mortar) group(c56) button(v2) level(1) cost(150) fore(-2.0))		;30sec
+("unit_light_mortar_sided" side(ger_ss) name(5_cm_granatwerfer_36_ss) charge(10) tags(all 41 mortar) group(c56) button(v2) level(1) cost(54) fore(-2.0))		;30sec ; 2026-12-04 was cost(150)
 ("unit_vehicle_supporters_info_sided" side(ger_ss) name(sgrw_34_ss) vehicle1(sgrw_34) crew(2) charge(10) tags(all 39 40 41 42 43 44 45 mortar) group(c6) button(v2) level(1) cost(320) fore(-2.0))		;30sec
 
 ("unit_vehicle_supporters_info_sided" side(ger_ss) name(pak36_ss) vehicle1(pak36_41) crew(2) charge(10) tags(all 39 40 41 42) group(c8) button(v2) level(1) cost(125) fore(-2.0))				;30sec	; 2026-11-29 (rounds-axis X7): pak36 -> pak36_41 (no Stielgranate 41 before 1942)

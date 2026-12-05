@@ -7457,6 +7457,34 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   wounds are confirmed by the owner (were [E], my estimates). Maps: 21 maps short
                   of spawn points (survey E:/arsenal-tmp/wave23/spawns/report.md); job spawnfix
                   running, result will be N-189.
+            N-188 RESULT 2026-12-04 buy card prices from the ;{price} lines (job priceimpl), owner: "no you edited the
+                  wrong breed numbers. You are changing the commented line above which is the numbers soon to be
+                  implemented. In fact just implement them and then put the old price as a comment. Keep the old comment
+                  line but have a rule to keep it updated when actual prices change."
+                  Records E:/arsenal-tmp/wave23/priceimpl.records.md, survey priceimpl/survey.md; CHANGES, BALANCE
+                  0zzzzc. [T] nothing run in the game.
+                  WRONG IN N-183: job mpprice changed 9 live costs by its own sums (x1.15, x0.8, x0.9 on the old
+                  literal) and left the calculator lines above them unused; the owner meant those lines.
+                  DONE: 604 card prices := comment {cost} in 48 unit lists (78202 -> 66486 over all armies, median -11);
+                  "; 2026-12-04 was cost(N)" on each card; mpprice lines removed, its 9 cards noted with the price
+                  before mpprice.
+                  STALE, refreshed with the calculator first (30): members changed after the line (eng SAS stormtroopers
+                  + drop, usa paramarines, jap riflemans_t96_4, type89mortarinfx2) or owner card rulings of 2026-11-28
+                  came later (ger2 0.8 / 0.9, rus 0.88, sapper 1.2, rus sequence percents). eng
+                  paratrooper_platoon_hero: comment refreshed, owner point cost 7 kept.
+                  RULE: notes/robz-price-rule.md; build/pricecheck/pricecheck.js --sync then --check after any price,
+                  load or member change; snapshot pricecheck.state.json. 13 priced cards had no line: added as {manual}
+                  (jap elites_42_drop, riflemans_t96_5, riflemans_4/5, type89_section, type89mortarinfx3-5; rus
+                  at_riflesv3-5; usa radioman_105/155 1942).
+                  LEFT ALONE: soldiers.set soldier values (844 lines; live value is a shared level_N define, not one
+                  number per line; pricecalc apply --set-prices could rewrite them: owner to say). 103 kept comment
+                  lines differ from a fresh calculation (loads changed since 2026-11-19; implemented as they stood:
+                  pricecheck --check --all lists them). Mirrors: bot.data.lua names cards without costs; none found.
+                  Owner to look at: 120 cards fall by more than half (miners 150 -> 36-49, tank crews 70-130 -> 11-56,
+                  light mortars 150-170 -> 49-54, vehicle crews 40 -> 16); rises devils_brigade 225 -> 435, snipers2 jap
+                  40 -> 90; storm_mech_ost had no line: calculator 147 used.
+                  Game tests: buy panel prices of a few cards per army (1942 and 1944-45), buy each once; game.log
+                  clean.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

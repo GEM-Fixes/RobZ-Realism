@@ -11,6 +11,24 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Buy card prices set from their ;{price} comment lines; price rule and pricecheck (wave 23, 2026-12-04, not run in the game)
+
+- Owner: "no you edited the wrong breed numbers. You are changing the commented line above which is the numbers soon to
+  be implemented. In fact just implement them and then put the old price as a comment. Keep the old comment line but
+  have a rule to keep it updated when actual prices change."
+- Job mpprice (BALANCE 0zzzy) had changed nine live costs by its own sums; wrong reading. Now every buy card costs the
+  {cost} of the calculator line above it: 604 card prices changed in 48 unit list files (sum over all armies 78202 ->
+  66486, median -11; 186 rises, 421 falls). Each changed card line ends in "; 2026-12-04 was cost(N)".
+- 30 comment lines were stale (card members changed after they were written, or the owner card rulings of 2026-11-28:
+  ger2 0.8 / 0.9, rus 0.88, sapper 1.2, sequence percents): refreshed with the calculator first, then implemented.
+- The nine mpprice cards (before / mpprice / now): orita 13/15/14, ger smgs2_40 14/16/14, ger2 elites 207/166/188,
+  elites_para 374/299/411, storm_mech_ost 182/164/147, jap smgs2 11/13/13, smgs2b 10/13/13, rus rifle_sa 13/15/15,
+  rus smgs2 12/14/14. The mpprice comment lines are gone.
+- Rule: notes/robz-price-rule.md; check script build/pricecheck/pricecheck.js (--sync, --check) with its snapshot
+  pricecheck.state.json; 13 priced cards without a comment line got one marked {manual}. Soldier values in
+  soldiers.set are not changed (shared level_N defines). Records E:/arsenal-tmp/wave23/priceimpl.records.md.
+- Files: set/multiplayer/units/<side>/*.set (48). BALANCE 0zzzzc; open: N-188.
+
 ## Minor bleeding class, worsening to major, fragment wounds by blast zone (wave 23, 2026-12-04, not run in the game)
 
 - Owner: "All damage over 10 should cause a new minor bleeding class at 1/4 damage rate. Minor bleeding can worsen to major bleeding if the tag is prompted multiple times. Both end the same way. They cannot stack. The blast zones fragmentation percent chance should also chance bleeding based on the established realistic amounts of receiving some shrapnel"

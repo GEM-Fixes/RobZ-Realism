@@ -9,6 +9,12 @@
 ; 2026-12-04 owner: "batch split up all the ger from ger_ss buys into their own groups and folders"
 ;           Cards moved here byte for byte from ger/squads_40.set, same order as before.
 ;           Card lines, group, button, tags, cost, members and names are unchanged; headers only.
+; 2026-12-04 priceimpl, owner: "no you edited the wrong breed numbers. You are changing the commented line above
+;           which is the numbers soon to be implemented. In fact just implement them and then put the old price
+;           as a comment. Keep the old comment line but have a rule to keep it updated when actual prices change."
+;           Live cost(N) = {cost} of the ;{price} line above each card; "was cost(N)" on a card = its price before.
+; Price rule: notes/robz-price-rule.md - after any price, soldier load or card member change run
+;           node build/pricecheck/pricecheck.js --sync, then --check (comment {cost} and live cost must match)
 ;==============================================================================================================
 ; ported from Robz realism mod 1.28.6 (year presets)
 
@@ -17,7 +23,7 @@
 ;------------------------------flamer, sniper and officer || vet2/3/4----------------------------------------------
 
 ;{price {rule single} {members 70} {mult 1.5} {cost 105}}
-("squad_1" side(ger_ss) name(snipers) member1(sniper:1) charge(150) tags(all sniper inf_only 39 40 41 42 43 44 45) group(soldier_9) button(squad2) level(1) cost(81) fore(0))
+("squad_1" side(ger_ss) name(snipers) member1(sniper:1) charge(150) tags(all sniper inf_only 39 40 41 42 43 44 45) group(soldier_9) button(squad2) level(1) cost(105) fore(0)) ; 2026-12-04 was cost(81)
 
 ;{price {rule single} {members 0.25} {mult 1.15} {cost 0}}
 ("squad_1" side(ger_ss) name(officers) member1(oficer:1) charge(150) tags(all officer inf_only 39 40 41 42 43 44 45) group(soldier_10) button(squad2) level(1) cost(0) fore(0))
