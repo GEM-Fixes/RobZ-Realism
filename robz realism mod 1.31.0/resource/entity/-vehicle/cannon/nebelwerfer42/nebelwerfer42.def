@@ -4,7 +4,7 @@
 	{props "vehicle" "cannon" "nebelwerfer" "wheeled" "round_sandbag2" "vision_cannon_medium"}
 	{props "robz_rl"}	; 2026-12-05 owner: "Rocket tube thicknesses should be adjusted and be easy to break. If hit by high energy very close its ammo should cook off if loaded" (job gunrocket): launcher block of robz_rocket_launchers.inc (break on any tube hit, loaded cook-off). Was: none
 	{tag "robz_rl_on robz_rlt_250 robz_rln_6 robz_rlck robz_cki_s_nebel_fg"}	; 2026-12-05 owner: "Rocket tube thicknesses should be adjusted and be easy to break. If hit by high energy very close its ammo should cook off if loaded" (job gunrocket): reload 250 s (nebel42.weapon), 6 rockets, cook-off armed with the item row robz_cki_s_nebel_fg. Was: none
-	{props "robz_gun_g1"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g1 (150 to 600 kg): 21 cm Nebelwerfer 42, 550 kg [H1], rules in robz_crash.inc
+	{props "robz_gun_g2"}	; 2026-12-05 owner: "I thought we already established that it is supposed to the the nebel 28/32?": crash and wear class g2 (0.6 to 2 t): 28/32 cm Nebelwerfer 41, 1130 kg [H] (the def mass), same class as swg41; was g1 from the 21 cm weight 550 kg
 	{targetSelector "cannon_rocket"}
 
 	("armor_light")

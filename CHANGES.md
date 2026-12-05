@@ -11,6 +11,12 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Nebelwerfer 28/32 cm: crash and wear class by its real weight
+
+2026-12-05. `nebelwerfer42.def`: class g1 -> g2. The class had been set from the 21 cm weight (550 kg); the unit
+is the 28/32 cm weapon at 1130 kg (owner 2026-11-29 and 2026-12-05), the same class as swg41. Wear pool 5 -> 6
+steps, crash rules of the 0.6 to 2 t class. Not run in game [T].
+
 ## Fixed guns wear by size; rocket and mortar cards CP x 1.25; Nebelwerfer wall (2026-12-05, not run in game)
 
 Owner 2026-12-05: "186 add wear classes", "189 only increase the cp by 25 percent", "188 sure", "191 quiet",
