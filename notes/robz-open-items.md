@@ -7452,6 +7452,11 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   Sub-mod robz blast test range has a stale human.inc: would need the same change, not done.
                   Owner to say: worsening count 3; major share 0.22; one shared zone table for all rounds.
                   Game tests: test sheet section 1 rows 13-20; game.log clean.
+            N-186a OWNER 23:04 2026-12-04 "keep both for the wounds. Add spawns to the maps". Minor
+                  bleeding: 3 minor starts to worsen and the 22 percent major share of fragment
+                  wounds are confirmed by the owner (were [E], my estimates). Maps: 21 maps short
+                  of spawn points (survey E:/arsenal-tmp/wave23/spawns/report.md); job spawnfix
+                  running, result will be N-189.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on
