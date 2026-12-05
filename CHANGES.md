@@ -11,6 +11,36 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Fortification tab: blank button removed; smoke launcher messages moved to text keys (2026-12-05, not run in the game)
+
+Owner 2026-12-05: "why is this dead, I thought we made this button from the gear key?" and "Yes".
+- The fortification tab showed one empty "Button slot" cell for soldiers. It was the entry trench_deep in
+  set/panel_control/right_useitem.set, there since the imported mod, with no action file behind it (none
+  ever existed). It was not made from the gear button: the gear button is the tab button itself
+  (gc_cp_browse_useitem, now the fortification picture), which works. The Deep Foxhole button is the
+  hedgehog entry (hedgehog.set, key trench_deep) and stays. The dead entry is removed; the page has one cell
+  more for the other buttons.
+- Smoke launcher messages: the 153 message lines of set/interaction_entity/robz_smoke_launchers.inc now use
+  text keys component/robz_sl_* (94 new keys in localization/dlg_ingame/mod/component.inc) plus the existing
+  component/robz_asv_no_launcher. Texts unchanged on screen; now in the localization files like the other
+  messages, so a translation can change them.
+- Notes N-233; records E:/arsenal-tmp/wave23/fortbtn.records.md.
+
+## Fortification tab: blank button removed; smoke launcher messages moved to text keys (2026-12-05, not run in the game)
+
+Owner 2026-12-05: "why is this dead, I thought we made this button from the gear key?" and "Yes".
+- The fortification tab showed one empty "Button slot" cell for soldiers. It was the entry trench_deep in
+  set/panel_control/right_useitem.set, there since the imported mod, with no action file behind it (none
+  ever existed). It was not made from the gear button: the gear button is the tab button itself
+  (gc_cp_browse_useitem, now the fortification picture), which works. The Deep Foxhole button is the
+  hedgehog entry (hedgehog.set, key trench_deep) and stays. The dead entry is removed; the page has one cell
+  more for the other buttons.
+- Smoke launcher messages: the 153 message lines of set/interaction_entity/robz_smoke_launchers.inc now use
+  text keys component/robz_sl_* (94 new keys in localization/dlg_ingame/mod/component.inc) plus the existing
+  component/robz_asv_no_launcher. Texts unchanged on screen; now in the localization files like the other
+  messages, so a translation can change them.
+- Notes N-233; records E:/arsenal-tmp/wave23/fortbtn.records.md.
+
 ## Machine gun ammunition resupply: at most 250 rounds (2026-12-05, not run in the game)
 
 Owner 2026-12-05: "Adjust mg ammo resupplies to 250 max"

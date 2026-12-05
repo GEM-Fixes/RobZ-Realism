@@ -36,6 +36,11 @@
 ;   Bones: turret, body, and smoke_launcher_left / _right where the model has them. A missing bone CANNOT be detected in
 ;   script: the spawn just does nothing or starts at the model origin [I]; the fit list was checked against the models.
 ; Tags only (no flags). Alerts: one per define, robz_<pattern>_foreign_counter (notes/robz-script-alerts.md).
+; 2026-12-05 owner: "why is this dead, I thought we made this button from the gear key?" and "Yes" (move the launcher messages to keys).
+;   Job fortbtn: every launcher message is now a localization key component/robz_sl_* (localization/dlg_ingame/mod/
+;   component.inc); damage_report reads its text as a key (ui_damage_report.cpp:168), a plain text only showed because a
+;   missing key comes back as itself. Texts unchanged (each changed line says what it was). 152 lines, 94 keys; the
+;   no auto smoke line uses the existing key component/robz_asv_no_launcher (same text). No logic change, no new alert.
 ; --------------------------------------------------------------------------------------------------------------------
 
 ; --------------------------------------------------------------------------------------------------------------------
@@ -48,30 +53,30 @@
 	{on "smoke_launcher" overload	; overload: only the highest level runs, so a launcher reached at two levels spends one charge
 		{if tagged "smoke6_launched" {con "ROBZ-ALERT robz_ger_rack_foreign_counter: counter tag smoke6_launched is set on a 5-shot launcher, so a second launcher define (an old smoke_launcher_* call missed by phase 2) counts on this vehicle too, in robz_smoke_launchers.inc define robz_smoke_ger_rack"}}	; ALERT robz_ger_rack_foreign_counter (notes/robz-script-alerts.md)
 		{if tagged "smoke5_launched"
-			{damage_report "smoke_launcher" "Smoke grenades empty"}
+			{damage_report "smoke_launcher" "component/robz_sl_empty"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke grenades empty"
 			else tagged "smoke4_launched"
 			{tags add "smoke5_launched"}
 			{tags remove "smoke4_launched"}
-			{damage_report "smoke_launcher" "Smoke candle dropped (5 of 5)"}
+			{damage_report "smoke_launcher" "component/robz_sl_candle_drop_5_of_5"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke candle dropped (5 of 5)"
 			{spawn "robz_smoke_launch_rear_drop" "body" x}
 			else tagged "smoke3_launched"
 			{tags add "smoke4_launched"}
 			{tags remove "smoke3_launched"}
-			{damage_report "smoke_launcher" "Smoke candle dropped (4 of 5)"}
+			{damage_report "smoke_launcher" "component/robz_sl_candle_drop_4_of_5"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke candle dropped (4 of 5)"
 			{spawn "robz_smoke_launch_rear_drop" "body" x}
 			else tagged "smoke2_launched"
 			{tags add "smoke3_launched"}
 			{tags remove "smoke2_launched"}
-			{damage_report "smoke_launcher" "Smoke candle dropped (3 of 5)"}
+			{damage_report "smoke_launcher" "component/robz_sl_candle_drop_3_of_5"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke candle dropped (3 of 5)"
 			{spawn "robz_smoke_launch_rear_drop" "body" x}
 			else tagged "smoke1_launched"
 			{tags add "smoke2_launched"}
 			{tags remove "smoke1_launched"}
-			{damage_report "smoke_launcher" "Smoke candle dropped (2 of 5)"}
+			{damage_report "smoke_launcher" "component/robz_sl_candle_drop_2_of_5"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke candle dropped (2 of 5)"
 			{spawn "robz_smoke_launch_rear_drop" "body" x}
 			else
 			{tags add "smoke1_launched"}
-			{damage_report "smoke_launcher" "Smoke candle dropped (1 of 5)"}
+			{damage_report "smoke_launcher" "component/robz_sl_candle_drop_1_of_5"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke candle dropped (1 of 5)"
 			{spawn "robz_smoke_launch_rear_drop" "body" x}
 		}
 	}
@@ -85,30 +90,30 @@
 	{on "smoke_launcher" overload	; overload: only the highest level runs, so a launcher reached at two levels spends one charge
 		{if tagged "smoke6_launched" {con "ROBZ-ALERT robz_hun_rack_foreign_counter: counter tag smoke6_launched is set on a 5-shot launcher, so a second launcher define (an old smoke_launcher_* call missed by phase 2) counts on this vehicle too, in robz_smoke_launchers.inc define robz_smoke_hun_rack"}}	; ALERT robz_hun_rack_foreign_counter (notes/robz-script-alerts.md)
 		{if tagged "smoke5_launched"
-			{damage_report "smoke_launcher" "Smoke grenades empty"}
+			{damage_report "smoke_launcher" "component/robz_sl_empty"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke grenades empty"
 			else tagged "smoke4_launched"
 			{tags add "smoke5_launched"}
 			{tags remove "smoke4_launched"}
-			{damage_report "smoke_launcher" "Smoke candle dropped (5 of 5)"}
+			{damage_report "smoke_launcher" "component/robz_sl_candle_drop_5_of_5"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke candle dropped (5 of 5)"
 			{spawn "robz_smoke_launch_rear_drop" "body" x}
 			else tagged "smoke3_launched"
 			{tags add "smoke4_launched"}
 			{tags remove "smoke3_launched"}
-			{damage_report "smoke_launcher" "Smoke candle dropped (4 of 5)"}
+			{damage_report "smoke_launcher" "component/robz_sl_candle_drop_4_of_5"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke candle dropped (4 of 5)"
 			{spawn "robz_smoke_launch_rear_drop" "body" x}
 			else tagged "smoke2_launched"
 			{tags add "smoke3_launched"}
 			{tags remove "smoke2_launched"}
-			{damage_report "smoke_launcher" "Smoke candle dropped (3 of 5)"}
+			{damage_report "smoke_launcher" "component/robz_sl_candle_drop_3_of_5"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke candle dropped (3 of 5)"
 			{spawn "robz_smoke_launch_rear_drop" "body" x}
 			else tagged "smoke1_launched"
 			{tags add "smoke2_launched"}
 			{tags remove "smoke1_launched"}
-			{damage_report "smoke_launcher" "Smoke candle dropped (2 of 5)"}
+			{damage_report "smoke_launcher" "component/robz_sl_candle_drop_2_of_5"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke candle dropped (2 of 5)"
 			{spawn "robz_smoke_launch_rear_drop" "body" x}
 			else
 			{tags add "smoke1_launched"}
-			{damage_report "smoke_launcher" "Smoke candle dropped (1 of 5)"}
+			{damage_report "smoke_launcher" "component/robz_sl_candle_drop_1_of_5"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke candle dropped (1 of 5)"
 			{spawn "robz_smoke_launch_rear_drop" "body" x}
 		}
 	}
@@ -122,25 +127,25 @@
 	{on "smoke_launcher" overload	; overload: only the highest level runs, so a launcher reached at two levels spends one charge
 		{if tagged "smoke5_launched" {con "ROBZ-ALERT robz_ita_box_foreign_counter: counter tag smoke5_launched is set on a 4-shot launcher, so a second launcher define (an old smoke_launcher_* call missed by phase 2) counts on this vehicle too, in robz_smoke_launchers.inc define robz_smoke_ita_box"}}	; ALERT robz_ita_box_foreign_counter (notes/robz-script-alerts.md)
 		{if tagged "smoke4_launched"
-			{damage_report "smoke_launcher" "Smoke grenades empty"}
+			{damage_report "smoke_launcher" "component/robz_sl_empty"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke grenades empty"
 			else tagged "smoke3_launched"
 			{tags add "smoke4_launched"}
 			{tags remove "smoke3_launched"}
-			{damage_report "smoke_launcher" "Smoke candle dropped (4 of 4)"}
+			{damage_report "smoke_launcher" "component/robz_sl_candle_drop_4_of_4"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke candle dropped (4 of 4)"
 			{spawn "robz_smoke_launch_rear_drop" "body" x}
 			else tagged "smoke2_launched"
 			{tags add "smoke3_launched"}
 			{tags remove "smoke2_launched"}
-			{damage_report "smoke_launcher" "Smoke candle dropped (3 of 4)"}
+			{damage_report "smoke_launcher" "component/robz_sl_candle_drop_3_of_4"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke candle dropped (3 of 4)"
 			{spawn "robz_smoke_launch_rear_drop" "body" x}
 			else tagged "smoke1_launched"
 			{tags add "smoke2_launched"}
 			{tags remove "smoke1_launched"}
-			{damage_report "smoke_launcher" "Smoke candle dropped (2 of 4)"}
+			{damage_report "smoke_launcher" "component/robz_sl_candle_drop_2_of_4"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke candle dropped (2 of 4)"
 			{spawn "robz_smoke_launch_rear_drop" "body" x}
 			else
 			{tags add "smoke1_launched"}
-			{damage_report "smoke_launcher" "Smoke candle dropped (1 of 4)"}
+			{damage_report "smoke_launcher" "component/robz_sl_candle_drop_1_of_4"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke candle dropped (1 of 4)"
 			{spawn "robz_smoke_launch_rear_drop" "body" x}
 		}
 	}
@@ -154,11 +159,11 @@
 	{on "smoke_launcher" overload	; overload: only the highest level runs, so a launcher reached at two levels spends one charge
 		{if tagged "smoke3_launched" {con "ROBZ-ALERT robz_sov_mdsh_foreign_counter: counter tag smoke3_launched is set on a 2-shot launcher, so a second launcher define (an old smoke_launcher_* call missed by phase 2) counts on this vehicle too, in robz_smoke_launchers.inc define robz_smoke_sov_mdsh"}}	; ALERT robz_sov_mdsh_foreign_counter (notes/robz-script-alerts.md)
 		{if tagged "smoke2_launched"
-			{damage_report "smoke_launcher" "Smoke grenades empty"}
+			{damage_report "smoke_launcher" "component/robz_sl_empty"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke grenades empty"
 			else tagged "smoke1_launched"
 			{tags add "smoke2_launched"}
 			{tags remove "smoke1_launched"}
-			{damage_report "smoke_launcher" "Smoke canister lit (2 of 2)"}
+			{damage_report "smoke_launcher" "component/robz_sl_canister_2_of_2"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke canister lit (2 of 2)"
 			{spawn "robz_smoke_launch_rear_drop" "body" x}
 			{delay 5 {if not tagged "destroyed" {spawn "robz_smoke_launch_rear_drop" "body" x}}}
 			{delay 10 {if not tagged "destroyed" {spawn "robz_smoke_launch_rear_drop" "body" x}}}
@@ -171,7 +176,7 @@
 			{delay 45 {if not tagged "destroyed" {spawn "robz_smoke_launch_rear_drop" "body" x}}}
 			else
 			{tags add "smoke1_launched"}
-			{damage_report "smoke_launcher" "Smoke canister lit (1 of 2)"}
+			{damage_report "smoke_launcher" "component/robz_sl_canister_1_of_2"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke canister lit (1 of 2)"
 			{spawn "robz_smoke_launch_rear_drop" "body" x}
 			{delay 5 {if not tagged "destroyed" {spawn "robz_smoke_launch_rear_drop" "body" x}}}
 			{delay 10 {if not tagged "destroyed" {spawn "robz_smoke_launch_rear_drop" "body" x}}}
@@ -194,35 +199,35 @@
 	{on "smoke_launcher" overload	; overload: only the highest level runs, so a launcher reached at two levels spends one charge
 		{if tagged "smoke7_launched" {con "ROBZ-ALERT robz_ger_cups_foreign_counter: counter tag smoke7_launched is set on a 6-shot launcher, so a second launcher define (an old smoke_launcher_* call missed by phase 2) counts on this vehicle too, in robz_smoke_launchers.inc define robz_smoke_ger_cups"}}	; ALERT robz_ger_cups_foreign_counter (notes/robz-script-alerts.md)
 		{if tagged "smoke6_launched"
-			{damage_report "smoke_launcher" "Smoke grenades empty"}
+			{damage_report "smoke_launcher" "component/robz_sl_empty"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke grenades empty"
 			else tagged "smoke5_launched"
 			{tags add "smoke6_launched"}
 			{tags remove "smoke5_launched"}
-			{damage_report "smoke_launcher" "Smoke launched (6 of 6)"}
+			{damage_report "smoke_launcher" "component/robz_sl_launched_6_of_6"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke launched (6 of 6)"
 			{spawn "robz_smoke_launch_ger_cup_l3" "turret" x}
 			else tagged "smoke4_launched"
 			{tags add "smoke5_launched"}
 			{tags remove "smoke4_launched"}
-			{damage_report "smoke_launcher" "Smoke launched (5 of 6)"}
+			{damage_report "smoke_launcher" "component/robz_sl_launched_5_of_6"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke launched (5 of 6)"
 			{spawn "robz_smoke_launch_ger_cup_r3" "turret" x}
 			else tagged "smoke3_launched"
 			{tags add "smoke4_launched"}
 			{tags remove "smoke3_launched"}
-			{damage_report "smoke_launcher" "Smoke launched (4 of 6)"}
+			{damage_report "smoke_launcher" "component/robz_sl_launched_4_of_6"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke launched (4 of 6)"
 			{spawn "robz_smoke_launch_ger_cup_l2" "turret" x}
 			else tagged "smoke2_launched"
 			{tags add "smoke3_launched"}
 			{tags remove "smoke2_launched"}
-			{damage_report "smoke_launcher" "Smoke launched (3 of 6)"}
+			{damage_report "smoke_launcher" "component/robz_sl_launched_3_of_6"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke launched (3 of 6)"
 			{spawn "robz_smoke_launch_ger_cup_r2" "turret" x}
 			else tagged "smoke1_launched"
 			{tags add "smoke2_launched"}
 			{tags remove "smoke1_launched"}
-			{damage_report "smoke_launcher" "Smoke launched (2 of 6)"}
+			{damage_report "smoke_launcher" "component/robz_sl_launched_2_of_6"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke launched (2 of 6)"
 			{spawn "robz_smoke_launch_ger_cup_l1" "turret" x}
 			else
 			{tags add "smoke1_launched"}
-			{damage_report "smoke_launcher" "Smoke launched (1 of 6)"}
+			{damage_report "smoke_launcher" "component/robz_sl_launched_1_of_6"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke launched (1 of 6)"
 			{spawn "robz_smoke_launch_ger_cup_r1" "turret" x}
 		}
 	}
@@ -236,35 +241,35 @@
 	{on "smoke_launcher" overload	; overload: only the highest level runs, so a launcher reached at two levels spends one charge
 		{if tagged "smoke7_launched" {con "ROBZ-ALERT robz_ger_cups_sides_foreign_counter: counter tag smoke7_launched is set on a 6-shot launcher, so a second launcher define (an old smoke_launcher_* call missed by phase 2) counts on this vehicle too, in robz_smoke_launchers.inc define robz_smoke_ger_cups_sides"}}	; ALERT robz_ger_cups_sides_foreign_counter (notes/robz-script-alerts.md)
 		{if tagged "smoke6_launched"
-			{damage_report "smoke_launcher" "Smoke grenades empty"}
+			{damage_report "smoke_launcher" "component/robz_sl_empty"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke grenades empty"
 			else tagged "smoke5_launched"
 			{tags add "smoke6_launched"}
 			{tags remove "smoke5_launched"}
-			{damage_report "smoke_launcher" "Smoke launched (6 of 6)"}
+			{damage_report "smoke_launcher" "component/robz_sl_launched_6_of_6"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke launched (6 of 6)"
 			{spawn "robz_smoke_launch_ger_cupside_l3" "smoke_launcher_left" x}
 			else tagged "smoke4_launched"
 			{tags add "smoke5_launched"}
 			{tags remove "smoke4_launched"}
-			{damage_report "smoke_launcher" "Smoke launched (5 of 6)"}
+			{damage_report "smoke_launcher" "component/robz_sl_launched_5_of_6"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke launched (5 of 6)"
 			{spawn "robz_smoke_launch_ger_cupside_r3" "smoke_launcher_right" x}
 			else tagged "smoke3_launched"
 			{tags add "smoke4_launched"}
 			{tags remove "smoke3_launched"}
-			{damage_report "smoke_launcher" "Smoke launched (4 of 6)"}
+			{damage_report "smoke_launcher" "component/robz_sl_launched_4_of_6"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke launched (4 of 6)"
 			{spawn "robz_smoke_launch_ger_cupside_l2" "smoke_launcher_left" x}
 			else tagged "smoke2_launched"
 			{tags add "smoke3_launched"}
 			{tags remove "smoke2_launched"}
-			{damage_report "smoke_launcher" "Smoke launched (3 of 6)"}
+			{damage_report "smoke_launcher" "component/robz_sl_launched_3_of_6"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke launched (3 of 6)"
 			{spawn "robz_smoke_launch_ger_cupside_r2" "smoke_launcher_right" x}
 			else tagged "smoke1_launched"
 			{tags add "smoke2_launched"}
 			{tags remove "smoke1_launched"}
-			{damage_report "smoke_launcher" "Smoke launched (2 of 6)"}
+			{damage_report "smoke_launcher" "component/robz_sl_launched_2_of_6"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke launched (2 of 6)"
 			{spawn "robz_smoke_launch_ger_cupside_l1" "smoke_launcher_left" x}
 			else
 			{tags add "smoke1_launched"}
-			{damage_report "smoke_launcher" "Smoke launched (1 of 6)"}
+			{damage_report "smoke_launcher" "component/robz_sl_launched_1_of_6"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke launched (1 of 6)"
 			{spawn "robz_smoke_launch_ger_cupside_r1" "smoke_launcher_right" x}
 		}
 	}
@@ -278,35 +283,35 @@
 	{on "smoke_launcher" overload	; overload: only the highest level runs, so a launcher reached at two levels spends one charge
 		{if tagged "smoke7_launched" {con "ROBZ-ALERT robz_ger_cups_hull_foreign_counter: counter tag smoke7_launched is set on a 6-shot launcher, so a second launcher define (an old smoke_launcher_* call missed by phase 2) counts on this vehicle too, in robz_smoke_launchers.inc define robz_smoke_ger_cups_hull"}}	; ALERT robz_ger_cups_hull_foreign_counter (notes/robz-script-alerts.md)
 		{if tagged "smoke6_launched"
-			{damage_report "smoke_launcher" "Smoke grenades empty"}
+			{damage_report "smoke_launcher" "component/robz_sl_empty"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke grenades empty"
 			else tagged "smoke5_launched"
 			{tags add "smoke6_launched"}
 			{tags remove "smoke5_launched"}
-			{damage_report "smoke_launcher" "Smoke launched (6 of 6)"}
+			{damage_report "smoke_launcher" "component/robz_sl_launched_6_of_6"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke launched (6 of 6)"
 			{spawn "robz_smoke_launch_ger_cuphull_l3" "body" x}
 			else tagged "smoke4_launched"
 			{tags add "smoke5_launched"}
 			{tags remove "smoke4_launched"}
-			{damage_report "smoke_launcher" "Smoke launched (5 of 6)"}
+			{damage_report "smoke_launcher" "component/robz_sl_launched_5_of_6"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke launched (5 of 6)"
 			{spawn "robz_smoke_launch_ger_cuphull_r3" "body" x}
 			else tagged "smoke3_launched"
 			{tags add "smoke4_launched"}
 			{tags remove "smoke3_launched"}
-			{damage_report "smoke_launcher" "Smoke launched (4 of 6)"}
+			{damage_report "smoke_launcher" "component/robz_sl_launched_4_of_6"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke launched (4 of 6)"
 			{spawn "robz_smoke_launch_ger_cuphull_l2" "body" x}
 			else tagged "smoke2_launched"
 			{tags add "smoke3_launched"}
 			{tags remove "smoke2_launched"}
-			{damage_report "smoke_launcher" "Smoke launched (3 of 6)"}
+			{damage_report "smoke_launcher" "component/robz_sl_launched_3_of_6"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke launched (3 of 6)"
 			{spawn "robz_smoke_launch_ger_cuphull_r2" "body" x}
 			else tagged "smoke1_launched"
 			{tags add "smoke2_launched"}
 			{tags remove "smoke1_launched"}
-			{damage_report "smoke_launcher" "Smoke launched (2 of 6)"}
+			{damage_report "smoke_launcher" "component/robz_sl_launched_2_of_6"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke launched (2 of 6)"
 			{spawn "robz_smoke_launch_ger_cuphull_l1" "body" x}
 			else
 			{tags add "smoke1_launched"}
-			{damage_report "smoke_launcher" "Smoke launched (1 of 6)"}
+			{damage_report "smoke_launcher" "component/robz_sl_launched_1_of_6"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke launched (1 of 6)"
 			{spawn "robz_smoke_launch_ger_cuphull_r1" "body" x}
 		}
 	}
@@ -320,13 +325,13 @@
 	{on "smoke_launcher" overload	; overload: only the highest level runs, so a launcher reached at two levels spends one charge
 		{if tagged "smoke11_launched" {con "ROBZ-ALERT robz_ger_nvw_foreign_counter: counter tag smoke11_launched is set on a 10-shot launcher, so a second launcher define (an old smoke_launcher_* call missed by phase 2) counts on this vehicle too, in robz_smoke_launchers.inc define robz_smoke_ger_nvw"}}	; ALERT robz_ger_nvw_foreign_counter (notes/robz-script-alerts.md)
 		{if tagged "smoke_reloading"
-			{damage_report "smoke_launcher" "Smoke reloading..."}
+			{damage_report "smoke_launcher" "component/robz_sl_reloading"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke reloading..."
 			else tagged "smoke10_launched"
-			{damage_report "smoke_launcher" "Smoke grenades empty"}
+			{damage_report "smoke_launcher" "component/robz_sl_empty"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke grenades empty"
 			else tagged "smoke9_launched"
 			{tags add "smoke10_launched"}
 			{tags remove "smoke9_launched"}
-			{damage_report "smoke_launcher" "Smoke launched (10 of 10)"}
+			{damage_report "smoke_launcher" "component/robz_sl_launched_10_of_10"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke launched (10 of 10)"
 			{if rand 0.33
 				{spawn "robz_smoke_launch_ger_nvw_0" "turret" x}
 				else rand 0.5
@@ -337,7 +342,7 @@
 			else tagged "smoke8_launched"
 			{tags add "smoke9_launched"}
 			{tags remove "smoke8_launched"}
-			{damage_report "smoke_launcher" "Smoke launched (9 of 10)"}
+			{damage_report "smoke_launcher" "component/robz_sl_launched_9_of_10"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke launched (9 of 10)"
 			{if rand 0.33
 				{spawn "robz_smoke_launch_ger_nvw_0" "turret" x}
 				else rand 0.5
@@ -350,7 +355,7 @@
 			else tagged "smoke7_launched"
 			{tags add "smoke8_launched"}
 			{tags remove "smoke7_launched"}
-			{damage_report "smoke_launcher" "Smoke launched (8 of 10)"}
+			{damage_report "smoke_launcher" "component/robz_sl_launched_8_of_10"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke launched (8 of 10)"
 			{if rand 0.33
 				{spawn "robz_smoke_launch_ger_nvw_0" "turret" x}
 				else rand 0.5
@@ -363,7 +368,7 @@
 			else tagged "smoke6_launched"
 			{tags add "smoke7_launched"}
 			{tags remove "smoke6_launched"}
-			{damage_report "smoke_launcher" "Smoke launched (7 of 10)"}
+			{damage_report "smoke_launcher" "component/robz_sl_launched_7_of_10"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke launched (7 of 10)"
 			{if rand 0.33
 				{spawn "robz_smoke_launch_ger_nvw_0" "turret" x}
 				else rand 0.5
@@ -376,7 +381,7 @@
 			else tagged "smoke5_launched"
 			{tags add "smoke6_launched"}
 			{tags remove "smoke5_launched"}
-			{damage_report "smoke_launcher" "Smoke launched (6 of 10)"}
+			{damage_report "smoke_launcher" "component/robz_sl_launched_6_of_10"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke launched (6 of 10)"
 			{if rand 0.33
 				{spawn "robz_smoke_launch_ger_nvw_0" "turret" x}
 				else rand 0.5
@@ -389,7 +394,7 @@
 			else tagged "smoke4_launched"
 			{tags add "smoke5_launched"}
 			{tags remove "smoke4_launched"}
-			{damage_report "smoke_launcher" "Smoke launched (5 of 10)"}
+			{damage_report "smoke_launcher" "component/robz_sl_launched_5_of_10"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke launched (5 of 10)"
 			{if rand 0.33
 				{spawn "robz_smoke_launch_ger_nvw_0" "turret" x}
 				else rand 0.5
@@ -402,7 +407,7 @@
 			else tagged "smoke3_launched"
 			{tags add "smoke4_launched"}
 			{tags remove "smoke3_launched"}
-			{damage_report "smoke_launcher" "Smoke launched (4 of 10)"}
+			{damage_report "smoke_launcher" "component/robz_sl_launched_4_of_10"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke launched (4 of 10)"
 			{if rand 0.33
 				{spawn "robz_smoke_launch_ger_nvw_0" "turret" x}
 				else rand 0.5
@@ -415,7 +420,7 @@
 			else tagged "smoke2_launched"
 			{tags add "smoke3_launched"}
 			{tags remove "smoke2_launched"}
-			{damage_report "smoke_launcher" "Smoke launched (3 of 10)"}
+			{damage_report "smoke_launcher" "component/robz_sl_launched_3_of_10"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke launched (3 of 10)"
 			{if rand 0.33
 				{spawn "robz_smoke_launch_ger_nvw_0" "turret" x}
 				else rand 0.5
@@ -428,7 +433,7 @@
 			else tagged "smoke1_launched"
 			{tags add "smoke2_launched"}
 			{tags remove "smoke1_launched"}
-			{damage_report "smoke_launcher" "Smoke launched (2 of 10)"}
+			{damage_report "smoke_launcher" "component/robz_sl_launched_2_of_10"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke launched (2 of 10)"
 			{if rand 0.33
 				{spawn "robz_smoke_launch_ger_nvw_0" "turret" x}
 				else rand 0.5
@@ -440,7 +445,7 @@
 			{delay 4 {tags remove "smoke_reloading"}}
 			else
 			{tags add "smoke1_launched"}
-			{damage_report "smoke_launcher" "Smoke launched (1 of 10)"}
+			{damage_report "smoke_launcher" "component/robz_sl_launched_1_of_10"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke launched (1 of 10)"
 			{if rand 0.33
 				{spawn "robz_smoke_launch_ger_nvw_0" "turret" x}
 				else rand 0.5
@@ -462,13 +467,13 @@
 	{on "smoke_launcher" overload	; overload: only the highest level runs, so a launcher reached at two levels spends one charge
 		{if tagged "smoke11_launched" {con "ROBZ-ALERT robz_ger_nvw_hull_foreign_counter: counter tag smoke11_launched is set on a 10-shot launcher, so a second launcher define (an old smoke_launcher_* call missed by phase 2) counts on this vehicle too, in robz_smoke_launchers.inc define robz_smoke_ger_nvw_hull"}}	; ALERT robz_ger_nvw_hull_foreign_counter (notes/robz-script-alerts.md)
 		{if tagged "smoke_reloading"
-			{damage_report "smoke_launcher" "Smoke reloading..."}
+			{damage_report "smoke_launcher" "component/robz_sl_reloading"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke reloading..."
 			else tagged "smoke10_launched"
-			{damage_report "smoke_launcher" "Smoke grenades empty"}
+			{damage_report "smoke_launcher" "component/robz_sl_empty"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke grenades empty"
 			else tagged "smoke9_launched"
 			{tags add "smoke10_launched"}
 			{tags remove "smoke9_launched"}
-			{damage_report "smoke_launcher" "Smoke launched (10 of 10)"}
+			{damage_report "smoke_launcher" "component/robz_sl_launched_10_of_10"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke launched (10 of 10)"
 			{if rand 0.33
 				{spawn "robz_smoke_launch_ger_nvwhull_0" "body" x}
 				else rand 0.5
@@ -479,7 +484,7 @@
 			else tagged "smoke8_launched"
 			{tags add "smoke9_launched"}
 			{tags remove "smoke8_launched"}
-			{damage_report "smoke_launcher" "Smoke launched (9 of 10)"}
+			{damage_report "smoke_launcher" "component/robz_sl_launched_9_of_10"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke launched (9 of 10)"
 			{if rand 0.33
 				{spawn "robz_smoke_launch_ger_nvwhull_0" "body" x}
 				else rand 0.5
@@ -492,7 +497,7 @@
 			else tagged "smoke7_launched"
 			{tags add "smoke8_launched"}
 			{tags remove "smoke7_launched"}
-			{damage_report "smoke_launcher" "Smoke launched (8 of 10)"}
+			{damage_report "smoke_launcher" "component/robz_sl_launched_8_of_10"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke launched (8 of 10)"
 			{if rand 0.33
 				{spawn "robz_smoke_launch_ger_nvwhull_0" "body" x}
 				else rand 0.5
@@ -505,7 +510,7 @@
 			else tagged "smoke6_launched"
 			{tags add "smoke7_launched"}
 			{tags remove "smoke6_launched"}
-			{damage_report "smoke_launcher" "Smoke launched (7 of 10)"}
+			{damage_report "smoke_launcher" "component/robz_sl_launched_7_of_10"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke launched (7 of 10)"
 			{if rand 0.33
 				{spawn "robz_smoke_launch_ger_nvwhull_0" "body" x}
 				else rand 0.5
@@ -518,7 +523,7 @@
 			else tagged "smoke5_launched"
 			{tags add "smoke6_launched"}
 			{tags remove "smoke5_launched"}
-			{damage_report "smoke_launcher" "Smoke launched (6 of 10)"}
+			{damage_report "smoke_launcher" "component/robz_sl_launched_6_of_10"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke launched (6 of 10)"
 			{if rand 0.33
 				{spawn "robz_smoke_launch_ger_nvwhull_0" "body" x}
 				else rand 0.5
@@ -531,7 +536,7 @@
 			else tagged "smoke4_launched"
 			{tags add "smoke5_launched"}
 			{tags remove "smoke4_launched"}
-			{damage_report "smoke_launcher" "Smoke launched (5 of 10)"}
+			{damage_report "smoke_launcher" "component/robz_sl_launched_5_of_10"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke launched (5 of 10)"
 			{if rand 0.33
 				{spawn "robz_smoke_launch_ger_nvwhull_0" "body" x}
 				else rand 0.5
@@ -544,7 +549,7 @@
 			else tagged "smoke3_launched"
 			{tags add "smoke4_launched"}
 			{tags remove "smoke3_launched"}
-			{damage_report "smoke_launcher" "Smoke launched (4 of 10)"}
+			{damage_report "smoke_launcher" "component/robz_sl_launched_4_of_10"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke launched (4 of 10)"
 			{if rand 0.33
 				{spawn "robz_smoke_launch_ger_nvwhull_0" "body" x}
 				else rand 0.5
@@ -557,7 +562,7 @@
 			else tagged "smoke2_launched"
 			{tags add "smoke3_launched"}
 			{tags remove "smoke2_launched"}
-			{damage_report "smoke_launcher" "Smoke launched (3 of 10)"}
+			{damage_report "smoke_launcher" "component/robz_sl_launched_3_of_10"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke launched (3 of 10)"
 			{if rand 0.33
 				{spawn "robz_smoke_launch_ger_nvwhull_0" "body" x}
 				else rand 0.5
@@ -570,7 +575,7 @@
 			else tagged "smoke1_launched"
 			{tags add "smoke2_launched"}
 			{tags remove "smoke1_launched"}
-			{damage_report "smoke_launcher" "Smoke launched (2 of 10)"}
+			{damage_report "smoke_launcher" "component/robz_sl_launched_2_of_10"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke launched (2 of 10)"
 			{if rand 0.33
 				{spawn "robz_smoke_launch_ger_nvwhull_0" "body" x}
 				else rand 0.5
@@ -582,7 +587,7 @@
 			{delay 4 {tags remove "smoke_reloading"}}
 			else
 			{tags add "smoke1_launched"}
-			{damage_report "smoke_launcher" "Smoke launched (1 of 10)"}
+			{damage_report "smoke_launcher" "component/robz_sl_launched_1_of_10"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke launched (1 of 10)"
 			{if rand 0.33
 				{spawn "robz_smoke_launch_ger_nvwhull_0" "body" x}
 				else rand 0.5
@@ -604,15 +609,15 @@
 	{on "smoke_launcher" overload	; overload: only the highest level runs, so a launcher reached at two levels spends one charge
 		{if tagged "smoke3_launched" {con "ROBZ-ALERT robz_gb_4inch_foreign_counter: counter tag smoke3_launched is set on a 2-shot launcher, so a second launcher define (an old smoke_launcher_* call missed by phase 2) counts on this vehicle too, in robz_smoke_launchers.inc define robz_smoke_gb_4inch"}}	; ALERT robz_gb_4inch_foreign_counter (notes/robz-script-alerts.md)
 		{if tagged "smoke2_launched"
-			{damage_report "smoke_launcher" "Smoke grenades empty"}
+			{damage_report "smoke_launcher" "component/robz_sl_empty"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke grenades empty"
 			else tagged "smoke1_launched"
 			{tags add "smoke2_launched"}
 			{tags remove "smoke1_launched"}
-			{damage_report "smoke_launcher" "Smoke launched (2 of 2)"}
+			{damage_report "smoke_launcher" "component/robz_sl_launched_2_of_2"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke launched (2 of 2)"
 			{spawn "robz_smoke_launch_gb_4inch_l" "turret" x}
 			else
 			{tags add "smoke1_launched"}
-			{damage_report "smoke_launcher" "Smoke launched (1 of 2)"}
+			{damage_report "smoke_launcher" "component/robz_sl_launched_1_of_2"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke launched (1 of 2)"
 			{spawn "robz_smoke_launch_gb_4inch_r" "turret" x}
 		}
 	}
@@ -626,213 +631,213 @@
 	{on "smoke_launcher" overload	; overload: only the highest level runs, so a launcher reached at two levels spends one charge
 		{if tagged "smoke31_launched" {con "ROBZ-ALERT robz_gb_2inch_foreign_counter: counter tag smoke31_launched is set on a 30-shot launcher, so a second launcher define (an old smoke_launcher_* call missed by phase 2) counts on this vehicle too, in robz_smoke_launchers.inc define robz_smoke_gb_2inch"}}	; ALERT robz_gb_2inch_foreign_counter (notes/robz-script-alerts.md)
 		{if tagged "smoke_reloading"
-			{damage_report "smoke_launcher" "Smoke reloading..."}
+			{damage_report "smoke_launcher" "component/robz_sl_reloading"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke reloading..."
 			else tagged "smoke30_launched"
-			{damage_report "smoke_launcher" "Smoke grenades empty"}
+			{damage_report "smoke_launcher" "component/robz_sl_empty"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke grenades empty"
 			else tagged "smoke29_launched"
 			{tags add "smoke30_launched"}
 			{tags remove "smoke29_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (30 of 30)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_30_of_30"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (30 of 30)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			else tagged "smoke28_launched"
 			{tags add "smoke29_launched"}
 			{tags remove "smoke28_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (29 of 30)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_29_of_30"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (29 of 30)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			{tags add "smoke_reloading"}
 			{delay 4 {tags remove "smoke_reloading"}}
 			else tagged "smoke27_launched"
 			{tags add "smoke28_launched"}
 			{tags remove "smoke27_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (28 of 30)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_28_of_30"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (28 of 30)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			{tags add "smoke_reloading"}
 			{delay 4 {tags remove "smoke_reloading"}}
 			else tagged "smoke26_launched"
 			{tags add "smoke27_launched"}
 			{tags remove "smoke26_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (27 of 30)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_27_of_30"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (27 of 30)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			{tags add "smoke_reloading"}
 			{delay 4 {tags remove "smoke_reloading"}}
 			else tagged "smoke25_launched"
 			{tags add "smoke26_launched"}
 			{tags remove "smoke25_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (26 of 30)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_26_of_30"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (26 of 30)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			{tags add "smoke_reloading"}
 			{delay 4 {tags remove "smoke_reloading"}}
 			else tagged "smoke24_launched"
 			{tags add "smoke25_launched"}
 			{tags remove "smoke24_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (25 of 30)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_25_of_30"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (25 of 30)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			{tags add "smoke_reloading"}
 			{delay 4 {tags remove "smoke_reloading"}}
 			else tagged "smoke23_launched"
 			{tags add "smoke24_launched"}
 			{tags remove "smoke23_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (24 of 30)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_24_of_30"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (24 of 30)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			{tags add "smoke_reloading"}
 			{delay 4 {tags remove "smoke_reloading"}}
 			else tagged "smoke22_launched"
 			{tags add "smoke23_launched"}
 			{tags remove "smoke22_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (23 of 30)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_23_of_30"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (23 of 30)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			{tags add "smoke_reloading"}
 			{delay 4 {tags remove "smoke_reloading"}}
 			else tagged "smoke21_launched"
 			{tags add "smoke22_launched"}
 			{tags remove "smoke21_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (22 of 30)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_22_of_30"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (22 of 30)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			{tags add "smoke_reloading"}
 			{delay 4 {tags remove "smoke_reloading"}}
 			else tagged "smoke20_launched"
 			{tags add "smoke21_launched"}
 			{tags remove "smoke20_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (21 of 30)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_21_of_30"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (21 of 30)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			{tags add "smoke_reloading"}
 			{delay 4 {tags remove "smoke_reloading"}}
 			else tagged "smoke19_launched"
 			{tags add "smoke20_launched"}
 			{tags remove "smoke19_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (20 of 30)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_20_of_30"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (20 of 30)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			{tags add "smoke_reloading"}
 			{delay 4 {tags remove "smoke_reloading"}}
 			else tagged "smoke18_launched"
 			{tags add "smoke19_launched"}
 			{tags remove "smoke18_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (19 of 30)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_19_of_30"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (19 of 30)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			{tags add "smoke_reloading"}
 			{delay 4 {tags remove "smoke_reloading"}}
 			else tagged "smoke17_launched"
 			{tags add "smoke18_launched"}
 			{tags remove "smoke17_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (18 of 30)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_18_of_30"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (18 of 30)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			{tags add "smoke_reloading"}
 			{delay 4 {tags remove "smoke_reloading"}}
 			else tagged "smoke16_launched"
 			{tags add "smoke17_launched"}
 			{tags remove "smoke16_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (17 of 30)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_17_of_30"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (17 of 30)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			{tags add "smoke_reloading"}
 			{delay 4 {tags remove "smoke_reloading"}}
 			else tagged "smoke15_launched"
 			{tags add "smoke16_launched"}
 			{tags remove "smoke15_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (16 of 30)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_16_of_30"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (16 of 30)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			{tags add "smoke_reloading"}
 			{delay 4 {tags remove "smoke_reloading"}}
 			else tagged "smoke14_launched"
 			{tags add "smoke15_launched"}
 			{tags remove "smoke14_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (15 of 30)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_15_of_30"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (15 of 30)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			{tags add "smoke_reloading"}
 			{delay 4 {tags remove "smoke_reloading"}}
 			else tagged "smoke13_launched"
 			{tags add "smoke14_launched"}
 			{tags remove "smoke13_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (14 of 30)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_14_of_30"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (14 of 30)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			{tags add "smoke_reloading"}
 			{delay 4 {tags remove "smoke_reloading"}}
 			else tagged "smoke12_launched"
 			{tags add "smoke13_launched"}
 			{tags remove "smoke12_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (13 of 30)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_13_of_30"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (13 of 30)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			{tags add "smoke_reloading"}
 			{delay 4 {tags remove "smoke_reloading"}}
 			else tagged "smoke11_launched"
 			{tags add "smoke12_launched"}
 			{tags remove "smoke11_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (12 of 30)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_12_of_30"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (12 of 30)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			{tags add "smoke_reloading"}
 			{delay 4 {tags remove "smoke_reloading"}}
 			else tagged "smoke10_launched"
 			{tags add "smoke11_launched"}
 			{tags remove "smoke10_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (11 of 30)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_11_of_30"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (11 of 30)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			{tags add "smoke_reloading"}
 			{delay 4 {tags remove "smoke_reloading"}}
 			else tagged "smoke9_launched"
 			{tags add "smoke10_launched"}
 			{tags remove "smoke9_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (10 of 30)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_10_of_30"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (10 of 30)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			{tags add "smoke_reloading"}
 			{delay 4 {tags remove "smoke_reloading"}}
 			else tagged "smoke8_launched"
 			{tags add "smoke9_launched"}
 			{tags remove "smoke8_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (9 of 30)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_9_of_30"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (9 of 30)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			{tags add "smoke_reloading"}
 			{delay 4 {tags remove "smoke_reloading"}}
 			else tagged "smoke7_launched"
 			{tags add "smoke8_launched"}
 			{tags remove "smoke7_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (8 of 30)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_8_of_30"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (8 of 30)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			{tags add "smoke_reloading"}
 			{delay 4 {tags remove "smoke_reloading"}}
 			else tagged "smoke6_launched"
 			{tags add "smoke7_launched"}
 			{tags remove "smoke6_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (7 of 30)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_7_of_30"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (7 of 30)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			{tags add "smoke_reloading"}
 			{delay 4 {tags remove "smoke_reloading"}}
 			else tagged "smoke5_launched"
 			{tags add "smoke6_launched"}
 			{tags remove "smoke5_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (6 of 30)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_6_of_30"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (6 of 30)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			{tags add "smoke_reloading"}
 			{delay 4 {tags remove "smoke_reloading"}}
 			else tagged "smoke4_launched"
 			{tags add "smoke5_launched"}
 			{tags remove "smoke4_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (5 of 30)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_5_of_30"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (5 of 30)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			{tags add "smoke_reloading"}
 			{delay 4 {tags remove "smoke_reloading"}}
 			else tagged "smoke3_launched"
 			{tags add "smoke4_launched"}
 			{tags remove "smoke3_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (4 of 30)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_4_of_30"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (4 of 30)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			{tags add "smoke_reloading"}
 			{delay 4 {tags remove "smoke_reloading"}}
 			else tagged "smoke2_launched"
 			{tags add "smoke3_launched"}
 			{tags remove "smoke2_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (3 of 30)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_3_of_30"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (3 of 30)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			{tags add "smoke_reloading"}
 			{delay 4 {tags remove "smoke_reloading"}}
 			else tagged "smoke1_launched"
 			{tags add "smoke2_launched"}
 			{tags remove "smoke1_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (2 of 30)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_2_of_30"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (2 of 30)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			{tags add "smoke_reloading"}
 			{delay 4 {tags remove "smoke_reloading"}}
 			else
 			{tags add "smoke1_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (1 of 30)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_1_of_30"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (1 of 30)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			{tags add "smoke_reloading"}
 			{delay 4 {tags remove "smoke_reloading"}}
@@ -848,129 +853,129 @@
 	{on "smoke_launcher" overload	; overload: only the highest level runs, so a launcher reached at two levels spends one charge
 		{if tagged "smoke19_launched" {con "ROBZ-ALERT robz_us_m3_foreign_counter: counter tag smoke19_launched is set on a 18-shot launcher, so a second launcher define (an old smoke_launcher_* call missed by phase 2) counts on this vehicle too, in robz_smoke_launchers.inc define robz_smoke_us_m3"}}	; ALERT robz_us_m3_foreign_counter (notes/robz-script-alerts.md)
 		{if tagged "smoke_reloading"
-			{damage_report "smoke_launcher" "Smoke reloading..."}
+			{damage_report "smoke_launcher" "component/robz_sl_reloading"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke reloading..."
 			else tagged "smoke18_launched"
-			{damage_report "smoke_launcher" "Smoke grenades empty"}
+			{damage_report "smoke_launcher" "component/robz_sl_empty"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke grenades empty"
 			else tagged "smoke17_launched"
 			{tags add "smoke18_launched"}
 			{tags remove "smoke17_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (18 of 18)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_18_of_18"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (18 of 18)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			else tagged "smoke16_launched"
 			{tags add "smoke17_launched"}
 			{tags remove "smoke16_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (17 of 18)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_17_of_18"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (17 of 18)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			{tags add "smoke_reloading"}
 			{delay 3 {tags remove "smoke_reloading"}}
 			else tagged "smoke15_launched"
 			{tags add "smoke16_launched"}
 			{tags remove "smoke15_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (16 of 18)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_16_of_18"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (16 of 18)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			{tags add "smoke_reloading"}
 			{delay 3 {tags remove "smoke_reloading"}}
 			else tagged "smoke14_launched"
 			{tags add "smoke15_launched"}
 			{tags remove "smoke14_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (15 of 18)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_15_of_18"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (15 of 18)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			{tags add "smoke_reloading"}
 			{delay 3 {tags remove "smoke_reloading"}}
 			else tagged "smoke13_launched"
 			{tags add "smoke14_launched"}
 			{tags remove "smoke13_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (14 of 18)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_14_of_18"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (14 of 18)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			{tags add "smoke_reloading"}
 			{delay 3 {tags remove "smoke_reloading"}}
 			else tagged "smoke12_launched"
 			{tags add "smoke13_launched"}
 			{tags remove "smoke12_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (13 of 18)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_13_of_18"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (13 of 18)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			{tags add "smoke_reloading"}
 			{delay 3 {tags remove "smoke_reloading"}}
 			else tagged "smoke11_launched"
 			{tags add "smoke12_launched"}
 			{tags remove "smoke11_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (12 of 18)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_12_of_18"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (12 of 18)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			{tags add "smoke_reloading"}
 			{delay 3 {tags remove "smoke_reloading"}}
 			else tagged "smoke10_launched"
 			{tags add "smoke11_launched"}
 			{tags remove "smoke10_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (11 of 18)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_11_of_18"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (11 of 18)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			{tags add "smoke_reloading"}
 			{delay 3 {tags remove "smoke_reloading"}}
 			else tagged "smoke9_launched"
 			{tags add "smoke10_launched"}
 			{tags remove "smoke9_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (10 of 18)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_10_of_18"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (10 of 18)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			{tags add "smoke_reloading"}
 			{delay 3 {tags remove "smoke_reloading"}}
 			else tagged "smoke8_launched"
 			{tags add "smoke9_launched"}
 			{tags remove "smoke8_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (9 of 18)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_9_of_18"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (9 of 18)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			{tags add "smoke_reloading"}
 			{delay 3 {tags remove "smoke_reloading"}}
 			else tagged "smoke7_launched"
 			{tags add "smoke8_launched"}
 			{tags remove "smoke7_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (8 of 18)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_8_of_18"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (8 of 18)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			{tags add "smoke_reloading"}
 			{delay 3 {tags remove "smoke_reloading"}}
 			else tagged "smoke6_launched"
 			{tags add "smoke7_launched"}
 			{tags remove "smoke6_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (7 of 18)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_7_of_18"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (7 of 18)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			{tags add "smoke_reloading"}
 			{delay 3 {tags remove "smoke_reloading"}}
 			else tagged "smoke5_launched"
 			{tags add "smoke6_launched"}
 			{tags remove "smoke5_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (6 of 18)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_6_of_18"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (6 of 18)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			{tags add "smoke_reloading"}
 			{delay 3 {tags remove "smoke_reloading"}}
 			else tagged "smoke4_launched"
 			{tags add "smoke5_launched"}
 			{tags remove "smoke4_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (5 of 18)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_5_of_18"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (5 of 18)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			{tags add "smoke_reloading"}
 			{delay 3 {tags remove "smoke_reloading"}}
 			else tagged "smoke3_launched"
 			{tags add "smoke4_launched"}
 			{tags remove "smoke3_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (4 of 18)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_4_of_18"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (4 of 18)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			{tags add "smoke_reloading"}
 			{delay 3 {tags remove "smoke_reloading"}}
 			else tagged "smoke2_launched"
 			{tags add "smoke3_launched"}
 			{tags remove "smoke2_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (3 of 18)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_3_of_18"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (3 of 18)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			{tags add "smoke_reloading"}
 			{delay 3 {tags remove "smoke_reloading"}}
 			else tagged "smoke1_launched"
 			{tags add "smoke2_launched"}
 			{tags remove "smoke1_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (2 of 18)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_2_of_18"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (2 of 18)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			{tags add "smoke_reloading"}
 			{delay 3 {tags remove "smoke_reloading"}}
 			else
 			{tags add "smoke1_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (1 of 18)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_1_of_18"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (1 of 18)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			{tags add "smoke_reloading"}
 			{delay 3 {tags remove "smoke_reloading"}}
@@ -986,87 +991,87 @@
 	{on "smoke_launcher" overload	; overload: only the highest level runs, so a launcher reached at two levels spends one charge
 		{if tagged "smoke13_launched" {con "ROBZ-ALERT robz_us_m3_105_foreign_counter: counter tag smoke13_launched is set on a 12-shot launcher, so a second launcher define (an old smoke_launcher_* call missed by phase 2) counts on this vehicle too, in robz_smoke_launchers.inc define robz_smoke_us_m3_105"}}	; ALERT robz_us_m3_105_foreign_counter (notes/robz-script-alerts.md)
 		{if tagged "smoke_reloading"
-			{damage_report "smoke_launcher" "Smoke reloading..."}
+			{damage_report "smoke_launcher" "component/robz_sl_reloading"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke reloading..."
 			else tagged "smoke12_launched"
-			{damage_report "smoke_launcher" "Smoke grenades empty"}
+			{damage_report "smoke_launcher" "component/robz_sl_empty"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke grenades empty"
 			else tagged "smoke11_launched"
 			{tags add "smoke12_launched"}
 			{tags remove "smoke11_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (12 of 12)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_12_of_12"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (12 of 12)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			else tagged "smoke10_launched"
 			{tags add "smoke11_launched"}
 			{tags remove "smoke10_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (11 of 12)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_11_of_12"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (11 of 12)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			{tags add "smoke_reloading"}
 			{delay 3 {tags remove "smoke_reloading"}}
 			else tagged "smoke9_launched"
 			{tags add "smoke10_launched"}
 			{tags remove "smoke9_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (10 of 12)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_10_of_12"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (10 of 12)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			{tags add "smoke_reloading"}
 			{delay 3 {tags remove "smoke_reloading"}}
 			else tagged "smoke8_launched"
 			{tags add "smoke9_launched"}
 			{tags remove "smoke8_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (9 of 12)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_9_of_12"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (9 of 12)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			{tags add "smoke_reloading"}
 			{delay 3 {tags remove "smoke_reloading"}}
 			else tagged "smoke7_launched"
 			{tags add "smoke8_launched"}
 			{tags remove "smoke7_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (8 of 12)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_8_of_12"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (8 of 12)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			{tags add "smoke_reloading"}
 			{delay 3 {tags remove "smoke_reloading"}}
 			else tagged "smoke6_launched"
 			{tags add "smoke7_launched"}
 			{tags remove "smoke6_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (7 of 12)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_7_of_12"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (7 of 12)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			{tags add "smoke_reloading"}
 			{delay 3 {tags remove "smoke_reloading"}}
 			else tagged "smoke5_launched"
 			{tags add "smoke6_launched"}
 			{tags remove "smoke5_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (6 of 12)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_6_of_12"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (6 of 12)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			{tags add "smoke_reloading"}
 			{delay 3 {tags remove "smoke_reloading"}}
 			else tagged "smoke4_launched"
 			{tags add "smoke5_launched"}
 			{tags remove "smoke4_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (5 of 12)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_5_of_12"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (5 of 12)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			{tags add "smoke_reloading"}
 			{delay 3 {tags remove "smoke_reloading"}}
 			else tagged "smoke3_launched"
 			{tags add "smoke4_launched"}
 			{tags remove "smoke3_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (4 of 12)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_4_of_12"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (4 of 12)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			{tags add "smoke_reloading"}
 			{delay 3 {tags remove "smoke_reloading"}}
 			else tagged "smoke2_launched"
 			{tags add "smoke3_launched"}
 			{tags remove "smoke2_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (3 of 12)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_3_of_12"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (3 of 12)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			{tags add "smoke_reloading"}
 			{delay 3 {tags remove "smoke_reloading"}}
 			else tagged "smoke1_launched"
 			{tags add "smoke2_launched"}
 			{tags remove "smoke1_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (2 of 12)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_2_of_12"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (2 of 12)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			{tags add "smoke_reloading"}
 			{delay 3 {tags remove "smoke_reloading"}}
 			else
 			{tags add "smoke1_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (1 of 12)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_1_of_12"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (1 of 12)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			{tags add "smoke_reloading"}
 			{delay 3 {tags remove "smoke_reloading"}}
@@ -1082,87 +1087,87 @@
 	{on "smoke_launcher" overload	; overload: only the highest level runs, so a launcher reached at two levels spends one charge
 		{if tagged "smoke13_launched" {con "ROBZ-ALERT robz_us_m3_m24_foreign_counter: counter tag smoke13_launched is set on a 12-shot launcher, so a second launcher define (an old smoke_launcher_* call missed by phase 2) counts on this vehicle too, in robz_smoke_launchers.inc define robz_smoke_us_m3_m24"}}	; ALERT robz_us_m3_m24_foreign_counter (notes/robz-script-alerts.md)
 		{if tagged "smoke_reloading"
-			{damage_report "smoke_launcher" "Smoke reloading..."}
+			{damage_report "smoke_launcher" "component/robz_sl_reloading"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke reloading..."
 			else tagged "smoke12_launched"
-			{damage_report "smoke_launcher" "Smoke grenades empty"}
+			{damage_report "smoke_launcher" "component/robz_sl_empty"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke grenades empty"
 			else tagged "smoke11_launched"
 			{tags add "smoke12_launched"}
 			{tags remove "smoke11_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (12 of 12)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_12_of_12"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (12 of 12)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			else tagged "smoke10_launched"
 			{tags add "smoke11_launched"}
 			{tags remove "smoke10_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (11 of 12)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_11_of_12"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (11 of 12)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			{tags add "smoke_reloading"}
 			{delay 3 {tags remove "smoke_reloading"}}
 			else tagged "smoke9_launched"
 			{tags add "smoke10_launched"}
 			{tags remove "smoke9_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (10 of 12)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_10_of_12"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (10 of 12)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			{tags add "smoke_reloading"}
 			{delay 3 {tags remove "smoke_reloading"}}
 			else tagged "smoke8_launched"
 			{tags add "smoke9_launched"}
 			{tags remove "smoke8_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (9 of 12)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_9_of_12"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (9 of 12)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			{tags add "smoke_reloading"}
 			{delay 3 {tags remove "smoke_reloading"}}
 			else tagged "smoke7_launched"
 			{tags add "smoke8_launched"}
 			{tags remove "smoke7_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (8 of 12)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_8_of_12"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (8 of 12)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			{tags add "smoke_reloading"}
 			{delay 3 {tags remove "smoke_reloading"}}
 			else tagged "smoke6_launched"
 			{tags add "smoke7_launched"}
 			{tags remove "smoke6_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (7 of 12)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_7_of_12"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (7 of 12)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			{tags add "smoke_reloading"}
 			{delay 3 {tags remove "smoke_reloading"}}
 			else tagged "smoke5_launched"
 			{tags add "smoke6_launched"}
 			{tags remove "smoke5_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (6 of 12)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_6_of_12"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (6 of 12)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			{tags add "smoke_reloading"}
 			{delay 3 {tags remove "smoke_reloading"}}
 			else tagged "smoke4_launched"
 			{tags add "smoke5_launched"}
 			{tags remove "smoke4_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (5 of 12)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_5_of_12"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (5 of 12)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			{tags add "smoke_reloading"}
 			{delay 3 {tags remove "smoke_reloading"}}
 			else tagged "smoke3_launched"
 			{tags add "smoke4_launched"}
 			{tags remove "smoke3_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (4 of 12)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_4_of_12"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (4 of 12)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			{tags add "smoke_reloading"}
 			{delay 3 {tags remove "smoke_reloading"}}
 			else tagged "smoke2_launched"
 			{tags add "smoke3_launched"}
 			{tags remove "smoke2_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (3 of 12)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_3_of_12"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (3 of 12)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			{tags add "smoke_reloading"}
 			{delay 3 {tags remove "smoke_reloading"}}
 			else tagged "smoke1_launched"
 			{tags add "smoke2_launched"}
 			{tags remove "smoke1_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (2 of 12)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_2_of_12"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (2 of 12)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			{tags add "smoke_reloading"}
 			{delay 3 {tags remove "smoke_reloading"}}
 			else
 			{tags add "smoke1_launched"}
-			{damage_report "smoke_launcher" "Smoke bomb fired (1 of 12)"}
+			{damage_report "smoke_launcher" "component/robz_sl_bomb_1_of_12"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke bomb fired (1 of 12)"
 			{spawn "robz_smoke_launch_2inch" "turret" x}
 			{tags add "smoke_reloading"}
 			{delay 3 {tags remove "smoke_reloading"}}
@@ -1178,15 +1183,15 @@
 	{on "smoke_launcher" overload	; overload: only the highest level runs, so a launcher reached at two levels spends one charge
 		{if tagged "smoke3_launched" {con "ROBZ-ALERT robz_jp_candle_foreign_counter: counter tag smoke3_launched is set on a 2-shot launcher, so a second launcher define (an old smoke_launcher_* call missed by phase 2) counts on this vehicle too, in robz_smoke_launchers.inc define robz_smoke_jp_candle"}}	; ALERT robz_jp_candle_foreign_counter (notes/robz-script-alerts.md)
 		{if tagged "smoke2_launched"
-			{damage_report "smoke_launcher" "Smoke grenades empty"}
+			{damage_report "smoke_launcher" "component/robz_sl_empty"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke grenades empty"
 			else tagged "smoke1_launched"
 			{tags add "smoke2_launched"}
 			{tags remove "smoke1_launched"}
-			{damage_report "smoke_launcher" "Smoke candle launched (2 of 2)"}
+			{damage_report "smoke_launcher" "component/robz_sl_candle_launch_2_of_2"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke candle launched (2 of 2)"
 			{spawn "robz_smoke_launch_jp_candle_l" "turret" x}
 			else
 			{tags add "smoke1_launched"}
-			{damage_report "smoke_launcher" "Smoke candle launched (1 of 2)"}
+			{damage_report "smoke_launcher" "component/robz_sl_candle_launch_1_of_2"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "Smoke candle launched (1 of 2)"
 			{spawn "robz_smoke_launch_jp_candle_r" "turret" x}
 		}
 	}
@@ -1198,13 +1203,13 @@
 ; --------------------------------------------------------------------------------------------------------------------
 (define "robz_smoke_none"
 	{on "smoke_launcher" overload
-		{damage_report "smoke_launcher" "No smoke launcher"}
+		{damage_report "smoke_launcher" "component/robz_sl_none"}	; 2026-12-05 owner: "Yes": text moved to component.inc, was "No smoke launcher"
 	}
 	{on "robz_asv_go" overload	; no auto smoke: the hit hooks of robz_asv.inc stop here
 		{tags remove "robz_asv_cd"}
 	}
 	{on "robz_auto_smoke_vehicle" overload
-		{damage_report "body" "<c(FFD040)>No smoke launchers: no auto smoke<c(FFFFFF)>"}
+		{damage_report "body" "component/robz_asv_no_launcher"}	; 2026-12-05 owner: "Yes": key of vehicle auto smoke (same text), was "<c(FFD040)>No smoke launchers: no auto smoke<c(FFFFFF)>"
 	}
 )
 

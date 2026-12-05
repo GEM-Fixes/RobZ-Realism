@@ -32,3 +32,107 @@
 {"robz_asv_off" "<c(FFD040)>Auto smoke OFF<c(FFFFFF)>"}
 {"robz_asv_fired" "<c(FFD040)>Auto smoke<c(FFFFFF)>"}
 {"robz_asv_no_launcher" "<c(FFD040)>No smoke launchers: no auto smoke<c(FFFFFF)>"}
+; ---------------------------------------------------------------------------------------------------------------
+; 2026-12-05 owner: "why is this dead, I thought we made this button from the gear key?" and "Yes" (move the launcher messages to keys).
+;   Smoke launcher messages of resource/set/interaction_entity/robz_smoke_launchers.inc (job fortbtn), were plain text
+;   in the script; texts unchanged. Key = component/robz_sl_<kind>_<n>_of_<m>.
+;   Smoke launched (n of m)
+{"robz_sl_launched_1_of_2"       "Smoke launched (1 of 2)"}
+{"robz_sl_launched_2_of_2"       "Smoke launched (2 of 2)"}
+{"robz_sl_launched_1_of_6"       "Smoke launched (1 of 6)"}
+{"robz_sl_launched_2_of_6"       "Smoke launched (2 of 6)"}
+{"robz_sl_launched_3_of_6"       "Smoke launched (3 of 6)"}
+{"robz_sl_launched_4_of_6"       "Smoke launched (4 of 6)"}
+{"robz_sl_launched_5_of_6"       "Smoke launched (5 of 6)"}
+{"robz_sl_launched_6_of_6"       "Smoke launched (6 of 6)"}
+{"robz_sl_launched_1_of_10"      "Smoke launched (1 of 10)"}
+{"robz_sl_launched_2_of_10"      "Smoke launched (2 of 10)"}
+{"robz_sl_launched_3_of_10"      "Smoke launched (3 of 10)"}
+{"robz_sl_launched_4_of_10"      "Smoke launched (4 of 10)"}
+{"robz_sl_launched_5_of_10"      "Smoke launched (5 of 10)"}
+{"robz_sl_launched_6_of_10"      "Smoke launched (6 of 10)"}
+{"robz_sl_launched_7_of_10"      "Smoke launched (7 of 10)"}
+{"robz_sl_launched_8_of_10"      "Smoke launched (8 of 10)"}
+{"robz_sl_launched_9_of_10"      "Smoke launched (9 of 10)"}
+{"robz_sl_launched_10_of_10"     "Smoke launched (10 of 10)"}
+;   Smoke bomb fired (n of m)
+{"robz_sl_bomb_1_of_12"          "Smoke bomb fired (1 of 12)"}
+{"robz_sl_bomb_2_of_12"          "Smoke bomb fired (2 of 12)"}
+{"robz_sl_bomb_3_of_12"          "Smoke bomb fired (3 of 12)"}
+{"robz_sl_bomb_4_of_12"          "Smoke bomb fired (4 of 12)"}
+{"robz_sl_bomb_5_of_12"          "Smoke bomb fired (5 of 12)"}
+{"robz_sl_bomb_6_of_12"          "Smoke bomb fired (6 of 12)"}
+{"robz_sl_bomb_7_of_12"          "Smoke bomb fired (7 of 12)"}
+{"robz_sl_bomb_8_of_12"          "Smoke bomb fired (8 of 12)"}
+{"robz_sl_bomb_9_of_12"          "Smoke bomb fired (9 of 12)"}
+{"robz_sl_bomb_10_of_12"         "Smoke bomb fired (10 of 12)"}
+{"robz_sl_bomb_11_of_12"         "Smoke bomb fired (11 of 12)"}
+{"robz_sl_bomb_12_of_12"         "Smoke bomb fired (12 of 12)"}
+{"robz_sl_bomb_1_of_18"          "Smoke bomb fired (1 of 18)"}
+{"robz_sl_bomb_2_of_18"          "Smoke bomb fired (2 of 18)"}
+{"robz_sl_bomb_3_of_18"          "Smoke bomb fired (3 of 18)"}
+{"robz_sl_bomb_4_of_18"          "Smoke bomb fired (4 of 18)"}
+{"robz_sl_bomb_5_of_18"          "Smoke bomb fired (5 of 18)"}
+{"robz_sl_bomb_6_of_18"          "Smoke bomb fired (6 of 18)"}
+{"robz_sl_bomb_7_of_18"          "Smoke bomb fired (7 of 18)"}
+{"robz_sl_bomb_8_of_18"          "Smoke bomb fired (8 of 18)"}
+{"robz_sl_bomb_9_of_18"          "Smoke bomb fired (9 of 18)"}
+{"robz_sl_bomb_10_of_18"         "Smoke bomb fired (10 of 18)"}
+{"robz_sl_bomb_11_of_18"         "Smoke bomb fired (11 of 18)"}
+{"robz_sl_bomb_12_of_18"         "Smoke bomb fired (12 of 18)"}
+{"robz_sl_bomb_13_of_18"         "Smoke bomb fired (13 of 18)"}
+{"robz_sl_bomb_14_of_18"         "Smoke bomb fired (14 of 18)"}
+{"robz_sl_bomb_15_of_18"         "Smoke bomb fired (15 of 18)"}
+{"robz_sl_bomb_16_of_18"         "Smoke bomb fired (16 of 18)"}
+{"robz_sl_bomb_17_of_18"         "Smoke bomb fired (17 of 18)"}
+{"robz_sl_bomb_18_of_18"         "Smoke bomb fired (18 of 18)"}
+{"robz_sl_bomb_1_of_30"          "Smoke bomb fired (1 of 30)"}
+{"robz_sl_bomb_2_of_30"          "Smoke bomb fired (2 of 30)"}
+{"robz_sl_bomb_3_of_30"          "Smoke bomb fired (3 of 30)"}
+{"robz_sl_bomb_4_of_30"          "Smoke bomb fired (4 of 30)"}
+{"robz_sl_bomb_5_of_30"          "Smoke bomb fired (5 of 30)"}
+{"robz_sl_bomb_6_of_30"          "Smoke bomb fired (6 of 30)"}
+{"robz_sl_bomb_7_of_30"          "Smoke bomb fired (7 of 30)"}
+{"robz_sl_bomb_8_of_30"          "Smoke bomb fired (8 of 30)"}
+{"robz_sl_bomb_9_of_30"          "Smoke bomb fired (9 of 30)"}
+{"robz_sl_bomb_10_of_30"         "Smoke bomb fired (10 of 30)"}
+{"robz_sl_bomb_11_of_30"         "Smoke bomb fired (11 of 30)"}
+{"robz_sl_bomb_12_of_30"         "Smoke bomb fired (12 of 30)"}
+{"robz_sl_bomb_13_of_30"         "Smoke bomb fired (13 of 30)"}
+{"robz_sl_bomb_14_of_30"         "Smoke bomb fired (14 of 30)"}
+{"robz_sl_bomb_15_of_30"         "Smoke bomb fired (15 of 30)"}
+{"robz_sl_bomb_16_of_30"         "Smoke bomb fired (16 of 30)"}
+{"robz_sl_bomb_17_of_30"         "Smoke bomb fired (17 of 30)"}
+{"robz_sl_bomb_18_of_30"         "Smoke bomb fired (18 of 30)"}
+{"robz_sl_bomb_19_of_30"         "Smoke bomb fired (19 of 30)"}
+{"robz_sl_bomb_20_of_30"         "Smoke bomb fired (20 of 30)"}
+{"robz_sl_bomb_21_of_30"         "Smoke bomb fired (21 of 30)"}
+{"robz_sl_bomb_22_of_30"         "Smoke bomb fired (22 of 30)"}
+{"robz_sl_bomb_23_of_30"         "Smoke bomb fired (23 of 30)"}
+{"robz_sl_bomb_24_of_30"         "Smoke bomb fired (24 of 30)"}
+{"robz_sl_bomb_25_of_30"         "Smoke bomb fired (25 of 30)"}
+{"robz_sl_bomb_26_of_30"         "Smoke bomb fired (26 of 30)"}
+{"robz_sl_bomb_27_of_30"         "Smoke bomb fired (27 of 30)"}
+{"robz_sl_bomb_28_of_30"         "Smoke bomb fired (28 of 30)"}
+{"robz_sl_bomb_29_of_30"         "Smoke bomb fired (29 of 30)"}
+{"robz_sl_bomb_30_of_30"         "Smoke bomb fired (30 of 30)"}
+;   Smoke candle dropped (n of m)
+{"robz_sl_candle_drop_1_of_4"    "Smoke candle dropped (1 of 4)"}
+{"robz_sl_candle_drop_2_of_4"    "Smoke candle dropped (2 of 4)"}
+{"robz_sl_candle_drop_3_of_4"    "Smoke candle dropped (3 of 4)"}
+{"robz_sl_candle_drop_4_of_4"    "Smoke candle dropped (4 of 4)"}
+{"robz_sl_candle_drop_1_of_5"    "Smoke candle dropped (1 of 5)"}
+{"robz_sl_candle_drop_2_of_5"    "Smoke candle dropped (2 of 5)"}
+{"robz_sl_candle_drop_3_of_5"    "Smoke candle dropped (3 of 5)"}
+{"robz_sl_candle_drop_4_of_5"    "Smoke candle dropped (4 of 5)"}
+{"robz_sl_candle_drop_5_of_5"    "Smoke candle dropped (5 of 5)"}
+;   Smoke candle launched (n of m)
+{"robz_sl_candle_launch_1_of_2"  "Smoke candle launched (1 of 2)"}
+{"robz_sl_candle_launch_2_of_2"  "Smoke candle launched (2 of 2)"}
+;   Smoke canister lit (n of m)
+{"robz_sl_canister_1_of_2"       "Smoke canister lit (1 of 2)"}
+{"robz_sl_canister_2_of_2"       "Smoke canister lit (2 of 2)"}
+;   empty, reloading, no launcher
+{"robz_sl_empty"                 "Smoke grenades empty"}
+{"robz_sl_reloading"             "Smoke reloading..."}
+{"robz_sl_none"                  "No smoke launcher"}

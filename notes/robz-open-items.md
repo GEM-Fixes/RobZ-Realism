@@ -8063,6 +8063,8 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   my pick yes. (3) OWNER: launcher messages (95 texts, robz_smoke_launchers.inc) to keys after the
                   launcher job? my pick yes. (4) game: hover every button, auto smoke messages, game.log clean.
                   Records: E:/arsenal-tmp/wave23/actiontexts.records.md.
+                  FOLLOW-UP 03:14 2026-12-05 owner "Yes" to (1) and (3): dead entry removed, launcher messages on keys
+                  (job fortbtn, N-233).
             N-227 RESULT 02:07 2026-12-05 price model anchors dropped (job noanchor), owner: "No drop the an
                   hors. It all comes from the formula and a few set specialist price". DONE [T]: the 20 {anchor}
                   rows are out of price_model.inc and tools/pricecalc (rules.js, model.js, calc.js, pricecalc.js,
@@ -8156,6 +8158,26 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   an M3 halftrack stops at 250 hmgun ap; Hungarian tank at truck_ammo_axm_art stops at 250 8x56;
                   game.log clean. Notes: robz-resupply.md (new). BALANCE.md 0zzzzze.
                   Records: E:/arsenal-tmp/wave23/mgsupply.records.md.
+            N-233 RESULT 03:14 2026-12-05 blank fortification button, launcher messages (job fortbtn), owner: "why is
+                  this dead, I thought we made this button from the gear key?" and "Yes". DONE [T]: (A) the blank cell
+                  was the entry trench_deep of set/panel_control/right_useitem.set, from the imported mod (git "Start
+                  (part 20/28)"); no trench_deep.set in any commit or in the base paks, the base item page never had
+                  it. The mod authors made the deep foxhole from the base hedgehog action (hedgehog.set, button
+                  trench_deep, entity eg -> dummy.inc trench_sit_2) as the long trench from barbwire.set (key
+                  trench_long); spawner_trench_deep.def / _long.def are unused leftovers of that. The gear button is
+                  the tab button gc_cp_browse_useitem (right_main.set 1 1; base picture cp_use = gears, replaced by
+                  the fortification picture in N-208, hover "Fortifications And Items"); it works and lost nothing.
+                  N-208 only reordered the page and carried the dead entry along. So a true dead duplicate of Deep
+                  Foxhole: removed (dated comment in its place). uilint: PANEL_ITEM_UNKNOWN 1 -> 0 (21
+                  WARN_ACTION_SET_MP_MISMATCH, same). (B) robz_smoke_launchers.inc: 152 damage_report lines ->
+                  component/robz_sl_* (94 keys, texts unchanged, localization/dlg_ingame/mod/component.inc), the
+                  no-auto-smoke line -> existing component/robz_asv_no_launcher; each line with a dated comment and
+                  the old text. Only text-for-key swaps: no new alert. lnglint 0 -> 0; all 95 keys found once. OPEN:
+                  (1) game: soldier selected, fortification tab: no empty cell, Deep Foxhole present and digs;
+                  game.log no warning for right_useitem. (2) game: fire each launcher kind (cups, rear rack, bomb
+                  thrower, candle, canister, empty, reloading, no launcher vehicle): same texts as before, no raw
+                  "component/robz_sl_..." on screen. (3) unused spawner_trench_deep.def / spawner_trench_long.def left
+                  as they are (data only, harmless). Records: E:/arsenal-tmp/wave23/fortbtn.records.md.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on
