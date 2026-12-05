@@ -214,17 +214,21 @@
 {"3x3_gsm_homefront"
 {"name" "6P <c(D3D3D3)>Q</c> Gsm Homefront <e(shadow)><c(00ff0aff)>3x3</c> (RMP)"}
 }
+; 2026-12-05 sizemark2 (owner: "Fix the 7", coloured size on the right = lobby limit): was 2v2, assault zones lobby limit 8 (map.info), green kept
 {"4v4_burnt"
-{"name" "8P <c(D3D3D3)>Q</c> Burnt <e(shadow)><c(00ff0aff)>2v2</c> (WOB)"}
+{"name" "8P <c(D3D3D3)>Q</c> Burnt <e(shadow)><c(00ff0aff)>4v4</c> (WOB)"}
 }
+; 2026-12-05 sizemark2 (owner: "Fix the 7", coloured size on the right = lobby limit): was 2v2, assault zones lobby limit 10 (map.info), green kept
 {"5v5_astrakhan"
-{"name" "10P <c(D3D3D3)>Q</c> Astrakhan <e(shadow)><c(00ff0aff)>2v2</c>(DaS)"}
+{"name" "10P <c(D3D3D3)>Q</c> Astrakhan <e(shadow)><c(00ff0aff)>5v5</c>(DaS)"}
 }
+; 2026-12-05 sizemark2 (owner: "Fix the 7", coloured size on the right = lobby limit): was 2v2, assault zones lobby limit 10 (map.info), green kept
 {"5v5_astrakhan_remixed"
-{"name" "10P <c(D3D3D3)>Q</c> Astrakhan <e(shadow)><c(00ff0aff)>2v2</c>(DaS)"}
+{"name" "10P <c(D3D3D3)>Q</c> Astrakhan <e(shadow)><c(00ff0aff)>5v5</c>(DaS)"}
 }
+; 2026-12-05 sizemark2 (owner: "Fix the 7", coloured size on the right = lobby limit): was 2v2, assault zones lobby limit 8 (map.info), green kept
 {"4v4_kurchatov"
-{"name" "8P <c(FFFF00)>Q</c> Kurchatov <e(shadow)><c(00ff0aff)>2v2</c>(DaS)"}
+{"name" "8P <c(FFFF00)>Q</c> Kurchatov <e(shadow)><c(00ff0aff)>4v4</c>(DaS)"}
 }
 {"4v4_shattered"
 {"name" "8P <c(A9A9A9)>Q</c> Shattered Town <e(shadow)><c(00ff0aff)>4v4</c> (WOB)"}
@@ -375,14 +379,17 @@
 {"5v5_bumpkin_ring"
 {"name" "10P <c(FF0000)>Q</c> Bumpkin Ring <e(shadow)><c(00ff0aff)>5v5</c> (RMP)"}
 }
+; 2026-12-05 sizemark2 (owner: "Fix the 7", coloured size on the right = lobby limit): was 3v3, assault zones lobby limit 10 (map.info), green kept
 {"5v5_frozenriver_winterwar"
-{"name" "10P <c(D3D3D3)>Q</c> Frozenriver Winterwar <e(shadow)><c(00ff0aff)>3v3</c> (RMP)"}
+{"name" "10P <c(D3D3D3)>Q</c> Frozenriver Winterwar <e(shadow)><c(00ff0aff)>5v5</c> (RMP)"}
 }
+; 2026-12-05 sizemark2 (owner: "Fix the 7", coloured size on the right = lobby limit): was 4v4, assault zones lobby limit 12 (map.info), green kept
 {"6v6_rhein"
-{"name" "12P <c(D3D3D3)>Q</c> Rhein <e(shadow)><c(00ff0aff)>4v4</c>(DaS)"}
+{"name" "12P <c(D3D3D3)>Q</c> Rhein <e(shadow)><c(00ff0aff)>6v6</c>(DaS)"}
 }
+; 2026-12-05 sizemark2 (owner: "Fix the 7", coloured size on the right = lobby limit): was 3v3, assault zones lobby limit 10 (map.info), green kept
 {"5v5_suburb_remixed"
-{"name" "10P <c(D3D3D3)>Q</c> Suburb Remixed <e(shadow)><c(00ff0aff)>3v3</c> (VAN)"}
+{"name" "10P <c(D3D3D3)>Q</c> Suburb Remixed <e(shadow)><c(00ff0aff)>5v5</c> (VAN)"}
 }
 {"5v5_winter_road"
 {"name" "10P <c(D3D3D3)>Q</c> Winter Road <e(shadow)><c(00ff0aff)>5v5</c> (RMP)"}

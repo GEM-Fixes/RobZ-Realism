@@ -11,6 +11,39 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Bleeding for anti-tank rifles, the shotgun, the bayonet and the beam rifle (2026-12-05, not run in the game)
+
+Owner 2026-12-05, asked whether the shotgun and the anti-tank rifles should get damage rows:
+"these are generally already lethal but they can get bleeding"
+
+- set/interaction_entity/human.inc process_bullet_hit: a man who lives through a hit by one of these rounds can
+  now start bleeding like the other bullets: major bleeding by chance (AT rifles 0.3, shotgun 0.15, bayonet
+  0.15, beam rifle 0.05), otherwise minor bleeding. Their damage is unchanged; no damage roll, no foot damage.
+- New alert robz_bleed_noroll_has_class. BALANCE.md 0zzzzz, open items N-224.
+
+## Map names: seven more green right-hand sizes follow the lobby limit (2026-12-05, not run in the game)
+
+Owner 2026-12-05: "Fix the 7"
+
+- localization/mission_multi/mod/multi.inc, Assault Zones lobby limit in brackets: Burnt 2v2 -> 4v4 (8), Astrakhan and
+  Astrakhan Remixed 2v2 -> 5v5 (10), Kurchatov 2v2 -> 4v4 (8), Frozen River Winter War 3v3 -> 5v5 (10), Suburb
+  Remixed 3v3 -> 5v5 (10), Rhein 4v4 -> 6v6 (12). Green kept. The 82 red play-size marks are unchanged.
+
+## Ammunition fire: burn out by default, detonation on a roll by the load aboard (2026-12-05, not run in the game)
+
+Owner 2026-12-05: "do the ammunition reload rework if it still needs done", the plan of the answer to
+"Plan a rework of the ammo load system then based on what you stated in 162 - 1.
+Extrapolate based on loads of various tanks causing more risk."
+
+- tank/safeties/safety_fire.inc: an ammunition fire over the load gate rolls once (robz_af_start). Chance by the blast
+  step of the load aboard 0.10 (step 1) to 0.40 (step 7); trucks and crates always explode. Detonation 10 to 90 s
+  later, crew bails first, turret thrown. Burn-out: fast cook-off at the hatches, burnt hull at 11 s with the turret
+  on, slow tail at 250 s. Was: nearly every branch ended in an explosion; fb_e detonated at once on 0.3.
+- tank/general_scripts_defines.inc: pre_explosion and pre_cookoff_call over the gate go to the same roll.
+- vehicle.inc: explosion does nothing on a burnt-out wreck (tag af_burn); old body renamed robz_nx_explosion.
+- notes/robz-vehicle-load-gates.md: "det p" column per vehicle. BALANCE.md 0zzzzw, open item N-219.
+- Not built: a direct rack hit doubling the chance (owner question).
+
 ## Map names: coloured size on the right follows the lobby limit on three maps (2026-12-05, not run in the game)
 
 Owner 2026-12-05, asked whether the green right-hand size should stay a play size or show the lobby limit: "change it"

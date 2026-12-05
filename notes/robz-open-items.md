@@ -7923,6 +7923,48 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   5v5_frozenriver_winterwar, 5v5_suburb_remixed, 6v6_rhein); 5 vanilla 8x8 names fit battle_zones_8x8.
                   Owner to say: fix only the 7 green ones (my pick) or all 89? Game check: lobby list [T].
                   Records: E:/arsenal-tmp/wave23/sizemark.records.md.
+                  FOLLOW-UP 01:39, owner: "Fix the 7": green right-hand sizes set to the bz limit, green kept:
+                  4v4_burnt 2v2 -> 4v4, 5v5_astrakhan 2v2 -> 5v5, 5v5_astrakhan_remixed 2v2 -> 5v5, 4v4_kurchatov
+                  2v2 -> 4v4, 5v5_frozenriver_winterwar 3v3 -> 5v5, 5v5_suburb_remixed 3v3 -> 5v5, 6v6_rhein 4v4 ->
+                  6v6. The 82 red marks stay. Game check: lobby list [T].
+            N-219 RESULT 01:39 2026-12-05 ammunition fire rework, owner: "do the ammunition reload rework if it
+                  still needs done" (plan of the answer to "Plan a rework of the ammo load system then based on what
+                  you stated in 162 - 1. Extrapolate based on loads of various tanks causing more risk."). Was NOT
+                  built: 3ba79edd9 / b703e44d3 / e45b6ee6c / fc1b3c84f / a9dfa831e built the load figure, gate, blast
+                  steps and slow cook-off it rests on; every ammunition fire over the gate still ran the old
+                  sequences (explosion in nearly every branch). BUILT [T]: one roll per ammunition fire
+                  (safety_fire.inc robz_af_start), from the zone rule and from the old small-round / spall line
+                  (pre_explosion / pre_cookoff_call route there when the gate is open); chance by the blast step of the
+                  load aboard: s1 0.10, s2 0.15, s3 0.20, s4 0.25, s5 0.30, s6 0.35, s7 0.40 [E]; trucks and crates
+                  always. Outcome tag af_det / af_burn. Detonation 10 to 90 s later (crew bails first), blast of the
+                  step aboard then, turret thrown. Burn-out: fast cook-off at the hatches without explosion paths,
+                  burnt hull at 11 s (turret on), slow tail at 250 s; vehicle.inc explosion (body renamed
+                  robz_nx_explosion) does nothing on such a wreck. fb_e instant detonation 0.3 gone. Generator
+                  column "det p" in robz-vehicle-load-gates.md (check ok, no def changed). 4 alerts robz_af_*.
+                  OPEN: (1) OWNER: plan point 4, direct rack hit by a burster shell or HEAT jet doubles the chance
+                  (cap 0.8): not built, my pick yes. (2) game checks: Pz IV H, T-34/85, Sherman, KV-2 x 20 ammo fires
+                  each (expect about 0.25 / 0.25 / 0.25 / 0.35 detonations), half-empty tank, crew bails before the
+                  blast, burnt hull keeps turret, slow tail at 250 s, MP sync. (3) _xx wreck skeleton on every tank.
+                  BALANCE.md 0zzzzw. Records: E:/arsenal-tmp/wave23/ammorework.records.md.
+            N-224 RESULT 01:39 2026-12-05 bleeding for the rounds with no damage roll (job bleedrows), owner:
+                  "these are generally already lethal but they can get bleeding".
+                  (Asked: add damage rows for the shotgun and the AT rifles?)
+                  WHY [V code]: human.inc process_bullet_hit bleeds only inside the class rows (stuff <class
+                  tag>); a round with no class tag gets the engine pierce only, so nothing called "bleeding" or
+                  "bleed_minor". No script condition reads the damage after the pierce (bullet_hit value = hit
+                  material, eBullet.cpp:818).
+                  DONE: one step at the end of process_bullet_hit, man alive after the hit, any volume, one roll
+                  per hit: ptr20 / ptr (all AT rifle rounds: ptr.ammo, ptr_fg.ammo) major 0.3 as hmgun; shotgun
+                  (m12_shotgun) 0.15 as rifle; stab (bayonet melee, durability_melee.ammo) 0.15 as rifle; beam
+                  (beam rifle) 0.05 as pistol; else minor. No damage row, no foot damage, damage unchanged.
+                  Tags only, no flag (93 flag names). Alert robz_bleed_noroll_has_class (round also carries a
+                  class tag, bleeding rolls twice).
+                  OPEN: chances are [E] (owner to confirm); beam rifle hits are 20 HP at most and may fall under
+                  10 at range (minor still starts) [I]; the bayonet does 5000 HP, a survivor is near impossible;
+                  the alert costs up to 23 tag tests, only on hits by these rounds (over the one-test rule).
+                  [T] nothing run in the game. Game test: PTRS and M12 hits on a player man who lives (far
+                  range): bleeding report, robz_bleed lines in game.log, no ROBZ-ALERT. BALANCE 0zzzzz.
+                  Records: E:/arsenal-tmp/wave23/bleedrows.records.md.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on
