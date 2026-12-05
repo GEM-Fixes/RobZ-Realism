@@ -1,0 +1,98 @@
+; ==============================================================================================================
+; il-2_single.def - SINGLE-PLAYER ONLY unit (no buy card, no multiplayer unit set, no bot list)
+; 2026-12-05 owner: "updating the vehicles to robz standards from what they were if a direct swap was not possible", then "And inventory"
+; Text of the base game def /entity/-vehicle/airborne/il-2/il-2.def with the RobZ changes marked on each line.
+; Model, meshes and textures: the base game files by path (nothing copied). Built by build/singleonly/vehicles.js.
+; plane: own cannon load fixed. [T]
+; ==============================================================================================================
+{actor
+	(include "/properties/airborne.ext")
+	{PatherID  "airborne"}
+	(include "/properties/selection/airborne.inc" scale(3.0))
+	(include "/properties/car_crew.ext")
+	{boarder
+		{anm "driver"
+			{forward	{begin	"board_plane_left"} {end "seat_driver_car"} {base "open1"}}
+			{reverse 	{end	"board_plane_left" -1} {base "open1" -1}}
+		}
+		{anm "gunner"
+			{forward	{begin	"board_plane_right"} {end "seat_driver_car"} {base "open2"}}
+			{reverse 	{end	"board_plane_right" -1} {base "open2" -1}}
+		}
+	}
+	("crew_human" place(driver) bone(driver) door(emit1) animation(driver))
+	("crew_human" place(gunner) bone(gunner) door(emit2) animation(gunner))
+
+	{Placer
+		{place "driver" {turnOff {targetable}}}
+		{place "gunner" {turnOff {targetable}}}
+	}
+
+	("part" args "elevator1")
+	("part" args "elevator2")
+	("part" args "rudder")
+	("part" args "aileron1")
+	("part" args "aileron2")
+	("part" args "wheelr")
+	("part" args "wheell")
+	("part" args "wheelback")
+	("part" args "body_back")
+
+	{Chassis "airborne"
+		{Locomotion ("locomotion") 
+			{Maxspeed 95}
+	 	  	{turnRadius 50}
+		}
+    	{maxSideSlope 70}	;degree
+       	{speed
+       		{Slow	15  }	; km/h
+       		{Normal	65	}
+       		{Fast	90	}
+       	}
+	}
+	{mass 5340}
+
+	{extender "inventory"
+		{box
+			{item "ammo katusha" 8}
+			{item "ammo air_bomb_il2" 2}
+			{item "bullet20 airplane" 1000}	; 2026-12-05 owner: "updating the vehicles to robz standards from what they were if a direct swap was not possible" - was bullet20 zenite 1000
+		}
+	}	
+	{Weaponry
+		{place "rocket"
+			{weapon "arl_il2" filled}
+			{barrels 8}
+			{shooter "shooter_r"}
+			{charger "gunner"}
+		}
+		{place "bomb"
+			{weapon "bomb_dropper_il2" filled}
+			{barrels 2}
+			{shooter "shooter_b"}
+			{charger "gunner"}
+		}
+		{place "zenite"
+			{weapon "20mm_mg151" filled}
+			{barrels 3}
+			{charger "gunner"}
+		}
+	}
+
+	{extender "enumerator"
+	}
+
+	{Sensor
+		{Visor "main"
+			{bone "pivot_back"}
+		}
+	}
+	{Extension "/entity/-vehicle/airborne/il-2/il-2.mdl"}
+
+	{bone "gun_rot"
+		{speed 10}
+	}
+	{bone "gun_rot1"
+		{speed 10}
+	}
+}

@@ -4,7 +4,7 @@
 ;   them all to the robz standards. If there is a direct swap do it"
 ; Stands in for the base game breed mp/jap/home_guard2 (militia smg (home_guard2)) that the mod missions use.
 ; Built by build/singleonly/gen.js: text of the RobZ breed mp/jap/smg [I], icon smg -> home_guard2.
-; Base kit was: mp28. Kit kept from the clone: smg_type100smg. [T]
+; Base kit was: mp28. Clone kit: smg_type100smg; weapons set to the base kit by the KIT table (lines marked). [T]
 ; ==============================================================================================================
 (include "/set/breed/breed_macros.inc")
 {breed
@@ -15,7 +15,8 @@
 	}
 	("breed_vet" table(standard) start(1))
 	{inventory
-		("smg_type100smg")
+		; 2026-12-05 owner: "Same with the old breeds and just updating their weapons", then "And inventory" - base mp28, RobZ mp28 line, was ("smg_type100smg")
+		("kit_smg" gun(mp28) ammo(mp28_mag) rounds(180))
 		{item "bandage" 5}
 		("give" item(grenade type97) count(2))
 		("give" item(grenade type3at_a) count(1))

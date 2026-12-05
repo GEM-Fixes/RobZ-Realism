@@ -3159,6 +3159,14 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
 
 ## 7. Closed (latest first)
 
+2026-12-05  Owner: "when was the mod last deployed. if not in the last 2 hours deploy it". Last deploy was
+            2026-11-30 12:52. Done 06:32: loose tree packed (tools/packer --package --exe mowas_2: 7 paks, 554
+            files, 8.4 GB; packer check clean but for 68 old bare-LF warnings) at commit 03d3f0268 with no game
+            file changed during the pack; copied to the game mods folder, 3 paks and mod.info compared by hash,
+            swapped in as robz realism mod 1.31.0. The 2026-11-30 packed copy was not deleted: moved to
+            E:/arsenal-tmp/wave23/deploy/old-game-copy-20261130. Blast test range not rebuilt (standing rule),
+            so its game copy still matches the 2026-11-30 build. Not run in the game. Everything written to the
+            tree after 06:04 (job spvehicles) is NOT in this deploy.
 2026-11-30  OPEN. Canister fourth test build, shrapnel plan 2, Set 72 answers. Owner after the third build:
             "The shrapnel is not setup properly for both artillery and indirect. Plan this. Also the bullets
             in the skeletons are spinning, way to large, and not numerous enough. Cannister is also still
@@ -8454,6 +8462,23 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   Elite_Resita 500 -> 450 (elite 1.5 x); stug4g base 550 (575 / 550 by era, tie = the lower); scorecheck
                   rule A3 with a HERO_BASE table, --check OK (1209 on the rule, 0 off, 46 not checked). Open (4) closed.
                   Records: E:/arsenal-tmp/wave23/acescore3.records.md.
+            N-244 ANSWERED 06:49 2026-12-05 OPEN (1) = Set 194, owner: "For fixing the single player missions I mean
+                  updating the vehicles to robz standards from what they were if a direct swap was not possible. Same
+                  with the old breeds and just updating their weapons", then "And inventory". Closed: swap where a
+                  twin exists, single-only def otherwise (N-247).
+            N-247 RESULT 06:49 2026-12-05 single-player vehicles and old breed weapons (job spvehicles), owner as
+                  N-244 above. DONE [T]: build/singleonly/vehicles.js (new, rerun safe), gen.js KIT table, verify.js
+                  part 6. Mission units: 287 RobZ left, 11 swapped to a twin (90 lines), 9 single-only copies with 16
+                  wreck stages (63 lines), 17 named and left; 6 k18 crew links, 2 loads mapped, 10 a6m ptr lines out.
+                  15 single-only breeds get the base kit weapons as RobZ lines; inventory = the clone breed; mission
+                  soldier inventories checked, no change. VERIFY OK, TexMod 141 not fitting (= before), milint 153 /
+                  153. Values from donors are [E]: flak41 88mm_flak36 + flak18 load, 120mm_l50 114mm_bl45 fg 8 (was
+                  50), mk10 oerlikon load, sks 60. OPEN: (1) flak41 crash class g3 by its def mass 7800, real about 11
+                  t = g4; my pick g4. (2) 120mm_l50 keeps only 8 rounds (bl45 load) where the base had 50; my pick
+                  keep the donor. (3) a6m: 10 mission ptr lines dropped, the plane has no ptr gun; my pick keep. Load
+                  first in the game (part 13.4): 07_eng-narvik, 00_tutorial, 07_usa-normandy, 04_jap-okinawa,
+                  06_rus-tarnopol; read game.log for unknown entity, place, item lines. Not in the 06:32 deploy.
+                  Records: E:/arsenal-tmp/wave23/spvehicles.records.md.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

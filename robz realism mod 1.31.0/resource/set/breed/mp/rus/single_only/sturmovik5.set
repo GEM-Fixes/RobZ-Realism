@@ -4,7 +4,7 @@
 ;   them all to the robz standards. If there is a direct swap do it"
 ; Stands in for the base game breed mp/rus/sturmovik5 (elite smg+AT (stormtrooper5)) that the mod missions use.
 ; Built by build/singleonly/gen.js: text of the RobZ breed mp/rus/smg2 [I], icon smg -> stormtrooper5.
-; Base kit was: weapon bazooka, ppsh. Kit kept from the clone: smg_ppsh. [T]
+; Base kit was: weapon bazooka, ppsh. Clone kit: smg_ppsh; weapons set to the base kit by the KIT table (lines marked). [T]
 ; ==============================================================================================================
 (include "/set/breed/breed_macros.inc")
 {breed
@@ -16,6 +16,9 @@
 	("breed_vet" table(standard) start(1))
 	{inventory
 		("smg_ppsh")
+		; 2026-12-05 owner: "Same with the old breeds and just updating their weapons", then "And inventory" - base bazooka and ppsh (ppsh kept), added
+		{item "weapon bazooka" filled}
+		{item "ammo bazooka" 7}
 		{item "bandage" 5}
 		("give_1_or_2" item(grenade f1))
 		("give_chance" item(grenade molotov_coctail) chance(25))

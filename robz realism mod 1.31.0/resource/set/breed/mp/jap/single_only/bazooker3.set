@@ -4,7 +4,7 @@
 ;   them all to the robz standards. If there is a direct swap do it"
 ; Stands in for the base game breed mp/jap/bazooker3 (spec:bazooker3 bolt+AT (bazooker3)) that the mod missions use.
 ; Built by build/singleonly/gen.js: text of the RobZ breed mp/jap/ki_at_stick [I], icon elite -> bazooker3.
-; Base kit was: type99rifle_at. Kit kept from the clone: lunge_mine, rifle_type99rifle. [T]
+; Base kit was: type99rifle_at. Clone kit: lunge_mine, rifle_type99rifle; weapons set to the base kit by the KIT table (lines marked). [T]
 ; ==============================================================================================================
 (include "/set/breed/breed_macros.inc")
 {breed
@@ -16,7 +16,8 @@
 	}
 	("breed_vet" table(standard) start(1))
 	{inventory
-		{item "lunge_mine" filled}
+		; 2026-12-05 owner: "Same with the old breeds and just updating their weapons", then "And inventory" - base type99rifle_at, as RobZ jap_rifle_grenadier, was {item "lunge_mine" filled}
+		("kit_rifle" gun(type99rifle_at) ammo(rifle_grenade_at) rounds(6))
 		("rifle_type99rifle")
 		{item "bandage" 5}
 		("give" item(grenade type97) count(2))

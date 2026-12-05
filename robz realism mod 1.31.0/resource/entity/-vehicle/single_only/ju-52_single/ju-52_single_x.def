@@ -1,0 +1,17 @@
+; ju-52_single_x.def - wreck stage of the single-only ju-52_single (engine looks it up by name: <unit>_x)
+; 2026-12-05 owner: "updating the vehicles to robz standards from what they were if a direct swap was not possible"; text of /entity/-vehicle/airborne/x/ju-52_x/ju-52_x.def, paths made absolute. [T]
+{game_entity
+	{Volume "retract_wheelL"
+		{component "retract_wheelL"}
+	}
+	{Volume "retract_wheelr"
+		{component "retract_wheelL"}
+	}
+	{Volume "wheelL"
+		{component "wheelL"}
+	}
+	{Volume "wheelR"
+		{component "wheelR"}
+	}
+	{Extension "/entity/-vehicle/airborne/x/ju-52_x/ju-52_x.mdl"}
+}

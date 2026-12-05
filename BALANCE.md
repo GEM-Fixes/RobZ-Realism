@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzs. Single-player missions: vehicles swapped or single-only, old breed weapons and inventory (2026-12-05)
 0zzzzzr. Hero vehicle kill score by weapon preset: ace 1.5 x, veteran 1.25 x base MP price (2026-12-05)
 0zzzzzq. Vehicle kill score = price; capture weight of cannons, cars and armoured cars (2026-12-05)
 0zzzzzp. Single-player missions: single-only breeds and the sdkfz232 load (2026-12-05)
@@ -157,6 +158,26 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzs. Single-player missions: vehicles swapped or single-only, old breed weapons and inventory
+
+Owner 2026-12-05:
+"For fixing the single player missions I mean updating the vehicles to robz standards from what they were
+if a direct swap was not possible. Same with the old breeds and just updating their weapons", then "And inventory".
+Single-player only: no buy card, unit set or bot list.
+Details notes/robz-singleplayer-missions.md part 13. Not run in the game [T].
+
+| unit (single-only)  | value                          | was                         | source                        |
+|---------------------|--------------------------------|-----------------------------|-------------------------------|
+| flak41_single       | 88mm_flak36; flak18 load       | 88mm_flak41; ap 50 fg 50 ...| donor flak18 [E]              |
+| flak41_single       | robz_gun_g3 (def mass 7800)    | none                        | robz_crash.inc rule [I]       |
+| mk10_single         | 20mm_oerlikon; ap 80 fg 80; g2 | 20mm_mk10; zenite 180       | donor oerlikon [H] same gun   |
+| 120mm_l50_single    | 114mm_bl45; fg 8; g3           | 120mm_l50; fg 50            | donor bl45 [E]                |
+| p-51, bf109g, il-2  | bullet20 airplane, count kept  | bullet20 zenite             | gun filling [I]               |
+| a6m_m21_86_single   | ammo dshk_belt 3000, no ptr    | bullet20 zenite, ammo ptr   | gun filling [I]               |
+| ju-52_single        | ammo mg_mauser belt 1000       | ammo mgun 1000              | gun filling [I]               |
+| pg1_single          | ammo rus_mg_belt 600           | ammo mgun 600               | ds on the mount [I]           |
+Single-only breeds: kit weapons as the base kit (13.3); counts = the RobZ macro or breed of that weapon; sks 60 [E].
 
 ## 0zzzzzr. Hero vehicle kill score by weapon preset: ace 1.5 x, veteran 1.25 x base MP price
 

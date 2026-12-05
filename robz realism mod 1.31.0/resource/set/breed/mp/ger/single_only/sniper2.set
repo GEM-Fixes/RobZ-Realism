@@ -4,7 +4,7 @@
 ;   them all to the robz standards. If there is a direct swap do it"
 ; Stands in for the base game breed mp/ger/sniper2 (sniper semi (sniper2)) that the mod missions use.
 ; Built by build/singleonly/gen.js: text of the RobZ breed mp/ger/sturmovik2 [I], icon stormtrooper2 -> sniper2.
-; Base kit was: g41. Kit kept from the clone: g43. [T]
+; Base kit was: g41. Clone kit: g43; weapons set to the base kit by the KIT table (lines marked). [T]
 ; ==============================================================================================================
 (include "/set/breed/breed_macros.inc")
 {breed
@@ -15,7 +15,8 @@
 	}
 	("breed_vet" table(standard) start(1))
 	{inventory
-		("kit_loaded" gun(g43) ammo(ammo g43_mag) loaded(10) spare(20))
+		; 2026-12-05 owner: "Same with the old breeds and just updating their weapons", then "And inventory" - base g41 = RobZ rifle_g41, was ("kit_loaded" gun(g43) ammo(ammo g43_mag) loaded(10) spare(20))
+		("rifle_g41")
 		{item "ammo mauser_clip" 60}
 		{item "ammo mg_mauser drum" 50}
 		{item "bandage" 5}

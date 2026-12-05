@@ -4,7 +4,7 @@
 ;   them all to the robz standards. If there is a direct swap do it"
 ; Stands in for the base game breed mp/rus/scout (sniper pistol (scout)) that the mod missions use.
 ; Built by build/singleonly/gen.js: text of the RobZ breed mp/rus/sniper [I], icon sniper -> scout.
-; Base kit was: nagan_pb, ppsh. Kit kept from the clone: mosin_s. [T]
+; Base kit was: nagan_pb, ppsh. Clone kit: mosin_s; weapons set to the base kit by the KIT table (lines marked). [T]
 ; ==============================================================================================================
 (include "/set/breed/breed_macros.inc")
 {breed
@@ -16,7 +16,9 @@
 	}
 	("breed_vet" table(standard) start(1))
 	{inventory
-		("kit_rifle" gun(mosin_s) ammo(mosin_clip) rounds(120))
+		; 2026-12-05 owner: "Same with the old breeds and just updating their weapons", then "And inventory" - base ppsh and nagan_pb (RobZ nagan [I]), was ("kit_rifle" gun(mosin_s) ammo(mosin_clip) rounds(120))
+		("smg_ppsh")
+		("pistol_nagan")
 		{item "bandage" 5}
 		;{item "grenade smoke_paradrop_ammo" 1}
 		{item "plant" 3}

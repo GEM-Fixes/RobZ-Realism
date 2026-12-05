@@ -1,0 +1,98 @@
+; ==============================================================================================================
+; 120mm_l50_single.def - SINGLE-PLAYER ONLY unit (no buy card, no multiplayer unit set, no bot list)
+; 2026-12-05 owner: "updating the vehicles to robz standards from what they were if a direct swap was not possible", then "And inventory"
+; Text of the base game def /entity/-vehicle/cannon/120mm_l50/120mm_l50.def with the RobZ changes marked on each line.
+; Model, meshes and textures: the base game files by path (nothing copied). Built by build/singleonly/vehicles.js.
+; 120 mm L/50 naval gun (Narvik): no RobZ 120 mm gun; nearest British calibre BL 4.5 inch [E]. Donor: bl45. [T]
+; ==============================================================================================================
+{game_entity
+	(include "/properties/cannon.ext")
+	{props "vehicle" "cannon" "flak" "turret_rotator" "vision_cannon_medium"  "muzzle_maximum"}
+	{simulation {able 0}}
+
+	("armor_heavy")
+
+	("crew_2_human")
+
+	{Boarder
+	{anm "gunner"
+		{forward	{end "pose_mgun_stan"}}
+	}
+	{anm "commander"
+		{forward	{end "pose_mgun_stan"}}
+	}
+		{place "gunner"}
+		{door "emit1"}
+		{door "emit2"}
+		{link "emit1" "gunner"}
+		{link "emit2" "commander"}
+		{place "commander"}
+		{door "emit1"}
+		{door "emit2"}
+		{link "emit1" "gunner"}
+		{link "emit2" "commander"}
+	}
+	
+	{Volume "turret"
+		{component "turret"}
+	}
+	{Volume "gun1"
+		{component "gun"}
+	}
+
+	{Volume "gun2"
+		{component "gun"}
+	}
+
+	{extender "inventory"
+		{box
+			; 2026-12-05 owner: "updating the vehicles to robz standards from what they were if a direct swap was not possible" - was item bullet120 fg 50 (donor bl45 load below)
+			{item "bullet114 eng fg" 8}
+		}
+	}	
+	{Weaponry
+		{place "gun"
+			{weapon "114mm_bl45" filled}	; 2026-12-05 owner: "updating the vehicles to robz standards from what they were if a direct swap was not possible" - was 120mm_l50
+			{Barrels 2}
+			("abm_field_gun")
+		}
+	}
+	{mass 5000}
+	{Extension "/entity/-vehicle/cannon/120mm_l50/120mm_l50.mdl"}
+	{bone "body"
+		{limits}
+	}					
+;	(include "/properties/selection/cannon.inc"  scale(0.5))
+	; ---- RobZ single-only block (build/singleonly/vehicles.js), values from the donor bl45 [E] ----
+	{props "robz_gun_g3"}	; crash class by the def mass 5000 kg, rules in robz_crash.inc
+	; armour areas of bl45 (an area the donor leaves at 0 for its own volumes is left out here)
+	{armor
+		{setting "turret"
+			{thickness 7}
+			{threshold  {blast {value 6}}}
+			{durability {blast {value 15}}}
+			{volumes "turret*"}
+		}
+		{setting "shield"
+			{thickness 4}
+			{durability
+				{blast {value (* 7 3)}}
+				{pierce {value 999}}
+			}
+			{volumes "shield*"}
+		}
+		{setting "wheel"
+			{thickness 0.5}
+			{durability {pierce {koef 10}}}
+			{volumes "wheel*"}
+		}
+		{setting "body"
+			{thickness 10}
+			{threshold  {blast {value 6}}}
+			{durability {blast {value 15}}}
+			{volumes "body*"}
+		}
+	}
+	{tag "robz_he_load"}
+	{tag "robz_nxt_15 robz_nxr_7"}
+}

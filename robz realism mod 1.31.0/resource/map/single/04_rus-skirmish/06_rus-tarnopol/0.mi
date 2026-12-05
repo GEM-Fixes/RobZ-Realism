@@ -962,7 +962,7 @@
 		{MID 225}
 		{NameId 120 37}
 	}
-	{Entity "il-2" 0xb000
+	{Entity "il-2_single" 0xb000	; 2026-12-05 owner: "updating the vehicles to robz standards from what they were if a direct swap was not possible" - was il-2
 		{Position 122.56 6665.13}
 		{xform zl -90.68}
 		{TexMod "1"}
@@ -1175,7 +1175,7 @@
 		{Player 2}
 		{MID 40}
 	}
-	{Entity "flak38" 0x803e
+	{Entity "2cm_flakvierling38_fix" 0x803e	; 2026-12-05 owner: "updating the vehicles to robz standards from what they were if a direct swap was not possible" - was flak38
 		{Position -436.12 578.74 -22.78}
 		{xform zl 135.21 y 1.23 zw 123.83}
 		{TexMod "1"}
@@ -1210,7 +1210,7 @@
 		{Player 1}
 		{MID 20}
 	}
-	{Entity "sgrw42" 0x8042
+	{Entity "sgrw_42" 0x8042	; 2026-12-05 owner: "updating the vehicles to robz standards from what they were if a direct swap was not possible" - was sgrw42
 		{Position 1315.15 560.37}
 		{xform zl 89.13}
 		{Placer
@@ -1225,7 +1225,7 @@
 		{Player 1}
 		{MID 32}
 	}
-	{Entity "sgrw42" 0x804e
+	{Entity "sgrw_42" 0x804e	; 2026-12-05 owner: "updating the vehicles to robz standards from what they were if a direct swap was not possible" - was sgrw42
 		{Position 188.89 -129.61}
 		{xform zl 72.75}
 		{Placer
@@ -1240,7 +1240,7 @@
 		{Player 1}
 		{MID 37}
 	}
-	{Entity "sgrw42" 0x8050
+	{Entity "sgrw_42" 0x8050	; 2026-12-05 owner: "updating the vehicles to robz standards from what they were if a direct swap was not possible" - was sgrw42
 		{Position -990.31 695.83}
 		{xform zl 89.13}
 		{Placer
@@ -1365,7 +1365,7 @@
 		{Player 1}
 		{MID 85}
 	}
-	{Entity "flak37" 0x8063
+	{Entity "flak18" 0x8063	; 2026-12-05 owner: "updating the vehicles to robz standards from what they were if a direct swap was not possible" - was flak37
 		{Position 629.07 -459.08}
 		{xform zl 168.44 y 0.65 zw 131.7}
 		{TexMod "1"}
@@ -3111,7 +3111,7 @@
 		{LastItem "nagan"}
 		{FsmState "stand"}
 	}
-	{Entity "flak41" 0x811c
+	{Entity "flak41_single" 0x811c	; 2026-12-05 owner: "updating the vehicles to robz standards from what they were if a direct swap was not possible" - was flak41
 		{Position -1288.93 -3737.96}
 		{xform zl 86.41 y 5.71 zw 1.17}
 		{Constrain surface}
@@ -6907,8 +6907,8 @@
 			{clear}
 			{item "repair_kit" {cell 4 0}}
 			{item "sandbag_kit2" {cell 2 0}}
-			{item "mortar81" "ger" "fg" "ammo" 46 {cell 0 1}}
-			{item "mortar" "fg" "ammo" 120 {cell 0 0}}
+			{item "mortar120" "ger" "fg" "ammo" 46 {cell 0 1}}	; 2026-12-05 owner: "updating the vehicles to robz standards from what they were if a direct swap was not possible" - was mortar81 ger fg ammo
+			{item "mortar120" "ger" "fg" "ammo" 120 {cell 0 0}}	; 2026-12-05 owner: "updating the vehicles to robz standards from what they were if a direct swap was not possible" - was mortar fg ammo
 		}
 	}
 	{Inventory 0x8063

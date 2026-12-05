@@ -1,0 +1,20 @@
+; flak41_single_xx.def - wreck stage of the single-only flak41_single (engine looks it up by name: <unit>_xx)
+; 2026-12-05 owner: "updating the vehicles to robz standards from what they were if a direct swap was not possible"; text of /entity/-vehicle/cannon/x/flak41_xx/flak41_xx.def, paths made absolute. [T]
+{game_entity
+	{Extension "/entity/-vehicle/cannon/x/flak41_xx/Flak41_xx.mdl"}
+	
+	{Volume "body1"
+		{thickness 40}
+		{tags "body"}
+	}
+	{Volume "body2"
+		{thickness 40}
+		{tags "body"}
+	}
+	{Volume "turret"
+		{thickness 40}
+	}
+	{Volume "gun"
+		{thickness 40}
+	}
+}

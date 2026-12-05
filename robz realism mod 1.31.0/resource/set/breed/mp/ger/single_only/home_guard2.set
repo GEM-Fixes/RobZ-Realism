@@ -4,7 +4,7 @@
 ;   them all to the robz standards. If there is a direct swap do it"
 ; Stands in for the base game breed mp/ger/home_guard2 (militia smg (home_guard2)) that the mod missions use.
 ; Built by build/singleonly/gen.js: text of the RobZ breed mp/ger/saper [I], icon sapper -> home_guard2.
-; Base kit was: mp3008. Kit kept from the clone: smg_mp40, mine_detector, trench_spade. [T]
+; Base kit was: mp3008. Clone kit: smg_mp40, mine_detector, trench_spade; weapons set to the base kit by the KIT table (lines marked). [T]
 ; ==============================================================================================================
 (include "/set/breed/breed_macros.inc")
 {breed
@@ -15,7 +15,8 @@
 	}
 	("breed_vet" table(standard) start(1))
 	{inventory
-		("smg_mp40")
+		; 2026-12-05 owner: "Same with the old breeds and just updating their weapons", then "And inventory" - base mp3008, RobZ mp3008 line, was ("smg_mp40")
+		("kit_smg" gun(mp3008) ammo(mp40_mag) rounds(192))
 		{item "mine_detector"}
 		("give" item(dynamite_ladung) count(2))
 		("give" item(grenade hohlladung) count(1))

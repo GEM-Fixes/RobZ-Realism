@@ -1,0 +1,11 @@
+; 120mm_l50_single_xx.def - wreck stage of the single-only 120mm_l50_single (engine looks it up by name: <unit>_xx)
+; 2026-12-05 owner: "updating the vehicles to robz standards from what they were if a direct swap was not possible"; text of /entity/-vehicle/cannon/x/120mm_l50_x/120mm_l50_xx.def, paths made absolute. [T]
+; 120mm_l50_xx: wreck of the living 120mm_l50 (entity/-vehicle/cannon/120mm_l50/120mm_l50.def).
+; Made 2026-12-03 (wave 23, job variantwrecks) (owner 115.3: "Update them based on sources and if not possible approximation").
+; Borrowed wreck: model 120mm_l50_x.mdl of 120mm_l50 (own _x) (entity/-vehicle/cannon/x/120mm_l50_x/120mm_l50_x.def): its own destroyed model 120mm_l50_x.mdl [I].
+; Built from that donor def: comments dropped, relative includes written out, own Extension line.
+; Volume figures: each volume takes the six figures the living 120mm_l50 def reads now, so a hit on the wreck reads as on the living.
+; Living volumes not on the wreck model (part gone): turret gun1 gun2. Wreck-only volumes: none.
+{game_entity
+	{Extension "/entity/-vehicle/cannon/x/120mm_l50_x/120mm_l50_x.mdl"}
+}

@@ -11,6 +11,25 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Single-player missions: guns, planes and boats to RobZ standards; old breed weapons (2026-12-05, not run in game)
+
+Owner 2026-12-05:
+"For fixing the single player missions I mean updating the vehicles to robz standards from what they were
+if a direct swap was not possible. Same with the old breeds and just updating their weapons", then "And inventory".
+Details notes/robz-singleplayer-missions.md part 13, BALANCE.md 0zzzzzs.
+- 11 base guns and mortars swapped to their RobZ twin in the missions (90 lines; crew links and one load fixed).
+- 9 single-only units in entity/-vehicle/single_only/ (flak41, mk10, 120mm_l50 with donor weapon, load, armour and
+  crash class; p-51, bf109g, il-2, a6m, ju-52, pg1 with their load fixed), 63 mission lines renamed.
+- 15 single-only breeds carry the weapons of the base kit as RobZ kit lines (sks, mp28, mp3008, g41, m3a, ptrd,
+  bazooka, sten silenced, rifle grenades, ppsh and nagan).
+- Not in the 2026-12-05 06:32 deploy: needs a new pack.
+
+## Deploy 2026-12-05 06:32 (packed at commit 03d3f0268, not run in game)
+
+Owner 2026-12-05: "when was the mod last deployed. if not in the last 2 hours deploy it". Loose tree packed (7 paks,
+554 files, 8.4 GB) and swapped in as robz realism mod 1.31.0; last deploy before was 2026-11-30 12:52. Job
+spvehicles (written after 06:04) is not in it. Details notes/robz-open-items.md section 7.
+
 ## Hero vehicles: kill score by weapon preset, ace 1.5 x and veteran 1.25 x the base price (2026-12-05, not run in game)
 
 Owner 2026-12-05: "The ace tanks should be 150 percent of base mp" / "Base score*";

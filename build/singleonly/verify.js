@@ -4,9 +4,13 @@
 //   2. braces: every mission file ends at depth 0 and never goes below 0
 //   3. single-only files: braces, absolute includes exist, the skin has a model def, icon set
 //   4. isolation: no "single_only" in multiplayer sets, bot files or buy cards
-//   5. TexMod fit (reported, not a failure): lines that fit / do not fit, those on base-game breeds
-// Run: node verify.js            writes nothing; exit 1 when 1-4 find a problem. --json prints the numbers only.
+//   5. TexMod fit: lines that fit / do not fit, those on base-game breeds; more than TEX_MAX not fitting = failure
+//   6. vehicles (vehicles.js, job spvehicles 2026-12-05): single-only vehicle defs (braces, absolute paths that
+//      exist); crew links to a swapped or single-only unit name a place of its def; every ammunition item in the
+//      inventory of such a unit fits one of its guns
+// Run: node verify.js            writes nothing; exit 1 when 1-6 find a problem. --json prints the numbers only.
 'use strict';
+const TEX_MAX = 141;                                  // TexMod lines that did not fit before job spvehicles
 const L = require('./lib');
 const TF = require('./texfit');
 const ix = require(L.TOOLS + 'entityindex/index');
@@ -71,10 +75,52 @@ const ix = require(L.TOOLS + 'entityindex/index');
     if (r.kind === 'Human') { tex.humanBad++; const k = 'resource/set/breed/' + r.name + '.set'; if (F.has(k) && !L.isMod(k)) tex.baseBreedBad++; }
   }
   res.texmod = tex;
+  if (tex.bad > TEX_MAX) bad.push('TexMod lines that do not fit: ' + tex.bad + ', more than the ' + TEX_MAX + ' of 2026-12-05');
+
+  // ---- 6: vehicles of vehicles.js (job spvehicles): defs, crew links, inventory shells ---------------------------
+  const fs = require('fs'), AF = require('./ammofit').make(idx), P = require('./places');
+  const vt = fs.existsSync(L.HERE + '/vehicles.json') ? JSON.parse(fs.readFileSync(L.HERE + '/vehicles.json', 'utf8')) : { rows: [] };
+  const units = new Set(vt.rows.filter(r => r.cls === 'b' || r.cls === 'c').map(r => r.to.toLowerCase()));
+  res.vehDefs = 0; res.vehBad = 0; res.links = 0; res.linkBad = 0; res.shells = 0; res.shellBad = 0;
+  for (const [k] of F) {
+    if (!/^resource\/entity\/-vehicle\/single_only\/.*\.def$/.test(k)) continue;
+    res.vehDefs++;
+    const t = L.read(k), b = L.braces(t), why = [];
+    if (b.end !== 0 || b.min < 0) why.push('braces');
+    for (const x of t.replace(/;.*$/gm, '').matchAll(/(?:\(\s*include|\{\s*extension)\s+"([^"]+)"/gi)) {
+      if (x[1][0] !== '/') why.push('relative path ' + x[1]); else if (!F.has('resource' + x[1].toLowerCase())) why.push('missing ' + x[1]);
+    }
+    if (why.length) { res.vehBad++; bad.push(k + ': ' + why.join(', ')); }
+  }
+  const pc = new Map(), fc = new Map();
+  const rec = n => idx.byName(n).find(r => /robz/.test(r.layer)) || idx.byName(n)[0];
+  const placesOf = n => { if (!pc.has(n)) { const r = rec(n); pc.set(n, r ? new Set(P.places(r.key) || []) : null); } return pc.get(n); };
+  const fillsOf = n => { if (!fc.has(n)) { const r = rec(n); fc.set(n, r ? AF.fills(r) : []); } return fc.get(n); };
+  for (const m of L.missions()) {
+    const t = L.readL1(m.file), ent = {};
+    for (const x of t.matchAll(/^\t\{Entity\s+"([^"]*)"\s+(0x[0-9a-f]+)/gm)) ent[x[2]] = x[1].toLowerCase();
+    let inv = null;
+    t.split('\n').forEach((line, i) => {
+      const code = line.replace(/;.*$/, ''); let x;
+      for (const y of code.matchAll(/\{Link\s+0x[0-9a-f]+\s+\{(0x[0-9a-f]+)\s+"([^"]*)"\}\}/g)) {
+        if (!units.has(ent[y[1]])) continue;
+        res.links++; const pl = placesOf(ent[y[1]]);
+        if (!pl || !pl.has(y[2].toLowerCase())) { res.linkBad++; bad.push(m.name + ':' + (i + 1) + ' link to ' + ent[y[1]] + ' place ' + y[2]); }
+      }
+      if ((x = /^\t\{Inventory\s+(0x[0-9a-f]+)/.exec(code))) { inv = units.has(ent[x[1]]) ? ent[x[1]] : null; return; }
+      if (/^\t\S/.test(code)) inv = null;
+      if (inv && (x = /\{item\s+((?:"[^"]*"\s*)+)/.exec(code))) {
+        const tags = [...x[1].matchAll(/"([^"]*)"/g)].map(y => y[1]).join(' '), fl = fillsOf(inv);
+        if (!AF.isAmmo(tags) || !fl.length) return;
+        res.shells++; if (!AF.fits(tags, fl)) { res.shellBad++; bad.push(m.name + ':' + (i + 1) + ' ' + inv + ' cannot fire ' + tags); }
+      }
+    });
+  }
 
   console.log(JSON.stringify(res));
   if (!process.argv.includes('--json')) for (const x of bad.slice(0, 60)) console.log('  ' + x);
-  const fail = res.unresolved + res.braceBad + res.singleBad + res.isolationHits;
+  const fail = res.unresolved + res.braceBad + res.singleBad + res.isolationHits + res.vehBad + res.linkBad + res.shellBad
+    + (tex.bad > TEX_MAX ? 1 : 0);
   console.log(fail ? 'VERIFY FAILED (' + fail + ')' : 'VERIFY OK');
   process.exit(fail ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(2); });

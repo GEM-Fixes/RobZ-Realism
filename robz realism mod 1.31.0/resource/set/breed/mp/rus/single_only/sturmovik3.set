@@ -4,7 +4,7 @@
 ;   them all to the robz standards. If there is a direct swap do it"
 ; Stands in for the base game breed mp/rus/sturmovik3 (elite semi+AT (stormtrooper3)) that the mod missions use.
 ; Built by build/singleonly/gen.js: text of the RobZ breed mp/rus/elite2 [I], icon elite2 -> stormtrooper3.
-; Base kit was: sks, weapon bazooka. Kit kept from the clone: rifle_svt40. [T]
+; Base kit was: sks, weapon bazooka. Clone kit: rifle_svt40; weapons set to the base kit by the KIT table (lines marked). [T]
 ; ==============================================================================================================
 (include "/set/breed/breed_macros.inc")
 {breed
@@ -15,7 +15,10 @@
 	}
 	("breed_vet" table(standard) start(1))
 	{inventory
-		("rifle_svt40")
+		; 2026-12-05 owner: "Same with the old breeds and just updating their weapons", then "And inventory" - base sks and bazooka; sks count as rifle_mosin 60 [E], was ("rifle_svt40")
+		("kit_rifle" gun(sks) ammo(sks_clip) rounds(60))
+		{item "weapon bazooka" filled}
+		{item "ammo bazooka" 7}
 		{item "ammo mosin_clip" 60}
 		{item "ammo dp27_mag" 47}
 		{item "bandage" 5}

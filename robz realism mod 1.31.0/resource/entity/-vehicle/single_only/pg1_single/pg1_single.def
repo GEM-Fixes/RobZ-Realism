@@ -1,0 +1,69 @@
+; ==============================================================================================================
+; pg1_single.def - SINGLE-PLAYER ONLY unit (no buy card, no multiplayer unit set, no bot list)
+; 2026-12-05 owner: "updating the vehicles to robz standards from what they were if a direct swap was not possible", then "And inventory"
+; Text of the base game def /entity/-vehicle/marine/pg1/pg1.def with the RobZ changes marked on each line.
+; Model, meshes and textures: the base game files by path (nothing copied). Built by build/singleonly/vehicles.js.
+; boat: its MG is the RobZ ds, takes rus_mg_belt. [T]
+; ==============================================================================================================
+{game_entity
+	(include "/properties/marine.ext")
+	(include "/properties/selection/vehicle.inc" scale(1.2))
+ 	{targetSelector "tank_bullet"}
+	{Extension "/entity/-vehicle/marine/pg1/pg1.mdl"}
+	{mass 300}
+	{patherid "shallow_water"}
+	{props "vehicle" "car" "marine" "flag" "emit_on_sink" "explosion_throw_crew"}
+
+	{extension "/entity/-vehicle/marine/pg1/crew.ext"}
+
+	{volume "fuel"
+		{tags "explosive"}
+		{thickness 1}
+	}
+	{volume "engine"
+		{thickness 1}
+	}
+	{volume "body"
+		{tags "body"}
+		{thickness 1}
+	}
+	{Volume "ballast1"
+		{tags "float"}
+		{Able clear {float}}
+	}
+
+	("armor_light" args 0.1)
+
+	{extender "inventory"
+		{weapon "mgun"
+			{mask "weapon mgun"}
+		}
+		{Box
+			{size 5 6}
+			{item "ammo rus_mg_belt" 600}	; 2026-12-05 owner: "updating the vehicles to robz standards from what they were if a direct swap was not possible" - was ammo mgun 600
+			{item "ds" filled {user "mgun"}}
+		}
+	}	
+	{Weaponry
+		{place "mgun"
+			{LinkBone "mgun"}
+			{LinkAnimation "off"}
+			{charger "gunner"}
+		}             
+	}
+	{sensor
+		{Visor "main"
+			{bone "visor1"}
+		}
+		{Visor "gunner"
+			{vision "vehicle_top_mgun"}
+			{bone "visor2"}
+		}
+	}
+	{chassis
+		{Locomotion ("locomotion")
+			{MaxSpeed 15}
+			{SplineRadius 3}
+		}
+	}
+}

@@ -549,3 +549,88 @@ Load first in the game [T]: 01_usa-overlord, 02_usa-carentan, 02_eng-torch, 04_r
 looks and mission faces), 02b_jap-guinea (A6M fires), 07_eng-narvik (sdkfz232, pg1), the tutorial (units file
 loads, ammunition in the Chi-Ha and LVT), 06_rus-tarnopol (artillery hint text). game.log: no unknown breed, item
 or texture lines.
+
+## 13. Vehicles, guns, planes, boats and old breed kits (job spvehicles, 2026-12-05)
+
+Owner 2026-12-05:
+"For fixing the single player missions I mean updating the vehicles to robz standards from what they were
+if a direct swap was not possible. Same with the old breeds and just updating their weapons", then "And inventory".
+This answers Set 194 (N-244 OPEN 1): swap where a twin exists, a single-only def otherwise.
+Rules: robz-single-only-guidelines.md parts 8 and 9. Scripts: build/singleonly/vehicles.js (new), gen.js (KIT table),
+verify.js (part 6), ammofit.js, places.js. Everything [T]: nothing has run in the game.
+
+Counts (distinct mission entity names): a 287 RobZ units left; b 11 swapped to a twin; c 9 single-only copies; n 17
+named and left (ju-87, transports, ship props, trains, searchlight2, a wreck). 153 entity lines renamed in 37 mission
+files (90 to twins, 63 to single-only units), 6 crew links moved (k18 places), 2 inventory lines mapped, 10 dropped,
+0 TexMod lines changed (every twin has the variants). 25 new defs: 9 units + 16 wreck stages (<name>_single_x/_xx).
+verify: VERIFY OK (0 unresolved, 369 links to the renamed units valid, 213 shells fit, TexMod not fitting 141 = 141).
+milint 153 findings before and after, same list.
+
+### 13.1 Twins (class b)
+
+| base         | RobZ twin              | n  | note                                                                 |
+|--------------|------------------------|----|----------------------------------------------------------------------|
+| flak38       | 2cm_flakvierling38_fix | 16 | same weapon 20mm_flak38_x4 [V]                                       |
+| sgrw42       | sgrw_42                | 13 | 06_rus-tarnopol: mortar81 and plain mortar fg -> mortar120 ger fg    |
+| m5           | np_m5cannon            | 11 |                                                                      |
+| m1mortar     | 81mm_brandt_usa        | 10 |                                                                      |
+| k61_fix      | k61                    | 9  |                                                                      |
+| flak37       | flak18                 | 8  | same Flak18.mdl [V]                                                  |
+| oerlikon_fix | oerlikon               | 6  |                                                                      |
+| k18          | 17cm_kanone            | 5  | links commander1 -> driver1, commander2 -> driver2 [I]               |
+| dshk_stan    | dshk_stank             | 5  |                                                                      |
+| bm37         | bm_37                  | 4  |                                                                      |
+| ml3          | ml_3_inch_mk_ii        | 3  |                                                                      |
+The five base mortars are one def text on one wheeled model; the name says which mortar the mission meant [I].
+
+### 13.2 Single-only units (class c), resource/entity/-vehicle/single_only/<name>_single/
+
+| base        | n  | donor    | changes                                                                          |
+|-------------|----|----------|----------------------------------------------------------------------------------|
+| p-51mustang | 14 | -        | bullet20 zenite -> bullet20 airplane (20mm_mg151 takes it), count kept [I]       |
+| mk10        | 14 | oerlikon | 20mm_mk10 -> 20mm_oerlikon [H same gun]; donor load ap 80 + fg 80; robz_gun_g2;  |
+|             |    |          | oerlikon armour areas [E]                                                        |
+| flak41      | 8  | flak18   | 88mm_flak41 -> 88mm_flak36 [E]; donor load (apcbc 50, fg 50, apcr 4, heat 5);    |
+|             |    |          | robz_gun_g3 by def mass 7800 (real about 11 t = g4) [I]; armour, he_load, gate   |
+| a6m_m21_86  | 8  | -        | bullet20 zenite -> ammo dshk_belt (its gun is the RobZ dshk); ammo ptr dropped   |
+| bf109g      | 5  | -        | bullet20 zenite -> bullet20 airplane                                             |
+| il-2        | 5  | -        | bullet20 zenite -> bullet20 airplane                                             |
+| 120mm_l50   | 4  | bl45     | 120mm_l50 -> 114mm_bl45, nearest British calibre [E]; donor load fg 8 (was 50);  |
+|             |    |          | robz_gun_g3; bl45 armour, he_load, gate tags                                     |
+| pg1         | 4  | -        | ammo mgun 600 -> ammo rus_mg_belt (ds on the user mount)                         |
+| ju-52       | 1  | -        | ammo mgun -> ammo mg_mauser belt (two RobZ mg34)                                 |
+Model, meshes, includes: base files by absolute path, nothing copied. Placer, crew, volumes, mass kept. The donor
+armour areas name volumes turret* gun* shield* wheel* body*; a base model may lack some names (then unused) [I].
+Mission lines of these units: name changed, saved state kept (same model and places). Inventories: a6m ptr lines (10,
+02b_jap-guinea) became comments; a springfield_belt on pg1 in 07_ger-crete left (the boat gun is not readable) [I].
+
+### 13.3 Old breeds: weapons and inventory (KIT table in gen.js)
+
+| single-only breed     | was (clone kit)                 | now                                                  |
+|-----------------------|---------------------------------|------------------------------------------------------|
+| jap medic, home_guard | rifle_type2rifle_vet            | rifle_type99rifle                                    |
+| rus sturmovik3        | rifle_svt40                     | kit_rifle sks / sks_clip 60 [E], bazooka + 7 rockets |
+| jap home_guard2       | smg_type100smg                  | kit_smg mp28 / mp28_mag 180                          |
+| rus elite5            | kit_rifle mauzer 30, pzf 30     | rifle_mosin, ptrd + ammo ptr 25 (rus_at_rifle)       |
+| usa scout2            | pistol_colt_21                  | colt kept (hdm no RobZ item), bazooka + 7            |
+| ger home_guard2       | smg_mp40                        | kit_smg mp3008 / mp40_mag 192                        |
+| ger sniper2           | kit_loaded g43                  | rifle_g41                                            |
+| usa home_guard2       | smg_thompson                    | smg_m3a                                              |
+| eng scout             | pistol_webley                   | webley kept (welrod no RobZ item), sten_v_silencer   |
+| rus scout             | kit_rifle mosin_s 120           | smg_ppsh, pistol_nagan [I nagan_pb]                  |
+| rus elite_at, stur.5  | smg_ppsh                        | ppsh kept, bazooka + 7                               |
+| jap bazooker3         | lunge_mine + rifle_type99rifle  | rifle kept, kit_rifle type99rifle_at / 6 grenades    |
+| usa elite_at          | thompson_50 drum                | kept, bazooka + 7                                    |
+Unchanged (same real weapon already): usa medic / home_guard (m1903_vet), eng medic (em3_vet), ger medic / home_guard
+(rifle_mauzer), rus medic (rifle_mosin); usa scout (hdm, no RobZ item), jap radioman (type100smg; flaergun none).
+Inventory ("And inventory"): grenades, bandages, tools = the clone breed (nearest RobZ breed of the same role and
+army, part 12), kept; the earlier job already took the whole clone text (skin, armour, perks, veterancy, kit), only
+the base icon kept. Mission soldier inventories: checked, none changed (14246 weapons already RobZ items; 3
+panzerfaust60 resolve to base stuff; base-only headgear, morphine, matchbox, flare ammunition, b33r, type99rifle_s 2
+and generic shells in 01b missions left as they are) [I].
+
+### 13.4 Load first in the game [T]
+
+07_eng-narvik (flak41, 120mm_l50, mk10, pg1, k18 single and twin), 00_tutorial (mk10 x 8), 07_usa-normandy (k18 links,
+pg1, bf109g), 04_jap-okinawa (m1mortar, m5), 06_rus-tarnopol (sgrw_42 load). game.log: no unknown entity, place or
+item lines; planes fly and fire; single-only guns break and wreck (_x / _xx).

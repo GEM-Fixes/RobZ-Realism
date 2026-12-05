@@ -981,3 +981,28 @@ notes/robz-rocket-launchers.md). Nothing has run in the game [T]. Each alert bra
 Checked and not alerted: a hit on a broken or destroyed launcher does nothing more (normal); Land Mattress and
 Type 4 (robz_rl_nock) only break, silent. The cook-off events reach robz_ck_item_row_missing if an item tag lacks
 its row.
+
+## Single-only vehicles and breed kits, spvehicles (build scripts build/singleonly, 2026-12-05)
+
+Owner 2026-12-05: "For fixing the single player missions I mean updating the vehicles to robz standards from what
+they were if a direct swap was not possible. Same with the old breeds and just updating their weapons", then "And
+inventory". No game script was written or changed by this job (data only: defs, breeds, missions). These alerts
+are console lines of the build scripts (vehicles.js, gen.js), printed as ROBZ-ALERT robz_<name>: ...; each one
+stops the write of that file and makes the run exit 1. Notes: robz-singleplayer-missions.md part 13.
+
+| alert                     | where                                | means                                       |
+|---------------------------|--------------------------------------|---------------------------------------------|
+| robz_so_braces            | vehicles.js, before each write       | a planned def or mission would not balance  |
+|                           |                                      | its braces (or change the mission depth)    |
+| robz_so_apostrophe        | vehicles.js, new comment lines       | an apostrophe in a dated comment            |
+| robz_so_place             | vehicles.js, crew links of a twin    | the twin has no such place and the PLACE    |
+|                           |                                      | map of the VEH row has none either          |
+| robz_so_ammo              | vehicles.js, mission inventories     | the chosen replacement item does not fit a  |
+|                           |                                      | gun of the new unit                         |
+| robz_so_crash             | vehicles.js, whole run               | the script threw; nothing after it written  |
+| robz_so_kit_anchor        | gen.js, KIT table                    | a clone kit line to replace or follow is    |
+|                           |                                      | not found exactly once                      |
+| robz_so_kit_apostrophe    | gen.js, KIT comment lines            | an apostrophe in a dated comment            |
+
+Not an alert but a stop: "FAIL unclassified base-only unit" (vehicles.js) when a mission uses a base -vehicle def
+that the VEH table does not name. The 2026-12-05 run printed none of these.

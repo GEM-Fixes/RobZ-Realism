@@ -4,7 +4,7 @@
 ;   them all to the robz standards. If there is a direct swap do it"
 ; Stands in for the base game breed mp/usa/scout2 (sniper pistol+AT (scout)) that the mod missions use.
 ; Built by build/singleonly/gen.js: text of the RobZ breed mp/usa/oficer [I], icon officer -> scout.
-; Base kit was: hdm, weapon bazooka. Kit kept from the clone: pistol_colt_21. [T]
+; Base kit was: hdm, weapon bazooka. Clone kit: pistol_colt_21; weapons set to the base kit by the KIT table (lines marked). [T]
 ; ==============================================================================================================
 (include "/set/breed/breed_macros.inc")
 {breed
@@ -18,6 +18,9 @@
 	("breed_vet" table(standard) start(1))
 	{inventory
 		("pistol_colt_21")
+		; 2026-12-05 owner: "Same with the old breeds and just updating their weapons", then "And inventory" - base bazooka (hdm has no RobZ item, colt kept), added
+		{item "weapon bazooka" filled}
+		{item "ammo bazooka" 7}
 		("give" item(grenade smoke_paradrop_ammo_heavy) count(5))
 		{item "knife_union"}
 		{item "binocular"}

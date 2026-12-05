@@ -1,0 +1,71 @@
+; ==============================================================================================================
+; a6m_m21_86_single.def - SINGLE-PLAYER ONLY unit (no buy card, no multiplayer unit set, no bot list)
+; 2026-12-05 owner: "updating the vehicles to robz standards from what they were if a direct swap was not possible", then "And inventory"
+; Text of the base game def /entity/-vehicle/airborne/a6m_m21_86/a6m_m21_86.def with the RobZ changes marked on each line.
+; Model, meshes and textures: the base game files by path (nothing copied). Built by build/singleonly/vehicles.js.
+; plane: its gun is the RobZ dshk; load to dshk_belt, ptr out. [T]
+; ==============================================================================================================
+{actor
+  (include "/properties/airborne.ext")
+  {PatherID  "airborne"}
+  (include "/properties/selection/airborne.inc" scale(2.0))
+  (include "/properties/car_crew.ext")
+
+	{boarder
+		{anm "driver"
+			{forward	{begin	"board_plane_left"} {end "seat_driver_car"} {base "open"}}
+			{reverse 	{end	"board_plane_left" -1} {base "open" -1}}
+		}
+	}
+	("crew_human" place(driver) bone(driver) door(emit1) animation(driver))
+
+
+	{Chassis
+		{Locomotion ("locomotion")
+			{Maxspeed 95}
+			{turnRadius 50}
+		}
+		{maxSideSlope 70} ;degree
+		{speed
+			{Slow 15} ; km/h
+			{Normal 65}
+			{Fast 90}
+		}
+	}
+
+	{mass 3000}
+
+	{extender "inventory"
+		{Box
+			{item "ammo dshk_belt" 3000}	; 2026-12-05 owner: "updating the vehicles to robz standards from what they were if a direct swap was not possible" - was bullet20 zenite 3000
+			; 2026-12-05 owner: "updating the vehicles to robz standards from what they were if a direct swap was not possible" - was item ammo ptr 5000, no gun of a6m_m21_86 takes it
+			{item "ammo air_bomb" 1}
+		}
+	}
+	{Weaponry
+		{place "zenite"
+			{weapon "dshk" filled}
+			{barrels 4}
+			{gunner "driver"}
+			{charger "driver"}
+		}
+		{place "bomb"
+			{weapon "bomb_dropper" filled}
+			{gunner "driver"}
+			{charger "driver"}
+			{basic}
+		}
+	}
+
+	{Sensor
+		{Visor "main"
+			{bone  "pivot_front"}
+		}
+	}
+
+
+	{extender "enumerator"
+	}
+
+	{Extension "/entity/-vehicle/airborne/a6m_m21_86/a6m_m21_86.mdl"}
+}
