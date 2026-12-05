@@ -9,6 +9,8 @@
 	}
 	{parameters "fg"	{speed 946}}	; 2026-12-05 owner: "Adjust all the axis minors problems you found": was 946 by the same overwrite; HE kept at 946 so only AP and EP change (HE MV not in the notes)
 	("accuracy_medium")
-	{parameters "ap"	{gravity 1}}	; 2026-11-30 owner: "54.3 as suggested": 47/40 keeps gravity 1, the 47/32 AP gravity 0.49 must not reach it
+	{parameters "ap"	{gravity 0.636959}}	; 2026-12-05 gravity refit after the axis minor speed fixes (owner rule: max range = scaled real 45 degree range, only gravity adjusted): was gravity 1 at 946 m/s; AP now 755 m/s: 1 x (755 / 946)^2 rounded down, 45 deg range 91225 m kept [T]
+				; before: 2026-11-30 owner: "54.3 as suggested": 47/40 keeps gravity 1, the 47/32 AP gravity 0.49 must not reach it
 	{parameters "apbc"	{gravity 1}}
+	{parameters "cu"	{gravity 0.226278}}	; 2026-12-05 gravity refit after the axis minor speed fixes (owner rule: max range = scaled real 45 degree range, only gravity adjusted): was gravity 1 (engine default) at 946 m/s; EP now 450 m/s: 1 x (450 / 946)^2 rounded down, 45 deg range 91225 m kept [T]
 }

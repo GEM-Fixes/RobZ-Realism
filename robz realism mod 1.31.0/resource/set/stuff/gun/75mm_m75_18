@@ -26,4 +26,7 @@
 
 
 	("accuracy_lighthowitzer")
+	{parameters "ap"	{gravity 0.322830}}	; 2026-12-05 gravity refit after the axis minor speed fixes (owner rule: max range = scaled real 45 degree range, only gravity adjusted): was gravity 1 (engine default) at 792 m/s; AP now 450 m/s: 1 x (450 / 792)^2 rounded down, 45 deg range 63941 m kept [T]
+	{parameters "cu"	{gravity 0.322830}}	; 2026-12-05 gravity refit after the axis minor speed fixes (owner rule: max range = scaled real 45 degree range, only gravity adjusted): was gravity 1 (engine default) at 792 m/s; EP now 450 m/s: 1 x (450 / 792)^2 rounded down, 45 deg range 63941 m kept [T]
+	{parameters "fg"	{gravity 3.22830}}	; 2026-12-05 gravity refit after the axis minor speed fixes (owner rule: max range = scaled real 45 degree range, only gravity adjusted): was gravity 10 (accuracy_lighthowitzer) at 792 m/s; HE now 450 m/s: 10 x (450 / 792)^2 rounded down, 45 deg range 6394 m kept [T]
 }

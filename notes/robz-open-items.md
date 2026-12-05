@@ -7803,6 +7803,17 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   (47/40 AP x0.64, 75/18 x0.32, 41.M x0.40, 90/53 vet x0.75): gravity refit is an owner call.
                   (12) Game test: AS42, Semovente 75/18, Turan II, Semovente 90/53, Nimrod, Toldi IIa fire at armour.
                   Records: E:/arsenal-tmp/wave23/axisfix.records.md.
+            N-212 RESULT 00:35 2026-12-05 41.M speed and gravity refit, owner: "Pick the real speed for the 41.m
+                  and its vet"; owner rule: max range = scaled real 45 degree range, only gravity adjusted.
+                  DONE [T]: 75mm_41m and _vet AP and HE 450 m/s [W] (medium; APCR held). Gravity refit of the 10
+                  rounds whose speed changed (47/40 AP, EP; 41.M AP, HE; 41.M vet AP; 75/18 AP, EP, HE; 90/53 vet
+                  AP, HE): gravity x (new / old speed)^2, 45 deg range kept as before the speed fixes. 5 files.
+                  Resolver: only these 10 rounds changed; rangescale check counts unchanged. BALANCE.md 0zzzzs.
+                  OPEN: (1) direct files have no 45 deg scale group: target = R45 before the fixes (54.3 way);
+                  the barrage 1/30 scale would need gravity 65-250 (owner call). (2) 47/40 apbc block left at
+                  gravity 1 (no round). (3) Game test: AS42, Semovente 75/18, Turan II and vet, Semovente 90/53
+                  vet fire AP and HE at 100-250 m, shots land on target.
+                  Records: E:/arsenal-tmp/wave23/axisgrav.records.md.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

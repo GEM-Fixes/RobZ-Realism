@@ -5,7 +5,7 @@
 	{rechargeTime 6.8}
 	("range_medium")
 	("caliber_medium")
-	("speed" s(425))
+	("speed" s(450))	; 2026-12-05 owner: "Pick the real speed for the 41.m and its vet": was s(425); 450 m/s for AP and HE [W] (War Thunder wiki shell table 42/36.M and general references; medium confidence, no primary figure found), as 75mm_41m; the HE block below is already 450, APCR 476 not changed (held)
 	{projectileDamage 50}
 	("damage" a(56) b(50) c(45) d(40) e(36))	; 2026-12-05 owner: "Adjust all the axis minors problems you found": was a(48) b(41) c(36) d(32) e(29); one table for the AP round of the 41.M, as 75mm_41m: [H] miniatures.de 59 at 10 m / [G] GoH 75mm_41m converted
 	{parameters "apcr"
@@ -20,4 +20,5 @@
 		("speed" s(450))
 	}
 	("accuracy_medium")
+	{parameters "ap"	{gravity 1.68166}}	; 2026-12-05 gravity refit after the axis minor speed fixes (owner rule: max range = scaled real 45 degree range, only gravity adjusted): was gravity 1.5 (range_medium) at 425 m/s; AP now 450 m/s: 1.5 x (450 / 425)^2 rounded down, 45 deg range 12275 m kept [T]
 }

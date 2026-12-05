@@ -11,6 +11,17 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Axis minor guns: 41.M speed, gravity refit after the speed fixes (2026-12-05, not run in the game)
+
+Owner 2026-12-05: "Pick the real speed for the 41.m and its vet". Owner rule: the max range of a round is its
+scaled real 45 degree range, only gravity is adjusted.
+
+- 75 mm 41.M and vet: AP and HE 450 m/s [W] (were plain AP 475 and HE 570, vet AP 425; vet HE was 450 already).
+  APCR held.
+- Gravity refit of the 10 rounds whose speed changed on 2026-12-05: 47/40 AP and EP, 41.M AP and HE, 41.M vet AP,
+  75/18 AP, EP and HE, 90/53 vet AP and HE. Gravity x (new speed / old speed)^2, so each 45 degree range is what it
+  was before the speed fixes. File ranges, elevation limits and damage not changed. 5 files. Table: BALANCE.md 0zzzzs.
+
 ## Axis minor guns: AP tables and speeds from the two surveys (2026-12-05, not run in the game)
 
 Owner 2026-12-05: "Adjust all the axis minors problems you found".

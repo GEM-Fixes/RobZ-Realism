@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzs. Axis minor guns: 41.M speed, gravity refit after the speed fixes (2026-12-05)
 0zzzzq. Axis minor guns: AP and HEAT tables and speeds set from the two surveys, dead blocks removed (2026-12-05)
 0zzzzp. Squad auto smoke: a readied grenade goes off when the man is hit (2026-12-05)
 0zzzzo. One shared mission script for all maps and missions (no game value changed) (2026-12-05)
@@ -131,6 +132,48 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzs. Axis minor guns: 41.M speed, gravity refit after the speed fixes
+
+Owner 2026-12-05: "Pick the real speed for the 41.m and its vet". Standing owner rule: the max range of a round
+is its scaled real 45 degree range, only gravity is adjusted. Not run in the game [T].
+Records: E:/arsenal-tmp/wave23/axisgrav.records.md.
+
+41.M speed: AP and HE 450 m/s on 75mm_41m and 75mm_41m_vet [W] (War Thunder wiki shell table 42/36.M and general
+references; medium confidence, no primary figure found). Were plain AP 475 [E] and HE 570, vet AP 425; vet HE was
+450 already. APCR (930 plain, 476 vet) held. The notes held no sourced figure that differs.
+
+Target: all five files are direct-fire files (rangescale groups direct_hv and direct_lowvel: a preset tier on the
+file range, no 45 degree scale). File ranges stay. The 45 degree range R45 = v^2 / (9.82 x gravity) is kept at its
+value before the speed fixes, as in 54.3: gravity = old gravity x (new speed / old speed)^2 (rangescale "gravity
+arc", tool calc), rounded down to 6 digits.
+
+| file (set/stuff/gun/) | round | speed m/s   | real max range m  | target R45 m | gravity old -> new      |
+|-----------------------|-------|-------------|-------------------|--------------|-------------------------|
+| 47mm_m47_40           | AP    | 946 -> 755  | 7000 [E] (47/32)  | 91132        | 1 -> 0.636959           |
+| 47mm_m47_40           | EP    | 946 -> 450  | 7000 [E] (47/32)  | 91132        | 1 (default) -> 0.226278 |
+| 75mm_41m              | AP    | 750 -> 450  | none found [E]    | 14320        | 4 -> 1.44               |
+| 75mm_41m              | HE    | 570 -> 450  | none found [E]    | 3309         | 10 -> 6.23268           |
+| 75mm_41m_vet          | AP    | 425 -> 450  | none found [E]    | 12262        | 1.5 -> 1.68166          |
+| 75mm_m75_18           | AP    | 792 -> 450  | 9564 [H]          | 63876        | 1 (default) -> 0.322830 |
+| 75mm_m75_18           | EP    | 792 -> 450  | 9564 [H]          | 63876        | 1 (default) -> 0.322830 |
+| 75mm_m75_18           | HE    | 792 -> 450  | 9564 [H]          | 6388         | 10 -> 3.22830           |
+| 90mm_m90_53_vet       | AP    | 1000 -> 865 | 17400 [H]         | 67889        | 1.5 -> 1.12233          |
+| 90mm_m90_53_vet       | HE    | 820 -> 865  | 17400 [H]         | 13695        | 5 -> 5.56383            |
+
+- Real ranges: 47/32 7000 m (en.wikipedia Cannone da 47/32, no 47/40 figure), Obice da 75/18 9564 m (en.wikipedia),
+  90/53 17400 m (notes/robz-weapon-scales-real.tsv). They do not set these values: no 45 degree scale for direct files.
+  On the barrage scale (1/30 of real) they would need gravity about 65 to 250 and AP would lob at up to 30 deg at
+  200 m. Not done; owner call if wanted.
+- Where: new {parameters "<tag>" {gravity X}} lines before the closing } of each file (after every macro); the 47/40
+  AP line changed in place. AP of 41.M, 41.M vet, 75/18 and 90/53 vet now take a new "ap" block (same values as
+  the default block, only gravity differs) [V resolver].
+- Checks: resolver over all gun files: 1040 rounds, only these 10 changed, each R45 within 0.001 % of its value
+  before the speed fixes. rangescale check: same counts (ok 535, exception 61, off 4, noreal 3); only change
+  75mm_41m_vet worst roll top 284.9 -> 312 m (above the 204.8 m ceiling before too; direct group, not flagged).
+- Not changed: 47/40 apbc block (gravity 1, no round), 41.M vet HE (speed did not change), APCR rows, the ZiS-3 file
+  and the other held items of 0zzzzq.
+- In play: same arcs as before the speed fixes; slower rounds take longer to the target (time x old / new speed).
 
 ## 0zzzzq. Axis minor guns: AP and HEAT tables and speeds set from the two surveys, dead blocks removed
 
