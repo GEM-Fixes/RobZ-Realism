@@ -680,6 +680,50 @@
 				{if stuff "bullet15"  	{if rand 0.20 {call "bleeding"}} {if rand 0.9 ("rand_damage2" dmg(200)) {call "bleed_minor"}}}
 			}
 		}
+		; bleedrows 2026-12-05 (owner 2026-12-05: "these are generally already lethal but they can get bleeding"): rounds with no class tag
+		;   (no damage roll row) now give the man who lives through the hit the bleeding step of the class rows: major
+		;   bleeding by the chance below, else minor bleeding. No damage roll, no foot damage, the damage is the engine pierce
+		;   as before. One step per hit, any volume (head hits by these rounds take 500 HP and kill). Chances [E] from the
+		;   nearest class row: ptr20 / ptr (every anti-tank rifle round, ptr.ammo and ptr_fg.ammo) 0.3 as hmgun; shotgun
+		;   (m12_shotgun, shotgun.ammo) 0.15 as rifle; stab (bayonet, durability_melee.ammo) 0.15 as rifle; beam (beam
+		;   rifle, 20 HP a hit) 0.05 as pistol. Was: none, these rounds never started bleeding.
+		{if not dead
+			{if stuff "ptr20"		{call "robz_bleed_noroll_check"} {if rand 0.3 {call "bleeding"} else {call "bleed_minor"}}
+				else stuff "ptr"		{call "robz_bleed_noroll_check"} {if rand 0.3 {call "bleeding"} else {call "bleed_minor"}}
+				else stuff "shotgun"	{call "robz_bleed_noroll_check"} {if rand 0.15 {call "bleeding"} else {call "bleed_minor"}}
+				else stuff "stab"		{call "robz_bleed_noroll_check"} {if rand 0.15 {call "bleeding"} else {call "bleed_minor"}}
+				else stuff "beam"		{call "robz_bleed_noroll_check"} {if rand 0.05 {call "bleeding"} else {call "bleed_minor"}}
+			}
+		}
+	}
+	; bleedrows 2026-12-05 (owner 2026-12-05: "these are generally already lethal but they can get bleeding"): called only on hits by the no-roll
+	;   rounds above. ALERT robz_bleed_noroll_has_class (notes/robz-script-alerts.md): such a round also carries a class
+	;   tag, so the class row and the no-roll step both roll bleeding on one hit. Was: none.
+	{on "robz_bleed_noroll_check"
+		{if stuff "pistol" {con "ROBZ-ALERT robz_bleed_noroll_has_class: a no-roll round (ptr20 ptr shotgun stab beam) also carries the class tag pistol, bleeding rolls twice, in human.inc process_bullet_hit"}
+		else stuff "smg" {con "ROBZ-ALERT robz_bleed_noroll_has_class: a no-roll round (ptr20 ptr shotgun stab beam) also carries the class tag smg, bleeding rolls twice, in human.inc process_bullet_hit"}
+		else stuff "stg" {con "ROBZ-ALERT robz_bleed_noroll_has_class: a no-roll round (ptr20 ptr shotgun stab beam) also carries the class tag stg, bleeding rolls twice, in human.inc process_bullet_hit"}
+		else stuff "carbine" {con "ROBZ-ALERT robz_bleed_noroll_has_class: a no-roll round (ptr20 ptr shotgun stab beam) also carries the class tag carbine, bleeding rolls twice, in human.inc process_bullet_hit"}
+		else stuff "6_5rifle" {con "ROBZ-ALERT robz_bleed_noroll_has_class: a no-roll round (ptr20 ptr shotgun stab beam) also carries the class tag 6_5rifle, bleeding rolls twice, in human.inc process_bullet_hit"}
+		else stuff "sniper" {con "ROBZ-ALERT robz_bleed_noroll_has_class: a no-roll round (ptr20 ptr shotgun stab beam) also carries the class tag sniper, bleeding rolls twice, in human.inc process_bullet_hit"}
+		else stuff "6_5mgun" {con "ROBZ-ALERT robz_bleed_noroll_has_class: a no-roll round (ptr20 ptr shotgun stab beam) also carries the class tag 6_5mgun, bleeding rolls twice, in human.inc process_bullet_hit"}
+		else stuff "rifle" {con "ROBZ-ALERT robz_bleed_noroll_has_class: a no-roll round (ptr20 ptr shotgun stab beam) also carries the class tag rifle, bleeding rolls twice, in human.inc process_bullet_hit"}
+		else stuff "mgun" {con "ROBZ-ALERT robz_bleed_noroll_has_class: a no-roll round (ptr20 ptr shotgun stab beam) also carries the class tag mgun, bleeding rolls twice, in human.inc process_bullet_hit"}
+		else stuff "hmgun" {con "ROBZ-ALERT robz_bleed_noroll_has_class: a no-roll round (ptr20 ptr shotgun stab beam) also carries the class tag hmgun, bleeding rolls twice, in human.inc process_bullet_hit"}
+		else stuff "bullet15" {con "ROBZ-ALERT robz_bleed_noroll_has_class: a no-roll round (ptr20 ptr shotgun stab beam) also carries the class tag bullet15, bleeding rolls twice, in human.inc process_bullet_hit"}
+		else stuff "7-62_pistol" {con "ROBZ-ALERT robz_bleed_noroll_has_class: a no-roll round (ptr20 ptr shotgun stab beam) also carries the class tag 7-62_pistol, bleeding rolls twice, in human.inc process_bullet_hit"}
+		else stuff "8_pistol" {con "ROBZ-ALERT robz_bleed_noroll_has_class: a no-roll round (ptr20 ptr shotgun stab beam) also carries the class tag 8_pistol, bleeding rolls twice, in human.inc process_bullet_hit"}
+		else stuff "9_pistol" {con "ROBZ-ALERT robz_bleed_noroll_has_class: a no-roll round (ptr20 ptr shotgun stab beam) also carries the class tag 9_pistol, bleeding rolls twice, in human.inc process_bullet_hit"}
+		else stuff "45_pistol" {con "ROBZ-ALERT robz_bleed_noroll_has_class: a no-roll round (ptr20 ptr shotgun stab beam) also carries the class tag 45_pistol, bleeding rolls twice, in human.inc process_bullet_hit"}
+		else stuff "30_carbine" {con "ROBZ-ALERT robz_bleed_noroll_has_class: a no-roll round (ptr20 ptr shotgun stab beam) also carries the class tag 30_carbine, bleeding rolls twice, in human.inc process_bullet_hit"}
+		else stuff "7-92_kurz" {con "ROBZ-ALERT robz_bleed_noroll_has_class: a no-roll round (ptr20 ptr shotgun stab beam) also carries the class tag 7-92_kurz, bleeding rolls twice, in human.inc process_bullet_hit"}
+		else stuff "6-5_rifle" {con "ROBZ-ALERT robz_bleed_noroll_has_class: a no-roll round (ptr20 ptr shotgun stab beam) also carries the class tag 6-5_rifle, bleeding rolls twice, in human.inc process_bullet_hit"}
+		else stuff "7-62_rifle" {con "ROBZ-ALERT robz_bleed_noroll_has_class: a no-roll round (ptr20 ptr shotgun stab beam) also carries the class tag 7-62_rifle, bleeding rolls twice, in human.inc process_bullet_hit"}
+		else stuff "7-7_rifle" {con "ROBZ-ALERT robz_bleed_noroll_has_class: a no-roll round (ptr20 ptr shotgun stab beam) also carries the class tag 7-7_rifle, bleeding rolls twice, in human.inc process_bullet_hit"}
+		else stuff "7-92_rifle" {con "ROBZ-ALERT robz_bleed_noroll_has_class: a no-roll round (ptr20 ptr shotgun stab beam) also carries the class tag 7-92_rifle, bleeding rolls twice, in human.inc process_bullet_hit"}
+		else stuff "rifle_fg" {con "ROBZ-ALERT robz_bleed_noroll_has_class: a no-roll round (ptr20 ptr shotgun stab beam) also carries the class tag rifle_fg, bleeding rolls twice, in human.inc process_bullet_hit"}
+		else stuff "6_5mm" {con "ROBZ-ALERT robz_bleed_noroll_has_class: a no-roll round (ptr20 ptr shotgun stab beam) also carries the class tag 6_5mm, bleeding rolls twice, in human.inc process_bullet_hit"}
+		}
 	}
 	{on "head_splat"
 		{delay 0.1
