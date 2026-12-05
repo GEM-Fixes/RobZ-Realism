@@ -305,6 +305,7 @@ to all of them at once". The shared file holds comments only. Not run in the gam
 
 How to use it: notes/robz-all-maps-include.md.
 Base game tutorial 0.mi copied in and reads it too (2026-12-05); 133 base .mi are patched out (no change).
+2026-12-05: shared file: gong + Buy Officers at 10:00 and 40:00, multiplayer only (robz_all_buy_officers_10/_40).
 
 ## 0zzzzn. Map names: Q colour from the owner list, S mark removed
 

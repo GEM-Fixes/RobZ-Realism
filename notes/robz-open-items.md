@@ -7826,6 +7826,18 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   put a tree line on grass, snow, sand, road and on a ground-only map: 5 trees of the table types
                   stand, no Resource not found in game.log; on shallow water or mud: tree_attach with a working seat.
                   Records: E:/arsenal-tmp/wave23/treematch.records.md.
+            N-215 RESULT 00:56 2026-12-05 Buy Officers bell, owner: "Add to the all mission script one done a
+                  dong song sound effect and a text popup to all players at 10 minutes and 40 minutes for them to "Buy
+                  Officers"". DONE [T]: _robz_all_missions.inc holds robz_all_buy_officers_10 (600 s)
+                  and _40 (2400 s) in (mod "mp" ...): sound push/ring (base alarm gong, no bell file exists)
+                  twice 1 s apart + objective_progress text key mp/scene/robz_all_buy_officers "Buy Officers"
+                  (dlg_mp/mod/mp/scene.inc), hidden after 20 s. Triggers run on every PC (eScene.cpp:487),
+                  fixed delays, local sound and text only: no desync [V code].
+                  OPEN: (1) Game test, 2 PCs, battle_zones + combat: both hear and see it at 10:00 and 40:00,
+                  no out of sync, no Local string not found. (2) Gong loud enough (folder volume 0.5)?
+                  (3) Frontline and captureflag count their preparation time in the 10 minutes. (4) The text box
+                  shares its place with the combat no units countdown.
+                  Records: E:/arsenal-tmp/wave23/officerbell.records.md.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

@@ -7,3 +7,6 @@
 {"hint_v22" "Artillery"}
 {"hint_v6" "Veteran units"}
 {"hint_sf" "Special formations"}
+; robz_all: text box of the shared mission script resource/map/_robz_all_missions.inc (minute 10 and 40,
+;   owner 2026-12-05)
+{"robz_all_buy_officers" "Buy Officers"}

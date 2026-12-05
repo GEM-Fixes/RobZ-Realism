@@ -96,3 +96,53 @@ alone: (mod "coop" ...).
 2. Put the worked example into the shared file, start two different maps: the line ROBZ_ALL_MISSIONS loaded is in
    game.log both times. Then a (mod "mp" ...) example in multiplayer and in a skirmish.
 3. Repack (map.pak) before the test; the game copy is packed.
+
+## What the shared file holds now
+
+Owner 2026-12-05 (job officerbell), word for word:
+"Add to the all mission script one done a dong song sound effect and a text popup to all players at
+10 minutes and 40 minutes for them to "Buy Officers""
+Meaning: a ding dong bell sound and a text on screen for every player at minute 10 and at minute 40. Built
+2026-12-05, not run in the game [T].
+
+| item                      | value                                                                         |
+|---------------------------|-------------------------------------------------------------------------------|
+| triggers                  | robz_all_buy_officers_10 (600 s), robz_all_buy_officers_40 (2400 s)           |
+| limited to                | (mod "mp" ...): multiplayer only, not cooperative, not single player           |
+| sound                     | {"sound" {name "push/ring"}} twice, 1 s apart (base sound/push/ring.wav, gong) |
+| text                      | {"objective_progress" {title "mp/scene/robz_all_buy_officers"}}, hidden at +20 s |
+| text key                  | localization/dlg_mp/mod/mp/scene.inc: {"robz_all_buy_officers" "Buy Officers"} |
+
+Proven in code [V]:
+- Triggers run on every PC: eScene::Quant calls Helper::g_triggers.Update() (game/eScene.cpp:458-488) in the
+  lockstep simulation; the base multiplayer music trigger (empty condition, delays, music) plays for every
+  player that way (map.pak map/multi/1v1_argentan/combat.mi:377-411) [V data].
+- An empty condition is true (game/helper/eHelperCondition.cpp:48-51); a trigger that is not autoreset starts
+  its actions once (eHelperTrigger.cpp:100-108). Checks every 0.25 s of game time (eHelperTrigger.cpp:22).
+- {"delay" {time N}} waits N s of game time and draws no random number when there is no spread
+  (eHelperThreadStatement.cpp:295-317). Game time is reset when the scene is made (game/eScene.cpp:142), so
+  lobby and loading do not count; frontline and captureflag preparation time does count; pause does not.
+- "sound" with no waypoint plays an interface sound on the local PC (game/helper/eCmd_music.cpp:72-80): no
+  game state, no desync. "objective_progress" sets the top centre text box (eHelperCommandScenario.cpp:375-382,
+  game/control/eObjectiveProgressDlg.cpp:144-160); the text has no % so the count is not shown
+  (gem/core/eText.h:244-272). No multiplayer mode uses that box (no g_objectiveProgress in game/multiplayer).
+- Not chosen: "timer" (the combat inactivity check stops the countdown every update,
+  game/multiplayer/mp_game_combat.cpp:115-124), "task" (popup says New mission objective and adds an
+  objective), "scenario" (cutscene; in multiplayer a non quant scenario closes at once, game/gui/ui_scenario.cpp),
+  "talk" (needs a unit), "mp_event" (changes the score).
+
+Sound candidates (no bell or chime file exists in the base game or the mod; all base sound.pak):
+1. sound/push/ring.wav (2.5 s): the alarm gong of the ring post (set/interaction_entity/construction/post.inc
+   "ring_post": ani_play gong, start_sound push/ring). Picked: the only struck metal bell sound.
+2. sound/gui/multi/money.wav (2.7 s): ends in a ringing 2.2 kHz tone; played when the budget grows
+   (game/gui/ePageMultiplayer.cpp:260-264), so players would take it for income.
+3. sound/gui/hint.wav / sound/mission/task_new.wav (3.6 s): the hint and new objective sting; a swell, not a bell.
+
+Checks: milint (--exe mowas_2) on 2v2_arad battle_zones.mi + combat.mi and single 01_usa-overlord 0.mi: same 4
+findings before and after (old, sample has no set folder). milint does not lint inside the include, so the
+trigger text was linted in a probe mission: 0 trigger findings; a seeded wrong command gave MI_CMD_UNKNOWN
+(control). mow_script_check on the include: 0 findings. Braces and parens balance.
+
+Needs a game test [T]: a multiplayer game (2 PCs or 2 instances), battle_zones and combat: at 10:00 and 40:00
+both PCs hear two gong strikes and see Buy Officers for 20 s; no out of sync; game.log has no Local string not
+found. A skirmish (single) mission: nothing shows. Is the gong loud enough (folder volume 0.5)?

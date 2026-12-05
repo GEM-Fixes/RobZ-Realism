@@ -11,6 +11,19 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Buy Officers bell and text at minute 10 and 40, all multiplayer maps (2026-12-05, not run in the game)
+
+Owner 2026-12-05:
+"Add to the all mission script one done a dong song sound effect and a text popup to all players at
+10 minutes and 40 minutes for them to "Buy Officers""
+
+- The shared mission script resource/map/_robz_all_missions.inc (read by all 449 mission files) now holds two
+  triggers, robz_all_buy_officers_10 and robz_all_buy_officers_40, wrapped in (mod "mp" ...): multiplayer only.
+- At 10:00 and 40:00 game time every player hears two strikes of the base game alarm gong (push/ring) and sees
+  the text Buy Officers at the top centre for 20 s. New text key mp/scene/robz_all_buy_officers in
+  localization/dlg_mp/mod/mp/scene.inc. No game value, unit or money changed. Notes:
+  notes/robz-all-maps-include.md (What the shared file holds now). Repack map.pak and the localization.
+
 ## Tree line: trees picked by the ground under them, copies of the map trees (2026-12-05, not run in the game)
 
 Owner 2026-12-05, asked how the tree line action should match the trees of the map:

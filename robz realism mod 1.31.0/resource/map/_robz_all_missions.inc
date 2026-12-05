@@ -59,3 +59,104 @@
 ; ============================================================================================================
 ;  Your additions go below this line.
 ; ============================================================================================================
+;
+; ------------------------------------------------------------------------------------------------------------
+;  ROBZ_ALL_BUY_OFFICERS  -  bell sound and the text "Buy Officers" at minute 10 and minute 40 (multiplayer)
+; ------------------------------------------------------------------------------------------------------------
+;  Owner 2026-12-05, word for word:
+;    "Add to the all mission script one done a dong song sound effect and a text popup to all players at
+;     10 minutes and 40 minutes for them to "Buy Officers""
+;    Meaning: a ding dong bell sound and a text on screen for every player, at minute 10 and at minute 40.
+;
+;  WHAT IT DOES
+;    robz_all_buy_officers_10   at 10:00 game time (600 s): bell, text box "Buy Officers" for 20 s, bell again
+;    robz_all_buy_officers_40   at 40:00 game time (2400 s): the same
+;
+;  HOW IT WORKS
+;    - Empty condition: each trigger starts once, at the first trigger check after the mission begins (the
+;      same form as the music trigger of the base game multiplayer maps). It never starts again.
+;    - {"delay" {time 600}} waits 600 seconds of game time. Game time starts at 0 when the map has loaded:
+;      the lobby countdown and the loading screen do not count. The preparation phase of frontline and
+;      captureflag DOES count (it is game time). A paused game does not count.
+;    - {"sound" {name "push/ring"}} plays resource/sound/push/ring.wav, the alarm gong of the base game
+;      ring post, as an interface sound: not placed on the map, the same loudness for every player.
+;      Two strikes one second apart make the ding dong.
+;    - {"objective_progress" {title ...}} shows the text box at the top centre of the screen. The text is
+;      the key mp/scene/robz_all_buy_officers in localization/dlg_mp/mod/mp/scene.inc. {hide} removes it.
+;
+;  ALL PLAYERS, NO DESYNC
+;    Triggers run in the game simulation on every PC of a multiplayer game, from the same game time, so
+;    every player gets the sound and the text at the same moment. Nothing here changes units, money,
+;    players, sides or the map, and both delays are fixed numbers (no random draw).
+;
+;  ONLY MULTIPLAYER
+;    Wrapped in (mod "mp" ...): read only in multiplayer games, not in cooperative and not in single
+;    player missions. Those use the same text box for their own counters (the money counter of the
+;    skirmish missions) and have no officer cards to buy.
+;
+;  Not yet tested in the game [T].
+; ------------------------------------------------------------------------------------------------------------
+(mod "mp"
+{Helpers
+	{triggers
+		; 10 minutes
+		{"robz_all_buy_officers_10"
+			{condition
+			}
+			{actions
+				{"delay"
+					{time 600}
+				}
+				{"sound"
+					{name "push/ring"}
+				}
+				{"objective_progress"
+					{set 0}
+					{title "mp/scene/robz_all_buy_officers"}
+				}
+				{"delay"
+					{time 1}
+				}
+				{"sound"
+					{name "push/ring"}
+				}
+				{"delay"
+					{time 19}
+				}
+				{"objective_progress"
+					{hide}
+				}
+			}
+		}
+		; 40 minutes
+		{"robz_all_buy_officers_40"
+			{condition
+			}
+			{actions
+				{"delay"
+					{time 2400}
+				}
+				{"sound"
+					{name "push/ring"}
+				}
+				{"objective_progress"
+					{set 0}
+					{title "mp/scene/robz_all_buy_officers"}
+				}
+				{"delay"
+					{time 1}
+				}
+				{"sound"
+					{name "push/ring"}
+				}
+				{"delay"
+					{time 19}
+				}
+				{"objective_progress"
+					{hide}
+				}
+			}
+		}
+	}
+}
+)
