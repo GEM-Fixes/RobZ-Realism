@@ -3719,7 +3719,7 @@
 	{Human "mp/ger/radioman" 0xa026
 		{Position -805.62 -6534.31}
 		{xform zl 90}
-		{TexMod "heer_splitter"}
+		; {TexMod "heer_splitter"}	; 2026-12-05 owner: "Fix the remaining mission issues" - TexMod variant heer_splitter is on no texture of ger_t2 (the engine shows the default skin)
 		{Extender "vitality"
 			{Stamina
 				{current 100}
@@ -7183,7 +7183,7 @@
 	{Human "mp/rus/radioman" 0x826d
 		{Position 828.55 6038.4}
 		{xform zl -82.67}
-		{TexMod "face22"}
+		; {TexMod "face22"}	; 2026-12-05 owner: "Fix the remaining mission issues" - TexMod variant face22 is on no texture of rus_t2 (the engine shows the default skin)
 		{Extender "vitality"
 			{Stamina
 				{current 100}

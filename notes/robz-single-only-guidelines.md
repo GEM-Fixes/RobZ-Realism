@@ -216,3 +216,17 @@ build/singleonly/integrate.js; results in robz-singleplayer-missions.md part 15.
   their filler group; base values kept where no RobZ scale exists (bombs) [E].
 - Gun weight: RobZ defs carry the travelling weight; crash class by the inplace.js rule (over 8000 kg = g4).
 - Credit the mod and author in CREDITS.txt; publishing a release with it needs the author's permission (owner).
+
+## 13. Remaining mission issues: rules (job spremain, 2026-12-05)
+
+Owner 2026-12-05: "Fix the remaining mission issues". Script build/singleonly/remain.js; results
+robz-singleplayer-missions.md part 16.
+- Read before fixing: a wrong-kind reading counts every gun of the unit (def weapons, guns carried as items, guns
+  placed into the inventory by entity id); rifle clips carried for crew / passengers are supply, kept.
+- TexMod: a variant on a texture of the unit skin under another name -> map it; a variant on no texture, an entry
+  for a texture the model does not use, an entry variant with no picture -> comment out (the engine clears it
+  anyway, so the look stays); worn equipment pictures (entity/inventory/-equipment) fit.
+- Missing mission text keys: English text in the style of the neighbour lines, a dated comment line, [E].
+- Plane items no gun or dropper uses: give the dropper only if a mission flies the bomb run, else line out.
+- Bombs: real bomb filler [H] on the RobZ cubic blast rule, filler group by filler kg; no new flag names.
+- Undefined names in mission triggers: rename only when the same trigger or file shows the intended name.

@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzv. Single-player missions: remaining issues; bombs on real figures; Il-2 VYa-23 (2026-12-05)
 0zzzzzu. Single-player missions: mod Vanilla Skirmish Missions for RobZ merged; plane weapons; Flak 41 (2026-12-05)
 0zzzzzt. Single-player missions: original breeds and units back, updated in place; Flak 41 and 12 cm L/50 (2026-12-05)
 0zzzzzs. Single-player missions: vehicles swapped or single-only, old breed weapons and inventory (2026-12-05)
@@ -160,6 +161,29 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzv. Single-player missions: remaining issues fixed; bombs on real figures; Il-2 VYa-23 cannon
+
+2026-12-05, owner: "Fix the remaining mission issues". Script build/singleonly/remain.js (job spremain); notes:
+robz-singleplayer-missions.md part 16. All [T], not run in the game. Flak 41 unchanged (owner: "ignore the 41
+comment").
+
+| item / file          | basis                                 | was                    | now                          |
+|----------------------|---------------------------------------|------------------------|------------------------------|
+| air_bombju87.ammo    | SC 250 [H]: 250 kg, filling ~130 kg   | base air_bomb blast    | 55@4-11, 24.8@11-20.5,       |
+|                      | f = (130/50)^(1/3) = 1.375            | (25 @8-15)             | 1.2@34.5-48, 0.1@55; mass 250|
+| air_bomb_500lb.ammo  | AN-M64 [K]: 227 kg, ~120 kg TNT       | base air_bomb blast    | 53.6@4-10.5, 24.1@10.5-20,   |
+|                      | f = 1.339                             |                        | 1.2@33.5-47, 0.1@53.5; 227   |
+| air_new_bomb.ammo    | no mission uses it; SC 250 [E]        | base air_bomb blast    | as air_bombju87              |
+| gun/23mm_vya (new)   | VYa-23 [H]: 600-650 rpm, 905 m/s,     | il-2 on 20mm_mg151     | speed 905, rate 600, damage  |
+|                      | 25 mm RHA at 400 m                    | (stand-in)             | 32/23/16/11/8                |
+| bf109g.def           | no bomb dropper, no mission bomb run  | ammo air_bomb_il2 2    | line out                     |
+| tank_unarmed.ext     | base props, log Unknown props         | emit_on_sink           | emit_on_sink                 |
+|                      |                                       | blast_check            |                              |
+
+All three bombs: RobZ cubic rule (the 28 cm block of BALANCE: 40 @3-8, 18 @8-15, 1.2 @25-35, 0.1 @40 for 50 kg; inner
+energies and all radii x f), filler group shell_maximum. Missions: 1555 TexMod lines the engine clears commented
+out (look unchanged), 20 zone lines mission_inf -> mission_inf_act, 2 text keys added [E].
 
 ## 0zzzzzu. Single-player missions: mod Vanilla Skirmish Missions for RobZ merged in; plane weapons; Flak 41 weight
 

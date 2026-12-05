@@ -96,13 +96,14 @@ for (const [k, r] of F) {
     if (blk && depth === 2 && /^\s*\{TexMod\b/.test(s)) {
       // gather the TexMod block text (may span lines)
       let txt = '', d = 0, j = i;
-      for (; j < L.length; j++) { const x = L[j].replace(/;.*$/, ''); txt += x + '\n'; for (const c of x) { if (c === '{') d++; else if (c === '}') d--; } if (d <= 0) break; }
+      // \r first (job spremain): . stops at \r, so a comment on a CRLF line was not stripped
+      for (; j < L.length; j++) { const x = L[j].replace(/\r$/, '').replace(/;.*$/, ''); txt += x + '\n'; for (const c of x) { if (c === '{') d++; else if (c === '}') d--; } if (d <= 0) break; }
       const vm = /\{TexMod\s+"([^"]*)"/.exec(txt);
       const entries = [...txt.matchAll(/\{\s*"([^"]+)"\s+"([^"]+)"\s*\}/g)].map(x => ({ tex: x[1], var: x[2] }));
       const dm = /\{\s*default\s+"([^"]+)"/.exec(txt);
       rows.push({ id: blk.id, file: k, mis, ln: i + 1, endLn: j + 1, blockLn: blk.ln, kind: blk.kind, name: blk.name, skin: blk.skin, variant: vm ? vm[1] : null, def: dm ? dm[1] : null, entries });
     }
-    for (const c of s.replace(/;.*$/, '')) { if (c === '{') depth++; else if (c === '}') depth--; }
+    for (const c of s.replace(/\r$/, '').replace(/;.*$/, '')) { if (c === '{') depth++; else if (c === '}') depth--; }
   }
 }
 for (const x of rows) {
@@ -115,7 +116,12 @@ for (const x of rows) {
   for (const e of x.entries) {
     const stem = lc(e.tex).split('/').pop().replace(/_xx?$/, '');
     const vs = u.textures.get(stem);
-    if (!vs) { e.st = 'TEXTURE_UNUSED'; bad.push('ENTRY_TEXTURE_UNUSED'); }
+    // 2026-12-05 (job spremain, owner: "Fix the remaining mission issues"): an entry for a worn equipment texture
+    // (helmet, cap: entity/inventory/-equipment) is not on the skin model but on the item the soldier wears; it fits
+    // when that picture with the variant exists (reader gap before: such lines read as TEXTURE_UNUSED)
+    const equip = /\/inventory\/-equipment\//i.test(e.tex) && (imgByBase.get(stem) || []).some(k => lc(stemOf(k)) === stem + '#' + lc(e.var));
+    if (!vs && equip) e.st = 'OK_EQUIP';
+    else if (!vs) { e.st = 'TEXTURE_UNUSED'; bad.push('ENTRY_TEXTURE_UNUSED'); }
     else if (!vs.has(lc(e.var))) { e.st = 'VARIANT_FILE_MISSING'; bad.push('ENTRY_VARIANT_MISSING'); }
     else e.st = 'OK';
   }

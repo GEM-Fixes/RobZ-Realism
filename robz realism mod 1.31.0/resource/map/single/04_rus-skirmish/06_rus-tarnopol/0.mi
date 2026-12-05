@@ -2028,7 +2028,7 @@
 	{Human "mp/rus/radioman" 0xc000
 		{Position 960.88 6199.52}
 		{xform zl -89.69}
-		{TexMod "gertest17"}
+		; {TexMod "gertest17"}	; 2026-12-05 owner: "Fix the remaining mission issues" - TexMod variant gertest17 is on no texture of rus_t2 (the engine shows the default skin)
 		{SpawnedInFog}
 		{Impregnability harmless}
 		{Extender "vitality"
@@ -3945,12 +3945,12 @@
 	{Entity "fuel" 0xa027
 		{Position -955.46 -1081.96 15.62}
 		{xform zl 140.72}
-		{TexMod "win1"}
+		; {TexMod "win1"}	; 2026-12-05 owner: "Fix the remaining mission issues" - TexMod variant win1 is on no texture of fuel (the engine shows the default skin)
 	}
 	{Entity "fuel" 0xe001
 		{Position -1080.43 -1024.16 13.42}
 		{xform zl -129.4}
-		{TexMod "win"}
+		; {TexMod "win"}	; 2026-12-05 owner: "Fix the remaining mission issues" - TexMod variant win is on no texture of fuel (the engine shows the default skin)
 	}
 	{Entity "r12" 0xc057
 		{Position -1037.41 -879.56 15.19}

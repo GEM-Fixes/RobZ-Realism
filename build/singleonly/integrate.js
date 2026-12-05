@@ -195,7 +195,7 @@ const DEFS = [
   const before = {};                                         // wrong-kind pairs of the RobZ copy before this job (HEAD)
   const ent = t => { const e = {}; for (const x of t.matchAll(/^\t\{Entity\s+"([^"]*)"\s+(0x[0-9a-f]+)/gm)) e[x[2]] = x[1].toLowerCase(); return e; };
   const rec = n => idx.byName(n).find(r => /robz/.test(r.layer)) || idx.byName(n)[0];
-  const fc = new Map(); const fillsOf = n => { if (!fc.has(n)) { const r = rec(n); fc.set(n, r ? AF.fills(r) : []); } return fc.get(n); };
+  const fc = new Map(); const fillsOf = n => { if (!fc.has(n)) { const r = rec(n); fc.set(n, r ? AF.fillsAll(r) : []); } return fc.get(n); };   // fillsAll since job spremain (guns carried as items)
   const tagsOf = code => { const x = /\{item\s+((?:"[^"]*"\s*)+)/.exec(code); return x ? { q: x[1].trim(), t: [...x[1].matchAll(/"([^"]*)"/g)].map(y => y[1]) } : null; };
   function eachInv(ls, fn) {                                 // fn(line, unit, tags) for item lines of Entity inventories
     const e = ent(L.joinLines(ls)); let inv = null;
@@ -291,7 +291,7 @@ const DEFS = [
     if (/'/.test(text)) { alert('int_apostrophe', k); return; }
     if (text.split('\r\n').some(s => /[^\x09\x20-\x7e]/.test(s))) { alert('int_ascii', k); return; }
     const b = L.braces(text); if (b.end !== 0 || b.min < 0) { alert('int_braces', k); return; }
-    if (fs.existsSync(p)) { const old = L.readL1(p); if (old === text) return; if (!old.includes('build/singleonly/integrate.js')) { alert('int_is_robz', k + ' is already a RobZ file without the integrate.js mark: left'); return; } }
+    if (fs.existsSync(p)) { const old = L.readL1(p); if (old === text || old.includes('build/singleonly/remain.js')) return; if (!old.includes('build/singleonly/integrate.js')) { alert('int_is_robz', k + ' is already a RobZ file without the integrate.js mark: left'); return; } }
     stats.files++; put(k, text);
   };
   for (const [k, lines] of Object.entries(FILES)) writeNew(k, CRLF(lines.join('\n')));

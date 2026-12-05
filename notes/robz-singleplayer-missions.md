@@ -875,3 +875,93 @@ mod: 153 before, 153 after (a middle run had 155: the dison / huon dangling id 0
 block back).
 Text keys: 2 mission text keys have no .lng line (officer_capture1 in kharkov, officer_enemy_coastbattery in
 crete); both are base game gaps, not from the mod: left.
+
+## 16. Remaining mission issues fixed (job spremain, 2026-12-05)
+
+Owner 2026-12-05: "Fix the remaining mission issues". Script: build/singleonly/remain.js (new, rerun safe,
+--check, named alerts robz_rem_*), run after integrate.js; verify.js part 9 checks it. All built here is [T]: not
+run in the game. The flak41 mass 11200 and class g4 are untouched (owner: "ignore the 41 comment").
+
+### 16.1 Wrong-kind ammunition: a reader gap, nothing wrong in the missions
+
+The 179 (+1) readings of part 15.5 came from the reader, not the missions. (a) Guns a unit carries as inventory
+items were not counted: the .50 "browning" on the US tank roofs, mg42 / mg34 on hetzer and stuh42, type99_mg on
+the Japanese tanks, crew rifles and smgs (174 lines). (b) Guns put into an inventory as entity ids
+({item 0x8042 {user "mgun"}}: browningm2, browningm1919a4 on pg1, the springfield belt fits it) were not counted.
+ammofit.js now has fillsAll (def guns + carried guns) and mission() (+ the id guns); integrate.js reads fillsAll.
+Result: 3182 ammunition lines, 0 wrong, 4 rifle clips carried as supply (ho-ha3mgun arisaka7-7_clip:
+khalkhingol 2, singapore, okinawa; kept). No item line changed.
+
+### 16.2 TexMod lines the engine clears
+
+Engine rule (texfit.js, engine code read [V]): a variant that is on no texture of the unit model is cleared and the default skin shows, so
+commenting such a line out keeps the look the player sees. texfit.js reader gaps fixed first: (a) entries for worn
+equipment pictures (helmet m38#1, brtish_afrc_col#d under entity/inventory/-equipment) fit (29 lines, OK_EQUIP);
+(b) a comment on a CRLF line was not stripped (. stops at \r), so a commented entry still read.
+Rules, counts (1555 lines in 34 missions):
+  variant under another name on the unit skin -> mapped ............................ 0 (none found; case already
+                                                                                         handled)
+  single-line variant on no texture of the unit -> commented out ................... 1549 (608 eng_t2, 646
+                                                                                         ger_t2, rest ger_com,
+                                                                                         rus_t2, m3stuart_eng,
+                                                                                         fuel, barricade_cobl*)
+  block where nothing applies (skin textures the model does not use) -> block out .. 5
+  entry whose variant picture is missing (pz6h_3#4, husky) -> entry line out ........ 1
+Left that the engine would clear: 0 (verify: 4115 TexMod lines, all fit).
+
+### 16.3 Text keys, planes, bombs, Il-2 cannon
+
+- officer_capture1 (kharkov) and officer_enemy_coastbattery (crete): English texts [E] in the neighbouring style,
+  each with a dated comment line; the base game lacks both keys too.
+- bf109g: base line {item "ammo air_bomb_il2" 2} out (no bomb dropper; no mission gives it a bomb run: namur clears
+  its inventory to bullet20, normandy / tobruk / narvik / balaton place it airborne without bombs). The katusha
+  lines were handled in part 15; pg1 springfield belt fits its mission gun (16.1).
+- Bombs on the RobZ cubic rule (BALANCE.md, 28 cm block 50 kg: 40 @3-8, 18 @8-15, 1.2 @25-35, 0.1 @40;
+  f = (kg/50)^(1/3)), filler group shell_maximum, outer ring 0.1 at 55 / 53.5 / 55 m:
+  | item           | real bomb                          | filler kg | f     | blast layers                           |
+  |----------------|------------------------------------|-----------|-------|----------------------------------------|
+  | air_bombju87   | SC 250 [H] (Wikipedia)             | 130       | 1.375 | 55@4-11, 24.8@11-20.5, 1.2@34.5-48     |
+  | air_bomb_500lb | AN-M64 500 lb GP [K] recalled      | 120       | 1.339 | 53.6@4-10.5, 24.1@10.5-20, 1.2@33.5-47 |
+  | air_new_bomb   | no mission uses it; SC 250 [E]     | 130       | 1.375 | as air_bombju87                        |
+  Mass 250 / 227 / 250. Was {from "air_bomb"} with the base blast (25 @8-15).
+- Il-2 cannon: new gun/23mm_vya, VYa-23 [H] (Wikipedia "Volkov-Yartsev VYa-23": 600-650 rpm, 905 m/s, 25 mm RHA at
+  400 m): speed 905, rate 600, damage 32 at 100 m (25 at 400 m on the MG 151/20 falloff ratios [E]); il-2.def
+  weapon 20mm_mg151 -> 23mm_vya. The il-2 missions are 1943-45, when the Il-2 carried the VYa-23.
+
+### 16.4 milint and log findings
+
+milint 153 -> 133. Fixed: 20 WARN_MI_ZONE_REF lines, zone "mission_inf" (defined nowhere) -> "mission_inf_act"
+(normandy, crete, narvik, balaton, caroline; each defines mission_inf_act and the same trigger selects the pursuers
+there) [I]. Left in single missions: 5 WARN_MI_TASK_REF "all_flags" (bastogne, namur, husky, sevastopol, guinea):
+the "exit_flag: fail" trigger fails an undefined task, so only that action does nothing; owner choice (16.6). The
+other 128 findings are in multiplayer maps / game sets (other jobs): MAP_MODE_UNDEFINED 1, MAP_NO_MODE 1,
+WARN_MAP_MODE_FLAGS 55, WARN_MI_LINK_REF 32, INCLUDE_MISSING 2, WARN_MI_WAYPOINT_REF 3, WARN_MI_NEAR_DISTANCE 6,
+WARN_MI_ZONE_REF 4, WARN_MI_POSE_AT_START 2, MAP_CAPTURE_CLIPS 13, WARN_MI_ENTITY_DUP 2, WARN_MI_TASK_REF 2,
+MAP_WATER_PASSABLE 1, WARN_MI_ACTOR_STATE_ALL 1, WARN_MIS_UNIT_LEVEL_OFF 3.
+Log "Unknown props : emit_on_sink blast_check": properties/tank_unarmed.ext line 139 had one string where the base
+has "emit_on_sink" (RobZ start commit, blast_check read nowhere): set to {props "tank" "turret" "emit_on_sink"}, so
+the base sink script runs again for unarmed vehicles [T]. Volume "bone ''" lines (32): model / def matters of
+other jobs, listed only.
+Unit defs named in the notes (a6m_m21_86, bf109g, p-51mustang, flak38, humber, pg1, m4a3m, universal_carrier):
+every weapon and item resolves; the 2cm_flak38 / m4a3m rows of robz-structure-scheme-audit.md are damage picture
+matters, not mission faults. 9 def-level lines on RobZ multiplayer defs read wrong kind, all crew / passenger
+supply (m10wolverine, black_prince ammo mgun; m3_usa springfield_belt x2; type94 mortar fg; m3_eng british303_belt;
+m3 rus_mg_belt x2; zsu37 bullet37 zenite): kept.
+
+### 16.5 Checks
+
+remain.js run 1: 48 writes to 45 files (36 missions, 2 .lng, 2 defs, tank_unarmed.ext, 3 bombs, new
+23mm_vya); run 2: 0 files. integrate.js --check: 0. verify.js: VERIFY OK, part 9 wkLines 3182, wkBad 0, wkSupply 4, texLeft 0,
+remBad 0. Load first in the game [T]: 02b_rus-sevastopol (il-2 VYa-23), a Ju 87 mission (SC 250 blast), a US air
+strike (500 lb), 05_ger-kharkov and 07_ger-crete (the two texts), any mission with an unarmed vehicle sinking
+(emit_on_sink); read game.log for Unknown props and stuff lines.
+
+### 16.6 Owner decisions (my pick)
+
+- air_new_bomb on SC 250 figures [E] (no mission uses it): keep.
+- AN-M64 filler 120 kg is recalled [K]: check against a manual when one is at hand.
+- Ju 87 centre bomb as SC 250 (not SC 500): SC 250.
+- VYa-23 for every il-2 (missions 1943-45): keep.
+- all_flags task refs: "exit_flag: fail" could fail extraction_flag instead; my pick leave (behaviour change).
+- ho-ha arisaka clips and the 9 def supply lines: keep.
+- multiplayer milint findings, volume bone log lines: other jobs.

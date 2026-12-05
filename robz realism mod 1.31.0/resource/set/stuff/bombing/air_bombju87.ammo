@@ -1,14 +1,33 @@
 ; ==============================================================================================================
-; air_bombju87.ammo - stuff item of entity/inventory/-ammo/air_bombju87, new mod file
-; 2026-12-05 owner: "Then update any weapons and vehicles to robz standards".
-; The RobZ entity names item "air_bombju87" and no stuff file had it (editor: No Stuff found). 2026-12-05 owner: "Fix any other edge errors".
-; Blast = the base air_bomb (from) [E]; real bomb figures are an open item (N-250).
-; Built by build/singleonly/integrate.js (job spintegrate). Not run in the game [T].
+; air_bombju87.ammo - stuff item of entity/inventory/-ammo/air_bombju87 (the bomb the RobZ entity names)
+; 2026-12-05 owner: "Fix the remaining mission issues".
+; Ju 87 centre bomb = SC 250 [H] (Wikipedia "SC 250 bomb"): about 250 kg, filling about 130 kg cast TNT / amatol.
+; RobZ cubic rule (BALANCE.md, from the 28 cm block 50 kg): f = (130/50)^(1/3) = 1.375; filler group shell_maximum.
+; Was {from "air_bomb"} with the base blast (job spintegrate).
+; Built by build/singleonly/remain.js (job spremain). Not run in the game [T].
 ; ==============================================================================================================
 
 {from "air_bomb"
 	{inventory
 		{noView}
+	}
+	{tag "shell_maximum"}	; filler group, 130 kg
+	{mass 250}
+	{damage blastwave	; anti-tank
+		{energy 55}
+		{area 4 11}
+	}
+	{damage add blastwave	; anti-building
+		{energy 24.8}
+		{area 11 20.5}
+	}
+	{damage add blastwave	; anti-infantry
+		{energy 1.2}
+		{area 34.5 48}
+	}
+	{damage add blastwave	; outer ring
+		{energy 0.1}
+		{area 55 55}
 	}
 	{entity "air_bombju87"}
 }

@@ -3597,7 +3597,7 @@
 	{Human "mp/rus/radioman" 0xa026
 		{Position -805.62 -6534.31}
 		{xform zl 90}
-		{TexMod "face11"}
+		; {TexMod "face11"}	; 2026-12-05 owner: "Fix the remaining mission issues" - TexMod variant face11 is on no texture of rus_t2 (the engine shows the default skin)
 		{Extender "vitality"
 			{Stamina
 				{current 100}
@@ -7294,7 +7294,7 @@
 	{Human "mp/ger/radioman" 0x826d
 		{Position 827.81 6044.16}
 		{xform zl -101.24}
-		{TexMod "face15"}
+		; {TexMod "face15"}	; 2026-12-05 owner: "Fix the remaining mission issues" - TexMod variant face15 is on no texture of ger_t2 (the engine shows the default skin)
 		{Extender "vitality"
 			{Stamina
 				{current 100}

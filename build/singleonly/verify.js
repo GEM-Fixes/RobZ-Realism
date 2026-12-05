@@ -13,7 +13,9 @@
 //      outside {inventory}; each in-place unit def: braces, its own ammunition items fit its guns
 //   8. integrate.js (job spintegrate 2026-12-05): the 18 breeds of the merged mod, the new weapon / rocket / bomb
 //      files, flak41 mass 11200 and robz_gun_g4; missions with the merge marker counted (intMerged)
-// Run: node verify.js           writes nothing; exit 1 when 1-7 find a problem. --json prints the numbers only.
+//   9. remain.js (job spremain 2026-12-05): mission ammunition fits (ammofit.mission), 0 TexMod lines left that the
+//      engine clears, remain.js files and line edits (23mm_vya, 3 bombs, il-2, bf109g, tank_unarmed, 2 text keys)
+// Run: node verify.js           writes nothing; exit 1 when 1-9 find a problem. --json prints the numbers only.
 'use strict';
 const TEX_MAX = 141;                                  // TexMod lines that did not fit before job spvehicles
 const L = require('./lib');
@@ -194,10 +196,39 @@ const ix = require(L.TOOLS + 'entityindex/index');
   const f41 = L.read('resource/entity/-vehicle/cannon/flak41/flak41.def').replace(/;.*$/gm, '');
   if (!/\{mass 11200\}/.test(f41) || !/robz_gun_g4/.test(f41) || /robz_gun_g3/.test(f41)) { res.intBad++; bad.push('integrate: flak41.def mass 11200 / robz_gun_g4 not set'); }
 
+  // ---- 9: remain.js (job spremain 2026-12-05, owner: "Fix the remaining mission issues") ------------------------------
+  // every ammunition item of a placed unit fits its guns (guns carried as items and guns placed by entity id count;
+  // rifle clips carried as supply counted apart), no TexMod line left that the engine clears, the remain.js files and
+  // line edits in place; every miss is a failure
+  res.wkLines = 0; res.wkBad = 0; res.wkSupply = 0; res.remBad = 0;
+  const recOf = n => idx.byName(n).find(r => /robz/.test(r.layer)) || idx.byName(n)[0];
+  for (const m of L.missions()) for (const r of AF.mission(L.readL1(m.file), recOf)) {
+    res.wkLines++; if (r.ok) continue;
+    if (r.supply) res.wkSupply++; else { res.wkBad++; bad.push(m.name + ':' + (r.i + 1) + ' ' + r.unit + ' cannot fire ' + r.tags); }
+  }
+  res.texLeft = tex.bad;
+  if (tex.bad) { res.remBad++; bad.push('remain: ' + tex.bad + ' TexMod lines still cleared by the engine (run remain.js)'); }
+  const remChecks = [
+    ['resource/set/stuff/gun/23mm_vya', /\{from "pattern gun"/],
+    ['resource/set/stuff/bombing/air_bombju87.ammo', /remain\.js[\s\S]*\{damage add blastwave/],
+    ['resource/set/stuff/bombing/air_bomb_500lb.ammo', /remain\.js[\s\S]*\{damage add blastwave/],
+    ['resource/set/stuff/bombing/air_new_bomb.ammo', /remain\.js[\s\S]*\{damage add blastwave/],
+    ['resource/entity/-vehicle/airborne/il-2/il-2.def', /^\t\t\t\{weapon "23mm_vya" filled\}/m],
+    ['resource/entity/-vehicle/airborne/bf109g/bf109g.def', /^(?![^;\n]*air_bomb_il2)[\s\S]*$/],
+    ['resource/properties/tank_unarmed.ext', /^\{props "tank" "turret" "emit_on_sink"\}/m],
+    ['localization/mission/single/02_ger-skirmish/05_ger-kharkov.lng', /\{"officer_capture1" "/],
+    ['localization/mission/single/02_ger-skirmish/07_ger-crete.lng', /\{"officer_enemy_coastbattery" "/]];
+  for (const [k, re] of remChecks) {
+    const p = L.MOD + '/' + k, t = fs.existsSync(p) ? L.readL1(p) : '', bb = L.braces(t);
+    if (!t || !re.test(t) || (!/\.lng$/.test(k) && (bb.end !== 0 || bb.min < 0))) { res.remBad++; bad.push('remain: ' + k + (t ? ' not as remain.js leaves it' : ' missing')); }
+  }
+  if (/\bemit_on_sink blast_check\b/.test(L.readL1(L.MOD + '/resource/properties/tank_unarmed.ext').replace(/;.*$/gm, ''))) { res.remBad++; bad.push('remain: tank_unarmed.ext still has emit_on_sink blast_check'); }
+  if (/\{item "ammo air_bomb_il2"/.test(L.readL1(L.MOD + '/resource/entity/-vehicle/airborne/bf109g/bf109g.def').replace(/;.*$/gm, ''))) { res.remBad++; bad.push('remain: bf109g.def still carries ammo air_bomb_il2'); }
+
   console.log(JSON.stringify(res));
   if (!process.argv.includes('--json')) for (const x of bad.slice(0, 60)) console.log('  ' + x);
   const fail = res.unresolved + res.braceBad + res.singleBad + res.isolationHits + res.vehBad + res.linkBad + res.shellBad
-    + res.ipBreedBad + res.ipUnitBad + res.intBad + (texOther > TEX_MAX ? 1 : 0);
+    + res.ipBreedBad + res.ipUnitBad + res.intBad + (texOther > TEX_MAX ? 1 : 0) + res.wkBad + res.remBad;
   console.log(fail ? 'VERIFY FAILED (' + fail + ')' : 'VERIFY OK');
   process.exit(fail ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(2); });

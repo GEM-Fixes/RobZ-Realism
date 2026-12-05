@@ -136,7 +136,7 @@ actor
 }
 
 {collider "tank.medium"}
-{props "tank" "turret" "emit_on_sink blast_check"}
+{props "tank" "turret" "emit_on_sink"}	; 2026-12-05 owner: "Fix the remaining mission issues" - was "emit_on_sink blast_check" (one string: log Unknown props, the base sink script emit_on_sink never ran; no script reads blast_check)
 {PatherID  "tank"}
 
 

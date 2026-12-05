@@ -31236,7 +31236,7 @@
 					{"actor_state"
 						{selector
 							{tag pursuer}
-							{zone "mission_inf"}
+							{zone "mission_inf_act"}	; 2026-12-05 owner: "Fix the remaining mission issues" - was zone mission_inf (defined nowhere; the same trigger selects the pursuers in mission_inf_act) [I]
 							{type human}
 							{state "not dead"}
 						}
@@ -31254,7 +31254,7 @@
 					{"actor_recon"
 						{selector
 							{tag pursuer}
-							{zone "mission_inf"}
+							{zone "mission_inf_act"}	; 2026-12-05 owner: "Fix the remaining mission issues" - was zone mission_inf (defined nowhere; the same trigger selects the pursuers in mission_inf_act) [I]
 							{type human}
 							{state "not dead"}
 						}
@@ -31267,7 +31267,7 @@
 					{"entity_state"
 						{selector
 							{tag pursuer}
-							{zone "mission_inf"}
+							{zone "mission_inf_act"}	; 2026-12-05 owner: "Fix the remaining mission issues" - was zone mission_inf (defined nowhere; the same trigger selects the pursuers in mission_inf_act) [I]
 							{type human}
 							{state "not dead"}
 						}
@@ -31296,7 +31296,7 @@
 					{"actor_state"
 						{selector
 							{tag pursuer_recon}
-							{zone "mission_inf"}
+							{zone "mission_inf_act"}	; 2026-12-05 owner: "Fix the remaining mission issues" - was zone mission_inf (defined nowhere; the same trigger selects the pursuers in mission_inf_act) [I]
 							{type human}
 							{state "not dead"}
 						}

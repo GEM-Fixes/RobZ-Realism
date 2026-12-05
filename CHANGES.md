@@ -11,6 +11,19 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Single-player skirmish missions: remaining issues fixed, bombs on real figures, Il-2 VYa-23 (2026-12-05, not run)
+
+- Owner: "Fix the remaining mission issues". New build/singleonly/remain.js (rerun safe, --check, alerts
+  robz_rem_*); verify.js part 9; ammofit.js reads guns carried as items and placed by id; texfit.js reads worn
+  equipment pictures and CRLF comments.
+- Missions: 1555 TexMod lines the engine clears commented out (0 left); zone mission_inf -> mission_inf_act in
+  normandy, crete, narvik, balaton, caroline (20 lines); texts officer_capture1 (kharkov) and
+  officer_enemy_coastbattery (crete) added [E]. Wrong-kind ammunition: 0 (the 179 were a reader gap).
+- Bombs on real figures and the cubic blast rule: air_bombju87 and air_new_bomb = SC 250, air_bomb_500lb = AN-M64.
+- Il-2: new gun 23mm_vya (VYa-23) replaces the MG 151/20 stand-in. bf109g: bomb line with no dropper out.
+- properties/tank_unarmed.ext: "emit_on_sink blast_check" -> "emit_on_sink" (log Unknown props).
+- milint 153 -> 133. Flak 41 unchanged. All [T]. Notes: robz-singleplayer-missions.md part 16, BALANCE 0zzzzzv.
+
 ## Single-player skirmish missions: the mod by bro918 merged in, plane weapons, Flak 41 weight (2026-12-05, not run)
 
 Owner 2026-12-05: "Integrate this mod that fixes them. F:\SteamLibrary\steamapps\common\Men of War Assault Squad

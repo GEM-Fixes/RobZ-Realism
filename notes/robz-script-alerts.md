@@ -1087,3 +1087,28 @@ Notes: robz-singleplayer-missions.md part 15, robz-single-only-guidelines.md par
 
 The 2026-12-05 runs printed robz_int_dangling for ids never defined in the RobZ copy either (map-file ids, e.g.
 caroline 0x3e5); the check now skips those. The final runs printed none.
+
+## Remaining mission issues, spremain (build script build/singleonly/remain.js, 2026-12-05)
+
+Owner 2026-12-05: "Fix the remaining mission issues". No game script was written or changed (data only: missions,
+.lng, defs, bomb and gun files, tank_unarmed.ext). These alerts are console lines of remain.js, printed as
+ROBZ-ALERT robz_<name>: ...; each one leaves that line or file unwritten and makes the run exit 1.
+Notes: robz-singleplayer-missions.md part 16.
+
+| alert                     | where                      | means                                          |
+|---------------------------|----------------------------|------------------------------------------------|
+| robz_rem_wrong_kind       | remain.js, ammunition      | a mission item no gun of its unit fires (not a |
+|                           |                            | rifle clip carried as supply)                  |
+| robz_rem_texmod_shape     | remain.js, TexMod          | a TexMod line or block is not in the shape the |
+|                           |                            | rules read (left as it is)                     |
+| robz_rem_lng_anchor       | remain.js, text keys       | the neighbour key to insert before is gone     |
+| robz_rem_anchor           | remain.js, defs / props    | a line to change is not found exactly once     |
+| robz_rem_no_file          | remain.js, text / defs     | a file to change is not in the mod             |
+| robz_rem_apostrophe       | remain.js, comments, texts | an apostrophe in a dated comment or new text   |
+| robz_rem_ascii            | remain.js, new files       | a byte outside printable ASCII and tab         |
+| robz_rem_is_robz          | remain.js, new files       | the path holds a RobZ file without the         |
+|                           |                            | remain.js / integrate.js mark: left alone      |
+| robz_rem_braces           | remain.js, every write     | a planned file would not balance its braces    |
+| robz_rem_crash            | remain.js, whole run       | the script threw; nothing after it written     |
+
+The 2026-12-05 runs printed none.

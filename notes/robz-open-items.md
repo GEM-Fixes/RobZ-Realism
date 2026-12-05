@@ -8538,6 +8538,21 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   first in the game: 01_usa-overlord (p-51), 02b_rus-sevastopol (il-2), 06_ger-battleforcaen
                   (flak41), 06_usa-dison, 02_usa-carentan, 00b_jap-marianaislands; read game.log for unknown entity,
                   item, place lines. Not in any deploy. Records: E:/arsenal-tmp/wave23/spintegrate.records.md.
+            N-251 RESULT 2026-12-05 remaining single-player mission issues (job spremain), owner: "Fix the
+                  remaining mission issues". The remark "the flak 41 weight is in the wrong unit" was withdrawn by
+                  the owner: "ignore the 41 comment" (flak41 mass 11200, robz_gun_g4 stand). DONE [T]:
+                  build/singleonly/remain.js (new, rerun safe, --check 0 left), verify.js part 9. Wrong-kind 179:
+                  a reader gap (guns carried as items / placed by id), 0 wrong, 4 arisaka clips kept as supply.
+                  TexMod: 1555 lines the engine clears commented out (1549 variant, 5 block, 1 entry; mapped 0;
+                  29 equipment lines fit), 0 left. Texts officer_capture1 / officer_enemy_coastbattery [E]. bf109g
+                  bomb line out. Bombs: SC 250 (ju87, new_bomb) and AN-M64 on the cubic rule. Il-2 VYa-23 (new
+                  23mm_vya). milint 153 -> 133 (20 zone lines). tank_unarmed.ext emit_on_sink fixed (Unknown
+                  props). VERIFY OK. OPEN: (1) AN-M64 filler 120 kg recalled [K]; my pick check a manual. (2)
+                  air_new_bomb used by no mission, SC 250 [E]; my pick keep. (3) Ju 87 as SC 250 not SC 500; my
+                  pick SC 250. (4) 5 all_flags task refs (exit_flag: fail); my pick leave. (5) 128 multiplayer
+                  milint findings and 32 volume bone log lines; my pick other jobs. Test order [T]:
+                  02b_rus-sevastopol (il-2), a Ju 87 mission, a US air strike, 05_ger-kharkov, 07_ger-crete, a
+                  sinking unarmed vehicle; read game.log. Records: E:/arsenal-tmp/wave23/spremain.records.md.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

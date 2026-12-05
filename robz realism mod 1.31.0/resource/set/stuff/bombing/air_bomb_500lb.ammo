@@ -1,14 +1,33 @@
 ; ==============================================================================================================
-; air_bomb_500lb.ammo - stuff item of entity/inventory/-ammo/air_bomb_500lb, new mod file
-; 2026-12-05 owner: "Then update any weapons and vehicles to robz standards".
-; The RobZ entity names item "air_bomb_500lb" and no stuff file had it (editor: No Stuff found). 2026-12-05 owner: "Fix any other edge errors".
-; Blast = the base air_bomb (from) [E]; real bomb figures are an open item (N-250).
-; Built by build/singleonly/integrate.js (job spintegrate). Not run in the game [T].
+; air_bomb_500lb.ammo - stuff item of entity/inventory/-ammo/air_bomb_500lb (the bomb the RobZ entity names)
+; 2026-12-05 owner: "Fix the remaining mission issues".
+; US 500 lb GP = AN-M64 [K] (recalled service figure, check a manual): 500 lb nominal (227 kg), about 120 kg TNT.
+; RobZ cubic rule (BALANCE.md, from the 28 cm block 50 kg): f = (120/50)^(1/3) = 1.339; filler group shell_maximum.
+; Was {from "air_bomb"} with the base blast (job spintegrate).
+; Built by build/singleonly/remain.js (job spremain). Not run in the game [T].
 ; ==============================================================================================================
 
 {from "air_bomb"
 	{inventory
 		{noView}
+	}
+	{tag "shell_maximum"}	; filler group, 120 kg
+	{mass 227}
+	{damage blastwave	; anti-tank
+		{energy 53.6}
+		{area 4 10.5}
+	}
+	{damage add blastwave	; anti-building
+		{energy 24.1}
+		{area 10.5 20}
+	}
+	{damage add blastwave	; anti-infantry
+		{energy 1.2}
+		{area 33.5 47}
+	}
+	{damage add blastwave	; outer ring
+		{energy 0.1}
+		{area 53.5 53.5}
 	}
 	{entity "air_bomb_500lb"}
 }
