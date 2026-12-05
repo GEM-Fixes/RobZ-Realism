@@ -9,6 +9,7 @@
 
 	; --- Godny hitbox armor (ported from GodnyMod: swg41.def) ---
 	("vol_body_part_lower" name(body2))
+	("vol_body_part_lower" name(body1))	; 2026-12-05 cannonvol (owner: "Also check that all cannons have proper volume placement so that they die consistently"): left trail rod, the mirror of body2, now body like body2; was no tag, no component
 	; --- end Godny hitbox armor ---
 	("wheel" args "wheelright")
 	("wheel" args "wheelleft")

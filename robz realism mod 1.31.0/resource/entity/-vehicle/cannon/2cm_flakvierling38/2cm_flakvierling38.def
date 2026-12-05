@@ -42,15 +42,19 @@
 
 	{volume "body1"
 		{tags "body"}
+		{component "body"}	; 2026-12-05 cannonvol (owner: "Also check that all cannons have proper volume placement so that they die consistently"): tagged body but linked to no part, now part body like the other guns; was tags body, no component
 	}
 	{volume "body2"
 		{tags "body"}
+		{component "body"}	; 2026-12-05 cannonvol (owner: "Also check that all cannons have proper volume placement so that they die consistently"): tagged body but linked to no part, now part body like the other guns; was tags body, no component
 	}
 	{volume "body3"
 		{tags "body"}
+		{component "body"}	; 2026-12-05 cannonvol (owner: "Also check that all cannons have proper volume placement so that they die consistently"): tagged body but linked to no part, now part body like the other guns; was tags body, no component
 	}
 	{volume "body4"
 		{tags "body"}
+		{component "body"}	; 2026-12-05 cannonvol (owner: "Also check that all cannons have proper volume placement so that they die consistently"): tagged body but linked to no part, now part body like the other guns; was tags body, no component
 	}
 
 	("wheel" args "wheelr")	; 2026-12-03 ("get all the entities done"): name fix, the model has the volume wheelr (this line said wheelright, which the model does not have); was wheelright
@@ -141,6 +145,8 @@
 
 	{mass 1500}
 	{armor {setting "lafet" {thickness 7} {volumes "lafet*"}}}	; 2026-12-03 ("get all the entities done"); owner 93.2 "old carriage": carriage lafet 7 mm, the old carriage figure; was 0 (no area, no own value)
+	{volume "turret1" {tags "turret"} {component "turret"}}	; 2026-12-05 cannonvol (owner: "Also check that all cannons have proper volume placement so that they die consistently"): upper carriage box on the turret bone (672 own vertices), now turret; was no tag, no component
+	{volume "turret2" {tags "turret"} {component "turret"}}	; 2026-12-05 cannonvol (owner: "Also check that all cannons have proper volume placement so that they die consistently"): upper carriage box on the turret bone (284 own vertices), now turret; was no tag, no component
 	{Extension "2cm_flakvierling38.mdl"}
 	{bone "turret"
 		{speed 0.015}

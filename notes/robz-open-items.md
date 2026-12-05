@@ -8178,6 +8178,25 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   thrower, candle, canister, empty, reloading, no launcher vehicle): same texts as before, no raw
                   "component/robz_sl_..." on screen. (3) unused spawner_trench_deep.def / spawner_trench_long.def left
                   as they are (data only, harmless). Records: E:/arsenal-tmp/wave23/fortbtn.records.md.
+            N-232 RESULT 03:15 2026-12-05 gun hit volumes (job cannonvol), owner: "Also check that all cannons
+                  have proper volume placement so that they die consistently". DONE [T]: 138 defs (121 cannon, 17
+                  mortars; wrecks and MG stands left out) read with their models: volumes, tags, components,
+                  rays from five sides. Rule: a gun dies by an HE blast that breaks a volume tagged body or turret
+                  (quiet wreck for small guns), by a crash on body, or the body part breaking; AP on wheels and
+                  legs does nothing, on gun breaks the gun, on anything else rolls crew deaths. Fixed: kill tags
+                  on 9 defs (20mm_breda_1935 could not be wrecked at all; 2cm_flak38 x2, 2cm_flakvierling38 x2,
+                  np_ml20, raketenwerfer, skoda_75mm_gebirgskanone, swg41); cannon.inc AP skip list: tag wheel
+                  (89 guns) and 17 leg / outrigger / cart wheel names. No thickness changed, no BALANCE topic.
+                  Listed: np_52k x3 zero-width body, 37mm_flak_36 x2 empty turret1 / turret2, solothurn_hun body
+                  inside the gun box, 27 barrel volumes under 60 % of the barrel, cosmetic rows.
+                  OPEN: (1) OWNER: solothurn_hun: also tag its gun volume body so a blast can wreck it (now the
+                  gun only breaks)? my pick yes. (2) OWNER: a model job (after the launcher and self-fire jobs
+                  are done with .mdl files) to rebuild the bad volumes: np_52k body, 37mm_flak_36 turret1 and
+                  turret2, solothurn body, short barrel volumes? my pick yes. (3) game: HE beside the changed
+                  guns from front, side, rear: quiet wreck, no explosion; AP through wheelleft / wheelright and
+                  the fix 3 legs: no smoke, no crew deaths; AP through shield / carriage still kills crew; tank
+                  ram on the flakvierling wrecks it; game.log clean; all players on the same build.
+                  Notes: robz-gun-damage-volumes.md (new). Records: E:/arsenal-tmp/wave23/cannonvol.records.md.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

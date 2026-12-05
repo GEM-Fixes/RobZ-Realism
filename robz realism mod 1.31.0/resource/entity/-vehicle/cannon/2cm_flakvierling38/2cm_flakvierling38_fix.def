@@ -40,15 +40,19 @@
 
 	{volume "body1"
 		{tags "body"}
+		{component "body"}	; 2026-12-05 cannonvol (owner: "Also check that all cannons have proper volume placement so that they die consistently"): tagged body but linked to no part, now part body like the other guns; was tags body, no component
 	}
 	{volume "body2"
 		{tags "body"}
+		{component "body"}	; 2026-12-05 cannonvol (owner: "Also check that all cannons have proper volume placement so that they die consistently"): tagged body but linked to no part, now part body like the other guns; was tags body, no component
 	}
 	{volume "body3"
 		{tags "body"}
+		{component "body"}	; 2026-12-05 cannonvol (owner: "Also check that all cannons have proper volume placement so that they die consistently"): tagged body but linked to no part, now part body like the other guns; was tags body, no component
 	}
 	{volume "body4"
 		{tags "body"}
+		{component "body"}	; 2026-12-05 cannonvol (owner: "Also check that all cannons have proper volume placement so that they die consistently"): tagged body but linked to no part, now part body like the other guns; was tags body, no component
 	}
 
 	("crew_2_human")
@@ -92,6 +96,8 @@
 	}
 
 	{mass 1500}
+	{volume "turret1" {tags "turret"} {component "turret"}}	; 2026-12-05 cannonvol (owner: "Also check that all cannons have proper volume placement so that they die consistently"): upper carriage box on the turret bone (672 own vertices), now turret; was no tag, no component
+	{volume "turret2" {tags "turret"} {component "turret"}}	; 2026-12-05 cannonvol (owner: "Also check that all cannons have proper volume placement so that they die consistently"): upper carriage box on the turret bone (284 own vertices), now turret; was no tag, no component
 	{Extension "2cm_flakvierling38_fix.mdl"}
 	{bone "turret"
 		{speed 0.015}

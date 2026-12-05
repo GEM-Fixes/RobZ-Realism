@@ -80,6 +80,7 @@
 	}
 
 	{mass 1000}
+	{volume "turret2" {tags "turret"} {component "turret"}}	; 2026-12-05 cannonvol (owner: "Also check that all cannons have proper volume placement so that they die consistently"): upper carriage box on the turret bone (283 own vertices), now turret like turret; was no tag, no component
 	{Extension "2cm_flak38_fix.mdl"}
 	(include "/properties/selection/robz_selbox_cannon_off.inc" tex("robz_selbox_l2w2.ebm") sx(0.2016) sy(0.2492) ox(-9.4))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 2.17 x 1.61 m [I] from the model, box 3.14 x 2.54 m, class l2w2, centre -0.47 m fore; was (include "/properties/selection/cannon.inc" scale(0.7))
 }

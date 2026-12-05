@@ -11,20 +11,22 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
-## Fortification tab: blank button removed; smoke launcher messages moved to text keys (2026-12-05, not run in the game)
+## Towed guns and mortars: hit volumes checked so they die the same way (2026-12-05, not run in the game)
 
-Owner 2026-12-05: "why is this dead, I thought we made this button from the gear key?" and "Yes".
-- The fortification tab showed one empty "Button slot" cell for soldiers. It was the entry trench_deep in
-  set/panel_control/right_useitem.set, there since the imported mod, with no action file behind it (none
-  ever existed). It was not made from the gear button: the gear button is the tab button itself
-  (gc_cp_browse_useitem, now the fortification picture), which works. The Deep Foxhole button is the
-  hedgehog entry (hedgehog.set, key trench_deep) and stays. The dead entry is removed; the page has one cell
-  more for the other buttons.
-- Smoke launcher messages: the 153 message lines of set/interaction_entity/robz_smoke_launchers.inc now use
-  text keys component/robz_sl_* (94 new keys in localization/dlg_ingame/mod/component.inc) plus the existing
-  component/robz_asv_no_launcher. Texts unchanged on screen; now in the localization files like the other
-  messages, so a translation can change them.
-- Notes N-233; records E:/arsenal-tmp/wave23/fortbtn.records.md.
+Owner 2026-12-05: "Also check that all cannons have proper volume placement so that they die consistently"
+- All 138 towed gun and mortar defs checked (volumes, tags, components, placement on the model, hits from five
+  sides). Rule and full table: notes/robz-gun-damage-volumes.md.
+- Defs: carriage volumes that held the visible gun but had no kill tag now carry tag body or turret with the
+  part: 20mm_breda_1935 (stanina, turret1_1 to _3; before, no blast could wreck it), 2cm_flak38 and _fix
+  (turret2), 2cm_flakvierling38 and _fix (turret1, turret2; body1 to body4 linked to part body), np_ml20 (body1,
+  turret2), raketenwerfer (body2), skoda_75mm_gebirgskanone (body1), swg41 (body1). No thickness changed.
+- Script set/interaction_entity/cannon.inc: an AP shot through a wheel tagged wheel (89 guns name their wheels
+  wheelleft / wheelright), through the trail legs of oerlikon and vickers, the breda outriggers, the
+  nebelwerfer41 support legs, the sgrw_34 and ml_3_inch legs and the pm_38 / sgrw_42 cart wheels now does
+  nothing, like the wheell / wheelr guns. Before, it gave smoke, crew kill rolls and a gun break.
+- Listed, not changed (model files): np_52k family (zero-width body), 37mm_flak_36 (empty turret1, turret2),
+  solothurn_hun (body inside the gun box), barrel volumes that cover little of the barrel (27 defs).
+- Notes N-232; records E:/arsenal-tmp/wave23/cannonvol.records.md.
 
 ## Fortification tab: blank button removed; smoke launcher messages moved to text keys (2026-12-05, not run in the game)
 

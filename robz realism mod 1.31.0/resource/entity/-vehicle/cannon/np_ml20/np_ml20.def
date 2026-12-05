@@ -67,6 +67,8 @@
 
 	{volume "standl" {thickness 7}}	; 2026-12-03 ("get all the entities done, dont stop"; owner 93.2: "old carriage"): trail or stand standl 7, the old carriage figure; was 0 (no area, no own figure)
 	{volume "standr" {thickness 7}}	; 2026-12-03 ("get all the entities done, dont stop"; owner 93.2: "old carriage"): trail or stand standr 7, the old carriage figure; was 0 (no area, no own figure)
+	{volume "body1" {tags "body"} {component "body"}}	; 2026-12-05 cannonvol (owner: "Also check that all cannons have proper volume placement so that they die consistently"): carriage rod on the body bone, now body like body; was no tag, no component
+	{volume "turret2" {tags "turret"} {component "turret"}}	; 2026-12-05 cannonvol (owner: "Also check that all cannons have proper volume placement so that they die consistently"): upper carriage box on the turret bone (65 own vertices), now turret; was no tag, no component
 	{Extension "np_ml20.mdl"}
 	(include "/properties/selection/robz_selbox_cannon_off.inc" tex("robz_selbox_l3w3.ebm") sx(0.3937) sy(0.427) ox(-31))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 4.24 x 3.85 m [I] from the model, box 5.38 x 4.96 m, class l3w3, centre -1.55 m fore; was (include "/properties/selection/cannon.inc" scale(0.7))
 

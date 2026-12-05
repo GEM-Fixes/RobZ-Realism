@@ -68,6 +68,31 @@
 			else volume "standr2"	;do nothing
 			else volume "stand_back"	;do nothing
 			else volume "stand_front"	;do nothing
+			; 2026-12-05 cannonvol (owner: "Also check that all cannons have proper volume placement so that they die
+			;   consistently"): 89 guns name their wheels wheelleft and wheelright (tag wheel). An AP shot through them fell to
+			;   the else below (smoke, crew kill rolls, gun break) while wheell and wheelr guns got nothing. Was: no wheel line.
+			else volume "wheel"	;do nothing
+			; 2026-12-05 cannonvol fix 3 (owner: "Also check that all cannons have proper volume placement so that they
+			;   die consistently"; owner 102.2 legs and wheels no crew harm): trail legs of oerlikon and vickers,
+			;   outriggers of 20mm_breda_1935, support legs of nebelwerfer41, mortar legs of sgrw_34 and ml_3_inch_mk_ii,
+			;   cart wheels of pm_38 and sgrw_42. Was: they fell to the else below (smoke, crew kill rolls, gun break).
+			else volume "standl1_1"	;do nothing
+			else volume "standl2_1"	;do nothing
+			else volume "standr1_1"	;do nothing
+			else volume "standr2_1"	;do nothing
+			else volume "standl1_a"	;do nothing
+			else volume "standl2_a"	;do nothing
+			else volume "standr1_a"	;do nothing
+			else volume "standr2_a"	;do nothing
+			else volume "support01"	;do nothing
+			else volume "support02"	;do nothing
+			else volume "support03"	;do nothing
+			else volume "sup1"	;do nothing
+			else volume "sup2"	;do nothing
+			else volume "noga_l"	;do nothing
+			else volume "noga_r"	;do nothing
+			else volume "wheelleft"	;do nothing
+			else volume "wheelright"	;do nothing
 			else volume "gun"
 			{if rand (* %pierce_turret__gun_brake 0.5)
 				{components "gun" destroy}
