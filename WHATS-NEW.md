@@ -222,6 +222,13 @@ though he gets no health back. Every soldier now carries at least 5 bandages, in
 and officers who had none before. When a man starts bleeding, either bandage him or pull him into cover and hold his
 fire for a few seconds.
 
+There are now two kinds of bleeding. Most hits that do more than 10 damage cause minor bleeding,
+shown by an orange report, which costs 2.5 health every 5 seconds. Bad hits still cause the old, major bleeding.
+A man who keeps getting wounded while bleeding lightly can worsen to major bleeding on the third wound. The two never
+add up: a man bleeds one way at a time, and both kinds stop the same way. Shell and grenade blasts no longer cause
+bleeding at a flat 10 %: a man caught in a blast is hit by fragments more often the closer he stands (about 45, 37
+and 30 % in the three zones a man can survive), and most fragment wounds are minor.
+
 ## Weapon jams
 
 A jam no longer freezes a soldier in place: he can still move, go prone, take cover, throw grenades and draw another

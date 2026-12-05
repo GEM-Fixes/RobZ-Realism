@@ -26,6 +26,14 @@ After : read game.log for "unknown action", "unknown condition", "unexpected tok
 | 10 | Count console lines in one fight                                    | every "robz_bleed start" ends in bandaged, quiet or died (vehicle/AI end has no line) |
 | 11 | SP gun (e.g. M7) in direct mode, crew shocked by a hit              | after the shock it is still in direct mode (was barrage)                         |
 | 12 | Cannon with a mode switch (e.g. m43) in the second mode, crew shocked | comes back in the chosen mode                                                  |
+| 13 | Rifle hit on the body of a selected man (2026-12-04, BALANCE 0zzzza) | mostly orange "minor bleeding", sometimes red "bleeding"; console robz_bleed minor start |
+| 14 | Minor bleeding man, left still                                        | 2.5 HP lost at 5 s (health bar), self-stop at about 10 s                          |
+| 15 | Minor bleeding man, hit 2 more times by rifle fire                    | 2nd hit: console minor again; 3rd: red "bleeding - worse", 10 HP ticks from then  |
+| 16 | Minor bleeding man takes a major roll                                 | switches to major at once; one tick every 5 s, never two                          |
+| 17 | Grenade at 5, 10 and 20 m from still men (repeat 10 times each)       | about 45 / 37 / 30 % of survivors bleed; few red; none outside the blast          |
+| 18 | Barbed wire, falling debris, melee blow, hangfire                     | each starts minor (or adds a count); a flame or swamp wound does not              |
+| 19 | Bandage or board a vehicle during minor, then during worsened major   | ends both; robz_bleed bandaged (vehicle: no line); no ROBZ-ALERT line             |
+| 20 | MG burst (several hits within 0.05 s) on a minor bleeder              | one count per burst (lock), note how fast it worsens                              |
 
 ### Multiplayer (1v1, both with the same files)
 

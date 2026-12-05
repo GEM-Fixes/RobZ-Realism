@@ -134,6 +134,7 @@
 						}
 
 						("health_damage" c(%d))
+						{call "bleed_minor"}	; minorbleed 2026-12-04 (owner: "All damage over 10 should cause a new minor bleeding class"): parts take 40-120 HP. Was: none
 					}
 
 				)
@@ -149,6 +150,7 @@
 				{health_damage_count 20
 					{effects "" "hit" "damage" "die" "die"}
 				}
+				{call "bleed_minor"}	; minorbleed 2026-12-04 (owner: "All damage over 10 should cause a new minor bleeding class"): wire takes 20 HP. Was: none
 				else effector "flame_piece"
 				{health_damage_count 15
 					{effects "" "hit" "hit" "die" "die"}
@@ -209,6 +211,9 @@
 				{effects "" "hit" "hit" "die" "die"}
 			}
 		}
+		; minorbleed 2026-12-04 (owner: "All damage over 10 should cause a new minor bleeding class"): min_energy reads the blow
+		;   damage here (the command value that health_damage_blow takes, eHumanFight.cpp:270-278 [V code]). Was: none
+		{if min_energy 10 {call "bleed_minor"}}
 	}
 	; rand_damage: {if {health_damage_count}}
 	;   %0 - {health_damage_count}, [?]
@@ -367,6 +372,10 @@
 				{if stuff "7-7_rifle" {spawn "bloodspark_small03"}{spawn "blood_hit"}}
 				{if stuff "7-92_rifle" {spawn "bloodspark_small03"}{spawn "blood_hit"}}
 			}
+			; minorbleed 2026-12-04 (owner 2026-12-04: "All damage over 10 should cause a new minor bleeding class at 1/4 damage rate.
+			;   Minor bleeding can worsen to major bleeding if the tag is prompted multiple times"): each class row below keeps its major
+			;   bleed roll (chance unchanged); when it does not roll major, the hit starts minor bleeding. Every row here takes 15 HP or more.
+			;   Was: {if rand X {tags add "human_bleeding"}{call "bleeding"}} ("bleeding" now adds the tag itself).
 			{if not dead
 				{if stuff "pistol"
 					{if rand 0.3
@@ -374,7 +383,7 @@
 						else
 						("rand_damage" args 15 20 25 30 35)
 					}
-					{if rand 0.05 {tags add "human_bleeding"}{call "bleeding"}}
+					{if rand 0.05 {call "bleeding"} else {call "bleed_minor"}}
 				}
 				{if stuff "smg"
 					{if rand 0.3
@@ -382,7 +391,7 @@
 						else
 						("rand_damage" args 15 20 25 30 35)
 					}
-					{if rand 0.05 {tags add "human_bleeding"}{call "bleeding"}}
+					{if rand 0.05 {call "bleeding"} else {call "bleed_minor"}}
 				}
 				{if stuff "7-62_pistol"
 					{if rand 0.3
@@ -390,7 +399,7 @@
 						else
 						("rand_damage" args 15 20 25 30 35)
 					}
-					{if rand 0.04 {tags add "human_bleeding"}{call "bleeding"}}
+					{if rand 0.04 {call "bleeding"} else {call "bleed_minor"}}
 				}
 				{if stuff "8_pistol"
 					{if rand 0.3
@@ -398,7 +407,7 @@
 						else
 						("rand_damage" args 15 20 25 30 35)
 					}
-					{if rand 0.04 {tags add "human_bleeding"}{call "bleeding"}}
+					{if rand 0.04 {call "bleeding"} else {call "bleed_minor"}}
 				}
 				{if stuff "9_pistol"
 					{if rand 0.3
@@ -406,7 +415,7 @@
 						else
 						("rand_damage" args 15 20 25 30 35)
 					}
-					{if rand 0.05 {tags add "human_bleeding"}{call "bleeding"}}
+					{if rand 0.05 {call "bleeding"} else {call "bleed_minor"}}
 				}
 				{if stuff "45_pistol"
 					{if rand 0.35
@@ -414,7 +423,7 @@
 						else
 						("rand_damage" args 20 25 30 35 40)
 					}
-					{if rand 0.07 {tags add "human_bleeding"}{call "bleeding"}}
+					{if rand 0.07 {call "bleeding"} else {call "bleed_minor"}}
 				}
 				{if stuff "30_carbine"
 					{spawn "blood_hit"}
@@ -423,7 +432,7 @@
 						else
 						("rand_damage" args 15 20 25 30 35)
 					}
-					{if rand 0.07 {tags add "human_bleeding"}{call "bleeding"}}
+					{if rand 0.07 {call "bleeding"} else {call "bleed_minor"}}
 				}
 				{if stuff "7-92_kurz"
 					{spawn "blood_hit"}
@@ -432,7 +441,7 @@
 						else
 						("rand_damage" args 20 30 40 50 60)
 					}
-					{if rand 0.1 {tags add "human_bleeding"}{call "bleeding"}}
+					{if rand 0.1 {call "bleeding"} else {call "bleed_minor"}}
 				}
 				{if stuff "stg"
 					{spawn "blood_hit"}
@@ -441,7 +450,7 @@
 						else
 						("rand_damage" args 20 30 40 50 60)
 					}
-					{if rand 0.1 {tags add "human_bleeding"}{call "bleeding"}}
+					{if rand 0.1 {call "bleeding"} else {call "bleed_minor"}}
 				}
 				{if stuff "carbine"
 					{spawn "blood_hit"}
@@ -450,7 +459,7 @@
 						else
 						("rand_damage" args 20 25 30 35 40)
 					}
-					{if rand 0.07 {tags add "human_bleeding"}{call "bleeding"}}
+					{if rand 0.07 {call "bleeding"} else {call "bleed_minor"}}
 					else stuff "6_5rifle"
 					{spawn "blood_hit"}
 					{if rand 0.4
@@ -458,7 +467,7 @@
 						else
 						("rand_damage" args 20 30 40 50 60)
 					}
-					{if rand 0.1 {tags add "human_bleeding"}{call "bleeding"}}
+					{if rand 0.1 {call "bleeding"} else {call "bleed_minor"}}
 					else stuff "rifle"
 					{spawn "blood_hit"}
 					{if rand 0.7
@@ -466,7 +475,7 @@
 						else
 						("rand_damage" args 30 40 50 60 65)
 					}
-					{if rand 0.15 {tags add "human_bleeding"}{call "bleeding"}}
+					{if rand 0.15 {call "bleeding"} else {call "bleed_minor"}}
 				}
 				{if stuff "6-5_rifle"
 					{spawn "blood_hit"}
@@ -475,7 +484,7 @@
 						else
 						("rand_damage" args 20 30 40 50 60)
 					}
-					{if rand 0.1 {tags add "human_bleeding"}{call "bleeding"}}
+					{if rand 0.1 {call "bleeding"} else {call "bleed_minor"}}
 				}
 				{if stuff "7-62_rifle"
 					{spawn "blood_hit"}
@@ -484,7 +493,7 @@
 						else
 						("rand_damage" args 30 40 50 60 65)
 					}
-					{if rand 0.15 {tags add "human_bleeding"}{call "bleeding"}}
+					{if rand 0.15 {call "bleeding"} else {call "bleed_minor"}}
 				}
 				; 2026-12-03 (owner: "102.2 yes", fix the plain faults): one roll per round, the heavier class wins. An hmgun round (13x96 also
 				;   carries 7-7_rifle) takes only the hmgun damage roll below; the empty hmgun branch skips this one. Figures unchanged.
@@ -497,7 +506,7 @@
 						else
 						("rand_damage" args 30 40 50 60 65)
 					}
-					{if rand 0.15 {tags add "human_bleeding"}{call "bleeding"}}
+					{if rand 0.15 {call "bleeding"} else {call "bleed_minor"}}
 				}
 				{if stuff "7-92_rifle"
 					{spawn "blood_hit"}
@@ -506,7 +515,7 @@
 						else
 						("rand_damage" args 30 40 50 60 65)
 					}
-					{if rand 0.15 {tags add "human_bleeding"}{call "bleeding"}}
+					{if rand 0.15 {call "bleeding"} else {call "bleed_minor"}}
 				}
 				{if stuff "rifle_fg"
 					{spawn "blood_hit"}
@@ -515,7 +524,7 @@
 						else
 						("rand_damage" args 70 80 90 100 110)
 					}
-					{if rand 0.4 {tags add "human_bleeding"}{call "bleeding"}}
+					{if rand 0.4 {call "bleeding"} else {call "bleed_minor"}}
 				}
 				{if stuff "sniper"
 					{spawn "blood_hit"}
@@ -524,7 +533,7 @@
 						else
 						("rand_damage" args 30 40 50 60 65)
 					}
-					{if rand 0.15 {tags add "human_bleeding"}{call "bleeding"}}
+					{if rand 0.15 {call "bleeding"} else {call "bleed_minor"}}
 				}
 				{if stuff "6_5mgun"
 					{spawn "blood_hit"}
@@ -533,7 +542,7 @@
 						else
 						("rand_damage" args 20 30 40 50 60)
 					}
-					{if rand 0.1 {tags add "human_bleeding"}{call "bleeding"}}
+					{if rand 0.1 {call "bleeding"} else {call "bleed_minor"}}
 					else stuff "mgun"
 					{spawn "blood_hit"}
 					{if rand 0.7
@@ -541,7 +550,7 @@
 						else
 						("rand_damage" args 30 40 50 60 65)
 					}
-					{if rand 0.15 {tags add "human_bleeding"}{call "bleeding"}}
+					{if rand 0.15 {call "bleeding"} else {call "bleed_minor"}}
 				}
 				{if stuff "hmgun"
 					{spawn "blood_hit"}
@@ -550,7 +559,7 @@
 						else
 						("rand_damage" args 75 90 100 110 125)
 					}
-					{if rand 0.3 {tags add "human_bleeding"}{call "bleeding"}}
+					{if rand 0.3 {call "bleeding"} else {call "bleed_minor"}}
 				}
 				{if stuff "bullet15"
 					{spawn "blood_hit"}
@@ -558,56 +567,62 @@
 				}
 			}
 		}
+		; minorbleed 2026-12-04 (owner 2026-12-04: "All damage over 10 should cause a new minor bleeding class at 1/4 damage rate."): the major roll now comes first (chance unchanged),
+		;   then the damage roll; minor bleeding starts only when the damage was applied (rand_damage2 takes 0.75 x 25 = 18.75 HP or more).
+		;   Was: {if rand R ("rand_damage2" dmg(N))} {if rand B {tags add "human_bleeding"}{call "bleeding"}}
 		{if volume "foot1l"
 			{if not dead
-				{if stuff "pistol" 		{if rand 0.3 ("rand_damage2" dmg(25))} {if rand 0.03 {tags add "human_bleeding"}{call "bleeding"}}}
-				{if stuff "stg"    		{if rand 0.5 ("rand_damage2" dmg(35))} {if rand 0.07 {tags add "human_bleeding"}{call "bleeding"}}}
-				{if stuff "6_5mm"    	{if rand 0.5 ("rand_damage2" dmg(35))} {if rand 0.07 {tags add "human_bleeding"}{call "bleeding"}}}
-				{if stuff "smg"    		{if rand 0.3 ("rand_damage2" dmg(25))} {if rand 0.03 {tags add "human_bleeding"}{call "bleeding"}}}
-				{if stuff "7-62_pistol" {if rand 0.3 ("rand_damage2" dmg(25))} {if rand 0.03 {tags add "human_bleeding"}{call "bleeding"}}}
-				{if stuff "8_pistol"    {if rand 0.3 ("rand_damage2" dmg(25))} {if rand 0.03 {tags add "human_bleeding"}{call "bleeding"}}}
-				{if stuff "9_pistol"    {if rand 0.3 ("rand_damage2" dmg(25))} {if rand 0.03 {tags add "human_bleeding"}{call "bleeding"}}}
-				{if stuff "45_pistol"   {if rand 0.4 ("rand_damage2" dmg(35))} {if rand 0.04 {tags add "human_bleeding"}{call "bleeding"}}}
-				{if stuff "carbine"  	{if rand 0.4 ("rand_damage2" dmg(35))} {if rand 0.03 {tags add "human_bleeding"}{call "bleeding"}}}
-				{if stuff "30_carbine"  {if rand 0.4 ("rand_damage2" dmg(35))} {if rand 0.03 {tags add "human_bleeding"}{call "bleeding"}}}
-				{if stuff "7-92_kurz"  	{if rand 0.4 ("rand_damage2" dmg(45))} {if rand 0.07 {tags add "human_bleeding"}{call "bleeding"}}}
-				{if stuff "rifle"  		{if rand 0.5 ("rand_damage2" dmg(50))} {if rand 0.1 {tags add "human_bleeding"}{call "bleeding"}}}
-				{if stuff "6-5_rifle"  	{if rand 0.5 ("rand_damage2" dmg(35))} {if rand 0.07 {tags add "human_bleeding"}{call "bleeding"}}}
-				{if stuff "7-62_rifle"  {if rand 0.5 ("rand_damage2" dmg(50))} {if rand 0.1 {tags add "human_bleeding"}{call "bleeding"}}}
+				{if stuff "pistol" 		{if rand 0.03 {call "bleeding"}} {if rand 0.3 ("rand_damage2" dmg(25)) {call "bleed_minor"}}}
+				{if stuff "stg"    		{if rand 0.07 {call "bleeding"}} {if rand 0.5 ("rand_damage2" dmg(35)) {call "bleed_minor"}}}
+				{if stuff "6_5mm"    	{if rand 0.07 {call "bleeding"}} {if rand 0.5 ("rand_damage2" dmg(35)) {call "bleed_minor"}}}
+				{if stuff "smg"    		{if rand 0.03 {call "bleeding"}} {if rand 0.3 ("rand_damage2" dmg(25)) {call "bleed_minor"}}}
+				{if stuff "7-62_pistol" {if rand 0.03 {call "bleeding"}} {if rand 0.3 ("rand_damage2" dmg(25)) {call "bleed_minor"}}}
+				{if stuff "8_pistol"    {if rand 0.03 {call "bleeding"}} {if rand 0.3 ("rand_damage2" dmg(25)) {call "bleed_minor"}}}
+				{if stuff "9_pistol"    {if rand 0.03 {call "bleeding"}} {if rand 0.3 ("rand_damage2" dmg(25)) {call "bleed_minor"}}}
+				{if stuff "45_pistol"   {if rand 0.04 {call "bleeding"}} {if rand 0.4 ("rand_damage2" dmg(35)) {call "bleed_minor"}}}
+				{if stuff "carbine"  	{if rand 0.03 {call "bleeding"}} {if rand 0.4 ("rand_damage2" dmg(35)) {call "bleed_minor"}}}
+				{if stuff "30_carbine"  {if rand 0.03 {call "bleeding"}} {if rand 0.4 ("rand_damage2" dmg(35)) {call "bleed_minor"}}}
+				{if stuff "7-92_kurz"  	{if rand 0.07 {call "bleeding"}} {if rand 0.4 ("rand_damage2" dmg(45)) {call "bleed_minor"}}}
+				{if stuff "rifle"  		{if rand 0.1 {call "bleeding"}} {if rand 0.5 ("rand_damage2" dmg(50)) {call "bleed_minor"}}}
+				{if stuff "6-5_rifle"  	{if rand 0.07 {call "bleeding"}} {if rand 0.5 ("rand_damage2" dmg(35)) {call "bleed_minor"}}}
+				{if stuff "7-62_rifle"  {if rand 0.1 {call "bleeding"}} {if rand 0.5 ("rand_damage2" dmg(50)) {call "bleed_minor"}}}
 				; 2026-12-03 (owner: "102.2 yes", fix the plain faults): one roll per round, the heavier class wins (13x96 hmgun 7-7_rifle takes
 				;   only the hmgun line). Was: {if stuff "7-7_rifle" ...} alone, figures unchanged.
-				{if stuff "hmgun" else stuff "7-7_rifle"  	{if rand 0.5 ("rand_damage2" dmg(50))} {if rand 0.1 {tags add "human_bleeding"}{call "bleeding"}}}
-				{if stuff "7-92_rifle"  {if rand 0.5 ("rand_damage2" dmg(50))} {if rand 0.1 {tags add "human_bleeding"}{call "bleeding"}}}
-				{if stuff "sniper" 		{if rand 0.5 ("rand_damage2" dmg(50))} {if rand 0.1 {tags add "human_bleeding"}{call "bleeding"}}}
-				{if stuff "mgun"   		{if rand 0.5 ("rand_damage2" dmg(50))} {if rand 0.1 {tags add "human_bleeding"}{call "bleeding"}}}
-				{if stuff "hmgun"  		{if rand 0.7 ("rand_damage2" dmg(125))} {if rand 0.15 {tags add "human_bleeding"}{call "bleeding"}}}
-				{if stuff "bullet15"  	{if rand 0.9 ("rand_damage2" dmg(200))} {if rand 0.20 {tags add "human_bleeding"}{call "bleeding"}}}
+				{if stuff "hmgun" else stuff "7-7_rifle"  	{if rand 0.1 {call "bleeding"}} {if rand 0.5 ("rand_damage2" dmg(50)) {call "bleed_minor"}}}
+				{if stuff "7-92_rifle"  {if rand 0.1 {call "bleeding"}} {if rand 0.5 ("rand_damage2" dmg(50)) {call "bleed_minor"}}}
+				{if stuff "sniper" 		{if rand 0.1 {call "bleeding"}} {if rand 0.5 ("rand_damage2" dmg(50)) {call "bleed_minor"}}}
+				{if stuff "mgun"   		{if rand 0.1 {call "bleeding"}} {if rand 0.5 ("rand_damage2" dmg(50)) {call "bleed_minor"}}}
+				{if stuff "hmgun"  		{if rand 0.15 {call "bleeding"}} {if rand 0.7 ("rand_damage2" dmg(125)) {call "bleed_minor"}}}
+				{if stuff "bullet15"  	{if rand 0.20 {call "bleeding"}} {if rand 0.9 ("rand_damage2" dmg(200)) {call "bleed_minor"}}}
 			}
 		}
+		; minorbleed 2026-12-04 (owner 2026-12-04: "All damage over 10 should cause a new minor bleeding class at 1/4 damage rate."): the major roll now comes first (chance unchanged),
+		;   then the damage roll; minor bleeding starts only when the damage was applied (rand_damage2 takes 0.75 x 25 = 18.75 HP or more).
+		;   Was: {if rand R ("rand_damage2" dmg(N))} {if rand B {tags add "human_bleeding"}{call "bleeding"}}
 		{if volume "foot1r"
 			{if not dead
-				{if stuff "pistol" 		{if rand 0.3 ("rand_damage2" dmg(25))} {if rand 0.03 {tags add "human_bleeding"}{call "bleeding"}}}
-				{if stuff "stg"    		{if rand 0.5 ("rand_damage2" dmg(35))} {if rand 0.07 {tags add "human_bleeding"}{call "bleeding"}}}
-				{if stuff "6_5mm"    	{if rand 0.5 ("rand_damage2" dmg(35))} {if rand 0.07 {tags add "human_bleeding"}{call "bleeding"}}}
-				{if stuff "smg"    		{if rand 0.3 ("rand_damage2" dmg(25))} {if rand 0.03 {tags add "human_bleeding"}{call "bleeding"}}}
-				{if stuff "7-62_pistol" {if rand 0.3 ("rand_damage2" dmg(25))} {if rand 0.03 {tags add "human_bleeding"}{call "bleeding"}}}
-				{if stuff "8_pistol"    {if rand 0.3 ("rand_damage2" dmg(25))} {if rand 0.03 {tags add "human_bleeding"}{call "bleeding"}}}
-				{if stuff "9_pistol"    {if rand 0.3 ("rand_damage2" dmg(25))} {if rand 0.03 {tags add "human_bleeding"}{call "bleeding"}}}
-				{if stuff "45_pistol"   {if rand 0.4 ("rand_damage2" dmg(35))} {if rand 0.04 {tags add "human_bleeding"}{call "bleeding"}}}
-				{if stuff "carbine"  	{if rand 0.4 ("rand_damage2" dmg(35))} {if rand 0.03 {tags add "human_bleeding"}{call "bleeding"}}}
-				{if stuff "30_carbine"  {if rand 0.4 ("rand_damage2" dmg(35))} {if rand 0.03 {tags add "human_bleeding"}{call "bleeding"}}}
-				{if stuff "7-92_kurz"  	{if rand 0.4 ("rand_damage2" dmg(45))} {if rand 0.07 {tags add "human_bleeding"}{call "bleeding"}}}
-				{if stuff "rifle"  		{if rand 0.5 ("rand_damage2" dmg(50))} {if rand 0.1 {tags add "human_bleeding"}{call "bleeding"}}}
-				{if stuff "6-5_rifle"  	{if rand 0.5 ("rand_damage2" dmg(35))} {if rand 0.07 {tags add "human_bleeding"}{call "bleeding"}}}
-				{if stuff "7-62_rifle"  {if rand 0.5 ("rand_damage2" dmg(50))} {if rand 0.1 {tags add "human_bleeding"}{call "bleeding"}}}
+				{if stuff "pistol" 		{if rand 0.03 {call "bleeding"}} {if rand 0.3 ("rand_damage2" dmg(25)) {call "bleed_minor"}}}
+				{if stuff "stg"    		{if rand 0.07 {call "bleeding"}} {if rand 0.5 ("rand_damage2" dmg(35)) {call "bleed_minor"}}}
+				{if stuff "6_5mm"    	{if rand 0.07 {call "bleeding"}} {if rand 0.5 ("rand_damage2" dmg(35)) {call "bleed_minor"}}}
+				{if stuff "smg"    		{if rand 0.03 {call "bleeding"}} {if rand 0.3 ("rand_damage2" dmg(25)) {call "bleed_minor"}}}
+				{if stuff "7-62_pistol" {if rand 0.03 {call "bleeding"}} {if rand 0.3 ("rand_damage2" dmg(25)) {call "bleed_minor"}}}
+				{if stuff "8_pistol"    {if rand 0.03 {call "bleeding"}} {if rand 0.3 ("rand_damage2" dmg(25)) {call "bleed_minor"}}}
+				{if stuff "9_pistol"    {if rand 0.03 {call "bleeding"}} {if rand 0.3 ("rand_damage2" dmg(25)) {call "bleed_minor"}}}
+				{if stuff "45_pistol"   {if rand 0.04 {call "bleeding"}} {if rand 0.4 ("rand_damage2" dmg(35)) {call "bleed_minor"}}}
+				{if stuff "carbine"  	{if rand 0.03 {call "bleeding"}} {if rand 0.4 ("rand_damage2" dmg(35)) {call "bleed_minor"}}}
+				{if stuff "30_carbine"  {if rand 0.03 {call "bleeding"}} {if rand 0.4 ("rand_damage2" dmg(35)) {call "bleed_minor"}}}
+				{if stuff "7-92_kurz"  	{if rand 0.07 {call "bleeding"}} {if rand 0.4 ("rand_damage2" dmg(45)) {call "bleed_minor"}}}
+				{if stuff "rifle"  		{if rand 0.1 {call "bleeding"}} {if rand 0.5 ("rand_damage2" dmg(50)) {call "bleed_minor"}}}
+				{if stuff "6-5_rifle"  	{if rand 0.07 {call "bleeding"}} {if rand 0.5 ("rand_damage2" dmg(35)) {call "bleed_minor"}}}
+				{if stuff "7-62_rifle"  {if rand 0.1 {call "bleeding"}} {if rand 0.5 ("rand_damage2" dmg(50)) {call "bleed_minor"}}}
 				; 2026-12-03 (owner: "102.2 yes", fix the plain faults): one roll per round, the heavier class wins (13x96 hmgun 7-7_rifle takes
 				;   only the hmgun line). Was: {if stuff "7-7_rifle" ...} alone, figures unchanged.
-				{if stuff "hmgun" else stuff "7-7_rifle"  	{if rand 0.5 ("rand_damage2" dmg(50))} {if rand 0.1 {tags add "human_bleeding"}{call "bleeding"}}}
-				{if stuff "7-92_rifle"  {if rand 0.5 ("rand_damage2" dmg(50))} {if rand 0.1 {tags add "human_bleeding"}{call "bleeding"}}}
-				{if stuff "sniper" 		{if rand 0.5 ("rand_damage2" dmg(50))} {if rand 0.1 {tags add "human_bleeding"}{call "bleeding"}}}
-				{if stuff "mgun"   		{if rand 0.5 ("rand_damage2" dmg(50))} {if rand 0.1 {tags add "human_bleeding"}{call "bleeding"}}}
-				{if stuff "hmgun"  		{if rand 0.7 ("rand_damage2" dmg(125))} {if rand 0.15 {tags add "human_bleeding"}{call "bleeding"}}}
-				{if stuff "bullet15"  	{if rand 0.9 ("rand_damage2" dmg(200))} {if rand 0.20 {tags add "human_bleeding"}{call "bleeding"}}}
+				{if stuff "hmgun" else stuff "7-7_rifle"  	{if rand 0.1 {call "bleeding"}} {if rand 0.5 ("rand_damage2" dmg(50)) {call "bleed_minor"}}}
+				{if stuff "7-92_rifle"  {if rand 0.1 {call "bleeding"}} {if rand 0.5 ("rand_damage2" dmg(50)) {call "bleed_minor"}}}
+				{if stuff "sniper" 		{if rand 0.1 {call "bleeding"}} {if rand 0.5 ("rand_damage2" dmg(50)) {call "bleed_minor"}}}
+				{if stuff "mgun"   		{if rand 0.1 {call "bleeding"}} {if rand 0.5 ("rand_damage2" dmg(50)) {call "bleed_minor"}}}
+				{if stuff "hmgun"  		{if rand 0.15 {call "bleeding"}} {if rand 0.7 ("rand_damage2" dmg(125)) {call "bleed_minor"}}}
+				{if stuff "bullet15"  	{if rand 0.20 {call "bleeding"}} {if rand 0.9 ("rand_damage2" dmg(200)) {call "bleed_minor"}}}
 			}
 		}
 	}
@@ -653,17 +668,32 @@
 	; Drain is unchanged: 10 HP every 5 s in "bleed_tick".
 	; Every way out goes through "bleed_end": bandage (start_healing), self-stop
 	; (bleed_quiet_check), death, vehicle, AI control. AI men and men in vehicles do not bleed.
+	; minorbleed 2026-12-04 (owner 2026-12-04: "All damage over 10 should cause a new minor bleeding class at 1/4 damage rate.
+	;   Minor bleeding can worsen to major bleeding if the tag is prompted multiple times. Both end the same way.
+	;   They cannot stack."): "bleeding" is now the MAJOR start (start rolls and the 7 HP as before). It adds the
+	;   tags itself, skips a dead man, and on a man with minor bleeding switches it to major at once with the same
+	;   7 HP (one tick timer, never a second loop). A man with major bleeding: nothing (as before).
+	;   Was: callers did {tags add "human_bleeding"} first; no dead check; no class tags.
 	{on "bleeding"
 		{if user_control
 			{if not linked "vehicle"
-				{if not tagged "human_bleed_loop"
-					{tags add "human_bleed_loop"}
-					{damage_report "body" "<c(dd0000)>bleeding"}
-					{talk "injuring"}
-					{con "robz_bleed start"}
-					{call "bleed_quiet_reset"}
-					{call "bleed_tick"}
-					("health_damage" c(7))
+				{if not dead
+					{if not tagged "human_bleed_loop"
+						{tags add "human_bleed_loop"}
+						{tags add "human_bleeding"}
+						{tags add "human_bleed_major"}
+						{damage_report "body" "<c(dd0000)>bleeding"}
+						{talk "injuring"}
+						{con "robz_bleed start"}
+						{call "bleed_quiet_reset"}
+						{call "bleed_tick"}
+						("health_damage" c(7))
+						else tagged "human_bleed_minor"
+						{call "bleed_worsen"}
+						("health_damage" c(7))
+					}
+					else
+					{call "bleed_end"}
 				}
 				else
 				{call "bleed_end"}
@@ -672,8 +702,62 @@
 			{call "bleed_end"}
 		}
 	}
-	; bleedfix-20261128: one bleed tick every 5 s, 10 HP. Named delay so "bleed_end" can kill it.
+	; minorbleed 2026-12-04: the MINOR start. Called by every hit that took more than 10 HP and did not start major
+	;   bleeding: bullet body and foot rows, a fragment roll, a blow over 10, wire, falling parts, the hangfire hand wound.
+	;   Fire, burns, drowning, falls and the lethal rows (400 HP and up) do not call it. Minor never starts while major
+	;   runs. A new start while minor runs counts toward the switch ("bleed_minor_again"). One count per hit: the lock
+	;   tag human_bleed_count_lock is held 0.05 s, so a round with two class tags counts once.
+	{on "bleed_minor"
+		{if user_control
+			{if not linked "vehicle"
+				{if not dead
+					{if not tagged "human_bleed_count_lock"
+						{tags add "human_bleed_count_lock"}
+						{delay 0.05 "bleed_count_lock_timer"
+							{tags remove "human_bleed_count_lock"}
+						}
+						{if not tagged "human_bleed_loop"
+							{tags add "human_bleed_loop"}
+							{tags add "human_bleeding"}
+							{tags add "human_bleed_minor"}
+							{damage_report "body" "<c(ee7700)>minor bleeding"}
+							{con "robz_bleed minor start"}
+							{call "bleed_quiet_reset"}
+							{call "bleed_tick"}
+							else tagged "human_bleed_minor"
+							{call "bleed_minor_again"}
+						}
+					}
+				}
+			}
+		}
+	}
+	; minorbleed 2026-12-04: WORSENING, the one place to tune it [E]. Minor turns major on the 3rd minor start in all:
+	;   the first start plus 2 more qualifying hits while it runs. human_bleed_minor_2 = two starts seen. To change the
+	;   number, add or remove one count rung (one tag) here and name that tag in "bleed_worsen" and "bleed_end".
+	;   Reading [I] of the owner words "if the tag is prompted multiple times".
+	{on "bleed_minor_again"
+		{if tagged "human_bleed_minor_2"
+			{call "bleed_worsen"}
+			else
+			{tags add "human_bleed_minor_2"}
+			{con "robz_bleed minor again"}
+		}
+	}
+	; minorbleed 2026-12-04: minor becomes major. The tick timer runs on; its next tick takes the major amount.
+	{on "bleed_worsen"
+		{tags remove "human_bleed_minor"}
+		{tags remove "human_bleed_minor_2"}
+		{tags add "human_bleed_major"}
+		{damage_report "body" "<c(dd0000)>bleeding - worse"}
+		{talk "injuring"}
+		{con "robz_bleed worse"}
+	}
+	; bleedfix-20261128: one bleed tick every 5 s. Named delay so "bleed_end" can kill it.
 	; The loop ends when the man is dead, no longer tagged, AI-controlled or in a vehicle.
+	; minorbleed 2026-12-04: the amount goes by class. MAJOR 10 HP per tick (as before). MINOR 2.5 HP per tick = 1/4
+	;   (owner: "at 1/4 damage rate"; health_damage_count reads a float, eIA_Actor.cpp:788-790 [V code]).
+	;   Was: ("health_damage" c(10)) on every tick, no class.
 	{on "bleed_tick"
 		{delay 5 "bleed_tick_timer"
 			{if dead
@@ -685,10 +769,21 @@
 				{call "bleed_end"}
 				else linked "vehicle"
 				{call "bleed_end"}
-				else
+				else tagged "human_bleed_major"
+				; ALERT robz_bleed_both_classes (minorbleed 2026-12-04, notes/robz-script-alerts.md): both class tags at once; major counts
+				{if tagged "human_bleed_minor" {con "ROBZ-ALERT robz_bleed_both_classes: a man carries human_bleed_major and human_bleed_minor at once, the tick takes the major amount, in human.inc bleed_tick"}}
+				; ALERT robz_bleed_count_over_limit (minorbleed 2026-12-04): the minor start count outlived the switch to major
+				{if tagged "human_bleed_minor_2" {con "ROBZ-ALERT robz_bleed_count_over_limit: the minor start count tag human_bleed_minor_2 is still set while major bleeding runs, in human.inc bleed_tick"}}
 				("health_damage" c(10))
 				{damage_report "body" "<c(dd0000)>bleeding"}
 				{call "bleed_tick"}
+				else tagged "human_bleed_minor"
+				("health_damage" c(2.5))
+				{damage_report "body" "<c(ee7700)>minor bleeding"}
+				{call "bleed_tick"}
+				else	; ALERT robz_bleed_tick_no_class (minorbleed 2026-12-04): bleeding runs with no class tag; it is ended
+				{con "ROBZ-ALERT robz_bleed_tick_no_class: a bleed tick found human_bleeding but neither human_bleed_major nor human_bleed_minor, bleeding ended, in human.inc bleed_tick"}
+				{call "bleed_end"}
 			}
 		}
 	}
@@ -723,11 +818,50 @@
 		}
 	}
 	; bleedfix-20261128: the one way out of bleeding; leaves no tag and no timer behind.
+	; minorbleed 2026-12-04 (owner: "Both end the same way"): heal, vehicle, death, AI control and the quiet self-stop all
+	;   come here for both classes; the class and count tags are cleared too. Was: only human_bleeding and human_bleed_loop.
 	{on "bleed_end"
 		{tags remove "human_bleeding"}
 		{tags remove "human_bleed_loop"}
+		{tags remove "human_bleed_major"}
+		{tags remove "human_bleed_minor"}
+		{tags remove "human_bleed_minor_2"}
 		{kill_delay "bleed_tick_timer"}
 		{kill_delay "bleed_quiet_timer"}
+		; ALERT robz_bleed_end_tag_left (minorbleed 2026-12-04, notes/robz-script-alerts.md): a bleeding tag survived the removal above
+		{if tagged "human_bleeding" {con "ROBZ-ALERT robz_bleed_end_tag_left: human_bleeding is still set after bleed_end, in human.inc bleed_end"}
+			else tagged "human_bleed_loop" {con "ROBZ-ALERT robz_bleed_end_tag_left: human_bleed_loop is still set after bleed_end, in human.inc bleed_end"}
+			else tagged "human_bleed_major" {con "ROBZ-ALERT robz_bleed_end_tag_left: human_bleed_major is still set after bleed_end, in human.inc bleed_end"}
+			else tagged "human_bleed_minor" {con "ROBZ-ALERT robz_bleed_end_tag_left: human_bleed_minor is still set after bleed_end, in human.inc bleed_end"}
+			else tagged "human_bleed_minor_2" {con "ROBZ-ALERT robz_bleed_end_tag_left: human_bleed_minor_2 is still set after bleed_end, in human.inc bleed_end"}
+		}
+	}
+	; minorbleed 2026-12-04 (owner: "The blast zones fragmentation percent chance should also chance bleeding based on the
+	;   established realistic amounts of receiving some shrapnel"): one roll per burst at the nearest zone marked by
+	;   blast_hit_main. Chance = the chance a man in that zone takes at least one casualty fragment (79 J): the real law
+	;   P = exp(-(r/R)^2) of notes/robz-blast-curve-proposal.md 7.2, averaged over the ground of each zone for 18 rounds
+	;   (grenades to 203 mm) on the layers of today, the median taken [W]. Zone by layer energy: near 0.3-0.59 (0.45),
+	;   mid 0.1-0.3 (0.37), far 0.1 and less (0.30). A fragment wound = minor bleeding; "frag_wound" makes 22 % of them
+	;   major, so a major start per blast hit stays at or under the 10 % of before (near 0.45 x 0.22 = 0.099).
+	;   Was: {if rand 0.1} major on every blast hit.
+	{on "frag_roll"
+		{tags remove "human_frag_wait"}
+		{if not dead
+			{if tagged "human_frag_near" {if rand 0.45 {call "frag_wound"}}
+				else tagged "human_frag_mid" {if rand 0.37 {call "frag_wound"}}
+				else tagged "human_frag_far" {if rand 0.30 {call "frag_wound"}}
+				else	; ALERT robz_frag_roll_no_zone (minorbleed 2026-12-04, notes/robz-script-alerts.md): the roll found no zone mark
+				{con "ROBZ-ALERT robz_frag_roll_no_zone: frag_roll ran with no human_frag_near, mid or far tag, no fragment roll, in human.inc frag_roll"}
+			}
+		}
+		{tags remove "human_frag_near"}
+		{tags remove "human_frag_mid"}
+		{tags remove "human_frag_far"}
+	}
+	; minorbleed 2026-12-04: MAJOR SHARE of fragment wounds = 0.22 [I] (the one place): keeps a major start per blast hit
+	;   at or under the 10 % of before in every zone.
+	{on "frag_wound"
+		{if rand 0.22 {call "bleeding"} else {call "bleed_minor"}}
 	}
 	; canister build 2026-11-29: blast_hit dispatcher. A blast with any source (shell, grenade, mine, bomb: stuff "" is true
 	; whenever there is a source, eTags.cpp:29-32, eIA_If.cpp:332-345 [V]) or of energy 0.0002 and up goes to the old
@@ -776,10 +910,9 @@
 	}
 	{on "blast_hit_main"	; was {on blast_hit overload}; now called by the dispatcher above (canister build 2026-11-29)
 		{call "bleed_quiet_reset"}	; bleedfix-20261128: a blast hit restarts the bleeding quiet time
-		{if rand 0.1
-			{tags add "human_bleeding"}
-			{call "bleeding"}
-		}
+		; minorbleed 2026-12-04 (owner: "The blast zones fragmentation percent chance should also chance bleeding based on the
+		;   established realistic amounts of receiving some shrapnel"): the flat roll is gone; the fragment zone mark is at the end
+		;   of this handler and "frag_roll" rolls once per burst. Was: {if rand 0.1 {tags add "human_bleeding"}{call "bleeding"}}
 		{if min_energy 0.99
 			("health_damage" c(300))
 			else min_energy 0.79
@@ -814,6 +947,27 @@
 				"throw-off" "throw-off-and-die"
 			}
 			{table {0.5 0.5} {2 1} {10 3} {24 6}}
+		}
+		; minorbleed 2026-12-04: fragment zone mark, after the damage (a man the blast killed gets no roll). Player men outside
+		;   vehicles only (no one else bleeds). Zone by the energy this layer brings; above 0.59 the flat step above kills.
+		;   Every layer of one burst marks; "frag_roll" rolls once, 0.05 s later, at the nearest zone marked.
+		{if user_control
+			{if not linked "vehicle"
+				{if not dead
+					{if not min_energy 0.59
+						{if min_energy 0.3 {tags add "human_frag_near"}
+							else min_energy 0.1 {tags add "human_frag_mid"}
+							else {tags add "human_frag_far"}
+						}
+						{if not tagged "human_frag_wait"
+							{tags add "human_frag_wait"}
+							{delay 0.05 "frag_roll_timer"
+								{call "frag_roll"}
+							}
+						}
+					}
+				}
+			}
 		}
 	}
 	{on "die_throw_high"
@@ -1945,7 +2099,9 @@
 		{call "hangfire_chance"}
 	}
 	{on "hangfire_pt2"
-		{if rand 0.2 ("health_damage" c(50)) } ;hangfire damage to hands
+		; minorbleed 2026-12-04 (owner: "All damage over 10 should cause a new minor bleeding class"): the 50 HP hand wound starts minor bleeding.
+		;   Was: {if rand 0.2 ("health_damage" c(50)) }
+		{if rand 0.2 ("health_damage" c(50)) {call "bleed_minor"}} ;hangfire damage to hands
 		{delay 0.3 {talk "injuring"}}
 		{if tagged "hfixed"
 			{tags remove "hangfire"}

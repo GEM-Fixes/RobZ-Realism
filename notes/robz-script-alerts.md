@@ -662,6 +662,27 @@ Nothing has run in the game [T]; none of these should print in a normal match.
 |                                | cumulative_damage_knockout (review fixes  | already knocked out: body skipped, |
 |                                | A4)                                       | mp_destroy only (was: ran again)   |
 
+## Minor bleeding class, wave 23 (main mod, set/interaction_entity, 2026-12-04)
+
+Owner 2026-12-04: "All damage over 10 should cause a new minor bleeding class at 1/4 damage rate." (BALANCE.md
+0zzzza, open items N-186). Nothing has run in the game [T]; none of these should print in a normal match.
+
+| alert                          | where                                     | means                              |
+|--------------------------------|-------------------------------------------|------------------------------------|
+| robz_bleed_both_classes        | human.inc {on "bleed_tick"}, major        | a man carries the major and the    |
+|                                | branch                                    | minor tag at once; the tick takes  |
+|                                |                                           | the major amount                   |
+| robz_bleed_count_over_limit    | human.inc {on "bleed_tick"}, major        | the minor count tag                |
+|                                | branch                                    | human_bleed_minor_2 outlived the   |
+|                                |                                           | switch to major                    |
+| robz_bleed_tick_no_class       | human.inc {on "bleed_tick"}, last else    | bleeding runs with no class tag    |
+|                                |                                           | (old save or lost tag); it is      |
+|                                |                                           | ended at once                      |
+| robz_bleed_end_tag_left        | human.inc {on "bleed_end"}, after the     | one of the 5 bleeding tags is      |
+|                                | removal (names the tag)                   | still set after bleed_end          |
+| robz_frag_roll_no_zone         | human.inc {on "frag_roll"}                | the fragment roll found no zone    |
+|                                |                                           | mark; no fragment wound rolled     |
+
 ## Review leftovers, wave 23 (main mod, set/interaction_entity, 2026-12-04)
 
 Owner 2026-12-04: "Fix the proven faults". Leftovers of the review fixes (BALANCE.md 0zzzv, open items N-180).
