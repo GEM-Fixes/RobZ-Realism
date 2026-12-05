@@ -39,9 +39,11 @@
 	{throw_smoke_mass_on_self
 	}
 	; 2026-12-04 owner: "Adjust the auto scripts and add them in to infantry bar"
+	; 2026-12-05 owner: "Auto smoke is meant to auto deploy when hit or shot at."
+	;   auto_throw_smoke_mass is now the auto smoke ON button. auto_throw_smoke_mass_on_self left the bar: it was the
+	;   same drop at the feet as throw_smoke_mass_on_self (its file stays, unused). A soldier has 4 free cells
+	;   (col row 3 0, 3 1, 1 2, 2 2) for the 4 smoke buttons, so none is hidden now.
 	{auto_throw_smoke_mass
-	}
-	{auto_throw_smoke_mass_on_self
 	}
 	{attack_melee
 		{position 0 2}

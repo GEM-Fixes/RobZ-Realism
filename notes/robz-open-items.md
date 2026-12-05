@@ -7755,6 +7755,34 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   weapon state, collect, drop, leave unit lost their fixed cells, so their place
                   moves with what the soldier carries, and they drop off the page when more than
                   about 8 fortification buttons show.
+            N-206 RESULT 00:14 2026-12-05 auto smoke, owner: "Auto smoke is meant to auto deploy when hit or shot at."
+                  DONE [T]: auto_throw_smoke_mass.set is now auto smoke ON: every selected man with a smoke
+                  grenade readies one (take_item, then install deletes it from the hand), tag ladder
+                  robz_auto_smoke, _2, _3 (max 3; a 4th goes off at his feet). human.inc: robz_auto_smoke_hit
+                  called at the end of bullet_hit and of the blast_hit dispatcher; if readied, alive, not
+                  knocked out, not in a vehicle and no robz_auto_smoke_cd (20 s [E]): one grenade off the
+                  ladder, robz_auto_smoke_deploy 0.5 s (spread 0.3) later = the throw_smoke_on_self spawn.
+                  auto_throw_smoke_mass_on_self off the bar (file kept); 4 smoke buttons in 4 free cells.
+                  Button stem auto_throw_smoke_mass (own hint); its picture is missing (stub).
+                  Proven in code [V]: {instant} runs on one unit only (FindOnlyUnit, eActions.cpp:2052);
+                  apply_to_all sends the order to each man (eActions.cpp:2090); no item = take_item fails
+                  (eOrderItem.cpp:129-136); install deletes the hand item (SetMarked, eScene.cpp:628-667);
+                  a button has no ON look (eGC_PanelCommand.cpp:165-171); no script action or condition
+                  reads or takes one inventory item; no near miss event.
+                  OPEN: (1) "shot at" without a hit is not possible from data. (2) No OFF: a readied
+                  grenade cannot go back. (3) picture auto_throw_smoke_mass_00..03.tga.
+                  Game checks: E:/arsenal-tmp/wave23/autosmoke.records.md; alerts: notes/robz-script-alerts.md.
+            N-209 RESULT 00:17 2026-12-05 shared mission script for base maps, owner: "IF the maps are
+                  not patched out, so they are still playable. Then add them to the mod so we can do it".
+                  DONE [T]: of the 136 base game .mi without the line, 133 are patched out by the mod 1.pat (109
+                  battle_zones.mi / combat.mi deleted; 19 captureflag.mi + 5 battle_zones_8x8.mi lose their mode
+                  file captureflag.set / battle_zones_8x8.set, so the lobby skips them, mp_card_map.cpp:263-270).
+                  Playable and covered: the tutorial map/single/06_bonus/00_tutorial/0.mi, copied byte for byte from
+                  map.pak with the 2 lines added; its 2 part files come via 0.mi. Verify: file minus 2 lines =
+                  pak member, braces balance, 1 include, milint 0 findings (INCLUDE_MISSING without the shared file).
+                  OPEN: (1) captureflag.set deleted, so the 17 captureflag.mi of the mod are not in the lobby either
+                  [I code]; owner choice. (2) Game test: start the tutorial with the mod, game.log clean.
+                  Records: E:/arsenal-tmp/wave23/miinclude2.records.md.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

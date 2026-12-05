@@ -47,6 +47,60 @@
 			{gravity 30}
 		}
 	}
+	; 2026-12-05 owner: "Auto smoke is meant to auto deploy when hit or shot at."
+	;   Auto smoke (wave 23 autosmoke). Tags only, no flag names. All of it [T].
+	;   robz_auto_smoke, _2, _3   grenades readied by the auto smoke button (1, 2, 3); a ladder, _2 never without
+	;                             robz_auto_smoke, _3 never without _2
+	;   robz_auto_smoke_cd        set for 20 s after an auto deployment [E]; the named delay robz_auto_smoke_cd_timer
+	;                             removes it
+	;   arm: run by the order of auto_throw_smoke_mass.set after the grenade left the pouch. Hit gate: called at the end
+	;   of bullet_hit and of the blast_hit dispatcher. Deploy: 0.5 s (spread 0.3, the engine random as the other
+	;   delays here) after the hit, the same spawn as throw_smoke_on_self. A man shot at but not hit gets no event:
+	;   the engine sends none to a man for a near miss (eInteractionEvent.h list, limits HUM-09 [V code]).
+	{on "robz_auto_smoke_arm"
+		{if dead {con "ROBZ-ALERT robz_auto_smoke_arm_dead: the auto smoke order readied a grenade on a dead man, in human.inc robz_auto_smoke_arm"}}	; ALERT robz_auto_smoke_arm_dead (notes/robz-script-alerts.md)
+		{if tagged "robz_auto_smoke_3"	; full: no place for a fourth, it goes off at his feet now rather than being lost
+			{damage_report "body" "<c(FFD040)>Auto smoke: 3 ready already, this one used now<c(FFFFFF)>"}
+			{call "throw_smoke_on_self"}
+			else tagged "robz_auto_smoke_2"
+			{tags add "robz_auto_smoke_3"}
+			{damage_report "body" "<c(FFD040)>Auto smoke ON: 3 grenades ready<c(FFFFFF)>"}
+			else tagged "robz_auto_smoke"
+			{tags add "robz_auto_smoke_2"}
+			{damage_report "body" "<c(FFD040)>Auto smoke ON: 2 grenades ready<c(FFFFFF)>"}
+			else
+			{tags add "robz_auto_smoke"}
+			{damage_report "body" "<c(FFD040)>Auto smoke ON: 1 grenade ready<c(FFFFFF)>"}
+		}
+		{if tagged "robz_auto_smoke_3" {if not tagged "robz_auto_smoke_2" {con "ROBZ-ALERT robz_auto_smoke_ladder_gap: robz_auto_smoke_3 is set without robz_auto_smoke_2, in human.inc robz_auto_smoke_arm"}}}	; ALERT robz_auto_smoke_ladder_gap (notes/robz-script-alerts.md)
+	}
+	{on "robz_auto_smoke_hit"
+		{if tagged "robz_auto_smoke"
+			{if not tagged "robz_auto_smoke_cd"
+				{if not dead
+					{if not senseless
+						{if not linked "vehicle"
+							{tags add "robz_auto_smoke_cd"}
+							{delay 20 "robz_auto_smoke_cd_timer"
+								{tags remove "robz_auto_smoke_cd"}
+							}
+							{if tagged "robz_auto_smoke_3" {tags remove "robz_auto_smoke_3"}
+								else tagged "robz_auto_smoke_2" {tags remove "robz_auto_smoke_2"}
+								else {tags remove "robz_auto_smoke"}
+							}
+							{delay_effect 0.5 0.3 "robz_auto_smoke_deploy"}
+						}
+					}
+				}
+			}
+			else tagged "robz_auto_smoke_2"	; ALERT robz_auto_smoke_ladder_gap (notes/robz-script-alerts.md): one test per hit on a man without the base tag
+			{con "ROBZ-ALERT robz_auto_smoke_ladder_gap: robz_auto_smoke_2 is set without robz_auto_smoke, no auto smoke, in human.inc robz_auto_smoke_hit"}
+		}
+	}
+	{on "robz_auto_smoke_deploy"
+		{if not tagged "robz_auto_smoke_cd" {con "ROBZ-ALERT robz_auto_smoke_deploy_no_cooldown: robz_auto_smoke_deploy ran without the cooldown tag (called from somewhere else, or the 20 s ran out first), in human.inc robz_auto_smoke_deploy"}}	; ALERT robz_auto_smoke_deploy_no_cooldown (notes/robz-script-alerts.md)
+		{if not dead {call "throw_smoke_on_self"}}	; a man who died in the half second keeps it: no smoke
+	}
 
 	{on contact
 		{if not impregnable
@@ -192,6 +246,7 @@
 			else
 			{call "process_bullet_hit"}
 		}
+		{call "robz_auto_smoke_hit"}	; 2026-12-05 owner: "Auto smoke is meant to auto deploy when hit or shot at.": after the damage, so a man the bullet killed does not deploy. Was: none
 	}
 	{on blow
 		{if not name "knife"
@@ -875,6 +930,7 @@
 			else min_energy 0.0001	{call "canister_ring"}	; ring codes 0.000105-0.000195 2026-11-29
 			else	{call "blast_hit_main"}	; weaker than any ring code: as before 2026-11-29
 		}
+		{call "robz_auto_smoke_hit"}	; 2026-12-05 owner: "Auto smoke is meant to auto deploy when hit or shot at.": any blast that reaches him (canister rings too), after the damage. Was: none
 	}
 	; canister ring bands (2026-11-29): code E = 0.0001 x (1 + p), p = 0.05-0.95 in steps of 0.05; each threshold sits
 	; halfway between two codes. One roll per layer that holds the man (ringcalc.js).

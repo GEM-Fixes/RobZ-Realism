@@ -1,10 +1,20 @@
+; 2026-12-05 owner: "Auto smoke is meant to auto deploy when hit or shot at."
+;   Auto smoke ON. Was a hand throw at the clicked point, the same as throw_smoke_mass.set.
+;   Every selected soldier with a smoke grenade takes one out of his pouch and readies it (tag robz_auto_smoke,
+;   robz_auto_smoke_2, robz_auto_smoke_3: up to 3 per man, human.inc robz_auto_smoke_arm). The ground click only
+;   confirms the order: the men do not move and do not throw. Hit by a bullet or caught in a blast, a man with a
+;   readied grenade drops it at his feet (human.inc robz_auto_smoke_hit, at most one every 20 s).
+;   Why the grenade leaves the pouch here and not at the hit: an interaction script cannot test or take one item of
+;   the inventory (no such action or condition, eIA_Actor.cpp and eIA_If.cpp lists [V code]); this order can.
+;   Men without a smoke grenade fail at take_item and get nothing (eOrderItem.cpp:129-136 [V code]).
+;   No OFF button: a readied grenade cannot go back to the pouch, so it stays ready until used.
 {action
 	{target ground}
 	{cursor "trench"}
 	{fx "flashblue"}
 	{item "smoke grenade"}
 	{item_in_box}
-	{button "throw_smoke_mass"}
+	{button "auto_throw_smoke_mass"}	; 2026-12-05 owner: "Auto smoke is meant to auto deploy when hit or shot at.": was button throw_smoke_mass (same picture and hint as the hand throw); the picture auto_throw_smoke_mass_00-03.tga is still to be made (stub until then)
 	{apply_to_all}
 	{ShowCount}
 	{instructions
@@ -13,11 +23,10 @@
 		{take_item}
 		{reserve_hands}
 
-		{fsm_request "throw"}
-		{effect "throw_smoke"} ; event of unit doing it
+		{effect "robz_auto_smoke_arm"}	; 2026-12-05 owner: "Auto smoke is meant to auto deploy when hit or shot at.": was fsm_request throw and effect throw_smoke (a throw at the click)
 
 		{unreserve_hands}
-		{install "x" 0 exact_placement}
+		{install "x" 0 exact_placement}	; takes the grenade out of the hand and deletes it (SetMarked, eInterfaceActionInstruction.cpp:573-576, eScene.cpp:628-667 [V code])
 		{fsm_request nocheck "hold-nothing"}
 	}
 }

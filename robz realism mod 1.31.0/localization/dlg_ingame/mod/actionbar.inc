@@ -32,6 +32,12 @@
 {"throw_smoke_mass_on_self"
 {"action" "Every selected soldier with a smoke grenade drops one at their feet"}
 }
+; 2026-12-05 owner: "Auto smoke is meant to auto deploy when hit or shot at.": hint for the auto smoke ON button
+{"auto_throw_smoke_mass" "Squad auto smoke ON"}
+{"auto_throw_smoke_mass"
+{"action" "Every selected soldier with a smoke grenade readies one, up to 3 each. Hit by a bullet or caught in a blast, he drops a readied grenade at his feet, at most one every 20 seconds"}
+{"usage" "Click the button, then any point on the ground: the men stay where they are. Each click readies one more grenade from the pouches. There is no OFF: a readied grenade stays ready until it is used"}
+}
 {"call_84_smoke" "25LB Smoke Barrage"}
 {"call_84_smoke"
 {"action" "Click once in position to call off map battery of 8 25LB guns each firing 3 smoke shells each"}

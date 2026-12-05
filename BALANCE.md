@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzp. Squad auto smoke: a readied grenade goes off when the man is hit (2026-12-05)
 0zzzzo. One shared mission script for all maps and missions (no game value changed) (2026-12-05)
 0zzzzn. Map names: Q colour from the owner list, S mark removed (no game value changed) (2026-12-04)
 0zzzzk. Tow points: dodge, gmc_cckw, universal hitches moved back (base game models copied) (2026-12-04)
@@ -130,6 +131,23 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
 
+## 0zzzzp. Squad auto smoke: a readied grenade goes off when the man is hit
+
+Owner 2026-12-05: "Auto smoke is meant to auto deploy when hit or shot at." Not run in the game [T].
+Scripts: human.inc robz_auto_smoke_arm, robz_auto_smoke_hit, robz_auto_smoke_deploy. [E] = my estimate.
+
+| what                          | before                     | now                                          |
+|-------------------------------|----------------------------|----------------------------------------------|
+| auto smoke button             | throw at the clicked point | readies 1 grenade per man per click          |
+| grenades used                 | 1 per throw                | 1 per click, taken out of the pouch then     |
+| readied grenades per man      | -                          | up to 3 (a 4th goes off at his feet at once) |
+| what sets it off              | -                          | a bullet hit; any blast that reaches him     |
+| shot at, not hit              | -                          | nothing (no script event for a near miss)    |
+| time between two [E]          | -                          | 20 s                                         |
+| delay after the hit [E]       | -                          | 0.5 s, spread 0.3 s                          |
+| never when                    | -                          | dead, knocked out, inside a vehicle          |
+| squad smoke buttons on the bar| 5 (one hidden)             | 4 (all shown)                                |
+
 ## 0zzzzo. One shared mission script for all maps and missions (no game value changed)
 
 Owner 2026-12-04: "Add an include mission script file to all multiplayer maps and missions so that I can add stuff
@@ -141,6 +159,7 @@ to all of them at once". The shared file holds comments only. Not run in the gam
 | mission files reading it      | 0      | 449 (399 multiplayer, 50 skirmish)         |
 
 How to use it: notes/robz-all-maps-include.md.
+Base game tutorial 0.mi copied in and reads it too (2026-12-05); 133 base .mi are patched out (no change).
 
 ## 0zzzzn. Map names: Q colour from the owner list, S mark removed
 

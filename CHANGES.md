@@ -11,6 +11,34 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Shared mission script: the base game tutorial reads it too (2026-12-05, not run in the game)
+
+Owner: "IF the maps are not patched out, so they are still playable. Then add them to the mod so we can do it".
+
+- 136 base game mission files lacked the shared include line. 133 of them are patched out by the mod: 1.pat
+  deletes 109 stock battle_zones.mi and combat.mi, and the mode files captureflag.set and battle_zones_8x8.set
+  (19 captureflag.mi and 5 battle_zones_8x8.mi can not be offered in the lobby). Left as they are.
+- Still playable: the tutorial. New resource/map/single/06_bonus/00_tutorial/0.mi = the base game file byte for
+  byte plus the dated comment and (include "/map/_robz_all_missions.inc"). The rest of the tutorial still
+  comes from the base game.
+- Found on the way: with captureflag.set deleted, the mod own captureflag maps are not in the lobby either.
+  Details: notes/robz-all-maps-include.md.
+
+## Squad auto smoke: a readied grenade goes off when the man is hit (2026-12-05, not run in the game)
+
+Owner: "Auto smoke is meant to auto deploy when hit or shot at."
+
+- The auto smoke button (auto_throw_smoke_mass) no longer throws at the click. Every selected soldier with a smoke
+  grenade takes one out of his pouch and readies it, up to 3 per man; the ground click only confirms the order.
+- A man with a readied grenade who is hit by a bullet or caught in a blast drops it at his feet half a second
+  later, at most one every 20 seconds. Shot at without a hit does not count: scripts get no event for a near miss.
+- The second auto button (auto_throw_smoke_mass_on_self) left the infantry bar: it did the same as squad smoke on
+  own position. The 4 squad smoke buttons now fit the 4 free cells of a soldier.
+- No OFF: a readied grenade cannot go back into the pouch. The button has no ON look; a hit message shows how many
+  are ready. A picture auto_throw_smoke_mass_00..03.tga is still to be made (blank button until then).
+- Files: interface/action/auto_throw_smoke_mass.set, set/panel_control/right_attack.set,
+  set/interaction_entity/human.inc, localization/dlg_ingame/mod/actionbar.inc. Values: BALANCE.md 0zzzzp.
+
 ## Fortification tab and seven new action icons (2026-12-05, not seen in the game)
 
 Owner: "Then generate all the icons"; "Do 1, but heal, inject, mine in that order then the existing actions in

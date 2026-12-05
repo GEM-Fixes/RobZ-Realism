@@ -704,3 +704,19 @@ the row gave the test range band), robz_fire_fill_out_of_band (define no longer 
 robz_mantlet_gun_no_mantlet_tag, robz_module_destroyed_repaired, robz_hew_lodged_no_half,
 robz_shrapnel_carrier_not_deleted, robz_shrapnel_carrier_stopped_before_burst and robz_shrapnel_ring_with_source.
 Every other table row that states a number was compared with its script: no other value differs.
+
+## Auto smoke, wave 23 (main mod, set/interaction_entity/human.inc, 2026-12-05)
+
+Owner 2026-12-05: "Auto smoke is meant to auto deploy when hit or shot at." (BALANCE.md 0zzzzp, open items N-206).
+Nothing has run in the game [T]; none of these should print in a normal match.
+
+| alert                          | where                                     | means                              |
+|--------------------------------|-------------------------------------------|------------------------------------|
+| robz_auto_smoke_arm_dead       | human.inc {on "robz_auto_smoke_arm"},     | the auto smoke order readied a     |
+|                                | first line                                | grenade on a dead man              |
+| robz_auto_smoke_ladder_gap     | human.inc {on "robz_auto_smoke_arm"},     | a readied count tag (_2 or _3) is  |
+|                                | last line; {on "robz_auto_smoke_hit"},    | set without the one below it; at a |
+|                                | else branch (one test per hit)            | hit the man does not deploy        |
+| robz_auto_smoke_deploy_no_     | human.inc {on "robz_auto_smoke_deploy"},  | the deploy ran without the 20 s    |
+| cooldown                       | first line                                | cooldown tag: called from          |
+|                                |                                           | somewhere else                     |
