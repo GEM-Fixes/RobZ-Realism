@@ -135,6 +135,10 @@
 		{tag "field_glass"}
 		{tag "head"}
 		{tag "body"}
+		; 2026-12-04 gearcheck (owner: "the helmets and gears only need to be all setup under a group in the entity manager"): gear items without the body tag (body/garpun, body/jelet_mac_gop_dark) join this group by their item tags
+		{tag "itemin1hand armor"}
+		; 2026-12-04 gearcheck (owner: "the helmets and gears only need to be all setup under a group in the entity manager"): carried packs (set/stuff/packs: ita_pack1, ita_pack2, med_backpack, mg_backpack) join this group by their pattern tags
+		{tag "capacity keepEntity"}
 	}
 
 	{group "shellhole" gameentity

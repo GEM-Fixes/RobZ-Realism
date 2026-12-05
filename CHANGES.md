@@ -11,6 +11,18 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Helmets and gear all in the entity manager group "equip" (wave 23, 2026-12-04, not run in the game)
+
+- Owner: "Make sure 'gear' and 'helmets' are all properly setup and in the entity manager", narrowed to
+  "the helmets and gears only need to be all setup under a group in the entity manager".
+- Entity manager = resource/set/entitymanager.set: a dropped item joins the first stuff group whose tags it has.
+- 222 helmets and caps and 36 of 42 gear items were already in group "equip" (tags head / body).
+- 6 were in no group: body/garpun, body/jelet_mac_gop_dark, packs/ita_pack1, ita_pack2, med_backpack,
+  mg_backpack. Group "equip" got {tag "itemin1hand armor"} and {tag "capacity keepEntity"}: exactly those 6.
+- Left for the owner: 189 helmet/cap/gear entity folders with no set/stuff item (art only); packs now
+  dissolve with the other dropped equipment past 10 on the map.
+- Table notes/robz-gear-and-helmets.md, open items N-195. No balance value changed (no BALANCE.md topic).
+
 ## Paramarines: Boys anti-tank rifle gunner and assistant in every squad card (wave 23, 2026-12-04, not run in the game)
 
 - Owner: "The assitant then becomes the at rifleman. He is added to all squads. Another rifleman becomes an assistant."

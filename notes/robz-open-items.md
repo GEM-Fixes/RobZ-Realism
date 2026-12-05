@@ -7587,6 +7587,19 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   deleting; not packed), name text commented out, filenames.txt line removed.
                   Committed. [T] not run in the game. The packed game copy still has the map
                   until the next pack.
+            N-195 RESULT 23:33 2026-12-04 helmets and gear in the entity manager (job gearcheck), owner:
+                  "Make sure 'gear' and 'helmets' are all properly setup and in the entity manager", narrowed:
+                  "the helmets and gears only need to be all setup under a group in the entity manager".
+                  Read: entity manager = set/entitymanager.set; an item joins the first stuff group whose tags
+                  it holds [V eEntityManager.cpp FindGroup]. Group "equip" (head, body) is the existing one.
+                  FOUND: 222 helmets/caps all in "equip"; 36 of 42 gear in "equip"; 6 in no group (body/garpun,
+                  body/jelet_mac_gop_dark, packs/ita_pack1, ita_pack2, med_backpack, mg_backpack).
+                  DONE: "equip" got {tag "itemin1hand armor"} and {tag "capacity keepEntity"}: catch exactly
+                  those 6 (checked over all stuff files). Now 264 of 264 in "equip". [T] nothing run in game.
+                  OPEN: 189 helmet/cap/gear entity folders under entity/inventory/-equipment have no set/stuff
+                  item (art only, no group possible; list in notes/robz-gear-and-helmets.md); packs now
+                  dissolve with dropped equipment past 10 [I], own group if they should stay longer.
+                  Game test: drop 11+ helmets and a pack, oldest dissolves; game.log clean on load.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on
