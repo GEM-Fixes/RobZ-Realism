@@ -13,13 +13,13 @@
 		{link_sound "exhaust"			"vehicle/engine/pz4_up"	  	}
 		{link_sound "idle"			"vehicle/engine/pz4_idle"	}
 	}
-	("smoke_launcher_ger_turret")
+	;("smoke_launcher_ger_turret")	; 2026-12-05 owner: "do deep research into what vehicles had smoke launchers and their pattern. Use the current games scripts for scale and setup. Then add them. Japan for instance had long range smokes"; then "Adapt a scale for the smoke launchers. Add bones as needed": launcher moved to robz_smoke_launchers.inc (job launchers). Was: ("smoke_launcher_ger_turret")
 	("burn_by_engine" args 0.3)
 }
 {"jagdpanther_vet tank"
 	("pz5g_sound")
 	("burn_by_engine" args 0.3)
-	("smoke_launcher_ger_hull")
+	;("smoke_launcher_ger_hull")	; 2026-12-05 owner: "do deep research into what vehicles had smoke launchers and their pattern. Use the current games scripts for scale and setup. Then add them. Japan for instance had long range smokes"; then "Adapt a scale for the smoke launchers. Add bones as needed": launcher moved to robz_smoke_launchers.inc (job launchers). Was: ("smoke_launcher_ger_hull")
 }
 {"stug3g_vet tank"
 	("pz3_sound")
@@ -27,12 +27,12 @@
 		{ani_play "open" -1.0 resume}
 	}
 	("burn_by_engine" args 0.3)
-	("smoke_launcher_ger_hull")
+	;("smoke_launcher_ger_hull")	; 2026-12-05 owner: "do deep research into what vehicles had smoke launchers and their pattern. Use the current games scripts for scale and setup. Then add them. Japan for instance had long range smokes"; then "Adapt a scale for the smoke launchers. Add bones as needed": launcher moved to robz_smoke_launchers.inc (job launchers). Was: ("smoke_launcher_ger_hull")
 }
 {"jagdpanzer_iv_vet tank"
 	("pz4_sound")
 	("burn_by_engine" args 0.3)
-	("smoke_launcher_ger_hull")
+	;("smoke_launcher_ger_hull")	; 2026-12-05 owner: "do deep research into what vehicles had smoke launchers and their pattern. Use the current games scripts for scale and setup. Then add them. Japan for instance had long range smokes"; then "Adapt a scale for the smoke launchers. Add bones as needed": launcher moved to robz_smoke_launchers.inc (job launchers). Was: ("smoke_launcher_ger_hull")
 }
 ;-----------------------------------------------
 {"pz4g_42 tank"

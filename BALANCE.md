@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzv. Vehicle smoke launchers: launcher scale, historical fit list, patterns (2026-12-05)
 0zzzzu. Auto smoke: 20 mm blast floor for soldiers, vehicle auto smoke (2026-12-05)
 0zzzzt. Tree line: trees picked by the ground under them, copies of the map trees (2026-12-05)
 0zzzzs. Axis minor guns: 41.M speed, gravity refit after the speed fixes (2026-12-05)
@@ -134,6 +135,53 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzv. Vehicle smoke launchers: launcher scale, historical fit list, patterns
+
+Owner 2026-12-05: "do deep research into what vehicles had smoke launchers and their pattern. Use the current games
+scripts for scale and setup. Then add them. Japan for instance had long range smokes"; then "Adapt a scale for the
+smoke launchers. Add bones as needed".
+Not run in the game: every figure below is [T]. Wired in (entity.set include, old calls commented out). Full fit list,
+sources and game checks: notes/robz-smoke-launchers.md. Records: E:/arsenal-tmp/wave23/launchers.records.md.
+
+Launcher scale (game m from the real range; 20 units = 1 m):
+
+    real <= 30 m          game = real                     hand throw, 1 to 1
+    30 < real <= 110 m    game = 30 + (real - 30) / 3      knee 1 at 30 m
+    real > 110 m          game = 56.7 + (real - 110) / 5   knee 2 at 110 m
+    cap                   never above the army light mortar (mod 130 m; Type 89 110 m)
+
+    device                         real m      game m   speed m/s   elevation   launch height
+    rear drop (DE, HU, IT, SU)     0 [H]       0        8           15 back     1.5 m
+    4-inch discharger (GB)         35 [E]      32       17.1        45          2.5 m
+    Nahverteidigungswaffe (DE)     40 [E]      33       17.6        50          2.5 m
+    Nebelwurfgeraet cups (DE)      45 [E]      35       17.9        45          2.5 m
+    cups on side bones (DE)        45 [E]      35       17.7        45.5        3.3 m
+    cups on StuG front (DE)        45 [E]      35       18          45          2.25 m
+    2-inch thrower / M3 (GB, US)   110 [H]     57       23.1        45          2.5 m
+    Type 99 candle (JP)            280 [H]     91       29.5        45          2.5 m
+
+Patterns (shots, reload between shots):
+
+    robz_smoke_ger_rack           5 shots   no reload
+    robz_smoke_hun_rack           5 shots   no reload
+    robz_smoke_ita_box            4 shots   no reload
+    robz_smoke_sov_mdsh           2 shots   no reload
+    robz_smoke_ger_cups           6 shots   no reload
+    robz_smoke_ger_cups_sides     6 shots   no reload
+    robz_smoke_ger_cups_hull      6 shots   no reload
+    robz_smoke_ger_nvw           10 shots   reload 4 s
+    robz_smoke_ger_nvw_hull      10 shots   reload 4 s
+    robz_smoke_gb_4inch           2 shots   no reload
+    robz_smoke_gb_2inch          30 shots   reload 4 s
+    robz_smoke_us_m3             18 shots   reload 3 s
+    robz_smoke_us_m3_105         12 shots   reload 3 s
+    robz_smoke_us_m3_m24         12 shots   reload 3 s
+    robz_smoke_jp_candle          2 shots   no reload
+
+Before: 68 carded vehicles, 4 defines (6 shots 15 m/s about 26 m; 10 shots 20 m/s about 40 m; 12 shots 16 m/s about 27
+m). After: 115 defs fitted by type and date; per army counts in the notes. Gravity, blast scaling and the smoke cloud
+(1 s fuze, 7.5 m then 15 m, 90 s) unchanged.
 
 ## 0zzzzu. Auto smoke: 20 mm blast floor for soldiers, vehicle auto smoke
 

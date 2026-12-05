@@ -11,6 +11,33 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Historical vehicle smoke launchers on a launcher scale (2026-12-05, not run in the game)
+
+Owner 2026-12-05: "do deep research into what vehicles had smoke launchers and their pattern. Use the current games
+scripts for scale and setup. Then add them. Japan for instance had long range smokes"; then "Adapt a scale for the
+smoke launchers. Add bones as needed".
+
+- New resource/set/interaction_entity/robz_smoke_launchers.inc (included by entity.set after vehicle.inc) with 15
+  launcher patterns from the research: German rear rack (5 candles dropped, 1938 to April 1942), German cups (6, Oct
+  1942 to mid 1943, turret, side bones or StuG front), German close defence weapon on the roof (10, reload 4 s, from
+  March 1944), Turan rear bins (5), Italian rear box (4), Soviet MDSh canisters (2, each a trail of 10 clouds over 45
+  s), British 4-inch dischargers (2), British 2-inch bomb thrower (30), US 2-inch mortar M3 (18; 12 on the M4 105 mm
+  and M24), Japanese Type 99 candle mounts (2, long throw).
+- A launcher scale: real ranges up to 30 m stay 1 to 1 (hand throw), longer ones are compressed (to 110 m: 30 + a
+  third of the rest; above: a fifth), never above the light mortar of the army. In game: cups 35 m, close defence
+  weapon 33 m, 4-inch 32 m, 2-inch 57 m, Japanese candle 91 m (real 280 m), rear drops just behind the hull. 30 new fx
+  files robz_smoke_launch_*.def. Smoke cloud, gravity and blast unchanged.
+- 115 vehicles get a launcher by type and date (68 had one): new for early German tanks, Pz III N / L, Panther D,
+  Tiger II Porsche, Luchs, Turan, M15/42 AA, T-34-85, Matilda, Daimler, Valentine, Crusader, Churchill, Cromwell,
+  Comet, Ha-Go and Chi-Ha. Changed type: Tiger I and Pz IV G (cups), Panther, Tiger II, Pz IV J (roof weapon),
+  Shermans (2-inch mortar, 18 rounds). Removed: Zrinyi I/II (gun smoke only), M26 / M26E4 (none).
+- Fixed: Pz III N had a launcher with no bones (nothing fired), Zrinyi the same; Puma, Sherman V Tulip and M4A2(76)W
+  spent two charges a press (doubled blocks); the np_sdkfz234 blocks matched nothing; the empty side launcher said
+  "Smoke launched". The old calls in tank.inc, new/tank_sounds.inc and new/tank_sounds_year.inc are commented out; the
+  4 old defines in vehicle.inc are marked RETIRED.
+- Every new launcher keeps the auto smoke of 0zzzzu (charges, reload, ON/OFF button). Messages show the charge, e.g.
+  "Smoke launched (2 of 6)". Notes: notes/robz-smoke-launchers.md; BALANCE.md 0zzzzv. [T] not run in the game.
+
 ## Tree line trees get the sniper seat and ladder (2026-12-05, not run in the game)
 
 Owner 2026-12-05: "you can add the bones and ladder. Its simple. Just infer from the one the script already uses".

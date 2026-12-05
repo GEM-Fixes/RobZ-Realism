@@ -14,6 +14,7 @@
 	(include "robz_cookoff_gen.inc")	; 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general."; then "Handle propellants as well"; then "Yes, tanks too" (job cookoff build 1 and 2): generated cook-off and propellant rows (build/loadgate/loadgate_gen.js). Was: none
 	(include "robz_cookoff.inc")	; 2026-12-04 same job: the slow cook-off mode and the propellant band, before vehicle.inc which expands its handlers. Was: none
 	(include "vehicle.inc")
+	(include "robz_smoke_launchers.inc")	; 2026-12-05 owner: "do deep research into what vehicles had smoke launchers and their pattern. Use the current games scripts for scale and setup. Then add them. Japan for instance had long range smokes"; then "Adapt a scale for the smoke launchers. Add bones as needed" (job launchers): the launcher patterns and the fit list, after vehicle.inc (expands its robz_asv) and before tank.inc. Was: none
 	(include "car.inc")
 	(include "moto.inc")
 	(include "tank.inc")

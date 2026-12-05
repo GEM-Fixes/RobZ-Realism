@@ -253,6 +253,7 @@
 )
 ; smoke_launcher_3_sides: {on "smoke_launcher" {damage_report} {if}}
 ;   e.g. ("smoke_launcher_3_sides")
+; RETIRED 2026-12-05 owner: "do deep research into what vehicles had smoke launchers and their pattern. Use the current games scripts for scale and setup. Then add them. Japan for instance had long range smokes"; then "Adapt a scale for the smoke launchers. Add bones as needed" (job launchers): no caller left; every vehicle now gets its launcher from robz_smoke_launchers.inc (this define is replaced there by the patterns on the RobZ launcher scale). Kept for other mods that call it
 (define "smoke_launcher_3_sides"
 	{on "smoke_launcher"
 		;{spawn "smoke_launch_right1" "smoke_launcher_right" x}
@@ -325,6 +326,7 @@
 )
 ; smoke_launcher_ger_turret: {on "smoke_launcher" {if}}
 ;   e.g. ("smoke_launcher_ger_turret")
+; RETIRED 2026-12-05 owner: "do deep research into what vehicles had smoke launchers and their pattern. Use the current games scripts for scale and setup. Then add them. Japan for instance had long range smokes"; then "Adapt a scale for the smoke launchers. Add bones as needed" (job launchers): no caller left; every vehicle now gets its launcher from robz_smoke_launchers.inc (this define is replaced there by the patterns on the RobZ launcher scale). Kept for other mods that call it
 (define "smoke_launcher_ger_turret"
 	{on "smoke_launcher"
 		{if tagged "smoke_reloading"
@@ -376,6 +378,7 @@
 )
 ; smoke_launcher_ger_hull: {on "smoke_launcher" {if}}
 ;   e.g. ("smoke_launcher_ger_hull")
+; RETIRED 2026-12-05 owner: "do deep research into what vehicles had smoke launchers and their pattern. Use the current games scripts for scale and setup. Then add them. Japan for instance had long range smokes"; then "Adapt a scale for the smoke launchers. Add bones as needed" (job launchers): no caller left; every vehicle now gets its launcher from robz_smoke_launchers.inc (this define is replaced there by the patterns on the RobZ launcher scale). Kept for other mods that call it
 (define "smoke_launcher_ger_hull"
 	{on "smoke_launcher"
 		{if tagged "smoke_reloading"
@@ -427,6 +430,7 @@
 )
 ; smoke_launcher_usa_turret: {on "smoke_launcher" {if}}
 ;   e.g. ("smoke_launcher_usa_turret")
+; RETIRED 2026-12-05 owner: "do deep research into what vehicles had smoke launchers and their pattern. Use the current games scripts for scale and setup. Then add them. Japan for instance had long range smokes"; then "Adapt a scale for the smoke launchers. Add bones as needed" (job launchers): no caller left; every vehicle now gets its launcher from robz_smoke_launchers.inc (this define is replaced there by the patterns on the RobZ launcher scale). Kept for other mods that call it
 (define "smoke_launcher_usa_turret"
 	{on "smoke_launcher"
 		{if tagged "smoke_reloading"

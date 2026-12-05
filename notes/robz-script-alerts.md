@@ -753,3 +753,78 @@ Nothing has run in the game [T]; none of these should print in a normal match.
 
 Checked and not alerted: a gate that fails at the launch (vehicle dead, crew gone, charges spent in the 0.5 s) is
 normal play, not unexpected; a vehicle without launchers that gets the button shows a message, not an alert.
+
+## Vehicle smoke launchers, job launchers (main mod, set/interaction_entity/robz_smoke_launchers.inc, 2026-12-05)
+
+Owner 2026-12-05: "do deep research into what vehicles had smoke launchers and their pattern. Use the current games
+scripts for scale and setup. Then add them. Japan for instance had long range smokes"; then "Adapt a scale for the
+smoke launchers. Add bones as needed" (BALANCE.md 0zzzzv, open items N-217, notes/robz-smoke-launchers.md).
+Nothing has run in the game [T]; none of these should print in a normal match.
+
+| alert                          | where                                     | means                              |
+|--------------------------------|-------------------------------------------|------------------------------------|
+| robz_ger_rack_foreign_counter  | define robz_smoke_ger_rack,               | tag smoke6_launched is set on      |
+|                                | {on "smoke_launcher"}, first line (one    | this 5-shot launcher: a second     |
+|                                | test per press)                           | launcher define (an old call that  |
+|                                |                                           | phase 2 missed) counts here too    |
+| robz_hun_rack_foreign_counter  | define robz_smoke_hun_rack,               | tag smoke6_launched is set on      |
+|                                | {on "smoke_launcher"}, first line (one    | this 5-shot launcher: a second     |
+|                                | test per press)                           | launcher define (an old call that  |
+|                                |                                           | phase 2 missed) counts here too    |
+| robz_ita_box_foreign_counter   | define robz_smoke_ita_box,                | tag smoke5_launched is set on      |
+|                                | {on "smoke_launcher"}, first line (one    | this 4-shot launcher: a second     |
+|                                | test per press)                           | launcher define (an old call that  |
+|                                |                                           | phase 2 missed) counts here too    |
+| robz_sov_mdsh_foreign_counter  | define robz_smoke_sov_mdsh,               | tag smoke3_launched is set on      |
+|                                | {on "smoke_launcher"}, first line (one    | this 2-shot launcher: a second     |
+|                                | test per press)                           | launcher define (an old call that  |
+|                                |                                           | phase 2 missed) counts here too    |
+| robz_ger_cups_foreign_counter  | define robz_smoke_ger_cups,               | tag smoke7_launched is set on      |
+|                                | {on "smoke_launcher"}, first line (one    | this 6-shot launcher: a second     |
+|                                | test per press)                           | launcher define (an old call that  |
+|                                |                                           | phase 2 missed) counts here too    |
+| robz_ger_cups_sides_foreign_counter | define robz_smoke_ger_cups_sides,         | tag smoke7_launched is set on      |
+|                                | {on "smoke_launcher"}, first line (one    | this 6-shot launcher: a second     |
+|                                | test per press)                           | launcher define (an old call that  |
+|                                |                                           | phase 2 missed) counts here too    |
+| robz_ger_cups_hull_foreign_counter | define robz_smoke_ger_cups_hull,          | tag smoke7_launched is set on      |
+|                                | {on "smoke_launcher"}, first line (one    | this 6-shot launcher: a second     |
+|                                | test per press)                           | launcher define (an old call that  |
+|                                |                                           | phase 2 missed) counts here too    |
+| robz_ger_nvw_foreign_counter   | define robz_smoke_ger_nvw,                | tag smoke11_launched is set on     |
+|                                | {on "smoke_launcher"}, first line (one    | this 10-shot launcher: a second    |
+|                                | test per press)                           | launcher define (an old call that  |
+|                                |                                           | phase 2 missed) counts here too    |
+| robz_ger_nvw_hull_foreign_counter | define robz_smoke_ger_nvw_hull,           | tag smoke11_launched is set on     |
+|                                | {on "smoke_launcher"}, first line (one    | this 10-shot launcher: a second    |
+|                                | test per press)                           | launcher define (an old call that  |
+|                                |                                           | phase 2 missed) counts here too    |
+| robz_gb_4inch_foreign_counter  | define robz_smoke_gb_4inch,               | tag smoke3_launched is set on      |
+|                                | {on "smoke_launcher"}, first line (one    | this 2-shot launcher: a second     |
+|                                | test per press)                           | launcher define (an old call that  |
+|                                |                                           | phase 2 missed) counts here too    |
+| robz_gb_2inch_foreign_counter  | define robz_smoke_gb_2inch,               | tag smoke31_launched is set on     |
+|                                | {on "smoke_launcher"}, first line (one    | this 30-shot launcher: a second    |
+|                                | test per press)                           | launcher define (an old call that  |
+|                                |                                           | phase 2 missed) counts here too    |
+| robz_us_m3_foreign_counter     | define robz_smoke_us_m3,                  | tag smoke19_launched is set on     |
+|                                | {on "smoke_launcher"}, first line (one    | this 18-shot launcher: a second    |
+|                                | test per press)                           | launcher define (an old call that  |
+|                                |                                           | phase 2 missed) counts here too    |
+| robz_us_m3_105_foreign_counter | define robz_smoke_us_m3_105,              | tag smoke13_launched is set on     |
+|                                | {on "smoke_launcher"}, first line (one    | this 12-shot launcher: a second    |
+|                                | test per press)                           | launcher define (an old call that  |
+|                                |                                           | phase 2 missed) counts here too    |
+| robz_us_m3_m24_foreign_counter | define robz_smoke_us_m3_m24,              | tag smoke13_launched is set on     |
+|                                | {on "smoke_launcher"}, first line (one    | this 12-shot launcher: a second    |
+|                                | test per press)                           | launcher define (an old call that  |
+|                                |                                           | phase 2 missed) counts here too    |
+| robz_jp_candle_foreign_counter | define robz_smoke_jp_candle,              | tag smoke3_launched is set on      |
+|                                | {on "smoke_launcher"}, first line (one    | this 2-shot launcher: a second     |
+|                                | test per press)                           | launcher define (an old call that  |
+|                                |                                           | phase 2 missed) counts here too    |
+
+Checked and not alerted: a missing bone (turret, body, smoke_launcher_left / _right) can NOT be detected in
+script: the spawn does nothing or starts at the model origin [I]; the fit list was checked against the models
+instead (E:/arsenal-tmp/wave23/launchers/check_fit1.js). An empty launcher and a press while reloading are normal
+play (messages, not alerts). The MDSh trail stops quietly when the tank is destroyed (normal).

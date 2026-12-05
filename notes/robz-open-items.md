@@ -7873,6 +7873,22 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   OPEN: game check (sniper climbs and sits on each type, tree falls with a man in it); no ladder
                   mesh added (if tree_attach.ply draws one, the copies lack it [I]); palm1_a seat low: 2.0 m
                   (its fronds hang to 2.5 m).
+            N-217 RESULT 01:20 2026-12-05 historical vehicle smoke launchers, owner: "do deep research into what
+                  vehicles had smoke launchers and their pattern. Use the current games scripts for scale and setup.
+                  Then add them. Japan for instance had long range smokes"; then "Adapt a scale for the smoke
+                  launchers. Add bones as needed". DONE and WIRED [T]: launcher scale (real <= 30 m 1 to 1; to 110 m
+                  30 + (r - 30) / 3; above 56.7 + (r - 110) / 5; never above the army light mortar): cups 45 [E] -> 35
+                  m, NVW 40 [E] -> 33, 4-inch 35 [E] -> 32, 2-inch / M3 110 -> 57, Type 99 280 -> 91, rear drops 0.
+                  New robz_smoke_launchers.inc (15 patterns + none, 118 fit blocks, included after vehicle.inc) and 30
+                  fx robz_smoke_launch_*.def; 59 old calls in tank.inc / tank_sounds*.inc commented out (doubled
+                  sdkfz234_ger2, m4a4_tulip, m4a2_76w and dead np_sdkfz234 gone); the 4 old defines RETIRED. 115 defs
+                  fitted (68 had one): German rack / cups / StuG cups / NVW by date, Turan bins, Italian box, T-34-85
+                  MDSh trail, Matilda and Daimler 4-inch, British 2-inch, US M3, Japanese Type 99. Removed: Zrinyi
+                  I/II, M26 / M26E4. No bones needed (turret, body, existing side bones). Notes:
+                  notes/robz-smoke-launchers.md; BALANCE.md 0zzzzv. OPEN: (1) game checks (notes section 6). (2)
+                  Japanese range 280 real and 2 candles a tank [my pick]. (3) rear emitters left out (one button). (4)
+                  Panther A keeps its cup meshes but gets the NVW. (5) ranges assume g 9.81, no drag: measure.
+                  Records: E:/arsenal-tmp/wave23/launchers.records.md.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

@@ -1,0 +1,38 @@
+; robz_smoke_launch_2inch.def - one smoke candle thrown by a vehicle smoke launcher (robz_smoke_launchers (launchers job))
+; 2026-12-05 owner: "do deep research into what vehicles had smoke launchers and their pattern. Use the current games scripts for scale and setup. Then add them. Japan for instance had long range smokes"; then "Adapt a scale for the smoke launchers. Add bones as needed"
+;   Made from smoke_launch_ger_turret.def / smoke_launch_left1.def. New file, used by robz_smoke_launchers.inc. All [T].
+;   Real range 110 m [H] -> game 57 m by the RobZ launcher scale (notes/robz-smoke-launchers.md)
+;   speed 23.1 m/s at 45 deg from 2.5 m up (vacuum, g 9.81 [I]); psi 0 (+ = right [I]); cone 3 deg
+{fx
+	{sound "weapon/shot/reactive/mortar_light/lightmortar1"}
+	{particleview smoke
+		{##+ visualizer
+			{stage
+				{sprite "/texture/fx/flash/halo02"
+					{timer
+						{mode play }
+						{duration -1}
+					}
+					{light 1}
+					{scale 1}
+				}
+			}
+		}
+		{entitygenerator
+			{totalparticles 1}
+			{particlesinblock 1}
+			{emissionarea
+				{radius 1}
+				{alpha1 3 3}
+				{theta -45}
+				{psi 0}
+			}
+			{particleinit
+				{speed 23.1}
+				{lifetime 10}
+			}
+			{entity "smoke_launcher_grenade"}
+		}
+		{offset 0 0 10}
+	}
+}

@@ -1862,7 +1862,7 @@
 	{on fire "gun2"
 		{spawn "startsmoke_cali"}
 	}
-	("smoke_launcher_usa_turret")
+	;("smoke_launcher_usa_turret")	; 2026-12-05 owner: "do deep research into what vehicles had smoke launchers and their pattern. Use the current games scripts for scale and setup. Then add them. Japan for instance had long range smokes"; then "Adapt a scale for the smoke launchers. Add bones as needed": launcher moved to robz_smoke_launchers.inc (job launchers). Was: ("smoke_launcher_usa_turret")
 }
 
 {"bm_8_24"
@@ -2995,7 +2995,7 @@
 		{link_sound "exhaust"			"vehicle/engine/m4a2_up"	}
 		{link_sound "idle"			"vehicle/engine/m26_idle"	}
 	}
-	("smoke_launcher_usa_turret")
+	;("smoke_launcher_usa_turret")	; 2026-12-05 owner: "do deep research into what vehicles had smoke launchers and their pattern. Use the current games scripts for scale and setup. Then add them. Japan for instance had long range smokes"; then "Adapt a scale for the smoke launchers. Add bones as needed": launcher moved to robz_smoke_launchers.inc (job launchers). Was: ("smoke_launcher_usa_turret")
 	("burn_by_engine" args 0.3)
 }
 {"m26e4 tank"
@@ -3007,7 +3007,7 @@
 		{link_sound "exhaust"			"vehicle/engine/m4a2_up"	}
 		{link_sound "idle"			"vehicle/engine/m26_idle"	}
 	}
-	("smoke_launcher_usa_turret")
+	;("smoke_launcher_usa_turret")	; 2026-12-05 owner: "do deep research into what vehicles had smoke launchers and their pattern. Use the current games scripts for scale and setup. Then add them. Japan for instance had long range smokes"; then "Adapt a scale for the smoke launchers. Add bones as needed": launcher moved to robz_smoke_launchers.inc (job launchers). Was: ("smoke_launcher_usa_turret")
 	("burn_by_engine" args 0.3)
 }
 {"isu152 tank"
@@ -3152,7 +3152,7 @@
 {"pz5g tank"
 	("pz5g_sound")
 	("burn_by_engine" args 0.3)
-	("smoke_launcher_ger_turret")
+	;("smoke_launcher_ger_turret")	; 2026-12-05 owner: "do deep research into what vehicles had smoke launchers and their pattern. Use the current games scripts for scale and setup. Then add them. Japan for instance had long range smokes"; then "Adapt a scale for the smoke launchers. Add bones as needed": launcher moved to robz_smoke_launchers.inc (job launchers). Was: ("smoke_launcher_ger_turret")
 }
 {"pz5g_veteran tank"
 	("pz5g_sound")
@@ -3172,7 +3172,7 @@
 	;		{ik_enable "turret" 0}
 	;	}
 	;}
-	("smoke_launcher_ger_turret")
+	;("smoke_launcher_ger_turret")	; 2026-12-05 owner: "do deep research into what vehicles had smoke launchers and their pattern. Use the current games scripts for scale and setup. Then add them. Japan for instance had long range smokes"; then "Adapt a scale for the smoke launchers. Add bones as needed": launcher moved to robz_smoke_launchers.inc (job launchers). Was: ("smoke_launcher_ger_turret")
 }
 
 {"jugdpanther tank"
@@ -3379,32 +3379,32 @@
 )
 {"m4a3_75 tank"
 	("m4_sound")
-	("smoke_launcher_usa_turret")
+	;("smoke_launcher_usa_turret")	; 2026-12-05 owner: "do deep research into what vehicles had smoke launchers and their pattern. Use the current games scripts for scale and setup. Then add them. Japan for instance had long range smokes"; then "Adapt a scale for the smoke launchers. Add bones as needed": launcher moved to robz_smoke_launchers.inc (job launchers). Was: ("smoke_launcher_usa_turret")
 	("burn_by_engine" args 0.3)
 }
 {"m4a4 tank"
 	("m4_sound")
-	("smoke_launcher_usa_turret")
+	;("smoke_launcher_usa_turret")	; 2026-12-05 owner: "do deep research into what vehicles had smoke launchers and their pattern. Use the current games scripts for scale and setup. Then add them. Japan for instance had long range smokes"; then "Adapt a scale for the smoke launchers. Add bones as needed": launcher moved to robz_smoke_launchers.inc (job launchers). Was: ("smoke_launcher_usa_turret")
 	("burn_by_engine" args 0.3)
 }
 {"m4a4_tulip tank"
 	("m4_sound")
-	("smoke_launcher_usa_turret")
+	;("smoke_launcher_usa_turret")	; 2026-12-05 owner: "do deep research into what vehicles had smoke launchers and their pattern. Use the current games scripts for scale and setup. Then add them. Japan for instance had long range smokes"; then "Adapt a scale for the smoke launchers. Add bones as needed": launcher moved to robz_smoke_launchers.inc (job launchers). Was: ("smoke_launcher_usa_turret")
 	("burn_by_engine" args 0.3)
 }
 {"m4a3_105 tank"
 	("m4_sound")
-	("smoke_launcher_usa_turret")
+	;("smoke_launcher_usa_turret")	; 2026-12-05 owner: "do deep research into what vehicles had smoke launchers and their pattern. Use the current games scripts for scale and setup. Then add them. Japan for instance had long range smokes"; then "Adapt a scale for the smoke launchers. Add bones as needed": launcher moved to robz_smoke_launchers.inc (job launchers). Was: ("smoke_launcher_usa_turret")
 	("burn_by_engine" args 0.3)
 }
 {"m4a3e8 tank"
 	("m4_sound")
-	("smoke_launcher_usa_turret")
+	;("smoke_launcher_usa_turret")	; 2026-12-05 owner: "do deep research into what vehicles had smoke launchers and their pattern. Use the current games scripts for scale and setup. Then add them. Japan for instance had long range smokes"; then "Adapt a scale for the smoke launchers. Add bones as needed": launcher moved to robz_smoke_launchers.inc (job launchers). Was: ("smoke_launcher_usa_turret")
 	("burn_by_engine" args 0.3)
 }
 {"m4a3e8_fury tank"
 	("m4_sound")
-	("smoke_launcher_usa_turret")
+	;("smoke_launcher_usa_turret")	; 2026-12-05 owner: "do deep research into what vehicles had smoke launchers and their pattern. Use the current games scripts for scale and setup. Then add them. Japan for instance had long range smokes"; then "Adapt a scale for the smoke launchers. Add bones as needed": launcher moved to robz_smoke_launchers.inc (job launchers). Was: ("smoke_launcher_usa_turret")
 	("burn_by_engine" args 0.3)
 }
 {"m4a3c tank"
@@ -3440,7 +3440,7 @@
 		{link_sound "rotate_turret" 	    "vehicle/turret/sherman"	}
 		{link_sound "idle"				"vehicle/engine/m4a2_idle"}
 	}
-	("smoke_launcher_usa_turret")
+	;("smoke_launcher_usa_turret")	; 2026-12-05 owner: "do deep research into what vehicles had smoke launchers and their pattern. Use the current games scripts for scale and setup. Then add them. Japan for instance had long range smokes"; then "Adapt a scale for the smoke launchers. Add bones as needed": launcher moved to robz_smoke_launchers.inc (job launchers). Was: ("smoke_launcher_usa_turret")
 	("burn_by_engine" args 0.3)
 }
 {"m4a3e2_jumbo tank"
@@ -3452,7 +3452,7 @@
 		{link_sound "rotate_turret" 	    "vehicle/turret/sherman"	}
 		{link_sound "idle"				"vehicle/engine/m4a2_idle"}
 	}
-	("smoke_launcher_usa_turret")
+	;("smoke_launcher_usa_turret")	; 2026-12-05 owner: "do deep research into what vehicles had smoke launchers and their pattern. Use the current games scripts for scale and setup. Then add them. Japan for instance had long range smokes"; then "Adapt a scale for the smoke launchers. Add bones as needed": launcher moved to robz_smoke_launchers.inc (job launchers). Was: ("smoke_launcher_usa_turret")
 	("burn_by_engine" args 0.3)
 }
 {"m4a3e2_jumbo_76 tank"
@@ -3464,7 +3464,7 @@
 		{link_sound "rotate_turret" 	    "vehicle/turret/sherman"	}
 		{link_sound "idle"				"vehicle/engine/m4a2_idle"}
 	}
-	("smoke_launcher_usa_turret")
+	;("smoke_launcher_usa_turret")	; 2026-12-05 owner: "do deep research into what vehicles had smoke launchers and their pattern. Use the current games scripts for scale and setup. Then add them. Japan for instance had long range smokes"; then "Adapt a scale for the smoke launchers. Add bones as needed": launcher moved to robz_smoke_launchers.inc (job launchers). Was: ("smoke_launcher_usa_turret")
 	("burn_by_engine" args 0.3)
 }
 {"lvt4 tank"
@@ -3502,12 +3502,12 @@
 {"jagdpanther tank"
 	("pz5g_sound")
 	("burn_by_engine" args 0.3)
-	("smoke_launcher_ger_hull")
+	;("smoke_launcher_ger_hull")	; 2026-12-05 owner: "do deep research into what vehicles had smoke launchers and their pattern. Use the current games scripts for scale and setup. Then add them. Japan for instance had long range smokes"; then "Adapt a scale for the smoke launchers. Add bones as needed": launcher moved to robz_smoke_launchers.inc (job launchers). Was: ("smoke_launcher_ger_hull")
 }
 {"jagdpanther_ss tank"
 	("pz5g_sound")
 	("burn_by_engine" args 0.3)
-	("smoke_launcher_ger_hull")
+	;("smoke_launcher_ger_hull")	; 2026-12-05 owner: "do deep research into what vehicles had smoke launchers and their pattern. Use the current games scripts for scale and setup. Then add them. Japan for instance had long range smokes"; then "Adapt a scale for the smoke launchers. Add bones as needed": launcher moved to robz_smoke_launchers.inc (job launchers). Was: ("smoke_launcher_ger_hull")
 }
 ; pz6_sound: {on "add_movement_sound" {link_sound}}
 ;   e.g. ("pz6_sound")
@@ -3534,7 +3534,7 @@
 		{ani_play "open2"}
 	}
 	("burn_by_engine" args 0.3)
-	("smoke_launcher_ger_turret")
+	;("smoke_launcher_ger_turret")	; 2026-12-05 owner: "do deep research into what vehicles had smoke launchers and their pattern. Use the current games scripts for scale and setup. Then add them. Japan for instance had long range smokes"; then "Adapt a scale for the smoke launchers. Add bones as needed": launcher moved to robz_smoke_launchers.inc (job launchers). Was: ("smoke_launcher_ger_turret")
 }
 {"pz6bh_ss tank"
 	{on "add_movement_sound" overload
@@ -3549,7 +3549,7 @@
 		{ani_play "open2"}
 	}
 	("burn_by_engine" args 0.3)
-	("smoke_launcher_ger_turret")
+	;("smoke_launcher_ger_turret")	; 2026-12-05 owner: "do deep research into what vehicles had smoke launchers and their pattern. Use the current games scripts for scale and setup. Then add them. Japan for instance had long range smokes"; then "Adapt a scale for the smoke launchers. Add bones as needed": launcher moved to robz_smoke_launchers.inc (job launchers). Was: ("smoke_launcher_ger_turret")
 }
 {"pz6e tank"
 	("pz6_sound")
@@ -3568,7 +3568,7 @@
 	;	else
 	;		{damage_report "body" "<c(FF1F00)>under 100 detected<c(FFFFFF)>"}
 	;	}
-	("smoke_launcher_ger_turret")
+	;("smoke_launcher_ger_turret")	; 2026-12-05 owner: "do deep research into what vehicles had smoke launchers and their pattern. Use the current games scripts for scale and setup. Then add them. Japan for instance had long range smokes"; then "Adapt a scale for the smoke launchers. Add bones as needed": launcher moved to robz_smoke_launchers.inc (job launchers). Was: ("smoke_launcher_ger_turret")
 }
 {"veteran_tiger tank"
 	("pz6_sound")
@@ -3577,7 +3577,7 @@
 		{ani_play "open2"}
 	}
 	("burn_by_engine" args 0.3)
-	("smoke_launcher_ger_turret")
+	;("smoke_launcher_ger_turret")	; 2026-12-05 owner: "do deep research into what vehicles had smoke launchers and their pattern. Use the current games scripts for scale and setup. Then add them. Japan for instance had long range smokes"; then "Adapt a scale for the smoke launchers. Add bones as needed": launcher moved to robz_smoke_launchers.inc (job launchers). Was: ("smoke_launcher_ger_turret")
 }
 {"pz6e_ace tank"
 	("pz6_sound")
@@ -3586,7 +3586,7 @@
 		{ani_play "open2"}
 	}
 	("burn_by_engine" args 0.3)
-	("smoke_launcher_ger_turret")
+	;("smoke_launcher_ger_turret")	; 2026-12-05 owner: "do deep research into what vehicles had smoke launchers and their pattern. Use the current games scripts for scale and setup. Then add them. Japan for instance had long range smokes"; then "Adapt a scale for the smoke launchers. Add bones as needed": launcher moved to robz_smoke_launchers.inc (job launchers). Was: ("smoke_launcher_ger_turret")
 }
 {"elefant tank"
 	{on "add_movement_sound" overload
@@ -3607,7 +3607,7 @@
 		{link_sound "idle"			"vehicle/engine/pz6bh_idle"}
 	}
 	("burn_by_engine" args 0.3)
-	("smoke_launcher_ger_hull")
+	;("smoke_launcher_ger_hull")	; 2026-12-05 owner: "do deep research into what vehicles had smoke launchers and their pattern. Use the current games scripts for scale and setup. Then add them. Japan for instance had long range smokes"; then "Adapt a scale for the smoke launchers. Add bones as needed": launcher moved to robz_smoke_launchers.inc (job launchers). Was: ("smoke_launcher_ger_hull")
 }
 {"hetzer tank"
 	{on "add_movement_sound" overload
@@ -3704,12 +3704,12 @@
 {"pz3n tank"
 	("pz3_sound")
 	("burn_by_engine" args 0.3)
-	("smoke_launcher_3_sides")
+	;("smoke_launcher_3_sides")	; 2026-12-05 owner: "do deep research into what vehicles had smoke launchers and their pattern. Use the current games scripts for scale and setup. Then add them. Japan for instance had long range smokes"; then "Adapt a scale for the smoke launchers. Add bones as needed": launcher moved to robz_smoke_launchers.inc (job launchers). Was: ("smoke_launcher_3_sides")
 }
 {"pz3n_42 tank"
 	("pz3_sound")
 	("burn_by_engine" args 0.3)
-	("smoke_launcher_3_sides")
+	;("smoke_launcher_3_sides")	; 2026-12-05 owner: "do deep research into what vehicles had smoke launchers and their pattern. Use the current games scripts for scale and setup. Then add them. Japan for instance had long range smokes"; then "Adapt a scale for the smoke launchers. Add bones as needed": launcher moved to robz_smoke_launchers.inc (job launchers). Was: ("smoke_launcher_3_sides")
 }
 {"stug3g tank"
 	("pz3_sound")
@@ -3717,7 +3717,7 @@
 		{ani_play "open" -1.0 resume}
 	}
 	("burn_by_engine" args 0.3)
-	("smoke_launcher_ger_hull")
+	;("smoke_launcher_ger_hull")	; 2026-12-05 owner: "do deep research into what vehicles had smoke launchers and their pattern. Use the current games scripts for scale and setup. Then add them. Japan for instance had long range smokes"; then "Adapt a scale for the smoke launchers. Add bones as needed": launcher moved to robz_smoke_launchers.inc (job launchers). Was: ("smoke_launcher_ger_hull")
 }
 {"sig33b tank"
 	("pz3_sound")
@@ -3725,7 +3725,7 @@
 }
 {"stuh42 tank"
 	("pz3_sound")
-	("smoke_launcher_ger_hull")
+	;("smoke_launcher_ger_hull")	; 2026-12-05 owner: "do deep research into what vehicles had smoke launchers and their pattern. Use the current games scripts for scale and setup. Then add them. Japan for instance had long range smokes"; then "Adapt a scale for the smoke launchers. Add bones as needed": launcher moved to robz_smoke_launchers.inc (job launchers). Was: ("smoke_launcher_ger_hull")
 	{on "gunner_hatch_open" overload
 		{ani_play "open2"}
 	}
@@ -3793,17 +3793,17 @@
 {"jagdpanzer_iv tank"
 	("pz4_sound")
 	("burn_by_engine" args 0.3)
-	("smoke_launcher_ger_hull")
+	;("smoke_launcher_ger_hull")	; 2026-12-05 owner: "do deep research into what vehicles had smoke launchers and their pattern. Use the current games scripts for scale and setup. Then add them. Japan for instance had long range smokes"; then "Adapt a scale for the smoke launchers. Add bones as needed": launcher moved to robz_smoke_launchers.inc (job launchers). Was: ("smoke_launcher_ger_hull")
 }
 {"jagdpanzer_iv_ss tank"
 	("pz4_sound")
 	("burn_by_engine" args 0.3)
-	("smoke_launcher_ger_hull")
+	;("smoke_launcher_ger_hull")	; 2026-12-05 owner: "do deep research into what vehicles had smoke launchers and their pattern. Use the current games scripts for scale and setup. Then add them. Japan for instance had long range smokes"; then "Adapt a scale for the smoke launchers. Add bones as needed": launcher moved to robz_smoke_launchers.inc (job launchers). Was: ("smoke_launcher_ger_hull")
 }
 {"jagdpanzer_iv_l48_ss tank"
 	("pz4_sound")
 	("burn_by_engine" args 0.3)
-	("smoke_launcher_ger_hull")
+	;("smoke_launcher_ger_hull")	; 2026-12-05 owner: "do deep research into what vehicles had smoke launchers and their pattern. Use the current games scripts for scale and setup. Then add them. Japan for instance had long range smokes"; then "Adapt a scale for the smoke launchers. Add bones as needed": launcher moved to robz_smoke_launchers.inc (job launchers). Was: ("smoke_launcher_ger_hull")
 }
 {"pz4g_ss tank"
 	("pz4_sound")
@@ -3812,7 +3812,7 @@
 {"jagdpanzer_iv_l48 tank"
 	("pz4_sound")
 	("burn_by_engine" args 0.3)
-	("smoke_launcher_ger_hull")
+	;("smoke_launcher_ger_hull")	; 2026-12-05 owner: "do deep research into what vehicles had smoke launchers and their pattern. Use the current games scripts for scale and setup. Then add them. Japan for instance had long range smokes"; then "Adapt a scale for the smoke launchers. Add bones as needed": launcher moved to robz_smoke_launchers.inc (job launchers). Was: ("smoke_launcher_ger_hull")
 }
 {"welberwind tank"
 	("pz4_sound")
@@ -3888,12 +3888,12 @@
 )
 {"sdkfz234 tank"
 	("sdkfz234_sound")
-	("smoke_launcher_3_sides")
+	;("smoke_launcher_3_sides")	; 2026-12-05 owner: "do deep research into what vehicles had smoke launchers and their pattern. Use the current games scripts for scale and setup. Then add them. Japan for instance had long range smokes"; then "Adapt a scale for the smoke launchers. Add bones as needed": launcher moved to robz_smoke_launchers.inc (job launchers). Was: ("smoke_launcher_3_sides")
 	("burn_by_engine" args 0.3)
 }
 {"np_sdkfz234 tank"
 	("sdkfz234_sound")
-	("smoke_launcher_3_sides")
+	;("smoke_launcher_3_sides")	; 2026-12-05 owner: "do deep research into what vehicles had smoke launchers and their pattern. Use the current games scripts for scale and setup. Then add them. Japan for instance had long range smokes"; then "Adapt a scale for the smoke launchers. Add bones as needed": launcher moved to robz_smoke_launchers.inc (job launchers). Was: ("smoke_launcher_3_sides")
 	("burn_by_engine" args 0.3)
 }
 {"np_sdkfz234_1 tank"
@@ -4197,7 +4197,7 @@
 		{link_sound "exhaust"			"vehicle/engine/m4a2_up"	}
 		{link_sound "idle"			"vehicle/engine/chaffee_idle"	}
 	}
-	("smoke_launcher_usa_turret")
+	;("smoke_launcher_usa_turret")	; 2026-12-05 owner: "do deep research into what vehicles had smoke launchers and their pattern. Use the current games scripts for scale and setup. Then add them. Japan for instance had long range smokes"; then "Adapt a scale for the smoke launchers. Add bones as needed": launcher moved to robz_smoke_launchers.inc (job launchers). Was: ("smoke_launcher_usa_turret")
 	("burn_by_engine" args 0.3)
 }
 {"m5a1 tank"
@@ -4231,12 +4231,12 @@
 {"m4a2_76w tank"
 	("m4_turret_sound")
 	("burn_by_engine" args 0.3)
-	("smoke_launcher_usa_turret")
+	;("smoke_launcher_usa_turret")	; 2026-12-05 owner: "do deep research into what vehicles had smoke launchers and their pattern. Use the current games scripts for scale and setup. Then add them. Japan for instance had long range smokes"; then "Adapt a scale for the smoke launchers. Add bones as needed": launcher moved to robz_smoke_launchers.inc (job launchers). Was: ("smoke_launcher_usa_turret")
 }
 {"sturmtiger tank"
 	("pz6_sound")
 	("burn_by_engine" args 0.3)
-	("smoke_launcher_ger_hull")
+	;("smoke_launcher_ger_hull")	; 2026-12-05 owner: "do deep research into what vehicles had smoke launchers and their pattern. Use the current games scripts for scale and setup. Then add them. Japan for instance had long range smokes"; then "Adapt a scale for the smoke launchers. Add bones as needed": launcher moved to robz_smoke_launchers.inc (job launchers). Was: ("smoke_launcher_ger_hull")
 	{on "_explosion"
 		; 2026-12-04 owner: "Launch a couple of negatively biased fable agents to see if there are any errors in our systems from a high level." (review fixes A7):
 		;   a def with generated load tags (nx_gen) gets only its load blast (vehicle.inc _explosion, robz_loadgate.inc),
@@ -4673,7 +4673,7 @@
 		{link_sound "idle"				"vehicle/engine/m4a2_idle"}
 	}
 	("burn_by_engine" args 0.3)
-	("smoke_launcher_usa_turret")
+	;("smoke_launcher_usa_turret")	; 2026-12-05 owner: "do deep research into what vehicles had smoke launchers and their pattern. Use the current games scripts for scale and setup. Then add them. Japan for instance had long range smokes"; then "Adapt a scale for the smoke launchers. Add bones as needed": launcher moved to robz_smoke_launchers.inc (job launchers). Was: ("smoke_launcher_usa_turret")
 }
 
 
@@ -5103,25 +5103,25 @@
 {"turan3 tank"
 	("pz4_sound")
 	("burn_by_engine" args 0.3)
-	("smoke_launcher_ger_turret")
+	;("smoke_launcher_ger_turret")	; 2026-12-05 owner: "do deep research into what vehicles had smoke launchers and their pattern. Use the current games scripts for scale and setup. Then add them. Japan for instance had long range smokes"; then "Adapt a scale for the smoke launchers. Add bones as needed": launcher moved to robz_smoke_launchers.inc (job launchers). Was: ("smoke_launcher_ger_turret")
 }
 
 {"turan3_vet tank"
 	("pz4_sound")
 	("burn_by_engine" args 0.3)
-	("smoke_launcher_ger_turret")
+	;("smoke_launcher_ger_turret")	; 2026-12-05 owner: "do deep research into what vehicles had smoke launchers and their pattern. Use the current games scripts for scale and setup. Then add them. Japan for instance had long range smokes"; then "Adapt a scale for the smoke launchers. Add bones as needed": launcher moved to robz_smoke_launchers.inc (job launchers). Was: ("smoke_launcher_ger_turret")
 }
 
 {"turan2 tank"
 	("pz4_sound")
 	("burn_by_engine" args 0.3)
-	("smoke_launcher_ger_turret")
+	;("smoke_launcher_ger_turret")	; 2026-12-05 owner: "do deep research into what vehicles had smoke launchers and their pattern. Use the current games scripts for scale and setup. Then add them. Japan for instance had long range smokes"; then "Adapt a scale for the smoke launchers. Add bones as needed": launcher moved to robz_smoke_launchers.inc (job launchers). Was: ("smoke_launcher_ger_turret")
 }
 
 {"turan1 tank"
 	("pz4_sound")
 	("burn_by_engine" args 0.3)
-	("smoke_launcher_ger_turret")
+	;("smoke_launcher_ger_turret")	; 2026-12-05 owner: "do deep research into what vehicles had smoke launchers and their pattern. Use the current games scripts for scale and setup. Then add them. Japan for instance had long range smokes"; then "Adapt a scale for the smoke launchers. Add bones as needed": launcher moved to robz_smoke_launchers.inc (job launchers). Was: ("smoke_launcher_ger_turret")
 }
 
 {"toldi2 tank"
@@ -5149,7 +5149,7 @@
 
 {"zrinyi1 tank"
 	("pz4_sound")
-	("smoke_launcher_ger_turret")
+	;("smoke_launcher_ger_turret")	; 2026-12-05 owner: "do deep research into what vehicles had smoke launchers and their pattern. Use the current games scripts for scale and setup. Then add them. Japan for instance had long range smokes"; then "Adapt a scale for the smoke launchers. Add bones as needed": launcher moved to robz_smoke_launchers.inc (job launchers). Was: ("smoke_launcher_ger_turret")
 
 	("burn_by_engine" args 0.3)
 }
@@ -5157,7 +5157,7 @@
 
 {"zrinyi2 tank"
 	("pz4_sound")
-	("smoke_launcher_ger_turret")
+	;("smoke_launcher_ger_turret")	; 2026-12-05 owner: "do deep research into what vehicles had smoke launchers and their pattern. Use the current games scripts for scale and setup. Then add them. Japan for instance had long range smokes"; then "Adapt a scale for the smoke launchers. Add bones as needed": launcher moved to robz_smoke_launchers.inc (job launchers). Was: ("smoke_launcher_ger_turret")
 
 	("burn_by_engine" args 0.3)
 
