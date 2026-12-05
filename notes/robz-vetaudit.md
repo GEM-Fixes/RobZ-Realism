@@ -461,3 +461,52 @@ Edited in place (single user each, checked over mod + game files incl. defs, .se
 - Nothing from the deviation list is left. Not run in game [T]: new vision terms, new loco macros and the new stuff files load only if the engine reads them as the tools do; check game.log for `pattern not found` / unknown actor after loading elite_resita, pak38_elite, type4_75mm_elite, pak43_vet, pdr25_vet.
 - CORRECTED 2026-11-19: turan2_vet Normal/Slow was put back to 10/16 afterwards (it was not a bonus). Earlier text: [I] turan2_vet chassis speeds Normal/Slow went from 10/16 to the base 28/28 under the owner's "set back to base" for top-speed keys; that makes its ordered moves much faster than before (the vet values were below base, likely copied from t34_3_fin). Revert those two lines if only bonuses were meant.
 - [I] recoveryTime scaled together with rechargeTime in the artillery files listed above (mod's own pattern); the rule names only reload.
+
+## Gun bonuses for veteran and elite guns (2026-12-05, job vetbonus, not run in game [T])
+
+Owner 2026-12-05: "veteran and elite artillery get zeroing bonuses and veteran and elite cannons get stealth
+bonuses. Make sure those are all applied"
+
+Standards (from the units that already had them; vet and elite the same for zeroing, as in those units):
+
+Vet list = {ZeroingAccuracy 1 1 0.9 0.85 0.75 0.7 0.65 0.65 0.65 0.6}.
+
+| bonus   | tier  | value                                     | where it lives                            |
+|---------|-------|-------------------------------------------|-------------------------------------------|
+| zeroing | vet   | vet list                                  | gun/.presets:1425 macro zeroing_us_vet    |
+| zeroing | elite | same list                                 | reactive/t4_20cm_elite.weapon:26          |
+| stealth | vet   | vision_cannon_<size>_vet, visibility x0.90 | set/vision/settings.set, vision_presets   |
+| stealth | elite | vision_cannon_<size>_elite, x0.80          | same (medium and high only)               |
+
+Base zeroing: zeroing_6 / _4 / _3 reach x0.6 after 30 / 20 / 15 shots; the vet list after 10. Base mortars: none.
+
+Line drawn: artillery = howitzers, gun-howitzers, mortars, rocket launchers, SP howitzers (m12gmc_vet already had
+it). Cannons = towed direct-fire guns; stealth is towed only (vehicles have no vet vision terms). Dual-role guns:
+cannons for stealth, and their indirect "_2" mode gets the zeroing bonus. Guard = vet tier (vet crews, weapons
+and vision in the mod data).
+
+| unit              | weapon or prop                 | before           | after           | status |
+|-------------------|--------------------------------|------------------|-----------------|--------|
+| longtom_155mm_vet | gun/155mm_longtom_vet          | zeroing_us_vet   | -               | had it |
+| m115_vet          | gun/203mm_m115_vet             | zeroing_us_vet   | -               | had it |
+| m114_vet          | gun/155mm_m114_vet             | zeroing_us_vet   | -               | had it |
+| m2a1l_vet         | gun/105mm_m2a1_vet             | zeroing_us_vet   | -               | had it |
+| type4_200mm_elite | reactive/t4_20cm_elite.weapon  | vet list         | -               | had it |
+| m12gmc_vet        | gun/155mm_m12_vet              | zeroing_us_vet   | -               | had it |
+| pdr25_vet         | gun/88mm_oqfmk2_vet            | zeroing_6        | zeroing_us_vet  | fixed  |
+| m149_vet          | gun/149mm_obice_vet            | zeroing_3        | zeroing_us_vet  | fixed  |
+| pm_38_vet         | reactive/pm38_vet.weapon       | none             | vet list        | fixed  |
+| sgrw_42_vet       | reactive/12cm_sgrw42_vet.weapon| none             | vet list        | fixed  |
+| sgrw_34_vet       | reactive/8cm_sgrw34_vet.weapon | none             | vet list        | fixed  |
+| bm_37_guard       | reactive/bm37_vet.weapon       | none             | vet list        | fixed  |
+| flak36a_vet       | gun/88mm_flak36_2_vet          | zeroing_6        | zeroing_us_vet  | fixed  |
+| zis3_guard        | gun/76mm_zis3_2_vet            | zeroing_6        | zeroing_us_vet  | fixed  |
+| su76_guard        | gun/76mm_zis3_2_vet (same)     | zeroing_6        | zeroing_us_vet  | fixed  |
+| elite_resita      | gun/75mm_dt_2_elite            | zeroing_6        | zeroing_us_vet  | fixed  |
+| isu152_guard      | gun/152mm_ml20a_2_vet          | zeroing_3        | zeroing_us_vet  | fixed  |
+
+Stealth had it (vision prop): flak36a_vet, pak43_vet, bs3_guard, m42_guard, np_52k_43_guard, zis2_guard,
+zis3_guard (_vet); pak38_elite, elite_resita, type4_75mm_elite (_elite).
+Zeroing 17 units: 6 had it, 11 fixed (10 files). Stealth 10 units: all had it. Range, speed and gravity unchanged.
+Not touched: 75mm_41m_vet (Turan II tank gun, no bonus due); SpreadPower 0.9 and PrepareTime 2.5 of the US vet
+howitzer macros (not zeroing). Open: N-228. Records: E:/arsenal-tmp/wave23/vetbonus.records.md.
