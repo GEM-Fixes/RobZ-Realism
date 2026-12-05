@@ -11,6 +11,19 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Self-propelled artillery price rise corrected: SU and ISU out, US veteran cards in (2026-12-05, not run in game)
+
+Owner 2026-12-05: "SU and ISU series were not to be included in those changes. This is specifically about units
+that were in the artillery tab and had range past 250" and "it also includes US veterans"
+- SU-122 (1942, 1943, 1944-45), SU-152, ISU-152 and the Guards SU-122 / ISU-152 cards back to their old cost and
+  CP: they are not in the Artillery tab. The ISU-122 hero card CP is back to 20 with the ISU-152.
+- The 30 other raised cards are in the Artillery tab with range past 250 and stay raised (Bishop 410, M7 380,
+  M12 650, T19 380, Wespe 350, Grille 280, Hummel 440, Ho-Ni II 360, Ho-Ro 290).
+- US hero cards x 1.25 in hero points: two M7 hero 13 -> 16 (1942) and 14 -> 18 (1943-45), veteran M12 hero
+  12 -> 15. Their CP already rose with the M7 and M12.
+- Notes: BALANCE.md 0zzzzzi, notes/robz-price-rule.md, notes/robz-price-model-current.md, N-237; records
+  E:/arsenal-tmp/wave23/spartcost.records.md.
+
 ## Self-propelled artillery and US 81 mm heavy HE dearer, WP back to the special crate (2026-12-05, not run in game)
 
 Owner 2026-12-05: "Increase self propelled artillery guns mp and CP cost by 25 percent.", "Increase us 81mm heavy

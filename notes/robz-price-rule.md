@@ -110,13 +110,20 @@ would do nothing. The rule, repeatable for any new card of the class:
     new cost(N)   = round(old cost x 1.25)     nearest whole, half up (850 -> 1062.5 -> 1063)
     new points(N) = round(old points x 1.25)   the card CP; 10 -> 13, 15 -> 19, 20 -> 25, 25 -> 31
 
-- The class: a self-propelled vehicle card tagged artillery whose main gun has an indirect (barrage) mode, a
-  "<gun>_2" weapon place in the vehicle def (Bishop: a single gun with the abm_howitzer ability) [V data].
-  Rocket launchers on vehicles, mortar carriers (Karl, Ha-To), towed guns and direct-fire assault guns are out.
+- The class (corrected 2026-12-05): a self-propelled vehicle card in the Artillery tab of the buy panel (button
+  v22) whose weapon range is past 250, the largest range of its fire modes including the "<gun>_2" indirect
+  weapon [V data]. Owner: "SU and ISU series were not to be included in those changes. This is specifically
+  about units that were in the artillery tab and had range past 250". The SU-122, SU-152 and ISU-152 cards
+  (rus, rus_guard, button v2) went back to their old cost and CP the same day.
+- Owner, same day: "it also includes US veterans": the US veteran / hero cards of the class vehicles get x 1.25
+  on their cost (hero points, nearest whole) and on CP.
+- Rocket launchers, mortar carriers and other cards in the tab with range past 250 were not raised (owner
+  question in N-237).
 - Card CP = the sum of its content (mp_unit.cpp 215-247 [V code]): a unit_tank card adds its own points() and
   its crew (tankman cp 0). A *_info_sided / *_sided card (ger_ss wespe_ss, hummel_ss, rus_guard su122_guard)
   has no points of its own: it takes the CP of the base card of the same vehicle, so only its cost was changed.
   The veteran M12 hero card takes its CP from vehicles_x.set {"m12gmc_vet" ... cp(20)}: now cp(25).
-- score() (kill score) was left as it was. Hero point costs (cost(13.0) etc.) are not MP and were not changed.
+- score() (kill score) was left as it was. Hero point costs x 1.25 after the US veterans answer: two M7 hero
+  13 -> 16 (1942) and 14 -> 18 (1943-45), veteran M12 hero 12 -> 15.
 - Each changed card line carries `; 2026-12-05 owner: "..." - ... was cost(N) points(N)`.
 - Full card table: robz-price-model-current.md section "Self-propelled artillery x 1.25".

@@ -155,8 +155,11 @@ Owner 2026-12-05: "Increase self propelled artillery guns mp and CP cost by 25 p
 ammo resupply cost by 25 percent." and "White and yellow phosphorus go back to special ammo". Not run in the game
 [T]. Full notes: notes/robz-price-rule.md, notes/robz-price-model-current.md, notes/robz-resupply.md.
 
-Self-propelled artillery = vehicle card tagged artillery whose gun has an indirect (barrage) mode. Card cost and
-points (CP) x 1.25, nearest whole; the SS and Guards info cards take their CP from the base card.
+Self-propelled artillery = vehicle card in the Artillery tab with weapon range past 250 (largest fire mode, the
+indirect _2 weapon included). Card cost and points (CP) x 1.25, nearest whole; the SS info cards take their CP
+from the base card. Corrected the same day, owner: "SU and ISU series were not to be included in those changes.
+This is specifically about units that were in the artillery tab and had range past 250" and "it also includes
+US veterans": SU-122, SU-152, ISU-152 back to old values; US hero cards x 1.25 in hero points.
 
 | vehicle (army)                | MP old -> new (by year file)                  | CP old -> new            |
 |-------------------------------|-----------------------------------------------|--------------------------|
@@ -167,17 +170,16 @@ points (CP) x 1.25, nearest whole; the SS and Guards info cards take their CP fr
 | Hummel (ger, ger_ss)          | 1150 -> 1438, 1280 -> 1600                    | 20 -> 25                 |
 | Ho-Ni II (jap)                | 780 -> 975                                    | 20 -> 25                 |
 | Ho-Ro (jap)                   | 960 -> 1200                                   | 25 -> 31                 |
-| SU-122 (rus)                  | 700 -> 875, 600 -> 750, 550 -> 688            | 15 -> 19, 10 -> 13       |
-| SU-122 (rus_guard)            | 650 -> 813                                    | from SU-122              |
-| SU-152 (rus)                  | 900 -> 1125, 750 -> 938                       | 15 -> 19                 |
-| ISU-152 (rus, rus_guard)      | 1000 -> 1250, 900 -> 1125; guard 1000 -> 1250 | 20 -> 25; guard 25 -> 31 |
+| SU-122, SU-152, ISU-152       | raised, then taken back: old values           | old values               |
 | T19 HMC (usa)                 | 720 -> 900                                    | 15 -> 19, 20 -> 25       |
 | M7 Priest (usa)               | 765 -> 956, 920 -> 1150                       | 15 -> 19, 20 -> 25       |
 | M12 GMC (usa)                 | 1125 -> 1406, 1350 -> 1688                    | 20 -> 25, 25 -> 31       |
-| M12 veteran hero (usa)        | hero points unchanged                         | 20 -> 25                 |
+| M12 veteran hero (usa)        | hero points 12 -> 15                          | 20 -> 25                 |
+| Two M7 hero (usa)             | hero points 13 -> 16, 14 -> 18                | 30 -> 38, 40 -> 50       |
 
 Left out: rocket launchers on vehicles (Panzerwerfer sdkfz4, Calliope m4a3c, Wurfrahmen, Katyusha trucks),
 mortar carriers (Karl, Ha-To), Sturmtiger, StuIG 33B, StuH 42, KV-2, M8 HMC, M4 105, SU-76 (direct-fire cards).
+Rocket and mortar vehicles in the Artillery tab with range past 250 stay as they were: owner question in N-237.
 
 US 81 mm heavy HE (mortar81 us fg heavy): value 2 -> 3 per round in truck_ammo_us_art and box_ammo_us_art (2.5 is
 not allowed; value is a whole number). WP: topic 0zzzzzg corrected, 18 special rows live again at full value,

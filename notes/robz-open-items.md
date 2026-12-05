@@ -8265,6 +8265,19 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   from the zone limit; WP only at box_ammo_us_special (6 per round). (7) game.log clean.
                   Notes: robz-price-rule.md, robz-price-model-current.md, robz-resupply.md, BALANCE.md 0zzzzzi
                   and 0zzzzzg. Records: E:/arsenal-tmp/wave23/spartcost.records.md.
+            N-237 CORRECTED 03:48 2026-12-05 owner: "SU and ISU series were not to be included in those
+                  changes. This is specifically about units that were in the artillery tab and had range past
+                  250" and "it also includes US veterans". DONE [T]: SU-122, SU-152, ISU-152 and the Guards
+                  copies (9 card lines, rus and rus_guard, button v2) back to old cost and CP with a new dated
+                  comment; isu_122_hero CP back to 20. Class now: Artillery tab (button v22) and range past 250
+                  (largest fire mode, _2 included); the 30 other raised cards pass. US hero cards x 1.25 in hero
+                  points: two M7 hero 13 -> 16 (1942), 14 -> 18 (1943-45), veteran M12 hero 12 -> 15 (answers
+                  OPEN (2)). No other army has a veteran card of a raised vehicle. OPEN: (8) OWNER: in the
+                  Artillery tab with range past 250 but not raised: Katyusha bm13 330, bm8-48 295, bm_8_24 295,
+                  np_bm31 280, 3 inch gun carrier 260, Ha-To 265, Isuzu mortar truck 275, Karl 260, Calliope
+                  280, M4 81 mm halftrack 265, Sd.Kfz 250/7 255, Panzerwerfer 310, zgkw303f 300; raise them? my
+                  pick no (rockets and mortars, the owner said artillery guns). (9) game: Soviet 1943 SU-122
+                  600 MP 10 CP again; US 1943 two M7 hero card 18 hero points, M12 veteran hero 15.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

@@ -358,15 +358,15 @@ cards, changed on the card lines (rule: robz-price-rule.md). All [T], not run in
 | ger_ss/vehicles_45.set       | hummel_ss    | 1150 -> 1438  | from hummel   |
 | jap/vehicles_all.set         | ho-ni2       | 780 -> 975    | 20 -> 25      |
 | jap/vehicles_all.set         | ho-ro        | 960 -> 1200   | 25 -> 31      |
-| rus/vehicles_42.set          | su122        | 700 -> 875    | 15 -> 19      |
-| rus/vehicles_43.set          | su122        | 600 -> 750    | 10 -> 13      |
-| rus/vehicles_43.set          | su152        | 900 -> 1125   | 15 -> 19      |
-| rus/vehicles_43.set          | isu152       | 1000 -> 1250  | 20 -> 25      |
-| rus/vehicles_44-45.set       | su122        | 550 -> 688    | 10 -> 13      |
-| rus/vehicles_44-45.set       | su152        | 750 -> 938    | 15 -> 19      |
-| rus/vehicles_44-45.set       | isu152       | 900 -> 1125   | 20 -> 25      |
-| rus_guard/vehicles_43-45.set | su122_guard  | 650 -> 813    | from su122    |
-| rus_guard/vehicles_43-45.set | isu152_guard | 1000 -> 1250  | 25 -> 31      |
+| rus/vehicles_42.set          | su122        | 700 back      | 15 back       |
+| rus/vehicles_43.set          | su122        | 600 back      | 10 back       |
+| rus/vehicles_43.set          | su152        | 900 back      | 15 back       |
+| rus/vehicles_43.set          | isu152       | 1000 back     | 20 back       |
+| rus/vehicles_44-45.set       | su122        | 550 back      | 10 back       |
+| rus/vehicles_44-45.set       | su152        | 750 back      | 15 back       |
+| rus/vehicles_44-45.set       | isu152       | 900 back      | 20 back       |
+| rus_guard/vehicles_43-45.set | su122_guard  | 650 back      | from su122    |
+| rus_guard/vehicles_43-45.set | isu152_guard | 1000 back     | 25 back       |
 | usa/vehicles_42.set          | np_t19       | 720 -> 900    | 15 -> 19      |
 | usa/vehicles_42.set          | m7           | 765 -> 956    | 15 -> 19      |
 | usa/vehicles_42.set          | m12gmc       | 1125 -> 1406  | 20 -> 25      |
@@ -377,4 +377,23 @@ cards, changed on the card lines (rule: robz-price-rule.md). All [T], not run in
 
 Rounding of CP: 15 -> 19 is +26.7 %, 10 -> 13 is +30 %, 25 -> 31 is +24 %, 20 -> 25 exact.
 Side effects through content CP: two_m7_priest_artillery_tanks_hero (2 x m7) 30 -> 38 (1942), 40 -> 50 (43-45);
-isu_122_hero in rus/vehicles_43.set and rus_guard/vehicles_43.set uses the isu152 entity: 20 -> 25 [I].
+isu_122_hero in rus/vehicles_43.set and rus_guard/vehicles_43.set uses the isu152 entity: 20 -> 25 [I], back to
+20 with the correction below.
+
+Correction 2026-12-05, owner: "SU and ISU series were not to be included in those changes. This is specifically
+about units that were in the artillery tab and had range past 250". Class now: card in the Artillery tab (button
+v22) and weapon range past 250 (largest fire mode, the _2 indirect weapon included). The rows marked "back" above
+(SU-122, SU-152, ISU-152, button v2) carry their old cost and CP again. Ranges of the cards kept [V data]: Bishop
+410, M7 and T19 380, M12 650, Wespe 350, Grille and Sd.Kfz 138/1 280, Hummel 440, Ho-Ni II 360, Ho-Ro 290.
+
+Owner, same day: "it also includes US veterans". US hero cards, cost in hero points x 1.25, nearest whole; their CP
+comes from the base card (content) and rose with it:
+
+| file                   | card                               | hero points | CP old -> new          |
+|------------------------|------------------------------------|-------------|------------------------|
+| usa/vehicles_42.set    | two_m7_priest_artillery_tanks_hero | 13 -> 16    | 30 -> 38 (2 x m7)      |
+| usa/vehicles_43-45.set | two_m7_priest_artillery_tanks_hero | 14 -> 18    | 40 -> 50 (2 x m7)      |
+| usa/vehicles_43-45.set | one_veteran_155mm_gmc_m12_hero     | 12 -> 15    | 20 -> 25 (m12gmc_vet)  |
+
+No other US veteran card of these vehicles. Other armies: no veteran or hero card of a raised vehicle (the
+veteran cards found are tanks, tank destroyers and towed guns), nothing raised.
