@@ -164,17 +164,18 @@
 	{Chassis
 		("tank_trace" fx("tracks_sm2") step(0.15) len(0.2))
 		{Locomotion ("locomotion")
-			{MaxSpeed 64}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 64 km/h [H]; was {maxspeed   38}
+			{MaxSpeed 42.67}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 42.67 km/h = 2/3 x real 64 km/h [H]; was {MaxSpeed 64} (set 2026-12-04 from {maxspeed   38})
 			{maxSpeedAtMaxTurn 6}
-			{StartTime  20}
+			{StartTime 33.6}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 21.7 hp/t (165 hp [H], 7.6 t [H]): pull in top gear = 0.75 x P / (m x 0.81 x V real 64 km/h, middle of the top gear) = 0.84 m/s2, less rolling 0.05 x g [E]; StartTime = game top / (pull - rolling); was {StartTime  20}
 			{TurnTime   14}
 			{TurnStart  1.1}
 			{TurnRadius 7}
 			{TurnStop   0.6}
 			{BrakeTime  1.5}
-			{StopTime   3}
-			{Gears 0.1 0.2 0.3 1}
-			{RearGears  0.25}
+			{StopTime 24.2}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.05 x g [E] = 0.49 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime   3}
+			{Gears 0.12 0.22 0.38 0.62 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Meadows 5F1R Tetrarch (meadows_tetrarch), 5 forward [E]: real 7.7 14.1 24.3 39.7 64 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears 0.1 0.2 0.3 1}
+			{RearGears 0.12}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of meadows_tetrarch, 1 gear [E]: real 7.7 km/h as share of the top forward speed; was {RearGears  0.25}
+			{MaxSlope 30}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 30 deg [H1] (57.7 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
 		}
 		{FuelBag
 			{volume 205 }
@@ -182,7 +183,7 @@
 			{remain 205 }
 			{fuel "fuel"}
 		}
-		{speed {Normal 64} {Fast 64}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 38} {Slow 38}}
+		{speed {Normal 42.67} {Fast 42.67}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 64 km/h); was {speed {Normal 64} {Fast 64}} (set 2026-12-04 from {speed {Normal 38} {Slow 38}})
 	}
 
 	{Extension "mk7.mdl"}

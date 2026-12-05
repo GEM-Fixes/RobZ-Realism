@@ -101,8 +101,11 @@
 
 	{Chassis
 		{Locomotion ("locomotion")
-			{MaxSpeed 40}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 40 km/h [H]; was {MaxSpeed 26}
+			{MaxSpeed 26.67}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 26.67 km/h = 2/3 x real 40 km/h [H]; was {MaxSpeed 40} (set 2026-12-04 from {MaxSpeed 26})
 			{maxSpeedAtMaxTurn 12}
+					{Gears 0.132 0.228 0.444 0.799 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Opel Blitz 3.6 5F1R (opel_blitz), 5 forward [E]: real 11.2 19.4 37.7 67.9 85 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was 0.1 0.5 0.8 1 from resource/properties/armoredcar.ext:150 (via resource/entity/-vehicle/btr/sdkfz4/sdkfz4.def:103)
+				{RearGears 0.133}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of opel_blitz, 1 gear [E]: real 11.3 km/h as share of the top forward speed; was 0.35 from resource/properties/armoredcar.ext:151 (via resource/entity/-vehicle/btr/sdkfz4/sdkfz4.def:103)
+			{MaxSlope 24}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 24 deg [E] (44.5 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
 		}
 		{FuelBag
 			{volume 120}
@@ -110,7 +113,7 @@
 			{remain 120}
 			{fuel "fuel"}
 		}
-		{speed {Normal 40} {Fast 40}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 26} {Slow 26}}
+		{speed {Normal 26.67} {Fast 26.67}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 40 km/h); was {speed {Normal 40} {Fast 40}} (set 2026-12-04 from {speed {Normal 26} {Slow 26}})
 		; left track must be first
 		("tank_trace" fx("tracks_mid") step(0.52) len(0.7) boneleft("FXtraceL2") boneright("FXtraceR2"))
 		("car_trace" fx("tracewheel02") step(0.09) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))

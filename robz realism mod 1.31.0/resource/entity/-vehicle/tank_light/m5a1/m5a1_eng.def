@@ -204,17 +204,18 @@
 	{Chassis
 		("tank_trace" fx("tracks_sm2") step(0.15) len(0.45))
 		{Locomotion ("locomotion")
-			{MaxSpeed 58}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 58 km/h [H1]; was {maxspeed   35}
+			{MaxSpeed 38.67}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 38.67 km/h = 2/3 x real 58 km/h [H1]; was {MaxSpeed 58} (set 2026-12-04 from {maxspeed   35})
 			{maxSpeedAtMaxTurn 6}
-			{StartTime  25}
+			{StartTime 48.4}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 14.5 hp/t (220 hp [H], 15.2 t [H]): pull in top gear = 0.75 x P / (m x 0.85 x V real 58 km/h, middle of the top gear) = 0.59 m/s2, less rolling 0.038 x g [E]; StartTime = game top / (pull - rolling); was {StartTime  25}
 			{TurnTime   14}
 			{TurnStart  1.1}
 			{TurnRadius 7}
 			{TurnStop   0.6}
 			{BrakeTime  1.5}
-			{StopTime   2}
-			{Gears  0.1 0.2 0.3 1}
-			{RearGears  0.25}
+			{StopTime 28.8}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.038 x g [E] (class figure 0.05 lowered to 75 percent of the power at the real top speed) = 0.37 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime   2}
+			{Gears 0.131 0.262 0.381 0.69 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of twin Hydra-Matic 4F1R + transfer M5/M5A1 (hydramatic_m5), 5 forward [H1]: real 7.6 15.2 22.1 40 58 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears  0.1 0.2 0.3 1}
+			{RearGears 0.233}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of hydramatic_m5, 1 gear [H1]: real 13.5 km/h as share of the top forward speed; was {RearGears  0.25}
+			{MaxSlope 31}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 31 deg [H1] (60.1 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
 		}
 		{FuelBag
 			{volume 340}
@@ -222,7 +223,7 @@
 			{remain 340}
 			{fuel "fuel"}
 		}
-		{speed {Normal 58} {Fast 58}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 35} {Slow 35}}
+		{speed {Normal 38.67} {Fast 38.67}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 58 km/h); was {speed {Normal 58} {Fast 58}} (set 2026-12-04 from {speed {Normal 35} {Slow 35}})
 	}
 
 	{Extension "m5a1.mdl"}

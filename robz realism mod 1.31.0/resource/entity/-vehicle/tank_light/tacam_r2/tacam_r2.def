@@ -151,17 +151,18 @@
 	{Chassis
 		("tank_trace" fx("tracks_sm") step(0.32) len(1.0))
 		{Locomotion ("locomotion")
-			{MaxSpeed 30}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 30 km/h [H1]; was {maxspeed   24}
+			{MaxSpeed 20}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 20 km/h = 2/3 x real 30 km/h [H1]; was {MaxSpeed 30} (set 2026-12-04 from {maxspeed   24})
 			{maxSpeedAtMaxTurn 13}
-			{StartTime 30}
+			{StartTime 16.2}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 10.4 hp/t (125 hp [H], 12 t [H]): pull in top gear = 0.75 x P / (m x 0.84 x V real 30 km/h, middle of the top gear) = 0.83 m/s2, less rolling 0.05 x g [E]; StartTime = game top / (pull - rolling); was {StartTime 30}
 			{TurnTime 18}
 			{TurnRadius 7}
 			{BrakeTime  2}
-			{StopTime   3}
-			{Gears 0.05 0.1 0.25 0.37 0.7 1}	; 2026-12-04 speed hand edit (owner: "139.1 full speed"): top gear 1 added so the top speed 30 km/h is reached (the engine caps at MaxSpeed x top gear); was {Gears 0.05 0.1 0.25 0.37 0.7}
-			{RearGears 0.1}
+			{StopTime 11.3}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.05 x g [E] = 0.49 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime   3}
+			{Gears 0.1 0.171 0.279 0.679 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Skoda LT vz.35 pneumatic-servo 6F6R (vz35_6x6), 6 forward [E]: real 3.4 5.8 9.5 15.3 23.1 34 km/h, share of top; 6 gears, engine takes 5: 1st, top and 3 spread between; game per gear = share x MaxSpeed (2/3 x real); was {Gears 0.05 0.1 0.25 0.37 0.7 1} ; 2026-12-04 speed hand edit (owner: "139.1 full speed"): top gear 1 added so the top speed 30 km/h is reached (the engine caps at MaxSpeed x top gear); was {Gears 0.05 0.1 0.25 0.37 0.7}
+			{RearGears 0.1 0.171 0.279 0.679 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of vz35_6x6, 6 gears [E]: real 3.4 5.8 9.5 15.3 23.1 34 km/h as share of the top forward speed; engine takes 5; was {RearGears 0.1}
+			{MaxSlope 29}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 29 deg [E] (55.4 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
 		}
-		{speed {Normal 30} {Fast 30}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed
+		{speed {Normal 20} {Fast 20}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 30 km/h); was {speed {Normal 30} {Fast 30}}
 		{FuelBag
 			{volume 153 }
 			{rate	13.3 }

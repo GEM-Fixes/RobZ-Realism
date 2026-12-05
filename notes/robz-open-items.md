@@ -7412,6 +7412,46 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   Open [T]: do 20 rounds plus kit fit each inventory (SAS assistant also has 56 Bren rounds);
                   ptr round weight and stamina; price comment rows of the two cards not re-run (cost fixed).
                   Game tests: buy each card, check both names in the unit panel and 20 rounds in the inventories.
+            N-181 RESULT 2026-12-04 speeds at 2/3, gears and slopes, owner: "Move vehicle speeds to 2/3 of
+                  real, except goliath can be 1:1 of real. Add their historical gear ratios and slope modifiers
+                  and limits as well". Records E:/arsenal-tmp/wave23/speed23/; CHANGES, BALANCE 0zzzw, notes/
+                  robz-gearboxes-and-slopes.md. [T] nothing run in the game.
+                  DONE: MaxSpeed = real x 2/3 on 471 defs (Goliath 1:1), modes Normal = Fast = Max, Slow 0.45;
+                  robz_crash.inc bands x 2/3; Gears, RearGears, MaxSlope, StartTime, StopTime on 450 defs (85
+                  gearbox families, 70 of them [E]); sub-mod copies regenerated, loadgate check ok.
+                  ENGINE (eChassisVehicle.cpp): max 5 gears; a gear is a share of MaxSpeed, not torque; one
+                  StopTime for rolling and coasting; pull zero at MaxSlope; no converter, no stepless drive.
+                  OPEN: 90 defs short of MaxSlope by power (Turan / Zrinyi 22-26 of 45, Panhard Rom 24 of 45,
+                  M24 18 of 31, M19 19 of 31, Goliath 19 of 30, Wanze 5.8 of 24 one gear); 21 defs without a
+                  power figure kept StartTime / StopTime (isuzu tx40 family, fiat626, universal carrier, ab41
+                  ...); Opel Blitz StartTime at the 120 s clamp; pather profiles (off-road, slope rows) not
+                  written, proposal in the notes file; scripts with km/h figures left as they are (car.inc
+                  debris and tyre shred, explosive, railway, cannon, human); multi-token include args
+                  gears(0.4 0.68 1) assumed to pass as text [I] (bikes, Churchill).
+                  Owner to say: research again the families short on climb; whether Slow should stay 0.45.
+                  Game tests: Tiger and T-34 up a 20 deg hill (hold speed against the table); Opel Blitz
+                  start (slow); bike reverse; Goliath speed; crash damage at the new bands; game.log clean.
+            N-186 RESULT 2026-12-04 minor bleeding class, owner: "All damage over 10 should cause a new minor
+                  bleeding class at 1/4 damage rate. Minor bleeding can worsen to major bleeding if the tag is
+                  prompted multiple times. Both end the same way. They cannot stack. The blast zones
+                  fragmentation percent chance should also chance bleeding based on the established realistic
+                  amounts of receiving some shrapnel". Records E:/arsenal-tmp/wave23/minorbleed/; CHANGES,
+                  BALANCE 0zzzza (0za updated), alerts. [T] nothing run in the game.
+                  READING (main session): major as before; minor 2.5 HP / 5 s; minor on every hit over 10 that
+                  does not start major; 3rd minor start -> major [E, tune in bleed_minor_again]; one timer;
+                  both end in bleed_end; blast roll by zone, major per blast hit not above the old 10 %.
+                  DONE: human.inc only. Minor from body rows, foot rows, wire 20, parts 40-120, hangfire 50,
+                  blows over 10 (min_energy 10 = blow damage). Blast: near 0.45, mid 0.37, far 0.30, major
+                  share 0.22 (bell law of robz-blast-curve-proposal.md 7.2 averaged per zone, 18 rounds).
+                  ialint 26 = 26 findings, braces balanced, 5 alerts.
+                  OPEN [I]: fragment wounds taken as over 10 damage; pierce damage on hands and lower feet
+                  (foot2) cannot be read, no minor there; friendly fire off or cover chance can cancel damage
+                  while minor still starts (as major did); debris rows deal damage twice (old macro quirk);
+                  minor at full health may sit above the 95 % Heal gate; lock merges hits within 0.05 s;
+                  old saves with the loop tag and no class end at the next tick (alert prints once).
+                  Sub-mod robz blast test range has a stale human.inc: would need the same change, not done.
+                  Owner to say: worsening count 3; major share 0.22; one shared zone table for all rounds.
+                  Game tests: test sheet section 1 rows 13-20; game.log clean.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

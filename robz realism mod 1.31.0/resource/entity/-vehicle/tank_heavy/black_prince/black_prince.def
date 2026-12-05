@@ -113,17 +113,18 @@
 	{Chassis
 		("tank_trace" fx("tracks_mid") step(0.52) len(0.2))
 		{Locomotion ("locomotion")
-			{MaxSpeed 17.7}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 17.7 km/h [H]; was {MaxSpeed   13}
+			{MaxSpeed 11.8}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 11.8 km/h = 2/3 x real 17.7 km/h [H]; was {MaxSpeed 17.7} (set 2026-12-04 from {MaxSpeed   13})
 			{maxSpeedAtMaxTurn 9.5}
-			{StartTime  13}
+			{StartTime 6.5}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 6.9 hp/t (350 hp [H], 50.8 t [H]): pull in top gear = 0.75 x P / (m x 0.79 x V real 17.7 km/h, middle of the top gear) = 0.99 m/s2, less rolling 0.05 x g [E]; StartTime = game top / (pull - rolling); was {StartTime  13}
 			{TurnStart  1.8}			
 			{TurnTime   11}
 			{TurnRadius 9} 
     		{TurnStop   0.8}
 			{BrakeTime  1}
-			{StopTime   2}
-			{Gears 0.2 0.4 1}
-			{RearGears  0.45}		
+			{StopTime 6.7}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.05 x g [E] = 0.49 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime   2}
+			{Gears 0.141 0.321 0.578 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Merritt-Brown H4 4F 1R, regenerative steer (mb_h4_churchill), 4 forward [E]: real 3.5 8 14.4 24.9 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears 0.2 0.4 1}
+			{RearGears 0.12}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of mb_h4_churchill, 1 gear [E]: real 3 km/h as share of the top forward speed; was {RearGears  0.45}
+			{MaxSlope 30}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 30 deg [E], fully tracked class figure (60 percent), no figure for this vehicle; the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
 		}
 		{FuelBag
 			{volume 680 }	
@@ -131,7 +132,7 @@
 			{remain 680 }
 			{fuel "fuel"}
 		}
-		{speed {Normal 17.7} {Fast 17.7}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 10} {Slow 16}}
+		{speed {Normal 11.8} {Fast 11.8}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 17.7 km/h); was {speed {Normal 17.7} {Fast 17.7}} (set 2026-12-04 from {speed {Normal 10} {Slow 16}})
 	}
 
 	{tag "robz_nxt_47 robz_nxr_15 robz_ckv robz_pm_black_prince robz_prk_180 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet76_eng_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 12.96 kg (count 189.85, other 21), explodes over 2 kg = count 50.3 (bucket 47), 14.65 counts per kg (bucket 15); was the gate heavy_tank over 54; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 196.8 kg, events s8 d1 + small arms, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit

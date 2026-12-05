@@ -57,9 +57,13 @@
 		("tank_trace" fx("tracks_sm") step(0.3) len(1))
 		{Locomotion ("locomotion")
 			{MaxSpeed 11.5}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 11.5 km/h [H]; was {maxspeed 18}
-			{StartTime 3}
+			{StartTime 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 29.1 hp/t (12.5 hp [H1], 0.43 t [H1]): pull in top gear = 0.75 x P / (m x 0.85 x V real 11.5 km/h, middle of the top gear) = 5.99 m/s2, less rolling 0.05 x g [E]; StartTime = game top / (pull - rolling) (held at 1 s [E]); was {StartTime 3}
 			{TurnStart 0.8}
 			{TurnTime 3}
+						{Gears 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Goliath Sd.Kfz. 303 Zuendapp SZ 7 unknown (goliath303), 1 forward [E]: real 11.5 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real, Goliath 1:1); was 0.2 0.3 0.5 0.7 1 from resource/properties/tank_unarmed.ext:538 (via resource/entity/-vehicle/tank_light/sdkfz303/sdkfz303.def:58)
+					{RearGears 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of goliath303, 1 gear [E]: real 11.5 km/h as share of the top forward speed; was 0.2 0.5 from resource/properties/tank_unarmed.ext:539 (via resource/entity/-vehicle/tank_light/sdkfz303/sdkfz303.def:58)
+				{StopTime 6.5}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.05 x g [E] = 0.49 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was 1 from resource/properties/tank_unarmed.ext:535 (via resource/entity/-vehicle/tank_light/sdkfz303/sdkfz303.def:58)
+			{MaxSlope 30}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 30 deg [E], fully tracked class figure (60 percent), no figure for this vehicle; the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
 		}
 		{FuelBag
 			{volume 12}	; liters
@@ -67,7 +71,7 @@
 			{remain 12}
 			{fuel "fuel"}
 		}
-		{speed {Normal 11.5} {Fast 11.5}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 18} {Slow 18}}
+		{speed {Normal 11.5} {Fast 11.5}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed; was {speed {Normal 11.5} {Fast 11.5}} (set 2026-12-04 from {speed {Normal 18} {Slow 18}})
 	}
 	{Extension "sdkfz303.mdl"}
 	{tag "sdkfz303"}

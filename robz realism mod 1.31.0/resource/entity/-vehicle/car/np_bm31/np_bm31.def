@@ -59,10 +59,15 @@
 	{mass 8000}
 	{Chassis
 		{Locomotion ("locomotion")
-			{MaxSpeed 65}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 65 km/h [H1]; was {maxspeed 34}
+			{MaxSpeed 43.33}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 43.33 km/h = 2/3 x real 65 km/h [H1]; was {MaxSpeed 65} (set 2026-12-04 from {maxspeed 34})
 			{maxSpeedAtMaxTurn 12}
+							{Gears 0.051 0.132 0.228 0.444 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Warner T93 5F1R overdrive 5th + two-speed transfer (warner_t93), 6 forward [E]: real 3.7 9.5 16.4 32 57.5 72 km/h, share of top; 6 gears, engine takes 5: 1st, top and 3 spread between; game per gear = share x MaxSpeed (2/3 x real); was 0.1 0.5 0.8 1 from resource/properties/car.ext:112 (via resource/entity/-vehicle/car/np_bm31/np_bm31.def:61)
+						{RearGears 0.133}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of warner_t93, 1 gear [E]: real 9.6 km/h as share of the top forward speed; was 0.35 from resource/properties/car.ext:113 (via resource/entity/-vehicle/car/np_bm31/np_bm31.def:61)
+					{StartTime 20.4}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 19.2 hp/t (86 hp [H1], 4.48 t [H]): pull in top gear = 0.85 x P / (m x 0.72 x V real 65 km/h, middle of the top gear) = 0.93 m/s2, less rolling 0.035 x g [E]; StartTime = game top / (pull - rolling); was 15 from resource/properties/car.ext:107 (via resource/entity/-vehicle/car/np_bm31/np_bm31.def:61)
+				{StopTime 30}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.035 x g [E] = 0.34 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it, capped at 30 s [E]: it is also the coasting slow-down, so the low gears pull a little more than real; was 4 from resource/properties/car.ext:110 (via resource/entity/-vehicle/car/np_bm31/np_bm31.def:61)
+			{MaxSlope 25}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 25 deg [E], all-wheel drive class figure (about 47 percent), no figure for this vehicle; the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
 		}
-		{speed {Normal 65} {Fast 65}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed
+		{speed {Normal 43.33} {Fast 43.33}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 65 km/h); was {speed {Normal 65} {Fast 65}}
 		{FuelBag
 			{volume 80 }
 			{rate	9 }

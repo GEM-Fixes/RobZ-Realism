@@ -57,10 +57,15 @@
 	}
 	{Chassis
 		{Locomotion ("locomotion")
-			{MaxSpeed 80}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 80 km/h [H]; was {Maxspeed 36}
+			{MaxSpeed 53.33}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 53.33 km/h = 2/3 x real 80 km/h [H]; was {MaxSpeed 80} (set 2026-12-04 from {Maxspeed 36})
 	  		{maxSpeedAtMaxTurn 15}
+							{Gears 0.223 0.386 0.64 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of VW unsynchronised 4F1R + portal hubs (vw_typ82), 4 forward [E]: real 17.8 30.9 51.2 80 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was 0.1 0.5 0.8 1 from resource/properties/car.ext:112 (via resource/entity/-vehicle/car/kubel/kubel.def:59)
+						{RearGears 0.189}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of vw_typ82, 1 gear [E]: real 15.1 km/h as share of the top forward speed; was 0.35 from resource/properties/car.ext:113 (via resource/entity/-vehicle/car/kubel/kubel.def:59)
+					{StartTime 17.5}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 34.2 hp/t (25 hp [H1], 0.73 t [H1]): pull in top gear = 0.85 x P / (m x 0.82 x V real 80 km/h, middle of the top gear) = 1.19 m/s2, less rolling 0.035 x g [E]; StartTime = game top / (pull - rolling); was 15 from resource/properties/car.ext:107 (via resource/entity/-vehicle/car/kubel/kubel.def:59)
+				{StopTime 30}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.035 x g [E] = 0.34 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it, capped at 30 s [E]: it is also the coasting slow-down, so the low gears pull a little more than real; was 4 from resource/properties/car.ext:110 (via resource/entity/-vehicle/car/kubel/kubel.def:59)
+			{MaxSlope 40}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 40 deg [H1] (83.9 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
 		}
-		{speed {Normal 80} {Fast 80}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 12} {Slow 20}}
+		{speed {Normal 53.33} {Fast 53.33}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 80 km/h); was {speed {Normal 80} {Fast 80}} (set 2026-12-04 from {speed {Normal 12} {Slow 20}})
 		("car_trace" fx("tracewheel02a") step(0.08) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))
 		("car_trace" fx("tracewheel02a") step(0.08) wheell("wlr") wheelr("wrr") bonel("FXtraceL2") boner("FXtraceR2"))
 	}

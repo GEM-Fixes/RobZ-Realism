@@ -120,17 +120,18 @@
 {Chassis
 	("tank_trace" fx("tracks_sm") step(0.3) len(0.3))
 	{Locomotion ("locomotion")
-		{MaxSpeed 58}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 58 km/h [H]; was {maxspeed   38}
+		{MaxSpeed 38.67}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 38.67 km/h = 2/3 x real 58 km/h [H]; was {MaxSpeed 58} (set 2026-12-04 from {maxspeed   38})
 		{maxSpeedAtMaxTurn 6}
-		{StartTime  25}
+		{StartTime 32.3}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 19.7 hp/t (250 hp [H], 12.7 t [H]): pull in top gear = 0.75 x P / (m x 0.83 x V real 58 km/h, middle of the top gear) = 0.82 m/s2, less rolling 0.05 x g [E]; StartTime = game top / (pull - rolling); was {StartTime  25}
 		{TurnTime   14}
 		{TurnStart  1.1}
 		{TurnRadius 7}
 		{TurnStop   0.6}
 		{BrakeTime  1.5}
-		{StopTime   2}
-		{Gears  0.1 0.2 0.3 1}
-		{RearGears  0.25}
+		{StopTime 21.9}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.05 x g [E] = 0.49 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime   2}
+		{Gears 0.097 0.234 0.41 0.66 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of synchromesh 5F1R M3 light tank, LVT (synchro5_light), 5 forward [E]: real 5.6 13.6 23.8 38.3 58 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears  0.1 0.2 0.3 1}
+		{RearGears 0.129}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of synchro5_light, 1 gear [E]: real 7.5 km/h as share of the top forward speed; was {RearGears  0.25}
+		{MaxSlope 31}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 31 deg [H1] (60.1 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
 	}
 	{FuelBag
 		{volume 212 }	; liters
@@ -138,7 +139,7 @@
 		{remain 212 }
 		{fuel "fuel"}
 	}
-	{speed {Normal 58} {Fast 58}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 38} {Slow 38}}
+	{speed {Normal 38.67} {Fast 38.67}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 58 km/h); was {speed {Normal 58} {Fast 58}} (set 2026-12-04 from {speed {Normal 38} {Slow 38}})
 
 }
 {Extension "m3stuartus.mdl"}

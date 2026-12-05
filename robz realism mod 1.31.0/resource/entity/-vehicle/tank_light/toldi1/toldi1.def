@@ -99,17 +99,18 @@
 	{Chassis
 		("tank_trace" fx("tracks_mid") step(0.56) len(0.167))
 		{Locomotion ("locomotion")
-			{MaxSpeed 50}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 50 km/h [H1]; was {maxspeed   40}
+			{MaxSpeed 33.33}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 33.33 km/h = 2/3 x real 50 km/h [H1]; was {MaxSpeed 50} (set 2026-12-04 from {maxspeed   40})
 			{maxSpeedAtMaxTurn 6}
-			{StartTime  25}
+			{StartTime 22.3}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 18.2 hp/t (155 hp [H], 8.5 t [H]): pull in top gear = 0.75 x P / (m x 0.81 x V real 50 km/h, middle of the top gear) = 0.91 m/s2, less rolling 0.05 x g [E]; StartTime = game top / (pull - rolling); was {StartTime  25}
 			{TurnStart  1.7}
 			{TurnTime   15}
 			{TurnRadius 10}
 			{TurnStop   0.9}
 			{BrakeTime  1}
-			{StopTime   2}
-			{Gears      0.1 0.2 0.3 1}
-			{RearGears  0.25}
+			{StopTime 18.9}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.05 x g [E] = 0.49 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime   2}
+			{Gears 0.12 0.22 0.38 0.62 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Landsverk L-60 type 5-speed planetary Toldi (toldi_l60), 5 forward [E]: real 6 11 19 31 50 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears      0.1 0.2 0.3 1}
+			{RearGears 0.12}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of toldi_l60, 1 gear [E]: real 6 km/h as share of the top forward speed; was {RearGears  0.25}
+			{MaxSlope 36}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 36 deg [H1] (72.7 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
 		}
 		{FuelBag
 			{volume 320 }
@@ -117,7 +118,7 @@
 			{remain 320 }
 			{fuel "fuel"}
 		}
-		{speed {Normal 50} {Fast 50}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 40} {Slow 24}}
+		{speed {Normal 33.33} {Fast 33.33}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 50 km/h); was {speed {Normal 50} {Fast 50}} (set 2026-12-04 from {speed {Normal 40} {Slow 24}})
 
 	}
 

@@ -96,7 +96,7 @@
 	{Chassis
 		("tank_trace" fx("tracks_mid") step(0.56) len(0.4))
 		{Locomotion ("locomotion")
-			{MaxSpeed 48}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 48 km/h [E]; was {maxspeed   28}
+			{MaxSpeed 32}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 32 km/h = 2/3 x real 48 km/h [E]; was {MaxSpeed 48} (set 2026-12-04 from {maxspeed   28})
 			{maxSpeedAtMaxTurn 5}
 			{StartTime  15}
 			{TurnTime   10}
@@ -105,10 +105,11 @@
 			{TurnStop   0.5}
 			{BrakeTime  1}
 			{StopTime   1.5}
-			{Gears  0.15 0.25 0.35 1}
-			{RearGears  0.30}
+			{Gears 0.156 0.325 0.592 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Ford Canada/UK truck 4F1R (ford_4sp), 4 forward [E]: real 7.5 15.6 28.4 48 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears  0.15 0.25 0.35 1}
+			{RearGears 0.127}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of ford_4sp, 1 gear [E]: real 6.1 km/h as share of the top forward speed; was {RearGears  0.30}
+			{MaxSlope 30}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 30 deg [E] (57.7 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
 		}
-		{speed {Normal 48} {Fast 48}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 28} {Slow 28}}
+		{speed {Normal 32} {Fast 32}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 48 km/h); was {speed {Normal 48} {Fast 48}} (set 2026-12-04 from {speed {Normal 28} {Slow 28}})
 	}
 
 	{Extension "wasp.mdl"}

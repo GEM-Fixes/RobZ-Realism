@@ -92,17 +92,18 @@
 	{Chassis
 		("tank_trace" fx("tracks_mid") step(0.52) len(0.2))
 		{Locomotion ("locomotion")
-			{MaxSpeed 51}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 51 km/h [H1]; was {MaxSpeed   32}
+			{MaxSpeed 34}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 34 km/h = 2/3 x real 51 km/h [H1]; was {MaxSpeed 51} (set 2026-12-04 from {MaxSpeed   32})
 			{maxSpeedAtMaxTurn 4}
-			{StartTime  45}
+			{StartTime 22.3}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 18.8 hp/t (600 hp [H1], 32 t [H1]): pull in top gear = 0.75 x P / (m x 0.81 x V real 51 km/h, middle of the top gear) = 0.91 m/s2, less rolling 0.05 x g [E]; StartTime = game top / (pull - rolling); was {StartTime  45}
 			{TurnStart  1.7}
 			{TurnTime   20}
 			{TurnRadius 9}
 			{TurnStop   0.8}
 			{BrakeTime  1.5}
-			{StopTime   3}
-			{Gears   0.1 0.2 0.3 1}
-			{RearGears  0.25}
+			{StopTime 19.3}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.05 x g [E] = 0.49 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime   3}
+			{Gears 0.091 0.191 0.359 0.62 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Merritt-Brown Z5 5F 1R (mb_z5_cromwell), 5 forward [E]: real 5.8 12.2 23 39.7 64 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears   0.1 0.2 0.3 1}
+			{RearGears 0.059}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of mb_z5_cromwell, 1 gear [E]: real 3.8 km/h as share of the top forward speed; was {RearGears  0.25}
+			{MaxSlope 31}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 31 deg [H1] (60.1 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
 		}
 		{FuelBag
 			{volume 540 }
@@ -110,7 +111,7 @@
 			{remain 540 }
 			{fuel "fuel"}
 		}
-		{speed {Normal 51} {Fast 51}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 32} {Slow 32}}
+		{speed {Normal 34} {Fast 34}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 51 km/h); was {speed {Normal 51} {Fast 51}} (set 2026-12-04 from {speed {Normal 32} {Slow 32}})
 	}
 
 	{Extension "challenger_a30.mdl"}

@@ -234,12 +234,14 @@
 	{mass 7800}
 	{Chassis
 		{Locomotion ("locomotion")
-			{MaxSpeed 89}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 89 km/h [H]; was {MaxSpeed  42}
+			{MaxSpeed 59.33}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 59.33 km/h = 2/3 x real 89 km/h [H]; was {MaxSpeed 89} (set 2026-12-04 from {MaxSpeed  42})
 			{maxSpeedAtMaxTurn 8}
-			{StartTime 30}
+			{StartTime 88.1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 13.9 hp/t (110 hp [H], 7.89 t [H1]): pull in top gear = 0.85 x P / (m x 0.79 x V real 89 km/h, middle of the top gear) = 0.45 m/s2, less rolling 0.027 x g [E]; StartTime = game top / (pull - rolling); was {StartTime 30}
 			{TurnRadius 6}
-			{Gears  0.1 0.2 0.3 1}
-			{RearGears 0.25}
+			{Gears 0.1 0.2 0.317 0.582 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Warner Gear synchronized 4F1R + two-speed transfer Hercules JXD (m8_m20), 5 forward [E]: real 8.9 17.8 28.2 51.8 89 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears  0.1 0.2 0.3 1}
+			{RearGears 0.171}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of m8_m20, 1 gear [E]: real 15.2 km/h as share of the top forward speed; was {RearGears 0.25}
+				{StopTime 30}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.027 x g [E] (class figure 0.035 lowered to 75 percent of the power at the real top speed) = 0.26 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it, capped at 30 s [E]: it is also the coasting slow-down, so the low gears pull a little more than real; was 4 from resource/properties/armoredcar.ext:148 (via resource/entity/-vehicle/btr/m8grayhound/m8grayhound.def:236)
+			{MaxSlope 31}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 31 deg [H1] (60.1 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
 		}
 		{FuelBag
 			{volume 210 }
@@ -247,7 +249,7 @@
 			{remain 210 }
 			{fuel "fuel"}
 		}
-		{speed {Normal 89} {Fast 89}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 42} {Slow 42}}
+		{speed {Normal 59.33} {Fast 59.33}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 89 km/h); was {speed {Normal 89} {Fast 89}} (set 2026-12-04 from {speed {Normal 42} {Slow 42}})
 		("car_trace" fx("tracewheel01") step(0.09) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))
 		("car_trace" fx("tracewheel01") step(0.09) wheell("wlr") wheelr("wrr") bonel("FXtraceL3") boner("FXtraceR3"))
 	}

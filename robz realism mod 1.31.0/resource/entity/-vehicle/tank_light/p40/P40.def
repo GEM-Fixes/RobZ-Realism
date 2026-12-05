@@ -108,19 +108,20 @@
 	{Chassis
 		("tank_trace" fx("tracks_mid") step(0.52) len(0.7))
 		{Locomotion ("locomotion")
-			{MaxSpeed 40}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 40 km/h [H]; was {MaxSpeed	 28}
+			{MaxSpeed 26.67}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 26.67 km/h = 2/3 x real 40 km/h [H]; was {MaxSpeed 40} (set 2026-12-04 from {MaxSpeed	 28})
 			{maxSpeedAtMaxTurn 12}
-			{StartTime 28}
+			{StartTime 24}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 12.7 hp/t (330 hp [H1], 26 t [H]): pull in top gear = 0.75 x P / (m x 0.81 x V real 40 km/h, middle of the top gear) = 0.79 m/s2, less rolling 0.049 x g [E]; StartTime = game top / (pull - rolling); was {StartTime 28}
 			{TurnTime 16}
 			{TurnStart   1.7}
 			{BrakeTime    1}
-			{StopTime     2}
+			{StopTime 15.4}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.049 x g [E] (class figure 0.05 lowered to 75 percent of the power at the real top speed) = 0.48 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime     2}
 			{TurnRadius   9}
 			{TurnStop   0.9}
-			{Gears  0.05 0.1 0.25 0.7 1}	; 2026-12-04 speed hand edit (owner: "139.1 full speed"): top gear 1 added so the top speed 40 km/h is reached (the engine caps at MaxSpeed x top gear); was {Gears  0.05 0.1 0.25 0.7}
-			{RearGears 0.05 0.17}
+			{Gears 0.12 0.22 0.38 0.62 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of P26/40 5F1R (p26_5sp), 5 forward [E]: real 4.8 8.8 15.2 24.8 40 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears  0.05 0.1 0.25 0.7 1} ; 2026-12-04 speed hand edit (owner: "139.1 full speed"): top gear 1 added so the top speed 40 km/h is reached (the engine caps at MaxSpeed x top gear); was {Gears  0.05 0.1 0.25 0.7}
+			{RearGears 0.12}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of p26_5sp, 1 gear [E]: real 4.8 km/h as share of the top forward speed; was {RearGears 0.05 0.17}
+			{MaxSlope 30}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 30 deg [E], fully tracked class figure (60 percent), no figure for this vehicle; the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
 		}
-		{speed {Normal 40} {Fast 40}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed
+		{speed {Normal 26.67} {Fast 26.67}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 40 km/h); was {speed {Normal 40} {Fast 40}}
 		(mod "mp"
 			{FuelBag
 				{volume 470 }
@@ -128,9 +129,7 @@
 				{remain 450 }
 				{fuel "fuel"}
 			}
-			{speed
-				{Normal 40} {Fast 40}	; 2026-12-04 speed hand edit (owner: "139.1 full speed"): multiplayer speed block set to the top speed 40 km/h [H]; was {Normal  10}
-			}
+			{speed {Normal 26.67} {Fast 26.67}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 40 km/h); was {speed {Normal 40} {Fast 40}}
 		)
 	}
 	{Extension "p40.mdl"}

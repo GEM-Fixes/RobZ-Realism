@@ -143,19 +143,20 @@
 	{Chassis
 		("tank_trace_ex" fx("tracks_sm") step(0.3) len(0.55) boneleft("wheell4") boneright("wheelr4"))
 		{Locomotion ("locomotion")
-			{MaxSpeed 52}	; 2026-12-04 speedset (owner: "bt tanks, tracked"): top speed 52 km/h [H]; was {MaxSpeed 	    43} ; максимальная скорость, kmph
+			{MaxSpeed 34.67}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 34.67 km/h = 2/3 x real 52 km/h [H]; was {MaxSpeed 52} (set 2026-12-04 from {MaxSpeed 	    43} ; максимальная скорость, kmph)
 			{maxSpeedAtMaxTurn 6}
-			{StartTime 		 25} ; время разгона до макс. скорости с 0, seconds
+			{StartTime 10.2}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 28.8 hp/t (400 hp [H], 13.9 t [H]): pull in top gear = 0.75 x P / (m x 0.78 x V real 52 km/h, middle of the top gear) = 1.44 m/s2, less rolling 0.05 x g [E]; StartTime = game top / (pull - rolling); was {StartTime 		 25} ; время разгона до макс. скорости с 0, seconds
 			{BrakeTime        1.5}
-			{StopTime         2.5}
+			{StopTime 19.6}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.05 x g [E] = 0.49 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime         2.5}
 			{TurnRadius     	7} ; мин. радиус разворота, meter
 			{TurnTime		13} ; время на разворот на 360 градусов при макс. скорости разворота, seconds
 			{TurnStart		 1.1}	; время разгона до макс. угловой скорости с 0, seconds
 			{TurnStop	   0.6}	; время остановки с макс. угловой скорости до 0, seconds
-			{Gears 0.1 0.2 0.3 1.0} ; передаточные коэф-ты коробки передач
-			{RearGears 0.2} ; передаточные коэф-ты коробки передач
+			{Gears 0.25 0.55 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of BT-7 1937 3F1R (bt7_3sp), 3 forward [E]: real 13 28.6 52 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears 0.1 0.2 0.3 1.0} ; передаточные коэф-ты коробки передач
+			{RearGears 0.25}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of bt7_3sp, 1 gear [E]: real 13 km/h as share of the top forward speed; was {RearGears 0.2} ; передаточные коэф-ты коробки передач
+			{MaxSlope 40}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 40 deg [H] (83.9 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
 		}
-		{speed {Normal 52} {Fast 52}}	; 2026-12-04 speedset (owner: "bt tanks, tracked"): one top speed; was {speed {Slow 19} {Normal 25} {Fast 38}}
+		{speed {Normal 34.67} {Fast 34.67}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 52 km/h); was {speed {Normal 52} {Fast 52}} (set 2026-12-04 from {speed {Slow 19} {Normal 25} {Fast 38}})
 		{FuelBag	;
 			{volume 790 }	; liters
 			{rate	10 } 	; liters per kilometer

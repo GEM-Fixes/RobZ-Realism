@@ -95,12 +95,15 @@
 		("car_trace" fx("tracewheel02") step(0.09) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))
 		("car_trace" fx("tracewheel02") step(0.09) wheell("wlr") wheelr("wrr") bonel("FXtraceL3") boner("FXtraceR3"))
 		{Locomotion ("locomotion")
-			{MaxSpeed 85}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 85 km/h [H1]; was {MaxSpeed	30}
+			{MaxSpeed 56.67}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 56.67 km/h = 2/3 x real 85 km/h [H1]; was {MaxSpeed 85} (set 2026-12-04 from {MaxSpeed	30})
 	  		{maxSpeedAtMaxTurn 10}	
 			{StartTime	11}
 			{BrakeTime	1.5}	
 			{StopTime	3}
 			{TurnRadius	5}
+					{Gears 0.099 0.18 0.28 0.66 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of 3-speed x 2-range constant mesh, 6F6R, dual drive Sd.Kfz. 231/232 8-Ra (eight_rad), 6 forward [H1]: real 8 14.5 22.5 30.6 53.1 80.5 km/h, share of top; 6 gears, engine takes 5: 1st, top and 3 spread between; game per gear = share x MaxSpeed (2/3 x real); was 0.1 0.5 0.8 1 from resource/properties/armoredcar.ext:150 (via resource/entity/-vehicle/btr/sdkfz232/sdkfz232.def:97)
+				{RearGears 0.099 0.18 0.28 0.66 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of eight_rad, 6 gears [H1]: real 8 14.5 22.5 30.6 53.1 80.5 km/h as share of the top forward speed; engine takes 5; was 0.35 from resource/properties/armoredcar.ext:151 (via resource/entity/-vehicle/btr/sdkfz232/sdkfz232.def:97)
+			{MaxSlope 26}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 26 deg [H1] (48.8 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
 		}
 		{FuelBag
 			{volume 110}
@@ -108,7 +111,7 @@
 			{remain 110 }
 			{fuel "fuel"}
 		}
-		{speed {Normal 85} {Fast 85}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 12} {Slow 20}}
+		{speed {Normal 56.67} {Fast 56.67}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 85 km/h); was {speed {Normal 85} {Fast 85}} (set 2026-12-04 from {speed {Normal 12} {Slow 20}})
 	}
 	{Extension "sdkfz232.mdl"}
 	{tag "robz_ckv robz_pm_sdkfz232 robz_prk_56 robz_cksa robz_ckc_4 robz_cki_c_bullet20_zenite"}	; LOADGATE 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general.": no load gate tag (no tag: B 0 kg, no class gate); cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 54 kg, events c4 + small arms, box 0 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit

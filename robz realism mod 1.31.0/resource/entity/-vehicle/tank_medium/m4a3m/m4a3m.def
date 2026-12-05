@@ -140,17 +140,18 @@
 	{Chassis
 		("tank_trace" fx("tracks_sm") step(0.3) len(0.16))
 		{Locomotion ("locomotion")
-			{MaxSpeed 42}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 42 km/h [E]; was {maxspeed   32}
+			{MaxSpeed 28}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 28 km/h = 2/3 x real 42 km/h [E]; was {MaxSpeed 42} (set 2026-12-04 from {maxspeed   32})
 			{maxSpeedAtMaxTurn 5}
-			{StartTime  30}
+			{StartTime 18.3}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 15.8 hp/t (500 hp [E], 31.6 t [E]): pull in top gear = 0.75 x P / (m x 0.83 x V real 42 km/h, middle of the top gear) = 0.92 m/s2, less rolling 0.05 x g [E]; StartTime = game top / (pull - rolling); was {StartTime  30}
 			{TurnTime   17}
 			{TurnStart  1.6}
 			{TurnRadius 8}
 			{TurnStop   0.8}
 			{BrakeTime  1.5}
-			{StopTime   2.5}
-			{Gears   0.1 0.2 0.3 1}
-			{RearGears  0.27}
+			{StopTime 15.9}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.05 x g [E] = 0.49 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime   2.5}
+			{Gears 0.098 0.236 0.41 0.657 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Spicer synchromesh 5F 1R M3/M4 medium family (m4_synchro), 5 forward [H]: real 4.1 9.9 17.2 27.6 42 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears   0.1 0.2 0.3 1}
+			{RearGears 0.129}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of m4_synchro, 1 gear [H]: real 5.4 km/h as share of the top forward speed; was {RearGears  0.27}
+			{MaxSlope 31}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 31 deg [E] (60.1 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
 		}
 		{FuelBag
 			{volume 660 }
@@ -158,7 +159,7 @@
 			{remain 660 }
 			{fuel "fuel"}
 		}
-		{speed {Normal 42} {Fast 42}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 32} {Slow 32}}
+		{speed {Normal 28} {Fast 28}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 42 km/h); was {speed {Normal 42} {Fast 42}} (set 2026-12-04 from {speed {Normal 32} {Slow 32}})
 	}
 	{Extension "m4a3m.mdl"}
 	{tag "sgf_45 sgr_40"}	; SAFETYGEN: hidden wear pool rungs, front 45 mm, rear 40 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)

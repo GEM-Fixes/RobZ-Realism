@@ -77,15 +77,16 @@
 	{Locomotion ("locomotion")
 		{MaxSpeed %maxspeed}	; 2026-12-04 speed hand edit (owner: "139.1 full speed"): top speed per variant from the include line of each def (Mk VII 20.1 [H], Mk IX 22 [E], Mk V CS 24.9 [H]); was {MaxSpeed 15}
 		{maxSpeedAtMaxTurn 4}
-		{StartTime  25}
+		{StartTime  %starttime}	; 2026-12-04 speed23 hand edit (owner: "Add their historical gear ratios and slope modifiers and limits as well"): per variant from the include line of each def (Mk VII, Mk IX, Mk V CS; see the line there); was {StartTime  25}
 		{TurnStart  1.8}
 		{TurnTime   30}
 		{TurnRadius 9}
 		{TurnStop   0.8}
 		{BrakeTime  2}
-		{StopTime   3}
-		{Gears 0.1 0.2 0.3 1}
-		{RearGears  0.1 0.3}
+		{StopTime   %stoptime}	; 2026-12-04 speed23 hand edit (owner: "Add their historical gear ratios and slope modifiers and limits as well"): per variant from the include line of each def (Mk VII, Mk IX, Mk V CS; see the line there); was {StopTime   3}
+		{Gears 0.141 0.321 0.578 1}	; 2026-12-04 speed23 hand edit (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Merritt-Brown H4 4F 1R, regenerative steer (mb_h4_churchill), 4 forward [E]: real 3.5 8 14.4 24.9 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears 0.1 0.2 0.3 1}
+		{RearGears  0.12}	; 2026-12-04 speed23 hand edit (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of mb_h4_churchill, 1 gear [E]: real 3 km/h as share of the top forward speed; was {RearGears  0.1 0.3}
+		{MaxSlope 34}	; 2026-12-04 speed23 hand edit (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 34 deg [H1] (67.5 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default 30 deg
 	}
 	{FuelBag
 		{volume 680 }

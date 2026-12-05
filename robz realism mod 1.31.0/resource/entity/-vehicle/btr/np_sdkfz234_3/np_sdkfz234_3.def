@@ -181,14 +181,15 @@
 		("car_trace" fx("tracewheel02") step(0.09) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))
 		("car_trace" fx("tracewheel02") step(0.09) wheell("wlr") wheelr("wrr") bonel("FXtraceL3") boner("FXtraceR3"))
 		{Locomotion ("locomotion")
-			{MaxSpeed 90}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 90 km/h [H]; was {MaxSpeed	38}
+			{MaxSpeed 60}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 60 km/h = 2/3 x real 90 km/h [H]; was {MaxSpeed 90} (set 2026-12-04 from {MaxSpeed	38})
 			{maxSpeedAtMaxTurn 8}
-			{StartTime	20}
+			{StartTime 74.9}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 18.7 hp/t (220 hp [H1], 11.74 t [H1]): pull in top gear = 0.85 x P / (m x 0.84 x V real 90 km/h, middle of the top gear) = 0.57 m/s2, less rolling 0.035 x g [E]; StartTime = game top / (pull - rolling); was {StartTime	20}
 			{BrakeTime	1.5}
-			{StopTime	3}
+			{StopTime 30}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.035 x g [E] = 0.34 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it, capped at 30 s [E]: it is also the coasting slow-down, so the low gears pull a little more than real; was {StopTime	3}
 			{TurnRadius	7}
-			{Gears  0.1 0.2 0.3 1}
-			{RearGears  0.25}
+			{Gears 0.109 0.196 0.288 0.679 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of 6F6R dual drive Sd.Kfz. 234, Tatra 103 diesel (tatra_234), 6 forward [E]: real 9.8 17.6 25.9 34.2 61.1 90 km/h, share of top; 6 gears, engine takes 5: 1st, top and 3 spread between; game per gear = share x MaxSpeed (2/3 x real); was {Gears  0.1 0.2 0.3 1}
+			{RearGears 0.109 0.196 0.288 0.679 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of tatra_234, 6 gears [E]: real 9.8 17.6 25.9 34.2 61.1 90 km/h as share of the top forward speed; engine takes 5; was {RearGears  0.25}
+			{MaxSlope 30}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 30 deg [H1] (57.7 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
 		}
 		{FuelBag
 			{volume 360 }
@@ -196,7 +197,7 @@
 			{remain 360 }
 			{fuel "fuel"}
 		}
-		{speed {Normal 90} {Fast 90}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 38} {Slow 38}}
+		{speed {Normal 60} {Fast 60}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 90 km/h); was {speed {Normal 90} {Fast 90}} (set 2026-12-04 from {speed {Normal 38} {Slow 38}})
 	}
 	{Extension "sdkfz234_3.mdl"}
 

@@ -98,14 +98,15 @@
 
 	{Chassis
 		{Locomotion ("locomotion")
-			{MaxSpeed 76}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 76 km/h [H]; was {MaxSpeed	38}
+			{MaxSpeed 50.67}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 50.67 km/h = 2/3 x real 76 km/h [H]; was {MaxSpeed 76} (set 2026-12-04 from {MaxSpeed	38})
 			{maxSpeedAtMaxTurn 6}
-			{StartTime	20}
+			{StartTime 35.7}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 17.5 hp/t (100 hp [H1], 5.7 t [H1]): pull in top gear = 0.85 x P / (m x 0.71 x V real 76 km/h, middle of the top gear) = 0.74 m/s2, less rolling 0.035 x g [E]; StartTime = game top / (pull - rolling); was {StartTime	20}
 			{BrakeTime	1.5}
-			{StopTime	2.5}
+			{StopTime 30}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.035 x g [E] = 0.34 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it, capped at 30 s [E]: it is also the coasting slow-down, so the low gears pull a little more than real; was {StopTime	2.5}
 			{TurnRadius	8}
-			{Gears  0.1 0.2 0.3 1}
-			{RearGears  0.25}
+			{Gears 0.079 0.121 0.281 0.429 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Maybach Variorex SRG 102 128 H semi-automatic 7F3R Sd.Kfz. 10 / 250 (variorex_250), 7 forward [E]: real 6 9.2 14 21.4 32.6 49.8 76 km/h, share of top; 7 gears, engine takes 5: 1st, top and 3 spread between; game per gear = share x MaxSpeed (2/3 x real); was {Gears  0.1 0.2 0.3 1}
+			{RearGears 0.079 0.121 0.184}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of variorex_250, 3 gears [E]: real 6 9.2 14 km/h as share of the top forward speed; was {RearGears  0.25}
+			{MaxSlope 24}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 24 deg [H1] (44.5 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
 		}
 		{FuelBag
 			{volume 200 }
@@ -113,7 +114,7 @@
 			{remain 200 }
 			{fuel "fuel"}
 		}
-		{speed {Normal 76} {Fast 76}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 32}}
+		{speed {Normal 50.67} {Fast 50.67}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 76 km/h); was {speed {Normal 76} {Fast 76}} (set 2026-12-04 from {speed {Normal 32}})
 		; left track must be first
 		("tank_trace" fx("tracks_mid") step(0.5) len(0.86) boneleft("FXtraceL2") boneright("FXtraceR2"))
 		("car_trace" fx("tracewheel02") step(0.09) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))

@@ -214,17 +214,18 @@
 	{Chassis
 		("tank_trace_ex" fx("tracks_sm2") step(0.15) len(0.4) boneleft("wheels_l") boneright("wheels_r"))
 		{Locomotion ("locomotion")
-			{MaxSpeed 32}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 32 km/h [H]; was {maxspeed   22}
+			{MaxSpeed 21.33}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 21.33 km/h = 2/3 x real 32 km/h [H]; was {MaxSpeed 32} (set 2026-12-04 from {maxspeed   22})
 			{maxSpeedAtMaxTurn 5}
-			{StartTime	30}
+			{StartTime 9}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 15.2 hp/t (250 hp [H], 16.5 t [H]): pull in top gear = 0.75 x P / (m x 0.83 x V real 32 km/h, middle of the top gear) = 1.15 m/s2, less rolling 0.05 x g [E]; StartTime = game top / (pull - rolling); was {StartTime	30}
 			{TurnTime	18}
 			{TurnStart  1.8}
 			{BrakeTime  1.5}
-			{StopTime   2.5}
+			{StopTime 12.1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.05 x g [E] = 0.49 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime   2.5}
 			{TurnRadius 11}
 			{TurnStop   0.8}
-			{Gears      0.1 0.2 0.3 1.0}
-			{RearGears  0.3}
+			{Gears 0.097 0.234 0.41 0.66 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of synchromesh 5F1R M3 light tank, LVT (synchro5_light), 5 forward [E]: real 5.6 13.6 23.8 38.3 58 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears      0.1 0.2 0.3 1.0}
+			{RearGears 0.129}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of synchro5_light, 1 gear [E]: real 7.5 km/h as share of the top forward speed; was {RearGears  0.3}
+			{MaxSlope 31}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 31 deg [H1] (60.1 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
 		}
 		{switch
 			{exitFromWater}
@@ -236,7 +237,7 @@
 			{remain 295 }
 			{fuel "fuel"}
 		}
-		{speed {Normal 32} {Fast 32}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 22} {Slow 22}}
+		{speed {Normal 21.33} {Fast 21.33}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 32 km/h); was {speed {Normal 32} {Fast 32}} (set 2026-12-04 from {speed {Normal 22} {Slow 22}})
 	}
 
 	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst):

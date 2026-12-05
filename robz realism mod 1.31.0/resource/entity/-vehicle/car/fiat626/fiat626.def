@@ -76,11 +76,14 @@
 	{mass 4500}
 	{Chassis
 		{Locomotion ("locomotion")
-			{MaxSpeed 65}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 65 km/h [H1]; was {MaxSpeed 35}
+			{MaxSpeed 43.33}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 43.33 km/h = 2/3 x real 65 km/h [H1]; was {MaxSpeed 65} (set 2026-12-04 from {MaxSpeed 35})
 			{BrakeTime  2}
 			{StopTime   4.2}
+					{Gears 0.132 0.228 0.445 0.798 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of 5F1R truck box Fiat 626 NLM, Botond 38M (truck_5sp_generic), 5 forward [E]: real 8.6 14.8 28.9 51.9 65 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was 0.1 0.5 0.8 1 from resource/properties/car.ext:112 (via resource/entity/-vehicle/car/fiat626/fiat626.def:78)
+				{RearGears 0.134}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of truck_5sp_generic, 1 gear [E]: real 8.7 km/h as share of the top forward speed; was 0.35 from resource/properties/car.ext:113 (via resource/entity/-vehicle/car/fiat626/fiat626.def:78)
+			{MaxSlope 25}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 25 deg [E], all-wheel drive class figure (about 47 percent), no figure for this vehicle; the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
 		}
-		{speed {Normal 65} {Fast 65}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed
+		{speed {Normal 43.33} {Fast 43.33}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 65 km/h); was {speed {Normal 65} {Fast 65}}
 		{FuelBag
 			{volume 100 }
 			{rate	3.4 }

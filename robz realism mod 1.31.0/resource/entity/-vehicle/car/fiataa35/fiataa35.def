@@ -89,11 +89,15 @@
 	{mass 5000}
 	{Chassis
 		{Locomotion ("locomotion")
-			{MaxSpeed 60}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 60 km/h [E]; was {MaxSpeed 32}
+			{MaxSpeed 40}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 40 km/h = 2/3 x real 60 km/h [E]; was {MaxSpeed 60} (set 2026-12-04 from {MaxSpeed 32})
 			{BrakeTime  2}
-			{StopTime   4.2}
+			{StopTime 30}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.035 x g [E] = 0.34 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it, capped at 30 s [E]: it is also the coasting slow-down, so the low gears pull a little more than real; was {StopTime   4.2}
+						{Gears 0.078 0.157 0.323 0.592 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of 4F1R x 2 ranges 8F2R off-road truck SPA Dovunque 35, Lancia 3Ro, SOMUA (truck_4x2range_generic), 5 forward [E]: real 4.7 9.4 19.4 35.5 60 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was 0.1 0.5 0.8 1 from resource/properties/car.ext:112 (via resource/entity/-vehicle/car/fiataa35/fiataa35.def:91)
+					{RearGears 0.128}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of truck_4x2range_generic, 1 gear [E]: real 7.7 km/h as share of the top forward speed; was 0.35 from resource/properties/car.ext:113 (via resource/entity/-vehicle/car/fiataa35/fiataa35.def:91)
+				{StartTime 46.9}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 12.1 hp/t (55 hp [E], 4.53 t [E]): pull in top gear = 0.85 x P / (m x 0.8 x V real 60 km/h, middle of the top gear) = 0.58 m/s2, less rolling 0.035 x g [E]; StartTime = game top / (pull - rolling); was 15 from resource/properties/car.ext:107 (via resource/entity/-vehicle/car/fiataa35/fiataa35.def:91)
+			{MaxSlope 17}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 17 deg [E], rear-drive class figure (about 30 percent), no figure for this vehicle; the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
 		}
-		{speed {Normal 60} {Fast 60}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed
+		{speed {Normal 40} {Fast 40}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 60 km/h); was {speed {Normal 60} {Fast 60}}
 		{FuelBag
 			{volume 150 }
 			{rate	3.4 }

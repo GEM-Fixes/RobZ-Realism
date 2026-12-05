@@ -150,17 +150,18 @@
 	{Chassis
 		("tank_trace" fx("tracks_mid") step(0.52) len(0.21))
 		{Locomotion ("locomotion")
-			{MaxSpeed 43}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 43 km/h [E]; was {MaxSpeed	 28}
+			{MaxSpeed 28.67}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 28.67 km/h = 2/3 x real 43 km/h [E]; was {MaxSpeed 43} (set 2026-12-04 from {MaxSpeed	 28})
 			{maxSpeedAtMaxTurn 4}
-			{StartTime	  38.25}
+			{StartTime 33.8}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 11.3 hp/t (260 hp [H1], 23 t [H1]): pull in top gear = 0.75 x P / (m x 0.84 x V real 43 km/h, middle of the top gear) = 0.63 m/s2, less rolling 0.04 x g [E]; StartTime = game top / (pull - rolling); was {StartTime	  38.25}
 			{TurnTime  	  17.1}
 			{TurnStart  1.4}
 			{BrakeTime    1}
-			{StopTime     2}
+			{StopTime 20.3}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.04 x g [E] (class figure 0.05 lowered to 75 percent of the power at the real top speed) = 0.39 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime     2}
 			{TurnRadius   8}
 			{TurnStop   0.8}
-			{Gears  0.13 0.23 0.33 1}
-			{RearGears 0.28}
+			{Gears 0.151 0.219 0.468 0.685 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Turan preselector box Skoda T-21 origin (turan_6sp), 6 forward [E]: real 7.1 10.3 15.1 22 32.2 47 km/h, share of top; 6 gears, engine takes 5: 1st, top and 3 spread between; game per gear = share x MaxSpeed (2/3 x real); was {Gears  0.13 0.23 0.33 1}
+			{RearGears 0.151}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of turan_6sp, 1 gear [E]: real 7.1 km/h as share of the top forward speed; was {RearGears 0.28}
+			{MaxSlope 45}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 45 deg [E] (100 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
 		}
 		{FuelBag
 			{volume 470 }
@@ -168,7 +169,7 @@
 			{remain 470 }
 			{fuel "fuel"}
 		}
-		{speed {Normal 43} {Fast 43}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 28} {Slow 28}}
+		{speed {Normal 28.67} {Fast 28.67}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 43 km/h); was {speed {Normal 43} {Fast 43}} (set 2026-12-04 from {speed {Normal 28} {Slow 28}})
 	}
 	{Extension "turan3_vet.mdl"}
 	{bone "turret"

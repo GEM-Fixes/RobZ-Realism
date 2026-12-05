@@ -122,17 +122,18 @@
 	{Chassis
 		("tank_trace" fx("tracks_mid") step(0.52) len(0.21))
 		{Locomotion ("locomotion")
-			{MaxSpeed 50}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 50 km/h [H]; was {MaxSpeed	 28}
+			{MaxSpeed 33.33}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 33.33 km/h = 2/3 x real 50 km/h [H]; was {MaxSpeed 50} (set 2026-12-04 from {MaxSpeed	 28})
 			{maxSpeedAtMaxTurn 4}
-			{StartTime	  40}
+			{StartTime 31.7}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 14.8 hp/t (155 hp [H], 10.5 t [H]): pull in top gear = 0.75 x P / (m x 0.81 x V real 50 km/h, middle of the top gear) = 0.73 m/s2, less rolling 0.045 x g [E]; StartTime = game top / (pull - rolling); was {StartTime	  40}
 			{TurnTime  	  19}
 			{TurnStart  1.4}
 			{BrakeTime    1}
-			{StopTime     2}
+			{StopTime 21}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.045 x g [E] (class figure 0.05 lowered to 75 percent of the power at the real top speed) = 0.44 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime     2}
 			{TurnRadius   8}
 			{TurnStop   0.8}
-			{Gears  0.1 0.2 0.3 1}
-			{RearGears 0.28}
+			{Gears 0.12 0.22 0.38 0.62 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Landsverk L-60 type 5-speed planetary Toldi (toldi_l60), 5 forward [E]: real 6 11 19 31 50 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears  0.1 0.2 0.3 1}
+			{RearGears 0.12}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of toldi_l60, 1 gear [E]: real 6 km/h as share of the top forward speed; was {RearGears 0.28}
+			{MaxSlope 40}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 40 deg [H1] (83.9 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
 		}
 		{FuelBag
 			{volume 470 }
@@ -140,7 +141,7 @@
 			{remain 470 }
 			{fuel "fuel"}
 		}
-		{speed {Normal 50} {Fast 50}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 28} {Slow 28}}
+		{speed {Normal 33.33} {Fast 33.33}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 50 km/h); was {speed {Normal 50} {Fast 50}} (set 2026-12-04 from {speed {Normal 28} {Slow 28}})
 	}
 
 	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst):

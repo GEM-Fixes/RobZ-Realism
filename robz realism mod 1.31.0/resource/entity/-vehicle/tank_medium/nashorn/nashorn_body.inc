@@ -158,17 +158,18 @@
 {Chassis
 	("tank_trace" fx("tracks_mid") step(0.56) len(0.167))
 	{Locomotion ("locomotion")
-		{MaxSpeed 40}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 40 km/h [H]; was {MaxSpeed	 27}
+		{MaxSpeed 26.67}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 26.67 km/h = 2/3 x real 40 km/h [H]; was {MaxSpeed 40} (set 2026-12-04 from {MaxSpeed	 27})
 		{maxSpeedAtMaxTurn 4}
-		{StartTime	  45}
+		{StartTime 19.7}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 12.5 hp/t (300 hp [H], 24 t [H]): pull in top gear = 0.75 x P / (m x 0.74 x V real 40 km/h, middle of the top gear) = 0.85 m/s2, less rolling 0.048 x g [E]; StartTime = game top / (pull - rolling); was {StartTime	  45}
 		{TurnTime  	  19}
 		{TurnStart  1.4}
 		{BrakeTime    1}
-		{StopTime     2}
+		{StopTime 15.7}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.048 x g [E] (class figure 0.05 lowered to 75 percent of the power at the real top speed) = 0.47 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime     2}
 		{TurnRadius   8}
 		{TurnStop   0.8}
-		{Gears  0.1 0.2 0.3 1}
-		{RearGears 0.28}
+		{Gears 0.107 0.2 0.324 0.486 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of ZF SSG 76 6F 1R synchromesh (ssg76), 6 forward [E]: real 4.5 8.4 13.6 20.4 29.4 42 km/h, share of top; 6 gears, engine takes 5: 1st, top and 3 spread between; game per gear = share x MaxSpeed (2/3 x real); was {Gears  0.1 0.2 0.3 1}
+		{RearGears 0.11}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of ssg76, 1 gear [E]: real 4.6 km/h as share of the top forward speed; was {RearGears 0.28}
+		{MaxSlope 30}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 30 deg [H1] (57.7 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
 	}
 	{FuelBag
 		{volume 470 }
@@ -176,7 +177,7 @@
 		{remain 470 }
 		{fuel "fuel"}
 	}
-	{speed {Normal 40} {Fast 40}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 27} {Slow 27}}
+	{speed {Normal 26.67} {Fast 26.67}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 40 km/h); was {speed {Normal 40} {Fast 40}} (set 2026-12-04 from {speed {Normal 27} {Slow 27}})
 	{DisableMoveWhileFiring}
 }
 ; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst), job otmedium:

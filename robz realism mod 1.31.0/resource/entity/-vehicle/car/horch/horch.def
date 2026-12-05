@@ -50,8 +50,12 @@
 		{thickness 0.3}
 	}
 	{Chassis
-		{Locomotion ("locomotion") {MaxSpeed 90}}	; 2026-12-04 speed hand edit (owner: "139.1 full speed"): top speed 90 km/h [E]; was {Locomotion ("locomotion")} with MaxSpeed 25 from the macro
-		{speed {Normal 90} {Fast 90}}	; 2026-12-04 speed hand edit (owner: "139.1 full speed"): one top speed, Slow left to the engine (0.45 x top); was no own speed block
+		{Locomotion ("locomotion") {MaxSpeed 60}	; 2026-12-04 speed23 hand edit (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 60 km/h = 2/3 x real 90 km/h [E]; was {MaxSpeed 90} (set 2026-12-04 from MaxSpeed 25 of the macro) | 2026-12-04 speed23 hand edit (owner: "Add their historical gear ratios and slope modifiers and limits as well"): block opened to take the keys below; was one line
+			{Gears 0.132 0.228 0.444 0.799 1}	; 2026-12-04 speed23 hand edit (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Horch 4F + Gelaendegang 1R Kfz 15, Horch 901 (horch_901), 5 forward [E]: real 11.9 20.5 40 71.9 90 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was the macro gears
+			{RearGears 0.133}	; 2026-12-04 speed23 hand edit (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of horch_901, 1 gear [E]: real 12 km/h as share of the top forward speed; was the macro reverse gears
+			{MaxSlope 17}	; 2026-12-04 speed23 hand edit (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 17 deg [E], rear-drive class figure (about 30 percent), no figure for this vehicle; the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default 30 deg
+		}
+		{speed {Normal 60} {Fast 60}}	; 2026-12-04 speed23 hand edit (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 90 km/h), Slow left to the engine (0.45 x top); was {speed {Normal 90} {Fast 90}}
 		("car_trace" fx("tracewheel03") step(0.08) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))
 		("car_trace" fx("tracewheel03") step(0.08) wheell("wlr") wheelr("wrr") bonel("FXtraceL2") boner("FXtraceR2"))
 	}

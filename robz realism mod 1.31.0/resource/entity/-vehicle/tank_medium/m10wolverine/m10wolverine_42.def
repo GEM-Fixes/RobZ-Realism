@@ -234,17 +234,18 @@
 	{Chassis
 		("tank_trace" fx("tracks_mid") step(0.50) len(0.6))
 		{Locomotion ("locomotion")
-			{MaxSpeed 48}	; 2026-12-04 speedset (owner: "M10 and achilles 48"): top speed 48 km/h [H1]; was {maxspeed   34}
+			{MaxSpeed 32}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 32 km/h = 2/3 x real 48 km/h [H1]; was {MaxSpeed 48} (set 2026-12-04 from {maxspeed   34})
 			{maxSpeedAtMaxTurn 4.5}
-			{StartTime  30}
+			{StartTime 36.6}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 12.5 hp/t (375 hp [H], 29.9 t [H]): pull in top gear = 0.75 x P / (m x 0.83 x V real 48 km/h, middle of the top gear) = 0.63 m/s2, less rolling 0.04 x g [E]; StartTime = game top / (pull - rolling); was {StartTime  30}
 			{TurnTime   17}
 			{TurnStart  1.7}
 			{TurnRadius 10}
 			{TurnStop   0.7}
 			{BrakeTime  1.5}
-			{StopTime   2.5}
-			{Gears   0.1 0.23 0.32 1}
-			{RearGears  0.27}
+			{StopTime 22.7}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.04 x g [E] (class figure 0.05 lowered to 75 percent of the power at the real top speed) = 0.39 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime   2.5}
+			{Gears 0.098 0.236 0.41 0.657 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Spicer synchromesh 5F 1R M3/M4 medium family (m4_synchro), 5 forward [H]: real 4.1 9.9 17.2 27.6 42 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears   0.1 0.23 0.32 1}
+			{RearGears 0.129}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of m4_synchro, 1 gear [H]: real 5.4 km/h as share of the top forward speed; was {RearGears  0.27}
+			{MaxSlope 26.6}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 26.6 deg [H] (50.1 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
 		}
 		{FuelBag
 			{volume 750 }
@@ -252,7 +253,7 @@
 			{remain 750 }
 			{fuel "fuel"}
 		}
-		{speed {Normal 48} {Fast 48}}	; 2026-12-04 speedset (owner: "M10 and achilles 48"): one top speed; was {speed {Normal 34} {Slow 34}}
+		{speed {Normal 32} {Fast 32}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 48 km/h); was {speed {Normal 48} {Fast 48}} (set 2026-12-04 from {speed {Normal 34} {Slow 34}})
 		{DisableMoveWhileFiring}
 	}
 	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst), job otmedium:

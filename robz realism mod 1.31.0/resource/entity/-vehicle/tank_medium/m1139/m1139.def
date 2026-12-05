@@ -95,22 +95,23 @@
 	{Chassis
 		("tank_trace" fx("tracks_mid") step(0.52) len(0.1))
 		{Locomotion ("locomotion")
-			{MaxSpeed 32}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 32 km/h [H]; was {MaxSpeed   31}
+			{MaxSpeed 21.33}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 21.33 km/h = 2/3 x real 32 km/h [H]; was {MaxSpeed 32} (set 2026-12-04 from {MaxSpeed   31})
 			(mod "mp"
-				{maxspeed 32}	; 2026-12-04 speed hand edit (owner: "139.1 full speed"): multiplayer top speed 32 km/h [H]; was {maxspeed   27}
+				{MaxSpeed 21.33}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 21.33 km/h = 2/3 x real 32 km/h [H]; was {maxspeed 32} ; 2026-12-04 speed hand edit (owner: "139.1 full speed"): multiplayer top speed 32 km/h [H]; was {maxspeed   27}
 			)
 			{maxSpeedAtMaxTurn 12}
-			{StartTime 26}
+			{StartTime 20}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 9.4 hp/t (105 hp [H1], 11.2 t [H]): pull in top gear = 0.75 x P / (m x 0.8 x V real 32 km/h, middle of the top gear) = 0.74 m/s2, less rolling 0.045 x g [E]; StartTime = game top / (pull - rolling); was {StartTime 26}
 			{TurnTime 14}
 			{TurnStart 1.4}
 			{BrakeTime   1}
-			{StopTime    2}
+			{StopTime 13.4}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.045 x g [E] (class figure 0.05 lowered to 75 percent of the power at the real top speed) = 0.44 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime    2}
 			{TurnRadius  8}
 			{TurnStop   0.7}
-			{Gears  0.1 0.25 0.7 1}	; 2026-12-04 speed hand edit (owner: "139.1 full speed"): top gear 1 added so the top speed 32 km/h is reached (the engine caps at MaxSpeed x top gear); was {Gears  0.1 0.25 0.7}
-			{RearGears 0.34}
+			{Gears 0.113 0.2 0.334 0.6 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Fiat-Ansaldo 4F 1R x 2-range 8F 2R M11/39 to M14/41 (ital_4x2), 8 forward [E]: real 3.6 6.4 6.6 10.7 11.8 17.8 19.2 32 km/h, share of top; 8 gears, engine takes 5: 1st, top and 3 spread between; game per gear = share x MaxSpeed (2/3 x real); was {Gears  0.1 0.25 0.7 1} ; 2026-12-04 speed hand edit (owner: "139.1 full speed"): top gear 1 added so the top speed 32 km/h is reached (the engine caps at MaxSpeed x top gear); was {Gears  0.1 0.25 0.7}
+			{RearGears 0.113 0.2}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of ital_4x2, 2 gears [E]: real 3.6 6.4 km/h as share of the top forward speed; was {RearGears 0.34}
+			{MaxSlope 40}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 40 deg [H1] (83.9 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
 		}
-		{speed {Normal 32} {Fast 32}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed
+		{speed {Normal 21.33} {Fast 21.33}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 32 km/h); was {speed {Normal 32} {Fast 32}}
 		(mod "mp"
 			{FuelBag
 				{volume 320 }
@@ -118,9 +119,7 @@
 				{remain 320 }
 				{fuel "fuel"}
 			}
-			{speed
-				{Normal 32} {Fast 32}	; 2026-12-04 speed hand edit (owner: "139.1 full speed"): multiplayer speed block set to the top speed 32 km/h [H]; was {Normal  10}
-			}
+			{speed {Normal 21.33} {Fast 21.33}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 32 km/h); was {speed {Normal 32} {Fast 32}}
 		)
 	}
 	{Extension "m1139.mdl"}

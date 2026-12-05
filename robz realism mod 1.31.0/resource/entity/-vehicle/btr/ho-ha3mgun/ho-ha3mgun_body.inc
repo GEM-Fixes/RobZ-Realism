@@ -225,17 +225,18 @@
 	("tank_trace_track" fx("tracks_mid") step(0.52) len(1.0) boneleft("FXtraceL2") boneright("FXtraceR2"))
 	("car_trace" fx("tracewheel02") step(0.09) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))
 	{Locomotion ("locomotion")
-		{MaxSpeed 50}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 50 km/h [H]; was {MaxSpeed	35}
+		{MaxSpeed 33.33}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 33.33 km/h = 2/3 x real 50 km/h [H]; was {MaxSpeed 50} (set 2026-12-04 from {MaxSpeed	35})
 		{maxSpeedAtMaxTurn 6}
-		{StartTime	30}
+		{StartTime 11}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 20.6 hp/t (134 hp [H1], 6.5 t [H1]): pull in top gear = 0.85 x P / (m x 0.8 x V real 50 km/h, middle of the top gear) = 1.18 m/s2, less rolling 0.035 x g [E]; StartTime = game top / (pull - rolling); was {StartTime	30}
 		{BrakeTime	1.5}
-		{StopTime	2.5}
+		{StopTime 27}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.035 x g [E] = 0.34 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime	2.5}
 		{TurnRadius	8}
-		{Gears  0.1 0.2 0.3 1}
-		{RearGears  0.25}
+		{Gears 0.078 0.157 0.323 0.592 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of 4F1R x 2 ranges 8F2R off-road truck SPA Dovunque 35, Lancia 3Ro, SOMUA (truck_4x2range_generic), 5 forward [E]: real 4.7 9.4 19.4 35.5 60 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears  0.1 0.2 0.3 1}
+		{RearGears 0.128}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of truck_4x2range_generic, 1 gear [E]: real 7.7 km/h as share of the top forward speed; was {RearGears  0.25}
 
+		{MaxSlope 20}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 20 deg [E], wheeled class figure, drive not known, no figure for this vehicle; the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
 	}
-	{speed {Normal 50} {Fast 50}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 35} {Slow 35}}
+	{speed {Normal 33.33} {Fast 33.33}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 50 km/h); was {speed {Normal 50} {Fast 50}} (set 2026-12-04 from {speed {Normal 35} {Slow 35}})
 	{FuelBag
 		{volume 200 }
 		{rate	10 }

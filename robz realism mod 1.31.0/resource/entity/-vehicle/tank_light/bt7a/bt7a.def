@@ -145,17 +145,18 @@
 	{Chassis
 		("tank_trace_ex" fx("tracks_sm") step(0.3) len(1.0) boneleft("wheell4") boneright("wheelr4"))
 		{Locomotion ("locomotion")
-			{MaxSpeed 50}	; 2026-12-04 speedset (owner: "bt tanks, tracked"): top speed 50 km/h [E]; was {maxspeed   40}
+			{MaxSpeed 33.33}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 33.33 km/h = 2/3 x real 50 km/h [E]; was {MaxSpeed 50} (set 2026-12-04 from {maxspeed   40})
 			{maxSpeedAtMaxTurn 6}
-			{StartTime  25}
+			{StartTime 9.3}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 28.6 hp/t (400 hp [H1], 14 t [H1]): pull in top gear = 0.75 x P / (m x 0.78 x V real 50 km/h, middle of the top gear) = 1.48 m/s2, less rolling 0.05 x g [E]; StartTime = game top / (pull - rolling); was {StartTime  25}
 			{TurnTime   13}
 			{TurnStart  1.1}
 			{TurnRadius 7}
 			{TurnStop   0.6}
 			{BrakeTime  1.5}
-			{StopTime   2.5}
-			{Gears  0.1 0.2 0.3 1}
-			{RearGears  0.2}
+			{StopTime 18.9}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.05 x g [E] = 0.49 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime   2.5}
+			{Gears 0.25 0.55 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of BT-7 1937 3F1R (bt7_3sp), 3 forward [E]: real 13 28.6 52 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears  0.1 0.2 0.3 1}
+			{RearGears 0.25}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of bt7_3sp, 1 gear [E]: real 13 km/h as share of the top forward speed; was {RearGears  0.2}
+			{MaxSlope 42}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 42 deg [H1] (90 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
 		}
 		{FuelBag
 			{volume 360 }
@@ -163,7 +164,7 @@
 			{remain 360 }
 			{fuel "fuel"}
 		}
-		{speed {Normal 50} {Fast 50}}	; 2026-12-04 speedset (owner: "bt tanks, tracked"): one top speed; was {speed {Normal 40} {Slow 40}}
+		{speed {Normal 33.33} {Fast 33.33}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 50 km/h); was {speed {Normal 50} {Fast 50}} (set 2026-12-04 from {speed {Normal 40} {Slow 40}})
 	}
 	{sensor
 		{visor "back"

@@ -85,17 +85,18 @@
 	{Chassis
 		("tank_trace" fx("tracks_sm") step(0.3) len(0.25))
 		{Locomotion ("locomotion")
-			{MaxSpeed 45}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 45 km/h [H1]; was {maxspeed   32}
+			{MaxSpeed 30}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 30 km/h = 2/3 x real 45 km/h [H1]; was {MaxSpeed 45} (set 2026-12-04 from {maxspeed   32})
 			{maxSpeedAtMaxTurn 4}
-			{StartTime  35}
+			{StartTime 28.3}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 13.3 hp/t (400 hp [H1], 30 t [H]): pull in top gear = 0.75 x P / (m x 0.8 x V real 45 km/h, middle of the top gear) = 0.75 m/s2, less rolling 0.046 x g [E]; StartTime = game top / (pull - rolling); was {StartTime  35}
 			{TurnStart  1.8}
 			{TurnTime   20}
 			{TurnRadius 10}
 			{TurnStop   1}
 			{BrakeTime  2}
-			{StopTime   3}
-			{Gears   0.1 0.21 0.31 1}
-			{RearGears  0.2}
+			{StopTime 18.5}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.046 x g [E] (class figure 0.05 lowered to 75 percent of the power at the real top speed) = 0.45 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime   3}
+			{Gears 0.111 0.2 0.334 0.6 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Japanese 4F 1R x high/low range 8F 2R (chi_4x2), 8 forward [E]: real 4.9 8.8 9 14.7 16.3 24.4 26.4 44 km/h, share of top; 8 gears, engine takes 5: 1st, top and 3 spread between; game per gear = share x MaxSpeed (2/3 x real); was {Gears   0.1 0.21 0.31 1}
+			{RearGears 0.111 0.2}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of chi_4x2, 2 gears [E]: real 4.9 8.8 km/h as share of the top forward speed; was {RearGears  0.2}
+			{MaxSlope 30}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 30 deg [E], fully tracked class figure (60 percent), no figure for this vehicle; the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
 		}
 		{FuelBag
 			{volume 720 }
@@ -103,7 +104,7 @@
 			{remain 720 }
 			{fuel "fuel"}
 		}
-		{speed {Normal 45} {Fast 45}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 32} {Slow 32}}
+		{speed {Normal 30} {Fast 30}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 45 km/h); was {speed {Normal 45} {Fast 45}} (set 2026-12-04 from {speed {Normal 32} {Slow 32}})
 	}
 
 	{Extension "chi-to.mdl"}

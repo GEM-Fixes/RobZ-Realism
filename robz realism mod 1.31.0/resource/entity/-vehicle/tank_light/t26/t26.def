@@ -124,17 +124,18 @@
 	{Chassis
 		("tank_trace" fx("tracks_sm2") step(0.15) len(0.6))
 		{Locomotion ("locomotion")
-			{maxspeed   31}
+			{MaxSpeed 20.67}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 20.67 km/h = 2/3 x real 31 km/h [H]; was {maxspeed   31}
 			{maxSpeedAtMaxTurn 6}
-			{StartTime  28}
+			{StartTime 19.5}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 9.4 hp/t (97 hp [H], 10.3 t [H]): pull in top gear = 0.75 x P / (m x 0.81 x V real 31 km/h, middle of the top gear) = 0.76 m/s2, less rolling 0.047 x g [E]; StartTime = game top / (pull - rolling); was {StartTime  28}
 			{TurnTime   15}
 			{TurnStart  1.1}
 			{TurnRadius 7}
 			{TurnStop   0.7}
 			{BrakeTime  1}
-			{StopTime   2}
-			{Gears   0.1 0.2 0.3 1}
-			{RearGears  0.25}
+			{StopTime 12.5}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.047 x g [E] (class figure 0.05 lowered to 75 percent of the power at the real top speed) = 0.46 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime   2}
+			{Gears 0.119 0.219 0.381 0.619 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of T-26 Vickers 6-ton 5F1R (t26_5sp), 5 forward [E]: real 3.7 6.8 11.8 19.2 31 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears   0.1 0.2 0.3 1}
+			{RearGears 0.119}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of t26_5sp, 1 gear [E]: real 3.7 km/h as share of the top forward speed; was {RearGears  0.25}
+			{MaxSlope 40}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 40 deg [H] (83.9 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
 		}
 		{FuelBag
 			{volume 295 }
@@ -142,7 +143,7 @@
 			{remain 295 }
 			{fuel "fuel"}
 		}
-		{speed {Normal 31} {Fast 31}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 31} {Slow 31}}
+		{speed {Normal 20.67} {Fast 20.67}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 31 km/h); was {speed {Normal 31} {Fast 31}} (set 2026-12-04 from {speed {Normal 31} {Slow 31}})
 	}
 
 	{Extension "t-26_1939.mdl"}

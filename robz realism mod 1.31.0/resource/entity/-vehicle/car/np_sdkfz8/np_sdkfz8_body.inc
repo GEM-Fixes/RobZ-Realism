@@ -60,14 +60,15 @@
 {mass 15000}
 {Chassis
 	{Locomotion ("locomotion")
-		{MaxSpeed 51}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 51 km/h [H]; was {MaxSpeed	30}
+		{MaxSpeed 34}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 34 km/h = 2/3 x real 51 km/h [H]; was {MaxSpeed 51} (set 2026-12-04 from {MaxSpeed	30})
 		{maxSpeedAtMaxTurn 6}
-		{StartTime	20}
+		{StartTime 25.5}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 12.6 hp/t (185 hp [H1], 14.7 t [H1]): pull in top gear = 0.85 x P / (m x 0.79 x V real 51 km/h, middle of the top gear) = 0.71 m/s2, less rolling 0.035 x g [E]; StartTime = game top / (pull - rolling); was {StartTime	20}
 		{BrakeTime	1.5}
-		{StopTime	2.5}
+		{StopTime 27.5}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.035 x g [E] = 0.34 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime	2.5}
 		{TurnRadius	8}
-		{Gears  0.2 0.3 0.4 1}
-		{RearGears  0.25}
+		{Gears 0.1 0.2 0.378 0.578 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of ZF 4F1R x 2 ranges 8F2R, Sd.Kfz. 8 DB 10 (zf_12t), 5 forward [E]: real 5.1 10.2 19.3 29.5 51 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears  0.2 0.3 0.4 1}
+		{RearGears 0.178}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of zf_12t, 1 gear [E]: real 9.1 km/h as share of the top forward speed; was {RearGears  0.25}
+		{MaxSlope 24}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 24 deg [H1] (44.5 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
 	}
 	{FuelBag
 		{volume 250}
@@ -75,7 +76,7 @@
 		{remain 250 }
 		{fuel "fuel"}
 	}
-	{speed {Normal 51} {Fast 51}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 30} {Slow 30}}
+	{speed {Normal 34} {Fast 34}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 51 km/h); was {speed {Normal 51} {Fast 51}} (set 2026-12-04 from {speed {Normal 30} {Slow 30}})
 }
 
 {extender "inventory"

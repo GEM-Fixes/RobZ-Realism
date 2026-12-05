@@ -158,17 +158,18 @@
 {Chassis
 	("tank_trace" fx("tracks_mid") step(0.56) len(0.3))
 	{Locomotion ("locomotion")
-		{MaxSpeed 42}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 42 km/h [H]; was {maxspeed   24}
+		{MaxSpeed 28}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 28 km/h = 2/3 x real 42 km/h [H]; was {MaxSpeed 42} (set 2026-12-04 from {maxspeed   24})
 		{maxSpeedAtMaxTurn 5}
-		{StartTime  25}
+		{StartTime 21.9}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 14.3 hp/t (150 hp [H1], 10.5 t [H]): pull in top gear = 0.75 x P / (m x 0.81 x V real 42 km/h, middle of the top gear) = 0.85 m/s2, less rolling 0.05 x g [E]; StartTime = game top / (pull - rolling); was {StartTime  25}
 		{TurnStart  1.7}
 		{TurnTime   15}
 		{TurnRadius 10}
 		{TurnStop   0.9}
 		{BrakeTime  1}
-		{StopTime   2}
-		{Gears   0.1 0.2 0.3 1}
-		{RearGears  0.3}
+		{StopTime 15.9}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.05 x g [E] = 0.49 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime   2}
+		{Gears 0.119 0.219 0.381 0.619 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Praga-Wilson Typ CV preselector 5F1R (praga_wilson_cv), 5 forward [E]: real 5 9.2 16 26 42 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears   0.1 0.2 0.3 1}
+		{RearGears 0.119}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of praga_wilson_cv, 1 gear [E]: real 5 km/h as share of the top forward speed; was {RearGears  0.3}
+		{MaxSlope 30}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 30 deg [H] (57.7 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
 	}
 	{FuelBag
 		{volume 220 }
@@ -176,7 +177,7 @@
 		{remain 220 }
 		{fuel "fuel"}
 	}
-	{speed {Normal 42} {Fast 42}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 18}}
+	{speed {Normal 28} {Fast 28}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 42 km/h); was {speed {Normal 42} {Fast 42}} (set 2026-12-04 from {speed {Normal 18}})
 	{DisableMoveWhileFiring}
 }
 {bone "turret"

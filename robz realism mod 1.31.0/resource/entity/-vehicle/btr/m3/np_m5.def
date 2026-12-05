@@ -104,11 +104,13 @@
 
 	{Chassis
 		{Locomotion ("locomotion")
-			{MaxSpeed 68}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 68 km/h [H]; was {MaxSpeed 35}
+			{MaxSpeed 45.33}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 45.33 km/h = 2/3 x real 68 km/h [H]; was {MaxSpeed 68} (set 2026-12-04 from {MaxSpeed 35})
 			{maxSpeedAtMaxTurn 6}
-			{StartTime	30}
-			{Gears  0.1 0.2 0.3 1}
-			{RearGears 0.25}
+			{StartTime 38.3}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 15.8 hp/t (141 hp [H], 8.92 t [H]): pull in top gear = 0.85 x P / (m x 0.79 x V real 68 km/h, middle of the top gear) = 0.67 m/s2, less rolling 0.035 x g [E]; StartTime = game top / (pull - rolling); was {StartTime	30}
+			{Gears 0.1 0.2 0.377 0.578 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of IHC 4F1R + two-speed transfer M5/M5A1/M14/M17 (m5ht_ihc), 5 forward [E]: real 6.8 13.5 25.5 39.1 67.6 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears  0.1 0.2 0.3 1}
+			{RearGears 0.179}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of m5ht_ihc, 1 gear [E]: real 12.1 km/h as share of the top forward speed; was {RearGears 0.25}
+				{StopTime 30}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.035 x g [E] = 0.34 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it, capped at 30 s [E]: it is also the coasting slow-down, so the low gears pull a little more than real; was 4 from resource/properties/armoredcar.ext:148 (via resource/entity/-vehicle/btr/m3/np_m5.def:106)
+			{MaxSlope 31}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 31 deg [H] (60.1 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
 		}
 		{FuelBag
 			{volume 230 }
@@ -116,7 +118,7 @@
 			{remain 230 }
 			{fuel "fuel"}
 		}
-		{speed {Normal 68} {Fast 68}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 35} {Slow 35}}
+		{speed {Normal 45.33} {Fast 45.33}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 68 km/h); was {speed {Normal 68} {Fast 68}} (set 2026-12-04 from {speed {Normal 35} {Slow 35}})
 		; left track must be first
 		("tank_trace" fx("tracks_sm") step(0.3) len(0.4) boneleft("wheell4") boneright("wheelr4"))
 		("car_trace" fx("tracewheel01") step(0.09) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))

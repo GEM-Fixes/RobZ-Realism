@@ -135,10 +135,10 @@
 	{Chassis
 		("tank_trace" fx("tracks_sm2") step(0.15) len(0.09))
 		{Locomotion ("locomotion")
-			{MaxSpeed 37}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 37 km/h [H]; was {MaxSpeed	       25.9} ;37 км/ч * 0.7 - масштаб скорости
-			{StartTime	30.56}	;масса / (60 л/с * 3)
+			{MaxSpeed 24.67}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 24.67 km/h = 2/3 x real 37 km/h [H]; was {MaxSpeed 37} (set 2026-12-04 from {MaxSpeed	       25.9} ;37 км/ч * 0.7 - масштаб скорости)
+			{StartTime 23.5}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 10.9 hp/t (60 hp [H1], 5.5 t [H]): pull in top gear = 0.75 x P / (m x 0.81 x V real 37 km/h, middle of the top gear) = 0.73 m/s2, less rolling 0.045 x g [E]; StartTime = game top / (pull - rolling); was {StartTime	30.56} ;масса / (60 л/с * 3)
 			{BrakeTime	0.88}
-			{StopTime	2.09}
+			{StopTime 15.5}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.045 x g [E] (class figure 0.05 lowered to 75 percent of the power at the real top speed) = 0.44 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime	2.09}
 			{maxSpeedAtMaxTurn     6.19}
 			{TurnTime	8.95}
 			{TurnStart	1.97}
@@ -146,8 +146,11 @@
 			{TurnRadius	8.28}
 		;	{Gears      0.2 0.8 1.0}
 		;	{RearGears  0.2}
+					{Gears 0.119 0.219 0.381 0.619 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of ZF FG 35 5F1R Pz I A (zf_fg35), 5 forward [E]: real 4.4 8.1 14.1 22.9 37 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was 0.2 0.3 0.5 0.7 1 from resource/properties/tank_unarmed.ext:538 (via resource/entity/-vehicle/tank_light/pz1/pz1.def:137)
+				{RearGears 0.119}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of zf_fg35, 1 gear [E]: real 4.4 km/h as share of the top forward speed; was 0.2 0.5 from resource/properties/tank_unarmed.ext:539 (via resource/entity/-vehicle/tank_light/pz1/pz1.def:137)
+			{MaxSlope 30}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 30 deg [H] (57.7 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
 		}
-		{speed {Normal 37} {Fast 37}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed
+		{speed {Normal 24.67} {Fast 24.67}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 37 km/h); was {speed {Normal 37} {Fast 37}}
 		{FuelBag
 			{volume 140 }	; liters
 			{rate	20.00}	;1.0 liters per kilometer * 20 - масштаб потребления топлива

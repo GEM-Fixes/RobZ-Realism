@@ -74,9 +74,9 @@
 	{Chassis
 		("tank_trace" fx("tracks_sm2") step(0.15) len(0.50))
 		{Locomotion ("locomotion")
-			{MaxSpeed 40}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 40 km/h [H]; was 25 (not on a line of this def)
+			{MaxSpeed 26.67}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 26.67 km/h = 2/3 x real 40 km/h [H]; was {MaxSpeed 40} (set 2026-12-04 from 25 (not on a line of this def))
 			(mod "mp"
-				{MaxSpeed 40}
+				{MaxSpeed 26.67}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 26.67 km/h = 2/3 x real 40 km/h [H]; was {MaxSpeed 40}
 				{maxSpeedAtMaxTurn 20}
 				{StartTime 20}
 				{TurnTime 12}
@@ -88,12 +88,15 @@
 				{Gears  0.1 0.25 0.7 1}	; 2026-12-04 speed hand edit (owner: "139.1 full speed"): top gear 1 added so the top speed 40 (multiplayer) km/h is reached (the engine caps at MaxSpeed x top gear); was {Gears  0.1 0.25 0.7}
 				{RearGears  0.43}
 			)
+							{Gears 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Borgward B IV single ratio 1F1R (borgward_b4), 1 forward [H1]: real 38 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was 0.2 0.3 0.5 0.7 1 from resource/properties/tank_unarmed.ext:538 (via resource/entity/-vehicle/btr/sdkfz301wanze/sdkfz301wanze.def:76)
+						{RearGears 0.263}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of borgward_b4, 1 gear [H1]: real 10 km/h as share of the top forward speed; was 0.2 0.5 from resource/properties/tank_unarmed.ext:539 (via resource/entity/-vehicle/btr/sdkfz301wanze/sdkfz301wanze.def:76)
+					{StartTime 7.5}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 22.6 hp/t (78 hp [H1], 3.45 t [H1]): pull in top gear = 0.8 x P / (m x 0.85 x V real 40 km/h, middle of the top gear) = 1.43 m/s2, less rolling 0.045 x g [E]; StartTime = game top / (pull - rolling); was 6 from resource/properties/tank_unarmed.ext:531 (via resource/entity/-vehicle/btr/sdkfz301wanze/sdkfz301wanze.def:76)
+				{StopTime 16.8}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.045 x g [E] = 0.44 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was 1 from resource/properties/tank_unarmed.ext:535 (via resource/entity/-vehicle/btr/sdkfz301wanze/sdkfz301wanze.def:76)
+			{MaxSlope 24}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 24 deg [E], half-track class figure (about 45 percent), no figure for this vehicle; the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
 		}
-		{speed {Normal 40} {Fast 40}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed
+		{speed {Normal 26.67} {Fast 26.67}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 40 km/h); was {speed {Normal 40} {Fast 40}}
 		(mod "mp"
-			{speed
-				{Normal 40} {Fast 40}	; 2026-12-04 speed hand edit (owner: "139.1 full speed"): multiplayer speed block set to the top speed 40 km/h [H]; was {Normal  25}
-			}
+			{speed {Normal 26.67} {Fast 26.67}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 40 km/h); was {speed {Normal 40} {Fast 40}}
 		)
 	}
 	{Extension "sdkfz301wanze.mdl"}

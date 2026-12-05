@@ -172,17 +172,18 @@
 	{Chassis
 		("tank_trace" fx("tracks_big") step(0.47) len(0.75))
 		{Locomotion ("locomotion")
-			{MaxSpeed 34}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 34 km/h [H]; was {Maxspeed   21}
+			{MaxSpeed 22.67}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 22.67 km/h = 2/3 x real 34 km/h [H]; was {MaxSpeed 34} (set 2026-12-04 from {Maxspeed   21})
 			{maxSpeedAtMaxTurn 2.5}
-			{StartTime  63}
+			{StartTime 17.5}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 9.8 hp/t (700 hp [H], 71.7 t [H]): pull in top gear = 0.75 x P / (m x 0.73 x V real 34 km/h, middle of the top gear) = 0.79 m/s2, less rolling 0.044 x g [E]; StartTime = game top / (pull - rolling); was {StartTime  63}
 			{BrakeTime  3.0}
-			{StopTime   4.0}
+			{StopTime 14.6}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.044 x g [E] (class figure 0.05 lowered to 75 percent of the power at the real top speed) = 0.43 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime   4.0}
 			{TurnStart  2}
 			{TurnTime   33}
 			{TurnStop   1.1}
 			{TurnRadius  14}
-			{Gears      0.13 0.21 0.31 1.0}
-			{RearGears  0.1 0.2}
+			{Gears 0.063 0.137 0.202 0.46 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Maybach Olvar OG 40 12 16 B (olvar_tiger2), 8 forward [E]: real 2.6 3.9 5.7 8.4 12.9 19.1 27.9 41.5 km/h, share of top; 8 gears, engine takes 5: 1st, top and 3 spread between; game per gear = share x MaxSpeed (2/3 x real); was {Gears      0.13 0.21 0.31 1.0}
+			{RearGears 0.058 0.089 0.128 0.188}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of olvar_tiger2, 4 gears [E]: real 2.4 3.7 5.3 7.8 km/h as share of the top forward speed; was {RearGears  0.1 0.2}
+			{MaxSlope 35}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 35 deg [H] (70 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
 		}
 		{FuelBag
 			{volume 865 }
@@ -190,7 +191,7 @@
 			{remain 865 }
 			{fuel "fuel"}
 		}
-		{speed {Normal 34} {Fast 34}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 10} {Slow 12}}
+		{speed {Normal 22.67} {Fast 22.67}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 34 km/h); was {speed {Normal 34} {Fast 34}} (set 2026-12-04 from {speed {Normal 10} {Slow 12}})
 		{DisableMoveWhileFiring}
 	}
 	{Extension "jagdtiger.mdl"}

@@ -11,6 +11,38 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Minor bleeding class, worsening to major, fragment wounds by blast zone (wave 23, 2026-12-04, not run in the game)
+
+- Owner: "All damage over 10 should cause a new minor bleeding class at 1/4 damage rate. Minor bleeding can worsen to major bleeding if the tag is prompted multiple times. Both end the same way. They cannot stack. The blast zones fragmentation percent chance should also chance bleeding based on the established realistic amounts of receiving some shrapnel"
+- Two bleeding classes, one timer, no stacking. Major stays as before (7 HP at the start, 10 HP every 5 s, same
+  start rolls). Minor is new: 2.5 HP every 5 s (1/4), orange "minor bleeding" report, no wound cry.
+- Minor starts on every hit with a known damage over 10 that does not start major: body bullet rows (15-60 HP),
+  foot rows (rand_damage2 18.75+), wire (20), falling parts (40-120), hangfire (50) and melee blows over 10
+  (blow damage is the command value). Burns, drowning, falls and lethal rows do not bleed.
+- Worsening: the 3rd minor start in one bleeding switches it to major; a major roll switches at once. Both end
+  through bleed_end (bandage, 10 s quiet, vehicle, death), which clears every class and count tag.
+- Blast: the flat 10 % bleed roll is gone. Each blast hit a man survives rolls a fragment wound by zone: near
+  45 %, mid 37 %, far 30 % (bell law of notes/robz-blast-curve-proposal.md 7.2 averaged over each zone); 22 % of
+  fragment wounds are major, so major per blast hit is at most 9.9 % (was 10 %). Blast scaling and zone damage
+  unchanged.
+- 5 named alerts (notes/robz-script-alerts.md). Sub-mod robz blast test range has its own human.inc: not changed,
+  it would need the same change.
+- Files: set/interaction_entity/human.inc. BALANCE 0zzzza (and 0za); open: N-186.
+
+## Vehicle speeds at 2/3 of real, historical gears and slope limits (wave 23, 2026-12-04, not run in the game)
+
+- Owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real. Add their historical gear ratios and slope modifiers and limits as well"
+- MaxSpeed = real road speed x 2/3 on 471 tank, carrier and car defs; Goliath at the real speed. Normal = Fast =
+  MaxSpeed, Slow 0.45 x. robz_crash.inc speed bands scaled the same way (real km/h entered at 2/3).
+- Each vehicle got its historical gearbox as Gears / RearGears (share of top speed per gear, at most 5 in the
+  engine), its historical slope limit as MaxSlope (class figure where none was found) and StartTime / StopTime
+  from power and weight, so climbs and acceleration follow power to weight.
+- Not changed: towed guns, planes, boats, trains, carried weapons (267 rows, listed). 90 defs are short of
+  their slope limit by power and 21 have no power figure: listed, not bent. Pather profiles: proposal only.
+- Files: about 450 vehicle defs and includes under entity/-vehicle, set/interaction_entity/robz_crash.inc,
+  49 sub-mod copies regenerated (robz shrapnel canister). BALANCE 0zzzw; notes/robz-gearboxes-and-slopes.md;
+  open: N-181.
+
 ## Anti-tank rifle loads: SAS and Paramarines, named assistants (wave 23, 2026-12-04, not run in the game)
 
 - Owner: "give sas 20,20 in all years name a normal non specialist rifle man as an assistant."

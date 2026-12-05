@@ -40,8 +40,14 @@
 
 	{mass 5000}
 	{Chassis
-		{Locomotion ("locomotion") {MaxSpeed 72}}	; 2026-12-04 speed hand edit (owner: "139.1 full speed"): top speed 72 km/h [E]; was {Locomotion ("locomotion")} with MaxSpeed 25 from the macro
-		{speed {Normal 72} {Fast 72}}	; 2026-12-04 speed hand edit (owner: "139.1 full speed"): one top speed, Slow left to the engine (0.45 x top); was no own speed block
+		{Locomotion ("locomotion") {MaxSpeed 48}	; 2026-12-04 speed23 hand edit (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 48 km/h = 2/3 x real 72 km/h [E]; was {MaxSpeed 72} (set 2026-12-04 from MaxSpeed 25 of the macro) | 2026-12-04 speed23 hand edit (owner: "Add their historical gear ratios and slope modifiers and limits as well"): block opened to take the keys below; was one line
+			{Gears 0.051 0.132 0.228 0.444 1}	; 2026-12-04 speed23 hand edit (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Warner T93 5F1R overdrive 5th + two-speed transfer (warner_t93), 6 forward [E]: real 3.7 9.5 16.4 32 57.5 72 km/h, share of top; 6 gears, engine takes 5: 1st, top and 3 spread between; game per gear = share x MaxSpeed (2/3 x real); was the macro gears
+			{RearGears 0.133}	; 2026-12-04 speed23 hand edit (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of warner_t93, 1 gear [E]: real 9.6 km/h as share of the top forward speed; was the macro reverse gears
+			{StartTime 16.7}	; 2026-12-04 speed23 hand edit (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 26 hp/t (104 hp [H1], 4 t [H1]): pull in top gear = 0.85 x P / (m x 0.72 x V real 72 km/h, middle of the top gear) = 1.14 m/s2, less rolling 0.035 x g [E]; StartTime = game top / (pull - rolling); was the engine default (this one-line block resets the macro values)
+			{StopTime 30}	; 2026-12-04 speed23 hand edit (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.035 x g [E] = 0.34 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it, capped at 30 s [E]: it is also the coasting slow-down, so the low gears pull a little more than real; was the engine default (this one-line block resets the macro values)
+			{MaxSlope 30}	; 2026-12-04 speed23 hand edit (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 30 deg [H1] (57.7 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default 30 deg
+		}
+		{speed {Normal 48} {Fast 48}}	; 2026-12-04 speed23 hand edit (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 72 km/h), Slow left to the engine (0.45 x top); was {speed {Normal 72} {Fast 72}}
 		("car_trace" fx("tracewheel01") step(0.09) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))
 		("car_trace" fx("tracewheel01") step(0.09) wheell("wlr") wheelr("wrr") bonel("FXtraceL2") boner("FXtraceR2"))
 	}

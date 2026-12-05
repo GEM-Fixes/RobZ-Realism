@@ -96,17 +96,18 @@
 	{Chassis
 		("tank_trace" fx("tracks_mid") step(0.4) len(0.4))
 		{Locomotion ("locomotion")
-			{MaxSpeed 25}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 25 km/h [H]; was {maxspeed   29}
+			{MaxSpeed 16.67}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 16.67 km/h = 2/3 x real 25 km/h [H]; was {MaxSpeed 25} (set 2026-12-04 from {maxspeed   29})
 			{maxSpeedAtMaxTurn 6}
-			{StartTime  25.5}
+			{StartTime 9.8}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 8.5 hp/t (145 hp [H1], 17 t [H]): pull in top gear = 0.8 x P / (m x 0.8 x V real 25 km/h, middle of the top gear) = 0.92 m/s2, less rolling 0.045 x g [E]; StartTime = game top / (pull - rolling); was {StartTime  25.5}
 			{TurnStart  1}
 			{TurnTime   15.3}
 			{TurnRadius 9}
 			{TurnStop   0.5}
 			{BrakeTime  1}
-			{StopTime   2}
-			{Gears  0.13 0.23 0.33 1}
-			{RearGears   0.25}
+			{StopTime 10.5}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.045 x g [E] = 0.44 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime   2}
+			{Gears 0.113 0.2 0.334 0.6 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Fiat-Ansaldo 4F 1R x 2-range 8F 2R M11/39 to M14/41 (ital_4x2), 8 forward [E]: real 3.6 6.4 6.6 10.7 11.8 17.8 19.2 32 km/h, share of top; 8 gears, engine takes 5: 1st, top and 3 spread between; game per gear = share x MaxSpeed (2/3 x real); was {Gears  0.13 0.23 0.33 1}
+			{RearGears 0.113 0.2}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of ital_4x2, 2 gears [E]: real 3.6 6.4 km/h as share of the top forward speed; was {RearGears   0.25}
+			{MaxSlope 45}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 45 deg [H1] (100 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
 		}
 		{FuelBag
 			{volume 230 }
@@ -114,7 +115,7 @@
 			{remain 230 }
 			{fuel "fuel"}
 		}
-		{speed {Normal 25} {Fast 25}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 29} {Slow 29}}
+		{speed {Normal 16.67} {Fast 16.67}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 25 km/h); was {speed {Normal 25} {Fast 25}} (set 2026-12-04 from {speed {Normal 29} {Slow 29}})
 	}
 	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst), job otmedium:
 	;   open gun platform: the shield volume (turret, 0.1 mm top over the gun crew) holed under hole_ot_tur; ot_floor =

@@ -1,5 +1,5 @@
 {game_entity
-	(include "moto.inc" maxspeed(90))	; 2026-12-04 speed hand edit (owner: "139.1 full speed"): top speed 90 km/h [H1] passed to moto.inc; was (include "moto.inc") with MaxSpeed 45
+	(include "moto.inc" maxspeed(60) gears(0.4 0.68 1) reargears(0.04) maxslope(20) starttime(10) stoptime(4))	; 2026-12-04 speed23 hand edit (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 60 km/h = 2/3 x real 90 km/h [H1] passed to moto.inc; was maxspeed(90) (set 2026-12-04, real figure) | 2026-12-04 speed23 hand edit (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of motorcycle 3F Harley WLA no reverse; Rikuo Type 97 3F1R sidecar (moto_3sp), 3 forward [E]: real 40 68 100 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real). Reverse: no reverse gear on the real bike [H]; the engine always has one (eChassisVehicle.cpp:1349-1356, default = full speed), so a walking pace of about 4 km/h real [E], the rider pushing back. Slope: steepest slope 20 deg [E], motorcycle class figure, no figure for this vehicle; the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113). StartTime 10 s and StopTime 4 s kept (no power or weight figure for this bike)
 	{extender "inventory"
 		{Box
 			{item "type99_mg" filled {user "mgun"}}

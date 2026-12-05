@@ -86,19 +86,20 @@
 	{Chassis
 		("tank_trace" fx("tracks_big") step(0.47) len(0.3))
 		{Locomotion ("locomotion")
-			{MaxSpeed 43}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 43 km/h [H]; was {MaxSpeed	28}
+			{MaxSpeed 28.67}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 28.67 km/h = 2/3 x real 43 km/h [H]; was {MaxSpeed 43} (set 2026-12-04 from {MaxSpeed	28})
 			{maxSpeedAtMaxTurn 3}
-			{StartTime	55}
+			{StartTime 26.4}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 13.2 hp/t (600 hp [H], 45.5 t [H]): pull in top gear = 0.75 x P / (m x 0.81 x V real 43 km/h, middle of the top gear) = 0.76 m/s2, less rolling 0.047 x g [E]; StartTime = game top / (pull - rolling); was {StartTime	55}
 			{TurnTime	25}
 			{TurnStart  1.9}
 			{BrakeTime  3.0}
-			{StopTime   3.5}
+			{StopTime 17.3}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.047 x g [E] (class figure 0.05 lowered to 75 percent of the power at the real top speed) = 0.46 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime   3.5}
 			{TurnRadius 10}
 			{TurnStop   1}
-			{Gears	0.1 0.18 0.26 1.0}
-			{RearGears 0.1 0.2}
+			{Gears 0.146 0.216 0.389 0.619 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of KV-1S / IS 4F 1R + 2-range demultiplier 8F 2R (kv_4x2), 8 forward [E]: real 5.4 8 9.9 14.4 15.7 22.9 25.3 37 km/h, share of top; 8 gears, engine takes 5: 1st, top and 3 spread between; game per gear = share x MaxSpeed (2/3 x real); was {Gears	0.1 0.18 0.26 1.0}
+			{RearGears 0.146 0.216}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of kv_4x2, 2 gears [E]: real 5.4 8 km/h as share of the top forward speed; was {RearGears 0.1 0.2}
+			{MaxSlope 36}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 36 deg [H] (72.7 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
 		}
-		{speed {Normal 43} {Fast 43}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Slow 11} {Normal 16} {Fast 22}}
+		{speed {Normal 28.67} {Fast 28.67}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 43 km/h); was {speed {Normal 43} {Fast 43}} (set 2026-12-04 from {speed {Slow 11} {Normal 16} {Fast 22}})
 		{FuelBag
 			{volume 600 }	; liters
 			{rate	3.3 } 	; liters per kilometer

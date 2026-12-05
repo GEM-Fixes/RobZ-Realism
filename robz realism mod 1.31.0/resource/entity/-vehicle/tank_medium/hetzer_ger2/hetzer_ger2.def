@@ -168,17 +168,18 @@
 	{Chassis
 		("tank_trace" fx("tracks_mid") step(0.52) len(1.80))
 		{Locomotion ("locomotion")
-			{MaxSpeed 42}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 42 km/h [H1]; was {MaxSpeed   26}
+			{MaxSpeed 28}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 28 km/h = 2/3 x real 42 km/h [H1]; was {MaxSpeed 42} (set 2026-12-04 from {MaxSpeed   26})
 			{maxSpeedAtMaxTurn 4}
-			{StartTime  30}
+			{StartTime 34.6}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 10 hp/t (160 hp [H1], 16 t [H]): pull in top gear = 0.75 x P / (m x 0.82 x V real 42 km/h, middle of the top gear) = 0.59 m/s2, less rolling 0.037 x g [E]; StartTime = game top / (pull - rolling); was {StartTime  30}
 			{TurnStart  1.2}
 			{TurnTime   24}
 			{TurnRadius 10}
 			{TurnStop   0.6}
 			{BrakeTime  2}
-			{StopTime   3}
-			{Gears 0.07 0.14 0.21 1}
-			{RearGears  0.15}
+			{StopTime 21.4}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.037 x g [E] (class figure 0.05 lowered to 75 percent of the power at the real top speed) = 0.36 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime   3}
+			{Gears 0.105 0.214 0.381 0.631 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Praga-Wilson Typ CV 5F 1R preselector (praga_wilson), 5 forward [E]: real 4.4 9 16 26.5 42 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears 0.07 0.14 0.21 1}
+			{RearGears 0.095}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of praga_wilson, 1 gear [E]: real 4 km/h as share of the top forward speed; was {RearGears  0.15}
+			{MaxSlope 25}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 25 deg [H1] (46.6 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
 		}
 		{FuelBag
 			{volume 320}
@@ -186,7 +187,7 @@
 			{remain 320}
 			{fuel "fuel"}
 		}
-		{speed {Normal 42} {Fast 42}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 26} {Slow 26}}
+		{speed {Normal 28} {Fast 28}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 42 km/h); was {speed {Normal 42} {Fast 42}} (set 2026-12-04 from {speed {Normal 26} {Slow 26}})
 	}
 
 	{Extension "Hetzer.mdl"}

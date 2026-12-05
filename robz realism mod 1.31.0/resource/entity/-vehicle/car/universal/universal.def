@@ -23,8 +23,12 @@
 
 	{mass 2000}
 	{Chassis
-		{Locomotion ("locomotion") {MaxSpeed 48}}	; 2026-12-04 speed hand edit (owner: "139.1 full speed"): top speed 48 km/h [H]; was {Locomotion ("locomotion")} with MaxSpeed 25 from the macro
-		{speed {Normal 48} {Fast 48}}	; 2026-12-04 speed hand edit (owner: "139.1 full speed"): one top speed, Slow left to the engine (0.45 x top); was no own speed block
+		{Locomotion ("locomotion") {MaxSpeed 32}	; 2026-12-04 speed23 hand edit (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 32 km/h = 2/3 x real 48 km/h [H]; was {MaxSpeed 48} (set 2026-12-04 from MaxSpeed 25 of the macro) | 2026-12-04 speed23 hand edit (owner: "Add their historical gear ratios and slope modifiers and limits as well"): block opened to take the keys below; was one line
+			{Gears 0.156 0.323 0.592 1}	; 2026-12-04 speed23 hand edit (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Ford 4F1R Ford V8 (universal_carrier), 4 forward [E]: real 7.5 15.5 28.4 48 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was the macro gears
+			{RearGears 0.127}	; 2026-12-04 speed23 hand edit (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of universal_carrier, 1 gear [E]: real 6.1 km/h as share of the top forward speed; was the macro reverse gears
+			{MaxSlope 20}	; 2026-12-04 speed23 hand edit (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 20 deg [E], wheeled class figure, drive not known, no figure for this vehicle; the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default 30 deg
+		}
+		{speed {Normal 32} {Fast 32}}	; 2026-12-04 speed23 hand edit (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 48 km/h), Slow left to the engine (0.45 x top); was {speed {Normal 48} {Fast 48}}
 		("car_trace" fx("tracks_sm") step(0.3) wheell("wlf") wheelr("wrf") bonel("FXtraceL2") boner("FXtraceR2"))
 	}
 

@@ -56,15 +56,16 @@
 	{Locomotion ("locomotion")
 		{MaxSpeed %maxspeed}	; 2026-12-04 speed hand edit (owner: "139.1 full speed"): top speed per bike from the include line of each def (hd 105 [H1], r12 85 [H1], m72 85 [E], type97 90 [H1]); was {MaxSpeed 45}
 		{maxSpeedAtMaxTurn 12}
-		{StartTime	10	}		; время разгона до макс. скорости с 0, seconds
+		{StartTime	%starttime}	; 2026-12-04 speed23 hand edit (owner: "Add their historical gear ratios and slope modifiers and limits as well"): per bike from the include line of each def (hd, r12, r12_34, m72, type97; see the line there); was {StartTime	10	} время разгона до макс. скорости с 0, seconds
 		{BrakeTime	2	}		; время торможения с макс. скорости до 0, seconds
-		{StopTime	4	}		; время остановки после отключения двигателя с макс. скорости до 0, seconds
+		{StopTime	%stoptime}	; 2026-12-04 speed23 hand edit (owner: "Add their historical gear ratios and slope modifiers and limits as well"): per bike from the include line of each def (hd, r12, r12_34, m72, type97; see the line there); was {StopTime	4	} время остановки после отключения двигателя с макс. скорости до 0, seconds
 		{TurnRadius	3	}		; мин. радиус разворота, meter
-		{Gears		0.35 0.5 0.7 1.0} ; передаточные коэф-ты коробки передач
-		{RearGears	0.35}; 0.5}	; передаточные коэф-ты коробки передач
+		{Gears		%gears}	; 2026-12-04 speed23 hand edit (owner: "Add their historical gear ratios and slope modifiers and limits as well"): per bike from the include line of each def (hd, r12, r12_34, m72, type97; see the line there); was {Gears		0.35 0.5 0.7 1.0} передаточные коэф-ты коробки передач
+		{RearGears	%reargears}	; 2026-12-04 speed23 hand edit (owner: "Add their historical gear ratios and slope modifiers and limits as well"): per bike from the include line of each def (hd, r12, r12_34, m72, type97; see the line there); was {RearGears	0.35} 0.5}	; передаточные коэф-ты коробки передач
 		{SteerOn	30}			; скорость поворота колес, градусов в секунду
 		{SteerOff	40}         ; скорость возврата колес в исх. состояние, градусов в секунду
 		{SplineRadius 2}		; ограничение радиуса поворота на сплайнах, метров
+		{MaxSlope	%maxslope}	; 2026-12-04 speed23 hand edit (owner: "Add their historical gear ratios and slope modifiers and limits as well"): per bike from the include line of each def (hd, r12, r12_34, m72, type97; see the line there); was the engine default 30 deg
 	}
 	{FuelBag
 		{volume 50 }	; liters

@@ -122,14 +122,15 @@
 
 	{Chassis
 		{Locomotion ("locomotion")
-			{MaxSpeed 52.5}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 52.5 km/h [H]; was {MaxSpeed	33}
+			{MaxSpeed 35}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 35 km/h = 2/3 x real 52.5 km/h [H]; was {MaxSpeed 52.5} (set 2026-12-04 from {MaxSpeed	33})
 			{maxSpeedAtMaxTurn 6}
-			{StartTime	30}
+			{StartTime 32.8}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 11.6 hp/t (100 hp [H1], 8.61 t [H]): pull in top gear = 0.85 x P / (m x 0.79 x V real 52.5 km/h, middle of the top gear) = 0.64 m/s2, less rolling 0.035 x g [E]; StartTime = game top / (pull - rolling); was {StartTime	30}
 			{BrakeTime	1.5}
-			{StopTime	2.5}
+			{StopTime 28.3}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.035 x g [E] = 0.34 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime	2.5}
 			{TurnRadius	8}
-			{Gears  0.1 0.2 0.3 1}
-			{RearGears  0.25}
+			{Gears 0.1 0.2 0.377 0.577 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Hanomag U 50 4F1R x 2 ranges 8F2R, Sd.Kfz. 11 / 251 (hanomag_u50), 5 forward [E]: real 5.3 10.5 19.8 30.3 52.5 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears  0.1 0.2 0.3 1}
+			{RearGears 0.177}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of hanomag_u50, 1 gear [E]: real 9.3 km/h as share of the top forward speed; was {RearGears  0.25}
+			{MaxSlope 24}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 24 deg [H1] (44.5 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
 		}
 		{FuelBag
 			{volume 160}
@@ -137,7 +138,7 @@
 			{remain 160 }
 			{fuel "fuel"}
 		}
-		{speed {Normal 52.5} {Fast 52.5}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 33} {Slow 33}}
+		{speed {Normal 35} {Fast 35}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 52.5 km/h); was {speed {Normal 52.5} {Fast 52.5}} (set 2026-12-04 from {speed {Normal 33} {Slow 33}})
 		; left track must be first
 		("tank_trace" fx("tracks_mid") step(0.5) len(0.86) boneleft("FXtraceL2") boneright("FXtraceR2"))
 		("car_trace" fx("tracewheel02") step(0.09) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))

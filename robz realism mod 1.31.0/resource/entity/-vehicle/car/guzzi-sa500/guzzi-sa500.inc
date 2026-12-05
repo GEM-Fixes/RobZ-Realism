@@ -61,20 +61,21 @@
 {mass 200}
 {Chassis
 	{Locomotion ("locomotion")
-		{MaxSpeed 90}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 90 km/h [H1]; was {MaxSpeed	49	}
+		{MaxSpeed 60}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 60 km/h = 2/3 x real 90 km/h [H1]; was {MaxSpeed 90} (set 2026-12-04 from {MaxSpeed	49	})
 		(mod "mp"
-			{maxspeed 90}	; 2026-12-04 speed hand edit (owner: "139.1 full speed"): multiplayer top speed 90 km/h [H1]; was {maxspeed   45}
+			{MaxSpeed 60}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 60 km/h = 2/3 x real 90 km/h [H1]; was {maxspeed 90} ; 2026-12-04 speed hand edit (owner: "139.1 full speed"): multiplayer top speed 90 km/h [H1]; was {maxspeed   45}
 		)			;    ᨬ  쭠  ᪮    , kmph
 		{maxSpeedAtMaxTurn 17}
 		{StartTime	10	}		;  ६  ࠧ            . ᪮      0, seconds
 		{BrakeTime	2	}		;  ६   ମ            . ᪮       0, seconds
 		{StopTime	4	}		;  ६    ⠭       ᫥  ⪫ 祭        ⥫        . ᪮       0, seconds
 		{TurnRadius	3	}		;    . ࠤ    ࠧ    , meter
-		{Gears		0.35 0.5 0.7 1.0} ;   ।         -     ஡     ।
-		{RearGears	0.33 0.5}	;   ।         -     ஡     ।
+		{Gears 0.331 0.551 0.771 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of motorcycle 4F, no reverse BMW R12, M-72, Guzzi Alce (moto_4sp), 4 forward [E]: real 28.1 46.8 65.5 85 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears		0.35 0.5 0.7 1.0} ;   ।         -     ஡     ।
+		{RearGears 0.047}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): no reverse gear on the real bike [H]; the engine always has one (eChassisVehicle.cpp:1349-1356, default = full speed), so a walking pace of about 4 km/h real [E], the rider pushing back; was {RearGears	0.33 0.5} ;   ।         -     ஡     ।
 		{SteerOn	30}			; ᪮                 ,  ࠤ ᮢ   ᥪ㭤
 		{SteerOff	40}         ; ᪮                       .    ﭨ ,  ࠤ ᮢ   ᥪ㭤
 		{SplineRadius 2}		;   ࠭ 祭   ࠤ              ᯫ     ,    ஢
+		{MaxSlope 20}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 20 deg [E], wheeled class figure, drive not known, no figure for this vehicle; the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
 	}
 	{FuelBag
 		{volume 50 }	; liters
@@ -82,7 +83,7 @@
 		{remain 50 }
 		{fuel "fuel"}
 	}
-	{speed {Normal 90} {Fast 90}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Slow 7}}
+	{speed {Normal 60} {Fast 60}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 90 km/h); was {speed {Normal 90} {Fast 90}} (set 2026-12-04 from {speed {Slow 7}})
 }
 
 

@@ -185,17 +185,18 @@
 	{Chassis
 		("tank_trace" fx("tracks_big") step(0.20) len(0.65))
 		{Locomotion ("locomotion")
-			{MaxSpeed 30}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 30 km/h [H]; was {Maxspeed    18}
+			{MaxSpeed 20}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 20 km/h = 2/3 x real 30 km/h [H]; was {MaxSpeed 30} (set 2026-12-04 from {Maxspeed    18})
 			{maxSpeedAtMaxTurn 2.5}
-			{StartTime   50}
+			{StartTime 16.7}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 9.2 hp/t (600 hp [H], 65 t [H]): pull in top gear = 0.75 x P / (m x 0.78 x V real 30 km/h, middle of the top gear) = 0.79 m/s2, less rolling 0.047 x g [E]; StartTime = game top / (pull - rolling); was {StartTime   50}
 			{BrakeTime  2.5}
-			{StopTime   3.5}
+			{StopTime 12}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.047 x g [E] (class figure 0.05 lowered to 75 percent of the power at the real top speed) = 0.46 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it; was {StopTime   3.5}
 			{TurnStart  2.5}
 			{TurnTime    30}
 			{TurnStop     1}
 			{TurnRadius   14}
-			{Gears     0.1 0.2 0.28 1.0}
-			{RearGears 0.1 0.2}
+			{Gears 0.1 0.178 0.316 0.562 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Porsche-Siemens petrol-electric drive no gearbox (porsche_electric), 5 forward [E]: real 3 5.3 9.5 16.9 30 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears     0.1 0.2 0.28 1.0}
+			{RearGears 0.3}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of porsche_electric, 1 gear [E]: real 9 km/h as share of the top forward speed; was {RearGears 0.1 0.2}
+			{MaxSlope 22}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 22 deg [H1] (40.4 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
 		}
 		{FuelBag
 			{volume 950 }
@@ -203,7 +204,7 @@
 			{remain 950 }
 			{fuel "fuel"}
 		}
-		{speed {Normal 30} {Fast 30}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 10} {Slow 12}}
+		{speed {Normal 20} {Fast 20}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 30 km/h); was {speed {Normal 30} {Fast 30}} (set 2026-12-04 from {speed {Normal 10} {Slow 12}})
 	}
 
 	{Extension "elefant.mdl"}

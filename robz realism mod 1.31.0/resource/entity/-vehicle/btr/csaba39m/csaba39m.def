@@ -89,12 +89,15 @@
 		("car_trace" fx("tracewheel02") step(0.09) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))
 		("car_trace" fx("tracewheel02") step(0.09) wheell("wlr") wheelr("wrr") bonel("FXtraceL2") boner("FXtraceR2"))
 		{Locomotion ("locomotion")
-			{MaxSpeed 65}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 65 km/h [H]; was {MaxSpeed	39}
+			{MaxSpeed 43.33}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 43.33 km/h = 2/3 x real 65 km/h [H]; was {MaxSpeed 65} (set 2026-12-04 from {MaxSpeed	39})
 			{maxSpeedAtMaxTurn 10}
-			{StartTime 22}
+			{StartTime 48.7}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 15.1 hp/t (90 hp [H1], 5.95 t [H]): pull in top gear = 0.85 x P / (m x 0.9 x V real 65 km/h, middle of the top gear) = 0.59 m/s2, less rolling 0.035 x g [E]; StartTime = game top / (pull - rolling); was {StartTime 22}
 			{BrakeTime	1.5}
-			{StopTime	3}
+			{StopTime 30}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.035 x g [E] = 0.34 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it, capped at 30 s [E]: it is also the coasting slow-down, so the low gears pull a little more than real; was {StopTime	3}
 			{TurnRadius	5}
+					{Gears 0.132 0.228 0.444 0.799 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of dual-drive armoured car box, reverse = forward AB 41, Csaba, Panhard 1 (dualdrive_ac_generic), 5 forward [E]: real 10.3 17.8 34.6 62.3 78 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was 0.1 0.5 0.8 1 from resource/properties/armoredcar.ext:150 (via resource/entity/-vehicle/btr/csaba39m/csaba39m.def:91)
+				{RearGears 0.132 0.228 0.444 0.799 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of dualdrive_ac_generic, 5 gears [E]: real 10.3 17.8 34.6 62.3 78 km/h as share of the top forward speed; was 0.35 from resource/properties/armoredcar.ext:151 (via resource/entity/-vehicle/btr/csaba39m/csaba39m.def:91)
+			{MaxSlope 30}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 30 deg [H1] (57.7 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
 		}
 		{FuelBag
 			{volume 110}
@@ -102,7 +105,7 @@
 			{remain 110 }
 			{fuel "fuel"}
 		}
-		{speed {Normal 65} {Fast 65}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 12} {Slow 20}}
+		{speed {Normal 43.33} {Fast 43.33}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 65 km/h); was {speed {Normal 65} {Fast 65}} (set 2026-12-04 from {speed {Normal 12} {Slow 20}})
 	}
 	{Extension "csaba39m.mdl"}
 ;("turret_speed_zenite")

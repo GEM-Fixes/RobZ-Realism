@@ -15,6 +15,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 
 ## Topics (newest first)
 
+0zzzza. Bleeding in two classes: minor at 1/4, worsening to major, fragment wounds by blast zone (2026-12-04)
 0zzzz. Anti-tank rifle loads: SAS 20 + 20, Paramarines 20, named rifleman assistants (2026-12-04)
 0zzzy. MP buy prices: single buy multiplier on six singles, ger2 (Ost front) elite discount (2026-12-04)
 0zzzx. Ricochet tables: bounce chance by real angles, less energy after a bounce (2026-12-04)
@@ -112,6 +113,54 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
 
+## 0zzzza. Bleeding in two classes: minor at 1/4, worsening to major, fragment wounds by blast zone
+
+Owner 2026-12-04: "All damage over 10 should cause a new minor bleeding class at 1/4 damage rate. Minor bleeding can worsen to major bleeding if the tag is prompted multiple times. Both end the same way. They cannot stack. The blast zones fragmentation percent chance should also chance bleeding based on the established realistic amounts of receiving some shrapnel"
+Read as (main session reading): major stays as it was; minor is new at 1/4 of the rate; minor starts on every hit
+over 10 damage that does not start major; the 3rd minor start worsens it to major; one timer, major replaces
+minor; both end in bleed_end; the flat blast roll is replaced by fragment chances per zone, major per blast hit
+not above the old 10 %. Nothing in this topic has run in the game [T].
+File: robz realism mod 1.31.0/resource/set/interaction_entity/human.inc.
+Records: E:\arsenal-tmp\wave23\minorbleed\ (human.diff, calc/zones.js). Open: N-186. Undo: ...\minorbleed\orig\.
+
+| item      | major                                      | minor                                          |
+|-----------|--------------------------------------------|------------------------------------------------|
+| rate      | 10 HP / 5 s, plus 7 HP once at the start   | 2.5 HP / 5 s (1/4), no start damage            |
+| report    | red "bleeding", wound cry                  | orange "minor bleeding", no cry                |
+| start     | the old rolls: body rows 4-40 %, feet      | every other hit with known damage over 10:     |
+|           | 3-10 %; 22 % of fragment wounds            | body rows, foot rows, wire 20, parts 40-120,   |
+|           |                                            | hangfire 50, blows over 10; 78 % of fragment   |
+|           |                                            | wounds                                         |
+| worsening | -                                          | 3rd minor start in one bleeding -> major; a    |
+|           |                                            | major roll -> major at once (bleed_minor_again)|
+| stacking  | one timer (bleed_tick); major replaces     | a 2nd minor start adds a count, not a tick     |
+|           | minor; a 2nd start adds no tick            |                                                |
+| end       | bleed_end: bandage, 10 s still and quiet,  | same; clears all 5 bleeding tags               |
+|           | vehicle, death, AI                         |                                                |
+| no bleed  | burns, drowning, falls, lethal rows,       | same                                           |
+|           | AI men, men in vehicles                    |                                                |
+
+Fragment wound chance per survived blast hit (one roll per hit, after the zone damage):
+
+| zone (layer E of the hit) | chance | of which major | major per hit | zone median (range), 18 rounds |
+|---------------------------|--------|----------------|---------------|--------------------------------|
+| near (0.3 < E <= 0.59)    | 45 %   | 22 %           | 9.9 %         | 0.445 (0.10-0.64)              |
+| mid (0.1 < E <= 0.3)      | 37 %   | 22 %           | 8.1 %         | 0.365 (0.03-0.58)              |
+| far (E <= 0.1)            | 30 %   | 22 %           | 6.6 %         | 0.295 (0.02-0.52)              |
+| E above 0.59              | -      | -              | -             | layer is lethal (200-300 HP)   |
+| was (all zones)           | 10 %   | 100 %          | 10 %          | flat roll (blast_hit_main)     |
+
+Source: the bell law P = exp(-(r/R)^2) of notes/robz-blast-curve-proposal.md 7.2 (casualty = at least one fragment
+of 79 J or more), R per round from 8.3a / 7.4a, averaged over each survivor zone of the round by calc/zones.js.
+One shared table: a script cannot tell which round burst, so the medians of all rounds are used [I].
+Every fragment wound is taken as over 10 damage [I].
+
+What it does to play:
+- A man left alone after a minor wound loses 2.5 HP at 5 s and stops at 10 s: about 5 HP. Major as before: 27 HP.
+- Under steady fire there is no end: minor 0.5 HP/s (100 HP in about 200 s), major 2 HP/s.
+- Many more men bleed (most hits over 10), but mostly minor; the 3rd minor hit turns it major.
+- A minor wound at full health may stay above the 95 % Heal gate (no 7 HP start); keeping still ends it.
+
 ## 0zzzz. Anti-tank rifle loads: SAS 20 + 20, Paramarines 20, named rifleman assistants
 
 Owner 2026-12-04: "give sas 20,20 in all years name a normal non specialist rifle man as an assistant."
@@ -188,6 +237,59 @@ Unchanged: OvermatchDamping (owner), steel bounce direction and speed, the heavy
 128mm_pak44 (own table, keeps more energy). Felt in play: fewer bounces off 45-55 deg plates (the shell ends on
 the plate), weaker bounced shells (fewer shot-trap penetrations of hull roofs and turret rings), rounds skip off
 ground only at flat angles.
+
+## 0zzzw. Vehicle speeds at 2/3 of real; historical gears, slope limits, pull from power and weight
+
+Owner 2026-12-04: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real. Add their historical gear ratios and slope modifiers and limits as well".
+Loose tree only, not run in the game [T]. Records: E:\arsenal-tmp\wave23\speed23\ (speed23.records.md,
+loco.report.tsv per def). Gearbox families, slope figures and every source: notes/robz-gearboxes-and-slopes.md.
+Open: notes/robz-open-items.md N-181. Replaces the top speeds of 0zzzb (real) with 2/3 of them.
+
+- MaxSpeed = real x 2/3 on 471 defs, Goliath (sdkfz303) 1:1. Normal = Fast = MaxSpeed, Slow 0.45 x MaxSpeed.
+- Gears / RearGears: share of MaxSpeed per gear from the historical box (85 families: 4 [H], 11 [H1], 70 [E];
+  defs [H] 61, [H1] 36, [E] 374). The engine takes at most 5: 152 defs lost middle gears. Low range or torque
+  converter shown as an extra low gear. Bikes: reverse at a walking pace [E].
+- MaxSlope: historical gradient on 427 defs, class figure [E] on 44 (tracked 30, half-track 24, all-wheel 25,
+  rear drive 17, bike 20). At MaxSlope the pull is zero (eChassisVehicle.cpp:681-684).
+- StartTime / StopTime from power, weight, efficiency and rolling resistance (450 defs; 21 without a power figure
+  kept theirs). Hold speed on 10 deg: game against 2/3 of real, mean -0.1 km/h, mean gap 1.8 km/h.
+- robz_crash.inc speed bands scaled x 2/3 (real 5 / 10 / 20 / 40 km/h = game 3.33 / 6.67 / 13.33 / 26.67).
+- 90 defs cannot climb their MaxSlope by power (reported, not bent): Turan / Zrinyi 22-26 of 45, M24 18 of 31,
+  M26 24 of 30, T-60 and BM-8-24 24 of 34, Goliath 19 of 30, Wanze 5.8 of 24, IS / KV / T-34 families 2-7 short.
+
+| vehicle                          | real | 2/3  | game km/h per gear      | rev top | gearbox family  | tag  | MaxSlope | StartTime | 10 deg game | 10 deg 2/3 real |
+|----------------------------------|------|------|-------------------------|---------|-----------------|------|----------|-----------|-------------|-----------------|
+| Willys MB                        | 105  | 70   | 13 25.8 44.2 70         | 19.4    | willys_t84      | [H]  | 31 [H]   | 17.7      | 44.2        | 40.2            |
+| SdKfz 234/2 Puma                 | 90   | 60   | 6.5 11.8 17.3 40.7 60   | 60      | tatra_234       | [E]  | 30 [H1]  | 74.2      | 17.3        | 14              |
+| M8 Greyhound                     | 89   | 59.3 | 5.9 11.9 18.8 34.5 59.3 | 10.1    | m8_m20          | [E]  | 31 [H1]  | 88.1      | 18.8        | 10.8            |
+| M18 Hellcat (76 mm GMC)          | 89   | 59.3 | 7.2 14.5 25.4 59.3      | 14.5    | torqmatic_900t  | [E]  | 31 [H1]  | 48        | 14.5        | 15              |
+| Opel Blitz 3.6-36S               | 85   | 56.7 | 7.5 12.9 25.2 45.3 56.7 | 7.5     | opel_blitz      | [E]  | 30 [H1]  | 120       | 12.9        | 10              |
+| M5 / M5A1 halftrack (IHC), in ga | 68   | 45.3 | 4.5 9.1 17.1 26.2 45.3  | 8.1     | m5ht_ihc        | [E]  | 31 [H]   | 38.3      | 9.1         | 11.7            |
+| SdKfz 251 family                 | 52.5 | 35   | 3.5 7 13.2 20.2 35      | 6.2     | hanomag_u50     | [E]  | 24 [H1]  | 32.8      | 7           | 8.6             |
+| Cromwell Mk VI (95 mm CS, Meteor | 64   | 42.7 | 3.9 8.1 15.3 26.5 42.7  | 2.5     | mb_z5_cromwell  | [E]  | 25 [H1]  | 34.7      | 15.3        | 13.1            |
+| M5A1 Stuart                      | 58   | 38.7 | 5.1 10.1 14.7 26.7 38.7 | 9       | hydramatic_m5   | [H1] | 31 [H1]  | 48.4      | 10.1        | 9.4             |
+| T-34-76 with applique armour (ek | 54   | 36   | 5 10 16.7 36            | 5       | t34_4sp         | [E]  | 35 [E]   | 27        | 10          | 10              |
+| SdKfz 7 8 t tractor              | 50   | 33.3 | 3.3 6.7 12.6 19.3 33.3  | 5.9     | zf_g55_8t       | [E]  | 24 [H1]  | 27.7      | 6.7         | 8.7             |
+| M26 Pershing                     | 48   | 32   | 4.3 8.7 17.3 32         | 6.7     | torqmatic_m26   | [E]  | 30 [H]   | 35.4      | 8.7         | 7.1             |
+| M4A1 (R975 radial)               | 39   | 26   | 2.5 6.1 10.7 17.1 26    | 3.4     | m4_synchro      | [H]  | 31 [H]   | 22.1      | 6.1         | 8               |
+| Panther Ausf. A/G (governed HL 2 | 46   | 30.7 | 2.3 4.4 7.2 15.9 30.7   | 2.3     | ak7200          | [E]  | 30 [H]   | 21.5      | 7.2         | 9.4             |
+| Tiger I early (Ausf H1, smoke di | 45   | 30   | 1.9 4.1 6.1 13.8 30     | 5.7     | olvar_tiger1    | [H1] | 35 [H]   | 26.3      | 6.1         | 7.3             |
+| Tiger II (Henschel turret)       | 41.5 | 27.7 | 1.7 3.8 5.6 12.7 27.7   | 5.2     | olvar_tiger2    | [E]  | 35 [H]   | 25.3      | 5.6         | 6.5             |
+| Pz.Kpfw. IV Ausf. H/J            | 38   | 25.3 | 2.7 5.1 8.2 12.3 25.3   | 2.8     | ssg76           | [E]  | 30 [H]   | 18.9      | 8.2         | 7.2             |
+| IS-2 model 1944                  | 37   | 24.7 | 3.6 5.3 9.6 15.3 24.7   | 5.3     | kv_4x2          | [E]  | 36 [H]   | 22.9      | 5.3         | 7               |
+| Churchill Mk VII                 | 20.1 | 13.4 | 1.9 4.3 7.7 13.4        | 1.6     | mb_h4_churchill | [E]  | 34 [H1]  | 6.2       | 4.3         | 5.3             |
+| SU-76M                           | 30   | 20   | 3 5.3 10.9 20           | 2.6     | zis5_4sp        | [H1] | 28 [H1]  | 9.3       | 5.3         | 7.6             |
+| Steyr RSO/01                     | 17   | 11.3 | 1.8 3.7 6.7 11.3        | 1.5     | rso01           | [E]  | 30 [H1]  | 1.1       | 11.3        | 11.3            |
+| 41M Turan II                     | 47   | 31.3 | 4.7 6.9 14.7 21.5 31.3  | 4.7     | turan_6sp       | [E]  | 45 [H1]  | 33.9      | 6.9         | 8.5             |
+| Borgward B IV Ausf C Panzerjaege | 40   | 26.7 | 26.7                    | 7       | borgward_b4     | [H1] | 24 [E]   | 7.5       | 0           | 15.1            |
+| Goliath Sd.Kfz. 303 (petrol)     | 11.5 | 11.5 | 11.5                    | 11.5    | goliath303      | [E]  | 30 [E]   | 1         | 11.5        | 11.5            |
+| Hanomag K 50 crawler tractor     | 7    | 4.7  | 0.7 1.5 2.8 4.7         | 0.6     | rso01           | [E]  | 30 [E]   | 1         | 2.8         | 4.7             |
+| BMW R12 with sidecar             | 85   | 56.7 | 18.8 31.2 43.7 56.7     | 2.7     | moto_4sp        | [E]  | 40 [H1]  | 6.2       | 56.7        | 56.7            |
+
+Columns: real and 2/3 = road top km/h; game km/h per gear = share x MaxSpeed; rev top = fastest reverse; 10 deg
+game = hold speed on a 10 deg grade in game; 10 deg 2/3 real = 2/3 of the hold speed real power would give.
+Not scaled (267 Locomotion rows: towed guns, planes, boats, trains, carried weapons, water chassis): list in the
+notes file, section 2.
 
 ## 0zzzv. Review fixes: knock-outs end in a wreck, blast gate for cars, real filler of rockets, diesel engines
 
@@ -8022,6 +8124,9 @@ Not run in the game.
 ## 0za. Bleeding: shows at once, stops when the man keeps still, heal stops it at once; fire mode kept after crew shock
 
 Owner: "if soldier is still, has not fired, and is not hit then bleeding will stop."
+Update 2026-12-04 (0zzzza): this is now the MAJOR class. A new minor class bleeds 2.5 HP / 5 s, starts on other hits
+over 10 damage and worsens to major on the 3rd start; the flat 10 % blast roll is replaced by fragment chances per zone.
+The self-stop, bandage, vehicle and death ends below apply to both classes.
 Files: `set/interaction_entity/human.inc` (undo tag bleedfix-20261128), `set/interaction_entity/tank/general_scripts_defines.inc` (undo tag gunmodefix-20261128).
 Status: loose tree only, not run in the game.
 

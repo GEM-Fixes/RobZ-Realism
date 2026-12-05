@@ -99,14 +99,15 @@
 		("car_trace" fx("tracewheel02") step(0.09) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))
 		("car_trace" fx("tracewheel02") step(0.09) wheell("wlr") wheelr("wrr") bonel("FXtraceL3") boner("FXtraceR3"))
 		{Locomotion ("locomotion")
-			{MaxSpeed 72}	; 2026-12-04 speedset (owner: "139.1 full speed"): top speed 72 km/h [H]; was {MaxSpeed	42}
+			{MaxSpeed 48}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): top speed 48 km/h = 2/3 x real 72 km/h [H]; was {MaxSpeed 72} (set 2026-12-04 from {MaxSpeed	42})
 			{maxSpeedAtMaxTurn 6}
-			{StartTime	25}
+			{StartTime 66.2}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): power to weight 12.7 hp/t (90 hp [H1], 7.09 t [H1]): pull in top gear = 0.85 x P / (m x 0.8 x V real 72 km/h, middle of the top gear) = 0.51 m/s2, less rolling 0.031 x g [E]; StartTime = game top / (pull - rolling); was {StartTime	25}
 			{BrakeTime	1.5}
-			{StopTime	3}
+			{StopTime 30}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): rolling resistance 0.031 x g [E] (class figure 0.035 lowered to 75 percent of the power at the real top speed) = 0.3 m/s2, the engine also uses it as the coasting slow-down; StopTime = game top / it, capped at 30 s [E]: it is also the coasting slow-down, so the low gears pull a little more than real; was {StopTime	3}
 			{TurnRadius	7}
-			{Gears  0.1 0.2 0.3 1}
-			{RearGears  0.25}
+			{Gears 0.078 0.157 0.324 0.592 1}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): gears of Humber 4F1R + two-speed transfer 8F2R (humber_4x2), 5 forward [E]: real 5.7 11.3 23.3 42.6 72 km/h, share of top; game per gear = share x MaxSpeed (2/3 x real); was {Gears  0.1 0.2 0.3 1}
+			{RearGears 0.128}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): reverse of humber_4x2, 1 gear [E]: real 9.2 km/h as share of the top forward speed; was {RearGears  0.25}
+			{MaxSlope 26}	; 2026-12-04 speedset (owner: "Add their historical gear ratios and slope modifiers and limits as well"): steepest slope 26 deg [E] (48.8 percent), the pull falls to zero there (eChassisVehicle.cpp:681-684, 1107-1113); was the engine default
 		}
 		{FuelBag
 			{volume 340 }
@@ -114,7 +115,7 @@
 			{remain 340 }
 			{fuel "fuel"}
 		}
-		{speed {Normal 72} {Fast 72}}	; 2026-12-04 speedset (owner: "139.1 full speed"): one top speed; was {speed {Normal 42} {Slow 42}}
+		{speed {Normal 48} {Fast 48}}	; 2026-12-04 speedset (owner: "Move vehicle speeds to 2/3 of real, except goliath can be 1:1 of real"): one top speed (2/3 x real 72 km/h); was {speed {Normal 72} {Fast 72}} (set 2026-12-04 from {speed {Normal 42} {Slow 42}})
 	}
 
 	{Extension "humber.mdl"}
