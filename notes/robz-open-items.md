@@ -8011,6 +8011,11 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   (4) Game test: load each map (no unknown terrain_fx), sand/snow steps and FX, palms on desert,
                   2-PC MP no out of sync. All players need the same repacked paks.
                   Records: E:/arsenal-tmp/wave23/repaint.records.md.
+                  FOLLOW-UP 01:56: open item (1) answered "Yes do the five other maps": 1v1_gazala (sand 1328300,
+                  grass 76509 cells), 2v2_advance2 (grass 785784), 2v2_arad and 2v2_arad-somme (grass 1152892
+                  each), 2v2_spaetburgunder (grass 861017) repainted by the same rule, checks, undo copies and
+                  read-back. Tree line: palms on gazala sand, fir/pine_small/fir_small on the grass. Same side
+                  effects and game checks as above. Records: E:/arsenal-tmp/wave23/repaint.records.md section 10.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on
