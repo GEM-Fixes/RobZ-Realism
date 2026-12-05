@@ -38,6 +38,12 @@
 {"action" "Every selected soldier with a smoke grenade readies one, up to 3 each. Hit by a bullet or caught in a blast, he drops a readied grenade at his feet, at most one every 20 seconds"}
 {"usage" "Click the button, then any point on the ground: the men stay where they are. Each click readies one more grenade from the pouches. There is no OFF: a readied grenade stays ready until it is used"}
 }
+; 2026-12-05 owner: "Build the auto smoke out based on plan." (autosmoke2): hint for the vehicle auto smoke ON/OFF button
+{"auto_smoke_vehicle" "Vehicle auto smoke ON/OFF"}
+{"auto_smoke_vehicle"
+{"action" "Switches the automatic smoke launch of this vehicle on or off. ON from the start. When ON, the vehicle fires its smoke launchers by itself about half a second after a hit that goes through, a shell hit big enough to hurt it, or a heavy blast; at most once every 20 seconds, while charges are left and the crew can work the launcher"}
+{"usage" "Select one vehicle, click the button, then any point on the ground. The message over the vehicle says ON or OFF. With more than one vehicle selected the click does nothing. Rifle and machine gun fire never sets it off"}
+}
 {"call_84_smoke" "25LB Smoke Barrage"}
 {"call_84_smoke"
 {"action" "Click once in position to call off map battery of 8 25LB guns each firing 3 smoke shells each"}

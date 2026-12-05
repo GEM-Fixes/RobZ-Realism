@@ -735,3 +735,21 @@ Nothing has run in the game [T]; it should not print in a normal match.
 
 Checked and not alerted: a spawn that makes no entity runs nothing and has no else, so a failed tree can not
 raise an alert from data; the names are checked at build time instead (verify.js, records).
+
+## Vehicle auto smoke, autosmoke2 (main mod, set/interaction_entity/vehicle.inc, 2026-12-05)
+
+Owner 2026-12-05: "Build the auto smoke out based on plan." (BALANCE.md 0zzzzu, open items N-214).
+Nothing has run in the game [T]; none of these should print in a normal match.
+
+| alert                          | where                                     | means                              |
+|--------------------------------|-------------------------------------------|------------------------------------|
+| robz_asv_class_unknown         | vehicle.inc define robz_asv,              | a launcher vehicle with no class   |
+|                                | {on "robz_asv_size"}, final else (free)   | (var light/medium/heavy_tank, tag  |
+|                                |                                           | armored_car) took a shell hit;     |
+|                                |                                           | treated as light                   |
+| robz_asv_fire_no_cooldown      | vehicle.inc define robz_asv,              | the auto launch ran without the    |
+|                                | {on "robz_asv_fire"}, first line (one     | 20 s cooldown tag: called from     |
+|                                | test per launch)                          | somewhere else                     |
+
+Checked and not alerted: a gate that fails at the launch (vehicle dead, crew gone, charges spent in the 0.5 s) is
+normal play, not unexpected; a vehicle without launchers that gets the button shows a message, not an alert.

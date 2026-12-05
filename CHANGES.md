@@ -11,6 +11,28 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Auto smoke: 20 mm blast floor for soldiers, vehicle auto smoke ON/OFF (2026-12-05, not run in the game)
+
+Owner 2026-12-05: "The auto smoke should trigger on 20mm + energy blasts. What about adding a zone around humans,
+can it trigger for only enemy bullets? This should also be added for vehicles but only for AP shells that can
+actually hurt the vehicle or energies that can severely damage the tank."
+After the plan: "Build the auto smoke out based on plan."
+
+- Soldiers: a readied auto smoke grenade now goes off on a blast only from energy 0.1, the lowest figure inside
+  the radius of the 20 mm HE blast. Canister rings and weaker blasts no longer set it off. Bullet hits as before.
+- No near miss zone around soldiers: it can not be built safely from data (every bullet strike on the ground
+  would be a blast with a grass rebuild, window breaks, commander ducks and stats), and the scripts can not tell
+  an enemy bullet from a friendly one. Details: BALANCE.md 0zzzzu.
+- Vehicles with smoke launchers fire them by themselves about 0.5 s after a hit that goes through (not rifle or MG
+  bullets), a shell hit big enough for the class (light 20 mm and up, medium 50 mm and up, heavy 75 mm and up,
+  HEAT any), or a blast above the class line (3.6 light and armoured car, 5.135 medium, 12.4 heavy); at most
+  once every 20 s, only with charges left and a working crew; a charge is spent. ON from the start.
+- New button auto_smoke_vehicle (vehicle auto smoke ON/OFF) on the attack bar, cell 2 2, one vehicle selected;
+  nothing displaced. Picture not drawn yet (blank button). New files: set/interaction_entity/robz_asv.inc,
+  interface/action/auto_smoke_vehicle.set. Changed: human.inc, vehicle.inc (define robz_asv in the 4 launcher
+  defines), entity.set, panel_control/right_attack.set, localization actionbar.inc. Every player needs the same
+  files (new action file).
+
 ## Buy Officers bell and text at minute 10 and 40, all multiplayer maps (2026-12-05, not run in the game)
 
 Owner 2026-12-05:

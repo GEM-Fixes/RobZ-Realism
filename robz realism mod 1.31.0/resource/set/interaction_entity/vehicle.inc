@@ -119,6 +119,138 @@
 		}
 	}
 )
+; 2026-12-05 owner: "Build the auto smoke out based on plan."
+;   (job autosmoke2, part 3) robz_asv: vehicle auto smoke for a vehicle with smoke launchers. Expanded inside each
+;   launcher define below, so every launcher vehicle has it and a new one gets it with the define. Hit hooks in
+;   robz_asv.inc (block "vehicle", the highest level). All custom events here are overload: a vehicle whose
+;   launcher define is expanded at two levels (tank.inc and new/tank_sounds.inc) runs them once. All [T].
+;   last - the tag the launcher sets when its last charge is gone (smoke6_launched, smoke10_launched, smoke12_launched)
+;   Triggers ([E] = my estimate, owner may change):
+;     pierce     any penetrating hit except rifle and MG bullets (stuff "bullet"); AT rifles count here only
+;     bullet_hit a hit that did not go through, by a shell big enough for the class [E]:
+;                light tank, armoured car, other: any shell 20 mm and up (stuff shell, 20mm, shell_minimum, size_*)
+;                medium tank: 50 mm and up (bullet50, bullet57, size_small, size_medium, size_big, size_maximum)
+;                heavy tank: 75 mm and up (size_small, size_medium, size_big, size_maximum; one 57 mm round is
+;                size_small and counts too)
+;                HEAT (rocketlauncher, cumulative, cumulative_small, cumulative_big, heat_shell): any class
+;                never: bullet, ptr, ptr20, HE (fg; its blast decides), smoke (sm), wp
+;     blast_hit  energy strictly above the point where the mod starts to break parts on that class:
+;                armoured car, light tank, other: 3.6 (wear pool blast guard, safety_pool.inc)
+;                medium tank: 5.135 (one sure step edge of the 50 mm class front rung, safety_rungs.inc)
+;                heavy tank: 12.4 (one sure step edge of the 90 mm class front rung, safety_rungs.inc)
+;   Gates (robz_asv_go, again at the launch): ON (no robz_asv_off), no 20 s cooldown [E] (robz_asv_cd), charges left
+;   (not %last), launcher not reloading (smoke_reloading), not tagged destroyed, operatable, not inactive, not linked
+;   (the manual button needs the same: able_vehicle = not inactive, operatable, not boarded, eActions.cpp:2814-2822).
+;   Launch 0.5 s after the hit (spread 0.2 [E]) through the normal {on "smoke_launcher"}: a charge is spent.
+;   e.g. ("robz_asv" last(smoke12_launched))
+(define "robz_asv"
+	{on "robz_auto_smoke_vehicle" overload	; the ON/OFF button (interface/action/auto_smoke_vehicle.set)
+		{tags add "robz_asv_has"}
+		{if tagged "robz_asv_off"
+			{tags remove "robz_asv_off"}
+			{damage_report "smoke_launcher" "<c(FFD040)>Auto smoke ON<c(FFFFFF)>"}
+			else
+			{tags add "robz_asv_off"}
+			{damage_report "smoke_launcher" "<c(FFD040)>Auto smoke OFF<c(FFFFFF)>"}
+		}
+	}
+	{on "robz_asv_bullet" overload
+		{if stuff "bullet"
+			else stuff "ptr"
+			else stuff "ptr20"
+			else stuff "fg"
+			else stuff "sm"
+			else stuff "wp"
+			else stuff "rocketlauncher"	{call "robz_asv_go"}
+			else stuff "cumulative"	{call "robz_asv_go"}
+			else stuff "cumulative_small"	{call "robz_asv_go"}
+			else stuff "cumulative_big"	{call "robz_asv_go"}
+			else stuff "heat_shell"	{call "robz_asv_go"}
+			else stuff "shell"	{call "robz_asv_size"}
+			else stuff "20mm"	{call "robz_asv_size"}
+			else stuff "shell_minimum"	{call "robz_asv_size"}
+			else stuff "size_minimum"	{call "robz_asv_size"}
+			else stuff "size_small"	{call "robz_asv_size"}
+			else stuff "size_medium"	{call "robz_asv_size"}
+			else stuff "size_big"	{call "robz_asv_size"}
+			else stuff "size_maximum"	{call "robz_asv_size"}
+		}
+	}
+	{on "robz_asv_size" overload	; a shell that did not go through: big enough for the class?
+		{if "heavy_tank"
+			{if stuff "size_small" {call "robz_asv_go"}
+				else stuff "size_medium" {call "robz_asv_go"}
+				else stuff "size_big" {call "robz_asv_go"}
+				else stuff "size_maximum" {call "robz_asv_go"}
+			}
+			else "medium_tank"
+			{if stuff "bullet50" {call "robz_asv_go"}
+				else stuff "bullet57" {call "robz_asv_go"}
+				else stuff "size_small" {call "robz_asv_go"}
+				else stuff "size_medium" {call "robz_asv_go"}
+				else stuff "size_big" {call "robz_asv_go"}
+				else stuff "size_maximum" {call "robz_asv_go"}
+			}
+			else "light_tank"
+			{call "robz_asv_go"}
+			else tagged "armored_car"
+			{call "robz_asv_go"}
+			else
+			{call "robz_asv_go"}
+			{con "ROBZ-ALERT robz_asv_class_unknown: a launcher vehicle with no class (light_tank, medium_tank, heavy_tank var, armored_car tag) took a shell hit, treated as light, in vehicle.inc define robz_asv"}	; ALERT robz_asv_class_unknown (notes/robz-script-alerts.md): free, final else
+		}
+	}
+	{on "robz_asv_pierce" overload
+		{if not stuff "bullet" {call "robz_asv_go"}}
+	}
+	{on "robz_asv_blast" overload
+		{if "heavy_tank"
+			{if min_energy 12.4 {call "robz_asv_go"}}
+			else "medium_tank"
+			{if min_energy 5.135 {call "robz_asv_go"}}
+			else
+			{if min_energy 3.6 {call "robz_asv_go"}}
+		}
+	}
+	{on "robz_asv_go" overload
+		{if not tagged "robz_asv_off"
+			{if not tagged "robz_asv_cd"
+				{if not tagged "%last"
+					{if not tagged "smoke_reloading"
+						{if not tagged "destroyed"
+							{if operatable
+								{if not inactive
+									{if not linked
+										{tags add "robz_asv_cd"}
+										{delay 20 "robz_asv_cd_timer"
+											{tags remove "robz_asv_cd"}
+										}
+										{delay_effect 0.5 0.2 "robz_asv_fire"}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	{on "robz_asv_fire" overload	; the launch, 0.5 s after the hit: the gates again (the vehicle may be dead or empty now)
+		{if not tagged "robz_asv_cd" {con "ROBZ-ALERT robz_asv_fire_no_cooldown: robz_asv_fire ran without the cooldown tag robz_asv_cd (called from somewhere else, or the 20 s ran out first), in vehicle.inc define robz_asv"}}	; ALERT robz_asv_fire_no_cooldown (notes/robz-script-alerts.md): one test per launch
+		{if not tagged "robz_asv_off"
+			{if not tagged "%last"
+				{if not tagged "destroyed"
+					{if operatable
+						{if not inactive
+							{damage_report "body" "<c(FFD040)>Auto smoke<c(FFFFFF)>"}
+							{call "smoke_launcher"}
+						}
+					}
+				}
+			}
+		}
+	}
+)
 ; smoke_launcher_3_sides: {on "smoke_launcher" {damage_report} {if}}
 ;   e.g. ("smoke_launcher_3_sides")
 (define "smoke_launcher_3_sides"
@@ -167,6 +299,7 @@
 			{spawn "smoke_launch_right1" "smoke_launcher_right" x}
 		}
 	}
+	("robz_asv" last(smoke6_launched))	; 2026-12-05 owner: "Build the auto smoke out based on plan." (autosmoke2): vehicle auto smoke for this launcher. Was: none
 )
 ; smoke_launch_center: {if {spawn}}
 ;   e.g. ("smoke_launch_center")
@@ -239,6 +372,7 @@
 			}
 		}
 	}
+	("robz_asv" last(smoke10_launched))	; 2026-12-05 owner: "Build the auto smoke out based on plan." (autosmoke2): vehicle auto smoke for this launcher. Was: none
 )
 ; smoke_launcher_ger_hull: {on "smoke_launcher" {if}}
 ;   e.g. ("smoke_launcher_ger_hull")
@@ -289,6 +423,7 @@
 			}
 		}
 	}
+	("robz_asv" last(smoke10_launched))	; 2026-12-05 owner: "Build the auto smoke out based on plan." (autosmoke2): vehicle auto smoke for this launcher. Was: none
 )
 ; smoke_launcher_usa_turret: {on "smoke_launcher" {if}}
 ;   e.g. ("smoke_launcher_usa_turret")
@@ -345,6 +480,7 @@
 			}
 		}
 	}
+	("robz_asv" last(smoke12_launched))	; 2026-12-05 owner: "Build the auto smoke out based on plan." (autosmoke2): vehicle auto smoke for this launcher. Was: none
 )
 {"vehicle"
 	{inflammation_time 20}

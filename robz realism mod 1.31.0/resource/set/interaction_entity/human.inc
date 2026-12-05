@@ -54,7 +54,7 @@
 	;   robz_auto_smoke_cd        set for 20 s after an auto deployment [E]; the named delay robz_auto_smoke_cd_timer
 	;                             removes it
 	;   arm: run by the order of auto_throw_smoke_mass.set after the grenade left the pouch. Hit gate: called at the end
-	;   of bullet_hit and of the blast_hit dispatcher. Deploy: 0.5 s (spread 0.3, the engine random as the other
+	;   of bullet_hit and of the blast_hit dispatcher (2026-12-05 owner: "Build the auto smoke out based on plan.": blasts only from energy 0.1, the 20 mm HE floor). Deploy: 0.5 s (spread 0.3, the engine random as the other
 	;   delays here) after the hit, the same spawn as throw_smoke_on_self. A man shot at but not hit gets no event:
 	;   the engine sends none to a man for a near miss (eInteractionEvent.h list, limits HUM-09 [V code]).
 	{on "robz_auto_smoke_arm"
@@ -930,7 +930,7 @@
 			else min_energy 0.0001	{call "canister_ring"}	; ring codes 0.000105-0.000195 2026-11-29
 			else	{call "blast_hit_main"}	; weaker than any ring code: as before 2026-11-29
 		}
-		{call "robz_auto_smoke_hit"}	; 2026-12-05 owner: "Auto smoke is meant to auto deploy when hit or shot at.": any blast that reaches him (canister rings too), after the damage. Was: none
+		{if min_energy 0.099 {call "robz_auto_smoke_hit"}}	; 2026-12-05 owner: "Build the auto smoke out based on plan." (autosmoke2 part 1; earlier: "The auto smoke should trigger on 20mm + energy blasts."): only a blast of 0.1 and up (strictly above 0.099) deploys: 0.1 is the lowest in-radius figure of the 20 mm HE blast (20x105B HE, fg_minimum_low 0.8: 0.1 out to 4.8 m; 20 mm AA HE reaches 0.1 at 2.0 m) [T]; canister ring codes (0.0001-0.0002) and weaker blasts no longer deploy. Bullet hits deploy as before. Was: {call "robz_auto_smoke_hit"} on any blast
 	}
 	; canister ring bands (2026-11-29): code E = 0.0001 x (1 + p), p = 0.05-0.95 in steps of 0.05; each threshold sits
 	; halfway between two codes. One roll per layer that holds the man (ringcalc.js).

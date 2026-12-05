@@ -7838,6 +7838,18 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   (3) Frontline and captureflag count their preparation time in the 10 minutes. (4) The text box
                   shares its place with the combat no units countdown.
                   Records: E:/arsenal-tmp/wave23/officerbell.records.md.
+            N-214 RESULT 01:01 2026-12-05 Auto smoke 20 mm floor + vehicle auto smoke, owner:
+                  "Build the auto smoke out based on plan."
+                  DONE [T]: (1) soldiers deploy on a blast only above 0.099 (20 mm HE floor 0.1); canister rings
+                  no longer. (2) Near miss zone NOT built: no safe data path (grass rebuild, unguarded blast_hit
+                  handlers, stats per strike), enemy only impossible. (3) Vehicles with launchers: robz_asv define
+                  in the 4 launcher defines + robz_asv.inc (block vehicle, last include): pierce (not bullets),
+                  shell hit by class (20 / 50 / 75 mm [E]), HEAT, blast above 3.6 / 5.135 / 12.4; 20 s cooldown;
+                  button auto_smoke_vehicle ON/OFF at cell 2 2. BALANCE.md 0zzzzu.
+                  OPEN: (1) Pictures auto_smoke_vehicle_00..03.tga owed. (2) np_sdkfz234 and m4a2_76w carry a
+                  launcher define in tank.inc and new/tank_sounds.inc: one launch may spend two charges (old).
+                  (3) Game test: see records. (4) Thresholds [E] for the owner to tune.
+                  Records: E:/arsenal-tmp/wave23/autosmoke2.records.md.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

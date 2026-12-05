@@ -45,6 +45,13 @@
 	;   (col row 3 0, 3 1, 1 2, 2 2) for the 4 smoke buttons, so none is hidden now.
 	{auto_throw_smoke_mass
 	}
+	; 2026-12-05 owner: "Build the auto smoke out based on plan." (autosmoke2): vehicle auto smoke ON/OFF, one vehicle only. A vehicle had cells 1 2 and 2 2 free
+	;   (the soldier items there have no position and are hidden for a vehicle); nothing displaced. Hidden for a
+	;   soldier, so the soldier free cells stay free. Was: none
+	{auto_smoke_vehicle
+		{position 2 2}
+		{condition "vehicle single"}
+	}
 	{attack_melee
 		{position 0 2}
 		{condition "disabled"}

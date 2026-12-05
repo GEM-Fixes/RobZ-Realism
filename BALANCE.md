@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzu. Auto smoke: 20 mm blast floor for soldiers, vehicle auto smoke (2026-12-05)
 0zzzzt. Tree line: trees picked by the ground under them, copies of the map trees (2026-12-05)
 0zzzzs. Axis minor guns: 41.M speed, gravity refit after the speed fixes (2026-12-05)
 0zzzzq. Axis minor guns: AP and HEAT tables and speeds set from the two surveys, dead blocks removed (2026-12-05)
@@ -133,6 +134,48 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzu. Auto smoke: 20 mm blast floor for soldiers, vehicle auto smoke
+
+Owner 2026-12-05: "The auto smoke should trigger on 20mm + energy blasts. What about adding a zone around humans,
+can it trigger for only enemy bullets? This should also be added for vehicles but only for AP shells that can
+actually hurt the vehicle or energies that can severely damage the tank."
+Then: "Build the auto smoke out based on plan."
+Follows 0zzzzp. Not run in the game: every figure below is [T]. Records: E:/arsenal-tmp/wave23/autosmoke2.records.md.
+
+Soldiers, blast floor (human.inc blast_hit dispatcher):
+
+    deploy on a blast   energy above 0.099 (min_energy is strictly greater), so 0.1 and up        [T]
+    where 0.1 is from   20x105B HE (fg_minimum_low 0.8): 0.64 at 0.1-0.2 m, 1.0 at 1.92-3.84 m,
+                        0.1 out to 4.8 m; 20 mm AA HE (zenite fg): 0.8 at 0.1-0.2 m, 0.2 at 1.5-2.5 m,
+                        so 0.1 at 2.0 m. 0.1 = the lowest figure a 20 mm HE blast gives inside its radius
+    no longer deploy    canister and shrapnel ring codes 0.0001-0.0002, any blast of 0.099 or less
+    bullet hits         unchanged: any bullet_hit deploys
+
+Soldiers, near miss zone: NOT built. A tiny sourceless blast where a bullet lands (terrain hook TERRAIN_DETONATE)
+is the only data way. Each one: grass rebuild near the ground, camera shake, a stats blast credited to the
+shooter, a wound pass on every volume in range, and every blast_hit handler with no energy floor acts on it
+(window breaks, tank commander ducks, open and fire bursts, wear pool, safety_open_inside, wheel tear, mine
+roller wear, dummy blast_physics, gun shields, contusion). At MG rates that is too costly and changes play.
+Object strikes have no data hook. Enemy only is not possible: no script condition tests the side.
+
+Vehicles with smoke launchers (define robz_asv in vehicle.inc, hooks in robz_asv.inc):
+
+    trigger        light tank, armd car, other  medium tank                heavy tank
+    pierce         any but rifle / MG bullet    same                       same              (AT rifles here only)
+    shell no pen   any shell 20 mm and up       50 mm and up               75 mm and up      [E]
+    HEAT no pen    any                          any                        any               [E]
+    never          bullet, ptr, ptr20, HE (fg, its blast decides), smoke (sm), wp
+    blast above    3.6                          5.135                      12.4              [T]
+    blast source   wear pool blast guard        one sure step edge, 50 mm  one sure step edge, 90 mm
+                   (safety_pool.inc)            class rung (safety_rungs)  class rung (safety_rungs)
+
+    gates          ON (no tag robz_asv_off), 20 s cooldown [E], charges left, launcher not reloading,
+                   not tagged destroyed, operatable, not inactive, not boarded (as the manual button)
+    launch         0.5 s after the hit, spread 0.2 [E], through the normal launcher: a charge is spent
+    button         auto_smoke_vehicle, attack bar cell 2 2, condition vehicle single; ON from the start;
+                   with more than one unit selected the click does nothing ({instant} needs exactly one)
+    picture        owed: interface/scene/panel_control/auto_smoke_vehicle_00..03.tga (one name, no ON/OFF look)
 
 ## 0zzzzt. Tree line: trees picked by the ground under them, copies of the map trees
 

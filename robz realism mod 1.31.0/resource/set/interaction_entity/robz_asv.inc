@@ -1,0 +1,36 @@
+; ============================================================================================================
+; robz_asv.inc - vehicle auto smoke: the hit hooks for every vehicle (RobZ Realism 1.31.0, AS64)
+; ============================================================================================================
+; 2026-12-05 owner: "Build the auto smoke out based on plan."
+;   (job autosmoke2, part 3). Earlier: "This should also be added for vehicles but only for AP shells that can
+;   actually hurt the vehicle or energies that can severely damage the tank."
+; New file. Included LAST by entity.set, so the block below is the highest level for every vehicle. Its handlers
+;   have no overload: the engine runs all lower levels first (the damage, as before), then this one.
+; What it does: on a hit it calls the custom events robz_asv_bullet / robz_asv_pierce / robz_asv_blast. Those are
+;   defined only on vehicles with smoke launchers, by the define "robz_asv" in vehicle.inc, which every launcher
+;   define (smoke_launcher_3_sides, _ger_turret, _ger_hull, _usa_turret) expands. A vehicle without launchers has no
+;   such handler, and a call to a missing handler does nothing (limits INT-04 [V]). A vehicle that gets a launcher
+;   define later is covered with no more script work.
+; Tags (no flag names): robz_asv_off (auto smoke OFF; no tag = ON, the default), robz_asv_cd (20 s cooldown),
+;   robz_asv_has (set by the first ON/OFF click of a launcher vehicle; keeps the message below quiet).
+; Alerts:  none here (see vehicle.inc define robz_asv)
+; Records: E:/arsenal-tmp/wave23/autosmoke2.records.md; notes: BALANCE.md 0zzzzu, notes/robz-script-alerts.md
+; All of it [T].
+; ------------------------------------------------------------------------------------------------------------
+
+{"vehicle"
+	{on bullet_hit
+		{call "robz_asv_bullet"}	; 2026-12-05 owner: "Build the auto smoke out based on plan." (autosmoke2): non-penetrating shell hit test, launcher vehicles only. Was: none
+	}
+	{on pierce
+		{call "robz_asv_pierce"}	; 2026-12-05 owner: "Build the auto smoke out based on plan." (autosmoke2): penetrating hit test, launcher vehicles only. Was: none
+	}
+	{on blast_hit
+		{call "robz_asv_blast"}	; 2026-12-05 owner: "Build the auto smoke out based on plan." (autosmoke2): blast energy test, launcher vehicles only. Was: none
+	}
+	{on "robz_auto_smoke_vehicle"	; 2026-12-05 owner: "Build the auto smoke out based on plan." (autosmoke2): the ON/OFF button on a vehicle without launchers. A launcher vehicle runs its own toggle first (lower level, adds robz_asv_has), so this stays quiet there
+		{if not tagged "robz_asv_has"
+			{damage_report "body" "<c(FFD040)>No smoke launchers: no auto smoke<c(FFFFFF)>"}
+		}
+	}
+}

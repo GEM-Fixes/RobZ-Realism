@@ -1,0 +1,14 @@
+; 2026-12-05 owner: "Build the auto smoke out based on plan." (autosmoke2)
+;   Vehicle auto smoke ON/OFF. Same form as smoke_launcher.set. {instant} runs only when exactly one able vehicle is
+;   selected (eCustom::OnSelect + FindOnlyUnit [V code]); the bar shows the button only for one vehicle.
+;   The effect runs {on "robz_auto_smoke_vehicle"} (vehicle.inc define robz_asv, robz_asv.inc). Picture owed:
+;   interface/scene/panel_control/auto_smoke_vehicle_00..03.tga (one picture name: a button can not swap by state).
+{action
+	{target ground}
+	{button "auto_smoke_vehicle"}
+	{able_vehicle}
+	{NotifySelect}
+	{instant
+		{effect "robz_auto_smoke_vehicle"}
+	}
+}
