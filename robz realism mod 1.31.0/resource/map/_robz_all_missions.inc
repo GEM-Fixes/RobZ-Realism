@@ -75,9 +75,20 @@
 ;  HOW IT WORKS
 ;    - Empty condition: each trigger starts once, at the first trigger check after the mission begins (the
 ;      same form as the music trigger of the base game multiplayer maps). It never starts again.
-;    - {"delay" {time 600}} waits 600 seconds of game time. Game time starts at 0 when the map has loaded:
-;      the lobby countdown and the loading screen do not count. The preparation phase of frontline and
-;      captureflag DOES count (it is game time). A paused game does not count.
+;    - {"delay" {time 600}} waits 600 seconds of game time. Game time starts at 0 when the map has loaded
+;      and counts only while the game runs: the lobby countdown, the loading screen and a paused game do
+;      not count.
+;    - WHEN THE CLOCK STARTS (2026-12-05, job officerclock). Owner, word for word:
+;        "Prep time only matters if it pauses the unit buy list. Frontlines does not but the lobby settings
+;         for others does."
+;      Read in the engine: the lobby setting Preparation time (battle_zones: 0 to 180 s, default 20;
+;      combat: advanced options, 0 to 60 s, default 15) holds the whole game at its first update: no game
+;      time passes, no trigger runs, nobody buys and bots wait until it ends. So in those modes the 10 and
+;      40 minutes already count from the moment buying opens, with no signal to wait for; the numbers 600
+;      and 2400 stay as they were. Frontline has no such setting: its 180 s preparation is game time with
+;      buying open, so there the clock runs from the start, as the owner wants.
+;      Was (comment only, same meaning): "The preparation phase of frontline and captureflag DOES count
+;      (it is game time)." Captureflag is not offered by the mod (its mode file is patched out).
 ;    - {"sound" {name "push/ring"}} plays resource/sound/push/ring.wav, the alarm gong of the base game
 ;      ring post, as an interface sound: not placed on the map, the same loudness for every player.
 ;      Two strikes one second apart make the ding dong.

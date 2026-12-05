@@ -122,6 +122,7 @@ Proven in code [V]:
 - {"delay" {time N}} waits N s of game time and draws no random number when there is no spread
   (eHelperThreadStatement.cpp:295-317). Game time is reset when the scene is made (game/eScene.cpp:142), so
   lobby and loading do not count; frontline and captureflag preparation time does count; pause does not.
+  The lobby Preparation time does not count either: see "When the clock starts" below.
 - "sound" with no waypoint plays an interface sound on the local PC (game/helper/eCmd_music.cpp:72-80): no
   game state, no desync. "objective_progress" sets the top centre text box (eHelperCommandScenario.cpp:375-382,
   game/control/eObjectiveProgressDlg.cpp:144-160); the text has no % so the count is not shown
@@ -146,3 +147,46 @@ trigger text was linted in a probe mission: 0 trigger findings; a seeded wrong c
 Needs a game test [T]: a multiplayer game (2 PCs or 2 instances), battle_zones and combat: at 10:00 and 40:00
 both PCs hear two gong strikes and see Buy Officers for 20 s; no out of sync; game.log has no Local string not
 found. A skirmish (single) mission: nothing shows. Is the gong loud enough (folder volume 0.5)?
+
+### When the clock starts (job officerclock, 2026-12-05)
+
+Owner, word for word: "Prep time only matters if it pauses the unit buy list. Frontlines does not but the lobby
+settings for others does." The 10 and 40 minutes must count only time in which players can buy.
+
+Answer: the triggers already do that; the numbers 600 and 2400 stay. Only the comment in the shared file changed.
+
+| mode (mod file) | lobby setting that holds the start                | buying during it | clock of the triggers |
+|-----------------|---------------------------------------------------|------------------|-----------------------|
+| battle_zones    | preparationTime, lobby option, 0-180 s, def. 20   | no (game held)   | stopped while held    |
+| combat          | preparationTime, advanced option, 0-60 s, def. 15 | no (game held)   | stopped while held    |
+| frontline       | none (freezeTime 180 s is a game phase)           | yes              | runs from the start   |
+| captureflag     | none; mode file patched out, not offered          | -                | -                     |
+
+Proven in code [V]:
+- The lobby value: settings.preparationTime, clamped to preparationTimeMin..Max, kept in the session card as
+  m_countdown (game/multiplayer/eSessionCard.cpp:122-124, 162-166; eSessionCard.h:133-135). Mod values:
+  set/multiplayer/games/battle_zones.set:6,14-16 and combat.set:6,14-16. frontline.set has no preparationTime,
+  so its countdown stays 0 (eSessionCard.cpp:89).
+- At game start the competitive game takes it (0 in test mode and replays): mp_gamecompetitive.cpp:270-276.
+  At its first update it calls RequestPause(1) and returns before the unit manager runs
+  (mp_gamecompetitive.cpp:248-261). RequestPause(1) holds the quants on every PC (mp_service_gameclient.cpp:
+  172-180). The countdown ticks on a real time timer; at 0 the host releases the pause (mp_gamecompetitive.cpp:
+  43-56), the release reaches all PCs through the lockstep messages (mp_service_gameclient.cpp:366-377, 580-584).
+- While held, the quant executor skips g_quantControl.Update (game/eQuantExecutor.cpp:72-82), which is what
+  advances game time and sends EVENT_GAME_TICK (gem/core/eQuantControl.cpp:238-243); the scene runs its triggers
+  only on EVENT_GAME_TICK (game/eScene.cpp:757-760, 458-488) and a delay compares game time
+  (eHelperThreadStatement.cpp:295-317). So no delay second passes during the preparation countdown.
+- Bots buy only after the countdown (game/multiplayer/eBotExports.cpp:48, IsCountdownOver).
+- frontline: the preparation is freezeTime by player count (frontline.set:3, 180 s) shown with g_countdown and
+  ended by game time (mp_game_frontline.cpp:262-270, 441-447); the game is not held, buying is open.
+- combat freezeTime=30 (combat.set:3) only delays the inactivity check (mp_game_combat.cpp:191-196); it holds
+  nothing.
+- No condition term or helper event reads the countdown state (no use of IsCountdownOver or the quant hold in
+  game/helper), so a trigger cannot wait for a signal. None is needed: game time itself is the signal.
+
+Error left: the trigger starts its delay at its first check, at most a few quants (well under 1 s) before the
+hold begins. The rejoin path skips the countdown (mp_gamecompetitive.cpp:249-257) and reads the saved game time.
+No fallback and no alert were added: there is no signal that could fail to come.
+
+Game check [T]: battle_zones with Preparation time 180: the bell comes at 13:00 of wall time after the map
+opens (180 s countdown + 10:00), i.e. 10:00 after the countdown ends; frontline: at 10:00 from the map opening.
