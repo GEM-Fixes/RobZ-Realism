@@ -2,6 +2,7 @@
 	{tag "fortification"}
 	{entity "small_shovel"}	; shovel-20261128: own spade model (was the vanilla sandbag_kit2)
 	{inventory
+		{size 1 2}	; 2026-12-04 shovel (owner: "Change the small entrenching shovel to be 1x2 in inventory and adjust its camera view so its in picture"): was no size line, engine default 2 2 (eStuffSpecial.cpp:48) [V]
 		{weight 100}
 		{fsm "belt"}
 	}

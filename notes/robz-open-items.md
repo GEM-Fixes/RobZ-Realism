@@ -7600,6 +7600,30 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   item (art only, no group possible; list in notes/robz-gear-and-helmets.md); packs now
                   dissolve with dropped equipment past 10 [I], own group if they should stay longer.
                   Game test: drop 11+ helmets and a pack, oldest dissolves; game.log clean on load.
+            N-194 RESULT 23:37 2026-12-04 small shovel 1x2 (job shovel), owner: "Change the small entrenching
+                  shovel to be 1x2 in inventory and adjust its camera view so its in picture".
+                  Item: stuff special/small_shovel (desc "Small shovel, infantry entrenching tool"); other
+                  shovels (trench/tunnel/spider spade 4x2, entrenching_tool*, spade_inv_*) left as they were.
+                  DONE: {size 1 2} (was no line = engine default 2 2 [V]); small_shovel.mdl preview "Stuff"
+                  fov 16.3298 -> 19.3953 (horizontal fov [V]; 35x80 px picture shows 4.81 x 11.0 around the
+                  2.95 x 9.84 shovel). 849 breeds carry one: 2 cells instead of 4, none loses room.
+                  [T] nothing run in the game. OPEN: blade end up or down not checked; fov reading of the
+                  horizontal angle not seen in game; old fov may have been made for a 1x3 slot [I].
+                  Game test: open a rifleman inventory: shovel 1 wide 2 high, whole shovel in the picture
+                  with a small margin; drag it; game.log clean.
+            N-197 RESULT 23:37 2026-12-04 infantry bullets and the damage randomizer (job bullettags), owner: "Make
+                  sure new infantry bullets are tagged properly for the damage randomizer".
+                  Read [V code]: human.inc process_bullet_hit picks the roll row by the ammo tags (file name parts
+                  + {tag} words, eIA_If.cpp:332, eInteractionInfo.cpp:36); no class tag = engine pierce only.
+                  FOUND: 118 bullet ammo (109 loaded by a weapon); all 15 new or renamed since the import tagged
+                  right (12 AP = ball calibre tag, 2 sniper HE clips rifle_fg, ptr_fg no row like ptr). 4 old
+                  rounds in another calibre row: 7x57, zb_vz26_mag (7.92x57), bredasafat_belt, 7x56 (7.7x56).
+                  DONE: those 4 tag lines -> 7-92_rifle / 7-7_rifle (body roll up 0.65 -> 0.7 / 0.675). No script
+                  row or damage value changed. CHANGES, BALANCE 0zzzzl, records wave23/bullettags.records.md.
+                  OPEN (owner): no roll for m12_shotgun, AT rifles, beam rifle; De Lisle fires rifle.ammo (full
+                  rifle row for a .45); SKS 7.62x39 in 7-62_rifle (fits 7-92_kurz by energy, name differs);
+                  rifle_fg has no foot / helmet / bleed line. robz blast test range keeps its stale human.inc.
+                  [T] nothing run in the game. Game test: MG 13 / ZB vz.26 / Breda-SAFAT hits on men; log clean.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

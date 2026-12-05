@@ -11,6 +11,31 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Infantry bullets checked for the damage randomizer, 4 moved to their calibre row (wave 23, 2026-12-04, not run)
+
+- Owner: "Make sure new infantry bullets are tagged properly for the damage randomizer".
+- How a bullet is recognised: human.inc process_bullet_hit picks its damage roll row by the tags of the ammo
+  (file name parts split on dots plus the {tag} words); the weapon tags are not read there.
+- All 15 new or renamed rounds since the import are tagged right: the 12 AP belts and clips carry the same
+  calibre tag as their ball round, the 2 sniper HE clips land in rifle_fg, ptr_fg has no row like ptr.
+- Fixed (old rounds in the row of another calibre): 7x57 and zb_vz26_mag (7.92x57) 7-62_rifle -> 7-92_rifle;
+  bredasafat_belt and 7x56 (7.7x56, .303) 7-62_rifle -> 7-7_rifle. Vehicle class (robz_sa_class) unchanged.
+- Left for the owner: shotgun, AT rifle, beam rounds get no roll; De Lisle fires the rifle round; SKS clip in
+  the full rifle row; rifle_fg has no foot or helmet line. Table BALANCE.md 0zzzzl, open items N-197.
+
+## Small shovel: 1x2 in the inventory, picture framed to fit (wave 23, 2026-12-04, not run in the game)
+
+- Owner: "Change the small entrenching shovel to be 1x2 in inventory and adjust its camera view so its in
+  picture".
+- Item: stuff special/small_shovel (the one the breeds carry, model entity small_shovel). Other shovels
+  untouched: trench_spade, tunnel_spade, spider_hole_spade (4x2), entrenching_tool*, spade_inv_*,
+  body/us_haversack_shovel.
+- Size: no size line (engine default 2 2) -> {size 1 2} (1 wide, 2 high).
+- Picture: small_shovel.mdl preview "Stuff" fov 16.3298 -> 19.3953; camera place and aim kept. The 1x2
+  picture now shows 4.81 x 11.0 model units around the 2.95 x 9.84 shovel (old view cut it off).
+- 849 breeds carry one; the item now covers 2 cells, not 4, so no soldier loses room. Mass unchanged.
+- BALANCE.md 0zzzzi, open items N-194.
+
 ## Helmets and gear all in the entity manager group "equip" (wave 23, 2026-12-04, not run in the game)
 
 - Owner: "Make sure 'gear' and 'helmets' are all properly setup and in the entity manager", narrowed to

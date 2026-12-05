@@ -14,6 +14,10 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzi. Small shovel: 1x2 in the inventory, picture framed to fit (2026-12-04)
+
+0zzzzl. Infantry bullets and the damage randomizer: calibre rows checked, 4 rounds moved (2026-12-04)
+
 0zzzzh. Map 3v3_alexandria taken out of the mod (2026-12-04)
 
 0zzzzg. 8.8 cm Pak 43 and 100 mm BS-3: gun traverse 0.0005 -> 0.0007 (2026-12-04)
@@ -121,6 +125,174 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzi. Small shovel: 1x2 in the inventory, picture framed to fit
+
+Owner 2026-12-04: "Change the small entrenching shovel to be 1x2 in inventory and adjust its camera view so
+its in picture". Not run in the game [T].
+
+| File                                                            | Key                 | Old        | New     |
+|-----------------------------------------------------------------|---------------------|------------|---------|
+| set/stuff/special/small_shovel                                  | {inventory {size}}  | none (2 2) | 1 2     |
+| entity/inventory/-equipment/tools/small_shovel/small_shovel.mdl | preview "Stuff" fov | 16.3298    | 19.3953 |
+
+Size is "width height" in cells [V eStuff.cpp, default 2 2 in eStuffSpecial.cpp:48]. Cell = 35 x 40 px
+[V eSettings.h], so the 1x2 picture is 35 x 80 px. The preview fov is the horizontal angle [V eCamera.cpp
+UpdateProjection]. Camera to aim point 14.08; shovel 2.95 wide x 9.84 long (infantry_spade.ply bounds),
+long side upright on screen. Visible height chosen 11.0 (shovel fills 89%): width 11.0 x 35/80 = 4.81,
+fov = 2 x atan(2.406 / 14.08) = 19.40 deg. The old fov showed 4.04 x 4.62 in the old 2x2 picture.
+Magazines (1x2) fill about 60% of their picture; the shovel is framed tighter on purpose (small margin).
+Not changed: the weapon panel views Stuff_primary / Stuff_secondary, other shovels, mass 1 kg.
+Room: 849 breeds carry one; 2 cells instead of 4, so every soldier box (6 x 10) that held it still does.
+
+## 0zzzzl. Infantry bullets and the damage randomizer: calibre rows checked, 4 rounds moved
+
+Owner 2026-12-04: "Make sure new infantry bullets are tagged properly for the damage randomizer". Loose tree,
+not run in the game [T]. Records: E:/arsenal-tmp/wave23/bullettags.records.md. Note N-197.
+
+How a hit is sorted [V code]: the hit command carries the ammo stuff as its source (eInteractionInfo.cpp:36),
+and {if stuff "x"} tests the ammo tags (eIA_If.cpp:332): file name parts split on dots plus the {tag} words
+(eStuff.cpp:193). In set/interaction_entity/human.inc, on bullet_hit calls process_bullet_hit for every
+round; its body block runs every class row whose tag the round has (lines 379-568, rand_damage, five values
+with 20 % each), the foot rows use rand_damage2 (from line 573), a helmet hit takes the first match of the chain at
+292-309. A round with no class tag gets only the engine pierce damage: no roll, no bleed, no foot damage;
+on a helmet it takes the plain c(500).
+
+Changed: four tag lines, nothing else (no damage value, no script row).
+- 7x57.ammo and magazines/zb_vz26_mag.ammo: header 7.92x57, tag 7-62_rifle -> 7-92_rifle (as mg_mauser).
+  MG 13, FEG 43M, ZB 24 (and scoped), ZB vz.26: body roll 0.65 65-105 -> 0.7 70-110 (low row unchanged).
+- magazines/bredasafat_belt.ammo and 7x56.ammo: header 7.7x56 (.303), 7-62_rifle -> 7-7_rifle. Breda-SAFAT:
+  0.65 65-105 -> 0.675 67-107. 7x56 is loaded by no weapon today.
+Helmet (0.95), bleed (0.15) and foot (50) are the same for all three rifle rows; the vehicle class is rifle
+ball (sac_rb) either way.
+
+Not changed, for the owner: m12_shotgun (vanilla shotgun.ammo), the AT rifles (ptr, ptr_fg), beam rifle and
+the bayonet melee round have no row; the De Lisle fires rifle.ammo (full rifle row, it is a .45 carbine);
+the SKS clip (7.62x39) sits in 7-62_rifle; rifle_fg (sniper HE clips) has a body row only. Rows with no round
+that any weapon loads: sniper, carbine, stg, 6_5rifle, 6_5mgun.
+
+Every bullet (mark NEW = added or renamed since the import, FIXED = this change):
+
+| ammo (set/stuff/ammo/)               | class tag              | body row    | roll: high / low     | mark  |
+|--------------------------------------|------------------------|-------------|----------------------|-------|
+| vanilla shotgun.ammo                 | shotgun (name)         | NONE        | none (pierce only)   |       |
+| 10x20.ammo                           | 7-62_pistol            | 7-62_pistol | 0.3 50-90 / 15-35    |       |
+| 13x96.ammo                           | hmgun 7-7_rifle        | hmgun       | 0.9 110-200 / 75-125 |       |
+| 6_5mgun.ammo                         | 6_5mm                  | 6_5mgun     | 0.4 60-100 / 20-60   |       |
+| 6_5rifle.ammo                        | 6_5mm                  | 6_5rifle    | 0.4 60-100 / 20-60   |       |
+| 6x52.ammo                            | 6-5_rifle              | 6-5_rifle   | 0.4 60-100 / 20-60   |       |
+| 7,5x54.ammo                          | 7-62_rifle             | 7-62_rifle  | 0.65 65-105 / 30-65  |       |
+| 7x51.ammo                            | 7-62_rifle             | 7-62_rifle  | 0.65 65-105 / 30-65  |       |
+| 7x53.ammo                            | 7-62_rifle             | 7-62_rifle  | 0.65 65-105 / 30-65  |       |
+| 7x56.ammo                            | 7-7_rifle              | 7-7_rifle   | 0.675 67-107 / 30-65 | FIXED |
+| 7x57.ammo                            | 7-92_rifle             | 7-92_rifle  | 0.7 70-110 / 30-65   | FIXED |
+| 8x50.ammo                            | 7-62_rifle             | 7-62_rifle  | 0.65 65-105 / 30-65  |       |
+| 8x56.ammo                            | 7-62_rifle             | 7-62_rifle  | 0.65 65-105 / 30-65  |       |
+| 8x59.ammo                            | 7-62_rifle             | 7-62_rifle  | 0.65 65-105 / 30-65  |       |
+| 8x59.ap.ammo                         | 7-62_rifle             | 7-62_rifle  | 0.65 65-105 / 30-65  | NEW   |
+| 9x17.ammo                            | 9_pistol               | 9_pistol    | 0.3 50-90 / 15-35    |       |
+| 9x19.ammo                            | 9_pistol               | 9_pistol    | 0.3 50-90 / 15-35    |       |
+| 9x19c.ammo                           | 9_pistol               | 9_pistol    | 0.3 50-90 / 15-35    |       |
+| 9x25.ammo                            | 9_pistol               | 9_pistol    | 0.3 50-90 / 15-35    |       |
+| beam.ammo                            | beam (name)            | NONE        | none (pierce only)   |       |
+| bullet15.ammo                        | bullet15 (name)        | bullet15    | flat 250             |       |
+| carbine.ammo                         | carbine (name)         | carbine     | 0.3 50-90 / 20-40    |       |
+| dshk_belt.ammo                       | hmgun inc              | hmgun       | 0.9 110-200 / 75-125 |       |
+| dshk_belt.ap.ammo                    | hmgun inc              | hmgun       | 0.9 110-200 / 75-125 |       |
+| durability_melee.ammo                | stab                   | NONE        | none (pierce only)   |       |
+| hmgun.ammo                           | hmgun (name)           | hmgun       | 0.9 110-200 / 75-125 |       |
+| hmgun.ap.ammo                        | hmgun (name)           | hmgun       | 0.9 110-200 / 75-125 |       |
+| hmgun.inc.ammo                       | hmgun (name)           | hmgun       | 0.9 110-200 / 75-125 |       |
+| arisaka6-5_clip.ammo                 | 6-5_rifle              | 6-5_rifle   | 0.4 60-100 / 20-60   |       |
+| arisaka7-7_clip.ammo                 | 7-7_rifle              | 7-7_rifle   | 0.675 67-107 / 30-65 |       |
+| bar_mag.ammo                         | 7-62_rifle             | 7-62_rifle  | 0.65 65-105 / 30-65  |       |
+| bar_mag.ap.ammo                      | 7-62_rifle             | 7-62_rifle  | 0.65 65-105 / 30-65  | NEW   |
+| boyes_mag.ammo                       | boyes_mag (name)       | NONE        | none (pierce only)   |       |
+| breda_mag.ammo                       | 6-5_rifle              | 6-5_rifle   | 0.4 60-100 / 20-60   |       |
+| bredam38_belt.ammo                   | 7-62_rifle             | 7-62_rifle  | 0.65 65-105 / 30-65  |       |
+| bredam38_belt.ap.ammo                | 7-62_rifle             | 7-62_rifle  | 0.65 65-105 / 30-65  | NEW   |
+| bredasafat_belt.ammo                 | 7-7_rifle              | 7-7_rifle   | 0.675 67-107 / 30-65 | FIXED |
+| bren_mag.ammo                        | 7-7_rifle              | 7-7_rifle   | 0.675 67-107 / 30-65 |       |
+| british303_belt.ammo                 | 7-7_rifle              | 7-7_rifle   | 0.675 67-107 / 30-65 |       |
+| british303_belt.ap.ammo              | 7-7_rifle              | 7-7_rifle   | 0.675 67-107 / 30-65 | NEW   |
+| british303_clip.ammo                 | 7-7_rifle              | 7-7_rifle   | 0.675 67-107 / 30-65 |       |
+| colt_mag.ammo                        | 45_pistol              | 45_pistol   | 0.35 50-90 / 20-40   |       |
+| dp27_mag.ammo                        | 7-62_rifle             | 7-62_rifle  | 0.65 65-105 / 30-65  |       |
+| dt29_mag.ammo                        | 7-62_rifle             | 7-62_rifle  | 0.65 65-105 / 30-65  |       |
+| dt29_mag.ap.ammo                     | 7-62_rifle inc         | 7-62_rifle  | 0.65 65-105 / 30-65  | NEW   |
+| fg42_mag.ammo                        | 7-92_rifle             | 7-92_rifle  | 0.7 70-110 / 30-65   |       |
+| g43_mag.mauser.ammo                  | 7-92_rifle             | 7-92_rifle  | 0.7 70-110 / 30-65   |       |
+| gabauer_belt.ammo                    | 7-62_rifle             | 7-62_rifle  | 0.65 65-105 / 30-65  |       |
+| garand_clip.ammo                     | 7-62_rifle             | 7-62_rifle  | 0.65 65-105 / 30-65  |       |
+| garand_clip.ap.ammo                  | 7-62_rifle             | 7-62_rifle  | 0.65 65-105 / 30-65  | NEW   |
+| hdm_mag.ammo                         | 9_pistol               | 9_pistol    | 0.3 50-90 / 15-35    |       |
+| lewis_mag.ammo                       | 7-7_rifle              | 7-7_rifle   | 0.675 67-107 / 30-65 |       |
+| LSM26_mag.ammo                       | 7-62_rifle             | 7-62_rifle  | 0.65 65-105 / 30-65  |       |
+| m1941lmg_mag.ammo                    | 7-62_rifle             | 7-62_rifle  | 0.65 65-105 / 30-65  |       |
+| m1carbine_mag.ammo                   | 30_carbine             | 30_carbine  | 0.3 50-90 / 15-35    |       |
+| m2carbine_mag.ammo                   | 30_carbine             | 30_carbine  | 0.3 50-90 / 15-35    |       |
+| m3a_mag.ammo                         | 45_pistol              | 45_pistol   | 0.35 50-90 / 20-40   |       |
+| m50reising_mag.ammo                  | 45_pistol              | 45_pistol   | 0.35 50-90 / 20-40   |       |
+| mab_38a_mag.ammo                     | 9_pistol               | 9_pistol    | 0.3 50-90 / 15-35    |       |
+| mauser_clip.mauser.mauser_rifle.ammo | 7-92_rifle mauser_clip | 7-92_rifle  | 0.7 70-110 / 30-65   |       |
+| mg_mauser.belt.ammo                  | 7-92_rifle             | 7-92_rifle  | 0.7 70-110 / 30-65   |       |
+| mg_mauser.belt.ap.ammo               | 7-92_rifle             | 7-92_rifle  | 0.7 70-110 / 30-65   |       |
+| mg_mauser.belt.red.ammo              | 7-92_rifle             | 7-92_rifle  | 0.7 70-110 / 30-65   |       |
+| mg_mauser.drum.ammo                  | 7-92_rifle             | 7-92_rifle  | 0.7 70-110 / 30-65   |       |
+| mosin_clip.mosin54r.mosin_rifle.ammo | 7-62_rifle             | 7-62_rifle  | 0.65 65-105 / 30-65  |       |
+| mp28_50_mag.ammo                     | 9_pistol               | 9_pistol    | 0.3 50-90 / 15-35    |       |
+| mp28_mag.ammo                        | 9_pistol               | 9_pistol    | 0.3 50-90 / 15-35    |       |
+| mp40_mag.ammo                        | 9_pistol               | 9_pistol    | 0.3 50-90 / 15-35    |       |
+| nagant_clip.ammo                     | 7-62_pistol            | 7-62_pistol | 0.3 50-90 / 15-35    |       |
+| nambu_mag.ammo                       | 8_pistol               | 8_pistol    | 0.3 45-85 / 15-35    |       |
+| owen_mag.ammo                        | 9_pistol               | 9_pistol    | 0.3 50-90 / 15-35    |       |
+| ppd40_mag.ppsh_ammo.ammo             | 7-62_pistol            | 7-62_pistol | 0.3 50-90 / 15-35    |       |
+| pps43_mag.ammo                       | 7-62_pistol            | 7-62_pistol | 0.3 50-90 / 15-35    |       |
+| ppsh_mag.ppsh_ammo.ammo              | 7-62_pistol            | 7-62_pistol | 0.3 50-90 / 15-35    |       |
+| ppsh41_mag.ammo                      | 7-62_pistol            | 7-62_pistol | 0.3 50-90 / 15-35    |       |
+| ravelli_belt.ammo                    | 6-5_rifle              | 6-5_rifle   | 0.4 60-100 / 20-60   |       |
+| reibel_belt.ammo                     | 7-62_rifle             | 7-62_rifle  | 0.65 65-105 / 30-65  |       |
+| reibel_belt.ap.ammo                  | 7-62_rifle             | 7-62_rifle  | 0.65 65-105 / 30-65  | NEW   |
+| revolver_clip.ammo                   | revolver_clip (name)   | NONE        | none (pierce only)   |       |
+| rus_mg_belt.ammo                     | 7-62_rifle             | 7-62_rifle  | 0.65 65-105 / 30-65  |       |
+| rus_mg_belt.ap.ammo                  | 7-62_rifle inc         | 7-62_rifle  | 0.65 65-105 / 30-65  | NEW   |
+| sks_clip.ammo                        | 7-62_rifle             | 7-62_rifle  | 0.65 65-105 / 30-65  |       |
+| sniper_clip.mauser_fg.ammo           | rifle_fg mauser mauser_rifle fg | rifle_fg    | 0.9 130-170 / 70-110 | NEW   |
+| sniper_clip.mosin_fg.ammo            | rifle_fg mosin54r mosin_rifle fg | rifle_fg    | 0.9 130-170 / 70-110 | NEW   |
+| solothurn31m_mag.ammo                | 7-62_rifle             | 7-62_rifle  | 0.65 65-105 / 30-65  |       |
+| springfield_belt.ammo                | 7-62_rifle             | 7-62_rifle  | 0.65 65-105 / 30-65  |       |
+| springfield_belt.ap.ammo             | 7-62_rifle             | 7-62_rifle  | 0.65 65-105 / 30-65  | NEW   |
+| springfield_clip.ammo                | 7-62_rifle             | 7-62_rifle  | 0.65 65-105 / 30-65  |       |
+| springfield_clip.ap.ammo             | 7-62_rifle             | 7-62_rifle  | 0.65 65-105 / 30-65  | NEW   |
+| sten_mag.ammo                        | 9_pistol               | 9_pistol    | 0.3 50-90 / 15-35    |       |
+| stg44_mag.ammo                       | 7-92_kurz              | 7-92_kurz   | 0.5 60-100 / 20-60   |       |
+| svt40_mag.mosin54r.ammo              | 7-62_rifle             | 7-62_rifle  | 0.65 65-105 / 30-65  |       |
+| thompson_drum.ammo                   | 45_pistol              | 45_pistol   | 0.35 50-90 / 20-40   |       |
+| thompson_m1a1_mag.ammo               | 45_pistol              | 45_pistol   | 0.35 50-90 / 20-40   |       |
+| tt_mag.ammo                          | 7-62_pistol            | 7-62_pistol | 0.3 50-90 / 15-35    |       |
+| type100_mag.ammo                     | 8_pistol               | 8_pistol    | 0.3 45-85 / 15-35    |       |
+| type2_mag.ammo                       | 8_pistol               | 8_pistol    | 0.3 45-85 / 15-35    |       |
+| type92_strip.ammo                    | 7-7_rifle              | 7-7_rifle   | 0.675 67-107 / 30-65 |       |
+| type92_strip.ap.ammo                 | 7-7_rifle              | 7-7_rifle   | 0.675 67-107 / 30-65 | NEW   |
+| type96_mag.ammo                      | 6-5_rifle              | 6-5_rifle   | 0.4 60-100 / 20-60   |       |
+| type97_mag.ammo                      | 7-7_rifle              | 7-7_rifle   | 0.675 67-107 / 30-65 |       |
+| type97_mag.ap.ammo                   | 7-7_rifle              | 7-7_rifle   | 0.675 67-107 / 30-65 | NEW   |
+| type97at_mag.ammo                    | type97at_mag (name)    | NONE        | none (pierce only)   |       |
+| type99_mag.ammo                      | 7-7_rifle              | 7-7_rifle   | 0.675 67-107 / 30-65 |       |
+| vickersk_mag.ammo                    | 7-7_rifle              | 7-7_rifle   | 0.675 67-107 / 30-65 |       |
+| walther_mag.ammo                     | 9_pistol               | 9_pistol    | 0.3 50-90 / 15-35    |       |
+| webley_clip.ammo                     | 45_pistol              | 45_pistol   | 0.35 50-90 / 20-40   |       |
+| welrod_mag.ammo                      | 9_pistol               | 9_pistol    | 0.3 50-90 / 15-35    |       |
+| zb_vz26_mag.ammo                     | 7-92_rifle             | 7-92_rifle  | 0.7 70-110 / 30-65   | FIXED |
+| zb30_mag.ammo                        | 7-92_rifle             | 7-92_rifle  | 0.7 70-110 / 30-65   |       |
+| mgun.ammo                            | mgun (name)            | mgun        | 0.7 70-110 / 30-65   |       |
+| mgun.green.ammo                      | mgun (name)            | mgun        | 0.7 70-110 / 30-65   |       |
+| mgun.red.ammo                        | mgun (name)            | mgun        | 0.7 70-110 / 30-65   |       |
+| pistol.ammo                          | pistol (name)          | pistol      | 0.3 50-90 / 15-35    |       |
+| ptr_fg.ammo                          | zenite fg ptr20        | NONE        | none (pierce only)   | NEW   |
+| ptr.ammo                             | zenite ptr ptr20       | NONE        | none (pierce only)   |       |
+| rifle.ammo                           | rifle (name)           | rifle       | 0.7 70-110 / 30-65   |       |
+| stg.ammo                             | stg (name)             | stg         | 0.5 60-100 / 20-60   |       |
 
 ## 0zzzzh. Map 3v3_alexandria taken out of the mod
 
