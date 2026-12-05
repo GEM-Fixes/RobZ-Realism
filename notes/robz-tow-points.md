@@ -5,6 +5,9 @@ limit". Notes entry: notes/robz-open-items.md N-187. CHANGES and BALANCE 0zzzzb.
 Survey: E:/arsenal-tmp/wave23/towbone/survey.md. Records: E:/arsenal-tmp/wave23/towbone.records.md.
 Undo: E:/arsenal-tmp/wave23/towbone/orig/ (each file as it was) or the dated comment line above each bone line,
 which holds the old translation.
+Follow-up job towbase (2026-12-04, owner: "Fix all the clips"): dodge, gmc_cckw and universal .mdl copied from the base
+game into the mod, only link2 moved. Now 0 allowed pairs clip. Notes N-196, BALANCE 0zzzzk, records
+E:/arsenal-tmp/wave23/towbase.records.md.
 
 Rule kept for later work: a tow point moves straight back (tractor -X) by the worst clip of any pair it may tow
 at the widest swing, plus 0.1 m. Never sideways, never a smaller tow list. Re-run the measure after any new
@@ -55,18 +58,21 @@ How clearance was measured
 - Pairs (def x def): 14625; allowed by the limit 11406; beyond the limit 3219.
 - Before: 5958 allowed pairs clip at some angle, 2986 of them even straight. Beyond the limit: 1044 clip.
 - After: 165 allowed pairs clip (89 straight), all on the 3 base-game tractor models below. Beyond the limit: 67.
+- After towbase (3 base-game models copied and moved): 0 allowed pairs clip (0 straight). Beyond the limit: 28.
 
 ## 3. What can be changed in data, and what lives only in the base game
 
 - link2 sits in the tractor .mdl (text, bone Position or Matrix34). Moving it back is a one-line change per model.
-  Done for 77 tractor models that live in the mod (81 files with the 4 guns).
+  Done for 77 tractor models that live in the mod (81 files with the 4 guns), and by towbase for 3 more (below).
 - link1 sits in the gun .mdl. Moved only where the eye was plainly inside its own carriage (4 guns, see 4).
 - The tow limit (heavy_tow, tow_checker, cannon_heavy) is in scripts; not touched (owner: do not shrink it).
-- Base game models (not in the mod folder; not copied, owner to decide):
-  - dodge (resource/entity/-vehicle/car/dodge/dodge.mdl): needs 0.50 m; worst pair m2a1l; 40 pairs left.
-  - gmc_cckw (gmc_cckw.mdl): needs 0.60 m; worst pair m30_1938; 65 pairs left.
-  - universal (universal.mdl): needs 0.62 m; worst pair m30_1938; 60 pairs left.
-  To fix them the model would have to be copied into the mod with only the link2 line changed.
+- Base game models, copied into the mod by towbase (owner: "Fix all the clips"). Origin: base game files of Men of
+  War: Assault Squad 2 (resource/entity/e2.pak), same path, bytes kept except the link2 translation and one
+  dated comment line. Meshes, textures and animations still load from the base game (419 mod models do the same).
+  - dodge (resource/entity/-vehicle/car/dodge/dodge.mdl): moved 0.50 m; worst pair was m2a1l 0.40 m; 40 -> 0.
+  - gmc_cckw (car/gmc_cckw/gmc_cckw.mdl): moved 0.60 m; worst pair was m30_1938 0.50 m; 65 -> 0.
+  - universal (car/universal/universal.mdl): moved 0.62 m; worst pair was m30_1938 0.52 m; 60 -> 0.
+  Their wrecks (dodge_x, gmc_cckw_x, universal_x and _xx) have no link2 and cannot tow: not copied.
 
 ## 4. Gun hitches (link1)
 
@@ -80,6 +86,7 @@ Not fixed, listed for the owner:
 - type2_20mm: eye height 0.05 m against a trail tip at 0.38 to 0.53 m.
 - type41_mountaingun (gun42.mdl): no close.anm, rest pose measured.
 - Under 0.2 m (zis3 family, lefh18, qf17, bs3 and others): taken as the lunette ring.
+- towbase: after the 3 base-game tractors moved, none of these hitches makes any allowed pair clip; left as is.
 
 ## 5. Trade-offs and unsure points
 
@@ -104,6 +111,7 @@ near hitch height (|y| < 0.4, z +-0.3); limit: H = tag heavy_tow (all trailers),
 clip = allowed pairs that clip before (of all allowed); worst = deepest pair before: trailer, metres into the body,
 angle; move = straight back; after = hitch x after; gap = hitch behind the body at hitch height after the move;
 left = allowed pairs still clipping. * = gap over 0.5 m (small guns hang visibly behind the hook).
+copy = base game model copied into the mod by towbase.
 
 model                    in   defs lim hitch before       rear@h     clip  worst before         move  after    gap  left
 m4a3m                    mod  3    H   -2.46 0.00 0.88     -2.75  207/351  m5 1.19 @24          1.29  -3.75  1.00*     0
@@ -122,7 +130,7 @@ np_sdkfz251_1/sdkfz251_1 mod  1    L   -2.78 0.02 0.60     -2.70    42/88  m5 0.
 sdkfz251_1w              mod  1    L   -2.78 0.02 0.60     -2.70    42/88  m5 0.72 @26          0.82  -3.60  0.90*     0
 sdkfz251_9               mod  1    L   -2.78 0.02 0.60     -2.70    42/88  m5 0.72 @26          0.82  -3.60  0.90*     0
 sdkfz251_hun             mod  1    L   -2.78 0.02 0.60     -2.70    42/88  m5 0.72 @26          0.82  -3.60  0.90*     0
-universal                BASE 1    L   -1.76 -0.10 0.62    -1.45    60/88  k61 0.70 @43         0.00      -   0.31    60
+universal                copy 1    L   -1.76 -0.10 0.62    -1.45    60/88  k61 0.70 @43         0.62  -2.38  0.93*     0
 gaz67b                   mod  1    L   -1.59 0.01 0.37     -1.75    70/88  m5 0.67 @23          0.77  -2.36  0.61*     0
 willys50                 mod  1    L   -1.46 0.00 0.62     -1.65    79/88  m5 0.66 @8           0.76  -2.22  0.57*     0
 willysat                 mod  1    L   -1.46 0.00 0.62     -1.65    79/88  m5 0.66 @8           0.76  -2.22  0.57*     0
@@ -157,7 +165,7 @@ fiataa35                 mod  1    L   -2.56 0.05 0.81     -2.45    30/88  m5 0.
 as423                    mod  1    L   -3.13 0.07 0.63     -3.00    44/88  m5 0.51 @21          0.61  -3.74  0.74*     0
 fiat626                  mod  1    L   -2.99 -0.01 0.62    -2.95    47/88  m5 0.51 @26          0.61  -3.60  0.65*     0
 fiat626_art              mod  2    L   -2.99 -0.01 0.62    -2.95   94/176  m5 0.51 @26          0.61  -3.60  0.65*     0
-gmc_cckw                 BASE 1    L   -3.24 -0.03 0.75    -3.40    66/88  m30_1938 0.50 @44    0.00      -  -0.16    65
+gmc_cckw                 copy 1    L   -3.24 -0.03 0.75    -3.40    66/88  m30_1938 0.50 @44    0.60  -3.84   0.44     0
 m3/m3                    mod  4    L   -2.87 0.00 0.74     -2.80  168/352  m5 0.47 @44          0.57  -3.44  0.64*     0
 m3_eng                   mod  2    L   -2.87 0.00 0.74     -2.80   84/176  m5 0.47 @44          0.57  -3.44  0.64*     0
 m3_usa/m3                mod  2    L   -2.87 0.00 0.74     -2.80   84/176  m5 0.47 @44          0.57  -3.44  0.64*     0
@@ -168,7 +176,7 @@ type93scout              mod  1    L   -2.03 0.00 0.62     -2.05    49/88  m2a1l
 universal_carrier        mod  2    L   -2.00 0.00 1.00     -1.90   80/176  m2a1l 0.43 @20       0.74  -2.74  0.84*     0
 wasp                     mod  1    L   -2.00 0.00 1.00     -1.90    40/88  m2a1l 0.43 @20       0.74  -2.74  0.84*     0
 kubel_mgun               mod  2    L   -1.86 0.00 0.46     -1.90   90/176  m2a1l 0.41 @7        0.51  -2.37   0.47     0
-dodge                    BASE 1    L   -2.08 0.00 0.47     -2.05    42/88  k61 0.41 @44         0.00      -   0.03    40
+dodge                    copy 1    L   -2.08 0.00 0.47     -2.05    42/88  k61 0.41 @44         0.50  -2.58  0.53*     0
 m4                       mod  1    L   -2.87 0.00 0.74     -2.80    42/88  k61 0.41 @42         0.45  -3.32  0.52*     0
 m2                       mod  1    L   -2.87 0.00 0.74     -2.80    42/88  k61 0.41 @42         0.38  -3.25   0.45     0
 m2_2                     mod  1    L   -2.87 0.00 0.74     -2.80    42/88  k61 0.41 @42         0.38  -3.25   0.45     0
@@ -538,16 +546,16 @@ sdkfz251_hun (np_sdkfz251_hun, mod, 57 trailer models):
  t90_75m ->-; t91_105m ->-; type2_20mm 0.01>-; type41_mountaingun ->-; type4_200mm ->-; type4_75mm ->-; zis2 0.21>-;
  zis3 0.21>-;
 
-universal (universal, base game model, 57 trailer models):
-  155mm_mle1917 ->-; 15_cm_sig33 0.02>0.02; 20mm_breda_1935 ->-; 22 ->-; 2cm_flak38 ->-; 2cm_flakvierling38 ->-;
- 37mm_bofors ->-; 37mm_flak_36 ->-; 75mm_leig18 0.01>0.01; 76mm_m1909 0.07>0.07; bl6 0.17>0.17; bofors ->-;
- cannone7527 0.02>0.02; cannone9053 ->-; elite_resita 0.23>0.23; flak37 0.16>0.16; flak38_wheeled ->-; k61 0.70>0.28;
- land_mattress ->-; lefh18 0.41>0.41; m1_57mm 0.36>0.36; m2a1l 0.43>0.43; m30_1938 0.52>0.52; m37 ->-; m3cannon ->-;
- m42 ->-; m43 ->-; m5 0.40>0.40; m8_howitzer 0.05>0.05; maxson ->-; nebelwerfer41 0.34>0.34; nebelwerfer42 0.08>0.08;
- np_m5cannon 0.35>0.35; np_pak40 0.43>0.43; obice14940 ->-; obice210 0.48>0.48; oerlikon 0.20>0.20; pak36 0.07>0.07;
- pak38 0.36>0.36; pak40 0.43>0.43; pak47 0.35>0.35; pak57 0.35>0.35; pdr25 0.28>0.28; pm_38 0.08>0.08; qf17 0.41>0.41;
- qf2 ->-; raketenwerfer ->-; skoda_75mm_gebirgskanone 0.21>0.21; swg41 ->-; t90_75m ->-; t91_105m ->-; type2_20mm ->-;
- type41_mountaingun 0.06>0.06; type4_200mm 0.13>0.13; type4_75mm ->-; zis2 0.23>0.23; zis3 0.23>0.23;
+universal (universal, base game model copied into the mod by towbase, 57 trailer models):
+  155mm_mle1917 ->-; 15_cm_sig33 0.02>-; 20mm_breda_1935 ->-; 22 ->-; 2cm_flak38 ->-; 2cm_flakvierling38 ->-;
+ 37mm_bofors ->-; 37mm_flak_36 ->-; 75mm_leig18 0.01>-; 76mm_m1909 0.07>-; bl6 0.17>-; bofors ->-;
+ cannone7527 0.02>-; cannone9053 ->-; elite_resita 0.23>-; flak37 0.16>-; flak38_wheeled ->-; k61 0.70>-;
+ land_mattress ->-; lefh18 0.41>-; m1_57mm 0.36>-; m2a1l 0.43>-; m30_1938 0.52>-; m37 ->-; m3cannon ->-;
+ m42 ->-; m43 ->-; m5 0.40>-; m8_howitzer 0.05>-; maxson ->-; nebelwerfer41 0.34>-; nebelwerfer42 0.08>-;
+ np_m5cannon 0.35>-; np_pak40 0.43>-; obice14940 ->-; obice210 0.48>-; oerlikon 0.20>-; pak36 0.07>-;
+ pak38 0.36>-; pak40 0.43>-; pak47 0.35>-; pak57 0.35>-; pdr25 0.28>-; pm_38 0.08>-; qf17 0.41>-;
+ qf2 ->-; raketenwerfer ->-; skoda_75mm_gebirgskanone 0.21>-; swg41 ->-; t90_75m ->-; t91_105m ->-; type2_20mm ->-;
+ type41_mountaingun 0.06>-; type4_200mm 0.13>-; type4_75mm ->-; zis2 0.23>-; zis3 0.23>-;
 
 gaz67b (gaz67b, mod, 57 trailer models):
   155mm_mle1917 ->-; 15_cm_sig33 0.15>-; 20mm_breda_1935 ->-; 22 ->-; 2cm_flak38 ->-; 2cm_flakvierling38 ->-;
@@ -923,17 +931,17 @@ fiat626_art (fiat626_art, mod, 57 trailer models):
  pm_38 0.02>-; qf17 0.28>-; qf2 ->-; raketenwerfer ->-; skoda_75mm_gebirgskanone 0.13>-; swg41 ->-; t90_75m ->-;
  t91_105m ->-; type2_20mm ->-; type41_mountaingun ->-; type4_200mm ->-; type4_75mm ->-; zis2 0.22>-; zis3 0.22>-;
 
-gmc_cckw (gmc_cckw, base game model, 57 trailer models):
-  155mm_mle1917 ->-; 15_cm_sig33 ->-; 20mm_breda_1935 ->-; 22 ->-; 2cm_flak38 ->-; 2cm_flakvierling38 0.05>0.05;
- 37mm_bofors 0.24>0.24; 37mm_flak_36 0.04>0.04; 75mm_leig18 0.47>0.47; 76mm_m1909 0.16>0.16; bl6 0.30>0.30;
- bofors ->-; cannone7527 0.06>0.06; cannone9053 ->-; elite_resita 0.36>0.36; flak37 0.05>0.05; flak38_wheeled ->-;
- k61 0.18>-; land_mattress ->-; lefh18 0.39>0.39; m1_57mm 0.34>0.34; m2a1l 0.48>0.48; m30_1938 0.50>0.50; m37 ->-;
- m3cannon ->-; m42 ->-; m43 ->-; m5 0.48>0.48; m8_howitzer 0.08>0.08; maxson 0.44>0.23; nebelwerfer41 0.34>0.34;
- nebelwerfer42 0.03>0.03; np_m5cannon 0.43>0.43; np_pak40 0.45>0.45; obice14940 0.31>0.31; obice210 0.37>0.37;
- oerlikon 0.24>0.24; pak36 0.14>0.14; pak38 0.38>0.38; pak40 0.45>0.45; pak47 0.45>0.45; pak57 0.45>0.45;
- pdr25 0.25>0.25; pm_38 0.25>0.25; qf17 0.30>0.30; qf2 ->-; raketenwerfer ->-; skoda_75mm_gebirgskanone 0.36>0.36;
- swg41 0.02>0.02; t90_75m 0.14>0.14; t91_105m 0.06>0.06; type2_20mm ->-; type41_mountaingun ->-;
- type4_200mm 0.20>0.20; type4_75mm ->-; zis2 0.36>0.36; zis3 0.36>0.36;
+gmc_cckw (gmc_cckw, base game model copied into the mod by towbase, 57 trailer models):
+  155mm_mle1917 ->-; 15_cm_sig33 ->-; 20mm_breda_1935 ->-; 22 ->-; 2cm_flak38 ->-; 2cm_flakvierling38 0.05>-;
+ 37mm_bofors 0.24>-; 37mm_flak_36 0.04>-; 75mm_leig18 0.47>-; 76mm_m1909 0.16>-; bl6 0.30>-;
+ bofors ->-; cannone7527 0.06>-; cannone9053 ->-; elite_resita 0.36>-; flak37 0.05>-; flak38_wheeled ->-;
+ k61 0.18>-; land_mattress ->-; lefh18 0.39>-; m1_57mm 0.34>-; m2a1l 0.48>-; m30_1938 0.50>-; m37 ->-;
+ m3cannon ->-; m42 ->-; m43 ->-; m5 0.48>-; m8_howitzer 0.08>-; maxson 0.44>-; nebelwerfer41 0.34>-;
+ nebelwerfer42 0.03>-; np_m5cannon 0.43>-; np_pak40 0.45>-; obice14940 0.31>-; obice210 0.37>-;
+ oerlikon 0.24>-; pak36 0.14>-; pak38 0.38>-; pak40 0.45>-; pak47 0.45>-; pak57 0.45>-;
+ pdr25 0.25>-; pm_38 0.25>-; qf17 0.30>-; qf2 ->-; raketenwerfer ->-; skoda_75mm_gebirgskanone 0.36>-;
+ swg41 0.02>-; t90_75m 0.14>-; t91_105m 0.06>-; type2_20mm ->-; type41_mountaingun ->-;
+ type4_200mm 0.20>-; type4_75mm ->-; zis2 0.36>-; zis3 0.36>-;
 
 m3/m3 (m3, mod, 57 trailer models):
   155mm_mle1917 ->-; 15_cm_sig33 ->-; 20mm_breda_1935 ->-; 22 ->-; 2cm_flak38 ->-; 2cm_flakvierling38 ->-;
@@ -1038,16 +1046,16 @@ kubel_mgun (kubel_mgun, mod, 57 trailer models):
  t90_75m ->-; t91_105m ->-; type2_20mm 0.10>-; type41_mountaingun ->-; type4_200mm ->-; type4_75mm ->-; zis2 0.20>-;
  zis3 0.20>-;
 
-dodge (dodge, base game model, 57 trailer models):
+dodge (dodge, base game model copied into the mod by towbase, 57 trailer models):
   155mm_mle1917 ->-; 15_cm_sig33 ->-; 20mm_breda_1935 ->-; 22 ->-; 2cm_flak38 ->-; 2cm_flakvierling38 ->-;
- 37mm_bofors ->-; 37mm_flak_36 ->-; 75mm_leig18 0.19>0.19; 76mm_m1909 ->-; bl6 0.04>0.04; bofors ->-; cannone7527 ->-;
- cannone9053 ->-; elite_resita 0.16>0.16; flak37 ->-; flak38_wheeled ->-; k61 0.41>-; land_mattress ->-;
- lefh18 0.20>0.20; m1_57mm 0.12>0.12; m2a1l 0.40>0.40; m30_1938 0.28>0.28; m37 ->-; m3cannon ->-; m42 ->-; m43 ->-;
- m5 0.24>0.24; m8_howitzer ->-; maxson 0.21>-; nebelwerfer41 0.11>0.11; nebelwerfer42 ->-; np_m5cannon 0.33>0.33;
- np_pak40 0.23>0.23; obice14940 0.22>0.22; obice210 0.30>0.30; oerlikon ->-; pak36 ->-; pak38 0.15>0.15;
- pak40 0.23>0.23; pak47 0.20>0.20; pak57 0.20>0.20; pdr25 0.05>0.05; pm_38 ->-; qf17 0.19>0.19; qf2 ->-;
- raketenwerfer ->-; skoda_75mm_gebirgskanone 0.07>0.07; swg41 ->-; t90_75m ->-; t91_105m ->-; type2_20mm ->-;
- type41_mountaingun ->-; type4_200mm ->-; type4_75mm ->-; zis2 0.16>0.16; zis3 0.16>0.16;
+ 37mm_bofors ->-; 37mm_flak_36 ->-; 75mm_leig18 0.19>-; 76mm_m1909 ->-; bl6 0.04>-; bofors ->-; cannone7527 ->-;
+ cannone9053 ->-; elite_resita 0.16>-; flak37 ->-; flak38_wheeled ->-; k61 0.41>-; land_mattress ->-;
+ lefh18 0.20>-; m1_57mm 0.12>-; m2a1l 0.40>-; m30_1938 0.28>-; m37 ->-; m3cannon ->-; m42 ->-; m43 ->-;
+ m5 0.24>-; m8_howitzer ->-; maxson 0.21>-; nebelwerfer41 0.11>-; nebelwerfer42 ->-; np_m5cannon 0.33>-;
+ np_pak40 0.23>-; obice14940 0.22>-; obice210 0.30>-; oerlikon ->-; pak36 ->-; pak38 0.15>-;
+ pak40 0.23>-; pak47 0.20>-; pak57 0.20>-; pdr25 0.05>-; pm_38 ->-; qf17 0.19>-; qf2 ->-;
+ raketenwerfer ->-; skoda_75mm_gebirgskanone 0.07>-; swg41 ->-; t90_75m ->-; t91_105m ->-; type2_20mm ->-;
+ type41_mountaingun ->-; type4_200mm ->-; type4_75mm ->-; zis2 0.16>-; zis3 0.16>-;
 
 m4 (m4halftrack, mod, 57 trailer models):
   155mm_mle1917 ->-; 15_cm_sig33 ->-; 20mm_breda_1935 ->-; 22 ->-; 2cm_flak38 ->-; 2cm_flakvierling38 ->-;
