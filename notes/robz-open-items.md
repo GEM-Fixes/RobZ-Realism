@@ -7359,6 +7359,27 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   is a real change: a gun tagged jamre jams at about 0.006 per shot until its next
                   jam (7 to 9 times the base rate). Not yet written into BALANCE 0zc. A12c (ptrw) is
                   probably moot: AT rifles inherit tag rifle and can jam [I]. Nothing broken found.
+            N-182 RESULT 2026-12-04 ricochet, owner: "Fix the auto ricochet angles to be more realistic?"
+                  Scope change, owner: "leave the slope table alone for now". Built: ricochet side only.
+                  BALANCE 0zzzx, notes/robz-slope-and-ricochet.md, records E:\arsenal-tmp\wave23\ricochet\.
+                  Nothing run in game.
+                  Engine [V]: no ricochet roll before the slope test; a failed shell bounces by the material chance
+                  table keyed on the grazing angle; eff = ((1/cos - 1) x clamp(t/cal x OvermatchDamping(obliquity),
+                  0.2, 1) + 1) x t, never above line of sight; OvermatchDamping and RicochetEnergyDamping can be set
+                  per ammo block (after the default line).
+                  Changed: steel, concrete, rock, ice, ground, water, wood chance tables; sand gets a ricochet block;
+                  water velocityDumping 0.5; RicochetEnergyDamping in the 4 gun patterns plus apcr, hvap, apds blocks.
+                  Not built (proposal): slope table; the engine is 8-41 % under the real slope curve at 30-70 deg
+                  and cannot go above line of sight; 4 APCR / HVAP check plates pass in game, fail on the real curve
+                  (Pak 38 APCR on T-34 glacis; 76 HVAP and 85 APCR on Panther glacis).
+                  Found, not changed: no ammo carries the tag hvap (US HVAP rounds are pattern apcr), so the
+                  {parameters "hvap"} block of 13 gun files (76mm_m5, 90mm_m3 ...) never matches and the HVAP round
+                  may fire with the AP table [I] (check with armorsim or in game).
+                  Open: bounce chance cannot differ by shell type or calibre (material table); heavy guns 122mm_a19s,
+                  128mm_l61, 128mm_pak44 keep their own older energy table; steps of every table [I].
+                  Game tests: AP at the Panther glacis (more shells end on the plate, fewer bounce); Panther lower
+                  mantlet shot trap (bounced shell weaker); MG fire skipping off a road and off grass; AT shot at a
+                  flat angle on snow (now skips); game.log free of "Invalid ricochet angle".
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

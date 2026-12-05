@@ -11,6 +11,21 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Ricochet tables (wave 23, 2026-12-04, not run in the game)
+
+- Owner: "Fix the auto ricochet angles to be more realistic?" Then: "leave the slope table alone for now".
+- Engine read: a shell bounces only after it failed the slope test; the bounce chance is a material table keyed
+  by the grazing angle; the slope test itself (OvermatchDamping) was left as it is.
+- Steel: a failed shot now glances off mostly above 60 deg from the normal and rarely below 45 deg (55 % at 45 deg
+  before, 20 % now; 72 % at 55 deg before, 55 % now).
+- After a bounce a shell keeps far less penetration (35 % at 30 deg grazing, was 75 %); tungsten-core rounds
+  (APCR, HVAP, APDS) keep almost nothing.
+- Ground, rock and roads, concrete, ice, water, wood: bounce only at flat angles, as real rounds do; sand, snow and
+  swamp now let a round skip at very flat angles (never before).
+- Files: set/material.set, set/stuff/gun/gun.pattern, gun2.pattern, gun_art.pattern, gun2_art.pattern.
+- Tables, sources and the slope comparison (proposal only): notes/robz-slope-and-ricochet.md; open: N-182;
+  BALANCE 0zzzx.
+
 ## Review fixes (wave 23, 2026-12-04, not run in the game)
 
 - Owner: "Launch a couple of negatively biased fable agents to see if there are any errors in our systems from a

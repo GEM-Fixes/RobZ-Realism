@@ -88,12 +88,21 @@
 		{cursor "cannon_on_sm"}
 		{cursorReloading "cannon_reload_sm"}
 	}
+	; 2026-12-04 owner: "Fix the auto ricochet angles to be more realistic?"
+	; share of penetration kept by the new round after a bounce (eBullet.cpp:605-616 [V]), keyed by the GRAZING angle
+	; in deg (0 = skims the plate, 90 = square on), the same angle as the material ricochet tables. Real: a glancing
+	; shot leaves slower, yawed and often with a damaged nose, so it hits the next plate far weaker [H] (Bird and
+	; Livingston, WWII Ballistics: Armor and Gunnery); figures from speed kept to the power 1.4 times a yaw loss [I].
+	; was 0 1, 20 0.8, 30 0.75, 45 0.4, 60 0 (OvermatchDamping below left as it is: owner 2026-12-04 "leave the slope table alone for now")
 	{RicochetEnergyDamping 	; penetration energy damping after ricochet (angle - damping)
-		{0 	1}
-		{20	0.8}
-		{30	0.75}
-		{45 0.4}
-		{60 0}
+		{0	0.9}
+		{10	0.65}
+		{20	0.5}
+		{30	0.35}
+		{45	0.15}
+		{60	0.05}
+		{75	0}
+		{90	0}
 	}
 
 	{OvermatchDamping
@@ -103,6 +112,45 @@
 		{60	1.45}
 		{70	4}
 		{90	6}
+	}
+
+	; 2026-12-04 owner: "Fix the auto ricochet angles to be more realistic?"
+	; tungsten-core rounds (apcr, hvap, apds): the core shatters on a hard glancing blow, little is left to hit the
+	; next plate [H] (WWII Ballistics: Armor and Gunnery, APCR and APDS shatter); figures [I]. These blocks come after
+	; the default RicochetEnergyDamping on purpose: re-opening a block finds the existing one (eStuffWeapon.cpp:253-264 [V]).
+	; was the default table above (no own table).
+	{parameters "apcr"
+		{RicochetEnergyDamping
+			{0	0.5}
+			{10	0.3}
+			{20	0.15}
+			{30	0.08}
+			{45	0.02}
+			{60	0}
+			{90	0}
+		}
+	}
+	{parameters "hvap"
+		{RicochetEnergyDamping
+			{0	0.5}
+			{10	0.3}
+			{20	0.15}
+			{30	0.08}
+			{45	0.02}
+			{60	0}
+			{90	0}
+		}
+	}
+	{parameters "apds"
+		{RicochetEnergyDamping
+			{0	0.5}
+			{10	0.3}
+			{20	0.15}
+			{30	0.08}
+			{45	0.02}
+			{60	0}
+			{90	0}
+		}
 	}
 
 }

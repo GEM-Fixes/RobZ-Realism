@@ -15,6 +15,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 
 ## Topics (newest first)
 
+0zzzx. Ricochet tables: bounce chance by real angles, less energy after a bounce (2026-12-04)
 0zzzv. Review fixes: knock-outs end in a wreck, blast gate for cars, real filler of rockets, diesel engines (2026-12-04)
 0zzzu. Slow cook-off of burning vehicles; propellant drives the ammunition fire chance (2026-12-04)
 0zzzt. Vehicle load gate: each vehicle explodes and blasts by its own base load (2026-12-04)
@@ -108,6 +109,33 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzx. Ricochet tables: bounce chance by real angles, less energy after a bounce
+
+Owner 2026-12-04: "Fix the auto ricochet angles to be more realistic?" Scope change the same day: "leave the slope table alone for now".
+Only a shell that failed the slope test can bounce; pass or fail of every shot is unchanged. Nothing in this topic
+has run in the game [T]. Records: E:\arsenal-tmp\wave23\ricochet\ (survey.md, ricochet.records.md).
+Tables and sources: notes/robz-slope-and-ricochet.md. Open: notes/robz-open-items.md N-182.
+
+| file                          | what                                         | was                              | now                                        |
+|-------------------------------|----------------------------------------------|----------------------------------|--------------------------------------------|
+| set/material.set steel        | bounce chance by grazing angle               | 30 .8, 45 .55, 60 .10            | 20 .97, 25 .9, 30 .75, 35 .55, 40 .35,     |
+|                               |                                              |                                  | 45 .2, 50 .12, 60 .05, 70 .02, 75 0        |
+| set/material.set concrete     | bounce chance                                | 15 .8, 30 .5, 45 .2              | 10 .9, 15 .75, 20 .55, 30 .25, 40 .08, 50 0|
+| set/material.set rock         | bounce chance (roads, rock, ice terrain)     | 15 .6, 30 .3, 45 .1, 60 .05      | as concrete                                |
+| set/material.set ice          | bounce chance                                | 3 .4, 10 .15, 30 .1, 45 .04      | 5 .9, 10 .75, 15 .55, 20 .35, 30 .1, 40 0  |
+| set/material.set ground       | bounce chance (ground, grass, mud)           | 3 .7, 10 .15, 30 .13, 45 .1      | 3 .9, 5 .8, 8 .6, 10 .45, 15 .15, 25 0     |
+| set/material.set water        | bounce chance; velocityDumping               | 7 .65, 15 .1, 30 .05; 0.2        | 7 .5, 9 .2, 12 .05, 15 0; 0.5              |
+| set/material.set wood         | bounce chance                                | 5 .5, 45 .2                      | 5 .6, 10 .35, 20 .1, 30 .03, 45 0          |
+| set/material.set sand         | ricochet block (sand, snow, swamp, sandbags) | none: never bounced              | 3 .6, 6 .3, 10 .1, 15 0; out = in; vd 0.3  |
+| gun.pattern, gun2, gun_art,   | penetration kept after a bounce, grazing     | 0 1, 20 .8, 30 .75, 45 .4, 60 0  | 0 .9, 10 .65, 20 .5, 30 .35, 45 .15,       |
+| gun2_art (set/stuff/gun)      |                                              |                                  | 60 .05, 75 0                               |
+| same 4 patterns               | blocks "apcr", "hvap", "apds" (new)          | the default above                | 0 .5, 10 .3, 20 .15, 30 .08, 45 .02, 60 0  |
+
+Unchanged: OvermatchDamping (owner), steel bounce direction and speed, the heavy guns 122mm_a19s, 128mm_l61 and
+128mm_pak44 (own table, keeps more energy). Felt in play: fewer bounces off 45-55 deg plates (the shell ends on
+the plate), weaker bounced shells (fewer shot-trap penetrations of hull roofs and turret rings), rounds skip off
+ground only at flat angles.
 
 ## 0zzzv. Review fixes: knock-outs end in a wreck, blast gate for cars, real filler of rockets, diesel engines
 

@@ -1,15 +1,28 @@
 {materials
 	{"steel"
 		{ricochet
+			; 2026-12-04 owner: "Fix the auto ricochet angles to be more realistic?" ricochet chance after a FAILED penetration only (eBullet.cpp:560-632 [V]),
+			; keyed by the grazing angle in deg (0 = skims the surface, 90 = square on; obliquity = 90 - grazing).
+			; Real: a failed AP or APCBC shot glances off above about 60-70 deg obliquity (grazing under 20-30) and mostly
+			; breaks up or sticks below about 45 deg obliquity [H] (Bird and Livingston, WWII Ballistics: Armor and Gunnery;
+			; US and British firing trials; US Panther glacis firings 1944, failed 76 mm shots mostly glanced off);
+			; the steps between are [I]. One table for every shell: the material cannot
+			; tell shell type or calibre, so APCR (earlier) and overmatch (later) critical angles are not expressed.
+			; was 0 1, 10 1, 15 1, 30 0.8, 45 0.55, 60 0.10, 75 0.0, 90 0.0
 			{chance
 				{0	1}
-				{10	1}
 				{15	1}
-				{30	0.8}
-				{45 0.55}
-				{60 0.10}
-				{75 0.0}
-				{90 0.0}
+				{20	0.97}
+				{25	0.9}
+				{30	0.75}
+				{35	0.55}
+				{40	0.35}
+				{45	0.2}
+				{50	0.12}
+				{60	0.05}
+				{70	0.02}
+				{75	0}
+				{90	0}
 			}
 			{angle
 				{1	1}
@@ -70,14 +83,20 @@
 
 	{"concrete"
 		{ricochet
+			; 2026-12-04 owner: "Fix the auto ricochet angles to be more realistic?" ricochet chance after a FAILED penetration only (eBullet.cpp:560-632 [V]),
+			; keyed by the grazing angle in deg (0 = skims the surface, 90 = square on; obliquity = 90 - grazing).
+			; Hard unyielding surface: bullets and shells skip off at low grazing angles and dig in or break up above
+			; about 30-40 deg [H] (shooting incident reconstruction texts, hard-surface ricochet); steps [I].
+			; was 0 1, 15 0.8, 30 0.5, 45 0.2, 60 0.0, 75 0.0, 90 0.0
 			{chance
 				{0	1}
-				{15	0.8}
-				{30	0.5}
-				{45 0.2}
-				{60 0.0}
-				{75 0.0}
-				{90 0.0}
+				{10	0.9}
+				{15	0.75}
+				{20	0.55}
+				{30	0.25}
+				{40	0.08}
+				{50	0}
+				{90	0}
 			}
 			{velocityDumping 0.5}
 			{gravityScale 1.2}
@@ -128,11 +147,19 @@
 
 	{"wood"
 		{ricochet
+			; 2026-12-04 owner: "Fix the auto ricochet angles to be more realistic?" ricochet chance after a FAILED penetration only (eBullet.cpp:560-632 [V]),
+			; keyed by the grazing angle in deg (0 = skims the surface, 90 = square on; obliquity = 90 - grazing).
+			; Wood is soft: a round that fails to go through a log at a steep angle sticks in it; skips only when
+			; grazing [I]. Was 20 percent at 45 deg.
+			; was 0 1, 5 0.5, 45 0.2, 90 0
 			{chance
-				{0  1}
-				{5  0.5}
-				{45 0.2}
-				{90 0}
+				{0	1}
+				{5	0.6}
+				{10	0.35}
+				{20	0.1}
+				{30	0.03}
+				{45	0}
+				{90	0}
 			}
 			{velocityDumping 0.7}
 			{gravityScale 1.2}
@@ -224,6 +251,28 @@
 		{steelEquivalent 0.001}	; 2026-12-03 owner: "drop flesh to 1mm": was none (engine default 1.0, 1 m of flesh read 1000 mm by ray cast); now 1 mm per metre [E]
 	}
 	{"sand"
+		; 2026-12-04 owner: "Fix the auto ricochet angles to be more realistic?" ricochet block added, was none (a failed round always stopped:
+		; no chance entry = no ricochet, eBullet.cpp:567-568 [V]). Terrain sand, snow and swamp read this material
+		; (terrains.set physics [V]), also sandbag volumes. Soft ground: skips only at very flat angles [H], steps [I].
+		; Angle table out = in (soft ground throws a round out steeper than it came in; the engine caps out at in, limits KEY-04).
+		{ricochet
+			{chance
+				{0	1}
+				{3	0.6}
+				{6	0.3}
+				{10	0.1}
+				{15	0}
+				{90	0}
+			}
+			{angle
+				{0	0}
+				{10	10}
+				{30	30}
+				{90	90}
+			}
+			{velocityDumping 0.3}
+			{gravityScale 2}
+		}
 		{physics {friction 7.0}	{restitution 0.1}}
 		{steelEquivalent 0.03}	; 2026-12-03 owner 101.1 "all", 101.2 "yes": steelEquivalent sand, was none (engine default 1.0, 1 m of sandbags read 1000 mm); sandbags and dry fill 0.012-0.047 (wave21 materials.records.md section 4 [H] S1 S2 S3, [E] weighting there)
 		; 2026-12-03 owner 123.1 "yes as you think is fit": durability block added, was none (engine base pierce 1 and blast 1, eGameEntityMaterial.cpp:44-45).
@@ -271,16 +320,19 @@
 	}
 	{"ice"
 		{ricochet
+			; 2026-12-04 owner: "Fix the auto ricochet angles to be more realistic?" ricochet chance after a FAILED penetration only (eBullet.cpp:560-632 [V]),
+			; keyed by the grazing angle in deg (0 = skims the surface, 90 = square on; obliquity = 90 - grazing).
+			; Ice is hard and smooth: skips at low grazing angles like rock, a little less above 15 deg [I].
+			; was 0 1, 3 0.4, 5 0.3, 7 0.2, 10 0.15, 30 0.1, 45 0.04, 50 0, 90 0
 			{chance
-				{0  1}
-				{3  0.4}
-				{5 0.3}
-				{7 0.2}
-				{10 0.15}
-				{30 0.1}
-				{45 0.04}
-				{50 0}
-				{90 0}
+				{0	1}
+				{5	0.9}
+				{10	0.75}
+				{15	0.55}
+				{20	0.35}
+				{30	0.1}
+				{40	0}
+				{90	0}
 			}
 			{angle
 				{1	1}
@@ -335,14 +387,20 @@
 	}
 	{"rock"
 		{ricochet
+			; 2026-12-04 owner: "Fix the auto ricochet angles to be more realistic?" ricochet chance after a FAILED penetration only (eBullet.cpp:560-632 [V]),
+			; keyed by the grazing angle in deg (0 = skims the surface, 90 = square on; obliquity = 90 - grazing).
+			; Terrain road, country road, rock, ice and bridges read this material (terrains.set physics [V]).
+			; Hard surface as concrete [H] (hard-surface ricochet); steps [I].
+			; was 0 1, 15 0.6, 30 0.3, 45 0.1, 60 0.05, 75 0.0, 90 0.0
 			{chance
 				{0	1}
-				{15	0.6}
-				{30	0.3}
-				{45 0.1}
-				{60 0.05}
-				{75 0.0}
-				{90 0.0}
+				{10	0.9}
+				{15	0.75}
+				{20	0.55}
+				{30	0.25}
+				{40	0.08}
+				{50	0}
+				{90	0}
 			}
 			{velocityDumping 0.4}
 			{gravityScale 1.2}
@@ -390,16 +448,24 @@
 	}
 	{"ground"
 		{ricochet
+			; 2026-12-04 owner: "Fix the auto ricochet angles to be more realistic?" ricochet chance after a FAILED penetration only (eBullet.cpp:560-632 [V]),
+			; keyed by the grazing angle in deg (0 = skims the surface, 90 = square on; obliquity = 90 - grazing).
+			; Terrain ground, grass, mud and puddle read this material (terrains.set physics [V]). Real: shells and
+			; bullets ricochet off firm ground at angles of fall under about 10-15 deg, rarely up to about 20 deg (artillery
+			; ricochet fire needs a flat angle of fall and firm ground) and bury above that [H]; steps [I].
+			; Was 10-13 percent at 30-45 deg, a shell falling that steep digs in.
+			; was 0 1, 3 0.7, 5 0.5, 7 0.3, 10 0.15, 30 0.13, 45 0.1, 60 0.05, 90 0
 			{chance
-				{0  1}
-				{3  0.7}
-				{5 0.5}
-				{7 0.3}
-				{10 0.15}
-				{30 0.13}
-				{45 0.1}
-				{60 0.05}
-				{90 0}
+				{0	1}
+				{3	0.9}
+				{5	0.8}
+				{8	0.6}
+				{10	0.45}
+				{12	0.3}
+				{15	0.15}
+				{20	0.05}
+				{25	0}
+				{90	0}
 			}
 			{angle
 				{0	0}
@@ -459,17 +525,20 @@
 	}
 	{"water"
 		{ricochet
+			; 2026-12-04 owner: "Fix the auto ricochet angles to be more realistic?" ricochet chance after a FAILED penetration only (eBullet.cpp:560-632 [V]),
+			; keyed by the grazing angle in deg (0 = skims the surface, 90 = square on; obliquity = 90 - grazing).
+			; Read only when the ground hit has water physics without a water surface hit (eBullet.cpp:723-747 [V]).
+			; Real: critical angle on water about 6-8 deg for bullets and spun shells [H]; steps [I].
+			; was 0 1, 3 0.9, 5 0.8, 7 0.65, 10 0.35, 15 0.1, 30 0.05, 45 0, 50 0, 90 0
 			{chance
-				{0  1}
-				{3  0.9}
-				{5  0.8}
-				{7  0.65}
-				{10 0.35}
-				{15 0.1}
-				{30 0.05}
-				{45 0}
-				{50 0}
-				{90 0}
+				{0	1}
+				{3	0.95}
+				{5	0.8}
+				{7	0.5}
+				{9	0.2}
+				{12	0.05}
+				{15	0}
+				{90	0}
 			}
 			{angle
 				{1	1}
@@ -478,7 +547,7 @@
 				{45	45}
 				{90	90}
 			}
-			{velocityDumping 0.2}
+			{velocityDumping 0.5}	; 2026-12-04 owner: "Fix the auto ricochet angles to be more realistic?" a round skipping off water keeps much of its speed [I]; was 0.2
 			{gravityScale 3}
 		}
 		{physics {friction 9.0} {restitution 0.0}}
