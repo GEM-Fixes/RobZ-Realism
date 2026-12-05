@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzze. Machine gun ammunition resupply: at most 250 rounds per row, count and max (2026-12-05)
 0zzzzzd. Multiplayer maps: swamp removed, former swamp cells move and pass as normal ground (2026-12-05)
 0zzzzzc. Direct-fire guns: gravity from the real max range x 0.125, capped at the Brummbar range (2026-12-05)
 0zzzzzb. Veteran and elite guns: zeroing for artillery, stealth for cannons (2026-12-05)
@@ -144,6 +145,34 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzze. Machine gun ammunition resupply: at most 250 rounds per row, count and max
+
+Owner 2026-12-05: "Adjust mg ammo resupplies to 250 max". Not run in the game [T]. Full notes:
+notes/robz-resupply.md. File: resource/properties/resupply_generic.inc (every truck, halftrack, box and crate).
+
+A row {item <ammo> <count> {max <M>}}: count = rounds handed out per resupply period, max = the total it tops up
+to (vehicle hull and coaxial machine guns: max itself; soldiers: min(max, kit count)) [V code]. Both capped at
+250. No count was above 250 (largest 120); 124 max values came down, 107 machine gun rows were already at or
+under 250. Heavy machine guns (12.7 to 15 mm) included; rifle, SMG, pistol, 20 mm and up untouched.
+
+| ammunition (examples)                       | max before   | max now | rows |
+|---------------------------------------------|--------------|---------|------|
+| mg_mauser belt / belt red (MG34, MG42)      | 1000 - 1500  | 250     | 6    |
+| mg_mauser drum, mg_mauser belt (boxes)      | 300          | 250     | 12   |
+| mgun (generic)                              | 300 - 800    | 250     | 10   |
+| hmgun / ap / inc (.50 and other HMG)        | 300 - 800    | 250     | 29   |
+| dshk_belt / ap                              | 300 - 1000   | 250     | 10   |
+| springfield_belt (.30 Browning)             | 1000 - 2650  | 250     | 7    |
+| dt29_mag, dp27_mag, rus_mg_belt             | 1000 - 2460  | 250     | 9    |
+| bren_mag, british303_belt, vickersk_mag     | 288 - 1500   | 250     | 10   |
+| type92_strip, type96/97/99_mag              | 300 - 1500   | 250     | 20   |
+| zb30_mag                                    | 300 - 600    | 250     | 5    |
+| reibel_belt, 8x56, 8x59 (minor Axis)        | 2400 - 2900  | 250     | 6    |
+
+Effect [I]: a tank or halftrack that spends its machine gun load is now topped up to 250 rounds per ammunition
+type, not to 1000 - 2900. Starting loads are unchanged (several vehicles start with 500 - 5000; list in the
+notes). Records: E:/arsenal-tmp/wave23/mgsupply.records.md.
 
 ## 0zzzzzd. Multiplayer maps: swamp removed, former swamp cells move and pass as normal ground
 

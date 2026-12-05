@@ -11,6 +11,18 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Machine gun ammunition resupply: at most 250 rounds (2026-12-05, not run in the game)
+
+Owner 2026-12-05: "Adjust mg ammo resupplies to 250 max"
+- resource/properties/resupply_generic.inc (every ammo truck, ammo halftrack, Kangaroo, ammo box and crate):
+  124 machine gun rows had a {max} of 288 to 2900; now 250. The per-resupply amount was never above 250
+  (largest 120), so it is unchanged. 107 machine gun rows were already at or under 250 and stay.
+- Heavy machine guns (12.7 to 15 mm) included. Rifle, SMG, pistol, 20 mm and larger ammunition untouched.
+  Starting loads of units and vehicles untouched.
+- Effect: vehicle hull and coaxial machine guns are now topped up to 250 rounds per ammunition type, not to
+  1000 - 2900.
+- Notes N-231; BALANCE 0zzzzze; notes/robz-resupply.md; records E:/arsenal-tmp/wave23/mgsupply.records.md.
+
 ## Multiplayer maps: ground painting checked, road and bridge paint, swamp removed (2026-12-05, not run in the game)
 
 Owner 2026-12-05: "Read through the multiplayer maps to make sure they are painted right including under road

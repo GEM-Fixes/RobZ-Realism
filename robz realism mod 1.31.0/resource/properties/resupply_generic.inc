@@ -21,9 +21,9 @@
 			{item "mp40_mag" "ammo" 96 {max 192}}
 			{item "mab_38a_mag" "ammo" 120 {max 200}}
 			{item "stg44_mag" "ammo" 90 {max 180}}
-			{item "mg_mauser" "drum" "ammo" 100 {max 300}}
-			{item "mg_mauser" "belt" "ammo" 100 {max 1500}}
-			{item "zb30_mag" "ammo" 60 {max 600}}
+			{item "mg_mauser" "drum" "ammo" 100 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
+			{item "mg_mauser" "belt" "ammo" 100 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 1500, capped at 250 (machine gun resupply)
+			{item "zb30_mag" "ammo" 60 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 600, capped at 250 (machine gun resupply)
 			{item "k98_grenade" "fg" 1 {max 10}{value 2}}
 			{item "k98_grenade" "ap" 1 {max 5}{value 2}}
 			{item "mortar_flaer" "ammo" 1 {max 5}{value 15}}
@@ -31,7 +31,7 @@
 			{item "rifle" "ammo" 20 {max 60}}
 			{item "pistol" "ammo" 96 {max 192}}
 			{item "stg" "ammo" 90 {max 180}}
-			{item "mgun" "ammo" 100	{max 300}}
+			{item "mgun" "ammo" 100	{max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
 			{item "bandage"	1 {max 3}}
 			{item "ptr" "ammo" 5 {max 20}}
 			{item "panzershreck" "ammo" 1 {max 6}}
@@ -119,7 +119,7 @@
 			{item "mosin_clip" "ammo" 20 {max 60}{value 10}}	; captured: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 40
 			{item "ppsh41_mag" "ammo" 70 {max 140}{value 10}}	; captured: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 210
 			{item "ppsh_mag" "ammo" 71 {max 213}{value 10}}	; captured: value 10 x 1
-			{item "dt29_mag" "ammo" 120 {max 2460}{value 10}}	; captured: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 1560
+			{item "dt29_mag" "ammo" 120 {max 250}{value 10}}	; captured: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 1560; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 2460, capped at 250 (machine gun resupply)
 			{item "bullet76" "rus" "br350b" "ammo" 2 {max 42}{value 40}}	; captured: value 10 x 4; 2026-11-30 owner: "49.2 cap to load" - max was 50
 			{item "bullet76" "rus" "fg" "ammo" 2 {max 46}{value 40}}	; captured: value 10 x 4; 2026-11-30 owner: "49.2 cap to load" - max was 64
 			{item "bullet85" "rus" "aphebc" "ammo" 2 {max 20}{value 50}}	; captured: value 10 x 5; 2026-11-30 owner: "49.2 cap to load" - max was 50
@@ -391,16 +391,16 @@
 			{item "mp40_mag" "ammo" 96 {max 192}}
 			{item "mab_38a_mag" "ammo" 120 {max 200}}
 			{item "stg44_mag" "ammo" 90 {max 180}}
-			{item "mg_mauser" "drum" "ammo" 100 {max 300}}
-			{item "mg_mauser" "belt" "ammo" 100 {max 1000}}
-			{item "zb30_mag" "ammo" 60 {max 300}}
+			{item "mg_mauser" "drum" "ammo" 100 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
+			{item "mg_mauser" "belt" "ammo" 100 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 1000, capped at 250 (machine gun resupply)
+			{item "zb30_mag" "ammo" 60 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
 			{item "k98_grenade" "fg" 1 {max 10}{value 2}}
 			{item "k98_grenade" "ap" 1 {max 5}{value 2}}
 
 			{item "rifle" "ammo" 20 {max 60}}
 			{item "pistol" "ammo" 96 {max 192}}
 			{item "stg" "ammo" 90 {max 180}}
-			{item "mgun" "ammo" 100	{max 300}}
+			{item "mgun" "ammo" 100	{max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
 			{item "bandage"	1 {max 3}}
 			{item "ptr" "ammo" 5 {max 20}}
 			{item "panzershreck" "ammo" 1 {max 6}}
@@ -420,7 +420,7 @@
 			{item "mosin_clip" "ammo" 20 {max 60}{value 10}}	; captured: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 40
 			{item "ppsh41_mag" "ammo" 70 {max 140}{value 10}}	; captured: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 210
 			{item "ppsh_mag" "ammo" 71 {max 213}{value 10}}	; captured: value 10 x 1
-			{item "dt29_mag" "ammo" 120 {max 2460}{value 10}}	; captured: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 1080
+			{item "dt29_mag" "ammo" 120 {max 250}{value 10}}	; captured: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 1080; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 2460, capped at 250 (machine gun resupply)
 		}
 		{radius 			10}		;resupply radius in meter
 		{resupplyPeriod 	5}		;resupply period in seconds
@@ -450,16 +450,16 @@
 			{item "mp40_mag" "ammo" 96 {max 192}}
 			{item "mab_38a_mag" "ammo" 120 {max 200}}
 			{item "stg44_mag" "ammo" 90 {max 180}}
-			{item "mg_mauser" "drum" "ammo" 50 {max 300}}
-			{item "mg_mauser" "belt" "ammo" 50 {max 300}}
-			{item "zb30_mag" "ammo" 60 {max 300}}
+			{item "mg_mauser" "drum" "ammo" 50 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
+			{item "mg_mauser" "belt" "ammo" 50 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
+			{item "zb30_mag" "ammo" 60 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
 			{item "k98_grenade" "fg" 1 {max 10}{value 2}}
 			{item "k98_grenade" "ap" 1 {max 5}{value 2}}
 
 			{item "rifle" "ammo" 20 {max 60}}
 			{item "pistol" "ammo" 96 {max 192}}
 			{item "stg" "ammo" 90 {max 180}}
-			{item "mgun" "ammo" 100	{max 300}}
+			{item "mgun" "ammo" 100	{max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
 			{item "bandage"	1 {max 3}}
 			{item "ptr" "ammo" 5 {max 20}}
 			{item "panzershreck" "ammo" 1 {max 6}}
@@ -497,16 +497,16 @@
 			{item "mp40_mag" "ammo" 96 {max 192}}
 			{item "mab_38a_mag" "ammo" 120 {max 200}}
 			{item "stg44_mag" "ammo" 90 {max 180}}
-			{item "mg_mauser" "drum" "ammo" 50 {max 300}}
-			{item "mg_mauser" "belt" "ammo" 50 {max 300}}
-			{item "zb30_mag" "ammo" 60 {max 300}}
+			{item "mg_mauser" "drum" "ammo" 50 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
+			{item "mg_mauser" "belt" "ammo" 50 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
+			{item "zb30_mag" "ammo" 60 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
 			{item "k98_grenade" "fg" 1 {max 10}{value 5}}
 			{item "k98_grenade" "ap" 1 {max 5}{value 5}}
 
 			{item "rifle" "ammo" 20 {max 60}}
 			{item "pistol" "ammo" 96 {max 192}}
 			{item "stg" "ammo" 90 {max 180}}
-			{item "mgun" "ammo" 100	{max 300}}
+			{item "mgun" "ammo" 100	{max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
 			{item "bandage"	1 {max 3}}
 			{item "ptr" "ammo" 5 {max 20}}
 			{item "panzershreck" "ammo" 1 {max 6}}
@@ -542,16 +542,16 @@
 			{item "mp40_mag" "ammo" 96 {max 192}}
 			{item "mab_38a_mag" "ammo" 120 {max 200}}
 			{item "stg44_mag" "ammo" 90 {max 180}}
-			{item "mg_mauser" "drum" "ammo" 50 {max 300}}
-			{item "mg_mauser" "belt" "ammo" 50 {max 300}}
-			{item "zb30_mag" "ammo" 60 {max 300}}
+			{item "mg_mauser" "drum" "ammo" 50 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
+			{item "mg_mauser" "belt" "ammo" 50 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
+			{item "zb30_mag" "ammo" 60 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
 			{item "k98_grenade" "fg" 1 {max 10}{value 5}}
 			{item "k98_grenade" "ap" 1 {max 5}{value 5}}
 
 			{item "rifle" "ammo" 20 {max 60}}
 			{item "pistol" "ammo" 96 {max 192}}
 			{item "stg" "ammo" 90 {max 180}}
-			{item "mgun" "ammo" 100	{max 300}}
+			{item "mgun" "ammo" 100	{max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
 			{item "bandage"	1 {max 3}}
 			{item "ptr" "ammo" 5 {max 20}}
 			{item "panzershreck" "ammo" 1 {max 6}}
@@ -571,7 +571,7 @@
 			{item "mosin_clip" "ammo" 20 {max 60}{value 10}}	; captured: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 40
 			{item "ppsh41_mag" "ammo" 70 {max 140}{value 10}}	; captured: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 210
 			{item "ppsh_mag" "ammo" 71 {max 213}{value 10}}	; captured: value 10 x 1
-			{item "dt29_mag" "ammo" 60 {max 2460}{value 10}}	; captured: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 240
+			{item "dt29_mag" "ammo" 60 {max 250}{value 10}}	; captured: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 240; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 2460, capped at 250 (machine gun resupply)
 		}
 		{radius 			6}		;resupply radius in meter
 		{resupplyPeriod 	5}		;resupply period in seconds
@@ -599,10 +599,10 @@
 			{item "nambu_mag" "ammo" 32 {max 32}}
 			{item "type2_mag" "ammo" 50 {max 150}}
 			{item "type100_mag" "ammo" 90 {max 180}}
-			{item "type92_strip" "ammo" 120 {max 1500}}
-			{item "type96_mag" "ammo" 120 {max 1500}}
-			{item "type97_mag" "ammo" 120 {max 1500}}
-			{item "type99_mag" "ammo" 120 {max 1500}}
+			{item "type92_strip" "ammo" 120 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 1500, capped at 250 (machine gun resupply)
+			{item "type96_mag" "ammo" 120 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 1500, capped at 250 (machine gun resupply)
+			{item "type97_mag" "ammo" 120 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 1500, capped at 250 (machine gun resupply)
+			{item "type99_mag" "ammo" 120 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 1500, capped at 250 (machine gun resupply)
 
 			{item "rifle" "ammo" 20 {max 60}}
 			{item "6_5rifle" "ammo" 20 {max 60}}
@@ -788,10 +788,10 @@
 			{item "nambu_mag" "ammo" 32 {max 32}}
 			{item "type2_mag" "ammo" 50 {max 150}}
 			{item "type100_mag" "ammo" 90 {max 180}}
-			{item "type92_strip" "ammo" 120 {max 1020}}
-			{item "type96_mag" "ammo" 120 {max 1020}}
-			{item "type97_mag" "ammo" 120 {max 1020}}
-			{item "type99_mag" "ammo" 120 {max 1020}}
+			{item "type92_strip" "ammo" 120 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 1020, capped at 250 (machine gun resupply)
+			{item "type96_mag" "ammo" 120 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 1020, capped at 250 (machine gun resupply)
+			{item "type97_mag" "ammo" 120 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 1020, capped at 250 (machine gun resupply)
+			{item "type99_mag" "ammo" 120 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 1020, capped at 250 (machine gun resupply)
 
 			{item "rifle" "ammo" 20 {max 60}}
 			{item "6_5rifle" "ammo" 20 {max 60}}
@@ -836,10 +836,10 @@
 			{item "nambu_mag" "ammo" 32 {max 32}}
 			{item "type2_mag" "ammo" 50 {max 150}}
 			{item "type100_mag" "ammo" 90 {max 180}}
-			{item "type92_strip" "ammo" 60 {max 300}}
-			{item "type96_mag" "ammo" 60 {max 300}}
-			{item "type97_mag" "ammo" 60 {max 300}}
-			{item "type99_mag" "ammo" 60 {max 300}}
+			{item "type92_strip" "ammo" 60 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
+			{item "type96_mag" "ammo" 60 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
+			{item "type97_mag" "ammo" 60 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
+			{item "type99_mag" "ammo" 60 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
 
 			{item "rifle" "ammo" 20 {max 60}}
 			{item "6_5rifle" "ammo" 20 {max 60}}
@@ -879,10 +879,10 @@
 			{item "nambu_mag" "ammo" 32 {max 32}}
 			{item "type2_mag" "ammo" 50 {max 150}}
 			{item "type100_mag" "ammo" 90 {max 180}}
-			{item "type92_strip" "ammo" 60 {max 300}}
-			{item "type96_mag" "ammo" 60 {max 300}}
-			{item "type97_mag" "ammo" 60 {max 300}}
-			{item "type99_mag" "ammo" 60 {max 300}}
+			{item "type92_strip" "ammo" 60 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
+			{item "type96_mag" "ammo" 60 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
+			{item "type97_mag" "ammo" 60 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
+			{item "type99_mag" "ammo" 60 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
 
 			{item "rifle" "ammo" 20 {max 60}}
 			{item "6_5rifle" "ammo" 20 {max 60}}
@@ -920,10 +920,10 @@
 			{item "nambu_mag" "ammo" 32 {max 32}}
 			{item "type2_mag" "ammo" 50 {max 150}}
 			{item "type100_mag" "ammo" 90 {max 180}}
-			{item "type92_strip" "ammo" 60 {max 300}}
-			{item "type96_mag" "ammo" 60 {max 300}}
-			{item "type97_mag" "ammo" 60 {max 300}}
-			{item "type99_mag" "ammo" 60 {max 300}}
+			{item "type92_strip" "ammo" 60 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
+			{item "type96_mag" "ammo" 60 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
+			{item "type97_mag" "ammo" 60 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
+			{item "type99_mag" "ammo" 60 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
 
 			{item "rifle" "ammo" 20 {max 60}}
 			{item "6_5rifle" "ammo" 20 {max 60}}
@@ -979,7 +979,7 @@
 			{item "thompson_drum" "ammo" 75 {max 150}}
 			{item "thompson_m1a1_mag" "ammo" 75 {max 150}}
 			{item "m50reising_mag" "ammo" 75 {max 150}}
-			{item "springfield_belt" "ammo" 100 {max 1500}}
+			{item "springfield_belt" "ammo" 100 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 1500, capped at 250 (machine gun resupply)
 			{item "m1garand_grenade" "fg" 1 {max 10}{value 2}}
 			{item "m1garand_grenade" "ap" 1 {max 5}{value 2}}
 			;{item "m1garand_grenade" "wp" 1 {max 3}{value 5}}
@@ -998,9 +998,9 @@
 			{item "m18recoilless" "ammo" 1 {max 11}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 6}
 			{item "m18recoilless" "fg" "ammo" 1 {max 3}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 6}
 			{item "shotgun" "ammo" 3 {max 20}}
-			{item "hmgun" "ammo" 30 {max 400}{value 2}}
-			{item "hmgun" "ap" "ammo" 30 {max 400}{value 2}}
-			{item "hmgun" "inc" "ammo" 30 {max 800}{value 2}}
+			{item "hmgun" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 400, capped at 250 (machine gun resupply)
+			{item "hmgun" "ap" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 400, capped at 250 (machine gun resupply)
+			{item "hmgun" "inc" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 800, capped at 250 (machine gun resupply)
 			{item "mortar60" "us" "fg" "ammo" 2 {max 100}{value 2}}
 			{item "mortar81" "us" "fg" "light" "ammo" 2 {max 100}{value 3}}
 			{item "mortar81" "us" "fg" "heavy" "ammo" 1 {max 100}{value 2}}
@@ -1212,7 +1212,7 @@
 			{item "thompson_drum" "ammo" 75 {max 150}}
 			{item "thompson_m1a1_mag" "ammo" 75 {max 150}}
 			{item "m50reising_mag" "ammo" 75 {max 150}}
-			{item "springfield_belt" "ammo" 100 {max 1000}}
+			{item "springfield_belt" "ammo" 100 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 1000, capped at 250 (machine gun resupply)
 			{item "m1garand_grenade" "fg" 1 {max 10}{value 2}}
 			{item "m1garand_grenade" "ap" 1 {max 5}{value 2}}
 			;{item "m1garand_grenade" "wp" 1 {max 3}{value 5}}
@@ -1229,9 +1229,9 @@
 			{item "mortar60" "us" "fg" "ammo" 2 {max 100}{value 2}}
 			{item "mortar81" "us" "fg" "light" "ammo" 2 {max 100}{value 3}}
 			{item "mortar81" "us" "sm" "ammo" 2 {max 100}{value 3}}
-			{item "hmgun" "ammo" 30 {max 400}{value 2}}
-			{item "hmgun" "ap" "ammo" 30 {max 400}{value 2}}
-			{item "hmgun" "inc" "ammo" 30 {max 800}{value 2}}
+			{item "hmgun" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 400, capped at 250 (machine gun resupply)
+			{item "hmgun" "ap" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 400, capped at 250 (machine gun resupply)
+			{item "hmgun" "inc" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 800, capped at 250 (machine gun resupply)
 			{item "bullet37" "us" "ap" "ammo" 3 {max 100}{value 3}}
 			{item "bullet37" "us" "fg" "ammo" 3 {max 100}{value 3}}
 			; 2026-12-04 SC-S07 owner: "batch you can split the shrapnel and canister files into their own mod": row {item "bullet37" "us" "canister" "ammo" 1 {max 10}{value 3}} moved to the sub-mod robz shrapnel canister
@@ -1288,9 +1288,9 @@
 			{item "mortar60" "us" "fg" "ammo" 2 {max 10}{value 2}}
 			{item "mortar81" "us" "fg" "light" "ammo" 2 {max 10}{value 3}}
 			{item "mortar81" "us" "sm" "ammo" 2 {max 10}{value 3}}
-			{item "hmgun" "ammo" 30 {max 400}{value 2}}
-			{item "hmgun" "ap" "ammo" 30 {max 400}{value 2}}
-			{item "hmgun" "inc" "ammo" 30 {max 800}{value 2}}
+			{item "hmgun" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 400, capped at 250 (machine gun resupply)
+			{item "hmgun" "ap" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 400, capped at 250 (machine gun resupply)
+			{item "hmgun" "inc" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 800, capped at 250 (machine gun resupply)
 			{item "bullet37" "us" "ap" "ammo" 3 {max 10}{value 3}}
 			{item "bullet37" "us" "fg" "ammo" 3 {max 10}{value 3}}
 			; 2026-12-04 SC-S08 owner: "batch you can split the shrapnel and canister files into their own mod": row {item "bullet37" "us" "canister" "ammo" 1 {max 2}{value 3}} moved to the sub-mod robz shrapnel canister
@@ -1342,9 +1342,9 @@
 			{item "mortar60" "us" "fg" "ammo" 2 {max 10}{value 2}}
 			{item "mortar81" "us" "fg" "light" "ammo" 2 {max 10}{value 3}}
 			{item "mortar81" "us" "sm" "ammo" 2 {max 10}{value 3}}
-			{item "hmgun" "ammo" 30 {max 400}{value 2}}
-			{item "hmgun" "ap" "ammo" 30 {max 400}{value 2}}
-			{item "hmgun" "inc" "ammo" 30 {max 800}{value 2}}
+			{item "hmgun" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 400, capped at 250 (machine gun resupply)
+			{item "hmgun" "ap" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 400, capped at 250 (machine gun resupply)
+			{item "hmgun" "inc" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 800, capped at 250 (machine gun resupply)
 		}
 		{radius 			6}		;resupply radius in meter
 		{resupplyPeriod 	5}		;resupply period in seconds
@@ -1441,9 +1441,9 @@
 			{item "mortar60" "us" "fg" "ammo" 2 {max 10}{value 2}}
 			{item "mortar81" "us" "fg" "light" "ammo" 2 {max 10}{value 3}}
 			{item "mortar81" "us" "sm" "ammo" 2 {max 10}{value 3}}
-			{item "hmgun" "ammo" 30 {max 400}{value 2}}
-			{item "hmgun" "ap" "ammo" 30 {max 400}{value 2}}
-			{item "hmgun" "inc" "ammo" 30 {max 800}{value 2}}
+			{item "hmgun" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 400, capped at 250 (machine gun resupply)
+			{item "hmgun" "ap" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 400, capped at 250 (machine gun resupply)
+			{item "hmgun" "inc" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 800, capped at 250 (machine gun resupply)
 			{item "bullet37" "us" "ap" "ammo" 3 {max 10}{value 3}}
 			{item "bullet37" "us" "fg" "ammo" 3 {max 10}{value 3}}
 			; 2026-12-04 SC-S09 owner: "batch you can split the shrapnel and canister files into their own mod": row {item "bullet37" "us" "canister" "ammo" 1 {max 2}{value 3}} moved to the sub-mod robz shrapnel canister
@@ -1478,13 +1478,13 @@
 			{item "thompson_drum" "ammo" 75 {max 150}}
 			{item "thompson_m1a1_mag" "ammo" 75 {max 150}}
 			{item "m50reising_mag" "ammo" 75 {max 150}}
-			{item "springfield_belt" "ammo" 100 {max 1500}}
-			{item "mg_mauser" "belt" "red" "ammo" 100 {max 1500}}
-			{item "bren_mag" "ammo" 112 {max 1456}}
-			{item "british303_belt" "ammo" 100 {max 1500}}
+			{item "springfield_belt" "ammo" 100 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 1500, capped at 250 (machine gun resupply)
+			{item "mg_mauser" "belt" "red" "ammo" 100 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 1500, capped at 250 (machine gun resupply)
+			{item "bren_mag" "ammo" 112 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 1456, capped at 250 (machine gun resupply)
+			{item "british303_belt" "ammo" 100 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 1500, capped at 250 (machine gun resupply)
 			{item "british303_clip" "ammo" 20 {max 60}}
 			{item "lewis_mag" "ammo" 47 {max 235}}
-			{item "vickersk_mag" "ammo" 96 {max 288}}
+			{item "vickersk_mag" "ammo" 96 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 288, capped at 250 (machine gun resupply)
 			{item "webley_clip" "ammo" 30 {max 30}}
 			{item "welrod_mag" "ammo" 30 {max 30}}
 			{item "sten_mag" "ammo" 64 {max 128}}
@@ -1498,7 +1498,7 @@
 			{item "ptr" "ammo" 5 {max 25}}
 			{item "piatrocket" "ammo" 1 {max 6}}
 			{item "rifle_grenade" "ammo" 1 {max 10}{value 2}}
-			{item "hmgun" "ammo" 30 {max 300}{value 2}}
+			{item "hmgun" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
 			{item "bullet15" "ammo" 25 {max 200}{value 2}}
 			{item "mortar50" "eng" "fg" "ammo" 2 {max 100}{value 2}}
 			{item "mortar50" "eng" "sm" "ammo" 2 {max 100}{value 2}}
@@ -1725,13 +1725,13 @@
 			{item "thompson_drum" "ammo" 75 {max 150}}
 			{item "thompson_m1a1_mag" "ammo" 75 {max 150}}
 			{item "m50reising_mag" "ammo" 75 {max 150}}
-			{item "springfield_belt" "ammo" 100 {max 1000}}
-			{item "mg_mauser" "belt" "red" "ammo" 100 {max 1000}}
-			{item "bren_mag" "ammo" 112 {max 1008}}
-			{item "british303_belt" "ammo" 100 {max 1000}}
+			{item "springfield_belt" "ammo" 100 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 1000, capped at 250 (machine gun resupply)
+			{item "mg_mauser" "belt" "red" "ammo" 100 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 1000, capped at 250 (machine gun resupply)
+			{item "bren_mag" "ammo" 112 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 1008, capped at 250 (machine gun resupply)
+			{item "british303_belt" "ammo" 100 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 1000, capped at 250 (machine gun resupply)
 			{item "british303_clip" "ammo" 20 {max 60}}
 			{item "lewis_mag" "ammo" 47 {max 235}}
-			{item "vickersk_mag" "ammo" 96 {max 288}}
+			{item "vickersk_mag" "ammo" 96 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 288, capped at 250 (machine gun resupply)
 			{item "webley_clip" "ammo" 30 {max 30}}
 			{item "welrod_mag" "ammo" 30 {max 30}}
 			{item "sten_mag" "ammo" 64 {max 128}}
@@ -1744,7 +1744,7 @@
 			{item "ptr" "ammo" 5 {max 25}}
 			{item "piatrocket" "ammo" 1 {max 6}}
 			{item "rifle_grenade" "ammo" 1 {max 10}{value 2}}
-			{item "hmgun" "ammo" 30 {max 300}{value 2}}
+			{item "hmgun" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
 			{item "bullet15" "ammo" 25 {max 200}{value 2}}
 			{item "mortar50" "eng" "fg" "ammo" 2 {max 100}{value 2}}
 			{item "mortar50" "eng" "sm" "ammo" 2 {max 100}{value 2}}
@@ -1786,7 +1786,7 @@
 			{item "british303_belt" "ammo" 50 {max 250}}
 			{item "british303_clip" "ammo" 20 {max 60}}
 			{item "lewis_mag" "ammo" 47 {max 235}}
-			{item "vickersk_mag" "ammo" 96 {max 288}}
+			{item "vickersk_mag" "ammo" 96 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 288, capped at 250 (machine gun resupply)
 			{item "webley_clip" "ammo" 30 {max 30}}
 			{item "welrod_mag" "ammo" 30 {max 30}}
 			{item "sten_mag" "ammo" 64 {max 128}}
@@ -1799,7 +1799,7 @@
 			{item "ptr" "ammo" 5 {max 25}}
 			{item "piatrocket" "ammo" 1 {max 6}}
 			{item "rifle_grenade" "ammo" 1 {max 10}{value 2}}
-			{item "hmgun" "ammo" 30 {max 300}{value 2}}
+			{item "hmgun" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
 			{item "bullet15" "ammo" 25 {max 200}{value 2}}
 			{item "mortar50" "eng" "fg" "ammo" 2 {max 10}{value 2}}
 			{item "mortar50" "eng" "sm" "ammo" 2 {max 10}{value 2}}
@@ -1837,7 +1837,7 @@
 			{item "british303_belt" "ammo" 50 {max 250}}
 			{item "british303_clip" "ammo" 20 {max 60}}
 			{item "lewis_mag" "ammo" 47 {max 235}}
-			{item "vickersk_mag" "ammo" 96 {max 288}}
+			{item "vickersk_mag" "ammo" 96 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 288, capped at 250 (machine gun resupply)
 			{item "webley_clip" "ammo" 30 {max 30}}
 			{item "welrod_mag" "ammo" 30 {max 30}}
 			{item "sten_mag" "ammo" 64 {max 128}}
@@ -1850,7 +1850,7 @@
 			{item "ptr" "ammo" 5 {max 25}}
 			{item "piatrocket" "ammo" 1 {max 6}}
 			{item "rifle_grenade" "ammo" 1 {max 10}{value 2}}
-			{item "hmgun" "ammo" 30 {max 300}{value 2}}
+			{item "hmgun" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
 			{item "bullet15" "ammo" 25 {max 200}{value 2}}
 			{item "mortar50" "eng" "fg" "ammo" 2 {max 10}{value 2}}
 			{item "mortar50" "eng" "sm" "ammo" 2 {max 10}{value 2}}
@@ -1884,7 +1884,7 @@
 			{item "british303_belt" "ammo" 50 {max 250}}
 			{item "british303_clip" "ammo" 20 {max 60}}
 			{item "lewis_mag" "ammo" 47 {max 235}}
-			{item "vickersk_mag" "ammo" 96 {max 288}}
+			{item "vickersk_mag" "ammo" 96 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 288, capped at 250 (machine gun resupply)
 			{item "webley_clip" "ammo" 30 {max 30}}
 			{item "welrod_mag" "ammo" 30 {max 30}}
 			{item "sten_mag" "ammo" 64 {max 128}}
@@ -1897,7 +1897,7 @@
 			{item "ptr" "ammo" 5 {max 25}}
 			{item "piatrocket" "ammo" 1 {max 6}}
 			{item "rifle_grenade" "ammo" 1 {max 10}{value 5}}
-			{item "hmgun" "ammo" 30 {max 300}{value 2}}
+			{item "hmgun" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
 			{item "bullet15" "ammo" 25 {max 200}{value 2}}
 			{item "mortar50" "eng" "fg" "ammo" 2 {max 10}{value 2}}
 			{item "mortar50" "eng" "sm" "ammo" 2 {max 10}{value 2}}
@@ -1931,7 +1931,7 @@
 			{item "british303_belt" "ammo" 50 {max 250}}
 			{item "british303_clip" "ammo" 20 {max 60}}
 			{item "lewis_mag" "ammo" 47 {max 235}}
-			{item "vickersk_mag" "ammo" 96 {max 288}}
+			{item "vickersk_mag" "ammo" 96 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 288, capped at 250 (machine gun resupply)
 			{item "webley_clip" "ammo" 30 {max 30}}
 			{item "welrod_mag" "ammo" 30 {max 30}}
 			{item "sten_mag" "ammo" 64 {max 128}}
@@ -1944,7 +1944,7 @@
 			{item "ptr" "ammo" 5 {max 25}}
 			{item "piatrocket" "ammo" 1 {max 6}}
 			{item "rifle_grenade" "ammo" 1 {max 10}{value 5}}
-			{item "hmgun" "ammo" 30 {max 300}{value 2}}
+			{item "hmgun" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
 			{item "bullet15" "ammo" 25 {max 200}{value 2}}
 			{item "mortar50" "eng" "fg" "ammo" 2 {max 10}{value 2}}
 			{item "mortar50" "eng" "sm" "ammo" 2 {max 10}{value 2}}
@@ -1982,15 +1982,15 @@
 		{resupply
 			{item "mosin_clip" "ammo" 20 {max 40}}
 			{item "sniper_clip" "mosin_fg" "ammo" 20 {max 120}}	; 2026-11-30 owner: "50.1 a" - new line: the special round has its own words now, served up to the kit count
-			{item "dp27_mag" "ammo" 94 {max 1504}}
-			{item "dt29_mag" "ammo" 120 {max 1560}}
+			{item "dp27_mag" "ammo" 94 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 1504, capped at 250 (machine gun resupply)
+			{item "dt29_mag" "ammo" 120 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 1560, capped at 250 (machine gun resupply)
 			{item "nagant_clip" "ammo" 28 {max 28}}
 			{item "tt_mag" "ammo" 32 {max 32}}
 			{item "ppd40_mag" "ammo" 71 {max 213}}
 			{item "ppsh_mag" "ammo" 71 {max 213}}
 			{item "ppsh41_mag" "ammo" 70 {max 210}}
 			{item "pps43_mag" "ammo" 70 {max 210}}
-			{item "rus_mg_belt" "ammo" 100 {max 1500}}
+			{item "rus_mg_belt" "ammo" 100 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 1500, capped at 250 (machine gun resupply)
 			{item "sks_clip" "ammo" 20 {max 40}}
 			{item "svt40_mag" "ammo" 20 {max 40}}
 
@@ -1999,9 +1999,9 @@
 			{item "mgun" "green" "ammo" 100	{max 240}}
 			{item "bandage"	1 {max 3}}
 			{item "ptr" "ammo" 5 {max 20}}
-			{item "hmgun" "ammo" 30 {max 300}{value 2}}
-			{item "dshk_belt" "ammo" 30 {max 300}{value 2}}
-			{item "dshk_belt" "ap" "ammo" 30 {max 1000}{value 2}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 300}
+			{item "hmgun" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
+			{item "dshk_belt" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
+			{item "dshk_belt" "ap" "ammo" 30 {max 250}{value 2}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 300}; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 1000, capped at 250 (machine gun resupply)
 			{item "mortar82" "rus" "fg" "ammo" 2 {max 100}{value 3}}
 			{item "mortar120" "rus" "fg" "ammo" 1 {max 100}{value 6}}
 			{item "mortar120" "rus" "hefg" "ammo" 1 {max 100}{value 6}}
@@ -2063,7 +2063,7 @@
 
 			; 2026-11-30 owner: "45.1 a but make captured or lend lease stuff 10x as expensive and comment it"
 			; added lines for ammo with no line on this side; captured or lend-lease ammo at 10 x the home value
-			{item "mg_mauser" "drum" "ammo" 100 {max 300}{value 10}}	; captured: value 10 x 1
+			{item "mg_mauser" "drum" "ammo" 100 {max 250}{value 10}}	; captured: value 10 x 1; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
 			{item "mp40_mag" "ammo" 96 {max 96}{value 10}}	; captured: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 192
 			{item "mauser_clip" "mauser" "ammo" 20 {max 30}{value 10}}	; captured: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 60
 			{item "bullet37" "us" "ap" "ammo" 3 {max 31}{value 30}}	; lend-lease: value 10 x 3; 2026-11-30 owner: "49.2 cap to load" - max was 100
@@ -2074,7 +2074,7 @@
 			{item "bullet76" "us" "apcbc" "ammo" 2 {max 22}{value 40}}	; lend-lease: value 10 x 4; 2026-11-30 owner: "49.2 cap to load" - max was 50
 			{item "bullet76" "us" "ap" "ammo" 2 {max 8}{value 40}}	; lend-lease: value 10 x 4; 2026-11-30 owner: "49.2 cap to load" - max was 50
 			{item "bullet76" "us" "fg" "ammo" 2 {max 45}{value 40}}	; lend-lease: value 10 x 4; 2026-11-30 owner: "49.2 cap to load" - max was 40
-			{item "springfield_belt" "ammo" 100 {max 2650}{value 10}}	; lend-lease: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 1500
+			{item "springfield_belt" "ammo" 100 {max 250}{value 10}}	; lend-lease: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 1500; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 2650, capped at 250 (machine gun resupply)
 			{item "piatrocket" "ammo" 1 {max 7}{value 10}}	; lend-lease: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 6
 		}
 		{radius 			10}
@@ -2223,15 +2223,15 @@
 		{resupply
 			{item "mosin_clip" "ammo" 20 {max 40}}
 			{item "sniper_clip" "mosin_fg" "ammo" 20 {max 120}}	; 2026-11-30 owner: "50.1 a" - new line: the special round has its own words now, served up to the kit count
-			{item "dp27_mag" "ammo" 94 {max 1034}}
-			{item "dt29_mag" "ammo" 120 {max 1080}}
+			{item "dp27_mag" "ammo" 94 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 1034, capped at 250 (machine gun resupply)
+			{item "dt29_mag" "ammo" 120 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 1080, capped at 250 (machine gun resupply)
 			{item "nagant_clip" "ammo" 28 {max 28}}
 			{item "tt_mag" "ammo" 32 {max 32}}
 			{item "ppd40_mag" "ammo" 71 {max 213}}
 			{item "ppsh_mag" "ammo" 71 {max 213}}
 			{item "ppsh41_mag" "ammo" 70 {max 210}}
 			{item "pps43_mag" "ammo" 70 {max 210}}
-			{item "rus_mg_belt" "ammo" 100 {max 1000}}
+			{item "rus_mg_belt" "ammo" 100 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 1000, capped at 250 (machine gun resupply)
 			{item "sks_clip" "ammo" 20 {max 40}}
 			{item "svt40_mag" "ammo" 20 {max 40}}
 
@@ -2241,20 +2241,20 @@
 			{item "bandage"	1 {max 3}}
 			{item "ptr" "ammo" 5 {max 20}}
 			{item "mortar82" "rus" "fg" "ammo" 2 {max 100}{value 3}}
-			{item "hmgun" "ammo" 30 {max 300}{value 2}}
-			{item "dshk_belt" "ammo" 30 {max 300}{value 2}}
-			{item "dshk_belt" "ap" "ammo" 30 {max 1000}{value 2}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 300}
+			{item "hmgun" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
+			{item "dshk_belt" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
+			{item "dshk_belt" "ap" "ammo" 30 {max 250}{value 2}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 300}; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 1000, capped at 250 (machine gun resupply)
 			{item "bullet45" "rus" "aphebc" "ammo" 3 {max 100}{value 3}}
 			{item "bullet45" "rus" "fg" "ammo" 3 {max 100}{value 3}}
 			; 2026-12-04 SC-S22 owner: "batch you can split the shrapnel and canister files into their own mod": row {item "bullet45" "rus" "canister" "ammo" 1 {max 10}{value 3}} moved to the sub-mod robz shrapnel canister
 
 			; 2026-11-30 owner: "45.1 a but make captured or lend lease stuff 10x as expensive and comment it"
 			; added lines for ammo with no line on this side; captured or lend-lease ammo at 10 x the home value
-			{item "mg_mauser" "drum" "ammo" 100 {max 300}{value 10}}	; captured: value 10 x 1
+			{item "mg_mauser" "drum" "ammo" 100 {max 250}{value 10}}	; captured: value 10 x 1; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
 			{item "mp40_mag" "ammo" 96 {max 96}{value 10}}	; captured: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 192
 			{item "mauser_clip" "mauser" "ammo" 20 {max 30}{value 10}}	; captured: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 60
 			{item "flaer" "ammo" 5 {max 50}{value 15}}
-			{item "springfield_belt" "ammo" 100 {max 2650}{value 10}}	; lend-lease: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 1000
+			{item "springfield_belt" "ammo" 100 {max 250}{value 10}}	; lend-lease: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 1000; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 2650, capped at 250 (machine gun resupply)
 			{item "piatrocket" "ammo" 1 {max 7}{value 10}}	; lend-lease: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 6
 		}
 		{radius 			10}		;resupply radius in meter
@@ -2295,9 +2295,9 @@
 			{item "bandage"	1 {max 3}}
 			{item "ptr" "ammo" 5 {max 20}}
 			{item "mortar82" "rus" "fg" "ammo" 2 {max 30}{value 3}}
-			{item "hmgun" "ammo" 30 {max 300}{value 2}}
-			{item "dshk_belt" "ammo" 30 {max 300}{value 2}}
-			{item "dshk_belt" "ap" "ammo" 30 {max 1000}{value 2}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 300}
+			{item "hmgun" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
+			{item "dshk_belt" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
+			{item "dshk_belt" "ap" "ammo" 30 {max 250}{value 2}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 300}; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 1000, capped at 250 (machine gun resupply)
 			{item "bullet45" "rus" "aphebc" "ammo" 3 {max 10}{value 3}}
 			{item "bullet45" "rus" "fg" "ammo" 3 {max 10}{value 3}}
 			; 2026-12-04 SC-S23 owner: "batch you can split the shrapnel and canister files into their own mod": row {item "bullet45" "rus" "canister" "ammo" 1 {max 2}{value 3}} moved to the sub-mod robz shrapnel canister
@@ -2340,9 +2340,9 @@
 			{item "bandage"	1 {max 3}}
 			{item "ptr" "ammo" 5 {max 20}}
 			{item "mortar82" "rus" "fg" "ammo" 2 {max 30}{value 3}}
-			{item "hmgun" "ammo" 30 {max 300}{value 2}}
-			{item "dshk_belt" "ammo" 30 {max 300}{value 2}}
-			{item "dshk_belt" "ap" "ammo" 30 {max 300}{value 2}}
+			{item "hmgun" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
+			{item "dshk_belt" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
+			{item "dshk_belt" "ap" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
 		}
 		{radius 			6}		;resupply radius in meter
 		{resupplyPeriod 	5}		;resupply period in seconds
@@ -2382,20 +2382,20 @@
 			{item "bandage"	1 {max 3}}
 			{item "ptr" "ammo" 5 {max 20}}
 			{item "mortar82" "rus" "fg" "ammo" 2 {max 30}{value 3}}
-			{item "hmgun" "ammo" 30 {max 300}{value 2}}
-			{item "dshk_belt" "ammo" 30 {max 300}{value 2}}
-			{item "dshk_belt" "ap" "ammo" 30 {max 1000}{value 2}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 300}
+			{item "hmgun" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
+			{item "dshk_belt" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
+			{item "dshk_belt" "ap" "ammo" 30 {max 250}{value 2}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 300}; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 1000, capped at 250 (machine gun resupply)
 			{item "bullet45" "rus" "aphebc" "ammo" 3 {max 10}{value 3}}
 			{item "bullet45" "rus" "fg" "ammo" 3 {max 10}{value 3}}
 			; 2026-12-04 SC-S24 owner: "batch you can split the shrapnel and canister files into their own mod": row {item "bullet45" "rus" "canister" "ammo" 1 {max 2}{value 3}} moved to the sub-mod robz shrapnel canister
 
 			; 2026-11-30 owner: "45.1 a but make captured or lend lease stuff 10x as expensive and comment it"
 			; added lines for ammo with no line on this side; captured or lend-lease ammo at 10 x the home value
-			{item "mg_mauser" "drum" "ammo" 50 {max 300}{value 10}}	; captured: value 10 x 1
+			{item "mg_mauser" "drum" "ammo" 50 {max 250}{value 10}}	; captured: value 10 x 1; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
 			{item "mp40_mag" "ammo" 96 {max 96}{value 10}}	; captured: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 192
 			{item "mauser_clip" "mauser" "ammo" 20 {max 30}{value 10}}	; captured: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 60
 			{item "flaer" "ammo" 5 {max 50}{value 15}}
-			{item "springfield_belt" "ammo" 50 {max 2650}{value 10}}	; lend-lease: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 250
+			{item "springfield_belt" "ammo" 50 {max 250}{value 10}}	; lend-lease: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 250; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 2650, capped at 250 (machine gun resupply)
 			{item "piatrocket" "ammo" 1 {max 7}{value 10}}	; lend-lease: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 6
 		}
 		{radius 			6}		;resupply radius in meter
@@ -2447,7 +2447,7 @@
 
 			{item "5cm_grenade_brixia" "fg" "ammo" 4 {max 8}{value 2}}
 			{item "13x96" "ammo" 100 {max 200}}
-			{item "8x59" "ammo" 25 {max 2400}}
+			{item "8x59" "ammo" 25 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 2400, capped at 250 (machine gun resupply)
 
 			{item "bullet40_hun" "ap" "ammo" 3 {max 30}{value 2}}
 			{item "bullet40_hun" "fg" "ammo" 3 {max 25}{value 2}}
@@ -2456,7 +2456,7 @@
 			{item "bullet75_hun" "fg" "ammo" 2 {max 15}{value 2}}
 			{item "bullet105_hun" "fg" "ammo" 1 {max 10}{value 5}}
 			{item "bullet75_hun" "ap" "ammo" 2 {max 20}{value 2}}
-			{item "8x56" "ammo" 100 {max 2500}}
+			{item "8x56" "ammo" 100 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 2500, capped at 250 (machine gun resupply)
 			;{item "bullet40_hun" "ap" "ammo" 3 {max 30}{value 2}}
 			;{item "bullet40_hun" "fg" "ammo" 3 {max 25}{value 2}}
 			{item "bullet40_hun" "zenite" "ammo" 10 {max 200}{value 2}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 100}
@@ -2507,9 +2507,9 @@
 			{item "bullet37_ita" "fg" "ammo" 3 {max 25}{value 2}}
 			{item "bullet25_fra" "ap" "ammo" 3 {max 401}{value 20}}	; captured: value 10 x 2; 2026-11-30 owner: "49.2 cap to load" - max was 30
 			{item "bullet25_fra" "fg" "ammo" 3 {max 101}{value 20}}	; captured: value 10 x 2; 2026-11-30 owner: "49.2 cap to load" - max was 25
-			{item "reibel_belt" "ammo" 100 {max 2900}{value 10}}	; captured: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 2500
+			{item "reibel_belt" "ammo" 100 {max 250}{value 10}}	; captured: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 2500; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 2900, capped at 250 (machine gun resupply)
 			{item "mortar_flaer" "ammo" 1 {max 5}{value 15}}
-			{item "mg_mauser" "belt" "ammo" 100 {max 1500}}
+			{item "mg_mauser" "belt" "ammo" 100 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 1500, capped at 250 (machine gun resupply)
 
 
 
@@ -2570,7 +2570,7 @@
 			{item "bullet210_ita" "ammo" 1 {max 18}{value 5}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 10}
 			{item "brixia45" "fg" "ammo" 4 {max 8}{value 2}}
 			{item "13x96" "ammo" 100 {max 200}}
-			{item "8x59" "ammo" 25 {max 2400}}
+			{item "8x59" "ammo" 25 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 2400, capped at 250 (machine gun resupply)
 
 			{item "bullet40_hun" "ap" "ammo" 3 {max 30}{value 2}}
 			{item "bullet40_hun" "fg" "ammo" 3 {max 25}{value 2}}
@@ -2579,7 +2579,7 @@
 			{item "bullet75_hun" "fg" "ammo" 2 {max 15}{value 2}}
 			{item "bullet105_hun" "fg" "ammo" 1 {max 10}{value 5}}
 			{item "bullet75_hun" "ap" "ammo" 2 {max 20}{value 2}}
-			{item "8x56" "ammo" 100 {max 2500}}
+			{item "8x56" "ammo" 100 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 2500, capped at 250 (machine gun resupply)
 			;{item "bullet40_hun" "ap" "ammo" 3 {max 30}{value 2}}
 			;{item "bullet40_hun" "fg" "ammo" 3 {max 25}{value 2}}
 			{item "bullet40_hun" "zenite" "ammo" 10 {max 200}{value 2}}	; 2026-11-30 owner: "45.2 raise it or lower the other side where relevant" - was {max 100}
@@ -2628,7 +2628,7 @@
 			{item "bullet37_ita" "fg" "ammo" 3 {max 25}{value 2}}
 			{item "bullet25_fra" "ap" "ammo" 3 {max 401}{value 20}}	; captured: value 10 x 2; 2026-11-30 owner: "49.2 cap to load" - max was 30
 			{item "bullet25_fra" "fg" "ammo" 3 {max 101}{value 20}}	; captured: value 10 x 2; 2026-11-30 owner: "49.2 cap to load" - max was 25
-			{item "reibel_belt" "ammo" 100 {max 2900}{value 10}}	; captured: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 2500
+			{item "reibel_belt" "ammo" 100 {max 250}{value 10}}	; captured: value 10 x 1; 2026-11-30 owner: "49.2 cap to load" - max was 2500; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 2900, capped at 250 (machine gun resupply)
 			{item "mortar_flaer" "ammo" 1 {max 5}{value 15}}
 
 
@@ -2682,7 +2682,7 @@
 			{item "rifle" "ammo" 20 {max 60}}
 			{item "pistol" "ammo" 96 {max 192}}
 			{item "stg" "ammo" 90 {max 180}}
-			{item "mgun" "ammo" 100	{max 300}}
+			{item "mgun" "ammo" 100	{max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
 			{item "bandage"	1 {max 3}}
 			{item "ptr" "ammo" 5 {max 20}}
 			{item "panzershreck" "ammo" 1 {max 6}}
@@ -2710,7 +2710,7 @@
 			; 2026-11-30 owner: "45.1 a but make captured or lend lease stuff 10x as expensive and comment it"
 			; added lines for ammo with no line on this side; captured or lend-lease ammo at 10 x the home value
 			{item "walther_mag" "ammo" 32 {max 32}}
-			{item "mg_mauser" "belt" "ammo" 100 {max 1000}}
+			{item "mg_mauser" "belt" "ammo" 100 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 1000, capped at 250 (machine gun resupply)
 			{item "9x19c" "ammo" 40 {max 200}}
 			{item "bredasafat_belt" "ammo" 100 {max 200}}
 
@@ -2758,7 +2758,7 @@
 			{item "rifle" "ammo" 20 {max 60}}
 			{item "pistol" "ammo" 96 {max 192}}
 			{item "stg" "ammo" 90 {max 180}}
-			{item "mgun" "ammo" 100	{max 300}}
+			{item "mgun" "ammo" 100	{max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
 			{item "bandage"	1 {max 3}}
 			{item "ptr" "ammo" 5 {max 20}}
 			{item "panzershreck" "ammo" 1 {max 6}}
@@ -2789,7 +2789,7 @@
 			; 2026-11-30 owner: "45.1 a but make captured or lend lease stuff 10x as expensive and comment it"
 			; added lines for ammo with no line on this side; captured or lend-lease ammo at 10 x the home value
 			{item "walther_mag" "ammo" 32 {max 32}}
-			{item "mg_mauser" "belt" "ammo" 50 {max 300}}
+			{item "mg_mauser" "belt" "ammo" 50 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
 			{item "9x19c" "ammo" 40 {max 200}}
 			{item "bredasafat_belt" "ammo" 100 {max 200}}
 
@@ -2866,7 +2866,7 @@
 		{resupply
 			{item "rifle" "ammo" 25 {max 100}}
 			{item "pistol" "ammo" 100 {max 400}}
-			{item "mgun" "ammo" 100	{max 600}}
+			{item "mgun" "ammo" 100	{max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 600, capped at 250 (machine gun resupply)
 			{item "bandage"	1 {max 3}}
 			{item "ptr" "ammo" 5 {max 10}}
 			{item "bazooka" "ammo" 1 {max 3}}
@@ -2878,7 +2878,7 @@
 			{item "rifle_grenade_at" "ammo" 2 {max 5}}
 			{item "shotgun" "ammo" 3 {max 20}}
 			{item "mortar" "fg" "ammo" 3 {max 30}{value 2}}
-			{item "hmgun" "ammo" 30 {max 300}{value 2}}
+			{item "hmgun" "ammo" 30 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
 		}
 		{radius 			6}		;resupply radius in meter
 		{resupplyPeriod 	3}		;resupply period in seconds
@@ -2901,7 +2901,7 @@
 		{resupply
 			{item "rifle" "ammo" 25 {max 150}}
 			{item "pistol" "ammo" 100 {max 600}}
-			{item "mgun" "ammo" 100	{max 800}}
+			{item "mgun" "ammo" 100	{max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 800, capped at 250 (machine gun resupply)
 			{item "bandage"	1 {max 3}}
 			{item "ptr" "ammo" 5 {max 25}}
 			{item "bazooka" "ammo" 1 {max 5}}
@@ -2913,7 +2913,7 @@
 			{item "rifle_grenade_at" "ammo" 2 {max 10}}
 			{item "shotgun" "ammo" 5 {max 30}}
 			{item "mortar" "fg" "ammo" 5 {max 30}{value 2}}
-			{item "hmgun" "ammo" 50 {max 300}{value 2}}
+			{item "hmgun" "ammo" 50 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
 		}
 		{radius 			10}
 		{resupplyPeriod 	3}
@@ -2936,7 +2936,7 @@
 		{resupply
 			{item "rifle" "ammo" 25 {max 150}}
 			{item "pistol" "ammo" 100 {max 600}}
-			{item "mgun" "ammo" 100	{max 800}}
+			{item "mgun" "ammo" 100	{max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 800, capped at 250 (machine gun resupply)
 			{item "bandage"	1 {max 3}}
 			{item "ptr" "ammo" 5 {max 25}}
 			{item "bazooka" "ammo" 1 {max 5}}
@@ -2948,7 +2948,7 @@
 			{item "rifle_grenade_at" "ammo" 2 {max 10}}
 			{item "shotgun" "ammo" 5 {max 30}}
 			{item "mortar" "fg" "ammo" 5 {max 30}{value 2}}
-			{item "hmgun" "ammo" 50 {max 300}{value 2}}
+			{item "hmgun" "ammo" 50 {max 250}{value 2}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
 			{item "mortar150" "fg" "ammo" 2 {max 15}{value 2}}
 			;
 			{item "bullet20" "zenite" "ammo" 10 {max 100}{value 2}}

@@ -8138,6 +8138,24 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   rice pond, heilshoop bank) cross with no deaths; Gazala pathing unchanged; game.log clean; all
                   players need the same packed build. Notes: robz-map-painting.md. BALANCE.md 0zzzzzd.
                   Records: E:/arsenal-tmp/wave23/paintaudit.records.md.
+            N-231 RESULT 02:58 2026-12-05 machine gun ammunition resupply capped (job mgsupply), owner: "Adjust mg
+                  ammo resupplies to 250 max". DONE [T]: resource/properties/resupply_generic.inc, the only resupply
+                  table of the mod (trucks, ammo halftracks, Kangaroo, big and small boxes, crate8, para box). Row
+                  = {item <ammo> <count> {max M}}: count per resupply period, max = total topped up to (soldier:
+                  min(max, kit count); vehicle main gun: min(max, def stock); hull / coaxial MG: max itself;
+                  eSupplyZoneExtender.cpp 364-432, 507-542 [V code]). Both capped at 250: no count was over 250
+                  (largest 120); 124 max values 288 - 2900 -> 250, each line with a dated comment and the old max;
+                  107 MG rows already at or under 250 unchanged. MG = light, general purpose, tripod, vehicle and
+                  heavy MGs (12.7 to 15 mm: hmgun, dshk_belt, 13x96, bullet15), plus BAR and Johnson; calibre rows
+                  8x56 / 8x59 counted as MG (8x56 also the FEG 35M rifle round). Rifle, SMG, pistol, stg, fg42, ptr,
+                  20 mm and up untouched. Numbers in a table only: no script, no alert. Starting loads unchanged.
+                  OPEN: (1) OWNER: the cap also holds vehicle hull and coaxial MGs to 250 per ammunition type (a
+                  truck used to top them up to 1000 - 2900; M3 / M2 halftracks, SdKfz 251/1, Kangaroo start with
+                  500 - 5000): keep it for vehicles too? my pick yes, as asked. (2) game: MG34 gunner at a box
+                  stops at his kit count (max 250); Pz IV hull MG at truck_ammo_ger_art stops at 250; M4 .50 at
+                  an M3 halftrack stops at 250 hmgun ap; Hungarian tank at truck_ammo_axm_art stops at 250 8x56;
+                  game.log clean. Notes: robz-resupply.md (new). BALANCE.md 0zzzzze.
+                  Records: E:/arsenal-tmp/wave23/mgsupply.records.md.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on
