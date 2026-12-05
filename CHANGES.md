@@ -11,6 +11,14 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Map names: coloured size on the right follows the lobby limit on three maps (2026-12-05, not run in the game)
+
+Owner 2026-12-05, asked whether the green right-hand size should stay a play size or show the lobby limit: "change it"
+
+- localization/mission_multi/mod/multi.inc: Melting Pot 4v4 -> 5v5, Russian Summer 6v6 -> 7v7, Sainte-Mere-Eglise
+  6v6 -> 8v8 (Assault Zones lobby limits 10 / 14 / 16). Colour stays green, which on RobZ names means "equals the
+  limit". 89 other names with a smaller right-hand size (82 red, 7 green) are listed for the owner, not changed.
+
 ## Buy Officers bell: clock counts only buying time (2026-12-05, not run in the game)
 
 Owner 2026-12-05: "Prep time only matters if it pauses the unit buy list. Frontlines does not but the lobby settings

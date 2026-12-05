@@ -7913,6 +7913,16 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   no fallback, no alert. Only the comment in _robz_all_missions.inc changed.
                   OPEN: game check: battle_zones with Preparation time 180, bell at 10:00 after the countdown ends.
                   Records: E:/arsenal-tmp/wave23/officerclock.records.md.
+            N-225 RESULT 01:35 2026-12-05 right-hand map name size (Set 166, N-188a), owner: "change it".
+                  Size = Assault Zones (battle_zones) lobby limit, read fresh (map.info, no battle_zones.info) [V].
+                  DONE (mod/multi.inc, green kept, comment above each key): 4v4_melting_pot 4v4 -> 5v5 (10),
+                  6v6_russian_summer_3 6v6 -> 7v7 (14), 6v6_sainte_mere_eglise_2 6v6 -> 8v8 (16). One language,
+                  one key per folder; stray map-folder mission.lng copies do not carry these names.
+                  CONVENTION: green = equals the limit (119), red = below (82). LISTED, not changed: 82 red below,
+                  7 green below (4v4_burnt, 5v5_astrakhan, 5v5_astrakhan_remixed, 4v4_kurchatov,
+                  5v5_frozenriver_winterwar, 5v5_suburb_remixed, 6v6_rhein); 5 vanilla 8x8 names fit battle_zones_8x8.
+                  Owner to say: fix only the 7 green ones (my pick) or all 89? Game check: lobby list [T].
+                  Records: E:/arsenal-tmp/wave23/sizemark.records.md.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

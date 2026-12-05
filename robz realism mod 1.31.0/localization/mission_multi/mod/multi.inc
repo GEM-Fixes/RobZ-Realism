@@ -272,8 +272,9 @@
 {"name" "8P <c(00ff0aff)>Q</c> Tarkov <e(shadow)><c(FF0000)>2v2</c> (WOB)"}
 }
 ; 2026-12-04 mapnames (owner: "change the XvX in the left half of the name to the correct amounts"): was 8P, lobby limit 10 (map.info maxPlayers 10)
+; 2026-12-05 sizemark (owner: "change it", coloured size on the right = lobby limit): was 4v4, assault zones lobby limit 10 (map.info maxPlayers 10), green kept (green = equals the limit)
 {"4v4_melting_pot"
-{"name" "10P <c(00ff0aff)>Q</c> Melting Pot <e(shadow)><c(00ff0aff)>4v4</c> (WOB)"}
+{"name" "10P <c(00ff0aff)>Q</c> Melting Pot <e(shadow)><c(00ff0aff)>5v5</c> (WOB)"}
 }
 {"4v4_merville"
 {"name" "8P <c(FFA500)>Q</c> Merville Battery <e(shadow)><c(FF0000)>3v3</c> (GSM)"}
@@ -501,8 +502,9 @@
 {"name" "12P <c(D3D3D3)>Q</c> Warfare 3 <e(shadow)><c(00ff0aff)>6v6</c> (RMP)"}
 }
 ; 2026-12-04 mapnames (owner: "change the XvX in the left half of the name to the correct amounts"): was 12P, lobby limit 14 (map.info maxPlayers 14)
+; 2026-12-05 sizemark (owner: "change it", coloured size on the right = lobby limit): was 6v6, assault zones lobby limit 14 (map.info maxPlayers 14), green kept (green = equals the limit)
 {"6v6_russian_summer_3"
-{"name" "14P <c(D3D3D3)>Q</c> Russian Summer <e(shadow)><c(00ff0aff)>6v6</c> (DaS)"}
+{"name" "14P <c(D3D3D3)>Q</c> Russian Summer <e(shadow)><c(00ff0aff)>7v7</c> (DaS)"}
 }
 {"6v6_lublin"
 {"name" "12P <c(FFFF00)>Q</c> Lublin <e(shadow)><c(00ff0aff)>6v6</c> (DaS)"}
@@ -511,8 +513,9 @@
 {"name" "12P <c(D3D3D3)>Q</c> Vistula River <e(shadow)><c(00ff0aff)>6v6</c> (DaS)"}
 }
 ; 2026-12-04 mapnames (owner: "change the XvX in the left half of the name to the correct amounts"): was 12P, lobby limit 16 (map.info maxPlayers 16)
+; 2026-12-05 sizemark (owner: "change it", coloured size on the right = lobby limit): was 6v6, assault zones lobby limit 16 (map.info maxPlayers 16), green kept (green = equals the limit)
 {"6v6_sainte_mere_eglise_2"
-{"name" "16P <c(D3D3D3)>Q</c> Sainte-Mere-Eglise <e(shadow)><c(00ff0aff)>6v6</c> (DaS)"}
+{"name" "16P <c(D3D3D3)>Q</c> Sainte-Mere-Eglise <e(shadow)><c(00ff0aff)>8v8</c> (DaS)"}
 }
 {"8v8_belarus"
 {"name" "16P <c(D3D3D3)>Q</c> Belarus <e(shadow)><c(00ff0aff)>8v8</c> (Grinch)"}
