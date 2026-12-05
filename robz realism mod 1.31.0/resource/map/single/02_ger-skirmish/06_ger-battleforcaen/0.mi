@@ -1857,7 +1857,7 @@
 		{Player 1}
 		{MID 1}
 	}
-	{Human "mp/ger/radioman" 0xc000
+	{Human "mp/ger/radioman_mortar" 0xc000	; 2026-12-05 owner: "If there is a direct swap do it" - was mp/ger/radioman
 		{Position 960.88 6199.52}
 		{xform zl -89.69}
 		{Impregnability harmless}
@@ -2312,7 +2312,7 @@
 		{NameId 126 100}
 		{LastItem "colt"}
 	}
-	{Human "mp/ger/elite" 0xa800
+	{Human "mp/ger/fallschirm_rifle" 0xa800	; 2026-12-05 owner: "If there is a direct swap do it" - was mp/ger/elite
 		{Position -521.54 201.58}
 		{xform zl -90}
 		{Player 2}
@@ -2328,7 +2328,7 @@
 		}
 		{FsmState "squat"}
 	}
-	{Human "mp/ger/elite" 0xa802
+	{Human "mp/ger/fallschirm_rifle" 0xa802	; 2026-12-05 owner: "If there is a direct swap do it" - was mp/ger/elite
 		{Position -276.4 22.58}
 		{xform zl -112.34}
 		{Player 2}
@@ -2344,7 +2344,7 @@
 		}
 		{FsmState "squat"}
 	}
-	{Human "mp/ger/elite2" 0xa804
+	{Human "mp/ger/gd_pzgren_sa_scope" 0xa804	; 2026-12-05 owner: "If there is a direct swap do it" - was mp/ger/elite2
 		{Position 521.36 226.87}
 		{xform zl -37.36}
 		{TexMod "face8"}
@@ -2361,7 +2361,7 @@
 		}
 		{FsmState "squat"}
 	}
-	{Human "mp/ger/elite3" 0xa806
+	{Human "mp/ger/fallschirm_fg_43" 0xa806	; 2026-12-05 owner: "If there is a direct swap do it" - was mp/ger/elite3
 		{Position 417.58 207.26}
 		{xform zl -123.84}
 		{Player 2}
@@ -2513,7 +2513,7 @@
 		{Position 475.53 183.59}
 		{xform zl -167.36}
 	}
-	{Human "mp/ger/rifle2" 0xd001
+	{Human "mp/ger/grenadier_rifle" 0xd001	; 2026-12-05 owner: "If there is a direct swap do it" - was mp/ger/rifle2
 		{Position 442.91 270.68}
 		{xform zl -166}
 		{TexMod "face20"}
@@ -2522,7 +2522,7 @@
 		{NameId 3 0}
 		{LastItem "mauzer"}
 	}
-	{Human "mp/ger/rifle2" 0xd003
+	{Human "mp/ger/grenadier_rifle" 0xd003	; 2026-12-05 owner: "If there is a direct swap do it" - was mp/ger/rifle2
 		{Position 468.02 276.95}
 		{xform zl -166}
 		{TexMod "heer_splitter"}
@@ -3201,7 +3201,7 @@
 		{Player 1}
 		{MID 33}
 	}
-	{Human "mp/usa/sturmovik3" 0x811b
+	{Human "mp/usa/sturmovik" 0x811b	; 2026-12-05 owner: "If there is a direct swap do it" - was mp/usa/sturmovik3
 		{Position -185.37 -6662.05}
 		{xform zl 60.29}
 		{Player 1}
@@ -3229,7 +3229,7 @@
 		{LastItem "m1_carbine"}
 		{FsmState "stand"}
 	}
-	{Human "mp/usa/elite2" 0x8128
+	{Human "mp/usa/elite_sgt" 0x8128	; 2026-12-05 owner: "If there is a direct swap do it" - was mp/usa/elite2
 		{Position -146.18 -6630.9}
 		{xform zl 60.29}
 		{TexMod "face7"}
@@ -3239,7 +3239,7 @@
 		{LastItem "thompson"}
 		{FsmState "stand"}
 	}
-	{Human "mp/usa/elite2" 0xc046
+	{Human "mp/usa/elite_sgt" 0xc046	; 2026-12-05 owner: "If there is a direct swap do it" - was mp/usa/elite2
 		{Position -145.28 -6601.55}
 		{xform zl 60.29}
 		{TexMod "face7"}
@@ -3432,7 +3432,7 @@
 		{Player 2}
 		{MID 338}
 	}
-	{Human "mp/ger/rifle" 0x8146
+	{Human "mp/ger/grenadier_rifle" 0x8146	; 2026-12-05 owner: "If there is a direct swap do it" - was mp/ger/rifle
 		{Position 726.68 6197.21}
 		{xform zl -118.08}
 		{Impregnability full}
@@ -3458,7 +3458,7 @@
 			{Item "barrel" filling "fuel" 500}
 		}
 	}
-	{Human "mp/ger/rifle" 0x9008
+	{Human "mp/ger/grenadier_rifle" 0x9008	; 2026-12-05 owner: "If there is a direct swap do it" - was mp/ger/rifle
 		{Position 691.74 6202.05}
 		{xform zl -107.91}
 		{TexMod "face11"}
@@ -8939,7 +8939,7 @@
 			{item "repair_kit" 2 {cell 0 0}}
 			{item "dynamite" {cell 2 0}}
 			{item "can" filling "fuel" 60 {cell 4 0}}
-			{item "mgun" "ammo" 1500 {cell 0 2}}
+			{item "hmgun" "ammo" 1500 {cell 0 2}}	; 2026-12-05 owner: "If there is a direct swap do it" - was mgun ammo
 			{item 0x811a {cell 0 3}{user "mgun"}}
 		}
 	}

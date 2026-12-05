@@ -1,0 +1,27 @@
+; ==============================================================================================================
+; mp/usa/single_only/scout.set - SINGLE-PLAYER ONLY breed (no buy card, no multiplayer unit set, no bot list)
+; 2026-12-05 owner: "bring the missing breeds and vehicles into their own folders for single only and update
+;   them all to the robz standards. If there is a direct swap do it"
+; Stands in for the base game breed mp/usa/scout (sniper pistol (scout)) that the mod missions use.
+; Built by build/singleonly/gen.js: text of the RobZ breed mp/usa/oficer [I], icon officer -> scout.
+; Base kit was: hdm. Kit kept from the clone: pistol_colt_21. [T]
+; ==============================================================================================================
+(include "/set/breed/breed_macros.inc")
+{breed
+	("breed_look" skin(us_com) portrait(usa_officer) icon(scout) priority(6) nation(usa))
+	("breed_armor" head(cap1_usa))
+	{tags "officer"}
+	{perks
+		("soldier_pistol_5" rocket(1) body(line) sight(officer))
+		("perks_officer")
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("pistol_colt_21")
+		("give" item(grenade smoke_paradrop_ammo_heavy) count(5))
+		{item "knife_union"}
+		{item "binocular"}
+		{item "bandage" 5}
+		{in_hands 0}
+	}
+}

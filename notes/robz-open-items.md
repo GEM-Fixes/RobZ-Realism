@@ -8408,6 +8408,17 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   fixed stand dies at the 4th wear step (81 mm at 6 m, about 4 bombs), an M45 fixed takes 6.
                   (3) game.log: no robz_gw_fixed_unsized, no robz_gw_two_sizes. Notes: BALANCE 0zzzzzo,
                   robz-script-alerts.md, robz-price-rule.md. Records: E:/arsenal-tmp/wave23/answers193.records.md.
+            N-244 RESULT 05:20 2026-12-05 single-only units (job singleonly), owner: "192 bring the missing breeds
+                  and vehicles into their own folders for single only ... If there is a direct swap do it", then
+                  "Token efficiency and it being relatively bug free is desired over accuracy". DONE [T]: guidelines
+                  notes/robz-single-only-guidelines.md, scripts build/singleonly/ (roles, gen, apply, verify; rerun
+                  safe). 93 base breeds: 64 direct swaps, 23 single-only breeds (set/breed/mp/<army>/single_only/),
+                  6 mission characters left; 7646 soldier lines moved; TexMod misfits 6026 -> 141; 35 ammunition
+                  lines fixed, sdkfz232.def load (single-player only), tutorial units file shipped fixed,
+                  reinf_arty_hint in 5 .lng. verify 0 unresolved, milint 153 / 153. OPEN: (1) vehicles not built:
+                  base planes, guns, mortars, boats, trains stay vanilla (list and needs in
+                  robz-singleplayer-missions.md part 12); build single_only defs? my pick yes for the 11 guns and
+                  5 mortars, a later job; planes, boats, trains stay. (2) game: load the missions in part 12.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

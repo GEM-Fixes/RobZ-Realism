@@ -1,0 +1,27 @@
+; ==============================================================================================================
+; mp/usa/single_only/home_guard.set - SINGLE-PLAYER ONLY breed (no buy card, no multiplayer unit set, no bot list)
+; 2026-12-05 owner: "bring the missing breeds and vehicles into their own folders for single only and update
+;   them all to the robz standards. If there is a direct swap do it"
+; Stands in for the base game breed mp/usa/home_guard (militia bolt (home_guard)) that the mod missions use.
+; Built by build/singleonly/gen.js: text of the RobZ breed mp/usa/usa_ranger_springfield2 [I], icon stormtrooper4b -> home_guard.
+; Base kit was: m1903. Kit kept from the clone: m1903_vet. [T]
+; ==============================================================================================================
+(include "/set/breed/breed_macros.inc")
+{breed
+	("breed_look" skin(usa-ranger-rfl) portrait(usa_soldier5) icon(home_guard) priority(4) nation(usa))
+	("breed_armor" head(helmet_usa_ranger))
+	{perks
+		("soldier_rifle_6" rocket(1) body(line) sight(soldier))
+	}
+	("breed_vet" table(elite) start(1))
+	{inventory
+		("kit_rifle" gun(m1903_vet) ammo(springfield_clip) rounds(80))	; 2026-12-04 owner: "use actual sources for where AP was given out" [H] D1 USMC Weapons 1942, 15 %: 20 AP below, was 100 spare
+		{item "ammo springfield_clip ap" 20}
+		{item "bandage" 5}
+		("give" item(grenade m61) count(2))
+		;{item "grenade n73at" 1}
+		("give" item(dynamite) count(1))
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

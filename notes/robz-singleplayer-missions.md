@@ -383,3 +383,169 @@ tex TexMod lines, bad not fitting, base of those on base-game breeds, fix textur
 8. 02b_ger-namur (texture face entries) 9. 06_ger-battleforcaen (97 ammunition lines) 10. 06_usa-dison.
 In each: soldiers spawn with a RobZ look, tanks fire every round type, no "unknown item" or texture lines in
 game.log, reinforcement names and pictures right.
+
+## 12. Single-only units and breed swaps (job singleonly, 2026-12-05)
+
+Owner 2026-12-05: "bring the missing breeds and vehicles into their own folders for 'single only' and update them all
+to the robz standards. If there is a direct swap do it", then "Token efficiency and it being relatively bug free is
+desired over accuracy". Rules: notes/robz-single-only-guidelines.md. Scripts: build/singleonly/ (roles.js, gen.js,
+apply.js, verify.js; README there). Everything [T]: nothing run in the game.
+
+Counts:
+- 93 base-game breeds in the missions (7665 soldiers): 64 direct swaps (7396 soldiers), 23 single-only breeds
+  (169 soldiers), 6 special mission characters left (special/hint, special/narrator_*; 100 soldiers).
+- Soldiers moved: 7565 in the 50 missions + 81 in the tutorial units file = 7646 lines.
+- TexMod lines that do not fit: 6026 before, 141 after (5970 on base breeds before, 0 after). The 141 left are the
+  table in part 7 plus soldiers whose new skin lacks one face / gertest variant [I].
+- Checks after: 0 unresolved (233637 references, items included), braces balanced in all 52 files, milint 153
+  before / 153 after (same findings; 153 is the count today, other jobs changed it from 183), refcheck / defcheck /
+  sdllint: no finding on a new or changed line, no "single_only" in multiplayer sets, scripts or bot files.
+
+Single-only breeds: resource/set/breed/mp/<army>/single_only/<base name>.set (eng, ger, jap, rus, usa), each folder
+with a veterancy_generic.inc forwarder as mp/ger/42/. Each file = the text of the named RobZ breed (skin, armour,
+perks, veterancy, kit with current item names) with the base breed icon; header names the base breed, the clone and
+both kits. Values inherited [I]. Single only because: no buy card, no set/multiplayer unit set, no bot list names
+them (verify.js checks it on every run).
+
+Role table (roles.js; target by mission year, main one first; full table build/singleonly/roles.md):
+
+| base breed          | n    | action | now (main year first)                             | role                     |
+|---------------------|------|--------|---------------------------------------------------|--------------------------|
+| ger/rifle           | 2225 | swap   | grenadier_rifle                                   | line bolt                |
+| eng/rifle           | 871  | swap   | eng_rifleman                                      | line bolt                |
+| ger/smg             | 744  | swap   | grenadier_smg                                     | line smg                 |
+| rus/rifle           | 602  | swap   | rifle3                                            | line bolt                |
+| ger/rifle2          | 348  | swap   | grenadier_rifle                                   | line bolt                |
+| eng/smg             | 252  | swap   | eng_smg                                           | line smg                 |
+| ger/elite           | 215  | swap   | fallschirm_rifle                                  | elite bolt               |
+| ger/smg2            | 210  | swap   | grenadier_smg                                     | line smg                 |
+| ger/mgun            | 199  | swap   | grenadier_mg                                      | line mg                  |
+| rus/smg             | 193  | swap   | smg2                                              | line smg                 |
+| rus/rifle2          | 124  | swap   | rifle3                                            | line bolt                |
+| eng/mgun            | 122  | swap   | eng_mgun, mgun_40                                 | line mg                  |
+| eng/elite           | 112  | swap   | elite_cpl, elite_40                               | elite smg                |
+| eng/rifle2          | 103  | swap   | eng_rifleman, rifle_40                            | line bolt                |
+| ger/squadleader2    | 91   | swap   | ger_squadleader_sg44                              | leader assault           |
+| ger/sturmovik       | 84   | swap   | ger_pzgren_sl                                     | elite assault            |
+| ger/elite2          | 73   | swap   | gd_pzgren_sa_scope                                | elite sniper             |
+| eng/smg2            | 66   | swap   | eng_smg, smg_40                                   | line smg                 |
+| eng/elite5          | 65   | swap   | elite2                                            | elite bolt               |
+| ger/elite4          | 63   | swap   | sturmovik4                                        | elite bolt               |
+| usa/elite2          | 53   | swap   | elite_sgt                                         | elite smg                |
+| special/hint        | 50   | keep   | left (mission character)                          | mission character        |
+| rus/elite4          | 40   | swap   | rus_para_sl                                       | elite smg                |
+| usa/elite4          | 39   | swap   | elite4_sgt                                        | elite smg                |
+| ger/sturmovik3      | 38   | swap   | ger_pzgren_smg_panzerfaust                        | elite smg+AT             |
+| rus/sturmovik       | 38   | swap   | rus_para_smg3                                     | elite smg                |
+| ger/elite5          | 33   | swap   | ger_pzgren_panzerfaust                            | elite bolt+AT            |
+| eng/squadleader     | 33   | swap   | eng_squadleader                                   | leader smg               |
+| rus/mgun            | 29   | swap   | rus_mgun                                          | line mg                  |
+| rus/squadleader2    | 27   | swap   | rus_squadleader_smg, rus_squadleader2_43          | leader smg               |
+| eng/squadleader2    | 26   | swap   | eng_squadleader_asst, squadleader2_40             | leader bolt              |
+| ger/elite3          | 25   | swap   | fallschirm_fg_43, fallschirm_fg_42                | elite assault            |
+| eng/elite4          | 24   | swap   | elite_cpl                                         | elite smg                |
+| ger/elite6          | 22   | swap   | sturmovik6                                        | elite mg                 |
+| eng/bazooker        | 22   | swap   | eng_bazooker                                      | spec:bazooker smg+AT     |
+| jap/medic           | 20   | single | single_only/medic (clone elite)                   | spec:medics bolt         |
+| usa/medic           | 17   | single | single_only/medic (clone usa_ranger_springfield2) | spec:medics bolt         |
+| jap/bazooker        | 17   | swap   | jap_type4_atassist                                | spec:bazooker smg+AT     |
+| eng/medic           | 17   | single | single_only/medic (clone elite2)                  | spec:medics bolt         |
+| rus/squadleader     | 16   | swap   | rus_sapper_sl                                     | leader smg               |
+| eng/smg3            | 16   | swap   | eng_smg                                           | line smg                 |
+| ger/medic           | 15   | single | single_only/medic (clone bazooker2)               | spec:medics bolt         |
+| rus/medic           | 15   | single | single_only/medic (clone elite)                   | spec:medics bolt         |
+| jap/bazooker2       | 15   | swap   | smg                                               | line smg                 |
+| eng/sturmovik4b     | 14   | swap   | sturmovik6b                                       | elite bolt               |
+| rus/sturmovik2      | 13   | swap   | rus_para_mg                                       | elite mg                 |
+| jap/home_guard      | 12   | single | single_only/home_guard (clone elite)              | militia bolt             |
+| usa/sturmovik3      | 12   | swap   | sturmovik                                         | elite semi               |
+| eng/bazooker2       | 11   | swap   | eng_bazooker_assist                               | line smg                 |
+| special/narrator_usa | 10   | keep   | left (mission character)                          | mission character        |
+| special/narrator_ger | 10   | keep   | left (mission character)                          | mission character        |
+| rus/sturmovik3      | 10   | single | single_only/sturmovik3 (clone elite2)             | elite semi+AT            |
+| special/narrator_eng | 10   | keep   | left (mission character)                          | mission character        |
+| special/narrator_rus | 10   | keep   | left (mission character)                          | mission character        |
+| special/narrator_jap | 10   | keep   | left (mission character)                          | mission character        |
+| rus/elite6          | 9    | swap   | elite3                                            | elite mg                 |
+| jap/home_guard2     | 8    | single | single_only/home_guard2 (clone smg)               | militia smg              |
+| ger/sturmovik4b     | 7    | swap   | sturmovik2                                        | elite semi               |
+| ger/home_guard      | 6    | single | single_only/home_guard (clone bazooker2)          | militia bolt             |
+| rus/elite5          | 6    | single | single_only/elite5 (clone rus_partisan_at)        | elite bolt+AT            |
+| usa/home_guard      | 6    | single | single_only/home_guard (clone usa_ranger_springfi | militia bolt             |
+| usa/scout           | 5    | single | single_only/scout (clone oficer)                  | sniper pistol            |
+| eng/elite6          | 5    | swap   | elite3                                            | elite mg                 |
+| ger/home_guard2     | 5    | single | single_only/home_guard2 (clone saper)             | militia smg              |
+| ger/sniper2         | 4    | single | single_only/sniper2 (clone sturmovik2)            | sniper semi              |
+| eng/sturmovik5b     | 4    | swap   | sturmovik                                         | elite smg                |
+| ger/radioman        | 4    | swap   | radioman_mortar                                   | spec:radioman smg        |
+| eng/elite_at        | 4    | swap   | sturmovik3                                        | elite smg+AT             |
+| rus/sturmovik4b     | 4    | swap   | rus_para_sa                                       | elite semi               |
+| usa/home_guard2     | 4    | single | single_only/home_guard2 (clone smg)               | militia smg              |
+| jap/elite_at        | 4    | swap   | elite_ig4                                         | elite smg+AT             |
+| jap/radioman        | 3    | single | single_only/radioman (clone smg)                  | spec:radioman smg        |
+| usa/scout2          | 3    | single | single_only/scout2 (clone oficer)                 | sniper pistol+AT         |
+| usa/sturmovik4b     | 3    | swap   | sturmovik                                         | elite semi               |
+| eng/sturmovik4c     | 3    | swap   | para4                                             | elite bolt               |
+| eng/scout           | 3    | single | single_only/scout (clone oficer)                  | sniper pistol            |
+| rus/radioman        | 3    | swap   | radioman_mortar                                   | spec:radioman smg        |
+| ger/elite_at        | 3    | swap   | ger_pzgren_smg_panzerfaust                        | elite smg+AT             |
+| eng/sturmovik5      | 3    | swap   | sturmovik3                                        | elite smg+AT             |
+| rus/scout           | 3    | single | single_only/scout (clone sniper)                  | sniper pistol            |
+| rus/elite_at        | 3    | single | single_only/elite_at (clone smg2)                 | elite smg+AT             |
+| usa/radioman        | 2    | swap   | radioman_mortar                                   | spec:radioman smg        |
+| eng/radioman        | 2    | swap   | eng_radioman_airstrike                            | spec:radioman smg        |
+| rus/sturmovik4      | 2    | swap   | rus_para_rifle                                    | elite bolt               |
+| rus/sturmovik6b     | 2    | swap   | elite                                             | elite bolt               |
+| jap/sturmovik5      | 2    | swap   | jap_snlf_at2                                      | elite smg+AT             |
+| jap/sturmovik4b     | 2    | swap   | sturmovik4                                        | elite bolt               |
+| jap/bazooker3       | 2    | single | single_only/bazooker3 (clone ki_at_stick)         | spec:bazooker3 bolt+AT   |
+| usa/elite_at        | 1    | single | single_only/elite_at (clone usa_raiderchad)       | elite smg+AT             |
+| rus/sturmovik5b     | 1    | swap   | rus_para_sl                                       | elite smg                |
+| rus/sturmovik5      | 1    | single | single_only/sturmovik5 (clone smg2)               | elite smg+AT             |
+| rus/sturmovik6      | 1    | swap   | elite3                                            | elite mg                 |
+| jap/sturmovik5b     | 1    | swap   | jap_snlf_atassist                                 | elite smg                |
+Stand-ins of part 3 (18 breeds) and the cruisers re-checked: the old names exist nowhere (base or mod), so no direct
+swap exists; the stand-ins are current RobZ breeds of the same army and role and stay. crusaderi stays; the Burma
+Stuart switch is an entity swap, which part 4 of the guidelines does not do (saved seats and crew links).
+
+Ammunition (the 28 lines of part 6 and the 10 tutorial lines), counts kept:
+
+| unit              | old item                    | now                         | why                         |
+|-------------------|-----------------------------|-----------------------------|-----------------------------|
+| a6m_m21_86        | bullet20 eng zenite ap, hmg | dshk_belt ammo (9 lines)    | its gun is dshk             |
+| bf109g, p-51      | bullet20 eng zenite ap      | bullet20 airplane ammo (4)  | 20mm_mg151 filling          |
+| flak38, sdkfz232  | bullet20 eng zenite ap      | bullet20 ger zenite ap (6)  | 20mm flak38 / kwk30 filling |
+| humber            | mg_mauser belt red          | comment (3)                 | no gun takes it             |
+| m4a3m             | mgun ammo                   | hmgun ammo (1)              | browning takes hmgun        |
+| pg1               | mgun ammo                   | rus_mg_belt ammo (3)        | ds takes rus_mg_belt        |
+| universal_carrier | bren_mag ammo               | not changed (2)             | the bren item takes it      |
+| tutorial (10)     | generic 47 mm / 75 mm / MG  | def items; apcr out (1)     | lvt4 hmgun line kept        |
+
+- sdkfz232.def (mod file, in no multiplayer set): own load was "ammo bullet20 zenite" 1350 and "ammo mgun" 700,
+  which neither gun takes; now the sdkfz222 load (20 mm ger AP 80, APCR 40, HE 80; MG 34 belt 400 + AP 300) [I] and
+  gun filling "ammo bullet20 ger zenite". Multiplayer effect: none.
+- Tutorial: the mod now ships resource/map/single/06_bonus/00_tutorial/skirmish_units(tutorial).mi, the base file
+  with 9 ammunition lines fixed and 81 soldiers moved; a mod file at the same path is read before the pak copy [I].
+- reinf_arty_hint: added to the 5 mod .lng files whose mission uses it ("Call in an artillery strike on the marked
+  area."): 06_usa-dison, 06_ger-battleforcaen, 06_eng-wadiakarit, 06_rus-tarnopol, 06_jap-huon.
+
+Left (vehicles, guns, planes): base-game defs the missions use, kept as they are (guideline part 4: an entity swap
+breaks saved seats, crew links and animation states; a RobZ-standard copy was not built in this job):
+
+| group  | units                                                    | needs for a RobZ single_only def            |
+|--------|----------------------------------------------------------|---------------------------------------------|
+| planes | a6m_m21_86 (+_xx), bf109g, p-51mustang, il-2, ju-87,     | RobZ air weapons and loads, crash class,    |
+|        | ju-52, hamilcar                                          | wear tags; most fly scripted runs only      |
+| guns   | flak37, flak38, flak41, k61_fix, oerlikon_fix,           | RobZ shells (rangescale), crew, wear and    |
+|        | dshk_stan, m5, k18, mk10, 120mm_l50, searchlight2        | crash class, selbox; mod twins exist for    |
+|        |                                                          | k61, oerlikon, dshk_stank, np_m5cannon,     |
+|        |                                                          | 2cm_flakvierling38_fix, flak18              |
+| mortar | bm37, m1mortar, ml3, sgrw42, type94                      | RobZ mortar rounds and ranges, no explode   |
+| boats  | pg1, s100_k, ya5_k, destroyer_k, adn_destroyer, lci(l),  | weapons and loads only (pg1 done in the     |
+|        | armor_barge cs1 / cs2, air-bag                           | missions)                                   |
+| train  | steam_locomotive, tendor, cistern, platform(_can)        | nothing (props)                             |
+
+Load first in the game [T]: 01_usa-overlord, 02_usa-carentan, 02_eng-torch, 04_rus-kursk (soldiers spawn with RobZ
+looks and mission faces), 02b_jap-guinea (A6M fires), 07_eng-narvik (sdkfz232, pg1), the tutorial (units file
+loads, ammunition in the Chi-Ha and LVT), 06_rus-tarnopol (artillery hint text). game.log: no unknown breed, item
+or texture lines.

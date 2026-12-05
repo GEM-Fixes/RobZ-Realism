@@ -1,0 +1,26 @@
+; ==============================================================================================================
+; mp/rus/single_only/sturmovik5.set - SINGLE-PLAYER ONLY breed (no buy card, no multiplayer unit set, no bot list)
+; 2026-12-05 owner: "bring the missing breeds and vehicles into their own folders for single only and update
+;   them all to the robz standards. If there is a direct swap do it"
+; Stands in for the base game breed mp/rus/sturmovik5 (elite smg+AT (stormtrooper5)) that the mod missions use.
+; Built by build/singleonly/gen.js: text of the RobZ breed mp/rus/smg2 [I], icon smg -> stormtrooper5.
+; Base kit was: weapon bazooka, ppsh. Kit kept from the clone: smg_ppsh. [T]
+; ==============================================================================================================
+(include "/set/breed/breed_macros.inc")
+{breed
+	("breed_look" skin(rus-smg) portrait(rus_soldier2) icon(stormtrooper5) priority(1) nation(rus))
+	("breed_armor_vest" vest(sovet_ammo1) head(helmet1_rus))
+	{perks
+		("soldier_smg_2" rocket(1) body(line) sight(soldier))
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("smg_ppsh")
+		{item "bandage" 5}
+		("give_1_or_2" item(grenade f1))
+		("give_chance" item(grenade molotov_coctail) chance(25))
+		("give_chance" item(grenade rpg40) chance(25))
+		;{item "grenade smoke" 1}
+		{in_hands 0}
+	}
+}

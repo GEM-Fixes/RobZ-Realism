@@ -55,15 +55,18 @@
 
 	{extender "inventory"
 		{box
-			{item "ammo bullet20 zenite" 1350}
-			{item "ammo mgun" 700}
+			{item "ammo bullet20 ger zenite ap" 80}	; 2026-12-05 owner: "If there is a direct swap do it", load of sdkfz222.def [I] - was ammo bullet20 zenite 1350, no gun took it
+			{item "ammo bullet20 ger zenite apcr" 40}
+			{item "ammo bullet20 ger zenite fg" 80}
+			{item "ammo mg_mauser belt" 400}	; 2026-12-05 owner: "If there is a direct swap do it", load of sdkfz222.def [I] - was ammo mgun 700, mg34 takes mg_mauser
+			{item "ammo mg_mauser belt ap" 300}
 		}
 	}
 	{Weaponry
 		("restore_ik_time")
 		{place "gun"
 			{RestoreIKAfterAim}
-			{weapon "20mm_kwk30" filling "ammo bullet20 zenite" 10}
+			{weapon "20mm_kwk30" filling "ammo bullet20 ger zenite" 10}	; 2026-12-05 owner: "If there is a direct swap do it", load of sdkfz222.def [I] - was filling ammo bullet20 zenite
 			{charger "gunner"}
 			("abm_zenite")
 		}

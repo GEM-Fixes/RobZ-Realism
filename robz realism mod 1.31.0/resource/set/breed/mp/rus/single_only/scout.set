@@ -1,0 +1,26 @@
+; ==============================================================================================================
+; mp/rus/single_only/scout.set - SINGLE-PLAYER ONLY breed (no buy card, no multiplayer unit set, no bot list)
+; 2026-12-05 owner: "bring the missing breeds and vehicles into their own folders for single only and update
+;   them all to the robz standards. If there is a direct swap do it"
+; Stands in for the base game breed mp/rus/scout (sniper pistol (scout)) that the mod missions use.
+; Built by build/singleonly/gen.js: text of the RobZ breed mp/rus/sniper [I], icon sniper -> scout.
+; Base kit was: nagan_pb, ppsh. Kit kept from the clone: mosin_s. [T]
+; ==============================================================================================================
+(include "/set/breed/breed_macros.inc")
+{breed
+	("breed_look" skin(rus-smguner) portrait(rus_soldier4) icon(scout) priority(5) nation(rus))
+	("breed_armor" head(fieldcap1_rus))
+	{perks
+		("soldier_rifle_5" rocket(1) body(line) sight(sniper))
+		("perks_sniper")
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("kit_rifle" gun(mosin_s) ammo(mosin_clip) rounds(120))
+		{item "bandage" 5}
+		;{item "grenade smoke_paradrop_ammo" 1}
+		{item "plant" 3}
+		{item "knife_rus"}
+		{in_hands 0}
+	}
+}

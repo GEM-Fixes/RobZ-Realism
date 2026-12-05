@@ -1,0 +1,26 @@
+; ==============================================================================================================
+; mp/ger/single_only/medic.set - SINGLE-PLAYER ONLY breed (no buy card, no multiplayer unit set, no bot list)
+; 2026-12-05 owner: "bring the missing breeds and vehicles into their own folders for single only and update
+;   them all to the robz standards. If there is a direct swap do it"
+; Stands in for the base game breed mp/ger/medic (spec:medics bolt (medics)) that the mod missions use.
+; Built by build/singleonly/gen.js: text of the RobZ breed mp/ger/bazooker2 [I], icon smg -> medics.
+; Base kit was: mauzer. Kit kept from the clone: rifle_mauzer. [T]
+; ==============================================================================================================
+(include "/set/breed/breed_macros.inc")
+{breed
+	("breed_look" skin(ger-smock2-rfl) portrait(ger_soldier2) icon(medics) priority(1) nation(ger))
+	("breed_armor" head(helmet_heer_camo))
+	{perks
+		("soldier_rifle_5" rocket(1) body(line) sight(soldier))
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("rifle_mauzer")
+		{item "bandage" 5}
+		("give" item(grenade m24) count(2))
+		("give" item(grenade hohlladung) count(1))
+		("give" item(grenade smoke) count(1))
+		{item "ammo panzershreck" 3}
+		{in_hands 0}
+	}
+}

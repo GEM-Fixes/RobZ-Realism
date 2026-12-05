@@ -1,0 +1,25 @@
+; ==============================================================================================================
+; mp/rus/single_only/elite5.set - SINGLE-PLAYER ONLY breed (no buy card, no multiplayer unit set, no bot list)
+; 2026-12-05 owner: "bring the missing breeds and vehicles into their own folders for single only and update
+;   them all to the robz standards. If there is a direct swap do it"
+; Stands in for the base game breed mp/rus/elite5 (elite bolt+AT (elite5)) that the mod missions use.
+; Built by build/singleonly/gen.js: text of the RobZ breed mp/rus/rus_partisan_at [I], icon home_guard -> elite5.
+; Base kit was: mosin, ptrd. Kit kept from the clone: mauzer, panzerfaust_30 weapon. [T]
+; ==============================================================================================================
+(include "/set/breed/breed_macros.inc")
+{breed
+	("breed_look" skin(rus-partisan2) portrait(rus_soldier1) icon(elite5) priority(0) nation(rus))
+	("breed_armor" head(cap_rus_partisan2))
+	{perks
+		("soldier_rifle_1" rocket(1) body(line) sight(soldier))
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("kit_rifle" gun(mauzer) ammo(mauser_clip) rounds(30))
+		{item "bandage" 5}
+		{item "panzerfaust_30 weapon" filled}
+		("give_chance" item(grenade molotov_coctail) chance(25))
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

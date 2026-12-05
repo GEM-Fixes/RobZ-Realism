@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzp. Single-player missions: single-only breeds and the sdkfz232 load (2026-12-05)
 0zzzzzo. Fixed guns: wear class by real weight; Artillery tab rocket and mortar cards CP x 1.25 (2026-12-05)
 0zzzzzn. Guns: permanent loss only after a much larger hit (2026-12-05)
 0zzzzzm. Rockets counted in their filler groups (2026-12-05)
@@ -154,6 +155,25 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzp. Single-player missions: single-only breeds and the sdkfz232 load
+
+Job singleonly, 2026-12-05. Not run in the game [T]. Records: E:/arsenal-tmp/wave23/singleonly.records.md.
+
+- 23 single-only breeds (set/breed/mp/<army>/single_only/): every figure (health, perks, veterancy table, kit and
+  rounds) is the clone breed's own [I]; only the icon differs. Clone per breed: notes/robz-singleplayer-missions.md
+  part 12 and build/singleonly/roles.md. Not in any multiplayer roster.
+- sdkfz232.def load (single-player only, no multiplayer set):
+
+| item                          | was  | now | source                    |
+|-------------------------------|------|-----|---------------------------|
+| ammo bullet20 zenite (no gun) | 1350 | -   | -                         |
+| ammo bullet20 ger zenite ap   | -    | 80  | sdkfz222.def load [I]     |
+| ammo bullet20 ger zenite apcr | -    | 40  | sdkfz222.def load [I]     |
+| ammo bullet20 ger zenite fg   | -    | 80  | sdkfz222.def load [I]     |
+| ammo mgun (no gun)            | 700  | -   | -                         |
+| ammo mg_mauser belt           | -    | 400 | sdkfz222.def load [I]     |
+| ammo mg_mauser belt ap        | -    | 300 | sdkfz222.def load [I]     |
 
 ## 0zzzzzo. Fixed guns: wear class by real weight; Artillery tab rocket and mortar cards CP x 1.25
 

@@ -11,6 +11,19 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Single-player missions: base-game soldiers moved to RobZ breeds; single-only breeds (2026-12-05, not run in game)
+
+Owner 2026-12-05: "bring the missing breeds and vehicles into their own folders for 'single only' and update them
+all to the robz standards. If there is a direct swap do it". Scripts build/singleonly/, rules
+notes/robz-single-only-guidelines.md, details notes/robz-singleplayer-missions.md part 12.
+- 7646 mission soldiers on 87 base-game breeds now stand on RobZ breeds: 64 direct swaps by army, role and year,
+  23 new single-only breeds (set/breed/mp/<army>/single_only/, clones of RobZ breeds with the base role icon; no
+  buy card, no multiplayer set, no bot list). Mission texture variants that do not fit: 6026 -> 141.
+- 35 ammunition lines fixed against the unit guns (A6M, Bf 109 G, P-51, Flak 38, Sd.Kfz. 232, Humber, M4A3 MG,
+  PG-1, tutorial vehicles); sdkfz232.def got a load its guns take (single-player unit only).
+- The mod ships a fixed copy of the tutorial units file; reinf_arty_hint text added to 5 missions.
+- Left: base-game planes, guns, mortars, boats and trains of the missions (list in part 12).
+
 ## Nebelwerfer 28/32 cm: crash and wear class by its real weight
 
 2026-12-05. `nebelwerfer42.def`: class g1 -> g2. The class had been set from the 21 cm weight (550 kg); the unit

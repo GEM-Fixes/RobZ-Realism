@@ -1,0 +1,27 @@
+; ==============================================================================================================
+; mp/ger/single_only/sniper2.set - SINGLE-PLAYER ONLY breed (no buy card, no multiplayer unit set, no bot list)
+; 2026-12-05 owner: "bring the missing breeds and vehicles into their own folders for single only and update
+;   them all to the robz standards. If there is a direct swap do it"
+; Stands in for the base game breed mp/ger/sniper2 (sniper semi (sniper2)) that the mod missions use.
+; Built by build/singleonly/gen.js: text of the RobZ breed mp/ger/sturmovik2 [I], icon stormtrooper2 -> sniper2.
+; Base kit was: g41. Kit kept from the clone: g43. [T]
+; ==============================================================================================================
+(include "/set/breed/breed_macros.inc")
+{breed
+	("breed_look" skin(ger-smock2-g43) portrait(ger_soldier3) icon(sniper2) priority(3) nation(ger))
+	("breed_armor" head(helmet_heer_camo))
+	{perks
+		("soldier_rifle_5" rocket(1) body(line) sight(soldier))
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("kit_loaded" gun(g43) ammo(ammo g43_mag) loaded(10) spare(20))
+		{item "ammo mauser_clip" 60}
+		{item "ammo mg_mauser drum" 50}
+		{item "bandage" 5}
+		("give" item(grenade m24) count(2))
+		("give_chance" item(grenade m24x5) chance(25))
+		{item "sandbag_kit"}
+		{in_hands 0}
+	}
+}

@@ -1,0 +1,25 @@
+; ==============================================================================================================
+; mp/rus/single_only/medic.set - SINGLE-PLAYER ONLY breed (no buy card, no multiplayer unit set, no bot list)
+; 2026-12-05 owner: "bring the missing breeds and vehicles into their own folders for single only and update
+;   them all to the robz standards. If there is a direct swap do it"
+; Stands in for the base game breed mp/rus/medic (spec:medics bolt (medics)) that the mod missions use.
+; Built by build/singleonly/gen.js: text of the RobZ breed mp/rus/elite [I], icon elite -> medics.
+; Base kit was: mosin. Kit kept from the clone: rifle_mosin. [T]
+; ==============================================================================================================
+(include "/set/breed/breed_macros.inc")
+{breed
+	("breed_look" skin(rus-mar2-rfl) portrait(rus_elite1) icon(medics) priority(3) nation(rus))
+	("breed_armor_vest" vest(mochila_urss) head(cap2_rus))
+	{perks
+		("soldier_rifle_4" rocket(1) body(line) sight(soldier))
+	}
+	("breed_vet" table(standard) start(1))
+	{inventory
+		("rifle_mosin")
+		{item "ammo dp27_mag" 47}
+		{item "bandage" 5}
+		("give" item(grenade f1) count(2))
+		("give" item(grenade rg42x3) count(1))
+		{in_hands 0}
+	}
+}
