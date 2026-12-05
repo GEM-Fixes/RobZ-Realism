@@ -14,6 +14,9 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzn. Guns: permanent loss only after a much larger hit (2026-12-05)
+0zzzzzm. Rockets counted in their filler groups (2026-12-05)
+0zzzzzl. Rocket launchers: thin tubes, easy to break, loaded rockets cook off (2026-12-05)
 0zzzzzk. Single-player missions: vehicle ammunition follows the unit def load (2026-12-05)
 0zzzzzj. Karl-Geraet: hard to kill, easy to disable (2026-12-05)
 0zzzzzi. Self-propelled artillery MP and CP x 1.25; US 81 mm heavy HE resupply +25 %; WP back to special (2026-12-05)
@@ -150,6 +153,70 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzn. Guns: permanent loss only after a much larger hit
+
+Owner 2026-12-05: "Guns hit directly by comparably very large blasts or AP shells should create a tag that can
+cause a chance for the gun to be destroyed permanetly".
+Not run in the game [T]. Full notes: notes/robz-gun-permanent-loss.md. Files:
+set/interaction_entity/robz_gun_bighit.inc, robz_gun_bighit_hits.inc (new), entity.set,
+tank/general_scripts_defines.inc, tank.inc, cannon.inc.
+
+| point                         | old                                  | new                                          |
+|-------------------------------|--------------------------------------|----------------------------------------------|
+| tank barrel pierce            | destroy roll row x 0.2 every pierce  | only with robz_gun_bighit, same roll         |
+| tank mantlet pierce           | destroy roll row x 0.1 every pierce  | only with robz_gun_bighit, same roll         |
+| towed barrel pierce           | destroy roll row x 0.5 every pierce  | only with robz_gun_bighit, same roll         |
+| big direct hit, no pierce     | nothing                              | barrel 0.2, mantlet 0.1, towed 0.15 [E]      |
+| tag robz_gun_bighit           | none                                 | round class 2 or more above the gun class    |
+| break chances                 | stock                                | unchanged                                    |
+
+Classes: round R from the stuff words (0 bullets and 20 mm, 1 20-47 mm, 2 50-57, 3 75-77 AP and 75-94 HE,
+4 85-105, 5 114-128 and big HEAT, 6 149 mm and up); gun S at spawn (0 MG mounts and mortars, 1 light tanks,
+armoured cars, g1 guns, 3 medium tanks and g2 / fixed guns, 4 heavy tanks and g3 guns, 5 g4 guns).
+
+## 0zzzzzm. Rockets counted in their filler groups
+
+Owner 2026-12-05: "rockets should be counted in their correct filler groups".
+Not run in the game [T]. Notes: notes/robz-rocket-launchers.md section 4.
+Only group tags changed; blast values, blast scaling and the slope table unchanged.
+
+| rocket (file)                        | filler kg      | old group      | new group      |
+|--------------------------------------|----------------|----------------|----------------|
+| M-13 132 mm (katusha.ammo)           | 4.9            | shell_verybig  | shell_maximum  |
+| M8 4.5 in (calliope.ammo)            | 2.31           | shell_verybig  | shell_big      |
+| Land Mattress 3 in (lm_ammo.ammo)    | 3.18           | none           | shell_verybig  |
+| RP-3 60 lb (tulip.ammo)              | 5.45-6.35      | shell_verybig  | shell_maximum  |
+| 15 cm Wgr 41 (nebel41.fg.ammo)       | 2.5            | shell_maximum  | shell_big      |
+| 15 cm Wgr 41 (panzerwerfer42.ammo)   | 2.5            | shell_maximum  | shell_big      |
+| Karl big hit (robz_karl.inc)         | -              | word bomb      | shell_maximum  |
+
+Direct-hit wear figure by group (safety_rungs.inc): M-13 and RP-3 3.6 -> 5.9 kg class, M8 and Wgr 41 -> 1.73,
+Land Mattress none -> 3.6.
+
+## 0zzzzzl. Rocket launchers: thin tubes, easy to break, loaded rockets cook off
+
+Owner 2026-12-05: "Rocket tube thicknesses should be adjusted and be easy to break. If hit by high energy very
+close its ammo should cook off if loaded".
+Not run in the game [T]. Notes: notes/robz-rocket-launchers.md. Files:
+set/interaction_entity/robz_rocket_launchers.inc (new), entity.set, tank.inc (Calliope rack), 19 launcher defs.
+
+| point                     | old                                | new                                            |
+|---------------------------|------------------------------------|------------------------------------------------|
+| hit on a tube             | stock rows (often nothing)         | launcher broken, repairable                    |
+| loaded, heavy hit         | nothing (towed: body E 4 only)     | cook-off: one event per rocket (cap 24), own   |
+|                           |                                    | blast row, then the launcher destroyed         |
+| heavy hit line            | -                                  | direct hit round class 2+ or blast E 4 on tube |
+| empty launcher            | -                                  | breaks only (counted empty from the first shot |
+|                           |                                    | to reload time + 5 s)                          |
+| Calliope rack armour break| torn off for good                  | broken, repairable; torn off after a cook-off  |
+| Calliope tubes            | 26                                 | 2 [E]                                          |
+| Nebelwerfer 41 / 42       | 6                                  | 3 [E]                                          |
+| Maultier box              | 8                                  | 3 [E]                                          |
+| Wurfrahmen frames         | 15                                 | 5 [E]                                          |
+| Schweres Wurfgeraet 41    | class 7                            | 5 [E]                                          |
+| Land Mattress             | 6                                  | 2 [E]                                          |
+| 44M Buzoganyveto          | class 7                            | 2 [E]                                          |
 
 ## 0zzzzzk. Single-player missions: vehicle ammunition follows the unit def load
 

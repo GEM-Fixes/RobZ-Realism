@@ -1,8 +1,12 @@
 (include "/properties/robz/volumes.inc")
 {game_entity
 	(include "/properties/selection/robz_selbox_vehicle_xy.inc" tex("robz_selbox_l1w1.ebm") sx(0.1444) sy(0.1802) ox(-5.4) oy(-3.6))	; 2026-12-04 selbox (owner: "bren tripod is off center but otherwise looks good"): hull 1.36 x 0.94 m [I] from the model, box 2.27 x 1.82 m, class l1w1, centre -0.27 m fore, centre -0.18 m along model Y; was the class line of /properties/cannon_mgun.ext: (include "/properties/selection/robz_selbox_vehicle.inc" tex("robz_selbox_l2w2.ebm") sx(0.2278) sy(0.2452))
+	{armor {setting "gun" {thickness 2}}}	; 2026-12-05 owner: "Rocket tube thicknesses should be adjusted and be easy to break. If hit by high energy very close its ammo should cook off if loaded" (job gunrocket): launch rails and tubes, thin sheet steel about 2 mm [E] (no measured figure), easy to break; placed before the include so it is the first gun area read (the first matching area wins); was the class gun area 7 of cannon_mgun.ext
 	(include "/properties/cannon_mgun.ext")
 	{props "wheeled" "cannon" "vision_cannon_minimum" "cannon_small"}
+	{props "robz_rl"}	; 2026-12-05 owner: "Rocket tube thicknesses should be adjusted and be easy to break. If hit by high energy very close its ammo should cook off if loaded" (job gunrocket): launcher block of robz_rocket_launchers.inc (break on any tube hit, loaded cook-off). Was: none
+	{tag "robz_rl_on robz_rlt_20 robz_rln_2 robz_rlck robz_cki_s_buzoganyveto215"}	; 2026-12-05 owner: "Rocket tube thicknesses should be adjusted and be easy to break. If hit by high energy very close its ammo should cook off if loaded" (job gunrocket): reload 20 s (buzoganyveto.weapon), 2 rockets, cook-off armed with the item row robz_cki_s_buzoganyveto215. Was: none
+	{component "gun" {RepairTime 20}}	; 2026-12-05 owner: "Rocket tube thicknesses should be adjusted and be easy to break. If hit by high energy very close its ammo should cook off if loaded" (job gunrocket): launcher component, so a hit breaks it and the crew repairs it; RepairTime 20 [E] as cannon.ext. Was: none
 	{props "robz_gun_g0"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g0 (under 150 kg): 44M Buzoganyveto rocket launcher, 50 kg [E], rules in robz_crash.inc
 	{collider "cannon_small"}
 

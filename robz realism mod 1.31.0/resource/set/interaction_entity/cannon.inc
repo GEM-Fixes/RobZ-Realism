@@ -94,7 +94,10 @@
 			else volume "wheelleft"	;do nothing
 			else volume "wheelright"	;do nothing
 			else volume "gun"
-			{if rand (* %pierce_turret__gun_brake 0.5)
+			; 2026-12-05 owner: "Guns hit directly by comparably very large blasts or AP shells should create a tag that can cause a chance for the gun to be destroyed permanetly" (job gunrocket): the destroy roll now needs the unit tag robz_gun_bighit (robz_gun_bighit.inc, same chance);
+			;   was: the destroy roll of the row value x 0.5 on every pierce of the towed barrel, tagged or not
+			("robz_rgb_pre_towed" p(%pierce_turret__gun_brake))
+			{if tagged "rgb_d"
 				{components "gun" destroy}
 				else
 				{components "gun" break}

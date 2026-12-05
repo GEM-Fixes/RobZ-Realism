@@ -1,0 +1,153 @@
+# RobZ Realism: rocket launchers and rocket filler groups (job gunrocket, parts 2 and 3)
+
+Written 2026-12-05. Loose tree `robz realism mod 1.31.0` only. Nothing here has run in the game: every result is
+[T]. Tags: [G] Gates of Hell file, [M] mod or measured file, [H] historical source, [W] web reference,
+[E] estimate, [I] inferred, [V] read in a file or the engine source, [T] needs a game run.
+Open items N-241 (part 2) and N-242 (part 3); BALANCE.md 0zzzzzl and 0zzzzzm.
+
+Owner 2026-12-05, word for word:
+
+    part 2: "Rocket tube thicknesses should be adjusted and be easy to break. If hit by high energy very close its
+            ammo should cook off if loaded"
+    part 3: "rockets should be counted in their correct filler groups"
+
+## 1. Part 2: what the scripts can read
+
+| need                    | what the engine gives                                | used                              |
+|-------------------------|------------------------------------------------------|-----------------------------------|
+| loaded or not           | none: no ammo count condition; explosive_amount sums | tags: spawn = loaded; first shot  |
+|                         | inventory items only, rockets in a weapon are not    | sets rl_fired (empty); the reload |
+|                         | counted (eIA_GameEntity.cpp GetExplosiveAmount) [V]  | clock clears it (below)           |
+| high energy, very close | blast min_energy on a tube volume; direct bullet_hit | blast E 4 on a tube, or a direct  |
+|                         | with the stuff words of the round [V]                | hit of round class 2 and up       |
+| rockets aboard          | def tags only                                        | robz_rln_<n> per def (cap 24)     |
+
+Reload clock: rl_fired is taken off robz_rlt_<s> + 5 s after the last shot (s = rechargeTime of the weapon), only
+if any explosive is still aboard (explosive_amount 0, strict greater [V eIA_If.cpp:1154]). Limits [I]: a partial
+salvo counts as empty; the error window is the salvo length; a reload from a supply truck after the clock ran out
+empty is missed until the next shot; for the Calliope the reserve test counts the tank shells.
+
+## 2. Part 2: rules (all in robz_rocket_launchers.inc, one labelled header) [E]
+
+| what                | value                                   | note                                           |
+|---------------------|-----------------------------------------|------------------------------------------------|
+| break               | any bullet_hit on a tube volume, or a   | component "gun" (Calliope "guns") broken,      |
+|                     | blast over 0.0002 on it                 | weapons off; repair turns them back on         |
+| cook-off, direct    | round class 2 and up (50 mm class and   | class ladder of robz_gun_bighit.inc            |
+|                     | up, HEAT cumulative_small and up)       |                                                |
+| cook-off, blast     | min_energy 4 on a tube volume           | the line the nebelwerfer block already uses    |
+| chance              | 1.0 when loaded and armed               |                                                |
+| events              | one per loaded rocket, at most 24,      | each event: 0.5 motor flare (fire), else 0.6   |
+|                     | 0.3 s apart (+-0.15)                    | own warhead blast row (robz_ck_blast_s, no new |
+|                     |                                         | figure), else burn: kind r odds of cook-off    |
+| after the cook-off  | launcher component destroyed at 7.5 s   | Calliope: the old tear_guns (rack torn off)    |
+| Calliope armour     | break_armor of the rack now breaks it   | was tear_guns (rack torn off for good)         |
+
+No explosion from contact. Nothing here throws a turret or starts a fuel fire. A carrier vehicle follows its own
+rules (Calliope tank, Katusha truck); the launcher is only its rack.
+
+## 3. Part 2: launchers, tube walls and tags
+
+| def                     | tube wall old -> new       | source                                    | rlt | rln | armed |
+|-------------------------|----------------------------|-------------------------------------------|-----|-----|-------|
+| m4a3c (Calliope)        | 26 -> 2                    | [E] 110.4 note: plastic, light alloy or   | 400 | 24  | yes   |
+|                         |                            | thin steel tube; the 26 was the 75 mm     |     |     |       |
+|                         |                            | barrel wall taken by mistake              |     |     |       |
+| nebelwerfer41, _2       | 6 -> 3                     | [E] thin rolled steel tubes; 6 was the    | 180 | 6   | item  |
+|                         |                            | GoH figure taken raw                      |     |     |       |
+| nebelwerfer42           | 6 -> 3                     | [E] as above                              | 250 | 6   | item  |
+| sdkfz4 (Maultier)       | 8 -> 3                     | [E] ten thin sheet steel tubes            | 240 | 10  | yes   |
+| np_sdkfz251_1w btr, car | 15 -> 5 (gun01..gun32)     | [E] rocket in its packing crate on the    | 250 | 6   | yes   |
+|                         |                            | frame, wood or light steel                |     |     |       |
+| sdkfz251_1_stuka        | 15 -> 5 (gun1..gun6)       | [E] as above                              | 210 | 6   | yes   |
+| swg41                   | class area 7 -> own area 5 | [E] crates on the frame; placed before    | 250 | 6   | item  |
+|                         |                            | armor_light (first area wins)             |     |     |       |
+| land_mattress           | 6 -> 2                     | [E] thin sheet steel tubes; 6 was GoH raw | 330 | 24  | no    |
+| 44m_buzoganyveto        | class area 7 -> own area 2 | [E] rails and tubes                       | 20  | 2   | item  |
+| bm13, bm8-48, np_bm31   | kept 2                     | [G] rails, already thin                   | 300 | 16  | yes   |
+|                         |                            |                                           | 290 | 24  | yes   |
+|                         |                            |                                           | 300 | 12  | yes   |
+| bm_8_24                 | kept 2.5                   | [G]                                       | 190 | 24  | yes   |
+| zgkw303f                | kept 5                     | [M] measured                              | 300 | 24  | yes   |
+| type4_200mm, _elite     | kept 5                     | [G]                                       | 75  | 1   | no    |
+|                         |                            |                                           | 45  | 1   | no    |
+
+armed: yes = the def already had its robz_cki_s_ item tag; item = robz_cki_s_ tag added with the launcher tags;
+no = no item blast row exists for its rocket (lm_ammo, 20cm_rocket): tag robz_rl_nock, it only breaks.
+bm13 and np_bm31: the rail volume was {able {bullet 0}} (could not be hit); now it can. bm13, np_bm31 and
+44m_buzoganyveto got a launcher component {component "gun" {RepairTime 20}} [E] (they had none).
+Not covered (no own tube volume): toldi1_rocket, m4a4_tulip, m4a4_firefly_tulip, staghound_e1. Out of scope:
+Sturmtiger, Ha-To (guns, not launchers).
+
+## 4. Part 3: rockets in their filler groups
+
+What the group tag drives [V]: it is not a blast figure. It drives the direct-hit wear figure of the safety rungs
+(safety_rungs.inc class filler masses: shell_maximum 5.9 kg, shell_verybig 3.6, shell_big 1.73, size_small 0.76,
+size_minimum 0.11), the tank bullet_hit rows of tank.inc (verybig and maximum rows), the shield cut for shell_big,
+the spall class, the stand tear of robz_tear.inc, the pierce safety, the hit sounds, the Karl big hit, the part 1
+round class and the part 2 cook-off line. Blast rows, blast sizes and the slope table are unchanged.
+
+Lines, the midpoints between the class masses (same as the shells): size_small below 1.25 kg, shell_big 1.25 to
+2.67, shell_verybig 2.67 to 4.75, shell_maximum over 4.75.
+
+| rocket file                 | rocket                   | filler kg         | group before    | group now      |
+|-----------------------------|--------------------------|-------------------|-----------------|----------------|
+| katusha.ammo                | M-13 132 mm              | 4.9 [G][M]        | shell_verybig   | shell_maximum  |
+| calliope.ammo               | M8 4.5 in                | 2.31 [G][M]       | shell_verybig   | shell_big      |
+| lm_ammo.ammo                | Land Mattress 3 in       | 3.18 [M][W]       | none            | shell_verybig  |
+| tulip.ammo                  | RP-3 60 lb head          | 5.45 [M]-6.35 [W] | shell_verybig   | shell_maximum  |
+| nebel41.fg.ammo             | 15 cm Wgr 41             | 2.5 [G][M]        | shell_maximum   | shell_big      |
+| panzerwerfer42.ammo         | 15 cm Wgr 41 (orphan)    | 2.5 [G][M]        | shell_maximum   | shell_big      |
+| bm8.ammo                    | M-8 82 mm                | 0.64              | size_small      | kept           |
+| 8cm_wurfgranate.fg.ammo     | 8 cm Wurfgranate         | 0.6               | size_small      | kept           |
+| nebel42.ammo                | 21 cm Wgr 42             | 10.17             | shell_maximum   | kept           |
+| nebel.fg.ammo               | 28/32 cm Wurfkoerper     | 50                | shell_maximum   | kept           |
+| m31.ammo                    | M-31 300 mm              | 28.9              | shell_maximum   | kept           |
+| 20cm_rocket.ammo            | Type 4 20 cm             | 16.2-16.5         | shell_maximum   | kept           |
+| 30cm_rocket.ammo            | 30 cm                    | over 4.75         | shell_maximum   | kept           |
+| sturmtiger.ammo             | 38 cm                    | 125               | shell_maximum   | kept           |
+| goliath.ammo                | charge                   | over 4.75         | shell_maximum   | kept           |
+| buzoganyveto215             | 21.5 cm HEAT             | HEAT              | heat_big        | kept           |
+| nebel.incendiary, *.sm      | incendiary, smoke        | no HE             | none            | kept           |
+
+Aircraft RP-3 is a script blastwave with no stuff (explosive.inc rp3_rocket_dropping): no group to set.
+Finding: nebelwerfer42 (21 cm) fires "ammo nebel" (the 28 cm round), not nebel42. Not changed; question in N-242.
+
+Effects followed:
+- Karl (robz_karl.inc): the big hit keyed on the word "bomb" (set on M-13, Wgr 41 of panzerwerfer42, 20 and 30 cm,
+  Sturmtiger, Goliath, whatever the filler). Now the filler group: direct hit shell_maximum only (the bomb line
+  is a comment); the blast line (E over 10) keys on shell_maximum. The M-13 stays a Karl big hit (4.9 kg); the
+  15 cm Wgr 41 is no longer one. Line 193 (size_he catch-all on "bomb") is harmless and kept.
+- Wear pools: direct-hit wear figure of the M-13 and RP-3 3.6 -> 5.9 kg class, M8 3.6 -> 1.73, Wgr 41 5.9 -> 1.73,
+  Land Mattress none -> 3.6. Blast wear by energy is unchanged.
+- Part 1 round class: M-13 and RP-3 class 6, Land Mattress 5, M8 and Wgr 41 class 4.
+- Part 2 cook-off line: all rockets above are class 2 or more, so any rocket direct hit on a loaded launcher cooks
+  it off; M-8 and 8 cm (size_small, class 3) too.
+
+## 5. Alerts
+
+| alert                    | where                                      | means                                      |
+|--------------------------|--------------------------------------------|--------------------------------------------|
+| robz_rl_no_component     | robz_rl_break_gun / _guns, final else      | a tube was hit but the def has no launcher |
+|                          |                                            | component: it cannot break                 |
+| robz_rl_clock_missing    | robz_rl_fired, final else                  | a launcher fired without a robz_rlt_ row:  |
+|                          |                                            | it stays counted empty                     |
+| robz_rl_count_missing    | robz_rl_count, final else                  | cook-off without a robz_rln_ row: no event |
+| robz_rl_cook_unarmed     | robz_rl_cook_try, final else               | a loaded launcher took a cook-off hit with |
+|                          |                                            | neither robz_rlck nor robz_rl_nock         |
+
+The cook-off events also reach robz_ck_item_row_missing of robz_cookoff_gen.inc if an item tag has no row.
+
+## 6. Game checks [T]
+
+1. Katusha (bm13), loaded: fire one rifle bullet at the rails: launcher broken, repair turns it back on.
+2. Katusha, loaded: 50 mm or larger direct hit on the rails, or a 105 mm HE burst next to them: 16 events over
+   about 5 s (flare, blast or burn), launcher destroyed at 7.5 s; the truck follows its own rules.
+3. Katusha after a full salvo (empty): the same hit only breaks it. About 305 s later it counts as loaded again.
+4. Nebelwerfer 41 towed, loaded, 75 mm HE direct hit on the tubes: 6 events; the old body cook-off line still
+   works on the carriage.
+5. Calliope: hit the rack with an HMG: rack broken (repairable), not torn off. Cook-off: rack torn off after the
+   events; the tank itself keeps its normal fire and ammunition rules.
+6. Land Mattress or Type 4: heavy hit only breaks the launcher, no alert.
+7. game.log: no robz_rl_clock_missing, robz_rl_count_missing, robz_rl_no_component.
+8. Part 3: M-13 on a Karl: big hit (wreck); 15 cm Wgr 41 on a Karl: no big hit, wear only.

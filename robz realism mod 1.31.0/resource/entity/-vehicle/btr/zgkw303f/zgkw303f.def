@@ -4,6 +4,8 @@
 	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l3w2.ebm") sx(0.2341) sy(0.4254) ox(-12.6))	; 2026-12-04 selbox (owner: "GoH has a selection box that scales to the actual size of the unit, can we bring that over and implement it?" and "do 1-5 and implement it."): hull 4.22 x 1.99 m [I] from the model, box 5.36 x 2.95 m, class l3w2, centre -0.63 m fore; was (include "/properties/selection/vehicle.inc" scale(1.1))
 	{Extension "zgkw303f.mdl"}
 	{props "vehicle" "car" "truck" "wheeled" "vision_vehicle_high"}
+	{props "robz_rl"}	; 2026-12-05 owner: "Rocket tube thicknesses should be adjusted and be easy to break. If hit by high energy very close its ammo should cook off if loaded" (job gunrocket): launcher block of robz_rocket_launchers.inc (break on any tube hit, loaded cook-off). Was: none
+	{tag "robz_rl_on robz_rlt_300 robz_rln_24 robz_rlck"}	; 2026-12-05 owner: "Rocket tube thicknesses should be adjusted and be easy to break. If hit by high energy very close its ammo should cook off if loaded" (job gunrocket): reload 300 s (8cm_wurfgranate_48.weapon, heavy_artillery), 48 rockets (events capped at 24), cook-off armed (robz_cki_s_8cm_wurfgranate_fg). Was: none
 	{targetSelector "cannon_rocket"}
 	{boarder
 		{anm "driver"

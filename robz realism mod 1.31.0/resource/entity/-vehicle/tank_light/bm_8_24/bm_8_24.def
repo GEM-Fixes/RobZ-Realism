@@ -5,6 +5,8 @@
 
 	{collider "tank.light"}
 	{props "light" "turret_rotator"}
+	{props "robz_rl"}	; 2026-12-05 owner: "Rocket tube thicknesses should be adjusted and be easy to break. If hit by high energy very close its ammo should cook off if loaded" (job gunrocket): launcher block of robz_rocket_launchers.inc (break on any tube hit, loaded cook-off). Was: none
+	{tag "robz_rl_on robz_rlt_190 robz_rln_24 robz_rlck"}	; 2026-12-05 owner: "Rocket tube thicknesses should be adjusted and be easy to break. If hit by high energy very close its ammo should cook off if loaded" (job gunrocket): reload 190 s (bm8.weapon), 24 M-8, cook-off armed (robz_cki_s_bm8). Was: none
 	{patherId "tank.light"}
 
 	{extender "enumerator"}

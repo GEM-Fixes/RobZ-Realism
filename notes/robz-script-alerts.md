@@ -945,3 +945,29 @@ once, normal). A big hit on a wreck does nothing (tag robz_karl_wreck). The rung
 tags. 2026-12-05: robz_karl_hulk_crew_left removed with the hulk, owner:
 "it should still run the death script like everything so kills are attributed":
 the Karl now dies by the stock mp_destroy.
+
+## Gun big hit and rocket launchers, gunrocket (main mod, robz_gun_bighit.inc, robz_rocket_launchers.inc, 2026-12-05)
+
+Owner 2026-12-05: "Guns hit directly by comparably very large blasts or AP shells should create a tag that can
+cause a chance for the gun to be destroyed permanetly"
+and "Rocket tube thicknesses should be adjusted and be easy to break. If hit by high energy very
+close its ammo should cook off if loaded"
+(open items N-240, N-241; notes/robz-gun-permanent-loss.md,
+notes/robz-rocket-launchers.md). Nothing has run in the game [T]. Each alert branch holds only the con line.
+
+| alert                    | where                                     | means                                       |
+|--------------------------|-------------------------------------------|---------------------------------------------|
+| robz_rgb_no_class        | robz_gun_bighit.inc robz_rgb_size, final  | a gun was hit, the unit has no rgs_ class   |
+|                          | else                                      | tag: no big-hit test, it only breaks        |
+| robz_rgb_pend_stuck      | robz_gun_bighit.inc robz_rgb_mark (one    | an old one-tick mark was still set; dropped |
+|                          | test per big direct hit)                  |                                             |
+| robz_rl_no_component     | robz_rocket_launchers.inc robz_rl_break_  | a tube was hit, the def has no launcher     |
+|                          | gun / _guns, final else                   | component: it cannot break                  |
+| robz_rl_clock_missing    | robz_rl_fired, final else                 | fired without a robz_rlt_ row: stays empty  |
+| robz_rl_count_missing    | robz_rl_count, final else                 | cook-off without a robz_rln_ row: no events |
+| robz_rl_cook_unarmed     | robz_rl_cook_try, final else              | loaded launcher, cook-off hit, neither      |
+|                          |                                           | robz_rlck nor robz_rl_nock: only breaks     |
+
+Checked and not alerted: a hit on a broken or destroyed launcher does nothing more (normal); Land Mattress and
+Type 4 (robz_rl_nock) only break, silent. The cook-off events reach robz_ck_item_row_missing if an item tag lacks
+its row.

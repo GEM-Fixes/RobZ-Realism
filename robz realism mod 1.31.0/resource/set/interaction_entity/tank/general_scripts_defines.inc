@@ -247,7 +247,10 @@
     ;   e.g. ("gun_hit" rand(%pierce_gun_main))
     (define "gun_hit"
 		{if volume "gun"
-			{if rand (* %rand 0.2)
+			; 2026-12-05 owner: "Guns hit directly by comparably very large blasts or AP shells should create a tag that can cause a chance for the gun to be destroyed permanetly" (job gunrocket): the destroy roll now needs the unit tag robz_gun_bighit (robz_gun_bighit.inc, same chance);
+			;   was: the destroy roll of the row value x 0.2 on every pierce of the barrel, tagged or not
+			("robz_rgb_pre_barrel" p(%rand))
+			{if tagged "rgb_d"
 				{if work "gun"
 					{components "gun" destroy}
 					{damage_report "gun" "component/gun_destroyed"}

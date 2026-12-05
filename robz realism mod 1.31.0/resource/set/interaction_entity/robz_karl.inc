@@ -369,7 +369,7 @@
 			("robz_karl_hull")
 			{if tagged "rk_hull"
 				{if stuff "shell_maximum" ("robz_karl_big")
-					else stuff "bomb" ("robz_karl_big")
+					; 2026-12-05 owner: "rockets should be counted in their correct filler groups" (job gunrocket): big hit by filler group only (rockets now carry their filler group); was: else stuff "bomb" ("robz_karl_big")
 				}
 			}
 			{tags remove "rk_hull"}
@@ -382,7 +382,8 @@
 			else
 			("robz_karl_hull")
 			{if tagged "rk_hull"
-				{if stuff "bomb" {if min_energy 10 ("robz_karl_big")}}
+				; 2026-12-05 owner: "rockets should be counted in their correct filler groups" (job gunrocket): the burst line keys on the filler group shell_maximum (rockets now carry their filler group); was: stuff "bomb"
+				{if stuff "shell_maximum" {if min_energy 10 ("robz_karl_big")}}
 			}
 			{tags remove "rk_hull"}
 			{if tagged "robz_karl_hulk"

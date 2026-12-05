@@ -27,6 +27,12 @@ lines). No other unit is touched: the block is named by the entity. Open item N-
 
 ## 2. The rule as built
 
+Correction 2026-12-05 (job gunrocket part 3), owner: "rockets should be counted in their correct filler groups":
+the big hit no longer keys on the word "bomb" (set on some rockets whatever their filler). Direct hit:
+shell_maximum only; blast line (E over 10): shell_maximum. The M-13 Katusha stays a big hit (now
+shell_maximum, 4.9 kg); the 15 cm Wgr 41 (now shell_big) is not one.
+robz_karl.inc lines 372 and 386; notes/robz-rocket-launchers.md section 4.
+
 ### Hard to kill
 
 | # | owner point                                   | built                                                          |

@@ -806,7 +806,10 @@
 					}
 					else volume "mantlet"
 					{burn fx "smoke_dead_tank3" fake}
-					{if rand (* %pierce_mantlet__gun_destroy 0.1)
+					; 2026-12-05 owner: "Guns hit directly by comparably very large blasts or AP shells should create a tag that can cause a chance for the gun to be destroyed permanetly" (job gunrocket): the destroy roll now needs the unit tag robz_gun_bighit (robz_gun_bighit.inc, same chance);
+					;   was: the destroy roll of the row value x 0.1 on every mantlet pierce, tagged or not
+					("robz_rgb_pre_mantlet" p(%pierce_mantlet__gun_destroy))
+					{if tagged "rgb_d"
 						{if not "gun_destroyed"
 							{set "gun_destroyed" 1}
 							{components "gun" destroy}
@@ -828,7 +831,10 @@
 					else volume "mantlet1"
 					{if not volume "gun"
 						{burn fx "smoke_dead_tank3" fake}
-						{if rand (* %pierce_mantlet__gun_destroy 0.1)
+						; 2026-12-05 owner: "Guns hit directly by comparably very large blasts or AP shells should create a tag that can cause a chance for the gun to be destroyed permanetly" (job gunrocket): the destroy roll now needs the unit tag robz_gun_bighit (robz_gun_bighit.inc, same chance);
+						;   was: the destroy roll of the row value x 0.1 on every mantlet pierce, tagged or not
+						("robz_rgb_pre_mantlet" p(%pierce_mantlet__gun_destroy))
+						{if tagged "rgb_d"
 							{if not "gun_destroyed"
 								{set "gun_destroyed" 1}
 								{components "gun" destroy}
@@ -1874,12 +1880,14 @@
 {"m4calliope"	; must be placed before	the props "turret"
 	{on break_armor
 		{if volume "guns"
-			{call "tear_guns"}
+			; 2026-12-05 owner: "Rocket tube thicknesses should be adjusted and be easy to break. If hit by high energy very close its ammo should cook off if loaded" (job gunrocket): an armour break of the rack breaks it (repairable, robz_rocket_launchers.inc); was: {call "tear_guns"}, the rack torn off for good
+			{call "robz_rl2_armor"}
 		}
 	}
 	{on break_armor_again
 		{if volume "guns"
-			{call "tear_guns"}
+			; 2026-12-05 owner: "Rocket tube thicknesses should be adjusted and be easy to break. If hit by high energy very close its ammo should cook off if loaded" (job gunrocket): an armour break of the rack breaks it (repairable, robz_rocket_launchers.inc); was: {call "tear_guns"}, the rack torn off for good
+			{call "robz_rl2_armor"}
 		}
 	}
 	{on "tear_turret"

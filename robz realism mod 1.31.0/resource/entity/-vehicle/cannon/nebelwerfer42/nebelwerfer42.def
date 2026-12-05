@@ -2,11 +2,14 @@
 {game_entity
 	(include "/properties/cannon.ext")
 	{props "vehicle" "cannon" "nebelwerfer" "wheeled" "round_sandbag2" "vision_cannon_medium"}
+	{props "robz_rl"}	; 2026-12-05 owner: "Rocket tube thicknesses should be adjusted and be easy to break. If hit by high energy very close its ammo should cook off if loaded" (job gunrocket): launcher block of robz_rocket_launchers.inc (break on any tube hit, loaded cook-off). Was: none
+	{tag "robz_rl_on robz_rlt_250 robz_rln_6 robz_rlck robz_cki_s_nebel_fg"}	; 2026-12-05 owner: "Rocket tube thicknesses should be adjusted and be easy to break. If hit by high energy very close its ammo should cook off if loaded" (job gunrocket): reload 250 s (nebel42.weapon), 6 rockets, cook-off armed with the item row robz_cki_s_nebel_fg. Was: none
 	{props "robz_gun_g1"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g1 (150 to 600 kg): 21 cm Nebelwerfer 42, 550 kg [H1], rules in robz_crash.inc
 	{targetSelector "cannon_rocket"}
 
 	("armor_light")
-	{armor {setting "gun" {thickness 6}}}	; 2026-12-03 armour split ("Then keep working on the armor updates"; 85.1 "use actual"): gun 6 [G] 210mm_nebelwerfer42.def:14 tubes (300mm same), was 7
+	; 2026-12-05 owner: "Rocket tube thicknesses should be adjusted and be easy to break. If hit by high energy very close its ammo should cook off if loaded" (job gunrocket): six thin rolled steel tubes, about 3 mm [E] (no measured wall found; the 6 was the GoH launcher figure taken raw); easy to break; was 6
+	{armor {setting "gun" {thickness 3}}}	; 2026-12-03 armour split ("Then keep working on the armor updates"; 85.1 "use actual"): gun 6 [G] 210mm_nebelwerfer42.def:14 tubes (300mm same), was 7
 	{armor {setting "wheel" {thickness 0.5}}}	; 2026-12-03 armour split ("Then keep working on the armor updates"; 85.1 "use actual"): wheel 0.5 [G] 210mm_nebelwerfer42.def:11-12 pneumatic wheel, was 10
 
 	; --- Godny hitbox armor (ported from GodnyMod: nebelwerfer42.def) ---

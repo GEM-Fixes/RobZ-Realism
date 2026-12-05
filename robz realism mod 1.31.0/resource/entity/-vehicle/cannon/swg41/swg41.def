@@ -2,9 +2,12 @@
 {game_entity
 	(include "/properties/cannon.ext")
 	{props "vehicle" "cannon" "nebelwerfer" "wheeled" "round_sandbag2" "vision_cannon_medium"}
+	{props "robz_rl"}	; 2026-12-05 owner: "Rocket tube thicknesses should be adjusted and be easy to break. If hit by high energy very close its ammo should cook off if loaded" (job gunrocket): launcher block of robz_rocket_launchers.inc (break on any tube hit, loaded cook-off). Was: none
+	{tag "robz_rl_on robz_rlt_250 robz_rln_6 robz_rlck robz_cki_s_nebel_fg"}	; 2026-12-05 owner: "Rocket tube thicknesses should be adjusted and be easy to break. If hit by high energy very close its ammo should cook off if loaded" (job gunrocket): reload 250 s (swg41.weapon), 6 Wurfkoerper fired from their crates, cook-off armed with the item row robz_cki_s_nebel_fg. Was: none
 	{props "robz_gun_g2"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g2 (0.6 to 2 t): 28/32 cm Nebelwerfer 41 (wheeled), 1130 kg [H1r][I], rules in robz_crash.inc
 	{targetSelector "cannon_rocket"}
 
+	{armor {setting "gun" {thickness 5}}}	; 2026-12-05 owner: "Rocket tube thicknesses should be adjusted and be easy to break. If hit by high energy very close its ammo should cook off if loaded" (job gunrocket): Wurfkoerper packing crates on the frame, wood or light steel, 5 [E] (no measured figure), easy to break; placed before the class macro so it is the first gun area read (the first matching area wins); was the class gun area 7 of armor_light
 	("armor_light")
 
 	; --- Godny hitbox armor (ported from GodnyMod: swg41.def) ---

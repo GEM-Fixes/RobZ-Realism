@@ -2,6 +2,8 @@
 	(include "/properties/cannon.ext")
 
 	{props "vehicle" "cannon" "cannon_small" "nebelwerfer" "no_exp_blast"  "round_sandbag" "vision_cannon_medium_vet"}
+	{props "robz_rl"}	; 2026-12-05 owner: "Rocket tube thicknesses should be adjusted and be easy to break. If hit by high energy very close its ammo should cook off if loaded" (job gunrocket): launcher block of robz_rocket_launchers.inc (break on any tube hit, loaded cook-off). Was: none
+	{tag "robz_rl_on robz_rlt_45 robz_rln_1 robz_rl_nock"}	; 2026-12-05 owner: "Rocket tube thicknesses should be adjusted and be easy to break. If hit by high energy very close its ammo should cook off if loaded" (job gunrocket): reload 45 s (t4_20cm_elite.weapon), 1 rocket on the rail; no item blast row for 20cm_rocket, so it only breaks (robz_rl_nock). Was: none
 	{props "robz_gun_g1"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g1 (150 to 600 kg): Type 4 20 cm rocket launcher, 227 kg [H1], rules in robz_crash.inc
 	{collider "cannon_small"}
 	{targetSelector "cannon_rocket"}

@@ -5,6 +5,8 @@
 	{Extension "sdkfz251_1w.mdl"}
 	{extension "crew2.ext"}
 	{props "vehicle" "armored_car" "tank" "turret" "wheeled_8" "explosion_throw_crew" "vision_vehicle_high" "open_door2" "opened"}
+	{props "robz_rl"}	; 2026-12-05 owner: "Rocket tube thicknesses should be adjusted and be easy to break. If hit by high energy very close its ammo should cook off if loaded" (job gunrocket): launcher block of robz_rocket_launchers.inc (break on any tube hit, loaded cook-off). Was: none
+	{tag "robz_rl_on robz_rlt_250 robz_rln_6 robz_rlck"}	; 2026-12-05 owner: "Rocket tube thicknesses should be adjusted and be easy to break. If hit by high energy very close its ammo should cook off if loaded" (job gunrocket): reload 250 s (nebel.weapon), 6 Wurfkoerper 28/32 cm, cook-off armed (robz_cki_s_nebel_fg). Was: none
 	; 2026-12-04 halftrack fix X05 (owner: "Make sure all the half-tracks are setup correctly."): half-track wheel block wheeled_8 (car.inc: tracks keep it moving, a flat tyre makes it slow) as the parent def; was "wheeled"
 	; 2026-12-04 owner: "Do all of it for all" (open tops: marking, holes, seat bones, inside burst): "opened" marks the
 	;   open top; bay and hole_bay are the open compartment catch box and its hole (model volumes); bay_floor and the
@@ -70,32 +72,38 @@
 	{Volume "gun01"
 		{tags "gun"}
 		{component "gun"}
-		{thickness 15}
+		; 2026-12-05 owner: "Rocket tube thicknesses should be adjusted and be easy to break. If hit by high energy very close its ammo should cook off if loaded" (job gunrocket): Wurfrahmen 40 frame with the rocket in its packing crate: wood or light steel crate, 5 [E] (no measured figure), easy to break; was 15
+		{thickness 5}
 	}
 	{Volume "gun02"
 		{tags "gun"}
 		{component "gun"}
-		{thickness 15}
+		; 2026-12-05 owner: "Rocket tube thicknesses should be adjusted and be easy to break. If hit by high energy very close its ammo should cook off if loaded" (job gunrocket): Wurfrahmen 40 frame with the rocket in its packing crate: wood or light steel crate, 5 [E] (no measured figure), easy to break; was 15
+		{thickness 5}
 	}
 	{Volume "gun21"
 		{tags "gun"}
 		{component "gun"}
-		{thickness 15}
+		; 2026-12-05 owner: "Rocket tube thicknesses should be adjusted and be easy to break. If hit by high energy very close its ammo should cook off if loaded" (job gunrocket): Wurfrahmen 40 frame with the rocket in its packing crate: wood or light steel crate, 5 [E] (no measured figure), easy to break; was 15
+		{thickness 5}
 	}
 	{Volume "gun22"
 		{tags "gun"}
 		{component "gun"}
-		{thickness 15}
+		; 2026-12-05 owner: "Rocket tube thicknesses should be adjusted and be easy to break. If hit by high energy very close its ammo should cook off if loaded" (job gunrocket): Wurfrahmen 40 frame with the rocket in its packing crate: wood or light steel crate, 5 [E] (no measured figure), easy to break; was 15
+		{thickness 5}
 	}
 	{Volume "gun31"
 		{tags "gun"}
 		{component "gun"}
-		{thickness 15}
+		; 2026-12-05 owner: "Rocket tube thicknesses should be adjusted and be easy to break. If hit by high energy very close its ammo should cook off if loaded" (job gunrocket): Wurfrahmen 40 frame with the rocket in its packing crate: wood or light steel crate, 5 [E] (no measured figure), easy to break; was 15
+		{thickness 5}
 	}
 	{Volume "gun32"
 		{tags "gun"}
 		{component "gun"}
-		{thickness 15}
+		; 2026-12-05 owner: "Rocket tube thicknesses should be adjusted and be easy to break. If hit by high energy very close its ammo should cook off if loaded" (job gunrocket): Wurfrahmen 40 frame with the rocket in its packing crate: wood or light steel crate, 5 [E] (no measured figure), easy to break; was 15
+		{thickness 5}
 	}
 	("vol_body_plate" name(sup1) mm(15))
 	("vol_body_plate" name(sup2) mm(15))

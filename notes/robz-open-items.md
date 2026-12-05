@@ -8352,6 +8352,34 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   carrier): unit job. (5) finding: 7 mission text keys missing (reinf_arty_hint). (6) game: notes
                   section 11. Notes: robz-singleplayer-missions.md, BALANCE.md 0zzzzzk. Records:
                   E:/arsenal-tmp/wave23/spmissions.records.md.
+            N-240 RESULT 04:47 2026-12-05 gun permanent loss after a big hit (job gunrocket part 1), owner: "Guns hit
+                  directly by comparably very large blasts or AP shells should create a tag that can cause a chance for
+                  the gun to be destroyed permanetly". DONE [T]: robz_gun_bighit.inc (defines, one labelled header),
+                  robz_gun_bighit_hits.inc (blocks), entity.set, gun_hit, tank.inc mantlet x2, cannon.inc gun. Round
+                  class R from stuff words, gun class S at spawn; R >= S + 2 sets robz_gun_bighit. Tagged: the old
+                  destroy rolls (row x 0.2 / 0.1 / 0.5), burst without pierce 0.2 / 0.1 / 0.15 [E]. Untagged: break
+                  only. Left alone: wear pool band d, broken-breech firing, towed wear pool, crash, Karl. ialint 26 /
+                  26, sdllint 17 / 17. OPEN: (1) game: checks in robz-gun-permanent-loss.md section 7. (2) OWNER: should
+                  a very large blast near the gun (no direct hit) also set the tag? my pick no (the wear pools already
+                  cover blasts). Notes: robz-gun-permanent-loss.md, BALANCE 0zzzzzn. Records: E:/arsenal-tmp/wave23/
+                  gunrocket.records.md.
+            N-241 RESULT 04:47 2026-12-05 rocket launchers (job gunrocket part 2), owner: "Rocket tube thicknesses
+                  should be adjusted and be easy to break. If hit by high energy very close its ammo should cook off if
+                  loaded". DONE [T]: robz_rocket_launchers.inc, 19 launcher defs (tags, tube walls lowered [E], bm13 /
+                  bm31 rails hittable, component added to bm13 / bm31 / 44M), tank.inc Calliope rack. Any tube hit
+                  breaks; loaded + direct hit class 2+ or blast E 4 cooks off, one event per rocket (cap 24). Loaded =
+                  tags (no engine reading of loaded rockets). OPEN: (1) OWNER: destroy the launcher after the cook-off?
+                  my pick yes. (2) OWNER: Land Mattress and Type 4 have no item blast row, so they only break; add rows
+                  (rerun loadgate_gen)? my pick yes, a later job. (3) game: checks in robz-rocket-launchers.md section
+                  6. Notes: robz-rocket-launchers.md, BALANCE 0zzzzzl.
+            N-242 RESULT 04:47 2026-12-05 rockets in their filler groups (job gunrocket part 3), owner: "rockets should
+                  be counted in their correct filler groups". DONE [T]: M-13 -> shell_maximum, M8 -> shell_big, Land
+                  Mattress -> shell_verybig, RP-3 -> shell_maximum, 15 cm Wgr 41 (2 files) -> shell_big; tags only. Karl
+                  big hit keyed on shell_maximum, not bomb. OPEN: (1) OWNER: Karl blast line E 10 on shell_maximum now
+                  also counts 150 mm+ shells bursting next to it (before: only rockets with the word bomb); keep? my
+                  pick yes. (2) finding: nebelwerfer42 (21 cm) fires the 28 cm round "ammo nebel"; switch to nebel42? my
+                  pick yes, a later job. Notes: robz-rocket-launchers.md section 4, BALANCE 0zzzzzm, robz-karl.md
+                  correction line.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

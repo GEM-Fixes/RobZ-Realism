@@ -11,6 +11,42 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Rockets counted in their filler groups (2026-12-05, not run in game)
+
+Owner 2026-12-05: "rockets should be counted in their correct filler groups".
+- Group tags only, by real filler mass on the shell lines (size_small below 1.25 kg, shell_big to 2.67,
+  shell_verybig to 4.75, shell_maximum over): M-13 Katusha shell_verybig -> shell_maximum (4.9 kg), M8 Calliope
+  shell_verybig -> shell_big (2.31), Land Mattress none -> shell_verybig (3.18), RP-3 Tulip shell_verybig ->
+  shell_maximum (5.45-6.35), 15 cm Wgr 41 (nebel41.fg, panzerwerfer42) shell_maximum -> shell_big (2.5). No blast
+  value changed. The group drives the direct-hit wear figure, hit rows, spall, sounds and the Karl big hit.
+- Karl big hit now keys on shell_maximum, not on the word bomb (robz_karl.inc); the Wgr 41 no longer counts.
+- Notes: notes/robz-rocket-launchers.md section 4, BALANCE.md 0zzzzzm, N-242.
+
+## Rocket launchers: thin tubes, easy to break, loaded rockets cook off (2026-12-05, not run in game)
+
+Owner 2026-12-05: "Rocket tube thicknesses should be adjusted and be easy to break. If hit by high energy very
+close its ammo should cook off if loaded".
+- New set/interaction_entity/robz_rocket_launchers.inc (entity.set include): any hit on a tube breaks the
+  launcher (repairable); a loaded launcher hit directly by a 50 mm class round or larger, or by blast E 4 on the
+  tubes, cooks off: one event per rocket (at most 24) with the own blast row of the rocket, then the launcher is
+  destroyed. Loaded = not fired since the last reload (tags, the reload clock of each weapon).
+- Tube walls lowered [E]: Calliope 26 -> 2, Nebelwerfer 41 / 42 6 -> 3, Maultier 8 -> 3, Wurfrahmen frames
+  15 -> 5, Schweres Wurfgeraet own 5 (was 7), Land Mattress 6 -> 2, 44M Buzoganyveto own 2 (was 7).
+- Katusha and BM-31 rails can be hit now; they and the 44M got a launcher component. Calliope rack: an armour
+  break breaks it (was torn off for good). 19 launcher defs tagged.
+- Notes: notes/robz-rocket-launchers.md, BALANCE.md 0zzzzzl, robz-script-alerts.md (4 alerts), N-241.
+
+## Guns: permanent loss only after a much larger hit (2026-12-05, not run in game)
+
+Owner 2026-12-05: "Guns hit directly by comparably very large blasts or AP shells should create a tag that can
+cause a chance for the gun to be destroyed permanetly".
+- A round 2 or more size classes above the struck gun sets the unit tag robz_gun_bighit; only a tagged gun can be
+  destroyed for good by a gun hit (tank barrel, mantlet, towed barrel), same chances as before (0.2 / 0.1 / 0.15
+  on a burst). Untagged, a gun hit only breaks the gun.
+- New robz_gun_bighit.inc (defines) and robz_gun_bighit_hits.inc (blocks); gun_hit, tank.inc mantlet rows and
+  cannon.inc gun row now read the tag. Wear pools, broken-breech firing, crash and Karl paths unchanged.
+- Notes: notes/robz-gun-permanent-loss.md, BALANCE.md 0zzzzzn, robz-script-alerts.md (2 alerts), N-240.
+
 ## Single-player missions: unit models, ammunition loads, texture variants (2026-12-05, not run in game)
 
 Owner 2026-12-05: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can
