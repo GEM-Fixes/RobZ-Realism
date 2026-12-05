@@ -44,6 +44,7 @@
 	}
 
 	{mass 45}
+	{volume "gun" {tags "body"}}	; 2026-12-05 cannonvol (owner: "Yes fix solothurn"): the body volume lies inside the gun box so a blast never reached a kill volume; the gun volume now also counts as body for the blast wreck rule; armour areas go by volume name and are unchanged; was no tag
 
 	{Extension "20_mm_solothurn_s18_100.mdl"}
 

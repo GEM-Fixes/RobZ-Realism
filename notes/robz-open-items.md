@@ -8189,7 +8189,8 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   (89 guns) and 17 leg / outrigger / cart wheel names. No thickness changed, no BALANCE topic.
                   Listed: np_52k x3 zero-width body, 37mm_flak_36 x2 empty turret1 / turret2, solothurn_hun body
                   inside the gun box, 27 barrel volumes under 60 % of the barrel, cosmetic rows.
-                  OPEN: (1) OWNER: solothurn_hun: also tag its gun volume body so a blast can wreck it (now the
+                  OPEN: (1) DONE 2026-12-05 owner "Yes fix solothurn", gun volume tagged body [T];
+                  was: OWNER: solothurn_hun: also tag its gun volume body so a blast can wreck it (now the
                   gun only breaks)? my pick yes. (2) OWNER: a model job (after the launcher and self-fire jobs
                   are done with .mdl files) to rebuild the bad volumes: np_52k body, 37mm_flak_36 turret1 and
                   turret2, solothurn body, short barrel volumes? my pick yes. (3) game: HE beside the changed

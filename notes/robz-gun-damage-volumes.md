@@ -150,7 +150,8 @@ it reads names, not the script. One new B2: skoda body1 (section 4.2).
 
 | Gun              | Finding                                              | Way out                                    |
 | ---------------- | ---------------------------------------------------- | ------------------------------------------ |
-| solothurn_hun    | the only kill volume (body, 1.57 x 0.09 x 0.08 m)    | owner question 1: also tag the gun volume  |
+| solothurn_hun    | the only kill volume (body, 1.57 x 0.09 x 0.08 m)    | DONE 2026-12-05 (owner: "Yes fix           |
+|                  |                                                      | solothurn"): gun volume tagged body [T].   |
 |                  | lies inside the gun box: a blast never reaches it    | body. Model: move body out of the gun box. |
 |                  | [I]; the gun breaks, the gun never wrecks            |                                            |
 

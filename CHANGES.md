@@ -11,6 +11,12 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Solothurn anti-tank gun can be wrecked by blast
+
+2026-12-05. Owner: "Yes fix solothurn". `solothurn_hun.def`: the gun volume is now also tagged body, because
+the model body volume lies inside the gun box and a blast never reached it. Armour figures unchanged.
+Not run in game [T]. Notes: `notes/robz-gun-damage-volumes.md` 4.1.
+
 ## Resupply: special rounds only at the special box, smoke at normal supply for half (2026-12-05, not run in the game)
 
 Owner 2026-12-05: "Yes move them except smoke. All smoke goes to normal ammo but is half price"
