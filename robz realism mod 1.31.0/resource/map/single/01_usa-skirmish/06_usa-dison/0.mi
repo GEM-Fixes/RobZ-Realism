@@ -3629,7 +3629,7 @@
 			{Item "barrel" filling "fuel" 50}
 		}
 	}
-	{Entity "para_ammo_empty" 0x8136
+	{Entity "para_ammo_empty" 0x8136	; 2026-12-05 owner: "Fix any other edge errors" - block back from the RobZ copy: the merged mod took it out but kept its Link / Tags / Inventory lines
 		{Impregnability full}
 		{Extender "supply_zone"
 			{current 0}
@@ -31247,6 +31247,7 @@
 			{Name "spotter"}
 		}
 	}
+	; 2026-12-05 owner: "Integrate this mod that fixes them" - merged with the mod Vanilla Skirmish Missions for RobZ (bro918, Workshop 2299577549) by build/singleonly/integrate.js; was the RobZ 1.31.0 copy
 	; 2026-12-04 owner: "Add an include mission script file to all multiplayer maps and missions so that I can add stuff to all of them at once"
 	(include "/map/_robz_all_missions.inc")
 }

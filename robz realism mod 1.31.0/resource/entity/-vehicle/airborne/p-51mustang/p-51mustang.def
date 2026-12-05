@@ -56,8 +56,8 @@
 
 	{extender "inventory"
 		{Box
-			{item "ammo arl" 6}
-			{item "bullet20 airplane" 1000}	; 2026-12-05 owner: "Put all the breeds you swapped back in and update told breeds weapons and inventory in place. Same with tanks but update their relevant info" - was bullet20 zenite 1000
+			{item "ammo arl_hvar" 6}	; 2026-12-05 owner: "Then update any weapons and vehicles to robz standards" - was ammo arl 6; six 5 in HVAR [H]
+			{item "ammo hmgun" 1880}	; 2026-12-05 owner: "Then update any weapons and vehicles to robz standards" - was bullet20 airplane 1000; 1880 rounds for the six guns [H], the item browning_an_m2 fires
 			{item "ammo air_bomb" 1}
 		}
 	}
@@ -70,7 +70,7 @@
 			{charger "driver"}
 		}
 		{place "zenite"
-			{weapon "20mm_mg151" filled}
+			{weapon "browning_an_m2" filled}	; 2026-12-05 owner: "Then update any weapons and vehicles to robz standards" - was 20mm_mg151; the P-51D carried six .50 AN/M2 (Wikipedia North American P-51 Mustang) [H], the RobZ browning_an_m2
 			{barrels 5}
 			{gunner "driver"}
 			{charger "driver"}

@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzu. Single-player missions: mod Vanilla Skirmish Missions for RobZ merged; plane weapons; Flak 41 (2026-12-05)
 0zzzzzt. Single-player missions: original breeds and units back, updated in place; Flak 41 and 12 cm L/50 (2026-12-05)
 0zzzzzs. Single-player missions: vehicles swapped or single-only, old breed weapons and inventory (2026-12-05)
 0zzzzzr. Hero vehicle kill score by weapon preset: ace 1.5 x, veteran 1.25 x base MP price (2026-12-05)
@@ -159,6 +160,30 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzu. Single-player missions: mod Vanilla Skirmish Missions for RobZ merged in; plane weapons; Flak 41 weight
+
+Owner 2026-12-05:
+"Integrate this mod that fixes them. ... Then update any weapons and vehicles to robz standards.  Fix any other
+edge errors  Fix flak 41 weight".
+Mod by bro918 (Workshop 2299577549, made with RobZ 1.28.1): 42 missions merged (mod wins where both changed), 18
+breeds RobZ lacked copied. Single-player only, except the in-place defs (they apply wherever a map places the unit).
+Details notes/robz-singleplayer-missions.md part 15. Not run in the game [T].
+
+| unit / weapon        | value                              | was                       | source               |
+|----------------------|------------------------------------|---------------------------|----------------------|
+| flak41 mass          | 11200 (travelling)                 | 7800                      | de.wikipedia [H]     |
+| flak41 crash class   | robz_gun_g4                        | robz_gun_g3               | inplace.js rule      |
+| 20mm_mg151           | speed 705, rate 700, damage 24/17/ | base file                 | Wikipedia [H] / [E]  |
+|                      | 12/8/6 at 20/100/170/215/250       |                           |                      |
+| p-51mustang guns     | browning_an_m2, hmgun 1880         | 20mm_mg151, bullet20 1000 | Wikipedia [H]        |
+| arl_rs82 (il-2)      | size_small, fg_rocket_medium 1.6   | katusha rockets           | Wikipedia [H], fit[I]|
+| arl_hvar (p-51)      | shell_verybig, fg_rocket_medium 8.4| base arl ammunition       | Wikipedia [H], fit[I]|
+| bf109g rockets       | out (no launcher on the def)       | ammo katusha 8            | rule                 |
+| 3 bomb ammo files    | {from "air_bomb"}, base blast      | missing                   | [E]                  |
+| mission items        | 24 renamed, 7 wrong-kind out       | mod (RobZ 1.28.1) names   | rule                 |
+
+Rocket value = 0.6 + 2.3 x filler kg (fit of the RobZ rocket lines) [I].
 
 ## 0zzzzzt. Single-player missions: original breeds and units back, updated in place; Flak 41 and 12 cm L/50
 

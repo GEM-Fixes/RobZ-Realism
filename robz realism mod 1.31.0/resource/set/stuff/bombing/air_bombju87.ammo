@@ -1,0 +1,14 @@
+; ==============================================================================================================
+; air_bombju87.ammo - stuff item of entity/inventory/-ammo/air_bombju87, new mod file
+; 2026-12-05 owner: "Then update any weapons and vehicles to robz standards".
+; The RobZ entity names item "air_bombju87" and no stuff file had it (editor: No Stuff found). 2026-12-05 owner: "Fix any other edge errors".
+; Blast = the base air_bomb (from) [E]; real bomb figures are an open item (N-250).
+; Built by build/singleonly/integrate.js (job spintegrate). Not run in the game [T].
+; ==============================================================================================================
+
+{from "air_bomb"
+	{inventory
+		{noView}
+	}
+	{entity "air_bombju87"}
+}

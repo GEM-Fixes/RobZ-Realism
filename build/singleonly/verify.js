@@ -11,7 +11,9 @@
 //      inventory of such a unit fits one of its guns; since job spinplace also the in-place units of inplace.json
 //   7. in place (inplace.js, job spinplace 2026-12-05): each in-place breed equals its base file token for token
 //      outside {inventory}; each in-place unit def: braces, its own ammunition items fit its guns
-// Run: node verify.js            writes nothing; exit 1 when 1-7 find a problem. --json prints the numbers only.
+//   8. integrate.js (job spintegrate 2026-12-05): the 18 breeds of the merged mod, the new weapon / rocket / bomb
+//      files, flak41 mass 11200 and robz_gun_g4; missions with the merge marker counted (intMerged)
+// Run: node verify.js           writes nothing; exit 1 when 1-7 find a problem. --json prints the numbers only.
 'use strict';
 const TEX_MAX = 141;                                  // TexMod lines that did not fit before job spvehicles
 const L = require('./lib');
@@ -171,10 +173,31 @@ const ix = require(L.TOOLS + 'entityindex/index');
     if (why.length) { res.ipUnitBad++; bad.push(u.key + ': ' + why.join(', ')); }
   }
 
+  // ---- 8: integration of the mod Vanilla Skirmish Missions for RobZ (integrate.js, job spintegrate 2026-12-05) -----
+  // the 18 breeds it brought exist (braces), the new weapon / ammunition files exist (braces), flak41 weighs 11200 kg
+  // and is robz_gun_g4, merged missions carry the marker; every miss is a failure
+  res.intMerged = 0; res.intFiles = 0; res.intBad = 0;
+  for (const m of L.missions()) if (L.readL1(m.file).includes('Integrate this mod that fixes them" - merged')) res.intMerged++;
+  const intFiles = [
+    ...['eng/rifle_grenadier', 'ger/grenadier_pzfst', 'ger2/ap_miner', 'ger2/at_miner', 'rus/elite_tankman', 'rus/elite_tankman2',
+      'rus_guard/ap_miner', 'rus_guard/at_miner', 'usa/elite_101st_para_grenadier', 'usa/engineer_flamer', 'usa/oficer_armor',
+      'usa/radioman_105', 'usa/radioman_155', 'usa/radioman_240', 'usa/rifle_grenadier', 'usa/sturmovik_sniper', 'usa/t', 'usa/t2']
+      .map(b => 'resource/set/breed/mp/' + b + '.set'),
+    'resource/set/stuff/gun/20mm_mg151', 'resource/set/stuff/reactive/arl_rs82.ammo', 'resource/set/stuff/reactive/arl_hvar.ammo',
+    'resource/set/stuff/reactive/arl_il2', 'resource/set/stuff/reactive/arl_mustang', 'resource/set/stuff/bombing/air_bombju87.ammo',
+    'resource/set/stuff/bombing/air_bomb_500lb.ammo', 'resource/set/stuff/bombing/air_new_bomb.ammo'];
+  for (const k of intFiles) {
+    res.intFiles++;
+    const t = L.isMod(k) ? L.read(k) : '', bb = L.braces(t);
+    if (!t || bb.end !== 0 || bb.min < 0) { res.intBad++; bad.push('integrate: ' + k + (t ? ': braces' : ': missing')); }
+  }
+  const f41 = L.read('resource/entity/-vehicle/cannon/flak41/flak41.def').replace(/;.*$/gm, '');
+  if (!/\{mass 11200\}/.test(f41) || !/robz_gun_g4/.test(f41) || /robz_gun_g3/.test(f41)) { res.intBad++; bad.push('integrate: flak41.def mass 11200 / robz_gun_g4 not set'); }
+
   console.log(JSON.stringify(res));
   if (!process.argv.includes('--json')) for (const x of bad.slice(0, 60)) console.log('  ' + x);
   const fail = res.unresolved + res.braceBad + res.singleBad + res.isolationHits + res.vehBad + res.linkBad + res.shellBad
-    + res.ipBreedBad + res.ipUnitBad + (texOther > TEX_MAX ? 1 : 0);
+    + res.ipBreedBad + res.ipUnitBad + res.intBad + (texOther > TEX_MAX ? 1 : 0);
   console.log(fail ? 'VERIFY FAILED (' + fail + ')' : 'VERIFY OK');
   process.exit(fail ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(2); });

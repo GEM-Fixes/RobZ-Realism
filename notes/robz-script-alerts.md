@@ -1049,3 +1049,41 @@ Notes: robz-singleplayer-missions.md part 14, robz-single-only-guidelines.md par
 
 The 2026-12-05 runs printed none of these (a first --check rerun printed robz_ip_unit_no_base for all 20 units: the
 lookup did not yet take the in-place mod def at a base path; fixed in inplace.js before the final runs).
+
+## Vanilla skirmish missions mod merged in, spintegrate (build script build/singleonly/integrate.js, 2026-12-05)
+
+Owner 2026-12-05: "Integrate this mod that fixes them ... Then update any weapons and vehicles to robz standards.
+Fix any other edge errors  Fix flak 41 weight". No game script was written or changed (data only: missions, breeds,
+weapon / ammunition files, defs). These alerts are console lines of integrate.js, printed as
+ROBZ-ALERT robz_<name>: ...; each one stops the write of that file (or the run) and makes the run exit 1.
+Notes: robz-singleplayer-missions.md part 15, robz-single-only-guidelines.md part 12.
+
+| alert                     | where                      | means                                          |
+|---------------------------|----------------------------|------------------------------------------------|
+| robz_int_no_source        | integrate.js, start        | the mod folder (Workshop 2299577549) is gone   |
+| robz_int_breed_changed    | integrate.js, breeds       | a copied breed differs from the mod file and   |
+|                           |                            | was not written by this script: left alone     |
+| robz_int_breed_braces     | integrate.js, breeds       | a mod breed does not balance its braces        |
+| robz_int_mission_missing  | integrate.js, missions     | a mod mission has no RobZ copy to merge into   |
+| robz_int_git              | integrate.js, missions     | git show / merge-file failed (base 71c7d1db6)  |
+| robz_int_merge            | integrate.js, missions     | the merge result is empty or unreadable        |
+| robz_int_merge_markers    | integrate.js, missions     | conflict markers left in a merged file         |
+| robz_int_include_lost     | integrate.js, missions     | the merged file lost the shared include line   |
+| robz_int_dangling         | integrate.js, missions     | an id is linked but its entity block is gone   |
+|                           |                            | and could not be put back from the RobZ copy   |
+| robz_int_braces           | integrate.js, every write  | a planned file would not balance its braces    |
+| robz_int_apostrophe       | integrate.js, new comments | an apostrophe in a dated comment               |
+| robz_int_ascii            | integrate.js, new files    | a byte outside printable ASCII and tab         |
+| robz_int_is_robz          | integrate.js, new files    | the path holds a RobZ file without the         |
+|                           |                            | integrate.js mark: left alone                  |
+| robz_int_launch_base      | integrate.js, launchers    | the base arl_il2 / arl_mustang is not found    |
+| robz_int_launch_anchor    | integrate.js, launchers    | the base filling line is not found once        |
+| robz_int_def_missing      | integrate.js, defs         | a def to change (flak41, bf109g, il-2, p-51)   |
+|                           |                            | is not found                                   |
+| robz_int_def_anchor       | integrate.js, defs         | an anchor line is not found exactly once       |
+| robz_int_texmod_line      | integrate.js, TexMod       | a TexMod line could not be read                |
+| robz_int_item_unresolved  | integrate.js, missions     | a renamed / mapped item resolves to no file    |
+| robz_int_crash            | integrate.js, whole run    | the script threw; nothing after it written     |
+
+The 2026-12-05 runs printed robz_int_dangling for ids never defined in the RobZ copy either (map-file ids, e.g.
+caroline 0x3e5); the check now skips those. The final runs printed none.

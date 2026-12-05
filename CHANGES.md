@@ -11,6 +11,23 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Single-player skirmish missions: the mod by bro918 merged in, plane weapons, Flak 41 weight (2026-12-05, not run)
+
+Owner 2026-12-05: "Integrate this mod that fixes them. F:\SteamLibrary\steamapps\common\Men of War Assault Squad
+2\mods\vanilla skirmish missions for robz  Then update any weapons and vehicles to robz standards.  Fix any other
+edge errors  Fix flak 41 weight".
+- Mod "Vanilla Skirmish Missions for RobZ" (bro918, Workshop 2299577549, made with RobZ 1.28.1): 42 of its 50
+  missions merged 3-way into the RobZ missions (8 came out equal); 238 conflict hunks taken from the mod; the RobZ
+  ammunition, breed, in-place and include work kept elsewhere. 18 breeds RobZ lacked copied (16 unused by any
+  mission). Credited in CREDITS.txt; a public release with it needs bro918's permission (open item N-250).
+- Edge fixes by rule: 24 item names to the current RobZ names, 7 wrong-kind lines out, 2 flak41 round lines, 3
+  p-51 lines to its new load, 2 entity blocks the mod removed while still linked put back.
+- Plane weapons to RobZ: 20mm_mg151 rebuilt; p-51mustang on six .50 browning_an_m2 with 1880 rounds and HVAR
+  rockets (new arl_hvar.ammo); il-2 on RS-82 (new arl_rs82.ammo); bf109g rocket load out; 3 missing bomb ammo files.
+- Flak 41: mass 7800 -> 11200 (travelling weight, as the other RobZ 88 mm flak), crash class g3 -> g4.
+- Script build/singleonly/integrate.js (rerun safe), verify.js part 8: VERIFY OK. Values BALANCE.md 0zzzzzu,
+  details notes/robz-singleplayer-missions.md part 15.
+
 ## Deploy scripts: pack the mod into the game, plain or comment lines stripped (2026-12-05, not run on the game)
 
 Owner 2026-12-05: "Write a script that for the deployment to mods folder of the game from it current location.

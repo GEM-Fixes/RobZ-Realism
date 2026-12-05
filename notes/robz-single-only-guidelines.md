@@ -193,3 +193,26 @@ figure is found. Script: build/singleonly/weapon.js.
   20mm_mk10 (base file = {from "20mm_oerlikon"}, the same gun).
 - Plane weapons (20mm_mg151, arl_il2, arl_mustang, bomb_dropper, bomb_dropper_il2) are also base-only: listed in
   part 14 as open, not built in this job.
+
+## 12. Merging a mission mod made for an older RobZ (job spintegrate, 2026-12-05)
+
+Owner 2026-12-05: "Integrate this mod that fixes them. ... Then update any weapons and vehicles to robz standards.
+Fix any other edge errors  Fix flak 41 weight". Mod: Vanilla Skirmish Missions for RobZ, bro918, Workshop
+2299577549 (made with RobZ 1.28.1). Owner exception to "no file copies" for this one mod. Script:
+build/singleonly/integrate.js; results in robz-singleplayer-missions.md part 15.
+
+- Missions: 3-way merge, never a plain copy. Base = the RobZ start copy (git 71c7d1db6) with CRLF ends (the repo
+  has core.autocrlf: git show gives LF), ours = RobZ now, theirs = the mod (CRLF). Both changed = the mod wins (it
+  solves the same point its own way); every other RobZ change stays. One dated marker comment per merged file.
+- Breeds and other files: copy only what RobZ lacks (same path, mod bytes). A path both have stays RobZ (the RobZ
+  text is newer); an in-place breed or unit stays in place.
+- After the merge, by rule: items renamed since the older RobZ go to their new names; an item the gun of its unit
+  cannot take (ammofit.js: item tags hold every tag of one filling set) and not in the RobZ copy before is
+  commented out; ids still linked whose entity block the mod took out get the block back from the RobZ copy.
+- TexMod: a line goes only when its variant exists in no picture of the game or the mod; a variant on another
+  picture stays (the misfit is a skin choice, not an error).
+- Plane weapons and other base-only items the mod's units need: RobZ pattern from real figures [H], new items as
+  plain-named new files (arl_rs82.ammo, arl_hvar.ammo), launchers / guns in place; rockets go by filler kg into
+  their filler group; base values kept where no RobZ scale exists (bombs) [E].
+- Gun weight: RobZ defs carry the travelling weight; crash class by the inplace.js rule (over 8000 kg = g4).
+- Credit the mod and author in CREDITS.txt; publishing a release with it needs the author's permission (owner).

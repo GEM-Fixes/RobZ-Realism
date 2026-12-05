@@ -725,3 +725,153 @@ verify.js: VERIFY OK (52 missions, 233627 refs, 0 unresolved, braces 0, isolatio
 TexMod: 6026 lines do not fit; 5970 of them are on the in-place breeds (base skins, the same 5970 the spmissions job
 found before any swap: mostly face variants that only the mod's common face texture has, and heer_splitter /
 gertest camo); the other 56 are within the 141 bound. inplace.js and weapon.js --check: 0 files left (rerun safe).
+
+## 15. The mod "Vanilla Skirmish Missions for RobZ" merged in (job spintegrate, 2026-12-05)
+
+Owner 2026-12-05: "Integrate this mod that fixes them. F:\SteamLibrary\steamapps\common\Men of War Assault Squad
+2\mods\vanilla skirmish missions for robz  Then update any weapons and vehicles to robz standards.  Fix any other edge
+errors  Fix flak 41 weight". Owner exception to the "other mods are reference only, no file copies" rule, for this
+one mod only. Script: build/singleonly/integrate.js (rerun safe, --check). Everything [T]: nothing run in the game.
+
+### 15.1 What the mod is
+
+- Name "Vanilla Skirmish Missions for RobZ", author bro918, Steam Workshop 2299577549 (mod.info FileId). mod.info:
+  "Edited all vanilla skirmish campaigns to play nicely with RobZ. No blue spiders + more ammo across the board.
+  Made with RobZ 1.28.1", game 3.262.1 to 3.266.6, "Not compatible with Origin". todo.txt: Pomerania lone Soviet
+  fixed, mines added to the starting ammunition trucks; ideas only (bleed, tree pathing, jam chance, wreck limits).
+- 131 files: mod.info, todo.txt, 50 skirmish missions (resource/map/single/<campaign>/<mission>/0.mi, LF line
+  ends; no tutorial, no other mission file) and 81 breeds (resource/set/breed/mp/<side>/*.set: usa 22, rus 14, eng
+  14, jap 10, ger 10, ger_ss 5, rus_guard 2, ger2 2). No entities, textures, sounds, .lng or scripts.
+- Against the base game: the missions are editor resaves with RobZ loaded (thousands of lines each: stamina /
+  weaponry state blocks, TexMod lines the editor dropped, some soldiers on RobZ breeds, more ammunition, some units
+  removed). The breeds are RobZ 1.28.1 breed texts (old {perks} form, no macros) with its own inventories.
+- Against the RobZ tree: 10 missions equal or nearly equal the RobZ 1.31.0 start copy (dison, normandy, pomerania,
+  koenigsberg, burma, singapore, guinea, iwojima, huon, caroline: the mod did not change them, or only took out one
+  empty supply box); 40 differ by 900 to 3350 lines. Of the 81 breeds: 54 are RobZ files already (36 RobZ breeds at
+  base paths, 18 RobZ-only paths: the 1.31 text is newer, kept), 7 are spinplace in-place breeds (kept), 18 RobZ lacks
+  (16 RobZ 1.28.1 breeds since renamed or removed, 2 base paths ger2/ap_miner, ger2/at_miner).
+
+### 15.2 Merge rules (integrate.js)
+
+- Missions: 3-way merge per file (git merge-file): base = the RobZ 1.31.0 start copy (git 71c7d1db6), ours = the
+  RobZ file before this job, theirs = the mod file (line ends made CRLF as the RobZ copy). Where both changed the
+  same lines the mod wins (it solves the same point its own way); every other RobZ change stays: the spmissions
+  ammunition and breed fixes, the spinplace flak41 rounds, the shared include line. 238 conflict hunks, all to the
+  mod (mostly the 243-breed fixes where the mod chose its own RobZ breed, e.g. usa/elite_101st_para ->
+  usa_paramarineb). One marker comment per merged file (42 files; 8 came out equal).
+- Breeds: the 18 RobZ lacks copied at the same path, mod bytes and line ends; the 61 both have stay RobZ.
+- After the merge, by rule (owner comment on each line): 24 lines of RobZ items renamed after 1.28.1 (ptr fg ->
+  ptr_fg; mosin_clip mosin54r mosin_rifle fg -> sniper_clip mosin_fg; mauser_clip ... fg -> sniper_clip mauser_fg);
+  2 flak41 lines to the gerl rounds its gun fires; 7 wrong-kind lines the mod brought in out (m24 hmgun ap 5, pz1
+  bullet20 eng zenite ap 1, flak41 bullet88 ger apcr 1); 3 p-51mustang lines to its new load; 2 entity blocks
+  (para_ammo_empty 0x8136 in dison and huon) back from the RobZ copy: the mod took them out but kept their Link /
+  Tags / Inventory lines.
+- Files now unreferenced by any mission: 16 of the 18 copied breeds (only ger/grenadier_pzfst, 14 soldiers, and
+  usa/elite_101st_para_grenadier, 1, are used); kept by the rule "bring in what RobZ lacks". The 87 in-place breeds
+  and 20 in-place units are all still used (7581 soldiers: the mod kept most base breed names). The 53 single_only
+  files stay unreferenced as before.
+
+### 15.3 Per mission
+
+mod = lines the mod has that the RobZ start copy lacks; conflicts = hunks both changed (mod taken); TexMod = lines
+before -> after.
+
+| mission                | mod  | conflicts | merged | fixes after                  | TexMod    |
+|------------------------|------|-----------|--------|------------------------------|-----------|
+| 00b_usa-hurtgen        | 2161 | 4         | yes    | -                            | 275 -> 63 |
+| 01_usa-overlord        | 2736 | 15        | yes    | p-51 load 3, out 3           | 375 -> 86 |
+| 01b_usa-bocage         | 995  | 5         | yes    | -                            | 100 -> 47 |
+| 02_usa-carentan        | 3349 | 80        | yes    | -                            | 358 -> 115|
+| 02b_usa-bastogne       | 1397 | 6         | yes    | -                            | 210 -> 45 |
+| 03_usa-ardennes        | 2440 | 2         | yes    | out 1                        | 509 -> 210|
+| 04_usa-philippines     | 2920 | 2         | yes    | -                            | 196 -> 40 |
+| 05_usa-avalanche       | 2012 | 1         | yes    | -                            | 221 -> 41 |
+| 06_usa-dison           | 0    | 0         | yes    | supply box block back        | 255       |
+| 07_usa-normandy        | 0    | 0         | equal  | -                            | 375       |
+| 00b_ger-gazala         | 2147 | 2         | yes    | -                            | 120 -> 71 |
+| 01_ger-caen            | 2447 | 0         | yes    | -                            | 242 -> 187|
+| 01b_ger-pomerania      | 0    | 0         | equal  | -                            | 119       |
+| 02_ger-sthilaire       | 2704 | 0         | yes    | -                            | 238 -> 61 |
+| 02b_ger-namur          | 1410 | 27        | yes    | renamed 2                    | 170 -> 94 |
+| 03_ger-marketgarden    | 2523 | 0         | yes    | -                            | 267 -> 194|
+| 04_ger-seelowheights   | 2890 | 11        | yes    | -                            | 381 -> 47 |
+| 05_ger-kharkov         | 1531 | 0         | yes    | -                            | 285 -> 176|
+| 06_ger-battleforcaen   | 1341 | 0         | yes    | flak41 2, out 2              | 102 -> 73 |
+| 07_ger-crete           | 2370 | 0         | yes    | -                            | 336 -> 194|
+| 00b_eng-falaise        | 2185 | 1         | yes    | -                            | 256 -> 51 |
+| 01_eng-battleaxe       | 3180 | 19        | yes    | -                            | 493 -> 184|
+| 01b_eng-elalamein      | 954  | 0         | yes    | -                            | 72 -> 59  |
+| 02_eng-torch           | 2827 | 9         | yes    | -                            | 445 -> 176|
+| 02b_eng-husky          | 1565 | 6         | yes    | -                            | 194 -> 38 |
+| 03_eng-arnhem          | 2755 | 18        | yes    | -                            | 362 -> 74 |
+| 04_eng-tobruk          | 2816 | 8         | yes    | -                            | 267 -> 161|
+| 05_eng-scheldt         | 1663 | 0         | yes    | -                            | 244 -> 41 |
+| 06_eng-wadiakarit      | 1230 | 0         | yes    | -                            | 195 -> 140|
+| 07_eng-narvik          | 2405 | 0         | yes    | -                            | 401 -> 114|
+| 00b_rus-iskra          | 2188 | 1         | yes    | renamed 2, out 1             | 305 -> 236|
+| 01_rus-smolensk        | 3274 | 4         | yes    | renamed 2                    | 433 -> 55 |
+| 01b_rus-leningrad      | 901  | 0         | yes    | -                            | 124 -> 87 |
+| 02_rus-koenigsberg     | 0    | 0         | equal  | -                            | 579       |
+| 02b_rus-sevastopol     | 1485 | 3         | yes    | renamed 2                    | 173 -> 24 |
+| 03_rus-manchuria       | 2968 | 1         | yes    | renamed 2                    | 151 -> 45 |
+| 04_rus-kursk           | 2675 | 0         | yes    | renamed 2                    | 356 -> 30 |
+| 05_rus-debrecen        | 1663 | 2         | yes    | -                            | 177 -> 37 |
+| 06_rus-tarnopol        | 1183 | 0         | yes    | -                            | 203 -> 136|
+| 07_rus-balaton         | 2465 | 0         | yes    | -                            | 260 -> 49 |
+| 00b_jap-marianaislands | 2081 | 0         | yes    | renamed 6                    | 155 -> 30 |
+| 01_jap-khalkhingol     | 2753 | 11        | yes    | renamed 6                    | 194 -> 34 |
+| 01b_jap-burma          | 0    | 0         | equal  | -                            | 29        |
+| 02_jap-singapore       | 0    | 0         | equal  | -                            | 198       |
+| 02b_jap-guinea         | 0    | 0         | equal  | -                            | 97        |
+| 03_jap-iwojima         | 0    | 0         | equal  | -                            | 211       |
+| 04_jap-okinawa         | 3109 | 0         | yes    | -                            | 181 -> 29 |
+| 05_jap-peleliu         | 1727 | 0         | yes    | -                            | 139 -> 36 |
+| 06_jap-huon            | 0    | 0         | yes    | supply box block back        | 38        |
+| 07_jap-carolineislands | 0    | 0         | equal  | -                            | 158       |
+
+What the mod fixes that RobZ still had wrong: soldiers on RobZ breeds in places, 4600 TexMod lines the editor
+dropped (most of the 5970 misfits), more ammunition, the Pomerania lone Soviet, mines in starting trucks. What RobZ
+has that the mod lacks (kept): the ammunition kind fixes, the 243 breed fixes where the mod did not touch the line,
+the in-place breeds and units, the shared include, the tutorial.
+
+### 15.4 Weapons and units to RobZ standards (integrate.js FILES / DEFS)
+
+Sources [H]: W1 Wikipedia "MG 151 cannon"; W2 "North American P-51 Mustang"; W3 "RS-82 (rocket family)"; W4 "High
+Velocity Aircraft Rocket"; W5 de.wikipedia "8,8-cm-Flak 41".
+
+| item / unit           | src | real                                | RobZ now                                   |
+|-----------------------|-----|-------------------------------------|--------------------------------------------|
+| 20mm_mg151 (bf109g,   | W1  | 600-750 rpm; 705 m/s AP, 805 mine;  | speed 705, rate 700, damage_100 24 / 17 /  |
+| il-2), in place       |     | AP 10-12 mm at 300 m, 60 deg        | 12 / 8 / 6 at 20-250 [E]                   |
+| p-51mustang guns      | W2  | six .50 AN/M2, 1880 rounds          | browning_an_m2, ammo hmgun 1880            |
+| arl_rs82.ammo (new)   | W3  | 6.8 kg, 0.45 kg explosive           | size_small, fg_rocket_medium 1.6, mass 6.8 |
+| arl_hvar.ammo (new)   | W4  | 61 kg, 3.4 kg TNT / Comp B          | shell_verybig, fg_rocket_medium 8.4, 61 kg |
+| arl_il2, arl_mustang  | -   | base launchers, in place            | fill arl_rs82 / arl_hvar; base speed kept  |
+| il-2 load             | W3  | 8 RS-82                             | ammo katusha 8 -> arl_rs82 8               |
+| bf109g load           | -   | no rocket launcher on the def       | ammo katusha 8 commented out               |
+| air_bombju87,         | -   | -                                   | {from "air_bomb"}, own entity; base blast  |
+| air_bomb_500lb,       |     |                                     | kept [E]                                   |
+| air_new_bomb (new)    |     |                                     |                                            |
+| flak41, in place      | W5  | 8000 kg firing, 11,200 kg travelling| mass 7800 -> 11200, robz_gun_g3 -> g4      |
+
+Rocket filler value = 0.6 + 2.3 x filler kg, a fit of the RobZ rocket lines (calliope, nebel41, Land Mattress,
+katusha) [I]. Weight convention: RobZ gun defs carry the travelling weight (flak18 / flak37 7800 kg; the Flak 36 is
+about 5 t in firing position and 7.4 t travelling), so the Flak 41 takes 11,200 kg; over 8000 kg = robz_gun_g4 by
+the inplace.js crash rule. This answers Set 199 (N-249 OPEN 7, flak 41 weight): closed.
+Left base: bomb_dropper, bomb_dropper_il2, air_bomb, air_bomb_il2 (bomb blast on the base values; no RobZ bomb
+scale exists yet), a6m_m21_86 and ju-52 guns (RobZ dshk / mg34 already), the il-2 cannon (real ShVAK / VYa, MG 151
+class figures used [E]). The 18 copied breeds are RobZ 1.28.1 kits: every item resolves, taken as RobZ [I].
+
+### 15.5 Checks
+
+verify.js (part 8 new): VERIFY OK; missions 52, references 233823 with 0 unresolved, braces 0 bad, intMerged 42,
+intFiles 26, intBad 0, in-place breeds 87 / units 20 with 0 bad. integrate.js --check: 0 files (rerun safe).
+TexMod 6026 -> 1584 lines not fitting (5970 -> 1535 on in-place breeds); no misfit variant is missing from every
+picture of the game and the mod, so none was dropped (each could fit a RobZ skin: an owner choice, N-249 OPEN 1).
+Wrong-kind ammunition (integrate.js reading: every inventory item of a placed unit against its def guns): 179 left,
+all present in the RobZ copy before this job (mostly .50 belts on US tanks whose roof gun the reading misses, and
+type99 / arisaka / mg_mauser crew supply), plus 1 m3stuart_early Thompson magazine (crew supply). milint over the
+mod: 153 before, 153 after (a middle run had 155: the dison / huon dangling id 0x8136, fixed by putting the
+block back).
+Text keys: 2 mission text keys have no .lng line (officer_capture1 in kharkov, officer_enemy_coastbattery in
+crete); both are base game gaps, not from the mod: left.

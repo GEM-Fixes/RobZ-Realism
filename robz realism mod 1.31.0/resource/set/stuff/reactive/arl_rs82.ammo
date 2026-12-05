@@ -1,0 +1,25 @@
+; ==============================================================================================================
+; arl_rs82.ammo - RS-82 air rocket of the il-2 (arl_il2), new mod file
+; 2026-12-05 owner: "Then update any weapons and vehicles to robz standards".
+; Real [H] (Wikipedia "RS-82 (rocket family)"): 6.8 kg, 0.45 kg explosive, 340 m/s.
+; RobZ: filler group size_small (to 1.25 kg); fg_rocket_medium 1.6 = 0.6 + 2.3 x 0.45 (fit of the RobZ rocket lines) [I].
+; The base il-2 fired "ammo arl" (base arl.ammo, a 42 kg rocket, shared with other users: left as it is).
+; Built by build/singleonly/integrate.js (job spintegrate). Not run in the game [T].
+; ==============================================================================================================
+
+{bullet
+	{tag "shell fg bomb"}
+	{tag "size_small"}	; filler group, 0.45 kg
+	{inventory
+		{size 6 1}
+		{weight 100}
+	}
+	{mass 6.8}
+	{entity "katusha_ammo"}
+	{view "katusha_ammo"
+		{tail "rocket_smoke" "tail"}
+	}
+	{detonationThickness 1}
+	{applyProjectile}
+	("fg_rocket_medium" args 1.6)
+}

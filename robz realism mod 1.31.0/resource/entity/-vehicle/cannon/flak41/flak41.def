@@ -69,9 +69,9 @@
 		}
 	}
 
-	{mass 7800}
+	{mass 11200}	; 2026-12-05 owner: "Fix flak 41 weight" - was 7800; 11,200 kg in travelling order (de.wikipedia 8,8-cm-Flak 41: Masse in Transportstellung 11.200 kg, 8000 kg in firing position) [H]; RobZ gun defs carry the travelling weight (flak18 / flak37 7800, the Flak 36 is about 5 t in firing position)
 	; ---- RobZ block (build/singleonly/inplace.js), values from the donor flak18 [E] ----
-	{props "robz_gun_g3"}	; crash class by the def mass 7800 kg, rules in robz_crash.inc
+	{props "robz_gun_g4"}	; 2026-12-05 owner: "Fix flak 41 weight" - was robz_gun_g3 (by the old mass 7800); g4 = over 8000 kg (inplace.js crash rule, robz_crash.inc)
 	; armour areas of flak18 (an area the donor leaves at 0 for its own volumes is left out)
 	{armor
 		{setting "turret"

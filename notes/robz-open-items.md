@@ -8500,7 +8500,7 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   figures apply instead of the 12 cm L/50 class; my pick keep the name the base gives. (5) plane weapons
                   (20mm_mg151, arl_il2, arl_mustang, bomb droppers) are base-only too, not built; my pick a follow-up
                   job on the same rule. (6) mortars carry the donor loads (12-18 rounds, base 120 fg); my pick keep. (7)
-                  flak41 crash class g3 (def mass 7800, real about 11 t = g4) from N-247 still open; my pick g4. (8)
+                  flak41 crash class g3 (def mass 7800, real about 11 t = g4) from N-247: ANSWERED N-250 (g4). (8)
                   rangescale seed has no group row for 120mm_l50 / 88mm_flak41 (tool repo, fix-later). Load first in the
                   game: 07_eng-narvik, 01_usa-overlord, 06_rus-tarnopol, 00_tutorial, a radioman and a scout mission;
                   read game.log. Not in any deploy. Records: E:/arsenal-tmp/wave23/spinplace.records.md.
@@ -8517,6 +8517,27 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   it when the wave is quiet. (3) swap rollback path (exit 6) not forced in a test [T]. (4) game: start
                   the stripped copy once, read game.log for parse errors [T]. Records:
                   E:/arsenal-tmp/wave23/deployscripts.records.md.
+            N-250 RESULT 16:42 2026-12-05 mod Vanilla Skirmish Missions for RobZ merged in (job spintegrate), owner:
+                  "Integrate this mod that fixes them. ... Then update any weapons and vehicles to robz standards.
+                  Fix any other edge errors  Fix flak 41 weight". Mod by bro918, Workshop 2299577549, made with RobZ
+                  1.28.1 (131 files: 50 missions, 81 breeds). DONE [T]: build/singleonly/integrate.js (new, rerun
+                  safe, --check 0 left), verify.js part 8. 42 missions merged 3-way (base git 71c7d1db6, mod wins
+                  the 238 conflict hunks), 8 equal; 18 breeds RobZ lacked copied (16 unused); 24 item renames, 7
+                  wrong-kind lines out, 2 flak41 rounds, 3 p-51 load lines, 2 linked entity blocks put back. Plane
+                  weapons: 20mm_mg151 rebuilt [H/E], p-51 on browning_an_m2 + hmgun 1880 + new arl_hvar.ammo, il-2
+                  on new arl_rs82.ammo, bf109g rockets out, 3 bomb ammo files {from air_bomb}. Flak 41: mass 7800 ->
+                  11200 (travelling, de.wikipedia [H]), robz_gun_g3 -> g4. This answers Set 199 (N-249 OPEN 7,
+                  flak 41 weight), closed. VERIFY OK, milint 153 / 153, TexMod not fitting 6026 -> 1584 (in-place
+                  breeds 5970 -> 1535). CREDITS.txt: mod and author added. OPEN: (1) OWNER: a public release with
+                  the mod files needs bro918's permission; my pick ask before the next release. (2) il-2 cannon uses
+                  the MG 151/20 figures for its ShVAK / VYa [E]; my pick keep. (3) bombs keep the base air_bomb
+                  blast; my pick a follow-up job on real figures. (4) 16 copied breeds unused, ger2 ap_miner /
+                  at_miner override base breeds; my pick keep. (5) 1535 TexMod misfits on in-place breeds (= N-249
+                  OPEN 1); my pick leave. (6) bf109g ammo air_bomb_il2 2 with no dropper; my pick leave. (7) 2 base
+                  text keys missing (officer_capture1 kharkov, officer_enemy_coastbattery crete); my pick leave. Load
+                  first in the game: 01_usa-overlord (p-51), 02b_rus-sevastopol (il-2), 06_ger-battleforcaen
+                  (flak41), 06_usa-dison, 02_usa-carentan, 00b_jap-marianaislands; read game.log for unknown entity,
+                  item, place lines. Not in any deploy. Records: E:/arsenal-tmp/wave23/spintegrate.records.md.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

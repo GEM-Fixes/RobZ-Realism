@@ -3,6 +3,11 @@
 		{Position 1362.59 6830.12}
 		{xform zl -91.67}
 		{Impregnability full}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 3}
 		{MID 379}
 		{Able "personage"}
@@ -13,6 +18,11 @@
 		{Position 1334.05 6828.28}
 		{xform zl -92.34}
 		{Impregnability full}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 3}
 		{MID 51}
 		{NameId 36 15}
@@ -28,6 +38,11 @@
 	{Human "mp/eng/medic" 0x80ee
 		{Position 41.41 6743.82}
 		{xform zl -90}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 121}
 		{Able "personage"}
@@ -41,44 +56,56 @@
 			{SoundName "world/skirmish_environment/open_ground_day2"}
 		}
 	}
-	{Human "mp/eng/at_rifle2" 0x807d
+	{Human "mp/eng/eng_anzac_at_rifle" 0x807d
 		{Position -33.34 6653.89}
 		{xform zl -90}
-		{TexMod "gertest17"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 41}
 		{Able "personage"}
-		{NameId 34 98}
+		{Weaponry
+			{State
+				{AccuracyByMotion
+					{value 0.793201}
+					{prevposition -47.4386 6644.47 17.3586}
+					{prevdirection -0.954438 -0.261403 -0.143933}
+				}
+			}
+		}
+		{NameId 54 35}
 		{LastItem "sten_mk2"}
 		{FsmState "stand"}
 	}
-	{Human "mp/eng/at_rifle" 0x807f
+	{Human "mp/eng/eng_anzac_at_rifle" 0x807f
 		{Position -8.01 6651.53}
 		{xform zl -91.26}
-		{TexMod "face11"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 42}
 		{Able "personage"}
-		{NameId 23 83}
+		{NameId 80 99}
 		{LastItem "boyes"}
 		{FsmState "stand"}
 	}
 	{Human "mp/eng/rifle2" 0xc028
 		{Position 41.75 6643.43}
 		{xform zl -90}
-		{TexMod "face29"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 40}
 		{Able "personage"}
-		{Weaponry
-			{State
-				{AccuracyByMotion
-					{value 0.7}
-					{prevposition 34.9505 6626.5 20.6662}
-					{prevdirection -0.479744 -0.869147 -0.120123}
-				}
-			}
-		}
 		{NameId 60 82}
 		{LastItem "em3"}
 		{FsmState "stand"}
@@ -86,16 +113,20 @@
 	{Human "mp/eng/rifle2" 0xc029
 		{Position 73.03 6642.66}
 		{xform zl -90}
-		{TexMod "face40"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 43}
 		{Able "personage"}
 		{Weaponry
 			{State
 				{AccuracyByMotion
-					{value 0.7}
-					{prevposition 58.9445 6632.64 19.7304}
-					{prevdirection -0.923457 -0.344271 -0.169427}
+					{value 0.828199}
+					{prevposition 63.5703 6626.95 19.31}
+					{prevdirection -0.691874 -0.701151 -0.172334}
 				}
 			}
 		}
@@ -106,7 +137,11 @@
 	{Human "mp/eng/rifle2" 0xc02d
 		{Position 70.47 6668.53}
 		{xform zl -90}
-		{TexMod "face16"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 44}
 		{Able "personage"}
@@ -117,7 +152,11 @@
 	{Human "mp/eng/rifle2" 0xc030
 		{Position 40.67 6692.7}
 		{xform zl -90}
-		{TexMod "gertest16"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 46}
 		{Able "personage"}
@@ -128,7 +167,11 @@
 	{Human "mp/eng/smg2" 0xc032
 		{Position 39.45 6718.67}
 		{xform zl -90}
-		{TexMod "gertest3"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 49}
 		{Able "personage"}
@@ -139,7 +182,11 @@
 	{Human "mp/eng/smg2" 0xc034
 		{Position 67.84 6693.09}
 		{xform zl -90}
-		{TexMod "face17"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 50}
 		{Able "personage"}
@@ -150,6 +197,11 @@
 	{Human "mp/eng/mgun" 0xc035
 		{Position 68.02 6744.15}
 		{xform zl -90}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 57}
 		{Able "personage"}
@@ -160,7 +212,11 @@
 	{Human "mp/eng/rifle2" 0xc036
 		{Position 40.34 6667.57}
 		{xform zl -90}
-		{TexMod "gertest7"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 58}
 		{Able "personage"}
@@ -168,84 +224,107 @@
 		{LastItem "em3"}
 		{FsmState "stand"}
 	}
-	{Human "mp/eng/squadleader" 0xe002
+	{Human "mp/eng/eng_rifle_grenadier" 0xe002
 		{Position -11.92 6042.55}
 		{xform zl -78.59}
-		{TexMod "face34"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 3}
 		{Able "personage"}
-		{NameId 15 63}
-		{LastItem "sten_v"}
+		{NameId 26 79}
+		{LastItem "em3"}
 		{FsmState "stand"}
 	}
-	{Human "mp/eng/at_rifle2" 0xe005
+	{Human "mp/eng/eng_smg" 0xe005
 		{Position 39.55 6069.04}
 		{xform zl -87.34}
-		{TexMod "gertest13"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 4}
 		{Able "personage"}
-		{Weaponry
-			{State
-				{AccuracyByMotion
-					{value 0.6832}
-					{prevposition 37.412 6051.63 9.59497}
-					{prevdirection -0.348135 -0.936284 -0.0466268}
-				}
-			}
-		}
-		{NameId 63 14}
-		{LastItem "sten_mk2"}
+		{NameId 76 20}
+		{LastItem "em3"}
 		{FsmState "stand"}
 	}
-	{Human "mp/eng/rifle" 0xa000
+	{Human "mp/eng/eng_rifle_scot" 0xa000
 		{Position 15.49 6069.97}
 		{xform zl -97.69}
 		{TexMod "gertest10"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 5}
 		{Able "personage"}
-		{NameId 21 66}
+		{NameId 24 27}
 		{LastItem "em3"}
 		{FsmState "stand"}
 	}
-	{Human "mp/eng/rifle" 0xa004
+	{Human "mp/eng/eng_mgun_assist_scot" 0xa004
 		{Position 19.5 6101.47}
 		{xform zl -91.4}
-		{TexMod "gertest11"}
+		{TexMod "face13"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 6}
 		{Able "personage"}
-		{NameId 4 62}
+		{NameId 70 72}
 		{LastItem "em3"}
 		{FsmState "stand"}
 	}
-	{Human "mp/eng/mgun" 0xa009
+	{Human "mp/eng/eng_rifle_scot" 0xa009
 		{Position 13.4 6040.73}
 		{xform zl -98.86}
-		{TexMod "face31"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 8}
 		{Able "personage"}
-		{NameId 39 34}
+		{NameId 62 73}
 		{LastItem "bren"}
 		{FsmState "stand"}
 	}
-	{Human "mp/eng/rifle" 0xa00d
+	{Human "mp/eng/eng_mgun_scot" 0xa00d
 		{Position 48.02 6100.51}
 		{xform zl -93.67}
 		{TexMod "face15"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 9}
 		{Able "personage"}
-		{NameId 56 37}
+		{NameId 42 78}
 		{LastItem "em3"}
 		{FsmState "stand"}
 	}
 	{Human "mp/eng/medic" 0xa00f
 		{Position -38.88 6069.56}
 		{xform zl -98.16}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 10}
 		{Able "personage"}
@@ -253,64 +332,75 @@
 		{LastItem "em3"}
 		{FsmState "stand"}
 	}
-	{Human "mp/eng/eng_paratroopr_em2" 0x8089	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was mp/eng/para5
+	{Human "mp/eng/eng_paratroopr_em2" 0x8089
 		{Position 123.8 6652.78}
 		{xform zl -108.75}
-		{TexMod "face3"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 11}
 		{Able "personage"}
-		{NameId 56 9}
+		{NameId 27 86}
 		{LastItem "em2"}
 		{FsmState "stand"}
 	}
-	{Human "mp/eng/smg" 0x809b
+	{Human "mp/eng/eng_rifle_scot" 0x809b
 		{Position 47.92 6132.84}
 		{xform zl -67.6}
-		{TexMod "face37"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 20}
 		{Able "personage"}
-		{NameId 30 93}
+		{NameId 54 102}
 		{LastItem "sten_mk2"}
 		{FsmState "stand"}
 	}
-	{Human "mp/eng/smg" 0x809d
+	{Human "mp/eng/eng_rifle_scot" 0x809d
 		{Position -8.64 6099.95}
 		{xform zl -100.06}
-		{TexMod "face3"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 21}
 		{Able "personage"}
-		{Weaponry
-			{State
-				{AccuracyByMotion
-					{value 0.7}
-					{prevposition -18.3494 6087.09 6.558}
-					{prevdirection -0.654288 -0.744289 -0.133948}
-				}
-			}
-		}
-		{NameId 46 64}
+		{NameId 72 50}
 		{LastItem "sten_mk2"}
 		{LastThrowItem "m61 grenade"}
 		{FsmState "stand"}
 	}
-	{Human "mp/eng/smg" 0xc001
+	{Human "mp/eng/eng_rifle_scot" 0xc001
 		{Position -35.97 6135.8}
 		{xform zl -96.44}
-		{TexMod "face17"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 22}
 		{Able "personage"}
-		{NameId 78 75}
+		{NameId 25 90}
 		{LastItem "sten_mk2"}
 		{FsmState "stand"}
 	}
 	{Human "mp/eng/medic" 0xc006
 		{Position 20.18 6135.65}
 		{xform zl -98.6}
-		{TexMod "face3"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 48}
 		{Able "personage"}
@@ -318,25 +408,34 @@
 		{LastItem "em3"}
 		{FsmState "stand"}
 	}
-	{Human "mp/eng/rifle" 0xa001
+	{Human "mp/eng/eng_rifle_scot" 0xa001
 		{Position -11.17 6137.9}
 		{xform zl -96.95}
-		{TexMod "gertest7"}
+		{TexMod "face8"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 55}
 		{Able "personage"}
-		{NameId 6 30}
+		{NameId 4 13}
 		{LastItem "em3"}
 		{FsmState "stand"}
 	}
-	{Human "mp/eng/smg" 0xa006
+	{Human "mp/eng/eng_rifle_scot" 0xa006
 		{Position -33.88 6100.41}
 		{xform zl -97.67}
-		{TexMod "face2"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 56}
 		{Able "personage"}
-		{NameId 11 88}
+		{NameId 12 95}
 		{LastItem "sten_mk2"}
 		{FsmState "stand"}
 	}
@@ -445,13 +544,27 @@
 		{Player 0}
 		{MID 18}
 	}
-	{Human "mp/eng/rifle" 0xe006
+	{Human "mp/eng/eng_at_rifle" 0xe006
 		{Position -8.29 6069.66}
 		{xform zl -87.69}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 23}
 		{Able "personage"}
-		{NameId 74 61}
+		{Weaponry
+			{State
+				{AccuracyByMotion
+					{value 0.787584}
+					{prevposition -29.4319 6055.96 4.90918}
+					{prevdirection -0.927662 -0.349584 -0.131282}
+				}
+			}
+		}
+		{NameId 58 79}
 		{LastItem "em3"}
 		{FsmState "stand"}
 	}
@@ -461,7 +574,12 @@
 	{Human "mp/eng/rifle" 0x8067
 		{Position 170.94 5320.14}
 		{xform zl -50.8}
-		{TexMod "face24"}
+		{TexMod "face19"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 24}
 		{Able "personage"}
@@ -480,6 +598,11 @@
 		{Position 370.52 5479.84}
 		{xform zl -51.83}
 		{TexMod "face11"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 25}
 		{Able "personage"}
@@ -497,6 +620,11 @@
 	{Human "mp/eng/rifle" 0x806b
 		{Position 395.97 5501.41}
 		{xform zl -51.72}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 30}
 		{Able "personage"}
@@ -514,7 +642,12 @@
 	{Human "mp/eng/rifle" 0x806d
 		{Position -261.54 5352.55}
 		{xform zl -131.95}
-		{TexMod "face15"}
+		{TexMod "face7"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 31}
 		{Able "personage"}
@@ -532,7 +665,12 @@
 	{Human "mp/eng/rifle" 0x806f
 		{Position 50.04 5225.73}
 		{xform zl -56.03}
-		{TexMod "face13"}
+		{TexMod "gertest14"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 37}
 		{Able "personage"}
@@ -551,6 +689,11 @@
 		{Position -236.62 5330.16}
 		{xform zl -131.95}
 		{TexMod "face2"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 39}
 		{Able "personage"}
@@ -579,7 +722,12 @@
 	{Human "mp/eng/rifle" 0xc005
 		{Position 102.07 5263.95}
 		{xform zl -50.8}
-		{TexMod "face29"}
+		{TexMod "face10"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 53}
 		{Able "personage"}
@@ -597,7 +745,11 @@
 	{Human "mp/eng/rifle2" 0xc008
 		{Position 27.43 5204.88}
 		{xform zl -43.99}
-		{TexMod "face10"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 59}
 		{Able "personage"}
@@ -615,7 +767,11 @@
 	{Human "mp/eng/rifle2" 0xc00b
 		{Position -29.93 5208.71}
 		{xform zl -122.01}
-		{TexMod "face22"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 60}
 		{Able "personage"}
@@ -633,7 +789,11 @@
 	{Human "mp/eng/rifle2" 0xc00f
 		{Position 8.74 5193.97}
 		{xform zl -61.03}
-		{TexMod "face2"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 61}
 		{Able "personage"}
@@ -651,127 +811,141 @@
 	{Human "mp/eng/smg" 0xc013
 		{Position -21.97 5361.47}
 		{xform zl -2.37 y 0.08 zw -87.63}
-		{TexMod "face33"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 63}
 		{Able "personage"}
 		{NameId 33 48}
 		{LastItem "sten_mk2"}
 	}
-	{Human "mp/ger/grenadier_rifle" 0xe000
+	{Human "mp/ger/ger_grenadier_rifle_44" 0xe000
 		{Position -1554.87 6750.78}
 		{xform zl 80}
-		{TexMod "heer_splitter"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 65}
-		{NameId 23 133}
+		{NameId 102 46}
 		{LastItem "mauzer"}
 		{FsmState "stand"}
 	}
-	{Human "mp/ger/grenadier_smg" 0xe007
+	{Human "mp/ger/ger_grenadier_rifle_44" 0xe007
 		{Position -1519.65 6752.3}
 		{xform zl 90}
-		{TexMod "heer_splitter"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 68}
-		{Weaponry
-			{State
-				{AccuracyByMotion
-					{value 0.7}
-					{prevposition -1509.32 6760.45 -20.3057}
-					{prevdirection 0.9495 0.269061 -0.16142}
-				}
-			}
-		}
-		{NameId 12 135}
+		{NameId 120 100}
 		{LastItem "mp40"}
 		{FsmState "stand"}
 	}
-	{Human "mp/ger/grenadier_smg" 0x9001
+	{Human "mp/ger/ger_grenadier_ober_44" 0x9001
 		{Position -1554.03 6780.93}
 		{xform zl 90}
-		{TexMod "face3"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 69}
-		{Weaponry
-			{State
-				{AccuracyByMotion
-					{value 0.7}
-					{prevposition -1550.04 6794.61 -20.127}
-					{prevdirection 0.475006 0.872233 -0.11653}
-				}
-			}
-		}
-		{NameId 88 36}
-		{LastItem "mp40"}
+		{NameId 141 29}
+		{LastItem "mauzer"}
 		{FsmState "stand"}
 	}
-	{Human "mp/ger/grenadier_mg" 0x9004
+	{Human "mp/ger/ger_grenadier_sa_44" 0x9004
 		{Position -1549.6 6662.91}
 		{xform zl 90}
-		{TexMod "face2"}
-		{Player 1}
-		{MID 70}
-		{NameId 119 93}
-		{LastItem "mg42_inf"}
-		{FsmState "stand"}
-	}
-	{Human "mp/ger/grenadier_rifle" 0x9007
-		{Position -1517.75 6721.97}
-		{xform zl 80}
-		{TexMod "face4"}
-		{Player 1}
-		{MID 71}
-		{NameId 25 15}
-		{LastItem "mauzer"}
-		{FsmState "stand"}
-	}
-	{Human "mp/ger/grenadier_rifle" 0x9009
-		{Position -1553.18 6719.09}
-		{xform zl 80}
-		{Player 1}
-		{MID 72}
-		{NameId 86 77}
-		{LastItem "mauzer"}
-		{FsmState "stand"}
-	}
-	{Human "mp/ger/grenadier_rifle" 0x900b
-		{Position -1515.3 6693.12}
-		{xform zl 80}
-		{TexMod "face3"}
-		{Player 1}
-		{MID 73}
-		{NameId 110 129}
-		{LastItem "mauzer"}
-		{FsmState "stand"}
-	}
-	{Human "mp/ger/grenadier_rifle" 0x900d
-		{Position -1552.38 6693.7}
-		{xform zl 92.64}
-		{TexMod "heer_splitter"}
-		{Player 1}
-		{MID 74}
-		{Weaponry
-			{State
-				{AccuracyByMotion
-					{value 0.6676}
-					{prevposition -1549.58 6712.73 -18.7744}
-					{prevdirection 0.348462 0.936163 -0.0466268}
-				}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
 			}
 		}
-		{NameId 9 86}
+		{Player 1}
+		{MID 70}
+		{NameId 107 71}
 		{LastItem "mauzer"}
 		{FsmState "stand"}
 	}
-	{Human "mp/ger/grenadier_smg" 0x900f
+	{Human "mp/ger/ger_grenadier_rifle_44" 0x9007
+		{Position -1517.75 6721.97}
+		{xform zl 80}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
+		{Player 1}
+		{MID 71}
+		{NameId 131 61}
+		{LastItem "mauzer"}
+		{FsmState "stand"}
+	}
+	{Human "mp/ger/ger_grenadier_rifle_44" 0x9009
+		{Position -1553.18 6719.09}
+		{xform zl 80}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
+		{Player 1}
+		{MID 72}
+		{NameId 75 81}
+		{LastItem "mauzer"}
+		{FsmState "stand"}
+	}
+	{Human "mp/ger/ger_grenadier_rifle_44" 0x900b
+		{Position -1515.3 6693.12}
+		{xform zl 80}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
+		{Player 1}
+		{MID 73}
+		{NameId 54 29}
+		{LastItem "mauzer"}
+		{FsmState "stand"}
+	}
+	{Human "mp/ger/ger_grenadier_rifle_44" 0x900d
+		{Position -1552.38 6693.7}
+		{xform zl 92.64}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
+		{Player 1}
+		{MID 74}
+		{NameId 107 123}
+		{LastItem "mauzer"}
+		{FsmState "stand"}
+	}
+	{Human "mp/ger/ger_grenadier_mg" 0x900f
 		{Position -1514.4 6661.98}
 		{xform zl 63.54}
-		{TexMod "heer_splitter"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 75}
-		{NameId 75 109}
-		{LastItem "mp40"}
+		{NameId 60 96}
+		{LastItem "mauzer"}
 		{FsmState "stand"}
 	}
 	{Entity "bedford" 0x807c
@@ -789,19 +963,14 @@
 	{Human "mp/eng/squadleader2" 0xc00c
 		{Position 69.96 6718.98}
 		{xform zl -90}
-		{TexMod "face36"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 33}
 		{Able "personage"}
-		{Weaponry
-			{State
-				{AccuracyByMotion
-					{value 0.6464}
-					{prevposition 78.7308 6711.28 23.8979}
-					{prevdirection 0.0859758 -0.996298 -0.000585891}
-				}
-			}
-		}
 		{NameId 47 74}
 		{LastItem "sten_v"}
 		{FsmState "stand"}
@@ -810,6 +979,11 @@
 		{Position -63.03 6655.34}
 		{xform zl -90}
 		{TexMod "face24"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 34}
 		{Able "personage"}
@@ -817,30 +991,31 @@
 		{LastItem "flame_thrower"}
 		{FsmState "stand"}
 	}
-	{Human "mp/eng/flamer2" 0x9005
+	{Human "mp/eng/eng_smg" 0x9005
 		{Position -90.87 6654.7}
 		{xform zl -90}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 35}
-		{NameId 24 41}
+		{NameId 8 54}
 		{LastItem "sten_mk2"}
 		{FsmState "stand"}
 	}
 	{Human "mp/eng/sturmovik4b" 0xb002
 		{Position 179.95 6678.66}
 		{xform zl -90}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 38}
 		{Able "personage"}
-		{Weaponry
-			{State
-				{AccuracyByMotion
-					{value 0.600881}
-					{prevposition 173.273 6661.21 25.4963}
-					{prevdirection -0.952953 -0.302543 0.0186767}
-				}
-			}
-		}
 		{NameId 69 9}
 		{LastItem "em3_vet"}
 		{FsmState "stand"}
@@ -848,7 +1023,11 @@
 	{Human "mp/eng/sturmovik6b" 0xb004
 		{Position 210.33 6679.34}
 		{xform zl -90}
-		{TexMod "face5"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 52}
 		{Able "personage"}
@@ -859,7 +1038,11 @@
 	{Human "mp/eng/sturmovik2" 0xb006
 		{Position 180.61 6701.88}
 		{xform zl -90}
-		{TexMod "face13"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 62}
 		{Able "personage"}
@@ -870,7 +1053,11 @@
 	{Human "mp/eng/sturmovik5" 0xb009
 		{Position 207.57 6701.78}
 		{xform zl -90}
-		{TexMod "gertest9"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 81}
 		{Able "personage"}
@@ -881,6 +1068,11 @@
 	{Human "mp/eng/sturmovik4b" 0xb011
 		{Position 208.48 6655.28}
 		{xform zl -90}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 84}
 		{Able "personage"}
@@ -891,6 +1083,11 @@
 	{Human "mp/eng/sturmovik" 0xb013
 		{Position 179.21 6653.6}
 		{xform zl -90}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 85}
 		{Able "personage"}
@@ -922,19 +1119,28 @@
 		{Able "personage"}
 		{NameId 12 94}
 	}
-	{Human "mp/ger/grenadier_rifle" 0xc010
+	{Human "mp/ger/ger_grenadier_rifle_44" 0xc010
 		{Position -1522.76 6782.18}
 		{xform zl 95.12}
-		{TexMod "gertest19"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 64}
-		{NameId 144 16}
+		{NameId 98 143}
 		{LastItem "mauzer"}
 		{FsmState "stand"}
 	}
 	{Human "mp/eng/rifle" 0x8072
 		{Position -219.96 5315.18}
 		{xform zl -131.95}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 67}
 		{Able "personage"}
@@ -952,7 +1158,12 @@
 	{Human "mp/eng/rifle" 0x8074
 		{Position 145.04 5299.01}
 		{xform zl -50.8}
-		{TexMod "face35"}
+		{TexMod "gertest9"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 102}
 		{Able "personage"}
@@ -1014,7 +1225,11 @@
 	{Human "mp/ger/rifle" 0x8080
 		{Position -754.56 3364.43}
 		{xform zl -2.37 y 0.08 zw 92.37}
-		{TexMod "face6"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 107}
 		{NameId 110 52}
@@ -1023,7 +1238,11 @@
 	{Human "mp/ger/rifle" 0x8083
 		{Position 268.77 3221.59}
 		{xform zl -2.37 y 0.08 zw 92.37}
-		{TexMod "heer_splitter"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 108}
 		{NameId 120 112}
@@ -1032,7 +1251,11 @@
 	{Human "mp/ger/rifle" 0x8085
 		{Position 830.65 3394.31}
 		{xform zl -2.37 y 0.08 zw 92.37}
-		{TexMod "face38"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 109}
 		{NameId 134 124}
@@ -1041,7 +1264,11 @@
 	{Human "mp/ger/rifle" 0x8087
 		{Position -289.95 3208.18}
 		{xform zl -2.37 y 0.08 zw 92.37}
-		{TexMod "heer_splitter"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 110}
 		{NameId 70 111}
@@ -1050,7 +1277,11 @@
 	{Human "mp/ger/rifle" 0x8088
 		{Position 4.87 2794.53}
 		{xform zl -82.2}
-		{TexMod "face17"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 111}
 		{NameId 141 82}
@@ -1067,7 +1298,11 @@
 	{Human "mp/ger/smg" 0x808b
 		{Position -457.28 3487.49}
 		{xform zl 90.35}
-		{TexMod "face36"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 113}
 		{NameId 43 37}
@@ -1084,7 +1319,11 @@
 	{Human "mp/ger/squadleader" 0x808d
 		{Position 903.48 1383.04}
 		{xform zl 147.57}
-		{TexMod "face5"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 114}
 		{NameId 37 141}
@@ -1101,7 +1340,11 @@
 	{Human "mp/ger/mgun" 0x8090
 		{Position -48.75 2940.09}
 		{xform zl 99.37}
-		{TexMod "heer_splitter"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 115}
 		{NameId 112 150}
@@ -1118,7 +1361,11 @@
 	{Human "mp/ger/rifle" 0x8096
 		{Position 618.31 3476.13}
 		{xform zl 90.35}
-		{TexMod "face39"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 116}
 		{NameId 135 5}
@@ -1135,7 +1382,11 @@
 	{Human "mp/ger/smg" 0x8097
 		{Position 318.74 3130.62}
 		{xform zl -7.28}
-		{TexMod "heer_splitter"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 117}
 		{NameId 61 150}
@@ -1152,7 +1403,11 @@
 	{Human "mp/ger/squadleader" 0x8098
 		{Position -582.04 2003.94}
 		{xform zl 89.55}
-		{TexMod "face32"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 118}
 		{NameId 39 34}
@@ -1169,7 +1424,11 @@
 	{Human "mp/ger/rifle" 0x80a1
 		{Position -89.24 2496.65}
 		{xform zl 135.03}
-		{TexMod "heer_splitter"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 120}
 		{NameId 134 111}
@@ -1186,7 +1445,11 @@
 	{Human "mp/ger/smg" 0x80a2
 		{Position -962.65 3240.26}
 		{xform zl 59.13}
-		{TexMod "face27"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 122}
 		{NameId 113 6}
@@ -1203,7 +1466,11 @@
 	{Human "mp/ger/squadleader" 0x80a3
 		{Position -269.13 2693.76}
 		{xform zl 119.34}
-		{TexMod "face15"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 123}
 		{NameId 13 121}
@@ -1220,7 +1487,11 @@
 	{Human "mp/ger/rifle2" 0x80a4
 		{Position 835.12 2898.47}
 		{xform zl 98.48}
-		{TexMod "face2"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 124}
 		{NameId 71 149}
@@ -1237,7 +1508,11 @@
 	{Human "mp/ger/rifle" 0x80a9
 		{Position -871.15 3205.44}
 		{xform zl 73.12}
-		{TexMod "gertest"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 125}
 		{NameId 5 48}
@@ -1254,7 +1529,11 @@
 	{Human "mp/ger/smg" 0x80aa
 		{Position -326.74 3136.53}
 		{xform zl 155.06}
-		{TexMod "gertest5"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 126}
 		{NameId 102 38}
@@ -1271,7 +1550,11 @@
 	{Human "mp/ger/squadleader" 0x80ab
 		{Position -0.92 3115.44}
 		{xform zl 73.73}
-		{TexMod "heer_splitter"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 127}
 		{NameId 56 132}
@@ -1288,7 +1571,11 @@
 	{Human "mp/ger/mgun" 0x80ac
 		{Position 437.11 1532.29}
 		{xform zl 90.63}
-		{TexMod "face6"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 128}
 		{NameId 139 142}
@@ -1305,7 +1592,11 @@
 	{Human "mp/ger/rifle" 0x80ae
 		{Position -97.15 2979.16}
 		{xform zl 96.46}
-		{TexMod "gertest19"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 129}
 		{NameId 67 121}
@@ -1322,7 +1613,11 @@
 	{Human "mp/ger/rifle" 0x80b0
 		{Position 807.58 3532.25}
 		{xform zl 90.35}
-		{TexMod "gertest15"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 130}
 		{NameId 89 90}
@@ -1339,7 +1634,11 @@
 	{Human "mp/ger/rifle" 0x80b2
 		{Position -55.12 3191.34}
 		{xform zl 90.35}
-		{TexMod "face1"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 131}
 		{NameId 120 36}
@@ -1356,7 +1655,11 @@
 	{Human "mp/ger/rifle" 0x80b4
 		{Position 112.97 2898.9}
 		{xform zl 87.88}
-		{TexMod "face24"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 132}
 		{NameId 56 35}
@@ -1373,7 +1676,11 @@
 	{Human "mp/ger/rifle" 0x80b6
 		{Position 6.26 2955.53}
 		{xform zl 62.41}
-		{TexMod "heer_splitter"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 133}
 		{NameId 41 84}
@@ -1390,7 +1697,11 @@
 	{Human "mp/ger/rifle" 0x80b8
 		{Position -88.33 2915.02}
 		{xform zl 99.68}
-		{TexMod "gertest12"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 134}
 		{NameId 48 121}
@@ -1407,7 +1718,11 @@
 	{Human "mp/ger/rifle" 0x80ba
 		{Position -714.45 3532.11}
 		{xform zl 90.35}
-		{TexMod "heer_splitter"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 135}
 		{NameId 116 69}
@@ -1425,7 +1740,11 @@
 	{Human "mp/ger/rifle" 0x80bc
 		{Position -331.71 3350.25}
 		{xform zl 90.35}
-		{TexMod "heer_splitter"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 136}
 		{NameId 96 36}
@@ -1442,7 +1761,11 @@
 	{Human "mp/ger/smg" 0x80bf
 		{Position 159.99 3461.26}
 		{xform zl 41.08}
-		{TexMod "face8"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 137}
 		{NameId 19 49}
@@ -1459,7 +1782,11 @@
 	{Human "mp/ger/smg" 0x80c1
 		{Position 979.05 3379.52}
 		{xform zl 80.65}
-		{TexMod "gertest18"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 138}
 		{NameId 100 129}
@@ -1476,7 +1803,11 @@
 	{Human "mp/ger/smg" 0x80c3
 		{Position 167.58 2883.63}
 		{xform zl 0.98}
-		{TexMod "gertest12"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 139}
 		{NameId 13 65}
@@ -1493,7 +1824,11 @@
 	{Human "mp/ger/smg" 0x80c5
 		{Position -192.09 2871.06}
 		{xform zl -173.83}
-		{TexMod "face19"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 140}
 		{NameId 111 14}
@@ -1511,7 +1846,11 @@
 	{Human "mp/ger/smg" 0x80c7
 		{Position -194.32 3028.45}
 		{xform zl 133.62}
-		{TexMod "face35"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 143}
 		{NameId 103 106}
@@ -1528,7 +1867,11 @@
 	{Human "mp/ger/smg" 0x80c9
 		{Position 171.72 3037.3}
 		{xform zl 48.04}
-		{TexMod "heer_splitter"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 144}
 		{NameId 1 128}
@@ -1545,7 +1888,11 @@
 	{Human "mp/ger/rifle" 0x80cb
 		{Position -33.3 2942.64}
 		{xform zl 99.37}
-		{TexMod "gertest15"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 146}
 		{NameId 22 98}
@@ -1571,7 +1918,11 @@
 	{Human "mp/ger/smg" 0x80d0
 		{Position 581.89 2241.81}
 		{xform zl 180}
-		{TexMod "heer_splitter"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 148}
 		{NameId 33 105}
@@ -1586,26 +1937,32 @@
 		{FsmState "snipe"}
 	}
 	{Human "mp/ger/rifle" 0x80d2
-		{Position 490.35 3498.39}
-		{xform zl 76.36}
-		{TexMod "heer_splitter"}
+		{Position 410.47 3560.47}
+		{xform zl -88.89 y 24.36 zw 173.66}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 149}
 		{NameId 69 69}
 		{LastItem "mauzer"}
 		{Cover
-			{sector 490.349 3498.39 {type "hide_squat"}
-				{wall 502.212 3475.83 468.251 3484.07}
-				{row 0}
-				{link 0x58fc}
+			{sector 410.472 3560.47 {type "terrain_lie"}
 			}
 		}
-		{FsmState "squat"}
+		{FsmState "lie"}
 	}
 	{Human "mp/eng/rifle" 0x80d5
 		{Position 76.11 5242.77}
 		{xform zl -50.78}
-		{TexMod "gertest12"}
+		{TexMod "face7"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 150}
 		{Able "personage"}
@@ -1623,7 +1980,11 @@
 	{Human "mp/eng/rifle2" 0x80d7
 		{Position -56.36 5215.74}
 		{xform zl -101.01}
-		{TexMod "gertest4"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 151}
 		{Able "personage"}
@@ -1641,15 +2002,29 @@
 	{Entity "skirmish_pointer" 0xc007
 		{Position 333.06 860.33 200}
 	}
-	{Human "mp/eng/at_rifle" 0xa003
+	{Human "mp/eng/eng_rifle_grenadier" 0xa003
 		{Position 39.91 6039.98}
 		{xform zl -97.69}
 		{TexMod "face24"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 156}
 		{Able "personage"}
-		{NameId 48 100}
-		{LastItem "boyes"}
+		{Weaponry
+			{State
+				{AccuracyByMotion
+					{value 0.7}
+					{prevposition 21.639 6029.47 4.98872}
+					{prevdirection -0.940013 -0.296969 -0.167887}
+				}
+			}
+		}
+		{NameId 39 82}
+		{LastItem "em3"}
 		{FsmState "stand"}
 	}
 	{Entity "kubel_mgun" 0x80bd
@@ -1677,6 +2052,11 @@
 		{Position -1329.06 6892.3}
 		{xform zl 100.98 y 3.29 zw -10.6}
 		{TexMod "face20"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 32}
 		{NameId 125 56}
@@ -1692,7 +2072,11 @@
 	{Human "mp/ger/rifle" 0xc00a
 		{Position -1422.94 6901.67}
 		{xform zl -178.05 y 15.9 zw -90.18}
-		{TexMod "face20"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 80}
 		{NameId 116 4}
@@ -1701,7 +2085,11 @@
 	{Human "mp/ger/rifle2" 0xc016
 		{Position -1526.27 6917.95}
 		{xform zl -124.65 y 1.98 zw -145.49}
-		{TexMod "face38"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 141}
 		{NameId 17 42}
@@ -1710,7 +2098,11 @@
 	{Human "mp/ger/rifle" 0xa00a
 		{Position -1426.37 6883.08}
 		{xform zl -2.38 y 0.08 zw 91.2}
-		{TexMod "heer_splitter"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 147}
 		{NameId 16 96}
@@ -1719,7 +2111,11 @@
 	{Human "mp/ger/rifle2" 0xa011
 		{Position -1543.64 6846.43}
 		{xform zl 175.99 y 12.16 zw -170.59}
-		{TexMod "gertest"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 157}
 		{NameId 22 118}
@@ -1728,7 +2124,11 @@
 	{Human "mp/ger/rifle2" 0xc00e
 		{Position -1526.22 6845.15}
 		{xform zl -172.25 y 9 zw -15.19}
-		{TexMod "gertest4"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 112}
 		{NameId 124 19}
@@ -1737,7 +2137,11 @@
 	{Human "mp/ger/squadleader2" 0xc011
 		{Position -1543.79 6877.85}
 		{xform zl 175.99 y 12.16 zw -170.59}
-		{TexMod "face10"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 142}
 		{NameId 100 7}
@@ -1746,7 +2150,11 @@
 	{Human "mp/ger/smg2" 0xc014
 		{Position -1525.23 6867.84}
 		{xform zl -142.41 y 2.6 zw -41.63}
-		{TexMod "heer_splitter"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 159}
 		{NameId 116 62}
@@ -1755,7 +2163,11 @@
 	{Human "mp/ger/smg2" 0xc01b
 		{Position -1525.63 6887.71}
 		{xform zl -174.36 y 8.73 zw -0.44}
-		{TexMod "face13"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 160}
 		{NameId 143 69}
@@ -1764,7 +2176,11 @@
 	{Human "mp/ger/mgun" 0xc01e
 		{Position -1525.72 6856.27}
 		{xform zl -174.36 y 8.73 zw -0.44}
-		{TexMod "face2"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 161}
 		{NameId 65 66}
@@ -1773,7 +2189,11 @@
 	{Human "mp/ger/rifle2" 0xc02c
 		{Position -1525.68 6877.75}
 		{xform zl -173.62 y 8.81 zw -5.31}
-		{TexMod "heer_splitter"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 162}
 		{NameId 43 53}
@@ -1782,6 +2202,11 @@
 	{Human "mp/ger/rifle2" 0xc02e
 		{Position -1543.31 6889}
 		{xform zl 174.2 y 11.96 zw 178.51}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 163}
 		{NameId 82 145}
@@ -1790,7 +2215,11 @@
 	{Human "mp/ger/smg2" 0xc02f
 		{Position -1543.71 6856.36}
 		{xform zl 175.39 y 12.1 zw -174.14}
-		{TexMod "heer_splitter"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 164}
 		{NameId 47 61}
@@ -1799,7 +2228,11 @@
 	{Human "mp/ger/smg2" 0xc031
 		{Position -1544.16 6866.31}
 		{xform zl 172.98 y 5.22 zw -176.74}
-		{TexMod "face36"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 165}
 		{NameId 112 7}
@@ -1808,6 +2241,11 @@
 	{Human "mp/ger/rifle" 0xc012
 		{Position 89.4 1571.55}
 		{xform zl 89.76}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 119}
 		{NameId 126 85}
@@ -1824,7 +2262,11 @@
 	{Human "mp/ger/rifle" 0xc01c
 		{Position 392.95 1504.59}
 		{xform zl 131.78}
-		{TexMod "gertest4"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 158}
 		{NameId 46 28}
@@ -1841,7 +2283,11 @@
 	{Human "mp/ger/rifle" 0xc022
 		{Position -118.19 1569.25}
 		{xform zl 88.56}
-		{TexMod "heer_splitter"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 167}
 		{NameId 3 1}
@@ -1858,7 +2304,11 @@
 	{Human "mp/ger/rifle" 0xc026
 		{Position 478.51 1505.31}
 		{xform zl 40.8}
-		{TexMod "face11"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 168}
 		{NameId 24 39}
@@ -1875,7 +2325,11 @@
 	{Human "mp/ger/smg2" 0xc017
 		{Position 747.09 2756.8}
 		{xform zl 158.13}
-		{TexMod "heer_splitter"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 92}
 		{NameId 144 131}
@@ -1965,7 +2419,12 @@
 	{Human "mp/eng/rifle" 0x9006
 		{Position 101.59 6841.19}
 		{xform zl -179.76 y 20.63 zw 89.88}
-		{TexMod "face7"}
+		{TexMod "face20"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 97}
 		{Able "personage"}
@@ -1976,6 +2435,11 @@
 		{Position 114.78 6840.86}
 		{xform zl -179.69 y 15.63 zw 89.8}
 		{TexMod "face38"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 169}
 		{Able "personage"}
@@ -2003,7 +2467,12 @@
 	{Human "mp/eng/rifle" 0xd005
 		{Position -177.39 6754.17}
 		{xform zl 86.59 y 8.54 zw -176.27}
-		{TexMod "face4"}
+		{TexMod "gertest9"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 171}
 		{Able "personage"}
@@ -2015,6 +2484,11 @@
 		{Position -154.88 6759.7}
 		{xform zl -8.18 y 3.56 zw -171.48}
 		{TexMod "gertest9"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 172}
 		{Able "personage"}
@@ -2034,15 +2508,19 @@
 		{Position 948.18 4314.16}
 		{xform zl 0.17}
 	}
-	{Human "mp/eng/smg" 0x80f1
+	{Human "mp/eng/eng_rifleman_smoke" 0x80f1
 		{Position -39.7 6041.87}
 		{xform zl -87.69}
-		{TexMod "face24"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 182}
 		{Able "personage"}
-		{NameId 11 0}
-		{LastItem "sten_mk2"}
+		{NameId 8 12}
+		{LastItem "em3"}
 		{FsmState "stand"}
 	}
 	{Entity "oerlikon" 0x80ea
@@ -2064,6 +2542,11 @@
 	{Human "mp/eng/rifle" 0x80ec
 		{Position -233.69 6761}
 		{xform zl 86.24 y 3.88 zw -176.2}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 19}
 		{Able "personage"}
@@ -2082,7 +2565,12 @@
 	{Human "mp/ger/tankman" 0x8107
 		{Position -992.45 6834.43}
 		{xform zl -174.51 y 10.97 zw -97.47}
-		{TexMod "face3"}
+		{TexMod "gertest4"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 190}
 		{NameId 107 70}
@@ -2133,6 +2621,12 @@
 	{Human "mp/ger/tankman" 0x811a
 		{Position -1321.83 6745.06}
 		{xform zl 86.86 y 3.05 zw 3.02}
+		{TexMod "face9"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 201}
 		{NameId 85 120}
@@ -2162,7 +2656,12 @@
 	{Human "mp/ger/oficer" 0x811b
 		{Position -531.93 1935.44}
 		{xform zl 118.74}
-		{TexMod "face14"}
+		{TexMod "face36"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 218}
 		{NameId 53 70}
@@ -2179,7 +2678,11 @@
 	{Human "mp/ger/at_rifle2" 0x811f
 		{Position -308.11 1804.8}
 		{xform zl -1.85}
-		{TexMod "heer_splitter"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 219}
 		{NameId 78 109}
@@ -2196,7 +2699,11 @@
 	{Human "mp/ger/rifle" 0x8120
 		{Position 249.67 1570.08}
 		{xform zl 87.61}
-		{TexMod "heer_splitter"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 220}
 		{NameId 3 131}
@@ -2213,7 +2720,11 @@
 	{Human "mp/ger/at_rifle" 0x8121
 		{Position -309.08 1772.21}
 		{xform zl -0.85}
-		{TexMod "face33"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 221}
 		{NameId 78 146}
@@ -2230,7 +2741,11 @@
 	{Human "mp/ger/rifle" 0xa005
 		{Position -498.33 2005.56}
 		{xform zl 89.9}
-		{TexMod "face13"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 222}
 		{NameId 112 3}
@@ -2247,7 +2762,11 @@
 	{Human "mp/ger/smg" 0xa00b
 		{Position -756.02 2008.11}
 		{xform zl 89.55}
-		{TexMod "face7"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 223}
 		{NameId 118 93}
@@ -2264,7 +2783,11 @@
 	{Human "mp/ger/elite" 0xe001
 		{Position -494.78 6824.12}
 		{xform zl -90}
-		{TexMod "face29"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 224}
 		{NameId 68 89}
@@ -2274,6 +2797,11 @@
 	{Human "mp/ger/elite" 0xe009
 		{Position -452.89 6821.93}
 		{xform zl -90}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 225}
 		{NameId 74 130}
@@ -2283,7 +2811,11 @@
 	{Human "mp/ger/elite" 0x900a
 		{Position -452.61 6794.47}
 		{xform zl -90}
-		{TexMod "face4"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 228}
 		{NameId 135 87}
@@ -2293,9 +2825,22 @@
 	{Human "mp/ger/elite5" 0x900e
 		{Position -493.27 6793.6}
 		{xform zl -90}
-		{TexMod "face28"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 229}
+		{Weaponry
+			{State
+				{AccuracyByMotion
+					{value 0.639029}
+					{prevposition -481.123 6779.25 -3.82747}
+					{prevdirection 0.519037 -0.853928 -0.0375256}
+				}
+			}
+		}
 		{NameId 103 30}
 		{LastItem "mauzer"}
 		{FsmState "stand"}
@@ -2303,7 +2848,11 @@
 	{Human "mp/ger/rifle" 0x8137
 		{Position -153.62 -176.73}
 		{xform zl 89.54}
-		{TexMod "face24"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 232}
 		{NameId 87 15}
@@ -2320,7 +2869,11 @@
 	{Human "mp/ger/rifle" 0x8138
 		{Position 134.55 -10.42}
 		{xform zl -1.05}
-		{TexMod "heer_splitter"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 233}
 		{NameId 13 49}
@@ -2337,7 +2890,11 @@
 	{Human "mp/ger/rifle" 0x8139
 		{Position -22.25 -178.18}
 		{xform zl 89.13}
-		{TexMod "heer_splitter"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 234}
 		{NameId 61 64}
@@ -2354,7 +2911,11 @@
 	{Human "mp/ger/rifle" 0x813a
 		{Position 101.85 -179.38}
 		{xform zl 89.13}
-		{TexMod "face22"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 235}
 		{NameId 69 145}
@@ -2371,7 +2932,11 @@
 	{Human "mp/ger/rifle" 0x813b
 		{Position 130.57 96.27}
 		{xform zl 19.79}
-		{TexMod "face5"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 236}
 		{NameId 116 70}
@@ -2388,7 +2953,11 @@
 	{Human "mp/ger/smg" 0x813c
 		{Position 54 126.67}
 		{xform zl 89.9}
-		{TexMod "face1"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 237}
 		{NameId 97 31}
@@ -2406,7 +2975,11 @@
 	{Human "mp/ger/squadleader" 0x813d
 		{Position -207.61 -2.17}
 		{xform zl 0.63}
-		{TexMod "face18"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 238}
 		{NameId 42 4}
@@ -2423,7 +2996,11 @@
 	{Human "mp/ger/mgun" 0x813e
 		{Position 18.53 126.73}
 		{xform zl 89.9}
-		{TexMod "face40"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 239}
 		{NameId 109 152}
@@ -2440,7 +3017,11 @@
 	{Human "mp/ger/rifle" 0x813f
 		{Position -43.37 126.44}
 		{xform zl 89.9}
-		{TexMod "face8"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 240}
 		{NameId 98 129}
@@ -2457,7 +3038,11 @@
 	{Human "mp/ger/smg" 0x8140
 		{Position 103.11 124.3}
 		{xform zl 61.89}
-		{TexMod "gertest2"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 241}
 		{NameId 127 31}
@@ -2546,7 +3131,11 @@
 	{Human "mp/ger/rifle" 0x8146
 		{Position -330.17 253.42}
 		{xform zl 180 y 2.2 zw -89.79}
-		{TexMod "heer_splitter"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 246}
 		{NameId 21 45}
@@ -2555,7 +3144,11 @@
 	{Human "mp/ger/rifle" 0x8148
 		{Position -314.13 270.54}
 		{xform zl 180 y 2.2 zw -89.79}
-		{TexMod "face31"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 247}
 		{NameId 86 123}
@@ -2564,7 +3157,11 @@
 	{Human "mp/ger/rifle" 0x814a
 		{Position -24.68 871.1}
 		{xform zl 142.68 y 2.2 zw -90.25}
-		{TexMod "heer_splitter"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 248}
 		{NameId 74 148}
@@ -2573,7 +3170,11 @@
 	{Human "mp/ger/rifle" 0x814c
 		{Position -1.5 874.81}
 		{xform zl 142.68 y 2.2 zw -90.25}
-		{TexMod "face22"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 249}
 		{NameId 112 58}
@@ -2582,7 +3183,11 @@
 	{Human "mp/ger/rifle" 0x814e
 		{Position 351.66 832.84}
 		{xform zl 171.71 y 2.2 zw -80.33}
-		{TexMod "gertest12"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 250}
 		{NameId 122 23}
@@ -2591,7 +3196,11 @@
 	{Human "mp/ger/rifle" 0x8150
 		{Position 367.35 850.29}
 		{xform zl 171.71 y 2.2 zw -80.33}
-		{TexMod "heer_splitter"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 251}
 		{NameId 94 80}
@@ -2600,7 +3209,11 @@
 	{Human "mp/ger/rifle" 0x8152
 		{Position 513.6 826.58}
 		{xform zl 168.19 y 2.2 zw -80.23}
-		{TexMod "face5"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 252}
 		{NameId 128 31}
@@ -2609,7 +3222,11 @@
 	{Human "mp/ger/rifle" 0x8154
 		{Position 530.3 843.07}
 		{xform zl 168.19 y 2.2 zw -80.23}
-		{TexMod "face8"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 253}
 		{NameId 85 52}
@@ -2634,6 +3251,12 @@
 	{Human "mp/ger/tankman" 0xc021
 		{Position 83.04 490.1}
 		{xform zl 180 y 15 zw -17.97}
+		{TexMod "gertest16"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 256}
 		{NameId 20 46}
@@ -2642,7 +3265,11 @@
 	{Human "mp/ger/rifle" 0x8161
 		{Position 57.08 675.78}
 		{xform zl 94.19}
-		{TexMod "face6"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 257}
 		{NameId 32 72}
@@ -2659,7 +3286,11 @@
 	{Human "mp/ger/rifle" 0x8162
 		{Position -620.6 625.16}
 		{xform zl 39.2}
-		{TexMod "gertest11"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 258}
 		{NameId 112 141}
@@ -2676,6 +3307,11 @@
 	{Human "mp/ger/smg" 0x8163
 		{Position 228.28 521.35}
 		{xform zl -28.74}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 259}
 		{NameId 105 82}
@@ -2692,7 +3328,11 @@
 	{Human "mp/ger/bazooker" 0x8164
 		{Position 606.11 293.69}
 		{xform zl 108.24}
-		{TexMod "face9"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 260}
 		{NameId 99 146}
@@ -2709,7 +3349,11 @@
 	{Human "mp/ger/bazooker2" 0x8165
 		{Position 569.81 268.98}
 		{xform zl 131.49}
-		{TexMod "heer_splitter"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 261}
 		{NameId 118 91}
@@ -2727,7 +3371,11 @@
 	{Human "mp/ger/mgun" 0x8166
 		{Position -437.3 746.14}
 		{xform zl 83.89}
-		{TexMod "heer_splitter"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 262}
 		{NameId 145 30}
@@ -2744,7 +3392,11 @@
 	{Human "mp/ger/rifle" 0x8167
 		{Position 895.09 321.38}
 		{xform zl 108.24}
-		{TexMod "face40"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 263}
 		{NameId 143 116}
@@ -2761,7 +3413,11 @@
 	{Human "mp/ger/squadleader" 0x8168
 		{Position 914.91 1154.99}
 		{xform zl 146.29}
-		{TexMod "heer_splitter"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 264}
 		{NameId 126 96}
@@ -2778,7 +3434,11 @@
 	{Human "mp/ger/rifle" 0x8169
 		{Position -129.66 377.79}
 		{xform zl 91.23}
-		{TexMod "face24"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 265}
 		{NameId 16 148}
@@ -2795,7 +3455,11 @@
 	{Human "mp/ger/rifle" 0x816a
 		{Position 291.65 338.44}
 		{xform zl -2.37 y 0.08 zw 92.37}
-		{TexMod "heer_splitter"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 266}
 		{NameId 95 149}
@@ -2815,7 +3479,11 @@
 	{Human "mp/ger/rifle" 0xe00b
 		{Position 600.73 -156.73}
 		{xform zl 179.05}
-		{TexMod "heer_splitter"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 268}
 		{NameId 40 102}
@@ -2832,7 +3500,11 @@
 	{Human "mp/ger/rifle" 0xe00e
 		{Position 89.07 287.41}
 		{xform zl 90}
-		{TexMod "face3"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 269}
 		{NameId 25 136}
@@ -2849,7 +3521,11 @@
 	{Human "mp/ger/rifle" 0xe010
 		{Position 167.82 663.47}
 		{xform zl 34.77}
-		{TexMod "face39"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 270}
 		{NameId 43 41}
@@ -2879,9 +3555,23 @@
 	{Human "mp/ger/tankman2" 0xe013
 		{Position -464.87 -251.24}
 		{xform zl -52}
-		{TexMod "gertest2"}
+		{TexMod "face23"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 272}
+		{Weaponry
+			{State
+				{AccuracyByMotion
+					{value 0.817485}
+					{prevposition -462.143 -265.31 21.0953}
+					{prevdirection -0.111848 -0.979306 -0.16867}
+				}
+			}
+		}
 		{NameId 52 121}
 		{LastItem "mp40"}
 		{FsmState "stand"}
@@ -2890,6 +3580,11 @@
 		{Position -436.68 -270.69}
 		{xform zl 150.67}
 		{TexMod "face4"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 273}
 		{NameId 100 142}
@@ -2899,7 +3594,11 @@
 	{Human "mp/ger/rifle" 0xc023
 		{Position -536.1 -1511.02}
 		{xform zl 44.37}
-		{TexMod "heer_splitter"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 17}
 		{NameId 42 122}
@@ -2915,8 +3614,12 @@
 	}
 	{Human "mp/ger/smg" 0xc024
 		{Position 1010.11 -1675.19}
-		{xform zl 178.02}
-		{TexMod "heer_splitter"}
+		{xform zl 178.03}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 274}
 		{NameId 134 56}
@@ -2933,7 +3636,11 @@
 	{Human "mp/ger/rifle" 0xc038
 		{Position -80.75 -1428.35}
 		{xform zl 126.35}
-		{TexMod "heer_splitter"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 277}
 		{NameId 75 20}
@@ -2950,7 +3657,11 @@
 	{Human "mp/ger/smg" 0xc039
 		{Position -493.48 -3052.02}
 		{xform zl 48.39}
-		{TexMod "face1"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 278}
 		{NameId 129 144}
@@ -2967,7 +3678,11 @@
 	{Human "mp/ger/mgun" 0xc03c
 		{Position -726.68 -1497.06}
 		{xform zl 95.25}
-		{TexMod "face5"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 279}
 		{NameId 91 34}
@@ -2984,7 +3699,11 @@
 	{Human "mp/ger/smg" 0xc03d
 		{Position -657.52 -1981.23}
 		{xform zl 48.6}
-		{TexMod "face34"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 280}
 		{NameId 28 92}
@@ -3001,6 +3720,11 @@
 	{Human "mp/ger/rifle" 0xa020
 		{Position 103.59 -2742.79}
 		{xform zl 90}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 282}
 		{NameId 28 61}
@@ -3017,7 +3741,11 @@
 	{Human "mp/ger/smg" 0xa021
 		{Position 26.26 -2817.54}
 		{xform zl 74.06}
-		{TexMod "gertest2"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 283}
 		{NameId 82 93}
@@ -3035,7 +3763,11 @@
 	{Human "mp/ger/squadleader" 0xa023
 		{Position -22.29 -2817.41}
 		{xform zl 104.65}
-		{TexMod "heer_splitter"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 284}
 		{NameId 124 71}
@@ -3052,7 +3784,11 @@
 	{Human "mp/ger/mgun" 0xa025
 		{Position 2.68 -2813.23}
 		{xform zl 90}
-		{TexMod "face22"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 285}
 		{NameId 119 98}
@@ -3069,7 +3805,11 @@
 	{Human "mp/ger/rifle" 0xa026
 		{Position -98.51 -2743.08}
 		{xform zl 90}
-		{TexMod "heer_splitter"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 286}
 		{NameId 104 96}
@@ -3086,7 +3826,11 @@
 	{Human "mp/ger/rifle" 0xa027
 		{Position -94.04 -2908.85}
 		{xform zl 179.7}
-		{TexMod "heer_splitter"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 287}
 		{NameId 131 5}
@@ -3103,7 +3847,11 @@
 	{Human "mp/ger/rifle" 0xa029
 		{Position 87.52 -2909.85}
 		{xform zl -0.3}
-		{TexMod "face29"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 288}
 		{NameId 43 96}
@@ -3120,7 +3868,11 @@
 	{Human "mp/ger/rifle" 0xa02b
 		{Position -163.78 -2809.59}
 		{xform zl 180}
-		{TexMod "face17"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 289}
 		{NameId 128 132}
@@ -3137,7 +3889,11 @@
 	{Human "mp/ger/rifle" 0xa02c
 		{Position 3.61 -2999.09}
 		{xform zl -92.42}
-		{TexMod "face13"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 290}
 		{NameId 43 108}
@@ -3153,7 +3909,11 @@
 	}
 	{Human "mp/ger/smg" 0xa02d
 		{Position 166.28 -2760.08}
-		{TexMod "face4"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 291}
 		{NameId 76 6}
@@ -3170,7 +3930,11 @@
 	{Human "mp/ger/rifle" 0xa030
 		{Position 1019.65 -1361.02}
 		{xform zl 137.46}
-		{TexMod "face2"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 292}
 		{NameId 95 82}
@@ -3187,7 +3951,11 @@
 	{Human "mp/ger/mgun" 0xa031
 		{Position 973.87 -2400.25}
 		{xform zl 89.03}
-		{TexMod "heer_splitter"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 293}
 		{NameId 57 82}
@@ -3204,7 +3972,11 @@
 	{Human "mp/ger/elite" 0xa032
 		{Position 557.68 -1443.87}
 		{xform zl 161.22}
-		{TexMod "face36"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 294}
 		{NameId 56 146}
@@ -3221,6 +3993,11 @@
 	{Human "mp/ger/elite2" 0xa034
 		{Position 601.83 -1401.59}
 		{xform zl 97.3}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 295}
 		{NameId 120 48}
@@ -3237,7 +4014,11 @@
 	{Human "mp/ger/elite3" 0xa036
 		{Position 649.86 -1399.19}
 		{xform zl 90.34}
-		{TexMod "face16"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 296}
 		{NameId 91 32}
@@ -3254,7 +4035,11 @@
 	{Human "mp/ger/elite" 0xa03b
 		{Position 3.26 -1413.2}
 		{xform zl 90.34}
-		{TexMod "face30"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 297}
 		{NameId 20 134}
@@ -3271,7 +4056,11 @@
 	{Human "mp/ger/elite2" 0xa03c
 		{Position 244.56 -1462.63}
 		{xform zl 93.11}
-		{TexMod "gertest15"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 298}
 		{NameId 27 77}
@@ -3288,7 +4077,11 @@
 	{Human "mp/ger/elite3" 0xa03d
 		{Position 48.63 -1412.54}
 		{xform zl 90.34}
-		{TexMod "face11"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 299}
 		{NameId 2 94}
@@ -3324,7 +4117,11 @@
 	{Human "mp/ger/rifle" 0xa040
 		{Position -602.01 -2822.26}
 		{xform zl -1.2 y 0.05 zw 90.05}
-		{TexMod "face7"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 301}
 		{NameId 58 63}
@@ -3333,7 +4130,11 @@
 	{Human "mp/ger/rifle" 0xa042
 		{Position -622.33 -2830.54}
 		{xform zl -1.2 y 0.05 zw 90.05}
-		{TexMod "face27"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 302}
 		{NameId 51 91}
@@ -3342,7 +4143,11 @@
 	{Human "mp/ger/rifle" 0x818d
 		{Position 598.25 -2504.94}
 		{xform y 0.05 zw 90.6}
-		{TexMod "gertest14"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 303}
 		{NameId 43 1}
@@ -3351,6 +4156,11 @@
 	{Human "mp/ger/rifle" 0x818f
 		{Position 578.2 -2513.84}
 		{xform y 0.05 zw 90.6}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 304}
 		{NameId 123 6}
@@ -3378,7 +4188,11 @@
 	{Human "mp/ger/rifle" 0x8198
 		{Position 25.87 -2593.21}
 		{xform zl 44.23}
-		{TexMod "heer_splitter"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 306}
 		{NameId 115 132}
@@ -3395,7 +4209,11 @@
 	{Human "mp/ger/smg" 0x8199
 		{Position -188.53 -2769.53}
 		{xform zl -90 y 52.84 zw 180}
-		{TexMod "heer_splitter"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 307}
 		{NameId 88 128}
@@ -3410,7 +4228,11 @@
 	{Human "mp/ger/rifle" 0x819a
 		{Position -17.92 -2592.74}
 		{xform zl 115.8}
-		{TexMod "heer_splitter"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 308}
 		{NameId 130 40}
@@ -3427,7 +4249,11 @@
 	{Human "mp/ger/squadleader" 0x819b
 		{Position 406.33 -2497.22}
 		{xform zl 90}
-		{TexMod "face10"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 309}
 		{NameId 77 19}
@@ -3444,7 +4270,11 @@
 	{Human "mp/ger/rifle" 0x819c
 		{Position -431.55 -2460.16}
 		{xform zl 124.05}
-		{TexMod "face26"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 310}
 		{NameId 100 63}
@@ -3461,7 +4291,11 @@
 	{Human "mp/ger/rifle" 0x819d
 		{Position 257.22 -2448.34}
 		{xform zl 91.4}
-		{TexMod "face33"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 311}
 		{NameId 128 152}
@@ -3478,7 +4312,11 @@
 	{Human "mp/ger/rifle" 0x819e
 		{Position -956.32 -1782.02}
 		{xform zl 91.15}
-		{TexMod "gertest14"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 312}
 		{NameId 120 62}
@@ -3521,6 +4359,11 @@
 		{Position -333.23 -4561.6}
 		{xform zl 103.57}
 		{TexMod "face10"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 315}
 		{NameId 118 58}
@@ -3530,7 +4373,12 @@
 	{Human "mp/ger/tankman" 0xe012
 		{Position -365.31 -4558.21}
 		{xform zl 0.27}
-		{TexMod "face2"}
+		{TexMod "face33"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 316}
 		{NameId 39 115}
@@ -3540,7 +4388,12 @@
 	{Human "mp/ger/tankman" 0xe016
 		{Position -337.52 -4523.98}
 		{xform zl -127.62}
-		{TexMod "face10"}
+		{TexMod "face15"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 318}
 		{NameId 105 107}
@@ -3550,7 +4403,11 @@
 	{Human "mp/ger/sturmovik" 0xc01d
 		{Position -767.63 6816.16}
 		{xform zl -11.37 y 2.68 zw -167.91}
-		{TexMod "face35"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 319}
 		{NameId 81 99}
@@ -3559,7 +4416,11 @@
 	{Human "mp/ger/sturmovik2" 0xc025
 		{Position -769.6 6869.4}
 		{xform zl -148.29 y 8.83 zw -120.72}
-		{TexMod "heer_splitter"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 320}
 		{NameId 1 139}
@@ -3568,7 +4429,11 @@
 	{Human "mp/ger/sturmovik3" 0xc033
 		{Position -768.01 6845.71}
 		{xform zl -0.07 y 6.65 zw -174.73}
-		{TexMod "face14"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 321}
 		{NameId 102 76}
@@ -3577,7 +4442,11 @@
 	{Human "mp/ger/sturmovik4" 0xc03f
 		{Position -784.88 6825.17}
 		{xform zl 164.52 y 3.72 zw -167.29}
-		{TexMod "face11"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 322}
 		{NameId 5 12}
@@ -3586,7 +4455,11 @@
 	{Human "mp/ger/sturmovik4b" 0xc041
 		{Position -785.24 6816.01}
 		{xform zl 174.21 y 3.67 zw -171}
-		{TexMod "heer_splitter"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 323}
 		{NameId 28 25}
@@ -3595,7 +4468,11 @@
 	{Human "mp/ger/sturmovik5" 0xc043
 		{Position -785.14 6845.3}
 		{xform zl 171.71 y 3.67 zw -171}
-		{TexMod "heer_splitter"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 324}
 		{NameId 103 103}
@@ -3604,7 +4481,11 @@
 	{Human "mp/ger/sturmovik5b" 0xc046
 		{Position -767.75 6825.53}
 		{xform zl -8.71 y 4.19 zw -169.08}
-		{TexMod "heer_splitter"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 325}
 		{NameId 25 36}
@@ -3613,7 +4494,11 @@
 	{Human "mp/ger/sturmovik6" 0xc048
 		{Position -785.02 6836.08}
 		{xform zl 174.71 y 3.67 zw -171}
-		{TexMod "face9"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 326}
 		{NameId 130 63}
@@ -3622,7 +4507,11 @@
 	{Human "mp/ger/sturmovik6b" 0xc04a
 		{Position -767.9 6836.89}
 		{xform zl -3.07 y 6.65 zw -174.73}
-		{TexMod "face31"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 327}
 		{NameId 19 113}
@@ -3631,7 +4520,11 @@
 	{Human "mp/ger/sturmovik2" 0xc04c
 		{Position -776.71 6850.41}
 		{xform zl -96.52 y 4.66 zw -172.77}
-		{TexMod "heer_splitter"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 328}
 		{NameId 67 79}
@@ -3657,7 +4550,11 @@
 	{Human "mp/ger/smg2" 0xb003
 		{Position -669.9 6861.39}
 		{xform zl -147.72 y 6.74 zw -122.36}
-		{TexMod "gertest2"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 154}
 		{NameId 133 10}
@@ -3666,86 +4563,122 @@
 	{Human "mp/ger/smg2" 0xb007
 		{Position -677.24 6842.75}
 		{xform zl -70.27 y 3.82 zw 159.97}
-		{TexMod "face8"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 155}
 		{NameId 101 37}
 		{LastItem "mp40"}
 	}
-	{Human "mp/ger/grenadier_smg" 0xb00a
+	{Human "mp/ger/ger_jager_mg_asst" 0xb00a
 		{Position -595.37 6876.34}
 		{xform zl -16.12}
-		{TexMod "gertest4"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 166}
-		{NameId 145 83}
-		{LastItem "mp40"}
-		{FsmState "stand"}
-	}
-	{Human "mp/ger/grenadier_smg" 0xb00d
-		{Position -566.29 6874.64}
-		{xform zl 86.85}
-		{TexMod "face28"}
-		{Player 1}
-		{MID 173}
-		{NameId 4 15}
-		{LastItem "mp40"}
-		{FsmState "stand"}
-	}
-	{Human "mp/ger/grenadier_sa" 0xb018
-		{Position -584.72 6908.82}
-		{xform zl -19.24}
-		{TexMod "face21"}
-		{Player 1}
-		{MID 177}
-		{NameId 130 64}
+		{NameId 8 116}
 		{LastItem "g43"}
 		{FsmState "stand"}
 	}
-	{Human "mp/ger/bazooker" 0xb020
-		{Position -597.26 6829.52}
-		{xform zl 47.56}
-		{TexMod "face39"}
+	{Human "mp/ger/ger_jager_sa" 0xb00d
+		{Position -566.29 6874.64}
+		{xform zl 86.85}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
-		{MID 329}
-		{NameId 59 95}
-		{LastItem "panzershreck weapon"}
+		{MID 173}
+		{NameId 101 38}
+		{LastItem "mp40"}
 		{FsmState "stand"}
 	}
-	{Human "mp/ger/bazooker2" 0xf001
+	{Human "mp/ger/ger_jager_mg" 0xb018
+		{Position -584.72 6908.82}
+		{xform zl -19.24}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
+		{Player 1}
+		{MID 177}
+		{NameId 112 8}
+		{LastItem "g43"}
+		{FsmState "stand"}
+	}
+	{Human "mp/ger/ger_jager_smg" 0xb020
+		{Position -597.26 6829.52}
+		{xform zl 47.56}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
+		{Player 1}
+		{MID 329}
+		{NameId 47 62}
+		{LastItem "g43"}
+		{FsmState "stand"}
+	}
+	{Human "mp/ger/ger_jager_sa" 0xf001
 		{Position -562.09 6834.76}
 		{xform zl -58.93}
-		{TexMod "face31"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 178}
-		{NameId 64 135}
+		{NameId 116 63}
 		{LastItem "mauzer"}
 		{FsmState "stand"}
 	}
-	{Human "mp/ger/grenadier_mg" 0xf003
+	{Human "mp/ger/ger_jager_sa" 0xf003
 		{Position -560.28 6801.91}
 		{xform zl -70.33}
-		{TexMod "heer_splitter"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 179}
-		{NameId 103 52}
+		{NameId 65 67}
 		{LastItem "mg42_inf"}
 		{FsmState "stand"}
 	}
-	{Human "mp/ger/grenadier_sa" 0xf00a
+	{Human "mp/ger/ger_jager_sl_stg" 0xf00a
 		{Position -598.08 6794.46}
 		{xform zl -34.48}
-		{TexMod "heer_splitter"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 330}
-		{NameId 88 43}
+		{NameId 82 146}
 		{LastItem "g43"}
 		{FsmState "stand"}
 	}
 	{Human "mp/ger/smg" 0xa010
 		{Position -991.45 -1520.06}
 		{xform zl 76.43}
-		{TexMod "face1"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 275}
 		{NameId 54 22}
@@ -3762,7 +4695,11 @@
 	{Human "mp/ger/rifle" 0xa012
 		{Position 282.28 -1979.23}
 		{xform zl 88.93}
-		{TexMod "face36"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 276}
 		{NameId 125 49}
@@ -3820,7 +4757,12 @@
 	{Human "mp/eng/tankman" 0x81b8
 		{Position 586.59 6861.79}
 		{xform zl -133.97 y 7.31 zw 41.47}
-		{TexMod "face16"}
+		{TexMod "face25"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 335}
 		{NameId 38 8}
@@ -3879,6 +4821,11 @@
 		{Position 504.25 6858.85}
 		{xform zl -138.85 y 8.73 zw 49.8}
 		{TexMod "gertest9"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 343}
 		{NameId 15 14}
@@ -3954,7 +4901,12 @@
 	{Human "mp/ger/tankman2" 0xc02b
 		{Position -1339.06 6746.26}
 		{xform zl 86.86 y 3.05 zw 3.02}
-		{TexMod "face6"}
+		{TexMod "face18"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 349}
 		{NameId 109 32}
@@ -4020,6 +4972,11 @@
 		{Position 792.38 6866.75}
 		{xform zl -173.2 y 5.01 zw 82.67}
 		{TexMod "gertest17"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 359}
 		{NameId 26 7}
@@ -4077,6 +5034,11 @@
 	{Human "mp/eng/rifle" 0xc02a
 		{Position 758.84 6905.48}
 		{xform zl -104.07 y 3.57 zw -81}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 368}
 		{NameId 16 2}
@@ -4085,7 +5047,12 @@
 	{Human "mp/eng/rifle" 0xc03a
 		{Position 758.85 6892.17}
 		{xform zl -96.07 y 3.57 zw -81}
-		{TexMod "face3"}
+		{TexMod "face5"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 369}
 		{NameId 59 96}
@@ -4094,7 +5061,12 @@
 	{Human "mp/eng/rifle" 0xc03e
 		{Position 851.87 6891.57}
 		{xform zl -155.26 y 5.7 zw -19.24}
-		{TexMod "face18"}
+		{TexMod "gertest14"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 370}
 		{NameId 27 65}
@@ -4103,6 +5075,11 @@
 	{Human "mp/eng/smg" 0xc045
 		{Position 808.89 6907.3}
 		{xform zl 74.93 y 3.57 zw -81}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 372}
 		{NameId 57 93}
@@ -4111,6 +5088,11 @@
 	{Human "mp/eng/mgun" 0xa014
 		{Position 911.48 6885.63}
 		{xform zl 157.84 y 4.98 zw -158}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 371}
 		{NameId 8 77}
@@ -4119,7 +5101,11 @@
 	{Human "mp/eng/mgun" 0xa01b
 		{Position 808.9 6893.67}
 		{xform zl 87.93 y 3.57 zw -81}
-		{TexMod "face22"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 373}
 		{NameId 33 46}
@@ -4128,6 +5114,12 @@
 	{Human "mp/eng/rifle" 0xa01d
 		{Position 114.06 -2778.39}
 		{xform zl 54.9 y 0.85 zw -147.67}
+		{TexMod "face3"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 374}
 		{Able "personage"}
@@ -4178,6 +5170,12 @@
 	{Human "mp/eng/rifle" 0x81e5
 		{Position -263.59 -3038.83}
 		{xform zl -2.37 y 0.08 zw -122.33}
+		{TexMod "gertest17"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 376}
 		{Able "personage"}
@@ -4188,6 +5186,11 @@
 		{Position 263.65 -3029.67}
 		{xform zl -2.37 y 0.08 zw -62.33}
 		{TexMod "face17"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 2}
 		{MID 378}
 		{Able "personage"}
@@ -4197,7 +5200,11 @@
 	{Human "mp/ger/elite2" 0xc042
 		{Position -473.49 6806.47}
 		{xform zl -90}
-		{TexMod "face22"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 82}
 		{NameId 76 51}
@@ -4207,7 +5214,11 @@
 	{Human "mp/ger/rifle" 0x81e0
 		{Position -349.38 -1489.91}
 		{xform zl 88.7}
-		{TexMod "face24"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 83}
 		{NameId 74 62}
@@ -4224,7 +5235,11 @@
 	{Human "mp/ger/smg" 0x81e3
 		{Position -208.79 -2461.98}
 		{xform zl 89.86}
-		{TexMod "heer_splitter"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 86}
 		{NameId 41 129}
@@ -4241,7 +5256,11 @@
 	{Human "mp/ger/rifle" 0x81ea
 		{Position -477.35 -1583.93}
 		{xform zl 92.07}
-		{TexMod "heer_splitter"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 87}
 		{NameId 104 114}
@@ -4258,7 +5277,11 @@
 	{Human "mp/ger/rifle" 0x81ec
 		{Position -79.64 -2275.24}
 		{xform zl 89.88}
-		{TexMod "heer_splitter"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 317}
 		{NameId 15 97}
@@ -4275,7 +5298,11 @@
 	{Human "mp/ger/mgun" 0x81ee
 		{Position 488.15 -3051.19}
 		{xform zl 137.79}
-		{TexMod "heer_splitter"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 380}
 		{NameId 70 5}
@@ -4292,7 +5319,11 @@
 	{Human "mp/ger/rifle" 0x81f0
 		{Position 571.14 -1418.84}
 		{xform zl 127.9}
-		{TexMod "face8"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 381}
 		{NameId 90 99}
@@ -4309,7 +5340,11 @@
 	{Human "mp/ger/smg" 0x81f2
 		{Position 704.76 -2792.29}
 		{xform zl 89.89}
-		{TexMod "heer_splitter"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 382}
 		{NameId 59 131}
@@ -4326,7 +5361,11 @@
 	{Human "mp/ger/smg" 0x81f4
 		{Position 127.57 -2284.71}
 		{xform zl 87.92}
-		{TexMod "heer_splitter"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 383}
 		{NameId 129 26}
@@ -4343,7 +5382,11 @@
 	{Human "mp/ger/smg" 0x81f6
 		{Position 553.4 -2743.95}
 		{xform zl -41.45}
-		{TexMod "heer_splitter"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 384}
 		{NameId 48 24}
@@ -4359,7 +5402,11 @@
 	}
 	{Human "mp/ger/rifle" 0x81fa
 		{Position 164.3 -3034.74}
-		{TexMod "heer_splitter"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 385}
 		{NameId 140 88}
@@ -4376,7 +5423,11 @@
 	{Human "mp/ger/rifle" 0x81fb
 		{Position -220.46 -2688.68}
 		{xform zl 126.32}
-		{TexMod "heer_splitter"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 386}
 		{NameId 54 23}
@@ -4393,7 +5444,11 @@
 	{Human "mp/ger/smg" 0x81fc
 		{Position 220.67 -2690.85}
 		{xform zl 35.03}
-		{TexMod "face10"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 387}
 		{NameId 43 23}
@@ -4410,7 +5465,11 @@
 	{Human "mp/ger/rifle" 0x81fe
 		{Position -163.44 -3037.8}
 		{xform zl 180}
-		{TexMod "face18"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 388}
 		{NameId 75 26}
@@ -4427,7 +5486,11 @@
 	{Human "mp/ger/rifle" 0x8200
 		{Position -1431.79 6904.83}
 		{xform zl 180 y 14.74 zw -90.18}
-		{TexMod "heer_splitter"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 389}
 		{NameId 137 140}
@@ -4436,7 +5499,11 @@
 	{Human "mp/ger/squadleader2" 0xc03b
 		{Position -668.68 6837.81}
 		{xform zl 17.49 y 5.74 zw 166.73}
-		{TexMod "face17"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 175}
 		{NameId 46 31}
@@ -4445,6 +5512,11 @@
 	{Human "mp/ger/rifle2" 0xc04b
 		{Position -685.84 6837.68}
 		{xform zl -153.59 y 2.9 zw 153.28}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 176}
 		{NameId 131 60}
@@ -4453,6 +5525,11 @@
 	{Human "mp/ger/rifle2" 0xc04e
 		{Position -685.89 6828.46}
 		{xform zl -150.59 y 2.9 zw 153.28}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 375}
 		{NameId 38 82}
@@ -4461,6 +5538,11 @@
 	{Human "mp/ger/rifle2" 0xc050
 		{Position -668.73 6828.99}
 		{xform zl 14.49 y 5.74 zw 166.73}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 390}
 		{NameId 12 101}
@@ -4469,6 +5551,11 @@
 	{Human "mp/ger/smg2" 0xc052
 		{Position -685.96 6817.55}
 		{xform zl -161.61 y 2.81 zw 157.82}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 391}
 		{NameId 115 79}
@@ -4477,7 +5564,11 @@
 	{Human "mp/ger/smg2" 0xc054
 		{Position -668.8 6817.63}
 		{xform zl 20.7 y 3.27 zw 160.5}
-		{TexMod "face30"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 392}
 		{NameId 21 81}
@@ -4494,7 +5585,12 @@
 	{Human "mp/ger/tankman2" 0x8209
 		{Position 58.18 495.82}
 		{xform zl 180 y 15 zw 167.8}
-		{TexMod "face9"}
+		{TexMod "face12"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 362}
 		{NameId 29 58}
@@ -4504,6 +5600,11 @@
 		{Position 64.36 472.19}
 		{xform zl 72.8}
 		{TexMod "face21"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 395}
 		{NameId 77 78}
@@ -4526,7 +5627,11 @@
 	{Human "mp/ger/rifle" 0xc047
 		{Position -855.14 -2797.92}
 		{xform zl 89.89}
-		{TexMod "gertest9"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 216}
 		{NameId 111 27}
@@ -4543,7 +5648,11 @@
 	{Human "mp/ger/sturmovik2" 0xc051
 		{Position 536.91 -1738.93}
 		{xform zl 35.46}
-		{TexMod "face16"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 217}
 		{NameId 95 61}
@@ -4560,7 +5669,11 @@
 	{Human "mp/ger/sturmovik6b" 0xc053
 		{Position 457.8 -1726.96}
 		{xform zl 127.65}
-		{TexMod "gertest13"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 396}
 		{NameId 11 19}
@@ -4578,6 +5691,11 @@
 		{Position -382.63 -4528.8}
 		{xform zl -0.88}
 		{TexMod "face21"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 397}
 		{NameId 110 17}
@@ -4587,7 +5705,11 @@
 	{Human "mp/ger/rifle" 0x81f8
 		{Position 582.97 -2528.19}
 		{xform zl 180 y 2.2 zw -87.74}
-		{TexMod "heer_splitter"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 89}
 		{NameId 134 142}
@@ -4596,7 +5718,11 @@
 	{Human "mp/ger/rifle" 0x81fd
 		{Position 598.38 -2510.5}
 		{xform zl 180 y 2.2 zw -87.74}
-		{TexMod "heer_splitter"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 393}
 		{NameId 101 103}
@@ -4605,7 +5731,11 @@
 	{Human "mp/ger/rifle" 0x8201
 		{Position -602.04 -2825.75}
 		{xform zl 180 y 2.2 zw -89.98}
-		{TexMod "face9"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 394}
 		{NameId 78 136}
@@ -4614,7 +5744,11 @@
 	{Human "mp/ger/rifle" 0x8203
 		{Position -618.14 -2842.82}
 		{xform zl 180 y 2.2 zw -89.98}
-		{TexMod "heer_splitter"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 398}
 		{NameId 129 149}
@@ -4702,7 +5836,12 @@
 	{Human "mp/ger/tankman" 0x801d
 		{Position -1331.68 6928.7}
 		{xform zl 176.56 y 23.56 zw -86.69}
-		{TexMod "face35"}
+		{TexMod "face30"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 198}
 		{NameId 38 6}
@@ -4749,7 +5888,12 @@
 	{Human "mp/ger/tankman" 0xe017
 		{Position -1196.31 6850.16}
 		{xform zl 105.75 y 3.38 zw -18.15}
-		{TexMod "gertest11"}
+		{TexMod "gertest8"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 184}
 		{NameId 54 28}
@@ -4868,7 +6012,11 @@
 	{Human "mp/ger/elite" 0x801e
 		{Position -454.89 6859.4}
 		{xform zl -92.26}
-		{TexMod "face31"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 77}
 		{NameId 60 86}
@@ -4878,7 +6026,11 @@
 	{Human "mp/ger/elite6" 0x8022
 		{Position -455.07 6893.24 -25.02}
 		{xform zl -92.26}
-		{TexMod "face32"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 181}
 		{NameId 143 18}
@@ -4888,7 +6040,11 @@
 	{Human "mp/ger/elite" 0x8026
 		{Position -494.94 6860.29}
 		{xform zl -92.26}
-		{TexMod "gertest2"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 207}
 		{NameId 113 28}
@@ -4898,7 +6054,11 @@
 	{Human "mp/ger/elite" 0x8029
 		{Position -492.07 6892.85 -24.98}
 		{xform zl -92.26}
-		{TexMod "face25"}
+		{Extender "vitality"
+			{Stamina
+				{current 100}
+			}
+		}
 		{Player 1}
 		{MID 210}
 		{NameId 124 31}
@@ -5907,16 +7067,6 @@
 			{Item "em3" filled}
 		}
 	}
-	{Entity "sten_mk2" 0xd001
-		{Extender "stuff"
-			{Item "sten_mk2" filled}
-		}
-	}
-	{Entity "boyes" 0xd004
-		{Extender "stuff"
-			{Item "boyes" filled}
-		}
-	}
 	{Entity "lee_enfield_mk3" 0xd006
 		{Extender "stuff"
 			{Item "em3" filled}
@@ -5952,54 +7102,9 @@
 			{Item "em3" filled}
 		}
 	}
-	{Entity "sten_mkv" 0xd00f
-		{Extender "stuff"
-			{Item "sten_v" filled}
-		}
-	}
-	{Entity "sten_mk2" 0xd010
-		{Extender "stuff"
-			{Item "sten_mk2" filled}
-		}
-	}
-	{Entity "lee_enfield_mk3" 0xd011
-		{Extender "stuff"
-			{Item "em3" filled}
-		}
-	}
-	{Entity "lee_enfield_mk3" 0xd012
-		{Extender "stuff"
-			{Item "em3" filled}
-		}
-	}
-	{Entity "lee_enfield_mk3" 0xd013
-		{Extender "stuff"
-			{Item "em3" filled}
-		}
-	}
 	{Entity "lee_enfield_mk3" 0xd014
 		{Extender "stuff"
 			{Item "em3" filled}
-		}
-	}
-	{Entity "lee_enfield_mk3_s" 0xd015
-		{Extender "stuff"
-			{Item "em2" filled}
-		}
-	}
-	{Entity "sten_mk2" 0xd016
-		{Extender "stuff"
-			{Item "sten_mk2" filled}
-		}
-	}
-	{Entity "sten_mk2" 0xd017
-		{Extender "stuff"
-			{Item "sten_mk2" filled}
-		}
-	}
-	{Entity "sten_mk2" 0xd018
-		{Extender "stuff"
-			{Item "sten_mk2" filled}
 		}
 	}
 	{Entity "lee_enfield_mk3" 0xd019
@@ -6007,69 +7112,9 @@
 			{Item "em3" filled}
 		}
 	}
-	{Entity "lee_enfield_mk3" 0xd01a
-		{Extender "stuff"
-			{Item "em3" filled}
-		}
-	}
-	{Entity "sten_mk2" 0xd01b
-		{Extender "stuff"
-			{Item "sten_mk2" filled}
-		}
-	}
-	{Entity "lee_enfield_mk3" 0xd01c
-		{Extender "stuff"
-			{Item "em3" filled}
-		}
-	}
-	{Entity "mauzer" 0xd01d
-		{Extender "stuff"
-			{Item "mauzer" filled}
-		}
-	}
-	{Entity "mp40" 0xd01e
-		{Extender "stuff"
-			{Item "mp40" filled}
-		}
-	}
-	{Entity "mp40" 0xd01f
-		{Extender "stuff"
-			{Item "mp40" filled}
-		}
-	}
-	{Entity "mauzer" 0xd020
-		{Extender "stuff"
-			{Item "mauzer" filled}
-		}
-	}
-	{Entity "mauzer" 0xd021
-		{Extender "stuff"
-			{Item "mauzer" filled}
-		}
-	}
-	{Entity "mauzer" 0xd022
-		{Extender "stuff"
-			{Item "mauzer" filled}
-		}
-	}
-	{Entity "mauzer" 0xd023
-		{Extender "stuff"
-			{Item "mauzer" filled}
-		}
-	}
-	{Entity "mp40" 0xd024
-		{Extender "stuff"
-			{Item "mp40" filled}
-		}
-	}
 	{Entity "sten_mkv" 0xd025
 		{Extender "stuff"
 			{Item "sten_v" filled}
-		}
-	}
-	{Entity "sten_mk2" 0xd026
-		{Extender "stuff"
-			{Item "sten_mk2" filled}
 		}
 	}
 	{Entity "lee_enfield_mk3" 0xd027
@@ -6090,21 +7135,6 @@
 	{Entity "sten_mkv" 0xd02a
 		{Extender "stuff"
 			{Item "sten_v" filled}
-		}
-	}
-	{Entity "mauzer" 0xd02b
-		{Extender "stuff"
-			{Item "mauzer" filled}
-		}
-	}
-	{Entity "boyes" 0xd02c
-		{Extender "stuff"
-			{Item "boyes" filled}
-		}
-	}
-	{Entity "sten_mk2" 0xd02d
-		{Extender "stuff"
-			{Item "sten_mk2" filled}
 		}
 	}
 	{Entity "mauzer" 0xd02e
@@ -6135,31 +7165,6 @@
 	{Entity "mp40" 0xd034
 		{Extender "stuff"
 			{Item "mp40" filled}
-		}
-	}
-	{Entity "mp40" 0xd035
-		{Extender "stuff"
-			{Item "mp40" filled}
-		}
-	}
-	{Entity "mp40" 0xd036
-		{Extender "stuff"
-			{Item "mp40" filled}
-		}
-	}
-	{Entity "g43" 0xd037
-		{Extender "stuff"
-			{Item "g43" filled}
-		}
-	}
-	{Entity "mauzer" 0xd038
-		{Extender "stuff"
-			{Item "mauzer" filled}
-		}
-	}
-	{Entity "g43" 0xd039
-		{Extender "stuff"
-			{Item "g43" filled}
 		}
 	}
 	{Entity "g43_scope" 0xd03a
@@ -6217,16 +7222,6 @@
 			{Item "bren" filled}
 		}
 	}
-	{Entity "bren" 0xe00d
-		{Extender "stuff"
-			{Item "bren" filled}
-		}
-	}
-	{Entity "mg42_drum" 0xe018
-		{Extender "stuff"
-			{Item "mg42_inf" filled}
-		}
-	}
 	{Entity "balloon" 0xe01b
 		{Extender "stuff"
 			{Item "balloon" filled}
@@ -6235,11 +7230,6 @@
 	{Entity "bren" 0xe01c
 		{Extender "stuff"
 			{Item "bren" filled}
-		}
-	}
-	{Entity "mg42_drum" 0xe01d
-		{Extender "stuff"
-			{Item "mg42_inf" filled}
 		}
 	}
 	{Entity "mg34" 0xe01f
@@ -6482,14 +7472,274 @@
 			{Item "sten_v" filled}
 		}
 	}
-	{Entity "panzershreck" 0xe023
-		{Extender "stuff"
-			{Item "panzershreck" "weapon" filled}
-		}
-	}
 	{Entity "luger" 0xa08a
 		{Extender "stuff"
 			{Item "luger" filled}
+		}
+	}
+	{Entity "browningm1919a4" 0x802e
+		{Extender "stuff"
+			{Item "browning_m19" filled}
+		}
+	}
+	{Entity "trench_sit_2" 0x8073
+		{Position 549.75 -202.12 0}
+		{xform zl 90}
+		{AreaDisable "cut"}
+	}
+	{Entity "trench_sit_2" 0x80a8
+		{Position 294.52 -227.98 0}
+		{xform zl 90}
+		{AreaDisable "cut"}
+	}
+	{Entity "trench_sit_2" 0x80af
+		{Position -759.9 -354.26 0}
+		{xform zl 71.6}
+		{AreaDisable "cut"}
+	}
+	{Entity "trench_sit_2" 0x80b3
+		{Position -375.57 -289.06 0}
+		{xform zl 62.28}
+		{AreaDisable "cut"}
+	}
+	{Entity "trench_sit_2" 0x80b7
+		{Position -1282.97 4030.69 0}
+		{xform zl 4.16}
+		{AreaDisable "cut"}
+	}
+	{Entity "trench_sit_2" 0x80bb
+		{Position -1300.46 3963.6 0}
+		{xform zl 4.16}
+		{AreaDisable "cut"}
+	}
+	{Entity "trench_sit_2" 0x80c0
+		{Position -1219.11 4054.52 0}
+		{xform zl 4.16}
+		{AreaDisable "cut"}
+	}
+	{Entity "trench_sit_2" 0x80c6
+		{Position -1176.79 4171.89 0}
+		{xform zl 4.16}
+		{AreaDisable "cut"}
+	}
+	{Entity "trench_sit_2" 0x80cf
+		{Position 610.32 3442.58 0}
+		{xform zl -13.64}
+		{AreaDisable "cut"}
+	}
+	{Entity "trench_sit_2" 0x80d4
+		{Position 480.7 3459.67 0}
+		{xform zl -13.64}
+		{AreaDisable "cut"}
+	}
+	{Entity "trench_sit_2" 0x80d9
+		{Position 504.33 3292.36 0}
+		{xform zl -13.64}
+		{AreaDisable "cut"}
+	}
+	{Entity "trench_sit_2" 0x80db
+		{Position 609.59 3354.05 0}
+		{xform zl -13.64}
+		{AreaDisable "cut"}
+	}
+	{Entity "lee_enfield_mk3" 0xc044
+		{Extender "stuff"
+			{Item "em3" filled}
+		}
+	}
+	{Entity "lee_enfield_mk3" 0xc055
+		{Extender "stuff"
+			{Item "em3" filled}
+		}
+	}
+	{Entity "lee_enfield_mk3" 0xc056
+		{Extender "stuff"
+			{Item "em3" filled}
+		}
+	}
+	{Entity "lee_enfield_mk3" 0xc057
+		{Extender "stuff"
+			{Item "em3" filled}
+		}
+	}
+	{Entity "lee_enfield_mk3" 0xc058
+		{Extender "stuff"
+			{Item "em3" filled}
+		}
+	}
+	{Entity "lee_enfield_mk3" 0xc059
+		{Extender "stuff"
+			{Item "em3" filled}
+		}
+	}
+	{Entity "lee_enfield_mk3" 0xa03a
+		{Extender "stuff"
+			{Item "em3" filled}
+		}
+	}
+	{Entity "lee_enfield_mk3" 0xa058
+		{Extender "stuff"
+			{Item "em3" filled}
+		}
+	}
+	{Entity "lee_enfield_mk3_g" 0xa05d
+		{Extender "stuff"
+			{Item "em3_mark1" filled}
+		}
+	}
+	{Entity "lee_enfield_mk3" 0xa065
+		{Extender "stuff"
+			{Item "em3" filled}
+		}
+	}
+	{Entity "lee_enfield_mk3_g" 0xa06a
+		{Extender "stuff"
+			{Item "em3_mark1" filled}
+		}
+	}
+	{Entity "lee_enfield_mk3" 0xa070
+		{Extender "stuff"
+			{Item "em3" filled}
+		}
+	}
+	{Entity "sten_mk2" 0xa080
+		{Extender "stuff"
+			{Item "sten_mk2" filled}
+		}
+	}
+	{Entity "bren" 0xa08b
+		{Extender "stuff"
+			{Item "bren" filled}
+		}
+	}
+	{Entity "lee_enfield_mk3" 0xa08c
+		{Extender "stuff"
+			{Item "em3" filled}
+		}
+	}
+	{Entity "boyes" 0xa08d
+		{Extender "stuff"
+			{Item "boyes" filled}
+		}
+	}
+	{Entity "lee_enfield_mk3_s" 0xa08e
+		{Extender "stuff"
+			{Item "em2" filled}
+		}
+	}
+	{Entity "lee_enfield_mk3" 0xa08f
+		{Extender "stuff"
+			{Item "em3" filled}
+		}
+	}
+	{Entity "boyes" 0xa090
+		{Extender "stuff"
+			{Item "boyes" filled}
+		}
+	}
+	{Entity "lee_enfield_mk3" 0x8066
+		{Extender "stuff"
+			{Item "em3" filled}
+		}
+	}
+	{Entity "boyes" 0x80a7
+		{Extender "stuff"
+			{Item "boyes" filled}
+		}
+	}
+	{Entity "sten_mk2" 0x80ad
+		{Extender "stuff"
+			{Item "sten_mk2" filled}
+		}
+	}
+	{Entity "g43" 0x80b5
+		{Extender "stuff"
+			{Item "g43" filled}
+		}
+	}
+	{Entity "g43" 0x80be
+		{Extender "stuff"
+			{Item "g43" filled}
+		}
+	}
+	{Entity "g43" 0x80c8
+		{Extender "stuff"
+			{Item "g43" filled}
+		}
+	}
+	{Entity "sg44" 0xa092
+		{Extender "stuff"
+			{Item "sg44" filled}
+		}
+	}
+	{Entity "mp40" 0xc800
+		{Extender "stuff"
+			{Item "mp40" filled}
+		}
+	}
+	{Entity "mg42_drum" 0xc801
+		{Extender "stuff"
+			{Item "mg42_inf" filled}
+		}
+	}
+	{Entity "mauzer" 0xc803
+		{Extender "stuff"
+			{Item "mauzer" filled}
+		}
+	}
+	{Entity "mauzer" 0xc804
+		{Extender "stuff"
+			{Item "mauzer" filled}
+		}
+	}
+	{Entity "mauzer" 0xc805
+		{Extender "stuff"
+			{Item "mauzer" filled}
+		}
+	}
+	{Entity "mauzer" 0xc808
+		{Extender "stuff"
+			{Item "mauzer" filled}
+		}
+	}
+	{Entity "mauzer" 0xc809
+		{Extender "stuff"
+			{Item "mauzer" filled}
+		}
+	}
+	{Entity "mauzer" 0xc80a
+		{Extender "stuff"
+			{Item "mauzer" filled}
+		}
+	}
+	{Entity "mauzer" 0xc80b
+		{Extender "stuff"
+			{Item "mauzer" filled}
+		}
+	}
+	{Entity "mauzer" 0xc80e
+		{Extender "stuff"
+			{Item "mauzer" filled}
+		}
+	}
+	{Entity "g43" 0xb010
+		{Extender "stuff"
+			{Item "g43" filled}
+		}
+	}
+	{Entity "mg42_drum" 0xc80f
+		{Extender "stuff"
+			{Item "mg42_inf" filled}
+		}
+	}
+	{Entity "mauzer" 0x901b
+		{Extender "stuff"
+			{Item "mauzer" filled}
+		}
+	}
+	{Entity "panzerfaust60" 0x903d
+		{Extender "stuff"
+			{Item "panzerfaust_60" "weapon" filled}
 		}
 	}
 	{Link 0xc025 {0x80d6 "driver"}}
@@ -6640,16 +7890,19 @@
 	{Tags "keep_places_without_door" 0x481c}
 	{Tags "keep_places_without_door" 0x1040}
 	{Tags "keep_places_without_door" 0x1044}
+	{Tags "trench_weak" 0x5015}
 	{Tags "keep_places_without_door" 0x6057}
 	{Tags "keep_places_without_door" 0x5a0}
 	{Tags "keep_places_without_door" 0x5a1}
 	{Tags "keep_places_without_door" 0x4062}
 	{Tags "keep_places_without_door" 0x1051}
 	{Tags "keep_places_without_door" 0x50ac}
+	{Tags "trench_weak" 0x2601}
 	{Tags "keep_places_without_door" 0x405a}
 	{Tags "keep_places_without_door" 0x608c}
 	{Tags "keep_places_without_door" 0x1049}
 	{Tags "keep_places_without_door" 0x3092}
+	{Tags "trench_weak" 0x1804}
 	{Tags "keep_places_without_door" 0x408a}
 	{Tags "keep_places_without_door" 0x20af}
 	{Tags "keep_places_without_door" 0x77c}
@@ -6684,6 +7937,7 @@
 	{Tags "keep_places_without_door" 0x4476}
 	{Tags "keep_places_without_door" 0x419c}
 	{Tags "keep_places_without_door" 0x28ef}
+	{Tags "trench_weak" 0x4209}
 	{Tags "keep_places_without_door" 0x51eb}
 	{Tags "keep_places_without_door" 0x70ee}
 	{Tags "keep_places_without_door" 0x48bd}
@@ -6733,6 +7987,7 @@
 	{Tags "keep_places_without_door" 0x78e4}
 	{Tags "keep_places_without_door" 0x5982}
 	{Tags "keep_places_without_door" 0x6940}
+	{Tags "trench_weak" 0xb9c}
 	{Tags "keep_places_without_door" 0x603b}
 	{Tags "keep_places_without_door" {0x5c19 "1"}}
 	{Tags "keep_places_without_door" {0x443b "basis"}}
@@ -6747,7 +8002,7 @@
 	{Tags "officer_talk" "hidden" "pistolw" "jammable" 0xb80a}
 	{Tags "player_bonus_target" "hidden" 0x80fe}
 	{Tags "hidden" "player" "player_medic_inventory" "player_infantry" "reinf1" "reinf2" "riflew" "jammable" 0x80ee}
-	{Tags "player" "hidden" "player_bazooka" "smgw" "jammable" 0x807d}
+	{Tags "player" "hidden" "player_bazooka" "jammable" "riflew" 0x807d}
 	{Tags "player" "hidden" "player_bazooka" "riflew" "jammable" 0x807f}
 	{Tags "hidden" "player" "player_infantry" "riflew" "jammable" 0xc028}
 	{Tags "hidden" "player" "player_infantry" "riflew" "jammable" 0xc029}
@@ -6757,21 +8012,21 @@
 	{Tags "hidden" "player" "player_infantry" "reinf1" "reinf2" "smgw" "jammable" 0xc034}
 	{Tags "hidden" "player" "player_infantry" "reinf1" "reinf2" "mgunw" "jammable" 0xc035}
 	{Tags "hidden" "player" "player_infantry" "reinf1" "reinf2" "riflew" "jammable" 0xc036}
-	{Tags "player" "player_start" "player_startleft" "jammable" "smgw" 0xe002}
-	{Tags "player" "player_start" "player_startright" "smgw" "jammable" 0xe005}
+	{Tags "player" "player_start" "player_startleft" "jammable" "riflew" 0xe002}
+	{Tags "player" "player_start" "player_startright" "jammable" "smgw" 0xe005}
 	{Tags "player" "player_start" "player_startright" "riflew" "jammable" 0xa000}
 	{Tags "player" "player_start" "delete_coop_adjust" "player_startright" "riflew" "jammable" 0xa004}
-	{Tags "player" "player_start" "player_startright" "mgunw" "jammable" 0xa009}
-	{Tags "player" "player_start" "delete_coop_adjust" "player_startright" "riflew" "jammable" 0xa00d}
+	{Tags "player" "player_start" "player_startright" "jammable" "riflew" 0xa009}
+	{Tags "player" "player_start" "delete_coop_adjust" "player_startright" "jammable" "mgunw" 0xa00d}
 	{Tags "player" "player_start" "player_medic_inventory" "player_startleft" "riflew" "jammable" 0xa00f}
 	{Tags "hidden" "player" "player_sniper" "riflew" "jammable" 0x8089}
-	{Tags "player" "player_start" "delete_coop_adjust" "player_startright" "smgw" "jammable" 0x809b}
-	{Tags "player" "player_start" "delete_coop_adjust" "player_startleft" "smgw" "jammable" 0x809d}
-	{Tags "player" "player_start" "delete_coop_adjust" "player_startleft" "smgw" "jammable" 0xc001}
+	{Tags "player" "player_start" "delete_coop_adjust" "player_startright" "jammable" "riflew" 0x809b}
+	{Tags "player" "player_start" "delete_coop_adjust" "player_startleft" "jammable" "riflew" 0x809d}
+	{Tags "player" "player_start" "delete_coop_adjust" "player_startleft" "jammable" "riflew" 0xc001}
 	{Tags "player" "player_start" "delete_coop_adjust" "player_medic_inventory" "player_startright" "riflew" "jammable" 0xc006}
 	{Tags "player" "player_start" "delete_coop_adjust" "player_startleft" "riflew" "jammable" 0xa001}
-	{Tags "player" "player_start" "delete_coop_adjust" "player_startleft" "smgw" "jammable" 0xa006}
-	{Tags "hidden" "easy" "normal" "enemy_counter_hard" "counter_veh_move" 0x80d6}
+	{Tags "player" "player_start" "delete_coop_adjust" "player_startleft" "jammable" "riflew" 0xa006}
+	{Tags "hidden" "easy" "normal" "enemy_counter_hard" "counter_veh_move" "armored_car" 0x80d6}
 	{Tags "flag_playerbase_ai" "hidden" 0x8296}
 	{Tags "flag_playerbase_player" "captured" 0x8298}
 	{Tags "flag_a01_ai" 0x829d}
@@ -6795,14 +8050,14 @@
 	{Tags "delete" "riflew" "jammable" 0xc00f}
 	{Tags "delete" 0xc013}
 	{Tags "hidden" "enemy" "attack_pool1" "attack_pool1_sq" "riflew" "jammable" 0xe000}
-	{Tags "hidden" "enemy" "attack_pool1" "attack_pool1_sq" "smgw" "jammable" 0xe007}
-	{Tags "hidden" "enemy" "attack_pool1_sq" "smgw" "jammable" 0x9001}
-	{Tags "hidden" "enemy" "attack_pool1_sq" "mgunw" "jammable" 0x9004}
+	{Tags "hidden" "enemy" "attack_pool1" "attack_pool1_sq" "jammable" "riflew" 0xe007}
+	{Tags "hidden" "enemy" "attack_pool1_sq" "jammable" "riflew" 0x9001}
+	{Tags "hidden" "enemy" "attack_pool1_sq" "jammable" "riflew" 0x9004}
 	{Tags "hidden" "enemy" "attack_pool1" "attack_pool1_sq" "riflew" "jammable" 0x9007}
 	{Tags "hidden" "enemy" "attack_pool1" "attack_pool1_sq" "riflew" "jammable" 0x9009}
 	{Tags "hidden" "enemy" "attack_pool1" "attack_pool1_sq" "riflew" "jammable" 0x900b}
 	{Tags "hidden" "enemy" "attack_pool1" "attack_pool1_sq" "riflew" "jammable" 0x900d}
-	{Tags "hidden" "enemy" "attack_pool1" "attack_pool1_sq" "smgw" "jammable" 0x900f}
+	{Tags "hidden" "enemy" "attack_pool1" "attack_pool1_sq" "jammable" "mgunw" 0x900f}
 	{Tags "heavy_tow" 0x807c}
 	{Tags "hidden" "player" "player_infantry" "reinf1" "reinf2" "jammable" "smgw" 0xc00c}
 	{Tags "hidden" "player" "player_flamer" "mgunw" 0x9000}
@@ -6904,7 +8159,7 @@
 	{Tags "pointer" "coverpointers" "hidden" 0xc004}
 	{Tags "pointer" "hidden" "coverpointers" 0xc015}
 	{Tags "pointer" "hidden" "coverpointers" 0xc018}
-	{Tags "player" "player_start" "player_startleft" "smgw" "jammable" 0x80f1}
+	{Tags "player" "player_start" "player_startleft" "jammable" "riflew" 0x80f1}
 	{Tags "player" "hidden" "player_support_02" 0x80ea}
 	{Tags "player" 0x80ec}
 	{Tags "enemy" "smgw" "jammable" 0x8106}
@@ -6968,7 +8223,7 @@
 	{Tags "enemy" "hidden" "enemy_defense" "riflew" "jammable" 0xe00b}
 	{Tags "enemy" "hidden" "enemy_defense" "riflew" "jammable" 0xe00e}
 	{Tags "enemy" "hidden" "enemy_defense" "riflew" "jammable" 0xe010}
-	{Tags "board_01" 0xe011}
+	{Tags "board_01" "armored_car" 0xe011}
 	{Tags "enemy" "hidden" "enemy_defense" "board_01_crew" "smgw" "jammable" 0xe013}
 	{Tags "enemy" "hidden" "enemy_defense" "board_01_crew" "pistolw" "jammable" 0xe015}
 	{Tags "enemy" "hidden" "enemy_defense" "riflew" "jammable" 0xc023}
@@ -7009,7 +8264,7 @@
 	{Tags "enemy" "hidden" "enemy_defense" "riflew" "jammable" 0x819d}
 	{Tags "enemy" "hidden" "enemy_defense" "riflew" "jammable" 0x819e}
 	{Tags "board_02" "easy" "normal" 0xa007}
-	{Tags "board_02" "heroic" "hard" 0xe003}
+	{Tags "board_02" "heroic" "hard" "armored_car" 0xe003}
 	{Tags "enemy" "hidden" "enemy_defense" "board_02_crew" "smgw" "jammable" 0xe00f}
 	{Tags "enemy" "hidden" "enemy_defense" "board_02_crew" "pistolw" "jammable" 0xe012}
 	{Tags "enemy" "hidden" "enemy_defense" "board_02_crew" "pistolw" "jammable" 0xe016}
@@ -7023,16 +8278,16 @@
 	{Tags "enemy" "counter_inf" 0xc048}
 	{Tags "enemy" "counter_inf" 0xc04a}
 	{Tags "enemy" "counter_inf" 0xc04c}
-	{Tags "hidden" "enemy_counter" "enemy_counter_check" "counter_veh_move" 0xb000}
+	{Tags "hidden" "enemy_counter" "enemy_counter_check" "counter_veh_move" "armored_car" 0xb000}
 	{Tags "enemy" "counter_inf" 0xb003}
 	{Tags "enemy" "counter_inf" 0xb007}
-	{Tags "hidden" "enemy" "counter_inf" "enemy_counter" "smgw" "jammable" 0xb00a}
-	{Tags "hidden" "enemy" "counter_inf" "enemy_counter" "smgw" "jammable" 0xb00d}
-	{Tags "hidden" "enemy" "counter_inf" "enemy_counter" "jammable" "riflew" 0xb018}
-	{Tags "hidden" "enemy" "counter_inf" "enemy_counter" "easy" 0xb020}
+	{Tags "hidden" "enemy" "counter_inf" "enemy_counter" "jammable" "riflew" 0xb00a}
+	{Tags "hidden" "enemy" "counter_inf" "enemy_counter" "jammable" "riflew" 0xb00d}
+	{Tags "hidden" "enemy" "counter_inf" "enemy_counter" "jammable" "mgunw" 0xb018}
+	{Tags "hidden" "enemy" "counter_inf" "enemy_counter" "easy" "jammable" "smgw" 0xb020}
 	{Tags "hidden" "enemy" "counter_inf" "enemy_counter" "jammable" "riflew" 0xf001}
-	{Tags "hidden" "enemy" "counter_inf" "enemy_counter" "mgunw" "jammable" 0xf003}
-	{Tags "hidden" "enemy" "counter_inf" "enemy_counter" "riflew" "jammable" 0xf00a}
+	{Tags "hidden" "enemy" "counter_inf" "enemy_counter" "jammable" "riflew" 0xf003}
+	{Tags "hidden" "enemy" "counter_inf" "enemy_counter" "jammable" "smgw" 0xf00a}
 	{Tags "enemy" "hidden" "enemy_defense" "smgw" "jammable" 0xa010}
 	{Tags "enemy" "hidden" "enemy_defense" "riflew" "jammable" 0xa012}
 	{Tags "pointer" "coverpointers" "hidden" 0x81ad}
@@ -7110,14 +8365,14 @@
 	{Tags "hidden" "enemy_defense" "enemy_gun_recrew" "hard" "heroic" 0x8205}
 	{Tags "hidden" "enemy_defense" "enemy_gun_recrew" "hard" "heroic" 0x8206}
 	{Tags "hidden" 0x8015}
-	{Tags "hidden" "enemy_btr_01" 0x8017}
+	{Tags "hidden" "enemy_btr_01" "armored_car" 0x8017}
 	{Tags "hidden" "enemy_tank" "com_mode" 0xe00a}
 	{Tags "hidden" "enemy_tank" "com_mode" 0xe014}
 	{Tags "hidden" "enemy_tank" "com_mode" 0xa01c}
 	{Tags "smgw" "jammable" 0x80f4}
 	{Tags "hidden" "enemy_tank" 0xe07f}
 	{Tags "hidden" "player_armor_01" 0xb042}
-	{Tags "hidden" "player_initial_tank" 0xb043}
+	{Tags "hidden" "player_initial_tank" "armored_car" 0xb043}
 	{Tags "hidden" "heroic" "hard" "normal" "allied_broken_tank" "com_mode" 0xf000}
 	{Tags "hidden" "easy" "allied_broken_tank" "heroic" "com_mode" 0xf002}
 	{Tags "hidden" "allied_broken_tank" "easy" "normal" "gun_mode_unit" "com_mode" 0xa800}
@@ -7125,6 +8380,18 @@
 	{Tags "jammable" "hidden" "enemy" "enemy_recons" "easy" "normal" "mgunw" 0x8022}
 	{Tags "riflew" "jammable" "hidden" "enemy" "enemy_recons" "easy" "normal" 0x8026}
 	{Tags "riflew" "jammable" "hidden" "enemy" "enemy_recons" "easy" "normal" 0x8029}
+	{Tags "trench_weak" 0x8073}
+	{Tags "trench_weak" 0x80a8}
+	{Tags "trench_weak" 0x80af}
+	{Tags "trench_weak" 0x80b3}
+	{Tags "trench_weak" 0x80b7}
+	{Tags "trench_weak" 0x80bb}
+	{Tags "trench_weak" 0x80c0}
+	{Tags "trench_weak" 0x80c6}
+	{Tags "trench_weak" 0x80cf}
+	{Tags "trench_weak" 0x80d4}
+	{Tags "trench_weak" 0x80d9}
+	{Tags "trench_weak" 0x80db}
 	{Inventory 0x829e
 		{box
 			{clear}
@@ -7161,38 +8428,45 @@
 	{Inventory 0x807d
 		{box
 			{clear}
-			{item 0xd001 {cell 0 0}{user "hand_right"}}
-			{item "sten_mag" "ammo" 32 {cell 4 0}}
-			{item "sten_mag" "ammo" 32 {cell 5 0}}
-			{item "sten_mag" "ammo" 32 {cell 0 2}}
-			{item "sten_mag" "ammo" 32 {cell 1 2}}
-			{item "bandage" 3 {cell 2 2}}
+			{item 0x8066 {cell 0 0}{user "hand_right"}}
+			{item "british303_clip" "ammo" 10 {cell 4 0}}
+			{item "british303_clip" "ammo" 10 {cell 5 0}}
+			{item "british303_clip" "ammo" 10 {cell 4 1}}
+			{item "british303_clip" "ammo" 10 {cell 5 1}}
+			{item "british303_clip" "ammo" 10 {cell 0 2}}
+			{item "bandage" 5 {cell 1 2}}
+			{item "mk1" "grenade" {cell 3 2}}
 			{item "mk1" "grenade" {cell 4 2}}
-			{item "mk1" "grenade" {cell 5 2}}
-			{item "n73at" "grenade" {cell 2 3}}
-			{item "smoke" "grenade" {cell 4 3}}
-			{item "ptr" "ammo" 5 {cell 0 4}}
-			{item "ptr" "ammo" 5 {cell 2 4}}
-			{item "helmet2_eng" {cell 4 4}{user "head"}}
+			{item "n73at" "grenade" {cell 0 3}}
+			{item 0x80a7 {cell 0 4}}
+			{item "ptr" "ammo" 5 {cell 2 3}}
+			{item "ptr" "ammo" 5 {cell 4 3}}
+			{item "ptr" "ammo" 5 {cell 0 6}}
+			{item "ptr" "ammo" 5 {cell 2 6}}
+			{item "ptr" "ammo" 5 {cell 4 6}}
+			{item "fieldcap_eng" {cell 0 7}{user "head"}}
 		}
 	}
 	{Inventory 0x807f
 		{box
 			{clear}
-			{item 0xd004 {cell 0 0}{user "hand_right"}}
-			{item "bandage" 5 {cell 0 2}}
-			{item "n73at" "grenade" {cell 2 2}}
-			{item "ptr" "ammo" 5 {cell 4 2}}
-			{item "ptr" "ammo" 5 {cell 0 3}}
+			{item 0xa08f {cell 0 0}{user "hand_right"}}
+			{item "british303_clip" "ammo" 10 {cell 4 0}}
+			{item "british303_clip" "ammo" 10 {cell 5 0}}
+			{item "british303_clip" "ammo" 10 {cell 4 1}}
+			{item "british303_clip" "ammo" 10 {cell 5 1}}
+			{item "british303_clip" "ammo" 10 {cell 0 2}}
+			{item "bandage" 5 {cell 1 2}}
+			{item "mk1" "grenade" {cell 3 2}}
+			{item "mk1" "grenade" {cell 4 2}}
+			{item "n73at" "grenade" {cell 0 3}}
+			{item 0xa090 {cell 0 4}}
 			{item "ptr" "ammo" 5 {cell 2 3}}
 			{item "ptr" "ammo" 5 {cell 4 3}}
-			{item "ptr" "ammo" 5 {cell 0 4}}
-			{item "ptr" "ammo" 5 {cell 2 4}}
-			{item "ptr" "ammo" 5 {cell 4 4}}
-			{item "ptr" "ammo" 5 {cell 0 5}}
-			{item "ptr" "ammo" 5 {cell 2 5}}
-			{item "ptr" "ammo" 5 {cell 4 5}}
-			{item "helmet2_eng" {cell 0 6}{user "head"}}
+			{item "ptr" "ammo" 5 {cell 0 6}}
+			{item "ptr" "ammo" 5 {cell 2 6}}
+			{item "ptr" "ammo" 5 {cell 4 6}}
+			{item "fieldcap_eng" {cell 0 7}{user "head"}}
 		}
 	}
 	{Inventory 0xc028
@@ -7330,28 +8604,26 @@
 	{Inventory 0xe002
 		{box
 			{clear}
-			{item 0xd00f {cell 0 0}{user "hand_right"}}
-			{item "sten_mag" "ammo" 32 {cell 4 0}}
-			{item "sten_mag" "ammo" 32 {cell 5 0}}
-			{item "sten_mag" "ammo" 32 {cell 0 2}}
-			{item "sten_mag" "ammo" 32 {cell 1 2}}
-			{item "sten_mag" "ammo" 32 {cell 2 2}}
-			{item "sten_mag" "ammo" 32 {cell 3 2}}
-			{item "sten_mag" "ammo" 32 {cell 4 2}}
-			{item "bandage" 3 {cell 0 4}}
-			{item "mk1" "grenade" {cell 5 2}}
-			{item "mk1" "grenade" {cell 5 3}}
-			{item "n73at" "grenade" {cell 2 4}}
-			{item "smoke" "grenade" {cell 4 4}}
-			{item "smoke" "grenade" {cell 0 5}}
-			{item "n77_smoke" "grenade" {cell 2 5}}
-			{item "helmet2_eng" {cell 4 5}{user "head"}}
+			{item 0xa065 {cell 0 0}}
+			{item "british303_clip" "ammo" 10 {cell 4 0}}
+			{item "british303_clip" "ammo" 10 {cell 5 0}}
+			{item "british303_clip" "ammo" 10 {cell 4 1}}
+			{item "british303_clip" "ammo" 10 {cell 5 1}}
+			{item "british303_clip" "ammo" 10 {cell 0 2}}
+			{item 0xa06a {cell 1 2}{user "hand_right"}}
+			{item "rifle_grenade" "ammo" 5 {cell 0 4}}
+			{item "rifle_grenade" "ammo" {cell 2 4}}
+			{item "bren_mag" "ammo" 28 {cell 5 2}}
+			{item "bren_mag" "ammo" 28 {cell 4 4}}
+			{item "bandage" 3 {cell 0 5}}
+			{item "sandbag_kit" {cell 2 5}}
+			{item "helmet2_eng" {cell 0 6}{user "head"}}
 		}
 	}
 	{Inventory 0xe005
 		{box
 			{clear}
-			{item 0xd010 {cell 0 0}{user "hand_right"}}
+			{item 0xa080 {cell 0 0}{user "hand_right"}}
 			{item "sten_mag" "ammo" 32 {cell 4 0}}
 			{item "sten_mag" "ammo" 32 {cell 5 0}}
 			{item "sten_mag" "ammo" 32 {cell 0 2}}
@@ -7359,55 +8631,69 @@
 			{item "bandage" 3 {cell 2 2}}
 			{item "mk1" "grenade" {cell 4 2}}
 			{item "mk1" "grenade" {cell 5 2}}
-			{item "n73at" "grenade" {cell 2 3}}
-			{item "smoke" "grenade" {cell 4 3}}
-			{item "ptr" "ammo" 5 {cell 0 4}}
-			{item "ptr" "ammo" 5 {cell 2 4}}
-			{item "helmet2_eng" {cell 4 4}{user "head"}}
+			{item "smoke" "grenade" {cell 2 3}}
+			{item "helmet2_eng" {cell 4 3}{user "head"}}
 		}
 	}
 	{Inventory 0xa000
 		{box
 			{clear}
-			{item 0xd011 {cell 0 0}{user "hand_right"}}
+			{item 0xc044 {cell 0 0}{user "hand_right"}}
 			{item "british303_clip" "ammo" 10 {cell 4 0}}
 			{item "british303_clip" "ammo" 10 {cell 5 0}}
 			{item "british303_clip" "ammo" 10 {cell 4 1}}
 			{item "british303_clip" "ammo" 10 {cell 5 1}}
 			{item "british303_clip" "ammo" 10 {cell 0 2}}
-			{item "british303_clip" "ammo" 10 {cell 1 2}}
+			{item "bren_mag" "ammo" 28 {cell 1 2}}
 			{item "bren_mag" "ammo" 28 {cell 2 2}}
-			{item "bren_mag" "ammo" 28 {cell 3 2}}
-			{item "bandage" 3 {cell 4 2}}
-			{item "mk1" "grenade" {cell 0 3}}
-			{item "sandbag_kit" {cell 4 3}}
-			{item "n73at" "grenade" {cell 0 4}}
-			{item "helmet2_eng" {cell 2 4}{user "head"}}
+			{item "bandage" 3 {cell 3 2}}
+			{item "mk1" "grenade" {cell 5 2}}
+			{item "sandbag_kit" {cell 3 3}}
+			{item "cap_eng_tamoshanter" {cell 0 4}{user "head"}}
 		}
 	}
 	{Inventory 0xa004
 		{box
 			{clear}
-			{item 0xd012 {cell 0 0}{user "hand_right"}}
+			{item 0xa08c {cell 0 0}{user "hand_right"}}
 			{item "british303_clip" "ammo" 10 {cell 4 0}}
 			{item "british303_clip" "ammo" 10 {cell 5 0}}
 			{item "british303_clip" "ammo" 10 {cell 4 1}}
 			{item "british303_clip" "ammo" 10 {cell 5 1}}
 			{item "british303_clip" "ammo" 10 {cell 0 2}}
-			{item "british303_clip" "ammo" 10 {cell 1 2}}
+			{item "bren_mag" "ammo" 28 {cell 1 2}}
 			{item "bren_mag" "ammo" 28 {cell 2 2}}
 			{item "bren_mag" "ammo" 28 {cell 3 2}}
-			{item "bandage" 3 {cell 4 2}}
-			{item "mk1" "grenade" {cell 0 3}}
-			{item "sandbag_kit" {cell 4 3}}
-			{item "n73at" "grenade" {cell 0 4}}
-			{item "helmet2_eng" {cell 2 4}{user "head"}}
+			{item "bren_mag" "ammo" 28 {cell 4 2}}
+			{item "bren_mag" "ammo" 28 {cell 5 2}}
+			{item "bren_mag" "ammo" 28 {cell 0 3}}
+			{item "bandage" 3 {cell 1 4}}
+			{item "mk1" "grenade" {cell 3 4}}
+			{item "sandbag_kit" {cell 4 4}}
+			{item "cap_eng_tamoshanter" {cell 0 5}{user "head"}}
 		}
 	}
 	{Inventory 0xa009
 		{box
 			{clear}
-			{item 0xe00d {cell 0 0}{user "hand_right"}}
+			{item 0xa03a {cell 0 0}{user "hand_right"}}
+			{item "british303_clip" "ammo" 10 {cell 4 0}}
+			{item "british303_clip" "ammo" 10 {cell 5 0}}
+			{item "british303_clip" "ammo" 10 {cell 4 1}}
+			{item "british303_clip" "ammo" 10 {cell 5 1}}
+			{item "british303_clip" "ammo" 10 {cell 0 2}}
+			{item "bren_mag" "ammo" 28 {cell 1 2}}
+			{item "bren_mag" "ammo" 28 {cell 2 2}}
+			{item "bandage" 3 {cell 3 2}}
+			{item "mk1" "grenade" {cell 5 2}}
+			{item "sandbag_kit" {cell 3 3}}
+			{item "cap_eng_tamoshanter" {cell 0 4}{user "head"}}
+		}
+	}
+	{Inventory 0xa00d
+		{box
+			{clear}
+			{item 0xa08b {cell 0 0}{user "hand_right"}}
 			{item "bren_mag" "ammo" 28 {cell 5 0}}
 			{item "bren_mag" "ammo" 28 {cell 0 2}}
 			{item "bren_mag" "ammo" 28 {cell 1 2}}
@@ -7418,27 +8704,7 @@
 			{item "bren_mag" "ammo" 28 {cell 0 4}}
 			{item "bandage" 3 {cell 1 4}}
 			{item "sandbag_kit" {cell 3 4}}
-			{item "helmet2_eng" {cell 1 5}{user "head"}}
-		}
-	}
-	{Inventory 0xa00d
-		{box
-			{clear}
-			{item 0xd013 {cell 0 0}{user "hand_right"}}
-			{item "british303_clip" "ammo" 10 {cell 4 0}}
-			{item "british303_clip" "ammo" 10 {cell 5 0}}
-			{item "british303_clip" "ammo" 10 {cell 4 1}}
-			{item "british303_clip" "ammo" 10 {cell 5 1}}
-			{item "british303_clip" "ammo" 10 {cell 0 2}}
-			{item "british303_clip" "ammo" 10 {cell 1 2}}
-			{item "bren_mag" "ammo" 28 {cell 2 2}}
-			{item "bren_mag" "ammo" 28 {cell 3 2}}
-			{item "bandage" 3 {cell 4 2}}
-			{item "mk1" "grenade" {cell 0 3}}
-			{item "sandbag_kit" {cell 4 3}}
-			{item "n73at" "grenade" {cell 0 4}}
-			{item "n77_smoke" "grenade" {cell 2 4}}
-			{item "helmet2_eng" {cell 0 5}{user "head"}}
+			{item "cap_eng_tamoshanter" {cell 1 5}{user "head"}}
 		}
 	}
 	{Inventory 0xa00f
@@ -7462,7 +8728,7 @@
 	{Inventory 0x8089
 		{box
 			{clear}
-			{item 0xd015 {cell 0 0}{user "hand_right"}}
+			{item 0xa08e {cell 0 0}{user "hand_right"}}
 			{item "british303_clip" "ammo" 10 {cell 4 0}}
 			{item "british303_clip" "ammo" 10 {cell 5 0}}
 			{item "british303_clip" "ammo" 10 {cell 4 1}}
@@ -7483,50 +8749,52 @@
 	{Inventory 0x809b
 		{box
 			{clear}
-			{item 0xd016 {cell 0 0}{user "hand_right"}}
-			{item "sten_mag" "ammo" 32 {cell 4 0}}
-			{item "sten_mag" "ammo" 32 {cell 5 0}}
-			{item "sten_mag" "ammo" 32 {cell 0 2}}
-			{item "sten_mag" "ammo" 32 {cell 1 2}}
-			{item "bandage" 3 {cell 2 2}}
-			{item "mk1" "grenade" {cell 4 2}}
+			{item 0xc055 {cell 0 0}{user "hand_right"}}
+			{item "british303_clip" "ammo" 10 {cell 4 0}}
+			{item "british303_clip" "ammo" 10 {cell 5 0}}
+			{item "british303_clip" "ammo" 10 {cell 4 1}}
+			{item "british303_clip" "ammo" 10 {cell 5 1}}
+			{item "british303_clip" "ammo" 10 {cell 0 2}}
+			{item "bren_mag" "ammo" 28 {cell 1 2}}
+			{item "bren_mag" "ammo" 28 {cell 2 2}}
+			{item "bandage" 3 {cell 3 2}}
 			{item "mk1" "grenade" {cell 5 2}}
-			{item "smoke" "grenade" {cell 2 3}}
-			{item "helmet2_eng" {cell 4 3}{user "head"}}
+			{item "sandbag_kit" {cell 3 3}}
+			{item "cap_eng_tamoshanter" {cell 0 4}{user "head"}}
 		}
 	}
 	{Inventory 0x809d
 		{box
 			{clear}
-			{item 0xd017 {cell 0 0}{user "hand_right"}}
-			{item "sten_mag" "ammo" 32 {cell 4 0}}
-			{item "sten_mag" "ammo" 32 {cell 5 0}}
-			{item "sten_mag" "ammo" 32 {cell 0 2}}
-			{item "sten_mag" "ammo" 32 {cell 1 2}}
-			{item "bandage" 3 {cell 2 2}}
-			{item "mk1" "grenade" {cell 4 2}}
+			{item 0xc056 {cell 0 0}{user "hand_right"}}
+			{item "british303_clip" "ammo" 10 {cell 4 0}}
+			{item "british303_clip" "ammo" 10 {cell 5 0}}
+			{item "british303_clip" "ammo" 10 {cell 4 1}}
+			{item "british303_clip" "ammo" 10 {cell 5 1}}
+			{item "british303_clip" "ammo" 10 {cell 0 2}}
+			{item "bren_mag" "ammo" 28 {cell 1 2}}
+			{item "bren_mag" "ammo" 28 {cell 2 2}}
+			{item "bandage" 3 {cell 3 2}}
 			{item "mk1" "grenade" {cell 5 2}}
-			{item "n73at" "grenade" {cell 2 3}}
-			{item "smoke" "grenade" {cell 4 3}}
-			{item "n77_smoke" "grenade" {cell 0 4}}
-			{item "helmet2_eng" {cell 2 4}{user "head"}}
+			{item "sandbag_kit" {cell 3 3}}
+			{item "cap_eng_tamoshanter" {cell 0 4}{user "head"}}
 		}
 	}
 	{Inventory 0xc001
 		{box
 			{clear}
-			{item 0xd018 {cell 0 0}{user "hand_right"}}
-			{item "sten_mag" "ammo" 32 {cell 4 0}}
-			{item "sten_mag" "ammo" 32 {cell 5 0}}
-			{item "sten_mag" "ammo" 32 {cell 0 2}}
-			{item "sten_mag" "ammo" 32 {cell 1 2}}
-			{item "bandage" 3 {cell 2 2}}
-			{item "mk1" "grenade" {cell 4 2}}
+			{item 0xc057 {cell 0 0}{user "hand_right"}}
+			{item "british303_clip" "ammo" 10 {cell 4 0}}
+			{item "british303_clip" "ammo" 10 {cell 5 0}}
+			{item "british303_clip" "ammo" 10 {cell 4 1}}
+			{item "british303_clip" "ammo" 10 {cell 5 1}}
+			{item "british303_clip" "ammo" 10 {cell 0 2}}
+			{item "bren_mag" "ammo" 28 {cell 1 2}}
+			{item "bren_mag" "ammo" 28 {cell 2 2}}
+			{item "bandage" 3 {cell 3 2}}
 			{item "mk1" "grenade" {cell 5 2}}
-			{item "n73at" "grenade" {cell 2 3}}
-			{item "smoke" "grenade" {cell 4 3}}
-			{item "n77_smoke" "grenade" {cell 0 4}}
-			{item "helmet2_eng" {cell 2 4}{user "head"}}
+			{item "sandbag_kit" {cell 3 3}}
+			{item "cap_eng_tamoshanter" {cell 0 4}{user "head"}}
 		}
 	}
 	{Inventory 0xc006
@@ -7550,36 +8818,35 @@
 	{Inventory 0xa001
 		{box
 			{clear}
-			{item 0xd01a {cell 0 0}{user "hand_right"}}
+			{item 0xc058 {cell 0 0}{user "hand_right"}}
 			{item "british303_clip" "ammo" 10 {cell 4 0}}
 			{item "british303_clip" "ammo" 10 {cell 5 0}}
 			{item "british303_clip" "ammo" 10 {cell 4 1}}
 			{item "british303_clip" "ammo" 10 {cell 5 1}}
 			{item "british303_clip" "ammo" 10 {cell 0 2}}
-			{item "british303_clip" "ammo" 10 {cell 1 2}}
+			{item "bren_mag" "ammo" 28 {cell 1 2}}
 			{item "bren_mag" "ammo" 28 {cell 2 2}}
-			{item "bren_mag" "ammo" 28 {cell 3 2}}
-			{item "bandage" 3 {cell 4 2}}
-			{item "mk1" "grenade" {cell 0 3}}
-			{item "sandbag_kit" {cell 4 3}}
-			{item "n73at" "grenade" {cell 0 4}}
-			{item "helmet2_eng" {cell 2 4}{user "head"}}
+			{item "bandage" 3 {cell 3 2}}
+			{item "mk1" "grenade" {cell 5 2}}
+			{item "sandbag_kit" {cell 3 3}}
+			{item "cap_eng_tamoshanter" {cell 0 4}{user "head"}}
 		}
 	}
 	{Inventory 0xa006
 		{box
 			{clear}
-			{item 0xd01b {cell 0 0}{user "hand_right"}}
-			{item "sten_mag" "ammo" 32 {cell 4 0}}
-			{item "sten_mag" "ammo" 32 {cell 5 0}}
-			{item "sten_mag" "ammo" 32 {cell 0 2}}
-			{item "sten_mag" "ammo" 32 {cell 1 2}}
-			{item "bandage" 3 {cell 2 2}}
-			{item "mk1" "grenade" {cell 4 2}}
+			{item 0xc059 {cell 0 0}{user "hand_right"}}
+			{item "british303_clip" "ammo" 10 {cell 4 0}}
+			{item "british303_clip" "ammo" 10 {cell 5 0}}
+			{item "british303_clip" "ammo" 10 {cell 4 1}}
+			{item "british303_clip" "ammo" 10 {cell 5 1}}
+			{item "british303_clip" "ammo" 10 {cell 0 2}}
+			{item "bren_mag" "ammo" 28 {cell 1 2}}
+			{item "bren_mag" "ammo" 28 {cell 2 2}}
+			{item "bandage" 3 {cell 3 2}}
 			{item "mk1" "grenade" {cell 5 2}}
-			{item "n73at" "grenade" {cell 2 3}}
-			{item "smoke" "grenade" {cell 4 3}}
-			{item "helmet2_eng" {cell 0 4}{user "head"}}
+			{item "sandbag_kit" {cell 3 3}}
+			{item "cap_eng_tamoshanter" {cell 0 4}{user "head"}}
 		}
 	}
 	{Inventory 0x80d6
@@ -7599,20 +8866,20 @@
 	{Inventory 0xe006
 		{box
 			{clear}
-			{item 0xd01c {cell 0 0}{user "hand_right"}}
-			{item "british303_clip" "ammo" 10 {cell 4 0}}
-			{item "british303_clip" "ammo" 10 {cell 5 0}}
-			{item "british303_clip" "ammo" 10 {cell 4 1}}
-			{item "british303_clip" "ammo" 10 {cell 5 1}}
-			{item "british303_clip" "ammo" 10 {cell 0 2}}
-			{item "british303_clip" "ammo" 10 {cell 1 2}}
-			{item "bren_mag" "ammo" 28 {cell 2 2}}
-			{item "bren_mag" "ammo" 28 {cell 3 2}}
-			{item "bandage" 3 {cell 4 2}}
-			{item "mk1" "grenade" {cell 0 3}}
-			{item "sandbag_kit" {cell 4 3}}
-			{item "n73at" "grenade" {cell 0 4}}
-			{item "helmet2_eng" {cell 2 4}{user "head"}}
+			{item 0xa08d {cell 0 0}{user "hand_right"}}
+			{item "bandage" 5 {cell 0 2}}
+			{item "n73at" "grenade" {cell 2 2}}
+			{item "ptr" "ammo" 5 {cell 4 2}}
+			{item "ptr" "ammo" 5 {cell 0 3}}
+			{item "ptr" "ammo" 5 {cell 2 3}}
+			{item "ptr" "ammo" 5 {cell 4 3}}
+			{item "ptr" "ammo" 5 {cell 0 4}}
+			{item "ptr" "ammo" 5 {cell 2 4}}
+			{item "ptr" "ammo" 5 {cell 4 4}}
+			{item "ptr" "ammo" 5 {cell 0 5}}
+			{item "ptr" "ammo" 5 {cell 2 5}}
+			{item "ptr" "ammo" 5 {cell 4 5}}
+			{item "helmet2_eng" {cell 0 6}{user "head"}}
 		}
 	}
 	{Inventory 0x8067
@@ -7819,7 +9086,7 @@
 	{Inventory 0xe000
 		{box
 			{clear}
-			{item 0xd01d {cell 0 0}{user "hand_right"}}
+			{item 0xc804 {cell 0 0}{user "hand_right"}}
 			{item "mauser_clip" "mauser" "mauser_rifle" "ammo" 10 {cell 4 0}}
 			{item "mauser_clip" "mauser" "mauser_rifle" "ammo" 10 {cell 5 0}}
 			{item "mauser_clip" "mauser" "mauser_rifle" "ammo" 10 {cell 4 1}}
@@ -7837,58 +9104,65 @@
 	{Inventory 0xe007
 		{box
 			{clear}
-			{item 0xd01e {cell 0 0}{user "hand_right"}}
-			{item "mp40_mag" "ammo" 32 {cell 4 0}}
-			{item "mp40_mag" "ammo" 32 {cell 5 0}}
-			{item "mp40_mag" "ammo" 32 {cell 0 2}}
-			{item "mp40_mag" "ammo" 32 {cell 1 2}}
-			{item "mp40_mag" "ammo" 32 {cell 2 2}}
-			{item "mp40_mag" "ammo" 32 {cell 3 2}}
+			{item 0xc805 {cell 0 0}{user "hand_right"}}
+			{item "mauser_clip" "mauser" "mauser_rifle" "ammo" 10 {cell 4 0}}
+			{item "mauser_clip" "mauser" "mauser_rifle" "ammo" 10 {cell 5 0}}
+			{item "mauser_clip" "mauser" "mauser_rifle" "ammo" 10 {cell 4 1}}
+			{item "mauser_clip" "mauser" "mauser_rifle" "ammo" 10 {cell 5 1}}
+			{item "mauser_clip" "mauser" "mauser_rifle" "ammo" 10 {cell 0 2}}
+			{item "mauser_clip" "mauser" "mauser_rifle" "ammo" 10 {cell 1 2}}
+			{item "mg_mauser" "drum" "ammo" 50 {cell 2 2}}
 			{item "bandage" 3 {cell 4 2}}
+			{item "m24" "grenade" {cell 0 3}}
 			{item "m24" "grenade" {cell 4 3}}
-			{item "m24" "grenade" {cell 0 4}}
+			{item "sandbag_kit" {cell 0 4}}
 			{item "helmet_ger_m40" {cell 2 4}{user "head"}}
 		}
 	}
 	{Inventory 0x9001
 		{box
 			{clear}
-			{item 0xd01f {cell 0 0}{user "hand_right"}}
-			{item "mp40_mag" "ammo" 32 {cell 4 0}}
-			{item "mp40_mag" "ammo" 32 {cell 5 0}}
-			{item "mp40_mag" "ammo" 32 {cell 0 2}}
-			{item "mp40_mag" "ammo" 32 {cell 1 2}}
-			{item "mp40_mag" "ammo" 32 {cell 2 2}}
-			{item "mp40_mag" "ammo" 32 {cell 3 2}}
+			{item 0x901b {cell 0 0}{user "hand_right"}}
+			{item "mauser_clip" "mauser" "mauser_rifle" "ammo" 10 {cell 4 0}}
+			{item "mauser_clip" "mauser" "mauser_rifle" "ammo" 10 {cell 5 0}}
+			{item "mauser_clip" "mauser" "mauser_rifle" "ammo" 10 {cell 4 1}}
+			{item "mauser_clip" "mauser" "mauser_rifle" "ammo" 10 {cell 5 1}}
+			{item "mauser_clip" "mauser" "mauser_rifle" "ammo" 10 {cell 0 2}}
+			{item "mauser_clip" "mauser" "mauser_rifle" "ammo" 10 {cell 1 2}}
+			{item "mg_mauser" "drum" "ammo" 50 {cell 2 2}}
 			{item "bandage" 3 {cell 4 2}}
+			{item "m24" "grenade" {cell 0 3}}
 			{item "m24" "grenade" {cell 4 3}}
-			{item "m24" "grenade" {cell 0 4}}
-			{item "helmet_ger_m40" {cell 2 4}{user "head"}}
+			{item "smoke" "grenade" {cell 0 4}}
+			{item "sandbag_kit" {cell 2 4}}
+			{item 0x903d {cell 0 6}}
+			{item "helmet_ger_m40" {cell 4 4}{user "head"}}
 		}
 	}
 	{Inventory 0x9004
 		{box
 			{clear}
-			{item 0xe018 {cell 0 0}{user "hand_right"}}
-			{item "mg_mauser" "drum" "ammo" 50 {cell 0 2}}
-			{item "mg_mauser" "drum" "ammo" 50 {cell 2 2}}
+			{item 0xb010 {cell 0 0}{user "hand_right"}}
+			{item "g43_mag" "mauser" "ammo" 10 {cell 4 0}}
+			{item "g43_mag" "mauser" "ammo" 10 {cell 5 0}}
+			{item "mauser_clip" "mauser" "mauser_rifle" "ammo" 10 {cell 4 1}}
+			{item "mauser_clip" "mauser" "mauser_rifle" "ammo" 10 {cell 5 1}}
+			{item "mauser_clip" "mauser" "mauser_rifle" "ammo" 10 {cell 0 2}}
+			{item "mauser_clip" "mauser" "mauser_rifle" "ammo" 10 {cell 1 2}}
+			{item "mauser_clip" "mauser" "mauser_rifle" "ammo" 10 {cell 2 2}}
+			{item "mauser_clip" "mauser" "mauser_rifle" "ammo" 10 {cell 3 2}}
 			{item "mg_mauser" "drum" "ammo" 50 {cell 4 2}}
-			{item "mg_mauser" "drum" "ammo" 50 {cell 0 4}}
-			{item "mg_mauser" "drum" "ammo" 50 {cell 2 4}}
-			{item "mg_mauser" "drum" "ammo" 50 {cell 4 4}}
-			{item "valter" filled {cell 0 6}}
-			{item "walther_mag" "ammo" 8 {cell 5 0}}
-			{item "walther_mag" "ammo" 8 {cell 5 1}}
-			{item "bandage" 3 {cell 2 6}}
-			{item "sandbag_kit" {cell 4 6}}
-			{item "barrel_case" {cell 0 7}}
-			{item "helmet_ger_m40" {cell 2 7}{user "head"}}
+			{item "bandage" 3 {cell 0 3}}
+			{item "m24" "grenade" {cell 2 3}}
+			{item "m24" "grenade" {cell 0 4}}
+			{item "sandbag_kit" {cell 2 4}}
+			{item "helmet_ger_m40" {cell 4 4}{user "head"}}
 		}
 	}
 	{Inventory 0x9007
 		{box
 			{clear}
-			{item 0xd020 {cell 0 0}{user "hand_right"}}
+			{item 0xc808 {cell 0 0}{user "hand_right"}}
 			{item "mauser_clip" "mauser" "mauser_rifle" "ammo" 10 {cell 4 0}}
 			{item "mauser_clip" "mauser" "mauser_rifle" "ammo" 10 {cell 5 0}}
 			{item "mauser_clip" "mauser" "mauser_rifle" "ammo" 10 {cell 4 1}}
@@ -7906,7 +9180,7 @@
 	{Inventory 0x9009
 		{box
 			{clear}
-			{item 0xd021 {cell 0 0}{user "hand_right"}}
+			{item 0xc809 {cell 0 0}{user "hand_right"}}
 			{item "mauser_clip" "mauser" "mauser_rifle" "ammo" 10 {cell 4 0}}
 			{item "mauser_clip" "mauser" "mauser_rifle" "ammo" 10 {cell 5 0}}
 			{item "mauser_clip" "mauser" "mauser_rifle" "ammo" 10 {cell 4 1}}
@@ -7917,15 +9191,14 @@
 			{item "bandage" 3 {cell 4 2}}
 			{item "m24" "grenade" {cell 0 3}}
 			{item "m24" "grenade" {cell 4 3}}
-			{item "m24x5" "grenade" {cell 0 4}}
-			{item "sandbag_kit" {cell 2 4}}
-			{item "helmet_ger_m40" {cell 4 4}{user "head"}}
+			{item "sandbag_kit" {cell 0 4}}
+			{item "helmet_ger_m40" {cell 2 4}{user "head"}}
 		}
 	}
 	{Inventory 0x900b
 		{box
 			{clear}
-			{item 0xd022 {cell 0 0}{user "hand_right"}}
+			{item 0xc80a {cell 0 0}{user "hand_right"}}
 			{item "mauser_clip" "mauser" "mauser_rifle" "ammo" 10 {cell 4 0}}
 			{item "mauser_clip" "mauser" "mauser_rifle" "ammo" 10 {cell 5 0}}
 			{item "mauser_clip" "mauser" "mauser_rifle" "ammo" 10 {cell 4 1}}
@@ -7943,7 +9216,7 @@
 	{Inventory 0x900d
 		{box
 			{clear}
-			{item 0xd023 {cell 0 0}{user "hand_right"}}
+			{item 0xc80b {cell 0 0}{user "hand_right"}}
 			{item "mauser_clip" "mauser" "mauser_rifle" "ammo" 10 {cell 4 0}}
 			{item "mauser_clip" "mauser" "mauser_rifle" "ammo" 10 {cell 5 0}}
 			{item "mauser_clip" "mauser" "mauser_rifle" "ammo" 10 {cell 4 1}}
@@ -7961,17 +9234,20 @@
 	{Inventory 0x900f
 		{box
 			{clear}
-			{item 0xd024 {cell 0 0}{user "hand_right"}}
-			{item "mp40_mag" "ammo" 32 {cell 4 0}}
-			{item "mp40_mag" "ammo" 32 {cell 5 0}}
-			{item "mp40_mag" "ammo" 32 {cell 0 2}}
-			{item "mp40_mag" "ammo" 32 {cell 1 2}}
-			{item "mp40_mag" "ammo" 32 {cell 2 2}}
-			{item "mp40_mag" "ammo" 32 {cell 3 2}}
-			{item "bandage" 3 {cell 4 2}}
-			{item "m24" "grenade" {cell 4 3}}
-			{item "m24" "grenade" {cell 0 4}}
-			{item "helmet_ger_m40" {cell 2 4}{user "head"}}
+			{item 0xc80f {cell 0 0}{user "hand_right"}}
+			{item "mg_mauser" "drum" "ammo" 50 {cell 0 2}}
+			{item "mg_mauser" "drum" "ammo" 50 {cell 2 2}}
+			{item "mg_mauser" "drum" "ammo" 50 {cell 4 2}}
+			{item "mg_mauser" "drum" "ammo" 50 {cell 0 4}}
+			{item "mg_mauser" "drum" "ammo" 50 {cell 2 4}}
+			{item "mg_mauser" "drum" "ammo" 50 {cell 4 4}}
+			{item "valter" filled {cell 0 6}}
+			{item "walther_mag" "ammo" 8 {cell 5 0}}
+			{item "walther_mag" "ammo" 8 {cell 5 1}}
+			{item "bandage" 3 {cell 2 6}}
+			{item "sandbag_kit" {cell 4 6}}
+			{item "barrel_case" {cell 0 7}}
+			{item "helmet_ger_m40" {cell 2 7}{user "head"}}
 		}
 	}
 	{Inventory 0x807c
@@ -8019,7 +9295,7 @@
 	{Inventory 0x9005
 		{box
 			{clear}
-			{item 0xd026 {cell 0 0}{user "hand_right"}}
+			{item 0x80ad {cell 0 0}{user "hand_right"}}
 			{item "sten_mag" "ammo" 32 {cell 4 0}}
 			{item "sten_mag" "ammo" 32 {cell 5 0}}
 			{item "sten_mag" "ammo" 32 {cell 0 2}}
@@ -8027,9 +9303,8 @@
 			{item "bandage" 3 {cell 2 2}}
 			{item "mk1" "grenade" {cell 4 2}}
 			{item "mk1" "grenade" {cell 5 2}}
-			{item "n73at" "grenade" {cell 2 3}}
-			{item "smoke" "grenade" {cell 4 3}}
-			{item "helmet2_eng" {cell 0 4}{user "head"}}
+			{item "smoke" "grenade" {cell 2 3}}
+			{item "helmet2_eng" {cell 4 3}{user "head"}}
 		}
 	}
 	{Inventory 0xb002
@@ -8214,7 +9489,7 @@
 	{Inventory 0xc010
 		{box
 			{clear}
-			{item 0xd02b {cell 0 0}{user "hand_right"}}
+			{item 0xc80e {cell 0 0}{user "hand_right"}}
 			{item "mauser_clip" "mauser" "mauser_rifle" "ammo" 10 {cell 4 0}}
 			{item "mauser_clip" "mauser" "mauser_rifle" "ammo" 10 {cell 5 0}}
 			{item "mauser_clip" "mauser" "mauser_rifle" "ammo" 10 {cell 4 1}}
@@ -8226,7 +9501,8 @@
 			{item "m24" "grenade" {cell 0 3}}
 			{item "m24" "grenade" {cell 4 3}}
 			{item "sandbag_kit" {cell 0 4}}
-			{item "helmet_ger_m40" {cell 2 4}{user "head"}}
+			{item "m24x5" "grenade" {cell 2 4}}
+			{item "helmet_ger_m40" {cell 4 4}{user "head"}}
 		}
 	}
 	{Inventory 0x8072
@@ -8938,19 +10214,19 @@
 	{Inventory 0xa003
 		{box
 			{clear}
-			{item 0xd02c {cell 0 0}{user "hand_right"}}
-			{item "bandage" 5 {cell 0 2}}
-			{item "n73at" "grenade" {cell 2 2}}
-			{item "ptr" "ammo" 5 {cell 4 2}}
-			{item "ptr" "ammo" 5 {cell 0 3}}
-			{item "ptr" "ammo" 5 {cell 2 3}}
-			{item "ptr" "ammo" 5 {cell 4 3}}
-			{item "ptr" "ammo" 5 {cell 0 4}}
-			{item "ptr" "ammo" 5 {cell 2 4}}
-			{item "ptr" "ammo" 5 {cell 4 4}}
-			{item "ptr" "ammo" 5 {cell 0 5}}
-			{item "ptr" "ammo" 5 {cell 2 5}}
-			{item "ptr" "ammo" 5 {cell 4 5}}
+			{item 0xa058 {cell 0 0}}
+			{item "british303_clip" "ammo" 10 {cell 4 0}}
+			{item "british303_clip" "ammo" 10 {cell 5 0}}
+			{item "british303_clip" "ammo" 10 {cell 4 1}}
+			{item "british303_clip" "ammo" 10 {cell 5 1}}
+			{item "british303_clip" "ammo" 10 {cell 0 2}}
+			{item 0xa05d {cell 1 2}{user "hand_right"}}
+			{item "rifle_grenade" "ammo" 5 {cell 0 4}}
+			{item "rifle_grenade" "ammo" {cell 2 4}}
+			{item "bren_mag" "ammo" 28 {cell 5 2}}
+			{item "bren_mag" "ammo" 28 {cell 4 4}}
+			{item "bandage" 3 {cell 0 5}}
+			{item "sandbag_kit" {cell 2 5}}
 			{item "helmet2_eng" {cell 0 6}{user "head"}}
 		}
 	}
@@ -9446,7 +10722,7 @@
 	{Inventory 0xd003
 		{box
 			{clear}
-			{item "repair_kit" {cell 4 0}}
+			{item "repair_kit" 4 {cell 4 0}}
 			{item "bullet57" "us-eng" "eng" "apcbc" "ammo" 40 {cell 0 0}}
 			{item "bullet57" "us-eng" "eng" "fg" "ammo" 20 {cell 0 1}}
 			{item "bullet57" "us-eng" "eng" "apds" "ammo" 16 {cell 0 2}}
@@ -9494,16 +10770,21 @@
 	{Inventory 0x80f1
 		{box
 			{clear}
-			{item 0xd02d {cell 0 0}{user "hand_right"}}
-			{item "sten_mag" "ammo" 32 {cell 4 0}}
-			{item "sten_mag" "ammo" 32 {cell 5 0}}
-			{item "sten_mag" "ammo" 32 {cell 0 2}}
-			{item "sten_mag" "ammo" 32 {cell 1 2}}
-			{item "bandage" 3 {cell 2 2}}
-			{item "mk1" "grenade" {cell 4 2}}
-			{item "mk1" "grenade" {cell 5 2}}
-			{item "smoke" "grenade" {cell 2 3}}
-			{item "helmet2_eng" {cell 4 3}{user "head"}}
+			{item 0xa070 {cell 0 0}{user "hand_right"}}
+			{item "british303_clip" "ammo" 10 {cell 4 0}}
+			{item "british303_clip" "ammo" 10 {cell 5 0}}
+			{item "british303_clip" "ammo" 10 {cell 4 1}}
+			{item "british303_clip" "ammo" 10 {cell 5 1}}
+			{item "british303_clip" "ammo" 10 {cell 0 2}}
+			{item "british303_clip" "ammo" 10 {cell 1 2}}
+			{item "bren_mag" "ammo" 28 {cell 2 2}}
+			{item "bren_mag" "ammo" 28 {cell 3 2}}
+			{item "bandage" 3 {cell 4 2}}
+			{item "mk1" "grenade" {cell 0 3}}
+			{item "sandbag_kit" {cell 4 3}}
+			{item "n73at" "grenade" {cell 0 4}}
+			{item "n77_smoke" "grenade" {cell 2 4}}
+			{item "helmet2_eng" {cell 0 5}{user "head"}}
 		}
 	}
 	{Inventory 0x80ea
@@ -11441,39 +12722,29 @@
 	{Inventory 0xb00a
 		{box
 			{clear}
-			{item 0xd035 {cell 0 0}{user "hand_right"}}
-			{item "mp40_mag" "ammo" 32 {cell 4 0}}
-			{item "mp40_mag" "ammo" 32 {cell 5 0}}
-			{item "mp40_mag" "ammo" 32 {cell 0 2}}
-			{item "mp40_mag" "ammo" 32 {cell 1 2}}
-			{item "mp40_mag" "ammo" 32 {cell 2 2}}
-			{item "mp40_mag" "ammo" 32 {cell 3 2}}
-			{item "bandage" 3 {cell 4 2}}
-			{item "m24" "grenade" {cell 4 3}}
-			{item "m24" "grenade" {cell 0 4}}
-			{item "helmet_ger_m40" {cell 2 4}{user "head"}}
+			{item 0xc803 {cell 0 0}{user "hand_right"}}
+			{item "mauser_clip" "mauser" "mauser_rifle" "ammo" 10 {cell 4 0}}
+			{item "mauser_clip" "mauser" "mauser_rifle" "ammo" 10 {cell 5 0}}
+			{item "mauser_clip" "mauser" "mauser_rifle" "ammo" 10 {cell 4 1}}
+			{item "mauser_clip" "mauser" "mauser_rifle" "ammo" 10 {cell 5 1}}
+			{item "mauser_clip" "mauser" "mauser_rifle" "ammo" 10 {cell 0 2}}
+			{item "mauser_clip" "mauser" "mauser_rifle" "ammo" 10 {cell 1 2}}
+			{item "mg_mauser" "belt" "ammo" 100 {cell 2 2}}
+			{item "mg_mauser" "belt" "ammo" 100 {cell 4 2}}
+			{item "mg_mauser" "belt" "ammo" 100 {cell 0 3}}
+			{item "mg_mauser" "belt" "ammo" 100 {cell 2 4}}
+			{item "mg_mauser" "belt" "ammo" 100 {cell 4 4}}
+			{item "mg_mauser" "belt" "ammo" 100 {cell 0 5}}
+			{item "bandage" 3 {cell 2 6}}
+			{item "sandbag_kit" {cell 4 6}}
+			{item "ammo_ger3" {cell 0 7}{user "body"}}
+			{item "helmet_ger_m40" {cell 2 7}{user "head"}}
 		}
 	}
 	{Inventory 0xb00d
 		{box
 			{clear}
-			{item 0xd036 {cell 0 0}{user "hand_right"}}
-			{item "mp40_mag" "ammo" 32 {cell 4 0}}
-			{item "mp40_mag" "ammo" 32 {cell 5 0}}
-			{item "mp40_mag" "ammo" 32 {cell 0 2}}
-			{item "mp40_mag" "ammo" 32 {cell 1 2}}
-			{item "mp40_mag" "ammo" 32 {cell 2 2}}
-			{item "mp40_mag" "ammo" 32 {cell 3 2}}
-			{item "bandage" 3 {cell 4 2}}
-			{item "m24" "grenade" {cell 4 3}}
-			{item "m24" "grenade" {cell 0 4}}
-			{item "helmet_ger_m40" {cell 2 4}{user "head"}}
-		}
-	}
-	{Inventory 0xb018
-		{box
-			{clear}
-			{item 0xd037 {cell 0 0}{user "hand_right"}}
+			{item 0x80b5 {cell 0 0}{user "hand_right"}}
 			{item "g43_mag" "mauser" "ammo" 10 {cell 4 0}}
 			{item "g43_mag" "mauser" "ammo" 10 {cell 5 0}}
 			{item "mauser_clip" "mauser" "mauser_rifle" "ammo" 10 {cell 4 1}}
@@ -11486,54 +12757,14 @@
 			{item "bandage" 3 {cell 0 3}}
 			{item "m24" "grenade" {cell 2 3}}
 			{item "m24" "grenade" {cell 0 4}}
-			{item "sandbag_kit" {cell 2 4}}
+			{item "ammo_ger3" {cell 2 4}{user "body"}}
 			{item "helmet_ger_m40" {cell 4 4}{user "head"}}
 		}
 	}
-	{Inventory 0xb020
+	{Inventory 0xb018
 		{box
 			{clear}
-			{item 0xe023 {cell 0 0}{user "hand_right"}}
-			{item "bandage" 3 {cell 0 2}}
-			{item "hohlladung" "grenade" {cell 2 2}}
-			{item "panzershreck" "ammo" {cell 4 2}}
-			{item "panzershreck" "ammo" {cell 0 3}}
-			{item "panzershreck" "ammo" {cell 4 3}}
-			{item "panzershreck" "ammo" {cell 0 4}}
-			{item "panzershreck" "ammo" {cell 2 4}}
-			{item "panzershreck" "ammo" {cell 4 4}}
-			{item "panzershreck" "ammo" {cell 0 5}}
-			{item "valter" filled {cell 2 5}}
-			{item "walther_mag" "ammo" 8 {cell 4 5}}
-			{item "walther_mag" "ammo" 8 {cell 5 5}}
-			{item "helmet_heer_camo" {cell 0 6}{user "head"}}
-		}
-	}
-	{Inventory 0xf001
-		{box
-			{clear}
-			{item 0xd038 {cell 0 0}{user "hand_right"}}
-			{item "mauser_clip" "mauser" "mauser_rifle" "ammo" 10 {cell 4 0}}
-			{item "mauser_clip" "mauser" "mauser_rifle" "ammo" 10 {cell 5 0}}
-			{item "mauser_clip" "mauser" "mauser_rifle" "ammo" 10 {cell 4 1}}
-			{item "mauser_clip" "mauser" "mauser_rifle" "ammo" 10 {cell 5 1}}
-			{item "mauser_clip" "mauser" "mauser_rifle" "ammo" 10 {cell 0 2}}
-			{item "mauser_clip" "mauser" "mauser_rifle" "ammo" 10 {cell 1 2}}
-			{item "bandage" 3 {cell 2 2}}
-			{item "m24" "grenade" {cell 4 2}}
-			{item "m24" "grenade" {cell 0 3}}
-			{item "hohlladung" "grenade" {cell 2 3}}
-			{item "smoke" "grenade" {cell 4 3}}
-			{item "panzershreck" "ammo" {cell 0 4}}
-			{item "panzershreck" "ammo" {cell 4 4}}
-			{item "panzershreck" "ammo" {cell 0 5}}
-			{item "helmet_heer_camo" {cell 2 5}{user "head"}}
-		}
-	}
-	{Inventory 0xf003
-		{box
-			{clear}
-			{item 0xe01d {cell 0 0}{user "hand_right"}}
+			{item 0xc801 {cell 0 0}{user "hand_right"}}
 			{item "mg_mauser" "drum" "ammo" 50 {cell 0 2}}
 			{item "mg_mauser" "drum" "ammo" 50 {cell 2 2}}
 			{item "mg_mauser" "drum" "ammo" 50 {cell 4 2}}
@@ -11544,15 +12775,33 @@
 			{item "walther_mag" "ammo" 8 {cell 5 0}}
 			{item "walther_mag" "ammo" 8 {cell 5 1}}
 			{item "bandage" 3 {cell 2 6}}
-			{item "sandbag_kit" {cell 4 6}}
-			{item "barrel_case" {cell 0 7}}
-			{item "helmet_ger_m40" {cell 2 7}{user "head"}}
+			{item "barrel_case" {cell 4 6}}
+			{item "helmet_heer_camo" {cell 0 7}{user "head"}}
 		}
 	}
-	{Inventory 0xf00a
+	{Inventory 0xb020
 		{box
 			{clear}
-			{item 0xd039 {cell 0 0}{user "hand_right"}}
+			{item 0xc800 {cell 0 0}{user "hand_right"}}
+			{item "mp40_mag" "ammo" 32 {cell 4 0}}
+			{item "mp40_mag" "ammo" 32 {cell 5 0}}
+			{item "mp40_mag" "ammo" 32 {cell 0 2}}
+			{item "mp40_mag" "ammo" 32 {cell 1 2}}
+			{item "mp40_mag" "ammo" 32 {cell 2 2}}
+			{item "mp40_mag" "ammo" 32 {cell 3 2}}
+			{item "bandage" 3 {cell 4 2}}
+			{item "m24" "grenade" {cell 4 3}}
+			{item "m24" "grenade" {cell 0 4}}
+			{item "m24x5" "grenade" {cell 2 4}}
+			{item "smoke" "grenade" {cell 4 4}}
+			{item "ammo_ger3" {cell 0 5}{user "body"}}
+			{item "helmet_ger_m40" {cell 2 5}{user "head"}}
+		}
+	}
+	{Inventory 0xf001
+		{box
+			{clear}
+			{item 0x80be {cell 0 0}{user "hand_right"}}
 			{item "g43_mag" "mauser" "ammo" 10 {cell 4 0}}
 			{item "g43_mag" "mauser" "ammo" 10 {cell 5 0}}
 			{item "mauser_clip" "mauser" "mauser_rifle" "ammo" 10 {cell 4 1}}
@@ -11565,8 +12814,48 @@
 			{item "bandage" 3 {cell 0 3}}
 			{item "m24" "grenade" {cell 2 3}}
 			{item "m24" "grenade" {cell 0 4}}
-			{item "sandbag_kit" {cell 2 4}}
+			{item "ammo_ger3" {cell 2 4}{user "body"}}
 			{item "helmet_ger_m40" {cell 4 4}{user "head"}}
+		}
+	}
+	{Inventory 0xf003
+		{box
+			{clear}
+			{item 0x80c8 {cell 0 0}{user "hand_right"}}
+			{item "g43_mag" "mauser" "ammo" 10 {cell 4 0}}
+			{item "g43_mag" "mauser" "ammo" 10 {cell 5 0}}
+			{item "mauser_clip" "mauser" "mauser_rifle" "ammo" 10 {cell 4 1}}
+			{item "mauser_clip" "mauser" "mauser_rifle" "ammo" 10 {cell 5 1}}
+			{item "mauser_clip" "mauser" "mauser_rifle" "ammo" 10 {cell 0 2}}
+			{item "mauser_clip" "mauser" "mauser_rifle" "ammo" 10 {cell 1 2}}
+			{item "mauser_clip" "mauser" "mauser_rifle" "ammo" 10 {cell 2 2}}
+			{item "mauser_clip" "mauser" "mauser_rifle" "ammo" 10 {cell 3 2}}
+			{item "mg_mauser" "drum" "ammo" 50 {cell 4 2}}
+			{item "bandage" 3 {cell 0 3}}
+			{item "m24" "grenade" {cell 2 3}}
+			{item "m24" "grenade" {cell 0 4}}
+			{item "m24x5" "grenade" {cell 2 4}}
+			{item "ammo_ger3" {cell 4 4}{user "body"}}
+			{item "helmet_ger_m40" {cell 0 5}{user "head"}}
+		}
+	}
+	{Inventory 0xf00a
+		{box
+			{clear}
+			{item 0xa092 {cell 0 0}{user "hand_right"}}
+			{item "stg44_mag" "ammo" 30 {cell 4 0}}
+			{item "stg44_mag" "ammo" 30 {cell 5 0}}
+			{item "stg44_mag" "ammo" 30 {cell 0 2}}
+			{item "stg44_mag" "ammo" 30 {cell 1 2}}
+			{item "stg44_mag" "ammo" 30 {cell 2 2}}
+			{item "stg44_mag" "ammo" 30 {cell 3 2}}
+			{item "bandage" 3 {cell 4 2}}
+			{item "m24" "grenade" {cell 4 3}}
+			{item "m24" "grenade" {cell 0 4}}
+			{item "smoke" "grenade" {cell 2 4}}
+			{item "smoke" "grenade" {cell 4 4}}
+			{item "ammo_ger2" {cell 0 5}{user "body"}}
+			{item "fieldcap_ger_heer" {cell 2 5}{user "head"}}
 		}
 	}
 	{Inventory 0xa010
@@ -12902,6 +14191,18 @@
 			{item "tank_cap1_ger" {cell 3 2}{user "head"}}
 		}
 	}
+	{Inventory 0xb042
+		{box
+			{clear}
+			{item "repair_kit" 2 {cell 0 0}}
+			{item "dynamite" {cell 2 0}}
+			{item "can" filling "fuel" 60 {cell 4 0}}
+			{item "bullet37" "us" "ap" "ammo" 78 {cell 0 2}}
+			{item "bullet37" "us" "fg" "ammo" 68 {cell 3 2}}
+			{item "springfield_belt" "ammo" 3000 {cell 0 3}}
+			{item 0x802e {cell 0 5}{user "mgun3"}}
+		}
+	}
 	{Inventory 0xb043
 		{box
 			{clear}
@@ -13031,14 +14332,22 @@
 	}
 	{Brain 0x829e
 		{Properties
+			{control user}
 			{fire_mode hold}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xb80a
 		{Properties
+			{control user}
 			{fire_mode hold}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x80fe
@@ -13052,150 +14361,225 @@
 		{Properties
 			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x807d
 		{Properties
 			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x807f
 		{Properties
 			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xc028
 		{Properties
 			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xc029
 		{Properties
 			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xc02d
 		{Properties
 			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xc030
 		{Properties
 			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xc032
 		{Properties
 			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xc034
 		{Properties
 			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xc035
 		{Properties
 			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xc036
 		{Properties
 			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xe002
 		{Properties
 			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xe005
 		{Properties
 			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xa000
 		{Properties
 			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xa004
 		{Properties
 			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xa009
 		{Properties
 			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xa00d
 		{Properties
 			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xa00f
 		{Properties
 			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x8089
 		{Properties
 			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x809b
 		{Properties
 			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x809d
 		{Properties
 			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xc001
 		{Properties
 			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xc006
 		{Properties
 			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xa001
 		{Properties
 			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xa006
 		{Properties
 			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x80d6
@@ -13207,36 +14591,63 @@
 		{Properties
 			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x8067
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x8069
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x806b
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x806d
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x806f
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x8071
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xc002
@@ -13246,27 +14657,119 @@
 	}
 	{Brain 0xc005
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xc008
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xc00b
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xc00f
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xc013
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0xe000
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0xe007
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0x9001
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0x9004
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0x9007
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0x9009
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0x900b
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0x900d
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0x900f
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x807c
@@ -13278,82 +14781,134 @@
 		{Properties
 			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x9000
 		{Properties
 			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x9005
 		{Properties
 			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xb002
 		{Properties
 			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xb004
 		{Properties
 			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xb006
 		{Properties
 			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xb009
 		{Properties
 			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xb011
 		{Properties
 			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xb013
 		{Properties
 			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xc009
 		{Properties
 			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xc019
 		{Properties
 			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xc01a
 		{Properties
 			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0xc010
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x8072
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x8074
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x8075
@@ -13378,202 +14933,357 @@
 	}
 	{Brain 0x8080
 		{Properties
+			{control user}
 			{move_mode zone}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 		{ZonePosition 193.484 3421.52}
 	}
 	{Brain 0x8083
 		{Properties
+			{control user}
 			{move_mode zone}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 		{ZonePosition 476.414 3260.94}
 	}
 	{Brain 0x8085
 		{Properties
+			{control user}
 			{move_mode zone}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 		{ZonePosition -736.975 3429.06}
 	}
 	{Brain 0x8087
 		{Properties
+			{control user}
 			{move_mode zone}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 		{ZonePosition -520.475 3413.75}
 	}
 	{Brain 0x8088
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x808b
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x808d
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x8090
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x8096
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x8097
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x8098
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x80a1
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x80a2
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x80a3
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x80a4
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x80a9
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x80aa
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x80ab
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x80ac
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x80ae
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x80b0
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x80b2
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x80b4
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x80b6
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x80b8
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x80ba
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x80bc
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x80bf
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x80c1
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x80c3
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x80c5
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x80c7
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x80c9
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x80cb
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x80d0
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x80d2
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x80d5
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x80d7
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xa003
 		{Properties
 			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x80c4
@@ -13581,115 +15291,223 @@
 			{fire_mode hold}
 		}
 	}
+	{Brain 0x80ca
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0x80d1
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0xc00a
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0xc016
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0xa00a
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
 	{Brain 0xa011
 		{Properties
+			{control user}
+			{no_retreat}
 			{advance_ratio 0.1}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xc00e
 		{Properties
+			{control user}
+			{no_retreat}
 			{advance_ratio 0.1}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xc011
 		{Properties
+			{control user}
+			{no_retreat}
 			{advance_ratio 0.1}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xc014
 		{Properties
+			{control user}
+			{no_retreat}
 			{advance_ratio 0.1}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xc01b
 		{Properties
+			{control user}
+			{no_retreat}
 			{advance_ratio 0.1}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xc01e
 		{Properties
+			{control user}
+			{no_retreat}
 			{advance_ratio 0.1}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xc02c
 		{Properties
+			{control user}
+			{no_retreat}
 			{advance_ratio 0.1}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xc02e
 		{Properties
+			{control user}
+			{no_retreat}
 			{advance_ratio 0.1}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xc02f
 		{Properties
+			{control user}
+			{no_retreat}
 			{advance_ratio 0.1}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xc031
 		{Properties
+			{control user}
+			{no_retreat}
 			{advance_ratio 0.1}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xc012
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xc01c
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xc022
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xc026
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xc017
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x80e9
 		{Properties
 			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xa00c
 		{Properties
 			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xa00e
 		{Properties
 			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xa013
 		{Properties
 			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xa016
 		{Properties
 			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xa018
 		{Properties
 			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xe008
@@ -13710,12 +15528,18 @@
 		{Properties
 			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xd002
 		{Properties
 			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xd003
@@ -13727,18 +15551,27 @@
 		{Properties
 			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xd007
 		{Properties
 			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x80f1
 		{Properties
 			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x80ea
@@ -13750,86 +15583,281 @@
 		{Properties
 			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0x8106
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0x8107
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0x8108
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0x8109
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0x8110
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0x8111
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0x8113
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0x8114
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0x811a
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0x811c
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0x811d
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0x811e
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x811b
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x811f
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x8120
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x8121
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xa005
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xa00b
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0xe001
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0xe009
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0x900a
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0x900e
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x8137
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x8138
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x8139
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x813a
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x813b
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x813c
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x813d
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x813e
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x813f
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x8140
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x8141
@@ -13854,49 +15882,81 @@
 	}
 	{Brain 0x8146
 		{Properties
+			{control user}
 			{move_mode zone}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 		{ZonePosition -834.836 574.685}
 	}
 	{Brain 0x8148
 		{Properties
+			{control user}
 			{move_mode zone}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 		{ZonePosition -313.743 263.437}
 	}
 	{Brain 0x814a
 		{Properties
+			{control user}
 			{move_mode zone}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 		{ZonePosition -335.032 734.584}
 	}
 	{Brain 0x814c
 		{Properties
+			{control user}
 			{move_mode zone}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 		{ZonePosition -284.013 745.046}
 	}
 	{Brain 0x814e
 		{Properties
+			{control user}
 			{move_mode zone}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 		{ZonePosition 288.65 728.482}
 	}
 	{Brain 0x8150
 		{Properties
+			{control user}
 			{move_mode zone}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 		{ZonePosition 288.65 728.482}
 	}
 	{Brain 0x8152
 		{Properties
+			{control user}
 			{move_mode zone}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 		{ZonePosition 422.209 738.747}
 	}
 	{Brain 0x8154
 		{Properties
+			{control user}
 			{move_mode zone}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 		{ZonePosition 422.209 738.747}
 	}
@@ -13908,64 +15968,112 @@
 	}
 	{Brain 0xc01f
 		{Properties
+			{control user}
 			{move_mode zone}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 		{ZonePosition 124.505 575.646}
 	}
 	{Brain 0xc021
 		{Properties
+			{control user}
 			{move_mode zone}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 		{ZonePosition 122.136 508.901}
 	}
 	{Brain 0x8161
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x8162
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x8163
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x8164
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x8165
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x8166
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x8167
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x8168
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x8169
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x816a
 		{Properties
+			{control user}
 			{move_mode zone}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 		{ZonePosition 297.285 362.202}
 	}
@@ -13976,17 +16084,29 @@
 	}
 	{Brain 0xe00b
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xe00e
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xe010
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xe011
@@ -13996,132 +16116,236 @@
 	}
 	{Brain 0xe013
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xe015
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xc023
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xc024
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xc038
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xc039
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xc03c
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xc03d
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xa020
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xa021
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xa023
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xa025
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xa026
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xa027
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xa029
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xa02b
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xa02c
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xa02d
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xa030
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xa031
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xa032
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xa034
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xa036
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xa03b
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xa03c
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xa03d
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xa03e
@@ -14131,25 +16355,41 @@
 	}
 	{Brain 0xa040
 		{Properties
+			{control user}
 			{move_mode zone}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 		{ZonePosition -601.152 -2821.69}
 	}
 	{Brain 0xa042
 		{Properties
+			{control user}
 			{move_mode zone}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 		{ZonePosition -1032.81 -3108.67}
 	}
 	{Brain 0x818d
 		{Properties
+			{control user}
 			{move_mode zone}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 		{ZonePosition 598.25 -2504.94}
 	}
 	{Brain 0x818f
 		{Properties
+			{control user}
 			{move_mode zone}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 		{ZonePosition -1032.81 -3108.67}
 	}
@@ -14160,37 +16400,65 @@
 	}
 	{Brain 0x8198
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x8199
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x819a
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x819b
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x819c
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x819d
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x819e
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xa007
@@ -14205,67 +16473,109 @@
 	}
 	{Brain 0xe00f
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xe012
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xe016
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xc01d
 		{Properties
+			{control user}
+			{no_retreat}
 			{advance_ratio 1}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xc025
 		{Properties
+			{control user}
+			{no_retreat}
 			{advance_ratio 1}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xc033
 		{Properties
+			{control user}
+			{no_retreat}
 			{advance_ratio 1}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xc03f
 		{Properties
+			{control user}
+			{no_retreat}
 			{advance_ratio 1}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xc041
 		{Properties
+			{control user}
+			{no_retreat}
 			{advance_ratio 1}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xc043
 		{Properties
+			{control user}
+			{no_retreat}
 			{advance_ratio 1}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xc046
 		{Properties
+			{control user}
+			{no_retreat}
 			{advance_ratio 1}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xc048
 		{Properties
+			{control user}
+			{no_retreat}
 			{advance_ratio 1}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xc04a
 		{Properties
+			{control user}
+			{no_retreat}
 			{advance_ratio 1}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xc04c
 		{Properties
+			{control user}
+			{no_retreat}
 			{advance_ratio 1}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xb000
@@ -14275,57 +16585,204 @@
 	}
 	{Brain 0xb003
 		{Properties
+			{control user}
+			{no_retreat}
 			{advance_ratio 1}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xb007
 		{Properties
+			{control user}
+			{no_retreat}
 			{advance_ratio 1}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xb00a
 		{Properties
+			{control user}
+			{no_retreat}
 			{advance_ratio 1}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xb00d
 		{Properties
+			{control user}
+			{no_retreat}
 			{advance_ratio 1}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xb018
 		{Properties
+			{control user}
+			{no_retreat}
 			{advance_ratio 1}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xb020
 		{Properties
+			{control user}
+			{no_retreat}
 			{advance_ratio 1}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xf001
 		{Properties
+			{control user}
+			{no_retreat}
 			{advance_ratio 1}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xf003
 		{Properties
+			{control user}
+			{no_retreat}
 			{advance_ratio 1}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xf00a
 		{Properties
+			{control user}
+			{no_retreat}
 			{advance_ratio 1}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xa010
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xa012
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0x81ae
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0x81b0
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0x81b2
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0x81b4
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0x81b5
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0x81b8
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0x81ba
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0x81bc
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0x81bd
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0x81c0
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0x81c2
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0x81c4
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0x81c5
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0x81c7
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xe026
@@ -14343,6 +16800,54 @@
 			{look_around 0}
 		}
 	}
+	{Brain 0xc027
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0xc02b
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0xa002
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0xa008
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0xa019
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0xa01a
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
 	{Brain 0x81cd
 		{Properties
 			{look_around 0}
@@ -14353,39 +16858,133 @@
 			{look_around 0}
 		}
 	}
+	{Brain 0x81d1
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0x81d3
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0x81d5
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0x81d6
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0x81da
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0x81dd
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0x81de
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0x81e1
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0x81e2
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
 	{Brain 0xc02a
 		{Properties
+			{control user}
+			{no_retreat}
 			{advance_ratio 0.5}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xc03a
 		{Properties
+			{control user}
+			{no_retreat}
 			{advance_ratio 0.5}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xc03e
 		{Properties
+			{control user}
+			{no_retreat}
 			{advance_ratio 0.5}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xc045
 		{Properties
+			{control user}
+			{no_retreat}
 			{advance_ratio 0.5}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xa014
 		{Properties
+			{control user}
+			{no_retreat}
 			{advance_ratio 0.5}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xa01b
 		{Properties
+			{control user}
+			{no_retreat}
 			{advance_ratio 0.5}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xa01d
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x81e6
@@ -14397,172 +16996,336 @@
 		{Properties
 			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xc049
 		{Properties
 			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x81e5
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x81e9
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0xc042
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x81e0
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x81e3
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x81ea
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x81ec
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x81ee
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x81f0
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x81f2
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x81f4
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x81f6
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x81fa
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x81fb
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x81fc
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x81fe
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0x8200
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xc03b
 		{Properties
+			{control user}
+			{no_retreat}
 			{advance_ratio 1}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xc04b
 		{Properties
+			{control user}
+			{no_retreat}
 			{advance_ratio 1}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xc04e
 		{Properties
+			{control user}
+			{no_retreat}
 			{advance_ratio 1}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xc050
 		{Properties
+			{control user}
+			{no_retreat}
 			{advance_ratio 1}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xc052
 		{Properties
+			{control user}
+			{no_retreat}
 			{advance_ratio 1}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xc054
 		{Properties
+			{control user}
+			{no_retreat}
 			{advance_ratio 1}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0xa015
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x8209
 		{Properties
+			{control user}
 			{move_mode zone}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 		{ZonePosition 122.136 508.901}
 	}
 	{Brain 0x820a
 		{Properties
+			{control user}
 			{move_mode zone}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 		{ZonePosition 45.7665 557.364}
 	}
+	{Brain 0xd00b
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0x9016
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
 	{Brain 0xc047
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xc051
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xc053
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xe004
 		{Properties
+			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x81f8
 		{Properties
+			{control user}
 			{move_mode zone}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 		{ZonePosition -502.316 -2930.66}
 	}
 	{Brain 0x81fd
 		{Properties
+			{control user}
 			{move_mode zone}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 		{ZonePosition -500.805 -2851.33}
 	}
 	{Brain 0x8201
 		{Properties
+			{control user}
 			{move_mode zone}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 		{ZonePosition -568.097 -2927.38}
 	}
 	{Brain 0x8203
 		{Properties
+			{control user}
 			{move_mode zone}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 		{ZonePosition -568.097 -2927.38}
 	}
@@ -14581,9 +17344,25 @@
 			{look_around 0}
 		}
 	}
+	{Brain 0x8016
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
 	{Brain 0x8017
 		{Properties
 			{look_around 0}
+		}
+	}
+	{Brain 0x801d
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xe00a
@@ -14599,6 +17378,46 @@
 	{Brain 0xa01c
 		{Properties
 			{look_around 0}
+		}
+	}
+	{Brain 0xe017
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0x80f8
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0x80fc
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0x80fa
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
+		}
+	}
+	{Brain 0x80f4
+		{Properties
+			{control user}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xe07f
@@ -14622,6 +17441,9 @@
 		{Properties
 			{control user}
 			{move_mode hold}
+			{no_retreat}
+			{advance_ratio 10}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0xf000
@@ -14641,22 +17463,34 @@
 	}
 	{Brain 0x801e
 		{Properties
+			{control user}
+			{no_retreat}
 			{advance_ratio 1}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x8022
 		{Properties
+			{control user}
+			{no_retreat}
 			{advance_ratio 1}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x8026
 		{Properties
+			{control user}
+			{no_retreat}
 			{advance_ratio 1}
+			{retreat_ratio 0}
 		}
 	}
 	{Brain 0x8029
 		{Properties
+			{control user}
+			{no_retreat}
 			{advance_ratio 1}
+			{retreat_ratio 0}
 		}
 	}
 	{Environment "skirmish/eng-falaise"}
@@ -36087,7 +38921,7 @@
 			1 1 1 1 1 1 1 1
 		}
 	}
-	{Fog 0}
+	{Fog 1}
 	{EntityManager {Enabled}
 	}
 	{Covers
@@ -36200,6 +39034,7 @@
 			{Name "reinf1"}
 		}
 	}
+	; 2026-12-05 owner: "Integrate this mod that fixes them" - merged with the mod Vanilla Skirmish Missions for RobZ (bro918, Workshop 2299577549) by build/singleonly/integrate.js; was the RobZ 1.31.0 copy
 	; 2026-12-04 owner: "Add an include mission script file to all multiplayer maps and missions so that I can add stuff to all of them at once"
 	(include "/map/_robz_all_missions.inc")
 }

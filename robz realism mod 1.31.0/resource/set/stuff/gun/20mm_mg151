@@ -1,0 +1,34 @@
+; ==============================================================================================================
+; 20mm_mg151 - MG 151/20 aircraft cannon (bf109g, il-2), a mod file at the base path
+; 2026-12-05 owner: "Then update any weapons and vehicles to robz standards".
+; Real [H] (Wikipedia "MG 151 cannon"): 600-750 rounds per minute; 705 m/s AP and HE-T, 805 m/s mine shell; AP 10-12
+;   mm at 300 m at 60 deg. RobZ [E]: speed 705 (AP), rate 700; 0 deg about 2 x the 60 deg figure = 24 mm at 100 m,
+;   falling off on the 20mm_flak38 ratios (damage_100 table, game 20/100/170/215/250). Base was speed 700, rate 600,
+;   damage 57/23/18/12/8. il-2: its real ShVAK / VYa are not in the mod; the same class figures are used [E].
+; Built by build/singleonly/integrate.js (job spintegrate). Not run in the game [T].
+; ==============================================================================================================
+
+{from "pattern gun"		; MG 151/20
+	{filling "bullet20 airplane" 1000}
+	{fireSound "gun/zenite/20mm"}
+	{reloadSound "flak38"}
+	{RechargeTime 0.01}
+	("range_zenite")
+
+	("speed" s(705))
+	("caliber_zenite")
+	("recoveryTime" r(700))
+	{projectileDamage 24}
+	("damage_100" at20(24) at100(17) at170(12) at215(8) at250(6) max(160))
+
+	{AimingTolerance 40}
+	{Automatic}
+	{burst
+		{min 1}
+		{short 2.5 1}
+		{long 7 2}
+	}
+	{RelaxationTime 0}
+
+	("accuracy_zenite_medium")
+}

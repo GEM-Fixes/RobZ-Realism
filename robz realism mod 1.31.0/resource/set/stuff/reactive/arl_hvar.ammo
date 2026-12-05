@@ -1,0 +1,26 @@
+; ==============================================================================================================
+; arl_hvar.ammo - 5 in HVAR air rocket of the p-51mustang (arl_mustang), new mod file
+; 2026-12-05 owner: "Then update any weapons and vehicles to robz standards".
+; Real [H] (Wikipedia "High Velocity Aircraft Rocket"): 61 kg, warhead 20.6 kg with 3.4 kg TNT or Composition B,
+;   419 m/s plus the aircraft speed.
+; RobZ: filler group shell_verybig (2.67 to 4.75 kg); fg_rocket_medium 8.4 = 0.6 + 2.3 x 3.4 (fit of the RobZ rocket
+;   lines; Land Mattress 3.18 kg = 8.0) [I].
+; Built by build/singleonly/integrate.js (job spintegrate). Not run in the game [T].
+; ==============================================================================================================
+
+{bullet
+	{tag "big shell fg bomb"}
+	{tag "shell_verybig"}	; filler group, 3.4 kg
+	{inventory
+		{size 6 1}
+		{weight 100}
+	}
+	{mass 61}
+	{entity "katusha_ammo"}
+	{view "katusha_ammo"
+		{tail "rocket_smoke" "tail"}
+	}
+	{detonationThickness 1}
+	{applyProjectile}
+	("fg_rocket_medium" args 8.4)
+}
