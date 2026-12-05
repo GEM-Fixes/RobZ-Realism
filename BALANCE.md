@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzd. Multiplayer maps: swamp removed, former swamp cells move and pass as normal ground (2026-12-05)
 0zzzzzc. Direct-fire guns: gravity from the real max range x 0.125, capped at the Brummbar range (2026-12-05)
 0zzzzzb. Veteran and elite guns: zeroing for artillery, stealth for cannons (2026-12-05)
 0zzzzza. Price model: anchors dropped, card prices from the formula alone (2026-12-05)
@@ -143,6 +144,33 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzd. Multiplayer maps: swamp removed, former swamp cells move and pass as normal ground
+
+Owner 2026-12-05: "Read through the multiplayer maps to make sure they are painted right including under road
+stamps and bridge entities. Remove any swamp. Gazala was done previously manually and had no pass added to help
+with pathing. You don't add no pass but it's fx may need adjust and don't remove any of it". Not run in the
+game [T]. Full notes: notes/robz-map-painting.md.
+
+Before [V code]: swamp type = pather cost 0.0000001 for every unit (resource/set/pather.set), so blocked, and a
+soldier entering it dies (human.inc:2515, die_in_swamp). Now: the normal type of the cell's material (ground
+on 11 maps, shallow_water for the one water cell on 3v3_medvedovka), so speed and pathing follow that ground.
+
+| map                          | cells  | now                          | movement change [I]                    |
+|------------------------------|--------|------------------------------|----------------------------------------|
+| a_frontlines/4v4_hochgebirge | 15,349 | grass 7,730 / ground 7,619   | a 100 x 85 m marsh opens via 23 edges  |
+| 5v5_rice                     |     50 | ground type, water material  | a pond can be crossed                  |
+| 1v1_gazala                   |     43 | ground type, shallow_water   | none: 41 inside no-pass, 2 on its edge |
+| 2v2_heilshoop, _remix        |     24 | ground                       | bank edge passable                     |
+| 4v4_manufactory              |     13 | ground                       | single cells                           |
+| 6v6_Prokhorovka              |      3 | ground                       | single cells                           |
+| 5v5_outskirts_moscow         |      2 | ground                       | single cells                           |
+| 1v1_bastogne_town, _remix    |      1 | ground                       | single cell                            |
+| 3v3_medvedovka               |      1 | shallow_water type           | single cell, water speed               |
+| 5v5_road_to_bagstogne_day    |      1 | ground                       | single cell                            |
+
+The material repaint (roads, bridges, textures) changes fx only, not speed: speed reads the type byte, which
+is untouched elsewhere. No-pass cells unchanged (2,254,266). Records: E:/arsenal-tmp/wave23/paintaudit.records.md.
 
 ## 0zzzzzc. Direct-fire guns: gravity from the real max range x 0.125, capped at the Brummbar range
 

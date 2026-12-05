@@ -11,6 +11,19 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Multiplayer maps: ground painting checked, road and bridge paint, swamp removed (2026-12-05, not run in the game)
+
+Owner 2026-12-05: "Read through the multiplayer maps to make sure they are painted right including under road
+stamps and bridge entities. Remove any swamp. Gazala was done previously manually and had no pass added to help
+with pathing. You don't add no pass but it's fx may need adjust and don't remove any of it"
+- 205 of 207 multiplayer map.net files: 76.4M cell materials set to fit the ground texture (editor Texture Fill
+  rule) and painted road / country_road under road stamps, bridge / bridge_wood under bridge decks (a unit on a
+  bridge reads the cell under it). Only the dust, track and hit fx change, not speed.
+- All swamp removed: 15,349 swamp cells on a_frontlines/4v4_hochgebirge, swamp type on 12 maps (15,512 cells)
+  now normal ground (one Medvedovka cell shallow water). Those places can now be crossed; soldiers no longer die there.
+- No-pass cells unchanged on every map (2,254,266); Gazala's hand work kept.
+- Notes N-230; BALANCE 0zzzzzd; notes/robz-map-painting.md; records E:/arsenal-tmp/wave23/paintaudit.records.md.
+
 ## Direct-fire guns: gravity from the real max range, capped at the Brummbar range (2026-12-05, not run in the game)
 
 UNDONE the same day. Owner 2026-12-05: "No undo that. Keep the direct fire guns on the scale they were on. Just note this for

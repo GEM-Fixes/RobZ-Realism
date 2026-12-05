@@ -8116,6 +8116,28 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   still fire at their aimed range; AI duels do not hit near cover more; game.log clean.
                   Notes: robz-direct-gravity.md, robz-weapon-scales.md (last bullet). BALANCE.md 0zzzzzc.
                   Records: E:/arsenal-tmp/wave23/directgrav.records.md.
+            N-230 RESULT 02:51 2026-12-05 ground painting of the MP maps (job paintaudit), owner: "Read through
+                  the multiplayer maps to make sure they are painted right including under road stamps and bridge
+                  entities. Remove any swamp. Gazala was done previously manually and had no pass added to help
+                  with pathing. You don't add no pass but it's fx may need adjust and don't remove any of it".
+                  DONE [T]: 205 of 207 map.net written (5v5_narva needed nothing, "test" not written), 76,403,888
+                  material bytes: texture fill 65.2M (ground -> grass 40.1M, -> snow 10.5M, -> sand 5.5M, -> road
+                  4.2M), under 115,650 road stamps 11.0M (road / country_road), 230 bridge decks on 81 maps 80,272
+                  (bridge / bridge_wood; engine: a unit on a deck reads the cell under it, GetGroundType
+                  game/eTerritoryTypes.cpp:267-280), shallow_water on dry land 69,627. Swamp gone: 15,349 swamp
+                  material cells (hochgebirge) and 15,512 swamp type cells on 12 maps -> normal type. No-pass
+                  2,254,266 before = after, same cells; the 31 repainted maps lost none; Gazala 71,774 = 71,774,
+                  its fx on the block unchanged but 20 cells under a road stamp (sand -> country_road). Heights,
+                  other types, other sections byte identical. Undo: E:/arsenal-tmp/wave23/paintaudit/orig.
+                  OPEN: (1) OWNER: water type cells under bridge decks (15,549): keep water? my pick keep. (2) OWNER:
+                  snow on winter textures and under winter stamps (12.0M): keep snow? my pick keep. (3) OWNER:
+                  ground on fields (33.6M) and rock / ice (1.5M) textures: keep ground? my pick keep. (4) OWNER:
+                  blended cells (9.1M) and road paint with no road texture or stamp (6.0M): keep? my pick keep.
+                  (5) OWNER: hochgebirge marsh (100 x 85 m) now open ground / grass: fine as is? my pick yes.
+                  (6) game: dust / track fx on roads, country roads, bridges; former swamp places (hochgebirge,
+                  rice pond, heilshoop bank) cross with no deaths; Gazala pathing unchanged; game.log clean; all
+                  players need the same packed build. Notes: robz-map-painting.md. BALANCE.md 0zzzzzd.
+                  Records: E:/arsenal-tmp/wave23/paintaudit.records.md.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on
