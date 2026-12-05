@@ -16,17 +16,20 @@
 
 
 
+; 2026-12-04 mpprice: owner 2026-12-04: "Ost front is missing their high tier price discount." (ostfront is ger2) elite jager x0.8 (price_model.inc, owner 2026-11-28): 207 x 0.8 = 165.6 -> 166; cost was 207
 ;{price {rule squad} {members 248.57} {cost 249}}
-("squad_8" side(ger2) name(elites) member1(ost_jager_sl_stg:1) member2(ost_jager_sl_stg_asst:1) member3(ost_jager_stg:1) member4(ost_jager_smg:3) member5(ost_jager_sa:1) member6(ost_jager_pzfst:1) member7(ost_jager_mg:1) member8(ost_jager_mg_asst:1) charge(0) tags(all 44 45 inf_only 44 45) group(squad_4) button(squad1) level(1) cost(207) fore(1.0))
+("squad_8" side(ger2) name(elites) member1(ost_jager_sl_stg:1) member2(ost_jager_sl_stg_asst:1) member3(ost_jager_stg:1) member4(ost_jager_smg:3) member5(ost_jager_sa:1) member6(ost_jager_pzfst:1) member7(ost_jager_mg:1) member8(ost_jager_mg_asst:1) charge(0) tags(all 44 45 inf_only 44 45) group(squad_4) button(squad1) level(1) cost(166) fore(1.0))
 
 ;{price {rule squad} {members 353.25} {cost 353}}
 ("squad_8" side(ger2) name(stormtroopers) member1(ost_pzgren_sl:1) member2(ost_pzgren_slassist:1) member3(ost_pzgren_sg44_pzfuast:1) member4(ost_pzgren_smg_pzfaust:2) member5(ost_pzgren_pzfaust_rifle:2) member6(ost_pzgren_g43scope:1) member7(ost_pzgren_mg34:1) member8(ost_pzgren_mgassist:1) charge(0) tags(all 44 45 inf_only) group(squad_6) button(squad1) level(8) cost(315) fore(1.0))
 
+; 2026-12-04 mpprice: owner 2026-12-04: "Ost front is missing their high tier price discount." (ostfront is ger2) elite fallschirm x0.8 (price_model.inc, owner 2026-11-28): 374 x 0.8 = 299.2 -> 299; cost was 374
 ;{price {rule squad} {members 520.15} {cost 520}}
-("squad_7" side(ger2) name(elites_para) member1(ost_fallschirm_sl:1) member2(ost_fallschirm_sl_asst_fg_44:1) member3(ost_fallschirm_sniper:1) member4(ost_fallschirm_grenadier:2) member5(ost_fallschirm_pzfst_fg:1) member6(ost_fallschirm_mg:2) member7(ost_fallschirm_mg_asst:2) charge(0) tags(all inf_only 44 45) group(squad_6) button(squad1) level(1) cost(374) fore(1.0))
+("squad_7" side(ger2) name(elites_para) member1(ost_fallschirm_sl:1) member2(ost_fallschirm_sl_asst_fg_44:1) member3(ost_fallschirm_sniper:1) member4(ost_fallschirm_grenadier:2) member5(ost_fallschirm_pzfst_fg:1) member6(ost_fallschirm_mg:2) member7(ost_fallschirm_mg_asst:2) charge(0) tags(all inf_only 44 45) group(squad_6) button(squad1) level(1) cost(299) fore(1.0))
 ("card_price" side(ger2) name(elites_para) rule(squad) scale(0.8) percent(100) add() add_price(0))
 
-("unit_vehicles1_crews3_sided" side(ger2) name(storm_mech_ost) vehicle1(sdkfz250_1) crew1(3) crew2(1) crew3(2) charge(1) tags(all 44 45 inf_only) group(squad_7) button(squad1) level(12) cost(182) fore(-159.0))
+; 2026-12-04 mpprice: owner 2026-12-04: "Ost front is missing their high tier price discount." (ostfront is ger2) mech gebirgs x0.9 (price_model.inc) on card incl. 250 add-on: 182 x 0.9 = 163.8 -> 164; cost was 182
+("unit_vehicles1_crews3_sided" side(ger2) name(storm_mech_ost) vehicle1(sdkfz250_1) crew1(3) crew2(1) crew3(2) charge(1) tags(all 44 45 inf_only) group(squad_7) button(squad1) level(12) cost(164) fore(-159.0))
 ("card_price" side(ger2) name(storm_mech_ost) rule(squad) scale(0.9) percent(100) add(250) add_price(50))
 
 

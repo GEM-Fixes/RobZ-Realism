@@ -11,6 +11,19 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## MP buy prices: single buy multiplier, Ost front elite discount (wave 23, 2026-12-04, not run in the game)
+
+- Owner: "Some single buys do not have their price modifier in mp." Six single cards cost the bare soldier MP; they now carry the
+  single buy x1.15 that their siblings carry (eng smgs2, usa riflemans2, ger_ss smgs2_40): axis_minor orita 13 -> 15,
+  jap smgs2 11 -> 13, jap smgs2b 10 -> 13, rus rifle_sa 13 -> 15, rus smgs2 12 -> 14, ger smgs2_40 (1944-45) 14 -> 16.
+- Owner: "Ost front is missing their high tier price discount." Clarified: "ostfront is ger2". The ger2 sheet discount on its
+  elite squads (owner 2026-11-28: elite jager 0.8, elite fallschirm 0.8, mech gebirgs 0.9) was only in the price
+  model, never in the card costs: elites 207 -> 166, elites_para 374 -> 299, storm_mech_ost 182 -> 164.
+- Same in every preset that shows the card (1943 for the two rus cards, 1944-45, 1944, 1945). Unchanged since 1.30.10
+  before this fix.
+- Files: set/multiplayer/units/axis_minor/squads.set, jap/squads_44-45.set, rus/squads_43-45.set, ger/squads_44.set,
+  ger2/squads.set. BALANCE 0zzzy; open: N-183.
+
 ## Ricochet tables (wave 23, 2026-12-04, not run in the game)
 
 - Owner: "Fix the auto ricochet angles to be more realistic?" Then: "leave the slope table alone for now".

@@ -106,8 +106,9 @@
 ;{price {rule single} {members 15.46} {mult 1.15} {cost 18}}
 ("squad_1" side(ger) name(grenadier_sa) member1(ger_grenadier_sa_44:1) charge(30) tags(all inf_only 43 44 45) group(soldier_sa) button(squad2) level(1) cost(15) fore(1.0))
 
+; 2026-12-04 mpprice: owner 2026-12-04: "Some single buys do not have their price modifier in mp." single x1.15 on score 14 (no sheet row) = 16.1 -> 16, as ger_ss smgs2_40; cost was 14
 ;{price {rule single} {members 12.21} {mult 1.15} {cost 14}}
-("squad_1" side(ger) name(smgs2_40) member1(ger_grenadier_smg:1) charge(10) tags(all inf_only 40 41 42 43 44 45) group(soldier_2) button(squad2) level(1) cost(14) fore(1.0))
+("squad_1" side(ger) name(smgs2_40) member1(ger_grenadier_smg:1) charge(10) tags(all inf_only 40 41 42 43 44 45) group(soldier_2) button(squad2) level(1) cost(16) fore(1.0))
 
 ;{price {rule single} {members 20.46} {mult 1.15} {cost 24}}
 ("squad_1" side(ger) name(grenadier_stg) member1(ger_grenadier_stg:1) charge(30) tags(all inf_only 44 45) group(soldier_stg) button(squad2) level(1) cost(21) fore(1.0))

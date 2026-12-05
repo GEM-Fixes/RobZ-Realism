@@ -7380,6 +7380,22 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   Game tests: AP at the Panther glacis (more shells end on the plate, fewer bounce); Panther lower
                   mantlet shot trap (bounced shell weaker); MG fire skipping off a road and off grass; AT shot at a
                   flat angle on snow (now skips); game.log free of "Invalid ricochet angle".
+            N-183 RESULT 2026-12-04 MP buy prices, owner: "Some single buys do not have their price modifier in mp."
+                  and "Ost front is missing their high tier price discount." Owner clarification
+                  (2026-12-04): "ostfront is ger2". Records E:/arsenal-tmp/wave23/mpprice/; CHANGES, BALANCE 0zzzy.
+                  [T] nothing run in the game. Cost = the cost(N) literal; presets do not scale it.
+                  SINGLES: 6 cards lacked the single x1.15 their siblings carry (cost = bare member MP), all
+                  unchanged since 1.30.10: axis_minor orita 13 -> 15, jap smgs2 11 -> 13, smgs2b 10 -> 13, rus
+                  rifle_sa 13 -> 15, rus smgs2 12 -> 14, ger smgs2_40 1944-45 14 -> 16 (no sheet row: score 14 as
+                  ger_ss twin; pricecalc model says 14) [I].
+                  OST FRONT: ger2 elite squad factors were only in price_model.inc and 2 card_price lines (read
+                  by no base exe): elites 207 -> 166 (x0.8), elites_para 374 -> 299 (x0.8), storm_mech_ost 182 ->
+                  164 (x0.9 on card incl. add-on). Owner set 0.8 on 2026-11-28; the sheet said 0.9 for both.
+                  Open: base of the ger2 factor is the old literal (the rus 0.88 form), not a score sum [I];
+                  jap riflemans2b, rus riflemans2 (9) and jap riflemans2 1944-45 (11) left as they are; radiomen
+                  and elite tankmen have no multiplier anywhere; rus 0.88 and sapper 1.2 scale modifiers are not in
+                  their literals either (not touched, owner to say).
+                  Game tests: buy panel prices of the 9 cards in 1944-45 and 1943 (rus); buy each once.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

@@ -109,11 +109,13 @@
 ;{price {rule single} {members 9.06} {mult 1.15} {cost 10}}
 ("squad_1" side(rus) name(riflemans2) member1(rus_rifle:1) charge(0) tags(all inf_only 39 40 41 42 43 44 45) group(soldier_1) button(squad2) level(1) cost(9) fore(1.0))
 
+; 2026-12-04 mpprice: owner 2026-12-04: "Some single buys do not have their price modifier in mp." single x1.15 on sheet mp 13 = 14.95 -> 15; cost was 13
 ;{price {rule single} {members 13.06} {mult 1.15} {cost 15}}
-("squad_1" side(rus) name(rifle_sa) member1(rus_rifle_sa:1) charge(30) tags(all inf_only 40 41 42 43 44 45) group(soldier_sa) button(squad2) level(1) cost(13) fore(1.0))
+("squad_1" side(rus) name(rifle_sa) member1(rus_rifle_sa:1) charge(30) tags(all inf_only 40 41 42 43 44 45) group(soldier_sa) button(squad2) level(1) cost(15) fore(1.0))
 
+; 2026-12-04 mpprice: owner 2026-12-04: "Some single buys do not have their price modifier in mp." single x1.15 on sheet mp 12 = 13.8 -> 14; cost was 12
 ;{price {rule single} {members 12.1} {mult 1.15} {cost 14}}
-("squad_1" side(rus) name(smgs2) member1(rus_smg:1) charge(0) tags(all inf_only 41 42 43 44 45) group(soldier_2) button(squad2) level(1) cost(12) fore(1.0))
+("squad_1" side(rus) name(smgs2) member1(rus_smg:1) charge(0) tags(all inf_only 41 42 43 44 45) group(soldier_2) button(squad2) level(1) cost(14) fore(1.0))
 
 ;------------------------------AT rifles and bazookas || vet 2--------------------------------------------------
 

@@ -15,6 +15,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 
 ## Topics (newest first)
 
+0zzzy. MP buy prices: single buy multiplier on six singles, ger2 (Ost front) elite discount (2026-12-04)
 0zzzx. Ricochet tables: bounce chance by real angles, less energy after a bounce (2026-12-04)
 0zzzv. Review fixes: knock-outs end in a wreck, blast gate for cars, real filler of rockets, diesel engines (2026-12-04)
 0zzzu. Slow cook-off of burning vehicles; propellant drives the ammunition fire chance (2026-12-04)
@@ -109,6 +110,35 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzy. MP buy prices: single buy multiplier on six singles, ger2 (Ost front) elite discount
+
+Owner 2026-12-04: "Some single buys do not have their price modifier in mp."
+Owner 2026-12-04: "Ost front is missing their high tier price discount." Clarified the same day: "ostfront is ger2".
+A card costs its cost(N) literal in every preset that shows it; presets do not scale card cost. Nothing in this
+topic has run in the game [T]. Records: E:\arsenal-tmp\wave23\mpprice\ (survey.md, mpprice.records.md).
+Open: notes/robz-open-items.md N-183. Undo: E:\arsenal-tmp\wave23\mpprice\orig\ or git.
+
+| file (set/multiplayer/units/) | card            | presets              | base                       | was | now |
+|-------------------------------|-----------------|----------------------|----------------------------|-----|-----|
+| axis_minor/squads.set         | orita           | 1944-45, 1944, 1945  | sheet 13 x 1.15 = 14.95    | 13  | 15  |
+| jap/squads_44-45.set          | smgs2           | 1944-45, 1944, 1945  | sheet 11 x 1.15 = 12.65    | 11  | 13  |
+| jap/squads_44-45.set          | smgs2b          | 1944-45, 1944, 1945  | sheet 11 x 1.15 = 12.65    | 10  | 13  |
+| rus/squads_43-45.set          | rifle_sa        | 1943, 1944-45, 44, 45| sheet 13 x 1.15 = 14.95    | 13  | 15  |
+| rus/squads_43-45.set          | smgs2           | 1943, 1944-45, 44, 45| sheet 12 x 1.15 = 13.8     | 12  | 14  |
+| ger/squads_44.set             | smgs2_40        | 1944-45, 1944, 1945  | score 14 x 1.15 = 16.1 [I] | 14  | 16  |
+| ger2/squads.set               | elites          | 1944-45, 1944, 1945  | 207 x 0.8 (elite jager)    | 207 | 166 |
+| ger2/squads.set               | elites_para     | 1944-45, 1944, 1945  | 374 x 0.8 (elite fallschirm)| 374 | 299 |
+| ger2/squads.set               | storm_mech_ost  | 1944-45, 1944, 1945  | 182 x 0.9 (mech gebirgs)   | 182 | 164 |
+
+Singles: rounding to nearest, as the siblings (eng smgs2 sheet 12 -> 14, usa riflemans2 sheet 13 -> 15, ger2 smgs2
+and ger_ss smgs2_40 score 14 -> 16). ger smgs2_40 has no sheet row; its base is the score, as its ger_ss twin [I].
+ger2: factors from price_model.inc (owner 2026-11-28; the sheet said 0.9 for both elite squads). The factor is on
+the whole card, add-on included, as card_price and pricecalc do. 182 = score 132 + 250 add-on 50 exactly, so the
+old literal held no factor; 207 and 374 match no factor of 0.8 or 0.9 on score or literal.
+Not changed: jap riflemans2b and rus riflemans2 (9: sheet 9 raw or score 8 x 1.15, cannot tell), jap riflemans2
+1944-45 (11), radiomen and elite tankmen (no sibling with a multiplier), 1941-43 singles (old 1.28 scores), ger2
+vehicles, rus partisans / smgs_mot / riflemans_rifle_mot 0.88 and both sapper 1.2 (not in their literals either).
 
 ## 0zzzx. Ricochet tables: bounce chance by real angles, less energy after a bounce
 

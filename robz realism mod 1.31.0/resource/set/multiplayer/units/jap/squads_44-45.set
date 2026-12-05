@@ -90,10 +90,12 @@
 ;{price {rule single} {members 9.05} {mult 1.15} {cost 10}}
 ("squad_1" side(jap) name(riflemans2) member1(jap_rifle:1) charge(0) tags(all inf_only 39 40 41 42 43 44 45) group(soldier_1) button(squad2) level(1) cost(11) fore(1.0))
 
+; 2026-12-04 mpprice: owner 2026-12-04: "Some single buys do not have their price modifier in mp." single x1.15 on sheet mp 11 = 12.65 -> 13; cost was 11
 ;{price {rule single} {members 11.16} {mult 1.15} {cost 13}}
-("squad_1" side(jap) name(smgs2) member1(jap_smg:1) charge(0) tags(all inf_only 39 40 41 42 43 44 45) group(soldier_2) button(squad2) level(1) cost(11) fore(1.0))
+("squad_1" side(jap) name(smgs2) member1(jap_smg:1) charge(0) tags(all inf_only 39 40 41 42 43 44 45) group(soldier_2) button(squad2) level(1) cost(13) fore(1.0))
+; 2026-12-04 mpprice: owner 2026-12-04: "Some single buys do not have their price modifier in mp." single x1.15 on sheet mp 11 = 12.65 -> 13; cost was 10
 ;{price {rule single} {members 11.16} {mult 1.15} {cost 13}}
-("squad_1" side(jap) name(smgs2b) member1(jap_smgb:1) charge(0) tags(all inf_only 44 45) group(soldier_2) button(squad2) level(1) cost(10) fore(1.0))
+("squad_1" side(jap) name(smgs2b) member1(jap_smgb:1) charge(0) tags(all inf_only 44 45) group(soldier_2) button(squad2) level(1) cost(13) fore(1.0))
 ;{price {rule single} {members 12.2} {mult 1.15} {cost 14}}
 ("squad_1" side(jap) name(smg3) member1(jap_smg3:1) charge(30) tags(all inf_only 42 43 44 45) group(soldier_99) button(squad2) level(1) cost(12) fore(1.0))
 
