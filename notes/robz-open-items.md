@@ -7901,6 +7901,19 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   resolved by the tool. (4) Dodge Vickers K names foresight5, missing in the model (cannot aim).
                   (5) game checks of all fixes. Notes: BALANCE.md 0zzzzr. Records:
                   E:/arsenal-tmp/wave23/selffire.records.md.
+            N-211 FOLLOW-UP 02:10 2026-12-05 owner: "I think the dodge was hitting the attached machine gun", then
+                  "It's probably the dispersion of the shell at max range. For the dodge".
+                  Engine: a {LinkBone} weapon place spawns its gun as a separate entity (eWeaponPlace.cpp:319-334),
+                  not the bullet owner, so other weapons hit it. Dodge: the 37 mm muzzle sits inside the Vickers K at
+                  traverse 5..35 toward it and 2+ deg down (hit at 0 m). FIXED [T]: dodgewc55 gun_rot -10 15 -> -1 15
+                  [H]/[E]. Spread: 37 mm worst cone 0.89 deg, reaches no one (not the cause). Withdrawn: Vickers K
+                  foresight5 (it aims from its gun model). OPEN: (1) game check: 37 mm fired at full depression toward
+                  the Vickers K side, before and after, with v_bulletPath. (2) other linked guns hit by own weapons:
+                  ju-52 (mg34 on mgun2), lcvp (the two Brownings hit each other), list only. (3) 25 linked-gun places
+                  now checked hit own men (MG stands, IS-2 / ISU-152 DShK riders, bt5, pzkpfw38t_aufk), list in
+                  selffire2.records.md. (4) the spread cone reaches own men where the line does not on 12 units (KV-1S,
+                  KV-2, KV-85, Grant, M4A4 75 mm, Panther smoke, Black Prince), list only. (5) gunaxis flags linked
+                  guns GA_NO_AIM_BONE wrongly.
             N-223 RESULT 01:24 2026-12-05 Buy Officers clock (N-215 open item 3), owner: "Prep time only
                   matters if it pauses the unit buy list. Frontlines does not but the lobby settings for others
                   does." NO CHANGE NEEDED [V code]: the lobby Preparation time (battle_zones 0-180 s, default 20;
@@ -8063,6 +8076,21 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   price them? my pick no for now, check in game. (2) game: buy panels per army, Japan 42-43
                   sequence cycles, devils 255, game.log clean. Notes: robz-price-model-current.md, -moves.md,
                   robz-price-rule.md. BALANCE.md 0zzzzza. Records: E:/arsenal-tmp/wave23/noanchor.records.md.
+            N-228 RESULT 02:11 2026-12-05 veteran and elite gun bonuses (job vetbonus), owner: "veteran and
+                  elite artillery get zeroing bonuses and veteran and elite cannons get stealth bonuses. Make
+                  sure those are all applied". DONE [T]: zeroing standard = {ZeroingAccuracy 1 1 0.9 0.85 0.75
+                  0.7 0.65 0.65 0.65 0.6} (gun/.presets zeroing_us_vet, t4_20cm_elite.weapon:26, vet = elite);
+                  stealth standard = vision_cannon_<size>_vet x0.90 / _elite x0.80. Zeroing: 17 units with an
+                  artillery mode, 6 had it, 11 fixed in 10 weapon files (pdr25_vet, m149_vet, pm_38_vet,
+                  sgrw_42_vet, sgrw_34_vet, bm_37_guard, arty modes of flak36a_vet, zis3_guard, su76_guard,
+                  elite_resita, isu152_guard). Stealth: all 10 towed vet / guard / elite cannons had it. Guard =
+                  vet tier. Range unchanged. 75mm_41m_vet not touched (tank gun, no bonus due).
+                  OPEN: (1) OWNER: keep the zeroing bonus on the indirect modes of dual-role guns? my pick yes.
+                  (2) OWNER: stealth for SP / tank vet guns (needs new vehicle vision terms)? my pick no.
+                  (3) game: game.log clean for the 10 files; 10+ shots at one target tighten by shot 10; mortars
+                  now tighten; max range unchanged; 2-PC MP no out of sync.
+                  Notes: robz-vetaudit.md (last section). BALANCE.md 0zzzzzb.
+                  Records: E:/arsenal-tmp/wave23/vetbonus.records.md.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

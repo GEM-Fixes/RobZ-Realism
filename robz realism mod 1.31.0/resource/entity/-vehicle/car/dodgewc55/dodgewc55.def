@@ -153,6 +153,7 @@
 		{RepairTime 20}
 	}
 	{Extension "dodgewc55.mdl"}
+	{bone "gun_rot" {limits -1 15}}	; 2026-12-05 owner: "I think the dodge was hitting the attached machine gun" (selffire): 37 mm depression -10 -> -1: with the gun turned 5 to 35 deg toward the Vickers K side and lowered 2 deg or more, the muzzle sits inside the Vickers K item (a separate entity on mgun2, eWeaponPlace.cpp:319-334, not the bullet owner) and the shot hits it at 0 m; M6 GMC: full depression could not be had toward the front, firing was normally to the rear [H] (ww2db G415, wikipedia M6 Gun Motor Carriage); -1 from the selffire sweep [E]; was the model limits -10 15
 
 	{bone "mgun2_rot"
 		{speed 0.03}

@@ -11,6 +11,33 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Veteran and elite guns: zeroing bonus on every veteran artillery piece (2026-12-05, not run in the game)
+
+Owner 2026-12-05: "veteran and elite artillery get zeroing bonuses and veteran and elite cannons get stealth
+bonuses. Make sure those are all applied".
+
+- Zeroing: the veteran zeroing list the US veteran howitzers and the elite Type 4 rocket launcher already had
+  (spread down to x0.6 by the tenth shot at one target) is now on 11 more units: 25-pdr veteran, Semovente 149
+  veteran, the four veteran and guard mortars (PM-38, sGrW 42, sGrW 34, BM-37), and the artillery modes of the
+  Flak 36 veteran, ZiS-3 guard, SU-76 guard, elite Resita and ISU-152 guard. Range is unchanged.
+- Stealth: all 10 veteran, guard and elite towed cannons already had it (x0.90 veteran, x0.80 elite); no change.
+- Notes N-228; BALANCE 0zzzzzb; notes/robz-vetaudit.md; records E:/arsenal-tmp/wave23/vetbonus.records.md.
+
+## Own fire follow-up: the Dodge 37 mm hit its own Vickers K (2026-12-05, not run in the game)
+
+Owner 2026-12-05: "I think the dodge was hitting the attached machine gun", then
+"It's probably the dispersion of the shell at max range. For the dodge".
+
+- Cause: a weapon place with {LinkBone} (the Dodge Vickers K on mgun2) spawns the gun as its own entity on that bone;
+  only the vehicle is the bullet owner, so the 37 mm shot can hit that machine gun. With the 37 mm turned 5 to 35 deg
+  toward the Vickers K side and lowered 2 deg or more, the 37 mm muzzle sits inside the Vickers K: the shot hits it
+  at 0 m (an HE round can burst there).
+- dodgewc55: 37 mm elevation -10..15 -> -1..15. M6 GMC: full depression could not be had toward the front, it
+  normally fired to the rear [H]; -1 is the least that clears the Vickers K at every Vickers K angle [E].
+- Shell spread: the 37 mm worst-roll cone is 0.89 deg (2.79 m at 180 m): 5 mm off the line at 0.3 m, 31 mm at 2 m;
+  it does not reach the crew. Not the cause.
+- The Vickers K aims (withdrawn: the earlier note that foresight5 was missing): it aims from its own gun model.
+
 ## Price model: anchors dropped, every card price from the formula (2026-12-05, not run in the game)
 
 Owner 2026-12-05: "No drop the an hors. It all comes from the formula and a few set specialist price".

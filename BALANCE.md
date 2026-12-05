@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzb. Veteran and elite guns: zeroing for artillery, stealth for cannons (2026-12-05)
 0zzzzza. Price model: anchors dropped, card prices from the formula alone (2026-12-05)
 0zzzzx. Price model: specialist classes, anchors, radio by calibre, Japan sequences, cards refreshed (2026-12-05)
 0zzzzy. Axis minor guns: the held items fixed (Resita, 40 mm, 43.M, 20 mm, APCR, crates) (2026-12-05)
@@ -141,6 +142,32 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzb. Veteran and elite guns: zeroing for artillery, stealth for cannons
+
+Owner 2026-12-05: "veteran and elite artillery get zeroing bonuses and veteran and elite cannons get stealth
+bonuses. Make sure those are all applied". Not run in the game [T]. Notes: notes/robz-vetaudit.md (last section).
+
+Vet list = {ZeroingAccuracy 1 1 0.9 0.85 0.75 0.7 0.65 0.65 0.65 0.6} (vet and elite the same).
+
+| bonus   | tier        | value                                        | units                        |
+|---------|-------------|----------------------------------------------|------------------------------|
+| zeroing | vet / elite | vet list                                     | 17 with an artillery mode    |
+| stealth | vet         | vision_cannon_<size>_vet, visibility x0.90   | 7 towed cannons              |
+| stealth | elite       | vision_cannon_<size>_elite, visibility x0.80 | 3 towed cannons              |
+
+| unit group                                               | before         | now       |
+|----------------------------------------------------------|----------------|-----------|
+| US vet howitzers (4), m12gmc_vet, type4_200mm_elite      | vet list       | unchanged |
+| pdr25_vet, m149_vet                                      | zeroing_6 / _3 | vet list  |
+| mortars pm_38_vet, sgrw_42_vet, sgrw_34_vet, bm_37_guard | none           | vet list  |
+| arty modes: flak36a_vet, zis3_guard, su76_guard          | zeroing_6      | vet list  |
+| arty modes: elite_resita / isu152_guard                  | zeroing_6 / _3 | vet list  |
+| 10 vet / guard / elite towed cannons                     | stealth term   | unchanged |
+
+Base zeroing reaches x0.6 spread after 15 to 30 shots at one target, the vet list after 10; mortars had none.
+Max range unchanged. Open: indirect modes of dual-role guns included (pick yes); no stealth for SP guns (pick no).
+Records: E:/arsenal-tmp/wave23/vetbonus.records.md.
 
 ## 0zzzzza. Price model: anchors dropped, card prices from the formula alone
 
@@ -387,6 +414,12 @@ Held: Dodge WC55 37 mm (bore clear, muzzle 0.3 m from the cab heads; check with 
 tank decks in the turret path (270 places, real turrets turned over riders too); 25 gun and mortar crews (poses not
 resolved); 5 rider seats on other vehicles; rifle props on np_sdkfz251_17; BM-31 graze at exactly +10 deg.
 Side finding: the Dodge commander Vickers K (mgun2) names foresight5, which the model lacks (cannot aim).
+Follow-up 2026-12-05, owner: "I think the dodge was hitting the attached machine gun";
+"It's probably the dispersion of the shell at max range. For the dodge".
+The 37 mm muzzle sat inside the Vickers K gun entity (not the bullet owner) at traverse 5..35 toward it and 2+ deg
+down; dodgewc55 gun_rot limits -10 15 -> -1 15 [H] (M6: no full depression toward the front) [E] (value); the
+spread cone, 0.89 deg, reaches no one; [T]. The side finding above is withdrawn: the Vickers K aims from its own gun
+model (foresight3, renamed foresight5).
 
 ## 0zzzzv. Vehicle smoke launchers: launcher scale, historical fit list, patterns
 
