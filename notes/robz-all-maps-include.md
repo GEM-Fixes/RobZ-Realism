@@ -70,9 +70,23 @@ alone: (mod "coop" ...).
 
 ## Not covered
 
-- 136 base game mission files of maps the mod does not override (for example 1v1_argentan, 2v2_bocage) are read
-  from the base game map.pak and do not have the line. To cover them, their .mi files would have to be copied
-  into the mod with the line added (asked, not done).
+- Base game mission files of maps the mod does not override (136, job miinclude2 2026-12-05). Owner:
+  "IF the maps are not patched out, so they are still playable. Then add them to the mod so we can do it".
+  - How the mod removes base maps: 1.pat (a zip holding a .patch) deletes the base battle_zones.mi and combat.mi
+    of the stock maps and the mode files set/multiplayer/games/captureflag.set and battle_zones_8x8.set. The
+    deletes run after the mod files are mounted (gem/io/eIOInit.cpp:155-171, 195-228; limits KEY-23 [V] live).
+    The lobby lists every .mi under map/multi whose name is a known mode (.set file in set/multiplayer/games)
+    and skips the rest (game/multiplayer/mp_card_map.cpp:263-270). map/multi/filenames.txt is not read by the
+    engine (no code use).
+  - Patched out, not copied (133): 109 battle_zones.mi / combat.mi deleted by 1.pat; 19 captureflag.mi and 5
+    battle_zones_8x8.mi whose mode file 1.pat deletes. A copy in the mod would be deleted too (KEY-23).
+  - Now covered (1): map/single/06_bonus/00_tutorial/0.mi (the tutorial, still in the single player list,
+    06_bonus). Copied byte for byte from map.pak into the mod with the two lines added; the map
+    itself and its two part files skirmish_units(tutorial).mi and skirmish_script(tutorial).mi still come
+    from the base game (the 50 skirmish .mi of the mod already work that way).
+  - Not copied, no line needed (2): the two tutorial part files above are read through 0.mi, not missions.
+  - Side finding: captureflag.set is deleted and the mod ships none, so the 17 captureflag.mi of the mod
+    itself are not offered in the lobby either [I code, T].
 - A map downloaded or made later needs the line added by hand (or rerun the job script).
 
 ## Still needs a game test [T]
