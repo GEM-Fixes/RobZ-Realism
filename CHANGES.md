@@ -11,13 +11,17 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
-## Ace and hero vehicles: kill score 1.5 x the base vehicle price (2026-12-05, not run in game)
+## Hero vehicles: kill score by weapon preset, ace 1.5 x and veteran 1.25 x the base price (2026-12-05, not run in game)
 
-Owner 2026-12-05: "The ace tanks should be 150 percent of base mp" / "Base score*". Details
-notes/robz-score-and-capture.md section 2b, BALANCE.md 0zzzzzr.
-- 24 hero vehicle lines in vehicles_x.set: kill score = round(1.5 x base MP price), for example King Tiger ace
-  2350 -> 3525, IS-2 elite 1800 -> 2700, Fury 500 -> 750. 11 of them are not tanks and listed for the owner.
-- build/scorecheck/scorecheck.js --check now expects 1.5 x base on these lines.
+Owner 2026-12-05: "The ace tanks should be 150 percent of base mp" / "Base score*";
+"Veterans that do not have an mp buy equivalent to service score should be 125% of base";
+"Also this is only for u it's with the ace or vet weapon presets".
+Details notes/robz-score-and-capture.md section 2b, BALANCE.md 0zzzzzr.
+- 24 hero vehicle lines in vehicles_x.set: ace or elite weapon preset 1.5 x base MP price (10, for example
+  King Tiger ace 3525, IS-2 elite 2700, Fury 750), veteran preset 1.25 x (11, for example veteran Panther
+  1656, M26 veteran 1688), ordinary weapons the base price (3: T-34-85 captured 625, Chi-Ri 750,
+  Nebelwerfer 450).
+- build/scorecheck/scorecheck.js --check reads the preset from the entity def (rules A0, A1, A2).
 
 ## Vehicle kill score follows price; cannons, cars and armoured cars can take flags (2026-12-05, not run in game)
 

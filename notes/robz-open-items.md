@@ -8440,6 +8440,15 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   type4_200mm_elite); keep 1.5 x for them? my pick keep for the tracked ones, back to base for the 5
                   towed guns, MG and rocket launchers. (2) game: kill a King Tiger ace, the killer gets 3525. Records:
                   E:/arsenal-tmp/wave23/acescore.records.md.
+                  ACESCORE2 05:54 2026-12-05 follow-up (job acescore2), owner: "Veterans that do not have an mp buy
+                  equivalent to service score should be 125% of base" and "Also this is only for u it's with the ace or
+                  vet weapon presets". DONE [T]: the weapon preset in the entity def decides: _ace / _elite (and the
+                  Fury _fury) 1.5 x base, _vet / _veteran 1.25 x, ordinary weapons the base price. 10 ace, 11 veteran, 3
+                  back to base (t34_3_ger2 625, chi-ri_2 750, nebelwerfer41_2 450); scorecheck rules A0 / A1 / A2 read
+                  the def, --check OK (1205 on the rule, 0 off, 50 not checked). OPEN: (3) Fury preset _fury taken as
+                  ace; my pick keep. (4) not changed, candidates among the 40 unpriced: stug4g_vet, m4a4_firefly_vet,
+                  type4_75mm_elite, Elite_Resita (vet or elite presets, base priced under another name); my pick a later
+                  job gives them the same rule. Records: E:/arsenal-tmp/wave23/acescore2.records.md.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

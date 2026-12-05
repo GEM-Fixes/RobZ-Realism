@@ -14,7 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
-0zzzzzr. Ace and hero vehicle kill score = 1.5 x the base vehicle MP price (2026-12-05)
+0zzzzzr. Hero vehicle kill score by weapon preset: ace 1.5 x, veteran 1.25 x base MP price (2026-12-05)
 0zzzzzq. Vehicle kill score = price; capture weight of cannons, cars and armoured cars (2026-12-05)
 0zzzzzp. Single-player missions: single-only breeds and the sdkfz232 load (2026-12-05)
 0zzzzzo. Fixed guns: wear class by real weight; Artillery tab rocket and mortar cards CP x 1.25 (2026-12-05)
@@ -158,42 +158,48 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
 
-## 0zzzzzr. Ace and hero vehicle kill score = 1.5 x the base vehicle MP price
+## 0zzzzzr. Hero vehicle kill score by weapon preset: ace 1.5 x, veteran 1.25 x base MP price
 
-Job acescore, 2026-12-05. Not run in the game [T]. Owner: "The ace tanks should be 150 percent of base mp" /
-"Base score*". Details notes/robz-score-and-capture.md section 2b, records E:/arsenal-tmp/wave23/acescore.records.md,
-check build/scorecheck/scorecheck.js --check (rule A1). Replaces the hero part of 0zzzzzq for these 24 lines.
+Jobs acescore and acescore2, 2026-12-05. Not run in the game [T]. Owner:
+"The ace tanks should be 150 percent of base mp" / "Base score*";
+"Veterans that do not have an mp buy equivalent to service score should be 125% of base";
+"Also this is only for u it's with the ace or vet weapon presets".
+Details notes/robz-score-and-capture.md section 2b, records E:/arsenal-tmp/wave23/acescore2.records.md, check
+build/scorecheck/scorecheck.js --check (rules A0, A1, A2). Replaces the hero part of 0zzzzzq for these 24 lines.
 
-| card / entity       | base vehicle       | scorecap | now  | kind |
-|---------------------|--------------------|----------|------|------|
-| m149_vet            | m149               |     1100 | 1650 | SP artillery |
-| m9053_vet           | m9053              |      850 | 1275 | SP AT gun |
-| pz5g_ace            | pz5g               |     1325 | 1988 | tank |
-| pz6bh_ace           | pz6bh              |     2350 | 3525 | tank |
-| pz5g_veteran        | pz5g               |     1325 | 1988 | tank |
-| pz6e_ace            | pz6e               |     1550 | 2325 | tank |
-| pak38_elite         | pak38              |      180 |  270 | towed AT gun |
-| mg42_lafette_vet    | mg42_lafette       |      150 |  225 | MG on tripod |
-| t34_3_ger2          | t34_3              |      625 |  938 | tank |
-| jagdtiger_ger2      | jagdtiger          |     2400 | 3600 | tank destroyer |
-| stug3g_ace          | stug3g             |      550 |  825 | assault gun |
-| chi-ri_2            | chi-ri             |      750 | 1125 | tank |
-| m4a3e8_fury         | m4a3e8             |      500 |  750 | tank |
-| m36_vet             | m36                |      950 | 1425 | tank destroyer |
-| m4a3e2_jumbo_76_vet | m4a3e2_jumbo_76    |      900 | 1350 | tank |
-| m26_pershing_vet    | m26_pershing       |     1350 | 2025 | tank |
-| m12gmc_vet          | m12gmc             |     1688 | 2532 | SP artillery |
-| m4a4_firefly_tulip  | m4a4_firefly       |      900 | 1350 | tank |
-| t34_3_elite         | t34_3              |      625 |  938 | tank |
-| is2_elite           | is2                |     1800 | 2700 | tank |
-| is2_elite_44        | is2 via is2_elite  |     1800 | 2700 | tank |
-| pdr25_vet           | pdr25              |      400 |  600 | towed gun |
-| nebelwerfer41_2     | nebelwerfer41      |      450 |  675 | rocket launcher |
-| type4_200mm_elite   | type4_200mm        |      600 |  900 | rocket launcher |
+- Hero-only vehicle priced by its base: weapon preset _ace / _elite (Fury _fury) -> 1.5 x base; _vet / _veteran
+  -> 1.25 x base; ordinary weapons only -> base price. A hero vehicle with its own MP price: score = own cost.
+
+| entity              | weapon preset        | class    | scorecap | now  |
+|---------------------|----------------------|----------|----------|------|
+| m149_vet            | 149mm_obice_vet      | vet 1.25 |     1100 | 1375 |
+| m9053_vet           | 90mm_m90_53_vet      | vet 1.25 |      850 | 1063 |
+| pz5g_ace            | 75mm_kwk42_ace       | ace 1.5  |     1325 | 1988 |
+| pz6bh_ace           | 88mm_kwk43_ace       | ace 1.5  |     2350 | 3525 |
+| pz5g_veteran        | 75mm_kwk42_veteran   | vet 1.25 |     1325 | 1656 |
+| pz6e_ace            | 88mm_kwk36_ace       | ace 1.5  |     1550 | 2325 |
+| pak38_elite         | 50mm_pak38_elite     | ace 1.5  |      180 |  270 |
+| mg42_lafette_vet    | mg42_mount_optic_vet | vet 1.25 |      150 |  188 |
+| t34_3_ger2          | -                    | none 1   |      625 |  625 |
+| jagdtiger_ger2      | 128mm_pak44_vet      | vet 1.25 |     2400 | 3000 |
+| stug3g_ace          | 75mm_stuk40_ace      | ace 1.5  |      550 |  825 |
+| chi-ri_2            | -                    | none 1   |      750 |  750 |
+| m4a3e8_fury         | 76mm_m1a2_fury       | ace 1.5  |      500 |  750 |
+| m36_vet             | 90mm_m3_m36_vet      | vet 1.25 |      950 | 1188 |
+| m4a3e2_jumbo_76_vet | 76mm_m1a2_vet        | vet 1.25 |      900 | 1125 |
+| m26_pershing_vet    | 90mm_m3_vet          | vet 1.25 |     1350 | 1688 |
+| m12gmc_vet          | 155mm_m12_vet        | vet 1.25 |     1688 | 2110 |
+| m4a4_firefly_tulip  | 76mm_mk4_vet         | vet 1.25 |      900 | 1125 |
+| t34_3_elite         | 85mm_zis53_elite     | ace 1.5  |      625 |  938 |
+| is2_elite           | 122mm_d25_elite      | ace 1.5  |     1800 | 2700 |
+| is2_elite_44        | 122mm_d25_elite      | ace 1.5  |     1800 | 2700 |
+| pdr25_vet           | 88mm_oqfmk2_vet      | vet 1.25 |      400 |  500 |
+| nebelwerfer41_2     | -                    | none 1   |      450 |  450 |
+| type4_200mm_elite   | t4_20cm_elite        | ace 1.5  |      600 |  900 |
 
 - Not touched: 40 hero or tractor-only vehicles with no base MP price, infantry and officer cards.
-- 11 of the 24 are not tanks (SP artillery, tank destroyers, assault gun, towed guns, MG, rocket launchers): Claude
-  read "ace tanks" as every hero vehicle with a base; the owner may exclude them.
+- 11 of the 24 are not tanks (SP artillery, tank destroyers, assault gun, towed guns, MG, rocket launchers); the
+  owner may exclude them (table with kinds in the note).
 
 ## 0zzzzzq. Vehicle kill score = price; capture weight of cannons, cars and armoured cars
 
