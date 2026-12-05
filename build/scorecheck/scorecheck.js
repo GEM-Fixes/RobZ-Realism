@@ -17,6 +17,9 @@
 //   R1  a vehicle card line (button v1..v6, v22) with score(N) / sc(N): score = its own cost
 //   R2  a hero card line with score(N): score = the MP price of its vehicle (hero points are no MP)
 //   R3  an "extra" line {"E" ("extra" ... sc(N) ...)} (vehicles_x.set, a few side files): sc = MP price of entity E
+//   A1  ace: when that price is a hero-only vehicle priced by its base (step 3 below), R2 / R3 expect
+//       round(1.5 x base MP price). Owner 2026-12-05: "The ace tanks should be 150 percent of base mp" /
+//       "Base score*" (job acescore, 24 lines in vehicles_x.set; notes/robz-score-and-capture.md section 2)
 //   MP price of an entity in one era list (units_41 .. units_45.set), first that applies:
 //     1 own card: the card named as the entity, sold on a v-button, holding only that entity: its cost
 //     2 single cards: cards on a v-button holding only that entity (later sequence buys seqx2 / seq2 / x2 left out
@@ -51,6 +54,7 @@ const UNITS = path.join(MOD, 'resource', 'set', 'multiplayer', 'units');
 const ENTITY = path.join(MOD, 'resource', 'entity');
 const ERAS = ['41', '42', '43', '44-45', '45'];
 const VBUTTON = /^v\d+$/;
+const ACE = 1.5;   // owner 2026-12-05: "The ace tanks should be 150 percent of base mp" / "Base score*" (job acescore)
 
 // ---------------------------------------------------------------------------------------------------- era lists
 // Expands each era list with its includes and macros; one record per card block, last read wins per field later.
@@ -207,7 +211,10 @@ function sourceLines(cards, price, classOf) {
         else {
           const ps = r.eras.map(er => ({ er, p: price[er].m.get(r.name) })).filter(x => x.p);
           if (!ps.length) r.skip = 'no MP price (hero or tractor only)';
-          else { r.target = mostCommon(ps.map(x => x.p.p)); r.why = ps[0].p.how; r.spread = [...new Set(ps.map(x => x.p.p))].length > 1 ? ps.map(x => x.er + '=' + x.p.p).join(' ') : ''; }
+          else {
+            r.target = mostCommon(ps.map(x => x.p.p)); r.why = ps[0].p.how; r.spread = [...new Set(ps.map(x => x.p.p))].length > 1 ? ps.map(x => x.er + '=' + x.p.p).join(' ') : '';
+            if (ps.every(x => /^hero, base /.test(x.p.how))) { r.base = r.target; r.target = Math.round(ACE * r.base); r.why = 'ace: ' + ACE + ' x ' + r.why + ' ' + r.base; }
+          }
         }
       } else if (r.button && VBUTTON.test(r.button)) {
         if (r.cost === null) r.skip = 'no cost on the line'; else { r.target = r.cost; r.why = 'own cost'; }
@@ -218,6 +225,7 @@ function sourceLines(cards, price, classOf) {
         else {
           const ps = r.eras.map(er => price[er].m.get(es[0])).filter(Boolean);
           if (!ps.length) r.skip = 'hero vehicle ' + es[0] + ' has no MP price';
+          else if (ps.every(p => /^hero, base /.test(p.how))) { r.base = mostCommon(ps.map(p => p.p)); r.target = Math.round(ACE * r.base); r.why = 'ace: ' + ACE + ' x MP price of the base of ' + es[0] + ' ' + r.base; }
           else { r.target = mostCommon(ps.map(p => p.p)); r.why = 'hero: MP price of ' + es[0]; }
         }
       } else r.skip = 'button ' + r.button;

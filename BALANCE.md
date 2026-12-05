@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzr. Ace and hero vehicle kill score = 1.5 x the base vehicle MP price (2026-12-05)
 0zzzzzq. Vehicle kill score = price; capture weight of cannons, cars and armoured cars (2026-12-05)
 0zzzzzp. Single-player missions: single-only breeds and the sdkfz232 load (2026-12-05)
 0zzzzzo. Fixed guns: wear class by real weight; Artillery tab rocket and mortar cards CP x 1.25 (2026-12-05)
@@ -156,6 +157,43 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzr. Ace and hero vehicle kill score = 1.5 x the base vehicle MP price
+
+Job acescore, 2026-12-05. Not run in the game [T]. Owner: "The ace tanks should be 150 percent of base mp" /
+"Base score*". Details notes/robz-score-and-capture.md section 2b, records E:/arsenal-tmp/wave23/acescore.records.md,
+check build/scorecheck/scorecheck.js --check (rule A1). Replaces the hero part of 0zzzzzq for these 24 lines.
+
+| card / entity       | base vehicle       | scorecap | now  | kind |
+|---------------------|--------------------|----------|------|------|
+| m149_vet            | m149               |     1100 | 1650 | SP artillery |
+| m9053_vet           | m9053              |      850 | 1275 | SP AT gun |
+| pz5g_ace            | pz5g               |     1325 | 1988 | tank |
+| pz6bh_ace           | pz6bh              |     2350 | 3525 | tank |
+| pz5g_veteran        | pz5g               |     1325 | 1988 | tank |
+| pz6e_ace            | pz6e               |     1550 | 2325 | tank |
+| pak38_elite         | pak38              |      180 |  270 | towed AT gun |
+| mg42_lafette_vet    | mg42_lafette       |      150 |  225 | MG on tripod |
+| t34_3_ger2          | t34_3              |      625 |  938 | tank |
+| jagdtiger_ger2      | jagdtiger          |     2400 | 3600 | tank destroyer |
+| stug3g_ace          | stug3g             |      550 |  825 | assault gun |
+| chi-ri_2            | chi-ri             |      750 | 1125 | tank |
+| m4a3e8_fury         | m4a3e8             |      500 |  750 | tank |
+| m36_vet             | m36                |      950 | 1425 | tank destroyer |
+| m4a3e2_jumbo_76_vet | m4a3e2_jumbo_76    |      900 | 1350 | tank |
+| m26_pershing_vet    | m26_pershing       |     1350 | 2025 | tank |
+| m12gmc_vet          | m12gmc             |     1688 | 2532 | SP artillery |
+| m4a4_firefly_tulip  | m4a4_firefly       |      900 | 1350 | tank |
+| t34_3_elite         | t34_3              |      625 |  938 | tank |
+| is2_elite           | is2                |     1800 | 2700 | tank |
+| is2_elite_44        | is2 via is2_elite  |     1800 | 2700 | tank |
+| pdr25_vet           | pdr25              |      400 |  600 | towed gun |
+| nebelwerfer41_2     | nebelwerfer41      |      450 |  675 | rocket launcher |
+| type4_200mm_elite   | type4_200mm        |      600 |  900 | rocket launcher |
+
+- Not touched: 40 hero or tractor-only vehicles with no base MP price, infantry and officer cards.
+- 11 of the 24 are not tanks (SP artillery, tank destroyers, assault gun, towed guns, MG, rocket launchers): Claude
+  read "ace tanks" as every hero vehicle with a base; the owner may exclude them.
 
 ## 0zzzzzq. Vehicle kill score = price; capture weight of cannons, cars and armoured cars
 

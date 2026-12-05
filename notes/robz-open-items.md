@@ -8430,6 +8430,16 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   differ by era (52 lines): most common used; my pick keep. (3) tanks cw 0 while armoured cars get 2;
                   my pick keep. (4) mg42_lafette_ss cw and cp read 10 (vs_seq call with no cw / cp); my pick give it
                   cw(2) cp(the mg42_lafette value). (5) game checks in the note part 7.
+            N-246 RESULT 05:43 2026-12-05 ace and hero vehicle kill score (job acescore), owner: "The ace tanks should
+                  be 150 percent of base mp" / "Base score*". This answers Set 195 (ace kill score), closed. DONE [T]:
+                  24 hero lines in vehicles_x.set that scorecap set to the base vehicle MP price now score round(1.5 x
+                  base) (pz6bh_ace 2350 -> 3525, is2_elite 1800 -> 2700, m4a3e8_fury 500 -> 750); scorecheck --check
+                  rule A1, OK (1205 on the rule, 0 off, 50 not checked). Notes robz-score-and-capture.md 2b, BALANCE
+                  0zzzzzr. OPEN: (1) scope: 11 of the 24 are not tanks (m149_vet, m9053_vet, m12gmc_vet, stug3g_ace,
+                  jagdtiger_ger2, m36_vet, pak38_elite, mg42_lafette_vet, pdr25_vet, nebelwerfer41_2,
+                  type4_200mm_elite); keep 1.5 x for them? my pick keep for the tracked ones, back to base for the 5
+                  towed guns, MG and rocket launchers. (2) game: kill a King Tiger ace, the killer gets 3525. Records:
+                  E:/arsenal-tmp/wave23/acescore.records.md.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

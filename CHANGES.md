@@ -11,6 +11,14 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Ace and hero vehicles: kill score 1.5 x the base vehicle price (2026-12-05, not run in game)
+
+Owner 2026-12-05: "The ace tanks should be 150 percent of base mp" / "Base score*". Details
+notes/robz-score-and-capture.md section 2b, BALANCE.md 0zzzzzr.
+- 24 hero vehicle lines in vehicles_x.set: kill score = round(1.5 x base MP price), for example King Tiger ace
+  2350 -> 3525, IS-2 elite 1800 -> 2700, Fury 500 -> 750. 11 of them are not tanks and listed for the owner.
+- build/scorecheck/scorecheck.js --check now expects 1.5 x base on these lines.
+
 ## Vehicle kill score follows price; cannons, cars and armoured cars can take flags (2026-12-05, not run in game)
 
 Owner 2026-12-05: "Make sure all the score are setup based on price for vehicles" and "Make sure cannons, cars,

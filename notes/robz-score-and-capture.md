@@ -2,6 +2,7 @@
 
 Job scorecap, 2026-12-05. Nothing here has run in the game [T]. Open item N-245, BALANCE.md 0zzzzzq.
 Records (every changed line): E:/arsenal-tmp/wave23/scorecap.records.md.
+Ace rule (section 2b): job acescore, records E:/arsenal-tmp/wave23/acescore.records.md, N-246, 0zzzzzr.
 
 Owner, 2026-12-05:
 - A. "Make sure all the score are setup based on price for vehicles"
@@ -32,6 +33,55 @@ Owner, 2026-12-05:
   (listed by scorecheck --verbose).
 - Not rounded further: the cost figures are used as they are (1063, 938 and so on, after the x1.25 SP artillery
   raise).
+
+## 2b. Ace rule (job acescore, 2026-12-05, open item N-246, BALANCE.md 0zzzzzr) [T]
+
+Owner, 2026-12-05: "The ace tanks should be 150 percent of base mp" / "Base score*"
+
+- R2 / R3 change for hero-only vehicles priced by their base vehicle (rule R3 step 3): kill score =
+  round(1.5 x MP price of the base vehicle). Base score = base MP price under the score = cost rule.
+  Rounded to a whole number (0.5 up): 1325 -> 1988, 625 -> 938, 1688 -> 2532.
+- Scope read by Claude, not the owner: every hero-point card line that follows a base vehicle (24 lines in
+  vehicles_x.set), tanks and the rest; the non-tanks are listed below so the owner can take them out.
+  Not touched: the 40 hero or tractor-only vehicles with no base MP price, infantry and officer cards, the
+  6 smoke hero cards.
+- is2_elite_44 has base is2_elite, which is itself priced by is2: 1.5 x 1800 (is2), not of the ace score.
+- before = before scorecap. * = scorecap left these at the same value (they were already at the base price).
+- Check: node build/scorecheck/scorecheck.js --check expects 1.5 x base on these lines (rule A1 in its header).
+
+Tanks (13):
+
+| line | card / entity       | base vehicle       | before  | scorecap | now  |
+|------|---------------------|--------------------|---------|----------|------|
+|   71 | pz5g_ace            | pz5g               |    1900 |     1325 | 1988 |
+|   73 | pz6bh_ace           | pz6bh              |    3200 |     2350 | 3525 |
+|   76 | pz5g_veteran        | pz5g               |    2200 |     1325 | 1988 |
+|   77 | pz6e_ace            | pz6e               |    2050 |     1550 | 2325 |
+|   89 | t34_3_ger2          | t34_3              |     900 |      625 |  938 |
+|  108 | chi-ri_2            | chi-ri             |     775 |      750 | 1125 |
+|  112 | m4a3e8_fury         | m4a3e8             |    1050 |      500 |  750 |
+|  114 | m4a3e2_jumbo_76_vet | m4a3e2_jumbo_76    |    1400 |      900 | 1350 |
+|  115 | m26_pershing_vet    | m26_pershing       |    1850 |     1350 | 2025 |
+|  119 | m4a4_firefly_tulip  | m4a4_firefly       |     400 |      900 | 1350 |
+|  128 | t34_3_elite         | t34_3              |    1350 |      625 |  938 |
+|  129 | is2_elite           | is2                |    2850 |     1800 | 2700 |
+|  130 | is2_elite_44        | is2 via is2_elite  |    2850 |     1800 | 2700 |
+
+Not tanks (11), owner may exclude any of them (back to the base price):
+
+| line | card / entity       | base vehicle       | before  | scorecap | now  | kind
+|------|---------------------|--------------------|---------|----------|------|-----
+|   65 | m149_vet            | m149               |   1100* |     1100 | 1650 | SP artillery (Semovente 149/40)
+|   66 | m9053_vet           | m9053              |    850* |      850 | 1275 | SP AT gun (Semovente 90/53)
+|   81 | pak38_elite         | pak38              |     295 |      180 |  270 | towed AT gun (PaK 38)
+|   82 | mg42_lafette_vet    | mg42_lafette       |     200 |      150 |  225 | MG on tripod (MG 42 Lafette)
+|   93 | jagdtiger_ger2      | jagdtiger          |    2900 |     2400 | 3600 | tank destroyer (Jagdtiger)
+|  100 | stug3g_ace          | stug3g             |     950 |      550 |  825 | assault gun (StuG III G)
+|  113 | m36_vet             | m36                |    1450 |      950 | 1425 | tank destroyer (M36 Jackson)
+|  116 | m12gmc_vet          | m12gmc             |    1850 |     1688 | 2532 | SP artillery (M12 155 mm GMC)
+|  173 | pdr25_vet           | pdr25              |     687 |      400 |  600 | towed gun (25-pounder)
+|  207 | nebelwerfer41_2     | nebelwerfer41      |     900 |      450 |  675 | rocket launcher (Nebelwerfer 41)
+|  254 | type4_200mm_elite   | type4_200mm        |    600* |      600 |  900 | rocket launcher (Type 4 20 cm)
 
 ## 3. What changed (A)
 
