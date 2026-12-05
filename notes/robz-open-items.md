@@ -7649,6 +7649,30 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   from towbone moves: clear, under the 0.1 m margin. [T] nothing run in the game.
                   Game tests: dodge, GMC CCKW, Universal carrier towing M30 / M2A1 / Pak 40, straight and a
                   sharp turn: no gun inside the body; model, wheels and textures look as before; log clean.
+            N-199 RESULT 23:47 2026-12-04 map names, owner: "Update only the Q color code in all
+                  multiplayer map localizations based on this list. Ignore the ones that are white";
+                  "you can drop the S and its color code from all maps". File
+                  localization/mission_multi/mod/multi.inc, 188 name lines: S part removed on all
+                  188 (Alexandria comment line too); Q colour changed on 18, 76 listed ones were
+                  already right. Colours: green 00ff0aff, yellow FFFF00, orange FFA500, red FF0000.
+                  Matched by map name; the player count on the list differs from the file on 30
+                  rows and was not used. List spelling read as: Hemerouille = Hemeroulle 1219,
+                  Osfront = Ostfront. 50 maps are not on the list, Q colour kept. [T] not seen in
+                  game. Script: E:/arsenal-tmp/wave6/qcol358.js. BALANCE 0zzzzn.
+            N-200 RESULT 23:47 2026-12-04 axis minor AP / HEAT survey (job axisap, read only), owner:
+                  "check the ap/heat shell performance values vs real adjusted to scale for all
+                  axis minors weapons. See if they have any bugs". 28 guns, 36 rounds compared, 18
+                  more than 10 % off, 22 bugs. Nothing changed. Lists:
+                  E:/arsenal-tmp/wave23/axisap/bugs.tsv, weapons.tsv. Worst: 47/40 EP round fires
+                  as AP (top-level lines overwrite the inherited cu block); Turan II 75 mm 41.M AP
+                  has no table (about 132 mm, real about 60); Semovente 75/18 speed 792 (real about
+                  450); 25 mm Hotchkiss AP 92; 90/53 vet built from the 88 mm KwK 43. Fixes wait
+                  for the owner.
+            N-201 OWNER  23:47 2026-12-04 "Japan also had sequence pricing discounts on its regular
+                  infantry". Found: jap/squads_44-45.set rifle cards are sequences at 100 / 90 /
+                  90 / 80 / 70 % (168, 151, 151, 135 or 130 by hand, 114); jap/squads_42-43.set has
+                  one rifle card per type (163 planned, 160 live), no sequence. Price model plan:
+                  sequence discounts stay and count as part of the side when sides are compared.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

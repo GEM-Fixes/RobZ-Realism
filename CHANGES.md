@@ -11,6 +11,17 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Map names: quality colour from the owner list, S mark removed (2026-12-04, not seen in the game)
+
+Owner: "Update only the Q color code in all multiplayer map localizations based on this list. Ignore the ones
+that are white"; "you can drop the S and its color code from all maps".
+
+- localization/mission_multi/mod/multi.inc: the coloured S is gone from all 188 map names.
+- Q colour changed on 18 maps: Road to Langres, Hutor, Hutor 2, Takama, Tessel, Tessel R, Bir Hacheim, Kurchatov,
+  Country Roads, Russia, Port, Pomorze, Lublin, Volga River (to yellow); Forest 2, Forest 2 Remixed, Steppe Town
+  (red to orange); Hemeroulle 1219 (to green). 76 listed maps already had the listed colour.
+- White rows of the list and the 50 maps not on the list keep their Q colour.
+
 ## Tow points: last 3 tractors fixed, base game models copied (wave 23, 2026-12-04, not run in the game)
 
 - Owner: "Fix all the clips". Follow-up to the tow point entry below (job towbone).

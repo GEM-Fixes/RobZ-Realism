@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzn. Map names: Q colour from the owner list, S mark removed (no game value changed) (2026-12-04)
 0zzzzk. Tow points: dodge, gmc_cckw, universal hitches moved back (base game models copied) (2026-12-04)
 0zzzzm. Specialist cards keep their hand prices (owner rule); devils radio at the 60 mm price (2026-12-04)
 0zzzzi. Small shovel: 1x2 in the inventory, picture framed to fit (2026-12-04)
@@ -127,6 +128,20 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzn. Map names: Q colour from the owner list, S mark removed
+
+Owner 2026-12-04: "Update only the Q color code in all multiplayer map localizations based on this list. Ignore
+the ones that are white"; "you can drop the S and its color code from all maps". Text only, no game value.
+Not seen in the game [T].
+
+| what                         | before                    | now                              |
+|------------------------------|---------------------------|----------------------------------|
+| S mark in the map name       | on 188 names              | on none                          |
+| Q colour, listed non-white   | 18 differed from the list | all 94 follow the list           |
+| Q colour, white or unlisted  | as it was                 | unchanged                        |
+
+Colour codes: green 00ff0aff, yellow FFFF00, orange FFA500, red FF0000. The 18 maps are named in CHANGES.md.
 
 ## 0zzzzk. Tow points: dodge, gmc_cckw, universal hitches moved back (base game models copied)
 
