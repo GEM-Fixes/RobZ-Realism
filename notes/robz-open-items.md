@@ -7713,6 +7713,48 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   gear picture cp_use, hard coded (eGC_PanelState.cpp:1037). A fourth tab with its
                   own icon needs an AS64 engine change; owner rule today is no engine work for
                   RobZ. Asked. Icons: job icons running. Axis minor fixes: after job axiscurve.
+            N-205 RESULT 00:07 2026-12-05 shared mission script, owner 2026-12-04: "Add an include mission script
+                  file to all multiplayer maps and missions so that I can add stuff to all of them at once".
+                  DONE [T]: new resource/map/_robz_all_missions.inc (comments only, so no change in play);
+                  all 449 .mi of the mod (399 map/multi, 50 map/single) got a dated comment and
+                  (include "/map/_robz_all_missions.inc") before the closing brace of {mission}, read last.
+                  Proven in code [V]: include legal at the mission top level (eResource.cpp:22-30,
+                  eSDLReader.cpp:292-298, 358-362), leading / = resource folder with mod overlay
+                  (eResourceName.cpp:241-247), empty include legal, a second Helpers block adds to the
+                  map own lists (eHelper.cpp:16-51), mp / coop names on while an MP mission loads
+                  (mp_game.cpp:659-698). Base game tutorial 0.mi uses the same top level include [V data].
+                  milint sample same before and after; INCLUDE_MISSING when the file is removed (control).
+                  OPEN: (1) 136 base game .mi of maps the mod does not override do not have the line;
+                  covering them means copying them into the mod (asked). (2) The map editor drops the line
+                  on save and writes the shared text into that mission (eSceneManager.cpp:441-453 [V code]).
+                  (3) Game test: one MP map per mode and one skirmish, game.log clean; a test trigger in the
+                  shared file must print on two different maps. Repack map.pak first. Note:
+                  notes/robz-all-maps-include.md.
+            N-208 RESULT 00:07 2026-12-05 icons and fortification tab, owner: "Then generate all the
+                  icons"; "Any alternative suggestions to the limits of grouping of icons without
+                  engine changes?"; "Do 1, but heal, inject, mine in that order then the existing
+                  actions in that group, then the remaining ones"; "Scrape should also be lower
+                  than the other trenches and holes buttons". [T] not seen in the game.
+                  ICONS (job icons, 28 files, 44 x 44, four frames each) in
+                  interface/scene/panel_control: throw_smoke_mass_from_point,
+                  throw_smoke_mass_on_self, call_84_smoke, tunnel, tree_line, scrape, enginetoggle.
+                  Scripts: E:/arsenal-tmp/wave23/icons2/src/ (build.sh); sheets final_sheet.png,
+                  final_1x.png. Weak spots: beige disabled frames faint (as the base game ones);
+                  helmet marker reads as a helmet only when zoomed; on the green tile the pressed
+                  frame turns the tunnel mouth red.
+                  FORTIFICATION TAB without engine change: the item group (right_useitem.set) is
+                  the fortification tab. Its tab picture cp_use_00..03.tga is new in the mod
+                  (sandbags and wire) and hides the base game gears. Order: heal 0 0, injection
+                  1 0, mine 2 0 fixed; then barbwire, hedgehog, barricade, trench_low, trench_deep,
+                  trench_bighole, tunnel, scrape, tree_line, barbwire_actual, hedgehog_actual,
+                  hedgehog_big; then put_dynamite, gc_cp_state_weapon, burn, mine_detection,
+                  round_sandbag, plant, collect, drop, gc_cp_leave_unit; back 3 2 fixed. The rest
+                  has no fixed cell and fills in that order (12 cells). Hover text browse_useitem
+                  = "Fortifications and items". My reading of "that group" = this one page; owner
+                  to say if heal, injection, mine were meant for another page. OPEN: put_dynamite,
+                  weapon state, collect, drop, leave unit lost their fixed cells, so their place
+                  moves with what the soldier carries, and they drop off the page when more than
+                  about 8 fortification buttons show.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

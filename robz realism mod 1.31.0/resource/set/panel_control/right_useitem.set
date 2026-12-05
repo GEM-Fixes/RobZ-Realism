@@ -1,5 +1,13 @@
 ;SDL
+; 2026-12-05 owner: "Do 1, but heal, inject, mine in that order then the existing actions in that group, then the
+; remaining ones". This group is now the fortification tab (its tab picture cp_use is the fortification icon).
+; Order: heal, injection, mine in fixed cells; then the fortification actions; then the other item actions.
+; Only heal, injection, mine and back have a fixed cell. The rest fill the free cells in the order written here,
+; so the fortifications are placed before the other item actions. A group holds 12 cells.
+; Before this date: heal 0 0, injection 1 0, put_dynamite 2 0, gc_cp_state_weapon 3 0, collect 0 2, drop 1 2,
+; gc_cp_leave_unit 2 2 had fixed cells and mine had none.
 {panel_control
+	; --- first row: heal, injection, mine
 	{heal
 		{position 0 0}
 		{condition "human disabled"}
@@ -8,20 +16,10 @@
 		{position 1 0}
 		{condition "disabled"}
 	}
-	{put_dynamite
-		{position 2 0}
-		{condition "disabled"}
-	}
-	{gc_cp_state_weapon
-		{position 3 0}
-		{condition "disabled"}
-	}
-	{burn
-	}
 	{mine
+		{position 2 0}
 	}
-	{mine_detection
-	}
+	; --- fortifications
 	{barbwire
 		{condition "human"}
 	}
@@ -31,25 +29,20 @@
 	{barricade
 		{condition "human"}
 	}
-	{round_sandbag
-		{condition "cannon"}
-	}
 	{trench_low
 		{condition "human"}
-	;{position 0 1}
 	}
 	{trench_deep
 		{condition "human"}
-	;{position 1 1}
 	}
 	{trench_bighole
 		{condition "human"}
-	;{position 2 1}
-	}
-	{scrape
-		{condition "human"}
 	}
 	{tunnel
+		{condition "human"}
+	}
+	; 2026-12-05 owner: "Scrape should also be lower than the other trenches and holes buttons": after tunnel
+	{scrape
 		{condition "human"}
 	}
 	{tree_line
@@ -64,20 +57,32 @@
 	{hedgehog_big
 		{condition "human"}
 	}
+	; --- the other item actions
+	{put_dynamite
+		{condition "disabled"}
+	}
+	{gc_cp_state_weapon
+		{condition "disabled"}
+	}
+	{burn
+	}
+	{mine_detection
+	}
+	{round_sandbag
+		{condition "cannon"}
+	}
 	{plant
 	}
 	{collect
-		{position 0 2}
 		{condition "human disabled"}
 	}
 	{drop
-		{position 1 2}
 		{condition "human disabled"}
 	}
 	{gc_cp_leave_unit
-		{position 2 2}
 		{condition "vehicle single disabled"}
 	}
+	; --- back to the main page
 	{gc_cp_browse_back
 		{position 3 2}
 	}

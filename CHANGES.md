@@ -11,6 +11,30 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Fortification tab and seven new action icons (2026-12-05, not seen in the game)
+
+Owner: "Then generate all the icons"; "Do 1, but heal, inject, mine in that order then the existing actions in
+that group, then the remaining ones"; "Scrape should also be lower than the other trenches and holes buttons".
+
+- New button pictures: squad smoke from a point, squad smoke on own position, 25 pdr smoke barrage, tunnel,
+  tree line, scrape, engine on/off. These buttons were blank (scrape showed the shallow foxhole picture).
+- The item tab is now the fortification tab: new tab picture (sandbags and wire), hover text "Fortifications
+  and items". Page order: heal, injection, mine; the fortifications (scrape after the foxholes and the tunnel);
+  then the other item actions. set/panel_control/right_useitem.set.
+- No engine change. A fourth tab is not possible from mod files; see notes/robz-open-items.md N-204, N-208.
+
+## One shared mission script for all maps and missions (2026-12-05, not run in the game)
+
+Owner: "Add an include mission script file to all multiplayer maps and missions so that I can add stuff to all of
+them at once."
+
+- New resource/map/_robz_all_missions.inc: comments only (what it is, rules, a worked example), so nothing changes
+  in play until something is added to it.
+- All 449 .mi files of the mod (399 multiplayer, 50 skirmish) read it: one dated comment line and
+  (include "/map/_robz_all_missions.inc") just before the closing brace of {mission ...}. Nothing else changed.
+- Not covered: 136 base game mission files of maps the mod does not override. The map editor drops the line when
+  it saves a mission. Details: notes/robz-all-maps-include.md.
+
 ## Squad smoke buttons: auto actions fixed and on the infantry bar (2026-12-04, not run in the game)
 
 Owner: "Adjust the auto scripts and add them in to infantry bar."

@@ -5,6 +5,11 @@
 {"hedgehog"
 {"usage" "After clicking the button, click the location to place an anti-vehicle hedgehog.(only stops light tanks and smaller)"}
 }
+; 2026-12-05 owner: "Do 1": the item tab is now the fortification tab
+{"browse_useitem" "Fortifications and items"}
+{"browse_useitem"
+{"action" "Open the page with fortifications, healing, mines and other item actions"}
+}
 ; new
 {"smoke_launcher" "Smoke launcher"}
 {"smoke_launcher"
