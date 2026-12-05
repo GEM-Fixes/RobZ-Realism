@@ -151,10 +151,12 @@
 {"fire" ""}
 {"move" ""}
 {"cannon" ""}
-{"browse_useitem" "Use item"}
-{"browse_useitem"
-{"usage" "After clicking the button, choose the desired action for the inventory item."}
-}
+; 2026-12-05 owner: "Are all the actions have proper descriptions now?": browse_useitem moved to dlg_ingame/mod/actionbar.inc (the mod changed it; it was defined in
+;   both parts, "Localization key redefinition" in the log). Was here:
+; {"browse_useitem" "Use item"}
+; {"browse_useitem"
+; {"usage" "After clicking the button, choose the desired action for the inventory item."}
+; }
 {"browse_attack" "Attack options"}
 {"browse_attack"
 {"usage" "Click the button, then select desired attack mode."}

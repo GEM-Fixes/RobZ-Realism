@@ -30,7 +30,7 @@
 	}
 	{on "robz_auto_smoke_vehicle"	; 2026-12-05 owner: "Build the auto smoke out based on plan." (autosmoke2): the ON/OFF button on a vehicle without launchers. A launcher vehicle runs its own toggle first (lower level, adds robz_asv_has), so this stays quiet there
 		{if not tagged "robz_asv_has"
-			{damage_report "body" "<c(FFD040)>No smoke launchers: no auto smoke<c(FFFFFF)>"}
+			{damage_report "body" "component/robz_asv_no_launcher"}	; 2026-12-05 owner: "Are all the actions have proper descriptions now?" "And are localized": text moved to localization dlg_ingame/mod/component.inc, was the plain text No smoke launchers: no auto smoke
 		}
 	}
 }

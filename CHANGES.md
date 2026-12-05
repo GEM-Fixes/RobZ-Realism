@@ -11,6 +11,24 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Action buttons: names and descriptions checked, auto smoke messages localized (2026-12-05, not seen in the game)
+
+Owner 2026-12-05: "Are all the actions have proper descriptions now?" then "And are localized".
+
+- Every button on the three right-hand pages has a name and a description from the localization (the bar reads the
+  key of the action's {button}, not its file name; barbwire.set is the Long Trench, hedgehog.set the Deep Foxhole,
+  barbwire_actual and hedgehog_actual the real barbed wire and small hedgehog). Nothing was hardcoded.
+- localization/dlg_ingame/mod/actionbar.inc: scrape has its own name and text (Shovel Scrape: the same shallow cover
+  as the Shallow Foxhole, dug with the small shovel instead of Shovel and bags); new descriptions for the smoke
+  launcher (types and throw by vehicle), the tree line (ground trees, sniper seat and ladder), both hedgehogs; the
+  soldier auto smoke text follows the 20 mm blast floor; the vehicle auto smoke text says it works on the press.
+  All mod button names have a capital on every word. browse_useitem was defined twice (base copy taken out).
+- The auto smoke messages (soldier ON 1/2/3, full; vehicle ON, OFF, fired, no launchers) are now keys in
+  localization/dlg_ingame/mod/component.inc (human.inc, vehicle.inc, robz_asv.inc); texts unchanged.
+- The mod is English only: a non-English game shows these texts in English. Open: the dead trench_deep cell on the
+  fortification page, the launcher messages (plain text). Notes N-226; records
+  E:/arsenal-tmp/wave23/actiontexts.records.md.
+
 ## Ammunition fire: a direct rack hit doubles the detonation chance (2026-12-05, not run in the game)
 
 Owner 2026-12-05, asked whether a direct hit on the ammunition rack by a burster shell or HEAT should double the

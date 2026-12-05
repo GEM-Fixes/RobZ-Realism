@@ -148,10 +148,10 @@
 		{tags add "robz_asv_has"}
 		{if tagged "robz_asv_off"
 			{tags remove "robz_asv_off"}
-			{damage_report "smoke_launcher" "<c(FFD040)>Auto smoke ON<c(FFFFFF)>"}
+			{damage_report "smoke_launcher" "component/robz_asv_on"}	; 2026-12-05 owner: "Are all the actions have proper descriptions now?" "And are localized": text moved to localization dlg_ingame/mod/component.inc, was the plain text Auto smoke ON
 			else
 			{tags add "robz_asv_off"}
-			{damage_report "smoke_launcher" "<c(FFD040)>Auto smoke OFF<c(FFFFFF)>"}
+			{damage_report "smoke_launcher" "component/robz_asv_off"}	; 2026-12-05 owner: "Are all the actions have proper descriptions now?" "And are localized": text moved to localization dlg_ingame/mod/component.inc, was the plain text Auto smoke OFF
 		}
 	}
 	{on "robz_asv_bullet" overload
@@ -242,7 +242,7 @@
 				{if not tagged "destroyed"
 					{if operatable
 						{if not inactive
-							{damage_report "body" "<c(FFD040)>Auto smoke<c(FFFFFF)>"}
+							{damage_report "body" "component/robz_asv_fired"}	; 2026-12-05 owner: "Are all the actions have proper descriptions now?" "And are localized": text moved to localization dlg_ingame/mod/component.inc, was the plain text Auto smoke
 							{call "smoke_launcher"}
 						}
 					}

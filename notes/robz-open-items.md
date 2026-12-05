@@ -8034,6 +8034,22 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   each), 2v2_spaetburgunder (grass 861017) repainted by the same rule, checks, undo copies and
                   read-back. Tree line: palms on gazala sand, fir/pine_small/fir_small on the grass. Same side
                   effects and game checks as above. Records: E:/arsenal-tmp/wave23/repaint.records.md section 10.
+            N-226 RESULT 02:03 2026-12-05 action texts (job actiontexts), owner: "Are all the actions have proper
+                  descriptions now?" then "And are localized". DONE [T]: bar hint = actionbar/<button key>
+                  (+ /req /action /usage), key = the {button} value, else the file name (eAction.cpp:346-351,
+                  eGC_PanelCommand.cpp:186-223) [V code]. Every visible button has a localized name; none
+                  hardcoded. The "missing" ones of the first check were file names, not keys (barbwire = trench_long,
+                  hedgehog = trench_deep, *_actual = barbwire / hedgehog, commander_hatch = hatch). Written in
+                  mod actionbar.inc: scrape (Shovel Scrape, own text), trench_low, smoke_launcher, tree_line, both
+                  hedgehogs, auto smoke soldier and vehicle, browse_useitem usage; mod names re-cased; base copy of
+                  browse_useitem taken out (was defined twice). Auto smoke messages moved to component/robz_* keys
+                  (damage_report reads a key, ui_damage_report.cpp:168). English only: a non-English game shows
+                  English (one table, mod file replaces the base #dlg_ingame.lng).
+                  OPEN: (1) OWNER: delete the dead trench_deep entry of right_useitem.set (blank Button slot on the
+                  fortification page)? my pick yes. (2) OWNER: English only, translations as a language patch mod?
+                  my pick yes. (3) OWNER: launcher messages (95 texts, robz_smoke_launchers.inc) to keys after the
+                  launcher job? my pick yes. (4) game: hover every button, auto smoke messages, game.log clean.
+                  Records: E:/arsenal-tmp/wave23/actiontexts.records.md.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

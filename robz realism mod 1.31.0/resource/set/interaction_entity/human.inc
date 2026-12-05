@@ -60,17 +60,17 @@
 	{on "robz_auto_smoke_arm"
 		{if dead {con "ROBZ-ALERT robz_auto_smoke_arm_dead: the auto smoke order readied a grenade on a dead man, in human.inc robz_auto_smoke_arm"}}	; ALERT robz_auto_smoke_arm_dead (notes/robz-script-alerts.md)
 		{if tagged "robz_auto_smoke_3"	; full: no place for a fourth, it goes off at his feet now rather than being lost
-			{damage_report "body" "<c(FFD040)>Auto smoke: 3 ready already, this one used now<c(FFFFFF)>"}
+			{damage_report "body" "component/robz_auto_smoke_full"}	; 2026-12-05 owner: "Are all the actions have proper descriptions now?" "And are localized": text moved to localization dlg_ingame/mod/component.inc, was the plain text Auto smoke: 3 ready already, this one used now
 			{call "throw_smoke_on_self"}
 			else tagged "robz_auto_smoke_2"
 			{tags add "robz_auto_smoke_3"}
-			{damage_report "body" "<c(FFD040)>Auto smoke ON: 3 grenades ready<c(FFFFFF)>"}
+			{damage_report "body" "component/robz_auto_smoke_on_3"}	; 2026-12-05 owner: "Are all the actions have proper descriptions now?" "And are localized": text moved to localization dlg_ingame/mod/component.inc, was the plain text Auto smoke ON: 3 grenades ready
 			else tagged "robz_auto_smoke"
 			{tags add "robz_auto_smoke_2"}
-			{damage_report "body" "<c(FFD040)>Auto smoke ON: 2 grenades ready<c(FFFFFF)>"}
+			{damage_report "body" "component/robz_auto_smoke_on_2"}	; 2026-12-05 owner: "Are all the actions have proper descriptions now?" "And are localized": text moved to localization dlg_ingame/mod/component.inc, was the plain text Auto smoke ON: 2 grenades ready
 			else
 			{tags add "robz_auto_smoke"}
-			{damage_report "body" "<c(FFD040)>Auto smoke ON: 1 grenade ready<c(FFFFFF)>"}
+			{damage_report "body" "component/robz_auto_smoke_on_1"}	; 2026-12-05 owner: "Are all the actions have proper descriptions now?" "And are localized": text moved to localization dlg_ingame/mod/component.inc, was the plain text Auto smoke ON: 1 grenade ready
 		}
 		{if tagged "robz_auto_smoke_3" {if not tagged "robz_auto_smoke_2" {con "ROBZ-ALERT robz_auto_smoke_ladder_gap: robz_auto_smoke_3 is set without robz_auto_smoke_2, in human.inc robz_auto_smoke_arm"}}}	; ALERT robz_auto_smoke_ladder_gap (notes/robz-script-alerts.md)
 	}

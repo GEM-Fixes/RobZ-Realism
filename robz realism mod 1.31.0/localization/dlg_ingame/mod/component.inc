@@ -20,3 +20,15 @@
 {"hatch_mode_down" "Commander mode down"}
 {"hatch_mode_up" "Commander mode up"}
 {"hatch_mode_active" "Commander mode active"}
+; 2026-12-05 owner: "Are all the actions have proper descriptions now?" "And are localized": auto smoke messages moved here from the scripts (damage_report reads
+;   its text as a localization key, ui_damage_report.cpp:168). Texts unchanged.
+;   human.inc robz_auto_smoke_arm (soldier auto smoke button)
+{"robz_auto_smoke_full" "<c(FFD040)>Auto smoke: 3 ready already, this one used now<c(FFFFFF)>"}
+{"robz_auto_smoke_on_3" "<c(FFD040)>Auto smoke ON: 3 grenades ready<c(FFFFFF)>"}
+{"robz_auto_smoke_on_2" "<c(FFD040)>Auto smoke ON: 2 grenades ready<c(FFFFFF)>"}
+{"robz_auto_smoke_on_1" "<c(FFD040)>Auto smoke ON: 1 grenade ready<c(FFFFFF)>"}
+;   vehicle.inc define robz_asv and robz_asv.inc (vehicle auto smoke button and launch)
+{"robz_asv_on" "<c(FFD040)>Auto smoke ON<c(FFFFFF)>"}
+{"robz_asv_off" "<c(FFD040)>Auto smoke OFF<c(FFFFFF)>"}
+{"robz_asv_fired" "<c(FFD040)>Auto smoke<c(FFFFFF)>"}
+{"robz_asv_no_launcher" "<c(FFD040)>No smoke launchers: no auto smoke<c(FFFFFF)>"}
