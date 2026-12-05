@@ -15,6 +15,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 
 ## Topics (newest first)
 
+0zzzu. Slow cook-off of burning vehicles; propellant drives the ammunition fire chance (2026-12-04)
 0zzzt. Vehicle load gate: each vehicle explodes and blasts by its own base load (2026-12-04)
 0zzzs. Ammunition load: AP and HEAT on the HE scale (2026-12-04)
 0zzzr. Half-tracks: front tyre parts, wheel blocks, real masses, M3 speed, real gun loads (2026-12-04)
@@ -107,6 +108,91 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
 
+## 0zzzu. Slow cook-off of burning vehicles; propellant drives the ammunition fire chance
+
+Owner 2026-12-04: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general."; then "Handle propellants as well"; then (Build 2) "Yes, tanks too".
+Standing rules kept: guns and mortars neither burn nor explode; ammunition trucks and crates always explode; fuel
+tanks start no fire; no stowage factor; turret thrown only on an ammunition detonation; shell blasts unchanged; no
+engine change; tags only. Nothing in this topic has run in the game [T]. Every number is an estimate [E] unless a
+source is named; sources: E:/arsenal-tmp/wave23/cookoff/sources.md (R = munitions in fire, P = propellant).
+
+### Who gets it
+
+- Build 1: every vehicle that burns out (robz_nx_burnout): half-tracks, trucks, cars, small-gun vehicles, and tanks
+  whose load is under their gate. Starts at the burn-out with the box intact; a compartment fire by propellant band
+  (radius 3 to 6, 10 to 40 s); single events; one roll for a late mass event.
+- Build 2: tanks above their gate. The fast cook-off of today runs unchanged (its explosion rate stays); before its
+  clear_inventory the shares and the propellant band are kept as tags; at its 250 s smoke step the same single
+  events run from that snapshot. No start fire, no mass event; nothing if the tank exploded.
+- Out: guns and mortars (cannon.inc refuses, alert), tag-pass defs (ammunition trucks, crates: they explode),
+  boats and trains.
+
+### What burns, what pops (time scale 1:10: 1 real minute = 6 s; no new event after 360 s, end at 420 s)
+
+| kind | load                        | max | first s  | next s  | one event                                        |
+|------|-----------------------------|-----|----------|---------|--------------------------------------------------|
+| p    | propellant (by band a..e)   | 2-8 | 15 +-10  | 10 +-8  | flash, fire radius 3 for 8 s                     |
+| y    | small arms (robz_cksa)      | 6   | 50 +-40  | 20 +-15 | sparkles and sound, no damage                    |
+| c    | 20-30 mm rounds             | 4   | 40 +-30  | 15 +-10 | 0.5 own HE blast, else sparkles                  |
+| g    | frag grenades               | 6   | 60 +-30  | 20 +-15 | 0.7 own blast, else flash                        |
+| t    | AT grenades                 | 6   | 60 +-30  | 20 +-15 | 0.5 own blast, else flash and fire radius 1      |
+| r    | launcher rounds (kit)       | 4   | 36 +-24  | 15 +-10 | 0.5 motor flare, else 0.6 warhead blast, else burn |
+| b    | mortar bombs (kit)          | 6   | 90 +-30  | 25 +-15 | flash, then 0.25 own blast                       |
+| s    | gun-load HE / HEAT / APHE   | 8   | 120 +-60 | 25 +-15 | 0.3 own HE blast, else flash and fire radius 2   |
+| a    | AP mines                    | 4   | 105 +-75 | 30 +-20 | 0.5 own blast, else flash and fire radius 1      |
+| m    | AT mines                    | 6   | 105 +-75 | 30 +-20 | fierce burn, fire radius 2 for 20 s, no blast    |
+| d    | demolition charges          | 3   | 165 +-105| 40 +-20 | fierce burn, fire radius 2 for 20 s, no blast    |
+
+- Counts scale with the share left at the start (bands 100 / 75 / 50 / 25 / 10 per cent: 8 -> 8 6 4 2 1).
+  Own blast = the item's own blastwave layers, copied unchanged. A box emptied by hand during the fire cuts the
+  later events (alert robz_ck_box_looted).
+- Sources, short: munitions in a fire burn or pop for minutes before any mass event (R1, R2, R33, R32); grenades
+  and small-arms cartridges pop singly (R18, R31, R19, R20); AT mines and TNT charges mostly burn (R12, R13, R14,
+  R16, R22), but can go late and all at once (Selma 1942, R23); rocket motors flare (R34, R35, R36); propellant
+  burns fiercely without detonating (P12, P29, P34, P7).
+
+### What can go at once, and how often (Build 1 only)
+
+| class (own box, tag robz_ckq_)                        | chance over the whole fire | when          | defs |
+|-------------------------------------------------------|----------------------------|---------------|------|
+| big: AT mines + charges over 20 kg (engineer trucks)  | 0.25                       | 240 +-60 s    | 6    |
+| mid: AT mines + charges over 2 kg (carriers, flame)   | 0.10                       | 200 +-60 s    | 7    |
+| small: grenades, rockets, bombs, AP mines over 2 kg   | 0.05                       | 150 +-60 s    | 25   |
+
+- Owner decision (2026-12-04), one block in robz_cookoff.inc (MASS EVENT CHANCES); 2 kg or less: never.
+- Size: box kg x share band x 0.5 left x 0.65 detonating, on the 0zzzt steps (engineer truck at full: about 39 kg,
+  step 4 = 20 kg; a grenade half-track: about 6 kg, step 2). The wreck stays; no turret toss.
+
+### Propellant
+
+- Propellant kg per def: shells 0.016 x (cal cm)^3 x 0.35 per round [E]; rocket motors 0.17 and mortar charges 0.03
+  of the round mass [E]. Read live: min_mass (def mass + kit + rounds aboard) against generated edges per def [T].
+- Fill band = propellant / class reference: armoured car 40, light 60, medium 190, heavy 275, no class 60 kg [E]
+  (about a full load of a typical gun of the class); bands over 0 / 0.15 / 0.5 / 1.0 / 1.5 as before. Was: the
+  explosive count against 250 / 300 / 360.
+- No propellant aboard: no ammunition fire (45 defs: grenade half-tracks, MG tanks, flame tanks); their load cooks
+  off in the slow mode instead. Defs without tags keep the old explosive count bands (robz_prop_fallback).
+- Fill band at full load, well-known tanks (ammunition fire chance per hit on a loaded zone, old -> new):
+  pz4h d -> d (0.425), m4a1 d -> d (0.425), pz5g c -> c (0.34), pz6e e -> d (0.425), is2 d -> c (0.425 -> 0.34),
+  kv1 e -> d (0.425), m5a1 d -> c (0.425 -> 0.34), m3stuart_early c -> b (0.34 -> 0.2125), pz3j c -> b.
+  t34_3 e -> c (0.425 -> 0.34). All 356 tank and armoured car defs: 143 same band, 100 lower, 68 higher, 45
+  to no band (no propellant).
+- The fb_e instant detonation (0.3) now needs the explosion gate open (nx_ok); explosion gate and blast steps stay
+  on the explosive count.
+
+### Files and alerts
+
+- robz_cookoff.inc (hand-written), robz_cookoff_gen.inc (generated by build/loadgate/loadgate_gen.js), entity.set,
+  vehicle.inc (robz_nx_burnout calls robz_ck_start; handlers), cannon.inc (refusals), general_scripts_defines.inc
+  (snapshot and tail calls), safety_fire.inc and safety_open_inside.inc (propellant band). Def tags robz_ckv
+  robz_pm_ robz_prk_ robz_cksa robz_cktail robz_ck<kind>_<n> robz_cki_ robz_ckk_ robz_ckq_ on 411 defs.
+- Alerts: robz_ck_double_start, robz_ck_box_tags_missing, robz_ck_item_row_missing, robz_ck_on_gate_ok,
+  robz_ck_gun_called, robz_ck_box_looted, robz_ck_mass_step_none, robz_ck_event_after_end, robz_ck_share_band_none,
+  robz_ck_tail_no_snap, robz_ck_tail_refused, robz_prop_tag_missing, robz_prop_mass_row_missing,
+  robz_prop_mass_under_empty, robz_prop_load_over_base.
+- Estimates to check: the 1:10 scale, the per-kind chances and delays, the 0.5 left share at the mass event, the
+  class references, the rocket and mortar propellant shares; min_mass reading def mass + inventory [T].
+
 ## 0zzzt. Vehicle load gate: each vehicle explodes and blasts by its own base load
 
 Owner 2026-12-04: "set blast loads thresholds and sizes based on individual vehicles and their base loads".
@@ -171,8 +257,10 @@ load: s1 56, s2 53, s3 96, s4 92, s5 29, s6 11, s7 5.
   _explosion), tank.inc (class blasts skipped for tagged defs).
 - Alerts: robz_nx_base_tag_missing, robz_nx_step_missing, robz_nx_ratio_tag_missing, robz_nx_blast_step_none,
   robz_nx_load_over_base (notes/robz-script-alerts.md).
-- Open: box mines and charges of gunless vehicles left out (--box-explosives=count: 451 tagged, 71 changed); the
-  0.65 share, 2 kg floor and blast height are estimates [E]; the test range entity.set copy is stale.
+- Open: the 0.65 share, 2 kg floor and blast height are estimates [E]. 2026-12-04 (cookoff build 1): box mines,
+  charges and launcher rounds never open the gate (option removed); they feed the slow cook-off (0zzzu). The test
+  range entity.set copy has the include lines. Was: box mines and charges of gunless vehicles left out
+  (--box-explosives=count: 451 tagged, 71 changed); launcher rounds and box mines counted on vehicles with a gun.
 
 ## 0zzzs. Ammunition load: AP and HEAT on the HE scale
 

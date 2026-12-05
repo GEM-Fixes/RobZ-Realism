@@ -639,6 +639,9 @@
 			{link_sound "burnup_ammo" "detonation/burnup_ammo"}
 			{link_sound "fire" "fire/fire"}
 			{set "ammo_cooked" 1}
+			; 2026-12-04 owner: "Yes, tanks too" (job cookoff Build 2, slow cook-off: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general."):
+			;   the shares and the propellant band are kept before the box is cleared (robz_cookoff.inc robz_ck_snap). Was: none.
+			{call "robz_ck_snap"}
 			{clear_inventory}
 			{kill_crew}
 			{damage_report "ammo" "<c(FF8C00)>Ammunition on fire<c(FFFFFF)>"}
@@ -689,6 +692,8 @@
 				{delay 250
 	  				{view stop "smoke4_9"} ;stop after smoke FX, hatch
 					{view start"smoke4_13"} ; start slight smoke FX, hatch
+					; 2026-12-04 owner: "Yes, tanks too" (job cookoff Build 2, slow cook-off: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general."): the slow tail starts (robz_cookoff.inc robz_ck_tail). Was: none.
+					{call "robz_ck_tail"}
 				}
 			else ;-----------------------------------------------------------------------
 				{if rand 0.33 {view start "smoke_cook_med_1a"}
@@ -731,6 +736,8 @@
 					{delay 250
 	  					{view stop "smoke4_9"} ;stop after smoke FX, hatch
 						{view start"smoke4_13"} ; start slight smoke FX, hatch
+						; 2026-12-04 owner: "Yes, tanks too" (job cookoff Build 2, slow cook-off: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general."): the slow tail starts (robz_cookoff.inc robz_ck_tail). Was: none.
+						{call "robz_ck_tail"}
 					}
 				}
 			}
@@ -781,6 +788,8 @@
 		{delay 250
 	  		{view stop "smoke4_9"} ;stop after smoke FX, hatch
 			{view start"smoke4_13"} ; start slight smoke FX, hatch
+			; 2026-12-04 owner: "Yes, tanks too" (job cookoff Build 2, slow cook-off: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general."): the slow tail starts (robz_cookoff.inc robz_ck_tail). Was: none.
+			{call "robz_ck_tail"}
 		}
 	    }
 	else ;-----------------------------------------------------------
@@ -803,6 +812,8 @@
 		{delay 250
 	  		{view stop "smoke4_9"} ;stop after smoke FX, hatch
 			{view start"smoke4_13"} ; start slight smoke FX, hatch
+			; 2026-12-04 owner: "Yes, tanks too" (job cookoff Build 2, slow cook-off: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general."): the slow tail starts (robz_cookoff.inc robz_ck_tail). Was: none.
+			{call "robz_ck_tail"}
 		}
 	}
 	}
@@ -848,6 +859,8 @@
 				{kill_crew}
 				{able select 0}
 				{able repaired 0}
+				; 2026-12-04 owner: "Yes, tanks too" (job cookoff Build 2, slow cook-off: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general."): snapshot before the clear (robz_ck_snap). Was: none.
+				{call "robz_ck_snap"}
 				{clear_inventory}
 				{call "notify_break"}
 				{tags add "destroyed"}
@@ -857,6 +870,9 @@
 					{view stop "smoke_cook_med_1a"} ;stop medium flame FX, hatch
 					{view start "smoke4_15"} ;start smoke FX, turret ring
 				}
+				; 2026-12-04 owner: "Yes, tanks too" (job cookoff Build 2, slow cook-off: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general."):
+				;   the slow tail at 250 s, as the smoke steps of cookoff_hatch (robz_cookoff.inc robz_ck_tail). Was: none.
+				{delay 250 {call "robz_ck_tail"}}
 			else rand 0.5
 				{call "cookoff_hatch"}
 				{call "engine stop view"}

@@ -7259,6 +7259,27 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   1.30.10 system, sources, design incl. a propellant figure per round driving
                   fire chance, burn and cook-off events). Build follows. Until then those
                   vehicles burn out (generator default --box-explosives=skip).
+            N-178 RESULT 2026-12-04 job cookoff build 1 + Build 2 (slow cook-off and propellant), owner on
+                  Set 160: "they should have a slow cook off mode based on actual historical sources. Old
+                  robz system had something like this but in general."; then "Handle propellants as
+                  well"; then (Build 2) "Yes, tanks too". Built: robz_cookoff.inc (hand-written) and
+                  robz_cookoff_gen.inc (loadgate_gen.js), entity.set (+ test range copy), vehicle.inc,
+                  cannon.inc, general_scripts_defines.inc, safety_fire.inc, safety_open_inside.inc; 411
+                  defs tagged; 29 sub-mod copies regenerated; BALANCE 0zzzu. Burn-outs get single events
+                  by kind for up to 6 min (1:10) and one late mass roll (0.25 / 0.10 / 0.05 by box class);
+                  tanks above the gate keep the fast cook-off and get the same single events from the
+                  250 s smoke step (no mass). Fire chance bands now from propellant (min_mass rows).
+                  Unsure: min_mass = def mass + inventory (else alert robz_prop_mass_under_empty and the
+                  base band) [T]; kit taken by the crew lowers the read propellant a little; sub-mod
+                  copies carry more rounds than their tags (pb_over alert possible); rocket and mortar
+                  propellant shares [E]; 45 defs (grenade half-tracks, MG and flame tanks) lose their
+                  ammunition fire chance; engineer truck mass step 4 (20 kg), not the survey step 6;
+                  named delays: one timer per delay action (engine eInteractionEntity.cpp AddTimer) [I].
+                  Game tests: Sd.Kfz. 251/1 killed by HE (grenade pops 30-90 s, maybe a late blast);
+                  engineer truck burning (mine burns, 1 in 4 a step-4 blast); Pz IV H ammunition fire
+                  (fast cook-off as before, pops from about 250 s on); Pz IV H after 75 of 86 rounds
+                  fired (burn-out with propellant flashes); Sd.Kfz. 234/1 (20 mm pops only); take items
+                  from a burning half-track (robz_ck_box_looted once); game.log free of ROBZ-ALERT lines.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

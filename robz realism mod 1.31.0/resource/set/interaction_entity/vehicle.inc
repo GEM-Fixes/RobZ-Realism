@@ -1048,8 +1048,15 @@
 				{set "no_burn_volumes" 1}
 				{set_skeleton "_xx" sync}
 			}
+			; 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general."; then "Handle propellants as well" (job cookoff build 1):
+			;   the slow cook-off starts (robz_cookoff.inc robz_ck_start): rounds and charges left aboard pop and burn for up
+			;   to 7 minutes, a few loads may go at once late. Was: none (the wreck stayed quiet).
+			{call "robz_ck_start"}
 		}
 	}
+	; 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general."; then "Handle propellants as well" (job cookoff build 1), then "Yes, tanks too" (Build 2):
+	;   the handlers of the slow cook-off and the propellant band (robz_cookoff.inc robz_ck_handlers), expanded once here. Was: none.
+	("robz_ck_handlers")
 	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (job noexplode): flame vehicles and flamethrower fuel hits: fire only.
 	; robz_nx_flame: a hit that sets the flame fuel alight (tank.inc flamer_tank_chance, new/tank_sounds.inc wasp pierce).
 	;   The fuel burns: the fire of the flame blocks (fire radius 5 time 15 heating 10, their _explosion row without the

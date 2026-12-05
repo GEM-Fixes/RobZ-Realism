@@ -181,6 +181,7 @@ function charge(key) {
     c.count = r2(it.layers.reduce((s, l) => s + (l.E || 0), 0));
     c.dead = r2(it.layers.filter(l => !(l.r1 > 0)).reduce((s, l) => s + (l.E || 0), 0)); // layers with area 0 0 [I]
     c.tags = it.tags; c.parent = it.parent ? it.parent.slice(STUFF.length) : null; c.errs = it.errs.length;
+    c.mass = it.mass;   // 2026-12-04 job cookoff build 1: stuff {mass} (kg per item, engine eItemDesc::GetMass), for min_mass rows
   }
   c.type = typeOf(key, c.tags);
   const rk = realKg(key, c.type, c.tags); c.kg = rk.kg; c.kgSrc = rk.src; c.kgNote = rk.note;
@@ -200,7 +201,7 @@ function readDef(key) {
   try { root = sdlx.read(buf, { file: key, key, open: src.open, preInclude: [], onError: (f, l, c) => errs.push(c) }).root; } catch (e) { errs.push('READ'); }
   if (!root) return null;
   const top = root.items.find(i => i.k === 'BLOCK');
-  const d = { items: [], props: new Set(), tags: new Set(), fillings: [], errs: errs.length, ext: [] };
+  const d = { items: [], props: new Set(), tags: new Set(), fillings: [], errs: errs.length, ext: [], mass: null };
   const text = buf.toString('latin1').replace(/;[^\n]*/g, '');
   let m; const re = /\(include\s+"\/properties\/([^"]+)"/g; while ((m = re.exec(text))) d.ext.push(lc(m[1]));
   if (!top) return d;
@@ -208,6 +209,8 @@ function readDef(key) {
     const n = bname(b);
     if (n === 'props') for (const t of b.items.slice(1)) if (t.k === 'STRING') String(t.value).split(/\s+/).forEach(w => w && d.props.add(lc(w)));
     if (n === 'tag' || n === 'tags') for (const t of b.items.slice(1)) if (t.k === 'STRING') String(t.value).split(/\s+/).forEach(w => w && d.tags.add(lc(w)));
+    // 2026-12-04 job cookoff build 1: the def {mass} (engine m_mass [I], min_mass = m_mass + inventory mass); last one wins
+    if (n === 'mass') { const v = +tokVal(b.items[1]); if (isFinite(v) && v > 0) d.mass = v; }
   }
   walk(top, (b) => {
     const n = bname(b);
@@ -216,7 +219,13 @@ function readDef(key) {
         if (bname(x) !== 'item') return;
         const nm = tokVal(x.items[1]); if (typeof nm !== 'string') return;
         const ct = x.items.slice(2).find(t => t.k === 'INTEGER' || t.k === 'FLOAT');
-        d.items.push({ name: lc(nm), count: ct ? +ct.value : 1 });
+        // 2026-12-04 job cookoff build 1: the true item count and its filling ({item "can" filling "fuel" 60} is ONE can
+        //   holding 60 fuel), for the mass rows only; count keeps its old reading so the explosive figures do not move.
+        const rest = x.items.slice(2), fi = rest.findIndex(t => t.k === 'IDENT' && lc(t.text) === 'filling');
+        const pre = fi >= 0 ? rest.slice(0, fi) : rest, cnt = pre.find(t => t.k === 'INTEGER' || t.k === 'FLOAT');
+        const fnm = fi >= 0 ? tokVal(rest[fi + 1]) : null, fct = fi >= 0 ? rest.slice(fi + 2).find(t => t.k === 'INTEGER' || t.k === 'FLOAT') : null;
+        d.items.push({ name: lc(nm), count: ct ? +ct.value : 1, trueCount: cnt ? +cnt.value : 1,
+          fill: typeof fnm === 'string' ? lc(fnm) : null, fillCount: fct ? +fct.value : 0 });
       });
     }
     if (n === 'weapon') {
@@ -331,10 +340,16 @@ for (const k of defKeys) {
   const g = gateOf(cls, d.tags);
   const byType = {}, rows = [];
   let L = 0, kgTot = 0, kgUnknown = 0, rounds = 0;
+  // 2026-12-04 job cookoff build 1: every inventory line with its mass, small arms and kit included (min_mass rows)
+  const all = []; let unresolvedN = 0;
   for (const it of d.items) {
     const sk = stuffKey(it.name);
-    if (!sk) { unresolved.set(it.name, (unresolved.get(it.name) || 0) + 1); continue; }
+    if (!sk) { unresolved.set(it.name, (unresolved.get(it.name) || 0) + 1); unresolvedN += it.count; continue; }
     const c = charge(sk); c.carried++;
+    let fm = 0;
+    if (it.fill) { const fk = stuffKey(it.fill), fc = fk && charge(fk); if (fc && fc.mass > 0) fm = fc.mass * it.fillCount; }
+    all.push({ item: it.name, key: sk, n: it.trueCount, type: c.type, mass: c.mass, fillMass: fm, prop: c.prop, per: c.count, kg: c.kg,
+      fill: it.fill, fillCount: it.fillCount });
     if (!(c.count > 0) && c.type === 'small_arms') continue;
     const e = c.count * it.count; L += e;
     if (c.count > 0 || c.type !== 'other') {
@@ -364,6 +379,7 @@ for (const k of defKeys) {
     real_kg: r2(kgTot), kg_unknown_rounds: kgUnknown, count_per_kg: ratio ? r2(ratio) : null,
     c_threshold_kg: r2(thrKg), c_threshold_count: thrCount, c_explodes: kgTot > thrKg, c_full_step: step,
     c_full_blast: kgTot > FLOOR_KG ? blastStep(kgTot * 0.65) : 'none', fillings: d.fillings, errs: d.errs,
+    mass: d.mass, all, unresolved_n: unresolvedN,   // 2026-12-04 job cookoff build 1
   });
 }
 

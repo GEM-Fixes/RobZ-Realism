@@ -36,9 +36,24 @@
 //                                                  <dir>/<path under E:\RobZ Realism>
 //   node loadgate_gen.js --check                   recomputes from the files and compares with the tags in the
 //                                                  defs, the include and the table; exit 1 on any difference
-//   --box-explosives=skip|count   skip (default): mines, demolition charges and launcher rounds in the own box
-//                                 count only on a vehicle with a gun; frag and AT grenades never. count: the box
-//                                 kit counts on every vehicle, AT grenades included (owner question open).
+//   (--box-explosives was removed 2026-12-04: owner decided box explosives never open the gate; see job cookoff)
+//
+// Slow cook-off and propellant (job cookoff build 1, 2026-12-04)
+//   Owner 2026-12-04 on mines, grenades and charges in a vehicle's own box: "they should have a slow cook off mode
+//   based on actual historical sources. Old robz system had something like this but in general."; then: "Handle
+//   propellants as well". Design: E:\arsenal-tmp\wave23\cookoff\survey.md section 3 (Build 1 + propellant).
+//   For every fielded def that is not a gun or mortar the same tag line also carries (gun class: none):
+//     robz_ckv            the def was tagged by this generator (cook-off and propellant)
+//     robz_pm_<id>        per-def key of the generated rows (propellant min_mass bands, explosive share bands)
+//     robz_prk_<kg>       base propellant kg (E12 bucket), robz_prk_0 = no gun rounds with propellant
+//     robz_cksa           small-arms rounds aboard
+//     robz_ck<k>_<n>      n events of kind k (c 20-25 mm, g frag grenades, t AT grenades, r launcher rounds,
+//                         b mortar bombs, s gun-load HE / HEAT / APHE rounds, a AP mines, m AT mines, d demolition)
+//     robz_cki_<k>_<item> the item file whose blastwave layers one event of kind k copies (or _burn: no blast)
+//     robz_ckk_<kg>       box explosive kg (E12 bucket) for the mass blast step
+//     robz_ckq_big|mid|small  mass event class (chance over the whole fire, robz_cookoff.inc robz_ck_mass_roll)
+//   and writes set/interaction_entity/robz_cookoff_gen.inc (item blast rows, share rows, mass step rows,
+//   propellant min_mass rows, base propellant band rows). Rules: section "cook-off rules" below.
 //   --mod <dir> --game <dir> --tools <dir>   passed to loadcalc.js (defaults: the main mod beside this folder,
 //                                 the AS2 install on F:, C:\dev\as64\src\tools).
 // Byte-safe: game files are read and written as latin1, the line end of each file is kept, cp1251 bytes untouched.
@@ -48,8 +63,12 @@ const fs = require('fs'), path = require('path');
 
 const argv = process.argv.slice(2);
 const MODE = argv.includes('--apply') ? 'apply' : argv.includes('--check') ? 'check' : 'plan';
-const BOX = ((argv.find(a => a.startsWith('--box-explosives=')) || '').split('=')[1]) || 'skip';
-if (!/^(skip|count)$/.test(BOX)) { console.error('FAIL: --box-explosives=skip|count'); process.exit(2); }
+// 2026-12-04 job cookoff build 1: the option --box-explosives=skip|count is gone. Owner decision: mines, grenades,
+//   charges and launcher rounds in a vehicle's own box never open the instant explosion gate (not in B, on any
+//   vehicle); they feed the slow cook-off (robz_cookoff.inc). Was: skip (default, box kit in B on a vehicle with a
+//   gun) or count (box kit in B everywhere).
+if (argv.some(a => a.startsWith('--box-explosives'))) { console.error('FAIL: --box-explosives was removed 2026-12-04: box explosives never open the gate, they feed the slow cook-off'); process.exit(2); }
+const BOX = 'cookoff';
 const bi = argv.indexOf('--backup');
 const BACKUP = bi >= 0 ? argv[bi + 1] : null;
 
@@ -123,6 +142,7 @@ const ROUND_TYPES = /^(he|aphe|ap_solid|apcr|heat|smoke|wp|canister|shrapnel|mor
 
 // ------------------------------------------------------------------ per def
 const rows = [];
+const VOF = new Map();
 for (const v of C.vehicles) {
   if (!v.fielded || !v.local) continue;
   const tags = new Set(v.tags);
@@ -134,7 +154,9 @@ for (const v of C.vehicles) {
   for (const { r, kind } of kinds) if (kind === 'gun') gunKg += (r.kg || 0) * r.n;
   const hasGun = [...gunKeys].some(GUNLIKE) || gunKg > 0;
   for (const { r, kind } of kinds) {
-    const inB = kind === 'gun' || ((kind === 'kit_mine' || kind === 'kit_launcher') && (hasGun || BOX === 'count')) || (kind === 'atgren' && BOX === 'count');
+    // 2026-12-04 job cookoff build 1 (owner: box explosives feed the slow cook-off): only the gun load is in B.
+    //   Was: kit_mine and kit_launcher in B on a vehicle with a gun (skip mode).
+    const inB = kind === 'gun';
     if (kind === 'unknown') unknown += r.n;
     if (!inB) continue;
     B += (r.kg || 0) * r.n; Bc += r.per * r.n;
@@ -143,6 +165,7 @@ for (const v of C.vehicles) {
   const full = v.explosive_amount, offset = r2(full - Bc);
   const o = { def: v.def, name: v.name, cls: v.cls, pass, hasGun, B: r2(B), Bc: r2(Bc), full, offset, rounds, unknown,
     before: v.result.startsWith('pass') ? 'explodes' : 'burns out', gateBefore: v.gate, tags: null };
+  VOF.set(o, { v, kinds });   // job cookoff build 1: the def behind each row
   if (pass) { o.now = 'explodes'; o.note = 'tag pass ' + pass + ', unchanged'; rows.push(o); continue; }
   const thrKg = Math.max(FLOOR_KG, SHARE * B);
   o.thrKg = r2(thrKg);
@@ -178,6 +201,240 @@ for (const o of rows) if (o.T) {
 }
 const Tused = [...bucket.values()].sort((a, b) => a.T - b.T);
 const Rused = [...new Set(rows.filter(o => o.R).map(o => o.R))].sort((a, b) => a - b);
+
+// ================================================================== slow cook-off and propellant (job cookoff build 1)
+// Owner 2026-12-04: "they should have a slow cook off mode based on actual historical sources. Old robz system had
+// something like this but in general."; then: "Handle propellants as well". Design: survey.md section 3 of
+// E:\arsenal-tmp\wave23\cookoff (Build 1 + propellant). Every value below is an estimate [E] unless a source id
+// (survey sources.md: R = munitions in fire, P = propellant) is given.
+const CK_OWNER = 'they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general.';
+const CK_OWNER2 = 'Handle propellants as well';
+const CK_OWNER3 = 'Yes, tanks too';   // 2026-12-04, Build 2: tanks above the gate get the slow tail after the fast cook-off
+const CK_INC_REL = 'resource/set/interaction_entity/robz_cookoff_gen.inc';
+// ---- cook-off rules (seed)
+const CK_CAP = { c: 4, g: 6, t: 6, r: 4, b: 6, s: 8, a: 4, m: 6, d: 3 };   // events per kind at most (survey 3.5)
+const CK_BUCKETS = [1, 2, 3, 4, 6, 8];       // event counts a tag can carry (robz_cookoff.inc robz_ck_init rows)
+const CK_LEFT = 0.5;                         // share of the box still aboard at the late mass event [E]
+const CK_BIG_KG = 20, CK_FLOOR_KG = 2;       // owner decision: AT mine + demolition kg over 20 big, over 2 mid;
+                                             // grenade, rocket, bomb, AP mine kg over 2 small; else no mass event
+const PROP_REF = { light_tank: 60, medium_tank: 190, heavy_tank: 275, super_heavy: 275, armored_car: 40 }; // kg [E] survey 3.9
+const PROP_REF_NONE = 60;
+const PROP_ROCKET = 0.17, PROP_MORTAR = 0.03;   // propellant share of the round mass, rockets and mortar bombs [E]                    // no class (cars, trucks, tank_noclass)
+const PROP_EDGES = [0.15, 0.5, 1.0, 1.5];    // band edges pb_b..pb_e in x class reference (pb_a: over 0)
+const SHARE_EDGES = [[100, 0.875], [75, 0.625], [50, 0.375], [25, 0.175], [10, 0.05]];   // live share bands
+const CK_KINDS = ['c', 'g', 't', 'r', 'b', 's', 'a', 'm', 'd'];
+const CK_BLAST_KINDS = ['c', 'g', 't', 'r', 'b', 's', 'a'];   // m and d burn; their blast is only the mass event
+const CK_KIND_NAME = { c: '20-25 mm rounds', g: 'frag grenades', t: 'AT grenades', r: 'launcher rounds', b: 'mortar bombs',
+  s: 'gun-load HE, HEAT, APHE', a: 'AP mines', m: 'AT mines', d: 'demolition charges' };
+const KIT_KINDS = ['g', 't', 'r', 'b', 'a', 'm', 'd'];   // the own box (box kg, kit share)
+const fmt2 = x => (Math.round(x * 100) / 100).toFixed(2).replace(/\.?0+$/, '');
+const bucketDown = n => CK_BUCKETS.filter(b => b <= n).pop() || 0;
+const e12 = x => nearest(x, T_BUCKETS);
+const kgOfRow = a => { const k0 = a.key.slice(STUFF.length).toLowerCase(); return B1KG.has(k0) ? B1KG.get(k0) : ESTIMATED.has(k0) ? ESTIMATED.get(k0).kg : a.kg; };
+const sane = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+
+// cook-off kind of one inventory row (null = not an event kind)
+function ckKind(a, gunKeys, isGun) {
+  const lk = a.key.slice(STUFF.length).toLowerCase();
+  if (a.type === 'small_arms') return null;
+  if (/\.weapon$/.test(lk) && !/faust/.test(lk)) return null;            // reusable launchers: not a round
+  if (/^grenade\//.test(lk)) { if (/smoke/.test(lk) || a.type === 'smoke') return null; return (/grenade_at/.test(lk) || (a.kg || 0) >= 0.5) ? 't' : 'g'; }
+  if (/^explosive\//.test(lk) || a.type === 'mine_charge') { if (/antitank/.test(lk)) return 'm'; if (/antipersonnel|s_mine/.test(lk)) return 'a'; return 'd'; }
+  const cal = C.calOf(lk);
+  if (/^shell\//.test(lk) && cal && cal < MIN_CAL) return /^(smoke|wp)$/.test(a.type) ? null : 'c';
+  if (a.type === 'mortar' && !gunKeys.has(a.key)) return 'b';                 // bombs for a crew mortar: own box
+  const k = kindOf(a, gunKeys, isGun);
+  if (k === 'kit_launcher') return 'r';
+  if (k === 'gun') return /^(he|heat|mortar|rocket|shrapnel)$/.test(a.type) || (a.type === 'aphe' && (a.kg || 0) > 0) ? 's' : null;
+  if (a.type === 'mortar') return 'b';
+  if (a.type === 'rocket' || a.type === 'heat') return 'r';
+  return null;
+}
+// live blastwave layers of an item (energy over 0 and an area), as the engine counts them
+function liveLayers(key) { const c = C.charges.get(key) || C.charge(key); return (c && c.layers || []).filter(l => l[0] > 0 && l[2] > 0); }
+
+const ITEMS = new Map();     // kind -> Map(tag -> {key, layers})
+const itemTagOf = (k, key) => {
+  const base = key.slice(key.lastIndexOf('/') + 1).replace(/\.(ammo|grenade|mine|weapon)$/i, '');
+  const m = ITEMS.get(k) || new Map(); ITEMS.set(k, m);
+  let t = 'robz_cki_' + k + '_' + sane(base), i = 2;
+  while (m.has(t) && m.get(t).key !== key) t = 'robz_cki_' + k + '_' + sane(base) + '_' + (i++);
+  if (!m.has(t)) m.set(t, { key, layers: liveLayers(key) });
+  return t;
+};
+
+// per-def ids (robz_pm_<id>): the def name; on a clash the path under -vehicle/
+const baseCount = new Map();
+for (const o of rows) { const b = sane(o.name); baseCount.set(b, (baseCount.get(b) || 0) + 1); }
+const idOf = o => baseCount.get(sane(o.name)) > 1 ? sane(o.def.replace(/\.def$/i, '')) : sane(o.name);
+
+for (const o of rows) {
+  const { v } = VOF.get(o);
+  if (v.cls === 'gun') { o.ckClass = 'gun: none'; continue; }      // guns and mortars: quiet wreck, out of the mode
+  const gunKeys = new Set(v.fillings.map(f => C.stuffKey(f)).filter(Boolean));
+  const ck = { n: {}, kg: {}, items: {}, sa: false, P: 0, ammoMass: 0, kitMass: 0, minShell: Infinity };
+  for (const a0 of v.all) {
+    const a = Object.assign({}, a0, { kg: kgOfRow(a0) });
+    const m = ((a.mass || 0) + (a.fillMass || 0)) * a.n;          // engine eItemDesc::GetMass: (mass + filling) x count
+    // rocket motors and mortar bomb charges are propellant too (loadcalc counts shells only): share of the round
+    // mass [E] (M-13 rocket 42.5 kg with 7.1 kg motor; 81 mm bomb 3.3 kg with about 0.1 kg of charges)
+    if (!(a.prop > 0) && a.mass > 0 && !/^(grenade|explosive)\//i.test(a.key.slice(STUFF.length)))
+      a.prop = a.type === 'rocket' ? r2(PROP_ROCKET * a.mass) : a.type === 'mortar' ? r2(PROP_MORTAR * a.mass) : 0;
+    if (a.prop > 0 && a.n > 0) { ck.P += a.prop * a.n; ck.ammoMass += m; ck.minShell = Math.min(ck.minShell, a.mass || 0); }
+    else ck.kitMass += m;
+    if (a.type === 'small_arms' && a.n > 0 && (/\/ammo\//.test(a.key) || (a.fill && a.fillCount > 0))) ck.sa = true;
+    if (o.pass) continue;                                          // tag pass: always explodes, never burns out
+    const k = ckKind(a, gunKeys, false);
+    if (!k || !(a.n > 0)) continue;
+    ck.n[k] = (ck.n[k] || 0) + a.n; ck.kg[k] = (ck.kg[k] || 0) + (a.kg || 0) * a.n;
+    (ck.items[k] = ck.items[k] || []).push(a);
+  }
+  if (o.pass) ck.sa = false;
+  ck.P = r2(ck.P); ck.ammoMass = r2(ck.ammoMass); ck.kitMass = r2(ck.kitMass);
+  if (!isFinite(ck.minShell)) ck.minShell = 0;
+  o.id = idOf(o); o.ck = ck; o.mass = v.mass; o.unresolvedN = v.unresolved_n || 0;
+  const t = ['robz_ckv', 'robz_pm_' + o.id, ck.P > 0 ? 'robz_prk_' + e12(ck.P) : 'robz_prk_0'];
+  if (ck.sa) t.push('robz_cksa');
+  // Build 2 (owner 2026-12-04: "Yes, tanks too"): a def whose gate can open (robz_nxt_<count>) gets the slow tail after
+  // the fast cook-off; robz_cktail marks it (robz_cookoff.inc robz_ck_tail refuses others with an alert)
+  if (o.tags && /^robz_nxt_[0-9]/.test(o.tags[0])) t.push('robz_cktail');
+  ck.ev = {};
+  for (const k of CK_KINDS) if (ck.n[k] > 0) {
+    ck.ev[k] = bucketDown(Math.min(ck.n[k], CK_CAP[k]));
+    t.push('robz_ck' + k + '_' + ck.ev[k]);
+    if (CK_BLAST_KINDS.includes(k)) {
+      // the most carried item of the kind that has a live blast; none: _burn (the event burns, no blast)
+      const by = new Map(); for (const a of ck.items[k]) by.set(a.key, (by.get(a.key) || 0) + a.n);
+      const best = [...by].filter(([key]) => liveLayers(key).length).sort((x, y) => y[1] - x[1] || (x[0] < y[0] ? -1 : 1))[0];
+      t.push(best ? itemTagOf(k, best[0]) : 'robz_cki_' + k + '_burn');
+    }
+  }
+  const atdemo = (ck.kg.m || 0) + (ck.kg.d || 0), small = (ck.kg.g || 0) + (ck.kg.t || 0) + (ck.kg.r || 0) + (ck.kg.b || 0) + (ck.kg.a || 0);
+  ck.boxKg = r2(atdemo + small); ck.atdemo = r2(atdemo); ck.small = r2(small);
+  ck.mass = atdemo > CK_BIG_KG ? 'big' : atdemo > CK_FLOOR_KG ? 'mid' : small > CK_FLOOR_KG ? 'small' : null;
+  if (ck.mass) { ck.K = e12(ck.boxKg); t.push('robz_ckk_' + ck.K, 'robz_ckq_' + ck.mass); }
+  // explosive share rows: gun-load defs (Bc over 0) read their shells, the box counts as full; others read the box
+  ck.share = o.Bc > 0 ? { fam: 'gun', base: o.Bc, off: o.offset } : o.full > 0 ? { fam: 'kit', base: o.full, off: 0 } : null;
+  o.ckTags = t;
+  o.ckClass = o.pass ? 'pass (prop only)' : ck.mass || (Object.keys(ck.ev).length || ck.sa || ck.P > 0 ? 'no mass' : 'nothing');
+  const kinds = Object.keys(ck.ev).map(k => k + ck.ev[k]).join(' ');
+  o.ckWhat = o.pass ? `propellant ${ck.P} kg only (tag pass)`
+    : `propellant ${ck.P} kg, events ${kinds || 'none'}${ck.sa ? ' + small arms' : ''}, box ${ck.boxKg} kg, mass ${ck.mass || 'none'}${t.includes('robz_cktail') ? `, slow tail after the fast cook-off ("${CK_OWNER3}")` : ''}`;
+}
+
+// propellant rows of one def: min_mass edges (engine: def mass + inventory mass, eIA_If.cpp min_mass) [T]
+function propRow(o) {
+  const ck = o.ck, ref = PROP_REF[o.cls] || PROP_REF_NONE, M = o.mass, kit = ck.kitMass, am = ck.ammoMass;
+  const eps = 0.5 * ck.minShell;
+  const X = PROP_EDGES.map(e => M + kit + Math.min(e * ref / ck.P, 3) * am);   // live propellant over e x ref
+  return { ref, X0: M + kit + eps, X, Xo: M + kit + 1.5 * am + eps, Xu: M * 0.99 };
+}
+const propBand = (P, ref) => { const f = P / ref; return f > 1.5 ? 'pb_e' : f > 1.0 ? 'pb_d' : f > 0.5 ? 'pb_c' : f > 0.15 ? 'pb_b' : f > 0 ? 'pb_a' : null; };
+const stepFor = kgLeft => Math.max(1, STEPS.filter(s => BLAST_SHARE * kgLeft > s).length);
+
+function ckIncludeText() {
+  const L = [], ckRows = rows.filter(o => o.ckTags).sort((a, b) => a.id < b.id ? -1 : 1);
+  L.push(`; robz_cookoff_gen.inc - GENERATED by build/loadgate/loadgate_gen.js (${DATE}); do not edit, rerun the generator.`);
+  L.push(`; ${DATE} owner: "${CK_OWNER}"`);
+  L.push(`;   then: "${CK_OWNER2}" (job cookoff build 1). Rows read by robz_cookoff.inc (hand-written) and through it by`);
+  L.push(';   tank/safeties/safety_fire.inc. Included by entity.set before robz_cookoff.inc and vehicle.inc, defines only.');
+  L.push(`;   Build 2, owner ${DATE}: "${CK_OWNER3}": defs whose gate can open carry robz_cktail (slow tail after the fast cook-off).`);
+  L.push(';   Values [E] unless marked; nothing here has run in the game [T].');
+  L.push(';   robz_ck_blast_<k>     one event of kind k: the blastwave layers of the item named by the def tag');
+  L.push(';                         robz_cki_<k>_<item>, copied unchanged from the item file (energy, area); _burn: no blast');
+  L.push(';   robz_ck_share_gen     at the start: explosive share bands ck_kit100..ck_kit0 (own box) and ck_gun100..');
+  L.push(';                         ck_gun0 (gun load, defs with one) from explosive_amount against the base load');
+  L.push(';   robz_ck_live_gen      at each box event: ck_now100..ck_now0, the own box share now (items taken)');
+  L.push(`;   robz_ck_mass_step_gen the mass blast step: box kg (robz_ckk_) x share band x ${CK_LEFT} left at the late point,`);
+  L.push(`;                         x ${BLAST_SHARE} detonating, on the steps ${STEPS.join(' ')} kg of robz_loadgate.inc (least step 1)`);
+  L.push(';   robz_prop_band_gen    live propellant band pb_a..pb_e from min_mass (def mass + kit + rounds aboard); also');
+  L.push(';                         pb_over (over 1.5 x base), pb_none (no rounds left), pb_under (under the def mass: engine mass differs), pb_norow');
+  L.push(`;   robz_prop_base_band   base propellant band from robz_prk_<kg> and the class (${Object.entries(PROP_REF).map(([k, x]) => k + ' ' + x).join(', ')}, else ${PROP_REF_NONE} kg)`);
+  L.push(`;   Propellant bands: over 0 / ${PROP_EDGES.join(' / ')} x the class reference = pb_a / pb_b / pb_c / pb_d / pb_e.`);
+  L.push(';   Item rows, by kind: ' + CK_BLAST_KINDS.map(k => k + ' ' + (ITEMS.get(k) ? ITEMS.get(k).size : 0)).join(', ') + `; defs: ${ckRows.length}.`);
+  L.push('');
+  // item blast rows
+  for (const k of CK_BLAST_KINDS) {
+    L.push(`; robz_ck_blast_${k}: one ${CK_KIND_NAME[k]} event, blast of the item (file: layers energy r0-r1)`);
+    L.push(`(define "robz_ck_blast_${k}"`);
+    const m = [...(ITEMS.get(k) || new Map())].sort((x, y) => x[0] < y[0] ? -1 : 1);
+    L.push(`\t{if tagged "robz_cki_${k}_burn"\t{spawn "fire_cooking_explosion" "basis"}\t; no item with a live blast: the event burns`);
+    for (const [tag, it] of m) {
+      const w = it.layers.map(l => `{blastwave c4 ${fmt2(l[0])} r0 ${fmt2(l[1])} r1 ${fmt2(l[2])} offset 0 0 ${OFFSET_Z}}`).join('');
+      L.push(`\t\telse tagged "${tag}"\t${w}\t; ${it.key.slice(STUFF.length)}`);
+    }
+    L.push('\t\telse');
+    L.push(`\t\t{con "ROBZ-ALERT robz_ck_item_row_missing: a ${CK_KIND_NAME[k]} event found no robz_cki_${k}_ item row, no blast, rerun build/loadgate/loadgate_gen.js, in robz_cookoff_gen.inc robz_ck_blast_${k}"}`);
+    L.push('\t}');
+    L.push(')');
+  }
+  // share rows
+  const shareRow = (o, fam) => {
+    const s = o.ck.share;
+    if (!s) return `{tags add "ck_${fam === 'now' ? 'now' : 'kit'}100${fam === 'now' ? '' : ' ck_gun100'}"}`;
+    const cnt = e => fmt2(s.off + e * s.base);
+    const fam2 = fam === 'now' ? 'now' : s.fam;
+    if (fam === 'now' && s.fam === 'gun') return '{tags add "ck_now100"}';   // box of a gun-load def: not separable, taken as full
+    let x = '{if ' + SHARE_EDGES.map(([b, e], i) => `${i ? 'else ' : ''}explosive_amount ${cnt(e)} {tags add "ck_${fam2}${b}"}`).join(' ') + ` else {tags add "ck_${fam2}0"}}`;
+    if (fam !== 'now') x += s.fam === 'gun' ? ' {tags add "ck_kit100"}' : ' {tags add "ck_gun100"}';
+    return x;
+  };
+  for (const [name, fam, what] of [['robz_ck_share_gen', 'start', 'at the start'], ['robz_ck_live_gen', 'now', 'at a box event']]) {
+    L.push(`; ${name}: explosive share bands ${what}; per def: base count (the B rounds of a gun-load def, else the whole`);
+    L.push(';   count), bands over 87.5 / 62.5 / 37.5 / 17.5 / 5 per cent of it = 100 / 75 / 50 / 25 / 10, else 0.');
+    L.push(`(define "${name}"`);
+    ckRows.forEach((o, i) => L.push(`\t${i ? '\telse ' : '{if '}tagged "robz_pm_${o.id}"\t${shareRow(o, fam)}`));
+    L.push('\t\telse tagged "robz_ckv"');
+    L.push(`\t\t{con "ROBZ-ALERT robz_ck_share_band_none: a tagged def found no share row, full share used, rerun build/loadgate/loadgate_gen.js, in robz_cookoff_gen.inc ${name}"}`);
+    L.push(`\t\t{tags add "${fam === 'now' ? 'ck_now100' : 'ck_kit100 ck_gun100'}"}`);
+    L.push('\t\telse');
+    L.push(`\t\t{tags add "${fam === 'now' ? 'ck_now100' : 'ck_kit100 ck_gun100'}"}`);
+    L.push('\t}');
+    L.push(')');
+  }
+  // mass step rows
+  const Kused = [...new Set(ckRows.filter(o => o.ck.K).map(o => o.ck.K))].sort((a, b) => a - b);
+  L.push(`; robz_ck_mass_step_gen: blast step of the mass event per box kg bucket and own-box share band (kg left = bucket x`);
+  L.push(`;   band x ${CK_LEFT}, detonating ${BLAST_SHARE}; steps ${STEPS.join(' ')} kg; least step 1).`);
+  L.push('(define "robz_ck_mass_step_gen"');
+  Kused.forEach((K, i) => {
+    const s = SHARE_EDGES.map(([b], j) => `${j ? 'else ' : ''}tagged "ck_kit${b}" {tags add "nx_step${stepFor(K * b / 100 * CK_LEFT)}"}`).join(' ');
+    L.push(`\t${i ? '\telse ' : '{if '}tagged "robz_ckk_${K}"\t{if ${s} else {tags add "nx_step1"}}`);
+  });
+  L.push('\t\telse');
+  L.push('\t\t{con "ROBZ-ALERT robz_ck_mass_step_none: the mass event found no box kg row, smallest step used, rerun build/loadgate/loadgate_gen.js, in robz_cookoff_gen.inc robz_ck_mass_step_gen"}');
+  L.push('\t\t{tags add "nx_step1"}');
+  L.push('\t}');
+  L.push(')');
+  // propellant rows
+  const pr = ckRows.filter(o => o.ck.P > 0);
+  L.push('; robz_prop_band_gen: live propellant band. Per def: over-base edge (1.5 x base load, alert tag pb_over), then the');
+  L.push(';   band edges pb_e..pb_a (def mass + kit + share of the rounds), then the def mass x 0.99 (no rounds left), else');
+  L.push(';   pb_under (min_mass under the def mass: the engine mass differs, [T]). The rounds are assumed to leave in the');
+  L.push(';   mix of the load [E]. Defs without rounds have no row (robz_prk_0).');
+  L.push('(define "robz_prop_band_gen"');
+  pr.forEach((o, i) => {
+    const p = propRow(o);
+    const ladder = ['pb_e', 'pb_d', 'pb_c', 'pb_b'].map((b, j) => `${j ? 'else ' : ''}min_mass ${fmt2(p.X[3 - j])} {tags add "${b}"}`).join(' ');
+    L.push(`\t${i ? '\telse ' : '{if '}tagged "robz_pm_${o.id}"\t{if min_mass ${fmt2(p.Xo)} {tags add "pb_over"}} {if ${ladder} else min_mass ${fmt2(p.X0)} {tags add "pb_a"} else min_mass ${fmt2(p.Xu)} {tags add "pb_none"} else {tags add "pb_under"}}\t; ${o.ck.P} kg, ref ${p.ref}`);
+  });
+  L.push('\t\telse');
+  L.push('\t\t{tags add "pb_norow"}');
+  L.push('\t}');
+  L.push(')');
+  const Pused = [...new Set(ckRows.map(o => o.ck.P > 0 ? e12(o.ck.P) : 0))].sort((a, b) => a - b);
+  L.push('; robz_prop_base_band: base propellant band by robz_prk_<kg> and class (armored_car tag, light_tank, medium_tank,');
+  L.push(';   heavy_tank flags, else none); robz_prk_0: no propellant, no band. Sets pb_base when a row matched.');
+  L.push('(define "robz_prop_base_band"');
+  Pused.forEach((P, i) => {
+    const b = ref => propBand(P, ref);
+    const body = P === 0 ? '{tags add "pb_base"}' : `{tags add "pb_base"} {if tagged "armored_car" {tags add "${b(PROP_REF.armored_car)}"} else "light_tank" {tags add "${b(PROP_REF.light_tank)}"} else "medium_tank" {tags add "${b(PROP_REF.medium_tank)}"} else "heavy_tank" {tags add "${b(PROP_REF.heavy_tank)}"} else {tags add "${b(PROP_REF_NONE)}"}}`;
+    L.push(`\t${i ? '\telse ' : '{if '}tagged "robz_prk_${P}"\t${body}`);
+  });
+  L.push('\t}');
+  L.push(')');
+  return L.join('\r\n') + '\r\n';
+}
 
 // ------------------------------------------------------------------ the generated include
 function includeText() {
@@ -267,12 +524,15 @@ const MARK = 'LOADGATE';
 const MARK_RE = new RegExp('^\\s*\\{tag\\s+"([^"]*)"\\s*\\}\\s*;\\s*' + MARK + '\\b');
 function tagLine(o, indent) {
   const was = o.gateBefore.replace(/[()]/g, '').replace(/>/g, 'over');
+  const ck = o.ckTags ? `; cook-off and propellant (owner ${DATE}: "${CK_OWNER2}"): ${o.ckWhat}` : '';
+  const all = [...(o.tags || []), ...(o.ckTags || [])];
+  if (!o.tags) return `${indent}{tag "${all.join(' ')}"}\t; ${MARK} ${DATE} owner: "${CK_OWNER}": no load gate tag (${o.note || 'tag pass'})${ck}. build/loadgate/loadgate_gen.js, regenerated, do not edit`;
   const what = o.mortar
     ? `base ${o.B} kg, mortar: never explodes, quiet wreck (owner, standing: "small guns and mortars neither explode nor burn out")`
     : o.tags[0] === 'robz_nxt_never'
     ? `base ${o.B} kg, not over the 2 kg floor: never explodes`
     : `base ${o.B} kg (count ${o.Bc}, other ${o.offset}), explodes over ${o.thrKg} kg = count ${o.Tc} (bucket ${o.T}), ${o.ratio} counts per kg (bucket ${o.R})`;
-  return `${indent}{tag "${o.tags.join(' ')}"}\t; ${MARK} ${DATE} owner: "${OWNER}": ${what}; was the gate ${was}. build/loadgate/loadgate_gen.js, regenerated, do not edit`;
+  return `${indent}{tag "${all.join(' ')}"}\t; ${MARK} ${DATE} owner: "${OWNER}": ${what}; was the gate ${was}${ck}. build/loadgate/loadgate_gen.js, regenerated, do not edit`;
 }
 // line index of the closing brace of the top-level block (own line), skipping ; comments and strings
 function closeAt(lines) {
@@ -312,7 +572,7 @@ const files = [];   // {abs, old, new}
 const problems = [];
 const tagged = rows.filter(o => o.tags);
 const want = new Map();
-for (const o of tagged) {
+for (const o of rows.filter(r => r.tags || r.ckTags)) {   // job cookoff build 1: cook-off tags share the LOADGATE line
   const abs = realPath(MODDIR, 'resource/entity/-vehicle/' + o.def);
   if (!abs) { problems.push('def not found: ' + o.def); continue; }
   want.set(abs.toLowerCase(), { abs, o });
@@ -342,6 +602,10 @@ const incAbs = path.join(MODDIR, ...INC_REL.split('/'));
 const incNew = includeText();
 const incOld = fs.existsSync(incAbs) ? fs.readFileSync(incAbs, 'latin1') : null;
 if (incOld !== incNew) files.push({ abs: incAbs, old: incOld, new: incNew });
+const ckAbs = path.join(MODDIR, ...CK_INC_REL.split('/'));
+const ckNew = ckIncludeText();
+const ckOld = fs.existsSync(ckAbs) ? fs.readFileSync(ckAbs, 'latin1') : null;
+if (ckOld !== ckNew) files.push({ abs: ckAbs, old: ckOld, new: ckNew });
 
 function pad(s, n) { s = String(s == null ? '-' : s); return s.length >= n ? s : s + ' '.repeat(n - s.length); }
 function notesText() {
@@ -349,14 +613,14 @@ function notesText() {
   L.push('# RobZ vehicle load gates (explode or burn out, and blast size, per vehicle)');
   L.push('');
   L.push(`Generated by build/loadgate/loadgate_gen.js (${DATE}); do not edit, rerun the generator (--apply, then --check).`);
-  L.push(`Owner ${DATE}: "${OWNER}". Box kit option: --box-explosives=${BOX}. Nothing here has run in the game [T].`);
+  L.push(`Owner ${DATE}: "${OWNER}". Box explosives: they never open the gate, they feed the slow cook-off (robz_cookoff_gen.inc). Nothing here has run in the game [T].`);
   L.push('');
   L.push('## Rule');
   L.push('');
   L.push('- B = kg of explosive that can detonate in the base load: HE filler, HEAT charges, AP bursters, mortar bombs,');
   L.push('  rockets (kg per round: notes/robz-ammo-load-counts.md and the blastscale seed). Not in B: the dynamite of every');
-  L.push('  tank, frag grenades, 20-25 mm rounds, small arms, passengers and their kit; mines, charges and launcher rounds');
-  L.push('  in the own box count only on a vehicle with a gun (skip mode); AT grenades never (skip mode).');
+  L.push('  tank, frag grenades, AT grenades, 20-25 mm rounds, small arms, passengers and their kit, mines, charges and');
+  L.push('  launcher rounds of the own box (owner ' + DATE + ': box explosives never open the gate, they feed the slow cook-off).');
   L.push('- Threshold: the vehicle may explode while its load is over max(2 kg, 0.15 x B). In engine counts: that kg x the');
   L.push('  counts per kg of its own load + the count of what is aboard but not in B ("other"), so the dynamite cancels.');
   L.push('  Rounded to the nearest E12 bucket (tag robz_nxt_<bucket>). B of 2 kg or less: robz_nxt_never.');
@@ -366,6 +630,18 @@ function notesText() {
   L.push('- Guns that do not explode get the quiet wreck (cannon.inc); vehicles burn out (vehicle.inc robz_nx_burnout).');
   L.push('- Mortars (gun class, folder mortars/ or prop mortar / truck_mortar): robz_nxt_never whatever their B, so the');
   L.push('  quiet wreck (owner, standing: "small guns and mortars neither explode nor burn out").');
+  L.push('');
+  L.push('## Slow cook-off and propellant (job cookoff build 1, ' + DATE + ')');
+  L.push('');
+  L.push('- Owner ' + DATE + ': "' + CK_OWNER + '"; then "' + CK_OWNER2 + '".');
+  L.push('- prop kg = propellant of the rounds aboard (0.016 x (cal cm)^3 x 0.35 per fixed round [E]); it sets the fill band of');
+  L.push('  the ammunition fire chance (safety_fire.inc) against the class reference (' + Object.entries(PROP_REF).map(([k, x]) => k + ' ' + x).join(', ') + ', else ' + PROP_REF_NONE + ' kg).');
+  L.push('- box kg by kind = explosive kg of the own box: g frag, t AT grenades, r launcher rounds, b mortar bombs, a AP mines,');
+  L.push('  m AT mines, d demolition. Cook-off class = the late mass event: big (AT mine + demolition over ' + CK_BIG_KG + ' kg, chance 0.25),');
+  L.push('  mid (over ' + CK_FLOOR_KG + ' kg, 0.10), small (grenades, rockets, bombs, AP mines over ' + CK_FLOOR_KG + ' kg, 0.05), no mass, nothing;');
+  L.push('  guns and mortars: none (out of the mode). Events per kind: robz_cookoff.inc. Nothing has run in the game [T].');
+  L.push('- Build 2 (owner ' + DATE + ': "' + CK_OWNER3 + '"): a vehicle whose gate can open (tag robz_cktail) keeps the fast');
+  L.push('  cook-off and then gets the slow tail of single events (no mass event), unless it exploded.');
   L.push('');
   L.push('## Blast steps');
   L.push('');
@@ -383,13 +659,14 @@ function notesText() {
   L.push('');
   L.push('## Table (fielded defs, path under resource/entity/-vehicle/)');
   L.push('');
-  const H = ['def', 'class', 'B kg', 'base count', 'other', 'thr kg', 'thr count', 'tag', 'ratio', 'step', 'gone', 'before', 'now'];
-  const W = [44, 12, 7, 10, 6, 6, 9, 15, 5, 4, 5, 11, 11];
+  const H = ['def', 'class', 'B kg', 'base count', 'other', 'thr kg', 'thr count', 'tag', 'ratio', 'step', 'gone', 'before', 'now', 'prop kg', 'box kg by kind', 'cook-off'];
+  const W = [44, 12, 7, 10, 6, 6, 9, 15, 5, 4, 5, 11, 11, 7, 24, 16];
+  const boxKinds = o => !o.ck ? '-' : KIT_KINDS.filter(k => o.ck.kg[k] > 0).map(k => k + ' ' + r2(o.ck.kg[k])).join(', ') || '-';
   L.push('| ' + H.map((x, i) => pad(x, W[i])).join(' | ') + ' |');
   L.push('|' + W.map(w => '-'.repeat(w + 2)).join('|') + '|');
   for (const o of rows.slice().sort((a, b) => a.def < b.def ? -1 : 1)) {
     const tag = o.pass ? o.pass : !o.tags ? '-' : o.tags[0] === 'robz_nxt_never' ? 'never' : 'nxt_' + o.T;
-    L.push('| ' + [o.def, o.cls, o.B, o.full, o.offset, o.thrKg, o.T ? o.T : '-', tag, o.R || '-', o.step || '-', o.gone == null ? '-' : o.gone, o.before, o.now].map((x, i) => pad(x, W[i])).join(' | ') + ' |');
+    L.push('| ' + [o.def, o.cls, o.B, o.full, o.offset, o.thrKg, o.T ? o.T : '-', tag, o.R || '-', o.step || '-', o.gone == null ? '-' : o.gone, o.before, o.now, o.ck ? o.ck.P : '-', boxKinds(o), o.ckClass || '-'].map((x, i) => pad(x, W[i])).join(' | ') + ' |');
   }
   L.push('');
   return L.join('\n');
@@ -408,6 +685,8 @@ const relMod = abs => path.relative(MODDIR, abs).split(path.sep).join('/');
 const changed = rows.filter(o => o.before !== o.now);
 console.log(`loadgate_gen ${MODE}: fielded defs ${rows.length}, tagged ${tagged.length} (never ${tagged.filter(o => o.tags[0] === 'robz_nxt_never').length}), threshold buckets ${Tused.length}, ratio buckets ${Rused.length}, box ${BOX}`);
 console.log(`answer at full load changed: ${changed.length}`);
+const ckR = rows.filter(o => o.ckTags), byCls = {}; for (const o of rows) byCls[o.ckClass] = (byCls[o.ckClass] || 0) + 1;
+console.log(`cook-off: defs with cook-off tags ${ckR.length}, with propellant ${ckR.filter(o => o.ck.P > 0).length}; by class: ${Object.entries(byCls).map(([k, n]) => k + ' ' + n).join(', ')}; item rows ${[...ITEMS.values()].reduce((s, m) => s + m.size, 0)}`);
 for (const o of changed) console.log(`  ${pad(o.def, 50)} ${pad(o.cls, 12)} B ${pad(o.B, 7)} ${o.before} -> ${o.now}`);
 console.log(`files to write: ${files.length} (${files.filter(f => /\.def$/i.test(f.abs)).length} defs)`);
 for (const p of problems) console.log('PROBLEM: ' + p);
@@ -425,7 +704,12 @@ if (MODE === 'check') {
   const inc = incOld || '';
   for (const p of defsWithMark()) {
     const t = fs.readFileSync(p, 'latin1'), m = MARK_RE.exec((t.split('\n').find(l => MARK_RE.test(l.replace(/\r$/, ''))) || '').replace(/\r$/, ''));
-    if (m) for (const tg of m[1].split(/\s+/)) if (!inc.includes(`tagged "${tg}"`)) problems.push('robz_nx_step_missing: ' + relRoot(p) + ' tag ' + tg + ' has no row in the include');
+    if (m) for (const tg of m[1].split(/\s+/)) {
+      // job cookoff build 1: cook-off tags are checked against robz_cookoff_gen.inc or their fixed patterns
+      if (/^robz_nx[tr]_/.test(tg)) { if (!inc.includes(`tagged "${tg}"`)) problems.push('robz_nx_step_missing: ' + relRoot(p) + ' tag ' + tg + ' has no row in the include'); }
+      else if (/^robz_(pm|prk|cki|ckk)_/.test(tg)) { if (!(ckOld || '').includes(`tagged "${tg}"`) && !/^robz_cki_[a-z]_burn$/.test(tg)) problems.push('robz_ck_item_row_missing: ' + relRoot(p) + ' tag ' + tg + ' has no row in robz_cookoff_gen.inc'); }
+      else if (!/^robz_(ckv|cksa|cktail|ckq_(big|mid|small)|ck[cgtrbsamd]_[123468])$/.test(tg)) problems.push('robz_ck_box_tags_missing: ' + relRoot(p) + ' tag ' + tg + ' is not a known load gate or cook-off tag');
+    }
   }
   for (const f of files) problems.push('differs from a fresh run: ' + relRoot(f.abs));
   if (problems.length) { for (const p of problems) console.log('FAIL: ' + p); C.close(); process.exit(1); }

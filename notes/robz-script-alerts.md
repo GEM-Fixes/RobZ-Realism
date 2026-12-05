@@ -582,3 +582,59 @@ Rows and tags come from build/loadgate/loadgate_gen.js; robz_loadgate.inc is gen
 |                                |                                           | load blast                         |
 | robz_nx_load_over_base         | robz_loadgate.inc, robz_nx_gate_gen       | load aboard is over 1.5 x the base |
 |                                |                                           | load of its bucket; step capped    |
+
+## Slow cook-off and propellant, cookoff build 1 and 2 (main mod, set/interaction_entity, 2026-12-04)
+
+Owner 2026-12-04: "they should have a slow cook off mode based on actual historical sources. Old robz system had
+something like this but in general."; then "Handle propellants as well"; then (Build 2) "Yes, tanks too".
+Rows and def tags come from build/loadgate/loadgate_gen.js (robz_cookoff_gen.inc, generated); robz_cookoff.inc is
+hand-written. Nothing has run in the game [T]; none of these should print in a normal match.
+
+| alert                          | where                                     | means                              |
+|--------------------------------|-------------------------------------------|------------------------------------|
+| robz_ck_double_start           | robz_cookoff.inc, robz_ck_start /         | the slow cook-off asked twice (a   |
+|                                | robz_ck_tail                              | second burn-out or cook-off path); |
+|                                |                                           | no second start                    |
+| robz_ck_box_tags_missing       | robz_cookoff.inc, robz_ck_start /         | a burning vehicle has no cook-off  |
+|                                | robz_ck_tail                              | tags (def outside the main mod or  |
+|                                |                                           | generator not rerun); no slow      |
+|                                |                                           | cook-off                           |
+| robz_ck_item_row_missing       | robz_cookoff_gen.inc,                     | an event found no item blast row;  |
+|                                | robz_ck_blast_<kind>                      | no blast; rerun the generator      |
+| robz_ck_on_gate_ok             | robz_cookoff.inc, robz_ck_start           | Build 1 start on a vehicle that    |
+|                                |                                           | passed the explosion gate (a       |
+|                                |                                           | caller skipped it); runs anyway    |
+| robz_ck_gun_called             | cannon.inc, robz_ck_start / robz_ck_tail  | the slow cook-off asked on a gun   |
+|                                | overloads                                 | or mortar; refused (owner rule)    |
+| robz_ck_box_looted             | robz_cookoff.inc, robz_ck_live            | items taken from a cooking-off     |
+|                                |                                           | box; later box events run with the |
+|                                |                                           | chance share now / share at start  |
+| robz_ck_mass_step_none         | robz_cookoff_gen.inc,                     | the mass event found no box kg     |
+|                                | robz_ck_mass_step_gen                     | row; smallest step used            |
+| robz_ck_event_after_end        | robz_cookoff.inc, robz_ck_late            | an event ran after the end or      |
+|                                |                                           | after the mass event (a kill_delay |
+|                                |                                           | missed); nothing done              |
+| robz_ck_share_band_none        | robz_cookoff_gen.inc, robz_ck_share_gen / | a tagged def found no share row    |
+|                                | robz_ck_live_gen                          | (drift); full share used           |
+| robz_ck_tail_no_snap           | robz_cookoff.inc, robz_ck_tail            | Build 2 tail found no snapshot of  |
+|                                |                                           | the box; full box and base         |
+|                                |                                           | propellant band assumed            |
+| robz_ck_tail_refused           | robz_cookoff.inc, robz_ck_tail            | tail asked for a def without       |
+|                                |                                           | robz_cktail (its gate can not      |
+|                                |                                           | open); no tail                     |
+| robz_prop_tag_missing          | robz_cookoff.inc, robz_prop_band_read     | a vehicle with explosives aboard   |
+|                                |                                           | has no propellant tags; old        |
+|                                |                                           | explosive count bands used; once   |
+|                                |                                           | per vehicle                        |
+| robz_prop_mass_row_missing     | robz_cookoff.inc, robz_prop_band_read     | a tagged def found no min_mass row |
+|                                |                                           | (drift); base band used            |
+| robz_prop_mass_under_empty     | robz_cookoff.inc, robz_prop_band_read     | vehicle mass reads under its def   |
+|                                |                                           | mass (engine mass differs); base   |
+|                                |                                           | band used as full; once per        |
+|                                |                                           | vehicle                            |
+| robz_prop_load_over_base       | robz_cookoff.inc, robz_prop_band_read     | over 1.5 x the base propellant     |
+|                                |                                           | aboard (rounds picked up); top     |
+|                                |                                           | band; once per vehicle             |
+| robz_fire_explode_zero_load    | tank/safeties/safety_fire.inc,            | changed text: ammunition fire with |
+|                                | robz_fire_ammo                            | no propellant aboard (was: no      |
+|                                |                                           | rounds); no explosion, burns out   |

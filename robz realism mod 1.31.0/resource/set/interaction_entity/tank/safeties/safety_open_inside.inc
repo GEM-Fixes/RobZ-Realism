@@ -140,10 +140,10 @@
 				; ammunition: every zone of the open compartment is reached, by the load aboard (no stowage factor)
 				{if not tagged "fr_ammo"
 					("robz_fire_tags")
-					{if explosive_amount 0
-						("robz_fire_fill_class")
+					("robz_fire_fill_class")
+					{if tagged "fb_any"	; 2026-12-04 owner: "Handle propellants as well" (job cookoff build 1, with "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general."): propellant aboard (fb_any), was explosive_amount 0
 						("robz_fire_ammo_roll")
-						{tags remove "fb_a fb_b fb_c fb_d fb_e"}
+						{tags remove "fb_a fb_b fb_c fb_d fb_e fb_any"}
 					}
 				}
 			}

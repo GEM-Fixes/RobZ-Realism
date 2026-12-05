@@ -26,7 +26,10 @@
 ; 2026-11-30 owner: "Also drop the whole dry vs wet stowage notion from all notes. Its about where the ammunition is for the most part":
 ;   the per-unit storage factor (1 / 0.6 / 0.25 by three unit tags), its helper tag and its two alerts are removed;
 ;   the zone rule stays as it was. Was: p = 0.425 x that factor x share.
-;   fill f = explosive_amount / class reference 250 / 300 / 360 (armoured car and no class 250)
+; 2026-12-04 owner: "Handle propellants as well" (job cookoff build 1, with "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general."):
+;   the fill band is the propellant aboard (robz_cookoff.inc robz_prop_band_read, rows of robz_cookoff_gen.inc:
+;   min_mass = def mass + kit + rounds). Was: f = explosive_amount / class reference 250 / 300 / 360.
+;   fill f = propellant kg / class reference armoured car 40, light 60, medium 190, heavy 275, no class 60 [E]
 ;   tag   f          zones loaded               share  p
 ;   fb_a  0-0.15     HF                         0.2    0.085
 ;   fb_b  0.15-0.5   HF SL SR                   0.5    0.2125
@@ -36,7 +39,11 @@
 ;   Was before "60.1 is it realistic not to factor shell size/type/hit location? Should half it for now": twice these
 ;   (0.85 x share). The same table serves the fighting compartment spread (robz_fire_spread). The E3 contents roll
 ;   (robz_fire_contents, plain 0.05) is a separate rule and is NOT halved (asked).
-;   No rounds (explosive_amount 0): no ammunition fire (the propellant tag prop_load is not built, held).
+;   No propellant aboard (no fill band): no ammunition fire. Grenades, mines and charges alone burn but do not start
+;   an ammunition fire (they cook off in the slow cook-off). Vehicles without propellant tags use the old explosive
+;   count bands (robz_prop_fallback). The explosion gate, the blast steps and the fb_e instant chance stay on the
+;   explosive count. Was (2026-11-30): "No rounds (explosive_amount 0): no ammunition fire (the propellant tag
+;   prop_load is not built, held)."
 ; Faces to zones (first zone the unit has and the fill loads; hit_side is real in pierce):
 ;   hull   front FR HF | left SL HF | right SR HF | back HF | top TF SL SR HF | bottom HF
 ;   turret back TB | left TF TB SL | right TF TB SR | front TF HF | top TF TB HF | bottom TF
@@ -66,7 +73,7 @@
 ;   once per unit           fz_ok (tags looked up), fz_fb (class fallback used), fz_oob (fill alert given),
 ;                           fe8 (step-8 electrical roll done)
 ;   fire state, kept        fr_ammo fr_eng fr_elec fr_comp fr_spread (fr_eng and fr_elec are removed when put out)
-;   scratch of one event    fz_lock fz_go fz_any fb_a fb_b fb_c fb_d fb_e fe_lock fe6
+;   scratch of one event    fz_lock fz_go fz_any fb_a fb_b fb_c fb_d fb_e fb_any fe_lock fe6 (fb_any: 2026-12-04, a band is set)
 
 ; ---- unit tags and the class fallback ----
 ; ALERT robz_fire_load_class_missing (2026-11-30): a unit of the tank block reached the fire rules with none of
@@ -109,7 +116,7 @@
 ; ALERT robz_fire_fill_out_of_band (2026-11-30): the load is over 3 x the class reference (plan A7 FIRE_FILL_OUT_OF_BAND):
 ;   a reference or a unit load to check. Counted as over 1.5. Once per unit (fz_oob).
 (define "robz_fire_fill"
-	{tags remove "fb_a fb_b fb_c fb_d fb_e"}
+	{tags remove "fb_a fb_b fb_c fb_d fb_e fb_any"}
 	{if explosive_amount (* %ammo 3.0)
 		{if not tagged "fz_oob"
 			{tags add "fz_oob"}
@@ -123,12 +130,18 @@
 		else explosive_amount 0 {tags add "fb_a"}
 	}
 )
+; 2026-12-04 owner: "Handle propellants as well" (job cookoff build 1, with "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general."):
+;   robz_fire_fill_class reads the propellant band (fb_x = pb_x) and sets fb_any when a band is set. Was: the
+;   explosive count ladder robz_fire_fill above (kept as a reference, no longer called; its band edges live on in
+;   robz_cookoff.inc robz_prop_fallback for defs without propellant tags).
 (define "robz_fire_fill_class"
-	{if tagged "armored_car" ("robz_fire_fill" ammo(250))
-		else "light_tank" ("robz_fire_fill" ammo(250))
-		else "medium_tank" ("robz_fire_fill" ammo(300))
-		else "heavy_tank" ("robz_fire_fill" ammo(360))
-		else ("robz_fire_fill" ammo(250))
+	{tags remove "fb_a fb_b fb_c fb_d fb_e fb_any"}
+	{call "robz_prop_band_read"}
+	{if tagged "pb_e" {tags add "fb_e fb_any"}
+		else tagged "pb_d" {tags add "fb_d fb_any"}
+		else tagged "pb_c" {tags add "fb_c fb_any"}
+		else tagged "pb_b" {tags add "fb_b fb_any"}
+		else tagged "pb_a" {tags add "fb_a fb_any"}
 	}
 )
 
@@ -232,11 +245,11 @@
 		{if not tagged "fr_ammo"
 			{tags add "fz_lock"}
 			{delay 0.1 {tags remove "fz_lock"}}
-			{if explosive_amount 0
-				("robz_fire_fill_class")
+			("robz_fire_fill_class")
+			{if tagged "fb_any"	; 2026-12-04 owner: "Handle propellants as well" (job cookoff build 1, with "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general."): propellant aboard (fb_any), was explosive_amount 0
 				("robz_fire_face_body")
 				{if tagged "fz_go" ("robz_fire_ammo_roll")}
-				{tags remove "fz_go fb_a fb_b fb_c fb_d fb_e"}
+				{tags remove "fz_go fb_a fb_b fb_c fb_d fb_e fb_any"}
 			}
 		}
 	}
@@ -249,11 +262,11 @@
 		{if not tagged "fr_ammo"
 			{tags add "fz_lock"}
 			{delay 0.1 {tags remove "fz_lock"}}
-			{if explosive_amount 0
-				("robz_fire_fill_class")
+			("robz_fire_fill_class")
+			{if tagged "fb_any"	; 2026-12-04 owner: "Handle propellants as well" (job cookoff build 1, with "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general."): propellant aboard (fb_any), was explosive_amount 0
 				("robz_fire_face_turret")
 				{if tagged "fz_go" ("robz_fire_ammo_roll")}
-				{tags remove "fz_go fb_a fb_b fb_c fb_d fb_e"}
+				{tags remove "fz_go fb_a fb_b fb_c fb_d fb_e fb_any"}
 			}
 		}
 	}
@@ -365,7 +378,7 @@
 ; ALERT robz_fire_double_start (2026-11-30): a fire of one kind was asked to start while one of the same kind
 ;   burns: a caller skipped its gate. No second fire. Costs one tag test per start.
 ; ALERT robz_fire_explode_zero_load (2026-11-30): an ammunition fire started with no rounds aboard
-;   (explosive_amount 0, no fill band) and no prop_load tag: no explosion is asked; the vehicle burns out.
+;   (no propellant band; 2026-12-04, was: explosive_amount 0 and no prop_load tag): no explosion is asked; the vehicle burns out.
 {on "robz_fire_ammo"
 	{if tagged "fr_ammo"
 		{con "ROBZ-ALERT robz_fire_double_start: a second ammunition fire was asked for, none started, in safety_fire.inc robz_fire_ammo"}
@@ -375,7 +388,10 @@
 		{damage_report "ammo" "<c(FF1F00)>Ammunition fire: knocked out<c(FFFFFF)>"}
 		{if tagged "fb_e"	; over 1.5 x reference: instant detonation 0.3, else the fire sequence then the explosion
 			{tags add "ammo_overload"}
-			{if rand 0.3 {tags add "instant_explosion"}}
+			; 2026-12-04 owner: "Handle propellants as well" (job cookoff build 1, with "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general."): the band is propellant now; the instant chance stays on the explosive count (only over the explosion
+			;   gate, robz_nx_check nx_ok). Was: rand 0.3 on every fb_e load.
+			("robz_nx_check")
+			{if tagged "nx_ok" {if rand 0.3 {tags add "instant_explosion"}}}
 			{call "pre_explosion"}
 			else tagged "fb_d"
 			{tags add "ammo_overload"}
@@ -388,11 +404,11 @@
 			else tagged "fb_a"
 			{call "pre_cookoff_call"}
 			else
-			{con "ROBZ-ALERT robz_fire_explode_zero_load: an ammunition fire started with no rounds aboard, no explosion, burns out, in safety_fire.inc robz_fire_ammo"}
+			{con "ROBZ-ALERT robz_fire_explode_zero_load: an ammunition fire started with no propellant aboard, no explosion, burns out, in safety_fire.inc robz_fire_ammo"}
 			{view start "fire_test"}
 		}
 		("robz_fire_ko")
-		{tags remove "fb_a fb_b fb_c fb_d fb_e"}
+		{tags remove "fb_a fb_b fb_c fb_d fb_e fb_any"}
 	}
 }
 
@@ -456,10 +472,10 @@
 		{damage_report "crew" "<c(FF1F00)>Fire in the fighting compartment: knocked out<c(FFFFFF)>"}
 		{view start "fire_test"}
 		("robz_fire_tags")
-		{if explosive_amount 0
-			("robz_fire_fill_class")
+		("robz_fire_fill_class")
+		{if tagged "fb_any"	; 2026-12-04 owner: "Handle propellants as well" (job cookoff build 1, with "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general."): propellant aboard (fb_any), was explosive_amount 0
 			("robz_fire_ammo_roll")
-			{tags remove "fb_a fb_b fb_c fb_d fb_e"}
+			{tags remove "fb_a fb_b fb_c fb_d fb_e fb_any"}
 		}
 		("robz_fire_ko")
 	}
@@ -475,7 +491,9 @@
 		else tagged "destroyed"
 		else
 		("robz_fire_tags")
-		{if explosive_amount 0
+		("robz_fire_fill_class")
+		{if tagged "fb_any"	; 2026-12-04 owner: "Handle propellants as well" (job cookoff build 1, with "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general."): propellant aboard (fb_any), was explosive_amount 0
+			{tags remove "fb_a fb_b fb_c fb_d fb_e fb_any"}
 			{if rand 0.05 {call "robz_fire_ammo"} else rand 0.1053 ("robz_mod_sight")}
 			else
 			{if rand 0.1 ("robz_mod_sight")}

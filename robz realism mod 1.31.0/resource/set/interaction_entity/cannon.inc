@@ -144,6 +144,16 @@
 ;		{impulse up 0.3}
 ;	)
 ;
+	; 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general."; then "Yes, tanks too" (job cookoff build 1 and 2):
+	;   guns and mortars stay out of the slow cook-off (owner, standing: "small guns and mortars neither explode nor burn out").
+	;   The vehicle handlers robz_ck_start and robz_ck_tail (robz_cookoff.inc) are refused here. Was: none (the handlers are new).
+	; ALERT robz_ck_gun_called: the slow cook-off was asked on a gun (a caller reached it on the cannon block); refused.
+	{on "robz_ck_start" overload
+		{con "ROBZ-ALERT robz_ck_gun_called: slow cook-off asked on a gun, refused, in cannon.inc cannon robz_ck_start"}
+	}
+	{on "robz_ck_tail" overload
+		{con "ROBZ-ALERT robz_ck_gun_called: slow cook-off tail asked on a gun, refused, in cannon.inc cannon robz_ck_tail"}
+	}
 	; 2026-12-04 owner: "Small guns and mortars should not explode or burn out (how would they they have no engine)" (job noexplode2):
 	;   a gun, mortar, MG tripod or other unit with prop cannon that fails the explosion gate (vehicle.inc
 	;   robz_nx_check, no nx_ok) is knocked out quietly instead of the vehicle burn-out: the crash wreck of

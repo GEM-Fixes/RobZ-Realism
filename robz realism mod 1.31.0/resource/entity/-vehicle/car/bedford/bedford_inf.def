@@ -101,4 +101,5 @@
 	(include "/properties/resupply_generic.inc")
 	("truck_ammo_eng_inf")
 	{tag "robz_he_stock"}	; 2026-12-04 owner: "Ammo trucks and crates can explode too, assume always full for now, fairly large explosions" (noexplode: ammunition truck truck_ammo_eng_inf)
+	{tag "robz_ckv robz_pm_bedford_inf robz_prk_0"}	; LOADGATE 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general.": no load gate tag (tag pass robz_he_stock, unchanged); cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 0 kg only (tag pass). build/loadgate/loadgate_gen.js, regenerated, do not edit
 }

@@ -11,6 +11,31 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Slow cook-off and propellant (cookoff build 1 and 2, 2026-12-04, not run in the game)
+
+- Owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general."; then "Handle propellants as well"; then, asked whether tanks that explode today get the slow tail too:
+  "Yes, tanks too".
+- Burning vehicles now cook off slowly (new set/interaction_entity/robz_cookoff.inc, generated rows
+  robz_cookoff_gen.inc, both in entity.set before vehicle.inc). Build 1: every vehicle that burns out (half-tracks,
+  trucks, cars, small-gun vehicles, tanks under their gate) gets single events per kind of load for up to 6 minutes
+  (scale 1:10): propellant flashes, small-arms pops, 20-25 mm rounds, grenades, launcher rounds, mortar bombs,
+  shells, AP mines (own blast of the item at a chance), AT mines and charges (fierce burn). One roll at the start
+  may add a late mass event of what is left (0.25 for over 20 kg of AT mines and charges, 0.10 over 2 kg, 0.05 for
+  grenade, rocket and bomb loads). The box is cleared at the end; no turret toss, the wreck stays.
+- Build 2: tanks above their gate keep today's fast cook-off unchanged (chances, explosion, clear_inventory); a
+  snapshot of the box is taken before the clear (general_scripts_defines.inc cookoff_hatch and robz_nx_cookoff)
+  and the same single events run from the 250 s smoke step on. No mass event in the tail; a tank that exploded gets
+  none.
+- Propellant: the fill band of the ammunition fire chance (safety_fire.inc, safety_open_inside.inc) is now the
+  propellant aboard, read live with min_mass rows per def (class references 40 / 60 / 190 / 275 kg). Gate, blast
+  steps and the fb_e instant chance stay on the explosive count; the instant chance now needs the gate (nx_ok).
+  Vehicles with grenades, mines or charges but no rounds no longer start an ammunition fire (45 defs, half-tracks,
+  MG tanks, flame tanks); their load cooks off instead.
+- Generator build/loadgate/loadgate_gen.js: box explosives never open the gate (option --box-explosives removed);
+  cook-off and propellant tags on 411 defs in the same LOADGATE line; table columns propellant kg, box kg by kind,
+  cook-off class. 29 sub-mod copies of robz shrapnel canister regenerated; the test range entity.set has the new
+  include lines. Values: BALANCE.md 0zzzu. Alerts: notes/robz-script-alerts.md. Open: notes/robz-open-items.md N-178.
+
 ## Each vehicle explodes by its own load (loadgate C, 2026-12-04, not run in the game)
 
 - Owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads".
