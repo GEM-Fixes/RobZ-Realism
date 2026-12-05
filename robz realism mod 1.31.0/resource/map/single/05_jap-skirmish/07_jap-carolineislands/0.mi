@@ -10774,12 +10774,12 @@
 			{clear}
 			{item "repair_kit" {cell 0 0}}
 			{item "can" filling "fuel" 60 {cell 2 0}}
-			{item "bullet37" "ap" "ammo" 40 {cell 0 2}}
-			{item "bullet37" "fg" "ammo" 40 {cell 3 2}}
-			{item "bullet37" "apcr" "ammo" 5 {cell 0 3}}
+			{item "bullet37" "us" "ap" "ammo" 40 {cell 0 2}}	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was "bullet37" "ap" "ammo" 40 (no weapon of m8grayhound takes it; count = def load)
+			{item "bullet37" "us" "fg" "ammo" 40 {cell 3 2}}	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was "bullet37" "fg" "ammo" 40 (no weapon of m8grayhound takes it; count = def load)
+			; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - dropped item "bullet37" "apcr" "ammo" 5 (def has no apcr round for this gun; load follows def)
 			{item 0x80b5 {cell 0 4}{user "mgun"}}
 			{item "hmgun" "ammo" 400 {cell 4 0}}
-			{item "mgun" "ammo" 1500 {cell 3 3}}
+			{item "springfield_belt" "ammo" 300 {cell 3 3}}	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was "mgun" "ammo" 1500 (no weapon of m8grayhound takes it; count = def load)
 		}
 	}
 	{Inventory 0x811c
@@ -10843,7 +10843,7 @@
 			{item "repair_kit" 2 {cell 0 0}}
 			{item "dynamite" {cell 2 0}}
 			{item "can" filling "fuel" 60 {cell 4 0}}
-			{item "bullet75" "fg" "ammo" 45 {cell 0 2}}
+			{item "bullet75" "usm8" "fg" "ammo" 30 {cell 0 2}}	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was "bullet75" "fg" "ammo" 45 (no weapon of m8 takes it; count = def load)
 			{item 0x80bd {cell 0 3}{user "mgun"}}
 			{item "hmgun" "ammo" 500 {cell 0 5}}
 		}

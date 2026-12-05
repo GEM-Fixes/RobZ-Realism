@@ -2829,7 +2829,7 @@
 		{MID 192}
 		{NameId 20 50}
 	}
-	{Human "mp/rus_guard/sniper3" 0xf00a
+	{Human "mp/rus_guard/guard_sniper_svtscope" 0xf00a	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was mp/rus_guard/sniper3
 		{Position -2516.68 7672.64}
 		{xform zl -98.45}
 		{TexMod "face26"}
@@ -3013,7 +3013,7 @@
 		{NameId 74 80}
 		{LastItem "dt"}
 	}
-	{Human "mp/rus/sturmovik3_42" 0xc03b
+	{Human "mp/rus/sturmovik4b" 0xc03b	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was mp/rus/sturmovik3_42
 		{Position -3067.82 7735.57}
 		{xform zl 171.78 y 4.91 zw -172.59}
 		{TexMod "face15"}
@@ -3023,7 +3023,7 @@
 		{NameId 53 87}
 		{LastItem "svt40"}
 	}
-	{Human "mp/rus/sturmovik3_42" 0xc049
+	{Human "mp/rus/sturmovik4b" 0xc049	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was mp/rus/sturmovik3_42
 		{Position -3051.57 7735.31}
 		{xform zl -170.89 y 7.18 zw -6.44}
 		{TexMod "gertest14"}
@@ -13870,7 +13870,7 @@
 			{item "bandage" 10 {cell 4 6}}
 			{item "dynamite" {cell 2 2}}
 			{item "bazooka" "ammo" 15 {cell 0 3}}
-			{item "rus_mg_belt" "ammo" 2500 {cell 4 2}}
+			; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - dropped item "rus_mg_belt" "ammo" 2500 (def item ammo hmgun 200 already held (1000))
 			{item "ammo_box_small_rus" 3 {cell 2 7}}
 		}
 	}

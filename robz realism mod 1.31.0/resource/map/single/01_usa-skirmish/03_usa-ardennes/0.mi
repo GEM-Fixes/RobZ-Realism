@@ -1059,7 +1059,7 @@
 		{LastItem "mauzer_vet"}
 		{FsmState "stand"}
 	}
-	{Human "mp/ger/fallschirm_sl" 0xc822
+	{Human "mp/ger/ger_fallschirm_sl" 0xc822	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was mp/ger/fallschirm_sl
 		{Position -1967.18 -5957.32}
 		{xform zl 92}
 		{TexMod "gertest15"}
@@ -1594,7 +1594,7 @@
 		{LastThrowItem "n73at grenade"}
 		{FsmState "stand"}
 	}
-	{Human "mp/usa/rifle_grenadier" 0xb013
+	{Human "mp/usa/usa_rifle_grenadier" 0xb013	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was mp/usa/rifle_grenadier
 		{Position -1765.93 7659.87}
 		{xform zl -85}
 		{TexMod "gertest12"}
@@ -1780,7 +1780,7 @@
 		{NameId 141 61}
 		{LastItem "m3a"}
 	}
-	{Human "mp/usa/sturmovik_sniper" 0xc000
+	{Human "mp/usa/usa_ranger_sniper" 0xc000	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was mp/usa/sturmovik_sniper
 		{Position -1684.97 7617.94}
 		{xform zl -86.03}
 		{Player 2}
@@ -1947,7 +1947,7 @@
 		{Position -2274.91 5738.53}
 		{xform zl -150.14}
 		{TexMod
-			{"/texture/common/humanskin/face" "1"}
+			{"/texture/common/humanskin/face" "face1"}	; 2026-12-05 owner: "for the single player things the tex mods may have broken too" - was variant 1 (face pictures are now face#face1)
 		}
 		{Player 2}
 		{MID 42}
@@ -16615,10 +16615,10 @@
 		{box
 			{clear}
 			{item "repair_kit" {cell 4 0}}
-			{item "bullet76" "us" "ap" "ammo" 20 {cell 0 2}}
-			{item "bullet76" "us" "apcbc" "ammo" 20 {cell 0 3}}
-			{item "bullet76" "us" "fg" "ammo" 10 {cell 0 4}}
-			{item "bullet76" "us" "hvap" "ammo" 8 {cell 0 5}}
+			{item "bullet76" "us3inch" "ap" "ammo" 4 {cell 0 2}}	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was "bullet76" "us" "ap" "ammo" 20 (no weapon of np_m5cannon takes it; count = def load)
+			{item "bullet76" "us3inch" "apcbc" "ammo" 5 {cell 0 3}}	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was "bullet76" "us" "apcbc" "ammo" 20 (no weapon of np_m5cannon takes it; count = def load)
+			{item "bullet76" "us3inch" "fg" "ammo" 5 {cell 0 4}}	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was "bullet76" "us" "fg" "ammo" 10 (no weapon of np_m5cannon takes it; count = def load)
+			{item "bullet76" "us3inch" "hvap" "ammo" 4 {cell 0 5}}	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was "bullet76" "us" "hvap" "ammo" 8 (no weapon of np_m5cannon takes it; count = def load)
 			{item "sandbag_kit2" {cell 0 0}}
 		}
 	}

@@ -242,7 +242,7 @@
 		{LastItem "m1903"}
 		{FsmState "stand"}
 	}
-	{Human "mp/usa/sturmovik_sniper" 0x8089
+	{Human "mp/usa/usa_ranger_sniper" 0x8089	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was mp/usa/sturmovik_sniper
 		{Position 123.8 6652.78}
 		{xform zl -108.75}
 		{TexMod "gertest8"}
@@ -661,7 +661,7 @@
 		{LastItem "mp40"}
 		{FsmState "stand"}
 	}
-	{Human "mp/ger/grenadier_stg" 0x9001
+	{Human "mp/ger/ger_grenadier_stg" 0x9001	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was mp/ger/grenadier_stg
 		{Position -1554.03 6780.93}
 		{xform zl 90}
 		{TexMod "heer_splitter"}
@@ -3891,7 +3891,7 @@
 		{NameId 24 15}
 		{LastItem "mp40"}
 	}
-	{Human "mp/ger/volksgren_rifle" 0xb00a
+	{Human "mp/ger/ger_volksgren_rifle" 0xb00a	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was mp/ger/volksgren_rifle
 		{Position -595.37 6876.34}
 		{xform zl -16.12}
 		{TexMod "volks1"}
@@ -3901,7 +3901,7 @@
 		{LastItem "mauzer"}
 		{FsmState "stand"}
 	}
-	{Human "mp/ger/volksgren_rifle" 0xb00d
+	{Human "mp/ger/ger_volksgren_rifle" 0xb00d	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was mp/ger/volksgren_rifle
 		{Position -566.29 6874.64}
 		{xform zl 86.85}
 		{TexMod "gertest2"}
@@ -3911,7 +3911,7 @@
 		{LastItem "mauzer"}
 		{FsmState "stand"}
 	}
-	{Human "mp/ger/volksgren_smg" 0xb018
+	{Human "mp/ger/ger_volksgren_smg" 0xb018	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was mp/ger/volksgren_smg
 		{Position -584.72 6908.82}
 		{xform zl -19.24}
 		{TexMod "face23"}
@@ -12318,9 +12318,9 @@
 			{item "can" filling "fuel" 60 {cell 4 0}}
 			{item 0x81e4 {cell 0 5}{user "mgun"}}
 			{item "hmgun" "ammo" 800 {cell 0 7}}
-			{item "bullet76" "us" "ap" "ammo" 33 {cell 0 2}}
-			{item "bullet76" "us" "apcbc" "ammo" 20 {cell 0 3}}
-			{item "bullet76" "us" "fg" "ammo" 40 {cell 0 4}}
+			{item "bullet76" "us3inch" "apcbc" "ammo" 36 {cell 0 2}}	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was "bullet76" "us" "ap" "ammo" 33 (no weapon of m10wolverine takes it; count = def load)
+			; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - dropped item "bullet76" "us" "apcbc" "ammo" 20 (def item ammo bullet76 us3inch apcbc 36 already held (36))
+			{item "bullet76" "us3inch" "fg" "ammo" 13 {cell 0 4}}	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was "bullet76" "us" "fg" "ammo" 40 (no weapon of m10wolverine takes it; count = def load)
 		}
 	}
 	{Inventory 0x81d1

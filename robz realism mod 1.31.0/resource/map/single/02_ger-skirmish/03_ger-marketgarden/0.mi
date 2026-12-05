@@ -9998,7 +9998,7 @@
 			{item "dynamite" {cell 4 2}}
 			{item 0x807b {cell 0 4}{user "mgun"}}
 			{item "hmgun" "ammo" 1000 {cell 0 6}}
-			{item "springfield_belt" "ammo" 2500 {cell 2 6}}
+			; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - dropped item "springfield_belt" "ammo" 2500 (def item ammo hmgun 1000 already held (1000))
 		}
 	}
 	{Inventory 0x831f
@@ -16209,7 +16209,7 @@
 			{item "bullet75" "ger" "apcbc" "ammo" 55 {cell 0 2}}
 			{item "bullet75" "ger" "fg" "ammo" 32 {cell 0 3}}
 			{item "bullet75" "ger" "apcr" "ammo" 2 {cell 0 4}}
-			{item "bullet75" "ger" "heat" "ammo" 5 {cell 0 5}}
+			{item "bullet75" "ger" "heatc" "ammo" 5 {cell 0 5}}	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was bullet75 ger heat ammo
 			{item 0x802e {cell 0 7}{user "mgun"}}
 			{item "mg_mauser" "belt" "ammo" 1575 {cell 2 5}}
 		}
@@ -16310,7 +16310,7 @@
 			{item "bullet75" "us" "apcbc" "ammo" 25 {cell 0 3}}
 			{item "bullet75" "us" "fg" "art" "ammo" 45 {cell 0 4}}
 			{item "browning" filled {cell 0 5}{user "mgun"}}
-			{item "hmgun" "ammo" 500 {cell 0 7}}
+			; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - dropped item "hmgun" "ammo" 500 (def item ammo springfield_belt 2350 already held (2350))
 			{item "springfield_belt" "ammo" 2350 {cell 2 7}}
 		}
 	}
@@ -16337,7 +16337,7 @@
 			{item "bullet76" "eng" "fg" "ammo" 32 {cell 0 3}}
 			{item "bullet76" "eng" "apds" "ammo" 4 {cell 0 4}}
 			{item "browning" filled {cell 0 5}{user "mgun"}}
-			{item "hmgun" "ammo" 600 {cell 0 7}}
+			; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - dropped item "hmgun" "ammo" 600 (def item ammo springfield_belt 2500 already held (2500))
 			{item "springfield_belt" "ammo" 2500 {cell 2 7}}
 		}
 	}

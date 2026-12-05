@@ -16191,7 +16191,7 @@
 			{item "dynamite" {cell 4 2}}
 			{item 0xf018 {cell 0 4}{user "mgun"}}
 			{item "hmgun" "ammo" 1000 {cell 0 6}}
-			{item "springfield_belt" "ammo" 2500 {cell 2 6}}
+			; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - dropped item "springfield_belt" "ammo" 2500 (def item ammo hmgun 1000 already held (1000))
 		}
 	}
 	{Inventory 0xbe00
@@ -16217,7 +16217,7 @@
 			{item "bullet76" "eng" "fg" "ammo" 32 {cell 0 3}}
 			{item "bullet76" "eng" "apds" "ammo" 4 {cell 0 4}}
 			{item "browning" filled {cell 0 5}{user "mgun"}}
-			{item "hmgun" "ammo" 600 {cell 0 7}}
+			{item "springfield_belt" "ammo" 500 {cell 0 7}}	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was "hmgun" "ammo" 600 (no weapon of m4a4_firefly takes it; count = def load)
 			{item "springfield_belt" "ammo" 2000 {cell 2 7}}
 		}
 	}

@@ -115,7 +115,7 @@
 		{FsmState "stand"}
 		{Skin "eng-soldier-afr"}
 	}
-	{Human "mp/eng/rifle_grenadier" 0xd019
+	{Human "mp/eng/eng_rifle_grenadier" 0xd019	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was mp/eng/rifle_grenadier
 		{Position 303.19 6082.81}
 		{xform zl -87.29}
 		{TexMod "face25"}
@@ -275,7 +275,7 @@
 		{xform zl -131.99}
 		{Impregnability full}
 	}
-	{Human "mp/ger/sturmovik_40" 0xa014
+	{Human "mp/ger/sturmovik5b" 0xa014	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was mp/ger/sturmovik_40
 		{Position -1066.73 -6572.13}
 		{xform zl 90}
 		{TexMod "face32"}
@@ -287,7 +287,7 @@
 		{FsmState "stand"}
 		{Skin "ger-rifleman3"}
 	}
-	{Human "mp/ger/sturmovik_40" 0xa024
+	{Human "mp/ger/sturmovik5b" 0xa024	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was mp/ger/sturmovik_40
 		{Position -1034.05 -6573.59}
 		{xform zl 90}
 		{TexMod "face26"}
@@ -335,7 +335,7 @@
 		{FsmState "stand"}
 		{Skin "ger-rifleman3"}
 	}
-	{Human "mp/ger/sturmovik_40" 0xa050
+	{Human "mp/ger/sturmovik5b" 0xa050	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was mp/ger/sturmovik_40
 		{Position -1033.36 -6537.46}
 		{xform zl 90}
 		{TexMod "gertest4"}
@@ -347,7 +347,7 @@
 		{FsmState "stand"}
 		{Skin "ger-rifleman3"}
 	}
-	{Human "mp/ger/sturmovik_40" 0xa052
+	{Human "mp/ger/sturmovik5b" 0xa052	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was mp/ger/sturmovik_40
 		{Position -1065.91 -6539.58}
 		{xform zl 90}
 		{TexMod "gertest17"}
@@ -1040,7 +1040,7 @@
 		{FsmState "stand"}
 		{Skin "ger-rifleman3"}
 	}
-	{Human "mp/ger/sturmovik_40" 0xc022
+	{Human "mp/ger/sturmovik5b" 0xc022	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was mp/ger/sturmovik_40
 		{Position -1067.11 -6607.52}
 		{xform zl 90}
 		{TexMod "face31"}
@@ -6127,10 +6127,10 @@
 		{Player 2}
 		{MID 71}
 	}
-	{Entity "cruisermk1" 0xc054
+	{Entity "crusaderi" 0xc054	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was cruisermk1
 		{Position -177.13 6031.01}
 		{xform zl -91.08}
-		{TexMod "d1"}
+		; 2026-12-05 owner: "for the single player things the tex mods may have broken too" - dropped TexMod d1 (unit is now crusaderi, which has only variant 1; default skin shows)
 		{Volume "ram"
 			{able {visible 0}{bullet 0}{throwing 0}{obstacle 0}{contact 0}{contact_ground 0}{blast 0}{select 0}{touch 0}}
 		}
@@ -6153,10 +6153,10 @@
 		{Able "personage"}
 		{NameId 58 85}
 	}
-	{Entity "cruisermk3" 0xc0ad
+	{Entity "crusaderi" 0xc0ad	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was cruisermk3
 		{Position -260.97 6032.62}
 		{xform zl -89.61}
-		{TexMod "d1"}
+		; 2026-12-05 owner: "for the single player things the tex mods may have broken too" - dropped TexMod d1 (unit is now crusaderi, which has only variant 1; default skin shows)
 		{Volume "ram"
 			{able {visible 0}{bullet 0}{throwing 0}{obstacle 0}{contact 0}{contact_ground 0}{blast 0}{select 0}{touch 0}}
 		}
@@ -9080,7 +9080,7 @@
 	{Link 0xc0a9 {0xc054 "driver"}}
 	{Link 0xe078 {0xc054 "charger"}}
 	{Link 0xe04e {0xc054 "gunner3"}}
-	{Link 0xc0ab {0xc054 "gunner4"}}
+	{Link 0xc0ab {0xc054 "seat1"}}	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was place gunner4 (crusaderi has no gunner4)
 	{Link 0xe046 {0xc054 "commander"}}
 	{Link 0x819e {0xc0ad "gunner"}}
 	{Link 0xe052 {0xc0ad "driver"}}
@@ -19208,7 +19208,7 @@
 			{"player_armor_03"
 				{state hidden}
 				{text "$/reinf_13"}
-				{image cruisermk1}
+				{image crusaderi}	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was image cruisermk1
 				{hint "$/reinf_13"}
 				{count -1}
 				{score 350}
@@ -19219,7 +19219,7 @@
 			{"player_armor_04"
 				{state hidden}
 				{text "$/reinf_14"}
-				{image cruisermk3}
+				{image crusaderi}	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was image cruisermk3
 				{hint "$/reinf_14"}
 				{count -1}
 				{score 450}

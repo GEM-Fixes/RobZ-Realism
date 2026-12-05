@@ -11,6 +11,23 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Single-player missions: unit models, ammunition loads, texture variants (2026-12-05, not run in game)
+
+Owner 2026-12-05: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can
+drop the unsupported from the mission locals", then "for the single player things the tex mods may have broken too".
+Full notes and tables: notes/robz-singleplayer-missions.md. 47 mission files (0.mi) and 2 mission .lng files.
+- 51 missions and the 2 base tutorial includes checked, 279359 references: 0 unresolved after (243 soldiers on
+  missing breeds, 6 removed cruisers, 5 unknown item names before).
+- Breeds: 30 renamed (side prefix, e.g. volksgren_rifle -> ger_volksgren_rifle), 18 to the closest role [I].
+- cruisermk1 / cruisermk3 -> crusaderi [I] in battleaxe, tobruk, burma; gunner4 crew links -> seat1; reinforcement
+  pictures and names "Crusader Mk.I".
+- Vehicle ammunition: 370 lines no gun of the unit takes: 273 now the unit def item of the same round class at the
+  def count, 69 out (class not in the def, or the def load already held), 28 left (unit def itself broken).
+- Texture variants: 12237 TexMod lines checked; 16 fixed (crusaderi d / d1 out, face "N" -> "faceN").
+- Found, not changed: 7665 soldiers stand on 93 base-game breeds (mp/ger/rifle ...) and show vanilla models; their
+  RobZ texture variants (5970 lines) do not apply. Question in notes/robz-open-items.md N-239.
+- Mission lint 183 / 183 findings; brace balance kept in every file.
+
 ## Karl-Geraet: hard to kill, easy to disable (2026-12-05, not run in game)
 
 Owner 2026-12-05: "Karl is a massive vehicle that should be hard to kill, but easy to disable. Suggest how to

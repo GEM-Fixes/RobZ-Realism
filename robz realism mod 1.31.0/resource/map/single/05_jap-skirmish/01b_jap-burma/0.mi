@@ -1844,7 +1844,7 @@
 		{Player 1}
 		{MID 153}
 	}
-	{Entity "cruisermk1" 0xe800
+	{Entity "crusaderi" 0xe800	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was cruisermk1
 		{Position -404.55 -5899.56}
 		{xform zl 89.68}
 		{Volume "ram"
@@ -1869,7 +1869,7 @@
 		{NameId 26 35}
 		{LastItem "webley"}
 	}
-	{Entity "cruisermk3" 0x8801
+	{Entity "crusaderi" 0x8801	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was cruisermk3
 		{Position -309.78 -5898.96 -4.82}
 		{xform zl 180 y 0.19 zw -92.91}
 		{Volume "ram"
@@ -2802,7 +2802,7 @@
 	{Link 0xf00d {0xe800 "driver"}}
 	{Link 0xd018 {0xe800 "charger"}}
 	{Link 0xd017 {0xe800 "gunner3"}}
-	{Link 0xb001 {0xe800 "gunner4"}}
+	{Link 0xb001 {0xe800 "seat1"}}	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was place gunner4 (crusaderi has no gunner4)
 	{Link 0xb006 {0xe800 "commander"}}
 	{Link 0xa00c {0x8801 "gunner"}}
 	{Link 0xa01a {0x8801 "driver"}}
@@ -4298,7 +4298,7 @@
 			{item "repair_kit" 2 {cell 0 0}}
 			{item "dynamite" {cell 2 0}}
 			{item "can" filling "fuel" 60 {cell 4 0}}
-			{item "bullet47" "jap" "ap" "ammo" 30 {cell 0 2}}
+			{item "bullet47" "jap" "aphe" "ammo" 30 {cell 0 2}}	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was bullet47 jap ap ammo
 			{item "bullet47" "jap" "fg" "ammo" 45 {cell 3 2}}
 			{item "bullet47" "jap" "aphe" "ammo" 44 {cell 2 3}}
 			{item "type97_mag" "ammo" 1900 {cell 5 3}}
@@ -5043,7 +5043,7 @@
 			{item "repair_kit" 2 {cell 0 0}}
 			{item "dynamite" {cell 2 0}}
 			{item "can" filling "fuel" 60 {cell 4 0}}
-			{item "bullet47" "jap" "ap" "ammo" 30 {cell 0 2}}
+			{item "bullet47" "jap" "aphe" "ammo" 30 {cell 0 2}}	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was bullet47 jap ap ammo
 			{item "bullet47" "jap" "fg" "ammo" 45 {cell 3 2}}
 			{item "bullet47" "jap" "aphe" "ammo" 44 {cell 2 3}}
 			{item "type97_mag" "ammo" 1900 {cell 5 3}}

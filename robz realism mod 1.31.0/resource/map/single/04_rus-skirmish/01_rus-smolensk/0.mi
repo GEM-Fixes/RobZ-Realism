@@ -2720,7 +2720,7 @@
 		{MID 192}
 		{NameId 73 5}
 	}
-	{Human "mp/rus_guard/sniper" 0xf00a
+	{Human "mp/rus_guard/guard_sniper_mosin" 0xf00a	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was mp/rus_guard/sniper
 		{Position -2516.68 7672.64}
 		{xform zl -98.45}
 		{TexMod "gertest11"}
@@ -3095,7 +3095,7 @@
 		{LastItem "mp40"}
 		{FsmState "stand"}
 	}
-	{Human "mp/ger/grenadier_pzfst" 0x9017
+	{Human "mp/ger/ger_grenadier_pzfst" 0x9017	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was mp/ger/grenadier_pzfst
 		{Position -2264.97 -5985.99}
 		{xform zl 82.06}
 		{TexMod "face25"}
@@ -3220,7 +3220,7 @@
 		{NameId 85 119}
 		{LastItem "mg42_inf"}
 	}
-	{Human "mp/ger/sturmovik_40" 0xf028
+	{Human "mp/ger/sturmovik5b" 0xf028	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was mp/ger/sturmovik_40
 		{Position -1855.83 -6010.34}
 		{xform zl -47.89 y 1.64 zw 51.71}
 		{TexMod "heer_splitter"}
@@ -3229,7 +3229,7 @@
 		{NameId 109 49}
 		{LastItem "mp40"}
 	}
-	{Human "mp/ger/sturmovik_40" 0xf029
+	{Human "mp/ger/sturmovik5b" 0xf029	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was mp/ger/sturmovik_40
 		{Position -1838.65 -6009.49}
 		{xform zl 34.34 y 2.34 zw 148.01}
 		{TexMod "heer_splitter"}
@@ -13776,7 +13776,7 @@
 			{item "dynamite" {cell 4 2}}
 			{item 0x80f3 {cell 0 4}{user "mgun"}}
 			{item "hmgun" "ammo" 2000 {cell 0 6}}
-			{item "rus_mg_belt" "ammo" 2500 {cell 2 6}}
+			; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - dropped item "rus_mg_belt" "ammo" 2500 (def item ammo hmgun 200 already held (2000))
 			{item "bazooka" "ammo" 15 {cell 0 3}}
 		}
 	}

@@ -152,7 +152,7 @@
 		{LastItem "mauzer_vet"}
 		{FsmState "stand"}
 	}
-	{Human "mp/ger/fallschirm_stg" 0xc81d
+	{Human "mp/ger/ger_fallschirm_pzfst_stg" 0xc81d	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was mp/ger/fallschirm_stg
 		{Position -110.98 -4454.53}
 		{xform zl 88.78}
 		{Player 1}
@@ -161,7 +161,7 @@
 		{LastItem "sg44"}
 		{FsmState "stand"}
 	}
-	{Human "mp/ger/fallschirm_stg" 0xc820
+	{Human "mp/ger/ger_fallschirm_pzfst_stg" 0xc820	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was mp/ger/fallschirm_stg
 		{Position -86.08 -4455.23}
 		{xform zl 88.78}
 		{TexMod "face38"}
@@ -1296,7 +1296,7 @@
 		{LastItem "m1903"}
 		{FsmState "lie"}
 	}
-	{Human "mp/usa/sturmovik_sniper" 0x8089
+	{Human "mp/usa/usa_ranger_sniper" 0x8089	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was mp/usa/sturmovik_sniper
 		{Position 938.68 4299.37}
 		{xform zl -108.75}
 		{TexMod "face12"}
@@ -1882,7 +1882,7 @@
 		{MID 30}
 		{NameId 126 135}
 	}
-	{Human "mp/ger/fallschirm_stg" 0x80ce
+	{Human "mp/ger/ger_fallschirm_pzfst_stg" 0x80ce	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was mp/ger/fallschirm_stg
 		{Position -456.42 -4458.88}
 		{xform zl 90}
 		{TexMod "gertest16"}
@@ -1892,7 +1892,7 @@
 		{LastItem "sg44"}
 		{FsmState "stand"}
 	}
-	{Human "mp/ger/fallschirm_stg" 0xc002
+	{Human "mp/ger/ger_fallschirm_pzfst_stg" 0xc002	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was mp/ger/fallschirm_stg
 		{Position -483.25 -4457.37}
 		{xform zl 90}
 		{Player 1}
@@ -2740,7 +2740,7 @@
 		{Player 1}
 		{MID 182}
 	}
-	{Human "mp/ger/fallschirm_pzfst_stg" 0xc007
+	{Human "mp/ger/ger_fallschirm_pzfst_stg" 0xc007	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was mp/ger/fallschirm_pzfst_stg
 		{Position 434.21 -4456.34}
 		{xform zl 88.02}
 		{TexMod "face33"}
@@ -2750,7 +2750,7 @@
 		{LastItem "sg44"}
 		{FsmState "stand"}
 	}
-	{Human "mp/ger/fallschirm_pzfst_stg" 0xc01d
+	{Human "mp/ger/ger_fallschirm_pzfst_stg" 0xc01d	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was mp/ger/fallschirm_pzfst_stg
 		{Position 434.25 -4431.7}
 		{xform zl 88.02}
 		{TexMod "gertest4"}
@@ -6507,9 +6507,9 @@
 			{item "repair_kit" 2 {cell 0 0}}
 			{item "dynamite" {cell 2 0}}
 			{item "can" filling "fuel" 60 {cell 4 0}}
-			{item "bullet75" "ap" "ammo" 50 {cell 0 2}}
-			{item "bullet75" "fg" "ammo" 27 {cell 0 3}}
-			{item "bullet75" "apcr" "ammo" 5 {cell 0 4}}
+			{item "bullet75" "gerl" "apcbc" "ammo" 37 {cell 0 2}}	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was "bullet75" "ap" "ammo" 50 (no weapon of pz5g takes it; count = def load)
+			{item "bullet75" "gerl" "fg" "ammo" 41 {cell 0 3}}	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was "bullet75" "fg" "ammo" 27 (no weapon of pz5g takes it; count = def load)
+			{item "bullet75" "gerl" "apcr" "ammo" 4 {cell 0 4}}	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was "bullet75" "apcr" "ammo" 5 (no weapon of pz5g takes it; count = def load)
 			{item "mg_mauser" "belt" "ammo" 1350 {cell 0 5}}
 			{item 0x8007 {cell 0 7}{user "mgun"}}
 		}
@@ -6520,9 +6520,9 @@
 			{item "repair_kit" 2 {cell 0 0}}
 			{item "dynamite" {cell 2 0}}
 			{item "can" filling "fuel" 60 {cell 4 0}}
-			{item "bullet88" "ap" "ammo" 50 {cell 0 2}}
-			{item "bullet88" "eng" "fg" "ammo" 27 {cell 0 3}}
-			{item "bullet88" "apcr" "ammo" 5 {cell 0 4}}
+			{item "bullet88" "gerl" "apcbc" "ammo" 40 {cell 0 2}}	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was "bullet88" "ap" "ammo" 50 (no weapon of pz6bh takes it; count = def load)
+			{item "bullet88" "gerl" "fg" "ammo" 40 {cell 0 3}}	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was "bullet88" "eng" "fg" "ammo" 27 (no weapon of pz6bh takes it; count = def load)
+			; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - dropped item "bullet88" "apcr" "ammo" 5 (def has no apcr round for this gun; load follows def)
 			{item 0x809a {cell 0 5}{user "mgun"}}
 			{item "mg_mauser" "belt" "ammo" 650 {cell 0 7}}
 		}
@@ -6533,9 +6533,9 @@
 			{item "repair_kit" 2 {cell 0 0}}
 			{item "dynamite" {cell 2 0}}
 			{item "can" filling "fuel" 60 {cell 4 0}}
-			{item "bullet88" "ap" "ammo" 50 {cell 0 2}}
-			{item "bullet88" "eng" "fg" "ammo" 27 {cell 0 3}}
-			{item "bullet88" "apcr" "ammo" 5 {cell 0 4}}
+			{item "bullet88" "ger" "apcbc" "ammo" 43 {cell 0 2}}	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was "bullet88" "ap" "ammo" 50 (no weapon of pz6e takes it; count = def load)
+			{item "bullet88" "ger" "fg" "ammo" 41 {cell 0 3}}	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was "bullet88" "eng" "fg" "ammo" 27 (no weapon of pz6e takes it; count = def load)
+			{item "bullet88" "ger" "apcr" "ammo" 2 {cell 0 4}}	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was "bullet88" "apcr" "ammo" 5 (no weapon of pz6e takes it; count = def load)
 			{item "mg_mauser" "belt" "ammo" 2925 {cell 0 5}}
 			{item 0x8008 {cell 0 7}{user "mgun"}}
 		}

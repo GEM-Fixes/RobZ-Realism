@@ -332,7 +332,7 @@
 		{LastItem "type99_mg"}
 		{FsmState "stand"}
 	}
-	{Human "mp/jap/elite_takasago_smg2" 0xa04d
+	{Human "mp/jap/jap_elite_takasago_smg2" 0xa04d	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was mp/jap/elite_takasago_smg2
 		{Position -1069.25 -6671.55}
 		{xform zl 90}
 		{Player 1}
@@ -758,7 +758,7 @@
 		{xform zl -48.56}
 		{Impregnability full}
 	}
-	{Human "mp/usa/sturmovik_sniper" 0xc047
+	{Human "mp/usa/usa_ranger_sniper" 0xc047	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was mp/usa/sturmovik_sniper
 		{Position 374.82 5997.55}
 		{xform zl -112.35}
 		{TexMod "face39"}
@@ -937,7 +937,7 @@
 		{NameId 112 61}
 		{LastItem "m3a"}
 	}
-	{Human "mp/jap/elite_takasago_smg2" 0x9005
+	{Human "mp/jap/jap_elite_takasago_smg2" 0x9005	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was mp/jap/elite_takasago_smg2
 		{Position -1037.85 -6671.03}
 		{xform zl 90}
 		{Player 1}
@@ -5947,7 +5947,7 @@
 		{NameId 74 26}
 		{LastItem "m3a"}
 	}
-	{Human "mp/usa/radioman_155" 0x826d
+	{Human "mp/usa/usa_radioman_155" 0x826d	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was mp/usa/radioman_155
 		{Position 827.81 6044.16}
 		{xform zl -101.24}
 		{TexMod "gertest4"}
@@ -11674,7 +11674,7 @@
 			{item "hmgun" "ammo" 2000 {cell 0 6}}
 			{item "bandage" 10 {cell 0 3}}
 			{item "dynamite" {cell 2 2}}
-			{item "springfield_belt" "ammo" 2500 {cell 4 2}}
+			; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - dropped item "springfield_belt" "ammo" 2500 (def item ammo hmgun 200 already held (2000))
 			{item "ammo_box_small_us" 2 {cell 2 6}}
 		}
 	}
@@ -17978,7 +17978,7 @@
 			{item "repair_kit" 2 {cell 0 0}}
 			{item "dynamite" {cell 2 0}}
 			{item "can" filling "fuel" 60 {cell 4 0}}
-			{item "bullet47" "jap" "ap" "ammo" 30 {cell 0 2}}
+			{item "bullet47" "jap" "aphe" "ammo" 30 {cell 0 2}}	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was bullet47 jap ap ammo
 			{item "bullet47" "jap" "aphe" "ammo" 44 {cell 3 2}}
 			{item "bullet47" "jap" "fg" "ammo" 45 {cell 2 3}}
 			{item 0x8031 {cell 0 4}{user "mgun"}}

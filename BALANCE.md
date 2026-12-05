@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzk. Single-player missions: vehicle ammunition follows the unit def load (2026-12-05)
 0zzzzzj. Karl-Geraet: hard to kill, easy to disable (2026-12-05)
 0zzzzzi. Self-propelled artillery MP and CP x 1.25; US 81 mm heavy HE resupply +25 %; WP back to special (2026-12-05)
 0zzzzzh. Towed guns, mortars and MG stands: blast wear pool, many near misses now kill (2026-12-05)
@@ -149,6 +150,21 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzk. Single-player missions: vehicle ammunition follows the unit def load
+
+Owner 2026-12-05: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can
+drop the unsupported from the mission locals". Not run in the game [T]. Tables per unit and per mission:
+notes/robz-singleplayer-missions.md sections 6 and 8. Files: map/single/*/*/0.mi (mission files only).
+
+| point                                   | old                                  | new                                 |
+|-----------------------------------------|--------------------------------------|-------------------------------------|
+| shell or belt no gun of the unit fires  | 370 lines, sat unused in the vehicle | 273 lines: unit def item of the same|
+|                                         |                                      | round class at the def count        |
+| round class the unit def does not carry | e.g. m4a3_75 bullet75 apcr 10        | out (69 lines); the load follows def|
+| valid mission loads and custom counts   | as set by the mission                | unchanged                           |
+| chi-ha47 "bullet47 jap ap" 30           | unknown item                         | bullet47 jap aphe 30 (74 AP in all) |
+| pz4h "bullet75 ger heat" 5              | unknown item (03_ger-marketgarden)   | bullet75 ger heatc 5                |
 
 ## 0zzzzzj. Karl-Geraet: hard to kill, easy to disable
 

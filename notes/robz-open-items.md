@@ -8333,6 +8333,25 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   inside the hit = the shooter; game result [T]. No double count: tag robz_karl_hulk, stock
                   body_destroyed, flag notified_broken [V files]. Alert robz_karl_hulk_crew_left removed. ialint 9 / 9,
                   sdllint 6 / 6.
+            N-239 RESULT 04:44 2026-12-05 single-player missions (job spmissions), owner: "Update the unit
+                  models and ammo loads in singleplayer missions so they arent broken. You can drop the
+                  unsupported from the mission locals", then "for the single player things the tex mods may have
+                  broken too". DONE [T]: 51 missions + 2 base tutorial includes, 279359 references, 0 unresolved
+                  after. 243 soldiers: 30 breeds renamed, 18 closest role [I]; cruisermk1 / 3 -> crusaderi [I]
+                  (battleaxe, tobruk, burma), gunner4 links -> seat1, pictures and .lng names. Ammunition 370 wrong
+                  kind: 273 to def item and count, 69 out, 28 left (def broken). TexMod 12237 lines, 16 fixed.
+                  "Mission locals" = the 0.mi files (only English .lng exists, nothing to delete): unsupported
+                  lines out, no unit dropped. Lint 183 / 183, braces kept. OPEN: (1) OWNER: 7665 soldiers in the
+                  missions stand on 93 base-game breeds (mp/ger/rifle 2225, mp/eng/rifle 871 ...) and show the
+                  vanilla model; their RobZ TexMods (5970 lines) do not apply. Remap them to the current RobZ breed
+                  of the same side and role by mission year? my pick yes, a role table first. (2) OWNER: 01b_jap-
+                  burma enemy cruisers are now crusaderi; m3stuart_early fits Burma 1942 better; my pick switch.
+                  (3) OWNER: the base tutorial units file has 10 wrong-kind ammunition lines; ship a fixed copy in
+                  the mod? my pick yes. (4) finding: defs whose own load their guns cannot fire (a6m_m21_86,
+                  bf109g, p-51mustang, flak38, sdkfz232 bullet20 zenite; humber belt red; pg1, m4a3m, universal_
+                  carrier): unit job. (5) finding: 7 mission text keys missing (reinf_arty_hint). (6) game: notes
+                  section 11. Notes: robz-singleplayer-missions.md, BALANCE.md 0zzzzzk. Records:
+                  E:/arsenal-tmp/wave23/spmissions.records.md.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

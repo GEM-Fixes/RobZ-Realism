@@ -834,7 +834,7 @@
 		{LastItem "mauzer"}
 		{FsmState "stand"}
 	}
-	{Human "mp/ger/sturmovik4b_41" 0xb011
+	{Human "mp/ger/sturmovik2_41" 0xb011	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was mp/ger/sturmovik4b_41
 		{Position 208.48 6655.28}
 		{xform zl -90}
 		{TexMod "gertest17"}
@@ -845,7 +845,7 @@
 		{LastItem "g41"}
 		{FsmState "stand"}
 	}
-	{Human "mp/ger/sturmovik_40" 0xb013
+	{Human "mp/ger/sturmovik5b" 0xb013	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was mp/ger/sturmovik_40
 		{Position 181.95 6653.69}
 		{xform zl -90}
 		{Player 2}
@@ -21666,7 +21666,7 @@
 										}
 										{with_item
 											{type amount}
-											{item "mg_mauzer" "belt" "ammo"}
+											{item "mg_mauser" "belt" "ammo"}	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was mg_mauzer belt ammo
 											{min 1}
 										}
 									}

@@ -11159,7 +11159,7 @@
 			{item "repair_kit" 2 {cell 0 0}}
 			{item "dynamite" {cell 2 0}}
 			{item "can" filling "fuel" 60 {cell 4 0}}
-			{item "bullet105" "fg" "ammo" 60 {cell 0 2}}
+			{item "bullet105" "us" "fg" "ammo" 12 {cell 0 2}}	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was "bullet105" "fg" "ammo" 60 (no weapon of m7 takes it; count = def load)
 			{item 0x8071 {cell 0 3}{user "mgun"}}
 			{item "hmgun" "ammo" 1500 {cell 0 5}}
 		}
@@ -11170,7 +11170,7 @@
 			{item "repair_kit" 2 {cell 0 0}}
 			{item "dynamite" {cell 2 0}}
 			{item "can" filling "fuel" 60 {cell 4 0}}
-			{item "bullet105" "fg" "ammo" 60 {cell 0 2}}
+			{item "bullet105" "us" "fg" "ammo" 12 {cell 0 2}}	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was "bullet105" "fg" "ammo" 60 (no weapon of m7 takes it; count = def load)
 			{item 0x8073 {cell 0 3}{user "mgun"}}
 			{item "hmgun" "ammo" 1500 {cell 0 5}}
 		}
@@ -12179,8 +12179,8 @@
 			{item "type99_mag" "ammo" 3000 {cell 4 0}}
 			{item "type99_mag" "ammo" 3000 {cell 5 0}}
 			{item "dynamite" {cell 0 2}}
-			{item "type97_mag" "ammo" 2000 {cell 2 2}}
-			{item "type97_mag" "ammo" 2000 {cell 3 2}}
+			; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - dropped item "type97_mag" "ammo" 2000 (def item ammo type99_mag 4800 already held (6000))
+			; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - dropped item "type97_mag" "ammo" 2000 (def item ammo type99_mag 4800 already held (6000))
 		}
 	}
 	{Inventory 0x8166
@@ -12582,7 +12582,7 @@
 			{item "repair_kit" 2 {cell 0 0}}
 			{item "dynamite" {cell 2 0}}
 			{item "can" filling "fuel" 60 {cell 4 0}}
-			{item "bullet75" "us" "fg" "art" "ammo" 60 {cell 0 2}}
+			{item "bullet75" "usm8" "fg" "ammo" 30 {cell 0 2}}	; 2026-12-05 owner: "Update the unit models and ammo loads in singleplayer missions so they arent broken. You can drop the unsupported from the mission locals" - was "bullet75" "us" "fg" "art" "ammo" 60 (no weapon of lvt4 takes it; count = def load)
 			{item 0x80c5 {cell 0 3}{user "mgun"}}
 			{item "hmgun" "ammo" 2550 {cell 0 5}}
 			{item "springfield_belt" "ammo" 3200 {cell 2 5}}
