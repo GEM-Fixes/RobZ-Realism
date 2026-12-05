@@ -56,6 +56,26 @@
 		{Player 0}
 		{MID 3}
 	}
+	; 2026-12-04 spawnfix (owner: "Add spawns to the maps"): new point a4 (team a order 4), copied from battle_zones a4 (a1-a3 are the same in both modes)
+	{Entity "map_point" 0x8100
+		{Position -737.73 -4359.41}
+		{xform zl 87.14}
+		{Extender "map_point"
+			{name a4}
+			{team a}
+			{zoneA 0}
+			{zoneB 0}
+			{phase 0}
+			{order 4}
+			{visor SpawnPoint}
+			{allow
+				{enableCapture}
+				{enableRelease}
+			}
+		}
+		{Player 0}
+		{MID 7}
+	}
 	{Entity "map_point" 0x8003
 		{Position 3578.97 4433.37}
 		{xform zl -87.92}
@@ -112,6 +132,26 @@
 		}
 		{Player 0}
 		{MID 6}
+	}
+	; 2026-12-04 spawnfix (owner: "Add spawns to the maps"): new point b4 (team b order 4), copied from battle_zones b4 (b1-b3 are the same in both modes)
+	{Entity "map_point" 0x8101
+		{Position 1491.17 4447.76}
+		{xform zl -87.92}
+		{Extender "map_point"
+			{name b4}
+			{team b}
+			{zoneA 0}
+			{zoneB 0}
+			{phase 0}
+			{order 4}
+			{visor SpawnPoint}
+			{allow
+				{enableCapture}
+				{enableRelease}
+			}
+		}
+		{Player 0}
+		{MID 8}
 	}
 	{Tags "keep_places_without_door" 0x10a7}
 	{Tags "keep_places_without_door" 0x2330}

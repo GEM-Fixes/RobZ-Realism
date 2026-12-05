@@ -14,8 +14,11 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzg. 8.8 cm Pak 43 and 100 mm BS-3: gun traverse 0.0005 -> 0.0007 (2026-12-04)
+
 0zzzze. Lobby map names: player count set to the real lobby limit on 4 maps (2026-12-04)
 
+0zzzzd. Multiplayer spawn points: every mode of 21 maps up to its lobby size (2026-12-04)
 0zzzzc. Buy card prices set from their ;{price} comment lines; price rule and pricecheck (2026-12-04)
 0zzzza. Bleeding in two classes: minor at 1/4, worsening to major, fragment wounds by blast zone (2026-12-04)
 0zzzz. Anti-tank rifle loads: SAS 20 + 20, Paramarines 20, named rifleman assistants (2026-12-04)
@@ -115,6 +118,17 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
 
+## 0zzzzg. 8.8 cm Pak 43 and 100 mm BS-3: gun traverse 0.0005 -> 0.0007
+
+Owner 2026-12-04: "increase pak43 and BS3 gun traverse from 0.0005 to 0.0007". Not run in the game [T].
+
+| File                                   | Key                    | Old    | New    |
+|----------------------------------------|------------------------|--------|--------|
+| entity/-vehicle/cannon/pak43/pak43.def | {bone "turret"} speed  | 0.0005 | 0.0007 |
+| entity/-vehicle/cannon/bs3/bs3.def     | {bone "turret"} speed  | 0.0005 | 0.0007 |
+
+Not changed: pak43_vet.def, bs3_guard.def (they carry their own higher speeds), the elevation speed (gun_rot).
+
 ## 0zzzze. Lobby map names: player count set to the real lobby limit on 4 maps
 
 Owner 2026-12-04: "Adjust the localization name to change the XvX in the left half of the name to the correct amounts
@@ -136,6 +150,42 @@ override, default 16). The 4 that differed (all single-mode battle_zones maps, o
 Kept: the coloured XvX on the right (a play-size mark, red when below full), so Melting Pot, Russian Summer and
 Sainte-Mere-Eglise now show a green size below the full count. Undo: E:/arsenal-tmp/wave23/mapnames/orig/ or the
 comment above each key. Nothing run in the game [T].
+
+## 0zzzzd. Multiplayer spawn points: every mode of 21 maps up to its lobby size
+
+Owner 2026-12-04: "Add spawns to the maps".
+Scope, owner: "you also need to do assault zones and frontlines for these".
+Size, owner: "Assault zones was the actual size reference you should have been using".
+Size of a map = the Assault Zones (battle_zones) lobby limit; per team half of it. Each player of team T in slot n
+needs a map_point {team T} {order n} in every mode (frontline: team b in each retreat phase too), else the match
+fails at start. In RobZ all modes of a map read the same limit (map.info), so nothing else changes.
+
+| map                      | mode(s)            | slots per team | before (a/b)     | now |
+|--------------------------|--------------------|----------------|------------------|-----|
+| 3v3_alexandria           | combat, bz         | 3              | 6/0 (labels)     | 3/3 |
+| 3v3_tobruk_outskirts     | combat             | 3              | 2/2              | 3/3 |
+| 4v4_satsinsgerad         | combat             | 4              | 3/3              | 4/4 |
+| 4v4_stanlingrad_2        | combat             | 4              | b4 missing       | 4/4 |
+| 5v5_astrakhan, _remixed  | combat             | 5              | 3/3              | 5/5 |
+| 5v5_warfare3_remix       | combat, bz         | 5              | 4/4              | 5/5 |
+| 6v6_bulge                | combat             | 6              | 5/5              | 6/6 |
+| 6v6_bulge_remix          | combat             | 6              | 5/5              | 6/6 |
+| 6v6_bulge_remix3         | combat             | 6              | 5/5              | 6/6 |
+| 6v6_bulge_remix2         | combat; bz label   | 6              | 5/5; b6 missing  | 6/6 |
+| 6v6_kalinina             | combat             | 6              | 4/4              | 6/6 |
+| 6v6_pomorze              | combat             | 6              | a3 a6 b5 missing | 6/6 |
+| 6v6_warfare_3            | combat             | 6              | 4/4              | 6/6 |
+| 6v6_westland             | combat             | 6              | 4/4              | 6/6 |
+| 8v8_country_fields       | combat             | 8              | 5/5              | 8/8 |
+| 8v8_lombardy2            | combat             | 8              | 16/0 (labels)    | 8/8 |
+| 8v8_moldova, _144mid     | combat             | 8              | 5/5              | 8/8 |
+| 8v8_warfare_2            | combat; bz label   | 8              | 5/5; a8 missing  | 8/8 |
+| a_frontlines/5v5_factory | frontline phase 3  | 5              | b3, b5 missing   | ok  |
+
+bz = battle_zones (Assault Zones). Where the positions came from, per point: notes/robz-map-spawns.md. All 207 RobZ
+maps checked (notes/robz-map-sizes.tsv): none short, limits and lobby name <N>P agree. Not built: Frontlines on
+the 20 maps (no file), Combat / Assault Zones on 5v5_factory. Undo: E:/arsenal-tmp/wave23/spawnfix/orig/ or the
+dated comment above each point. Nothing run in the game [T].
 
 ## 0zzzzc. Buy card prices set from their ;{price} comment lines; price rule and pricecheck
 

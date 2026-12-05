@@ -18,16 +18,17 @@
 		{Player 0}
 		{MID 1}
 	}
+	; 2026-12-04 spawnfix (owner: "Add spawns to the maps"): point b5 order 5 to b4 order 4: lobby is 4v4 and team b had no order 4
 	{Entity "map_point" 0xe001
 		{Position -9039.33 11707}
 		{xform zl -93.97}
 		{Extender "map_point"
-			{name b5}
+			{name b4}
 			{team b}
 			{zoneA 0}
 			{zoneB 0}
 			{phase 0}
-			{order 5}
+			{order 4}
 			{visor SpawnPoint}
 			{allow
 				{enableCapture}

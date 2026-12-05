@@ -94,6 +94,66 @@
 		{Player 0}
 		{MID 18}
 	}
+	; 2026-12-04 spawnfix (owner: "Add spawns to the maps"): new point a6 (team a order 6), battle_zones a6 moved by the same shift as a1-a5 (combat = battle_zones moved; a raw copy would sit on a1)
+	{Entity "map_point" 0x8100
+		{Position -7547.34 7487.58}
+		{xform zl -93.09}
+		{Extender "map_point"
+			{name a6}
+			{team a}
+			{zoneA 0}
+			{zoneB 0}
+			{phase 0}
+			{order 6}
+			{visor SpawnPoint}
+			{allow
+				{enableCapture}
+				{enableRelease}
+			}
+		}
+		{Player 0}
+		{MID 24}
+	}
+	; 2026-12-04 spawnfix (owner: "Add spawns to the maps"): new point a7 (team a order 7), battle_zones a7 moved by the same shift as a1-a5 (combat = battle_zones moved; a raw copy would sit on a1)
+	{Entity "map_point" 0x8101
+		{Position -7820.73 7465.54}
+		{xform zl -93.09}
+		{Extender "map_point"
+			{name a7}
+			{team a}
+			{zoneA 0}
+			{zoneB 0}
+			{phase 0}
+			{order 7}
+			{visor SpawnPoint}
+			{allow
+				{enableCapture}
+				{enableRelease}
+			}
+		}
+		{Player 0}
+		{MID 25}
+	}
+	; 2026-12-04 spawnfix (owner: "Add spawns to the maps"): new point a8 (team a order 8), battle_zones a8 moved by the same shift as a1-a5 (combat = battle_zones moved; a raw copy would sit on a1)
+	{Entity "map_point" 0x8102
+		{Position -8199.41 7396.36}
+		{xform zl -93.09}
+		{Extender "map_point"
+			{name a8}
+			{team a}
+			{zoneA 0}
+			{zoneB 0}
+			{phase 0}
+			{order 8}
+			{visor SpawnPoint}
+			{allow
+				{enableCapture}
+				{enableRelease}
+			}
+		}
+		{Player 0}
+		{MID 26}
+	}
 	{Entity "map_point" 0xa004
 		{Position 5854.45 -5668.64 -0.1}
 		{xform zl 89.3}
@@ -188,6 +248,66 @@
 		}
 		{Player 0}
 		{MID 23}
+	}
+	; 2026-12-04 spawnfix (owner: "Add spawns to the maps"): new point b6 (team b order 6), battle_zones b6 moved by the same shift as b1-b5 (combat = battle_zones moved)
+	{Entity "map_point" 0x8103
+		{Position 6696.53 -5517.11}
+		{xform zl 89.3}
+		{Extender "map_point"
+			{name b6}
+			{team b}
+			{zoneA 0}
+			{zoneB 0}
+			{phase 0}
+			{order 6}
+			{visor SpawnPoint}
+			{allow
+				{enableCapture}
+				{enableRelease}
+			}
+		}
+		{Player 0}
+		{MID 27}
+	}
+	; 2026-12-04 spawnfix (owner: "Add spawns to the maps"): new point b7 (team b order 7), battle_zones b7 moved by the same shift as b1-b5 (combat = battle_zones moved)
+	{Entity "map_point" 0x8104
+		{Position 7046.73 -5494.78}
+		{xform zl 89.3}
+		{Extender "map_point"
+			{name b7}
+			{team b}
+			{zoneA 0}
+			{zoneB 0}
+			{phase 0}
+			{order 7}
+			{visor SpawnPoint}
+			{allow
+				{enableCapture}
+				{enableRelease}
+			}
+		}
+		{Player 0}
+		{MID 28}
+	}
+	; 2026-12-04 spawnfix (owner: "Add spawns to the maps"): new point b8 (team b order 8), battle_zones b8 moved by the same shift as b1-b5 (combat = battle_zones moved)
+	{Entity "map_point" 0x8105
+		{Position 7421.23 -5477.83}
+		{xform zl 89.3}
+		{Extender "map_point"
+			{name b8}
+			{team b}
+			{zoneA 0}
+			{zoneB 0}
+			{phase 0}
+			{order 8}
+			{visor SpawnPoint}
+			{allow
+				{enableCapture}
+				{enableRelease}
+			}
+		}
+		{Player 0}
+		{MID 29}
 	}
 	{Tags "keep_places_without_door" 0x2009}
 	{Tags "keep_places_without_door" 0x84}

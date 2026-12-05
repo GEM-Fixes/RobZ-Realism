@@ -37,6 +37,66 @@
 		{Player 0}
 		{MID 2}
 	}
+	; 2026-12-04 spawnfix (owner: "Add spawns to the maps"): new point b6 (team b order 6), copied from battle_zones b6
+	{Entity "map_point" 0x8103
+		{Position -9833.06 277.35}
+		{xform zl 2.53}
+		{Extender "map_point"
+			{name b6}
+			{team b}
+			{zoneA 0}
+			{zoneB 0}
+			{phase 0}
+			{order 6}
+			{visor SpawnPoint}
+			{allow
+				{enableCapture}
+				{enableRelease}
+			}
+		}
+		{Player 0}
+		{MID 50}
+	}
+	; 2026-12-04 spawnfix (owner: "Add spawns to the maps"): new point b7 (team b order 7), copied from battle_zones b7
+	{Entity "map_point" 0x8104
+		{Position -10010 424.48}
+		{xform zl -2.73}
+		{Extender "map_point"
+			{name b7}
+			{team b}
+			{zoneA 0}
+			{zoneB 0}
+			{phase 0}
+			{order 7}
+			{visor SpawnPoint}
+			{allow
+				{enableCapture}
+				{enableRelease}
+			}
+		}
+		{Player 0}
+		{MID 51}
+	}
+	; 2026-12-04 spawnfix (owner: "Add spawns to the maps"): new point b8 (team b order 8), copied from battle_zones b8
+	{Entity "map_point" 0x8105
+		{Position -10254.7 508.32}
+		{xform zl -0.36}
+		{Extender "map_point"
+			{name b8}
+			{team b}
+			{zoneA 0}
+			{zoneB 0}
+			{phase 0}
+			{order 8}
+			{visor SpawnPoint}
+			{allow
+				{enableCapture}
+				{enableRelease}
+			}
+		}
+		{Player 0}
+		{MID 52}
+	}
 	{Entity "map_point" 0x802d
 		{Position -12042.2 -834.93}
 		{xform zl -2.72}
@@ -131,6 +191,66 @@
 		}
 		{Player 0}
 		{MID 15}
+	}
+	; 2026-12-04 spawnfix (owner: "Add spawns to the maps"): new point a6 (team a order 6), copied from battle_zones a6
+	{Entity "map_point" 0x8100
+		{Position 7855.4 -146.3}
+		{xform zl 179.98}
+		{Extender "map_point"
+			{name a6}
+			{team a}
+			{zoneA 0}
+			{zoneB 0}
+			{phase 0}
+			{order 6}
+			{visor SpawnPoint}
+			{allow
+				{enableCapture}
+				{enableRelease}
+			}
+		}
+		{Player 0}
+		{MID 47}
+	}
+	; 2026-12-04 spawnfix (owner: "Add spawns to the maps"): new point a7 (team a order 7), copied from battle_zones a7
+	{Entity "map_point" 0x8101
+		{Position 7663.1 26.9}
+		{xform zl 178.45}
+		{Extender "map_point"
+			{name a7}
+			{team a}
+			{zoneA 0}
+			{zoneB 0}
+			{phase 0}
+			{order 7}
+			{visor SpawnPoint}
+			{allow
+				{enableCapture}
+				{enableRelease}
+			}
+		}
+		{Player 0}
+		{MID 48}
+	}
+	; 2026-12-04 spawnfix (owner: "Add spawns to the maps"): new point a8 (team a order 8), copied from battle_zones a8 (its order fixed to 8 in this job)
+	{Entity "map_point" 0x8102
+		{Position 8034.9 -328.79}
+		{xform zl 175.06}
+		{Extender "map_point"
+			{name a8}
+			{team a}
+			{zoneA 0}
+			{zoneB 0}
+			{phase 0}
+			{order 8}
+			{visor SpawnPoint}
+			{allow
+				{enableCapture}
+				{enableRelease}
+			}
+		}
+		{Player 0}
+		{MID 49}
 	}
 	{Entity "map_point" 0x8007
 		{Position 9752.01 181.29}

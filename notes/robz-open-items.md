@@ -7509,6 +7509,39 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   Owner to say: right-hand green size on Melting Pot 4v4, Russian Summer 6v6, Sainte-Mere-Eglise
                   6v6 (below full 5v5 / 7v7 / 8v8 now): change too or keep as play-size marks?
                   Game tests: lobby list shows 4P / 10P / 14P / 16P on those maps (pack the mod first).
+            N-188a OWNER 23:14 2026-12-04 "Things like miners, light mortars, and tankmen, radiomen, mine
+                  disposals in the singlebuys are manually priced since they are specialist
+                  equipment."; "Analayze why some squads got masssive price hikes". To do: put
+                  the old hand price back on those specialist cards and mark their comment line
+                  {manual} (after the Paramarine job, same unit lists); analysis job pricewhy
+                  running (read only), report E:/arsenal-tmp/wave23/pricewhy/report.md.
+                  Also from the owner today: "you also need to do assault zones and frontlines
+                  for these" (map spawns and names: passed to both jobs).
+                  OPEN, asked as Set 166: coloured size on the right of the names of Melting Pot,
+                  Russian Summer, Sainte-Mere-Eglise reads below the lobby limit (my pick: keep).
+            N-189 RESULT 23:17 2026-12-04 map spawn points (job spawnfix), owner: "Add spawns to the maps".
+                  Scope, owner: "you also need to do assault zones and frontlines for these".
+                  Size, owner: "Assault zones was the actual size reference you should have been using".
+                  Records E:/arsenal-tmp/wave23/spawnfix.records.md; notes/robz-map-spawns.md, robz-map-sizes.tsv;
+                  CHANGES, BALANCE 0zzzzd. [T] nothing run in the game.
+                  RULE: slot n of team T needs map_point {team T} {order n} in each mode (frontline: b in every
+                  retreat phase); size = Assault Zones (battle_zones) limit; RobZ modes all share map.info.
+                  DONE, labels: 3v3_alexandria both modes (east group to b), 8v8_lombardy2 combat (b1-b8 team b),
+                  4v4_stanlingrad_2 combat b5 -> b4, 6v6_bulge_remix2 bz b6 order 6, 6v6_pomorze combat a8 -> a3,
+                  a7 -> a6, b7 -> b5, 8v8_warfare_2 bz a8 order 8, 5v5_factory phase 3 b33 / b35 orders 3 / 5.
+                  DONE, 60 new points (18 files): from bz points of the same map (satsinsgerad, astrakhan x2, bulge
+                  x4, kalinina, warfare_3, westland, warfare_2), bz moved by the team offset (country_fields,
+                  moldova 2nd row; b = mirror of a; 144mid row on the centre side), line continued (tobruk,
+                  warfare3_remix combat + bz). Comment line above each point (; legal in .mi, SDL lexer).
+                  CHECK: checker 534 rows, none short; 207 RobZ maps: no mode below the bz size, <N>P all match.
+                  OPEN [I]: placement checked for bounds, spacing and nearby entities only (no height or water
+                  depth): astrakhan b5 by reeds, warfare_2 a7 by a railroad bridge (both used in bz already);
+                  some copied points far from the combat group (warfare_3, westland, warfare_2).
+                  Owner to say: Frontlines for the 20 maps (no file); Combat / Assault Zones for 5v5_factory.
+                  Game tests: notes/robz-map-spawns.md (full lobbies, last slot first, game.log).
+            N-192 RESULT 23:19 2026-12-04 owner: "increase pak43 and BS3 gun traverse from 0.0005 to 0.0007". Done in
+                  pak43.def and bs3.def ({bone "turret"} speed), committed. [T] not run in the game.
+                  pak43_vet.def and bs3_guard.def left: own values, not 0.0005.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

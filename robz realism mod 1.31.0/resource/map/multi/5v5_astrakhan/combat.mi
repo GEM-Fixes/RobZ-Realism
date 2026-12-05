@@ -18,6 +18,46 @@
 		{Player 0}
 		{MID 15}
 	}
+	; 2026-12-04 spawnfix (owner: "Add spawns to the maps"): new point a4 (team a order 4), copied from 5v5_astrakhan battle_zones a4
+	{Entity "map_point" 0x8100
+		{Position -4621.38 5546.03}
+		{xform zl -90.98}
+		{Extender "map_point"
+			{name a4}
+			{team a}
+			{zoneA 0}
+			{zoneB 0}
+			{phase 0}
+			{order 4}
+			{visor SpawnPoint}
+			{allow
+				{enableCapture}
+				{enableRelease}
+			}
+		}
+		{Player 0}
+		{MID 23}
+	}
+	; 2026-12-04 spawnfix (owner: "Add spawns to the maps"): new point a5 (team a order 5), copied from 5v5_astrakhan battle_zones a5
+	{Entity "map_point" 0x8101
+		{Position -65.99 5649.51}
+		{xform zl -90.98}
+		{Extender "map_point"
+			{name a5}
+			{team a}
+			{zoneA 0}
+			{zoneB 0}
+			{phase 0}
+			{order 5}
+			{visor SpawnPoint}
+			{allow
+				{enableCapture}
+				{enableRelease}
+			}
+		}
+		{Player 0}
+		{MID 24}
+	}
 	{Entity "map_point" 0xc002
 		{Position -2938.26 5437.74}
 		{xform zl -86.91}
@@ -112,6 +152,46 @@
 		}
 		{Player 0}
 		{MID 22}
+	}
+	; 2026-12-04 spawnfix (owner: "Add spawns to the maps"): new point b4 (team b order 4), copied from 5v5_astrakhan battle_zones b4
+	{Entity "map_point" 0x8102
+		{Position 4799.29 -7002.22}
+		{xform zl 89}
+		{Extender "map_point"
+			{name b4}
+			{team b}
+			{zoneA 0}
+			{zoneB 0}
+			{phase 0}
+			{order 4}
+			{visor SpawnPoint}
+			{allow
+				{enableCapture}
+				{enableRelease}
+			}
+		}
+		{Player 0}
+		{MID 25}
+	}
+	; 2026-12-04 spawnfix (owner: "Add spawns to the maps"): new point b5 (team b order 5), copied from 5v5_astrakhan battle_zones b5
+	{Entity "map_point" 0x8103
+		{Position 40.99 -7074.43}
+		{xform zl 89}
+		{Extender "map_point"
+			{name b5}
+			{team b}
+			{zoneA 0}
+			{zoneB 0}
+			{phase 0}
+			{order 5}
+			{visor SpawnPoint}
+			{allow
+				{enableCapture}
+				{enableRelease}
+			}
+		}
+		{Player 0}
+		{MID 26}
 	}
 	{Tags "keep_places_without_door" 0x9f1}
 	{Tags "keep_places_without_door" 0xa35}

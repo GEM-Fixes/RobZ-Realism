@@ -89,6 +89,63 @@
 		{Player 0}
 		{MID 16}
 	}
+	; 2026-12-04 spawnfix (owner: "Add spawns to the maps"): new point a6 (team a order 6), battle_zones a6 moved by the a1-a4 shift: 2nd row behind the a1-a5 line (the line itself runs off the map)
+	{Entity "map_point" 0x8100
+		{Position 7427.94 8529.69}
+		{xform zl -147.81}
+		{Extender "map_point"
+			{team a}
+			{zoneA 0}
+			{zoneB 0}
+			{phase 0}
+			{order 6}
+			{visor SpawnPoint}
+			{allow
+				{enableCapture}
+				{enableRelease}
+			}
+		}
+		{Player 0}
+		{MID 22}
+	}
+	; 2026-12-04 spawnfix (owner: "Add spawns to the maps"): new point a7 (team a order 7), battle_zones a7 moved by the a1-a4 shift: 2nd row behind the a1-a5 line (the line itself runs off the map)
+	{Entity "map_point" 0x8101
+		{Position 7915.74 8201.45}
+		{xform zl -147.81}
+		{Extender "map_point"
+			{team a}
+			{zoneA 0}
+			{zoneB 0}
+			{phase 0}
+			{order 7}
+			{visor SpawnPoint}
+			{allow
+				{enableCapture}
+				{enableRelease}
+			}
+		}
+		{Player 0}
+		{MID 23}
+	}
+	; 2026-12-04 spawnfix (owner: "Add spawns to the maps"): new point a8 (team a order 8), battle_zones a8 moved by the a1-a4 shift: 2nd row behind the a1-a5 line (the line itself runs off the map)
+	{Entity "map_point" 0x8102
+		{Position 8341.62 7682.1}
+		{xform zl -147.81}
+		{Extender "map_point"
+			{team a}
+			{zoneA 0}
+			{zoneB 0}
+			{phase 0}
+			{order 8}
+			{visor SpawnPoint}
+			{allow
+				{enableCapture}
+				{enableRelease}
+			}
+		}
+		{Player 0}
+		{MID 24}
+	}
 	{Entity "map_point" 0xc000
 		{Position -6482.32 -8576.92 0.03}
 		{xform zl 32.2}
@@ -178,6 +235,63 @@
 		}
 		{Player 0}
 		{MID 21}
+	}
+	; 2026-12-04 spawnfix (owner: "Add spawns to the maps"): new point b6 (team b order 6), mirror of new a6 (b1-b5 are the exact point mirror of a1-a5)
+	{Entity "map_point" 0x8103
+		{Position -7023.87 -8743.09}
+		{xform zl 32.2}
+		{Extender "map_point"
+			{team b}
+			{zoneA 0}
+			{zoneB 0}
+			{phase 0}
+			{order 6}
+			{visor SpawnPoint}
+			{allow
+				{enableCapture}
+				{enableRelease}
+			}
+		}
+		{Player 0}
+		{MID 25}
+	}
+	; 2026-12-04 spawnfix (owner: "Add spawns to the maps"): new point b7 (team b order 7), mirror of new a7 (b1-b5 are the exact point mirror of a1-a5)
+	{Entity "map_point" 0x8104
+		{Position -7511.67 -8414.85}
+		{xform zl 32.2}
+		{Extender "map_point"
+			{team b}
+			{zoneA 0}
+			{zoneB 0}
+			{phase 0}
+			{order 7}
+			{visor SpawnPoint}
+			{allow
+				{enableCapture}
+				{enableRelease}
+			}
+		}
+		{Player 0}
+		{MID 26}
+	}
+	; 2026-12-04 spawnfix (owner: "Add spawns to the maps"): new point b8 (team b order 8), mirror of new a8 (b1-b5 are the exact point mirror of a1-a5)
+	{Entity "map_point" 0x8105
+		{Position -7937.55 -7895.5}
+		{xform zl 32.2}
+		{Extender "map_point"
+			{team b}
+			{zoneA 0}
+			{zoneB 0}
+			{phase 0}
+			{order 8}
+			{visor SpawnPoint}
+			{allow
+				{enableCapture}
+				{enableRelease}
+			}
+		}
+		{Player 0}
+		{MID 27}
 	}
 	{Tags "keep_places_without_door" 0x4069}
 	{Tags "keep_places_without_door" 0x40a5}

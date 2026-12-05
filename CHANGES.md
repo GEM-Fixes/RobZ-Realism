@@ -11,6 +11,32 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## 8.8 cm Pak 43 and 100 mm BS-3: faster gun traverse (wave 23, 2026-12-04, not run in the game)
+
+- Owner: "increase pak43 and BS3 gun traverse from 0.0005 to 0.0007".
+- entity/-vehicle/cannon/pak43/pak43.def and bs3/bs3.def: {bone "turret"} {speed 0.0005 -> 0.0007}.
+- Not changed: pak43_vet.def and bs3_guard.def (own higher values already), gun_rot (elevation) speed.
+- BALANCE.md topic 0zzzzg, open items N-192.
+
+## Multiplayer spawn points: every mode of 21 maps up to its lobby size (wave 23, 2026-12-04, not run in the game)
+
+- Owner: "Add spawns to the maps". Scope, owner: "you also need to do assault zones and frontlines for these".
+  Size, owner: "Assault zones was the actual size reference you should have been using".
+- Rule: each player in team slot n needs a map_point {team a|b} {order n}, else the match fails at start
+  ("MapPoint not found"). Size = Assault Zones (battle_zones) lobby limit; all modes of a RobZ map share it.
+- Wrong keys fixed (no new points): 3v3_alexandria both modes (east group to team b), 8v8_lombardy2 combat
+  (b1-b8 said team a), 4v4_stanlingrad_2 combat (b5 -> b4), 6v6_bulge_remix2 assault zones (b6 order 2 -> 6),
+  6v6_pomorze combat (a8 -> a3, a7 -> a6, b7 -> b5), 8v8_warfare_2 assault zones (a8 order 3 -> 8),
+  a_frontlines/5v5_factory phase 3 (b33, b35 orders 3, 5).
+- 60 new points in 18 mode files (17 maps): combat of 3v3_tobruk_outskirts, 4v4_satsinsgerad, 5v5_astrakhan,
+  5v5_astrakhan_remixed, 5v5_warfare3_remix (+ its assault zones), 6v6_bulge, _remix, _remix2, _remix3,
+  6v6_kalinina, 6v6_warfare_3, 6v6_westland, 8v8_country_fields, 8v8_moldova, 8v8_moldova_144mid, 8v8_warfare_2.
+  Positions from the assault zones points of the same map where they exist, else the line continued.
+- Check: all 534 map+mode rows covered; all 207 RobZ maps: no mode below the assault zones size, no lobby name
+  <N>P off. No new modes built: the 20 maps have no frontline file, 5v5_factory has only frontline (owner).
+- Files: 25 .mi under resource/map/multi, comment line above each point. Notes notes/robz-map-spawns.md,
+  notes/robz-map-sizes.tsv; BALANCE 0zzzzd; open: N-189. Records E:/arsenal-tmp/wave23/spawnfix.records.md.
+
 ## Lobby map names: player count set to the real lobby limit on 4 maps (wave 23, 2026-12-04, not run in the game)
 
 - Owner: "Adjust the localization name to change the XvX in the left half of the name to the correct amounts as well."

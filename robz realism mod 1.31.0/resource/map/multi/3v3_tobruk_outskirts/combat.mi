@@ -56,6 +56,26 @@
 		{Player 0}
 		{MID 4}
 	}
+	; 2026-12-04 spawnfix (owner: "Add spawns to the maps"): new point b3 (team b order 3), line b1-b2 continued by the same gap
+	{Entity "map_point" 0x8101
+		{Position -1759.01 -7830.76}
+		{xform zl 89.35}
+		{Extender "map_point"
+			{name b3}
+			{team b}
+			{zoneA 0}
+			{zoneB 0}
+			{phase 0}
+			{order 3}
+			{visor SpawnPoint}
+			{allow
+				{enableCapture}
+				{enableRelease}
+			}
+		}
+		{Player 0}
+		{MID 7}
+	}
 	{Entity "map_point" 0x8004
 		{Position -1210.5 5237.07}
 		{xform zl -87.03}
@@ -74,6 +94,26 @@
 		}
 		{Player 0}
 		{MID 5}
+	}
+	; 2026-12-04 spawnfix (owner: "Add spawns to the maps"): new point a3 (team a order 3), line a1-a2 continued by the same gap
+	{Entity "map_point" 0x8100
+		{Position 1012.44 5478.35}
+		{xform zl -87.03}
+		{Extender "map_point"
+			{name a3}
+			{team a}
+			{zoneA 0}
+			{zoneB 0}
+			{phase 0}
+			{order 3}
+			{visor SpawnPoint}
+			{allow
+				{enableCapture}
+				{enableRelease}
+			}
+		}
+		{Player 0}
+		{MID 6}
 	}
 	{Entity "shellhole_dead_car2" 0xba05
 		{Position -959.4 -1889.85 2.6}

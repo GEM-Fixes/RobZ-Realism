@@ -75,6 +75,46 @@
 		{Player 0}
 		{MID 8}
 	}
+	; 2026-12-04 spawnfix (owner: "Add spawns to the maps"): new point a5 (team a order 5), copied from battle_zones a5
+	{Entity "map_point" 0x8100
+		{Position -3619.34 -7178.37}
+		{xform zl 86.81}
+		{Extender "map_point"
+			{name a5}
+			{team a}
+			{zoneA 0}
+			{zoneB 0}
+			{phase 0}
+			{order 5}
+			{visor SpawnPoint}
+			{allow
+				{enableCapture}
+				{enableRelease}
+			}
+		}
+		{Player 0}
+		{MID 47}
+	}
+	; 2026-12-04 spawnfix (owner: "Add spawns to the maps"): new point a6 (team a order 6), copied from battle_zones a6
+	{Entity "map_point" 0x8101
+		{Position -4376.1 -7202.45}
+		{xform zl 86.81}
+		{Extender "map_point"
+			{name a6}
+			{team a}
+			{zoneA 0}
+			{zoneB 0}
+			{phase 0}
+			{order 6}
+			{visor SpawnPoint}
+			{allow
+				{enableCapture}
+				{enableRelease}
+			}
+		}
+		{Player 0}
+		{MID 48}
+	}
 	{Entity "map_point" 0x8014
 		{Position -4659.59 6988.87}
 		{xform zl -90}
@@ -131,6 +171,46 @@
 		}
 		{Player 0}
 		{MID 9}
+	}
+	; 2026-12-04 spawnfix (owner: "Add spawns to the maps"): new point b5 (team b order 5), copied from battle_zones b5
+	{Entity "map_point" 0x8102
+		{Position 416.67 7123.25}
+		{xform zl -90}
+		{Extender "map_point"
+			{name b5}
+			{team b}
+			{zoneA 0}
+			{zoneB 0}
+			{phase 0}
+			{order 5}
+			{visor SpawnPoint}
+			{allow
+				{enableCapture}
+				{enableRelease}
+			}
+		}
+		{Player 0}
+		{MID 49}
+	}
+	; 2026-12-04 spawnfix (owner: "Add spawns to the maps"): new point b6 (team b order 6), copied from battle_zones b6
+	{Entity "map_point" 0x8103
+		{Position 1066.99 7129.31}
+		{xform zl -90}
+		{Extender "map_point"
+			{name b6}
+			{team b}
+			{zoneA 0}
+			{zoneB 0}
+			{phase 0}
+			{order 6}
+			{visor SpawnPoint}
+			{allow
+				{enableCapture}
+				{enableRelease}
+			}
+		}
+		{Player 0}
+		{MID 50}
 	}
 	{Entity "map_point" 0x802c
 		{Position 4523.43 6960.45}

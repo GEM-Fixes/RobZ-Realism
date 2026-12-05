@@ -782,6 +782,26 @@
 		{Player 0}
 		{MID 29}
 	}
+	; 2026-12-04 spawnfix (owner: "Add spawns to the maps"): new point a5 (team a order 5), combat line a1-a4 continued by the average gap (same spot as the new combat a5; battle_zones had no order 5 either)
+	{Entity "map_point" 0x8100
+		{Position 8726.32 -1050.75}
+		{xform zl 178.62}
+		{Extender "map_point"
+			{name a5}
+			{team a}
+			{zoneA 0}
+			{zoneB 0}
+			{phase 0}
+			{order 5}
+			{visor SpawnPoint}
+			{allow
+				{enableCapture}
+				{enableRelease}
+			}
+		}
+		{Player 0}
+		{MID 51}
+	}
 	{Entity "map_point" 0x8016
 		{Position -8558.15 5855.24}
 		{xform zl 0.33}
@@ -800,6 +820,26 @@
 		}
 		{Player 0}
 		{MID 30}
+	}
+	; 2026-12-04 spawnfix (owner: "Add spawns to the maps"): new point b5 (team b order 5), combat line b1-b4 continued by the average gap (same spot as the new combat b5; battle_zones had no order 5 either)
+	{Entity "map_point" 0x8101
+		{Position -8696.32 1203.37}
+		{xform zl 3.44}
+		{Extender "map_point"
+			{name b5}
+			{team b}
+			{zoneA 0}
+			{zoneB 0}
+			{phase 0}
+			{order 5}
+			{visor SpawnPoint}
+			{allow
+				{enableCapture}
+				{enableRelease}
+			}
+		}
+		{Player 0}
+		{MID 52}
 	}
 	{Tags "keep_places_without_door" 0x428}
 	{Tags "keep_places_without_door" 0x314c}
