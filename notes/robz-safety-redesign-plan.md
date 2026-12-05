@@ -440,6 +440,7 @@ Owner decisions (recommendation first):
 | S9 | Player vehicles bail only on fire, pool full or one man left?      | yes |
 | S10| Towed guns and mortars in the pool (small table)?                  | later; first tanks and btr |
 > superseded by Part 3, P3.1: S1 one pool per half (15.1); S6 no engine work (owner); S10 "no" (15.6).
+> S10 reversed 2026-12-05 (owner: "Add the wear pool"): built, see Part 5.
 
 
 ## 10. Sources
@@ -2102,5 +2103,87 @@ time after the owner sees the small-round table (O6).
 | fortify/damage_counter_fortify.inc                    | a separate copy of the counter; nothing in Part 1-3 covers   |
 |                                                       | fortify                                                      |
 | parts.inc :49 (E:\arsenal-tmp\wave8\walls.records.md) | a dead branch (350), read by the walls job                   |
+
+Not run in the game.
+
+# Part 5: S10 done, the gun blast wear pool (2026-12-05)
+
+Owner question: "Old robz had a safety with cannons for blast it make sure they still died and they also worse are
+those still in?" Owner decision: "Add the wear pool". This reverses P3.1 15.6 ("no", towed guns and mortars out of
+the pool). Built by job gunwear: set/interaction_entity/robz_gun_wear.inc (new), entity.set (include), cannon.inc
+(one blast_hit feed per gun class block). Not run in the game: every figure below is [T].
+
+## P5.1 What was there before [V read]
+
+- One-blast kills in cannon.inc: small_weapons above E 1.1, medium_weapons 2.2, big_weapons 3.3, mgun_tripod 1.1,
+  flak18a / flak36a 3.3 off the shield, nebelwerfer body 4. All call explosion.
+- Engine armour wear (eGameEntityArmor.cpp): a layer breaks body or turret when 5E / durability reaches 1:
+  armor_mortar E 1.6, armor_light 2.0, armor_medium 3.0, armor_heavy 4.0 (properties/cannon_armor.ext). Wear sums
+  per damage spot within the damage radius only, so blasts from different points rarely add up [I].
+- So a gun hit by many blasts each below its line never died. The old RobZ blast safety was tanks only.
+
+## P5.2 Design
+
+- Class basis: the crash classes robz_gun_g0..g4 and robz_gun_fixed (props on every one of the 180 live gun defs,
+  census E:/arsenal-tmp/wave23/gunwear/census.tsv). The small/medium/big_weapons props are not used: many guns
+  carry none (leFH 18, MG tripods).
+- Feed: each class block of cannon.inc runs ("robz_gw_feed_<class>") on blast_hit. blast_hit fires once per
+  layer, so every layer of a shell counts by its own energy [I].
+- Gates per layer: ring guard min_energy 0.0002 (canister ring codes); dead gun (tag destroyed, able exploded);
+  source: stuff weapon, gun, mrl, fg, grenade or throwable. Script blastwaves (muzzle blasts of the own gun and of
+  neighbours, crate and vehicle explosions) carry no source and wear nothing [I].
+- Bands: the tank edges E_k x r^1.5 (r 0.15 0.25 0.35 0.5 0.6 0.75 1), wear as the tank pool: f1 0.05, f2 0.15,
+  f3 0.30 chance of one step (ceiling N-2); l1 0.5 chance, l2 one step, h two, d three steps (to the knock-out).
+  Change from the tank pool: l1 and l2 have no ceiling below the knock-out. A gun has no closed hull; sight,
+  recoil system, tyres and crew are open to fragments [E].
+- Knock-out at step N: {call "explosion"}, the path of today: through the nx gate a quiet wreck for guns without a
+  meaningful HE load (small guns, mortars, MG stands), the explosion otherwise. No damage report. Never repaired.
+- Tags: gw_1..gw_8 (one, swapped up), gw_go scratch, gw_unspawned_said. No flag names.
+- No intermediate rungs: the existing gun part outcomes (robz_tear.inc shield, wheel, stand, turret; pierce rows)
+  are bound to the volume a blast hits and already fire by energy; hanging them on rungs would count them twice.
+
+## P5.3 The table [E]
+
+| class | E_k | N | f1     | f2     | f3     | l1     | l2     | h      | d   | members (defs)                      |
+|-------|-----|---|--------|--------|--------|--------|--------|--------|-----|-------------------------------------|
+| g0    | 1.1 | 4 | 0.0639 | 0.1375 | 0.2278 | 0.3889 | 0.5112 | 0.7145 | 1.1 | MG tripods, stands, mortars (46)    |
+| g1    | 2.0 | 5 | 0.1162 | 0.25   | 0.4141 | 0.7071 | 0.9295 | 1.299  | 2.0 | Pak 36, leIG 18, 20 mm flak (31)    |
+| g2    | 3.0 | 6 | 0.1743 | 0.375  | 0.6212 | 1.061  | 1.394  | 1.949  | 3.0 | Pak 40, ZiS-3, 25 pdr, leFH 18 (40) |
+| g3    | 4.0 | 7 | 0.2324 | 0.5    | 0.8283 | 1.414  | 1.859  | 2.598  | 4.0 | Pak 43, 17 pdr, sFH 18, ML-20 (35)  |
+| g4    | 4.0 | 8 | 0.2324 | 0.5    | 0.8283 | 1.414  | 1.859  | 2.598  | 4.0 | Long Tom, 8 inch, Morser 18 (16)    |
+| fixed | 2.0 | 5 | as g1  |        |        |        |        |        |     | MG stands, flak, Karl (12)          |
+
+Reasoning [E]:
+- E_k is the one-blast kill line of the class today: g0 the small_weapons / mgun_tripod line 1.1, g1 armor_light 2.0,
+  g2 armor_medium 3.0, g3 and g4 armor_heavy 4.0. Band d starts at E_k, so the pool never undercuts today's kill.
+- N: the tank pool has 10 steps behind a closed hull. A gun has its working parts in the open, so fewer steps; one
+  more step per heavier class (4 to 8) for the larger, stiffer carriage. Fragments hurt the same sight and recoil
+  parts on a heavy gun, so g3 and g4 share the band edges and differ only in N.
+- fixed uses g1: the class holds MG stands (would fit g0), 20 and 37 mm flak (g1) and Karl (would fit g4).
+
+## P5.4 Worked examples (shells to the wear knock-out; "kill" = the one-blast kill of today comes first)
+
+Layers at the gun (shell presets, set/stuff/shell/.presets and properties/robz/weapon.inc):
+81 mm at 3 m 1.2 + 0.1, at 6 m 0.531 + 0.1; 75 mm at 3 m 1.2 + 0.1, at 6 m 0.582 + 0.1; 105 mm at 3 m 3.5 + 1.5
++ 0.1, at 6 m 1.5 + 0.1; 150 mm at 3 m 2.14 + 1.5 + 0.1, at 6 m 1.5 + 0.1. Mean of 20000 runs (sim.js), min.
+
+| gun                | 81 @3 | 81 @6 | 75 @3 | 75 @6 | 105 @3          | 105 @6 | 150 @3           | 150 @6 |
+|--------------------|-------|-------|-------|-------|-----------------|--------|------------------|--------|
+| 37 mm Pak 36 (g1)  | 5     | never | 5     | never | kill (3.5>2.2)  | 3      | 1 (engine break  | 3      |
+|                    |       |       |       |       |                 |        | 2.14 [I] or pool)|        |
+| Pak 40 (g2)        | 12 (6)| never | 12 (6)| never | kill (3.5>3.3)  | 6      | 2                | 6      |
+| leFH 18 (g2)       | 12 (6)| never | 12 (6)| never | engine break    | 6      | 2                | 6      |
+|                    |       |       |       |       | [I]; else 2     |        |                  |        |
+| 81 mm mortar (g0)  | kill  | 4 (3) | kill  | 4 (3) | kill            | kill   | kill             | kill   |
+| MG tripod (g0)     | kill  | 4 (3) | kill  | 4 (3) | kill            | kill   | kill             | kill   |
+
+"never" = fringe band only (ceiling N-2): light shells at 6 m wear a gun down but never finish it alone. A light gun
+survives one medium-HE near miss but not many: the Pak 36 survives two 105 mm at 6 m and dies on the third.
+
+## P5.5 Open points
+
+- Engine spot wear stays as it is and runs beside the pool; a gun may die by either.
+- Script blasts (crates, vehicles) do not wear guns [I]. A blast with stuff tests in the game decides [T].
+- Game checks: open items N-235.
 
 Not run in the game.

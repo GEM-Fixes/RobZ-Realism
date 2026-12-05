@@ -872,3 +872,26 @@ Nothing has run in the game [T]; none of these should print in a normal match.
 
 Checked and not alerted: a fire below the gate (no nx_ok) burns out as before, normal play; a detonation timer on a
 vehicle that already exploded (able exploded) does nothing, normal.
+
+## Gun blast wear pool, gunwear (main mod, set/interaction_entity/robz_gun_wear.inc, 2026-12-05)
+
+Owner 2026-12-05: "Add the wear pool" (BALANCE.md 0zzzzzh, open items N-235, plan Part 5).
+Nothing has run in the game [T]; none of these should print in a normal match.
+
+| alert                          | where                                     | means                              |
+|--------------------------------|-------------------------------------------|------------------------------------|
+| robz_gw_ko_dead                | robz_gun_wear.inc define robz_gw_ko,      | a gun pool reached its knock-out   |
+|                                | first two tests                           | step on a gun already destroyed or |
+|                                |                                           | exploded; no second death          |
+| robz_gw_ko_failed              | robz_gun_wear.inc define robz_gw_ko,      | the knock-out called explosion but |
+|                                | delay 1 after {call "explosion"}          | 1 s later the gun is neither       |
+|                                |                                           | exploded nor destroyed (nx gate or |
+|                                |                                           | an overload swallowed the call)    |
+| robz_gw_unspawned              | robz_gun_wear.inc define robz_gw_gate,    | a blast reached a class feed but   |
+|                                | first test (once per gun)                 | the gun has no robz_gun_classed    |
+|                                |                                           | tag: its class block spawn did not |
+|                                |                                           | run; the pool still runs           |
+
+Checked and not alerted: a gun with no class word gets no feed at all; robz_gun_unclassed (robz_crash.inc) already
+says so on contact. A gun with two class words wears twice; robz_gun_two_classes already says so on spawn. A blast
+with no source (script muzzle blasts, crate and vehicle explosions) wears nothing, by design [I].

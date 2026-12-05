@@ -8219,6 +8219,27 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   truck_ammo_us_art refills sm and WP, the zone limit drops by 5 per 105 sm round (was 10).
                   (6) game.log clean with every crate type. Notes: robz-resupply.md, BALANCE.md 0zzzzzg.
                   Records: E:/arsenal-tmp/wave23/specialcrate.records.md.
+            N-235 RESULT 03:23 2026-12-05 blast wear pool for guns (job gunwear), owner asked: "Old robz had a
+                  safety with cannons for blast it make sure they still died and they also worse are those still
+                  in?" - it was not (tanks only) - then "Add the wear pool". DONE [T]: new robz_gun_wear.inc
+                  (include in entity.set after robz_tear.inc), one {on blast_hit} feed in each gun class block
+                  robz_gun_g0..g4 / robz_gun_fixed at the end of cannon.inc. Steps gw_1..gw_N, N 4 (g0) to 8 (g4),
+                  fixed as g1 (5); band edges E_k x r^1.5 as the tank pool, E_k = today's one-blast kill line
+                  (1.1 / 2.0 / 3.0 / 4.0 / 4.0); fringe f1-f3 stop at N-2. Only sourced blasts count (stuff
+                  weapon, gun, mrl, fg, grenade, throwable), canister ring codes skipped, dead guns skipped.
+                  Full: {call "explosion"} as today (quiet wreck via the nx gate). No intermediate rungs. ialint
+                  and sdllint: no new findings. Alerts robz_gw_ko_dead, robz_gw_ko_failed, robz_gw_unspawned.
+                  OPEN: (1) OWNER: class fixed uses the g1 table, but its MG stands would fit g0 and Karl g4;
+                  give those defs the fitting class word instead (data job)? my pick yes. (2) OWNER: script
+                  explosions (crates, vehicles) carry no source and do not wear guns; keep that? my pick keep.
+                  (3) game: Pak 36 with three 105 mm HE at 6 m: alive after two, wrecked by the third (quiet
+                  wreck, no explosion). (4) game: Pak 40 with 81 mm bombs at 3 m: wrecked after about 12 (6 min);
+                  at 6 m never by 81 mm alone. (5) game: Pak 40 with two 150 mm HE at 3 m: wrecked by the second.
+                  (6) game: 81 mm mortar and MG tripod with 81 mm at 6 m: about 4 bombs; at 3 m one bomb (as
+                  before). (7) game: a mortar firing 50 rounds next to another mortar: neither wears (muzzle
+                  blast no source). (8) game: canister at a gun: no wear. (9) game.log: no robz_gw_ alert in a
+                  normal match. Notes: robz-safety-redesign-plan.md Part 5, robz-script-alerts.md, BALANCE.md
+                  0zzzzzh. Records: E:/arsenal-tmp/wave23/gunwear.records.md.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

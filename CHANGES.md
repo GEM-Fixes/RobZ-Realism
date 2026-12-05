@@ -11,6 +11,18 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Towed guns, mortars and MG stands: blast wear pool (2026-12-05, not run in the game)
+
+Owner 2026-12-05: "Add the wear pool"
+- New resource/set/interaction_entity/robz_gun_wear.inc, included in entity.set after robz_tear.inc. Each gun
+  class block of cannon.inc (robz_gun_g0 to g4, robz_gun_fixed) now feeds it on blast_hit.
+- Every shell, grenade or rocket blast layer below the one-blast kill adds hidden wear by its energy; 4 steps
+  (g0) to 8 steps (g4); when full the gun dies as before: quiet wreck for small guns and mortars, explosion
+  with an HE load. Muzzle blasts and canister rings add nothing. Never repaired.
+- Example: a Pak 36 survives two 105 mm HE at 6 m and dies on the third; a Pak 40 takes about 12 81 mm bombs at 3 m.
+- New alerts robz_gw_ko_dead, robz_gw_ko_failed, robz_gw_unspawned. Notes: BALANCE.md 0zzzzzh,
+  notes/robz-safety-redesign-plan.md Part 5, N-235; records E:/arsenal-tmp/wave23/gunwear.records.md.
+
 ## Solothurn anti-tank gun can be wrecked by blast
 
 2026-12-05. Owner: "Yes fix solothurn". `solothurn_hun.def`: the gun volume is now also tagged body, because

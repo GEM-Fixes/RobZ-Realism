@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzh. Towed guns, mortars and MG stands: blast wear pool, many near misses now kill (2026-12-05)
 0zzzzzg. Resupply: special rounds only at the special crate, all smoke at normal supply for half the cost (2026-12-05)
 0zzzzze. Machine gun ammunition resupply: at most 250 rounds per row, count and max (2026-12-05)
 0zzzzzd. Multiplayer maps: swamp removed, former swamp cells move and pass as normal ground (2026-12-05)
@@ -146,6 +147,39 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzh. Towed guns, mortars and MG stands: blast wear pool, many near misses now kill
+
+Owner 2026-12-05, asked whether the old blast safety that made guns die from many blasts is still in: "Add the
+wear pool". Not run in the game [T]. Full notes: notes/robz-safety-redesign-plan.md Part 5 (table reasoning,
+worked examples). File: resource/set/interaction_entity/robz_gun_wear.inc, fed from the gun class blocks of
+cannon.inc on blast_hit.
+
+Each blast layer below the one-blast kill adds wear by its energy E at the gun (band edges E_k x r^1.5 as the tank
+pool). Only blasts with a shell, grenade or weapon source count (muzzle blasts no); canister ring codes skipped.
+Full pool: the gun dies as today (quiet wreck for small guns and mortars, explosion with an HE load). [E] all.
+
+| class | steps | E_k | f1 to f3 (fringe, stop 2 short) | l1 0.5 ch / l2 1   | h 2 steps | d 3 steps |
+|-------|-------|-----|---------------------------------|--------------------|-----------|-----------|
+| g0    | 4     | 1.1 | above 0.0639 / 0.1375 / 0.2278  | 0.3889 / 0.5112    | 0.7145    | 1.1       |
+| g1    | 5     | 2.0 | above 0.1162 / 0.25 / 0.4141    | 0.7071 / 0.9295    | 1.299     | 2.0       |
+| g2    | 6     | 3.0 | above 0.1743 / 0.375 / 0.6212   | 1.061 / 1.394      | 1.949     | 3.0       |
+| g3    | 7     | 4.0 | above 0.2324 / 0.5 / 0.8283     | 1.414 / 1.859      | 2.598     | 4.0       |
+| g4    | 8     | 4.0 | as g3                           | as g3              | 2.598     | 4.0       |
+| fixed | 5     | 2.0 | as g1                           | as g1              | 1.299     | 2.0       |
+
+Fringe chances 0.05 / 0.15 / 0.30 of one step. Shells to the wear knock-out (mean, "kill" = one-blast kill today):
+
+| gun               | 81 mm 3 m | 81 mm 6 m | 105 mm 3 m | 105 mm 6 m | 150 mm 3 m | 150 mm 6 m |
+|-------------------|-----------|-----------|------------|------------|------------|------------|
+| Pak 36 (g1)       | 5         | never     | kill       | 3          | 1          | 3          |
+| Pak 40 (g2)       | 12        | never     | kill       | 6          | 2          | 6          |
+| leFH 18 (g2)      | 12        | never     | kill [I]   | 6          | 2          | 6          |
+| 81 mm mortar (g0) | kill      | 4         | kill       | kill       | kill       | kill       |
+| MG tripod (g0)    | kill      | 4         | kill       | kill       | kill       | kill       |
+
+75 mm HE gives the same as 81 mm. Before: no wear across blasts at all (engine spot wear only, which rarely adds up).
+Records: E:/arsenal-tmp/wave23/gunwear.records.md.
 
 ## 0zzzzzg. Resupply: special rounds only at the special crate, all smoke at normal supply for half the cost
 

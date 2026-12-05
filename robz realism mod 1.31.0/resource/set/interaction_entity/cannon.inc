@@ -1467,6 +1467,9 @@
 	{on contact
 		("robz_crash_gun_g0")
 	}
+	{on blast_hit	; 2026-12-05 owner: "Add the wear pool": blast wear pool of the gun (robz_gun_wear.inc, class g0). Was: none
+		("robz_gw_feed_g0")
+	}
 }
 {"robz_gun_g1"
 	{on spawn
@@ -1474,6 +1477,9 @@
 	}
 	{on contact
 		("robz_crash_gun_g1")
+	}
+	{on blast_hit	; 2026-12-05 owner: "Add the wear pool": blast wear pool of the gun (robz_gun_wear.inc, class g1). Was: none
+		("robz_gw_feed_g1")
 	}
 }
 {"robz_gun_g2"
@@ -1483,6 +1489,9 @@
 	{on contact
 		("robz_crash_gun_g2")
 	}
+	{on blast_hit	; 2026-12-05 owner: "Add the wear pool": blast wear pool of the gun (robz_gun_wear.inc, class g2). Was: none
+		("robz_gw_feed_g2")
+	}
 }
 {"robz_gun_g3"
 	{on spawn
@@ -1490,6 +1499,9 @@
 	}
 	{on contact
 		("robz_crash_gun_g3")
+	}
+	{on blast_hit	; 2026-12-05 owner: "Add the wear pool": blast wear pool of the gun (robz_gun_wear.inc, class g3). Was: none
+		("robz_gw_feed_g3")
 	}
 }
 {"robz_gun_g4"
@@ -1499,6 +1511,9 @@
 	{on contact
 		("robz_crash_gun_g4")
 	}
+	{on blast_hit	; 2026-12-05 owner: "Add the wear pool": blast wear pool of the gun (robz_gun_wear.inc, class g4). Was: none
+		("robz_gw_feed_g4")
+	}
 }
 {"robz_gun_fixed"
 	{on spawn
@@ -1506,5 +1521,8 @@
 	}
 	{on contact
 		("robz_crash_gun_fixed")
+	}
+	{on blast_hit	; 2026-12-05 owner: "Add the wear pool": blast wear pool of the gun (robz_gun_wear.inc, class fixed). Was: none
+		("robz_gw_feed_fixed")
 	}
 }

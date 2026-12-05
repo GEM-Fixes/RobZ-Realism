@@ -10,6 +10,7 @@
 	(include "robz_crash.inc")	; 2026-12-04 owner: "Make the vehicle crash more realistic and universal": the shared crash rule, defines only, before its users. Was: none
 	(include "robz_sa_class.inc")	; 2026-12-04 owner: "Fix the cars as well": calibre class defines (moved from tank.inc), before car.inc and moto.inc. Was: none
 	(include "robz_tear.inc")	; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally": the one piece tear rule (defines only), before car.inc, moto.inc and cannon.inc. Was: none
+	(include "robz_gun_wear.inc")	; 2026-12-05 owner: "Add the wear pool" (S10, asked: guns still die from many blasts?): the gun blast wear pool (defines only), before cannon.inc. Was: none
 	(include "robz_loadgate.inc")	; 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads" (job loadgate C): generated gate and blast rows per load (build/loadgate/loadgate_gen.js), defines only, before vehicle.inc. Was: none
 	(include "robz_cookoff_gen.inc")	; 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general."; then "Handle propellants as well"; then "Yes, tanks too" (job cookoff build 1 and 2): generated cook-off and propellant rows (build/loadgate/loadgate_gen.js). Was: none
 	(include "robz_cookoff.inc")	; 2026-12-04 same job: the slow cook-off mode and the propellant band, before vehicle.inc which expands its handlers. Was: none
