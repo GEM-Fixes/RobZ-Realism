@@ -49,10 +49,12 @@
 ;------------------------------paramarines |||| vet 6-----------------------------------------------------------
 
 ; 2026-12-04 owner: "Paramarines 20 in all years name a normal non specialist rifle man as an assistant." atrload: one usa_paramarineb of 3 swapped for usa_paramarine_boys_asst (member9); was member4(usa_paramarineb:3); men and cost unchanged
-;{price {rule squad} {members 218.7} {cost 219}}
-("squad_8" side(usa) name(paramarines) member1(usa_paramarine_sgt:1) member2(usa_paramarine2:1) member3(usa_paramarine:1) member4(usa_paramarineb:2) member5(usa_paramarine_grenadier:1) member6(usa_paramarine3:2) member7(usa_paramarine3_asst:2) member8(usa_paramarine_boys:1) member9(usa_paramarine_boys_asst:1) charge(60) tags(all inf_only 42 43 44) group(squad_5) button(squad1) level(1) cost(219) fore(1.0)) ; 2026-12-04 was cost(278)
-;{price {rule squad} {add "para"} {members 212.78} {cost 263}}
-("squad_7_vehicle" side(usa) name(paramarines_drop) vehicle1(airborne_spawner) member1(usa_paramarine_sgt:1) member2(usa_paramarine2:1) member3(usa_paramarine:1) member4(usa_paramarineb:3) member5(usa_paramarine_grenadier:1) member6(usa_paramarine3:2) member7(usa_paramarine3_asst:2) charge(900) tags(all inf_only 42 43 44 only-one) group(squad_5) button(squad1) level(1) cost(263) fore(0.0)) ; 2026-12-04 was cost(328)
+; 2026-12-04 paraboys (owner: "The assitant then becomes the at rifleman. He is added to all squads. Another rifleman becomes an assistant."): card macro squad_8 -> squad_9 so member9 usa_paramarine_boys_asst is read (squad_8 reads member1-8 only, the assistant from atrload never spawned); members unchanged, 12 men as before atrload
+;{price {rule squad} {members 236.93} {cost 237}}
+("squad_9" side(usa) name(paramarines) member1(usa_paramarine_sgt:1) member2(usa_paramarine2:1) member3(usa_paramarine:1) member4(usa_paramarineb:2) member5(usa_paramarine_grenadier:1) member6(usa_paramarine3:2) member7(usa_paramarine3_asst:2) member8(usa_paramarine_boys:1) member9(usa_paramarine_boys_asst:1) charge(60) tags(all inf_only 42 43 44) group(squad_5) button(squad1) level(1) cost(237) fore(1.0)) ; 2026-12-04 was cost(278)
+; 2026-12-04 paraboys (owner: "The assitant then becomes the at rifleman. He is added to all squads. Another rifleman becomes an assistant."): two usa_paramarineb become usa_paramarine_boys (Boys AT rifle, 20 rounds) and usa_paramarine_boys_asst; was squad_7_vehicle member4(usa_paramarineb:3); 11 men as before
+;{price {rule squad} {add "para"} {add_price 50} {members 218.7} {cost 269}}
+("squad_9_vehicle" side(usa) name(paramarines_drop) vehicle1(airborne_spawner) member1(usa_paramarine_sgt:1) member2(usa_paramarine2:1) member3(usa_paramarine:1) member4(usa_paramarineb:1) member5(usa_paramarine_grenadier:1) member6(usa_paramarine3:2) member7(usa_paramarine3_asst:2) member8(usa_paramarine_boys:1) member9(usa_paramarine_boys_asst:1) charge(900) tags(all inf_only 42 43 44 only-one) group(squad_5) button(squad1) level(1) cost(269) fore(0.0)) ; 2026-12-04 was cost(328)
 
 ;------------------------------stormtroopers |||| vet 6---------------------------------------------------------
 

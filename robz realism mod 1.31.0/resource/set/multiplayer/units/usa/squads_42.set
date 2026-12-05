@@ -32,10 +32,12 @@
 
 ;------------------------------paramarines |||| vet 6-----------------------------------------------------------
 
-;{price {rule squad} {members 214.5} {cost 215}}
-("squad_5" side(usa) name(paramarines) member1(paramarine_sgt:1) member2(paramarine2:1) member3(paramarine:3) member4(paramarineb:5) member5(paramarine3:2) charge(360) tags(all inf_only 42 43 44) group(squad_5) button(squad1) level(1) cost(215) fore(1.0)) ; 2026-12-04 was cost(251)
-;{price {rule squad} {add "para"} {members 214.5} {cost 265}}
-("squad_5_vehicle" side(usa) name(paramarines_drop) vehicle1(airborne_spawner) member1(paramarine_sgt:1) member2(paramarine2:1) member3(paramarine:3) member4(paramarineb:5) member5(paramarine3:2) charge(900) tags(all inf_only 42 43 44 only-one) group(squad_5) button(squad1) level(1) cost(265) fore(1.0)) ; 2026-12-04 was cost(351)
+; 2026-12-04 paraboys (owner: "The assitant then becomes the at rifleman. He is added to all squads. Another rifleman becomes an assistant."): two paramarineb become paramarine_boys (Boys AT rifle, 20 rounds) and paramarine_boys_asst; was squad_5 member4(paramarineb:5); 12 men as before
+;{price {rule squad} {members 220.42} {cost 220}}
+("squad_7" side(usa) name(paramarines) member1(paramarine_sgt:1) member2(paramarine2:1) member3(paramarine:3) member4(paramarineb:3) member5(paramarine3:2) member6(paramarine_boys:1) member7(paramarine_boys_asst:1) charge(360) tags(all inf_only 42 43 44) group(squad_5) button(squad1) level(1) cost(220) fore(1.0)) ; 2026-12-04 was cost(251)
+; 2026-12-04 paraboys (owner: "The assitant then becomes the at rifleman. He is added to all squads. Another rifleman becomes an assistant."): two paramarineb become paramarine_boys (Boys AT rifle, 20 rounds) and paramarine_boys_asst; was squad_5_vehicle member4(paramarineb:5); 12 men as before
+;{price {rule squad} {add "para"} {add_price 50} {members 220.42} {cost 270}}
+("squad_7_vehicle" side(usa) name(paramarines_drop) vehicle1(airborne_spawner) member1(paramarine_sgt:1) member2(paramarine2:1) member3(paramarine:3) member4(paramarineb:3) member5(paramarine3:2) member6(paramarine_boys:1) member7(paramarine_boys_asst:1) charge(900) tags(all inf_only 42 43 44 only-one) group(squad_5) button(squad1) level(1) cost(270) fore(1.0)) ; 2026-12-04 was cost(351)
 
 ;------------------------------stormtroopers |||| vet 6---------------------------------------------------------
 

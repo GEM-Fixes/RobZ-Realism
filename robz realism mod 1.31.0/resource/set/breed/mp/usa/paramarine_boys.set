@@ -1,0 +1,22 @@
+; 2026-12-04 paraboys (owner: "The assitant then becomes the at rifleman. He is added to all squads. Another rifleman becomes an assistant."):
+; paramarine_boys: Paramarine AT rifle gunner, copy of paramarineb with the anti-tank kit of usa_paramarine_boys (M1A1 carbine, Boys AT rifle, 20 rounds)
+; 1942 breed (folder and naming of paramarine, paramarineb); the 1943-45 twin has small_shovel, the 1942 breeds have none
+(include "/set/breed/breed_macros.inc")
+{breed
+	("breed_look" skin(usa-paramarine-pvt) portrait(usa_elite2) icon(elite5) priority(4) nation(usa))
+	("breed_armor_vest" vest(ammo_us2) head(helmet_marine_usa))
+	{perks
+		("soldier_rifle_6" rocket(1) body(line) sight(soldier))
+	}
+	("breed_vet" table(elite) start(1))
+	{inventory
+		("rifle_m1a1_carbine")
+		{item "bandage" 5}
+		("give" item(grenade m61) count(2))
+		;{item "grenade n73at" 1}
+		("give" item(grenade smoke) count(1))
+		{item "ammo ptr" 20}
+		{item "boyes" filled}
+		{in_hands 0}
+	}
+}

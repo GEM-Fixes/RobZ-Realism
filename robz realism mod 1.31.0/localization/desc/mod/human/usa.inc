@@ -364,3 +364,7 @@
 {"paramarine2" "<c(c3baae)>Paramarine"}
 ; [new] 2026-11-29 name added (audit F1) | first in card "paramarines(usa)" | units/usa/squads_42.set:30 | wording from usa_paramarineb
 {"paramarineb" "<c(c3baae)>Paramarine"}
+; 2026-12-04 paraboys (owner: "The assitant then becomes the at rifleman. He is added to all squads. Another rifleman becomes an assistant."): first in card "paramarines(usa)" | units/usa/squads_42.set | wording from usa_paramarine_boys
+{"paramarine_boys" "<c(c3baae)>Paramarine AT Infantry"}
+; 2026-12-04 paraboys (owner: "The assitant then becomes the at rifleman. He is added to all squads. Another rifleman becomes an assistant."): first in card "paramarines(usa)" | units/usa/squads_42.set | wording from usa_paramarine_boys_asst
+{"paramarine_boys_asst" "<c(c3baae)>Paramarine AT Rifle Asst."}
