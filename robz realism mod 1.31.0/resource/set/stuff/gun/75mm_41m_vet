@@ -4,7 +4,7 @@
 	{reloadSound "gun_r03"}
 	{rechargeTime 6.8}
 	("range_medium")
-	{gravity 2.72}	; 2026-12-05 owner: "Fix the Axis minor guns": was gravity 1.5 from range_medium; the same fitted gravity as the ap block at the end, set here too so the range check reads it (worst spread roll top under the 204.8 m sky ceiling); the HE block keeps its own gravity
+	{gravity 1.44}	; 2026-12-05 owner: "Set the veteran range to the standard veteran bonus": was 2.72 (sky ceiling fit, undone); = the base 75mm_41m AP gravity 1.44 at 450 m/s, set here too so the range check reads the AP round; standard veteran bonus of the direct guns = base aimed range +10 m, same speed and gravity, so the same 45 deg range (e.g. 75mm_pak40 200/HE 180 -> vet 210/190, 76mm_zis3 190 -> 200, 85mm_52k 210 -> 220)
 	("caliber_medium")
 	("speed" s(450))	; 2026-12-05 owner: "Pick the real speed for the 41.m and its vet": was s(425); 450 m/s for AP and HE [W] (War Thunder wiki shell table 42/36.M and general references; medium confidence, no primary figure found), as 75mm_41m; the HE block below is already 450, APCR 476 not changed (held)
 	{projectileDamage 50}
@@ -21,6 +21,6 @@
 		("speed" s(450))
 	}
 	("accuracy_medium")
-	{parameters "ap"	{gravity 2.72}}	; 2026-12-05 owner: "Fix the Axis minor guns": was gravity 1.68166 (45 deg refit at 450 m/s, 45 deg range 12262 m); its worst spread roll top was 312 m, above the 204.8 m sky ceiling; 2.72 is the lowest gravity that fits (top about 199.5 m), range 200 kept, only gravity changed; 45 deg range now about 7581 m: the ceiling wins here [T]
-				; before: 2026-12-05 gravity refit after the axis minor speed fixes (owner rule: max range = scaled real 45 degree range, only gravity adjusted): was gravity 1.5 (range_medium) at 425 m/s; AP now 450 m/s: 1.5 x (450 / 425)^2 rounded down, 45 deg range 12275 m kept [T]
+	{parameters "ap"	{gravity 1.44}}	; 2026-12-05 owner: "Set the veteran range to the standard veteran bonus": was gravity 2.72 (sky ceiling fit, 45 deg range 7581 m, undone; before that 1.68166); AP range 200 = base 190 +10, gravity 1.44 = base, 45 deg range 14320 m = base [T]
+	{parameters "fg"	{range 190 190}	{gravity 6.23268}}	; 2026-12-05 owner: "Set the veteran range to the standard veteran bonus": was range 200 (range_medium) and gravity 10 (45 deg range 2062 m); HE range 190 = base 180 +10, gravity 6.23268 = base at 450 m/s, 45 deg range 3309 m = base [T]
 }

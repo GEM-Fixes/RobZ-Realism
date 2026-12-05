@@ -225,6 +225,10 @@ Tables: mm at 0 deg at real 10/500/1000/1500/2000 m (game 20/100/170/215/250 m).
   projectileDamage (hit damage to men) not changed. 75/18 and 75/32 / 75/34 worst rolls above the sky ceiling
   (971.6 and 544 m, flat-class guns, not flagged by the check) left for the owner.
 - Checks: resolver diff over all gun files: only these 14 guns changed; rangescale check: no new finding.
+- Follow-up 01:59, owner "Set the veteran range to the standard veteran bonus":
+  75mm_41m_vet = base 75mm_41m + the bonus (+10 m aimed range, same speed and gravity): AP range 200,
+  gravity 2.72 -> 1.44; HE range 200 -> 190, gravity 10 -> 6.23268. The
+  ceiling fit is undone: worst roll top 199.4 -> 322.5 m, above the 204.8 m ceiling (a fact, left as is).
 
 ## 0zzzzz. Bleeding for rounds with no damage roll: AT rifles, shotgun, bayonet, beam rifle
 

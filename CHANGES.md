@@ -11,6 +11,15 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Axis minor guns: 41.M veteran range by the standard veteran bonus (2026-12-05, not run in the game)
+
+Owner 2026-12-05: "Set the veteran range to the standard veteran bonus". Standard veteran bonus of the direct guns
+(from the *_vet files): aimed range +10 m over the base file, same speed and gravity, so the same 45 deg range.
+
+- 75mm_41m_vet AP: range 200 (base 190 +10, unchanged), gravity 2.72 -> 1.44 (base; 45 deg range 7581 -> 14320 m).
+- 75mm_41m_vet HE: range 200 -> 190 (base 180 +10), gravity 10 -> 6.23268 (base; 45 deg range 2062 -> 3309 m).
+- The 2.72 sky ceiling fit is undone: the worst spread roll top is 322.5 m again, above the 204.8 m ceiling.
+
 ## Maps repainted: five more maps (2026-12-05, not run in the game)
 
 Owner 2026-12-05: "Yes do the five other maps" (to the repaint question on the mostly-ground maps; first ask

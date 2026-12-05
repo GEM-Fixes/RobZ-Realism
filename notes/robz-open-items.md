@@ -7979,6 +7979,14 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   (4) game: Resita, Turan I / Toldi IIa, Zrinyi, Turan II vet, Breda / Scotti fire AP at 50-200 m
                   and hit; Turan I has no APCR button; Resita refills from the axis minor art crate.
                   BALANCE.md 0zzzzy. Records: E:/arsenal-tmp/wave23/axisfix2.records.md.
+                  FOLLOW-UP 01:59, owner: "Set the veteran range to the standard veteran bonus" (answer to open item 4).
+                  Bonus rule [V resolver, 50 vet / base pairs]: direct guns: aimed range +10 m (AP and HE), same
+                  speed and gravity, so the same 45 deg range (75mm_pak40 200 / HE 180 -> 210 / 190, 76mm_zis3 190
+                  -> 200, 85mm_52k 210 -> 220; guns at 250 stay 250; barrage files no bonus). DONE [T]:
+                  75mm_41m_vet AP range 200, gravity 2.72 -> 1.44 (45 deg 14320 m = base); HE range 200 -> 190,
+                  gravity 10 -> 6.23268 (3309 m = base). 2.72 ceiling fit undone: worst roll top 322.5 m, above
+                  the 204.8 m ceiling (left as is; base 75mm_41m at the same gravity tops 43.6 m, the vet file
+                  uses range_medium / accuracy_medium [I cause]). Records: E:/arsenal-tmp/wave23/axisfix3.
             N-220 RESULT 01:46 2026-12-05 price model changes (job pricemodel), owner: "Do the price model
                   changes. Also give me a table of the current updated model." (after "the radioman for devils uses the
                   60mm price for the radio", "Japan also had sequence pricing discounts on its regular infantry", the
