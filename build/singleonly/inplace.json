@@ -1,0 +1,1019 @@
+{
+ "stats": {
+  "humanLines": 0,
+  "entityLines": 0,
+  "linkLines": 0,
+  "missionFiles": 2,
+  "breeds": 87,
+  "breedFiles": 0,
+  "units": 20,
+  "unitFiles": 0,
+  "ammoLines": 7
+ },
+ "units": [
+  {
+   "name": "k61_fix",
+   "key": "resource/entity/-vehicle/cannon/61k/k61_fix.def",
+   "donor": "k61",
+   "changes": [
+    "bullet37 zenite 500",
+    "robz_gun_g3, armour and load tags of k61"
+   ]
+  },
+  {
+   "name": "oerlikon_fix",
+   "key": "resource/entity/-vehicle/cannon/oerlikon/oerlikon_fix.def",
+   "donor": "oerlikon",
+   "changes": [
+    "bullet20 zenite 900",
+    "robz_gun_g1, armour and load tags of oerlikon"
+   ]
+  },
+  {
+   "name": "dshk_stan",
+   "key": "resource/entity/-vehicle/cannon/dshk_stan/dshk_stan.def",
+   "donor": "dshk_stank",
+   "changes": [
+    "{weapon \"dshk\" filled} -> {weapon \"12,7mm_dshk\" filling \"dshk_belt ap\" 50}",
+    "ammo hmgun 900",
+    "robz_gun_g1, armour and load tags of dshk_stank"
+   ]
+  },
+  {
+   "name": "m5",
+   "key": "resource/entity/-vehicle/cannon/m5/m5.def",
+   "donor": "np_m5cannon",
+   "changes": [
+    "{weapon \"76mm_m5\" filled} -> {weapon \"76mm_m5\" filling \"bullet76 us3inch apcbc\" 1}",
+    "bullet76 ap 50",
+    "bullet76 fg 5",
+    "bullet76 apcr 5",
+    "robz_gun_g3, armour and load tags of np_m5cannon"
+   ]
+  },
+  {
+   "name": "flak38",
+   "key": "resource/entity/-vehicle/cannon/flak38/flak38.def",
+   "donor": "2cm_flakvierling38_fix",
+   "changes": [
+    "{weapon \"20mm_flak38_x4\" filled} -> {weapon \"20mm_flak38_x4\" filling \"bullet20 ger zenite ap\" 80}",
+    "bullet20 zenite 1000",
+    "robz_gun_g2, armour and load tags of 2cm_flakvierling38_fix"
+   ]
+  },
+  {
+   "name": "flak37",
+   "key": "resource/entity/-vehicle/cannon/flak18/flak37.def",
+   "donor": "flak18",
+   "changes": [
+    "{weapon \"88mm_flak37\" filled} -> {weapon \"88mm_flak36\" filling \"bullet88 ger apcbc\" 1}",
+    "bullet88 ap 50",
+    "bullet88 fg 50",
+    "bullet88 apcr 5",
+    "robz_gun_g3, armour and load tags of flak18"
+   ]
+  },
+  {
+   "name": "k18",
+   "key": "resource/entity/-vehicle/cannon/k18/k18.def",
+   "donor": "17cm_kanone",
+   "changes": [
+    "weapon 203mm_gun -> 170mm_Kanone_18",
+    "bullet203 100",
+    "robz_gun_g4, armour and load tags of 17cm_kanone"
+   ]
+  },
+  {
+   "name": "sgrw42",
+   "key": "resource/entity/-vehicle/cannon/mortars/sgrw42.def",
+   "donor": "sgrw_42",
+   "changes": [
+    "{weapon \"weapon werfer42\" filling \"ammo mortar\" 1} -> {weapon \"weapon 12cm_sgrw42\" filling \"ammo mortar120 ger fg\"}",
+    "ammo mortar fg 120",
+    "robz_gun_g1, armour and load tags of sgrw_42"
+   ]
+  },
+  {
+   "name": "bm37",
+   "key": "resource/entity/-vehicle/cannon/mortars/bm37.def",
+   "donor": "bm_37",
+   "changes": [
+    "{weapon \"weapon werfer42\" filling \"ammo mortar\" 1} -> {weapon \"weapon bm37\" filling \"ammo mortar82 rus fg\"}",
+    "ammo mortar fg 120",
+    "robz_gun_g1, armour and load tags of bm_37"
+   ]
+  },
+  {
+   "name": "m1mortar",
+   "key": "resource/entity/-vehicle/cannon/mortars/m1mortar.def",
+   "donor": "81mm_brandt_usa",
+   "changes": [
+    "{weapon \"weapon werfer42\" filling \"ammo mortar\" 1} -> {weapon \"weapon 81mm_m1\" filling \"ammo mortar81 us fg light\"}",
+    "ammo mortar fg 120",
+    "robz_gun_g1, armour and load tags of 81mm_brandt_usa"
+   ]
+  },
+  {
+   "name": "ml3",
+   "key": "resource/entity/-vehicle/cannon/mortars/ml3.def",
+   "donor": "ml_3_inch_mk_ii",
+   "changes": [
+    "{weapon \"weapon werfer42\" filling \"ammo mortar\" 1} -> {weapon \"weapon 3_inch_mortar\" filling \"ammo mortar81 eng fg\"}",
+    "ammo mortar fg 120",
+    "robz_gun_g1, armour and load tags of ml_3_inch_mk_ii"
+   ]
+  },
+  {
+   "name": "flak41",
+   "key": "resource/entity/-vehicle/cannon/flak41/flak41.def",
+   "donor": "flak18",
+   "changes": [
+    "bullet88 ap 50",
+    "bullet88 fg 50",
+    "bullet88 apcr 5",
+    "robz_gun_g3, armour and load tags of flak18"
+   ]
+  },
+  {
+   "name": "mk10",
+   "key": "resource/entity/-vehicle/cannon/mk10/mk10.def",
+   "donor": "oerlikon",
+   "changes": [
+    "weapon 20mm_mk10 -> 20mm_oerlikon",
+    "bullet20 zenite 180",
+    "robz_gun_g2, armour and load tags of oerlikon"
+   ]
+  },
+  {
+   "name": "120mm_l50",
+   "key": "resource/entity/-vehicle/cannon/120mm_l50/120mm_l50.def",
+   "donor": "bl45",
+   "changes": [
+    "bullet120 fg 50",
+    "robz_gun_g3, armour and load tags of bl45"
+   ]
+  },
+  {
+   "name": "p-51mustang",
+   "key": "resource/entity/-vehicle/airborne/p-51mustang/p-51mustang.def",
+   "donor": "",
+   "changes": [
+    "bullet20 zenite -> bullet20 airplane"
+   ]
+  },
+  {
+   "name": "bf109g",
+   "key": "resource/entity/-vehicle/airborne/bf109g/bf109g.def",
+   "donor": "",
+   "changes": [
+    "bullet20 zenite -> bullet20 airplane"
+   ]
+  },
+  {
+   "name": "il-2",
+   "key": "resource/entity/-vehicle/airborne/il-2/il-2.def",
+   "donor": "",
+   "changes": [
+    "bullet20 zenite -> bullet20 airplane"
+   ]
+  },
+  {
+   "name": "a6m_m21_86",
+   "key": "resource/entity/-vehicle/airborne/a6m_m21_86/a6m_m21_86.def",
+   "donor": "",
+   "changes": [
+    "bullet20 zenite -> ammo dshk_belt",
+    "ammo ptr out"
+   ]
+  },
+  {
+   "name": "ju-52",
+   "key": "resource/entity/-vehicle/airborne/ju-52/ju-52.def",
+   "donor": "",
+   "changes": [
+    "ammo mgun -> ammo mg_mauser belt"
+   ]
+  },
+  {
+   "name": "pg1",
+   "key": "resource/entity/-vehicle/marine/pg1/pg1.def",
+   "donor": "",
+   "changes": [
+    "ammo mgun -> ammo rus_mg_belt"
+   ]
+  }
+ ],
+ "breeds": [
+  {
+   "base": "mp/ger/rifle",
+   "near": "mp/ger/grenadier_rifle",
+   "weapons": [
+    "mauzer"
+   ],
+   "noRobz": [],
+   "items": 8
+  },
+  {
+   "base": "mp/eng/rifle",
+   "near": "mp/eng/eng_rifleman",
+   "weapons": [
+    "em3"
+   ],
+   "noRobz": [],
+   "items": 8
+  },
+  {
+   "base": "mp/ger/smg",
+   "near": "mp/ger/grenadier_smg",
+   "weapons": [
+    "mp40"
+   ],
+   "noRobz": [],
+   "items": 6
+  },
+  {
+   "base": "mp/rus/rifle",
+   "near": "mp/rus/rifle3",
+   "weapons": [
+    "mosin"
+   ],
+   "noRobz": [],
+   "items": 6
+  },
+  {
+   "base": "mp/ger/rifle2",
+   "near": "mp/ger/grenadier_rifle",
+   "weapons": [
+    "mauzer"
+   ],
+   "noRobz": [],
+   "items": 8
+  },
+  {
+   "base": "mp/eng/smg",
+   "near": "mp/eng/eng_smg",
+   "weapons": [
+    "sten"
+   ],
+   "noRobz": [],
+   "items": 7
+  },
+  {
+   "base": "mp/ger/elite",
+   "near": "mp/ger/fallschirm_rifle",
+   "weapons": [
+    "mauzer"
+   ],
+   "noRobz": [],
+   "items": 7
+  },
+  {
+   "base": "mp/ger/smg2",
+   "near": "mp/ger/grenadier_smg",
+   "weapons": [
+    "mp40"
+   ],
+   "noRobz": [],
+   "items": 6
+  },
+  {
+   "base": "mp/ger/mgun",
+   "near": "mp/ger/grenadier_mg",
+   "weapons": [
+    "mg42"
+   ],
+   "noRobz": [],
+   "items": 6
+  },
+  {
+   "base": "mp/rus/smg",
+   "near": "mp/rus/smg2",
+   "weapons": [
+    "ppsh"
+   ],
+   "noRobz": [],
+   "items": 7
+  },
+  {
+   "base": "mp/rus/rifle2",
+   "near": "mp/rus/rifle3",
+   "weapons": [
+    "mosin"
+   ],
+   "noRobz": [],
+   "items": 6
+  },
+  {
+   "base": "mp/eng/mgun",
+   "near": "mp/eng/eng_mgun",
+   "weapons": [
+    "bren"
+   ],
+   "noRobz": [],
+   "items": 6
+  },
+  {
+   "base": "mp/eng/elite",
+   "near": "mp/eng/elite_cpl",
+   "weapons": [
+    "sten_v_silencer",
+    "mine antitank"
+   ],
+   "noRobz": [],
+   "items": 8
+  },
+  {
+   "base": "mp/eng/rifle2",
+   "near": "mp/eng/eng_rifleman",
+   "weapons": [
+    "em3"
+   ],
+   "noRobz": [],
+   "items": 8
+  },
+  {
+   "base": "mp/ger/squadleader2",
+   "near": "mp/ger/ger_squadleader_sg44",
+   "weapons": [
+    "sg44"
+   ],
+   "noRobz": [],
+   "items": 8
+  },
+  {
+   "base": "mp/ger/sturmovik",
+   "near": "mp/ger/ger_pzgren_sl",
+   "weapons": [
+    "sg44"
+   ],
+   "noRobz": [],
+   "items": 8
+  },
+  {
+   "base": "mp/ger/elite2",
+   "near": "mp/ger/gd_pzgren_sa_scope",
+   "weapons": [
+    "g43_scope"
+   ],
+   "noRobz": [],
+   "items": 8
+  },
+  {
+   "base": "mp/eng/smg2",
+   "near": "mp/eng/eng_smg",
+   "weapons": [
+    "sten"
+   ],
+   "noRobz": [],
+   "items": 7
+  },
+  {
+   "base": "mp/eng/elite5",
+   "near": "mp/eng/elite2",
+   "weapons": [
+    "em3",
+    "mine antitank"
+   ],
+   "noRobz": [],
+   "items": 10
+  },
+  {
+   "base": "mp/ger/elite4",
+   "near": "mp/ger/sturmovik4",
+   "weapons": [
+    "mauzer"
+   ],
+   "noRobz": [],
+   "items": 8
+  },
+  {
+   "base": "mp/usa/elite2",
+   "near": "mp/usa/elite_sgt",
+   "weapons": [
+    "thompson"
+   ],
+   "noRobz": [],
+   "items": 8
+  },
+  {
+   "base": "mp/rus/elite4",
+   "near": "mp/rus/rus_para_sl",
+   "weapons": [
+    "ppsh"
+   ],
+   "noRobz": [],
+   "items": 9
+  },
+  {
+   "base": "mp/usa/elite4",
+   "near": "mp/usa/elite4_sgt",
+   "weapons": [
+    "thompson"
+   ],
+   "noRobz": [],
+   "items": 7
+  },
+  {
+   "base": "mp/ger/sturmovik3",
+   "near": "mp/ger/ger_pzgren_smg_panzerfaust",
+   "weapons": [
+    "mp40",
+    "panzerfaust weapon",
+    "panzerfaust weapon"
+   ],
+   "noRobz": [],
+   "items": 9
+  },
+  {
+   "base": "mp/rus/sturmovik",
+   "near": "mp/rus/rus_para_smg3",
+   "weapons": [
+    "pps43"
+   ],
+   "noRobz": [],
+   "items": 9
+  },
+  {
+   "base": "mp/ger/elite5",
+   "near": "mp/ger/ger_pzgren_panzerfaust",
+   "weapons": [
+    "mauzer",
+    "panzerfaust weapon"
+   ],
+   "noRobz": [],
+   "items": 8
+  },
+  {
+   "base": "mp/eng/squadleader",
+   "near": "mp/eng/eng_squadleader",
+   "weapons": [
+    "thompson"
+   ],
+   "noRobz": [],
+   "items": 9
+  },
+  {
+   "base": "mp/rus/mgun",
+   "near": "mp/rus/rus_mgun",
+   "weapons": [
+    "dp"
+   ],
+   "noRobz": [],
+   "items": 5
+  },
+  {
+   "base": "mp/rus/squadleader2",
+   "near": "mp/rus/rus_squadleader2_43",
+   "weapons": [
+    "ppsh"
+   ],
+   "noRobz": [],
+   "items": 8
+  },
+  {
+   "base": "mp/eng/squadleader2",
+   "near": "mp/eng/eng_squadleader_asst",
+   "weapons": [
+    "em3_mark1"
+   ],
+   "noRobz": [],
+   "items": 10
+  },
+  {
+   "base": "mp/ger/elite3",
+   "near": "mp/ger/fallschirm_fg_43",
+   "weapons": [
+    "fg42"
+   ],
+   "noRobz": [],
+   "items": 8
+  },
+  {
+   "base": "mp/eng/elite4",
+   "near": "mp/eng/elite_cpl",
+   "weapons": [
+    "owen_gun",
+    "mine antitank"
+   ],
+   "noRobz": [],
+   "items": 8
+  },
+  {
+   "base": "mp/ger/elite6",
+   "near": "mp/ger/sturmovik6",
+   "weapons": [
+    "mg34"
+   ],
+   "noRobz": [],
+   "items": 6
+  },
+  {
+   "base": "mp/eng/bazooker",
+   "near": "mp/eng/eng_bazooker",
+   "weapons": [
+    "weapon piatrocket",
+    "sten"
+   ],
+   "noRobz": [],
+   "items": 8
+  },
+  {
+   "base": "mp/jap/medic",
+   "near": "mp/jap/elite",
+   "weapons": [
+    "type99rifle"
+   ],
+   "noRobz": [],
+   "items": 8
+  },
+  {
+   "base": "mp/usa/medic",
+   "near": "mp/usa/usa_ranger_springfield2",
+   "weapons": [
+    "m1903"
+   ],
+   "noRobz": [],
+   "items": 8
+  },
+  {
+   "base": "mp/jap/bazooker",
+   "near": "mp/jap/jap_type4_atassist",
+   "weapons": [
+    "weapon weapon type_4at",
+    "type100smg"
+   ],
+   "noRobz": [],
+   "items": 8
+  },
+  {
+   "base": "mp/eng/medic",
+   "near": "mp/eng/elite2",
+   "weapons": [
+    "em3"
+   ],
+   "noRobz": [],
+   "items": 10
+  },
+  {
+   "base": "mp/rus/squadleader",
+   "near": "mp/rus/rus_sapper_sl",
+   "weapons": [
+    "ppsh41"
+   ],
+   "noRobz": [],
+   "items": 8
+  },
+  {
+   "base": "mp/eng/smg3",
+   "near": "mp/eng/eng_smg",
+   "weapons": [
+    "m50reising"
+   ],
+   "noRobz": [],
+   "items": 7
+  },
+  {
+   "base": "mp/ger/medic",
+   "near": "mp/ger/bazooker2",
+   "weapons": [
+    "mauzer"
+   ],
+   "noRobz": [],
+   "items": 8
+  },
+  {
+   "base": "mp/rus/medic",
+   "near": "mp/rus/elite",
+   "weapons": [
+    "mosin"
+   ],
+   "noRobz": [],
+   "items": 7
+  },
+  {
+   "base": "mp/jap/bazooker2",
+   "near": "mp/jap/smg",
+   "weapons": [
+    "type100smg"
+   ],
+   "noRobz": [],
+   "items": 7
+  },
+  {
+   "base": "mp/eng/sturmovik4b",
+   "near": "mp/eng/sturmovik6b",
+   "weapons": [
+    "em3"
+   ],
+   "noRobz": [],
+   "items": 10
+  },
+  {
+   "base": "mp/rus/sturmovik2",
+   "near": "mp/rus/rus_para_mg",
+   "weapons": [
+    "dt"
+   ],
+   "noRobz": [],
+   "items": 8
+  },
+  {
+   "base": "mp/jap/home_guard",
+   "near": "mp/jap/elite",
+   "weapons": [
+    "type99rifle"
+   ],
+   "noRobz": [],
+   "items": 8
+  },
+  {
+   "base": "mp/usa/sturmovik3",
+   "near": "mp/usa/sturmovik",
+   "weapons": [
+    "johnson",
+    "rifle ammo",
+    "weapon m18recoilless"
+   ],
+   "noRobz": [],
+   "items": 9
+  },
+  {
+   "base": "mp/eng/bazooker2",
+   "near": "mp/eng/eng_bazooker_assist",
+   "weapons": [
+    "sten"
+   ],
+   "noRobz": [],
+   "items": 9
+  },
+  {
+   "base": "mp/rus/sturmovik3",
+   "near": "mp/rus/elite2",
+   "weapons": [
+    "sks",
+    "weapon bazooka"
+   ],
+   "noRobz": [],
+   "items": 9
+  },
+  {
+   "base": "mp/rus/elite6",
+   "near": "mp/rus/elite3",
+   "weapons": [
+    "dp"
+   ],
+   "noRobz": [],
+   "items": 7
+  },
+  {
+   "base": "mp/jap/home_guard2",
+   "near": "mp/jap/smg",
+   "weapons": [
+    "mp28"
+   ],
+   "noRobz": [],
+   "items": 7
+  },
+  {
+   "base": "mp/ger/sturmovik4b",
+   "near": "mp/ger/sturmovik2",
+   "weapons": [
+    "g43"
+   ],
+   "noRobz": [],
+   "items": 9
+  },
+  {
+   "base": "mp/ger/home_guard",
+   "near": "mp/ger/bazooker2",
+   "weapons": [
+    "mauzer"
+   ],
+   "noRobz": [],
+   "items": 8
+  },
+  {
+   "base": "mp/rus/elite5",
+   "near": "mp/rus/rus_partisan_at",
+   "weapons": [
+    "mosin",
+    "ptrd"
+   ],
+   "noRobz": [],
+   "items": 8
+  },
+  {
+   "base": "mp/usa/home_guard",
+   "near": "mp/usa/usa_ranger_springfield2",
+   "weapons": [
+    "m1903"
+   ],
+   "noRobz": [],
+   "items": 8
+  },
+  {
+   "base": "mp/usa/scout",
+   "near": "mp/usa/oficer",
+   "weapons": [
+    "hdm"
+   ],
+   "noRobz": [],
+   "items": 7
+  },
+  {
+   "base": "mp/eng/elite6",
+   "near": "mp/eng/elite3",
+   "weapons": [
+    "bren"
+   ],
+   "noRobz": [],
+   "items": 7
+  },
+  {
+   "base": "mp/ger/home_guard2",
+   "near": "mp/ger/saper",
+   "weapons": [
+    "mp3008"
+   ],
+   "noRobz": [],
+   "items": 8
+  },
+  {
+   "base": "mp/ger/sniper2",
+   "near": "mp/ger/sturmovik2",
+   "weapons": [
+    "g41"
+   ],
+   "noRobz": [],
+   "items": 8
+  },
+  {
+   "base": "mp/eng/sturmovik5b",
+   "near": "mp/eng/sturmovik",
+   "weapons": [
+    "sten"
+   ],
+   "noRobz": [],
+   "items": 8
+  },
+  {
+   "base": "mp/ger/radioman",
+   "near": "mp/ger/radioman_mortar",
+   "weapons": [
+    "mp40",
+    "flaergun"
+   ],
+   "noRobz": [],
+   "items": 6
+  },
+  {
+   "base": "mp/eng/elite_at",
+   "near": "mp/eng/sturmovik3",
+   "weapons": [
+    "weapon piatrocket",
+    "sten"
+   ],
+   "noRobz": [],
+   "items": 8
+  },
+  {
+   "base": "mp/rus/sturmovik4b",
+   "near": "mp/rus/rus_para_sa",
+   "weapons": [
+    "svt40"
+   ],
+   "noRobz": [],
+   "items": 11
+  },
+  {
+   "base": "mp/usa/home_guard2",
+   "near": "mp/usa/smg",
+   "weapons": [
+    "m3a"
+   ],
+   "noRobz": [],
+   "items": 5
+  },
+  {
+   "base": "mp/jap/elite_at",
+   "near": "mp/jap/elite_ig4",
+   "weapons": [
+    "weapon weapon type_4at",
+    "type100smg"
+   ],
+   "noRobz": [],
+   "items": 9
+  },
+  {
+   "base": "mp/jap/radioman",
+   "near": "mp/jap/smg",
+   "weapons": [
+    "type100smg",
+    "flaergun"
+   ],
+   "noRobz": [],
+   "items": 9
+  },
+  {
+   "base": "mp/usa/scout2",
+   "near": "mp/usa/oficer",
+   "weapons": [
+    "hdm",
+    "weapon bazooka"
+   ],
+   "noRobz": [],
+   "items": 9
+  },
+  {
+   "base": "mp/usa/sturmovik4b",
+   "near": "mp/usa/sturmovik",
+   "weapons": [
+    "johnson"
+   ],
+   "noRobz": [],
+   "items": 7
+  },
+  {
+   "base": "mp/eng/sturmovik4c",
+   "near": "mp/eng/para4",
+   "weapons": [
+    "em3"
+   ],
+   "noRobz": [],
+   "items": 9
+  },
+  {
+   "base": "mp/eng/scout",
+   "near": "mp/eng/oficer",
+   "weapons": [
+    "welrod",
+    "sten_v_silencer"
+   ],
+   "noRobz": [],
+   "items": 9
+  },
+  {
+   "base": "mp/rus/radioman",
+   "near": "mp/rus/radioman_mortar",
+   "weapons": [
+    "ppsh",
+    "flaergun"
+   ],
+   "noRobz": [],
+   "items": 6
+  },
+  {
+   "base": "mp/ger/elite_at",
+   "near": "mp/ger/ger_pzgren_smg_panzerfaust",
+   "weapons": [
+    "weapon panzershreck",
+    "mp40"
+   ],
+   "noRobz": [],
+   "items": 9
+  },
+  {
+   "base": "mp/eng/sturmovik5",
+   "near": "mp/eng/sturmovik3",
+   "weapons": [
+    "weapon piatrocket",
+    "sten"
+   ],
+   "noRobz": [],
+   "items": 8
+  },
+  {
+   "base": "mp/rus/scout",
+   "near": "mp/rus/sniper",
+   "weapons": [
+    "nagan_pb",
+    "ppsh"
+   ],
+   "noRobz": [],
+   "items": 8
+  },
+  {
+   "base": "mp/rus/elite_at",
+   "near": "mp/rus/smg2",
+   "weapons": [
+    "weapon bazooka",
+    "ppsh"
+   ],
+   "noRobz": [],
+   "items": 9
+  },
+  {
+   "base": "mp/usa/radioman",
+   "near": "mp/usa/radioman_mortar",
+   "weapons": [
+    "thompson",
+    "flaergun"
+   ],
+   "noRobz": [],
+   "items": 6
+  },
+  {
+   "base": "mp/eng/radioman",
+   "near": "mp/eng/eng_radioman_airstrike",
+   "weapons": [
+    "sten",
+    "flaergun"
+   ],
+   "noRobz": [],
+   "items": 7
+  },
+  {
+   "base": "mp/rus/sturmovik4",
+   "near": "mp/rus/rus_para_rifle",
+   "weapons": [
+    "mosin"
+   ],
+   "noRobz": [],
+   "items": 11
+  },
+  {
+   "base": "mp/rus/sturmovik6b",
+   "near": "mp/rus/elite",
+   "weapons": [
+    "mosin"
+   ],
+   "noRobz": [],
+   "items": 7
+  },
+  {
+   "base": "mp/jap/sturmovik5",
+   "near": "mp/jap/jap_snlf_at2",
+   "weapons": [
+    "weapon weapon type_4at",
+    "type100smg"
+   ],
+   "noRobz": [],
+   "items": 8
+  },
+  {
+   "base": "mp/jap/sturmovik4b",
+   "near": "mp/jap/sturmovik4",
+   "weapons": [
+    "type2rifle"
+   ],
+   "noRobz": [],
+   "items": 6
+  },
+  {
+   "base": "mp/jap/bazooker3",
+   "near": "mp/jap/ki_at_stick",
+   "weapons": [
+    "type99rifle_at"
+   ],
+   "noRobz": [],
+   "items": 7
+  },
+  {
+   "base": "mp/usa/elite_at",
+   "near": "mp/usa/usa_raiderchad",
+   "weapons": [
+    "weapon bazooka",
+    "thompson"
+   ],
+   "noRobz": [],
+   "items": 11
+  },
+  {
+   "base": "mp/rus/sturmovik5b",
+   "near": "mp/rus/rus_para_sl",
+   "weapons": [
+    "ppsh"
+   ],
+   "noRobz": [],
+   "items": 9
+  },
+  {
+   "base": "mp/rus/sturmovik5",
+   "near": "mp/rus/smg2",
+   "weapons": [
+    "weapon bazooka",
+    "ppsh"
+   ],
+   "noRobz": [],
+   "items": 9
+  },
+  {
+   "base": "mp/rus/sturmovik6",
+   "near": "mp/rus/elite3",
+   "weapons": [
+    "dp"
+   ],
+   "noRobz": [],
+   "items": 7
+  },
+  {
+   "base": "mp/jap/sturmovik5b",
+   "near": "mp/jap/jap_snlf_atassist",
+   "weapons": [
+    "type100smg"
+   ],
+   "noRobz": [],
+   "items": 8
+  }
+ ]
+}

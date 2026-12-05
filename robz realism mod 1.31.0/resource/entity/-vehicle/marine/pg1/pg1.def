@@ -1,0 +1,69 @@
+; ==============================================================================================================
+; pg1.def - base game unit updated IN PLACE: a mod def at the base path, read before the pak copy
+; 2026-12-05 owner: "Put all the breeds you swapped back in and update told breeds weapons and inventory
+;   in place. Same with tanks but update their relevant info"
+; Base text kept (model, placer, crew, volumes, mass, chassis); RobZ changes marked on each line.
+; Built by build/singleonly/inplace.js. Not run in the game [T].
+; ==============================================================================================================
+{game_entity
+	(include "/properties/marine.ext")
+	(include "/properties/selection/vehicle.inc" scale(1.2))
+ 	{targetSelector "tank_bullet"}
+	{Extension "pg1.mdl"}
+	{mass 300}
+	{patherid "shallow_water"}
+	{props "vehicle" "car" "marine" "flag" "emit_on_sink" "explosion_throw_crew"}
+
+	{extension "crew.ext"}
+
+	{volume "fuel"
+		{tags "explosive"}
+		{thickness 1}
+	}
+	{volume "engine"
+		{thickness 1}
+	}
+	{volume "body"
+		{tags "body"}
+		{thickness 1}
+	}
+	{Volume "ballast1"
+		{tags "float"}
+		{Able clear {float}}
+	}
+
+	("armor_light" args 0.1)
+
+	{extender "inventory"
+		{weapon "mgun"
+			{mask "weapon mgun"}
+		}
+		{Box
+			{size 5 6}
+			{item "ammo rus_mg_belt" 600}	; 2026-12-05 owner: "Put all the breeds you swapped back in and update told breeds weapons and inventory in place. Same with tanks but update their relevant info" - was ammo mgun 600
+			{item "ds" filled {user "mgun"}}
+		}
+	}	
+	{Weaponry
+		{place "mgun"
+			{LinkBone "mgun"}
+			{LinkAnimation "off"}
+			{charger "gunner"}
+		}             
+	}
+	{sensor
+		{Visor "main"
+			{bone "visor1"}
+		}
+		{Visor "gunner"
+			{vision "vehicle_top_mgun"}
+			{bone "visor2"}
+		}
+	}
+	{chassis
+		{Locomotion ("locomotion")
+			{MaxSpeed 15}
+			{SplineRadius 3}
+		}
+	}
+}

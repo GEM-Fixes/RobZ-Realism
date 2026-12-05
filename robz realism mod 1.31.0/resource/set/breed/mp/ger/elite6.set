@@ -1,0 +1,72 @@
+; ==============================================================================================================
+; mp/ger/elite6.set - base game breed updated IN PLACE: a mod file at the base path, read before the pak copy
+; 2026-12-05 owner: "Put all the breeds you swapped back in and update told breeds weapons and inventory
+;   in place. Same with tanks but update their relevant info"
+; Base text kept (skin, name, perks, health, armour, veterancy); only the {inventory} block is RobZ: weapons as
+; RobZ kit lines (written out), grenades, bandages, tools, squad ammunition of mp/ger/sturmovik6 [I].
+; Built by build/singleonly/inplace.js. Not run in the game [T].
+; ==============================================================================================================
+{breed
+	{skin "ger_mgun"}
+	{portrait "ger_elite2"}
+	{nationality ger}
+	{icon "elite6"}
+	{icon_priority 3}
+	{armors
+		{head helmet5_ger}
+	}
+	{perks
+		{"health" "250%"
+		}
+		{"health_regeneration" "100%"
+		}
+		{"stamina" "200%"
+		}
+		{"stamina_regeneration" "100%"
+		}
+		{"vision" "mp_soldier"
+		}
+		{"speed" 0.9
+		}
+		{"stealth"
+		}
+		{"tank"	0.9
+		}
+		{"vehicle" 1.0
+		}
+		{"cannon" 1.0
+		}
+		
+		{"pistol" lvl_3
+		}
+		{"smg" lvl_3
+		}
+		{"mgun" lvl_3
+		}
+		{"rifle" lvl_3
+		}
+		{"rocketlauncher" lvl_3
+		}
+		{"melee" lvl_3
+		}
+	}
+	{veterancy
+		(include "veterancy_generic.inc")
+		("veterancy_1")
+	}
+	{inventory
+		; 2026-12-05 owner: "Put all the breeds you swapped back in and update told breeds weapons and inventory in place. Same with tanks but update their relevant info" - was inventory below (weapons as RobZ kit lines, other items of mp/ger/sturmovik6)
+		; was {item "mg34" filled}
+		; was {item "ammo mgun" 900}
+		; was {item "bandage" 5}
+		; was {item "smoke_paradrop_ammo grenade" 1}
+		; was {item "sandbag_kit" 1}
+		; was {in_hands 0}
+		{item "mg34" filled}
+		{item "ammo mg_mauser drum" 300}
+		{item "bandage" 5}
+		{item "sandbag_kit"}
+		{item "barrel_case"}
+		{in_hands 0}
+	}
+}

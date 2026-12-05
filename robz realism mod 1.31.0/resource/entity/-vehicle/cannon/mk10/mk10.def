@@ -1,0 +1,78 @@
+; ==============================================================================================================
+; mk10.def - base game unit updated IN PLACE: a mod def at the base path, read before the pak copy
+; 2026-12-05 owner: "Put all the breeds you swapped back in and update told breeds weapons and inventory
+;   in place. Same with tanks but update their relevant info"
+; Base text kept (model, placer, crew, volumes, mass, chassis); RobZ changes marked on each line, donor oerlikon.
+; Built by build/singleonly/inplace.js. Not run in the game [T].
+; ==============================================================================================================
+{game_entity
+	(include "/properties/cannon.ext")
+	{props "vehicle" "cannon" "flak" "barrel1" "turret_rotator" "vision_cannon_low" "muzzle_zenite"}
+	
+	("armor_medium")
+
+	("crew_2_human")
+
+	{Boarder
+		{place "gunner"}
+		{place "commander"}
+		{door "emit1"}
+		{door "emit2"}
+		{link "emit1" "gunner"}
+		{link "emit2" "commander"}
+	}
+	
+	{extender "inventory"
+		{box
+			{size 8 6}
+			; 2026-12-05 owner: "Put all the breeds you swapped back in and update told breeds weapons and inventory in place. Same with tanks but update their relevant info" - was item bullet20 zenite 180 (donor oerlikon load below)
+			{item "bullet20 eng zenite ap" 80}
+			{item "bullet20 eng zenite fg" 80}
+		}
+	}
+	{Weaponry
+
+		{place "gun"
+			{weapon "20mm_oerlikon" filled}	; 2026-12-05 owner: "Put all the breeds you swapped back in and update told breeds weapons and inventory in place. Same with tanks but update their relevant info" - was 20mm_mk10
+
+			("abm_zenite")
+		}
+	}
+
+	{mass 800}
+	{Extension "mk10.mdl"}
+	{bone "turret"
+		{limits -45 45}
+	}					
+	(include "/properties/selection/cannon.inc"  scale(0.7))
+	; ---- RobZ block (build/singleonly/inplace.js), values from the donor oerlikon [E] ----
+	{props "robz_gun_g2"}	; crash class by the def mass 800 kg, rules in robz_crash.inc
+	; armour areas of oerlikon (an area the donor leaves at 0 for its own volumes is left out)
+	{armor
+		{setting "turret"
+			{thickness 7}
+			{threshold  {blast {value 6}}}
+			{durability {blast {value 15}}}
+			{volumes "turret*"}
+		}
+		{setting "shield"
+			{thickness 4}
+			{durability
+				{blast {value (* 7 3)}}
+				{pierce {value 999}}
+			}
+			{volumes "shield*"}
+		}
+		{setting "wheel"
+			{thickness 0.5}
+			{durability {pierce {koef 10}}}
+			{volumes "wheel*"}
+		}
+		{setting "body"
+			{thickness 10}
+			{threshold  {blast {value 6}}}
+			{durability {blast {value 15}}}
+			{volumes "body*"}
+		}
+	}
+}

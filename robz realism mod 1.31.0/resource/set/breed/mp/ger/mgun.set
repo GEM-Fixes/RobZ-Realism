@@ -1,0 +1,69 @@
+; ==============================================================================================================
+; mp/ger/mgun.set - base game breed updated IN PLACE: a mod file at the base path, read before the pak copy
+; 2026-12-05 owner: "Put all the breeds you swapped back in and update told breeds weapons and inventory
+;   in place. Same with tanks but update their relevant info"
+; Base text kept (skin, name, perks, health, armour, veterancy); only the {inventory} block is RobZ: weapons as
+; RobZ kit lines (written out), grenades, bandages, tools, squad ammunition of mp/ger/grenadier_mg [I].
+; Built by build/singleonly/inplace.js. Not run in the game [T].
+; ==============================================================================================================
+{breed
+	{skin "ger_mgun"}
+	{portrait "ger_soldier2"}
+	{nationality ger}
+	{icon "mg"}
+	{icon_priority 2}
+	{armors
+		{head helmet2_ger}
+	}
+	{perks
+		{"health" "200%"
+		}
+		{"health_regeneration" "100%"
+		}
+		{"stamina" "100%"
+		}
+		{"stamina_regeneration" "100%"
+		}
+		{"vision" "mp_soldier"
+		}
+		{"speed" 0.9
+		}
+		{"tank"	0.8
+		}
+		{"vehicle" 1.0
+		}
+		{"cannon" 1.0
+		}
+		
+		{"pistol" lvl_1
+		}
+		{"smg" lvl_1
+		}
+		{"mgun" lvl_2
+		}
+		{"rifle" lvl_1
+		}
+		{"rocketlauncher" lvl_1
+		}
+		{"melee" lvl_2
+		}
+	}
+	{veterancy
+		(include "veterancy_generic.inc")
+		("veterancy_1")
+	}
+	{inventory
+		; 2026-12-05 owner: "Put all the breeds you swapped back in and update told breeds weapons and inventory in place. Same with tanks but update their relevant info" - was inventory below (weapons as RobZ kit lines, other items of mp/ger/grenadier_mg)
+		; was {item "mg42" filled}
+		; was {item "ammo mgun" 900}
+		; was {item "bandage" 3}
+		; was {item "sandbag_kit" 1}
+		; was {in_hands 0}
+		{item "mg42_inf" filled}
+		{item "ammo mg_mauser drum" 300}
+		{item "bandage" 5}
+		{item "sandbag_kit"}
+		{item "barrel_case"}
+		{in_hands 0}
+	}
+}

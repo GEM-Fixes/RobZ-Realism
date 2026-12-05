@@ -11,6 +11,21 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Single-player missions: original breeds and units back, updated in place (2026-12-05, not run in game)
+
+Owner 2026-12-05:
+"Put all the breeds you swapped back in and update told breeds weapons and inventory in place. Same with tanks but
+update their relevant info", then "Single only weapon performance you can look up".
+Details notes/robz-singleplayer-missions.md part 14, BALANCE.md 0zzzzzt. Replaces the swaps of the two entries below.
+- Missions back to the original names: 7646 soldier lines, 153 unit names, 6 crew links (51 mission files). Kept:
+  the 243 soldiers whose breed did not exist, cruisermk1 / mk3 as crusaderi (no model), the ammunition fixes.
+- 87 base breeds updated in place (mod file at the base path): base skin, name, perks, armour and veterancy; only
+  the inventory is RobZ (weapons as RobZ kit lines, grenades, bandages, tools of the nearest RobZ breed).
+- 20 base guns, mortars, planes and boats updated in place: RobZ gun, load, crash class, armour areas, load tags.
+- 8.8 cm Flak 41 and the twin 12 cm L/50 get their own RobZ weapon from real figures (new 120 mm HE shell); the
+  flak41 mission rounds move to the L/71 rounds (7 lines).
+- single_only breed and vehicle folders (53 files) kept on disk, unreferenced. Not in any deploy: needs a new pack.
+
 ## Single-player missions: guns, planes and boats to RobZ standards; old breed weapons (2026-12-05, not run in game)
 
 Owner 2026-12-05:

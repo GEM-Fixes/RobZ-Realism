@@ -10,6 +10,12 @@
 'use strict';
 const fs = require('fs');
 const L = require('./lib');
+// superseded 2026-12-05 (job spinplace): inplace.js undid these swaps and a rerun would redo them, so this script
+// runs only with --legacy (notes/robz-single-only-guidelines.md part 10)
+if (!process.argv.includes('--legacy')) {
+  console.log('ROBZ-ALERT robz_legacy_script: apply.js is superseded by inplace.js; add --legacy to run it anyway');
+  process.exit(1);
+}
 
 const roles = JSON.parse(fs.readFileSync(L.HERE + '/roles.json', 'utf8'));
 const NOTE = '; ' + L.OWNER + ' - was ';

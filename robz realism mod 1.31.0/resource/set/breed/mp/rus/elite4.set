@@ -1,0 +1,74 @@
+; ==============================================================================================================
+; mp/rus/elite4.set - base game breed updated IN PLACE: a mod file at the base path, read before the pak copy
+; 2026-12-05 owner: "Put all the breeds you swapped back in and update told breeds weapons and inventory
+;   in place. Same with tanks but update their relevant info"
+; Base text kept (skin, name, perks, health, armour, veterancy); only the {inventory} block is RobZ: weapons as
+; RobZ kit lines (written out), grenades, bandages, tools, squad ammunition of mp/rus/rus_para_sl [I].
+; Built by build/singleonly/inplace.js. Not run in the game [T].
+; ==============================================================================================================
+{breed
+	{skin "rus_t2"}
+	{portrait "rus_elite2"}
+	{nationality rus}
+	{icon "elite4"}
+	{icon_priority 3}
+	{armors
+		{head "fieldcap1_rus"}
+	}
+	{perks
+		{"health" "275%"
+		}
+		{"health_regeneration" "100%"
+		}
+		{"stamina" "200%"
+		}
+		{"stamina_regeneration" "175%"
+		}
+		{"vision" "mp_soldier"
+		}
+		{"speed" 0.9
+		}
+		{"tank"	0.9
+		}
+		{"vehicle" 1.0
+		}
+		{"cannon" 1.0
+		}
+		
+		{"pistol" lvl_3
+		}
+		{"smg" lvl_3
+		}
+		{"mgun" lvl_3
+		}
+		{"rifle" lvl_3
+		}
+		{"rocketlauncher" lvl_3
+		}
+		{"melee" lvl_3
+		}
+	}
+	{veterancy
+		(include "veterancy_generic.inc")
+		("veterancy_1")
+	}
+	{inventory
+		; 2026-12-05 owner: "Put all the breeds you swapped back in and update told breeds weapons and inventory in place. Same with tanks but update their relevant info" - was inventory below (weapons as RobZ kit lines, other items of mp/rus/rus_para_sl)
+		; was {item "ppsh" filled}
+		; was {item "ammo pistol" 500}
+		; was {item "bandage" 5}
+		; was {item "grenade f1" 2}
+		; was {item "grenade rpg43" 1}
+		; was {item "smoke grenade" 2}
+		; was {in_hands 0}
+		{item "ppsh" filled}
+		{item "ammo ppsh_mag" 142}
+		{item "bandage" 5}
+		{item "grenade f1" 2}
+		{item "grenade smoke" 2}
+		{item "ru_roll"}
+		{item "sandbag_kit" 1}
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

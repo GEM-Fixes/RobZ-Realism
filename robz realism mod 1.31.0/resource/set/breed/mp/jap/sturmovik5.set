@@ -1,0 +1,73 @@
+; ==============================================================================================================
+; mp/jap/sturmovik5.set - base game breed updated IN PLACE: a mod file at the base path, read before the pak copy
+; 2026-12-05 owner: "Put all the breeds you swapped back in and update told breeds weapons and inventory
+;   in place. Same with tanks but update their relevant info"
+; Base text kept (skin, name, perks, health, armour, veterancy); only the {inventory} block is RobZ: weapons as
+; RobZ kit lines (written out), grenades, bandages, tools, squad ammunition of mp/jap/jap_snlf_at2 [I].
+; Built by build/singleonly/inplace.js. Not run in the game [T].
+; ==============================================================================================================
+{breed
+	{skin "jap_t4"}
+	{portrait "jap_soldier5"}
+	{nationality jap}
+	{icon "stormtrooper5"}
+	{icon_priority 4}
+	{armors
+		{head helmet2_jap}
+	}
+	{perks
+		{"health" "350%"
+		}
+		{"health_regeneration" "100%"
+		}
+		{"stamina" "200%"
+		}
+		{"stamina_regeneration" "100%"
+		}
+		{"vision" "mp_soldier"
+		}
+		{"speed" 0.9
+		}
+		{"tank"	1.0
+		}
+		{"vehicle" 1.0
+		}
+		{"cannon" 1.0
+		}
+		
+		{"pistol" lvl_4
+		}
+		{"smg" lvl_4
+		}
+		{"mgun" lvl_4
+		}
+		{"rifle" lvl_4
+		}
+		{"rocketlauncher" lvl_4
+		}
+		{"melee" lvl_4
+		}
+	}
+	{veterancy
+		(include "veterancy_generic.inc")
+		("veterancy_1")
+	}
+	{inventory
+		; 2026-12-05 owner: "Put all the breeds you swapped back in and update told breeds weapons and inventory in place. Same with tanks but update their relevant info" - was inventory below (weapons as RobZ kit lines, other items of mp/jap/jap_snlf_at2)
+		; was {item "weapon weapon type_4at" filled}
+		; was {item "type100smg" filled}
+		; was {item "ammo pistol" 500}
+		; was {item "bandage" 5}
+		; was {item "grenade type3at_a" 1}
+		; was {item "ammo type_4" 7}
+		; was {in_hands 0}
+		{item "weapon weapon type_4at" filled}
+		{item "ammo type_4" 5}
+		{item "type100smg" filled}
+		{item "ammo type100_mag" 180}
+		{item "bandage" 5}
+		{item "grenade type3at_a" 1}
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

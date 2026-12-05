@@ -1,0 +1,98 @@
+; ==============================================================================================================
+; 120mm_l50.def - base game unit updated IN PLACE: a mod def at the base path, read before the pak copy
+; 2026-12-05 owner: "Put all the breeds you swapped back in and update told breeds weapons and inventory
+;   in place. Same with tanks but update their relevant info"
+; Base text kept (model, placer, crew, volumes, mass, chassis); RobZ changes marked on each line, donor bl45.
+; Built by build/singleonly/inplace.js. Not run in the game [T].
+; ==============================================================================================================
+{game_entity
+	(include "/properties/cannon.ext")
+	{props "vehicle" "cannon" "flak" "turret_rotator" "vision_cannon_medium"  "muzzle_maximum"}
+	{simulation {able 0}}
+
+	("armor_heavy")
+
+	("crew_2_human")
+
+	{Boarder
+	{anm "gunner"
+		{forward	{end "pose_mgun_stan"}}
+	}
+	{anm "commander"
+		{forward	{end "pose_mgun_stan"}}
+	}
+		{place "gunner"}
+		{door "emit1"}
+		{door "emit2"}
+		{link "emit1" "gunner"}
+		{link "emit2" "commander"}
+		{place "commander"}
+		{door "emit1"}
+		{door "emit2"}
+		{link "emit1" "gunner"}
+		{link "emit2" "commander"}
+	}
+	
+	{Volume "turret"
+		{component "turret"}
+	}
+	{Volume "gun1"
+		{component "gun"}
+	}
+
+	{Volume "gun2"
+		{component "gun"}
+	}
+
+	{extender "inventory"
+		{box
+			; 2026-12-05 owner: "Put all the breeds you swapped back in and update told breeds weapons and inventory in place. Same with tanks but update their relevant info" - was item bullet120 fg 50 (RobZ load of the own gun below)
+			{item "bullet120 l50 fg" 16}
+		}
+	}	
+	{Weaponry
+		{place "gun"
+			{weapon "120mm_l50" filled}
+			{Barrels 2}
+			("abm_field_gun")
+		}
+	}
+	{mass 5000}
+	{Extension "120mm_l50.mdl"}
+	{bone "body"
+		{limits}
+	}					
+;	(include "/properties/selection/cannon.inc"  scale(0.5))
+	; ---- RobZ block (build/singleonly/inplace.js), values from the donor bl45 [E] ----
+	{props "robz_gun_g3"}	; crash class by the def mass 5000 kg, rules in robz_crash.inc
+	; armour areas of bl45 (an area the donor leaves at 0 for its own volumes is left out)
+	{armor
+		{setting "turret"
+			{thickness 7}
+			{threshold  {blast {value 6}}}
+			{durability {blast {value 15}}}
+			{volumes "turret*"}
+		}
+		{setting "shield"
+			{thickness 4}
+			{durability
+				{blast {value (* 7 3)}}
+				{pierce {value 999}}
+			}
+			{volumes "shield*"}
+		}
+		{setting "wheel"
+			{thickness 0.5}
+			{durability {pierce {koef 10}}}
+			{volumes "wheel*"}
+		}
+		{setting "body"
+			{thickness 10}
+			{threshold  {blast {value 6}}}
+			{durability {blast {value 15}}}
+			{volumes "body*"}
+		}
+	}
+	{tag "robz_he_load"}
+	{tag "robz_nxt_15 robz_nxr_7"}
+}

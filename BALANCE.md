@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzt. Single-player missions: original breeds and units back, updated in place; Flak 41 and 12 cm L/50 (2026-12-05)
 0zzzzzs. Single-player missions: vehicles swapped or single-only, old breed weapons and inventory (2026-12-05)
 0zzzzzr. Hero vehicle kill score by weapon preset: ace 1.5 x, veteran 1.25 x base MP price (2026-12-05)
 0zzzzzq. Vehicle kill score = price; capture weight of cannons, cars and armoured cars (2026-12-05)
@@ -158,6 +159,28 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzt. Single-player missions: original breeds and units back, updated in place; Flak 41 and 12 cm L/50
+
+Owner 2026-12-05:
+"Put all the breeds you swapped back in and update told breeds weapons and inventory in place. Same with tanks but
+update their relevant info", then "Single only weapon performance you can look up".
+Replaces 0zzzzzs and the swaps of 0zzzzzp for the missions. Single-player only: no buy card, unit set or bot list;
+the in-place unit defs also apply where mod multiplayer maps place the unit (robz-singleplayer-missions.md 14.3).
+Details notes/robz-singleplayer-missions.md part 14. Not run in the game [T].
+
+| unit / weapon    | value                         | was                     | source                   |
+|------------------|-------------------------------|-------------------------|--------------------------|
+| 87 base breeds   | base text, RobZ {inventory}   | RobZ / single-only swap | nearest RobZ breed [I]   |
+| 20 base units    | RobZ gun, load, crash, armour | *_single or RobZ twin   | donor, part 13 [E]       |
+| 88mm_flak41      | pen 212/196/178/161/146       | as 88mm_flak36          | wwiitanks I=155 [H]      |
+| 88mm_flak41      | range 250, speed 980, 7.4 s   | 820 m/s class           | Wikipedia [H]; ratio [E] |
+| flak41 load      | gerl apcbc 50, gerl fg 50     | ger apcbc/fg/apcr/heat  | own gun [I]              |
+| 120mm_l50        | range 600, speed 297, g 14.97 | as 114mm_bl45           | navweaps [H], cap [E]    |
+| 120mm_l50        | reload 5.6 s, 2 per fill      | 114mm_bl45 14 s         | 10 rpm [H], ratio [E]    |
+| bullet120.l50.fg | fg_medium 7.7, 40.8 kg, 16    | bullet114 eng fg 8      | 3.83 kg TNT [H]          |
+| hdm / welrod     | 20 / 12 rounds (2 magazines)  | no spare magazine       | kit_pistol [E]           |
+| flaergun         | mortar_flaergun, 5 flares     | base flare, 1 blast     | RobZ radioman [I]        |
 
 ## 0zzzzzs. Single-player missions: vehicles swapped or single-only, old breed weapons and inventory
 

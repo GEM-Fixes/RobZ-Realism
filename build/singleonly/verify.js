@@ -5,10 +5,13 @@
 //   3. single-only files: braces, absolute includes exist, the skin has a model def, icon set
 //   4. isolation: no "single_only" in multiplayer sets, bot files or buy cards
 //   5. TexMod fit: lines that fit / do not fit, those on base-game breeds; more than TEX_MAX not fitting = failure
+//      (lines on in-place breeds counted apart as inPlaceBad, job spinplace)
 //   6. vehicles (vehicles.js, job spvehicles 2026-12-05): single-only vehicle defs (braces, absolute paths that
 //      exist); crew links to a swapped or single-only unit name a place of its def; every ammunition item in the
-//      inventory of such a unit fits one of its guns
-// Run: node verify.js            writes nothing; exit 1 when 1-6 find a problem. --json prints the numbers only.
+//      inventory of such a unit fits one of its guns; since job spinplace also the in-place units of inplace.json
+//   7. in place (inplace.js, job spinplace 2026-12-05): each in-place breed equals its base file token for token
+//      outside {inventory}; each in-place unit def: braces, its own ammunition items fit its guns
+// Run: node verify.js            writes nothing; exit 1 when 1-7 find a problem. --json prints the numbers only.
 'use strict';
 const TEX_MAX = 141;                                  // TexMod lines that did not fit before job spvehicles
 const L = require('./lib');
@@ -68,19 +71,27 @@ const ix = require(L.TOOLS + 'entityindex/index');
   }
 
   // ---- 5: TexMod fit ------------------------------------------------------------------------------------------
-  const tex = { lines: tf.rows.length, ok: 0, bad: 0, humanBad: 0, baseBreedBad: 0 };
+  // job spinplace: lines on the in-place breeds (base skin kept, as in the missions before any swap) are counted
+  // apart (inPlaceBad, an owner decision); the TEX_MAX bound holds for the other lines
+  const ipSet = new Set((require('fs').existsSync(L.HERE + '/inplace.json') ? require('./inplace.json').breeds : []).map(b => b.base.toLowerCase()));
+  const tex = { lines: tf.rows.length, ok: 0, bad: 0, humanBad: 0, baseBreedBad: 0, inPlaceBad: 0 };
   for (const r of tf.rows) {
     if (r.st === 'OK' || r.st === 'UNIT_UNRESOLVED') { if (r.st === 'OK') tex.ok++; continue; }
     tex.bad++;
     if (r.kind === 'Human') { tex.humanBad++; const k = 'resource/set/breed/' + r.name + '.set'; if (F.has(k) && !L.isMod(k)) tex.baseBreedBad++; }
+    if (r.kind === 'Human' && ipSet.has(String(r.name).toLowerCase())) tex.inPlaceBad++;
   }
   res.texmod = tex;
-  if (tex.bad > TEX_MAX) bad.push('TexMod lines that do not fit: ' + tex.bad + ', more than the ' + TEX_MAX + ' of 2026-12-05');
+  const texOther = tex.bad - tex.inPlaceBad;
+  if (texOther > TEX_MAX) bad.push('TexMod lines that do not fit (not on in-place breeds): ' + texOther + ', more than the ' + TEX_MAX + ' of 2026-12-05');
 
   // ---- 6: vehicles of vehicles.js (job spvehicles): defs, crew links, inventory shells ---------------------------
   const fs = require('fs'), AF = require('./ammofit').make(idx), P = require('./places');
   const vt = fs.existsSync(L.HERE + '/vehicles.json') ? JSON.parse(fs.readFileSync(L.HERE + '/vehicles.json', 'utf8')) : { rows: [] };
-  const units = new Set(vt.rows.filter(r => r.cls === 'b' || r.cls === 'c').map(r => r.to.toLowerCase()));
+  const ip = fs.existsSync(L.HERE + '/inplace.json') ? JSON.parse(fs.readFileSync(L.HERE + '/inplace.json', 'utf8')) : { units: [], breeds: [] };
+  // checked units: the in-place units (job spinplace) and the swap / copy names of vehicles.js still in a mission
+  const units = new Set([...vt.rows.filter(r => r.cls === 'b' || r.cls === 'c').map(r => r.to.toLowerCase()),
+    ...ip.units.map(u => u.name.toLowerCase())]);
   res.vehDefs = 0; res.vehBad = 0; res.links = 0; res.linkBad = 0; res.shells = 0; res.shellBad = 0;
   for (const [k] of F) {
     if (!/^resource\/entity\/-vehicle\/single_only\/.*\.def$/.test(k)) continue;
@@ -117,10 +128,53 @@ const ix = require(L.TOOLS + 'entityindex/index');
     });
   }
 
+  // ---- 7: in place (inplace.js, job spinplace): breed token diff, unit defs ----------------------------------------
+  // breeds: outside the {inventory} block the tokens of the mod file equal the base file (comments left out);
+  // units: braces, and every ammunition item in the def fits one of its guns
+  const vfs = L.vfs, bv = vfs.build({ gameDir: L.GAME, modDirs: [], exe: 'as64' });
+  const readBase = k => { const r = bv.files.get(k); return r ? vfs.readRec(r).toString('latin1') : ''; };
+  const noInv = t => {                                  // text without the {inventory ...} block, by brace depth
+    const out = []; let d = -1;
+    for (const line of t.replace(/\r/g, '').split('\n')) {
+      const code = line.replace(/;.*$/, '');
+      if (d < 0 && /^\s*\{inventory\b/i.test(code)) d = 0;
+      if (d < 0) { out.push(code); continue; }
+      for (const c of code) { if (c === '{') d++; else if (c === '}') d--; }
+      if (d <= 0) d = -1;
+    }
+    return out.join('\n');
+  };
+  const toks = t => noInv(t).match(/"[^"]*"|[{}()]|[^\s{}()"]+/g) || [];
+  res.ipBreeds = 0; res.ipBreedBad = 0; res.ipUnits = 0; res.ipUnitBad = 0;
+  for (const b of ip.breeds) {
+    res.ipBreeds++;
+    const k = 'resource/set/breed/' + b.base.toLowerCase() + '.set', base = readBase(k), mod = L.isMod(k) ? L.read(k) : '';
+    if (!base || !mod) { res.ipBreedBad++; bad.push(k + ': ' + (base ? 'no mod file' : 'no base file')); continue; }
+    const a = toks(base), z = toks(mod);
+    let i = 0; while (i < a.length && a[i] === z[i]) i++;
+    if (i < a.length || a.length !== z.length) { res.ipBreedBad++; bad.push(k + ': token ' + i + ' differs outside {inventory}: base ' + a[i] + ', mod ' + z[i]); }
+    const bb = L.braces(mod); if (bb.end !== 0 || bb.min < 0) { res.ipBreedBad++; bad.push(k + ': braces'); }
+  }
+  for (const u of ip.units) {
+    res.ipUnits++;
+    const t = L.isMod(u.key) ? L.read(u.key) : '', why = [];
+    if (!t) why.push('no mod def'); else if (!readBase(u.key)) why.push('no base def at this path');
+    const bb = L.braces(t); if (bb.end !== 0 || bb.min < 0) why.push('braces');
+    const fl = fillsOf(u.name), baseItems = new Set([...readBase(u.key).replace(/;.*$/gm, '').matchAll(/\{item\s+"([^"]+)"/g)].map(x => x[1]));
+    for (const x of t.replace(/;.*$/gm, '').matchAll(/\{item\s+"([^"]+)"/g)) {
+      if (!AF.isAmmo(x[1]) || !fl.length) continue;
+      res.shells++; if (AF.fits(x[1], fl)) continue;
+      // a base line kept as it was (the base game itself carries it, e.g. ammo katusha on bf109g / il-2): listed, no fail
+      if (baseItems.has(x[1])) { res.ipBaseMisfit = (res.ipBaseMisfit || 0) + 1; bad.push(u.key + ': base line kept, no gun fires ' + x[1] + ' (base data)'); }
+      else why.push('cannot fire ' + x[1]);
+    }
+    if (why.length) { res.ipUnitBad++; bad.push(u.key + ': ' + why.join(', ')); }
+  }
+
   console.log(JSON.stringify(res));
   if (!process.argv.includes('--json')) for (const x of bad.slice(0, 60)) console.log('  ' + x);
   const fail = res.unresolved + res.braceBad + res.singleBad + res.isolationHits + res.vehBad + res.linkBad + res.shellBad
-    + (tex.bad > TEX_MAX ? 1 : 0);
+    + res.ipBreedBad + res.ipUnitBad + (texOther > TEX_MAX ? 1 : 0);
   console.log(fail ? 'VERIFY FAILED (' + fail + ')' : 'VERIFY OK');
   process.exit(fail ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(2); });

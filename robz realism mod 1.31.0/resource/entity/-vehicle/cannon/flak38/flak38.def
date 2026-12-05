@@ -1,0 +1,99 @@
+; ==============================================================================================================
+; flak38.def - base game unit updated IN PLACE: a mod def at the base path, read before the pak copy
+; 2026-12-05 owner: "Put all the breeds you swapped back in and update told breeds weapons and inventory
+;   in place. Same with tanks but update their relevant info"
+; Base text kept (model, placer, crew, volumes, mass, chassis); RobZ changes marked on each line, donor 2cm_flakvierling38_fix.
+; Built by build/singleonly/inplace.js. Not run in the game [T].
+; ==============================================================================================================
+{game_entity
+	(include "/properties/cannon.ext")
+	{props "vehicle" "cannon" "flak" "vision_cannon_low"  "muzzle_zenite"}
+
+	("armor_medium")
+
+	{volume "body1"
+		{tags "body"}
+	}
+
+	("crew_2_human")
+	("crew_human" place(commander1)	bone(commander1)	door(emit3) animation(commander))
+	{placer
+		{place "commander1" {group "crew"}}
+	}
+	{boarder
+		{anm "gunner"
+			{forward	{end "pose_flak38_gunlayer" 10}}
+		}
+		{anm "commander"
+			{forward	{end "pose_flak38_charger_right" 10}}
+		}
+		{anm "commander1"
+			{forward	{end "pose_flak38_charger_left" 10}}
+		}
+	}
+	{extender "cannon"
+		{animation
+			{aim "cannon_flak38_gunlayer" "" ""}
+			{reload  "" "cannon_flak38_charger_right" "cannon_flak38_charger_left"}
+		}
+		{move {workers clear} {obstacle "close"}}
+		{attack {workers "gunner" "commander" "commander1"} {obstacle "open"}}
+	}
+	{extender "inventory"
+		{box
+			; 2026-12-05 owner: "Put all the breeds you swapped back in and update told breeds weapons and inventory in place. Same with tanks but update their relevant info" - was item bullet20 zenite 1000 (donor 2cm_flakvierling38_fix load below)
+			{item "bullet20 ger zenite" 320}
+			{item "bullet20 ger zenite apcr" 80}
+			{item "bullet20 ger zenite fg" 320}
+		}
+	}	
+	{Weaponry
+		{place "gun"
+			{weapon "20mm_flak38_x4" filling "bullet20 ger zenite ap" 80}	; 2026-12-05 owner: "Put all the breeds you swapped back in and update told breeds weapons and inventory in place. Same with tanks but update their relevant info" - was weapon "20mm_flak38_x4" filled
+			{Barrels 4}
+			("abm_zenite")
+		}
+	}
+	
+	{mass 1500}
+	{Extension "Flak38.mdl"}
+	{bone "turret"
+		{speed 0.015}
+	}					
+	(include "/properties/selection/cannon.inc"  scale(0.7))
+	; ---- RobZ block (build/singleonly/inplace.js), values from the donor 2cm_flakvierling38_fix [E] ----
+	{props "robz_gun_g2"}	; crash class by the def mass 1500 kg, rules in robz_crash.inc
+	; armour areas of 2cm_flakvierling38_fix (an area the donor leaves at 0 for its own volumes is left out)
+	{armor
+		{setting "turret"
+			{thickness 7}
+			{threshold  {blast {value 6}}}
+			{durability {blast {value 15}}}
+			{volumes "turret*"}
+		}
+		{setting "gun"
+			{thickness 7}
+			{threshold  {blast {value 4.8}}}
+			{durability {blast {value 12}}}
+			{volumes "gun*"}
+		}
+		{setting "shield"
+			{thickness 5}
+			{durability
+				{blast {value 21}}
+				{pierce {value 999}}
+			}
+			{volumes "shield*"}
+		}
+		{setting "wheel"
+			{thickness 0.5}
+			{volumes "wheel*"}
+		}
+		{setting "body"
+			{thickness 10}
+			{threshold  {blast {value 6}}}
+			{durability {blast {value 15}}}
+			{volumes "body*"}
+		}
+	}
+}

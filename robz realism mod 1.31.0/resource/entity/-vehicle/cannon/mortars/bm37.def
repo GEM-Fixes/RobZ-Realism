@@ -1,0 +1,173 @@
+; ==============================================================================================================
+; bm37.def - base game unit updated IN PLACE: a mod def at the base path, read before the pak copy
+; 2026-12-05 owner: "Put all the breeds you swapped back in and update told breeds weapons and inventory
+;   in place. Same with tanks but update their relevant info"
+; Base text kept (model, placer, crew, volumes, mass, chassis); RobZ changes marked on each line, donor bm_37.
+; Built by build/singleonly/inplace.js. Not run in the game [T].
+; ==============================================================================================================
+{game_entity
+	; 2026-12-05 inplace.js - was (include "mortar.inc"), its text written out here so the gun can change
+
+	(include "/properties/cannon.ext")
+
+
+	{props "vehicle" "cannon" "cannon_small" "truck_mortar" "round_sandbag3" "vision_cannon_minimum"}
+
+	{collider "cannon_small"}
+
+	{targetSelector "cannon_rocket"}
+
+	{patherId "cannon.carried"}
+
+
+	("armor_mortar")
+
+
+	{volume "body"
+
+		{tags "body"}
+
+		{component "body"}
+
+		{thickness 15}
+
+	}
+
+	{Volume "gun"
+
+		{thickness 15}
+
+		{able {Contact 1}}
+
+	}
+
+
+	("wheel" args "wheelright")
+
+	("wheel" args "wheelleft")
+
+
+	("crew_gun")
+
+
+	{boarder
+
+		{anm "gunner"
+
+			{forward	{end "pose_pak40_gunlayer" 10}}
+
+		}
+
+		{anm "commander"
+
+			{forward	{end "pose_pak40_charger" 10}}
+
+		}
+
+		{anm "driver1"
+
+			{forward {end "mortar_driver_r" 10}}
+
+		}
+
+		{anm "driver2"
+
+			{forward {end "mortar_driver_l" 10}}
+
+		}
+
+	}
+
+
+	{extender "inventory"
+
+		{box
+
+			; 2026-12-05 owner: "Put all the breeds you swapped back in and update told breeds weapons and inventory in place. Same with tanks but update their relevant info" - was item ammo mortar fg 120 (donor bm_37 load below)
+			{item "ammo mortar82 rus fg" 6}
+			{item "ammo mortar82 rus wp" 6}
+
+			{item "sandbag_kit2"}
+
+		}
+
+	}
+
+
+	{extender "cannon"
+
+		{animation
+
+			{switch "close"}
+
+			{move "mortar_driver_r" "mortar_driver_l"}
+
+			{aim "" ""}
+
+			{fire  "Squat_load_mortar_end" ""}
+
+			{reload  "" ""}
+
+		}
+
+		{move {obstacle "close"}}
+
+		{attack {obstacle "open"}}
+
+	}
+
+
+	{Chassis "human_carrier"
+
+		{carrierPlace "driver1" "driver2"}
+
+		{carrierBone  "handle1" "handle2"}
+
+		("loco_carrier")
+
+	}
+
+
+	{Weaponry
+
+		{place "gun"
+
+			{Barrels 1}
+
+			{weapon "weapon bm37" filling "ammo mortar82 rus fg"}	; 2026-12-05 owner: "Put all the breeds you swapped back in and update told breeds weapons and inventory in place. Same with tanks but update their relevant info" - was weapon "weapon werfer42" filling "ammo mortar" 1
+
+			{Rotate}
+
+		}
+
+	}
+
+	{mass 150}
+
+	{Extension "sgrw42.mdl"}
+
+	{bone "turret"
+
+		{limits -40 40}
+
+		{speed 0.004}
+
+	}
+
+	{sensor
+
+		{visor "main"
+
+			{vision "cannon_main"}
+
+		}
+
+	}
+
+	(include "/properties/selection/cannon.inc"  scale(0.7))
+
+	; ---- RobZ block (build/singleonly/inplace.js), values from the donor bm_37 [E] ----
+	{props "robz_gun_g1"}	; crash class by the def mass 150 kg, rules in robz_crash.inc
+	{tag "robz_he_load"}
+	{tag "robz_nxt_never"}
+}

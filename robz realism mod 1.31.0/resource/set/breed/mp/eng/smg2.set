@@ -1,0 +1,72 @@
+; ==============================================================================================================
+; mp/eng/smg2.set - base game breed updated IN PLACE: a mod file at the base path, read before the pak copy
+; 2026-12-05 owner: "Put all the breeds you swapped back in and update told breeds weapons and inventory
+;   in place. Same with tanks but update their relevant info"
+; Base text kept (skin, name, perks, health, armour, veterancy); only the {inventory} block is RobZ: weapons as
+; RobZ kit lines (written out), grenades, bandages, tools, squad ammunition of mp/eng/eng_smg [I].
+; Built by build/singleonly/inplace.js. Not run in the game [T].
+; ==============================================================================================================
+{breed
+	{skin "eng_t2"}
+	{portrait "eng_soldier2"}
+	{nationality eng}
+	{icon "smg"}
+	{icon_priority 1}
+	{armors
+		{head "helmet2_eng"}
+	}
+	{perks
+		{"health" "150%"
+		}
+		{"health_regeneration" "100%"
+		}
+		{"stamina" "100%"
+		}
+		{"stamina_regeneration" "100%"
+		}
+		{"vision" "mp_soldier"
+		}
+		{"speed" 0.9
+		}
+		{"tank"	0.8
+		}
+		{"vehicle" 1.0
+		}
+		{"cannon" 1.0
+		}
+		
+		{"pistol" lvl_2
+		}
+		{"smg" lvl_2
+		}
+		{"mgun" lvl_1
+		}
+		{"rifle" lvl_1
+		}
+		{"rocketlauncher" lvl_1
+		}
+		{"melee" lvl_2
+		}
+	}
+	{veterancy
+		(include "veterancy_generic.inc")
+		("veterancy_1")
+	}
+	{inventory
+		; 2026-12-05 owner: "Put all the breeds you swapped back in and update told breeds weapons and inventory in place. Same with tanks but update their relevant info" - was inventory below (weapons as RobZ kit lines, other items of mp/eng/eng_smg)
+		; was {item "sten" filled}
+		; was {item "ammo pistol" 500}
+		; was {item "bandage" 3}
+		; was {item "grenade mk1" 2}
+		; was {item "grenade n73at" 1}
+		; was {item "smoke grenade" 1}
+		; was {in_hands 0}
+		{item "sten_mk2" filled}
+		{item "ammo sten_mag" 128}
+		{item "bandage" 5}
+		{item "grenade mk1" 2}
+		{item "grenade smoke" 1}
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

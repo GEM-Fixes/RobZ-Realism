@@ -634,3 +634,94 @@ and generic shells in 01b missions left as they are) [I].
 07_eng-narvik (flak41, 120mm_l50, mk10, pg1, k18 single and twin), 00_tutorial (mk10 x 8), 07_usa-normandy (k18 links,
 pg1, bf109g), 04_jap-okinawa (m1mortar, m5), 06_rus-tarnopol (sgrw_42 load). game.log: no unknown entity, place or
 item lines; planes fly and fire; single-only guns break and wreck (_x / _xx).
+
+## 14. In place: original breeds and units back, updated where they stand (job spinplace, 2026-12-05)
+
+Owner 2026-12-05: "Put all the breeds you swapped back in and update told breeds weapons and inventory in place.
+Same with tanks but update their relevant info" ("told" = the old), then "Single only weapon performance you can look
+up". The readings are the coordinator's (guidelines parts 10 and 11). This part REPLACES the swap approach of parts 12
+and 13 for the missions (open items N-249 replaces N-244 / N-247). Scripts: build/singleonly/weapon.js, inplace.js;
+apply.js and vehicles.js now refuse to run without --legacy. Everything [T]: nothing was run in the game.
+
+### 14.1 Counts
+
+| what                                                                 | n            |
+|----------------------------------------------------------------------|--------------|
+| soldier lines back to the old breed (apply.js comments; tutorial in)  | 7646         |
+| entity lines back to the old unit name / crew links back to old place| 153 / 6      |
+| mission files changed (51 reversal, 2 of them also the flak41 rounds) | 51           |
+| mission ammunition lines moved to the rounds of a weapon.js gun       | 7 (flak41)   |
+| breeds updated in place (mod file at the base path; 64 swap + 23 single)| 87         |
+| breeds left alone (special/hint, narrator_*: unarmed)                | 6            |
+| units updated in place (mod def at the base def path)                | 20           |
+| new weapon / shell files (weapon.js)                                 | 2 + 1        |
+| soldiers on breeds that did not exist (spmissions fix, part 3): kept | 243          |
+| files now unreferenced (single_only breeds / vehicle files), on disk | 28 / 25      |
+
+Kept: the part 3 breed fixes (243 soldiers, table in part 3); cruisermk1 / cruisermk3 -> crusaderi (no .mdl for
+them in the base game or the mod); the ammunition lines of the earlier jobs (the in-place units carry the same RobZ
+guns). Path check first: no mod file existed at any of the 93 base breed paths and no multiplayer, bot or script
+file names them; no in-place unit path was a RobZ file.
+
+### 14.2 Breeds in place
+
+Text = the base breed (skin, name, portrait, perks, health, armour, veterancy, includes); only {inventory} is RobZ:
+base weapons as the RobZ kit line (WMAP in inplace.js, macros written out), grenades / bandages / tools / squad
+ammunition of the nearest RobZ breed (swap target or clone) without its own weapons and the items only they fire,
+old lines as "; was" comments. verify.js part 7: every in-place breed equals its base file token for token outside
+{inventory} (87 / 87). hdm and welrod are RobZ weapons (own files and magazines): kit_pistol with 2 spare
+magazines [E]; flaergun (base strike-call flare, one fixed blast where it lands) -> the RobZ radioman line
+mortar_flaergun + 5 flares [I]. Items no weapon of the breed fires are squad ammunition kept from the RobZ breed
+(MG drums / magazines 19, AT rounds 4, rifle clips 1), as the RobZ breeds carry them. milint: 153 findings before
+and after (same codes).
+
+### 14.3 Units in place
+
+| unit         | gun now                       | load now                         | donor of armour, crash, tags |
+|--------------|-------------------------------|----------------------------------|------------------------------|
+| k61_fix      | base gun = the donor gun      | donor load                       | k61                          |
+| oerlikon_fix | base gun = the donor gun      | donor load                       | oerlikon                     |
+| dshk_stan    | 12,7mm_dshk                   | donor load                       | dshk_stank                   |
+| m5           | 76mm_m5 apcbc                 | us3inch ap/apcbc/fg/hvap         | np_m5cannon                  |
+| flak38       | 20mm_flak38_x4                | donor load                       | 2cm_flakvierling38_fix       |
+| flak37       | 88mm_flak36                   | bullet88 ger                     | flak18                       |
+| k18          | 170mm_Kanone_18 (was 203mm)   | donor load                       | 17cm_kanone                  |
+| 4 mortars    | the RobZ mortar of the donor  | donor rounds (was fg 120)        | sgrw_42 bm_37 81mm_brandt_usa|
+|              | (mortar.inc written out)      |                                  | ml_3_inch_mk_ii              |
+| flak41       | 88mm_flak41 (weapon.js)       | bullet88 gerl apcbc 50, fg 50    | flak18                       |
+| mk10         | 20mm_oerlikon (same gun)      | donor load                       | oerlikon                     |
+| 120mm_l50    | 120mm_l50 (weapon.js)         | bullet120 l50 fg 16              | bl45                         |
+| p-51mustang bf109g il-2 | base guns          | 20 mm item -> bullet20 airplane  | -                            |
+| a6m_m21_86   | base guns                     | 20 mm -> dshk_belt, ammo ptr out | -                            |
+| ju-52 / pg1  | base guns                     | mgun -> mg_mauser belt / rus_mg_belt | -                        |
+
+Model, placer, crew, volumes, mass and chassis stay the base ones (by reference); every changed line has the owner
+comment. These defs also apply where multiplayer maps of the mod place the unit: dshk_stan (4v4_stanlingrad_2), m5
+(3v3_malmedy), flak38 (2), flak37 (1), sgrw42 (3), bm37 (3), ml3 (2), flak41 (4v4_stanlingrad_2), p-51mustang (2),
+bf109g (3). The base 88mm_u_boat deck gun (no mod map places it) shares 88mm_flak41 and loads "ammo bullet88 fg"
+on its weapon line: may not reload [T].
+
+### 14.4 Single-only weapons from real figures (weapon.js, guidelines part 11)
+
+| weapon / item     | source                   | real figures [H]                  | RobZ values                   |
+|-------------------|--------------------------|-----------------------------------|-------------------------------|
+| 88mm_flak41       | wwiitanks.co.uk gun data | Pzgr 39/1 9.4 kg 980 m/s; 0 deg   | damage_215 212 / 196 / 178 /  |
+| (8.8 cm Flak 41)  | I=155; Wikipedia 8.8 cm  | mm 212 (100 m) 200 (400) 185      | 161 / 146 [I lines between    |
+|                   | Flak 18/36/37/41         | (800) 171 (1200) 158 (1600) 146   | points]; range 250; speed     |
+|                   |                          | (2000); HE 0.87 kg; 20-25 rpm     | 980; reload 7.4 s [E]; gerl   |
+| 120mm_l50         | navweaps.com             | 12 cm L/50 Bofors M1924 class:    | direct; range 600 (650 held   |
+| (twin 12 cm L/50) | WNSweden_47-50_m1924     | HE 24 kg, 3.83 kg TNT, 900 m/s,   | at the bl45 sky-box cap) [E]; |
+|                   | (base files do not name  | 10 rpm, 19,500 m at 30 deg        | speed 297; gravity 14.97098;  |
+|                   | the gun)                 |                                   | reload 5.6 s [E]; 2 per fill  |
+| bullet120.l50.fg  | same                     | 24 kg, 3.83 kg TNT, 8.8 kg charge | fg_medium 7.7; mass 40.8 [E]  |
+
+Not built: plane weapons 20mm_mg151, arl_il2, arl_mustang, bomb_dropper, bomb_dropper_il2 (base-only, planes of the
+missions; open item). bf109g and il-2 carry the base "ammo katusha" no gun of theirs fires (base data, kept).
+
+### 14.5 Checks
+
+verify.js: VERIFY OK (52 missions, 233627 refs, 0 unresolved, braces 0, isolation 0, crew links 369 / 0 bad, shells
+256 / 0 bad, in-place breeds 87 / 0 bad, units 20 / 0 bad; 2 base lines listed: ammo katusha on bf109g / il-2).
+TexMod: 6026 lines do not fit; 5970 of them are on the in-place breeds (base skins, the same 5970 the spmissions job
+found before any swap: mostly face variants that only the mod's common face texture has, and heer_splitter /
+gertest camo); the other 56 are within the 141 bound. inplace.js and weapon.js --check: 0 files left (rerun safe).

@@ -1,0 +1,24 @@
+; ==============================================================================================================
+; 120mm_l50 - twin 12 cm L/50 naval mount, a mod file at the base path; was speed 550, range 300 450, gravity 4
+; 2026-12-05 owner: "Single only weapon performance you can look up": real figures [H], RobZ scales of the same-class RobZ weapons.
+; Built by build/singleonly/weapon.js (rules: notes/robz-single-only-guidelines.md part 11). Not run in the game [T].
+; ==============================================================================================================
+
+; Real [H]: 12 cm L/50 Bofors M1924 class, HE 24 kg with 3.83 kg TNT at 900 m/s, 10 rounds per minute, 19,500 m at
+;   30 deg (navweaps.com WNSweden_47-50_m1924). The base files do not name the gun [I].
+; RobZ: howitzer group made direct (as 114mm_bl45): range 19500 / 30 = 650 held at the 114mm_bl45 sky-box cap 600 [E];
+;   speed 0.33 x 900 = 297; gravity fitted: range reached at 45 deg (9.82); reload 5.6 s = 6 s real x 14/15
+;   (114mm_bl45 ratio) [E]. 2 rounds per fill: twin mount, as the base file.
+{from "pattern gun_art"		; twin 12 cm L/50
+	{filling "bullet120 l50" 2}
+	{fireSound "gun/howitzer/203mm"}
+	{reloadSound "tankgun_r04"}
+	("range_medium_howitzer")
+	("caliber_maximum")
+	{recoveryTime 5.6}
+	{rechargeTime 5.6}
+	{aimtype direct}
+	{range 600 600}
+	{speed 297}	; speed 0.33 x real MV 900 m/s
+	{gravity 14.97098}	; fitted: range 600 m reached at 45 deg (9.82)
+}

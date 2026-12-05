@@ -1,0 +1,71 @@
+; ==============================================================================================================
+; mp/usa/home_guard.set - base game breed updated IN PLACE: a mod file at the base path, read before the pak copy
+; 2026-12-05 owner: "Put all the breeds you swapped back in and update told breeds weapons and inventory
+;   in place. Same with tanks but update their relevant info"
+; Base text kept (skin, name, perks, health, armour, veterancy); only the {inventory} block is RobZ: weapons as
+; RobZ kit lines (written out), grenades, bandages, tools, squad ammunition of mp/usa/usa_ranger_springfield2 [I].
+; Built by build/singleonly/inplace.js. Not run in the game [T].
+; ==============================================================================================================
+{breed
+	{skin "us_t1"}
+	{portrait "usa_soldier1"}
+	{nationality usa}
+	{icon "home_guard"}
+	{icon_priority 0}
+	{armors
+		{head "usmc-cap1"}
+	}
+	{perks
+		{"health" "100%"
+		}
+		{"health_regeneration" "100%"
+		}
+		{"stamina" "75%"
+		}
+		{"stamina_regeneration" "100%"
+		}
+		{"vision" "mp_soldier"
+		}
+		{"speed" 0.8
+		}
+		{"tank"	0.6
+		}
+		{"vehicle" 0.8
+		}
+		{"cannon" 0.8
+		}
+		
+		{"pistol" lvl_1
+		}
+		{"smg" lvl_1
+		}
+		{"mgun" lvl_1
+		}
+		{"rifle" lvl_1
+		}
+		{"rocketlauncher" lvl_1
+		}
+		{"melee" lvl_2
+		}
+	}
+	{veterancy
+		(include "veterancy_generic.inc")
+		("veterancy_1")
+	}
+	{inventory
+		; 2026-12-05 owner: "Put all the breeds you swapped back in and update told breeds weapons and inventory in place. Same with tanks but update their relevant info" - was inventory below (weapons as RobZ kit lines, other items of mp/usa/usa_ranger_springfield2)
+		; was {item "m1903" filled}
+		; was {item "ammo rifle" 80}
+		; was {item "bandage" 3}
+		; was {item "grenade m61" 1}
+		; was {in_hands 0}
+		{item "m1903" filled}
+		{item "ammo springfield_clip" 80}
+		{item "ammo springfield_clip ap" 20}
+		{item "bandage" 5}
+		{item "grenade m61" 2}
+		{item "dynamite" 1}
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}

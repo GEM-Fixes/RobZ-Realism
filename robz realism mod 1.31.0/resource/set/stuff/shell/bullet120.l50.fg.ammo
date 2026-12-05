@@ -1,0 +1,25 @@
+; ==============================================================================================================
+; bullet120.l50.fg.ammo - HE shell of the 12 cm L/50 (120mm_l50), new mod file
+; 2026-12-05 owner: "Single only weapon performance you can look up": real figures [H], RobZ scales of the same-class RobZ weapons.
+; Built by build/singleonly/weapon.js (rules: notes/robz-single-only-guidelines.md part 11). Not run in the game [T].
+; ==============================================================================================================
+
+; Real [H]: 24 kg projectile, 3.83 kg TNT, 8.8 kg charge (navweaps.com WNSweden_47-50_m1924).
+; RobZ: fg_medium 7.7 = 4.64 + 0.79 x 3.83 (notes/robz-filler-audit-guns-large.md); mass = projectile + charge
+;   + case about 8 kg [E]; tags, size, trace and entity as bullet120.jap.fg.ammo.
+{from "pattern fg"
+	{tag "big" "size_big" "shell_verybig"}
+	{inventory
+		{size 5 1}
+	}
+	{mass 40.8}
+	("fg_medium" args 7.7)
+	{entity "shell_fg_120"}
+	{trace
+		{view "/texture/fx/trace"
+			{Light 0}
+			{ScaleY 0}
+		}
+		{length 0}
+	}
+}

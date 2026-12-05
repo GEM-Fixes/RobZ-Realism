@@ -145,3 +145,51 @@ Single-only (c) rules:
   inventories and the single-only vehicle inventories too. Done: breed kits (KIT), single-only vehicle loads (part 8),
   inventories of the renamed mission units (part 8); mission soldier inventories checked, no line needed a change
   (weapons already RobZ items; base-only items left are headgear, tools, flares; listed in part 13).
+
+## 10. In place: original breeds and units back, updated where they stand (job spinplace, 2026-12-05)
+
+Owner 2026-12-05: "Put all the breeds you swapped back in and update told breeds weapons and inventory in place.
+Same with tanks but update their relevant info" ("told" = the old). This part REPLACES the swap rule (part 2), the
+single-only breeds of part 3 and the twin swap and single-only copy of part 8 for the missions. Reading below is the
+coordinator's, taken as given. Script: build/singleonly/inplace.js (apply.js and vehicles.js no longer run).
+
+- Missions: every soldier line apply.js changed (comment "- was <old>") gets its old breed back; every entity name
+  and crew link vehicles.js changed gets its old text back. Kept: the 243 soldiers the spmissions job moved off a
+  breed that did not exist at all (base or mod), cruisermk1 / cruisermk3 -> crusaderi (no model for them in the base
+  game or the mod), and the ammunition lines of all jobs (they fit the in-place units, which carry the RobZ guns).
+- Breeds in place: a mod file at the base breed path (resource/set/breed/<path>.set; the mod file is read before the
+  pak copy, the base game stays read-only). Text = the base breed; ONLY the {inventory} block changes:
+  - each base weapon -> the RobZ kit line of that weapon (WMAP in inplace.js: the standard breed_kit.inc macro, else
+    the most used RobZ breed line), written out as {item} lines (no macro include needed);
+  - grenades, bandages, tools, squad ammunition -> the lines of the nearest RobZ breed of the same role and army (the
+    swap target or clone source in roles.json), without its own weapons and their ammunition [I];
+  - a base weapon with no RobZ item (hdm, welrod, flaergun) keeps its base line and the base ammunition it takes;
+  - the old lines stay in the block as "; was" comments.
+  Skin, name, portrait, perks, health, armour, veterancy: the base ones. A path that is already a RobZ file is not
+  touched (listed). verify.js proves it: outside {inventory} the tokens equal the base file.
+- Units in place: a mod def at the base def path, the base text with the RobZ weapon, load, crash class, armour areas
+  and load tags of the donor (the RobZ twin for the swapped units, the part 8 donor for the copies; planes and boats
+  only the load). Model and everything else by the base files. A relative .inc include (the mortars) is written out
+  so the gun line can change. These defs also apply where base multiplayer maps place the unit (listed).
+- The single_only folders (breeds and vehicles) stay on disk, unreferenced: no delete without the owner.
+
+## 11. Single-only weapons: real performance on the RobZ scales (job spinplace, 2026-12-05)
+
+Owner 2026-12-05: "Single only weapon performance you can look up". Coordinator reading, taken as given: a weapon
+that exists only in the single-player missions and has no RobZ weapon is not stood in by the nearest RobZ weapon and
+does not keep its base values: its real performance is looked up [H] (one or two sources, cited in the file and in
+robz-singleplayer-missions.md part 14) and put on the RobZ scale of the same-class RobZ weapons; [E] only where no
+figure is found. Script: build/singleonly/weapon.js.
+
+- Same class, same scale: direct AT / AA guns = penetration table of real 0 deg mm at 100 / 500 / 1000 / 1500 /
+  2000 m set at game 20 / 100 / 170 / 215 / 250 (as 88mm_kwk36, 88mm_kwk43) [I]; howitzer / naval HE guns = range
+  real max / 30, speed 0.33 x real MV, gravity fitted to the range at 45 deg (as 114mm_bl45); HE value by the filler
+  lines of notes/robz-filler-audit-guns-large.md. Direct-fire gravity stays on the mod scale; blast rules unchanged.
+- Files: a weapon the base game already has goes in place (a mod file at the base path, as the units); a NEW item
+  (a shell the mod lacks) is a new mod file with a plain name (shell/bullet120.l50.fg.ammo). Mission ammunition of
+  those units moves to the rounds the gun takes (comment with the old tags).
+- Not single-only (a RobZ weapon exists): hdm and welrod (RobZ files and magazines; kit_pistol, 2 spare magazines
+  [E]); flaergun (the base strike-call flare: the RobZ radioman line mortar_flaergun is the RobZ form of it [I]);
+  20mm_mk10 (base file = {from "20mm_oerlikon"}, the same gun).
+- Plane weapons (20mm_mg151, arl_il2, arl_mustang, bomb_dropper, bomb_dropper_il2) are also base-only: listed in
+  part 14 as open, not built in this job.

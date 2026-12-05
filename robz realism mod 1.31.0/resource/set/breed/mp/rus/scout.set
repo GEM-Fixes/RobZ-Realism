@@ -1,0 +1,81 @@
+; ==============================================================================================================
+; mp/rus/scout.set - base game breed updated IN PLACE: a mod file at the base path, read before the pak copy
+; 2026-12-05 owner: "Put all the breeds you swapped back in and update told breeds weapons and inventory
+;   in place. Same with tanks but update their relevant info"
+; Base text kept (skin, name, perks, health, armour, veterancy); only the {inventory} block is RobZ: weapons as
+; RobZ kit lines (written out), grenades, bandages, tools, squad ammunition of mp/rus/sniper [I].
+; Built by build/singleonly/inplace.js. Not run in the game [T].
+; ==============================================================================================================
+{breed
+	{skin "rus_sniper"}
+	{portrait "rus_soldier5"}
+	{nationality rus}
+	{icon "scout"}
+	{icon_priority 5}
+	{armors
+		{head fieldcap1_rus}
+	}
+	{perks
+		{"health" "500%"
+		}
+		{"health_regeneration" "100%"
+		}
+		{"stamina" "200%"
+		}
+		{"stamina_regeneration" "300%"
+		}
+		{"vision" "mp_soldier"
+		}
+		{"speed" 0.9
+		}
+		{"stealth"
+		}
+		{"tank"	1.0
+		}
+		{"vehicle" 1.0
+		}
+		{"cannon" 1.0
+		}
+		
+		{"pistol" lvl_4
+		}
+		{"smg" lvl_4
+		}
+		{"mgun" lvl_4
+		}
+		{"rifle" lvl_4
+		}
+		{"rocketlauncher" lvl_4
+		}
+		{"melee" lvl_4
+		}
+	}
+	{veterancy
+		(include "veterancy_generic.inc")
+		("veterancy_1")
+	}
+	{inventory
+		; 2026-12-05 owner: "Put all the breeds you swapped back in and update told breeds weapons and inventory in place. Same with tanks but update their relevant info" - was inventory below (weapons as RobZ kit lines, other items of mp/rus/sniper)
+		; was {item "nagan_pb" filled}
+		; was {item "ppsh" filled}
+		; was {item "ammo pistol" 200}
+		; was {item "bandage" 5}
+		; was {item "grenade f1" 4}
+		; was {item "smoke grenade" 2}
+		; was {item "smoke_paradrop_ammo_heavy grenade" 1}
+		; was {item "rg42x3 grenade" 4}
+		; was {item "grenade molotov_coctail" 2}
+		; was {item "dynamite" 2}
+		; was {item "knife_rus" 1}
+		; was {item "matchbox" 1}
+		; was {in_hands 0}
+		{item "nagan" filled}
+		{item "ammo nagant_clip" 28}
+		{item "ppsh" filled}
+		{item "ammo ppsh_mag" 142}
+		{item "bandage" 5}
+		{item "plant" 3}
+		{item "knife_rus"}
+		{in_hands 0}
+	}
+}

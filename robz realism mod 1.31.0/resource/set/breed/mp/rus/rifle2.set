@@ -1,0 +1,72 @@
+; ==============================================================================================================
+; mp/rus/rifle2.set - base game breed updated IN PLACE: a mod file at the base path, read before the pak copy
+; 2026-12-05 owner: "Put all the breeds you swapped back in and update told breeds weapons and inventory
+;   in place. Same with tanks but update their relevant info"
+; Base text kept (skin, name, perks, health, armour, veterancy); only the {inventory} block is RobZ: weapons as
+; RobZ kit lines (written out), grenades, bandages, tools, squad ammunition of mp/rus/rifle3 [I].
+; Built by build/singleonly/inplace.js. Not run in the game [T].
+; ==============================================================================================================
+{breed
+	{skin "rus_t2"}
+	{portrait "rus_soldier2"}
+	{nationality rus}
+	{icon "rifleman"}
+	{icon_priority 1}
+	{armors
+		{head "fieldcap_rus"}
+	}
+	{perks
+		{"health" "150%"
+		}
+		{"health_regeneration" "100%"
+		}
+		{"stamina" "100%"
+		}
+		{"stamina_regeneration" "100%"
+		}
+		{"vision" "mp_soldier"
+		}
+		{"speed" 0.9
+		}
+		{"tank"	0.8
+		}
+		{"vehicle" 1.0
+		}
+		{"cannon" 1.0
+		}
+		
+		{"pistol" lvl_2
+		}
+		{"smg" lvl_1
+		}
+		{"mgun" lvl_1
+		}
+		{"rifle" lvl_2
+		}
+		{"rocketlauncher" lvl_1
+		}
+		{"melee" lvl_2
+		}
+	}
+	{veterancy
+		(include "veterancy_generic.inc")
+		("veterancy_1")
+	}
+	{inventory
+		; 2026-12-05 owner: "Put all the breeds you swapped back in and update told breeds weapons and inventory in place. Same with tanks but update their relevant info" - was inventory below (weapons as RobZ kit lines, other items of mp/rus/rifle3)
+		; was {item "mosin" filled}
+		; was {item "ammo rifle" 100}
+		; was {item "ammo mgun" 50}
+		; was {item "bandage" 3}
+		; was {item "grenade f1" 1}
+		; was {item "grenade molotov_coctail" 1}
+		; was {item "sandbag_kit" 1}
+		; was {in_hands 0}
+		{item "mosin" filled}
+		{item "ammo mosin_clip" 60}
+		{item "bandage" 5}
+		{item "grenade f1" 1}
+		{item "grenade molotov_coctail" 0 1}
+		{in_hands 0}
+	}
+}

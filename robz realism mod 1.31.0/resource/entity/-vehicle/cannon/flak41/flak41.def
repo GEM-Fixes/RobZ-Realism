@@ -1,0 +1,111 @@
+; ==============================================================================================================
+; flak41.def - base game unit updated IN PLACE: a mod def at the base path, read before the pak copy
+; 2026-12-05 owner: "Put all the breeds you swapped back in and update told breeds weapons and inventory
+;   in place. Same with tanks but update their relevant info"
+; Base text kept (model, placer, crew, volumes, mass, chassis); RobZ changes marked on each line, donor flak18.
+; Built by build/singleonly/inplace.js. Not run in the game [T].
+; ==============================================================================================================
+{game_entity
+	(include "/properties/cannon.ext")
+	{Extension "Flak41.mdl"}
+	(include "/properties/selection/cannon.inc"  scale(0.7))
+	{props "vehicle" "cannon" "vision_cannon_high" "muzzle_large"}
+
+	("armor_medium")
+
+	{placer	
+		{place "gunner" {visor "main"} {useVision 0}}
+		{place "commander" {visor "main"} {useVision 0}}
+	}	
+
+	{Volume "body1"
+		{tags "body"}
+		{component "body"}
+	}
+	{Volume "body2"
+		{tags "body"}
+		{component "body"}
+	}
+	
+	{extender "shield"
+			{on}
+	}
+	("crew_2_human")
+	{boarder
+		{anm "gunner"
+			{forward	{end "pose_flak41_gunlayer" 10}}
+		}
+		{anm "commander"
+			{forward	{end "pose_flak41_gunlayer_1" 10}}
+		}
+	}
+	{extender "cannon"
+		{animation
+			{aim "Cannon_flak41_gunlayer" ""}
+			{fire	"Cannon_flak41_gunlayer_fire-alert" "Cannon_flak41_gunlayer_fire-alert_1"}
+		}
+		{move {workers clear} {obstacle "close"}}
+		{attack {workers "gunner" "commander"} {obstacle "open"}}
+	}
+	
+	{extender "inventory"
+		{box
+			; 2026-12-05 owner: "Put all the breeds you swapped back in and update told breeds weapons and inventory in place. Same with tanks but update their relevant info" - was item bullet88 ap 50 (RobZ load of the own gun below)
+			; 2026-12-05 owner: "Put all the breeds you swapped back in and update told breeds weapons and inventory in place. Same with tanks but update their relevant info" - was item bullet88 fg 50 (RobZ load of the own gun below)
+			; 2026-12-05 owner: "Put all the breeds you swapped back in and update told breeds weapons and inventory in place. Same with tanks but update their relevant info" - was item bullet88 apcr 5 (RobZ load of the own gun below)
+			{item "bullet88 gerl apcbc" 50}
+			{item "bullet88 gerl fg" 50}
+		}
+	}
+	{Weaponry
+		{place "gun"
+			{weapon "88mm_flak41" filled}
+			("abm_field_gun")
+		}
+	}  	
+	{sensor
+		{visor "main"
+			{vision "cannon_main"}
+		}
+	}
+
+	{mass 7800}
+	; ---- RobZ block (build/singleonly/inplace.js), values from the donor flak18 [E] ----
+	{props "robz_gun_g3"}	; crash class by the def mass 7800 kg, rules in robz_crash.inc
+	; armour areas of flak18 (an area the donor leaves at 0 for its own volumes is left out)
+	{armor
+		{setting "turret"
+			{thickness 7}
+			{threshold  {blast {value 6}}}
+			{durability {blast {value 15}}}
+			{volumes "turret*"}
+		}
+		{setting "gun"
+			{thickness 39}
+			{threshold  {blast {value 4.8}}}
+			{durability {blast {value 12}}}
+			{volumes "gun*"}
+		}
+		{setting "shield"
+			{thickness 10}
+			{durability
+				{blast {value 21}}
+				{pierce {value 999}}
+			}
+			{volumes "shield*"}
+		}
+		{setting "wheel"
+			{thickness 0.5}
+			{durability {pierce {koef 10}}}
+			{volumes "wheel*"}
+		}
+		{setting "body"
+			{thickness 10}
+			{threshold  {blast {value 6}}}
+			{durability {blast {value 15}}}
+			{volumes "body*"}
+		}
+	}
+	{tag "robz_he_load"}
+	{tag "robz_nxt_100 robz_nxr_15"}
+}

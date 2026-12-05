@@ -1006,3 +1006,46 @@ stops the write of that file and makes the run exit 1. Notes: robz-singleplayer-
 
 Not an alert but a stop: "FAIL unclassified base-only unit" (vehicles.js) when a mission uses a base -vehicle def
 that the VEH table does not name. The 2026-12-05 run printed none of these.
+
+## In place breeds, units and single-only weapons, spinplace (build scripts build/singleonly, 2026-12-05)
+
+Owner 2026-12-05: "Put all the breeds you swapped back in and update told breeds weapons and inventory in place.
+Same with tanks but update their relevant info", then "Single only weapon performance you can look up". No game
+script was written or changed by this job (data only: breeds, defs, weapon and shell files, missions). These alerts
+are console lines of the build scripts (inplace.js, weapon.js, and the legacy guard of apply.js / vehicles.js),
+printed as ROBZ-ALERT robz_<name>: ...; each one stops the write of that file (or the run) and makes the run exit 1.
+Notes: robz-singleplayer-missions.md part 14, robz-single-only-guidelines.md parts 10 and 11.
+
+| alert                     | where                      | means                                          |
+|---------------------------|----------------------------|------------------------------------------------|
+| robz_ip_breed_is_robz     | inplace.js, breeds         | the base breed path already holds a RobZ file  |
+|                           |                            | without the spinplace mark: left alone         |
+| robz_ip_breed_no_base     | inplace.js, breeds         | no base breed at the roles.json path           |
+| robz_ip_breed_near        | inplace.js, breeds         | the nearest RobZ breed has no {inventory}      |
+| robz_ip_breed_block       | inplace.js, breeds         | the base breed has no {inventory} block        |
+| robz_ip_breed_weapon      | inplace.js, breeds         | a base weapon has no WMAP row (no RobZ kit     |
+|                           |                            | line) and is not in KEEP_W                     |
+| robz_ip_macro             | inplace.js, kit lines      | a kit macro is not in breed_kit.inc /          |
+|                           |                            | breed_macros.inc (or nests too deep)           |
+| robz_ip_unit_no_base      | inplace.js, units          | no base def for a UNITS row                    |
+| robz_ip_unit_is_robz      | inplace.js, units          | the base def path already holds a RobZ file    |
+|                           |                            | without the spinplace mark: left alone         |
+| robz_ip_unit_donor        | inplace.js, units          | the donor RobZ unit is not found               |
+| robz_ip_unit_weapons      | inplace.js, units          | base and donor weapon counts differ and the    |
+|                           |                            | row has no weapon map: weapons left            |
+| robz_ip_unit_load         | inplace.js, units          | the base def has no ammunition line to replace |
+| robz_ip_unit_braces       | inplace.js, units          | no closing brace to put the RobZ block before  |
+| robz_ip_braces            | inplace.js, every write    | a planned file would not balance its braces    |
+|                           |                            | (or change a mission depth)                    |
+| robz_ip_apostrophe        | inplace.js, new comments   | an apostrophe in a dated comment               |
+| robz_ip_crash             | inplace.js, whole run      | the script threw; nothing after it written     |
+| robz_wp_is_robz           | weapon.js, every file      | the path holds a RobZ file without the         |
+|                           |                            | weapon.js mark: left alone                     |
+| robz_wp_braces            | weapon.js, every file      | the planned file does not balance braces       |
+| robz_wp_apostrophe        | weapon.js, every file      | an apostrophe in the file                      |
+| robz_wp_ascii             | weapon.js, every file      | a byte outside printable ASCII and tab         |
+| robz_legacy_script        | apply.js, vehicles.js      | superseded script started without --legacy     |
+|                           |                            | (it would redo the swaps); nothing written     |
+
+The 2026-12-05 runs printed none of these (a first --check rerun printed robz_ip_unit_no_base for all 20 units: the
+lookup did not yet take the in-place mod def at a base path; fixed in inplace.js before the final runs).

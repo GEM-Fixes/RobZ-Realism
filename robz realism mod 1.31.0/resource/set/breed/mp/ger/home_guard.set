@@ -1,0 +1,71 @@
+; ==============================================================================================================
+; mp/ger/home_guard.set - base game breed updated IN PLACE: a mod file at the base path, read before the pak copy
+; 2026-12-05 owner: "Put all the breeds you swapped back in and update told breeds weapons and inventory
+;   in place. Same with tanks but update their relevant info"
+; Base text kept (skin, name, perks, health, armour, veterancy); only the {inventory} block is RobZ: weapons as
+; RobZ kit lines (written out), grenades, bandages, tools, squad ammunition of mp/ger/bazooker2 [I].
+; Built by build/singleonly/inplace.js. Not run in the game [T].
+; ==============================================================================================================
+{breed
+	{skin "ger_t1"}
+	{portrait "ger_soldier1"}
+	{nationality ger}
+	{icon "home_guard"}
+	{icon_priority 0}
+	{armors
+		{head "fieldcap_ger"}
+	}
+	{perks
+		{"health" "100%"
+		}
+		{"health_regeneration" "100%"
+		}
+		{"stamina" "75%"
+		}
+		{"stamina_regeneration" "100%"
+		}
+		{"vision" "mp_soldier"
+		}
+		{"speed" 0.8
+		}
+		{"tank"	0.6
+		}
+		{"vehicle" 0.8
+		}
+		{"cannon" 0.8
+		}
+		
+		{"pistol" lvl_1
+		}
+		{"smg" lvl_1
+		}
+		{"mgun" lvl_1
+		}
+		{"rifle" lvl_1
+		}
+		{"rocketlauncher" lvl_1
+		}
+		{"melee" lvl_2
+		}
+	}
+	{veterancy
+		(include "veterancy_generic.inc")
+		("veterancy_1")
+	}
+	{inventory      
+		; 2026-12-05 owner: "Put all the breeds you swapped back in and update told breeds weapons and inventory in place. Same with tanks but update their relevant info" - was inventory below (weapons as RobZ kit lines, other items of mp/ger/bazooker2)
+		; was {item "mauzer" filled}
+		; was {item "ammo rifle" 80}
+		; was {item "bandage" 3}
+		; was {item "grenade m24" 1}
+		; was {in_hands 0}
+		{item "mauzer" filled}
+		{item "ammo mauser_clip" 60}
+		{item "bandage" 5}
+		{item "grenade m24" 2}
+		{item "grenade hohlladung" 1}
+		{item "grenade smoke" 1}
+		{item "ammo panzershreck" 3}
+		{in_hands 0}
+	}
+}

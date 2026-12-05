@@ -1,0 +1,82 @@
+; ==============================================================================================================
+; dshk_stan.def - base game unit updated IN PLACE: a mod def at the base path, read before the pak copy
+; 2026-12-05 owner: "Put all the breeds you swapped back in and update told breeds weapons and inventory
+;   in place. Same with tanks but update their relevant info"
+; Base text kept (model, placer, crew, volumes, mass, chassis); RobZ changes marked on each line, donor dshk_stank.
+; Built by build/singleonly/inplace.js. Not run in the game [T].
+; ==============================================================================================================
+{game_entity
+	(include "/properties/cannon_mgun.ext")
+	{props "vehicle"  "cannon" "cannon_small" "flak" "barrel1" "wheeled" "vision_cannon_minimum"}
+	("armor_medium")
+	{collider "cannon_small"}
+
+	{extender "shield"
+		{on}
+	}
+
+	("wheel" args "wheelright")
+	("wheel" args "wheelleft")
+
+	("crew_wheeled_gun")
+	{boarder
+		{anm "gunner"
+			{forward	{end "pose_kpvt_gunlayer" 10}}
+		}
+		{anm "commander"
+			{forward	{end "pose_kpvt_charger" 10}}
+		}
+
+		{anm "driver1"
+			{forward {end "cannon_pak40_pusher_left" 10}}
+		}
+		{anm "driver2"
+			{forward {end "cannon_pak40_pusher_right" 10}}
+		}
+		{anm "seat1"
+			{forward {end "pose_seat_cannon_left" 10}}
+		}
+		{anm "seat2"
+			{forward {end "pose_seat_cannon_right" 10}}
+		}
+	}
+
+	{extender "inventory"
+		{box
+			{size 8 6}
+			; 2026-12-05 owner: "Put all the breeds you swapped back in and update told breeds weapons and inventory in place. Same with tanks but update their relevant info" - was item ammo hmgun 900 (donor dshk_stank load below)
+			{item "ammo dshk_belt ap" 300}
+		}
+	}
+	{Weaponry
+		{place "mgun"
+			{type "mgun_main"}
+			{weapon "12,7mm_dshk" filling "dshk_belt ap" 50}	; 2026-12-05 owner: "Put all the breeds you swapped back in and update told breeds weapons and inventory in place. Same with tanks but update their relevant info" - was weapon "dshk" filled
+			{Rotate}
+		}
+	}
+	{mass 250}
+	{Extension "dshk_stan.mdl"}
+	(include "/properties/selection/cannon.inc"  scale(0.7))
+	{bone "basis"
+	      {limits}
+	}
+	{extender "cannon"
+		{animation
+			{switch "close"}
+			{move "cannon_pak40_pusher_left" "cannon_pak40_pusher_right"}
+			{fire "Cannon_kpvt_charger_fire" ""}
+			{reload "" "cannon_kpvt_charger"}
+		}
+		{move {obstacle "close"}}
+		{attack {obstacle "open"}}
+	}
+	{Chassis "track"
+		("car_trace" fx("tracewheel03a") step(0.08) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))
+		("loco_small")
+	}
+	; ---- RobZ block (build/singleonly/inplace.js), values from the donor dshk_stank [E] ----
+	{props "robz_gun_g1"}	; crash class by the def mass 250 kg, rules in robz_crash.inc
+	; armour areas of dshk_stank (an area the donor leaves at 0 for its own volumes is left out)
+	{armor {setting "body" {thickness 3} {threshold {pierce {calibre 12}}} {durability {pierce {value 9}}}}}
+}

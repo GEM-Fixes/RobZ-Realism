@@ -8479,6 +8479,31 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   first in the game (part 13.4): 07_eng-narvik, 00_tutorial, 07_usa-normandy, 04_jap-okinawa,
                   06_rus-tarnopol; read game.log for unknown entity, place, item lines. Not in the 06:32 deploy.
                   Records: E:/arsenal-tmp/wave23/spvehicles.records.md.
+            N-249 RESULT 08:17 2026-12-05 original breeds and units back, updated in place (job spinplace), owner: "Put
+                  all the breeds you swapped back in and update told breeds weapons and inventory in place. Same with
+                  tanks but update their relevant info" ("told" = the old), then "Single only weapon performance you can
+                  look up" (coordinator readings, guidelines parts 10 and 11). REPLACES the swap approach of N-244 /
+                  N-247 for the missions. DONE [T]: build/singleonly/inplace.js and weapon.js (new, rerun safe, --check
+                  0 left), apply.js / vehicles.js refuse without --legacy, verify.js part 7. Missions: 7646 soldier
+                  lines, 153 unit names, 6 crew links back (51 files); 7 flak41 round lines to the L/71 rounds. 87 base
+                  breeds in place (only {inventory} RobZ, token diff 87 / 87 equal outside it), 6 unarmed left; 20 base
+                  units in place; 88mm_flak41 and 120mm_l50 RobZ weapons from real figures [H] plus shell
+                  bullet120.l50.fg. Kept: 243 spmissions breed fixes, cruisermk1 / mk3 as crusaderi (no model). VERIFY
+                  OK, milint 153 / 153. TexMod: 6026 not fitting, 5970 on the in-place breeds (= before any swap), 56
+                  others (bound 141). single_only folders: 28 breed and 25 vehicle files, unreferenced, kept. OPEN: (1)
+                  TexMod on the in-place breeds (base skins do not have the mod face / camo variants the missions ask
+                  for); my pick leave (the missions looked so before any swap), else give in-place breeds the skin of
+                  the nearest RobZ breed. (2) the in-place defs also change mod multiplayer maps that place those units
+                  (10 units, 19 map uses, part 14.3); my pick keep (RobZ standard there too). (3) delete the 53
+                  unreferenced single_only files; my pick yes, after the first game test. (4) 120mm_l50 sits on the
+                  Narvik destroyer (adn_destroyer, the German side): if it stands for the German 12.7 cm SK C/34, those
+                  figures apply instead of the 12 cm L/50 class; my pick keep the name the base gives. (5) plane weapons
+                  (20mm_mg151, arl_il2, arl_mustang, bomb droppers) are base-only too, not built; my pick a follow-up
+                  job on the same rule. (6) mortars carry the donor loads (12-18 rounds, base 120 fg); my pick keep. (7)
+                  flak41 crash class g3 (def mass 7800, real about 11 t = g4) from N-247 still open; my pick g4. (8)
+                  rangescale seed has no group row for 120mm_l50 / 88mm_flak41 (tool repo, fix-later). Load first in the
+                  game: 07_eng-narvik, 01_usa-overlord, 06_rus-tarnopol, 00_tutorial, a radioman and a scout mission;
+                  read game.log. Not in any deploy. Records: E:/arsenal-tmp/wave23/spinplace.records.md.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

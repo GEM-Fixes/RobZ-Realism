@@ -1,0 +1,76 @@
+; ==============================================================================================================
+; mp/rus/sturmovik4b.set - base game breed updated IN PLACE: a mod file at the base path, read before the pak copy
+; 2026-12-05 owner: "Put all the breeds you swapped back in and update told breeds weapons and inventory
+;   in place. Same with tanks but update their relevant info"
+; Base text kept (skin, name, perks, health, armour, veterancy); only the {inventory} block is RobZ: weapons as
+; RobZ kit lines (written out), grenades, bandages, tools, squad ammunition of mp/rus/rus_para_sa [I].
+; Built by build/singleonly/inplace.js. Not run in the game [T].
+; ==============================================================================================================
+{breed
+	{skin "rus_t4"}
+	{portrait "rus_soldier5"}
+	{nationality rus}
+	{icon "stormtrooper4b"}
+	{icon_priority 4}
+	{armors
+		{head "winterhat"}
+	}
+	{perks
+		{"health" "350%"
+		}
+		{"health_regeneration" "100%"
+		}
+		{"stamina" "200%"
+		}
+		{"stamina_regeneration" "100%"
+		}
+		{"vision" "mp_soldier"
+		}
+		{"speed" 0.9
+		}
+		{"tank"	1.0
+		}
+		{"vehicle" 1.0
+		}
+		{"cannon" 1.0
+		}
+		
+		{"pistol" lvl_4
+		}
+		{"smg" lvl_4
+		}
+		{"mgun" lvl_4
+		}
+		{"rifle" lvl_4
+		}
+		{"rocketlauncher" lvl_4
+		}
+		{"melee" lvl_4
+		}
+	}
+	{veterancy
+		(include "veterancy_generic.inc")
+		("veterancy_1")
+	}
+	{inventory
+		; 2026-12-05 owner: "Put all the breeds you swapped back in and update told breeds weapons and inventory in place. Same with tanks but update their relevant info" - was inventory below (weapons as RobZ kit lines, other items of mp/rus/rus_para_sa)
+		; was {item "svt40" filled}
+		; was {item "ammo rifle" 150}
+		; was {item "bandage" 5}
+		; was {item "grenade f1" 2}
+		; was {item "rpg43 grenade" 1}
+		; was {item "smoke grenade" 1}
+		; was {in_hands 0}
+		{item "svt40" filled}
+		{item "ammo svt40_mag" 20}
+		{item "ammo mosin_clip" 60}
+		{item "ammo dt29_mag" 60}
+		{item "bandage" 5}
+		{item "grenade f1" 2}
+		{item "grenade rpg43" 1}
+		{item "ru_roll"}
+		{item "grenade smoke" 1}
+		{item "small_shovel" 1}
+		{in_hands 0}
+	}
+}
