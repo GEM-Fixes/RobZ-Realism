@@ -34,7 +34,7 @@
 ("unit_vehicle_supporters" side(rus) name(dshk_zenit) breed(vehicle_supporter) crew(2) charge(10) tags(all 44 45) group(c6) button(v2) score(190) weight(2) points(5) level(1) cost(190) fore(-8.0))		;30sec
 
 ("unit_vehicle_supporters" side(rus) name(m42) breed(vehicle_supporter) crew(2) charge(10) tags(all 44 45) group(c99) button(v2) score(150) weight(2) points(5) level(1) cost(150) fore(-2.0))	;30sec
-("unit_vehicle_supporters" side(rus) name(m43) breed(vehicle_supporter) crew(2) charge(60) tags(artillery 44 45) group(c999) button(v2) score(300) weight(2) points(5) level(1) cost(350) fore(-1.0))	;120sec
+("unit_vehicle_supporters" side(rus) name(m43) breed(vehicle_supporter) crew(2) charge(60) tags(artillery 44 45) group(c999) button(v2) score(350) weight(2) points(5) level(1) cost(350) fore(-1.0))	;120sec	; 2026-12-05 owner: "Make sure all the score are setup based on price for vehicles" - kill score = card cost (owner rule BALANCE.md 0b): was score(300)
 
 ("unit_vehicle_supporters_sequence_sided" side(rus) name(zis3_seq) vehicle1(zis3) crew(2) charge(20) tags(artillery all 44 45) group(c10) button(v2) icon(2) score(255) weight(2) points(10) level(1) cost(255) fore(-14.0))	;300sec
 ("unit_vehicles_supporters_sequence_sided" side(rus) name(zis3_seqx2) vehicle1(zis3) vehicle2(zis3) crew(2) charge(20) tags(artillery all 44 45) group(c10) button(v2) icon(2) score(382) weight(2) points(10) level(1) cost(382) fore(-14.0))	;300sec
@@ -70,7 +70,7 @@
 ("unit_vehicle_supporters" side(rus) name(bm_8_24) breed(vehicle_supporter) crew(2) charge(60) tags(artillery heavyart rocket 44 45) group(c22) button(v22) score(500) weight(0) points(13) level(1) cost(500) fore(-16.0)) ;900sec	; 2026-12-05 owner: "189 only increase the cp by 25 percent" - points (CP) x 1.25 rounded to nearest whole, halves up; cost (MP) unchanged: was points(10)
 ("unit_vehicle_supporters" side(rus) name(bm8-48) breed(vehicle_supporter) crew(2) charge(60) tags(artillery heavyart rocket 44 45) group(c23) button(v22) score(650) weight(0) points(13) level(1) cost(650) fore(-16.0)) ;900sec	; 2026-12-05 owner: "189 only increase the cp by 25 percent" - points (CP) x 1.25 rounded to nearest whole, halves up; cost (MP) unchanged: was points(10)
 ("unit_vehicle_supporters" side(rus) name(bm13) breed(vehicle_supporter) crew(2) charge(60) tags(artillery heavyart rocket 44 45) group(c24) button(v22) score(850) weight(0) points(25) level(1) cost(850) fore(-21.0)) ;1200sec	; 2026-12-05 owner: "189 only increase the cp by 25 percent" - points (CP) x 1.25 rounded to nearest whole, halves up; cost (MP) unchanged: was points(20)
-("unit_vehicle_supporters" side(rus) name(np_bm31) breed(vehicle_supporter) crew(2) charge(60) tags(artillery heavyart rocket 44 45) group(c25) button(v22) score(1450) weight(0) points(25) level(1) cost(1450) fore(-21.0)) ;1200sec	; 2026-12-05 owner: "189 only increase the cp by 25 percent" - points (CP) x 1.25 rounded to nearest whole, halves up; cost (MP) unchanged: was points(20)
+("unit_vehicle_supporters" side(rus) name(np_bm31) breed(vehicle_supporter) crew(2) charge(60) tags(artillery heavyart rocket 44 45) group(c25) button(v22) score(1450) weight(1) points(25) level(1) cost(1450) fore(-21.0)) ;1200sec	; 2026-12-05 owner: "189 only increase the cp by 25 percent" - points (CP) x 1.25 rounded to nearest whole, halves up; cost (MP) unchanged: was points(20)	; 2026-12-05 owner: "Make sure cannons, cars, and armored cars have capture weight" - car class capture weight 1 [E]: was weight(0)
 
 ;   Button 3
 

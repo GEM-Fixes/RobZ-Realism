@@ -100,10 +100,10 @@
 ;----------------------- b5 tank destroyers  ----------------------
 
 
-("unit_tank" side(axis_minor) name(tacam_t60) breed1(axm_rom_tankman) breed2(axm_rom_tankcommander) crew1(2) crew2(1) charge(10) tags(44) group(f1) button(v5) score(320) weight(0) points(10) level(1) cost(290) fore(-51.0));520
-("unit_tank" side(axis_minor) name(tacam_r2) breed1(axm_rom_tankman) breed2(axm_rom_tankcommander) crew1(2) crew2(1) charge(10) tags(44) group(f2) button(v5) score(340) weight(0) points(12) level(1) cost(300) fore(-53.0));540
+("unit_tank" side(axis_minor) name(tacam_t60) breed1(axm_rom_tankman) breed2(axm_rom_tankcommander) crew1(2) crew2(1) charge(10) tags(44) group(f1) button(v5) score(290) weight(0) points(10) level(1) cost(290) fore(-51.0));520	; 2026-12-05 owner: "Make sure all the score are setup based on price for vehicles" - kill score = card cost (owner rule BALANCE.md 0b): was score(320)
+("unit_tank" side(axis_minor) name(tacam_r2) breed1(axm_rom_tankman) breed2(axm_rom_tankcommander) crew1(2) crew2(1) charge(10) tags(44) group(f2) button(v5) score(300) weight(0) points(12) level(1) cost(300) fore(-53.0));540	; 2026-12-05 owner: "Make sure all the score are setup based on price for vehicles" - kill score = card cost (owner rule BALANCE.md 0b): was score(340)
 
-("unit_vehicle_supporters" side(axis_minor) name(3ro) breed(axm_ita_vehicle_supporter) crew(4) charge(10) tags(44) group(f3) button(v5) score(500) weight(0) points(15) level(1) cost(700) fore(-94.0))
+("unit_vehicle_supporters" side(axis_minor) name(3ro) breed(axm_ita_vehicle_supporter) crew(4) charge(10) tags(44) group(f3) button(v5) score(700) weight(0) points(15) level(1) cost(700) fore(-94.0))	; 2026-12-05 owner: "Make sure all the score are setup based on price for vehicles" - kill score = card cost (owner rule BALANCE.md 0b): was score(500)
 ("unit_tank" side(axis_minor) name(zrinyi1) breed1(axm_hun_tankman) breed2(axm_hun_tankcommander) crew1(3) crew2(1) charge(10) tags(44 medium) group(f4) button(v5) score(500) weight(0) points(18) level(1) cost(500) fore(-94.0))
 ("unit_tank" side(axis_minor) name(m9053) breed1(axm_ita_tankman) breed2(axm_ita_tankcommander) crew1(3) crew2(1) charge(60) tags(44 medium) group(f5) button(v5) score(850) weight(0) points(18) level(1) cost(850) fore(-17.0));1080
 
@@ -113,7 +113,7 @@
 ;----------------------- b6 veteren units  ----------------------
 
 
-("unit_tank" side(axis_minor) name(turan3_vet) breed1(axm_hun_vet_tankman) breed2(axm_hun_vet_tankcommander) crew1(4) crew2(1) charge(1130) tags(44 medium) group(g1) button(v6) score(750) weight(0) points(24) level(1) cost(650) fore(0.0))
+("unit_tank" side(axis_minor) name(turan3_vet) breed1(axm_hun_vet_tankman) breed2(axm_hun_vet_tankcommander) crew1(4) crew2(1) charge(1130) tags(44 medium) group(g1) button(v6) score(650) weight(0) points(24) level(1) cost(650) fore(0.0))	; 2026-12-05 owner: "Make sure all the score are setup based on price for vehicles" - kill score = card cost (owner rule BALANCE.md 0b): was score(750)
 ;{"zrinyi2"   ("v_hun" c(10) t(44 medium) s(axis_minor) n1(3) n2(1) g(e14) sc(27.5) b(v5) cw(0) cp(20)) {level 1} {cost 750} {fore -94.0}}
 ;{"m9053"     ("v_ita" c(10) t(44 medium) s(axis_minor) n1(3) n2(1) g(e14) sc(27.5) b(v5) cw(0) cp(10)) {level 1} {cost 1000} {fore -97.0}}
 

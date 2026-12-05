@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzq. Vehicle kill score = price; capture weight of cannons, cars and armoured cars (2026-12-05)
 0zzzzzp. Single-player missions: single-only breeds and the sdkfz232 load (2026-12-05)
 0zzzzzo. Fixed guns: wear class by real weight; Artillery tab rocket and mortar cards CP x 1.25 (2026-12-05)
 0zzzzzn. Guns: permanent loss only after a much larger hit (2026-12-05)
@@ -155,6 +156,25 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzq. Vehicle kill score = price; capture weight of cannons, cars and armoured cars
+
+Job scorecap, 2026-12-05. Not run in the game [T]. Details notes/robz-score-and-capture.md, records
+E:/arsenal-tmp/wave23/scorecap.records.md, check build/scorecheck/scorecheck.js --check.
+
+- Kill score: every vehicle card score = its cost; hero cards and vehicles_x.set lines = the MP price of the
+  vehicle (hero points are not MP). 94 lines changed, 1205 of 1255 on the rule, 50 with no MP price left.
+- Capture weight [E], resource/set/multiplayer/units/robz_capture_weight.inc (read last in every era list):
+
+| class        | cw  | units set | before |
+|--------------|-----|-----------|--------|
+| cannon       | 2   | 68        | 0      |
+| armoured car | 2   | 74        | 0      |
+| car          | 1   | 50 + bm31 | 0      |
+| motorcycle   | 0.5 | 6         | 0      |
+| tank         | 0   | kept      | 0      |
+
+- Units that already had cw above 0 kept it (73, mostly 2). A unit counts only with crew at a station.
 
 ## 0zzzzzp. Single-player missions: single-only breeds and the sdkfz232 load
 

@@ -11,6 +11,15 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Vehicle kill score follows price; cannons, cars and armoured cars can take flags (2026-12-05, not run in game)
+
+Owner 2026-12-05: "Make sure all the score are setup based on price for vehicles" and "Make sure cannons, cars,
+and armored cars have capture weight". Details notes/robz-score-and-capture.md, BALANCE.md 0zzzzzq.
+- 94 kill scores set to the price: card score = cost, hero and vehicles_x.set lines = MP price of the vehicle.
+  New check build/scorecheck/scorecheck.js --check.
+- New robz_capture_weight.inc: 198 units with capture weight 0 now have cannon 2, armoured car 2, car 1,
+  motorcycle 0.5; np_bm31 card weight 1. Tanks stay 0.
+
 ## Single-player missions: base-game soldiers moved to RobZ breeds; single-only breeds (2026-12-05, not run in game)
 
 Owner 2026-12-05: "bring the missing breeds and vehicles into their own folders for 'single only' and update them

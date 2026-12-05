@@ -8419,6 +8419,17 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   base planes, guns, mortars, boats, trains stay vanilla (list and needs in
                   robz-singleplayer-missions.md part 12); build single_only defs? my pick yes for the 11 guns and
                   5 mortars, a later job; planes, boats, trains stay. (2) game: load the missions in part 12.
+            N-245 RESULT 05:30 2026-12-05 kill score and capture weight (job scorecap), owner: "Make sure all
+                  the score are setup based on price for vehicles" and "Make sure cannons, cars, and armored cars have
+                  capture weight". DONE [T]: 94 score lines to the price (card score = cost; hero and vehicles_x.set
+                  lines = MP price of the vehicle), check build/scorecheck/scorecheck.js --check (0 off, 50 with no MP
+                  price). Capture weight [E] in units/robz_capture_weight.inc: cannon 2, armoured car 2, car 1,
+                  motorcycle 0.5, 198 units from 0; np_bm31 weight 1; tanks stay 0. pricecheck OK, sdllint 6 = 6.
+                  Notes notes/robz-score-and-capture.md, BALANCE 0zzzzzq. OPEN: (1) 40 hero or tractor-only vehicles
+                  with no MP base keep their score; my pick leave them. (2) one global vehicles_x score where prices
+                  differ by era (52 lines): most common used; my pick keep. (3) tanks cw 0 while armoured cars get 2;
+                  my pick keep. (4) mg42_lafette_ss cw and cp read 10 (vs_seq call with no cw / cp); my pick give it
+                  cw(2) cp(the mg42_lafette value). (5) game checks in the note part 7.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

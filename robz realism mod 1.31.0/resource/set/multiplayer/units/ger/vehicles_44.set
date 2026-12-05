@@ -58,8 +58,8 @@
 
 ("unit_howitzer_tractor" side(ger) name(flak36a_towed) vehicle1(np_sdkfz8) vehicle2(flak36a) breed1(vehicle_supporter) breed2(vehicle_supporter) charge(60) tags(medium artillery 44) group(c12) button(v2) level(1) cost(700) fore(-14.0))			;900sec
 
-("unit_vehicle_supporters_sequence_sided" side(ger) name(75mm_leig18_seq) vehicle1(75mm_leig18) crew(2) charge(60) tags(artillery 44) group(c13) button(v2) icon(123123) score(16) weight(2) points(5) level(1) cost(310) fore(-1.0))		;120sec
-("unit_vehicle_supporters_sequence_sided" side(ger) name(75mm_leig18_seq2) vehicle1(75mm_leig18) crew(2) charge(60) tags(artillery 44) group(c13) button(v2) icon(123123) score(16) weight(2) points(5) level(1) cost(210) fore(-1.0))	;120sec
+("unit_vehicle_supporters_sequence_sided" side(ger) name(75mm_leig18_seq) vehicle1(75mm_leig18) crew(2) charge(60) tags(artillery 44) group(c13) button(v2) icon(123123) score(310) weight(2) points(5) level(1) cost(310) fore(-1.0))		;120sec	; 2026-12-05 owner: "Make sure all the score are setup based on price for vehicles" - kill score = card cost (owner rule BALANCE.md 0b): was score(16)
+("unit_vehicle_supporters_sequence_sided" side(ger) name(75mm_leig18_seq2) vehicle1(75mm_leig18) crew(2) charge(60) tags(artillery 44) group(c13) button(v2) icon(123123) score(210) weight(2) points(5) level(1) cost(210) fore(-1.0))	;120sec	; 2026-12-05 owner: "Make sure all the score are setup based on price for vehicles" - kill score = card cost (owner rule BALANCE.md 0b): was score(16)
 
 ("unit_vehicle_supporters" side(ger) name(15_cm_sig33) breed(vehicle_supporter) crew(2) charge(60) tags(artillery 44) group(c133) button(v2) score(750) weight(2) points(15) level(1) cost(750) fore(-9.0))		;600sec
 ("unit_howitzer_tractor" side(ger) name(15_cm_sig33_towed) vehicle1(np_sdkfz8) vehicle2(15_cm_sig33) breed1(vehicle_supporter) breed2(vehicle_supporter) charge(60) tags(artillery 44) group(c133) button(v2) level(1) cost(840) fore(-9.0))		;600sec
@@ -85,9 +85,9 @@
 
 ("unit_howitzer_tractor" side(ger) name(morser18) vehicle1(np_sdkfz8) vehicle2(morser18) breed1(vehicle_supporter) breed2(vehicle_supporter) charge(60) tags(artillery heavyart heavy 44) group(cc4) button(v22) level(1) cost(1240) fore(-19.0)) 	;1200sec
 
-("unit_tank" side(ger) name(wespe) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(60) tags(artillery 44) group(cc8) button(v22) score(750) weight(0) points(19) level(1) cost(938) fore(-14.0))	;900sec	; 2026-12-05 owner: "Increase self propelled artillery guns mp and CP cost by 25 percent." - cost and points (CP) x 1.25 rounded to nearest whole: was cost(750) points(15)
-("unit_tank" side(ger) name(grille) breed1(tankman) breed2(tankman2) crew1(4) crew2(1) charge(60) tags(artillery 44) group(cc12) button(v22) score(1040) weight(0) points(19) level(1) cost(1300) fore(-14.0))			;900sec	; 2026-12-05 owner: "Increase self propelled artillery guns mp and CP cost by 25 percent." - cost and points (CP) x 1.25 rounded to nearest whole: was cost(1040) points(15)
-("unit_tank" side(ger) name(hummel) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(60) tags(artillery heavyart heavy 44) group(cc9) button(v22) score(1280) weight(0) points(25) level(1) cost(1600) fore(-19.0))	;1200sec	; 2026-12-05 owner: "Increase self propelled artillery guns mp and CP cost by 25 percent." - cost and points (CP) x 1.25 rounded to nearest whole: was cost(1280) points(20)
+("unit_tank" side(ger) name(wespe) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(60) tags(artillery 44) group(cc8) button(v22) score(938) weight(0) points(19) level(1) cost(938) fore(-14.0))	;900sec	; 2026-12-05 owner: "Increase self propelled artillery guns mp and CP cost by 25 percent." - cost and points (CP) x 1.25 rounded to nearest whole: was cost(750) points(15)	; 2026-12-05 owner: "Make sure all the score are setup based on price for vehicles" - kill score = card cost (owner rule BALANCE.md 0b): was score(750)
+("unit_tank" side(ger) name(grille) breed1(tankman) breed2(tankman2) crew1(4) crew2(1) charge(60) tags(artillery 44) group(cc12) button(v22) score(1300) weight(0) points(19) level(1) cost(1300) fore(-14.0))			;900sec	; 2026-12-05 owner: "Increase self propelled artillery guns mp and CP cost by 25 percent." - cost and points (CP) x 1.25 rounded to nearest whole: was cost(1040) points(15)	; 2026-12-05 owner: "Make sure all the score are setup based on price for vehicles" - kill score = card cost (owner rule BALANCE.md 0b): was score(1040)
+("unit_tank" side(ger) name(hummel) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(60) tags(artillery heavyart heavy 44) group(cc9) button(v22) score(1600) weight(0) points(25) level(1) cost(1600) fore(-19.0))	;1200sec	; 2026-12-05 owner: "Increase self propelled artillery guns mp and CP cost by 25 percent." - cost and points (CP) x 1.25 rounded to nearest whole: was cost(1280) points(20)	; 2026-12-05 owner: "Make sure all the score are setup based on price for vehicles" - kill score = card cost (owner rule BALANCE.md 0b): was score(1280)
 
 ("unit_vehicle_supporters" side(ger) name(nebelwerfer41) breed(vehicle_supporter) crew(2) charge(60) tags(artillery rocket 44) group(cc5) button(v22) score(450) weight(2) points(15) level(1) cost(450) fore(-16.0))	;900sec
 ("unit_howitzer_tractor" side(ger) name(nebelwerfer41_towed) vehicle1(sdkfz251_1_late) vehicle2(nebelwerfer41) breed1(vehicle_supporter) breed2(vehicle_supporter) charge(60) tags(artillery rocket 44) group(cc5) button(v22) level(1) cost(525) fore(-16.0))	;900sec
@@ -107,8 +107,8 @@
 ("unit_tank" side(ger) name(sdkfz223) breed1(tankman) breed2(tankman2) crew1(1) crew2(1) charge(10) tags(44) group(d8) button(v3) score(150) weight(0) points(5) level(1) cost(150) fore(-31.0))	;320sec
 ("unit_tank" side(ger) name(sdkfz222) breed1(tankman) breed2(tankman2) crew1(2) crew2(1) charge(10) tags(44) group(d10) button(v3) score(220) weight(0) points(5) level(1) cost(220) fore(-37.0))	;380sec
 
-("unit_tank" side(ger) name(np_sdkfz234_1) breed1(tankman) breed2(tankman2) crew1(2) crew2(1) charge(10) tags(44) group(d15) button(v3) score(250) weight(0) points(5) level(1) cost(265) fore(-41.0))	;420sec
-("unit_tank" side(ger) name(np_sdkfz234_3) breed1(tankman) breed2(tankman2) crew1(2) crew2(1) charge(10) tags(44) group(d17) button(v3) score(350) weight(0) points(5) level(1) cost(315) fore(-52.0))	;530sec
+("unit_tank" side(ger) name(np_sdkfz234_1) breed1(tankman) breed2(tankman2) crew1(2) crew2(1) charge(10) tags(44) group(d15) button(v3) score(265) weight(0) points(5) level(1) cost(265) fore(-41.0))	;420sec	; 2026-12-05 owner: "Make sure all the score are setup based on price for vehicles" - kill score = card cost (owner rule BALANCE.md 0b): was score(250)
+("unit_tank" side(ger) name(np_sdkfz234_3) breed1(tankman) breed2(tankman2) crew1(2) crew2(1) charge(10) tags(44) group(d17) button(v3) score(315) weight(0) points(5) level(1) cost(315) fore(-52.0))	;530sec	; 2026-12-05 owner: "Make sure all the score are setup based on price for vehicles" - kill score = card cost (owner rule BALANCE.md 0b): was score(350)
 ("unit_tank" side(ger) name(sdkfz234) breed1(tankman) breed2(tankman2) crew1(2) crew2(1) charge(10) tags(44) group(d16) button(v3) score(300) weight(0) points(10) level(1) cost(300) fore(-52.0))	;530sec
 
 
@@ -126,7 +126,7 @@
 ("unit_tank" side(ger) name(pz3n) breed1(tankman) breed2(tankman2) crew1(3) crew2(1) charge(10) tags(medium 44) group(e8) button(v4) score(370) weight(0) points(15) level(1) cost(370) fore(-62.0))	;630sec
 
 ("unit_tank_sequence_sided" side(ger) name(pz4h_seq) vehicle1(pz4h) crew1(4) crew2(1) charge(10) tags(all 44 45 medium) group(e14) button(v4) icon(61) score(500) weight(0) points(20) level(1) cost(500) fore(-94.0))	;950sec
-("unit_tank_sequence_sided" side(ger) name(pz4h_seqx2) vehicle1(pz4h) crew1(4) crew2(1) charge(10) tags(all medium 44 45) group(e14) button(v4) icon(61) score(500) weight(0) points(20) level(1) cost(400) fore(-94.0))	;950sec
+("unit_tank_sequence_sided" side(ger) name(pz4h_seqx2) vehicle1(pz4h) crew1(4) crew2(1) charge(10) tags(all medium 44 45) group(e14) button(v4) icon(61) score(400) weight(0) points(20) level(1) cost(400) fore(-94.0))	;950sec	; 2026-12-05 owner: "Make sure all the score are setup based on price for vehicles" - kill score = card cost (owner rule BALANCE.md 0b): was score(500)
 
 ("unit_tank" side(ger) name(pz5g) breed1(tankman) breed2(tankman2) crew1(4) crew2(1) charge(60) tags(44 heavy) group(e16) button(v4) score(1325) weight(0) points(30) level(1) cost(1325) fore(-24.0))	;1500sec
 
