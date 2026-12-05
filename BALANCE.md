@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzo. One shared mission script for all maps and missions (no game value changed) (2026-12-05)
 0zzzzn. Map names: Q colour from the owner list, S mark removed (no game value changed) (2026-12-04)
 0zzzzk. Tow points: dodge, gmc_cckw, universal hitches moved back (base game models copied) (2026-12-04)
 0zzzzm. Specialist cards keep their hand prices (owner rule); devils radio at the 60 mm price (2026-12-04)
@@ -128,6 +129,18 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzo. One shared mission script for all maps and missions (no game value changed)
+
+Owner 2026-12-04: "Add an include mission script file to all multiplayer maps and missions so that I can add stuff
+to all of them at once". The shared file holds comments only. Not run in the game [T].
+
+| what                          | before | now                                        |
+|-------------------------------|--------|--------------------------------------------|
+| game values                   | -      | unchanged (the shared file is empty)       |
+| mission files reading it      | 0      | 449 (399 multiplayer, 50 skirmish)         |
+
+How to use it: notes/robz-all-maps-include.md.
 
 ## 0zzzzn. Map names: Q colour from the owner list, S mark removed
 
