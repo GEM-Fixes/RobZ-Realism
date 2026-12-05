@@ -6597,6 +6597,8 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   after hearing it (1.4 = +3 dB, 0.7 = -3 dB; no clipping below 2.5). [T] by ear.
                   Side find: vehicle/engine/folder.set names loudness "engine", which sound.set does
                   not define. Not looked at further.
+                  DONE 18:32 2026-12-05 by N-253 (job issuefix): {loudness "engine" 20 0} added to
+                  sound/sound.set, the values of "default".
             N-139 SURVEY 03:03 2026-12-04, owner: "are all open topped vehicles holed and suffer correct
                   damage from explosives landing in the holed?" and "the open top question was mostly
                   about explosives landing directly inside as a whole. Especially grenades and other
@@ -8553,6 +8555,24 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   milint findings and 32 volume bone log lines; my pick other jobs. Test order [T]:
                   02b_rus-sevastopol (il-2), a Ju 87 mission, a US air strike, 05_ger-kharkov, 07_ger-crete, a
                   sinking unarmed vehicle; read game.log. Records: E:/arsenal-tmp/wave23/spremain.records.md.
+            N-252 OPEN 18:32 2026-12-05 type94 duplicate (found by the check review, left out of job issuefix).
+                  The base -vehicle/cannon/mortars/type94.def sorts first and wins (load order = lower-cased path
+                  order), so the RobZ type94, type94_x, type94_xx defs under -vehicle/mortars/type97mortar never load.
+                  OWNER choice pending: move the RobZ def to the base path (model path made to resolve there) or
+                  rename the RobZ unit and its references; pick: move it. Source:
+                  E:/arsenal-tmp/wave23/issuecheck.records.md fix 7.
+            N-253 RESULT 18:32 2026-12-05 Check and Fix data fixes (job issuefix), owner:
+                  "Apply fixes and update tools". DONE [T], none seen in the game: build/issuefix/issuefix.js
+                  (rerun safe, --check). (1) sound.set loudness "engine" 20 0 (N-138); (2) new
+                  set/stuff/bazooka/panzershreck6.weapon for the Wanze; (3) fiat35 ammo_box_small_axm; (4)
+                  health.set 275% = 1.625; (5) jagdtiger and jagdtiger_ger2 open_driver back; (6) m15_contraereo
+                  door1(emit1) door2(emit2); (7) town_wall_cr2/cr3 volume ..._1vol; (8) _macros.inc:535
+                  {info "%vehicle1"}. Quick check after: no crash class, the 2 town wall rows gone. Game checks
+                  [T]: tanks driving (engine sound range, no crash, game.log clean); a Wanze placed in the editor
+                  spawns and fires six rounds; Bersaglieri_Mot fiat35 ammo box taken and used; rus elite4-6
+                  health; jagdtiger driver hatch animates; m15_contraereo gunner and charger board; infantry
+                  climbs town_wall_cr2/cr3; guard BM-8-48 card info. OPEN: Wanze reload 6 s for six tubes, single
+                  shots, no salvo [E]; my pick keep until seen. Records: E:/arsenal-tmp/wave23/issuefix.records.md.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

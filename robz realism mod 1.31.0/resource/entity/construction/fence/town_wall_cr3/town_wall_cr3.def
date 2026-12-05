@@ -6,7 +6,7 @@
 	{Extension "town_wall_cr3.mdl"}
 	("armor_use_volume_thickness")
 
-	{Volume "town_wall_cr3_1"
+	{Volume "town_wall_cr3_1vol"	; 2026-12-05 owner: "Apply fixes and update tools": the model volume is town_wall_cr3_1vol (no _1), so the climb tags and touch were on no shape; the later {volume "town_wall_cr3_1vol" {thickness 20}} line adds to this block (same 20); was the name town_wall_cr3_1
 		{thickness 20}
 		{tags "body" "x" "attach"} {able {touch 1}}	; 2026-12-04 owner "batch integrate the following mods and make a credit.md file. You can ignore the no copy rule for theses": Get Over It - SDT (Workshop 3350800928), was {tags "body"}
 	}

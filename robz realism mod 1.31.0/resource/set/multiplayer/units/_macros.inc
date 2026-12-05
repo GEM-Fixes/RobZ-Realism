@@ -532,7 +532,7 @@
 		{group "%group"}
 		{button "%button"}
 		{content "%vehicle1 ( mp/rus_guard/vehicle_supporter:%crew )"}
-		{info %vehicle1}
+		{info "%vehicle1"}	; 2026-12-05 owner: "Apply fixes and update tools": quoted so a name with a dash (bm8-48) stays one word; was {info %vehicle1}
 		{level %level}
 		{cost %cost}
 		{fore %fore}

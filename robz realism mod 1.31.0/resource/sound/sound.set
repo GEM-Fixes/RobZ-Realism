@@ -38,6 +38,7 @@
 	{loudness "blast small" 		75 		0 		25	}
 	{loudness "blast big" 			100 		0 		40	}
 	{loudness "turret" 			10 		500			}	
+	{loudness "engine" 			20 		0			}	; 2026-12-05 owner: "Apply fixes and update tools": loudness named by sound/vehicle/engine/folder.set, same values as "default" (N-138 side find); was not defined (engine sounds fell back to a stale default pointer)
 	{loudness "talk" 			30 		500			}
 	{loudness "talk2" 			30 		600			}
    	{loudness "canonade" 			400 		0			}

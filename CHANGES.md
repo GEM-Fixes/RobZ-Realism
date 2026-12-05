@@ -1,4 +1,4 @@
-Last updated: 2026-12-04
+Last updated: 2026-12-05
 
 This file is a short summary of all work on RobZ Realism 1.31.0 since the import of the original mod; it is kept up to date with every change to the mod.
 
@@ -10,6 +10,21 @@ Every balance and gameplay value is listed in BALANCE.md. Nothing has been teste
 Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothing built since the 2026-11-30 pack
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
+
+## Check and Fix findings: eight small data fixes, Wanze launcher built (2026-12-05, not run)
+
+Owner 2026-12-05: "Apply fixes and update tools". Fixes from the verified issue review
+(E:/arsenal-tmp/wave23/issuecheck.records.md). Script build/issuefix/issuefix.js (job issuefix, rerun safe, --check).
+- sound/sound.set: loudness "engine" added (20 0, as "default"); engine sounds name it, it was missing (N-138).
+- New set/stuff/bazooka/panzershreck6.weapon: six-tube vehicle Panzerschreck for the sdkfz301wanze. The def named
+  it but it did not exist (crash when a Wanze spawned). Panzerschreck values, six rounds loaded.
+- fiat35.def: ammo_box_inf_axm (no such item) -> ammo_box_small_axm.
+- set/ability/health.set: level 275% = 1.625 (rus elite4, elite5, elite6 use it; the perk was ignored).
+- jagdtiger.def, jagdtiger_ger2.def: driver hatch base sequence open_driver back (base game lines).
+- m15_contraereo.def: gunner and charger boarding doors door1(emit1) door2(emit2) (the links were dead).
+- town_wall_cr2.def, town_wall_cr3.def: climb volume renamed to the model name ..._1vol.
+- set/multiplayer/units/_macros.inc:535: {info "%vehicle1"} quoted (guard BM-8-48 card info).
+- Quick check after: no crash class, the 2 town wall rows gone. All [T]. BALANCE 0zzzzzw, open items N-252, N-253.
 
 ## Single-player skirmish missions: remaining issues fixed, bombs on real figures, Il-2 VYa-23 (2026-12-05, not run)
 

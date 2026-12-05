@@ -108,8 +108,8 @@
 
 	{boarder
 		{anm "driver"
-			{forward	{begin	"board_jtiger_driver"} {end "seat_gunner_stand"} {base "open2"}}
-			{reverse 	{end	"emit_tank_2_hold"} {base "close2"}}
+			{forward	{begin	"board_jtiger_driver"} {end "seat_gunner_stand"} {base "open_driver"}}	; 2026-12-05 owner: "Apply fixes and update tools": base game line back, jagdtiger.mdl has the sequence open_driver and no open2; was {base "open2"}
+			{reverse 	{end	"emit_tank_2_hold"}}	; 2026-12-05 owner: "Apply fixes and update tools": base game line back, jagdtiger.mdl has no sequence close2; was {end "emit_tank_2_hold"} {base "close2"}
 		}
 		{anm "left"
 			{forward	{begin	"board_tank_right"} {end "seat_gunner_stand"}}

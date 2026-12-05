@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzw. Check and Fix: Wanze six-tube Panzerschreck launcher; health level 275 % (2026-12-05)
 0zzzzzv. Single-player missions: remaining issues; bombs on real figures; Il-2 VYa-23 (2026-12-05)
 0zzzzzu. Single-player missions: mod Vanilla Skirmish Missions for RobZ merged; plane weapons; Flak 41 (2026-12-05)
 0zzzzzt. Single-player missions: original breeds and units back, updated in place; Flak 41 and 12 cm L/50 (2026-12-05)
@@ -161,6 +162,25 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzw. Check and Fix: Wanze six-tube Panzerschreck launcher; health level 275 %
+
+2026-12-05, owner: "Apply fixes and update tools". Script build/issuefix/issuefix.js (job issuefix); notes:
+robz-open-items.md N-253. All [T], not run in the game.
+
+| item / file          | basis                                 | was                  | now                         |
+|----------------------|---------------------------------------|----------------------|-----------------------------|
+| panzershreck6.weapon | values of panzershreck.weapon; built  | no such stuff: crash | ammo panzershreck x 6       |
+| (new)                | like raketenwerfer43 (buildin pattern)| when a Wanze spawned | damage 160 to 75 m, 0 at 80 |
+|                      |                                       |                      | range 75, speed 110,        |
+|                      |                                       |                      | gravity 0.716, spreading 4  |
+|                      | reload: the Panzerschreck value [E]   |                      | rechargeTime 6 (six tubes)  |
+|                      | between shots: doublebazooka [E]      |                      | recoveryTime 0.5, no salvo  |
+|                      | 6 x 11 kg (one panzershreck) [E]      |                      | mass 66                     |
+| health.set "275%"    | midway of 250 % (1.50), 300 % (1.75)  | no level: perk       | 1.625                       |
+|                      | users: breed mp/rus/elite4, 5, 6      | ignored              |                             |
+
+The Wanze (sdkfz301wanze) is in no buy list, breed or mission: it is reached by the editor or a script only.
 
 ## 0zzzzzv. Single-player missions: remaining issues fixed; bombs on real figures; Il-2 VYa-23 cannon
 

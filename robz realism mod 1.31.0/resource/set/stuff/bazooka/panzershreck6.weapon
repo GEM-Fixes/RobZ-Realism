@@ -1,0 +1,31 @@
+; =====================================================================================================================
+; panzershreck6.weapon : six-tube Panzerschreck launcher for vehicles (Sd.Kfz. 301 Wanze)
+; 2026-12-05 owner: "Apply fixes and update tools". New file.
+;   Why:   sdkfz301wanze.def names "weapon panzershreck6", which did not exist (No Stuff found, then a crash in
+;          eWeapon::SetItem when a Wanze spawns, PORT-121). The def line is kept as it is.
+;   How:   built like raketenwerfer43.weapon, the vehicle-mounted Panzerschreck launcher of the mod: pattern
+;          rpg_weapon_buildin (tag build_in, no {entity}, no hand states), not shown in the inventory.
+;          Ammunition, damage table, range, speed, arc and sound are those of panzershreck.weapon.
+;   Load:  six rounds of "ammo panzershreck" (six tubes; model bones shooter00-05; def {Barrels 6}).
+;   Tags:  all [T], not run in the game.
+; =====================================================================================================================
+{from "pattern rpg_weapon_buildin"
+
+	; ---- load ----------------------------------------------------------------------------------------------
+	{filling "ammo panzershreck" 6}					; six tubes, one round each [H]
+	{inventory {noView}}							; build-in launcher, as raketenwerfer43.weapon
+	{mass 66}										; 6 x 11 kg, the mass of one panzershreck.weapon [E]
+
+	; ---- sight and timing ----------------------------------------------------------------------------------
+	{foresight "foresight3"}						; sight bone of sdkfz301wanze.mdl
+	{rechargeTime 6}								; reload, s: the Panzerschreck value (rpg_weapon.pattern) [E]
+	{recoveryTime 0.5}							; between shots, s: as doublebazooka.weapon [E]
+
+	; ---- values of panzershreck.weapon ---------------------------------------------------------------------
+	{projectileDamageTable {0 160} {75 160} {80 0}}
+	{range 75 75}									; rpg_weapon.pattern, as panzershreck.weapon
+	{spreading 4}									; rpg_weapon.pattern, as panzershreck.weapon
+	{fireSound "reactive/bazooka_launch/"}
+	("speed" s(110))								; real muzzle velocity, m/s
+	{gravity 0.716}									; keeps the arc of speed 130 gravity 1, as panzershreck.weapon
+}

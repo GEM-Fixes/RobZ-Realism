@@ -84,8 +84,8 @@
 
 	("crew_human_open_for_crush" place(gunner)	    door1(emit2))
 	("crew_human_open_for_crush" place(commander)	door1(emit1))
-	("crew_human_vis" place(gunner)		door(emit1) animation(gunner))
-	("crew_human_vis" place(charger)	door(emit2) animation(charger))
+	("crew_human_vis" place(gunner)		door1(emit1) door2(emit2) animation(gunner))	; 2026-12-05 owner: "Apply fixes and update tools": the macro reads door1 and door2, door(emit1) made the doors emit11 and emit12 that the model lacks (no boarding link); was door(emit1)
+	("crew_human_vis" place(charger)	door1(emit1) door2(emit2) animation(charger))	; 2026-12-05 owner: "Apply fixes and update tools": the macro reads door1 and door2, door(emit2) made the doors emit21 and emit22 that the model lacks (no boarding link); was door(emit2)
 
 	{placer
 		{place "driver" {visor "driver"}}
