@@ -14,10 +14,10 @@ After : read game.log for "unknown action", "unknown condition", "unexpected tok
 
 | #  | Do                                                                 | Look for                                                                        |
 |----|--------------------------------------------------------------------|---------------------------------------------------------------------------------|
-| 1  | Let one man take a bleeding hit, then pull back out of sight, no orders | red "bleeding" report at the hit; one more at 5 s; green "bleeding stopped - kept still" at about 6 s after the hit |
+| 1  | Let one man take a bleeding hit, then pull back out of sight, no orders | red "bleeding" report at the hit; one more at 5 s; green "bleeding stopped - kept still" at about 10 s after the hit |
 | 2  | Keep a bleeding man under MG fire for 20 s                          | "bleeding" every 5 s, steady, not pushed back by new hits; no self-stop while hit |
-| 3  | Bleeding man fires his rifle every few seconds, out of enemy fire   | keeps bleeding; stops about 6 s after his last shot if he stands still          |
-| 4  | Bleeding man walks or crawls across the map                         | keeps bleeding while moving; stops about 6 s after he stops                     |
+| 3  | Bleeding man fires his rifle every few seconds, out of enemy fire   | keeps bleeding; stops about 10 s after his last shot if he stands still          |
+| 4  | Bleeding man walks or crawls across the map                         | keeps bleeding while moving; stops about 10 s after he stops                     |
 | 5  | Bleeding man at full health (blast bleed roll): select him alone, Heal | Heal offered at once; when health starts to rise: green "bleeding stopped - bandaged", no more "bleeding" lines |
 | 6  | Wound him again right after a bandage                               | bleeding starts again with its own reports (old 5 s wipe gone)                  |
 | 7  | Let a bleeding man die                                              | no "bleeding" lines after death; console robz_bleed died or nothing (die handler) |

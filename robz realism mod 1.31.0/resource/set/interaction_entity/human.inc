@@ -696,10 +696,11 @@
 	; been still (any stance), has not fired and has not been hit, all for the quiet time.
 	; Every bullet hit, blast hit, own shot, move start and move stop calls "bleed_quiet_reset",
 	; which restarts this one named delay. No bandage is used and no health comes back.
-	; QUIET TIME = 6 seconds. To change it, change the 6 after "delay" below (the only place).
+	; QUIET TIME = 10 seconds. To change it, change the 10 after "delay" below (the only place).
+	; 2026-12-04 owner: "Auto bleed stop should happen after 10 seconds of not doing anything": was 6.
 	{on "bleed_quiet_reset"
 		{if tagged "human_bleed_loop"
-			{delay 6 "bleed_quiet_timer"
+			{delay 10 "bleed_quiet_timer"
 				{call "bleed_quiet_check"}
 			}
 		}

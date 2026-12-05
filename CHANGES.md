@@ -1551,8 +1551,8 @@ yet: the map picture batch, still running.
   delay the next tick.
 - Any heal that starts stops the bleeding at once ("bleeding stopped - bandaged").
 - Bleeding stops by itself when the man has been still (any stance), has not fired and has
-  not been hit for 6 s ("bleeding stopped - kept still"). No bandage used, no health back.
-  The 6 s is one number in human.inc, {on "bleed_quiet_reset"}.
+  not been hit for 10 s (6 s until 2026-12-04; "bleeding stopped - kept still"). No bandage used, no health back.
+  The 10 s is one number in human.inc, {on "bleed_quiet_reset"}.
 - Death, boarding a vehicle and AI control end bleeding through one handler; no tag or timer
   is left behind. AI men and men in vehicles still do not bleed.
 - Fix: after crew shock, cannons and SP guns came back in the "gun" fire mode whatever the

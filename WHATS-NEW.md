@@ -217,7 +217,7 @@ to a long fight.
 
 Bleeding now shows the moment a soldier is hit, with a red report and a wound cry, and it takes 7 health at once so the
 heal order is always offered. A bleeding soldier loses 10 health every 5 seconds until he is bandaged or the bleeding
-stops by itself. Bleeding stops on its own when the man stays still for 6 seconds without firing and without being hit,
+stops by itself. Bleeding stops on its own when the man stays still for 10 seconds without firing and without being hit,
 though he gets no health back. Every soldier now carries at least 5 bandages, including tank crews, engineers, sappers
 and officers who had none before. When a man starts bleeding, either bandage him or pull him into cover and hold his
 fire for a few seconds.

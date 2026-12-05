@@ -88,7 +88,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 0zd. Blast values: Calliope rocket 5.0 -> 5.9 (M8A3), Type 4 Ha-To 30 cm at 50 kg of filler (2026-11-29)
 0zc. Weapon jam: only the jammed gun model is blocked, legs free, clearing progress kept (2026-11-28)
 0zb. Every breed carries at least 5 bandages: 697 breeds raised or given a new line (2026-11-28)
-0za. Bleeding stops after 6 s still, not firing, not hit; shows at once; fire mode kept after crew shock (2026-11-28)
+0za. Bleeding stops after 10 s still, not firing, not hit; shows at once; fire mode kept after crew shock (2026-11-28)
 0z. Small shovel: name, tooltip line and mass 16 -> 1 kg (2026-11-28)
 0y. Gun elevation at the real limits: M7, both Grilles, 76 mm M1943, Skoda 75 mm (2026-11-28)
 0x. Every adaptive-aim weapon now on direct aim: howitzers, infantry guns, Type 4 30 cm mortar (2026-11-28)
@@ -7961,8 +7961,8 @@ Status  : not run in the game
 | all soldiers     | new bleed roll on a bleeding man        | restarted the 5 s tick -> no effect on the tick     | ticks no longer pushed back under steady fire              | bleedfix-20261128    |
 | all soldiers     | bandage (heal start) to bleed stop      | 5 s -> at once                                      | no extra tick after the bandage                            | bleedfix-20261128    |
 | all soldiers     | new wound within 5 s after a bandage    | wiped by the pending removal -> bleeds normally     | the old 5 s delay removed the new wound's tag              | bleedfix-20261128    |
-| all soldiers     | self-stop                               | never -> after 6 s still, not firing, not hit       | owner's rule; no bandage used, no health given back        | bleedfix-20261128    |
-| all soldiers     | quiet time                              | (new) 6 s, one number in {on "bleed_quiet_reset"}   | owner may tune it                                          | bleedfix-20261128    |
+| all soldiers     | self-stop                               | never -> after 10 s still, not firing, not hit      | owner's rule; no bandage used, no health given back        | bleedfix-20261128    |
+| all soldiers     | quiet time                              | (new) 10 s (6 until 2026-12-04), {on "bleed_quiet_r | owner may tune it                                          | bleedfix-20261128    |
 | AI soldiers      | bleeding                                | none -> none (unchanged)                            | keep                                                       | bleedfix-20261128    |
 | men in vehicles  | bleeding                                | stops at next tick -> stops at boarding (or tick)   | keep, now at once                                          | bleedfix-20261128    |
 | SP guns (_art)   | fire mode after crew shock              | always "gun" -> the mode the player chose           | variable test where a tag test was meant                   | gunmodefix-20261128  |
@@ -7971,10 +7971,10 @@ Status  : not run in the game
 ### What it does to play
 
 - A man hit once and then left alone (still, not firing, not hit again) loses 7 HP at the hit,
-  10 HP at 5 s, and stops bleeding at 6 s: 17 HP in all, minus regen. Before: 10 HP every 5 s
+  10 HP at 5 s and at 10 s, and stops bleeding at 10 s [T order]: up to 27 HP in all, minus regen. Before: 10 HP every 5 s
   until bandaged or dead (from 100 HP about 55 s to death).
 - A man who keeps fighting, moving or being hit keeps bleeding at the old rate until he is
-  bandaged, gets quiet for 6 s, boards a vehicle or dies. Under steady fire he now bleeds a
+  bandaged, gets quiet for 10 s, boards a vehicle or dies. Under steady fire he now bleeds a
   little faster than in 1.31.0, because new bleed rolls no longer push the next tick back.
 - Lying down is not needed: any stance counts as still. Men who take cover and hold fire live
   far more often; men who keep shooting still need a bandage.

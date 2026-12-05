@@ -7337,6 +7337,28 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   250; pb_a edge above pb_b in some propellant rows [I].
                   Game tests: turret knocked out (crew out, then wreck, no alert); engine fire (wreck after the crew);
                   heavy tank hit by medium high-velocity rounds (spall rate).
+            N-184 RESULT 22:31 2026-12-04 bleeding and jamming against 1.30.10, owner: "Auto bleed stop
+                  should happen after 10 seconds of not doing anything did any functionality change
+                  completely or break from 1.30.10?"; "What about jamming did any functionality break or
+                  change how it works completely?". Read-only comparison (scratch
+                  E:/arsenal-tmp/wave23/bleedjam/), then one change by me: quiet time 6 -> 10 s
+                  (human.inc {on "bleed_quiet_reset"}; CHANGES, BALANCE 0za, WHATS-NEW, test sheet).
+                  [T] nothing run in the game.
+                  BLEEDING: 1.30.10 had no auto stop (a player soldier bled until healed or dead; AI men
+                  never bleed). The auto stop is new in 1.31 (bleedfix-20261128): still in any stance,
+                  no own shot, no bullet or blast hit for the quiet time. Not resetting it: near misses,
+                  reloading, grenade throws [I], fire from a seat [I]. Other deliberate changes: sign
+                  at the hit, +7 HP at the start, ticks not pushed back by new hits, heal and vehicle
+                  stop it at once, 13x96 round rolls once. Nothing broken found by reading. With 10 s
+                  the tick at 10 s and the stop at 10 s meet: order [T], worst case 27 HP.
+                  JAMMING: reworked on purpose (jamweapon-20261128): legs free, only the jammed gun
+                  model blocked, clearing counts seconds standing still with that gun in hand (4-15,
+                  mean 8.6). Chances unchanged. Differs in play: a man who keeps moving or holds
+                  another gun never clears it (1.30.10: the clock freed him); AI men may stay jammed
+                  longer [I][T]. Fix A12b of today is right (old line could never raise the rate) but
+                  is a real change: a gun tagged jamre jams at about 0.006 per shot until its next
+                  jam (7 to 9 times the base rate). Not yet written into BALANCE 0zc. A12c (ptrw) is
+                  probably moot: AT rifles inherit tag rifle and can jam [I]. Nothing broken found.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on
