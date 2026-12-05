@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzze. Lobby map names: player count set to the real lobby limit on 4 maps (2026-12-04)
 
 0zzzzc. Buy card prices set from their ;{price} comment lines; price rule and pricecheck (2026-12-04)
 0zzzza. Bleeding in two classes: minor at 1/4, worsening to major, fragment wounds by blast zone (2026-12-04)
@@ -113,6 +114,28 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzze. Lobby map names: player count set to the real lobby limit on 4 maps
+
+Owner 2026-12-04: "Adjust the localization name to change the XvX in the left half of the name to the correct amounts
+as well." Scope, owner: "you also need to do assault zones and frontlines for these".
+All modes checked: combat, assault zones (battle_zones), frontline (a_frontlines names, all 21 match).
+One name per folder is shared by all its modes; no RobZ map has modes with different limits. The lobby name key is mission/multi/<folder>/name (a_frontlines maps:
+mission/multi/a_frontlines/<folder>/name),
+RobZ texts in localization/mission_multi/mod/multi.inc (+ mod/multi/a_frontlines.inc, vanilla/multi.inc). RobZ names
+read "<N>P <Q> <S> Name <XvX> (author)"; <N>P is the total the lobby allows (limit = map.info maxPlayers, mode .info
+override, default 16). The 4 that differed (all single-mode battle_zones maps, or both modes the same):
+
+| map folder               | lobby limit (map.info) | name before | name now | right-hand size (kept) |
+|--------------------------|------------------------|-------------|----------|------------------------|
+| 3v3_russy_2              | 4 (2v2)                | 6P          | 4P       | 1v1 red                |
+| 4v4_melting_pot          | 10 (5v5)               | 8P          | 10P      | 4v4 green              |
+| 6v6_russian_summer_3     | 14 (7v7)               | 12P         | 14P      | 6v6 green              |
+| 6v6_sainte_mere_eglise_2 | 16 (8v8)               | 12P         | 16P      | 6v6 green              |
+
+Kept: the coloured XvX on the right (a play-size mark, red when below full), so Melting Pot, Russian Summer and
+Sainte-Mere-Eglise now show a green size below the full count. Undo: E:/arsenal-tmp/wave23/mapnames/orig/ or the
+comment above each key. Nothing run in the game [T].
 
 ## 0zzzzc. Buy card prices set from their ;{price} comment lines; price rule and pricecheck
 

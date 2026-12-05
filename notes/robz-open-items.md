@@ -7485,6 +7485,30 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   40 -> 90; storm_mech_ost had no line: calculator 147 used.
                   Game tests: buy panel prices of a few cards per army (1942 and 1944-45), buy each once; game.log
                   clean.
+            N-190 RESULT 23:10 2026-12-04 lobby map names (job mapnames), owner: "Adjust the localization name to
+                  change the XvX in the left half of the name to the correct amounts as well." Records
+                  Scope, owner: "you also need to do assault zones and frontlines for these".
+                  MODES: one name key per folder for all modes (no per-mode key, LOC-24 [V]); combat, battle_zones
+                  and frontline all checked; a_frontlines names 21 of 21 match; 3v3_sidi_abdel_rahman (frontline +
+                  combat) 6P matches. No RobZ map has modes with different limits.
+                  E:/arsenal-tmp/wave23/mapnames.records.md; CHANGES, BALANCE 0zzzze. [T] nothing run in the game.
+                  HOW NAMES RESOLVE: key mission/multi/<folder>/name, nested a_frontlines/<folder> (LOC-24 [V] code);
+                  texts in localization/mission.lng -> mission_multi/{vanilla,mod}/*.inc (include, LOC-21 [V] code).
+                  One language in the mod (localization/). RobZ names: "<N>P <Q> <S> Name <XvX> (author)".
+                  READING: the left size is <N>P (total players); set to the lobby limit. Right XvX kept.
+                  DONE (mod/multi.inc, digits only, comment above each key):
+                  3v3_russy_2 limit 4 (2v2): 6P -> 4P; 4v4_melting_pot 10 (5v5): 8P -> 10P;
+                  6v6_russian_summer_3 14 (7v7): 12P -> 14P; 6v6_sainte_mere_eglise_2 16 (8v8): 12P -> 16P.
+                  CHECKED, no change: other 184 <N>P names match; vanilla/multi.inc and a_frontlines.inc
+                  names have no <N>P (right-hand 1x1 / XvX only, all match the limit except below).
+                  MODES DIFFER (shared name, map.info mode used): base 8v8_facility, foothills, frostbite, market,
+                  sands: battle_zones 3v3 (battle_zones.info), battle_zones_8x8 8v8; name "8x8" kept (vanilla part).
+                  LISTED ONLY: 1v1_snowfields and a_frontlines/3v3_frontlinestemplate have a name but no map
+                  folder; folder test has no name; 3 stray German vanilla mission.lng copies in map folders
+                  2v2_heilshoop, 2v2_heilshoop_remix, 4v4_satsinsgerad (frontlines names only, spawnfix area).
+                  Owner to say: right-hand green size on Melting Pot 4v4, Russian Summer 6v6, Sainte-Mere-Eglise
+                  6v6 (below full 5v5 / 7v7 / 8v8 now): change too or keep as play-size marks?
+                  Game tests: lobby list shows 4P / 10P / 14P / 16P on those maps (pack the mod first).
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

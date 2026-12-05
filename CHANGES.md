@@ -11,6 +11,20 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Lobby map names: player count set to the real lobby limit on 4 maps (wave 23, 2026-12-04, not run in the game)
+
+- Owner: "Adjust the localization name to change the XvX in the left half of the name to the correct amounts as well."
+- Owner, scope: "you also need to do assault zones and frontlines for these".
+  Covered: combat, assault zones (battle_zones) and frontline names (a_frontlines, 21 of 21 match).
+  There is one name per map folder for all its modes, no per-mode text.
+- Lobby names are "<N>P <Q> <S> Name <XvX> (author)"; the left part is the total player count <N>P. 4 of 188 such
+  names did not match the lobby limit (map.info maxPlayers): Russy 2 6P -> 4P, Melting Pot 8P -> 10P,
+  Russian Summer 12P -> 14P, Sainte-Mere-Eglise 12P -> 16P. Only the digits changed; comment line above each key.
+- The coloured XvX on the right (play size, red = smaller than full) is kept; 3 green ones now read less than the
+  full size (owner to say). Folders, map.info and limits unchanged.
+- File: localization/mission_multi/mod/multi.inc. BALANCE 0zzzze; open: N-190. Records
+  E:/arsenal-tmp/wave23/mapnames.records.md.
+
 ## Buy card prices set from their ;{price} comment lines; price rule and pricecheck (wave 23, 2026-12-04, not run in the game)
 
 - Owner: "no you edited the wrong breed numbers. You are changing the commented line above which is the numbers soon to

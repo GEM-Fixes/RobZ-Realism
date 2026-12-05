@@ -119,8 +119,9 @@
 {"2v2_river_bank"
 {"name" "4P <c(FFFF00)>Q</c> <c(00ff0aff)>S</c> River Bank <e(shadow)><c(FF0000)>1v1</c> (VAN)"}
 }
+; 2026-12-04 mapnames (owner: "change the XvX in the left half of the name to the correct amounts"): was 6P, lobby limit 4 (map.info maxPlayers 4)
 {"3v3_russy_2"
-{"name" "6P <c(00ff0aff)>Q</c> <c(00ff0aff)>S</c> Russy 2 <e(shadow)><c(FF0000)>1v1</c> (GSM)"}
+{"name" "4P <c(00ff0aff)>Q</c> <c(00ff0aff)>S</c> Russy 2 <e(shadow)><c(FF0000)>1v1</c> (GSM)"}
 }
 {"3v3_burnt"
 {"name" "6P <c(D3D3D3)>Q</c> <c(D3D3D3)>S</c> Burnt <e(shadow)><c(FF0000)>2v2</c>"}
@@ -269,8 +270,9 @@
 {"4v4_tarkov"
 {"name" "8P <c(00ff0aff)>Q</c> <c(00ff0aff)>S</c> Tarkov <e(shadow)><c(FF0000)>2v2</c> (WOB)"}
 }
+; 2026-12-04 mapnames (owner: "change the XvX in the left half of the name to the correct amounts"): was 8P, lobby limit 10 (map.info maxPlayers 10)
 {"4v4_melting_pot"
-{"name" "8P <c(00ff0aff)>Q</c> <c(00ff0aff)>S</c> Melting Pot <e(shadow)><c(00ff0aff)>4v4</c> (WOB)"}
+{"name" "10P <c(00ff0aff)>Q</c> <c(00ff0aff)>S</c> Melting Pot <e(shadow)><c(00ff0aff)>4v4</c> (WOB)"}
 }
 {"4v4_merville"
 {"name" "8P <c(FFA500)>Q</c> <c(FFFF00)>S</c> Merville Battery <e(shadow)><c(FF0000)>3v3</c> (GSM)"}
@@ -497,8 +499,9 @@
 {"6v6_warfare_3"
 {"name" "12P <c(D3D3D3)>Q</c> <c(D3D3D3)>S</c> Warfare 3 <e(shadow)><c(00ff0aff)>6v6</c> (RMP)"}
 }
+; 2026-12-04 mapnames (owner: "change the XvX in the left half of the name to the correct amounts"): was 12P, lobby limit 14 (map.info maxPlayers 14)
 {"6v6_russian_summer_3"
-{"name" "12P <c(D3D3D3)>Q</c> <c(D3D3D3)>S</c> Russian Summer <e(shadow)><c(00ff0aff)>6v6</c> (DaS)"}
+{"name" "14P <c(D3D3D3)>Q</c> <c(D3D3D3)>S</c> Russian Summer <e(shadow)><c(00ff0aff)>6v6</c> (DaS)"}
 }
 {"6v6_lublin"
 {"name" "12P <c(D3D3D3)>Q</c> <c(D3D3D3)>S</c> Lublin <e(shadow)><c(00ff0aff)>6v6</c> (DaS)"}
@@ -506,8 +509,9 @@
 {"6v6_vistula_river"
 {"name" "12P <c(D3D3D3)>Q</c> <c(D3D3D3)>S</c> Vistula River <e(shadow)><c(00ff0aff)>6v6</c> (DaS)"}
 }
+; 2026-12-04 mapnames (owner: "change the XvX in the left half of the name to the correct amounts"): was 12P, lobby limit 16 (map.info maxPlayers 16)
 {"6v6_sainte_mere_eglise_2"
-{"name" "12P <c(D3D3D3)>Q</c> <c(D3D3D3)>S</c> Sainte-Mere-Eglise <e(shadow)><c(00ff0aff)>6v6</c> (DaS)"}
+{"name" "16P <c(D3D3D3)>Q</c> <c(D3D3D3)>S</c> Sainte-Mere-Eglise <e(shadow)><c(00ff0aff)>6v6</c> (DaS)"}
 }
 {"8v8_belarus"
 {"name" "16P <c(D3D3D3)>Q</c> <c(D3D3D3)>S</c> Belarus <e(shadow)><c(00ff0aff)>8v8</c> (Grinch)"}
