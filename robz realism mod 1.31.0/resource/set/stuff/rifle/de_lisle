@@ -10,8 +10,14 @@
 	{fireSound	"pistol/silent/welrod"}
 	{reloadSound "m1carbine"}
 
-	{Automatic}
-	{recoveryTime 0.6}
+	; 2026-12-05 owner: "store this as a note. For now just move all bolts actions to 1.4 seconds except the lee enfield.
+	;   Adjust for veteran appropriately. Adjust snipers to the similar rifles. SKS and johnson to 0.4 fire rate. Then
+	;   recalculate the rifle firepower and apply the pricing table. Show me firepower and price of an array of german squads"
+	;   (boltprice) De Lisle is a bolt action carbine: single shots. {Automatic} made it cycle while the trigger was held;
+	;   commented out here. Was: {Automatic}
+	;{Automatic}
+	; (boltprice) bolt action 1.4 s like the other bolt rifles; was 0.6
+	{recoveryTime 1.4}
 	{healthDamage 30}
 	("accuracy_rifle")
 	("speed" s(420))

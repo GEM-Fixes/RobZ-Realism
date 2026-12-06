@@ -1,4 +1,8 @@
 {from "type38rifle_bayonet"
-	{recoveryTime 1.65}	; vet: x0.75 of type38rifle_bayonet 2.20s
-	{tag "-bolt_r220" "bolt_r140"}	; bolt animation speed class: no 1.65s class in human.inc, bolt_r140 is the nearest that ends before the next shot
+	; 2026-12-05 owner: "store this as a note. For now just move all bolts actions to 1.4 seconds except the lee enfield.
+	;   Adjust for veteran appropriately. Adjust snipers to the similar rifles. SKS and johnson to 0.4 fire rate. Then
+	;   recalculate the rifle firepower and apply the pricing table. Show me firepower and price of an array of german squads"
+	;   (boltprice) vet x0.75 of type38rifle_bayonet 1.40 s = 1.05; was 1.65 (x0.75 of 2.20), bolt class was bolt_r140.
+	{recoveryTime 1.05}	; vet: x0.75 of type38rifle_bayonet 1.40s
+	{tag "-bolt_r140" "bolt_r105"}	; bolt animation speed class (recoveryTime 1.05s); the base class is dropped so the vet has one class
 }

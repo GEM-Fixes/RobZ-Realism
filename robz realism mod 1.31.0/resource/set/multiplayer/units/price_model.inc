@@ -445,7 +445,9 @@
 			}
 		}
 		{tier "medium" {label "medium(lee enfeild)"}
-			{mp 10 11 13 13 15 18 21 22 23 24}
+			; 2026-12-05 job boltprice, owner 2026-12-05: "store this as a note. For now just move all bolts actions to 1.4 seconds except the lee enfield. Adjust for veteran appropriately. Adjust snipers to the similar rifles. SKS and johnson to 0.4 fire rate. Then recalculate the rifle firepower and apply the pricing table. Show me firepower and price of an array of german squads"
+			;   Rule B (priceadvice): rifles low x factor 1.2436 = sqrt(1.627 / 1.052), rounded to 0.5, index from the damage randomizer model with the new shot times. Was {mp 10 11 13 13 15 18 21 22 23 24}
+			{mp 8.5 10 11 11 12.5 13.5 15 16 17.5 18.5}
 			{cp 0.4 0.4 0.6 0.97 1.34 1.73 2.14 2.55 2.97 3.4}
 			{items
 				"de_lisle"	; owner rule: de_lisle = rifles medium
@@ -454,7 +456,9 @@
 			}
 		}
 		{tier "high" {label "high (semi auto)"}
-			{mp 9 9 13 13 15 18 21 22 23 24}
+			; 2026-12-05 job boltprice, owner 2026-12-05: "store this as a note. For now just move all bolts actions to 1.4 seconds except the lee enfield. Adjust for veteran appropriately. Adjust snipers to the similar rifles. SKS and johnson to 0.4 fire rate. Then recalculate the rifle firepower and apply the pricing table. Show me firepower and price of an array of german squads"
+			;   Rule B (priceadvice): rifles low x factor 1.4553 = sqrt(2.228 / 1.052), rounded to 0.5, index from the damage randomizer model with the new shot times. Was {mp 9 9 13 13 15 18 21 22 23 24}
+			{mp 10 11.5 13 13 14.5 16 17.5 19 20.5 22}
 			{cp 0.4 0.4 0.68 1.09 1.54 2 2.49 2.99 3.51 4.04}
 			{items
 				"g41"	; [I] sheet rifles high "g41"
@@ -468,7 +472,9 @@
 			}
 		}
 		{tier "vet" {label "vet rifles"}
-			{mp -1 -1 -1 -1 14 16 18 20 22 24}
+			; 2026-12-05 job boltprice, owner 2026-12-05: "store this as a note. For now just move all bolts actions to 1.4 seconds except the lee enfield. Adjust for veteran appropriately. Adjust snipers to the similar rifles. SKS and johnson to 0.4 fire rate. Then recalculate the rifle firepower and apply the pricing table. Show me firepower and price of an array of german squads"
+			;   Rule B (priceadvice): rifles low x factor 1.0795 = sqrt(1.226 / 1.052), L5 - L10 only, rounded to 0.5, index from the damage randomizer model with the new shot times. Was {mp -1 -1 -1 -1 14 16 18 20 22 24}
+			{mp -1 -1 -1 -1 11 12 13 14 15 16}
 			{cp -1 -1 -1 -1 1.54 2 2.49 2.99 3.51 4.04}
 			{items
 				"em3_vet"	; [I] sheet rifles medium "lee enfield", name ends _vet -> vet rifles

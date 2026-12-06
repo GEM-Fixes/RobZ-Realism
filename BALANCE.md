@@ -1,4 +1,4 @@
-Last updated: 2026-12-04
+Last updated: 2026-12-05
 
 This file lists every change to RobZ Realism 1.31.0 that affects balance or gameplay since the import of the original mod; it is kept up to date with every change to the mod.
 
@@ -14,6 +14,8 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzB. Rifle price tables by rule B after the interim shot times; 170 card prices (2026-12-05)
+0zzzzzzzA. Interim rifle shot times: bolt rifles 1.4 s, vets 1.05 s, SKS and Johnson 0.4 s (2026-12-05)
 0zzzzzzz8. German MG ammunition, two load defects, loads with no source: GoH, MACE, estimates (2026-12-05)
 0zzzzzzz9. Light mortar prices: knee mortar and British 2 inch by formula (2026-12-05)
 0zzzzzzz7. Price model tune: snipers, flame, M3 carbine, knee mortar and AT rifle single buy sequences (2026-12-05)
@@ -177,6 +179,77 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzB. Rifle price tables by rule B after the interim shot times; 170 card prices
+
+Owner 2026-12-05: "store this as a note. For now just move all bolts actions to 1.4 seconds except the lee
+enfield. Adjust for veteran appropriately. Adjust snipers to the similar rifles. SKS and johnson to 0.4 fire rate.
+Then recalculate the rifle firepower and apply the pricing table. Show me firepower and price of an array of german
+squads"
+Not run in the game [T]. Script build/boltprice/boltprice_model.js (price_model.inc), card prices by the
+calculator (ARSENAL tools/pricecalc), comment lines by build/pricecheck/pricecheck.js --sync. Card by card:
+E:/arsenal-tmp/wave23/boltprice.records.md. Notes: notes/robz-price-model-current.md section 11.000.
+
+Rule B (priceadvice): rifles low MP stays; medium, high and vet = low x sqrt(tier firepower index / low index) at
+L4, rounded to 0.5; vet only L5 - L10. Index: priceadvice damage randomizer model, Mauser man at L4 = 1.00.
+
+| tier          | idx was | idx now | factor | MP now (L1 - L10)                      | MP was (L1 - L10)             |
+|---------------|--------:|--------:|-------:|----------------------------------------|-------------------------------|
+| rifles low    |   0.862 |   1.052 |      1 | 7 8 9 9 10 11 12 13 14 15 (kept)       | 7 8 9 9 10 11 12 13 14 15     |
+| rifles medium |   2.073 |   1.627 | 1.2436 | 8.5 10 11 11 12.5 13.5 15 16 17.5 18.5 | 10 11 13 13 15 18 21 22 23 24 |
+| rifles high   |   2.175 |   2.228 | 1.4553 | 10 11.5 13 13 14.5 16 17.5 19 20.5 22  | 9 9 13 13 15 18 21 22 23 24   |
+| rifles vet    |   1.103 |   1.226 | 1.0795 | -1 -1 -1 -1 11 12 13 14 15 16          | -1 -1 -1 -1 14 16 18 20 22 24 |
+
+| army       | cards | MP before | MP after | change  |
+|------------|------:|----------:|---------:|--------:|
+| axis_minor |     5 |       787 |      718 |  -8.8 % |
+| eng        |    34 |      5437 |     5045 |  -7.2 % |
+| ger        |    41 |      9121 |     8668 |  -5.0 % |
+| ger2       |    10 |      1626 |     1545 |  -5.0 % |
+| ger_ss     |    32 |      6122 |     5790 |  -5.4 % |
+| jap        |    13 |      3046 |     2655 | -12.8 % |
+| rus        |     3 |       848 |      767 |  -9.6 % |
+| rus_guard  |     8 |      1342 |     1219 |  -9.2 % |
+| usa        |    24 |      5120 |     4922 |  -3.9 % |
+| all        |   170 |     33449 |    31329 |  -6.3 % |
+
+- Largest moves: ger2 and rus_guard riflemans2 16 -> 13, ger2 stormtroopers2 57 -> 48, jap stormtrooper6 100 -> 85,
+  jap elites_42 311 -> 265 (drop 373 -> 318), ger gebirgsjager_41 245 -> 210 and _42 255 -> 220, jap
+  teishin_at_rifles 84 -> 72, eng riflemans_scot 175 -> 151 (40-41: 177 -> 153).
+- Dearer: ger volksgrens_sturm 112 -> 114, volksgrens_heavy 153 -> 154 (G43 men at L1 - L2: rifles high L1 9 -> 10,
+  L2 9 -> 11.5); usa mg2 57 -> 60.
+- em3_mark1 (Lee-Enfield rifle grenade launcher) is an item of rifles medium: eng rifle grenadiers got cheaper.
+- Not applied: the priceadvice elite squad rules E3 / E6. Hero cards: 4 comment lines (member sums) moved, SP
+  costs unchanged. Score lines unchanged (scorecheck OK).
+
+
+## 0zzzzzzzA. Interim rifle shot times: bolt rifles 1.4 s, vets 1.05 s, SKS and Johnson 0.4 s
+
+Owner 2026-12-05: "store this as a note. For now just move all bolts actions to 1.4 seconds except the lee
+enfield. Adjust for veteran appropriately. Adjust snipers to the similar rifles. SKS and johnson to 0.4 fire rate.
+Then recalculate the rifle firepower and apply the pricing table. Show me firepower and price of an array of german
+squads"
+Not run in the game [T]. Script build/boltprice/boltprice.js; table, reloads and history:
+notes/robz-rifle-fire-rates.md section 6. Paths under set/stuff/rifle/. Only recoveryTime (time between shots)
+changed; reload (rechargeTime) and magazines are unchanged.
+
+| items                                                         | before        | after          |
+|---------------------------------------------------------------|---------------|----------------|
+| zb_24rifle, feg_35m, feg_43m, mannlicher_m1895, carcano_m91,  | 2.2 s (from   | 1.4 s, bolt    |
+| m91_carcano, m38_carcano, m9138_carcano, mosin_fin, m1903,    | rifle.pattern)| class bolt_r140|
+| type38rifle, type38rifle_bayonet, type2rifle, type44_carbine  |               |                |
+| their _vet items (mosin_fin, m1903, type2rifle, type38rifle,  | 1.65 s        | 1.05 s,        |
+| type38rifle_bayonet)                                          |               | bolt_r105      |
+| de_lisle                                                      | 0.6 s, auto   | 1.4 s, single  |
+| sniper/mosin_s_elite                                          | 0.84 s        | 1.05 s         |
+| sks, johnson (Johnson M1941 rifle)                            | 0.6 s         | 0.4 s          |
+
+- Unchanged: mauzer, mosin, type99rifle (1.4, vets 1.05); Lee-Enfield em3 1.0 / em3_vet 0.75 and scoped em2;
+  every other sniper rifle (already 1.4, vets 1.05); svt40_s, g43_scope; rifle grenade launchers (2.2);
+  johnson_m1941_rifle (the Johnson LMG); M1 carbines, automatic weapons, AT rifles.
+- Game effect: Italian, Hungarian, Finnish, US M1903 and Japanese Type 38 / Type 2 riflemen fire like the Mauser;
+  with their 6 s reload they now sustain 23 rounds a minute against 20.7 for the Mauser (7.5 s reload). De Lisle
+  stops firing bursts. SKS and Johnson rifle fire 50 % faster inside a magazine.
 
 ## 0zzzzzzz8. German MG ammunition, two load defects, loads with no source: GoH, MACE, estimates
 

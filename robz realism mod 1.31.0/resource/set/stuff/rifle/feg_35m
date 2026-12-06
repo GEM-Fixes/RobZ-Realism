@@ -5,5 +5,10 @@
 	{fireSound "rifle/mosin_shot/"}
 	{reloadSound "mosin_reload"}
 	{tag "bolt"}	; bolt-action cycling animation
-	{tag "bolt_r220"}	; bolt animation speed class (recoveryTime 2.20s)
+	; 2026-12-05 owner: "store this as a note. For now just move all bolts actions to 1.4 seconds except the lee enfield.
+	;   Adjust for veteran appropriately. Adjust snipers to the similar rifles. SKS and johnson to 0.4 fire rate. Then
+	;   recalculate the rifle firepower and apply the pricing table. Show me firepower and price of an array of german squads"
+	;   (boltprice) recoveryTime 1.4 set on the item; was 2.2 inherited from rifle.pattern, bolt class was bolt_r220.
+	{recoveryTime 1.4}
+	{tag "bolt_r140"}	; bolt animation speed class (recoveryTime 1.40s)
 }

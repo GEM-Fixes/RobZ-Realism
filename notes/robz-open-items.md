@@ -8939,6 +8939,38 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   stack fits; Brummbaer fires its first round and resupply fills gers fg; np_sdkfz234_3 shows 50 rounds;
                   Grille 15 (two gun objects load 3 + 1); 251/1 drums 2010 refill; loadgate full-load answers match.
                   Records: E:/arsenal-tmp/wave23/vehloads2.records.md.
+            N-400 RESULT 23:41 2026-12-05 Interim rifle shot times and rifle prices (job boltprice) [T]. Owner: "store
+                  this as a note. For now just move all bolts actions to 1.4 seconds except the lee enfield. Adjust
+                  for veteran appropriately. Adjust snipers to the similar rifles. SKS and johnson to 0.4 fire rate.
+                  Then recalculate the rifle firepower and apply the pricing table. Show me firepower and price of an
+                  array of german squads" build/boltprice/boltprice.js: 23 rifle files (2.2 s bolt rifles -> 1.4,
+                  their vets 1.65 -> 1.05, de_lisle 0.6 auto -> 1.4 single, mosin_s_elite 0.84 -> 1.05, sks and
+                  johnson 0.6 -> 0.4); reloads, magazines unchanged. boltprice_model.js: rifles medium / high / vet MP
+                  by rule B (factors 1.2436 / 1.4553 / 1.0795). 170 card prices in 24 unit files (all armies -6.3 %);
+                  pricecheck --sync 192 lines; --check, scorecheck, dupcheck OK; sdllint and refcheck: no finding in
+                  the changed files. Notes: robz-rifle-fire-rates.md (new), robz-price-model-current.md 3 / 11.000,
+                  CHANGES, BALANCE 0zzzzzzzA / 0zzzzzzzB; rules file comment only.
+            N-401 OWNER 23:41 2026-12-05 boltprice question [T]: de_lisle now fires single shots at 1.4 s but has no
+                  bolt animation class (it never had one; its tag "autorifle" is kept, no script reads it). Pick: add
+                  bolt_r140 after a look in game.
+            N-402 OWNER 23:41 2026-12-05 boltprice question [T]: em3_mark1 (Lee-Enfield rifle grenade launcher) is an
+                  item of rifles medium, so the eng rifle grenadiers got cheaper with the de_lisle change. Pick: keep;
+                  price it by rifle_grenades medium with a {when_carried} row in a later price job.
+            N-403 OPEN 23:41 2026-12-05 boltprice seen, not changed [T]: 6 jap cards stay 1 - 2 MP off the calculator
+                  (riflemans_t96_42_4, riflemans_42_4, elites_ig_42, riflemans_t96_4, riflemans_4, elites_ig); off
+                  before this job, not moved by it. sks has no price tier (falls to rifles medium as undetermined).
+                  The elite squad rules E3 / E6 of priceadvice are not applied. The historical timings of
+                  robz-rifle-fire-rates.md section 5 wait for the N-404 timing test.
+            N-404 TEST 23:41 2026-12-05 boltprice game checks, shot time: time one rifleman firing at a static target
+                  for 60 s per changed group and note shots and reloads: a 2.2 s group rifle (e.g. carcano_m91, m1903,
+                  type38rifle) now 1.4 s (about 23 rounds a minute with reloads), a vet of that group 1.05 s, de_lisle
+                  single shots at 1.4 s with no burst, mosin_s_elite 1.05 s, sks and johnson 0.4 s inside a magazine;
+                  compare with a Mauser man (1.4 s, 7.5 s reload). Watch that the bolt animation ends before the next
+                  shot.
+            N-405 TEST 23:41 2026-12-05 boltprice game checks, prices: buy panel shows ger gebirgsjager_42 220, ger2
+                  riflemans 192, ger_ss lssah_pzgrens_44 395, eng riflemans_scot 151, jap elites_42 265, ger
+                  volksgrens_sturm 114; game.log clean after loading the rosters. Records:
+                  E:/arsenal-tmp/wave23/boltprice.records.md.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

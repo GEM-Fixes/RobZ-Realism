@@ -1,6 +1,7 @@
 # RobZ Realism: the current price model (buy card prices)
 
-State on 2026-12-05 after job pricetune2 (open items N-390 to N-395, BALANCE topic 0zzzzzzz9), on top of job pricetune
+State on 2026-12-05 after job boltprice (rifle MP tables by rule B, open items N-400 to N-405, BALANCE topics
+0zzzzzzzA and 0zzzzzzzB), on top of job pricetune2 (open items N-390 to N-395, BALANCE topic 0zzzzzzz9), job pricetune
 (N-370 to N-374, BALANCE 0zzzzzzz7), job noanchor
 (N-227, BALANCE 0zzzzza), which follows job pricemodel (N-220, BALANCE 0zzzzx).
 Owner, 2026-12-05: "Do the price model changes. Also give me a table of the current updated model."
@@ -73,9 +74,9 @@ of job pricemodel (one rifle squad per army and year held at its old hand price)
 | smg medium                  | 7   | 9   | 12  | 12  | 14   | 16   | 18   | 20   | 22   | 24   |
 | smg high                    | 7   | 10  | 13  | 13  | 15   | 17   | 19   | 21   | 23   | 25   |
 | rifles low                  | 7   | 8   | 9   | 9   | 10   | 11   | 12   | 13   | 14   | 15   |
-| rifles medium (Lee Enfield) | 10  | 11  | 13  | 13  | 15   | 18   | 21   | 22   | 23   | 24   |
-| rifles high (semi auto)     | 9   | 9   | 13  | 13  | 15   | 18   | 21   | 22   | 23   | 24   |
-| rifles vet                  | -1  | -1  | -1  | -1  | 14   | 16   | 18   | 20   | 22   | 24   |
+| rifles medium (Lee Enfield) | 8.5 | 10  | 11  | 11  | 12.5 | 13.5 | 15   | 16   | 17.5 | 18.5 |
+| rifles high (semi auto)     | 10  | 11.5| 13  | 13  | 14.5 | 16   | 17.5 | 19   | 20.5 | 22   |
+| rifles vet                  | -1  | -1  | -1  | -1  | 11   | 12   | 13   | 14   | 15   | 16   |
 | pistol flat                 | 0   | 0   | 0   | 0   | 0    | 0    | 0    | 0    | 0    | 0    |
 
 Changed 2026-12-05 (job pricetune), owner: "Sniper should go 30, 30, the follow mg medium. Carbines epcial can just
@@ -92,6 +93,10 @@ medium; mortar_mkvii (British 2 inch) in tier smoke_only, and in tier medium thr
 "mortar50 eng fg"} when the man carries HE rounds (the 2 inch crew of light_mortar_eng does; the two para mortar men
 carry smoke only). rifle_grenades now holds k98_gewehrgranat and garand_grenade (medium, high by {when_carried});
 its low (jap) tier is empty: the Japanese cup launcher type99rifle_at is an item of rifles low.
+
+Changed 2026-12-05 (job boltprice, section 11.000): rifles medium, high and vet MP by rule B after the interim shot
+times (rifles low x sqrt(tier index / rifles low index), rounded to 0.5). Was: medium 10 11 13 13 15 18 21 22 23 24,
+high 9 9 13 13 15 18 21 22 23 24, vet -1 x4 14 16 18 20 22 24. CP tables unchanged.
 
 Add-on weapon (priced on top of the main weapon), now per panzerfaust carried (plan step 5):
 
@@ -333,6 +338,33 @@ rule sniper_flame_at_rifle 1.5: buy 1 base 66.375. Buys 1 - 5 at 100 87.5 75 62.
 40 35 31). Buy 6 and on: 33.
 
 ## 11. What changed on 2026-12-05
+
+### 11.000 What changed 2026-12-05 (job boltprice)
+
+Owner, 2026-12-05: "store this as a note. For now just move all bolts actions to 1.4 seconds except the lee enfield.
+Adjust for veteran appropriately. Adjust snipers to the similar rifles. SKS and johnson to 0.4 fire rate. Then
+recalculate the rifle firepower and apply the pricing table. Show me firepower and price of an array of german squads"
+
+Shot times (robz-rifle-fire-rates.md section 6): the 2.2 s bolt rifles go to 1.4 s, their vets 1.65 -> 1.05 s,
+de_lisle 0.6 s automatic -> 1.4 s single shots, mosin_s_elite 0.84 -> 1.05 s, sks and johnson 0.6 -> 0.4 s.
+Firepower: priceadvice damage randomizer model (hit model perf.js + human.inc damage randomizer, kill rate per
+minute at 15 / 35 / 70 m, index = mean over the three bands against a Mauser man at L4 = 1.00). Tier index at L4:
+
+| tier          | before | after | factor sqrt(tier / low) | MP table after (L1 - L10)               |
+|---------------|-------:|------:|------------------------:|-----------------------------------------|
+| rifles low    | 0.862  | 1.052 | 1                       | 7 8 9 9 10 11 12 13 14 15 (unchanged)   |
+| rifles medium | 2.073  | 1.627 | 1.2436                  | 8.5 10 11 11 12.5 13.5 15 16 17.5 18.5  |
+| rifles high   | 2.175  | 2.228 | 1.4553                  | 10 11.5 13 13 14.5 16 17.5 19 20.5 22   |
+| rifles vet    | 1.103  | 1.226 | 1.0795                  | -1 -1 -1 -1 11 12 13 14 15 16           |
+
+Rifles medium dropped because de_lisle lost its automatic fire; em3 (Lee-Enfield) and em3_mark1 (the rifle grenade
+Lee-Enfield, also an item of rifles medium) did not change, so the eng rifle grenadiers got cheaper too.
+Cards: 170 formula cards set in 24 unit files (167 down, 3 up), all armies 33449 -> 31329 MP (-6.3 %): axis_minor
+-8.8 %, eng -7.2 %, ger -5.0 %, ger2 -5.0 %, ger_ss -5.4 %, jap -12.8 %, rus -9.6 %, rus_guard -9.2 %, usa -3.9 %.
+Each changed card line carries `; 2026-12-05 was cost(N) (boltprice, owner: "...")`; pricecheck --sync rewrote
+192 comment lines (186 of these cards, 4 hero member sums, 2 notes from earlier jobs). The elite squad rules E3 / E6
+of priceadvice are not applied. Card by card: E:\arsenal-tmp\wave23\boltprice.records.md and BALANCE.md topics
+0zzzzzzzA (timings) and 0zzzzzzzB (rifle price tables). Nothing run in game: every timing and price here is [T].
 
 ### 11.00 What changed 2026-12-05 (job pricetune2)
 

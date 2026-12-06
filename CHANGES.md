@@ -11,6 +11,24 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Interim rifle shot times and rifle price tables (2026-12-05, not run)
+
+Owner 2026-12-05: "store this as a note. For now just move all bolts actions to 1.4 seconds except the lee enfield.
+Adjust for veteran appropriately. Adjust snipers to the similar rifles. SKS and johnson to 0.4 fire rate. Then
+recalculate the rifle firepower and apply the pricing table. Show me firepower and price of an array of german squads"
+Records: E:/arsenal-tmp/wave23/boltprice.records.md. Scripts build/boltprice/boltprice.js (23 rifle files) and
+boltprice_model.js (price_model.inc). Notes: notes/robz-rifle-fire-rates.md (new), robz-price-model-current.md
+section 11.000. Every figure [T].
+- Bolt rifles at 2.2 s go to 1.4 s like the Mauser and Mosin: ZB vz.24, FEG 35M / 43M, Steyr M95, the Carcanos,
+  Finnish M39, M1903, Type 38 (and bayonet), Type 2, Type 44 carbine. Their vets 1.65 -> 1.05 s. Lee-Enfield (No.4
+  1.0 s, vet 0.75) unchanged. Reloads and magazines unchanged.
+- De Lisle: single shots (automatic fire removed), 0.6 -> 1.4 s. Mosin elite sniper 0.84 -> 1.05 s (x0.75 of the
+  plain sniper rifle); every other sniper rifle was already at its plain rifle time. SKS and Johnson rifle 0.6 ->
+  0.4 s (the Johnson LMG is unchanged).
+- Rifle prices by rule B after the new firepower: rifles medium MP 10 .. 24 -> 8.5 .. 18.5, high 9 .. 24 -> 10 ..
+  22, vet (L5-L10) 14 .. 24 -> 11 .. 16. 170 cards in 24 unit files (167 cheaper, 3 dearer), all armies -6.3 %.
+  Calculator rules file: comment only.
+
 ## German MG ammunition, the two load defects, loads with no source (2026-12-05, not run)
 
 Owner 2026-12-05: "For weapon loads adjust german mg ammo, fix the defects. Look at GoH and mace for the other

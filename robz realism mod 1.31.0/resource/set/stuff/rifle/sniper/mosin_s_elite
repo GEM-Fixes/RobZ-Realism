@@ -6,7 +6,11 @@
 		{accuracy 2.5}
 		{throw_off}
 	}
-	{recoveryTime 0.84}
+	; 2026-12-05 owner: "store this as a note. For now just move all bolts actions to 1.4 seconds except the lee enfield.
+	;   Adjust for veteran appropriately. Adjust snipers to the similar rifles. SKS and johnson to 0.4 fire rate. Then
+	;   recalculate the rifle firepower and apply the pricing table. Show me firepower and price of an array of german squads"
+	;   (boltprice) elite = vet: x0.75 of mosin_s 1.40 s = 1.05; was 0.84 (x0.6), bolt class was bolt_r084.
+	{recoveryTime 1.05}
 	{range 150 150}
-	{tag "-bolt_r140" "bolt_r084"}	; bolt animation speed class (recoveryTime 0.84s); the base class is dropped so the vet has one class
+	{tag "-bolt_r140" "bolt_r105"}	; bolt animation speed class (recoveryTime 1.05s); the base class is dropped so the vet has one class
 }

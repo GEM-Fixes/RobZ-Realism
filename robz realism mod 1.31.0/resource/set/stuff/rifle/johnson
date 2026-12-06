@@ -9,7 +9,11 @@
 	{Automatic}
 	{rechargeTime 7}
 	{healthDamage 30}
-	{recoveryTime 0.60}
+	; 2026-12-05 owner: "store this as a note. For now just move all bolts actions to 1.4 seconds except the lee enfield.
+	;   Adjust for veteran appropriately. Adjust snipers to the similar rifles. SKS and johnson to 0.4 fire rate. Then
+	;   recalculate the rifle firepower and apply the pricing table. Show me firepower and price of an array of german squads"
+	;   (boltprice) shot time 0.4 s; was 0.60 (rechargeTime and magazine unchanged).
+	{recoveryTime 0.4}
 	("accuracy_rifle")
 	("speed" s(866))
 }
