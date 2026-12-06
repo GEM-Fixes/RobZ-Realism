@@ -636,3 +636,52 @@ entity, script); run time and void batches. Screenshots (mow_game_shot) only if 
    if the mirror will not start.
 3. Sample size: N = 3 for exact cells and N = 10 for chance cells, with a rerun at N = 30 on a borderline cell (about
    4 h), or N = 20 everywhere (about 7 h)? Recommended: the first (borderline reruns catch the noise).
+
+## 8. State 2026-12-06
+
+What changed against the plan above, after the pilot and two smoke runs of the test exe on instance 2.
+
+### 8.1 Test exe commands (as64_ed.exe test build, specs: hitreport-format.md rev 4, rzt-commands.md)
+- Shots are now fired by pipe commands, not by mission orders. Per shot the runner sends
+  rzt_view (the local side becomes the target's player, so the damage popups draw), rzt_status, rzt_fire
+  (the weapon's own fire path) or rzt_shoot (a round made at a point), then waits for FIRE fired, HIT, the
+  delayed STATUS and takes a picture (rzt_shot) at the end of the hold.
+- Missions only place, crew, hold and load the units; "RZT <case> ready" tells the runner to start.
+- The old mission-order path stays as a switch: pbtest build --drive mission.
+- hitreport.log (rev 4) gives per round: HIT, every script event, action (with its source text), condition,
+  delay, popup text, tags, part change, and STATUS with health, parts, crew, fires, burning, timers,
+  inventory, disabled volumes and gun angles.
+
+### 8.2 Why the editor AI did not fire
+- The editor loads -game <mission> without starting it: the vehicle and soldier AI only engage while the game
+  is running (eVehicleBrain, eHumanBrain gated on IsGameRunning). rzt_start starts it; rzt_fire does not need it.
+- Second cause: a weapon fires only with its gunner seat taken. Empty vehicles never fire.
+
+### 8.3 Crewed units
+- Shooters and targets are crewed by the nation's crew breed read from the unit's buy card
+  (breed1/breed2, crew1/crew2), not one breed for all. Seated by board orders at mission start [V smoke 4:
+  aboard=4, all seats alive]. rzt_crew is the runner's fallback when FIRE says the gunner seat is empty.
+
+### 8.4 Effect cases first
+- Batch 1 = the controls plus the 1.31 script effect cases (spall, engine fire, ammunition fire, tyre,
+  burst inside, fire bottle inside, bleeding, auto smoke ...), each with the popup text it must (or must not)
+  show, the handlers and tags. Plain pen and blast cases move to later batches.
+- Not expressed yet: E11 (evacuated vehicle fire), E31 (infantry auto smoke button), E35 (Karl / Thor),
+  E28 shredded tyre (needs driving). S32 drive-over cases are not built.
+- E29 (bleeding on a man) is now built: a man as the lane target, shot by rzt_shoot.
+
+### 8.5 Distances and aim
+- Map scale: 20 map units = 1 m (engine g_unitsPerMeter 20) [V]. The control case had used 15 m (300 map
+  units of the old control pair taken as the distance); now 100 m. Other cases keep their own distances.
+- Case aim words (body, turret, mantlet ...) are mapped per model to its real volume names (body1, gun ...),
+  because rzt_fire refused "vol=body" on the T-34 [V smoke 4].
+
+### 8.6 Speed
+- Game speed is set per run (--ratio, rzt_speed); report delays are game time and scale with it. Pictures
+  are best at speed 1.
+
+### 8.7 Proven and not proven
+- Proven [V]: the test exe loads RobZ 1.31 data cleanly; pipe commands work; crews take their seats;
+  STATUS and SCRIPT lines are written; rzt_shot pictures show the interface from the target's side.
+- Not proven [T]: no round has yet been fired by rzt_fire (first try: wrong volume name; second: aim
+  timeout at 15 m); the rzt_shot crash in the screen encoder (engine job fixing); no effect case graded yet.

@@ -1,6 +1,6 @@
 {
  "meta": {
-  "made": "2026-12-06T06:53:16.849Z",
+  "made": "2026-12-06T09:04:05.278Z",
   "mod": "E:\\RobZ Realism\\robz realism mod 1.31.0",
   "game": "F:\\SteamLibrary\\steamapps\\common\\Men of War Assault Squad 2",
   "spawners": 168,
@@ -12,17 +12,18 @@
   {
    "sys": "S01",
    "control": true,
-   "title": "control: Tiger II on T-34 at 300 units (edrun control pair)",
+   "title": "control: Tiger II on T-34 at 100 m",
    "kind": "pen",
    "grade": "pen",
    "N": 3,
    "shooter": {
     "def": "pz6bh",
     "crew": [
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
     ],
     "weapon": "88mm_kwk43",
     "ammo": "bullet88 apcbc",
@@ -33,13 +34,19 @@
     "def": "t34_0",
     "aim": "body",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/rus/tankman_41",
+     "mp/rus/tankman_41",
+     "mp/rus/tankman_41",
+     "mp/rus/tankman2_41"
+    ],
     "count": 3,
-    "watch": []
+    "watch": [],
+    "vol": "body1"
    },
-   "distM": 15,
+   "distM": 100,
    "expect": {
-    "pen": 236,
+    "pen": 219,
     "vol": "body1",
     "side": "right",
     "nominal": 94.7,
@@ -400,9 +407,8 @@
    "shooter": {
     "def": "pak38",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "50mm_pak38",
     "ammo": "bullet50 apc",
@@ -411,9 +417,15 @@
    },
    "target": {
     "def": "t34_2",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -799,9 +811,8 @@
    "shooter": {
     "def": "pak38",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "50mm_pak38",
     "ammo": "bullet50 apc",
@@ -810,9 +821,15 @@
    },
    "target": {
     "def": "t34_2",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -1198,9 +1215,8 @@
    "shooter": {
     "def": "pak38",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "50mm_pak38",
     "ammo": "bullet50 apc",
@@ -1209,9 +1225,15 @@
    },
    "target": {
     "def": "t34_2",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -1597,9 +1619,8 @@
    "shooter": {
     "def": "pak38",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "50mm_pak38",
     "ammo": "bullet50 apcr",
@@ -1608,9 +1629,15 @@
    },
    "target": {
     "def": "t34_2",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -1999,9 +2026,8 @@
    "shooter": {
     "def": "pak38",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "50mm_pak38",
     "ammo": "bullet50 apcr",
@@ -2010,9 +2036,15 @@
    },
    "target": {
     "def": "t34_2",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -2398,9 +2430,8 @@
    "shooter": {
     "def": "pak38",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "50mm_pak38",
     "ammo": "bullet50 apcr",
@@ -2409,9 +2440,15 @@
    },
    "target": {
     "def": "t34_2",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -2795,10 +2832,11 @@
    "shooter": {
     "def": "pz4h",
     "crew": [
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
     ],
     "weapon": "75mm_kwk40(l48)",
     "ammo": "bullet75 apcbc",
@@ -2807,9 +2845,15 @@
    },
    "target": {
     "def": "t34_2",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -3208,10 +3252,11 @@
    "shooter": {
     "def": "pz4h",
     "crew": [
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
     ],
     "weapon": "75mm_kwk40(l48)",
     "ammo": "bullet75 apcbc",
@@ -3220,9 +3265,15 @@
    },
    "target": {
     "def": "t34_2",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -3619,10 +3670,11 @@
    "shooter": {
     "def": "pz4h",
     "crew": [
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
     ],
     "weapon": "75mm_kwk40(l48)",
     "ammo": "bullet75 apcbc",
@@ -3631,9 +3683,15 @@
    },
    "target": {
     "def": "t34_2",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -4027,10 +4085,11 @@
    "shooter": {
     "def": "pz4h",
     "crew": [
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
     ],
     "weapon": "75mm_kwk40(l48)",
     "ammo": "bullet75 apcr",
@@ -4039,9 +4098,15 @@
    },
    "target": {
     "def": "t34_2",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -4438,10 +4503,11 @@
    "shooter": {
     "def": "pz4h",
     "crew": [
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
     ],
     "weapon": "75mm_kwk40(l48)",
     "ammo": "bullet75 apcr",
@@ -4450,9 +4516,15 @@
    },
    "target": {
     "def": "t34_2",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -4849,10 +4921,11 @@
    "shooter": {
     "def": "pz4h",
     "crew": [
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
     ],
     "weapon": "75mm_kwk40(l48)",
     "ammo": "bullet75 apcr",
@@ -4861,9 +4934,15 @@
    },
    "target": {
     "def": "t34_2",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -5269,9 +5348,16 @@
    },
    "target": {
     "def": "pz5g",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -5694,9 +5780,16 @@
    },
    "target": {
     "def": "pz5g",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -6119,9 +6212,16 @@
    },
    "target": {
     "def": "pz5g",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -6542,9 +6642,16 @@
    },
    "target": {
     "def": "pz5g",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -6965,9 +7072,16 @@
    },
    "target": {
     "def": "pz5g",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -7388,9 +7502,16 @@
    },
    "target": {
     "def": "pz5g",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -7799,10 +7920,10 @@
    "shooter": {
     "def": "is1_guard",
     "crew": [
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/rus_guard/tankman",
+     "mp/rus_guard/tankman",
+     "mp/rus_guard/tankman",
+     "mp/rus_guard/tankman2"
     ],
     "weapon": "85mm_d5t_vet",
     "ammo": "bullet85 aphebc",
@@ -7811,9 +7932,16 @@
    },
    "target": {
     "def": "pz5g",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -8228,10 +8356,10 @@
    "shooter": {
     "def": "is1_guard",
     "crew": [
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/rus_guard/tankman",
+     "mp/rus_guard/tankman",
+     "mp/rus_guard/tankman",
+     "mp/rus_guard/tankman2"
     ],
     "weapon": "85mm_d5t_vet",
     "ammo": "bullet85 aphebc",
@@ -8240,9 +8368,16 @@
    },
    "target": {
     "def": "pz5g",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -8657,10 +8792,10 @@
    "shooter": {
     "def": "is1_guard",
     "crew": [
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/rus_guard/tankman",
+     "mp/rus_guard/tankman",
+     "mp/rus_guard/tankman",
+     "mp/rus_guard/tankman2"
     ],
     "weapon": "85mm_d5t_vet",
     "ammo": "bullet85 aphebc",
@@ -8669,9 +8804,16 @@
    },
    "target": {
     "def": "pz5g",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -9083,10 +9225,10 @@
    "shooter": {
     "def": "is1_guard",
     "crew": [
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/rus_guard/tankman",
+     "mp/rus_guard/tankman",
+     "mp/rus_guard/tankman",
+     "mp/rus_guard/tankman2"
     ],
     "weapon": "85mm_d5t_vet",
     "ammo": "bullet85 apcr",
@@ -9095,9 +9237,16 @@
    },
    "target": {
     "def": "pz5g",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -9510,10 +9659,10 @@
    "shooter": {
     "def": "is1_guard",
     "crew": [
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/rus_guard/tankman",
+     "mp/rus_guard/tankman",
+     "mp/rus_guard/tankman",
+     "mp/rus_guard/tankman2"
     ],
     "weapon": "85mm_d5t_vet",
     "ammo": "bullet85 apcr",
@@ -9522,9 +9671,16 @@
    },
    "target": {
     "def": "pz5g",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -9937,10 +10093,10 @@
    "shooter": {
     "def": "is1_guard",
     "crew": [
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/rus_guard/tankman",
+     "mp/rus_guard/tankman",
+     "mp/rus_guard/tankman",
+     "mp/rus_guard/tankman2"
     ],
     "weapon": "85mm_d5t_vet",
     "ammo": "bullet85 apcr",
@@ -9949,9 +10105,16 @@
    },
    "target": {
     "def": "pz5g",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -10361,10 +10524,11 @@
    "shooter": {
     "def": "pz4h",
     "crew": [
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
     ],
     "weapon": "75mm_kwk40(l48)",
     "ammo": "bullet75 apcbc",
@@ -10374,8 +10538,15 @@
    "target": {
     "def": "m4sherman",
     "aim": "body",
+    "vol": "body",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -10712,10 +10883,11 @@
    "shooter": {
     "def": "pz4h",
     "crew": [
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
     ],
     "weapon": "75mm_kwk40(l48)",
     "ammo": "bullet75 apcbc",
@@ -10725,8 +10897,15 @@
    "target": {
     "def": "m4sherman",
     "aim": "body",
+    "vol": "body",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -11063,10 +11242,11 @@
    "shooter": {
     "def": "pz4h",
     "crew": [
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
     ],
     "weapon": "75mm_kwk40(l48)",
     "ammo": "bullet75 apcbc",
@@ -11076,8 +11256,15 @@
    "target": {
     "def": "m4sherman",
     "aim": "body",
+    "vol": "body",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -11413,10 +11600,11 @@
    "shooter": {
     "def": "pz4h",
     "crew": [
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
     ],
     "weapon": "75mm_kwk40(l48)",
     "ammo": "bullet75 apcbc",
@@ -11426,8 +11614,14 @@
    "target": {
     "def": "m4a1",
     "aim": "body",
+    "vol": "body",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -11764,10 +11958,11 @@
    "shooter": {
     "def": "pz4h",
     "crew": [
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
     ],
     "weapon": "75mm_kwk40(l48)",
     "ammo": "bullet75 apcbc",
@@ -11777,8 +11972,14 @@
    "target": {
     "def": "m4a1",
     "aim": "body",
+    "vol": "body",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -12115,10 +12316,11 @@
    "shooter": {
     "def": "pz4h",
     "crew": [
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
     ],
     "weapon": "75mm_kwk40(l48)",
     "ammo": "bullet75 apcbc",
@@ -12128,8 +12330,14 @@
    "target": {
     "def": "m4a1",
     "aim": "body",
+    "vol": "body",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -12469,7 +12677,7 @@
      "mp/rus/tankman",
      "mp/rus/tankman",
      "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/rus/tankman2"
     ],
     "weapon": "76mm_f34",
     "ammo": "bullet76 br350b",
@@ -12478,9 +12686,16 @@
    },
    "target": {
     "def": "pz4h",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -12895,7 +13110,7 @@
      "mp/rus/tankman",
      "mp/rus/tankman",
      "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/rus/tankman2"
     ],
     "weapon": "76mm_f34",
     "ammo": "bullet76 br350b",
@@ -12904,9 +13119,16 @@
    },
    "target": {
     "def": "pz4h",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -13321,7 +13543,7 @@
      "mp/rus/tankman",
      "mp/rus/tankman",
      "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/rus/tankman2"
     ],
     "weapon": "76mm_f34",
     "ammo": "bullet76 br350b",
@@ -13330,9 +13552,16 @@
    },
    "target": {
     "def": "pz4h",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -13744,10 +13973,11 @@
    "shooter": {
     "def": "m4sherman",
     "crew": [
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman2"
     ],
     "weapon": "75mm_m3",
     "ammo": "bullet75 apcbc",
@@ -13756,9 +13986,16 @@
    },
    "target": {
     "def": "pz4h",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -14170,10 +14407,11 @@
    "shooter": {
     "def": "m4sherman",
     "crew": [
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman2"
     ],
     "weapon": "75mm_m3",
     "ammo": "bullet75 apcbc",
@@ -14182,9 +14420,16 @@
    },
    "target": {
     "def": "pz4h",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -14596,10 +14841,11 @@
    "shooter": {
     "def": "m4sherman",
     "crew": [
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman2"
     ],
     "weapon": "75mm_m3",
     "ammo": "bullet75 apcbc",
@@ -14608,9 +14854,16 @@
    },
    "target": {
     "def": "pz4h",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -15025,7 +15278,7 @@
      "mp/rus/tankman",
      "mp/rus/tankman",
      "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/rus/tankman2"
     ],
     "weapon": "85mm_zis53",
     "ammo": "bullet85 aphebc",
@@ -15034,9 +15287,16 @@
    },
    "target": {
     "def": "pz6e",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -15458,7 +15718,7 @@
      "mp/rus/tankman",
      "mp/rus/tankman",
      "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/rus/tankman2"
     ],
     "weapon": "85mm_zis53",
     "ammo": "bullet85 aphebc",
@@ -15467,9 +15727,16 @@
    },
    "target": {
     "def": "pz6e",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -15888,7 +16155,7 @@
      "mp/rus/tankman",
      "mp/rus/tankman",
      "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/rus/tankman2"
     ],
     "weapon": "85mm_zis53",
     "ammo": "bullet85 aphebc",
@@ -15897,9 +16164,16 @@
    },
    "target": {
     "def": "pz6e",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -16325,9 +16599,16 @@
    },
    "target": {
     "def": "pz6e",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -16759,9 +17040,16 @@
    },
    "target": {
     "def": "pz6e",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -17193,9 +17481,16 @@
    },
    "target": {
     "def": "pz6e",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -17613,10 +17908,11 @@
    "shooter": {
     "def": "pz4h",
     "crew": [
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
     ],
     "weapon": "75mm_kwk40(l48)",
     "ammo": "bullet75 apcbc",
@@ -17626,8 +17922,14 @@
    "target": {
     "def": "t34_2",
     "aim": "turret",
+    "vol": "turret",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -18024,10 +18326,11 @@
    "shooter": {
     "def": "pz4h",
     "crew": [
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
     ],
     "weapon": "75mm_kwk40(l48)",
     "ammo": "bullet75 apcbc",
@@ -18037,8 +18340,14 @@
    "target": {
     "def": "t34_2",
     "aim": "turret",
+    "vol": "turret",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -18434,10 +18743,11 @@
    "shooter": {
     "def": "pz4h",
     "crew": [
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
     ],
     "weapon": "75mm_kwk40(l48)",
     "ammo": "bullet75 apcbc",
@@ -18447,8 +18757,14 @@
    "target": {
     "def": "t34_2",
     "aim": "turret",
+    "vol": "turret",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -18855,9 +19171,16 @@
    },
    "target": {
     "def": "m4sherman",
-    "aim": "turret1",
+    "aim": "turret",
+    "vol": "turret1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -19203,9 +19526,16 @@
    },
    "target": {
     "def": "m4sherman",
-    "aim": "turret1",
+    "aim": "turret",
+    "vol": "turret1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -19551,9 +19881,16 @@
    },
    "target": {
     "def": "m4sherman",
-    "aim": "turret1",
+    "aim": "turret",
+    "vol": "turret1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -19888,9 +20225,8 @@
    "shooter": {
     "def": "pak38",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "50mm_pak38",
     "ammo": "bullet50 apc",
@@ -19899,9 +20235,16 @@
    },
    "target": {
     "def": "kv1",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -20221,9 +20564,8 @@
    "shooter": {
     "def": "pak38",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "50mm_pak38",
     "ammo": "bullet50 apc",
@@ -20232,9 +20574,16 @@
    },
    "target": {
     "def": "kv1",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -20554,9 +20903,8 @@
    "shooter": {
     "def": "pak38",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "50mm_pak38",
     "ammo": "bullet50 apc",
@@ -20565,9 +20913,16 @@
    },
    "target": {
     "def": "kv1",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -20890,7 +21245,7 @@
      "mp/rus/tankman",
      "mp/rus/tankman",
      "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/rus/tankman2"
     ],
     "weapon": "76mm_f34",
     "ammo": "bullet76 br350b",
@@ -20899,9 +21254,16 @@
    },
    "target": {
     "def": "pz5g",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 90,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -21307,7 +21669,7 @@
      "mp/rus/tankman",
      "mp/rus/tankman",
      "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/rus/tankman2"
     ],
     "weapon": "76mm_f34",
     "ammo": "bullet76 br350b",
@@ -21316,9 +21678,16 @@
    },
    "target": {
     "def": "pz5g",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 90,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -21724,7 +22093,7 @@
      "mp/rus/tankman",
      "mp/rus/tankman",
      "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/rus/tankman2"
     ],
     "weapon": "76mm_f34",
     "ammo": "bullet76 br350b",
@@ -21733,9 +22102,16 @@
    },
    "target": {
     "def": "pz5g",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 90,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -22137,9 +22513,8 @@
    "shooter": {
     "def": "zis2",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/rus/vehicle_supporter_41",
+     "mp/rus/vehicle_supporter_41"
     ],
     "weapon": "57mm_zis2",
     "ammo": "bullet57 aphebc",
@@ -22148,9 +22523,16 @@
    },
    "target": {
     "def": "pz4h",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 45,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -22565,9 +22947,8 @@
    "shooter": {
     "def": "zis2",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/rus/vehicle_supporter_41",
+     "mp/rus/vehicle_supporter_41"
     ],
     "weapon": "57mm_zis2",
     "ammo": "bullet57 aphebc",
@@ -22576,9 +22957,16 @@
    },
    "target": {
     "def": "pz4h",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 45,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -22993,9 +23381,8 @@
    "shooter": {
     "def": "zis2",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/rus/vehicle_supporter_41",
+     "mp/rus/vehicle_supporter_41"
     ],
     "weapon": "57mm_zis2",
     "ammo": "bullet57 aphebc",
@@ -23004,9 +23391,16 @@
    },
    "target": {
     "def": "pz4h",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 45,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -23421,10 +23815,11 @@
    "shooter": {
     "def": "m26_pershing",
     "crew": [
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman2"
     ],
     "weapon": "90mm_m3",
     "ammo": "bullet90 apcbc",
@@ -23433,9 +23828,16 @@
    },
    "target": {
     "def": "pz6e",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -23858,10 +24260,11 @@
    "shooter": {
     "def": "m26_pershing",
     "crew": [
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman2"
     ],
     "weapon": "90mm_m3",
     "ammo": "bullet90 apcbc",
@@ -23870,9 +24273,16 @@
    },
    "target": {
     "def": "pz6e",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -24295,10 +24705,11 @@
    "shooter": {
     "def": "m26_pershing",
     "crew": [
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman2"
     ],
     "weapon": "90mm_m3",
     "ammo": "bullet90 apcbc",
@@ -24307,9 +24718,16 @@
    },
    "target": {
     "def": "pz6e",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -24742,9 +25160,16 @@
    },
    "target": {
     "def": "pz5g",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -25166,9 +25591,16 @@
    },
    "target": {
     "def": "pz5g",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 30,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -25590,9 +26022,16 @@
    },
    "target": {
     "def": "pz5g",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 45,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -26014,9 +26453,16 @@
    },
    "target": {
     "def": "pz5g",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 55,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -26438,9 +26884,16 @@
    },
    "target": {
     "def": "pz5g",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 60,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -26854,7 +27307,8 @@
      "mp/rus/tankman",
      "mp/rus/tankman",
      "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/rus/tankman",
+     "mp/rus/tankman2"
     ],
     "weapon": "122mm_d25",
     "ammo": "bullet122 aphe",
@@ -26863,9 +27317,15 @@
    },
    "target": {
     "def": "t34_2",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -27264,9 +27724,8 @@
    "shooter": {
     "def": "pak38",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "50mm_pak38",
     "ammo": "bullet50 apc",
@@ -27275,9 +27734,15 @@
    },
    "target": {
     "def": "t34_2",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -27690,9 +28155,16 @@
    },
    "target": {
     "def": "pz5g",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -28116,10 +28588,10 @@
    "shooter": {
     "def": "is1_guard",
     "crew": [
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/rus_guard/tankman",
+     "mp/rus_guard/tankman",
+     "mp/rus_guard/tankman",
+     "mp/rus_guard/tankman2"
     ],
     "weapon": "85mm_d5t_vet",
     "ammo": "bullet85 apcr",
@@ -28128,9 +28600,16 @@
    },
    "target": {
     "def": "pz5g",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -28553,9 +29032,8 @@
    "shooter": {
     "def": "pak38",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "50mm_pak38",
     "ammo": "bullet50 apc",
@@ -28564,9 +29042,16 @@
    },
    "target": {
     "def": "kv1",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -29033,10 +29518,11 @@
    "shooter": {
     "def": "m4sherman",
     "crew": [
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman2"
     ],
     "weapon": "75mm_m3",
     "ammo": "bullet75 ap",
@@ -29045,9 +29531,16 @@
    },
    "target": {
     "def": "pz4h",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 10,
     "watch": []
    },
@@ -29463,10 +29956,11 @@
    "shooter": {
     "def": "m4sherman",
     "crew": [
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman2"
     ],
     "weapon": "75mm_m3",
     "ammo": "bullet75 ap",
@@ -29476,8 +29970,15 @@
    "target": {
     "def": "pz4h",
     "aim": "trackleft",
+    "vol": "trackleft",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 10,
     "watch": []
    },
@@ -29891,10 +30392,11 @@
    "shooter": {
     "def": "m4sherman",
     "crew": [
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman2"
     ],
     "weapon": "75mm_m3",
     "ammo": "bullet75 ap",
@@ -29903,9 +30405,15 @@
    },
    "target": {
     "def": "pz4g",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 10,
     "watch": []
    },
@@ -30255,10 +30763,11 @@
    "shooter": {
     "def": "m4sherman",
     "crew": [
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman2"
     ],
     "weapon": "75mm_m3",
     "ammo": "bullet75 ap",
@@ -30268,8 +30777,14 @@
    "target": {
     "def": "pz4g",
     "aim": "trackleft",
+    "vol": "trackleft",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 10,
     "watch": []
    },
@@ -30617,10 +31132,11 @@
    "shooter": {
     "def": "pz4h",
     "crew": [
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
     ],
     "weapon": "75mm_kwk40(l48)",
     "ammo": "bullet75 heatc",
@@ -30629,9 +31145,15 @@
    },
    "target": {
     "def": "t34_2",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 90,
-    "crew": [],
+    "crew": [
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -31023,10 +31545,11 @@
    "shooter": {
     "def": "pz4h",
     "crew": [
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
     ],
     "weapon": "75mm_kwk40(l48)",
     "ammo": "bullet75 heatc",
@@ -31035,9 +31558,16 @@
    },
    "target": {
     "def": "pz5g",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -31438,10 +31968,11 @@
    "shooter": {
     "def": "pz4h",
     "crew": [
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
     ],
     "weapon": "75mm_kwk40(l48)",
     "ammo": "bullet75 fg",
@@ -31450,9 +31981,16 @@
    },
    "target": {
     "def": "pz5g",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -31890,7 +32428,8 @@
      "mp/rus/tankman",
      "mp/rus/tankman",
      "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/rus/tankman",
+     "mp/rus/tankman2"
     ],
     "weapon": "122mm_d25",
     "ammo": "bullet122 fg",
@@ -31899,9 +32438,16 @@
    },
    "target": {
     "def": "pz6bh",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -32333,7 +32879,7 @@
      "mp/rus/tankman",
      "mp/rus/tankman",
      "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/rus/tankman2"
     ],
     "weapon": "76mm_f34",
     "ammo": "bullet76 fg",
@@ -32342,9 +32888,16 @@
    },
    "target": {
     "def": "pz4h",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -32778,7 +33331,8 @@
      "mp/rus/tankman",
      "mp/rus/tankman",
      "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/rus/tankman",
+     "mp/rus/tankman2"
     ],
     "weapon": "122mm_d25",
     "ammo": "bullet122 fg",
@@ -32787,9 +33341,15 @@
    },
    "target": {
     "def": "m5a1",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -33167,9 +33727,16 @@
    },
    "target": {
     "def": "pz5g",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 90,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -33586,7 +34153,7 @@
      "mp/rus/tankman",
      "mp/rus/tankman",
      "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/rus/tankman2"
     ],
     "weapon": "85mm_zis53",
     "ammo": "bullet85 aphebc",
@@ -33596,8 +34163,15 @@
    "target": {
     "def": "pz6e",
     "aim": "mantlet",
+    "vol": "mantlet",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -34017,7 +34591,7 @@
      "mp/rus/tankman",
      "mp/rus/tankman",
      "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/rus/tankman2"
     ],
     "weapon": "76mm_f34",
     "ammo": "bullet76 br350b",
@@ -34026,9 +34600,16 @@
    },
    "target": {
     "def": "pz5g",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -34430,9 +35011,8 @@
    "shooter": {
     "def": "pak36",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "37mm_pak36",
     "ammo": "bullet37 ap",
@@ -34441,9 +35021,16 @@
    },
    "target": {
     "def": "pz5g",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -34851,9 +35438,8 @@
    "shooter": {
     "def": "pak36",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "37mm_pak36",
     "ammo": "bullet37 ap",
@@ -34862,9 +35448,16 @@
    },
    "target": {
     "def": "pz5g",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 90,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -35276,9 +35869,8 @@
    "shooter": {
     "def": "pak36",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "37mm_pak36",
     "ammo": "bullet37 ap",
@@ -35287,9 +35879,16 @@
    },
    "target": {
     "def": "pz5g",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 180,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -35698,9 +36297,8 @@
    "shooter": {
     "def": "zis2",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/rus/vehicle_supporter_41",
+     "mp/rus/vehicle_supporter_41"
     ],
     "weapon": "57mm_zis2",
     "ammo": "bullet57 aphebc",
@@ -35709,9 +36307,16 @@
    },
    "target": {
     "def": "pz5g",
-    "aim": "turret1",
+    "aim": "turret",
+    "vol": "turret1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -36112,9 +36717,8 @@
    "shooter": {
     "def": "pak38",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "50mm_pak38",
     "ammo": "bullet50 apc",
@@ -36123,9 +36727,16 @@
    },
    "target": {
     "def": "pz5g",
-    "aim": "turret1",
+    "aim": "turret",
+    "vol": "turret1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -36525,9 +37136,8 @@
    "shooter": {
     "def": "zis2",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/rus/vehicle_supporter_41",
+     "mp/rus/vehicle_supporter_41"
     ],
     "weapon": "57mm_zis2",
     "ammo": "bullet57 aphebc",
@@ -36536,9 +37146,16 @@
    },
    "target": {
     "def": "pz6e",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -36952,9 +37569,8 @@
    "shooter": {
     "def": "pak38",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "50mm_pak38",
     "ammo": "bullet50 apc",
@@ -36963,9 +37579,16 @@
    },
    "target": {
     "def": "pz6e",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -37377,9 +38000,8 @@
    "shooter": {
     "def": "pak36",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "37mm_pak36",
     "ammo": "bullet37 ap",
@@ -37388,9 +38010,16 @@
    },
    "target": {
     "def": "pz6e",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 90,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -37815,7 +38444,7 @@
      "mp/rus/tankman",
      "mp/rus/tankman",
      "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/rus/tankman2"
     ],
     "weapon": "76mm_f34",
     "ammo": "bullet76 br350b",
@@ -37824,9 +38453,16 @@
    },
    "target": {
     "def": "pz6e",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 180,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -38240,9 +38876,8 @@
    "shooter": {
     "def": "pak36",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "37mm_pak36",
     "ammo": "bullet37 ap",
@@ -38251,9 +38886,16 @@
    },
    "target": {
     "def": "pz6e",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 180,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -38673,9 +39315,8 @@
    "shooter": {
     "def": "pak36",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "37mm_pak36",
     "ammo": "bullet37 ap",
@@ -38685,8 +39326,15 @@
    "target": {
     "def": "pz6e",
     "aim": "turret",
+    "vol": "turret",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -39107,9 +39755,8 @@
    "shooter": {
     "def": "zis2",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/rus/vehicle_supporter_41",
+     "mp/rus/vehicle_supporter_41"
     ],
     "weapon": "57mm_zis2",
     "ammo": "bullet57 aphebc",
@@ -39118,9 +39765,15 @@
    },
    "target": {
     "def": "t34_2",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -39510,9 +40163,8 @@
    "shooter": {
     "def": "pak38",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "50mm_pak38",
     "ammo": "bullet50 apc",
@@ -39521,9 +40173,15 @@
    },
    "target": {
     "def": "t34_2",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -39911,9 +40569,8 @@
    "shooter": {
     "def": "pak36",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "37mm_pak36",
     "ammo": "bullet37 ap",
@@ -39922,9 +40579,15 @@
    },
    "target": {
     "def": "t34_2",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 90,
-    "crew": [],
+    "crew": [
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -40323,9 +40986,8 @@
    "shooter": {
     "def": "pak36",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "37mm_pak36",
     "ammo": "bullet37 ap",
@@ -40334,9 +40996,15 @@
    },
    "target": {
     "def": "t34_2",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 180,
-    "crew": [],
+    "crew": [
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -40733,9 +41401,8 @@
    "shooter": {
     "def": "pak36",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "37mm_pak36",
     "ammo": "bullet37 ap",
@@ -40745,8 +41412,14 @@
    "target": {
     "def": "t34_2",
     "aim": "turret",
+    "vol": "turret",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -41143,9 +41816,8 @@
    "shooter": {
     "def": "pak36",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "37mm_pak36",
     "ammo": "bullet37 ap",
@@ -41154,9 +41826,16 @@
    },
    "target": {
     "def": "pz4h",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -41578,9 +42257,8 @@
    "shooter": {
     "def": "pak36",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "37mm_pak36",
     "ammo": "bullet37 ap",
@@ -41589,9 +42267,16 @@
    },
    "target": {
     "def": "pz4h",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 90,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -42016,9 +42701,8 @@
    "shooter": {
     "def": "pak36",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "37mm_pak36",
     "ammo": "bullet37 ap",
@@ -42027,9 +42711,16 @@
    },
    "target": {
     "def": "pz4h",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 180,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -42452,9 +43143,8 @@
    "shooter": {
     "def": "pak36",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "37mm_pak36",
     "ammo": "bullet37 ap",
@@ -42464,8 +43154,15 @@
    "target": {
     "def": "pz4h",
     "aim": "turret",
+    "vol": "turret",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -42886,10 +43583,11 @@
    "shooter": {
     "def": "m26_pershing",
     "crew": [
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman2"
     ],
     "weapon": "90mm_m3",
     "ammo": "bullet90 apcbc",
@@ -42898,9 +43596,15 @@
    },
    "target": {
     "def": "jagdpanzer_iv_l48",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -43254,9 +43958,15 @@
    },
    "target": {
     "def": "jagdpanzer_iv_l48",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -43598,9 +44308,8 @@
    "shooter": {
     "def": "pak36",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "37mm_pak36",
     "ammo": "bullet37 ap",
@@ -43609,9 +44318,15 @@
    },
    "target": {
     "def": "jagdpanzer_iv_l48",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 90,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -43958,9 +44673,8 @@
    "shooter": {
     "def": "pak36",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "37mm_pak36",
     "ammo": "bullet37 ap",
@@ -43969,9 +44683,15 @@
    },
    "target": {
     "def": "jagdpanzer_iv_l48",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 180,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -44319,7 +45039,7 @@
      "mp/rus/tankman",
      "mp/rus/tankman",
      "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/rus/tankman2"
     ],
     "weapon": "76mm_f34",
     "ammo": "bullet76 br350b",
@@ -44329,8 +45049,14 @@
    "target": {
     "def": "jagdpanzer_iv_l48",
     "aim": "turret",
+    "vol": null,
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -44668,9 +45394,8 @@
    "shooter": {
     "def": "pak36",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "37mm_pak36",
     "ammo": "bullet37 ap",
@@ -44680,8 +45405,14 @@
    "target": {
     "def": "jagdpanzer_iv_l48",
     "aim": "turret",
+    "vol": null,
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -45023,9 +45754,8 @@
    "shooter": {
     "def": "pak36",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "37mm_pak36",
     "ammo": "bullet37 ap",
@@ -45034,9 +45764,14 @@
    },
    "target": {
     "def": "pz2f",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -45377,9 +46112,8 @@
    "shooter": {
     "def": "pak36",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "37mm_pak36",
     "ammo": "bullet37 ap",
@@ -45388,9 +46122,14 @@
    },
    "target": {
     "def": "pz2f",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 90,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -45731,9 +46470,8 @@
    "shooter": {
     "def": "pak36",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "37mm_pak36",
     "ammo": "bullet37 ap",
@@ -45742,9 +46480,14 @@
    },
    "target": {
     "def": "pz2f",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 180,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -46085,9 +46828,8 @@
    "shooter": {
     "def": "pak36",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "37mm_pak36",
     "ammo": "bullet37 ap",
@@ -46097,8 +46839,13 @@
    "target": {
     "def": "pz2f",
     "aim": "turret",
+    "vol": "turret",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -46442,7 +47189,7 @@
      "mp/rus/tankman",
      "mp/rus/tankman",
      "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/rus/tankman2"
     ],
     "weapon": "76mm_f34",
     "ammo": "bullet76 br350b",
@@ -46451,9 +47198,15 @@
    },
    "target": {
     "def": "m5a1",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -46795,9 +47548,8 @@
    "shooter": {
     "def": "pak36",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "37mm_pak36",
     "ammo": "bullet37 ap",
@@ -46806,9 +47558,15 @@
    },
    "target": {
     "def": "m5a1",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -47156,9 +47914,8 @@
    "shooter": {
     "def": "pak36",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "37mm_pak36",
     "ammo": "bullet37 ap",
@@ -47167,9 +47924,15 @@
    },
    "target": {
     "def": "m5a1",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 90,
-    "crew": [],
+    "crew": [
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -47519,9 +48282,8 @@
    "shooter": {
     "def": "pak36",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "37mm_pak36",
     "ammo": "bullet37 ap",
@@ -47530,9 +48292,15 @@
    },
    "target": {
     "def": "m5a1",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 180,
-    "crew": [],
+    "crew": [
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -47883,9 +48651,8 @@
    "shooter": {
     "def": "pak36",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "37mm_pak36",
     "ammo": "bullet37 ap",
@@ -47895,8 +48662,14 @@
    "target": {
     "def": "m5a1",
     "aim": "turret",
+    "vol": "turret",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -48245,9 +49018,8 @@
    "shooter": {
     "def": "pak36",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "37mm_pak36",
     "ammo": "bullet37 ap",
@@ -48256,9 +49028,15 @@
    },
    "target": {
     "def": "stug3g",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman2",
+     "mp/ger/tankman2",
+     "mp/ger/tankman2",
+     "mp/ger/tankman"
+    ],
     "count": 1,
     "watch": []
    },
@@ -48679,9 +49457,8 @@
    "shooter": {
     "def": "pak36",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "37mm_pak36",
     "ammo": "bullet37 ap",
@@ -48690,9 +49467,15 @@
    },
    "target": {
     "def": "stug3g",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 90,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman2",
+     "mp/ger/tankman2",
+     "mp/ger/tankman2",
+     "mp/ger/tankman"
+    ],
     "count": 1,
     "watch": []
    },
@@ -49117,9 +49900,8 @@
    "shooter": {
     "def": "pak36",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "37mm_pak36",
     "ammo": "bullet37 ap",
@@ -49128,9 +49910,15 @@
    },
    "target": {
     "def": "stug3g",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 180,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman2",
+     "mp/ger/tankman2",
+     "mp/ger/tankman2",
+     "mp/ger/tankman"
+    ],
     "count": 1,
     "watch": []
    },
@@ -49555,7 +50343,7 @@
      "mp/rus/tankman",
      "mp/rus/tankman",
      "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/rus/tankman2"
     ],
     "weapon": "85mm_zis53",
     "ammo": "bullet85 aphebc",
@@ -49565,8 +50353,14 @@
    "target": {
     "def": "stug3g",
     "aim": "turret",
+    "vol": null,
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman2",
+     "mp/ger/tankman2",
+     "mp/ger/tankman2",
+     "mp/ger/tankman"
+    ],
     "count": 1,
     "watch": []
    },
@@ -49984,9 +50778,8 @@
    "shooter": {
     "def": "zis2",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/rus/vehicle_supporter_41",
+     "mp/rus/vehicle_supporter_41"
     ],
     "weapon": "57mm_zis2",
     "ammo": "bullet57 aphebc",
@@ -49996,8 +50789,14 @@
    "target": {
     "def": "stug3g",
     "aim": "turret",
+    "vol": null,
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman2",
+     "mp/ger/tankman2",
+     "mp/ger/tankman2",
+     "mp/ger/tankman"
+    ],
     "count": 1,
     "watch": []
    },
@@ -50412,7 +51211,7 @@
      "mp/rus/tankman",
      "mp/rus/tankman",
      "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/rus/tankman2"
     ],
     "weapon": "76mm_f34",
     "ammo": "bullet76 br350b",
@@ -50421,9 +51220,15 @@
    },
    "target": {
     "def": "mk3",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/eng/tankman",
+     "mp/eng/tankman",
+     "mp/eng/tankman",
+     "mp/eng/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -50758,9 +51563,8 @@
    "shooter": {
     "def": "pak36",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "37mm_pak36",
     "ammo": "bullet37 ap",
@@ -50769,9 +51573,15 @@
    },
    "target": {
     "def": "mk3",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/eng/tankman",
+     "mp/eng/tankman",
+     "mp/eng/tankman",
+     "mp/eng/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -51113,9 +51923,8 @@
    "shooter": {
     "def": "pak36",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "37mm_pak36",
     "ammo": "bullet37 ap",
@@ -51124,9 +51933,15 @@
    },
    "target": {
     "def": "mk3",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 90,
-    "crew": [],
+    "crew": [
+     "mp/eng/tankman",
+     "mp/eng/tankman",
+     "mp/eng/tankman",
+     "mp/eng/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -51470,9 +52285,8 @@
    "shooter": {
     "def": "pak36",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "37mm_pak36",
     "ammo": "bullet37 ap",
@@ -51481,9 +52295,15 @@
    },
    "target": {
     "def": "mk3",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 180,
-    "crew": [],
+    "crew": [
+     "mp/eng/tankman",
+     "mp/eng/tankman",
+     "mp/eng/tankman",
+     "mp/eng/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -51827,9 +52647,8 @@
    "shooter": {
     "def": "pak36",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "37mm_pak36",
     "ammo": "bullet37 ap",
@@ -51839,8 +52658,14 @@
    "target": {
     "def": "mk3",
     "aim": "turret",
+    "vol": "turret",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/eng/tankman",
+     "mp/eng/tankman",
+     "mp/eng/tankman",
+     "mp/eng/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -52183,9 +53008,8 @@
    "shooter": {
     "def": "pak36",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "37mm_pak36",
     "ammo": "bullet37 ap",
@@ -52194,9 +53018,13 @@
    },
    "target": {
     "def": "pz1b",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -52531,9 +53359,8 @@
    "shooter": {
     "def": "pak36",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "37mm_pak36",
     "ammo": "bullet37 ap",
@@ -52542,9 +53369,13 @@
    },
    "target": {
     "def": "pz1b",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 90,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -52879,9 +53710,8 @@
    "shooter": {
     "def": "pak36",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "37mm_pak36",
     "ammo": "bullet37 ap",
@@ -52890,9 +53720,13 @@
    },
    "target": {
     "def": "pz1b",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 180,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -53227,9 +54061,8 @@
    "shooter": {
     "def": "pak36",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "37mm_pak36",
     "ammo": "bullet37 ap",
@@ -53239,8 +54072,12 @@
    "target": {
     "def": "pz1b",
     "aim": "turret",
+    "vol": "turret",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -53573,9 +54410,8 @@
    "shooter": {
     "def": "pak36",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "37mm_pak36",
     "ammo": "bullet37 ap",
@@ -53584,9 +54420,15 @@
    },
    "target": {
     "def": "cromwell_mk_vi",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/eng/tankman",
+     "mp/eng/tankman",
+     "mp/eng/tankman",
+     "mp/eng/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -53972,9 +54814,8 @@
    "shooter": {
     "def": "pak36",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "37mm_pak36",
     "ammo": "bullet37 ap",
@@ -53983,9 +54824,15 @@
    },
    "target": {
     "def": "cromwell_mk_vi",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 90,
-    "crew": [],
+    "crew": [
+     "mp/eng/tankman",
+     "mp/eng/tankman",
+     "mp/eng/tankman",
+     "mp/eng/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -54372,9 +55219,8 @@
    "shooter": {
     "def": "pak36",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "37mm_pak36",
     "ammo": "bullet37 ap",
@@ -54383,9 +55229,15 @@
    },
    "target": {
     "def": "cromwell_mk_vi",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 180,
-    "crew": [],
+    "crew": [
+     "mp/eng/tankman",
+     "mp/eng/tankman",
+     "mp/eng/tankman",
+     "mp/eng/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -54774,7 +55626,7 @@
      "mp/rus/tankman",
      "mp/rus/tankman",
      "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/rus/tankman2"
     ],
     "weapon": "76mm_f34",
     "ammo": "bullet76 br350b",
@@ -54784,8 +55636,14 @@
    "target": {
     "def": "cromwell_mk_vi",
     "aim": "turret",
+    "vol": "turret",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/eng/tankman",
+     "mp/eng/tankman",
+     "mp/eng/tankman",
+     "mp/eng/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -55163,9 +56021,8 @@
    "shooter": {
     "def": "pak36",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "37mm_pak36",
     "ammo": "bullet37 ap",
@@ -55175,8 +56032,14 @@
    "target": {
     "def": "cromwell_mk_vi",
     "aim": "turret",
+    "vol": "turret",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/eng/tankman",
+     "mp/eng/tankman",
+     "mp/eng/tankman",
+     "mp/eng/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -55563,7 +56426,8 @@
      "mp/rus/tankman",
      "mp/rus/tankman",
      "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/rus/tankman",
+     "mp/rus/tankman2"
     ],
     "weapon": "122mm_d25",
     "ammo": "bullet122 aphe",
@@ -55572,9 +56436,16 @@
    },
    "target": {
     "def": "is2",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -55930,10 +56801,11 @@
    "shooter": {
     "def": "m26_pershing",
     "crew": [
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman2"
     ],
     "weapon": "90mm_m3",
     "ammo": "bullet90 apcbc",
@@ -55942,9 +56814,16 @@
    },
    "target": {
     "def": "is2",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -56298,9 +57177,8 @@
    "shooter": {
     "def": "pak36",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "37mm_pak36",
     "ammo": "bullet37 ap",
@@ -56309,9 +57187,16 @@
    },
    "target": {
     "def": "is2",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 90,
-    "crew": [],
+    "crew": [
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -56667,9 +57552,8 @@
    "shooter": {
     "def": "pak38",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "50mm_pak38",
     "ammo": "bullet50 apc",
@@ -56678,9 +57562,16 @@
    },
    "target": {
     "def": "is2",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 180,
-    "crew": [],
+    "crew": [
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -57030,7 +57921,7 @@
      "mp/rus/tankman",
      "mp/rus/tankman",
      "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/rus/tankman2"
     ],
     "weapon": "76mm_f34",
     "ammo": "bullet76 br350b",
@@ -57039,9 +57930,16 @@
    },
    "target": {
     "def": "is2",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 180,
-    "crew": [],
+    "crew": [
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -57387,9 +58285,8 @@
    "shooter": {
     "def": "pak36",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "37mm_pak36",
     "ammo": "bullet37 ap",
@@ -57399,8 +58296,15 @@
    "target": {
     "def": "is2",
     "aim": "turret",
+    "vol": "turret",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -57755,9 +58659,8 @@
    "shooter": {
     "def": "pak36",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "37mm_pak36",
     "ammo": "bullet37 ap",
@@ -57766,9 +58669,15 @@
    },
    "target": {
     "def": "pzkpfw38t_b",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -58085,9 +58994,8 @@
    "shooter": {
     "def": "pak36",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "37mm_pak36",
     "ammo": "bullet37 ap",
@@ -58096,9 +59004,15 @@
    },
    "target": {
     "def": "pzkpfw38t_b",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 90,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -58413,9 +59327,8 @@
    "shooter": {
     "def": "pak36",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "37mm_pak36",
     "ammo": "bullet37 ap",
@@ -58424,9 +59337,15 @@
    },
    "target": {
     "def": "pzkpfw38t_b",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 180,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -58743,9 +59662,8 @@
    "shooter": {
     "def": "pak36",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "37mm_pak36",
     "ammo": "bullet37 ap",
@@ -58755,8 +59673,14 @@
    "target": {
     "def": "pzkpfw38t_b",
     "aim": "turret",
+    "vol": "turret",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -59070,9 +59994,8 @@
    "shooter": {
     "def": "pak36",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "37mm_pak36",
     "ammo": "bullet37 ap",
@@ -59081,9 +60004,15 @@
    },
    "target": {
     "def": "pz3n",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -59530,9 +60459,8 @@
    "shooter": {
     "def": "pak36",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "37mm_pak36",
     "ammo": "bullet37 ap",
@@ -59541,9 +60469,15 @@
    },
    "target": {
     "def": "pz3n",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 90,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -59992,9 +60926,8 @@
    "shooter": {
     "def": "pak36",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "37mm_pak36",
     "ammo": "bullet37 ap",
@@ -60003,9 +60936,15 @@
    },
    "target": {
     "def": "pz3n",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 180,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -60451,9 +61390,8 @@
    "shooter": {
     "def": "pak36",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "37mm_pak36",
     "ammo": "bullet37 ap",
@@ -60463,8 +61401,14 @@
    "target": {
     "def": "pz3n",
     "aim": "turret",
+    "vol": "turret",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -60910,9 +61854,8 @@
    "shooter": {
     "def": "pak36",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "37mm_pak36",
     "ammo": "bullet37 ap",
@@ -60921,7 +61864,8 @@
    },
    "target": {
     "def": "brummbar",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
     "crew": [],
     "count": 1,
@@ -61387,9 +62331,8 @@
    "shooter": {
     "def": "pak36",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "37mm_pak36",
     "ammo": "bullet37 ap",
@@ -61398,7 +62341,8 @@
    },
    "target": {
     "def": "brummbar",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 90,
     "crew": [],
     "count": 1,
@@ -61865,9 +62809,8 @@
    "shooter": {
     "def": "pak36",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "37mm_pak36",
     "ammo": "bullet37 ap",
@@ -61876,7 +62819,8 @@
    },
    "target": {
     "def": "brummbar",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 180,
     "crew": [],
     "count": 1,
@@ -62343,9 +63287,8 @@
    "shooter": {
     "def": "pak36",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "37mm_pak36",
     "ammo": "bullet37 ap",
@@ -62355,6 +63298,7 @@
    "target": {
     "def": "brummbar",
     "aim": "turret",
+    "vol": null,
     "az": 0,
     "crew": [],
     "count": 1,
@@ -62820,9 +63764,8 @@
    "shooter": {
     "def": "pak36",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "37mm_pak36",
     "ammo": "bullet37 ap",
@@ -62831,9 +63774,15 @@
    },
    "target": {
     "def": "pz4g",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -63189,9 +64138,8 @@
    "shooter": {
     "def": "pak36",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "37mm_pak36",
     "ammo": "bullet37 ap",
@@ -63200,9 +64148,15 @@
    },
    "target": {
     "def": "pz4g",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 90,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -63559,9 +64513,8 @@
    "shooter": {
     "def": "pak36",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "37mm_pak36",
     "ammo": "bullet37 ap",
@@ -63570,9 +64523,15 @@
    },
    "target": {
     "def": "pz4g",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 180,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -63929,9 +64888,8 @@
    "shooter": {
     "def": "pak36",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "37mm_pak36",
     "ammo": "bullet37 ap",
@@ -63941,8 +64899,14 @@
    "target": {
     "def": "pz4g",
     "aim": "turret",
+    "vol": "turret",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -64297,9 +65261,8 @@
    "shooter": {
     "def": "pak36",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "37mm_pak36",
     "ammo": "bullet37 ap",
@@ -64308,9 +65271,13 @@
    },
    "target": {
     "def": "t60",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/rus/tankman_41",
+     "mp/rus/tankman2_41"
+    ],
     "count": 1,
     "watch": []
    },
@@ -64657,9 +65624,8 @@
    "shooter": {
     "def": "pak36",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "37mm_pak36",
     "ammo": "bullet37 ap",
@@ -64668,9 +65634,13 @@
    },
    "target": {
     "def": "t60",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 90,
-    "crew": [],
+    "crew": [
+     "mp/rus/tankman_41",
+     "mp/rus/tankman2_41"
+    ],
     "count": 1,
     "watch": []
    },
@@ -65017,9 +65987,8 @@
    "shooter": {
     "def": "pak36",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "37mm_pak36",
     "ammo": "bullet37 ap",
@@ -65028,9 +65997,13 @@
    },
    "target": {
     "def": "t60",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 180,
-    "crew": [],
+    "crew": [
+     "mp/rus/tankman_41",
+     "mp/rus/tankman2_41"
+    ],
     "count": 1,
     "watch": []
    },
@@ -65377,9 +66350,8 @@
    "shooter": {
     "def": "pak36",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "37mm_pak36",
     "ammo": "bullet37 ap",
@@ -65388,9 +66360,13 @@
    },
    "target": {
     "def": "t60",
-    "aim": "turret1",
+    "aim": "turret",
+    "vol": "turret1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/rus/tankman_41",
+     "mp/rus/tankman2_41"
+    ],
     "count": 1,
     "watch": []
    },
@@ -65729,81 +66705,98 @@
   },
   {
    "sys": "S10",
-   "title": "spall: 75 Pak 40 APCBC on crewed Pz IV H body, crew deaths per hit",
+   "title": "spall on non-penetrating hits: 37 Pak 36 AP on crewed Pz IV H body front",
    "kind": "pen",
-   "grade": "effects",
+   "grade": "effect",
    "N": 10,
    "shooter": {
-    "def": "pak40",
+    "def": "pak36",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
-    "weapon": "75mm_pak40",
-    "ammo": "bullet75 apcbc",
-    "item": "ammo bullet75 gerp apcbc",
+    "weapon": "37mm_pak36",
+    "item": "ammo bullet37 ger ap",
     "kind": "gun"
    },
    "target": {
     "def": "pz4h",
-    "aim": "body1",
+    "aim": "body",
     "az": 0,
     "crew": [
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
     ],
     "count": 10,
-    "watch": []
+    "watch": [],
+    "vol": "body1"
    },
    "distM": 100,
    "expect": {
-    "p": 1,
-    "what": "a crew man dead",
-    "markRe": "^t\\d+ crew dead$",
     "summary": {
-     "p": 1,
-     "what": "a crew man dead"
-    }
-   },
-   "source": "armorsim effects (40 seeded runs of the unit's interaction scripts)",
-   "tol": {
-    "kind": "binomial",
-    "p": 1,
-    "band": {
-     "lo": 10,
-     "hi": 10
+     "must": true,
+     "popups": [
+      "Internal spalling"
+     ]
     },
-    "rerunN": 30
+    "must": true,
+    "grade": "effect",
+    "popups": [
+     {
+      "key": "Internal spalling",
+      "text": "Internal spalling"
+     }
+    ],
+    "notPopups": [
+     {
+      "key": "Penetration",
+      "text": "Penetration"
+     }
+    ],
+    "handlers": [
+     "damage_process_bullet_hit"
+    ],
+    "tags": [
+     "sp_pend"
+    ],
+    "effect": "E01"
    },
-   "error": null,
+   "fire": {
+    "cmd": "rzt_fire",
+    "vol": "body",
+    "fallback": "mission actor_fire"
+   },
+   "source": "effects-131.md (RobZ 1.31 scripts read, file:line there)",
+   "tol": {
+    "kind": "min",
+    "min": 1
+   },
    "wait": 15,
    "rows": [
     "T-01",
     "T-02"
    ],
+   "batch": 1,
    "id": "S10-001",
-   "batch": 4,
-   "mission": "b4_01"
+   "mission": "b1_01"
   },
   {
    "sys": "S10",
-   "title": "spall: 75 Pak 40 APCBC on crewed Pz IV H turret, crew deaths per hit",
+   "title": "spall on non-penetrating hits: 37 Pak 36 AP on crewed Pz IV H turret front",
    "kind": "pen",
-   "grade": "effects",
+   "grade": "effect",
    "N": 10,
    "shooter": {
-    "def": "pak40",
+    "def": "pak36",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
-    "weapon": "75mm_pak40",
-    "ammo": "bullet75 apcbc",
-    "item": "ammo bullet75 gerp apcbc",
+    "weapon": "37mm_pak36",
+    "item": "ammo bullet37 ger ap",
     "kind": "gun"
    },
    "target": {
@@ -65811,121 +66804,79 @@
     "aim": "turret",
     "az": 0,
     "crew": [
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
     ],
     "count": 10,
-    "watch": []
+    "watch": [],
+    "vol": "turret"
    },
    "distM": 100,
    "expect": {
-    "p": 1,
-    "what": "a crew man dead",
-    "markRe": "^t\\d+ crew dead$",
     "summary": {
-     "p": 1,
-     "what": "a crew man dead"
-    }
-   },
-   "source": "armorsim effects (40 seeded runs of the unit's interaction scripts)",
-   "tol": {
-    "kind": "binomial",
-    "p": 1,
-    "band": {
-     "lo": 10,
-     "hi": 10
+     "must": false,
+     "popups": [
+      "Internal spalling"
+     ]
     },
-    "rerunN": 30
+    "must": false,
+    "grade": "observe",
+    "popups": [
+     {
+      "key": "Internal spalling",
+      "text": "Internal spalling"
+     }
+    ],
+    "notPopups": [
+     {
+      "key": "Penetration",
+      "text": "Penetration"
+     }
+    ],
+    "handlers": [
+     "damage_process_bullet_hit"
+    ],
+    "tags": [
+     "sp_pend"
+    ],
+    "effect": "E01"
    },
-   "error": null,
+   "fire": {
+    "cmd": "rzt_fire",
+    "vol": "turret",
+    "fallback": "mission actor_fire"
+   },
+   "source": "effects-131.md (RobZ 1.31 scripts read, file:line there)",
+   "tol": {
+    "kind": "zero",
+    "min": 1
+   },
    "wait": 15,
    "rows": [
     "T-01",
     "T-02"
    ],
+   "batch": 1,
    "id": "S10-002",
-   "batch": 4,
-   "mission": "b4_01"
+   "mission": "b1_01"
   },
   {
    "sys": "S10",
-   "title": "spall: 75 Pak 40 APCBC on crewed Pz IV H engine, crew deaths per hit",
+   "title": "spall on non-penetrating hits: 37 Pak 36 AP on crewed Pz IV H mantlet front",
    "kind": "pen",
-   "grade": "effects",
+   "grade": "effect",
    "N": 10,
    "shooter": {
-    "def": "pak40",
+    "def": "pak36",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
-    "weapon": "75mm_pak40",
-    "ammo": "bullet75 apcbc",
-    "item": "ammo bullet75 gerp apcbc",
-    "kind": "gun"
-   },
-   "target": {
-    "def": "pz4h",
-    "aim": "engine",
-    "az": 0,
-    "crew": [
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman"
-    ],
-    "count": 10,
-    "watch": []
-   },
-   "distM": 100,
-   "expect": {
-    "p": 1,
-    "what": "a crew man dead",
-    "markRe": "^t\\d+ crew dead$",
-    "summary": {
-     "p": 1,
-     "what": "a crew man dead"
-    }
-   },
-   "source": "armorsim effects (40 seeded runs of the unit's interaction scripts)",
-   "tol": {
-    "kind": "binomial",
-    "p": 1,
-    "band": {
-     "lo": 10,
-     "hi": 10
-    },
-    "rerunN": 30
-   },
-   "error": null,
-   "wait": 15,
-   "rows": [
-    "T-01",
-    "T-02"
-   ],
-   "id": "S10-003",
-   "batch": 4,
-   "mission": "b4_02"
-  },
-  {
-   "sys": "S10",
-   "title": "spall: 75 Pak 40 APCBC on crewed Pz IV H mantlet, crew deaths per hit",
-   "kind": "pen",
-   "grade": "effects",
-   "N": 10,
-   "shooter": {
-    "def": "pak40",
-    "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
-    ],
-    "weapon": "75mm_pak40",
-    "ammo": "bullet75 apcbc",
-    "item": "ammo bullet75 gerp apcbc",
+    "weapon": "37mm_pak36",
+    "item": "ammo bullet37 ger ap",
     "kind": "gun"
    },
    "target": {
@@ -65933,226 +66884,64 @@
     "aim": "mantlet",
     "az": 0,
     "crew": [
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
     ],
     "count": 10,
-    "watch": []
+    "watch": [],
+    "vol": "mantlet"
    },
    "distM": 100,
    "expect": {
-    "p": 1,
-    "what": "a crew man dead",
-    "markRe": "^t\\d+ crew dead$",
     "summary": {
-     "p": 1,
-     "what": "a crew man dead"
-    }
-   },
-   "source": "armorsim effects (40 seeded runs of the unit's interaction scripts)",
-   "tol": {
-    "kind": "binomial",
-    "p": 1,
-    "band": {
-     "lo": 10,
-     "hi": 10
+     "must": false,
+     "popups": [
+      "Internal spalling"
+     ]
     },
-    "rerunN": 30
+    "must": false,
+    "grade": "observe",
+    "popups": [
+     {
+      "key": "Internal spalling",
+      "text": "Internal spalling"
+     }
+    ],
+    "notPopups": [
+     {
+      "key": "Penetration",
+      "text": "Penetration"
+     }
+    ],
+    "handlers": [
+     "damage_process_bullet_hit"
+    ],
+    "tags": [
+     "sp_pend"
+    ],
+    "effect": "E01"
    },
-   "error": null,
+   "fire": {
+    "cmd": "rzt_fire",
+    "vol": "mantlet",
+    "fallback": "mission actor_fire"
+   },
+   "source": "effects-131.md (RobZ 1.31 scripts read, file:line there)",
+   "tol": {
+    "kind": "zero",
+    "min": 1
+   },
    "wait": 15,
    "rows": [
     "T-01",
     "T-02"
    ],
-   "id": "S10-004",
-   "batch": 4,
-   "mission": "b4_02"
-  },
-  {
-   "sys": "S10",
-   "title": "spall: 75 Pak 40 APCBC on crewed Pz IV H gun, crew deaths per hit",
-   "kind": "pen",
-   "grade": "effects",
-   "N": 10,
-   "shooter": {
-    "def": "pak40",
-    "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
-    ],
-    "weapon": "75mm_pak40",
-    "ammo": "bullet75 apcbc",
-    "item": "ammo bullet75 gerp apcbc",
-    "kind": "gun"
-   },
-   "target": {
-    "def": "pz4h",
-    "aim": "gun",
-    "az": 0,
-    "crew": [
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman"
-    ],
-    "count": 10,
-    "watch": []
-   },
-   "distM": 100,
-   "expect": {
-    "p": 1,
-    "what": "a crew man dead",
-    "markRe": "^t\\d+ crew dead$",
-    "summary": {
-     "p": 1,
-     "what": "a crew man dead"
-    }
-   },
-   "source": "armorsim effects (40 seeded runs of the unit's interaction scripts)",
-   "tol": {
-    "kind": "binomial",
-    "p": 1,
-    "band": {
-     "lo": 10,
-     "hi": 10
-    },
-    "rerunN": 30
-   },
-   "error": null,
-   "wait": 15,
-   "rows": [
-    "T-01",
-    "T-02"
-   ],
-   "id": "S10-005",
-   "batch": 4,
-   "mission": "b4_02"
-  },
-  {
-   "sys": "S10",
-   "title": "spall: 75 Pak 40 APCBC on crewed Pz IV H trackleft, crew deaths per hit",
-   "kind": "pen",
-   "grade": "effects",
-   "N": 10,
-   "shooter": {
-    "def": "pak40",
-    "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
-    ],
-    "weapon": "75mm_pak40",
-    "ammo": "bullet75 apcbc",
-    "item": "ammo bullet75 gerp apcbc",
-    "kind": "gun"
-   },
-   "target": {
-    "def": "pz4h",
-    "aim": "trackleft",
-    "az": 0,
-    "crew": [
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman"
-    ],
-    "count": 10,
-    "watch": []
-   },
-   "distM": 100,
-   "expect": {
-    "p": 0,
-    "what": "a crew man dead",
-    "markRe": "^t\\d+ crew dead$",
-    "summary": {
-     "p": 0,
-     "what": "a crew man dead"
-    }
-   },
-   "source": "armorsim effects (40 seeded runs of the unit's interaction scripts)",
-   "tol": {
-    "kind": "binomial",
-    "p": 0,
-    "band": {
-     "lo": 0,
-     "hi": 0
-    },
-    "rerunN": 30
-   },
-   "error": null,
-   "wait": 15,
-   "rows": [
-    "T-01",
-    "T-02"
-   ],
-   "id": "S10-006",
-   "batch": 4,
-   "mission": "b4_02"
-  },
-  {
-   "sys": "S10",
-   "title": "spall: 75 Pak 40 APCBC on crewed Pz IV H shieldl1, crew deaths per hit",
-   "kind": "pen",
-   "grade": "effects",
-   "N": 10,
-   "shooter": {
-    "def": "pak40",
-    "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
-    ],
-    "weapon": "75mm_pak40",
-    "ammo": "bullet75 apcbc",
-    "item": "ammo bullet75 gerp apcbc",
-    "kind": "gun"
-   },
-   "target": {
-    "def": "pz4h",
-    "aim": "shieldl1",
-    "az": 0,
-    "crew": [
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman"
-    ],
-    "count": 10,
-    "watch": []
-   },
-   "distM": 100,
-   "expect": {
-    "p": 0,
-    "what": "a crew man dead",
-    "markRe": "^t\\d+ crew dead$",
-    "summary": {
-     "p": 0,
-     "what": "a crew man dead"
-    }
-   },
-   "source": "armorsim effects (40 seeded runs of the unit's interaction scripts)",
-   "tol": {
-    "kind": "binomial",
-    "p": 0,
-    "band": {
-     "lo": 0,
-     "hi": 0
-    },
-    "rerunN": 30
-   },
-   "error": null,
-   "wait": 15,
-   "rows": [
-    "T-01",
-    "T-02"
-   ],
-   "id": "S10-007",
-   "batch": 4,
-   "mission": "b4_03"
+   "batch": 1,
+   "id": "S10-003",
+   "mission": "b1_01"
   },
   {
    "sys": "S11",
@@ -66163,10 +66952,11 @@
    "shooter": {
     "def": "pz4h",
     "crew": [
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
     ],
     "weapon": "75mm_kwk40(l48)",
     "ammo": "bullet75 apcbc",
@@ -66176,6 +66966,7 @@
    "target": {
     "def": "pak40",
     "aim": "gun",
+    "vol": "gun",
     "az": 0,
     "crew": [],
     "count": 10,
@@ -66211,7 +67002,7 @@
    ],
    "id": "S11-001",
    "batch": 4,
-   "mission": "b4_03"
+   "mission": "b4_01"
   },
   {
    "sys": "S11",
@@ -66234,8 +67025,15 @@
    "target": {
     "def": "pz4h",
     "aim": "mantlet",
+    "vol": "mantlet",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 10,
     "watch": [
      "gun*"
@@ -66269,7 +67067,7 @@
    ],
    "id": "S11-002",
    "batch": 4,
-   "mission": "b4_03"
+   "mission": "b4_01"
   },
   {
    "sys": "S11",
@@ -66283,7 +67081,8 @@
      "mp/rus/tankman",
      "mp/rus/tankman",
      "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/rus/tankman",
+     "mp/rus/tankman2"
     ],
     "weapon": "122mm_d25",
     "ammo": "bullet122 fg",
@@ -66293,6 +67092,7 @@
    "target": {
     "def": "pak40",
     "aim": "gun",
+    "vol": "gun",
     "az": 0,
     "crew": [],
     "count": 10,
@@ -66328,7 +67128,7 @@
    ],
    "id": "S11-003",
    "batch": 4,
-   "mission": "b4_03"
+   "mission": "b4_02"
   },
   {
    "sys": "S11",
@@ -66342,7 +67142,8 @@
      "mp/rus/tankman",
      "mp/rus/tankman",
      "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/rus/tankman",
+     "mp/rus/tankman2"
     ],
     "weapon": "122mm_d25",
     "ammo": "bullet122 fg",
@@ -66352,8 +67153,15 @@
    "target": {
     "def": "pz4h",
     "aim": "mantlet",
+    "vol": "mantlet",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 10,
     "watch": [
      "gun*"
@@ -66387,7 +67195,7 @@
    ],
    "id": "S11-004",
    "batch": 4,
-   "mission": "b4_04"
+   "mission": "b4_02"
   },
   {
    "sys": "S13",
@@ -66398,9 +67206,8 @@
    "shooter": {
     "def": "pak36",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "37mm_pak36",
     "ammo": "bullet37 ap",
@@ -66410,8 +67217,14 @@
    "target": {
     "def": "t34_2",
     "aim": "trackleft",
+    "vol": "trackleft",
     "az": 90,
-    "crew": [],
+    "crew": [
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman2"
+    ],
     "count": 10,
     "watch": [
      "track*"
@@ -66443,71 +67256,73 @@
     "N-166"
    ],
    "id": "S13-001",
-   "batch": 4,
-   "mission": "b4_04"
+   "batch": 1,
+   "mission": "b1_02"
   },
   {
    "sys": "S13",
-   "title": "tyre: 37 Pak 36 AP on a GMC truck wheel",
-   "kind": "pen",
-   "grade": "effects",
+   "title": "tyre: rifle bullets on a Kubelwagen wheel (tyre hole -> flat after 12 +-7 s)",
+   "kind": "inf",
+   "grade": "effect",
    "N": 10,
    "shooter": {
-    "def": "pak36",
-    "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
-    ],
-    "weapon": "37mm_pak36",
-    "ammo": "bullet37 ap",
-    "item": "ammo bullet37 ger ap",
-    "kind": "gun"
+    "def": null,
+    "breed": "mp/ger/rifle",
+    "kind": "inf"
    },
    "target": {
-    "def": "gmc",
-    "aim": "wheelleft1",
+    "def": "kubel",
+    "aim": "wheel",
     "az": 90,
     "crew": [],
-    "count": 10,
-    "watch": [
-     "wheel*"
-    ]
+    "count": 1,
+    "watch": [],
+    "vol": "wheelleft1"
    },
    "distM": 50,
    "expect": {
-    "p": 1,
-    "what": "wheel broken",
-    "markRe": "^t\\d+ part wheel\\S* (broken|destroyed)$",
     "summary": {
-     "p": 1,
-     "what": "wheel broken"
-    }
-   },
-   "source": "armorsim effects (40 seeded runs of the unit's interaction scripts)",
-   "tol": {
-    "kind": "binomial",
-    "p": 1,
-    "band": {
-     "lo": 10,
-     "hi": 10
+     "must": true,
+     "popups": [
+      "Tyre flat"
+     ]
     },
-    "rerunN": 30
+    "must": true,
+    "popups": [
+     {
+      "key": "Tyre flat",
+      "text": "Tyre flat"
+     }
+    ],
+    "handlers": [
+     "robz_tyre_hole"
+    ],
+    "effect": "E28"
    },
-   "error": null,
-   "wait": 15,
+   "fire": {
+    "cmd": "rzt_fire",
+    "vol": "wheel",
+    "fallback": "mission actor_fire"
+   },
+   "source": "effects-131.md (RobZ 1.31 scripts read)",
+   "tol": {
+    "kind": "min",
+    "min": 1
+   },
+   "wait": 25,
    "rows": [
     "N-166"
    ],
+   "batch": 1,
+   "note": "infantry shooter: the breed carries its own weapon [T]",
    "id": "S13-002",
-   "batch": 4,
-   "mission": "b4_04"
+   "mission": "b1_02"
   },
   {
    "sys": "S29",
    "title": "ammunition fire: 75 Pak 40 APCBC on the rack zone of pz4h (fresh crewed tank per shot)",
    "kind": "pen",
-   "grade": "effects",
+   "grade": "effect",
    "N": 20,
    "shooter": {
     "def": "pak40",
@@ -66517,7 +67332,6 @@
      "mp/rus/rifle"
     ],
     "weapon": "75mm_pak40",
-    "ammo": "bullet75 apcbc",
     "item": "ammo bullet75 gerp apcbc",
     "kind": "gun"
    },
@@ -66526,36 +67340,71 @@
     "aim": "inventory",
     "az": 90,
     "crew": [
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
     ],
     "count": 10,
-    "watch": []
+    "watch": [],
+    "vol": "inventory"
    },
    "distM": 100,
    "expect": {
-    "p": 1,
-    "what": "explodes",
-    "markRe": "^t\\d+ dead$",
     "summary": {
-     "p": 1,
-     "what": "explodes"
-    }
-   },
-   "source": "armorsim effects (40 seeded runs of the unit's interaction scripts)",
-   "tol": {
-    "kind": "binomial",
-    "p": 1,
-    "band": {
-     "lo": 20,
-     "hi": 20
+     "must": true,
+     "popups": [
+      "Ammunition fire: knocked out"
+     ]
     },
-    "rerunN": 30
+    "must": true,
+    "popups": [
+     {
+      "key": "Ammunition fire: knocked out",
+      "text": "Ammunition fire: knocked out"
+     }
+    ],
+    "handlers": [
+     "robz_fire_ammo_roll",
+     "robz_fire_ammo"
+    ],
+    "tags": [
+     "fr_ammo"
+    ],
+    "effect": "E04",
+    "cells": [
+     {
+      "what": "detonation",
+      "handler": "robz_af_detonate",
+      "tag": "af_det",
+      "p": "0.10..0.40 by load step nx_step1..7, rack hit x2 cap 0.8",
+      "after": "50 +-40 s",
+      "grade": "observe"
+     },
+     {
+      "what": "burn-out",
+      "popup": {
+       "key": "Burnt out",
+       "text": "Burnt out"
+      },
+      "tag": "af_burn",
+      "after": "11 s",
+      "grade": "observe"
+     }
+    ]
    },
-   "error": null,
-   "wait": 15,
+   "fire": {
+    "cmd": "rzt_fire",
+    "vol": "inventory",
+    "fallback": "mission actor_fire"
+   },
+   "source": "effects-131.md (RobZ 1.31 scripts read, file:line there)",
+   "tol": {
+    "kind": "min",
+    "min": 1
+   },
+   "wait": 110,
    "rows": [
     "N-158",
     "N-161",
@@ -66564,15 +67413,15 @@
     "N-178",
     "N-219"
    ],
+   "batch": 1,
    "id": "S29-001",
-   "batch": 4,
-   "mission": "b4_04"
+   "mission": "b1_02"
   },
   {
    "sys": "S29",
    "title": "ammunition fire: 75 Pak 40 APCBC on the rack zone of t34_3 (fresh crewed tank per shot)",
    "kind": "pen",
-   "grade": "effects",
+   "grade": "effect",
    "N": 20,
    "shooter": {
     "def": "pak40",
@@ -66582,7 +67431,6 @@
      "mp/rus/rifle"
     ],
     "weapon": "75mm_pak40",
-    "ammo": "bullet75 apcbc",
     "item": "ammo bullet75 gerp apcbc",
     "kind": "gun"
    },
@@ -66594,33 +67442,67 @@
      "mp/rus/tankman",
      "mp/rus/tankman",
      "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/rus/tankman2"
     ],
     "count": 10,
-    "watch": []
+    "watch": [],
+    "vol": "inventory"
    },
    "distM": 100,
    "expect": {
-    "p": 1,
-    "what": "explodes",
-    "markRe": "^t\\d+ dead$",
     "summary": {
-     "p": 1,
-     "what": "explodes"
-    }
-   },
-   "source": "armorsim effects (40 seeded runs of the unit's interaction scripts)",
-   "tol": {
-    "kind": "binomial",
-    "p": 1,
-    "band": {
-     "lo": 20,
-     "hi": 20
+     "must": true,
+     "popups": [
+      "Ammunition fire: knocked out"
+     ]
     },
-    "rerunN": 30
+    "must": true,
+    "popups": [
+     {
+      "key": "Ammunition fire: knocked out",
+      "text": "Ammunition fire: knocked out"
+     }
+    ],
+    "handlers": [
+     "robz_fire_ammo_roll",
+     "robz_fire_ammo"
+    ],
+    "tags": [
+     "fr_ammo"
+    ],
+    "effect": "E04",
+    "cells": [
+     {
+      "what": "detonation",
+      "handler": "robz_af_detonate",
+      "tag": "af_det",
+      "p": "0.10..0.40 by load step nx_step1..7, rack hit x2 cap 0.8",
+      "after": "50 +-40 s",
+      "grade": "observe"
+     },
+     {
+      "what": "burn-out",
+      "popup": {
+       "key": "Burnt out",
+       "text": "Burnt out"
+      },
+      "tag": "af_burn",
+      "after": "11 s",
+      "grade": "observe"
+     }
+    ]
    },
-   "error": null,
-   "wait": 15,
+   "fire": {
+    "cmd": "rzt_fire",
+    "vol": "inventory",
+    "fallback": "mission actor_fire"
+   },
+   "source": "effects-131.md (RobZ 1.31 scripts read, file:line there)",
+   "tol": {
+    "kind": "min",
+    "min": 1
+   },
+   "wait": 110,
    "rows": [
     "N-158",
     "N-161",
@@ -66629,15 +67511,15 @@
     "N-178",
     "N-219"
    ],
+   "batch": 1,
    "id": "S29-002",
-   "batch": 4,
-   "mission": "b4_05"
+   "mission": "b1_02"
   },
   {
    "sys": "S29",
    "title": "ammunition fire: 75 Pak 40 APCBC on the rack zone of m4sherman (fresh crewed tank per shot)",
    "kind": "pen",
-   "grade": "observe",
+   "grade": "effect",
    "N": 20,
    "shooter": {
     "def": "pak40",
@@ -66647,8 +67529,7 @@
      "mp/rus/rifle"
     ],
     "weapon": "75mm_pak40",
-    "ammo": "bullet75 apcbc",
-    "item": null,
+    "item": "ammo bullet75 gerp apcbc",
     "kind": "gun"
    },
    "target": {
@@ -66656,34 +67537,71 @@
     "aim": "inventory",
     "az": 90,
     "crew": [
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman",
+     "mp/usa/tankman2"
     ],
     "count": 10,
-    "watch": []
+    "watch": [],
+    "vol": null
    },
    "distM": 100,
    "expect": {
-    "why": "expected value source failed: armorsim: no volume inventory on m4sherman",
-    "p": null,
-    "what": "explodes",
-    "markRe": "^t\\d+ dead$",
     "summary": {
-     "p": null,
-     "what": "explodes"
-    }
+     "must": true,
+     "popups": [
+      "Ammunition fire: knocked out"
+     ]
+    },
+    "must": true,
+    "popups": [
+     {
+      "key": "Ammunition fire: knocked out",
+      "text": "Ammunition fire: knocked out"
+     }
+    ],
+    "handlers": [
+     "robz_fire_ammo_roll",
+     "robz_fire_ammo"
+    ],
+    "tags": [
+     "fr_ammo"
+    ],
+    "effect": "E04",
+    "cells": [
+     {
+      "what": "detonation",
+      "handler": "robz_af_detonate",
+      "tag": "af_det",
+      "p": "0.10..0.40 by load step nx_step1..7, rack hit x2 cap 0.8",
+      "after": "50 +-40 s",
+      "grade": "observe"
+     },
+     {
+      "what": "burn-out",
+      "popup": {
+       "key": "Burnt out",
+       "text": "Burnt out"
+      },
+      "tag": "af_burn",
+      "after": "11 s",
+      "grade": "observe"
+     }
+    ]
    },
-   "source": "armorsim effects (40 seeded runs of the unit's interaction scripts)",
+   "fire": {
+    "cmd": "rzt_fire",
+    "vol": "inventory",
+    "fallback": "mission actor_fire"
+   },
+   "source": "effects-131.md (RobZ 1.31 scripts read, file:line there)",
    "tol": {
-    "kind": "binomial",
-    "p": null,
-    "band": null,
-    "rerunN": 30
+    "kind": "min",
+    "min": 1
    },
-   "error": "armorsim: no volume inventory on m4sherman",
-   "wait": 15,
+   "wait": 110,
    "rows": [
     "N-158",
     "N-161",
@@ -66692,15 +67610,15 @@
     "N-178",
     "N-219"
    ],
+   "batch": 1,
    "id": "S29-003",
-   "batch": 4,
-   "mission": "b4_05"
+   "mission": "b1_03"
   },
   {
    "sys": "S29",
    "title": "ammunition fire: 75 Pak 40 APCBC on the rack zone of kv2 (fresh crewed tank per shot)",
    "kind": "pen",
-   "grade": "effects",
+   "grade": "effect",
    "N": 20,
    "shooter": {
     "def": "pak40",
@@ -66710,7 +67628,6 @@
      "mp/rus/rifle"
     ],
     "weapon": "75mm_pak40",
-    "ammo": "bullet75 apcbc",
     "item": "ammo bullet75 gerp apcbc",
     "kind": "gun"
    },
@@ -66719,36 +67636,70 @@
     "aim": "inventory",
     "az": 90,
     "crew": [
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/rus/tankman_41",
+     "mp/rus/tankman_41",
+     "mp/rus/tankman_41",
+     "mp/rus/tankman2_41"
     ],
     "count": 10,
-    "watch": []
+    "watch": [],
+    "vol": "inventory"
    },
    "distM": 100,
    "expect": {
-    "p": 1,
-    "what": "explodes",
-    "markRe": "^t\\d+ dead$",
     "summary": {
-     "p": 1,
-     "what": "explodes"
-    }
-   },
-   "source": "armorsim effects (40 seeded runs of the unit's interaction scripts)",
-   "tol": {
-    "kind": "binomial",
-    "p": 1,
-    "band": {
-     "lo": 20,
-     "hi": 20
+     "must": true,
+     "popups": [
+      "Ammunition fire: knocked out"
+     ]
     },
-    "rerunN": 30
+    "must": true,
+    "popups": [
+     {
+      "key": "Ammunition fire: knocked out",
+      "text": "Ammunition fire: knocked out"
+     }
+    ],
+    "handlers": [
+     "robz_fire_ammo_roll",
+     "robz_fire_ammo"
+    ],
+    "tags": [
+     "fr_ammo"
+    ],
+    "effect": "E04",
+    "cells": [
+     {
+      "what": "detonation",
+      "handler": "robz_af_detonate",
+      "tag": "af_det",
+      "p": "0.10..0.40 by load step nx_step1..7, rack hit x2 cap 0.8",
+      "after": "50 +-40 s",
+      "grade": "observe"
+     },
+     {
+      "what": "burn-out",
+      "popup": {
+       "key": "Burnt out",
+       "text": "Burnt out"
+      },
+      "tag": "af_burn",
+      "after": "11 s",
+      "grade": "observe"
+     }
+    ]
    },
-   "error": null,
-   "wait": 15,
+   "fire": {
+    "cmd": "rzt_fire",
+    "vol": "inventory",
+    "fallback": "mission actor_fire"
+   },
+   "source": "effects-131.md (RobZ 1.31 scripts read, file:line there)",
+   "tol": {
+    "kind": "min",
+    "min": 1
+   },
+   "wait": 110,
    "rows": [
     "N-158",
     "N-161",
@@ -66757,9 +67708,9 @@
     "N-178",
     "N-219"
    ],
+   "batch": 1,
    "id": "S29-004",
-   "batch": 4,
-   "mission": "b4_05"
+   "mission": "b1_03"
   },
   {
    "sys": "S30",
@@ -66770,9 +67721,8 @@
    "shooter": {
     "def": "pak36",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "37mm_pak36",
     "ammo": "bullet37 ap",
@@ -66782,8 +67732,12 @@
    "target": {
     "def": "gmc",
     "aim": "fuel",
+    "vol": "fuel",
     "az": 90,
-    "crew": [],
+    "crew": [
+     "mp/usa/vehicle_supporter",
+     "mp/usa/vehicle_supporter"
+    ],
     "count": 10,
     "watch": []
    },
@@ -66814,7 +67768,7 @@
    ],
    "id": "S30-001",
    "batch": 4,
-   "mission": "b4_05"
+   "mission": "b4_02"
   },
   {
    "sys": "S30",
@@ -66825,9 +67779,8 @@
    "shooter": {
     "def": "pak36",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "37mm_pak36",
     "ammo": "bullet37 ap",
@@ -66837,8 +67790,12 @@
    "target": {
     "def": "sdkfz251_1",
     "aim": "fuel",
+    "vol": null,
     "az": 90,
-    "crew": [],
+    "crew": [
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
+    ],
     "count": 10,
     "watch": []
    },
@@ -66867,7 +67824,7 @@
    ],
    "id": "S30-002",
    "batch": 4,
-   "mission": "b4_06"
+   "mission": "b4_02"
   },
   {
    "sys": "S30",
@@ -66878,9 +67835,8 @@
    "shooter": {
     "def": "pak36",
     "crew": [
-     "mp/rus/rifle",
-     "mp/rus/rifle",
-     "mp/rus/rifle"
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
     ],
     "weapon": "37mm_pak36",
     "ammo": "bullet37 ap",
@@ -66890,6 +67846,7 @@
    "target": {
     "def": "kubel",
     "aim": "fuel",
+    "vol": "fuel",
     "az": 90,
     "crew": [],
     "count": 10,
@@ -66922,7 +67879,7 @@
    ],
    "id": "S30-003",
    "batch": 4,
-   "mission": "b4_06"
+   "mission": "b4_03"
   },
   {
    "sys": "S21",
@@ -66933,10 +67890,11 @@
    "shooter": {
     "def": "pz4h",
     "crew": [
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
     ],
     "weapon": "75mm_kwk40(l48)",
     "ammo": "bullet75 apcbc",
@@ -66945,9 +67903,15 @@
    },
    "target": {
     "def": "stug3g",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 90,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman2",
+     "mp/ger/tankman2",
+     "mp/ger/tankman2",
+     "mp/ger/tankman"
+    ],
     "count": 3,
     "watch": []
    },
@@ -67372,10 +68336,11 @@
    "shooter": {
     "def": "pz4h",
     "crew": [
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman",
-     "mp/rus/tankman"
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
     ],
     "weapon": "75mm_kwk40(l48)",
     "ammo": "bullet75 apcbc",
@@ -67384,9 +68349,16 @@
    },
    "target": {
     "def": "pz5g",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 0,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 3,
     "watch": []
    },
@@ -67812,8 +68784,12 @@
    "target": {
     "def": "gmc",
     "aim": "body",
+    "vol": "body",
     "az": 90,
-    "crew": [],
+    "crew": [
+     "mp/usa/vehicle_supporter",
+     "mp/usa/vehicle_supporter"
+    ],
     "count": 1,
     "watch": []
    },
@@ -68061,8 +69037,12 @@
    "target": {
     "def": "gmc",
     "aim": "body",
+    "vol": "body",
     "az": 90,
-    "crew": [],
+    "crew": [
+     "mp/usa/vehicle_supporter",
+     "mp/usa/vehicle_supporter"
+    ],
     "count": 1,
     "watch": []
    },
@@ -68310,8 +69290,12 @@
    "target": {
     "def": "gmc",
     "aim": "body",
+    "vol": "body",
     "az": 90,
-    "crew": [],
+    "crew": [
+     "mp/usa/vehicle_supporter",
+     "mp/usa/vehicle_supporter"
+    ],
     "count": 1,
     "watch": []
    },
@@ -68559,8 +69543,12 @@
    "target": {
     "def": "sdkfz251_1",
     "aim": "body",
+    "vol": "body",
     "az": 90,
-    "crew": [],
+    "crew": [
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
+    ],
     "count": 1,
     "watch": []
    },
@@ -68873,8 +69861,12 @@
    "target": {
     "def": "sdkfz251_1",
     "aim": "body",
+    "vol": "body",
     "az": 90,
-    "crew": [],
+    "crew": [
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
+    ],
     "count": 1,
     "watch": []
    },
@@ -69187,8 +70179,12 @@
    "target": {
     "def": "sdkfz251_1",
     "aim": "body",
+    "vol": "body",
     "az": 90,
-    "crew": [],
+    "crew": [
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
+    ],
     "count": 1,
     "watch": []
    },
@@ -69500,9 +70496,13 @@
    },
    "target": {
     "def": "sdkfz222",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 90,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -69797,9 +70797,13 @@
    },
    "target": {
     "def": "sdkfz222",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 90,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -70093,9 +71097,13 @@
    },
    "target": {
     "def": "sdkfz222",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 90,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -70390,8 +71398,12 @@
    "target": {
     "def": "gmc",
     "aim": "body",
+    "vol": "body",
     "az": 90,
-    "crew": [],
+    "crew": [
+     "mp/usa/vehicle_supporter",
+     "mp/usa/vehicle_supporter"
+    ],
     "count": 1,
     "watch": []
    },
@@ -70639,8 +71651,12 @@
    "target": {
     "def": "gmc",
     "aim": "body",
+    "vol": "body",
     "az": 90,
-    "crew": [],
+    "crew": [
+     "mp/usa/vehicle_supporter",
+     "mp/usa/vehicle_supporter"
+    ],
     "count": 1,
     "watch": []
    },
@@ -70888,8 +71904,12 @@
    "target": {
     "def": "gmc",
     "aim": "body",
+    "vol": "body",
     "az": 90,
-    "crew": [],
+    "crew": [
+     "mp/usa/vehicle_supporter",
+     "mp/usa/vehicle_supporter"
+    ],
     "count": 1,
     "watch": []
    },
@@ -71137,8 +72157,12 @@
    "target": {
     "def": "sdkfz251_1",
     "aim": "body",
+    "vol": "body",
     "az": 90,
-    "crew": [],
+    "crew": [
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
+    ],
     "count": 1,
     "watch": []
    },
@@ -71452,8 +72476,12 @@
    "target": {
     "def": "sdkfz251_1",
     "aim": "body",
+    "vol": "body",
     "az": 90,
-    "crew": [],
+    "crew": [
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
+    ],
     "count": 1,
     "watch": []
    },
@@ -71766,8 +72794,12 @@
    "target": {
     "def": "sdkfz251_1",
     "aim": "body",
+    "vol": "body",
     "az": 90,
-    "crew": [],
+    "crew": [
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
+    ],
     "count": 1,
     "watch": []
    },
@@ -72079,9 +73111,13 @@
    },
    "target": {
     "def": "sdkfz222",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 90,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -72376,9 +73412,13 @@
    },
    "target": {
     "def": "sdkfz222",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 90,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -72673,9 +73713,13 @@
    },
    "target": {
     "def": "sdkfz222",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 90,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -72971,8 +74015,12 @@
    "target": {
     "def": "gmc",
     "aim": "body",
+    "vol": "body",
     "az": 90,
-    "crew": [],
+    "crew": [
+     "mp/usa/vehicle_supporter",
+     "mp/usa/vehicle_supporter"
+    ],
     "count": 1,
     "watch": []
    },
@@ -73200,8 +74248,12 @@
    "target": {
     "def": "gmc",
     "aim": "body",
+    "vol": "body",
     "az": 90,
-    "crew": [],
+    "crew": [
+     "mp/usa/vehicle_supporter",
+     "mp/usa/vehicle_supporter"
+    ],
     "count": 1,
     "watch": []
    },
@@ -73429,8 +74481,12 @@
    "target": {
     "def": "gmc",
     "aim": "body",
+    "vol": "body",
     "az": 90,
-    "crew": [],
+    "crew": [
+     "mp/usa/vehicle_supporter",
+     "mp/usa/vehicle_supporter"
+    ],
     "count": 1,
     "watch": []
    },
@@ -73658,8 +74714,12 @@
    "target": {
     "def": "sdkfz251_1",
     "aim": "body",
+    "vol": "body",
     "az": 90,
-    "crew": [],
+    "crew": [
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
+    ],
     "count": 1,
     "watch": []
    },
@@ -73957,8 +75017,12 @@
    "target": {
     "def": "sdkfz251_1",
     "aim": "body",
+    "vol": "body",
     "az": 90,
-    "crew": [],
+    "crew": [
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
+    ],
     "count": 1,
     "watch": []
    },
@@ -74252,8 +75316,12 @@
    "target": {
     "def": "sdkfz251_1",
     "aim": "body",
+    "vol": "body",
     "az": 90,
-    "crew": [],
+    "crew": [
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
+    ],
     "count": 1,
     "watch": []
    },
@@ -74546,9 +75614,13 @@
    },
    "target": {
     "def": "sdkfz222",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 90,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -74823,9 +75895,13 @@
    },
    "target": {
     "def": "sdkfz222",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 90,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -75100,9 +76176,13 @@
    },
    "target": {
     "def": "sdkfz222",
-    "aim": "body1",
+    "aim": "body",
+    "vol": "body1",
     "az": 90,
-    "crew": [],
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
     "count": 1,
     "watch": []
    },
@@ -75548,7 +76628,7 @@
    "control": true,
    "batch": 1,
    "id": "S17-001",
-   "mission": "b1_02"
+   "mission": "b1_08"
   },
   {
    "sys": "S17",
@@ -76352,9 +77432,9 @@
     "N-236"
    ],
    "control": false,
-   "batch": 1,
+   "batch": 2,
    "id": "S17-002",
-   "mission": "b1_02"
+   "mission": "b2_10"
   },
   {
    "sys": "S18",
@@ -76574,9 +77654,9 @@
    "error": null,
    "rows": [],
    "control": false,
-   "batch": 1,
+   "batch": 2,
    "id": "S18-001",
-   "mission": "b1_03"
+   "mission": "b2_10"
   },
   {
    "sys": "S17",
@@ -77380,9 +78460,9 @@
     "N-236"
    ],
    "control": false,
-   "batch": 1,
+   "batch": 2,
    "id": "S17-003",
-   "mission": "b1_03"
+   "mission": "b2_11"
   },
   {
    "sys": "S18",
@@ -77602,9 +78682,9 @@
    "error": null,
    "rows": [],
    "control": false,
-   "batch": 1,
+   "batch": 2,
    "id": "S18-002",
-   "mission": "b1_04"
+   "mission": "b2_11"
   },
   {
    "sys": "S17",
@@ -78408,9 +79488,9 @@
     "N-236"
    ],
    "control": false,
-   "batch": 1,
+   "batch": 2,
    "id": "S17-004",
-   "mission": "b1_04"
+   "mission": "b2_12"
   },
   {
    "sys": "S18",
@@ -78630,9 +79710,9 @@
    "error": null,
    "rows": [],
    "control": false,
-   "batch": 1,
+   "batch": 2,
    "id": "S18-003",
-   "mission": "b1_05"
+   "mission": "b2_12"
   },
   {
    "sys": "S17",
@@ -79441,9 +80521,9 @@
     "N-236"
    ],
    "control": false,
-   "batch": 1,
+   "batch": 2,
    "id": "S17-005",
-   "mission": "b1_05"
+   "mission": "b2_13"
   },
   {
    "sys": "S18",
@@ -79668,9 +80748,9 @@
    "error": null,
    "rows": [],
    "control": false,
-   "batch": 1,
+   "batch": 2,
    "id": "S18-004",
-   "mission": "b1_06"
+   "mission": "b2_13"
   },
   {
    "sys": "S17",
@@ -80484,9 +81564,9 @@
     "N-236"
    ],
    "control": false,
-   "batch": 1,
+   "batch": 2,
    "id": "S17-006",
-   "mission": "b1_06"
+   "mission": "b2_14"
   },
   {
    "sys": "S18",
@@ -80716,9 +81796,9 @@
    "error": null,
    "rows": [],
    "control": false,
-   "batch": 1,
+   "batch": 2,
    "id": "S18-005",
-   "mission": "b1_07"
+   "mission": "b2_14"
   },
   {
    "sys": "S17",
@@ -81532,9 +82612,9 @@
     "N-236"
    ],
    "control": false,
-   "batch": 1,
+   "batch": 2,
    "id": "S17-007",
-   "mission": "b1_07"
+   "mission": "b2_15"
   },
   {
    "sys": "S18",
@@ -81764,9 +82844,9 @@
    "error": null,
    "rows": [],
    "control": false,
-   "batch": 1,
+   "batch": 2,
    "id": "S18-006",
-   "mission": "b1_08"
+   "mission": "b2_15"
   },
   {
    "sys": "S17",
@@ -82575,9 +83655,9 @@
     "N-236"
    ],
    "control": false,
-   "batch": 1,
+   "batch": 2,
    "id": "S17-008",
-   "mission": "b1_08"
+   "mission": "b2_16"
   },
   {
    "sys": "S18",
@@ -82802,9 +83882,9 @@
    "error": null,
    "rows": [],
    "control": false,
-   "batch": 1,
+   "batch": 2,
    "id": "S18-007",
-   "mission": "b1_09"
+   "mission": "b2_16"
   },
   {
    "sys": "S17",
@@ -83613,9 +84693,9 @@
     "N-236"
    ],
    "control": false,
-   "batch": 1,
+   "batch": 2,
    "id": "S17-009",
-   "mission": "b1_09"
+   "mission": "b2_17"
   },
   {
    "sys": "S18",
@@ -83840,9 +84920,9 @@
    "error": null,
    "rows": [],
    "control": false,
-   "batch": 1,
+   "batch": 2,
    "id": "S18-008",
-   "mission": "b1_10"
+   "mission": "b2_17"
   },
   {
    "sys": "S17",
@@ -84646,9 +85726,9 @@
     "N-236"
    ],
    "control": false,
-   "batch": 1,
+   "batch": 2,
    "id": "S17-010",
-   "mission": "b1_10"
+   "mission": "b2_18"
   },
   {
    "sys": "S18",
@@ -84868,9 +85948,9 @@
    "error": null,
    "rows": [],
    "control": false,
-   "batch": 1,
+   "batch": 2,
    "id": "S18-009",
-   "mission": "b1_11"
+   "mission": "b2_18"
   },
   {
    "sys": "S17",
@@ -85674,9 +86754,9 @@
     "N-236"
    ],
    "control": false,
-   "batch": 1,
+   "batch": 2,
    "id": "S17-011",
-   "mission": "b1_11"
+   "mission": "b2_19"
   },
   {
    "sys": "S18",
@@ -85896,9 +86976,9 @@
    "error": null,
    "rows": [],
    "control": false,
-   "batch": 1,
+   "batch": 2,
    "id": "S18-010",
-   "mission": "b1_12"
+   "mission": "b2_19"
   },
   {
    "sys": "S17",
@@ -86697,9 +87777,9 @@
     "N-236"
    ],
    "control": false,
-   "batch": 1,
+   "batch": 2,
    "id": "S17-012",
-   "mission": "b1_12"
+   "mission": "b2_20"
   },
   {
    "sys": "S18",
@@ -86914,9 +87994,9 @@
    "error": null,
    "rows": [],
    "control": false,
-   "batch": 1,
+   "batch": 2,
    "id": "S18-011",
-   "mission": "b1_13"
+   "mission": "b2_20"
   },
   {
    "sys": "S17",
@@ -87710,9 +88790,9 @@
     "N-236"
    ],
    "control": false,
-   "batch": 1,
+   "batch": 2,
    "id": "S17-013",
-   "mission": "b1_13"
+   "mission": "b2_21"
   },
   {
    "sys": "S18",
@@ -87922,9 +89002,9 @@
    "error": null,
    "rows": [],
    "control": false,
-   "batch": 1,
+   "batch": 2,
    "id": "S18-012",
-   "mission": "b1_14"
+   "mission": "b2_21"
   },
   {
    "sys": "S19",
@@ -88727,7 +89807,7 @@
    "control": false,
    "batch": 4,
    "id": "S19-001",
-   "mission": "b4_07"
+   "mission": "b4_04"
   },
   {
    "sys": "S19",
@@ -89540,7 +90620,7 @@
    "control": false,
    "batch": 4,
    "id": "S19-002",
-   "mission": "b4_08"
+   "mission": "b4_05"
   },
   {
    "sys": "S12",
@@ -89603,7 +90683,7 @@
    "control": false,
    "batch": 4,
    "id": "S12-001",
-   "mission": "b4_08"
+   "mission": "b4_05"
   },
   {
    "sys": "S12",
@@ -89666,7 +90746,7 @@
    "control": false,
    "batch": 4,
    "id": "S12-002",
-   "mission": "b4_09"
+   "mission": "b4_06"
   },
   {
    "sys": "S12",
@@ -89739,7 +90819,7 @@
    "control": false,
    "batch": 4,
    "id": "S12-003",
-   "mission": "b4_09"
+   "mission": "b4_06"
   },
   {
    "sys": "S12",
@@ -89812,7 +90892,7 @@
    "control": false,
    "batch": 4,
    "id": "S12-004",
-   "mission": "b4_09"
+   "mission": "b4_06"
   },
   {
    "sys": "S12",
@@ -89885,7 +90965,7 @@
    "control": false,
    "batch": 4,
    "id": "S12-005",
-   "mission": "b4_09"
+   "mission": "b4_06"
   },
   {
    "sys": "S20",
@@ -90002,7 +91082,7 @@
    "control": false,
    "batch": 4,
    "id": "S20-001",
-   "mission": "b4_10"
+   "mission": "b4_07"
   },
   {
    "sys": "S20",
@@ -90119,7 +91199,7 @@
    "control": false,
    "batch": 4,
    "id": "S20-002",
-   "mission": "b4_11"
+   "mission": "b4_08"
   },
   {
    "sys": "S20",
@@ -90236,7 +91316,7 @@
    "control": false,
    "batch": 4,
    "id": "S20-003",
-   "mission": "b4_12"
+   "mission": "b4_09"
   },
   {
    "sys": "S20",
@@ -90353,7 +91433,7 @@
    "control": false,
    "batch": 4,
    "id": "S20-004",
-   "mission": "b4_13"
+   "mission": "b4_10"
   },
   {
    "sys": "S20",
@@ -90470,7 +91550,7 @@
    "control": false,
    "batch": 4,
    "id": "S20-005",
-   "mission": "b4_14"
+   "mission": "b4_11"
   },
   {
    "sys": "S22",
@@ -90544,7 +91624,7 @@
    "control": false,
    "batch": 4,
    "id": "S22-001",
-   "mission": "b4_15"
+   "mission": "b4_12"
   },
   {
    "sys": "S22",
@@ -90630,7 +91710,7 @@
    "control": false,
    "batch": 4,
    "id": "S22-002",
-   "mission": "b4_15"
+   "mission": "b4_12"
   },
   {
    "sys": "S22",
@@ -90716,7 +91796,7 @@
    "control": false,
    "batch": 4,
    "id": "S22-003",
-   "mission": "b4_15"
+   "mission": "b4_12"
   },
   {
    "sys": "S22",
@@ -90802,7 +91882,7 @@
    "control": false,
    "batch": 4,
    "id": "S22-004",
-   "mission": "b4_16"
+   "mission": "b4_13"
   },
   {
    "sys": "S22",
@@ -90886,7 +91966,7 @@
    "control": false,
    "batch": 4,
    "id": "S22-005",
-   "mission": "b4_16"
+   "mission": "b4_13"
   },
   {
    "sys": "S22",
@@ -90982,7 +92062,7 @@
    "control": false,
    "batch": 4,
    "id": "S22-006",
-   "mission": "b4_16"
+   "mission": "b4_13"
   },
   {
    "sys": "S22",
@@ -91078,7 +92158,7 @@
    "control": false,
    "batch": 4,
    "id": "S22-007",
-   "mission": "b4_17"
+   "mission": "b4_14"
   },
   {
    "sys": "S22",
@@ -91174,7 +92254,7 @@
    "control": false,
    "batch": 4,
    "id": "S22-008",
-   "mission": "b4_17"
+   "mission": "b4_14"
   },
   {
    "sys": "S22",
@@ -91253,7 +92333,7 @@
    "control": false,
    "batch": 4,
    "id": "S22-009",
-   "mission": "b4_17"
+   "mission": "b4_14"
   },
   {
    "sys": "S22",
@@ -91344,7 +92424,7 @@
    "control": false,
    "batch": 4,
    "id": "S22-010",
-   "mission": "b4_18"
+   "mission": "b4_15"
   },
   {
    "sys": "S22",
@@ -91435,7 +92515,7 @@
    "control": false,
    "batch": 4,
    "id": "S22-011",
-   "mission": "b4_18"
+   "mission": "b4_15"
   },
   {
    "sys": "S22",
@@ -91526,7 +92606,7 @@
    "control": false,
    "batch": 4,
    "id": "S22-012",
-   "mission": "b4_18"
+   "mission": "b4_15"
   },
   {
    "sys": "S24",
@@ -91583,7 +92663,7 @@
    "control": false,
    "batch": 4,
    "id": "S24-001",
-   "mission": "b4_19"
+   "mission": "b4_16"
   },
   {
    "sys": "S24",
@@ -91643,7 +92723,7 @@
    "control": false,
    "batch": 4,
    "id": "S24-002",
-   "mission": "b4_20"
+   "mission": "b4_17"
   },
   {
    "sys": "S25",
@@ -92018,7 +93098,7 @@
    "control": false,
    "batch": 4,
    "id": "S25-001",
-   "mission": "b4_21"
+   "mission": "b4_18"
   },
   {
    "sys": "S25",
@@ -92388,7 +93468,7 @@
    "control": false,
    "batch": 4,
    "id": "S25-002",
-   "mission": "b4_21"
+   "mission": "b4_18"
   },
   {
    "sys": "S25",
@@ -92763,7 +93843,7 @@
    "control": false,
    "batch": 4,
    "id": "S25-003",
-   "mission": "b4_22"
+   "mission": "b4_19"
   },
   {
    "sys": "S25",
@@ -93138,7 +94218,7 @@
    "control": false,
    "batch": 4,
    "id": "S25-004",
-   "mission": "b4_22"
+   "mission": "b4_19"
   },
   {
    "sys": "S25",
@@ -93513,7 +94593,7 @@
    "control": false,
    "batch": 4,
    "id": "S25-005",
-   "mission": "b4_23"
+   "mission": "b4_20"
   },
   {
    "sys": "S25",
@@ -93893,7 +94973,7 @@
    "control": false,
    "batch": 4,
    "id": "S25-006",
-   "mission": "b4_23"
+   "mission": "b4_20"
   },
   {
    "sys": "S25",
@@ -94273,7 +95353,7 @@
    "control": false,
    "batch": 4,
    "id": "S25-007",
-   "mission": "b4_24"
+   "mission": "b4_21"
   },
   {
    "sys": "S25",
@@ -94331,7 +95411,7 @@
    "control": false,
    "batch": 4,
    "id": "S25-008",
-   "mission": "b4_24"
+   "mission": "b4_21"
   },
   {
    "sys": "S25",
@@ -94394,7 +95474,7 @@
    "control": false,
    "batch": 4,
    "id": "S25-009",
-   "mission": "b4_25"
+   "mission": "b4_22"
   },
   {
    "sys": "S25",
@@ -94452,7 +95532,7 @@
    "control": false,
    "batch": 4,
    "id": "S25-010",
-   "mission": "b4_25"
+   "mission": "b4_22"
   },
   {
    "sys": "S25",
@@ -94510,7 +95590,7 @@
    "control": false,
    "batch": 4,
    "id": "S25-011",
-   "mission": "b4_26"
+   "mission": "b4_23"
   },
   {
    "sys": "S25",
@@ -94568,7 +95648,7 @@
    "control": false,
    "batch": 4,
    "id": "S25-012",
-   "mission": "b4_26"
+   "mission": "b4_23"
   },
   {
    "sys": "S25",
@@ -94631,7 +95711,7 @@
    "control": false,
    "batch": 4,
    "id": "S25-013",
-   "mission": "b4_27"
+   "mission": "b4_24"
   },
   {
    "sys": "S26",
@@ -94796,7 +95876,7 @@
    "control": false,
    "batch": 4,
    "id": "S26-001",
-   "mission": "b4_27"
+   "mission": "b4_24"
   },
   {
    "sys": "S26",
@@ -94961,7 +96041,7 @@
    "control": false,
    "batch": 4,
    "id": "S26-002",
-   "mission": "b4_28"
+   "mission": "b4_25"
   },
   {
    "sys": "S26",
@@ -95126,7 +96206,7 @@
    "control": false,
    "batch": 4,
    "id": "S26-003",
-   "mission": "b4_28"
+   "mission": "b4_25"
   },
   {
    "sys": "S27",
@@ -95183,7 +96263,7 @@
    "control": false,
    "batch": 4,
    "id": "S27-001",
-   "mission": "b4_29"
+   "mission": "b4_26"
   },
   {
    "sys": "S27",
@@ -95240,7 +96320,7 @@
    "control": false,
    "batch": 4,
    "id": "S27-002",
-   "mission": "b4_30"
+   "mission": "b4_27"
   },
   {
    "sys": "S27",
@@ -95302,7 +96382,7 @@
    "control": false,
    "batch": 4,
    "id": "S27-003",
-   "mission": "b4_31"
+   "mission": "b4_28"
   },
   {
    "sys": "S27",
@@ -95359,7 +96439,7 @@
    "control": false,
    "batch": 4,
    "id": "S27-004",
-   "mission": "b4_32"
+   "mission": "b4_29"
   },
   {
    "sys": "S28",
@@ -95490,7 +96570,7 @@
    "control": false,
    "batch": 4,
    "id": "S28-001",
-   "mission": "b4_33"
+   "mission": "b4_30"
   },
   {
    "sys": "S28",
@@ -95627,7 +96707,7 @@
    "control": false,
    "batch": 4,
    "id": "S28-002",
-   "mission": "b4_34"
+   "mission": "b4_31"
   },
   {
    "sys": "S28",
@@ -95764,7 +96844,7 @@
    "control": false,
    "batch": 4,
    "id": "S28-003",
-   "mission": "b4_35"
+   "mission": "b4_32"
   },
   {
    "sys": "S29",
@@ -95907,9 +96987,9 @@
    "error": null,
    "rows": [],
    "control": false,
-   "batch": 4,
+   "batch": 1,
    "id": "S29-005",
-   "mission": "b4_35"
+   "mission": "b1_08"
   },
   {
    "sys": "S29",
@@ -96052,9 +97132,9 @@
    "error": null,
    "rows": [],
    "control": false,
-   "batch": 4,
+   "batch": 1,
    "id": "S29-006",
-   "mission": "b4_36"
+   "mission": "b1_08"
   },
   {
    "sys": "S29",
@@ -96197,9 +97277,9 @@
    "error": null,
    "rows": [],
    "control": false,
-   "batch": 4,
+   "batch": 1,
    "id": "S29-007",
-   "mission": "b4_36"
+   "mission": "b1_08"
   },
   {
    "sys": "S29",
@@ -96342,9 +97422,9 @@
    "error": null,
    "rows": [],
    "control": false,
-   "batch": 4,
+   "batch": 1,
    "id": "S29-008",
-   "mission": "b4_36"
+   "mission": "b1_08"
   },
   {
    "sys": "S29",
@@ -96471,9 +97551,9 @@
    "error": null,
    "rows": [],
    "control": false,
-   "batch": 4,
+   "batch": 1,
    "id": "S29-009",
-   "mission": "b4_36"
+   "mission": "b1_08"
   },
   {
    "sys": "S29",
@@ -96606,9 +97686,9 @@
    "error": null,
    "rows": [],
    "control": false,
-   "batch": 4,
+   "batch": 1,
    "id": "S29-010",
-   "mission": "b4_36"
+   "mission": "b1_09"
   },
   {
    "sys": "S29",
@@ -96751,9 +97831,9 @@
    "error": null,
    "rows": [],
    "control": false,
-   "batch": 4,
+   "batch": 1,
    "id": "S29-011",
-   "mission": "b4_36"
+   "mission": "b1_09"
   },
   {
    "sys": "S29",
@@ -96896,9 +97976,9 @@
    "error": null,
    "rows": [],
    "control": false,
-   "batch": 4,
+   "batch": 1,
    "id": "S29-012",
-   "mission": "b4_37"
+   "mission": "b1_09"
   },
   {
    "sys": "S29",
@@ -97041,9 +98121,9 @@
    "error": null,
    "rows": [],
    "control": false,
-   "batch": 4,
+   "batch": 1,
    "id": "S29-013",
-   "mission": "b4_37"
+   "mission": "b1_09"
   },
   {
    "sys": "S32",
@@ -97151,6 +98231,1947 @@
    "batch": 4
   },
   {
+   "sys": "E01",
+   "title": "MUST spall: 37 Pak 36 AP on Pz IV H hull front (no pierce)",
+   "kind": "pen",
+   "grade": "effect",
+   "N": 20,
+   "shooter": {
+    "def": "pak36",
+    "crew": [
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
+    ],
+    "weapon": "37mm_pak36",
+    "item": "ammo bullet37 ger ap",
+    "kind": "gun"
+   },
+   "target": {
+    "def": "pz4h",
+    "aim": "body",
+    "az": 0,
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
+    "count": 10,
+    "watch": [],
+    "vol": "body1"
+   },
+   "distM": 100,
+   "expect": {
+    "summary": {
+     "must": true,
+     "popups": [
+      "Internal spalling"
+     ]
+    },
+    "must": true,
+    "popups": [
+     {
+      "key": "Internal spalling",
+      "text": "Internal spalling"
+     }
+    ],
+    "notPopups": [
+     {
+      "key": "Penetration",
+      "text": "Penetration"
+     }
+    ],
+    "handlers": [
+     "damage_process_bullet_hit"
+    ],
+    "tags": [
+     "sp_pend"
+    ]
+   },
+   "fire": {
+    "cmd": "rzt_fire",
+    "vol": "body",
+    "fallback": "mission actor_fire"
+   },
+   "source": "effects-131.md (RobZ 1.31 scripts read, file:line there)",
+   "tol": {
+    "kind": "min",
+    "min": 1
+   },
+   "wait": 15,
+   "rows": [],
+   "batch": 1,
+   "id": "E01-001",
+   "mission": "b1_03"
+  },
+  {
+   "sys": "E01",
+   "title": "MUST-NOT spall / fires: 75 Pak 40 APCBC on Pz IV H left track",
+   "kind": "pen",
+   "grade": "effect",
+   "N": 10,
+   "shooter": {
+    "def": "pak40",
+    "crew": [
+     "mp/rus/rifle",
+     "mp/rus/rifle",
+     "mp/rus/rifle"
+    ],
+    "weapon": "75mm_pak40",
+    "item": "ammo bullet75 gerp apcbc",
+    "kind": "gun"
+   },
+   "target": {
+    "def": "pz4h",
+    "aim": "trackleft",
+    "az": 90,
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
+    "count": 10,
+    "watch": [],
+    "vol": "trackleft"
+   },
+   "distM": 100,
+   "expect": {
+    "summary": {
+     "must": false,
+     "popups": [
+      "Internal spalling",
+      "Knocked out",
+      "Ammunition fire: knocked out",
+      "Burnt out",
+      "Engine fire"
+     ]
+    },
+    "must": false,
+    "popups": [
+     {
+      "key": "Internal spalling",
+      "text": "Internal spalling"
+     },
+     {
+      "key": "Knocked out",
+      "text": "Knocked out"
+     },
+     {
+      "key": "Ammunition fire: knocked out",
+      "text": "Ammunition fire: knocked out"
+     },
+     {
+      "key": "Burnt out",
+      "text": "Burnt out"
+     },
+     {
+      "key": "Engine fire",
+      "text": "Engine fire"
+     }
+    ]
+   },
+   "fire": {
+    "cmd": "rzt_fire",
+    "vol": "trackleft",
+    "fallback": "mission actor_fire"
+   },
+   "source": "effects-131.md (RobZ 1.31 scripts read, file:line there)",
+   "tol": {
+    "kind": "zero",
+    "min": 1
+   },
+   "wait": 15,
+   "rows": [],
+   "batch": 1,
+   "id": "E01-002",
+   "mission": "b1_03"
+  },
+  {
+   "sys": "E02",
+   "title": "MUST spall knock-out: 37 Pak 36 AP on Pz IV H hull front (no pierce, rand x0.3)",
+   "kind": "pen",
+   "grade": "effect",
+   "N": 30,
+   "shooter": {
+    "def": "pak36",
+    "crew": [
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
+    ],
+    "weapon": "37mm_pak36",
+    "item": "ammo bullet37 ger ap",
+    "kind": "gun"
+   },
+   "target": {
+    "def": "pz4h",
+    "aim": "body",
+    "az": 0,
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
+    "count": 10,
+    "watch": [],
+    "vol": "body1"
+   },
+   "distM": 100,
+   "expect": {
+    "summary": {
+     "must": true,
+     "popups": [
+      "Knocked out"
+     ]
+    },
+    "must": true,
+    "grade": "observe",
+    "popups": [
+     {
+      "key": "Knocked out",
+      "text": "Knocked out"
+     }
+    ],
+    "note": "table said az 180: a rear pierce removes sp_pend, so the front is used"
+   },
+   "fire": {
+    "cmd": "rzt_fire",
+    "vol": "body",
+    "fallback": "mission actor_fire"
+   },
+   "source": "effects-131.md (RobZ 1.31 scripts read, file:line there)",
+   "tol": {
+    "kind": "min",
+    "min": 1
+   },
+   "wait": 15,
+   "rows": [],
+   "batch": 1,
+   "id": "E02-001",
+   "mission": "b1_04"
+  },
+  {
+   "sys": "E07",
+   "title": "MUST engine fire (+ put out, spread): 75 Pak 40 APCBC on Pz IV H engine from behind",
+   "kind": "pen",
+   "grade": "effect",
+   "N": 20,
+   "shooter": {
+    "def": "pak40",
+    "crew": [
+     "mp/rus/rifle",
+     "mp/rus/rifle",
+     "mp/rus/rifle"
+    ],
+    "weapon": "75mm_pak40",
+    "item": "ammo bullet75 gerp apcbc",
+    "kind": "gun"
+   },
+   "target": {
+    "def": "pz4h",
+    "aim": "engine",
+    "az": 180,
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
+    "count": 10,
+    "watch": [],
+    "vol": "engine"
+   },
+   "distM": 100,
+   "expect": {
+    "summary": {
+     "must": true,
+     "popups": [
+      "Engine fire"
+     ]
+    },
+    "must": true,
+    "popups": [
+     {
+      "key": "Engine fire",
+      "text": "Engine fire"
+     }
+    ],
+    "handlers": [
+     "robz_fire_engine_pierce",
+     "robz_fire_engine"
+    ],
+    "tags": [
+     "fr_eng"
+    ],
+    "cells": [
+     {
+      "what": "put out",
+      "popup": {
+       "key": "Engine fire put out",
+       "text": "Engine fire put out"
+      },
+      "p": 0.5,
+      "after": "10 s",
+      "grade": "observe"
+     },
+     {
+      "what": "spread",
+      "popup": {
+       "key": "Fire in the fighting compartment: knocked out",
+       "text": "Fire in the fighting compartment: knocked out"
+      },
+      "grade": "observe"
+     }
+    ]
+   },
+   "fire": {
+    "cmd": "rzt_fire",
+    "vol": "engine",
+    "fallback": "mission actor_fire"
+   },
+   "source": "effects-131.md (RobZ 1.31 scripts read, file:line there)",
+   "tol": {
+    "kind": "min",
+    "min": 1
+   },
+   "wait": 25,
+   "rows": [],
+   "batch": 1,
+   "id": "E07-001",
+   "mission": "b1_04"
+  },
+  {
+   "sys": "E09",
+   "title": "MUST electrical fire (0.03 per pierce): 88 KwK 43 APCBC on T-34 hull front",
+   "kind": "pen",
+   "grade": "effect",
+   "N": 60,
+   "shooter": {
+    "def": "pz6bh",
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
+    "weapon": "88mm_kwk43",
+    "item": "ammo bullet88 gerl apcbc",
+    "kind": "tank"
+   },
+   "target": {
+    "def": "t34_2",
+    "aim": "body",
+    "az": 0,
+    "crew": [
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman2"
+    ],
+    "count": 10,
+    "watch": [],
+    "vol": "body1"
+   },
+   "distM": 100,
+   "expect": {
+    "summary": {
+     "must": true,
+     "popups": [
+      "Electrical fire"
+     ]
+    },
+    "must": true,
+    "grade": "observe",
+    "popups": [
+     {
+      "key": "Electrical fire",
+      "text": "Electrical fire"
+     }
+    ],
+    "tags": [
+     "fr_elec"
+    ],
+    "cells": [
+     {
+      "what": "put out",
+      "popup": {
+       "key": "Electrical fire put out",
+       "text": "Electrical fire put out"
+      },
+      "p": 0.7,
+      "grade": "observe"
+     }
+    ]
+   },
+   "fire": {
+    "cmd": "rzt_fire",
+    "vol": "body",
+    "fallback": "mission actor_fire"
+   },
+   "source": "effects-131.md (RobZ 1.31 scripts read, file:line there)",
+   "tol": {
+    "kind": "min",
+    "min": 1
+   },
+   "wait": 12,
+   "rows": [],
+   "batch": 1,
+   "id": "E09-001",
+   "mission": "b1_04"
+  },
+  {
+   "sys": "E13",
+   "title": "MUST fittings (+ ring, barrel, sight): 122 D-25 HE on Pz IV H turret front",
+   "kind": "pen",
+   "grade": "effect",
+   "N": 10,
+   "shooter": {
+    "def": "is2",
+    "crew": [
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman2"
+    ],
+    "weapon": "122mm_d25",
+    "item": "ammo bullet122 rusl fg",
+    "kind": "tank"
+   },
+   "target": {
+    "def": "pz4h",
+    "aim": "turret",
+    "az": 0,
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
+    "count": 10,
+    "watch": [],
+    "vol": "turret"
+   },
+   "distM": 100,
+   "expect": {
+    "summary": {
+     "must": true,
+     "popups": [
+      "Fittings damaged: vision blocks, periscopes, hatches"
+     ]
+    },
+    "must": true,
+    "popups": [
+     {
+      "key": "Fittings damaged: vision blocks, periscopes, hatches",
+      "text": "Fittings damaged: vision blocks, periscopes, hatches"
+     }
+    ],
+    "cells": [
+     {
+      "what": "Turret ring jammed",
+      "popup": {
+       "key": "Turret ring jammed",
+       "text": "Turret ring jammed"
+      },
+      "grade": "observe"
+     },
+     {
+      "what": "Turret ring bent",
+      "popup": {
+       "key": "Turret ring bent",
+       "text": "Turret ring bent"
+      },
+      "grade": "observe"
+     },
+     {
+      "what": "Gun barrel destroyed",
+      "popup": {
+       "key": "Gun barrel destroyed",
+       "text": "Gun barrel destroyed"
+      },
+      "grade": "observe"
+     },
+     {
+      "what": "Gun sight destroyed",
+      "popup": {
+       "key": "Gun sight destroyed",
+       "text": "Gun sight destroyed"
+      },
+      "grade": "observe"
+     }
+    ]
+   },
+   "fire": {
+    "cmd": "rzt_fire",
+    "vol": "turret",
+    "fallback": "mission actor_fire"
+   },
+   "source": "effects-131.md (RobZ 1.31 scripts read, file:line there)",
+   "tol": {
+    "kind": "min",
+    "min": 1
+   },
+   "wait": 12,
+   "rows": [],
+   "batch": 1,
+   "id": "E13-001",
+   "mission": "b1_04"
+  },
+  {
+   "sys": "E18",
+   "title": "MUST transmission / suspension: 122 D-25 HE on Pz IV H hull front",
+   "kind": "pen",
+   "grade": "effect",
+   "N": 10,
+   "shooter": {
+    "def": "is2",
+    "crew": [
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman2"
+    ],
+    "weapon": "122mm_d25",
+    "item": "ammo bullet122 rusl fg",
+    "kind": "tank"
+   },
+   "target": {
+    "def": "pz4h",
+    "aim": "body",
+    "az": 0,
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
+    "count": 10,
+    "watch": [],
+    "vol": "body1"
+   },
+   "distM": 100,
+   "expect": {
+    "summary": {
+     "must": true,
+     "popups": [
+      "Suspension damaged: torsion bars broken"
+     ]
+    },
+    "must": true,
+    "popups": [
+     {
+      "key": "Suspension damaged: torsion bars broken",
+      "text": "Suspension damaged: torsion bars broken"
+     }
+    ],
+    "tags": [
+     "mod_susp_gone",
+     "transmission_destroyed"
+    ],
+    "note": "transmission popup is the vanilla one [I]: tag only"
+   },
+   "fire": {
+    "cmd": "rzt_fire",
+    "vol": "body",
+    "fallback": "mission actor_fire"
+   },
+   "source": "effects-131.md (RobZ 1.31 scripts read, file:line there)",
+   "tol": {
+    "kind": "min",
+    "min": 1
+   },
+   "wait": 12,
+   "rows": [],
+   "batch": 1,
+   "id": "E18-001",
+   "mission": "b1_05"
+  },
+  {
+   "sys": "E19",
+   "title": "MUST engine destroyed: 122 D-25 HE on Pz IV H engine from behind",
+   "kind": "pen",
+   "grade": "effect",
+   "N": 10,
+   "shooter": {
+    "def": "is2",
+    "crew": [
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman2"
+    ],
+    "weapon": "122mm_d25",
+    "item": "ammo bullet122 rusl fg",
+    "kind": "tank"
+   },
+   "target": {
+    "def": "pz4h",
+    "aim": "engine",
+    "az": 180,
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
+    "count": 10,
+    "watch": [],
+    "vol": "engine"
+   },
+   "distM": 100,
+   "expect": {
+    "summary": {
+     "must": true,
+     "popups": [
+      "Engine destroyed"
+     ]
+    },
+    "must": true,
+    "popups": [
+     {
+      "key": "Engine destroyed",
+      "text": "Engine destroyed"
+     }
+    ],
+    "tags": [
+     "mod_engine_gone"
+    ]
+   },
+   "fire": {
+    "cmd": "rzt_fire",
+    "vol": "engine",
+    "fallback": "mission actor_fire"
+   },
+   "source": "effects-131.md (RobZ 1.31 scripts read, file:line there)",
+   "tol": {
+    "kind": "min",
+    "min": 1
+   },
+   "wait": 12,
+   "rows": [],
+   "batch": 1,
+   "id": "E19-001",
+   "mission": "b1_05"
+  },
+  {
+   "sys": "E20",
+   "title": "MUST gun big hit: 75 Pak 40 APCBC on a crewed Pak 36 gun",
+   "kind": "pen",
+   "grade": "effect",
+   "N": 10,
+   "shooter": {
+    "def": "pak40",
+    "crew": [
+     "mp/rus/rifle",
+     "mp/rus/rifle",
+     "mp/rus/rifle"
+    ],
+    "weapon": "75mm_pak40",
+    "item": "ammo bullet75 gerp apcbc",
+    "kind": "gun"
+   },
+   "target": {
+    "def": "pak36",
+    "aim": "gun",
+    "az": 0,
+    "crew": [
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
+    ],
+    "count": 10,
+    "watch": [],
+    "vol": "gun"
+   },
+   "distM": 100,
+   "expect": {
+    "summary": {
+     "must": true,
+     "popups": [
+      "Main gun destroyed"
+     ]
+    },
+    "must": true,
+    "popups": [
+     {
+      "key": "component/gun_destroyed",
+      "text": "Main gun destroyed"
+     }
+    ],
+    "tags": [
+     "robz_gun_bighit"
+    ]
+   },
+   "fire": {
+    "cmd": "rzt_fire",
+    "vol": "gun",
+    "fallback": "mission actor_fire"
+   },
+   "source": "effects-131.md (RobZ 1.31 scripts read, file:line there)",
+   "tol": {
+    "kind": "min",
+    "min": 1
+   },
+   "wait": 15,
+   "rows": [],
+   "batch": 1,
+   "id": "E20-001",
+   "mission": "b1_05"
+  },
+  {
+   "sys": "E20",
+   "title": "MUST-NOT gun big hit: 37 Pak 36 AP on IS-2 gun (round class 2 < 4 + 2)",
+   "kind": "pen",
+   "grade": "effect",
+   "N": 10,
+   "shooter": {
+    "def": "pak36",
+    "crew": [
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
+    ],
+    "weapon": "37mm_pak36",
+    "item": "ammo bullet37 ger ap",
+    "kind": "gun"
+   },
+   "target": {
+    "def": "is2",
+    "aim": "gun",
+    "az": 0,
+    "crew": [
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman2"
+    ],
+    "count": 10,
+    "watch": [],
+    "vol": "gun"
+   },
+   "distM": 100,
+   "expect": {
+    "summary": {
+     "must": false,
+     "popups": [
+      "Main gun destroyed"
+     ]
+    },
+    "must": false,
+    "popups": [
+     {
+      "key": "component/gun_destroyed",
+      "text": "Main gun destroyed"
+     }
+    ],
+    "tags": [
+     "robz_gun_bighit"
+    ]
+   },
+   "fire": {
+    "cmd": "rzt_fire",
+    "vol": "gun",
+    "fallback": "mission actor_fire"
+   },
+   "source": "effects-131.md (RobZ 1.31 scripts read, file:line there)",
+   "tol": {
+    "kind": "zero",
+    "min": 1
+   },
+   "wait": 15,
+   "rows": [],
+   "batch": 1,
+   "id": "E20-002",
+   "mission": "b1_05"
+  },
+  {
+   "sys": "E21",
+   "title": "MUST rocket launcher break + cook-off: 37 Pak 36 AP on BM-13 launcher",
+   "kind": "pen",
+   "grade": "effect",
+   "N": 5,
+   "shooter": {
+    "def": "pak36",
+    "crew": [
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
+    ],
+    "weapon": "37mm_pak36",
+    "item": "ammo bullet37 ger ap",
+    "kind": "gun"
+   },
+   "target": {
+    "def": "bm13",
+    "aim": "gun",
+    "az": 90,
+    "crew": [
+     "mp/rus/vehicle_supporter_41",
+     "mp/rus/vehicle_supporter_41"
+    ],
+    "count": 5,
+    "watch": [],
+    "vol": "gun"
+   },
+   "distM": 100,
+   "expect": {
+    "summary": {
+     "must": true,
+     "popups": [
+      "Main gun damaged"
+     ]
+    },
+    "must": true,
+    "popups": [
+     {
+      "key": "component/gun_broken",
+      "text": "Main gun damaged"
+     }
+    ],
+    "tags": [
+     "rl_fired"
+    ]
+   },
+   "fire": {
+    "cmd": "rzt_fire",
+    "vol": "gun",
+    "fallback": "mission actor_fire"
+   },
+   "source": "effects-131.md (RobZ 1.31 scripts read, file:line there)",
+   "tol": {
+    "kind": "min",
+    "min": 1
+   },
+   "wait": 15,
+   "rows": [],
+   "batch": 1,
+   "id": "E21-001",
+   "mission": "b1_06"
+  },
+  {
+   "sys": "E21",
+   "title": "MUST-NOT rocket launcher: rifle bullets on BM-13 body",
+   "kind": "inf",
+   "grade": "effect",
+   "N": 30,
+   "shooter": {
+    "def": null,
+    "breed": "mp/ger/rifle",
+    "kind": "inf"
+   },
+   "target": {
+    "def": "bm13",
+    "aim": "body",
+    "az": 90,
+    "crew": [
+     "mp/rus/vehicle_supporter_41",
+     "mp/rus/vehicle_supporter_41"
+    ],
+    "count": 1,
+    "watch": [],
+    "vol": "body"
+   },
+   "distM": 50,
+   "expect": {
+    "summary": {
+     "must": false,
+     "popups": [
+      "Main gun damaged"
+     ]
+    },
+    "must": false,
+    "popups": [
+     {
+      "key": "component/gun_broken",
+      "text": "Main gun damaged"
+     }
+    ]
+   },
+   "fire": {
+    "cmd": "rzt_fire",
+    "vol": "body",
+    "fallback": "mission actor_fire"
+   },
+   "source": "effects-131.md (RobZ 1.31 scripts read)",
+   "tol": {
+    "kind": "zero",
+    "min": 1
+   },
+   "wait": 12,
+   "rows": [],
+   "batch": 1,
+   "note": "infantry shooter: the breed carries its own weapon [T]",
+   "id": "E21-002",
+   "mission": "b1_06"
+  },
+  {
+   "sys": "E24",
+   "title": "MUST burst inside (open top): grenade thrower at Marder III",
+   "kind": "inf",
+   "grade": "effect",
+   "N": 5,
+   "shooter": {
+    "def": null,
+    "breed": "mp/ger/rifle",
+    "kind": "inf"
+   },
+   "target": {
+    "def": "marder_3m",
+    "aim": "top",
+    "az": 180,
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
+    "count": 1,
+    "watch": [],
+    "vol": null
+   },
+   "distM": 15,
+   "expect": {
+    "summary": {
+     "must": true,
+     "popups": [
+      "Burst inside the fighting compartment"
+     ]
+    },
+    "must": true,
+    "grade": "observe",
+    "popups": [
+     {
+      "key": "Burst inside the fighting compartment",
+      "text": "Burst inside the fighting compartment"
+     }
+    ],
+    "note": "AI throw; the breed carrying grenades is [T]"
+   },
+   "fire": {
+    "cmd": "rzt_fire",
+    "vol": "top",
+    "fallback": "mission actor_fire"
+   },
+   "source": "effects-131.md (RobZ 1.31 scripts read)",
+   "tol": {
+    "kind": "min",
+    "min": 1
+   },
+   "wait": 12,
+   "rows": [],
+   "batch": 1,
+   "note": "infantry shooter: the breed carries its own weapon [T]",
+   "id": "E24-001",
+   "mission": "b1_06"
+  },
+  {
+   "sys": "E24",
+   "title": "MUST-NOT burst inside: grenade thrower at a closed Pz IV H",
+   "kind": "inf",
+   "grade": "effect",
+   "N": 5,
+   "shooter": {
+    "def": null,
+    "breed": "mp/ger/rifle",
+    "kind": "inf"
+   },
+   "target": {
+    "def": "pz4h",
+    "aim": "top",
+    "az": 180,
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
+    "count": 1,
+    "watch": [],
+    "vol": null
+   },
+   "distM": 15,
+   "expect": {
+    "summary": {
+     "must": false,
+     "popups": [
+      "Burst inside the fighting compartment"
+     ]
+    },
+    "must": false,
+    "popups": [
+     {
+      "key": "Burst inside the fighting compartment",
+      "text": "Burst inside the fighting compartment"
+     }
+    ]
+   },
+   "fire": {
+    "cmd": "rzt_fire",
+    "vol": "top",
+    "fallback": "mission actor_fire"
+   },
+   "source": "effects-131.md (RobZ 1.31 scripts read)",
+   "tol": {
+    "kind": "zero",
+    "min": 1
+   },
+   "wait": 12,
+   "rows": [],
+   "batch": 1,
+   "note": "infantry shooter: the breed carries its own weapon [T]",
+   "id": "E24-002",
+   "mission": "b1_06"
+  },
+  {
+   "sys": "E25",
+   "title": "MUST fire bottle inside: molotov thrower at Marder III",
+   "kind": "inf",
+   "grade": "effect",
+   "N": 5,
+   "shooter": {
+    "def": null,
+    "breed": "mp/rus/rifle",
+    "kind": "inf"
+   },
+   "target": {
+    "def": "marder_3m",
+    "aim": "top",
+    "az": 180,
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
+    "count": 1,
+    "watch": [],
+    "vol": null
+   },
+   "distM": 15,
+   "expect": {
+    "summary": {
+     "must": true,
+     "popups": [
+      "Fire bottle broke inside the fighting compartment"
+     ]
+    },
+    "must": true,
+    "grade": "observe",
+    "popups": [
+     {
+      "key": "Fire bottle broke inside the fighting compartment",
+      "text": "Fire bottle broke inside the fighting compartment"
+     }
+    ],
+    "note": "AI throw; the breed carrying molotovs is [T]"
+   },
+   "fire": {
+    "cmd": "rzt_fire",
+    "vol": "top",
+    "fallback": "mission actor_fire"
+   },
+   "source": "effects-131.md (RobZ 1.31 scripts read)",
+   "tol": {
+    "kind": "min",
+    "min": 1
+   },
+   "wait": 12,
+   "rows": [],
+   "batch": 1,
+   "note": "infantry shooter: the breed carries its own weapon [T]",
+   "id": "E25-001",
+   "mission": "b1_06"
+  },
+  {
+   "sys": "E25",
+   "title": "MUST-NOT fire bottle inside: molotov thrower at a closed Pz IV H",
+   "kind": "inf",
+   "grade": "effect",
+   "N": 5,
+   "shooter": {
+    "def": null,
+    "breed": "mp/rus/rifle",
+    "kind": "inf"
+   },
+   "target": {
+    "def": "pz4h",
+    "aim": "top",
+    "az": 180,
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
+    "count": 1,
+    "watch": [],
+    "vol": null
+   },
+   "distM": 15,
+   "expect": {
+    "summary": {
+     "must": false,
+     "popups": [
+      "Fire bottle broke inside the fighting compartment"
+     ]
+    },
+    "must": false,
+    "popups": [
+     {
+      "key": "Fire bottle broke inside the fighting compartment",
+      "text": "Fire bottle broke inside the fighting compartment"
+     }
+    ]
+   },
+   "fire": {
+    "cmd": "rzt_fire",
+    "vol": "top",
+    "fallback": "mission actor_fire"
+   },
+   "source": "effects-131.md (RobZ 1.31 scripts read)",
+   "tol": {
+    "kind": "zero",
+    "min": 1
+   },
+   "wait": 12,
+   "rows": [],
+   "batch": 1,
+   "note": "infantry shooter: the breed carries its own weapon [T]",
+   "id": "E25-002",
+   "mission": "b1_06"
+  },
+  {
+   "sys": "E26",
+   "title": "MUST-NOT car engine break: rifle bullets on GMC body (not engine)",
+   "kind": "inf",
+   "grade": "effect",
+   "N": 30,
+   "shooter": {
+    "def": null,
+    "breed": "mp/ger/rifle",
+    "kind": "inf"
+   },
+   "target": {
+    "def": "gmc",
+    "aim": "body",
+    "az": 90,
+    "crew": [
+     "mp/usa/vehicle_supporter",
+     "mp/usa/vehicle_supporter"
+    ],
+    "count": 1,
+    "watch": [],
+    "vol": "body"
+   },
+   "distM": 50,
+   "expect": {
+    "summary": {
+     "must": false,
+     "popups": []
+    },
+    "must": false,
+    "tags": [
+     "engine_break"
+    ],
+    "note": "engine popup is the vanilla one [I]: graded on the part state in STATUS"
+   },
+   "fire": {
+    "cmd": "rzt_fire",
+    "vol": "body",
+    "fallback": "mission actor_fire"
+   },
+   "source": "effects-131.md (RobZ 1.31 scripts read)",
+   "tol": {
+    "kind": "zero",
+    "min": 1
+   },
+   "wait": 12,
+   "rows": [],
+   "batch": 1,
+   "note": "infantry shooter: the breed carries its own weapon [T]",
+   "id": "E26-001",
+   "mission": "b1_06"
+  },
+  {
+   "sys": "E28",
+   "title": "MUST tyre flat: rifle bullets on Kubelwagen wheel",
+   "kind": "inf",
+   "grade": "effect",
+   "N": 10,
+   "shooter": {
+    "def": null,
+    "breed": "mp/ger/rifle",
+    "kind": "inf"
+   },
+   "target": {
+    "def": "kubel",
+    "aim": "wheel",
+    "az": 90,
+    "crew": [],
+    "count": 1,
+    "watch": [],
+    "vol": "wheelleft1"
+   },
+   "distM": 50,
+   "expect": {
+    "summary": {
+     "must": true,
+     "popups": [
+      "Tyre flat"
+     ]
+    },
+    "must": true,
+    "popups": [
+     {
+      "key": "Tyre flat",
+      "text": "Tyre flat"
+     }
+    ],
+    "handlers": [
+     "robz_tyre_hole"
+    ]
+   },
+   "fire": {
+    "cmd": "rzt_fire",
+    "vol": "wheel",
+    "fallback": "mission actor_fire"
+   },
+   "source": "effects-131.md (RobZ 1.31 scripts read)",
+   "tol": {
+    "kind": "min",
+    "min": 1
+   },
+   "wait": 25,
+   "rows": [],
+   "batch": 1,
+   "note": "infantry shooter: the breed carries its own weapon [T]",
+   "id": "E28-001",
+   "mission": "b1_06"
+  },
+  {
+   "sys": "E28",
+   "title": "MUST-NOT tyre flat: rifle bullets on Pak 40 wheel (solid)",
+   "kind": "inf",
+   "grade": "effect",
+   "N": 10,
+   "shooter": {
+    "def": null,
+    "breed": "mp/ger/rifle",
+    "kind": "inf"
+   },
+   "target": {
+    "def": "pak40",
+    "aim": "wheel",
+    "az": 90,
+    "crew": [],
+    "count": 1,
+    "watch": [],
+    "vol": "wheelleft"
+   },
+   "distM": 50,
+   "expect": {
+    "summary": {
+     "must": false,
+     "popups": [
+      "Tyre flat"
+     ]
+    },
+    "must": false,
+    "popups": [
+     {
+      "key": "Tyre flat",
+      "text": "Tyre flat"
+     }
+    ],
+    "handlers": [
+     "robz_tyre_hole"
+    ]
+   },
+   "fire": {
+    "cmd": "rzt_fire",
+    "vol": "wheel",
+    "fallback": "mission actor_fire"
+   },
+   "source": "effects-131.md (RobZ 1.31 scripts read)",
+   "tol": {
+    "kind": "zero",
+    "min": 1
+   },
+   "wait": 25,
+   "rows": [],
+   "batch": 1,
+   "note": "infantry shooter: the breed carries its own weapon [T]",
+   "id": "E28-002",
+   "mission": "b1_07"
+  },
+  {
+   "sys": "E29",
+   "title": "MUST bleeding: rifle bullets on a player-controlled man",
+   "kind": "inf",
+   "grade": "effect",
+   "N": 10,
+   "shooter": {
+    "def": null,
+    "breed": "mp/ger/rifle",
+    "kind": "inf"
+   },
+   "target": {
+    "def": null,
+    "breed": "mp/rus/rifle",
+    "ai": false,
+    "aim": "body",
+    "az": 0,
+    "count": 1
+   },
+   "distM": 50,
+   "expect": {
+    "summary": {
+     "must": true,
+     "popups": [
+      "minor bleeding",
+      "bleeding"
+     ]
+    },
+    "must": true,
+    "popups": [
+     {
+      "key": "minor bleeding",
+      "text": "minor bleeding"
+     },
+     {
+      "key": "bleeding",
+      "text": "bleeding"
+     }
+    ],
+    "cons": [
+     "robz_bleed"
+    ]
+   },
+   "fire": {
+    "cmd": "rzt_fire",
+    "vol": "body",
+    "fallback": "mission actor_fire"
+   },
+   "source": "effects-131.md (RobZ 1.31 scripts read)",
+   "tol": {
+    "kind": "min",
+    "min": 1
+   },
+   "wait": 15,
+   "rows": [],
+   "batch": 1,
+   "note": "infantry shooter: the breed carries its own weapon [T]",
+   "id": "E29-001",
+   "mission": "b1_07"
+  },
+  {
+   "sys": "E29",
+   "title": "MUST-NOT bleeding: rifle bullets on an AI man",
+   "kind": "inf",
+   "grade": "effect",
+   "N": 10,
+   "shooter": {
+    "def": null,
+    "breed": "mp/rus/rifle",
+    "kind": "inf"
+   },
+   "target": {
+    "def": null,
+    "breed": "mp/ger/rifle",
+    "ai": true,
+    "aim": "body",
+    "az": 0,
+    "count": 1
+   },
+   "distM": 50,
+   "expect": {
+    "summary": {
+     "must": false,
+     "popups": [
+      "minor bleeding",
+      "bleeding"
+     ]
+    },
+    "must": false,
+    "popups": [
+     {
+      "key": "minor bleeding",
+      "text": "minor bleeding"
+     },
+     {
+      "key": "bleeding",
+      "text": "bleeding"
+     }
+    ],
+    "cons": [
+     "robz_bleed"
+    ]
+   },
+   "fire": {
+    "cmd": "rzt_fire",
+    "vol": "body",
+    "fallback": "mission actor_fire"
+   },
+   "source": "effects-131.md (RobZ 1.31 scripts read)",
+   "tol": {
+    "kind": "zero",
+    "min": 1
+   },
+   "wait": 15,
+   "rows": [],
+   "batch": 1,
+   "note": "infantry shooter: the breed carries its own weapon [T]",
+   "id": "E29-002",
+   "mission": "b1_07"
+  },
+  {
+   "sys": "E32",
+   "title": "MUST vehicle auto smoke: 37 Pak 36 AP on Pz II F (ger_rack launcher)",
+   "kind": "pen",
+   "grade": "effect",
+   "N": 3,
+   "shooter": {
+    "def": "pak36",
+    "crew": [
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
+    ],
+    "weapon": "37mm_pak36",
+    "item": "ammo bullet37 ger ap",
+    "kind": "gun"
+   },
+   "target": {
+    "def": "pz2f",
+    "aim": "body",
+    "az": 0,
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
+    "count": 3,
+    "watch": [],
+    "vol": "body1"
+   },
+   "distM": 100,
+   "expect": {
+    "summary": {
+     "must": true,
+     "popups": [
+      "Auto smoke"
+     ]
+    },
+    "must": true,
+    "popups": [
+     {
+      "key": "component/robz_asv_fired",
+      "text": "Auto smoke"
+     }
+    ],
+    "tags": [
+     "robz_asv_cd"
+    ]
+   },
+   "fire": {
+    "cmd": "rzt_fire",
+    "vol": "body",
+    "fallback": "mission actor_fire"
+   },
+   "source": "effects-131.md (RobZ 1.31 scripts read, file:line there)",
+   "tol": {
+    "kind": "min",
+    "min": 1
+   },
+   "wait": 15,
+   "rows": [],
+   "batch": 1,
+   "id": "E32-001",
+   "mission": "b1_07"
+  },
+  {
+   "sys": "E32",
+   "title": "MUST-NOT vehicle auto smoke: rifle bullets on Pz II F",
+   "kind": "inf",
+   "grade": "effect",
+   "N": 30,
+   "shooter": {
+    "def": null,
+    "breed": "mp/ger/rifle",
+    "kind": "inf"
+   },
+   "target": {
+    "def": "pz2f",
+    "aim": "body",
+    "az": 0,
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
+    "count": 1,
+    "watch": [],
+    "vol": "body1"
+   },
+   "distM": 50,
+   "expect": {
+    "summary": {
+     "must": false,
+     "popups": [
+      "Auto smoke"
+     ]
+    },
+    "must": false,
+    "popups": [
+     {
+      "key": "component/robz_asv_fired",
+      "text": "Auto smoke"
+     }
+    ]
+   },
+   "fire": {
+    "cmd": "rzt_fire",
+    "vol": "body",
+    "fallback": "mission actor_fire"
+   },
+   "source": "effects-131.md (RobZ 1.31 scripts read)",
+   "tol": {
+    "kind": "zero",
+    "min": 1
+   },
+   "wait": 12,
+   "rows": [],
+   "batch": 1,
+   "note": "infantry shooter: the breed carries its own weapon [T]",
+   "id": "E32-002",
+   "mission": "b1_07"
+  },
+  {
+   "sys": "E22",
+   "title": "MUST-NOT gun blast wear: 75 HE at 40 m from a Pak 40: rep_he075 (75 mm HE every 10 s, six times)",
+   "kind": "blast",
+   "grade": "effect",
+   "N": 5,
+   "post": {
+    "def": "robz_test_blast_rep_he075",
+    "group": "g16_repeat_wear",
+    "fires": "charge, 5 s then every 10 s x6 (shell/bullet75.ger.fg.ammo)",
+    "item": "resource/set/stuff/shell/bullet75.ger.fg.ammo"
+   },
+   "targets": {
+    "objects": [
+     {
+      "def": "pak40",
+      "d": 40,
+      "crew": [
+       "mp/rus/rifle",
+       "mp/rus/rifle",
+       "mp/rus/rifle"
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "layers": [
+     {
+      "E": 4.0249999999999995,
+      "r0": 0.1,
+      "r1": 0.2
+     },
+     {
+      "E": 1.2,
+      "r0": 4.25,
+      "r1": 7.65
+     },
+     {
+      "E": 0.1,
+      "r0": 9.350000000000001,
+      "r1": 9.350000000000001
+     }
+    ],
+    "killRadiusM": 5.89,
+    "eKill": 0.62,
+    "summary": {
+     "layers": "4.0249999999999995/0.1-0.2 1.2/4.25-7.65 0.1/9.350000000000001-9.350000000000001",
+     "rk": 5.89
+    },
+    "must": false,
+    "handlers": [
+     "robz_gw_ko"
+    ],
+    "tags": [
+     "gw_1"
+    ]
+   },
+   "source": "blastscale itemOf resource/set/stuff/shell/bullet75.ger.fg.ammo (layers as the file holds them); kill radius blastscale killOf(layers, kill e 0.62)",
+   "tol": {
+    "kind": "exact",
+    "pct": 1,
+    "rule": "BLAST2 eFree = layer ramp at the logged distance within 1 %"
+   },
+   "error": null,
+   "rows": [],
+   "control": false,
+   "batch": 1,
+   "id": "E22-001",
+   "effectCase": true,
+   "mission": "b1_10"
+  },
+  {
+   "sys": "E23",
+   "title": "MUST-NOT near burst: 105 HE at 3 m from a closed, crewed Pz IV H: he_105 (105 mm HE (anti-vehicle layer included))",
+   "kind": "blast",
+   "grade": "effect",
+   "N": 5,
+   "post": {
+    "def": "robz_test_blast_he_105",
+    "group": "g01_gun_he",
+    "fires": "charge, 5 s after Start (shell/bullet105.ger.fg.ammo)",
+    "item": "resource/set/stuff/shell/bullet105.ger.fg.ammo"
+   },
+   "targets": {
+    "objects": [
+     {
+      "def": "pz4h",
+      "d": 3,
+      "crew": [
+       "mp/ger/tankman",
+       "mp/ger/tankman",
+       "mp/ger/tankman",
+       "mp/ger/tankman",
+       "mp/ger/tankman2"
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "layers": [
+     {
+      "E": 6.785,
+      "r0": 0.8,
+      "r1": 1
+     },
+     {
+      "E": 3.6,
+      "r0": 2.5,
+      "r1": 3
+     },
+     {
+      "E": 1.5,
+      "r0": 7.63,
+      "r1": 11.990000000000002
+     },
+     {
+      "E": 0.1,
+      "r0": 14.170000000000002,
+      "r1": 14.170000000000002
+     },
+     {
+      "E": 3.5,
+      "r0": 4,
+      "r1": 5
+     }
+    ],
+    "killRadiusM": 10.19,
+    "eKill": 0.62,
+    "summary": {
+     "layers": "6.785/0.8-1 3.6/2.5-3 1.5/7.63-11.990000000000002 0.1/14.170000000000002-14.170000000000002 3.5/4-5",
+     "rk": 10.19
+    },
+    "must": false,
+    "popups": [
+     {
+      "key": "Near burst: a crew man killed",
+      "text": "Near burst: a crew man killed"
+     },
+     {
+      "key": "Near burst: a crew man badly hurt",
+      "text": "Near burst: a crew man badly hurt"
+     },
+     {
+      "key": "Near burst: a crew man lightly hurt",
+      "text": "Near burst: a crew man lightly hurt"
+     }
+    ]
+   },
+   "source": "blastscale itemOf resource/set/stuff/shell/bullet105.ger.fg.ammo (layers as the file holds them); kill radius blastscale killOf(layers, kill e 0.62)",
+   "tol": {
+    "kind": "exact",
+    "pct": 1,
+    "rule": "BLAST2 eFree = layer ramp at the logged distance within 1 %"
+   },
+   "error": null,
+   "rows": [],
+   "control": false,
+   "batch": 1,
+   "id": "E23-001",
+   "effectCase": true,
+   "mission": "b1_11"
+  },
+  {
+   "sys": "E30",
+   "title": "MUST fragment wound: 75 HE with player-controlled men at 4 / 8 m: he_075 (75 mm HE (field and tank guns))",
+   "kind": "blast",
+   "grade": "effect",
+   "N": 5,
+   "post": {
+    "def": "robz_test_blast_he_075",
+    "group": "g01_gun_he",
+    "fires": "charge, 5 s after Start (shell/bullet75.ger.fg.ammo)",
+    "item": "resource/set/stuff/shell/bullet75.ger.fg.ammo"
+   },
+   "targets": {
+    "men": [
+     {
+      "breed": "mp/rus/rifle",
+      "dx": 0,
+      "dy": 4,
+      "d": 4,
+      "stance": "stand"
+     },
+     {
+      "breed": "mp/rus/rifle",
+      "dx": 4,
+      "dy": 0,
+      "d": 4,
+      "stance": "stand"
+     },
+     {
+      "breed": "mp/rus/rifle",
+      "dx": 0,
+      "dy": -4,
+      "d": 4,
+      "stance": "stand"
+     },
+     {
+      "breed": "mp/rus/rifle",
+      "dx": -4,
+      "dy": 0,
+      "d": 4,
+      "stance": "stand"
+     },
+     {
+      "breed": "mp/rus/rifle",
+      "dx": 0,
+      "dy": 8,
+      "d": 8,
+      "stance": "stand"
+     },
+     {
+      "breed": "mp/rus/rifle",
+      "dx": 8,
+      "dy": 0,
+      "d": 8,
+      "stance": "stand"
+     },
+     {
+      "breed": "mp/rus/rifle",
+      "dx": 0,
+      "dy": -8,
+      "d": 8,
+      "stance": "stand"
+     },
+     {
+      "breed": "mp/rus/rifle",
+      "dx": -8,
+      "dy": 0,
+      "d": 8,
+      "stance": "stand"
+     }
+    ],
+    "player": true
+   },
+   "expect": {
+    "layers": [
+     {
+      "E": 4.0249999999999995,
+      "r0": 0.1,
+      "r1": 0.2
+     },
+     {
+      "E": 1.2,
+      "r0": 4.25,
+      "r1": 7.65
+     },
+     {
+      "E": 0.1,
+      "r0": 9.350000000000001,
+      "r1": 9.350000000000001
+     }
+    ],
+    "killRadiusM": 5.89,
+    "eKill": 0.62,
+    "summary": {
+     "layers": "4.0249999999999995/0.1-0.2 1.2/4.25-7.65 0.1/9.350000000000001-9.350000000000001",
+     "rk": 5.89
+    },
+    "must": true,
+    "popups": [
+     {
+      "key": "minor bleeding",
+      "text": "minor bleeding"
+     },
+     {
+      "key": "bleeding",
+      "text": "bleeding"
+     }
+    ],
+    "handlers": [
+     "frag_roll",
+     "frag_wound"
+    ]
+   },
+   "source": "blastscale itemOf resource/set/stuff/shell/bullet75.ger.fg.ammo (layers as the file holds them); kill radius blastscale killOf(layers, kill e 0.62)",
+   "tol": {
+    "kind": "exact",
+    "pct": 1,
+    "rule": "BLAST2 eFree = layer ramp at the logged distance within 1 %"
+   },
+   "error": null,
+   "rows": [],
+   "control": false,
+   "batch": 1,
+   "id": "E30-001",
+   "effectCase": true,
+   "mission": "b1_12"
+  },
+  {
+   "sys": "E30",
+   "title": "MUST-NOT fragment wound: 75 HE with AI men at 4 / 8 m: he_075 (75 mm HE (field and tank guns))",
+   "kind": "blast",
+   "grade": "effect",
+   "N": 5,
+   "post": {
+    "def": "robz_test_blast_he_075",
+    "group": "g01_gun_he",
+    "fires": "charge, 5 s after Start (shell/bullet75.ger.fg.ammo)",
+    "item": "resource/set/stuff/shell/bullet75.ger.fg.ammo"
+   },
+   "targets": {
+    "men": [
+     {
+      "breed": "mp/ger/rifle",
+      "dx": 0,
+      "dy": 4,
+      "d": 4,
+      "stance": "stand"
+     },
+     {
+      "breed": "mp/ger/rifle",
+      "dx": 4,
+      "dy": 0,
+      "d": 4,
+      "stance": "stand"
+     },
+     {
+      "breed": "mp/ger/rifle",
+      "dx": 0,
+      "dy": -4,
+      "d": 4,
+      "stance": "stand"
+     },
+     {
+      "breed": "mp/ger/rifle",
+      "dx": -4,
+      "dy": 0,
+      "d": 4,
+      "stance": "stand"
+     },
+     {
+      "breed": "mp/ger/rifle",
+      "dx": 0,
+      "dy": 8,
+      "d": 8,
+      "stance": "stand"
+     },
+     {
+      "breed": "mp/ger/rifle",
+      "dx": 8,
+      "dy": 0,
+      "d": 8,
+      "stance": "stand"
+     },
+     {
+      "breed": "mp/ger/rifle",
+      "dx": 0,
+      "dy": -8,
+      "d": 8,
+      "stance": "stand"
+     },
+     {
+      "breed": "mp/ger/rifle",
+      "dx": -8,
+      "dy": 0,
+      "d": 8,
+      "stance": "stand"
+     }
+    ]
+   },
+   "expect": {
+    "layers": [
+     {
+      "E": 4.0249999999999995,
+      "r0": 0.1,
+      "r1": 0.2
+     },
+     {
+      "E": 1.2,
+      "r0": 4.25,
+      "r1": 7.65
+     },
+     {
+      "E": 0.1,
+      "r0": 9.350000000000001,
+      "r1": 9.350000000000001
+     }
+    ],
+    "killRadiusM": 5.89,
+    "eKill": 0.62,
+    "summary": {
+     "layers": "4.0249999999999995/0.1-0.2 1.2/4.25-7.65 0.1/9.350000000000001-9.350000000000001",
+     "rk": 5.89
+    },
+    "must": false,
+    "popups": [
+     {
+      "key": "minor bleeding",
+      "text": "minor bleeding"
+     },
+     {
+      "key": "bleeding",
+      "text": "bleeding"
+     }
+    ],
+    "handlers": [
+     "frag_roll"
+    ]
+   },
+   "source": "blastscale itemOf resource/set/stuff/shell/bullet75.ger.fg.ammo (layers as the file holds them); kill radius blastscale killOf(layers, kill e 0.62)",
+   "tol": {
+    "kind": "exact",
+    "pct": 1,
+    "rule": "BLAST2 eFree = layer ramp at the logged distance within 1 %"
+   },
+   "error": null,
+   "rows": [],
+   "control": false,
+   "batch": 1,
+   "id": "E30-002",
+   "effectCase": true,
+   "mission": "b1_13"
+  },
+  {
    "sys": "S33",
    "title": "every run: ROBZ-ALERT lines (0 expected but listed trace alerts)",
    "kind": "log",
@@ -97205,6 +100226,30 @@
    "alt": "edrun move rung (tools/edrun move pairs)"
   },
   {
+   "sys": "E11",
+   "what": "evacuated vehicle contents fire",
+   "why": "needs the crew to bail out first (E3 ex_evac state)",
+   "alt": "after rzt_crew can order a bail-out"
+  },
+  {
+   "sys": "E31",
+   "what": "infantry auto smoke",
+   "why": "arming is a player button",
+   "alt": "a pipe command that presses the button"
+  },
+  {
+   "sys": "E35",
+   "what": "Karl / Thor damage",
+   "why": "call-in unit",
+   "alt": "-"
+  },
+  {
+   "sys": "E28",
+   "what": "run-flat shredded",
+   "why": "needs the car to drive > velocity 5 for 3 checks",
+   "alt": "a move order after the flat"
+  },
+  {
    "sys": "S06",
    "what": "bazooka M1, Panzerfaust 60, PIAT as fired shots",
    "why": "launcher men: breed names that carry each launcher are not proven; armorsim has no launcher breed map",
@@ -97250,12 +100295,6 @@
   }
  ],
  "sourceFailures": [
-  {
-   "id": "S29-003",
-   "sys": "S29",
-   "what": "ammunition fire: 75 Pak 40 APCBC on the rack zone of m4sherman (fresh crewed tank per shot)",
-   "error": "armorsim: no volume inventory on m4sherman"
-  },
   {
    "id": "S30-002",
    "sys": "S30",
