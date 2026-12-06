@@ -86,21 +86,21 @@
 		{Player 4}
 		{FsmState "stand"}
 	}
-	{Tags "rzt_e32_006_s" 0xe200}
+	{Tags "steel vehicle obstacle_ignore_height with_gun trailer emit_on_sink cannon wheeled round_sandbag2 vision_cannon_high muzzle_medium_sides big_weapons robz_gun_g2 robz_he_load robz_nxt_22 robz_nxr_10 rzt_e32_006_s" 0xe200}
 	{Tags "rzt_e32_006_c" 0xe201}
 	{Tags "rzt_e32_006_c" 0xe202}
 	{Tags "rzt_e32_006_c" 0xe203}
-	{Tags "rzt_e32_006_t1" 0xe204}
+	{Tags "steel vehicle obstacle_ignore_height tank turret emit_on_sink with_gun light turret_rotator zenite vision_vehicle_medium muzzle_zenite sgf_16 sgr_16 robz_nxt_never robz_ckv robz_pm_pz2f robz_prk_7 robz_cksa robz_ckc_4 robz_cki_c_bullet20_ger_zenite_fg robz_ckd_1 rzt_e32_006_t1" 0xe204}
 	{Tags "rzt_e32_006_tc1" 0xe205}
 	{Tags "rzt_e32_006_tc1" 0xe206}
 	{Tags "rzt_e32_006_tc1" 0xe207}
-	{Tags "rzt_e32_007_s" 0xe208}
+	{Tags "steel vehicle obstacle_ignore_height tank turret emit_on_sink with_gun heavy turret_rotator vision_vehicle_maximum muzzle_maximum_sides diesel_exhaust sgf_90 sgr_60 ff_diesel robz_nxt_120 robz_nxr_5 robz_ckv robz_pm_is2 robz_prk_270 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet122_rusl_fg robz_ckd_1 rzt_e32_007_s" 0xe208}
 	{Tags "rzt_e32_007_c" 0xe209}
 	{Tags "rzt_e32_007_c" 0xe20a}
 	{Tags "rzt_e32_007_c" 0xe20b}
 	{Tags "rzt_e32_007_c" 0xe20c}
 	{Tags "rzt_e32_007_c" 0xe20d}
-	{Tags "rzt_e32_007_t1" 0xe20e}
+	{Tags "steel vehicle obstacle_ignore_height tank turret emit_on_sink with_gun light turret_rotator zenite vision_vehicle_medium muzzle_zenite sgf_16 sgr_16 robz_nxt_never robz_ckv robz_pm_pz2f robz_prk_7 robz_cksa robz_ckc_4 robz_cki_c_bullet20_ger_zenite_fg robz_ckd_1 rzt_e32_007_t1" 0xe20e}
 	{Tags "rzt_e32_007_tc1" 0xe20f}
 	{Tags "rzt_e32_007_tc1" 0xe210}
 	{Tags "rzt_e32_007_tc1" 0xe211}
@@ -164,19 +164,19 @@
 		}
 		{triggers
 			{"rzt_mission" {condition} {actions {"con" {text "RZT mission b1_08 start"}}}}
-			{"rzt_e32_006" {condition} {actions {"con" {text "RZT E32-006 start"}} {"board" {selector {tag rzt_e32_006_c}} {vehicle {tag rzt_e32_006_s}}} {"board" {selector {tag rzt_e32_006_tc1}} {vehicle {tag rzt_e32_006_t1}}} {"actor_state" {selector {tag rzt_e32_006_s}} {fire_mode hold} {move_mode hold}} {"actor_state" {selector {tag rzt_e32_006_c}} {fire_mode hold}} {"actor_state" {selector {tag rzt_e32_006_t1}} {fire_mode hold} {move_mode hold}} {"actor_state" {selector {tag rzt_e32_006_tc1}} {fire_mode hold} {move_mode hold}} {"inventory" {selector {tag rzt_e32_006_s}} {action remove} {item "ammo bullet75 gerp apcbc"} {amount 9999}} {"delay" {time 20}} {"inventory" {selector {tag rzt_e32_006_s}} {action add} {item "ammo bullet75 gerp apcbc"} {amount 1}} {"con" {text "RZT E32-006 ready"}}}}
+			{"rzt_e32_006" {condition} {actions {"con" {text "RZT E32-006 start"}} {"board" {selector {tag rzt_e32_006_c}} {vehicle {tag rzt_e32_006_s}}} {"board" {selector {tag rzt_e32_006_tc1}} {vehicle {tag rzt_e32_006_t1}}} {"actor_state" {selector {tag rzt_e32_006_s}} {fire_mode hold} {move_mode hold}} {"actor_state" {selector {tag rzt_e32_006_c}} {fire_mode hold}} {"actor_state" {selector {tag rzt_e32_006_t1}} {fire_mode hold} {move_mode hold}} {"actor_state" {selector {tag rzt_e32_006_tc1}} {fire_mode hold} {move_mode hold}} {"inventory" {selector {tag rzt_e32_006_s}} {action remove} {item "ammo bullet75 gerp apcbc"} {amount 9999}} {"delay" {time 20}} {"inventory" {selector {tag rzt_e32_006_s}} {action add} {item "ammo bullet75 gerp apcbc"} {amount 2}} {"con" {text "RZT E32-006 ready"}}}}
 			{"rzt_e32_006_d1" {condition {terms {"1.entities" {selector {tag rzt_e32_006_t1} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT E32-006 t1 dead"}}}}
 			{"rzt_e32_006_cd1" {condition {terms {"1.entities" {selector {tag rzt_e32_006_tc1} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT E32-006 t1 crew dead"}}}}
 			{"rzt_e32_006_sm" {condition {terms {"1.entities" {selector {tag rzt_e32_006_s} {state operatable}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT E32-006 shooter manned"}}}}
 			{"rzt_e32_006_tm1" {condition {terms {"1.entities" {selector {tag rzt_e32_006_t1} {state operatable}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT E32-006 t1 manned"}}}}
 			{"rzt_e32_006_sx" {condition {terms {"1.entities" {selector {tag rzt_e32_006_s} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT E32-006 shooter dead"}}}}
-			{"rzt_e32_007" {condition} {actions {"con" {text "RZT E32-007 start"}} {"board" {selector {tag rzt_e32_007_c}} {vehicle {tag rzt_e32_007_s}}} {"board" {selector {tag rzt_e32_007_tc1}} {vehicle {tag rzt_e32_007_t1}}} {"actor_state" {selector {tag rzt_e32_007_s}} {fire_mode hold} {move_mode hold}} {"actor_state" {selector {tag rzt_e32_007_c}} {fire_mode hold}} {"actor_state" {selector {tag rzt_e32_007_t1}} {fire_mode hold} {move_mode hold}} {"actor_state" {selector {tag rzt_e32_007_tc1}} {fire_mode hold} {move_mode hold}} {"inventory" {selector {tag rzt_e32_007_s}} {action remove} {item "ammo bullet122 rusl aphebc"} {amount 9999}} {"inventory" {selector {tag rzt_e32_007_s}} {action remove} {item "ammo bullet122 rusl fg"} {amount 9999}} {"inventory" {selector {tag rzt_e32_007_s}} {action remove} {item "ammo dshk_belt"} {amount 9999}} {"inventory" {selector {tag rzt_e32_007_s}} {action remove} {item "ammo dshk_belt ap"} {amount 9999}} {"inventory" {selector {tag rzt_e32_007_s}} {action remove} {item "ammo dt29_mag"} {amount 9999}} {"inventory" {selector {tag rzt_e32_007_s}} {action remove} {item "ammo dt29_mag ap"} {amount 9999}} {"inventory" {selector {tag rzt_e32_007_s}} {action remove} {item "ammo bullet122 rus he"} {amount 9999}} {"delay" {time 20}} {"inventory" {selector {tag rzt_e32_007_s}} {action remove} {item "ammo bullet122 rusl aphebc"} {amount 9999}} {"inventory" {selector {tag rzt_e32_007_s}} {action remove} {item "ammo bullet122 rusl fg"} {amount 9999}} {"inventory" {selector {tag rzt_e32_007_s}} {action remove} {item "ammo dshk_belt"} {amount 9999}} {"inventory" {selector {tag rzt_e32_007_s}} {action remove} {item "ammo dshk_belt ap"} {amount 9999}} {"inventory" {selector {tag rzt_e32_007_s}} {action remove} {item "ammo dt29_mag"} {amount 9999}} {"inventory" {selector {tag rzt_e32_007_s}} {action remove} {item "ammo dt29_mag ap"} {amount 9999}} {"inventory" {selector {tag rzt_e32_007_s}} {action add} {item "ammo bullet122 rus he"} {amount 1}} {"con" {text "RZT E32-007 ready"}}}}
+			{"rzt_e32_007" {condition} {actions {"con" {text "RZT E32-007 start"}} {"board" {selector {tag rzt_e32_007_c}} {vehicle {tag rzt_e32_007_s}}} {"board" {selector {tag rzt_e32_007_tc1}} {vehicle {tag rzt_e32_007_t1}}} {"actor_state" {selector {tag rzt_e32_007_s}} {fire_mode hold} {move_mode hold}} {"actor_state" {selector {tag rzt_e32_007_c}} {fire_mode hold}} {"actor_state" {selector {tag rzt_e32_007_t1}} {fire_mode hold} {move_mode hold}} {"actor_state" {selector {tag rzt_e32_007_tc1}} {fire_mode hold} {move_mode hold}} {"inventory" {selector {tag rzt_e32_007_s}} {action remove} {item "ammo bullet122 rusl aphebc"} {amount 9999}} {"inventory" {selector {tag rzt_e32_007_s}} {action remove} {item "ammo bullet122 rusl fg"} {amount 9999}} {"inventory" {selector {tag rzt_e32_007_s}} {action remove} {item "ammo dshk_belt"} {amount 9999}} {"inventory" {selector {tag rzt_e32_007_s}} {action remove} {item "ammo dshk_belt ap"} {amount 9999}} {"inventory" {selector {tag rzt_e32_007_s}} {action remove} {item "ammo dt29_mag"} {amount 9999}} {"inventory" {selector {tag rzt_e32_007_s}} {action remove} {item "ammo dt29_mag ap"} {amount 9999}} {"inventory" {selector {tag rzt_e32_007_s}} {action remove} {item "ammo bullet122 rus he"} {amount 9999}} {"delay" {time 20}} {"inventory" {selector {tag rzt_e32_007_s}} {action remove} {item "ammo bullet122 rusl aphebc"} {amount 9999}} {"inventory" {selector {tag rzt_e32_007_s}} {action remove} {item "ammo bullet122 rusl fg"} {amount 9999}} {"inventory" {selector {tag rzt_e32_007_s}} {action remove} {item "ammo dshk_belt"} {amount 9999}} {"inventory" {selector {tag rzt_e32_007_s}} {action remove} {item "ammo dshk_belt ap"} {amount 9999}} {"inventory" {selector {tag rzt_e32_007_s}} {action remove} {item "ammo dt29_mag"} {amount 9999}} {"inventory" {selector {tag rzt_e32_007_s}} {action remove} {item "ammo dt29_mag ap"} {amount 9999}} {"inventory" {selector {tag rzt_e32_007_s}} {action add} {item "ammo bullet122 rus he"} {amount 2}} {"con" {text "RZT E32-007 ready"}}}}
 			{"rzt_e32_007_d1" {condition {terms {"1.entities" {selector {tag rzt_e32_007_t1} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT E32-007 t1 dead"}}}}
 			{"rzt_e32_007_cd1" {condition {terms {"1.entities" {selector {tag rzt_e32_007_tc1} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT E32-007 t1 crew dead"}}}}
 			{"rzt_e32_007_sm" {condition {terms {"1.entities" {selector {tag rzt_e32_007_s} {state operatable}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT E32-007 shooter manned"}}}}
 			{"rzt_e32_007_tm1" {condition {terms {"1.entities" {selector {tag rzt_e32_007_t1} {state operatable}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT E32-007 t1 manned"}}}}
 			{"rzt_e32_007_sx" {condition {terms {"1.entities" {selector {tag rzt_e32_007_s} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT E32-007 shooter dead"}}}}
-			{"rzt_mission_end" {condition} {actions {"delay" {time 188}} {"con" {text "RZT mission b1_08 end"}}}}
+			{"rzt_mission_end" {condition} {actions {"delay" {time 366}} {"con" {text "RZT mission b1_08 end"}}}}
 		}
 	}
 	{Players

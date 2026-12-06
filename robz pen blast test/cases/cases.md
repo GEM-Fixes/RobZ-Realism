@@ -1,12 +1,12 @@
 # pbtest cases
 
-made 2026-12-06T10:44:02.120Z  mod E:\RobZ Realism\robz realism mod 1.31.0  blast rules C:\dev\as64\src\tools\blastscale\rules\robz.seed.inc (kill e 0.62)
+made 2026-12-06T11:57:38.996Z  mod E:\RobZ Realism\robz realism mod 1.31.0  blast rules C:\dev\as64\src\tools\blastscale\rules\robz.seed.inc (kill e 0.62)
 
 | system | cases | shots / bursts | batch |
 |--------|-------|----------------|-------|
 | E01 | 2 | 30 | 1 |
 | E02 | 1 | 30 | 1 |
-| E07 | 1 | 20 | 1 |
+| E07 | 1 | 40 | 1 |
 | E09 | 1 | 60 | 1 |
 | E13 | 1 | 10 | 1 |
 | E18 | 1 | 10 | 1 |
@@ -221,9 +221,9 @@ made 2026-12-06T10:44:02.120Z  mod E:\RobZ Realism\robz realism mod 1.31.0  blas
 | S09-079 | 3 | pen | pak36 37mm_pak36 bullet37 ap | t60 body az 90 | 20 | 1 | {"pen":65,"vol":"trackleft","side":"front","mm":15,"angle":0,"eff":15,"verdict":"penetrate"} | armorsim sim.shoot (pen table, plate figures, slope/overmatch) on the loose tree | pen, thickness and effective thickness within 1 %, verdict the same (per HIT line) |
 | S09-080 | 3 | pen | pak36 37mm_pak36 bullet37 ap | t60 body az 180 | 20 | 1 | {"pen":65,"vol":"body1","side":"rear","mm":15,"angle":17,"eff":15.3,"verdict":"penetrate"} | armorsim sim.shoot (pen table, plate figures, slope/overmatch) on the loose tree | pen, thickness and effective thickness within 1 %, verdict the same (per HIT line) |
 | S09-081 | 3 | pen | pak36 37mm_pak36 bullet37 ap | t60 turret az 0 | 20 | 1 | {"pen":65,"vol":"mantlet","side":"front","mm":20,"angle":0,"eff":20,"verdict":"penetrate"} | armorsim sim.shoot (pen table, plate figures, slope/overmatch) on the loose tree | pen, thickness and effective thickness within 1 %, verdict the same (per HIT line) |
-| S10-001 | 1 | effect | pak36 37mm_pak36 | pz4h body az 0 x10 | 100 | 10 | {"must":true,"popups":["Internal spalling"]} | effects-131.md (RobZ 1.31 scripts read, file:line there) | min |
-| S10-002 | 1 | effect | pak36 37mm_pak36 | pz4h turret az 0 x10 | 100 | 10 | {"must":false,"popups":["Internal spalling"]} | effects-131.md (RobZ 1.31 scripts read, file:line there) | zero |
-| S10-003 | 1 | effect | pak36 37mm_pak36 | pz4h mantlet az 0 x10 | 100 | 10 | {"must":false,"popups":["Internal spalling"]} | effects-131.md (RobZ 1.31 scripts read, file:line there) | zero |
+| S10-001 | 1 | effect | pak38 50mm_pak38 | pz6bh body az 0 x10 | 100 | 10 | {"must":true,"popups":["Internal spalling"]} | effects-131.md (RobZ 1.31 scripts read, file:line there) | min |
+| S10-002 | 1 | effect | pak38 50mm_pak38 | pz6bh turret az 0 x10 | 100 | 10 | {"must":false,"popups":["Internal spalling"]} | effects-131.md (RobZ 1.31 scripts read, file:line there) | zero |
+| S10-003 | 1 | effect | pak38 50mm_pak38 | pz6bh mantlet az 0 x10 | 100 | 10 | {"must":false,"popups":["Internal spalling"]} | effects-131.md (RobZ 1.31 scripts read, file:line there) | zero |
 | S11-001 | 4 | effects | pz4h 75mm_kwk40(l48) bullet75 apcbc | pak40 gun az 0 x10 | 100 | 10 | {"p":1,"what":"gun part broken or destroyed"} | armorsim effects (40 seeded runs of the unit's interaction scripts) | binomial |
 | S11-002 | 4 | effects | pak40 75mm_pak40 bullet75 apcbc | pz4h mantlet az 0 x10 | 100 | 10 | {"p":0.55,"what":"gun part broken or destroyed"} | armorsim effects (40 seeded runs of the unit's interaction scripts) | binomial |
 | S11-003 | 4 | effects | is2 122mm_d25 bullet122 fg | pak40 gun az 0 x10 | 100 | 10 | {"p":1,"what":"gun part broken or destroyed"} | armorsim effects (40 seeded runs of the unit's interaction scripts) | binomial |
@@ -352,10 +352,10 @@ made 2026-12-06T10:44:02.120Z  mod E:\RobZ Realism\robz realism mod 1.31.0  blas
 | S32-001 | 4 | observe | pz4h | gaz67b  az 0 | 40 | 3 | {"why":"robz_crash.inc ladder: no offline reader; dead / part marks recorded"} | - | observe |
 | S32-002 | 4 | observe | pz4h | kubel  az 0 | 40 | 3 | {"why":"robz_crash.inc ladder: no offline reader; dead / part marks recorded"} | - | observe |
 | S32-003 | 4 | observe | t34_2 | gmc  az 0 | 40 | 3 | {"why":"robz_crash.inc ladder: no offline reader; dead / part marks recorded"} | - | observe |
-| E01-001 | 1 | effect | pak36 37mm_pak36 | pz4h body az 0 x10 | 100 | 20 | {"must":true,"popups":["Internal spalling"]} | effects-131.md (RobZ 1.31 scripts read, file:line there) | min |
-| E01-002 | 1 | effect | pak40 75mm_pak40 | pz4h trackleft az 90 x10 | 100 | 10 | {"must":false,"popups":["Internal spalling","Knocked out","Ammunition fire: knocked out","Burnt out","Engine fire"]} | effects-131.md (RobZ 1.31 scripts read, file:line there) | zero |
+| E01-001 | 1 | effect | pak38 50mm_pak38 | pz6bh body az 0 x10 | 100 | 20 | {"must":true,"popups":["Internal spalling"]} | effects-131.md (RobZ 1.31 scripts read, file:line there) | min |
+| E01-002 | 1 | effect | pak40 75mm_pak40 | pz4h trackleft az 0 x10 | 100 | 10 | {"must":false,"popups":["Internal spalling","Knocked out","Ammunition fire: knocked out","Burnt out","Engine fire"]} | effects-131.md (RobZ 1.31 scripts read, file:line there) | zero |
 | E02-001 | 1 | effect | pak36 37mm_pak36 | pz4h body az 0 x10 | 100 | 30 | {"must":true,"popups":["Knocked out"]} | effects-131.md (RobZ 1.31 scripts read, file:line there) | min |
-| E07-001 | 1 | effect | pak40 75mm_pak40 | pz4h engine az 180 x10 | 100 | 20 | {"must":true,"popups":["Engine fire"]} | effects-131.md (RobZ 1.31 scripts read, file:line there) | min |
+| E07-001 | 1 | effect | pak40 75mm_pak40 | pz4h engine az 180 x10 | 100 | 40 | {"must":true,"popups":["Engine fire"]} | effects-131.md (RobZ 1.31 scripts read, file:line there) | min |
 | E09-001 | 1 | effect | pz6bh 88mm_kwk43 | t34_2 body az 0 x10 | 100 | 60 | {"must":true,"popups":["Electrical fire"]} | effects-131.md (RobZ 1.31 scripts read, file:line there) | min |
 | E13-001 | 1 | effect | is2 122mm_d25 | pz4h turret az 0 x10 | 100 | 10 | {"must":true,"popups":["Fittings damaged: vision blocks, periscopes, hatches"]} | effects-131.md (RobZ 1.31 scripts read, file:line there) | min |
 | E18-001 | 1 | effect | is2 122mm_d25 | pz4h body az 0 x10 | 100 | 10 | {"must":true,"popups":["Suspension damaged: torsion bars broken"]} | effects-131.md (RobZ 1.31 scripts read, file:line there) | min |

@@ -3,7 +3,7 @@
   "name": "b1_01",
   "batch": 1,
   "kind": "lane",
-  "secs": 2499,
+  "secs": 4988,
   "entities": 210,
   "cases": [
    "S01-001",
@@ -30,6 +30,7 @@
     "side": 2,
     "wait": 12,
     "item": "ammo bullet88 gerl apcbc",
+    "inf": false,
     "breed": "mp/ger/tankman"
    },
    {
@@ -56,7 +57,8 @@
     "vol": "body1",
     "side": 4,
     "wait": 15,
-    "item": "ammo bullet37 ger ap",
+    "item": "ammo bullet50 gerl apc",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -83,7 +85,8 @@
     "vol": "turret",
     "side": 6,
     "wait": 15,
-    "item": "ammo bullet37 ger ap",
+    "item": "ammo bullet50 gerl apc",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -110,7 +113,8 @@
     "vol": "mantlet",
     "side": 8,
     "wait": 15,
-    "item": "ammo bullet37 ger ap",
+    "item": "ammo bullet50 gerl apc",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    }
   ]
@@ -119,8 +123,8 @@
   "name": "b1_02",
   "batch": 1,
   "kind": "lane",
-  "secs": 8433,
-  "entities": 177,
+  "secs": 16856,
+  "entities": 152,
   "cases": [
    "S13-001",
    "S13-002",
@@ -141,18 +145,14 @@
      "rzt_s13_001_t2",
      "rzt_s13_001_t3",
      "rzt_s13_001_t4",
-     "rzt_s13_001_t5",
-     "rzt_s13_001_t6",
-     "rzt_s13_001_t7",
-     "rzt_s13_001_t8",
-     "rzt_s13_001_t9",
-     "rzt_s13_001_t10"
+     "rzt_s13_001_t5"
     ],
     "N": 10,
     "vol": "trackleft",
     "side": 2,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -171,6 +171,7 @@
     "side": 4,
     "wait": 25,
     "item": null,
+    "inf": true,
     "breed": null
    },
    {
@@ -198,6 +199,7 @@
     "side": 6,
     "wait": 110,
     "item": "ammo bullet75 gerp apcbc",
+    "inf": false,
     "breed": "mp/rus/rifle"
    },
    {
@@ -225,6 +227,7 @@
     "side": 8,
     "wait": 110,
     "item": "ammo bullet75 gerp apcbc",
+    "inf": false,
     "breed": "mp/rus/rifle"
    }
   ]
@@ -233,7 +236,7 @@
   "name": "b1_03",
   "batch": 1,
   "kind": "lane",
-  "secs": 9083,
+  "secs": 18156,
   "entities": 245,
   "cases": [
    "S29-003",
@@ -267,6 +270,7 @@
     "side": 2,
     "wait": 110,
     "item": "ammo bullet75 gerp apcbc",
+    "inf": false,
     "breed": "mp/rus/rifle"
    },
    {
@@ -294,6 +298,7 @@
     "side": 4,
     "wait": 110,
     "item": "ammo bullet75 gerp apcbc",
+    "inf": false,
     "breed": "mp/rus/rifle"
    },
    {
@@ -320,14 +325,15 @@
     "vol": "body1",
     "side": 6,
     "wait": 15,
-    "item": "ammo bullet37 ger ap",
+    "item": "ammo bullet50 gerl apc",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
     "id": "E01-002",
     "key": "e01_002",
     "mode": "pipe",
-    "cmd": "rzt_fire",
+    "cmd": "rzt_shoot",
     "dist": 100,
     "yaw": 0,
     "shooter": "rzt_e01_002_s",
@@ -348,6 +354,7 @@
     "side": 8,
     "wait": 15,
     "item": "ammo bullet75 gerp apcbc",
+    "inf": false,
     "breed": "mp/rus/rifle"
    }
   ]
@@ -356,7 +363,7 @@
   "name": "b1_04",
   "batch": 1,
   "kind": "lane",
-  "secs": 9023,
+  "secs": 21436,
   "entities": 249,
   "cases": [
    "E02-001",
@@ -390,15 +397,16 @@
     "side": 2,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
     "id": "E07-001",
     "key": "e07_001",
     "mode": "pipe",
-    "cmd": "rzt_fire",
+    "cmd": "rzt_shoot",
     "dist": 100,
-    "yaw": 0,
+    "yaw": 180,
     "shooter": "rzt_e07_001_s",
     "targets": [
      "rzt_e07_001_t1",
@@ -412,11 +420,12 @@
      "rzt_e07_001_t9",
      "rzt_e07_001_t10"
     ],
-    "N": 20,
+    "N": 40,
     "vol": "engine",
     "side": 4,
     "wait": 25,
     "item": "ammo bullet75 gerp apcbc",
+    "inf": false,
     "breed": "mp/rus/rifle"
    },
    {
@@ -444,6 +453,7 @@
     "side": 6,
     "wait": 12,
     "item": "ammo bullet88 gerl apcbc",
+    "inf": false,
     "breed": "mp/ger/tankman"
    },
    {
@@ -471,6 +481,7 @@
     "side": 8,
     "wait": 12,
     "item": "ammo bullet122 rusl fg",
+    "inf": false,
     "breed": "mp/rus/tankman"
    }
   ]
@@ -479,7 +490,7 @@
   "name": "b1_05",
   "batch": 1,
   "kind": "lane",
-  "secs": 2973,
+  "secs": 5936,
   "entities": 229,
   "cases": [
    "E18-001",
@@ -513,6 +524,7 @@
     "side": 2,
     "wait": 12,
     "item": "ammo bullet122 rusl fg",
+    "inf": false,
     "breed": "mp/rus/tankman"
    },
    {
@@ -540,13 +552,14 @@
     "side": 4,
     "wait": 12,
     "item": "ammo bullet122 rusl fg",
+    "inf": false,
     "breed": "mp/rus/tankman"
    },
    {
     "id": "E20-001",
     "key": "e20_001",
     "mode": "pipe",
-    "cmd": "rzt_fire",
+    "cmd": "rzt_shoot",
     "dist": 100,
     "yaw": 0,
     "shooter": "rzt_e20_001_s",
@@ -567,6 +580,7 @@
     "side": 6,
     "wait": 15,
     "item": "ammo bullet75 gerp apcbc",
+    "inf": false,
     "breed": "mp/rus/rifle"
    },
    {
@@ -594,6 +608,7 @@
     "side": 8,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    }
   ]
@@ -602,7 +617,7 @@
   "name": "b1_06",
   "batch": 1,
   "kind": "lane",
-  "secs": 7018,
+  "secs": 14026,
   "entities": 58,
   "cases": [
    "E21-001",
@@ -635,6 +650,7 @@
     "side": 2,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -653,6 +669,7 @@
     "side": 4,
     "wait": 12,
     "item": null,
+    "inf": true,
     "breed": null
    },
    {
@@ -671,6 +688,7 @@
     "side": 6,
     "wait": 12,
     "item": null,
+    "inf": true,
     "breed": null
    },
    {
@@ -689,6 +707,7 @@
     "side": 8,
     "wait": 12,
     "item": null,
+    "inf": true,
     "breed": null
    },
    {
@@ -707,6 +726,7 @@
     "side": 10,
     "wait": 12,
     "item": null,
+    "inf": true,
     "breed": null
    },
    {
@@ -725,6 +745,7 @@
     "side": 12,
     "wait": 12,
     "item": null,
+    "inf": true,
     "breed": null
    },
    {
@@ -743,6 +764,7 @@
     "side": 14,
     "wait": 12,
     "item": null,
+    "inf": true,
     "breed": null
    },
    {
@@ -761,6 +783,7 @@
     "side": 16,
     "wait": 25,
     "item": null,
+    "inf": true,
     "breed": null
    }
   ]
@@ -769,7 +792,7 @@
   "name": "b1_07",
   "batch": 1,
   "kind": "lane",
-  "secs": 5008,
+  "secs": 10006,
   "entities": 51,
   "cases": [
    "E28-002",
@@ -798,6 +821,7 @@
     "side": 2,
     "wait": 25,
     "item": null,
+    "inf": true,
     "breed": null
    },
    {
@@ -816,6 +840,7 @@
     "side": 4,
     "wait": 15,
     "item": null,
+    "inf": true,
     "breed": null
    },
    {
@@ -834,6 +859,7 @@
     "side": 5,
     "wait": 15,
     "item": null,
+    "inf": true,
     "breed": null
    },
    {
@@ -854,6 +880,7 @@
     "side": 8,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -872,6 +899,7 @@
     "side": 10,
     "wait": 12,
     "item": null,
+    "inf": true,
     "breed": null
    },
    {
@@ -890,6 +918,7 @@
     "side": 12,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -908,6 +937,7 @@
     "side": 14,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -926,6 +956,7 @@
     "side": 16,
     "wait": 30,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    }
   ]
@@ -934,7 +965,7 @@
   "name": "b1_08",
   "batch": 1,
   "kind": "lane",
-  "secs": 188,
+  "secs": 366,
   "entities": 18,
   "cases": [
    "E32-006",
@@ -957,6 +988,7 @@
     "side": 2,
     "wait": 20,
     "item": "ammo bullet75 gerp apcbc",
+    "inf": false,
     "breed": "mp/rus/rifle"
    },
    {
@@ -975,6 +1007,7 @@
     "side": 4,
     "wait": 15,
     "item": "ammo bullet122 rus he",
+    "inf": false,
     "breed": "mp/rus/tankman"
    }
   ]
@@ -1057,8 +1090,8 @@
   "name": "b2_01",
   "batch": 2,
   "kind": "lane",
-  "secs": 1815,
-  "entities": 150,
+  "secs": 3620,
+  "entities": 140,
   "cases": [
    "S01-002",
    "S01-003",
@@ -1080,14 +1113,14 @@
     "shooter": "rzt_s01_002_s",
     "targets": [
      "rzt_s01_002_t1",
-     "rzt_s01_002_t2",
-     "rzt_s01_002_t3"
+     "rzt_s01_002_t2"
     ],
     "N": 3,
     "vol": "body1",
     "side": 2,
     "wait": 15,
     "item": "ammo bullet50 gerl apc",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -1108,6 +1141,7 @@
     "side": 4,
     "wait": 15,
     "item": "ammo bullet50 gerl apc",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -1128,6 +1162,7 @@
     "side": 6,
     "wait": 15,
     "item": "ammo bullet50 gerl apc",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -1140,14 +1175,14 @@
     "shooter": "rzt_s04_001_s",
     "targets": [
      "rzt_s04_001_t1",
-     "rzt_s04_001_t2",
-     "rzt_s04_001_t3"
+     "rzt_s04_001_t2"
     ],
     "N": 3,
     "vol": "body1",
     "side": 8,
     "wait": 15,
     "item": "ammo bullet50 gerl apcr",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -1168,6 +1203,7 @@
     "side": 10,
     "wait": 15,
     "item": "ammo bullet50 gerl apcr",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -1188,6 +1224,7 @@
     "side": 12,
     "wait": 15,
     "item": "ammo bullet50 gerl apcr",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -1208,6 +1245,7 @@
     "side": 14,
     "wait": 12,
     "item": "ammo bullet75 ger apcbc",
+    "inf": false,
     "breed": "mp/ger/tankman"
    },
    {
@@ -1228,6 +1266,7 @@
     "side": 16,
     "wait": 12,
     "item": "ammo bullet75 ger apcbc",
+    "inf": false,
     "breed": "mp/ger/tankman"
    }
   ]
@@ -1236,7 +1275,7 @@
   "name": "b2_02",
   "batch": 2,
   "kind": "lane",
-  "secs": 1761,
+  "secs": 3512,
   "entities": 176,
   "cases": [
    "S01-007",
@@ -1267,6 +1306,7 @@
     "side": 2,
     "wait": 12,
     "item": "ammo bullet75 ger apcbc",
+    "inf": false,
     "breed": "mp/ger/tankman"
    },
    {
@@ -1287,6 +1327,7 @@
     "side": 4,
     "wait": 12,
     "item": "ammo bullet75 ger apcr",
+    "inf": false,
     "breed": "mp/ger/tankman"
    },
    {
@@ -1307,6 +1348,7 @@
     "side": 6,
     "wait": 12,
     "item": "ammo bullet75 ger apcr",
+    "inf": false,
     "breed": "mp/ger/tankman"
    },
    {
@@ -1327,6 +1369,7 @@
     "side": 8,
     "wait": 12,
     "item": "ammo bullet75 ger apcr",
+    "inf": false,
     "breed": "mp/ger/tankman"
    },
    {
@@ -1347,6 +1390,7 @@
     "side": 10,
     "wait": 12,
     "item": "ammo bullet76 us apcbc",
+    "inf": false,
     "breed": "mp/rus/tankman"
    },
    {
@@ -1367,6 +1411,7 @@
     "side": 12,
     "wait": 12,
     "item": "ammo bullet76 us apcbc",
+    "inf": false,
     "breed": "mp/rus/tankman"
    },
    {
@@ -1387,6 +1432,7 @@
     "side": 14,
     "wait": 12,
     "item": "ammo bullet76 us apcbc",
+    "inf": false,
     "breed": "mp/rus/tankman"
    },
    {
@@ -1407,6 +1453,7 @@
     "side": 16,
     "wait": 12,
     "item": "ammo bullet76 us hvap",
+    "inf": false,
     "breed": "mp/rus/tankman"
    }
   ]
@@ -1415,7 +1462,7 @@
   "name": "b2_03",
   "batch": 2,
   "kind": "lane",
-  "secs": 1761,
+  "secs": 3512,
   "entities": 184,
   "cases": [
    "S04-008",
@@ -1446,6 +1493,7 @@
     "side": 2,
     "wait": 12,
     "item": "ammo bullet76 us hvap",
+    "inf": false,
     "breed": "mp/rus/tankman"
    },
    {
@@ -1466,6 +1514,7 @@
     "side": 4,
     "wait": 12,
     "item": "ammo bullet76 us hvap",
+    "inf": false,
     "breed": "mp/rus/tankman"
    },
    {
@@ -1486,6 +1535,7 @@
     "side": 6,
     "wait": 12,
     "item": "ammo bullet85 rus aphebc",
+    "inf": false,
     "breed": "mp/rus_guard/tankman"
    },
    {
@@ -1506,6 +1556,7 @@
     "side": 8,
     "wait": 12,
     "item": "ammo bullet85 rus aphebc",
+    "inf": false,
     "breed": "mp/rus_guard/tankman"
    },
    {
@@ -1526,6 +1577,7 @@
     "side": 10,
     "wait": 12,
     "item": "ammo bullet85 rus aphebc",
+    "inf": false,
     "breed": "mp/rus_guard/tankman"
    },
    {
@@ -1546,6 +1598,7 @@
     "side": 12,
     "wait": 12,
     "item": "ammo bullet85 rus apcr",
+    "inf": false,
     "breed": "mp/rus_guard/tankman"
    },
    {
@@ -1566,6 +1619,7 @@
     "side": 14,
     "wait": 12,
     "item": "ammo bullet85 rus apcr",
+    "inf": false,
     "breed": "mp/rus_guard/tankman"
    },
    {
@@ -1586,6 +1640,7 @@
     "side": 16,
     "wait": 12,
     "item": "ammo bullet85 rus apcr",
+    "inf": false,
     "breed": "mp/rus_guard/tankman"
    }
   ]
@@ -1594,7 +1649,7 @@
   "name": "b2_04",
   "batch": 2,
   "kind": "lane",
-  "secs": 1761,
+  "secs": 3512,
   "entities": 181,
   "cases": [
    "S01-014",
@@ -1625,6 +1680,7 @@
     "side": 2,
     "wait": 12,
     "item": "ammo bullet75 ger apcbc",
+    "inf": false,
     "breed": "mp/ger/tankman"
    },
    {
@@ -1645,6 +1701,7 @@
     "side": 4,
     "wait": 12,
     "item": "ammo bullet75 ger apcbc",
+    "inf": false,
     "breed": "mp/ger/tankman"
    },
    {
@@ -1665,6 +1722,7 @@
     "side": 6,
     "wait": 12,
     "item": "ammo bullet75 ger apcbc",
+    "inf": false,
     "breed": "mp/ger/tankman"
    },
    {
@@ -1685,6 +1743,7 @@
     "side": 8,
     "wait": 12,
     "item": "ammo bullet75 ger apcbc",
+    "inf": false,
     "breed": "mp/ger/tankman"
    },
    {
@@ -1705,6 +1764,7 @@
     "side": 10,
     "wait": 12,
     "item": "ammo bullet75 ger apcbc",
+    "inf": false,
     "breed": "mp/ger/tankman"
    },
    {
@@ -1725,6 +1785,7 @@
     "side": 12,
     "wait": 12,
     "item": "ammo bullet75 ger apcbc",
+    "inf": false,
     "breed": "mp/ger/tankman"
    },
    {
@@ -1745,6 +1806,7 @@
     "side": 14,
     "wait": 12,
     "item": "ammo bullet76 rus br350b",
+    "inf": false,
     "breed": "mp/rus/tankman"
    },
    {
@@ -1765,6 +1827,7 @@
     "side": 16,
     "wait": 12,
     "item": "ammo bullet76 rus br350b",
+    "inf": false,
     "breed": "mp/rus/tankman"
    }
   ]
@@ -1773,7 +1836,7 @@
   "name": "b2_05",
   "batch": 2,
   "kind": "lane",
-  "secs": 1761,
+  "secs": 3512,
   "entities": 187,
   "cases": [
    "S01-022",
@@ -1804,6 +1867,7 @@
     "side": 2,
     "wait": 12,
     "item": "ammo bullet76 rus br350b",
+    "inf": false,
     "breed": "mp/rus/tankman"
    },
    {
@@ -1824,6 +1888,7 @@
     "side": 4,
     "wait": 12,
     "item": "ammo bullet75 us apcbc",
+    "inf": false,
     "breed": "mp/usa/tankman"
    },
    {
@@ -1844,6 +1909,7 @@
     "side": 6,
     "wait": 12,
     "item": "ammo bullet75 us apcbc",
+    "inf": false,
     "breed": "mp/usa/tankman"
    },
    {
@@ -1864,6 +1930,7 @@
     "side": 8,
     "wait": 12,
     "item": "ammo bullet75 us apcbc",
+    "inf": false,
     "breed": "mp/usa/tankman"
    },
    {
@@ -1884,6 +1951,7 @@
     "side": 10,
     "wait": 12,
     "item": "ammo bullet85 rus aphebc",
+    "inf": false,
     "breed": "mp/rus/tankman"
    },
    {
@@ -1904,6 +1972,7 @@
     "side": 12,
     "wait": 12,
     "item": "ammo bullet85 rus aphebc",
+    "inf": false,
     "breed": "mp/rus/tankman"
    },
    {
@@ -1924,6 +1993,7 @@
     "side": 14,
     "wait": 12,
     "item": "ammo bullet85 rus aphebc",
+    "inf": false,
     "breed": "mp/rus/tankman"
    },
    {
@@ -1944,6 +2014,7 @@
     "side": 16,
     "wait": 12,
     "item": "ammo bullet76 us apcbc",
+    "inf": false,
     "breed": "mp/rus/tankman"
    }
   ]
@@ -1952,8 +2023,8 @@
   "name": "b2_06",
   "batch": 2,
   "kind": "lane",
-  "secs": 1788,
-  "entities": 175,
+  "secs": 3566,
+  "entities": 169,
   "cases": [
    "S01-030",
    "S01-031",
@@ -1983,6 +2054,7 @@
     "side": 2,
     "wait": 12,
     "item": "ammo bullet76 us apcbc",
+    "inf": false,
     "breed": "mp/rus/tankman"
    },
    {
@@ -2003,6 +2075,7 @@
     "side": 4,
     "wait": 12,
     "item": "ammo bullet76 us apcbc",
+    "inf": false,
     "breed": "mp/rus/tankman"
    },
    {
@@ -2023,6 +2096,7 @@
     "side": 6,
     "wait": 12,
     "item": "ammo bullet75 ger apcbc",
+    "inf": false,
     "breed": "mp/ger/tankman"
    },
    {
@@ -2043,6 +2117,7 @@
     "side": 8,
     "wait": 12,
     "item": "ammo bullet75 ger apcbc",
+    "inf": false,
     "breed": "mp/ger/tankman"
    },
    {
@@ -2063,6 +2138,7 @@
     "side": 10,
     "wait": 12,
     "item": "ammo bullet75 ger apcbc",
+    "inf": false,
     "breed": "mp/ger/tankman"
    },
    {
@@ -2075,14 +2151,14 @@
     "shooter": "rzt_s01_035_s",
     "targets": [
      "rzt_s01_035_t1",
-     "rzt_s01_035_t2",
-     "rzt_s01_035_t3"
+     "rzt_s01_035_t2"
     ],
     "N": 3,
     "vol": "turret1",
     "side": 12,
     "wait": 15,
     "item": "ammo bullet75 gerp apcbc",
+    "inf": false,
     "breed": "mp/rus/rifle"
    },
    {
@@ -2103,6 +2179,7 @@
     "side": 14,
     "wait": 15,
     "item": "ammo bullet75 gerp apcbc",
+    "inf": false,
     "breed": "mp/rus/rifle"
    },
    {
@@ -2123,6 +2200,7 @@
     "side": 16,
     "wait": 15,
     "item": "ammo bullet75 gerp apcbc",
+    "inf": false,
     "breed": "mp/rus/rifle"
    }
   ]
@@ -2131,8 +2209,8 @@
   "name": "b2_07",
   "batch": 2,
   "kind": "lane",
-  "secs": 1806,
-  "entities": 174,
+  "secs": 3602,
+  "entities": 162,
   "cases": [
    "S01-038",
    "S01-039",
@@ -2154,14 +2232,14 @@
     "shooter": "rzt_s01_038_s",
     "targets": [
      "rzt_s01_038_t1",
-     "rzt_s01_038_t2",
-     "rzt_s01_038_t3"
+     "rzt_s01_038_t2"
     ],
     "N": 3,
     "vol": "body1",
     "side": 2,
     "wait": 15,
     "item": "ammo bullet50 gerl apc",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -2182,6 +2260,7 @@
     "side": 4,
     "wait": 15,
     "item": "ammo bullet50 gerl apc",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -2202,6 +2281,7 @@
     "side": 6,
     "wait": 15,
     "item": "ammo bullet50 gerl apc",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -2222,6 +2302,7 @@
     "side": 8,
     "wait": 12,
     "item": "ammo bullet76 rus br350b",
+    "inf": false,
     "breed": "mp/rus/tankman"
    },
    {
@@ -2242,6 +2323,7 @@
     "side": 10,
     "wait": 12,
     "item": "ammo bullet76 rus br350b",
+    "inf": false,
     "breed": "mp/rus/tankman"
    },
    {
@@ -2262,6 +2344,7 @@
     "side": 12,
     "wait": 12,
     "item": "ammo bullet76 rus br350b",
+    "inf": false,
     "breed": "mp/rus/tankman"
    },
    {
@@ -2274,14 +2357,14 @@
     "shooter": "rzt_s01_044_s",
     "targets": [
      "rzt_s01_044_t1",
-     "rzt_s01_044_t2",
-     "rzt_s01_044_t3"
+     "rzt_s01_044_t2"
     ],
     "N": 3,
     "vol": "body1",
     "side": 14,
     "wait": 15,
     "item": "ammo bullet57 rus aphebc",
+    "inf": false,
     "breed": "mp/rus/vehicle_supporter_41"
    },
    {
@@ -2302,6 +2385,7 @@
     "side": 16,
     "wait": 15,
     "item": "ammo bullet57 rus aphebc",
+    "inf": false,
     "breed": "mp/rus/vehicle_supporter_41"
    }
   ]
@@ -2310,7 +2394,7 @@
   "name": "b2_08",
   "batch": 2,
   "kind": "lane",
-  "secs": 1806,
+  "secs": 3602,
   "entities": 181,
   "cases": [
    "S01-046",
@@ -2341,6 +2425,7 @@
     "side": 2,
     "wait": 15,
     "item": "ammo bullet57 rus aphebc",
+    "inf": false,
     "breed": "mp/rus/vehicle_supporter_41"
    },
    {
@@ -2361,6 +2446,7 @@
     "side": 4,
     "wait": 12,
     "item": "ammo bullet90 us apcbc",
+    "inf": false,
     "breed": "mp/usa/tankman"
    },
    {
@@ -2381,6 +2467,7 @@
     "side": 6,
     "wait": 12,
     "item": "ammo bullet90 us apcbc",
+    "inf": false,
     "breed": "mp/usa/tankman"
    },
    {
@@ -2401,6 +2488,7 @@
     "side": 8,
     "wait": 12,
     "item": "ammo bullet90 us apcbc",
+    "inf": false,
     "breed": "mp/usa/tankman"
    },
    {
@@ -2421,6 +2509,7 @@
     "side": 10,
     "wait": 15,
     "item": "ammo bullet75 gerp apcbc",
+    "inf": false,
     "breed": "mp/rus/rifle"
    },
    {
@@ -2441,6 +2530,7 @@
     "side": 12,
     "wait": 15,
     "item": "ammo bullet75 gerp apcbc",
+    "inf": false,
     "breed": "mp/rus/rifle"
    },
    {
@@ -2461,6 +2551,7 @@
     "side": 14,
     "wait": 15,
     "item": "ammo bullet75 gerp apcbc",
+    "inf": false,
     "breed": "mp/rus/rifle"
    },
    {
@@ -2481,6 +2572,7 @@
     "side": 16,
     "wait": 15,
     "item": "ammo bullet75 gerp apcbc",
+    "inf": false,
     "breed": "mp/rus/rifle"
    }
   ]
@@ -2489,7 +2581,7 @@
   "name": "b2_09",
   "batch": 2,
   "kind": "lane",
-  "secs": 1779,
+  "secs": 3548,
   "entities": 178,
   "cases": [
    "S02-005",
@@ -2520,6 +2612,7 @@
     "side": 2,
     "wait": 15,
     "item": "ammo bullet75 gerp apcbc",
+    "inf": false,
     "breed": "mp/rus/rifle"
    },
    {
@@ -2540,6 +2633,7 @@
     "side": 4,
     "wait": 12,
     "item": "ammo bullet122 rusl aphe",
+    "inf": false,
     "breed": "mp/rus/tankman"
    },
    {
@@ -2560,6 +2654,7 @@
     "side": 6,
     "wait": 12,
     "item": "ammo bullet75 ger heatc",
+    "inf": false,
     "breed": "mp/ger/tankman"
    },
    {
@@ -2580,6 +2675,7 @@
     "side": 8,
     "wait": 12,
     "item": "ammo bullet75 ger heatc",
+    "inf": false,
     "breed": "mp/ger/tankman"
    },
    {
@@ -2600,6 +2696,7 @@
     "side": 10,
     "wait": 15,
     "item": "ammo bullet75 gerp apcbc",
+    "inf": false,
     "breed": "mp/rus/rifle"
    },
    {
@@ -2620,6 +2717,7 @@
     "side": 12,
     "wait": 12,
     "item": "ammo bullet85 rus aphebc",
+    "inf": false,
     "breed": "mp/rus/tankman"
    },
    {
@@ -2640,6 +2738,7 @@
     "side": 14,
     "wait": 12,
     "item": "ammo bullet75 ger apcbc",
+    "inf": false,
     "breed": "mp/ger/tankman"
    },
    {
@@ -2660,6 +2759,7 @@
     "side": 16,
     "wait": 12,
     "item": "ammo bullet75 ger apcbc",
+    "inf": false,
     "breed": "mp/ger/tankman"
    }
   ]
@@ -2812,7 +2912,7 @@
   "name": "b3_01",
   "batch": 3,
   "kind": "lane",
-  "secs": 14973,
+  "secs": 29936,
   "entities": 51,
   "cases": [
    "S03-001",
@@ -2840,6 +2940,7 @@
     "side": 2,
     "wait": 15,
     "item": "ammo bullet50 gerl apc",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -2858,6 +2959,7 @@
     "side": 4,
     "wait": 12,
     "item": "ammo bullet76 us apcbc",
+    "inf": false,
     "breed": "mp/rus/tankman"
    },
    {
@@ -2876,6 +2978,7 @@
     "side": 6,
     "wait": 12,
     "item": "ammo bullet85 rus apcr",
+    "inf": false,
     "breed": "mp/rus_guard/tankman"
    },
    {
@@ -2894,6 +2997,7 @@
     "side": 8,
     "wait": 15,
     "item": "ammo bullet50 gerl apc",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -2914,7 +3018,7 @@
   "name": "b3_02",
   "batch": 3,
   "kind": "lane",
-  "secs": 2913,
+  "secs": 5816,
   "entities": 244,
   "cases": [
    "S05-001",
@@ -2948,6 +3052,7 @@
     "side": 2,
     "wait": 12,
     "item": "ammo bullet75 us ap",
+    "inf": false,
     "breed": "mp/usa/tankman"
    },
    {
@@ -2975,6 +3080,7 @@
     "side": 4,
     "wait": 12,
     "item": "ammo bullet75 us ap",
+    "inf": false,
     "breed": "mp/usa/tankman"
    },
    {
@@ -3002,6 +3108,7 @@
     "side": 6,
     "wait": 12,
     "item": "ammo bullet75 us ap",
+    "inf": false,
     "breed": "mp/usa/tankman"
    },
    {
@@ -3029,6 +3136,7 @@
     "side": 8,
     "wait": 12,
     "item": "ammo bullet75 us ap",
+    "inf": false,
     "breed": "mp/usa/tankman"
    }
   ]
@@ -3037,7 +3145,7 @@
   "name": "b3_03",
   "batch": 3,
   "kind": "lane",
-  "secs": 630,
+  "secs": 1250,
   "entities": 74,
   "cases": [
    "S09-001",
@@ -3066,6 +3174,7 @@
     "side": 2,
     "wait": 12,
     "item": "ammo bullet76 rus br350b",
+    "inf": false,
     "breed": "mp/rus/tankman"
    },
    {
@@ -3084,6 +3193,7 @@
     "side": 4,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -3102,6 +3212,7 @@
     "side": 6,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -3120,6 +3231,7 @@
     "side": 8,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -3138,6 +3250,7 @@
     "side": 10,
     "wait": 15,
     "item": "ammo bullet57 rus aphebc",
+    "inf": false,
     "breed": "mp/rus/vehicle_supporter_41"
    },
    {
@@ -3156,6 +3269,7 @@
     "side": 12,
     "wait": 15,
     "item": "ammo bullet50 gerl apc",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -3174,6 +3288,7 @@
     "side": 14,
     "wait": 15,
     "item": "ammo bullet57 rus aphebc",
+    "inf": false,
     "breed": "mp/rus/vehicle_supporter_41"
    },
    {
@@ -3192,6 +3307,7 @@
     "side": 16,
     "wait": 15,
     "item": "ammo bullet50 gerl apc",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    }
   ]
@@ -3200,7 +3316,7 @@
   "name": "b3_04",
   "batch": 3,
   "kind": "lane",
-  "secs": 630,
+  "secs": 1250,
   "entities": 70,
   "cases": [
    "S09-009",
@@ -3229,6 +3345,7 @@
     "side": 2,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -3247,6 +3364,7 @@
     "side": 4,
     "wait": 12,
     "item": "ammo bullet76 rus br350b",
+    "inf": false,
     "breed": "mp/rus/tankman"
    },
    {
@@ -3265,6 +3383,7 @@
     "side": 6,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -3283,6 +3402,7 @@
     "side": 8,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -3301,6 +3421,7 @@
     "side": 10,
     "wait": 15,
     "item": "ammo bullet57 rus aphebc",
+    "inf": false,
     "breed": "mp/rus/vehicle_supporter_41"
    },
    {
@@ -3319,6 +3440,7 @@
     "side": 12,
     "wait": 15,
     "item": "ammo bullet50 gerl apc",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -3337,6 +3459,7 @@
     "side": 14,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -3355,6 +3478,7 @@
     "side": 16,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    }
   ]
@@ -3363,7 +3487,7 @@
   "name": "b3_05",
   "batch": 3,
   "kind": "lane",
-  "secs": 630,
+  "secs": 1250,
   "entities": 72,
   "cases": [
    "S09-017",
@@ -3392,6 +3516,7 @@
     "side": 2,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -3410,6 +3535,7 @@
     "side": 4,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -3428,6 +3554,7 @@
     "side": 6,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -3446,6 +3573,7 @@
     "side": 8,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -3464,6 +3592,7 @@
     "side": 10,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -3482,6 +3611,7 @@
     "side": 12,
     "wait": 12,
     "item": "ammo bullet90 us apcbc",
+    "inf": false,
     "breed": "mp/usa/tankman"
    },
    {
@@ -3500,6 +3630,7 @@
     "side": 14,
     "wait": 15,
     "item": "ammo bullet75 gerp apcbc",
+    "inf": false,
     "breed": "mp/rus/rifle"
    },
    {
@@ -3518,6 +3649,7 @@
     "side": 16,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    }
   ]
@@ -3526,7 +3658,7 @@
   "name": "b3_06",
   "batch": 3,
   "kind": "lane",
-  "secs": 627,
+  "secs": 1244,
   "entities": 64,
   "cases": [
    "S09-025",
@@ -3555,6 +3687,7 @@
     "side": 2,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -3573,6 +3706,7 @@
     "side": 4,
     "wait": 12,
     "item": "ammo bullet76 rus br350b",
+    "inf": false,
     "breed": "mp/rus/tankman"
    },
    {
@@ -3591,6 +3725,7 @@
     "side": 6,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -3609,6 +3744,7 @@
     "side": 8,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -3627,6 +3763,7 @@
     "side": 10,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -3645,6 +3782,7 @@
     "side": 12,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -3663,6 +3801,7 @@
     "side": 14,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -3681,6 +3820,7 @@
     "side": 16,
     "wait": 12,
     "item": "ammo bullet76 rus br350b",
+    "inf": false,
     "breed": "mp/rus/tankman"
    }
   ]
@@ -3689,7 +3829,7 @@
   "name": "b3_07",
   "batch": 3,
   "kind": "lane",
-  "secs": 630,
+  "secs": 1250,
   "entities": 66,
   "cases": [
    "S09-033",
@@ -3718,6 +3858,7 @@
     "side": 2,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -3736,6 +3877,7 @@
     "side": 4,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -3754,6 +3896,7 @@
     "side": 6,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -3772,6 +3915,7 @@
     "side": 8,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -3790,6 +3934,7 @@
     "side": 10,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -3808,6 +3953,7 @@
     "side": 12,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -3826,6 +3972,7 @@
     "side": 14,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -3844,6 +3991,7 @@
     "side": 16,
     "wait": 12,
     "item": "ammo bullet85 rus aphebc",
+    "inf": false,
     "breed": "mp/rus/tankman"
    }
   ]
@@ -3852,7 +4000,7 @@
   "name": "b3_08",
   "batch": 3,
   "kind": "lane",
-  "secs": 630,
+  "secs": 1250,
   "entities": 62,
   "cases": [
    "S09-041",
@@ -3881,6 +4029,7 @@
     "side": 2,
     "wait": 15,
     "item": "ammo bullet57 rus aphebc",
+    "inf": false,
     "breed": "mp/rus/vehicle_supporter_41"
    },
    {
@@ -3899,6 +4048,7 @@
     "side": 4,
     "wait": 12,
     "item": "ammo bullet76 rus br350b",
+    "inf": false,
     "breed": "mp/rus/tankman"
    },
    {
@@ -3917,6 +4067,7 @@
     "side": 6,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -3935,6 +4086,7 @@
     "side": 8,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -3953,6 +4105,7 @@
     "side": 10,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -3971,6 +4124,7 @@
     "side": 12,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -3989,6 +4143,7 @@
     "side": 14,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -4007,6 +4162,7 @@
     "side": 16,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    }
   ]
@@ -4015,7 +4171,7 @@
   "name": "b3_09",
   "batch": 3,
   "kind": "lane",
-  "secs": 627,
+  "secs": 1244,
   "entities": 66,
   "cases": [
    "S09-049",
@@ -4044,6 +4200,7 @@
     "side": 2,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -4062,6 +4219,7 @@
     "side": 4,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -4080,6 +4238,7 @@
     "side": 6,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -4098,6 +4257,7 @@
     "side": 8,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -4116,6 +4276,7 @@
     "side": 10,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -4134,6 +4295,7 @@
     "side": 12,
     "wait": 12,
     "item": "ammo bullet76 rus br350b",
+    "inf": false,
     "breed": "mp/rus/tankman"
    },
    {
@@ -4152,6 +4314,7 @@
     "side": 14,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -4170,6 +4333,7 @@
     "side": 16,
     "wait": 12,
     "item": "ammo bullet122 rusl aphe",
+    "inf": false,
     "breed": "mp/rus/tankman"
    }
   ]
@@ -4178,7 +4342,7 @@
   "name": "b3_10",
   "batch": 3,
   "kind": "lane",
-  "secs": 627,
+  "secs": 1244,
   "entities": 74,
   "cases": [
    "S09-057",
@@ -4207,6 +4371,7 @@
     "side": 2,
     "wait": 12,
     "item": "ammo bullet90 us apcbc",
+    "inf": false,
     "breed": "mp/usa/tankman"
    },
    {
@@ -4225,6 +4390,7 @@
     "side": 4,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -4243,6 +4409,7 @@
     "side": 6,
     "wait": 15,
     "item": "ammo bullet50 gerl apc",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -4261,6 +4428,7 @@
     "side": 8,
     "wait": 12,
     "item": "ammo bullet76 rus br350b",
+    "inf": false,
     "breed": "mp/rus/tankman"
    },
    {
@@ -4279,6 +4447,7 @@
     "side": 10,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -4297,6 +4466,7 @@
     "side": 12,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -4315,6 +4485,7 @@
     "side": 14,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -4333,6 +4504,7 @@
     "side": 16,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    }
   ]
@@ -4341,7 +4513,7 @@
   "name": "b3_11",
   "batch": 3,
   "kind": "lane",
-  "secs": 633,
+  "secs": 1256,
   "entities": 64,
   "cases": [
    "S09-065",
@@ -4370,6 +4542,7 @@
     "side": 2,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -4388,6 +4561,7 @@
     "side": 4,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -4406,6 +4580,7 @@
     "side": 6,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -4424,6 +4599,7 @@
     "side": 8,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -4442,6 +4618,7 @@
     "side": 10,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -4460,6 +4637,7 @@
     "side": 12,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -4478,6 +4656,7 @@
     "side": 14,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -4496,6 +4675,7 @@
     "side": 16,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    }
   ]
@@ -4504,7 +4684,7 @@
   "name": "b3_12",
   "batch": 3,
   "kind": "lane",
-  "secs": 633,
+  "secs": 1256,
   "entities": 58,
   "cases": [
    "S09-073",
@@ -4533,6 +4713,7 @@
     "side": 2,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -4551,6 +4732,7 @@
     "side": 4,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -4569,6 +4751,7 @@
     "side": 6,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -4587,6 +4770,7 @@
     "side": 8,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -4605,6 +4789,7 @@
     "side": 10,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -4623,6 +4808,7 @@
     "side": 12,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -4641,6 +4827,7 @@
     "side": 14,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -4659,6 +4846,7 @@
     "side": 16,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    }
   ]
@@ -4667,7 +4855,7 @@
   "name": "b3_13",
   "batch": 3,
   "kind": "lane",
-  "secs": 5148,
+  "secs": 10286,
   "entities": 34,
   "cases": [
    "S09-081",
@@ -4696,6 +4884,7 @@
     "side": 2,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -4714,6 +4903,7 @@
     "side": 4,
     "wait": 12,
     "item": "ammo mg_mauser belt ap",
+    "inf": true,
     "breed": "mp/rus/tankman"
    },
    {
@@ -4732,6 +4922,7 @@
     "side": 6,
     "wait": 12,
     "item": "ammo mg_mauser belt ap",
+    "inf": true,
     "breed": "mp/rus/tankman"
    },
    {
@@ -4750,6 +4941,7 @@
     "side": 8,
     "wait": 12,
     "item": "ammo mg_mauser belt ap",
+    "inf": true,
     "breed": "mp/rus/tankman"
    },
    {
@@ -4768,6 +4960,7 @@
     "side": 10,
     "wait": 12,
     "item": "ammo mg_mauser belt ap",
+    "inf": true,
     "breed": "mp/rus/tankman"
    },
    {
@@ -4786,6 +4979,7 @@
     "side": 12,
     "wait": 12,
     "item": "ammo mg_mauser belt ap",
+    "inf": true,
     "breed": "mp/rus/tankman"
    },
    {
@@ -4804,6 +4998,7 @@
     "side": 14,
     "wait": 12,
     "item": "ammo mg_mauser belt ap",
+    "inf": true,
     "breed": "mp/rus/tankman"
    },
    {
@@ -4822,6 +5017,7 @@
     "side": 16,
     "wait": 12,
     "item": "ammo mg_mauser belt ap",
+    "inf": true,
     "breed": "mp/rus/tankman"
    }
   ]
@@ -4830,7 +5026,7 @@
   "name": "b3_14",
   "batch": 3,
   "kind": "lane",
-  "secs": 5793,
+  "secs": 11576,
   "entities": 32,
   "cases": [
    "S31-008",
@@ -4859,6 +5055,7 @@
     "side": 2,
     "wait": 12,
     "item": "ammo mg_mauser belt ap",
+    "inf": true,
     "breed": "mp/rus/tankman"
    },
    {
@@ -4877,6 +5074,7 @@
     "side": 4,
     "wait": 12,
     "item": "ammo mg_mauser belt ap",
+    "inf": true,
     "breed": "mp/rus/tankman"
    },
    {
@@ -4895,6 +5093,7 @@
     "side": 6,
     "wait": 12,
     "item": "ammo dshk_belt ap",
+    "inf": true,
     "breed": "mp/rus/tankman"
    },
    {
@@ -4913,6 +5112,7 @@
     "side": 8,
     "wait": 12,
     "item": "ammo dshk_belt ap",
+    "inf": true,
     "breed": "mp/rus/tankman"
    },
    {
@@ -4931,6 +5131,7 @@
     "side": 10,
     "wait": 12,
     "item": "ammo dshk_belt ap",
+    "inf": true,
     "breed": "mp/rus/tankman"
    },
    {
@@ -4949,6 +5150,7 @@
     "side": 12,
     "wait": 12,
     "item": "ammo dshk_belt ap",
+    "inf": true,
     "breed": "mp/rus/tankman"
    },
    {
@@ -4967,6 +5169,7 @@
     "side": 14,
     "wait": 12,
     "item": "ammo dshk_belt ap",
+    "inf": true,
     "breed": "mp/rus/tankman"
    },
    {
@@ -4985,6 +5188,7 @@
     "side": 16,
     "wait": 12,
     "item": "ammo dshk_belt ap",
+    "inf": true,
     "breed": "mp/rus/tankman"
    }
   ]
@@ -4993,7 +5197,7 @@
   "name": "b3_15",
   "batch": 3,
   "kind": "lane",
-  "secs": 5793,
+  "secs": 11576,
   "entities": 32,
   "cases": [
    "S31-016",
@@ -5022,6 +5226,7 @@
     "side": 2,
     "wait": 12,
     "item": "ammo dshk_belt ap",
+    "inf": true,
     "breed": "mp/rus/tankman"
    },
    {
@@ -5040,6 +5245,7 @@
     "side": 4,
     "wait": 12,
     "item": "ammo dshk_belt ap",
+    "inf": true,
     "breed": "mp/rus/tankman"
    },
    {
@@ -5058,6 +5264,7 @@
     "side": 6,
     "wait": 12,
     "item": "ammo dshk_belt ap",
+    "inf": true,
     "breed": "mp/rus/tankman"
    },
    {
@@ -5076,6 +5283,7 @@
     "side": 8,
     "wait": 12,
     "item": "ammo ptr",
+    "inf": true,
     "breed": "mp/rus/tankman"
    },
    {
@@ -5094,6 +5302,7 @@
     "side": 10,
     "wait": 12,
     "item": "ammo ptr",
+    "inf": true,
     "breed": "mp/rus/tankman"
    },
    {
@@ -5112,6 +5321,7 @@
     "side": 12,
     "wait": 12,
     "item": "ammo ptr",
+    "inf": true,
     "breed": "mp/rus/tankman"
    },
    {
@@ -5130,6 +5340,7 @@
     "side": 14,
     "wait": 12,
     "item": "ammo ptr",
+    "inf": true,
     "breed": "mp/rus/tankman"
    },
    {
@@ -5148,6 +5359,7 @@
     "side": 16,
     "wait": 12,
     "item": "ammo ptr",
+    "inf": true,
     "breed": "mp/rus/tankman"
    }
   ]
@@ -5156,7 +5368,7 @@
   "name": "b3_16",
   "batch": 3,
   "kind": "lane",
-  "secs": 2913,
+  "secs": 5816,
   "entities": 16,
   "cases": [
    "S31-024",
@@ -5181,6 +5393,7 @@
     "side": 2,
     "wait": 12,
     "item": "ammo ptr",
+    "inf": true,
     "breed": "mp/rus/tankman"
    },
    {
@@ -5199,6 +5412,7 @@
     "side": 4,
     "wait": 12,
     "item": "ammo ptr",
+    "inf": true,
     "breed": "mp/rus/tankman"
    },
    {
@@ -5217,6 +5431,7 @@
     "side": 6,
     "wait": 12,
     "item": "ammo ptr",
+    "inf": true,
     "breed": "mp/rus/tankman"
    },
    {
@@ -5235,6 +5450,7 @@
     "side": 8,
     "wait": 12,
     "item": "ammo ptr",
+    "inf": true,
     "breed": "mp/rus/tankman"
    }
   ]
@@ -5243,7 +5459,7 @@
   "name": "b4_01",
   "batch": 4,
   "kind": "lane",
-  "secs": 4959,
+  "secs": 9908,
   "entities": 166,
   "cases": [
    "S07-001",
@@ -5270,6 +5486,7 @@
     "side": 2,
     "wait": 12,
     "item": "ammo bullet75 ger fg",
+    "inf": false,
     "breed": "mp/ger/tankman"
    },
    {
@@ -5288,6 +5505,7 @@
     "side": 4,
     "wait": 12,
     "item": "ammo bullet122 rusl fg",
+    "inf": false,
     "breed": "mp/rus/tankman"
    },
    {
@@ -5306,6 +5524,7 @@
     "side": 6,
     "wait": 12,
     "item": "ammo bullet76 rus fg art",
+    "inf": false,
     "breed": "mp/rus/tankman"
    },
    {
@@ -5324,6 +5543,7 @@
     "side": 8,
     "wait": 12,
     "item": "ammo bullet122 rusl fg",
+    "inf": false,
     "breed": "mp/rus/tankman"
    },
    {
@@ -5351,6 +5571,7 @@
     "side": 10,
     "wait": 12,
     "item": "ammo bullet75 ger apcbc",
+    "inf": false,
     "breed": "mp/ger/tankman"
    },
    {
@@ -5378,6 +5599,7 @@
     "side": 12,
     "wait": 15,
     "item": "ammo bullet75 gerp apcbc",
+    "inf": false,
     "breed": "mp/rus/rifle"
    }
   ]
@@ -5386,8 +5608,8 @@
   "name": "b4_02",
   "batch": 4,
   "kind": "lane",
-  "secs": 4473,
-  "entities": 188,
+  "secs": 8936,
+  "entities": 158,
   "cases": [
    "S11-003",
    "S11-004",
@@ -5420,6 +5642,7 @@
     "side": 2,
     "wait": 12,
     "item": "ammo bullet122 rusl fg",
+    "inf": false,
     "breed": "mp/rus/tankman"
    },
    {
@@ -5447,6 +5670,7 @@
     "side": 4,
     "wait": 12,
     "item": "ammo bullet122 rusl fg",
+    "inf": false,
     "breed": "mp/rus/tankman"
    },
    {
@@ -5462,18 +5686,14 @@
      "rzt_s30_001_t2",
      "rzt_s30_001_t3",
      "rzt_s30_001_t4",
-     "rzt_s30_001_t5",
-     "rzt_s30_001_t6",
-     "rzt_s30_001_t7",
-     "rzt_s30_001_t8",
-     "rzt_s30_001_t9",
-     "rzt_s30_001_t10"
+     "rzt_s30_001_t5"
     ],
     "N": 20,
     "vol": "fuel",
     "side": 6,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    },
    {
@@ -5489,18 +5709,14 @@
      "rzt_s30_002_t2",
      "rzt_s30_002_t3",
      "rzt_s30_002_t4",
-     "rzt_s30_002_t5",
-     "rzt_s30_002_t6",
-     "rzt_s30_002_t7",
-     "rzt_s30_002_t8",
-     "rzt_s30_002_t9",
-     "rzt_s30_002_t10"
+     "rzt_s30_002_t5"
     ],
     "N": 20,
     "vol": "fuel",
     "side": 8,
     "wait": 15,
     "item": null,
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    }
   ]
@@ -5509,8 +5725,8 @@
   "name": "b4_03",
   "batch": 4,
   "kind": "lane",
-  "secs": 1533,
-  "entities": 53,
+  "secs": 3056,
+  "entities": 28,
   "cases": [
    "S30-003"
   ],
@@ -5528,18 +5744,14 @@
      "rzt_s30_003_t2",
      "rzt_s30_003_t3",
      "rzt_s30_003_t4",
-     "rzt_s30_003_t5",
-     "rzt_s30_003_t6",
-     "rzt_s30_003_t7",
-     "rzt_s30_003_t8",
-     "rzt_s30_003_t9",
-     "rzt_s30_003_t10"
+     "rzt_s30_003_t5"
     ],
     "N": 20,
     "vol": "fuel",
     "side": 2,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
+    "inf": false,
     "breed": "mp/ger/vehicle_supporter"
    }
   ]

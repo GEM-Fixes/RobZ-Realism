@@ -160,35 +160,35 @@
 		{FsmState "stand"}
 	}
 	{Tags "rzt_s31_008_s" 0xe200}
-	{Tags "rzt_s31_008_t1" 0xe201}
+	{Tags "steel vehicle obstacle_ignore_height emit_on_sink armored_car tractor tank zenite turret wheeled with_gun vision_vehicle_low muzzle_zenite switch_mgun opened sgf_16 sgr_10 robz_ckv robz_pm_sdkfz222 robz_prk_7 robz_cksa robz_ckc_4 robz_cki_c_bullet20_ger_zenite_fg rzt_s31_008_t1" 0xe201}
 	{Tags "rzt_s31_008_tc1" 0xe202}
 	{Tags "rzt_s31_008_tc1" 0xe203}
 	{Tags "rzt_s31_009_s" 0xe204}
-	{Tags "rzt_s31_009_t1" 0xe205}
+	{Tags "steel vehicle obstacle_ignore_height emit_on_sink armored_car tractor tank zenite turret wheeled with_gun vision_vehicle_low muzzle_zenite switch_mgun opened sgf_16 sgr_10 robz_ckv robz_pm_sdkfz222 robz_prk_7 robz_cksa robz_ckc_4 robz_cki_c_bullet20_ger_zenite_fg rzt_s31_009_t1" 0xe205}
 	{Tags "rzt_s31_009_tc1" 0xe206}
 	{Tags "rzt_s31_009_tc1" 0xe207}
 	{Tags "rzt_s31_010_s" 0xe208}
-	{Tags "rzt_s31_010_t1" 0xe209}
+	{Tags "steel vehicle obstacle_ignore_height car wheeled emit_on_sink tractor truck vision_vehicle_medium robz_he_stock robz_ckv robz_pm_gmc robz_prk_0 rzt_s31_010_t1" 0xe209}
 	{Tags "rzt_s31_010_tc1" 0xe20a}
 	{Tags "rzt_s31_010_tc1" 0xe20b}
 	{Tags "rzt_s31_011_s" 0xe20c}
-	{Tags "rzt_s31_011_t1" 0xe20d}
+	{Tags "steel vehicle obstacle_ignore_height car wheeled emit_on_sink tractor truck vision_vehicle_medium robz_he_stock robz_ckv robz_pm_gmc robz_prk_0 rzt_s31_011_t1" 0xe20d}
 	{Tags "rzt_s31_011_tc1" 0xe20e}
 	{Tags "rzt_s31_011_tc1" 0xe20f}
 	{Tags "rzt_s31_012_s" 0xe210}
-	{Tags "rzt_s31_012_t1" 0xe211}
+	{Tags "steel vehicle obstacle_ignore_height car wheeled emit_on_sink tractor truck vision_vehicle_medium robz_he_stock robz_ckv robz_pm_gmc robz_prk_0 rzt_s31_012_t1" 0xe211}
 	{Tags "rzt_s31_012_tc1" 0xe212}
 	{Tags "rzt_s31_012_tc1" 0xe213}
 	{Tags "rzt_s31_013_s" 0xe214}
-	{Tags "rzt_s31_013_t1" 0xe215}
+	{Tags "steel vehicle obstacle_ignore_height emit_on_sink armored_car tractor tank turret wheeled_8 explosion_throw_crew vision_vehicle_medium switch_mgun opened sgf_16 sgr_8 robz_ckv robz_pm_sdkfz251_1 robz_prk_0 robz_cksa robz_ckg_6 robz_cki_g_m24 robz_ckt_6 robz_cki_t_m24x5 robz_ckd_1 robz_ckk_18 robz_ckq_small rzt_s31_013_t1" 0xe215}
 	{Tags "rzt_s31_013_tc1" 0xe216}
 	{Tags "rzt_s31_013_tc1" 0xe217}
 	{Tags "rzt_s31_014_s" 0xe218}
-	{Tags "rzt_s31_014_t1" 0xe219}
+	{Tags "steel vehicle obstacle_ignore_height emit_on_sink armored_car tractor tank turret wheeled_8 explosion_throw_crew vision_vehicle_medium switch_mgun opened sgf_16 sgr_8 robz_ckv robz_pm_sdkfz251_1 robz_prk_0 robz_cksa robz_ckg_6 robz_cki_g_m24 robz_ckt_6 robz_cki_t_m24x5 robz_ckd_1 robz_ckk_18 robz_ckq_small rzt_s31_014_t1" 0xe219}
 	{Tags "rzt_s31_014_tc1" 0xe21a}
 	{Tags "rzt_s31_014_tc1" 0xe21b}
 	{Tags "rzt_s31_015_s" 0xe21c}
-	{Tags "rzt_s31_015_t1" 0xe21d}
+	{Tags "steel vehicle obstacle_ignore_height emit_on_sink armored_car tractor tank turret wheeled_8 explosion_throw_crew vision_vehicle_medium switch_mgun opened sgf_16 sgr_8 robz_ckv robz_pm_sdkfz251_1 robz_prk_0 robz_cksa robz_ckg_6 robz_cki_g_m24 robz_ckt_6 robz_cki_t_m24x5 robz_ckd_1 robz_ckk_18 robz_ckq_small rzt_s31_015_t1" 0xe21d}
 	{Tags "rzt_s31_015_tc1" 0xe21e}
 	{Tags "rzt_s31_015_tc1" 0xe21f}
 	{Entity "map_point" 0x8001
@@ -251,47 +251,47 @@
 		}
 		{triggers
 			{"rzt_mission" {condition} {actions {"con" {text "RZT mission b3_14 start"}}}}
-			{"rzt_s31_008" {condition} {actions {"con" {text "RZT S31-008 start"}} {"board" {selector {tag rzt_s31_008_tc1}} {vehicle {tag rzt_s31_008_t1}}} {"actor_state" {selector {tag rzt_s31_008_s}} {fire_mode hold} {move_mode hold}} {"actor_state" {selector {tag rzt_s31_008_t1}} {fire_mode hold} {move_mode hold}} {"actor_state" {selector {tag rzt_s31_008_tc1}} {fire_mode hold} {move_mode hold}} {"inventory" {selector {tag rzt_s31_008_s}} {action remove} {item "ammo mg_mauser belt ap"} {amount 9999}} {"delay" {time 20}} {"inventory" {selector {tag rzt_s31_008_s}} {action add} {item "ammo mg_mauser belt ap"} {amount 10}} {"con" {text "RZT S31-008 ready"}}}}
+			{"rzt_s31_008" {condition} {actions {"con" {text "RZT S31-008 start"}} {"board" {selector {tag rzt_s31_008_tc1}} {vehicle {tag rzt_s31_008_t1}}} {"actor_state" {selector {tag rzt_s31_008_s}} {fire_mode hold} {move_mode hold}} {"actor_state" {selector {tag rzt_s31_008_t1}} {fire_mode hold} {move_mode hold}} {"actor_state" {selector {tag rzt_s31_008_tc1}} {fire_mode hold} {move_mode hold}} {"inventory" {selector {tag rzt_s31_008_s}} {action remove} {item "ammo mg_mauser belt ap"} {amount 9999}} {"delay" {time 20}} {"inventory" {selector {tag rzt_s31_008_s}} {action add} {item "ammo mg_mauser belt ap"} {amount 20}} {"con" {text "RZT S31-008 ready"}}}}
 			{"rzt_s31_008_d1" {condition {terms {"1.entities" {selector {tag rzt_s31_008_t1} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S31-008 t1 dead"}}}}
 			{"rzt_s31_008_cd1" {condition {terms {"1.entities" {selector {tag rzt_s31_008_tc1} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S31-008 t1 crew dead"}}}}
 			{"rzt_s31_008_tm1" {condition {terms {"1.entities" {selector {tag rzt_s31_008_t1} {state operatable}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S31-008 t1 manned"}}}}
 			{"rzt_s31_008_sx" {condition {terms {"1.entities" {selector {tag rzt_s31_008_s} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S31-008 shooter dead"}}}}
-			{"rzt_s31_009" {condition} {actions {"con" {text "RZT S31-009 start"}} {"board" {selector {tag rzt_s31_009_tc1}} {vehicle {tag rzt_s31_009_t1}}} {"actor_state" {selector {tag rzt_s31_009_s}} {fire_mode hold} {move_mode hold}} {"actor_state" {selector {tag rzt_s31_009_t1}} {fire_mode hold} {move_mode hold}} {"actor_state" {selector {tag rzt_s31_009_tc1}} {fire_mode hold} {move_mode hold}} {"inventory" {selector {tag rzt_s31_009_s}} {action remove} {item "ammo mg_mauser belt ap"} {amount 9999}} {"delay" {time 20}} {"inventory" {selector {tag rzt_s31_009_s}} {action add} {item "ammo mg_mauser belt ap"} {amount 10}} {"con" {text "RZT S31-009 ready"}}}}
+			{"rzt_s31_009" {condition} {actions {"con" {text "RZT S31-009 start"}} {"board" {selector {tag rzt_s31_009_tc1}} {vehicle {tag rzt_s31_009_t1}}} {"actor_state" {selector {tag rzt_s31_009_s}} {fire_mode hold} {move_mode hold}} {"actor_state" {selector {tag rzt_s31_009_t1}} {fire_mode hold} {move_mode hold}} {"actor_state" {selector {tag rzt_s31_009_tc1}} {fire_mode hold} {move_mode hold}} {"inventory" {selector {tag rzt_s31_009_s}} {action remove} {item "ammo mg_mauser belt ap"} {amount 9999}} {"delay" {time 20}} {"inventory" {selector {tag rzt_s31_009_s}} {action add} {item "ammo mg_mauser belt ap"} {amount 20}} {"con" {text "RZT S31-009 ready"}}}}
 			{"rzt_s31_009_d1" {condition {terms {"1.entities" {selector {tag rzt_s31_009_t1} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S31-009 t1 dead"}}}}
 			{"rzt_s31_009_cd1" {condition {terms {"1.entities" {selector {tag rzt_s31_009_tc1} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S31-009 t1 crew dead"}}}}
 			{"rzt_s31_009_tm1" {condition {terms {"1.entities" {selector {tag rzt_s31_009_t1} {state operatable}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S31-009 t1 manned"}}}}
 			{"rzt_s31_009_sx" {condition {terms {"1.entities" {selector {tag rzt_s31_009_s} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S31-009 shooter dead"}}}}
-			{"rzt_s31_010" {condition} {actions {"con" {text "RZT S31-010 start"}} {"board" {selector {tag rzt_s31_010_tc1}} {vehicle {tag rzt_s31_010_t1}}} {"actor_state" {selector {tag rzt_s31_010_s}} {fire_mode hold} {move_mode hold}} {"actor_state" {selector {tag rzt_s31_010_t1}} {fire_mode hold} {move_mode hold}} {"actor_state" {selector {tag rzt_s31_010_tc1}} {fire_mode hold} {move_mode hold}} {"inventory" {selector {tag rzt_s31_010_s}} {action remove} {item "ammo dshk_belt ap"} {amount 9999}} {"delay" {time 20}} {"inventory" {selector {tag rzt_s31_010_s}} {action add} {item "ammo dshk_belt ap"} {amount 10}} {"con" {text "RZT S31-010 ready"}}}}
+			{"rzt_s31_010" {condition} {actions {"con" {text "RZT S31-010 start"}} {"board" {selector {tag rzt_s31_010_tc1}} {vehicle {tag rzt_s31_010_t1}}} {"actor_state" {selector {tag rzt_s31_010_s}} {fire_mode hold} {move_mode hold}} {"actor_state" {selector {tag rzt_s31_010_t1}} {fire_mode hold} {move_mode hold}} {"actor_state" {selector {tag rzt_s31_010_tc1}} {fire_mode hold} {move_mode hold}} {"inventory" {selector {tag rzt_s31_010_s}} {action remove} {item "ammo dshk_belt ap"} {amount 9999}} {"delay" {time 20}} {"inventory" {selector {tag rzt_s31_010_s}} {action add} {item "ammo dshk_belt ap"} {amount 20}} {"con" {text "RZT S31-010 ready"}}}}
 			{"rzt_s31_010_d1" {condition {terms {"1.entities" {selector {tag rzt_s31_010_t1} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S31-010 t1 dead"}}}}
 			{"rzt_s31_010_cd1" {condition {terms {"1.entities" {selector {tag rzt_s31_010_tc1} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S31-010 t1 crew dead"}}}}
 			{"rzt_s31_010_tm1" {condition {terms {"1.entities" {selector {tag rzt_s31_010_t1} {state operatable}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S31-010 t1 manned"}}}}
 			{"rzt_s31_010_sx" {condition {terms {"1.entities" {selector {tag rzt_s31_010_s} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S31-010 shooter dead"}}}}
-			{"rzt_s31_011" {condition} {actions {"con" {text "RZT S31-011 start"}} {"board" {selector {tag rzt_s31_011_tc1}} {vehicle {tag rzt_s31_011_t1}}} {"actor_state" {selector {tag rzt_s31_011_s}} {fire_mode hold} {move_mode hold}} {"actor_state" {selector {tag rzt_s31_011_t1}} {fire_mode hold} {move_mode hold}} {"actor_state" {selector {tag rzt_s31_011_tc1}} {fire_mode hold} {move_mode hold}} {"inventory" {selector {tag rzt_s31_011_s}} {action remove} {item "ammo dshk_belt ap"} {amount 9999}} {"delay" {time 20}} {"inventory" {selector {tag rzt_s31_011_s}} {action add} {item "ammo dshk_belt ap"} {amount 10}} {"con" {text "RZT S31-011 ready"}}}}
+			{"rzt_s31_011" {condition} {actions {"con" {text "RZT S31-011 start"}} {"board" {selector {tag rzt_s31_011_tc1}} {vehicle {tag rzt_s31_011_t1}}} {"actor_state" {selector {tag rzt_s31_011_s}} {fire_mode hold} {move_mode hold}} {"actor_state" {selector {tag rzt_s31_011_t1}} {fire_mode hold} {move_mode hold}} {"actor_state" {selector {tag rzt_s31_011_tc1}} {fire_mode hold} {move_mode hold}} {"inventory" {selector {tag rzt_s31_011_s}} {action remove} {item "ammo dshk_belt ap"} {amount 9999}} {"delay" {time 20}} {"inventory" {selector {tag rzt_s31_011_s}} {action add} {item "ammo dshk_belt ap"} {amount 20}} {"con" {text "RZT S31-011 ready"}}}}
 			{"rzt_s31_011_d1" {condition {terms {"1.entities" {selector {tag rzt_s31_011_t1} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S31-011 t1 dead"}}}}
 			{"rzt_s31_011_cd1" {condition {terms {"1.entities" {selector {tag rzt_s31_011_tc1} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S31-011 t1 crew dead"}}}}
 			{"rzt_s31_011_tm1" {condition {terms {"1.entities" {selector {tag rzt_s31_011_t1} {state operatable}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S31-011 t1 manned"}}}}
 			{"rzt_s31_011_sx" {condition {terms {"1.entities" {selector {tag rzt_s31_011_s} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S31-011 shooter dead"}}}}
-			{"rzt_s31_012" {condition} {actions {"con" {text "RZT S31-012 start"}} {"board" {selector {tag rzt_s31_012_tc1}} {vehicle {tag rzt_s31_012_t1}}} {"actor_state" {selector {tag rzt_s31_012_s}} {fire_mode hold} {move_mode hold}} {"actor_state" {selector {tag rzt_s31_012_t1}} {fire_mode hold} {move_mode hold}} {"actor_state" {selector {tag rzt_s31_012_tc1}} {fire_mode hold} {move_mode hold}} {"inventory" {selector {tag rzt_s31_012_s}} {action remove} {item "ammo dshk_belt ap"} {amount 9999}} {"delay" {time 20}} {"inventory" {selector {tag rzt_s31_012_s}} {action add} {item "ammo dshk_belt ap"} {amount 10}} {"con" {text "RZT S31-012 ready"}}}}
+			{"rzt_s31_012" {condition} {actions {"con" {text "RZT S31-012 start"}} {"board" {selector {tag rzt_s31_012_tc1}} {vehicle {tag rzt_s31_012_t1}}} {"actor_state" {selector {tag rzt_s31_012_s}} {fire_mode hold} {move_mode hold}} {"actor_state" {selector {tag rzt_s31_012_t1}} {fire_mode hold} {move_mode hold}} {"actor_state" {selector {tag rzt_s31_012_tc1}} {fire_mode hold} {move_mode hold}} {"inventory" {selector {tag rzt_s31_012_s}} {action remove} {item "ammo dshk_belt ap"} {amount 9999}} {"delay" {time 20}} {"inventory" {selector {tag rzt_s31_012_s}} {action add} {item "ammo dshk_belt ap"} {amount 20}} {"con" {text "RZT S31-012 ready"}}}}
 			{"rzt_s31_012_d1" {condition {terms {"1.entities" {selector {tag rzt_s31_012_t1} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S31-012 t1 dead"}}}}
 			{"rzt_s31_012_cd1" {condition {terms {"1.entities" {selector {tag rzt_s31_012_tc1} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S31-012 t1 crew dead"}}}}
 			{"rzt_s31_012_tm1" {condition {terms {"1.entities" {selector {tag rzt_s31_012_t1} {state operatable}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S31-012 t1 manned"}}}}
 			{"rzt_s31_012_sx" {condition {terms {"1.entities" {selector {tag rzt_s31_012_s} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S31-012 shooter dead"}}}}
-			{"rzt_s31_013" {condition} {actions {"con" {text "RZT S31-013 start"}} {"board" {selector {tag rzt_s31_013_tc1}} {vehicle {tag rzt_s31_013_t1}}} {"actor_state" {selector {tag rzt_s31_013_s}} {fire_mode hold} {move_mode hold}} {"actor_state" {selector {tag rzt_s31_013_t1}} {fire_mode hold} {move_mode hold}} {"actor_state" {selector {tag rzt_s31_013_tc1}} {fire_mode hold} {move_mode hold}} {"inventory" {selector {tag rzt_s31_013_s}} {action remove} {item "ammo dshk_belt ap"} {amount 9999}} {"delay" {time 20}} {"inventory" {selector {tag rzt_s31_013_s}} {action add} {item "ammo dshk_belt ap"} {amount 10}} {"con" {text "RZT S31-013 ready"}}}}
+			{"rzt_s31_013" {condition} {actions {"con" {text "RZT S31-013 start"}} {"board" {selector {tag rzt_s31_013_tc1}} {vehicle {tag rzt_s31_013_t1}}} {"actor_state" {selector {tag rzt_s31_013_s}} {fire_mode hold} {move_mode hold}} {"actor_state" {selector {tag rzt_s31_013_t1}} {fire_mode hold} {move_mode hold}} {"actor_state" {selector {tag rzt_s31_013_tc1}} {fire_mode hold} {move_mode hold}} {"inventory" {selector {tag rzt_s31_013_s}} {action remove} {item "ammo dshk_belt ap"} {amount 9999}} {"delay" {time 20}} {"inventory" {selector {tag rzt_s31_013_s}} {action add} {item "ammo dshk_belt ap"} {amount 20}} {"con" {text "RZT S31-013 ready"}}}}
 			{"rzt_s31_013_d1" {condition {terms {"1.entities" {selector {tag rzt_s31_013_t1} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S31-013 t1 dead"}}}}
 			{"rzt_s31_013_cd1" {condition {terms {"1.entities" {selector {tag rzt_s31_013_tc1} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S31-013 t1 crew dead"}}}}
 			{"rzt_s31_013_tm1" {condition {terms {"1.entities" {selector {tag rzt_s31_013_t1} {state operatable}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S31-013 t1 manned"}}}}
 			{"rzt_s31_013_sx" {condition {terms {"1.entities" {selector {tag rzt_s31_013_s} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S31-013 shooter dead"}}}}
-			{"rzt_s31_014" {condition} {actions {"con" {text "RZT S31-014 start"}} {"board" {selector {tag rzt_s31_014_tc1}} {vehicle {tag rzt_s31_014_t1}}} {"actor_state" {selector {tag rzt_s31_014_s}} {fire_mode hold} {move_mode hold}} {"actor_state" {selector {tag rzt_s31_014_t1}} {fire_mode hold} {move_mode hold}} {"actor_state" {selector {tag rzt_s31_014_tc1}} {fire_mode hold} {move_mode hold}} {"inventory" {selector {tag rzt_s31_014_s}} {action remove} {item "ammo dshk_belt ap"} {amount 9999}} {"delay" {time 20}} {"inventory" {selector {tag rzt_s31_014_s}} {action add} {item "ammo dshk_belt ap"} {amount 10}} {"con" {text "RZT S31-014 ready"}}}}
+			{"rzt_s31_014" {condition} {actions {"con" {text "RZT S31-014 start"}} {"board" {selector {tag rzt_s31_014_tc1}} {vehicle {tag rzt_s31_014_t1}}} {"actor_state" {selector {tag rzt_s31_014_s}} {fire_mode hold} {move_mode hold}} {"actor_state" {selector {tag rzt_s31_014_t1}} {fire_mode hold} {move_mode hold}} {"actor_state" {selector {tag rzt_s31_014_tc1}} {fire_mode hold} {move_mode hold}} {"inventory" {selector {tag rzt_s31_014_s}} {action remove} {item "ammo dshk_belt ap"} {amount 9999}} {"delay" {time 20}} {"inventory" {selector {tag rzt_s31_014_s}} {action add} {item "ammo dshk_belt ap"} {amount 20}} {"con" {text "RZT S31-014 ready"}}}}
 			{"rzt_s31_014_d1" {condition {terms {"1.entities" {selector {tag rzt_s31_014_t1} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S31-014 t1 dead"}}}}
 			{"rzt_s31_014_cd1" {condition {terms {"1.entities" {selector {tag rzt_s31_014_tc1} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S31-014 t1 crew dead"}}}}
 			{"rzt_s31_014_tm1" {condition {terms {"1.entities" {selector {tag rzt_s31_014_t1} {state operatable}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S31-014 t1 manned"}}}}
 			{"rzt_s31_014_sx" {condition {terms {"1.entities" {selector {tag rzt_s31_014_s} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S31-014 shooter dead"}}}}
-			{"rzt_s31_015" {condition} {actions {"con" {text "RZT S31-015 start"}} {"board" {selector {tag rzt_s31_015_tc1}} {vehicle {tag rzt_s31_015_t1}}} {"actor_state" {selector {tag rzt_s31_015_s}} {fire_mode hold} {move_mode hold}} {"actor_state" {selector {tag rzt_s31_015_t1}} {fire_mode hold} {move_mode hold}} {"actor_state" {selector {tag rzt_s31_015_tc1}} {fire_mode hold} {move_mode hold}} {"inventory" {selector {tag rzt_s31_015_s}} {action remove} {item "ammo dshk_belt ap"} {amount 9999}} {"delay" {time 20}} {"inventory" {selector {tag rzt_s31_015_s}} {action add} {item "ammo dshk_belt ap"} {amount 10}} {"con" {text "RZT S31-015 ready"}}}}
+			{"rzt_s31_015" {condition} {actions {"con" {text "RZT S31-015 start"}} {"board" {selector {tag rzt_s31_015_tc1}} {vehicle {tag rzt_s31_015_t1}}} {"actor_state" {selector {tag rzt_s31_015_s}} {fire_mode hold} {move_mode hold}} {"actor_state" {selector {tag rzt_s31_015_t1}} {fire_mode hold} {move_mode hold}} {"actor_state" {selector {tag rzt_s31_015_tc1}} {fire_mode hold} {move_mode hold}} {"inventory" {selector {tag rzt_s31_015_s}} {action remove} {item "ammo dshk_belt ap"} {amount 9999}} {"delay" {time 20}} {"inventory" {selector {tag rzt_s31_015_s}} {action add} {item "ammo dshk_belt ap"} {amount 20}} {"con" {text "RZT S31-015 ready"}}}}
 			{"rzt_s31_015_d1" {condition {terms {"1.entities" {selector {tag rzt_s31_015_t1} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S31-015 t1 dead"}}}}
 			{"rzt_s31_015_cd1" {condition {terms {"1.entities" {selector {tag rzt_s31_015_tc1} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S31-015 t1 crew dead"}}}}
 			{"rzt_s31_015_tm1" {condition {terms {"1.entities" {selector {tag rzt_s31_015_t1} {state operatable}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S31-015 t1 manned"}}}}
 			{"rzt_s31_015_sx" {condition {terms {"1.entities" {selector {tag rzt_s31_015_s} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S31-015 shooter dead"}}}}
-			{"rzt_mission_end" {condition} {actions {"delay" {time 5793}} {"con" {text "RZT mission b3_14 end"}}}}
+			{"rzt_mission_end" {condition} {actions {"delay" {time 11576}} {"con" {text "RZT mission b3_14 end"}}}}
 		}
 	}
 	{Players
