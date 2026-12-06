@@ -253,15 +253,21 @@
 		{tier "medium" {label "medium"}
 			{mp 34 34 40 43 46 49 51 54 57 60}
 			{cp 0.4 0.4 0.58 0.97 1.44 1.93 2.44 2.97 3.52 4.09}
+			; 2026-12-05 job pricetune2, owner 2026-12-05: "no the knee mortar is light_mortar medium. as is the british 2 in if it has he. The Germand and American light mortars are fixed price".
+			; British 2 inch (mortar_mkvii): light_mortar medium when the man carries HE (frag) rounds for it, else tier smoke_only. Was: medium always.
+			{when_carried "mortar_mkvii" "mortar50 eng fg"}	; HE round of the 2 inch: stuff reactive/mortar50/mortar50.eng.fg.ammo
 			{items
 				"mortar_legrw_36"	; owner rule: mortar_legrw_36 = light_mortar medium
-				"mortar_mkvii"	; owner rule: mortar_mkvii = light_mortar medium
+				; 2026-12-05 job pricetune2 (owner words above): mortar_mkvii moved to tier smoke_only (medium through {when_carried}). Was:
+				;"mortar_mkvii"	; owner rule: mortar_mkvii = light_mortar medium
+				"type89_grenadelauncher"	; 2026-12-05 job pricetune2, owner 2026-12-05: "no the knee mortar is light_mortar medium. as is the british 2 in if it has he. The Germand and American light mortars are fixed price". Japanese knee mortar (Type 89 grenade discharger, stuff rifle/type89_grenadelauncher, fires 5cm_grenade). Was rifle_grenades medium
 			}
 		}
 		{tier "smoke_only" {label "smoke only"}
 			{mp 17 17 20 22 23 25 25 25 25 25}
 			{cp 0.4 0.4 0.6 0.97 1.34 1.73 2.14 2.55 2.97 3.4}
 			{items
+				"mortar_mkvii"	; 2026-12-05 job pricetune2, owner 2026-12-05: "as is the british 2 in if it has he." British 2 inch without HE rounds = smoke only. Was: none (tier empty)
 			}
 		}
 		{tier "undetermined" {as "medium"}
@@ -276,7 +282,8 @@
 			{items
 				"garand_grenade"	; owner rule: rifle grenade launcher = medium unless {when_carried} (stuff rifle/garand_grenade)
 				"k98_gewehrgranat"	; owner rule: rifle grenade launcher = medium unless {when_carried} (stuff rifle/k98_gewehrgranat)
-				"type89_grenadelauncher"	; owner rule: rifle grenade launcher = medium unless {when_carried} (stuff rifle/type89_grenadelauncher)
+				; 2026-12-05 job pricetune2, owner 2026-12-05: "no the knee mortar is light_mortar medium. as is the british 2 in if it has he. The Germand and American light mortars are fixed price". The knee mortar moved to light_mortar medium. Was:
+				;"type89_grenadelauncher"	; owner rule: rifle grenade launcher = medium unless {when_carried} (stuff rifle/type89_grenadelauncher)
 			}
 		}
 		{tier "low_jap" {label "Low (jap)"}
@@ -1120,7 +1127,10 @@
 		; 2026-12-05 job pricetune, owner 2026-12-05: "Also japan mortar buy and soviet at rifle buy use the single buy modifier and then sequence down to half the starting cost after 5 buys."
 		; The Japanese knee mortar cards (jap type89mortarinf and its x2 - x5 buys) left the hand priced list; the other light mortar cards stay. Was:
 		;{hand_priced "light_mortar" {label "light mortar team"} {cards "^light_mortar_(eng|ger)$" "^5_cm_granatwerfer_36" "^type89mortarinf"} {why "owner 2026-12-04: specialist equipment, hand priced"}}
-		{hand_priced "light_mortar" {label "light mortar team"} {cards "^light_mortar_(eng|ger)$" "^5_cm_granatwerfer_36"} {why "owner 2026-12-04: specialist equipment, hand priced"}}
+		; 2026-12-05 job pricetune2, owner 2026-12-05: "no the knee mortar is light_mortar medium. as is the british 2 in if it has he. The Germand and American light mortars are fixed price".
+		; The British 2 inch cards (eng light_mortar_eng) left the hand priced list: formula price. German 5 cm cards stay. Was:
+		;{hand_priced "light_mortar" {label "light mortar team"} {cards "^light_mortar_(eng|ger)$" "^5_cm_granatwerfer_36"} {why "owner 2026-12-04: specialist equipment, hand priced"}}
+		{hand_priced "light_mortar" {label "light mortar team (German 5 cm)"} {cards "^light_mortar_ger$" "^5_cm_granatwerfer_36"} {why "owner 2026-12-05: The Germand and American light mortars are fixed price"}}
 		{hand_priced "mine_disposal" {label "mine disposal (2-man sappers)"} {cards "^sappers$"} {why "owner 2026-12-04: specialist equipment, hand priced"}}
 		{hand_priced "vehicle_crew" {label "vehicle crew"} {cards "^vehic_supporter"} {why "owner 2026-12-04: specialist equipment, hand priced"}}
 		{hand_priced "radioman" {label "radioman (call-in single)"} {cards "^radioman"} {why "owner 2026-12-04: specialist equipment, hand priced"}}

@@ -1,6 +1,7 @@
 # RobZ Realism: the current price model (buy card prices)
 
-State on 2026-12-05 after job pricetune (open items N-370 to N-374, BALANCE topic 0zzzzzzz7), on top of job noanchor
+State on 2026-12-05 after job pricetune2 (open items N-390 to N-395, BALANCE topic 0zzzzzzz9), on top of job pricetune
+(N-370 to N-374, BALANCE 0zzzzzzz7), job noanchor
 (N-227, BALANCE 0zzzzza), which follows job pricemodel (N-220, BALANCE 0zzzzx).
 Owner, 2026-12-05: "Do the price model changes. Also give me a table of the current updated model."
 Owner, 2026-12-05, later: "No drop the an hors. It all comes from the formula and a few set specialist price"
@@ -84,6 +85,14 @@ level fell back to 40). The carbines special tier (M3 grease gun on the sniper t
 price_model.inc; m3_carbine is now an item of carbines high. CP and CW tables unchanged (the flame CP table has no
 -1 levels, so nothing to fill there).
 
+Changed 2026-12-05 (job pricetune2), owner: "no the knee mortar is light_mortar medium. as is the british 2 in if it
+has he. The Germand and American light mortars are fixed price". Items of the light mortar group now:
+mortar_legrw_36 (German 5 cm) and type89_grenadelauncher (Japanese knee mortar, was rifle_grenades medium) in tier
+medium; mortar_mkvii (British 2 inch) in tier smoke_only, and in tier medium through {when_carried "mortar_mkvii"
+"mortar50 eng fg"} when the man carries HE rounds (the 2 inch crew of light_mortar_eng does; the two para mortar men
+carry smoke only). rifle_grenades now holds k98_gewehrgranat and garand_grenade (medium, high by {when_carried});
+its low (jap) tier is empty: the Japanese cup launcher type99rifle_at is an item of rifles low.
+
 Add-on weapon (priced on top of the main weapon), now per panzerfaust carried (plan step 5):
 
 | group / tier | L1   | L2   | L3   | L4   | L5   | L6   | L7   | L8   | L9   | L10  |
@@ -157,7 +166,7 @@ construction; not a separate check).
 
 {single_buy} (2026-12-05, job pricetune): the cards a {single_buy} row names take the single multiplier even as a
 sequence buy or a 2-man team. The deciding man is the member whose class comes first in main_priority. Rows:
-jap_knee_mortar (jap, cards ^type89mortarinf: the mortar man is rifle_grenades, rule regular 1.15) and
+jap_knee_mortar (jap, cards ^type89mortarinf: the mortar man is light_mortar, rule regular 1.15) and
 soviet_at_rifle (rus and rus_guard, cards at_rifles, at_riflesv2 - v5: the AT rifle man decides, rule
 sniper_flame_at_rifle 1.5). Comment line: ;{price {rule sequence} {members 44.25} {single_buy "soviet_at_rifle"}
 {mult 1.5} {step 1} ...}.
@@ -197,7 +206,7 @@ The para drop was a flat 50; it is now 20 % of the member sum, so a bigger drop 
 |--------|-------|----------------------------------------------|---------------------|---------------------|
 | jap    | 42-43 | riflemans_t96_42, riflemans_42 (new)         | 100 90 90 80 70     | 163 147 147 131 114 |
 | jap    | 44-45 | riflemans_t96, riflemans                     | 100 90 90 80 70     | 168 151 151 135 118 |
-| jap    | 44-45 | type89mortarinf, x2 - x5 (knee mortar)       | 100 87.5 75 62.5 50 | 23 20 17 14 12      |
+| jap    | 44-45 | type89mortarinf, x2 - x5 (knee mortar)       | 100 87.5 75 62.5 50 | 46 40 35 29 23      |
 | rus    | 43-45 | riflemans (rifle squad)                      | 100 88 88 82 82     | 141 124 124 115 115 |
 | rus    | 43-45 | riflemans_rifle (assault rifle squad)        | 100 88 88 82 82     | 131 115 115 107 107 |
 | rus    | 43-45 | smgs (smg squad)                             | 100 88 88 82 82     | 123 108 108 101 101 |
@@ -213,10 +222,13 @@ No other army has an infantry sequence today; vehicle and gun sequences are hand
 Owner, 2026-12-05 (job pricetune): "Also japan mortar buy and soviet at rifle buy use the single buy modifier and
 then sequence down to half the starting cost after 5 buys." Families jap_knee and rus_at_rifle: buy 1 = formula
 price x the single multiplier ({single_buy}, section 7.1), then 100 87.5 75 62.5 50 percent; past buy 5 the last
-value (50) repeats. Knee mortar: mortar man 20 MP (rifle_grenades medium, L3) x 1.15 = 23 (was 40 20 20 10 10, hand
+value (50) repeats. Knee mortar: mortar man 40 MP (light_mortar medium, L3, since job pricetune2; 20 as rifle_grenades
+before) x 1.15 = 46 (23 after job pricetune; 40 20 20 10 10 hand
 priced). AT rifles: PTRD man 35.05 + PPSh assistant 9.2 = 44.25 x 1.5 = 66.375 -> 66 (was 44 40 40 35 31). Buy 5
-rounds up: 23 x 0.5 = 11.5 -> 12. Cards of these kinds that are not sequences take the same buy 1 rule: jap 42-43
-type89mortarinf 23 (was 90, hand priced), rus 41-42 at_rifles 47.25 x 1.5 = 71 (was 47), rus_guard at_rifles (PTRS)
+rounds half up (AT rifles 66.375 x 0.5 = 33.19 -> 33). Cards of these kinds that are not sequences take the same buy 1
+rule: jap 42-43
+type89mortarinf 46 (23 after pricetune, 90 hand priced before), rus 41-42 at_rifles 47.25 x 1.5 = 71 (was 47),
+rus_guard at_rifles (PTRS)
 67.45 x 1.5 = 101 (was 67). [T]
 
 ### 7.5 Step cap (plan step 2)
@@ -242,12 +254,12 @@ comment line reads ;{price {rule R} {hand "class"} {cost N}} and the calculator 
 |---------------|--------------------------------------------------|-------|-----------|-------------------------------|
 | miners        | ap_miners, at_miners                             | 40    | 100 - 200 | mines and charges price at 0  |
 | tank_crew     | tankmans, elite_tankmans, tankcrew, vet_tankcrew | 37    | 70 - 130  | tankman carries only a pistol |
-| light_mortar  | light_mortar_eng / _ger, 5_cm_granatwerfer_36    | 17    | 110 - 170 | team weapon, specialist kit   |
+| light_mortar  | light_mortar_ger, 5_cm_granatwerfer_36 (German)  | 12    | 110 - 150 | team weapon, specialist kit   |
 | mine_disposal | sappers (2-man)                                  | 19    | 50 - 100  | detector and charges price 0  |
 | vehicle_crew  | vehic_supporter (_40, _41)                       | 19    | 25 - 50   | repair kit prices at 0        |
 | radioman      | radioman, radioman_mortar, _105, _155, _240      | 15    | 200 - 700 | call-in value, not the man    |
 | kamikaze      | jap kamikaze (pair), 42-43 and 44-45             | 2     | 18        | owner set price, 2026-12-05   |
-| all           |                                                  | 147   |           |                               |
+| all           |                                                  | 142   |           |                               |
 
 153 = the 148 cards of job specprice + 5 that were already hand priced (jap type89mortarinfx3 - x5, usa radioman_105,
 radioman_155). Owner answer on the rest ("none for now"): snipers, AT launchers, AT rifles, flamethrowers, engineer
@@ -255,10 +267,16 @@ squads with special kit and the lunge mine stay calculator priced.
 Since 2026-12-05 (job pricetune) the 6 Japanese knee mortar cards (42-43 type89mortarinf, 44-45 type89mortarinf and
 x2 - x5) left the light_mortar class: they are priced by the formula with the single buy multiplier and the sequence
 of section 7.4, so the six classes hold 147 cards (153 - 6).
+Since 2026-12-05 (job pricetune2), owner: "no the knee mortar is light_mortar medium. as is the british 2 in if it
+has he. The Germand and American light mortars are fixed price". The 5 British 2 inch team cards (eng
+light_mortar_eng, 1940 to 1945) left the light_mortar class too and are formula priced (2-man team, member sum, mult
+1: 49); the German 5 cm cards (ger, ger_ss, ger2: 12) stay hand priced, so the six classes hold 142 cards. The
+American light mortar (usa 60mm_brandt_usa, 220) is a gun card, hand priced by the vehicle rule like every gun card;
+the axis_minor 45 mm Brixia sequence (100 75 50) likewise. Soviet and Guards rosters have no light mortar card.
 
 Owner, 2026-12-05: "Kamikazes are a special case as well and should be 18mp". Seventh class, kamikaze: both jap
 kamikaze cards cost 18 (calculator said 24 for 42-43 and 12 for 44-45; before 2026-12-04 both were 50). The count
-row above (147 since job pricetune) is the first six classes; with the 2 kamikaze cards 149 are hand priced. [T]
+row above (142 since job pricetune2) is the first six classes; with the 2 kamikaze cards 144 are hand priced. [T]
 
 Owner, 2026-12-05 (job ostengineer):
 "Add missing shovels to ostfront engineering truck, its engineering truck and mine disposal experts
@@ -315,6 +333,28 @@ rule sniper_flame_at_rifle 1.5: buy 1 base 66.375. Buys 1 - 5 at 100 87.5 75 62.
 40 35 31). Buy 6 and on: 33.
 
 ## 11. What changed on 2026-12-05
+
+### 11.00 What changed 2026-12-05 (job pricetune2)
+
+Owner, 2026-12-05: "no the knee mortar is light_mortar medium. as is the british 2 in if it has he. The Germand and
+American light mortars are fixed price"
+
+| group          | model change                                | cards | moves                                  |
+|----------------|---------------------------------------------|------:|----------------------------------------|
+| Japanese knee  | type89_grenadelauncher: rifle_grenades      |     7 | 44-45: 23 20 17 14 12 ->               |
+| mortar         | medium -> light_mortar medium (L3 20 -> 40) |       | 46 40 35 29 23; 42-43 single 23 -> 46; |
+|                |                                             |       | type89_section 143 -> 203              |
+| British 2 inch | mortar_mkvii: smoke_only, medium with HE    |     9 | light_mortar_eng 170 -> 49 (43-44:     |
+|                | (when_carried); eng cards out of the        |       | 140 -> 49); paratroopers 263 -> 240,   |
+|                | hand class light_mortar                     |       | drop 315 -> 288 (para mortar: smoke)   |
+| German, US     | unchanged (hand priced)                     |     0 | -                                      |
+| all            |                                             |    16 | in 9 unit files                        |
+
+pricecheck --sync rewrote 18 comment lines: the 16 cards and 2 eng paratrooper_platoon_hero comments (member sums
+846.97 -> 777.97 and 737.62 -> 668.62, SP cost 7 kept). Each changed card line carries `; 2026-12-05 was cost(N)
+(pricetune2, owner: "...")`. rules/robz.rules.inc carries the same rows; no calculator code change. Card by card:
+E:\arsenal-tmp\wave23\pricetune2.records.md and BALANCE.md topic 0zzzzzzz9. Nothing run in game: every price here is
+[T].
 
 ### 11.0 What changed 2026-12-05 (job pricetune)
 

@@ -45,8 +45,8 @@
 
 ;   Button support 2    artillery guns
 
-;{price {rule squad} {hand "light_mortar"} {cost 140}}
-("unit_light_mortar_2" side(eng) name(light_mortar_eng) charge(10) tags(all 43 44 45 mortar) group(c4) button(v22) level(1) cost(140) fore(-2.0))		;30sec ; 2026-12-04 hand price kept (owner: "manually priced since they are specialist equipment"); calculator said 49
+;{price {rule squad} {members 49.05} {cost 49}}
+("unit_light_mortar_2" side(eng) name(light_mortar_eng) charge(10) tags(all 43 44 45 mortar) group(c4) button(v22) level(1) cost(49) fore(-2.0))		;30sec ; 2026-12-04 hand price kept (owner: "manually priced since they are specialist equipment"); calculator said 49 ; 2026-12-05 was cost(140) (pricetune2, owner: "no the knee mortar is light_mortar medium. as is the british 2 in if it has he. The Germand and American light mortars are fixed price")
 ("unit_vehicle_supporters" side(eng) name(ml_3_inch_mk_ii) breed(vehicle_supporter) crew(2) charge(10) tags(all 43 44 45 mortar) group(c5) button(v22) score(340) weight(2) points(5) level(1) cost(340) fore(-2.0))		;30sec
 ("unit_vehicle_supporters" side(eng) name(4_2_inch_mk_ii) breed(vehicle_supporter) crew(2) charge(60) tags(all 43 44 45 mortar) group(c6) button(v22) score(620) weight(2) points(10) level(1) cost(620) fore(-9.0))	;600sec
 
@@ -170,7 +170,7 @@
 
 ("unit_vehicle_members_sided" side(eng) name(churchill_crocodile_hero) vehicle1(churchill_crocodile) member1(tankman:3) member2(vet_tankman2:1) charge(900) tags(all hero 44 45 flamethrower) group(h4) button(hero) level(1) cost(5.0) fore(-0.34)) ; 1210sec
 
-;{price {rule hero_squad} {paid "sp"} {cost 7} {members 846.97}}
+;{price {rule hero_squad} {paid "sp"} {cost 7} {members 777.97}}
 ("squad_6" side(eng) name(paratrooper_platoon_hero) member1(eng_paratrooper_cpl_smg:4) member2(eng_paratrooper_sic:3) member3(eng_paratrooper_bren:4) member4(eng_paratrooper_carbine:17) member5(eng_paratroopr_em2:3) member6(eng_paratrooper_lightmortar:3) charge(500) tags(all hero 40 41 42 43 44 45) group(h3) button(hero) level(1) cost(7.0) fore(0))	; 2026-11-29 cardfix pass2, owner: "29.1 yes" - same 34 as vehicles_45.set:142 = 3 sections of 10 + HQ 4, em2 = section snipers, org battleorder.org/uk-paras-1944 (one site) [I], no officer file so a sergeant leads - was squad_5 eng_paratrooper_cpl_smg:3 eng_paratrooper_sic:3 eng_paratrooper_bren:9 eng_paratrooper_carbine:12 eng_paratroopr_em2:3
 
 ("unit_vehicle_pair_sided" side(eng) name(royal_artillery_hero) vehicle1(m3_eng) vehicle2(pdr25_vet) member1(vehicle_supporter:2) member2(vehicle_supporter:2) charge(720) tags(all hero artillery 40 41 42 43 44 45) group(h6) button(hero) level(1) cost(3.0) fore(-0.5))

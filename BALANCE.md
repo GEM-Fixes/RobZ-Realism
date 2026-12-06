@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzz9. Light mortar prices: knee mortar and British 2 inch by formula (2026-12-05)
 0zzzzzzz7. Price model tune: snipers, flame, M3 carbine, knee mortar and AT rifle single buy sequences (2026-12-05)
 0zzzzzzz6. SS MG 42 tripod and ZB 53 seq cards command points; King Tiger Porsche wreck mantlet (2026-12-05)
 0zzzzzzz5. Historical on-board loads of vehicles: German sweep, Axis minor follow-up (2026-12-05)
@@ -175,6 +176,33 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzz9. Light mortar prices: knee mortar and British 2 inch by formula
+
+Owner 2026-12-05: "no the knee mortar is light_mortar medium. as is the british 2 in if it has he. The Germand and
+American light mortars are fixed price" Not run in the game [T]. Calculator: ARSENAL tools/pricecalc. Card by card:
+E:/arsenal-tmp/wave23/pricetune2.records.md. Paths under resource/set/multiplayer/units/.
+
+| term                      | before                          | after                                     |
+|---------------------------|---------------------------------|-------------------------------------------|
+| type89_grenadelauncher    | rifle_grenades medium (L3 20)   | light_mortar medium (L3 40)               |
+| mortar_mkvii (2 inch)     | light_mortar medium always      | medium with HE carried, else smoke_only   |
+| hand class light_mortar   | light_mortar_eng / _ger, 5 cm   | light_mortar_ger, 5_cm_granatwerfer_36    |
+
+| card                                             | cards |          before |           after |
+|--------------------------------------------------|------:|----------------:|----------------:|
+| jap type89mortarinf 44-45, x2 - x5               |     5 | 23 20 17 14 12  | 46 40 35 29 23  |
+| jap type89mortarinf 42-43 (single card)          |     1 |              23 |              46 |
+| jap type89_section 44-45 (3 knee mortars)        |     1 |             143 |             203 |
+| eng light_mortar_eng 40, 41, 42, 45              |     4 |             170 |              49 |
+| eng light_mortar_eng 43-44                       |     1 |             140 |              49 |
+| eng paratroopers 40-41, 42-45                    |     2 |             263 |             240 |
+| eng paratroopers_drop 40-41, 42-45               |     2 |             315 |             288 |
+
+- Unchanged, hand priced: ger light_mortar_ger 150 (44: 110), ger_ss 5_cm_granatwerfer_36_ss 150 (44: 110), ger2
+  110; usa 60mm_brandt_usa 220 (gun card); axis_minor Brixia45_seq 100 75 50 (gun card). No Soviet light mortar.
+- Hero cards: 2 eng paratrooper_platoon_hero comment lines moved (member sums), SP cost 7 unchanged.
+- Score lines unchanged (scorecheck 0 off).
 
 ## 0zzzzzzz7. Price model tune: snipers, flame, M3 carbine, knee mortar and AT rifle single buy sequences
 

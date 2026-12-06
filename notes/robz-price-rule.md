@@ -70,6 +70,8 @@ Before that the comment held {cost <hand price>} {manual} {calc N}; {manual} is 
 other card whose live price is changed by hand.
 Since 2026-12-05 (job pricetune) the 6 Japanese knee mortar cards (type89mortarinf, x2 - x5) are no longer hand
 priced: light_mortar holds 17 cards and the six classes 147 (section "Single buy sequences" below).
+Since 2026-12-05 (job pricetune2) the 5 British 2 inch cards (light_mortar_eng) are formula priced too: light_mortar
+holds the 12 German 5 cm cards and the six classes 142 (section "Light mortars" below).
 Why the calculator is far off here [V calculator output, price_model.inc]: it prices mines (ap_mine, at_mine),
 mine detectors, demolition charges and hedgehog kits at 0, and a tankman carries only a pistol (pistol flat 0).
 Owner answer "none for now" (2026-12-05): snipers, AT launchers, AT rifles, flamethrowers, engineer squads with
@@ -171,3 +173,21 @@ AT rifles) is priced as buy 1. The comment line names the row:
 Same day, same job: snipers medium MP 30 30 35 45 50 52.5 55 57.5 60 62.5 (L3 on = mg medium), flame medium MP 40 41
 ... 49, m3_carbine in carbines high (the carbines special tier commented out). Tables and card moves:
 robz-price-model-current.md sections 3, 7.4 and 11.0; BALANCE.md 0zzzzzzz7.
+
+## Light mortars: knee mortar and British 2 inch by formula, German and US fixed (2026-12-05, job pricetune2)
+
+Owner, 2026-12-05: "no the knee mortar is light_mortar medium. as is the british 2 in if it has he. The Germand and
+American light mortars are fixed price"
+
+- Japanese knee mortar (item type89_grenadelauncher, the Type 89 grenade discharger): weapon group light_mortar, tier
+  medium (MP 34 34 40 43 46 49 51 54 57 60). Every card whose members carry it is formula priced; the single buy
+  family of job pricetune stays: buy 1 = formula x single buy multiplier, then 100 87.5 75 62.5 50 %.
+- British 2 inch (item mortar_mkvii): light_mortar medium when the man carries HE rounds for it ("ammo mortar50 eng
+  fg"), else tier smoke_only: {when_carried "mortar_mkvii" "mortar50 eng fg"} in price_model.inc, the form the
+  rifle grenade launchers use. The British cards (light_mortar_eng) are formula priced: a 2-man team = member sum,
+  mult 1; a one-man card would take the single buy rule of section 7.1 of robz-price-model-current.md by level.
+- German 5 cm (light_mortar_ger, 5_cm_granatwerfer_36_ss / _ger2): hand class light_mortar, price kept. The US
+  60 mm (60mm_brandt_usa) is a gun card: hand priced by the vehicle rule, never by the calculator.
+- A new light mortar item: put it in light_mortar (medium, or smoke_only with a {when_carried} HE line), rerun the
+  calculator, write the costs, pricecheck --sync and --check.
+Card table: robz-price-model-current.md section 11.00; BALANCE.md 0zzzzzzz9.

@@ -11,6 +11,18 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Light mortar prices: knee mortar and British 2 inch by formula (2026-12-05, not run)
+
+Owner 2026-12-05: "no the knee mortar is light_mortar medium. as is the british 2 in if it has he. The Germand and
+American light mortars are fixed price" Records: E:/arsenal-tmp/wave23/pricetune2.records.md. 16 card prices in 9
+unit files, price_model.inc, 18 ;{price} lines by pricecheck --sync.
+- Japanese knee mortar priced as a light mortar (was a rifle grenade launcher): 44-45 buys 23 20 17 14 12 ->
+  46 40 35 29 23; 42-43 single card 23 -> 46; type89_section (3 knee mortars) 143 -> 203.
+- British 2 inch: light mortar when the man carries HE, smoke only otherwise. light_mortar_eng (2-man team) left
+  the hand priced class: 170 -> 49 (43-44: 140 -> 49). eng paratroopers 263 -> 240, drop 315 -> 288 (their
+  mortar man carries smoke only).
+- German 5 cm and US 60 mm light mortars unchanged (hand priced). Calculator rules file: same rows.
+
 ## Price model tune: snipers, flame, M3 carbine, knee mortar and AT rifle sequences (2026-12-05, not run)
 
 Owner 2026-12-05: "Adjust the price-model-current. Sniper should go 30, 30, the follow mg medium. Carbines epcial

@@ -8882,6 +8882,35 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   flamers 54; jap 44-45 knee mortar buys 23 20 17 14 12 then 12; rus 43-45 AT rifle buys 66 58 50 41
                   33 then 33; rus 41-42 AT rifles 71, rus_guard 101; game.log clean after loading the rosters.
                   Records: E:/arsenal-tmp/wave23/pricetune.records.md.
+            N-390 RESULT 23:11 2026-12-05 Light mortar prices (job pricetune2) [T]. Owner: "no the knee mortar is
+                  light_mortar medium. as is the british 2 in if it has he. The Germand and American light mortars are
+                  fixed price" price_model.inc: type89_grenadelauncher moved rifle_grenades medium -> light_mortar
+                  medium; mortar_mkvii in smoke_only, medium by {when_carried "mortar_mkvii" "mortar50 eng fg"};
+                  light_mortar_eng out of the light_mortar hand class (German 5 cm cards stay). 16 card prices in 9
+                  files: jap 44-45 knee mortar buys 46 40 35 29 23 (were 23 20 17 14 12), 42-43 single 46,
+                  type89_section 203; eng light_mortar_eng 170 / 140 -> 49; eng paratroopers 240, drop 288. pricecheck
+                  --sync 18 lines; pricecheck --check, scorecheck, dupcheck OK; pricecalc test PASS. CHANGES, BALANCE
+                  0zzzzzzz9, robz-price-model-current.md 3 / 7.1 / 7.4 / 9 / 11.00, robz-price-rule.md.
+            N-391 ANSWERED 23:11 2026-12-05 N-371 (jap 42-43 knee mortar single card): owner: "no the knee mortar
+                  is light_mortar medium". It stays buy 1 of the knee mortar rule, now 46. Closed.
+            N-392 ANSWERED 23:11 2026-12-05 N-373 part: the knee mortar buy 5 no longer rounds (46 x 0.5 = 23
+                  exact). Closed. Still open of N-373: stale soldier ;{price} rows (the calculator has no rows-only
+                  mode: apply also rewrites every card comment and adds card_price lines in about 45 unit files), fresh
+                  seed tables, kamikaze class in the rules file, plan/reports copies.
+            N-393 OWNER 23:11 2026-12-05 pricetune2 question [T]: light_mortar_eng now costs 49 (2-man team,
+                  member sum, mult 1; its mortar man is skill level 1) against 150 / 110 for the German 5 cm team, which
+                  stays hand priced. Pick: keep 49 as the formula gives; a {single_buy} row like the knee mortar would
+                  make it 56.
+            N-394 OPEN 23:11 2026-12-05 pricetune2 seen, not changed [T]: usa 60mm_brandt_usa (220) and axis_minor
+                  Brixia45_seq (100 75 50) are gun cards, hand priced by the vehicle rule, not members of the
+                  light_mortar class; type99rifle_at (Japanese cup launcher) is rifles low, the rifle_grenades low (jap)
+                  tier is empty; axis_minor card "22" is tagged mortar but is the Scotti 20 mm; eng 2_inch_mk_ii gun
+                  entity used by no card; ger2 beutepanzer_t_34_85_hero has no calculator line (pricecheck note, not
+                  from this job).
+            N-395 TEST 23:11 2026-12-05 pricetune2 game checks: jap 44-45 knee mortar buys 46 40 35 29 23 then 23,
+                  type89_section 203, jap 42-43 knee mortar 46; eng 2 inch team 49, paratroopers 240 and drop 288;
+                  German 5 cm teams 150 / 110 and US 60 mm 220 unchanged; game.log clean after loading the rosters.
+                  Records: E:/arsenal-tmp/wave23/pricetune2.records.md.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on
