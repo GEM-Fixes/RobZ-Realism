@@ -20197,15 +20197,10 @@
 		{Position 10699.7 4634.93}
 		{xform zl -42.54}
 	}
-	{Entity "ju-52" 0x16b5
+	{Entity "ju-52_xx" 0x16b5
+		; 2026-12-05 owner: "Make all planes and tanks on multiplayer maps destroyed" (job mpwrecks): was the live ju-52 (Player 0, MID 10002), now the wreck entity ju-52_xx (plain game_entity: no crew, script or score); dropped: Placer Player MID
 		{Position 2002.4 -1732.47}
 		{xform zl 179.9 y 9.71 zw 0.65}
-		{Placer
-			{State "seat12" {Broken}}
-			{State "seat13" {Broken}}
-		}
-		{Player 0}
-		{MID 10002}
 	}
 	{Entity "air_force_hangar" 0x16d2
 		{Position 2590.48 -1794.24}
@@ -20223,17 +20218,15 @@
 		{Position 2560.3 -2949.7}
 		{xform zl 90.29}
 	}
-	{Entity "bf109g" 0x16f0
+	{Entity "bf109g_xx" 0x16f0
+		; 2026-12-05 owner: "Make all planes and tanks on multiplayer maps destroyed" (job mpwrecks): was the live bf109g (Player 0, MID 10003), now the wreck entity bf109g_xx (plain game_entity: no crew, script or score); dropped: Player MID
 		{Position 2590.51 -2487.12}
 		{xform zl -179.62 y 15.59 zw 179.66}
-		{Player 0}
-		{MID 10003}
 	}
-	{Entity "bf109g" 0x16f1
+	{Entity "bf109g_xx" 0x16f1
+		; 2026-12-05 owner: "Make all planes and tanks on multiplayer maps destroyed" (job mpwrecks): was the live bf109g (Player 0, MID 10004), now the wreck entity bf109g_xx (plain game_entity: no crew, script or score); dropped: Player MID
 		{Position 2604.4 -2255.8}
 		{xform zl -179.62 y 15.59 zw 179.66}
-		{Player 0}
-		{MID 10004}
 	}
 	{Entity "mg34_tower" 0x16f2
 		{Extender "cannon"

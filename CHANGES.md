@@ -11,6 +11,24 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Multiplayer maps: every placed tank and plane is a wreck (2026-12-05, not run)
+
+Script build/mpwrecks/mpwrecks.js (job mpwrecks, rerun safe, report only without --write). No pack, nothing run.
+- Owner 2026-12-05: "Make all planes and tanks on multiplayer maps destroyed".
+- 108 placed units in the map files of 17 multiplayer maps (no mode .mi file the game loads places one): 85 tanks
+  (tank_light / tank_medium / tank_heavy folders, tank destroyers and assault guns included) and 23 planes.
+  51 were live units (abandoned, Player 0), 57 were the editor-saved destroyed form (live def with a _xx skin).
+- Each is now the wreck entity <name>_xx, as base maps place burnt-out tanks (3v3_river_bank, 2v2_ramelle): same
+  uid, Position, rotation and tilt (xform), Constrain, TexMod, UseDecal; one dated comment line per block. Player,
+  MID, Able, crew seats, components, fuel, ammunition, armour wounds dropped: a wreck is a plain game_entity with no
+  crew, repair, capture, score or RobZ script (no cook-off, fire or explosion at start). Collision from the model.
+- Not changed: cars, trucks, armoured cars, half-tracks, guns; existing _x / _xx wrecks; units in .mi files the game
+  skips (0.mi 01.mi mission.mi test.mi: no game card). No unit was named by a mode script (MID or Link); the .mi
+  {Tags ... <uid>} lines still find the wreck by its uid.
+- milint before / after the same (23 findings, none new); dupcheck OK; brace balance and CRLF kept.
+- All [T]. Open items N-300 (settles N-249 point 2). BALANCE 0zzzzzzy. Records
+  E:/arsenal-tmp/wave23/mpwrecks.records.md.
+
 ## Earth-bank hedgerows get their own names: bush_nor_06_bank, bush_nor_07_bank (2026-12-05, not run)
 
 Script build/bushbank/bushbank.js (job bushbank, rerun safe, --check). No pack, nothing run in game.

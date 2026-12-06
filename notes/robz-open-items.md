@@ -8506,6 +8506,8 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   rangescale seed has no group row for 120mm_l50 / 88mm_flak41 (tool repo, fix-later). Load first in the
                   game: 07_eng-narvik, 01_usa-overlord, 06_rus-tarnopol, 00_tutorial, a radioman and a scout mission;
                   read game.log. Not in any deploy. Records: E:/arsenal-tmp/wave23/spinplace.records.md.
+                  20:41 2026-12-05 (job mpwrecks): OPEN (2) settled, see N-300: p-51mustang and bf109g placed on
+                  MP maps are wrecks now; the 8 guns and mortars stay live.
             N-248 RESULT 09:12 2026-12-05 deploy scripts (job deployscripts), owner: "Write a script that for the
                   deployment to mods folder of the game from it current location. Write another script that strips
                   all the comment lines fron all files and then does the same as above". DONE: build/deploy/
@@ -8673,6 +8675,29 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   and gun shots as the 12-03 armour intends (ground 0.02, 39 mm over 1.93 m) and stops vehicles; the
                   soft bush is unchanged (vehicles flatten it); game.log has no "Entity redefinition" for bush_nor_06
                   or 07. Records: E:/arsenal-tmp/wave23/bushbank.records.md.
+            N-300 RESULT 20:41 2026-12-05 multiplayer maps: every placed tank and plane is a wreck (job mpwrecks).
+                  Owner: "Make all planes and tanks on multiplayer maps destroyed". DONE [T]: build/mpwrecks/mpwrecks.js
+                  (rerun safe, second run 0 left). Scope: the map file and the mode .mi files the game loads
+                  (battle_zones battle_zones_8x8 captureflag combat cooperative frontline); class from the def folder
+                  (tank_light / tank_medium / tank_heavy / airborne). 108 blocks in 17 map files: 85 tanks, 23
+                  planes; 51 live (Player 0, abandoned) and 57 editor-saved destroyed (live def + SkeletonSrc _xx).
+                  Method: the wreck entity <name>_xx with the same uid, Position, xform, Constrain, TexMod, UseDecal
+                  (base maps 3v3_river_bank, 2v2_ramelle do the same); actor lines dropped (a game_entity has no MID
+                  or Player: eActorSerialize.cpp:42-46). No unit named by MID or Link in a script; .mi Tags lines
+                  keep their uid. Skipped .mi files the game does not load (0.mi, 01.mi, mission.mi, test.mi: no
+                  game card): 2v2_sidi_el-barrani, 3v3_cirenaica, 3v3_malmedy, 4v4_stanlingrad_2, 5v5_narva,
+                  8v8_mogilev place tanks there, untouched. milint same before / after, dupcheck OK.
+                  N-249 point 2 settled: of the 10 in-place units on mod MP maps, p-51mustang and bf109g (planes)
+                  are now wrecks on every map that loads them; dshk_stan, m5, flak38, flak37, sgrw42, bm37, ml3,
+                  flak41 are guns and mortars, not tanks or planes: they stay live with the in-place defs.
+                  OPEN: (1) the 57 editor-saved wrecks were made plain wreck entities too (they were live actors
+                  that run RobZ scripts); my pick keep, else rerun from git with --keep-editor-wrecks. (2) parked
+                  planes keep their tail-down tilt (xform y about 15 deg) on the _xx model: may float or sink [T].
+                  (3) pre-existing: 4v4_gold_rush places pz6b_xx, which has no def (not in scope, untouched).
+                  Game checks: load 3v3_burnt, 5v5_stalingrad_tractor_factory, 4v4_desert_airport, 6v6_Lublin;
+                  wrecks in place, no fire or explosion at start, no crew or repair, units path around them, shells
+                  stop on them; game.log has no Unknown entity / SetSkeleton failed for a _xx name.
+                  Records: E:/arsenal-tmp/wave23/mpwrecks.records.md.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

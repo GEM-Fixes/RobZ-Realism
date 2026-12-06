@@ -415,84 +415,12 @@
 		{Position 418.15 5085.69 -10}
 		{xform zl 14.31 scale 1.183}
 	}
-	{Entity "ju-87" 0x402e
+	{Entity "ju-87_xx" 0x402e
+		; 2026-12-05 owner: "Make all planes and tanks on multiplayer maps destroyed" (job mpwrecks): was the live ju-87 (Player 0, MID 10004), now the wreck entity ju-87_xx (plain game_entity: no crew, script or score); dropped: Fogable Extender Player MID Able Chassis Component
 		{Position 487.81 3070.89 33.68}
 		{xform zl 26.55 y 34.75 zw 39.3}
 		{TexMod
 			{"/entity/-vehicle/airborne/ju-87/junkers87a" "1"}
-		}
-		{Fogable never}
-		{Extender "enumerator"
-			{number 433}
-		}
-		{Player 0}
-		{MID 10004}
-		{Able "-select" "-minimap" "exploded"}
-		{Chassis "wheel"
-			{Broken}
-			{FuelBag
-				{Remain 0}
-			}
-		}
-		{Component "propeller"
-			{State destroyed}
-		}
-		{Component "engine"
-			{State destroyed}
-		}
-		{Component "body"
-			{State destroyed}
-		}
-		{Component "cabine"
-			{State destroyed}
-		}
-		{Component "body_back"
-			{State destroyed}
-		}
-		{Component "wingright"
-			{State destroyed}
-		}
-		{Component "wingleft"
-			{State destroyed}
-		}
-		{Component "wingr2"
-			{State destroyed}
-		}
-		{Component "wingl2"
-			{State destroyed}
-		}
-		{Component "wheel_back"
-			{State destroyed}
-		}
-		{Component "retract_wheelr"
-			{State destroyed}
-		}
-		{Component "retract_wheell"
-			{State destroyed}
-		}
-		{Component "elevator1"
-			{State destroyed}
-		}
-		{Component "elevator2"
-			{State destroyed}
-		}
-		{Component "rudder"
-			{State destroyed}
-		}
-		{Component "aileron1"
-			{State destroyed}
-		}
-		{Component "aileron2"
-			{State destroyed}
-		}
-		{Component "wheelr"
-			{State destroyed}
-		}
-		{Component "wheell"
-			{State destroyed}
-		}
-		{Component "wheelback"
-			{State destroyed}
 		}
 	}
 	{Entity "shellhole_dead_tank2" 0x1c

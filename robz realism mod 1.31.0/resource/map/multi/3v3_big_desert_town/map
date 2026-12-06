@@ -17771,109 +17771,11 @@
 		{Position -3454.01 -2633.79}
 		{xform zl 166.5}
 	}
-	{Entity "mk6" 0x306e
+	{Entity "mk6_xx" 0x306e
+		; 2026-12-05 owner: "Make all planes and tanks on multiplayer maps destroyed" (job mpwrecks): was the editor-saved destroyed mk6 (Player 1, MID 10010) with SkeletonSrc mk6_xx, now the wreck entity mk6_xx (plain game_entity: no crew, script or score); dropped: SkeletonSrc Volume Armor Placer Extender Player MID Able Weaponry Chassis Component
 		{Position -2980.39 -2046.43 -12.81}
 		{xform zl 112.27 y 6.23 zw 5.08}
-		{SkeletonSrc "mk6_xx"}
 		{UseDecal 0}
-		{Volume "body1"
-			{able {touch 0}}
-		}
-		{Volume "body2"
-			{able {touch 0}}
-		}
-		{Volume "body3"
-			{able {touch 0}}
-		}
-		{Volume "box2"
-			{able {touch 0}}
-		}
-		{Volume "box3"
-			{able {touch 0}}
-		}
-		{Volume "engine"
-			{able {touch 0}}
-		}
-		{Volume "trackleft"
-			{able {touch 0}{nowounddecal 0}}
-		}
-		{Volume "trackright"
-			{able {touch 0}{nowounddecal 0}}
-		}
-		{Armor
-			{wounds
-				{damage "body1" 2.34153 1
-					{matrix
-						{pos 12.928 -18.667 -0.937}
-						{nxform 1.466 1.636 -1.573}
-					}
-				}
-				{wound "body1" 1.19587 1 75
-					{matrix
-						{pos 12.928 -18.667 -0.937}
-						{nxform 1.466 1.636 -1.573}
-					}
-				}
-				{wound "inventory" -0.990638 1 75
-					{matrix
-						{pos -6.226 -6.736 1.245}
-						{nxform 1.585 1.682 3.141}
-					}
-				}
-			}
-		}
-		{Placer
-			{State "seat1" {Broken}}
-			{State "seat2" {Broken}}
-			{State "seat3" {Broken}}
-			{State "seat4" {Broken}}
-		}
-		{Extender "enumerator"
-			{number 713}
-		}
-		{Player 1}
-		{MID 10010}
-		{Able "-repaired" "-select" "exploded"}
-		{Weaponry
-			{State "gun"
-				{AccuracyByMotion
-					{value 0.982}
-					{prevposition -2979.65 -1991.15 22.7831}
-					{prevdirection -0.014182 0.999379 0.032237}
-				}
-			}
-			{State "mgun"
-				{AccuracyByMotion
-					{value 0.979}
-					{prevposition -2976.15 -2012.55 21.7079}
-					{prevdirection -0.0141822 0.999379 0.0322368}
-				}
-			}
-		}
-		{Chassis
-			{Broken}
-			{FuelBag
-				{Remain 0}
-			}
-		}
-		{Component "trackleft"
-			{State destroyed}
-		}
-		{Component "trackright"
-			{State destroyed}
-		}
-		{Component "body"
-			{State destroyed}
-		}
-		{Component "engine"
-			{State destroyed}
-		}
-		{Component "turret"
-			{State destroyed}
-		}
-		{Component "gun"
-			{State destroyed}
-		}
 	}
 	{Entity "piece_medium_steel" 0x70f6
 		{Position -3613.26 -2572.09 -18.9}
@@ -23069,110 +22971,12 @@
 		{Position 1819.49 2258.75 -5.89}
 		{xform zl -41.79}
 	}
-	{Entity "mk6" 0x687d
+	{Entity "mk6_xx" 0x687d
+		; 2026-12-05 owner: "Make all planes and tanks on multiplayer maps destroyed" (job mpwrecks): was the editor-saved destroyed mk6 (Player 1, MID 10019) with SkeletonSrc mk6_xx, now the wreck entity mk6_xx (plain game_entity: no crew, script or score); dropped: SkeletonSrc Volume Armor Placer Extender Player MID Able Weaponry Chassis Component
 		{Position 1579.95 1734.03 -6.76}
 		{xform zl -143.64 y 7.8 zw 91.96}
-		{SkeletonSrc "mk6_xx"}
 		{Constrain surface}
 		{UseDecal 0}
-		{Volume "body1"
-			{able {touch 0}}
-		}
-		{Volume "body2"
-			{able {touch 0}}
-		}
-		{Volume "body3"
-			{able {touch 0}}
-		}
-		{Volume "box2"
-			{able {touch 0}}
-		}
-		{Volume "box3"
-			{able {touch 0}}
-		}
-		{Volume "engine"
-			{able {touch 0}}
-		}
-		{Volume "trackleft"
-			{able {touch 0}{nowounddecal 0}}
-		}
-		{Volume "trackright"
-			{able {touch 0}{nowounddecal 0}}
-		}
-		{Armor
-			{wounds
-				{damage "body1" 2.34153 1
-					{matrix
-						{pos 12.928 -18.667 -0.937}
-						{nxform 1.466 1.636 -1.573}
-					}
-				}
-				{wound "body1" 1.19587 1 75
-					{matrix
-						{pos 12.928 -18.667 -0.937}
-						{nxform 1.466 1.636 -1.573}
-					}
-				}
-				{wound "inventory" -0.990638 1 75
-					{matrix
-						{pos -6.226 -6.736 1.245}
-						{nxform 1.585 1.682 3.141}
-					}
-				}
-			}
-		}
-		{Placer
-			{State "seat1" {Broken}}
-			{State "seat2" {Broken}}
-			{State "seat3" {Broken}}
-			{State "seat4" {Broken}}
-		}
-		{Extender "enumerator"
-			{number 707}
-		}
-		{Player 1}
-		{MID 10019}
-		{Able "-repaired" "-select" "exploded"}
-		{Weaponry
-			{State "gun"
-				{AccuracyByMotion
-					{value 0.982}
-					{prevposition -2979.65 -1991.15 22.7831}
-					{prevdirection -0.014182 0.999379 0.032237}
-				}
-			}
-			{State "mgun"
-				{AccuracyByMotion
-					{value 0.979}
-					{prevposition -2976.15 -2012.55 21.7079}
-					{prevdirection -0.0141822 0.999379 0.0322368}
-				}
-			}
-		}
-		{Chassis
-			{Broken}
-			{FuelBag
-				{Remain 0}
-			}
-		}
-		{Component "trackleft"
-			{State destroyed}
-		}
-		{Component "trackright"
-			{State destroyed}
-		}
-		{Component "body"
-			{State destroyed}
-		}
-		{Component "engine"
-			{State destroyed}
-		}
-		{Component "turret"
-			{State destroyed}
-		}
-		{Component "gun"
-			{State destroyed}
-		}
 	}
 	{Entity "piece_medium_steel" 0x687e
 		{Position 1586.31 1727.4}

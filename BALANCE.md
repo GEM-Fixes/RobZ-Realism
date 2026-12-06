@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzy. Multiplayer maps: every placed tank and plane is a wreck (2026-12-05)
 0zzzzzzx. Earth-bank hedgerows bush_nor_06_bank, bush_nor_07_bank exist with the 12-03 armour (2026-12-05)
 0zzzzzzw. Type 94 90 mm mortar (RobZ def) loads instead of the base 81 mm stand-in (2026-12-05)
 0zzzzzzk. Airborne drop silent but for the paradrop loop; Sd.Kfz. 251/10 turret speed and sight (2026-12-05)
@@ -167,6 +168,27 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzy. Multiplayer maps: every placed tank and plane is a wreck
+
+Job mpwrecks. Script build/mpwrecks/mpwrecks.js. Records: E:\arsenal-tmp\wave23\mpwrecks.records.md. Undo: git.
+
+| object                        | value              | was                            | now                           |
+| ----------------------------- | ------------------ | ------------------------------ | ----------------------------- |
+| 51 placed tanks and planes    | entity             | live def, Player 0, abandoned, | <name>_xx wreck (plain        |
+| (17 maps, map files)          |                    | crewable after repair [I]      | game_entity)                  |
+| 57 editor-saved wrecks        | entity             | live def with a _xx skin, all  | <name>_xx wreck, same model   |
+|                               |                    | parts destroyed                |                               |
+| all 108                       | crew, repair,      | live actor: seats, MID, Able,  | none: no seats, no actor, no  |
+|                               | capture, score     | RobZ vehicle scripts run       | script                        |
+| all 108                       | place              | position, xform, Constrain     | the same lines, byte for byte |
+
+Owner 2026-12-05: "Make all planes and tanks on multiplayer maps destroyed". Counts: 85 tanks, 23 planes.
+Play on these maps: the wrecks are cover and obstacles only; nobody can take a vehicle from them.
+Game checks [T]: load 3v3_burnt, 5v5_stalingrad_tractor_factory and 4v4_desert_airport (combat or
+battle_zones); wrecks stand where the units stood, no fire, smoke or explosion at start, no crew or repair cursor,
+tanks and infantry path around them, shells hit them; game.log has no "Unknown entity" or "SetSkeleton() failed"
+line for a _xx name.
 
 ## 0zzzzzzx. Earth-bank hedgerows bush_nor_06_bank, bush_nor_07_bank exist with the 12-03 armour
 
