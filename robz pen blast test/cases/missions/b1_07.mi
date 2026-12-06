@@ -150,6 +150,108 @@
 		{Player 10}
 		{FsmState "stand"}
 	}
+	{Entity "pak36" 0xe21e
+		{Position -6000.00 1750.00}
+		{Player 11}
+	}
+	{Human "mp/ger/vehicle_supporter" 0xe21f
+		{Position -6300.00 1950.00}
+		{Player 11}
+		{FsmState "stand"}
+	}
+	{Human "mp/ger/vehicle_supporter" 0xe220
+		{Position -6300.00 1950.00}
+		{Player 11}
+		{FsmState "stand"}
+	}
+	{Entity "pz2f" 0xe221
+		{Position -4000.00 1750.00}
+		{xform zl 180.00}
+		{Player 12}
+	}
+	{Human "mp/ger/tankman" 0xe222
+		{Position -3700.00 1900.00}
+		{Player 12}
+		{FsmState "stand"}
+	}
+	{Human "mp/ger/tankman" 0xe223
+		{Position -3700.00 1900.00}
+		{Player 12}
+		{FsmState "stand"}
+	}
+	{Human "mp/ger/tankman2" 0xe224
+		{Position -3700.00 1900.00}
+		{Player 12}
+		{FsmState "stand"}
+	}
+	{Entity "pak36" 0xe225
+		{Position -6000.00 3250.00}
+		{Player 13}
+	}
+	{Human "mp/ger/vehicle_supporter" 0xe226
+		{Position -6300.00 3450.00}
+		{Player 13}
+		{FsmState "stand"}
+	}
+	{Human "mp/ger/vehicle_supporter" 0xe227
+		{Position -6300.00 3450.00}
+		{Player 13}
+		{FsmState "stand"}
+	}
+	{Entity "pz2f" 0xe228
+		{Position -4000.00 3250.00}
+		{xform zl 180.00}
+		{Player 14}
+	}
+	{Human "mp/ger/tankman" 0xe229
+		{Position -3700.00 3400.00}
+		{Player 14}
+		{FsmState "stand"}
+	}
+	{Human "mp/ger/tankman" 0xe22a
+		{Position -3700.00 3400.00}
+		{Player 14}
+		{FsmState "stand"}
+	}
+	{Human "mp/ger/tankman2" 0xe22b
+		{Position -3700.00 3400.00}
+		{Player 14}
+		{FsmState "stand"}
+	}
+	{Entity "pak36" 0xe22c
+		{Position -6000.00 4750.00}
+		{Player 15}
+	}
+	{Human "mp/ger/vehicle_supporter" 0xe22d
+		{Position -6300.00 4950.00}
+		{Player 15}
+		{FsmState "stand"}
+	}
+	{Human "mp/ger/vehicle_supporter" 0xe22e
+		{Position -6300.00 4950.00}
+		{Player 15}
+		{FsmState "stand"}
+	}
+	{Entity "pz2f" 0xe22f
+		{Position -4000.00 4750.00}
+		{xform zl 180.00}
+		{Player 16}
+	}
+	{Human "mp/ger/tankman" 0xe230
+		{Position -3700.00 4900.00}
+		{Player 16}
+		{FsmState "stand"}
+	}
+	{Human "mp/ger/tankman" 0xe231
+		{Position -3700.00 4900.00}
+		{Player 16}
+		{FsmState "stand"}
+	}
+	{Human "mp/ger/tankman2" 0xe232
+		{Position -3700.00 4900.00}
+		{Player 16}
+		{FsmState "stand"}
+	}
 	{Tags "rzt_e28_002_s" 0xe200}
 	{Tags "rzt_e28_002_t1" 0xe201}
 	{Tags "rzt_e28_002_tc1" 0xe202}
@@ -180,6 +282,27 @@
 	{Tags "rzt_e32_002_tc1" 0xe21b}
 	{Tags "rzt_e32_002_tc1" 0xe21c}
 	{Tags "rzt_e32_002_tc1" 0xe21d}
+	{Tags "rzt_e32_003_s" 0xe21e}
+	{Tags "rzt_e32_003_c" 0xe21f}
+	{Tags "rzt_e32_003_c" 0xe220}
+	{Tags "rzt_e32_003_t1" 0xe221}
+	{Tags "rzt_e32_003_tc1" 0xe222}
+	{Tags "rzt_e32_003_tc1" 0xe223}
+	{Tags "rzt_e32_003_tc1" 0xe224}
+	{Tags "rzt_e32_004_s" 0xe225}
+	{Tags "rzt_e32_004_c" 0xe226}
+	{Tags "rzt_e32_004_c" 0xe227}
+	{Tags "rzt_e32_004_t1" 0xe228}
+	{Tags "rzt_e32_004_tc1" 0xe229}
+	{Tags "rzt_e32_004_tc1" 0xe22a}
+	{Tags "rzt_e32_004_tc1" 0xe22b}
+	{Tags "rzt_e32_005_s" 0xe22c}
+	{Tags "rzt_e32_005_c" 0xe22d}
+	{Tags "rzt_e32_005_c" 0xe22e}
+	{Tags "rzt_e32_005_t1" 0xe22f}
+	{Tags "rzt_e32_005_tc1" 0xe230}
+	{Tags "rzt_e32_005_tc1" 0xe231}
+	{Tags "rzt_e32_005_tc1" 0xe232}
 	{Entity "map_point" 0x8001
 		{Position 0 700}
 		{xform zl -90}
@@ -268,7 +391,25 @@
 			{"rzt_e32_002_cd1" {condition {terms {"1.entities" {selector {tag rzt_e32_002_tc1} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT E32-002 t1 crew dead"}}}}
 			{"rzt_e32_002_tm1" {condition {terms {"1.entities" {selector {tag rzt_e32_002_t1} {state operatable}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT E32-002 t1 manned"}}}}
 			{"rzt_e32_002_sx" {condition {terms {"1.entities" {selector {tag rzt_e32_002_s} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT E32-002 shooter dead"}}}}
-			{"rzt_mission_end" {condition} {actions {"delay" {time 1933}} {"con" {text "RZT mission b1_07 end"}}}}
+			{"rzt_e32_003" {condition} {actions {"con" {text "RZT E32-003 start"}} {"board" {selector {tag rzt_e32_003_c}} {vehicle {tag rzt_e32_003_s}}} {"board" {selector {tag rzt_e32_003_tc1}} {vehicle {tag rzt_e32_003_t1}}} {"actor_state" {selector {tag rzt_e32_003_s}} {fire_mode hold} {move_mode hold}} {"actor_state" {selector {tag rzt_e32_003_c}} {fire_mode hold}} {"actor_state" {selector {tag rzt_e32_003_t1}} {fire_mode hold} {move_mode hold}} {"actor_state" {selector {tag rzt_e32_003_tc1}} {fire_mode hold} {move_mode hold}} {"inventory" {selector {tag rzt_e32_003_s}} {action remove} {item "ammo bullet37 ger ap"} {amount 9999}} {"delay" {time 20}} {"inventory" {selector {tag rzt_e32_003_s}} {action add} {item "ammo bullet37 ger ap"} {amount 1}} {"con" {text "RZT E32-003 ready"}}}}
+			{"rzt_e32_003_d1" {condition {terms {"1.entities" {selector {tag rzt_e32_003_t1} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT E32-003 t1 dead"}}}}
+			{"rzt_e32_003_cd1" {condition {terms {"1.entities" {selector {tag rzt_e32_003_tc1} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT E32-003 t1 crew dead"}}}}
+			{"rzt_e32_003_sm" {condition {terms {"1.entities" {selector {tag rzt_e32_003_s} {state operatable}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT E32-003 shooter manned"}}}}
+			{"rzt_e32_003_tm1" {condition {terms {"1.entities" {selector {tag rzt_e32_003_t1} {state operatable}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT E32-003 t1 manned"}}}}
+			{"rzt_e32_003_sx" {condition {terms {"1.entities" {selector {tag rzt_e32_003_s} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT E32-003 shooter dead"}}}}
+			{"rzt_e32_004" {condition} {actions {"con" {text "RZT E32-004 start"}} {"board" {selector {tag rzt_e32_004_c}} {vehicle {tag rzt_e32_004_s}}} {"board" {selector {tag rzt_e32_004_tc1}} {vehicle {tag rzt_e32_004_t1}}} {"actor_state" {selector {tag rzt_e32_004_s}} {fire_mode hold} {move_mode hold}} {"actor_state" {selector {tag rzt_e32_004_c}} {fire_mode hold}} {"actor_state" {selector {tag rzt_e32_004_t1}} {fire_mode hold} {move_mode hold}} {"actor_state" {selector {tag rzt_e32_004_tc1}} {fire_mode hold} {move_mode hold}} {"inventory" {selector {tag rzt_e32_004_s}} {action remove} {item "ammo bullet37 ger ap"} {amount 9999}} {"delay" {time 20}} {"inventory" {selector {tag rzt_e32_004_s}} {action add} {item "ammo bullet37 ger ap"} {amount 1}} {"con" {text "RZT E32-004 ready"}}}}
+			{"rzt_e32_004_d1" {condition {terms {"1.entities" {selector {tag rzt_e32_004_t1} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT E32-004 t1 dead"}}}}
+			{"rzt_e32_004_cd1" {condition {terms {"1.entities" {selector {tag rzt_e32_004_tc1} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT E32-004 t1 crew dead"}}}}
+			{"rzt_e32_004_sm" {condition {terms {"1.entities" {selector {tag rzt_e32_004_s} {state operatable}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT E32-004 shooter manned"}}}}
+			{"rzt_e32_004_tm1" {condition {terms {"1.entities" {selector {tag rzt_e32_004_t1} {state operatable}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT E32-004 t1 manned"}}}}
+			{"rzt_e32_004_sx" {condition {terms {"1.entities" {selector {tag rzt_e32_004_s} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT E32-004 shooter dead"}}}}
+			{"rzt_e32_005" {condition} {actions {"con" {text "RZT E32-005 start"}} {"board" {selector {tag rzt_e32_005_c}} {vehicle {tag rzt_e32_005_s}}} {"board" {selector {tag rzt_e32_005_tc1}} {vehicle {tag rzt_e32_005_t1}}} {"actor_state" {selector {tag rzt_e32_005_s}} {fire_mode hold} {move_mode hold}} {"actor_state" {selector {tag rzt_e32_005_c}} {fire_mode hold}} {"actor_state" {selector {tag rzt_e32_005_t1}} {fire_mode hold} {move_mode hold}} {"actor_state" {selector {tag rzt_e32_005_tc1}} {fire_mode hold} {move_mode hold}} {"inventory" {selector {tag rzt_e32_005_s}} {action remove} {item "ammo bullet37 ger ap"} {amount 9999}} {"delay" {time 20}} {"inventory" {selector {tag rzt_e32_005_s}} {action add} {item "ammo bullet37 ger ap"} {amount 1}} {"con" {text "RZT E32-005 ready"}}}}
+			{"rzt_e32_005_d1" {condition {terms {"1.entities" {selector {tag rzt_e32_005_t1} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT E32-005 t1 dead"}}}}
+			{"rzt_e32_005_cd1" {condition {terms {"1.entities" {selector {tag rzt_e32_005_tc1} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT E32-005 t1 crew dead"}}}}
+			{"rzt_e32_005_sm" {condition {terms {"1.entities" {selector {tag rzt_e32_005_s} {state operatable}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT E32-005 shooter manned"}}}}
+			{"rzt_e32_005_tm1" {condition {terms {"1.entities" {selector {tag rzt_e32_005_t1} {state operatable}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT E32-005 t1 manned"}}}}
+			{"rzt_e32_005_sx" {condition {terms {"1.entities" {selector {tag rzt_e32_005_s} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT E32-005 shooter dead"}}}}
+			{"rzt_mission_end" {condition} {actions {"delay" {time 5008}} {"con" {text "RZT mission b1_07 end"}}}}
 		}
 	}
 	{Players
@@ -285,12 +426,12 @@
 			0 0 0 0 0 0 0 1 2 0 0 0 0 0 0 0 0
 			0 0 0 0 0 0 0 0 0 2 1 0 0 0 0 0 0
 			0 0 0 0 0 0 0 0 0 1 2 0 0 0 0 0 0
-			0 0 0 0 0 0 0 0 0 0 0 2 0 0 0 0 0
-			0 0 0 0 0 0 0 0 0 0 0 0 2 0 0 0 0
-			0 0 0 0 0 0 0 0 0 0 0 0 0 2 0 0 0
-			0 0 0 0 0 0 0 0 0 0 0 0 0 0 2 0 0
-			0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2 0
-			0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2
+			0 0 0 0 0 0 0 0 0 0 0 2 1 0 0 0 0
+			0 0 0 0 0 0 0 0 0 0 0 1 2 0 0 0 0
+			0 0 0 0 0 0 0 0 0 0 0 0 0 2 1 0 0
+			0 0 0 0 0 0 0 0 0 0 0 0 0 1 2 0 0
+			0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2 1
+			0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 2
 		}
 	}
 	{Fog 0}

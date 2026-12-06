@@ -1,6 +1,6 @@
 # pbtest cases
 
-made 2026-12-06T09:04:05.278Z  mod E:\RobZ Realism\robz realism mod 1.31.0  blast rules C:\dev\as64\src\tools\blastscale\rules\robz.seed.inc (kill e 0.62)
+made 2026-12-06T10:44:02.120Z  mod E:\RobZ Realism\robz realism mod 1.31.0  blast rules C:\dev\as64\src\tools\blastscale\rules\robz.seed.inc (kill e 0.62)
 
 | system | cases | shots / bursts | batch |
 |--------|-------|----------------|-------|
@@ -21,7 +21,7 @@ made 2026-12-06T09:04:05.278Z  mod E:\RobZ Realism\robz realism mod 1.31.0  blas
 | E28 | 2 | 20 | 1 |
 | E29 | 2 | 20 | 1 |
 | E30 | 2 | 10 | 1 |
-| E32 | 2 | 33 | 1 |
+| E32 | 7 | 38 | 1 |
 | S01 | 49 | 147 | 1,2 |
 | S02 | 6 | 18 | 2 |
 | S03 | 7 | 210 | 3 |
@@ -375,6 +375,11 @@ made 2026-12-06T09:04:05.278Z  mod E:\RobZ Realism\robz realism mod 1.31.0  blas
 | E29-002 | 1 | effect | mp/rus/rifle | null body az 0 | 50 | 10 | {"must":false,"popups":["minor bleeding","bleeding"]} | effects-131.md (RobZ 1.31 scripts read) | zero |
 | E32-001 | 1 | effect | pak36 37mm_pak36 | pz2f body az 0 x3 | 100 | 3 | {"must":true,"popups":["Auto smoke"]} | effects-131.md (RobZ 1.31 scripts read, file:line there) | min |
 | E32-002 | 1 | effect | mp/ger/rifle | pz2f body az 0 | 50 | 30 | {"must":false,"popups":["Auto smoke"]} | effects-131.md (RobZ 1.31 scripts read) | zero |
+| E32-003 | 1 | effect | pak36 37mm_pak36 | pz2f body az 0 | 100 | 1 | {"must":true,"popups":["Auto smoke"]} | effects-131.md (RobZ 1.31 scripts read, file:line there) | min |
+| E32-004 | 1 | effect | pak36 37mm_pak36 | pz2f body az 0 | 100 | 1 | {"must":false,"popups":["Auto smoke"]} | effects-131.md (RobZ 1.31 scripts read, file:line there) | zero |
+| E32-005 | 1 | effect | pak36 37mm_pak36 | pz2f turret az 0 | 100 | 1 | {"must":true,"popups":["Auto smoke"]} | effects-131.md (RobZ 1.31 scripts read, file:line there) | min |
+| E32-006 | 1 | effect | pak40 75mm_pak40 | pz2f body az 180 | 100 | 1 | {"must":false,"popups":["Auto smoke"]} | effects-131.md (RobZ 1.31 scripts read, file:line there) | zero |
+| E32-007 | 1 | effect | is2 122mm_d25 | pz2f body az 0 | 100 | 1 | {"must":false,"popups":["Auto smoke"]} | effects-131.md (RobZ 1.31 scripts read, file:line there) | zero |
 | E22-001 | 1 | effect | post robz_test_blast_rep_he075 | 0 men, pak40@40 | - | 5 | {"layers":"4.0249999999999995/0.1-0.2 1.2/4.25-7.65 0.1/9.350000000000001-9.350000000000001","rk":5.89} | blastscale itemOf resource/set/stuff/shell/bullet75.ger.fg.ammo (layers as the file holds them); kill radius blastscale killOf(layers, kill e 0.62) | BLAST2 eFree = layer ramp at the logged distance within 1 % |
 | E23-001 | 1 | effect | post robz_test_blast_he_105 | 0 men, pz4h@3 | - | 5 | {"layers":"6.785/0.8-1 3.6/2.5-3 1.5/7.63-11.990000000000002 0.1/14.170000000000002-14.170000000000002 3.5/4-5","rk":10.19} | blastscale itemOf resource/set/stuff/shell/bullet105.ger.fg.ammo (layers as the file holds them); kill radius blastscale killOf(layers, kill e 0.62) | BLAST2 eFree = layer ramp at the logged distance within 1 % |
 | E30-001 | 1 | effect | post robz_test_blast_he_075 | 8 men | - | 5 | {"layers":"4.0249999999999995/0.1-0.2 1.2/4.25-7.65 0.1/9.350000000000001-9.350000000000001","rk":5.89} | blastscale itemOf resource/set/stuff/shell/bullet75.ger.fg.ammo (layers as the file holds them); kill radius blastscale killOf(layers, kill e 0.62) | BLAST2 eFree = layer ramp at the logged distance within 1 % |

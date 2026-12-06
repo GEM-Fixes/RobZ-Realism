@@ -1242,7 +1242,7 @@
 			{"rzt_s29_002_tm9" {condition {terms {"1.entities" {selector {tag rzt_s29_002_t9} {state operatable}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S29-002 t9 manned"}}}}
 			{"rzt_s29_002_tm10" {condition {terms {"1.entities" {selector {tag rzt_s29_002_t10} {state operatable}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S29-002 t10 manned"}}}}
 			{"rzt_s29_002_sx" {condition {terms {"1.entities" {selector {tag rzt_s29_002_s} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S29-002 shooter dead"}}}}
-			{"rzt_mission_end" {condition} {actions {"delay" {time 5733}} {"con" {text "RZT mission b1_02 end"}}}}
+			{"rzt_mission_end" {condition} {actions {"delay" {time 8433}} {"con" {text "RZT mission b1_02 end"}}}}
 		}
 	}
 	{Players

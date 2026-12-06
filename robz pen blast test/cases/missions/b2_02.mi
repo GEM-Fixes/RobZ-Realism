@@ -1203,7 +1203,7 @@
 			{"rzt_s04_007_tm2" {condition {terms {"1.entities" {selector {tag rzt_s04_007_t2} {state operatable}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S04-007 t2 manned"}}}}
 			{"rzt_s04_007_tm3" {condition {terms {"1.entities" {selector {tag rzt_s04_007_t3} {state operatable}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S04-007 t3 manned"}}}}
 			{"rzt_s04_007_sx" {condition {terms {"1.entities" {selector {tag rzt_s04_007_s} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S04-007 shooter dead"}}}}
-			{"rzt_mission_end" {condition} {actions {"delay" {time 681}} {"con" {text "RZT mission b2_02 end"}}}}
+			{"rzt_mission_end" {condition} {actions {"delay" {time 1761}} {"con" {text "RZT mission b2_02 end"}}}}
 		}
 	}
 	{Players

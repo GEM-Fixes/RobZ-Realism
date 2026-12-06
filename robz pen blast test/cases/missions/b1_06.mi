@@ -455,7 +455,7 @@
 			{"rzt_e28_001_cd1" {condition {terms {"1.entities" {selector {tag rzt_e28_001_tc1} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT E28-001 t1 crew dead"}}}}
 			{"rzt_e28_001_tm1" {condition {terms {"1.entities" {selector {tag rzt_e28_001_t1} {state operatable}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT E28-001 t1 manned"}}}}
 			{"rzt_e28_001_sx" {condition {terms {"1.entities" {selector {tag rzt_e28_001_s} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT E28-001 shooter dead"}}}}
-			{"rzt_mission_end" {condition} {actions {"delay" {time 2743}} {"con" {text "RZT mission b1_06 end"}}}}
+			{"rzt_mission_end" {condition} {actions {"delay" {time 7018}} {"con" {text "RZT mission b1_06 end"}}}}
 		}
 	}
 	{Players

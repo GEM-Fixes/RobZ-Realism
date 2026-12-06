@@ -291,7 +291,7 @@
 			{"rzt_s31_015_cd1" {condition {terms {"1.entities" {selector {tag rzt_s31_015_tc1} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S31-015 t1 crew dead"}}}}
 			{"rzt_s31_015_tm1" {condition {terms {"1.entities" {selector {tag rzt_s31_015_t1} {state operatable}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S31-015 t1 manned"}}}}
 			{"rzt_s31_015_sx" {condition {terms {"1.entities" {selector {tag rzt_s31_015_s} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S31-015 shooter dead"}}}}
-			{"rzt_mission_end" {condition} {actions {"delay" {time 2193}} {"con" {text "RZT mission b3_14 end"}}}}
+			{"rzt_mission_end" {condition} {actions {"delay" {time 5793}} {"con" {text "RZT mission b3_14 end"}}}}
 		}
 	}
 	{Players

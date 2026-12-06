@@ -1215,7 +1215,7 @@
 			{"rzt_s21_002_tm2" {condition {terms {"1.entities" {selector {tag rzt_s21_002_t2} {state operatable}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S21-002 t2 manned"}}}}
 			{"rzt_s21_002_tm3" {condition {terms {"1.entities" {selector {tag rzt_s21_002_t3} {state operatable}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S21-002 t3 manned"}}}}
 			{"rzt_s21_002_sx" {condition {terms {"1.entities" {selector {tag rzt_s21_002_s} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S21-002 shooter dead"}}}}
-			{"rzt_mission_end" {condition} {actions {"delay" {time 699}} {"con" {text "RZT mission b2_09 end"}}}}
+			{"rzt_mission_end" {condition} {actions {"delay" {time 1779}} {"con" {text "RZT mission b2_09 end"}}}}
 		}
 	}
 	{Players

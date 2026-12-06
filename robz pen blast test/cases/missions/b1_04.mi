@@ -1681,7 +1681,7 @@
 			{"rzt_e13_001_tm9" {condition {terms {"1.entities" {selector {tag rzt_e13_001_t9} {state operatable}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT E13-001 t9 manned"}}}}
 			{"rzt_e13_001_tm10" {condition {terms {"1.entities" {selector {tag rzt_e13_001_t10} {state operatable}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT E13-001 t10 manned"}}}}
 			{"rzt_e13_001_sx" {condition {terms {"1.entities" {selector {tag rzt_e13_001_s} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT E13-001 shooter dead"}}}}
-			{"rzt_mission_end" {condition} {actions {"delay" {time 3623}} {"con" {text "RZT mission b1_04 end"}}}}
+			{"rzt_mission_end" {condition} {actions {"delay" {time 9023}} {"con" {text "RZT mission b1_04 end"}}}}
 		}
 	}
 	{Players

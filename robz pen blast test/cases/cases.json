@@ -1,6 +1,6 @@
 {
  "meta": {
-  "made": "2026-12-06T09:04:05.278Z",
+  "made": "2026-12-06T10:44:02.120Z",
   "mod": "E:\\RobZ Realism\\robz realism mod 1.31.0",
   "game": "F:\\SteamLibrary\\steamapps\\common\\Men of War Assault Squad 2",
   "spawners": 168,
@@ -76628,7 +76628,7 @@
    "control": true,
    "batch": 1,
    "id": "S17-001",
-   "mission": "b1_08"
+   "mission": "b1_09"
   },
   {
    "sys": "S17",
@@ -96989,7 +96989,7 @@
    "control": false,
    "batch": 1,
    "id": "S29-005",
-   "mission": "b1_08"
+   "mission": "b1_09"
   },
   {
    "sys": "S29",
@@ -97134,7 +97134,7 @@
    "control": false,
    "batch": 1,
    "id": "S29-006",
-   "mission": "b1_08"
+   "mission": "b1_09"
   },
   {
    "sys": "S29",
@@ -97279,7 +97279,7 @@
    "control": false,
    "batch": 1,
    "id": "S29-007",
-   "mission": "b1_08"
+   "mission": "b1_09"
   },
   {
    "sys": "S29",
@@ -97424,7 +97424,7 @@
    "control": false,
    "batch": 1,
    "id": "S29-008",
-   "mission": "b1_08"
+   "mission": "b1_09"
   },
   {
    "sys": "S29",
@@ -97553,7 +97553,7 @@
    "control": false,
    "batch": 1,
    "id": "S29-009",
-   "mission": "b1_08"
+   "mission": "b1_09"
   },
   {
    "sys": "S29",
@@ -97688,7 +97688,7 @@
    "control": false,
    "batch": 1,
    "id": "S29-010",
-   "mission": "b1_09"
+   "mission": "b1_10"
   },
   {
    "sys": "S29",
@@ -97833,7 +97833,7 @@
    "control": false,
    "batch": 1,
    "id": "S29-011",
-   "mission": "b1_09"
+   "mission": "b1_10"
   },
   {
    "sys": "S29",
@@ -97978,7 +97978,7 @@
    "control": false,
    "batch": 1,
    "id": "S29-012",
-   "mission": "b1_09"
+   "mission": "b1_10"
   },
   {
    "sys": "S29",
@@ -98123,7 +98123,7 @@
    "control": false,
    "batch": 1,
    "id": "S29-013",
-   "mission": "b1_09"
+   "mission": "b1_10"
   },
   {
    "sys": "S32",
@@ -99758,6 +99758,345 @@
    "mission": "b1_07"
   },
   {
+   "sys": "E32",
+   "title": "MUST auto smoke countdown: 37 Pak 36 AP on Pz II F, launch 5 s or more after the hit",
+   "kind": "pen",
+   "grade": "effect",
+   "N": 1,
+   "shooter": {
+    "def": "pak36",
+    "crew": [
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
+    ],
+    "weapon": "37mm_pak36",
+    "item": "ammo bullet37 ger ap",
+    "kind": "gun"
+   },
+   "target": {
+    "def": "pz2f",
+    "aim": "body",
+    "az": 0,
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
+    "count": 1,
+    "watch": [],
+    "vol": "body1"
+   },
+   "distM": 100,
+   "expect": {
+    "summary": {
+     "must": true,
+     "popups": [
+      "Auto smoke"
+     ]
+    },
+    "must": true,
+    "popups": [
+     {
+      "key": "component/robz_asv_fired",
+      "text": "Auto smoke"
+     }
+    ],
+    "windowMs": [
+     5000,
+     1000000000
+    ]
+   },
+   "fire": {
+    "cmd": "rzt_fire",
+    "vol": "body",
+    "fallback": "mission actor_fire"
+   },
+   "source": "effects-131.md (RobZ 1.31 scripts read, file:line there)",
+   "tol": {
+    "kind": "min",
+    "min": 1
+   },
+   "wait": 15,
+   "rows": [],
+   "batch": 1,
+   "id": "E32-003",
+   "mission": "b1_07"
+  },
+  {
+   "sys": "E32",
+   "title": "MUST-NOT auto smoke before 5 s: 37 Pak 36 AP on Pz II F, nothing in the first 5 s",
+   "kind": "pen",
+   "grade": "effect",
+   "N": 1,
+   "shooter": {
+    "def": "pak36",
+    "crew": [
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
+    ],
+    "weapon": "37mm_pak36",
+    "item": "ammo bullet37 ger ap",
+    "kind": "gun"
+   },
+   "target": {
+    "def": "pz2f",
+    "aim": "body",
+    "az": 0,
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
+    "count": 1,
+    "watch": [],
+    "vol": "body1"
+   },
+   "distM": 100,
+   "expect": {
+    "summary": {
+     "must": false,
+     "popups": [
+      "Auto smoke"
+     ]
+    },
+    "must": false,
+    "popups": [
+     {
+      "key": "component/robz_asv_fired",
+      "text": "Auto smoke"
+     }
+    ],
+    "windowMs": [
+     0,
+     5000
+    ]
+   },
+   "fire": {
+    "cmd": "rzt_fire",
+    "vol": "body",
+    "fallback": "mission actor_fire"
+   },
+   "source": "effects-131.md (RobZ 1.31 scripts read, file:line there)",
+   "tol": {
+    "kind": "zero",
+    "min": 1
+   },
+   "wait": 15,
+   "rows": [],
+   "batch": 1,
+   "id": "E32-004",
+   "mission": "b1_07"
+  },
+  {
+   "sys": "E32",
+   "title": "MUST auto smoke after a stun: 37 Pak 36 AP on Pz II F turret front (stun row [I]), launch 5 s or more after the stun ends",
+   "kind": "pen",
+   "grade": "effect",
+   "N": 1,
+   "shooter": {
+    "def": "pak36",
+    "crew": [
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
+    ],
+    "weapon": "37mm_pak36",
+    "item": "ammo bullet37 ger ap",
+    "kind": "gun"
+   },
+   "target": {
+    "def": "pz2f",
+    "aim": "turret",
+    "az": 0,
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
+    "count": 1,
+    "watch": [],
+    "vol": "turret"
+   },
+   "distM": 100,
+   "expect": {
+    "summary": {
+     "must": true,
+     "popups": [
+      "Auto smoke"
+     ]
+    },
+    "must": true,
+    "grade": "observe",
+    "popups": [
+     {
+      "key": "component/robz_asv_fired",
+      "text": "Auto smoke"
+     }
+    ],
+    "handlers": [
+     "robz_asv_stun"
+    ],
+    "tags": [
+     "robz_asv_held"
+    ],
+    "windowMs": [
+     5000,
+     1000000000
+    ]
+   },
+   "fire": {
+    "cmd": "rzt_shoot",
+    "vol": "turret",
+    "yaw": 0,
+    "fallback": "-"
+   },
+   "source": "effects-131.md (RobZ 1.31 scripts read, file:line there)",
+   "tol": {
+    "kind": "min",
+    "min": 1
+   },
+   "wait": 30,
+   "rows": [],
+   "batch": 1,
+   "id": "E32-005",
+   "mission": "b1_07"
+  },
+  {
+   "sys": "E32",
+   "title": "MUST-NOT auto smoke after a bail-out: 75 Pak 40 APCBC on Pz II F hull from behind (bail row [I])",
+   "kind": "pen",
+   "grade": "effect",
+   "N": 1,
+   "shooter": {
+    "def": "pak40",
+    "crew": [
+     "mp/rus/rifle",
+     "mp/rus/rifle",
+     "mp/rus/rifle"
+    ],
+    "weapon": "75mm_pak40",
+    "item": "ammo bullet75 gerp apcbc",
+    "kind": "gun"
+   },
+   "target": {
+    "def": "pz2f",
+    "aim": "body",
+    "az": 180,
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
+    "count": 1,
+    "watch": [],
+    "vol": "body1"
+   },
+   "distM": 100,
+   "expect": {
+    "summary": {
+     "must": false,
+     "popups": [
+      "Auto smoke"
+     ]
+    },
+    "must": false,
+    "popups": [
+     {
+      "key": "component/robz_asv_fired",
+      "text": "Auto smoke"
+     }
+    ],
+    "note": "graded only when crew bailing shows (lib: needIf)",
+    "needIf": [
+     "crew bailing"
+    ]
+   },
+   "fire": {
+    "cmd": "rzt_shoot",
+    "vol": "body",
+    "yaw": 180,
+    "fallback": "-"
+   },
+   "source": "effects-131.md (RobZ 1.31 scripts read, file:line there)",
+   "tol": {
+    "kind": "zero",
+    "min": 1
+   },
+   "wait": 20,
+   "rows": [],
+   "batch": 1,
+   "id": "E32-006",
+   "mission": "b1_08"
+  },
+  {
+   "sys": "E32",
+   "title": "MUST-NOT auto smoke after a broken hull: 122 D-25 HE on Pz II F hull front",
+   "kind": "pen",
+   "grade": "effect",
+   "N": 1,
+   "shooter": {
+    "def": "is2",
+    "crew": [
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman2"
+    ],
+    "weapon": "122mm_d25",
+    "item": "ammo bullet122 rus he",
+    "kind": "tank"
+   },
+   "target": {
+    "def": "pz2f",
+    "aim": "body",
+    "az": 0,
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
+    "count": 1,
+    "watch": [],
+    "vol": "body1"
+   },
+   "distM": 100,
+   "expect": {
+    "summary": {
+     "must": false,
+     "popups": [
+      "Auto smoke"
+     ]
+    },
+    "must": false,
+    "popups": [
+     {
+      "key": "component/robz_asv_fired",
+      "text": "Auto smoke"
+     }
+    ],
+    "needIf": [
+     "body:broken",
+     "body:destroyed"
+    ]
+   },
+   "fire": {
+    "cmd": "rzt_shoot",
+    "vol": "body",
+    "yaw": 0,
+    "fallback": "-"
+   },
+   "source": "effects-131.md (RobZ 1.31 scripts read, file:line there)",
+   "tol": {
+    "kind": "zero",
+    "min": 1
+   },
+   "wait": 15,
+   "rows": [],
+   "batch": 1,
+   "id": "E32-007",
+   "mission": "b1_08"
+  },
+  {
    "sys": "E22",
    "title": "MUST-NOT gun blast wear: 75 HE at 40 m from a Pak 40: rep_he075 (75 mm HE every 10 s, six times)",
    "kind": "blast",
@@ -99826,7 +100165,7 @@
    "batch": 1,
    "id": "E22-001",
    "effectCase": true,
-   "mission": "b1_10"
+   "mission": "b1_11"
   },
   {
    "sys": "E23",
@@ -99917,7 +100256,7 @@
    "batch": 1,
    "id": "E23-001",
    "effectCase": true,
-   "mission": "b1_11"
+   "mission": "b1_12"
   },
   {
    "sys": "E30",
@@ -100044,7 +100383,7 @@
    "batch": 1,
    "id": "E30-001",
    "effectCase": true,
-   "mission": "b1_12"
+   "mission": "b1_13"
   },
   {
    "sys": "E30",
@@ -100169,7 +100508,7 @@
    "batch": 1,
    "id": "E30-002",
    "effectCase": true,
-   "mission": "b1_13"
+   "mission": "b1_14"
   },
   {
    "sys": "S33",
