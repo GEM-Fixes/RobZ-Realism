@@ -228,9 +228,12 @@ function verify(o, modDir, pkgDir) {
   const pakNames = resFiles.filter(r => /^resource\/[^/]+\.pak$/i.test(r)).map(r => r.slice(9).toLowerCase()).sort();
   const want = ROLES.map(r => r + '.pak');
   if (pakNames.join() !== want.join()) problems.push(`paks are [${pakNames.join(' ')}], expected [${want.join(' ')}]`);
-  const looseRes = resFiles.filter(r => !/^resource\/[^/]+\.pak$/i.test(r));
+  // resource/video/ (menu video) has no pak role and is deployed loose on purpose (owner 2026-12-06)
+  const LOOSE_OK = /^resource\/video\//i;
+  const looseRes = resFiles.filter(r => !/^resource\/[^/]+\.pak$/i.test(r) && !LOOSE_OK.test(r));
   if (looseRes.length) problems.push(`${looseRes.length} loose file(s) under resource/ in the package, e.g. ${looseRes[0]}`);
-  if (exp.loose.size) problems.push(`${exp.loose.size} source file(s) under resource/ outside a role folder would stay loose, e.g. ${[...exp.loose.keys()][0]}`);
+  const expLoose = [...exp.loose.keys()].filter(r => !LOOSE_OK.test(r));
+  if (expLoose.length) problems.push(`${expLoose.length} source file(s) under resource/ outside a role folder would stay loose, e.g. ${expLoose[0]}`);
   // every pak: opens, entry names and sizes equal the source files of its role, a few entries read and compared
   let entries = 0;
   for (const role of ROLES) {
