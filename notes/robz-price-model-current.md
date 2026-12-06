@@ -1,6 +1,7 @@
 # RobZ Realism: the current price model (buy card prices)
 
-State on 2026-12-05 after job boltprice (rifle MP tables by rule B, open items N-400 to N-405, BALANCE topics
+State on 2026-12-06 after job rifleclass (open items N-440 to N-445, BALANCE 0zzzzzzzD), before it job
+boltprice (rifle MP tables by rule B, open items N-400 to N-405, BALANCE topics
 0zzzzzzzA and 0zzzzzzzB), on top of job pricetune2 (open items N-390 to N-395, BALANCE topic 0zzzzzzz9), job pricetune
 (N-370 to N-374, BALANCE 0zzzzzzz7), job noanchor
 (N-227, BALANCE 0zzzzza), which follows job pricemodel (N-220, BALANCE 0zzzzx).
@@ -50,6 +51,7 @@ of job pricemodel (one rifle squad per army and year held at its old hand price)
 | group / tier                | L1  | L2  | L3  | L4  | L5   | L6   | L7   | L8   | L9   | L10  |
 |-----------------------------|-----|-----|-----|-----|------|------|------|------|------|------|
 | snipers medium              | 30  | 30  | 35  | 45  | 50   | 52.5 | 55   | 57.5 | 60   | 62.5 |
+| snipers medium, jap (x 0.8) | 24  | 24  | 28  | 36  | 40   | 42   | 44   | 46   | 48   | 50   |
 | flame medium                | 40  | 41  | 42  | 43  | 44   | 45   | 46   | 47   | 48   | 49   |
 | at_rifles low               | 24  | 27  | 30  | 33  | 36   | 39   | 42   | 45   | 48   | 51   |
 | at_rifles medium            | 35  | 40  | 45  | 50  | 55   | 60   | 65   | 70   | 75   | 80   |
@@ -76,6 +78,7 @@ of job pricemodel (one rifle squad per army and year held at its old hand price)
 | rifles low                  | 7   | 8   | 9   | 9   | 10   | 11   | 12   | 13   | 14   | 15   |
 | rifles medium (Lee Enfield) | 8.5 | 10  | 11  | 11  | 12.5 | 13.5 | 15   | 16   | 17.5 | 18.5 |
 | rifles high (semi auto)     | 10  | 11.5| 13  | 13  | 14.5 | 16   | 17.5 | 19   | 20.5 | 22   |
+| rifles high_fast (SKS)      | 12  | 14  | 15.5| 15.5| 17.5 | 19   | 21   | 22.5 | 24.5 | 26   |
 | rifles vet                  | -1  | -1  | -1  | -1  | 11   | 12   | 13   | 14   | 15   | 16   |
 | pistol flat                 | 0   | 0   | 0   | 0   | 0    | 0    | 0    | 0    | 0    | 0    |
 
@@ -98,6 +101,15 @@ Changed 2026-12-05 (job boltprice, section 11.000): rifles medium, high and vet 
 times (rifles low x sqrt(tier index / rifles low index), rounded to 0.5). Was: medium 10 11 13 13 15 18 21 22 23 24,
 high 9 9 13 13 15 18 21 22 23 24, vet -1 x4 14 16 18 20 22 24. CP tables unchanged.
 
+Changed 2026-12-05 / 06 (job rifleclass, section 11.0000), owner: "okay implement the rifle pricings. grenadier is
+a grenader launcher", "johnson light machine gun is an auto rifle", "Add that japan gets a 20% flat mp discount on
+snipers. Give their snipers 1 of the tree buildables.". Items: em3_mark1, type99rifle_at, type99rifle_he are
+rifle_grenades medium (rifle_grenades low_jap is still empty); johnson_m1941_rifle is auto_rifle medium; g41b rifles
+high; m91_carcano rifles low; sks has its own tier rifles high_fast (MP 12 14 15.5 15.5 17.5 19 21 22.5 24.5 26,
+rule B factor 1.7331, CP = rifles high). Japanese snipers pay 0.8 x the snipers table MP at every level:
+{class_mp_factor "jap_snipers" {sides "jap"} {classes "snipers"} {factor 0.8}} (L5 50 -> 40); CP / CW unchanged.
+The AT tables (at low / medium / high) stay as above (owner 2026-12-06: "no ignore the at pricing changes").
+
 Add-on weapon (priced on top of the main weapon), now per panzerfaust carried (plan step 5):
 
 | group / tier | L1   | L2   | L3   | L4   | L5   | L6   | L7   | L8   | L9   | L10  |
@@ -108,6 +120,15 @@ Add-on weapon (priced on top of the main weapon), now per panzerfaust carried (p
 
 Each tier also has a CP table (soldier command points, written to soldiers.set level_N rows). CP does not enter the
 card price; the CP tables are in price_model.inc next to each MP table.
+
+CP and CW changes of job rifleclass (2026-12-05 / 06) [V price_model.inc]:
+- Snipers: {cw_as "smg" "medium"} dropped (owner "Snipers to their own cp"): sniper CW = own CP (cw_factor 1).
+- Lunge mine (jap/ki_at_stick): lunge_mine_6 like the kamikaze, mp 6, cp 0.25, cw 0.25 (was lunge_mine_10: 10 / 1.34
+  / 1.34).
+- rifle_grenades medium and high CP L6-L10: 1.93 2.44 2.97 3.52 4.09 (was 2.77 3.34 3.93 4.55 5.19); low_jap CP L3
+  0.58 (was 10, a typing slip). Owner 2026-12-06: "for cp suggestions. Do 1, 2, 3."
+- Panzerfaust (pzf) add-on CP rows 0.4 .. 4.3: kept. The calculator never adds an add-on CP to the soldier CP
+  (calc.js: soldier cp = main weapon CP curve + throwable CP), so suggestion 1 changes nothing.
 
 ## 4. Radios: priced by the calibre called (sole rule)
 
@@ -338,6 +359,14 @@ rule sniper_flame_at_rifle 1.5: buy 1 base 66.375. Buys 1 - 5 at 100 87.5 75 62.
 40 35 31). Buy 6 and on: 33.
 
 ## 11. What changed on 2026-12-05
+
+### 11.0000 What changed 2026-12-05 / 06 (job rifleclass)
+
+Owner quotes and items: section 3 ("Changed 2026-12-05 / 06 (job rifleclass)") and the CP paragraph after the pzf
+table. Card prices: BALANCE.md 0zzzzzzzD; card by card: E:\arsenal-tmp\wave23\rifleclass.records.md.
+Calculator (tools repo): new model form {class_mp_factor "id" {sides ..} {classes "weapon group" ..} {factor F}}:
+a breed of those sides whose main weapon group is listed pays F x the table MP before add-ons, kit and card rules.
+Nothing run in game: every price here is [T].
 
 ### 11.000 What changed 2026-12-05 (job boltprice)
 

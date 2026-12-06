@@ -1112,3 +1112,37 @@ Notes: robz-singleplayer-missions.md part 16.
 | robz_rem_crash            | remain.js, whole run       | the script threw; nothing after it written     |
 
 The 2026-12-05 runs printed none.
+
+## Rifle family classes, job rifleclass (build scripts build/rifleclass, 2026-12-05 / 06)
+
+Owner 2026-12-05: "okay implement the rifle pricings. grenadier is a grenader launcher"; later orders of the same
+job: BALANCE.md 0zzzzzzzD. No game script was written or changed (price model, soldiers.set, unit cards, four
+breeds). These alerts are console lines, printed as ROBZ-ALERT robz_<name>: ...; each one leaves that file unwritten
+and makes the run exit 1.
+
+| alert                     | where                          | means                                          |
+|---------------------------|--------------------------------|------------------------------------------------|
+| robz_rc_model_anchor      | rifleclass_model.js            | a model line to change is not found once       |
+| robz_rc_apostrophe        | rifleclass_model.js, .js       | an apostrophe in a dated comment or quote      |
+| robz_rc_braces            | rifleclass_model.js            | the model brace balance would change           |
+| robz_rc_crash             | rifleclass_model.js, .js       | the script threw; nothing after it written     |
+| robz_rc_card_anchor       | rifleclass.js                  | a card or its ;{price} line is not where the   |
+|                           |                                | calculator says                                |
+| robz_rc_card_cost         | rifleclass.js                  | no single cost() on the card line, or the live |
+|                           |                                | cost differs from what the calculator read     |
+| robz_rc_card_score        | rifleclass.js                  | an infantry card carries a score               |
+| robz_rc2_anchor           | rifleclass_cpcw.js             | a model / soldiers.set line or define is not   |
+|                           |                                | found exactly once                             |
+| robz_rc2_apostrophe       | rifleclass_cpcw.js             | an apostrophe in the dated comment             |
+| robz_rc2_braces           | rifleclass_cpcw.js             | the brace balance would change                 |
+| robz_rc2_crash            | rifleclass_cpcw.js             | the script threw; nothing after it written     |
+| robz_rc3_anchor           | rifleclass_part3.js            | a model or breed line is not found once        |
+| robz_rc3_apostrophe       | rifleclass_part3.js            | an apostrophe in a dated comment               |
+| robz_rc3_braces           | rifleclass_part3.js            | the brace balance would change                 |
+| robz_rc3_crash            | rifleclass_part3.js            | the script threw; nothing after it written     |
+| robz_rc4_anchor           | rifleclass_rows.js             | a soldiers.set row or its ;{price} line is not |
+|                           |                                | where the calculator says                      |
+| robz_rc4_crash            | rifleclass_rows.js             | the script threw; nothing written              |
+
+The 2026-12-05 / 06 runs printed none (one robz_rc2_braces on a first dry run, from a line end bug in the check
+itself; fixed before the real run).

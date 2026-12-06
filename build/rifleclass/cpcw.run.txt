@@ -1,0 +1,43 @@
+wrote E:\RobZ Realism\robz realism mod 1.31.0\resource\set\multiplayer\units\price_model.inc
+wrote E:\RobZ Realism\robz realism mod 1.31.0\resource\set\multiplayer\units\soldiers.set
+sniper price lines cw := cp: 31
+  row ger/ger_sniper_vet                   (level_20_v2) cw 2.44 -> 3.34
+  row ger_ss/ss_vet_sniper                 (level_20_v2) cw 2.44 -> 3.34
+  row rus/rus_vetsniper                    (level_20_v2) cw 1.93 -> 2.77
+  row jap/jap_sniper_type97                (level_45) cw 1.44 -> 2.05
+  row jap/jap_sniper_type99                (level_45) cw 1.44 -> 2.05
+  row usa/usa_sniper                       (level_45) cw 0.99 -> 1.58
+  row axis_minor/axm_fin_elite_sniper      (level_47_v2) cw 4.09 -> 5.19
+  row rus_guard/guard_sniper_elite         (level_47_v2) cw 2.44 -> 3.34
+  row axis_minor/axm_fin_sniper            (level_59) cw 1.44 -> 2.05
+  row axis_minor/axm_ita_alpini_sniper     (level_61) cw 0.97 -> 1.56
+  row ger_ss/ss_sturmgren_sa_scope         (level_61) cw 1.48 -> 2.09
+  row ger2/ost_sniper                      (level_61) cw 2.44 -> 3.34
+  row rus/rus_sniper_mosin                 (level_61) cw 1.44 -> 2.05
+  row rus/rus_sniper_svtscoped             (level_61) cw 1.44 -> 2.05
+  row usa/usa_82ndairborne_sniper          (level_61) cw 1.48 -> 2.09
+  row eng/eng_paratroopr_em2               (level_82) cw 1.98 -> 2.82
+  row eng/eng_sniper                       (level_84) cw 1.93 -> 2.77
+  row rus_guard/guard_sniper_mosin         (level_84) cw 1.93 -> 2.77
+  row rus_guard/guard_sniper_svtscope      (level_84) cw 1.93 -> 2.77
+  row usa/usa_ranger_sniper                (level_84) cw 1.95 -> 2.79
+  row ger/ger_fallschirm_sniper            (level_104) cw 2.48 -> 3.38
+  row ger/ger_sniper_g43                   (level_104) cw 1.93 -> 2.77
+  row ger/ger_sniper_mauzer                (level_104) cw 1.93 -> 2.77
+  row ger_ss/ss_g43scope_sniper            (level_104) cw 1.93 -> 2.77
+  row ger_ss/ss_sniper_mauser              (level_104) cw 1.93 -> 2.77
+  row ger/ger_gd_pzgren_sa_scope           (level_116) cw 3.03 -> 3.99
+  row ger2/ost_pzgren_g43scope             (level_116) cw 3.01 -> 3.97
+  row ger2/ost_fallschirm_sniper           (level_127) cw 4.13 -> 5.23
+  row ger_ss/ss_tk_pzgren_sl_asst          (level_173) cw 2.5 -> 3.4
+  row ger_ss/ss_lssah_pzgren_sl_asst_sa    (level_174) cw 3.03 -> 3.99
+  row ger_ss/dr_pzgren_sl_asst             (das_reich) cw 2.5 -> 3.4
+defines cw := cp: 8
+  define level_20_v2  cw 0.5 -> 4.55  rows: ger/ger_sniper_vet ger_ss/ss_vet_sniper rus/rus_vetsniper
+  define level_45     cw 0.97 -> 1.56  rows: jap/jap_sniper_type97 jap/jap_sniper_type99 usa/usa_sniper
+  define level_47_v2  cw 1.0 -> 7  rows: axis_minor/axm_fin_elite_sniper rus_guard/guard_sniper_elite
+  define level_59     cw 1.44 -> 2.05  rows: axis_minor/axm_fin_sniper
+  define level_61     cw 1.44 -> 2.05  rows: axis_minor/axm_ita_alpini_sniper ger_ss/ss_sturmgren_sa_scope ger2/ost_sniper rus/rus_sniper_mosin rus/rus_sniper_svtscoped usa/usa_82ndairborne_sniper
+  define level_84     cw 1.93 -> 2.77  rows: eng/eng_sniper rus_guard/guard_sniper_mosin rus_guard/guard_sniper_svtscope usa/usa_ranger_sniper
+  define level_104    cw 2.44 -> 3.34  rows: ger/ger_fallschirm_sniper ger/ger_sniper_g43 ger/ger_sniper_mauzer ger_ss/ss_g43scope_sniper ger_ss/ss_sniper_mauser
+  define level_127    cw 4.09 -> 5.19  rows: ger2/ost_fallschirm_sniper

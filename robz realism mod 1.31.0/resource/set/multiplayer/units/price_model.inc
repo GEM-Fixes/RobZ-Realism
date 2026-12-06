@@ -57,6 +57,10 @@
 	{main_priority "radio" "snipers" "flame" "at_rifles" "at" "mg" "light_mortar" "rifle_grenades" "auto_rifle" "carbines" "smg" "rifles" "pistol"}
 	{skill_from_item 1}
 	{cw_factor 1}
+	; 2026-12-06 job rifleclass part 3, owner 2026-12-06: "Add that japan gets a 20% flat mp discount on snipers. Give their snipers 1 of the tree buildables."
+	;   Japanese sniper men pay 0.8 x the snipers table MP, flat at every level, before card rules (squads too). CP / CW unchanged.
+	;   Was: no such rule (Japanese snipers paid the full table).
+	{class_mp_factor "jap_snipers" {sides "jap"} {classes "snipers"} {factor 0.8} {why "owner 2026-12-06: japan gets a 20% flat mp discount on snipers"}}
 
 	; ---- weapon groups (sheet MP / CP tables; Items column -> tiers) ----
 	{weapon_group "radio" {label "Radio"} {skill "rifle"} {sole 1}
@@ -104,7 +108,9 @@
 			}
 		}
 	}
-	{weapon_group "snipers" {label "snipers"} {skill "rifle"} {cw_as "smg" "medium"}
+	; 2026-12-05 job rifleclass part 2, owner 2026-12-05: "lunge mine gets kamikaze values. Snipers to their own cp". Sniper cw = his own cp. Was:
+	;{weapon_group "snipers" {label "snipers"} {skill "rifle"} {cw_as "smg" "medium"}
+	{weapon_group "snipers" {label "snipers"} {skill "rifle"}
 		{tier "medium" {label "medium"}
 			; 2026-12-05 job pricetune, owner 2026-12-05: "Sniper should go 30, 30, the follow mg medium." L1 30, L2 30, then from L3 the mg medium MP at the same level. CP and CW unchanged. Was {mp 30 30 50 55 60 70 72.5 75 77.5 80}
 			{mp 30 30 35 45 50 52.5 55 57.5 60 62.5}
@@ -278,23 +284,33 @@
 	{weapon_group "rifle_grenades" {label "Rifle Grenades"} {skill "rifle"}
 		{tier "medium" {label "medium"}
 			{mp 10 10 20 25 30 35 40 45 50 55}
-			{cp 0.4 0.4 0.58 0.97 1.44 2.77 3.34 3.93 4.55 5.19}
+			; 2026-12-06 job rifleclass part 3, owner 2026-12-06: "for cp suggestions. Do 1, 2, 3. Adjust at prices charts by the change to rifleman pricing.". Suggestion 2: L6-L10 CP on the row the tier follows up to L5. Was:
+			;{cp 0.4 0.4 0.58 0.97 1.44 2.77 3.34 3.93 4.55 5.19}
+			{cp 0.4 0.4 0.58 0.97 1.44 1.93 2.44 2.97 3.52 4.09}
 			{items
 				"garand_grenade"	; owner rule: rifle grenade launcher = medium unless {when_carried} (stuff rifle/garand_grenade)
 				"k98_gewehrgranat"	; owner rule: rifle grenade launcher = medium unless {when_carried} (stuff rifle/k98_gewehrgranat)
+				; 2026-12-05 job rifleclass, owner 2026-12-05: "okay implement the rifle pricings. grenadier is a grenader launcher". Rifle grenade launchers that were priced as plain rifles (or not at all) move here.
+				"em3_mark1"	; job rifleclass: Lee-Enfield No.1 Mk III with cup discharger (stuff rifle/em3_mark1, ammo rifle_grenade). Was rifles medium
+				"type99rifle_at"	; job rifleclass: Type 99 rifle with Type 2 cup launcher (stuff rifle/type99rifle_at, ammo rifle_grenade_at). Was rifles low
+				"type99rifle_he"	; job rifleclass: Type 99 rifle with Type 100 discharger (stuff rifle/type99rifle_he, ammo type99_grenade fg). Was in no tier (unpriced)
 				; 2026-12-05 job pricetune2, owner 2026-12-05: "no the knee mortar is light_mortar medium. as is the british 2 in if it has he. The Germand and American light mortars are fixed price". The knee mortar moved to light_mortar medium. Was:
 				;"type89_grenadelauncher"	; owner rule: rifle grenade launcher = medium unless {when_carried} (stuff rifle/type89_grenadelauncher)
 			}
 		}
 		{tier "low_jap" {label "Low (jap)"}
 			{mp -1 -1 10 15 20 25 30 -1 -1 -1}
-			{cp -1 -1 10 0.97 1.44 1.93 2.44 2.97 3.52 4.09}
+			; 2026-12-06 job rifleclass part 3, owner 2026-12-06: "for cp suggestions. Do 1, 2, 3. Adjust at prices charts by the change to rifleman pricing.". Suggestion 3: L3 typing slip. Was:
+			;{cp -1 -1 10 0.97 1.44 1.93 2.44 2.97 3.52 4.09}
+			{cp -1 -1 0.58 0.97 1.44 1.93 2.44 2.97 3.52 4.09}
 			{items
 			}
 		}
 		{tier "high" {label "[I] not in the sheet: copy of medium until the owner sets it"}
 			{mp 10 10 20 25 30 35 40 45 50 55}
-			{cp 0.4 0.4 0.58 0.97 1.44 2.77 3.34 3.93 4.55 5.19}
+			; 2026-12-06 job rifleclass part 3, owner 2026-12-06: "for cp suggestions. Do 1, 2, 3. Adjust at prices charts by the change to rifleman pricing.". Suggestion 2: L6-L10 CP on the row the tier follows up to L5. Was:
+			;{cp 0.4 0.4 0.58 0.97 1.44 2.77 3.34 3.93 4.55 5.19}
+			{cp 0.4 0.4 0.58 0.97 1.44 1.93 2.44 2.97 3.52 4.09}
 			{when_carried "garand_grenade" "m1garand_grenade wp"}	; owner rule: WP rifle grenade
 			{when_carried "k98_gewehrgranat" "k98_grenade ap2"}	; highest penetration in stuff k98_gewehrgranat projectileDamageTable: ap2=130 ap3=90 ap=70
 			{items
@@ -311,6 +327,7 @@
 			{cp 0.58 0.7 1.11 1.56 2.05 2.56 3.09 3.64 4.22 4.81}
 			{items
 				"bar_rifle"	; [I] stuff rifle/bar_rifle (automatic rifle (BAR / FG42 / Johnson LMG)); the only tier of the sheet class
+				"johnson_m1941_rifle"	; 2026-12-05 job rifleclass, owner 2026-12-05: "johnson light machine gun is an auto rifle". Johnson M1941 LMG (stuff rifle/johnson_m1941_rifle, 20 rounds, r(900)): firepower index 3.19 at L4 vs BAR 3.05 (medium) and FG42 5.61 (high) -> medium. Was rifles high
 			}
 		}
 		{tier "high" {label "High (owner ruling 2026-11-28: FG42 is a high tier auto rifle) [I] no sheet table: medium x carbines high/medium ratio, owner confirmed 2026-11-28"}
@@ -430,6 +447,7 @@
 				"feg_43m"	; [I] sheet rifles low "feg"
 				"m1903"	; [I] sheet rifles low "springfield"
 				"m38_carcano"	; [I] sheet rifles low "carcanno"
+				"m91_carcano"	; 2026-12-05 job rifleclass, owner 2026-12-05: "okay implement the rifle pricings. grenadier is a grenader launcher". Carcano M91 long rifle (stuff rifle/m91_carcano, bolt 1.4 s like carcano_m91). Was in no tier
 				"m9138_carcano"	; [I] sheet rifles low "carcanno"
 				"mannlicher_m1895"	; [I] sheet rifles low "manlicher"
 				"mauzer"	; [I] sheet rifles low "kar98"
@@ -439,7 +457,8 @@
 				"type38rifle"	; [I] sheet rifles low "type 38"
 				"type38rifle_bayonet"	; [I] sheet rifles low "type 38"
 				"type99rifle"	; [I] sheet rifles low "type 99"
-				"type99rifle_at"	; [I] sheet rifles low "type 99"
+				; 2026-12-05 job rifleclass, owner 2026-12-05: "okay implement the rifle pricings. grenadier is a grenader launcher". type99rifle_at moved to rifle_grenades medium. Was:
+				;"type99rifle_at"	; [I] sheet rifles low "type 99"
 				"type99rifle_bayonet"	; [I] sheet rifles low "type 99"
 				"zb_24rifle"	; [I] sheet rifles low "zb24"
 			}
@@ -452,7 +471,8 @@
 			{items
 				"de_lisle"	; owner rule: de_lisle = rifles medium
 				"em3"	; [I] sheet rifles medium "lee enfield"
-				"em3_mark1"	; [I] sheet rifles medium "lee enfield"
+				; 2026-12-05 job rifleclass, owner 2026-12-05: "okay implement the rifle pricings. grenadier is a grenader launcher". em3_mark1 (rifle grenade Lee-Enfield) moved to rifle_grenades medium. Was:
+				;"em3_mark1"	; [I] sheet rifles medium "lee enfield"
 			}
 		}
 		{tier "high" {label "high (semi auto)"}
@@ -462,13 +482,26 @@
 			{cp 0.4 0.4 0.68 1.09 1.54 2 2.49 2.99 3.51 4.04}
 			{items
 				"g41"	; [I] sheet rifles high "g41"
+				"g41b"	; 2026-12-05 job rifleclass, owner 2026-12-05: "okay implement the rifle pricings. grenadier is a grenader launcher". G43 copy (stuff rifle/g41b: entity g43, 0.4 s, 10 rounds, same as g43). Was in no tier
 				"g43"	; [I] sheet rifles high "g43"
 				"garand"	; [I] sheet rifles high "m1 garand"
 				"johnson"	; [I] sheet rifles high "johnson"
-				"johnson_m1941_rifle"	; [I] sheet rifles high "johnson"
+				; 2026-12-05 job rifleclass, owner 2026-12-05: "johnson light machine gun is an auto rifle". The Johnson LMG moved to auto_rifle medium. Was:
+				;"johnson_m1941_rifle"	; [I] sheet rifles high "johnson"
 				"scottix"	; owner rule: scottix = rifles high
 				"svt40"	; [I] sheet rifles high "svt"
 				"type_4_rifle"	; [I] sheet rifles high "type4"
+			}
+		}
+		{tier "high_fast" {label "high fast semi auto (SKS 0.4 s)"}
+			; 2026-12-05 job rifleclass, owner 2026-12-05: "okay implement the rifle pricings. grenadier is a grenader launcher"
+			;   Rule B (priceadvice, as job boltprice): rifles low x factor 1.7331 = sqrt(3.16 / 1.052), rounded to 0.5. sks index 3.16 at L4
+			;   (0.4 s, 10 rounds, reload 4.5 s). No rifle tier within 10 %: high 1.4553 is 16 % lower, so a new tier. CP = rifles high.
+			;   Was: sks in no tier (calculator fell back to undetermined = medium). No priced breed carries sks today.
+			{mp 12 14 15.5 15.5 17.5 19 21 22.5 24.5 26}
+			{cp 0.4 0.4 0.68 1.09 1.54 2 2.49 2.99 3.51 4.04}
+			{items
+				"sks"	; job rifleclass: SKS (stuff rifle/sks, 0.4 s since job boltprice)
 			}
 		}
 		{tier "vet" {label "vet rifles"}
@@ -1053,13 +1086,15 @@
 	{special "lunge_mine_6" {label "lunge_mine (dummy weapon 'lunge_mine') [I] mod rows level_11_v2"} {mp 6} {cp 0.25} {cw 0.25}
 		{breeds
 			"jap/jap_kamikaze"
+			"jap/ki_at_stick"	; 2026-12-05 job rifleclass part 2, owner 2026-12-05: "lunge mine gets kamikaze values. Snipers to their own cp". Was special lunge_mine_10 (mp 10, cp 1.34, cw 1.34)
 		}
 	}
-	{special "lunge_mine_10" {label "lunge_mine (dummy weapon 'lunge_mine') [I] mod rows level_55"} {mp 10} {cp 1.34} {cw 1.34}
-		{breeds
-			"jap/ki_at_stick"
-		}
-	}
+	; 2026-12-05 job rifleclass part 2, owner 2026-12-05: "lunge mine gets kamikaze values. Snipers to their own cp". Its breed jap/ki_at_stick moved to lunge_mine_6 (kamikaze values). Was:
+;	{special "lunge_mine_10" {label "lunge_mine (dummy weapon 'lunge_mine') [I] mod rows level_55"} {mp 10} {cp 1.34} {cw 1.34}
+;		{breeds
+;			"jap/ki_at_stick"
+;		}
+;	}
 
 	; ---- hand grenades / throwables: tier computed from the stuff file (owner rule) [I] weights and cut points proposed, owner tunes ----
 	;   score = energy x (sum of {damage [add] blastwave {energy}} kg) + penetration x ({damage cumulative {damage}})

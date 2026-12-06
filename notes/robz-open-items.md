@@ -9015,6 +9015,36 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   a full 250 belt, belt change about 9 s, refills at an Italian box to 250; Type 92 stand 250 + 500,
                   reload about 9 s; Type 1 HMG stand still 30-round strips, 1.5 s; game.log clean. Records:
                   E:/arsenal-tmp/wave23/mgcap2.records.md.
+            N-440 OWNER 00:09 2026-12-06 rifleclass question [I]: the rifle grenade launchers em3_mark1, type99rifle_at,
+                  type99rifle_he went to rifle_grenades medium (owner rule: launcher = medium unless {when_carried}).
+                  The tier rifle_grenades low_jap (MP -1 -1 10 15 20 25 30) is still empty; the Japanese launchers
+                  could use it instead (jap rifle grenadier L3 20.05 -> 10.05, riflemans cards about 10 lower).
+                  Pick: keep medium.
+            N-441 OWNER 00:09 2026-12-06 rifleclass question [V soldiers.set]: sniper CP that is off the snipers
+                  table, left as it is (only CW followed CP): level_20_v2 cp 4.55 (model 3.34 / 2.77), level_47_v2
+                  cp 7 (model 5.19 / 3.34); shared defines whose CP differs from the sniper model CP: level_45 (1.56,
+                  jap model 2.05, also holds jap/elite_ig2_scoped), level_61 (also usa/usa_raiderdemo), level_104,
+                  level_116 (2.97 vs 3.99), level_173, level_174, das_reich. The Japanese sniper define level_45
+                  keeps score 35 (calculator MP now 40). Pick: leave the game rows; a define split is its own job.
+            N-442 FOUND 00:09 2026-12-06 rifleclass, report only [V data]: brixia45_m35 (45 mm Brixia mortar in
+                  stuff/rifle) has no class and no breed; mgun/johnson_m1941 is not in the model and no breed
+                  carries it; jap/bazooker3 and eng/squadleader2 carry type99rifle_at / em3_mark1 but have no price
+                  row or card; rus/sturmovik3 (the only SKS carrier) is not priced; soldier.set:571 holds
+                  ki_at_stick at level_14 but soldier.set is in no units list; years_soldiers.set rows (jap sniper,
+                  sniper2, the vet_N fallschirm / devil brigade grenadiers) use their own defines, not the model;
+                  "ammo type99_grenade fg" is not in the model. Pick: leave.
+            N-443 FOUND 00:09 2026-12-06 rifleclass [V calc.js]: suggestion 1 (Panzerfaust add-on CP to one fifth)
+                  changes nothing: the calculator adds only the add-on MP; soldier CP = main weapon CP curve +
+                  throwable CP (example ger_volksgren_pzfst: {addon 2.25} {cp 0.42} = rifles low L2 + 0.02). The pzf
+                  CP rows stay. Pick: leave (or a new rule if the owner wants add-on CP counted).
+            N-444 FOUND 00:09 2026-12-06 rifleclass [V robz.rules.inc]: the rifle_grenades CP rows come from the
+                  owner sheet, so a fresh seed would bring back 2.77 .. 5.19 and the L3 10; only price_model.inc
+                  holds the new rows. Pick: fix the sheet when it is next exported.
+            N-445 TEST 00:09 2026-12-06 rifleclass game checks: buy panel eng riflemans 190, jap riflemans_42 174,
+                  usa paramarines 234 (1942), devils_brigade 255, jap snipers 60; a Japanese sniper (sniper,
+                  jap_sniper_type97) can build a tree from the inventory; the lunge mine man (ki_gata_koho_hero)
+                  shows cp 0.25; a sniper capture weight equals his CP; game.log clean. Records:
+                  E:/arsenal-tmp/wave23/rifleclass.records.md.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

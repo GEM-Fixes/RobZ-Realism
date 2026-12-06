@@ -11,6 +11,23 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Rifle family classes, lunge mine, sniper CW, Japanese snipers, rifle grenade CP (2026-12-05 / 06, not run)
+
+Owner 2026-12-05: "okay implement the rifle pricings. grenadier is a grenader launcher"; "johnson light machine gun
+is an auto rifle"; "lunge mine gets kamikaze values. Snipers to their own cp". Owner 2026-12-06: "Add that japan gets
+a 20% flat mp discount on snipers. Give their snipers 1 of the tree buildables."; "for cp suggestions. Do 1, 2, 3.
+Adjust at prices charts by the change to rifleman pricing." then "no ignore the at pricing changes".
+Records: E:/arsenal-tmp/wave23/rifleclass.records.md. Scripts build/rifleclass/ (job rifleclass). Every figure [T].
+- Rifle grenade launchers em3_mark1, type99rifle_at, type99rifle_he -> rifle_grenades medium; Johnson LMG -> auto_rifle
+  medium; sks -> new rifles tier high_fast (rule B 1.7331); g41b -> rifles high; m91_carcano -> rifles low.
+- 31 card prices: eng rifle grenadier squads + 14, jap riflemans (rifle grenadier) + 8 to + 11, usa paramarines + 32
+  to + 38, devils_brigade + 16, paramarine3 + 16; jap snipers 75 -> 60.
+- Lunge mine at kamikaze values (mp 6, cp 0.25, cw 0.25, row level_11_v2). Sniper CW = own CP (8 defines).
+- Japanese snipers: model rule class_mp_factor 0.8 (new calculator form), 1 tree each (4 breeds).
+- rifle_grenades CP L6-L10 medium / high 1.93 2.44 2.97 3.52 4.09, low_jap L3 0.58 (game rows already held them).
+  Panzerfaust add-on CP: no change (the calculator never adds it). AT MP tables unchanged (owner withdrew it).
+  BALANCE 0zzzzzzzD.
+
 ## Breda-SAFAT and Type 92 magazine 250, Breda-SAFAT card price, T-70 prices (2026-12-05, not run)
 
 Owner 2026-12-05: "Adjust breda safat and type 92 heavy mg to max ammo of 250. Increase breda safat price to

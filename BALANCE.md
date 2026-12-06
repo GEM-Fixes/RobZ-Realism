@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzD. Rifle family classes: rifle grenadiers, SKS, Johnson LMG; lunge mine; sniper CW; Japanese snipers (2026-12-06)
 0zzzzzzzC. Breda-SAFAT and Type 92 magazine 250; Breda-SAFAT card 130; T-70 cards + 20 MP (2026-12-05)
 0zzzzzzzB. Rifle price tables by rule B after the interim shot times; 170 card prices (2026-12-05)
 0zzzzzzzA. Interim rifle shot times: bolt rifles 1.4 s, vets 1.05 s, SKS and Johnson 0.4 s (2026-12-05)
@@ -180,6 +181,67 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzD. Rifle family classes: rifle grenadiers, SKS, Johnson LMG; lunge mine; sniper CW; Japanese snipers
+
+Owner 2026-12-05: "okay implement the rifle pricings. grenadier is a grenader launcher"; correction the same day:
+"johnson light machine gun is an auto rifle". Owner 2026-12-05: "lunge mine gets kamikaze values. Snipers to their
+own cp". Owner 2026-12-06: "Add that japan gets a 20% flat mp discount on snipers. Give their snipers 1 of the tree
+buildables." Owner 2026-12-06: "for cp suggestions. Do 1, 2, 3. Adjust at prices charts by the change to rifleman
+pricing." and the same day "no ignore the at pricing changes" (AT tables unchanged). Not run in the game [T].
+Scripts build/rifleclass/ (job rifleclass). Records: E:/arsenal-tmp/wave23/rifleclass.records.md. Calculator
+output [V calculator output 2026-12-06]; pricecheck --check and scorecheck --check OK.
+
+Items moved in price_model.inc:
+
+| item                        | was           | now                    | MP L1-L10 now                           |
+|-----------------------------|---------------|------------------------|-----------------------------------------|
+| em3_mark1 (Lee-Enfield cup) | rifles medium | rifle_grenades medium  | 10 10 20 25 30 35 40 45 50 55           |
+| type99rifle_at (Type 2 cup) | rifles low    | rifle_grenades medium  | 10 10 20 25 30 35 40 45 50 55           |
+| type99rifle_he (Type 100)   | no tier       | rifle_grenades medium  | 10 10 20 25 30 35 40 45 50 55           |
+| johnson_m1941_rifle (LMG)   | rifles high   | auto_rifle medium      | -1 -1 20 24 28 32 36 40 44 48           |
+| sks                         | no tier       | rifles high_fast (new) | 12 14 15.5 15.5 17.5 19 21 22.5 24.5 26 |
+| g41b (G43 copy)             | no tier       | rifles high            | 10 11.5 13 13 14.5 16 17.5 19 20.5 22   |
+| m91_carcano                 | no tier       | rifles low             | 7 8 9 9 10 11 12 13 14 15               |
+
+- high_fast: rule B, rifles low x sqrt(3.16 / 1.052) = 1.7331, rounded to 0.5; high (1.4553) is 16 % lower, so no
+  tier within 10 %. CP = the rifles high CP row. No priced breed carries sks, g41b or m91_carcano today.
+- Johnson LMG index 3.19 at L4 vs BAR 3.05 (auto_rifle medium) and FG42 5.61 (high): medium.
+
+Breeds repriced (soldier MP, calculator): eng_rifle_grenadier, eng_anzac_rifle_grenadier L4 11 -> 25;
+squadleader2_40 11.4 -> 25.4; jap_rifle_grenadier, rifle_grenadier_he L3 9.05 -> 20.05; devil_brigade_mg,
+usa_devil_brigade_mg, paramarine3, usa_paramarine3 L6 16.1 -> 32.1.
+
+| army | card (file)                                  | cost before -> after          |
+|------|----------------------------------------------|-------------------------------|
+| eng  | smgs_40 (squads_40-41)                        | 111 -> 125                    |
+| eng  | riflemans, mech_rifles (squads_42-45)         | 176 -> 190, 234 -> 248        |
+| jap  | riflemans_t96_42 .. _5, riflemans_42 .. _5    | 163 147 147 131 114 ->        |
+|      | (squads_42-43)                                | 174 157 157 139 122           |
+| jap  | riflemans_t96 .. _5, riflemans .. _5          | 168 151 151 135 118 ->        |
+|      | (squads_44-45)                                | 179 161 161 143 125           |
+| usa  | paramarines, paramarines_drop (squads_42)     | 202 -> 234, 243 -> 281        |
+| usa  | devils_brigade (squads_42, squads_43-45)      | 239 -> 255                    |
+| usa  | paramarine3 (squads_42 / squads_43-45)        | 32 -> 48 / 65 -> 81           |
+| usa  | paramarines, paramarines_drop (squads_43-45)  | 221 -> 253, 246 -> 284        |
+| jap  | snipers, snipers2, snipers_d (42-43, 44-45)   | 75 -> 60 (sniper MP x 0.8)    |
+
+Hero cards keep their hero point cost; only the ;{price} member sum line changed (eng 9th_division_squad_hero,
+jap at_riflegrenade_squad_hero, jap ki_gata_koho_hero).
+
+- Lunge mine (jap/ki_at_stick): special lunge_mine_10 (mp 10, cp 1.34, cw 1.34) -> lunge_mine_6 (kamikaze: mp 6,
+  cp 0.25, cw 0.25). soldiers.set row level_55 (cp 1.34, score 10, cw 1.34) -> level_11_v2 (cp 0.25, score 6,
+  cw 0.25). Only card: ki_gata_koho_hero (hero, 2 men), member sum 158.05 -> 150.05.
+- Sniper CW = own CP ({cw_as "smg" "medium"} dropped): 8 shared defines cw -> cp (level_20_v2 0.5 -> 4.55,
+  level_45 0.97 -> 1.56, level_47_v2 1.0 -> 7, level_59 1.44 -> 2.05, level_61 1.44 -> 2.05, level_84 1.93 -> 2.77,
+  level_104 2.44 -> 3.34, level_127 4.09 -> 5.19); 31 sniper ;{price} lines. CP unchanged.
+- Japanese snipers: new model rule {class_mp_factor "jap_snipers" {sides "jap"} {classes "snipers"} {factor 0.8}},
+  soldier MP 50 -> 40 at L5 (sniper, sniper2, jap_sniper_type97, jap_sniper_type99). CP / CW unchanged. The four
+  breeds carry 1 tree (camouflage, price 0), as otsu_rifle does.
+- Rifle grenade CP (suggestions 2 and 3): rifle_grenades medium and high CP L6-L10 2.77 3.34 3.93 4.55 5.19 ->
+  1.93 2.44 2.97 3.52 4.09; low_jap CP L3 10 -> 0.58. The game rows already held these values; only 9 ;{price}
+  lines changed. Suggestion 1 (Panzerfaust add-on CP to one fifth): not done, the calculator never adds add-on CP to
+  a soldier (calc.js: soldier cp = main weapon CP curve + throwable CP), so there is nothing to cut.
 
 ## 0zzzzzzzC. Breda-SAFAT and Type 92 magazine 250; Breda-SAFAT card 130; T-70 cards + 20 MP
 
