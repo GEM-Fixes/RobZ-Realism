@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzz5. Historical on-board loads of vehicles: German sweep, Axis minor follow-up (2026-12-05)
 0zzzzzzz4. SS MG 42 tripod card capture weight; King Tiger Porsche wreck turret plates (2026-12-05)
 0zzzzzzz3. Axis minor shell loads: historical stowage, towed guns on the German class loads (2026-12-05)
 0zzzzzzz2. Burnt soft units on MP maps are wrecks; K18 and Pz III turret emplacement barrels (2026-12-05)
@@ -172,6 +173,35 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzz5. Historical on-board loads of vehicles: German sweep, Axis minor follow-up
+
+Owner 2026-12-05: "Use historical loads for the vehicles." Not run in the game [T]. Script
+build/vehloads/vehloads.js. On board = box + loaded in the weapons. Full table: notes/robz-vehicle-loads.md.
+
+| unit                         | before | after | unit                        | before | after |
+|------------------------------|--------|-------|-----------------------------|--------|-------|
+| pz2f                         | 390    | 180   | np_sdkfz234_3, sdkfz234_3   | 60/61  | 50    |
+| pz2l                         | 390    | 330   | np_sdkfz234_4, sdkfz234_4   | 49     | 36    |
+| sdkfz222                     | 210    | 180   | wespe, wespe_ger2           | 44     | 40    |
+| np_sdkfz231                  | 500    | 200   | pz3 L/60 group (5 units)    | 92     | 84    |
+| np_sdkfz250_9                | 490    | 230   | pz3e                        | 132    | 125   |
+| hetzer, _ss, _ger2           | 59     | 41    | pz3f, pz3j                  | 100    | 99    |
+| jagdpanther, _ss, _vet       | 66/67  | 57    | pzkpfw38t_b                 | 101    | 90    |
+| nashorn, _ss, _ger2          | 66     | 40    | pz5a, pz5d / pz5g, _ger2    | 80/83  | 79/82 |
+| brummbar, brummbar_early     | 34     | 38    | sdkfz182b                   | 78     | 80    |
+| kblitz                       | 1150   | 1200  | pz6bh_ace / pz6bh_vet       | 90/88  | 86    |
+| stug3e                       | 45     | 50    | veteran_tiger               | 98     | 92    |
+| stug4g                       | 64     | 63    | marder_3h                   | 39     | 38    |
+| sdkfz234, sdkfz234_ger2      | 60     | 55    | turan3, turan3_vet, zrinyi1 | 83     | 52 [E]|
+
+- Axis minor rows of 0zzzzzzz3 one round (or clip) lower to the exact total: Csaba 200, Panhard 150, AB 41 456,
+  Nimrod 640, M11/39 84, Semovente 75/18 44, BT-42 50, Toldi I 208, Toldi IIa 55, Zrinyi II 52, Turan I 101,
+  Turan II 52, Hungarian Panther 82, TACAM T-60 44, TACAM R-2 30, Semovente 90/53 8.
+- Axis minor MG on board: csaba39m 800 -> 3000, panhard_rom 2900 -> 3750 (1500 AP), ab41 1608 -> 1992, m7518
+  1128 -> 1108, m1139 2856 -> 2808, toldi2 2100 -> 3200, turan1 3350 -> 3000, turan2 3350 -> 1800, turan3 1550 ->
+  1800 [E].
+- Special rounds keep their counts; AP / HE take the difference. Card prices do not read the inventory.
 
 ## 0zzzzzzz4. SS MG 42 tripod card capture weight; King Tiger Porsche wreck turret plates
 

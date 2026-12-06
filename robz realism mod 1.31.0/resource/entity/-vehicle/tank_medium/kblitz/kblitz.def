@@ -65,10 +65,11 @@
 	("armor_engine"  t(30 30 30 20))
 	("shield" args 20)
 
+	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles." (vehloads header): on board 1200 (box + loaded in the weapons); [H] Kugelblitz: 1200 rounds of 30 mm in belts (valka.cz; War Thunder 1200 [W])
 	{extender "inventory"
 		{box
-			{item "ammo bullet30 ger zenite ap" 200}
-			{item "ammo bullet30 ger zenite fg" 800}
+			{item "ammo bullet30 ger zenite ap" 214}	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles.": was 200
+			{item "ammo bullet30 ger zenite fg" 836}	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles.": was 800
 			{item "ammo bullet30 ger zenite apcr" 50}
 			{item  "ammo mg_mauser belt" 850}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D5 9. Pz.Div. 1941-42, 40 %: 500 AP below, was 1350
 			{item  "ammo mg_mauser belt ap" 500}
@@ -156,5 +157,5 @@
 		{speed 0.005}
 	}
 	{tag "sgf_20 sgr_20"}	; SAFETYGEN: hidden wear pool rungs, front 20 mm, rear 20 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
-	{tag "robz_nxt_never robz_ckv robz_pm_kblitz robz_prk_150 robz_cksa robz_ckc_4 robz_cki_c_bullet30_ger_zenite_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 0 kg, not over the 2 kg floor: never explodes; was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 157.5 kg, events c4 d1 + small arms, box 2 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	{tag "robz_nxt_never robz_ckv robz_pm_kblitz robz_prk_180 robz_cksa robz_ckc_4 robz_cki_c_bullet30_ger_zenite_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 0 kg, not over the 2 kg floor: never explodes; was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 165 kg, events c4 d1 + small arms, box 2 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
 }

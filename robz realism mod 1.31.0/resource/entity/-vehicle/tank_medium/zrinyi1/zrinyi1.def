@@ -86,10 +86,11 @@
 	{component "shieldr3" {tags "shield"}}
 	{component "shieldr4" {tags "shield"}}
 
+	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles." (vehloads header): on board 52 (box + loaded in the weapons); prototype, no designed stowage found: [E] nearest production relative Zrinyi II 52 rounds (Wikipedia)
 	{extender "inventory"
 		{box
-			{item "ammo bullet75_hun ap" 50}
-			{item "ammo bullet75_hun fg" 27}
+			{item "ammo bullet75_hun ap" 30}	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles.": was 50
+			{item "ammo bullet75_hun fg" 16}	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles.": was 27
 			{item "ammo bullet75_hun apcr" 5}
 		}
 	}
@@ -130,5 +131,5 @@
 	{Extension "zrinyi1.mdl"}
 ;("ger_5_sight")
 	{tag "sgf_80 sgr_25"}	; SAFETYGEN: hidden wear pool rungs, front 80 mm, rear 25 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
-	{tag "robz_nxt_56 robz_nxr_12 robz_ckv robz_pm_zrinyi1 robz_prk_180 robz_cktail robz_cks_8 robz_cki_s_bullet75_hun_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 18.36 kg (count 208.64, other 21), explodes over 2.75 kg = count 52.3 (bucket 56), 11.36 counts per kg (bucket 12); was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 193.52 kg, events s8 d1, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	{tag "robz_nxt_47 robz_nxr_12 robz_ckv robz_pm_zrinyi1 robz_prk_120 robz_cktail robz_cks_8 robz_cki_s_bullet75_hun_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 10.88 kg (count 126.12, other 21), explodes over 2 kg = count 44.18 (bucket 47), 11.59 counts per kg (bucket 12); was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 120.36 kg, events s8 d1, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
 }

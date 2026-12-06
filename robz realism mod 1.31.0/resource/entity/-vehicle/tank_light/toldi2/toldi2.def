@@ -75,11 +75,12 @@
 	;		}
 	}
 	; 2026-12-05 owner: "Check that axis minor have accurate amount of shells in total and of each type in their inventory by historical cases. Cannon classes have fixed amount use Germany as a reference" (axisminorammo header): [W] War Thunder wiki only: 55 rounds; split [E] Pz III M AP+APCR share 52 %
+	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles." (vehloads header): on board 55, MG 3200 (box + loaded in the weapons); [H] Quartermaster Section Toldi IIA: 55 rounds of 40 mm, 3200 of 8 mm (War Thunder 55 [W] agrees)
 	{extender "inventory"
 		{box
-			{item "bullet40_hun ap" 28}	; 2026-12-05 axisminorammo: was 30
+			{item "bullet40_hun ap" 27}	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles.": was 28; earlier: 2026-12-05 axisminorammo: was 30
 			{item "bullet40_hun fg" 27}
-			{item "ammo gabauer_belt" 2000}
+			{item "ammo gabauer_belt" 3100}	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles.": was 2000
 			{size 8 8}
 		}
 	}
@@ -136,5 +137,5 @@
 
 ;("eng_1_sight")
 	{tag "sgf_13 sgr_10"}	; SAFETYGEN: hidden wear pool rungs, front 13 mm, rear 10 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
-	{tag "robz_nxt_never robz_ckv robz_pm_toldi2 robz_prk_22 robz_cksa robz_cks_8 robz_cki_s_bullet40_hun_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 1.84 kg, not over the 2 kg floor: never explodes; was the gate light_tank over 37.5; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 20.52 kg, events s8 d1 + small arms, box 2 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	{tag "robz_nxt_never robz_ckv robz_pm_toldi2 robz_prk_18 robz_cksa robz_cks_8 robz_cki_s_bullet40_hun_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 1.84 kg, not over the 2 kg floor: never explodes; was the gate light_tank over 37.5; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 19.44 kg, events s8 d1 + small arms, box 2 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
 }

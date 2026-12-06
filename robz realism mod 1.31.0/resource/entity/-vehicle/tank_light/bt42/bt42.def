@@ -64,9 +64,10 @@
 	;   "mantlet_gun" sends a pierce to the gun rows only (tank.inc); was: counted as turret or as nothing
 	{volume "mantlet" {tags "-turret mantlet_gun"}}
 	; 2026-12-05 owner: "Check that axis minor have accurate amount of shells in total and of each type in their inventory by historical cases. Cannon classes have fixed amount use Germany as a reference" (axisminorammo header): [H] BT-42 manual (Parola museum, via Wikipedia): 50 rounds; HEAT kept at 3 (not raised), rest HE
+	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles." (vehloads header): on board 50 (box + loaded in the weapons); [H] BT-42 manual (Parola museum, via Wikipedia): 50 rounds
 	{extender "inventory"
 		{box
-			{item "ammo bullet114_fin fg" 47}	; 2026-12-05 axisminorammo: was 21; earlier: 2026-11-29 (rounds-axis N10): 24 -> 21 + HEAT 3 (GoH bt42 6 of 49 = 12 %), total kept
+			{item "ammo bullet114_fin fg" 46}	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles.": was 47; earlier: 2026-12-05 axisminorammo: was 21; earlier: 2026-11-29 (rounds-axis N10): 24 -> 21 + HEAT 3 (GoH bt42 6 of 49 = 12 %), total kept
 			{item "ammo bullet114_fin heat" 3}
 		;{item "ammo bullet114_fin sr"  10}
 		}
@@ -141,5 +142,5 @@
 	}
 ;("turret_speed_medium")
 ;("rus_1_sight")
-	{tag "robz_nxt_68 robz_nxr_6 robz_ckv robz_pm_bt42 robz_prk_220 robz_cktail robz_cks_8 robz_cki_s_bullet114_fin_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 49.5 kg (count 305.7, other 21), explodes over 7.43 kg = count 66.85 (bucket 68), 6.18 counts per kg (bucket 6); was the gate light_tank over 37.5; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 199.2 kg, events s8 d1, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	{tag "robz_nxt_120 robz_nxr_6 robz_ckv robz_pm_bt42 robz_prk_390 robz_cktail robz_cks_8 robz_cki_s_bullet114_fin_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 99.5 kg (count 622.7, other 21), explodes over 14.93 kg = count 114.4 (bucket 120), 6.26 counts per kg (bucket 6); was the gate light_tank over 37.5; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 406.7 kg, events s8 d1, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
 }

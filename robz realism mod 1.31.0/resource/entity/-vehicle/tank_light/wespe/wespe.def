@@ -168,10 +168,11 @@
 	("crew_human_two_doors" place(gunner)	    door1(emit1))
 	("crew_human_two_doors" place(charger)	door1(emit1))
 
+	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles." (vehloads header): on board 40 (box + loaded in the weapons); [H] Wespe: 40 rounds (Wikipedia)
 	{extender "inventory"
 		{box
-			{item "ammo bullet105 ger fg" 28}
-			{item "ammo bullet105 ger sm" 8}
+			{item "ammo bullet105 ger fg" 25}	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles.": was 28
+			{item "ammo bullet105 ger sm" 7}	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles.": was 8
 			{item "ammo bullet105 ger heat" 4}
 		}
 	}
@@ -243,5 +244,5 @@
 		}
 	)
 	{tag "sgf_10 sgr_10"}	; SAFETYGEN: hidden wear pool rungs, front 10 mm, rear 10 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
-	{tag "robz_nxt_100 robz_nxr_10 robz_ckv robz_pm_wespe robz_prk_270 robz_cktail robz_cks_8 robz_cki_s_bullet105_ger_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 48.08 kg (count 484.84, other 21), explodes over 7.21 kg = count 93.73 (bucket 100), 10.08 counts per kg (bucket 10); was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 259.2 kg, events s8 d1, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	{tag "robz_nxt_82 robz_nxr_10 robz_ckv robz_pm_wespe robz_prk_220 robz_cktail robz_cks_8 robz_cki_s_bullet105_ger_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 43.94 kg (count 438.37, other 21), explodes over 6.59 kg = count 86.76 (bucket 82), 9.98 counts per kg (bucket 10); was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 233.28 kg, events s8 d1, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
 }

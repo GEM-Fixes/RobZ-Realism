@@ -83,12 +83,13 @@
 	("seat_human" place(seat3) bone(seat03) door(emit3)  animation(armor))
 	("seat_human" place(seat4) bone(seat04) door(emit4)  animation(armor))
 	; 2026-12-05 owner: "Check that axis minor have accurate amount of shells in total and of each type in their inventory by historical cases. Cannon classes have fixed amount use Germany as a reference" (axisminorammo header): [H] AFV table 1941, Warfare History Network, Wikipedia: 101 rounds; split [E] Pz III M AP+APCR 52 %
+	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles." (vehloads header): on board 101, MG 3000 (box + loaded in the weapons); [H] Quartermaster Section and AFV table 1941: Turan I 101 rounds of 40 mm, 3000 of 8 mm
 	{extender "inventory"
 		{box
-			{item "bullet40_hun ap" 52}	; 2026-12-05 axisminorammo: was 30
+			{item "bullet40_hun ap" 51}	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles.": was 52; earlier: 2026-12-05 axisminorammo: was 30
 			{item "bullet40_hun fg" 49}	; 2026-12-05 axisminorammo: was 27
 ;			{item "ammo bullet40_hun apcr" 5}	; 2026-12-05 owner: "Fix the Axis minor guns": was this load; no Hungarian 40 mm APCR in Gates of Hell or the sources found [G][W]
-			{item "ammo gabauer_belt" 3150}
+			{item "ammo gabauer_belt" 2800}	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles.": was 3150
 		}
 	}
 	{Weaponry
@@ -151,5 +152,5 @@
 ;("turret_speed_medium")
 ;("ger_1_sight")
 	{tag "sgf_50 sgr_25"}	; SAFETYGEN: hidden wear pool rungs, front 50 mm, rear 25 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
-	{tag "robz_nxt_never robz_ckv robz_pm_turan1 robz_prk_22 robz_cksa robz_cks_8 robz_cki_s_bullet40_hun_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 1.84 kg, not over the 2 kg floor: never explodes; was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 22.32 kg, events s8 d1 + small arms, box 2 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	{tag "robz_nxt_150 robz_nxr_56 robz_ckv robz_pm_turan1 robz_prk_39 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet40_hun_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 3.33 kg (count 189.58, other 21), explodes over 2 kg = count 134.79 (bucket 150), 56.9 counts per kg (bucket 56); was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 36 kg, events s8 d1 + small arms, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
 }

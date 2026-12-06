@@ -68,4 +68,5 @@
 	}
 
 	{Extension "/entity/-vehicle/airborne/a6m_m21_86/a6m_m21_86.mdl"}
+	{tag "robz_nxt_1500 robz_nxr_3 robz_ckv robz_pm_a6m_m21_86_single robz_prk_0 robz_cksa robz_cktail robz_cks_1 robz_cki_s_air_bomb"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 9.31 kg (count 25, other 1500), explodes over 2 kg = count 1505.37 (bucket 1500), 2.69 counts per kg (bucket 3); was the gate never burns out; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 0 kg, events s1 + small arms, box 0 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
 }

@@ -65,10 +65,11 @@
 	{tag "robz_tyre_combat"}
 	{armor {setting "wheel" {thickness 2} {durability {pierce {value 240}}}}}	; earlier: 2026-12-03 (owner 114.6 "yes and apprxoimate others"): combat tyre 2, [H] US TM 9-2800 Tires-Combat (half-tracks, M3A1 scout car); Sd.Kfz. 234 bullet-proof cross-country tyres (axisafvs); durability pierce 96 [E] keeps about 48 rifle hits to break (12 at 2 mm breaks it in about 6), 240 would be about five times tougher; was 5 (armoredcar.ext wheel area, now 0.5)
 
+	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles." (vehloads header): on board 55 (box + loaded in the weapons); as sdkfz234
 	{extender "inventory"
 		{box
-			{item "ammo bullet50 gerl apc" 30}
-			{item "ammo bullet50 gerl fg" 27}
+			{item "ammo bullet50 gerl apc" 27}	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles.": was 30
+			{item "ammo bullet50 gerl fg" 25}	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles.": was 27
 			{item "ammo bullet50 gerl apcr" 2}
 			{item "ammo mg_mauser belt" 700}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D5 9. Pz.Div. 1941-42, 40 %: 500 AP below, was 1200
 			{item "ammo mg_mauser belt ap" 500}
@@ -201,6 +202,6 @@
 	{tag "sgf_30 sgr_10"}	; SAFETYGEN: hidden wear pool rungs, front 30 mm, rear 10 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: shells 50 mm)
 	{tag "ff_diesel"}	; 2026-12-04 owner: "Launch a couple of negatively biased fable agents to see if there are any errors in our systems from a high level." (review fixes B22): diesel engine, Sd.Kfz. 234 series, Tatra 103 V-12 diesel [H] (Jentz and Doyle, Panzer Tracts 13); safety_fire.inc robz_fire_engine_pierce rolls diesel at 0.4 x petrol. Was: no tag (petrol)
-	{tag "robz_nxt_56 robz_nxr_27 robz_ckv robz_pm_sdkfz234_ger2 robz_prk_39 robz_cksa robz_cktail robz_ckg_3 robz_cki_g_m39 robz_cks_8 robz_cki_s_bullet50_gerl_apc"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 4.72 kg (count 121.7, other 5.4), explodes over 2 kg = count 56.95 (bucket 56), 25.77 counts per kg (bucket 27); was the gate robz_he_load over 37.5; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 41.3 kg, events g3 s8 + small arms, box 0.34 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	{tag "robz_nxt_56 robz_nxr_27 robz_ckv robz_pm_sdkfz234_ger2 robz_prk_39 robz_cksa robz_cktail robz_ckg_3 robz_cki_g_m39 robz_cks_8 robz_cki_s_bullet50_gerl_apc"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 4.37 kg (count 111.9, other 5.4), explodes over 2 kg = count 56.66 (bucket 56), 25.63 counts per kg (bucket 27); was the gate robz_he_load over 37.5; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 37.8 kg, events g3 s8 + small arms, box 0.34 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
 }
 

@@ -131,10 +131,11 @@
 ("seat_human" place(seat3) bone(seat03) door(emit3)  animation(armor))
 ("seat_human" place(seat4) bone(seat04) door(emit4)  animation(armor1))
 
+; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles." (vehloads header): on board 57 (box + loaded in the weapons); [H] Jagdpanther: 57 rounds, MG 600 (Wikipedia)
 {extender "inventory"
 	{box
-		{item "bullet88 gerl apcbc" 29}
-		{item "bullet88 gerl fg" 27}
+		{item "bullet88 gerl apcbc" 24}	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles.": was 29
+		{item "bullet88 gerl fg" 23}	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles.": was 27
 		{item "bullet88 gerl apcr" 4}
 		{item "bullet88 gerl heat" 5}
 		{item "ammo mg_mauser belt" 400}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D5 9. Pz.Div. 1941-42, 40 %: 200 AP below, was 600

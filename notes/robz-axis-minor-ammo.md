@@ -124,6 +124,25 @@ Counts: 43 units audited (rows joined above: m9053 + vet, turan3 + vet, m149 + v
 - D1  Defect fixed: obice14940 had the weapon 210mm_gun (filling bullet210_ita), which cannot load its
       bullet149_ita rounds. Now 149mm_obice, the mod 149/40 gun file the Semovente 149/40 uses.
 
+## Follow-up: job vehloads (2026-12-05)
+
+Owner 2026-12-05: "Use historical loads for the vehicles." Script build/vehloads/vehloads.js; German part and
+the counting rule: notes/robz-vehicle-loads.md. Not run in the game [T].
+- Counting rule corrected: on board = box + the rounds loaded in the weapons at spawn ({weapon .. filling N},
+  or a full magazine with "filled"). German defs follow it (Tiger E box 91 + 1 = 92). The table above set the
+  box to the total, so each unit was one round high (one clip: Nimrod, Csaba, Toldi I 4, AB 41 8). Now exact.
+- Nimrod 640 kept [H]: Bonhardt 2019 via en.wikipedia (640 in 4 bins of 160); hu.wikipedia (160 clips of 4).
+  The 160 of the Quartermaster Section and tank-afv counts clips. Box 316 AP + 320 HE, 4 in the gun.
+- Toldi IIa 55 kept [H]: Quartermaster Section 55 x 40 mm and 3200 x 8 mm; War Thunder 55 [W].
+- U4 closed [E]: turan3, turan3_vet, zrinyi1 52 from the nearest production relative (Turan II, Zrinyi II):
+  box AP 30 / HE 16 / APCR 5 kept, 1 AP in the gun; turan3 MG 1800 as the Turan II.
+- U1, U2, U3, U5 still without a source, kept: as423 40, fiataa35 480, m15_contraereo 1600 (War Thunder 640
+  [W] only), 3ro 30 (it.wikipedia: 210 rounds per battery ammunition truck, not per gun carrier).
+- U7 pz6e_ace: 92 on board already (box 91 + 1), special counts kept; no change.
+- Machine guns set to the sourced totals (box + loaded MG): csaba39m 3000, panhard_rom 3750 (1500 AP, new
+  reibel_belt ap line), ab41 1992, m7518 1108, m1139 2808 (was 2856), toldi2 3200, turan1 3000, turan2 1800;
+  toldi1 2400 already. No common factor: German tanks carry 30 to 105 % of their historical MG ammunition.
+
 ## Unsure (owner)
 
 - U1  as423: no stowage figure for the AS.42 with 47/32 (War Thunder 312 is game data; the AS mod. 43
@@ -137,7 +156,7 @@ Counts: 43 units audited (rows joined above: m9053 + vet, turan3 + vet, m149 + v
       43/41/2/5. Left (German list).
 - U8  brixia45: no German light mortar emplacement to give the class. Kept 20 HE.
 
-## Machine-gun totals (listed, not changed)
+## Machine-gun totals (set by vehloads, see the follow-up above)
 
 | unit        | mod now                    | source                         |
 |-------------|----------------------------|--------------------------------|

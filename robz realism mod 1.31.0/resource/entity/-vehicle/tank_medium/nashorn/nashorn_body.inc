@@ -137,10 +137,11 @@
 ("crew_human_two_doors" place(gunner)	    door1(emit1))
 ("crew_human_two_doors" place(charger)	door1(emit1))
 
+; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles." (vehloads header): on board 40 (box + loaded in the weapons); [H] Nashorn: 40 rounds, 8 each side of the gun + 24 under the rear floor (tankhistoria; panzerworld 40)
 {extender "inventory"
 	{box
-		{item "bullet88 gerl apcbc" 35}
-		{item "bullet88 gerl fg" 26}
+		{item "bullet88 gerl apcbc" 20}	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles.": was 35
+		{item "bullet88 gerl fg" 15}	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles.": was 26
 		{item "bullet88 gerl apcr" 4}
 	}
 }

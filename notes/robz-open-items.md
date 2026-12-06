@@ -8768,12 +8768,16 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
             N-322 OWNER 22:04 2026-12-05 axisminorammo question [T]: German standard loads carry 2-5 APCR / HEAT;
                   the special-crate rule keeps such rounds out of the standard inventory. Kept the German counts as the
                   reference and never added a special round (pick: keep).
+                  CLOSED 22:35 2026-12-05 answered by the vehloads brief: add none, existing counts stay.
             N-323 OPEN 22:04 2026-12-05 axisminorammo machine-gun totals off the sources, not changed [T]: csaba39m
                   700 (3000), panhard_rom 2750 (3750, 1500 AP), ab41 1560 (1992), toldi1 2300 (2400),
                   turan2 3150 (1800), m7518 1104 (1108).
+                  CLOSED 22:35 2026-12-05 vehloads set all to the sources (N-350).
             N-324 NOTE 22:04 2026-12-05 axisminorammo German inconsistencies (list only) [T]: flak18a 11 vs flak36a
                   20; flak38 720 vs 2cm_flakvierling38 400; flak41 100; pz2f 380 (180 real); sdkfz222 200 (180); pz6e 91
                   (92 real).
+                  CLOSED 22:35 2026-12-05 vehloads: pz2f 180, sdkfz222 180; pz6e was 92 already (box 91 + 1
+                  in the gun). Towed flak rows left (towed guns keep the German class).
             N-325 TEST 22:04 2026-12-05 axisminorammo game checks: inventories of the 24 fixed units; obice14940
                   fires its 149 mm rounds; Nimrod 640 and Turan I 101 show every stack; resupply fills to the new loads.
                   Records: E:/arsenal-tmp/wave23/axisminorammo.records.md.
@@ -8801,6 +8805,28 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   _westland load with working flags, no "can't spawn entity" or "Link failed" lines; 3v3_russy_2
                   chickens; M3 Grant right boarding opens the gunner door; M19 crew seat pose; SS MG 42 tripod
                   capture speed; King Tiger Porsche wreck turret stops weak rounds (4v4_gold_rush).
+            N-350 RESULT 22:35 2026-12-05 Historical vehicle loads (job vehloads) [T]. Owner: "Use historical loads
+                  for the vehicles." 65 rows, 61 files: German sweep 45 units, Axis minor 20 units incl. MG totals.
+                  On board = box + loaded in the weapons (German rule; pz6e was 92 already). Nimrod 640 [H]
+                  (160 = clips). Notes: notes/robz-vehicle-loads.md, notes/robz-axis-minor-ammo.md; BALANCE 0zzzzzzz5.
+                  Script build/vehloads/vehloads.js. Loadgate regenerated; dupcheck, pricecheck, scorecheck OK.
+            N-351 OPEN 22:35 2026-12-05 vehloads loads with no clear source, unchanged [T]: as423 40, fiataa35 480,
+                  m15_contraereo 1600, 3ro 30, grille / sdkfz138_1 19 (variant), stug3f / stug3f_8 54, stuh42 37,
+                  np_sdkfz234_1 490 (250 vs 480), np_sdkfz250_10 101, np_sdkfz251_10 161, np_sdkfz250_7,
+                  np_sdkfz251_17, sdkfz8 flak, sdkfz7_2, sdkfz250_11, pz1, pz1_ger2, pzkpfw756, pzkpfw38t_aufk.
+            N-352 OWNER 22:35 2026-12-05 vehloads question [T]: Pz 38(t) 90 rounds, or 72 once a fourth man rode in
+                  the turret (en.wikipedia). Set 90 (pick: 90).
+            N-353 OWNER 22:35 2026-12-05 vehloads question [T]: totals cut, special counts kept, so APCR is now a
+                  large share: pz2f 60 of 180, np_sdkfz231 80 of 200, np_sdkfz250_9 80 of 230, sdkfz222 40 of 180
+                  (pick: keep, the rule says existing counts stay).
+            N-354 OPEN 22:35 2026-12-05 vehloads German MG totals below the sources, listed only [T]: pz6e 3250
+                  (4800), pz4h 1850 (3150), pz5g 1650 (4800-5100), pz3j 2550 (3750); no common factor.
+            N-355 NOTE 22:35 2026-12-05 vehloads defects met, not changed [T]: brummbar and brummbar_early load
+                  "ammo bullet150 ger fg" while the box holds gers rounds; np_sdkfz234_3 has no main-gun weapon line.
+            N-356 TEST 22:35 2026-12-05 vehloads game checks: inventories of the changed units fit and show the
+                  counts; shared bodies (hetzer, jagdpanther, nashorn, pz3_m) change base and SS units together;
+                  panhard_rom MG fires the new reibel_belt ap; resupply fills to the new loads.
+                  Records: E:/arsenal-tmp/wave23/vehloads.records.md.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

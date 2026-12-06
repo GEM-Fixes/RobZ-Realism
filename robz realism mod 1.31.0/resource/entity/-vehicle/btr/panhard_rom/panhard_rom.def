@@ -128,13 +128,15 @@
 
 
 	; 2026-12-05 owner: "Check that axis minor have accurate amount of shells in total and of each type in their inventory by historical cases. Cannon classes have fixed amount use Germany as a reference" (axisminorammo header): [H] Wikipedia Panhard 178: 150 rounds of 25 mm; split [E] SdKfz 222 AP+APCR share 60 %
+	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles." (vehloads header): on board 150, MG 3750 (box + loaded in the weapons); [H] Wikipedia Panhard 178: 150 rounds of 25 mm, 3750 of 7.5 mm of which 1500 AP
 	{extender "inventory"
 		{weapon "mgun"
 			{mask "weapon mgun"}
 		}
 		{box
-			{item "ammo reibel_belt" 2750}	; 2026-12-04 owner: "use actual sources for where AP was given out" [M] MACE, 0 % AP, safix AP line removed, was 2750
-			{item "bullet25_fra ap" 90}	; 2026-12-05 axisminorammo: was 400
+			{item "ammo reibel_belt" 2100}	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles.": was 2750; earlier: 2026-12-04 owner: "use actual sources for where AP was given out" [M] MACE, 0 % AP, safix AP line removed, was 2750
+			{item "ammo reibel_belt ap" 1500}	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles.": added
+			{item "bullet25_fra ap" 89}	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles.": was 90; earlier: 2026-12-05 axisminorammo: was 400
 			{item "bullet25_fra fg" 60}	; 2026-12-05 axisminorammo: was 100
 		}
 	}
@@ -200,5 +202,5 @@
 
 
 	{tag "sgf_20 sgr_16"}	; SAFETYGEN: hidden wear pool rungs, front 20 mm, rear 16 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
-	{tag "robz_ckv robz_pm_panhard_rom robz_prk_47 robz_cksa robz_ckc_4 robz_cki_c_bullet25_fra_ap"}	; LOADGATE 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general.": no load gate tag (no tag: B 0 kg, no class gate); cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 45 kg, events c4 + small arms, box 0 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	{tag "robz_ckv robz_pm_panhard_rom robz_prk_12 robz_cksa robz_ckc_4 robz_cki_c_bullet25_fra_ap"}	; LOADGATE 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general.": no load gate tag (no tag: B 0 kg, no class gate); cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 13.41 kg, events c4 + small arms, box 0 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
 }

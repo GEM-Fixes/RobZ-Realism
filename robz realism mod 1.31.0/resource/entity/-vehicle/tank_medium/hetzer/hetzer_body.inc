@@ -107,13 +107,14 @@
 	}
 }
 
+; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles." (vehloads header): on board 41 (box + loaded in the weapons); [H] Jagdpanzer 38 Hetzer: 41 rounds, MG 1200 (Wikipedia); items in hetzer_body.inc
 {extender "inventory"
 	{weapon "mgun"
 		{mask "weapon mgun"}
 	}
 	{box
-		{item "bullet75 ger apcbc" 29}
-		{item "bullet75 ger fg" 20}
+		{item "bullet75 ger apcbc" 18}	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles.": was 29
+		{item "bullet75 ger fg" 13}	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles.": was 20
 		{item "bullet75 ger apcr" 4}
 		{item "bullet75 ger heatc" 5}
 		{item "mg42" filled {user "mgun"}}

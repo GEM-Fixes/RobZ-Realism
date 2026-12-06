@@ -87,9 +87,10 @@
 	{component "shieldr4" {tags "shield"}}
 
 	; 2026-12-05 owner: "Check that axis minor have accurate amount of shells in total and of each type in their inventory by historical cases. Cannon classes have fixed amount use Germany as a reference" (axisminorammo header): [H] Wikipedia 43M Zrinyi: 52 rounds; HEAT at the StuH 42 count 6 (was 10), rest HE (no AP or smoke item)
+	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles." (vehloads header): on board 52 (box + loaded in the weapons); [H] Wikipedia 43M Zrinyi: Zrinyi II 52 rounds
 	{extender "inventory"
 		{box
-			{item "bullet105_hun fg" 46}	; 2026-12-05 axisminorammo: was 26
+			{item "bullet105_hun fg" 45}	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles.": was 46; earlier: 2026-12-05 axisminorammo: was 26
 			{item "bullet105_hun heat" 6}	; 2026-12-05 axisminorammo: was 10
 		}
 	}
@@ -134,5 +135,5 @@
 
 ;("ger_5_sight")
 	{tag "sgf_80 sgr_25"}	; SAFETYGEN: hidden wear pool rungs, front 80 mm, rear 25 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
-	{tag "robz_nxt_100 robz_nxr_8 robz_ckv robz_pm_zrinyi2 robz_prk_220 robz_cktail robz_cks_8 robz_cki_s_bullet105_hun_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 61.32 kg (count 546.62, other 21), explodes over 9.2 kg = count 102.99 (bucket 100), 8.91 counts per kg (bucket 8); was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 233.28 kg, events s8 d1, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	{tag "robz_nxt_150 robz_nxr_10 robz_ckv robz_pm_zrinyi2 robz_prk_330 robz_cktail robz_cks_8 robz_cki_s_bullet105_hun_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 80.13 kg (count 803.37, other 21), explodes over 12.02 kg = count 141.51 (bucket 150), 10.03 counts per kg (bucket 10); was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 330.48 kg, events s8 d1, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
 }

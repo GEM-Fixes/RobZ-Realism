@@ -11,6 +11,20 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Historical on-board loads of vehicles: German sweep, Axis minor follow-up (2026-12-05, not run)
+
+Script build/vehloads/vehloads.js (job vehloads, rerun safe, read only without --apply). Owner 2026-12-05: "Use
+historical loads for the vehicles." Tables and sources: notes/robz-vehicle-loads.md, notes/robz-axis-minor-ammo.md.
+- Counting rule: on board = box + rounds loaded in the weapons. pz6e and pz6e_ace were 92 already.
+- German: Pz II F 390 -> 180, Luchs 390 -> 330, Sd.Kfz. 222 210 -> 180, Sd.Kfz. 231 500 -> 200, 250/9 490 ->
+  230, Hetzer 59 -> 41, Jagdpanther 66 -> 57, Nashorn 66 -> 40, Brummbaer 34 -> 38, Kugelblitz 1150 -> 1200,
+  StuG III E 45 -> 50, Puma 60 -> 55, 234/3 60 -> 50, 234/4 49 -> 36, Wespe 44 -> 40, Pz III L/60 92 -> 84,
+  Pz III E 132 -> 125, Pz 38(t) 101 -> 90, veteran Tiger 98 -> 92, King Tiger ace / vet 90 / 88 -> 86, King
+  Tiger Porsche 78 -> 80, and one-round fixes (Panther, Pz III L/42, StuG IV, Marder III H).
+- Axis minor: Turan III and Zrinyi I 83 -> 52 [E]; the earlier fixes one round (clip) lower; MG totals to the
+  sources (Csaba 3000, Panhard 3750 with 1500 AP, AB 41 1992, Toldi IIa 3200, Turan I 3000, Turan II 1800).
+- Special rounds kept, none added. Loadgate tags regenerated. dupcheck, pricecheck, scorecheck OK.
+
 ## Mod findings sorted: dead map entities, boarder and anim names, SS tripod card, wreck turret (2026-12-05, not run)
 
 Script build/sortfix/sortfix.js (job sortfix, rerun safe, --check writes nothing). Owner 2026-12-05: "fix issues

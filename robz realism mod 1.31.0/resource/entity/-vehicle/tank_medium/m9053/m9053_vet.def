@@ -75,9 +75,10 @@
 		{place "gunner" {openForCrush 0}}
 	}
 	; 2026-12-05 owner: "Check that axis minor have accurate amount of shells in total and of each type in their inventory by historical cases. Cannon classes have fixed amount use Germany as a reference" (axisminorammo header): as m9053
+	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles." (vehloads header): on board 8 (box + loaded in the weapons); as m9053
 	{extender "inventory"
 		{box
-			{item "bullet90_ita ap" 6}	; 2026-12-05 axisminorammo: was 20
+			{item "bullet90_ita ap" 5}	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles.": was 6; earlier: 2026-12-05 axisminorammo: was 20
 			{item "bullet90_ita fg" 2}	; 2026-12-05 axisminorammo: was 6
 
 		}
@@ -138,5 +139,5 @@
 
 	{tag "sgf_30 sgr_25"}	; SAFETYGEN: hidden wear pool rungs, front 30 mm, rear 25 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "ff_diesel"}	; 2026-12-04 owner: "Launch a couple of negatively biased fable agents to see if there are any errors in our systems from a high level." (review fixes B22): diesel engine, Semovente 90/53 on the M14/41 chassis, SPA 15T diesel [H] (Cappellano and Battistelli, Italian Medium Tanks 1939-45, Osprey); safety_fire.inc robz_fire_engine_pierce rolls diesel at 0.4 x petrol. Was: no tag (petrol)
-	{tag "robz_nxt_56 robz_nxr_18 robz_ckv robz_pm_m9053_vet robz_prk_100 robz_cktail robz_cks_6 robz_cki_s_bullet90_ita_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 5.38 kg (count 89.28, other 21), explodes over 2 kg = count 54.21 (bucket 56), 16.61 counts per kg (bucket 18); was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 106.08 kg, events s6 d1, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	{tag "robz_nxt_never robz_ckv robz_pm_m9053_vet robz_prk_27 robz_cks_2 robz_cki_s_bullet90_ita_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 1.79 kg, not over the 2 kg floor: never explodes; was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 28.56 kg, events s2 d1, box 2 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
 }

@@ -135,10 +135,11 @@
 ("seat_human" place(seat3) bone(seat03) door(emit5)  animation(armor2))
 ("seat_human" place(seat4) bone(seat04) door(emit6)  animation(armor1))
 
+; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles." (vehloads header): on board 84 (box + loaded in the weapons); as pz3
 {extender "inventory"
 	{box
-		{item "ammo bullet50 gerl apc" 43}
-		{item "ammo bullet50 gerl fg" 44}
+		{item "ammo bullet50 gerl apc" 39}	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles.": was 43
+		{item "ammo bullet50 gerl fg" 40}	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles.": was 44
 		{item "ammo bullet50 gerl apcr" 4}
 		{item "ammo mg_mauser belt" 1350}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D5 9. Pz.Div. 1941-42, 40 %: 900 AP below, was 2250
 		{item "ammo mg_mauser belt ap" 900}

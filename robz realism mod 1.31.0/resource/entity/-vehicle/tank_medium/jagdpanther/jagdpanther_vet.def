@@ -133,10 +133,11 @@
 	("seat_human" place(seat3) bone(seat03) door(emit3)  animation(armor))
 	("seat_human" place(seat4) bone(seat04) door(emit4)  animation(armor1))
 
+	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles." (vehloads header): on board 57 (box + loaded in the weapons); as jagdpanther
 	{extender "inventory"
 		{box
-			{item "bullet88 gerl apcbc" 29}
-			{item "bullet88 gerl fg" 27}
+			{item "bullet88 gerl apcbc" 24}	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles.": was 29
+			{item "bullet88 gerl fg" 22}	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles.": was 27
 			{item "bullet88 gerl apcr" 5}
 			{item "bullet88 gerl heat" 5}
 			{item "ammo mg_mauser belt" 400}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D5 9. Pz.Div. 1941-42, 40 %: 200 AP below, was 600
@@ -199,5 +200,5 @@
 		{speed2 80}
 	}
 	{tag "sgf_80 sgr_40"}	; SAFETYGEN: hidden wear pool rungs, front 80 mm, rear 40 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
-	{tag "robz_nxt_82 robz_nxr_12 robz_ckv robz_pm_jagdpanther_vet robz_prk_270 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet88_gerl_apcbc robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 33.66 kg (count 423.36, other 21), explodes over 5.05 kg = count 84.5 (bucket 82), 12.58 counts per kg (bucket 12); was the gate heavy_tank over 54; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 252.12 kg, events s8 d1 + small arms, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	{tag "robz_nxt_68 robz_nxr_12 robz_ckv robz_pm_jagdpanther_vet robz_prk_220 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet88_gerl_apcbc robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 28.77 kg (count 355.86, other 21), explodes over 4.31 kg = count 74.38 (bucket 68), 12.37 counts per kg (bucket 12); was the gate heavy_tank over 54; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 213.92 kg, events s8 d1 + small arms, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
 }

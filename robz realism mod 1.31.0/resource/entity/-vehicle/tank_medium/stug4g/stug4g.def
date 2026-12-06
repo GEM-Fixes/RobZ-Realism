@@ -140,13 +140,14 @@
 	}
 
 
+	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles." (vehloads header): on board 63 (box + loaded in the weapons); [H] StuG IV: 63 rounds, MG 600 (Wikipedia)
 	{extender "inventory"
 		{weapon "mgun"
 			{mask "weapon mgun"}
 		}
 		{box
 			{item "bullet75 ger apcbc" 29}
-			{item "bullet75 ger fg" 27}
+			{item "bullet75 ger fg" 26}	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles.": was 27
 			{item "bullet75 ger apcr" 2}
 			{item "bullet75 ger heatc" 5}
 			{item "mg42" filled {user "mgun"}}
@@ -220,5 +221,5 @@
 		{speed 0.002}
 	}
 	{tag "sgf_30 sgr_20"}	; SAFETYGEN: hidden wear pool rungs, front 30 mm, rear 20 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
-	{tag "robz_nxt_56 robz_nxr_10 robz_ckv robz_pm_stug4g robz_prk_150 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet75_ger_apcbc robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 19.92 kg (count 211.34, other 21), explodes over 2.99 kg = count 52.7 (bucket 56), 10.61 counts per kg (bucket 10); was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 148.68 kg, events s8 d1 + small arms, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	{tag "robz_nxt_56 robz_nxr_10 robz_ckv robz_pm_stug4g robz_prk_150 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet75_ger_apcbc robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 19.3 kg (count 206.02, other 21), explodes over 2.89 kg = count 51.9 (bucket 56), 10.68 counts per kg (bucket 10); was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 146.32 kg, events s8 d1 + small arms, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
 }

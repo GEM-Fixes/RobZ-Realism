@@ -69,13 +69,14 @@
 	("tracks")
 
 	{extender "enumerator"}
+	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles." (vehloads header): on board 230 (box + loaded in the weapons); [H] Sd.Kfz. 250/9: 230 rounds, report Jan 1943 (Panzer Tracts 15-1 via forum); data sheet Jan 1944 100
 	{extender "inventory"
 		{box
 			{item "ammo mg_mauser belt" 400}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D5 9. Pz.Div. 1941-42, 40 %: 300 AP below, was 700
 			{item "ammo mg_mauser belt ap" 300}
-			{item "ammo bullet20 ger zenite ap" 200}
+			{item "ammo bullet20 ger zenite ap" 65}	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles.": was 200
 			{item "ammo bullet20 ger zenite apcr" 80}
-			{item "ammo bullet20 ger zenite fg" 200}
+			{item "ammo bullet20 ger zenite fg" 75}	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles.": was 200
 		}
 	}
 	{Weaponry
@@ -127,5 +128,5 @@
 		{speed 0.003}
 	}
 	{tag "sgf_8 sgr_8"}	; SAFETYGEN: hidden wear pool rungs, front 8 mm, rear 8 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
-	{tag "robz_ckv robz_pm_np_sdkfz250_9 robz_prk_18 robz_cksa robz_ckc_4 robz_cki_c_bullet20_ger_zenite_fg"}	; LOADGATE 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general.": no load gate tag (no tag: B 0 kg, no class gate); cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 19.2 kg, events c4 + small arms, box 0 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	{tag "robz_ckv robz_pm_np_sdkfz250_9 robz_prk_9 robz_cksa robz_ckc_4 robz_cki_c_bullet20_ger_zenite_fg"}	; LOADGATE 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general.": no load gate tag (no tag: B 0 kg, no class gate); cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 8.8 kg, events c4 + small arms, box 0 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
 }
