@@ -16,14 +16,16 @@
 	{Volume "wheelright1"
 		{tags "body"}
 		;{thickness 6}
-		{thickness 5	; 2026-12-03 (owner: "get all the entities done"): own 6 mm was hidden by the living class area; the def now gives the figures the wreck reads there
-		}
+		;{thickness 5	; 2026-12-03 (owner: "get all the entities done"): own 6 mm was hidden by the living class area; the def now gives the figures the wreck reads there
+		;}
+		{thickness 2}	; 2026-12-05 owner "check other issues like this" (job wreckplates): wreck plate follows the live unit, same volume in btr/m2halftrack/m4halftrack.def [E], was {thickness 5 }
 	}
 	{Volume "wheelleft1"
 		{tags "body"}
 		;{thickness 6}
-		{thickness 5	; 2026-12-03 (owner: "get all the entities done"): own 6 mm was hidden by the living class area; the def now gives the figures the wreck reads there
-		}
+		;{thickness 5	; 2026-12-03 (owner: "get all the entities done"): own 6 mm was hidden by the living class area; the def now gives the figures the wreck reads there
+		;}
+		{thickness 2}	; 2026-12-05 owner "check other issues like this" (job wreckplates): wreck plate follows the live unit, same volume in btr/m2halftrack/m4halftrack.def [E], was {thickness 5 }
 	}
 	;("vol_body_plate" name(body2) mm(8))	; 2026-12-03 (owner: "get all the entities done"): macro line replaced by the block below, was mm(8) on every side
 	{volume "body2"

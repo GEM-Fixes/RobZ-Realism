@@ -1,0 +1,23 @@
+; 2026-12-05 owner "check other issues like this" (job wreckplates): copy of the base game def (Men of War Assault Squad 2 resource/entity paks, same path), it had no mod copy;
+; only the dated lines differ from the base game text
+{game_entity
+	{Extension "Flak41_xx.mdl"}
+	
+	{Volume "body1"
+		;{thickness 40}
+		{thickness 10}	; 2026-12-05 owner "check other issues like this" (job wreckplates): wreck plate follows the live unit, same volume in cannon/flak41/flak41.def [E], was {thickness 40}
+		{tags "body"}
+	}
+	{Volume "body2"
+		;{thickness 40}
+		{thickness 10}	; 2026-12-05 owner "check other issues like this" (job wreckplates): wreck plate follows the live unit, same volume in cannon/flak41/flak41.def [E], was {thickness 40}
+		{tags "body"}
+	}
+	{Volume "turret"
+		;{thickness 40}
+		{thickness 7}	; 2026-12-05 owner "check other issues like this" (job wreckplates): wreck plate follows the live unit, same volume in cannon/flak41/flak41.def [E], was {thickness 40}
+	}
+	{Volume "gun"
+		{thickness 40}
+	}
+}

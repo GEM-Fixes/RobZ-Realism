@@ -1,0 +1,26 @@
+; 2026-12-05 owner "check other issues like this" (job wreckplates): copy of the base game def (Men of War Assault Squad 2 resource/entity paks, same path), it had no mod copy;
+; only the dated lines differ from the base game text
+{game_entity
+	(include "/properties/construction.inc")
+	{Extension "water_tankage_x.mdl"}
+	{props "steel" "construction" "fountain_small"}
+	{Volume "piece6"
+	}
+	{Volume "piece5"
+	}
+	{Volume "piece4"
+	}
+	{Volume "piece3"
+	}
+	{Volume "piece2"
+	}
+	{Volume "piece1"
+	}
+	{Volume "body2"
+		{thickness 6}	; 2026-12-05 owner "check other issues like this" (job wreckplates): broken steel water tank pipe, same as the intact water_tankage (6); ray cast read 61 mm [E], was no thickness (0)
+	}
+	{Volume "body1"
+		{thickness 6}	; 2026-12-05 owner "check other issues like this" (job wreckplates): broken steel water tank, same as the intact water_tankage (6); ray cast read 239 mm, up to 543 mm [E], was no thickness (0)
+	}
+	{armor {setting "body" {ray_cast_thickness 0}}}	; 2026-12-05 owner "check other issues like this" (job wreckplates): ray cast off for area body, so the own volume figures are read [E], was ray cast on (construction armor_medium, path length x steel equivalent)
+}

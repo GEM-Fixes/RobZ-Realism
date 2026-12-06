@@ -48,8 +48,9 @@
 	{Volume "fuel"
 	}
 	{Volume "gun_rot"
-		{thickness 10	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living np_t19 figures (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
-		}
+		;{thickness 10	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living np_t19 figures (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)
+		;}
+		{thickness 7}	; 2026-12-05 owner "check other issues like this" (job wreckplates): wreck plate follows the live unit, same volume in btr/m3/np_t19.def [E], was {thickness 10 }
 	}
 	{Volume "gun"
 		{thickness 10	; 2026-12-03 (owner: "get all the entities done"): wreck takes the living np_t19 figures (same volume); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom)

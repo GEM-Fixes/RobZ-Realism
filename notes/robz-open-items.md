@@ -8698,6 +8698,27 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   wrecks in place, no fire or explosion at start, no crew or repair, units path around them, shells
                   stop on them; game.log has no Unknown entity / SetSkeleton failed for a _xx name.
                   Records: E:/arsenal-tmp/wave23/mpwrecks.records.md.
+            N-305 RESULT 21:18 2026-12-05 wreck and soft-object plates (job wreckplates). Owner: "Some wreck or look
+                  like wreck entities like the truck on medvedovka would bounce shots. Is that fixed now?" then
+                  "check other issues like this". DONE [T]: build/wreckplates/ (audit.js, classify.js, mapscan.js
+                  read only; wreckplates.js writes, rerun safe). dtruck1: the 12-03 fix takes effect (ray cast off
+                  merges into the construction area body, own 3 mm read; dupcheck unique, volume names match).
+                  Fixed: 49 soft vehicle wrecks to the live plate, 16 scenery objects ray cast off with board or
+                  sheet figures (boats, carts, benches, sentry box, tents, spade, gate, metal box, 2 broken states).
+                  65 files, 20 of them base copies. dupcheck OK. BALANCE 0zzzzzzz1.
+            N-306 OPEN 21:18 2026-12-05 wreckplates owner list, not changed [T]: crates, cargo_wood, stuff, beams,
+                  barricades read 16-35 mm by ray cast (wood); barrels and water barrels own 10-20 mm steel; sandbag
+                  debris _x 200 mm; elevator, tube and dok debris _x 30-50 mm above the intact object; sfh18_xx
+                  part1-5 and gun_rot1 15 mm; k18_xx gun 50 mm (live gun 3 looks low). My pick: crates and beams
+                  to the hollow-box rule 2, barrels keep (liquid fill), debris _x to the intact figure.
+            N-307 OPEN 21:18 2026-12-05 editor-saved destroyed cars, trucks and guns on MP maps (38 blocks on 5 maps:
+                  3v3_burnt, 4v4_burnt 15 each, 3v3_tobruk_outskirts 3, 4v4_satsinsgerad 4, 2v2_the_hill_138 1).
+                  Live actors with the live plates and scripts (can burn or explode again). My pick: make them
+                  _xx wrecks with the mpwrecks method. Not converted (brief).
+            N-308 TEST 21:18 2026-12-05 wreckplates game checks: Medvedovka dtruck1 wreck with rifles and a tank gun
+                  (no bounce); Blitz, ZiS-5 wreck, a boat, a cart, tent-01 with rifles (pass) and HE (burst);
+                  game.log has no "Incorrect thickness" or keyword line for the changed defs.
+                  Records: E:/arsenal-tmp/wave23/wreckplates.records.md.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

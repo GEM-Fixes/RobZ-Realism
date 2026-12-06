@@ -4,15 +4,18 @@
 	{Extension "/entity/-vehicle/cannon/x/flak41_xx/Flak41_xx.mdl"}
 	
 	{Volume "body1"
-		{thickness 40}
+		;{thickness 40}
+		{thickness 10}	; 2026-12-05 owner "check other issues like this" (job wreckplates): wreck plate follows the live unit, same volume in single_only/flak41_single/flak41_single.def [E], was {thickness 40}
 		{tags "body"}
 	}
 	{Volume "body2"
-		{thickness 40}
+		;{thickness 40}
+		{thickness 10}	; 2026-12-05 owner "check other issues like this" (job wreckplates): wreck plate follows the live unit, same volume in single_only/flak41_single/flak41_single.def [E], was {thickness 40}
 		{tags "body"}
 	}
 	{Volume "turret"
-		{thickness 40}
+		;{thickness 40}
+		{thickness 7}	; 2026-12-05 owner "check other issues like this" (job wreckplates): wreck plate follows the live unit, same volume in single_only/flak41_single/flak41_single.def [E], was {thickness 40}
 	}
 	{Volume "gun"
 		{thickness 40}

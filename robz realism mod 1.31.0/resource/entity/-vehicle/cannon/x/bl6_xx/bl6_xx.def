@@ -37,12 +37,14 @@
 	}
 	{volume "wheelleft"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 14/14/14/14/14/14 before
 		{tags "wheel"}	; living tags of the copied volume, was none
-		{thickness 14	; 2026-12-03 (owner: "Copy them"): wreck volume = the living bl6 volume (same shape), takes what the living reads now; was 14/14/14/14/14/14 (front/top/left/right/rear/bottom)
-		}
+		;{thickness 14	; 2026-12-03 (owner: "Copy them"): wreck volume = the living bl6 volume (same shape), takes what the living reads now; was 14/14/14/14/14/14 (front/top/left/right/rear/bottom)
+		;}
+		{thickness 0.5}	; 2026-12-05 owner "check other issues like this" (job wreckplates): wreck plate follows the live unit, same volume in cannon/bl6/bl6.def [E], was {thickness 14 }
 	}
 	{volume "wheelright"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 14/14/14/14/14/14 before
 		{tags "wheel"}	; living tags of the copied volume, was none
-		{thickness 14	; 2026-12-03 (owner: "Copy them"): wreck volume = the living bl6 volume (same shape), takes what the living reads now; was 14/14/14/14/14/14 (front/top/left/right/rear/bottom)
-		}
+		;{thickness 14	; 2026-12-03 (owner: "Copy them"): wreck volume = the living bl6 volume (same shape), takes what the living reads now; was 14/14/14/14/14/14 (front/top/left/right/rear/bottom)
+		;}
+		{thickness 0.5}	; 2026-12-05 owner "check other issues like this" (job wreckplates): wreck plate follows the live unit, same volume in cannon/bl6/bl6.def [E], was {thickness 14 }
 	}
 }

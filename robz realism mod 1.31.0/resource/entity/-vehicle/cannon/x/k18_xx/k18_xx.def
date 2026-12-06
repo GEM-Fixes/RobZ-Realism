@@ -1,0 +1,28 @@
+; 2026-12-05 owner "check other issues like this" (job wreckplates): copy of the base game def (Men of War Assault Squad 2 resource/entity paks, same path), it had no mod copy;
+; only the dated lines differ from the base game text
+{game_entity
+	{Extension "k18_xx.mdl"}
+	{Volume "body"
+		{Thickness 50}
+		{able {obstacle 0}}
+	}
+	{Volume "turret"
+		;{Thickness 50}
+		{thickness 7}	; 2026-12-05 owner "check other issues like this" (job wreckplates): wreck plate follows the live unit, same volume in cannon/k18/k18.def [E], was {Thickness 50}
+	}
+	{Volume "turret1"
+		{Thickness 50}
+	}
+	{Volume "part2"
+	}
+	{Volume "part1"
+	}
+	{Volume "gun_rot"
+		{Thickness 50}
+		{able {obstacle 0}}
+	}
+	{Volume "gun"
+		{Thickness 50}
+		{able {obstacle 0}}
+	}
+}

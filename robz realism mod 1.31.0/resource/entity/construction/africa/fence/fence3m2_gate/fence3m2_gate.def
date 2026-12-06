@@ -1,0 +1,17 @@
+; 2026-12-05 owner "check other issues like this" (job wreckplates): copy of the base game def (Men of War Assault Squad 2 resource/entity paks, same path), it had no mod copy;
+; only the dated lines differ from the base game text
+{game_entity
+	(include "/properties/construction.inc")
+	{props  "cornered" "steel"  "construction" "parts" "wall" "no_destroyed_stamp"}
+	("armor_medium" args 1) 
+	{Extension "fence3m2_gate.mdl"}
+	{Volume "body01"
+		{Tags  "body"}
+		;{Thickness 10}
+		{thickness 3}	; 2026-12-05 owner "check other issues like this" (job wreckplates): steel gate sheet, same as fence3m1_gate (3); ray cast read 18.6 mm, up to 296 mm along the leaf [E], was {Thickness 10}
+		{able {visible 1}{obstacle 0}}
+	}
+	{armor {setting "body" {ray_cast_thickness 0}}}	; 2026-12-05 owner "check other issues like this" (job wreckplates): ray cast off for area body, so the own volume figures are read [E], was ray cast on (construction armor_medium, path length x steel equivalent)
+}
+
+

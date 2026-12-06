@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzz1. Wreck and soft-object plates: wrecks, boats, carts, tents no longer stop every shot (2026-12-05)
 0zzzzzzy. Multiplayer maps: every placed tank and plane is a wreck (2026-12-05)
 0zzzzzzx. Earth-bank hedgerows bush_nor_06_bank, bush_nor_07_bank exist with the 12-03 armour (2026-12-05)
 0zzzzzzw. Type 94 90 mm mortar (RobZ def) loads instead of the base 81 mm stand-in (2026-12-05)
@@ -168,6 +169,37 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzz1. Wreck and soft-object plates: wrecks, boats, carts, tents no longer stop every shot
+
+Job wreckplates. Script build/wreckplates/wreckplates.js. Records: E:\arsenal-tmp\wave23\wreckplates.records.md.
+Undo: git. Every figure [T]; sources per line in the def comments ([E] estimates, live unit figures).
+
+| object                            | value         | was                              | now                       |
+| --------------------------------- | ------------- | -------------------------------- | ------------------------- |
+| dtruck1 (Medvedovka truck)        | body plates   | fixed 12-03: ray cast off, 3 mm  | unchanged, fix works [V]  |
+| Blitz 3.6 wrecks (5 defs)         | body          | 5                                | 2 (live)                  |
+| ZiS-5 wrecks (3 defs)             | body / engine | 7 / 6                            | 2 / 1.5 (live)            |
+| Willys MB wrecks (2) / GAZ-67     | body          | 5                                | 1.5 / 4 (live)            |
+| Flak 41 wrecks (2)                | body / turret | 40                               | 10 / 7 (live)             |
+| K18 wreck                         | turret        | 50                               | 7 (live)                  |
+| sFH 18 wrecks (2)                 | body/turret/  | 15                               | 10 / 7 / 4 (live)         |
+|                                   | wheels        |                                  |                           |
+| half-track, armoured car wrecks   | wheels        | 5-8                              | 2 or 0.5 (live)           |
+| (24 defs) and gun wrecks (3)      |               | 10-14                            | 6 or 0.5 (live)           |
+| wooden boats (4)                  | hull          | ray cast 17-28 mm                | 2 [E], ray off            |
+| carts telega, telega_gals01       | cart box      | ray cast 23 mm                   | 2 [E], ray off            |
+| box_sentry, new_bench, wood_bench | boards        | ray cast 9-21 mm                 | 2 [E], ray off            |
+| tent-01, camp_afric cloth         | cloth         | ray cast 12-22 mm as wood        | 0.01 [E], ray off         |
+| spade / fence3m2_gate             | sheet         | ray cast 15 / 19 mm              | 1 / 3 [E], ray off        |
+| box_metall1                       | sheet         | ray cast 22-24 mm                | 2 [E], ray off            |
+| water_tankage_x / coil_box1_x     | broken tank   | ray cast 239-543 mm / 50         | 6 (intact figure)         |
+
+Play: rifle and MG fire goes through soft wrecks, boats, carts and tents as through the live truck; HE still
+bursts on them (2 mm stops HE). Tank wrecks keep the live plates. Plane wrecks read 0 mm (shots pass).
+Game checks [T]: on Medvedovka shoot the dtruck1 wreck with rifles and a tank gun (no bounce, shots pass); shoot
+a Blitz and a ZiS-5 wreck, a boat, a cart and tent-01 with rifles (pass) and HE (burst on the surface); game.log
+has no "Incorrect thickness" or unexpected keyword line for the changed defs.
 
 ## 0zzzzzzy. Multiplayer maps: every placed tank and plane is a wreck
 

@@ -1,0 +1,16 @@
+; 2026-12-05 owner "check other issues like this" (job wreckplates): copy of the base game def (Men of War Assault Squad 2 resource/entity paks, same path), it had no mod copy;
+; only the dated lines differ from the base game text
+{game_entity
+	{Extension "coil_box1_x.mdl"}
+	{Volume "body4"
+		{Tags  "body"}
+		;{Thickness 50}
+		{thickness 6}	; 2026-12-05 owner "check other issues like this" (job wreckplates): broken coal wagon box, same as the intact coil_box1 (6); was 50 mm [E], was {Thickness 50}
+		{able {visible 1}}
+	}
+	{Volume "coal"
+		;{Thickness 50}
+		{thickness 6}	; 2026-12-05 owner "check other issues like this" (job wreckplates): coal load of the broken wagon, same as the intact coil_box1 (6); was 50 mm [E], was {Thickness 50}
+		{able {visible 1}}
+	}
+}

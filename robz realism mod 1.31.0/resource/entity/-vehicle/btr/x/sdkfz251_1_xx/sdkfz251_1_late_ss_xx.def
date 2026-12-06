@@ -64,12 +64,14 @@
 		}
 	}
 	{volume "wheelleft1"
-		{thickness 5	; 2026-12-03 (owner 115.1: "borrowing from another model"): living sdkfz251_1_late_ss reads this; donor wreck def had 0/0/0/0/0/0
-		}
+		;{thickness 5	; 2026-12-03 (owner 115.1: "borrowing from another model"): living sdkfz251_1_late_ss reads this; donor wreck def had 0/0/0/0/0/0
+		;}
+		{thickness 0.5}	; 2026-12-05 owner "check other issues like this" (job wreckplates): wreck plate follows the live unit, same volume in btr/sdkfz251_1/sdkfz251_1_late_ss.def [E], was {thickness 5 }
 	}
 	{volume "wheelright1"
-		{thickness 5	; 2026-12-03 (owner 115.1: "borrowing from another model"): living sdkfz251_1_late_ss reads this; donor wreck def had 0/0/0/0/0/0
-		}
+		;{thickness 5	; 2026-12-03 (owner 115.1: "borrowing from another model"): living sdkfz251_1_late_ss reads this; donor wreck def had 0/0/0/0/0/0
+		;}
+		{thickness 0.5}	; 2026-12-05 owner "check other issues like this" (job wreckplates): wreck plate follows the live unit, same volume in btr/sdkfz251_1/sdkfz251_1_late_ss.def [E], was {thickness 5 }
 	}
 	{volume "body"
 		{thickness 4	; 2026-12-03 (owner 115.1: "borrowing from another model"): living sdkfz251_1_late_ss reads this; donor wreck def had 4/4/4/4/4/4

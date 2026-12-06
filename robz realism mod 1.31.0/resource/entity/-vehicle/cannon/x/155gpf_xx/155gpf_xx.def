@@ -6,12 +6,14 @@
 	{Extension "155gpf_xx.mdl"}
 	{volume "wheelleft"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 10/10/10/10/10/10 before
 		{tags "wheel"}	; living tags of the copied volume, was none
-		{thickness 10	; 2026-12-03 (owner: "Copy them"): wreck volume = the living 155gpf volume (same shape), takes what the living reads now; was 10/10/10/10/10/10 (front/top/left/right/rear/bottom)
-		}
+		;{thickness 10	; 2026-12-03 (owner: "Copy them"): wreck volume = the living 155gpf volume (same shape), takes what the living reads now; was 10/10/10/10/10/10 (front/top/left/right/rear/bottom)
+		;}
+		{thickness 6}	; 2026-12-05 owner "check other issues like this" (job wreckplates): wreck plate follows the live unit, same volume in cannon/155gpf/155gpf.def [E], was {thickness 10 }
 	}
 	{volume "wheelright"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 10/10/10/10/10/10 before
 		{tags "wheel"}	; living tags of the copied volume, was none
-		{thickness 10	; 2026-12-03 (owner: "Copy them"): wreck volume = the living 155gpf volume (same shape), takes what the living reads now; was 10/10/10/10/10/10 (front/top/left/right/rear/bottom)
-		}
+		;{thickness 10	; 2026-12-03 (owner: "Copy them"): wreck volume = the living 155gpf volume (same shape), takes what the living reads now; was 10/10/10/10/10/10 (front/top/left/right/rear/bottom)
+		;}
+		{thickness 6}	; 2026-12-05 owner "check other issues like this" (job wreckplates): wreck plate follows the live unit, same volume in cannon/155gpf/155gpf.def [E], was {thickness 10 }
 	}
 }

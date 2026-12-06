@@ -11,6 +11,25 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Wreck and soft-object plates: no more bounces off wrecks, boats, carts, tents (2026-12-05, not run)
+
+Script build/wreckplates/wreckplates.js (job wreckplates, rerun safe, dry run without --write). No pack, nothing run.
+- Owner 2026-12-05: "Some wreck or look like wreck entities like the truck on medvedovka would bounce shots. Is that
+  fixed now?" then "check other issues like this".
+- dtruck1 (the Medvedovka truck): the 12-03 fix works by the code. Its ray cast is off for area "body" and both
+  volumes read 3 mm; before, the ray cast read a 2.4 m solid box as about 720 mm of steel, so everything bounced.
+- 49 soft vehicle wrecks (_xx of trucks, cars, half-tracks, armoured cars, guns) had plates thicker than the live
+  unit: each such volume now has the live figure (Blitz and ZiS-5 bodies 5-7 to 2, Willys 5 to 1.5, Flak 41 40 to
+  10 and 7, K18 turret 50 to 7, sFH 18 15 to 10, 7, 4, half-track and armoured car wheels 5-8 to 2 or 0.5 ...).
+- 16 soft scenery objects read as solid blocks by the construction ray cast: ray cast off for area body and a real
+  board or sheet figure: boats new_boat 1-3 and boat1, carts telega and telega_gals01, box_sentry, benches
+  new_bench and wood_bench (2), tent-01 and camp_afric cloth (0.01), spade (1), fence3m2_gate (3), box_metall1 (2),
+  broken water_tankage_x (6, was read 239-543 mm) and coil_box1_x (50 to 6, like the intact one).
+- 20 of those defs had no mod copy: copied as text from the base game to the same path (no models or textures).
+- Not changed, listed for the owner: crates, barricades, barrels, beams, stair and shelf tubes, sandbag debris and
+  other broken states; plane wrecks (0 mm, shots pass); 38 editor-saved destroyed cars, trucks and guns on 5 MP maps.
+- dupcheck OK; brace balance and line endings kept (checked by the script on every file).
+
 ## Multiplayer maps: every placed tank and plane is a wreck (2026-12-05, not run)
 
 Script build/mpwrecks/mpwrecks.js (job mpwrecks, rerun safe, report only without --write). No pack, nothing run.

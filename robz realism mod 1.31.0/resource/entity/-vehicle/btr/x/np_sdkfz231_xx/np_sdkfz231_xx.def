@@ -59,7 +59,8 @@
 	}
 	{volume "wheelleft1"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 5/5/5/5/5/5 before
 		{tags "wheel"}	; living tags of the copied volume, was none
-		{thickness 5	; 2026-12-03 (owner: "Copy them"): wreck volume = the living np_sdkfz231 volume (same shape), takes what the living reads now; was 5/5/5/5/5/5 (front/top/left/right/rear/bottom)
-		}
+		;{thickness 5	; 2026-12-03 (owner: "Copy them"): wreck volume = the living np_sdkfz231 volume (same shape), takes what the living reads now; was 5/5/5/5/5/5 (front/top/left/right/rear/bottom)
+		;}
+		{thickness 0.5}	; 2026-12-05 owner "check other issues like this" (job wreckplates): wreck plate follows the live unit, same volume in btr/np_sdkfz231/np_sdkfz231.def [E], was {thickness 5 }
 	}
 }

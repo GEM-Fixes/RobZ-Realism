@@ -1,0 +1,15 @@
+; 2026-12-05 owner "check other issues like this" (job wreckplates): copy of the base game def (Men of War Assault Squad 2 resource/entity paks, same path), it had no mod copy;
+; only the dated lines differ from the base game text
+{game_entity
+	(include "/properties/construction.inc")
+  
+	{Extension "boat1.mdl"}
+	{props "wood" "shed" "delete_after_blast"}
+	{Volume "body"
+		;{Thickness 5}
+		{thickness 2}	; 2026-12-05 owner "check other issues like this" (job wreckplates): hollow wooden hull, 12-03 rule hollow wooden box 2; ray cast read 16.6 mm [E], was {Thickness 5}
+		{Tags "body" "fire"}
+	}
+	{lodclass "decor_medium"}
+	{armor {setting "body" {ray_cast_thickness 0}}}	; 2026-12-05 owner "check other issues like this" (job wreckplates): ray cast off for area body, so the own volume figures are read [E], was ray cast on (construction armor_medium, path length x steel equivalent)
+}

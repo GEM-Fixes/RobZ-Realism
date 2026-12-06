@@ -1,0 +1,28 @@
+; 2026-12-05 owner "check other issues like this" (job wreckplates): copy of the base game def (Men of War Assault Squad 2 resource/entity paks, same path), it had no mod copy;
+; only the dated lines differ from the base game text
+{game_entity
+	(include "/properties/construction.inc")
+	("armor_medium" args 0.5)
+	{Extension "box_sentry.mdl"}
+	{props "wood" "small" "construction" "parts" "burning" "break_on_burn" "no_destroyed_stamp"}
+	{Volume "body"
+		{Tags  "body" "fire"}
+		;{Thickness 30}
+		{thickness 2}	; 2026-12-05 owner "check other issues like this" (job wreckplates): hollow sentry box of boards, 12-03 rule hollow wooden box 2; ray cast read 21.4 mm [E], was {Thickness 30}
+		{able {obstacle 0} {holed}}
+	}
+	{Volume "body1"
+		{Tags  "body" "fire"}
+		;{Thickness 30}
+		{thickness 2}	; 2026-12-05 owner "check other issues like this" (job wreckplates): sentry box roof boards; ray cast read 3.7 mm [E], was {Thickness 30}
+		{able {obstacle 0} {holed}}
+	}
+	{Volume "hole"
+		{able clear {hole}}
+	}
+	{lodclass "decor_medium"}
+	{Extender "land_patch"
+		{UpdateEntities 0}
+	}
+	{armor {setting "body" {ray_cast_thickness 0}}}	; 2026-12-05 owner "check other issues like this" (job wreckplates): ray cast off for area body, so the own volume figures are read [E], was ray cast on (construction armor_medium, path length x steel equivalent)
+}

@@ -1,0 +1,11 @@
+; 2026-12-05 owner "check other issues like this" (job wreckplates): copy of the base game def (Men of War Assault Squad 2 resource/entity paks, same path), it had no mod copy;
+; only the dated lines differ from the base game text
+{game_entity
+	{Extension "willysmb_xx.mdl"}
+	{Volume "Body"
+		{tags "body"}
+		{component "body"}
+		;{thickness 5}   
+		{thickness 1.5}	; 2026-12-05 owner "check other issues like this" (job wreckplates): wreck plate follows the live unit, same volume in car/willysmb/willysmb_eng.def [E], was {thickness 5}
+	}
+}

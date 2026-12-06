@@ -17,10 +17,12 @@
 		{Thickness 15}
 	}
 	{Volume "body"
-		{Thickness 15}
+		;{Thickness 15}
+		{thickness 10}	; 2026-12-05 owner "check other issues like this" (job wreckplates): wreck plate follows the live unit, same volume in cannon/sfh18/sfh18_ger2.def [E], was {Thickness 15}
 	}
 	{Volume "turret"
-		{Thickness 15}
+		;{Thickness 15}
+		{thickness 7}	; 2026-12-05 owner "check other issues like this" (job wreckplates): wreck plate follows the live unit, same volume in cannon/sfh18/sfh18_ger2.def [E], was {Thickness 15}
 		{able {obstacle 0}}
 	}
 	{Volume "part3"
@@ -38,10 +40,12 @@
 		{able {obstacle 0}}
 	}
 	{Volume "wheelright"
-		{Thickness 15}
+		;{Thickness 15}
+		{thickness 4}	; 2026-12-05 owner "check other issues like this" (job wreckplates): wreck plate follows the live unit, same volume in cannon/sfh18/sfh18_ger2.def [E], was {Thickness 15}
 	}
 	{Volume "wheelleft"
-		{Thickness 15}
+		;{Thickness 15}
+		{thickness 4}	; 2026-12-05 owner "check other issues like this" (job wreckplates): wreck plate follows the live unit, same volume in cannon/sfh18/sfh18_ger2.def [E], was {Thickness 15}
 	}
 	{volume "gun_rot"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 30/30/30/30/30/30 before
 		{tags "gun"}	; living tags of the copied volume, was none

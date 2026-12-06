@@ -1,0 +1,28 @@
+; 2026-12-05 owner "check other issues like this" (job wreckplates): copy of the base game def (Men of War Assault Squad 2 resource/entity paks, same path), it had no mod copy;
+; only the dated lines differ from the base game text
+{game_entity
+	(include "/properties/construction.inc")
+	{props "small" "parts"  "burning" "steel" "construction" "no_destroyed_stamp" "disable_area"}
+	("armor_disable_damage_acc")
+	{simulation {able 1}}
+	{obstacleID "stuff"}
+	{collider "particle.big"}
+	{Extension "spade.mdl"}
+	{Volume "body1"
+		{Tags  "body"}
+		{Thickness 1}
+		{able {visible 1}}
+	}
+	{Volume "body2"
+		{Tags  "body"}
+		{Thickness 1}
+		{able {visible 1}}
+	}
+	{Volume "body"
+		{Tags  "body"}
+		{Thickness 1}
+		{able {visible 1}}
+	}
+	{lodclass "decor_small"}
+	{armor {setting "body" {ray_cast_thickness 0}}}	; 2026-12-05 owner "check other issues like this" (job wreckplates): ray cast off for area body, so the own volume figures are read [E], was ray cast on (construction armor_medium, path length x steel equivalent)
+}
