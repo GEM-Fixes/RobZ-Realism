@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzz. Snow path removed from pather.set: undef ground blocks again, as in base (2026-12-05)
 0zzzzzy. Ostfront (ger2): engineering truck shovels; truck and mine disposal at 1.5 x other sides (2026-12-05)
 0zzzzzw. Check and Fix: Wanze six-tube Panzerschreck launcher; health level 275 % (2026-12-05)
 0zzzzzv. Single-player missions: remaining issues; bombs on real figures; Il-2 VYa-23 (2026-12-05)
@@ -163,6 +164,28 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzz. Snow path removed from pather.set: undef ground blocks again, as in base
+
+Owner 2026-12-05: "Remove the snow path". RobZ had uncommented 13 "snow" lines in resource/set/pather.set. The
+engine knows no ground type snow (built-in types: undef, ground, no_pass, shallow_water, water, deep_water,
+swamp, road, no_pass_human), so each line resolved to type 0 undef and overwrote its cost [V] (engine
+ePP_Types.cpp:404-421, eTerritoryTypes.cpp:263; limits MOV-10, MOV-12). Cost = 1 / K - 1. The lines are now
+commented out as in the base game file; undef falls back to the engine default -1 (blocked) [V].
+Script build/snowpath/snowpath.js. Records: E:\arsenal-tmp\wave23\snowpath.records.md. Undo: git.
+
+| profiles                                              | snow line | undef cost was      | undef cost now  |
+| ----------------------------------------------------- | --------- | ------------------- | --------------- |
+| human, animal                                         | 0.8       | 0.25 (passable)     | -1 (blocked)    |
+| tank, tank.light, amphibia, armored, vehicle.large,   | 0.6       | 0.67 (passable)     | -1 (blocked)    |
+| vehicle.small, moto, cannon.large, cannon.small,      |           |                     |                 |
+| cannon.carried, cannon.micro                          |           |                     |                 |
+| human_flying, airborne, airdrop, railway, water ones  | none      | unchanged           | unchanged       |
+
+airborne, airdrop and railway set "undef" 1 themselves and keep it. Snow surfaces on winter maps carry one of the
+built-in movement types [I] and were never priced by these lines, so snow driving is as before. Only cells of
+type undef (unpainted cells) change: they block again, as in the base game. Game check [T]: pathing on a winter
+map (infantry, tank, truck, towed gun); no unit stuck where it drove before, map edges included.
 
 ## 0zzzzzy. Ostfront (ger2): engineering truck shovels; truck and mine disposal experts at 1.5 x other sides
 

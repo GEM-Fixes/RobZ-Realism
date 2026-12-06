@@ -8598,12 +8598,16 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   records. Game checks [T]: shell into grass, snow, mud gives a small crater; smoke grenade and WP
                   smoke still block sight, shots pass; mortar on ice and rock; head hit blood; Flak 36 crate
                   ammo; game.log free of the fixed lines. Records: E:/arsenal-tmp/wave23/logclean.records.md.
-            N-255 OPEN 19:24 2026-12-05 pather.set snow lines (job logclean). RobZ uncommented 13 "snow" lines;
-                  the engine knows no ground type snow, so each line writes the undef ground cost instead (log:
-                  unknown terrain_pp type, 559 lines). OWNER choice: comment them out as base does, or leave;
-                  pick: comment out, then test pathing on a winter map. Also left: tank.inc airborne_spawner
-                  blocks name sound vehicle/engine/1 and vehicle/tracks/1 (no such folders, 24 lines, file of
-                  another job); pick: point them at the base engine and track folders in a tank.inc job.
+            N-255 RESULT 19:37 2026-12-05 pather.set snow lines + airborne spawner sounds (job snowpath), owner:
+                  "Remove the snow path", "Clear up log errors". DONE [T]: build/snowpath/snowpath.js (rerun safe,
+                  --check). (1) pather.set: 13 "snow" lines commented out as in base (no ground type snow; each line
+                  set the undef cost: human, animal 0.8 = cost 0.25, the 11 vehicle and gun profiles 0.6 = cost
+                  0.67); undef is back to the engine default -1 = blocked, as base. (2) tank.inc airborne_spawner,
+                  _m1_57mm, _m8_howitzer: tracks/1, engine/1 -> tracks/trackclank, engine/tank, tank_end, tank_up
+                  (plain tank defaults). Game checks [T]: pathing on a winter map (infantry, tank, truck, towed
+                  gun; no unit stuck where it drove before, map edges); paradrop crate: paradrop loop still plays,
+                  no tank engine heard over it; game.log free of "unknown terrain_pp type - snow" and
+                  "vehicle/engine/1". Records: E:/arsenal-tmp/wave23/snowpath.records.md.
             N-256 OPEN 19:24 2026-12-05 duplicate entity defs (job logclean). 32 names with two defs of other
                   content (only one loads): 28 RobZ vs RobZ (np_sdkfz251_1 group, t34 x / xx, bur and bush_nor,
                   haversacks, breda_30, beretta_m_1934, vickers_mgun, ammo_mortar120_fg, helmet_usa_marine,

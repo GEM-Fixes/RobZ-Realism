@@ -4688,11 +4688,12 @@
 ;================	special
 {"airborne_spawner"
 	{on "add_movement_sound" overload
-		{link_sound "move"				"vehicle/tracks/1"}
-		{link_sound "engine"			"vehicle/engine/1"		}
-		{link_sound "engine_end"		"vehicle/engine/1"	}
-		{link_sound "exhaust"			"vehicle/engine/1"	}
-		{link_sound "idle"			"vehicle/engine/1"	}
+		; 2026-12-05 owner: "Clear up log errors". Was "vehicle/tracks/1" and "vehicle/engine/1" (no such sound, 24 log lines); now the plain tank defaults of tank/general_scripts_defines.inc.
+		{link_sound "move"				"vehicle/tracks/trackclank"}
+		{link_sound "engine"			"vehicle/engine/tank"		}
+		{link_sound "engine_end"		"vehicle/engine/tank_end"	}
+		{link_sound "exhaust"			"vehicle/engine/tank_up"	}
+		{link_sound "idle"			"vehicle/engine/tank"	}
 		; 2026-12-04 owner: "Okay do the paradrop sound fixes. Make sure it continues to loop. It should have the highest priority." Was "vehicle/paraflight" (effects group).
 		{link_sound "flying_sound"		"environment/paradrop"}
 	}
@@ -4788,11 +4789,12 @@
 }
 {"airborne_spawner_m1_57mm"
 	{on "add_movement_sound" overload
-		{link_sound "move"				"vehicle/tracks/1"}
-		{link_sound "engine"			"vehicle/engine/1"		}
-		{link_sound "engine_end"		"vehicle/engine/1"	}
-		{link_sound "exhaust"			"vehicle/engine/1"	}
-		{link_sound "idle"			"vehicle/engine/1"	}
+		; 2026-12-05 owner: "Clear up log errors". Was "vehicle/tracks/1" and "vehicle/engine/1" (no such sound, 24 log lines); now the plain tank defaults of tank/general_scripts_defines.inc.
+		{link_sound "move"				"vehicle/tracks/trackclank"}
+		{link_sound "engine"			"vehicle/engine/tank"		}
+		{link_sound "engine_end"		"vehicle/engine/tank_end"	}
+		{link_sound "exhaust"			"vehicle/engine/tank_up"	}
+		{link_sound "idle"			"vehicle/engine/tank"	}
 		; 2026-12-04 owner: "Okay do the paradrop sound fixes. Make sure it continues to loop. It should have the highest priority." Was "vehicle/paraflight" (effects group).
 		{link_sound "flying_sound"		"environment/paradrop"}
 	}
@@ -4848,11 +4850,12 @@
 }
 {"airborne_spawner_m8_howitzer"
 	{on "add_movement_sound" overload
-		{link_sound "move"				"vehicle/tracks/1"}
-		{link_sound "engine"			"vehicle/engine/1"		}
-		{link_sound "engine_end"		"vehicle/engine/1"	}
-		{link_sound "exhaust"			"vehicle/engine/1"	}
-		{link_sound "idle"			"vehicle/engine/1"	}
+		; 2026-12-05 owner: "Clear up log errors". Was "vehicle/tracks/1" and "vehicle/engine/1" (no such sound, 24 log lines); now the plain tank defaults of tank/general_scripts_defines.inc.
+		{link_sound "move"				"vehicle/tracks/trackclank"}
+		{link_sound "engine"			"vehicle/engine/tank"		}
+		{link_sound "engine_end"		"vehicle/engine/tank_end"	}
+		{link_sound "exhaust"			"vehicle/engine/tank_up"	}
+		{link_sound "idle"			"vehicle/engine/tank"	}
 		; 2026-12-04 owner: "Okay do the paradrop sound fixes. Make sure it continues to loop. It should have the highest priority." Was "vehicle/paraflight" (effects group).
 		{link_sound "flying_sound"		"environment/paradrop"}
 	}

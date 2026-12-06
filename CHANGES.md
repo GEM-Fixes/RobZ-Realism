@@ -11,6 +11,22 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Snow path removed from pather.set; airborne spawner sound paths (2026-12-05, not run)
+
+Owner 2026-12-05: "Remove the snow path"; earlier the same day: "Clear up log errors". Script
+build/snowpath/snowpath.js (job snowpath, rerun safe, --check).
+- resource/set/pather.set: the 13 active "snow" Terrain lines commented out, as the base game file has them
+  (human, animal 0.8; tank, tank.light, amphibia, armored, vehicle.large, vehicle.small, moto, cannon.large,
+  cannon.small, cannon.carried, cannon.micro 0.6). The engine has no ground type snow, so each line fell back to
+  type 0 undef and set its cost (559 log lines "unknown terrain_pp type - snow"). Undef cells now block these 13
+  profiles again (engine default cost -1), as in base. Snow surfaces carry a built-in movement type [I], so their
+  cost was never set by these lines and does not change.
+- resource/set/interaction_entity/tank.inc, blocks airborne_spawner, airborne_spawner_m1_57mm,
+  airborne_spawner_m8_howitzer: sounds vehicle/tracks/1 and vehicle/engine/1 (no such files, 24 log lines) ->
+  the plain tank defaults of tank/general_scripts_defines.inc (tracks/trackclank, engine/tank, tank_end,
+  tank_up). flying_sound environment/paradrop unchanged. No script branch added.
+- All [T]. Open items N-255. BALANCE 0zzzzzz. Records E:/arsenal-tmp/wave23/snowpath.records.md.
+
 ## Game log clean-up: missing crater, smoke material, wrong spawn and ammo names (2026-12-05, not run)
 
 Owner 2026-12-05: "fix issues and build tools as needed", "Clear up log errors"; on smoke: "add some transparent
