@@ -547,7 +547,7 @@ actor
 	{volume "mantlet"
 		; 2026-11-29 (owner: "3.1 it should be treated as turret"): a mantlet with no plate behind it counts as turret
 		;   everywhere (hit report, crew hit, cook-off, turret damage rows; spall as before). The gun-group defs remove the tag
-		;   again with their own {volume "<vol>" {tags "-turret mantlet_gun"}} block, read after this macro (eTags.cpp Apply;
+		;   again with their own {volume "<vol>" {tags "-turret" "mantlet_gun"}} block (one string per tag: a one-string list is read into a new set and its "-turret" removes nothing, eTags.cpp:103-131; corrected 2026-12-06), read after this macro (eTags.cpp Apply;
 		;   order proof E:/arsenal-tmp/wave7/mantlet31/order.txt); was {tags "mantlet"}
 		{tags "mantlet turret"}
 		{component "mantlet"}
@@ -577,7 +577,7 @@ actor
 	{volume "mantlet"
 		; 2026-11-29 (owner: "3.1 it should be treated as turret"): a mantlet with no plate behind it counts as turret
 		;   everywhere (hit report, crew hit, cook-off, turret damage rows; spall as before). The gun-group defs remove the tag
-		;   again with their own {volume "<vol>" {tags "-turret mantlet_gun"}} block, read after this macro (eTags.cpp Apply;
+		;   again with their own {volume "<vol>" {tags "-turret" "mantlet_gun"}} block (one string per tag: a one-string list is read into a new set and its "-turret" removes nothing, eTags.cpp:103-131; corrected 2026-12-06), read after this macro (eTags.cpp Apply;
 		;   order proof E:/arsenal-tmp/wave7/mantlet31/order.txt); was {tags "mantlet"}
 		{tags "mantlet turret"}
 		{component "mantlet"}

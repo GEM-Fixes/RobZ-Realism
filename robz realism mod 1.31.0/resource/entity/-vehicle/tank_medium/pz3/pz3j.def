@@ -59,7 +59,8 @@
 	;   (turret front 50, 49 of 49 rays; model ray check E:/arsenal-tmp/wave8/mantletB/behind/), so it is part of the gun: the volume tag "mantlet_gun"
 	;   takes it out of the spall rows and the turret hit rows (tank.inc damage_process_bullet_hit); a pierce runs the mantlet = gun
 	;   branch only (damage_process_pierce); "-turret" drops a turret tag if one is set; was: no armour and no mantlet tag
-	{volume "mantled" {tags "-turret mantlet mantlet_gun"}}
+	; 2026-12-06 (owner: "move the mantlet to gun group , remove it from the spalling"): tags now one string per tag (1 block in this file); was one string, whose "-" word the engine ignores (eTags.cpp:103-120), so the volume kept its turret tag
+	{volume "mantled" {tags "-turret" "mantlet" "mantlet_gun"}}
 	; 2026-11-29 armour split (owner: "40.1 approved"; "split them"; "Assume goh is right"; box pass as T-45): new volume "cupola" (box on the turret bone, added to
 	;   pz3j_kwk38.mdl), the commander cupola; tag turret (owner: "yes" (new cupola boxes count as turret)); no armour area covers
 	;   the name, so these own slots are read. [G] Gates of Hell panzer3j.ext:69-73 cupola 50, top 10, rolled; was: no volume

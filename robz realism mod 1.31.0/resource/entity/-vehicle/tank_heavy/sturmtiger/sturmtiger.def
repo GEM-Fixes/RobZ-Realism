@@ -96,7 +96,8 @@
 	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; owner 2026-11-29 "move the mantlet to gun group , remove it from the spalling"): the 110 mantlet
 	;   ring [G] sturmtiger.ext:69 (not cast in Gates of Hell, so no cast factor) sits in front of the 150 casemate front, so it is part of the gun:
 	;   "mantlet_gun" takes it out of the spall rows and the turret hit rows (tank.inc); figure 110 kept; was: counted as turret
-	{volume "mantlet" {tags "-turret mantlet_gun"}}
+	; 2026-12-06 (owner: "move the mantlet to gun group , remove it from the spalling"): tags now one string per tag (1 block in this file); was one string, whose "-" word the engine ignores (eTags.cpp:103-120), so the volume kept its turret tag
+	{volume "mantlet" {tags "-turret" "mantlet_gun"}}
 	("armor_engine"  t(40 82 82 40))
 	("ger_5x8_sight")
 

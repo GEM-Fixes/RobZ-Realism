@@ -116,7 +116,8 @@
 	("armor_engine"  t(10 45 45 20))
 	("armor_mantlet" t(68))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet front mantlet 68 (cast: nominal 75 mm x 0.9066 (0.7866 + 0.0016 x 75, capped at 1; owner 2026-11-29 "As recommended") = 68, owner: "Build the cast factor in but comment it"), [G] Gates of Hell su100.ext:69; was 75
 	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"), layered mantlet (owner 2026-11-29: "move the mantlet to gun group , remove it from the spalling"): mantlet has a plate behind it (gun housing body 75 and casemate front 75; ray check E:/arsenal-tmp/wave6/mantlet/behind.js, 100 % of rays), so it is part of the gun; was counted as turret
-	{volume "mantlet" {tags "-turret mantlet_gun"}}
+	; 2026-12-06 (owner: "move the mantlet to gun group , remove it from the spalling"): tags now one string per tag (1 block in this file); was one string, whose "-" word the engine ignores (eTags.cpp:103-120), so the volume kept its turret tag
+	{volume "mantlet" {tags "-turret" "mantlet_gun"}}
 	("rus_4x_sight")
 
 	("crew_4_human_extended")

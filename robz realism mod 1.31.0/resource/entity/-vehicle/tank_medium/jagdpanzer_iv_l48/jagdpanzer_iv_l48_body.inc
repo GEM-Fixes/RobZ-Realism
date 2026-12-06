@@ -59,7 +59,8 @@
 ; 2026-11-29 (owner: "40.1 approved", armour split; "Assume goh is right"): the mantlet has a plate behind it (gun housing body5 75 and the casemate
 ;   front 60), so it is part of the gun as on the other split tanks (T-27): the tag "mantlet_gun" takes it out of the spall and
 ;   turret hit rows (tank.inc), "-turret" drops the turret tag armor_mantlet sets; was: tags "mantlet turret gun"
-{volume "mantlet" {tags "-turret mantlet_gun"}}
+; 2026-12-06 (owner: "move the mantlet to gun group , remove it from the spalling"): tags now one string per tag (1 block in this file); was one string, whose "-" word the engine ignores (eTags.cpp:103-120), so the volume kept its turret tag
+{volume "mantlet" {tags "-turret" "mantlet_gun"}}
 
 ("crew_4_human")
 

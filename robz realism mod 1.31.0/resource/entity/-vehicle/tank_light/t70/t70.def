@@ -96,7 +96,8 @@
 	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): the mantlet has a plate behind it (turret1 front 50), so it is part of the gun
 	;   (owner 2026-11-29: "use layered plates and move the mantlet to gun group , remove it from the spalling"): the tag
 	;   "mantlet_gun" takes it out of the spall rows and the turret hit rows; "-turret" drops the turret tag; was: counted as turret
-	{volume "mantlet" {tags "-turret mantlet_gun"}}
+	; 2026-12-06 (owner: "move the mantlet to gun group , remove it from the spalling"): tags now one string per tag (1 block in this file); was one string, whose "-" word the engine ignores (eTags.cpp:103-120), so the volume kept its turret tag
+	{volume "mantlet" {tags "-turret" "mantlet_gun"}}
 	("rus_2-5x_sight")
 
 	{boarder

@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzO. Mantlet pierce on 169 gun-group vehicles takes the mantlet rows, not the turret rows (2026-12-06)
 0zzzzzzzN. Destroyed tanks no longer hop: no up push, sideways rock at most 1 m/s (2026-12-06)
 0zzzzzzzM. Vehicle auto smoke OFF by default for the player; AI and bots unchanged (2026-12-06)
 0zzzzzzzL. Rocket launchers: any round that pierces the tube cooks a loaded one off; no blast cook-off (2026-12-06)
@@ -192,6 +193,29 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
 
+## 0zzzzzzzO. Mantlet pierce on 169 gun-group vehicles takes the mantlet rows, not the turret rows
+
+Owner 2026-11-29: "move the mantlet to gun group , remove it from the spalling". Job mantletfix, fix of the test
+S33 FAIL (alert robz_mantlet_gun_turret_tag). Records: E:/arsenal-tmp/wave23/mantletfix.records.md.
+Not run in the game [T]. No chance or thickness number changed; only which rows a mantlet pierce reaches.
+
+Cause: the 2026-11-29 blocks {tags "-turret mantlet_gun"} were one string. The engine reads a one-string block
+into a new set (eTags.cpp:117-120), so "-turret" removed nothing [V source, V hitreport LIST mantlet|turret|
+mantlet_gun on pz6bh]. Now {tags "-turret" "mantlet_gun"}: separate strings, Apply -> Remove (eTags.cpp:121-131).
+
+| event on a mantlet pierce (169 vehicles)        | was (turret tag kept)              | now                       |
+|-------------------------------------------------|------------------------------------|---------------------------|
+| pierce branch (tank.inc damage_process_pierce)  | turret: explosive, destroy, break  | mantlet: gun break x 0.7, |
+|                                                 |                                    | gun destroy after big hit |
+| ammunition fire roll (pierce_turret__ammo_fire) | rolled                             | not rolled                |
+| damage count (penetration_safety.inc)           | turret count, "Degraded" popups    | none from this hit        |
+| "Penetration" text                              | turret line                        | mantlet line (same text)  |
+| spall rows                                      | none (mantlet_gun gate)            | none, unchanged           |
+| hit on a mantlet without a plate behind         | turret (0zq)                       | unchanged                 |
+
+Net: these 169 vehicles are harder to knock out through the mantlet, as the 2026-11-29 gun-group rule meant.
+Gaps (N-531, N-532): su122 mantlet2 has no mantlet tag, so only the gun row runs there; 22 mantlets also
+tagged gun roll gun_hit and the mantlet gun break both.
 ## 0zzzzzzzN. Destroyed tanks no longer hop: no up push, sideways rock at most 1 m/s
 
 Owner 2026-12-06: "Your pick" to: remove the up part for tanks, keep a small sideways rock. Job launcherfix

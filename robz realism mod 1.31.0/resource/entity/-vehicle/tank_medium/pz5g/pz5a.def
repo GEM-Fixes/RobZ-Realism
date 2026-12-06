@@ -47,7 +47,8 @@
 	; 2026-12-03 (owner 2026-12-03: "get all the entities done, dont stop"; "Assume goh is right"); "move the mantlet to gun group , remove it from the spalling"): pz5a.mdl places turret1.vol, turret2.vol and
 	;   mantlet.vol exactly as pz5g.mdl (same files, same matrices), where the model ray check found the turret2 front 100 behind the
 	;   mantlet (E:/arsenal-tmp/wave6/mantlet/behind/), so it is part of the gun as on the built pz5g: tag "mantlet_gun"; was: counted as turret
-	{volume "mantlet" {tags "-turret mantlet_gun"}}
+	; 2026-12-06 (owner: "move the mantlet to gun group , remove it from the spalling"): tags now one string per tag (1 block in this file); was one string, whose "-" word the engine ignores (eTags.cpp:103-120), so the volume kept its turret tag
+	{volume "mantlet" {tags "-turret" "mantlet_gun"}}
 	("ger_2-5x_sight")
 	("ger_5x_sight")
 

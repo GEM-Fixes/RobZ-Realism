@@ -69,7 +69,8 @@
 	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; owner 2026-11-29 "move the mantlet to gun group , remove it from the spalling"): the mantlet
 	;   sits in front of the turret front plate, so it is part of the gun: "mantlet_gun" takes it out of the spall rows and the turret hit rows
 	;   (tank.inc); figure 90 kept (one volume holds the Gates of Hell centre 50 and the cheeks and top 105, pz756r.ext:97-99); was: counted as turret
-	{volume "mantlet" {tags "-turret mantlet_gun"}}
+	; 2026-12-06 (owner: "move the mantlet to gun group , remove it from the spalling"): tags now one string per tag (1 block in this file); was one string, whose "-" word the engine ignores (eTags.cpp:103-120), so the volume kept its turret tag
+	{volume "mantlet" {tags "-turret" "mantlet_gun"}}
 	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; "Assume goh is right"): fenders and stowage boxes 5 [G] pz756r.ext:10 (thick plates on soft parts get the real value); was 25
 	("shield" args 5)
 	; 2026-11-30 owner: "56.3 a"

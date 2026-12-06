@@ -63,7 +63,8 @@
 	; 2026-12-03 (owner 2026-12-03: "get all the entities done, dont stop"; "Assume goh is right"); "move the mantlet to gun group , remove it from the spalling"): the turret front 50 sits behind the mantlet
 	;   as on the built pz4f / pz4h (same family; no own ray check for pz4j, [I]), so it is part of the gun: tag "mantlet_gun" takes
 	;   it out of the spall rows and the turret hit rows (tank.inc); "-turret" drops a turret tag if one is set; was: no mantlet tag
-	{volume "mantled" {tags "-turret mantlet mantlet_gun"}}
+	; 2026-12-06 (owner: "move the mantlet to gun group , remove it from the spalling"): tags now one string per tag (1 block in this file); was one string, whose "-" word the engine ignores (eTags.cpp:103-120), so the volume kept its turret tag
+	{volume "mantled" {tags "-turret" "mantlet" "mantlet_gun"}}
 	; 2026-12-03 armour split (owner 2026-12-03: "get all the entities done, dont stop"; "Assume goh is right"); "Spaced plates are their own thing"): skirts, own shield* volumes, 5, [G] Gates of Hell panzer4j.ext:7,25-35; was 10
 	("shield" args 5)
 

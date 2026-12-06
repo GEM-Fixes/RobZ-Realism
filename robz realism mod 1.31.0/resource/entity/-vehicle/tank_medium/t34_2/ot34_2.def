@@ -50,7 +50,8 @@
 	;   (turret2 front 70, 42 of 49 rays (86 %); model ray check E:/arsenal-tmp/wave8/mantletB/behind/), so it is part of the gun: the volume tag "mantlet_gun"
 	;   takes it out of the spall rows and the turret hit rows (tank.inc damage_process_bullet_hit); a pierce runs the mantlet = gun
 	;   branch only (damage_process_pierce); "-turret" drops a turret tag if one is set; was: no armour and no mantlet tag
-	{volume "mantled" {tags "-turret mantlet mantlet_gun"}}
+	; 2026-12-06 (owner: "move the mantlet to gun group , remove it from the spalling"): tags now one string per tag (1 block in this file); was one string, whose "-" word the engine ignores (eTags.cpp:103-120), so the volume kept its turret tag
+	{volume "mantled" {tags "-turret" "mantlet" "mantlet_gun"}}
 	; 2026-11-29 wave8 boxes last (owner: "if they can stop an he shell or affect pen keep them"): new volumes shieldl1 / shieldr1 (front fenders) and shieldl2 /
 	;   shieldr2 (rear fenders), boxes on the body bone added to ot34.mdl (same body mesh and boxes as t34-76.mdl of t34_2);
 	;   Gates of Hell t3476_42.ext:9-12 shield 5 (rolled, taken as it is); this def has no "shield" area value, so the own

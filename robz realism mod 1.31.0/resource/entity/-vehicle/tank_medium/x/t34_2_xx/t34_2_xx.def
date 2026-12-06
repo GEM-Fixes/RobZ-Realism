@@ -64,7 +64,8 @@
 		}
 	}
 	{volume "mantlet"	; 2026-12-03 (owner: "Copy them"): block added, volume new to the wreck model; read 45/45/45/45/45/45 before
-		{tags "turret -turret mantlet_gun"}	; living tags of the copied volume, was none
+		; 2026-12-06 (owner: "move the mantlet to gun group , remove it from the spalling"): tags now one string per tag (1 block in this file); was one string, whose "-" word the engine ignores (eTags.cpp:103-120), so the volume kept its turret tag
+		{tags "-turret" "mantlet_gun"}	; living tags of the copied volume, was none
 		{thickness 45	; 2026-12-03 (owner: "Copy them"): wreck volume = the living t34_2 volume (same shape), takes what the living reads now; was 45/45/45/45/45/45 (front/top/left/right/rear/bottom)
 		}
 	}

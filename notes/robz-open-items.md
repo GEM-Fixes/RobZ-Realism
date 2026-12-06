@@ -9309,6 +9309,28 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   deploy (not in the round 3 game copy): launcher cook-off by pierce (N-514), player auto smoke off
                   (N-516), no tank hop (N-518), light tank duplicate row off (N-514). List with must / must-not:
                   notes/robz-blast-pen-test-results.md section 7.
+            N-530 DONE 11:15 2026-12-06 mantletfix (fix of N-520, S33): the 251 one-string tag blocks with a "-turret"
+                  word (245 files, 169 vehicle defs; forms "-turret mantlet_gun" 196, "turret -turret mantlet_gun"
+                  32, "-turret mantlet mantlet_gun" 23) are now one string per tag, {tags "-turret" "mantlet_gun"}.
+                  Engine: eTags.cpp:117-120 one string = new set, "-" lost; :121-131 separate strings, Apply ->
+                  Remove [V source]. Script, rerun safe: build/mantlettags/mantlettags.js (+ README.md). Census
+                  after: 258 mantlet_gun volumes, 0 still turret. tank_unarmed.ext :550 and :580 comments corrected.
+                  Not run in the game [T]: S33-001 on b1_01, no robz_mantlet_gun_turret_tag, pz6bh LIST tags
+                  mantlet|mantlet_gun, a mantlet pierce gives only gun rows, no "50% Degraded" from it.
+            N-531 OPEN 11:15 2026-12-06 mantletfix: su122.def mantlet2 (tags mantlet2|gun|mantlet_gun) has no mantlet
+                  tag, so a pierce there now runs no mantlet rows (tank.inc pierce chain has no mantlet2 branch);
+                  only the gun row (gun_hit, pierce_gun_main) runs. Before it ran the turret branch. Pick: add
+                  "mantlet" as its own string to su122.def:101 so it takes the mantlet rows like the main mantlet.
+            N-532 OPEN 11:15 2026-12-06 mantletfix: 22 mantlet volumes also carry the gun tag (su76 x2, grant_m3 x2,
+                  hetzer x3, jagdpanzer_iv_l48 x2, 12 M4 defs, su122 mantlet2): a pierce rolls gun_hit AND the
+                  mantlet gun break (two gun break rolls). Was gun_hit plus the turret branch. Pick: leave, the
+                  gun row is the barrel behind the mantlet; owner call if one roll is wanted.
+            N-533 OPEN 11:15 2026-12-06 mantletfix: ju-52.def:53 and ju-52_single.def:53 {tags "-body"} (engine
+                  volume) remove nothing: one string goes the new-set path. A spelling that works exists,
+                  {tags "-body" "-body"} (two strings, both Apply -> Remove) [I from source]. Left as is: plane
+                  damage, not part of this fix. Pick: apply it with the airborne job after an owner yes.
+            N-534 OPEN 11:15 2026-12-06 mantletfix: tool models still treat "-x" inside one string as a removal:
+                  C:/dev/as64/src/tools/lib/goharmour.js:202 applyProps [I] and the wave7 order proof. Tool job.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

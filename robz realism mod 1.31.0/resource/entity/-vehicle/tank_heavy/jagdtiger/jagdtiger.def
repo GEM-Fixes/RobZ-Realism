@@ -80,7 +80,8 @@
 	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; owner 2026-11-29 "move the mantlet to gun group , remove it from the spalling"): the gun mount has a plate behind it
 	;   (casemate front body4 x 1.38..1.66 m behind the mantlet x 1.43..2.54 m, model read [I]), so it is part of the gun: the volume tag "mantlet_gun"
 	;   takes it out of the spall rows and the turret hit rows (tank.inc); "-turret" drops a turret tag if one is set; was: counted as turret
-	{volume "mantlet" {tags "-turret mantlet_gun"}}
+	; 2026-12-06 (owner: "move the mantlet to gun group , remove it from the spalling"): tags now one string per tag (1 block in this file); was one string, whose "-" word the engine ignores (eTags.cpp:103-120), so the volume kept its turret tag
+	{volume "mantlet" {tags "-turret" "mantlet_gun"}}
 	("ger_5x8_sight")
 
 	; 2026-11-30 (owner: "yes begin doing it", armour split wave 18; "Assume goh is right"): Schuerzen, own shield* volumes ("Spaced plates are their own thing"), 5 [G] jagdtiger.ext:7,24-33; was 8

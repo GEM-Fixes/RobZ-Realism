@@ -76,7 +76,8 @@
 ;   (body2 casemate front 80; model ray check E:/arsenal-tmp/wave6/mantlet/behind/), so it is part of the gun: the volume tag "mantlet_gun"
 ;   takes it out of the spall rows and the turret hit rows (tank.inc damage_process_bullet_hit); a pierce runs the mantlet = gun
 ;   branch only (damage_process_pierce); "-turret" drops a turret tag if one is set; was: counted as turret (BALANCE.md 0zq)
-{volume "mantlet" {tags "-turret mantlet_gun"}}
+; 2026-12-06 (owner: "move the mantlet to gun group , remove it from the spalling"): tags now one string per tag (1 block in this file); was one string, whose "-" word the engine ignores (eTags.cpp:103-120), so the volume kept its turret tag
+{volume "mantlet" {tags "-turret" "mantlet_gun"}}
 ; 2026-11-29 (owner: "split them", armour split; "Assume goh is right"; "Spaced plates are their own thing"): Schuerzen, own shield* volumes, 5 [G] jagdpanther.ext:7,14-23; was 10
 ("shield" args 5)
 ("ger_5x8_sight")

@@ -79,7 +79,8 @@
 		{thickness 0.1 }
 	}
 	{volume "mantlet"
-		{tags "turret -turret mantlet_gun"}
+		; 2026-12-06 (owner: "move the mantlet to gun group , remove it from the spalling"): tags now one string per tag (1 block in this file); was one string, whose "-" word the engine ignores (eTags.cpp:103-120), so the volume kept its turret tag
+		{tags "-turret" "mantlet_gun"}
 		{thickness 83.8	; 2026-12-03 (owner 115.1: "borrowing from another model"): living ot_t34_3 reads this; donor wreck def had 83.8/83.8/83.8/83.8/83.8/83.8
 		}
 	}

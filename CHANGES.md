@@ -11,6 +11,18 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Mantlets in the gun group lose the turret tag at last (2026-12-06, not run)
+
+Owner 2026-11-29: "move the mantlet to gun group , remove it from the spalling". Job mantletfix (S33 FAIL,
+N-520, N-530). BALANCE 0zzzzzzzO.
+- 251 tag blocks in 245 vehicle files (169 vehicles) were one string, {tags "-turret mantlet_gun"}; the engine
+  reads one string into a new set, so "-turret" removed nothing and the mantlet stayed a turret volume. Now one
+  string per tag: {tags "-turret" "mantlet_gun"} (also "-turret" "mantlet" "mantlet_gun").
+- A mantlet pierce on these vehicles now runs the mantlet rows (gun break, gun destroy after a big hit) instead
+  of the turret rows (turret damage count, turret explosive / destroy / break, turret ammunition fire).
+- The dated comment is one line per file above the first changed block; tank_unarmed.ext comments corrected.
+  Script for a rerun: build/mantlettags/mantlettags.js (README.md there). Alert robz_mantlet_gun_turret_tag stays.
+
 ## Destroyed tanks no longer hop (2026-12-06, not run)
 
 Owner 2026-12-06: "Your pick" to: remove the up part for tanks, keep a small sideways rock. Job launcherfix

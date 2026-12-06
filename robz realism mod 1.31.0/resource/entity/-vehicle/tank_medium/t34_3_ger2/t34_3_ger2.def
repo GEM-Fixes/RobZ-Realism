@@ -131,7 +131,8 @@
 	{volume "gun_breech" {thickness 25}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 25/25/25/25/25/25 (reading unchanged)
 	("armor_mantlet" t(83.8))	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"): mantlet gun mantlet 83.8 (cast: nominal 90 mm x 0.9306 (0.7866 + 0.0016 x 90, capped at 1; owner 2026-11-29 "As recommended") = 83.8, owner: "Build the cast factor in but comment it"), [G] Gates of Hell t3485_44.ext:101; was 90
 	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"), layered mantlet (owner 2026-11-29: "move the mantlet to gun group , remove it from the spalling"): mantlet has a plate behind it (turret front 83.8; ray check E:/arsenal-tmp/wave6/mantlet/behind.js, 100 % of rays), so it is part of the gun; was counted as turret
-	{volume "mantlet" {tags "-turret mantlet_gun"}}
+	; 2026-12-06 (owner: "move the mantlet to gun group , remove it from the spalling"): tags now one string per tag (1 block in this file); was one string, whose "-" word the engine ignores (eTags.cpp:103-120), so the volume kept its turret tag
+	{volume "mantlet" {tags "-turret" "mantlet_gun"}}
 	("armor_engine"  t(45 45 45 20))
 	("rus_4x_sight")
 
