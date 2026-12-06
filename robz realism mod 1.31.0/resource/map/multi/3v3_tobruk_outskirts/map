@@ -2370,451 +2370,23 @@
 			{State broken}
 		}
 	}
-	{Entity "bedford" 0x9f
+	{Entity "bedford_xx" 0x9f
+		; 2026-12-05 owner: "fix them" (job softwrecks): was the editor-saved destroyed bedford (Player 0, MID 10014) with SkeletonSrc bedford_xx, now the wreck entity bedford_xx (plain game_entity: no crew, script or score); dropped: SkeletonSrc Volume Armor Placer Extender Player MID Able Chassis Component
 		{Position -973.49 -1907.59 2.22}
 		{xform zl 68.07 y 18.79 zw -12.48}
-		{SkeletonSrc "bedford_xx"}
 		{UseDecal 0}
-		{Volume "body"
-			{able {touch 0}}
-		}
-		{Volume "bodyback"
-			{able {touch 0}{nowounddecal 0}}
-		}
-		{Volume "engine"
-			{able {touch 0}}
-		}
-		{Volume "wheelleft2"
-			{able {touch 0}{nowounddecal 0}}
-		}
-		{Volume "wheelright1"
-			{able {touch 0}{nowounddecal 0}}
-		}
-		{Armor
-			{wounds
-				{damage "cabin" 3.01611 0.33094
-					{matrix
-						{pos 0.269 -14.495 -1.653}
-						{nxform 1.571 1.566 -1.571}
-					}
-				}
-				{damage "bodyback" -1.90147 1
-					{matrix
-						{pos 35.618 6.847 -15.748}
-						{nxform 1.571 1.589 0}
-					}
-				}
-				{damage "inventory" -1.56286 1
-					{matrix
-						{pos -2.833 -20.474 2.212}
-						{nxform 1.571 1.566 -1.571}
-					}
-				}
-				{damage "bodyback" -0.237563 1
-					{matrix
-						{pos -3.199 -20.707 -5.935}
-						{nxform 1.571 1.566 -1.571}
-					}
-				}
-				{damage "wheelleft2" -0.96427 1
-					{matrix
-						{pos 7.05 10.511 -2.815}
-						{nxform 1.235 -0.188 -3.069}
-					}
-				}
-				{damage "wheelright1" -0.163779 1
-					{matrix
-						{pos -1.621 5.257 5.454}
-						{nxform 1.897 -3.043 -0.208}
-					}
-				}
-				{damage "body" -1.18166 1
-					{matrix
-						{pos 52.805 12.079 -3.812}
-						{nxform 1.224 1.732 0.232}
-					}
-				}
-				{damage "engine" 2.83634 1
-					{matrix
-						{pos 10.132 15.31 -14.795}
-						{nxform 1.111 1.81 0.219}
-					}
-				}
-				{damage "body" 2.51265 0.549396
-					{matrix
-						{pos 7.619 -2.023 -4.093}
-						{nxform 1.262 1.787 0.461}
-					}
-				}
-				{damage "body" -0.721193 1
-					{matrix
-						{pos -57.479 -9.277 -4.093}
-						{nxform 0.711 1.77 0.642}
-					}
-				}
-				{damage "bodyback" 0.613825 1
-					{matrix
-						{pos -35.617 -0.621 -6.929}
-						{nxform 0.434 2.032 0.171}
-					}
-				}
-				{wound "cabin" 3.10781 0.33094 75
-					{matrix
-						{pos 0.269 -14.495 -1.653}
-						{nxform 1.571 1.566 -1.571}
-					}
-				}
-				{wound "inventory" -0.117676 1 75
-					{matrix
-						{pos -2.833 -20.474 2.212}
-						{nxform 1.571 1.566 -1.571}
-					}
-				}
-				{wound "inventory" -1.28051 1 75
-					{matrix
-						{pos -22.42 -20.474 2.935}
-						{nxform 1.571 1.566 -1.571}
-					}
-				}
-			}
-		}
-		{Placer
-			{State "driver" {Broken}}
-			{State "commander" {Broken}}
-			{State "seat1" {Broken}}
-			{State "seat2" {Broken}}
-			{State "seat3" {Broken}}
-			{State "seat4" {Broken}}
-			{State "seat5" {Broken}}
-			{State "seat6" {Broken}}
-			{State "seat7" {Broken}}
-			{State "seat8" {Broken}}
-			{State "seat9" {Broken}}
-			{State "seat10" {Broken}}
-		}
-		{Extender "enumerator"
-			{number 257}
-		}
-		{Extender "supply_zone"
-			{current 0}
-		}
-		{Player 0}
-		{MID 10014}
-		{Able "-repaired" "-select" "exploded"}
-		{Chassis
-			{Broken}
-			{FuelBag
-				{Remain 0}
-			}
-		}
-		{Component "body"
-			{State destroyed}
-		}
-		{Component "bodyback"
-			{State destroyed}
-		}
-		{Component "cabin"
-			{State destroyed}
-		}
-		{Component "engine"
-			{State destroyed}
-		}
-		{Component "fuel"
-			{State destroyed}
-		}
-		{Component "wheelright1"
-			{State destroyed}
-		}
-		{Component "wheelleft1"
-			{State destroyed}
-		}
-		{Component "wheelright2"
-			{State destroyed}
-		}
-		{Component "wheelleft2"
-			{State destroyed}
-		}
 	}
-	{Entity "bedford" 0xa0
+	{Entity "bedford_xx" 0xa0
+		; 2026-12-05 owner: "fix them" (job softwrecks): was the editor-saved destroyed bedford (Player 0, MID 10015) with SkeletonSrc bedford_xx, now the wreck entity bedford_xx (plain game_entity: no crew, script or score); dropped: SkeletonSrc Volume Armor Placer Extender Player MID Able Chassis Component
 		{Position -1630.75 -2421.3 4.28}
 		{xform zl 68.13 y 17.5 zw 102.65}
-		{SkeletonSrc "bedford_xx"}
 		{UseDecal 0}
-		{Volume "body"
-			{able {touch 0}}
-		}
-		{Volume "bodyback"
-			{able {touch 0}{nowounddecal 0}}
-		}
-		{Volume "engine"
-			{able {touch 0}}
-		}
-		{Volume "wheelleft2"
-			{able {touch 0}{nowounddecal 0}}
-		}
-		{Volume "wheelright1"
-			{able {touch 0}{nowounddecal 0}}
-		}
-		{Armor
-			{wounds
-				{damage "cabin" -3.11206 0.329821
-					{matrix
-						{pos -4.183 14.495 -7.341}
-						{nxform 1.571 1.574 1.571}
-					}
-				}
-				{damage "body" -2.32554 0.0889764
-					{matrix
-						{pos 35.515 5.649 4.093}
-						{nxform 0 -2.54 0}
-					}
-				}
-				{damage "engine" -1.02343 0.133333
-					{matrix
-						{pos -9.831 3.889 -3.302}
-						{nxform 1.571 1.583 -3.141}
-					}
-				}
-				{damage "bodyback" 1.74423 1
-					{matrix
-						{pos 11.864 20.707 -1.534}
-						{nxform 1.571 1.574 1.571}
-					}
-				}
-				{damage "bodyback" 0.964702 1
-					{matrix
-						{pos -24.388 20.707 -7.81}
-						{nxform 1.822 1.578 -2.402}
-					}
-				}
-				{damage "body" 2.06605 1
-					{matrix
-						{pos 13.401 -2.435 -7.028}
-						{nxform 0.582 1.372 -0.18}
-					}
-				}
-				{damage "wheelleft2" -2.39461 1
-					{matrix
-						{pos 17.042 13.667 -1.149}
-						{nxform 0.941 0.086 -3.096}
-					}
-				}
-				{damage "wheelright1" -1.58047 1
-					{matrix
-						{pos -2.935 0.695 -1.097}
-						{nxform 1.962 2.773 -0.44}
-					}
-				}
-				{wound "cabin" 1.52315 0.329821 75
-					{matrix
-						{pos -4.183 14.495 -7.341}
-						{nxform 1.571 1.574 1.571}
-					}
-				}
-				{wound "body" 1.92357 0.0889764 75
-					{matrix
-						{pos 35.515 5.649 4.093}
-						{nxform 0 -2.54 0}
-					}
-				}
-				{wound "engine" -1.68493 0.133333 75
-					{matrix
-						{pos -9.831 3.889 -3.302}
-						{nxform 1.571 1.583 -3.141}
-					}
-				}
-			}
-		}
-		{Placer
-			{State "driver" {Broken}}
-			{State "commander" {Broken}}
-			{State "seat1" {Broken}}
-			{State "seat2" {Broken}}
-			{State "seat3" {Broken}}
-			{State "seat4" {Broken}}
-			{State "seat5" {Broken}}
-			{State "seat6" {Broken}}
-			{State "seat7" {Broken}}
-			{State "seat8" {Broken}}
-			{State "seat9" {Broken}}
-			{State "seat10" {Broken}}
-		}
-		{Extender "enumerator"
-			{number 561}
-		}
-		{Extender "supply_zone"
-			{current 0}
-		}
-		{Player 0}
-		{MID 10015}
-		{Able "-repaired" "-select" "exploded"}
-		{Chassis
-			{Broken}
-			{FuelBag
-				{Remain 0}
-			}
-		}
-		{Component "body"
-			{State destroyed}
-		}
-		{Component "bodyback"
-			{State destroyed}
-		}
-		{Component "cabin"
-			{State destroyed}
-		}
-		{Component "engine"
-			{State destroyed}
-		}
-		{Component "fuel"
-			{State destroyed}
-		}
-		{Component "wheelright1"
-			{State destroyed}
-		}
-		{Component "wheelleft1"
-			{State destroyed}
-		}
-		{Component "wheelright2"
-			{State destroyed}
-		}
-		{Component "wheelleft2"
-			{State destroyed}
-		}
 	}
-	{Entity "qf6" 0xa2
+	{Entity "qf6_xx" 0xa2
+		; 2026-12-05 owner: "fix them" (job softwrecks): was the editor-saved destroyed qf6 (Player 0, MID 10017) with SkeletonSrc qf6_xx, now the wreck entity qf6_xx (plain game_entity: no crew, script or score); dropped: SkeletonSrc Volume Armor Placer Extender Player MID Able Weaponry Component
 		{Position -1048.2 -1964.73 1.72}
 		{xform zl 55.26 y 2.4 zw 148.26}
-		{SkeletonSrc "qf6_xx"}
 		{UseDecal 0}
-		{Volume "body"
-			{able {touch 0}}
-		}
-		{Volume "gun_rot"
-			{able {touch 0}}
-		}
-		{Volume "gun"
-			{able {visible 1}{obstacle 1}{contact 1}{touch 0}{nolook 0}}
-		}
-		{Volume "standl"
-			{able {visible 1}{touch 0}{nolook 0}}
-		}
-		{Volume "standr"
-			{able {visible 1}{touch 0}{nolook 0}}
-		}
-		{Volume "turret"
-			{able {touch 0}}
-		}
-		{Volume "wheell"
-			{able {touch 0}}
-		}
-		{Volume "wheelr"
-			{able {touch 0}}
-		}
-		{Armor
-			{wounds
-				{damage "wheell" 1.29909 1
-					{matrix
-						{pos -6.203 -1.458 -1.615}
-						{nxform 3.141 0.014 0}
-					}
-				}
-				{damage "wheelr" -0.24484 1
-					{matrix
-						{pos -3.132 -3.459 -1.615}
-						{nxform 3.141 -3.006 -3.02}
-					}
-				}
-				{damage "turret" 1.60509 1
-					{matrix
-						{pos 19.866 2.306 -2.977}
-						{nxform 2.089 1.592 -2.055}
-					}
-				}
-				{damage "standr" -2.91866 1
-					{matrix
-						{pos 0.732 19.379 0.32}
-						{nxform 1.578 1.501 -3.098}
-					}
-				}
-				{damage "standl" -0.107216 1
-					{matrix
-						{pos -0.664 15.536 0.358}
-						{nxform 1.456 1.572 2.002}
-					}
-				}
-				{damage "body" 0.014327 1
-					{matrix
-						{pos 18.467 1.186 0.62}
-						{nxform 2.263 1.537 -2.006}
-					}
-				}
-				{damage "gun" 0.492534 1
-					{matrix
-						{pos -0.895 -1.6 -7.637}
-						{nxform 1.58 0.33 1.798}
-					}
-				}
-				{wound "wheell" -2.69929 1 75
-					{matrix
-						{pos -6.203 -1.458 -1.615}
-						{nxform 3.141 0.014 0}
-					}
-				}
-				{wound "wheelr" -2.59646 1 75
-					{matrix
-						{pos -3.132 -3.459 -1.615}
-						{nxform 3.141 -3.006 -3.02}
-					}
-				}
-				{wound "body" 1.51139 1 75
-					{matrix
-						{pos 16.245 -0.291 1.844}
-						{nxform 0.449 1.706 0}
-					}
-				}
-			}
-		}
-		{Placer
-			{State "gunner" {Broken}}
-			{State "commander" {Broken}}
-			{State "driver1" {Disable}{Broken}}
-			{State "driver2" {Disable}{Broken}}
-			{State "seat1" {Disable}{Broken}}
-			{State "seat2" {Disable}{Broken}}
-		}
-		{Extender "cannon"
-			{animation
-				{switch close}
-			}
-		}
-		{Player 0}
-		{MID 10017}
-		{Able "-repaired" "-select" "exploded"}
-		{Weaponry
-			{State
-				{AccuracyByMotion
-					{value 0.992}
-					{prevposition -1070.92 -1968.04 21.24}
-					{prevdirection -0.948627 -0.316399 -0.000273034}
-				}
-			}
-		}
-		{Component "body"
-			{State destroyed}
-		}
-		{Component "turret"
-			{State destroyed}
-		}
-		{Component "gun"
-			{State destroyed}
-		}
-		{Component "wheelright"
-			{State destroyed}
-		}
-		{Component "wheelleft"
-			{State destroyed}
-		}
 	}
 	{Entity "piece_medium_steel" 0x4096
 		{Position -917.15 -1950.51 3.45}
@@ -3664,36 +3236,42 @@
 		{Position 629.99 -5759.5 88.97}
 		{xform zl 90}
 	}
-	{Inventory 0x2036
-		{box
-			{clear}
-		}
-	}
-	{Inventory 0x2037
-		{box
-			{clear}
-		}
-	}
-	{Inventory 0x2038
-		{box
-			{clear}
-		}
-	}
-	{Inventory 0x2039
-		{box
-			{clear}
-		}
-	}
-	{Inventory 0x203b
-		{box
-			{clear}
-		}
-	}
-	{Inventory 0x203c
-		{box
-			{clear}
-		}
-	}
+	; 2026-12-05 owner: "fix them" (job softwrecks): Inventory block of 0x2036 commented out, the unit is now the wreck crusaderi_xx (a wreck has no inventory, the block would fill the shared empty manager); was live
+;	{Inventory 0x2036
+;		{box
+;			{clear}
+;		}
+;	}
+	; 2026-12-05 owner: "fix them" (job softwrecks): Inventory block of 0x2037 commented out, the unit is now the wreck archer_xx (a wreck has no inventory, the block would fill the shared empty manager); was live
+;	{Inventory 0x2037
+;		{box
+;			{clear}
+;		}
+;	}
+	; 2026-12-05 owner: "fix them" (job softwrecks): Inventory block of 0x2038 commented out, the unit is now the wreck cromwell_mk_vii_xx (a wreck has no inventory, the block would fill the shared empty manager); was live
+;	{Inventory 0x2038
+;		{box
+;			{clear}
+;		}
+;	}
+	; 2026-12-05 owner: "fix them" (job softwrecks): Inventory block of 0x2039 commented out, the unit is now the wreck crusaderaa2_xx (a wreck has no inventory, the block would fill the shared empty manager); was live
+;	{Inventory 0x2039
+;		{box
+;			{clear}
+;		}
+;	}
+	; 2026-12-05 owner: "fix them" (job softwrecks): Inventory block of 0x203b commented out, the unit is now the wreck mk2a_xx (a wreck has no inventory, the block would fill the shared empty manager); was live
+;	{Inventory 0x203b
+;		{box
+;			{clear}
+;		}
+;	}
+	; 2026-12-05 owner: "fix them" (job softwrecks): Inventory block of 0x203c commented out, the unit is now the wreck m4a4_xx (a wreck has no inventory, the block would fill the shared empty manager); was live
+;	{Inventory 0x203c
+;		{box
+;			{clear}
+;		}
+;	}
 	{Inventory 0x9d
 		{box
 			{clear}
@@ -3705,21 +3283,24 @@
 			{item "bandage" 10 {cell 0 4}}
 		}
 	}
-	{Inventory 0x9f
-		{box
-			{clear}
-		}
-	}
-	{Inventory 0xa0
-		{box
-			{clear}
-		}
-	}
-	{Inventory 0xa2
-		{box
-			{clear}
-		}
-	}
+	; 2026-12-05 owner: "fix them" (job softwrecks): Inventory block of 0x9f commented out, the unit is now the wreck bedford_xx (a wreck has no inventory, the block would fill the shared empty manager); was live
+;	{Inventory 0x9f
+;		{box
+;			{clear}
+;		}
+;	}
+	; 2026-12-05 owner: "fix them" (job softwrecks): Inventory block of 0xa0 commented out, the unit is now the wreck bedford_xx (a wreck has no inventory, the block would fill the shared empty manager); was live
+;	{Inventory 0xa0
+;		{box
+;			{clear}
+;		}
+;	}
+	; 2026-12-05 owner: "fix them" (job softwrecks): Inventory block of 0xa2 commented out, the unit is now the wreck qf6_xx (a wreck has no inventory, the block would fill the shared empty manager); was live
+;	{Inventory 0xa2
+;		{box
+;			{clear}
+;		}
+;	}
 	{Slicer 0x2036
 		{"part1"}
 		{"part3"}

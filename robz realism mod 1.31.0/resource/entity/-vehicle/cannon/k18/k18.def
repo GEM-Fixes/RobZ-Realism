@@ -18,9 +18,11 @@
 	("crew_human" place(gunner)			bone(gunner)		door(emit4) animation(gunner))
 
 	{Volume "Gun_rot"
+		{thickness 7}	; 2026-12-05 owner: "fix them" (job softwrecks): cradle 7 as on every gun (119.2), was 0 (model own 0 under the area gun 0)
 		{able {obstacle 0}}
 	}
 	{Volume "Gun"
+		{thickness 59}	; 2026-12-05 owner: "fix them" (job softwrecks): barrel 59 [E] = 170mm_kanone_18 mean wall 83.6 (mv scale, measured) x 0.7, as on 17cm_kanone.def, barrel rule (owner: Gun barrel thicknesses should be sourced or approximated; 119.1 measured mean wall x 0.7); was 3 (model own figure under the area gun 0)
 		{able {obstacle 0}}
 	}
 	{boarder

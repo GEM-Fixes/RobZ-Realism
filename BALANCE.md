@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzz2. Burnt soft units on MP maps are wrecks; K18 and Pz III turret emplacement barrels (2026-12-05)
 0zzzzzzz1. Wreck and soft-object plates: wrecks, boats, carts, tents no longer stop every shot (2026-12-05)
 0zzzzzzy. Multiplayer maps: every placed tank and plane is a wreck (2026-12-05)
 0zzzzzzx. Earth-bank hedgerows bush_nor_06_bank, bush_nor_07_bank exist with the 12-03 armour (2026-12-05)
@@ -169,6 +170,29 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzz2. Burnt soft units on MP maps are wrecks; K18 and Pz III turret emplacement barrels
+
+Job softwrecks. Owner: "fix them". Script build/softwrecks/softwrecks.js. Records:
+E:\arsenal-tmp\wave23\softwrecks.records.md. Undo: git. Every figure [T].
+
+| object                              | value          | was                         | now                      |
+| ----------------------------------- | -------------- | --------------------------- | ------------------------ |
+| 38 burnt units on 5 MP maps         | entity         | live def, burnt model       | wreck _xx (no scripts)   |
+| Bedford, Blitz, GMC fuel wrecks     | plates         | live 1.5-2, steel props     | 0-2, no props            |
+| k18 (17 cm K 18) live               | Gun / Gun_rot  | 3 / 0                       | 59 [E] / 7               |
+| k18_xx                              | gun / gun_rot  | 50 / 50                     | 59 / 7 (live)            |
+| pz_turret (Pz III turret, 5 cm)     | gun            | 3                           | 26 [E] (as pz3j, pz3f)   |
+| 4v4_gold_rush King Tiger wreck      | entity         | pz6b_xx (missing)           | sdkfz182b_xx             |
+
+Barrel figures follow the 12-03 rule: measured mean barrel wall x 0.7 [E], the same figure the mod already gives
+that gun elsewhere (170mm_kanone_18 83.6 mm, 50mm_kwk38 37.0 mm).
+Play: the burnt trucks on Burnt, Tobruk, Satsinsgerad and Hill 138 are cover only; they no longer burn or blow
+up again (fuel trucks) and rifles pass them. A K18 or Pz III turret emplacement is no longer broken by any AP
+round or rifle: the barrel takes a round that beats 59 mm (K18) or 26 mm (turret).
+Game checks [T]: load the five maps and 4v4_gold_rush; wrecks in place with their cut parts, no fire, no crew;
+game.log has no Unknown entity or Unsupported entity type line; shoot a K18 barrel with a 37 mm AP gun (no break)
+and a 122 mm AP gun (can break).
 
 ## 0zzzzzzz1. Wreck and soft-object plates: wrecks, boats, carts, tents no longer stop every shot
 

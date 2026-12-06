@@ -1,0 +1,51 @@
+; 2026-12-05 owner: "fix them" (job softwrecks): copy of the base game def (Men of War Assault Squad 2 resource/entity paks, same path), it had no mod copy;
+; only the dated line differs from the base game text
+{game_entity
+	(include "/properties/cannon.ext")
+	{props "vehicle" "cannon" "turret_rotator" "vision_cannon_medium" "muzzle_medium"}
+
+	{simulation {able 0}}
+	{volume "gun" {thickness 26}}	; 2026-12-05 owner: "fix them" (job softwrecks): barrel 26 [E] = 50mm_kwk38 mean wall 37.0 (small scale, measured) x 0.7, as on pz3j.def and pz3f.def, barrel rule (owner: Gun barrel thicknesses should be sourced or approximated; 119.1 measured mean wall x 0.7); was 3 (model own figure)
+
+	{volume "turret"
+		{thickness 45 0.3
+			{front  52}
+			{rear   20}
+			{top    20}
+		}
+	}
+
+	("crew_2_human")
+	{placer	{place "gunner"		{UseVision 0}}}
+	{placer	{place "commander"	{UseVision 0}}}
+	{boarder
+		{anm "gunner"
+			{forward	{end "seat_tankturret_gunner_1" 10}}
+		}
+		{anm "commander"
+			{forward	{end "seat_tankturret_gunner_2" 10}}
+		}
+	}
+	
+	{extender "inventory"
+		{box
+			{item "ammo mgun" 650}
+			{item "ammo bullet50 ap" 50}
+			{item "ammo bullet50 fg" 27}
+		}
+	}
+	{Weaponry
+
+		{place "gun"
+			{weapon "50mm_kwk38" filling "ammo bullet50 ap" 1}
+			("abm_field_gun")
+		}
+		{place "mgun"
+			{weapon "mg34" filled}
+			{basic}
+		}
+
+	}
+	{mass 10000}
+	{Extension "pz_turret.mdl"}
+}

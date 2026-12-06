@@ -27537,16 +27537,18 @@
 	{Link 0x4205 {0x4209 "asl01_f1_w3"}}
 	{Link 0x4207 {0x4209 "asl01_f1_w17"}}
 	{Link 0x4208 {0x4209 "asl01_f1_w18"}}
-	{Inventory 0x306e
-		{box
-			{clear}
-		}
-	}
-	{Inventory 0x687d
-		{box
-			{clear}
-		}
-	}
+	; 2026-12-05 owner: "fix them" (job softwrecks): Inventory block of 0x306e commented out, the unit is now the wreck mk6_xx (a wreck has no inventory, the block would fill the shared empty manager); was live
+;	{Inventory 0x306e
+;		{box
+;			{clear}
+;		}
+;	}
+	; 2026-12-05 owner: "fix them" (job softwrecks): Inventory block of 0x687d commented out, the unit is now the wreck mk6_xx (a wreck has no inventory, the block would fill the shared empty manager); was live
+;	{Inventory 0x687d
+;		{box
+;			{clear}
+;		}
+;	}
 	{Slicer 0x306e
 		{"part2" 0x70f6}
 		{"part4" 0x70f7}

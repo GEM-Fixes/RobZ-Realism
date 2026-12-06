@@ -498,16 +498,18 @@
 			{look_around 0}
 		}
 	}
-	{Brain 0x9f
-		{Properties
-			{fire_mode hold}
-		}
-	}
-	{Brain 0xa0
-		{Properties
-			{fire_mode hold}
-		}
-	}
+	; 2026-12-05 owner: "fix them" (job softwrecks): Brain block of 0x9f commented out, the unit is now the wreck bedford_xx (a wreck is no actor, the engine skips it with an Unsupported entity type warning); was live
+;	{Brain 0x9f
+;		{Properties
+;			{fire_mode hold}
+;		}
+;	}
+	; 2026-12-05 owner: "fix them" (job softwrecks): Brain block of 0xa0 commented out, the unit is now the wreck bedford_xx (a wreck is no actor, the engine skips it with an Unsupported entity type warning); was live
+;	{Brain 0xa0
+;		{Properties
+;			{fire_mode hold}
+;		}
+;	}
 	{Environment "single/2/3-tobruk"}
 	{Helpers
 		{reinforcements

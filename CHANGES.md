@@ -11,6 +11,21 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Burnt soft units on multiplayer maps are wrecks; K18 barrel (2026-12-05, not run)
+
+Script build/softwrecks/softwrecks.js (job softwrecks, rerun safe, dry run without --write); mpwrecks.js has a new
+mode --soft-burnt. No pack, nothing run.
+- Owner 2026-12-05, asked "shall I convert the 38 burnt soft units to wrecks and correct the K18 live barrel?":
+  "fix them".
+- 38 trucks, armoured cars and a gun that the map editor had saved burnt out are now wreck entities: 3v3_burnt
+  and 4v4_burnt 15 each, 3v3_tobruk_outskirts 3, 4v4_satsinsgerad 4, 2v2_the_hill_138 1. They no longer burn,
+  explode or carry crew; live trucks and guns on the maps are untouched.
+- Leftover inventory and AI blocks of units that are now wrecks (116 + 2, also from the tank and plane job) are
+  commented out.
+- 17 cm K 18: barrel 3 to 59 mm and cradle 0 to 7 (as the 17 cm Kanone), wreck the same. Pz III turret
+  emplacement barrel 3 to 26 mm (as the Pz III 5 cm gun).
+- 4v4_gold_rush: the King Tiger wreck that named a missing entity now shows (sdkfz182b_xx).
+
 ## Wreck and soft-object plates: no more bounces off wrecks, boats, carts, tents (2026-12-05, not run)
 
 Script build/wreckplates/wreckplates.js (job wreckplates, rerun safe, dry run without --write). No pack, nothing run.

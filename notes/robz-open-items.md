@@ -8698,6 +8698,9 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   wrecks in place, no fire or explosion at start, no crew or repair, units path around them, shells
                   stop on them; game.log has no Unknown entity / SetSkeleton failed for a _xx name.
                   Records: E:/arsenal-tmp/wave23/mpwrecks.records.md.
+                  21:42 2026-12-05 (job softwrecks): OPEN (3) settled, gold_rush now places sdkfz182b_xx (N-312). Found
+                  after: 78 scene {Inventory uid} blocks of these wrecks in 9 map files were left live; commented out
+                  (N-312). Slicer blocks stay (cut parts). Still [T].
             N-305 RESULT 21:18 2026-12-05 wreck and soft-object plates (job wreckplates). Owner: "Some wreck or look
                   like wreck entities like the truck on medvedovka would bounce shots. Is that fixed now?" then
                   "check other issues like this". DONE [T]: build/wreckplates/ (audit.js, classify.js, mapscan.js
@@ -8711,14 +8714,47 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   debris _x 200 mm; elevator, tube and dok debris _x 30-50 mm above the intact object; sfh18_xx
                   part1-5 and gun_rot1 15 mm; k18_xx gun 50 mm (live gun 3 looks low). My pick: crates and beams
                   to the hollow-box rule 2, barrels keep (liquid fill), debris _x to the intact figure.
+                  21:42 (job softwrecks): k18 part settled, live gun 59 and wreck gun 59 (N-311). Rest still open.
             N-307 OPEN 21:18 2026-12-05 editor-saved destroyed cars, trucks and guns on MP maps (38 blocks on 5 maps:
                   3v3_burnt, 4v4_burnt 15 each, 3v3_tobruk_outskirts 3, 4v4_satsinsgerad 4, 2v2_the_hill_138 1).
                   Live actors with the live plates and scripts (can burn or explode again). My pick: make them
                   _xx wrecks with the mpwrecks method. Not converted (brief).
+                  21:42 (job softwrecks): DONE, owner "fix them": all 38 converted, see N-310. Still [T].
             N-308 TEST 21:18 2026-12-05 wreckplates game checks: Medvedovka dtruck1 wreck with rifles and a tank gun
                   (no bounce); Blitz, ZiS-5 wreck, a boat, a cart, tent-01 with rifles (pass) and HE (burst);
                   game.log has no "Incorrect thickness" or keyword line for the changed defs.
                   Records: E:/arsenal-tmp/wave23/wreckplates.records.md.
+            N-310 RESULT 21:42 2026-12-05 burnt soft units on MP maps are wrecks (job softwrecks). Owner, asked
+                  "shall I convert the 38 burnt soft units to wrecks and correct the K18 live barrel?": "fix them".
+                  DONE [T]: build/mpwrecks/mpwrecks.js mode --soft-burnt, run by build/softwrecks/softwrecks.js (rerun
+                  safe, second run 0). Only units the editor saved as destroyed (SkeletonSrc _xx); live usable cars,
+                  trucks and guns stay live. 38 blocks: 3v3_burnt 15, 4v4_burnt 15, 3v3_tobruk_outskirts 3,
+                  4v4_satsinsgerad 4, a_frontlines/2v2_the_hill_138 1. Wrecks: bedford_xx 26, blitz3_6eng_xx 4,
+                  gmc_fuel_xx 5, sdkfz234_xx 2, qf6_xx 1 (all the saved SkeletonSrc name; defs exist, models found).
+                  Same uid, Position, xform, Constrain, TexMod, UseDecal; actor lines dropped. No MID or Link use;
+                  .mi Tags lines kept (armored_car 0xbea; tobruk ammo_normal_load, gun_brake, destroyed). Plates:
+                  truck wrecks 0-2 mm (soft), sdkfz234_xx keeps live armour 8-30, qf6_xx barrel 29. Skipped 0.
+            N-311 RESULT 21:42 2026-12-05 K18 barrel and other thin live barrels (job softwrecks), "fix them".
+                  k18 is the 17 cm Kanone 18 (weapon 170mm_Kanone_18, donor 17cm_kanone), not a 10 cm gun. Live Gun
+                  3 -> 59 [E] (barrel rule: measured mean wall 83.6 x 0.7, the figure 17cm_kanone.def has), Gun_rot
+                  0 -> 7 (cradles 7). k18_xx gun 50 -> 59, gun_rot 50 -> 7. Other live barrels under 5 mm on guns:
+                  pz_turret (Pz III turret emplacement, 50mm_kwk38) 3 -> 26 [E] as pz3j / pz3f (base def copied to the
+                  mod path). Left by rule: brixia45 2.5 (mortar, sourced), 2_inch_mk_ii 3, 60mm_brandt_usa 3.5
+                  (mortar tubes), nebelwerfer41 / 41_2 3, land_mattress 2 (rocket tubes and frames kept).
+                  Scripts: nothing reads the figure; cannon.inc gun pierce rows (break roll, bighit destroy) now fire
+                  only when a round beats 59 mm; the bighit test (bullet_hit) and blast wear do not use it.
+            N-312 RESULT 21:42 2026-12-05 orphan scene blocks and gold rush (job softwrecks), "fix them". 116
+                  {Inventory uid} blocks (38 soft + 78 left by mpwrecks) and 2 {Brain uid} blocks (tobruk combat.mi)
+                  that name a unit now a wreck: commented out with a dated line. Inventory on an entity without an
+                  inventory extender goes into the shared empty manager (eInventoryTypes.cpp:58); Brain needs an actor
+                  (eSceneSerialize.cpp:593). Slicer blocks kept. 4v4_gold_rush pz6b_xx (no def) -> sdkfz182b_xx, the
+                  King Tiger wreck with model pz6b_xx.mdl (live sdkfz182b uses pz6b.mdl). milint same, dupcheck OK.
+            N-313 TEST 21:42 2026-12-05 softwrecks game checks: load 3v3_burnt, 3v3_tobruk_outskirts,
+                  4v4_satsinsgerad, 2v2_the_hill_138, 4v4_gold_rush, 5v5_stalingrad_tractor_factory; wrecks stand in
+                  place with their cut parts, no fire or fuel-truck blast, no crew, repair or capture; rifles pass the
+                  truck wrecks; game.log has no Unknown entity, Unsupported entity type or SetSkeleton line. K18 and
+                  pz_turret in the editor: rifles and small AP no longer break the gun; a big AP hit can.
+                  Records: E:/arsenal-tmp/wave23/softwrecks.records.md.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

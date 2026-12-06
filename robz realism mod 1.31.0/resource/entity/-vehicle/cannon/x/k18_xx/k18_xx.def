@@ -18,11 +18,13 @@
 	{Volume "part1"
 	}
 	{Volume "gun_rot"
-		{Thickness 50}
+		;{Thickness 50}
+		{thickness 7}	; 2026-12-05 owner: "fix them" (job softwrecks): wreck cradle follows the live K18 Gun_rot 7, was {Thickness 50}
 		{able {obstacle 0}}
 	}
 	{Volume "gun"
-		{Thickness 50}
+		;{Thickness 50}
+		{thickness 59}	; 2026-12-05 owner: "fix them" (job softwrecks): wreck barrel follows the live K18 Gun 59 [E], was {Thickness 50}
 		{able {obstacle 0}}
 	}
 }

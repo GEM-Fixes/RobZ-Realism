@@ -32258,186 +32258,16 @@
 		{xform zl -4.92}
 		{Constrain surface}
 	}
-	{Entity "gmc_fuel" 0x898
+	{Entity "gmc_fuel_xx" 0x898
+		; 2026-12-05 owner: "fix them" (job softwrecks): was the editor-saved destroyed gmc_fuel (Player 0, MID 10008) with SkeletonSrc gmc_fuel_xx, now the wreck entity gmc_fuel_xx (plain game_entity: no crew, script or score); dropped: SkeletonSrc Volume Armor Placer Extender Player MID Able Chassis Component
 		{Position 362.89 7919.75 53.62}
 		{xform zl -55.72 y 1.47 zw -153.41}
-		{SkeletonSrc "gmc_fuel_xx"}
 		{Constrain surface}
 		{TexMod
 			{"/texture/common/model/gmc_xx" "2"}
 			{"/texture/common/model/all_wheels01_x" "2"}
 		}
 		{UseDecal 0}
-		{Volume "body-1"
-			{able {touch 0}}
-		}
-		{Volume "body-2"
-			{able {touch 0}}
-		}
-		{Volume "body-5"
-			{able {touch 0}}
-		}
-		{Volume "body"
-			{able {touch 0}}
-		}
-		{Volume "cabin"
-			{able {touch 0}}
-		}
-		{Volume "engine"
-			{able {touch 0}}
-		}
-		{Volume "wheelleft1"
-			{able {touch 0}{nowounddecal 0}}
-		}
-		{Volume "wheelleft2"
-			{able {touch 0}{nowounddecal 0}}
-		}
-		{Volume "wheelleft3"
-			{able {touch 0}{nowounddecal 0}}
-		}
-		{Volume "wheelright2"
-			{able {touch 0}{nowounddecal 0}}
-		}
-		{Volume "wheelright3"
-			{able {touch 0}{nowounddecal 0}}
-		}
-		{Armor
-			{wounds
-				{damage "wheelright1" -2.18593 1
-					{matrix
-						{pos -3.816 8.681 2.164}
-						{nxform 2.961 2.793 -1.157}
-					}
-				}
-				{damage "body" -0.793506 1
-					{matrix
-						{pos 60.989 -15.53 -18.962}
-						{nxform 1.394 1.707 1.518}
-					}
-				}
-				{damage "engine" -0.205536 1
-					{matrix
-						{pos 12.776 -15.264 -19.977}
-						{nxform 1.346 1.571 1.639}
-					}
-				}
-				{damage "cabin" -2.58594 1
-					{matrix
-						{pos 5.576 -20.679 -21.274}
-						{nxform 1.355 1.738 1.821}
-					}
-				}
-				{damage "body-1" -1.39242 1
-					{matrix
-						{pos 33.487 -27.032 -11.307}
-						{nxform 1.266 1.749 1.983}
-					}
-				}
-				{damage "cabin" 0.253675 1
-					{matrix
-						{pos -14.075 -4.299 -19.207}
-						{nxform 0.853 1.545 -0.12}
-					}
-				}
-				{damage "wheelright2" -2.15698 1
-					{matrix
-						{pos 1.258 7.482 1.829}
-						{nxform 1.898 0.206 -2.566}
-					}
-				}
-				{damage "wheelleft2" -2.35746 1
-					{matrix
-						{pos 5.119 -11.176 9.116}
-						{nxform 2.362 2.908 2.509}
-					}
-				}
-				{damage "body" 2.76038 1
-					{matrix
-						{pos -25.937 5.234 -11.648}
-						{nxform 0.912 1.827 2.487}
-					}
-				}
-				{damage "wheelleft1" 0.514004 1
-					{matrix
-						{pos 35.266 -5.393 35.349}
-						{nxform 2.872 -0.403 0.81}
-					}
-				}
-				{damage "wheelright3" 2.95463 1
-					{matrix
-						{pos -2.643 -0.087 7.243}
-						{nxform 1.407 0.145 -2.587}
-					}
-				}
-				{damage "wheelleft3" -0.132763 1
-					{matrix
-						{pos 4.035 -8.182 3.203}
-						{nxform 2.285 -3.11 2.595}
-					}
-				}
-				{damage "body-2" 2.67502 1
-					{matrix
-						{pos -2.128 18.482 2.685}
-						{nxform 1.469 2.178 1.829}
-					}
-				}
-				{damage "body-5" -0.66055 1
-					{matrix
-						{pos -11.879 25.43 -0.856}
-						{nxform 1.079 2.111 2.504}
-					}
-				}
-			}
-		}
-		{Placer
-			{State "driver" {Broken}}
-			{State "commander" {Broken}}
-		}
-		{Extender "enumerator"
-			{number 49}
-		}
-		{Player 0}
-		{MID 10008}
-		{Able "-repaired" "-select" "exploded"}
-		{Chassis
-			{Broken}
-			{FuelBag
-				{Remain 0}
-			}
-		}
-		{Component "body"
-			{State destroyed}
-		}
-		{Component "bodyback"
-			{State destroyed}
-		}
-		{Component "cabin"
-			{State destroyed}
-		}
-		{Component "engine"
-			{State destroyed}
-		}
-		{Component "fuel"
-			{State destroyed}
-		}
-		{Component "wheelright1"
-			{State destroyed}
-		}
-		{Component "wheelleft1"
-			{State destroyed}
-		}
-		{Component "wheelright2"
-			{State destroyed}
-		}
-		{Component "wheelleft2"
-			{State destroyed}
-		}
-		{Component "wheelright3"
-			{State destroyed}
-		}
-		{Component "wheelleft3"
-			{State destroyed}
-		}
 	}
 	{Entity "smoke_aero_dead_big" 0x3c04
 		{Position 351.19 8192.15 40.51}
@@ -102904,11 +102734,12 @@
 	{Link 0x4e4c {0x4e4d "3"}}
 	{Link 0x2bca {0x35f7 "04"}}
 	{Link 0x2bce {0x35f7 "08"}}
-	{Inventory 0x898
-		{box
-			{clear}
-		}
-	}
+	; 2026-12-05 owner: "fix them" (job softwrecks): Inventory block of 0x898 commented out, the unit is now the wreck gmc_fuel_xx (a wreck has no inventory, the block would fill the shared empty manager); was live
+;	{Inventory 0x898
+;		{box
+;			{clear}
+;		}
+;	}
 	{Inventory 0x6123
 		{box
 			{clear}

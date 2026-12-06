@@ -82837,19 +82837,21 @@
 	{Link 0x717f {0x7183 "27"}}
 	{Link 0x7180 {0x7183 "28"}}
 	{Link 0x7181 {0x7183 "29"}}
-	{Inventory 0x3801
-		{box
-			{clear}
-			{item "repair_kit" 2 {cell 0 0}}
-			{item "can" filling "fuel" 60 {cell 4 0}}
-			{item "springfield_belt" "ammo" 1600 {cell 0 5}}
-		}
-	}
-	{Inventory 0x6402
-		{box
-			{clear}
-		}
-	}
+	; 2026-12-05 owner: "fix them" (job softwrecks): Inventory block of 0x3801 commented out, the unit is now the wreck m24_xx (a wreck has no inventory, the block would fill the shared empty manager); was live
+;	{Inventory 0x3801
+;		{box
+;			{clear}
+;			{item "repair_kit" 2 {cell 0 0}}
+;			{item "can" filling "fuel" 60 {cell 4 0}}
+;			{item "springfield_belt" "ammo" 1600 {cell 0 5}}
+;		}
+;	}
+	; 2026-12-05 owner: "fix them" (job softwrecks): Inventory block of 0x6402 commented out, the unit is now the wreck m8_xx (a wreck has no inventory, the block would fill the shared empty manager); was live
+;	{Inventory 0x6402
+;		{box
+;			{clear}
+;		}
+;	}
 	{Inventory 0xfcf
 		{box
 			{clear}
@@ -82860,19 +82862,21 @@
 			{clear}
 		}
 	}
-	{Inventory 0x30cb
-		{box
-			{clear}
-			{item "repair_kit" 2 {cell 0 0}}
-			{item "can" filling "fuel" 60 {cell 4 0}}
-			{item "springfield_belt" "ammo" 1600 {cell 0 5}}
-		}
-	}
-	{Inventory 0x4178
-		{box
-			{clear}
-		}
-	}
+	; 2026-12-05 owner: "fix them" (job softwrecks): Inventory block of 0x30cb commented out, the unit is now the wreck m24_xx (a wreck has no inventory, the block would fill the shared empty manager); was live
+;	{Inventory 0x30cb
+;		{box
+;			{clear}
+;			{item "repair_kit" 2 {cell 0 0}}
+;			{item "can" filling "fuel" 60 {cell 4 0}}
+;			{item "springfield_belt" "ammo" 1600 {cell 0 5}}
+;		}
+;	}
+	; 2026-12-05 owner: "fix them" (job softwrecks): Inventory block of 0x4178 commented out, the unit is now the wreck pz3_m_xx (a wreck has no inventory, the block would fill the shared empty manager); was live
+;	{Inventory 0x4178
+;		{box
+;			{clear}
+;		}
+;	}
 	{Inventory 0x21bf
 		{box
 			{clear}

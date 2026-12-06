@@ -68217,21 +68217,24 @@
 			{item "mortar107" "he" "ammo" 8 {cell 4 4}}
 		}
 	}
-	{Inventory 0xb66
-		{box
-			{clear}
-		}
-	}
-	{Inventory 0xb67
-		{box
-			{clear}
-		}
-	}
-	{Inventory 0x2c08
-		{box
-			{clear}
-		}
-	}
+	; 2026-12-05 owner: "fix them" (job softwrecks): Inventory block of 0xb66 commented out, the unit is now the wreck p-51mustang_xx (a wreck has no inventory, the block would fill the shared empty manager); was live
+;	{Inventory 0xb66
+;		{box
+;			{clear}
+;		}
+;	}
+	; 2026-12-05 owner: "fix them" (job softwrecks): Inventory block of 0xb67 commented out, the unit is now the wreck bf109g_xx (a wreck has no inventory, the block would fill the shared empty manager); was live
+;	{Inventory 0xb67
+;		{box
+;			{clear}
+;		}
+;	}
+	; 2026-12-05 owner: "fix them" (job softwrecks): Inventory block of 0x2c08 commented out, the unit is now the wreck ju-87_xx (a wreck has no inventory, the block would fill the shared empty manager); was live
+;	{Inventory 0x2c08
+;		{box
+;			{clear}
+;		}
+;	}
 	{Slicer 0x1f08
 		{"piece0"}
 		{"piece1"}

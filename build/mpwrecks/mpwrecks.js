@@ -27,9 +27,16 @@
 // first line; brace balance and the line-end kind of the file are checked before every write; the file is read
 // again right before writing and the write is refused if it changed since the scan (another job).
 //
-// Usage:   node mpwrecks.js [--write] [--keep-editor-wrecks] [--mod <mod folder>] [--game <AS2 install>]
+// Mode --soft-burnt (job softwrecks, 2026-12-05, owner asked "shall I convert the 38 burnt soft units to wrecks", answer
+// "fix them"): the same steps for units that are NOT tanks or planes (cars, trucks, half-tracks and armoured cars,
+// guns, every other -vehicle class), and ONLY blocks the editor saved as destroyed ({SkeletonSrc "<name>_x"} or
+// "_xx"). Live, usable cars, trucks and guns stay live. Wreck = the SkeletonSrc name; if that has no def, <name>_xx,
+// then <name>_x. The comment line quotes "fix them" and carries (job softwrecks).
+//
+// Usage:   node mpwrecks.js [--write] [--keep-editor-wrecks] [--soft-burnt] [--mod <mod folder>] [--game <AS2 install>]
 //            --write                write the files (default: report only)
 //            --keep-editor-wrecks   leave blocks that already carry {SkeletonSrc "..._xx"} (editor-saved destroyed form)
+//            --soft-burnt           soft mode above (editor-saved destroyed non-tank, non-plane units only)
 // Output:  table: map | file | line | old entity | uid | new form ; then skipped units with the reason; then totals.
 // Exit:    0 OK, 1 a check failed, 2 setup error.
 // =====================================================================================================================
@@ -44,12 +51,14 @@ const MOD   = opt('--mod', path.resolve(__dirname, '../../robz realism mod 1.31.
 const GAME  = opt('--game', 'F:/SteamLibrary/steamapps/common/Men of War Assault Squad 2');
 const WRITE = argv.includes('--write');
 const KEEP_EDITOR = argv.includes('--keep-editor-wrecks');
+const SOFT = argv.includes('--soft-burnt');
 const die = (m, c = 2) => { console.error('mpwrecks: ' + m); process.exit(c); };
 
-const OWNER = 'Make all planes and tanks on multiplayer maps destroyed';
-const MARK  = '(job mpwrecks)';
+const OWNER = SOFT ? 'fix them' : 'Make all planes and tanks on multiplayer maps destroyed';
+const MARK  = SOFT ? '(job softwrecks)' : '(job mpwrecks)';
 const MODES = /^(battle_zones|battle_zones_8x8|captureflag|combat|cooperative|frontline)\.mi$/i;
-const CLASS = /^-vehicle\/(tank_light|tank_medium|tank_heavy|airborne)\//;
+const CLASS = SOFT ? /^-vehicle\/((?!tank_light\/|tank_medium\/|tank_heavy\/|airborne\/)[^/]+)\//
+                   : /^-vehicle\/(tank_light|tank_medium|tank_heavy|airborne)\//;
 const KEEP  = new Set(['position', 'xform', 'constrain', 'texmod', 'usedecal']);
 
 // ---- zip reading (central directory, deflate or store; same as build/dupcheck) ---------------------------------------
@@ -186,6 +195,7 @@ for (const file of files) {
     const kids = nd.kids;
     const skel = kids.find((k) => k.kw === 'SkeletonSrc');
     const editorForm = !!(skel && /_xx?$/i.test(skel.str || ''));
+    if (SOFT && !editorForm) continue;                           // soft mode: live, usable units stay live
     const midNode = kids.find((k) => k.kw === 'MID');
     const mid = midNode ? (/\{MID\s+(\d+)/.exec(t.slice(midNode.start, midNode.end)) || [])[1] : null;
     const player = (() => { const k = kids.find((x) => x.kw === 'Player'); return k ? (/\{Player\s+(-?\d+)/.exec(t.slice(k.start, k.end)) || [])[1] : null; })();
@@ -198,7 +208,8 @@ for (const file of files) {
     if (uidRe.test(t)) why.push('uid in a Link line');
     if (mid) for (const [f, s] of miText) if (new RegExp('\\b' + mid + '\\b').test(s)) why.push('MID ' + mid + ' in ' + f);
     // wreck
-    const wreck = editorForm ? skel.str.toLowerCase() : name + '_xx';
+    let wreck = editorForm ? skel.str.toLowerCase() : name + '_xx';
+    if (SOFT && !defOf.has(wreck)) wreck = [name + '_xx', name + '_x'].find((w) => defOf.has(w)) || wreck;
     const prob = wreckProblem(wreck);
     if (prob) why.push('wreck: ' + prob);
     if (why.length) { skips.push({ ...base, why: why.join('; ') }); continue; }
@@ -264,6 +275,11 @@ if (skips.length) {
   for (const s of skips) console.log('  ' + pad(s.map, 34) + pad(path.basename(s.file), 16) + pad(s.line, 7) + pad(s.name, 18) + pad(s.uid, 8) + s.why);
 }
 const cnt = (f) => rows.filter(f).length;
+if (SOFT) {
+  const byCls = {}; for (const r of rows) byCls[r.cls] = (byCls[r.cls] || 0) + 1;
+  console.log('\ntotal (soft mode): ' + rows.length + ' editor-saved destroyed blocks in ' + writes.length + ' files (' +
+    new Set(rows.map((r) => r.map)).size + ' maps); by class ' + JSON.stringify(byCls) + '; skipped ' + skips.length);
+} else
 console.log('\ntotal: ' + rows.length + ' blocks in ' + writes.length + ' files (' + new Set(rows.map((r) => r.map)).size + ' maps); planes ' +
   cnt((r) => r.cls === 'airborne') + ', tanks ' + cnt((r) => r.cls !== 'airborne') + ' (live ' + cnt((r) => !r.editorForm) +
   ', editor-saved destroyed ' + cnt((r) => r.editorForm) + '); skipped ' + skips.length);
