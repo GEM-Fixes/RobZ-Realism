@@ -24,10 +24,10 @@
 			{spawn "grenade_at_shellhole" terrain_texmod}
 			else stuff "grenade big"
 			{spawn "ex_grenade_big"}
-			{spawn "grenade_at_shellhole#ground"}
+			{spawn "grenade_at_shellhole"}	; 2026-12-05 owner: "Clear up log errors": was grenade_at_shellhole#ground (spawn does not split #), no entity of that name (log: can not spawn entity)
 			else stuff "grenade"
 			{spawn "ex_grenade_sm"}
-			{spawn "grenade_shellhole#ground"}
+			{spawn "grenade_shellhole"}	; 2026-12-05 owner: "Clear up log errors": was grenade_shellhole#ground (spawn does not split #), no entity of that name (log: can not spawn entity)
 			else stuff "beam"
 			{spawn "ex_bul_beam"}
 			else stuff "plasma"

@@ -51,7 +51,7 @@
 			else stuff "mortar_flaer"
 			{spawn "mortar_explosion_flaer"}
 			else stuff "mortar_explosion"
-			{spawn "ex_fg_mortar_medium_w"}
+			{spawn "ex_fg_medium_mortar_w"}	; 2026-12-05 owner: "Clear up log errors": was ex_fg_mortar_medium_w, no entity of that name (log: can not spawn entity)
 			{spawn "grenade_at_shellhole" terrain_texmod}
 
 			else stuff "mortar_60_flare"

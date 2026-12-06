@@ -377,7 +377,7 @@
 		{spawn "grenade_at_shellhole" terrain_texmod}
 	}
 	{on contact
-		{spawn "ex_stone_hit_small"}
+		{spawn "ex_stone_hit_br_small"}	; 2026-12-05 owner: "Clear up log errors": was ex_stone_hit_small, no entity of that name (log: can not spawn entity)
 		{call "explosion"}
 	}
 }
@@ -401,7 +401,7 @@
 		{spawn "grenade_at_shellhole" terrain_texmod}
 	}
 	{on contact
-		{spawn "ex_stone_hit_small"}
+		{spawn "ex_stone_hit_br_small"}	; 2026-12-05 owner: "Clear up log errors": was ex_stone_hit_small, no entity of that name (log: can not spawn entity)
 		{call "explosion"}
 	}
 }

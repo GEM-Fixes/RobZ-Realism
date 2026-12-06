@@ -11,6 +11,22 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Game log clean-up: missing crater, smoke material, wrong spawn and ammo names (2026-12-05, not run)
+
+Owner 2026-12-05: "fix issues and build tools as needed", "Clear up log errors"; on smoke: "add some transparent
+material". Script build/logclean/logclean.js (job logclean, rerun safe, --check). No gameplay value changes.
+- crater_small_land: its only def sat under resource/texture, where entity names are not read, so 23 terrain effect
+  lines spawned nothing. Copy of its 6 files at entity/landscape/cut_entity/crater_small_land (original kept).
+- Smoke zones (smoke_zone_body.inc, smoke_zone_body_2.inc, smoke_zone_big, smoke_zone_wp, smoke_zone_wp_small):
+  {material "dummy"} uncommented. dummy is empty (engine default values); collider smokezone and able unchanged.
+- Spawn names with no entity: ice.inc ex_fg_medium_mortar_w; explosive.inc x2 ex_stone_hit_br_small; human.inc
+  bloodsparks_small2; rock.inc grenade_at_shellhole, grenade_shellhole (spawn does not split #ground).
+- Flak 36 37 mm shells (-ammo/-ger defs): stuff tags bullet37 ger zenite (fg), the underscore matched no ammo.
+- np_sdkfz234_4.def: enumerator extender commented out (the model has no number bones). Test map multi/test: breed
+  mp/ger/fallschirm_pzfst (gone) -> mp/ger/ger_fallschirm_pzfst_stg.
+- Left for the owner: pather.set snow lines, tank.inc airborne spawner sound paths, 32 duplicate entity defs.
+- All [T]. Open items N-254 to N-256. Records E:/arsenal-tmp/wave23/logclean.records.md.
+
 ## Ostfront (ger2) engineering truck: shovels added; truck and mine disposal at 1.5 x other sides (2026-12-05, not run)
 
 Owner 2026-12-05: "Add missing shovels to ostfront engineering truck, its engineering truck and mine disposal experts

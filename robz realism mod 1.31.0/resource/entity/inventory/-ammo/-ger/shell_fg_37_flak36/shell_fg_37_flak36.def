@@ -4,7 +4,7 @@
 	{collider "ammo"}
 	("vol_plate_hit" name(body) mm(4))
 	{extender "stuff"
-		{item "bullet37_ger zenite fg"}
+		{item "bullet37 ger zenite fg"}	; 2026-12-05 owner: "Clear up log errors": was bullet37_ger zenite fg, no ammo has that tag (log: No Stuff found); the same def under -ammo already reads bullet37 ger zenite fg
 	}
 	{props "steel" "explosive_stuff"}
 	{Extension "shell_fg_37_flak36.mdl"}

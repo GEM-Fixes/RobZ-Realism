@@ -260,7 +260,7 @@
 			}
 			else
 			{if name "head"
-				{spawn "bloodsparks_small02" "head"}
+				{spawn "bloodsparks_small2" "head"}	; 2026-12-05 owner: "Clear up log errors": was bloodsparks_small02, no entity of that name (log: can not spawn entity)
 			}
 			{health_damage_blow
 				{effects "" "hit" "hit" "die" "die"}

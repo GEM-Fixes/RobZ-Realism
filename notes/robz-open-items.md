@@ -8586,6 +8586,30 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   the kamikaze class the model has (older gap); my pick add it in a tools job. Game checks: ger2
                   buy panel truck 375, sappers 105; truck inventory shows 10 spades; truck kill scores 375.
                   Records: E:/arsenal-tmp/wave23/ostengineer.records.md.
+            N-254 RESULT 19:24 2026-12-05 game log clean-up (job logclean), owner: "fix issues and build tools
+                  as needed", "Clear up log errors"; smoke: "add some transparent material". DONE [T]:
+                  build/logclean/logclean.js (rerun safe, --check). (1) crater_small_land copied to
+                  entity/landscape/cut_entity/crater_small_land (texture copy kept; 23 spawn lines had no entity);
+                  (2) {material "dummy"} uncommented in 5 smoke zone files (empty material = engine default, so
+                  shots and sight unchanged); (3) spawn names: ice.inc:54, explosive.inc:380/404, human.inc:263,
+                  rock.inc:27/30; (4) flak 36 -ger shell stuff tags bullet37 ger zenite (fg); (5) np_sdkfz234_4
+                  enumerator off (no number bones); (6) test map breed ger_fallschirm_pzfst_stg. Already fixed in
+                  the tree: health 275% (N-253), emit_on_sink (N-251). Base game or engine noise left: see
+                  records. Game checks [T]: shell into grass, snow, mud gives a small crater; smoke grenade and WP
+                  smoke still block sight, shots pass; mortar on ice and rock; head hit blood; Flak 36 crate
+                  ammo; game.log free of the fixed lines. Records: E:/arsenal-tmp/wave23/logclean.records.md.
+            N-255 OPEN 19:24 2026-12-05 pather.set snow lines (job logclean). RobZ uncommented 13 "snow" lines;
+                  the engine knows no ground type snow, so each line writes the undef ground cost instead (log:
+                  unknown terrain_pp type, 559 lines). OWNER choice: comment them out as base does, or leave;
+                  pick: comment out, then test pathing on a winter map. Also left: tank.inc airborne_spawner
+                  blocks name sound vehicle/engine/1 and vehicle/tracks/1 (no such folders, 24 lines, file of
+                  another job); pick: point them at the base engine and track folders in a tank.inc job.
+            N-256 OPEN 19:24 2026-12-05 duplicate entity defs (job logclean). 32 names with two defs of other
+                  content (only one loads): 28 RobZ vs RobZ (np_sdkfz251_1 group, t34 x / xx, bur and bush_nor,
+                  haversacks, breda_30, beretta_m_1934, vickers_mgun, ammo_mortar120_fg, helmet_usa_marine,
+                  browningm2hb_m2_xx), 4 RobZ vs base (beret_eng, tree, wire_left_b, wire_right_b); type94 is
+                  N-252. Fixing means removing or renaming one copy. OWNER choice: a job that compares each pair
+                  and keeps the meant one; pick: yes, one pair at a time. List: logclean.records.md.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

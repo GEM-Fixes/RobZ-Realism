@@ -19,9 +19,9 @@
 	{targetClass "armoredcar" "ap fg bullet"}
 	{targetSelector "tank"}
 
-	{extender "enumerator"
-		{digit_folder "ger"}
-	}
+	;{extender "enumerator"	; 2026-12-05 owner: "Clear up log errors": enumerator extender commented out, the model sdkfz234_4.mdl has no number bones and no number plate, so it drew nothing (log: enumerator bones); was active
+	;	{digit_folder "ger"}
+	;}
 	{extension "crew.ext"}
 	{sensor
 		{visor "main"
