@@ -1,0 +1,9 @@
+; skg_p3.set - short alias breed of mp/ger/ger_pzgren_pio3 (same soldier, nothing of its own)
+;   2026-12-06 owner: "Do 1" - short alias breeds for the pioneers of the card sturmkampfgruppe_hero(ger),
+;   so its {content} stays under 512 bytes (longer content crashes the game at match load). Was no such file.
+;   The whole breed comes from the original file through the include below: change the soldier there, not here.
+;   Also keyed by this name, keep in step with ger_pzgren_pio3:
+;     name text   localization/desc/mod/human/ger.inc   {"skg_p3" ...}
+;     soldier card resource/set/multiplayer/units/soldiers.set   {"mp/ger/skg_p3" ...}
+;   Used only by the card sturmkampfgruppe_hero(ger) (resource/set/multiplayer/units/ger/vehicles_44.set).
+(include "/set/breed/mp/ger/ger_pzgren_pio3.set")

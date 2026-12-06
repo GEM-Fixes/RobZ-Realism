@@ -148,6 +148,8 @@
 {"ger_jager_sl_stg_asst" "<c(c3baae)>Jäger SL Asst. [Obergefreiter]"}
 ; [new] first in card "pzgren_pios(ger)" ger/squad1 cost 223 | units/ger/squads_44.set:46 | in 2 cards
 {"ger_pzgren_pio_sl" "<c(c3baae)>Panzergrenadier Pionier Gruppenführer [Unteroffizier]"}
+; 2026-12-06 owner: "Do 1" - alias key of ger_pzgren_pio_sl (short alias breed for sturmkampfgruppe_hero(ger)), same text, keep in step: was no such key
+{"skg_sl" "<c(c3baae)>Panzergrenadier Pionier Gruppenführer [Unteroffizier]"}
 ; [new] first in card "sturmgrens_44(ger)" ger/squad1 cost 134 | units/ger/squads_44.set:20 | in 2 cards
 {"ger_sturmgren_sl_asst" "<c(c3baae)>Sturmgrenadier SL Asst. [Obergefreiter]"}
 ; [new] first in card "stormtroopers_44(ger)" ger/squad1 cost 226 | units/ger/squads_44.set:48 | in 2 cards
@@ -450,18 +452,32 @@
 {"ger_at_miner" "<c(c3baae)>Pionier (AT Mines)"}
 ; [new] first in card "pzgren_pios(ger)" ger/squad1 cost 223 | units/ger/squads_44.set:46
 {"ger_pzgren_pio_at" "<c(c3baae)>Panzergrenadier Pionier Panzerschreck Schütze"}
+; 2026-12-06 owner: "Do 1" - alias key of ger_pzgren_pio_at (short alias breed for sturmkampfgruppe_hero(ger)), same text, keep in step: was no such key
+{"skg_at" "<c(c3baae)>Panzergrenadier Pionier Panzerschreck Schütze"}
 ; [new] first in card "pzgren_pios(ger)" ger/squad1 cost 223 | units/ger/squads_44.set:46 | in 2 cards
 {"ger_pzgren_pio_flamer" "<c(c3baae)>Panzergrenadier Flammenwerfer Schütze"}
+; 2026-12-06 owner: "Do 1" - alias key of ger_pzgren_pio_flamer (short alias breed for sturmkampfgruppe_hero(ger)), same text, keep in step: was no such key
+{"skg_fl" "<c(c3baae)>Panzergrenadier Flammenwerfer Schütze"}
 ; [new] first in card "pzgren_pios(ger)" ger/squad1 cost 223 | units/ger/squads_44.set:46 | in 2 cards
 {"ger_pzgren_pio_mg" "<c(c3baae)>Panzergrenadier Pionier MG-Schütze"}
+; 2026-12-06 owner: "Do 1" - alias key of ger_pzgren_pio_mg (short alias breed for sturmkampfgruppe_hero(ger)), same text, keep in step: was no such key
+{"skg_mg" "<c(c3baae)>Panzergrenadier Pionier MG-Schütze"}
 ; [new] first in card "pzgren_pios(ger)" ger/squad1 cost 223 | units/ger/squads_44.set:46 | in 2 cards
 {"ger_pzgren_pio_mg_asst" "<c(c3baae)>Panzergrenadier Pionier MG Asst."}
+; 2026-12-06 owner: "Do 1" - alias key of ger_pzgren_pio_mg_asst (short alias breed for sturmkampfgruppe_hero(ger)), same text, keep in step: was no such key
+{"skg_ma" "<c(c3baae)>Panzergrenadier Pionier MG Asst."}
 ; [new] first in card "pzgren_pios(ger)" ger/squad1 cost 223 | units/ger/squads_44.set:46 | in 2 cards
 {"ger_pzgren_pio1" "<c(c3baae)>Panzergrenadier Pionier"}
+; 2026-12-06 owner: "Do 1" - alias key of ger_pzgren_pio1 (short alias breed for sturmkampfgruppe_hero(ger)), same text, keep in step: was no such key
+{"skg_p1" "<c(c3baae)>Panzergrenadier Pionier"}
 ; [new] first in card "pzgren_pios(ger)" ger/squad1 cost 223 | units/ger/squads_44.set:46 | in 2 cards
 {"ger_pzgren_pio2" "<c(c3baae)>Panzergrenadier Pionier"}
+; 2026-12-06 owner: "Do 1" - alias key of ger_pzgren_pio2 (short alias breed for sturmkampfgruppe_hero(ger)), same text, keep in step: was no such key
+{"skg_p2" "<c(c3baae)>Panzergrenadier Pionier"}
 ; [new] first in card "pzgren_pios(ger)" ger/squad1 cost 223 | units/ger/squads_44.set:46 | in 2 cards
 {"ger_pzgren_pio3" "<c(c3baae)>Panzergrenadier Pionier"}
+; 2026-12-06 owner: "Do 1" - alias key of ger_pzgren_pio3 (short alias breed for sturmkampfgruppe_hero(ger)), same text, keep in step: was no such key
+{"skg_p3" "<c(c3baae)>Panzergrenadier Pionier"}
 ; [new] first in card "sappers(ger)" ger/squad1 cost 70 | units/ger/squads_44.set:92
 {"ger_saper" "<c(c3baae)>Pionier"}
 ; -- role: mortar --
