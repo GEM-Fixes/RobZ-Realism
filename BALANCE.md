@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzz4. SS MG 42 tripod card capture weight; King Tiger Porsche wreck turret plates (2026-12-05)
 0zzzzzzz3. Axis minor shell loads: historical stowage, towed guns on the German class loads (2026-12-05)
 0zzzzzzz2. Burnt soft units on MP maps are wrecks; K18 and Pz III turret emplacement barrels (2026-12-05)
 0zzzzzzz1. Wreck and soft-object plates: wrecks, boats, carts, tents no longer stop every shot (2026-12-05)
@@ -171,6 +172,28 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzz4. SS MG 42 tripod card capture weight; King Tiger Porsche wreck turret plates
+
+Owner 2026-12-05: "fix issues and build tools as needed". Not run in the game [T]. Script build/sortfix/sortfix.js.
+Paths under resource/.
+
+| file                                                   | value                         | before         | after    |
+|--------------------------------------------------------|-------------------------------|----------------|----------|
+| set/multiplayer/units/ger_ss/vehicles_44.set:31-35     | card mg42_lafette_ss cw       | 10 (macro read | 2        |
+|                                                        |                               | "10w") [I]     |          |
+|                                                        | card mg42_lafette_ss cp       | 10 ("10p")     | 10       |
+| entity/-vehicle/tank_heavy/x/sdkfz182b_xx/sdkfz182b_xx | volume turret, turret2 (mm)   | 0 / none       | 80 round |
+| .def                                                   |                               |                | front 100|
+|                                                        |                               |                | top 40   |
+|                                                        |                               |                | bottom 40|
+
+- cw 2 is the RobZ class value of an MG on a tripod (robz_capture_weight.inc). The game finds a card by the
+  entity name, so only the mg42_lafette_ss card counts; the zb53 seq cards get the same values for tidiness.
+- The other MG 42 tripod cards have cp 5; this card keeps the 10 the game read (owner question, N-331).
+- Wreck turret plates as turret1 and the live sdkfz182b turret area turret(100 80 80 40). Mantlet still 0 mm
+  (live 117.4): owner question N-331.
+
 
 ## 0zzzzzzz3. Axis minor shell loads: historical stowage, towed guns on the German class loads
 

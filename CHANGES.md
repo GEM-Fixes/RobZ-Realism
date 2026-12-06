@@ -11,6 +11,23 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Mod findings sorted: dead map entities, boarder and anim names, SS tripod card, wreck turret (2026-12-05, not run)
+
+Script build/sortfix/sortfix.js (job sortfix, rerun safe, --check writes nothing). Owner 2026-12-05: "fix issues
+and build tools as needed". Records: E:/arsenal-tmp/wave23/sortfix.records.md. No pack, nothing run.
+- 5v5_december, 5v5_disaster, 8v8_forest2 battle_zones.mi: 59 flag star entities "side_star" (no def exists in
+  the mod, the base game or the published RobZ) and their Link lines turned into comments; the game skipped them.
+- 2v2_gsm_westland battle_zones.mi: 7 Link lines to flag stars that are gone turned into comments.
+- 3v3_russy_2 battle_zones.mi: two chickens had MIDs already used (30, 130); now 176, 177.
+- m3grant.def: right boarder base close_gunner (no such sequence) -> close. m19.def: seat_sd222_gunner2 ->
+  seat_sd222_gunner_2 (the real animation name).
+- human.inc:2210: call to the missing handler hand_right removed (comment, brace kept).
+- ger_ss vehicles_44.set: the 4 seq calls pass cw(2) cp(10); the macro read "10w" / "10p" before. SS MG 42 tripod
+  capture weight 10 -> 2 (BALANCE 0zzzzzzz4).
+- sdkfz182b_xx (King Tiger Porsche wreck): turret and turret2 plates 0 -> 80 round, front 100, top / bottom 40.
+- Checked, not changed: the type94 mortar defs of the base game are removed by the 1.pat deletes (refcheck row
+  is a tool fault); side_star, boarder doors and terrain branches left as listed in notes/robz-open-items.md N-330.
+
 ## Axis minor shell loads by historical stowage, towed guns on the German class loads (2026-12-05, not run)
 
 Script build/axisminorammo/axisminorammo.js (job axisminorammo, rerun safe, read only without --apply). Full

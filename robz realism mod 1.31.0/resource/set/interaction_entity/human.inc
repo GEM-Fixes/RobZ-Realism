@@ -2207,7 +2207,7 @@
 			{tags remove "hangfire"}
 			{tags remove "hfixed"}
 			{call "jam_recheck"}	; jamweapon-20261128: was weapon_work hand_right 1; stays off if the gun in hand is jammed
-			{call "hand_right"} }
+			}	; 2026-12-05 owner: "fix issues and build tools as needed" (job sortfix): no {on hand_right} handler exists, the call did nothing (the jam_recheck call above does the work); was {call "hand_right"} } (call turned into this comment)
 	}
 	{on "hangfire_chance"
 		{if rand 0.1

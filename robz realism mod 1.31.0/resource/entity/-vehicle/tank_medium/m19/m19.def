@@ -112,7 +112,7 @@
 	("crew_inside_left")
 	{boarder
 		{anm "driver"
-			{forward	{begin	"board_pz4_driver"} {end "seat_sd222_gunner2"} {base "open_driver"}}
+			{forward	{begin	"board_pz4_driver"} {end "seat_sd222_gunner_2"} {base "open_driver"}}	; 2026-12-05 owner: "fix issues and build tools as needed" (job sortfix): no anm seat_sd222_gunner2 exists (base m19 has the same typo); the real file is seat_sd222_gunner_2.anm, was {end "seat_sd222_gunner2"}
 			{reverse 	{end	"board_pz4_driver" -1} {base "open_driver" -1}}
 		}
 		{anm "left"

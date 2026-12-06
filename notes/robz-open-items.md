@@ -8777,6 +8777,30 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
             N-325 TEST 22:04 2026-12-05 axisminorammo game checks: inventories of the 24 fixed units; obice14940
                   fires its 149 mm rounds; Nimrod 640 and Turan I 101 show every stack; resupply fills to the new loads.
                   Records: E:/arsenal-tmp/wave23/axisminorammo.records.md.
+            N-330 RESULT 22:16 2026-12-05 Mod findings sorted (job sortfix) [T]. Owner: "fix issues and build
+                  tools as needed". 261 crash + silent rows: 78 fixed, 3 FALSE, 29 by design, 149 harmless, 2 open.
+                  Fixed: 59 side_star map entities + Links (5v5_december, 5v5_disaster, 8v8_forest2), 7 dead Links
+                  2v2_gsm_westland, 2 MID clashes 3v3_russy_2, m3grant boarder close, m19 anim name, human.inc
+                  hand_right call, ger_ss vehicles_44 cw / cp, sdkfz182b_xx turret plates. type94 trio: the 1.pat
+                  deletes work in the engine (eIOInit.cpp:195-229); refcheck BASE_WINS row is a tool fault.
+                  Script build/sortfix/sortfix.js. CHANGES and BALANCE 0zzzzzzz4. refcheck, milint, keylint,
+                  sdllint, ialint reruns clean on the fixed codes; dupcheck, scorecheck OK.
+            N-331 OWNER 22:16 2026-12-05 sortfix questions [T], pick first: SS MG 42 tripod card cp 10 vs 5 on the
+                  other MG 42 tripods (pick 5); soldiers.set:3407 eng_elite_tankcommander card, no breed, no user
+                  (pick comment out); sdkfz182b_xx wreck mantlet 0 mm, live 117.4 (pick set it); 5v5_road_to_bagstogne
+                  _day combat.mi 17 flags (pick keep); useUnitLevelRestrictions 0 (pick leave); all_flags task in 5
+                  missions (pick leave, vanilla); 3ro doorback, m4a1_76w open_driver no door in the model (pick leave);
+                  sdkfz251 models without pivot_back (pick leave); dead terrain branches mortar_ab_light, mortar_smoke
+                  (pick leave).
+            N-332 OPEN 22:16 2026-12-05 sortfix for the coordinator [T]: t20_fin.def:157 tow_rope REF_ITEM_UNKNOWN
+                  (axis minor inventory line, job axisminorammo); 3 JOINT_DEFINE_MISSING rows only with the blast test
+                  range mod (ignored). Tool faults for a tool job: refcheck ignores N.pat delete / remap and mod.info
+                  Delete; boarder rows on base-only lines rated silent; ialint should call tag-guarded branches with no
+                  carrier unreachable. Records: E:/arsenal-tmp/wave23/sortfix.records.md.
+            N-333 TEST 22:16 2026-12-05 sortfix game checks: 5v5_december, 5v5_disaster, 8v8_forest2, 2v2_gsm
+                  _westland load with working flags, no "can't spawn entity" or "Link failed" lines; 3v3_russy_2
+                  chickens; M3 Grant right boarding opens the gunner door; M19 crew seat pose; SS MG 42 tripod
+                  capture speed; King Tiger Porsche wreck turret stops weak rounds (4v4_gold_rush).
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

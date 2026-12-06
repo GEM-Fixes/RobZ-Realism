@@ -90,8 +90,8 @@
 			{reverse 	{end	"emit_tank_2_hold"} {base "close_driver" -1}}
 		}
 		{anm "right"
-			{forward	{begin	"board_tank_right"} {base "close_gunner"}}
-			{reverse 	{end	"emit_tank_2_hold"} {base "close_gunner" -1}}
+			{forward	{begin	"board_tank_right"} {base "close"}}	; 2026-12-05 owner: "fix issues and build tools as needed" (job sortfix): the model has no sequence close_gunner (door did not move); close / open move bone door_gunner, was {base "close_gunner"}
+			{reverse 	{end	"emit_tank_2_hold"} {base "close" -1}}	; 2026-12-05 owner: "fix issues and build tools as needed" (job sortfix): the model has no sequence close_gunner (door did not move); close / open move bone door_gunner, was {base "close_gunner"}
 		}
 		{anm "armor"
 			{forward	{begin	"board_HighArmor"} 	{end "seat_armor"}}

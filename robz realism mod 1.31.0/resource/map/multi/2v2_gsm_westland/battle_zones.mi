@@ -236,13 +236,13 @@
 		{Player 0}
 		{MID 15}
 	}
-	{Link 0xe000 {0x8003 "side_pointer"}}
-	{Link 0xe001 {0x8001 "side_pointer"}}
-	{Link 0xe002 {0x8002 "side_pointer"}}
-	{Link 0x8000 {0x8005 "side_pointer"}}
-	{Link 0x8006 {0x800f "side_pointer"}}
-	{Link 0x8010 {0x8011 "side_pointer"}}
-	{Link 0x8012 {0x8013 "side_pointer"}}
+;	{Link 0xe000 {0x8003 "side_pointer"}}	; 2026-12-05 owner: "fix issues and build tools as needed" (job sortfix): entity 0xe000 is not in this mission (flag star removed earlier); the game logged Link failed - was a live line
+;	{Link 0xe001 {0x8001 "side_pointer"}}	; 2026-12-05 owner: "fix issues and build tools as needed" (job sortfix): entity 0xe001 is not in this mission (flag star removed earlier); the game logged Link failed - was a live line
+;	{Link 0xe002 {0x8002 "side_pointer"}}	; 2026-12-05 owner: "fix issues and build tools as needed" (job sortfix): entity 0xe002 is not in this mission (flag star removed earlier); the game logged Link failed - was a live line
+;	{Link 0x8000 {0x8005 "side_pointer"}}	; 2026-12-05 owner: "fix issues and build tools as needed" (job sortfix): entity 0x8000 is not in this mission (flag star removed earlier); the game logged Link failed - was a live line
+;	{Link 0x8006 {0x800f "side_pointer"}}	; 2026-12-05 owner: "fix issues and build tools as needed" (job sortfix): entity 0x8006 is not in this mission (flag star removed earlier); the game logged Link failed - was a live line
+;	{Link 0x8010 {0x8011 "side_pointer"}}	; 2026-12-05 owner: "fix issues and build tools as needed" (job sortfix): entity 0x8010 is not in this mission (flag star removed earlier); the game logged Link failed - was a live line
+;	{Link 0x8012 {0x8013 "side_pointer"}}	; 2026-12-05 owner: "fix issues and build tools as needed" (job sortfix): entity 0x8012 is not in this mission (flag star removed earlier); the game logged Link failed - was a live line
 	{Environment "multi/multi_01"}
 	{Helpers
 		{reinforcements
