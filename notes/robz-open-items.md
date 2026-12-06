@@ -9150,10 +9150,10 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   vehicle drops it; the readied grenade is kept (count now taken at the throw). Cooldowns 20 s now run
                   from the launch / throw. Alerts robz_asv_wait_cap, robz_auto_smoke_none_at_throw. ialint and sdllint:
                   no new finding. BALANCE 0zzzzzzzH. Records: E:/arsenal-tmp/wave23/autosmoke.records.md.
-            N-491 OWNER 04:36 2026-12-06 autosmoke [I]: a knockdown and a knock-out are the same state to a script
+            N-491 ANSWERED 2026-12-06 (owner: "Yes to both 225": keep 40 s) autosmoke: a knockdown and a knock-out are the same state to a script
                   (senseless); a man still down 40 s [E] after the hit is taken as knocked out and his throw is dropped
                   (grenade kept). Pick: keep 40 s.
-            N-492 OWNER 04:36 2026-12-06 autosmoke [I]: "hull damaged" read as any part tagged body broken or destroyed,
+            N-492 ANSWERED 2026-12-06 (owner: "Yes to both 225": damaged hull blocks) autosmoke: "hull damaged" read as any part tagged body broken or destroyed,
                   so a vehicle with a red hull gives no auto smoke at all until repaired (the hit that breaks the hull
                   gives none either). Pick: keep.
             N-493 FOUND 04:36 2026-12-06 autosmoke [V file]: the knock-outs written out in tank.inc (about 25, another
