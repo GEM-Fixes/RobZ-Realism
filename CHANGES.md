@@ -11,6 +11,26 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## RobZ copies of duplicate entity defs win: Type 94 90 mm mortar loads; duplicate guard (2026-12-05, not run)
+
+Script build/robzwin/robzwin.js (job robzwin, rerun safe, --check); guard build/dupcheck/dupcheck.js + allow.txt.
+No pack, nothing run in game.
+- Owner 2026-12-05: "make robz files win, adjust as needed". The base e2 pak defs -vehicle/cannon/mortars/type94.def
+  and x/mortars_x/type94_x.def, type94_xx.def (vanilla 81 mm sGrW 42 stand-in) sorted before the RobZ copies in
+  -vehicle/mortars/type97mortar/ and won. 1.pat (and the loose .patch copy) now delete the three base files, the
+  way the mod already deletes captureflag.set. The RobZ Type 94 90 mm (brandt.mdl, 90mm_type97) now loads in the
+  five single-player maps that place it (04_usa-philippines, khalkhingol, singapore, iwojima, okinawa).
+- type94.def box ammo "ammo mortar fg" 120 -> "ammo mortar90 fg" 120: the old item is the base round the 90 mm
+  gun (filling mortar90) cannot load. Count kept.
+- Other duplicate names: the copy that loads is already the meant RobZ one (Sd.Kfz. 251 btr copies, T-34 wrecks,
+  bur, haversacks, flak 36 shells, browning wreck, beret_eng) or the clash is listed for the owner (bush_nor_06/07
+  earth bank, tree and vickers_mgun item defs, three Japanese headgear copies). Nothing deleted or renamed.
+- New guard build/dupcheck/dupcheck.js: every entity name with more than one def, which wins, whether they differ;
+  exit 1 when a mod def loses to a base def or two RobZ defs differ in text and the name is not in allow.txt.
+  Now: 79 names, 27 allowed, 0 FAIL -> OK.
+- All [T]. Open items N-290 (N-252, N-256 updated). BALANCE 0zzzzzzw. Records
+  E:/arsenal-tmp/wave23/robzwin.records.md.
+
 ## Airborne spawner sound corrected; kit items with no entity; Sd.Kfz. 251/10 macros (2026-12-05, not run)
 
 Script build/kitsound/kitsound.js (job kitsound, rerun safe, --check). No pack, nothing run in game.

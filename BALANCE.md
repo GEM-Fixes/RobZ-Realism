@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzw. Type 94 90 mm mortar (RobZ def) loads instead of the base 81 mm stand-in (2026-12-05)
 0zzzzzzk. Airborne drop silent but for the paradrop loop; Sd.Kfz. 251/10 turret speed and sight (2026-12-05)
 0zzzzzz. Snow path removed from pather.set: undef ground blocks again, as in base (2026-12-05)
 0zzzzzy. Ostfront (ger2): engineering truck shovels; truck and mine disposal at 1.5 x other sides (2026-12-05)
@@ -165,6 +166,25 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzw. Type 94 90 mm mortar (RobZ def) loads instead of the base 81 mm stand-in
+
+Job robzwin. Script build/robzwin/robzwin.js. Records: E:\arsenal-tmp\wave23\robzwin.records.md. Undo: git.
+
+| unit / item            | value                      | was (base def loaded)      | now (RobZ def loads)     |
+| ---------------------- | -------------------------- | -------------------------- | ------------------------ |
+| type94 (SP maps only)  | model                      | sgrw42.mdl (German 81 mm)  | brandt.mdl (90 mm)       |
+| type94                 | gun / filling              | werfer42 / ammo mortar     | 90mm_type97 / mortar90   |
+| type94                 | mass                       | 150                        | 56                       |
+| type94                 | box ammo                   | base mortar.inc box        | ammo mortar90 fg 120     |
+| type94                 | armour, crash class, load  | 15 mm body and gun, none   | robz volumes, g1, never  |
+| type94_x, type94_xx    | wreck model                | sgrw42_x.mdl               | brandt_x / brandt_xx.mdl |
+
+Owner 2026-12-05: "make robz files win, adjust as needed". Not in any multiplayer buy set (the base
+vehicles_jap.set is not included by RobZ). Placed in SP maps 04_usa-philippines (3), 04_jap-okinawa (1) and as
+reinforcement image in khalkhingol, singapore, iwojima. Game checks [T]: the Type 94 shows the Brandt-type 90 mm
+model, fires 90 mm rounds, the crew reloads from its box; wreck model; game.log free of "Entity redefinition:
+type94".
 
 ## 0zzzzzzk. Airborne drop silent but for the paradrop loop; Sd.Kfz. 251/10 turret speed and sight
 

@@ -204,5 +204,13 @@
 	{delete "set\multiplayer\games\battle_zones_8x8.set"}
 	{delete "set\multiplayer\games\captureflag.set"}
 
+;---- 2026-12-05 owner: "make robz files win, adjust as needed" (job robzwin)
+; The base Type 94 defs (vanilla sGrW 42 81 mm stand-in) sort before the RobZ 90 mm Type 94 / 97 defs in
+; entity/-vehicle/mortars/type97mortar/ (+ x/type97mortar_x/, x/type97mortar_xx/), so the RobZ ones never loaded.
+; Deleting the three base files makes the RobZ copies the only type94, type94_x and type94_xx. Was: no line.
+	{delete "entity\-vehicle\cannon\mortars\type94.def"}
+	{delete "entity\-vehicle\cannon\x\mortars_x\type94_x.def"}
+	{delete "entity\-vehicle\cannon\x\mortars_x\type94_xx.def"}
+
 }
 

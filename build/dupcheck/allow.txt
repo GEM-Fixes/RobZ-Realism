@@ -1,0 +1,38 @@
+; =====================================================================================================================
+; allow.txt : duplicate entity names dupcheck.js may pass (job robzwin, 2026-12-05)
+; Owner 2026-12-05: "make robz files win, adjust as needed". Each row: name | reason. Every row here was checked by
+; hand: the def that loads (W) is the meant one, or the clash is listed for the owner (notes/robz-open-items.md N-290).
+; Records: E:/arsenal-tmp/wave23/robzwin.records.md (per name) and E:/arsenal-tmp/wave23/dupdefs.records.md (compare).
+; Remove a row when its loser copy is removed or renamed (owner choice); a new failing name is a new problem.
+; =====================================================================================================================
+
+; ---- RobZ against base: base def wins, and that is right ------------------------------------------------------------
+tree                 | different things: base alder trunk part (maps) wins; RobZ camo item def unused (stuff uses plant)
+wire_left_b          | RobZ wires_square_b2 copy = base bytes plus a comment; base copy loads the same object
+wire_right_b         | RobZ wires_square_b2 copy = base bytes plus a comment; base copy loads the same object
+cap1_jap             | same def text; RobZ japan/ copy holds an older 2012 export of the base model; base (2016) loads; N-290
+helmet1_jap          | same def text; RobZ japan/ copy holds an older 2012 export of the base model; base (2016) loads; N-290
+helmet1_jap_w        | same def text; RobZ japan/ copy holds an older 2012 export of the base model; base (2016) loads; N-290
+
+; ---- RobZ against RobZ: the winner is the meant copy --------------------------------------------------------------
+np_sdkfz251_1        | btr/ copy wins and holds all newer work; car/ copy is the older loadout (never loads)
+np_sdkfz251_10       | btr/ copy wins; the two macro lines of the car/ copy are merged in by job kitsound
+np_sdkfz251_16       | btr/ copy wins and holds all newer work; car/ copy is the older loadout (never loads)
+np_sdkfz251_1w       | btr/ copy wins and holds all newer work; car/ copy is the older three-launcher loadout
+np_sdkfz251_1_xx     | btr/ wreck wins; car/ copy has the same figures written inline (same model files)
+t34_2_ger_xx         | own t34_2_ger_xx/ wreck model wins; t34_2_xx/ copy fits another model (right 94.7 is its own)
+t34_3_43_x           | own 1943 D-5T wreck model wins; t34_3_x/ copy points at the generic t34-85_x.mdl
+t34_3_43_xx          | own 1943 D-5T wreck model wins; t34_3_xx/ copy points at the generic t34-85_xx.mdl
+vickers_mgun         | different things: RobZ tripod gun entity wins (maps use it); carried item def unused (maxim_inv)
+helmet_usa_marine    | own helmet_usa_marine_1.mdl copy wins; usa/ copy points at the plain M1 helmet; no user
+beretta_m_1934       | beretta34/ copy wins (mesh only differs); both 2026-11-16 import, no later work in either
+ammo_mortar120_fg    | same in effect: stuff item text "mortar120 fg" vs "ammo mortar120 fg" and icon camera only
+us_haversack         | same in effect: loser adds a body volume and an unread "capacity" prop; worn kit, no later work
+us_haversack_shovel  | same in effect: loser adds a body volume and an unread "capacity" prop; worn kit, no later work
+us_marine_haversack  | same in effect: loser adds a body volume and an unread "capacity" prop; worn kit, no later work
+bush_nor_02          | soft bush in flora/new wins; new_entity copy differs in props only; no map places it
+bush_nor_03          | soft bush in flora/new wins; new_entity copy differs in props only; no map places it
+bush_nor_06_a        | soft bush in flora/new wins; new_entity copy differs in props only; no map places it
+bush_nor_07_a        | soft bush in flora/new wins; new_entity copy differs in props only; no map places it
+bush_nor_06          | OWNER CHOICE N-290: two objects (soft bush wins; earth-bank hedgerow with 12-03 armour never loads)
+bush_nor_07          | OWNER CHOICE N-290: two objects (soft bush wins; earth-bank hedgerow with 12-03 armour never loads)

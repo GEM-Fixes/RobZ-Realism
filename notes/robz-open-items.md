@@ -8561,6 +8561,8 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   OWNER choice pending: move the RobZ def to the base path (model path made to resolve there) or
                   rename the RobZ unit and its references; pick: move it. Source:
                   E:/arsenal-tmp/wave23/issuecheck.records.md fix 7.
+                  20:06 2026-12-05 (job robzwin), owner: "make robz files win, adjust as needed": DONE [T] by the
+                  mod own delete way (no file moved): 1.pat {delete} for the 3 base defs. See N-290.
             N-253 RESULT 18:32 2026-12-05 Check and Fix data fixes (job issuefix), owner:
                   "Apply fixes and update tools". DONE [T], none seen in the game: build/issuefix/issuefix.js
                   (rerun safe, --check). (1) sound.set loudness "engine" 20 0 (N-138); (2) new
@@ -8621,6 +8623,8 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   [T]: ("turret_speed_medium35") and ("ger_1x11_sight_visor1") added to the copy that loads
                   (-vehicle/btr/np_sdkfz251_1/np_sdkfz251_10.def); car copy kept. Game check: turret traverse speed
                   and gunsight of the Sd.Kfz. 251/10.
+                  20:06 2026-12-05 (job robzwin), owner: "make robz files win, adjust as needed": all 35 compared names
+                  answered in N-290 (3 done, 28 already right, 4 listed for the owner); guard build/dupcheck.
             N-285 RESULT 19:57 2026-12-05 airborne drop sound + kit items with no entity (job kitsound).
                   Owner: "We moved the airborne sound remember?", "Replace the kit items with no entity". DONE [T]:
                   build/kitsound/kitsound.js (rerun safe, --check). (1) tank.inc airborne_spawner, _m1_57mm,
@@ -8635,6 +8639,23 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   exists (hachimaki_1/_2 are headbands only); my pick keep the plain helmet. Game checks: each drop
                   (plain, M1 57 mm, M8) plays only the paradrop loop to the end; no "unknown sound file" lines;
                   jap charger rifle and charger smg wear a helmet. Records: E:/arsenal-tmp/wave23/kitsound.records.md.
+            N-290 RESULT 20:07 2026-12-05 duplicate entity defs, RobZ copies win (job robzwin). Owner:
+                  "make robz files win, adjust as needed". DONE [T]: build/robzwin/robzwin.js (rerun safe, --check). (1)
+                  type94, type94_x, type94_xx: 1.pat + loose .patch {delete} lines for the 3 base e2 defs (same way as
+                  captureflag.set; path checked in the e2 listing; 1.pat delete [V] KEY-23, mod.info Delete [T] on
+                  3.262). RobZ 90 mm Type 94 now the only def; box ammo "ammo mortar fg" -> "ammo mortar90 fg" 120 (the
+                  old round never fits filling mortar90). BALANCE 0zzzzzzw. (2) 28 names already right: the loaded copy
+                  holds all newer RobZ work (car/ Sd.Kfz. 251 1, 16, 1w, 1_xx; T-34 wrecks; others same in effect);
+                  np_sdkfz251_10 merged by kitsound; beret_eng RobZ wins. (3) New guard build/dupcheck/dupcheck.js +
+                  allow.txt: 79 names, 27 allowed, 0 FAIL -> OK. OPEN (owner, one per matter): (a) bush_nor_06/07: soft
+                  bush (flora/new) loads, the earth-bank hedgerow with the 12-03 armour (new_entity) never; two objects;
+                  my pick rename the new_entity defs to bush_nor_06_bank / 07_bank. (b) tree and vickers_mgun item defs:
+                  unused, must never win; my pick leave (or rename to robz_*). (c) cap1_jap, helmet1_jap, helmet1_jap_w:
+                  RobZ japan/ copies hold older 2012 exports, base 2016 models load; my pick keep base. (d) the loose
+                  .patch lacked 4 glubinka lines that 1.pat has (older drift, 1.pat is what loads); my pick leave. Game
+                  checks: SP 04_usa-philippines and 04_jap-okinawa: Type 94 is the 90 mm model, fires, reloads from its
+                  box, wreck model; game.log has no "Entity redefinition: type94". Records:
+                  E:/arsenal-tmp/wave23/robzwin.records.md.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on
