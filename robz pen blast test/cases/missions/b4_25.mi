@@ -1,0 +1,201 @@
+{mission
+	{Entity "robz_test_blast_atg_m24x5" 0xe200
+		{Position -4500.00 -4500.00}
+	}
+	{Entity "pz2f" 0xe201
+		{Position -4485.86 -4485.86}
+		{Player 15}
+	}
+	{Entity "pz4h" 0xe202
+		{Position -4514.14 -4485.86}
+		{Player 15}
+	}
+	{Entity "robz_test_blast_atg_m24x5" 0xe203
+		{Position -1500.00 -4500.00}
+	}
+	{Entity "pz2f" 0xe204
+		{Position -1485.86 -4485.86}
+		{Player 15}
+	}
+	{Entity "pz4h" 0xe205
+		{Position -1514.14 -4485.86}
+		{Player 15}
+	}
+	{Entity "robz_test_blast_atg_m24x5" 0xe206
+		{Position 1500.00 -4500.00}
+	}
+	{Entity "pz2f" 0xe207
+		{Position 1514.14 -4485.86}
+		{Player 15}
+	}
+	{Entity "pz4h" 0xe208
+		{Position 1485.86 -4485.86}
+		{Player 15}
+	}
+	{Entity "robz_test_blast_atg_n73" 0xe209
+		{Position 4500.00 -4500.00}
+	}
+	{Entity "pz2f" 0xe20a
+		{Position 4514.14 -4485.86}
+		{Player 15}
+	}
+	{Entity "pz4h" 0xe20b
+		{Position 4485.86 -4485.86}
+		{Player 15}
+	}
+	{Entity "robz_test_blast_atg_n73" 0xe20c
+		{Position -4500.00 -1500.00}
+	}
+	{Entity "pz2f" 0xe20d
+		{Position -4485.86 -1485.86}
+		{Player 15}
+	}
+	{Entity "pz4h" 0xe20e
+		{Position -4514.14 -1485.86}
+		{Player 15}
+	}
+	{Entity "robz_test_blast_atg_n73" 0xe20f
+		{Position -1500.00 -1500.00}
+	}
+	{Entity "pz2f" 0xe210
+		{Position -1485.86 -1485.86}
+		{Player 15}
+	}
+	{Entity "pz4h" 0xe211
+		{Position -1514.14 -1485.86}
+		{Player 15}
+	}
+	{Tags "rzt_s25_009_p1" 0xe200}
+	{Tags "rzt_s25_009_o1" 0xe201}
+	{Tags "rzt_s25_009_o2" 0xe202}
+	{Tags "rzt_s25_009_p2" 0xe203}
+	{Tags "rzt_s25_009_o3" 0xe204}
+	{Tags "rzt_s25_009_o4" 0xe205}
+	{Tags "rzt_s25_009_p3" 0xe206}
+	{Tags "rzt_s25_009_o5" 0xe207}
+	{Tags "rzt_s25_009_o6" 0xe208}
+	{Tags "rzt_s25_010_p1" 0xe209}
+	{Tags "rzt_s25_010_o1" 0xe20a}
+	{Tags "rzt_s25_010_o2" 0xe20b}
+	{Tags "rzt_s25_010_p2" 0xe20c}
+	{Tags "rzt_s25_010_o3" 0xe20d}
+	{Tags "rzt_s25_010_o4" 0xe20e}
+	{Tags "rzt_s25_010_p3" 0xe20f}
+	{Tags "rzt_s25_010_o5" 0xe210}
+	{Tags "rzt_s25_010_o6" 0xe211}
+	{Entity "map_point" 0x8001
+		{Position 0 700}
+		{xform zl -90}
+		{Extender "map_point"
+			{name a1}
+			{team a}
+			{phase 0}
+			{order 1}
+			{visor SpawnPoint}
+		}
+		{Player 0}
+		{MID 1}
+	}
+	{Entity "map_point" 0x8005
+		{Position 0 -700}
+		{xform zl 90}
+		{Extender "map_point"
+			{name b1}
+			{team b}
+			{phase 0}
+			{order 1}
+			{visor SpawnPoint}
+		}
+		{Player 0}
+		{MID 5}
+	}
+	{Entity "map_point" 0x8002
+		{Position 200 700}
+		{xform zl -90}
+		{Extender "map_point"
+			{name a2}
+			{team a}
+			{phase 0}
+			{order 2}
+			{visor SpawnPoint}
+		}
+		{Player 0}
+		{MID 2}
+	}
+	{Entity "map_point" 0x8006
+		{Position 200 -700}
+		{xform zl 90}
+		{Extender "map_point"
+			{name b2}
+			{team b}
+			{phase 0}
+			{order 2}
+			{visor SpawnPoint}
+		}
+		{Player 0}
+		{MID 6}
+	}
+	{Environment "multi/multi_01"}
+	{Helpers
+		{reinforcements
+			{scoreTotal 0}
+			{scoreCurrent 0}
+		}
+		{triggers
+			{"rzt_mission" {condition} {actions {"con" {text "RZT mission b4_25 start"}} {"game_speed" {mode very_fast}}}}
+			{"rzt_s25_009_o1" {condition {terms {"1.entities" {selector {tag rzt_s25_009_o1} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S25-009 o1 dead"}}}}
+			{"rzt_s25_009_op1" {condition {terms {"1.entities" {selector {ignore_captured_by_user 0} {source advanced} {group {select {tag {tag "rzt_s25_009_o1"}}} {include {destroyed_components {masks "*"}}}}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S25-009 o1 part destroyed"}}}}
+			{"rzt_s25_009_o2" {condition {terms {"1.entities" {selector {tag rzt_s25_009_o2} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S25-009 o2 dead"}}}}
+			{"rzt_s25_009_op2" {condition {terms {"1.entities" {selector {ignore_captured_by_user 0} {source advanced} {group {select {tag {tag "rzt_s25_009_o2"}}} {include {destroyed_components {masks "*"}}}}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S25-009 o2 part destroyed"}}}}
+			{"rzt_s25_009_o3" {condition {terms {"1.entities" {selector {tag rzt_s25_009_o3} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S25-009 o3 dead"}}}}
+			{"rzt_s25_009_op3" {condition {terms {"1.entities" {selector {ignore_captured_by_user 0} {source advanced} {group {select {tag {tag "rzt_s25_009_o3"}}} {include {destroyed_components {masks "*"}}}}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S25-009 o3 part destroyed"}}}}
+			{"rzt_s25_009_o4" {condition {terms {"1.entities" {selector {tag rzt_s25_009_o4} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S25-009 o4 dead"}}}}
+			{"rzt_s25_009_op4" {condition {terms {"1.entities" {selector {ignore_captured_by_user 0} {source advanced} {group {select {tag {tag "rzt_s25_009_o4"}}} {include {destroyed_components {masks "*"}}}}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S25-009 o4 part destroyed"}}}}
+			{"rzt_s25_009_o5" {condition {terms {"1.entities" {selector {tag rzt_s25_009_o5} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S25-009 o5 dead"}}}}
+			{"rzt_s25_009_op5" {condition {terms {"1.entities" {selector {ignore_captured_by_user 0} {source advanced} {group {select {tag {tag "rzt_s25_009_o5"}}} {include {destroyed_components {masks "*"}}}}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S25-009 o5 part destroyed"}}}}
+			{"rzt_s25_009_o6" {condition {terms {"1.entities" {selector {tag rzt_s25_009_o6} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S25-009 o6 dead"}}}}
+			{"rzt_s25_009_op6" {condition {terms {"1.entities" {selector {ignore_captured_by_user 0} {source advanced} {group {select {tag {tag "rzt_s25_009_o6"}}} {include {destroyed_components {masks "*"}}}}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S25-009 o6 part destroyed"}}}}
+			{"rzt_s25_009" {condition} {actions {"con" {text "RZT S25-009 start"}} {"actor_state" {selector {tag rzt_s25_009_o1}} {move_mode hold} {fire_mode hold}} {"actor_state" {selector {tag rzt_s25_009_o2}} {move_mode hold} {fire_mode hold}} {"actor_state" {selector {tag rzt_s25_009_o3}} {move_mode hold} {fire_mode hold}} {"actor_state" {selector {tag rzt_s25_009_o4}} {move_mode hold} {fire_mode hold}} {"actor_state" {selector {tag rzt_s25_009_o5}} {move_mode hold} {fire_mode hold}} {"actor_state" {selector {tag rzt_s25_009_o6}} {move_mode hold} {fire_mode hold}} {"delay" {time 6}} {"con" {text "RZT S25-009 burst 1"}} {"con" {text "RZT S25-009 burst 2"}} {"con" {text "RZT S25-009 burst 3"}} {"delay" {time 20}} {"con" {text "RZT S25-009 end"}}}}
+			{"rzt_s25_010_o1" {condition {terms {"1.entities" {selector {tag rzt_s25_010_o1} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S25-010 o1 dead"}}}}
+			{"rzt_s25_010_op1" {condition {terms {"1.entities" {selector {ignore_captured_by_user 0} {source advanced} {group {select {tag {tag "rzt_s25_010_o1"}}} {include {destroyed_components {masks "*"}}}}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S25-010 o1 part destroyed"}}}}
+			{"rzt_s25_010_o2" {condition {terms {"1.entities" {selector {tag rzt_s25_010_o2} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S25-010 o2 dead"}}}}
+			{"rzt_s25_010_op2" {condition {terms {"1.entities" {selector {ignore_captured_by_user 0} {source advanced} {group {select {tag {tag "rzt_s25_010_o2"}}} {include {destroyed_components {masks "*"}}}}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S25-010 o2 part destroyed"}}}}
+			{"rzt_s25_010_o3" {condition {terms {"1.entities" {selector {tag rzt_s25_010_o3} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S25-010 o3 dead"}}}}
+			{"rzt_s25_010_op3" {condition {terms {"1.entities" {selector {ignore_captured_by_user 0} {source advanced} {group {select {tag {tag "rzt_s25_010_o3"}}} {include {destroyed_components {masks "*"}}}}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S25-010 o3 part destroyed"}}}}
+			{"rzt_s25_010_o4" {condition {terms {"1.entities" {selector {tag rzt_s25_010_o4} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S25-010 o4 dead"}}}}
+			{"rzt_s25_010_op4" {condition {terms {"1.entities" {selector {ignore_captured_by_user 0} {source advanced} {group {select {tag {tag "rzt_s25_010_o4"}}} {include {destroyed_components {masks "*"}}}}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S25-010 o4 part destroyed"}}}}
+			{"rzt_s25_010_o5" {condition {terms {"1.entities" {selector {tag rzt_s25_010_o5} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S25-010 o5 dead"}}}}
+			{"rzt_s25_010_op5" {condition {terms {"1.entities" {selector {ignore_captured_by_user 0} {source advanced} {group {select {tag {tag "rzt_s25_010_o5"}}} {include {destroyed_components {masks "*"}}}}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S25-010 o5 part destroyed"}}}}
+			{"rzt_s25_010_o6" {condition {terms {"1.entities" {selector {tag rzt_s25_010_o6} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S25-010 o6 dead"}}}}
+			{"rzt_s25_010_op6" {condition {terms {"1.entities" {selector {ignore_captured_by_user 0} {source advanced} {group {select {tag {tag "rzt_s25_010_o6"}}} {include {destroyed_components {masks "*"}}}}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S25-010 o6 part destroyed"}}}}
+			{"rzt_s25_010" {condition} {actions {"con" {text "RZT S25-010 start"}} {"actor_state" {selector {tag rzt_s25_010_o1}} {move_mode hold} {fire_mode hold}} {"actor_state" {selector {tag rzt_s25_010_o2}} {move_mode hold} {fire_mode hold}} {"actor_state" {selector {tag rzt_s25_010_o3}} {move_mode hold} {fire_mode hold}} {"actor_state" {selector {tag rzt_s25_010_o4}} {move_mode hold} {fire_mode hold}} {"actor_state" {selector {tag rzt_s25_010_o5}} {move_mode hold} {fire_mode hold}} {"actor_state" {selector {tag rzt_s25_010_o6}} {move_mode hold} {fire_mode hold}} {"delay" {time 6}} {"con" {text "RZT S25-010 burst 1"}} {"con" {text "RZT S25-010 burst 2"}} {"con" {text "RZT S25-010 burst 3"}} {"delay" {time 20}} {"con" {text "RZT S25-010 end"}}}}
+			{"rzt_mission_end" {condition} {actions {"delay" {time 50}} {"con" {text "RZT mission b4_25 end"}}}}
+		}
+	}
+	{Players
+		{count 17}
+		{diplomacy
+			2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+			0 2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+			0 0 2 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+			0 0 0 2 0 0 0 0 0 0 0 0 0 0 0 0 0
+			0 0 0 0 2 0 0 0 0 0 0 0 0 0 0 0 0
+			0 0 0 0 0 2 0 0 0 0 0 0 0 0 0 0 0
+			0 0 0 0 0 0 2 0 0 0 0 0 0 0 0 0 0
+			0 0 0 0 0 0 0 2 0 0 0 0 0 0 0 0 0
+			0 0 0 0 0 0 0 0 2 0 0 0 0 0 0 0 0
+			0 0 0 0 0 0 0 0 0 2 0 0 0 0 0 0 0
+			0 0 0 0 0 0 0 0 0 0 2 0 0 0 0 0 0
+			0 0 0 0 0 0 0 0 0 0 0 2 0 0 0 0 0
+			0 0 0 0 0 0 0 0 0 0 0 0 2 0 0 0 0
+			0 0 0 0 0 0 0 0 0 0 0 0 0 2 0 0 0
+			0 0 0 0 0 0 0 0 0 0 0 0 0 0 2 0 0
+			0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2 0
+			0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2
+		}
+	}
+	{Fog 0}
+	{EntityManager {Enabled}
+		{CountScale "x0.5"}
+	}
+}

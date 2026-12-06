@@ -1,0 +1,147 @@
+{mission
+	{Entity "robz_test_blast_mine_ap" 0xe200
+		{Position -4500.00 -4500.00}
+	}
+	{Human "mp/ger/rifle" 0xe201
+		{Position -4490.00 -4500.00}
+		{Player 15}
+		{FsmState "stand"}
+	}
+	{Entity "robz_test_blast_mine_ap" 0xe202
+		{Position -1500.00 -4500.00}
+	}
+	{Human "mp/ger/rifle" 0xe203
+		{Position -1490.00 -4500.00}
+		{Player 15}
+		{FsmState "stand"}
+	}
+	{Entity "robz_test_blast_mine_ap" 0xe204
+		{Position 1500.00 -4500.00}
+	}
+	{Human "mp/ger/rifle" 0xe205
+		{Position 1510.00 -4500.00}
+		{Player 15}
+		{FsmState "stand"}
+	}
+	{Entity "robz_test_blast_mine_ap" 0xe206
+		{Position 4500.00 -4500.00}
+	}
+	{Human "mp/ger/rifle" 0xe207
+		{Position 4510.00 -4500.00}
+		{Player 15}
+		{FsmState "stand"}
+	}
+	{Entity "robz_test_blast_mine_ap" 0xe208
+		{Position -4500.00 -1500.00}
+	}
+	{Human "mp/ger/rifle" 0xe209
+		{Position -4490.00 -1500.00}
+		{Player 15}
+		{FsmState "stand"}
+	}
+	{Tags "rzt_s24_001_p1" 0xe200}
+	{Tags "rzt_s24_001_m1" 0xe201}
+	{Tags "rzt_s24_001_p2" 0xe202}
+	{Tags "rzt_s24_001_m2" 0xe203}
+	{Tags "rzt_s24_001_p3" 0xe204}
+	{Tags "rzt_s24_001_m3" 0xe205}
+	{Tags "rzt_s24_001_p4" 0xe206}
+	{Tags "rzt_s24_001_m4" 0xe207}
+	{Tags "rzt_s24_001_p5" 0xe208}
+	{Tags "rzt_s24_001_m5" 0xe209}
+	{Entity "map_point" 0x8001
+		{Position 0 700}
+		{xform zl -90}
+		{Extender "map_point"
+			{name a1}
+			{team a}
+			{phase 0}
+			{order 1}
+			{visor SpawnPoint}
+		}
+		{Player 0}
+		{MID 1}
+	}
+	{Entity "map_point" 0x8005
+		{Position 0 -700}
+		{xform zl 90}
+		{Extender "map_point"
+			{name b1}
+			{team b}
+			{phase 0}
+			{order 1}
+			{visor SpawnPoint}
+		}
+		{Player 0}
+		{MID 5}
+	}
+	{Entity "map_point" 0x8002
+		{Position 200 700}
+		{xform zl -90}
+		{Extender "map_point"
+			{name a2}
+			{team a}
+			{phase 0}
+			{order 2}
+			{visor SpawnPoint}
+		}
+		{Player 0}
+		{MID 2}
+	}
+	{Entity "map_point" 0x8006
+		{Position 200 -700}
+		{xform zl 90}
+		{Extender "map_point"
+			{name b2}
+			{team b}
+			{phase 0}
+			{order 2}
+			{visor SpawnPoint}
+		}
+		{Player 0}
+		{MID 6}
+	}
+	{Environment "multi/multi_01"}
+	{Helpers
+		{reinforcements
+			{scoreTotal 0}
+			{scoreCurrent 0}
+		}
+		{triggers
+			{"rzt_mission" {condition} {actions {"con" {text "RZT mission b4_19 start"}} {"game_speed" {mode very_fast}}}}
+			{"rzt_s24_001_m1" {condition {terms {"1.entities" {selector {tag rzt_s24_001_m1} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S24-001 m1 dead"}}}}
+			{"rzt_s24_001_m2" {condition {terms {"1.entities" {selector {tag rzt_s24_001_m2} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S24-001 m2 dead"}}}}
+			{"rzt_s24_001_m3" {condition {terms {"1.entities" {selector {tag rzt_s24_001_m3} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S24-001 m3 dead"}}}}
+			{"rzt_s24_001_m4" {condition {terms {"1.entities" {selector {tag rzt_s24_001_m4} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S24-001 m4 dead"}}}}
+			{"rzt_s24_001_m5" {condition {terms {"1.entities" {selector {tag rzt_s24_001_m5} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S24-001 m5 dead"}}}}
+			{"rzt_s24_001" {condition} {actions {"con" {text "RZT S24-001 start"}} {"actor_state" {selector {tag rzt_s24_001_m1}} {move_mode hold} {fire_mode hold}} {"actor_state" {selector {tag rzt_s24_001_m2}} {move_mode hold} {fire_mode hold}} {"actor_state" {selector {tag rzt_s24_001_m3}} {move_mode hold} {fire_mode hold}} {"actor_state" {selector {tag rzt_s24_001_m4}} {move_mode hold} {fire_mode hold}} {"actor_state" {selector {tag rzt_s24_001_m5}} {move_mode hold} {fire_mode hold}} {"delay" {time 6}} {"con" {text "RZT S24-001 burst 1"}} {"con" {text "RZT S24-001 burst 2"}} {"con" {text "RZT S24-001 burst 3"}} {"con" {text "RZT S24-001 burst 4"}} {"con" {text "RZT S24-001 burst 5"}} {"delay" {time 20}} {"con" {text "RZT S24-001 end"}}}}
+			{"rzt_mission_end" {condition} {actions {"delay" {time 50}} {"con" {text "RZT mission b4_19 end"}}}}
+		}
+	}
+	{Players
+		{count 17}
+		{diplomacy
+			2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+			0 2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+			0 0 2 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+			0 0 0 2 0 0 0 0 0 0 0 0 0 0 0 0 0
+			0 0 0 0 2 0 0 0 0 0 0 0 0 0 0 0 0
+			0 0 0 0 0 2 0 0 0 0 0 0 0 0 0 0 0
+			0 0 0 0 0 0 2 0 0 0 0 0 0 0 0 0 0
+			0 0 0 0 0 0 0 2 0 0 0 0 0 0 0 0 0
+			0 0 0 0 0 0 0 0 2 0 0 0 0 0 0 0 0
+			0 0 0 0 0 0 0 0 0 2 0 0 0 0 0 0 0
+			0 0 0 0 0 0 0 0 0 0 2 0 0 0 0 0 0
+			0 0 0 0 0 0 0 0 0 0 0 2 0 0 0 0 0
+			0 0 0 0 0 0 0 0 0 0 0 0 2 0 0 0 0
+			0 0 0 0 0 0 0 0 0 0 0 0 0 2 0 0 0
+			0 0 0 0 0 0 0 0 0 0 0 0 0 0 2 0 0
+			0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2 0
+			0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2
+		}
+	}
+	{Fog 0}
+	{EntityManager {Enabled}
+		{CountScale "x0.5"}
+	}
+}

@@ -1,0 +1,139 @@
+{mission
+	{Entity "robz_test_blast_rep_he075" 0xe200
+		{Position -4500.00 -4500.00}
+	}
+	{Entity "pak40" 0xe201
+		{Position -4415.15 -4415.15}
+		{Player 15}
+	}
+	{Entity "robz_test_blast_rep_he105" 0xe202
+		{Position -1500.00 -4500.00}
+	}
+	{Entity "zis3" 0xe203
+		{Position -1415.15 -4415.15}
+		{Player 15}
+	}
+	{Entity "robz_test_blast_rep_he105" 0xe204
+		{Position 1500.00 -4500.00}
+	}
+	{Entity "lefh18" 0xe205
+		{Position 1584.85 -4415.15}
+		{Player 15}
+	}
+	{Entity "robz_test_blast_rep_he105" 0xe206
+		{Position 4500.00 -4500.00}
+	}
+	{Entity "pak43" 0xe207
+		{Position 4584.85 -4415.15}
+		{Player 15}
+	}
+	{Tags "rzt_s12_002_p1" 0xe200}
+	{Tags "rzt_s12_002_o1" 0xe201}
+	{Tags "rzt_s12_003_p1" 0xe202}
+	{Tags "rzt_s12_003_o1" 0xe203}
+	{Tags "rzt_s12_004_p1" 0xe204}
+	{Tags "rzt_s12_004_o1" 0xe205}
+	{Tags "rzt_s12_005_p1" 0xe206}
+	{Tags "rzt_s12_005_o1" 0xe207}
+	{Entity "map_point" 0x8001
+		{Position 0 700}
+		{xform zl -90}
+		{Extender "map_point"
+			{name a1}
+			{team a}
+			{phase 0}
+			{order 1}
+			{visor SpawnPoint}
+		}
+		{Player 0}
+		{MID 1}
+	}
+	{Entity "map_point" 0x8005
+		{Position 0 -700}
+		{xform zl 90}
+		{Extender "map_point"
+			{name b1}
+			{team b}
+			{phase 0}
+			{order 1}
+			{visor SpawnPoint}
+		}
+		{Player 0}
+		{MID 5}
+	}
+	{Entity "map_point" 0x8002
+		{Position 200 700}
+		{xform zl -90}
+		{Extender "map_point"
+			{name a2}
+			{team a}
+			{phase 0}
+			{order 2}
+			{visor SpawnPoint}
+		}
+		{Player 0}
+		{MID 2}
+	}
+	{Entity "map_point" 0x8006
+		{Position 200 -700}
+		{xform zl 90}
+		{Extender "map_point"
+			{name b2}
+			{team b}
+			{phase 0}
+			{order 2}
+			{visor SpawnPoint}
+		}
+		{Player 0}
+		{MID 6}
+	}
+	{Environment "multi/multi_01"}
+	{Helpers
+		{reinforcements
+			{scoreTotal 0}
+			{scoreCurrent 0}
+		}
+		{triggers
+			{"rzt_mission" {condition} {actions {"con" {text "RZT mission b4_09 start"}} {"game_speed" {mode very_fast}}}}
+			{"rzt_s12_002_o1" {condition {terms {"1.entities" {selector {tag rzt_s12_002_o1} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S12-002 o1 dead"}}}}
+			{"rzt_s12_002_op1" {condition {terms {"1.entities" {selector {ignore_captured_by_user 0} {source advanced} {group {select {tag {tag "rzt_s12_002_o1"}}} {include {destroyed_components {masks "*"}}}}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S12-002 o1 part destroyed"}}}}
+			{"rzt_s12_002" {condition} {actions {"con" {text "RZT S12-002 start"}} {"actor_state" {selector {tag rzt_s12_002_o1}} {move_mode hold} {fire_mode hold}} {"delay" {time 6}} {"con" {text "RZT S12-002 burst 1"}} {"delay" {time 20}} {"con" {text "RZT S12-002 end"}}}}
+			{"rzt_s12_003_o1" {condition {terms {"1.entities" {selector {tag rzt_s12_003_o1} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S12-003 o1 dead"}}}}
+			{"rzt_s12_003_op1" {condition {terms {"1.entities" {selector {ignore_captured_by_user 0} {source advanced} {group {select {tag {tag "rzt_s12_003_o1"}}} {include {destroyed_components {masks "*"}}}}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S12-003 o1 part destroyed"}}}}
+			{"rzt_s12_003" {condition} {actions {"con" {text "RZT S12-003 start"}} {"actor_state" {selector {tag rzt_s12_003_o1}} {move_mode hold} {fire_mode hold}} {"delay" {time 6}} {"con" {text "RZT S12-003 burst 1"}} {"delay" {time 20}} {"con" {text "RZT S12-003 end"}}}}
+			{"rzt_s12_004_o1" {condition {terms {"1.entities" {selector {tag rzt_s12_004_o1} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S12-004 o1 dead"}}}}
+			{"rzt_s12_004_op1" {condition {terms {"1.entities" {selector {ignore_captured_by_user 0} {source advanced} {group {select {tag {tag "rzt_s12_004_o1"}}} {include {destroyed_components {masks "*"}}}}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S12-004 o1 part destroyed"}}}}
+			{"rzt_s12_004" {condition} {actions {"con" {text "RZT S12-004 start"}} {"actor_state" {selector {tag rzt_s12_004_o1}} {move_mode hold} {fire_mode hold}} {"delay" {time 6}} {"con" {text "RZT S12-004 burst 1"}} {"delay" {time 20}} {"con" {text "RZT S12-004 end"}}}}
+			{"rzt_s12_005_o1" {condition {terms {"1.entities" {selector {tag rzt_s12_005_o1} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S12-005 o1 dead"}}}}
+			{"rzt_s12_005_op1" {condition {terms {"1.entities" {selector {ignore_captured_by_user 0} {source advanced} {group {select {tag {tag "rzt_s12_005_o1"}}} {include {destroyed_components {masks "*"}}}}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S12-005 o1 part destroyed"}}}}
+			{"rzt_s12_005" {condition} {actions {"con" {text "RZT S12-005 start"}} {"actor_state" {selector {tag rzt_s12_005_o1}} {move_mode hold} {fire_mode hold}} {"delay" {time 6}} {"con" {text "RZT S12-005 burst 1"}} {"delay" {time 20}} {"con" {text "RZT S12-005 end"}}}}
+			{"rzt_mission_end" {condition} {actions {"delay" {time 50}} {"con" {text "RZT mission b4_09 end"}}}}
+		}
+	}
+	{Players
+		{count 17}
+		{diplomacy
+			2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+			0 2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+			0 0 2 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+			0 0 0 2 0 0 0 0 0 0 0 0 0 0 0 0 0
+			0 0 0 0 2 0 0 0 0 0 0 0 0 0 0 0 0
+			0 0 0 0 0 2 0 0 0 0 0 0 0 0 0 0 0
+			0 0 0 0 0 0 2 0 0 0 0 0 0 0 0 0 0
+			0 0 0 0 0 0 0 2 0 0 0 0 0 0 0 0 0
+			0 0 0 0 0 0 0 0 2 0 0 0 0 0 0 0 0
+			0 0 0 0 0 0 0 0 0 2 0 0 0 0 0 0 0
+			0 0 0 0 0 0 0 0 0 0 2 0 0 0 0 0 0
+			0 0 0 0 0 0 0 0 0 0 0 2 0 0 0 0 0
+			0 0 0 0 0 0 0 0 0 0 0 0 2 0 0 0 0
+			0 0 0 0 0 0 0 0 0 0 0 0 0 2 0 0 0
+			0 0 0 0 0 0 0 0 0 0 0 0 0 0 2 0 0
+			0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2 0
+			0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2
+		}
+	}
+	{Fog 0}
+	{EntityManager {Enabled}
+		{CountScale "x0.5"}
+	}
+}

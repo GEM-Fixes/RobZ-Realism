@@ -1,0 +1,151 @@
+{mission
+	{Human "mp/rus/rifle" 0xe200
+		{Position -6000.00 -5750.00}
+		{Player 1}
+		{FsmState "stand"}
+	}
+	{Entity "sdkfz251_1" 0xe201
+		{Position -2800.00 -5750.00}
+		{xform zl 90.00}
+		{Player 2}
+	}
+	{Human "mp/rus/rifle" 0xe202
+		{Position -6000.00 -4250.00}
+		{Player 3}
+		{FsmState "stand"}
+	}
+	{Entity "sdkfz222" 0xe203
+		{Position -5066.00 -4250.00}
+		{xform zl 90.00}
+		{Player 4}
+	}
+	{Human "mp/rus/rifle" 0xe204
+		{Position -6000.00 -2750.00}
+		{Player 5}
+		{FsmState "stand"}
+	}
+	{Entity "sdkfz222" 0xe205
+		{Position -4100.00 -2750.00}
+		{xform zl 90.00}
+		{Player 6}
+	}
+	{Human "mp/rus/rifle" 0xe206
+		{Position -6000.00 -1250.00}
+		{Player 7}
+		{FsmState "stand"}
+	}
+	{Entity "sdkfz222" 0xe207
+		{Position -2800.00 -1250.00}
+		{xform zl 90.00}
+		{Player 8}
+	}
+	{Tags "rzt_s31_024_s" 0xe200}
+	{Tags "rzt_s31_024_t1" 0xe201}
+	{Tags "rzt_s31_025_s" 0xe202}
+	{Tags "rzt_s31_025_t1" 0xe203}
+	{Tags "rzt_s31_026_s" 0xe204}
+	{Tags "rzt_s31_026_t1" 0xe205}
+	{Tags "rzt_s31_027_s" 0xe206}
+	{Tags "rzt_s31_027_t1" 0xe207}
+	{Entity "map_point" 0x8001
+		{Position 0 700}
+		{xform zl -90}
+		{Extender "map_point"
+			{name a1}
+			{team a}
+			{phase 0}
+			{order 1}
+			{visor SpawnPoint}
+		}
+		{Player 0}
+		{MID 1}
+	}
+	{Entity "map_point" 0x8005
+		{Position 0 -700}
+		{xform zl 90}
+		{Extender "map_point"
+			{name b1}
+			{team b}
+			{phase 0}
+			{order 1}
+			{visor SpawnPoint}
+		}
+		{Player 0}
+		{MID 5}
+	}
+	{Entity "map_point" 0x8002
+		{Position 200 700}
+		{xform zl -90}
+		{Extender "map_point"
+			{name a2}
+			{team a}
+			{phase 0}
+			{order 2}
+			{visor SpawnPoint}
+		}
+		{Player 0}
+		{MID 2}
+	}
+	{Entity "map_point" 0x8006
+		{Position 200 -700}
+		{xform zl 90}
+		{Extender "map_point"
+			{name b2}
+			{team b}
+			{phase 0}
+			{order 2}
+			{visor SpawnPoint}
+		}
+		{Player 0}
+		{MID 6}
+	}
+	{Environment "multi/multi_01"}
+	{Helpers
+		{reinforcements
+			{scoreTotal 0}
+			{scoreCurrent 0}
+		}
+		{triggers
+			{"rzt_mission" {condition} {actions {"con" {text "RZT mission b3_16 start"}}}}
+			{"rzt_s31_024" {condition} {actions {"con" {text "RZT S31-024 start"}} {"actor_state" {selector {tag rzt_s31_024_s}} {fire_mode hold} {move_mode hold}} {"actor_state" {selector {tag rzt_s31_024_t1}} {fire_mode hold} {move_mode hold}} {"inventory" {selector {tag rzt_s31_024_s}} {action remove} {item "ammo ptr"} {amount 9999}} {"delay" {time 20}} {"inventory" {selector {tag rzt_s31_024_s}} {action add} {item "ammo ptr"} {amount 1}} {"actor_state" {selector {tag rzt_s31_024_s}} {fire_mode open}} {"actor_fire" {selector {tag rzt_s31_024_s}} {attack enemies} {enemies {tag rzt_s31_024_t1}} {time 12}} {"delay" {time 12}} {"con" {text "RZT S31-024 shot 1"}} {"actor_state" {selector {tag rzt_s31_024_s}} {fire_mode hold}} {"inventory" {selector {tag rzt_s31_024_s}} {action add} {item "ammo ptr"} {amount 1}} {"actor_state" {selector {tag rzt_s31_024_s}} {fire_mode open}} {"actor_fire" {selector {tag rzt_s31_024_s}} {attack enemies} {enemies {tag rzt_s31_024_t1}} {time 12}} {"delay" {time 12}} {"con" {text "RZT S31-024 shot 2"}} {"actor_state" {selector {tag rzt_s31_024_s}} {fire_mode hold}} {"inventory" {selector {tag rzt_s31_024_s}} {action add} {item "ammo ptr"} {amount 1}} {"actor_state" {selector {tag rzt_s31_024_s}} {fire_mode open}} {"actor_fire" {selector {tag rzt_s31_024_s}} {attack enemies} {enemies {tag rzt_s31_024_t1}} {time 12}} {"delay" {time 12}} {"con" {text "RZT S31-024 shot 3"}} {"actor_state" {selector {tag rzt_s31_024_s}} {fire_mode hold}} {"inventory" {selector {tag rzt_s31_024_s}} {action add} {item "ammo ptr"} {amount 1}} {"actor_state" {selector {tag rzt_s31_024_s}} {fire_mode open}} {"actor_fire" {selector {tag rzt_s31_024_s}} {attack enemies} {enemies {tag rzt_s31_024_t1}} {time 12}} {"delay" {time 12}} {"con" {text "RZT S31-024 shot 4"}} {"actor_state" {selector {tag rzt_s31_024_s}} {fire_mode hold}} {"inventory" {selector {tag rzt_s31_024_s}} {action add} {item "ammo ptr"} {amount 1}} {"actor_state" {selector {tag rzt_s31_024_s}} {fire_mode open}} {"actor_fire" {selector {tag rzt_s31_024_s}} {attack enemies} {enemies {tag rzt_s31_024_t1}} {time 12}} {"delay" {time 12}} {"con" {text "RZT S31-024 shot 5"}} {"actor_state" {selector {tag rzt_s31_024_s}} {fire_mode hold}} {"inventory" {selector {tag rzt_s31_024_s}} {action add} {item "ammo ptr"} {amount 1}} {"actor_state" {selector {tag rzt_s31_024_s}} {fire_mode open}} {"actor_fire" {selector {tag rzt_s31_024_s}} {attack enemies} {enemies {tag rzt_s31_024_t1}} {time 12}} {"delay" {time 12}} {"con" {text "RZT S31-024 shot 6"}} {"actor_state" {selector {tag rzt_s31_024_s}} {fire_mode hold}} {"inventory" {selector {tag rzt_s31_024_s}} {action add} {item "ammo ptr"} {amount 1}} {"actor_state" {selector {tag rzt_s31_024_s}} {fire_mode open}} {"actor_fire" {selector {tag rzt_s31_024_s}} {attack enemies} {enemies {tag rzt_s31_024_t1}} {time 12}} {"delay" {time 12}} {"con" {text "RZT S31-024 shot 7"}} {"actor_state" {selector {tag rzt_s31_024_s}} {fire_mode hold}} {"inventory" {selector {tag rzt_s31_024_s}} {action add} {item "ammo ptr"} {amount 1}} {"actor_state" {selector {tag rzt_s31_024_s}} {fire_mode open}} {"actor_fire" {selector {tag rzt_s31_024_s}} {attack enemies} {enemies {tag rzt_s31_024_t1}} {time 12}} {"delay" {time 12}} {"con" {text "RZT S31-024 shot 8"}} {"actor_state" {selector {tag rzt_s31_024_s}} {fire_mode hold}} {"inventory" {selector {tag rzt_s31_024_s}} {action add} {item "ammo ptr"} {amount 1}} {"actor_state" {selector {tag rzt_s31_024_s}} {fire_mode open}} {"actor_fire" {selector {tag rzt_s31_024_s}} {attack enemies} {enemies {tag rzt_s31_024_t1}} {time 12}} {"delay" {time 12}} {"con" {text "RZT S31-024 shot 9"}} {"actor_state" {selector {tag rzt_s31_024_s}} {fire_mode hold}} {"inventory" {selector {tag rzt_s31_024_s}} {action add} {item "ammo ptr"} {amount 1}} {"actor_state" {selector {tag rzt_s31_024_s}} {fire_mode open}} {"actor_fire" {selector {tag rzt_s31_024_s}} {attack enemies} {enemies {tag rzt_s31_024_t1}} {time 12}} {"delay" {time 12}} {"con" {text "RZT S31-024 shot 10"}} {"actor_state" {selector {tag rzt_s31_024_s}} {fire_mode hold}} {"delay" {time 3}} {"con" {text "RZT S31-024 end"}}}}
+			{"rzt_s31_024_d1" {condition {terms {"1.entities" {selector {tag rzt_s31_024_t1} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S31-024 t1 dead"}}}}
+			{"rzt_s31_024_sx" {condition {terms {"1.entities" {selector {tag rzt_s31_024_s} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S31-024 shooter dead"}}}}
+			{"rzt_s31_025" {condition} {actions {"con" {text "RZT S31-025 start"}} {"actor_state" {selector {tag rzt_s31_025_s}} {fire_mode hold} {move_mode hold}} {"actor_state" {selector {tag rzt_s31_025_t1}} {fire_mode hold} {move_mode hold}} {"inventory" {selector {tag rzt_s31_025_s}} {action remove} {item "ammo ptr"} {amount 9999}} {"delay" {time 20}} {"inventory" {selector {tag rzt_s31_025_s}} {action add} {item "ammo ptr"} {amount 1}} {"actor_state" {selector {tag rzt_s31_025_s}} {fire_mode open}} {"actor_fire" {selector {tag rzt_s31_025_s}} {attack enemies} {enemies {tag rzt_s31_025_t1}} {time 12}} {"delay" {time 12}} {"con" {text "RZT S31-025 shot 1"}} {"actor_state" {selector {tag rzt_s31_025_s}} {fire_mode hold}} {"inventory" {selector {tag rzt_s31_025_s}} {action add} {item "ammo ptr"} {amount 1}} {"actor_state" {selector {tag rzt_s31_025_s}} {fire_mode open}} {"actor_fire" {selector {tag rzt_s31_025_s}} {attack enemies} {enemies {tag rzt_s31_025_t1}} {time 12}} {"delay" {time 12}} {"con" {text "RZT S31-025 shot 2"}} {"actor_state" {selector {tag rzt_s31_025_s}} {fire_mode hold}} {"inventory" {selector {tag rzt_s31_025_s}} {action add} {item "ammo ptr"} {amount 1}} {"actor_state" {selector {tag rzt_s31_025_s}} {fire_mode open}} {"actor_fire" {selector {tag rzt_s31_025_s}} {attack enemies} {enemies {tag rzt_s31_025_t1}} {time 12}} {"delay" {time 12}} {"con" {text "RZT S31-025 shot 3"}} {"actor_state" {selector {tag rzt_s31_025_s}} {fire_mode hold}} {"inventory" {selector {tag rzt_s31_025_s}} {action add} {item "ammo ptr"} {amount 1}} {"actor_state" {selector {tag rzt_s31_025_s}} {fire_mode open}} {"actor_fire" {selector {tag rzt_s31_025_s}} {attack enemies} {enemies {tag rzt_s31_025_t1}} {time 12}} {"delay" {time 12}} {"con" {text "RZT S31-025 shot 4"}} {"actor_state" {selector {tag rzt_s31_025_s}} {fire_mode hold}} {"inventory" {selector {tag rzt_s31_025_s}} {action add} {item "ammo ptr"} {amount 1}} {"actor_state" {selector {tag rzt_s31_025_s}} {fire_mode open}} {"actor_fire" {selector {tag rzt_s31_025_s}} {attack enemies} {enemies {tag rzt_s31_025_t1}} {time 12}} {"delay" {time 12}} {"con" {text "RZT S31-025 shot 5"}} {"actor_state" {selector {tag rzt_s31_025_s}} {fire_mode hold}} {"inventory" {selector {tag rzt_s31_025_s}} {action add} {item "ammo ptr"} {amount 1}} {"actor_state" {selector {tag rzt_s31_025_s}} {fire_mode open}} {"actor_fire" {selector {tag rzt_s31_025_s}} {attack enemies} {enemies {tag rzt_s31_025_t1}} {time 12}} {"delay" {time 12}} {"con" {text "RZT S31-025 shot 6"}} {"actor_state" {selector {tag rzt_s31_025_s}} {fire_mode hold}} {"inventory" {selector {tag rzt_s31_025_s}} {action add} {item "ammo ptr"} {amount 1}} {"actor_state" {selector {tag rzt_s31_025_s}} {fire_mode open}} {"actor_fire" {selector {tag rzt_s31_025_s}} {attack enemies} {enemies {tag rzt_s31_025_t1}} {time 12}} {"delay" {time 12}} {"con" {text "RZT S31-025 shot 7"}} {"actor_state" {selector {tag rzt_s31_025_s}} {fire_mode hold}} {"inventory" {selector {tag rzt_s31_025_s}} {action add} {item "ammo ptr"} {amount 1}} {"actor_state" {selector {tag rzt_s31_025_s}} {fire_mode open}} {"actor_fire" {selector {tag rzt_s31_025_s}} {attack enemies} {enemies {tag rzt_s31_025_t1}} {time 12}} {"delay" {time 12}} {"con" {text "RZT S31-025 shot 8"}} {"actor_state" {selector {tag rzt_s31_025_s}} {fire_mode hold}} {"inventory" {selector {tag rzt_s31_025_s}} {action add} {item "ammo ptr"} {amount 1}} {"actor_state" {selector {tag rzt_s31_025_s}} {fire_mode open}} {"actor_fire" {selector {tag rzt_s31_025_s}} {attack enemies} {enemies {tag rzt_s31_025_t1}} {time 12}} {"delay" {time 12}} {"con" {text "RZT S31-025 shot 9"}} {"actor_state" {selector {tag rzt_s31_025_s}} {fire_mode hold}} {"inventory" {selector {tag rzt_s31_025_s}} {action add} {item "ammo ptr"} {amount 1}} {"actor_state" {selector {tag rzt_s31_025_s}} {fire_mode open}} {"actor_fire" {selector {tag rzt_s31_025_s}} {attack enemies} {enemies {tag rzt_s31_025_t1}} {time 12}} {"delay" {time 12}} {"con" {text "RZT S31-025 shot 10"}} {"actor_state" {selector {tag rzt_s31_025_s}} {fire_mode hold}} {"delay" {time 3}} {"con" {text "RZT S31-025 end"}}}}
+			{"rzt_s31_025_d1" {condition {terms {"1.entities" {selector {tag rzt_s31_025_t1} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S31-025 t1 dead"}}}}
+			{"rzt_s31_025_sx" {condition {terms {"1.entities" {selector {tag rzt_s31_025_s} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S31-025 shooter dead"}}}}
+			{"rzt_s31_026" {condition} {actions {"con" {text "RZT S31-026 start"}} {"actor_state" {selector {tag rzt_s31_026_s}} {fire_mode hold} {move_mode hold}} {"actor_state" {selector {tag rzt_s31_026_t1}} {fire_mode hold} {move_mode hold}} {"inventory" {selector {tag rzt_s31_026_s}} {action remove} {item "ammo ptr"} {amount 9999}} {"delay" {time 20}} {"inventory" {selector {tag rzt_s31_026_s}} {action add} {item "ammo ptr"} {amount 1}} {"actor_state" {selector {tag rzt_s31_026_s}} {fire_mode open}} {"actor_fire" {selector {tag rzt_s31_026_s}} {attack enemies} {enemies {tag rzt_s31_026_t1}} {time 12}} {"delay" {time 12}} {"con" {text "RZT S31-026 shot 1"}} {"actor_state" {selector {tag rzt_s31_026_s}} {fire_mode hold}} {"inventory" {selector {tag rzt_s31_026_s}} {action add} {item "ammo ptr"} {amount 1}} {"actor_state" {selector {tag rzt_s31_026_s}} {fire_mode open}} {"actor_fire" {selector {tag rzt_s31_026_s}} {attack enemies} {enemies {tag rzt_s31_026_t1}} {time 12}} {"delay" {time 12}} {"con" {text "RZT S31-026 shot 2"}} {"actor_state" {selector {tag rzt_s31_026_s}} {fire_mode hold}} {"inventory" {selector {tag rzt_s31_026_s}} {action add} {item "ammo ptr"} {amount 1}} {"actor_state" {selector {tag rzt_s31_026_s}} {fire_mode open}} {"actor_fire" {selector {tag rzt_s31_026_s}} {attack enemies} {enemies {tag rzt_s31_026_t1}} {time 12}} {"delay" {time 12}} {"con" {text "RZT S31-026 shot 3"}} {"actor_state" {selector {tag rzt_s31_026_s}} {fire_mode hold}} {"inventory" {selector {tag rzt_s31_026_s}} {action add} {item "ammo ptr"} {amount 1}} {"actor_state" {selector {tag rzt_s31_026_s}} {fire_mode open}} {"actor_fire" {selector {tag rzt_s31_026_s}} {attack enemies} {enemies {tag rzt_s31_026_t1}} {time 12}} {"delay" {time 12}} {"con" {text "RZT S31-026 shot 4"}} {"actor_state" {selector {tag rzt_s31_026_s}} {fire_mode hold}} {"inventory" {selector {tag rzt_s31_026_s}} {action add} {item "ammo ptr"} {amount 1}} {"actor_state" {selector {tag rzt_s31_026_s}} {fire_mode open}} {"actor_fire" {selector {tag rzt_s31_026_s}} {attack enemies} {enemies {tag rzt_s31_026_t1}} {time 12}} {"delay" {time 12}} {"con" {text "RZT S31-026 shot 5"}} {"actor_state" {selector {tag rzt_s31_026_s}} {fire_mode hold}} {"inventory" {selector {tag rzt_s31_026_s}} {action add} {item "ammo ptr"} {amount 1}} {"actor_state" {selector {tag rzt_s31_026_s}} {fire_mode open}} {"actor_fire" {selector {tag rzt_s31_026_s}} {attack enemies} {enemies {tag rzt_s31_026_t1}} {time 12}} {"delay" {time 12}} {"con" {text "RZT S31-026 shot 6"}} {"actor_state" {selector {tag rzt_s31_026_s}} {fire_mode hold}} {"inventory" {selector {tag rzt_s31_026_s}} {action add} {item "ammo ptr"} {amount 1}} {"actor_state" {selector {tag rzt_s31_026_s}} {fire_mode open}} {"actor_fire" {selector {tag rzt_s31_026_s}} {attack enemies} {enemies {tag rzt_s31_026_t1}} {time 12}} {"delay" {time 12}} {"con" {text "RZT S31-026 shot 7"}} {"actor_state" {selector {tag rzt_s31_026_s}} {fire_mode hold}} {"inventory" {selector {tag rzt_s31_026_s}} {action add} {item "ammo ptr"} {amount 1}} {"actor_state" {selector {tag rzt_s31_026_s}} {fire_mode open}} {"actor_fire" {selector {tag rzt_s31_026_s}} {attack enemies} {enemies {tag rzt_s31_026_t1}} {time 12}} {"delay" {time 12}} {"con" {text "RZT S31-026 shot 8"}} {"actor_state" {selector {tag rzt_s31_026_s}} {fire_mode hold}} {"inventory" {selector {tag rzt_s31_026_s}} {action add} {item "ammo ptr"} {amount 1}} {"actor_state" {selector {tag rzt_s31_026_s}} {fire_mode open}} {"actor_fire" {selector {tag rzt_s31_026_s}} {attack enemies} {enemies {tag rzt_s31_026_t1}} {time 12}} {"delay" {time 12}} {"con" {text "RZT S31-026 shot 9"}} {"actor_state" {selector {tag rzt_s31_026_s}} {fire_mode hold}} {"inventory" {selector {tag rzt_s31_026_s}} {action add} {item "ammo ptr"} {amount 1}} {"actor_state" {selector {tag rzt_s31_026_s}} {fire_mode open}} {"actor_fire" {selector {tag rzt_s31_026_s}} {attack enemies} {enemies {tag rzt_s31_026_t1}} {time 12}} {"delay" {time 12}} {"con" {text "RZT S31-026 shot 10"}} {"actor_state" {selector {tag rzt_s31_026_s}} {fire_mode hold}} {"delay" {time 3}} {"con" {text "RZT S31-026 end"}}}}
+			{"rzt_s31_026_d1" {condition {terms {"1.entities" {selector {tag rzt_s31_026_t1} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S31-026 t1 dead"}}}}
+			{"rzt_s31_026_sx" {condition {terms {"1.entities" {selector {tag rzt_s31_026_s} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S31-026 shooter dead"}}}}
+			{"rzt_s31_027" {condition} {actions {"con" {text "RZT S31-027 start"}} {"actor_state" {selector {tag rzt_s31_027_s}} {fire_mode hold} {move_mode hold}} {"actor_state" {selector {tag rzt_s31_027_t1}} {fire_mode hold} {move_mode hold}} {"inventory" {selector {tag rzt_s31_027_s}} {action remove} {item "ammo ptr"} {amount 9999}} {"delay" {time 20}} {"inventory" {selector {tag rzt_s31_027_s}} {action add} {item "ammo ptr"} {amount 1}} {"actor_state" {selector {tag rzt_s31_027_s}} {fire_mode open}} {"actor_fire" {selector {tag rzt_s31_027_s}} {attack enemies} {enemies {tag rzt_s31_027_t1}} {time 12}} {"delay" {time 12}} {"con" {text "RZT S31-027 shot 1"}} {"actor_state" {selector {tag rzt_s31_027_s}} {fire_mode hold}} {"inventory" {selector {tag rzt_s31_027_s}} {action add} {item "ammo ptr"} {amount 1}} {"actor_state" {selector {tag rzt_s31_027_s}} {fire_mode open}} {"actor_fire" {selector {tag rzt_s31_027_s}} {attack enemies} {enemies {tag rzt_s31_027_t1}} {time 12}} {"delay" {time 12}} {"con" {text "RZT S31-027 shot 2"}} {"actor_state" {selector {tag rzt_s31_027_s}} {fire_mode hold}} {"inventory" {selector {tag rzt_s31_027_s}} {action add} {item "ammo ptr"} {amount 1}} {"actor_state" {selector {tag rzt_s31_027_s}} {fire_mode open}} {"actor_fire" {selector {tag rzt_s31_027_s}} {attack enemies} {enemies {tag rzt_s31_027_t1}} {time 12}} {"delay" {time 12}} {"con" {text "RZT S31-027 shot 3"}} {"actor_state" {selector {tag rzt_s31_027_s}} {fire_mode hold}} {"inventory" {selector {tag rzt_s31_027_s}} {action add} {item "ammo ptr"} {amount 1}} {"actor_state" {selector {tag rzt_s31_027_s}} {fire_mode open}} {"actor_fire" {selector {tag rzt_s31_027_s}} {attack enemies} {enemies {tag rzt_s31_027_t1}} {time 12}} {"delay" {time 12}} {"con" {text "RZT S31-027 shot 4"}} {"actor_state" {selector {tag rzt_s31_027_s}} {fire_mode hold}} {"inventory" {selector {tag rzt_s31_027_s}} {action add} {item "ammo ptr"} {amount 1}} {"actor_state" {selector {tag rzt_s31_027_s}} {fire_mode open}} {"actor_fire" {selector {tag rzt_s31_027_s}} {attack enemies} {enemies {tag rzt_s31_027_t1}} {time 12}} {"delay" {time 12}} {"con" {text "RZT S31-027 shot 5"}} {"actor_state" {selector {tag rzt_s31_027_s}} {fire_mode hold}} {"inventory" {selector {tag rzt_s31_027_s}} {action add} {item "ammo ptr"} {amount 1}} {"actor_state" {selector {tag rzt_s31_027_s}} {fire_mode open}} {"actor_fire" {selector {tag rzt_s31_027_s}} {attack enemies} {enemies {tag rzt_s31_027_t1}} {time 12}} {"delay" {time 12}} {"con" {text "RZT S31-027 shot 6"}} {"actor_state" {selector {tag rzt_s31_027_s}} {fire_mode hold}} {"inventory" {selector {tag rzt_s31_027_s}} {action add} {item "ammo ptr"} {amount 1}} {"actor_state" {selector {tag rzt_s31_027_s}} {fire_mode open}} {"actor_fire" {selector {tag rzt_s31_027_s}} {attack enemies} {enemies {tag rzt_s31_027_t1}} {time 12}} {"delay" {time 12}} {"con" {text "RZT S31-027 shot 7"}} {"actor_state" {selector {tag rzt_s31_027_s}} {fire_mode hold}} {"inventory" {selector {tag rzt_s31_027_s}} {action add} {item "ammo ptr"} {amount 1}} {"actor_state" {selector {tag rzt_s31_027_s}} {fire_mode open}} {"actor_fire" {selector {tag rzt_s31_027_s}} {attack enemies} {enemies {tag rzt_s31_027_t1}} {time 12}} {"delay" {time 12}} {"con" {text "RZT S31-027 shot 8"}} {"actor_state" {selector {tag rzt_s31_027_s}} {fire_mode hold}} {"inventory" {selector {tag rzt_s31_027_s}} {action add} {item "ammo ptr"} {amount 1}} {"actor_state" {selector {tag rzt_s31_027_s}} {fire_mode open}} {"actor_fire" {selector {tag rzt_s31_027_s}} {attack enemies} {enemies {tag rzt_s31_027_t1}} {time 12}} {"delay" {time 12}} {"con" {text "RZT S31-027 shot 9"}} {"actor_state" {selector {tag rzt_s31_027_s}} {fire_mode hold}} {"inventory" {selector {tag rzt_s31_027_s}} {action add} {item "ammo ptr"} {amount 1}} {"actor_state" {selector {tag rzt_s31_027_s}} {fire_mode open}} {"actor_fire" {selector {tag rzt_s31_027_s}} {attack enemies} {enemies {tag rzt_s31_027_t1}} {time 12}} {"delay" {time 12}} {"con" {text "RZT S31-027 shot 10"}} {"actor_state" {selector {tag rzt_s31_027_s}} {fire_mode hold}} {"delay" {time 3}} {"con" {text "RZT S31-027 end"}}}}
+			{"rzt_s31_027_d1" {condition {terms {"1.entities" {selector {tag rzt_s31_027_t1} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S31-027 t1 dead"}}}}
+			{"rzt_s31_027_sx" {condition {terms {"1.entities" {selector {tag rzt_s31_027_s} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S31-027 shooter dead"}}}}
+			{"rzt_mission_end" {condition} {actions {"delay" {time 153}} {"con" {text "RZT mission b3_16 end"}}}}
+		}
+	}
+	{Players
+		{count 17}
+		{diplomacy
+			2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+			0 2 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+			0 1 2 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+			0 0 0 2 1 0 0 0 0 0 0 0 0 0 0 0 0
+			0 0 0 1 2 0 0 0 0 0 0 0 0 0 0 0 0
+			0 0 0 0 0 2 1 0 0 0 0 0 0 0 0 0 0
+			0 0 0 0 0 1 2 0 0 0 0 0 0 0 0 0 0
+			0 0 0 0 0 0 0 2 1 0 0 0 0 0 0 0 0
+			0 0 0 0 0 0 0 1 2 0 0 0 0 0 0 0 0
+			0 0 0 0 0 0 0 0 0 2 0 0 0 0 0 0 0
+			0 0 0 0 0 0 0 0 0 0 2 0 0 0 0 0 0
+			0 0 0 0 0 0 0 0 0 0 0 2 0 0 0 0 0
+			0 0 0 0 0 0 0 0 0 0 0 0 2 0 0 0 0
+			0 0 0 0 0 0 0 0 0 0 0 0 0 2 0 0 0
+			0 0 0 0 0 0 0 0 0 0 0 0 0 0 2 0 0
+			0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2 0
+			0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2
+		}
+	}
+	{Fog 0}
+	{EntityManager {Enabled}
+		{CountScale "x0.5"}
+	}
+}

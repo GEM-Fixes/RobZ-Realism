@@ -1,0 +1,143 @@
+{mission
+	{Entity "pz6bh" 0xe200
+		{Position -6000.00 -5750.00}
+		{Player 1}
+	}
+	{Human "mp/rus/tankman" 0xe201
+		{Position -6300.00 -5550.00}
+		{Player 1}
+		{FsmState "stand"}
+	}
+	{Human "mp/rus/tankman" 0xe202
+		{Position -6300.00 -5550.00}
+		{Player 1}
+		{FsmState "stand"}
+	}
+	{Human "mp/rus/tankman" 0xe203
+		{Position -6300.00 -5550.00}
+		{Player 1}
+		{FsmState "stand"}
+	}
+	{Human "mp/rus/tankman" 0xe204
+		{Position -6300.00 -5550.00}
+		{Player 1}
+		{FsmState "stand"}
+	}
+	{Entity "t34_0" 0xe205
+		{Position -5700.00 -6000.00}
+		{xform zl 140.19}
+		{Player 2}
+	}
+	{Entity "t34_0" 0xe206
+		{Position -5700.00 -5750.00}
+		{xform zl 180.00}
+		{Player 2}
+	}
+	{Entity "t34_0" 0xe207
+		{Position -5700.00 -5500.00}
+		{xform zl 219.81}
+		{Player 2}
+	}
+	{Tags "rzt_s01_001_s" 0xe200}
+	{Tags "rzt_s01_001_c" 0xe201}
+	{Tags "rzt_s01_001_c" 0xe202}
+	{Tags "rzt_s01_001_c" 0xe203}
+	{Tags "rzt_s01_001_c" 0xe204}
+	{Tags "rzt_s01_001_t1" 0xe205}
+	{Tags "rzt_s01_001_t2" 0xe206}
+	{Tags "rzt_s01_001_t3" 0xe207}
+	{Entity "map_point" 0x8001
+		{Position 0 700}
+		{xform zl -90}
+		{Extender "map_point"
+			{name a1}
+			{team a}
+			{phase 0}
+			{order 1}
+			{visor SpawnPoint}
+		}
+		{Player 0}
+		{MID 1}
+	}
+	{Entity "map_point" 0x8005
+		{Position 0 -700}
+		{xform zl 90}
+		{Extender "map_point"
+			{name b1}
+			{team b}
+			{phase 0}
+			{order 1}
+			{visor SpawnPoint}
+		}
+		{Player 0}
+		{MID 5}
+	}
+	{Entity "map_point" 0x8002
+		{Position 200 700}
+		{xform zl -90}
+		{Extender "map_point"
+			{name a2}
+			{team a}
+			{phase 0}
+			{order 2}
+			{visor SpawnPoint}
+		}
+		{Player 0}
+		{MID 2}
+	}
+	{Entity "map_point" 0x8006
+		{Position 200 -700}
+		{xform zl 90}
+		{Extender "map_point"
+			{name b2}
+			{team b}
+			{phase 0}
+			{order 2}
+			{visor SpawnPoint}
+		}
+		{Player 0}
+		{MID 6}
+	}
+	{Environment "multi/multi_01"}
+	{Helpers
+		{reinforcements
+			{scoreTotal 0}
+			{scoreCurrent 0}
+		}
+		{triggers
+			{"rzt_mission" {condition} {actions {"con" {text "RZT mission b1_01 start"}}}}
+			{"rzt_s01_001" {condition} {actions {"con" {text "RZT S01-001 start"}} {"board" {selector {tag rzt_s01_001_c}} {vehicle {tag rzt_s01_001_s}}} {"actor_state" {selector {tag rzt_s01_001_s}} {fire_mode hold} {move_mode hold}} {"actor_state" {selector {tag rzt_s01_001_t1}} {fire_mode hold} {move_mode hold}} {"actor_state" {selector {tag rzt_s01_001_t2}} {fire_mode hold} {move_mode hold}} {"actor_state" {selector {tag rzt_s01_001_t3}} {fire_mode hold} {move_mode hold}} {"inventory" {selector {tag rzt_s01_001_s}} {action remove} {item "ammo bullet88 gerl apcbc"} {amount 9999}} {"delay" {time 20}} {"inventory" {selector {tag rzt_s01_001_s}} {action add} {item "ammo bullet88 gerl apcbc"} {amount 1}} {"actor_state" {selector {tag rzt_s01_001_s}} {fire_mode open}} {"actor_fire" {selector {tag rzt_s01_001_s}} {attack enemies} {enemies {tag rzt_s01_001_t1}} {time 12}} {"delay" {time 12}} {"con" {text "RZT S01-001 shot 1"}} {"actor_state" {selector {tag rzt_s01_001_s}} {fire_mode hold}} {"inventory" {selector {tag rzt_s01_001_s}} {action add} {item "ammo bullet88 gerl apcbc"} {amount 1}} {"actor_state" {selector {tag rzt_s01_001_s}} {fire_mode open}} {"actor_fire" {selector {tag rzt_s01_001_s}} {attack enemies} {enemies {tag rzt_s01_001_t2}} {time 12}} {"delay" {time 12}} {"con" {text "RZT S01-001 shot 2"}} {"actor_state" {selector {tag rzt_s01_001_s}} {fire_mode hold}} {"inventory" {selector {tag rzt_s01_001_s}} {action add} {item "ammo bullet88 gerl apcbc"} {amount 1}} {"actor_state" {selector {tag rzt_s01_001_s}} {fire_mode open}} {"actor_fire" {selector {tag rzt_s01_001_s}} {attack enemies} {enemies {tag rzt_s01_001_t3}} {time 12}} {"delay" {time 12}} {"con" {text "RZT S01-001 shot 3"}} {"actor_state" {selector {tag rzt_s01_001_s}} {fire_mode hold}} {"delay" {time 3}} {"con" {text "RZT S01-001 end"}}}}
+			{"rzt_s01_001_d1" {condition {terms {"1.entities" {selector {tag rzt_s01_001_t1} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S01-001 t1 dead"}}}}
+			{"rzt_s01_001_d2" {condition {terms {"1.entities" {selector {tag rzt_s01_001_t2} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S01-001 t2 dead"}}}}
+			{"rzt_s01_001_d3" {condition {terms {"1.entities" {selector {tag rzt_s01_001_t3} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S01-001 t3 dead"}}}}
+			{"rzt_s01_001_sx" {condition {terms {"1.entities" {selector {tag rzt_s01_001_s} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S01-001 shooter dead"}}}}
+			{"rzt_mission_end" {condition} {actions {"delay" {time 69}} {"con" {text "RZT mission b1_01 end"}}}}
+		}
+	}
+	{Players
+		{count 17}
+		{diplomacy
+			2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+			0 2 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+			0 1 2 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+			0 0 0 2 0 0 0 0 0 0 0 0 0 0 0 0 0
+			0 0 0 0 2 0 0 0 0 0 0 0 0 0 0 0 0
+			0 0 0 0 0 2 0 0 0 0 0 0 0 0 0 0 0
+			0 0 0 0 0 0 2 0 0 0 0 0 0 0 0 0 0
+			0 0 0 0 0 0 0 2 0 0 0 0 0 0 0 0 0
+			0 0 0 0 0 0 0 0 2 0 0 0 0 0 0 0 0
+			0 0 0 0 0 0 0 0 0 2 0 0 0 0 0 0 0
+			0 0 0 0 0 0 0 0 0 0 2 0 0 0 0 0 0
+			0 0 0 0 0 0 0 0 0 0 0 2 0 0 0 0 0
+			0 0 0 0 0 0 0 0 0 0 0 0 2 0 0 0 0
+			0 0 0 0 0 0 0 0 0 0 0 0 0 2 0 0 0
+			0 0 0 0 0 0 0 0 0 0 0 0 0 0 2 0 0
+			0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2 0
+			0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2
+		}
+	}
+	{Fog 0}
+	{EntityManager {Enabled}
+		{CountScale "x0.5"}
+	}
+}
