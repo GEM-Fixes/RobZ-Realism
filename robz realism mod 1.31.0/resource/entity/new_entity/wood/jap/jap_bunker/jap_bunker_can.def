@@ -8,6 +8,6 @@
 		{place "wall3" "jap_bunker_wall_02"}
 		{place "roof" "jap_bunker_roof_land"}
 		{place "wall4" "jap_bunker_wall_04"}
-		{place "gun_nest" "pak40_bun"}
+		;{place "gun_nest" "pak40_bun"}	; 2026-12-06 owner: "You are to fix each crash as they happen": pak40_bun is an entity that exists nowhere (Cannot link not game_entity object, the editor stopped); the bunker now loads without a gun in the nest
 	}
 }
