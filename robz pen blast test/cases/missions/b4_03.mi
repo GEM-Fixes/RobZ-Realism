@@ -1,0 +1,159 @@
+{mission
+	{Entity "t34_2" 0xe200
+		{Position -6000.00 -5750.00}
+		{Player 1}
+	}
+	{Human "mp/rus/tankman" 0xe201
+		{Position -6300.00 -5550.00}
+		{Player 1}
+		{FsmState "stand"}
+	}
+	{Human "mp/rus/tankman" 0xe202
+		{Position -6300.00 -5550.00}
+		{Player 1}
+		{FsmState "stand"}
+	}
+	{Human "mp/rus/tankman" 0xe203
+		{Position -6300.00 -5550.00}
+		{Player 1}
+		{FsmState "stand"}
+	}
+	{Human "mp/rus/tankman" 0xe204
+		{Position -6300.00 -5550.00}
+		{Player 1}
+		{FsmState "stand"}
+	}
+	{Entity "gmc" 0xe205
+		{Position -5200.00 -5750.00}
+		{xform zl 180.00}
+		{Player 2}
+	}
+	{Human "mp/rus/tankman" 0xe206
+		{Position -4900.00 -5600.00}
+		{Player 2}
+		{FsmState "stand"}
+	}
+	{Human "mp/rus/tankman" 0xe207
+		{Position -4900.00 -5600.00}
+		{Player 2}
+		{FsmState "stand"}
+	}
+	{Human "mp/rus/tankman" 0xe208
+		{Position -4900.00 -5600.00}
+		{Player 2}
+		{FsmState "stand"}
+	}
+	{Human "mp/rus/tankman" 0xe209
+		{Position -4900.00 -5600.00}
+		{Player 2}
+		{FsmState "stand"}
+	}
+	{Tags "steel vehicle obstacle_ignore_height tank turret emit_on_sink with_gun medium turret_rotator vision_vehicle_high muzzle_medium diesel_exhaust sgf_45 sgr_40 ff_diesel robz_nxt_82 robz_nxr_10 robz_ckv robz_pm_t34_2 robz_prk_220 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet76_rus_fg_art robz_ckd_1 rzt_s32_003_s" 0xe200}
+	{Tags "rzt_s32_003_c" 0xe201}
+	{Tags "rzt_s32_003_c" 0xe202}
+	{Tags "rzt_s32_003_c" 0xe203}
+	{Tags "rzt_s32_003_c" 0xe204}
+	{Tags "steel vehicle obstacle_ignore_height car wheeled emit_on_sink tractor truck vision_vehicle_medium robz_he_stock robz_ckv robz_pm_gmc robz_prk_0 rzt_s32_003_t1" 0xe205}
+	{Tags "rzt_s32_003_tc1" 0xe206}
+	{Tags "rzt_s32_003_tc1" 0xe207}
+	{Tags "rzt_s32_003_tc1" 0xe208}
+	{Tags "rzt_s32_003_tc1" 0xe209}
+	{Entity "map_point" 0x8001
+		{Position 0 700}
+		{xform zl -90}
+		{Extender "map_point"
+			{name a1}
+			{team a}
+			{phase 0}
+			{order 1}
+			{visor SpawnPoint}
+		}
+		{Player 0}
+		{MID 1}
+	}
+	{Entity "map_point" 0x8005
+		{Position 0 -700}
+		{xform zl 90}
+		{Extender "map_point"
+			{name b1}
+			{team b}
+			{phase 0}
+			{order 1}
+			{visor SpawnPoint}
+		}
+		{Player 0}
+		{MID 5}
+	}
+	{Entity "map_point" 0x8002
+		{Position 200 700}
+		{xform zl -90}
+		{Extender "map_point"
+			{name a2}
+			{team a}
+			{phase 0}
+			{order 2}
+			{visor SpawnPoint}
+		}
+		{Player 0}
+		{MID 2}
+	}
+	{Entity "map_point" 0x8006
+		{Position 200 -700}
+		{xform zl 90}
+		{Extender "map_point"
+			{name b2}
+			{team b}
+			{phase 0}
+			{order 2}
+			{visor SpawnPoint}
+		}
+		{Player 0}
+		{MID 6}
+	}
+	{Environment "multi/multi_01"}
+	{Helpers
+		{reinforcements
+			{scoreTotal 0}
+			{scoreCurrent 0}
+		}
+		{waypoints "player"
+			{"7000" {position -4700.00 -5750.00 0} {radius 20}}
+		}
+		{triggers
+			{"rzt_mission" {condition} {actions {"con" {text "RZT mission b4_03 start"}}}}
+			{"rzt_s32_003" {condition} {actions {"con" {text "RZT S32-003 start"}} {"board" {selector {tag rzt_s32_003_c}} {vehicle {tag rzt_s32_003_s}}} {"board" {selector {tag rzt_s32_003_tc1}} {vehicle {tag rzt_s32_003_t1}}} {"actor_state" {selector {tag rzt_s32_003_s}} {fire_mode hold} {move_mode hold}} {"actor_state" {selector {tag rzt_s32_003_c}} {fire_mode hold}} {"actor_state" {selector {tag rzt_s32_003_t1}} {fire_mode hold} {move_mode hold}} {"actor_state" {selector {tag rzt_s32_003_tc1}} {fire_mode hold} {move_mode hold}} {"delay" {time 20}} {"actor_state" {selector {tag rzt_s32_003_s}} {move_mode free}} {"actor_state" {selector {tag rzt_s32_003_c}} {fire_mode hold}} {"actor_to_waypoint" {selector {tag rzt_s32_003_s}} {drop orders} {waypoint "7000"}} {"con" {text "RZT S32-003 shot 1"}} {"delay" {time 45}} {"con" {text "RZT S32-003 end"}}}}
+			{"rzt_s32_003_d1" {condition {terms {"1.entities" {selector {tag rzt_s32_003_t1} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S32-003 t1 dead"}}}}
+			{"rzt_s32_003_cd1" {condition {terms {"1.entities" {selector {tag rzt_s32_003_tc1} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S32-003 t1 crew dead"}}}}
+			{"rzt_s32_003_sm" {condition {terms {"1.entities" {selector {tag rzt_s32_003_s} {state operatable}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S32-003 shooter manned"}}}}
+			{"rzt_s32_003_tm1" {condition {terms {"1.entities" {selector {tag rzt_s32_003_t1} {state operatable}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S32-003 t1 manned"}}}}
+			{"rzt_s32_003_sx" {condition {terms {"1.entities" {selector {tag rzt_s32_003_s} {state dead}} {count {op ">"} {value 0}}}}} {actions {"con" {text "RZT S32-003 shooter dead"}}}}
+			{"rzt_mission_end" {condition} {actions {"delay" {time 78}} {"con" {text "RZT mission b4_03 end"}}}}
+		}
+	}
+	{Players
+		{count 17}
+		{diplomacy
+			2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+			0 2 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+			0 1 2 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+			0 0 0 2 0 0 0 0 0 0 0 0 0 0 0 0 0
+			0 0 0 0 2 0 0 0 0 0 0 0 0 0 0 0 0
+			0 0 0 0 0 2 0 0 0 0 0 0 0 0 0 0 0
+			0 0 0 0 0 0 2 0 0 0 0 0 0 0 0 0 0
+			0 0 0 0 0 0 0 2 0 0 0 0 0 0 0 0 0
+			0 0 0 0 0 0 0 0 2 0 0 0 0 0 0 0 0
+			0 0 0 0 0 0 0 0 0 2 0 0 0 0 0 0 0
+			0 0 0 0 0 0 0 0 0 0 2 0 0 0 0 0 0
+			0 0 0 0 0 0 0 0 0 0 0 2 0 0 0 0 0
+			0 0 0 0 0 0 0 0 0 0 0 0 2 0 0 0 0
+			0 0 0 0 0 0 0 0 0 0 0 0 0 2 0 0 0
+			0 0 0 0 0 0 0 0 0 0 0 0 0 0 2 0 0
+			0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2 0
+			0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2
+		}
+	}
+	{Fog 0}
+	{EntityManager {Enabled}
+		{CountScale "x0.5"}
+	}
+}

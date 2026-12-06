@@ -42,33 +42,38 @@ Pen missions run at normal speed; blast missions switch to very_fast (about 3.2x
 
 | batch | missions | game s (sum) | cases |
 |-------|----------|--------------|-------|
-| 1 | 10 | 86572 | 55 |
-| 2 | 12 | 600 | 12 |
+| 1 | 2 | 7276 | 7 |
+| 2 | 11 | 2734 | 16 |
+| 3 | 2 | 37696 | 16 |
+| 4 | 10 | 18636 | 24 |
 
 | mission | batch | kind | game s | entities | cases |
 |---------|-------|------|--------|----------|-------|
-| b1_01 | 1 | lane | 16556 | 138 | S10-001 S10-002 S10-003 S13-001 |
-| b1_02 | 1 | lane | 22156 | 120 | S13-002 S29-001 S29-002 S29-003 |
-| b1_03 | 1 | lane | 18106 | 148 | S29-004 E01-001 E01-002 E11-001 |
-| b1_04 | 1 | lane | 5126 | 144 | E13-001 E18-001 E19-001 E21-001 |
-| b1_05 | 1 | lane | 12588 | 66 | E21-002 E24-001 E24-002 E25-001 E25-002 E28-001 E28-002 E32-001 |
-| b1_06 | 1 | lane | 6872 | 56 | E32-002 E32-003 E32-004 E32-005 E32-006 E32-007 E38-001 E38-002 |
-| b1_07 | 1 | lane | 2132 | 67 | E38-003 E38-004 E38-005 E38-006 E39-001 E39-002 E39-003 E40-001 |
-| b1_08 | 1 | lane | 2936 | 66 | E40-002 E42-001 E42-002 E42-003 E41-001 |
-| b1_09 | 1 | blast | 50 | 113 | S17-001 S29-005 S29-006 S29-007 S29-008 S29-009 |
-| b1_10 | 1 | blast | 50 | 52 | S29-010 S29-011 S29-012 S29-013 |
-| b2_01 | 2 | blast | 50 | 240 | S17-002 |
-| b2_02 | 2 | blast | 50 | 240 | S17-003 |
-| b2_03 | 2 | blast | 50 | 240 | S17-004 |
-| b2_04 | 2 | blast | 50 | 240 | S17-005 |
-| b2_05 | 2 | blast | 50 | 240 | S17-006 |
-| b2_06 | 2 | blast | 50 | 240 | S17-007 |
-| b2_07 | 2 | blast | 50 | 240 | S17-008 |
-| b2_08 | 2 | blast | 50 | 240 | S17-009 |
-| b2_09 | 2 | blast | 50 | 240 | S17-010 |
-| b2_10 | 2 | blast | 50 | 240 | S17-011 |
-| b2_11 | 2 | blast | 50 | 240 | S17-012 |
-| b2_12 | 2 | blast | 50 | 240 | S17-013 |
+| b1_01 | 1 | lane | 7226 | 77 | E02-001 E25-001 E32-005 E38-003 E38-005 E38-006 |
+| b1_02 | 1 | blast | 50 | 13 | S29-009 |
+| b2_01 | 2 | lane | 2234 | 89 | S01-019 S01-026 S01-029 S01-035 S01-047 |
+| b2_02 | 2 | blast | 50 | 180 | S17-003 |
+| b2_03 | 2 | blast | 50 | 180 | S17-004 |
+| b2_04 | 2 | blast | 50 | 204 | S17-005 S18-004 |
+| b2_05 | 2 | blast | 50 | 180 | S17-006 |
+| b2_06 | 2 | blast | 50 | 180 | S17-007 |
+| b2_07 | 2 | blast | 50 | 180 | S17-008 |
+| b2_08 | 2 | blast | 50 | 180 | S17-009 |
+| b2_09 | 2 | blast | 50 | 180 | S17-010 |
+| b2_10 | 2 | blast | 50 | 180 | S17-011 |
+| b2_11 | 2 | blast | 50 | 180 | S17-013 |
+| b3_01 | 3 | lane | 32576 | 56 | S03-001 S03-003 S03-004 S03-005 S03-006 S03-007 S09-006 S09-031 |
+| b3_02 | 3 | lane | 5120 | 54 | S09-036 S09-050 S09-053 S09-060 S09-061 S31-003 S31-006 S31-009 |
+| b4_01 | 4 | lane | 9848 | 118 | S07-001 S07-002 S07-003 S07-004 S11-001 S11-003 |
+| b4_02 | 4 | lane | 8360 | 92 | S11-004 S30-001 S30-002 S32-001 S32-002 |
+| b4_03 | 4 | lane | 78 | 10 | S32-003 |
+| b4_04 | 4 | blast | 50 | 180 | S19-001 |
+| b4_05 | 4 | blast | 50 | 181 | S19-002 S12-002 |
+| b4_06 | 4 | blast | 50 | 3 | S12-003 S12-004 S12-005 |
+| b4_07 | 4 | blast | 50 | 10 | S24-002 |
+| b4_08 | 4 | blast | 50 | 144 | S25-002 S25-003 |
+| b4_09 | 4 | blast | 50 | 144 | S25-004 S25-005 |
+| b4_10 | 4 | blast | 50 | 10 | S27-003 |
 
 ## Open [T] points the pilot settles
 
@@ -81,8 +86,6 @@ Pen missions run at normal speed; blast missions switch to very_fast (about 3.2x
 
 ## Build notes
 
-- E38-003: item "ammo bullet152 rusl fg" is not in the box of is2 (ammo bullet122 rusl aphebc, ammo bullet122 rusl fg, ammo dshk_belt, ammo dshk_belt ap, ammo dt29_mag, ammo dt29_mag ap) [T: the add action may still give it]
-- E38-004: item "ammo bullet152 rusl fg" is not in the box of is2 (ammo bullet122 rusl aphebc, ammo bullet122 rusl fg, ammo dshk_belt, ammo dshk_belt ap, ammo dt29_mag, ammo dt29_mag ap) [T: the add action may still give it]
-- E38-006: item "ammo bullet152 rusl fg" is not in the box of is2 (ammo bullet122 rusl aphebc, ammo bullet122 rusl fg, ammo dshk_belt, ammo dshk_belt ap, ammo dt29_mag, ammo dt29_mag ap) [T: the add action may still give it]
-- E40-002: item "ammo bullet203" is not in the box of is2 (ammo bullet122 rusl aphebc, ammo bullet122 rusl fg, ammo dshk_belt, ammo dshk_belt ap, ammo dt29_mag, ammo dt29_mag ap) [T: the add action may still give it]
-- E41-001: item "ammo bullet105 ger fg" is not in the box of is2 (ammo bullet122 rusl aphebc, ammo bullet122 rusl fg, ammo dshk_belt, ammo dshk_belt ap, ammo dt29_mag, ammo dt29_mag ap) [T: the add action may still give it]
+- E38-003: item "ammo bullet75 ger fg" is not in the box of is2 (ammo bullet122 rusl aphebc, ammo bullet122 rusl fg, ammo dshk_belt, ammo dshk_belt ap, ammo dt29_mag, ammo dt29_mag ap) [T: the add action may still give it]
+- E38-006: item "ammo bullet37 ger fg" is not in the box of is2 (ammo bullet122 rusl aphebc, ammo bullet122 rusl fg, ammo dshk_belt, ammo dshk_belt ap, ammo dt29_mag, ammo dt29_mag ap) [T: the add action may still give it]
+- S07-003: item "ammo bullet76 rus fg art" is not in the box of t34_2 (ammo bullet76 rus br350b, ammo bullet76 rus br350sp, ammo bullet76 rus fg, ammo bullet76 rus apcr, ammo bullet76 rus heat, ammo dt29_mag, ammo dt29_mag ap) [T: the add action may still give it]
