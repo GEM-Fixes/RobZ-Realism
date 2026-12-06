@@ -11,6 +11,18 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Wrecks are plain entities again: obstacle block dropped from 8 wreck models (2026-12-06, not run)
+
+Owner 2026-12-06: "wrecks should just be entities, drop the obstacles". Job wreckfix (third pass). Commit 396b9aae7.
+BALANCE 0zzzzzzzR.
+- Test run 5 (mission b4_06) did not load: the 8 wreck models bl45_x, bs3_x, 105mm_m2a1_x, m30_1938_x, pak43_x,
+  pak44_x, tacam_t60_x, tacam_t60_xx had a top-level {Obstacle "wreck"} block (added 2026-12-04) that a plain
+  {entity {Extension}} def cannot read ("unexpected token").
+- The block, its two 2026-12-04 comment lines and the earlier 2026-12-06 lines are removed; one dated owner line
+  stands in their place. Every def that uses these models stays a plain entity (as in commit 58aa83682).
+- These 8 wrecks no longer block pathing, as before 2026-12-04; the other wrecks keep their 2026-12-04 obstacle.
+- Check in game [T]: b4_06 loads, the 8 wrecks spawn, units path through them (N-546).
+
 ## Mantlet pierce hits the gun only; thin turret plate behind 16 mantlets (2026-12-06, not run)
 
 Owner 2026-12-06: "Add a thin plate behind the mantlet if there is not anything there. That is the turret hit box.

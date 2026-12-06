@@ -9323,21 +9323,21 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   "mantlet" as its own string to su122.def:101 so it takes the mantlet rows like the main mantlet.
                   DONE 15:46 2026-12-06 mantletplate (owner 2026-12-06: "do the mantlet fix and wreck fix as you
                   suggest"): su122.def:102 now {tags "-turret" "mantlet" "mantlet_gun"}: a pierce runs the mantlet rows.
-                  Not run [T]. Commit: 
+                  Not run [T]. Commit: 6fdc59aed
             N-532 DONE 11:15 2026-12-06 mantletfix: 22 mantlet volumes also carry the gun tag (su76 x2, grant_m3 x2,
                   hetzer x3, jagdpanzer_iv_l48 x2, 12 M4 defs, su122 mantlet2): a pierce rolls gun_hit AND the
                   mantlet gun break (two gun break rolls). Was gun_hit plus the turret branch. Pick: leave, the
                   gun row is the barrel behind the mantlet; owner call if one roll is wanted.
                   DONE 15:46 2026-12-06 mantletplate (owner 2026-12-06: "do the mantlet fix and wreck fix as you
                   suggest"): tank.inc mantlet pierce branch: gun rows only when the volume is not also tagged gun
-                  (gun_hit rolled). Not run [T]. Commit: 
+                  (gun_hit rolled). Not run [T]. Commit: 6fdc59aed
             N-533 DONE 11:15 2026-12-06 mantletfix: ju-52.def:53 and ju-52_single.def:53 {tags "-body"} (engine
                   volume) remove nothing: one string goes the new-set path. A spelling that works exists,
                   {tags "-body" "-body"} (two strings, both Apply -> Remove) [I from source]. Left as is: plane
                   damage, not part of this fix. Pick: apply it with the airborne job after an owner yes.
                   DONE 15:46 2026-12-06 mantletplate (owner 2026-12-06: "do the mantlet fix and wreck fix as you
                   suggest"): ju-52.def:54, ju-52_single.def:54 now {tags "-body" "-body"}; engine tags engine,
-                  inflammable. Not run [T]. Commit: 
+                  inflammable. Not run [T]. Commit: 6fdc59aed
             N-534 OPEN 11:15 2026-12-06 mantletfix: tool models still treat "-x" inside one string as a removal:
                   C:/dev/as64/src/tools/lib/goharmour.js:202 applyProps [I] and the wave7 order proof. Tool job.
             N-535 OPEN 15:46 2026-12-06 mantletplate: 24 mantlet rows (not wrecks) got no 0.1 mm plate, left for
@@ -9377,6 +9377,72 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   mantlet (ostwind 7 mm, welberwind) goes on through the 0.1 mm plate and runs the turret bullet
                   rows; HE never reaches the plate (stops on any plate of 2 mm and up). Pick: leave, the round is
                   inside the turret then.
+            N-540 Q 15:50 2026-12-06 run5diag (owner): the pen grader (tools/pbtest lib.js) fails a hit more than
+                  3 deg off the planned angle although pen, plate and effective thickness all match: S01-019 026 029
+                  035 047, S09-006 031 036 053 060 (S09-060: pen 86 against eff 83.4, the pierce is right). Grade
+                  against the logged angle, call an unseen shot VOID and re-grade the run 5 logs? Pick: yes, and
+                  re-aim S09-050 (multi-facet turret front) and S09-061 (hit the barrel). Until then all 12 stay
+                  in the rerun list. Records: E:/arsenal-tmp/wave23/run5diag.records.md part 2.
+            N-541 OPEN 15:50 2026-12-06 run5diag: passed then failed, dropped from the reruns, investigate later on
+                  the owner's order (owner 2026-12-06: "Anything that passed and then failed can be dropped for now
+                  with a note to investigate later on my orders"): S29-004, S17-001, E07-001, E19-001, E21-002,
+                  E32-001, E32-003, S33-001. E07-001: 6 of 40 shots ran, none hit the engine (rig). E19-001: rear
+                  plate HE goes to the hull pool, P(no engine hit in 5) about 0.40 (chance, case design). Evidence:
+                  notes/robz-blast-pen-test-results.md table 3.
+            N-542 TEST 15:50 2026-12-06 run5diag: E38-005 (emptied BM-13) not proven: in run 5 the entity_state
+                  tag_add showed no rl_fired in any target tag list. The tag is now also written in the target's
+                  mission {Tags} line (tools/pbtest build.js) [T]. If run 6 is VOID again (robz_rl_reloaded or a
+                  spawn handler removes the tag before the hit), mark the case not testable by mission.
+            N-543 OPEN 15:50 2026-12-06 run5diag: S11 gun break chance FAILs against armorsim, not diagnosed:
+                  S11-001 0 of 10 at p 1, S11-003 5 in 4 shots at p 1, S11-004 4 of 10 at p 0. In the rerun list.
+            N-544 OPEN 15:50 2026-12-06 run5diag: not diagnosed: S24-002 (AT mine beside the tanks) logs a blast
+                  layer charge 3, r 3-8 that is not in the plan (run5-b4 b4_17 hitreport 15); S27-003 (launcher
+                  warhead) has no BLAST2 line. Both in the rerun list.
+            N-545 OPEN 15:50 2026-12-06 run5diag / wreckfix: tool gap: sdllint checks syntax only, so it passes a
+                  .mdl whose top-level block is not a keyword of its def's entity class (the 8 wreck models with
+                  {Obstacle} under a plain {entity {Extension}} def: 0 findings on the broken pak43_x.mdl; the game
+                  says unexpected token and the mission does not load). obscheck sized the obstacles without
+                  checking the def class. Tool job: fix-later row for the tools repo, area lint.
+            N-546 DONE [T] 15:50 2026-12-06 wreckfix third pass (owner 2026-12-06: "wrecks should just be
+                  entities, drop the obstacles"; answers the run5diag question on game_entity wrecks). The 8 wreck
+                  models bl45_x, bs3_x, 105mm_m2a1_x, m30_1938_x, pak43_x, pak44_x, tacam_t60_x, tacam_t60_xx lost
+                  the {Obstacle "wreck"} block of 2026-12-04 and its comments, one dated owner line in their place;
+                  every def using them stays plain entity (byte-identical to 58aa83682). The game_entity defs and
+                  the 4 new base defs of the second pass are gone. Mod commit 396b9aae7. These 8 wrecks no longer
+                  block pathing, as before 2026-12-04; the other wrecks keep their 2026-12-04 obstacle. Game check
+                  [T]: run 6 loads b4_06 (S12-002..005) with no "unexpected token"; each of the 8 wrecks spawns
+                  (gun killed or placed) and units path through its spot; game.log clean.
+            N-547 Q 15:50 2026-12-06 cardcrash (owner, decision pending): AS64 crash at match load, "to_lower
+                  returned error 15. src=543 dst=512": a card whose content is 512 bytes or more after macro
+                  expansion kills the load on every exe (engine makes the content a tag, 512-byte buffer). Only
+                  sturmkampfgruppe_hero(ger) is over: 543 bytes (ger/vehicles_44.set:184, macro v229) since the
+                  2026-11-29 card fix put the AT soldier back (%9 -> %n9; it was 509 bytes with the soldier
+                  missing). Every match with a German player in a set that lets "44" hero cards through dies.
+                  Which fix: the old 509-byte text (AT soldier missing, as in earlier releases), short alias breeds
+                  for v229 (every soldier kept, about 176 bytes off), or changed card content? Pick: alias breeds;
+                  the old 509-byte text only as a stopgap if a release must go out first. After any fix: rerun
+                  node E:/arsenal-tmp/wave23/cardcrash/cardlen.js, then one MP start with a German player in 1944
+                  [T]. Records: E:/arsenal-tmp/wave23/cardcrash.records.md.
+            N-548 OPEN 15:50 2026-12-06 cardcrash: watch list, card content 400-511 bytes (one edit from the crash):
+                  hungarian_mobile_unit_hero(axis_minor) 494 (axis_minor/vehicles.set:142),
+                  bersaglieri_motorcycle(axis_minor) 487 (axis_minor/squads.set:45),
+                  volksgrenadier_sturm_platoon_hero(ger) 413 (ger/vehicles_44.set:172). Vanilla: none over 400.
+                  Rule: every card change reruns cardlen.js; nothing over 511.
+            N-549 TEST 15:50 2026-12-06 cardcrash [I]: v229 glues every ")" to the last soldier (mp/%s/%n9)), so
+                  no ")" token reaches the content parser and the group is never closed; the second Nebelwerfer may
+                  spawn while the first is still the open vehicle and go in as its cargo. Game check [T]: buy the
+                  card, both Nebelwerfers stand on their own with 2 crew each. Fix rides on N-547 (alias breeds
+                  leave room for " )" with a space).
+            N-550 OPEN 15:50 2026-12-06 cardcrash: engine defect, described only (owner rule: no AS64 engine
+                  changes for now): the multiplayer card loader turns the whole card content into a tag, which
+                  has a fixed lower-case buffer, so long content kills the load (the purchase path has the same
+                  flaw); the space-split reader also has no bound on a single very long word. The engine fix is
+                  to keep the content a plain string; the mod path is to keep every card at 511 bytes or less.
+            N-551 HELD 15:50 2026-12-06 run5diag: test run 6 held back by the owner. 63 cases (60 never passed +
+                  S32-001..003), plan E:/arsenal-tmp/pbtest/plan6 (cases.json keeps all 333), rerun list
+                  E:/arsenal-tmp/wave23/run5diag/rerun-ids.txt; test sub-mod rebuilt with 25 missions. The builder
+                  cleared the git-tracked run 5 mission files that were not rebuilt (git still has them). Before
+                  run 6 or a pack: N-537 (stale whole-file copies in the sub-mod robz shrapnel canister), N-540.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

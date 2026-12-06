@@ -5,7 +5,7 @@ Runs:      run 5 = run5 (batch 1), run5-b2, run5-b3, run5-b4, run5-s32, all unde
            history = run1, run2, run3, run3b..run3f, run4, run4b (same folders). 333 cases in the plan.
 Exe:       as64_ed.exe test build (hit report rev 11), mirror E:\arsenal-tmp\pbtest\mirror\as64_ed.exe
 Mod:       game copy = RobZ commit 51fe21cd9 (with the mantlet tag fix). The 8 wreck models fixed on 2026-12-06
-           (section 5) are NOT in that copy.
+           (section 6; final: obstacle block removed, mod commit 396b9aae7) are NOT in that copy.
 Tool:      tools/pbtest (not committed). Run 5 records: E:\arsenal-tmp\wave23\pbrun5.records.md; this round:
            E:\arsenal-tmp\wave23\run5diag.records.md
 Totals:    run 5 alone: PASS 266, OBSERVE 27, VOID 23, FAIL 42.
@@ -27,6 +27,9 @@ failed can be dropped for now with a note to investigate later on my orders." Ap
 
 VOID and NOT_RUN do not count as a run. Rerun list: E:\arsenal-tmp\wave23\run5diag\rerun-ids.txt; skip list:
 skip-ids.txt in the same folder (pbtest build --case-ids / --skip-ids).
+
+Run 6:     held back by the owner (2026-12-06), not run. 63 cases, plan E:\arsenal-tmp\pbtest\plan6
+           (open items N-551).
 
 Verdicts:  PASS = the expected value or popup was seen; FAIL = the opposite; VOID = the set-up did not happen;
            OBSERVE = chance case recorded only. Fault column: rig = the test (tool, mission, grader), mod = RobZ
@@ -803,20 +806,26 @@ Pictures with readable popups:
 
 | fault                                 | evidence                                | state                            |
 | ------------------------------------- | --------------------------------------- | -------------------------------- |
-| 8 wreck models did not load: a        | run5-b4\b4_06\game.log 251-260          | FIXED 2026-12-06: block          |
-| top-level {Obstacle "wreck"} in a     | "unexpected token" > pak43_x.mdl; the   | commented out in the 8 files     |
-| model whose def is a plain {entity    | reader of a plain entity has no         | (dated comment in each); added   |
-| {Extension}}                          | Obstacle keyword                        | by mod commit 2694367f6; not in  |
-|                                       | (eEntitySerialize.cpp:25-64)            | the game copy yet                |
-| mantlet keeps the turret tag on t34_2 | run5-b2 b2_02 game.log 348; b2_06 459,  | open, other job (mantlet plates) |
-| and kv1                               | 483, 544 (robz_mantlet_gun_turret_tag)  |                                  |
-| robz_tear_death_no_wheel false        | run5\b1_08\game.log 477 (14 lines)      | open (robz_tear.inc)             |
-| positive on the BM-13 wreck           |                                         |                                  |
+| 8 wreck models did not load: a        | run5-b4\b4_06\game.log 251-260          | FIXED 2026-12-06, final: block   |
+| top-level {Obstacle "wreck"} in a     | "unexpected token" > pak43_x.mdl; the   | removed (owner: "wrecks should   |
+| model whose def is a plain {entity    | reader of a plain entity has no         | just be entities, drop the       |
+| {Extension}}                          | Obstacle keyword                        | obstacles"), defs stay plain     |
+|                                       | (eEntitySerialize.cpp:25-64)            | entity; block added by commit    |
+|                                       |                                         | 2694367f6, removed by 396b9aae7; |
+|                                       |                                         | not in the game copy yet [T]     |
+| mantlet keeps the turret tag on t34_2 | run5-b2 b2_02 game.log 348; b2_06 459,  | main mod fixed (6fdc59aed); the  |
+| and kv1                               | 483, 544 (robz_mantlet_gun_turret_tag)  | sub-mod copies: open items N-537 |
+| robz_tear_death_no_wheel false        | run5\b1_08\game.log 477 (14 lines)      | fixed: all ten wheel bones       |
+| positive on the BM-13 wreck           |                                         | (c780f3d8c) [T]                  |
 | robz_open_dead_vehicle, 1 line        | run5\b1_09\game.log 590                 | open, not read further           |
 
 The 8 fixed models (all under robz realism mod 1.31.0/resource/entity/-vehicle/): cannon/x/bl45_x, bs3_x,
 m2a1l_x (105mm_m2a1_x.mdl), m30_1938_x, pak43_x, pak44_x; tank_light/x/tacam_t60_x, tacam_t60_xx. A scan of all
 4555 models found no other plain-entity model with an Obstacle block. No mantlet vehicle was among them.
+Final state (owner 2026-12-06: "wrecks should just be entities, drop the obstacles"; mod commit 396b9aae7): the
+first fix (block commented out, 58aa83682) is superseded; the block and its comments are removed, one dated owner
+line stands in their place, every def using these models stays plain entity. These 8 wrecks no longer block
+pathing, as before 2026-12-04. Game check [T]: b4_06 loads in run 6, the 8 wrecks spawn (open items N-546).
 
 The former suspect "88 mm HE test charge gives no blast" (pbrun5 records, fault 3) is NOT a mod fault: the
 charge fired before the runner switched logging on (run5\b2_13\game.log 263-268 before 284-289).

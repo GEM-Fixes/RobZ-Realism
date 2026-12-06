@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzR. No balance change: 8 wreck models lose their obstacle; card content over 511 bytes crashes (2026-12-06)
 0zzzzzzzQ. Explosion death wheel check reads all ten wheel bones, rear wheels too (2026-12-06)
 0zzzzzzzP. Mantlet pierce = gun only; 0.1 mm turret plate behind 16 mantlets; decision 3.1 superseded (2026-12-06)
 0zzzzzzzO. Mantlet pierce on 169 gun-group vehicles takes the mantlet rows, not the turret rows (2026-12-06)
@@ -194,6 +195,19 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzR. No balance change: 8 wreck models lose their obstacle; card content over 511 bytes crashes
+
+Owner 2026-12-06: "wrecks should just be entities, drop the obstacles". Job wreckfix (third pass), commit
+396b9aae7. Not run in the game [T].
+- No value, chance or price changed.
+- entity/-vehicle cannon/x bl45_x, bs3_x, m2a1l_x (105mm_m2a1_x.mdl), m30_1938_x, pak43_x, pak44_x and tank_light/x
+  tacam_t60_x, tacam_t60_xx: the {Obstacle "wreck"} block of 2026-12-04 (0zzzd) is removed; the defs stay plain
+  entity. These 8 wrecks no longer block pathing, as before 2026-12-04; the other wrecks keep their obstacle.
+- Why: a plain entity def cannot read an Obstacle block; test run 5 mission b4_06 did not load.
+- Card crash finding, no change made yet: sturmkampfgruppe_hero(ger) has 543 bytes of content (over the 511-byte
+  limit since the 2026-11-29 card fix) and crashes every match load that offers it. Owner decision pending:
+  notes/robz-open-items.md N-547 to N-550; records E:/arsenal-tmp/wave23/cardcrash.records.md.
 
 ## 0zzzzzzzQ. Explosion death wheel check reads all ten wheel bones, rear wheels too
 
