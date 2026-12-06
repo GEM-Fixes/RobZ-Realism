@@ -42,7 +42,7 @@ Pen missions run at normal speed; blast missions switch to very_fast (about 3.2x
 
 | batch | missions | game s (sum) | cases |
 |-------|----------|--------------|-------|
-| 1 | 8 | 80196 | 41 |
+| 1 | 10 | 84538 | 52 |
 | 2 | 12 | 600 | 12 |
 
 | mission | batch | kind | game s | entities | cases |
@@ -53,8 +53,10 @@ Pen missions run at normal speed; blast missions switch to very_fast (about 3.2x
 | b1_04 | 1 | lane | 5126 | 160 | E11-001 E13-001 E18-001 E19-001 |
 | b1_05 | 1 | lane | 11206 | 60 | E21-001 E21-002 E24-001 E24-002 E25-001 E25-002 E28-001 |
 | b1_06 | 1 | lane | 7264 | 69 | E28-002 E32-001 E32-002 E32-003 E32-004 E32-005 E32-006 E32-007 |
-| b1_07 | 1 | blast | 50 | 113 | S17-001 S29-005 S29-006 S29-007 S29-008 S29-009 |
-| b1_08 | 1 | blast | 50 | 52 | S29-010 S29-011 S29-012 S29-013 |
+| b1_07 | 1 | lane | 3278 | 60 | E38-001 E38-002 E38-003 E38-004 E38-005 E39-001 E39-002 E39-003 |
+| b1_08 | 1 | lane | 1064 | 39 | E40-001 E40-002 E41-001 |
+| b1_09 | 1 | blast | 50 | 113 | S17-001 S29-005 S29-006 S29-007 S29-008 S29-009 |
+| b1_10 | 1 | blast | 50 | 52 | S29-010 S29-011 S29-012 S29-013 |
 | b2_01 | 2 | blast | 50 | 240 | S17-002 |
 | b2_02 | 2 | blast | 50 | 240 | S17-003 |
 | b2_03 | 2 | blast | 50 | 240 | S17-004 |
@@ -76,3 +78,10 @@ Pen missions run at normal speed; blast missions switch to very_fast (about 3.2x
 - spawner posts placed as mission entities with no Player fire 5 s after load (as on the test range map)
 - crawl stance through actor_state {movement {type crawl}}; men on side 15, all sides neutral in blast missions
 - part marks use broken_components / destroyed_components masks "gun*", "track*", "wheel*", "engine*"
+
+## Build notes
+
+- E38-003: item "ammo bullet152 rusl fg" is not in the box of is2 (ammo bullet122 rusl aphebc, ammo bullet122 rusl fg, ammo dshk_belt, ammo dshk_belt ap, ammo dt29_mag, ammo dt29_mag ap) [T: the add action may still give it]
+- E38-004: item "ammo bullet152 rusl fg" is not in the box of is2 (ammo bullet122 rusl aphebc, ammo bullet122 rusl fg, ammo dshk_belt, ammo dshk_belt ap, ammo dt29_mag, ammo dt29_mag ap) [T: the add action may still give it]
+- E40-002: item "ammo bullet203" is not in the box of is2 (ammo bullet122 rusl aphebc, ammo bullet122 rusl fg, ammo dshk_belt, ammo dshk_belt ap, ammo dt29_mag, ammo dt29_mag ap) [T: the add action may still give it]
+- E41-001: item "ammo bullet105 ger fg" is not in the box of is2 (ammo bullet122 rusl aphebc, ammo bullet122 rusl fg, ammo dshk_belt, ammo dshk_belt ap, ammo dt29_mag, ammo dt29_mag ap) [T: the add action may still give it]

@@ -1,6 +1,6 @@
 {
  "meta": {
-  "made": "2026-12-06T15:40:21.137Z",
+  "made": "2026-12-06T16:22:31.308Z",
   "mod": "E:\\RobZ Realism\\robz realism mod 1.31.0",
   "game": "F:\\SteamLibrary\\steamapps\\common\\Men of War Assault Squad 2",
   "spawners": 168,
@@ -21,7 +21,11 @@
    "E24",
    "E25",
    "E28",
-   "E32"
+   "E32",
+   "E38",
+   "E39",
+   "E40",
+   "E41"
   ]
  },
  "cases": [
@@ -1635,7 +1639,7 @@
    "control": true,
    "batch": 1,
    "id": "S17-001",
-   "mission": "b1_07"
+   "mission": "b1_09"
   },
   {
    "sys": "S17",
@@ -11472,7 +11476,7 @@
    "control": false,
    "batch": 1,
    "id": "S29-005",
-   "mission": "b1_07"
+   "mission": "b1_09"
   },
   {
    "sys": "S29",
@@ -11617,7 +11621,7 @@
    "control": false,
    "batch": 1,
    "id": "S29-006",
-   "mission": "b1_07"
+   "mission": "b1_09"
   },
   {
    "sys": "S29",
@@ -11762,7 +11766,7 @@
    "control": false,
    "batch": 1,
    "id": "S29-007",
-   "mission": "b1_07"
+   "mission": "b1_09"
   },
   {
    "sys": "S29",
@@ -11907,7 +11911,7 @@
    "control": false,
    "batch": 1,
    "id": "S29-008",
-   "mission": "b1_07"
+   "mission": "b1_09"
   },
   {
    "sys": "S29",
@@ -12036,7 +12040,7 @@
    "control": false,
    "batch": 1,
    "id": "S29-009",
-   "mission": "b1_07"
+   "mission": "b1_09"
   },
   {
    "sys": "S29",
@@ -12171,7 +12175,7 @@
    "control": false,
    "batch": 1,
    "id": "S29-010",
-   "mission": "b1_08"
+   "mission": "b1_10"
   },
   {
    "sys": "S29",
@@ -12316,7 +12320,7 @@
    "control": false,
    "batch": 1,
    "id": "S29-011",
-   "mission": "b1_08"
+   "mission": "b1_10"
   },
   {
    "sys": "S29",
@@ -12461,7 +12465,7 @@
    "control": false,
    "batch": 1,
    "id": "S29-012",
-   "mission": "b1_08"
+   "mission": "b1_10"
   },
   {
    "sys": "S29",
@@ -12606,7 +12610,7 @@
    "control": false,
    "batch": 1,
    "id": "S29-013",
-   "mission": "b1_08"
+   "mission": "b1_10"
   },
   {
    "sys": "E01",
@@ -13138,7 +13142,7 @@
   },
   {
    "sys": "E21",
-   "title": "MUST-NOT rocket launcher: rifle bullets on BM-13 body (OBSERVE: owner question, launcherfix pending)",
+   "title": "MUST-NOT rocket launcher: rifle bullets on BM-13 body (OBSERVE: superseded by E38 at 68d)",
    "kind": "inf",
    "grade": "effect",
    "N": 30,
@@ -13588,6 +13592,7 @@
     ],
     "count": 3,
     "watch": [],
+    "control": "AI",
     "vol": "body1"
    },
    "distM": 100,
@@ -13604,6 +13609,9 @@
       "key": "component/robz_asv_fired",
       "text": "Auto smoke"
      }
+    ],
+    "voidOn": [
+     "crew_out"
     ]
    },
    "fire": {
@@ -13633,7 +13641,7 @@
   },
   {
    "sys": "E32",
-   "title": "MUST-NOT vehicle auto smoke: rifle bullets on Pz IV G",
+   "title": "MUST-NOT vehicle auto smoke: rifle bullets on Pz IV G (AI-owned)",
    "kind": "inf",
    "grade": "effect",
    "N": 30,
@@ -13654,6 +13662,7 @@
     ],
     "count": 1,
     "watch": [],
+    "control": "AI",
     "vol": "body1"
    },
    "distM": 50,
@@ -13717,6 +13726,7 @@
     ],
     "count": 1,
     "watch": [],
+    "control": "AI",
     "vol": "body1"
    },
    "distM": 100,
@@ -13737,6 +13747,9 @@
     "windowMs": [
      5000,
      1000000000
+    ],
+    "voidOn": [
+     "crew_out"
     ]
    },
    "fire": {
@@ -13792,6 +13805,7 @@
     ],
     "count": 1,
     "watch": [],
+    "control": "AI",
     "vol": "body1"
    },
    "distM": 100,
@@ -13866,6 +13880,7 @@
     ],
     "count": 1,
     "watch": [],
+    "control": "AI",
     "vol": "turret"
    },
    "distM": 100,
@@ -13941,6 +13956,7 @@
     ],
     "count": 1,
     "watch": [],
+    "control": "AI",
     "vol": "body1"
    },
    "distM": 100,
@@ -14019,6 +14035,7 @@
     ],
     "count": 1,
     "watch": [],
+    "control": "AI",
     "vol": "body1"
    },
    "distM": 100,
@@ -14069,6 +14086,748 @@
    "picOn": "type=SCRIPT ev=text .*text=[^ ]*Auto(_|%20| )smoke",
    "id": "E32-007",
    "mission": "b1_06"
+  },
+  {
+   "sys": "E38",
+   "title": "MUST cook-off: rifle ball on the loaded BM-13 rails from 50 m (rzt_shoot, pierce of the tube)",
+   "kind": "inf",
+   "grade": "effect",
+   "N": 10,
+   "shooter": {
+    "def": null,
+    "breed": "mp/ger/rifle",
+    "kind": "inf"
+   },
+   "target": {
+    "def": "bm13",
+    "aim": "gun",
+    "az": 90,
+    "crew": [
+     "mp/rus/vehicle_supporter_41",
+     "mp/rus/vehicle_supporter_41"
+    ],
+    "count": 1,
+    "watch": [],
+    "vol": "gun"
+   },
+   "distM": 50,
+   "expect": {
+    "summary": {
+     "must": true,
+     "popups": []
+    },
+    "must": true,
+    "tags": [
+     "rl_cooked"
+    ]
+   },
+   "fire": {
+    "cmd": "rzt_shoot",
+    "vol": "gun",
+    "yaw": 90,
+    "pitch": 0,
+    "fallback": "-"
+   },
+   "source": "effects-131.md (RobZ 1.31 scripts read)",
+   "tol": {
+    "kind": "min",
+    "min": 1
+   },
+   "wait": 12,
+   "rows": [],
+   "batch": 1,
+   "note": "infantry shooter: the breed carries its own weapon [T]",
+   "id": "E38-001",
+   "mission": "b1_07"
+  },
+  {
+   "sys": "E38",
+   "title": "MUST cook-off: 75 Pak 40 APCBC on the loaded BM-13 rails (rzt_shoot)",
+   "kind": "pen",
+   "grade": "effect",
+   "N": 2,
+   "shooter": {
+    "def": "pak40",
+    "crew": [
+     "mp/rus/rifle",
+     "mp/rus/rifle",
+     "mp/rus/rifle"
+    ],
+    "weapon": "75mm_pak40",
+    "item": "ammo bullet75 gerp apcbc",
+    "kind": "gun"
+   },
+   "target": {
+    "def": "bm13",
+    "aim": "gun",
+    "az": 90,
+    "crew": [
+     "mp/rus/vehicle_supporter_41",
+     "mp/rus/vehicle_supporter_41"
+    ],
+    "count": 1,
+    "watch": [],
+    "vol": "gun"
+   },
+   "distM": 100,
+   "expect": {
+    "summary": {
+     "must": true,
+     "popups": []
+    },
+    "must": true,
+    "tags": [
+     "rl_cooked"
+    ]
+   },
+   "fire": {
+    "cmd": "rzt_shoot",
+    "vol": "gun",
+    "yaw": 90,
+    "pitch": 0,
+    "fallback": "-"
+   },
+   "source": "effects-131.md (RobZ 1.31 scripts read, file:line there)",
+   "tol": {
+    "kind": "min",
+    "min": 1
+   },
+   "wait": 15,
+   "rows": [],
+   "batch": 1,
+   "id": "E38-002",
+   "mission": "b1_07"
+  },
+  {
+   "sys": "E38",
+   "title": "MUST break: 152 HE burst 3 m beside the loaded BM-13 (rzt_shoot from 60 deg)",
+   "kind": "pen",
+   "grade": "effect",
+   "N": 3,
+   "shooter": {
+    "def": "is2",
+    "crew": [
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman2"
+    ],
+    "weapon": "122mm_d25",
+    "item": "ammo bullet152 rusl fg",
+    "kind": "tank"
+   },
+   "target": {
+    "def": "bm13",
+    "aim": "rel:0,3,0",
+    "az": 90,
+    "crew": [
+     "mp/rus/vehicle_supporter_41",
+     "mp/rus/vehicle_supporter_41"
+    ],
+    "count": 1,
+    "watch": [],
+    "vol": null
+   },
+   "distM": 100,
+   "expect": {
+    "summary": {
+     "must": true,
+     "popups": [
+      "Main gun damaged"
+     ]
+    },
+    "must": true,
+    "popups": [
+     {
+      "key": "component/gun_broken",
+      "text": "Main gun damaged"
+     }
+    ]
+   },
+   "fire": {
+    "cmd": "rzt_shoot",
+    "vol": "rel:0,3,0",
+    "yaw": 90,
+    "pitch": 60,
+    "fallback": "-"
+   },
+   "source": "effects-131.md (RobZ 1.31 scripts read, file:line there)",
+   "tol": {
+    "kind": "min",
+    "min": 1
+   },
+   "wait": 15,
+   "rows": [],
+   "batch": 1,
+   "id": "E38-003",
+   "mission": "b1_07"
+  },
+  {
+   "sys": "E38",
+   "title": "MUST-NOT cook-off from a burst: 152 HE 3 m beside the loaded BM-13 (OBSERVE if a fragment pierced)",
+   "kind": "pen",
+   "grade": "effect",
+   "N": 3,
+   "shooter": {
+    "def": "is2",
+    "crew": [
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman2"
+    ],
+    "weapon": "122mm_d25",
+    "item": "ammo bullet152 rusl fg",
+    "kind": "tank"
+   },
+   "target": {
+    "def": "bm13",
+    "aim": "rel:0,3,0",
+    "az": 90,
+    "crew": [
+     "mp/rus/vehicle_supporter_41",
+     "mp/rus/vehicle_supporter_41"
+    ],
+    "count": 1,
+    "watch": [],
+    "vol": null
+   },
+   "distM": 100,
+   "expect": {
+    "summary": {
+     "must": false,
+     "popups": []
+    },
+    "must": false,
+    "tags": [
+     "rl_cooked"
+    ],
+    "observeIfHit": {
+     "vol": "^gun",
+     "pierced": true
+    }
+   },
+   "fire": {
+    "cmd": "rzt_shoot",
+    "vol": "rel:0,3,0",
+    "yaw": 90,
+    "pitch": 60,
+    "fallback": "-"
+   },
+   "source": "effects-131.md (RobZ 1.31 scripts read, file:line there)",
+   "tol": {
+    "kind": "zero",
+    "min": 1
+   },
+   "wait": 15,
+   "rows": [],
+   "batch": 1,
+   "id": "E38-004",
+   "mission": "b1_07"
+  },
+  {
+   "sys": "E38",
+   "title": "MUST-NOT cook-off: 75 Pak 40 APCBC on an emptied BM-13 (fired one rocket first)",
+   "kind": "pen",
+   "grade": "effect",
+   "N": 1,
+   "shooter": {
+    "def": "pak40",
+    "crew": [
+     "mp/rus/rifle",
+     "mp/rus/rifle",
+     "mp/rus/rifle"
+    ],
+    "weapon": "75mm_pak40",
+    "item": "ammo bullet75 gerp apcbc",
+    "kind": "gun"
+   },
+   "target": {
+    "def": "bm13",
+    "aim": "gun",
+    "az": 180,
+    "crew": [
+     "mp/rus/vehicle_supporter_41",
+     "mp/rus/vehicle_supporter_41"
+    ],
+    "count": 1,
+    "watch": [],
+    "vol": "gun"
+   },
+   "distM": 100,
+   "expect": {
+    "summary": {
+     "must": false,
+     "popups": []
+    },
+    "must": false,
+    "tags": [
+     "rl_cooked"
+    ],
+    "needTags": [
+     "rl_fired"
+    ]
+   },
+   "fire": {
+    "cmd": "rzt_shoot",
+    "vol": "gun",
+    "yaw": 180,
+    "pitch": 0,
+    "fallback": "-"
+   },
+   "source": "effects-131.md (RobZ 1.31 scripts read, file:line there)",
+   "tol": {
+    "kind": "zero",
+    "min": 1
+   },
+   "wait": 15,
+   "rows": [],
+   "batch": 1,
+   "setup": [
+    {
+     "cmd": "fire",
+     "when": "before",
+     "vol": "rel:800,0,0",
+     "holdS": 3
+    }
+   ],
+   "id": "E38-005",
+   "mission": "b1_07"
+  },
+  {
+   "sys": "E39",
+   "title": "MUST-NOT auto smoke: player-owned Pz IV G, button never pressed, 50 Pak 38 APC hull front",
+   "kind": "pen",
+   "grade": "effect",
+   "N": 1,
+   "shooter": {
+    "def": "pak38",
+    "crew": [
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
+    ],
+    "weapon": "50mm_pak38",
+    "item": "ammo bullet50 gerl apc",
+    "kind": "gun"
+   },
+   "target": {
+    "def": "pz4g",
+    "aim": "body",
+    "az": 0,
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
+    "count": 1,
+    "watch": [],
+    "control": "user",
+    "vol": "body1"
+   },
+   "distM": 100,
+   "expect": {
+    "summary": {
+     "must": false,
+     "popups": [
+      "Auto smoke"
+     ]
+    },
+    "must": false,
+    "popups": [
+     {
+      "key": "component/robz_asv_fired",
+      "text": "Auto smoke"
+     }
+    ],
+    "needIf": [
+     "robz_asv_go"
+    ]
+   },
+   "fire": {
+    "cmd": "rzt_shoot",
+    "vol": "body",
+    "yaw": 0,
+    "pitch": 0,
+    "fallback": "-"
+   },
+   "source": "effects-131.md (RobZ 1.31 scripts read, file:line there)",
+   "tol": {
+    "kind": "zero",
+    "min": 1
+   },
+   "wait": 12,
+   "rows": [],
+   "batch": 1,
+   "pre": [
+    "dbg_hitScriptMargin 12000"
+   ],
+   "post": [
+    "dbg_hitScriptMargin 2000"
+   ],
+   "picOn": "type=SCRIPT ev=text .*text=[^ ]*Auto(_|%20| )smoke",
+   "id": "E39-001",
+   "mission": "b1_07"
+  },
+  {
+   "sys": "E39",
+   "title": "MUST auto smoke: player-owned Pz IV G after one button press (Auto smoke ON), 50 Pak 38 APC hull front",
+   "kind": "pen",
+   "grade": "effect",
+   "N": 1,
+   "shooter": {
+    "def": "pak38",
+    "crew": [
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
+    ],
+    "weapon": "50mm_pak38",
+    "item": "ammo bullet50 gerl apc",
+    "kind": "gun"
+   },
+   "target": {
+    "def": "pz4g",
+    "aim": "body",
+    "az": 0,
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
+    "count": 1,
+    "watch": [],
+    "control": "user",
+    "vol": "body1"
+   },
+   "distM": 100,
+   "expect": {
+    "summary": {
+     "must": true,
+     "popups": [
+      "Auto smoke"
+     ]
+    },
+    "must": true,
+    "popups": [
+     {
+      "key": "component/robz_asv_fired",
+      "text": "Auto smoke"
+     }
+    ],
+    "needIf": [
+     "Auto smoke ON",
+     "robz_asv_on"
+    ],
+    "voidOn": [
+     "crew_out"
+    ]
+   },
+   "fire": {
+    "cmd": "rzt_shoot",
+    "vol": "body",
+    "yaw": 0,
+    "pitch": 0,
+    "fallback": "-"
+   },
+   "source": "effects-131.md (RobZ 1.31 scripts read, file:line there)",
+   "tol": {
+    "kind": "min",
+    "min": 1
+   },
+   "wait": 12,
+   "rows": [],
+   "batch": 1,
+   "setup": [
+    {
+     "cmd": "event",
+     "when": "before",
+     "call": "robz_auto_smoke_vehicle"
+    }
+   ],
+   "pre": [
+    "dbg_hitScriptMargin 12000"
+   ],
+   "post": [
+    "dbg_hitScriptMargin 2000"
+   ],
+   "picOn": "type=SCRIPT ev=text .*text=[^ ]*Auto(_|%20| )smoke",
+   "id": "E39-002",
+   "mission": "b1_07"
+  },
+  {
+   "sys": "E39",
+   "title": "MUST auto smoke: AI-owned Pz IV G, no press, 50 Pak 38 APC hull front",
+   "kind": "pen",
+   "grade": "effect",
+   "N": 1,
+   "shooter": {
+    "def": "pak38",
+    "crew": [
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
+    ],
+    "weapon": "50mm_pak38",
+    "item": "ammo bullet50 gerl apc",
+    "kind": "gun"
+   },
+   "target": {
+    "def": "pz4g",
+    "aim": "body",
+    "az": 0,
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
+    "count": 1,
+    "watch": [],
+    "control": "AI",
+    "vol": "body1"
+   },
+   "distM": 100,
+   "expect": {
+    "summary": {
+     "must": true,
+     "popups": [
+      "Auto smoke"
+     ]
+    },
+    "must": true,
+    "popups": [
+     {
+      "key": "component/robz_asv_fired",
+      "text": "Auto smoke"
+     }
+    ],
+    "voidOn": [
+     "crew_out"
+    ]
+   },
+   "fire": {
+    "cmd": "rzt_shoot",
+    "vol": "body",
+    "yaw": 0,
+    "pitch": 0,
+    "fallback": "-"
+   },
+   "source": "effects-131.md (RobZ 1.31 scripts read, file:line there)",
+   "tol": {
+    "kind": "min",
+    "min": 1
+   },
+   "wait": 12,
+   "rows": [],
+   "batch": 1,
+   "pre": [
+    "dbg_hitScriptMargin 12000"
+   ],
+   "post": [
+    "dbg_hitScriptMargin 2000"
+   ],
+   "picOn": "type=SCRIPT ev=text .*text=[^ ]*Auto(_|%20| )smoke",
+   "id": "E39-003",
+   "mission": "b1_07"
+  },
+  {
+   "sys": "E40",
+   "title": "MUST-NOT hop: IS-2 ammunition explosion (event explosion, the call robz_af_detonate makes), z for 2 s",
+   "kind": "pen",
+   "grade": "effect",
+   "N": 1,
+   "shooter": {
+    "def": "pak36",
+    "crew": [
+     "mp/ger/vehicle_supporter",
+     "mp/ger/vehicle_supporter"
+    ],
+    "weapon": "37mm_pak36",
+    "item": "ammo bullet37 ger ap",
+    "kind": "gun"
+   },
+   "target": {
+    "def": "is2",
+    "aim": "body",
+    "az": 0,
+    "crew": [
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman2"
+    ],
+    "count": 1,
+    "watch": [],
+    "vol": "body1"
+   },
+   "distM": 100,
+   "expect": {
+    "summary": {
+     "popups": []
+    },
+    "zRiseMax": 0.1
+   },
+   "fire": {
+    "cmd": "rzt_shoot",
+    "vol": "body",
+    "yaw": 0,
+    "pitch": 0,
+    "fallback": "-"
+   },
+   "source": "effects-131.md (RobZ 1.31 scripts read, file:line there)",
+   "tol": {
+    "kind": "min",
+    "min": 1
+   },
+   "wait": 12,
+   "rows": [],
+   "batch": 1,
+   "setup": [
+    {
+     "cmd": "track",
+     "when": "before",
+     "ms": 9000,
+     "every": 100
+    },
+    {
+     "cmd": "event",
+     "when": "before",
+     "call": "explosion",
+     "after": 1500
+    }
+   ],
+   "id": "E40-001",
+   "mission": "b1_08"
+  },
+  {
+   "sys": "E40",
+   "title": "MUST-NOT hop: 203 HE (E 24 within 2.5 m) dropped from 60 deg on the KV-1 turret, z for 2 s from the hit",
+   "kind": "pen",
+   "grade": "effect",
+   "N": 3,
+   "shooter": {
+    "def": "is2",
+    "crew": [
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman2"
+    ],
+    "weapon": "122mm_d25",
+    "item": "ammo bullet203",
+    "kind": "tank"
+   },
+   "target": {
+    "def": "kv1",
+    "aim": "turret",
+    "az": 0,
+    "crew": [
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman2"
+    ],
+    "count": 1,
+    "watch": [],
+    "vol": "turret"
+   },
+   "distM": 60,
+   "expect": {
+    "summary": {
+     "popups": []
+    },
+    "zRiseMax": 0.1
+   },
+   "fire": {
+    "cmd": "rzt_shoot",
+    "vol": "turret",
+    "yaw": 0,
+    "pitch": 60,
+    "fallback": "-"
+   },
+   "source": "effects-131.md (RobZ 1.31 scripts read, file:line there)",
+   "tol": {
+    "kind": "min",
+    "min": 1
+   },
+   "wait": 12,
+   "rows": [],
+   "batch": 1,
+   "setup": [
+    {
+     "cmd": "track",
+     "when": "before",
+     "ms": 9000,
+     "every": 100
+    }
+   ],
+   "id": "E40-002",
+   "mission": "b1_08"
+  },
+  {
+   "sys": "E41",
+   "title": "MUST one shell_big fg row run per hit: 105 HE (bullet105 ger fg) on Pz II F hull front",
+   "kind": "pen",
+   "grade": "effect",
+   "N": 3,
+   "shooter": {
+    "def": "is2",
+    "crew": [
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman",
+     "mp/rus/tankman2"
+    ],
+    "weapon": "122mm_d25",
+    "item": "ammo bullet105 ger fg",
+    "kind": "tank"
+   },
+   "target": {
+    "def": "pz2f",
+    "aim": "body",
+    "az": 0,
+    "crew": [
+     "mp/ger/tankman",
+     "mp/ger/tankman",
+     "mp/ger/tankman2"
+    ],
+    "count": 3,
+    "watch": [],
+    "vol": "body1"
+   },
+   "distM": 100,
+   "expect": {
+    "summary": {
+     "popups": []
+    },
+    "rowRuns": {
+     "cond": "^stuff \"shell_big fg\"$",
+     "per": 1
+    }
+   },
+   "fire": {
+    "cmd": "rzt_shoot",
+    "vol": "body",
+    "yaw": 0,
+    "pitch": 0,
+    "fallback": "-"
+   },
+   "source": "effects-131.md (RobZ 1.31 scripts read, file:line there)",
+   "tol": {
+    "kind": "min",
+    "min": 1
+   },
+   "wait": 12,
+   "rows": [],
+   "batch": 1,
+   "id": "E41-001",
+   "mission": "b1_08"
   },
   {
    "sys": "S33",

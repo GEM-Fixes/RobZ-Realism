@@ -990,6 +990,361 @@
  {
   "name": "b1_07",
   "batch": 1,
+  "kind": "lane",
+  "secs": 3278,
+  "entities": 60,
+  "cases": [
+   "E38-001",
+   "E38-002",
+   "E38-003",
+   "E38-004",
+   "E38-005",
+   "E39-001",
+   "E39-002",
+   "E39-003"
+  ],
+  "drive": [
+   {
+    "id": "E38-001",
+    "key": "e38_001",
+    "mode": "pipe",
+    "cmd": "rzt_shoot",
+    "dist": 50,
+    "yaw": 90,
+    "shooter": "rzt_e38_001_s",
+    "targets": [
+     "rzt_e38_001_t1"
+    ],
+    "N": 10,
+    "vol": "gun",
+    "side": 2,
+    "wait": 12,
+    "item": null,
+    "inf": true,
+    "breed": null,
+    "az": 90,
+    "pitch": 0,
+    "setup": null,
+    "pre": null,
+    "post": null,
+    "picOn": null
+   },
+   {
+    "id": "E38-002",
+    "key": "e38_002",
+    "mode": "pipe",
+    "cmd": "rzt_shoot",
+    "dist": 100,
+    "yaw": 90,
+    "shooter": "rzt_e38_002_s",
+    "targets": [
+     "rzt_e38_002_t1"
+    ],
+    "N": 2,
+    "vol": "gun",
+    "side": 4,
+    "wait": 15,
+    "item": "ammo bullet75 gerp apcbc",
+    "inf": false,
+    "breed": "mp/rus/rifle",
+    "az": 90,
+    "pitch": 0,
+    "setup": null,
+    "pre": null,
+    "post": null,
+    "picOn": null
+   },
+   {
+    "id": "E38-003",
+    "key": "e38_003",
+    "mode": "pipe",
+    "cmd": "rzt_shoot",
+    "dist": 100,
+    "yaw": 90,
+    "shooter": "rzt_e38_003_s",
+    "targets": [
+     "rzt_e38_003_t1"
+    ],
+    "N": 3,
+    "vol": "rel:0,3,0",
+    "side": 6,
+    "wait": 15,
+    "item": "ammo bullet152 rusl fg",
+    "inf": false,
+    "breed": "mp/rus/tankman",
+    "az": 90,
+    "pitch": 60,
+    "setup": null,
+    "pre": null,
+    "post": null,
+    "picOn": null
+   },
+   {
+    "id": "E38-004",
+    "key": "e38_004",
+    "mode": "pipe",
+    "cmd": "rzt_shoot",
+    "dist": 100,
+    "yaw": 90,
+    "shooter": "rzt_e38_004_s",
+    "targets": [
+     "rzt_e38_004_t1"
+    ],
+    "N": 3,
+    "vol": "rel:0,3,0",
+    "side": 8,
+    "wait": 15,
+    "item": "ammo bullet152 rusl fg",
+    "inf": false,
+    "breed": "mp/rus/tankman",
+    "az": 90,
+    "pitch": 60,
+    "setup": null,
+    "pre": null,
+    "post": null,
+    "picOn": null
+   },
+   {
+    "id": "E38-005",
+    "key": "e38_005",
+    "mode": "pipe",
+    "cmd": "rzt_shoot",
+    "dist": 100,
+    "yaw": 180,
+    "shooter": "rzt_e38_005_s",
+    "targets": [
+     "rzt_e38_005_t1"
+    ],
+    "N": 1,
+    "vol": "gun",
+    "side": 10,
+    "wait": 15,
+    "item": "ammo bullet75 gerp apcbc",
+    "inf": false,
+    "breed": "mp/rus/rifle",
+    "az": 180,
+    "pitch": 0,
+    "setup": [
+     {
+      "cmd": "fire",
+      "when": "before",
+      "vol": "rel:800,0,0",
+      "holdS": 3
+     }
+    ],
+    "pre": null,
+    "post": null,
+    "picOn": null
+   },
+   {
+    "id": "E39-001",
+    "key": "e39_001",
+    "mode": "pipe",
+    "cmd": "rzt_shoot",
+    "dist": 100,
+    "yaw": 0,
+    "shooter": "rzt_e39_001_s",
+    "targets": [
+     "rzt_e39_001_t1"
+    ],
+    "N": 1,
+    "vol": "body1",
+    "side": 12,
+    "wait": 12,
+    "item": "ammo bullet50 gerl apc",
+    "inf": false,
+    "breed": "mp/ger/vehicle_supporter",
+    "az": 0,
+    "pitch": 0,
+    "setup": null,
+    "pre": [
+     "dbg_hitScriptMargin 12000"
+    ],
+    "post": [
+     "dbg_hitScriptMargin 2000"
+    ],
+    "picOn": "type=SCRIPT ev=text .*text=[^ ]*Auto(_|%20| )smoke"
+   },
+   {
+    "id": "E39-002",
+    "key": "e39_002",
+    "mode": "pipe",
+    "cmd": "rzt_shoot",
+    "dist": 100,
+    "yaw": 0,
+    "shooter": "rzt_e39_002_s",
+    "targets": [
+     "rzt_e39_002_t1"
+    ],
+    "N": 1,
+    "vol": "body1",
+    "side": 14,
+    "wait": 12,
+    "item": "ammo bullet50 gerl apc",
+    "inf": false,
+    "breed": "mp/ger/vehicle_supporter",
+    "az": 0,
+    "pitch": 0,
+    "setup": [
+     {
+      "cmd": "event",
+      "when": "before",
+      "call": "robz_auto_smoke_vehicle"
+     }
+    ],
+    "pre": [
+     "dbg_hitScriptMargin 12000"
+    ],
+    "post": [
+     "dbg_hitScriptMargin 2000"
+    ],
+    "picOn": "type=SCRIPT ev=text .*text=[^ ]*Auto(_|%20| )smoke"
+   },
+   {
+    "id": "E39-003",
+    "key": "e39_003",
+    "mode": "pipe",
+    "cmd": "rzt_shoot",
+    "dist": 100,
+    "yaw": 0,
+    "shooter": "rzt_e39_003_s",
+    "targets": [
+     "rzt_e39_003_t1"
+    ],
+    "N": 1,
+    "vol": "body1",
+    "side": 16,
+    "wait": 12,
+    "item": "ammo bullet50 gerl apc",
+    "inf": false,
+    "breed": "mp/ger/vehicle_supporter",
+    "az": 0,
+    "pitch": 0,
+    "setup": null,
+    "pre": [
+     "dbg_hitScriptMargin 12000"
+    ],
+    "post": [
+     "dbg_hitScriptMargin 2000"
+    ],
+    "picOn": "type=SCRIPT ev=text .*text=[^ ]*Auto(_|%20| )smoke"
+   }
+  ]
+ },
+ {
+  "name": "b1_08",
+  "batch": 1,
+  "kind": "lane",
+  "secs": 1064,
+  "entities": 39,
+  "cases": [
+   "E40-001",
+   "E40-002",
+   "E41-001"
+  ],
+  "drive": [
+   {
+    "id": "E40-001",
+    "key": "e40_001",
+    "mode": "pipe",
+    "cmd": "rzt_shoot",
+    "dist": 100,
+    "yaw": 0,
+    "shooter": "rzt_e40_001_s",
+    "targets": [
+     "rzt_e40_001_t1"
+    ],
+    "N": 1,
+    "vol": "body1",
+    "side": 2,
+    "wait": 12,
+    "item": "ammo bullet37 ger ap",
+    "inf": false,
+    "breed": "mp/ger/vehicle_supporter",
+    "az": 0,
+    "pitch": 0,
+    "setup": [
+     {
+      "cmd": "track",
+      "when": "before",
+      "ms": 9000,
+      "every": 100
+     },
+     {
+      "cmd": "event",
+      "when": "before",
+      "call": "explosion",
+      "after": 1500
+     }
+    ],
+    "pre": null,
+    "post": null,
+    "picOn": null
+   },
+   {
+    "id": "E40-002",
+    "key": "e40_002",
+    "mode": "pipe",
+    "cmd": "rzt_shoot",
+    "dist": 60,
+    "yaw": 0,
+    "shooter": "rzt_e40_002_s",
+    "targets": [
+     "rzt_e40_002_t1"
+    ],
+    "N": 3,
+    "vol": "turret",
+    "side": 4,
+    "wait": 12,
+    "item": "ammo bullet203",
+    "inf": false,
+    "breed": "mp/rus/tankman",
+    "az": 0,
+    "pitch": 60,
+    "setup": [
+     {
+      "cmd": "track",
+      "when": "before",
+      "ms": 9000,
+      "every": 100
+     }
+    ],
+    "pre": null,
+    "post": null,
+    "picOn": null
+   },
+   {
+    "id": "E41-001",
+    "key": "e41_001",
+    "mode": "pipe",
+    "cmd": "rzt_shoot",
+    "dist": 100,
+    "yaw": 0,
+    "shooter": "rzt_e41_001_s",
+    "targets": [
+     "rzt_e41_001_t1",
+     "rzt_e41_001_t2",
+     "rzt_e41_001_t3"
+    ],
+    "N": 3,
+    "vol": "body1",
+    "side": 6,
+    "wait": 12,
+    "item": "ammo bullet105 ger fg",
+    "inf": false,
+    "breed": "mp/rus/tankman",
+    "az": 0,
+    "pitch": 0,
+    "setup": null,
+    "pre": null,
+    "post": null,
+    "picOn": null
+   }
+  ]
+ },
+ {
+  "name": "b1_09",
+  "batch": 1,
   "kind": "blast",
   "secs": 50,
   "entities": 113,
@@ -1004,7 +1359,7 @@
   "drive": []
  },
  {
-  "name": "b1_08",
+  "name": "b1_10",
   "batch": 1,
   "kind": "blast",
   "secs": 50,

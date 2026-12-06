@@ -1,6 +1,6 @@
 # pbtest cases
 
-made 2026-12-06T15:40:21.137Z  mod E:\RobZ Realism\robz realism mod 1.31.0  blast rules C:\dev\as64\src\tools\blastscale\rules\robz.seed.inc (kill e 0.62)
+made 2026-12-06T16:22:31.308Z  mod E:\RobZ Realism\robz realism mod 1.31.0  blast rules C:\dev\as64\src\tools\blastscale\rules\robz.seed.inc (kill e 0.62)
 
 | system | cases | shots / bursts | batch |
 |--------|-------|----------------|-------|
@@ -14,6 +14,10 @@ made 2026-12-06T15:40:21.137Z  mod E:\RobZ Realism\robz realism mod 1.31.0  blas
 | E25 | 2 | 20 | 1 |
 | E28 | 2 | 20 | 1 |
 | E32 | 7 | 38 | 1 |
+| E38 | 5 | 19 | 1 |
+| E39 | 3 | 3 | 1 |
+| E40 | 2 | 4 | 1 |
+| E41 | 1 | 3 | 1 |
 | S01 | 1 | 3 | 1 |
 | S10 | 3 | 100 | 1 |
 | S13 | 2 | 20 | 1 |
@@ -76,6 +80,17 @@ made 2026-12-06T15:40:21.137Z  mod E:\RobZ Realism\robz realism mod 1.31.0  blas
 | E32-005 | 1 | effect | pak36 37mm_pak36 | pz2f turret az 0 | 100 | 1 | {"must":true,"popups":["Auto smoke"]} | effects-131.md (RobZ 1.31 scripts read, file:line there) | min |
 | E32-006 | 1 | effect | pak38 50mm_pak38 | pz4g body az 0 | 100 | 1 | {"must":false,"popups":["Auto smoke"]} | effects-131.md (RobZ 1.31 scripts read, file:line there) | zero |
 | E32-007 | 1 | effect | pak38 50mm_pak38 | pz4g body az 0 | 100 | 1 | {"must":false,"popups":["Auto smoke"]} | effects-131.md (RobZ 1.31 scripts read, file:line there) | zero |
+| E38-001 | 1 | effect | mp/ger/rifle | bm13 gun az 90 | 50 | 10 | {"must":true,"popups":[]} | effects-131.md (RobZ 1.31 scripts read) | min |
+| E38-002 | 1 | effect | pak40 75mm_pak40 | bm13 gun az 90 | 100 | 2 | {"must":true,"popups":[]} | effects-131.md (RobZ 1.31 scripts read, file:line there) | min |
+| E38-003 | 1 | effect | is2 122mm_d25 | bm13 rel:0,3,0 az 90 | 100 | 3 | {"must":true,"popups":["Main gun damaged"]} | effects-131.md (RobZ 1.31 scripts read, file:line there) | min |
+| E38-004 | 1 | effect | is2 122mm_d25 | bm13 rel:0,3,0 az 90 | 100 | 3 | {"must":false,"popups":[]} | effects-131.md (RobZ 1.31 scripts read, file:line there) | zero |
+| E38-005 | 1 | effect | pak40 75mm_pak40 | bm13 gun az 180 | 100 | 1 | {"must":false,"popups":[]} | effects-131.md (RobZ 1.31 scripts read, file:line there) | zero |
+| E39-001 | 1 | effect | pak38 50mm_pak38 | pz4g body az 0 | 100 | 1 | {"must":false,"popups":["Auto smoke"]} | effects-131.md (RobZ 1.31 scripts read, file:line there) | zero |
+| E39-002 | 1 | effect | pak38 50mm_pak38 | pz4g body az 0 | 100 | 1 | {"must":true,"popups":["Auto smoke"]} | effects-131.md (RobZ 1.31 scripts read, file:line there) | min |
+| E39-003 | 1 | effect | pak38 50mm_pak38 | pz4g body az 0 | 100 | 1 | {"must":true,"popups":["Auto smoke"]} | effects-131.md (RobZ 1.31 scripts read, file:line there) | min |
+| E40-001 | 1 | effect | pak36 37mm_pak36 | is2 body az 0 | 100 | 1 | {"popups":[]} | effects-131.md (RobZ 1.31 scripts read, file:line there) | min |
+| E40-002 | 1 | effect | is2 122mm_d25 | kv1 turret az 0 | 60 | 3 | {"popups":[]} | effects-131.md (RobZ 1.31 scripts read, file:line there) | min |
+| E41-001 | 1 | effect | is2 122mm_d25 | pz2f body az 0 x3 | 100 | 3 | {"popups":[]} | effects-131.md (RobZ 1.31 scripts read, file:line there) | min |
 | S33-001 | 0 | zero | - | - | - | 0 | {"allowed":["robz_test"]} | robz-script-alerts.md s6 | zero |
 
 ## Not expressed (with the alternative)
