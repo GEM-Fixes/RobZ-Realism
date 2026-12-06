@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzx. Earth-bank hedgerows bush_nor_06_bank, bush_nor_07_bank exist with the 12-03 armour (2026-12-05)
 0zzzzzzw. Type 94 90 mm mortar (RobZ def) loads instead of the base 81 mm stand-in (2026-12-05)
 0zzzzzzk. Airborne drop silent but for the paradrop loop; Sd.Kfz. 251/10 turret speed and sight (2026-12-05)
 0zzzzzz. Snow path removed from pather.set: undef ground blocks again, as in base (2026-12-05)
@@ -166,6 +167,24 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzx. Earth-bank hedgerows bush_nor_06_bank, bush_nor_07_bank exist with the 12-03 armour
+
+Job bushbank. Script build/bushbank/bushbank.js. Records: E:\arsenal-tmp\wave23\bushbank.records.md. Undo: git.
+
+| object                       | value                    | was                        | now                        |
+| ---------------------------- | ------------------------ | -------------------------- | -------------------------- |
+| earth-bank hedgerow 06 / 07  | entity name              | bush_nor_06 / 07 (lost to  | bush_nor_06_bank /         |
+|                              |                          | the soft bush, never read) | bush_nor_07_bank (loads)   |
+| earth-bank hedgerow 06 / 07  | body armour (12-03)      | ground 0.02 = 39 mm [E],   | same values, now in play   |
+|                              |                          | not in play                | for maps that place it     |
+| soft bush bush_nor_06 / 07   | all                      | flora/new def              | unchanged                  |
+
+Owner 2026-12-05, asked "Shall I rename the hedgerow pair to bush_nor_06_bank and bush_nor_07_bank so both exist?",
+answered: "1 yes". No shipped map places either name, so play on shipped maps is unchanged. The bank (construction
+props, armor_light 0.5, 07 also armor_heavy 0.2, body volume material ground, visible and obstacle) is new to the
+editor list. Game checks [T]: place both in the editor; the bank blocks rifle and gun shots as the 12-03 work
+intends (39 mm earth over its 1.93 m path) and stops vehicles; the soft bush is unchanged (a vehicle flattens it).
 
 ## 0zzzzzzw. Type 94 90 mm mortar (RobZ def) loads instead of the base 81 mm stand-in
 

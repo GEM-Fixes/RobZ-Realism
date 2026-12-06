@@ -11,6 +11,23 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Earth-bank hedgerows get their own names: bush_nor_06_bank, bush_nor_07_bank (2026-12-05, not run)
+
+Script build/bushbank/bushbank.js (job bushbank, rerun safe, --check). No pack, nothing run in game.
+- Owner 2026-12-05, asked "Shall I rename the hedgerow pair to bush_nor_06_bank and bush_nor_07_bank so both
+  exist?", answered: "1 yes".
+- The names bush_nor_06 and bush_nor_07 each had two defs of different objects: the soft bush in
+  entity/flora/new (loads, unchanged) and the earth-bank hedgerow in entity/new_entity/flora/bush (construction,
+  the 12-03 ground armour; never loaded). The hedgerow defs are renamed (git mv) to bush_nor_06_bank.def and
+  bush_nor_07_bank.def in the same folders, so both objects now exist. Model files and the relative Extension
+  line stay; one dated comment line added to each def. Content otherwise unchanged.
+- bush_nor_06_a / 07_a (new_entity copies) are soft bush variants (bush.inc), not bank variants: left as they are.
+- No map, mission, set, script or other def names either object (text and binary map files searched): nothing
+  else had to follow. New maps place the bank as bush_nor_06_bank / bush_nor_07_bank.
+- build/dupcheck/allow.txt: the two bush_nor_06 / 07 rows removed. dupcheck: 77 names, 25 allowed, 0 FAIL -> OK.
+- All [T]. Open items N-295 (N-256, N-290 updated). BALANCE 0zzzzzzx. Records
+  E:/arsenal-tmp/wave23/bushbank.records.md.
+
 ## RobZ copies of duplicate entity defs win: Type 94 90 mm mortar loads; duplicate guard (2026-12-05, not run)
 
 Script build/robzwin/robzwin.js (job robzwin, rerun safe, --check); guard build/dupcheck/dupcheck.js + allow.txt.

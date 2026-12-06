@@ -8625,6 +8625,8 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   and gunsight of the Sd.Kfz. 251/10.
                   20:06 2026-12-05 (job robzwin), owner: "make robz files win, adjust as needed": all 35 compared names
                   answered in N-290 (3 done, 28 already right, 4 listed for the owner); guard build/dupcheck.
+                  20:34 2026-12-05 (job bushbank), owner answered "1 yes" to the bush_nor_06/07 rename: the earth-bank
+                  hedgerow defs are now bush_nor_06_bank / bush_nor_07_bank; both objects exist. See N-295.
             N-285 RESULT 19:57 2026-12-05 airborne drop sound + kit items with no entity (job kitsound).
                   Owner: "We moved the airborne sound remember?", "Replace the kit items with no entity". DONE [T]:
                   build/kitsound/kitsound.js (rerun safe, --check). (1) tank.inc airborne_spawner, _m1_57mm,
@@ -8656,6 +8658,21 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   checks: SP 04_usa-philippines and 04_jap-okinawa: Type 94 is the 90 mm model, fires, reloads from its
                   box, wreck model; game.log has no "Entity redefinition: type94". Records:
                   E:/arsenal-tmp/wave23/robzwin.records.md.
+                  20:34 2026-12-05 (job bushbank): OPEN (a) answered, owner "1 yes": rename DONE [T], allow.txt
+                  rows dropped, dupcheck 77 names, 25 allowed, 0 FAIL -> OK. See N-295.
+            N-295 RESULT 20:34 2026-12-05 earth-bank hedgerows get their own names (job bushbank). Owner, asked
+                  "Shall I rename the hedgerow pair to bush_nor_06_bank and bush_nor_07_bank so both exist?",
+                  answered: "1 yes". DONE [T]: build/bushbank/bushbank.js (rerun safe, --check). git mv
+                  new_entity/flora/bush/bush_nor_06/bush_nor_06.def -> bush_nor_06_bank.def, the same for 07
+                  (folders, models and the relative Extension kept; one dated comment line per def). The soft bushes
+                  flora/new/bush_nor_06, 07 still load as before. bush_nor_06_a / 07_a are soft bush variants
+                  (bush.inc), not bank ones: left. No map, mission, set, script or def places or names either object
+                  (text and binary map files searched), so nothing else followed. allow.txt rows dropped; dupcheck
+                  77 names, 25 allowed, 0 FAIL -> OK. BALANCE 0zzzzzzx. Game checks: place bush_nor_06_bank,
+                  bush_nor_07_bank and the soft bush_nor_06, 07 in the editor; the bank shows its model, blocks rifle
+                  and gun shots as the 12-03 armour intends (ground 0.02, 39 mm over 1.93 m) and stops vehicles; the
+                  soft bush is unchanged (vehicles flatten it); game.log has no "Entity redefinition" for bush_nor_06
+                  or 07. Records: E:/arsenal-tmp/wave23/bushbank.records.md.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on
