@@ -5,9 +5,10 @@
 ; Volume figures: each volume takes the six figures the living ardenn_trench_07_type1 def reads now, so a hit on the wreck reads as on the living.
 ; Living volumes not on the wreck model (part gone): none. Wreck-only volumes: none.
 {game_entity
+	; 2026-12-06 (owner: "Repeat and launch a lan game with a bot of each faction in skirmish until it doesnt crash"): the include below moved up from line 10 to stand first in the entity; its type word (game_entity) after a block stops the match load (Block terminator expected, eSDLReader.cpp:510, eEntityRaw.cpp:192)
+	(include "/properties/trench_new.inc")
 	{Extension "ardenn_trench_06_x.mdl"}
 	(include "/properties/robz/volumes.inc")
-	(include "/properties/trench_new.inc")
 	{props "wood"}
 	("vol_body_visible" name(body1) mm(20))	; 2026-12-03 (owner 115.3: "if not possible approximation"): living ardenn_trench_07_type1 reads 20; donor wreck def had mm(50)
 	("vol_body_visible" name(body2) mm(20))	; 2026-12-03 (owner 115.3: "if not possible approximation"): living ardenn_trench_07_type1 reads 20; donor wreck def had mm(50)
