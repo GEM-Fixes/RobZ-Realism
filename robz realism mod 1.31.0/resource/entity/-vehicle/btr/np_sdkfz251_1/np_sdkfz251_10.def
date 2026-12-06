@@ -176,7 +176,7 @@
 		("car_trace" fx("tracewheel02") step(0.09) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))
 	}
 	{mass 8500}
-	("turret_speed_medium35")	; 2026-12-05 owner: "fix issues and build tools as needed". Was missing here: the engine keeps this copy (btr before car), the line was only in the car copy (macro remap 2026-11-18): turret speed 0.0035 (properties/vehicle.ext).
+	; 2026-12-06 (owner: "Repeat and launch a lan game with a bot of each faction in skirmish until it doesnt crash"): macro call turret_speed_medium35 turned off here, the model has no bone turret (log: Bone turret not found in np_sdkfz251_10) and a bone block with content on a missing bone stops the match load (Block terminator expected, eSDLReader.cpp:510; eEntitySerialize.cpp:303-311); was ("turret_speed_medium35"), added 2026-12-05; 2026-12-05 owner: "fix issues and build tools as needed". Was missing here: the engine keeps this copy (btr before car), the line was only in the car copy (macro remap 2026-11-18): turret speed 0.0035 (properties/vehicle.ext).
 	("ger_1x11_sight_visor1")	; 2026-12-05 owner: "fix issues and build tools as needed". Was missing here: the engine keeps this copy (btr before car), the line was only in the car copy (macro remap 2026-11-18): main visor vision tank_main_ger_1x11 on bone visor1 (properties/vehicle.ext).
 	{tag "sgf_10 sgr_8"}	; SAFETYGEN: hidden wear pool rungs, front 10 mm, rear 8 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: shells 37 mm)
