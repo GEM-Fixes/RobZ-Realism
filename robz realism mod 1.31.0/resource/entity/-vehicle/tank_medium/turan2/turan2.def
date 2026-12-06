@@ -93,10 +93,11 @@
 			{reverse 	{end	"emit_tank_1_hold"}}
 		}
 	}
+	; 2026-12-05 owner: "Check that axis minor have accurate amount of shells in total and of each type in their inventory by historical cases. Cannon classes have fixed amount use Germany as a reference" (axisminorammo header): [H] Probst, AFV News 1977: 52 (QMS / OnWar 56); split [E] Pz IV E AP+HEAT 49 %, smoke to HE
 	{extender "inventory"
 		{box
-			{item "ammo bullet75_hun ap" 35}
-			{item "ammo bullet75_hun fg" 25}
+			{item "ammo bullet75_hun ap" 26}	; 2026-12-05 axisminorammo: was 35
+			{item "ammo bullet75_hun fg" 26}	; 2026-12-05 axisminorammo: was 25
 			{item "ammo gabauer_belt" 3150}
 		}
 	}

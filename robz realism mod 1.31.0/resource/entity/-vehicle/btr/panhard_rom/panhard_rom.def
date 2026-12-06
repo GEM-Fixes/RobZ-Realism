@@ -127,14 +127,15 @@
 	("armor_medium" args 1.0)
 
 
+	; 2026-12-05 owner: "Check that axis minor have accurate amount of shells in total and of each type in their inventory by historical cases. Cannon classes have fixed amount use Germany as a reference" (axisminorammo header): [H] Wikipedia Panhard 178: 150 rounds of 25 mm; split [E] SdKfz 222 AP+APCR share 60 %
 	{extender "inventory"
 		{weapon "mgun"
 			{mask "weapon mgun"}
 		}
 		{box
 			{item "ammo reibel_belt" 2750}	; 2026-12-04 owner: "use actual sources for where AP was given out" [M] MACE, 0 % AP, safix AP line removed, was 2750
-			{item "bullet25_fra ap" 400}
-			{item "bullet25_fra fg" 100}
+			{item "bullet25_fra ap" 90}	; 2026-12-05 axisminorammo: was 400
+			{item "bullet25_fra fg" 60}	; 2026-12-05 axisminorammo: was 100
 		}
 	}
 	{Weaponry

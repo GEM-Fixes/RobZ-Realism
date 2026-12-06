@@ -66,10 +66,11 @@
 		}
 	}
 
+	; 2026-12-05 owner: "Check that axis minor have accurate amount of shells in total and of each type in their inventory by historical cases. Cannon classes have fixed amount use Germany as a reference" (axisminorammo header): class AA/AT 88-90 mm = Flak 36 20 (5/6/4 APCR/5 HEAT); AP + HE items only: specials to AP
 	{extender "inventory"
 		{box
-			{item "bullet90_ita ap" 20}
-			{item "bullet90_ita fg" 10}
+			{item "bullet90_ita ap" 14}	; 2026-12-05 axisminorammo: was 20
+			{item "bullet90_ita fg" 6}	; 2026-12-05 axisminorammo: was 10
 			{item "sandbag_kit2" 2}
 		}
 	}

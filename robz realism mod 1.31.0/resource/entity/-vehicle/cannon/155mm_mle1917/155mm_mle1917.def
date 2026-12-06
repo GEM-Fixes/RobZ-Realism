@@ -63,9 +63,10 @@
 			{forward {end "pose_seat_cannon_right" 10}}
 		}
 	}
+	; 2026-12-05 owner: "Check that axis minor have accurate amount of shells in total and of each type in their inventory by historical cases. Cannon classes have fixed amount use Germany as a reference" (axisminorammo header): class heavy howitzer = sFH 18 12 (6 HE / 6 smoke); no 155 fra smoke item the gun loads: smoke to HE
 	{extender "inventory"
 		{box
-			{item "ammo bullet155_fra fg" 5}
+			{item "ammo bullet155_fra fg" 12}	; 2026-12-05 axisminorammo: was 5
 			{item "sandbag_kit2"}
 		}
 	}

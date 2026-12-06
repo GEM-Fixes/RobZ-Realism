@@ -65,10 +65,11 @@
 		}
 	}
 
+	; 2026-12-05 owner: "Check that axis minor have accurate amount of shells in total and of each type in their inventory by historical cases. Cannon classes have fixed amount use Germany as a reference" (axisminorammo header): class AT 37 mm = PaK 36 21 (6/5/5 APCR/5 HEAT); Bofors fired AP + HE only (0zi): specials to AP
 	{extender "inventory"
 		{box
-			{item "bullet37_fin ap" 47}	; 2026-11-29 (rounds-axis, doubtful 1): + the 5 APCR below, total kept
-			{item "bullet37_fin fg" 58}
+			{item "bullet37_fin ap" 16}	; 2026-12-05 axisminorammo: was 47; earlier: 2026-11-29 (rounds-axis, doubtful 1): + the 5 APCR below, total kept
+			{item "bullet37_fin fg" 5}	; 2026-12-05 axisminorammo: was 58
 			;{item "bullet37_fin apcr" 5}	; 2026-11-29 (rounds-axis): no Finnish 37x257 APCR in GoH base, Project Realism, Horten
 		}
 	}

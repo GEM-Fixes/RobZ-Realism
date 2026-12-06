@@ -63,9 +63,10 @@
 			{place "commander2" {group "crew"}}
 		}
 	)
+	; 2026-12-05 owner: "Check that axis minor have accurate amount of shells in total and of each type in their inventory by historical cases. Cannon classes have fixed amount use Germany as a reference" (axisminorammo header): class super-heavy howitzer = 21 cm Moerser 18 2 HE
 	{extender "inventory"
 		{box
-			{item "ammo bullet210_ita" 18}
+			{item "ammo bullet210_ita" 2}	; 2026-12-05 axisminorammo: was 18
 			{item "sandbag_kit2"}
 		}
 	}

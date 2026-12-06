@@ -74,11 +74,12 @@
 	("wheel" args "wheelright")
 	("wheel" args "wheelleft")
 
+	; 2026-12-05 owner: "Check that axis minor have accurate amount of shells in total and of each type in their inventory by historical cases. Cannon classes have fixed amount use Germany as a reference" (axisminorammo header): class AT 75 mm = PaK 40 19 (5/5/4 APCR/5 HEAT); no HEAT carried: its share to AP
 	{extender "inventory"
 		{box
-			{item "bullet75 ger apcbc" 45}
-			{item "bullet75 ger fg" 10}
-			{item "bullet75 ger apcr" 5}
+			{item "bullet75 ger apcbc" 10}	; 2026-12-05 axisminorammo: was 45
+			{item "bullet75 ger fg" 5}	; 2026-12-05 axisminorammo: was 10
+			{item "bullet75 ger apcr" 4}	; 2026-12-05 axisminorammo: was 5
 			{item "sandbag_kit2"}
 		}
 	}

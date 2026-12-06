@@ -190,11 +190,12 @@
 	}
 
 
+	; 2026-12-05 owner: "Check that axis minor have accurate amount of shells in total and of each type in their inventory by historical cases. Cannon classes have fixed amount use Germany as a reference" (axisminorammo header): same tank as the German Tiger E: German pz6e load 43/41/2/5 (Tiger E [H] 92)
 	{extender "inventory"
 		{box
-			{item "bullet88 ger apcbc" 40}
-			{item "bullet88 ger fg" 40}
-			{item "bullet88 ger apcr" 6}
+			{item "bullet88 ger apcbc" 43}	; 2026-12-05 axisminorammo: was 40
+			{item "bullet88 ger fg" 41}	; 2026-12-05 axisminorammo: was 40
+			{item "bullet88 ger apcr" 2}	; 2026-12-05 axisminorammo: was 6
 			{item "bullet88 ger heat" 5}
 			{item "ammo mg_mauser belt" 1750}	; 2026-12-04 owner: "use actual sources for where AP was given out" [E] German rule by cartridge, 40 %: 1200 AP below, was 2950
 			{item "ammo mg_mauser belt ap" 1200}

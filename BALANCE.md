@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzz3. Axis minor shell loads: historical stowage, towed guns on the German class loads (2026-12-05)
 0zzzzzzz2. Burnt soft units on MP maps are wrecks; K18 and Pz III turret emplacement barrels (2026-12-05)
 0zzzzzzz1. Wreck and soft-object plates: wrecks, boats, carts, tents no longer stop every shot (2026-12-05)
 0zzzzzzy. Multiplayer maps: every placed tank and plane is a wreck (2026-12-05)
@@ -170,6 +171,53 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzz3. Axis minor shell loads: historical stowage, towed guns on the German class loads
+
+Owner 2026-12-05: "Check that axis minor have accurate amount of shells in total and of each type in their
+inventory by historical cases. Cannon classes have fixed amount use Germany as a reference". Not run in the game
+[T]. Script build/axisminorammo/axisminorammo.js. Full audit table, sources, unsure list and the German reference
+scheme: notes/robz-axis-minor-ammo.md. Paths under resource/entity/-vehicle/. Year 1944 (the list is tagged 44).
+
+| def                                   | rounds before (AP/HE/other) | after               | basis                    |
+|---------------------------------------|-----------------------------|---------------------|--------------------------|
+| btr/csaba39m/csaba39m.def             | 1350 (675/675)              | 200 (120/80)        | [H] 200; SdKfz 222 share |
+| btr/panhard_rom/panhard_rom.def       | 500 (400/100)               | 150 (90/60)         | [H] 150; SdKfz 222 share |
+| tank_light/nimrod/nimrod.def          | 160 (80/80)                 | 640 (320/320)       | [H] 640                  |
+| tank_medium/m7518/m7518.def           | 36 (11/20/5 EP)             | 44 (14/25/5 EP)     | [H] 44; StuG III E share |
+| tank_light/bt42/bt42.def              | 24 (-/21/3 HEAT)            | 50 (-/47/3 HEAT)    | [H] manual 50            |
+| tank_light/toldi1/toldi1.def          | 320 (160/160)               | 208 (120/88)        | [H] 208; Pz II F share   |
+| tank_light/toldi2/toldi2.def          | 57 (30/27)                  | 55 (28/27)          | [W] 55; Pz III M share   |
+| tank_medium/zrinyi2/zrinyi2.def       | 36 (-/26/10 HEAT)           | 52 (-/46/6 HEAT)    | [H] 52; StuH 42 HEAT 6   |
+| tank_medium/turan1/turan1.def         | 57 (30/27)                  | 101 (52/49)         | [H] 101; Pz III M share  |
+| tank_medium/turan2/turan2.def         | 60 (35/25)                  | 52 (26/26)          | [H] 52 (56); Pz IV E     |
+| tank_heavy/pz6e/pz6e_hungarian.def    | 91 (40/40/6 APCR/5 HEAT)    | 91 (43/41/2/5)      | German pz6e              |
+| tank_medium/pz5g_veteran/panther5g_.. | 81 (35/36/10 APCR)          | 82 (37/41/4 APCR)   | German pz5g              |
+| tank_light/tacam_t60/tacam_t60.def    | 63 (31/32)                  | 44 (13/31)          | [H] 44; R-2 share [I]    |
+| tank_light/tacam_r2/tacam_r2.def      | 63 (31/32)                  | 30 (9/21)           | [H] 30 = 9 AP / 21 HE    |
+| tank_medium/m9053/m9053(_vet).def     | 26 (20/6)                   | 8 (6/2)             | [H] 8 on board           |
+| cannon/Scotti_20mm/22.def             | 108 (54/54)                 | 240 (150/90)        | class 2cm Flak 38        |
+| cannon/37mm_bofors/37mm_bofors.def    | 105 (47/58)                 | 21 (16/5)           | class PaK 36             |
+| cannon/resita/resita.def              | 60 (45/10/5 APCR)           | 19 (10/5/4 APCR)    | class PaK 40             |
+| cannon/resita/elite_resita.def        | 35 (20/10/5 APCR)           | 19 (10/5/4 APCR)    | class PaK 40             |
+| cannon/cannone9053/cannone9053.def    | 30 (20/10)                  | 20 (14/6)           | class Flak 36            |
+| cannon/155mm_mle1917/155mm_mle1917.def| 5 (-/5)                     | 12 (-/12)           | class sFH 18             |
+| cannon/obice14940/obice14940.def      | 20 (-/20)                   | 3 (-/3)             | class 17 cm K 18         |
+| cannon/obice210/obice210.def          | 18 (-/18)                   | 2 (-/2)             | class 21 cm Moerser 18   |
+
+- obice14940 weapon 210mm_gun -> 149mm_obice: the 210 mm gun file (filling bullet210_ita) could not load the
+  bullet149_ita rounds the gun carries (defect).
+- Rule used: a German special or smoke share the gun has no item for goes to AP (anti-tank, dual role) or HE;
+  no special round added; specials already carried kept at most at the German count.
+- Unsure, unchanged: as423, fiataa35, m15_contraereo, turan3 (+ vet), zrinyi1, 3ro, m149 (+ vet), pz6e_ace,
+  brixia45. Machine-gun totals listed in the notes file, not changed.
+- Checks: brace balance and line ends unchanged, every item resolves and the gun loads it, shell stacks fit
+  the box; dupcheck, pricecheck --check, scorecheck --check OK.
+
+Open question for the owner:
+- German towed guns and tanks carry 2-5 APCR / HEAT in the standard load, while the special-crate rule keeps
+  those rounds out of the standard inventory. Should the standard loads of both sides drop them (pick: keep the
+  German counts as the reference, as done here)?
 
 ## 0zzzzzzz2. Burnt soft units on MP maps are wrecks; K18 and Pz III turret emplacement barrels
 

@@ -74,10 +74,11 @@
 		{place "charger" {openForCrush 0}}
 		{place "gunner" {openForCrush 0}}
 	}
+	; 2026-12-05 owner: "Check that axis minor have accurate amount of shells in total and of each type in their inventory by historical cases. Cannon classes have fixed amount use Germany as a reference" (axisminorammo header): as m9053
 	{extender "inventory"
 		{box
-			{item "bullet90_ita ap" 20}
-			{item "bullet90_ita fg" 6}
+			{item "bullet90_ita ap" 6}	; 2026-12-05 axisminorammo: was 20
+			{item "bullet90_ita fg" 2}	; 2026-12-05 axisminorammo: was 6
 
 		}
 	}

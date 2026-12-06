@@ -82,10 +82,11 @@
 	("seat_human" place(seat2) bone(seat02) door(emit6)  animation(armor))
 	("seat_human" place(seat3) bone(seat03) door(emit3)  animation(armor))
 	("seat_human" place(seat4) bone(seat04) door(emit4)  animation(armor))
+	; 2026-12-05 owner: "Check that axis minor have accurate amount of shells in total and of each type in their inventory by historical cases. Cannon classes have fixed amount use Germany as a reference" (axisminorammo header): [H] AFV table 1941, Warfare History Network, Wikipedia: 101 rounds; split [E] Pz III M AP+APCR 52 %
 	{extender "inventory"
 		{box
-			{item "bullet40_hun ap" 30}
-			{item "bullet40_hun fg" 27}
+			{item "bullet40_hun ap" 52}	; 2026-12-05 axisminorammo: was 30
+			{item "bullet40_hun fg" 49}	; 2026-12-05 axisminorammo: was 27
 ;			{item "ammo bullet40_hun apcr" 5}	; 2026-12-05 owner: "Fix the Axis minor guns": was this load; no Hungarian 40 mm APCR in Gates of Hell or the sources found [G][W]
 			{item "ammo gabauer_belt" 3150}
 		}

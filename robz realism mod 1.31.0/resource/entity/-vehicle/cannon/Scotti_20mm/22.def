@@ -36,10 +36,11 @@
 		}
 	}
 
+	; 2026-12-05 owner: "Check that axis minor have accurate amount of shells in total and of each type in their inventory by historical cases. Cannon classes have fixed amount use Germany as a reference" (axisminorammo header): class AA 20 mm single = 2cm Flak 38 240 (90 AP / 60 APCR / 90 HE); no APCR item: its share to AP
 	{extender "inventory"
 		{box
-			{item "bullet20_ita zenite" 54}	; 2026-11-29 (rounds-axis N6): HE added, AP 108 -> 54 + HE 54 (GoH Breda units about 1:1), total kept
-			{item "bullet20_ita zenite fg" 54}
+			{item "bullet20_ita zenite" 150}	; 2026-12-05 axisminorammo: was 54; earlier: 2026-11-29 (rounds-axis N6): HE added, AP 108 -> 54 + HE 54 (GoH Breda units about 1:1), total kept
+			{item "bullet20_ita zenite fg" 90}	; 2026-12-05 axisminorammo: was 54
 			{item "sandbag_kit2" 2}
 		}
 	}

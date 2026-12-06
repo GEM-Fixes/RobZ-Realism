@@ -49,10 +49,11 @@
 	}
 
 	("armor_medium" args 1.1)
+	; 2026-12-05 owner: "Check that axis minor have accurate amount of shells in total and of each type in their inventory by historical cases. Cannon classes have fixed amount use Germany as a reference" (axisminorammo header): [H] Wikipedia 39M Csaba: 200 rounds in 40 five-round magazines; split [E] SdKfz 222 AP+APCR share 60 %
 	{extender "inventory"
 		{box
-			{item "ammo bullet20_hun zenite" 675}	; 2026-11-29 (rounds-axis N6): HE added, AP 1350 -> 675 + HE 675 (GoH Breda units about 1:1), total kept
-			{item "ammo bullet20_hun zenite fg" 675}
+			{item "ammo bullet20_hun zenite" 120}	; 2026-12-05 axisminorammo: was 675; earlier: 2026-11-29 (rounds-axis N6): HE added, AP 1350 -> 675 + HE 675 (GoH Breda units about 1:1), total kept
+			{item "ammo bullet20_hun zenite fg" 80}	; 2026-12-05 axisminorammo: was 675
 			{item "ammo gabauer_belt" 700}
 		}
 	}

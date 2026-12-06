@@ -103,10 +103,11 @@
 		{place "gunner" {openForCrush 0}}
 	}
 
+	; 2026-12-05 owner: "Check that axis minor have accurate amount of shells in total and of each type in their inventory by historical cases. Cannon classes have fixed amount use Germany as a reference" (axisminorammo header): [H] Wikipedia 40M Nimrod: 640 rounds in 4 stowage areas of 160; split 1:1 [E] as Ostwind 37 mm
 	{extender "inventory"
 		{box
-			{item "bullet40_hun zenite" 80}
-			{item "bullet40_hun zenite fg" 80}
+			{item "bullet40_hun zenite" 320}	; 2026-12-05 axisminorammo: was 80
+			{item "bullet40_hun zenite fg" 320}	; 2026-12-05 axisminorammo: was 80
 		;{item "bullet40_hun zenite heat" 12}
 
 		}

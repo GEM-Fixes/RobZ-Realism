@@ -77,14 +77,15 @@
 		}
 	}
 
+	; 2026-12-05 owner: "Check that axis minor have accurate amount of shells in total and of each type in their inventory by historical cases. Cannon classes have fixed amount use Germany as a reference" (axisminorammo header): [H] Wikipedia Semovente 75/18: 44 rounds; split [E] StuG III E 14/20/4 sm/6 HEAT (smoke to HE, EP kept 5)
 	{extender "inventory"
 		{box
 			{item "ammo bredam38_belt" 1056}	; 2026-12-04 owner: "use actual sources for where AP was given out" [E] estimate, 5 %: 48 AP below, was 1104
 			{item "ammo bredam38_belt ap" 48}
 			{item "oto_mod35 grenade" 5}
-			{item "bullet75_ita ap" 11}	; 2026-11-29 (rounds-axis N8): 16 -> 11 + EP 5 (stug3e HEAT share 14 %), total kept
+			{item "bullet75_ita ap" 14}	; 2026-12-05 axisminorammo: was 11; earlier: 2026-11-29 (rounds-axis N8): 16 -> 11 + EP 5 (stug3e HEAT share 14 %), total kept
 			{item "bullet75_ita cu" 5}
-			{item "bullet75_ita fg" 20}
+			{item "bullet75_ita fg" 25}	; 2026-12-05 axisminorammo: was 20
 			{item "mab_38a" filled}
 		}
 	}

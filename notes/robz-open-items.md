@@ -8755,6 +8755,28 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   truck wrecks; game.log has no Unknown entity, Unsupported entity type or SetSkeleton line. K18 and
                   pz_turret in the editor: rifles and small AP no longer break the gun; a big AP hit can.
                   Records: E:/arsenal-tmp/wave23/softwrecks.records.md.
+            N-320 RESULT 22:04 2026-12-05 Axis minor shell loads (job axisminorammo) [T]. Owner: "Check that axis
+                  minor have accurate amount of shells in total and of each type in their inventory by historical cases.
+                  Cannon classes have fixed amount use Germany as a reference". 43 units of the axis_minor list (one
+                  army, tagged 44) audited: 8 OK, 24 fixed, 11 unsure. Vehicles to historical stowage, towed guns to the
+                  German load of their class (role + calibre). Notes: notes/robz-axis-minor-ammo.md; BALANCE 0zzzzzzz3.
+                  Script build/axisminorammo/axisminorammo.js. Defect fixed: obice14940 had the 210 mm gun file, which
+                  could not load its 149 mm rounds; now 149mm_obice. dupcheck, pricecheck, scorecheck OK.
+            N-321 OPEN 22:04 2026-12-05 axisminorammo unsure loads [T], no source found, unchanged: as423 40,
+                  fiataa35 480, m15_contraereo 1600, turan3 and turan3_vet 82, zrinyi1 82 (prototypes), 3ro 30, m149 and
+                  m149_vet 20, brixia45 20 (no German light mortar class). pz6e_ace 40/40/6/5 is shared with ger_ss.
+            N-322 OWNER 22:04 2026-12-05 axisminorammo question [T]: German standard loads carry 2-5 APCR / HEAT;
+                  the special-crate rule keeps such rounds out of the standard inventory. Kept the German counts as the
+                  reference and never added a special round (pick: keep).
+            N-323 OPEN 22:04 2026-12-05 axisminorammo machine-gun totals off the sources, not changed [T]: csaba39m
+                  700 (3000), panhard_rom 2750 (3750, 1500 AP), ab41 1560 (1992), toldi1 2300 (2400),
+                  turan2 3150 (1800), m7518 1104 (1108).
+            N-324 NOTE 22:04 2026-12-05 axisminorammo German inconsistencies (list only) [T]: flak18a 11 vs flak36a
+                  20; flak38 720 vs 2cm_flakvierling38 400; flak41 100; pz2f 380 (180 real); sdkfz222 200 (180); pz6e 91
+                  (92 real).
+            N-325 TEST 22:04 2026-12-05 axisminorammo game checks: inventories of the 24 fixed units; obice14940
+                  fires its 149 mm rounds; Nimrod 640 and Turan I 101 show every stack; resupply fills to the new loads.
+                  Records: E:/arsenal-tmp/wave23/axisminorammo.records.md.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

@@ -154,14 +154,15 @@
 	}
 
 
+	; 2026-12-05 owner: "Check that axis minor have accurate amount of shells in total and of each type in their inventory by historical cases. Cannon classes have fixed amount use Germany as a reference" (axisminorammo header): same tank as the German Panther G: German pz5g load 37/41/4 = 82 [H]
 	{extender "inventory"
 		{weapon "mgun"
 			{mask "weapon mgun"}
 		}
 		{box
-			{item "ammo bullet75 gerl apcbc" 35}
-			{item "ammo bullet75 gerl fg" 36}
-			{item "ammo bullet75 gerl apcr" 10}
+			{item "ammo bullet75 gerl apcbc" 37}	; 2026-12-05 axisminorammo: was 35
+			{item "ammo bullet75 gerl fg" 41}	; 2026-12-05 axisminorammo: was 36
+			{item "ammo bullet75 gerl apcr" 4}	; 2026-12-05 axisminorammo: was 10
 			{item "ammo mg_mauser belt" 850}	; 2026-12-04 owner: "use actual sources for where AP was given out" [E] German rule by cartridge, 40 %: 500 AP below, was 1350
 			{item "ammo mg_mauser belt ap" 500}
 			{item "mg42" filled {user "mgun"}}

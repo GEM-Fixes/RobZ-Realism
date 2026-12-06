@@ -11,6 +11,22 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Axis minor shell loads by historical stowage, towed guns on the German class loads (2026-12-05, not run)
+
+Script build/axisminorammo/axisminorammo.js (job axisminorammo, rerun safe, read only without --apply). Full
+table and sources: notes/robz-axis-minor-ammo.md. No pack, nothing run.
+- Owner 2026-12-05: "Check that axis minor have accurate amount of shells in total and of each type in their
+  inventory by historical cases. Cannon classes have fixed amount use Germany as a reference".
+- 43 units of the axis_minor list audited: 8 OK, 24 fixed, 11 unsure (left for the owner).
+- Vehicles to their historical stowage: Csaba 1350 -> 200, Panhard 500 -> 150, Nimrod 160 -> 640, Semovente
+  75/18 36 -> 44, BT-42 24 -> 50, Toldi I 320 -> 208, Toldi IIa 57 -> 55, Zrinyi II 36 -> 52, Turan I 57 -> 101,
+  Turan II 60 -> 52, TACAM T-60 63 -> 44, TACAM R-2 63 -> 30 (21 HE / 9 AP), Semovente 90/53 and vet 26 -> 8.
+  Hungarian Tiger and Panther take the German Tiger E and Panther G loads.
+- Towed guns on the German load of their class: Scotti 20 mm 108 -> 240, 37 mm Bofors 105 -> 21, Resita and
+  elite Resita 60 / 35 -> 19, 90/53 30 -> 20, 155 mm C 17 S 5 -> 12, 149/40 20 -> 3, 210/22 18 -> 2.
+- Defect: the 149/40 towed gun had the 210 mm gun file, which could not load its 149 mm rounds; now 149mm_obice.
+- No special round added; special rounds already carried kept at most at the German count of the class.
+
 ## Burnt soft units on multiplayer maps are wrecks; K18 barrel (2026-12-05, not run)
 
 Script build/softwrecks/softwrecks.js (job softwrecks, rerun safe, dry run without --write); mpwrecks.js has a new

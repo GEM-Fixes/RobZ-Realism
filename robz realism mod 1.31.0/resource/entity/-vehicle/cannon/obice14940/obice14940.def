@@ -32,15 +32,16 @@
 		}
 	}
 
+	; 2026-12-05 owner: "Check that axis minor have accurate amount of shells in total and of each type in their inventory by historical cases. Cannon classes have fixed amount use Germany as a reference" (axisminorammo header): class heavy gun = 17 cm K 18 3 HE; defect: the 210mm_gun (filling bullet210_ita) could not load its 149 mm rounds
 	{extender "inventory"
 		{box
-			{item "ammo bullet149_ita fg" 20}
+			{item "ammo bullet149_ita fg" 3}	; 2026-12-05 axisminorammo: was 20
 			{item "sandbag_kit2"}
 		}
 	}
 	{Weaponry
 		{place "gun"
-			{weapon "210mm_gun" filling "bullet149_ita fg" 3}
+			{weapon "149mm_obice" filling "bullet149_ita fg" 3}	; 2026-12-05 owner: "Check that axis minor have accurate amount of shells in total and of each type in their inventory by historical cases. Cannon classes have fixed amount use Germany as a reference": the 149/40 gun now fires its own 149 mm rounds (filling bullet149_ita); was {weapon "210mm_gun" filling "bullet149_ita fg" 3}, a 210 mm gun with filling bullet210_ita that could not load them
 			{charger "gunner"}
 			{Rotate}
 			("abm_howitzer")
