@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzT. No balance change: load crash fixes in 50 defs (line order, nested volume, missing bone) (2026-12-06)
 0zzzzzzzS. No balance change: Sturmkampfgruppe hero card uses short alias breeds (crash fix) (2026-12-06)
 0zzzzzzzR. No balance change: 8 wreck models lose their obstacle; card content over 511 bytes crashes (2026-12-06)
 0zzzzzzzQ. Explosion death wheel check reads all ten wheel bones, rear wheels too (2026-12-06)
@@ -196,6 +197,18 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzT. No balance change: load crash fixes in 50 defs (line order, nested volume, missing bone)
+
+Owner 2026-12-06: "Repeat and launch a lan game with a bot of each faction in skirmish until it doesnt crash".
+Commits 9c3b7b40a, d3192e792, 36b14e8fd. LAN test clean; the fixed units are not yet checked one by one [T] (N-555).
+- No value, chance or price changed. Lines were moved or commented out; armor, crash class, selection box and
+  volume figures are the same as before.
+- 44M Buzoganyveto rocket tubes stay at 2 mm: the def setting "gun" now follows the class setting of the same
+  name and overwrites it (eGameEntityArmor.cpp:316-328). Before the fix the unit could not load at all.
+- Chi-Ri II wreck (chi-ri_2_xx) gun stays at 33 mm through its own top-level gun volume.
+- np_sdkfz251_10 (btr): no turret speed change in effect; the model has no turret bone, so the macro never
+  applied.
 
 ## 0zzzzzzzS. No balance change: Sturmkampfgruppe hero card uses short alias breeds (crash fix)
 

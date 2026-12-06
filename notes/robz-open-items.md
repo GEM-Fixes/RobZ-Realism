@@ -9470,6 +9470,55 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   in place (look like original content): unit_icon_small/kanon_17cm_00 - copy.tga; sound
                   hit/medium/metal_whistle "bullet hit metal d 11 - copy.wav"; texture/fx/_bmp/smoke/dirtblack.tga/NN
                   copy.tga. Keep, rename or delete?
+            N-555 TEST 17:46 2026-12-06 loadscan/lanloop: in-game check [T] of the 50 load fixes (commits
+                  9c3b7b40a, d3192e792, 36b14e8fd; CHANGES "Load crashes ... 50 defs"). Buy and spawn MG34/MG42
+                  Lafette (ger, ger2, ss), Type 92, Flak 36, 76 mm M1909, 44M Buzoganyveto (tube still breaks as
+                  2 mm), one of the 30 MG defs and the Sd.Kfz. 251/10; load 01_usa-overlord,
+                  02_ger-skirmish/01_ger-caen and 05_jap-skirmish/01_jap-khalkhingol; destroy a Japanese trench on
+                  4v4_bulge and a Chi-Ri II; game.log clean. LAN loop (9 bots, 6v6_lublin): Units 1944-1945 clean
+                  for 5.7 min; Units 41 about 2 min clean, then stopped on the owner order; Units 42, 43, 44, 45
+                  not run. Records: E:/arsenal-tmp/wave23/loadscan, lanloop, loadfix .records.md.
+            N-556 OPEN 17:46 2026-12-06 lanloop: the CAR copy entity/-vehicle/car/np_sdkfz251_1/np_sdkfz251_10.def:176
+                  still calls turret_speed_medium35 on a model with no turret bone (the btr copy is fixed,
+                  36b14e8fd). Not read now (the engine keeps the btr copy, 12-05 note); a "Block terminator
+                  expected" load crash if it ever is read [T]. Pick: comment it out the same way (no effect).
+            N-557 OPEN 17:46 2026-12-06 loadscan: not covered by the load scan: readers other than entity, armor
+                  and volume (extender, weaponry, chassis, brain, views, stuff, breed) not emulated block by block;
+                  set/** meaning beyond syntax; {extension "file"} and {skeleton "file"} sub-reads; pak content
+                  (same text as the loose tree); whether a def is read at match start or at first spawn.
+            N-558 OPEN 17:46 2026-12-06 loadscan: map/multi/2v2_junction/0.mi lines 2-3 include
+                  skirmish_units6(usa).mi and skirmish_script6(usa).mi, present in no layer: "File not found" when
+                  the 0.mi is read [I]. Base content of 2026-11-16. Pick: drop the two include lines.
+            N-559 OPEN 17:46 2026-12-06 loadscan: 36 entity names on mod maps match no def in any layer; the engine
+                  warns "can't spawn entity" and skips them (no crash), the objects are missing on the map.
+                  3v3_sidi_abdel_rahman 14 names (spain_mauser_m1893 x117, mauzer_b x123, spain_mauser_m1916 x92 ...),
+                  4v4_stanlingrad_2 9, 5v5_narva 6, 5v5_december side_star x59, pool_benz2a_burn (desert_hills,
+                  december and remixes), a_frontlines pool_benz2a/pool_dirta, 3v3_malmedy
+                  radiostation_field_eng_01, 8v8_mogilev horse_double. All from the 2026-11-16 base import.
+                  List: E:/arsenal-tmp/wave23/loadscan/maps.json (miss).
+            N-560 OPEN 17:46 2026-12-06 lanloop: non-fatal log messages of the clean LAN run (round 4, 94 findings,
+                  none fatal): card riflemans2(axis_minor) not found (x14, that bot bought only 4 units); 8 "No
+                  Stuff found ... (may lead to crash)" items: ammo_box_axm_inf '7,5x55 ammo' and '9x19b ammo',
+                  ammo_box_us_inf 'bazooka ap cumulative_small ammo', shell_cu_47 'bullet47 cu',
+                  steyer_pistol_1912 'modele_1935', grenade_type97_dummy, spider_spade, hun_shell_105_heat
+                  'bullet105_hun cu' [T]; missing sounds weapon/reload/breda30_reload and weapon/reload/mosin;
+                  about 83 unknown props (vision_cannon_*_vet / _elite / maximum_vet / low_vet on guard, vet and
+                  elite guns, vision_lev00/03, open_door2 on botond); volumes naming missing bones (botond,
+                  botond_x, botond_xx, np_sdkfz250_9_xx and others); "No MIP levels!" on Japanese skins and
+                  helmets (00_jap_ija). Log: E:/arsenal-tmp/wave23/lanloop/round4/game.log.
+            N-561 OPEN 17:46 2026-12-06 loadscan/lanloop: proposed lint rules for the deploy check and for every
+                  job that inserts lines at the top of defs: (1) the entity type word comes first, after includes
+                  are expanded (eEntityRaw.cpp:166-170); (2) a bone named by a macro or bone block exists in the
+                  model; (3) no {volume} inside a {volume} (eGameEntityVolume.cpp:75-88). Scanners to build on:
+                  E:/arsenal-tmp/wave23/loadscan/scan.js, lanloop/scan/bonescan.js and nestvol.js. Tools repo work.
+            N-562 OPEN 17:46 2026-12-06 deploy: the deployed copy still lacks the ;SDL first-line markers (strip.js
+                  6b77e688a) until the next full deploy; the engine ignores them, so no effect in game. The
+                  pakpatch backups in build/deploy/backup/pakpatch-2026-12-06* (about 3 GB each) can be deleted
+                  after that deploy.
+            N-563 OPEN 17:46 2026-12-06 tools repo: the no-backup change (rule N-554) is done and not committed;
+                  3 test failures unrelated to it: GUI share page clash count, registry lacks pbtest, sarif-all
+                  jointload.
+            N-564 OPEN 17:46 2026-12-06 spawnall: editor spawn-all sweep still running; results to be added here.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

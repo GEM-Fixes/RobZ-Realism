@@ -11,6 +11,35 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Load crashes "Block terminator expected" fixed in 50 defs; LAN test with 9 bots clean (2026-12-06)
+
+Owner 2026-12-06: "Repeat and launch a lan game with a bot of each faction in skirmish until it doesnt crash".
+Jobs loadscan (read-only scan), lanloop (LAN loop and fixes), loadfix (found every fix already made).
+BALANCE 0zzzzzzzT.
+- Cause: when the entity type word (actor, game_entity) arrives after another line, or a block sits where the
+  reader cannot take it, the read stops with "Block terminator expected!" (eSDLReader.cpp:510,
+  eEntityRaw.cpp:166-170) and the map or match load dies. The lines came from the 2026-12-03/04 crash class,
+  selection box and variant wreck jobs.
+- 30 machine gun defs (commit 9c3b7b40a): type include first, selection box include after it.
+- 19 defs (commit d3192e792): body or class include first again in MG34/MG42 Lafette (6: ger, ger2, ss),
+  Type 92 (2), Flak 36 (2), 76 mm M1909 (2), 44M Buzoganyveto (its 2 mm rocket tube armor line now follows the
+  class line and still wins) and 5 Japanese trench wrecks (trench_new.inc above the Extension line). Chi-Ri II
+  wreck chi-ri_2_xx: a gun volume nested inside the mantlet volume is commented out; the top-level gun volume
+  keeps 33 mm.
+- np_sdkfz251_10, btr copy (commit 36b14e8fd): the turret_speed_medium35 macro call is commented out. The model
+  has no turret bone, so the speed never applied, but its {speed} block broke the read.
+- Deploy: every fix above is merged into the game copy entity.pak by the new build/deploy/pakpatch.js (commit
+  5ea687aaa), each entry read back equal, no full repack. The stripper now keeps a first-line ;SDL marker
+  (commit 6b77e688a); the deployed copy gets it with the next full deploy.
+- LAN test (AS64, instance 2, RobZ only): 6v6_lublin Assault Zones, 9 bots one per faction (ger, ger2, ger_ss,
+  jap, axis_minor, usa, eng, rus, rus_guard), armies pinned and checked in the lobby.
+  Units 1944-1945: loaded in 52 s, ran 5.7 game minutes clean, all 9 bots bought units.
+  Units 41: about 2 minutes clean, then stopped on the owner order. Units 42, 43, 44, 45: not run.
+- Effect: these units can be bought and spawned again; 15 single-player missions with Flak 36, 3 German missions
+  with MG42 Lafette and 3 Japanese missions with Type 92 should load again [T].
+- Open: N-555 to N-564 (in-game check, car copy of np_sdkfz251_10, scan gaps, map leftovers, LAN log messages,
+  lint rules, deploy marker, tools repo, editor sweep).
+
 ## Backups moved out of the mod folder; rule: no backups inside it (2026-12-06)
 
 Owner 2026-12-06: "move the backups out of E:\RobZ Realism\robz realism mod 1.31.0. Make it a rule to not do this
