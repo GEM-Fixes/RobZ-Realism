@@ -254,20 +254,21 @@
 	("seat_human" place(seat2) bone(seat02) door(emit6)  animation(armor1))
 
 	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles." (vehloads header): on board 38 (box + loaded in the weapons); [H] Sturmpanzer IV Brummbaer: 38 rounds (Wikipedia Sturmpanzer)
+	; 2026-12-05 vehloads2, owner: "For weapon loads adjust german mg ammo, fix the defects. Look at GoH and mace for the other ammo loads you did not find a source on. Otherwise make an educated guess." (vehloads2 header): main gun on board 38 (box + loaded in the weapons); [H] Sturmpanzer IV Brummbaer: 38 rounds (Wikipedia Sturmpanzer); gun now loads the gers fg round of the box
 	{extender "inventory"
 		{box
 			{item "ammo bullet150 gers fg" 27}	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles.": was 23
 			{item "ammo bullet150 gers sm" 6}
 			{item "ammo bullet150 gers heat" 4}
-			{item "ammo mg_mauser belt" 600}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D5 9. Pz.Div. 1941-42, 40 %: 400 AP below, was 1000
-			{item "ammo mg_mauser belt ap" 400}
+			{item "ammo mg_mauser belt" 650}	; 2026-12-05 vehloads2: was 600; earlier: 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D5 9. Pz.Div. 1941-42, 40 %: 400 AP below, was 1000
+			{item "ammo mg_mauser belt ap" 500}	; 2026-12-05 vehloads2: was 400
 		}
 	}
 	{Weaponry
 		("restore_ik_time")
 		{place "gun"
 			{RestoreIKAfterAim}
-			{weapon		"150mm_Stuh43" filling "ammo bullet150 ger fg" 1}
+			{weapon		"150mm_Stuh43" filling "ammo bullet150 gers fg" 1}	; 2026-12-05 vehloads2: gun loaded the box round, was "ammo bullet150 ger fg"
 			("abm_direct_how")
 		}
 		{place "mgun"

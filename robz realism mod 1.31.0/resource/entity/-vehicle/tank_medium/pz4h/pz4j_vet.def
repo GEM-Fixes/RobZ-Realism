@@ -117,6 +117,7 @@
 	("seat_human" place(seat4) bone(seat04) door(emit6)  animation(armor1))
 
 
+	; 2026-12-05 vehloads2, owner: "For weapon loads adjust german mg ammo, fix the defects. Look at GoH and mace for the other ammo loads you did not find a source on. Otherwise make an educated guess." (vehloads2 header): MG on board 3150 (box + loaded in the weapons; MG AP belt 40 %); [H] Pz IV H and J: 3150 rounds of 7.92 mm (de.wikipedia, Quartermaster Section) [G] GoH 3150
 	{extender "inventory"
 		{box
 			{item "ammo bullet75 ger apcbc" 37}
@@ -124,8 +125,8 @@
 			{item "ammo bullet75 ger apcr" 4}
 			{item "ammo bullet75 ger heatc" 5}
 			{item "mg42" filled {user "mgun"}}
-			{item "ammo mg_mauser belt" 950}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D5 9. Pz.Div. 1941-42, 40 %: 600 AP below, was 1550
-			{item "ammo mg_mauser belt ap" 600}
+			{item "ammo mg_mauser belt" 1600}	; 2026-12-05 vehloads2: was 950; earlier: 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D5 9. Pz.Div. 1941-42, 40 %: 600 AP below, was 1550
+			{item "ammo mg_mauser belt ap" 1250}	; 2026-12-05 vehloads2: was 600
 		}
 	}
 

@@ -65,13 +65,14 @@
 	{tag "robz_tyre_combat"}
 	{armor {setting "wheel" {thickness 2} {durability {pierce {value 240}}}}}	; earlier: 2026-12-03 (owner 114.6 "yes and apprxoimate others"): combat tyre 2, [H] US TM 9-2800 Tires-Combat (half-tracks, M3A1 scout car); Sd.Kfz. 234 bullet-proof cross-country tyres (axisafvs); durability pierce 96 [E] keeps about 48 rifle hits to break (12 at 2 mm breaks it in about 6), 240 would be about five times tougher; was 5 (armoredcar.ext wheel area, now 0.5)
 
+	; 2026-12-05 vehloads2, owner: "For weapon loads adjust german mg ammo, fix the defects. Look at GoH and mace for the other ammo loads you did not find a source on. Otherwise make an educated guess." (vehloads2 header): main gun on board 250 (box + loaded in the weapons); [H] Sd.Kfz. 234/1: 250 rounds of 20 mm (de.wikipedia) [G] GoH 250; en.wikipedia 480 disagrees
 	{extender "inventory"
 		{box
-			{item "ammo mg_mauser belt" 400}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D5 9. Pz.Div. 1941-42, 40 %: 300 AP below, was 700
-			{item "ammo mg_mauser belt ap" 300}
-			{item "ammo bullet20 ger zenite ap" 200}
+			{item "ammo mg_mauser belt" 1300}	; 2026-12-05 vehloads2: was 400; earlier: 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D5 9. Pz.Div. 1941-42, 40 %: 300 AP below, was 700
+			{item "ammo mg_mauser belt ap" 950}	; 2026-12-05 vehloads2: was 300
+			{item "ammo bullet20 ger zenite ap" 77}	; 2026-12-05 vehloads2: was 200
 			{item "ammo bullet20 ger zenite apcr" 80}
-			{item "ammo bullet20 ger zenite fg" 200}
+			{item "ammo bullet20 ger zenite fg" 83}	; 2026-12-05 vehloads2: was 200
 			{item "grenade m39" 3}
 		}
 	}
@@ -178,6 +179,6 @@
 	}
 	{tag "sgf_30 sgr_8"}	; SAFETYGEN: hidden wear pool rungs, front 30 mm, rear 8 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "ff_diesel"}	; 2026-12-04 owner: "Launch a couple of negatively biased fable agents to see if there are any errors in our systems from a high level." (review fixes B22): diesel engine, Sd.Kfz. 234 series, Tatra 103 V-12 diesel [H] (Jentz and Doyle, Panzer Tracts 13); safety_fire.inc robz_fire_engine_pierce rolls diesel at 0.4 x petrol. Was: no tag (petrol)
-	{tag "robz_ckv robz_pm_np_sdkfz234_1 robz_prk_18 robz_cksa robz_ckc_4 robz_cki_c_bullet20_ger_zenite_fg robz_ckg_3 robz_cki_g_m39"}	; LOADGATE 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general.": no load gate tag (no tag: B 0 kg, no class gate); cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 19.2 kg, events c4 g3 + small arms, box 0.34 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	{tag "robz_ckv robz_pm_np_sdkfz234_1 robz_prk_10 robz_cksa robz_ckc_4 robz_cki_c_bullet20_ger_zenite_fg robz_ckg_3 robz_cki_g_m39"}	; LOADGATE 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general.": no load gate tag (no tag: B 0 kg, no class gate); cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 9.6 kg, events c4 g3 + small arms, box 0.34 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
 }
 

@@ -133,12 +133,13 @@
 	("armor_engine"  t(10 15 15 8))
 
 	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles." (vehloads header): on board 330 (box + loaded in the weapons); [H] Luchs: 330 rounds of 20 mm, 2250 of 7.92 mm (Wikipedia Panzer II after militaryfactory)
+	; 2026-12-05 vehloads2, owner: "For weapon loads adjust german mg ammo, fix the defects. Look at GoH and mace for the other ammo loads you did not find a source on. Otherwise make an educated guess." (vehloads2 header): MG on board 2250 (box + loaded in the weapons; MG AP belt 40 %); [H] Luchs: 2250 rounds of 7.92 mm (Quartermaster Section, Wikipedia)
 	{extender "inventory"
 		{box
 			{item "ammo bullet20 ger zenite ap" 125}	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles.": was 160
 			{item "ammo bullet20 ger zenite apcr" 60}
 			{item "ammo bullet20 ger zenite fg" 135}	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles.": was 160
-			{item "ammo mg_mauser belt" 1380}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D5 9. Pz.Div. 1941-42, 40 %: 900 AP below, was 2280
+			{item "ammo mg_mauser belt" 1200}	; 2026-12-05 vehloads2: was 1380; earlier: 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D5 9. Pz.Div. 1941-42, 40 %: 900 AP below, was 2280
 			{item "ammo mg_mauser belt ap" 900}
 		}
 	}

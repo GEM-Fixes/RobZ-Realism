@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzz8. German MG ammunition, two load defects, loads with no source: GoH, MACE, estimates (2026-12-05)
 0zzzzzzz9. Light mortar prices: knee mortar and British 2 inch by formula (2026-12-05)
 0zzzzzzz7. Price model tune: snipers, flame, M3 carbine, knee mortar and AT rifle single buy sequences (2026-12-05)
 0zzzzzzz6. SS MG 42 tripod and ZB 53 seq cards command points; King Tiger Porsche wreck mantlet (2026-12-05)
@@ -176,6 +177,27 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzz8. German MG ammunition, two load defects, loads with no source: GoH, MACE, estimates
+
+Owner 2026-12-05: "For weapon loads adjust german mg ammo, fix the defects. Look at GoH and mace for the other
+ammo loads you did not find a source on. Otherwise make an educated guess."
+Not run in the game [T]. Table and sources: notes/robz-vehicle-loads.md (job vehloads2 sections).
+
+- Rule: on board = box + rounds loaded in the weapons. MG AP belt = 40 % of the MG total (rule of 2026-12-04),
+  to 50. One belt pair (belt, belt ap) feeds hull, coax and AA MGs; the mod has no separate types.
+- MG totals: Tiger E 4800, Tiger II 5850, Panther D / A 5100, G 4800, Pz IV D-E 2700, F-G 3000, H-J 3150,
+  Pz III E 4500, F-M 3750, N 3450, Pz II F 2550, Luchs 2250, Pz I B 1525, Pz 38(t) 2700, StuG III G / IV 600,
+  JPz IV 1200, Jagdpanther 600, Elefant 1200, Jagdtiger 3300, Marder III H 600, Brummbaer 1200, Sturmtiger 600,
+  sIG 33 B 600 [E], Ostwind / Wirbelwind 1350, Kugelblitz 1350 [E], 222 / 223 1050, 231 6-Rad 1500, 234/1
+  2400, Puma 1050, 234/3 and 234/4 1950, 250/1 2100, 251/1 2010.
+- Main gun, no source before: StuG III F 44 [H G], StuH 42 36 [H G], 234/1 250 [H G], 250/7 42 [H], 250/10 216 [H],
+  251/10 168 [W], 251/17 600 [H G], Sd.Kfz. 8 flak 40 [G], 7/2 300 [G], Flakpanzer I 320 [M], Pz 756(r) 80 [G],
+  Pz 38(t) Aufkl. 330 [E], Grille 15 [H], AS42 47/32 70 [E], M15/42 contraereo 640 [W]; fiataa35 492 and 3ro 31
+  kept [E]. Special rounds kept, none added.
+- Defects: Brummbaer guns load the gers fg round of the box; np_sdkfz234_3 on board 50 (its {Weapon} line loads 1).
+- Game effect: German tanks fire their MGs about twice as long (Panther three times); StuG III G, Elefant and
+  Puma run dry sooner; 234/1 and 7/2 carry far fewer 20 / 37 mm rounds; 250/10 twice as many.
 
 ## 0zzzzzzz9. Light mortar prices: knee mortar and British 2 inch by formula
 

@@ -8819,15 +8819,21 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   m15_contraereo 1600, 3ro 30, grille / sdkfz138_1 19 (variant), stug3f / stug3f_8 54, stuh42 37,
                   np_sdkfz234_1 490 (250 vs 480), np_sdkfz250_10 101, np_sdkfz251_10 161, np_sdkfz250_7,
                   np_sdkfz251_17, sdkfz8 flak, sdkfz7_2, sdkfz250_11, pz1, pz1_ger2, pzkpfw756, pzkpfw38t_aufk.
+                  CLOSED 23:16 2026-12-05 vehloads2 set them from history, GoH [G], MACE [M] or the nearest relative [E]
+                  (N-380); fiataa35, 3ro and sdkfz250_11 kept.
             N-352 OWNER 22:35 2026-12-05 vehloads question [T]: Pz 38(t) 90 rounds, or 72 once a fourth man rode in
                   the turret (en.wikipedia). Set 90 (pick: 90).
+                  CLOSED 23:16 2026-12-05 vehloads2 brief: Pz 38(t) stays 90.
             N-353 OWNER 22:35 2026-12-05 vehloads question [T]: totals cut, special counts kept, so APCR is now a
                   large share: pz2f 60 of 180, np_sdkfz231 80 of 200, np_sdkfz250_9 80 of 230, sdkfz222 40 of 180
                   (pick: keep, the rule says existing counts stay).
             N-354 OPEN 22:35 2026-12-05 vehloads German MG totals below the sources, listed only [T]: pz6e 3250
                   (4800), pz4h 1850 (3150), pz5g 1650 (4800-5100), pz3j 2550 (3750); no common factor.
+                  CLOSED 23:16 2026-12-05 vehloads2 set 80 German units to the sources (N-380).
             N-355 NOTE 22:35 2026-12-05 vehloads defects met, not changed [T]: brummbar and brummbar_early load
                   "ammo bullet150 ger fg" while the box holds gers rounds; np_sdkfz234_3 has no main-gun weapon line.
+                  CLOSED 23:16 2026-12-05 vehloads2: Brummbaer guns load the gers fg round; np_sdkfz234_3 has the line
+                  as {Weapon ...} (game reads it, script fixed), on board 50 (N-380).
             N-356 TEST 22:35 2026-12-05 vehloads game checks: inventories of the changed units fit and show the
                   counts; shared bodies (hetzer, jagdpanther, nashorn, pz3_m) change base and SS units together;
                   panhard_rom MG fires the new reibel_belt ap; resupply fills to the new loads.
@@ -8911,6 +8917,28 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   type89_section 203, jap 42-43 knee mortar 46; eng 2 inch team 49, paratroopers 240 and drop 288;
                   German 5 cm teams 150 / 110 and US 60 mm 220 unchanged; game.log clean after loading the rosters.
                   Records: E:/arsenal-tmp/wave23/pricetune2.records.md.
+            N-380 RESULT 23:16 2026-12-05 German MG ammunition, two defects, loads with no source (job vehloads2) [T].
+                  Owner: "For weapon loads adjust german mg ammo, fix the defects. Look at GoH and mace for the other
+                  ammo loads you did not find a source on. Otherwise make an educated guess." vehloads.js rows own: 2:
+                  80 MG rows (AP belt 40 % of the on-board total), 21 main-gun rows, 3 rows fixed; 94 defs and includes,
+                  loadgate regenerated (--check ok); dupcheck, pricecheck --check, scorecheck --check OK. GoH loads are
+                  real figures (12 of 14 German main-gun loads exact), no scaling. Notes: notes/robz-vehicle-loads.md;
+                  CHANGES; BALANCE 0zzzzzzz8.
+            N-381 OWNER 23:16 2026-12-05 vehloads2 question [T]: sdkfz7_2 set 300 [G]; one fan page gives 120 on the
+                  vehicle plus 432 in the Sd.Ah. trailer (552). Pick: keep 300.
+            N-382 OPEN 23:16 2026-12-05 vehloads2 seen, not changed [T]: pz1_ger2 carries MG 2280 but the Flakpanzer I
+                  had no MG; np_sdkfz251_1 and _late hold {item "mg_mauser" "drum" "ammo" 2500} (odd quoting, left);
+                  other halftrack MG loads (250/10, 251/10, 251/9, 251/1w, 251_1_stuka), soft vehicles and MG tripods
+                  kept, no source; np_sdkfz251_9 also writes {Weapon ...} (works).
+            N-383 OWNER 23:16 2026-12-05 vehloads2 question [T]: as423 (AS42 with 47/32) 41 -> 70 [E] as the Semovente
+                  L40 da 47/32 and m15_contraereo 1720 -> 640 [W] only; no GoH or MACE Italian units. Pick: keep both.
+            N-384 OWNER 23:16 2026-12-05 vehloads2 question [T]: conflicts settled by the pick: StuG III F 44 (QMS 54),
+                  234/1 250 (en.wikipedia and QMS 480), Puma MG 1050 (GoH 3000), Panther G MG 4800 (QMS 6900 with the AA
+                  MG), Pz IV G MG 3000 (US report 2250). Pick: keep.
+            N-385 TEST 23:16 2026-12-05 vehloads2 game checks: Tiger E inventory shows 2600 + 1900 AP belts and every
+                  stack fits; Brummbaer fires its first round and resupply fills gers fg; np_sdkfz234_3 shows 50 rounds;
+                  Grille 15 (two gun objects load 3 + 1); 251/1 drums 2010 refill; loadgate full-load answers match.
+                  Records: E:/arsenal-tmp/wave23/vehloads2.records.md.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

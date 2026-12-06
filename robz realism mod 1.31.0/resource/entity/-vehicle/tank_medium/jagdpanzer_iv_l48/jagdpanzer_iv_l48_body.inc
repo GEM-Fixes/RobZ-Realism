@@ -91,6 +91,7 @@
 
 }
 
+; 2026-12-05 vehloads2, owner: "For weapon loads adjust german mg ammo, fix the defects. Look at GoH and mace for the other ammo loads you did not find a source on. Otherwise make an educated guess." (vehloads2 header): MG on board 1200 (box + loaded in the weapons; MG AP belt 40 %); [H] Jagdpanzer IV: 1200 rounds of 7.92 mm (Quartermaster Section, Wikipedia)
 {extender "inventory"
 	{weapon "mgun" {mask clear}}
 	{box
@@ -99,8 +100,8 @@
 		{item "ammo bullet75 ger apcr" 4}
 		{item "ammo bullet75 ger heatc" 5}
 		{item "mg42" filled {user "mgun"}}
-		{item "ammo mg_mauser belt" 500}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D5 9. Pz.Div. 1941-42, 40 %: 400 AP below, was 900
-		{item "ammo mg_mauser belt ap" 400}
+		{item "ammo mg_mauser belt" 700}	; 2026-12-05 vehloads2: was 500; earlier: 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D5 9. Pz.Div. 1941-42, 40 %: 400 AP below, was 900
+		{item "ammo mg_mauser belt ap" 500}	; 2026-12-05 vehloads2: was 400
 	}
 }
 

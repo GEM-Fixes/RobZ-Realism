@@ -11,6 +11,24 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## German MG ammunition, the two load defects, loads with no source (2026-12-05, not run)
+
+Owner 2026-12-05: "For weapon loads adjust german mg ammo, fix the defects. Look at GoH and mace for the other
+ammo loads you did not find a source on. Otherwise make an educated guess."
+Records: E:/arsenal-tmp/wave23/vehloads2.records.md. Script build/vehloads/vehloads.js (rows own: 2), 94 vehicle
+defs and includes, loadgate regenerated. Notes: notes/robz-vehicle-loads.md. Every figure [T].
+- German MG on board (box + loaded) set to the sources for 80 units, AP belt 40 % of the total: Tiger E 3250 ->
+  4800, Tiger II 6150 -> 5850, Panther 1650 -> 5100 (D, A) / 4800 (G), Pz IV 1550 / 1850 -> 2700 to 3150,
+  Pz III 2550 -> 3750 (N 3450), StuG III G 1350 -> 600, Elefant 2650 -> 1200, Pz I B 2500 -> 1525, 251/1 drums
+  2500 -> 2010. No box enlarged, no MG item added.
+- Brummbaer (both): the gun loaded the sFH 18 round "bullet150 ger fg"; it now loads the gers round of the box.
+  np_sdkfz234_3: the gun line was there ({Weapon ...}, read case blind); box fg 40 -> 39, on board 50.
+- Loads with no source before: GoH [G] and MACE [M] figures (GoH loads are real figures, 12 of 14 checked exact)
+  or the nearest relative [E]: StuG III F 54 -> 44, StuH 42 37 -> 36, 234/1 490 -> 250, 250/7 63 -> 42,
+  250/10 101 -> 216, 251/10 161 -> 168 [W], 251/17 510 -> 600, Sd.Kfz. 8 flak 41 -> 40, Sd.Kfz. 7/2 1008 -> 300,
+  Flakpanzer I 350 / 410 -> 320, Pz 756(r) 93 -> 80, Pz 38(t) Aufkl. 485 -> 330, Grille 19 -> 15, AS42 47/32
+  41 -> 70 [E], M15/42 contraereo 1720 -> 640 [W]. fiataa35 and 3ro kept.
+
 ## Light mortar prices: knee mortar and British 2 inch by formula (2026-12-05, not run)
 
 Owner 2026-12-05: "no the knee mortar is light_mortar medium. as is the british 2 in if it has he. The Germand and

@@ -132,14 +132,15 @@
 ("seat_human" place(seat4) bone(seat04) door(emit4)  animation(armor1))
 
 ; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles." (vehloads header): on board 57 (box + loaded in the weapons); [H] Jagdpanther: 57 rounds, MG 600 (Wikipedia)
+; 2026-12-05 vehloads2, owner: "For weapon loads adjust german mg ammo, fix the defects. Look at GoH and mace for the other ammo loads you did not find a source on. Otherwise make an educated guess." (vehloads2 header): MG on board 600 (box + loaded in the weapons; MG AP belt 40 %); [H] Jagdpanther: 600 rounds of 7.92 mm (Wikipedia)
 {extender "inventory"
 	{box
 		{item "bullet88 gerl apcbc" 24}	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles.": was 29
 		{item "bullet88 gerl fg" 23}	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles.": was 27
 		{item "bullet88 gerl apcr" 4}
 		{item "bullet88 gerl heat" 5}
-		{item "ammo mg_mauser belt" 400}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D5 9. Pz.Div. 1941-42, 40 %: 200 AP below, was 600
-		{item "ammo mg_mauser belt ap" 200}
+		{item "ammo mg_mauser belt" 200}	; 2026-12-05 vehloads2: was 400; earlier: 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D5 9. Pz.Div. 1941-42, 40 %: 200 AP below, was 600
+		{item "ammo mg_mauser belt ap" 250}	; 2026-12-05 vehloads2: was 200
 	}
 }
 {Weaponry

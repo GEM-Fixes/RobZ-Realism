@@ -134,14 +134,15 @@
 
 
 	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles." (vehloads header): on board 38 (box + loaded in the weapons); [H] Marder III Ausf. H: 38 rounds (Jentz and Doyle 2005 via Wikipedia)
+	; 2026-12-05 vehloads2, owner: "For weapon loads adjust german mg ammo, fix the defects. Look at GoH and mace for the other ammo loads you did not find a source on. Otherwise make an educated guess." (vehloads2 header): MG on board 600 (box + loaded in the weapons; MG AP belt 40 %); [H] Marder III H: 600 rounds of 7.92 mm (Wikipedia)
 	{extender "inventory"
 		{box
 			{item "ammo bullet75 gerp apcbc" 19}	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles.": was 20
 			{item "ammo bullet75 gerp fg" 10}
 			{item "ammo bullet75 gerp apcr" 4}
 			{item "ammo bullet75 gerp heatb" 4}
-			{item "ammo mg_mauser belt" 400}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D5 9. Pz.Div. 1941-42, 40 %: 200 AP below, was 600
-			{item "ammo mg_mauser belt ap" 200}
+			{item "ammo mg_mauser belt" 250}	; 2026-12-05 vehloads2: was 400; earlier: 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D5 9. Pz.Div. 1941-42, 40 %: 200 AP below, was 600
+			{item "ammo mg_mauser belt ap" 250}	; 2026-12-05 vehloads2: was 200
 		}
 	}
 	{Weaponry

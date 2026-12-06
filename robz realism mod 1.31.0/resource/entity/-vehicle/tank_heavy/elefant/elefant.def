@@ -153,14 +153,15 @@
 		}
 	}
 
+	; 2026-12-05 vehloads2, owner: "For weapon loads adjust german mg ammo, fix the defects. Look at GoH and mace for the other ammo loads you did not find a source on. Otherwise make an educated guess." (vehloads2 header): MG on board 1200 (box + loaded in the weapons; MG AP belt 40 %); [H] Elefant with the hull MG: 1200 rounds of 7.92 mm (Quartermaster Section)
 	{extender "inventory"
 		{box
 			{item "ammo bullet88 gerl apcbc" 29}
 			{item "ammo bullet88 gerl fg" 20}
 			;{item "ammo bullet88 gerl apcr" 4}
 			{item "ammo bullet88 gerl heat" 5}
-			{item "ammo mg_mauser belt" 1500}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D5 9. Pz.Div. 1941-42, 40 %: 1000 AP below, was 2500
-			{item "ammo mg_mauser belt ap" 1000}
+			{item "ammo mg_mauser belt" 550}	; 2026-12-05 vehloads2: was 1500; earlier: 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D5 9. Pz.Div. 1941-42, 40 %: 1000 AP below, was 2500
+			{item "ammo mg_mauser belt ap" 500}	; 2026-12-05 vehloads2: was 1000
 		}
 	}
 	{Weaponry

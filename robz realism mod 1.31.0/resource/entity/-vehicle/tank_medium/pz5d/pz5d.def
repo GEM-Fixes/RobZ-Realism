@@ -120,13 +120,14 @@
 
 
 	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles." (vehloads header): on board 79 (box + loaded in the weapons); as pz5a
+	; 2026-12-05 vehloads2, owner: "For weapon loads adjust german mg ammo, fix the defects. Look at GoH and mace for the other ammo loads you did not find a source on. Otherwise make an educated guess." (vehloads2 header): MG on board 5100 (box + loaded in the weapons; MG AP belt 40 %); [H] Panther D and A: 5100 rounds of 7.92 mm (panther1944.de, Quartermaster Section) [G] GoH A 5100
 	{extender "inventory"
 		{box
 			{item "ammo bullet75 gerl apcbc" 34}	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles.": was 35
 			{item "ammo bullet75 gerl fg" 40}
 			{item "ammo bullet75 gerl apcr" 4}
-			{item "ammo mg_mauser belt" 850}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D5 9. Pz.Div. 1941-42, 40 %: 500 AP below, was 1350
-			{item "ammo mg_mauser belt ap" 500}
+			{item "ammo mg_mauser belt" 2750}	; 2026-12-05 vehloads2: was 850; earlier: 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D5 9. Pz.Div. 1941-42, 40 %: 500 AP below, was 1350
+			{item "ammo mg_mauser belt ap" 2050}	; 2026-12-05 vehloads2: was 500
 		}
 	}
 

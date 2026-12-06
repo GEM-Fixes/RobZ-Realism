@@ -95,6 +95,7 @@
 			{bone "visor4"}
 		}
 	}
+	; 2026-12-05 vehloads2, owner: "For weapon loads adjust german mg ammo, fix the defects. Look at GoH and mace for the other ammo loads you did not find a source on. Otherwise make an educated guess." (vehloads2 header): main gun on board 70 (box + loaded in the weapons); [E] nearest relative Semovente L40 da 47/32, 70 rounds (Wikipedia); no [H], [G] or [M] figure for the AS42 with 47/32
 	{extender "inventory"
 		{box
 			{item "repair_kit"}
@@ -110,9 +111,9 @@
 			{item "can" filled}
 			{item "ammo bredam38_belt" 1052}	; 2026-12-04 owner: "use actual sources for where AP was given out" [E] estimate, 5 %: 48 AP below, was 1100
 			{item "ammo bredam38_belt ap" 48}
-			{item "bullet47_ita ap" 18}	; 2026-11-29 (rounds-axis N7): 20 -> 18 + EP 2 (GoH pak36_late HEAT share 5 %), total kept
+			{item "bullet47_ita ap" 32}	; 2026-12-05 vehloads2: was 18; earlier: 2026-11-29 (rounds-axis N7): 20 -> 18 + EP 2 (GoH pak36_late HEAT share 5 %), total kept
 			{item "bullet47_ita cu" 2}
-			{item "bullet47_ita fg" 20}
+			{item "bullet47_ita fg" 35}	; 2026-12-05 vehloads2: was 20
 		}
 	}
 	{Weaponry
@@ -169,5 +170,5 @@
 	; earlier: 2026-12-03 (owner 108.1: "108.1 estimate"): 47/32 barrel 20 [E] = the like 47 mm barrel in this mod, cannon/pak47/pak47.def gun 20 [M] 47mm_type1_at.def:15; was 0 (no line)
 	{volume "gun" {thickness 24}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun 24 = 47mm_m47_40 mean wall 34.7 (small scale, measured) x 0.7 [E], was 20/20/20/20/20/20
 	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: shells 47 mm)
-	{tag "robz_nxt_33 robz_nxr_18 robz_ckv robz_pm_as423 robz_prk_22 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet47_ita_fg"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 4.86 kg (count 85.6, other 0), explodes over 2 kg = count 35.2 (bucket 33), 17.6 counts per kg (bucket 18); was the gate robz_he_load over 37.5; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 23.2 kg, events s8 + small arms, box 0 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	{tag "robz_nxt_33 robz_nxr_18 robz_ckv robz_pm_as423 robz_prk_39 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet47_ita_fg"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 8.31 kg (count 145.3, other 0), explodes over 2 kg = count 34.95 (bucket 33), 17.48 counts per kg (bucket 18); was the gate robz_he_load over 37.5; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 40.02 kg, events s8 + small arms, box 0 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
 }

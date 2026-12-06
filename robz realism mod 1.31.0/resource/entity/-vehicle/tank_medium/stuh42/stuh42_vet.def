@@ -216,13 +216,14 @@
 	}
 
 
+	; 2026-12-05 vehloads2, owner: "For weapon loads adjust german mg ammo, fix the defects. Look at GoH and mace for the other ammo loads you did not find a source on. Otherwise make an educated guess." (vehloads2 header): main gun on board 36 (box + loaded in the weapons); as stuh42
 	{extender "inventory"
 		{weapon "mgun"
 			{mask "weapon mgun"}
 		}
 		{box
 			{item "bullet105 ger apc" 12}
-			{item "bullet105 ger fg" 14}
+			{item "bullet105 ger fg" 13}	; 2026-12-05 vehloads2: was 14
 			{item "bullet105 ger heat" 6}
 			{item "bullet105 ger sm" 4}
 			{item "mg42" filled {user "mgun"}}
@@ -286,5 +287,5 @@
 		{speed 0.0012}
 	}
 	{tag "sgf_80 sgr_50"}	; SAFETYGEN: hidden wear pool rungs, front 80 mm, rear 50 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
-	{tag "robz_nxt_68 robz_nxr_10 robz_ckv robz_pm_stuh42_vet robz_prk_220 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet105_ger_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 34.36 kg (count 321.62, other 21), explodes over 5.15 kg = count 69.24 (bucket 68), 9.36 counts per kg (bucket 10); was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 233.28 kg, events s8 d1 + small arms, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	{tag "robz_nxt_68 robz_nxr_10 robz_ckv robz_pm_stuh42_vet robz_prk_220 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet105_ger_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 32.98 kg (count 306.13, other 21), explodes over 4.95 kg = count 66.92 (bucket 68), 9.28 counts per kg (bucket 10); was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 226.8 kg, events s8 d1 + small arms, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
 }

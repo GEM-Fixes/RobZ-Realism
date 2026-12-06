@@ -109,6 +109,7 @@
 	("seat_human" place(seat4) bone(seat04) door(emit6)  animation(armor1))
 
 	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles." (vehloads header): on board 38 (box + loaded in the weapons); as brummbar
+	; 2026-12-05 vehloads2, owner: "For weapon loads adjust german mg ammo, fix the defects. Look at GoH and mace for the other ammo loads you did not find a source on. Otherwise make an educated guess." (vehloads2 header): main gun on board 38 (box + loaded in the weapons); as brummbar
 	{extender "inventory"
 		{box
 			{item "ammo bullet150 gers fg" 27}	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles.": was 23
@@ -121,7 +122,7 @@
 		("restore_ik_time")
 		{place "gun"
 			{RestoreIKAfterAim}
-			{weapon "150mm_Stuh43" filling "ammo bullet150 ger fg" 1}
+			{weapon "150mm_Stuh43" filling "ammo bullet150 gers fg" 1}	; 2026-12-05 vehloads2: gun loaded the box round, was "ammo bullet150 ger fg"
 			("abm_direct_how")
 		}
 	}

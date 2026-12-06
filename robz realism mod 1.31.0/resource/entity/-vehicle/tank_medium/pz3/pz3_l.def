@@ -116,13 +116,14 @@
 	("seat_human" place(seat4) bone(seat04) door(emit6)  animation(armor1))
 
 	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles." (vehloads header): on board 84 (box + loaded in the weapons); as pz3
+	; 2026-12-05 vehloads2, owner: "For weapon loads adjust german mg ammo, fix the defects. Look at GoH and mace for the other ammo loads you did not find a source on. Otherwise make an educated guess." (vehloads2 header): MG on board 3750 (box + loaded in the weapons; MG AP belt 40 %); [H] Pz III F to M: 3750 rounds of 7.92 mm (de.wikipedia table) [G] GoH 3750; QMS gives L 4950 and J 2700
 	{extender "inventory"
 		{box
 			{item "ammo bullet50 gerl apc" 39}	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles.": was 43
 			{item "ammo bullet50 gerl fg" 40}	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles.": was 44
 			{item "ammo bullet50 gerl apcr" 4}
-			{item "ammo mg_mauser belt" 1350}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D5 9. Pz.Div. 1941-42, 40 %: 900 AP below, was 2250
-			{item "ammo mg_mauser belt ap" 900}
+			{item "ammo mg_mauser belt" 1950}	; 2026-12-05 vehloads2: was 1350; earlier: 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D5 9. Pz.Div. 1941-42, 40 %: 900 AP below, was 2250
+			{item "ammo mg_mauser belt ap" 1500}	; 2026-12-05 vehloads2: was 900
 		}
 	}
 	{Weaponry

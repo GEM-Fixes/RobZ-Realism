@@ -191,6 +191,7 @@
 
 
 	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles." (vehloads header): on board 92 (box + loaded in the weapons); [H] Tiger E: 92 rounds (as the German pz6e: box 91 + 1 in the gun); special rounds kept
+	; 2026-12-05 vehloads2, owner: "For weapon loads adjust german mg ammo, fix the defects. Look at GoH and mace for the other ammo loads you did not find a source on. Otherwise make an educated guess." (vehloads2 header): MG on board 4800 (box + loaded in the weapons; MG AP belt 40 %); [H] Tiger E: 4800 rounds of 7.92 mm (Jentz and Doyle 2000 via Wikipedia; Quartermaster Section) [G] GoH 4800
 	{extender "inventory"
 		{box
 			{item "bullet88 ger apcbc" 46}	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles.": was 50
@@ -198,8 +199,8 @@
 			{item "bullet88 ger apcr" 10}
 			{item "bullet88 ger heat" 10}
 			{item "mg42" filled {user "mgun"}}
-			{item  "ammo mg_mauser belt" 1750}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D5 9. Pz.Div. 1941-42, 40 %: 1200 AP below, was 2950
-			{item  "ammo mg_mauser belt ap" 1200}
+			{item  "ammo mg_mauser belt" 2600}	; 2026-12-05 vehloads2: was 1750; earlier: 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D5 9. Pz.Div. 1941-42, 40 %: 1200 AP below, was 2950
+			{item  "ammo mg_mauser belt ap" 1900}	; 2026-12-05 vehloads2: was 1200
 		}
 	}
 

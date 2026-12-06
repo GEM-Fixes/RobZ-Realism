@@ -47,6 +47,7 @@
 			{reverse 	{end	"emit_tank_2_hold"}}
 		}
 	}
+	; 2026-12-05 vehloads2, owner: "For weapon loads adjust german mg ammo, fix the defects. Look at GoH and mace for the other ammo loads you did not find a source on. Otherwise make an educated guess." (vehloads2 header): MG on board 600 (box + loaded in the weapons; MG AP belt 40 %); [E] sIG 33 B on the StuG III chassis: 600 as the StuG III
 	{extender "inventory"
 		{weapon "mgun"
 			{mask "weapon mgun"}
@@ -55,8 +56,8 @@
 			{item "bullet150 gers fg" 20}
 			{item "bullet150 gers sm" 4}
 			{item "bullet150 gers heat" 6}
-			{item  "ammo mg_mauser belt" 400}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D5 9. Pz.Div. 1941-42, 40 %: 200 AP below, was 600
-			{item  "ammo mg_mauser belt ap" 200}
+			{item  "ammo mg_mauser belt" 200}	; 2026-12-05 vehloads2: was 400; earlier: 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D5 9. Pz.Div. 1941-42, 40 %: 200 AP below, was 600
+			{item  "ammo mg_mauser belt ap" 250}	; 2026-12-05 vehloads2: was 200
 		}
 	}
 	{Weaponry

@@ -104,11 +104,12 @@
 	("seat_human" place(seat3) bone(seat03) door(emit5)  animation(armor2))
 	("seat_human" place(seat4) bone(seat04) door(emit6)  animation(armor1))
 
+	; 2026-12-05 vehloads2, owner: "For weapon loads adjust german mg ammo, fix the defects. Look at GoH and mace for the other ammo loads you did not find a source on. Otherwise make an educated guess." (vehloads2 header): main gun on board 44 (box + loaded in the weapons); as stug3f
 	{extender "inventory"
 		{box
 
-			{item "ammo bullet75 ger apcbc" 24}
-			{item "ammo bullet75 ger fg" 22}
+			{item "ammo bullet75 ger apcbc" 19}	; 2026-12-05 vehloads2: was 24
+			{item "ammo bullet75 ger fg" 17}	; 2026-12-05 vehloads2: was 22
 			{item "ammo bullet75 ger apcr" 2}
 			{item "ammo bullet75 ger heatb" 5}
 		}
@@ -157,6 +158,6 @@
 		{speed 0.002}
 	}
 	{tag "sgf_30 sgr_30"}	; SAFETYGEN: hidden wear pool rungs, front 30 mm, rear 30 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
-	{tag "robz_nxt_47 robz_nxr_10 robz_ckv robz_pm_stug3f_8 robz_prk_120 robz_cktail robz_cks_8 robz_cki_s_bullet75_ger_apcbc robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 18.52 kg (count 187.54, other 21), explodes over 2.78 kg = count 49.13 (bucket 47), 10.13 counts per kg (bucket 10); was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 125.08 kg, events s8 d1, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	{tag "robz_nxt_47 robz_nxr_10 robz_ckv robz_pm_stug3f_8 robz_prk_100 robz_cktail robz_cks_8 robz_cki_s_bullet75_ger_apcbc robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 15.34 kg (count 154.94, other 21), explodes over 2.3 kg = count 44.24 (bucket 47), 10.1 counts per kg (bucket 10); was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 101.48 kg, events s8 d1, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
 }
 

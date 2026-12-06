@@ -91,13 +91,14 @@
 	("armor_mantlet" t(30))
 
 	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles." (vehloads header): on board 180 (box + loaded in the weapons); [H] Pz II with the 2 cm KwK 30: 180 rounds (Wikipedia Panzer II; Jentz); was 380 + 10 in the gun
+	; 2026-12-05 vehloads2, owner: "For weapon loads adjust german mg ammo, fix the defects. Look at GoH and mace for the other ammo loads you did not find a source on. Otherwise make an educated guess." (vehloads2 header): MG on board 2550 (box + loaded in the weapons; MG AP belt 40 %); [H] Pz II F: 2550 rounds of 7.92 mm (de.wikipedia; Quartermaster Section 2700)
 	{extender "inventory"
 		{box
 			{item "ammo bullet20 ger zenite ap" 50}	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles.": was 160
 			{item "ammo bullet20 ger zenite apcr" 60}
 			{item "ammo bullet20 ger zenite fg" 60}	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles.": was 160
-			{item "ammo mg_mauser belt" 1380}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D5 9. Pz.Div. 1941-42, 40 %: 900 AP below, was 2280
-			{item "ammo mg_mauser belt ap" 900}
+			{item "ammo mg_mauser belt" 1400}	; 2026-12-05 vehloads2: was 1380; earlier: 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D5 9. Pz.Div. 1941-42, 40 %: 900 AP below, was 2280
+			{item "ammo mg_mauser belt ap" 1000}	; 2026-12-05 vehloads2: was 900
 		}
 	}
 	{Weaponry

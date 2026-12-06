@@ -134,10 +134,11 @@
 		}
 	}
 
+	; 2026-12-05 vehloads2, owner: "For weapon loads adjust german mg ammo, fix the defects. Look at GoH and mace for the other ammo loads you did not find a source on. Otherwise make an educated guess." (vehloads2 header): MG on board 1525 (box + loaded in the weapons; MG AP belt 40 %); [H] Pz I B: 61 magazines of 25 = 1525 rounds of 7.92 mm (de.wikipedia; QMS 2250)
 	{extender "inventory"
 		{box
-			{item "ammo mg_mauser belt" 1200}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D5 9. Pz.Div. 1941-42, 40 %: 800 AP below, was 2000
-			{item "ammo mg_mauser belt ap" 800}
+			{item "ammo mg_mauser belt" 775}	; 2026-12-05 vehloads2: was 1200; earlier: 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D5 9. Pz.Div. 1941-42, 40 %: 800 AP below, was 2000
+			{item "ammo mg_mauser belt ap" 600}	; 2026-12-05 vehloads2: was 800
 		}
 	}
 	{Weaponry

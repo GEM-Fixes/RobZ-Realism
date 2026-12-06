@@ -114,14 +114,15 @@
 	("seat_human" place(seat3) bone(seat03) door(emit5)  animation(armor))
 	("seat_human" place(seat4) bone(seat04) door(emit6)  animation(armor1))
 	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles." (vehloads header): on board 80 (box + loaded in the weapons); [H] Tiger II early (Porsche) turret: 80 rounds (Jentz and Doyle 1993 via Wikipedia); model pz6bp
+	; 2026-12-05 vehloads2, owner: "For weapon loads adjust german mg ammo, fix the defects. Look at GoH and mace for the other ammo loads you did not find a source on. Otherwise make an educated guess." (vehloads2 header): MG on board 5850 (box + loaded in the weapons; MG AP belt 40 %); [H] Tiger II: 5850 rounds of 7.92 mm (Jentz and Doyle 1997 via Wikipedia; Quartermaster Section); GoH 4800
 	{extender "inventory"
 		{box
 			{item "ammo bullet88 gerl apcbc" 38}	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles.": was 37
 			{item "ammo bullet88 gerl fg" 36}	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles.": was 35
 			{item "ammo bullet88 gerl heat" 5}
 			{item "mg42" filled {user "mgun"}}
-			{item "ammo mg_mauser belt" 3550}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D5 9. Pz.Div. 1941-42, 40 %: 2300 AP below, was 5850
-			{item "ammo mg_mauser belt ap" 2300}
+			{item "ammo mg_mauser belt" 3200}	; 2026-12-05 vehloads2: was 3550; earlier: 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D5 9. Pz.Div. 1941-42, 40 %: 2300 AP below, was 5850
+			{item "ammo mg_mauser belt ap" 2350}	; 2026-12-05 vehloads2: was 2300
 		}
 	}
 	{Weaponry

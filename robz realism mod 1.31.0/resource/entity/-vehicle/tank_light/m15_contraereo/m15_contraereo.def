@@ -94,10 +94,11 @@
 		{place "charger" {visor "main"}}
 	}
 
+	; 2026-12-05 vehloads2, owner: "For weapon loads adjust german mg ammo, fix the defects. Look at GoH and mace for the other ammo loads you did not find a source on. Otherwise make an educated guess." (vehloads2 header): main gun on board 640 (box + loaded in the weapons); [W] War Thunder M15/42 contraereo 640 rounds of 20 mm (no [H], [G] or [M] figure found)
 	{extender "inventory"
 		{box
-			{item "bullet20_ita zenite" 800}	; 2026-11-29 (rounds-axis N6): HE added, AP 1600 -> 800 + HE 800 (GoH Breda units about 1:1), total kept
-			{item "bullet20_ita zenite fg" 800}
+			{item "bullet20_ita zenite" 200}	; 2026-12-05 vehloads2: was 800; earlier: 2026-11-29 (rounds-axis N6): HE added, AP 1600 -> 800 + HE 800 (GoH Breda units about 1:1), total kept
+			{item "bullet20_ita zenite fg" 320}	; 2026-12-05 vehloads2: was 800
 		}
 	}
 	{Weaponry
@@ -176,5 +177,5 @@
 		{link "emit1" "commander" {anm "commander_open"} {forward putoff} {reverse puton}}
 	}
 	{tag "sgf_30 sgr_25"}	; SAFETYGEN: hidden wear pool rungs, front 30 mm, rear 25 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
-	{tag "robz_nxt_never robz_ckv robz_pm_m15_contraereo robz_prk_68 robz_ckc_4 robz_cki_c_bullet20_ita_zenite_ap robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 0 kg, not over the 2 kg floor: never explodes; was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 64 kg, events c4 d1, box 2 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	{tag "robz_nxt_never robz_ckv robz_pm_m15_contraereo robz_prk_22 robz_ckc_4 robz_cki_c_bullet20_ita_zenite_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 0 kg, not over the 2 kg floor: never explodes; was the gate medium_tank over 45; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 20.8 kg, events c4 d1, box 2 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
 }

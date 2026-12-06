@@ -153,6 +153,7 @@
 	{extender "enumerator"
 		{digit_folder "ger"}
 	}
+	; 2026-12-05 vehloads2, owner: "For weapon loads adjust german mg ammo, fix the defects. Look at GoH and mace for the other ammo loads you did not find a source on. Otherwise make an educated guess." (vehloads2 header): MG on board 2100 (box + loaded in the weapons; MG AP belt 40 %); [H] Sd.Kfz. 250/1: 2100 rounds of 7.92 mm (Quartermaster Section)
 	{extender "inventory"
 		{weapon "mgun"
 			{mask "weapon mgun"}
@@ -161,7 +162,7 @@
 		{box
 			{item "mg34" filled {user "mgun"}}
 			{item "mp40" 1}
-			{item "ammo mg_mauser drum" 2300}
+			{item "ammo mg_mauser drum" 2050}	; 2026-12-05 vehloads2: was 2300
 		}
 	}
 	{Weaponry

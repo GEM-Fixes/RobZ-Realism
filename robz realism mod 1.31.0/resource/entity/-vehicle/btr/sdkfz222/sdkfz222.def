@@ -83,10 +83,11 @@
 	("armor_medium" args 1.2)
 
 	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles." (vehloads header): on board 180 (box + loaded in the weapons); [H] Sd.Kfz. 222: 18 ten-round magazines = 180 (historyofwar.org; War Thunder 180 [W])
+	; 2026-12-05 vehloads2, owner: "For weapon loads adjust german mg ammo, fix the defects. Look at GoH and mace for the other ammo loads you did not find a source on. Otherwise make an educated guess." (vehloads2 header): MG on board 1050 (box + loaded in the weapons; MG AP belt 40 %); [H] Sd.Kfz. 222 and 223: 1050 rounds of 7.92 mm (Quartermaster Section)
 	{extender "inventory"
 		{box
-			{item "ammo mg_mauser belt" 400}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D5 9. Pz.Div. 1941-42, 40 %: 300 AP below, was 700
-			{item "ammo mg_mauser belt ap" 300}
+			{item "ammo mg_mauser belt" 500}	; 2026-12-05 vehloads2: was 400; earlier: 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D5 9. Pz.Div. 1941-42, 40 %: 300 AP below, was 700
+			{item "ammo mg_mauser belt ap" 400}	; 2026-12-05 vehloads2: was 300
 			{item "ammo bullet20 ger zenite ap" 60}	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles.": was 80
 			{item "ammo bullet20 ger zenite apcr" 40}
 			{item "ammo bullet20 ger zenite fg" 70}	; 2026-12-05 vehloads, owner: "Use historical loads for the vehicles.": was 80

@@ -86,13 +86,14 @@
 	("crew_4_human_extended")
 	("seat_4_human")
 
+	; 2026-12-05 vehloads2, owner: "For weapon loads adjust german mg ammo, fix the defects. Look at GoH and mace for the other ammo loads you did not find a source on. Otherwise make an educated guess." (vehloads2 header): main gun on board 330 (box + loaded in the weapons); [E] as the Luchs, the same 2 cm KwK 38 recce tank: 330 rounds (no [H], [G] or [M] figure found)
 	{extender "inventory"
 		{box
 			{item "ammo mg_mauser belt" 400}	; 2026-12-04 owner: "use actual sources for where AP was given out" [H2] D5 9. Pz.Div. 1941-42, 40 %: 300 AP below, was 700
 			{item "ammo mg_mauser belt ap" 300}
-			{item "ammo bullet20 ger zenite ap" 200}
+			{item "ammo bullet20 ger zenite ap" 122}	; 2026-12-05 vehloads2: was 200
 			{item "ammo bullet20 ger zenite apcr" 80}
-			{item "ammo bullet20 ger zenite fg" 200}
+			{item "ammo bullet20 ger zenite fg" 123}	; 2026-12-05 vehloads2: was 200
 			{item "ammo mortar_flaer" 10}
 			{item "grenade m39" 3}
 		}
@@ -178,5 +179,5 @@
 	{Volume "turret"
 	}
 	{tag "sgf_30 sgr_8"}	; SAFETYGEN: hidden wear pool rungs, front 30 mm, rear 8 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
-	{tag "robz_nxt_never robz_ckv robz_pm_pzkpfw38t_aufk robz_prk_18 robz_cksa robz_ckc_4 robz_cki_c_bullet20_ger_zenite_fg robz_ckg_3 robz_cki_g_m39 robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 0 kg, not over the 2 kg floor: never explodes; was the gate light_tank over 37.5; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 19.2 kg, events c4 g3 d1 + small arms, box 2.34 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
+	{tag "robz_nxt_never robz_ckv robz_pm_pzkpfw38t_aufk robz_prk_12 robz_cksa robz_ckc_4 robz_cki_c_bullet20_ger_zenite_fg robz_ckg_3 robz_cki_g_m39 robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 0 kg, not over the 2 kg floor: never explodes; was the gate light_tank over 37.5; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 13 kg, events c4 g3 d1 + small arms, box 2.34 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
 }

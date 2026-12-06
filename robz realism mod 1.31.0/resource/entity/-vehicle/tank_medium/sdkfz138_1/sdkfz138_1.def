@@ -143,11 +143,12 @@
 	{volume "gun_breech" {thickness 25}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): gun_breech kept at 25/25/25/25/25/25 (reading unchanged)
 	("armor_engine"  t(15 15 15 15))
 
+	; 2026-12-05 vehloads2, owner: "For weapon loads adjust german mg ammo, fix the defects. Look at GoH and mace for the other ammo loads you did not find a source on. Otherwise make an educated guess." (vehloads2 header): main gun on board 15 (box + loaded in the weapons); as grille
 	{extender "inventory"
 		{box
-			{item "bullet150 gers fg" 6}	; 2026-11-29 (rounds-axis N11): 9 -> 6 + I Gr 39 Hl/A 3 (sig33b HEAT share 20 % of 18), total kept
+			{item "bullet150 gers fg" 4}	; 2026-12-05 vehloads2: was 6; earlier: 2026-11-29 (rounds-axis N11): 9 -> 6 + I Gr 39 Hl/A 3 (sig33b HEAT share 20 % of 18), total kept
 			{item "bullet150 gers heat" 3}
-			{item "bullet150 gers sm" 6}
+			{item "bullet150 gers sm" 4}	; 2026-12-05 vehloads2: was 6
 		}
 	}
 	{Weaponry
@@ -222,5 +223,5 @@
 		}
 	)
 	{tag "sgf_10 sgr_10"}	; SAFETYGEN: hidden wear pool rungs, front 10 mm, rear 10 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
-	{tag "robz_nxt_47 robz_nxr_4 robz_ckv robz_pm_sdkfz138_1 robz_prk_270 robz_cktail robz_cks_8 robz_cki_s_bullet150_gers_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 55.68 kg (count 196.8, other 21), explodes over 8.35 kg = count 50.52 (bucket 47), 3.53 counts per kg (bucket 4); was the gate light_tank over 37.5; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 283.5 kg, events s8 d1, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
+	{tag "robz_nxt_47 robz_nxr_4 robz_ckv robz_pm_sdkfz138_1 robz_prk_220 robz_cktail robz_cks_6 robz_cki_s_bullet150_gers_fg robz_ckd_1"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 39.12 kg (count 150.4, other 21), explodes over 5.87 kg = count 43.56 (bucket 47), 3.84 counts per kg (bucket 4); was the gate light_tank over 37.5; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 207.9 kg, events s6 d1, box 2 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
 }
