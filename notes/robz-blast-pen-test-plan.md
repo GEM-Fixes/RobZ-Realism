@@ -685,3 +685,19 @@ What changed against the plan above, after the pilot and two smoke runs of the t
   STATUS and SCRIPT lines are written; rzt_shot pictures show the interface from the target's side.
 - Not proven [T]: no round has yet been fired by rzt_fire (first try: wrong volume name; second: aim
   timeout at 15 m); the rzt_shot crash in the screen encoder (engine job fixing); no effect case graded yet.
+
+## 9. State after round 3 (2026-12-06)
+
+- Batch 1 graded on test exe rev 9d: run3c PASS 17, FAIL 1, OBSERVE 3; run3d PASS 9, FAIL 1, OBSERVE 3; run3f
+  PASS 8, FAIL 0, OBSERVE 1. Per effect table, pictures and open items: notes/robz-blast-pen-test-results.md.
+- The one FAIL left is mod data: S33 alert robz_mantlet_gun_turret_tag. The def blocks {tags "-turret
+  mantlet_gun"} are one string, and the engine drops a "-" word inside one string (eTags.cpp:77-128), so 169
+  mantlet volumes keep the turret tag. Fix proposed, not applied (E:\arsenal-tmp\wave23\r3notes.records.md).
+- Test faults fixed in round 3: camera hold for readable popups, picture on the E32 script line, ammo LoadNow,
+  rzt_bail / rzt_part, handler name match, 15 deg aim margin, 8 men per S17 ring, E24 / E25 set-ups, Pak 40
+  APCBC for E01, 25 s E28 window, E32-003 target with launchers (pbround3.records.md).
+- E29 and E30 DROPPED (owner 2026-12-06: "Bleeding works it can be dropped").
+- Still open: E32-003 random bail, E25-001, E21-002 (after the launcher change), S13-001 grader, popups over
+  4 per shot, E22 robz_gw_ko, batches 2-4 (open items N-520 to N-528).
+- The 2026-12-06 script changes (launcher cook-off by pierce, player auto smoke off, no tank hop, light tank
+  duplicate row off) are not in the game copy tested; their cases are listed in the results, section 7.

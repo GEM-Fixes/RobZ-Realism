@@ -9278,6 +9278,37 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   a big HE or a 150 mm burst beside it and with an ammo explosion (fire): no hop, at most a small
                   sideways rock; turret and torn parts still fly. An HE burst under the belly: lift small [I].
                   Armoured car and car kills unchanged. game.log: no new errors from tank.inc.
+            N-520 TEST 11:01 2026-12-06 r3notes (S33, mod data; fix proposed, not applied): alert
+                  robz_mantlet_gun_turret_tag on pz6bh mantlet hits (run3c b1_01 game.log:1576). The def blocks
+                  {tags "-turret mantlet_gun"} are one string; the engine reads one string into a new set first
+                  (eTags.cpp:77-128), so the "-turret" word removes nothing and the volume keeps the turret tag of
+                  macro armor_mantlet (tank_unarmed.ext:552): runtime tags mantlet|turret|mantlet_gun [V hitreport
+                  LIST]. A mantlet pierce then runs the turret branch (tank.inc:1601 before :1622): turret damage
+                  count, "Penetration", turret explosive / destroy / break and ammo fire rolls. 169 mantlet volumes
+                  in 169 vehicle defs (251 one-string blocks in 245 files, three forms). Fix: separate strings
+                  {tags "-turret" "mantlet_gun"} by a byte-safe script (E:/arsenal-tmp/wave23/r3notes.records.md).
+                  Same engine rule: ju-52.def:53 and ju-52_single.def:53 {tags "-body"} remove nothing either.
+            N-521 TEST 11:01 2026-12-06 r3notes: E32-003 (MUST auto smoke) can be cancelled by a random crew
+                  bail when the 50 mm APC pierces the Pz IV G hull front (run3e). Pick: grade VOID when crew_out
+                  comes before the launch (tools/pbtest).
+            N-522 TEST 11:01 2026-12-06 r3notes: E25-001 OBSERVE, 0 "Fire bottle broke inside the fighting
+                  compartment" in 10 landed throws (run3b); the bottle {on contact} may break on the rim. Needs a
+                  synthetic bottle burst inside or a mod-side check.
+            N-523 TEST 11:01 2026-12-06 r3notes: E21-002 OBSERVE until the launcher change (N-512, N-513) is in
+                  the game copy; then a MUST cook-off: rifle ball on the rails of a loaded BM-13.
+            N-524 TEST 11:01 2026-12-06 r3notes: S13-001 VOID (run2, run3): the binomial grader counts `RZT shot`
+                  marks that runner cases do not write. Grader fix in tools/pbtest.
+            N-525 TEST 11:01 2026-12-06 r3notes: a shot with more than about 4 popups loses the oldest before the
+                  picture ("70% Degraded From Total Damage", "Crew injured"). Mod popup lifetime not changed; the
+                  log is the record. Owner call if popups should stay longer.
+            N-526 TEST 11:01 2026-12-06 r3notes: E22 keeps the MUST-NOT handler robz_gw_ko (outside batch 1):
+                  check it is not a roll called on every burst before batch 2.
+            N-527 TEST 11:01 2026-12-06 r3notes: batches 2-4 not run; the full plan has 28 source failures
+                  (S30/S31: no mg42 / dshk shooter unit, no fuel volume on sdkfz251_1).
+            N-528 TEST 11:01 2026-12-06 r3notes: the 2026-12-06 script changes need their own cases after the
+                  deploy (not in the round 3 game copy): launcher cook-off by pierce (N-514), player auto smoke off
+                  (N-516), no tank hop (N-518), light tank duplicate row off (N-514). List with must / must-not:
+                  notes/robz-blast-pen-test-results.md section 7.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on
