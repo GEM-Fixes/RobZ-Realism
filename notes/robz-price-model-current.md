@@ -236,6 +236,14 @@ Owner, 2026-12-05: "Kamikazes are a special case as well and should be 18mp". Se
 kamikaze cards cost 18 (calculator said 24 for 42-43 and 12 for 44-45; before 2026-12-04 both were 50). The count
 row above (153) is the first six classes; with the 2 kamikaze cards 155 cards are hand priced. [T]
 
+Owner, 2026-12-05 (job ostengineer):
+"Add missing shovels to ostfront engineering truck, its engineering truck and mine disposal experts
+should be 150% of other factions prices", then "ostfront is ger2. Add a rule to this". Eighth class engineer_truck
+(vehicle cards: blitz3_6eng*, bedford_eng, zis5eng*, gmc_eng, isuzutx40_eng, all 250) and the rule
+{side_factor "ger2_ostfront_engineers"}: ger2 cards of the classes engineer_truck and mine_disposal cost 1.5 x the
+most common price the other sides pay in the same years. ger2 sappers 100 -> 105 (others 70), ger2 engineering truck
+250 -> 375 (others 250). Rule text: robz-price-rule.md. [T]
+
 ## 10. Worked examples
 
 ### 10.1 Squad card: ger/squads_42.set grenadiers_42

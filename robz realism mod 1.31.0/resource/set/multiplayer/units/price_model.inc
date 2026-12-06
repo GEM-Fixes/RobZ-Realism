@@ -1113,6 +1113,14 @@
 		{hand_priced "vehicle_crew" {label "vehicle crew"} {cards "^vehic_supporter"} {why "owner 2026-12-04: specialist equipment, hand priced"}}
 		{hand_priced "radioman" {label "radioman (call-in single)"} {cards "^radioman"} {why "owner 2026-12-04: specialist equipment, hand priced"}}
 		{hand_priced "kamikaze" {label "kamikaze pair"} {cards "^kamikaze$"} {why "owner 2026-12-05: special case, set at 18"}}	; 2026-12-05 hand price (owner: "Kamikazes are a special case as well and should be 18mp")
+		; 2026-12-05 job ostengineer. Owner 2026-12-05: "Add missing shovels to ostfront engineering truck, its engineering truck
+		; and mine disposal experts should be 150% of other factions prices", then "ostfront is ger2. Add a rule to this".
+		; Standing rule: Ostfront = side ger2. The ger2 engineering truck and the ger2 mine disposal experts (2-man sappers) cost
+		; 1.5 x the price the other sides pay for the same card kind in the same years (the most common one), worked out by the
+		; calculator ({side_factor}). New class engineer_truck ({vehicles 1}: vehicle cards); was: no such class, every
+		; engineering truck a plain hand priced vehicle card at 250, ger2 sappers 100.
+		{hand_priced "engineer_truck" {label "engineering truck"} {cards "^blitz3_6eng" "^bedford_eng$" "^zis5eng" "^gmc_eng$" "^isuzutx40_eng$"} {vehicles 1} {why "owner 2026-12-05: engineering trucks, hand priced vehicle cards; class named for the ger2 side factor"}}
+		{side_factor "ger2_ostfront_engineers" {sides "ger2"} {classes "engineer_truck" "mine_disposal"} {factor 1.5} {why "owner 2026-12-05: ostfront is ger2; its engineering truck and mine disposal experts should be 150% of other factions prices"}}
 		; 2026-12-05 job noanchor, owner 2026-12-05 "No drop the an hors. It all comes from the formula and a few set specialist price".
 		; The 20 {anchor} rows of job pricemodel (plan step 1, one rifle squad per army and year at its old hand price, scaling every
 		; calculator priced card of that army and year by 0.86 to 1.36) are gone: card price = formula only; the six {hand_priced}

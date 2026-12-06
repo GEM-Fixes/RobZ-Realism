@@ -11,6 +11,20 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Ostfront (ger2) engineering truck: shovels added; truck and mine disposal at 1.5 x other sides (2026-12-05, not run)
+
+Owner 2026-12-05: "Add missing shovels to ostfront engineering truck, its engineering truck and mine disposal experts
+should be 150% of other factions prices", then "ostfront is ger2. Add a rule to this".
+- blitz3_6eng_ger2.def (the ger2 engineering truck, card blitz3_6eng_ger2): {item "trench_spade" 10 {cell 2 4}} added,
+  as every other engineering truck carries (blitz3_6eng, bedford_eng, gmc_eng, zis5eng, isuzutx40_eng). That was the
+  only item missing; its two extra barbed wire kits stay. Crew (vehicle_supporter) and ost_saper kits already match.
+- Prices from a new price model rule (price_model.inc and tools/pricecalc): side_factor "ger2_ostfront_engineers" =
+  1.5 x the price the other sides pay for the same card kind in the same years; new hand priced class engineer_truck.
+  ger2 sappers (mine disposal, 2 men) cost 100 -> 105 (all seven other sides pay 70 in 1944-45); ger2 engineering
+  truck cost 250 -> 375 and kill score 250 -> 375 (every other side pays 250). CP and cooldown unchanged.
+- Standing rule: Ostfront = side ger2. pricecheck --sync / --check OK (769 cards), scorecheck --check OK.
+- Notes N-270; BALANCE 0zzzzzy; notes/robz-price-rule.md; records E:/arsenal-tmp/wave23/ostengineer.records.md.
+
 ## Check and Fix findings: eight small data fixes, Wanze launcher built (2026-12-05, not run)
 
 Owner 2026-12-05: "Apply fixes and update tools". Fixes from the verified issue review

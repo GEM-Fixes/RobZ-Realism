@@ -25,6 +25,7 @@ calculator (ARSENAL `tools/pricecalc`):
 | {hand "class"}     | hand priced specialist class of price_model.inc: the live price is the price  |
 | ({anchor "id" F})  | gone: army / year anchor factor of job pricemodel, dropped 2026-12-05 later   |
 | {crew_out ...}     | transport driver left out of the member sum (the add-on includes him)         |
+| {side_factor} ...  | side factor rule: {base} = price other sides pay, {factor} 1.5 (ger2 only)    |
 
 The whole current model, every term with its numbers and worked examples: robz-price-model-current.md
 (jobs pricemodel and noanchor, 2026-12-05). Card moves: robz-price-model-moves.md.
@@ -131,3 +132,19 @@ would do nothing. The rule, repeatable for any new card of the class:
   13 -> 16 (1942) and 14 -> 18 (1943-45), veteran M12 hero 12 -> 15.
 - Each changed card line carries `; 2026-12-05 owner: "..." - ... was cost(N) points(N)`.
 - Full card table: robz-price-model-current.md section "Self-propelled artillery x 1.25".
+
+## Ostfront = ger2: engineering truck and mine disposal at 1.5 x other sides (2026-12-05, job ostengineer)
+
+Owner, 2026-12-05: "Add missing shovels to ostfront engineering truck, its engineering truck and mine disposal experts
+should be 150% of other factions prices", then "ostfront is ger2. Add a rule to this".
+
+Standing rule: "Ostfront" (also "Ost front", "Osfront") is the side ger2. The ger2 engineering truck
+(blitz3_6eng_ger2) and the ger2 mine disposal experts (sappers, 2 men) cost 1.5 x what the other sides pay for the
+same card kind in the same years. The calculator works it out: price_model.inc
+{side_factor "ger2_ostfront_engineers" {sides "ger2"} {classes "engineer_truck" "mine_disposal"} {factor 1.5}}.
+Base = the most common live price of that class on the other sides in the card years (file name years, else the
+year tags); a hand priced class, so the base is itself a set specialist price. engineer_truck is a new hand priced
+class of vehicle cards ({vehicles 1}). The sappers comment line reads
+  ;{price {rule squad} {hand "mine_disposal"} {side_factor "ger2_ostfront_engineers"} {base 70} {factor 1.5} {cost 105}}
+The truck is a vehicle card: no comment line; its card line comment names the rule, and score = cost (BALANCE 0b).
+If another side changes its sapper or truck price, rerun the calculator and set the two ger2 cards again.

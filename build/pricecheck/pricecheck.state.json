@@ -478,8 +478,8 @@
    "live": 200
   },
   "resource/set/multiplayer/units/ger2/squads.set|sappers(ger2)": {
-   "text": ";{price {rule squad} {hand \"mine_disposal\"} {cost 100}}",
-   "live": 100
+   "text": ";{price {rule squad} {hand \"mine_disposal\"} {side_factor \"ger2_ostfront_engineers\"} {base 70} {factor 1.5} {cost 105}}",
+   "live": 105
   },
   "resource/set/multiplayer/units/ger2/squads.set|riflemans2(ger2)": {
    "text": ";{price {rule single} {members 14.23} {mult 1.15} {cost 16}}",
@@ -1842,8 +1842,8 @@
    "live": 90
   },
   "resource/set/multiplayer/units/jap/squads_42-43.set|kamikaze(jap)": {
-   "text": ";{price {rule squad} {members 24.1} {cost 24}}",
-   "live": 24
+   "text": ";{price {rule squad} {hand \"kamikaze\"} {cost 18}}",
+   "live": 18
   },
   "resource/set/multiplayer/units/jap/squads_42-43.set|at_rifles(jap)": {
    "text": ";{price {rule squad} {members 42.2} {cost 42}}",
@@ -2030,8 +2030,8 @@
    "live": 10
   },
   "resource/set/multiplayer/units/jap/squads_44-45.set|kamikaze(jap)": {
-   "text": ";{price {rule squad} {members 12} {cost 12}}",
-   "live": 12
+   "text": ";{price {rule squad} {hand \"kamikaze\"} {cost 18}}",
+   "live": 18
   },
   "resource/set/multiplayer/units/jap/squads_44-45.set|at_rifles(jap)": {
    "text": ";{price {rule squad} {members 42.2} {cost 42}}",

@@ -8573,6 +8573,19 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   health; jagdtiger driver hatch animates; m15_contraereo gunner and charger board; infantry
                   climbs town_wall_cr2/cr3; guard BM-8-48 card info. OPEN: Wanze reload 6 s for six tubes, single
                   shots, no salvo [E]; my pick keep until seen. Records: E:/arsenal-tmp/wave23/issuefix.records.md.
+            N-270 RESULT 19:24 2026-12-05 Ostfront engineering truck, mine disposal (job ostengineer).
+                  Owner: "Add missing shovels to ostfront engineering truck, its engineering truck and mine
+                  disposal experts should be 150% of other factions prices", then "ostfront is ger2. Add a rule
+                  to this". DONE [T]: blitz3_6eng_ger2.def + trench_spade 10 at cell 2 4 (as all 5 other
+                  engineering trucks; the only item missing). New price rule {side_factor "ger2_ostfront_engineers"}
+                  1.5 + class engineer_truck in price_model.inc and tools/pricecalc (rules, model, calc, test).
+                  ger2 sappers 100 -> 105 (others 70), ger2 truck 250 -> 375, score 375. pricecheck OK 769,
+                  scorecheck OK, pricecalc test PASS. Standing rule Ostfront = ger2 in BALANCE 0zzzzzy and
+                  robz-price-rule.md. OPEN: (1) the spade shares cell 2 4 with a barbed wire kit that has no
+                  inventory size [I]; my pick keep, check the truck inventory in game. (2) robz.rules.inc lacks
+                  the kamikaze class the model has (older gap); my pick add it in a tools job. Game checks: ger2
+                  buy panel truck 375, sappers 105; truck inventory shows 10 spades; truck kill scores 375.
+                  Records: E:/arsenal-tmp/wave23/ostengineer.records.md.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

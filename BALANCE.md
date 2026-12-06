@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzy. Ostfront (ger2): engineering truck shovels; truck and mine disposal at 1.5 x other sides (2026-12-05)
 0zzzzzw. Check and Fix: Wanze six-tube Panzerschreck launcher; health level 275 % (2026-12-05)
 0zzzzzv. Single-player missions: remaining issues; bombs on real figures; Il-2 VYa-23 (2026-12-05)
 0zzzzzu. Single-player missions: mod Vanilla Skirmish Missions for RobZ merged; plane weapons; Flak 41 (2026-12-05)
@@ -162,6 +163,29 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzy. Ostfront (ger2): engineering truck shovels; truck and mine disposal experts at 1.5 x other sides
+
+Owner 2026-12-05: "Add missing shovels to ostfront engineering truck, its engineering truck and mine disposal experts
+should be 150% of other factions prices". Clarified the same day: "ostfront is ger2. Add a rule to this".
+Standing rule: Ostfront = side ger2. The ger2 engineering truck and the ger2 mine disposal experts (2-man sappers)
+cost 1.5 x the price the other sides pay for the same card kind in the same years (the most common price), worked
+out by the price calculator: price_model.inc {side_factor "ger2_ostfront_engineers"} with the new hand priced class
+engineer_truck (vehicle cards). Nothing here has run in the game [T]. Open: notes/robz-open-items.md N-270.
+Records: E:\arsenal-tmp\wave23\ostengineer.records.md. Undo: E:\arsenal-tmp\wave23\ostengineer\orig\ or git.
+
+| file (units/ or entity)  | card / item                    | was        | now        | other sides pay        |
+| ------------------------ | ------------------------------ | ---------- | ---------- | ---------------------- |
+| ger2/squads.set          | sappers (mine disposal)        | cost 100   | cost 105   | 70 (7 sides, 1944-45)  |
+| ger2/vehicles_all.set    | blitz3_6eng_ger2 (eng. truck)  | cost 250   | cost 375   | 250 (all sides)        |
+| same line                | kill score (= cost, 0b)        | score 250  | score 375  | -                      |
+| blitz3_6eng_ger2.def     | trench_spade 10, cell 2 4      | none       | added      | all 5 other trucks     |
+
+The other engineering trucks (blitz3_6eng, bedford_eng, gmc_eng, zis5eng, isuzutx40_eng) carry trench_spade 10 at
+cell 2 4; the ger2 truck had two more barbed wire kits instead (kept, they take no inventory cells). Crew and
+mine disposal kits already matched. 1940-43 sapper cards cost 50 and are not compared (ger2 is a 1944-45 army).
+CP (points) and cooldown unchanged. Game checks [T]: ger2 engineering truck buy panel 375 and its inventory shows
+the 10 spades with all other items; ger2 sappers buy panel 105; killing the truck scores 375.
 
 ## 0zzzzzw. Check and Fix: Wanze six-tube Panzerschreck launcher; health level 275 %
 

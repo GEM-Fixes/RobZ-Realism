@@ -46,8 +46,8 @@
 ;{price {rule squad} {hand "miners"} {cost 200}}
 ("squad_1" side(ger2) name(at_miners) member1(ost_at_miner:4) charge(0) tags(all 44 45 inf_only engineers mines) group(squad_9) button(squad1) level(14) cost(200) fore(0)) ; 2026-12-04 hand price kept (owner: "manually priced since they are specialist equipment"); calculator said 49
 
-;{price {rule squad} {hand "mine_disposal"} {cost 100}}
-("squad_1" side(ger2) name(sappers) member1(ost_saper:2) charge(0) tags(all 44 45 inf_only engineers) group(squad_10) button(squad1) level(1) cost(100) fore(0)) ; 2026-12-04 hand price kept (owner: "manually priced since they are specialist equipment"); calculator said 40
+;{price {rule squad} {hand "mine_disposal"} {side_factor "ger2_ostfront_engineers"} {base 70} {factor 1.5} {cost 105}}
+("squad_1" side(ger2) name(sappers) member1(ost_saper:2) charge(0) tags(all 44 45 inf_only engineers) group(squad_10) button(squad1) level(1) cost(105) fore(0)) ; 2026-12-04 hand price kept (owner: "manually priced since they are specialist equipment"); calculator said 40	; 2026-12-05 owner: "Add missing shovels to ostfront engineering truck, its engineering truck and mine disposal experts should be 150% of other factions prices", "ostfront is ger2. Add a rule to this" - price from the calculator rule side_factor ger2_ostfront_engineers: 1.5 x 70 (the price every other side pays for this card kind in years 44 45) = 105; was cost(100)
 
 
 
