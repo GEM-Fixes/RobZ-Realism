@@ -9195,6 +9195,23 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   does not pierce; E07 needs 10+ engine pierces (3 of 14 shots reached the engine, rolls 0.42 0.32
                   0.29 vs 0.25); E20-001 must hit volume gun (shots hit shield and wheel); E01-002 aim stays on the
                   track (4 shots went on into the hull); E13 E18 E19 S29 rerun after N-502.
+            N-510 TEST 08:03 2026-12-06 effdiag2 (run2 diagnosis, no mod change; records effdiag2.records.md):
+                  every run2 FAIL left to check is a test fault or works as written. E01-001 / S10-001: the 50 mm
+                  Pak 38 APC (bullet50.gerl.apc) has no highvel class by owner 113.2 (about 0.4-0.7 MJ), so no spall
+                  row runs (my N-503 advice to use it was wrong); use 75 mm Pak 40 APCBC (highvel_medium) and at least
+                  60 front hits on the Tiger II (front spall 0.075 x 0.7: 26 hits give 0 spall 25 % of the time).
+                  E28-001: the tyre did go flat (wheelright1 broken 3828068) but the 5-19 s delay ran after the
+                  SCRIPT window closed, so the "Tyre flat" line was never written. E29-001: 0 of 10 rzt_shoot rifle
+                  rounds touched the man (no bullet_hit, no HEALTH2, health 110). E30-001: 17 of 22 men died in the
+                  burst, 5 far-zone rolls at 0.30 all failed (P 0.17). E30-002: the "AI" men were user_control 1
+                  (Player 15, no AI player), so bleeding is right for them. E32-003: the round fell short (ground
+                  ricochet) and the Pz II F has no smoke launcher. S33: both robz_pierce_ko_twice are one 88 mm round
+                  knocking out by ammo fire on body1 and again by damage count on engine; robz_open_dead_vehicle is a
+                  KV-2 whose ammo blew up between the burst and its 0.05 s roll: guards worked.
+            N-511 Q 08:03 2026-12-06 effdiag2 (owner): a rifle bullet breaks a rocket launcher (BM-13 rails, 2 mm,
+                  robz_rocket_launchers.inc "break any hit"); case E21-002 expected it not to. Should rifle and MG
+                  bullets break launchers? Pick: yes, keep it (a holed rail or rocket motor is real, "easy to break");
+                  the test case changes instead.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on
