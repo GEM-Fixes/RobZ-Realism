@@ -8997,6 +8997,24 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   box, fires and reloads 50-round belts, refills at an Italian box to 200; Type 92 stand (jap) 30 +
                   220, refills at a Japanese box to 220; buy panel: Breda 130, rus T-70 300 (42, 43) / 250 (44-45),
                   guard T-70 350; game.log clean. Records: E:/arsenal-tmp/wave23/mgcap.records.md.
+            N-420 CORRECTED 00:02 2026-12-06 owner 2026-12-05: "no the safat and type 92 keep the same total ammo as
+                  the laffetes have but their magazine size was to go to 250". Done (mgcap2, build/mgcap/mgcap2.js)
+                  [T]: Breda-SAFAT stand belt 250 + box 500, belt change 9 s; Type 92 stand magazine 250 + box 500,
+                  reload 9 s; total 750 = MG 34 Lafette (gun 250 + 400 + 100 AP). Type 1 HMG stands back to 30 + 480 /
+                  30 + 1000, weapon type1hmg keeps 30 and 1.5 s by explicit lines. Italian bredasafat_belt supply cap
+                  200 -> 250. Prices and T-70 as before. dupcheck, scorecheck --check, pricecheck --check OK. CHANGES
+                  and BALANCE 0zzzzzzzC updated.
+            N-421 ANSWERED 00:02 2026-12-06 by the N-420 correction: start is 750, not 250. Left from it as N-426.
+            N-423 ANSWERED 00:02 2026-12-06 by the N-420 correction: the Type 1 HMG stands were not named; type1_stan,
+                  type1hmg_stan and type1hmg_stan_fix keep their loads.
+            N-426 OWNER 00:02 2026-12-06 mgcap2 question [T]: a supply box refills gun + box only to min(box {max},
+                  box stock of the def) = 250 with the MG belt cap of 250 (owner "Adjust mg ammo resupplies to 250
+                  max"), so the Breda, the Type 92 and the MG 34 / MG 42 Lafettes all refill to 250, not to 750; even
+                  without the cap the box stock 500 is the limit. Pick: keep (same rule as the Lafettes).
+            N-427 TEST 00:02 2026-12-06 mgcap2 game checks: Breda-SAFAT stand shows 250 loaded + 500 in the box, fires
+                  a full 250 belt, belt change about 9 s, refills at an Italian box to 250; Type 92 stand 250 + 500,
+                  reload about 9 s; Type 1 HMG stand still 30-round strips, 1.5 s; game.log clean. Records:
+                  E:/arsenal-tmp/wave23/mgcap2.records.md.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

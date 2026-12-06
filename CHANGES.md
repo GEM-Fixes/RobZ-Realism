@@ -11,15 +11,19 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
-## Breda-SAFAT and Type 92 ammunition 250, Breda-SAFAT card price, T-70 prices (2026-12-05, not run)
+## Breda-SAFAT and Type 92 magazine 250, Breda-SAFAT card price, T-70 prices (2026-12-05, not run)
 
 Owner 2026-12-05: "Adjust breda safat and type 92 heavy mg to max ammo of 250. Increase breda safat price to
 mg34 stan/laffette price. Check breda saffat abm. Increase t70 prices by 20mp."
 Records: E:/arsenal-tmp/wave23/mgcap.records.md. Script build/mgcap/mgcap.js (job mgcap, 10 lines in 10 files).
 Every figure [T].
-- Breda-SAFAT 7.7 mm on stand: belt in the gun 1000 -> 50, box 1000 -> 200 (2000 -> 250 rounds). Type 92 HMG
-  (type92_stan, type92_stan_mohpa) box 480 -> 220, Type 1 HMG type1_stan 480 -> 220 and type1hmg_stan 1000 -> 220,
-  each + a 30-round strip in the gun = 250. Resupply refills gun + box up to the box stock (200 / 220).
+- Correction (mgcap2, build/mgcap/mgcap2.js), owner 2026-12-05: "no the safat and type 92 keep the same total ammo as
+  the laffetes have but their magazine size was to go to 250". The 250 is the magazine. Breda-SAFAT on stand: belt in
+  the gun 1000 -> 250, box 1000 -> 500, belt change 9 s (was the pattern 5 s). Type 92 HMG (type92_stan,
+  type92_stan_mohpa): magazine 30 -> 250, reload 1.5 -> 9 s, box 480 -> 500. Total 750 each = the MG 34 Lafette (gun
+  250 + box 400 + 100 AP). Type 1 HMG stands unchanged (30 + 480, 30 + 1000; their weapon keeps 30 and 1.5 s by its
+  own lines). Italian supply cap for the Breda belt 200 -> 250 (German MG belt cap); a refill brings gun + box back to
+  250, as on the Lafettes.
 - Breda-SAFAT card (axis_minor, 1944 list) cost and score 75 -> 130 = the ger 1944 MG 34 Lafette card (buy 1).
 - T-70 cards + 20 MP, score = cost: rus 1942 280 -> 300, 1943 280 -> 300, 1944-45 230 -> 250, rus_guard
   t70_guard 330 -> 350. Hero cards (stalins_gamble_hero) unchanged.

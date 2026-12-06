@@ -2774,7 +2774,7 @@
 			{item "walther_mag" "ammo" 32 {max 32}}
 			{item "mg_mauser" "belt" "ammo" 100 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 1000, capped at 250 (machine gun resupply)
 			{item "9x19c" "ammo" 40 {max 200}}
-			{item "bredasafat_belt" "ammo" 100 {max 200}}
+			{item "bredasafat_belt" "ammo" 100 {max 250}}	; 2026-12-05 owner: "no the safat and type 92 keep the same total ammo as the laffetes have but their magazine size was to go to 250" (job mgcap2): Italian cap raised to the German MG belt cap (mg_mauser belt max 250, owner "Adjust mg ammo resupplies to 250 max"); was max 200
 
 
 
@@ -2853,7 +2853,7 @@
 			{item "walther_mag" "ammo" 32 {max 32}}
 			{item "mg_mauser" "belt" "ammo" 50 {max 250}}	; 2026-12-05 owner: "Adjust mg ammo resupplies to 250 max" - max was 300, capped at 250 (machine gun resupply)
 			{item "9x19c" "ammo" 40 {max 200}}
-			{item "bredasafat_belt" "ammo" 100 {max 200}}
+			{item "bredasafat_belt" "ammo" 100 {max 250}}	; 2026-12-05 owner: "no the safat and type 92 keep the same total ammo as the laffetes have but their magazine size was to go to 250" (job mgcap2): Italian cap raised to the German MG belt cap (mg_mauser belt max 250, owner "Adjust mg ammo resupplies to 250 max"); was max 200
 
 
 

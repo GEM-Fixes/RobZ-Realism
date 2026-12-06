@@ -12,7 +12,7 @@
 }
 {extender "inventory"
 	{box
-		{item "ammo type92_strip" 220}	; 2026-12-05 owner: "Adjust breda safat and type 92 heavy mg to max ammo of 250." job mgcap: 220 + strip 30 in the gun = 250 (type92_stan, type92_stan_mohpa); gun load + box = 250 at start; resupply fills gun + box up to the box stock (eSupplyZoneExtender.cpp:394-401); was 480
+		{item "ammo type92_strip" 500}	; 2026-12-05 owner: "Adjust breda safat and type 92 heavy mg to max ammo of 250." job mgcap: 220 + strip 30 in the gun = 250 (type92_stan, type92_stan_mohpa); gun load + box = 250 at start; resupply fills gun + box up to the box stock (eSupplyZoneExtender.cpp:394-401); was 480	; 2026-12-05 owner: "no the safat and type 92 keep the same total ammo as the laffetes have but their magazine size was to go to 250" (job mgcap2): gun 250 + box 500 = 750 = MG 34 Lafette total (mg34_lafette_body.inc: gun 250, box 400 + 100 AP) (type92_stan, type92_stan_mohpa); was 220
 		{item "plant" 5}
 	}
 }

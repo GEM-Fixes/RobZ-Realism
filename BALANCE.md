@@ -14,7 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
-0zzzzzzzC. Breda-SAFAT and Type 92 ammunition 250; Breda-SAFAT card 130; T-70 cards + 20 MP (2026-12-05)
+0zzzzzzzC. Breda-SAFAT and Type 92 magazine 250; Breda-SAFAT card 130; T-70 cards + 20 MP (2026-12-05)
 0zzzzzzzB. Rifle price tables by rule B after the interim shot times; 170 card prices (2026-12-05)
 0zzzzzzzA. Interim rifle shot times: bolt rifles 1.4 s, vets 1.05 s, SKS and Johnson 0.4 s (2026-12-05)
 0zzzzzzz8. German MG ammunition, two load defects, loads with no source: GoH, MACE, estimates (2026-12-05)
@@ -181,18 +181,23 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
 
-## 0zzzzzzzC. Breda-SAFAT and Type 92 ammunition 250; Breda-SAFAT card 130; T-70 cards + 20 MP
+## 0zzzzzzzC. Breda-SAFAT and Type 92 magazine 250; Breda-SAFAT card 130; T-70 cards + 20 MP
 
 Owner 2026-12-05: "Adjust breda safat and type 92 heavy mg to max ammo of 250. Increase breda safat price to
 mg34 stan/laffette price. Check breda saffat abm. Increase t70 prices by 20mp." Not run in the game [T].
 Script build/mgcap/mgcap.js (job mgcap). Paths under resource/.
+Correction the same day (mgcap2, build/mgcap/mgcap2.js), owner: "no the safat and type 92 keep the same total ammo as
+the laffetes have but their magazine size was to go to 250". The table shows the state after both; "before" = before
+job mgcap.
 
 | unit / card                         | value                         | before      | after       |
 |-------------------------------------|-------------------------------|-------------|-------------|
-| bredasafat77_stan (axis_minor)      | belt in the gun + box         | 1000 + 1000 | 50 + 200    |
-| type92_stan, type92_stan_mohpa      | strip in the gun + box        | 30 + 480    | 30 + 220    |
-| type1_stan (Type 1 on Type 92 legs) | strip in the gun + box        | 30 + 480    | 30 + 220    |
-| type1hmg_stan (Type 1 on stand)     | strip in the gun + box        | 30 + 1000   | 30 + 220    |
+| bredasafat77_stan (axis_minor)      | belt in the gun + box         | 1000 + 1000 | 250 + 500   |
+| bredasafat77_stan                   | belt change (s)               | 5 (pattern) | 9           |
+| type92_stan, type92_stan_mohpa      | magazine in the gun + box     | 30 + 480    | 250 + 500   |
+| type92_stan, type92_stan_mohpa      | reload (s)                    | 1.5         | 9           |
+| type1_stan, type1hmg_stan (Type 1)  | strip in the gun + box        | 30 + 480 / 1000 | unchanged |
+| Italian ammo boxes (axm inf, art)   | bredasafat_belt {max}         | 200         | 250         |
 | axis_minor bredasafat77_stan card   | cost = score                  | 75          | 130         |
 | rus t70 1942 / 1943                 | cost = score                  | 280         | 300         |
 | rus t70 1944-45                     | cost = score                  | 230         | 250         |
@@ -200,8 +205,10 @@ Script build/mgcap/mgcap.js (job mgcap). Paths under resource/.
 
 - MG 34 Lafette card prices (reference): ger 150 (1940-43, 1945), ger 1944 130 (buy 1, x2 195), ger2 140,
   ger_ss 165. The Breda card is on the 1944 list: 130. The MG 34 on stand (mg34_stan) has no card.
-- Resupply refills a gun to min(box {max}, box stock of the def) counting gun + box (eSupplyZoneExtender.cpp
-  394-401): after a refill the Breda holds 200, the Type 92 / Type 1 220; never more than 250.
+- Total on board 750 = the MG 34 Lafette (mg34_lafette_body.inc:8 gun mg34_mount_optic 250, :20-21 box 400 + 100 AP;
+  MG 42 Lafette the same). Resupply refills a gun to min(box {max}, box stock of the def) counting gun + box
+  (eSupplyZoneExtender.cpp 394-401): with the MG belt cap 250 a refill brings the Breda, the Type 92 and the Lafettes
+  back to 250 (one belt), not to 750.
 - abm: no stand or tripod MG has an accuracy_by_motion macro (MG 34 / MG 42 Lafette, Type 92, Maxim, Vickers,
   M1917, ZB 53, Breda-SAFAT); the Breda already matches them.
 

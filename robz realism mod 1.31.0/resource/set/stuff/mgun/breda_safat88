@@ -1,5 +1,6 @@
 {from "pattern mgun" ;"breda safat 77 MG nest"
-	{filling "ammo bredasafat_belt" 50}	; 2026-12-05 owner: "Adjust breda safat and type 92 heavy mg to max ammo of 250." job mgcap: belt 50 [E] + 200 in the box = 250; gun load + box = 250 at start; resupply fills gun + box up to the box stock (eSupplyZoneExtender.cpp:394-401); was 1000
+	{filling "ammo bredasafat_belt" 250}	; 2026-12-05 owner: "Adjust breda safat and type 92 heavy mg to max ammo of 250." job mgcap: belt 50 [E] + 200 in the box = 250; gun load + box = 250 at start; resupply fills gun + box up to the box stock (eSupplyZoneExtender.cpp:394-401); was 1000	; 2026-12-05 owner: "no the safat and type 92 keep the same total ammo as the laffetes have but their magazine size was to go to 250" (job mgcap2): belt (magazine) 250; gun 250 + box 500 = 750 = MG 34 Lafette total (mg34_lafette_body.inc: gun 250, box 400 + 100 AP); was 50
+	{rechargeTime 9}	; 2026-12-05 owner: "no the safat and type 92 keep the same total ammo as the laffetes have but their magazine size was to go to 250" (job mgcap2): belt change 9 s like the 250-round tripod belts (mg34_mount_optic, vickers_mgun, maxim_mount, sg_43_mount); was none (pattern mgun 5 s, set for the 1000 belt)
 	{entity "bredasafat88"}
 	{fireSound "mgun/fg42_shot"}
 	{reloadSound "breda30"}
