@@ -50,7 +50,8 @@
 	}
 
 	{volume "engine"
-		{tags "-body"}
+		; 2026-12-06 (owner 2026-12-06: "do the mantlet fix and wreck fix as you suggest", open item N-533): the engine volume loses the body tag that airborne.ext:59 gives it, as this block always meant; two strings so the engine reads each as a removal (one string goes the new-set path and its "-" word removes nothing, eTags.cpp:103-120); the second "-body" does nothing; was {tags "-body"}
+		{tags "-body" "-body"}
 	}
 
 	("part" args "body3")

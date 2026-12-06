@@ -98,7 +98,8 @@
 	; 2026-12-06 (owner: "move the mantlet to gun group , remove it from the spalling"): tags now one string per tag (2 blocks in this file); was one string, whose "-" word the engine ignores (eTags.cpp:103-120), so the volume kept its turret tag
 	{volume "mantlet" {tags "-turret" "mantlet_gun"}}
 	; 2026-11-30 (owner: "yes begin doing it", armour split; "Assume goh is right"), layered mantlet (owner 2026-11-29: "move the mantlet to gun group , remove it from the spalling"): mantlet2 has a plate behind it (gun housing body 45; ray check E:/arsenal-tmp/wave6/mantlet/behind.js, 100 % of rays), so it is part of the gun; was counted as turret
-	{volume "mantlet2" {tags "-turret" "mantlet_gun"}}
+	; 2026-12-06 (owner 2026-12-06: "do the mantlet fix and wreck fix as you suggest", open item N-531): mantlet2 (recoil housing) also gets the mantlet tag, its own string, so a pierce runs the mantlet rows like the main mantlet (gun only); was {tags "-turret" "mantlet_gun"}, which matched no mantlet branch in tank.inc
+	{volume "mantlet2" {tags "-turret" "mantlet" "mantlet_gun"}}
 	("rus_2-5x_sight")
 
 	("crew_4_human_extended")

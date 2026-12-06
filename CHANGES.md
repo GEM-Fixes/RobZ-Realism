@@ -11,6 +11,30 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Mantlet pierce hits the gun only; thin turret plate behind 16 mantlets (2026-12-06, not run)
+
+Owner 2026-12-06: "Add a thin plate behind the mantlet if there is not anything there. That is the turret hit box.
+Just piercing the mantlet should only damage the gun. It has to go inside what would be the actual turret to damage
+the turret. Some models already have a turret piece behind it"; plate armour: "No the plate should be 0.1mm as you
+should have already added correct thickneses in that location before". Job mantletplate. BALANCE 0zzzzzzzP.
+- Decision 3.1 superseded: the mantlet macros in properties/tank_unarmed.ext tag the mantlet gun group
+  ({tags "mantlet" "mantlet_gun"}); 35 tanks whose mantlet counted as turret now take the gun rows only.
+- 16 defs whose model had nothing behind the mantlet got a box plate_mantlet in the model (turret bone) and a def
+  block {volume "plate_mantlet" {tags "turret" "mantlet_plate"} ... {thickness 0.1}}: a round that goes on into it
+  runs the turret rows. tank.inc: no shatter roll on it; new alert robz_mantlet_plate_no_turret.
+- Gaps closed (owner 2026-12-06: "do the mantlet fix and wreck fix as you suggest"): su122 mantlet2 gets the mantlet
+  tag (N-531); a mantlet also tagged gun rolls one gun break per pierce, not two (tank.inc, N-532); the ju-52 engine
+  volume really loses the body tag (N-533).
+- Tool: build/mantletplate/mantletplate.js (README.md). Left for later: 24 mantlets on casemates, open mounts,
+  hull guns and odd outlines (N-535); stale copies in robz shrapnel canister need gen_copies.js (N-537).
+
+## Explosion death wheel check reads the rear wheels too (2026-12-06, not run)
+
+Owner 2026-12-06: "Add rear wheels to the wheel check". Commit c780f3d8c. BALANCE 0zzzzzzzQ.
+- robz_tear.inc define robz_tear_death_wheels: alert robz_tear_death_no_wheel fires only when none of the ten wheel
+  bones (wheell wheelr wheell1-4 wheelr1-4) is on the wreck; was the four front ones (BM-13 gave 11 false alerts).
+
+
 ## Mantlets in the gun group lose the turret tag at last (2026-12-06, not run)
 
 Owner 2026-11-29: "move the mantlet to gun group , remove it from the spalling". Job mantletfix (S33 FAIL,

@@ -546,8 +546,11 @@ The alert robz_moto_contact_class (section above) was removed with the old bike 
 |                                |                                           | no flat set (def gap)              |
 | robz_tear_wheel_class_low      | robz_tear.inc, robz_tear_vehicle_wheel    | more wheels destroyed than the     |
 |                                |                                           | wheel class block allows           |
-| robz_tear_death_no_wheel       | robz_tear.inc, robz_tear_death_wheels     | explosion death, wreck has no      |
-|                                |                                           | wheel bone to throw                |
+| robz_tear_death_no_wheel       | robz_tear.inc, robz_tear_death_wheels     | explosion death, wreck has none of |
+|                                |                                           | the ten wheel bones wheell wheelr  |
+|                                |                                           | wheell1-4 wheelr1-4 (rear wheels   |
+|                                |                                           | too: owner 2026-12-06 "Add rear    |
+|                                |                                           | wheels to the wheel check")        |
 | robz_tear_gun_no_link          | cannon.inc, tear_wheel                    | gun lost a wheel, model has no     |
 |                                |                                           | link1 bone                         |
 | robz_tear_qblast_live          | cannon.inc, blast_hit                     | blast mark for the quiet wreck on  |
@@ -1233,3 +1236,20 @@ Not run in the game [T].
 |                       | "robz_asv_go"} first line (one tag test per   | robz_asv_off at once (the button sets   |
 |                       | auto smoke trigger)                           | only one); robz_asv_on wins for a       |
 |                       |                                               | player vehicle                          |
+
+## Mantlet plate turret tag, mantletplate (main mod, set/interaction_entity/tank.inc, 2026-12-06)
+
+Owner 2026-12-06: "Add a thin plate behind the mantlet if there is not anything there. That is the turret hit box".
+16 defs got a 0.1 mm box plate_mantlet behind the mantlet, tagged turret and mantlet_plate (BALANCE.md 0zzzzzzzP,
+open items N-535 to N-539). Not run in the game [T]; it should never print.
+
+| alert                        | where                                     | means                                    |
+|------------------------------|-------------------------------------------|------------------------------------------|
+| robz_mantlet_plate_no_turret | tank.inc damage_process_pierce, before    | a pierced plate_mantlet volume has no    |
+|                              | the gun_hit row (one tag test per pierce) | turret tag: its def block is missing (a  |
+|                              |                                           | stale whole-file copy in a sub-mod,      |
+|                              |                                           | N-537), so no turret rows run            |
+
+Run 5 robz_mantlet_gun_turret_tag on t34_2 and kv1 (2026-12-06): not the main mod. The sub-mod robz shrapnel
+canister holds stale whole-file copies of 21 defs with the old one-string {tags "-turret mantlet_gun"} block;
+rerun its build/gen_copies.js (N-537).

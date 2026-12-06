@@ -14,6 +14,8 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzQ. Explosion death wheel check reads all ten wheel bones, rear wheels too (2026-12-06)
+0zzzzzzzP. Mantlet pierce = gun only; 0.1 mm turret plate behind 16 mantlets; decision 3.1 superseded (2026-12-06)
 0zzzzzzzO. Mantlet pierce on 169 gun-group vehicles takes the mantlet rows, not the turret rows (2026-12-06)
 0zzzzzzzN. Destroyed tanks no longer hop: no up push, sideways rock at most 1 m/s (2026-12-06)
 0zzzzzzzM. Vehicle auto smoke OFF by default for the player; AI and bots unchanged (2026-12-06)
@@ -193,6 +195,62 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
 
+## 0zzzzzzzQ. Explosion death wheel check reads all ten wheel bones, rear wheels too
+
+Owner 2026-12-06: "Add rear wheels to the wheel check". Coordinator change, committed c780f3d8c. Not run in the
+game [T].
+- set/interaction_entity/robz_tear.inc define robz_tear_death_wheels: the alert robz_tear_death_no_wheel now fires
+  only when none of the ten bones wheell wheelr wheell1-4 wheelr1-4 is on the wreck; was the four front ones.
+- Why: the BM-13 wreck bm13_xx has only wheell2 / wheell3; it gave 11 false alerts in test run 4.
+- No chance or value changed: which wheel is thrown is as before.
+
+## 0zzzzzzzP. Mantlet pierce = gun only; 0.1 mm turret plate behind 16 mantlets; decision 3.1 superseded
+
+Owner 2026-12-06: "Add a thin plate behind the mantlet if there is not anything there. That is the turret hit box.
+Just piercing the mantlet should only damage the gun. It has to go inside what would be the actual turret to damage
+the turret. Some models already have a turret piece behind it"
+Owner 2026-12-06 (plate armour): "No the plate should be 0.1mm as you should have already added correct
+thickneses in that location before"
+Owner 2026-12-06 (gaps N-531 to N-533): "do the mantlet fix and wreck fix as you suggest"
+Job mantletplate. Records: E:/arsenal-tmp/wave23/mantletplate.records.md. Not run in the game [T].
+Tool: build/mantletplate/mantletplate.js (README.md there; dry run by default, rerun safe).
+
+Survey (539 mantlet rows in 2228 vehicle defs, 7 x 7 rays from the front, gun at rest):
+
+| verdict                                   | rows | what happens now                                     |
+|-------------------------------------------|------|------------------------------------------------------|
+| turret volume behind the mantlet          | 165  | nothing added (the turret piece is there)            |
+| casemate (body) volume behind             | 56   | nothing added                                        |
+| plate added (16 models, 16 defs)          | 16   | box plate_mantlet in the model + def block           |
+| needs a plate, model not in the mod tree  | 1    | black_prince: left (vanilla model, no copy made)     |
+| skipped: wreck entities (x folders)       | 277  | left                                                 |
+| skipped: no turret bone or plate outside  | 24   | left; casemate / open mounts / hull gun / leak, see  |
+|   the turret volumes, leak, axes          |      | open items N-535                                     |
+
+Plates (all on bone "turret", 0.6 unit = 3 cm deep, front face 5 mm behind the mantlet, only over the part of the
+mantlet with no turret volume behind it): staghound, staghound_e1, churchill_mk_ix, churchill_mk_v_cs,
+pzkpfw38t_aufk, chi-ha120, chi-ha47, chi-he, m3grant, mk4, mk4_42, ostwind, ostwind_ger2, turan1, turan1_44,
+welberwind. Def block: {volume "plate_mantlet" {tags "turret" "mantlet_plate"} {component "turret"}
+{thickness 0.1}}; 0.1 mm on every side (owner), no armour area covers the name plate_*. On the 6 defs whose
+mantlet had no tag block (staghound x2, pzkpfw38t_aufk, ostwind x2, welberwind) the mantlet also gets mantlet_gun.
+
+| event when a round pierces the mantlet     | was                                  | now                              |
+|--------------------------------------------|--------------------------------------|----------------------------------|
+| 35 macro mantlets (3.1, list N-536)        | turret branch: explosive, ammo fire, | mantlet branch: gun rows only;   |
+|                                            | turret destroy / break, crew, counts | no spall (mantlet_gun)           |
+| round goes on into plate_mantlet           | (no volume: nothing behind)          | turret rows, as a turret pierce  |
+| plate_mantlet shatter roll                 | -                                    | none (tank.inc, mantlet_plate)   |
+| mantlet also tagged gun (26 defs, N-532)   | two gun rolls: gun_hit + mantlet row | gun_hit only                     |
+| su122 mantlet2 (N-531)                     | gun_hit only, no mantlet row         | mantlet tag added: gun only      |
+
+Decision 3.1 (2026-11-29, "3.1 it should be treated as turret") is SUPERSEDED by the owner order above:
+properties/tank_unarmed.ext armor_mantlet / armor_spa_mantlet now {tags "mantlet" "mantlet_gun"} (was
+{tags "mantlet turret"}). Mantlet thickness figures unchanged.
+Other fix (N-533): ju-52 / ju-52_single engine volume {tags "-body"} -> {tags "-body" "-body"}; the engine now
+really loses the body tag that airborne.ext:59 gives it (one string removed nothing).
+Limits [I]: HE stops on the mantlet (any plate of 2 mm and up), so only AP-type rounds reach the plate; a rifle
+or MG round that pierces a thin mantlet also pierces the 0.1 mm plate and runs the turret bullet rows; a
+round through mantlet and plate shows the "Penetration" popup twice (mantlet, then turret).
 ## 0zzzzzzzO. Mantlet pierce on 169 gun-group vehicles takes the mantlet rows, not the turret rows
 
 Owner 2026-11-29: "move the mantlet to gun group , remove it from the spalling". Job mantletfix, fix of the test
@@ -8225,6 +8283,8 @@ Questions (recommendations from the record):
 - Q3: stug mantlet1: Gates of Hell has mantlet1 50 with an 80 face not used; base 50 used. Recommend keep 50.
 - Q4: out of scope, untouched: pz4j, pz4j_vet, pz5a, jagdpanzer_iv_l48_body.inc (t(80)). Recommend the same check next.
 
+SUPERSEDED 2026-12-06 (owner: "Just piercing the mantlet should only damage the gun. It has to go inside what
+would be the actual turret to damage the turret"): every mantlet is gun group now, see 0zzzzzzzP.
 Owner decision 3.1 (2026-11-29), DECIDED, build pending: on mantlets with no plate behind: "3.1 it should be treated
 as turret" (hit report line, crew hit, cook-off, turret damage, not the gun path). Today an untagged mantlet carries
 only the tag "mantlet" (macro armor_mantlet, properties/tank_unarmed.ext:525-528; armor_spa_mantlet :551-554 and
@@ -9028,6 +9088,8 @@ Records: E:\arsenal-tmp\wave6\mantlet.records.md section "Wave 7b" (scratch E:\a
 originals in orig\) and E:\arsenal-tmp\wave8\mantletB.records.md (scratch E:\arsenal-tmp\wave8\mantletB\, originals
 in orig\). Not run in the game [T].
 
+SUPERSEDED 2026-12-06 (owner: "Just piercing the mantlet should only damage the gun. It has to go inside what
+would be the actual turret to damage the turret"): every mantlet is gun group now, see 0zzzzzzzP.
 Wave 7b part 1, owner "3.1 it should be treated as turret" (built):
 - properties/tank_unarmed.ext (2 mantlet macros) and properties/tank_addon.ext (1): {tags "mantlet"} ->
   {tags "mantlet turret"}, with a dated comment.

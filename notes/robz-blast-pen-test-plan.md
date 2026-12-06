@@ -701,3 +701,27 @@ What changed against the plan above, after the pilot and two smoke runs of the t
   4 per shot, E22 robz_gw_ko, batches 2-4 (open items N-520 to N-528).
 - The 2026-12-06 script changes (launcher cook-off by pierce, player auto smoke off, no tank hop, light tank
   duplicate row off) are not in the game copy tested; their cases are listed in the results, section 7.
+
+## 10. Mantlet plates and mantlet gun group (2026-12-06, job mantletplate)
+
+Owner 2026-12-06: "Just piercing the mantlet should only damage the gun. It has to go inside what would be the
+actual turret to damage the turret". BALANCE.md 0zzzzzzzP, open items N-535 to N-539. None of it has run [T].
+Set-up: AP round (Pak 40 APCBC or a 76 mm AP) at the mantlet front from 100 m, gun at rest; 10 shots a case.
+
+| case  | target and aim                         | must                              | must not                        |
+|-------|----------------------------------------|-----------------------------------|---------------------------------|
+| MP-01 | pz4f mantlet, round pierces the        | gun break or nothing; Penetration | turret count, turret break, ammo|
+|       | mantlet only (was decision 3.1 turret) | on the mantlet line               | fire, crew hit, spall rows      |
+| MP-02 | mk4 (Churchill) mantlet, round goes on | turret rows: turret count, crew   | robz_mantlet_plate_no_turret; a |
+|       | through plate_mantlet                  | hit or ammo fire chance           | shatter roll on plate_mantlet   |
+| MP-03 | mk4 mantlet, low pen round that stops  | gun rows only                     | turret rows                     |
+|       | in the mantlet                         |                                   |                                 |
+| MP-04 | ostwind mantlet (7 mm), rifle round    | may reach the plate: turret       | log "Incorrect thickness" for   |
+|       |                                        | bullet rows (N-539, expected)     | plate_mantlet                   |
+| MP-05 | m4a3_75 mantlet (also tagged gun)      | one gun roll (gun_hit) per pierce | the mantlet gun break row too   |
+| MP-06 | su122 mantlet2, pierce                 | gun rows only                     | turret rows                     |
+| MP-07 | hitreport LIST mk4, ostwind, staghound | plate_mantlet tags turret and     | -                               |
+|       |                                        | mantlet_plate, 0.1 mm every side  |                                 |
+| MP-08 | every run with robz shrapnel canister  | 0 robz_mantlet_gun_turret_tag     | robz_mantlet_plate_no_turret on |
+|       | on (after gen_copies.js, N-537)        |                                   | m3grant                         |
+| MP-09 | ju-52 engine volume, LIST              | engine tags engine, inflammable   | body tag on the engine volume   |

@@ -549,7 +549,8 @@ actor
 		;   everywhere (hit report, crew hit, cook-off, turret damage rows; spall as before). The gun-group defs remove the tag
 		;   again with their own {volume "<vol>" {tags "-turret" "mantlet_gun"}} block (one string per tag: a one-string list is read into a new set and its "-turret" removes nothing, eTags.cpp:103-131; corrected 2026-12-06), read after this macro (eTags.cpp Apply;
 		;   order proof E:/arsenal-tmp/wave7/mantlet31/order.txt); was {tags "mantlet"}
-		{tags "mantlet turret"}
+		; 2026-12-06 (owner: "Add a thin plate behind the mantlet if there is not anything there. That is the turret hit box. Just piercing the mantlet should only damage the gun. It has to go inside what would be the actual turret to damage the turret"): every mantlet counts as gun (mantlet_gun: gun rows only, no spall, no turret rows); the turret rows run when the shell goes on into the turret volume or the 0.1 mm plate behind the mantlet (build/mantletplate); decision 3.1 above superseded; was {tags "mantlet turret"}
+		{tags "mantlet" "mantlet_gun"}
 		{component "mantlet"}
 	}
 	{armor
@@ -579,7 +580,8 @@ actor
 		;   everywhere (hit report, crew hit, cook-off, turret damage rows; spall as before). The gun-group defs remove the tag
 		;   again with their own {volume "<vol>" {tags "-turret" "mantlet_gun"}} block (one string per tag: a one-string list is read into a new set and its "-turret" removes nothing, eTags.cpp:103-131; corrected 2026-12-06), read after this macro (eTags.cpp Apply;
 		;   order proof E:/arsenal-tmp/wave7/mantlet31/order.txt); was {tags "mantlet"}
-		{tags "mantlet turret"}
+		; 2026-12-06 (owner: "Add a thin plate behind the mantlet if there is not anything there. That is the turret hit box. Just piercing the mantlet should only damage the gun. It has to go inside what would be the actual turret to damage the turret"): every mantlet counts as gun (mantlet_gun: gun rows only, no spall, no turret rows); the turret rows run when the shell goes on into the turret volume or the 0.1 mm plate behind the mantlet (build/mantletplate); decision 3.1 above superseded; was {tags "mantlet turret"}
+		{tags "mantlet" "mantlet_gun"}
 		{component "mantlet"}
 	}
 	{armor

@@ -295,6 +295,9 @@
 					("robz_shatter_none")
 					else volume "cupola"
 					("robz_shatter_none")
+					; 2026-12-06 (owner: "Add a thin plate behind the mantlet if there is not anything there. That is the turret hit box"): the 0.1 mm turret plate behind a mantlet (tag mantlet_plate, build/mantletplate) is not a main plate: no second shatter roll after the one on the mantlet; before turret, which it also carries; was: none (no such volume)
+					else volume "mantlet_plate"
+					("robz_shatter_none")
 					; 2026-11-29 (owner: "do R1 for now is fine"; box pass): armor1 / armor2 are the added 25 mm engine-deck side
 					;   plates of the Cromwell IV / VI / VII / VIII, not main plates: no shatter roll. Was: not named; they fell to
 					;   the final else, which also gives no roll; named here so a later body tag on them cannot make them roll.
@@ -361,6 +364,8 @@
 				{delay 0.2
 					{set "penetrated" 0}
 				}
+				; 2026-12-06 (owner: "Add a thin plate behind the mantlet if there is not anything there. That is the turret hit box"): ALERT robz_mantlet_plate_no_turret: a pierced plate_mantlet volume (the turret hit box behind the mantlet, build/mantletplate) without the turret tag runs no turret rows: its def block {volume "plate_mantlet" {tags "turret" "mantlet_plate"} ...} is missing, for example in a stale whole-file copy of a sub-mod. Costs one tag test per pierce.
+				{if volume "plate_mantlet" {if not volume "turret" {con "ROBZ-ALERT robz_mantlet_plate_no_turret: a plate_mantlet volume has no turret tag, so a shell through the mantlet does no turret damage; add the def block from build/mantletplate (or rerun gen_copies.js of the sub-mod), in tank.inc damage_process_pierce"}}}
 				("gun_hit" rand(%pierce_gun_main))
 				("track_hit" max_rand(%pierce_front_back_track) min_rand(%pierce_left_right_track))
 				{if volume "body"
@@ -808,6 +813,8 @@
 					{burn fx "smoke_dead_tank3" fake}
 					; 2026-12-05 owner: "Guns hit directly by comparably very large blasts or AP shells should create a tag that can cause a chance for the gun to be destroyed permanetly" (job gunrocket): the destroy roll now needs the unit tag robz_gun_bighit (robz_gun_bighit.inc, same chance);
 					;   was: the destroy roll of the row value x 0.1 on every mantlet pierce, tagged or not
+					; 2026-12-06 (owner 2026-12-06: "do the mantlet fix and wreck fix as you suggest", open item N-532): one gun roll per pierce. A mantlet the def also tags gun (26 defs: su76, grant_m3, hetzer, flammpz38, jagdpanzer_iv_l48, cometa34, black_prince, 13 M4, su122 mantlet2) already rolled gun_hit above (pierce_gun_main, destroy and break), so it skips the mantlet gun rows; as the mantlet1 branch below does. Was: both rolls ran
+					{if not volume "gun"
 					("robz_rgb_pre_mantlet" p(%pierce_mantlet__gun_destroy))
 					{if tagged "rgb_d"
 						{if not "gun_destroyed"
@@ -823,6 +830,7 @@
 						else
 					;{call "turret_break"}
 					}
+					}	; 2026-12-06 N-532: end of the not-gun gate
 					;{if rand %pierce_turret_front__turret_brake
 					;   {components "turret" break}
 					;}

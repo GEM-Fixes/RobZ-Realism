@@ -9317,20 +9317,66 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   after: 258 mantlet_gun volumes, 0 still turret. tank_unarmed.ext :550 and :580 comments corrected.
                   Not run in the game [T]: S33-001 on b1_01, no robz_mantlet_gun_turret_tag, pz6bh LIST tags
                   mantlet|mantlet_gun, a mantlet pierce gives only gun rows, no "50% Degraded" from it.
-            N-531 OPEN 11:15 2026-12-06 mantletfix: su122.def mantlet2 (tags mantlet2|gun|mantlet_gun) has no mantlet
+            N-531 DONE 11:15 2026-12-06 mantletfix: su122.def mantlet2 (tags mantlet2|gun|mantlet_gun) has no mantlet
                   tag, so a pierce there now runs no mantlet rows (tank.inc pierce chain has no mantlet2 branch);
                   only the gun row (gun_hit, pierce_gun_main) runs. Before it ran the turret branch. Pick: add
                   "mantlet" as its own string to su122.def:101 so it takes the mantlet rows like the main mantlet.
-            N-532 OPEN 11:15 2026-12-06 mantletfix: 22 mantlet volumes also carry the gun tag (su76 x2, grant_m3 x2,
+                  DONE 15:46 2026-12-06 mantletplate (owner 2026-12-06: "do the mantlet fix and wreck fix as you
+                  suggest"): su122.def:102 now {tags "-turret" "mantlet" "mantlet_gun"}: a pierce runs the mantlet rows.
+                  Not run [T]. Commit: 
+            N-532 DONE 11:15 2026-12-06 mantletfix: 22 mantlet volumes also carry the gun tag (su76 x2, grant_m3 x2,
                   hetzer x3, jagdpanzer_iv_l48 x2, 12 M4 defs, su122 mantlet2): a pierce rolls gun_hit AND the
                   mantlet gun break (two gun break rolls). Was gun_hit plus the turret branch. Pick: leave, the
                   gun row is the barrel behind the mantlet; owner call if one roll is wanted.
-            N-533 OPEN 11:15 2026-12-06 mantletfix: ju-52.def:53 and ju-52_single.def:53 {tags "-body"} (engine
+                  DONE 15:46 2026-12-06 mantletplate (owner 2026-12-06: "do the mantlet fix and wreck fix as you
+                  suggest"): tank.inc mantlet pierce branch: gun rows only when the volume is not also tagged gun
+                  (gun_hit rolled). Not run [T]. Commit: 
+            N-533 DONE 11:15 2026-12-06 mantletfix: ju-52.def:53 and ju-52_single.def:53 {tags "-body"} (engine
                   volume) remove nothing: one string goes the new-set path. A spelling that works exists,
                   {tags "-body" "-body"} (two strings, both Apply -> Remove) [I from source]. Left as is: plane
                   damage, not part of this fix. Pick: apply it with the airborne job after an owner yes.
+                  DONE 15:46 2026-12-06 mantletplate (owner 2026-12-06: "do the mantlet fix and wreck fix as you
+                  suggest"): ju-52.def:54, ju-52_single.def:54 now {tags "-body" "-body"}; engine tags engine,
+                  inflammable. Not run [T]. Commit: 
             N-534 OPEN 11:15 2026-12-06 mantletfix: tool models still treat "-x" inside one string as a removal:
                   C:/dev/as64/src/tools/lib/goharmour.js:202 applyProps [I] and the wave7 order proof. Tool job.
+            N-535 OPEN 15:46 2026-12-06 mantletplate: 24 mantlet rows (not wrecks) got no 0.1 mm plate, left for
+                  a clean deploy. (a) casemate or open mount, no turret bone or plate outside the turret volumes:
+                  jagdpanther x3, brummbar_early, stug4g x2, hummel, m12gmc x2 (mantlet, mantlet1, mantlet3),
+                  sdkfz250_11, sdkfz7_2; (b) hull gun, plate would sit on the turret bone: grant_m3, grant_m3r;
+                  (c) leak over 15 % (mantlet outline not over the gap): sturmtiger, marder_3h, wespe x2, crusaderi,
+                  crusaderics, crusaderii; (d) model only in the game: black_prince. Pick: (a) plate tagged body
+                  (the casemate is the "turret" there) after an owner yes; (b) plate on the hull bone, tag body;
+                  (c) hand-placed boxes; (d) copy the model into the mod with the plate. Survey and plans:
+                  E:/arsenal-tmp/wave23/mantletplate/rerun.out.txt. Not run in the game [T].
+            N-536 DONE 15:46 2026-12-06 mantletplate: decision 3.1 SUPERSEDED (owner 2026-12-06: "Just piercing the
+                  mantlet should only damage the gun"). tank_unarmed.ext armor_mantlet / armor_spa_mantlet
+                  {tags "mantlet turret"} -> {tags "mantlet" "mantlet_gun"}. 35 defs move from turret to gun
+                  group: centurion, churchill_mk_vii, ho-ri, ho-ri_1, is3, bt5, marder_3h, pz2f, tacam_t60, archer,
+                  m4a1_76w, m4a1_76w_eng, pz3_l, pz3j, pz3e, pz3f, pz3f_ger2, pz3_m, pz3_m_flamer, pz3_m_ss, pz4d,
+                  pz4e, pz4f, pz4j, pz4j_vet, sig33b, stug3e, ot34_2, t34_3_elite, t34_3_43, t34_3_fin,
+                  t34_3_fin_vet, t34_41, t34_42, t34_42m. 16 plates added (BALANCE.md 0zzzzzzzP). Not run [T].
+            N-537 OPEN 15:46 2026-12-06 mantletplate (run 5 alert robz_mantlet_gun_turret_tag on t34_2, kv1): cause is
+                  the sub-mod robz shrapnel canister, not the main mod. It holds stale whole-file copies of 48
+                  defs (build/gen_copies.js); 21 still have the one-string {tags "-turret mantlet_gun"} block, so
+                  the volume keeps turret when the sub-mod is on: kv1, kv1_42, kv1_guard, kv1s, kv1s_42,
+                  kv1s_guard, kv1_40, kv1_41, kv8_41, m5a1, m5a1_eng, su76, su76_guard, t26, t70, t70_guard,
+                  m3grant, t34_0, ot34_2, t34_2, t34_2_guard. Its m3grant.def copy also lacks the new plate block
+                  (the plate then has no turret tag; alert robz_mantlet_plate_no_turret covers it). Pick: rerun
+                  node "E:/RobZ Realism/robz shrapnel canister/build/gen_copies.js" before the pack (outside this
+                  job's write tree), then repack that sub-mod.
+            N-538 OPEN 15:46 2026-12-06 mantletplate: 38 mantlet rows (not wrecks) still have no mantlet_gun tag.
+                  kv1s mantlet2 x3 is a turret cheek on purpose; ho-ri_1 x2 and sdkfz250_11 carry gun. Model-only
+                  mantlets: ba11, m8grayhound, mk2daimler x3, np_sdkfz234_3, staghound_mk3, ho-ni_3, l335, l335c,
+                  l35lf, m18, wespe x2, hummel, m7 x2, mk6 x2, nashorn x3, m12gmc x2. A pierce there runs the
+                  mantlet rows (gun only) and also the spall rows; sdkfz7_2 mantlet carries turret, so its pierce
+                  runs the turret branch. List: E:/arsenal-tmp/wave23/mantletplate/census.out.txt. Pick: tag them
+                  mantlet_gun in the next round, after the plate test passes.
+            N-539 OPEN 15:46 2026-12-06 mantletplate: thin plate side effects [I]: a round through mantlet and plate
+                  shows "Penetration" twice (mantlet, then turret line); a rifle or MG round that pierces a thin
+                  mantlet (ostwind 7 mm, welberwind) goes on through the 0.1 mm plate and runs the turret bullet
+                  rows; HE never reaches the plate (stops on any plate of 2 mm and up). Pick: leave, the round is
+                  inside the turret then.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on
