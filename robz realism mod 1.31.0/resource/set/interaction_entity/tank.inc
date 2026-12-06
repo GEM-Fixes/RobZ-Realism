@@ -2291,7 +2291,8 @@
 				;{call "tear_turret_low"}
 				{tags add "energy_overload"}
 				{call "destroy_energy_overload"}
-				{impulse up 0.1 0.1 dir 6 0.1}
+				; 2026-12-06 owner: "Your pick" (remove the up part for tanks, keep a small sideways rock): no up part, dir capped at 1. Was: {impulse up 0.1 0.1 dir 6 0.1}
+				{impulse dir 1 0.1}
 			}
 			else min_energy  9
 			("robz_nx_check")	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (job noexplode)
@@ -2301,7 +2302,8 @@
 				;{call "tear_turret_low"}
 				{tags add "energy_overload"}
 				{call "destroy_energy_overload"}
-				{impulse up 0.1 0.1 dir 1 0.2}
+				; 2026-12-06 owner: "Your pick" (remove the up part for tanks, keep a small sideways rock): no up part. Was: {impulse up 0.1 0.1 dir 1 0.2}
+				{impulse dir 1 0.2}
 			}
 			else min_energy 6
 			;{if rand 0.6 {call "tear_turret_low"}}
@@ -2314,7 +2316,8 @@
 					{call "destroy_energy_overload"}
 				}
 			}
-			{impulse up 0.1 0.1 dir 0.7 0.2}
+			; 2026-12-06 owner: "Your pick" (remove the up part for tanks, keep a small sideways rock): no up part. Was: {impulse up 0.1 0.1 dir 0.7 0.2}
+			{impulse dir 0.7 0.2}
 			else min_energy 1
 			{ani_play "hit"}
 		}
@@ -2325,7 +2328,8 @@
 		;   not for defs with generated load tags (nx_gen): vehicle.inc _explosion makes their load blast
 		;   (robz_loadgate.inc). Was: the blast c4 5 r0 2.5 r1 10 and the load row below for every def of the class.
 		{if not tagged "nx_gen" {blastwave c4 5 r0 2.5 r1 10 offset 0 0 60}}
-		{impulse up 0.1}
+		; 2026-12-06 owner: "Your pick" (remove the up part for tanks, keep a small sideways rock): up only, off. Was: {impulse up 0.1}
+		;{impulse up 0.1}
 		{if tagged "nx_gen"
 			else tagged "ammo_overload"
 			{blastwave c4 2 r0 10 r1 20 offset 0 0 60}
@@ -2422,7 +2426,8 @@
 ;					{call "tear_turret"}
 ;				}
 ;			}
-			{impulse up 0.1 0.1 dir 4 0.1}
+			; 2026-12-06 owner: "Your pick" (remove the up part for tanks, keep a small sideways rock): no up part, dir capped at 1. Was: {impulse up 0.1 0.1 dir 4 0.1}
+			{impulse dir 1 0.1}
 			else min_energy 12
 			; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally" (owner Q1): a blast no longer throws a live medium tank turret (E over 12, 0.5);
 			;   the impulse stays. Was:
@@ -2432,11 +2437,14 @@
 ;					{call "tear_turret"}
 ;				}
 ;			}
-			{impulse up 0.1 0.1 dir 1.5 0.2}
+			; 2026-12-06 owner: "Your pick" (remove the up part for tanks, keep a small sideways rock): no up part, dir capped at 1. Was: {impulse up 0.1 0.1 dir 1.5 0.2}
+			{impulse dir 1 0.2}
 			else min_energy 9
-			{impulse up 0.1 0.1 dir 1 0.2}
+			; 2026-12-06 owner: "Your pick" (remove the up part for tanks, keep a small sideways rock): no up part. Was: {impulse up 0.1 0.1 dir 1 0.2}
+			{impulse dir 1 0.2}
 			else min_energy 7
-			{impulse up 0.1 0.1 dir 0.4 0.1}
+			; 2026-12-06 owner: "Your pick" (remove the up part for tanks, keep a small sideways rock): no up part. Was: {impulse up 0.1 0.1 dir 0.4 0.1}
+			{impulse dir 0.4 0.1}
 			else min_energy 1
 		;{ani_play "hit"}
 		}
@@ -2447,7 +2455,8 @@
 		;   not for defs with generated load tags (nx_gen): vehicle.inc _explosion makes their load blast
 		;   (robz_loadgate.inc). Was: the blast c4 10 r0 2.5 r1 10 and the load row below for every def of the class.
 		{if not tagged "nx_gen" {blastwave c4 10 r0 2.5 r1 10 offset 0 0 75}}
-		{impulse up 0.1 0.1 dir 0.2 0.1}
+		; 2026-12-06 owner: "Your pick" (remove the up part for tanks, keep a small sideways rock): off: _explosion keeps the direction of the event that called it, and has none on fire or timer paths, where dir pushes straight up [I]. Was: {impulse up 0.1 0.1 dir 0.2 0.1}
+		;{impulse up 0.1 0.1 dir 0.2 0.1}
 		{if tagged "nx_gen"
 			else tagged "ammo_overload"
 			{blastwave c4 2 r0 15 r1 25 offset 0 0 75}
@@ -2577,7 +2586,8 @@
 ;					{call "tear_turret"}
 ;				}
 ;			}
-			{impulse up 1.5 0.1 dir 2.5 0.1}
+			; 2026-12-06 owner: "Your pick" (remove the up part for tanks, keep a small sideways rock): no up part, dir capped at 1. Was: {impulse up 1.5 0.1 dir 2.5 0.1}
+			{impulse dir 1 0.1}
 			else min_energy 14
 			; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally" (owner Q1): a blast no longer throws a live heavy tank turret (E over 14, 0.3);
 			;   the impulse stays. Was:
@@ -2587,9 +2597,11 @@
 ;					{call "tear_turret"}
 ;				}
 ;			}
-			{impulse up 0.25 0.1 dir 0.35 0.1}
+			; 2026-12-06 owner: "Your pick" (remove the up part for tanks, keep a small sideways rock): no up part. Was: {impulse up 0.25 0.1 dir 0.35 0.1}
+			{impulse dir 0.35 0.1}
 			else min_energy 8
-			{impulse up 0.2 0.1 dir 0.3 0.1}
+			; 2026-12-06 owner: "Your pick" (remove the up part for tanks, keep a small sideways rock): no up part. Was: {impulse up 0.2 0.1 dir 0.3 0.1}
+			{impulse dir 0.3 0.1}
 			else min_energy 3
 		;{ani_play "hit"}
 		}
@@ -2600,7 +2612,8 @@
 		;   not for defs with generated load tags (nx_gen): vehicle.inc _explosion makes their load blast
 		;   (robz_loadgate.inc). Was: the blast c4 15 r0 2.5 r1 10 and the load row below for every def of the class.
 		{if not tagged "nx_gen" {blastwave c4 15 r0 2.5 r1 10 offset 0 0 75}}
-		{impulse up 0.1 0.1 dir 0.1 0.1}
+		; 2026-12-06 owner: "Your pick" (remove the up part for tanks, keep a small sideways rock): off: _explosion keeps the direction of the event that called it, and has none on fire or timer paths, where dir pushes straight up [I]. Was: {impulse up 0.1 0.1 dir 0.1 0.1}
+		;{impulse up 0.1 0.1 dir 0.1 0.1}
 		{if tagged "nx_gen"
 			else tagged "ammo_overload"
 			{blastwave c4 2 r0 20 r1 30 offset 0 0 75}

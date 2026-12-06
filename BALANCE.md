@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzN. Destroyed tanks no longer hop: no up push, sideways rock at most 1 m/s (2026-12-06)
 0zzzzzzzM. Vehicle auto smoke OFF by default for the player; AI and bots unchanged (2026-12-06)
 0zzzzzzzL. Rocket launchers: any round that pierces the tube cooks a loaded one off; no blast cook-off (2026-12-06)
 0zzzzzzzK. Light tanks: second shell_big fg hit row dropped, a big HE hit rolls once (2026-12-06)
@@ -191,6 +192,30 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
 
+## 0zzzzzzzN. Destroyed tanks no longer hop: no up push, sideways rock at most 1 m/s
+
+Owner 2026-12-06: "Your pick" to: remove the up part for tanks, keep a small sideways rock. Job launcherfix
+round 4. Records: E:/arsenal-tmp/wave23/launcherfix.records.md. Not run in the game [T].
+File: set/interaction_entity/tank.inc (light, medium, heavy tank blocks). Values in m/s (value, spread).
+
+| class  | event (blast energy)  | now           | was                      |
+|--------|-----------------------|---------------|--------------------------|
+| light  | blast_hit E > 30      | dir 1 0.1     | up 0.1 0.1 dir 6 0.1     |
+| light  | blast_hit E > 9       | dir 1 0.2     | up 0.1 0.1 dir 1 0.2     |
+| light  | blast_hit E > 6       | dir 0.7 0.2   | up 0.1 0.1 dir 0.7 0.2   |
+| light  | _explosion            | none          | up 0.1                   |
+| medium | blast_hit E > 30      | dir 1 0.1     | up 0.1 0.1 dir 4 0.1     |
+| medium | blast_hit E > 12      | dir 1 0.2     | up 0.1 0.1 dir 1.5 0.2   |
+| medium | blast_hit E > 9       | dir 1 0.2     | up 0.1 0.1 dir 1 0.2     |
+| medium | blast_hit E > 7       | dir 0.4 0.1   | up 0.1 0.1 dir 0.4 0.1   |
+| medium | _explosion            | none          | up 0.1 0.1 dir 0.2 0.1   |
+| heavy  | blast_hit E > 30      | dir 1 0.1     | up 1.5 0.1 dir 2.5 0.1   |
+| heavy  | blast_hit E > 14      | dir 0.35 0.1  | up 0.25 0.1 dir 0.35 0.1 |
+| heavy  | blast_hit E > 8       | dir 0.3 0.1   | up 0.2 0.1 dir 0.3 0.1   |
+| heavy  | _explosion            | none          | up 0.1 0.1 dir 0.1 0.1   |
+
+dir follows the blast direction (burst to vehicle); a burst under the hull can still lift by the dir value [I].
+Torn parts, turrets, armoured cars, cars, guns and soldiers unchanged. No chance or damage number changed.
 ## 0zzzzzzzM. Vehicle auto smoke OFF by default for the player; AI and bots unchanged
 
 Owner 2026-12-06: "Auto deploy smoke should be off by default". Job launcherfix round 3.

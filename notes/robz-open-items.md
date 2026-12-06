@@ -9263,6 +9263,21 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   a pierce without any press. A vehicle placed for the player in a mission: OFF. A player vehicle
                   taken over by the AI keeps robz_asv_off from its last player state [I]. game.log: no ROBZ-ALERT
                   robz_asv_on_off_both. Squad auto smoke: men without the order never drop smoke.
+            N-517 DONE [T] 08:57 2026-12-06 launcherfix round 4 [V file, T game]: owner "Your pick" to: remove the up
+                  part for tanks, keep a small sideways rock (whole vehicles hopped when destroyed). tank.inc blocks
+                  light, medium and heavy tank (blast_hit energy rows and _explosion): 13 whole-vehicle impulses, up
+                  part removed, dir capped at 1 m/s (light 6, medium 4 and 1.5, heavy 2.5 were higher). The up-only
+                  line (light _explosion) and the two dir-only _explosion lines (medium 0.2, heavy 0.1) are commented
+                  out: impulse dir follows the event direction, and with none (fire or timer path into _explosion) it
+                  is straight up (eIA_GameEntity.cpp:210-213 [V]). On blast_hit the direction runs burst to vehicle,
+                  so a burst below the hull can still lift by at most the dir value (1 m/s) [I]. imp() in
+                  damage_process_bullet_hit: all 27 uses are imp(0), no change. Tear pieces, turrets, armoured cars,
+                  cars, guns, humans untouched (list in the records). No chance or damage number changed, no alert (no
+                  condition added). ialint: same 25. BALANCE 0zzzzzzzN.
+            N-518 TEST 08:57 2026-12-06 launcherfix round 4 game checks: kill a light, a medium and a heavy tank with
+                  a big HE or a 150 mm burst beside it and with an ammo explosion (fire): no hop, at most a small
+                  sideways rock; turret and torn parts still fly. An HE burst under the belly: lift small [I].
+                  Armoured car and car kills unchanged. game.log: no new errors from tank.inc.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

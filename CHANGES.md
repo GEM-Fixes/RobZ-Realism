@@ -11,6 +11,14 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Destroyed tanks no longer hop (2026-12-06, not run)
+
+Owner 2026-12-06: "Your pick" to: remove the up part for tanks, keep a small sideways rock. Job launcherfix
+round 4. BALANCE 0zzzzzzzN.
+- tank.inc light, medium and heavy tank blocks: the whole-vehicle impulse on big blasts and ammo explosions has
+  no up part any more; the sideways push is at most 1 m/s (was up to 6). The three _explosion pushes are off.
+- Torn parts and turrets still fly; armoured cars, cars, guns and soldiers unchanged.
+
 ## Vehicle auto smoke OFF by default for the player (2026-12-06, not run)
 
 Owner 2026-12-06: "Auto deploy smoke should be off by default". Job launcherfix round 3. BALANCE 0zzzzzzzM.
