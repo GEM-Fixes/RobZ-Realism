@@ -4689,11 +4689,12 @@
 {"airborne_spawner"
 	{on "add_movement_sound" overload
 		; 2026-12-05 owner: "Clear up log errors". Was "vehicle/tracks/1" and "vehicle/engine/1" (no such sound, 24 log lines); now the plain tank defaults of tank/general_scripts_defines.inc.
-		{link_sound "move"				"vehicle/tracks/trackclank"}
-		{link_sound "engine"			"vehicle/engine/tank"		}
-		{link_sound "engine_end"		"vehicle/engine/tank_end"	}
-		{link_sound "exhaust"			"vehicle/engine/tank_up"	}
-		{link_sound "idle"			"vehicle/engine/tank"	}
+		; 2026-12-05 owner: "We moved the airborne sound remember?". The paradrop loop (flying_sound) is the only sound of this drop: these five links go to the silent folder vehicle/silent (0.5 s of silence, volume 0, no movement signal). Was the plain tank sounds of the line above (trackclank, tank, tank_end, tank_up, tank), set this morning. Not removed: the tank block links move and idle again at spawn (general_scripts_defines.inc), play_sound takes the first link of a name, so these keep the tank sounds out.
+		{link_sound "move"				"vehicle/silent"}
+		{link_sound "engine"			"vehicle/silent"}
+		{link_sound "engine_end"		"vehicle/silent"}
+		{link_sound "exhaust"			"vehicle/silent"}
+		{link_sound "idle"			"vehicle/silent"}
 		; 2026-12-04 owner: "Okay do the paradrop sound fixes. Make sure it continues to loop. It should have the highest priority." Was "vehicle/paraflight" (effects group).
 		{link_sound "flying_sound"		"environment/paradrop"}
 	}
@@ -4790,11 +4791,12 @@
 {"airborne_spawner_m1_57mm"
 	{on "add_movement_sound" overload
 		; 2026-12-05 owner: "Clear up log errors". Was "vehicle/tracks/1" and "vehicle/engine/1" (no such sound, 24 log lines); now the plain tank defaults of tank/general_scripts_defines.inc.
-		{link_sound "move"				"vehicle/tracks/trackclank"}
-		{link_sound "engine"			"vehicle/engine/tank"		}
-		{link_sound "engine_end"		"vehicle/engine/tank_end"	}
-		{link_sound "exhaust"			"vehicle/engine/tank_up"	}
-		{link_sound "idle"			"vehicle/engine/tank"	}
+		; 2026-12-05 owner: "We moved the airborne sound remember?". The paradrop loop (flying_sound) is the only sound of this drop: these five links go to the silent folder vehicle/silent (0.5 s of silence, volume 0, no movement signal). Was the plain tank sounds of the line above (trackclank, tank, tank_end, tank_up, tank), set this morning. Not removed: the tank block links move and idle again at spawn (general_scripts_defines.inc), play_sound takes the first link of a name, so these keep the tank sounds out.
+		{link_sound "move"				"vehicle/silent"}
+		{link_sound "engine"			"vehicle/silent"}
+		{link_sound "engine_end"		"vehicle/silent"}
+		{link_sound "exhaust"			"vehicle/silent"}
+		{link_sound "idle"			"vehicle/silent"}
 		; 2026-12-04 owner: "Okay do the paradrop sound fixes. Make sure it continues to loop. It should have the highest priority." Was "vehicle/paraflight" (effects group).
 		{link_sound "flying_sound"		"environment/paradrop"}
 	}
@@ -4851,11 +4853,12 @@
 {"airborne_spawner_m8_howitzer"
 	{on "add_movement_sound" overload
 		; 2026-12-05 owner: "Clear up log errors". Was "vehicle/tracks/1" and "vehicle/engine/1" (no such sound, 24 log lines); now the plain tank defaults of tank/general_scripts_defines.inc.
-		{link_sound "move"				"vehicle/tracks/trackclank"}
-		{link_sound "engine"			"vehicle/engine/tank"		}
-		{link_sound "engine_end"		"vehicle/engine/tank_end"	}
-		{link_sound "exhaust"			"vehicle/engine/tank_up"	}
-		{link_sound "idle"			"vehicle/engine/tank"	}
+		; 2026-12-05 owner: "We moved the airborne sound remember?". The paradrop loop (flying_sound) is the only sound of this drop: these five links go to the silent folder vehicle/silent (0.5 s of silence, volume 0, no movement signal). Was the plain tank sounds of the line above (trackclank, tank, tank_end, tank_up, tank), set this morning. Not removed: the tank block links move and idle again at spawn (general_scripts_defines.inc), play_sound takes the first link of a name, so these keep the tank sounds out.
+		{link_sound "move"				"vehicle/silent"}
+		{link_sound "engine"			"vehicle/silent"}
+		{link_sound "engine_end"		"vehicle/silent"}
+		{link_sound "exhaust"			"vehicle/silent"}
+		{link_sound "idle"			"vehicle/silent"}
 		; 2026-12-04 owner: "Okay do the paradrop sound fixes. Make sure it continues to loop. It should have the highest priority." Was "vehicle/paraflight" (effects group).
 		{link_sound "flying_sound"		"environment/paradrop"}
 	}

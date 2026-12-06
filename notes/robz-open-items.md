@@ -8608,12 +8608,33 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   gun; no unit stuck where it drove before, map edges); paradrop crate: paradrop loop still plays,
                   no tank engine heard over it; game.log free of "unknown terrain_pp type - snow" and
                   "vehicle/engine/1". Records: E:/arsenal-tmp/wave23/snowpath.records.md.
+                  CORRECTED 19:57 2026-12-05 (job kitsound), owner: "We moved the airborne sound remember?":
+                  part (2) reversed in intent. The five links now go to the new silent folder vehicle/silent; the
+                  paradrop loop is again the only drop sound. See N-285.
             N-256 OPEN 19:24 2026-12-05 duplicate entity defs (job logclean). 32 names with two defs of other
                   content (only one loads): 28 RobZ vs RobZ (np_sdkfz251_1 group, t34 x / xx, bur and bush_nor,
                   haversacks, breda_30, beretta_m_1934, vickers_mgun, ammo_mortar120_fg, helmet_usa_marine,
                   browningm2hb_m2_xx), 4 RobZ vs base (beret_eng, tree, wire_left_b, wire_right_b); type94 is
                   N-252. Fixing means removing or renaming one copy. OWNER choice: a job that compares each pair
                   and keeps the meant one; pick: yes, one pair at a time. List: logclean.records.md.
+                  19:57 2026-12-05 (job kitsound), owner: "fix issues and build tools as needed": 251/10 merged
+                  [T]: ("turret_speed_medium35") and ("ger_1x11_sight_visor1") added to the copy that loads
+                  (-vehicle/btr/np_sdkfz251_1/np_sdkfz251_10.def); car copy kept. Game check: turret traverse speed
+                  and gunsight of the Sd.Kfz. 251/10.
+            N-285 RESULT 19:57 2026-12-05 airborne drop sound + kit items with no entity (job kitsound).
+                  Owner: "We moved the airborne sound remember?", "Replace the kit items with no entity". DONE [T]:
+                  build/kitsound/kitsound.js (rerun safe, --check). (1) tank.inc airborne_spawner, _m1_57mm,
+                  _m8_howitzer: move, engine, engine_end, exhaust, idle -> sound/vehicle/silent (new folder.set +
+                  silent.wav, 0.5 s zeros, volume 0, no signal). Engine: play_sound takes the first link of a name
+                  (eIA_Generic.cpp:485-503) and is silent for a name with no link; a missing file logs "unknown sound
+                  file" (eDeviceSoundManager.cpp:433-441). The vehicle block calls add_movement_sound (overload here)
+                  before the tank block links move and idle at spawn, so a silent link was needed, commenting out
+                  would let the tank idle loop and track clank play. (2) 12 stuff files: bandoliers -> entity
+                  bandoliers; jap_army_helmetN_hatimaki (1, 3-11) -> jap_army_helmetN; mortar81.d832 ->
+                  ammo_mortar81_sm. refcheck REF_STUFF_ENTITY_MISSING now 0. OPEN: no helmet with headband model
+                  exists (hachimaki_1/_2 are headbands only); my pick keep the plain helmet. Game checks: each drop
+                  (plain, M1 57 mm, M8) plays only the paradrop loop to the end; no "unknown sound file" lines;
+                  jap charger rifle and charger smg wear a helmet. Records: E:/arsenal-tmp/wave23/kitsound.records.md.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzk. Airborne drop silent but for the paradrop loop; Sd.Kfz. 251/10 turret speed and sight (2026-12-05)
 0zzzzzz. Snow path removed from pather.set: undef ground blocks again, as in base (2026-12-05)
 0zzzzzy. Ostfront (ger2): engineering truck shovels; truck and mine disposal at 1.5 x other sides (2026-12-05)
 0zzzzzw. Check and Fix: Wanze six-tube Panzerschreck launcher; health level 275 % (2026-12-05)
@@ -164,6 +165,22 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzk. Airborne drop silent but for the paradrop loop; Sd.Kfz. 251/10 turret speed and sight
+
+Job kitsound. Script build/kitsound/kitsound.js. Records: E:\arsenal-tmp\wave23\kitsound.records.md. Undo: git.
+
+| unit / item            | value                      | was                        | now                      |
+| ---------------------- | -------------------------- | -------------------------- | ------------------------ |
+| airborne spawners (3)  | engine, track, idle sound  | tank sounds (12-05 a.m.)   | silent (vehicle/silent)  |
+| airborne spawners (3)  | movement signal of sound   | engine 25, tracks 20       | none (as before 12-05)   |
+| Sd.Kfz. 251/10         | turret bone speed          | engine default (no line)   | 0.0035                   |
+| Sd.Kfz. 251/10         | main visor vision          | armoredcar.ext default     | tank_main_ger_1x11       |
+
+Owner 2026-12-05: "We moved the airborne sound remember?" (spawners) and "fix issues and build tools as needed"
+(251/10: the loaded btr copy lacked the two macro lines of the ignored car copy, added 2026-11-18). The kit item
+fixes ("Replace the kit items with no entity") change only the model shown; protection comes from the stuff
+files and is unchanged. Game checks [T]: drop sound; 251/10 turret traverse time and gunsight range.
 
 ## 0zzzzzz. Snow path removed from pather.set: undef ground blocks again, as in base
 

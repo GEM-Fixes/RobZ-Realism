@@ -11,6 +11,28 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Airborne spawner sound corrected; kit items with no entity; Sd.Kfz. 251/10 macros (2026-12-05, not run)
+
+Script build/kitsound/kitsound.js (job kitsound, rerun safe, --check). No pack, nothing run in game.
+- Owner 2026-12-05: "We moved the airborne sound remember?". tank.inc, blocks airborne_spawner,
+  airborne_spawner_m1_57mm, airborne_spawner_m8_howitzer: the paradrop loop (flying_sound environment/paradrop,
+  untouched) is again the only sound of a drop. Links move, engine, engine_end, exhaust, idle -> new silent
+  folder sound/vehicle/silent (folder.set + silent.wav, 0.5 s of zero samples, volume 0, no movement signal).
+  Corrects the snowpath entry below, which pointed them at the plain tank engine and track sounds. Not
+  commented out: the tank block links move and idle again at spawn, and play_sound takes the first link of a
+  name, so removing the lines would bring back the tank idle loop and track clank.
+- Owner 2026-12-05: "Replace the kit items with no entity". 12 stuff files named an entity with no def
+  (refcheck REF_STUFF_ENTITY_MISSING, now 0): body/bandoliers armor_folgore_mg -> bandoliers (the def that
+  shows that model); head/jap_army_helmetN_hatimaki (N = 1, 3 to 11) -> jap_army_helmetN (no helmet with
+  headband model exists; the plain helmet of the same number); mortar81.d832.ammo ammo_mortar81_d832 ->
+  ammo_mortar81_sm (the 81/82 mm smoke round entity). Worn by: mp jap charger_rifle (helmet1),
+  charger_smg (helmet6); the rest and the D-832 round have no user.
+- Owner 2026-12-05: "fix issues and build tools as needed". np_sdkfz251_10 has two defs; the btr copy loads.
+  Added there the two lines only the car copy had: ("turret_speed_medium35") (turret speed 0.0035) and
+  ("ger_1x11_sight_visor1") (main visor vision tank_main_ger_1x11). Car copy kept.
+- All [T]. Open items N-285 (N-255, N-256 updated). BALANCE 0zzzzzzk. Records
+  E:/arsenal-tmp/wave23/kitsound.records.md.
+
 ## Snow path removed from pather.set; airborne spawner sound paths (2026-12-05, not run)
 
 Owner 2026-12-05: "Remove the snow path"; earlier the same day: "Clear up log errors". Script
@@ -26,6 +48,8 @@ build/snowpath/snowpath.js (job snowpath, rerun safe, --check).
   the plain tank defaults of tank/general_scripts_defines.inc (tracks/trackclank, engine/tank, tank_end,
   tank_up). flying_sound environment/paradrop unchanged. No script branch added.
 - All [T]. Open items N-255. BALANCE 0zzzzzz. Records E:/arsenal-tmp/wave23/snowpath.records.md.
+- Corrected 2026-12-05 (job kitsound, owner: "We moved the airborne sound remember?"): the five airborne
+  spawner links now go to the silent folder vehicle/silent, not the tank sounds; see the entry above.
 
 ## Game log clean-up: missing crater, smoke material, wrong spawn and ammo names (2026-12-05, not run)
 

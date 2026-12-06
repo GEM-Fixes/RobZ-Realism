@@ -1,0 +1,19 @@
+; =====================================================================================================
+; sound/vehicle/silent - RobZ Realism: a deliberate silent sound
+; -----------------------------------------------------------------------------------------------------
+; 2026-12-05 owner: "We moved the airborne sound remember?". Was: none (new folder, job kitsound).
+; Used by the airborne spawner blocks in set/interaction_entity/tank.inc for the link names move,
+; engine, engine_end, exhaust and idle, so the paradrop loop is the only sound of a drop. A link to a
+; missing folder would log "unknown sound file" on every play; no link at all would let the tank
+; block links (tank engine, track clank) play. silent.wav is 0.5 s of zero samples (PCM 16 bit mono
+; 22050 Hz, as the other mod sounds).
+;
+; tag      effects = same volume group as the other vehicle sounds
+; volume   0.0     = silent even if the file were replaced
+; no signal line   = it alerts nobody (the engine and track folders send a movement signal)
+; =====================================================================================================
+{sound
+	{tag effects}
+	{loudness "default"}
+	{volume 0.0}
+}

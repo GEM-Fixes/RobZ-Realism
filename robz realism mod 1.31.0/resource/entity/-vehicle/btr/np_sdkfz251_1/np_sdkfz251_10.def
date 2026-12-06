@@ -175,6 +175,8 @@
 		("car_trace" fx("tracewheel02") step(0.09) wheell("wlf") wheelr("wrf") bonel("FXtraceL1") boner("FXtraceR1"))
 	}
 	{mass 8500}
+	("turret_speed_medium35")	; 2026-12-05 owner: "fix issues and build tools as needed". Was missing here: the engine keeps this copy (btr before car), the line was only in the car copy (macro remap 2026-11-18): turret speed 0.0035 (properties/vehicle.ext).
+	("ger_1x11_sight_visor1")	; 2026-12-05 owner: "fix issues and build tools as needed". Was missing here: the engine keeps this copy (btr before car), the line was only in the car copy (macro remap 2026-11-18): main visor vision tank_main_ger_1x11 on bone visor1 (properties/vehicle.ext).
 	{tag "sgf_10 sgr_8"}	; SAFETYGEN: hidden wear pool rungs, front 10 mm, rear 8 mm (tools/safetygen; regenerated, do not edit) ; 2026-12-04 owner: 137.1 do - safety pool rung tags from the armour of today (tools/safetygen)
 	{tag "robz_he_load"}	; 2026-12-04 owner: "units that do not have meaningful amounts of explosives like half tracks should not explode" (noexplode: shells 37 mm)
 	{tag "robz_nxt_120 robz_nxr_68 robz_ckv robz_pm_btr_np_sdkfz251_1_np_sdkfz251_10 robz_prk_47 robz_cksa robz_cktail robz_cks_8 robz_cki_s_bullet37_ger_ap"}	; LOADGATE 2026-12-04 owner: "set blast loads thresholds and sizes based on individual vehicles and their base loads": base 4.2 kg (count 260.08, other 0), explodes over 2 kg = count 123.85 (bucket 120), 61.92 counts per kg (bucket 68); was the gate robz_he_load over 37.5; cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 44.8 kg, events s8 + small arms, box 0 kg, mass none, slow tail after the fast cook-off ("Yes, tanks too"). build/loadgate/loadgate_gen.js, regenerated, do not edit
