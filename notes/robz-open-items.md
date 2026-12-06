@@ -9177,10 +9177,12 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   heavy / armoredcar.inc before the first and after the last row, alert robz_hl_once_stale. No roll,
                   damage or tag outside %staff was repeated (only sound rolls). BALANCE 0zzzzzzzI. Records:
                   E:/arsenal-tmp/wave23/effdiag.records.md.
-            N-501 QUESTION 06:35 2026-12-06 effdiag [V file]: tank/tank_light.inc has two rows staff(shell_big fg)
+            N-501 ANSWERED / DONE [T] 08:25 2026-12-06 launcherfix (owner "yes", Set 226). Was: QUESTION 06:35
+                  2026-12-06 effdiag [V file]: tank/tank_light.inc has two rows staff(shell_big fg)
                   (about l.1890 and l.2040, different values), so a shell_big fg hit on a light tank rolls spall, seat
                   kills and ammo fire twice. The same fault in tank_heavy.inc was commented out 2026-12-04. Pick:
                   comment out the second, weaker row (keep the first), as done for heavy.
+                  Done: tank_light.inc l.2035-2066, row commented out (not deleted), see N-512.
             N-502 FOUND 06:35 2026-12-06 effdiag [V engine code]: a mission {Tags} line replaces all instance tags
                   of the unit (eSceneSerialize.cpp ApplyTagRecords -> eGameEntity::SetTags, m_tags = tags), so the
                   def {tag} lines (LOADGATE robz_ckv / robz_pm_* / robz_prk_* / robz_nxt_*, SAFETYGEN sgf_* / sgr_*)
@@ -9208,10 +9210,34 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   ricochet) and the Pz II F has no smoke launcher. S33: both robz_pierce_ko_twice are one 88 mm round
                   knocking out by ammo fire on body1 and again by damage count on engine; robz_open_dead_vehicle is a
                   KV-2 whose ammo blew up between the burst and its 0.05 s roll: guards worked.
-            N-511 Q 08:03 2026-12-06 effdiag2 (owner): a rifle bullet breaks a rocket launcher (BM-13 rails, 2 mm,
+            N-511 ANSWERED / DONE [T] 08:25 2026-12-06 launcherfix (see N-512). Was: Q 08:03 2026-12-06 effdiag2
+                  (owner): a rifle bullet breaks a rocket launcher (BM-13 rails, 2 mm,
                   robz_rocket_launchers.inc "break any hit"); case E21-002 expected it not to. Should rifle and MG
                   bullets break launchers? Pick: yes, keep it (a holed rail or rocket motor is real, "easy to break");
                   the test case changes instead.
+                  Owner 2026-12-06: "yes but it should require penetration of the ammo if it's loaded as the
+                  cutoff for the no explosion cook off". Bullets keep breaking launchers (no change).
+            N-512 DONE [T] 08:25 2026-12-06 launcherfix [V file, T game]: (A) robz_rocket_launchers.inc: the
+                  direct-hit cook-off of a loaded launcher (round class 2 and up, chance 1, unchanged) now also needs
+                  the round to pierce the tube volume: the test moved from {on bullet_hit} (runs before the pen
+                  test) to a new {on pierce} (round passed the tube wall or rail into the rockets), blocks robz_rl
+                  and m4calliope. Any hit still breaks the launcher. HE (fg) rounds never pierce (engine
+                  detonationThickness 2): their direct hit only breaks it; their blast line (E over 4 on a tube)
+                  is unchanged. The rocket casing has no own volume (bm13.mdl), so the tube volume is the only
+                  plate tested [I]; no casing figure added. New alert robz_rl_pierce_fg. (B) tank_light.inc:
+                  second staff(shell_big fg) row commented out (N-501). ialint: 25 findings before and after,
+                  identical. BALANCE 0zzzzzzzJ, 0zzzzzzzK. Records: E:/arsenal-tmp/wave23/launcherfix.records.md.
+            N-513 Q 08:25 2026-12-06 launcherfix (owner): does the penetration cutoff also cover the blast
+                  line (a burst of E over 4 on a tube cooks a loaded launcher off with no penetration) and rifle /
+                  MG rounds that pierce the tube (class under 2, today they only break it)? Pick: keep both as
+                  now: a very close heavy burst is the 2026-12-05 "high energy very close" order, and a rifle
+                  round is not taken to set a rocket off.
+            N-514 TEST 08:25 2026-12-06 launcherfix game checks: loaded BM-13, side shot on the rails: 7.92 mm
+                  rifle: Main gun damaged, no events; 76 mm or 75 mm AP (pierces 2 mm): 16 events, launcher
+                  destroyed at 7.5 s; 75 mm HE direct hit on the rails: broken only, no events (unless its blast
+                  is over E 4 on the tube volume); empty (after a salvo): AP only breaks it. Light tank hit by a
+                  shell_big fg round (105 mm HE): one shell_big fg row runs (trace: one spall / kill roll set).
+                  game.log: no ROBZ-ALERT robz_rl_pierce_fg.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

@@ -1202,3 +1202,17 @@ N-500). Nothing has run in the game [T]; it should never print.
 |                       | tank_heavy.inc, tank_armoredcar.inc, {on      | hit started: the clear after the last   |
 |                       | bullet_hit} before the first class row (one   | class row did not run; cleared and the  |
 |                       | test per hit)                                 | popup shown anyway                      |
+
+## Launcher cook-off needs a pierce, launcherfix (main mod, robz_rocket_launchers.inc, 2026-12-06)
+
+Owner 2026-12-06 (N-511): "yes but it should require penetration of the ammo if it's loaded as the cutoff
+for the no explosion cook off". The direct-hit cook-off test moved from {on bullet_hit} to a new {on pierce} of the tube
+volume (blocks robz_rl and m4calliope); BALANCE.md 0zzzzzzzJ, open items N-512. Nothing has run in the game [T];
+it should never print.
+
+| alert                 | where                                         | means                                   |
+|-----------------------|-----------------------------------------------|-----------------------------------------|
+| robz_rl_pierce_fg     | robz_rocket_launchers.inc define              | an fg (HE) round gave a pierce event on |
+|                       | robz_rl_hit_round, first test (one stuff test | a tube: the engine was read as stopping |
+|                       | per pierce of a tube)                         | fg rounds on any plate of 2 mm and up;  |
+|                       |                                               | the cook-off test runs for it anyway    |

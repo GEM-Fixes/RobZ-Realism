@@ -23,7 +23,16 @@
 ;                                                          0.0002 (the ring guard of robz_gun_wear.inc) on a tube
 ;                                                          volume breaks the launcher: repairable, cannot fire
 ;   cook-off, direct hit         round class 2 and up      class ladder of robz_gun_bighit.inc: shells of 50 mm class
-;                                                          and up (HE, AP), HEAT of cumulative_small and up; chance 1
+;                                that pierces the tube     and up, HEAT of cumulative_small and up; chance 1. Tested
+;                                                          in {on pierce} of the tube volume: the round passed the
+;                                                          tube wall or rail into the loaded rockets. HE (fg) rounds
+;                                                          never pierce (detonationThickness 2): no direct-hit
+;                                                          cook-off, their blast line below still applies
+; 2026-12-06 owner (N-511, launcherfix): "yes but it should require penetration of the ammo if it is loaded as the cutoff for the no explosion cook off"
+;   (it is written out). Was: the class test ran in {on bullet_hit}, before the pen test, so any class 2 round
+;   that touched a tube cooked the rockets off, pierced or not. Bullets, fragments and every other hit still only
+;   break the launcher. Casing of the rocket: no own volume in the models (bm13.mdl has none), so the tube volume
+;   is the only plate the round must pass [I]; no casing figure added. Chances unchanged.
 ;   cook-off, blast              min_energy 4              blast energy on a tube volume (the line the nebelwerfer
 ;                                                          block of cannon.inc already uses on the body); chance 1
 ;   loaded                       not tagged rl_fired       rl_fired is set by the first shot of a salvo; it is taken
@@ -35,8 +44,9 @@
 ;                                                          robz_cookoff.inc
 ;   after the cook-off           launcher destroyed        the rockets burst in the rails; Calliope: rack torn off
 ;                                                          (the old tear_guns)
-;   No new blast figure: each warhead event is the own blast of the rocket. No explosion from contact (only bullet_hit and
-;   blast act). An empty launcher (rl_fired) never cooks off. Nothing here throws a turret or starts a fuel fire.
+;   No new blast figure: each warhead event is the own blast of the rocket. No explosion from contact (only bullet_hit,
+;   pierce and blast act). An empty launcher (rl_fired) never cooks off. Nothing here throws a turret or starts a fuel
+;   fire. (2026-12-06 launcherfix: pierce added to the list, was: only bullet_hit and blast act.)
 ;
 ; ---- runtime tags --------------------------------------------------------------------------------------------------
 ;   rl_fired    fired since the last reload (counted empty)        rl_cooked   the load has cooked off (once)
@@ -49,6 +59,9 @@
 ; ALERT robz_rl_count_missing: a launcher cooked off but its def has no robz_rln_ row here; no rocket events.
 ; ALERT robz_rl_cook_unarmed: a loaded launcher took a cook-off hit but its def has neither robz_rlck nor robz_rl_nock;
 ;   it only breaks. Land Mattress and Type 4 20 cm carry robz_rl_nock (no item blast row, they only break, silent).
+; ALERT robz_rl_pierce_fg (2026-12-06 launcherfix): an fg (HE) round gave a pierce event on a tube volume. The engine
+;   stops fg rounds on any plate of 2 mm and up and gives them no pierce (eBullet.cpp detonationThickness test), so
+;   this should never show; the cook-off test then runs for it as for any round. Costs one stuff test per pierce.
 ; =====================================================================================================================
 
 ; ---- break -------------------------------------------------------------------------------------------------------
@@ -172,8 +185,12 @@
 )
 
 ; ---- hits on a tube volume ----------------------------------------------------------------------------------------
-; robz_rl_hit_round: the round of a direct hit on a tube; class 2 and up tries the cook-off
+; robz_rl_hit_round: the round that pierced a tube (called from {on pierce}); class 2 and up tries the cook-off
+;   2026-12-06 launcherfix (owner N-511, see the header): was called from {on bullet_hit}, the round of any direct hit
 (define "robz_rl_hit_round"
+	{if stuff "fg"
+		{con "ROBZ-ALERT robz_rl_pierce_fg: an fg (HE) round pierced a launcher tube, read as never possible, the cook-off test runs for it, in robz_rocket_launchers.inc robz_rl_hit_round"}
+	}
 	{tags remove "rl_hi"}
 	("robz_rgb_ge2" t(rl_hi))
 	{if tagged "rl_hi"
@@ -187,6 +204,16 @@
 		{if tagged "robz_rl_on"
 			{if volume "gun"
 				("robz_rl_break_gun")
+				;("robz_rl_hit_round")	; 2026-12-06 owner (N-511, launcherfix): "yes but it should require penetration of the ammo if it is loaded as the cutoff for the no explosion cook off": the cook-off test moved to {on pierce} below. Was: active here
+			}
+		}
+	}
+	; 2026-12-06 owner (N-511, launcherfix): "yes but it should require penetration of the ammo if it is loaded as the cutoff for the no explosion cook off"
+	;   (it is written out): a loaded launcher cooks off only when the round pierces the tube volume into the rockets.
+	;   New handler, was: none (the test ran in bullet_hit).
+	{on pierce
+		{if tagged "robz_rl_on"
+			{if volume "gun"
 				("robz_rl_hit_round")
 			}
 		}
@@ -232,6 +259,16 @@
 		{if tagged "robz_rl_on"
 			{if volume "guns"
 				("robz_rl_break_guns")
+				;("robz_rl_hit_round")	; 2026-12-06 owner (N-511, launcherfix): "yes but it should require penetration of the ammo if it is loaded as the cutoff for the no explosion cook off": the cook-off test moved to {on pierce} below. Was: active here
+			}
+		}
+	}
+	; 2026-12-06 owner (N-511, launcherfix): "yes but it should require penetration of the ammo if it is loaded as the cutoff for the no explosion cook off"
+	;   (it is written out): the rack cooks off only when the round pierces a tube volume into the rockets.
+	;   New handler, was: none (the test ran in bullet_hit).
+	{on pierce
+		{if tagged "robz_rl_on"
+			{if volume "guns"
 				("robz_rl_hit_round")
 			}
 		}

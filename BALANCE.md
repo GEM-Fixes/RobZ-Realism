@@ -14,6 +14,8 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzK. Light tanks: second shell_big fg hit row dropped, a big HE hit rolls once (2026-12-06)
+0zzzzzzzJ. Rocket launcher cook-off on a direct hit needs the round to pierce the tube (2026-12-06)
 0zzzzzzzI. Hit popups once per hit; first effect test run diagnosed, no chance changed (2026-12-06)
 0zzzzzzzH. Auto smoke: 5 s countdown after stun / knockdown; stopped by bail-out, hull damage, death (2026-12-06)
 0zzzzzzzG. Price rows: jap bazooker3, eng squadleader2; Johnson MG item auto rifle; elite rules declined (2026-12-06)
@@ -187,6 +189,37 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
 
+## 0zzzzzzzK. Light tanks: second shell_big fg hit row dropped, a big HE hit rolls once
+
+Owner 2026-12-06: "yes" (Set 226, N-501). Job launcherfix. Records: E:/arsenal-tmp/wave23/launcherfix.records.md.
+Not run in the game [T]. File: set/interaction_entity/tank/tank_light.inc {on bullet_hit}, row commented out.
+
+| value (light tank, shell_big fg hit)    | now                  | was                          |
+|-----------------------------------------|----------------------|------------------------------|
+| rows that roll                          | 1 (first row)        | 2 (first + second)           |
+| second row: spall / seat kills          | none                 | 0.25 / 0.3 each, extra roll  |
+| second row: ammo fire body / turret     | none                 | 0.15 / 0.10, extra roll      |
+| first row (body 0.8, spall 0.7, kills   | unchanged            | unchanged                    |
+| 0.7, ammo fire 0.20 / 0.20, tank 1.0)   |                      |                              |
+
+## 0zzzzzzzJ. Rocket launcher cook-off on a direct hit needs the round to pierce the tube
+
+Owner 2026-12-06 (N-511): "yes but it should require penetration of the ammo if it's loaded as the cutoff
+for the no explosion cook off". Job launcherfix. Records: E:/arsenal-tmp/wave23/launcherfix.records.md. Not run in
+the game [T]. File: set/interaction_entity/robz_rocket_launchers.inc (blocks robz_rl and m4calliope).
+
+| hit on a loaded launcher tube           | now                  | was                          |
+|-----------------------------------------|----------------------|------------------------------|
+| rifle / MG bullet, fragment             | breaks, no cook-off  | the same                     |
+| class 2+ round that pierces the tube    | breaks, cook-off 1.0 | the same                     |
+| (AP 50 mm class and up, HEAT jet)       |                      |                              |
+| class 2+ round that does not pierce     | breaks, no cook-off  | breaks, cook-off 1.0         |
+| (every HE / fg round: stopped by 2 mm)  |                      |                              |
+| blast E over 4 on a tube                | cook-off 1.0         | the same (open N-513)        |
+| empty launcher (rl_fired)               | breaks only          | the same                     |
+
+The rocket casing has no own volume in the models, so the tube volume is the only plate the round must pass [I].
+No chance, event count or blast figure changed.
 ## 0zzzzzzzI. Hit popups once per hit; first effect test run diagnosed, no chance changed
 
 Owner 2026-12-06: "Plan out a testing editor scenario so you can confirm all the blast and penetration systems

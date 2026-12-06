@@ -2032,35 +2032,38 @@
 		hit_tank__tank_destroy(0)
 		hit_engine__engine_brake(0)
 	)
-	("damage_process_bullet_hit"
-		staff(shell_big fg)
-
-		hit_body__explosive(0)
-		hit_body__engine_burn(0)
-		hit_body__body_destroy(0)
-		hit_body__body_brake(0)
-
-		hit_tank__inter_spall(0.25)
-		hit_tank__kill_charger(0.3)
-		hit_tank__kill_gunner(0.3)
-		hit_tank__kill_driver(0.3)
-		hit_tank__kill_commander(0.3)
-		hit_tank__kill_gunner2(0.3)
-
-		hit_body__ammo_fire(0.15)
-		hit_turret__ammo_fire(0.10)
-		;--------------------------
-		hit_body__engine_brake(0)
-		crew_shock_time(8)
-		;--------------------------
-		hit_turret__explosive(0)
-		hit_turret_front__gun_brake(0)
-		hit_turret__turret_destroy(0)
-		hit_turret__turret_brake(0)
-		imp(0)
-		hit_tank__tank_destroy(0)
-		hit_engine__engine_brake(0)
-	)
+	; 2026-12-06 owner (Set 226, N-501, launcherfix): "yes" to: comment out the second, weaker staff(shell_big fg)
+	;   row and keep the first, as done for tank_heavy.inc. A shell_big fg hit rolled spall, seat kills and ammo fire
+	;   twice. Was: this row active (spall 0.25, kills 0.3, ammo fire 0.15 / 0.10, crew shock 8).
+;	("damage_process_bullet_hit"
+;		staff(shell_big fg)
+;
+;		hit_body__explosive(0)
+;		hit_body__engine_burn(0)
+;		hit_body__body_destroy(0)
+;		hit_body__body_brake(0)
+;
+;		hit_tank__inter_spall(0.25)
+;		hit_tank__kill_charger(0.3)
+;		hit_tank__kill_gunner(0.3)
+;		hit_tank__kill_driver(0.3)
+;		hit_tank__kill_commander(0.3)
+;		hit_tank__kill_gunner2(0.3)
+;
+;		hit_body__ammo_fire(0.15)
+;		hit_turret__ammo_fire(0.10)
+;		;--------------------------
+;		hit_body__engine_brake(0)
+;		crew_shock_time(8)
+;		;--------------------------
+;		hit_turret__explosive(0)
+;		hit_turret_front__gun_brake(0)
+;		hit_turret__turret_destroy(0)
+;		hit_turret__turret_brake(0)
+;		imp(0)
+;		hit_tank__tank_destroy(0)
+;		hit_engine__engine_brake(0)
+;	)
 	{tags remove "rhl_once"}	; 2026-12-06 effdiag: clear the once-per-hit tag of the shared hit blocks (was: no tag)
 }; end of bullet_hit
 

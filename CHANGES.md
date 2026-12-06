@@ -11,6 +11,17 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Launcher cook-off needs a pierce; light tank big HE row once (2026-12-06, not run)
+
+Owner 2026-12-06 (N-511): "yes but it should require penetration of the ammo if it's loaded as the cutoff
+for the no explosion cook off". Owner 2026-12-06: "yes" (Set 226, N-501). Job launcherfix. Records:
+E:/arsenal-tmp/wave23/launcherfix.records.md. BALANCE 0zzzzzzzJ, 0zzzzzzzK.
+- robz_rocket_launchers.inc: a loaded launcher cooks off on a direct hit only when the round (class 2 and up, as
+  before) pierces the tube volume (new {on pierce}; was {on bullet_hit}, before the pen test). HE direct hits now
+  only break it; the blast line (E over 4) is unchanged. Any hit still breaks the launcher.
+- tank/tank_light.inc: the second, weaker staff(shell_big fg) row is commented out; a big HE hit rolls once.
+- New alert robz_rl_pierce_fg (notes/robz-script-alerts.md).
+
 ## Hit popups once per hit; first effect test run diagnosed (2026-12-06, not run)
 
 Owner 2026-12-06: "Plan out a testing editor scenario so you can confirm all the blast and penetration systems

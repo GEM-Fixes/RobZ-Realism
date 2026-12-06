@@ -43,6 +43,10 @@ empty is missed until the next shot; for the Calliope the reserve test counts th
 | after the cook-off  | launcher component destroyed at 7.5 s   | Calliope: the old tear_guns (rack torn off)    |
 | Calliope armour     | break_armor of the rack now breaks it   | was tear_guns (rack torn off for good)         |
 
+Change 2026-12-06 (job launcherfix, owner N-511: "yes but it should require penetration of the ammo if it's
+loaded as the cutoff for the no explosion cook off"): the direct-hit cook-off also needs the round to pierce the
+tube volume ({on pierce}, was {on bullet_hit}); HE (fg) direct hits only break. Blast line unchanged (N-513).
+
 No explosion from contact. Nothing here throws a turret or starts a fuel fire. A carrier vehicle follows its own
 rules (Calliope tank, Katusha truck); the launcher is only its rack.
 
