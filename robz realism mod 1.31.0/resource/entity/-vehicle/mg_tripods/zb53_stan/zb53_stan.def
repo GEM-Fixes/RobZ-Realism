@@ -8,7 +8,8 @@
 	{Weaponry
 		{place "mgun"
 			{type "mgun_main"}
-			{weapon "zb53" filled}
+			;{weapon "zb53" filled}
+			{weapon "zb53_mount" filled}	; 2026-12-06 owner (on "DS, M1919 and ZB 53 stands onto their own mount versions (mount accuracy, 9 s reload)? and fix the second PG-1 boat in the same batch"): "Yes, mount versions" job standmount S5: mount version: accuracy_mgun -> accuracy_mgun_mount, reload 8 -> 9 s, tripod burst table; ammo item, belt 100, damage, range 150, rate of fire, model and sounds come from zb53 unchanged; vehicles keep zb53; was {weapon "zb53" filled}
 		}
 	}
 	{extender "inventory"

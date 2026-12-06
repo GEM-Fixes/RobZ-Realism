@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzF. Stand MGs on their mount weapons: DS-39, M1919, ZB 53; second PG-1 boat MG abm (2026-12-06)
 0zzzzzzzE. Weapon macro outliers: abm rungs, accuracy macros, AA and howitzer aim waits; rifle grenades (2026-12-06)
 0zzzzzzzD. Rifle family classes: rifle grenadiers, SKS, Johnson LMG; lunge mine; sniper CW; Japanese snipers (2026-12-06)
 0zzzzzzzC. Breda-SAFAT and Type 92 magazine 250; Breda-SAFAT card 130; T-70 cards + 20 MP (2026-12-05)
@@ -182,6 +183,38 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzF. Stand MGs on their mount weapons: DS-39, M1919, ZB 53; second PG-1 boat MG abm
+
+Owner 2026-12-06, on the question "DS, M1919 and ZB 53 stands onto their own mount versions
+(mount accuracy, 9 s reload)? and fix the second PG-1 boat in the same batch": "Yes, mount versions".
+Script build/standmount/standmount.js (job standmount), 19 edits in 11 files and one new weapon file, old lines kept
+as comments. Records: E:/arsenal-tmp/wave23/standmount.records.md. Not run in the game [T].
+
+The stand units now fire the mount version of their MG; the vehicles keep the base weapon file.
+
+| stand unit (entity/-vehicle/)       | weapon was     | now                 | reload s | accuracy macro            |
+|-------------------------------------|----------------|---------------------|----------|---------------------------|
+| cannon/degtyarev_stan (+ _fix)      | ds             | ds_mount            | 12 -> 9  | mgun -> mgun_mount        |
+| cannon/browning_stan (+ _fix)       | browning_m19   | browning_m19_mount  | 12 -> 9  | mgun -> mgun_mount        |
+| mg_tripods/zb53_stan                | zb53           | zb53_mount (new)    | 8 -> 9   | mgun -> mgun_mount        |
+
+| weapon             | burst table was                              | now                                     |
+|--------------------|----------------------------------------------|-----------------------------------------|
+| ds_mount           | 100 97.5 95 92.5 90 85 80 70 50 30 10        | 100 97.5 95 92.5 90 85 80 70 60 40 20   |
+| browning_m19_mount | 100 97 94 91 88 85 82 75 70 50 30 10         | 100 97 94 91 88 85 82 75 70 60 40 20    |
+| zb53_mount         | 100 96.5 93 89.5 86 80 70 55 40 25           | 100 96.5 93 89.5 86 82.5 79 70 60 40 20 |
+
+- Range: the DS and M1919 stands go from 130 (LMG class of mgun.pattern) to 150, the mounted MG class that
+  ds_mount and browning_m19_mount already set (as the maxim, sg_43_mount and zb53 stands). zb53 was 150 already.
+- Unchanged: ammo item, belt (ds 250, browning_m19 250, zb53 100), damage, rate of fire, model, sounds, the box
+  ammunition of each stand (total ammo the same).
+- Mission files that saved the old weapon by name on a placed stand (the saved name wins on load): 3v3_malmedy
+  01.mi (one browning_stan) and 8v8_mogilev 0.mi (three degtyarev_stan_fix) renamed the same way.
+- zb53_mount also added to the jam model script (human_jam_models.inc), the weapon name text ("TK vz. 37
+  mounted") and the range scale rules members list.
+- pg1_single (single-player copy of the PG-1 boat): the pg1.def fix of 0zzzzzzzE: (include
+  "/properties/robz/armor.inc"), local abm_mgun 16/0.5/4/0.8/1.2/2.0, ("abm_mgun") on the MG place.
 
 ## 0zzzzzzzE. Weapon macro outliers fixed: abm rungs, accuracy macros, AA and howitzer aim waits; rifle grenades
 

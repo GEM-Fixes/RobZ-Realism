@@ -321,7 +321,8 @@
 			 "type96_mg" "type96_mg_bayonet" "type97_mg" "type97_mg_optic" "type97sniper" "type99_mg" "type99_mg_scoped" "type99lmg"
 			 "type99rifle" "type99rifle_bayonet" "type99rifle_bayonet_vet" "type99rifle_vet" "type99sniper" "type_4_rifle"
 			 "type_97_antitank" "valter" "vickers_k" "vickers_mgun" "vickers_mki" "vickers_mkiv" "vsg" "webley" "welrod" "zb24_s" "zb30"
-			 "zb53" "zb_24rifle" "zb_30lmg" "zb_vz26"}
+			 ;"zb53" "zb_24rifle" "zb_30lmg" "zb_vz26"}
+			 "zb53" "zb53_mount" "zb_24rifle" "zb_30lmg" "zb_vz26"}	; 2026-12-06 owner (on "DS, M1919 and ZB 53 stands onto their own mount versions (mount accuracy, 9 s reload)? and fix the second PG-1 boat in the same batch"): "Yes, mount versions" job standmount R8: zb53_mount in the small_arms members (mounted MG 150, as ds_mount and browning_m19_mount); was "zb53" "zb_24rifle" "zb_30lmg" "zb_vz26"}
 		{note "class ranges 55-150 m [V]"}
 		{exception "beam_rifle" {why "file range 100 vs group 90"}}
 		{exception "boyes" {why "speed 884 = W Mk II; 747 = W Mk I (speed scale 1.18 vs class median 1.00) [W disagree]"}}

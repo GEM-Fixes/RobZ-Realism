@@ -11,6 +11,17 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Stand MGs on their mount weapons; second PG-1 boat MG abm (2026-12-06, not run)
+
+Owner 2026-12-06, on the question "DS, M1919 and ZB 53 stands onto their own mount versions
+(mount accuracy, 9 s reload)? and fix the second PG-1 boat in the same batch": "Yes, mount versions".
+Script build/standmount/standmount.js (job standmount). Records: E:/arsenal-tmp/wave23/standmount.records.md.
+- degtyarev_stan (+_fix) on ds_mount, browning_stan (+_fix) on browning_m19_mount, zb53_stan on the new
+  zb53_mount: mount accuracy, 9 s reload, tripod burst table; DS and M1919 stands range 130 -> 150.
+  Vehicles keep ds, browning_m19, zb53. Placed stands in 3v3_malmedy and 8v8_mogilev renamed too.
+- zb53_mount in the jam model script, the weapon text and the range scale rules.
+- pg1_single gets the pg1 MG abm fix (armor.inc include, local abm_mgun). BALANCE 0zzzzzzzF.
+
 ## Weapon macro outliers fixed; rifle grenades 20 % tighter (2026-12-06, not run)
 
 Owner 2026-12-06 on the macrodev audit: "Fix all of them as you suggest for the above."

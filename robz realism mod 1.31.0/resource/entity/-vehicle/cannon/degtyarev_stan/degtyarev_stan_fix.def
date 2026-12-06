@@ -14,7 +14,8 @@
 	{Weaponry
 		{place "mgun"
 			{type "mgun_main"}
-			{weapon "ds" filled}
+			;{weapon "ds" filled}
+			{weapon "ds_mount" filled}	; 2026-12-06 owner (on "DS, M1919 and ZB 53 stands onto their own mount versions (mount accuracy, 9 s reload)? and fix the second PG-1 boat in the same batch"): "Yes, mount versions" job standmount S2: mount version: accuracy_mgun -> accuracy_mgun_mount, reload 12 -> 9 s, burst table tail 70 50 30 10 -> 70 60 40 20, range 130 -> 150 (mounted MG class of the range rules); ammo item, belt 250, damage, rate of fire, model and sounds come from ds unchanged; vehicles keep ds; was {weapon "ds" filled}
 		}
 	}
 	{extender "inventory"

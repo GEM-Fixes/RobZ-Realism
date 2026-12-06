@@ -5,6 +5,7 @@
 ; Model, meshes and textures: the base game files by path (nothing copied). Built by build/singleonly/vehicles.js.
 ; boat: its MG is the RobZ ds, takes rus_mg_belt. [T]
 ; ==============================================================================================================
+(include "/properties/robz/armor.inc")	; 2026-12-06 owner (on "DS, M1919 and ZB 53 stands onto their own mount versions (mount accuracy, 9 s reload)? and fix the second PG-1 boat in the same batch"): "Yes, mount versions" job standmount P1: same fix as pg1.def (job macrofix A4c): abm_mgun below calls accuracy_by_motion, defined there; marine.ext (base game) does not include it; was no include
 {game_entity
 	(include "/properties/marine.ext")
 	(include "/properties/selection/vehicle.inc" scale(1.2))
@@ -44,11 +45,22 @@
 			{item "ds" filled {user "mgun"}}
 		}
 	}	
+	; 2026-12-06 owner (on "DS, M1919 and ZB 53 stands onto their own mount versions (mount accuracy, 9 s reload)? and fix the second PG-1 boat in the same batch"): "Yes, mount versions" job standmount P2: same fix as pg1.def (job macrofix A4a): local abm_mgun define, same numbers as pg1.def / lcvp.def / tank_unarmed.ext; the MG place had no block
+	; abm_mgun: calls "accuracy_by_motion" (local, as pg1.def and lcvp.def: vanilla marine.ext has no abm define)
+	;   e.g. ("abm_mgun")
+	(define "abm_mgun"
+		("accuracy_by_motion"
+			max_linear(16) accuracy_by_linear(0.5)
+			max_angular(4) accuracy_by_angular(0.8)
+			disorder_time(1.2) order_time(2.0)
+		)
+	)
 	{Weaponry
 		{place "mgun"
 			{LinkBone "mgun"}
 			{LinkAnimation "off"}
 			{charger "gunner"}
+			("abm_mgun")	; 2026-12-06 owner (on "DS, M1919 and ZB 53 stands onto their own mount versions (mount accuracy, 9 s reload)? and fix the second PG-1 boat in the same batch"): "Yes, mount versions" job standmount P3: same fix as pg1.def (job macrofix A4b): MG place gets abm_mgun; was no block
 		}             
 	}
 	{sensor

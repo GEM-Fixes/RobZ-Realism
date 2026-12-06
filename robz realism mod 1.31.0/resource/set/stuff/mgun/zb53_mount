@@ -1,0 +1,19 @@
+; =============================================================================================================
+; zb53_mount - ZB-53 (TK vz. 37) on its tripod: the stand version of zb53 (unit zb53_stan)
+; 2026-12-06 owner (on "DS, M1919 and ZB 53 stands onto their own mount versions (mount accuracy, 9 s reload)? and fix the second PG-1 boat in the same batch"): "Yes, mount versions"
+;   job standmount N1. Same pattern as ds_mount, browning_m19_mount and maxim_mount: from the base weapon, overriding
+;   only the reload, the burst table and the accuracy macro (plus the range line every _mount file carries,
+;   150 = the value zb53 already has). Ammo item, belt 100, calibre, damage, rate of fire, model and sounds come
+;   from zb53. Vehicles (pzkpfw38t_b, marder_3h, tacam_r2) keep zb53. Not run in the game [T].
+; =============================================================================================================
+{from "zb53"
+	{rechargeTime 9}	; owner: 9 s mount reload, as the other _mount files; was 8 (zb53)
+	{Spreading 1
+		{SpreadPower	1}
+		; tripod table [E]: the zb53 head (steps of 3.5) carried on as dt_mount does, tail 70 60 40 20 as every
+		; _mount file; was 100 96.5 93 89.5 86 80 70 55 40 25 (zb53)
+		{BurstAccuracy 100 96.5 93 89.5 86 82.5 79 70 60 40 20}
+	}
+	{range 150 150}	; as zb53 (mounted MG class of the range rules)
+	("accuracy_mgun_mount")	; was accuracy_mgun (mgun.pattern)
+}

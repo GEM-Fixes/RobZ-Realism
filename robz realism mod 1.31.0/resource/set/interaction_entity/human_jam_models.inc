@@ -38,6 +38,7 @@
 		{tags remove "cur_type99rifle cur_type99rifle_at cur_type99rifle_bayonet cur_type99rifle_bayonet_vet cur_type99rifle_vet cur_type99sniper cur_type_4_rifle cur_type_97_antitank cur_valter cur_vickers_k"}
 		{tags remove "cur_vickers_mgun cur_vickers_mki cur_vickers_mkiv cur_vsg cur_webley cur_welrod cur_zb24_s cur_zb30 cur_zb53 cur_zb_24rifle"}
 		{tags remove "cur_zb_30lmg cur_zb_vz26 cur_other"}
+		{tags remove "cur_zb53_mount"}	; 2026-12-06 owner (on "DS, M1919 and ZB 53 stands onto their own mount versions (mount accuracy, 9 s reload)? and fix the second PG-1 boat in the same batch"): "Yes, mount versions" job standmount R1: zb53_mount added by hand in the place jam-models-gen.js gives it (after zb53); the generator output was already out of date before this job (type99rifle_he, uber_browning), so no full rerun here
 		{if tagged "jammable"
 			{if stuff "kampfpistole weapon"
 			{tags add "cur_kampfpistole_weapon"}
@@ -497,6 +498,8 @@
 			{tags add "cur_zb30"}
 			else stuff "zb53"
 			{tags add "cur_zb53"}
+			else stuff "zb53_mount"	; 2026-12-06 owner (on "DS, M1919 and ZB 53 stands onto their own mount versions (mount accuracy, 9 s reload)? and fix the second PG-1 boat in the same batch"): "Yes, mount versions" job standmount R2: zb53_mount added by hand in the place jam-models-gen.js gives it (after zb53); the generator output was already out of date before this job (type99rifle_he, uber_browning), so no full rerun here
+			{tags add "cur_zb53_mount"}
 			else stuff "zb_24rifle"
 			{tags add "cur_zb_24rifle"}
 			else stuff "zb_30lmg"
@@ -740,6 +743,7 @@
 		else tagged "cur_zb24_s" {if tagged "jam_zb24_s" {tags add "jam_held"}}
 		else tagged "cur_zb30" {if tagged "jam_zb30" {tags add "jam_held"}}
 		else tagged "cur_zb53" {if tagged "jam_zb53" {tags add "jam_held"}}
+		else tagged "cur_zb53_mount" {if tagged "jam_zb53_mount" {tags add "jam_held"}}	; 2026-12-06 owner (on "DS, M1919 and ZB 53 stands onto their own mount versions (mount accuracy, 9 s reload)? and fix the second PG-1 boat in the same batch"): "Yes, mount versions" job standmount R3: zb53_mount added by hand in the place jam-models-gen.js gives it (after zb53); the generator output was already out of date before this job (type99rifle_he, uber_browning), so no full rerun here
 		else tagged "cur_zb_24rifle" {if tagged "jam_zb_24rifle" {tags add "jam_held"}}
 		else tagged "cur_zb_30lmg" {if tagged "jam_zb_30lmg" {tags add "jam_held"}}
 		else tagged "cur_zb_vz26" {if tagged "jam_zb_vz26" {tags add "jam_held"}}
@@ -978,6 +982,7 @@
 		else tagged "cur_zb24_s" {tags add "jam_zb24_s"}
 		else tagged "cur_zb30" {tags add "jam_zb30"}
 		else tagged "cur_zb53" {tags add "jam_zb53"}
+		else tagged "cur_zb53_mount" {tags add "jam_zb53_mount"}	; 2026-12-06 owner (on "DS, M1919 and ZB 53 stands onto their own mount versions (mount accuracy, 9 s reload)? and fix the second PG-1 boat in the same batch"): "Yes, mount versions" job standmount R4: zb53_mount added by hand in the place jam-models-gen.js gives it (after zb53); the generator output was already out of date before this job (type99rifle_he, uber_browning), so no full rerun here
 		else tagged "cur_zb_24rifle" {tags add "jam_zb_24rifle"}
 		else tagged "cur_zb_30lmg" {tags add "jam_zb_30lmg"}
 		else tagged "cur_zb_vz26" {tags add "jam_zb_vz26"}
@@ -1216,6 +1221,7 @@
 		else tagged "cur_zb24_s" {tags remove "jam_zb24_s"}
 		else tagged "cur_zb30" {tags remove "jam_zb30"}
 		else tagged "cur_zb53" {tags remove "jam_zb53"}
+		else tagged "cur_zb53_mount" {tags remove "jam_zb53_mount"}	; 2026-12-06 owner (on "DS, M1919 and ZB 53 stands onto their own mount versions (mount accuracy, 9 s reload)? and fix the second PG-1 boat in the same batch"): "Yes, mount versions" job standmount R5: zb53_mount added by hand in the place jam-models-gen.js gives it (after zb53); the generator output was already out of date before this job (type99rifle_he, uber_browning), so no full rerun here
 		else tagged "cur_zb_24rifle" {tags remove "jam_zb_24rifle"}
 		else tagged "cur_zb_30lmg" {tags remove "jam_zb_30lmg"}
 		else tagged "cur_zb_vz26" {tags remove "jam_zb_vz26"}
@@ -1454,6 +1460,7 @@
 		else tagged "jam_zb24_s" {tags add "jam_some"}
 		else tagged "jam_zb30" {tags add "jam_some"}
 		else tagged "jam_zb53" {tags add "jam_some"}
+		else tagged "jam_zb53_mount" {tags add "jam_some"}	; 2026-12-06 owner (on "DS, M1919 and ZB 53 stands onto their own mount versions (mount accuracy, 9 s reload)? and fix the second PG-1 boat in the same batch"): "Yes, mount versions" job standmount R6: zb53_mount added by hand in the place jam-models-gen.js gives it (after zb53); the generator output was already out of date before this job (type99rifle_he, uber_browning), so no full rerun here
 		else tagged "jam_zb_24rifle" {tags add "jam_some"}
 		else tagged "jam_zb_30lmg" {tags add "jam_some"}
 		else tagged "jam_zb_vz26" {tags add "jam_some"}

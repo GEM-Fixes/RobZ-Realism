@@ -9078,6 +9078,33 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   accuracy_by_motion), a maxim stand and the Breda-SAFAT stand fire tight bursts, a direct-fire
                   howitzer (105mm_l31_2 Wespe) fires at once after aiming, a rifle grenade lands tighter; game.log
                   clean. Records: E:/arsenal-tmp/wave23/macrofix.records.md.
+            N-462 CLOSED 00:55 2026-12-06 standmount, owner 2026-12-06: "Yes, mount versions". degtyarev_stan (+_fix) ->
+                  ds_mount, browning_stan (+_fix) -> browning_m19_mount, zb53_stan -> zb53_mount (new, from zb53).
+                  Vehicles keep ds / browning_m19 / zb53. Result N-470.
+            N-463 UPDATE 00:55 2026-12-06 standmount: pg1_single done as pg1 (armor.inc include, local abm_mgun
+                  16/0.5/4/0.8/1.2/2.0, ("abm_mgun") on the MG place). The file came from build/singleonly/
+                  vehicles.js (now --legacy only); a legacy rerun would drop the fix. The rest of N-463 stays open.
+            N-470 RESULT 00:55 2026-12-06 standmount done [T]: build/standmount/standmount.js, 19 edits in 11 files
+                  + new set/stuff/mgun/zb53_mount (from zb53: reload 8 -> 9, tripod burst table, accuracy_mgun_mount).
+                  Stands: ds -> ds_mount, browning_m19 -> browning_m19_mount (reload 12 -> 9, burst tail 50 30 10
+                  -> 60 40 20, accuracy_mgun_mount). Ammo, belts, damage, rate of fire, box loads unchanged. Saved
+                  stand weapons renamed in 3v3_malmedy 01.mi (1) and 8v8_mogilev 0.mi (3). zb53_mount added to
+                  human_jam_models.inc, desc mgun.inc text, range_scale.rules.inc. No price row needed (the price
+                  model lists no mgun items). Checks: dupcheck OK, sdllint 3 findings (all old), refcheck --scope mod
+                  188 (none new), pricecheck and scorecheck OK, rangescale check 0, rerun changes nothing.
+                  BALANCE 0zzzzzzzF. Records: E:/arsenal-tmp/wave23/standmount.records.md.
+            N-471 OWNER 00:55 2026-12-06 standmount question [V data]: the DS and M1919 stands now reach 150, not
+                  130: ds_mount and browning_m19_mount set {range 150 150}, the mounted MG class of the range
+                  rules (maxim, sg_43_mount, zb53 stands are 150 too). Pick: keep 150.
+            N-472 FOUND 00:55 2026-12-06 standmount [V]: human_jam_models.inc was out of date before this job
+                  (jam-models-gen.js --check: type99rifle_he and uber_browning missing). zb53_mount was added by
+                  hand where the generator puts it. Pick: rerun the generator in a later job (its output also
+                  drops the hand comments).
+            N-473 TEST 00:55 2026-12-06 standmount game checks: a degtyarev_stan, a browning_stan and a zb53_stan
+                  fire tight bursts and reload in 9 s; the weapon name shows (zb53_stan: "TK vz. 37 mounted");
+                  the placed stands on 3v3_malmedy and 8v8_mogilev carry the mount weapon; a tank with
+                  browning_m19 and a Pz 38(t) with zb53 still reload in 12 / 8 s; pg1_single boat MG fires while
+                  moving with no log error on accuracy_by_motion; game.log clean.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on
