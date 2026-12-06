@@ -9478,10 +9478,11 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   4v4_bulge and a Chi-Ri II; game.log clean. LAN loop (9 bots, 6v6_lublin): Units 1944-1945 clean
                   for 5.7 min; Units 41 about 2 min clean, then stopped on the owner order; Units 42, 43, 44, 45
                   not run. Records: E:/arsenal-tmp/wave23/loadscan, lanloop, loadfix .records.md.
-            N-556 OPEN 17:46 2026-12-06 lanloop: the CAR copy entity/-vehicle/car/np_sdkfz251_1/np_sdkfz251_10.def:176
+            N-556 HELD 17:46 2026-12-06 lanloop: the CAR copy entity/-vehicle/car/np_sdkfz251_1/np_sdkfz251_10.def:176
                   still calls turret_speed_medium35 on a model with no turret bone (the btr copy is fixed,
                   36b14e8fd). Not read now (the engine keeps the btr copy, 12-05 note); a "Block terminator
                   expected" load crash if it ever is read [T]. Pick: comment it out the same way (no effect).
+                  18:33 2026-12-06 owner: "Note everything else and leave it for now": noted and parked.
             N-557 OPEN 17:46 2026-12-06 loadscan: not covered by the load scan: readers other than entity, armor
                   and volume (extender, weaponry, chassis, brain, views, stuff, breed) not emulated block by block;
                   set/** meaning beyond syntax; {extension "file"} and {skeleton "file"} sub-reads; pak content
@@ -9511,14 +9512,61 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   are expanded (eEntityRaw.cpp:166-170); (2) a bone named by a macro or bone block exists in the
                   model; (3) no {volume} inside a {volume} (eGameEntityVolume.cpp:75-88). Scanners to build on:
                   E:/arsenal-tmp/wave23/loadscan/scan.js, lanloop/scan/bonescan.js and nestvol.js. Tools repo work.
-            N-562 OPEN 17:46 2026-12-06 deploy: the deployed copy still lacks the ;SDL first-line markers (strip.js
+            N-562 HELD 17:46 2026-12-06 deploy: the deployed copy still lacks the ;SDL first-line markers (strip.js
                   6b77e688a) until the next full deploy; the engine ignores them, so no effect in game. The
                   pakpatch backups in build/deploy/backup/pakpatch-2026-12-06* (about 3 GB each) can be deleted
                   after that deploy.
-            N-563 OPEN 17:46 2026-12-06 tools repo: the no-backup change (rule N-554) is done and not committed;
+                  18:33 2026-12-06 owner: "Note everything else and leave it for now": noted and parked.
+            N-563 HELD 17:46 2026-12-06 tools repo: the no-backup change (rule N-554) is done and not committed;
                   3 test failures unrelated to it: GUI share page clash count, registry lacks pbtest, sarif-all
                   jointload.
-            N-564 OPEN 17:46 2026-12-06 spawnall: editor spawn-all sweep still running; results to be added here.
+                  18:33 2026-12-06 owner: "Note everything else and leave it for now": noted and parked.
+            N-564 DONE 17:46 2026-12-06 spawnall: editor spawn-all sweep of every entity name.
+                  18:33 2026-12-06 done: 6249 names, 5 stopped the editor, all 5 fixed and retested PASS (CHANGES
+                  "Editor spawn-all sweep"); 0 crashes after the fix. Non-fatal finds N-566 to N-575. Records:
+                  E:/arsenal-tmp/wave23/spawnall.records.md.
+            N-565 OPEN 18:33 2026-12-06 spawnall: jap_bunker_can has no gun now (its gun_nest named pak40_bun, which
+                  exists nowhere; line commented out, commit 0a03e000f). Owner to name the gun if one is wanted; else it
+                  stays empty.
+            N-566 TEST 18:33 2026-12-06 spawnall: grenade_mine_o33 / _z33 load (no crash) but log "No Stuff found" for
+                  the tags 'poland_o33 grenade' / 'poland_z33 grenade' (.def:7) and, on the placed wz33, 'wz33'
+                  (wz33.def:5); also Unknown props "grenade_mine" (.def:20). Check in play [T]: lay both mines, set them
+                  off, game.log.
+            N-567 OPEN 18:33 2026-12-06 spawnall: jap_army_ig_rifle2 copied skin.ply logs "Mesh repaired" (31 bad
+                  tangents, jap_army_rifle.mdl:286) and "No MIP levels" on 3 .dds; warnings only, the skin loads.
+            N-568 OPEN 18:33 2026-12-06 spawnall: non-fatal "No Stuff found for tags ... (may lead to crash)" on 714
+                  entities, 694 distinct tags: weapon / ammo / item defs whose stuff tag matches no stuff entry; no
+                  crash on spawn. List: E:/arsenal-tmp/wave23/spawnall/failing.tsv. Related: N-560.
+            N-569 OPEN 18:33 2026-12-06 spawnall: "Unknown props" on 351 entities. Top: wall 102, wood_stamp 100,
+                  fire_light 30, burning 18, open_door2 14, one 12, smoke 11, grenade_mine 10. "heavy tow" (8) is in use
+                  on purpose, not a finding.
+            N-570 OPEN 18:33 2026-12-06 spawnall: "Undefined material for entity" on 192 entities: shells, bullets,
+                  torpedoes, ditches; smoke_launcher_grenade children (43 lines after load).
+            N-571 OPEN 18:33 2026-12-06 spawnall: collider profile not found on 5: torpedo_mas, torpedo_sb,
+                  torpedo_uboat ('torpedo'), canister ('canister', service/slicer/canister.def:7), tow_gun_signal.
+            N-572 OPEN 18:33 2026-12-06 spawnall: Bone "tent" not found in structure on 3: ardenn_trench_baza_3_ger,
+                  _jap, _usa (.def:19).
+            N-573 OPEN 18:33 2026-12-06 spawnall: unknown sound file in 2 mission batches, not tied to one def:
+                  'vehicle/tracks/1', 'vehicle/engine/1' (sa_0005), 'explosion/vehic_die_new' (sa_0045).
+            N-574 NOTE 18:33 2026-12-06 spawnall: warning kinds (2178 entities with warnings only): Volume names bone ""
+                  which its model lacks, volume left out 1311; Mesh repaired 402; No MIP levels about 200; Using bump
+                  material on non-bump geometry 81; No obstacle ID (no count). No action planned.
+            N-575 NOTE 18:33 2026-12-06 spawnall: not covered by the sweep: editor load only (no play, AI, scripts,
+                  interactions or damage; "delete" = scene closed by the next load); breeds from set/breed not placed;
+                  66 names with two .def paths: only the one the engine keeps; 1718 .def files under texture/ (not
+                  entities); base game entities the mod does not replace; render faults outside the camera view; 333
+                  after-load lines not tied to one entity (results.json summary.unplacedAfterLoad).
+            N-576 OPEN 18:33 2026-12-06 spawnall: junction mods/robz_spawnall is kept in the game mods folder and points
+                  to E:/arsenal-tmp/wave23/spawnall/mod/robz_spawnall. Remove it when the sweeps are over; needs the
+                  owner yes.
+            N-577 TEST 18:33 2026-12-06 spawnall: the 5 sweep fixes (bul-elite-smg, grenade_mine_o33, grenade_mine_z33,
+                  jap_army_ig_rifle2, jap_bunker_can) are not yet seen in a played match [T]: buy or place each,
+                  game.log clean.
+            N-578 HELD 18:33 2026-12-06 owner parked: files named "copy" in the mod (unit_icon_small/kanon_17cm_00 -
+                  copy.tga, sound "bullet hit metal d 11 - copy.wav", texture/fx/_bmp/smoke/dirtblack.tga/NN copy.tga;
+                  from N-554): keep or remove. Owner: "Note everything else and leave it for now". Left in place.
+            N-579 HELD 18:33 2026-12-06 owner parked: pak backups under build/deploy/backup, about 23 GB (6 folders:
+                  2026-12-06_162753 and 5 pakpatch-2026-12-06*), stay until the owner says. Related: N-562.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

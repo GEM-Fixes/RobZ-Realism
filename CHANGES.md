@@ -11,6 +11,36 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Editor spawn-all sweep: 5 crashing entities fixed, 0 crashes in 6249 entity names (2026-12-06)
+
+Owner 2026-12-06: "run another copy in the editor and have it spawn every single entity and delete them extremely
+rapidly so we know none crash" and "You are to fix each crash as they happen". Jobs spawnall (sweep) and main
+session (fixes). BALANCE 0zzzzzzzU.
+- Sweep: every entity name in the game copy entity.pak (6249 names) spawned 40 at a time on a flat test map in the
+  AS64 editor (instance 3, packed game copy); the next load closes the scene (the delete). Result: 5 stopped the
+  editor, 1125 loaded with error lines, 2178 with warnings only, 2941 clean.
+- bul-elite-smg skin (commit e6a04c0d1): the def named ita-para-smg.mdl, which is not in its folder; now
+  ita-inf-smg.mdl, the model that is there.
+- Polish grenade mines grenade_mine_o33 and grenade_mine_z33 (commit 14e8cb6aa): they placed grenade_poland_o33
+  and grenade_poland_z33, which exist nowhere ("Cannot link not game_entity object"); they now place wz33.
+- jap_army_ig_rifle2 skin (commit 0cffa0c44): no skin.ply in its folder; now a copy of jap_army_ig_rifle1 skin.ply
+  (identical .mdl, same material names).
+- jap_bunker_can (commit 0a03e000f): its gun_nest "pak40_bun" exists nowhere; the line is commented out and the
+  bunker loads with an empty gun nest.
+- Deploy: the fixes are merged into the game copy entity.pak by pakpatch.js, which got --add for new files (commit
+  51bb07f4c). Retest of the five, one fresh editor each: all PASS; whole sweep after the fix: 0 crashes.
+- Wider checks (main session): all 657 humanskin defs have their model and mesh; every placer entity name and
+  structure part name not in the mod exists in the base game, apart from the fixed ones.
+- Deploy leaves five author note files in the mod root out (owner: "leave out the root text files except .patch
+  and 1.pat"; build/deploy/lib.js OWNER_LEAVE_OUT, commit e6a04c0d1): tings to do.txt, godny port notes.txt,
+  random spall chances.txt, OMMITED FOR GIT.txt, MACROS.md. Removed from the game copy (each matched the loose
+  tree, which keeps them). .patch, 1.pat, CREDITS.txt and mod.info still go out.
+- Effect: the five can be spawned, bought and placed again without closing the game; not yet seen in a played
+  match [T] (N-577).
+- Open: N-556, N-562, N-563 parked by the owner ("Note everything else and leave it for now"); N-564 done;
+  N-565 to N-579 (bunker gun, mine tags, mesh repair, non-fatal sweep finds, sweep gaps, sweep junction, game
+  check, "copy" files, pak backups).
+
 ## Load crashes "Block terminator expected" fixed in 50 defs; LAN test with 9 bots clean (2026-12-06)
 
 Owner 2026-12-06: "Repeat and launch a lan game with a bot of each faction in skirmish until it doesnt crash".

@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzU. No balance change: editor sweep crash fixes in 5 entities (skins, mines, bunker gun nest) (2026-12-06)
 0zzzzzzzT. No balance change: load crash fixes in 50 defs (line order, nested volume, missing bone) (2026-12-06)
 0zzzzzzzS. No balance change: Sturmkampfgruppe hero card uses short alias breeds (crash fix) (2026-12-06)
 0zzzzzzzR. No balance change: 8 wreck models lose their obstacle; card content over 511 bytes crashes (2026-12-06)
@@ -197,6 +198,20 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzU. No balance change: editor sweep crash fixes in 5 entities (skins, mines, bunker gun nest)
+
+Owner 2026-12-06: "You are to fix each crash as they happen". Commits e6a04c0d1, 14e8cb6aa, 0cffa0c44, 0a03e000f.
+Editor retest PASS; not yet seen in a played match [T] (N-577).
+- No value, chance or price changed. Before the fix none of the five could spawn at all, so there is no old
+  in-game behaviour to compare with.
+- Polish mines grenade_mine_o33 and grenade_mine_z33: the mine defs keep all their own lines and figures; only
+  the placed entity changed, from the missing grenade_poland_o33 / _z33 to wz33. Whether the wz33 figures are
+  what goes off when the mine is set off is not checked [T].
+- bul-elite-smg and jap_army_ig_rifle2: looks only (model name, mesh file); breed, kit, health unchanged.
+- jap_bunker_can: no gun in its gun nest now. This is a content gap, not a balance choice: the named gun
+  pak40_bun exists nowhere; the owner may name a gun (N-565). The other bunker parts are unchanged.
+- Deploy leave-out of five root note files: no game data.
 
 ## 0zzzzzzzT. No balance change: load crash fixes in 50 defs (line order, nested volume, missing bone)
 
