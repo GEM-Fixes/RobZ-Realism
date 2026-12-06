@@ -189,6 +189,9 @@ function stripBuffer(buf, kind, opts = {}) {
     const L = lines[k], body = L.replace(/\r?\n$/, '');
     if (before.lineNormal[k] !== true || body.includes('\r')) { keep.push(L); continue; }
     if (isCommentLine(body, kind)) {
+      // a ";SDL" marker on the first line stays (owner 2026-12-06: file starts must not change). The engine gives it no
+      // meaning (eSDLReader.cpp PushDocument only looks for a byte order mark), but game tools write it; it costs 6 bytes.
+      if (k === 0 && kind === 'sdl' && /^;\s*SDL\b/i.test(body)) { keep.push(L); continue; }
       if (CREDIT.test(body)) { keep.push(L); credit++; continue; }   // a line that credits a source stays
       removed++; continue;
     }
