@@ -1,6 +1,6 @@
 {game_entity
+	(include "/properties/cannon_mgun.ext")	; 2026-12-06 owner: "Send the stripped files to fix only this crash": this include must come first, it carries the entity type word (actor); the selection box include stood above it and the map did not load (Block terminator expected)
 	(include "/properties/selection/robz_selbox_vehicle_off.inc" tex("robz_selbox_l1w1.ebm") sx(0.1429) sy(0.1619) ox(1.2))	; 2026-12-04 selbox (owner: "bren tripod is off center but otherwise looks good"): hull 1.15 x 0.57 m [I] from the model, box 2.04 x 1.80 m (minimum size), class l1w1, centre 0.06 m fore; was the class line of /properties/cannon_mgun.ext: (include "/properties/selection/robz_selbox_vehicle.inc" tex("robz_selbox_l2w2.ebm") sx(0.2278) sy(0.2452))
-	(include "/properties/cannon_mgun.ext")
 	{collider "cannon_small"}
 	{props "cannon" "cannon_small" "round_sandbag2" "vision_cannon_minimum" "mgun_tripod"}
 	{props "robz_gun_g0"}	; 2026-12-04 owner: "All cannons and towed guns should all get their own realistic crash rules": crash class g0 (under 150 kg): machine gun on tripod or wheeled mount, 60 kg [H1r], rules in robz_crash.inc

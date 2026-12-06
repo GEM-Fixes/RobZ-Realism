@@ -1,7 +1,7 @@
 (include "/properties/robz/volumes.inc")
 {entity
+	(include "/properties/cannon_mgun.ext")	; 2026-12-06 owner: "Send the stripped files to fix only this crash": this include must come first, it carries the entity type word (actor); the selection box include stood above it and the map did not load (Block terminator expected)
 	(include "/properties/selection/robz_selbox_vehicle.inc" tex("robz_selbox_l1w1.ebm") sx(0.1429) sy(0.1429))	; 2026-12-04 selbox (owner: "bren tripod is off center but otherwise looks good"): hull 0.52 x 0.69 m [I] from the model, box 1.80 x 1.80 m (minimum size), class l1w1; was the class line of /properties/cannon_mgun.ext: (include "/properties/selection/robz_selbox_vehicle.inc" tex("robz_selbox_l2w2.ebm") sx(0.2278) sy(0.2452))
-	(include "/properties/cannon_mgun.ext")
 	{armor {setting "gun" {thickness 11}}}	; 2026-12-03 barrel wall (owner: "Gun barrel thicknesses should be sourced or approximated"; 119.1 "pick" = measured mean wall x 0.7; 119.2 "yes"): area "gun" 11 (gun 11 = hotchkiss_132 mean wall 15.7 (hmg scale, measured) x 0.7 [E], was 7/7/7/7/7/7)
 	; 2026-11-30 owner: "59.6 a": body (tripod or stand frame) 10 -> 3 mm, tube and sheet steel of the mount [I], design 6.1;
 	; calibre 12 gate: rifle-calibre rounds add no wear (eGameEntityArmor.cpp:156-157), coordinator interim until a wear system;
