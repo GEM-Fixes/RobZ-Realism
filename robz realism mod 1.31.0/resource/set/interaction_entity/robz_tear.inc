@@ -254,13 +254,27 @@
 			("robz_tear_death_wheel" args wheelr2)
 			("robz_tear_death_wheel" args wheelr3)
 			("robz_tear_death_wheel" args wheelr4)
-			{if not bone "wheell1"
-				{if not bone "wheell"
-					{if not bone "wheelr1"
-						{if not bone "wheelr"
-							{if not tagged "robz_tear_dw_said"
-								{tags add "robz_tear_dw_said"}
-								{con "ROBZ-ALERT robz_tear_death_no_wheel: a vehicle died by explosion and its wreck has none of the bones wheell wheelr wheell1 wheelr1, no wheel thrown, in robz_tear.inc robz_tear_death_wheels"}
+			; 2026-12-06 owner: "Add rear wheels to the wheel check": the alert now looks at all ten wheel bones the rows above use
+			;   (was front bones only, so the BM-13 wreck with wheell2 wheell3 gave a false alert).
+			{if not bone "wheell"
+				{if not bone "wheelr"
+					{if not bone "wheell1"
+						{if not bone "wheelr1"
+							{if not bone "wheell2"
+								{if not bone "wheelr2"
+									{if not bone "wheell3"
+										{if not bone "wheelr3"
+											{if not bone "wheell4"
+												{if not bone "wheelr4"
+													{if not tagged "robz_tear_dw_said"
+														{tags add "robz_tear_dw_said"}
+														{con "ROBZ-ALERT robz_tear_death_no_wheel: a vehicle died by explosion and its wreck has none of the bones wheell wheelr wheell1 to wheell4 wheelr1 to wheelr4, no wheel thrown, in robz_tear.inc robz_tear_death_wheels"}
+													}
+												}
+											}
+										}
+									}
+								}
 							}
 						}
 					}
