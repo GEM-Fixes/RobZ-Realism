@@ -11,6 +11,16 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Price rows for two base game breeds; Johnson MG item; elite squad rules declined (2026-12-06, not run)
+
+Owner 2026-12-06: "make sure the bazooka man and squad leaders have the relavant prices. Johnson is an auto rifle
+as already said. We are not doing the elite squad rules".
+Script build/pricefill/pricefill.js (job pricefill). Records: E:/arsenal-tmp/wave23/pricefill.records.md.
+- soldiers.set: price rows for mp/jap/bazooker3 (type99rifle_at, level_200: MP 20.1, CP / CW 0.6) and
+  mp/eng/squadleader2 (em3_mark1, level_201: MP 20.4, CP / CW 0.66), rifle_grenades medium L3. Was no row.
+- price_model.inc: johnson_m1941 (Johnson LMG, stuff mgun) in auto_rifle medium; helmet1_jap, cap_eng in helmet.
+- No card price changed. Elite squad rules not done (owner declined). BALANCE 0zzzzzzzG.
+
 ## Stand MGs on their mount weapons; second PG-1 boat MG abm (2026-12-06, not run)
 
 Owner 2026-12-06, on the question "DS, M1919 and ZB 53 stands onto their own mount versions

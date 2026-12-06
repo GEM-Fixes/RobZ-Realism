@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzG. Price rows: jap bazooker3, eng squadleader2; Johnson MG item auto rifle; elite rules declined (2026-12-06)
 0zzzzzzzF. Stand MGs on their mount weapons: DS-39, M1919, ZB 53; second PG-1 boat MG abm (2026-12-06)
 0zzzzzzzE. Weapon macro outliers: abm rungs, accuracy macros, AA and howitzer aim waits; rifle grenades (2026-12-06)
 0zzzzzzzD. Rifle family classes: rifle grenadiers, SKS, Johnson LMG; lunge mine; sniper CW; Japanese snipers (2026-12-06)
@@ -183,6 +184,32 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzG. Price rows: jap bazooker3, eng squadleader2; Johnson MG item; elite rules declined
+
+Owner 2026-12-06: "make sure the bazooka man and squad leaders have the relavant prices. Johnson is an auto rifle
+as already said. We are not doing the elite squad rules".
+Script build/pricefill/pricefill.js (job pricefill). Records: E:/arsenal-tmp/wave23/pricefill.records.md.
+Calculator figures [V calculator output 2026-12-06]; not run in the game [T].
+
+Two base game breeds updated in place had no price row (the game priced them 0 / default). Both carry a rifle
+grenade launcher, so the model prices them as rifle_grenades medium, the class of the other Japanese and British
+rifle grenadiers (jap_rifle_grenadier 20.05, eng squadleader2_40 25.4 at L4). New rows at the end of soldiers.set.
+
+| breed            | weapon (class, tier)            | skill    | level     | MP   | CP   | CW   | score | was    |
+|------------------|---------------------------------|----------|-----------|------|------|------|-------|--------|
+| jap/bazooker3    | type99rifle_at (rifle_grenades, | rifle L3 | level_200 | 20.1 | 0.6  | 0.6  | 20.1  | no row |
+|                  | medium)                         |          | (new)     |      |      |      |       |        |
+| eng/squadleader2 | em3_mark1 (rifle_grenades,      | rifle L3 | level_201 | 20.4 | 0.66 | 0.66 | 20.4  | no row |
+|                  | medium)                         |          | (new)     |      |      |      |       |        |
+
+- MP = 20 (rifle_grenades medium L3) + throwables (0.1 / 0.4). Score = soldier MP, CW = CP (calculator rule).
+- Neither breed sits on a buy card, so no card price changed (calculator before / after: 0 cards differ).
+- Johnson: the MG-folder item johnson_m1941 joins auto_rifle medium beside johnson_m1941_rifle (MP -1 -1 20 24 28
+  32 36 40 44 48). Its skill perk follows the stuff folder: mgun. No breed carries it today.
+- Head armour helmet1_jap and cap_eng into the helmet group (price 0).
+- Not done, owner 2026-12-06: the elite squad rules (graded squad discount, flat MG / rifle grenade / AT prices
+  from L5) are declined.
 
 ## 0zzzzzzzF. Stand MGs on their mount weapons: DS-39, M1919, ZB 53; second PG-1 boat MG abm
 

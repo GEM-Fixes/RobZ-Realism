@@ -328,6 +328,7 @@
 			{items
 				"bar_rifle"	; [I] stuff rifle/bar_rifle (automatic rifle (BAR / FG42 / Johnson LMG)); the only tier of the sheet class
 				"johnson_m1941_rifle"	; 2026-12-05 job rifleclass, owner 2026-12-05: "johnson light machine gun is an auto rifle". Johnson M1941 LMG (stuff rifle/johnson_m1941_rifle, 20 rounds, r(900)): firepower index 3.19 at L4 vs BAR 3.05 (medium) and FG42 5.61 (high) -> medium. Was rifles high
+				"johnson_m1941"	; 2026-12-06 job pricefill, owner 2026-12-06: "make sure the bazooka man and squad leaders have the relavant prices. Johnson is an auto rifle as already said. We are not doing the elite squad rules". The Johnson M1941 LMG as an MG-folder item (stuff mgun/johnson_m1941, 20 rounds, r(900)), the same gun as johnson_m1941_rifle: auto_rifle medium. Its skill perk follows the stuff folder (skill_from_item): mgun. No breed carries it today. Was in no group
 			}
 		}
 		{tier "high" {label "High (owner ruling 2026-11-28: FG42 is a high tier auto rifle) [I] no sheet table: medium x carbines high/medium ratio, owner confirmed 2026-11-28"}
@@ -869,6 +870,8 @@
 		{items
 			"helmet1_bul"	; [I] armour slot head
 			"helmet1_hun"	; [I] armour slot head
+			"helmet1_jap"	; 2026-12-06 job pricefill, owner 2026-12-06: "make sure the bazooka man and squad leaders have the relavant prices": armour slot head of mp/jap/bazooker3 (base game {armors {head ...}} form). Was in no group (priced 0 all the same)
+			"cap_eng"	; 2026-12-06 job pricefill, owner 2026-12-06: "make sure the bazooka man and squad leaders have the relavant prices": armour slot head of mp/eng/squadleader2 (base game {armors {head ...}} form). Was in no group (priced 0 all the same)
 			"helmet1_rus"	; [I] armour slot head
 			"helmet1_usa"	; [I] armour slot head
 			"helmet2_eng"	; [I] armour slot head

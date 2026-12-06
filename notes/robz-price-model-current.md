@@ -110,6 +110,16 @@ rule B factor 1.7331, CP = rifles high). Japanese snipers pay 0.8 x the snipers 
 {class_mp_factor "jap_snipers" {sides "jap"} {classes "snipers"} {factor 0.8}} (L5 50 -> 40); CP / CW unchanged.
 The AT tables (at low / medium / high) stay as above (owner 2026-12-06: "no ignore the at pricing changes").
 
+Changed 2026-12-06 (job pricefill, open items N-480 to N-485, BALANCE 0zzzzzzzG), owner: "make sure the bazooka
+man and squad leaders have the relavant prices. Johnson is an auto rifle as already said. We are not doing the
+elite squad rules".
+johnson_m1941 (the Johnson LMG as a stuff mgun item) is an item of auto_rifle medium beside johnson_m1941_rifle;
+skill_from_item gives it the mgun skill perk (its stuff folder), the table is auto_rifle. helmet1_jap and cap_eng
+are in the helmet group (price 0). New soldiers.set rows: mp/jap/bazooker3 level_200 (rifle_grenades medium L3,
+MP 20.1, CP / CW 0.6) and mp/eng/squadleader2 level_201 (MP 20.4, CP / CW 0.66).
+The elite squad rules (graded squad discount, flat MG / rifle grenade / AT prices from L5): the owner declined them
+on 2026-12-06 ("We are not doing the elite squad rules"); not in the model.
+
 Add-on weapon (priced on top of the main weapon), now per panzerfaust carried (plan step 5):
 
 | group / tier | L1   | L2   | L3   | L4   | L5   | L6   | L7   | L8   | L9   | L10  |

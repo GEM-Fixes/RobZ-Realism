@@ -1146,3 +1146,21 @@ and makes the run exit 1.
 
 The 2026-12-05 / 06 runs printed none (one robz_rc2_braces on a first dry run, from a line end bug in the check
 itself; fixed before the real run).
+
+## Price rows for two base game breeds, job pricefill (build script build/pricefill, 2026-12-06)
+
+Owner 2026-12-06: "make sure the bazooka man and squad leaders have the relavant prices. Johnson is an auto rifle
+as already said. We are not doing the elite squad rules".
+No game script was written or changed (price_model.inc, soldiers.set). build/pricefill/pricefill.js prints these
+console lines as ROBZ-ALERT robz_<name>: ...; each one stops the run before the next write and makes it exit 1.
+
+| alert                     | where                          | means                                          |
+|---------------------------|--------------------------------|------------------------------------------------|
+| robz_pricefill_anchor     | pricefill.js, model / rows     | a model line, a row or the job block markers   |
+|                           |                                | are not found exactly once                     |
+| robz_pricefill_calc       | pricefill.js, rows             | the calculator did not price a new row         |
+| robz_pricefill_cards      | pricefill.js, cards            | a card member sum or price changed (the script |
+|                           |                                | does not rewrite card costs)                   |
+| robz_pricefill_crash      | pricefill.js, whole run        | the script threw; nothing after it written     |
+
+The 2026-12-06 runs printed none.

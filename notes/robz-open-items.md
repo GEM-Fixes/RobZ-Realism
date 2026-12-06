@@ -9105,6 +9105,37 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   the placed stands on 3v3_malmedy and 8v8_mogilev carry the mount weapon; a tank with
                   browning_m19 and a Pz 38(t) with zb53 still reload in 12 / 8 s; pg1_single boat MG fires while
                   moving with no log error on accuracy_by_motion; game.log clean.
+            N-480 RESULT 01:09 2026-12-06 pricefill done [T], owner 2026-12-06: "make sure the bazooka man and squad
+                  leaders have the relavant prices. Johnson is an auto rifle as already said. We are not doing the elite
+                  squad rules". build/pricefill/pricefill.js: soldiers.set rows mp/jap/bazooker3 level_200
+                  (type99rifle_at, rifle_grenades medium, rifle L3: MP 20.1, CP / CW / score 0.6 / 0.6 / 20.1) and
+                  mp/eng/squadleader2 level_201 (em3_mark1, same class, rifle L3: MP 20.4, 0.66 / 0.66 / 20.4); was no
+                  row. Both are on no card: 0 card prices changed. price_model.inc: johnson_m1941 (stuff mgun) in
+                  auto_rifle medium (skill perk mgun by skill_from_item; no breed carries it); helmet1_jap, cap_eng in
+                  helmet (0). The rules file has the Johnson item too; pricecalc test PASS; pricecheck and scorecheck
+                  OK. Elite squad rules not done (owner declined). BALANCE 0zzzzzzzG. Records:
+                  E:/arsenal-tmp/wave23/pricefill.records.md.
+            N-481 OWNER 01:09 2026-12-06 pricefill question [V data]: rus_guard/vehicles_43.set:96 rifle_platoon_hero
+                  (side rus, hero card) names rus/penal_rifle x30 and rus/penal_smg x3: no breed file in the mod or the
+                  base game, no price row (the hero spawns no men; member sum 0). Pick: point the card at rus/rus_rifle
+                  and rus/rus_smg (the 1943 rifle and smg men) unless penal breeds are to be made.
+            N-482 FOUND 01:09 2026-12-06 pricefill [V calculator]: the pistol tank crew breeds price 0 by the model
+                  (pistol flat 0) on the tankmans / tankcrew cards of every army (17 breeds, 2 hero cards); those cards
+                  are hand priced by the tank_crew class, so no card is off. Pick: leave.
+            N-483 FOUND 01:09 2026-12-06 pricefill [V calculator]: items in no price group, priced 0 (ammunition is kit
+                  0 anyway): ammo bar_mag ap, dt29_mag ap, garand_clip ap, mg_mauser belt ap, springfield_belt ap,
+                  springfield_clip ap, type99_grenade fg. Pick: add them to the ammo group (price 0) in the next model
+                  pass.
+            N-484 FOUND 01:09 2026-12-06 pricefill, report only [V data]: brixia45_m35 (stuff rifle) is in no class and
+                  no breed carries it; rus/sturmovik3 (the only SKS carrier) has no price row and is on no card (no card
+                  holds it; only commented-out lines name sturmovik3_40 / _42); ;{price} lines of soldier rows: 320
+                  differ from what the calculator writes now (example flamers 40 -> 42, jap_rifle_grenadier 9.05 ->
+                  20.05) and 344 rows have none (330 in years_soldiers.set); comment only, the game reads the level
+                  define. Pick: refresh the soldier lines in one pass (as rifleclass_rows.js did), keep
+                  years_soldiers.set as it is.
+            N-485 TEST 01:09 2026-12-06 pricefill game checks: game.log has no error on level_200 / level_201 or the two
+                  new rows; a placed jap/bazooker3 or eng/squadleader2 (editor or mission) gives 20 kill score; buy
+                  panel prices of every card unchanged.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on
