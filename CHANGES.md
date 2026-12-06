@@ -11,6 +11,21 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Owner list of the findings sort done: SS tripod card cp, wreck mantlet, dead lines (2026-12-05, not run)
+
+Script build/leftfix/leftfix.js (job leftfix, rerun safe, --check writes nothing). Owner 2026-12-05: "Do all
+suggested. Fix the ones you left unchanged as you think best." Records: E:/arsenal-tmp/wave23/leftfix.records.md.
+- ger_ss vehicles_44.set: SS MG 42 tripod and ZB 53 seq cards cp 10 -> 5, as every other MG tripod card.
+- sdkfz182b_xx wreck: mantlet 0 mm -> 117.4 all sides (the live King Tiger Porsche mantlet).
+- soldiers.set: card mp/eng/eng_elite_tankcommander (no breed, named by nothing) turned into a comment.
+- t20_fin.def: (mod "mp" {item "tow_rope" 1}) turned into comments; no tow_rope item exists anywhere.
+- 5 skirmish missions 02b_*: the dead task action all_flags (no such task, base the same) turned into comments;
+  the mission plays as before.
+- 10 Sd.Kfz. 251 models (btr/ and car/): bone pivot_back added, 2.92 m behind pivot_front as in the base 251;
+  the wheelbase was the 5 m default (wider turns). Drive test needed.
+- Terrain effects (11 files): the never-run branches stuff mortar_ab_light / mortar_smoke turned into comments.
+- 3ro doorback, m4a1_76w / m4a1_76w_eng open_driver: base token taken off (the models have no such door).
+- Left: 5v5_road_to_bagstogne_day combat.mi 17 flags (combat has no bots and scores by kills; nothing breaks).
 ## Historical on-board loads of vehicles: German sweep, Axis minor follow-up (2026-12-05, not run)
 
 Script build/vehloads/vehloads.js (job vehloads, rerun safe, read only without --apply). Owner 2026-12-05: "Use

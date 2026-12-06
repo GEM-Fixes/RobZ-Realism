@@ -22,8 +22,8 @@
 			{spawn "smoke_shell"}
 			else stuff "nbk"
 			{spawn "smoke_shell"}
-			else stuff "mortar_ab_light"
-			{spawn "mortar_ab_light_ground"}
+;			else stuff "mortar_ab_light"	; 2026-12-05 owner: "Do all suggested. Fix the ones you left unchanged as you think best." (job leftfix): no stuff in the mod or the base game carries the tag mortar_ab_light, the branch never ran; kept as comment, was a live branch
+;			{spawn "mortar_ab_light_ground"}
 		;------------------ Normand Pack
 		}
 	}

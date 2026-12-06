@@ -32,8 +32,8 @@
 			{reverse 	{end	"emit_body"}}
 		}
 		{anm "gunner"
-			{forward	{begin	"board_body"}{end "pose_61K_gunlayer_left" 10} {base "doorback"}}
-			{reverse 	{end	"emit_body"} {base "doorback" -1}}
+			{forward	{begin	"board_body"}{end "pose_61K_gunlayer_left" 10}}	; 2026-12-05 owner: "Do all suggested. Fix the ones you left unchanged as you think best." (job leftfix): the model has no back door and no doorback sequence (only doorleft / doorright cab doors and close), the gun crew climbs onto the bed, the base did nothing, was {base "doorback"}
+			{reverse 	{end	"emit_body"}}	; 2026-12-05 owner: "Do all suggested. Fix the ones you left unchanged as you think best." (job leftfix): the model has no back door and no doorback sequence (only doorleft / doorright cab doors and close), the gun crew climbs onto the bed, the base did nothing, was {base "doorback" -1}
 		}
 	}
 

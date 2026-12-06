@@ -8796,11 +8796,16 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   missions (pick leave, vanilla); 3ro doorback, m4a1_76w open_driver no door in the model (pick leave);
                   sdkfz251 models without pivot_back (pick leave); dead terrain branches mortar_ab_light, mortar_smoke
                   (pick leave).
+                  CLOSED 22:45 2026-12-05 leftfix did the picks and the left items: cp 5, eng card
+                  commented, mantlet 117.4, all_flags action commented, doors taken off, pivot_back added, dead terrain
+                  branches commented; combat.mi flags and useUnitLevelRestrictions left as picked (N-360).
             N-332 OPEN 22:16 2026-12-05 sortfix for the coordinator [T]: t20_fin.def:157 tow_rope REF_ITEM_UNKNOWN
                   (axis minor inventory line, job axisminorammo); 3 JOINT_DEFINE_MISSING rows only with the blast test
                   range mod (ignored). Tool faults for a tool job: refcheck ignores N.pat delete / remap and mod.info
                   Delete; boarder rows on base-only lines rated silent; ialint should call tag-guarded branches with no
                   carrier unreachable. Records: E:/arsenal-tmp/wave23/sortfix.records.md.
+                  PART CLOSED 22:45 2026-12-05 leftfix: t20_fin tow_rope commented out (N-360). The test range and
+                  tool fault parts stay open.
             N-333 TEST 22:16 2026-12-05 sortfix game checks: 5v5_december, 5v5_disaster, 8v8_forest2, 2v2_gsm
                   _westland load with working flags, no "can't spawn entity" or "Link failed" lines; 3v3_russy_2
                   chickens; M3 Grant right boarding opens the gunner door; M19 crew seat pose; SS MG 42 tripod
@@ -8827,6 +8832,29 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   counts; shared bodies (hetzer, jagdpanther, nashorn, pz3_m) change base and SS units together;
                   panhard_rom MG fires the new reibel_belt ap; resupply fills to the new loads.
                   Records: E:/arsenal-tmp/wave23/vehloads.records.md.
+            N-360 RESULT 22:45 2026-12-05 Owner list of the findings sort (job leftfix) [T]. Owner: "Do all
+                  suggested. Fix the ones you left unchanged as you think best." 33 files. SS MG 42 tripod and ZB 53
+                  seq cards cp 10 -> 5; sdkfz182b_xx wreck mantlet 0 -> 117.4; eng_elite_tankcommander card commented;
+                  t20_fin tow_rope commented; all_flags task action commented in 5 skirmish missions (plays as before);
+                  pivot_back added to 10 Sd.Kfz. 251 models (2.92 m, base 251); 21 dead mortar terrain branches
+                  commented; 3ro doorback and m4a1_76w(_eng) open_driver taken off.
+                  Left: 5v5_road_to_bagstogne_day combat.mi 17 flags (combat: bots off, score by kills, flags harmless).
+                  Script build/leftfix/leftfix.js.
+                  CHANGES, BALANCE 0zzzzzzz6. movlint, milint, ialint, refcheck, humlint clean on the fixed codes;
+                  dupcheck, scorecheck, pricecheck OK.
+            N-361 OWNER 22:45 2026-12-05 leftfix question [T]: the 5 skirmish missions could instead fail
+                  task extraction_flag on defeat (what the trigger meant; the objective then shows failed).
+                  Pick: leave commented.
+            N-362 OPEN 22:45 2026-12-05 leftfix seen, not changed [T]: np_sdkfz251_17 and np_sdkfz250_7
+                  models also have no pivot_back but movlint does not list them (tool question); 28 WARN_MI_LINK_REF
+                  rows in 13 single player skirmish missions (not in the full check list; not from this job);
+                  unit.reg second type1hmg_stan_fix block (base text, first wins).
+            N-363 TEST 22:45 2026-12-05 leftfix game checks: Sd.Kfz. 251 variants drive and turn (no
+                  pivot_back warning, turn circle like the base 251, no path trouble); SS MG 42 tripod card costs 5 CP;
+                  King Tiger Porsche wreck mantlet stops weak rounds; the 5 skirmish missions end normally on defeat;
+                  terrain hits of mortars unchanged; 3ro and M4A1 76 W crews board; t20_fin buys in MP with no item
+                  error.
+                  Records: E:/arsenal-tmp/wave23/leftfix.records.md.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

@@ -77,8 +77,8 @@
 
 	{boarder
 		{anm "driver"
-			{forward	{begin	"board_pz4_driver"} {end "seat_gunner_stand"} {base "open_driver"}}
-			{reverse 	{end	"board_pz4_driver" -1} {base "open_driver" -1}}
+			{forward	{begin	"board_pz4_driver"} {end "seat_gunner_stand"}}	; 2026-12-05 owner: "Do all suggested. Fix the ones you left unchanged as you think best." (job leftfix): the model has no driver hatch and no open_driver sequence (only door1 / door2 turret hatches via open / open2), the base did nothing, was {base "open_driver"}
+			{reverse 	{end	"board_pz4_driver" -1}}	; 2026-12-05 owner: "Do all suggested. Fix the ones you left unchanged as you think best." (job leftfix): the model has no driver hatch and no open_driver sequence (only door1 / door2 turret hatches via open / open2), the base did nothing, was {base "open_driver" -1}
 		}
 		{anm "left"
 			{forward	{begin	"board_sherman_left"} {end "seat_m7_mgunner"}}

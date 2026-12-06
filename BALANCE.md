@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzz6. SS MG 42 tripod and ZB 53 seq cards command points; King Tiger Porsche wreck mantlet (2026-12-05)
 0zzzzzzz5. Historical on-board loads of vehicles: German sweep, Axis minor follow-up (2026-12-05)
 0zzzzzzz4. SS MG 42 tripod card capture weight; King Tiger Porsche wreck turret plates (2026-12-05)
 0zzzzzzz3. Axis minor shell loads: historical stowage, towed guns on the German class loads (2026-12-05)
@@ -173,6 +174,24 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzz6. SS MG 42 tripod and ZB 53 seq cards command points; King Tiger Porsche wreck mantlet
+
+Owner 2026-12-05: "Do all suggested. Fix the ones you left unchanged as you think best." Not run in the game [T].
+Script build/leftfix/leftfix.js. Paths under resource/.
+
+| file                                                   | value                         | before | after       |
+|--------------------------------------------------------|-------------------------------|--------|-------------|
+| set/multiplayer/units/ger_ss/vehicles_44.set:31-35     | cp of mg42_lafette_ss,        | 10     | 5           |
+|                                                        | mg42_lafette_ssx2, zb53_stan_ |        |             |
+|                                                        | seq, zb53_stan_seqx2          |        |             |
+| entity/-vehicle/tank_heavy/x/sdkfz182b_xx/sdkfz182b_xx | wreck volume mantlet (mm)     | 0      | 117.4 all   |
+| .def                                                   |                               |        | sides       |
+
+- cp 5 = every other MG 42 / MG 34 tripod card (points(5): ger, ger2) and the extra cards of the entities
+  mg42_lafette and zb53_stan (cp(5), vehicles_x.set). No other army has the ZB 53.
+- Mantlet: the live sdkfz182b reads 117.4 on all sides from its armour area ("armor_mantlet" t(117.4), cast
+  120 mm x 0.9786). The wreck volume now carries the same figure as a plain thickness.
 
 ## 0zzzzzzz5. Historical on-board loads of vehicles: German sweep, Axis minor follow-up
 

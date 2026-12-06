@@ -53,9 +53,9 @@
 			else stuff "mortar"
 			{spawn "ex_mort_big"}
 			{spawn "shellhole_big"}
-			else stuff "big mortar_smoke"
-			{spawn "mortar_smoke"}
-			{spawn "ex_bul_sm2"}
+;			else stuff "big mortar_smoke"	; 2026-12-05 owner: "Do all suggested. Fix the ones you left unchanged as you think best." (job leftfix): no stuff in the mod or the base game carries the tag mortar_smoke, the branch never ran; kept as comment, was a live branch
+;			{spawn "mortar_smoke"}
+;			{spawn "ex_bul_sm2"}
 			else stuff "medium_smoke"
 			{spawn "ex_arm_big"}
 			{spawn "smoke_shell_medium"}
@@ -70,8 +70,8 @@
 			{spawn "smoke_shell"}
 			else stuff "nbk"
 			{spawn "smoke_shell"}
-			else stuff "mortar_ab_light"
-			{spawn "mortar_ab_light_ground"}
+;			else stuff "mortar_ab_light"	; 2026-12-05 owner: "Do all suggested. Fix the ones you left unchanged as you think best." (job leftfix): no stuff in the mod or the base game carries the tag mortar_ab_light, the branch never ran; kept as comment, was a live branch
+;			{spawn "mortar_ab_light_ground"}
 			;------------------ Normand Pack
 			;------------------ HEAT FX
 			else stuff "heat_small"

@@ -153,9 +153,10 @@
 	{extender "inventory"
 		{Box
 			{item "ammo dt29_mag" 1260}	; 2026-12-04 owner: "use actual sources for where AP was given out" [G] GoH, 0 % AP, safix AP line removed, was 1260
-			(mod "mp"
-				{item "tow_rope" 1}
-			)
+			; 2026-12-05 owner: "Do all suggested. Fix the ones you left unchanged as you think best." (job leftfix): no item def named tow_rope exists (mod or base game) and no other tractor carries a tow item; the line gave nothing. Was the live block below
+;			(mod "mp"
+;				{item "tow_rope" 1}
+;			)
 		}
 	}
 	{Weaponry

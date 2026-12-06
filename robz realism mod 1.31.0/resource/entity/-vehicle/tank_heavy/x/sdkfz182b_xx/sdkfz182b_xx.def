@@ -28,7 +28,8 @@
 		{thickness 39	; 2026-12-03 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): barrel figure of the living sdkfz182b gun (barrels job final.tsv, 88mm_kwk43, [E] hv mean 55.5 x 0.7 (mean measured, barrels2 scale)); was 0/0/0/0/0/0 (front/top/left/right/rear/bottom), read 0/0/0/0/0/0 after death
 		}
 	}
-	{Volume "mantlet"
+	{Volume "mantlet"	; 2026-12-05 owner: "Do all suggested. Fix the ones you left unchanged as you think best." (job leftfix): wreck mantlet had no thickness (read 0 mm, every shot passed); now the live sdkfz182b mantlet ("armor_mantlet" t(117.4), all sides), was no thickness block
+		{thickness 117.4}	; was none (0/0/0/0/0/0 front/top/left/right/rear/bottom)
 	}
 	{Volume "part1"
 	}
