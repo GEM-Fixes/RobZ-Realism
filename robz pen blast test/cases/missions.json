@@ -3,42 +3,15 @@
   "name": "b1_01",
   "batch": 1,
   "kind": "lane",
-  "secs": 15488,
-  "entities": 141,
+  "secs": 16556,
+  "entities": 138,
   "cases": [
-   "S01-001",
    "S10-001",
    "S10-002",
-   "S10-003"
+   "S10-003",
+   "S13-001"
   ],
   "drive": [
-   {
-    "id": "S01-001",
-    "key": "s01_001",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 100,
-    "yaw": 0,
-    "shooter": "rzt_s01_001_s",
-    "targets": [
-     "rzt_s01_001_t1",
-     "rzt_s01_001_t2",
-     "rzt_s01_001_t3"
-    ],
-    "N": 3,
-    "vol": "body1",
-    "side": 2,
-    "wait": 12,
-    "item": "ammo bullet88 gerl apcbc",
-    "inf": false,
-    "breed": "mp/ger/tankman",
-    "az": 0,
-    "pitch": 0,
-    "setup": null,
-    "pre": null,
-    "post": null,
-    "picOn": null
-   },
    {
     "id": "S10-001",
     "key": "s10_001",
@@ -57,7 +30,7 @@
     ],
     "N": 60,
     "vol": "body1",
-    "side": 4,
+    "side": 2,
     "wait": 15,
     "item": "ammo bullet75 gerp apcbc",
     "inf": false,
@@ -87,7 +60,7 @@
     ],
     "N": 20,
     "vol": "turret",
-    "side": 6,
+    "side": 4,
     "wait": 15,
     "item": "ammo bullet75 gerp apcbc",
     "inf": false,
@@ -117,7 +90,7 @@
     ],
     "N": 20,
     "vol": "mantlet",
-    "side": 8,
+    "side": 6,
     "wait": 15,
     "item": "ammo bullet75 gerp apcbc",
     "inf": false,
@@ -128,22 +101,7 @@
     "pre": null,
     "post": null,
     "picOn": null
-   }
-  ]
- },
- {
-  "name": "b1_02",
-  "batch": 1,
-  "kind": "lane",
-  "secs": 16856,
-  "entities": 98,
-  "cases": [
-   "S13-001",
-   "S13-002",
-   "S29-001",
-   "S29-002"
-  ],
-  "drive": [
+   },
    {
     "id": "S13-001",
     "key": "s13_001",
@@ -159,7 +117,7 @@
     ],
     "N": 10,
     "vol": "trackleft",
-    "side": 2,
+    "side": 8,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
     "inf": false,
@@ -170,7 +128,22 @@
     "pre": null,
     "post": null,
     "picOn": null
-   },
+   }
+  ]
+ },
+ {
+  "name": "b1_02",
+  "batch": 1,
+  "kind": "lane",
+  "secs": 22156,
+  "entities": 120,
+  "cases": [
+   "S13-002",
+   "S29-001",
+   "S29-002",
+   "S29-003"
+  ],
+  "drive": [
    {
     "id": "S13-002",
     "key": "s13_002",
@@ -184,7 +157,7 @@
     ],
     "N": 10,
     "vol": "wheelright1",
-    "side": 4,
+    "side": 2,
     "wait": 25,
     "item": null,
     "inf": true,
@@ -218,7 +191,7 @@
     ],
     "N": 20,
     "vol": "inventory",
-    "side": 6,
+    "side": 4,
     "wait": 110,
     "item": "ammo bullet75 gerp apcbc",
     "inf": false,
@@ -248,7 +221,7 @@
     ],
     "N": 20,
     "vol": "inventory",
-    "side": 8,
+    "side": 6,
     "wait": 110,
     "item": "ammo bullet75 gerp apcbc",
     "inf": false,
@@ -259,22 +232,7 @@
     "pre": null,
     "post": null,
     "picOn": null
-   }
-  ]
- },
- {
-  "name": "b1_03",
-  "batch": 1,
-  "kind": "lane",
-  "secs": 24156,
-  "entities": 154,
-  "cases": [
-   "S29-003",
-   "S29-004",
-   "E01-001",
-   "E01-002"
-  ],
-  "drive": [
+   },
    {
     "id": "S29-003",
     "key": "s29_003",
@@ -293,7 +251,7 @@
     ],
     "N": 20,
     "vol": "inventory",
-    "side": 2,
+    "side": 8,
     "wait": 110,
     "item": "ammo bullet75 gerp apcbc",
     "inf": false,
@@ -304,7 +262,22 @@
     "pre": null,
     "post": null,
     "picOn": null
-   },
+   }
+  ]
+ },
+ {
+  "name": "b1_03",
+  "batch": 1,
+  "kind": "lane",
+  "secs": 18106,
+  "entities": 148,
+  "cases": [
+   "S29-004",
+   "E01-001",
+   "E01-002",
+   "E11-001"
+  ],
+  "drive": [
    {
     "id": "S29-004",
     "key": "s29_004",
@@ -323,7 +296,7 @@
     ],
     "N": 20,
     "vol": "inventory",
-    "side": 4,
+    "side": 2,
     "wait": 110,
     "item": "ammo bullet75 gerp apcbc",
     "inf": false,
@@ -353,7 +326,7 @@
     ],
     "N": 60,
     "vol": "body1",
-    "side": 6,
+    "side": 4,
     "wait": 15,
     "item": "ammo bullet75 gerp apcbc",
     "inf": false,
@@ -383,7 +356,7 @@
     ],
     "N": 10,
     "vol": "trackleft",
-    "side": 8,
+    "side": 6,
     "wait": 15,
     "item": "ammo bullet75 gerp apcbc",
     "inf": false,
@@ -394,22 +367,7 @@
     "pre": null,
     "post": null,
     "picOn": null
-   }
-  ]
- },
- {
-  "name": "b1_04",
-  "batch": 1,
-  "kind": "lane",
-  "secs": 5126,
-  "entities": 160,
-  "cases": [
-   "E11-001",
-   "E13-001",
-   "E18-001",
-   "E19-001"
-  ],
-  "drive": [
+   },
    {
     "id": "E11-001",
     "key": "e11_001",
@@ -427,7 +385,7 @@
     ],
     "N": 5,
     "vol": "body1",
-    "side": 2,
+    "side": 8,
     "wait": 15,
     "item": "ammo bullet75 gerp fg",
     "inf": false,
@@ -441,7 +399,22 @@
     "pre": null,
     "post": null,
     "picOn": null
-   },
+   }
+  ]
+ },
+ {
+  "name": "b1_04",
+  "batch": 1,
+  "kind": "lane",
+  "secs": 5126,
+  "entities": 144,
+  "cases": [
+   "E13-001",
+   "E18-001",
+   "E19-001",
+   "E21-001"
+  ],
+  "drive": [
    {
     "id": "E13-001",
     "key": "e13_001",
@@ -460,7 +433,7 @@
     ],
     "N": 10,
     "vol": "turret",
-    "side": 4,
+    "side": 2,
     "wait": 12,
     "item": "ammo bullet122 rusl fg",
     "inf": false,
@@ -490,7 +463,7 @@
     ],
     "N": 10,
     "vol": "body1",
-    "side": 6,
+    "side": 4,
     "wait": 12,
     "item": "ammo bullet122 rusl fg",
     "inf": false,
@@ -520,7 +493,7 @@
     ],
     "N": 10,
     "vol": "engine",
-    "side": 8,
+    "side": 6,
     "wait": 12,
     "item": "ammo bullet122 rusl fg",
     "inf": false,
@@ -531,25 +504,7 @@
     "pre": null,
     "post": null,
     "picOn": null
-   }
-  ]
- },
- {
-  "name": "b1_05",
-  "batch": 1,
-  "kind": "lane",
-  "secs": 11206,
-  "entities": 60,
-  "cases": [
-   "E21-001",
-   "E21-002",
-   "E24-001",
-   "E24-002",
-   "E25-001",
-   "E25-002",
-   "E28-001"
-  ],
-  "drive": [
+   },
    {
     "id": "E21-001",
     "key": "e21_001",
@@ -567,7 +522,7 @@
     ],
     "N": 5,
     "vol": "gun",
-    "side": 2,
+    "side": 8,
     "wait": 15,
     "item": "ammo bullet37 ger ap",
     "inf": false,
@@ -578,7 +533,26 @@
     "pre": null,
     "post": null,
     "picOn": null
-   },
+   }
+  ]
+ },
+ {
+  "name": "b1_05",
+  "batch": 1,
+  "kind": "lane",
+  "secs": 12588,
+  "entities": 66,
+  "cases": [
+   "E21-002",
+   "E24-001",
+   "E24-002",
+   "E25-001",
+   "E25-002",
+   "E28-001",
+   "E28-002",
+   "E32-001"
+  ],
+  "drive": [
    {
     "id": "E21-002",
     "key": "e21_002",
@@ -592,7 +566,7 @@
     ],
     "N": 30,
     "vol": "body",
-    "side": 4,
+    "side": 2,
     "wait": 12,
     "item": null,
     "inf": true,
@@ -617,7 +591,7 @@
     ],
     "N": 5,
     "vol": "ot_floor",
-    "side": 6,
+    "side": 4,
     "wait": 15,
     "item": "ammo bullet75 gerp fg",
     "inf": false,
@@ -642,7 +616,7 @@
     ],
     "N": 5,
     "vol": "turret",
-    "side": 8,
+    "side": 6,
     "wait": 15,
     "item": "ammo bullet75 gerp fg",
     "inf": false,
@@ -667,7 +641,7 @@
     ],
     "N": 10,
     "vol": "top",
-    "side": 10,
+    "side": 8,
     "wait": 12,
     "item": null,
     "inf": true,
@@ -692,7 +666,7 @@
     ],
     "N": 10,
     "vol": "top",
-    "side": 12,
+    "side": 10,
     "wait": 12,
     "item": null,
     "inf": true,
@@ -717,7 +691,7 @@
     ],
     "N": 10,
     "vol": "wheelright1",
-    "side": 14,
+    "side": 12,
     "wait": 25,
     "item": null,
     "inf": true,
@@ -732,26 +706,7 @@
      "dbg_hitScriptMargin 2000"
     ],
     "picOn": null
-   }
-  ]
- },
- {
-  "name": "b1_06",
-  "batch": 1,
-  "kind": "lane",
-  "secs": 7264,
-  "entities": 69,
-  "cases": [
-   "E28-002",
-   "E32-001",
-   "E32-002",
-   "E32-003",
-   "E32-004",
-   "E32-005",
-   "E32-006",
-   "E32-007"
-  ],
-  "drive": [
+   },
    {
     "id": "E28-002",
     "key": "e28_002",
@@ -765,7 +720,7 @@
     ],
     "N": 10,
     "vol": "wheelleft",
-    "side": 2,
+    "side": 14,
     "wait": 25,
     "item": null,
     "inf": true,
@@ -792,14 +747,20 @@
     ],
     "N": 3,
     "vol": "body1",
-    "side": 4,
+    "side": 16,
     "wait": 12,
     "item": "ammo bullet50 gerl apc",
     "inf": false,
     "breed": "mp/ger/vehicle_supporter",
     "az": 0,
     "pitch": 0,
-    "setup": null,
+    "setup": [
+     {
+      "cmd": "mode",
+      "when": "before",
+      "to": "ai"
+     }
+    ],
     "pre": [
      "dbg_hitScriptMargin 12000"
     ],
@@ -807,7 +768,26 @@
      "dbg_hitScriptMargin 2000"
     ],
     "picOn": "type=SCRIPT ev=text .*text=[^ ]*Auto(_|%20| )smoke"
-   },
+   }
+  ]
+ },
+ {
+  "name": "b1_06",
+  "batch": 1,
+  "kind": "lane",
+  "secs": 6872,
+  "entities": 56,
+  "cases": [
+   "E32-002",
+   "E32-003",
+   "E32-004",
+   "E32-005",
+   "E32-006",
+   "E32-007",
+   "E38-001",
+   "E38-002"
+  ],
+  "drive": [
    {
     "id": "E32-002",
     "key": "e32_002",
@@ -821,14 +801,20 @@
     ],
     "N": 30,
     "vol": "body1",
-    "side": 6,
+    "side": 2,
     "wait": 12,
     "item": null,
     "inf": true,
     "breed": null,
     "az": 0,
     "pitch": 0,
-    "setup": null,
+    "setup": [
+     {
+      "cmd": "mode",
+      "when": "before",
+      "to": "ai"
+     }
+    ],
     "pre": null,
     "post": null,
     "picOn": null
@@ -846,14 +832,20 @@
     ],
     "N": 1,
     "vol": "body1",
-    "side": 8,
+    "side": 4,
     "wait": 12,
     "item": "ammo bullet50 gerl apc",
     "inf": false,
     "breed": "mp/ger/vehicle_supporter",
     "az": 0,
     "pitch": 0,
-    "setup": null,
+    "setup": [
+     {
+      "cmd": "mode",
+      "when": "before",
+      "to": "ai"
+     }
+    ],
     "pre": [
      "dbg_hitScriptMargin 12000"
     ],
@@ -875,14 +867,20 @@
     ],
     "N": 1,
     "vol": "body1",
-    "side": 10,
+    "side": 6,
     "wait": 12,
     "item": "ammo bullet50 gerl apc",
     "inf": false,
     "breed": "mp/ger/vehicle_supporter",
     "az": 0,
     "pitch": 0,
-    "setup": null,
+    "setup": [
+     {
+      "cmd": "mode",
+      "when": "before",
+      "to": "ai"
+     }
+    ],
     "pre": [
      "dbg_hitScriptMargin 12000"
     ],
@@ -904,14 +902,20 @@
     ],
     "N": 1,
     "vol": "turret",
-    "side": 12,
+    "side": 8,
     "wait": 30,
     "item": "ammo bullet37 ger ap",
     "inf": false,
     "breed": "mp/ger/vehicle_supporter",
     "az": 0,
     "pitch": 0,
-    "setup": null,
+    "setup": [
+     {
+      "cmd": "mode",
+      "when": "before",
+      "to": "ai"
+     }
+    ],
     "pre": null,
     "post": null,
     "picOn": null
@@ -929,19 +933,26 @@
     ],
     "N": 1,
     "vol": "body1",
-    "side": 14,
+    "side": 10,
     "wait": 12,
     "item": "ammo bullet50 gerl apc",
     "inf": false,
     "breed": "mp/ger/vehicle_supporter",
     "az": 0,
     "pitch": 0,
-    "setup": {
-     "cmd": "bail",
-     "when": "afterFire",
-     "after": 1500,
-     "call": "robz_asv_watch"
-    },
+    "setup": [
+     {
+      "cmd": "mode",
+      "when": "before",
+      "to": "ai"
+     },
+     {
+      "cmd": "bail",
+      "when": "afterFire",
+      "after": 1500,
+      "call": "robz_asv_watch"
+     }
+    ],
     "pre": [
      "dbg_hitScriptMargin 12000"
     ],
@@ -963,20 +974,27 @@
     ],
     "N": 1,
     "vol": "body1",
-    "side": 16,
+    "side": 12,
     "wait": 12,
     "item": "ammo bullet50 gerl apc",
     "inf": false,
     "breed": "mp/ger/vehicle_supporter",
     "az": 0,
     "pitch": 0,
-    "setup": {
-     "cmd": "part",
-     "when": "afterFire",
-     "after": 1500,
-     "part": "body",
-     "state": "broken"
-    },
+    "setup": [
+     {
+      "cmd": "mode",
+      "when": "before",
+      "to": "ai"
+     },
+     {
+      "cmd": "part",
+      "when": "afterFire",
+      "after": 1500,
+      "part": "body",
+      "state": "broken"
+     }
+    ],
     "pre": [
      "dbg_hitScriptMargin 12000"
     ],
@@ -984,26 +1002,7 @@
      "dbg_hitScriptMargin 2000"
     ],
     "picOn": "type=SCRIPT ev=text .*text=[^ ]*Auto(_|%20| )smoke"
-   }
-  ]
- },
- {
-  "name": "b1_07",
-  "batch": 1,
-  "kind": "lane",
-  "secs": 3278,
-  "entities": 60,
-  "cases": [
-   "E38-001",
-   "E38-002",
-   "E38-003",
-   "E38-004",
-   "E38-005",
-   "E39-001",
-   "E39-002",
-   "E39-003"
-  ],
-  "drive": [
+   },
    {
     "id": "E38-001",
     "key": "e38_001",
@@ -1017,7 +1016,7 @@
     ],
     "N": 10,
     "vol": "gun",
-    "side": 2,
+    "side": 14,
     "wait": 12,
     "item": null,
     "inf": true,
@@ -1042,7 +1041,7 @@
     ],
     "N": 2,
     "vol": "gun",
-    "side": 4,
+    "side": 16,
     "wait": 15,
     "item": "ammo bullet75 gerp apcbc",
     "inf": false,
@@ -1053,7 +1052,26 @@
     "pre": null,
     "post": null,
     "picOn": null
-   },
+   }
+  ]
+ },
+ {
+  "name": "b1_07",
+  "batch": 1,
+  "kind": "lane",
+  "secs": 2132,
+  "entities": 67,
+  "cases": [
+   "E38-003",
+   "E38-004",
+   "E38-005",
+   "E38-006",
+   "E39-001",
+   "E39-002",
+   "E39-003",
+   "E40-001"
+  ],
+  "drive": [
    {
     "id": "E38-003",
     "key": "e38_003",
@@ -1066,8 +1084,8 @@
      "rzt_e38_003_t1"
     ],
     "N": 3,
-    "vol": "rel:0,3,0",
-    "side": 6,
+    "vol": "rel:0,8,0",
+    "side": 2,
     "wait": 15,
     "item": "ammo bullet152 rusl fg",
     "inf": false,
@@ -1091,8 +1109,8 @@
      "rzt_e38_004_t1"
     ],
     "N": 3,
-    "vol": "rel:0,3,0",
-    "side": 8,
+    "vol": "rel:0,8,0",
+    "side": 4,
     "wait": 15,
     "item": "ammo bullet152 rusl fg",
     "inf": false,
@@ -1117,21 +1135,39 @@
     ],
     "N": 1,
     "vol": "gun",
-    "side": 10,
+    "side": 6,
     "wait": 15,
     "item": "ammo bullet75 gerp apcbc",
     "inf": false,
     "breed": "mp/rus/rifle",
     "az": 180,
     "pitch": 0,
-    "setup": [
-     {
-      "cmd": "fire",
-      "when": "before",
-      "vol": "rel:800,0,0",
-      "holdS": 3
-     }
+    "setup": null,
+    "pre": null,
+    "post": null,
+    "picOn": null
+   },
+   {
+    "id": "E38-006",
+    "key": "e38_006",
+    "mode": "pipe",
+    "cmd": "rzt_shoot",
+    "dist": 100,
+    "yaw": 90,
+    "shooter": "rzt_e38_006_s",
+    "targets": [
+     "rzt_e38_006_t1"
     ],
+    "N": 3,
+    "vol": "rel:0,12,0",
+    "side": 8,
+    "wait": 15,
+    "item": "ammo bullet152 rusl fg",
+    "inf": false,
+    "breed": "mp/rus/tankman",
+    "az": 90,
+    "pitch": 60,
+    "setup": null,
     "pre": null,
     "post": null,
     "picOn": null
@@ -1149,14 +1185,20 @@
     ],
     "N": 1,
     "vol": "body1",
-    "side": 12,
+    "side": 10,
     "wait": 12,
     "item": "ammo bullet50 gerl apc",
     "inf": false,
     "breed": "mp/ger/vehicle_supporter",
     "az": 0,
     "pitch": 0,
-    "setup": null,
+    "setup": [
+     {
+      "cmd": "mode",
+      "when": "before",
+      "to": "user"
+     }
+    ],
     "pre": [
      "dbg_hitScriptMargin 12000"
     ],
@@ -1178,7 +1220,7 @@
     ],
     "N": 1,
     "vol": "body1",
-    "side": 14,
+    "side": 12,
     "wait": 12,
     "item": "ammo bullet50 gerl apc",
     "inf": false,
@@ -1186,6 +1228,11 @@
     "az": 0,
     "pitch": 0,
     "setup": [
+     {
+      "cmd": "mode",
+      "when": "before",
+      "to": "user"
+     },
      {
       "cmd": "event",
       "when": "before",
@@ -1213,14 +1260,20 @@
     ],
     "N": 1,
     "vol": "body1",
-    "side": 16,
+    "side": 14,
     "wait": 12,
     "item": "ammo bullet50 gerl apc",
     "inf": false,
     "breed": "mp/ger/vehicle_supporter",
     "az": 0,
     "pitch": 0,
-    "setup": null,
+    "setup": [
+     {
+      "cmd": "mode",
+      "when": "before",
+      "to": "ai"
+     }
+    ],
     "pre": [
      "dbg_hitScriptMargin 12000"
     ],
@@ -1228,21 +1281,7 @@
      "dbg_hitScriptMargin 2000"
     ],
     "picOn": "type=SCRIPT ev=text .*text=[^ ]*Auto(_|%20| )smoke"
-   }
-  ]
- },
- {
-  "name": "b1_08",
-  "batch": 1,
-  "kind": "lane",
-  "secs": 1064,
-  "entities": 39,
-  "cases": [
-   "E40-001",
-   "E40-002",
-   "E41-001"
-  ],
-  "drive": [
+   },
    {
     "id": "E40-001",
     "key": "e40_001",
@@ -1256,7 +1295,7 @@
     ],
     "N": 1,
     "vol": "body1",
-    "side": 2,
+    "side": 16,
     "wait": 12,
     "item": "ammo bullet37 ger ap",
     "inf": false,
@@ -1280,7 +1319,23 @@
     "pre": null,
     "post": null,
     "picOn": null
-   },
+   }
+  ]
+ },
+ {
+  "name": "b1_08",
+  "batch": 1,
+  "kind": "lane",
+  "secs": 2936,
+  "entities": 66,
+  "cases": [
+   "E40-002",
+   "E42-001",
+   "E42-002",
+   "E42-003",
+   "E41-001"
+  ],
+  "drive": [
    {
     "id": "E40-002",
     "key": "e40_002",
@@ -1294,7 +1349,7 @@
     ],
     "N": 3,
     "vol": "turret",
-    "side": 4,
+    "side": 2,
     "wait": 12,
     "item": "ammo bullet203",
     "inf": false,
@@ -1305,10 +1360,85 @@
      {
       "cmd": "track",
       "when": "before",
-      "ms": 9000,
+      "ms": 60000,
       "every": 100
      }
     ],
+    "pre": null,
+    "post": null,
+    "picOn": null
+   },
+   {
+    "id": "E42-001",
+    "key": "e42_001",
+    "mode": "pipe",
+    "cmd": "rzt_shoot",
+    "dist": 50,
+    "yaw": 0,
+    "shooter": "rzt_e42_001_s",
+    "targets": [
+     "rzt_e42_001_t1"
+    ],
+    "N": 4,
+    "vol": "mantlet",
+    "side": 4,
+    "wait": 12,
+    "item": "ammo bullet122 rusl aphebc",
+    "inf": false,
+    "breed": "mp/rus/tankman",
+    "az": 0,
+    "pitch": 0,
+    "setup": null,
+    "pre": null,
+    "post": null,
+    "picOn": null
+   },
+   {
+    "id": "E42-002",
+    "key": "e42_002",
+    "mode": "pipe",
+    "cmd": "rzt_shoot",
+    "dist": 50,
+    "yaw": 0,
+    "shooter": "rzt_e42_002_s",
+    "targets": [
+     "rzt_e42_002_t1"
+    ],
+    "N": 4,
+    "vol": "mantlet",
+    "side": 6,
+    "wait": 12,
+    "item": "ammo bullet122 rusl aphebc",
+    "inf": false,
+    "breed": "mp/rus/tankman",
+    "az": 0,
+    "pitch": 0,
+    "setup": null,
+    "pre": null,
+    "post": null,
+    "picOn": null
+   },
+   {
+    "id": "E42-003",
+    "key": "e42_003",
+    "mode": "pipe",
+    "cmd": "rzt_shoot",
+    "dist": 50,
+    "yaw": 0,
+    "shooter": "rzt_e42_003_s",
+    "targets": [
+     "rzt_e42_003_t1"
+    ],
+    "N": 6,
+    "vol": "mantlet",
+    "side": 8,
+    "wait": 12,
+    "item": "ammo bullet122 rusl aphebc",
+    "inf": false,
+    "breed": "mp/rus/tankman",
+    "az": 0,
+    "pitch": 0,
+    "setup": null,
     "pre": null,
     "post": null,
     "picOn": null
@@ -1328,7 +1458,7 @@
     ],
     "N": 3,
     "vol": "body1",
-    "side": 6,
+    "side": 10,
     "wait": 12,
     "item": "ammo bullet105 ger fg",
     "inf": false,
