@@ -8971,6 +8971,32 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   riflemans 192, ger_ss lssah_pzgrens_44 395, eng riflemans_scot 151, jap elites_42 265, ger
                   volksgrens_sturm 114; game.log clean after loading the rosters. Records:
                   E:/arsenal-tmp/wave23/boltprice.records.md.
+            N-420 RESULT 23:56 2026-12-05 MG ammunition 250, Breda-SAFAT price, T-70 prices (job mgcap) [T]. Owner:
+                  "Adjust breda safat and type 92 heavy mg to max ammo of 250. Increase breda safat price to mg34
+                  stan/laffette price. Check breda saffat abm. Increase t70 prices by 20mp." build/mgcap/mgcap.js:
+                  Breda-SAFAT stand 2000 -> 250 rounds (belt 50 + box 200), Type 92 / Type 1 HMG stands 510 / 1030 ->
+                  250 (strip 30 + box 220); Breda card 75 -> 130 (ger 1944 MG 34 Lafette); T-70 cards 280 / 280 / 230
+                  / 330 -> 300 / 300 / 250 / 350, score = cost. abm: no stand MG has one, nothing changed. dupcheck,
+                  scorecheck --check, pricecheck --check OK. Notes: CHANGES, BALANCE 0zzzzzzzC.
+            N-421 OWNER 23:56 2026-12-05 mgcap question [T]: resupply fills gun + box only up to the box stock of the
+                  def (engine rule), so a refilled Breda holds 200 and a refilled Type 92 220, not 250. Exact 250 both
+                  ways needs the gun to start empty or the box at 250 (start 300 / 280). Pick: keep (start 250, refill
+                  200 / 220).
+            N-422 OWNER 23:56 2026-12-05 mgcap question [T]: the Breda-SAFAT weapon (set/stuff/mgun/breda_safat88) has
+                  the bipod accuracy macro accuracy_mgun (tripods: accuracy_mgun_mount), a short burst table 100 .. 80
+                  (tripods 100 .. 20) and the pattern reload 5 s (tripods 9 s). Not changed (owner: abm = the abm
+                  macros). Pick: move it to accuracy_mgun_mount and the tripod burst table.
+            N-423 OWNER 23:56 2026-12-05 mgcap question [T]: type1hmg_stan_fix (fixed Type 1 HMG on map bunkers, no
+                  card) keeps 6000 rounds in the box. Pick: keep (map emplacement).
+            N-424 OPEN 23:56 2026-12-05 mgcap seen, not changed [T]: rus_guard/vehicles_43.set (old format, not
+                  included by any units_*.set) has t70 280; hero cards stalins_gamble_hero (rus, 4 hero points, T-60 +
+                  T-70) and static_defence_hero (axis_minor, 10 hero points, with the Breda) unchanged. The Breda
+                  model has its close sequence commented out (close.anm is in the folder): the stand does not fold
+                  when moved. Pick: leave.
+            N-425 TEST 23:56 2026-12-05 mgcap game checks: Breda-SAFAT stand (axis_minor) shows 50 loaded + 200 in the
+                  box, fires and reloads 50-round belts, refills at an Italian box to 200; Type 92 stand (jap) 30 +
+                  220, refills at a Japanese box to 220; buy panel: Breda 130, rus T-70 300 (42, 43) / 250 (44-45),
+                  guard T-70 350; game.log clean. Records: E:/arsenal-tmp/wave23/mgcap.records.md.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

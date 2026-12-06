@@ -12,7 +12,7 @@
 }
 {extender "inventory"
 	{box
-		{item "ammo type92_strip" 480}
+		{item "ammo type92_strip" 220}	; 2026-12-05 owner: "Adjust breda safat and type 92 heavy mg to max ammo of 250." job mgcap: 220 + strip 30 in the gun = 250 (type92_stan, type92_stan_mohpa); gun load + box = 250 at start; resupply fills gun + box up to the box stock (eSupplyZoneExtender.cpp:394-401); was 480
 		{item "plant" 5}
 	}
 }

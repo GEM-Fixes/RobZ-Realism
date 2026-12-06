@@ -1,5 +1,5 @@
 {from "pattern mgun" ;"breda safat 77 MG nest"
-	{filling "ammo bredasafat_belt" 1000}
+	{filling "ammo bredasafat_belt" 50}	; 2026-12-05 owner: "Adjust breda safat and type 92 heavy mg to max ammo of 250." job mgcap: belt 50 [E] + 200 in the box = 250; gun load + box = 250 at start; resupply fills gun + box up to the box stock (eSupplyZoneExtender.cpp:394-401); was 1000
 	{entity "bredasafat88"}
 	{fireSound "mgun/fg42_shot"}
 	{reloadSound "breda30"}

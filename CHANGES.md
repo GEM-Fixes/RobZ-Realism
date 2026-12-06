@@ -11,6 +11,21 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Breda-SAFAT and Type 92 ammunition 250, Breda-SAFAT card price, T-70 prices (2026-12-05, not run)
+
+Owner 2026-12-05: "Adjust breda safat and type 92 heavy mg to max ammo of 250. Increase breda safat price to
+mg34 stan/laffette price. Check breda saffat abm. Increase t70 prices by 20mp."
+Records: E:/arsenal-tmp/wave23/mgcap.records.md. Script build/mgcap/mgcap.js (job mgcap, 10 lines in 10 files).
+Every figure [T].
+- Breda-SAFAT 7.7 mm on stand: belt in the gun 1000 -> 50, box 1000 -> 200 (2000 -> 250 rounds). Type 92 HMG
+  (type92_stan, type92_stan_mohpa) box 480 -> 220, Type 1 HMG type1_stan 480 -> 220 and type1hmg_stan 1000 -> 220,
+  each + a 30-round strip in the gun = 250. Resupply refills gun + box up to the box stock (200 / 220).
+- Breda-SAFAT card (axis_minor, 1944 list) cost and score 75 -> 130 = the ger 1944 MG 34 Lafette card (buy 1).
+- T-70 cards + 20 MP, score = cost: rus 1942 280 -> 300, 1943 280 -> 300, 1944-45 230 -> 250, rus_guard
+  t70_guard 330 -> 350. Hero cards (stalins_gamble_hero) unchanged.
+- "abm" (accuracy_by_motion macros): no tripod or stand machine gun of the mod has one, the Breda-SAFAT neither;
+  nothing changed. BALANCE 0zzzzzzzC.
+
 ## Interim rifle shot times and rifle price tables (2026-12-05, not run)
 
 Owner 2026-12-05: "store this as a note. For now just move all bolts actions to 1.4 seconds except the lee enfield.

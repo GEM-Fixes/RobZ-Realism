@@ -70,7 +70,7 @@
 ("unit_tank_sided" side(rus_guard) name(ba64_guard) vehicle1(ba64) crew1(1) crew2(1) charge(10) tags(all 43 44 45) group(d2) button(v3) level(1) cost(140) fore(-31))	;320sec
 
 ("unit_tank_sided" side(rus_guard) name(t60_guard) vehicle1(t60) crew1(1) crew2(1) charge(10) tags(all 43 44 45) group(d9) button(v3) level(1) cost(280) fore(-41))	;420sec
-("unit_tank" side(rus_guard) name(t70_guard) breed1(tankman) breed2(tankman2) crew1(1) crew2(1) charge(10) tags(all 43 44 45) group(d10) button(v3) score(330) weight(0) points(5) level(1) cost(330) fore(-43))					;440sec
+("unit_tank" side(rus_guard) name(t70_guard) breed1(tankman) breed2(tankman2) crew1(1) crew2(1) charge(10) tags(all 43 44 45) group(d10) button(v3) score(350) weight(0) points(5) level(1) cost(350) fore(-43))					;440sec	; 2026-12-05 owner: "Increase t70 prices by 20mp." job mgcap: MP cost + 20, kill score = cost; was cost(330) score(330)
 
 ;   Button 4
 
@@ -112,7 +112,7 @@
 
 ("unit_two_vehicles_members_sided" side(rus_guard) name(sg_43_mg_platoon_hero) vehicle1(sg43_goryunov) member1(vehicle_supporter:2) member2(tankman:0) charge(60) tags(all hero 44 45) group(h3) button(hero) level(1) cost(3.0) fore(-0.5))
 
-;{price {rule hero_squad} {paid "sp"} {cost 5} {add "halftrack+halftrack"} {add_price 116} {members 394.5}}
+;{price {rule hero_squad} {paid "sp"} {cost 5} {add "halftrack+halftrack"} {add_price 116} {members 375.5}}
 ("unit_vehicles1_members6_sided" side(rus_guard) name(mechanized_guards_squads_hero) vehicle1(m3_rus) member1(guard_sl:1) member2(guard_smg:2) member3(guard_smg2:1) member4(guard_sa:1) member5(guard_mg:2) member6(guard_mg_asst:2) charge(270) tags(all hero 44 45) group(h4) button(hero) level(1) cost(5.0) fore(-0.5))
 
 ("unit_vehicles1_members2_sided" side(rus_guard) name(lend_lease_m4a2_76w_shermans_hero) vehicle1(m4a2_76w) member1(tankman:4) member2(tankman2:1) charge(750) tags(all hero 44 45) group(h9) button(hero) level(1) cost(7.0) fore(-0.493))	;1120sec
