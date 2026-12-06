@@ -9045,6 +9045,39 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   jap_sniper_type97) can build a tree from the inventory; the lunge mine man (ki_gata_koho_hero)
                   shows cp 0.25; a sniper capture weight equals his CP; game.log clean. Records:
                   E:/arsenal-tmp/wave23/rifleclass.records.md.
+            N-460 RESULT 00:36 2026-12-06 macrofix done [T], owner 2026-12-06 on the macrodev audit:
+                  "Fix all of them as you suggest for the above."
+                  build/macrofix/macrofix.js, 78 edits in 66 files, old lines kept as comments: abm k61_fix zenite,
+                  k18 and 120mm_l50 howitzer, pg1 abm_mgun (+ armor.inc include), Black Prince abm_high, five car
+                  guns abm_low_v4 (define added to car.ext); 15 weapon outliers S1-S3 R1-R4 G1-G6; maxim, maxim_inv,
+                  breda_safat88 on accuracy_mgun_mount (Breda MG 34 tripod burst table); 22 direct-fire howitzers
+                  RelaxationTime 0.0001; AA 20mm_m35, 20mm_s18_100, 20mm_fka_wz, 37mm_flak43, 40mm_bofors_36m,
+                  12mm_vickers50 RelaxationTime 0 (37mm_m1a2 already had 0); breda_m35, fka_wz, bofors_36m
+                  AimingTolerance 0.1; 128mm_l61, 128mm_pak44, 76mm_m43 hand zeroing off; doublebazooka spreading
+                  4. Checks: dupcheck OK, sdllint 0 new findings, refcheck 0 new findings, rerun changes nothing.
+                  BALANCE 0zzzzzzzE. Records: E:/arsenal-tmp/wave23/macrofix.records.md.
+            N-461 RESULT 00:36 2026-12-06 macrofix J [T], owner 2026-12-06:
+                  "Increase rifle grenade weapon accuracy by 20%". Read as spread radius / 1.2,
+                  in every fire mode of the 5 launchers (k98_gewehrgranat 10 / 4 / 5.5 / 5.5,
+                  garand_grenade 9 / 7, em3_mark1 7, type99rifle_at 5.5, type99rifle_he 9). Pick: keep the reading.
+            N-462 OWNER 00:36 2026-12-06 macrofix question [V data]: stand MGs whose weapon file is shared with
+                  vehicles stay on accuracy_mgun: degtyarev_stan(+_fix) use ds (gaz67b, m72, pg1 too), browning_stan
+                  (+_fix) use browning_m19 (40+ tanks, cars), zb53_stan uses zb53 (marder_3h, pzkpfw38t_b,
+                  tacam_r2). ds_mount and browning_m19_mount exist (mount accuracy, reload 9 not 12, own burst
+                  table); zb53 has no _mount. Pick: point the stands at the _mount files and add a zb53_mount.
+            N-463 FOUND 00:36 2026-12-06 macrofix seen, not changed: sg_43, breda_37, hotchkiss1914 (+t, t_pol) and
+                  fiat_65 are the carried form (inventory item, no stand unit uses them; sg_43_mount exists);
+                  fiat_14 is the Lancia 1ZM vehicle MG; mg151 and 23mm_vya keep AimingTolerance 40 (aircraft guns,
+                  strafing); pg1_single has the same missing MG abm block as pg1; buzogany spreading 3.7. Audit rows
+                  outside this job: suomi burst, mkb42, boyes, type44_carbine, vsg, fg42_sc; guns without
+                  range_zenite (20mm_solothurn, 30mm_mk103x2); two-macro files (75mm_m75_18, _27); no-pattern guns
+                  (37mm_hori, 37mm_m5); dead keys (spreading beside a table, PrepareTime on guns, boost before
+                  sa_zeroing). Pick: leave for a cleanup pass.
+            N-464 TEST 00:36 2026-12-06 macrofix game checks: k61_fix fires at a plane while the gun turns (zenite
+                  penalty), k18 and 120mm_l50 load and fire indirect, pg1 boat MG fires while moving (no log error on
+                  accuracy_by_motion), a maxim stand and the Breda-SAFAT stand fire tight bursts, a direct-fire
+                  howitzer (105mm_l31_2 Wespe) fires at once after aiming, a rifle grenade lands tighter; game.log
+                  clean. Records: E:/arsenal-tmp/wave23/macrofix.records.md.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

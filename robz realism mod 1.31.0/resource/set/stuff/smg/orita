@@ -5,10 +5,11 @@
 	{fireSound	"smg/orita_burst/"}
 	("recoveryTime" r(500))
 	("speed" s(400))
-	{burst
-		{short 7 1}
-		{long 15 3}
-	}
+	;{burst	; 2026-12-06 owner: "Fix all of them as you suggest for the above." job macrofix S1: hand burst 7/15 replaced by burst_short below, like the parent ppsh
+		;{short 7 1}
+		;{long 15 3}
+	;}
+	("burst_short")	; 2026-12-06 owner: "Fix all of them as you suggest for the above." job macrofix S1b: burst like the parent ppsh; was hand short 7 / long 15
 	{rechargeTime 4.0}
 
 

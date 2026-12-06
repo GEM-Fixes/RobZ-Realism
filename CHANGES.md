@@ -1,4 +1,4 @@
-Last updated: 2026-12-05
+Last updated: 2026-12-06
 
 This file is a short summary of all work on RobZ Realism 1.31.0 since the import of the original mod; it is kept up to date with every change to the mod.
 
@@ -10,6 +10,20 @@ Every balance and gameplay value is listed in BALANCE.md. Nothing has been teste
 Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothing built since the 2026-11-30 pack
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
+
+## Weapon macro outliers fixed; rifle grenades 20 % tighter (2026-12-06, not run)
+
+Owner 2026-12-06 on the macrodev audit: "Fix all of them as you suggest for the above."
+Owner 2026-12-06: "Increase rifle grenade weapon accuracy by 20%".
+Script build/macrofix/macrofix.js (job macrofix), 66 files. Records: E:/arsenal-tmp/wave23/macrofix.records.md.
+- abm: k61_fix zenite, k18 and 120mm_l50 howitzer, pg1 MG abm_mgun (+ armor.inc include), Black Prince abm_high,
+  five car guns abm_low_v4 (define added to car.ext).
+- Weapon outliers: orita burst_short, suomi_m31r 700 rpm, 4 SMGs accuracy_smg_low (form only), johnson and sks
+  automatic rifle accuracy, em3 and de_lisle zeroing off, 75mm_41m_vet, 37mm_bofors, 25mm_1934, 37mm_l40, 47mm_m47_32.
+- maxim, maxim_inv, breda_safat88 on accuracy_mgun_mount (Breda also the tripod burst table).
+- 22 direct-fire howitzers RelaxationTime 0.0001; 6 AA guns RelaxationTime 0; breda_m35, fka_wz, bofors_36m
+  AimingTolerance 0.1; 128 mm pair and 76mm_m43 zeroing by the range_ macro; doublebazooka spreading 4.
+- Rifle grenades (5 launchers): every spreading / 1.2. BALANCE 0zzzzzzzE.
 
 ## Rifle family classes, lunge mine, sniper CW, Japanese snipers, rifle grenade CP (2026-12-05 / 06, not run)
 

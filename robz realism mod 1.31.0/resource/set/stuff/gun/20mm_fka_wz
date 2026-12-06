@@ -5,7 +5,7 @@
 
 	{RechargeTime 4}
 	{RecoveryTime 0.17}
-	{AimingTolerance 10}
+	;{AimingTolerance 10}	; 2026-12-06 owner: "Fix all of them as you suggest for the above." job macrofix G-20mm_fka_wz: AA autocannon class value = pattern gun 0.1 (no AA autocannon but this and the aircraft guns raises it); was 10
 	{Automatic}
 	{burst
 		{min 1}
@@ -13,6 +13,7 @@
 		{long 7 2}
 	}
 	("range_zenite")
+	{RelaxationTime 0}	; 2026-12-06 owner: "Fix all of them as you suggest for the above." job macrofix F-20mm_fka_wz: as the other AA guns; was RelaxationTime 1 (range_zenite)
 	{projectileDamage 30}
 	("damage" a(27) b(17) c(11) d(7) e(5))
 	("speed" s(975))

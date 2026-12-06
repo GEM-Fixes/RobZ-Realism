@@ -5,6 +5,7 @@
 ; Base text kept (model, placer, crew, volumes, mass, chassis); RobZ changes marked on each line.
 ; Built by build/singleonly/inplace.js. Not run in the game [T].
 ; ==============================================================================================================
+(include "/properties/robz/armor.inc")	; 2026-12-06 owner: "Fix all of them as you suggest for the above." job macrofix A4c: abm_mgun below calls accuracy_by_motion, defined there; marine.ext (base game) does not include it (as lcvp.def); was no include
 {game_entity
 	(include "/properties/marine.ext")
 	(include "/properties/selection/vehicle.inc" scale(1.2))
@@ -44,11 +45,22 @@
 			{item "ds" filled {user "mgun"}}
 		}
 	}	
+	; 2026-12-06 owner: "Fix all of them as you suggest for the above." job macrofix A4a: local abm_mgun define, same numbers as lcvp.def / tank_unarmed.ext; the MG place had no block
+	; abm_mgun: calls "accuracy_by_motion" (local, as lcvp.def: vanilla marine.ext has no abm define)
+	;   e.g. ("abm_mgun")
+	(define "abm_mgun"
+		("accuracy_by_motion"
+			max_linear(16) accuracy_by_linear(0.5)
+			max_angular(4) accuracy_by_angular(0.8)
+			disorder_time(1.2) order_time(2.0)
+		)
+	)
 	{Weaponry
 		{place "mgun"
 			{LinkBone "mgun"}
 			{LinkAnimation "off"}
 			{charger "gunner"}
+			("abm_mgun")	; 2026-12-06 owner: "Fix all of them as you suggest for the above." job macrofix A4b: MG place gets abm_mgun like lcvp.def; was no block
 		}             
 	}
 	{sensor

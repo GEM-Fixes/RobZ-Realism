@@ -33,7 +33,8 @@
 
 	{aimtype curved}
 
-	{spreading 10
+	;{spreading 10
+	{spreading 8.333	; 2026-12-06 owner: "Increase rifle grenade weapon accuracy by 20%" job macrofix J1: grenade fire: 10 / 1.2 = 8.333 (20 % more accurate read as spread / 1.2); was {spreading 10
 	;{SpreadXYRatio	1}
 	}
 	{parameters "ap"
@@ -41,21 +42,24 @@
 		{projectileDamageTable {0 70} {55 70} {60 0}}
 		{cursor "cannon_on_apcr"}
 		{cursorReloading "cannon_reload_heat"}
-		{spreading 4}
+		;{spreading 4}
+		{spreading 3.333}	; 2026-12-06 owner: "Increase rifle grenade weapon accuracy by 20%" job macrofix J2: ap round: 4 / 1.2 = 3.333 (20 % more accurate read as spread / 1.2); was {spreading 4}
 	}
 	{parameters "ap2"
 		{range 75 75}
 		{projectileDamageTable {0 130} {75 130} {80 0}}
 		{cursor "cannon_on_apcr"}
 		{cursorReloading "cannon_reload_heat"}
-		{spreading 5.5}
+		;{spreading 5.5}
+		{spreading 4.583}	; 2026-12-06 owner: "Increase rifle grenade weapon accuracy by 20%" job macrofix J3: ap2 round: 5.5 / 1.2 = 4.583 (20 % more accurate read as spread / 1.2); was {spreading 5.5}
 	}
 	{parameters "ap3"
 		{range 75 75}
 		{projectileDamageTable {0 90} {75 90} {80 0}}
 		{cursor "cannon_on_apcr"}
 		{cursorReloading "cannon_reload_heat"}
-		{spreading 5.5}
+		;{spreading 5.5}
+		{spreading 4.583}	; 2026-12-06 owner: "Increase rifle grenade weapon accuracy by 20%" job macrofix J4: ap3 round: 5.5 / 1.2 = 4.583 (20 % more accurate read as spread / 1.2); was {spreading 5.5}
 	}
 
 	("speed" s(75))

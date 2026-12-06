@@ -4,7 +4,7 @@
 	("recoveryTime" r(250))
 	{rechargeTime 4.5}
 	{reloadSound "61k_reload"}
-	{AimingTolerance 3}
+	;{AimingTolerance 3}	; 2026-12-06 owner: "Fix all of them as you suggest for the above." job macrofix G-40mm_bofors_36m: AA autocannon class value = pattern gun 0.1 (no AA autocannon but this and the aircraft guns raises it); was 3
 ;	{parameters "heat"	; 2026-12-05 owner: "Adjust all the axis minors problems you found": was these blocks; overwritten by the top-level speed and damage below (engine copies late defaults into every block) and dead: no zenite apc or apcr round, the zenite heat round is not carried (commented in nimrod.def)
 ;		("damage_heat" damage(180) max(100))
 ;		{range 100 100}
@@ -27,6 +27,7 @@
 	("speed" s(881))	; 2026-11-29 (merge A1): 36M = licence Bofors L/60, real MV 850-880 m/s (Wikipedia Bofors 40 mm L/60), the same value as 40mm_bofors; was 1150, no basis
 	("caliber_minimum")
 	("range_zenite_long")
+	{RelaxationTime 0}	; 2026-12-06 owner: "Fix all of them as you suggest for the above." job macrofix F-40mm_bofors_36m: as the other AA guns; was RelaxationTime 1 (range_zenite_long)
 	{projectileDamage 70}
 	("damage" a(70) b(57) c(47) d(39) e(32))	; 2026-12-05 owner: "Adjust all the axis minors problems you found": was a(70) b(55) c(48) d(39) e(23); [G] GoH 40mm_itk38 65/57/48/41/35 and [W] 72/58/46/37/29, mean
 ;{RelaxationTime 10}

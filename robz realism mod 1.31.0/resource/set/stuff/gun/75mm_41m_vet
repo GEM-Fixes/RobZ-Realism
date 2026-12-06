@@ -20,7 +20,8 @@
 	{parameters "fg"
 		("speed" s(450))
 	}
-	("accuracy_medium")
+	;("accuracy_medium")
+	("accuracy_high_210m")	; 2026-12-06 owner: "Fix all of them as you suggest for the above." job macrofix G1: vet tier like the other vet copies (base 75mm_41m is accuracy_high); was ("accuracy_medium")
 	{parameters "ap"	{gravity 1.44}}	; 2026-12-05 owner: "Set the veteran range to the standard veteran bonus": was gravity 2.72 (sky ceiling fit, 45 deg range 7581 m, undone; before that 1.68166); AP range 200 = base 190 +10, gravity 1.44 = base, 45 deg range 14320 m = base [T]
 	{parameters "fg"	{range 190 190}	{gravity 6.23268}}	; 2026-12-05 owner: "Set the veteran range to the standard veteran bonus": was range 200 (range_medium) and gravity 10 (45 deg range 2062 m); HE range 190 = base 180 +10, gravity 6.23268 = base at 450 m/s, 45 deg range 3309 m = base [T]
 }

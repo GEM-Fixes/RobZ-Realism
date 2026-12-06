@@ -10,7 +10,7 @@
 		("damage_heat" damage(87) max(180))
 	}
 	("accuracy_lighthowitzer_leig")
-	{ZeroingAccuracy 0.90 0.85}
+	;{ZeroingAccuracy 0.90 0.85}	; 2026-12-06 owner: "Fix all of them as you suggest for the above." job macrofix H3: range_light_howitzer value applies
 	{parameters "shrapnel"	; Sh-354 (regimental), fixed time fuze: bursts at 89.17 m game, zone ends at 180 m = HE range 180 - nothing raised (shrapnel build 2026-11-29).
 		{range 180 180}	; = this gun's HE {parameters "fg"} range: no range raised 2026-11-29
 		{speed 262}	; = this gun's HE speed 2026-11-29

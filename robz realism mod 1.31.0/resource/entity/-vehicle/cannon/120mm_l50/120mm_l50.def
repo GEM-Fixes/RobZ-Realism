@@ -54,7 +54,8 @@
 		{place "gun"
 			{weapon "120mm_l50" filled}
 			{Barrels 2}
-			("abm_field_gun")
+			;("abm_field_gun")
+			("abm_howitzer")	; 2026-12-06 owner: "Fix all of them as you suggest for the above." job macrofix A3: indirect place on abm_howitzer like the donor bl45.def; was ("abm_field_gun")
 		}
 	}
 	{mass 5000}

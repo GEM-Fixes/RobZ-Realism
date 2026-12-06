@@ -14,6 +14,8 @@
 	;   recalculate the rifle firepower and apply the pricing table. Show me firepower and price of an array of german squads"
 	;   (boltprice) shot time 0.4 s; was 0.60 (rechargeTime and magazine unchanged).
 	{recoveryTime 0.4}
-	("accuracy_rifle")
+	;("accuracy_rifle")
+	("accuracy_automatic_rifle")	; 2026-12-06 owner: "Fix all of them as you suggest for the above." job macrofix R1: self-loading rifle class; was ("accuracy_rifle")
+	("sa_zeroing")	; 2026-12-06 owner: "Fix all of them as you suggest for the above." job macrofix R1b: self-loading rifle zeroing like sks; was none
 	("speed" s(866))
 }

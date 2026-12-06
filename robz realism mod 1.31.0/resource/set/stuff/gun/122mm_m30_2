@@ -3,6 +3,7 @@
 	{fireSound "gun/howitzer/122mm_d25"}
 	{reloadSound "tankgun_r04"}
 	("range_grazing_howitzer")
+	{RelaxationTime 0.0001}	; 2026-12-06 owner: "Fix all of them as you suggest for the above." job macrofix E-122mm_m30_2: as the 14 other direct-fire howitzers; was RelaxationTime 1 (range_grazing_howitzer)
 	{parameters "heat"
 		("damage_heat" damage(120) max(200))
 	}

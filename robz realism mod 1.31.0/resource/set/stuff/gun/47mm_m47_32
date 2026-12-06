@@ -6,6 +6,8 @@
 	("speed" s(630))	; 2026-11-30 owner: "54.3 as suggested": AP 1 x real MV 630 (was 900 = 1.43 x); HE pinned below
 	("caliber_minimum")
 	{range 200 200}
+	{ZeroingAccuracy 0.9 0.8 0.5 0.4}	; 2026-12-06 owner: "Fix all of them as you suggest for the above." job macrofix G5: range_minimum / range_short values without the gravity, also for the child 47mm_m47_40; was no ZeroingAccuracy, RelaxationTime 0.5 (pattern)
+	{RelaxationTime 0.4}
 	{projectileDamage 56}
 	("damage" a(56) b(44) c(33) d(25) e(19))
 	{parameters "cu"	; 2026-11-29 (rounds-axis N7): EP round now exists (bullet47_ita.cu); author values 450 / 60 kept,

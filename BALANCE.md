@@ -1,4 +1,4 @@
-Last updated: 2026-12-05
+Last updated: 2026-12-06
 
 This file lists every change to RobZ Realism 1.31.0 that affects balance or gameplay since the import of the original mod; it is kept up to date with every change to the mod.
 
@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzE. Weapon macro outliers: abm rungs, accuracy macros, AA and howitzer aim waits; rifle grenades (2026-12-06)
 0zzzzzzzD. Rifle family classes: rifle grenadiers, SKS, Johnson LMG; lunge mine; sniper CW; Japanese snipers (2026-12-06)
 0zzzzzzzC. Breda-SAFAT and Type 92 magazine 250; Breda-SAFAT card 130; T-70 cards + 20 MP (2026-12-05)
 0zzzzzzzB. Rifle price tables by rule B after the interim shot times; 170 card prices (2026-12-05)
@@ -181,6 +182,79 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzE. Weapon macro outliers fixed: abm rungs, accuracy macros, AA and howitzer aim waits; rifle grenades
+
+Owner 2026-12-06 on the macrodev audit: "Fix all of them as you suggest for the above."
+Owner 2026-12-06: "Increase rifle grenade weapon accuracy by 20%".
+Script build/macrofix/macrofix.js (job macrofix), 78 edits in 66 files, old lines kept as comments. Records:
+E:/arsenal-tmp/wave23/macrofix.records.md. Audit: E:/arsenal-tmp/wave23/macrodev.records.md. Not run in the game [T].
+
+abm (accuracy by motion; lin km/h / by lin / ang deg/s / by ang / disorder s / order s):
+
+| unit / place                         | was                          | now                                  |
+|--------------------------------------|------------------------------|--------------------------------------|
+| k61_fix 37 mm 61-K                   | abm_field_gun 3/0.2/2/0.4    | abm_zenite 15/0.3/4/0.8/1.2/1.4      |
+| k18 17 cm Kanone 18                  | abm_field_gun                | abm_howitzer (cannon.ext 12/0.9)     |
+| 120mm_l50 indirect place             | abm_field_gun                | abm_howitzer (cannon.ext 12/0.9)     |
+| pg1 boat MG place                    | no block                     | abm_mgun 16/0.5/4/0.8/1.2/2.0 local  |
+| Black Prince 76mm_mk4                | abm_medium 8/0.35            | abm_high 9/0.4 (Centurion, A30)      |
+| 3ro 90mm, as423 47mm, dodgewc55 37mm,| abm_low 14/0.2/4/0.6/1.2/2   | abm_low_v4 7/0.3/4/0.4/1.0/2.0       |
+| willysat, np_willysat doublebazooka  |                              | (define added to properties/car.ext) |
+
+- pg1 also gets (include "/properties/robz/armor.inc") for accuracy_by_motion, as lcvp.def.
+
+Weapons (set/stuff):
+
+| weapon                          | key                  | was                       | now                            |
+|---------------------------------|----------------------|---------------------------|--------------------------------|
+| smg/orita                       | burst                | short 7 / long 15         | burst_short (as ppsh)          |
+| smg/suomi_m31r                  | recoveryTime         | 0.07 (857 rpm)            | r(700) macro line (700 rpm)    |
+| smg/danuvia_39m, danuvia_43m,   | accuracy             | distance_1 by hand        | accuracy_smg_low (same values) |
+|   suomi_m31, suomi_m31r         |                      |                           |                                |
+| rifle/johnson                   | accuracy, zeroing    | accuracy_rifle, none      | accuracy_automatic_rifle,      |
+|                                 |                      |                           | sa_zeroing                     |
+| rifle/sks                       | accuracy             | accuracy_rifle            | accuracy_automatic_rifle       |
+| rifle/em3 (bolt)                | sa_zeroing           | on                        | off                            |
+| rifle/de_lisle (bolt)           | accuracy_boost       | on                        | off                            |
+| gun/75mm_41m_vet                | accuracy             | accuracy_medium           | accuracy_high_210m             |
+| gun/37mm_bofors                 | accuracy             | accuracy_zenite_medium    | accuracy_minimum               |
+| gun/25mm_1934                   | SpreadTolerance      | none                      | 0.4                            |
+| gun/37mm_l40, 47mm_m47_32       | ZeroingAccuracy,     | none, 0.5                 | 0.9 0.8 0.5 0.4, 0.4           |
+|   (and child 47mm_m47_40)       | RelaxationTime       |                           |                                |
+| mgun/maxim, maxim_inv           | accuracy             | accuracy_mgun             | accuracy_mgun_mount            |
+| mgun/breda_safat88              | accuracy, burst      | accuracy_mgun,            | accuracy_mgun_mount,           |
+|                                 |                      | 100 97 94 91 88 85 80     | 100 97.5 95 92.5 90 85 80 70   |
+|                                 |                      |                           | 60 40 20 (MG 34 tripod table)  |
+| 22 direct-fire howitzers (*_2,  | RelaxationTime       | 1 (range_grazing_howitzer)| 0.0001 (as the other 14)       |
+|   150mm_type38, vet copies)     |                      |                           |                                |
+| gun/20mm_m35, 20mm_s18_100,     | RelaxationTime       | 1 (range_zenite / _long)  | 0 (as the other AA guns)       |
+|   20mm_fka_wz, 37mm_flak43      |                      |                           |                                |
+|   (and 37mm_flak_36),           |                      |                           |                                |
+|   40mm_bofors_36m,              |                      |                           |                                |
+|   12mm_vickers50                |                      |                           |                                |
+| gun/20mm_breda_m35,             | AimingTolerance      | 20, 10, 3                 | 0.1 (pattern gun, AA class)    |
+|   20mm_fka_wz, 40mm_bofors_36m  |                      |                           |                                |
+| gun/128mm_l61, 128mm_pak44      | ZeroingAccuracy      | 0.7 0.4 by hand           | 0.8 0.7 0.5 0.4 (range_maximum)|
+| gun/76mm_m43                    | ZeroingAccuracy      | 0.90 0.85 by hand         | 0.85 0.7 0.6 0.5 (range_light_ |
+|                                 |                      |                           | howitzer)                      |
+| bazooka/doublebazooka.weapon    | spreading            | 0.5                       | 4 (rpg_weapon.pattern)         |
+
+Rifle grenades: "20 % more accurate" is read as spread radius / 1.2 (the owner can correct the reading). No
+radiusTable in their chain, so the {spreading N} value is the radius (base radius = distance / reach x N).
+
+| weapon (stuff/rifle)  | fire              | spreading was     | now                   |
+|-----------------------|-------------------|-------------------|-----------------------|
+| k98_gewehrgranat      | HE (base)         | 10                | 8.333                 |
+| k98_gewehrgranat      | ap / ap2 / ap3    | 4 / 5.5 / 5.5     | 3.333 / 4.583 / 4.583 |
+| garand_grenade        | HE (base) / ap    | 9 / 7             | 7.5 / 5.833           |
+| em3_mark1             | HE                | 7                 | 5.833                 |
+| type99rifle_at        | AT                | 5.5               | 4.583                 |
+| type99rifle_he        | HE                | 9                 | 7.5                   |
+
+Left as they were (open items N-462, N-463): ds, browning_m19, zb53 (stand and vehicle or carried use), sg_43,
+breda_37, hotchkiss1914, fiat_65 / fiat_14 (carried form or vehicle use), mg151 and 23mm_vya AimingTolerance 40
+(aircraft guns), buzogany, and the audit rows outside this job.
 
 ## 0zzzzzzzD. Rifle family classes: rifle grenadiers, SKS, Johnson LMG; lunge mine; sniper CW; Japanese snipers
 

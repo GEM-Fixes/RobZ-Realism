@@ -5,6 +5,8 @@
 	{rechargeTime 4.4}
 	("caliber_minimum")
 	;("range_minimum")
+	{ZeroingAccuracy 0.9 0.8 0.5 0.4}	; 2026-12-06 owner: "Fix all of them as you suggest for the above." job macrofix G4: range_minimum values without its gravity; was no ZeroingAccuracy, RelaxationTime 0.5 (pattern)
+	{RelaxationTime 0.4}
 	{range 180 180}
 	("speed" s(792))
 

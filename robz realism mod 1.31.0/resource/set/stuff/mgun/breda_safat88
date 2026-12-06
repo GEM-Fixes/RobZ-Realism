@@ -9,9 +9,11 @@
 	("speed" s(730))
 	{Spreading 1
 		{SpreadPower	1}
-		{BurstAccuracy 100 97 94 91 88 85 80}
+		;{BurstAccuracy 100 97 94 91 88 85 80}
+		{BurstAccuracy 100 97.5 95 92.5 90 85 80 70 60 40 20}	; 2026-12-06 owner: "Fix all of them as you suggest for the above." job macrofix D3: tripod burst table of mg34_stan / mg34_mount_optic; was {BurstAccuracy 100 97 94 91 88 85 80}
 	}
 	{range 150 150}
 
 
+	("accuracy_mgun_mount")	; 2026-12-06 owner: "Fix all of them as you suggest for the above." job macrofix D4: stand weapon of bredasafat77_stan only, tripod MG class; was accuracy_mgun (pattern)
 }

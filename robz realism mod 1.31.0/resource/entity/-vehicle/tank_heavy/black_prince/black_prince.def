@@ -87,7 +87,8 @@
 		{place "gun"
 			{RestoreIKAfterAim}
 			{weapon "76mm_mk4" filling "ammo bullet76 eng ap" 1}	; was {weapon 76mm_mk4 filling ammo bullet76 ap 1}
-			("abm_medium")
+			;("abm_medium")
+			("abm_high")	; 2026-12-06 owner: "Fix all of them as you suggest for the above." job macrofix B1: 76mm_mk4 on abm_high like Centurion and Challenger with the same gun; was ("abm_medium")
 		}
 
 		{place "mgun1"

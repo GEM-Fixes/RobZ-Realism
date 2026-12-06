@@ -58,7 +58,8 @@
 	{Weaponry
 		{place "gun"
 			{weapon "170mm_Kanone_18" filled}	; 2026-12-05 owner: "Put all the breeds you swapped back in and update told breeds weapons and inventory in place. Same with tanks but update their relevant info" - was 203mm_gun
-			("abm_field_gun")
+			;("abm_field_gun")
+			("abm_howitzer")	; 2026-12-06 owner: "Fix all of them as you suggest for the above." job macrofix A2: heavy towed piece on abm_howitzer like the donor 17cm_kanone.def (owner 48.8); was ("abm_field_gun")
 		}
 	}  	
 	{sensor

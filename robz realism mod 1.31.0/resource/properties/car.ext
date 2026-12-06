@@ -17,6 +17,17 @@ actor
 	)
 )
 
+; 2026-12-06 owner: "Fix all of them as you suggest for the above." job macrofix B0: abm_low_v4 define for the car guns (3ro, as423, dodgewc55, willysat, np_willysat)
+; abm_low_v4: calls "accuracy_by_motion" (tank ladder rung for car guns, same numbers as tank_unarmed.ext and
+;   armoredcar.ext; car.ext had no ladder rung)
+;   e.g. ("abm_low_v4")
+(define "abm_low_v4"
+	("accuracy_by_motion"
+		max_linear(7) accuracy_by_linear(0.3)
+		max_angular(4) accuracy_by_angular(0.4)
+		disorder_time(1.0) order_time(2.0)
+	)
+)
 {hearingBias 4.5} ; in meters
 {collider "car"}
 {props "car" "wheeled" "emit_on_sink" "tractor"}
