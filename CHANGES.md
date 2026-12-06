@@ -11,6 +11,21 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Auto smoke: 5 s countdown after stun or knockdown; stopped by bail-out, hull damage, death (2026-12-06, not run)
+
+Owner 2026-12-06:
+"the auto smoke needs to delay in its response of at least 5 seconds. It needs to be delayed by the stun effect
+and needs to be stopped if the tank bails or the hull becomes destroyed or damaged. For infantry they must not be
+dead or knocked out." Correction the same day: "The smoke countdown does not start until the stun or
+knockdown ends".
+Job autosmoke. Records: E:/arsenal-tmp/wave23/autosmoke.records.md. BALANCE 0zzzzzzzH.
+- Vehicle auto smoke (vehicle.inc define robz_asv): launch 5.0-5.4 s after the hit, was 0.5 s; the countdown starts
+  when a stun (define crew_shock, new tag robz_stun) has ended and restarts after a new stun; dropped if the crew
+  bails, the vehicle is knocked out or a hull part (tag body) is broken or destroyed. 20 s cooldown from the launch.
+- Infantry auto smoke (human.inc): throw 5.0-5.6 s after the hit, was 0.5 s; a knocked-down man throws 5 s after he
+  comes to; dead, in a vehicle or down 40 s: no throw, the readied grenade is kept. 20 s cooldown from the throw.
+- New alerts robz_asv_wait_cap, robz_auto_smoke_none_at_throw (notes/robz-script-alerts.md).
+
 ## Price rows for two base game breeds; Johnson MG item; elite squad rules declined (2026-12-06, not run)
 
 Owner 2026-12-06: "make sure the bazooka man and squad leaders have the relavant prices. Johnson is an auto rifle

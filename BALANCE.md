@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzH. Auto smoke: 5 s countdown after stun / knockdown; stopped by bail-out, hull damage, death (2026-12-06)
 0zzzzzzzG. Price rows: jap bazooker3, eng squadleader2; Johnson MG item auto rifle; elite rules declined (2026-12-06)
 0zzzzzzzF. Stand MGs on their mount weapons: DS-39, M1919, ZB 53; second PG-1 boat MG abm (2026-12-06)
 0zzzzzzzE. Weapon macro outliers: abm rungs, accuracy macros, AA and howitzer aim waits; rifle grenades (2026-12-06)
@@ -184,6 +185,35 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzH. Auto smoke: 5 s countdown after stun / knockdown; stopped by bail-out, hull damage, death
+
+Owner 2026-12-06:
+"the auto smoke needs to delay in its response of at least 5 seconds. It needs to be delayed by the stun effect
+and needs to be stopped if the tank bails or the hull becomes destroyed or damaged. For infantry they must not be
+dead or knocked out." Correction the same day: "The smoke countdown does not start until the stun or
+knockdown ends".
+Job autosmoke. Records: E:/arsenal-tmp/wave23/autosmoke.records.md. Not run in the game [T].
+
+| value                        | vehicle (vehicle.inc robz_asv)     | infantry (human.inc)                | was        |
+|------------------------------|------------------------------------|-------------------------------------|------------|
+| countdown to the smoke       | 5.0-5.4 s (5.2 +- 0.2) [E]         | 5.0-5.6 s (5.3 +- 0.3) [E]          | 0.5 s      |
+| countdown starts             | at the hit, or at the stun end     | at the hit, or when he comes to     | at the hit |
+| stun/knockdown in countdown  | stops it, restarts from its end    | stops it, restarts from its end     | none       |
+| how it is seen               | stun start event + 0.5 s poll      | 0.5 s poll (no knockdown event)     | none       |
+| longest wait, then dropped   | 40 s [E], alert robz_asv_wait_cap  | 40 s [E] (taken as knocked out)     | none       |
+| dropped when                 | crew bails, knocked out, hull part | dead, in a vehicle                  | dead only  |
+|                              | broken / destroyed, OFF, no charge |                                     | (infantry) |
+| readied grenade if dropped   | no charge spent                    | kept (count now taken at the throw) | lost       |
+| cooldown 20 s [E] runs from  | the launch                         | the throw                           | the hit    |
+
+- Stun: every mod stun is define crew_shock (general_scripts_defines.inc), lengths 0-15 s by hit row. It now sets
+  tag robz_stun at its start and removes it where it gives the weapons back. Two stuns at once: the first to end
+  clears it, the same moment the weapons come back.
+- Bail: every bail and knock-out script sets able select 0 (crew_bail define, the tank.inc knock-outs, emit_on_hit);
+  the auto smoke reads that, plus tag destroyed and crew aboard (operatable).
+- Hull: work "body" = every part tagged body undamaged (engine eIA_If.cpp eCondition_ComponentState); a vehicle
+  with no body part counts as whole.
 
 ## 0zzzzzzzG. Price rows: jap bazooker3, eng squadleader2; Johnson MG item; elite rules declined
 

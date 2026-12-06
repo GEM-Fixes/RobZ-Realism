@@ -9136,6 +9136,38 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
             N-485 TEST 01:09 2026-12-06 pricefill game checks: game.log has no error on level_200 / level_201 or the two
                   new rows; a placed jap/bazooker3 or eng/squadleader2 (editor or mission) gives 20 kill score; buy
                   panel prices of every card unchanged.
+            N-490 RESULT 04:36 2026-12-06 autosmoke done [T], owner 2026-12-06: "the auto smoke needs to delay in its
+                  response of at least 5 seconds. It needs to be delayed by the stun effect and needs to be stopped if
+                  the tank bails or the hull becomes destroyed or damaged. For infantry they must not be dead or knocked
+                  out." Correction the same day: "The smoke countdown does not start until the stun or knockdown ends".
+                  Vehicle (vehicle.inc define robz_asv): launch at the end of a 5.0-5.4 s countdown (was 0.5 s after the
+                  hit); the countdown starts at the hit or, if stunned, at the stun end; a new stun restarts it from its
+                  end. Stun mark: new tag robz_stun in define crew_shock (general_scripts_defines.inc, every mod stun
+                  goes through it) plus a call robz_asv_stun. Dropped on bail (able select 0, not operatable, destroyed)
+                  or hull damage (not work "body"), at the start, at each hit (robz_asv.inc robz_asv_watch), at define
+                  crew_bail and at the launch. Infantry (human.inc): throw at the end of a 5.0-5.6 s countdown (was 0.5
+                  s); a knocked-down man (senseless) waits, a knockdown in the countdown restarts it; dead or in a
+                  vehicle drops it; the readied grenade is kept (count now taken at the throw). Cooldowns 20 s now run
+                  from the launch / throw. Alerts robz_asv_wait_cap, robz_auto_smoke_none_at_throw. ialint and sdllint:
+                  no new finding. BALANCE 0zzzzzzzH. Records: E:/arsenal-tmp/wave23/autosmoke.records.md.
+            N-491 OWNER 04:36 2026-12-06 autosmoke [I]: a knockdown and a knock-out are the same state to a script
+                  (senseless); a man still down 40 s [E] after the hit is taken as knocked out and his throw is dropped
+                  (grenade kept). Pick: keep 40 s.
+            N-492 OWNER 04:36 2026-12-06 autosmoke [I]: "hull damaged" read as any part tagged body broken or destroyed,
+                  so a vehicle with a red hull gives no auto smoke at all until repaired (the hit that breaks the hull
+                  gives none either). Pick: keep.
+            N-493 FOUND 04:36 2026-12-06 autosmoke [V file]: the knock-outs written out in tank.inc (about 25, another
+                  job's file) bail through their own crew_emit lines, not define crew_bail: they drop a pending launch
+                  at the next hit or at the launch (able select 0, destroyed or crew gone), not at once. No message
+                  tells the player that an auto smoke was dropped. The hand buttons (throw_smoke_mass_on_self, the 4th
+                  readied grenade of the auto smoke order) still throw at once: player orders, not auto responses. Pick:
+                  leave.
+            N-494 TEST 04:36 2026-12-06 autosmoke game checks (cases E32-003..E32-007, E31-003..E31-005 in
+                  E:/arsenal-tmp/pbtest/effects-131.md): launcher tank hit by a 37 mm AP: "Auto smoke" 5 s or more after
+                  the hit, never before; a stun (crew_shock) at the hit or in the countdown: smoke 5 s or more after the
+                  weapons come back; a hit that bails the crew or breaks the hull: no smoke; armed man hit: smoke 5 s or
+                  more after; killed or knocked down: none while down; game.log has no ROBZ-ALERT robz_asv_* /
+                  robz_auto_smoke_* line.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

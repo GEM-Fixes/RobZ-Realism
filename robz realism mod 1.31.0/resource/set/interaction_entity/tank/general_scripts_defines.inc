@@ -312,10 +312,15 @@
 		}
 	)
 	; crew_shock: {if {if} {weapon_work} {delay}}
+	; 2026-12-06 owner: "The smoke countdown does not start until the stun or knockdown ends" (job autosmoke): tag robz_stun is on from the start of the stun to its end (the same delay that
+	;   gives the weapons back). Two stuns at once: the first to end removes it, as it also gives the weapons back. [T]
+	;   {call "robz_asv_stun"} at the start stops a running auto smoke countdown (vehicle.inc define robz_asv).
 	;   crew_shock_time - {delay}, s
 	;   e.g. ("crew_shock" crew_shock_time(10))
 	(define "crew_shock"
         {if operatable
+            {tags add "robz_stun"}	; 2026-12-06 owner: "The smoke countdown does not start until the stun or knockdown ends" (job autosmoke): marks the stun for the vehicle auto smoke (vehicle.inc define robz_asv). Was: no stun mark
+            {call "robz_asv_stun"}	; 2026-12-06 owner: "The smoke countdown does not start until the stun or knockdown ends" (job autosmoke): a pending auto smoke countdown starts again from the stun end (no handler on vehicles without launchers: nothing). Was: none
             {if work "mover"
                 {chassis_work 0}
                 {tags add "stopped"}
@@ -340,6 +345,7 @@
                 }
 			}
             {delay %crew_shock_time
+                {tags remove "robz_stun"}	; 2026-12-06 owner: "The smoke countdown does not start until the stun or knockdown ends" (job autosmoke): stun over (the weapons come back here). Was: none
                 {if not tagged "gun_brake"
 					; gunmodefix-20261128: was {if "gun_mode_unit"}, a variable test that is never true (it is a tag),
 					; so after crew shock the gun always came back on "gun". Now a tag test, plus the
@@ -465,6 +471,7 @@
 			{call "notify_break"}
 			{able select 0}
 			{able repaired 0}
+			{call "robz_asv_watch"}	; 2026-12-06 owner: "needs to be stopped if the tank bails or the hull becomes destroyed or damaged" (job autosmoke): the crew bails, a pending auto smoke launch is dropped (no handler on vehicles without launchers: nothing). Was: none
 			{if operatable
 				{reset_manual_control}
 				{damage_report "crew" "<c(FF1F00)>crew bailing<c(FFFFFF)>"}

@@ -57,6 +57,13 @@
 	;   of bullet_hit and of the blast_hit dispatcher (2026-12-05 owner: "Build the auto smoke out based on plan.": blasts only from energy 0.1, the 20 mm HE floor). Deploy: 0.5 s (spread 0.3, the engine random as the other
 	;   delays here) after the hit, the same spawn as throw_smoke_on_self. A man shot at but not hit gets no event:
 	;   the engine sends none to a man for a near miss (eInteractionEvent.h list, limits HUM-09 [V code]).
+	; 2026-12-06 owner: "the auto smoke needs to delay in its response of at least 5 seconds" "For infantry they must not be dead or knocked out"; corrected the same day: "The smoke countdown does not start until the stun or knockdown ends"
+	;   (job autosmoke) The throw comes at the end of a 5.0-5.6 s countdown (was 0.5 s after the hit). The countdown
+	;   starts at the hit, or, if he is knocked down (senseless), when he comes to; a knockdown in the countdown stops it
+	;   and it starts again when he comes to (robz_auto_smoke_tick every 0.5 s while pending, tag robz_auto_smoke_held).
+	;   Dead, or put in a vehicle, in the wait: dropped (robz_auto_smoke_cancel); still down 40 s [E] after the hit
+	;   (knocked out): dropped. The readied grenade is kept when dropped (the count now goes down at the throw, was at
+	;   the hit). Tags robz_auto_smoke_wait (throw pending), robz_auto_smoke_held. Cooldown 20 s from the throw. [T]
 	{on "robz_auto_smoke_arm"
 		{if dead {con "ROBZ-ALERT robz_auto_smoke_arm_dead: the auto smoke order readied a grenade on a dead man, in human.inc robz_auto_smoke_arm"}}	; ALERT robz_auto_smoke_arm_dead (notes/robz-script-alerts.md)
 		{if tagged "robz_auto_smoke_3"	; full: no place for a fourth, it goes off at his feet now rather than being lost
@@ -78,18 +85,16 @@
 		{if tagged "robz_auto_smoke"
 			{if not tagged "robz_auto_smoke_cd"
 				{if not dead
-					{if not senseless
-						{if not linked "vehicle"
-							{tags add "robz_auto_smoke_cd"}
-							{delay 20 "robz_auto_smoke_cd_timer"
-								{tags remove "robz_auto_smoke_cd"}
-							}
-							{if tagged "robz_auto_smoke_3" {tags remove "robz_auto_smoke_3"}
-								else tagged "robz_auto_smoke_2" {tags remove "robz_auto_smoke_2"}
-								else {tags remove "robz_auto_smoke"}
-							}
-							{delay_effect 0.5 0.3 "robz_auto_smoke_deploy"}
+					{if not linked "vehicle"	; 2026-12-06 owner: "The smoke countdown does not start until the stun or knockdown ends" (job autosmoke): a knocked-down man now starts the wait too. Was: also {if not senseless}, no smoke for him
+						{tags add "robz_auto_smoke_cd"}	; 2026-12-06 owner: "the auto smoke needs to delay in its response of at least 5 seconds" (job autosmoke): held through the wait, the 20 s run starts at the throw. Was: {delay 20 "robz_auto_smoke_cd_timer"} here, 20 s from the hit
+						{tags add "robz_auto_smoke_wait"}	; a throw is pending. Was: none
+						{delay 40 "robz_auto_smoke_wait_cap"	; 2026-12-06 owner: "The smoke countdown does not start until the stun or knockdown ends" (job autosmoke): still down 40 s [E] after the hit = knocked out: no smoke, the grenade stays readied. Was: none
+							{if tagged "robz_auto_smoke_wait" {call "robz_auto_smoke_cancel"}}
 						}
+						{if senseless {tags add "robz_auto_smoke_held"}	; 2026-12-06 owner: "The smoke countdown does not start until the stun or knockdown ends" (job autosmoke): knocked down at the hit, the countdown starts when he comes to
+							else {delay_effect 5.3 0.3 "robz_auto_smoke_deploy"}	; 2026-12-06 owner: "the auto smoke needs to delay in its response of at least 5 seconds" (job autosmoke, applies to infantry too): countdown 5.0 to 5.6 s. Was: {delay_effect 0.5 0.3} (0.2 to 0.8 s after the hit), and the readied count went down here (now at the throw)
+						}
+						{delay_effect 0.5 "robz_auto_smoke_tick"}
 					}
 				}
 			}
@@ -97,9 +102,53 @@
 			{con "ROBZ-ALERT robz_auto_smoke_ladder_gap: robz_auto_smoke_2 is set without robz_auto_smoke, no auto smoke, in human.inc robz_auto_smoke_hit"}
 		}
 	}
+	{on "robz_auto_smoke_tick"	; 2026-12-06 owner: "The smoke countdown does not start until the stun or knockdown ends" "For infantry they must not be dead or knocked out" (job autosmoke): every 0.5 s while a throw is pending; a knockdown stops the countdown, it starts again when he comes to. Was: none
+		{if tagged "robz_auto_smoke_wait"
+			{if dead {call "robz_auto_smoke_cancel"}
+				else linked "vehicle" {call "robz_auto_smoke_cancel"}
+				else senseless
+				{kill_delay "robz_auto_smoke_deploy"}
+				{tags add "robz_auto_smoke_held"}
+				{delay_effect 0.5 "robz_auto_smoke_tick"}
+				else tagged "robz_auto_smoke_held"
+				{tags remove "robz_auto_smoke_held"}
+				{delay_effect 5.3 0.3 "robz_auto_smoke_deploy"}	; the 5.0 to 5.6 s countdown from the knockdown end
+				{delay_effect 0.5 "robz_auto_smoke_tick"}
+				else
+				{delay_effect 0.5 "robz_auto_smoke_tick"}
+			}
+		}
+	}
 	{on "robz_auto_smoke_deploy"
 		{if not tagged "robz_auto_smoke_cd" {con "ROBZ-ALERT robz_auto_smoke_deploy_no_cooldown: robz_auto_smoke_deploy ran without the cooldown tag (called from somewhere else, or the 20 s ran out first), in human.inc robz_auto_smoke_deploy"}}	; ALERT robz_auto_smoke_deploy_no_cooldown (notes/robz-script-alerts.md)
-		{if not dead {call "throw_smoke_on_self"}}	; a man who died in the half second keeps it: no smoke
+		{if dead {call "robz_auto_smoke_cancel"}	; 2026-12-06 owner: "For infantry they must not be dead or knocked out" (job autosmoke): checked again at the throw. Was: {if not dead {call "throw_smoke_on_self"}}, the count already taken at the hit
+			else linked "vehicle" {call "robz_auto_smoke_cancel"}	; got into a vehicle in the wait: no smoke, the grenade stays readied
+			else senseless {tags add "robz_auto_smoke_held"}	; 2026-12-06 owner: "The smoke countdown does not start until the stun or knockdown ends": knocked down at the last moment, no throw; the tick starts the countdown again when he comes to
+			else tagged "robz_auto_smoke"
+			{if tagged "robz_auto_smoke_3" {tags remove "robz_auto_smoke_3"}	; one readied grenade used (was taken at the hit)
+				else tagged "robz_auto_smoke_2" {tags remove "robz_auto_smoke_2"}
+				else {tags remove "robz_auto_smoke"}
+			}
+			{tags remove "robz_auto_smoke_wait"}
+			{tags remove "robz_auto_smoke_held"}
+			{kill_delay "robz_auto_smoke_tick"}
+			{kill_delay "robz_auto_smoke_wait_cap"}
+			{delay 20 "robz_auto_smoke_cd_timer"	; the 20 s cooldown [E], now from the throw. Was: from the hit
+				{tags remove "robz_auto_smoke_cd"}
+			}
+			{call "throw_smoke_on_self"}
+			else
+			{con "ROBZ-ALERT robz_auto_smoke_none_at_throw: the auto smoke throw found no readied grenade (tag robz_auto_smoke gone in the wait), no smoke, in human.inc robz_auto_smoke_deploy"}	; ALERT robz_auto_smoke_none_at_throw (notes/robz-script-alerts.md): free, final else
+			{call "robz_auto_smoke_cancel"}
+		}
+	}
+	{on "robz_auto_smoke_cancel"	; 2026-12-06 owner: "For infantry they must not be dead or knocked out" (job autosmoke): drop the pending throw, keep the readied grenade, free the cooldown. Was: none
+		{kill_delay "robz_auto_smoke_deploy"}
+		{kill_delay "robz_auto_smoke_tick"}
+		{kill_delay "robz_auto_smoke_wait_cap"}
+		{tags remove "robz_auto_smoke_wait"}
+		{tags remove "robz_auto_smoke_held"}
+		{tags remove "robz_auto_smoke_cd"}
 	}
 
 	{on contact

@@ -16,17 +16,24 @@
 ; Alerts:  none here (see vehicle.inc define robz_asv)
 ; Records: E:/arsenal-tmp/wave23/autosmoke2.records.md; notes: BALANCE.md 0zzzzu, notes/robz-script-alerts.md
 ; All of it [T].
+; 2026-12-06 owner: "the auto smoke needs to delay in its response of at least 5 seconds" "needs to be stopped if the tank bails or the hull becomes destroyed or damaged"; corrected the same day: "The smoke countdown does not start until the stun or knockdown ends"
+;   (job autosmoke) Each hit hook also calls robz_asv_watch (vehicle.inc define robz_asv): a pending launch (a 5 s
+;   countdown that starts when any stun has ended)
+;   is dropped when the hull is broken or destroyed or the crew bails. [T]
 ; ------------------------------------------------------------------------------------------------------------
 
 {"vehicle"
 	{on bullet_hit
 		{call "robz_asv_bullet"}	; 2026-12-05 owner: "Build the auto smoke out based on plan." (autosmoke2): non-penetrating shell hit test, launcher vehicles only. Was: none
+		{call "robz_asv_watch"}	; 2026-12-06 owner: "needs to be stopped if the tank bails or the hull becomes destroyed or damaged" (job autosmoke): drop a pending auto smoke launch if this hit broke the hull or the crew is bailing (launcher vehicles only). Was: none
 	}
 	{on pierce
 		{call "robz_asv_pierce"}	; 2026-12-05 owner: "Build the auto smoke out based on plan." (autosmoke2): penetrating hit test, launcher vehicles only. Was: none
+		{call "robz_asv_watch"}	; 2026-12-06 owner: "needs to be stopped if the tank bails or the hull becomes destroyed or damaged" (job autosmoke): drop a pending auto smoke launch if this hit broke the hull or the crew is bailing (launcher vehicles only). Was: none
 	}
 	{on blast_hit
 		{call "robz_asv_blast"}	; 2026-12-05 owner: "Build the auto smoke out based on plan." (autosmoke2): blast energy test, launcher vehicles only. Was: none
+		{call "robz_asv_watch"}	; 2026-12-06 owner: "needs to be stopped if the tank bails or the hull becomes destroyed or damaged" (job autosmoke): drop a pending auto smoke launch if this hit broke the hull or the crew is bailing (launcher vehicles only). Was: none
 	}
 	{on "robz_auto_smoke_vehicle"	; 2026-12-05 owner: "Build the auto smoke out based on plan." (autosmoke2): the ON/OFF button on a vehicle without launchers. A launcher vehicle runs its own toggle first (lower level, adds robz_asv_has), so this stays quiet there
 		{if not tagged "robz_asv_has"

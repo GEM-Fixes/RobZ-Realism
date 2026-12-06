@@ -1164,3 +1164,27 @@ console lines as ROBZ-ALERT robz_<name>: ...; each one stops the run before the 
 | robz_pricefill_crash      | pricefill.js, whole run        | the script threw; nothing after it written     |
 
 The 2026-12-06 runs printed none.
+
+## Auto smoke countdown, stun wait and cancel, autosmoke (main mod, vehicle.inc and human.inc, 2026-12-06)
+
+Owner 2026-12-06:
+"the auto smoke needs to delay in its response of at least 5 seconds. It needs to be delayed by the stun effect
+and needs to be stopped if the tank bails or the hull becomes destroyed or damaged. For infantry they must not be
+dead or knocked out." Correction the same day: "The smoke countdown does not start until the stun or
+knockdown ends".
+(BALANCE.md 0zzzzzzzH, open items N-490). Nothing has run in the game [T]; none of these should print in a normal
+match. The earlier rows robz_asv_fire_no_cooldown and robz_auto_smoke_deploy_no_cooldown still hold: the cooldown
+tag is now held through the whole wait and its 20 s run starts at the launch / throw.
+
+| alert                          | where                                     | means                              |
+|--------------------------------|-------------------------------------------|------------------------------------|
+| robz_asv_wait_cap              | vehicle.inc define robz_asv,              | a launch still pending 40 s after  |
+|                                | {on "robz_asv_go"}, delay                 | the hit: stuns one after another,  |
+|                                | robz_asv_wait_cap (one timer per launch)  | or tag robz_stun / smoke_reloading |
+|                                |                                           | never cleared; launch dropped      |
+| robz_auto_smoke_none_at_throw  | human.inc {on "robz_auto_smoke_deploy"},  | the throw found no readied grenade |
+|                                | final else (free)                         | (tag robz_auto_smoke gone in the   |
+|                                |                                           | wait); no smoke                    |
+
+Checked and not alerted: a launch or throw dropped by a bail, a knock-out, a broken hull, death, a vehicle or a man
+down 40 s is normal play.

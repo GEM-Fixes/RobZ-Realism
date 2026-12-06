@@ -141,7 +141,17 @@
 ;   Gates (robz_asv_go, again at the launch): ON (no robz_asv_off), no 20 s cooldown [E] (robz_asv_cd), charges left
 ;   (not %last), launcher not reloading (smoke_reloading), not tagged destroyed, operatable, not inactive, not linked
 ;   (the manual button needs the same: able_vehicle = not inactive, operatable, not boarded, eActions.cpp:2814-2822).
-;   Launch 0.5 s after the hit (spread 0.2 [E]) through the normal {on "smoke_launcher"}: a charge is spent.
+; 2026-12-06 owner: "the auto smoke needs to delay in its response of at least 5 seconds" "needs to be stopped if the tank bails or the hull becomes destroyed or damaged"; corrected the same day: "The smoke countdown does not start until the stun or knockdown ends"
+;   (job autosmoke) Launch at the end of a 5.0-5.4 s countdown (was 0.5 s after the hit, spread 0.2 [E]) through the
+;   normal {on "smoke_launcher"}: a charge is spent. The countdown starts at the hit, or, if the crew is stunned (tag
+;   robz_stun, set by define crew_shock for its length), when the stun ends; a new stun in the countdown stops it and
+;   it starts again from that stun end (robz_asv_stun, robz_asv_tick every 0.5 s while held, tag robz_asv_held).
+;   Start gates also: crew not bailing (able "select"; every bail and knock-out script sets select 0) and hull whole
+;   (work "body": every part tagged body undamaged). At the launch the gates are read again; a bail, a knock-out, a
+;   broken hull, OFF or the last charge gone drops it (robz_asv_cancel); robz_asv_watch (every hit hook, define
+;   crew_bail) drops it at once. After 40 s [E] pending it is dropped (alert robz_asv_wait_cap).
+;   Tags: robz_asv_wait (launch pending), robz_asv_held (countdown held by a stun). The 20 s cooldown now runs from
+;   the launch (was from the hit).
 ;   e.g. ("robz_asv" last(smoke12_launched))
 (define "robz_asv"
 	{on "robz_auto_smoke_vehicle" overload	; the ON/OFF button (interface/action/auto_smoke_vehicle.set)
@@ -221,11 +231,21 @@
 							{if operatable
 								{if not inactive
 									{if not linked
-										{tags add "robz_asv_cd"}
-										{delay 20 "robz_asv_cd_timer"
-											{tags remove "robz_asv_cd"}
+										{if able "select"	; 2026-12-06 owner: "needs to be stopped if the tank bails or the hull becomes destroyed or damaged" (job autosmoke): no start while the crew bails (every bail and knock-out script sets able select 0). Was: no such gate
+											{if work "body"	; 2026-12-06 owner: "needs to be stopped if the tank bails or the hull becomes destroyed or damaged" (job autosmoke): no start while a hull part (tag body) is broken or destroyed. Was: no such gate
+												{tags add "robz_asv_cd"}	; 2026-12-06 owner: "the auto smoke needs to delay in its response of at least 5 seconds" (job autosmoke): held through the wait, the 20 s run starts at the launch (robz_asv_fire). Was: {delay 20 "robz_asv_cd_timer"} here, 20 s from the hit
+												{tags add "robz_asv_wait"}	; 2026-12-06 owner: "the auto smoke needs to delay in its response of at least 5 seconds" (job autosmoke): a launch is pending. Was: none
+												{delay 40 "robz_asv_wait_cap"	; 2026-12-06 owner: "The smoke countdown does not start until the stun or knockdown ends" (job autosmoke): the whole wait ends at 40 s [E] (longest stun 15 s + 5 s countdown, twice). Was: none
+													{if tagged "robz_asv_wait"
+														{con "ROBZ-ALERT robz_asv_wait_cap: an auto smoke launch still pending 40 s after the hit (stuns one after another, or tag robz_stun or smoke_reloading never cleared), launch dropped, in vehicle.inc define robz_asv"}	; ALERT robz_asv_wait_cap (notes/robz-script-alerts.md): one timer per launch
+														{call "robz_asv_cancel"}
+													}
+												}
+												{if tagged "robz_stun" {tags add "robz_asv_held"} {delay_effect 0.5 "robz_asv_tick"}	; 2026-12-06 owner: "The smoke countdown does not start until the stun or knockdown ends" (job autosmoke): stunned at the hit, the countdown starts when the stun ends
+													else {delay_effect 5.2 0.2 "robz_asv_fire"}	; 2026-12-06 owner: "the auto smoke needs to delay in its response of at least 5 seconds" (job autosmoke): countdown 5.0 to 5.4 s. Was: {delay_effect 0.5 0.2 "robz_asv_fire"} (0.3 to 0.7 s after the hit)
+												}
+											}
 										}
-										{delay_effect 0.5 0.2 "robz_asv_fire"}
 									}
 								}
 							}
@@ -235,20 +255,64 @@
 			}
 		}
 	}
-	{on "robz_asv_fire" overload	; the launch, 0.5 s after the hit: the gates again (the vehicle may be dead or empty now)
-		{if not tagged "robz_asv_cd" {con "ROBZ-ALERT robz_asv_fire_no_cooldown: robz_asv_fire ran without the cooldown tag robz_asv_cd (called from somewhere else, or the 20 s ran out first), in vehicle.inc define robz_asv"}}	; ALERT robz_asv_fire_no_cooldown (notes/robz-script-alerts.md): one test per launch
-		{if not tagged "robz_asv_off"
-			{if not tagged "%last"
-				{if not tagged "destroyed"
-					{if operatable
-						{if not inactive
-							{damage_report "body" "component/robz_asv_fired"}	; 2026-12-05 owner: "Are all the actions have proper descriptions now?" "And are localized": text moved to localization dlg_ingame/mod/component.inc, was the plain text Auto smoke
-							{call "smoke_launcher"}
-						}
-					}
-				}
+	{on "robz_asv_stun" overload	; 2026-12-06 owner: "The smoke countdown does not start until the stun or knockdown ends" (job autosmoke): called by define crew_shock (general_scripts_defines.inc) at each stun start; a running countdown stops and starts again from the end of the stun. Was: none
+		{if tagged "robz_asv_wait"
+			{kill_delay "robz_asv_fire"}
+			{if not tagged "robz_asv_held" {tags add "robz_asv_held"} {delay_effect 0.5 "robz_asv_tick"}}
+		}
+	}
+	{on "robz_asv_tick" overload	; 2026-12-06 owner: "The smoke countdown does not start until the stun or knockdown ends" (job autosmoke): every 0.5 s while the countdown is held by a stun; at the stun end the 5 s countdown starts. Was: none
+		{if tagged "robz_asv_wait"
+			{if tagged "robz_asv_off" {call "robz_asv_cancel"}
+				else tagged "destroyed" {call "robz_asv_cancel"}
+				else not operatable {call "robz_asv_cancel"}
+				else not able "select" {call "robz_asv_cancel"}
+				else not work "body" {call "robz_asv_cancel"}
+				else tagged "robz_stun" {delay_effect 0.5 "robz_asv_tick"}
+				else
+				{tags remove "robz_asv_held"}
+				{delay_effect 5.2 0.2 "robz_asv_fire"}	; the 5.0 to 5.4 s countdown from the stun end
 			}
 		}
+	}
+	{on "robz_asv_fire" overload	; the launch at the end of the countdown: the gates again (crew may have bailed, hull may be hit). 2026-12-06 owner: "the auto smoke needs to delay in its response of at least 5 seconds" "The smoke countdown does not start until the stun or knockdown ends" "needs to be stopped if the tank bails or the hull becomes destroyed or damaged" (job autosmoke). Was: launch 0.5 s after the hit, gates off, %last, destroyed, operatable, inactive, no stun wait
+		{if not tagged "robz_asv_cd" {con "ROBZ-ALERT robz_asv_fire_no_cooldown: robz_asv_fire ran without the cooldown tag robz_asv_cd (called from somewhere else, or the 20 s ran out first), in vehicle.inc define robz_asv"}}	; ALERT robz_asv_fire_no_cooldown (notes/robz-script-alerts.md): one test per launch
+		{if tagged "robz_asv_off" {call "robz_asv_cancel"}	; auto smoke switched OFF in the wait
+			else tagged "%last" {call "robz_asv_cancel"}	; last charge used by hand in the wait
+			else tagged "destroyed" {call "robz_asv_cancel"}	; knocked out
+			else not operatable {call "robz_asv_cancel"}	; crew gone (bailed or evacuated)
+			else inactive {call "robz_asv_cancel"}
+			else not able "select" {call "robz_asv_cancel"}	; 2026-12-06 owner: "needs to be stopped if the tank bails or the hull becomes destroyed or damaged": crew bailing. Was: no such gate
+			else not work "body" {call "robz_asv_cancel"}	; 2026-12-06 owner: "needs to be stopped if the tank bails or the hull becomes destroyed or damaged": hull broken or destroyed. Was: no such gate
+			else tagged "robz_stun" {call "robz_asv_stun"}	; 2026-12-06 owner: "The smoke countdown does not start until the stun or knockdown ends": stunned at the last moment, hold and count again from the stun end. Was: no stun test
+			else tagged "smoke_reloading" {delay_effect 0.5 "robz_asv_fire"}	; launcher reloading after a hand launch in the wait, look again in 0.5 s. Was: launched anyway (the launcher refused it)
+			else
+			{tags remove "robz_asv_wait"}
+			{tags remove "robz_asv_held"}
+			{kill_delay "robz_asv_wait_cap"}
+			{delay 20 "robz_asv_cd_timer"	; the 20 s cooldown [E], now from the launch. Was: from the hit (robz_asv_go)
+				{tags remove "robz_asv_cd"}
+			}
+			{damage_report "body" "component/robz_asv_fired"}	; 2026-12-05 owner: "Are all the actions have proper descriptions now?" "And are localized": text moved to localization dlg_ingame/mod/component.inc, was the plain text Auto smoke
+			{call "smoke_launcher"}
+		}
+	}
+	{on "robz_asv_watch" overload	; 2026-12-06 owner: "needs to be stopped if the tank bails or the hull becomes destroyed or damaged" (job autosmoke): called by every hit hook (robz_asv.inc) and by define crew_bail; a pending launch is dropped at once. Was: none
+		{if tagged "robz_asv_wait"
+			{if tagged "destroyed" {call "robz_asv_cancel"}
+				else not operatable {call "robz_asv_cancel"}
+				else not able "select" {call "robz_asv_cancel"}
+				else not work "body" {call "robz_asv_cancel"}
+			}
+		}
+	}
+	{on "robz_asv_cancel" overload	; 2026-12-06 owner: "needs to be stopped if the tank bails or the hull becomes destroyed or damaged" (job autosmoke): drop the pending launch, free the cooldown (no smoke went out). Was: none
+		{kill_delay "robz_asv_fire"}
+		{kill_delay "robz_asv_tick"}
+		{kill_delay "robz_asv_wait_cap"}
+		{tags remove "robz_asv_wait"}
+		{tags remove "robz_asv_held"}
+		{tags remove "robz_asv_cd"}
 	}
 )
 ; smoke_launcher_3_sides: {on "smoke_launcher" {damage_report} {if}}
