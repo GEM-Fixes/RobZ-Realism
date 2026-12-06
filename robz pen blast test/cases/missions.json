@@ -3,8 +3,8 @@
   "name": "b1_01",
   "batch": 1,
   "kind": "lane",
-  "secs": 4988,
-  "entities": 210,
+  "secs": 15488,
+  "entities": 141,
   "cases": [
    "S01-001",
    "S10-001",
@@ -31,7 +31,13 @@
     "wait": 12,
     "item": "ammo bullet88 gerl apcbc",
     "inf": false,
-    "breed": "mp/ger/tankman"
+    "breed": "mp/ger/tankman",
+    "az": 0,
+    "pitch": 0,
+    "setup": null,
+    "pre": null,
+    "post": null,
+    "picOn": null
    },
    {
     "id": "S10-001",
@@ -47,19 +53,21 @@
      "rzt_s10_001_t3",
      "rzt_s10_001_t4",
      "rzt_s10_001_t5",
-     "rzt_s10_001_t6",
-     "rzt_s10_001_t7",
-     "rzt_s10_001_t8",
-     "rzt_s10_001_t9",
-     "rzt_s10_001_t10"
+     "rzt_s10_001_t6"
     ],
-    "N": 10,
+    "N": 60,
     "vol": "body1",
     "side": 4,
     "wait": 15,
-    "item": "ammo bullet50 gerl apc",
+    "item": "ammo bullet75 gerp apcbc",
     "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
+    "breed": "mp/rus/rifle",
+    "az": 0,
+    "pitch": 0,
+    "setup": null,
+    "pre": null,
+    "post": null,
+    "picOn": null
    },
    {
     "id": "S10-002",
@@ -75,19 +83,21 @@
      "rzt_s10_002_t3",
      "rzt_s10_002_t4",
      "rzt_s10_002_t5",
-     "rzt_s10_002_t6",
-     "rzt_s10_002_t7",
-     "rzt_s10_002_t8",
-     "rzt_s10_002_t9",
-     "rzt_s10_002_t10"
+     "rzt_s10_002_t6"
     ],
-    "N": 10,
+    "N": 20,
     "vol": "turret",
     "side": 6,
     "wait": 15,
-    "item": "ammo bullet50 gerl apc",
+    "item": "ammo bullet75 gerp apcbc",
     "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
+    "breed": "mp/rus/rifle",
+    "az": 0,
+    "pitch": 0,
+    "setup": null,
+    "pre": null,
+    "post": null,
+    "picOn": null
    },
    {
     "id": "S10-003",
@@ -103,19 +113,21 @@
      "rzt_s10_003_t3",
      "rzt_s10_003_t4",
      "rzt_s10_003_t5",
-     "rzt_s10_003_t6",
-     "rzt_s10_003_t7",
-     "rzt_s10_003_t8",
-     "rzt_s10_003_t9",
-     "rzt_s10_003_t10"
+     "rzt_s10_003_t6"
     ],
-    "N": 10,
+    "N": 20,
     "vol": "mantlet",
     "side": 8,
     "wait": 15,
-    "item": "ammo bullet50 gerl apc",
+    "item": "ammo bullet75 gerp apcbc",
     "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
+    "breed": "mp/rus/rifle",
+    "az": 0,
+    "pitch": 0,
+    "setup": null,
+    "pre": null,
+    "post": null,
+    "picOn": null
    }
   ]
  },
@@ -124,7 +136,7 @@
   "batch": 1,
   "kind": "lane",
   "secs": 16856,
-  "entities": 152,
+  "entities": 98,
   "cases": [
    "S13-001",
    "S13-002",
@@ -143,9 +155,7 @@
     "targets": [
      "rzt_s13_001_t1",
      "rzt_s13_001_t2",
-     "rzt_s13_001_t3",
-     "rzt_s13_001_t4",
-     "rzt_s13_001_t5"
+     "rzt_s13_001_t3"
     ],
     "N": 10,
     "vol": "trackleft",
@@ -153,26 +163,42 @@
     "wait": 15,
     "item": "ammo bullet37 ger ap",
     "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
+    "breed": "mp/ger/vehicle_supporter",
+    "az": 90,
+    "pitch": 0,
+    "setup": null,
+    "pre": null,
+    "post": null,
+    "picOn": null
    },
    {
     "id": "S13-002",
     "key": "s13_002",
     "mode": "pipe",
-    "cmd": "rzt_fire",
+    "cmd": "rzt_shoot",
     "dist": 50,
-    "yaw": 0,
+    "yaw": 270,
     "shooter": "rzt_s13_002_s",
     "targets": [
      "rzt_s13_002_t1"
     ],
     "N": 10,
-    "vol": "wheelleft1",
+    "vol": "wheelright1",
     "side": 4,
     "wait": 25,
     "item": null,
     "inf": true,
-    "breed": null
+    "breed": null,
+    "az": 270,
+    "pitch": 0,
+    "setup": null,
+    "pre": [
+     "dbg_hitScriptMargin 25000"
+    ],
+    "post": [
+     "dbg_hitScriptMargin 2000"
+    ],
+    "picOn": null
    },
    {
     "id": "S29-001",
@@ -188,11 +214,7 @@
      "rzt_s29_001_t3",
      "rzt_s29_001_t4",
      "rzt_s29_001_t5",
-     "rzt_s29_001_t6",
-     "rzt_s29_001_t7",
-     "rzt_s29_001_t8",
-     "rzt_s29_001_t9",
-     "rzt_s29_001_t10"
+     "rzt_s29_001_t6"
     ],
     "N": 20,
     "vol": "inventory",
@@ -200,7 +222,13 @@
     "wait": 110,
     "item": "ammo bullet75 gerp apcbc",
     "inf": false,
-    "breed": "mp/rus/rifle"
+    "breed": "mp/rus/rifle",
+    "az": 90,
+    "pitch": 0,
+    "setup": null,
+    "pre": null,
+    "post": null,
+    "picOn": null
    },
    {
     "id": "S29-002",
@@ -216,11 +244,7 @@
      "rzt_s29_002_t3",
      "rzt_s29_002_t4",
      "rzt_s29_002_t5",
-     "rzt_s29_002_t6",
-     "rzt_s29_002_t7",
-     "rzt_s29_002_t8",
-     "rzt_s29_002_t9",
-     "rzt_s29_002_t10"
+     "rzt_s29_002_t6"
     ],
     "N": 20,
     "vol": "inventory",
@@ -228,7 +252,13 @@
     "wait": 110,
     "item": "ammo bullet75 gerp apcbc",
     "inf": false,
-    "breed": "mp/rus/rifle"
+    "breed": "mp/rus/rifle",
+    "az": 90,
+    "pitch": 0,
+    "setup": null,
+    "pre": null,
+    "post": null,
+    "picOn": null
    }
   ]
  },
@@ -236,8 +266,8 @@
   "name": "b1_03",
   "batch": 1,
   "kind": "lane",
-  "secs": 18156,
-  "entities": 245,
+  "secs": 24156,
+  "entities": 154,
   "cases": [
    "S29-003",
    "S29-004",
@@ -259,11 +289,7 @@
      "rzt_s29_003_t3",
      "rzt_s29_003_t4",
      "rzt_s29_003_t5",
-     "rzt_s29_003_t6",
-     "rzt_s29_003_t7",
-     "rzt_s29_003_t8",
-     "rzt_s29_003_t9",
-     "rzt_s29_003_t10"
+     "rzt_s29_003_t6"
     ],
     "N": 20,
     "vol": "inventory",
@@ -271,7 +297,13 @@
     "wait": 110,
     "item": "ammo bullet75 gerp apcbc",
     "inf": false,
-    "breed": "mp/rus/rifle"
+    "breed": "mp/rus/rifle",
+    "az": 90,
+    "pitch": 0,
+    "setup": null,
+    "pre": null,
+    "post": null,
+    "picOn": null
    },
    {
     "id": "S29-004",
@@ -287,11 +319,7 @@
      "rzt_s29_004_t3",
      "rzt_s29_004_t4",
      "rzt_s29_004_t5",
-     "rzt_s29_004_t6",
-     "rzt_s29_004_t7",
-     "rzt_s29_004_t8",
-     "rzt_s29_004_t9",
-     "rzt_s29_004_t10"
+     "rzt_s29_004_t6"
     ],
     "N": 20,
     "vol": "inventory",
@@ -299,7 +327,13 @@
     "wait": 110,
     "item": "ammo bullet75 gerp apcbc",
     "inf": false,
-    "breed": "mp/rus/rifle"
+    "breed": "mp/rus/rifle",
+    "az": 90,
+    "pitch": 0,
+    "setup": null,
+    "pre": null,
+    "post": null,
+    "picOn": null
    },
    {
     "id": "E01-001",
@@ -315,19 +349,21 @@
      "rzt_e01_001_t3",
      "rzt_e01_001_t4",
      "rzt_e01_001_t5",
-     "rzt_e01_001_t6",
-     "rzt_e01_001_t7",
-     "rzt_e01_001_t8",
-     "rzt_e01_001_t9",
-     "rzt_e01_001_t10"
+     "rzt_e01_001_t6"
     ],
-    "N": 20,
+    "N": 60,
     "vol": "body1",
     "side": 6,
     "wait": 15,
-    "item": "ammo bullet50 gerl apc",
+    "item": "ammo bullet75 gerp apcbc",
     "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
+    "breed": "mp/rus/rifle",
+    "az": 0,
+    "pitch": 0,
+    "setup": null,
+    "pre": null,
+    "post": null,
+    "picOn": null
    },
    {
     "id": "E01-002",
@@ -343,11 +379,7 @@
      "rzt_e01_002_t3",
      "rzt_e01_002_t4",
      "rzt_e01_002_t5",
-     "rzt_e01_002_t6",
-     "rzt_e01_002_t7",
-     "rzt_e01_002_t8",
-     "rzt_e01_002_t9",
-     "rzt_e01_002_t10"
+     "rzt_e01_002_t6"
     ],
     "N": 10,
     "vol": "trackleft",
@@ -355,7 +387,13 @@
     "wait": 15,
     "item": "ammo bullet75 gerp apcbc",
     "inf": false,
-    "breed": "mp/rus/rifle"
+    "breed": "mp/rus/rifle",
+    "az": 0,
+    "pitch": 0,
+    "setup": null,
+    "pre": null,
+    "post": null,
+    "picOn": null
    }
   ]
  },
@@ -363,98 +401,46 @@
   "name": "b1_04",
   "batch": 1,
   "kind": "lane",
-  "secs": 21436,
-  "entities": 249,
+  "secs": 5126,
+  "entities": 160,
   "cases": [
-   "E02-001",
-   "E07-001",
-   "E09-001",
-   "E13-001"
+   "E11-001",
+   "E13-001",
+   "E18-001",
+   "E19-001"
   ],
   "drive": [
    {
-    "id": "E02-001",
-    "key": "e02_001",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 100,
-    "yaw": 0,
-    "shooter": "rzt_e02_001_s",
-    "targets": [
-     "rzt_e02_001_t1",
-     "rzt_e02_001_t2",
-     "rzt_e02_001_t3",
-     "rzt_e02_001_t4",
-     "rzt_e02_001_t5",
-     "rzt_e02_001_t6",
-     "rzt_e02_001_t7",
-     "rzt_e02_001_t8",
-     "rzt_e02_001_t9",
-     "rzt_e02_001_t10"
-    ],
-    "N": 30,
-    "vol": "body1",
-    "side": 2,
-    "wait": 15,
-    "item": "ammo bullet37 ger ap",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "E07-001",
-    "key": "e07_001",
+    "id": "E11-001",
+    "key": "e11_001",
     "mode": "pipe",
     "cmd": "rzt_shoot",
     "dist": 100,
-    "yaw": 180,
-    "shooter": "rzt_e07_001_s",
+    "yaw": 90,
+    "shooter": "rzt_e11_001_s",
     "targets": [
-     "rzt_e07_001_t1",
-     "rzt_e07_001_t2",
-     "rzt_e07_001_t3",
-     "rzt_e07_001_t4",
-     "rzt_e07_001_t5",
-     "rzt_e07_001_t6",
-     "rzt_e07_001_t7",
-     "rzt_e07_001_t8",
-     "rzt_e07_001_t9",
-     "rzt_e07_001_t10"
+     "rzt_e11_001_t1",
+     "rzt_e11_001_t2",
+     "rzt_e11_001_t3",
+     "rzt_e11_001_t4",
+     "rzt_e11_001_t5"
     ],
-    "N": 40,
-    "vol": "engine",
-    "side": 4,
-    "wait": 25,
-    "item": "ammo bullet75 gerp apcbc",
-    "inf": false,
-    "breed": "mp/rus/rifle"
-   },
-   {
-    "id": "E09-001",
-    "key": "e09_001",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 100,
-    "yaw": 0,
-    "shooter": "rzt_e09_001_s",
-    "targets": [
-     "rzt_e09_001_t1",
-     "rzt_e09_001_t2",
-     "rzt_e09_001_t3",
-     "rzt_e09_001_t4",
-     "rzt_e09_001_t5",
-     "rzt_e09_001_t6",
-     "rzt_e09_001_t7",
-     "rzt_e09_001_t8",
-     "rzt_e09_001_t9",
-     "rzt_e09_001_t10"
-    ],
-    "N": 60,
+    "N": 5,
     "vol": "body1",
-    "side": 6,
-    "wait": 12,
-    "item": "ammo bullet88 gerl apcbc",
+    "side": 2,
+    "wait": 15,
+    "item": "ammo bullet75 gerp fg",
     "inf": false,
-    "breed": "mp/ger/tankman"
+    "breed": "mp/rus/rifle",
+    "az": 90,
+    "pitch": 0,
+    "setup": {
+     "cmd": "bail",
+     "when": "before"
+    },
+    "pre": null,
+    "post": null,
+    "picOn": null
    },
    {
     "id": "E13-001",
@@ -470,35 +456,22 @@
      "rzt_e13_001_t3",
      "rzt_e13_001_t4",
      "rzt_e13_001_t5",
-     "rzt_e13_001_t6",
-     "rzt_e13_001_t7",
-     "rzt_e13_001_t8",
-     "rzt_e13_001_t9",
-     "rzt_e13_001_t10"
+     "rzt_e13_001_t6"
     ],
     "N": 10,
     "vol": "turret",
-    "side": 8,
+    "side": 4,
     "wait": 12,
     "item": "ammo bullet122 rusl fg",
     "inf": false,
-    "breed": "mp/rus/tankman"
-   }
-  ]
- },
- {
-  "name": "b1_05",
-  "batch": 1,
-  "kind": "lane",
-  "secs": 5936,
-  "entities": 229,
-  "cases": [
-   "E18-001",
-   "E19-001",
-   "E20-001",
-   "E20-002"
-  ],
-  "drive": [
+    "breed": "mp/rus/tankman",
+    "az": 0,
+    "pitch": 0,
+    "setup": null,
+    "pre": null,
+    "post": null,
+    "picOn": null
+   },
    {
     "id": "E18-001",
     "key": "e18_001",
@@ -513,19 +486,21 @@
      "rzt_e18_001_t3",
      "rzt_e18_001_t4",
      "rzt_e18_001_t5",
-     "rzt_e18_001_t6",
-     "rzt_e18_001_t7",
-     "rzt_e18_001_t8",
-     "rzt_e18_001_t9",
-     "rzt_e18_001_t10"
+     "rzt_e18_001_t6"
     ],
     "N": 10,
     "vol": "body1",
-    "side": 2,
+    "side": 6,
     "wait": 12,
     "item": "ammo bullet122 rusl fg",
     "inf": false,
-    "breed": "mp/rus/tankman"
+    "breed": "mp/rus/tankman",
+    "az": 0,
+    "pitch": 0,
+    "setup": null,
+    "pre": null,
+    "post": null,
+    "picOn": null
    },
    {
     "id": "E19-001",
@@ -541,84 +516,30 @@
      "rzt_e19_001_t3",
      "rzt_e19_001_t4",
      "rzt_e19_001_t5",
-     "rzt_e19_001_t6",
-     "rzt_e19_001_t7",
-     "rzt_e19_001_t8",
-     "rzt_e19_001_t9",
-     "rzt_e19_001_t10"
+     "rzt_e19_001_t6"
     ],
     "N": 10,
     "vol": "engine",
-    "side": 4,
+    "side": 8,
     "wait": 12,
     "item": "ammo bullet122 rusl fg",
     "inf": false,
-    "breed": "mp/rus/tankman"
-   },
-   {
-    "id": "E20-001",
-    "key": "e20_001",
-    "mode": "pipe",
-    "cmd": "rzt_shoot",
-    "dist": 100,
-    "yaw": 0,
-    "shooter": "rzt_e20_001_s",
-    "targets": [
-     "rzt_e20_001_t1",
-     "rzt_e20_001_t2",
-     "rzt_e20_001_t3",
-     "rzt_e20_001_t4",
-     "rzt_e20_001_t5",
-     "rzt_e20_001_t6",
-     "rzt_e20_001_t7",
-     "rzt_e20_001_t8",
-     "rzt_e20_001_t9",
-     "rzt_e20_001_t10"
-    ],
-    "N": 10,
-    "vol": "gun",
-    "side": 6,
-    "wait": 15,
-    "item": "ammo bullet75 gerp apcbc",
-    "inf": false,
-    "breed": "mp/rus/rifle"
-   },
-   {
-    "id": "E20-002",
-    "key": "e20_002",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 100,
-    "yaw": 0,
-    "shooter": "rzt_e20_002_s",
-    "targets": [
-     "rzt_e20_002_t1",
-     "rzt_e20_002_t2",
-     "rzt_e20_002_t3",
-     "rzt_e20_002_t4",
-     "rzt_e20_002_t5",
-     "rzt_e20_002_t6",
-     "rzt_e20_002_t7",
-     "rzt_e20_002_t8",
-     "rzt_e20_002_t9",
-     "rzt_e20_002_t10"
-    ],
-    "N": 10,
-    "vol": "gun",
-    "side": 8,
-    "wait": 15,
-    "item": "ammo bullet37 ger ap",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
+    "breed": "mp/rus/tankman",
+    "az": 180,
+    "pitch": 0,
+    "setup": null,
+    "pre": null,
+    "post": null,
+    "picOn": null
    }
   ]
  },
  {
-  "name": "b1_06",
+  "name": "b1_05",
   "batch": 1,
   "kind": "lane",
-  "secs": 14026,
-  "entities": 58,
+  "secs": 11206,
+  "entities": 60,
   "cases": [
    "E21-001",
    "E21-002",
@@ -626,7 +547,6 @@
    "E24-002",
    "E25-001",
    "E25-002",
-   "E26-001",
    "E28-001"
   ],
   "drive": [
@@ -651,7 +571,13 @@
     "wait": 15,
     "item": "ammo bullet37 ger ap",
     "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
+    "breed": "mp/ger/vehicle_supporter",
+    "az": 90,
+    "pitch": 0,
+    "setup": null,
+    "pre": null,
+    "post": null,
+    "picOn": null
    },
    {
     "id": "E21-002",
@@ -670,139 +596,160 @@
     "wait": 12,
     "item": null,
     "inf": true,
-    "breed": null
+    "breed": null,
+    "az": 90,
+    "pitch": 0,
+    "setup": null,
+    "pre": null,
+    "post": null,
+    "picOn": null
    },
    {
     "id": "E24-001",
     "key": "e24_001",
     "mode": "pipe",
-    "cmd": "rzt_fire",
+    "cmd": "rzt_shoot",
     "dist": 15,
-    "yaw": 0,
+    "yaw": 180,
     "shooter": "rzt_e24_001_s",
     "targets": [
      "rzt_e24_001_t1"
     ],
     "N": 5,
-    "vol": "top",
+    "vol": "ot_floor",
     "side": 6,
-    "wait": 12,
-    "item": null,
-    "inf": true,
-    "breed": null
+    "wait": 15,
+    "item": "ammo bullet75 gerp fg",
+    "inf": false,
+    "breed": "mp/rus/rifle",
+    "az": 180,
+    "pitch": 70,
+    "setup": null,
+    "pre": null,
+    "post": null,
+    "picOn": null
    },
    {
     "id": "E24-002",
     "key": "e24_002",
     "mode": "pipe",
-    "cmd": "rzt_fire",
+    "cmd": "rzt_shoot",
     "dist": 15,
-    "yaw": 0,
+    "yaw": 180,
     "shooter": "rzt_e24_002_s",
     "targets": [
      "rzt_e24_002_t1"
     ],
     "N": 5,
-    "vol": "top",
+    "vol": "turret",
     "side": 8,
-    "wait": 12,
-    "item": null,
-    "inf": true,
-    "breed": null
+    "wait": 15,
+    "item": "ammo bullet75 gerp fg",
+    "inf": false,
+    "breed": "mp/rus/rifle",
+    "az": 180,
+    "pitch": 70,
+    "setup": null,
+    "pre": null,
+    "post": null,
+    "picOn": null
    },
    {
     "id": "E25-001",
     "key": "e25_001",
     "mode": "pipe",
     "cmd": "rzt_fire",
-    "dist": 15,
+    "dist": 6,
     "yaw": 0,
     "shooter": "rzt_e25_001_s",
     "targets": [
      "rzt_e25_001_t1"
     ],
-    "N": 5,
+    "N": 10,
     "vol": "top",
     "side": 10,
     "wait": 12,
     "item": null,
     "inf": true,
-    "breed": null
+    "breed": null,
+    "az": 180,
+    "pitch": 0,
+    "setup": null,
+    "pre": null,
+    "post": null,
+    "picOn": null
    },
    {
     "id": "E25-002",
     "key": "e25_002",
     "mode": "pipe",
     "cmd": "rzt_fire",
-    "dist": 15,
+    "dist": 6,
     "yaw": 0,
     "shooter": "rzt_e25_002_s",
     "targets": [
      "rzt_e25_002_t1"
     ],
-    "N": 5,
+    "N": 10,
     "vol": "top",
     "side": 12,
     "wait": 12,
     "item": null,
     "inf": true,
-    "breed": null
-   },
-   {
-    "id": "E26-001",
-    "key": "e26_001",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 50,
-    "yaw": 0,
-    "shooter": "rzt_e26_001_s",
-    "targets": [
-     "rzt_e26_001_t1"
-    ],
-    "N": 30,
-    "vol": "body",
-    "side": 14,
-    "wait": 12,
-    "item": null,
-    "inf": true,
-    "breed": null
+    "breed": null,
+    "az": 180,
+    "pitch": 0,
+    "setup": null,
+    "pre": null,
+    "post": null,
+    "picOn": null
    },
    {
     "id": "E28-001",
     "key": "e28_001",
     "mode": "pipe",
-    "cmd": "rzt_fire",
+    "cmd": "rzt_shoot",
     "dist": 50,
-    "yaw": 0,
+    "yaw": 270,
     "shooter": "rzt_e28_001_s",
     "targets": [
      "rzt_e28_001_t1"
     ],
     "N": 10,
-    "vol": "wheelleft1",
-    "side": 16,
+    "vol": "wheelright1",
+    "side": 14,
     "wait": 25,
     "item": null,
     "inf": true,
-    "breed": null
+    "breed": null,
+    "az": 270,
+    "pitch": 0,
+    "setup": null,
+    "pre": [
+     "dbg_hitScriptMargin 25000"
+    ],
+    "post": [
+     "dbg_hitScriptMargin 2000"
+    ],
+    "picOn": null
    }
   ]
  },
  {
-  "name": "b1_07",
+  "name": "b1_06",
   "batch": 1,
   "kind": "lane",
-  "secs": 10006,
-  "entities": 51,
+  "secs": 7264,
+  "entities": 69,
   "cases": [
    "E28-002",
-   "E29-001",
-   "E29-002",
    "E32-001",
    "E32-002",
    "E32-003",
    "E32-004",
-   "E32-005"
+   "E32-005",
+   "E32-006",
+   "E32-007"
   ],
   "drive": [
    {
@@ -822,51 +769,19 @@
     "wait": 25,
     "item": null,
     "inf": true,
-    "breed": null
-   },
-   {
-    "id": "E29-001",
-    "key": "e29_001",
-    "mode": "pipe",
-    "cmd": "rzt_shoot",
-    "dist": 50,
-    "yaw": 0,
-    "shooter": "rzt_e29_001_s",
-    "targets": [
-     "rzt_e29_001_t1"
-    ],
-    "N": 10,
-    "vol": "rel:0,0,1.2",
-    "side": 4,
-    "wait": 15,
-    "item": null,
-    "inf": true,
-    "breed": null
-   },
-   {
-    "id": "E29-002",
-    "key": "e29_002",
-    "mode": "pipe",
-    "cmd": "rzt_shoot",
-    "dist": 50,
-    "yaw": 0,
-    "shooter": "rzt_e29_002_s",
-    "targets": [
-     "rzt_e29_002_t1"
-    ],
-    "N": 10,
-    "vol": "rel:0,0,1.2",
-    "side": 5,
-    "wait": 15,
-    "item": null,
-    "inf": true,
-    "breed": null
+    "breed": null,
+    "az": 90,
+    "pitch": 0,
+    "setup": null,
+    "pre": null,
+    "post": null,
+    "picOn": null
    },
    {
     "id": "E32-001",
     "key": "e32_001",
     "mode": "pipe",
-    "cmd": "rzt_fire",
+    "cmd": "rzt_shoot",
     "dist": 100,
     "yaw": 0,
     "shooter": "rzt_e32_001_s",
@@ -877,11 +792,21 @@
     ],
     "N": 3,
     "vol": "body1",
-    "side": 8,
-    "wait": 15,
-    "item": "ammo bullet37 ger ap",
+    "side": 4,
+    "wait": 12,
+    "item": "ammo bullet50 gerl apc",
     "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
+    "breed": "mp/ger/vehicle_supporter",
+    "az": 0,
+    "pitch": 0,
+    "setup": null,
+    "pre": [
+     "dbg_hitScriptMargin 12000"
+    ],
+    "post": [
+     "dbg_hitScriptMargin 2000"
+    ],
+    "picOn": "type=SCRIPT ev=text .*text=[^ ]*Auto(_|%20| )smoke"
    },
    {
     "id": "E32-002",
@@ -896,17 +821,23 @@
     ],
     "N": 30,
     "vol": "body1",
-    "side": 10,
+    "side": 6,
     "wait": 12,
     "item": null,
     "inf": true,
-    "breed": null
+    "breed": null,
+    "az": 0,
+    "pitch": 0,
+    "setup": null,
+    "pre": null,
+    "post": null,
+    "picOn": null
    },
    {
     "id": "E32-003",
     "key": "e32_003",
     "mode": "pipe",
-    "cmd": "rzt_fire",
+    "cmd": "rzt_shoot",
     "dist": 100,
     "yaw": 0,
     "shooter": "rzt_e32_003_s",
@@ -915,17 +846,27 @@
     ],
     "N": 1,
     "vol": "body1",
-    "side": 12,
-    "wait": 15,
-    "item": "ammo bullet37 ger ap",
+    "side": 8,
+    "wait": 12,
+    "item": "ammo bullet50 gerl apc",
     "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
+    "breed": "mp/ger/vehicle_supporter",
+    "az": 0,
+    "pitch": 0,
+    "setup": null,
+    "pre": [
+     "dbg_hitScriptMargin 12000"
+    ],
+    "post": [
+     "dbg_hitScriptMargin 2000"
+    ],
+    "picOn": "type=SCRIPT ev=text .*text=[^ ]*Auto(_|%20| )smoke"
    },
    {
     "id": "E32-004",
     "key": "e32_004",
     "mode": "pipe",
-    "cmd": "rzt_fire",
+    "cmd": "rzt_shoot",
     "dist": 100,
     "yaw": 0,
     "shooter": "rzt_e32_004_s",
@@ -934,11 +875,21 @@
     ],
     "N": 1,
     "vol": "body1",
-    "side": 14,
-    "wait": 15,
-    "item": "ammo bullet37 ger ap",
+    "side": 10,
+    "wait": 12,
+    "item": "ammo bullet50 gerl apc",
     "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
+    "breed": "mp/ger/vehicle_supporter",
+    "az": 0,
+    "pitch": 0,
+    "setup": null,
+    "pre": [
+     "dbg_hitScriptMargin 12000"
+    ],
+    "post": [
+     "dbg_hitScriptMargin 2000"
+    ],
+    "picOn": "type=SCRIPT ev=text .*text=[^ ]*Auto(_|%20| )smoke"
    },
    {
     "id": "E32-005",
@@ -953,43 +904,51 @@
     ],
     "N": 1,
     "vol": "turret",
-    "side": 16,
+    "side": 12,
     "wait": 30,
     "item": "ammo bullet37 ger ap",
     "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   }
-  ]
- },
- {
-  "name": "b1_08",
-  "batch": 1,
-  "kind": "lane",
-  "secs": 366,
-  "entities": 18,
-  "cases": [
-   "E32-006",
-   "E32-007"
-  ],
-  "drive": [
+    "breed": "mp/ger/vehicle_supporter",
+    "az": 0,
+    "pitch": 0,
+    "setup": null,
+    "pre": null,
+    "post": null,
+    "picOn": null
+   },
    {
     "id": "E32-006",
     "key": "e32_006",
     "mode": "pipe",
     "cmd": "rzt_shoot",
     "dist": 100,
-    "yaw": 180,
+    "yaw": 0,
     "shooter": "rzt_e32_006_s",
     "targets": [
      "rzt_e32_006_t1"
     ],
     "N": 1,
     "vol": "body1",
-    "side": 2,
-    "wait": 20,
-    "item": "ammo bullet75 gerp apcbc",
+    "side": 14,
+    "wait": 12,
+    "item": "ammo bullet50 gerl apc",
     "inf": false,
-    "breed": "mp/rus/rifle"
+    "breed": "mp/ger/vehicle_supporter",
+    "az": 0,
+    "pitch": 0,
+    "setup": {
+     "cmd": "bail",
+     "when": "afterFire",
+     "after": 1500,
+     "call": "robz_asv_watch"
+    },
+    "pre": [
+     "dbg_hitScriptMargin 12000"
+    ],
+    "post": [
+     "dbg_hitScriptMargin 2000"
+    ],
+    "picOn": "type=SCRIPT ev=text .*text=[^ ]*Auto(_|%20| )smoke"
    },
    {
     "id": "E32-007",
@@ -1004,20 +963,36 @@
     ],
     "N": 1,
     "vol": "body1",
-    "side": 4,
-    "wait": 15,
-    "item": "ammo bullet122 rus he",
+    "side": 16,
+    "wait": 12,
+    "item": "ammo bullet50 gerl apc",
     "inf": false,
-    "breed": "mp/rus/tankman"
+    "breed": "mp/ger/vehicle_supporter",
+    "az": 0,
+    "pitch": 0,
+    "setup": {
+     "cmd": "part",
+     "when": "afterFire",
+     "after": 1500,
+     "part": "body",
+     "state": "broken"
+    },
+    "pre": [
+     "dbg_hitScriptMargin 12000"
+    ],
+    "post": [
+     "dbg_hitScriptMargin 2000"
+    ],
+    "picOn": "type=SCRIPT ev=text .*text=[^ ]*Auto(_|%20| )smoke"
    }
   ]
  },
  {
-  "name": "b1_09",
+  "name": "b1_07",
   "batch": 1,
   "kind": "blast",
   "secs": 50,
-  "entities": 77,
+  "entities": 113,
   "cases": [
    "S17-001",
    "S29-005",
@@ -1029,7 +1004,7 @@
   "drive": []
  },
  {
-  "name": "b1_10",
+  "name": "b1_08",
   "batch": 1,
   "kind": "blast",
   "secs": 50,
@@ -1043,1736 +1018,112 @@
   "drive": []
  },
  {
-  "name": "b1_11",
-  "batch": 1,
-  "kind": "blast",
-  "secs": 50,
-  "entities": 20,
-  "cases": [
-   "E22-001"
-  ],
-  "drive": []
- },
- {
-  "name": "b1_12",
-  "batch": 1,
-  "kind": "blast",
-  "secs": 50,
-  "entities": 30,
-  "cases": [
-   "E23-001"
-  ],
-  "drive": []
- },
- {
-  "name": "b1_13",
-  "batch": 1,
-  "kind": "blast",
-  "secs": 50,
-  "entities": 40,
-  "cases": [
-   "E30-001"
-  ],
-  "drive": []
- },
- {
-  "name": "b1_14",
-  "batch": 1,
-  "kind": "blast",
-  "secs": 50,
-  "entities": 40,
-  "cases": [
-   "E30-002"
-  ],
-  "drive": []
- },
- {
   "name": "b2_01",
   "batch": 2,
-  "kind": "lane",
-  "secs": 3620,
-  "entities": 140,
+  "kind": "blast",
+  "secs": 50,
+  "entities": 240,
   "cases": [
-   "S01-002",
-   "S01-003",
-   "S01-004",
-   "S04-001",
-   "S04-002",
-   "S04-003",
-   "S01-005",
-   "S01-006"
+   "S17-002"
   ],
-  "drive": [
-   {
-    "id": "S01-002",
-    "key": "s01_002",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s01_002_s",
-    "targets": [
-     "rzt_s01_002_t1",
-     "rzt_s01_002_t2"
-    ],
-    "N": 3,
-    "vol": "body1",
-    "side": 2,
-    "wait": 15,
-    "item": "ammo bullet50 gerl apc",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S01-003",
-    "key": "s01_003",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 100,
-    "yaw": 0,
-    "shooter": "rzt_s01_003_s",
-    "targets": [
-     "rzt_s01_003_t1",
-     "rzt_s01_003_t2",
-     "rzt_s01_003_t3"
-    ],
-    "N": 3,
-    "vol": "body1",
-    "side": 4,
-    "wait": 15,
-    "item": "ammo bullet50 gerl apc",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S01-004",
-    "key": "s01_004",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 190,
-    "yaw": 0,
-    "shooter": "rzt_s01_004_s",
-    "targets": [
-     "rzt_s01_004_t1",
-     "rzt_s01_004_t2",
-     "rzt_s01_004_t3"
-    ],
-    "N": 3,
-    "vol": "body1",
-    "side": 6,
-    "wait": 15,
-    "item": "ammo bullet50 gerl apc",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S04-001",
-    "key": "s04_001",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s04_001_s",
-    "targets": [
-     "rzt_s04_001_t1",
-     "rzt_s04_001_t2"
-    ],
-    "N": 3,
-    "vol": "body1",
-    "side": 8,
-    "wait": 15,
-    "item": "ammo bullet50 gerl apcr",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S04-002",
-    "key": "s04_002",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 100,
-    "yaw": 0,
-    "shooter": "rzt_s04_002_s",
-    "targets": [
-     "rzt_s04_002_t1",
-     "rzt_s04_002_t2",
-     "rzt_s04_002_t3"
-    ],
-    "N": 3,
-    "vol": "body1",
-    "side": 10,
-    "wait": 15,
-    "item": "ammo bullet50 gerl apcr",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S04-003",
-    "key": "s04_003",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 190,
-    "yaw": 0,
-    "shooter": "rzt_s04_003_s",
-    "targets": [
-     "rzt_s04_003_t1",
-     "rzt_s04_003_t2",
-     "rzt_s04_003_t3"
-    ],
-    "N": 3,
-    "vol": "body1",
-    "side": 12,
-    "wait": 15,
-    "item": "ammo bullet50 gerl apcr",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S01-005",
-    "key": "s01_005",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s01_005_s",
-    "targets": [
-     "rzt_s01_005_t1",
-     "rzt_s01_005_t2",
-     "rzt_s01_005_t3"
-    ],
-    "N": 3,
-    "vol": "body1",
-    "side": 14,
-    "wait": 12,
-    "item": "ammo bullet75 ger apcbc",
-    "inf": false,
-    "breed": "mp/ger/tankman"
-   },
-   {
-    "id": "S01-006",
-    "key": "s01_006",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 100,
-    "yaw": 0,
-    "shooter": "rzt_s01_006_s",
-    "targets": [
-     "rzt_s01_006_t1",
-     "rzt_s01_006_t2",
-     "rzt_s01_006_t3"
-    ],
-    "N": 3,
-    "vol": "body1",
-    "side": 16,
-    "wait": 12,
-    "item": "ammo bullet75 ger apcbc",
-    "inf": false,
-    "breed": "mp/ger/tankman"
-   }
-  ]
+  "drive": []
  },
  {
   "name": "b2_02",
   "batch": 2,
-  "kind": "lane",
-  "secs": 3512,
-  "entities": 176,
+  "kind": "blast",
+  "secs": 50,
+  "entities": 240,
   "cases": [
-   "S01-007",
-   "S04-004",
-   "S04-005",
-   "S04-006",
-   "S01-008",
-   "S01-009",
-   "S01-010",
-   "S04-007"
+   "S17-003"
   ],
-  "drive": [
-   {
-    "id": "S01-007",
-    "key": "s01_007",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 200,
-    "yaw": 0,
-    "shooter": "rzt_s01_007_s",
-    "targets": [
-     "rzt_s01_007_t1",
-     "rzt_s01_007_t2",
-     "rzt_s01_007_t3"
-    ],
-    "N": 3,
-    "vol": "body1",
-    "side": 2,
-    "wait": 12,
-    "item": "ammo bullet75 ger apcbc",
-    "inf": false,
-    "breed": "mp/ger/tankman"
-   },
-   {
-    "id": "S04-004",
-    "key": "s04_004",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s04_004_s",
-    "targets": [
-     "rzt_s04_004_t1",
-     "rzt_s04_004_t2",
-     "rzt_s04_004_t3"
-    ],
-    "N": 3,
-    "vol": "body1",
-    "side": 4,
-    "wait": 12,
-    "item": "ammo bullet75 ger apcr",
-    "inf": false,
-    "breed": "mp/ger/tankman"
-   },
-   {
-    "id": "S04-005",
-    "key": "s04_005",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 100,
-    "yaw": 0,
-    "shooter": "rzt_s04_005_s",
-    "targets": [
-     "rzt_s04_005_t1",
-     "rzt_s04_005_t2",
-     "rzt_s04_005_t3"
-    ],
-    "N": 3,
-    "vol": "body1",
-    "side": 6,
-    "wait": 12,
-    "item": "ammo bullet75 ger apcr",
-    "inf": false,
-    "breed": "mp/ger/tankman"
-   },
-   {
-    "id": "S04-006",
-    "key": "s04_006",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 200,
-    "yaw": 0,
-    "shooter": "rzt_s04_006_s",
-    "targets": [
-     "rzt_s04_006_t1",
-     "rzt_s04_006_t2",
-     "rzt_s04_006_t3"
-    ],
-    "N": 3,
-    "vol": "body1",
-    "side": 8,
-    "wait": 12,
-    "item": "ammo bullet75 ger apcr",
-    "inf": false,
-    "breed": "mp/ger/tankman"
-   },
-   {
-    "id": "S01-008",
-    "key": "s01_008",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s01_008_s",
-    "targets": [
-     "rzt_s01_008_t1",
-     "rzt_s01_008_t2",
-     "rzt_s01_008_t3"
-    ],
-    "N": 3,
-    "vol": "body1",
-    "side": 10,
-    "wait": 12,
-    "item": "ammo bullet76 us apcbc",
-    "inf": false,
-    "breed": "mp/rus/tankman"
-   },
-   {
-    "id": "S01-009",
-    "key": "s01_009",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 100,
-    "yaw": 0,
-    "shooter": "rzt_s01_009_s",
-    "targets": [
-     "rzt_s01_009_t1",
-     "rzt_s01_009_t2",
-     "rzt_s01_009_t3"
-    ],
-    "N": 3,
-    "vol": "body1",
-    "side": 12,
-    "wait": 12,
-    "item": "ammo bullet76 us apcbc",
-    "inf": false,
-    "breed": "mp/rus/tankman"
-   },
-   {
-    "id": "S01-010",
-    "key": "s01_010",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 200,
-    "yaw": 0,
-    "shooter": "rzt_s01_010_s",
-    "targets": [
-     "rzt_s01_010_t1",
-     "rzt_s01_010_t2",
-     "rzt_s01_010_t3"
-    ],
-    "N": 3,
-    "vol": "body1",
-    "side": 14,
-    "wait": 12,
-    "item": "ammo bullet76 us apcbc",
-    "inf": false,
-    "breed": "mp/rus/tankman"
-   },
-   {
-    "id": "S04-007",
-    "key": "s04_007",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s04_007_s",
-    "targets": [
-     "rzt_s04_007_t1",
-     "rzt_s04_007_t2",
-     "rzt_s04_007_t3"
-    ],
-    "N": 3,
-    "vol": "body1",
-    "side": 16,
-    "wait": 12,
-    "item": "ammo bullet76 us hvap",
-    "inf": false,
-    "breed": "mp/rus/tankman"
-   }
-  ]
+  "drive": []
  },
  {
   "name": "b2_03",
   "batch": 2,
-  "kind": "lane",
-  "secs": 3512,
-  "entities": 184,
+  "kind": "blast",
+  "secs": 50,
+  "entities": 240,
   "cases": [
-   "S04-008",
-   "S04-009",
-   "S01-011",
-   "S01-012",
-   "S01-013",
-   "S04-010",
-   "S04-011",
-   "S04-012"
+   "S17-004"
   ],
-  "drive": [
-   {
-    "id": "S04-008",
-    "key": "s04_008",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 100,
-    "yaw": 0,
-    "shooter": "rzt_s04_008_s",
-    "targets": [
-     "rzt_s04_008_t1",
-     "rzt_s04_008_t2",
-     "rzt_s04_008_t3"
-    ],
-    "N": 3,
-    "vol": "body1",
-    "side": 2,
-    "wait": 12,
-    "item": "ammo bullet76 us hvap",
-    "inf": false,
-    "breed": "mp/rus/tankman"
-   },
-   {
-    "id": "S04-009",
-    "key": "s04_009",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 200,
-    "yaw": 0,
-    "shooter": "rzt_s04_009_s",
-    "targets": [
-     "rzt_s04_009_t1",
-     "rzt_s04_009_t2",
-     "rzt_s04_009_t3"
-    ],
-    "N": 3,
-    "vol": "body1",
-    "side": 4,
-    "wait": 12,
-    "item": "ammo bullet76 us hvap",
-    "inf": false,
-    "breed": "mp/rus/tankman"
-   },
-   {
-    "id": "S01-011",
-    "key": "s01_011",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s01_011_s",
-    "targets": [
-     "rzt_s01_011_t1",
-     "rzt_s01_011_t2",
-     "rzt_s01_011_t3"
-    ],
-    "N": 3,
-    "vol": "body1",
-    "side": 6,
-    "wait": 12,
-    "item": "ammo bullet85 rus aphebc",
-    "inf": false,
-    "breed": "mp/rus_guard/tankman"
-   },
-   {
-    "id": "S01-012",
-    "key": "s01_012",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 170,
-    "yaw": 0,
-    "shooter": "rzt_s01_012_s",
-    "targets": [
-     "rzt_s01_012_t1",
-     "rzt_s01_012_t2",
-     "rzt_s01_012_t3"
-    ],
-    "N": 3,
-    "vol": "body1",
-    "side": 8,
-    "wait": 12,
-    "item": "ammo bullet85 rus aphebc",
-    "inf": false,
-    "breed": "mp/rus_guard/tankman"
-   },
-   {
-    "id": "S01-013",
-    "key": "s01_013",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 220,
-    "yaw": 0,
-    "shooter": "rzt_s01_013_s",
-    "targets": [
-     "rzt_s01_013_t1",
-     "rzt_s01_013_t2",
-     "rzt_s01_013_t3"
-    ],
-    "N": 3,
-    "vol": "body1",
-    "side": 10,
-    "wait": 12,
-    "item": "ammo bullet85 rus aphebc",
-    "inf": false,
-    "breed": "mp/rus_guard/tankman"
-   },
-   {
-    "id": "S04-010",
-    "key": "s04_010",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s04_010_s",
-    "targets": [
-     "rzt_s04_010_t1",
-     "rzt_s04_010_t2",
-     "rzt_s04_010_t3"
-    ],
-    "N": 3,
-    "vol": "body1",
-    "side": 12,
-    "wait": 12,
-    "item": "ammo bullet85 rus apcr",
-    "inf": false,
-    "breed": "mp/rus_guard/tankman"
-   },
-   {
-    "id": "S04-011",
-    "key": "s04_011",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 170,
-    "yaw": 0,
-    "shooter": "rzt_s04_011_s",
-    "targets": [
-     "rzt_s04_011_t1",
-     "rzt_s04_011_t2",
-     "rzt_s04_011_t3"
-    ],
-    "N": 3,
-    "vol": "body1",
-    "side": 14,
-    "wait": 12,
-    "item": "ammo bullet85 rus apcr",
-    "inf": false,
-    "breed": "mp/rus_guard/tankman"
-   },
-   {
-    "id": "S04-012",
-    "key": "s04_012",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 220,
-    "yaw": 0,
-    "shooter": "rzt_s04_012_s",
-    "targets": [
-     "rzt_s04_012_t1",
-     "rzt_s04_012_t2",
-     "rzt_s04_012_t3"
-    ],
-    "N": 3,
-    "vol": "body1",
-    "side": 16,
-    "wait": 12,
-    "item": "ammo bullet85 rus apcr",
-    "inf": false,
-    "breed": "mp/rus_guard/tankman"
-   }
-  ]
+  "drive": []
  },
  {
   "name": "b2_04",
   "batch": 2,
-  "kind": "lane",
-  "secs": 3512,
-  "entities": 181,
+  "kind": "blast",
+  "secs": 50,
+  "entities": 240,
   "cases": [
-   "S01-014",
-   "S01-015",
-   "S01-016",
-   "S01-017",
-   "S01-018",
-   "S01-019",
-   "S01-020",
-   "S01-021"
+   "S17-005"
   ],
-  "drive": [
-   {
-    "id": "S01-014",
-    "key": "s01_014",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s01_014_s",
-    "targets": [
-     "rzt_s01_014_t1",
-     "rzt_s01_014_t2",
-     "rzt_s01_014_t3"
-    ],
-    "N": 3,
-    "vol": "body",
-    "side": 2,
-    "wait": 12,
-    "item": "ammo bullet75 ger apcbc",
-    "inf": false,
-    "breed": "mp/ger/tankman"
-   },
-   {
-    "id": "S01-015",
-    "key": "s01_015",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 100,
-    "yaw": 0,
-    "shooter": "rzt_s01_015_s",
-    "targets": [
-     "rzt_s01_015_t1",
-     "rzt_s01_015_t2",
-     "rzt_s01_015_t3"
-    ],
-    "N": 3,
-    "vol": "body",
-    "side": 4,
-    "wait": 12,
-    "item": "ammo bullet75 ger apcbc",
-    "inf": false,
-    "breed": "mp/ger/tankman"
-   },
-   {
-    "id": "S01-016",
-    "key": "s01_016",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 200,
-    "yaw": 0,
-    "shooter": "rzt_s01_016_s",
-    "targets": [
-     "rzt_s01_016_t1",
-     "rzt_s01_016_t2",
-     "rzt_s01_016_t3"
-    ],
-    "N": 3,
-    "vol": "body",
-    "side": 6,
-    "wait": 12,
-    "item": "ammo bullet75 ger apcbc",
-    "inf": false,
-    "breed": "mp/ger/tankman"
-   },
-   {
-    "id": "S01-017",
-    "key": "s01_017",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s01_017_s",
-    "targets": [
-     "rzt_s01_017_t1",
-     "rzt_s01_017_t2",
-     "rzt_s01_017_t3"
-    ],
-    "N": 3,
-    "vol": "body",
-    "side": 8,
-    "wait": 12,
-    "item": "ammo bullet75 ger apcbc",
-    "inf": false,
-    "breed": "mp/ger/tankman"
-   },
-   {
-    "id": "S01-018",
-    "key": "s01_018",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 100,
-    "yaw": 0,
-    "shooter": "rzt_s01_018_s",
-    "targets": [
-     "rzt_s01_018_t1",
-     "rzt_s01_018_t2",
-     "rzt_s01_018_t3"
-    ],
-    "N": 3,
-    "vol": "body",
-    "side": 10,
-    "wait": 12,
-    "item": "ammo bullet75 ger apcbc",
-    "inf": false,
-    "breed": "mp/ger/tankman"
-   },
-   {
-    "id": "S01-019",
-    "key": "s01_019",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 200,
-    "yaw": 0,
-    "shooter": "rzt_s01_019_s",
-    "targets": [
-     "rzt_s01_019_t1",
-     "rzt_s01_019_t2",
-     "rzt_s01_019_t3"
-    ],
-    "N": 3,
-    "vol": "body",
-    "side": 12,
-    "wait": 12,
-    "item": "ammo bullet75 ger apcbc",
-    "inf": false,
-    "breed": "mp/ger/tankman"
-   },
-   {
-    "id": "S01-020",
-    "key": "s01_020",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s01_020_s",
-    "targets": [
-     "rzt_s01_020_t1",
-     "rzt_s01_020_t2",
-     "rzt_s01_020_t3"
-    ],
-    "N": 3,
-    "vol": "body1",
-    "side": 14,
-    "wait": 12,
-    "item": "ammo bullet76 rus br350b",
-    "inf": false,
-    "breed": "mp/rus/tankman"
-   },
-   {
-    "id": "S01-021",
-    "key": "s01_021",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 100,
-    "yaw": 0,
-    "shooter": "rzt_s01_021_s",
-    "targets": [
-     "rzt_s01_021_t1",
-     "rzt_s01_021_t2",
-     "rzt_s01_021_t3"
-    ],
-    "N": 3,
-    "vol": "body1",
-    "side": 16,
-    "wait": 12,
-    "item": "ammo bullet76 rus br350b",
-    "inf": false,
-    "breed": "mp/rus/tankman"
-   }
-  ]
+  "drive": []
  },
  {
   "name": "b2_05",
   "batch": 2,
-  "kind": "lane",
-  "secs": 3512,
-  "entities": 187,
+  "kind": "blast",
+  "secs": 50,
+  "entities": 240,
   "cases": [
-   "S01-022",
-   "S01-023",
-   "S01-024",
-   "S01-025",
-   "S01-026",
-   "S01-027",
-   "S01-028",
-   "S01-029"
+   "S17-006"
   ],
-  "drive": [
-   {
-    "id": "S01-022",
-    "key": "s01_022",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 190,
-    "yaw": 0,
-    "shooter": "rzt_s01_022_s",
-    "targets": [
-     "rzt_s01_022_t1",
-     "rzt_s01_022_t2",
-     "rzt_s01_022_t3"
-    ],
-    "N": 3,
-    "vol": "body1",
-    "side": 2,
-    "wait": 12,
-    "item": "ammo bullet76 rus br350b",
-    "inf": false,
-    "breed": "mp/rus/tankman"
-   },
-   {
-    "id": "S01-023",
-    "key": "s01_023",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s01_023_s",
-    "targets": [
-     "rzt_s01_023_t1",
-     "rzt_s01_023_t2",
-     "rzt_s01_023_t3"
-    ],
-    "N": 3,
-    "vol": "body1",
-    "side": 4,
-    "wait": 12,
-    "item": "ammo bullet75 us apcbc",
-    "inf": false,
-    "breed": "mp/usa/tankman"
-   },
-   {
-    "id": "S01-024",
-    "key": "s01_024",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 100,
-    "yaw": 0,
-    "shooter": "rzt_s01_024_s",
-    "targets": [
-     "rzt_s01_024_t1",
-     "rzt_s01_024_t2",
-     "rzt_s01_024_t3"
-    ],
-    "N": 3,
-    "vol": "body1",
-    "side": 6,
-    "wait": 12,
-    "item": "ammo bullet75 us apcbc",
-    "inf": false,
-    "breed": "mp/usa/tankman"
-   },
-   {
-    "id": "S01-025",
-    "key": "s01_025",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 190,
-    "yaw": 0,
-    "shooter": "rzt_s01_025_s",
-    "targets": [
-     "rzt_s01_025_t1",
-     "rzt_s01_025_t2",
-     "rzt_s01_025_t3"
-    ],
-    "N": 3,
-    "vol": "body1",
-    "side": 8,
-    "wait": 12,
-    "item": "ammo bullet75 us apcbc",
-    "inf": false,
-    "breed": "mp/usa/tankman"
-   },
-   {
-    "id": "S01-026",
-    "key": "s01_026",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s01_026_s",
-    "targets": [
-     "rzt_s01_026_t1",
-     "rzt_s01_026_t2",
-     "rzt_s01_026_t3"
-    ],
-    "N": 3,
-    "vol": "body1",
-    "side": 10,
-    "wait": 12,
-    "item": "ammo bullet85 rus aphebc",
-    "inf": false,
-    "breed": "mp/rus/tankman"
-   },
-   {
-    "id": "S01-027",
-    "key": "s01_027",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 100,
-    "yaw": 0,
-    "shooter": "rzt_s01_027_s",
-    "targets": [
-     "rzt_s01_027_t1",
-     "rzt_s01_027_t2",
-     "rzt_s01_027_t3"
-    ],
-    "N": 3,
-    "vol": "body1",
-    "side": 12,
-    "wait": 12,
-    "item": "ammo bullet85 rus aphebc",
-    "inf": false,
-    "breed": "mp/rus/tankman"
-   },
-   {
-    "id": "S01-028",
-    "key": "s01_028",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 210,
-    "yaw": 0,
-    "shooter": "rzt_s01_028_s",
-    "targets": [
-     "rzt_s01_028_t1",
-     "rzt_s01_028_t2",
-     "rzt_s01_028_t3"
-    ],
-    "N": 3,
-    "vol": "body1",
-    "side": 14,
-    "wait": 12,
-    "item": "ammo bullet85 rus aphebc",
-    "inf": false,
-    "breed": "mp/rus/tankman"
-   },
-   {
-    "id": "S01-029",
-    "key": "s01_029",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s01_029_s",
-    "targets": [
-     "rzt_s01_029_t1",
-     "rzt_s01_029_t2",
-     "rzt_s01_029_t3"
-    ],
-    "N": 3,
-    "vol": "body1",
-    "side": 16,
-    "wait": 12,
-    "item": "ammo bullet76 us apcbc",
-    "inf": false,
-    "breed": "mp/rus/tankman"
-   }
-  ]
+  "drive": []
  },
  {
   "name": "b2_06",
   "batch": 2,
-  "kind": "lane",
-  "secs": 3566,
-  "entities": 169,
+  "kind": "blast",
+  "secs": 50,
+  "entities": 240,
   "cases": [
-   "S01-030",
-   "S01-031",
-   "S01-032",
-   "S01-033",
-   "S01-034",
-   "S01-035",
-   "S01-036",
-   "S01-037"
+   "S17-007"
   ],
-  "drive": [
-   {
-    "id": "S01-030",
-    "key": "s01_030",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 100,
-    "yaw": 0,
-    "shooter": "rzt_s01_030_s",
-    "targets": [
-     "rzt_s01_030_t1",
-     "rzt_s01_030_t2",
-     "rzt_s01_030_t3"
-    ],
-    "N": 3,
-    "vol": "body1",
-    "side": 2,
-    "wait": 12,
-    "item": "ammo bullet76 us apcbc",
-    "inf": false,
-    "breed": "mp/rus/tankman"
-   },
-   {
-    "id": "S01-031",
-    "key": "s01_031",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 200,
-    "yaw": 0,
-    "shooter": "rzt_s01_031_s",
-    "targets": [
-     "rzt_s01_031_t1",
-     "rzt_s01_031_t2",
-     "rzt_s01_031_t3"
-    ],
-    "N": 3,
-    "vol": "body1",
-    "side": 4,
-    "wait": 12,
-    "item": "ammo bullet76 us apcbc",
-    "inf": false,
-    "breed": "mp/rus/tankman"
-   },
-   {
-    "id": "S01-032",
-    "key": "s01_032",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s01_032_s",
-    "targets": [
-     "rzt_s01_032_t1",
-     "rzt_s01_032_t2",
-     "rzt_s01_032_t3"
-    ],
-    "N": 3,
-    "vol": "turret",
-    "side": 6,
-    "wait": 12,
-    "item": "ammo bullet75 ger apcbc",
-    "inf": false,
-    "breed": "mp/ger/tankman"
-   },
-   {
-    "id": "S01-033",
-    "key": "s01_033",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 100,
-    "yaw": 0,
-    "shooter": "rzt_s01_033_s",
-    "targets": [
-     "rzt_s01_033_t1",
-     "rzt_s01_033_t2",
-     "rzt_s01_033_t3"
-    ],
-    "N": 3,
-    "vol": "turret",
-    "side": 8,
-    "wait": 12,
-    "item": "ammo bullet75 ger apcbc",
-    "inf": false,
-    "breed": "mp/ger/tankman"
-   },
-   {
-    "id": "S01-034",
-    "key": "s01_034",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 200,
-    "yaw": 0,
-    "shooter": "rzt_s01_034_s",
-    "targets": [
-     "rzt_s01_034_t1",
-     "rzt_s01_034_t2",
-     "rzt_s01_034_t3"
-    ],
-    "N": 3,
-    "vol": "turret",
-    "side": 10,
-    "wait": 12,
-    "item": "ammo bullet75 ger apcbc",
-    "inf": false,
-    "breed": "mp/ger/tankman"
-   },
-   {
-    "id": "S01-035",
-    "key": "s01_035",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s01_035_s",
-    "targets": [
-     "rzt_s01_035_t1",
-     "rzt_s01_035_t2"
-    ],
-    "N": 3,
-    "vol": "turret1",
-    "side": 12,
-    "wait": 15,
-    "item": "ammo bullet75 gerp apcbc",
-    "inf": false,
-    "breed": "mp/rus/rifle"
-   },
-   {
-    "id": "S01-036",
-    "key": "s01_036",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 100,
-    "yaw": 0,
-    "shooter": "rzt_s01_036_s",
-    "targets": [
-     "rzt_s01_036_t1",
-     "rzt_s01_036_t2",
-     "rzt_s01_036_t3"
-    ],
-    "N": 3,
-    "vol": "turret1",
-    "side": 14,
-    "wait": 15,
-    "item": "ammo bullet75 gerp apcbc",
-    "inf": false,
-    "breed": "mp/rus/rifle"
-   },
-   {
-    "id": "S01-037",
-    "key": "s01_037",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 200,
-    "yaw": 0,
-    "shooter": "rzt_s01_037_s",
-    "targets": [
-     "rzt_s01_037_t1",
-     "rzt_s01_037_t2",
-     "rzt_s01_037_t3"
-    ],
-    "N": 3,
-    "vol": "turret1",
-    "side": 16,
-    "wait": 15,
-    "item": "ammo bullet75 gerp apcbc",
-    "inf": false,
-    "breed": "mp/rus/rifle"
-   }
-  ]
+  "drive": []
  },
  {
   "name": "b2_07",
   "batch": 2,
-  "kind": "lane",
-  "secs": 3602,
-  "entities": 162,
+  "kind": "blast",
+  "secs": 50,
+  "entities": 240,
   "cases": [
-   "S01-038",
-   "S01-039",
-   "S01-040",
-   "S01-041",
-   "S01-042",
-   "S01-043",
-   "S01-044",
-   "S01-045"
+   "S17-008"
   ],
-  "drive": [
-   {
-    "id": "S01-038",
-    "key": "s01_038",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s01_038_s",
-    "targets": [
-     "rzt_s01_038_t1",
-     "rzt_s01_038_t2"
-    ],
-    "N": 3,
-    "vol": "body1",
-    "side": 2,
-    "wait": 15,
-    "item": "ammo bullet50 gerl apc",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S01-039",
-    "key": "s01_039",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 100,
-    "yaw": 0,
-    "shooter": "rzt_s01_039_s",
-    "targets": [
-     "rzt_s01_039_t1",
-     "rzt_s01_039_t2",
-     "rzt_s01_039_t3"
-    ],
-    "N": 3,
-    "vol": "body1",
-    "side": 4,
-    "wait": 15,
-    "item": "ammo bullet50 gerl apc",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S01-040",
-    "key": "s01_040",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 190,
-    "yaw": 0,
-    "shooter": "rzt_s01_040_s",
-    "targets": [
-     "rzt_s01_040_t1",
-     "rzt_s01_040_t2",
-     "rzt_s01_040_t3"
-    ],
-    "N": 3,
-    "vol": "body1",
-    "side": 6,
-    "wait": 15,
-    "item": "ammo bullet50 gerl apc",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S01-041",
-    "key": "s01_041",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s01_041_s",
-    "targets": [
-     "rzt_s01_041_t1",
-     "rzt_s01_041_t2",
-     "rzt_s01_041_t3"
-    ],
-    "N": 3,
-    "vol": "body1",
-    "side": 8,
-    "wait": 12,
-    "item": "ammo bullet76 rus br350b",
-    "inf": false,
-    "breed": "mp/rus/tankman"
-   },
-   {
-    "id": "S01-042",
-    "key": "s01_042",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 100,
-    "yaw": 0,
-    "shooter": "rzt_s01_042_s",
-    "targets": [
-     "rzt_s01_042_t1",
-     "rzt_s01_042_t2",
-     "rzt_s01_042_t3"
-    ],
-    "N": 3,
-    "vol": "body1",
-    "side": 10,
-    "wait": 12,
-    "item": "ammo bullet76 rus br350b",
-    "inf": false,
-    "breed": "mp/rus/tankman"
-   },
-   {
-    "id": "S01-043",
-    "key": "s01_043",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 190,
-    "yaw": 0,
-    "shooter": "rzt_s01_043_s",
-    "targets": [
-     "rzt_s01_043_t1",
-     "rzt_s01_043_t2",
-     "rzt_s01_043_t3"
-    ],
-    "N": 3,
-    "vol": "body1",
-    "side": 12,
-    "wait": 12,
-    "item": "ammo bullet76 rus br350b",
-    "inf": false,
-    "breed": "mp/rus/tankman"
-   },
-   {
-    "id": "S01-044",
-    "key": "s01_044",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s01_044_s",
-    "targets": [
-     "rzt_s01_044_t1",
-     "rzt_s01_044_t2"
-    ],
-    "N": 3,
-    "vol": "body1",
-    "side": 14,
-    "wait": 15,
-    "item": "ammo bullet57 rus aphebc",
-    "inf": false,
-    "breed": "mp/rus/vehicle_supporter_41"
-   },
-   {
-    "id": "S01-045",
-    "key": "s01_045",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 100,
-    "yaw": 0,
-    "shooter": "rzt_s01_045_s",
-    "targets": [
-     "rzt_s01_045_t1",
-     "rzt_s01_045_t2",
-     "rzt_s01_045_t3"
-    ],
-    "N": 3,
-    "vol": "body1",
-    "side": 16,
-    "wait": 15,
-    "item": "ammo bullet57 rus aphebc",
-    "inf": false,
-    "breed": "mp/rus/vehicle_supporter_41"
-   }
-  ]
+  "drive": []
  },
  {
   "name": "b2_08",
   "batch": 2,
-  "kind": "lane",
-  "secs": 3602,
-  "entities": 181,
+  "kind": "blast",
+  "secs": 50,
+  "entities": 240,
   "cases": [
-   "S01-046",
-   "S01-047",
-   "S01-048",
-   "S01-049",
-   "S02-001",
-   "S02-002",
-   "S02-003",
-   "S02-004"
+   "S17-009"
   ],
-  "drive": [
-   {
-    "id": "S01-046",
-    "key": "s01_046",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 200,
-    "yaw": 0,
-    "shooter": "rzt_s01_046_s",
-    "targets": [
-     "rzt_s01_046_t1",
-     "rzt_s01_046_t2",
-     "rzt_s01_046_t3"
-    ],
-    "N": 3,
-    "vol": "body1",
-    "side": 2,
-    "wait": 15,
-    "item": "ammo bullet57 rus aphebc",
-    "inf": false,
-    "breed": "mp/rus/vehicle_supporter_41"
-   },
-   {
-    "id": "S01-047",
-    "key": "s01_047",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s01_047_s",
-    "targets": [
-     "rzt_s01_047_t1",
-     "rzt_s01_047_t2",
-     "rzt_s01_047_t3"
-    ],
-    "N": 3,
-    "vol": "body1",
-    "side": 4,
-    "wait": 12,
-    "item": "ammo bullet90 us apcbc",
-    "inf": false,
-    "breed": "mp/usa/tankman"
-   },
-   {
-    "id": "S01-048",
-    "key": "s01_048",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 170,
-    "yaw": 0,
-    "shooter": "rzt_s01_048_s",
-    "targets": [
-     "rzt_s01_048_t1",
-     "rzt_s01_048_t2",
-     "rzt_s01_048_t3"
-    ],
-    "N": 3,
-    "vol": "body1",
-    "side": 6,
-    "wait": 12,
-    "item": "ammo bullet90 us apcbc",
-    "inf": false,
-    "breed": "mp/usa/tankman"
-   },
-   {
-    "id": "S01-049",
-    "key": "s01_049",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 230,
-    "yaw": 0,
-    "shooter": "rzt_s01_049_s",
-    "targets": [
-     "rzt_s01_049_t1",
-     "rzt_s01_049_t2",
-     "rzt_s01_049_t3"
-    ],
-    "N": 3,
-    "vol": "body1",
-    "side": 8,
-    "wait": 12,
-    "item": "ammo bullet90 us apcbc",
-    "inf": false,
-    "breed": "mp/usa/tankman"
-   },
-   {
-    "id": "S02-001",
-    "key": "s02_001",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 100,
-    "yaw": 0,
-    "shooter": "rzt_s02_001_s",
-    "targets": [
-     "rzt_s02_001_t1",
-     "rzt_s02_001_t2",
-     "rzt_s02_001_t3"
-    ],
-    "N": 3,
-    "vol": "body1",
-    "side": 10,
-    "wait": 15,
-    "item": "ammo bullet75 gerp apcbc",
-    "inf": false,
-    "breed": "mp/rus/rifle"
-   },
-   {
-    "id": "S02-002",
-    "key": "s02_002",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 100,
-    "yaw": 0,
-    "shooter": "rzt_s02_002_s",
-    "targets": [
-     "rzt_s02_002_t1",
-     "rzt_s02_002_t2",
-     "rzt_s02_002_t3"
-    ],
-    "N": 3,
-    "vol": "body1",
-    "side": 12,
-    "wait": 15,
-    "item": "ammo bullet75 gerp apcbc",
-    "inf": false,
-    "breed": "mp/rus/rifle"
-   },
-   {
-    "id": "S02-003",
-    "key": "s02_003",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 100,
-    "yaw": 0,
-    "shooter": "rzt_s02_003_s",
-    "targets": [
-     "rzt_s02_003_t1",
-     "rzt_s02_003_t2",
-     "rzt_s02_003_t3"
-    ],
-    "N": 3,
-    "vol": "body1",
-    "side": 14,
-    "wait": 15,
-    "item": "ammo bullet75 gerp apcbc",
-    "inf": false,
-    "breed": "mp/rus/rifle"
-   },
-   {
-    "id": "S02-004",
-    "key": "s02_004",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 100,
-    "yaw": 0,
-    "shooter": "rzt_s02_004_s",
-    "targets": [
-     "rzt_s02_004_t1",
-     "rzt_s02_004_t2",
-     "rzt_s02_004_t3"
-    ],
-    "N": 3,
-    "vol": "body1",
-    "side": 16,
-    "wait": 15,
-    "item": "ammo bullet75 gerp apcbc",
-    "inf": false,
-    "breed": "mp/rus/rifle"
-   }
-  ]
+  "drive": []
  },
  {
   "name": "b2_09",
   "batch": 2,
-  "kind": "lane",
-  "secs": 3548,
-  "entities": 178,
+  "kind": "blast",
+  "secs": 50,
+  "entities": 240,
   "cases": [
-   "S02-005",
-   "S02-006",
-   "S06-001",
-   "S06-002",
-   "S08-001",
-   "S08-002",
-   "S21-001",
-   "S21-002"
+   "S17-010"
   ],
-  "drive": [
-   {
-    "id": "S02-005",
-    "key": "s02_005",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 100,
-    "yaw": 0,
-    "shooter": "rzt_s02_005_s",
-    "targets": [
-     "rzt_s02_005_t1",
-     "rzt_s02_005_t2",
-     "rzt_s02_005_t3"
-    ],
-    "N": 3,
-    "vol": "body1",
-    "side": 2,
-    "wait": 15,
-    "item": "ammo bullet75 gerp apcbc",
-    "inf": false,
-    "breed": "mp/rus/rifle"
-   },
-   {
-    "id": "S02-006",
-    "key": "s02_006",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 100,
-    "yaw": 0,
-    "shooter": "rzt_s02_006_s",
-    "targets": [
-     "rzt_s02_006_t1",
-     "rzt_s02_006_t2",
-     "rzt_s02_006_t3"
-    ],
-    "N": 3,
-    "vol": "body1",
-    "side": 4,
-    "wait": 12,
-    "item": "ammo bullet122 rusl aphe",
-    "inf": false,
-    "breed": "mp/rus/tankman"
-   },
-   {
-    "id": "S06-001",
-    "key": "s06_001",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 100,
-    "yaw": 0,
-    "shooter": "rzt_s06_001_s",
-    "targets": [
-     "rzt_s06_001_t1",
-     "rzt_s06_001_t2",
-     "rzt_s06_001_t3"
-    ],
-    "N": 3,
-    "vol": "body1",
-    "side": 6,
-    "wait": 12,
-    "item": "ammo bullet75 ger heatc",
-    "inf": false,
-    "breed": "mp/ger/tankman"
-   },
-   {
-    "id": "S06-002",
-    "key": "s06_002",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 100,
-    "yaw": 0,
-    "shooter": "rzt_s06_002_s",
-    "targets": [
-     "rzt_s06_002_t1",
-     "rzt_s06_002_t2",
-     "rzt_s06_002_t3"
-    ],
-    "N": 3,
-    "vol": "body1",
-    "side": 8,
-    "wait": 12,
-    "item": "ammo bullet75 ger heatc",
-    "inf": false,
-    "breed": "mp/ger/tankman"
-   },
-   {
-    "id": "S08-001",
-    "key": "s08_001",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 100,
-    "yaw": 0,
-    "shooter": "rzt_s08_001_s",
-    "targets": [
-     "rzt_s08_001_t1",
-     "rzt_s08_001_t2",
-     "rzt_s08_001_t3"
-    ],
-    "N": 3,
-    "vol": "body1",
-    "side": 10,
-    "wait": 15,
-    "item": "ammo bullet75 gerp apcbc",
-    "inf": false,
-    "breed": "mp/rus/rifle"
-   },
-   {
-    "id": "S08-002",
-    "key": "s08_002",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 100,
-    "yaw": 0,
-    "shooter": "rzt_s08_002_s",
-    "targets": [
-     "rzt_s08_002_t1",
-     "rzt_s08_002_t2",
-     "rzt_s08_002_t3"
-    ],
-    "N": 3,
-    "vol": "mantlet",
-    "side": 12,
-    "wait": 12,
-    "item": "ammo bullet85 rus aphebc",
-    "inf": false,
-    "breed": "mp/rus/tankman"
-   },
-   {
-    "id": "S21-001",
-    "key": "s21_001",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 100,
-    "yaw": 0,
-    "shooter": "rzt_s21_001_s",
-    "targets": [
-     "rzt_s21_001_t1",
-     "rzt_s21_001_t2",
-     "rzt_s21_001_t3"
-    ],
-    "N": 3,
-    "vol": "body1",
-    "side": 14,
-    "wait": 12,
-    "item": "ammo bullet75 ger apcbc",
-    "inf": false,
-    "breed": "mp/ger/tankman"
-   },
-   {
-    "id": "S21-002",
-    "key": "s21_002",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 100,
-    "yaw": 0,
-    "shooter": "rzt_s21_002_s",
-    "targets": [
-     "rzt_s21_002_t1",
-     "rzt_s21_002_t2",
-     "rzt_s21_002_t3"
-    ],
-    "N": 3,
-    "vol": "body1",
-    "side": 16,
-    "wait": 12,
-    "item": "ammo bullet75 ger apcbc",
-    "inf": false,
-    "breed": "mp/ger/tankman"
-   }
-  ]
+  "drive": []
  },
  {
   "name": "b2_10",
   "batch": 2,
   "kind": "blast",
   "secs": 50,
-  "entities": 264,
+  "entities": 240,
   "cases": [
-   "S17-002",
-   "S18-001"
+   "S17-011"
   ],
   "drive": []
  },
@@ -2781,10 +1132,9 @@
   "batch": 2,
   "kind": "blast",
   "secs": 50,
-  "entities": 264,
+  "entities": 240,
   "cases": [
-   "S17-003",
-   "S18-002"
+   "S17-012"
   ],
   "drive": []
  },
@@ -2793,3305 +1143,9 @@
   "batch": 2,
   "kind": "blast",
   "secs": 50,
-  "entities": 264,
-  "cases": [
-   "S17-004",
-   "S18-003"
-  ],
-  "drive": []
- },
- {
-  "name": "b2_13",
-  "batch": 2,
-  "kind": "blast",
-  "secs": 50,
-  "entities": 264,
-  "cases": [
-   "S17-005",
-   "S18-004"
-  ],
-  "drive": []
- },
- {
-  "name": "b2_14",
-  "batch": 2,
-  "kind": "blast",
-  "secs": 50,
-  "entities": 264,
-  "cases": [
-   "S17-006",
-   "S18-005"
-  ],
-  "drive": []
- },
- {
-  "name": "b2_15",
-  "batch": 2,
-  "kind": "blast",
-  "secs": 50,
-  "entities": 264,
-  "cases": [
-   "S17-007",
-   "S18-006"
-  ],
-  "drive": []
- },
- {
-  "name": "b2_16",
-  "batch": 2,
-  "kind": "blast",
-  "secs": 50,
-  "entities": 264,
-  "cases": [
-   "S17-008",
-   "S18-007"
-  ],
-  "drive": []
- },
- {
-  "name": "b2_17",
-  "batch": 2,
-  "kind": "blast",
-  "secs": 50,
-  "entities": 264,
-  "cases": [
-   "S17-009",
-   "S18-008"
-  ],
-  "drive": []
- },
- {
-  "name": "b2_18",
-  "batch": 2,
-  "kind": "blast",
-  "secs": 50,
-  "entities": 264,
-  "cases": [
-   "S17-010",
-   "S18-009"
-  ],
-  "drive": []
- },
- {
-  "name": "b2_19",
-  "batch": 2,
-  "kind": "blast",
-  "secs": 50,
-  "entities": 264,
-  "cases": [
-   "S17-011",
-   "S18-010"
-  ],
-  "drive": []
- },
- {
-  "name": "b2_20",
-  "batch": 2,
-  "kind": "blast",
-  "secs": 50,
-  "entities": 264,
-  "cases": [
-   "S17-012",
-   "S18-011"
-  ],
-  "drive": []
- },
- {
-  "name": "b2_21",
-  "batch": 2,
-  "kind": "blast",
-  "secs": 50,
-  "entities": 264,
-  "cases": [
-   "S17-013",
-   "S18-012"
-  ],
-  "drive": []
- },
- {
-  "name": "b3_01",
-  "batch": 3,
-  "kind": "lane",
-  "secs": 29936,
-  "entities": 51,
-  "cases": [
-   "S03-001",
-   "S03-002",
-   "S03-003",
-   "S03-004",
-   "S03-005",
-   "S03-006",
-   "S03-007"
-  ],
-  "drive": [
-   {
-    "id": "S03-001",
-    "key": "s03_001",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 190,
-    "yaw": 0,
-    "shooter": "rzt_s03_001_s",
-    "targets": [
-     "rzt_s03_001_t1"
-    ],
-    "N": 30,
-    "vol": "body1",
-    "side": 2,
-    "wait": 15,
-    "item": "ammo bullet50 gerl apc",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S03-002",
-    "key": "s03_002",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 200,
-    "yaw": 0,
-    "shooter": "rzt_s03_002_s",
-    "targets": [
-     "rzt_s03_002_t1"
-    ],
-    "N": 30,
-    "vol": "body1",
-    "side": 4,
-    "wait": 12,
-    "item": "ammo bullet76 us apcbc",
-    "inf": false,
-    "breed": "mp/rus/tankman"
-   },
-   {
-    "id": "S03-003",
-    "key": "s03_003",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 220,
-    "yaw": 0,
-    "shooter": "rzt_s03_003_s",
-    "targets": [
-     "rzt_s03_003_t1"
-    ],
-    "N": 30,
-    "vol": "body1",
-    "side": 6,
-    "wait": 12,
-    "item": "ammo bullet85 rus apcr",
-    "inf": false,
-    "breed": "mp/rus_guard/tankman"
-   },
-   {
-    "id": "S03-004",
-    "key": "s03_004",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 190,
-    "yaw": 0,
-    "shooter": "rzt_s03_004_s",
-    "targets": [
-     "rzt_s03_004_t1"
-    ],
-    "N": 30,
-    "vol": "body1",
-    "side": 8,
-    "wait": 15,
-    "item": "ammo bullet50 gerl apc",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S03-005",
-    "mode": "mission"
-   },
-   {
-    "id": "S03-006",
-    "mode": "mission"
-   },
-   {
-    "id": "S03-007",
-    "mode": "mission"
-   }
-  ]
- },
- {
-  "name": "b3_02",
-  "batch": 3,
-  "kind": "lane",
-  "secs": 5816,
-  "entities": 244,
-  "cases": [
-   "S05-001",
-   "S05-002",
-   "S05-003",
-   "S05-004"
-  ],
-  "drive": [
-   {
-    "id": "S05-001",
-    "key": "s05_001",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 100,
-    "yaw": 0,
-    "shooter": "rzt_s05_001_s",
-    "targets": [
-     "rzt_s05_001_t1",
-     "rzt_s05_001_t2",
-     "rzt_s05_001_t3",
-     "rzt_s05_001_t4",
-     "rzt_s05_001_t5",
-     "rzt_s05_001_t6",
-     "rzt_s05_001_t7",
-     "rzt_s05_001_t8",
-     "rzt_s05_001_t9",
-     "rzt_s05_001_t10"
-    ],
-    "N": 10,
-    "vol": "body1",
-    "side": 2,
-    "wait": 12,
-    "item": "ammo bullet75 us ap",
-    "inf": false,
-    "breed": "mp/usa/tankman"
-   },
-   {
-    "id": "S05-002",
-    "key": "s05_002",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 100,
-    "yaw": 0,
-    "shooter": "rzt_s05_002_s",
-    "targets": [
-     "rzt_s05_002_t1",
-     "rzt_s05_002_t2",
-     "rzt_s05_002_t3",
-     "rzt_s05_002_t4",
-     "rzt_s05_002_t5",
-     "rzt_s05_002_t6",
-     "rzt_s05_002_t7",
-     "rzt_s05_002_t8",
-     "rzt_s05_002_t9",
-     "rzt_s05_002_t10"
-    ],
-    "N": 10,
-    "vol": "trackleft",
-    "side": 4,
-    "wait": 12,
-    "item": "ammo bullet75 us ap",
-    "inf": false,
-    "breed": "mp/usa/tankman"
-   },
-   {
-    "id": "S05-003",
-    "key": "s05_003",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 100,
-    "yaw": 0,
-    "shooter": "rzt_s05_003_s",
-    "targets": [
-     "rzt_s05_003_t1",
-     "rzt_s05_003_t2",
-     "rzt_s05_003_t3",
-     "rzt_s05_003_t4",
-     "rzt_s05_003_t5",
-     "rzt_s05_003_t6",
-     "rzt_s05_003_t7",
-     "rzt_s05_003_t8",
-     "rzt_s05_003_t9",
-     "rzt_s05_003_t10"
-    ],
-    "N": 10,
-    "vol": "body1",
-    "side": 6,
-    "wait": 12,
-    "item": "ammo bullet75 us ap",
-    "inf": false,
-    "breed": "mp/usa/tankman"
-   },
-   {
-    "id": "S05-004",
-    "key": "s05_004",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 100,
-    "yaw": 0,
-    "shooter": "rzt_s05_004_s",
-    "targets": [
-     "rzt_s05_004_t1",
-     "rzt_s05_004_t2",
-     "rzt_s05_004_t3",
-     "rzt_s05_004_t4",
-     "rzt_s05_004_t5",
-     "rzt_s05_004_t6",
-     "rzt_s05_004_t7",
-     "rzt_s05_004_t8",
-     "rzt_s05_004_t9",
-     "rzt_s05_004_t10"
-    ],
-    "N": 10,
-    "vol": "trackleft",
-    "side": 8,
-    "wait": 12,
-    "item": "ammo bullet75 us ap",
-    "inf": false,
-    "breed": "mp/usa/tankman"
-   }
-  ]
- },
- {
-  "name": "b3_03",
-  "batch": 3,
-  "kind": "lane",
-  "secs": 1250,
-  "entities": 74,
-  "cases": [
-   "S09-001",
-   "S09-002",
-   "S09-003",
-   "S09-004",
-   "S09-005",
-   "S09-006",
-   "S09-007",
-   "S09-008"
-  ],
-  "drive": [
-   {
-    "id": "S09-001",
-    "key": "s09_001",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_001_s",
-    "targets": [
-     "rzt_s09_001_t1"
-    ],
-    "N": 1,
-    "vol": "body1",
-    "side": 2,
-    "wait": 12,
-    "item": "ammo bullet76 rus br350b",
-    "inf": false,
-    "breed": "mp/rus/tankman"
-   },
-   {
-    "id": "S09-002",
-    "key": "s09_002",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_002_s",
-    "targets": [
-     "rzt_s09_002_t1"
-    ],
-    "N": 1,
-    "vol": "body1",
-    "side": 4,
-    "wait": 15,
-    "item": "ammo bullet37 ger ap",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S09-003",
-    "key": "s09_003",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_003_s",
-    "targets": [
-     "rzt_s09_003_t1"
-    ],
-    "N": 1,
-    "vol": "body1",
-    "side": 6,
-    "wait": 15,
-    "item": "ammo bullet37 ger ap",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S09-004",
-    "key": "s09_004",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_004_s",
-    "targets": [
-     "rzt_s09_004_t1"
-    ],
-    "N": 1,
-    "vol": "body1",
-    "side": 8,
-    "wait": 15,
-    "item": "ammo bullet37 ger ap",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S09-005",
-    "key": "s09_005",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_005_s",
-    "targets": [
-     "rzt_s09_005_t1"
-    ],
-    "N": 1,
-    "vol": "turret1",
-    "side": 10,
-    "wait": 15,
-    "item": "ammo bullet57 rus aphebc",
-    "inf": false,
-    "breed": "mp/rus/vehicle_supporter_41"
-   },
-   {
-    "id": "S09-006",
-    "key": "s09_006",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_006_s",
-    "targets": [
-     "rzt_s09_006_t1"
-    ],
-    "N": 1,
-    "vol": "turret1",
-    "side": 12,
-    "wait": 15,
-    "item": "ammo bullet50 gerl apc",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S09-007",
-    "key": "s09_007",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_007_s",
-    "targets": [
-     "rzt_s09_007_t1"
-    ],
-    "N": 1,
-    "vol": "body1",
-    "side": 14,
-    "wait": 15,
-    "item": "ammo bullet57 rus aphebc",
-    "inf": false,
-    "breed": "mp/rus/vehicle_supporter_41"
-   },
-   {
-    "id": "S09-008",
-    "key": "s09_008",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_008_s",
-    "targets": [
-     "rzt_s09_008_t1"
-    ],
-    "N": 1,
-    "vol": "body1",
-    "side": 16,
-    "wait": 15,
-    "item": "ammo bullet50 gerl apc",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   }
-  ]
- },
- {
-  "name": "b3_04",
-  "batch": 3,
-  "kind": "lane",
-  "secs": 1250,
-  "entities": 70,
-  "cases": [
-   "S09-009",
-   "S09-010",
-   "S09-011",
-   "S09-012",
-   "S09-013",
-   "S09-014",
-   "S09-015",
-   "S09-016"
-  ],
-  "drive": [
-   {
-    "id": "S09-009",
-    "key": "s09_009",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_009_s",
-    "targets": [
-     "rzt_s09_009_t1"
-    ],
-    "N": 1,
-    "vol": "body1",
-    "side": 2,
-    "wait": 15,
-    "item": "ammo bullet37 ger ap",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S09-010",
-    "key": "s09_010",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_010_s",
-    "targets": [
-     "rzt_s09_010_t1"
-    ],
-    "N": 1,
-    "vol": "body1",
-    "side": 4,
-    "wait": 12,
-    "item": "ammo bullet76 rus br350b",
-    "inf": false,
-    "breed": "mp/rus/tankman"
-   },
-   {
-    "id": "S09-011",
-    "key": "s09_011",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_011_s",
-    "targets": [
-     "rzt_s09_011_t1"
-    ],
-    "N": 1,
-    "vol": "body1",
-    "side": 6,
-    "wait": 15,
-    "item": "ammo bullet37 ger ap",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S09-012",
-    "key": "s09_012",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_012_s",
-    "targets": [
-     "rzt_s09_012_t1"
-    ],
-    "N": 1,
-    "vol": "turret",
-    "side": 8,
-    "wait": 15,
-    "item": "ammo bullet37 ger ap",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S09-013",
-    "key": "s09_013",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_013_s",
-    "targets": [
-     "rzt_s09_013_t1"
-    ],
-    "N": 1,
-    "vol": "body1",
-    "side": 10,
-    "wait": 15,
-    "item": "ammo bullet57 rus aphebc",
-    "inf": false,
-    "breed": "mp/rus/vehicle_supporter_41"
-   },
-   {
-    "id": "S09-014",
-    "key": "s09_014",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_014_s",
-    "targets": [
-     "rzt_s09_014_t1"
-    ],
-    "N": 1,
-    "vol": "body1",
-    "side": 12,
-    "wait": 15,
-    "item": "ammo bullet50 gerl apc",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S09-015",
-    "key": "s09_015",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_015_s",
-    "targets": [
-     "rzt_s09_015_t1"
-    ],
-    "N": 1,
-    "vol": "body1",
-    "side": 14,
-    "wait": 15,
-    "item": "ammo bullet37 ger ap",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S09-016",
-    "key": "s09_016",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_016_s",
-    "targets": [
-     "rzt_s09_016_t1"
-    ],
-    "N": 1,
-    "vol": "body1",
-    "side": 16,
-    "wait": 15,
-    "item": "ammo bullet37 ger ap",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   }
-  ]
- },
- {
-  "name": "b3_05",
-  "batch": 3,
-  "kind": "lane",
-  "secs": 1250,
-  "entities": 72,
-  "cases": [
-   "S09-017",
-   "S09-018",
-   "S09-019",
-   "S09-020",
-   "S09-021",
-   "S09-022",
-   "S09-023",
-   "S09-024"
-  ],
-  "drive": [
-   {
-    "id": "S09-017",
-    "key": "s09_017",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_017_s",
-    "targets": [
-     "rzt_s09_017_t1"
-    ],
-    "N": 1,
-    "vol": "turret",
-    "side": 2,
-    "wait": 15,
-    "item": "ammo bullet37 ger ap",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S09-018",
-    "key": "s09_018",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_018_s",
-    "targets": [
-     "rzt_s09_018_t1"
-    ],
-    "N": 1,
-    "vol": "body1",
-    "side": 4,
-    "wait": 15,
-    "item": "ammo bullet37 ger ap",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S09-019",
-    "key": "s09_019",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_019_s",
-    "targets": [
-     "rzt_s09_019_t1"
-    ],
-    "N": 1,
-    "vol": "body1",
-    "side": 6,
-    "wait": 15,
-    "item": "ammo bullet37 ger ap",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S09-020",
-    "key": "s09_020",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_020_s",
-    "targets": [
-     "rzt_s09_020_t1"
-    ],
-    "N": 1,
-    "vol": "body1",
-    "side": 8,
-    "wait": 15,
-    "item": "ammo bullet37 ger ap",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S09-021",
-    "key": "s09_021",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_021_s",
-    "targets": [
-     "rzt_s09_021_t1"
-    ],
-    "N": 1,
-    "vol": "turret",
-    "side": 10,
-    "wait": 15,
-    "item": "ammo bullet37 ger ap",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S09-022",
-    "key": "s09_022",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_022_s",
-    "targets": [
-     "rzt_s09_022_t1"
-    ],
-    "N": 1,
-    "vol": "body1",
-    "side": 12,
-    "wait": 12,
-    "item": "ammo bullet90 us apcbc",
-    "inf": false,
-    "breed": "mp/usa/tankman"
-   },
-   {
-    "id": "S09-023",
-    "key": "s09_023",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_023_s",
-    "targets": [
-     "rzt_s09_023_t1"
-    ],
-    "N": 1,
-    "vol": "body1",
-    "side": 14,
-    "wait": 15,
-    "item": "ammo bullet75 gerp apcbc",
-    "inf": false,
-    "breed": "mp/rus/rifle"
-   },
-   {
-    "id": "S09-024",
-    "key": "s09_024",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_024_s",
-    "targets": [
-     "rzt_s09_024_t1"
-    ],
-    "N": 1,
-    "vol": "body1",
-    "side": 16,
-    "wait": 15,
-    "item": "ammo bullet37 ger ap",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   }
-  ]
- },
- {
-  "name": "b3_06",
-  "batch": 3,
-  "kind": "lane",
-  "secs": 1244,
-  "entities": 64,
-  "cases": [
-   "S09-025",
-   "S09-026",
-   "S09-027",
-   "S09-028",
-   "S09-029",
-   "S09-030",
-   "S09-031",
-   "S09-032"
-  ],
-  "drive": [
-   {
-    "id": "S09-025",
-    "key": "s09_025",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_025_s",
-    "targets": [
-     "rzt_s09_025_t1"
-    ],
-    "N": 1,
-    "vol": "body1",
-    "side": 2,
-    "wait": 15,
-    "item": "ammo bullet37 ger ap",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S09-026",
-    "key": "s09_026",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_026_s",
-    "targets": [
-     "rzt_s09_026_t1"
-    ],
-    "N": 1,
-    "vol": "turret",
-    "side": 4,
-    "wait": 12,
-    "item": "ammo bullet76 rus br350b",
-    "inf": false,
-    "breed": "mp/rus/tankman"
-   },
-   {
-    "id": "S09-027",
-    "key": "s09_027",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_027_s",
-    "targets": [
-     "rzt_s09_027_t1"
-    ],
-    "N": 1,
-    "vol": "turret",
-    "side": 6,
-    "wait": 15,
-    "item": "ammo bullet37 ger ap",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S09-028",
-    "key": "s09_028",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_028_s",
-    "targets": [
-     "rzt_s09_028_t1"
-    ],
-    "N": 1,
-    "vol": "body1",
-    "side": 8,
-    "wait": 15,
-    "item": "ammo bullet37 ger ap",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S09-029",
-    "key": "s09_029",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_029_s",
-    "targets": [
-     "rzt_s09_029_t1"
-    ],
-    "N": 1,
-    "vol": "body1",
-    "side": 10,
-    "wait": 15,
-    "item": "ammo bullet37 ger ap",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S09-030",
-    "key": "s09_030",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_030_s",
-    "targets": [
-     "rzt_s09_030_t1"
-    ],
-    "N": 1,
-    "vol": "body1",
-    "side": 12,
-    "wait": 15,
-    "item": "ammo bullet37 ger ap",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S09-031",
-    "key": "s09_031",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_031_s",
-    "targets": [
-     "rzt_s09_031_t1"
-    ],
-    "N": 1,
-    "vol": "turret",
-    "side": 14,
-    "wait": 15,
-    "item": "ammo bullet37 ger ap",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S09-032",
-    "key": "s09_032",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_032_s",
-    "targets": [
-     "rzt_s09_032_t1"
-    ],
-    "N": 1,
-    "vol": "body1",
-    "side": 16,
-    "wait": 12,
-    "item": "ammo bullet76 rus br350b",
-    "inf": false,
-    "breed": "mp/rus/tankman"
-   }
-  ]
- },
- {
-  "name": "b3_07",
-  "batch": 3,
-  "kind": "lane",
-  "secs": 1250,
-  "entities": 66,
-  "cases": [
-   "S09-033",
-   "S09-034",
-   "S09-035",
-   "S09-036",
-   "S09-037",
-   "S09-038",
-   "S09-039",
-   "S09-040"
-  ],
-  "drive": [
-   {
-    "id": "S09-033",
-    "key": "s09_033",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_033_s",
-    "targets": [
-     "rzt_s09_033_t1"
-    ],
-    "N": 1,
-    "vol": "body1",
-    "side": 2,
-    "wait": 15,
-    "item": "ammo bullet37 ger ap",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S09-034",
-    "key": "s09_034",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_034_s",
-    "targets": [
-     "rzt_s09_034_t1"
-    ],
-    "N": 1,
-    "vol": "body1",
-    "side": 4,
-    "wait": 15,
-    "item": "ammo bullet37 ger ap",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S09-035",
-    "key": "s09_035",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_035_s",
-    "targets": [
-     "rzt_s09_035_t1"
-    ],
-    "N": 1,
-    "vol": "body1",
-    "side": 6,
-    "wait": 15,
-    "item": "ammo bullet37 ger ap",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S09-036",
-    "key": "s09_036",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_036_s",
-    "targets": [
-     "rzt_s09_036_t1"
-    ],
-    "N": 1,
-    "vol": "turret",
-    "side": 8,
-    "wait": 15,
-    "item": "ammo bullet37 ger ap",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S09-037",
-    "key": "s09_037",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_037_s",
-    "targets": [
-     "rzt_s09_037_t1"
-    ],
-    "N": 1,
-    "vol": "body1",
-    "side": 10,
-    "wait": 15,
-    "item": "ammo bullet37 ger ap",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S09-038",
-    "key": "s09_038",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_038_s",
-    "targets": [
-     "rzt_s09_038_t1"
-    ],
-    "N": 1,
-    "vol": "body1",
-    "side": 12,
-    "wait": 15,
-    "item": "ammo bullet37 ger ap",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S09-039",
-    "key": "s09_039",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_039_s",
-    "targets": [
-     "rzt_s09_039_t1"
-    ],
-    "N": 1,
-    "vol": "body1",
-    "side": 14,
-    "wait": 15,
-    "item": "ammo bullet37 ger ap",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S09-040",
-    "key": "s09_040",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_040_s",
-    "targets": [
-     "rzt_s09_040_t1"
-    ],
-    "N": 1,
-    "vol": "turret",
-    "side": 16,
-    "wait": 12,
-    "item": "ammo bullet85 rus aphebc",
-    "inf": false,
-    "breed": "mp/rus/tankman"
-   }
-  ]
- },
- {
-  "name": "b3_08",
-  "batch": 3,
-  "kind": "lane",
-  "secs": 1250,
-  "entities": 62,
-  "cases": [
-   "S09-041",
-   "S09-042",
-   "S09-043",
-   "S09-044",
-   "S09-045",
-   "S09-046",
-   "S09-047",
-   "S09-048"
-  ],
-  "drive": [
-   {
-    "id": "S09-041",
-    "key": "s09_041",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_041_s",
-    "targets": [
-     "rzt_s09_041_t1"
-    ],
-    "N": 1,
-    "vol": "turret",
-    "side": 2,
-    "wait": 15,
-    "item": "ammo bullet57 rus aphebc",
-    "inf": false,
-    "breed": "mp/rus/vehicle_supporter_41"
-   },
-   {
-    "id": "S09-042",
-    "key": "s09_042",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_042_s",
-    "targets": [
-     "rzt_s09_042_t1"
-    ],
-    "N": 1,
-    "vol": "body1",
-    "side": 4,
-    "wait": 12,
-    "item": "ammo bullet76 rus br350b",
-    "inf": false,
-    "breed": "mp/rus/tankman"
-   },
-   {
-    "id": "S09-043",
-    "key": "s09_043",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_043_s",
-    "targets": [
-     "rzt_s09_043_t1"
-    ],
-    "N": 1,
-    "vol": "body1",
-    "side": 6,
-    "wait": 15,
-    "item": "ammo bullet37 ger ap",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S09-044",
-    "key": "s09_044",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_044_s",
-    "targets": [
-     "rzt_s09_044_t1"
-    ],
-    "N": 1,
-    "vol": "body1",
-    "side": 8,
-    "wait": 15,
-    "item": "ammo bullet37 ger ap",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S09-045",
-    "key": "s09_045",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_045_s",
-    "targets": [
-     "rzt_s09_045_t1"
-    ],
-    "N": 1,
-    "vol": "body1",
-    "side": 10,
-    "wait": 15,
-    "item": "ammo bullet37 ger ap",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S09-046",
-    "key": "s09_046",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_046_s",
-    "targets": [
-     "rzt_s09_046_t1"
-    ],
-    "N": 1,
-    "vol": "turret",
-    "side": 12,
-    "wait": 15,
-    "item": "ammo bullet37 ger ap",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S09-047",
-    "key": "s09_047",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_047_s",
-    "targets": [
-     "rzt_s09_047_t1"
-    ],
-    "N": 1,
-    "vol": "body1",
-    "side": 14,
-    "wait": 15,
-    "item": "ammo bullet37 ger ap",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S09-048",
-    "key": "s09_048",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_048_s",
-    "targets": [
-     "rzt_s09_048_t1"
-    ],
-    "N": 1,
-    "vol": "body1",
-    "side": 16,
-    "wait": 15,
-    "item": "ammo bullet37 ger ap",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   }
-  ]
- },
- {
-  "name": "b3_09",
-  "batch": 3,
-  "kind": "lane",
-  "secs": 1244,
-  "entities": 66,
-  "cases": [
-   "S09-049",
-   "S09-050",
-   "S09-051",
-   "S09-052",
-   "S09-053",
-   "S09-054",
-   "S09-055",
-   "S09-056"
-  ],
-  "drive": [
-   {
-    "id": "S09-049",
-    "key": "s09_049",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_049_s",
-    "targets": [
-     "rzt_s09_049_t1"
-    ],
-    "N": 1,
-    "vol": "body1",
-    "side": 2,
-    "wait": 15,
-    "item": "ammo bullet37 ger ap",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S09-050",
-    "key": "s09_050",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_050_s",
-    "targets": [
-     "rzt_s09_050_t1"
-    ],
-    "N": 1,
-    "vol": "turret",
-    "side": 4,
-    "wait": 15,
-    "item": "ammo bullet37 ger ap",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S09-051",
-    "key": "s09_051",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_051_s",
-    "targets": [
-     "rzt_s09_051_t1"
-    ],
-    "N": 1,
-    "vol": "body1",
-    "side": 6,
-    "wait": 15,
-    "item": "ammo bullet37 ger ap",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S09-052",
-    "key": "s09_052",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_052_s",
-    "targets": [
-     "rzt_s09_052_t1"
-    ],
-    "N": 1,
-    "vol": "body1",
-    "side": 8,
-    "wait": 15,
-    "item": "ammo bullet37 ger ap",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S09-053",
-    "key": "s09_053",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_053_s",
-    "targets": [
-     "rzt_s09_053_t1"
-    ],
-    "N": 1,
-    "vol": "body1",
-    "side": 10,
-    "wait": 15,
-    "item": "ammo bullet37 ger ap",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S09-054",
-    "key": "s09_054",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_054_s",
-    "targets": [
-     "rzt_s09_054_t1"
-    ],
-    "N": 1,
-    "vol": "turret",
-    "side": 12,
-    "wait": 12,
-    "item": "ammo bullet76 rus br350b",
-    "inf": false,
-    "breed": "mp/rus/tankman"
-   },
-   {
-    "id": "S09-055",
-    "key": "s09_055",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_055_s",
-    "targets": [
-     "rzt_s09_055_t1"
-    ],
-    "N": 1,
-    "vol": "turret",
-    "side": 14,
-    "wait": 15,
-    "item": "ammo bullet37 ger ap",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S09-056",
-    "key": "s09_056",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_056_s",
-    "targets": [
-     "rzt_s09_056_t1"
-    ],
-    "N": 1,
-    "vol": "body1",
-    "side": 16,
-    "wait": 12,
-    "item": "ammo bullet122 rusl aphe",
-    "inf": false,
-    "breed": "mp/rus/tankman"
-   }
-  ]
- },
- {
-  "name": "b3_10",
-  "batch": 3,
-  "kind": "lane",
-  "secs": 1244,
-  "entities": 74,
-  "cases": [
-   "S09-057",
-   "S09-058",
-   "S09-059",
-   "S09-060",
-   "S09-061",
-   "S09-062",
-   "S09-063",
-   "S09-064"
-  ],
-  "drive": [
-   {
-    "id": "S09-057",
-    "key": "s09_057",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_057_s",
-    "targets": [
-     "rzt_s09_057_t1"
-    ],
-    "N": 1,
-    "vol": "body1",
-    "side": 2,
-    "wait": 12,
-    "item": "ammo bullet90 us apcbc",
-    "inf": false,
-    "breed": "mp/usa/tankman"
-   },
-   {
-    "id": "S09-058",
-    "key": "s09_058",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_058_s",
-    "targets": [
-     "rzt_s09_058_t1"
-    ],
-    "N": 1,
-    "vol": "body1",
-    "side": 4,
-    "wait": 15,
-    "item": "ammo bullet37 ger ap",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S09-059",
-    "key": "s09_059",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_059_s",
-    "targets": [
-     "rzt_s09_059_t1"
-    ],
-    "N": 1,
-    "vol": "body1",
-    "side": 6,
-    "wait": 15,
-    "item": "ammo bullet50 gerl apc",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S09-060",
-    "key": "s09_060",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_060_s",
-    "targets": [
-     "rzt_s09_060_t1"
-    ],
-    "N": 1,
-    "vol": "body1",
-    "side": 8,
-    "wait": 12,
-    "item": "ammo bullet76 rus br350b",
-    "inf": false,
-    "breed": "mp/rus/tankman"
-   },
-   {
-    "id": "S09-061",
-    "key": "s09_061",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_061_s",
-    "targets": [
-     "rzt_s09_061_t1"
-    ],
-    "N": 1,
-    "vol": "turret",
-    "side": 10,
-    "wait": 15,
-    "item": "ammo bullet37 ger ap",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S09-062",
-    "key": "s09_062",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_062_s",
-    "targets": [
-     "rzt_s09_062_t1"
-    ],
-    "N": 1,
-    "vol": "body1",
-    "side": 12,
-    "wait": 15,
-    "item": "ammo bullet37 ger ap",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S09-063",
-    "key": "s09_063",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_063_s",
-    "targets": [
-     "rzt_s09_063_t1"
-    ],
-    "N": 1,
-    "vol": "body1",
-    "side": 14,
-    "wait": 15,
-    "item": "ammo bullet37 ger ap",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S09-064",
-    "key": "s09_064",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_064_s",
-    "targets": [
-     "rzt_s09_064_t1"
-    ],
-    "N": 1,
-    "vol": "body1",
-    "side": 16,
-    "wait": 15,
-    "item": "ammo bullet37 ger ap",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   }
-  ]
- },
- {
-  "name": "b3_11",
-  "batch": 3,
-  "kind": "lane",
-  "secs": 1256,
-  "entities": 64,
-  "cases": [
-   "S09-065",
-   "S09-066",
-   "S09-067",
-   "S09-068",
-   "S09-069",
-   "S09-070",
-   "S09-071",
-   "S09-072"
-  ],
-  "drive": [
-   {
-    "id": "S09-065",
-    "key": "s09_065",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_065_s",
-    "targets": [
-     "rzt_s09_065_t1"
-    ],
-    "N": 1,
-    "vol": "turret",
-    "side": 2,
-    "wait": 15,
-    "item": "ammo bullet37 ger ap",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S09-066",
-    "key": "s09_066",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_066_s",
-    "targets": [
-     "rzt_s09_066_t1"
-    ],
-    "N": 1,
-    "vol": "body1",
-    "side": 4,
-    "wait": 15,
-    "item": "ammo bullet37 ger ap",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S09-067",
-    "key": "s09_067",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_067_s",
-    "targets": [
-     "rzt_s09_067_t1"
-    ],
-    "N": 1,
-    "vol": "body1",
-    "side": 6,
-    "wait": 15,
-    "item": "ammo bullet37 ger ap",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S09-068",
-    "key": "s09_068",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_068_s",
-    "targets": [
-     "rzt_s09_068_t1"
-    ],
-    "N": 1,
-    "vol": "body1",
-    "side": 8,
-    "wait": 15,
-    "item": "ammo bullet37 ger ap",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S09-069",
-    "key": "s09_069",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_069_s",
-    "targets": [
-     "rzt_s09_069_t1"
-    ],
-    "N": 1,
-    "vol": "turret",
-    "side": 10,
-    "wait": 15,
-    "item": "ammo bullet37 ger ap",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S09-070",
-    "key": "s09_070",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_070_s",
-    "targets": [
-     "rzt_s09_070_t1"
-    ],
-    "N": 1,
-    "vol": "body1",
-    "side": 12,
-    "wait": 15,
-    "item": "ammo bullet37 ger ap",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S09-071",
-    "key": "s09_071",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_071_s",
-    "targets": [
-     "rzt_s09_071_t1"
-    ],
-    "N": 1,
-    "vol": "body1",
-    "side": 14,
-    "wait": 15,
-    "item": "ammo bullet37 ger ap",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S09-072",
-    "key": "s09_072",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_072_s",
-    "targets": [
-     "rzt_s09_072_t1"
-    ],
-    "N": 1,
-    "vol": "body1",
-    "side": 16,
-    "wait": 15,
-    "item": "ammo bullet37 ger ap",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   }
-  ]
- },
- {
-  "name": "b3_12",
-  "batch": 3,
-  "kind": "lane",
-  "secs": 1256,
-  "entities": 58,
-  "cases": [
-   "S09-073",
-   "S09-074",
-   "S09-075",
-   "S09-076",
-   "S09-077",
-   "S09-078",
-   "S09-079",
-   "S09-080"
-  ],
-  "drive": [
-   {
-    "id": "S09-073",
-    "key": "s09_073",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_073_s",
-    "targets": [
-     "rzt_s09_073_t1"
-    ],
-    "N": 1,
-    "vol": "turret",
-    "side": 2,
-    "wait": 15,
-    "item": "ammo bullet37 ger ap",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S09-074",
-    "key": "s09_074",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_074_s",
-    "targets": [
-     "rzt_s09_074_t1"
-    ],
-    "N": 1,
-    "vol": "body1",
-    "side": 4,
-    "wait": 15,
-    "item": "ammo bullet37 ger ap",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S09-075",
-    "key": "s09_075",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_075_s",
-    "targets": [
-     "rzt_s09_075_t1"
-    ],
-    "N": 1,
-    "vol": "body1",
-    "side": 6,
-    "wait": 15,
-    "item": "ammo bullet37 ger ap",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S09-076",
-    "key": "s09_076",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_076_s",
-    "targets": [
-     "rzt_s09_076_t1"
-    ],
-    "N": 1,
-    "vol": "body1",
-    "side": 8,
-    "wait": 15,
-    "item": "ammo bullet37 ger ap",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S09-077",
-    "key": "s09_077",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_077_s",
-    "targets": [
-     "rzt_s09_077_t1"
-    ],
-    "N": 1,
-    "vol": "turret",
-    "side": 10,
-    "wait": 15,
-    "item": "ammo bullet37 ger ap",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S09-078",
-    "key": "s09_078",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_078_s",
-    "targets": [
-     "rzt_s09_078_t1"
-    ],
-    "N": 1,
-    "vol": "body1",
-    "side": 12,
-    "wait": 15,
-    "item": "ammo bullet37 ger ap",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S09-079",
-    "key": "s09_079",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_079_s",
-    "targets": [
-     "rzt_s09_079_t1"
-    ],
-    "N": 1,
-    "vol": "body1",
-    "side": 14,
-    "wait": 15,
-    "item": "ammo bullet37 ger ap",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S09-080",
-    "key": "s09_080",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_080_s",
-    "targets": [
-     "rzt_s09_080_t1"
-    ],
-    "N": 1,
-    "vol": "body1",
-    "side": 16,
-    "wait": 15,
-    "item": "ammo bullet37 ger ap",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   }
-  ]
- },
- {
-  "name": "b3_13",
-  "batch": 3,
-  "kind": "lane",
-  "secs": 10286,
-  "entities": 34,
-  "cases": [
-   "S09-081",
-   "S31-001",
-   "S31-002",
-   "S31-003",
-   "S31-004",
-   "S31-005",
-   "S31-006",
-   "S31-007"
-  ],
-  "drive": [
-   {
-    "id": "S09-081",
-    "key": "s09_081",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 20,
-    "yaw": 0,
-    "shooter": "rzt_s09_081_s",
-    "targets": [
-     "rzt_s09_081_t1"
-    ],
-    "N": 1,
-    "vol": "turret1",
-    "side": 2,
-    "wait": 15,
-    "item": "ammo bullet37 ger ap",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S31-001",
-    "key": "s31_001",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 46.7,
-    "yaw": 0,
-    "shooter": "rzt_s31_001_s",
-    "targets": [
-     "rzt_s31_001_t1"
-    ],
-    "N": 10,
-    "vol": "body",
-    "side": 4,
-    "wait": 12,
-    "item": "ammo mg_mauser belt ap",
-    "inf": true,
-    "breed": "mp/rus/tankman"
-   },
-   {
-    "id": "S31-002",
-    "key": "s31_002",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 95,
-    "yaw": 0,
-    "shooter": "rzt_s31_002_s",
-    "targets": [
-     "rzt_s31_002_t1"
-    ],
-    "N": 10,
-    "vol": "body",
-    "side": 6,
-    "wait": 12,
-    "item": "ammo mg_mauser belt ap",
-    "inf": true,
-    "breed": "mp/rus/tankman"
-   },
-   {
-    "id": "S31-003",
-    "key": "s31_003",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 160,
-    "yaw": 0,
-    "shooter": "rzt_s31_003_s",
-    "targets": [
-     "rzt_s31_003_t1"
-    ],
-    "N": 10,
-    "vol": "body",
-    "side": 8,
-    "wait": 12,
-    "item": "ammo mg_mauser belt ap",
-    "inf": true,
-    "breed": "mp/rus/tankman"
-   },
-   {
-    "id": "S31-004",
-    "key": "s31_004",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 46.7,
-    "yaw": 0,
-    "shooter": "rzt_s31_004_s",
-    "targets": [
-     "rzt_s31_004_t1"
-    ],
-    "N": 10,
-    "vol": "body",
-    "side": 10,
-    "wait": 12,
-    "item": "ammo mg_mauser belt ap",
-    "inf": true,
-    "breed": "mp/rus/tankman"
-   },
-   {
-    "id": "S31-005",
-    "key": "s31_005",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 95,
-    "yaw": 0,
-    "shooter": "rzt_s31_005_s",
-    "targets": [
-     "rzt_s31_005_t1"
-    ],
-    "N": 10,
-    "vol": "body",
-    "side": 12,
-    "wait": 12,
-    "item": "ammo mg_mauser belt ap",
-    "inf": true,
-    "breed": "mp/rus/tankman"
-   },
-   {
-    "id": "S31-006",
-    "key": "s31_006",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 160,
-    "yaw": 0,
-    "shooter": "rzt_s31_006_s",
-    "targets": [
-     "rzt_s31_006_t1"
-    ],
-    "N": 10,
-    "vol": "body",
-    "side": 14,
-    "wait": 12,
-    "item": "ammo mg_mauser belt ap",
-    "inf": true,
-    "breed": "mp/rus/tankman"
-   },
-   {
-    "id": "S31-007",
-    "key": "s31_007",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 46.7,
-    "yaw": 0,
-    "shooter": "rzt_s31_007_s",
-    "targets": [
-     "rzt_s31_007_t1"
-    ],
-    "N": 10,
-    "vol": "body1",
-    "side": 16,
-    "wait": 12,
-    "item": "ammo mg_mauser belt ap",
-    "inf": true,
-    "breed": "mp/rus/tankman"
-   }
-  ]
- },
- {
-  "name": "b3_14",
-  "batch": 3,
-  "kind": "lane",
-  "secs": 11576,
-  "entities": 32,
-  "cases": [
-   "S31-008",
-   "S31-009",
-   "S31-010",
-   "S31-011",
-   "S31-012",
-   "S31-013",
-   "S31-014",
-   "S31-015"
-  ],
-  "drive": [
-   {
-    "id": "S31-008",
-    "key": "s31_008",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 95,
-    "yaw": 0,
-    "shooter": "rzt_s31_008_s",
-    "targets": [
-     "rzt_s31_008_t1"
-    ],
-    "N": 10,
-    "vol": "body1",
-    "side": 2,
-    "wait": 12,
-    "item": "ammo mg_mauser belt ap",
-    "inf": true,
-    "breed": "mp/rus/tankman"
-   },
-   {
-    "id": "S31-009",
-    "key": "s31_009",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 160,
-    "yaw": 0,
-    "shooter": "rzt_s31_009_s",
-    "targets": [
-     "rzt_s31_009_t1"
-    ],
-    "N": 10,
-    "vol": "body1",
-    "side": 4,
-    "wait": 12,
-    "item": "ammo mg_mauser belt ap",
-    "inf": true,
-    "breed": "mp/rus/tankman"
-   },
-   {
-    "id": "S31-010",
-    "key": "s31_010",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 46.7,
-    "yaw": 0,
-    "shooter": "rzt_s31_010_s",
-    "targets": [
-     "rzt_s31_010_t1"
-    ],
-    "N": 10,
-    "vol": "body",
-    "side": 6,
-    "wait": 12,
-    "item": "ammo dshk_belt ap",
-    "inf": true,
-    "breed": "mp/rus/tankman"
-   },
-   {
-    "id": "S31-011",
-    "key": "s31_011",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 95,
-    "yaw": 0,
-    "shooter": "rzt_s31_011_s",
-    "targets": [
-     "rzt_s31_011_t1"
-    ],
-    "N": 10,
-    "vol": "body",
-    "side": 8,
-    "wait": 12,
-    "item": "ammo dshk_belt ap",
-    "inf": true,
-    "breed": "mp/rus/tankman"
-   },
-   {
-    "id": "S31-012",
-    "key": "s31_012",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 160,
-    "yaw": 0,
-    "shooter": "rzt_s31_012_s",
-    "targets": [
-     "rzt_s31_012_t1"
-    ],
-    "N": 10,
-    "vol": "body",
-    "side": 10,
-    "wait": 12,
-    "item": "ammo dshk_belt ap",
-    "inf": true,
-    "breed": "mp/rus/tankman"
-   },
-   {
-    "id": "S31-013",
-    "key": "s31_013",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 46.7,
-    "yaw": 0,
-    "shooter": "rzt_s31_013_s",
-    "targets": [
-     "rzt_s31_013_t1"
-    ],
-    "N": 10,
-    "vol": "body",
-    "side": 12,
-    "wait": 12,
-    "item": "ammo dshk_belt ap",
-    "inf": true,
-    "breed": "mp/rus/tankman"
-   },
-   {
-    "id": "S31-014",
-    "key": "s31_014",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 95,
-    "yaw": 0,
-    "shooter": "rzt_s31_014_s",
-    "targets": [
-     "rzt_s31_014_t1"
-    ],
-    "N": 10,
-    "vol": "body",
-    "side": 14,
-    "wait": 12,
-    "item": "ammo dshk_belt ap",
-    "inf": true,
-    "breed": "mp/rus/tankman"
-   },
-   {
-    "id": "S31-015",
-    "key": "s31_015",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 160,
-    "yaw": 0,
-    "shooter": "rzt_s31_015_s",
-    "targets": [
-     "rzt_s31_015_t1"
-    ],
-    "N": 10,
-    "vol": "body",
-    "side": 16,
-    "wait": 12,
-    "item": "ammo dshk_belt ap",
-    "inf": true,
-    "breed": "mp/rus/tankman"
-   }
-  ]
- },
- {
-  "name": "b3_15",
-  "batch": 3,
-  "kind": "lane",
-  "secs": 11576,
-  "entities": 32,
-  "cases": [
-   "S31-016",
-   "S31-017",
-   "S31-018",
-   "S31-019",
-   "S31-020",
-   "S31-021",
-   "S31-022",
-   "S31-023"
-  ],
-  "drive": [
-   {
-    "id": "S31-016",
-    "key": "s31_016",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 46.7,
-    "yaw": 0,
-    "shooter": "rzt_s31_016_s",
-    "targets": [
-     "rzt_s31_016_t1"
-    ],
-    "N": 10,
-    "vol": "body1",
-    "side": 2,
-    "wait": 12,
-    "item": "ammo dshk_belt ap",
-    "inf": true,
-    "breed": "mp/rus/tankman"
-   },
-   {
-    "id": "S31-017",
-    "key": "s31_017",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 95,
-    "yaw": 0,
-    "shooter": "rzt_s31_017_s",
-    "targets": [
-     "rzt_s31_017_t1"
-    ],
-    "N": 10,
-    "vol": "body1",
-    "side": 4,
-    "wait": 12,
-    "item": "ammo dshk_belt ap",
-    "inf": true,
-    "breed": "mp/rus/tankman"
-   },
-   {
-    "id": "S31-018",
-    "key": "s31_018",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 160,
-    "yaw": 0,
-    "shooter": "rzt_s31_018_s",
-    "targets": [
-     "rzt_s31_018_t1"
-    ],
-    "N": 10,
-    "vol": "body1",
-    "side": 6,
-    "wait": 12,
-    "item": "ammo dshk_belt ap",
-    "inf": true,
-    "breed": "mp/rus/tankman"
-   },
-   {
-    "id": "S31-019",
-    "key": "s31_019",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 46.7,
-    "yaw": 0,
-    "shooter": "rzt_s31_019_s",
-    "targets": [
-     "rzt_s31_019_t1"
-    ],
-    "N": 10,
-    "vol": "body",
-    "side": 8,
-    "wait": 12,
-    "item": "ammo ptr",
-    "inf": true,
-    "breed": "mp/rus/tankman"
-   },
-   {
-    "id": "S31-020",
-    "key": "s31_020",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 95,
-    "yaw": 0,
-    "shooter": "rzt_s31_020_s",
-    "targets": [
-     "rzt_s31_020_t1"
-    ],
-    "N": 10,
-    "vol": "body",
-    "side": 10,
-    "wait": 12,
-    "item": "ammo ptr",
-    "inf": true,
-    "breed": "mp/rus/tankman"
-   },
-   {
-    "id": "S31-021",
-    "key": "s31_021",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 160,
-    "yaw": 0,
-    "shooter": "rzt_s31_021_s",
-    "targets": [
-     "rzt_s31_021_t1"
-    ],
-    "N": 10,
-    "vol": "body",
-    "side": 12,
-    "wait": 12,
-    "item": "ammo ptr",
-    "inf": true,
-    "breed": "mp/rus/tankman"
-   },
-   {
-    "id": "S31-022",
-    "key": "s31_022",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 46.7,
-    "yaw": 0,
-    "shooter": "rzt_s31_022_s",
-    "targets": [
-     "rzt_s31_022_t1"
-    ],
-    "N": 10,
-    "vol": "body",
-    "side": 14,
-    "wait": 12,
-    "item": "ammo ptr",
-    "inf": true,
-    "breed": "mp/rus/tankman"
-   },
-   {
-    "id": "S31-023",
-    "key": "s31_023",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 95,
-    "yaw": 0,
-    "shooter": "rzt_s31_023_s",
-    "targets": [
-     "rzt_s31_023_t1"
-    ],
-    "N": 10,
-    "vol": "body",
-    "side": 16,
-    "wait": 12,
-    "item": "ammo ptr",
-    "inf": true,
-    "breed": "mp/rus/tankman"
-   }
-  ]
- },
- {
-  "name": "b3_16",
-  "batch": 3,
-  "kind": "lane",
-  "secs": 5816,
-  "entities": 16,
-  "cases": [
-   "S31-024",
-   "S31-025",
-   "S31-026",
-   "S31-027"
-  ],
-  "drive": [
-   {
-    "id": "S31-024",
-    "key": "s31_024",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 160,
-    "yaw": 0,
-    "shooter": "rzt_s31_024_s",
-    "targets": [
-     "rzt_s31_024_t1"
-    ],
-    "N": 10,
-    "vol": "body",
-    "side": 2,
-    "wait": 12,
-    "item": "ammo ptr",
-    "inf": true,
-    "breed": "mp/rus/tankman"
-   },
-   {
-    "id": "S31-025",
-    "key": "s31_025",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 46.7,
-    "yaw": 0,
-    "shooter": "rzt_s31_025_s",
-    "targets": [
-     "rzt_s31_025_t1"
-    ],
-    "N": 10,
-    "vol": "body1",
-    "side": 4,
-    "wait": 12,
-    "item": "ammo ptr",
-    "inf": true,
-    "breed": "mp/rus/tankman"
-   },
-   {
-    "id": "S31-026",
-    "key": "s31_026",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 95,
-    "yaw": 0,
-    "shooter": "rzt_s31_026_s",
-    "targets": [
-     "rzt_s31_026_t1"
-    ],
-    "N": 10,
-    "vol": "body1",
-    "side": 6,
-    "wait": 12,
-    "item": "ammo ptr",
-    "inf": true,
-    "breed": "mp/rus/tankman"
-   },
-   {
-    "id": "S31-027",
-    "key": "s31_027",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 160,
-    "yaw": 0,
-    "shooter": "rzt_s31_027_s",
-    "targets": [
-     "rzt_s31_027_t1"
-    ],
-    "N": 10,
-    "vol": "body1",
-    "side": 8,
-    "wait": 12,
-    "item": "ammo ptr",
-    "inf": true,
-    "breed": "mp/rus/tankman"
-   }
-  ]
- },
- {
-  "name": "b4_01",
-  "batch": 4,
-  "kind": "lane",
-  "secs": 9908,
-  "entities": 166,
-  "cases": [
-   "S07-001",
-   "S07-002",
-   "S07-003",
-   "S07-004",
-   "S11-001",
-   "S11-002"
-  ],
-  "drive": [
-   {
-    "id": "S07-001",
-    "key": "s07_001",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 100,
-    "yaw": 0,
-    "shooter": "rzt_s07_001_s",
-    "targets": [
-     "rzt_s07_001_t1"
-    ],
-    "N": 12,
-    "vol": "body1",
-    "side": 2,
-    "wait": 12,
-    "item": "ammo bullet75 ger fg",
-    "inf": false,
-    "breed": "mp/ger/tankman"
-   },
-   {
-    "id": "S07-002",
-    "key": "s07_002",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 100,
-    "yaw": 0,
-    "shooter": "rzt_s07_002_s",
-    "targets": [
-     "rzt_s07_002_t1"
-    ],
-    "N": 12,
-    "vol": "body1",
-    "side": 4,
-    "wait": 12,
-    "item": "ammo bullet122 rusl fg",
-    "inf": false,
-    "breed": "mp/rus/tankman"
-   },
-   {
-    "id": "S07-003",
-    "key": "s07_003",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 100,
-    "yaw": 0,
-    "shooter": "rzt_s07_003_s",
-    "targets": [
-     "rzt_s07_003_t1"
-    ],
-    "N": 12,
-    "vol": "body1",
-    "side": 6,
-    "wait": 12,
-    "item": "ammo bullet76 rus fg art",
-    "inf": false,
-    "breed": "mp/rus/tankman"
-   },
-   {
-    "id": "S07-004",
-    "key": "s07_004",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 100,
-    "yaw": 0,
-    "shooter": "rzt_s07_004_s",
-    "targets": [
-     "rzt_s07_004_t1"
-    ],
-    "N": 12,
-    "vol": "body1",
-    "side": 8,
-    "wait": 12,
-    "item": "ammo bullet122 rusl fg",
-    "inf": false,
-    "breed": "mp/rus/tankman"
-   },
-   {
-    "id": "S11-001",
-    "key": "s11_001",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 100,
-    "yaw": 0,
-    "shooter": "rzt_s11_001_s",
-    "targets": [
-     "rzt_s11_001_t1",
-     "rzt_s11_001_t2",
-     "rzt_s11_001_t3",
-     "rzt_s11_001_t4",
-     "rzt_s11_001_t5",
-     "rzt_s11_001_t6",
-     "rzt_s11_001_t7",
-     "rzt_s11_001_t8",
-     "rzt_s11_001_t9",
-     "rzt_s11_001_t10"
-    ],
-    "N": 10,
-    "vol": "gun",
-    "side": 10,
-    "wait": 12,
-    "item": "ammo bullet75 ger apcbc",
-    "inf": false,
-    "breed": "mp/ger/tankman"
-   },
-   {
-    "id": "S11-002",
-    "key": "s11_002",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 100,
-    "yaw": 0,
-    "shooter": "rzt_s11_002_s",
-    "targets": [
-     "rzt_s11_002_t1",
-     "rzt_s11_002_t2",
-     "rzt_s11_002_t3",
-     "rzt_s11_002_t4",
-     "rzt_s11_002_t5",
-     "rzt_s11_002_t6",
-     "rzt_s11_002_t7",
-     "rzt_s11_002_t8",
-     "rzt_s11_002_t9",
-     "rzt_s11_002_t10"
-    ],
-    "N": 10,
-    "vol": "mantlet",
-    "side": 12,
-    "wait": 15,
-    "item": "ammo bullet75 gerp apcbc",
-    "inf": false,
-    "breed": "mp/rus/rifle"
-   }
-  ]
- },
- {
-  "name": "b4_02",
-  "batch": 4,
-  "kind": "lane",
-  "secs": 8936,
-  "entities": 158,
-  "cases": [
-   "S11-003",
-   "S11-004",
-   "S30-001",
-   "S30-002"
-  ],
-  "drive": [
-   {
-    "id": "S11-003",
-    "key": "s11_003",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 100,
-    "yaw": 0,
-    "shooter": "rzt_s11_003_s",
-    "targets": [
-     "rzt_s11_003_t1",
-     "rzt_s11_003_t2",
-     "rzt_s11_003_t3",
-     "rzt_s11_003_t4",
-     "rzt_s11_003_t5",
-     "rzt_s11_003_t6",
-     "rzt_s11_003_t7",
-     "rzt_s11_003_t8",
-     "rzt_s11_003_t9",
-     "rzt_s11_003_t10"
-    ],
-    "N": 10,
-    "vol": "gun",
-    "side": 2,
-    "wait": 12,
-    "item": "ammo bullet122 rusl fg",
-    "inf": false,
-    "breed": "mp/rus/tankman"
-   },
-   {
-    "id": "S11-004",
-    "key": "s11_004",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 100,
-    "yaw": 0,
-    "shooter": "rzt_s11_004_s",
-    "targets": [
-     "rzt_s11_004_t1",
-     "rzt_s11_004_t2",
-     "rzt_s11_004_t3",
-     "rzt_s11_004_t4",
-     "rzt_s11_004_t5",
-     "rzt_s11_004_t6",
-     "rzt_s11_004_t7",
-     "rzt_s11_004_t8",
-     "rzt_s11_004_t9",
-     "rzt_s11_004_t10"
-    ],
-    "N": 10,
-    "vol": "mantlet",
-    "side": 4,
-    "wait": 12,
-    "item": "ammo bullet122 rusl fg",
-    "inf": false,
-    "breed": "mp/rus/tankman"
-   },
-   {
-    "id": "S30-001",
-    "key": "s30_001",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 50,
-    "yaw": 0,
-    "shooter": "rzt_s30_001_s",
-    "targets": [
-     "rzt_s30_001_t1",
-     "rzt_s30_001_t2",
-     "rzt_s30_001_t3",
-     "rzt_s30_001_t4",
-     "rzt_s30_001_t5"
-    ],
-    "N": 20,
-    "vol": "fuel",
-    "side": 6,
-    "wait": 15,
-    "item": "ammo bullet37 ger ap",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   },
-   {
-    "id": "S30-002",
-    "key": "s30_002",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 50,
-    "yaw": 0,
-    "shooter": "rzt_s30_002_s",
-    "targets": [
-     "rzt_s30_002_t1",
-     "rzt_s30_002_t2",
-     "rzt_s30_002_t3",
-     "rzt_s30_002_t4",
-     "rzt_s30_002_t5"
-    ],
-    "N": 20,
-    "vol": "fuel",
-    "side": 8,
-    "wait": 15,
-    "item": null,
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   }
-  ]
- },
- {
-  "name": "b4_03",
-  "batch": 4,
-  "kind": "lane",
-  "secs": 3056,
-  "entities": 28,
-  "cases": [
-   "S30-003"
-  ],
-  "drive": [
-   {
-    "id": "S30-003",
-    "key": "s30_003",
-    "mode": "pipe",
-    "cmd": "rzt_fire",
-    "dist": 50,
-    "yaw": 0,
-    "shooter": "rzt_s30_003_s",
-    "targets": [
-     "rzt_s30_003_t1",
-     "rzt_s30_003_t2",
-     "rzt_s30_003_t3",
-     "rzt_s30_003_t4",
-     "rzt_s30_003_t5"
-    ],
-    "N": 20,
-    "vol": "fuel",
-    "side": 2,
-    "wait": 15,
-    "item": "ammo bullet37 ger ap",
-    "inf": false,
-    "breed": "mp/ger/vehicle_supporter"
-   }
-  ]
- },
- {
-  "name": "b4_04",
-  "batch": 4,
-  "kind": "blast",
-  "secs": 50,
   "entities": 240,
   "cases": [
-   "S19-001"
-  ],
-  "drive": []
- },
- {
-  "name": "b4_05",
-  "batch": 4,
-  "kind": "blast",
-  "secs": 50,
-  "entities": 241,
-  "cases": [
-   "S19-002",
-   "S12-001"
-  ],
-  "drive": []
- },
- {
-  "name": "b4_06",
-  "batch": 4,
-  "kind": "blast",
-  "secs": 50,
-  "entities": 4,
-  "cases": [
-   "S12-002",
-   "S12-003",
-   "S12-004",
-   "S12-005"
-  ],
-  "drive": []
- },
- {
-  "name": "b4_07",
-  "batch": 4,
-  "kind": "blast",
-  "secs": 50,
-  "entities": 100,
-  "cases": [
-   "S20-001"
-  ],
-  "drive": []
- },
- {
-  "name": "b4_08",
-  "batch": 4,
-  "kind": "blast",
-  "secs": 50,
-  "entities": 100,
-  "cases": [
-   "S20-002"
-  ],
-  "drive": []
- },
- {
-  "name": "b4_09",
-  "batch": 4,
-  "kind": "blast",
-  "secs": 50,
-  "entities": 100,
-  "cases": [
-   "S20-003"
-  ],
-  "drive": []
- },
- {
-  "name": "b4_10",
-  "batch": 4,
-  "kind": "blast",
-  "secs": 50,
-  "entities": 100,
-  "cases": [
-   "S20-004"
-  ],
-  "drive": []
- },
- {
-  "name": "b4_11",
-  "batch": 4,
-  "kind": "blast",
-  "secs": 50,
-  "entities": 100,
-  "cases": [
-   "S20-005"
-  ],
-  "drive": []
- },
- {
-  "name": "b4_12",
-  "batch": 4,
-  "kind": "blast",
-  "secs": 50,
-  "entities": 54,
-  "cases": [
-   "S22-001",
-   "S22-002",
-   "S22-003"
-  ],
-  "drive": []
- },
- {
-  "name": "b4_13",
-  "batch": 4,
-  "kind": "blast",
-  "secs": 50,
-  "entities": 54,
-  "cases": [
-   "S22-004",
-   "S22-005",
-   "S22-006"
-  ],
-  "drive": []
- },
- {
-  "name": "b4_14",
-  "batch": 4,
-  "kind": "blast",
-  "secs": 50,
-  "entities": 54,
-  "cases": [
-   "S22-007",
-   "S22-008",
-   "S22-009"
-  ],
-  "drive": []
- },
- {
-  "name": "b4_15",
-  "batch": 4,
-  "kind": "blast",
-  "secs": 50,
-  "entities": 72,
-  "cases": [
-   "S22-010",
-   "S22-011",
-   "S22-012"
-  ],
-  "drive": []
- },
- {
-  "name": "b4_16",
-  "batch": 4,
-  "kind": "blast",
-  "secs": 50,
-  "entities": 5,
-  "cases": [
-   "S24-001"
-  ],
-  "drive": []
- },
- {
-  "name": "b4_17",
-  "batch": 4,
-  "kind": "blast",
-  "secs": 50,
-  "entities": 10,
-  "cases": [
-   "S24-002"
-  ],
-  "drive": []
- },
- {
-  "name": "b4_18",
-  "batch": 4,
-  "kind": "blast",
-  "secs": 50,
-  "entities": 144,
-  "cases": [
-   "S25-001",
-   "S25-002"
-  ],
-  "drive": []
- },
- {
-  "name": "b4_19",
-  "batch": 4,
-  "kind": "blast",
-  "secs": 50,
-  "entities": 144,
-  "cases": [
-   "S25-003",
-   "S25-004"
-  ],
-  "drive": []
- },
- {
-  "name": "b4_20",
-  "batch": 4,
-  "kind": "blast",
-  "secs": 50,
-  "entities": 144,
-  "cases": [
-   "S25-005",
-   "S25-006"
-  ],
-  "drive": []
- },
- {
-  "name": "b4_21",
-  "batch": 4,
-  "kind": "blast",
-  "secs": 50,
-  "entities": 78,
-  "cases": [
-   "S25-007",
-   "S25-008"
-  ],
-  "drive": []
- },
- {
-  "name": "b4_22",
-  "batch": 4,
-  "kind": "blast",
-  "secs": 50,
-  "entities": 12,
-  "cases": [
-   "S25-009",
-   "S25-010"
-  ],
-  "drive": []
- },
- {
-  "name": "b4_23",
-  "batch": 4,
-  "kind": "blast",
-  "secs": 50,
-  "entities": 12,
-  "cases": [
-   "S25-011",
-   "S25-012"
-  ],
-  "drive": []
- },
- {
-  "name": "b4_24",
-  "batch": 4,
-  "kind": "blast",
-  "secs": 50,
-  "entities": 57,
-  "cases": [
-   "S25-013",
-   "S26-001"
-  ],
-  "drive": []
- },
- {
-  "name": "b4_25",
-  "batch": 4,
-  "kind": "blast",
-  "secs": 50,
-  "entities": 102,
-  "cases": [
-   "S26-002",
-   "S26-003"
-  ],
-  "drive": []
- },
- {
-  "name": "b4_26",
-  "batch": 4,
-  "kind": "blast",
-  "secs": 50,
-  "entities": 10,
-  "cases": [
-   "S27-001"
-  ],
-  "drive": []
- },
- {
-  "name": "b4_27",
-  "batch": 4,
-  "kind": "blast",
-  "secs": 50,
-  "entities": 10,
-  "cases": [
-   "S27-002"
-  ],
-  "drive": []
- },
- {
-  "name": "b4_28",
-  "batch": 4,
-  "kind": "blast",
-  "secs": 50,
-  "entities": 10,
-  "cases": [
-   "S27-003"
-  ],
-  "drive": []
- },
- {
-  "name": "b4_29",
-  "batch": 4,
-  "kind": "blast",
-  "secs": 50,
-  "entities": 10,
-  "cases": [
-   "S27-004"
-  ],
-  "drive": []
- },
- {
-  "name": "b4_30",
-  "batch": 4,
-  "kind": "blast",
-  "secs": 50,
-  "entities": 65,
-  "cases": [
-   "S28-001"
-  ],
-  "drive": []
- },
- {
-  "name": "b4_31",
-  "batch": 4,
-  "kind": "blast",
-  "secs": 50,
-  "entities": 65,
-  "cases": [
-   "S28-002"
-  ],
-  "drive": []
- },
- {
-  "name": "b4_32",
-  "batch": 4,
-  "kind": "blast",
-  "secs": 50,
-  "entities": 65,
-  "cases": [
-   "S28-003"
+   "S17-013"
   ],
   "drive": []
  }
