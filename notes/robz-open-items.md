@@ -9412,7 +9412,7 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   block pathing, as before 2026-12-04; the other wrecks keep their 2026-12-04 obstacle. Game check
                   [T]: run 6 loads b4_06 (S12-002..005) with no "unexpected token"; each of the 8 wrecks spawns
                   (gun killed or placed) and units path through its spot; game.log clean.
-            N-547 Q 15:50 2026-12-06 cardcrash (owner, decision pending): AS64 crash at match load, "to_lower
+            N-547 DONE [T] 15:50 2026-12-06 cardcrash (owner 2026-12-06 "Do 1"): AS64 crash at match load, "to_lower
                   returned error 15. src=543 dst=512": a card whose content is 512 bytes or more after macro
                   expansion kills the load on every exe (engine makes the content a tag, 512-byte buffer). Only
                   sturmkampfgruppe_hero(ger) is over: 543 bytes (ger/vehicles_44.set:184, macro v229) since the
@@ -9423,16 +9423,24 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   the old 509-byte text only as a stopgap if a release must go out first. After any fix: rerun
                   node E:/arsenal-tmp/wave23/cardcrash/cardlen.js, then one MP start with a German player in 1944
                   [T]. Records: E:/arsenal-tmp/wave23/cardcrash.records.md.
+                  Closed 16:02 2026-12-06 cardfix1: alias breeds mp/ger/skg_* (each includes its ger_pzgren_pio_*),
+                  card 543 -> 361 bytes, commit 40f72a602. The in-game test stays open as N-552.
             N-548 OPEN 15:50 2026-12-06 cardcrash: watch list, card content 400-511 bytes (one edit from the crash):
                   hungarian_mobile_unit_hero(axis_minor) 494 (axis_minor/vehicles.set:142),
                   bersaglieri_motorcycle(axis_minor) 487 (axis_minor/squads.set:45),
                   volksgrenadier_sturm_platoon_hero(ger) 413 (ger/vehicles_44.set:172). Vanilla: none over 400.
                   Rule: every card change reruns cardlen.js; nothing over 511.
+                  Standing rule (16:02 2026-12-06 cardfix1): every multiplayer card's content, after macro expansion,
+                  stays at 511 bytes or less (512+ crashes the match load on every exe). After every card or
+                  card-macro change run node E:/arsenal-tmp/wave23/cardcrash/cardlen.js <mod> <game>. The skg_* aliases
+                  stay in step with ger_pzgren_pio_* (name texts in localization/desc/mod/human/ger.inc, soldiers.set).
             N-549 TEST 15:50 2026-12-06 cardcrash [I]: v229 glues every ")" to the last soldier (mp/%s/%n9)), so
                   no ")" token reaches the content parser and the group is never closed; the second Nebelwerfer may
                   spawn while the first is still the open vehicle and go in as its cargo. Game check [T]: buy the
                   card, both Nebelwerfers stand on their own with 2 crew each. Fix rides on N-547 (alias breeds
                   leave room for " )" with a space).
+                  16:02 2026-12-06 cardfix1: the card now has 150 bytes of room for the fix. Pick: check in the same
+                  game run (N-552); fix with " )" only if the second Nebelwerfer comes out wrong.
             N-550 OPEN 15:50 2026-12-06 cardcrash: engine defect, described only (owner rule: no AS64 engine
                   changes for now): the multiplayer card loader turns the whole card content into a tag, which
                   has a fixed lower-case buffer, so long content kills the load (the purchase path has the same
@@ -9443,6 +9451,25 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   E:/arsenal-tmp/wave23/run5diag/rerun-ids.txt; test sub-mod rebuilt with 25 missions. The builder
                   cleared the git-tracked run 5 mission files that were not rebuilt (git still has them). Before
                   run 6 or a pack: N-537 (stale whole-file copies in the sub-mod robz shrapnel canister), N-540.
+            N-552 TEST 16:02 2026-12-06 cardfix1 (owner "Do 1", from N-547): sturmkampfgruppe_hero(ger) uses the
+                  short alias breeds mp/ger/skg_* (include files), content 543 -> 361 bytes, commit 40f72a602. Game
+                  check [T]: start an MP match with a German player in 1944 (it loads), buy the card, count per
+                  half-track nine pioneers (squad leader, three pioneers, flamer, two MG, MG assistant, Panzerschreck),
+                  names and portraits as the pzgren_pios squad, kit and rank the same; both Nebelwerfers stand with 2
+                  crew each (N-549, same run). Not packed yet: the game copy has the 543-byte card until the next pack.
+                  Records: E:/arsenal-tmp/wave23/cardfix1.records.md.
+            N-553 OPEN 16:02 2026-12-06 cardfix1: cosmetic leftovers of the skg_* alias breeds, no fix without an
+                  engine change: kill and damage statistics key on the breed name, so these soldiers count as skg_*
+                  in any per-breed tally [I]; the editor soldier library lists the 8 aliases as extra entries with the
+                  same names; the example comment at vehicles.set:1761 still names the old breeds (comment only).
+            N-554 RULE 16:02 2026-12-06 owner: "move the backups out of E:\RobZ Realism\robz realism mod 1.31.0.
+                  Make it a rule to not do this again". Done: .arsenal-undo (18131 files), .mapviz-backup (314) and
+                  nine veterancy_generic.inc.bak moved to E:\RobZ Realism\backups\from-mod-tree-20261206 (git
+                  ignored); about 18140 files left git tracking, commit 2bb6e2e00. Standing rule: no backup, undo copy
+                  or .bak inside the mod folder; tools change in progress in the tools repo. Open for the owner, left
+                  in place (look like original content): unit_icon_small/kanon_17cm_00 - copy.tga; sound
+                  hit/medium/metal_whistle "bullet hit metal d 11 - copy.wav"; texture/fx/_bmp/smoke/dirtblack.tga/NN
+                  copy.tga. Keep, rename or delete?
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

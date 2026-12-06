@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzS. No balance change: Sturmkampfgruppe hero card uses short alias breeds (crash fix) (2026-12-06)
 0zzzzzzzR. No balance change: 8 wreck models lose their obstacle; card content over 511 bytes crashes (2026-12-06)
 0zzzzzzzQ. Explosion death wheel check reads all ten wheel bones, rear wheels too (2026-12-06)
 0zzzzzzzP. Mantlet pierce = gun only; 0.1 mm turret plate behind 16 mantlets; decision 3.1 superseded (2026-12-06)
@@ -195,6 +196,15 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzS. No balance change: Sturmkampfgruppe hero card uses short alias breeds (crash fix)
+
+Owner 2026-12-06: "Do 1". Job cardfix1, commit 40f72a602. Not run in the game [T].
+- No value, chance or price changed. sturmkampfgruppe_hero(ger) keeps c 540, cost 6.0, the same vehicles and
+  soldiers.
+- Its pioneers are now the alias breeds mp/ger/skg_* (each includes its ger_pzgren_pio_* breed); their soldiers.set
+  rows use the same level_N as the originals (sl 60, p1-p3 40, flamer 4_v2, mg 192, mg asst 143, at 49).
+- Card content 543 -> 361 bytes, under the 511-byte limit that crashes the match load.
 
 ## 0zzzzzzzR. No balance change: 8 wreck models lose their obstacle; card content over 511 bytes crashes
 

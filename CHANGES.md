@@ -11,6 +11,28 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Backups moved out of the mod folder; rule: no backups inside it (2026-12-06)
+
+Owner 2026-12-06: "move the backups out of E:\RobZ Realism\robz realism mod 1.31.0. Make it a rule to not do this
+again". Commit 2bb6e2e00. No game file changed.
+- Moved to E:\RobZ Realism\backups\from-mod-tree-20261206 (git ignored): .arsenal-undo (18131 files),
+  .mapviz-backup (314 files) and nine veterancy_generic.inc.bak; about 18140 files left git tracking.
+- Rule from now on: no backup, undo copy or .bak inside the mod folder (tools change in progress in the tools repo).
+- Left in place for the owner: files named "copy" that look like original content (N-554).
+
+## Match-load crash fixed: short alias breeds for the Sturmkampfgruppe hero card (2026-12-06, not run)
+
+Owner 2026-12-06: "Do 1" (cardcrash option 1). Job cardfix1. Commit 40f72a602. BALANCE 0zzzzzzzS.
+- The German hero card sturmkampfgruppe_hero(ger) (1944) had 543 bytes of content; the game crashes at match load
+  on any card content of 512 bytes or more. Its eight pioneer soldiers now use short alias breeds
+  mp/ger/skg_sl, skg_p1, skg_p2, skg_p3, skg_fl, skg_mg, skg_ma, skg_at: content 361 bytes.
+- Each alias file only includes its original pioneer breed (ger_pzgren_pio_*), so kit, skills, looks and veterancy
+  stay one source. Name texts and soldier price rows are added under the alias names, same values.
+- The card brings the same: 2 Nebelwerfer with 2 crew each, 2 half-tracks with 9 pioneers each (AT soldier
+  included). Price, cost and everything else unchanged.
+- Rule from now on: every card's content stays at 511 bytes or less (cardlen.js after every card change).
+- Check in game [T]: N-552. Cosmetic leftovers: N-553.
+
 ## Wrecks are plain entities again: obstacle block dropped from 8 wreck models (2026-12-06, not run)
 
 Owner 2026-12-06: "wrecks should just be entities, drop the obstacles". Job wreckfix (third pass). Commit 396b9aae7.
