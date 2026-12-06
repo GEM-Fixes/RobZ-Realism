@@ -1188,3 +1188,17 @@ tag is now held through the whole wait and its 20 s run starts at the launch / t
 
 Checked and not alerted: a launch or throw dropped by a bail, a knock-out, a broken hull, death, a vehicle or a man
 down 40 s is normal play.
+
+## Hit popups once per hit, effdiag (main mod, tank.inc and tank/tank_*.inc, 2026-12-06)
+
+Owner 2026-12-06: "you are mostly looking for the new script effects added in 1.31". The shared blocks of define
+damage_process_bullet_hit (Hit: popups, hit sounds, dust) ran once per class row, 7 times per hit (pbtest run1 b1_01
+hitreport.log 26203-26929). They now run once per hit under entity tag rhl_once (BALANCE.md 0zzzzzzzI, open items
+N-500). Nothing has run in the game [T]; it should never print.
+
+| alert                 | where                                         | means                                   |
+|-----------------------|-----------------------------------------------|-----------------------------------------|
+| robz_hl_once_stale    | tank/tank_light.inc, tank_medium.inc,         | tag rhl_once was still set when a new   |
+|                       | tank_heavy.inc, tank_armoredcar.inc, {on      | hit started: the clear after the last   |
+|                       | bullet_hit} before the first class row (one   | class row did not run; cleared and the  |
+|                       | test per hit)                                 | popup shown anyway                      |

@@ -1824,6 +1824,11 @@
 	;    ;{ani_play "hit"}
 	;}
 	;///////////////////////////////////////////////////////// 150to152
+	; 2026-12-06 effdiag (owner: "you are mostly looking for the new script effects added in 1.31"): the shared hit blocks of damage_process_bullet_hit (Hit: popups, hit
+	;   sounds, dust) run once per hit under entity tag rhl_once; it is cleared here and after the last row. Was: no tag.
+	; ALERT robz_hl_once_stale (2026-12-06): rhl_once still set when a new hit starts: the clear after the last row did
+	;   not run. Costs one tag test per hit.
+	{if tagged "rhl_once" {tags remove "rhl_once"} {con "ROBZ-ALERT robz_hl_once_stale: tag rhl_once was still set at a new hit, the hit popup of this hit is shown anyway, in tank_light.inc bullet_hit"}}
 	("damage_process_bullet_hit"
 		staff(shell_maximum fg)
 
@@ -2056,6 +2061,7 @@
 		hit_tank__tank_destroy(0)
 		hit_engine__engine_brake(0)
 	)
+	{tags remove "rhl_once"}	; 2026-12-06 effdiag: clear the once-per-hit tag of the shared hit blocks (was: no tag)
 }; end of bullet_hit
 
 {on blast ;higher energy must be first

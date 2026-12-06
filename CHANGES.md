@@ -11,6 +11,16 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Hit popups once per hit; first effect test run diagnosed (2026-12-06, not run)
+
+Owner 2026-12-06: "Plan out a testing editor scenario so you can confirm all the blast and penetration systems
+are working as intended" and "you are mostly looking for the new script effects added in 1.31".
+Job effdiag. Records: E:/arsenal-tmp/wave23/effdiag.records.md. BALANCE 0zzzzzzzI.
+- tank.inc define damage_process_bullet_hit: the Hit: popups, hit sounds and dust of a shell hit ran once per class
+  row (7 times per hit); now once per hit (tag rhl_once, cleared in tank/tank_light, medium, heavy, armoredcar.inc).
+  No chance changed: only sound rolls were repeated.
+- New alert robz_hl_once_stale (notes/robz-script-alerts.md).
+
 ## Auto smoke: 5 s countdown after stun or knockdown; stopped by bail-out, hull damage, death (2026-12-06, not run)
 
 Owner 2026-12-06:

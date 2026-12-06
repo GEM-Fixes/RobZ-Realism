@@ -9168,6 +9168,33 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   weapons come back; a hit that bails the crew or breaks the hull: no smoke; armed man hit: smoke 5 s or
                   more after; killed or knocked down: none while down; game.log has no ROBZ-ALERT robz_asv_* /
                   robz_auto_smoke_* line.
+            N-500 DONE 06:35 2026-12-06 effdiag [V trace + file, T game]: owner "Plan out a testing editor
+                  scenario so you can confirm all the blast and penetration systems are working as intended"
+                  and "you are mostly looking for the new script effects added in 1.31". Diagnosis of pbtest
+                  run1 b1_01..b1_05. Fixed: the shared blocks of define
+                  damage_process_bullet_hit (tank.inc; Hit: popups, hit sounds, dust) ran once per class row, 7 times
+                  per hit; now once per hit, entity tag rhl_once set in tank.inc, cleared in tank_light / medium /
+                  heavy / armoredcar.inc before the first and after the last row, alert robz_hl_once_stale. No roll,
+                  damage or tag outside %staff was repeated (only sound rolls). BALANCE 0zzzzzzzI. Records:
+                  E:/arsenal-tmp/wave23/effdiag.records.md.
+            N-501 QUESTION 06:35 2026-12-06 effdiag [V file]: tank/tank_light.inc has two rows staff(shell_big fg)
+                  (about l.1890 and l.2040, different values), so a shell_big fg hit on a light tank rolls spall, seat
+                  kills and ammo fire twice. The same fault in tank_heavy.inc was commented out 2026-12-04. Pick:
+                  comment out the second, weaker row (keep the first), as done for heavy.
+            N-502 FOUND 06:35 2026-12-06 effdiag [V engine code]: a mission {Tags} line replaces all instance tags
+                  of the unit (eSceneSerialize.cpp ApplyTagRecords -> eGameEntity::SetTags, m_tags = tags), so the
+                  def {tag} lines (LOADGATE robz_ckv / robz_pm_* / robz_prk_* / robz_nxt_*, SAFETYGEN sgf_* / sgr_*)
+                  are gone on every tagged unit. pbtest tags every target: alerts robz_prop_tag_missing,
+                  robz_nx_base_tag_missing, robz_af_step_none, robz_ck_box_tags_missing in run1 are test faults, and
+                  every pool, module, cook-off and explosion case of batch 1 ran without its def tags (void). Also
+                  true for any mission maker who tags a RobZ vehicle. Pick: pbtest writes the def tags into its
+                  {Tags} line (tool job); a note for mission makers in the RobZ docs.
+            N-503 TEST 06:35 2026-12-06 effdiag game checks, rerun after N-502: E36 any tank hit: one "Hit: ..."
+                  popup per volume hit, no ROBZ-ALERT robz_hl_once_stale; E01 needs a classed round (37 mm Pak 36 AP
+                  has no highvel class by owner 113.2, so no spall by design): 50 mm Pak 38 or 75 mm on a front it
+                  does not pierce; E07 needs 10+ engine pierces (3 of 14 shots reached the engine, rolls 0.42 0.32
+                  0.29 vs 0.25); E20-001 must hit volume gun (shots hit shield and wheel); E01-002 aim stays on the
+                  track (4 shots went on into the hull); E13 E18 E19 S29 rerun after N-502.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

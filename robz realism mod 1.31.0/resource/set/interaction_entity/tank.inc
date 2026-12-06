@@ -1015,6 +1015,12 @@
 		;   turretarmor_spall armor_hit. Owner "31.1 keep": the pierce counter penetration_safety and damage_counter
 		;   is not touched. Original: E:/arsenal-tmp/wave9/w5/orig/tank.inc lines 937-1023.
 		;=========================================================
+		; 2026-12-06 effdiag (owner: "you are mostly looking for the new script effects added in 1.31"): this define is expanded once per class row (7 rows in tank_medium.inc), so the
+		;   blocks up to {if stuff "%staff"} ran 7 times per hit: 7 "Hit: ..." popups, 7 hit sounds, 7 dust spawns (trace
+		;   pbtest run1 b1_01 hitreport.log 26203-26929). They now run once per hit: entity tag rhl_once, set here, cleared by
+		;   the class files before the first and after the last row. Was: no guard. Rolls inside %staff are not touched.
+		{if not tagged "rhl_once"
+		{tags add "rhl_once"}
 		{if stuff "shell"
 			{if volume "engine"
 				{damage_report "hit_engine" "Hit: Engine"}
@@ -1177,6 +1183,7 @@
 			;   or mantlet roll into "armor_spall" / "turret_armor_spall" with crew_shock; they rolled before the armour test.
 			;   The original is in E:/arsenal-tmp/wave9/w5/orig/tank.inc. Spall now: the sp_pend roll further down.
 		}
+		}	; 2026-12-06 effdiag: end of the rhl_once guard (was: no guard)
 		{if stuff "%staff"
 			{impulse dir %imp}
 			; 2026-11-29 spallgate (owner: "Spall should be limited to body, engine, and turret hits"): the fg seat kills and the

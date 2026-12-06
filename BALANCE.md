@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzI. Hit popups once per hit; first effect test run diagnosed, no chance changed (2026-12-06)
 0zzzzzzzH. Auto smoke: 5 s countdown after stun / knockdown; stopped by bail-out, hull damage, death (2026-12-06)
 0zzzzzzzG. Price rows: jap bazooker3, eng squadleader2; Johnson MG item auto rifle; elite rules declined (2026-12-06)
 0zzzzzzzF. Stand MGs on their mount weapons: DS-39, M1919, ZB 53; second PG-1 boat MG abm (2026-12-06)
@@ -185,6 +186,24 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzI. Hit popups once per hit; first effect test run diagnosed, no chance changed
+
+Owner 2026-12-06: "Plan out a testing editor scenario so you can confirm all the blast and penetration systems
+are working as intended" and "you are mostly looking for the new script effects added in 1.31".
+Job effdiag. Records: E:/arsenal-tmp/wave23/effdiag.records.md. Not run in the game [T].
+
+| value                                   | now                  | was                          |
+|-----------------------------------------|----------------------|------------------------------|
+| Hit: popups per shell hit on a tank     | 1                    | 1 per class row (7, armoured |
+|                                         |                      | car 3)                       |
+| hit sound starts per hit (and its 0.35  | 1                    | 7                            |
+| ricochet sound roll)                    |                      |                              |
+| spall, seat kill, ammo fire rolls       | unchanged (1 per     | unchanged                    |
+|                                         | matching class row)  |                              |
+
+Open (N-501): tank_light.inc has two staff(shell_big fg) rows; a light tank hit by such a round rolls both. Pick:
+drop the second row. 37 mm Pak 36 AP has no highvel class (owner 113.2, under 0.5 MJ): no spall roll by design.
 
 ## 0zzzzzzzH. Auto smoke: 5 s countdown after stun / knockdown; stopped by bail-out, hull damage, death
 
