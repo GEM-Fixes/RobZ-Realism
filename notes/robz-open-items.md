@@ -8855,6 +8855,33 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   terrain hits of mortars unchanged; 3ro and M4A1 76 W crews board; t20_fin buys in MP with no item
                   error.
                   Records: E:/arsenal-tmp/wave23/leftfix.records.md.
+            N-370 RESULT 22:58 2026-12-05 Price model tune (job pricetune) [T]. Owner: "Adjust the
+                  price-model-current. Sniper should go 30, 30, the follow mg medium. Carbines epcial can just be
+                  carbines high. flame gains 1 mp per skill level. Also japan mortar buy and soviet at rifle buy use
+                  the single buy modifier and then sequence down to half the starting cost after 5 buys."
+                  price_model.inc: snipers medium MP 30 30 35 45 50 52.5 55 57.5 60 62.5; flame medium MP 40 41 ...
+                  49; m3_carbine in carbines high, the special tier commented out; families jap_knee and rus_at_rifle
+                  100 87.5 75 62.5 50; {single_buy} rows jap_knee_mortar and soviet_at_rifle; knee mortar out of the
+                  light_mortar hand class. 112 card prices in 21 files: snipers 74, flame 26, knee mortar 5, AT rifles
+                  7, M3 0. pricecheck --sync 128 lines (incl. 14 hero comments). pricecheck --check, scorecheck,
+                  dupcheck OK. Calculator {single_buy} rule + test section 11 (tools/pricecalc, PASS). CHANGES,
+                  BALANCE 0zzzzzzz7, robz-price-model-current.md 3 / 7.1 / 7.4 / 9 / 10.2 / 10.6 / 11.0,
+                  robz-price-rule.md.
+            N-371 OWNER 22:58 2026-12-05 pricetune question [T]: the jap 42-43 type89mortarinf is a single card, not a
+                  sequence; it was hand priced 90 and now costs buy 1 of the knee mortar rule, 23. Pick: keep 23
+                  (owner: "japan mortar buy").
+            N-372 OWNER 22:58 2026-12-05 pricetune question [T]: rus 41-42 at_rifles (71) and rus_guard at_rifles
+                  (101) are single squad cards, not sequences; they got the single buy x 1.5 but no sequence. Pick:
+                  keep; add sequences only if the owner wants buys 2 - 5 there too.
+            N-373 OPEN 22:58 2026-12-05 pricetune seen, not changed [T]: soldier ;{price} rows in soldiers.set are
+                  stale (sniper MP 70, kit 8) and were left as they are; a fresh seed from the owner sheet would give
+                  the old sniper and flame tables (the rules file holds no MP tables); rules/robz.rules.inc still
+                  lacks the kamikaze hand class (older gap); plan/reports copies of the price notes not updated; buy 5
+                  of the knee mortar rounds 11.5 -> 12 (half up), not exactly half.
+            N-374 TEST 22:58 2026-12-05 pricetune game checks: ger sniper card 79 MP, rus 2-man snipers 100; ger
+                  flamers 54; jap 44-45 knee mortar buys 23 20 17 14 12 then 12; rus 43-45 AT rifle buys 66 58 50 41
+                  33 then 33; rus 41-42 AT rifles 71, rus_guard 101; game.log clean after loading the rosters.
+                  Records: E:/arsenal-tmp/wave23/pricetune.records.md.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

@@ -106,7 +106,8 @@
 	}
 	{weapon_group "snipers" {label "snipers"} {skill "rifle"} {cw_as "smg" "medium"}
 		{tier "medium" {label "medium"}
-			{mp 30 30 50 55 60 70 72.5 75 77.5 80}
+			; 2026-12-05 job pricetune, owner 2026-12-05: "Sniper should go 30, 30, the follow mg medium." L1 30, L2 30, then from L3 the mg medium MP at the same level. CP and CW unchanged. Was {mp 30 30 50 55 60 70 72.5 75 77.5 80}
+			{mp 30 30 35 45 50 52.5 55 57.5 60 62.5}
 			{cp 0.58 0.7 1.11 1.56 2.05 2.77 3.34 3.93 4.55 5.19}
 			{items
 				"carcano_m91_scoped"	; [I] stuff rifle/sniper/carcano_m91_scoped; the only tier of the sheet class
@@ -134,7 +135,8 @@
 	}
 	{weapon_group "flame" {label "Flame"} {skill "rifle"}
 		{tier "medium" {label "medium"}
-			{mp 40 -1 -1 -1 -1 -1 -1 -1 -1 -1}
+			; 2026-12-05 job pricetune, owner 2026-12-05: "flame gains 1 mp per skill level." 40 at L1, +1 per level. CP table unchanged (it has no -1). Was {mp 40 -1 -1 -1 -1 -1 -1 -1 -1 -1} (levels past 1 took the L1 value 40)
+			{mp 40 41 42 43 44 45 46 47 48 49}
 			{cp 1.44 1.44 1.44 1.44 1.44 1.93 2.44 2.97 3.52 4.09}
 			{items
 				"flame_thrower"	; [I] stuff flame/flame_thrower; the only tier of the sheet class
@@ -342,15 +344,18 @@
 				"mkb42"	; owner ruling 2026-11-28: Stg is carbine high (sheet carbines high "stg")
 				"mp43"	; owner ruling 2026-11-28: Stg is carbine high (sheet carbines high "stg")
 				"sg44"	; owner ruling 2026-11-28: Stg is carbine high (sheet carbines high "stg")
+				"m3_carbine"	; 2026-12-05 job pricetune, owner 2026-12-05: "Carbines epcial can just be carbines high." Was tier "special" (stuff rifle/sniper/m3_carbine)
 			}
 		}
-		{tier "special" {label "Special (owner 2026-11-19: M3 carbine is a special carbine) [I] tables = its earlier sniper tables until the owner sets them"}
-			{mp 30 30 50 55 60 70 72.5 75 77.5 80}
-			{cp 0.58 0.7 1.11 1.56 2.05 2.77 3.34 3.93 4.55 5.19}
-			{items
-				"m3_carbine"	; owner 2026-11-19: special carbine (stuff rifle/sniper/m3_carbine)
-			}
-		}
+		; 2026-12-05 job pricetune, owner 2026-12-05: "Carbines epcial can just be carbines high." The M3 carbine moved to tier "high"; tier "special" holds no item now and is
+		; commented out below (text kept). Was: tier "special" with the earlier sniper tables, item m3_carbine.
+;		{tier "special" {label "Special (owner 2026-11-19: M3 carbine is a special carbine) [I] tables = its earlier sniper tables until the owner sets them"}
+;			{mp 30 30 50 55 60 70 72.5 75 77.5 80}
+;			{cp 0.58 0.7 1.11 1.56 2.05 2.77 3.34 3.93 4.55 5.19}
+;			{items
+;				"m3_carbine"	; owner 2026-11-19: special carbine (stuff rifle/sniper/m3_carbine)
+;			}
+;		}
 		{tier "undetermined" {as "medium"}
 			{items
 			}
@@ -1091,7 +1096,11 @@
 		{sequence "rus_smg" {sides "rus"} {cards "^smgs(v[2-5])?$"} {average 0.88}}	; list 100 88 88 82 82 (average 0.88); [I] sheet smg squad 0.88
 		{sequence "rus_rifle" {sides "rus"} {cards "^riflemans(v[2-5])?$"} {average 0.88}}	; list 100 88 88 82 82 (average 0.88); [I] sheet rifle squad 0.88
 		{sequence "rus_assault" {sides "rus"} {cards "^riflemans_rifle(v[2-5])?$"} {average 0.88}}	; list 100 88 88 82 82 (average 0.88); [I] sheet assualt rifle 0.88
-		{sequence "jap_knee" {sides "jap"} {cards "^type89mortarinf"} {average 0.5}}	; list 100 50 50 25 25 (average 0.5); [I] sheet knee mortar seq 0.5; owner 2026-11-28 first: 10 should be 40 and 40 you get 2 in 2nd buy, then: average discount across 5 buys in all cases
+		; 2026-12-05 job pricetune, owner 2026-12-05: "Also japan mortar buy and soviet at rifle buy use the single buy modifier and then sequence down to half the starting cost after 5 buys." Was:
+		;{sequence "jap_knee" {sides "jap"} {cards "^type89mortarinf"} {average 0.5}}	; list 100 50 50 25 25 (average 0.5); [I] sheet knee mortar seq 0.5; owner 2026-11-28 first: 10 should be 40 and 40 you get 2 in 2nd buy, then: average discount across 5 buys in all cases
+		{sequence "jap_knee" {sides "jap"} {cards "^type89mortarinf"} {percent 100 87.5 75 62.5 50}}	; buy 1 = formula x single buy multiplier ({single_buy "jap_knee_mortar"}), equal steps to half at buy 5
+		; 2026-12-05 job pricetune, owner 2026-12-05: "Also japan mortar buy and soviet at rifle buy use the single buy modifier and then sequence down to half the starting cost after 5 buys." New family (was: the model default "infantry" 100 90 90 80 70).
+		{sequence "rus_at_rifle" {sides "rus"} {cards "^at_rifles(v[2-5])?$"} {percent 100 87.5 75 62.5 50}}	; buy 1 = formula x single buy multiplier ({single_buy "soviet_at_rifle"})
 		{sequence "infantry" {percent 100 90 90 80 70}}	; [I] model default list (average 0.86) for every other infantry sequence (jap rifle sequences too)
 		{modifier "rus_partisans" {label "partisans"} {sides "rus"} {cards "^home_guards(_4[12])?$"} {scale 0.88}}	; sheet "partisans" 0.88
 		{modifier "rus_smg" {label "smg squad"} {sides "rus"} {cards "^smgs(v[2-5])?$" "^smgs_mot$"} {scale 0.88} {on_sequence "percent"}}	; sheet "smg squad" 0.88
@@ -1108,7 +1117,10 @@
 		; mine disposals in the singlebuys are manually priced since they are specialist equipment." (was: {manual} {calc N} per card)
 		{hand_priced "miners" {label "AP / AT miners"} {cards "^(ap|at)_miners$"} {why "owner 2026-12-04: specialist equipment, hand priced"}}
 		{hand_priced "tank_crew" {label "tank crew"} {cards "^(elite_)?tankmans$" "^(vet_)?tankcrew$"} {why "owner 2026-12-04: specialist equipment, hand priced"}}
-		{hand_priced "light_mortar" {label "light mortar team"} {cards "^light_mortar_(eng|ger)$" "^5_cm_granatwerfer_36" "^type89mortarinf"} {why "owner 2026-12-04: specialist equipment, hand priced"}}
+		; 2026-12-05 job pricetune, owner 2026-12-05: "Also japan mortar buy and soviet at rifle buy use the single buy modifier and then sequence down to half the starting cost after 5 buys."
+		; The Japanese knee mortar cards (jap type89mortarinf and its x2 - x5 buys) left the hand priced list; the other light mortar cards stay. Was:
+		;{hand_priced "light_mortar" {label "light mortar team"} {cards "^light_mortar_(eng|ger)$" "^5_cm_granatwerfer_36" "^type89mortarinf"} {why "owner 2026-12-04: specialist equipment, hand priced"}}
+		{hand_priced "light_mortar" {label "light mortar team"} {cards "^light_mortar_(eng|ger)$" "^5_cm_granatwerfer_36"} {why "owner 2026-12-04: specialist equipment, hand priced"}}
 		{hand_priced "mine_disposal" {label "mine disposal (2-man sappers)"} {cards "^sappers$"} {why "owner 2026-12-04: specialist equipment, hand priced"}}
 		{hand_priced "vehicle_crew" {label "vehicle crew"} {cards "^vehic_supporter"} {why "owner 2026-12-04: specialist equipment, hand priced"}}
 		{hand_priced "radioman" {label "radioman (call-in single)"} {cards "^radioman"} {why "owner 2026-12-04: specialist equipment, hand priced"}}
@@ -1121,6 +1133,12 @@
 		; engineering truck a plain hand priced vehicle card at 250, ger2 sappers 100.
 		{hand_priced "engineer_truck" {label "engineering truck"} {cards "^blitz3_6eng" "^bedford_eng$" "^zis5eng" "^gmc_eng$" "^isuzutx40_eng$"} {vehicles 1} {why "owner 2026-12-05: engineering trucks, hand priced vehicle cards; class named for the ger2 side factor"}}
 		{side_factor "ger2_ostfront_engineers" {sides "ger2"} {classes "engineer_truck" "mine_disposal"} {factor 1.5} {why "owner 2026-12-05: ostfront is ger2; its engineering truck and mine disposal experts should be 150% of other factions prices"}}
+		; 2026-12-05 job pricetune, owner 2026-12-05: "Also japan mortar buy and soviet at rifle buy use the single buy modifier and then sequence down to half the starting cost after 5 buys."
+		; {single_buy}: these cards take the single buy multiplier of the {single} rules even as a sequence buy or a 2-man team (the man whose
+		; class comes first in main_priority decides: AT rifle 1.5, knee mortar man regular 1.15 or elite 1.3); on a sequence it is part of
+		; the buy 1 price, and the sequence family then steps down to half of buy 1 at buy 5. Was: no such rule (team and sequence cards mult 1).
+		{single_buy "jap_knee_mortar" {sides "jap"} {cards "^type89mortarinf"} {why "owner 2026-12-05: japan mortar buy uses the single buy modifier"}}
+		{single_buy "soviet_at_rifle" {sides "rus" "rus_guard"} {cards "^at_rifles(v[2-5])?$"} {why "owner 2026-12-05: soviet at rifle buy uses the single buy modifier"}}
 		; 2026-12-05 job noanchor, owner 2026-12-05 "No drop the an hors. It all comes from the formula and a few set specialist price".
 		; The 20 {anchor} rows of job pricemodel (plan step 1, one rifle squad per army and year at its old hand price, scaling every
 		; calculator priced card of that army and year by 0.86 to 1.36) are gone: card price = formula only; the six {hand_priced}

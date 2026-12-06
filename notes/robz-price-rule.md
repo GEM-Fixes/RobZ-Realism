@@ -26,6 +26,7 @@ calculator (ARSENAL `tools/pricecalc`):
 | ({anchor "id" F})  | gone: army / year anchor factor of job pricemodel, dropped 2026-12-05 later   |
 | {crew_out ...}     | transport driver left out of the member sum (the add-on includes him)         |
 | {side_factor} ...  | side factor rule: {base} = price other sides pay, {factor} 1.5 (ger2 only)    |
+| {single_buy "id"}  | single buy rule: the card takes the single {mult} as a sequence buy or a team |
 
 The whole current model, every term with its numbers and worked examples: robz-price-model-current.md
 (jobs pricemodel and noanchor, 2026-12-05). Card moves: robz-price-model-moves.md.
@@ -67,6 +68,8 @@ How they are marked (since 2026-12-05, job pricemodel): price_model.inc names si
 writes ;{price {rule R} {hand "class"} {cost N}}; 153 card lines (the 148 above + the 5 that were {manual}).
 Before that the comment held {cost <hand price>} {manual} {calc N}; {manual} is still what --sync writes for any
 other card whose live price is changed by hand.
+Since 2026-12-05 (job pricetune) the 6 Japanese knee mortar cards (type89mortarinf, x2 - x5) are no longer hand
+priced: light_mortar holds 17 cards and the six classes 147 (section "Single buy sequences" below).
 Why the calculator is far off here [V calculator output, price_model.inc]: it prices mines (ap_mine, at_mine),
 mine detectors, demolition charges and hedgehog kits at 0, and a tankman carries only a pistol (pistol flat 0).
 Owner answer "none for now" (2026-12-05): snipers, AT launchers, AT rifles, flamethrowers, engineer squads with
@@ -148,3 +151,23 @@ class of vehicle cards ({vehicles 1}). The sappers comment line reads
   ;{price {rule squad} {hand "mine_disposal"} {side_factor "ger2_ostfront_engineers"} {base 70} {factor 1.5} {cost 105}}
 The truck is a vehicle card: no comment line; its card line comment names the rule, and score = cost (BALANCE 0b).
 If another side changes its sapper or truck price, rerun the calculator and set the two ger2 cards again.
+
+## Single buy sequences: Japanese knee mortar, Soviet AT rifles (2026-12-05, job pricetune)
+
+Owner, 2026-12-05: "Adjust the price-model-current. Sniper should go 30, 30, the follow mg medium. Carbines epcial
+can just be carbines high. flame gains 1 mp per skill level. Also japan mortar buy and soviet at rifle buy use the
+single buy modifier and then sequence down to half the starting cost after 5 buys."
+
+Rule: a card named by a {single_buy} row of price_model.inc takes the single buy multiplier of section 7.1 of
+robz-price-model-current.md even when it is a sequence buy or a 2-man team; the deciding man is the member whose
+class comes first in main_priority. On a sequence the multiplier is part of buy 1, so every later buy follows it.
+Rows: {single_buy "jap_knee_mortar" {sides "jap"} {cards "^type89mortarinf"}} (rule regular 1.15) and {single_buy
+"soviet_at_rifle" {sides "rus" "rus_guard"} {cards "^at_rifles(v[2-5])?$"}} (rule sniper_flame_at_rifle 1.5). Their
+sequence families jap_knee and rus_at_rifle run 100 87.5 75 62.5 50 percent of buy 1 (half after 5 buys); past buy 5
+the last value repeats. A card of these kinds that is not a sequence (jap 42-43 knee mortar, rus 41-42 and rus_guard
+AT rifles) is priced as buy 1. The comment line names the row:
+  ;{price {rule sequence} {members 44.25} {single_buy "soviet_at_rifle"} {mult 1.5} {step 2} {of 5} {percent 87.5}
+   {base 66.38} {cost 58} ...}
+Same day, same job: snipers medium MP 30 30 35 45 50 52.5 55 57.5 60 62.5 (L3 on = mg medium), flame medium MP 40 41
+... 49, m3_carbine in carbines high (the carbines special tier commented out). Tables and card moves:
+robz-price-model-current.md sections 3, 7.4 and 11.0; BALANCE.md 0zzzzzzz7.

@@ -11,6 +11,24 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Price model tune: snipers, flame, M3 carbine, knee mortar and AT rifle sequences (2026-12-05, not run)
+
+Owner 2026-12-05: "Adjust the price-model-current. Sniper should go 30, 30, the follow mg medium. Carbines epcial
+can just be carbines high. flame gains 1 mp per skill level. Also japan mortar buy and soviet at rifle buy use the
+single buy modifier and then sequence down to half the starting cost after 5 buys." Records:
+E:/arsenal-tmp/wave23/pricetune.records.md. 112 card prices in 21 unit files, price_model.inc, 128 ;{price} lines by
+pricecheck --sync.
+- Snipers medium MP 30 30 35 45 50 52.5 55 57.5 60 62.5 (was up to 80): single sniper 105 -> 79, jap and Finnish
+  90 -> 75, usa 83 -> 68, ger2 109 -> 83, rus 2-man 120 -> 100, rus_guard 140 -> 105; 31 squads with a sniper
+  10 to 21 cheaper. 74 cards.
+- Flame medium MP 40 41 ... 49 (+1 per level, was 40 at every level): flamers +1 to +4, squads +1 to +5. 26 cards.
+- M3 grease gun priced as carbines high (special tier commented out): no MP card moved.
+- Japanese knee mortar: single buy x 1.15, then 100 87.5 75 62.5 50 %: 44-45 sequence 40 20 20 10 10 ->
+  23 20 17 14 12; 42-43 single card 90 -> 23. No longer a hand priced card.
+- Soviet AT rifles: single buy x 1.5, same percent list: rus 43-45 sequence 44 40 40 35 31 -> 66 58 50 41 33;
+  rus 41-42 47 -> 71; rus_guard 67 -> 101.
+- Calculator (ARSENAL tools/pricecalc): new {single_buy} rule, test section 11.
+
 ## Owner list of the findings sort done: SS tripod card cp, wreck mantlet, dead lines (2026-12-05, not run)
 
 Script build/leftfix/leftfix.js (job leftfix, rerun safe, --check writes nothing). Owner 2026-12-05: "Do all

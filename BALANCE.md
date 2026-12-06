@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzz7. Price model tune: snipers, flame, M3 carbine, knee mortar and AT rifle single buy sequences (2026-12-05)
 0zzzzzzz6. SS MG 42 tripod and ZB 53 seq cards command points; King Tiger Porsche wreck mantlet (2026-12-05)
 0zzzzzzz5. Historical on-board loads of vehicles: German sweep, Axis minor follow-up (2026-12-05)
 0zzzzzzz4. SS MG 42 tripod card capture weight; King Tiger Porsche wreck turret plates (2026-12-05)
@@ -174,6 +175,43 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzz7. Price model tune: snipers, flame, M3 carbine, knee mortar and AT rifle single buy sequences
+
+Owner 2026-12-05: "Adjust the price-model-current. Sniper should go 30, 30, the follow mg medium. Carbines epcial
+can just be carbines high. flame gains 1 mp per skill level. Also japan mortar buy and soviet at rifle buy use the
+single buy modifier and then sequence down to half the starting cost after 5 buys." Not run in the game [T].
+Calculator: ARSENAL tools/pricecalc. Card by card: E:/arsenal-tmp/wave23/pricetune.records.md. Paths under
+resource/set/multiplayer/units/.
+
+| term                     | before                           | after                                   |
+|--------------------------|----------------------------------|-----------------------------------------|
+| snipers medium MP L1-L10 | 30 30 50 55 60 70 72.5 ... 80    | 30 30 35 45 50 52.5 55 57.5 60 62.5     |
+| flame medium MP L1-L10   | 40 (-1 above L1, read as 40)     | 40 41 42 43 44 45 46 47 48 49           |
+| m3_carbine               | carbines special (sniper table)  | carbines high (special tier commented)  |
+| jap knee mortar          | hand priced, 40 20 20 10 10      | 23 x 100 87.5 75 62.5 50 % (single buy) |
+| rus AT rifle sequence    | 44 40 40 35 31 (default %)       | 66 x 100 87.5 75 62.5 50 % (single buy) |
+
+| card                                           | cards |         before |          after |
+|------------------------------------------------|------:|---------------:|---------------:|
+| snipers, snipers_d, sniper3 (ger, ger_ss, eng) |    25 |            105 |             79 |
+| snipers jap, finnish_sniper, rus snipers_d     |     8 |             90 |             75 |
+| snipers usa                                    |     3 |             83 |             68 |
+| snipers ger2                                   |     1 |            109 |             83 |
+| snipers, snipers3 rus (2-man)                  |     4 |            120 |            100 |
+| snipers, snipers3 rus_guard (2-man)            |     2 |            140 |            105 |
+| squads with a sniper (elites, pzgrens, ...)    |    31 |                |     -10 to -21 |
+| flamers ger, ger2, ger_ss                      |    10 |             52 |             54 |
+| flamers eng / usa / axis_minor                 |     5 |   51 / 52 / 57 |   52 / 53 / 61 |
+| squads with a flamer                           |    11 |                |       +1 to +5 |
+| jap type89mortarinf 42-43 (single card)        |     1 |             90 |             23 |
+| jap type89mortarinf 44-45, x3, x4, x5          |     4 |    40 20 10 10 |    23 17 14 12 |
+| rus at_rifles 43-45, v2 - v5                   |     5 | 44 40 40 35 31 | 66 58 50 41 33 |
+| rus at_rifles 41-42 (single card)              |     1 |             47 |             71 |
+| rus_guard at_rifles (PTRS, single card)        |     1 |             67 |            101 |
+
+- type89mortarinfx2 stays 20 (23 x 87.5 % = 20.1). Score lines unchanged (scorecheck 0 off).
+- Hero cards: 14 comment lines moved (member sums), hero point costs unchanged.
 
 ## 0zzzzzzz6. SS MG 42 tripod and ZB 53 seq cards command points; King Tiger Porsche wreck mantlet
 

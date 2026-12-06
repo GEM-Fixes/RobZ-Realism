@@ -1,7 +1,7 @@
 # RobZ Realism: the current price model (buy card prices)
 
-State on 2026-12-05 after job noanchor (open item N-227, BALANCE topic 0zzzzza), which follows job pricemodel
-(N-220, BALANCE 0zzzzx).
+State on 2026-12-05 after job pricetune (open items N-370 to N-374, BALANCE topic 0zzzzzzz7), on top of job noanchor
+(N-227, BALANCE 0zzzzza), which follows job pricemodel (N-220, BALANCE 0zzzzx).
 Owner, 2026-12-05: "Do the price model changes. Also give me a table of the current updated model."
 Owner, 2026-12-05, later: "No drop the an hors. It all comes from the formula and a few set specialist price"
 (read: no anchors; every card price comes from the formula alone, except the hand priced specialist classes).
@@ -47,8 +47,8 @@ of job pricemodel (one rifle squad per army and year held at its old hand price)
 
 | group / tier                | L1  | L2  | L3  | L4  | L5   | L6   | L7   | L8   | L9   | L10  |
 |-----------------------------|-----|-----|-----|-----|------|------|------|------|------|------|
-| snipers medium              | 30  | 30  | 50  | 55  | 60   | 70   | 72.5 | 75   | 77.5 | 80   |
-| flame medium                | 40  | -1  | -1  | -1  | -1   | -1   | -1   | -1   | -1   | -1   |
+| snipers medium              | 30  | 30  | 35  | 45  | 50   | 52.5 | 55   | 57.5 | 60   | 62.5 |
+| flame medium                | 40  | 41  | 42  | 43  | 44   | 45   | 46   | 47   | 48   | 49   |
 | at_rifles low               | 24  | 27  | 30  | 33  | 36   | 39   | 42   | 45   | 48   | 51   |
 | at_rifles medium            | 35  | 40  | 45  | 50  | 55   | 60   | 65   | 70   | 75   | 80   |
 | at_rifles high (ptrs)       | 40  | 45  | 55  | 60  | 70   | 75   | 80   | 85   | 90   | 95   |
@@ -68,7 +68,6 @@ of job pricemodel (one rifle squad per army and year held at its old hand price)
 | carbines low                | 10  | 10  | 12  | 14  | 16   | 18   | 20   | 22   | 24   | 26   |
 | carbines medium             | 11  | 11  | 14  | 16  | 18   | 20   | 22   | 24   | 26   | 28   |
 | carbines high               | 12  | 12  | 16  | 18  | 20   | 22   | 24   | 26   | 28   | 30   |
-| carbines special (M3) [I]   | 30  | 30  | 50  | 55  | 60   | 70   | 72.5 | 75   | 77.5 | 80   |
 | smg low                     | 7   | 8   | 11  | 11  | 12   | 13   | 14   | 15   | 16   | 17   |
 | smg medium                  | 7   | 9   | 12  | 12  | 14   | 16   | 18   | 20   | 22   | 24   |
 | smg high                    | 7   | 10  | 13  | 13  | 15   | 17   | 19   | 21   | 23   | 25   |
@@ -77,6 +76,13 @@ of job pricemodel (one rifle squad per army and year held at its old hand price)
 | rifles high (semi auto)     | 9   | 9   | 13  | 13  | 15   | 18   | 21   | 22   | 23   | 24   |
 | rifles vet                  | -1  | -1  | -1  | -1  | 14   | 16   | 18   | 20   | 22   | 24   |
 | pistol flat                 | 0   | 0   | 0   | 0   | 0    | 0    | 0    | 0    | 0    | 0    |
+
+Changed 2026-12-05 (job pricetune), owner: "Sniper should go 30, 30, the follow mg medium. Carbines epcial can just
+be carbines high. flame gains 1 mp per skill level." Snipers medium MP: L1 and L2 stay 30, L3 to L10 = the mg medium
+MP (was 30 30 50 55 60 70 72.5 75 77.5 80). Flame medium MP: L1 40, then +1 per level (was 40 and -1 above L1; a -1
+level fell back to 40). The carbines special tier (M3 grease gun on the sniper table) is commented out in
+price_model.inc; m3_carbine is now an item of carbines high. CP and CW tables unchanged (the flame CP table has no
+-1 levels, so nothing to fill there).
 
 Add-on weapon (priced on top of the main weapon), now per panzerfaust carried (plan step 5):
 
@@ -149,6 +155,13 @@ tank commander 2, miner 0.5, radio 5 when bought single; 0 inside a squad.
 A squad card has mult 1, so a squad always costs less than its men bought one by one (plan step 4, by
 construction; not a separate check).
 
+{single_buy} (2026-12-05, job pricetune): the cards a {single_buy} row names take the single multiplier even as a
+sequence buy or a 2-man team. The deciding man is the member whose class comes first in main_priority. Rows:
+jap_knee_mortar (jap, cards ^type89mortarinf: the mortar man is rifle_grenades, rule regular 1.15) and
+soviet_at_rifle (rus and rus_guard, cards at_rifles, at_riflesv2 - v5: the AT rifle man decides, rule
+sniper_flame_at_rifle 1.5). Comment line: ;{price {rule sequence} {members 44.25} {single_buy "soviet_at_rifle"}
+{mult 1.5} {step 1} ...}.
+
 ### 7.2 Transport add-ons
 
 | add-on    | price                      | driver                     | matches                                   |
@@ -180,22 +193,31 @@ The para drop was a flat 50; it is now 20 % of the member sum, so a bigger drop 
 
 ### 7.4 Sequence discounts by army and year (buy 1, 2, 3, 4, 5; past 5 the last repeats)
 
-| army   | years | cards (buy 1 price)                        | percent         | prices              |
-|--------|-------|--------------------------------------------|-----------------|---------------------|
-| jap    | 42-43 | riflemans_t96_42, riflemans_42 (new)       | 100 90 90 80 70 | 163 147 147 131 114 |
-| jap    | 44-45 | riflemans_t96, riflemans                   | 100 90 90 80 70 | 168 151 151 135 118 |
-| jap    | 44-45 | type89mortarinf (knee mortar, hand priced) | 100 50 50 25 25 | 40 20 20 10 10      |
-| rus    | 43-45 | riflemans (rifle squad)                    | 100 88 88 82 82 | 141 124 124 115 115 |
-| rus    | 43-45 | riflemans_rifle (assault rifle squad)      | 100 88 88 82 82 | 131 115 115 107 107 |
-| rus    | 43-45 | smgs (smg squad)                           | 100 88 88 82 82 | 123 108 108 101 101 |
-| rus    | 43-45 | at_rifles                                  | 100 90 90 80 70 | 44 40 40 35 31      |
-| others | all   | officer (hero points, not MP)              | -               | -                   |
+| army   | years | cards (buy 1 price)                          | percent             | prices              |
+|--------|-------|----------------------------------------------|---------------------|---------------------|
+| jap    | 42-43 | riflemans_t96_42, riflemans_42 (new)         | 100 90 90 80 70     | 163 147 147 131 114 |
+| jap    | 44-45 | riflemans_t96, riflemans                     | 100 90 90 80 70     | 168 151 151 135 118 |
+| jap    | 44-45 | type89mortarinf, x2 - x5 (knee mortar)       | 100 87.5 75 62.5 50 | 23 20 17 14 12      |
+| rus    | 43-45 | riflemans (rifle squad)                      | 100 88 88 82 82     | 141 124 124 115 115 |
+| rus    | 43-45 | riflemans_rifle (assault rifle squad)        | 100 88 88 82 82     | 131 115 115 107 107 |
+| rus    | 43-45 | smgs (smg squad)                             | 100 88 88 82 82     | 123 108 108 101 101 |
+| rus    | 43-45 | at_rifles, at_riflesv2 - v5 (2-man PTRD)     | 100 87.5 75 62.5 50 | 66 58 50 41 33      |
+| others | all   | officer (hero points, not MP)                | -                   | -                   |
 
 Owner, 2026-12-04: "Japan also had sequence pricing discounts on its regular infantry". Japan 44-45 already had
 them; 42-43 now has them too with the same percent list (8 new cards). Buy 1 is the formula price of the squad
 (163.17 MP for 42-43, 168.22 for 44-45); the earlier 160 / 163 were anchor prices. Soviet sequences keep the 0.88
 average (100 88 88 82 82). Every other infantry sequence uses the model default 100 90 90 80 70 [I].
 No other army has an infantry sequence today; vehicle and gun sequences are hand priced.
+
+Owner, 2026-12-05 (job pricetune): "Also japan mortar buy and soviet at rifle buy use the single buy modifier and
+then sequence down to half the starting cost after 5 buys." Families jap_knee and rus_at_rifle: buy 1 = formula
+price x the single multiplier ({single_buy}, section 7.1), then 100 87.5 75 62.5 50 percent; past buy 5 the last
+value (50) repeats. Knee mortar: mortar man 20 MP (rifle_grenades medium, L3) x 1.15 = 23 (was 40 20 20 10 10, hand
+priced). AT rifles: PTRD man 35.05 + PPSh assistant 9.2 = 44.25 x 1.5 = 66.375 -> 66 (was 44 40 40 35 31). Buy 5
+rounds up: 23 x 0.5 = 11.5 -> 12. Cards of these kinds that are not sequences take the same buy 1 rule: jap 42-43
+type89mortarinf 23 (was 90, hand priced), rus 41-42 at_rifles 47.25 x 1.5 = 71 (was 47), rus_guard at_rifles (PTRS)
+67.45 x 1.5 = 101 (was 67). [T]
 
 ### 7.5 Step cap (plan step 2)
 
@@ -220,21 +242,23 @@ comment line reads ;{price {rule R} {hand "class"} {cost N}} and the calculator 
 |---------------|--------------------------------------------------|-------|-----------|-------------------------------|
 | miners        | ap_miners, at_miners                             | 40    | 100 - 200 | mines and charges price at 0  |
 | tank_crew     | tankmans, elite_tankmans, tankcrew, vet_tankcrew | 37    | 70 - 130  | tankman carries only a pistol |
-| light_mortar  | light_mortar_eng / _ger, 5_cm_granatwerfer_36,   | 23    | 10 - 170  | team weapon, specialist kit   |
-|               | jap type89mortarinf (x2 - x5)                    |       |           |                               |
+| light_mortar  | light_mortar_eng / _ger, 5_cm_granatwerfer_36    | 17    | 110 - 170 | team weapon, specialist kit   |
 | mine_disposal | sappers (2-man)                                  | 19    | 50 - 100  | detector and charges price 0  |
 | vehicle_crew  | vehic_supporter (_40, _41)                       | 19    | 25 - 50   | repair kit prices at 0        |
 | radioman      | radioman, radioman_mortar, _105, _155, _240      | 15    | 200 - 700 | call-in value, not the man    |
 | kamikaze      | jap kamikaze (pair), 42-43 and 44-45             | 2     | 18        | owner set price, 2026-12-05   |
-| all           |                                                  | 153   |           |                               |
+| all           |                                                  | 147   |           |                               |
 
 153 = the 148 cards of job specprice + 5 that were already hand priced (jap type89mortarinfx3 - x5, usa radioman_105,
 radioman_155). Owner answer on the rest ("none for now"): snipers, AT launchers, AT rifles, flamethrowers, engineer
 squads with special kit and the lunge mine stay calculator priced.
+Since 2026-12-05 (job pricetune) the 6 Japanese knee mortar cards (42-43 type89mortarinf, 44-45 type89mortarinf and
+x2 - x5) left the light_mortar class: they are priced by the formula with the single buy multiplier and the sequence
+of section 7.4, so the six classes hold 147 cards (153 - 6).
 
 Owner, 2026-12-05: "Kamikazes are a special case as well and should be 18mp". Seventh class, kamikaze: both jap
 kamikaze cards cost 18 (calculator said 24 for 42-43 and 12 for 44-45; before 2026-12-04 both were 50). The count
-row above (153) is the first six classes; with the 2 kamikaze cards 155 cards are hand priced. [T]
+row above (147 since job pricetune) is the first six classes; with the 2 kamikaze cards 149 are hand priced. [T]
 
 Owner, 2026-12-05 (job ostengineer):
 "Add missing shovels to ostfront engineering truck, its engineering truck and mine disposal experts
@@ -264,8 +288,9 @@ Comment line: ;{price {rule squad} {members 163.71} {cost 164}}.
 
 ### 10.2 Single card: ger/squads_42.set snipers (one sniper)
 
-sniper: Mauser scoped (snipers medium, level 6) = 70 MP, no throwables, kit 0 -> 70.
-Single rule sniper_flame_at_rifle mult 1.5: 70 x 1.5 = 105 -> cost(105) (was 113).
+sniper: Mauser scoped (snipers medium, level 6) = 52.5 MP (was 70 before job pricetune), no throwables, kit 0 -> 52.5.
+Single rule sniper_flame_at_rifle mult 1.5: 52.5 x 1.5 = 78.75 -> cost(79) (was 105; 113 before job noanchor).
+Comment line: ;{price {rule single} {members 52.5} {mult 1.5} {cost 79}}.
 A regular single (riflemans2: one grenadier_rifle 9.21): 9.21 x 1.15 = 10.6 -> cost(11) (unchanged).
 
 ### 10.3 Transport and drop
@@ -283,7 +308,42 @@ buy 5 = x 0.70 = 114.2 -> 114. (Was 160 / 144 / 144 / 128 / 112 from the jap_42_
 11 men 235.38 + radioman at the 60 mm radio price 20 = 255.38 -> cost(255) in both the 1942 and the 43-45 file
 (was 256 and 247 with the anchors; 255 hand set before 2026-12-04).
 
+### 10.6 Single buy sequence: rus/squads_43-45.set at_rifles (2-man PTRD team)
+
+Members: PTRD man 35.05 + PPSh assistant 9.2 = 44.25. {single_buy "soviet_at_rifle"}: the AT rifle man decides,
+rule sniper_flame_at_rifle 1.5: buy 1 base 66.375. Buys 1 - 5 at 100 87.5 75 62.5 50 %: 66 58 50 41 33 (was 44 40
+40 35 31). Buy 6 and on: 33.
+
 ## 11. What changed on 2026-12-05
+
+### 11.0 What changed 2026-12-05 (job pricetune)
+
+Owner, 2026-12-05: "Adjust the price-model-current. Sniper should go 30, 30, the follow mg medium. Carbines epcial
+can just be carbines high. flame gains 1 mp per skill level. Also japan mortar buy and soviet at rifle buy use the
+single buy modifier and then sequence down to half the starting cost after 5 buys."
+
+| group             | model change                           | cards | moves                                       |
+|-------------------|----------------------------------------|------:|---------------------------------------------|
+| snipers           | MP 30 30 35 45 50 52.5 55 57.5 60 62.5 |    74 | single sniper 105 -> 79 (25 cards)          |
+|                   | (L3 on = mg medium)                    |       | 90 -> 75 (8), usa 83 -> 68 (3)              |
+|                   |                                        |       | ger2 109 -> 83; rus 2-man 120 -> 100 (4)    |
+|                   |                                        |       | rus_guard 2-man 140 -> 105 (2)              |
+|                   |                                        |       | 31 squads with a sniper: -10 to -21         |
+| flame             | MP 40 41 42 ... 49 (+1 per level)      |    26 | flamers +1 to +4, squads +1 to +5           |
+| M3 carbine        | special tier off; m3_carbine high      |     0 | one hero comment line (SP cost kept)        |
+| Japan knee mortar | jap_knee 100 87.5 75 62.5 50           |     5 | 44-45: 40 20 20 10 10 -> 23 20 17 14 12     |
+|                   | single_buy, no longer hand priced      |       | (x2 stays 20); 42-43 single 90 -> 23        |
+| Soviet AT rifles  | rus_at_rifle 100 87.5 75 62.5 50       |     7 | rus 43-45: 44 40 40 35 31 -> 66 58 50 41 33 |
+|                   | single_buy (rus, rus_guard)            |       | rus 41-42 47 -> 71; rus_guard 67 -> 101     |
+| others            | -                                      |     0 | -                                           |
+| all               |                                        |   112 | in 21 unit files                            |
+
+pricecheck --sync rewrote 128 comment lines: the 112 cards, type89mortarinfx2 (price kept at 20) and 14 hero card
+comments in 13 vehicle files whose member sums moved (sniper and flame members, the M3 marines; hero point costs
+unchanged). Each changed card line carries `; 2026-12-05 was cost(N) (pricetune, owner: "...")`. Calculator:
+tools/pricecalc gained the {single_buy} rule (calc.js, model.js, rules.js, pricecalc.js, test section 11);
+rules/robz.rules.inc carries the same rows. Nothing run in game: every price here is [T].
+Card by card list: E:\arsenal-tmp\wave23\pricetune.records.md (job records) and BALANCE.md topic 0zzzzzzz7.
 
 ### 11.1 Job noanchor: anchors dropped
 

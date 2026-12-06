@@ -99,8 +99,8 @@
 
 ;------------------------------Kamikaze & type 89 mortar-------------------------------------------------------------------------
 
-;{price {rule single} {hand "light_mortar"} {cost 90}}
-("squad_1" side(jap) name(type89mortarinf) member1(light_mortar:1) charge(180) tags(all inf_only 42 43 44 45) group(soldier_89) button(squad2) level(1) cost(90) fore(1.0)) ; 2026-12-04 hand price kept (owner: "manually priced since they are specialist equipment"); calculator said 23
+;{price {rule single} {members 20} {single_buy "jap_knee_mortar"} {mult 1.15} {cost 23}}
+("squad_1" side(jap) name(type89mortarinf) member1(light_mortar:1) charge(180) tags(all inf_only 42 43 44 45) group(soldier_89) button(squad2) level(1) cost(23) fore(1.0)) ; 2026-12-04 hand price kept (owner: "manually priced since they are specialist equipment"); calculator said 23 ; 2026-12-05 was cost(90) (pricetune, owner: "Also japan mortar buy and soviet at rifle buy use the single buy modifier and then sequence down to half the starting cost after 5 buys.")
 ;{price {rule squad} {hand "kamikaze"} {cost 18}}
 ("squad_1" side(jap) name(kamikaze) member1(kamikaze:2) charge(0) tags(all inf_only 42 43 44 45) group(soldier_5) button(squad2) level(1) cost(18) fore(1.0)) ; 2026-12-05 hand price (owner: "Kamikazes are a special case as well and should be 18mp"); was cost(24) calculator, before 2026-12-04 cost(50)
 
@@ -136,15 +136,15 @@
 ;{price {rule squad} {members 48.15} {cost 48}}
 ("squad_2" side(jap) name(flamers) member1(flamer:1) member2(flamer2:1) charge(150) tags(all flamethrower inf_only 39 40 41 42 43 44 45) group(soldier_8) button(squad2) level(1) cost(48) fore(0)) ; 2026-12-04 was cost(75) ; 2026-12-05 was cost(48) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(47) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price")
 
-;{price {rule single} {members 60} {mult 1.5} {cost 90}}
-("squad_1" side(jap) name(snipers2) member1(sniper2:1) charge(90) tags(all sniper inf_only 39 40 41 42 43 44 45) group(soldier_9) button(squad2) level(1) cost(90) fore(0)) ; 2026-12-04 was cost(40) ; 2026-12-05 was cost(90) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(88) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price")
-;{price {rule single} {members 60} {mult 1.5} {cost 90}}
-("squad_1" side(jap) name(snipers) member1(sniper:1) charge(90) tags(all sniper inf_only 39 40 41 42 43 44 45) group(soldier_9) button(squad2) level(1) cost(90) fore(0)) ; 2026-12-04 was cost(60) ; 2026-12-05 was cost(90) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(88) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price")
+;{price {rule single} {members 50} {mult 1.5} {cost 75}}
+("squad_1" side(jap) name(snipers2) member1(sniper2:1) charge(90) tags(all sniper inf_only 39 40 41 42 43 44 45) group(soldier_9) button(squad2) level(1) cost(75) fore(0)) ; 2026-12-04 was cost(40) ; 2026-12-05 was cost(90) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(88) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price") ; 2026-12-05 was cost(90) (pricetune, owner: "Sniper should go 30, 30, the follow mg medium.")
+;{price {rule single} {members 50} {mult 1.5} {cost 75}}
+("squad_1" side(jap) name(snipers) member1(sniper:1) charge(90) tags(all sniper inf_only 39 40 41 42 43 44 45) group(soldier_9) button(squad2) level(1) cost(75) fore(0)) ; 2026-12-04 was cost(60) ; 2026-12-05 was cost(90) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(88) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price") ; 2026-12-05 was cost(90) (pricetune, owner: "Sniper should go 30, 30, the follow mg medium.")
 
 ;{price {rule single} {members 0} {mult 1.15} {cost 0}}
 ("squad_1" side(jap) name(officers) member1(oficer:1) charge(150) tags(all officer inf_only 39 40 41 42 43 44 45) group(soldier_10) button(squad2) level(1) cost(0) fore(0))
 
 
-;{price {rule single} {members 60} {mult 1.5} {cost 90}}
-("squad_1" side(jap) name(snipers_d) member1(sniper:1) charge(0) tags(sniper_duell) group(soldier_12) button(squad2) level(1) cost(90) fore(0)) ; 2026-12-04 was cost(100) ; 2026-12-05 was cost(90) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(88) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price")
+;{price {rule single} {members 50} {mult 1.5} {cost 75}}
+("squad_1" side(jap) name(snipers_d) member1(sniper:1) charge(0) tags(sniper_duell) group(soldier_12) button(squad2) level(1) cost(75) fore(0)) ; 2026-12-04 was cost(100) ; 2026-12-05 was cost(90) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(88) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price") ; 2026-12-05 was cost(90) (pricetune, owner: "Sniper should go 30, 30, the follow mg medium.")
 
