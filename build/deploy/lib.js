@@ -46,7 +46,11 @@ const JUNK_FILE = /^(\.gitignore|\.gitattributes|thumbs\.db|desktop\.ini|\.ds_st
 const TOOL_MARKER = /^\.(arsenal-made|as2-installed)$/i;
 const PKG_SKIP = /^(upgrade\.md|goh-origin\.tsv\.bak|notes?([._ -].*)?|todo([._ -].*)?|.*\.(tmp|log))$/i;
 const TOOL_BACKUP_DIRS = new Set(['.arsenal-undo', '.mapviz-backup']);      // copied by the packer; removed here
-const TEMP_NAME = /\.deploy-(new|old|lockcheck)$/i;
+// Owner 2026-12-06: "leave out the root text files except .patch and 1.pat": author notes in the mod root that do
+// not go into the deployed (public) copy. Names in lower case, mod root only. The packer copies them; clean() removes them.
+const OWNER_LEAVE_OUT = new Set(['tings to do.txt', 'godny port notes.txt', 'random spall chances.txt',
+  'ommited for git.txt', 'macros.md']);
+const TEMP_NAME =/\.deploy-(new|old|lockcheck)$/i;
 
 // ------------------------------------------------------------------------------------------------ small helpers
 const say = (...a) => console.log(...a);
@@ -178,6 +182,7 @@ function expected(modDir) {
       const size = fs.statSync(p).size;
       if (TOOL_MARKER.test(e.name)) { leave('tool marker file'); continue; }
       if (JUNK_FILE.test(e.name)) { leave('editor junk file (.bak and the like)'); continue; }
+      if (!rel && OWNER_LEAVE_OUT.has(l)) { leave('author notes in the mod root (owner 2026-12-06)'); continue; }
       if (!inRes) { if (PKG_SKIP.test(e.name)) { leave('author notes / logs (packer PKG_SKIP)'); continue; } other.set(r, size); continue; }
       const under = r.slice('resource/'.length), parts = under.split('/');
       if (parts.length === 1 && /\.pak$/i.test(e.name)) { leave('own pak in resource/ (none expected)'); other.set(r, size); continue; }
@@ -212,6 +217,8 @@ function clean(pkgDir) {
     const p = path.join(pkgDir, d);
     if (fs.existsSync(p)) { n += listFiles(p).size; fs.rmSync(p, { recursive: true, force: true }); }
   }
+  for (const e of fs.readdirSync(pkgDir, { withFileTypes: true }))
+    if (e.isFile() && OWNER_LEAVE_OUT.has(e.name.toLowerCase())) { fs.rmSync(path.join(pkgDir, e.name)); n++; }
   return n;
 }
 
