@@ -46,6 +46,15 @@ empty is missed until the next shot; for the Calliope the reserve test counts th
 Change 2026-12-06 (job launcherfix, owner N-511: "yes but it should require penetration of the ammo if it's
 loaded as the cutoff for the no explosion cook off"): the direct-hit cook-off also needs the round to pierce the
 tube volume ({on pierce}, was {on bullet_hit}); HE (fg) direct hits only break. Blast line unchanged (N-513).
+Round 2 2026-12-06 (owner N-513 "yes"): ANY round that pierces the tube cooks a loaded launcher off (class test
+commented out), and the blast cook-off line (E over 4) is off; a blast only breaks. BALANCE 0zzzzzzzL.
+Consequence [I from the tables, T game]: 7.92 / 7.62 / .303 rifle and MG ball pierce 6.1 mm close in, 4.6 at real
+300 m, 3 at 690 m, 0 past game 165 (rifle.pattern, mgun.pattern); AP rounds 12-13.6 mm. So ball pierces the 2 mm
+rails (BM-13, BM-8-48, BM-31, Calliope tubes) and 2.5 mm (BM-8-24) at every range it reaches, the 3 mm tubes
+(Nebelwerfer 41) out to about real 690 m, the 5 mm crates and tubes (28/32 cm Nebelwerfer, SdKfz 251 Stuka, swg41,
+zgkw303f) out to about real 200 m; AP pierces all of them. A square hit is the best case; a slanted hit needs more.
+Most SMG and pistol rounds (1.9 mm and less) do not pierce 2 mm. So one rifle or MG round on the rack can now set
+off every loaded rocket launcher that carries robz_rlck; Land Mattress and Type 4 (robz_rl_nock) still only break.
 
 No explosion from contact. Nothing here throws a turret or starts a fuel fire. A carrier vehicle follows its own
 rules (Calliope tank, Katusha truck); the launcher is only its rack.

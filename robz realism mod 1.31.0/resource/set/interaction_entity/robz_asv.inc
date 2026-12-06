@@ -13,6 +13,9 @@
 ;   define later is covered with no more script work.
 ; Tags (no flag names): robz_asv_off (auto smoke OFF; no tag = ON, the default), robz_asv_cd (20 s cooldown),
 ;   robz_asv_has (set by the first ON/OFF click of a launcher vehicle; keeps the message below quiet).
+; 2026-12-06 owner (launcherfix round 3): "Auto deploy smoke should be off by default" (comment only here): a player vehicle (user_control)
+;   is OFF by default and ON only with tag robz_asv_on, set by its button (vehicle.inc define robz_asv). AI and bot
+;   vehicles keep the rule above (no robz_asv_off = ON). Was: ON by default for every vehicle.
 ; Alerts:  none here (see vehicle.inc define robz_asv)
 ; Records: E:/arsenal-tmp/wave23/autosmoke2.records.md; notes: BALANCE.md 0zzzzu, notes/robz-script-alerts.md
 ; All of it [T].

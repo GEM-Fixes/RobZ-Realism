@@ -1216,3 +1216,20 @@ it should never print.
 |                       | robz_rl_hit_round, first test (one stuff test | a tube: the engine was read as stopping |
 |                       | per pierce of a tube)                         | fg rounds on any plate of 2 mm and up;  |
 |                       |                                               | the cook-off test runs for it anyway    |
+
+Round 2, 2026-12-06 (N-513, owner "yes"): any piercing round cooks a loaded launcher off, the blast cook-off line
+is off. No new alert: only the engine bullet code raises pierce (eBullet.cpp:890, always with a bullet), so no
+non-round pierce can arrive; robz_rl_pierce_fg kept.
+
+## Auto smoke OFF by default for player vehicles, launcherfix round 3 (main mod, vehicle.inc, 2026-12-06)
+
+Owner 2026-12-06: "Auto deploy smoke should be off by default". A player vehicle (user_control) is OFF until its
+button sets tag robz_asv_on; AI and bot vehicles keep ON by default (BALANCE.md 0zzzzzzzM, open items N-515).
+Not run in the game [T].
+
+| alert                 | where                                         | means                                   |
+|-----------------------|-----------------------------------------------|-----------------------------------------|
+| robz_asv_on_off_both  | vehicle.inc define robz_asv, {on              | a vehicle carries robz_asv_on and       |
+|                       | "robz_asv_go"} first line (one tag test per   | robz_asv_off at once (the button sets   |
+|                       | auto smoke trigger)                           | only one); robz_asv_on wins for a       |
+|                       |                                               | player vehicle                          |

@@ -9227,7 +9227,8 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   plate tested [I]; no casing figure added. New alert robz_rl_pierce_fg. (B) tank_light.inc:
                   second staff(shell_big fg) row commented out (N-501). ialint: 25 findings before and after,
                   identical. BALANCE 0zzzzzzzJ, 0zzzzzzzK. Records: E:/arsenal-tmp/wave23/launcherfix.records.md.
-            N-513 Q 08:25 2026-12-06 launcherfix (owner): does the penetration cutoff also cover the blast
+            N-513 ANSWERED / DONE [T] 08:38 2026-12-06 launcherfix round 2 (owner "yes": the cutoff covers both).
+                  Was: Q 08:25 2026-12-06 launcherfix (owner): does the penetration cutoff also cover the blast
                   line (a burst of E over 4 on a tube cooks a loaded launcher off with no penetration) and rifle /
                   MG rounds that pierce the tube (class under 2, today they only break it)? Pick: keep both as
                   now: a very close heavy burst is the 2026-12-05 "high energy very close" order, and a rifle
@@ -9238,6 +9239,30 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   is over E 4 on the tube volume); empty (after a salvo): AP only breaks it. Light tank hit by a
                   shell_big fg round (105 mm HE): one shell_big fg row runs (trace: one spall / kill roll set).
                   game.log: no ROBZ-ALERT robz_rl_pierce_fg.
+                  Round 2 (08:38, N-513 "yes"): robz_rocket_launchers.inc: any round that pierces the tube of a
+                  loaded launcher cooks it off, class under 2 too (class test commented out in robz_rl_hit_round);
+                  the blast cook-off line (E over 4) is commented out in both blocks, the blast break stays. ialint
+                  identical. BALANCE 0zzzzzzzL. Checks now: loaded BM-13, 7.92 mm rifle ball on the rails at short
+                  range (pierces 2 mm): cook-off, 16 events, launcher destroyed at 7.5 s; SMG round (1.9 mm): break
+                  only; heavy HE burst beside or on a loaded launcher: break only, no cook-off unless a fragment
+                  pierces the tube (then the trace shows pierce vol=gun); 5 mm Nebelwerfer 28/32 crates: rifle ball
+                  at long range (real over 200 m): break only. The old E21-002 case becomes a MUST cook-off.
+            N-515 DONE [T] 08:47 2026-12-06 launcherfix round 3 [V file, T game]: owner "Auto deploy
+                  smoke should be off by default". Before: vehicle auto smoke was ON for every launcher vehicle
+                  (no robz_asv_off tag = ON; player, AI, bot and mission units alike; the bots use it only through
+                  this default, they never press the button). Squad auto smoke (infantry) was already OFF for
+                  everyone: only the button order readies a grenade (tag robz_auto_smoke); bots never use it.
+                  Now: a player vehicle (user_control) is OFF until its button sets tag robz_asv_on; the first
+                  press says Auto smoke ON (it said OFF before). AI and bot vehicles unchanged (ON). vehicle.inc
+                  define robz_asv (button and robz_asv_go), robz_asv.inc header, actionbar.inc hint ("OFF from the
+                  start for your own vehicles"). Infantry: no change needed. Alert robz_asv_on_off_both. ialint:
+                  same 25 findings (line shifts only). BALANCE 0zzzzzzzM.
+            N-516 TEST 08:47 2026-12-06 launcherfix round 3 game checks: own Pz IV H with launchers, hit by a
+                  75 mm AP that pierces: no smoke; press the button once: "Auto smoke ON", next pierce: smoke 5 s
+                  or more later; press again: "Auto smoke OFF", no smoke. An AI / bot launcher vehicle: smoke after
+                  a pierce without any press. A vehicle placed for the player in a mission: OFF. A player vehicle
+                  taken over by the AI keeps robz_asv_off from its last player state [I]. game.log: no ROBZ-ALERT
+                  robz_asv_on_off_both. Squad auto smoke: men without the order never drop smoke.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

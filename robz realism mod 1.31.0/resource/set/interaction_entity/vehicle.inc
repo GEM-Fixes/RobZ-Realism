@@ -156,7 +156,20 @@
 (define "robz_asv"
 	{on "robz_auto_smoke_vehicle" overload	; the ON/OFF button (interface/action/auto_smoke_vehicle.set)
 		{tags add "robz_asv_has"}
-		{if tagged "robz_asv_off"
+		; 2026-12-06 owner (launcherfix round 3): "Auto deploy smoke should be off by default": a player vehicle (user_control) is OFF until the
+		;   button sets tag robz_asv_on; the first press turns it ON and says so. AI and bot vehicles keep the old rule
+		;   (no robz_asv_off = ON). Was: every vehicle ON by default, the first press turned it OFF.
+		{if user_control
+			{if tagged "robz_asv_on"
+				{tags remove "robz_asv_on"}
+				{tags add "robz_asv_off"}
+				{damage_report "smoke_launcher" "component/robz_asv_off"}
+				else
+				{tags add "robz_asv_on"}
+				{tags remove "robz_asv_off"}
+				{damage_report "smoke_launcher" "component/robz_asv_on"}
+			}
+			else tagged "robz_asv_off"
 			{tags remove "robz_asv_off"}
 			{damage_report "smoke_launcher" "component/robz_asv_on"}	; 2026-12-05 owner: "Are all the actions have proper descriptions now?" "And are localized": text moved to localization dlg_ingame/mod/component.inc, was the plain text Auto smoke ON
 			else
@@ -223,6 +236,13 @@
 		}
 	}
 	{on "robz_asv_go" overload
+		; 2026-12-06 owner (launcherfix round 3): "Auto deploy smoke should be off by default": a player vehicle is ON only with tag robz_asv_on
+		;   (set by its button); robz_asv_off is set here to match, so the wait and launch gates below read it. AI and bot
+		;   vehicles are not touched (ON unless robz_asv_off). Was: no such line, every vehicle ON by default.
+		; ALERT robz_asv_on_off_both: a vehicle carries robz_asv_on and robz_asv_off at once (only the button sets them,
+		;   always one of the two); the player state robz_asv_on wins for a player vehicle.
+		{if tagged "robz_asv_on" {if tagged "robz_asv_off" {con "ROBZ-ALERT robz_asv_on_off_both: a vehicle had both robz_asv_on and robz_asv_off, robz_asv_on wins for a player vehicle, in vehicle.inc define robz_asv robz_asv_go"}}}
+		{if user_control {if tagged "robz_asv_on" {tags remove "robz_asv_off"} else {tags add "robz_asv_off"}}}
 		{if not tagged "robz_asv_off"
 			{if not tagged "robz_asv_cd"
 				{if not tagged "%last"

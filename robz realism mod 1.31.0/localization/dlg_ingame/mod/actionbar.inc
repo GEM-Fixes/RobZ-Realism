@@ -57,9 +57,10 @@
 ;   ground click. Was: name "Vehicle auto smoke ON/OFF"; usage "Select one vehicle, click the button, then any point on
 ;   the ground. The message over the vehicle says ON or OFF. With more than one vehicle selected the click does nothing.
 ;   Rifle and machine gun fire never sets it off"
+; 2026-12-06 owner (launcherfix round 3): "Auto deploy smoke should be off by default": action text was "ON from the start."
 {"auto_smoke_vehicle" "Vehicle Auto Smoke ON/OFF"}
 {"auto_smoke_vehicle"
-{"action" "Switches the automatic smoke launch of this vehicle on or off. ON from the start. When ON, the vehicle fires its smoke launchers by itself about half a second after a hit that goes through, a shell hit big enough to hurt it, or a heavy blast; at most once every 20 seconds, while charges are left and the crew can work the launcher"}
+{"action" "Switches the automatic smoke launch of this vehicle on or off. OFF from the start for your own vehicles, the first click turns it ON (vehicles of the computer keep it ON). When ON, the vehicle fires its smoke launchers by itself about half a second after a hit that goes through, a shell hit big enough to hurt it, or a heavy blast; at most once every 20 seconds, while charges are left and the crew can work the launcher"}
 {"usage" "Select one vehicle and click the button: it switches at once, there is no target click. The message over the vehicle says Auto smoke ON or Auto smoke OFF; a vehicle without launchers says so. With more than one vehicle selected the button does nothing. Rifle and machine gun fire never sets it off"}
 }
 {"call_84_smoke" "25LB Smoke Barrage"}

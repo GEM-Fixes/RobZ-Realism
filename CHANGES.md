@@ -11,6 +11,21 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Vehicle auto smoke OFF by default for the player (2026-12-06, not run)
+
+Owner 2026-12-06: "Auto deploy smoke should be off by default". Job launcherfix round 3. BALANCE 0zzzzzzzM.
+- vehicle.inc define robz_asv: a player vehicle with smoke launchers starts with auto smoke OFF; its button turns
+  it ON (tag robz_asv_on) and OFF again. AI and bot vehicles keep it ON. Button hint says so (actionbar.inc).
+- Squad auto smoke was already OFF until ordered: no change.
+- New alert robz_asv_on_off_both (notes/robz-script-alerts.md).
+
+## Launchers: any piercing round cooks a loaded one off, no blast cook-off (2026-12-06, not run)
+
+Owner 2026-12-06 (N-513): "yes". Job launcherfix round 2. BALANCE 0zzzzzzzL.
+- robz_rocket_launchers.inc: any round that pierces the tube of a loaded launcher cooks it off, rifle and MG
+  rounds and fragments too (the class 2 test is commented out); a blast on a tube no longer cooks it off (line
+  commented out), it still breaks it. One rifle or MG ball round on the rails can now set off a loaded Katyusha.
+
 ## Launcher cook-off needs a pierce; light tank big HE row once (2026-12-06, not run)
 
 Owner 2026-12-06 (N-511): "yes but it should require penetration of the ammo if it's loaded as the cutoff

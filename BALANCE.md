@@ -14,6 +14,8 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzM. Vehicle auto smoke OFF by default for the player; AI and bots unchanged (2026-12-06)
+0zzzzzzzL. Rocket launchers: any round that pierces the tube cooks a loaded one off; no blast cook-off (2026-12-06)
 0zzzzzzzK. Light tanks: second shell_big fg hit row dropped, a big HE hit rolls once (2026-12-06)
 0zzzzzzzJ. Rocket launcher cook-off on a direct hit needs the round to pierce the tube (2026-12-06)
 0zzzzzzzI. Hit popups once per hit; first effect test run diagnosed, no chance changed (2026-12-06)
@@ -189,6 +191,43 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
 
+## 0zzzzzzzM. Vehicle auto smoke OFF by default for the player; AI and bots unchanged
+
+Owner 2026-12-06: "Auto deploy smoke should be off by default". Job launcherfix round 3.
+Records: E:/arsenal-tmp/wave23/launcherfix.records.md.
+Not run in the game [T]. Files: set/interaction_entity/vehicle.inc (define robz_asv), robz_asv.inc (comment),
+localization/dlg_ingame/mod/actionbar.inc (hint).
+
+| unit with smoke launchers               | now                  | was                          |
+|-----------------------------------------|----------------------|------------------------------|
+| player vehicle (incl. mission-placed)   | OFF until the button | ON from the start            |
+| first press of the button (player)      | ON                   | OFF                          |
+| AI / bot vehicle                        | ON (never pressed)   | the same                     |
+| squad auto smoke (infantry), anyone     | OFF until the order  | the same                     |
+
+Triggers, countdown, cooldown and charges unchanged.
+## 0zzzzzzzL. Rocket launchers: any round that pierces the tube cooks a loaded one off; no blast cook-off
+
+Owner 2026-12-06 (N-513): "yes" (the penetration cutoff covers the blast line and rifle / MG rounds that pierce).
+Job launcherfix round 2. Records: E:/arsenal-tmp/wave23/launcherfix.records.md. Not run in the game [T].
+File: set/interaction_entity/robz_rocket_launchers.inc (blocks robz_rl and m4calliope). Builds on 0zzzzzzzJ.
+
+| hit on a loaded launcher tube           | now                  | was (0zzzzzzzJ)              |
+|-----------------------------------------|----------------------|------------------------------|
+| rifle / MG round or fragment, pierces   | breaks, cook-off 1.0 | breaks, no cook-off          |
+| class 2+ round that pierces             | breaks, cook-off 1.0 | the same                     |
+| any round that does not pierce (all HE) | breaks, no cook-off  | the same                     |
+| blast E over 4 on a tube                | breaks, no cook-off  | breaks, cook-off 1.0         |
+| empty launcher (rl_fired)               | breaks only          | the same                     |
+
+Consequence [I from the tables, T game]: 7.92 / 7.62 / .303 rifle and MG ball pierce 6.1 mm close in, 4.6 at real
+300 m, 3 at 690 m, 0 past game 165 (rifle.pattern, mgun.pattern); AP rounds 12-13.6 mm. So ball pierces the 2 mm
+rails (BM-13, BM-8-48, BM-31, Calliope tubes) and 2.5 mm (BM-8-24) at every range it reaches, the 3 mm tubes
+(Nebelwerfer 41) out to about real 690 m, the 5 mm crates and tubes (28/32 cm Nebelwerfer, SdKfz 251 Stuka, swg41,
+zgkw303f) out to about real 200 m; AP pierces all of them. A square hit is the best case; a slanted hit needs more.
+Most SMG and pistol rounds (1.9 mm and less) do not pierce 2 mm. So one rifle or MG round on the rack can now set
+off every loaded rocket launcher that carries robz_rlck; Land Mattress and Type 4 (robz_rl_nock) still only break.
+No chance, event count or blast figure changed.
 ## 0zzzzzzzK. Light tanks: second shell_big fg hit row dropped, a big HE hit rolls once
 
 Owner 2026-12-06: "yes" (Set 226, N-501). Job launcherfix. Records: E:/arsenal-tmp/wave23/launcherfix.records.md.

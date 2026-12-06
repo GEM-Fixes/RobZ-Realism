@@ -33,8 +33,16 @@
 ;   that touched a tube cooked the rockets off, pierced or not. Bullets, fragments and every other hit still only
 ;   break the launcher. Casing of the rocket: no own volume in the models (bm13.mdl has none), so the tube volume
 ;   is the only plate the round must pass [I]; no casing figure added. Chances unchanged.
+; 2026-12-06 owner (N-513, launcherfix round 2): "yes" to: the penetration cutoff covers both parts. So ANY round that pierces
+;   the tube of a loaded launcher cooks it off, class under 2 too (rifle, MG, fragments): the class 2 test is
+;   commented out in robz_rl_hit_round (was: class 2 and up only; the lines above about class 2 and "bullets only
+;   break" are kept as history). And a blast on a tube no longer cooks it off by itself: the min_energy 4 line is
+;   commented out in both blocks (was: cook-off chance 1); the blast break stays. A fragment of a burst that pierces
+;   the tube goes through {on pierce} like any round. Only the engine bullet code raises pierce (eBullet.cpp:890,
+;   always with a bullet; a quoted {call "pierce"} is a different, custom event), so no guard is needed. Chance 1.
 ;   cook-off, blast              min_energy 4              blast energy on a tube volume (the line the nebelwerfer
 ;                                                          block of cannon.inc already uses on the body); chance 1
+;                                                          2026-12-06 N-513: OFF, line commented out (see above)
 ;   loaded                       not tagged rl_fired       rl_fired is set by the first shot of a salvo; it is taken
 ;                                                          off robz_rlt_<s> + 5 s after the last shot if any explosive
 ;                                                          is still aboard (the crew reloads from it)
@@ -51,6 +59,7 @@
 ; ---- runtime tags --------------------------------------------------------------------------------------------------
 ;   rl_fired    fired since the last reload (counted empty)        rl_cooked   the load has cooked off (once)
 ;   rl_hi       one test: the round is over the direct-hit line    rl_s1..rl_s24  cook-off event slots still to run
+;               (rl_hi not used since 2026-12-06 N-513: the class test is commented out)
 ;
 ; ---- alerts --------------------------------------------------------------------------------------------------------
 ; ALERT robz_rl_no_component: a launcher tube was hit but the launcher component is missing (neither working, broken
@@ -191,12 +200,14 @@
 	{if stuff "fg"
 		{con "ROBZ-ALERT robz_rl_pierce_fg: an fg (HE) round pierced a launcher tube, read as never possible, the cook-off test runs for it, in robz_rocket_launchers.inc robz_rl_hit_round"}
 	}
-	{tags remove "rl_hi"}
-	("robz_rgb_ge2" t(rl_hi))
-	{if tagged "rl_hi"
-		{tags remove "rl_hi"}
+	; 2026-12-06 owner (N-513, launcherfix round 2): "yes": any round that pierces the tube runs the cook-off, also class under 2.
+	;   Was: the class 2 test below (robz_rgb_ge2), now commented out, not deleted.
+	;{tags remove "rl_hi"}
+	;("robz_rgb_ge2" t(rl_hi))
+	;{if tagged "rl_hi"
+	;	{tags remove "rl_hi"}
 		("robz_rl_cook_try")
-	}
+	;}
 )
 
 {"robz_rl"
@@ -222,7 +233,7 @@
 		{if tagged "robz_rl_on"
 			{if volume "gun"
 				{if min_energy 0.0002 ("robz_rl_break_gun")}
-				{if min_energy 4 ("robz_rl_cook_try")}
+				;{if min_energy 4 ("robz_rl_cook_try")}	; 2026-12-06 owner (N-513, launcherfix round 2): "yes": a burst on a tube no longer cooks it off by itself, only a piercing fragment does (on pierce). Was: active, chance 1
 			}
 		}
 	}
@@ -277,7 +288,7 @@
 		{if tagged "robz_rl_on"
 			{if volume "guns"
 				{if min_energy 0.0002 ("robz_rl_break_guns")}
-				{if min_energy 4 ("robz_rl_cook_try")}
+				;{if min_energy 4 ("robz_rl_cook_try")}	; 2026-12-06 owner (N-513, launcherfix round 2): "yes": a burst on a tube no longer cooks it off by itself, only a piercing fragment does (on pierce). Was: active, chance 1
 			}
 		}
 	}
