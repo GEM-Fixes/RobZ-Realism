@@ -6,7 +6,8 @@
 // deploy removes it). The pak is copied to the backup folder first; nothing is written inside the mod folder.
 //
 // usage: node build/deploy/pakpatch.js --pak <file.pak> --list <file with one resource-relative path per line>
-//          [--src <loose mod folder>] [--tools <ARSENAL tools dir>] [--backup <dir>] [--no-trailing] [--write]
+//          [--src <loose mod folder>] [--tools <ARSENAL tools dir>] [--backup <dir>] [--no-trailing] [--add] [--write]
+//   --add: names that are not in the pak yet are added as new entries (without it they stop the run).
 //   paths in the list: relative to <mod>/resource, the pak role folder first (entity/..., set/...), forward slashes.
 //   without --write: says what it would do.
 // Limits: pak under 4 GB and under 65535 entries (no zip64); every name must already be in the pak.
@@ -49,7 +50,11 @@ for (let p = 0, i = 0; i < total; i++) {
   p += len;
 }
 const missing = [...want.keys()].filter(n => !dropped.has(n));
-if (missing.length) throw new Error('not in the pak: ' + missing.join(', '));
+if (missing.length && !has('--add')) throw new Error('not in the pak (use --add for new files): ' + missing.join(', '));
+// --add: a name that is not in the pak yet becomes a new entry (a file added to the loose tree after the deploy)
+for (const n of missing) dropped.set(n, { name: want.get(n), rec: null, added: true });
+const totalNew = total + missing.length;
+if (totalNew >= 0xFFFF) throw new Error('too many entries for this tool (zip64 needed)');
 
 // ---- build the new entries (stripped text, deflated, same entry name as before)
 const dosTime = d => ((d.getFullYear() - 1980) << 25 | (d.getMonth() + 1) << 21 | d.getDate() << 16 | d.getHours() << 11 | d.getMinutes() << 5 | d.getSeconds() >> 1) >>> 0;
@@ -77,7 +82,7 @@ for (const [low, d] of dropped) {
 }
 const newCd = Buffer.concat([...kept, ...recs]);
 const end = Buffer.alloc(22);
-end.writeUInt32LE(0x06054b50, 0); end.writeUInt16LE(total, 8); end.writeUInt16LE(total, 10);
+end.writeUInt32LE(0x06054b50, 0); end.writeUInt16LE(totalNew, 8); end.writeUInt16LE(totalNew, 10);
 end.writeUInt32LE(newCd.length, 12); end.writeUInt32LE(off, 16);
 const out = Buffer.concat([...parts, newCd, end]);
 
@@ -95,7 +100,7 @@ fs.writeSync(fd, out, 0, out.length, cdOff);
 fs.ftruncateSync(fd, cdOff + out.length);
 fs.closeSync(fd);
 const list = pak.list(pakFile);
-if (list.filter(x => !x.name.endsWith('/')).length !== total && list.length !== total) throw new Error('entry count changed: ' + list.length);
+if (list.filter(x => !x.name.endsWith('/')).length !== totalNew && list.length !== totalNew) throw new Error('entry count changed: ' + list.length);
 let bad = 0;
 for (const [low] of dropped) {
   const ent = list.find(x => x.name.toLowerCase() === low);
@@ -106,6 +111,6 @@ for (const [low] of dropped) {
   if (Buffer.compare(got, r.changed ? r.out : raw) !== 0) { bad++; console.log('  MISMATCH ' + ent.name); }
 }
 // a few untouched entries still read
-for (const i of [0, Math.floor(total / 2), total - dropped.size - 1]) pak.read(list, list[i]);
+for (const i of [0, Math.floor(total / 2), kept.length - 1]) pak.read(list, list[i]);
 console.log(bad ? `  FAILED: ${bad} entries differ; restore the backup` : `  OK: ${dropped.size} entries read back equal, ${list.length} entries listed`);
 process.exit(bad ? 1 : 0);
