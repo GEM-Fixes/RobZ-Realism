@@ -31,7 +31,79 @@ Text and guards only: no chance, damage or timing value changed.
 - The engine line component/body_broken (shown by itself when the hull armour part breaks, also on a live tank)
   now says yellow "Hull Armor Broken" (was red "Hull destroyed"); mp_destroy hides it on a wreck.
 - Not changed (owner not asked): hull-broken tanks stay unselectable, mp_destroy timing, the bullet_hit order,
-  wrecks can still catch an ammunition fire. Records: E:/arsenal-tmp/wave23/popfix1.records.md. All [T].
+  wrecks can still catch an ammunition fire. Records: E:/arsenal-tmp/wave23/popfix1.records.md. All [T]
+  (N-583); open questions N-587, N-588, N-591.
+
+## Cook-off: no second cook-off on the same tank, no fuel fire on wrecks (2026-12-06)
+
+Owner 2026-12-06: "The amunition cook off keeps happening." and "same tank cook off fx multiple times". Jobs cook1
+(diagnosis) and scrfix1 (build), commit 25f0d2ec3. BALANCE 0zzzzzzzV.
+- Cause [V by reading]: a tank that cooked off at the hatches and burnt out (tag af_burn) started the slow cook-off
+  tail 250 s later with the same flash and sound, counted from the full ammunition snapshot of 11 s: the same
+  rounds burnt twice, tens of events on the wreck up to about 610 s.
+- tank/safeties/safety_fire.inc: the 250 s step no longer calls robz_ck_tail (its smoke swap stays).
+  robz_cookoff.inc robz_ck_tail refuses a tank tagged af_burn (alert robz_ck_tail_after_vent).
+- vehicle.inc burn_volume: an outside fire that reaches the engine of a wreck (tag destroyed) no longer starts a
+  fuel fire and its fuel fireballs (alert robz_fuel_fire_on_wreck). Only the two fuel fire branches are guarded;
+  other volumes of a wreck still smoke and burn as before.
+- Unchanged: a vehicle whose explosion gate is shut still gets its one slow cook-off (ends by 420 s); one
+  ammunition fire per vehicle as before. Not run in the game [T] (N-580).
+
+## Wear results: drive train hit cuts top speed; sight and fittings lines removed (2026-12-06)
+
+Owner 2026-12-06: "The wear effects like periscope and torsion bar dont actually do anything beyond text." and
+"Set it to speed low and make it 'Drive Train Damaged: Top Speed Cut'". Jobs wear1 (diagnosis) and scrfix1 (build),
+commit 25f0d2ec3, file tank/safeties/safety_modules.inc. BALANCE 0zzzzzzzV.
+- Suspension result (was: tag mod_susp_gone and red "Suspension damaged: torsion bars broken", no effect): on
+  tracked vehicles it now sets movement_limit slow, which caps every gear at 0.45 x the governed top speed for the
+  rest of the match (repairs and save / load keep it), and shows red "Drive Train Damaged: Top Speed Cut".
+  Vehicles with wheel parts get the tag only (car.inc would reset the limit). New define robz_mod_susp_apply;
+  alert robz_susp_no_running_gear.
+- Gun sight and fittings (vision blocks, periscopes, hatches): the lines "Gun sight destroyed" and "Fittings
+  damaged: ..." are removed. No script action can change vision or accuracy, so the text promised an effect that
+  cannot exist. Tag mod_sight_gone and the fittings roll stay as hooks. Engine idea (not built, no engine changes
+  for now): an action that sets a weapon spread factor or swaps the vision of a visor.
+- Transmission destroyed (found in the same check): on a transmission that was already broken the rule set the
+  flag and did nothing, and the crew then repaired it. Now it is destroyed in any case and shows "Transmission
+  destroyed"; a repair truck cannot bring it back.
+- Not changed: an engine that is already broken stays repairable after an engine wear hit (N-593). Not run in the
+  game [T] (N-581).
+
+## Rifle and pistol rounds no longer count toward "Degraded" (2026-12-06)
+
+Owner 2026-12-06: "Halftracks still show the % degraded from rifle fire". Jobs degr1 (diagnosis) and scrfix1
+(build), commit 25f0d2ec3. BALANCE 0zzzzzzzV.
+- Cause [V]: tank/safeties/penetration_safety.inc (block "tank": tanks, half-tracks, carriers, armoured cars and
+  prime movers with prop tank) added 1 point for every bullet that pierced a body, turret or engine volume, with no
+  calibre test. With the real plates (open tops and inner faces 0.1 mm) rifle rounds pierce: 10 % "Degraded" per
+  pierce, crew bail at 10, knock-out at 11.
+- Now only HMG rounds (stuff hmgun or bullet15) add to the count; pistol and rifle calibre (ball, AP, incendiary,
+  Kurz, carbine) add nothing and print no "Degraded". AT rifles and shells unchanged. Tag pc_hm, alert
+  robz_pierce_count_tag_stale.
+- Not changed (owner question N-586): the class bullet rows still roll body break 0.05 and body destroy 0.0225 per
+  rifle body pierce, and crew kill 0.10 per seat. Not run in the game [T] (N-582).
+
+## US 203 mm HE shell shows its name (2026-12-06)
+
+Owner 2026-12-06: "the US 203 HE shell is missing localization". Main session, commit f407b2df6.
+- The item is "bullet203 us" (set/stuff/shell/bullet203.us.ammo); the text key was "bullet203 us fg", which no
+  item forms, so the shell showed no name. localization/desc/mod/ammo/usa/shell.inc now has the key
+  "bullet203 us" with the text "203mm HE M106 Shell"; the old key stays, with the same text.
+- No game value changed. Not seen in the game yet [T] (N-585).
+
+## Command panel: holster and take on the attack tab; two smoke buttons on the main tab (2026-12-06)
+
+Owner 2026-12-06: "holster and take actions can be moved to the target action group". Jobs actgrp1 (diagnosis)
+and actgrp2 (build), commit 7d58bdbda. Files resource/set/panel_control/right_useitem.set, right_attack.set and
+right_main.set. Layout only: no action added, removed or renamed, so multiplayer is not affected [I].
+- Holster (gc_cp_state_weapon) and take (collect) left the fortification tab for the attack tab, in fixed cells:
+  holster column 4 row 1, take column 4 row 2 (cells 3 0 and 3 1), greyed for soldiers when not available.
+- That took the last free soldier cells of the attack tab, so "smoke on self" (throw_smoke_mass_on_self) and
+  "auto smoke" (auto_throw_smoke_mass) moved to the main tab with no fixed cell: they fill the first free cells
+  after the 84 smoke call. A fixed cell there could clash with a vehicle button on a mixed selection (the engine
+  does not keep file order for two buttons on one cell). The other two smoke buttons stay on the attack tab, row 3.
+- Vehicles: the attack tab is unchanged (smoke launcher, burst mode, auto smoke); the greyed holster no longer
+  shows in their fortification tab. uilint: no panel finding. Not run in the game [T] (N-584).
 
 ## Editor spawn-all sweep: 5 crashing entities fixed, 0 crashes in 6249 entity names (2026-12-06)
 

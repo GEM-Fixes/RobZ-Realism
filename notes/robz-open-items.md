@@ -1451,6 +1451,9 @@ N-47  Safety rework W3 + W4 back 2026-11-29 (not run in the game; ialint exit 0,
          gun barrel, gearbox, engine (stay broken; a repair truck does not bring them back).
          Sight and torsion bars: tag and report only, no effect yet (add_view and
          movement_limit untested). Not built: cooling (waits on the blast choice), radio.
+         2026-12-06 note (notes10): sight and fittings lines removed, the suspension result now caps top speed
+         (movement_limit slow, tracked only); add_view is an effect action and can never change a sight. See
+         N-581 and BALANCE 0zzzzzzzV.
          All chances but the fittings are the job's picks [I]: Q-62, 2.
       b  W4: the engine gives a script no sign that a shell burst inside the plate
          (eBullet.cpp:879-886). Taken as: an HE hit in the heavy or worst band with no pierce
@@ -9301,6 +9304,10 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
             N-525 TEST 11:01 2026-12-06 r3notes: a shot with more than about 4 popups loses the oldest before the
                   picture ("70% Degraded From Total Damage", "Crew injured"). Mod popup lifetime not changed; the
                   log is the record. Owner call if popups should stay longer.
+                  19:36 2026-12-06 explained by popup1 [I from V source]: the same vehicle and the same part tag
+                  within 1 s replace the earlier line (ui_damage_report.cpp:151-171); "Penetration", "N% Degraded",
+                  "Early Bailing" and the total-damage knock-out all used the tag penetration. popfix1 puts the end
+                  lines on their own tag "end", and rifle rounds no longer print "Degraded" (N-582, N-583).
             N-526 TEST 11:01 2026-12-06 r3notes: E22 keeps the MUST-NOT handler robz_gw_ko (outside batch 1):
                   check it is not a roll called on every burst before batch 2.
             N-527 TEST 11:01 2026-12-06 r3notes: batches 2-4 not run; the full plan has 28 source failures
@@ -9567,6 +9574,129 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   from N-554): keep or remove. Owner: "Note everything else and leave it for now". Left in place.
             N-579 HELD 18:33 2026-12-06 owner parked: pak backups under build/deploy/backup, about 23 GB (6 folders:
                   2026-12-06_162753 and 5 pakpatch-2026-12-06*), stay until the owner says. Related: N-562.
+            N-580 TEST 19:36 2026-12-06 scrfix1 (cook1; owner "same tank cook off fx multiple times"), commit 25f0d2ec3,
+                  in the game copy by pakpatch, not run. Game checks [T]:
+                  - Pz IV H, AP into the turret rack until "Burnt out" (af_burn): flash and sound 0-25 s only, then
+                    nothing for 11 min; game.log no ROBZ-ALERT robz_ck_*.
+                  - Half-track knocked out with the explosion gate shut: one slow cook-off, ends by 420 s.
+                  - Molotov or flamethrower on a burnt tank: no tank_fuel_die fireballs, no repeated crew line;
+                    robz_fuel_fire_on_wreck may print (that is the guard catching it).
+                  Records: E:/arsenal-tmp/wave23/cook1.records.md, scrfix1.records.md part 1.
+            N-581 TEST 19:36 2026-12-06 scrfix1 (wear1; owner "Set it to speed low ..."), commit 25f0d2ec3, in the game
+                  copy, not run. Game checks [T]:
+                  - W1-1 Cromwell (or any tracked tank): console sp_drive <uid> shows limit fast before the hit.
+                  - W1-2 HE into the hull (bands h / d) until red "Drive Train Damaged: Top Speed Cut": sp_drive shows
+                    limit slow; a fast move on a flat road tops out at about 0.45 x the governed top (Cromwell about
+                    19 km/h); direct drive and reverse are capped too.
+                  - W1-3 repair truck on tracks and transmission, then save and load: the cap stays.
+                  - W1-4 same hits on an armoured car (ba64): no line, no cap, no robz_susp_no_running_gear.
+                  - W1-5 two-PC multiplayer: no desync (movement_limit is a lockstep action [I]).
+                  - W1-6 / W1-7 turret front and other HE hits: no "Gun sight destroyed", no "Fittings damaged".
+                  - Transmission: break it with a light hit, then land a wear roll: "Transmission destroyed", the
+                    repair truck cannot fix it, no robz_module_destroyed_repaired line.
+                  Records: E:/arsenal-tmp/wave23/wear1.records.md, scrfix1.records.md part 2.
+            N-582 TEST 19:36 2026-12-06 scrfix1 (degr1; owner "Halftracks still show the % degraded from rifle fire"),
+                  commit 25f0d2ec3, in the game copy, not run. Game checks [T]:
+                  - Sd.Kfz. 251/1 and M3 under a rifle squad and an MG 34 (ball) at game 30 m for 2 minutes, aimed
+                    into the open top: no "Degraded", no total-damage knock-out; the crew is still hit.
+                  - MG 42 SmK AP at game 20 m on the 251 side: no "Degraded".
+                  - Sd.Kfz. 7 under rifle fire: no "Degraded"; the engine may stop (class row), repairable.
+                  - .50 M2 or DShK on a 251 side at game 50 m: "10% Degraded", "20% ..." still show (HMG counted).
+                  - PTRD on a 251: +2 per pierce as before; shell pierces on a tank unchanged.
+                  - game.log: no robz_pierce_count_tag_stale.
+                  Records: E:/arsenal-tmp/wave23/degr1.records.md, scrfix1.records.md part 3.
+            N-583 TEST 19:36 2026-12-06 popfix1 (popup1; owner "knocked out can pop up after hull destroyed"), commit
+                  6b46df61d, in the game copy, not run. Game checks [T] (popfix1 records section 7):
+                  - game.log after load: no unknown define, unknown condition or parse error from robz_endstate.inc
+                    or entity.set.
+                  - Pierce knock-out: red "Knocked Out: Crew Bailing", about 10 s later red "Destroyed: Wreck";
+                    more AP hits on the wreck: no new line, console robz_end_ko_on_dead.
+                  - Light tank, shell_maximum HE on the body (same-tick wreck): only "Destroyed: Wreck".
+                  - Ammunition fire: "Ammunition on fire" and orange "Knocked Out: On Fire, Crew Bailing"; on a
+                    wreck only "Wreck On Fire".
+                  - Fuel fire chain: orange fire line at 2-6 s, wreck line at 13 s; a later ammo fire: Wreck On Fire.
+                  - Burn-out (explosion gate shut): one orange line, wreck line at 7 s. Explosion: "Destroyed: Wreck".
+                  - Survivable bail: yellow "Crew Bailing: Vehicle Intact"; 20 s later, crew not back: grey
+                    "Abandoned: Can Be Recrewed"; crew back: no grey line. A bail after a same-hit knock-out: no
+                    yellow line, console robz_end_bail_on_dead.
+                  - All crew killed by pierce rolls, tank intact: grey line about 0.5 s later; recrewing works.
+                  - Worn hull armour on a live tank: yellow "Hull Armor Broken"; a wreck shows no "Hull Armor Broken"
+                    (the mp_destroy wipe assumes the engine line is made inside the destroy command [I]).
+                  - No "N% Degraded" or "Early Bailing" on a knocked-out tank or a wreck.
+                  - Gun and Karl quiet deaths: red "Knocked Out: Crew Bailing" (Karl then "Destroyed: Wreck").
+                  The cook1 side finds (ammo fire line on a burnt-out wreck, repeated crew line from fuel_fire_2, two
+                  "Burnt out" lines) fall under these guards [I]; check them in the same run.
+            N-584 TEST 19:36 2026-12-06 actgrp2 (owner "holster and take actions can be moved to the target action
+                  group"), commit 7d58bdbda, in the game copy, not run. Game checks [T] with a rifleman with smoke
+                  grenades, an engineer squad with kits, a tank, a towed gun with tractor, soldiers and a tank together:
+                  - Attack tab: holster column 4 row 1, take column 4 row 2, two smoke buttons in row 3; holster
+                    toggles, take picks up.
+                  - Main tab: smoke on self and auto smoke shown for soldiers; call_84_smoke keeps its place.
+                  - Tank: attack tab unchanged (smoke launcher, burst mode, auto smoke), no holster anywhere.
+                  - Fortification tab: no holster, no take.
+                  - game.log: no "Unknown control panel item", no "Unknown condition term".
+                  Records: E:/arsenal-tmp/wave23/actgrp1.records.md, actgrp2.records.md.
+            N-585 TEST 19:36 2026-12-06 main session (owner "the US 203 HE shell is missing localization"), commit
+                  f407b2df6, in the game copy, not run. Check [T]: the US 203 mm HE round shows "203mm HE M106 Shell"
+                  in the inventory and the ammo tooltip of the US 8 inch gun. The old key "bullet203 us fg" stays and
+                  forms no item (harmless). Other text keys that no item forms were not searched.
+            N-586 Q 19:36 2026-12-06 degr1 Q1: rifle and pistol body pierces still roll body break 0.05
+                  (pierce_body__body_brake) and body destroy 0.0225 (pierce_body__body_destroy) in the class bullet
+                  rows of the four tank class files (tank_armoredcar.inc sac_pis / sac_rb / sac_rap / sac_rinc and
+                  the same rows in tank_light / tank_medium / tank_heavy.inc), on 0.1 mm inner faces too: about 7 in
+                  100 rifle pierces of a body face end a half-track. Set both to 0 for the rifle and pistol classes
+                  and keep the crew and engine odds? Pick: remove them for rifle and pistol (a rifle round does not
+                  break the plate; crew losses come from the bullet hitting men).
+            N-587 Q 19:36 2026-12-06 popup1 Q3: a body break (tank.inc 476-503) sends the crew out and the tank is never
+                  selectable again; it shows only yellow "Hull damaged". Show it as an intact bail ("Crew Bailing:
+                  Vehicle Intact") and give select back through crew_bail_timer, or as a knock-out? Pick: intact bail
+                  and select back (a behaviour change, its own job).
+            N-588 Q 19:36 2026-12-06 popup1 Q4: mp_destroy sets the tag destroyed only 2 s late, and bullet_hit
+                  (tank.inc about 1589) wrecks the vehicle before the spall rows of the same hit run. Change that
+                  order (a behaviour change)? Pick: a later job; the robz_end tag already hides the wrong popup.
+            N-589 Q 19:36 2026-12-06 cook1 alternative, not chosen: keep the slow tail after a fast cook-off but start
+                  it at 25 s (delay 250 -> 25 in safety_fire.inc robz_af_tl), so it is one cook-off that tapers off and
+                  not a second one 4 minutes later. Built instead: no tail (commit 25f0d2ec3). Pick: keep as built.
+            N-590 Q 19:36 2026-12-06 wear1 alternative, not chosen: turn the gun sight hit into a repairable
+                  elevation-drive break (vertical_drive; the repair branch in tank.inc already gives gun_rot back). A
+                  real effect, but it changes what the result means. Built instead: sight line removed, tag
+                  mod_sight_gone kept. Pick: keep as built.
+            N-591 Q 19:36 2026-12-06 popup1 Q1: script popups (damage_report) show only to the player who owns the
+                  vehicle, never to the enemy and most likely not to allies (eIA_Actor.cpp:1019, limits INT-16) [V];
+                  an abandoned vehicle keeps its owner until leave_unit sets player -1 at 15 s. Engine rule, no data
+                  fix. Engine idea (one line, not built: no engine changes for now): a damage_report option that
+                  also shows the line to allies or to all players. Pick: accept, own units only.
+            N-592 Q 19:36 2026-12-06 degr1 Q2: an HMG round (12.7-15 mm) that passes only an open-top 0.1 mm face still
+                  adds to the damage count (the script cannot see which face was passed). Pick: keep counting HMG
+                  for now; revisit with the wear plan 59.2.
+            N-593 Q 19:36 2026-12-06 wear1 5.2: robz_mod_engine skips an engine that is already broken ({if work
+                  "engine"}), so a wear hit on a broken engine leaves it repairable; the transmission had the same
+                  gap and is fixed (N-581). Make the engine permanent the same way? Pick (notes10, the record gave
+                  none): yes, the same form as the transmission fix.
+            N-594 NOTE 19:36 2026-12-06 wear1 / cook1 / scrfix1 side finds, no action planned:
+                  - robz_mod_fittings now only adds and removes the scratch tag mod_hit (its line is gone); kept as a
+                    hook, its five calls can go later.
+                  - Vehicles with wheel parts (armoured cars, half-tracks with prop tank) get no suspension cap:
+                    car.inc check_work_mover writes movement_limit fast again on move, wheel break and repair.
+                  - On the 32-bit mowas2 exe the gear scaling of AS64 PR #24 is absent: the cap holds for ordered
+                    moves, a directly driven tank may pass it [I].
+                  - If the owner wants the suspension repairable later: a track branch in tank.inc {on repair} that
+                    removes mod_susp_gone and sets movement_limit fast (wear1 4.1).
+                  - Vehicles with the explosion gate shut (robz_nx_burnout) keep one slow cook-off, events 15-360 s
+                    with the same flash and sound; if the owner still sees repeats on such a vehicle, this is the
+                    path (cook1 A2).
+                  - scrfix1 guarded only the two fuel fire branches of burn_volume, not the whole block, so other
+                    volumes of a wreck still smoke and burn.
+            N-595 NOTE 19:36 2026-12-06 actgrp1 / actgrp2 side finds, no action planned:
+                  - Two buttons on one cell with equal priority: the engine sort is not stable, so file order is not
+                    kept (eGC_PanelControl.cpp ItemOrder) [V source]; actgrp1 had said "else file order".
+                  - Main-tab overlaps of vehicle items (gun_mode, supply, cannon, enginetoggle, commander_hatch,
+                    attach on cells 2 0 / 3 0 / 2 2) are base game design, not touched.
+                  - The mod "# v a l o u r" carries its own set/panel_control/right_*.set: with RobZ, load order
+                    decides which panel wins. The RobZ-compatible UI pak has no panel files (no clash).
+                  - uilint on the mod: 21 WARN_ACTION_SET_MP_MISMATCH on action files, none in the panel files; not
+                    looked at.
+                  - Hotkeys unchanged: the default keys.set binds neither weapon_prepare nor collect.
                   Results: to be added here. Not started: armorview gap L-22 (tool job, after the wave),
                   sdkfz7_2 (its body1.vol is not in the mod folder).
             N-176 RESULT 2026-12-04 loadgate C built, owner: "set blast loads thresholds and sizes based on

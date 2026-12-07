@@ -1276,3 +1276,22 @@ the game [T]; none of these should print in a normal match.
 | robz_pierce_count_tag_stale | tank/safeties/penetration_safety.inc {on   | tag pc_hm (HMG round marker for the      |
 |                             | pierce}, bullet branch, first line (one    | damage count) was still set at the next  |
 |                             | tag test per bullet pierce)                | bullet pierce; removed, count goes on    |
+
+## End-state popups, popfix1 (main mod, set/interaction_entity/robz_endstate.inc, 2026-12-06)
+
+Owner 2026-12-06: "Sometimes the scripts text popups dont make it clear when a tank is dead or crew bails and its
+about to die." and "knocked out can pop up after hull destroyed". Diagnosis E:/arsenal-tmp/wave23/popup1.records.md,
+build E:/arsenal-tmp/wave23/popfix1.records.md. Nothing has run in the game [T]. Both alerts are EXPECTED in play
+(later hits and fires on wrecks, a spall row one tick after a wreck): they log the old wrong popup, not an error.
+
+| alert                       | where                                      | means                                    |
+|-----------------------------|--------------------------------------------|------------------------------------------|
+| robz_end_ko_on_dead         | robz_endstate.inc define robz_end_ko,      | a knock-out line was asked on a vehicle  |
+|                             | first test (one tag test per knock-out     | that already has its end line (tag       |
+|                             | line asked)                                | robz_end): no popup; the old bug path    |
+|                             |                                            | "knocked out after hull destroyed"       |
+| robz_end_bail_on_dead       | robz_endstate.inc define robz_end_bail,    | an intact-bail line (Crew Bailing:       |
+|                             | first and second test (two tag tests per   | Vehicle Intact) was asked on a vehicle   |
+|                             | bail line asked)                           | with an end line or tagged destroyed: no |
+|                             |                                            | popup (the delayed bail after a same-hit |
+|                             |                                            | knock-out, path h)                       |

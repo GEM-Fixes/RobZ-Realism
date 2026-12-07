@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzV. Drive train hit caps top speed; rifle rounds off the damage count; one cook-off per tank (2026-12-06)
 0zzzzzzzU. No balance change: editor sweep crash fixes in 5 entities (skins, mines, bunker gun nest) (2026-12-06)
 0zzzzzzzT. No balance change: load crash fixes in 50 defs (line order, nested volume, missing bone) (2026-12-06)
 0zzzzzzzS. No balance change: Sturmkampfgruppe hero card uses short alias breeds (crash fix) (2026-12-06)
@@ -198,6 +199,47 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzV. Drive train hit caps top speed; rifle rounds off the damage count; one cook-off per tank
+
+Owner 2026-12-06: "The wear effects like periscope and torsion bar dont actually do anything beyond text.", "Set
+it to speed low and make it 'Drive Train Damaged: Top Speed Cut'", "Halftracks still show the % degraded from
+rifle fire" and "same tank cook off fx multiple times". Jobs wear1, degr1, cook1 (diagnosis), scrfix1 (build),
+commit 25f0d2ec3. Not run in the game [T] (N-580 to N-582).
+
+| change                 | old                             | new                             | applies to           |
+|------------------------|---------------------------------|---------------------------------|----------------------|
+| suspension (drive      | tag and red line, no effect     | movement_limit slow: every gear | tracked vehicles;    |
+| train) wear result     |                                 | at 0.45 x governed top, for good| wheel parts: tag only|
+| damage count (10 =     | +1 per bullet pierce of a body, | +1 only for HMG (stuff hmgun or | block "tank": tanks, |
+| bail, 11 = knock-out)  | turret or engine volume, any    | bullet15); pistol and rifle: 0  | half-tracks, carriers|
+|                        | calibre                         |                                 | armoured cars        |
+| slow cook-off tail     | started at 250 s, events for up | none                            | tanks tagged af_burn |
+| after a fast cook-off  | to 360 s more                   |                                 |                      |
+| transmission destroyed | nothing on an already broken    | destroyed in any case, permanent| every vehicle with   |
+| (wear result)          | one, which the crew repaired    |                                 | the wear rules       |
+| gun sight, fittings    | text only                       | removed (no effect either way)  | -                    |
+
+- Drive train: 0.45 is the engine Slow fraction (Locomotion, eChassisVehicle.cpp:534-549 [V]). RobZ tank defs set
+  Normal and Fast to the governed top speed, so "slow" is the only level that cuts. Example: Cromwell 42.67 ->
+  about 19.2 km/h [I from V]. Forward and reverse, ordered and direct drive (AS64 gear scaling,
+  eChassisVehicle.cpp:209-215 [V]); on the 32-bit mowas2 exe a directly driven tank may pass the cap [I].
+- Not a change to the governed top-speed rule: MaxSpeed and the speed blocks are unchanged; this is a damage state.
+  Not repairable on purpose (crew, repair truck and save / load keep it). Chances unchanged: hull part, h 0.2,
+  d 0.4. The 0.45 is fixed by the engine [E as a real figure]; a milder cap would need a {speed {Slow X}} line in
+  every tank def (not done).
+- Damage count: pistol and rifle pierces no longer move the count toward the 10-point bail and the 11-point
+  knock-out; before, 11 rifle pierces could end a half-track, a carrier or an Sd.Kfz. 7. HMG keeps counting, also
+  through an open-top 0.1 mm face (N-592). AT rifles (+2 per pierce) and shells unchanged. Still in force: the
+  rifle-calibre class rows (body break 0.05, body destroy 0.0225, crew kill 0.10 per seat) (N-586).
+- Cook-off: fewer late events on the wreck, same ammunition loss (the rounds already count as burnt at 11 s,
+  robz_af_burnt). Vehicles with the explosion gate shut keep their one slow cook-off. The ammunition fire chance
+  per pierce is unchanged (0.085-0.425 by band). An outside fire on a wreck no longer starts a fuel fire (owner
+  rule "fuel tanks never start a fire").
+- Transmission: now as designed in W3 (topic 0zzf): destroyed stays destroyed.
+- The W3 table and decision D2 in topic 0zzf still say sight and torsion bars have "no effect" and wait for
+  add_view / movement_limit: dated notes there point here. add_view and view are effect actions and can never give
+  a sight effect [V].
 
 ## 0zzzzzzzU. No balance change: editor sweep crash fixes in 5 entities (skins, mines, bunker gun nest)
 
@@ -6427,6 +6469,9 @@ All CRLF, ASCII, no bare LF, no apostrophes [V counted].
 | engine      | engine part, rear   | h 0.5, d 1                                | engine destroy, tag mod_engine_gone    |
 | structure   | the pool            | -                                         | KO at step 10 (W2)                     |
 
+- 2026-12-06 note (notes10): the sight and torsion bar rows are history. Since commit 25f0d2ec3 the suspension
+  result caps top speed (movement_limit slow, tracked only), the sight and fittings lines are removed and the
+  gearbox result destroys an already broken transmission too. See topic 0zzzzzzzV.
 - Fitting chances are plan A5.1 [V read]; every other figure is the job's own [I], for the owner to check.
 - Only existing flags are read or set (gun_destroyed, turret_drive_destroyed, transmission_destroyed); 3 new tags
   plus the scratch tag mod_hit. Static proof: transmission and turret_drive are in properties/tank_unarmed.ext
@@ -6447,6 +6492,8 @@ Decided by the job (for the owner to check):
 - D2 Not built: cooling (needs E >= 0.65 on the back half, a blast-energy rule against the layers that wait on the
   owner) and radio / antenna (no radio rule in AS2). Sight and torsion bars have tag and report only: add_view and
   movement_limit are not tested [T].
+  2026-12-06 note (notes10): add_view and view are effect actions and can never give a sight effect;
+  movement_limit slow is now in use for the suspension result. See topic 0zzzzzzzV.
 - D3 W4 lodged = band h / d with no pierce (the engine gives the script no other sign). A band d lodged hit keeps
   its d roll (3 steps): the roll is made before the armour test.
 - D4 Fix of a W2 gap: one burst fires blast_hit once per layer, and the first layer used to clear the part mark, so
