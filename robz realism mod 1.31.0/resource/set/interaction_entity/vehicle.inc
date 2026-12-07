@@ -1590,14 +1590,18 @@
 
 	{on "burn_volume"
 		{log "burn_volume"}
+		; 2026-12-06 owner: "The amunition cook off keeps happening." and "same tank cook off fx multiple times" (job scrfix1, diagnosis cook1): an outside fire on the engine of a wreck (tag destroyed) starts no fuel fire, so no repeated fuel fireballs or crew bail popups on a burnt tank. Was: {if rand 0.3 {call "fuel_fire"}} on both engine volumes with no wreck test
+		; ALERT robz_fuel_fire_on_wreck (2026-12-06, job scrfix1): see notes/robz-script-alerts.md
 		{if not burned
 			{if volume "engine"
-				{if rand 0.3
+				{if tagged "destroyed" {con "ROBZ-ALERT robz_fuel_fire_on_wreck: an outside fire reached the engine of a wreck, no fuel fire, in vehicle.inc burn_volume"}
+					else rand 0.3
 					{log "burn_engine"}
 					{call "fuel_fire"}
 				}
 				else volume "engine1"
-				{if rand 0.3
+				{if tagged "destroyed" {con "ROBZ-ALERT robz_fuel_fire_on_wreck: an outside fire reached the engine of a wreck, no fuel fire, in vehicle.inc burn_volume"}
+					else rand 0.3
 					{log "burn_engine"}
 					{call "fuel_fire"}
 				}

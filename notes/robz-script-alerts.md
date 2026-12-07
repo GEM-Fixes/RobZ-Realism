@@ -1253,3 +1253,26 @@ open items N-535 to N-539). Not run in the game [T]; it should never print.
 Run 5 robz_mantlet_gun_turret_tag on t34_2 and kv1 (2026-12-06): not the main mod. The sub-mod robz shrapnel
 canister holds stale whole-file copies of 21 defs with the old one-string {tags "-turret mantlet_gun"} block;
 rerun its build/gen_copies.js (N-537).
+
+## Script fixes: cook-off, wear results, rifle count, scrfix1 (main mod, set/interaction_entity, 2026-12-06)
+
+Owner 2026-12-06: "The amunition cook off keeps happening." / "same tank cook off fx multiple times" (cook1);
+"The wear effects like periscope and torsion bar dont actually do anything beyond text." (wear1); "Halftracks
+still show the % degraded from rifle fire" (degr1). Diagnosis records in E:/arsenal-tmp/wave23. Nothing has run in
+the game [T]; none of these should print in a normal match.
+
+| alert                       | where                                      | means                                    |
+|-----------------------------|--------------------------------------------|------------------------------------------|
+| robz_ck_tail_after_vent     | robz_cookoff.inc {on "robz_ck_tail"},      | the slow tail was asked for a tank that  |
+|                             | first test (one tag test per tail call)    | already cooked off at the hatches (tag   |
+|                             |                                            | af_burn); refused, no second cook-off    |
+| robz_fuel_fire_on_wreck     | vehicle.inc {on "burn_volume"}, engine and | an outside fire reached the engine of a  |
+|                             | engine1 branches (one tag test per engine  | wreck (tag destroyed): no fuel fire, no  |
+|                             | volume set burning)                        | fuel fireballs; may print once per       |
+|                             |                                            | engine volume when a wreck stands in fire|
+| robz_susp_no_running_gear   | tank/safeties/safety_modules.inc           | a suspension break reached a vehicle     |
+|                             | robz_mod_suspension, final else of the     | with neither a wheel nor a track part:   |
+|                             | running gear test (rare roll)              | no speed cap, the rule is spent          |
+| robz_pierce_count_tag_stale | tank/safeties/penetration_safety.inc {on   | tag pc_hm (HMG round marker for the      |
+|                             | pierce}, bullet branch, first line (one    | damage count) was still set at the next  |
+|                             | tag test per bullet pierce)                | bullet pierce; removed, count goes on    |

@@ -245,8 +245,12 @@
 ;   robz_ck_snap): a full box and the base propellant band are assumed.
 ; ALERT robz_ck_tail_refused: the tail was asked for a def without robz_cktail (its gate can not open, so it
 ;   should have burnt out): no tail.
+; ALERT robz_ck_tail_after_vent (2026-12-06, job scrfix1): the tail was asked for a tank that already cooked off
+;   at the hatches (tag af_burn, robz_af_vent): refused, no second cook-off on the wreck.
 	{on "robz_ck_tail"
-		{if not able "exploded"
+		; 2026-12-06 owner: "The amunition cook off keeps happening." and "same tank cook off fx multiple times" (job scrfix1, diagnosis cook1): a tank tagged af_burn gets no slow tail (its rounds burnt in the fast cook-off). Was: the first test was if not able exploded, with no af_burn test
+		{if tagged "af_burn" {con "ROBZ-ALERT robz_ck_tail_after_vent: a slow tail was asked for a tank that already cooked off at the hatches, refused, in robz_cookoff.inc robz_ck_tail"}
+			else not able "exploded"
 			{if tagged "ck_on"
 				{con "ROBZ-ALERT robz_ck_double_start: the slow cook-off tail was asked while the mode runs, no second start, in robz_cookoff.inc robz_ck_tail"}
 				else tagged "robz_cktail"

@@ -604,7 +604,7 @@
 				{delay 250 "robz_af_tl"
 					{view stop "smoke4_9"}
 					{view start "smoke4_13"}
-					{call "robz_ck_tail"}
+					; 2026-12-06 owner: "The amunition cook off keeps happening." and "same tank cook off fx multiple times" (job scrfix1, diagnosis cook1): no slow tail after the fast cook-off at the hatches, the rounds burnt at 11 s (robz_af_burnt). Was: {call "robz_ck_tail"}
 				}
 			}
 			else

@@ -1,5 +1,14 @@
 {on pierce
+	; 2026-12-06 owner: "Halftracks still show the % degraded from rifle fire" (job scrfix1, diagnosis degr1): only HMG rounds (stuff hmgun or bullet15) add to the damage count; pistol and rifle calibre add nothing. Was: every bullet pierce of a body, turret or engine volume added 1 (10 percent Degraded per pierce, knock-out at 11).
+	; ALERT robz_pierce_count_tag_stale (2026-12-06, job scrfix1): see notes/robz-script-alerts.md
 	{if stuff "bullet"
+		{if tagged "pc_hm" {tags remove "pc_hm"} {con "ROBZ-ALERT robz_pierce_count_tag_stale: tag pc_hm was still on the vehicle at the next bullet pierce, its remove did not run, in penetration_safety.inc on pierce"}}
+		{if stuff "hmgun"
+			{tags add "pc_hm"}
+			else stuff "bullet15"
+			{tags add "pc_hm"}
+		}
+		{if tagged "pc_hm"
 		{if volume "body"
 			{if not tagged "1_dam"
 				{tags add "1_dam"}
@@ -27,6 +36,8 @@
 				{call "1_dam_add"}
 			}
 		}
+		}	; 2026-12-06 owner: "Halftracks still show the % degraded from rifle fire" (job scrfix1, diagnosis degr1): end of the HMG-only count
+		{tags remove "pc_hm"}
 		else stuff "ptr"
 		{if volume "body"
 			{if not tagged "2_dam"
