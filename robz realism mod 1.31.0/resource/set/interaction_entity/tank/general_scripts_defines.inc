@@ -428,6 +428,8 @@
 							{if not able "exploded"
 								{able select 1}
 								{able repaired 1}
+								; 2026-12-06 owner: "Sometimes the scripts text popups dont make it clear when a tank is dead or crew bails and its about to die." (job popfix1): select is back but no crew aboard after 20 s: grey Abandoned: Can Be Recrewed, once (robz_endstate.inc). Was: none
+								("robz_end_abandon_check")
 							}
 						}
 					}
@@ -448,7 +450,8 @@
 			{tags add "destroyed"}
 			{if operatable
 				{reset_manual_control}
-				{damage_report "crew" "<c(FF1F00)>crew bailing<c(FFFFFF)>"}
+				; 2026-12-06 owner: "Sometimes the scripts text popups dont make it clear when a tank is dead or crew bails and its about to die." (job popfix1): the one knock-out line of robz_endstate.inc, part tag end, red Knocked Out: Crew Bailing, once per vehicle; and "knocked out can pop up after hull destroyed": no line when the vehicle already has its end line. Was: {damage_report "crew" "<c(FF1F00)>crew bailing<c(FFFFFF)>"}
+				("robz_end_ko")
 				{delay 2{crew_emit}{call "engine stop view"}{stop_sound "transmission_break"}}
 				{delay 4{crew_emit}{call "engine stop view"}}
 				{delay 6{crew_emit}{call "engine stop view"}}
@@ -474,7 +477,8 @@
 			{call "robz_asv_watch"}	; 2026-12-06 owner: "needs to be stopped if the tank bails or the hull becomes destroyed or damaged" (job autosmoke): the crew bails, a pending auto smoke launch is dropped (no handler on vehicles without launchers: nothing). Was: none
 			{if operatable
 				{reset_manual_control}
-				{damage_report "crew" "<c(FF1F00)>crew bailing<c(FFFFFF)>"}
+				; 2026-12-06 owner: "Sometimes the scripts text popups dont make it clear when a tank is dead or crew bails and its about to die." (job popfix1): the fire knock-out line of robz_endstate.inc, part tag end, orange Knocked Out: On Fire, Crew Bailing, once per vehicle; and "knocked out can pop up after hull destroyed": on a wreck only Wreck On Fire (part tag end_fire), on a vehicle already knocked out nothing. Was: {damage_report "crew" "<c(FF1F00)>crew bailing<c(FFFFFF)>"}
+				("robz_end_fire")
 				{delay 2{crew_emit}{call "engine stop view"}{stop_sound "transmission_break"}}
 				{delay 4{crew_emit}{call "engine stop view"}}
 				{delay 6{crew_emit}{call "engine stop view"}}
@@ -1283,12 +1287,15 @@
 	)
 	{on "mp_destroy"
 		{if not tagged "body_destroyed"
-			{damage_report "body" "component/body_broken"}
+			; 2026-12-06 owner: "Sometimes the scripts text popups dont make it clear when a tank is dead or crew bails and its about to die." and "knocked out can pop up after hull destroyed" (job popfix1, paths c and f): the wreck line of robz_endstate.inc, part tag end, red Destroyed: Wreck, once per vehicle; it sets tag robz_end at once, so a knock-out line asked in the same moment or later is not shown (tag destroyed still comes 2 s later, unchanged). Was: {damage_report "body" "component/body_broken"}
+			("robz_end_wreck")
 			{if not tagged "body_break"
 				{components "body" break}
 				{call "stat_break"}
 			}
 			{components "body" destroy}
+			; 2026-12-06 owner: "Sometimes the scripts text popups dont make it clear when a tank is dead or crew bails and its about to die." and "knocked out can pop up after hull destroyed" (job popfix1, path e): the engine shows component/body_broken (now yellow Hull Armor Broken) by itself when the body part breaks here; this empty line on the same part tag within 1 s replaces it, so a wreck shows Destroyed: Wreck and not an armour line (as the explosion wipe of vehicle.inc). Was: none (the engine line said red Hull destroyed)
+			{damage_report "body" "component/empty"}
 			;{view start "smoke4_16"}
 			;{if rand 0.5
 			;	{call "cookoff_hatch"}

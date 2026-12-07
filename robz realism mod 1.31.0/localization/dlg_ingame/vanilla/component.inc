@@ -1,7 +1,6 @@
 ; component/* : keys identical to vanilla (same key and text)
 ; vanilla part: do not edit
 {"format" "<f(arial_hq)s(8)e(shadow)>"}
-{"body_broken" "<c(FF1F00)>Hull destroyed<c(FFFFFF)>"}
 {"body_injured" ""}
 {"track_broken" "<c(FFFF00)>Track damaged<c(FFFFFF)>"}
 {"track_injured" ""}

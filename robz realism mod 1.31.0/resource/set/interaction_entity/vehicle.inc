@@ -1278,7 +1278,8 @@
 			{tags remove "instant_explosion"}
 			{tags add "energy_overload"}
 			{tags add "destroyed"}
-			{damage_report "body" "<c(FF8C00)>Burnt out<c(FFFFFF)>"}
+			; 2026-12-06 owner: "Sometimes the scripts text popups dont make it clear when a tank is dead or crew bails and its about to die." (job popfix1): the fire knock-out line of robz_endstate.inc, part tag end, orange Knocked Out: On Fire, Crew Bailing, once per vehicle; and "knocked out can pop up after hull destroyed": on a wreck only Wreck On Fire (part tag end_fire), on a vehicle already knocked out nothing. Was: {damage_report "body" "<c(FF8C00)>Burnt out<c(FFFFFF)>"}
+			("robz_end_fire")
 			{reset_manual_control}
 			{drop_orders}
 			{able select 0}
@@ -1368,6 +1369,8 @@
 			{damage_report "trackleft" "component/empty"}
 			{damage_report "turret" "component/empty"}
 			{damage_report "gun" "component/empty"}
+			; 2026-12-06 owner: "Sometimes the scripts text popups dont make it clear when a tank is dead or crew bails and its about to die." and "knocked out can pop up after hull destroyed" (job popfix1, paths c and f): the wreck line of robz_endstate.inc, part tag end, red Destroyed: Wreck, once per vehicle; it sets tag robz_end at once, so a knock-out line asked in the same moment or later is not shown (tag destroyed still comes 2 s later, unchanged). Was: none, the explosion wiped every line and showed nothing
+			("robz_end_wreck")
 			{able "exploded" 1}
 			{call "_explosion"}
 			{stop_sound "idle"}
@@ -1532,7 +1535,8 @@
 	{on "_burn"
 		{if not tagged "burned"
 			{if not able "exploded"
-				{damage_report "engine" "component/burn_engine"}
+				; 2026-12-06 owner: "Sometimes the scripts text popups dont make it clear when a tank is dead or crew bails and its about to die." (job popfix1): the fire knock-out line of robz_endstate.inc, part tag end, orange Knocked Out: On Fire, Crew Bailing, once per vehicle; and "knocked out can pop up after hull destroyed": on a wreck only Wreck On Fire (part tag end_fire), on a vehicle already knocked out nothing. Was: {damage_report "engine" "component/burn_engine"} (empty text)
+				("robz_end_fire")
 				{add_view		"smoke_dead_norm"	"burn_fire"		"FXfire1"}
 				{view start "burn_fire"}
 				{burn time 12}

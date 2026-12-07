@@ -11,6 +11,28 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## End-state popups: one clear line when a vehicle dies or its crew leaves (2026-12-06)
+
+Owner 2026-12-06: "Sometimes the scripts text popups dont make it clear when a tank is dead or crew bails and its
+about to die." and "knocked out can pop up after hull destroyed". Jobs popup1 (diagnosis) and popfix1 (build).
+Text and guards only: no chance, damage or timing value changed.
+- New file resource/set/interaction_entity/robz_endstate.inc (defines only, included by entity.set after
+  robz_crash.inc). Every death path now shows one line on its own part tag "end", once per vehicle:
+  red "Knocked Out: Crew Bailing", orange "Knocked Out: On Fire, Crew Bailing", yellow "Crew Bailing: Vehicle
+  Intact", grey "Abandoned: Can Be Recrewed", red "Destroyed: Wreck"; a wreck can still get orange "Wreck On Fire".
+- Replaced: the seven "Knocked out" lines and "Destroyed beyond repair" (tank.inc), "Knocked Out From Total
+  Damage" and "Early Bailing", "Knocked Out From Armor Wear", "Ammunition fire: knocked out" (now the detail
+  "Ammunition on fire" plus the fire line), "Fire in the fighting compartment: knocked out", red and white
+  "crew bailing", "Burnt out" of the burn-out, the empty burn line, gun and Karl "Knocked out", mp_destroy
+  "Hull destroyed" (now "Destroyed: Wreck"); the explosion now shows "Destroyed: Wreck" instead of nothing.
+- Guards: no knock-out, degraded or intact-bail line on a vehicle that already has its end line or is destroyed
+  (the damage check handler is skipped on such a vehicle); the wreck line sets its tag at once, so a spall
+  knock-out one tick after a wreck no longer shows. Alerts robz_end_ko_on_dead and robz_end_bail_on_dead.
+- The engine line component/body_broken (shown by itself when the hull armour part breaks, also on a live tank)
+  now says yellow "Hull Armor Broken" (was red "Hull destroyed"); mp_destroy hides it on a wreck.
+- Not changed (owner not asked): hull-broken tanks stay unselectable, mp_destroy timing, the bullet_hit order,
+  wrecks can still catch an ammunition fire. Records: E:/arsenal-tmp/wave23/popfix1.records.md. All [T].
+
 ## Editor spawn-all sweep: 5 crashing entities fixed, 0 crashes in 6249 entity names (2026-12-06)
 
 Owner 2026-12-06: "run another copy in the editor and have it spawn every single entity and delete them extremely

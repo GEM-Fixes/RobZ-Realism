@@ -2,6 +2,11 @@
 ; mod part
 ; changed from vanilla
 {"inventory_broken" "<c(FF1F00)>Ammunition destroyed<c(FFFFFF)>"}
+; 2026-12-06 owner: "Sometimes the scripts text popups dont make it clear when a tank is dead or crew bails and its about to die." and "knocked out can pop up after hull destroyed" (job popfix1):
+;   the engine shows this key by itself whenever the hull armour part breaks, also on a live tank (worn armour).
+;   The wreck now has its own line (component/robz_end_wreck), so this says only what happened. Moved here from the
+;   vanilla part (README rule 8). Was: {"body_broken" "<c(FF1F00)>Hull destroyed<c(FFFFFF)>"} (red)
+{"body_broken" "<c(FFFF00)>Hull Armor Broken<c(FFFFFF)>"}
 ; new
 {"ammo_damaged" "<c(FFFF00)>Ammunition damaged<c(FFFFFF)>"}
 {"ammo_fire" "<c(FF8C00)>Ammunition on fire<c(FFFFFF)>"}
@@ -136,3 +141,15 @@
 {"robz_sl_empty"                 "Smoke grenades empty"}
 {"robz_sl_reloading"             "Smoke reloading..."}
 {"robz_sl_none"                  "No smoke launcher"}
+; ---------------------------------------------------------------------------------------------------------------
+; 2026-12-06 owner: "Sometimes the scripts text popups dont make it clear when a tank is dead or crew bails and its about to die." and "knocked out can pop up after hull destroyed"
+;   (job popfix1): the end-state lines of resource/set/interaction_entity/robz_endstate.inc, one per vehicle, on
+;   their own part tags (end, end_fire) so no hit line replaces them. Red = dead, orange = dead by fire,
+;   yellow = crew out but the vehicle is intact, grey = no crew, can be recrewed. Was: none (each script path
+;   printed its own plain text).
+{"robz_end_ko"                  "<c(FF1F00)>Knocked Out: Crew Bailing<c(FFFFFF)>"}
+{"robz_end_fire"                "<c(FF8C00)>Knocked Out: On Fire, Crew Bailing<c(FFFFFF)>"}
+{"robz_end_bail"                "<c(FFFF00)>Crew Bailing: Vehicle Intact<c(FFFFFF)>"}
+{"robz_end_abandoned"           "<c(CCCCCC)>Abandoned: Can Be Recrewed<c(FFFFFF)>"}
+{"robz_end_wreck"               "<c(FF1F00)>Destroyed: Wreck<c(FFFFFF)>"}
+{"robz_end_wreck_fire"          "<c(FF8C00)>Wreck On Fire<c(FFFFFF)>"}

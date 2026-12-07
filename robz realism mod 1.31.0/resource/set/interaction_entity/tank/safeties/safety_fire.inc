@@ -446,7 +446,9 @@
 		else
 		{tags add "fr_ammo"}
 		("robz_fire_fill_class")
-		{damage_report "ammo" "<c(FF1F00)>Ammunition fire: knocked out<c(FFFFFF)>"}
+		; 2026-12-06 owner: "Sometimes the scripts text popups dont make it clear when a tank is dead or crew bails and its about to die." (job popfix1): the cause stays as the detail line Ammunition on fire (component/ammo_fire, part tag ammo) on a vehicle without an end line, then the fire knock-out line of robz_endstate.inc (orange Knocked Out: On Fire, Crew Bailing, part tag end); and "knocked out can pop up after hull destroyed": on a wreck only Wreck On Fire. Was: {damage_report "ammo" "<c(FF1F00)>Ammunition fire: knocked out<c(FFFFFF)>"}
+		{if not tagged "robz_end" {damage_report "ammo" "component/ammo_fire"}}
+		("robz_end_fire")
 		; 2026-12-05 owner: "do the ammunition reload rework if it still needs done" (job ammorework; plan of the answer to
 		;   "Plan a rework of the ammo load system then based on what you stated in 162 - 1. Extrapolate
 		;   based on loads of various tanks causing more risk."): one roll decides the outcome (robz_af_start below):
@@ -589,7 +591,9 @@
 		{tags add "af_roll"}
 		{if not tagged "fr_ammo"	; the old small-round and spall line comes here without robz_fire_ammo
 			{tags add "fr_ammo"}
-			{damage_report "ammo" "<c(FF1F00)>Ammunition fire: knocked out<c(FFFFFF)>"}
+			; 2026-12-06 owner: "Sometimes the scripts text popups dont make it clear when a tank is dead or crew bails and its about to die." (job popfix1): the cause stays as the detail line Ammunition on fire (component/ammo_fire, part tag ammo) on a vehicle without an end line, then the fire knock-out line of robz_endstate.inc (orange Knocked Out: On Fire, Crew Bailing, part tag end); and "knocked out can pop up after hull destroyed": on a wreck only Wreck On Fire. Was: {damage_report "ammo" "<c(FF1F00)>Ammunition fire: knocked out<c(FFFFFF)>"}
+			{if not tagged "robz_end" {damage_report "ammo" "component/ammo_fire"}}
+			("robz_end_fire")
 		}
 		("robz_nx_check")
 		{if tagged "nx_ok"
@@ -695,7 +699,8 @@
 		{con "ROBZ-ALERT robz_fire_spread_loop: a fire spread twice on a vehicle not knocked out, no second spread, in safety_fire.inc robz_fire_spread"}
 		else
 		{tags add "fr_spread fr_comp"}
-		{damage_report "crew" "<c(FF1F00)>Fire in the fighting compartment: knocked out<c(FFFFFF)>"}
+		; 2026-12-06 owner: "Sometimes the scripts text popups dont make it clear when a tank is dead or crew bails and its about to die." (job popfix1): the fire knock-out line of robz_endstate.inc, part tag end, orange Knocked Out: On Fire, Crew Bailing, once per vehicle; and "knocked out can pop up after hull destroyed": on a wreck only Wreck On Fire (part tag end_fire), on a vehicle already knocked out nothing. Was: {damage_report "crew" "<c(FF1F00)>Fire in the fighting compartment: knocked out<c(FFFFFF)>"}
+		("robz_end_fire")
 		{view start "fire_test"}
 		("robz_fire_tags")
 		("robz_fire_fill_class")

@@ -11,7 +11,8 @@
 		{con "ROBZ-ALERT robz_pierce_ko_twice: the pierce knock-out ran on a vehicle already knocked out, body skipped, mp_destroy only, in combat_capable_check.inc cumulative_damage_knockout"}
 		{call "mp_destroy"}
 		else
-		{damage_report "penetration" "<c(FF1F00)>Knocked Out From Total Damage<c(FFFFFF)>"}
+		; 2026-12-06 owner: "Sometimes the scripts text popups dont make it clear when a tank is dead or crew bails and its about to die." (job popfix1): the one knock-out line of robz_endstate.inc, part tag end, red Knocked Out: Crew Bailing, once per vehicle; and "knocked out can pop up after hull destroyed": no line when the vehicle already has its end line. Was: {damage_report "penetration" "<c(FF1F00)>Knocked Out From Total Damage<c(FFFFFF)>"}
+		("robz_end_ko")
 		{reset_manual_control}
 		{able select 0}
 		{able repaired 0}
@@ -36,8 +37,11 @@
 
 
 {on "combat_capable_check"
+	; 2026-12-06 owner: "Sometimes the scripts text popups dont make it clear when a tank is dead or crew bails and its about to die." and "knocked out can pop up after hull destroyed" (job popfix1, path g): no damage-check line (Degraded, Early Bailing, a second knock-out) and no crew emit on a vehicle that already has its end line (tag robz_end, robz_endstate.inc). The lines inside keep their old indent. Was: the body ran on wrecks too
+	{if not tagged "robz_end"
 	{if tagged "10_dam"
-		{damage_report "penetration" "<c(FF1F00)>Near Ineffective From Total Damage - Early Bailing<c(FFFFFF)>"}
+		; 2026-12-06 owner: "Sometimes the scripts text popups dont make it clear when a tank is dead or crew bails and its about to die." (job popfix1): the intact-bail line of robz_endstate.inc, part tag end, yellow Crew Bailing: Vehicle Intact; and "knocked out can pop up after hull destroyed": no line on a knocked out or destroyed vehicle (robz_end_bail_on_dead alert instead). Was: {damage_report "penetration" "<c(FF1F00)>Near Ineffective From Total Damage - Early Bailing<c(FFFFFF)>"}
+		("robz_end_bail")
 		{crew_emit}
 		{delay 2
 			{crew_emit}
@@ -112,6 +116,7 @@
 		{damage_report "penetration" "<c(FF1F00)>Damage Check: No Total Damage Tag<c(FFFFFF)>"}	; 2026-11-29 (owner: "3 yes but give them more appropriate names"): renamed, was "ERROR 1: Report" (ERROR 1); notes/robz-script-alerts.md
 		{con "ROBZ-ALERT robz_damage_check_no_total: the combat check found no total-damage tag 0_dam to 30_dam on the vehicle, in combat_capable_check.inc combat_capable_check"}	; ALERT robz_damage_check_no_total 2026-11-29 (owner: "3 yes but give them more appropriate names"): game.log line for the report above, was ERROR 1
 	}
+	}	; popfix1 2026-12-06: end of the robz_end guard opened at the top of this handler
 	{delay 0.25
 		{tags remove "pierced_cumulative"}
 	}

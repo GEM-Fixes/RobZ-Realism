@@ -106,7 +106,8 @@
 (define "robz_karl_quiet"
 	{if not tagged "robz_karl_hulk"
 		{tags add "robz_karl_hulk destroyed"}
-		{damage_report "body" "<c(FF8C00)>Knocked Out<c(FFFFFF)>"}
+		; 2026-12-06 owner: "Sometimes the scripts text popups dont make it clear when a tank is dead or crew bails and its about to die." (job popfix1): the one knock-out line of robz_endstate.inc, part tag end, red Knocked Out: Crew Bailing, once per vehicle; and "knocked out can pop up after hull destroyed": no line when the vehicle already has its end line. Was: {damage_report "body" "<c(FF8C00)>Knocked Out<c(FFFFFF)>"}
+		("robz_end_ko")
 		{reset_manual_control}
 		{drop_orders}
 		{able select 0}

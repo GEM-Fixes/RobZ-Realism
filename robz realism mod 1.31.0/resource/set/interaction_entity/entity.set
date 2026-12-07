@@ -8,6 +8,7 @@
 	(include "fauna.inc")
 	(include "human.inc")
 	(include "robz_crash.inc")	; 2026-12-04 owner: "Make the vehicle crash more realistic and universal": the shared crash rule, defines only, before its users. Was: none
+	(include "robz_endstate.inc")	; 2026-12-06 owner: "Sometimes the scripts text popups dont make it clear when a tank is dead or crew bails and its about to die." and "knocked out can pop up after hull destroyed" (job popfix1): the end-state popup lines, defines only, before every caller (vehicle.inc, tank.inc, cannon.inc, robz_karl.inc). Was: none
 	(include "robz_sa_class.inc")	; 2026-12-04 owner: "Fix the cars as well": calibre class defines (moved from tank.inc), before car.inc and moto.inc. Was: none
 	(include "robz_tear.inc")	; 2026-12-04 owner: "Also make sure the piece tear script applies as much as possible realistically and ubiformally": the one piece tear rule (defines only), before car.inc, moto.inc and cannon.inc. Was: none
 	(include "robz_gun_wear.inc")	; 2026-12-05 owner: "Add the wear pool" (S10, asked: guns still die from many blasts?): the gun blast wear pool (defines only), before cannon.inc. Was: none
