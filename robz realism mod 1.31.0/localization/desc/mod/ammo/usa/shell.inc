@@ -67,4 +67,7 @@
 ; [new] stuff shell/bullet155.us.sm.ammo | weight 100 | used by 155mm_gpf, 155mm_long, 155mm_longtom, 155mm_longtom_2 +10 more
 {"bullet155 us sm" 		"155mm FS M104 Shell (Smoke)"}
 ; [new] stuff shell/bullet203.us.ammo | weight 150 | used by 203mm_gun, 203mm_gun_2, 203mm_m115, 203mm_m115_2 +2 more
-{"bullet203 us fg"		"203mm HE shell"}
+; 2026-12-06 owner: "the US 203 HE shell is missing localization": the item name is "bullet203 us" (file
+; bullet203.us.ammo); the key below said "bullet203 us fg", which no item forms, so the shell showed no name. Old key kept.
+{"bullet203 us"		"203mm HE M106 Shell"}
+{"bullet203 us fg"		"203mm HE M106 Shell"}
