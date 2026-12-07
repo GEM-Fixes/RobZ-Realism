@@ -32,19 +32,31 @@
 		{position 3 0}
 		{condition "vehicle single"}
 	}
+	; 2026-12-06 owner: "holster and take actions can be moved to the target action group": gc_cp_state_weapon (holster)
+	;   and collect (take) moved here from right_useitem.set, where they had no fixed cell and were pushed off the
+	;   grid by the fortification buttons. Cells 3 0 and 3 1, condition human disabled (always shown greyed for a
+	;   soldier, never for a vehicle alone). smoke_launcher 3 0 and burst_mode 3 1 need vehicle single, which no
+	;   selection with a soldier meets, so they never show at the same time. Was: here none.
+	{gc_cp_state_weapon
+		{position 3 0}
+		{condition "human disabled"}
+	}
+	{collect
+		{position 3 1}
+		{condition "human disabled"}
+	}
 	{throw_smoke_mass
 	}
 	{throw_smoke_mass_from_point
 	}
-	{throw_smoke_mass_on_self
-	}
 	; 2026-12-04 owner: "Adjust the auto scripts and add them in to infantry bar"
 	; 2026-12-05 owner: "Auto smoke is meant to auto deploy when hit or shot at."
 	;   auto_throw_smoke_mass is now the auto smoke ON button. auto_throw_smoke_mass_on_self left the bar: it was the
-	;   same drop at the feet as throw_smoke_mass_on_self (its file stays, unused). A soldier has 4 free cells
-	;   (col row 3 0, 3 1, 1 2, 2 2) for the 4 smoke buttons, so none is hidden now.
-	{auto_throw_smoke_mass
-	}
+	;   same drop at the feet as throw_smoke_mass_on_self (its file stays, unused).
+	; 2026-12-06 owner: "holster and take actions can be moved to the target action group": throw_smoke_mass_on_self
+	;   and auto_throw_smoke_mass moved from here to right_main.set. Holster and take now hold the soldier cells
+	;   3 0 and 3 1, so a soldier has 2 free cells here (col row 1 2, 2 2) for the 2 smoke buttons left above.
+	;   Was: 4 free soldier cells (3 0, 3 1, 1 2, 2 2) for 4 smoke buttons, none hidden.
 	; 2026-12-05 owner: "Build the auto smoke out based on plan." (autosmoke2): vehicle auto smoke ON/OFF, one vehicle only. A vehicle had cells 1 2 and 2 2 free
 	;   (the soldier items there have no position and are hidden for a vehicle); nothing displaced. Hidden for a
 	;   soldier, so the soldier free cells stay free. Was: none

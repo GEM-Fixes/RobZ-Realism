@@ -66,4 +66,15 @@
 		{position 3 2}
 	}
 	{call_84_smoke}
+	; 2026-12-06 owner: "holster and take actions can be moved to the target action group": throw_smoke_mass_on_self
+	;   and auto_throw_smoke_mass moved here from right_attack.set to make room there for holster and take.
+	;   No fixed cell on purpose: they take the first free cells after call_84_smoke (soldier: 3 0, 3 1, 2 2),
+	;   so they never clash with gc_cp_state_cannon 3 0, emit 3 1 or gc_cp_state_attach 2 2 when soldiers and a
+	;   vehicle are selected together. Condition human: not shown for a vehicle alone. Was: none.
+	{throw_smoke_mass_on_self
+		{condition "human"}
+	}
+	{auto_throw_smoke_mass
+		{condition "human"}
+	}
 }

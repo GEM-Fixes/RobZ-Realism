@@ -63,9 +63,8 @@
 	{put_dynamite
 		{condition "disabled"}
 	}
-	{gc_cp_state_weapon
-		{condition "disabled"}
-	}
+	; 2026-12-06 owner: "holster and take actions can be moved to the target action group": gc_cp_state_weapon (holster,
+	;   condition disabled, no fixed cell) moved from here to right_attack.set, cell 3 0.
 	{burn
 	}
 	{mine_detection
@@ -75,9 +74,8 @@
 	}
 	{plant
 	}
-	{collect
-		{condition "human disabled"}
-	}
+	; 2026-12-06 owner: "holster and take actions can be moved to the target action group": collect (take, condition human
+	;   disabled, no fixed cell) moved from here to right_attack.set, cell 3 1.
 	{drop
 		{condition "human disabled"}
 	}
