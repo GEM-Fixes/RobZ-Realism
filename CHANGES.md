@@ -1,4 +1,4 @@
-Last updated: 2026-12-06
+Last updated: 2026-12-07
 
 This file is a short summary of all work on RobZ Realism 1.31.0 since the import of the original mod; it is kept up to date with every change to the mod.
 
@@ -10,6 +10,16 @@ Every balance and gameplay value is listed in BALANCE.md. Nothing has been teste
 Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothing built since the 2026-11-30 pack
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
+
+## Ammunition crates: no crash when a blast destroys one (2026-12-07)
+
+Owner 2026-12-07: "when the infantry, heavy, and special ammo crates models break the game crashes".
+- Cause (game.log of 2026-12-06 23:12: eBone::LaidOutPose from eDamageSpot::Place from the blast wave): a blast
+  kills the crate, cannon.inc ammo_box "end" swapped in the wreck model inside the blast_hit event, and the
+  engine then placed the hit mark of that blast on a volume of the living crate that the swap had removed.
+- Fix: set/interaction_entity/cannon.inc, ammo_box "end": the swap runs in {delay_ex 0 ...}, right after the
+  event, as vehicle.inc _explosion already does. No value changed. Merged into gamelogic.pak. [T] (N-596).
+- Engine idea, described only: eDamageSpot::Place should refuse a hit whose volume has no bone.
 
 ## End-state popups: one clear line when a vehicle dies or its crew leaves (2026-12-06)
 

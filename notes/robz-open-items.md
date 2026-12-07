@@ -9974,6 +9974,13 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
             Note: the count of Q-87 goes by split comments in the folder; hetzer and hetzer_ger2 show as
             not split though the Hetzer was reported built: job germedium checks this first.
 
+            N-596 T    2026-12-07 ammunition crates, crash on a blast kill (owner: "when the infantry, heavy, and
+                  special ammo crates models break the game crashes"). Fixed in cannon.inc ammo_box end (model swap
+                  in delay_ex 0). Check in game: destroy each crate kind with a shell, a grenade, a satchel and by
+                  a neighbour crate exploding; no crash, the crate_x debris appears, the blast is as before.
+                  Other swaps that still run at once: car.inc:1159 (_x), safety_fire.inc:642, fortify.inc:161;
+                  not changed, no crash reported there.
+
 2026-11-30  OPEN. 76 mm lane on the blast test range, in the game since 14:50. Owner 14:47: "test test has
             no 76mm weapons was it deployed correctly?" Answer: the gun and shell files were in; the lane
             (the unit) was still being built. Built by build/lane76.js (job, checked by Claude: braces,

@@ -922,7 +922,12 @@
 			{able repaired 0}
 			{clear_inventory}
 			{tags add "destroyed"}	; 2026-12-03 owner: "135, crate_x is the only one that looks good" - new: marks the wreck (stops the resupply zone, eSupplyZoneExtender::Resupply, and the guards above)
-			{set_skeleton "_xx" sync}	; 2026-12-03 owner: "135, crate_x is the only one that looks good" - was {delete}: the box now turns into its wreck ammo_box_<side>_<role>_xx (crate_x debris)
+			; 2026-12-07 owner: "when the infantry, heavy, and special ammo crates models break the game crashes": the model swap now runs right after
+			;   this event (delay_ex 0, as vehicle.inc _explosion does). Was: at once, inside blast_hit; the engine then placed the hit mark of the
+			;   blast on a volume of the living box that the swap had already removed (crash in eDamageSpot::Place).
+			{delay_ex 0
+				{set_skeleton "_xx" sync}	; 2026-12-03 owner: "135, crate_x is the only one that looks good" - was {delete}: the box now turns into its wreck ammo_box_<side>_<role>_xx (crate_x debris)
+			}
 		}
 	}
 }
