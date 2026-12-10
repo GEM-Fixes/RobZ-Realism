@@ -10130,6 +10130,11 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   (dda_service.cpp:96-125) and only the window reading the info key (mp_unit.cpp:59); read in
                   code, not seen. Also: the howitzer direct-fire weapon is found by the place type
                   gun_change_direct only.
+            N-628 OPEN 2026-12-10 HE on tanks: code-only comparison of 1.30.10 and current, designed, not built or
+                  run (notes/robz-he-compare-test-design.md, 7 scenarios S0-S6). Needs hit chains in armorsim
+                  effects. Suspects from reading: track plate 6 -> 15/20/30 mm triples track strength; engine
+                  on a direct HE hit goes by shell class with no range term; side hits do not feed the pool;
+                  hull floor 22 -> 10 mm. Also open: the real figure for how many HE hits a tank takes.
 
 2026-11-30  OPEN. 76 mm lane on the blast test range, in the game since 14:50. Owner 14:47: "test test has
             no 76mm weapons was it deployed correctly?" Answer: the gun and shell files were in; the lane
