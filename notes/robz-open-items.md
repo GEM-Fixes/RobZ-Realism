@@ -10170,6 +10170,10 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
             N-640 OPEN 2026-12-10 blast fix plan written (notes/robz-blast-fix-plan.md, plan only). Owner call:
                   the target table of HE hits in its section 4. Step 1 (highlights_mto stops taking blast)
                   can go ahead without it.
+                  Owner, later the same day: "Update blast plan do not start / Do all steps and test at end";
+                  step 1 option B, step 2 a third pool for side hits, step 5 option A with the direct-hit
+                  rule, step 6 option A. Plan updated. NOT STARTED: waits for the word to begin. Open in it:
+                  where "massive" starts for tracks; steps 3 and 4 follow the recommendation.
 
 2026-11-30  OPEN. 76 mm lane on the blast test range, in the game since 14:50. Owner 14:47: "test test has
             no 76mm weapons was it deployed correctly?" Answer: the gun and shell files were in; the lane

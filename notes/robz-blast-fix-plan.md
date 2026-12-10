@@ -4,7 +4,11 @@
 |---------|-------------------------------------------------------------------------------------------|
 | date    | 2026-12-10                                                                                |
 | asked   | owner: "Plan how to resolve all the blast issues"                                         |
-| status  | PLAN ONLY. No game file was changed for this. Nothing here was run in the game.           |
+| status  | PLAN ONLY, NOT STARTED. No game file was changed for this. Nothing was run in the game.   |
+| decided | owner 2026-12-10, second message: "Update blast plan do not start / Do all steps and test |
+|         | at end / Step 1 option b / Step 2 just add handling for else side into a generic 3rd wear |
+|         | pool / 5 option a, it should still require a direct hit with nothing not massive. Then    |
+|         | shrapnel and very large blasts can hurt it / 6 option a"                                  |
 | facts   | robz-he-compare-test-results.md (code-only runs, 1.30.10 against the current version)     |
 | rules   | shell blast values stay as they are; plates stay at real values; no stowage factor;       |
 |         | data and scripts only, no engine change; canister sub-mod not touched                     |
@@ -38,26 +42,28 @@ OLD = 1.30.10, NEW = the current loose tree. "Run" = the simulator (`tools/armor
 
 ## 2. Order of work
 
-Each step is one batch: change, rerun only the scenarios it touches on OLD and NEW, compare with the target
-table (section 4), then notes, pack, commit. A step is not called done before its game check.
+Owner: "Do all steps and test at end". So steps 1 to 6 are built one after the other with no test stop
+between them; the simulator grid and the game shots all come after step 6. Work has not started: it waits for
+the owner's word to begin.
 
 | step | what                                                        | fixes      | risk   | runs to repeat |
 |------|-------------------------------------------------------------|------------|--------|----------------|
-| 0    | three game shots to see whether the simulator can be trusted| B11        | none   | -              |
 | 1    | `highlights_mto` stops taking blast                         | B1         | low    | S3             |
 | 2    | pool reads the right volume and all faces                   | B4, B5     | medium | S4, S5         |
 | 3    | trace and set the rear                                      | B6         | medium | S4 rear, S3 A  |
 | 4    | floor break by a ground burst                               | B7         | medium | S6             |
 | 5    | tracks                                                      | B2, B3, B9 | medium | S1, S2, S6     |
 | 6    | spread of the pool                                          | B8         | low    | S4             |
-| 7    | whole grid once more, then the game checks of N-635         | all        | -      | S0-S6          |
+| 7    | tests, all at the end: whole grid on OLD and NEW, the three | all, B11   | -      | S0-S6          |
+|      | simulator trust shots, then the game checks of section 5    |            |        |                |
 
-Step 1 does not wait for anything: it is a plain fault. Steps 2 to 6 need the target table agreed (B10),
-because without it there is nothing to say which version is right.
+Decided: step 1 option B, step 2 a third pool for side hits, step 5 option A with the direct-hit rule, step 6
+option A. Steps 3 and 4 have no owner word yet; they go ahead as recommended below unless told otherwise.
+The target table (section 4) is still a proposal; the track rows in it are replaced by the step 5 rule.
 
 ## 3. Each step
 
-### Step 0. Is the simulator right (B11)
+### Trust shots for the simulator (B11), moved to the end with the other tests
 
 Three shots on the test range, each repeated five times, same tank and shell as the run row:
 
@@ -67,7 +73,8 @@ Three shots on the test range, each repeated five times, same tank and shell as 
 | 75 mm HE, burst 8 m behind a Pz IV H              | engine broken, every time      |
 | 105 mm HE, ten direct hits on a Pz IV H side      | no wear, tank never out        |
 
-If one of these differs in the game, the simulator is fixed first and the grid rerun before any value moves.
+The "run says" column is the state before the steps; the shots are taken on the finished build and compared
+with a fresh run of the same rows. If one differs in the game, the simulator is fixed and the grid rerun.
 Also to fix in the tool (no game needed): a shell past the end of its penetration table is treated as spent;
 it must fly on and burst.
 
@@ -76,12 +83,13 @@ it must fly on and burst.
 | option | change                                                          | effect                             |
 |--------|-----------------------------------------------------------------|------------------------------------|
 | A      | take `{blast}` out of its able list in the three property files | blasts pass it and meet the real   |
-| (pick) |                                                                 | `engine` volume with its plate     |
+|        |                                                                 | `engine` volume with its plate     |
 | B      | also take `{bullet}` out                                        | shells and bullets pass it too     |
+| DECIDED|                                                                 |                                    |
 | C      | give it the engine deck plate value                             | still a second engine hit box      |
 
-Recommended: A now, and B after one check: whether a rifle bullet that reaches the box breaks the engine
-(results section 7). If it does, B is needed as well. Three lines in three files; 145 models are covered
+Decided: B (owner: "Step 1 option b"). Blast and bullet both come off the list; the box keeps touch only, so
+no burst, shell or bullet can break the engine through it. Three lines in three files; 145 models are covered
 because they all take the setting from those files. Expected in the run: S3 part B back to 0 % at 3 m and
 beyond; part A unchanged.
 
@@ -91,14 +99,15 @@ beyond; part A unchanged.
 |------|--------------------------------------------------------------------------------------------------|
 | a    | when the first volume reached is a skirt, a spaced plate or a fitting, the pool looks at the     |
 |      | plate behind it (the hit place on the hull), not at the fitting                                  |
-| b    | a side hit feeds the half it lands on: forward of the hull middle the front pool, behind it the  |
-|      | rear pool                                                                                        |
-| c    | a turret or mantlet hit from any side feeds the front pool (the turret sits in the front half)   |
+| b    | DECIDED (owner: "just add handling for else side into a generic 3rd wear pool"): the front and   |
+|      | rear rules stay as they are; every hit that is on neither face (left, right, top, and a turret   |
+|      | or mantlet hit from the side) goes into one third pool, the same ten steps and the same bands    |
+| c    | the third pool full takes the tank out the same way a full front or rear pool does               |
 | d    | a named alert when a hit lands on a volume the pool has no rule for                              |
 
-Needs first: what the script can read about the hit place on a side hit (hit side, volume name, position).
-If the place along the hull cannot be read, the fallback is: side hits feed both halves at half the chance.
-Expected in the run: S5 side hits move the pool; S4 side and turret rows end within the target band.
+Nothing needs to be read about the hit place along the hull: the existing front / back test gets an else
+branch. Part a is kept so a skirt or fitting reached first does not hide the plate behind it; say if only
+the third pool is wanted. Expected in the run: S5 side hits move the third pool; S4 side and turret rows end.
 
 ### Step 3. The rear (B6)
 
@@ -133,24 +142,36 @@ should not have tripled with it.
 
 | option | change                                                              | effect                         |
 |--------|---------------------------------------------------------------------|--------------------------------|
-| A      | keep the plate, set the track strength by its own value per class,  | plate still stops bullets; HE  |
-| (pick) | tuned to the target table                                           | breaks tracks as agreed        |
+| A      | keep the plate, set the track strength by its own value per class   | plate still stops bullets; HE  |
+| DECIDED|                                                                     | breaks tracks by the rule below|
 | B      | back to 6 mm for all                                                | OLD behaviour, bullets too     |
 | C      | keep all, lower the HE mark threshold only                          | small shells start to count    |
 
-Recommended: A, with C looked at for B9 once A is in: a 75 mm burst touching the track is a real track
-breaker, and today it does nothing in either version. Tracks stay outside the wear pool: a broken track is
-its own result and can be repaired.
+Decided: A, with the owner's rule: "it should still require a direct hit with nothing not massive. Then
+shrapnel and very large blasts can hurt it".
+
+| what reaches the track                     | result                                                        |
+|--------------------------------------------|---------------------------------------------------------------|
+| direct hit, any HE shell that marks it     | breaks the track in few hits (1 to 3 by shell and tank class) |
+| near burst, shell that is not massive      | never breaks the track on its own                             |
+| near burst, very large shell or charge     | damages the track; can break it                               |
+| fragments                                  | damage the track a little; add up with other damage           |
+
+My reading, to be set when built: "massive" = the 150 mm class and larger (filler of about 5 kg and up),
+plus bombs and demolition charges; 105 mm and smaller need the direct hit. Fragments need the fragment
+system, which is planned and not built; until then that row has no effect. Option C is dropped: small shells
+beside the track keep doing nothing (B9 stays as it is, on purpose). Tracks stay outside the wear pools.
 
 ### Step 6. Spread (B8)
 
 | option | change                                                                                       |
 |--------|----------------------------------------------------------------------------------------------|
 | A      | wear adds up as a fixed share per hit by band (the average of today's dice), dice only for   |
-| (pick) | the last step                                                                                |
+| DECIDED| the last step                                                                                |
 | B      | keep the dice, cap one hit at one step unless the plate is defeated                          |
 
-Recommended: A. Same average number of hits, far narrower range; a tank still does not die on a known hit.
+Decided: A (owner: "6 option a"). Same average number of hits, far narrower range; a tank still does not die
+on a known hit. It applies to all three pools.
 
 ## 4. Target table (B10): proposal, needs the owner's yes
 
@@ -165,12 +186,12 @@ from the shell data when the table is used.
 | 105 mm HE   | 1.5-2 kg      | 37-40 mm         | out in 1-2          | 4-8 hits              | 12-20 hits          |
 | 150 mm HE   | 5-6 kg        | 55-58 mm         | out in 1            | 1-3 hits              | 4-8 hits            |
 
-| track                          | 75 mm              | 105 mm             | 150 mm             |
+| track (after the step 5 rule)  | 75 mm              | 105 mm             | 150 mm             |
 |--------------------------------|--------------------|--------------------|--------------------|
 | direct hit, light / medium     | 1 / 1-2            | 1 / 1              | 1 / 1              |
 | direct hit, heavy              | 2-3                | 1-2                | 1                  |
-| burst within 1 m               | 2-4, heavy: none   | 1-2, heavy 2-3     | 1                  |
-| burst at 3 m                   | none               | medium and up: none| 2-3                |
+| burst within 1 m               | none               | none               | 1-2, heavy 2-3     |
+| burst at 3 m                   | none               | none               | damage, no break   |
 
 Engine from a burst on the ground: only inside the shell's strong zone and only when the engine deck or rear
 plate is defeated; never at 3 m and beyond for 75 and 105 mm.
@@ -191,7 +212,8 @@ and no face counts nothing.
 
 ## 6. Open
 
-- The target table in section 4 is a proposal. Steps 2 to 6 are tuned against it once it is agreed.
-- Whether bullets can break the engine through `highlights_mto` (decides option B in step 1).
-- What the script can read about the hit place on a side hit (decides step 2 part b).
+- Not started; waits for the owner's word to begin.
+- The tank rows of the target table in section 4 are still a proposal; the build tunes against them.
+- Steps 3 (rear) and 4 (floor, option A) have no owner word; they follow the recommendation.
+- Where "massive" starts for tracks (my reading: 150 mm class and up).
 - The Tiger track rows for 105 and 150 mm in the current version are still missing from the run.
