@@ -10029,7 +10029,8 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   delete the old pictures on all 39 (clean), or overwrite the 34 as well. Tool gap: the batch
                   raised the note PRV_STRONGER_FILE and wrote the dds anyway.
 
-            N-607 OPEN 2026-12-10 map previews framed on the whole ground mesh: 5 redrawn (owner list). Same fault,
+            N-607 DONE 2026-12-10 (all 20 redrawn later the same day, see N-613; only 3v3_alexandria is left)
+                  map previews framed on the whole ground mesh: 5 redrawn (owner list). Same fault,
                   clearly: 3v3_bir_hacheim (worst), 4v4_bulge, 6v6_bulge, 6v6_bulge_remix, _remix2, _remix3,
                   3x3_gsm_homefront; 25 more with some ground past the view (mapprev/B/scan.tsv). Not redrawn.
                   3v3_alexandria has no map.net and could not be read.
@@ -10053,6 +10054,19 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
             N-612 NOTE 2026-12-10 map picture rule for later batches: when a tool writes preview.dds, preview_small.dds
                   or minimap.dds, any tga, bmp, jpg or png of the same name in the folder wins over it and must
                   go in the same step. Tool gap: mapviz only raises the note PRV_STRONGER_FILE.
+
+            N-613 T    2026-12-10 20 more map previews reframed (CHANGES 2026-12-10; records, old and new pictures:
+                  E:/arsenal-tmp/wave24/mapprev/B/records2.md, before2, after2). To see in the lobby:
+                  3v3_bir_hacheim and one bulge map.
+
+            N-614 OPEN 2026-12-10 many files in the map folders have a second hard link somewhere on E:. The picture
+                  tool replaces the file, so the other link keeps the old picture (also the 5 maps of the
+                  first redraw). Where the second copy is was not found. Owner to say if anything is built
+                  from that copy.
+
+            N-615 NOTE 2026-12-10 tools: mapviz map keys are lower case only (5v5_Suburb_remixed failed as "no map.net"
+                  until asked for in small letters; the map itself is whole). The map read step has a fixed
+                  120 s limit that ran out twice with little free memory. Both are tool gaps, not mod faults.
 
 2026-11-30  OPEN. 76 mm lane on the blast test range, in the game since 14:50. Owner 14:47: "test test has
             no 76mm weapons was it deployed correctly?" Answer: the gun and shell files were in; the lane

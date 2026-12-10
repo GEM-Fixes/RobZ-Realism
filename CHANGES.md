@@ -11,6 +11,17 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Map previews: 20 more maps reframed (2026-12-10)
+
+Owner 2026-12-10: "Do the other maps that have ths ame fault as well".
+- preview.dds and preview_small.dds redrawn with the view frame (see the first map preview entry below) on
+  every other map where the scan found ground past the view: clearly better on 3v3_bir_hacheim, 4v4_bulge,
+  6v6_bulge, 6v6_bulge_remix, _remix2, _remix3 and 3x3_gsm_homefront; nearly the same picture (2 to 20 m
+  less ground) on 3v3_burnt, 3v3_tramway, 4v4_burnt, 4v4_gold_rush, 4v4_melting_pot, 4v4_westland,
+  5v5_farmland, 5v5_grand_suburb, 5v5_Suburb_remixed, 6v6_dubovka, 6v6_dubovka_remix, 6v6_hills, 6v6_westland.
+- Old files: backups/mapprev-2026-12-10. Game copy: map.pak, 40 entries. Not seen in the game lobby yet [T].
+- 3v3_alexandria has no map.net and was left (N-607).
+
 ## Map pictures: old previews and minimaps deleted, minimaps up to date (2026-12-10)
 
 Owner 2026-12-10: "yes delete them. Also make sure all the minimap previews are up to date then as well".
