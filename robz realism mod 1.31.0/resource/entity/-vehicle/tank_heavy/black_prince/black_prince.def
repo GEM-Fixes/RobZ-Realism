@@ -22,6 +22,13 @@
 		{tags "gun"}
 		{component "gun"}
 	}
+	; ramvol v1 2026-12-10 owner: "batch add basic ram volumes to all models. They should be a bit bigger than the model. use base goh as a reference" box 8.41 x 3.00 x 1.60 m
+	{Volume "ram"
+		{box 168.3 60.07 32.04}
+		{bone "body"}
+		{position 0.195 0 -2.849}
+		{density 0}
+	}
 
 	
 	("armor_heavy" turret(152 95 95 50) body(152 95 51 20) body2(57 95 51 20) body3(140 95 51 25))

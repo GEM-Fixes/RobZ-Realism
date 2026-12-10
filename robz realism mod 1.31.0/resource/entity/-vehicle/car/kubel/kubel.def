@@ -10,6 +10,13 @@
 	{volume "shield"
 		{thickness 0.3}
 	}
+	; ramvol v1 2026-12-10 owner: "batch add basic ram volumes to all models. They should be a bit bigger than the model. use base goh as a reference" box 4.53 x 1.75 x 1.00 m
+	{volume "ram"
+		{box 90.56 20 34.99}
+		{bone "body"}
+		{position 0.398 24.271 0}
+		{density 0}
+	}
 	{component "shield"	
 		{RepairTime 20}
 	}

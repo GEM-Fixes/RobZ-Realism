@@ -66,5 +66,12 @@
 		{component "body"}
 		{thickness 7}
 	}
+	; ramvol v1 2026-12-10 owner: "batch add basic ram volumes to all models. They should be a bit bigger than the model. use base goh as a reference" box 4.17 x 1.85 x 1.73 m
+	{Volume "ram"
+		{box 83.43 36.93 34.61}
+		{bone "body"}
+		{position 0 0 7.816}
+		{density 0}
+	}
 	{tag "robz_ckv robz_pm_gaz67 robz_prk_0"}	; LOADGATE 2026-12-04 owner: "they should have a slow cook off mode based on actual historical sources. Old robz system had something like this but in general.": no load gate tag (no tag: B 0 kg, no class gate); cook-off and propellant (owner 2026-12-04: "Handle propellants as well"): propellant 0 kg, events none, box 0 kg, mass none. build/loadgate/loadgate_gen.js, regenerated, do not edit
 }

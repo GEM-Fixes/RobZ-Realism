@@ -669,3 +669,10 @@
 	{Bone "engine"}
 	{Position -4.0	0.0	2.6}
 }
+; ramvol v1 2026-12-10 owner: "batch add basic ram volumes to all models. They should be a bit bigger than the model. use base goh as a reference" box 8.95 x 3.08 x 2.00 m
+{Volume "ram"
+	{Box 179 40 61.6}
+	{Bone "body"}
+	{Position -0.679 10.376 0}
+	{Density 0}
+}

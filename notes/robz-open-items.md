@@ -10130,11 +10130,28 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   (dda_service.cpp:96-125) and only the window reading the info key (mp_unit.cpp:59); read in
                   code, not seen. Also: the howitzer direct-fire weapon is found by the place type
                   gun_change_direct only.
-            N-628 OPEN 2026-12-10 HE on tanks: code-only comparison of 1.30.10 and current, designed, not built or
-                  run (notes/robz-he-compare-test-design.md, 7 scenarios S0-S6). Needs hit chains in armorsim
-                  effects. Suspects from reading: track plate 6 -> 15/20/30 mm triples track strength; engine
-                  on a direct HE hit goes by shell class with no range term; side hits do not feed the pool;
-                  hull floor 22 -> 10 mm. Also open: the real figure for how many HE hits a tank takes.
+            N-628 RUN  2026-12-10 HE on tanks: code-only comparison of 1.30.10 and current, run (owner: "Yes, build and
+                  run"). Results: notes/robz-he-compare-test-results.md. Nothing changed in the mod. Follow-ups
+                  N-632 to N-635.
+            N-629 T    2026-12-10 ram boxes in the game: medium tank into a crewless enemy 57 mm gun and into a parked
+                  enemy car; two friendly tanks passing in a lane; purchase spawn in a tight zone; game.log
+                  free of "Invalid volume" and "box already configured".
+            N-630 OPEN 2026-12-10 ram boxes, edge cases: Goliath (sdkfz303) got a box 2.5 x 1.0 x 1.0 m on a 1.5 m
+                  vehicle (height floor 1 m; same floor on the two motorcycles and the Kubelwagen); 33 models
+                  capped at 2 m height; 2 game models have no mod file and got none; 4 defs with an empty
+                  ram block (ho-ni1, ho-ni2, chi-he, chi-to, chi-to_2) as reported by the plan.
+            N-631 OPEN 2026-12-10 ram boxes, owner calls: towed guns left out (harmless, no use; Gates of Hell has
+                  none); the 169 older ram volumes carry weight, the new boxes do not.
+            N-632 OPEN 2026-12-10 HE finding: highlights_mto (145 models, 0 mm, takes blasts and shells, part engine)
+                  lets any burst within its outer layer break the engine; seen to 8 m with 75 mm. Not fixed.
+            N-633 OPEN 2026-12-10 HE finding: track strength tripled with the track plate (6 to 15/20/30 mm);
+                  tracks need 2 to 8 hits where 1.30.10 needed 1 or 2. Not changed.
+            N-634 OPEN 2026-12-10 HE finding: side and turret hits never feed the wear pool; rear far weaker than
+                  before (75 mm HE: T-70 out in 1 hit, Pz IV H in 4); 150 mm burst 1 m behind a Pz IV H takes
+                  it out (floor 22 to 10 mm). Not changed.
+            N-635 T    2026-12-10 HE tests: repeat one track row, one far-burst engine row and one side-hit row in
+                  the game; Tiger track rows for 105 and 150 mm (current) did not run; bullets against
+                  highlights_mto not tested.
 
 2026-11-30  OPEN. 76 mm lane on the blast test range, in the game since 14:50. Owner 14:47: "test test has
             no 76mm weapons was it deployed correctly?" Answer: the gun and shell files were in; the lane

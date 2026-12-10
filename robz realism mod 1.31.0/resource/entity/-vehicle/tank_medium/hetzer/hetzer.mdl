@@ -634,3 +634,10 @@
 	{Bone "mgun_turret"}
 	{Position -3.0601	0.7214	0.0003}
 }
+; ramvol v1 2026-12-10 owner: "batch add basic ram volumes to all models. They should be a bit bigger than the model. use base goh as a reference" box 5.45 x 2.57 x 1.88 m
+{Volume "ram"
+	{Box 109.07 51.39 37.54}
+	{Bone "body"}
+	{Position 0 0 -5.62}
+	{Density 0}
+}

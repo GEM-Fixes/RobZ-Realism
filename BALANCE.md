@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzX. Ram volumes on 167 vehicles: contact 0.4 m earlier at front and rear (2026-12-10)
 0zzzzzzzW. Penetration held up to the gun range on three guns; Sturmkampfgruppe launchers towed (2026-12-10)
 0zzzzzzzV. Drive train hit caps top speed; rifle rounds off the damage count; one cook-off per tank (2026-12-06)
 0zzzzzzzU. No balance change: editor sweep crash fixes in 5 entities (skins, mines, bunker gun nest) (2026-12-06)
@@ -200,6 +201,31 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzX. Ram volumes on 167 vehicles: contact 0.4 m earlier at front and rear
+
+Owner 2026-12-10: "batch add basic ram volumes to all models. They should be a bit bigger than the model. use
+base goh as a reference". Tool tools/ramvol, plan and records: E:/arsenal-tmp/wave26/ram/. Not run in the
+game [T] (N-629 to N-631).
+
+| value                         | before                      | now                                         |
+|-------------------------------|-----------------------------|---------------------------------------------|
+| vehicles with a ram volume    | 169 living models           | 336 (167 added)                             |
+| ram box, front and rear       | none on those 167           | model + 0.40 m each                         |
+| ram box, each side            | none                        | model + 0.05 m                              |
+| ram box, height               | none                        | ground to hull roof + 0.05 m, 1.0 to 2.0 m  |
+| ram box, density              | -                           | 0 (no weight, no change to tipping)         |
+| box sizes over the 167        | -                           | length 2.5 / 6.65 / 8.95 m (least / middle  |
+|                               |                             | / most), width 0.97 / 2.65 / 3.71 m         |
+
+- Effect: when one of these vehicles moves into an enemy, crewless or broken vehicle or gun it may push, the
+  contact starts on the box, 0.4 m ahead of the hull. Friendly vehicles, infantry, buildings, trees, shells,
+  blasts and pathfinding are not affected (engine: eGameEntity.cpp:654-660, eGameEntityPhysics.cpp:565-578).
+- Side effect to watch: the unit box of these vehicles is 0.8 m longer, so purchase spawns keep them a little
+  farther apart and fire heat reaches 0.4 m farther at each end.
+- Crash damage to the striker may fall: the crash script acts on the touched volume, and a ram box has no
+  part and is not "body" (set/interaction_entity/robz_crash.inc:164-176). Inferred, not tested.
+- The 169 older ram volumes are unchanged; they are shaped files and carry weight.
 
 ## 0zzzzzzzW. Penetration held up to the gun range on three guns; Sturmkampfgruppe launchers towed
 

@@ -11,6 +11,37 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Ram volumes on 167 vehicles that had none (2026-12-10)
+
+Owner 2026-12-10: "batch add basic ram volumes to all models. They should be a bit bigger than the model. use
+base goh as a reference".
+- 167 living vehicle models got a ram volume: 54 medium tanks, 25 heavy tanks, 13 light tanks, 29 half-tracks
+  and armoured cars, 46 cars, trucks and motorcycles. 160 in the model file, 7 in the unit file where the model
+  is the game's own (blitz3_6m, gaz67, gmc_fuel, horch, kubel, willysat, black_prince).
+- Shape, after base Gates of Hell: a plain box on the body bone, from the ground to just above the hull roof
+  (kept between 1 and 2 m high), 0.4 m longer than the model at front and rear, 0.05 m wider on each side.
+  Never the turret or the barrel. Length and width take the meshes and the hit volumes together.
+- The box has density 0, so weight, balance and tipping stay as they were. The engine switches every kind of
+  hit off on a ram volume: shells, blasts, sight, selection and pathfinding do not see it.
+- What it changes: a moving vehicle now touches an enemy, crewless or broken vehicle or gun 0.4 m earlier at
+  front and rear, and the touch is on the box, not on a hull plate.
+- Not touched: the 169 models that had a ram volume, wrecks (664), towed guns (328), tripods, mortars,
+  planes, boats, trains. Gates of Hell gives those none; on planes and boats it would be live against
+  everything.
+- Tool: tools/ramvol (plan, check, write, undo). Undo copies beside the mod. Check: 167 current, 0 drift.
+- Game copy: entity.pak, 167 entries. Not seen in the game [T] (N-629 to N-631).
+
+## HE on tanks compared with 1.30.10 by simulator (2026-12-10, findings only, nothing changed)
+
+Owner 2026-12-10: "Explosives feel very inconsistent with wear. Tracks not breaking after repeated hits.
+Engines being broke from extreme ranges."
+- Seven scenarios run on both versions in the shot simulator; results in
+  notes/robz-he-compare-test-results.md. No mod value was changed.
+- Tracks: one or two hits broke a track in 1.30.10, now 2 to 8 (track plate 6 mm to 15 / 20 / 30 mm).
+- Engines: a burst up to 8 m behind the tank breaks the engine now, with a 75 mm shell too. Cause: the volume
+  highlights_mto (145 models) has no plate value, takes blasts and is tied to the engine part.
+- Hit count: side and turret hits never add to the wear pool; the rear is far weaker than before.
+
 ## Card descriptions: own text per year, sequence cards written, howitzer lines (2026-12-10)
 
 Owner 2026-12-10: "Break the year copies up".
