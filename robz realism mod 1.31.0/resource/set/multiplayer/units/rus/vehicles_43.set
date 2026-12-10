@@ -112,3 +112,14 @@
 ; 2026-11-29 audit F4: set-up entries only (no card) for vehicles that rus_guard cards of 1943 spawn; figures of the same vehicles' cards in rus/vehicles_44-45.set
 {"m3_rus_single"         ("extra" t() sc(184) cw(0) cp(5))}	; twin m3_rus_single card (rus/vehicles_44-45.set:9)
 {"t34m_single"           ("extra" t() sc(300) cw(0) cp(5))}	; twin t34m_single card (rus/vehicles_44-45.set:15)
+
+; ---------------------------------------------------------------------------------------------------------------
+; 2026-12-10 owner: "Break the year copies up" - year text keys (card split)
+; Each line below gives a card of this file its own info text key in the years that load this file: the units file
+; merges the block into the card of the same name (engine dda_service.cpp:96-125), and only the info button and the info
+; dialog read {info} (eUnitSpawnButton.cpp:243-299, eUnitInfoDialog.cpp:391-399). Card name, picture, content, price,
+; bots, presets and list order stay as they are. The texts: info/squad/<key> and desc/squad/<key> (= the card name),
+; written by tools/carddesc. Keep these lines after the cards they name.
+{"rifle_platoon_hero(rus)"   {info "rifle_platoon_hero_y41_42_43(rus)"}}
+{"stalins_organ_hero(rus)"   {info "stalins_organ_hero_y41_42_43(rus)"}}
+{"isu_122_hero(rus)"         {info "isu_122_hero_y43(rus)"}}

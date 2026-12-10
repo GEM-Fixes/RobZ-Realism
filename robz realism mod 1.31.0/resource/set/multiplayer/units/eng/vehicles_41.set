@@ -74,3 +74,13 @@
 ("unit_vehicle_members_sided" side(eng) name(royal_engineers_hero) vehicle1(dodge) member1(saper2:3) member2(saper3:3) charge(120) tags(hero 41) group(h1) button(hero) level(1) cost(1.0) fore(-0.5))
 
 ("unit_two_vehicles_members_sided" side(eng) name(royal_artillery_hero) vehicle1(pdr25_vet) member1(vehicle_supporter:2) member2(tankman2:0) charge(720) tags(hero artillery 41) group(h6) button(hero) level(1) cost(9.0) fore(-0.5))
+
+; ---------------------------------------------------------------------------------------------------------------
+; 2026-12-10 owner: "Break the year copies up" - year text keys (card split)
+; Each line below gives a card of this file its own info text key in the years that load this file: the units file
+; merges the block into the card of the same name (engine dda_service.cpp:96-125), and only the info button and the info
+; dialog read {info} (eUnitSpawnButton.cpp:243-299, eUnitInfoDialog.cpp:391-399). Card name, picture, content, price,
+; bots, presets and list order stay as they are. The texts: info/squad/<key> and desc/squad/<key> (= the card name),
+; written by tools/carddesc. Keep these lines after the cards they name.
+{"royal_engineers_hero(eng)"   {info "royal_engineers_hero_y41_42_45(eng)"}}
+{"royal_artillery_hero(eng)"   {info "royal_artillery_hero_y41_42_45(eng)"}}

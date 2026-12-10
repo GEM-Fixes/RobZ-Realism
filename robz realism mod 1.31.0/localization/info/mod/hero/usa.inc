@@ -1,8 +1,10 @@
 ; info.lng mod part: info/squad/* keys of cards under the hero button "Choose your special unit!", side usa
+; 2026-12-10 owner: "Break the year copies up", "Max pen at max of its gun range" - card split, and howitzer texts: range of the gun, pen of its direct-fire weapon; rewritten by tools/carddesc
 ; mod part, buy-list order (units read order); above each key: [new|changed] card, cost, contents, tags, units file:line, notes
 ; -- button hero, group h1 --
 ; [new] card "red_ball_express_hero(usa)" cost 1 lvl 1 | soldiers vehicle_supporter x6 | vehicles gmc_art, gmc_inf, ammo_box_us_special | tags all 42 43 44 45 hero | units/usa/vehicles_43-45.set:122
-{"red_ball_express_hero(usa)" "US logistics group of a heavy ammo crate, an infantry ammo crate and a normal GMC truck with 6 men, rushed forward to maximize material advantage."}
+; carddesc v1 e2fbe3d2 2026-12-10
+{"red_ball_express_hero(usa)" "Brings: GMC CCKW Heavy Ammo Truck, GMC CCKW Infantry Ammo Truck, Special-Shell Ammunition Crate (USA)\n GMC CCKW Heavy Ammo Truck: Supply truck, unarmoured, crew 2 | tows guns, resupplies ammunition nearby\n GMC CCKW Infantry Ammo Truck: Supply truck, unarmoured, crew 2, riders 10 | tows guns, resupplies ammunition nearby\n Special-Shell Ammunition Crate (USA): Ammunition crate, crew 2 | resupplies ammunition nearby"}
 ; -- button hero, group h2 --
 ; [new] card "heavy_rifle_squad_hero(usa)" cost 2 lvl 1 | soldiers usa_squadleader, usa_rifle x3, usa_rifle_grenadier x3, usa_mgun x2, usa_mgun_asst x2, usa_bazooker | tags infantry all inf_only 39 40 41 42 43 44 45 | units/usa/vehicles_43-45.set:124
 ; carddesc v1 30ce574b 2026-12-10
@@ -61,5 +63,5 @@
 {"super_pershing_hero(usa)" "Brings: M26E4 'Super Pershing'\n Tank, heavy armour | Crew 5 | Riders 4\n Gun: 90mm M15 | range 250 m | pen 231 mm at 250 m (APCR)\n Rounds: AP 45, APCR 4, HE 25\n MGs: coaxial .30 cal M1919 (optic), hull .30 cal M1919, roof .50 cal M2HB\n Notes: side skirts"}
 ; -- button hero, group h13 --
 ; [new] card "one_veteran_155mm_gmc_m12_hero(usa)" cost 12 lvl 1 | soldiers tankman x2, tankman2 | vehicles m12gmc_vet | tags all 42 43 44 45 hero artillery | units/usa/vehicles_43-45.set:151 | copy of m12gmc_vet (with crew)
-; carddesc v1 dcacb91a 2026-12-10
-{"one_veteran_155mm_gmc_m12_hero(usa)" "Brings: 155mm Gun Motor Carriage M12 [Veteran]\n Heavy self-propelled howitzer, medium armour | Crew 2\n Gun: 155mm M12 | range 650 m\n Rounds: AP 2, HE 6, Smoke 6\n Notes: open top"}
+; carddesc v1 b55bfa32 2026-12-10
+{"one_veteran_155mm_gmc_m12_hero(usa)" "Brings: 155mm Gun Motor Carriage M12 [Veteran]\n Heavy self-propelled howitzer, medium armour | Crew 2\n Gun: 155mm M12 | range 650 m | direct fire to 210 m, pen 149 mm at 210 m (AP)\n Rounds: AP 2, HE 6, Smoke 6\n Notes: open top"}

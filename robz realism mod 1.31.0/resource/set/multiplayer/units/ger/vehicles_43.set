@@ -149,3 +149,16 @@
 ;{"marder_iii_ausf_m_hero(ger)"     ("v1" c(360) c1(marder_3h)		t(all hero 42 43) s(ger) n1(tankman:3) n2(tankman2:1) g(h2) b(hero)) {level 1} {cost 3.0} {fore -0.5}}
 ;{"radio_operator_hero(ger)"        ("i2" c(480)			t(all hero) s(ger) n1(radioman:1) n2(smg:2) g(h7) b(hero)) {level 1} {cost 4.0} {fore -0.5}}
 ;{"stuh_42_hero(ger)"	    ("v1" c(600) c1(stuh42) 		t(all hero 43 44 45) s(ger) n1(tankman:4) n2(tankman2:1) g(h9) b(hero)) {level 1} {cost 5.0} {fore -0.5}}
+
+; ---------------------------------------------------------------------------------------------------------------
+; 2026-12-10 owner: "Break the year copies up" - year text keys (card split)
+; Each line below gives a card of this file its own info text key in the years that load this file: the units file
+; merges the block into the card of the same name (engine dda_service.cpp:96-125), and only the info button and the info
+; dialog read {info} (eUnitSpawnButton.cpp:243-299, eUnitInfoDialog.cpp:391-399). Card name, picture, content, price,
+; bots, presets and list order stay as they are. The texts: info/squad/<key> and desc/squad/<key> (= the card name),
+; written by tools/carddesc. Keep these lines after the cards they name.
+{"goliath_hero(ger)"                      {info "goliath_hero_y42_43_45(ger)"}}
+{"marder_iii_ausf_m_hero(ger)"            {info "marder_iii_ausf_m_hero_y42_43(ger)"}}
+{"two_flak_18_artillery_guns_hero(ger)"   {info "two_flak_18_artillery_guns_hero_y41_42_43_45(ger)"}}
+{"pak_44_w_sdkfz_8_hero(ger)"             {info "pak_44_w_sdkfz_8_hero_y43_45(ger)"}}
+{"sturmkampfgruppe_hero(ger)"             {info "sturmkampfgruppe_hero_y41_42_43_45(ger)"}}

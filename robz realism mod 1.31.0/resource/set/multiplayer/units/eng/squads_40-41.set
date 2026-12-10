@@ -102,3 +102,29 @@
 
 ;{price {rule single} {members 52.5} {mult 1.5} {cost 79}}
 ("squad_1" side(eng) name(snipers_d) member1(sniper:1) charge(0) tags(sniper_duell) group(soldier_12) button(squad2) level(1) cost(79) fore(0)) ; 2026-12-04 was cost(100) ; 2026-12-05 was cost(105) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(99) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price") ; 2026-12-05 was cost(105) (pricetune, owner: "Sniper should go 30, 30, the follow mg medium.")
+
+; ---------------------------------------------------------------------------------------------------------------
+; 2026-12-10 owner: "Break the year copies up" - year text keys (card split)
+; Each line below gives a card of this file its own info text key in the years that load this file: the units file
+; merges the block into the card of the same name (engine dda_service.cpp:96-125), and only the info button and the info
+; dialog read {info} (eUnitSpawnButton.cpp:243-299, eUnitInfoDialog.cpp:391-399). Card name, picture, content, price,
+; bots, presets and list order stay as they are. The texts: info/squad/<key> and desc/squad/<key> (= the card name),
+; written by tools/carddesc. Keep these lines after the cards they name.
+{"riflemans_can(eng)"        {info "riflemans_can_y41(eng)"}}
+{"riflemans_scot(eng)"       {info "riflemans_scot_y41(eng)"}}
+{"elites_40(eng)"            {info "elites_40_y41(eng)"}}
+{"paratroopers(eng)"         {info "paratroopers_y41(eng)"}}
+{"stormtroopers(eng)"        {info "stormtroopers_y41(eng)"}}
+{"ap_miners(eng)"            {info "ap_miners_y41(eng)"}}
+{"at_miners(eng)"            {info "at_miners_y41(eng)"}}
+{"sappers(eng)"              {info "sappers_y41(eng)"}}
+{"tankmans(eng)"             {info "tankmans_y41(eng)"}}
+{"elite_tankmans(eng)"       {info "elite_tankmans_y41(eng)"}}
+{"at_rifles(eng)"            {info "at_rifles_y41(eng)"}}
+{"elite3(eng)"               {info "elite3_y41(eng)"}}
+{"stormtrooper6(eng)"        {info "stormtrooper6_y41(eng)"}}
+{"flamers(eng)"              {info "flamers_y41(eng)"}}
+{"snipers(eng)"              {info "snipers_y41(eng)"}}
+{"officers(eng)"             {info "officers_y41(eng)"}}
+{"snipers_d(eng)"            {info "snipers_d_y41(eng)"}}
+{"stormtroopers_drop(eng)"   {info "stormtroopers_drop_y41(eng)"}}

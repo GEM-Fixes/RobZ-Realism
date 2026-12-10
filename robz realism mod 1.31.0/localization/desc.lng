@@ -1,4 +1,5 @@
 ; desc.lng: group skeleton and includes only (lngsplit); the texts are in the .inc parts
+; 2026-12-10 owner: "Break the year copies up" - card split: year text keys and the texts of changed cards in this file rewritten by tools/carddesc
 {tags
 	{"human"
 		(include "desc/vanilla/human.inc")
@@ -55,6 +56,7 @@
 		}
 	}
 	{"squad"
+		(include "desc/mod/carddesc/squad.inc")
 		(include "desc/vanilla/squad.inc")
 		(include "desc/mod/squad/usa/squad1.inc")
 		(include "desc/mod/squad/usa/squad2.inc")

@@ -148,3 +148,31 @@
 ;{price {rule single} {members 40} {mult 1.5} {cost 60}}
 ("squad_1" side(jap) name(snipers_d) member1(sniper:1) charge(0) tags(sniper_duell) group(soldier_12) button(squad2) level(1) cost(60) fore(0)) ; 2026-12-04 was cost(100) ; 2026-12-05 was cost(90) (pricemodel, owner: "Do the price model changes"; "yes adjust to the calculator if not specialists") ; 2026-12-05 was cost(88) (noanchor, owner: "No drop the an hors. It all comes from the formula and a few set specialist price") ; 2026-12-05 was cost(90) (pricetune, owner: "Sniper should go 30, 30, the follow mg medium.") ; 2026-12-06 was cost(75) (rifleclass part 3, owner: "Add that japan gets a 20% flat mp discount on snipers. Give their snipers 1 of the tree buildables."; "lunge mine gets kamikaze values. Snipers to their own cp")
 
+
+; ---------------------------------------------------------------------------------------------------------------
+; 2026-12-10 owner: "Break the year copies up" - year text keys (card split)
+; Each line below gives a card of this file its own info text key in the years that load this file: the units file
+; merges the block into the card of the same name (engine dda_service.cpp:96-125), and only the info button and the info
+; dialog read {info} (eUnitSpawnButton.cpp:243-299, eUnitInfoDialog.cpp:391-399). Card name, picture, content, price,
+; bots, presets and list order stay as they are. The texts: info/squad/<key> and desc/squad/<key> (= the card name),
+; written by tools/carddesc. Keep these lines after the cards they name.
+{"ap_miners(jap)"         {info "ap_miners_y42_43(jap)"}}
+{"at_miners(jap)"         {info "at_miners_y42_43(jap)"}}
+{"sappers(jap)"           {info "sappers_y42_43(jap)"}}
+{"riflemans2b(jap)"       {info "riflemans2b_y42_43(jap)"}}
+{"riflemans2(jap)"        {info "riflemans2_y42_43(jap)"}}
+{"smgs2(jap)"             {info "smgs2_y42_43(jap)"}}
+{"smg3(jap)"              {info "smg3_y42_43(jap)"}}
+{"type89mortarinf(jap)"   {info "type89mortarinf_y42_43(jap)"}}
+{"kamikaze(jap)"          {info "kamikaze_y42_43(jap)"}}
+{"at_rifles(jap)"         {info "at_rifles_y42_43(jap)"}}
+{"mg3(jap)"               {info "mg3_y42_43(jap)"}}
+{"mgs2(jap)"              {info "mgs2_y42_43(jap)"}}
+{"elite_ig2(jap)"         {info "elite_ig2_y42_43(jap)"}}
+{"elite3(jap)"            {info "elite3_y42_43(jap)"}}
+{"stormtrooper6(jap)"     {info "stormtrooper6_y42_43(jap)"}}
+{"flamers(jap)"           {info "flamers_y42_43(jap)"}}
+{"snipers2(jap)"          {info "snipers2_y42_43(jap)"}}
+{"snipers(jap)"           {info "snipers_y42_43(jap)"}}
+{"officers(jap)"          {info "officers_y42_43(jap)"}}
+{"snipers_d(jap)"         {info "snipers_d_y42_43(jap)"}}

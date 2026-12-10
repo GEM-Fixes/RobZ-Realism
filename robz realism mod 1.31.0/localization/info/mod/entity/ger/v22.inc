@@ -1,4 +1,5 @@
 ; info.lng mod part: info/entity/* keys of vehicle/gun cards, side ger, button v22 "Artillery"
+; 2026-12-10 owner: "Break the year copies up", "Max pen at max of its gun range" - card split, and howitzer texts: range of the gun, pen of its direct-fire weapon; rewritten by tools/carddesc
 ; mod part, buy-list order (units read order); above each key: [new|changed] card, cost, contents, tags, units file:line, notes
 ; -- group c6 --
 ; [new] card "sgrw_34_ger" cost 320 lvl 1 | soldiers vehicle_supporter x2 | vehicles sgrw_34 | tags all 39 40 41 42 43 44 45 mortar | units/ger/vehicles_44.set:64 | {info sgrw_34}; also under ger_ss/v22, ger_ss/v2, axis_minor/v2, ger/v2; cards sgrw_34_ger, sgrw_34_ss(ger_ss), sgrw_34; copy of sgrw_34 (with crew)
@@ -14,8 +15,8 @@
 {"np_sdkfz250_7" "Self-propelled mortar, light armour | Crew 4\n Gun: 81mm GrW 34 | range 255 m\n Rounds: HE 41\n Does: tows guns\n Notes: open top"}
 ; -- group cc12 --
 ; [new] card "grille" cost 1040 lvl 1 | soldiers tankman x4, tankman2 | tags artillery 44 45 43 | units/ger/vehicles_44.set:77
-; carddesc v1 2fa6ddf9 2026-12-10
-{"grille" "Self-propelled artillery, light armour | Crew 5\n Gun: 150mm siG33 L/11 | range 280 m\n Rounds: HEAT 3, HE 4, Smoke 4\n Notes: open top, no turret"}
+; carddesc v1 6396df7f 2026-12-10
+{"grille" "Self-propelled artillery, light armour | Crew 5\n Gun: 150mm siG33 L/11 | range 280 m | direct fire to 190 m, pen 185 mm at 190 m (HEAT)\n Rounds: HEAT 3, HE 4, Smoke 4\n Notes: open top, no turret"}
 ; -- group cc5 --
 ; [new] card "nebelwerfer41" cost 450 lvl 1 | soldiers vehicle_supporter x2 | tags artillery rocket 44 45 43 42 41 | units/ger/vehicles_44.set:80 | also under ger_ss/v22; cards nebelwerfer41, nebelwerfer41_ss(ger_ss)
 ; carddesc v1 93c3a514 2026-12-10

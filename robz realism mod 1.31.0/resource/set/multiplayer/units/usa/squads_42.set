@@ -147,3 +147,42 @@
 ("squad_1" side(usa) name(radioman_105) member1(usa_radioman_105:1) charge(400) tags(all mortar 39 40 41 42 43 44 45) group(radio_1) button(squad2) level(1) cost(450) fore(1.0)) ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was radioman_105 (no breed file)
 ;{price {rule single} {hand "radioman"} {cost 550}}
 ("squad_1" side(usa) name(radioman_155) member1(usa_radioman_155:1) charge(750) tags(all mortar 39 40 41 42 43 44 45) group(radio_1) button(squad2) level(1) cost(550) fore(1.0)) ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was radioman_155 (no breed file)
+
+; ---------------------------------------------------------------------------------------------------------------
+; 2026-12-10 owner: "Break the year copies up" - year text keys (card split)
+; Each line below gives a card of this file its own info text key in the years that load this file: the units file
+; merges the block into the card of the same name (engine dda_service.cpp:96-125), and only the info button and the info
+; dialog read {info} (eUnitSpawnButton.cpp:243-299, eUnitInfoDialog.cpp:391-399). Card name, picture, content, price,
+; bots, presets and list order stay as they are. The texts: info/squad/<key> and desc/squad/<key> (= the card name),
+; written by tools/carddesc. Keep these lines after the cards they name.
+{"smgs(usa)"               {info "smgs_y42(usa)"}}
+{"riflemans(usa)"          {info "riflemans_y42(usa)"}}
+{"riflemans_bar(usa)"      {info "riflemans_bar_y42(usa)"}}
+{"specialinf(usa)"         {info "specialinf_y42(usa)"}}
+{"elites(usa)"             {info "elites_y42(usa)"}}
+{"paramarines(usa)"        {info "paramarines_y42(usa)"}}
+{"stormtroopers(usa)"      {info "stormtroopers_y42(usa)"}}
+{"devils_brigade(usa)"     {info "devils_brigade_y42(usa)"}}
+{"ap_miners(usa)"          {info "ap_miners_y42(usa)"}}
+{"at_miners(usa)"          {info "at_miners_y42(usa)"}}
+{"sappers(usa)"            {info "sappers_y42(usa)"}}
+{"elite_tankmans(usa)"     {info "elite_tankmans_y42(usa)"}}
+{"riflemans2(usa)"         {info "riflemans2_y42(usa)"}}
+{"rifle3(usa)"             {info "rifle3_y42(usa)"}}
+{"smgs2(usa)"              {info "smgs2_y42(usa)"}}
+{"shotguns(usa)"           {info "shotguns_y42(usa)"}}
+{"bazookers(usa)"          {info "bazookers_y42(usa)"}}
+{"stormtrooper5(usa)"      {info "stormtrooper5_y42(usa)"}}
+{"mgs2(usa)"               {info "mgs2_y42(usa)"}}
+{"mg2(usa)"                {info "mg2_y42(usa)"}}
+{"elite3(usa)"             {info "elite3_y42(usa)"}}
+{"elite6(usa)"             {info "elite6_y42(usa)"}}
+{"stormtrooper6(usa)"      {info "stormtrooper6_y42(usa)"}}
+{"elite3b(usa)"            {info "elite3b_y42(usa)"}}
+{"paramarine3(usa)"        {info "paramarine3_y42(usa)"}}
+{"flamers(usa)"            {info "flamers_y42(usa)"}}
+{"snipers(usa)"            {info "snipers_y42(usa)"}}
+{"officers(usa)"           {info "officers_y42(usa)"}}
+{"radioman_mortar(usa)"    {info "radioman_mortar_y42(usa)"}}
+{"elites_drop(usa)"        {info "elites_drop_y42(usa)"}}
+{"paramarines_drop(usa)"   {info "paramarines_drop_y42(usa)"}}

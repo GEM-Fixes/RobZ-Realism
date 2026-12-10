@@ -166,3 +166,16 @@
 
 ; 2026-11-29 audit F4: set-up entry only (no card) for the half-track of mechanized_20mm_flak_38_hero(ger_ss); figures of the sdkfz251_1 card in ger/vehicles_43.set
 {"sdkfz251_1"            ("extra" t() sc(150) cw(0) cp(0))}	; twin sdkfz251_1 card (ger/vehicles_43.set:14)
+
+; ---------------------------------------------------------------------------------------------------------------
+; 2026-12-10 owner: "Break the year copies up" - year text keys (card split)
+; Each line below gives a card of this file its own info text key in the years that load this file: the units file
+; merges the block into the card of the same name (engine dda_service.cpp:96-125), and only the info button and the info
+; dialog read {info} (eUnitSpawnButton.cpp:243-299, eUnitInfoDialog.cpp:391-399). Card name, picture, content, price,
+; bots, presets and list order stay as they are. The texts: info/squad/<key> and desc/squad/<key> (= the card name),
+; written by tools/carddesc. Keep these lines after the cards they name.
+{"goliath_hero(ger)"                      {info "goliath_hero_y42_43_45(ger)"}}
+{"dual_pzkpfw_ivh_hero(ger)"              {info "dual_pzkpfw_ivh_hero_y45(ger)"}}
+{"two_flak_18_artillery_guns_hero(ger)"   {info "two_flak_18_artillery_guns_hero_y41_42_43_45(ger)"}}
+{"pak_44_w_sdkfz_8_hero(ger)"             {info "pak_44_w_sdkfz_8_hero_y43_45(ger)"}}
+{"sturmkampfgruppe_hero(ger)"             {info "sturmkampfgruppe_hero_y41_42_43_45(ger)"}}

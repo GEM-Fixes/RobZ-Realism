@@ -10073,7 +10073,9 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   formats for vehicles (12.2) and for sequence and group cards (12.3) wait for the owner yes.
                   Later the same day: owner said yes with changes; 1312 cards written (CHANGES 2026-12-10).
 
-            N-617 OPEN 2026-12-10 card descriptions: 15 cards not written, old text kept: the tool reads their content
+            N-617 DONE 2026-12-10 (written later the same day; the engine drops the glued bracket, the tool now
+                  reads the same way)
+                  card descriptions: 15 cards not written, old text kept: the tool reads their content
                   as broken (a ")" directly after a member count, as the sequence macros in units/_macros.inc
                   write it). Being checked against the engine reader. List:
                   E:/arsenal-tmp/wave25/carddesc/veh/left.md.
@@ -10086,7 +10088,8 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   longest range set (Goliath). Owner to say if the tables should reach the range. Also in
                   left.md: 5 rounds no weapon on the vehicle loads, 13 items with no name text.
 
-            N-620 OPEN 2026-12-10 card descriptions, year copies: 27 vehicle and group cards and the infantry cards in
+            N-620 DONE 2026-12-10 (owner: "Break the year copies up"; see N-626, N-627)
+                  card descriptions, year copies: 27 vehicle and group cards and the infantry cards in
                   inf/left.md hold different content per year file under one text key; the newest year is
                   shown in every year. Needs a card split (owner 2026-11-29: "card split").
 
@@ -10096,7 +10099,8 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   under 20 mm hull front, medium under 60, heavy from 60, no slope counted), who counts as a
                   rider, towing from tags. Penetration is the engine formula as read in code, not measured.
 
-            N-622 OPEN 2026-12-10 card descriptions show no penetration on leFH 18, Wespe, Grille, sIG 33, M12, M-30 and
+            N-622 DONE 2026-12-10 (tool shows the direct-fire figures now)
+                  card descriptions show no penetration on leFH 18, Wespe, Grille, sIG 33, M12, M-30 and
                   25-pounder veteran cards: the tool read the indirect-fire weapon (no penetration table); the
                   vehicles mount a second direct-fire weapon that has one. Tool to show the direct-fire figures.
                   Not a data fault. Guns with no table at all (152mm_ml20, 155mm_gpf, 155mm_m114 and others):
@@ -10112,6 +10116,19 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   halftracks (needs them within 12 m at spawn, not checked). The card now arrives as 4 squads
                   (9, 2, 9, 2), before one of 25; see how that plays. Other cards with a ")" glued to a name
                   never close their group either (15 cards, N-617); they spawn the right things in one squad.
+
+            N-626 OPEN 2026-12-10 year texts, 11 single-vehicle cards left with one text for all years: sdkfz222,
+                  sdkfz222_ss, pz3n_ss, marder_3m_ss, hetzer_ss, nashorn_ss, jagdpanzer_iv_l48_ss,
+                  jagdpanzer_iv_ss, jagdpanther_ss, how_b(rus), pak36_ss(ger_ss). An own info key there would
+                  lose the stats panel and picture. Options for the owner:
+                  E:/arsenal-tmp/wave25/carddesc/split/left.md.
+
+            N-627 T    2026-12-10 year texts in the game: in each year setting open the info window of a split card
+                  (for example riflemans(usa) in 1942 and in 1944): the text is the one of that year and the
+                  title is the card name. Rests on the engine merging a second block of the same card name
+                  (dda_service.cpp:96-125) and only the window reading the info key (mp_unit.cpp:59); read in
+                  code, not seen. Also: the howitzer direct-fire weapon is found by the place type
+                  gun_change_direct only.
 
 2026-11-30  OPEN. 76 mm lane on the blast test range, in the game since 14:50. Owner 14:47: "test test has
             no 76mm weapons was it deployed correctly?" Answer: the gun and shell files were in; the lane

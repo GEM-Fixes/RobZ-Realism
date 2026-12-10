@@ -118,3 +118,29 @@
 
 ;{price {rule single} {members 0} {mult 1.15} {cost 0}}
 ("squad_1" side(ger_ss) name(officers) member1(oficer:1) charge(150) tags(all officer inf_only 39 40 41 42 43 44 45) group(soldier_10) button(squad2) level(1) cost(0) fore(0))
+
+; ---------------------------------------------------------------------------------------------------------------
+; 2026-12-10 owner: "Break the year copies up" - year text keys (card split)
+; Each line below gives a card of this file its own info text key in the years that load this file: the units file
+; merges the block into the card of the same name (engine dda_service.cpp:96-125), and only the info button and the info
+; dialog read {info} (eUnitSpawnButton.cpp:243-299, eUnitInfoDialog.cpp:391-399). Card name, picture, content, price,
+; bots, presets and list order stay as they are. The texts: info/squad/<key> and desc/squad/<key> (= the card name),
+; written by tools/carddesc. Keep these lines after the cards they name.
+{"ap_miners(ger_ss)"            {info "ap_miners_y41_42_43(ger_ss)"}}
+{"at_miners(ger_ss)"            {info "at_miners_y41_42_43(ger_ss)"}}
+{"sappers(ger_ss)"              {info "sappers_y41_42_43(ger_ss)"}}
+{"vehic_supporter(ger_ss)"      {info "vehic_supporter_y41_42_43(ger_ss)"}}
+{"elite_tankmans(ger_ss)"       {info "elite_tankmans_y41_42_43(ger_ss)"}}
+{"riflemans2(ger_ss)"           {info "riflemans2_y41_42_43(ger_ss)"}}
+{"smgs2_40(ger_ss)"             {info "smgs2_40_y41_42_43(ger_ss)"}}
+{"at_rifles(ger_ss)"            {info "at_rifles_y41_42_43(ger_ss)"}}
+{"mg2(ger_ss)"                  {info "mg2_y41_42_43(ger_ss)"}}
+{"mgs2(ger_ss)"                 {info "mgs2_y42_43(ger_ss)"}}
+{"tk_pzgren_mg_39(ger_ss)"      {info "tk_pzgren_mg_39_y41_42_43(ger_ss)"}}
+{"tk_pzgren_mg(ger_ss)"         {info "tk_pzgren_mg_y42_43(ger_ss)"}}
+{"lssah_pzgren_mg_39(ger_ss)"   {info "lssah_pzgren_mg_39_y41_42_43(ger_ss)"}}
+{"lssah_pzgren_mg(ger_ss)"      {info "lssah_pzgren_mg_y42_43(ger_ss)"}}
+{"flamers(ger_ss)"              {info "flamers_y41_42_43(ger_ss)"}}
+{"snipers(ger_ss)"              {info "snipers_y41_42_43(ger_ss)"}}
+{"sniper3(ger_ss)"              {info "sniper3_y42_43(ger_ss)"}}
+{"officers(ger_ss)"             {info "officers_y41_42_43(ger_ss)"}}

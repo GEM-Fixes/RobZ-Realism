@@ -151,3 +151,35 @@
 
 ;{price {rule single} {hand "radioman"} {cost 250}}
 ("squad_1" side(ger) name(radioman_mortar) member1(radioman_mortar:1) charge(300) tags(all mortar 39 40 41 42 43 44 45) group(radio_1) button(squad2) level(1) cost(250) fore(1.0)) ; 2026-12-04 hand price kept (owner: "manually priced since they are specialist equipment"); calculator said 230
+
+; ---------------------------------------------------------------------------------------------------------------
+; 2026-12-10 owner: "Break the year copies up" - year text keys (card split)
+; Each line below gives a card of this file its own info text key in the years that load this file: the units file
+; merges the block into the card of the same name (engine dda_service.cpp:96-125), and only the info button and the info
+; dialog read {info} (eUnitSpawnButton.cpp:243-299, eUnitInfoDialog.cpp:391-399). Card name, picture, content, price,
+; bots, presets and list order stay as they are. The texts: info/squad/<key> and desc/squad/<key> (= the card name),
+; written by tools/carddesc. Keep these lines after the cards they name.
+{"ap_miners(ger)"          {info "ap_miners_y41_42_43(ger)"}}
+{"at_miners(ger)"          {info "at_miners_y41_42_43(ger)"}}
+{"sappers(ger)"            {info "sappers_y41_42_43(ger)"}}
+{"elite_tankmans(ger)"     {info "elite_tankmans_y41_42_43(ger)"}}
+{"riflemans2(ger)"         {info "riflemans2_y41_42_43(ger)"}}
+{"grenadier_sa(ger)"       {info "grenadier_sa_y43(ger)"}}
+{"smgs2_40(ger)"           {info "smgs2_40_y41_42_43(ger)"}}
+{"at_rifles(ger)"          {info "at_rifles_y41_42_43(ger)"}}
+{"bazookers(ger)"          {info "bazookers_y43(ger)"}}
+{"stormtrooper5(ger)"      {info "stormtrooper5_y43(ger)"}}
+{"mg2(ger)"                {info "mg2_y41_42_43(ger)"}}
+{"mgs2(ger)"               {info "mgs2_y42_43(ger)"}}
+{"elite3(ger)"             {info "elite3_y43(ger)"}}
+{"stormtrooper6_39(ger)"   {info "stormtrooper6_39_y41_42_43(ger)"}}
+{"stormtrooper6(ger)"      {info "stormtrooper6_y42_43(ger)"}}
+{"gd_pzgren_mg(ger)"       {info "gd_pzgren_mg_y43(ger)"}}
+{"fallschirm_mg_39(ger)"   {info "fallschirm_mg_39_y41_42_43(ger)"}}
+{"fallschirm_mg(ger)"      {info "fallschirm_mg_y42_43(ger)"}}
+{"flamers(ger)"            {info "flamers_y41_42_43(ger)"}}
+{"snipers(ger)"            {info "snipers_y41_42_43(ger)"}}
+{"sniper3(ger)"            {info "sniper3_y42_43(ger)"}}
+{"officers(ger)"           {info "officers_y41_42_43(ger)"}}
+{"snipers_d(ger)"          {info "snipers_d_y41_42_43(ger)"}}
+{"radioman_mortar(ger)"    {info "radioman_mortar_y41_42_43(ger)"}}

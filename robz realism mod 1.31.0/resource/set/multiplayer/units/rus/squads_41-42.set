@@ -135,3 +135,27 @@
 
 ;{price {rule single} {hand "radioman"} {cost 250}}
 ("squad_1" side(rus) name(radioman_mortar) member1(radioman_mortar:1) charge(300) tags(all mortar 39 40 41 42 43 44 45) group(radio_1) button(squad2) level(1) cost(250) fore(1.0)) ; 2026-12-04 hand price kept (owner: "manually priced since they are specialist equipment"); calculator said 230
+
+; ---------------------------------------------------------------------------------------------------------------
+; 2026-12-10 owner: "Break the year copies up" - year text keys (card split)
+; Each line below gives a card of this file its own info text key in the years that load this file: the units file
+; merges the block into the card of the same name (engine dda_service.cpp:96-125), and only the info button and the info
+; dialog read {info} (eUnitSpawnButton.cpp:243-299, eUnitInfoDialog.cpp:391-399). Card name, picture, content, price,
+; bots, presets and list order stay as they are. The texts: info/squad/<key> and desc/squad/<key> (= the card name),
+; written by tools/carddesc. Keep these lines after the cards they name.
+{"ap_miners(rus)"         {info "ap_miners_y41_42(rus)"}}
+{"at_miners(rus)"         {info "at_miners_y41_42(rus)"}}
+{"sappers(rus)"           {info "sappers_y41_42(rus)"}}
+{"tankmans(rus)"          {info "tankmans_y41_42(rus)"}}
+{"elite_tankmans(rus)"    {info "elite_tankmans_y41_42(rus)"}}
+{"riflemans2(rus)"        {info "riflemans2_y41_42(rus)"}}
+{"rifle_sa(rus)"          {info "rifle_sa_y41_42(rus)"}}
+{"smgs2(rus)"             {info "smgs2_y41_42(rus)"}}
+{"at_rifles(rus)"         {info "at_rifles_y41_42(rus)"}}
+{"bazookers(rus)"         {info "bazookers_y41_42(rus)"}}
+{"elite3(rus)"            {info "elite3_y41_42(rus)"}}
+{"flamers(rus)"           {info "flamers_y41_42(rus)"}}
+{"snipers(rus)"           {info "snipers_y41_42(rus)"}}
+{"snipers3(rus)"          {info "snipers3_y41_42(rus)"}}
+{"officers(rus)"          {info "officers_y41_42(rus)"}}
+{"radioman_mortar(rus)"   {info "radioman_mortar_y41_42(rus)"}}

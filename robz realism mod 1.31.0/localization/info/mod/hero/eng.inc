@@ -1,9 +1,10 @@
 ; info.lng mod part: info/squad/* keys of cards under the hero button "Choose your special unit!", side eng
+; 2026-12-10 owner: "Break the year copies up", "Max pen at max of its gun range" - card split, and howitzer texts: range of the gun, pen of its direct-fire weapon; rewritten by tools/carddesc
 ; mod part, buy-list order (units read order); above each key: [new|changed] card, cost, contents, tags, units file:line, notes
 ; -- button hero, group h1 --
 ; [new] card "royal_engineers_hero(eng)" cost 1 lvl 1 | soldiers eng_saper2 x6 | vehicles dodge | tags all hero 41 42 43 44 45 | units/eng/vehicles_43-44.set:131
-; carddesc v1 e1bbf567 2026-12-10
-{"royal_engineers_hero(eng)" "Brings: Dodge WC-56, 6 men\n Car, unarmoured | Riders 4\n Does: tows guns\n Men 6 | Skill 3\n Weapons: Sten Mk.II x6 | AT: AT mine x18, Dynamite x6"}
+; carddesc v1 cc627f26 2026-12-10
+{"royal_engineers_hero(eng)" "Brings: Dodge WC-56, 6 men\n Car, unarmoured | Riders 4\n Does: tows guns\n Men 6 | Skill 3\n Weapons: Sten Mk.II x6 | AT: Dynamite x12"}
 ; -- button hero, group h10 --
 ; [new] card "9th_division_squad_hero(eng)" cost 2 lvl 1 | soldiers eng_anzac_sl, eng_anzac_mg x2, eng_anzac_mg_assist x2, eng_anzac_smg x2, eng_anzac_rifle, eng_anzac_at_rifle, eng_anzac_rifle_grenadier, eng_anzac_smg_thompson x2 | tags all hero 44 45 | units/eng/vehicles_43-44.set:133
 ; carddesc v1 f02dbaff 2026-12-10
@@ -26,8 +27,8 @@
 {"churchill_crocodile_hero(eng)" "Brings: Churchill Crocodile\n Flame tank, heavy armour | Crew 4 | Riders 4\n Gun: 75mm QF Mk.V | range 190 m | pen 69 mm at 190 m (AP)\n Rounds: AP 30, HE 54\n MGs: coaxial B.E.S.A. (optic)\n Flamer: Tank Flamethrower\n Notes: side skirts"}
 ; -- button hero, group h6 --
 ; [new] card "royal_artillery_hero(eng)" cost 3 lvl 1 | soldiers vehicle_supporter x4 | vehicles m3_eng, pdr25_vet | tags all hero artillery 40 41 42 43 44 45 | units/eng/vehicles_43-44.set:164
-; carddesc v1 c36d6a5b 2026-12-10
-{"royal_artillery_hero(eng)" "Brings: 2 x QF 25-pdr [Veteran]\n Each: gun | Crew 2\n Gun: 88mm OQF Mk. II | range 410 m\n Rounds: AP 6, HE 12\n Notes: needs a tow"}
+; carddesc v1 88876f74 2026-12-10
+{"royal_artillery_hero(eng)" "Brings: QF 25-pdr [Veteran] towed by M5A1\n M5A1: Half-track, light armour, crew 2 | MGs: main .50 cal M2HB | tows guns, resupplies ammunition nearby | open top\n QF 25-pdr [Veteran]: Gun, crew 2 | 88mm OQF Mk. II, range 410 m, direct fire to 180 m, pen 66 mm at 180 m (AP) | AP 6, HE 12 | needs a tow"}
 ; -- button hero, group h9 --
 ; [new] card "veteran_m4a4_firefly_hero(eng)" cost 9 lvl 1 | soldiers vet_tankman x4, vet_tankman2 | vehicles m4a4_firefly_tulip | tags all hero 44 45 | units/eng/vehicles_43-44.set:166 | copy of m4a4_firefly_tulip (with crew)
 ; carddesc v1 4e1f6569 2026-12-10

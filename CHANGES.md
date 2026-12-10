@@ -11,6 +11,24 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Card descriptions: own text per year, sequence cards written, howitzer lines (2026-12-10)
+
+Owner 2026-12-10: "Break the year copies up".
+- Every buy card whose content differs by year now shows the text of its own year: 150 year text keys on 148
+  cards (132 infantry, 18 vehicle or group). No card was renamed: the year file gets one more line for the card
+  with an info key of its own (241 lines in 25 unit files), which only the info window reads. Button names,
+  pictures, bot lists, presets and the order of the lists are as before.
+- The plain card key now holds the 1944-45 copy; 11 cards changed text by that (PaK 44 hero card and others).
+- The 15 cards the tool could not read (the sequence x2 cards and some hero groups) are written: the tool now
+  reads card content the way the engine does (game/multiplayer/mp_player.cpp:177-215).
+- Howitzer cards (leFH 18, Wespe, Grille, sIG 33, M12, M-30, Type 91, 25-pounder veteran): the gun line shows
+  the longest range and the direct-fire range with its penetration.
+- The PaK 44, Jagdtiger, Turan III veteran, Csaba and Toldi cards show their penetration now; the 1944
+  Sturmkampfgruppe text says the launchers are towed.
+- Left: 11 cards that are a single vehicle keep one text for all years (N-626).
+- Game copy: gamelogic.pak 29 entries (these unit files and the three gun files and the macro file of the entry
+  below), 18 text files. Not seen in the game [T].
+
 ## Penetration at the gun range on three guns; Sturmkampfgruppe launchers towed (2026-12-10)
 
 Owner 2026-12-10: "The drop to 0 at the guns max is likely a bug", "Fix all of those guns listed", "Rearrange the
@@ -21,7 +39,7 @@ sturmkampfgruppe then".
   arrive hooked on. Same men and vehicles.
 - Five more guns on the list were not the same fault and are not changed (N-622). One more gun with the fault
   was found and not changed (N-623).
-- 4 files under resource/set. Not in the game copy yet, not seen in the game [T].
+- 4 files under resource/set. In the game copy since the entry above. Not seen in the game [T].
 
 ## Buy card descriptions: generated for infantry, vehicles and group cards (2026-12-10)
 

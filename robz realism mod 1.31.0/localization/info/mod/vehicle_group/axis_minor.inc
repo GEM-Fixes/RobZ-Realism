@@ -15,7 +15,8 @@
 ; carddesc v1 d7ee3736 2026-12-10
 {"resita_seq" "Brings: 75mm Resita\n Gun | Crew 2\n Gun: 75mm DT-UDR 26 | range 200 m | pen 131 mm at 200 m (AP)\n Rounds: AP 10, APCR 4, HE 5\n Notes: needs a tow"}
 ; [new] card "resita_seqx2" cost 500 lvl 1 | soldiers axm_rom_vehicle_supporter x4 | vehicles resita x2 | tags all medium 44 45 | units/axis_minor/vehicles.set:37
-{"resita_seqx2" "Two 75mm Resita AT guns with 4 crew and high penetration against medium and heavy armor. Strong static anchors; conceal, fire and shift positions."}
+; carddesc v1 2581d165 2026-12-10
+{"resita_seqx2" "Brings: 2 x 75mm Resita\n Each: gun | Crew 2\n Gun: 75mm DT-UDR 26 | range 200 m | pen 131 mm at 200 m (AP)\n Rounds: AP 10, APCR 4, HE 5\n Notes: needs a tow"}
 ; -- button v4, group e1 --
 ; [new] card "m1139_seq" cost 260 lvl 1 | soldiers axm_ita_tankman x2, axm_ita_tankcommander | vehicles m1139 | tags 44 medium | units/axis_minor/vehicles.set:73 | copy of m1139 (with crew)
 ; carddesc v1 12cb7226 2026-12-10

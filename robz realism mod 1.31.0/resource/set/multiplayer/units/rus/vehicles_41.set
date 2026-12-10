@@ -85,3 +85,13 @@
 
 ("unit_vehicles1_members1_sided" side(rus) name(stalins_organ_hero) vehicle1(bm13) member(vehicle_supporter:2) charge(960) tags(hero artillery rocket 41) group(h10) button(hero) level(1) cost(16.0) fore(-0.5))
 ("unit_two_vehicles_members_sided" side(rus) name(stalins_sledgehammers_hero) vehicle1(203b4) member1(vehicle_supporter:2) member2(tankman2:0) charge(1200) tags(hero artillery heavyart 41) group(h8) button(hero) level(1) cost(20.0) fore(-0.5))
+
+; ---------------------------------------------------------------------------------------------------------------
+; 2026-12-10 owner: "Break the year copies up" - year text keys (card split)
+; Each line below gives a card of this file its own info text key in the years that load this file: the units file
+; merges the block into the card of the same name (engine dda_service.cpp:96-125), and only the info button and the info
+; dialog read {info} (eUnitSpawnButton.cpp:243-299, eUnitInfoDialog.cpp:391-399). Card name, picture, content, price,
+; bots, presets and list order stay as they are. The texts: info/squad/<key> and desc/squad/<key> (= the card name),
+; written by tools/carddesc. Keep these lines after the cards they name.
+{"rifle_platoon_hero(rus)"   {info "rifle_platoon_hero_y41_42_43(rus)"}}
+{"stalins_organ_hero(rus)"   {info "stalins_organ_hero_y41_42_43(rus)"}}

@@ -1,9 +1,10 @@
 ; info.lng mod part: info/squad/* keys of cards under the hero button "Choose your special unit!", side ger_ss
+; 2026-12-10 owner: "Break the year copies up", "Max pen at max of its gun range" - card split, and howitzer texts: range of the gun, pen of its direct-fire weapon; rewritten by tools/carddesc
 ; mod part, buy-list order (units read order); above each key: [new|changed] card, cost, contents, tags, units file:line, notes
 ; -- button hero, group h0 --
 ; [new] card "veteran_sniper_hero(ger_ss)" cost 1 lvl 1 | soldiers ss_vet_sniper | tags all hero 41 42 43 44 45 sniper_h_ss | units/ger_ss/vehicles_44.set:161
-; carddesc v1 8b66a474 2026-12-10
-{"veteran_sniper_hero(ger_ss)" "Men 1 | Skill 7\n Snipers: Karabiner 98k w/ ZF-39 Scope [Veteran]\n Tools: Camouflage kit x3 | Builds: camouflage"}
+; carddesc v1 67dd1145 2026-12-10
+{"veteran_sniper_hero(ger_ss)" "Men 1 | Skill 7\n Snipers: Karabiner 98k w/ ZF-39 Scope [Veteran]\n Tools: Camouflage kit x3, Small shovel\n Builds: camouflage, shovel scrape"}
 ; -- button hero, group h3 --
 ; [new] card "mechanized_20mm_flak_38_hero(ger_ss)" cost 2 lvl 1 | soldiers ss_support x4 | vehicles sdkfz251_1, 2cm_flak38 | tags all hero 41 42 43 44 45 | units/ger_ss/vehicles_44.set:166
 ; carddesc v1 fd4eb9cd 2026-12-10
@@ -14,8 +15,8 @@
 {"mechanized_veteran_panzergrenadiers_das_reich_hero(ger_ss)" "Brings: SdKfz 251/1, 11 men\n Armoured vehicle, light armour\n MGs: main MG 34 x2\n Does: tows guns, resupplies ammunition nearby\n Notes: open top\n Men 11 | Skill 7 (leader 8, 2 men 5), start rank 3\n Weapons: Karabiner 98k [Veteran] x4, G43 x2, MG 42 w/ 250-round Belt x2\n AT: Panzerfaust 100 x2, Panzerfaust 60"}
 ; -- button hero, group h12 --
 ; [new] card "dual_lefh_18_howitzers_w_sdkfz_8s_hero(ger_ss)" cost 5 lvl 1 | soldiers ss_support x8 | vehicles np_sdkfz8 x2, lefh18 x2 | tags all hero artillery 39 40 41 42 43 44 45 | units/ger_ss/vehicles_44.set:170
-; carddesc v1 d15685c6 2026-12-10
-{"dual_lefh_18_howitzers_w_sdkfz_8s_hero(ger_ss)" "Brings: 2 x 105mm leFH 18M\n Each: medium field howitzer | Crew 2\n Gun: 105mm L31 | range 350 m\n Rounds: HEAT 3, HE 8, Smoke 4\n Notes: needs a tow"}
+; carddesc v1 b467a028 2026-12-10
+{"dual_lefh_18_howitzers_w_sdkfz_8s_hero(ger_ss)" "Brings: 2 x 105mm leFH 18M towed by 2 x SdKfz 8\n SdKfz 8: Prime mover, unarmoured, crew 2, riders 6 | tows guns | open top\n 105mm leFH 18M: Medium field howitzer, crew 2 | 105mm L31, range 350 m, direct fire to 190 m, pen 115 mm at 190 m (HEAT) | HEAT 3, HE 8, Smoke 4 | needs a tow"}
 ; -- button hero, group h10 --
 ; [new] card "dual_hetzers_hero(ger_ss)" cost 7 lvl 1 | soldiers tankman2 x2, tankman x6 | vehicles hetzer x2 | tags all hero 44 45 | units/ger_ss/vehicles_44.set:172
 ; carddesc v1 dc40efc3 2026-12-10

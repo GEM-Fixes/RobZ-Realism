@@ -1,4 +1,5 @@
 ; info.lng mod part: info/squad/* keys of cards under the hero button "Choose your special unit!", side ger2
+; 2026-12-10 owner: "Break the year copies up" - card split: year text keys and the texts of changed cards in this file rewritten by tools/carddesc
 ; mod part, buy-list order (units read order); above each key: [new|changed] card, cost, contents, tags, units file:line, notes
 ; -- button hero, group h2 --
 ; [new] card "panzerschreck_squad_hero(ger2)" cost 1 lvl 1 | soldiers ost_panzershreck x2, ost_panzershreckassist x2 | tags all 44 45 hero | units/ger2/vehicles_all.set:122
@@ -49,5 +50,5 @@
 {"schweres_wurfgerat_41_hero(ger2)" "Brings: Schweres Wurfgerät 41 towed by SdKfz 8\n SdKfz 8: Prime mover, unarmoured, crew 2, riders 6 | tows guns | open top\n Schweres Wurfgerät 41: Rocket launcher, crew 2 | 280/320mm Schweres Wurfgerät 41 rockets, range 250 m | HE 6, Incendiary 6 | needs a tow"}
 ; -- button hero, group h14 --
 ; [new] card "panzerjager_tiger_ausf_b_jagdtiger_veteran_hero(ger2)" cost 20 lvl 1 | soldiers tankman x3, tankman2 | vehicles jagdtiger_ger2 | tags all 44 45 hero sheavy | units/ger2/vehicles_all.set:145 | copy of jagdtiger_ger2 (with crew)
-; carddesc v1 274cc6c5 2026-12-10
-{"panzerjager_tiger_ausf_b_jagdtiger_veteran_hero(ger2)" "Brings: Panzerjäger Tiger Ausf. B 'Jagdtiger' [Veteran]\n Self-propelled gun, heavy armour | Crew 4 | Riders 4\n Gun: 128mm PaK 44 | range 260 m\n Rounds: AP 25, HE 14\n MGs: hull MG 34 (optic)\n Notes: no turret, side skirts"}
+; carddesc v1 66947613 2026-12-10
+{"panzerjager_tiger_ausf_b_jagdtiger_veteran_hero(ger2)" "Brings: Panzerjäger Tiger Ausf. B 'Jagdtiger' [Veteran]\n Self-propelled gun, heavy armour | Crew 4 | Riders 4\n Gun: 128mm PaK 44 | range 260 m | pen 204 mm at 260 m (AP)\n Rounds: AP 25, HE 14\n MGs: hull MG 34 (optic)\n Notes: no turret, side skirts"}

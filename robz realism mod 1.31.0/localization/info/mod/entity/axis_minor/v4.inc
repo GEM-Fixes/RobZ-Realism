@@ -1,9 +1,10 @@
 ; info.lng mod part: info/entity/* keys of vehicle/gun cards, side axis_minor, button v4 "Tank support"
+; 2026-12-10 owner: "Break the year copies up" - card split: year text keys and the texts of changed cards in this file rewritten by tools/carddesc
 ; mod part, buy-list order (units read order); above each key: [new|changed] card, cost, contents, tags, units file:line, notes
 ; -- group e4 --
 ; [new] card "toldi1" cost 250 lvl 1 | soldiers axm_hun_tankman x2, axm_hun_tankcommander | tags 44 | units/axis_minor/vehicles.set:84
-; carddesc v1 7e2b5038 2026-12-10
-{"toldi1" "Tank, light armour | Crew 3\n Gun: 20mm Solothurn | range 170 m\n Rounds: AP 116, HE 88\n MGs: coaxial 34/40M Gebauer optic"}
+; carddesc v1 af311e41 2026-12-10
+{"toldi1" "Tank, light armour | Crew 3\n Gun: 20mm Solothurn | range 170 m | pen 24 mm at 170 m (AP)\n Rounds: AP 116, HE 88\n MGs: coaxial 34/40M Gebauer optic"}
 ; -- group e5 --
 ; [new] card "toldi2" cost 260 lvl 1 | soldiers axm_hun_tankman x2, axm_hun_tankcommander | tags 44 | units/axis_minor/vehicles.set:85
 ; carddesc v1 985c5a51 2026-12-10
