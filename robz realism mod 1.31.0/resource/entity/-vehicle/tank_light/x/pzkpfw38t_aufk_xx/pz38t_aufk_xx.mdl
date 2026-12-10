@@ -7,6 +7,14 @@
 ;Exported by: Normand
 ;Date:        Mon Oct 13 09:02:39 2014
 ;File:        C:\Users\Normand\Pz38t_xx.max
+; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
+;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
+;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
+; Was: bone frames that no longer match the live model /entity/-vehicle/tank_light/pzkpfw38t_aufk/pz38t.mdl, so the game drew these
+;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
+; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
+;   other bones and the volumes keep their place. Each changed matrix says what it was.
+;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
 {Skeleton
 	{bone revolute "basis"
 		{Orientation
@@ -25,9 +33,9 @@
 			{VolumeView "wheelsr.ply"}
 			{bone revolute "wheelr5"
 				{parameters "ID=trackRight;Radius=0.38;"}
-				{Matrix34
-					-1	0	0
-					0	0	-1
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 -1 0 0 0 0 -1 0 1 0 25.5629 -2.49951 -0.828609
+					0.190809	0	-0.981627
+					0.981627	0	0.190809
 					0	1	0
 					25.5629	-2.49951	-0.828609
 				}
@@ -35,10 +43,10 @@
 			}
 			{bone revolute "wheelr4"
 				{parameters "ID=trackRight;Radius=0.38;"}
-				{Matrix34
-					-1	0	0
-					0	0.165048	-0.986286
-					0	0.986286	0.165048
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 -1 0 0 0 0.165048 -0.986286 0 0.986286 0.165048 9.11662 -2.49951 -0.828609
+					0.814116	0	0.580703
+					-0.580703	0	0.814116
+					0	1	0
 					9.11662	-2.49951	-0.828609
 				}
 				{VolumeView "wheelr4.ply"}
@@ -75,10 +83,10 @@
 			}
 			{bone revolute "wheell2"
 				{parameters "ID=trackleft;Radius=0.38;"}
-				{Matrix34
-					-0.996195	0.0871562	0
-					0	0	-1
-					0.0871562	0.996195	0
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 -0.996195 0.0871562 0 0 0 -1 0.0871562 0.996195 0 -25.6569 2.49949 -0.828613
+					-0.438371	0	0.898794
+					-0.898794	0	-0.438371
+					0	1	0
 					-25.6569	2.49949	-0.828613
 				}
 				{VolumeView "wheell2.ply"}
@@ -86,20 +94,20 @@
 		}
 		{bone "body"
 			{parameters "ID=body;"}
-			{Matrix34
-				0.998135	-0.00213082	-0.0610114
-				0	0.999391	-0.034899
-				0.0610486	0.0348339	0.997527
-				 -2.42864	0.081192	19.2988
+			{Matrix34	; xrefit 2026-12-10: was Matrix34 0.998135 -0.00213082 -0.0610114 0 0.999391 -0.034899 0.0610486 0.0348339 0.997527 -2.42864 0.081192 19.2988
+				1	0	0
+				0	1	0
+				0	0	1
+				-2.42864	0.081192	19.2988
 			}
 			{VolumeView "body.ply"}
 			{bone revolute "mgun_rot2"
 				{limits -15 15}
-				{Matrix34
-					1	0	0
-					0	0	1
-					0	-1	0
-					27.4808	3.09083	4.84571
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 1 0 0 0 0 1 0 -1 0 27.4808 3.09083 4.84571
+					0.998135	-0.00213082	-0.0610114
+					0.0610486	0.0348339	0.997527
+					0	-0.999391	0.034899
+					27.725372	3.199186	3.0492176
 				}
 				{bone revolute "mgun2"
 					{limits -15 15}
@@ -113,7 +121,12 @@
 				}
 			}
 			{bone "antena1"
-				{Position 31.6272	14.925	5.23389}
+				{Matrix34	; xrefit 2026-12-10: was Position 31.6272 14.925 5.23389
+					0.998135	-0.00213082	-0.0610114
+					0	0.999391	-0.034899
+					0.0610486	0.0348339	0.997527
+					31.887737	15.0308356	2.77045926
+				}
 				{VolumeView "antena1.ply"}
 				{bone "antena2"
 					{Position -0.382128	0.0138245	10.6489}
@@ -201,11 +214,11 @@
 			}
 			{bone revolute "part3"
 				{parameters "ID=trackRight;Radius=0.34;"}
-				{Matrix34
-					0.990304	-0.138808	-0.00544928
-					-0.00426473	0.0088297	-0.999952
-					0.138849	0.99028	0.00815211
-					37.2021	-17.2609	-5.36242
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 0.990304 -0.138808 -0.00544928 -0.00426473 0.0088297 -0.999952 0.138849 0.99028 0.00815211 37.2021 -17.2609 -5.36242
+					0.98812441	-0.141023445	-0.061011377
+					-0.06530245	-0.025998818	-0.99752707
+					0.13908772	0.98966503	-0.034899204
+					36.80535	-17.516453	-7.016523
 				}
 				{VolumeView "part3.ply"}
 			}
@@ -221,19 +234,19 @@
 			}
 			{bone revolute "wheelr6"
 				{parameters "ID=trackRight;Radius=0.26;"}
-				{Matrix34
-					0.993596	0.112937	0.00355959
-					0.00434205	-0.0066831	-0.999968
-					-0.11291	0.99358	-0.00713068
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 0.993596 0.112937 0.00355959 0.00434205 -0.0066831 -0.999968 -0.11291 0.99358 -0.00713068 -37.9114 -17.434 -9.48879
+					0.870356	0	-0.492424
+					-0.492424	0	-0.870356
+					0	1	0
 					-37.9114	-17.434	-9.48879
 				}
 				{VolumeView "wheelr6.ply"}
 			}
 			{bone revolute "wheell8"
 				{parameters "ID=trackleft;Radius=0.11;"}
-				{Matrix34
-					1	0	0
-					0	0	-1
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 1 0 0 0 0 -1 0 1 0 16.5675 17.2019 -2.17423
+					0.97237	0	-0.233445
+					-0.233445	0	-0.97237
 					0	1	0
 					16.5675	17.2019	-2.17423
 				}
@@ -241,21 +254,21 @@
 			}
 			{bone revolute "wheell1"
 				{parameters "ID=trackleft;Radius=0.34;"}
-				{Matrix34
-					0.999983	-0.00585123	0.000280384
-					-0.000280686	-0.0956674	-0.995413
-					0.00585122	0.995396	-0.0956674
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 0.999983 -0.00585123 0.000280384 -0.000280686 -0.0956674 -0.995413 0.00585122 0.995396 -0.0956674 37.2021 17.2609 -5.36243
+					1	0	0
+					0	0	-1
+					0	1	0
 					37.2021	17.2609	-5.36243
 				}
 				{VolumeView "wheell1.ply"}
 			}
 			{bone revolute "part5"
 				{parameters "ID=trackleft;Radius=0.26;"}
-				{Matrix34
-					0.997573	0.0695891	0.00228596
-					0.00258246	-0.0041712	-0.999988
-					-0.0695788	0.997567	-0.00434078
-					-37.9114	17.6948	-9.48879
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 0.997573 0.0695891 0.00228596 0.00258246 -0.0041712 -0.999988 -0.0695788 0.997567 -0.00434078 -37.9114 17.6948 -9.48879
+					0.99585208	0.0675007	-0.06101161
+					-0.058470224	-0.039007644	-0.997527
+					-0.06971403	0.9969565	-0.034899036
+					-38.41997	17.434275	-7.7698275
 				}
 				{VolumeView "part5.ply"}
 			}
@@ -284,7 +297,12 @@
 {Volume "wheelr4"
 	{Cylinder 7.98791 2.20675}
 	{Bone "wheelr4"}
-	{Position 0	0.00488034	-0.362081}
+	{Matrix34	; xrefit 2026-12-10: was Position 0 0.00488034 -0.362081
+		-0.81411532	0.580702515	0
+		-0.57273876	-0.80295054	0.165048
+		0.09584379	0.1343681	0.986286
+		-0.037498375	-0.05257081	-0.35630993
+	}
 }
 ; 2026-12-03 wreck models (owner: "Aufk adjust the wrecked model with the turret and update its texture to match" / "Same with kugel"): wreck-only volume "wheelr2" of the donor wreck kept (a wheel or hull piece of the wreck)
 {Volume "wheelr2"
@@ -296,46 +314,66 @@
 {Volume "wheell2"
 	{Cylinder 7.98791 2.20675}
 	{Bone "wheell2"}
-	{Position 0	0.00488034	-0.362081}
+	{Matrix34	; xrefit 2026-12-10: was Position 0 0.00488034 -0.362081
+		0.4367031	0.8953743	0.0871562
+		-0.8987942	0.4383711	0
+		-0.03820676	-0.07833549	0.996195
+		0.00944752014	0.030503191	-0.3607033
+	}
 }
 ; 2026-12-03 wreck models (owner: "Aufk adjust the wrecked model with the turret and update its texture to match" / "Same with kugel"): living volume "body1" of pz38t.mdl copied as it is
 {Volume "body1"
 	{Polyhedron "body1.vol"}
 	{Bone "body"}
-	{Position 9.82868	-0.0197709	3.79479}
+	{Matrix34	; xrefit 2026-12-10: was Position 9.82868 -0.0197709 3.79479
+		0.998135	-0.00213082	-0.0610114
+		0	0.999391	-0.034899
+		0.0610486	0.0348339	0.997527
+		10.042016	0.09148533	3.186434
+	}
 }
 ; 2026-12-03 wreck models (owner: "Aufk adjust the wrecked model with the turret and update its texture to match" / "Same with kugel"): living volume "body2" of pz38t.mdl copied as it is
 {Volume "body2"
 	{Polyhedron "body2.vol"}
 	{Bone "body"}
-	{Position -0.0937219	-0.0197738	-4.90454}
+	{Matrix34	; xrefit 2026-12-10: was Position -0.0937219 -0.0197738 -4.90454
+		0.998135	-0.00213082	-0.0610114
+		0	0.999391	-0.034899
+		0.0610486	0.0348339	0.997527
+		-0.3929624	-0.19040631	-4.886003
+	}
 }
 ; 2026-12-03 wreck models (owner: "Aufk adjust the wrecked model with the turret and update its texture to match" / "Same with kugel"): living volume "engine" of pz38t.mdl copied as it is
 {Volume "engine"
 	{Polyhedron "engine.vol"}
 	{Bone "engine"}
-	{Position 1.34335	-0.0197795	-3.87628}
+	{Matrix34	; xrefit 2026-12-10: was Position 1.34335 -0.0197795 -3.87628
+		0.998135	-0.00213082	-0.0610114
+		0	0.999391	-0.034899
+		0.0610486	0.0348339	0.997527
+		1.517314	0.104267396	-2.4639522
+	}
 }
 ; 2026-12-03 wreck models (owner: "Aufk adjust the wrecked model with the turret and update its texture to match" / "Same with kugel"): living volume "turret" of pz38t.mdl copied as it is
 {Volume "turret"
 	{Polyhedron "turret.vol"}
 	{Bone "turret"}
-	{Matrix34
-		0.999975	0.00713104	1.04449e-05
-		-0.00713104	0.999974	0.00145813
-		0	-0.00145817	0.999999
-		-2.686	0.115922	0.154278
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0.999975 0.00713104 1.04449e-05 -0.00713104 0.999974 0.00145813 0 -0.00145817 0.999999 -2.686 0.115922 0.154278
+		0.9981107	0.004996294	-0.06124832
+		-0.0070287238	0.999431	-0.033008494
+		0.061048539	0.033376583	0.9975769
+		-2.97053585	-0.05750432	-0.46829217
 	}
 }
 ; 2026-12-03 wreck models (owner: "Aufk adjust the wrecked model with the turret and update its texture to match" / "Same with kugel"): living volume "mantlet" of pz38t.mdl copied as it is
 {Volume "mantlet"
 	{Box 5 3.39489 5.5}
 	{Bone "gun_rot"}
-	{Matrix34
-		1	0	0
-		0	0	-1
-		0	1	0
-		2.74064	0.156242	-0.0175595
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 1 0 0 0 0 -1 0 1 0 2.74064 0.156242 -0.0175595
+		0.998135	0.0610114	-0.00213082
+		0	-0.034899	-0.999391
+		-0.0610486	0.997527	-0.0348339
+		3.52098815	0.9578338	0.4142567
 	}
 }
 ; 2026-12-03 wreck models (owner: "Aufk adjust the wrecked model with the turret and update its texture to match" / "Same with kugel"): living volume "gun" of pz38t.mdl copied as it is
@@ -346,11 +384,11 @@
 	;   0 -0.00145839 0.999999 / -0.999975 -0.00713086 -1.05564e-05 / -0.275996 0.0234464 0.0503972
 	{Cylinder 0.658719 41.2458}
 	{Bone "gun"}
-	{Matrix34
-		0	1	0
-		0	0	1
-		1	0	0
-		17.7961	-0.0174211	0.0284005
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0 1 0 0 0 1 1 0 0 17.7961 -0.0174211 0.0284005
+		0	0.999391	-0.034899
+		0.0610486	0.0348339	0.997527
+		0.998135	-0.00213082	-0.0610114
+		18.559642	0.38874635	-1.6922075
 	}
 }
 ; 2026-12-03 wreck models (owner: "Aufk adjust the wrecked model with the turret and update its texture to match" / "Same with kugel"): living volume "trackleft" of pz38t.mdl copied as it is

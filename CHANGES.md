@@ -35,6 +35,13 @@ the other modes that had issues and possibly more"; 2026-12-10 on the animation 
   (their scripts swap models without copying frames).
 - Merged into the game copy (entity.pak, 6131 entries, 3713 added). Nothing seen in the game yet [T]
   (N-599 to N-603).
+- Later the same day (owner: "Yes, fit them"): the three wrecks left above are fitted too, 36 files (3 mdl,
+  33 ply), merged into entity.pak. Kugelblitz wreck (kblitz_xx; hull from the Pz IV J wreck, tracks were
+  turned 180 degrees against the living model), Pz 38(t) Aufklaerer wreck (hull tilted 4 degrees, road wheels
+  turned), Browning M1919A4 tripod wreck (no include or def change needed: the second def in that folder,
+  browningm2hb_m2_xx, is never used). No vehicle wreck state is off any more by the file check.
+  Churchill Mk IX gun stays 1.2 units off on the break key: the living gun bone is scaled 0.76, which the
+  animation format cannot store; baking it into the mesh would move the gun at rest by 0.45 units instead.
 
 ## Armour sheets: tool checked against the engine, all 682 vehicles redrawn (2026-12-09, reference only)
 

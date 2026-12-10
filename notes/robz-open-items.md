@@ -10013,6 +10013,15 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
             N-603 NOTE 2026-12-10 Churchill Mk IX wreck gun (churchill_mk_vii_x gun_b.anm): 1.2 units (6 cm) off after
                   the fit, was 9.9 on the wreck swap. The animation format cannot hold the exact key. Left.
 
+            N-604 T    2026-12-10 N-602 done (owner: "Yes, fit them"): kblitz_xx, pz38t_aufk_xx and
+                  30_browning_m1919a4_xx fitted (36 files, records xfix/xrefit3.records.md). Check in game: kill a
+                  Kugelblitz, a Pz 38(t) Aufklaerer and a Browning M1919A4 tripod; also their component damage.
+                  Side find: both browningm2hb_m2_xx.def files (mg_tripods/x) are never used; left in place.
+
+            N-605 NOTE 2026-12-10 N-603 cause: the living Churchill Mk IX gun bone is scaled 0.76 on two axes. The key
+                  cannot hold a scale. Either the break key is 1.2 units off (now) or the gun at rest 0.45 off.
+                  A fix needs the living model changed (no scale on the bone); not an x file, not done.
+
 2026-11-30  OPEN. 76 mm lane on the blast test range, in the game since 14:50. Owner 14:47: "test test has
             no 76mm weapons was it deployed correctly?" Answer: the gun and shell files were in; the lane
             (the unit) was still being built. Built by build/lane76.js (job, checked by Claude: braces,
