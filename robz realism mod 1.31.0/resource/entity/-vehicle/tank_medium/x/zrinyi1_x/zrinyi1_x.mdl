@@ -1,6 +1,14 @@
 ;Exported by: trax
 ;Date:        Sun Oct 14 23:13:16 2012
 ;File:        C:\Users\trax\Documents\3dsmax\scenes\Hungarian Tanks\Zrínyi_I\zrínyi1_x.max
+; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
+;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
+;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
+; Was: bone frames that no longer match the live model /entity/-vehicle/tank_medium/zrinyi1/zrinyi1.mdl, so the game drew these
+;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
+; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
+;   other bones and the volumes keep their place. Each changed matrix says what it was.
+;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
 {Skeleton
 	{bone revolute "basis"
 		{parameters "Wheelradius=0.4;"}
@@ -208,11 +216,11 @@
 						{animation
 							{sequence "break" {file "gun_b.anm"} {speed 0.7}}
 						}
-						{Matrix34
+						{Matrix34	; xrefit 2026-12-10: was Matrix34 1 0 0 0 0 1 0 -1 0 2.51883 -3.29473 -0.0061028
 							1	0	0
 							0	0	1
 							0	-1	0
-							2.51883	-3.29473	-0.0061028
+							11.2776	-3.29473	-0.00610399
 						}
 						{VolumeView "gun.ply"}
 					}
@@ -265,42 +273,82 @@
 			}
 			{bone "shieldr1"
 				{parameters "ID=shieldr1;"}
-				{Position 34.4702	-27.0827	10.0398}
+				{Matrix34	; xrefit 2026-12-10: was Position 34.4702 -27.0827 10.0398
+					1	0	0
+					0	1	0
+					0	0	1
+					34.4641	-27.3779	10.0811
+				}
 				{VolumeView "shieldr1.ply"}
 			}
 			{bone "shieldr2"
 				{parameters "ID=shieldr2;"}
-				{Position 11.5615	-27.1555	10.0398}
+				{Matrix34	; xrefit 2026-12-10: was Position 11.5615 -27.1555 10.0398
+					1	0	0
+					0	1	0
+					0	0	1
+					11.5554	-27.4384	10.0811
+				}
 				{VolumeView "shieldr2.ply"}
 			}
 			{bone "shieldr3"
 				{parameters "ID=shieldr3;"}
-				{Position -11.2811	-27.0231	10.0398}
+				{Matrix34	; xrefit 2026-12-10: was Position -11.2811 -27.0231 10.0398
+					1	0	0
+					0	1	0
+					0	0	1
+					-11.2872	-27.3283	10.0811
+				}
 				{VolumeView "shieldr3.ply"}
 			}
 			{bone "shieldr4"
 				{parameters "ID=shieldr4;"}
-				{Position -34.1522	-27.0774	10.0398}
+				{Matrix34	; xrefit 2026-12-10: was Position -34.1522 -27.0774 10.0398
+					1	0	0
+					0	1	0
+					0	0	1
+					-34.1582	-27.3734	10.0811
+				}
 				{VolumeView "shieldr4.ply"}
 			}
 			{bone "shieldl1"
 				{parameters "ID=shieldl1;"}
-				{Position 34.4702	27.3524	10.0398}
+				{Matrix34	; xrefit 2026-12-10: was Position 34.4702 27.3524 10.0398
+					1	0	0
+					0	1	0
+					0	0	1
+					34.4641	27.676	10.0811
+				}
 				{VolumeView "shieldl1.ply"}
 			}
 			{bone "shieldl2"
 				{parameters "ID=shieldl2;"}
-				{Position 11.5615	27.2796	10.0398}
+				{Matrix34	; xrefit 2026-12-10: was Position 11.5615 27.2796 10.0398
+					1	0	0
+					0	1	0
+					0	0	1
+					11.5554	27.6154	10.0811
+				}
 				{VolumeView "shieldl2.ply"}
 			}
 			{bone "shieldl3"
 				{parameters "ID=shieldl3;"}
-				{Position -11.2811	27.412	10.0398}
+				{Matrix34	; xrefit 2026-12-10: was Position -11.2811 27.412 10.0398
+					1	0	0
+					0	1	0
+					0	0	1
+					-11.2872	27.7255	10.0811
+				}
 				{VolumeView "shieldl3.ply"}
 			}
 			{bone "shieldl4"
 				{parameters "ID=shieldl4;"}
-				{Position -34.1522	27.3577	10.0398}
+				{Matrix34	; xrefit 2026-12-10: was Position -34.1522 27.3577 10.0398
+					1	0	0
+					0	1	0
+					0	0	1
+					-34.1582	27.6804	10.0811
+				}
 				{VolumeView "shieldl4.ply"}
 			}
 		}

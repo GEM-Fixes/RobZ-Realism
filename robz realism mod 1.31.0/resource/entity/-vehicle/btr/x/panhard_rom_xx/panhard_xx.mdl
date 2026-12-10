@@ -1,6 +1,14 @@
 ;Exported by: Kislov_A
 ;Date:        Mon Apr 27 13:31:45 2009
 ;File:        E:\Black\Design doc\Art\Models\Technics\Tanks\Panhard\Panzerspahwagen_Panhard_xxx.max
+; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
+;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
+;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
+; Was: bone frames that no longer match the live model /entity/-vehicle/btr/panhard_rom/panhard.mdl, so the game drew these
+;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
+; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
+;   other bones and the volumes keep their place. Each changed matrix says what it was.
+;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
 {Skeleton
 	{bone "basis"
 		{Orientation
@@ -11,19 +19,19 @@
 		
 		{bone "body"
 			{parameters "id=body;"}
-			{Matrix34
+			{Matrix34	; xrefit 2026-12-10: was Matrix34 0 1 0 -1 0 0 0 0 1 1.03327 -0.143307 14.7866
 				0	1	0
 				-1	0	0
 				0	0	1
-				1.03327	-0.143307	14.7866
+				1.03327	-0.143307	19.6502
 			}
 			{VolumeView "body.ply"}
 			{bone revolute "turret"
 				{parameters "Id=turret;"}
-				{Matrix34
-					-0.208961	-0.977912	0.00490282
-					0.977699	-0.208803	0.0225143
-					-0.0209933	0.0094981	0.999735
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 -0.208961 -0.977912 0.00490282 0.977699 -0.208803 0.0225143 -0.0209933 0.0094981 0.999735 -0.00166076 -4.99995 19.966
+					0	-1	0
+					1	0	0
+					0	0	1
 					-0.00166076	-4.99995	19.966
 				}
 				{VolumeView "turret.ply"}
@@ -82,7 +90,12 @@
 			}
 			{bone "doorleft"
 				{parameters "ID=Body;"}
-				{Position 15.1774	12.2906	3.41374}
+				{Matrix34	; xrefit 2026-12-10: was Position 15.1774 12.2906 3.41374
+					1	0	0
+					0	1	0
+					0	0	1
+					16.1366	7.3465	3.41374
+				}
 				{VolumeView "doorleft.ply"}
 			}
 			{bone "doorright"
@@ -112,7 +125,12 @@
 			}
 			{bone "part1"
 				{parameters "ID=body;"}
-				{Position 0.167765	50.0709	-0.719354}
+				{Matrix34	; xrefit 2026-12-10: was Position 0.167765 50.0709 -0.719354
+					1	0	0
+					0	1	0
+					0	0	1
+					0.167765	50.0709	-5.582954
+				}
 				{VolumeView "part1.ply"}
 			}
 			{bone "antenn2"
@@ -122,20 +140,31 @@
 			}
 			{bone "part2"
 				{parameters "id=body;"}
-				{Position 0	0	0}
+				{Matrix34	; xrefit 2026-12-10: was Position 0 0 0
+					1	0	0
+					0	1	0
+					0	0	1
+					0	0	-4.8636
+				}
 				{VolumeView "part2.ply"}
 			}
 			{bone "engine"
 				{parameters "id=engine;"}
-				{Matrix34
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 0 -1 0 1 0 0 0 0 1 0.0648912 31.021 -3.76704
 					0	-1	0
 					1	0	0
 					0	0	1
-					0.0648912	31.021	-3.76704
+					-0.117192	30.53	-3.76704
 				}
 			}
 			{bone "part3"
 				{parameters "id=body;"}
+				{Matrix34	; xrefit 2026-12-10: was no placement (identity)
+					1	0	0
+					0	1	0
+					0	0	1
+					0	0	-4.8636
+				}
 				{VolumeView "part3.ply"}
 			}
 		}
@@ -168,11 +197,11 @@
 				}
 				{bone revolute "wheelr1"
 					{parameters "id=wheelr1;"}
-					{Matrix34
+					{Matrix34	; xrefit 2026-12-10: was Matrix34 -1 0 0 0 -0.000151622 -1 0 -1 0.000151622 -2.05217 1.45333 3.3516
 						-1	0	0
-						0	-0.000151622	-1
-						0	-1	0.000151622
-						-2.05217	1.45333	3.3516
+						0	0	-1
+						0	-1	0
+						-0.572353	0.590446	-3.38626
 					}
 					{VolumeView "wheelr1.ply"}
 				}
@@ -182,21 +211,21 @@
 			{Position -45.3846	-0.020795	0}
 			{bone revolute "wheell2"
 				{parameters "id=wheelr1;"}
-				{Matrix34
-					-1	0	0
-					0	0.000748472	1
-					0	1	-0.000748471
-					15.4604	17.2078	7.49096
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 -1 0 0 0 0.000748472 1 0 1 -0.000748471 15.4604 17.2078 7.49096
+					1	0	0
+					0	0	-1
+					0	1	0
+					15.0535	17.9288	11.143
 				}
 				{VolumeView "wheell2.ply"}
 			}
 			{bone "wheelr2"
 				{parameters "id=wheelr1;"}
-				{Matrix34
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 -1 0 0 0 -0.121787 0.992556 0 0.992556 0.121787 14.3157 -18.049 5.76876
 					-1	0	0
-					0	-0.121787	0.992556
-					0	0.992556	0.121787
-					14.3157	-18.049	5.76876
+					0	0	1
+					0	1	0
+					15.0535	-17.8872	11.143
 				}
 				{VolumeView "wheelr2.ply"}
 			}
@@ -207,25 +236,45 @@
 {Volume "body1"
 	{Polyhedron "body1.vol"}
 	{Bone "body"}
-	{Position 0.177734	-33.1768	-7.99284}
+	{Matrix34	; xrefit 2026-12-10: was Position 0.177734 -33.1768 -7.99284
+		1	0	0
+		0	1	0
+		0	0	1
+		0.177734	-33.1768	-12.85644
+	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living panhard.mdl volume "body2" replaces the wreck volume of that name
 {Volume "body2"
 	{Polyhedron "body2.vol"}
 	{Bone "body"}
-	{Position -0.325837	-3.79303	6.75135}
+	{Matrix34	; xrefit 2026-12-10: was Position -0.325837 -3.79303 6.75135
+		1	0	0
+		0	1	0
+		0	0	1
+		-0.325837	-3.79303	1.88775
+	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living panhard.mdl volume "body3" replaces the wreck volume of that name
 {Volume "body3"
 	{Polyhedron "body3.vol"}
 	{Bone "body"}
-	{Position -0.0344999	15.7503	-17.4258}
+	{Matrix34	; xrefit 2026-12-10: was Position -0.0344999 15.7503 -17.4258
+		1	0	0
+		0	1	0
+		0	0	1
+		-0.0344999	15.7503	-22.2894
+	}
 }
 ; 2026-12-03 wreck job 5 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): original wreck volume "gun" back (the living copy of wreck job 4 differed: .vol gun.vol -> gun_live.vol); figure in the wreck def
 {Volume "gun"
 	{Polyhedron "gun.vol"}
 	{Bone "gun"}
-	{Position -0.0221324	16.094	1.84082e-005}
+	{Matrix34	; xrefit 2026-12-10: was Position -0.0221324 16.094 1.84082e-005
+		0.977699	-0.208803	0.0225143
+		0.208961	0.977912	-0.00490282
+		-0.0209933	0.0094981	0.999735
+		-2.8271772	16.360926	-4.794686
+	}
 }
 {Volume "part1"
 	{Box 1.64853 19.1648 6.10181}
@@ -271,39 +320,54 @@
 {Volume "turret"
 	{Polyhedron "turret_live.vol"}
 	{Bone "turret"}
-	{Matrix34
-		0	1	0
-		-1	0	0
-		0	0	1
-		-1.30229	0.44951	-0.708465
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0 1 0 -1 0 0 0 0 1 -1.30229 0.44951 -0.708465
+		0.208803	0.977699	0.0225143
+		-0.977912	0.208961	-0.00490282
+		-0.0094981	-0.0209933	0.999735
+		-1.1729369	0.7264863	-5.568142
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living panhard.mdl volume "wheell2" replaces the wreck volume of that name; .vol wheell2.vol copied as wheell2_live.vol
 {Volume "wheell2"
 	{Polyhedron "wheell2_live.vol"}
 	{Bone "wheell2"}
-	{Matrix34
-		1	0	0
-		0	-1	0
-		0	0	-1
-		0.206954	0.130478	2.34629
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 1 0 0 0 -1 0 0 0 -1 0.206954 0.130478 2.34629
+		-1	0	0
+		0	1	-0.000748472
+		0	-0.000748471	-1
+		0.199946	3.523318	1.6253877
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living panhard.mdl volume "wheelr1" replaces the wreck volume of that name; .vol wheelr1.vol copied as wheelr1_live.vol
 {Volume "wheelr1"
 	{Polyhedron "wheelr1_live.vol"}
 	{Bone "wheelr1"}
-	{Position -0.0689695	-0.130479	3.57844}
+	{Matrix34	; xrefit 2026-12-10: was Position -0.0689695 -0.130479 3.57844
+		1	0	0
+		0	1	0.000151622
+		0	-0.000151622	1
+		1.4108475	-6.8688816	2.715536
+	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living panhard.mdl volume "wheelr2" replaces the wreck volume of that name; .vol wheelr2.vol copied as wheelr2_live.vol
 {Volume "wheelr2"
 	{Polyhedron "wheelr2_live.vol"}
 	{Bone "wheelr2"}
-	{Position 0.150739	-0.130475	3.51276}
+	{Matrix34	; xrefit 2026-12-10: was Position 0.150739 -0.130475 3.51276
+		1	0	0
+		0	0.992556	-0.121787
+		0	0.121787	0.992556
+		0.888539	-5.0759352	3.340701
+	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living panhard.mdl volume "engine" added
 {Volume "engine"
 	{Polyhedron "engine.vol"}
 	{Bone "engine"}
-	{Position 0.15858	-0.0905991	0.461433}
+	{Matrix34	; xrefit 2026-12-10: was Position 0.15858 -0.0905991 0.461433
+		1	0	0
+		0	1	0
+		0	0	1
+		-0.33242	0.0914841	-4.402167
+	}
 }

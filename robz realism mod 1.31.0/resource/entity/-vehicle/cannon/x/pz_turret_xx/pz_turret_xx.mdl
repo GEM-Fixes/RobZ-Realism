@@ -1,0 +1,65 @@
+;Exported by: garry
+;Date:        Sun Dec 18 14:30:42 2005
+;File:        D:\-Projects-\-3DWork-\Model\Танки\PZ-4\Pz-4G\hi-poly\turret_xx.max
+; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
+;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
+;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
+; Was: bone frames that no longer match the live model /entity/-vehicle/cannon/pz_turret/pz_turret.mdl, so the game drew these
+;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
+; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
+;   other bones and the volumes keep their place. Each changed matrix says what it was.
+;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
+{Skeleton
+	{bone "basis"
+		{Orientation
+			1	0	0
+			0	-1	0
+			0	0	1
+		}
+		{bone "turret"
+			{parameters "ID=turret;"}
+			{Matrix34
+				1	0	0
+				0	1	0
+				0	0	1
+				1.2767	0.220237	0.216325
+			}
+			{VolumeView "turret.ply"}
+			{bone "gun_rot"
+				{parameters "ID=gun;"}
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 0.989921 0 -0.141618 0.13712 -0.250031 0.958479 -0.035409 -0.968238 -0.247511 15.7305 -0.187597 5.1632
+					1	0	0
+					0	0	1
+					0	-1	0
+					15.7305	-0.187597	5.1632
+				}
+				{VolumeView "gun_rot.ply"}
+				{bone "gun"
+					{parameters "ID=gun;"}
+					{Matrix34	; xrefit 2026-12-10: was Matrix34 0.977385 0.134226 -0.163407 -0.161592 -0.024377 -0.986556 -0.136405 0.990651 -0.00213591 16.8104 0.117962 -0.117183
+						1	0	0
+						0	0	-1
+						0	1	0
+						16.8104	0.117962	-0.117183
+					}
+					{VolumeView "gun.ply"}
+				}
+			}
+		}
+		{bone "body"
+			{parameters "ID=body;"}
+			{Position -0.389763	0.345822	-5.611}
+			{VolumeView "body.ply"}
+		}
+	}
+}
+{Volume "body"
+	{Polyhedron "body.vol"}
+	{Bone "body"}
+	{Position 6.35155	-0.210282	-32.7362}
+}
+{Volume "turret"
+	{Polyhedron "turret.vol"}
+	{Bone "turret"}
+	{Position -3.74383	-0.678102	0.397539}
+}

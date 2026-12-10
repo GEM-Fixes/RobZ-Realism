@@ -1,6 +1,14 @@
 ;Exported by: Kislov_A
 ;Date:        Tue Jan 13 10:28:15 2009
 ;File:        E:\Black\DESIGN~1\Art\Models\Technics\ARTILL~1\3_7CM_~1\001_3_~2\FLAK36~1.MAX
+; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
+;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
+;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
+; Was: bone frames that no longer match the live model /entity/-vehicle/cannon/37mm_flak_36/37_mm_flak_36.mdl, so the game drew these
+;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
+; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
+;   other bones and the volumes keep their place. Each changed matrix says what it was.
+;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
 {Skeleton
 	{bone revolute "basis"
 		{Orientation
@@ -9,11 +17,11 @@
 			0	0	1
 		}
 		{bone "lafet"
-			{Matrix34
-				0.549593	0.800301	0.239722
-				-0.824337	0.566099	0
-				-0.135706	-0.197612	0.970842
-				-95.9908	-52.5158	9.60028
+			{Matrix34	; xrefit 2026-12-10: was Matrix34 0.549593 0.800301 0.239722 -0.824337 0.566099 0 -0.135706 -0.197612 0.970842 -95.9908 -52.5158 9.60028
+				0.973742	0	0.227654
+				0	1	0
+				-0.227654	0	0.973742
+				-76.2252	-0.624989	9.60028
 			}
 			{VolumeView "lafet.ply"}
 			{bone "pivot_front"
@@ -54,19 +62,19 @@
 			{bone revolute "turret"
 				{parameters "id=turret;"}
 				{animation
-					{sequence "break" {file "turret_b.anm"} {speed 0.5}}
+					{sequence "break" {file "turret_b_fit_37mm_flak_36_x.anm"} {speed 0.5}}	; 2026-12-10 xrefit: own re-keyed copy (keys follow the refitted bone frames); was "turret_b.anm"
 				}
-				{Matrix34
-					0.999051	0	-0.0435497
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 0.999051 0 -0.0435497 0 1 0 0.0435497 0 0.999051 7.81262 0.105399 2.76745
+					1	0	0
 					0	1	0
-					0.0435497	0	0.999051
-					7.81262	0.105399	2.76745
+					0	0	1
+					7.83132	0.105398	3.19653
 				}
-				{VolumeView "turret.ply"}
+				{VolumeView "turret_fit_37mm_flak_36_turret.ply"}
 				{bone revolute "gun_rot"
 					{parameters "ID=Gun;"}
 					{animation
-						{sequence "break" {file "Gun_rot_b.anm"} {speed 0.2}}
+						{sequence "break" {file "gun_rot_b_fit_37mm_flak_36_x.anm"} {speed 0.2}}	; 2026-12-10 xrefit: own re-keyed copy (keys follow the refitted bone frames); was "Gun_rot_b.anm"
 					}
 					{Matrix34
 						0.994	0.109383	0
@@ -74,11 +82,11 @@
 						-0.109383	0.994	0
 						-1.613	0	11.3937
 					}
-					{VolumeView "gun_rot.ply"}
+					{VolumeView "gun_rot_fit_37mm_flak_36_gun_rot.ply"}
 					{bone "gun"
 						{parameters "ID=Gun;"}
 						{animation
-							{sequence "break" {file "Gun_b.anm"} {speed 0.2}}
+							{sequence "break" {file "gun_b_fit_37mm_flak_36_x.anm"} {speed 0.2}}	; 2026-12-10 xrefit: own re-keyed copy (keys follow the refitted bone frames); was "Gun_b.anm"
 						}
 						{Matrix34
 							0.989643	-0.093526	-0.108903
@@ -86,7 +94,7 @@
 							0.110295	0.00983004	0.99385
 							19.1104	-4.57218	-2.6385
 						}
-						{VolumeView "gun.ply"}
+						{VolumeView "gun_fit_37mm_flak_36_gun.ply"}
 					}
 				}
 			}

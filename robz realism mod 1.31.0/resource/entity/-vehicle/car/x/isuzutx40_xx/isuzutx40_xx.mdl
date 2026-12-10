@@ -1,6 +1,14 @@
 ;Exported by: sk
 ;Date:        Mon Oct 13 11:16:43 2008
 ;File:        D:\-Projects1_5-\-3DWork-\-Model-\Japan\Isudzu_mil_truck\Exporter_Isuzu_mil_truck_xx.max
+; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
+;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
+;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
+; Was: bone frames that no longer match the live model /entity/-vehicle/car/isuzutx40/isuzutx40.mdl, so the game drew these
+;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
+; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
+;   other bones and the volumes keep their place. Each changed matrix says what it was.
+;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
 {Skeleton
 	{bone "basis"
 		{Orientation
@@ -60,21 +68,21 @@
 			}
 			{bone "doorleft"
 				{parameters "ID=cabin;"}
-				{Matrix34
-					0.087156	-0.996195	0
-					0.996195	0.087156	0
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 0.087156 -0.996195 0 0.996195 0.087156 0 0 0 1 42.2149 16.2476 13.4269
+					1	0	0
+					0	1	0
 					0	0	1
-					42.2149	16.2476	13.4269
+					42.2149	16.247569	13.42689
 				}
 				{VolumeView "doorleft.ply"}
 			}
 			{bone "doorright"
 				{parameters "ID=cabin;"}
-				{Matrix34
-					0.362603	0.931944	0
-					-0.931944	0.362603	0
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 0.362603 0.931944 0 -0.931944 0.362603 0 0 0 1 42.2149 -16.0917 13.4269
+					1	0	0
+					0	1	0
 					0	0	1
-					42.2149	-16.0917	13.4269
+					42.2149	-16.09163	13.42689
 				}
 				{VolumeView "doorright.ply"}
 			}

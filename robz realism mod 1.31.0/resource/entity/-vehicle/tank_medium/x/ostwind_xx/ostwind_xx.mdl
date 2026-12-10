@@ -1,6 +1,14 @@
 ;Exported by: IROKEZ
 ;Date:        Thu Nov 28 16:36:31 2013
 ;File:        F:\My Job\3D's max\scenes\Ostwind\ostwind_xx.max
+; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
+;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
+;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
+; Was: bone frames that no longer match the live model /entity/-vehicle/tank_medium/ostwind/ostwind.mdl, so the game drew these
+;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
+; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
+;   other bones and the volumes keep their place. Each changed matrix says what it was.
+;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
 {Skeleton
 	{bone "basis"
 		{Orientation
@@ -55,20 +63,20 @@
 		}
 		{bone "body"
 			{parameters "ID=body;"}
-			{Matrix34
-				0.999862	-6.43641e-005	-0.0166261
-				0	0.999993	-0.00386994
-				0.0166263	0.00386941	0.999854
+			{Matrix34	; xrefit 2026-12-10: was Matrix34 0.999862 -6.43641e-005 -0.0166261 0 0.999993 -0.00386994 0.0166263 0.00386941 0.999854 -0.219418 0 21.713
+				1	0	0
+				0	1	0
+				0	0	1
 				-0.219418	0	21.713
 			}
 			{VolumeView "body.ply"}
 			{bone "part2"
 				{parameters "ID=body;"}
-				{Matrix34
-					0.458502	0	0.888694
-					0.888693	0	-0.458502
-					0	1	0
-					30.4231	11.2561	11.106
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 0.458502 0 0.888694 0.888693 0 -0.458502 0 1 0 30.4231 11.2561 11.106
+					0.47321442	0.0034092104	0.88094115
+					0.8809472	-0.0018313321	-0.473210557
+					0	0.999993	-0.00386994
+					30.603553	11.297037	10.555
 				}
 				{VolumeView "part2.ply"}
 			}
@@ -138,11 +146,11 @@
 				{VolumeView "engine.ply"}
 				{bone "part1"
 					{parameters "ID=engine;"}
-					{Matrix34
-						0.99863	0	0.0523357
-						-0.0461231	-0.472568	0.880086
-						0.0247323	-0.881294	-0.471921
-						-0.0562592	-17.9175	-3.95259
+					{Matrix34	; xrefit 2026-12-10: was Matrix34 0.99863 0 0.0523357 -0.0461231 -0.472568 0.880086 0.0247323 -0.881294 -0.471921 -0.0562592 -17.9175 -3.95259
+						0.99936234	0.00013823236	0.035724737
+						-0.03148416	-0.4691563	0.88255316
+						0.016882587	-0.8831155	-0.46885275
+						0.13939399	-17.87076	-3.327695
 					}
 					{VolumeView "part1.ply"}
 				}
@@ -174,10 +182,10 @@
 			}
 			{bone revolute "turret"
 				{parameters "ID=turret;"}
-				{Matrix34
-					0.997357	0.0715618	-0.0125573
-					-0.0715331	0.997435	0.00272332
-					0.0127199	-0.00181786	0.999918
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 0.997357 0.0715618 -0.0125573 -0.0715331 0.997435 0.00272332 0.0127199 -0.00181786 0.999918 -2.8908 0 12.9137
+					1	0	0
+					0	1	0
+					0	0	1
 					-2.8908	0	12.9137
 				}
 				{VolumeView "turret.ply"}
@@ -210,23 +218,33 @@
 {Volume "body1"
 	{Polyhedron "body1_live.vol"}
 	{Bone "body"}
-	{Position 0.0	0.0	0.0}
+	{Matrix34	; xrefit 2026-12-10: was Position 0.0 0.0 0.0
+		0.999862	-6.43641e-005	-0.0166261
+		0	0.999993	-0.00386994
+		0.0166263	0.00386941	0.999854
+		0	0	0
+	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living ostwind.mdl volume "body2" replaces the wreck volume of that name; .vol body2.vol copied as body2_live.vol
 {Volume "body2"
 	{Polyhedron "body2_live.vol"}
 	{Bone "body"}
-	{Position 0.0	0.0	0.0}
+	{Matrix34	; xrefit 2026-12-10: was Position 0.0 0.0 0.0
+		0.999862	-6.43641e-005	-0.0166261
+		0	0.999993	-0.00386994
+		0.0166263	0.00386941	0.999854
+		0	0	0
+	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living ostwind.mdl volume "gun" replaces the wreck volume of that name
 {Volume "gun"
 	{Cylinder 0.775573 38.1913}
 	{Bone "gun"}
-	{Matrix34
-		0	0	1
-		0	1	0
-		-1	0	0
-		-17.138	-1.15112e-005	0
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0 0 1 0 1 0 -1 0 0 -17.138 -1.15112e-005 0
+		0.07147795	5.2225265e-005	0.99744316
+		-0.029343081	0.99956756	0.0020504267
+		-0.9970106	-0.029414564	0.071448516
+		-17.530909	-1.0050168	2.6131728
 	}
 }
 {Volume "part1"
@@ -275,28 +293,43 @@
 {Volume "turret"
 	{Polyhedron "turret_live.vol"}
 	{Bone "turret"}
-	{Position 0.0	0.0	0.0}
+	{Matrix34	; xrefit 2026-12-10: was Position 0.0 0.0 0.0
+		0.9970106	0.071448516	-0.029414564
+		-0.07147795	0.99744316	5.2225265e-005
+		0.029343081	0.0020504267	0.99956756
+		0.21510598	0.050154464	0.04617733
+	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living ostwind.mdl volume "body3" added
 {Volume "body3"
 	{Polyhedron "body3.vol"}
 	{Bone "body"}
-	{Position 0.0	0.0	0.0}
+	{Matrix34	; xrefit 2026-12-10: was Position 0.0 0.0 0.0
+		0.999862	-6.43641e-005	-0.0166261
+		0	0.999993	-0.00386994
+		0.0166263	0.00386941	0.999854
+		0	0	0
+	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living ostwind.mdl volume "engine" added
 {Volume "engine"
 	{Box 24.0 32.0 21.0}
 	{Bone "engine"}
-	{Position 2.0	-0.8	-15.5}
+	{Matrix34	; xrefit 2026-12-10: was Position 2.0 -0.8 -15.5
+		0.999862	-6.43641e-005	-0.0166261
+		0	0.999993	-0.00386994
+		0.0166263	0.00386941	0.999854
+		2.0033787	-0.7981936	-14.97385
+	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living ostwind.mdl volume "mantlet" added
 {Volume "mantlet"
 	{Box 37.0424 6.99425 10.2853}
 	{Bone "gun_rot"}
-	{Matrix34
-		1	0	0
-		0	0	-1
-		0	1	0
-		8.46021	-1.82247	-4.71236
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 1 0 0 0 0 -1 0 1 0 8.46021 -1.82247 -4.71236
+		0.9970106	-0.029414564	-0.071448516
+		-0.07147795	5.2225265e-005	-0.99744316
+		0.029343081	0.99956756	-0.0020504267
+		8.922149	-1.8311418	-4.904333
 	}
 }

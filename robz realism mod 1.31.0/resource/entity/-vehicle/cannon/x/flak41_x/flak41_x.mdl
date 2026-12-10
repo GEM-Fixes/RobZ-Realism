@@ -1,0 +1,77 @@
+;Exported by: ubrashaev
+;Date:        Wed Jul 20 11:59:06 2005
+;File:        D:\-Projects1_5-\-work-\3d\-Model-\-Пушки\Flak41\Flak41_x.max
+; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
+;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
+;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
+; Was: bone frames that no longer match the live model /entity/-vehicle/cannon/flak41/flak41.mdl, so the game drew these
+;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
+; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
+;   other bones and the volumes keep their place. Each changed matrix says what it was.
+;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
+{Skeleton
+	{bone "basis"
+		{Orientation
+			1	0	0
+			0	-1	0
+			0	0	1
+		}
+		{bone "body"
+			{parameters "ID=body;"}
+			{Position -0.0982327	-0.17843	4.34689}
+			{VolumeView "body.ply"}
+			{bone "turret"
+				{parameters "CommonMesh;ID=Turret;"}
+				{animation
+					{sequence "break" {file "turret.anm"} {speed 0.5}}
+				}
+				{Position 0	0	4.14661}
+				{VolumeView "turret.ply"}
+				{bone "shield_front"
+					{parameters "ID=shield_front;"}
+					{animation
+						{sequence "break" {file "shield_front.anm"} {speed 0.6}}
+					}
+					{Position 0.00127411	0.0585468	0.569885}
+					{VolumeView "shield_front.ply"}
+				}
+				{bone "gun_rot"
+					{parameters "ID=gun;"}
+					{Matrix34	; xrefit 2026-12-10: was Matrix34 0.715673 0 0.698435 -0.698329 0.0174524 0.715564 -0.0121894 -0.999848 0.0124902 -16.7791 -0.181554 24.2348
+						0.715589	0	0.698521
+						-0.698521	0	0.715589
+						0	-1	0
+						-14.0186	-0.0236727	26.3097
+					}
+					{VolumeView "gun_rot.ply"}
+					{bone "gun"
+						{parameters "ID=gun;"}
+						{Matrix34	; xrefit 2026-12-10: was Matrix34 1 0.000120452 0 0 0.0174521 -0.999848 -0.000120507 0.999848 0.0174521 -6.61003 1.0411 -0.159114
+							1	5.551115e-017	0
+							0	0	-1
+							-5.551115e-017	1	0
+							-6.94963	4.64296	-0.0193748
+						}
+						{VolumeView "gun.ply"}
+					}
+				}
+			}
+		}
+	}
+}
+{Obstacle "obstacle1"
+	{Obb2
+		{Center -0.549115 0.885611}
+		{Extent 22.8781 5.77615}
+		{Axis 4.42904e-008 1}
+	}
+	{Rotate}
+}
+{Obstacle "obstacle"
+	{Obb2
+		{Center -0.549114 0.0726511}
+		{Extent 22.8781 5.77615}
+		{Axis -1 0}
+	}
+	{Rotate}
+}

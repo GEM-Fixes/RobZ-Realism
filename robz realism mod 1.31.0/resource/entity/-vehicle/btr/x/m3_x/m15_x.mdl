@@ -1,6 +1,14 @@
 ;Exported by: Артем
 ;Date:        Sat Feb 15 18:09:04 2014
 ;File:        D:\Autodesk\Low poly\freelance\DMS\Vehicles\M3 half track\export\M3A1.max
+; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
+;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
+;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
+; Was: bone frames that no longer match the live model /entity/-vehicle/btr/m3/m15.mdl, so the game drew these
+;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
+; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
+;   other bones and the volumes keep their place. Each changed matrix says what it was.
+;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
 {Skeleton
 	{bone "basis"
 		{parameters "SteerMax=25;"}
@@ -69,13 +77,23 @@
 			}
 			{bone "seat_driver"
 				{parameters "ID=body;"}
-				{Position 4.59467	10.5294	9.56165}
-				{VolumeView "seat_driver.ply"}
+				{Matrix34	; xrefit 2026-12-10: was Position 4.59467 10.5294 9.56165
+					1	0	0
+					0	1	0
+					0	0	1
+					1.97018	-0.12472	9.27357
+				}
+				{VolumeView "seat_driver_fit_np_m15a1_seat_driver.ply"}
 			}
 			{bone "seat_commander"
 				{parameters "ID=body;"}
-				{Position 4.59467	-10.7104	9.52595}
-				{VolumeView "seat_commander.ply"}
+				{Matrix34	; xrefit 2026-12-10: was Position 4.59467 -10.7104 9.52595
+					1	0	0
+					0	1	0
+					0	0	1
+					1.97018	-0.12472	9.27357
+				}
+				{VolumeView "seat_commander_fit_np_m15a1_seat_commander.ply"}
 			}
 			{bone "shield2"
 				{parameters "ID=body;"}
@@ -457,11 +475,11 @@
 				{Position 5.3093	-10.4717	-2.85044}
 			}
 			{bone "link2"
-				{Matrix34
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 -0.999974 0 -0.00727641 -0.00727641 0 0.999974 0 1 0 -57.897 0.0150223 0.143608
 					-0.999974	0	-0.00727641
 					-0.00727641	0	0.999974
 					0	1	0
-					-57.897	0.0150223	0.143608
+					-77.497	0.0150223	0.143608
 				}
 			}
 		}

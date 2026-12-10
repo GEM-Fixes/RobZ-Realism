@@ -1,6 +1,14 @@
 ;Exported by: Пупс
 ;Date:        Wed Apr 06 20:09:16 2011
 ;File:        C:\Users\Пупс\Документы\3dsmax\scenes\ДШК\дшк_x\станок Колесникова.max
+; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
+;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
+;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
+; Was: bone frames that no longer match the live model /entity/-vehicle/cannon/dshk_stank/dshk_stan.mdl, so the game drew these
+;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
+; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
+;   other bones and the volumes keep their place. Each changed matrix says what it was.
+;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
 {Skeleton
 	{bone "basis"
 		{Orientation
@@ -10,11 +18,11 @@
 		}
 		{bone "body"
 			{parameters "ID=body;"}
-			{Matrix34
+			{Matrix34	; xrefit 2026-12-10: was Matrix34 1 -1.57356e-005 0 1.53379e-005 0.974722 0.223422 0 -0.223422 0.974722 -3.16881 0.00223578 3.64862
 				1	-1.57356e-005	0
-				1.53379e-005	0.974722	0.223422
-				0	-0.223422	0.974722
-				-3.16881	0.00223578	3.64862
+				1.57356e-005	1	0
+				0	0	1
+				-3.16881	0.00223578	5.55309
 			}
 			{VolumeView "body.ply"}
 			{bone revolute "turret"
@@ -35,11 +43,11 @@
 					{VolumeView "gun_rot.ply"}
 					{bone "barrel"
 						{parameters "ID=gun;"}
-						{Matrix34
-							0.986992	-0.091226	-0.132383
-							-0.133391	-0.00501588	-0.991051
-							0.0897456	0.995818	-0.0171193
-							-0.989483	2.50811	0.250526
+						{Matrix34	; xrefit 2026-12-10: was Matrix34 0.986992 -0.091226 -0.132383 -0.133391 -0.00501588 -0.991051 0.0897456 0.995818 -0.0171193 -0.989483 2.50811 0.250526
+							0.99972665	0.01649057	-0.0165714223
+							-0.016490972	-0.005027164	-0.99985145
+							-0.01657181	0.99985145	-0.004753857
+							-0.9931152	2.508845	0.02700794
 						}
 						{VolumeView "barrel.ply"}
 					}
@@ -65,30 +73,30 @@
 				{VolumeView "stan1.ply"}
 			}
 			{bone "stan3"
-				{Matrix34
-					0.0136315	-0.999907	0
-					-0.0725922	-0.000989646	0.997361
-					-0.997269	-0.0135955	-0.072599
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 0.0136315 -0.999907 0 -0.0725922 -0.000989646 0.997361 -0.997269 -0.0135955 -0.072599 -2.84058 -1.61927 -1.89784
+					1.55727e-005	-1	0
+					-0.0725989	0	0.997361
+					-0.997361	-1.55316e-005	-0.0725989
 					-2.84058	-1.61927	-1.89784
 				}
 				{VolumeView "stan3.ply"}
 			}
 			{bone "stan2"
-				{Matrix34
-					-0.300666	-0.953729	0
-					-0.0692398	0.0218281	0.997361
-					-0.951213	0.299873	-0.072599
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 -0.300666 -0.953729 0 -0.0692398 0.0218281 0.997361 -0.951213 0.299873 -0.072599 -2.84058 1.69889 -1.89784
+					1.55727e-005	-1	0
+					-0.0725989	0	0.997361
+					-0.997361	-1.55316e-005	-0.0725989
 					-2.84058	1.69889	-1.89784
 				}
 				{VolumeView "stan2.ply"}
 			}
 			{bone revolute "wheel_r1"
 				{parameters "ID=wheelright;Support=1;Radius=0.3;"}
-				{Matrix34
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 0.999987 -0.00502974 0 -0.00491974 -0.978117 0.207996 0.00104617 0.207994 0.97813 3.55235 -6.17131 -2.24754
 					0.999987	-0.00502974	0
-					-0.00491974	-0.978117	0.207996
-					0.00104617	0.207994	0.97813
-					3.55235	-6.17131	-2.24754
+					0	0	1
+					0.00502974	0.999987	0
+					3.55238	-8.1061	-0.424997
 				}
 				{VolumeView "wheel_r1.ply"}
 			}
@@ -108,61 +116,61 @@
 {Volume "barrel"
 	{Polyhedron "barrel.vol"}
 	{Bone "barrel"}
-	{Matrix34
-		0.0160581	-0.975371	0.219985
-		0.0104838	0.220165	0.975406
-		-0.999816	-0.013357	0.013761
-		24.3633	0.0441523	-0.507155
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0.0160581 -0.975371 0.219985 0.0104838 0.220165 0.975406 -0.999816 -0.013357 0.013761 24.3633 0.0441523 -0.507155
+		0.1497562	-0.98870624	-0.0058060677
+		0.088842506	0.0076062924	0.9960171
+		-0.9847237	-0.14967536	0.088974417
+		23.974373	1.84526568	-4.506352
 	}
 }
 {Volume "body"
 	{Box 7.40421 3.76821 6.14814}
 	{Bone "body"}
-	{Matrix34
-		1	1.57356e-005	0
-		0	0	1
-		1.57356e-005	-1	0
-		1.08241	0.0293288	-0.825941
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 1 1.57356e-005 0 0 0 1 1.57356e-005 -1 0 1.08241 0.0293288 -0.825941
+		1	1.53378355e-005	3.5156792e-006
+		3.5156792e-006	-0.223422	0.974722
+		1.5735536e-005	-0.974722	-0.223422
+		1.0824071	0.21312082	-2.7029802
 	}
 }
 {Volume "shield"
 	{Polyhedron "shield.vol"}
 	{Bone "shield"}
-	{Matrix34
-		0	0	-1
-		1	0	0
-		0	1	0
-		4.03372	-6.4405	2.30775
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0 0 -1 1 0 0 0 1 0 4.03372 -6.4405 2.30775
+		-3.936467e-007	3.4792838e-006	-1
+		0.974722	0.223422	3.935822e-007
+		-0.223422	0.974722	-3.6395444e-008
+		3.7582083	-8.36854	2.30775
 	}
 }
 {Volume "stan"
 	{Polyhedron "stan.vol"}
 	{Bone "body"}
-	{Matrix34
-		1	1.57356e-005	0
-		0	0	1
-		1.57356e-005	-1	0
-		-15.2449	1.96842	-3.73474
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 1 1.57356e-005 0 0 0 1 1.57356e-005 -1 0 -15.2449 1.96842 -3.73474
+		1	1.53378355e-005	3.5156792e-006
+		3.5156792e-006	-0.223422	0.974722
+		1.5735536e-005	-0.974722	-0.223422
+		-15.244913	2.7530854	-5.105015
 	}
 }
 {Volume "wheell"
 	{Box 9.94124 2.94555 10.1622}
 	{Bone "wheel_l1"}
-	{Matrix34
-		0.999972	0	0.00749152
-		0.00749152	0	-0.999972
-		0	1	0
-		0.0272141	-0.0470128	0.634884
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0.999972 0 0.00749152 0.00749152 0 -0.999972 0 1 0 0.0272141 -0.0470128 0.634884
+		0.999972	3.5098613e-006	0.007491917
+		0.0073017523	0.22342205	-0.9746947
+		-0.0016737642	0.974722	0.22341569
+		0.026561763	-0.2413837	0.7215551
 	}
 }
 {Volume "wheelr"
 	{Box 10.0885 3.01919 10.3094}
 	{Bone "wheel_r1"}
-	{Matrix34
-		0.999987	0	0.00504548
-		-0.00504548	0	0.999987
-		0	1	0
-		0.0291684	0.0266175	0.555427
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0.999987 0 0.00504548 -0.00504548 0 0.999987 0 1 0 0.0291684 0.0266175 0.555427
+		0.9999921	0.0039211107	4.7450444e-005
+		-0.0039164285	0.9998679	-0.015794396
+		0.00011010634	-0.015794579	-0.9998755
+		0.016718708	-4.4941016	2.5575233
 	}
 }
 ; 2026-12-04 owner: "check that all entities have the correct obstacle sizes (the ones used only for pathfinding)" and "Make sure they dont block entities from walking up to them in direct control though"

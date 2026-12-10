@@ -1,6 +1,14 @@
 ;Exported by: skr
 ;Date:        Wed May 15 22:13:40 2013
 ;File:        E:\Documents\3dsmax\scenes\76-mm Schneider 1909\76-mm Schneider 1909_x.max
+; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
+;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
+;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
+; Was: bone frames that no longer match the live model /entity/-vehicle/cannon/76mm_m1909/76mm_m1909.mdl, so the game drew these
+;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
+; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
+;   other bones and the volumes keep their place. Each changed matrix says what it was.
+;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
 {Skeleton
 	{bone revolute "basis"
 		{Orientation
@@ -35,9 +43,9 @@
 					}
 					{bone revolute "shield1"
 						{parameters "ID=shield;"}
-						{Matrix34
-							-0.429247	0.903187	0
-							-0.903187	-0.429247	0
+						{Matrix34	; xrefit 2026-12-10: was Matrix34 -0.429247 0.903187 0 -0.903187 -0.429247 0 0 0 1 -1.73978 9.95418 16.4924
+							1	0	0
+							0	1	0
 							0	0	1
 							-1.73978	9.95418	16.4924
 						}
@@ -48,19 +56,19 @@
 					{parameters "ID=gun;"}
 					{limits -6 28}
 					{speed 0.005}
-					{Matrix34
-						0.997079	0	-0.076377
-						0.076377	0	0.997079
+					{Matrix34	; xrefit 2026-12-10: was Matrix34 0.997079 0 -0.076377 0.076377 0 0.997079 0 -1 0 1.1891 -0.00804037 7.94221
+						1	0	0
+						0	0	1
 						0	-1	0
 						1.1891	-0.00804037	7.94221
 					}
 					{VolumeView "gun_rot.ply"}
 					{bone "gun"
-						{Matrix34
+						{Matrix34	; xrefit 2026-12-10: was Matrix34 0 0 -1 0 1 0 1 0 0 -16.933 3.19556 -0.0256405
 							0	0	-1
 							0	1	0
 							1	0	0
-							-16.933	3.19556	-0.0256405
+							-9.9314	3.19556	-0.0256405
 						}
 						{VolumeView "gun.ply"}
 					}
@@ -129,26 +137,31 @@
 {Volume "gun_rot"
 	{Box 28.3174 1.58767 3.54331}
 	{Bone "gun_rot"}
-	{Matrix34
-		-1	0	0
-		0	1	0
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 -1 0 0 0 1 0 0 0 -1 2.60927 0.295749 0.0376526
+		-0.997079	0.076377	0
+		0.076377	0.997079	0
 		0	0	-1
-		2.60927	0.295749	0.0376526
+		2.62423674	0.0955969	0.0376526
 	}
 }
 {Volume "gun"
 	{Cylinder 2.07247 25.5906}
 	{Bone "gun"}
-	{Position -0.00690407	0.00302448	13.9962}
+	{Matrix34	; xrefit 2026-12-10: was Position -0.00690407 0.00302448 13.9962
+		1	0	0
+		0	0.997079	0.076377
+		0	-0.076377	0.997079
+		-0.00690407	0.21798539	7.2474767
+	}
 }
 {Volume "shield1"
 	{Box 26.0724 3.34646 0.301609}
 	{Bone "shield1"}
-	{Matrix34
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0 0 1 0.813673 0.581323 0 -0.581323 0.813673 0 1.54782 0.946969 -4.66805
 		0	0	1
-		0.813673	0.581323	0
-		-0.581323	0.813673	0
-		1.54782	0.946969	-4.66805
+		-0.8743101	0.48536772	0
+		-0.48536772	-0.8743101	0
+		-1.5196872	0.9914873	-4.66805
 	}
 }
 {Volume "shield2"
@@ -204,31 +217,31 @@
 {Volume "shield7"
 	{Box 26.0724 3.34646 0.301609}
 	{Bone "shield1"}
-	{Matrix34
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0 0 1 0.588193 0.80872 0 -0.80872 0.588193 0 3.99719 3.34881 -4.66805
 		0	0	1
-		0.588193	0.80872	0
-		-0.80872	0.588193	0
-		3.99719	3.34881	-4.66805
+		-0.98290547	0.184107637	0
+		-0.184107637	-0.98290547	0
+		-4.7403835	2.1727434	-4.66805
 	}
 }
 {Volume "shield8"
 	{Box 26.0724 3.34646 0.301609}
 	{Bone "shield1"}
-	{Matrix34
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0 0 1 0.210325 0.977632 0 -0.977632 0.210325 0 5.40639 6.39827 -4.66805
 		0	0	1
-		0.210325	0.977632	0
-		-0.977632	0.210325	0
-		5.40639	6.39827	-4.66805
+		-0.9732659	-0.2296828	0
+		0.2296828	-0.9732659	0
+		-8.099511	2.136543	-4.66805
 	}
 }
 {Volume "shield9"
 	{Box 26.0724 2.75591 0.301609}
 	{Bone "shield1"}
-	{Matrix34
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0 0 1 -0.0479689 0.998849 0 -0.998849 -0.0479689 0 5.66929 9.40919 -4.66805
 		0	0	1
-		-0.0479689	0.998849	0
-		-0.998849	-0.0479689	0
-		5.66929	9.40919	-4.66805
+		-0.8815569	-0.47207782	0
+		0.47207782	-0.8815569	0
+		-10.931784	1.0815624	-4.66805
 	}
 }
 {Volume "shield"

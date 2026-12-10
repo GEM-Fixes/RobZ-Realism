@@ -1,6 +1,14 @@
 ;Exported by: dementor
 ;Date:        Wed Apr 30 11:39:51 2008
 ;File:        D:\ASL7000\-Model-\QF2\qf2_xx.max
+; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
+;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
+;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
+; Was: bone frames that no longer match the live model /entity/-vehicle/cannon/qf2/qf2.mdl, so the game drew these
+;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
+; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
+;   other bones and the volumes keep their place. Each changed matrix says what it was.
+;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
 {Skeleton
 	{bone "basis"
 		{Orientation
@@ -20,10 +28,10 @@
 			{bone revolute "turret"
 				{parameters "ID=turret;"}
 				{speed 0.01}
-				{Matrix34
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 -0.984808 -0.173648 0 0.0301535 -0.17101 0.984808 -0.17101 0.969846 0.173648 -0.5266 3.06321 -0.131828
 					-0.984808	-0.173648	0
-					0.0301535	-0.17101	0.984808
-					-0.17101	0.969846	0.173648
+					0	0	1
+					-0.173648	0.984808	0
 					-0.5266	3.06321	-0.131828
 				}
 				{VolumeView "turret.ply"}
@@ -84,22 +92,22 @@
 {Volume "gun_rot"
 	{Box 11.988 12.8174 10.0277}
 	{Bone "gun_rot"}
-	{Matrix34
-		0	0	1
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0 0 1 1 0 0 0 1 0 -1.17964 1.27111 0.656526
+		-1.3645194e-007	0.17364804	0.984808
 		1	0	0
-		0	1	0
-		-1.17964	1.27111	0.656526
+		1.97871916e-007	0.98480723	-0.173648
+		-1.1796386	1.2742151	-0.6431296
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living qf2.mdl volume "gun" replaces the wreck volume of that name
 {Volume "gun"
 	{Box 1.13007 1.10701 35.3213}
 	{Bone "gun"}
-	{Matrix34
-		0	0	1
-		1	0	0
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0 0 1 1 0 0 0 1 0 0.0215588 -17.6916 0.0342709
+		0.17364804	1.3645194e-007	0.984808
+		0.98480723	-1.97871916e-007	-0.173648
 		0	1	0
-		0.0215588	-17.6916	0.0342709
+		-0.10943292	-17.691602	-1.5518786
 	}
 }
 {Volume "part1"
@@ -126,17 +134,22 @@
 {Volume "turret"
 	{Box 11.988 12.8174 10.0277}
 	{Bone "turret"}
-	{Position 0.0	0.0	5}
+	{Matrix34	; xrefit 2026-12-10: was Position 0.0 0.0 5
+		1	0	0
+		1.3645194e-007	0.984808	-0.17364804
+		1.97871916e-007	0.173648	0.98480723
+		9.893596e-007	0.86824	4.924036
+	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living qf2.mdl volume "shield" added
 {Volume "shield"
 	{Box 28.3882 0.393701 22.0888}
 	{Bone "turret"}
-	{Matrix34
-		0	-1	0
-		0.984808	0	0.173648
-		-0.173648	0	0.984808
-		7.28717	-0.145844	10.15447
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0 -1 0 0.984808 0 0.173648 -0.173648 0 0.984808 7.28717 -0.145844 10.15447
+		-1.3645194e-007	-0.984808	0.17364804
+		0.984808	0.030153628	0.17100981
+		-0.1736478	0.17100994	0.969846
+		7.287172	1.619675	10.025521
 	}
 }
 ; 2026-12-04 owner: "check that all entities have the correct obstacle sizes (the ones used only for pathfinding)" and "Make sure they dont block entities from walking up to them in direct control though"

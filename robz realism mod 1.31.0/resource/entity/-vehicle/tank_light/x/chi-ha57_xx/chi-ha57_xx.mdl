@@ -1,6 +1,14 @@
 ;Exported by: sasha
 ;Date:        Tue Oct 28 16:20:03 2008
 ;File:        D:\-Projects-\-3DWork-\-Vehicles-\japan\Chi-Ha\chi-ha_xx.max
+; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
+;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
+;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
+; Was: bone frames that no longer match the live model /entity/-vehicle/tank_light/chi-ha57/chi-ha57.mdl, so the game drew these
+;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
+; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
+;   other bones and the volumes keep their place. Each changed matrix says what it was.
+;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
 {Skeleton
 	{bone revolute "basis"
 		{parameters "WheelRadius=0.6;"}
@@ -11,7 +19,12 @@
 		}
 		{bone "body"
 			{parameters "ID=body;"}
-			{Position 6.15794	-0.505944	12.8144}
+			{Matrix34	; xrefit 2026-12-10: was Position 6.15794 -0.505944 12.8144
+				1	0	0
+				0	1	0
+				0	0	1
+				6.15794	-0.505944	16.0116
+			}
 			{VolumeView "body.ply"}
 			{bone revolute "wheell01"
 				{parameters "ID=trackleft;Radius=0.75;"}
@@ -108,15 +121,30 @@
 				{Position -29.4788	0.0317888	7.85315}
 				{VolumeView "engine.ply"}
 				{bone "part2"
-					{Position -0.194305	-9.51023	5.62643}
+					{Matrix34	; xrefit 2026-12-10: was Position -0.194305 -9.51023 5.62643
+						1	0	0
+						0	1	0
+						0	0	1
+						-0.194305	-9.510232	2.42923
+					}
 					{VolumeView "part2.ply"}
 				}
 				{bone "part3"
-					{Position 1.44198	-11.1381	3.35159}
+					{Matrix34	; xrefit 2026-12-10: was Position 1.44198 -11.1381 3.35159
+						1	0	0
+						0	1	0
+						0	0	1
+						1.44198	-11.138102	0.15439
+					}
 					{VolumeView "part3.ply"}
 				}
 				{bone "part4"
-					{Position 1.43488	11.1147	2.93242}
+					{Matrix34	; xrefit 2026-12-10: was Position 1.43488 11.1147 2.93242
+						1	0	0
+						0	1	0
+						0	0	1
+						1.43488	11.114698	-0.26478
+					}
 					{VolumeView "part4.ply"}
 				}
 			}
@@ -135,20 +163,20 @@
 			{bone revolute "turret"
 				{parameters "ID=turret;"}
 				{speed 0.01}
-				{Matrix34
-					0.871845	0.489641	0.0117158
-					-0.489772	0.871433	0.026987
-					0.00300441	-0.0292665	0.999567
-					-0.886264	0.465783	20.1064
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 0.871845 0.489641 0.0117158 -0.489772 0.871433 0.026987 0.00300441 -0.0292665 0.999567 -0.886264 0.465783 20.1064
+					1	0	0
+					0	1	0
+					0	0	1
+					1.49901	-4.39935	20.0291
 				}
 				{VolumeView "turret.ply"}
 				{bone "part5"
 					{parameters "ID=turret;"}
-					{Matrix34
-						0.871845	-0.489772	0.00300455
-						0.489642	0.871432	-0.0292663
-						0.0117156	0.0269869	0.999567
-						-2.12431	-0.694739	8.43196
+					{Matrix34	; xrefit 2026-12-10: was Matrix34 0.871845 -0.489772 0.00300455 0.489642 0.871432 -0.0292663 0.0117156 0.0269869 0.999567 -2.12431 -0.694739 8.43196
+						0.99999934	-3.58293575e-007	1.3371685e-007
+						1.0080216e-006	0.99999992	2.554355e-007
+						-1.3161433e-007	-1.142782e-007	0.99999974
+						-3.8717463	2.9727913	5.264772
 					}
 					{VolumeView "part5.ply"}
 				}
@@ -156,17 +184,22 @@
 					{parameters "ID=turret;"}
 					{limits -15 15}
 					{speed 0.013}
-					{Position -17.1938	3.59818	-2.78804}
+					{Matrix34	; xrefit 2026-12-10: was Position -17.1938 3.59818 -2.78804
+						-1	0	0
+						0	0	1
+						0	1	0
+						-17.1938	3.59819	-2.78804
+					}
 					{VolumeView "mgun3.ply"}
 				}
 				{bone revolute "gun_rot"
 					{parameters "ID=gun;"}
 					{limits -10 15}
-					{Matrix34
-						0.968301	0	-0.249784
-						0.249784	0	0.968301
+					{Matrix34	; xrefit 2026-12-10: was Matrix34 0.968301 0 -0.249784 0.249784 0 0.968301 0 -1 0 12.4021 -0.0626866 -3.40476
+						1	0	0
+						0	0	1
 						0	-1	0
-						12.4021	-0.0626866	-3.40476
+						12.4021	-0.0626874	-3.40476
 					}
 					{VolumeView "gun_rot.ply"}
 					{bone "gun"
@@ -183,12 +216,22 @@
 			}
 			{bone "part1"
 				{parameters "ID=body;"}
-				{Position 27.5711	-19.6936	5.90283}
+				{Matrix34	; xrefit 2026-12-10: was Position 27.5711 -19.6936 5.90283
+					1	0	0
+					0	1	0
+					0	0	1
+					27.5711	-19.6936	2.70563
+				}
 				{VolumeView "part1.ply"}
 			}
 			{bone revolute "part6"
 				{parameters "ID=trackright;"}
-				{Position -25.178	-19.5371	-6.32959}
+				{Matrix34	; xrefit 2026-12-10: was Position -25.178 -19.5371 -6.32959
+					1	0	0
+					0	1	0
+					0	0	1
+					-25.178	-19.5371	-9.52679
+				}
 				{VolumeView "part6.ply"}
 			}
 		}
@@ -258,39 +301,64 @@
 {Volume "body01"
 	{Polyhedron "body01_live.vol"}
 	{Bone "body"}
-	{Position 0.0	0.0	0.0}
+	{Matrix34	; xrefit 2026-12-10: was Position 0.0 0.0 0.0
+		1	0	0
+		0	1	0
+		0	0	1
+		0	0	-3.1972
+	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living chi-ha57.mdl volume "body02" replaces the wreck volume of that name
 {Volume "body02"
 	{Polyhedron "body02.vol"}
 	{Bone "body"}
-	{Position 0.0	0.0	0.0}
+	{Matrix34	; xrefit 2026-12-10: was Position 0.0 0.0 0.0
+		1	0	0
+		0	1	0
+		0	0	1
+		0	0	-3.1972
+	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living chi-ha57.mdl volume "body03" replaces the wreck volume of that name
 {Volume "body03"
 	{Polyhedron "body03.vol"}
 	{Bone "body"}
-	{Position 0.0	0.0	0.0}
+	{Matrix34	; xrefit 2026-12-10: was Position 0.0 0.0 0.0
+		1	0	0
+		0	1	0
+		0	0	1
+		0	0	-3.1972
+	}
 }
 {Volume "engine01"
 	{Box 38.8707 23.4546 5.85499}
 	{Bone "engine"}
-	{Position -3.39635	-0.245809	1.67441}
+	{Matrix34	; xrefit 2026-12-10: was Position -3.39635 -0.245809 1.67441
+		1	0	0
+		0	1	0
+		0	0	1
+		-3.39635	-0.2458109	-1.52279
+	}
 }
 ; 2026-12-03 wreck job 5 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): original wreck volume "gun1" back (the living copy of wreck job 4 differed: matrix); figure in the wreck def
 {Volume "gun1"
 	{Box 9.67588 1.84835 1.71921}
 	{Bone "gun_rot"}
-	{Position 4.67015	-1.04268	0.881071}
+	{Matrix34	; xrefit 2026-12-10: was Position 4.67015 -1.04268 0.881071
+		0.84345793	-0.23833142	-0.48143017
+		0.2206821	0.97080815	-0.09396571
+		0.489772	-0.026987	0.871433
+		0.18630587	-5.12388	-12.427996
+	}
 }
 {Volume "gun2"
 	{Cylinder 0.925408 16.103}
 	{Bone "gun_rot"}
-	{Matrix34
-		0	-1	0
-		0	0	-1
-		1	0	0
-		7.21783	0.496859	0.864555
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0 -1 0 0 0 -1 1 0 0 7.21783 0.496859 0.864555
+		-0.2206821	-0.97080815	0.09396571
+		-0.489772	0.026987	-0.871433
+		0.84345793	-0.23833142	-0.48143017
+		2.6668264	-4.2360296	-13.813582
 	}
 }
 {Volume "part1"
@@ -374,56 +442,96 @@
 {Volume "turret1"
 	{Cylinder 6.60365 3.38317}
 	{Bone "turret"}
-	{Position -2.10932	-2.51155	2.86354}
+	{Matrix34	; xrefit 2026-12-10: was Position -2.10932 -2.51155 2.86354
+		0.871845	0.489641	0.0117158
+		-0.489772	0.871433	0.026987
+		0.00300441	-0.0292665	0.999567
+		-2.985584	1.5598701	-0.3500915
+	}
 }
 {Volume "turret2"
 	{Polyhedron "turret2.vol"}
 	{Bone "turret"}
-	{Position -13.9884	0.681476	-7.25975}
+	{Matrix34	; xrefit 2026-12-10: was Position -13.9884 0.681476 -7.25975
+		0.871845	0.489641	0.0117158
+		-0.489772	0.871433	0.026987
+		0.00300441	-0.0292665	0.999567
+		-14.93657	-1.177833	-10.522001
+	}
 }
 {Volume "turret3"
 	{Cylinder 6.60365 3.38317}
 	{Bone "turret"}
-	{Position -2.10932	-2.51155	2.86355}
+	{Matrix34	; xrefit 2026-12-10: was Position -2.10932 -2.51155 2.86355
+		0.871845	0.489641	0.0117158
+		-0.489772	0.871433	0.026987
+		0.00300441	-0.0292665	0.999567
+		-2.985584	1.5598698	-0.350081488
+	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living chi-ha57.mdl volume "body04" added
 {Volume "body04"
 	{Polyhedron "body04.vol"}
 	{Bone "body"}
-	{Position 0.0	0.0	0.0}
+	{Matrix34	; xrefit 2026-12-10: was Position 0.0 0.0 0.0
+		1	0	0
+		0	1	0
+		0	0	1
+		0	0	-3.1972
+	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living chi-ha57.mdl volume "body05" added
 {Volume "body05"
 	{Polyhedron "body05.vol"}
 	{Bone "body"}
-	{Position 0.0	0.0	0.0}
+	{Matrix34	; xrefit 2026-12-10: was Position 0.0 0.0 0.0
+		1	0	0
+		0	1	0
+		0	0	1
+		0	0	-3.1972
+	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living chi-ha57.mdl volume "engine" added
 {Volume "engine"
 	{Box 32.0 26.0 15.0}
 	{Bone "engine"}
-	{Position -1.0	0.0	-6.5}
+	{Matrix34	; xrefit 2026-12-10: was Position -1.0 0.0 -6.5
+		1	0	0
+		0	1	0
+		0	0	1
+		-1	-1.9e-006	-9.6972
+	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living chi-ha57.mdl volume "gun" added
 {Volume "gun"
 	{Cylinder 0.925408 16.103}
 	{Bone "gun_rot"}
-	{Matrix34
-		0	-1	0
-		0	0	-1
-		1	0	0
-		7.35413	0.661239	0.864555
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0 -1 0 0 0 -1 1 0 0 7.35413 0.661239 0.864555
+		-0.2206821	-0.97080815	0.09396571
+		-0.489772	0.026987	-0.871433
+		0.84345793	-0.23833142	-0.48143017
+		2.8180654	-4.108933	-13.8946474
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living chi-ha57.mdl volume "mantlet" added
 {Volume "mantlet"
 	{Polyhedron "mantlet.vol"}
 	{Bone "turret"}
-	{Position 0.0	0.0	0.0}
+	{Matrix34	; xrefit 2026-12-10: was Position 0.0 0.0 0.0
+		0.871845	0.489641	0.0117158
+		-0.489772	0.871433	0.026987
+		0.00300441	-0.0292665	0.999567
+		-2.385274	4.865133	-3.1199
+	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living chi-ha57.mdl volume "turret" added
 {Volume "turret"
 	{Polyhedron "turret.vol"}
 	{Bone "turret"}
-	{Position 0.0	0.0	0.0}
+	{Matrix34	; xrefit 2026-12-10: was Position 0.0 0.0 0.0
+		0.871845	0.489641	0.0117158
+		-0.489772	0.871433	0.026987
+		0.00300441	-0.0292665	0.999567
+		-2.385274	4.865133	-3.1199
+	}
 }

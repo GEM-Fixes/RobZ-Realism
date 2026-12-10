@@ -1,0 +1,373 @@
+;Exported by: IROKEZ
+;Date:        Sat Oct 26 15:32:05 2013
+;File:        F:\My Job\3D's max\scenes\ISU152\isu152_xx.max
+; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
+;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
+;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
+; Was: bone frames that no longer match the live model /entity/-vehicle/tank_heavy/isu152/isu152.mdl, so the game drew these
+;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
+; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
+;   other bones and the volumes keep their place. Each changed matrix says what it was.
+;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
+{Skeleton
+	{bone revolute "basis"
+		{Orientation
+			1	0	0
+			0	-1	0
+			0	0	1
+		}
+		{bone "body"
+			{parameters "ID=body;"}
+			{Matrix34	; xrefit 2026-12-10: was Position -0.72958 0 33.4668
+				1	0	0
+				0	1	0
+				0	0	1
+				1.17138	0	27.8421
+			}
+			{VolumeView "body.ply"}
+			{bone "part5"
+				{parameters "ID=body;"}
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 0.939693 0 0.34202 0 1 0 -0.34202 0 0.939693 24.0361 10.3457 12.8107
+					0.939693	0	0.34202
+					0	1	0
+					-0.34202	0	0.939693
+					22.13514	10.3457	18.4354
+				}
+				{VolumeView "part5.ply"}
+			}
+			{bone "engine"
+				{parameters "ID=engine;"}
+				{Matrix34	; xrefit 2026-12-10: was Position -21.3559 0.295452 -13.9007
+					1	0	0
+					0	1	0
+					0	0	1
+					-23.2569	0.295454	-8.27598
+				}
+				{VolumeView "engine.ply"}
+				{bone "part1"
+					{parameters "ID=engine;"}
+					{Matrix34
+						0.965926	0	0.258819
+						0	1	0
+						-0.258819	0	0.965926
+						-41.013	-0.295345	-0.0481377
+					}
+					{VolumeView "part1.ply"}
+				}
+				{bone "part2"
+					{parameters "ID=engine;"}
+					{Matrix34
+						1	0	0
+						0	-0.707107	0.707107
+						0	-0.707107	-0.707107
+						3.62276	-7.13195	11.7824
+					}
+					{VolumeView "part2.ply"}
+				}
+			}
+			{bone "enumerator1"
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 0.994528 0.104452 -0.00183717 -0.10057 0.962027 0.253751 0.0282722 -0.252177 0.967268 18.3186 24.5731 5.36735
+					0.994528	0.104452	-0.00183717
+					-0.10057	0.962027	0.253751
+					0.0282722	-0.252177	0.967268
+					16.4176	24.5731	10.992
+				}
+				{VolumeView "enumerator1.ply"}
+			}
+			{bone "enumerator"
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 -0.99483 0.101533 -0.00183717 -0.0986737 -0.962223 0.253751 0.0239963 0.25262 0.967268 18.3185 -24.5733 5.36735
+					-0.99483	0.101533	-0.00183717
+					-0.0986737	-0.962223	0.253751
+					0.0239963	0.25262	0.967268
+					16.4175	-24.5733	10.992
+				}
+				{VolumeView "enumerator.ply"}
+			}
+			{bone "wheell11"
+				{parameters "ID=trackleft;"}
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 -1 0 0 0 0 1 0 1 0 36.4226 24.1735 -16.6203
+					-1	0	0
+					0	0	1
+					0	1	0
+					34.5217	24.1735	-10.9956
+				}
+				{VolumeView "wheell11.ply"}
+			}
+			{bone revolute "wheell8"
+				{parameters "ID=trackleft;WheelRadius=0.6;"}
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 -1 0 0 0 0 1 0 1 0 -52.0852 25.401 -19.3003
+					-1	0	0
+					0	0	1
+					0	1	0
+					-53.9861	25.401	-13.6756
+				}
+				{VolumeView "wheell8.ply"}
+			}
+			{bone revolute "wheelr8"
+				{parameters "ID=trackright;"}
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 -1 0 0 0 0 1 0 -1 0 -52.0852 -25.401 -19.3003
+					-1	0	0
+					0	0	1
+					0	-1	0
+					-53.9861	-25.401	-13.6756
+				}
+				{VolumeView "wheelr8.ply"}
+			}
+			{bone "wheelr9"
+				{parameters "ID=trackright;"}
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 -1 0 0 0 0 1 0 -1 0 -32.9729 -24.1735 -16.6203
+					-1	0	0
+					0	0	1
+					0	-1	0
+					-34.8739	-24.1735	-10.9956
+				}
+				{VolumeView "wheelr9.ply"}
+			}
+			{bone "wheelr10"
+				{parameters "ID=trackright;"}
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 -1 0 0 0 0 1 0 -1 0 1.32458 -24.1735 -16.6203
+					-1	0	0
+					0	0	1
+					0	-1	0
+					-0.576382	-24.1735	-10.9956
+				}
+				{VolumeView "wheelr10.ply"}
+			}
+			{bone "part4"
+				{parameters "ID=body;"}
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 0.906308 0 -0.422618 0 1 0 0.422618 0 0.906308 5.12707 8.08995 12.2702
+					0.906308	0	-0.422618
+					0	1	0
+					0.422618	0	0.906308
+					3.22611	8.08995	17.8949
+				}
+				{VolumeView "part4.ply"}
+			}
+			{bone "part3"
+				{parameters "ID=body;"}
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 -0.906308 0 0.422618 0 1 0 -0.422618 0 -0.906308 -6.73643 8.08995 4.36069
+					-0.906308	0	0.422618
+					0	1	0
+					-0.422618	0	-0.906308
+					-8.63739	8.08995	9.98539
+				}
+				{VolumeView "part3.ply"}
+			}
+			{bone revolute "turret_mgun"
+				{parameters "ID=body;"}
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 0 1 0 -1 0 0 0 0 1 25.5051 -14.3965 12.5387
+					0	1	0
+					-1	0	0
+					0	0	1
+					23.6041	-14.3965	18.1634
+				}
+				{VolumeView "turret_mgun.ply"}
+				{bone "coverr1"
+					{parameters "ID=body;"}
+					{Position -4.6595	0	0.272064}
+					{VolumeView "coverr1.ply"}
+				}
+				{bone "part6"
+					{parameters "ID=body;"}
+					{Matrix34
+						0.996195	0	-0.0871557
+						0	1	0
+						0.0871557	0	0.996195
+						4.65901	0	0.272064
+					}
+					{VolumeView "part6.ply"}
+				}
+			}
+		}
+		{bone "wheelsr"
+			{parameters "ID=trackright;"}
+			{Matrix34
+				1	0	0
+				0	-1	0
+				0	0	1
+				5.7564	0	8.56024
+			}
+			{VolumeView "wheelsr.ply"}
+			{bone revolute "wheelr2"
+				{parameters "ID=trackright;"}
+				{Matrix34
+					-1	0	0
+					0	0	1
+					0	1	0
+					37.6727	24.4247	-1.71924
+				}
+				{VolumeView "wheelr2.ply"}
+			}
+			{bone "trackr"
+				{parameters "CommonMesh;ID=trackright;"}
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 -1 0 0 0 0 1 0 1 0 -3.05794 24.122 2.44867
+					-1	0	0
+					0	0	1
+					0	1	0
+					-3.08088	24.122	2.44867
+				}
+				{VolumeView "trackr.ply"}
+			}
+		}
+		{bone "wheelsl"
+			{parameters "ID=trackleft;"}
+			{Position 5.7564	0	8.56024}
+			{VolumeView "wheelsl.ply"}
+			{bone revolute "wheell4"
+				{parameters "ID=trackleft;"}
+				{Matrix34
+					-1	0	0
+					0	0	1
+					0	1	0
+					3.08859	24.4247	-1.71924
+				}
+				{VolumeView "wheell4.ply"}
+			}
+			{bone "trackl"
+				{parameters "CommonMesh;ID=trackleft;"}
+				{Matrix34
+					-1	0	0
+					0	0	1
+					0	1	0
+					-3.06347	24.122	2.44867
+				}
+				{VolumeView "trackl.ply"}
+			}
+		}
+	}
+}
+{Volume "body1"
+	{Polyhedron "body1.vol"}
+	{Bone "body"}
+	{Matrix34	; xrefit 2026-12-10: was Position 58.1845 2.89035e-005 -16.792
+		1	0	0
+		0	1	0
+		0	0	1
+		56.28354	2.89035e-005	-11.1673
+	}
+}
+{Volume "body2"
+	{Polyhedron "body2.vol"}
+	{Bone "body"}
+	{Matrix34	; xrefit 2026-12-10: was Position -5.55129 3.46255e-005 -16.792
+		1	0	0
+		0	1	0
+		0	0	1
+		-7.45225	3.46255e-005	-11.1673
+	}
+}
+{Volume "body3"
+	{Polyhedron "body3.vol"}
+	{Bone "body"}
+	{Matrix34	; xrefit 2026-12-10: was Position -30.7057 3.65328e-005 -5.16475
+		1	0	0
+		0	1	0
+		0	0	1
+		-32.60666	3.65328e-005	0.45995
+	}
+}
+{Volume "body4"
+	{Polyhedron "body4.vol"}
+	{Bone "body"}
+	{Matrix34	; xrefit 2026-12-10: was Position 11.5635 3.84402e-005 1.71527
+		1	0	0
+		0	1	0
+		0	0	1
+		9.66254	3.84402e-005	7.33997
+	}
+}
+{Volume "body5"
+	{Polyhedron "body5.vol"}
+	{Bone "body"}
+	{Matrix34	; xrefit 2026-12-10: was Position 40.7538 3.65328e-005 1.71527
+		1	0	0
+		0	1	0
+		0	0	1
+		38.85284	3.65328e-005	7.33997
+	}
+}
+{Volume "gun"
+	{Cylinder 2.57378 54.7019}
+	{Bone "body"}
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0 1 0 0.0871558 0 0.996195 0.996195 0 -0.0871558 87.2578 -5.45749 -1.40216
+		0	1	0
+		0.0871558	0	0.996195
+		0.996195	0	-0.0871558
+		85.35684	-5.45749	4.22254
+	}
+}
+{Volume "mantled"
+	{Polyhedron "mantled.vol"}
+	{Bone "body"}
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 -1 0 0 0 0 1 0 1 0 49.361 -16.0375 0.839951
+		-1	0	0
+		0	0	1
+		0	1	0
+		47.46004	-16.0375	6.464651
+	}
+}
+{Volume "part1"
+	{Box 14.5336 0.476379 30.8157}
+	{Bone "part1"}
+	{Matrix34
+		0.78043	0	0.625243
+		0.625243	0	-0.78043
+		0	1	0
+		6.47919	-0.00010556	4.40413
+	}
+}
+{Volume "part2"
+	{Box 19.5422 14.2475 1.05894}
+	{Bone "part2"}
+	{Position 0.231754	6.97796	-0.207929}
+}
+{Volume "part3"
+	{Box 8.06202 0.777217 13.0161}
+	{Bone "part3"}
+	{Matrix34
+		0	0	-1
+		-1	0	0
+		0	1	0
+		0.713245	0.168787	3.40347
+	}
+}
+{Volume "part4"
+	{Box 10.004 0.272217 13.0161}
+	{Bone "part4"}
+	{Matrix34
+		-1	0	0
+		0	0	1
+		0	1	0
+		-5.70074	0.168787	-0.549065
+	}
+}
+{Volume "part5"
+	{Box 5.11256 10.894 0.308343}
+	{Bone "part5"}
+	{Position 2.0732	0.165846	-0.326187}
+}
+{Volume "part6"
+	{Box 5.11256 10.894 0.308343}
+	{Bone "part6"}
+	{Position -2.02886	0.100037	-0.326259}
+}
+{Volume "trackleft"
+	{Polyhedron "trackleft.vol"}
+	{Bone "wheelsl"}
+	{Matrix34
+		1	0	0
+		0	0	1
+		0	-1	0
+		-3.05877	24.0957	2.81199
+	}
+}
+{Volume "trackright"
+	{Polyhedron "trackright.vol"}
+	{Bone "wheelsr"}
+	{Matrix34
+		1	0	0
+		0	0	1
+		0	1	0
+		-3.05877	24.0955	2.81199
+	}
+}

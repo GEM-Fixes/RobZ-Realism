@@ -1,6 +1,14 @@
 ;Exported by: Sergey
 ;Date:        Thu Oct 04 19:36:41 2012
 ;File:        D:\Documents\3dsmax\scenes\ѕулемЄты Browning\Tripod Browning M1917A1_xx.max
+; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
+;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
+;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
+; Was: bone frames that no longer match the live model /entity/-vehicle/mg_tripods/30_browning_m1917a1/30_browning_m1917a1.mdl, so the game drew these
+;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
+; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
+;   other bones and the volumes keep their place. Each changed matrix says what it was.
+;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
 {Skeleton
 	{bone "basis"
 		{Orientation
@@ -10,16 +18,21 @@
 		}
 		{bone "body"
 			{parameters "ID=body;"}
-			{Position 16.9922	-0.00139381	0.0963306}
+			{Matrix34	; xrefit 2026-12-10: was Position 16.9922 -0.00139381 0.0963306
+				1	0	0
+				0	1	0
+				0	0	1
+				-0.0290887	-0.00139381	6.38698
+			}
 			{VolumeView "body.ply"}
 		}
 		{bone revolute "turret"
 			{parameters "ID=gun_rot;"}
-			{Matrix34
+			{Matrix34	; xrefit 2026-12-10: was Matrix34 1 0 0 0 -0.0334939 -0.999439 0 0.999439 -0.0334939 -1.24571 12.0685 1.15199
 				1	0	0
-				0	-0.0334939	-0.999439
-				0	0.999439	-0.0334939
-				-1.24571	12.0685	1.15199
+				0	1	0
+				0	0	1
+				-0.0290887	-0.00139381	7.44264
 			}
 			{VolumeView "turret.ply"}
 			{bone revolute "gun_rot"
@@ -36,31 +49,31 @@
 		}
 		{bone "support03"
 			{parameters "ID=support03;"}
-			{Matrix34
-				0.0121962	0.00792565	-0.999894
-				-0.838414	-0.54484	-0.0145453
+			{Matrix34	; xrefit 2026-12-10: was Matrix34 0.0121962 0.00792565 -0.999894 -0.838414 -0.54484 -0.0145453 -0.544897 0.838503 0 7.25538 1.07336 0.358785
+				-0.57095	-0.37103	-0.732361
+				-0.614087	-0.399062	0.680917
 				-0.544897	0.838503	0
-				7.25538	1.07336	0.358785
+				1.3446513	1.0733562	6.649434
 			}
 			{VolumeView "support03.ply"}
 		}
 		{bone "support02"
 			{parameters "ID=support02;"}
-			{Matrix34
-				-0.0127968	0.00740845	-0.999891
-				-0.865339	0.500969	0.0147867
+			{Matrix34	; xrefit 2026-12-10: was Matrix34 -0.0127968 0.00740845 -0.999891 -0.865339 0.500969 0.0147867 0.501024 0.865434 0 -4.88334 -1.26539 0.358785
+				-0.591394	0.342374	-0.730091
+				-0.631845	0.365793	0.68335
 				0.501024	0.865434	0
-				-4.88334	-1.26539	0.358785
+				1.2468313	-1.2653938	6.649434
 			}
 			{VolumeView "support02.ply"}
 		}
 		{bone "support01"
 			{parameters "ID=support01;"}
-			{Matrix34
-				-0.00749621	0	-0.999972
-				0.999972	0	-0.00749621
+			{Matrix34	; xrefit 2026-12-10: was Matrix34 -0.00749621 0 -0.999972 0.999972 0 -0.00749621 0 -1 0 -13.7472 0.279354 0.364318
+				0.720142	0	-0.693826
+				0.693826	0	0.720142
 				0	-1	0
-				-13.7472	0.279354	0.364318
+				-1.7648887	0.27935419	6.654967
 			}
 			{VolumeView "support01.ply"}
 		}
@@ -71,25 +84,35 @@
 	{able {obstacle 0}}	; 2026-12-04 owner: "check that all entities have the correct obstacle sizes (the ones used only for pathfinding)" and "Make sure they dont block entities from walking up to them in direct control though" - flat wreck, men step over it: obstacle off (before: on, wreck obstacle box 2.06 x 1.24 at -0.05,-0.35 axis 10)
 	{Cylinder 1.62672 3.93701}
 	{Bone "body"}
-	{Position 0.0147469	0.00195085	1.05867}
+	{Matrix34	; xrefit 2026-12-10: was Position 0.0147469 0.00195085 1.05867
+		1	0	0
+		0	1	0
+		0	0	1
+		17.036036	0.00195085	-5.2319794
+	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living 30_browning_m1917a1.mdl volume "gun_rot" replaces the wreck volume of that name
 {Volume "gun_rot"
 	{able {obstacle 0}}	; 2026-12-04 owner: "check that all entities have the correct obstacle sizes (the ones used only for pathfinding)" and "Make sure they dont block entities from walking up to them in direct control though" - flat wreck, men step over it: obstacle off (before: on, wreck obstacle box 2.06 x 1.24 at -0.05,-0.35 axis 10)
 	{Box 10.0237 5.35543 3.14961}
 	{Bone "gun_rot"}
-	{Position -1.87291	-2.22825	0.00392032}
+	{Matrix34	; xrefit 2026-12-10: was Position -1.87291 -2.22825 0.00392032
+		1	0	0
+		0	-0.0334939	-0.999439
+		0	0.999439	-0.0334939
+		-3.0895313	-13.2720865	-16.657318
+	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living 30_browning_m1917a1.mdl volume "support01" replaces the wreck volume of that name
 {Volume "support01"
 	{able {obstacle 0}}	; 2026-12-04 owner: "check that all entities have the correct obstacle sizes (the ones used only for pathfinding)" and "Make sure they dont block entities from walking up to them in direct control though" - flat wreck, men step over it: obstacle off (before: on, wreck obstacle box 2.06 x 1.24 at -0.05,-0.35 axis 10)
 	{Cylinder 0.374016 9.84252}
 	{Bone "support01"}
-	{Matrix34
-		1	0	0
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 1 0 0 0 0 -1 0 1 0 -0.00364542 -4.56739 0.278765
+		0.6884089	-0.7253236	0
 		0	0	-1
-		0	1	0
-		-0.00364542	-4.56739	0.278765
+		0.7253236	0.6884089	0
+		-7.5796993	-15.9854	0.2787652
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living 30_browning_m1917a1.mdl volume "support02" replaces the wreck volume of that name
@@ -97,11 +120,11 @@
 	{able {obstacle 0}}	; 2026-12-04 owner: "check that all entities have the correct obstacle sizes (the ones used only for pathfinding)" and "Make sure they dont block entities from walking up to them in direct control though" - flat wreck, men step over it: obstacle off (before: on, wreck obstacle box 2.06 x 1.24 at -0.05,-0.35 axis 10)
 	{Cylinder 0.374016 9.84252}
 	{Bone "support02"}
-	{Matrix34
-		1	0	0
-		0	0	-1
-		0	1	0
-		-0.00192518	-4.94998	0.150881
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 1 0 0 0 0 -1 0 1 0 -0.00192518 -4.94998 0.150881
+		0.7401158	-0.6724798	5.088254e-007
+		-5.551115e-017	0	-1
+		0.67247987	0.7401159	1.8546696e-007
+		4.887908	-4.0876566	-2.9204722
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living 30_browning_m1917a1.mdl volume "support03" replaces the wreck volume of that name
@@ -109,10 +132,10 @@
 	{able {obstacle 0}}	; 2026-12-04 owner: "check that all entities have the correct obstacle sizes (the ones used only for pathfinding)" and "Make sure they dont block entities from walking up to them in direct control though" - flat wreck, men step over it: obstacle off (before: on, wreck obstacle box 2.06 x 1.24 at -0.05,-0.35 axis 10)
 	{Cylinder 0.374016 9.84252}
 	{Bone "support03"}
-	{Matrix34
-		1	0	0
-		0	0	-1
-		0	1	0
-		-0.00192518	-4.94998	0.15088
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 1 0 0 0 0 -1 0 1 0 -0.00192518 -4.94998 0.15088
+		0.7223794	-0.6914962	2.4547288e-007
+		-5.551115e-017	0	-1
+		0.6914971	0.7223791	2.4571641e-007
+		-2.1919967	-11.487535	-3.0698594
 	}
 }

@@ -1,6 +1,14 @@
 ;Exported by: Артем
 ;Date:        Sun Aug 31 18:52:04 2014
 ;File:        D:\Autodesk\Low poly\freelance\DMS\Vehicles\M3 half track\export\M3A1.max
+; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
+;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
+;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
+; Was: bone frames that no longer match the live model /entity/-vehicle/btr/m2halftrack/m4.mdl, so the game drew these
+;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
+; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
+;   other bones and the volumes keep their place. Each changed matrix says what it was.
+;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
 {Skeleton
 	{bone "basis"
 		{parameters "SteerMax=25;"}
@@ -52,7 +60,12 @@
 			}
 			{bone "seats02"
 				{parameters "ID=body;"}
-				{Position 3.75866	-0.0125904	9.64394}
+				{Matrix34	; xrefit 2026-12-10: was Position 3.75866 -0.0125904 9.64394
+					1	0	0
+					0	1	0
+					0	0	1
+					-11.3646	-0.0125904	9.64394
+				}
 				{VolumeView "seats02_m4.ply"}
 			}
 			{bone "handrails"
@@ -187,11 +200,11 @@
 						}
 					}
 					{bone "gunner"
-						{Matrix34
-							0.999951	-0.00987533	0
-							0.00987529	0.999951	0
-							0	0	1
-							-10.8321	0.326073	-19.9048
+						{Matrix34	; xrefit 2026-12-10: was Matrix34 0.999951 -0.00987533 0 0.00987529 0.999951 0 0 0 1 -10.8321 0.326073 -19.9048
+							0.7221593	-0.6917264	0.00038350436
+							0.69172672	0.7221594	0.00015386331
+							-0.00038315214	0.00015334744	0.9999996
+							-46.9919948	8.4478665	-21.947518
 						}
 					}
 				}
@@ -202,11 +215,11 @@
 				{VolumeView "stand.ply"}
 				{bone revolute "turret"
 					{limits -30 30}
-					{Matrix34
-						0.96	0	0
-						0	0.96	0
-						0	0	0.96
-						1.0	-0.306794	4.77362
+					{Matrix34	; xrefit 2026-12-10: was Matrix34 0.96 0 0 0 0.96 0 0 0 0.96 1.0 -0.306794 4.77362
+						1	0	0
+						0	1	0
+						0	0	1
+						1	-0.306794	4.77362
 					}
 					{bone "body_mortar"
 						{parameters "CommonMesh;"}
@@ -266,13 +279,13 @@
 			}
 			{bone "seat_central2"
 				{parameters "ID=body;"}
-				{Matrix34
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 -1 0 0 0 1 0 0 0 1 -14.057 0.593482 9.53717
 					-1	0	0
 					0	1	0
 					0	0	1
-					-14.057	0.593482	9.53717
+					-13.2796	0.593482	9.53717
 				}
-				{VolumeView "seat_central2.ply"}
+				{VolumeView "seat_central2_fit_m4halftrack_seat_central2.ply"}
 			}
 			{bone "buffer2"
 				{parameters "ID=body;"}
@@ -369,11 +382,11 @@
 				{VolumeView "enumerator.ply"}
 			}
 			{bone "link2"
-				{Matrix34
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 -0.999974 0 -0.00727641 -0.00727641 0 0.999974 0 1 0 -57.897 0.0150223 0.143608
 					-0.999974	0	-0.00727641
 					-0.00727641	0	0.999974
 					0	1	0
-					-57.897	0.0150223	0.143608
+					-66.897	0.0150223	0.143608
 				}
 			}
 		}

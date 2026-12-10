@@ -1,0 +1,77 @@
+;Exported by: ubrashaev
+;Date:        Sat Jan 28 15:48:03 2006
+;File:        D:\-Projects1_5-\-work-\3d\-INVENTORY-\browning_stan_xx.max
+; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
+;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
+;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
+; Was: bone frames that no longer match the live model /entity/-vehicle/cannon/browning_stan/browning_stan_fix.mdl, so the game drew these
+;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
+; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
+;   other bones and the volumes keep their place. Each changed matrix says what it was.
+;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
+{Skeleton
+	{bone "basis"
+		{Orientation
+			1	0	0
+			0	-1	0
+			0	0	1
+		}
+		{bone "stan"
+			{Matrix34	; xrefit 2026-12-10: was Position -3.8389 -0.298569 8.06345
+				1	0	0
+				0	1	0
+				0	0	1
+				-1.7089	-0.298571	14.2284
+			}
+			{VolumeView "stan.ply"}
+			{bone "part1"
+				{Matrix34	; xrefit 2026-12-10: was Position -0.516086 2.37668 0.647018
+					1	0	0
+					0	1	0
+					0	0	1
+					-2.646086	2.376682	-5.517932
+				}
+				{VolumeView "part1.ply"}
+			}
+			{bone "part2"
+				{Matrix34	; xrefit 2026-12-10: was Position 11.3096 -0.732237 -1.15121
+					1	0	0
+					0	1	0
+					0	0	1
+					9.1796	-0.732235	-7.31616
+				}
+				{VolumeView "part2.ply"}
+			}
+		}
+	}
+}
+{Volume "part1"
+	{Box 28.6336 2.64727 3.78905}
+	{Bone "part1"}
+	{Matrix34
+		0.884811	-0.349838	0.307771
+		0.209932	0.888992	0.406967
+		-0.415978	-0.295478	0.860032
+		-0.970939	5.67424	0.738523
+	}
+}
+{Volume "part2"
+	{Box 2.18845 12.048 16.6566}
+	{Bone "part2"}
+	{Matrix34
+		0.906308	0	0.422618
+		0	1	0
+		-0.422618	0	0.906308
+		0	0	0
+	}
+}
+{Volume "stan"
+	{Box 23.5569 3.109 3.69683}
+	{Bone "stan"}
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0.910449 0.241529 0.335777 -0.231541 0.970294 -0.07013 -0.342741 -0.0138961 0.939327 -1.25602 -7.55222 3.34996
+		0.910449	0.241529	0.335777
+		-0.231541	0.970294	-0.07013
+		-0.342741	-0.0138961	0.939327
+		-3.38602	-7.552218	-2.81499
+	}
+}

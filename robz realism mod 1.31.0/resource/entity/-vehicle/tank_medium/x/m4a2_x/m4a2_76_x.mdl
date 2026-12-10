@@ -1,6 +1,14 @@
 ;Exported by: Normand
 ;Date:        Tue Dec 16 01:05:13 2014
 ;File:        C:\Users\Normand\m4_x.max
+; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
+;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
+;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
+; Was: bone frames that no longer match the live model /entity/-vehicle/tank_medium/m4a2/m4a2_76.mdl, so the game drew these
+;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
+; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
+;   other bones and the volumes keep their place. Each changed matrix says what it was.
+;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
 {Skeleton
 	{bone "basis"
 		{Orientation
@@ -59,7 +67,7 @@
 		{bone "body"
 			{parameters "ID=body;"}
 			{animation
-				{sequence "break" {file "body_b.anm"} {speed 0.4}}
+				{sequence "break" {file "body_b_fit_m4a2_76w_x.anm"} {speed 0.4}}	; 2026-12-10 xrefit: own re-keyed copy (keys follow the refitted bone frames); was "body_b.anm"
 			}
 			{Position -6.0685	0.0409067	23.2681}
 			{VolumeView "body.ply"}
@@ -209,16 +217,21 @@
 				}
 				{VolumeView "turret_76.ply"}
 				{bone "cover1"
-					{Matrix34
+					{Matrix34	; xrefit 2026-12-10: was Matrix34 0.992546 -0.121869 0 -0.121869 -0.992546 0 0 0 1 -10.0516 -14.3078 17.4421
 						0.992546	-0.121869	0
 						-0.121869	-0.992546	0
 						0	0	1
-						-10.0516	-14.3078	17.4421
+						-9.97986	-14.2839	17.5006
 					}
 					{VolumeView "cover1_76.ply"}
 				}
 				{bone "at1"
-					{Position -21.507	-9.00014	17.115}
+					{Matrix34	; xrefit 2026-12-10: was Position -21.507 -9.00014 17.115
+						1	0	0
+						0	1	0
+						0	0	1
+						-21.3714	-8.9596	17.2598
+					}
 					{VolumeView "at1_76.ply"}
 					{bone "at2"
 						{Position -0.370571	0	13.1397}
@@ -240,20 +253,20 @@
 					}
 					{limits -10 15}
 					{speed 0.01}
-					{Matrix34
+					{Matrix34	; xrefit 2026-12-10: was Matrix34 1 0 0 0 0 1 0 -1 0 17.8038 0.050831 6.7038
 						1	0	0
 						0	0	1
 						0	-1	0
-						17.8038	0.050831	6.7038
+						17.8533	0.0508308	6.69313
 					}
 					{VolumeView "gun_rot_76.ply"}
 					{bone "gun"
 						{parameters "ID=gun;"}
-						{Matrix34
+						{Matrix34	; xrefit 2026-12-10: was Matrix34 1 0 0 0 0 1 0 1 0 18.1938 -1.51126 -0.659355
 							1	0	0
 							0	0	1
 							0	1	0
-							18.1938	-1.51126	-0.659355
+							18.1443	-1.50059	-0.659355
 						}
 						{VolumeView "gun_76.ply"}
 					}
@@ -261,16 +274,21 @@
 				{bone revolute "turret_mgun"
 					{limits -15 15}
 					{speed 0.03}
-					{Position 3.38788	-8.37705	19.1935}
+					{Matrix34	; xrefit 2026-12-10: was Position 3.38788 -8.37705 19.1935
+						1	0	0
+						0	1	0
+						0	0	1
+						1.63395	-8.37705	19.6804
+					}
 					{VolumeView "turret_mgun_76.ply"}
 					{bone revolute "mgun_rot"
 						{limits -20 40}
 						{speed 0.03}
-						{Matrix34
+						{Matrix34	; xrefit 2026-12-10: was Matrix34 0.996195 0 0.0871555 -0.0871558 0 0.996195 0 -1 0 -1.92401 0.575074 0.459167
 							0.996195	0	0.0871555
 							-0.0871558	0	0.996195
 							0	-1	0
-							-1.92401	0.575074	0.459167
+							-1.97938	0.575072	0.459167
 						}
 						{bone revolute "mgun2"
 							{Matrix34
@@ -291,11 +309,11 @@
 					}
 				}
 				{bone "cover2"
-					{Matrix34
-						0.78259	-0.622536	0.00130841
-						-0.622533	-0.782591	-0.00201353
-						-0.00227745	-0.000761238	0.999997
-						-11.1119	12.8442	14.5116
+					{Matrix34	; xrefit 2026-12-10: was Matrix34 0.78259 -0.622536 0.00130841 -0.622533 -0.782591 -0.00201353 -0.00227745 -0.000761238 0.999997 -11.1119 12.8442 14.5116
+						0.782608	-0.622515	0
+						-0.622515	-0.782608	0
+						0	0	1
+						-11.0458	12.8662	14.5554
 					}
 					{VolumeView "cover2_76.ply"}
 				}
@@ -393,19 +411,19 @@
 				{bone revolute "mgun2"
 					{limits -30 30}
 					{parameters "ID=body;"}
-					{Matrix34
-						1	0	0
-						0	0	1
-						0	-1	0
-						0.000137329	0.00929546	0.0127392
+					{Matrix34	; xrefit 2026-12-10: was Matrix34 1 0 0 0 0 1 0 -1 0 0.000137329 0.00929546 0.0127392
+						1.0000006	3.4035385e-010	-4.980973e-007
+						-2.988585e-007	-0.00068330806	1.0000001
+						0	-0.9999995	-0.00068056568
+						-43.26746	1.3002969	31.325184
 					}
-					{VolumeView "mgun.ply"}
+					{VolumeView "mgun_fit_m4a2_76w_mgun2.ply"}
 					{bone "foresight5"
-						{Matrix34
-							1	0	0
+						{Matrix34	; xrefit 2026-12-10: was Matrix34 1 0 0 0 0 -1 0 1 0 15.7483 -0.0116997 0.0183764
+							0.99999937	4.980969e-007	0
 							0	0	-1
-							0	1	0
-							15.7483	-0.0116997	0.0183764
+							2.9885814e-007	0.99999944	0
+							25.4325114	-13.03502	-15.247467
 						}
 					}
 				}

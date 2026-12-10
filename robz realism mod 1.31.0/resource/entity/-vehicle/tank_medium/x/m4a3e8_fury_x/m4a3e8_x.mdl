@@ -1,6 +1,14 @@
 ;Exported by: ftiger
 ;Date:        Mon Dec 15 12:36:52 2014
 ;File:        D:\PROGRAMS\3ds_max\3dsmax9_saves\scenes\Fury_M4A3E8\fury_x.max
+; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
+;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
+;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
+; Was: bone frames that no longer match the live model /entity/-vehicle/tank_medium/m4a3e8_fury/m4a3e8.mdl, so the game drew these
+;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
+; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
+;   other bones and the volumes keep their place. Each changed matrix says what it was.
+;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
 {Skeleton
 	{bone "basis"
 		{parameters "Wheelradius=0.5;"}
@@ -50,7 +58,12 @@
 				}
 				{bone "hatch"
 					{parameters "ID=turret;"}
-					{Position -8.96665	-14.6656	8.69638}
+					{Matrix34	; xrefit 2026-12-10: was Position -8.96665 -14.6656 8.69638
+						0.976164	-0.217033	0
+						-0.217003	-0.97603	0.0165751
+						-0.00359735	-0.0161801	-0.999863
+						-8.95052	-14.2523	8.69638
+					}
 					{VolumeView "hatch.ply"}
 				}
 				{bone "antena"

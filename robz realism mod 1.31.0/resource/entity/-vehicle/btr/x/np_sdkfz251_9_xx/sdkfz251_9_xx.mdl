@@ -1,6 +1,14 @@
 ;Exported by: Normand
 ;Date:        Sun Jan 20 23:28:04 2013
 ;File:        C:\Users\Normand\SdKfz251_9_xx.max
+; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
+;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
+;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
+; Was: bone frames that no longer match the live model /entity/-vehicle/btr/np_sdkfz251_9/sdkfz251_9.mdl, so the game drew these
+;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
+; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
+;   other bones and the volumes keep their place. Each changed matrix says what it was.
+;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
 {Skeleton
 	{bone "basis"
 		{Orientation
@@ -363,11 +371,11 @@
 					}
 				}
 				{bone "gunner1"
-					{Matrix34
+					{Matrix34	; xrefit 2026-12-10: was Matrix34 -0.999998 0.00213012 0 -0.00213012 -0.999998 0 0 0 1 12.2389 -0.295447 -21.9813
 						-0.999998	0.00213012	0
 						-0.00213012	-0.999998	0
 						0	0	1
-						12.2389	-0.295447	-21.9813
+						12.2389	-0.295447	-19.9813
 					}
 				}
 			}
@@ -446,11 +454,11 @@
 				{VolumeView "steerl.ply"}
 				{bone revolute "wheell1"
 					{parameters "ID=wheelleft;Radius=0.25;"}
-					{Matrix34
-						-0.999992	0.00391664	0
-						-7.77769e-005	-0.019858	0.999803
-						0.00391587	0.999795	0.0198581
-						0.503628	-2.59241	-0.300962
+					{Matrix34	; xrefit 2026-12-10: was Matrix34 -0.999992 0.00391664 0 -7.77769e-005 -0.019858 0.999803 0.00391587 0.999795 0.0198581 0.503628 -2.59241 -0.300962
+						-0.999932	-0.0116482	0
+						2.28041e-005	-0.0019576	0.999998
+						0.0116482	-0.99993	-0.00195773
+						0.503605	-2.5912	-0.300961
 					}
 					{VolumeView "wheell1.ply"}
 				}
@@ -465,10 +473,10 @@
 				{VolumeView "steerr.ply"}
 				{bone revolute "wheelr1"
 					{parameters "ID=wheelright;Radius=0.25;"}
-					{Matrix34
+					{Matrix34	; xrefit 2026-12-10: was Matrix34 -0.99997 -0.0077819 0 -0.000154529 0.0198569 0.999803 0.00778037 -0.999773 0.0198575 0.468082 2.5312 0.201689
 						-0.99997	-0.0077819	0
-						-0.000154529	0.0198569	0.999803
-						0.00778037	-0.999773	0.0198575
+						1.52362e-005	-0.00195784	0.999998
+						0.00778189	-0.999968	-0.0019579
 						0.468082	2.5312	0.201689
 					}
 					{VolumeView "wheelr1.ply"}

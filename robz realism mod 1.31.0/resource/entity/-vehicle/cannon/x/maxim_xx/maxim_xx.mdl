@@ -1,6 +1,14 @@
 ;Exported by: sergienko
 ;Date:        Thu May 24 15:55:28 2007
 ;File:        D:\-projets1_5\3dwork\anima\gun\maxim\maxim_xx.max
+; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
+;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
+;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
+; Was: bone frames that no longer match the live model /entity/-vehicle/cannon/maxim/maxim.mdl, so the game drew these
+;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
+; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
+;   other bones and the volumes keep their place. Each changed matrix says what it was.
+;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
 {Skeleton
 	{bone revolute "basis"
 		{Orientation
@@ -10,11 +18,11 @@
 		}
 		{bone "body"
 			{parameters "ID=body;"}
-			{Matrix34
-				-1	0	0
-				0	-1	0
+			{Matrix34	; xrefit 2026-12-10: was Matrix34 -1 0 0 0 -1 0 0 0 1 1.24674 -0.0131152 3.10591
+				1	0	0
+				0	1	0
 				0	0	1
-				1.24674	-0.0131152	3.10591
+				-1.77402	-0.00615129	3.10591
 			}
 			{VolumeView "body.ply"}
 			{bone "pivot_back"
@@ -25,9 +33,9 @@
 			}
 			{bone revolute "turret"
 				{parameters "ID=turret;"}
-				{Matrix34
-					0.766044	0.642788	0
-					-0.642788	0.766044	0
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 0.766044 0.642788 0 -0.642788 0.766044 0 0 0 1 -0.698446 0.0601289 2.1456
+					1	0	0
+					0	1	0
 					0	0	1
 					-0.698446	0.0601289	2.1456
 				}
@@ -43,44 +51,49 @@
 					}
 					{bone "gun"
 						{parameters "ID=gun;"}
-						{Matrix34
-							0.484809	0.87462	0
-							0	0	1
-							0.87462	-0.48481	0
-							0.016753	-0.338313	-0.0559833
+						{Matrix34	; xrefit 2026-12-10: was Matrix34 0.484809 0.87462 0 0 0 1 0.87462 -0.48481 0 0.016753 -0.338313 -0.0559833
+							-0.37138503	0.87462	-0.3116294
+							0.642788	0	-0.766044
+							-0.6699974	-0.48481	-0.56219524
+							3.94018947	-0.338313	-0.2511183
 						}
 						{VolumeView "gun.ply"}
 					}
 				}
 			}
 			{bone revolute "part2"
-				{Matrix34
-					-1	0	0
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 -1 0 0 0 0 -1 0 -1 0 3.34462 5.33696 0.264253
+					1	0	0
 					0	0	-1
-					0	-1	0
-					3.34462	5.33696	0.264253
+					0	1	0
+					-0.32386	-5.343924	0.264253
 				}
 				{VolumeView "part2.ply"}
 			}
 			{bone revolute "part1"
-				{Matrix34
-					1	0	0
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 1 0 0 0 0 1 0 -1 0 3.34432 -5.15882 0.267411
+					-1	0	0
 					0	0	1
-					0	-1	0
-					3.34432	-5.15882	0.267411
+					0	1	0
+					-0.32356	5.151856	0.267411
 				}
 				{VolumeView "part1.ply"}
 			}
 			{bone "part3"
-				{Position -10.6324	0.0890335	-1.94409}
+				{Matrix34	; xrefit 2026-12-10: was Position -10.6324 0.0890335 -1.94409
+					-1	0	0
+					0	-1	0
+					0	0	1
+					13.65316	-0.09599741	-1.94409
+				}
 				{VolumeView "part3.ply"}
 			}
 			{bone "part4"
-				{Matrix34
-					0.669998	0.562195	0.48481
-					-0.642787	0.766045	0
-					-0.371386	-0.31163	0.87462
-					0.0358647	0.499088	4.62501
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 0.669998 0.562195 0.48481 -0.642787 0.766045 0 -0.371386 -0.31163 0.87462 0.0358647 0.499088 4.62501
+					-0.669998	-0.562195	0.48481
+					0.642787	-0.766045	0
+					0.371386	0.31163	0.87462
+					2.9848953	-0.5060519	4.62501
 				}
 				{VolumeView "part4.ply"}
 			}
@@ -91,7 +104,12 @@
 {Volume "body"
 	{Box 5.52283 9.397 3.60474}
 	{Bone "body"}
-	{Position -0.858638	0.0928343	0.425245}
+	{Matrix34	; xrefit 2026-12-10: was Position -0.858638 0.0928343 0.425245
+		-1	0	0
+		0	-1	0
+		0	0	1
+		3.879398	-0.09979821	0.425245
+	}
 }
 {Volume "gun"
 	{Cylinder 1.37499 25.105}
@@ -127,11 +145,11 @@
 {Volume "turret"
 	{Box 6.79308 2.53719 2.84774}
 	{Bone "turret"}
-	{Matrix34
-		0.978148	0	0.207912
-		0	1	0
-		-0.207912	0	0.978148
-		-2.19637	0.0327094	0.81461
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0.978148 0 0.207912 0 1 0 -0.207912 0 0.978148 -2.19637 0.0327094 0.81461
+		-0.7493044	-0.6287418	0.207912
+		0.642788	-0.766044	0
+		0.15926974	0.13364334	0.978148
+		6.1211933	1.2595217	0.81461
 	}
 }
 ; 2026-12-04 owner: "check that all entities have the correct obstacle sizes (the ones used only for pathfinding)" and "Make sure they dont block entities from walking up to them in direct control though"

@@ -1,6 +1,14 @@
 ;Exported by: sasha
 ;Date:        Wed Aug 27 12:09:26 2008
 ;File:        D:\-Projects-\-3DWork-\-Vehicles-\Universal Carrier\Universal Carrier_x.max
+; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
+;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
+;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
+; Was: bone frames that no longer match the live model /entity/-vehicle/btr/gun_carrier_3_inch/gun_carrier.mdl, so the game drew these
+;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
+; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
+;   other bones and the volumes keep their place. Each changed matrix says what it was.
+;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
 {Skeleton
 	{bone "basis"
 		{parameters "WheelRadius=0.3;"}
@@ -17,40 +25,40 @@
 			{Position 1.45122	12.932	0}
 			{bone "trackl"
 				{parameters "CommonMesh;ID=trackleft;"}
-				{Matrix34
-					-1	0	0
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 -1 0 0 0 0 1 0 1 0 -1.9278 4.70467 10.4601
+					1	0	0
 					0	0	1
-					0	1	0
+					0	-1	0
 					-1.9278	4.70467	10.4601
 				}
 				{VolumeView "trackl.ply"}
 			}
 			{bone revolute "wheell2"
 				{parameters "ID=trackleft;"}
-				{Matrix34
-					0	0.185296	-0.982683
-					-0.991429	-0.128384	-0.0242082
-					-0.130646	0.97426	0.183708
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 0 0.185296 -0.982683 -0.991429 -0.128384 -0.0242082 -0.130646 0.97426 0.183708 10.1982 3.79131 6.92136
+					0	0	-1
+					-1	0	0
+					0	1	0
 					10.1982	3.79131	6.92136
 				}
 				{VolumeView "wheell2.ply"}
 			}
 			{bone revolute "wheell3"
 				{parameters "ID=trackleft;"}
-				{Matrix34
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 0 0 -1 -0.989018 0.147797 0 0.147797 0.989018 0 -2.83623 3.79131 6.92136
 					0	0	-1
-					-0.989018	0.147797	0
-					0.147797	0.989018	0
+					-1	0	0
+					0	1	0
 					-2.83623	3.79131	6.92136
 				}
 				{VolumeView "wheell3.ply"}
 			}
 			{bone revolute "wheell4"
 				{parameters "ID=trackleft;"}
-				{Matrix34
-					0	0.213686	-0.976902
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 0 0.213686 -0.976902 -1 0 0 0 0.976902 0.213686 -19.7121 3.79131 6.92136
+					0	0	-1
 					-1	0	0
-					0	0.976902	0.213686
+					0	1	0
 					-19.7121	3.79131	6.92136
 				}
 				{VolumeView "wheell4.ply"}
@@ -64,11 +72,11 @@
 			{Position 1.45123	-12.6597	0}
 			{bone "trackr"
 				{parameters "CommonMesh;ID=trackright;"}
-				{Matrix34
-					-1	0	0
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 -1 0 0 0 0 1 0 1 0 -1.9278 -4.8825 10.4473
+					1	0	0
 					0	0	1
-					0	1	0
-					-1.9278	-4.8825	10.4473
+					0	-1	0
+					-1.9278	-4.8825	10.4601
 				}
 				{VolumeView "trackr.ply"}
 			}
@@ -155,31 +163,31 @@
 				{bone revolute "gun"
 					{limits -25 25}
 					{speed 0.02}
-					{Matrix34
+					{Matrix34	; xrefit 2026-12-10: was Matrix34 1 0 0 0 0 1 0 -1 0 -0.193556 -0.00616741 0.0682392
 						1	0	0
+						0	1	0
 						0	0	1
-						0	-1	0
-						-0.193556	-0.00616741	0.0682392
+						-39.520731	-4.747301	-8.191966
 					}
-					{VolumeView "gun.ply"}
+					{VolumeView "gun_fit_gun_carrier_3_inch_gun.ply"}
 				}
 			}
 			{bone revolute "wheelr1"
 				{parameters "ID=trackright;"}
-				{Matrix34
-					-0.998166	0.0605327	0
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 -0.998166 0.0605327 0 0 0 -1 -0.0605327 -0.998166 0 29.6743 -17.1836 -9.04007
+					-1	0	0
 					0	0	-1
-					-0.0605327	-0.998166	0
+					0	-1	0
 					29.6743	-17.1836	-9.04007
 				}
 				{VolumeView "wheelr1.ply"}
 			}
 			{bone revolute "wheell1"
 				{parameters "ID=trackleft;"}
-				{Matrix34
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 0 0 -1 -0.996187 -0.0872448 0 -0.0872448 0.996187 0 29.6743 17.2495 -9.04007
 					0	0	-1
-					-0.996187	-0.0872448	0
-					-0.0872448	0.996187	0
+					-1	0	0
+					0	1	0
 					29.6743	17.2495	-9.04007
 				}
 				{VolumeView "wheell1.ply"}

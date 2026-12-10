@@ -1,6 +1,14 @@
 ;Exported by: Sergey
 ;Date:        Tue Aug 28 15:24:09 2012
 ;File:        D:\Documents\3dsmax\scenes\Ordnance, SB 4.2-Inch Mortar Mk II\4.2-Inch Mortar Mk II_x.max
+; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
+;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
+;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
+; Was: bone frames that no longer match the live model /entity/-vehicle/mortars/4_2_inch_mk_ii/4_2_inch_mortar_mk_2.mdl, so the game drew these
+;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
+; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
+;   other bones and the volumes keep their place. Each changed matrix says what it was.
+;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
 {Skeleton
 	{bone "basis"
 		{Orientation
@@ -16,10 +24,10 @@
 				{parameters "ID=body;"}
 				{limits -20 20}
 				{speed 0.01}
-				{Matrix34
-					0.953145	0	-0.302513
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 0.953145 0 -0.302513 0 1 0 0.302513 0 0.953145 -0.297416 -0.00536152 -1.20373
+					1	0	0
 					0	1	0
-					0.302513	0	0.953145
+					0	0	1
 					-0.297416	-0.00536152	-1.20373
 				}
 				{VolumeView "turret.ply"}
@@ -37,9 +45,9 @@
 							{VolumeView "homut.ply"}
 							{bone revolute "stanok"
 								{parameters "ID=body;"}
-								{Matrix34
-									0.303651	0	0.952783
-									0.952783	0	-0.303651
+								{Matrix34	; xrefit 2026-12-10: was Matrix34 0.303651 0 0.952783 0.952783 0 -0.303651 0 1 0 1.34572 -0.0575032 -1.14994
+									0.884611	0	0.466329
+									0.466329	0	-0.884611
 									0	1	0
 									1.34572	-0.0575032	-1.14994
 								}
@@ -55,11 +63,11 @@
 									{VolumeView "support1.ply"}
 									{bone revolute "sharnir"
 										{parameters "ID=body;"}
-										{Matrix34
-											-0.329931	0	-0.944005
-											0.944005	0	-0.329931
+										{Matrix34	; xrefit 2026-12-10: was Matrix34 -0.329931 0 -0.944005 0.944005 0 -0.329931 0 -1 0 -0.664192 -0.102385 -0.574284
+											0.585038	0	-0.811006
+											0.811006	0	0.585038
 											0	-1	0
-											-0.664192	-0.102385	-0.574284
+											-0.664192	-0.102385	-0.574286
 										}
 										{VolumeView "sharnir.ply"}
 										{bone revolute "support2"
@@ -120,10 +128,10 @@
 {Volume "gun"
 	{Cylinder 1.88166 37.5954}
 	{Bone "gun"}
-	{Matrix34
-		0.73385	0	-0.679311
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0.73385 0 -0.679311 0 1 0 0.679311 0 0.73385 8.97014 -0.0638011 9.07126
+		0.49396505	0	-0.869481
 		0	1	0
-		0.679311	0	0.73385
-		8.97014	-0.0638011	9.07126
+		0.869481	0	0.49396505
+		12.347226	-0.0638011	4.7861515
 	}
 }

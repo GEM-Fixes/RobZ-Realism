@@ -1,6 +1,14 @@
 ;Exported by: Kislov_A
 ;Date:        Tue Dec 16 15:24:03 2008
 ;File:        E:\Black\DESIGN~1\EXPORT~1\A2FD~1\models\3_7CM_~1\001_3_~3\FLAK36~1.MAX
+; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
+;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
+;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
+; Was: bone frames that no longer match the live model /entity/-vehicle/cannon/37mm_flak_36/37_mm_flak_36.mdl, so the game drew these
+;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
+; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
+;   other bones and the volumes keep their place. Each changed matrix says what it was.
+;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
 {Skeleton
 	{bone revolute "basis"
 		{Orientation
@@ -9,11 +17,11 @@
 			0	0	1
 		}
 		{bone "lafet"
-			{Matrix34
-				0.551868	-0.825244	0.120058
-				-0.829941	-0.557572	-0.0176193
-				0.0814811	-0.0899174	-0.992611
-				13.1488	-2.2813	13.2647
+			{Matrix34	; xrefit 2026-12-10: was Matrix34 0.551868 -0.825244 0.120058 -0.829941 -0.557572 -0.0176193 0.0814811 -0.0899174 -0.992611 13.1488 -2.2813 13.2647
+				0.973742	0	0.227654
+				0	1	0
+				-0.227654	0	0.973742
+				-76.2252	-0.624989	9.60028
 			}
 			{VolumeView "lafet.ply"}
 			{bone "pivot_front"
@@ -33,15 +41,20 @@
 			{VolumeView "body.ply"}
 			{bone revolute "turret"
 				{parameters "id=turret;"}
-				{Matrix34
-					0.999997	0	0.00237038
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 0.999997 0 0.00237038 0 1 0 -0.00237038 0 0.999997 7.81262 0.105399 2.76745
+					1	0	0
 					0	1	0
-					-0.00237038	0	0.999997
-					7.81262	0.105399	2.76745
+					0	0	1
+					7.83132	0.105398	3.19653
 				}
-				{VolumeView "turret.ply"}
+				{VolumeView "turret_fit_37mm_flak_36_turret.ply"}
 				{bone "part4"
-					{Position 13.5615	8.61313	4.97114}
+					{Matrix34	; xrefit 2026-12-10: was Position 13.5615 8.61313 4.97114
+						0.999997	0	0.00237038
+						0	1	0
+						-0.00237038	0	0.999997
+						13.530976	8.613131	4.574191
+					}
 					{VolumeView "part4.ply"}
 				}
 			}
@@ -125,40 +138,45 @@
 {Volume "turret1"
 	{Polyhedron "turret1_live.vol"}
 	{Bone "turret"}
-	{Matrix34
-		1	0	0
-		0	0	1
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 1 0 0 0 0 1 0 -1 0 15.076 14.4248 10.7055
+		0.999997	0	0.00237038
+		-0.00237038	0	0.999997
 		0	-1	0
-		15.076	14.4248	10.7055
+		15.0318787	14.424801	10.3121237
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living 37_mm_flak_36.mdl volume "turret" replaces the wreck volume of that name; .vol turret.vol copied as turret_live.vol
 {Volume "turret"
 	{Polyhedron "turret_live.vol"}
 	{Bone "turret"}
-	{Matrix34
-		1	0	0
-		0	0	1
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 1 0 0 0 0 1 0 -1 0 -5.11091 4.07507 6.27899
+		0.999997	0	0.00237038
+		-0.00237038	0	0.999997
 		0	-1	0
-		-5.11091	4.07507	6.27899
+		-5.1444783	4.075071	5.837776
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living 37_mm_flak_36.mdl volume "turret2" added
 {Volume "turret2"
 	{Polyhedron "turret2.vol"}
 	{Bone "turret"}
-	{Matrix34
-		1	0	0
-		0	0	1
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 1 0 0 0 0 1 0 -1 0 15.0761 -15.3243 10.7054
+		0.999997	0	0.00237038
+		-0.00237038	0	0.999997
 		0	-1	0
-		15.0761	-15.3243	10.7054
+		15.031979	-15.324299	10.312024
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living 37_mm_flak_36.mdl volume "lafet" added
 {Volume "lafet"
 	{Box 87.6011 48.5175 8.89488}
 	{Bone "lafet"}
-	{Position -21.0522	-1.73146	2.90658}
+	{Matrix34	; xrefit 2026-12-10: was Position -21.0522 -1.73146 2.90658
+		0.5647088	-0.825244	-0.008729442
+		-0.81215965	-0.557572	0.171782766
+		-0.14663032	-0.0899174	-0.9850967
+		76.95312	16.420952	-19.755075
+	}
 }
 ; 2026-12-04 owner: "check that all entities have the correct obstacle sizes (the ones used only for pathfinding)" and "Make sure they dont block entities from walking up to them in direct control though"
 ; wreck obstacle set to the wreck footprint box 4.57 x 3.83 m, turns with the wreck; before: auto fit box 4.56 x 3.79 at -0.30,-0.52 axis 60 (footprint 4.57 x 3.83 m (fill 0.68))

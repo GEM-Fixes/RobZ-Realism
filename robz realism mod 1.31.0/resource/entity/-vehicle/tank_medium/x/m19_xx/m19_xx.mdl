@@ -1,6 +1,14 @@
 ;Exported by: ubrashaev
 ;Date:        Fri Nov 02 12:28:44 2007
 ;File:        D:\-Projects1_5-\-work-\3d\-Model-\-“¿Õ »\m19\m19_max9_xx.max
+; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
+;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
+;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
+; Was: bone frames that no longer match the live model /entity/-vehicle/tank_medium/m19/m19.mdl, so the game drew these
+;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
+; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
+;   other bones and the volumes keep their place. Each changed matrix says what it was.
+;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
 {Skeleton
 	{bone "basis"
 		{Orientation
@@ -39,20 +47,20 @@
 					{VolumeView "gun_rot.ply"}
 					{bone "gun1"
 						{parameters "ID=gun;"}
-						{Matrix34
-							0.994315	-0.0222644	0.104123
-							0.104572	0.0200505	-0.994315
-							0.0200501	0.999551	0.0222647
+						{Matrix34	; xrefit 2026-12-10: was Matrix34 0.994315 -0.0222644 0.104123 0.104572 0.0200505 -0.994315 0.0200501 0.999551 0.0222647 7.94477 -0.0226212 -2.43987
+							1	0	0
+							0	0	-1
+							0	1	0
 							7.94477	-0.0226212	-2.43987
 						}
 						{VolumeView "gun1.ply"}
 					}
 					{bone "gun2"
 						{parameters "ID=gun;"}
-						{Matrix34
-							0.998679	0.0492936	-0.0145219
-							-0.0166124	0.0422669	-0.998968
-							-0.0486289	0.99789	0.0430299
+						{Matrix34	; xrefit 2026-12-10: was Matrix34 0.998679 0.0492936 -0.0145219 -0.0166124 0.0422669 -0.998968 -0.0486289 0.99789 0.0430299 7.94477 -0.0226212 2.40523
+							1	0	0
+							0	0	-1
+							0	1	0
 							7.94477	-0.0226212	2.40523
 						}
 						{VolumeView "gun2.ply"}
@@ -118,11 +126,11 @@
 			}
 			{bone "engine"
 				{parameters "ID=engine;"}
-				{Matrix34
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 1 0 0 0 0.96923 0.246155 0 -0.246155 0.96923 0 2.1212 3.99652
 					1	0	0
-					0	0.96923	0.246155
-					0	-0.246155	0.96923
-					0	2.1212	3.99652
+					0	1	0
+					0	0	1
+					0	0	0
 				}
 				{VolumeView "engine.ply"}
 			}
@@ -215,22 +223,22 @@
 {Volume "gun1"
 	{Cylinder 1.13713 47.241}
 	{Bone "gun1"}
-	{Matrix34
-		0	0	-1
-		0	1	0
-		1	0	0
-		19.1323	0.00432702	-2.23623e-005
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0 0 -1 0 1 0 1 0 0 19.1323 0.00432702 -2.23623e-005
+		-0.0200501	0.0222647	-0.999551
+		0.104572	0.994315	0.0200505
+		0.994315	-0.104123	-0.0222644
+		19.023985	-1.98780955	-0.42590477
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living m19.mdl volume "gun2" replaces the wreck volume of that name
 {Volume "gun2"
 	{Cylinder 1.13713 47.241}
 	{Bone "gun2"}
-	{Matrix34
-		0	0	-1
-		0	1	0
-		1	0	0
-		19.1323	-0.0161205	-1.85476e-005
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0 0 -1 0 1 0 1 0 0 19.1323 -0.0161205 -1.85476e-005
+		0.0486289	0.0430299	-0.99789
+		-0.0166124	0.998968	0.0422669
+		0.998679	0.0145219	0.0492936
+		19.107295	0.26173428	0.9424001
 	}
 }
 {Volume "part1"
@@ -382,7 +390,12 @@
 {Volume "engine"
 	{Box 24.0 34.0 18.0}
 	{Bone "engine"}
-	{Position 5.0	0.0	1.0}
+	{Matrix34	; xrefit 2026-12-10: was Position 5.0 0.0 1.0
+		1	0	0
+		0	0.96923	0.246155
+		0	-0.246155	0.96923
+		5	1.875045	4.96575
+	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living m19.mdl volume "gun_rot" added
 {Volume "gun_rot"

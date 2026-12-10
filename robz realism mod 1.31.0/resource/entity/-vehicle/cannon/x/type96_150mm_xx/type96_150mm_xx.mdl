@@ -1,6 +1,14 @@
 ;Exported by: Matthias
 ;Date:        Sun Dec 05 21:02:10 2010
 ;File:        C:\Dokumente und Einstellungen\Matthias\scenes\typ96_xx.max
+; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
+;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
+;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
+; Was: bone frames that no longer match the live model /entity/-vehicle/cannon/type96_150mm/type96_150mm.mdl, so the game drew these
+;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
+; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
+;   other bones and the volumes keep their place. Each changed matrix says what it was.
+;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
 {Skeleton
 	{bone "base"
 		{Orientation
@@ -16,10 +24,10 @@
 				{parameters "ID=turret;"}
 				{limits -10 10}
 				{speed 0.005}
-				{Matrix34
-					0.994759	0.0866836	-0.0542352
-					-0.0791577	0.988588	0.128174
-					0.0647269	-0.123209	0.990268
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 0.994759 0.0866836 -0.0542352 -0.0791577 0.988588 0.128174 0.0647269 -0.123209 0.990268 -2.09862 0 -0.0477457
+					1	0	0
+					0	1	0
+					0	0	1
 					-2.09862	0	-0.0477457
 				}
 				{VolumeView "turret.ply"}
@@ -36,10 +44,10 @@
 					{VolumeView "gun_rot.ply"}
 					{bone "gun"
 						{parameters "ID=gun;"}
-						{Matrix34
-							0.995473	-0.0933764	-0.0177293
-							-0.0516353	-0.374715	-0.925701
-							0.0797952	0.922426	-0.37784
+						{Matrix34	; xrefit 2026-12-10: was Matrix34 0.995473 -0.0933764 -0.0177293 -0.0516353 -0.374715 -0.925701 0.0797952 0.922426 -0.37784 0 0 0
+							0.998257	-0.0418245	-0.0416313
+							-0.0416678	0	-0.999132
+							0.0417881	0.999125	-0.00174275
 							0	0	0
 						}
 						{VolumeView "gun.ply"}
@@ -87,22 +95,22 @@
 {Volume "gun2"
 	{Box 165.427 9.96154 19.2242}
 	{Bone "gun_rot"}
-	{Matrix34
-		0.374347	-0.0156842	-0.0156118
-		0.0156705	0.374672	-0.000653647
-		0.0156254	0	0.374674
-		0.523512	-1.07323	-0.0757315
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0.374347 -0.0156842 -0.0156118 0.0156705 0.374672 -0.000653647 0.0156254 0 0.374674 0.523512 -1.07323 -0.0757315
+		0.37019983	-0.0357852969	-0.047927376
+		0.041542397	0.37001283	0.044608716
+		0.04303293	-0.04934711	0.36924
+		0.98178645	-1.0278703	0.87973805
 	}
 }
 ; 2026-12-03 wreck job 5 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): original wreck volume "gun" back (the living copy of wreck job 4 differed: size, matrix); figure in the wreck def
 {Volume "gun"
 	{Cylinder 6.34183 118.114}
 	{Bone "gun"}
-	{Matrix34
-		0	-0.375	0
-		0	0	0.375
-		-0.375	0	0
-		10.6153	0.0510639	3.55886
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0 -0.375 0 0 0 0.375 -0.375 0 0 10.6153 0.0510639 3.55886
+		0.03554259	-0.36111477	0.09464698
+		0.032438528	0.09770295	0.3605926
+		-0.37190008	-0.0259897846	0.040497624
+		11.321196	0.5599162	2.3392555
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living type96_150mm.mdl volume "standl" replaces the wreck volume of that name
@@ -131,17 +139,22 @@
 {Volume "turret"
 	{Box 8.0 12.0 17.0}
 	{Bone "turret"}
-	{Position -4.0	0.0	0.5}
+	{Matrix34	; xrefit 2026-12-10: was Position -4.0 0.0 0.5
+		0.994759	0.0866836	-0.0542352
+		-0.0791577	0.988588	0.128174
+		0.0647269	-0.123209	0.990268
+		-3.9466725	-0.4083389	0.7120748
+	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living type96_150mm.mdl volume "shield" added
 {Volume "shield"
 	{Box 2.34862 92.6782 48.9086}
 	{Bone "turret"}
-	{Matrix34
-		0.352385	0	0.128258
-		0	0.375	0
-		-0.128258	0	0.352385
-		1.62318	-0.0238573	9.48725
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0.352385 0 0.128258 0 0.375 0 -0.128258 0 0.352385 1.62318 -0.0238573 9.48725
+		0.3588399	0.01474346	0.10789812
+		-0.029684137	0.3707205	0.04806525
+		-0.10477701	-0.054534869	0.3559117
+		2.2306417	-1.0517965	9.3038287
 	}
 }
 ; 2026-12-04 owner: "check that all entities have the correct obstacle sizes (the ones used only for pathfinding)" and "Make sure they dont block entities from walking up to them in direct control though"

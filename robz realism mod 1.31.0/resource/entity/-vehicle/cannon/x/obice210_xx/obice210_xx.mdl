@@ -1,6 +1,14 @@
 ;Exported by: Normand
 ;Date:        Sat Jan 30 23:57:51 2016
 ;File:        C:\Users\Normand\obice210_xx.max
+; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
+;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
+;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
+; Was: bone frames that no longer match the live model /entity/-vehicle/cannon/obice210/obice210.mdl, so the game drew these
+;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
+; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
+;   other bones and the volumes keep their place. Each changed matrix says what it was.
+;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
 {Skeleton
 	{bone revolute "basis"
 		{parameters "WheelRadius=0.5;"}
@@ -47,30 +55,30 @@
 			{bone revolute "turret"
 				{parameters "ID=turret;"}
 				{limits -38 38}
-				{Matrix34
-					0.99791	0.00495386	-0.0644236
-					0	0.997057	0.0766688
-					0.0646138	-0.0765086	0.994973
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 0.99791 0.00495386 -0.0644236 0 0.997057 0.0766688 0.0646138 -0.0765086 0.994973 -14.7135 -0.0950944 7.3832
+					1	0	0
+					0	1	0
+					0	0	1
 					-14.7135	-0.0950944	7.3832
 				}
 				{VolumeView "turret.ply"}
 				{bone revolute "gun_rot"
 					{parameters "ID=gun;"}
 					{limits -5 65}
-					{Matrix34
+					{Matrix34	; xrefit 2026-12-10: was Matrix34 1 0 0 0 0 1 0 -1 0 -18.549 0.0853499 15.7593
 						1	0	0
 						0	0	1
 						0	-1	0
-						-18.549	0.0853499	15.7593
+						-18.3364	0.0853497	15.7593
 					}
 					{VolumeView "gun_rot.ply"}
 					{bone "gun"
 						{parameters "ID=gun;"}
-						{Matrix34
+						{Matrix34	; xrefit 2026-12-10: was Matrix34 1 0 0 0 0 -1 0 1 0 30.4396 6.50966 0.279066
 							1	0	0
 							0	0	-1
 							0	1	0
-							30.4396	6.50966	0.279066
+							41.3663	6.50966	0.279066
 						}
 						{VolumeView "gun.ply"}
 					}
@@ -78,50 +86,50 @@
 			}
 			{bone "chs"
 				{parameters "ID=body;"}
-				{Matrix34
-					0.999023	0.00106035	-0.0441672
-					0	0.999712	0.0240006
-					0.04418	-0.0239772	0.998736
-					1.90891	0	-1.93516
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 0.999023 0.00106035 -0.0441672 0 0.999712 0.0240006 0.04418 -0.0239772 0.998736 1.90891 0 -1.93516
+					1	0	0
+					0	1	0
+					0	0	1
+					1.90891	0	2.02157
 				}
 				{VolumeView "chs.ply"}
 				{bone revolute "wheelle1"
 					{parameters "ID=wheelright2;"}
-					{Matrix34
-						-0.490241	-0.585809	0.645362
-						0.871098	-0.304533	0.385288
-						-0.0291714	0.751058	0.659592
-						11.8039	16.5848	0.733944
+					{Matrix34	; xrefit 2026-12-10: was Matrix34 -0.490241 -0.585809 0.645362 0.871098 -0.304533 0.385288 -0.0291714 0.751058 0.659592 11.8039 16.5848 0.733944
+						-0.5	0	0.866026
+						0.866026	0	0.5
+						0	1	0
+						11.8648	15.9267	-0.644714
 					}
 					{VolumeView "wheelle1.ply"}
 				}
 				{bone revolute "wheelle2"
 					{parameters "ID=wheelright1;"}
-					{Matrix34
-						-0.999711	-0.023126	-0.00652938
-						0.00652891	-0.522894	0.852373
-						-0.0231262	0.852084	0.522894
-						-12.3124	18.9836	0.582119
+					{Matrix34	; xrefit 2026-12-10: was Matrix34 -0.999711 -0.023126 -0.00652938 0.00652891 -0.522894 0.852373 -0.0231262 0.852084 0.522894 -12.3124 18.9836 0.582119
+						-1	0	0
+						0	0	1
+						0	1	0
+						-12.2581	15.9267	-0.644714
 					}
 					{VolumeView "wheelle2.ply"}
 				}
 				{bone revolute "wheelri2"
 					{parameters "ID=wheelright2;"}
-					{Matrix34
-						-0.486195	0.675908	0.553862
-						0.873202	0.351375	0.337719
-						0.0336537	0.64783	-0.761041
-						-12.047	-16.4803	-0.629319
+					{Matrix34	; xrefit 2026-12-10: was Matrix34 -0.486195 0.675908 0.553862 0.873202 0.351375 0.337719 0.0336537 0.64783 -0.761041 -12.047 -16.4803 -0.629319
+						-0.5	0	0.866026
+						0.866026	0	0.5
+						0	1	0
+						-12.0463	-15.8385	-0.644714
 					}
 					{VolumeView "wheelri2.ply"}
 				}
 				{bone revolute "wheelri1"
 					{parameters "ID=wheelright1;"}
-					{Matrix34
-						-0.999227	0.0352114	-0.0174786
-						0.0174805	0.79624	0.604729
-						0.0352105	0.603956	-0.79624
-						12.0756	-16.8373	-0.620758
+					{Matrix34	; xrefit 2026-12-10: was Matrix34 -0.999227 0.0352114 -0.0174786 0.0174805 0.79624 0.604729 0.0352105 0.603956 -0.79624 12.0756 -16.8373 -0.620758
+						-1	0	0
+						0	0	1
+						0	1	0
+						12.0767	-15.8385	-0.644713
 					}
 					{VolumeView "wheelri1.ply"}
 				}
@@ -178,22 +186,22 @@
 {Volume "gun_rot"
 	{Polyhedron "gun_rot.vol"}
 	{Bone "gun_rot"}
-	{Matrix34
-		1	0	0
-		0	0	-1
-		0	1	0
-		21.7881	-7.02141	-0.0849919
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 1 0 0 0 0 -1 0 1 0 21.7881 -7.02141 -0.0849919
+		0.99791	-0.0644236	-0.00495386
+		0	0.0766688	-0.997057
+		0.0646138	0.994973	0.0765086
+		22.1333186	-7.26095	0.5679869
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living obice210.mdl volume "gun" replaces the wreck volume of that name
 {Volume "gun"
 	{Cylinder 4.1 101}
 	{Bone "gun"}
-	{Matrix34
-		0	-1	0
-		0	0	1
-		-1	0	0
-		-3.80206	0.462354	-5.31285
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0 -1 0 0 0 1 -1 0 0 -3.80206 0.462354 -5.31285
+		0	-0.997057	-0.0766688
+		0.0646138	-0.0765086	0.994973
+		-0.99791	-0.00495386	0.0644236
+		-13.862666	-0.79565514	-5.8985851
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living obice210.mdl volume "standl" replaces the wreck volume of that name
@@ -222,7 +230,12 @@
 {Volume "turret"
 	{Box 24.0384 23.0714 10.5}
 	{Bone "turret"}
-	{Position -0.660505	0.314205	3.3763}
+	{Matrix34	; xrefit 2026-12-10: was Position -0.660505 0.314205 3.3763
+		0.99791	0.00495386	-0.0644236
+		0	0.997057	0.0766688
+		0.0646138	-0.0765086	0.994973
+		-0.44096897	0.05169226	3.4259692
+	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living obice210.mdl volume "wheelleft1" replaces the wreck volume of that name
 {Volume "wheelleft1"

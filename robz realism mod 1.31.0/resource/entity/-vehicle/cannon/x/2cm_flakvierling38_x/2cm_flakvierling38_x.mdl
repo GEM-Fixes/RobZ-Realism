@@ -1,6 +1,14 @@
 ;Exported by: skr
 ;Date:        Tue Sep 10 11:42:11 2013
 ;File:        D:\Documents\3dsmax\scenes\2 cm FLAK 38 flakvierling\flakvierling_x.max
+; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
+;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
+;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
+; Was: bone frames that no longer match the live model /entity/-vehicle/cannon/2cm_flakvierling38/2cm_flakvierling38.mdl, so the game drew these
+;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
+; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
+;   other bones and the volumes keep their place. Each changed matrix says what it was.
+;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
 {Skeleton
 	{bone "basis"
 		{Orientation
@@ -21,9 +29,9 @@
 					{parameters "ID=gun;"}
 					{limits -25 35}
 					{speed 0.01}
-					{Matrix34
-						0.85481	0	-0.518941
-						0.518941	0	0.85481
+					{Matrix34	; xrefit 2026-12-10: was Matrix34 0.85481 0 -0.518941 0.518941 0 0.85481 0 -1 0 -1.29379 4.29538 15.5196
+						1	0	0
+						0	0	1
 						0	-1	0
 						-1.29379	4.29538	15.5196
 					}
@@ -175,19 +183,19 @@
 					{VolumeView "shield1.ply"}
 				}
 				{bone "shield7"
-					{Matrix34
-						-0.197285	0.980346	0
+					{Matrix34	; xrefit 2026-12-10: was Matrix34 -0.197285 0.980346 0 0 0 1 0.980346 0.197285 0 15.0552 -0.0260157 5.92644
+						0	1	0
 						0	0	1
-						0.980346	0.197285	0
+						1	0	0
 						15.0552	-0.0260157	5.92644
 					}
 					{VolumeView "shield7.ply"}
 				}
 				{bone revolute "shield2"
 					{parameters "ID=shield1;"}
-					{Matrix34
-						0.337686	0.941259	0
-						0.941259	-0.337686	0
+					{Matrix34	; xrefit 2026-12-10: was Matrix34 0.337686 0.941259 0 0.941259 -0.337686 0 0 0 1 11.055 5.35004 7.00832
+						-0.258819	0.965926	0
+						0.965926	0.258819	0
 						0	0	1
 						11.055	5.35004	7.00832
 					}
@@ -268,21 +276,21 @@
 {Volume "gun_rot1"
 	{Cylinder 6.8923 0.97718}
 	{Bone "gun_rot"}
-	{Matrix34
-		0.941683	0.336501	0
-		-0.336501	0.941683	0
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0.941683 0.336501 0 -0.336501 0.941683 0 0 0 1 0.0376225 0.0666733 8.9271
+		0.9795842	-0.2010335	0
+		0.2010335	0.9795842	0
 		0	0	1
-		0.0376225	0.0666733	8.9271
+		0.0667596	0.037469146	8.9271
 	}
 }
 {Volume "gun_rot2"
 	{Cylinder 6.8923 0.97718}
 	{Bone "gun_rot"}
-	{Matrix34
-		0.941683	0.336501	0
-		-0.336501	0.941683	0
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0.941683 0.336501 0 -0.336501 0.941683 0 0 0 1 0.0376168 0.0666733 -0.319457
+		0.9795842	-0.2010335	0
+		0.2010335	0.9795842	0
 		0	0	1
-		0.0376168	0.0666733	-0.319457
+		0.06675473	0.037472104	-0.319457
 	}
 }
 {Volume "lafet"
@@ -303,47 +311,52 @@
 {Volume "shield3"
 	{Box 3.84853 12.2913 3.05416}
 	{Bone "shield3"}
-	{Matrix34
-		-0.941683	-0.336501	0
-		-0.336501	0.941683	0
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 -0.941683 -0.336501 0 -0.336501 0.941683 0 0 0 -1 9.32312 3.32781 -1.39898
+		-0.9795842	0.2010335	0
+		0.2010335	0.9795842	0
 		0	0	-1
-		9.32312	3.32781	-1.39898
+		9.696433	-1.9935039	-1.39898
 	}
 }
 {Volume "shield4"
 	{Box 3.84853 12.2913 3.05416}
 	{Bone "shield4"}
-	{Matrix34
-		-0.941683	-0.336501	0
-		-0.336501	0.941683	0
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 -0.941683 -0.336501 0 -0.336501 0.941683 0 0 0 -1 9.32312 3.32781 -1.37259
+		-0.9795842	0.2010335	0
+		0.2010335	0.9795842	0
 		0	0	-1
-		9.32312	3.32781	-1.37259
+		9.696433	-1.9935039	-1.37259
 	}
 }
 {Volume "shield5"
 	{Box 6.30482 10.0201 0.469169}
 	{Bone "shield7"}
-	{Matrix34
-		0.00257671	0	0.999996
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0.00257671 0 0.999996 0 1 0 -0.999996 0 0.00257662 5.37743 -0.165267 -2.8095
+		0.19981028	0	0.9798337
 		0	1	0
-		-0.999996	0	0.00257662
-		5.37743	-0.165267	-2.8095
+		-0.97983375	0	0.19981019
+		4.7174698	-0.165267	-3.8151684
 	}
 }
 {Volume "shield6"
 	{Box 6.30482 10.0201 0.469169}
 	{Bone "shield7"}
-	{Matrix34
-		0.00257671	0	0.999996
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0.00257671 0 0.999996 0 1 0 -0.999996 0 0.00257662 -5.38364 -0.165267 -2.8095
+		0.19981028	0	0.9798337
 		0	1	0
-		-0.999996	0	0.00257662
-		-5.38364	-0.165267	-2.8095
+		-0.97983375	0	0.19981019
+		-5.8321021	-0.165267	-1.69217067
 	}
 }
 {Volume "shield7"
 	{Box 11.2936 10.0201 0.469169}
 	{Bone "shield7"}
-	{Position 0.0154457	-0.165266	0.725032}
+	{Matrix34	; xrefit 2026-12-10: was Position 0.0154457 -0.165266 0.725032
+		0.980346	0	-0.197285
+		0	1	0
+		0.197285	0	0.980346
+		0.15818007	-0.165266	0.707735
+	}
 }
 {Volume "shield8"
 	{Box 0.717627 15.1196 14.4347}
@@ -358,21 +371,21 @@
 {Volume "shield9"
 	{Box 0.717627 15.1196 14.4347}
 	{Bone "shield2"}
-	{Matrix34
-		0.00885221	0.914466	0.404568
-		-0.00391614	-0.404549	0.914508
-		-0.999953	0.00967974	0
-		9.58619	-3.11638	18.3414
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0.00885221 0.914466 0.404568 -0.00391614 -0.404549 0.914508 -0.999953 0.00967974 0 9.58619 -3.11638 18.3414
+		-0.51378373	0.75654	0.404568
+		0.227291856	-0.3346844	0.914508
+		-0.8272636	-0.5618138	0
+		9.653502	2.9011655	18.3414
 	}
 }
 {Volume "shield"
 	{Box 0.702292 17.0576 17.266}
 	{Bone "shield2"}
-	{Matrix34
-		0.00967979	0.999953	0
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0.00967979 0.999953 0 0 0 1 -0.999953 0.00967979 0 8.23444 -0.0933982 3.19736
+		-0.5618137	0.8272636	0
 		0	0	1
-		-0.999953	0.00967979	0
-		8.23444	-0.0933982	3.19736
+		-0.8272636	-0.5618137	0
+		6.8201714	4.615191	3.19736
 	}
 }
 {Volume "turret1"

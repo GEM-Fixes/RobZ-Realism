@@ -1,0 +1,66 @@
+;Exported by: ubrashaev
+;Date:        Sat Jan 28 15:18:53 2006
+;File:        D:\-Projects1_5-\-work-\3d\-INVENTORY-\browning_stan_x.max
+; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
+;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
+;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
+; Was: bone frames that no longer match the live model /entity/-vehicle/cannon/browning_stan/browning_stan_fix.mdl, so the game drew these
+;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
+; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
+;   other bones and the volumes keep their place. Each changed matrix says what it was.
+;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
+{Skeleton
+	{bone "basis"
+		{Orientation
+			1	0	0
+			0	-1	0
+			0	0	1
+		}
+		{bone "stan"
+			{Matrix34	; xrefit 2026-12-10: was Position -3.8389 -0.298569 8.06345
+				1	0	0
+				0	1	0
+				0	0	1
+				-1.7089	-0.298571	14.2284
+			}
+			{VolumeView "stan.ply"}
+			{bone "turret"
+				{Matrix34	; xrefit 2026-12-10: was Position 1.11616 0.194228 12.2521
+					1	0	0
+					0	1	0
+					0	0	1
+					-1.01383	0.19423	10.1795
+				}
+				{bone revolute "gun_rot"
+					{limits -10 10}
+					{speed 0.05}
+					{Matrix34
+						1	0	0
+						0	0	1
+						0	-1	0
+						-0.478779	-0.479379	-1.69576
+					}
+					{VolumeView "gun_rot.ply"}
+					{bone "mgun"
+						{Matrix34	; xrefit 2026-12-10: was Position -0.89835 2.5507 -0.597055
+							1	0	0
+							0	1	0
+							0	0	1
+							-5.9815	1.81487	-0.597055
+						}
+					}
+				}
+			}
+		}
+	}
+}
+{Volume "body"
+	{Box 4.17742 3.36232 18.1914}
+	{Bone "stan"}
+	{Matrix34	; xrefit 2026-12-10: was Position 4.02969 0.247648 1.03224
+		1	0	0
+		0	1	0
+		0	0	1
+		1.89969	0.24765	-5.13271
+	}
+}

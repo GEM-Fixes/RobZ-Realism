@@ -1,6 +1,14 @@
 ;Exported by: ubrashaev
 ;Date:        Sat Jan 28 11:48:10 2006
 ;File:        D:\-Projects1_5-\-work-\3d\-Model-\-Пушки\203mm_b4\203mmb4_xx.max
+; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
+;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
+;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
+; Was: bone frames that no longer match the live model /entity/-vehicle/cannon/203b4/280br5.mdl, so the game drew these
+;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
+; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
+;   other bones and the volumes keep their place. Each changed matrix says what it was.
+;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
 {Skeleton
 	{bone revolute "basis"
 		{Orientation
@@ -52,10 +60,10 @@
 			}
 			{bone revolute "gun_rot"
 				{parameters "ID=gun;"}
-				{Matrix34
-					0.992368	0.0448648	-0.114856
-					0.113487	0.0319703	0.993025
-					0.0482238	-0.998481	0.0266348
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 0.992368 0.0448648 -0.114856 0.113487 0.0319703 0.993025 0.0482238 -0.998481 0.0266348 13.1987 0.0255647 9.62491
+					1	0	0
+					0	0	1
+					0	-1	0
 					13.1987	0.0255647	9.62491
 				}
 				{VolumeView "gun_rot.ply"}
@@ -69,7 +77,7 @@
 							0	0	1.38
 							0	0	0
 						}
-						{VolumeView "gun.ply"}
+						{VolumeView "gun_fit_280br5_barrel.ply"}
 					}
 				}
 			}
@@ -122,11 +130,11 @@
 {Volume "gun"
 	{Cylinder 4.34953 100.689}
 	{Bone "gun_rot"}
-	{Matrix34
-		0	0	-1
-		0.0142926	0.999898	0
-		0.999898	-0.0142926	0
-		33.1083	1.66065	-0.430003
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0 0 -1 0.0142926 0.999898 0 0.999898 -0.0142926 0 33.1083 1.66065 -0.430003
+		-0.0482238	-0.0266348	-0.998481
+		0.127658943	0.9912821	-0.032608274
+		0.99064475	-0.12903719	-0.044403285
+		33.023343	-2.165073	-1.96783856
 	}
 }
 {Volume "part1"

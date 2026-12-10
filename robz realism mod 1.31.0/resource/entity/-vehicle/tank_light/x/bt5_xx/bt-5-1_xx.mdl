@@ -1,5 +1,13 @@
 ;Created by Dmirog
 ;Date:        Mon 9 09 2013
+; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
+;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
+;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
+; Was: bone frames that no longer match the live model /entity/-vehicle/tank_light/bt5/bt-5-1.mdl, so the game drew these
+;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
+; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
+;   other bones and the volumes keep their place. Each changed matrix says what it was.
+;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
 {Skeleton
 	{bone "basis"
 		{Orientation
@@ -51,11 +59,11 @@
 					{VolumeView "gun_rot.ply"}
 					{bone "gun"
 						{parameters "ID=gun;"}
-						{Matrix34
-							0.977962	-0.193889	-0.0774403
-							-0.0811721	-0.0113647	-0.996635
-							0.192356	0.980958	-0.0268525
-							18.8611	-1.45189	-1.40377
+						{Matrix34	; xrefit 2026-12-10: was Matrix34 0.977962 -0.193889 -0.0774403 -0.0811721 -0.0113647 -0.996635 0.192356 0.980958 -0.0268525 18.8611 -1.45189 -1.40377
+							0.999999	-0.000569798	-0.00144441
+							-0.0014444	1.44811e-005	-0.999999
+							0.000569859	1	1.36748e-005
+							19.4483	0.413059	-0.706695
 						}
 						{VolumeView "gun.ply"}
 					}
@@ -170,20 +178,20 @@
 			}
 			{bone "door_driver2"
 				{parameters "ID=body;"}
-				{Matrix34
-					0	0.999365	-0.03562
-					-0.268685	0.0343102	0.962617
-					0.963228	0.00957039	0.268515
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 0 0.999365 -0.03562 -0.268685 0.0343102 0.962617 0.963228 0.00957039 0.268515 30.4184 0 19.3089
+					0	1	0
+					0	0	1
+					1	0	0
 					30.4184	0	19.3089
 				}
 				{VolumeView "door_driver2.ply"}
 			}
 			{bone "door_driver1"
 				{parameters "ID=body;"}
-				{Matrix34
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 0 1 0 0.0961207 0 0.99537 0.99537 0 -0.0961207 39.8092 -1.08778e-005 9.79129
 					0	1	0
-					0.0961207	0	0.99537
-					0.99537	0	-0.0961207
+					0	0	1
+					1	0	0
 					39.8092	-1.08778e-005	9.79129
 				}
 				{VolumeView "door_driver1.ply"}
@@ -238,11 +246,11 @@
 {Volume "gun"
 	{Cylinder 1.48873 25.3937}
 	{Bone "gun"}
-	{Matrix34
-		0.000584677	0	-1
-		0.00144293	0.999999	0
-		0.999999	-0.00144289	0.000584915
-		-3.37545	-0.0174311	0.0185388
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0.000584677 0 -1 0.00144293 0.999999 0 0.999999 -0.00144289 0.000584915 -3.37545 -0.0174311 0.0185388
+		-0.1912636	-0.026544403	-0.98117996
+		-0.07831443	0.996859699	-0.011703516
+		0.97840923	0.07460211	-0.19274222
+		-3.8819912	0.4243958	-1.1943206
 	}
 }
 ; 2026-12-03 wreck job 5 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): original wreck volume "gun_rot" back (the living copy of wreck job 4 differed: .vol gun_rot.vol -> gun_rot_live.vol); figure in the wreck def

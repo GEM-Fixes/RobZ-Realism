@@ -1,0 +1,86 @@
+;Exported by: ubrashaev
+;Date:        Sat Jan 28 15:49:17 2006
+;File:        D:\-Projects1_5-\-work-\3d\-INVENTORY-\mg34_stan_new_xx.max
+; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
+;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
+;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
+; Was: bone frames that no longer match the live model /entity/-vehicle/cannon/mg34_stan/mg34_stan.mdl, so the game drew these
+;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
+; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
+;   other bones and the volumes keep their place. Each changed matrix says what it was.
+;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
+{Skeleton
+	{bone "basis"
+		{Orientation
+			1	0	0
+			0	-1	0
+			0	0	1
+		}
+		{bone "body"
+			{parameters "ID=body;"}
+			{Matrix34	; xrefit 2026-12-10: was Position 0.414487 2.26985 6.65746
+				1	0	0
+				0	1	0
+				0	0	1
+				1.63976	-0.0707399	23.786
+			}
+			{VolumeView "body.ply"}
+			{bone "turret"
+				{Matrix34	; xrefit 2026-12-10: was Position -0.779856 -2.26986 12.2521
+					1	0	0
+					0	1	0
+					0	0	1
+					-2.00513	0.0707262	0.894108
+				}
+			}
+			{bone "part1"
+				{Matrix34	; xrefit 2026-12-10: was Position -5.78707 -5.84997 0.927054
+					1	0	0
+					0	1	0
+					0	0	1
+					-7.012343	-3.50938	-16.201486
+				}
+				{VolumeView "part1.ply"}
+			}
+			{bone "part2"
+				{Matrix34	; xrefit 2026-12-10: was Position -5.10226 2.64289 2.07768
+					1	0	0
+					0	1	0
+					0	0	1
+					-6.327533	4.98348	-15.05086
+				}
+				{VolumeView "part2.ply"}
+			}
+		}
+	}
+}
+{Volume "body"
+	{Box 19.5818 2.7744 2.32565}
+	{Bone "body"}
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0.733382 0 -0.679817 0 1 0 0.679817 0 0.733382 9.05192 -2.02606 4.29401
+		0.733382	0	-0.679817
+		0	1	0
+		0.679817	0	0.733382
+		7.826647	0.3145299	-12.83453
+	}
+}
+{Volume "part1"
+	{Box 3.23309 3.01228 21.3778}
+	{Bone "part1"}
+	{Matrix34
+		0.872199	0.0383335	-0.487647
+		-0.251989	0.889672	-0.380768
+		0.41925	0.454987	0.785631
+		-1.26397	-4.72131	0.267944
+	}
+}
+{Volume "part2"
+	{Box 2.23365 3.09983 18.6194}
+	{Bone "part2"}
+	{Matrix34
+		0.80844	0.551829	-0.204719
+		-0.370963	0.747759	0.550675
+		0.456959	-0.369245	0.809226
+		-2.1284	3.34187	1.31242
+	}
+}

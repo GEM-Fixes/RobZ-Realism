@@ -1,4 +1,4 @@
-Last updated: 2026-12-09
+Last updated: 2026-12-10
 
 This file is a short summary of all work on RobZ Realism 1.31.0 since the import of the original mod; it is kept up to date with every change to the mod.
 
@@ -10,6 +10,31 @@ Every balance and gameplay value is listed in BALANCE.md. Nothing has been teste
 Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothing built since the 2026-11-30 pack
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
+
+## Wreck and damaged-part meshes: fitted to the live models (2026-12-10)
+
+Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the model in ways, without
+updating the x files, to where it breaks the mesh. Only update the x and xx files of these models to fix them";
+"Anything that godny mod touched"; "This also happens when components get damaged"; "This likely applies to all
+the other modes that had issues and possibly more"; 2026-12-10 on the animation files: "Yes, rewrite them".
+- Cause: on a wreck swap and on component damage the engine draws the x mesh of a bone on the live bone of the
+  same name (eBone::CopyPose; eVehiclePart::Update + eBoneView::Attach). Where the live model had its bones
+  moved and the x model had not, the damaged turret, tracks, gun or hull part showed up off its place.
+- Count before, vehicle wreck states more than 4 units (20 cm) off: 415 on godny-touched vehicles, 244 on
+  vehicles changed by later 1.31 work, 39 already in RobZ 1.30.10, 42 already in the base game (740).
+- Fix, x and xx files only (no live model, live mesh or live animation touched): every mesh of a matched wreck
+  bone was moved into the live bone frame, with its volumes; break and death animations of those models were
+  re-keyed to the new frames. A mesh or animation shared with a model that still fits got its own copy
+  (*_fit_*); base-game wreck files that needed the change became overrides in the mod.
+- Size: 6131 files under resource/entity (mdl 365 changed + 131 new, ply 1991 + 3396, anm 60 + 186, def 2);
+  3713 are new to the mod. Old bytes of every file that existed: backups/xrefit-2026-12-09 (beside the mod).
+- Count after: 737 states fixed, 0 newly broken; every mesh within 0.03 units of where the wreck was built.
+  Left: Browning M1919A4 wreck (model comes through a shared include), Opel Blitz Kfz and Pz 38(t)
+  Aufklaerer wrecks (not sure they are faults), Churchill Mk IX gun animation 1.2 units (6 cm) off (the
+  animation format cannot hold the exact key). 73 readings on buildings and landscape objects are not faults
+  (their scripts swap models without copying frames).
+- Merged into the game copy (entity.pak, 6131 entries, 3713 added). Nothing seen in the game yet [T]
+  (N-599 to N-603).
 
 ## Armour sheets: tool checked against the engine, all 682 vehicles redrawn (2026-12-09, reference only)
 

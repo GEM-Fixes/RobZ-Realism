@@ -1,6 +1,14 @@
 ;Exported by: dementor
 ;Date:        Fri Nov 07 10:16:31 2008
 ;File:        D:\ASL7000\-Model-\-Cannon\japmin\exporter_t4_200_1xx.max
+; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
+;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
+;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
+; Was: bone frames that no longer match the live model /entity/-vehicle/cannon/type4_200mm/type4_200mm.mdl, so the game drew these
+;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
+; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
+;   other bones and the volumes keep their place. Each changed matrix says what it was.
+;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
 {Skeleton
 	{bone revolute "basis"
 		{Orientation
@@ -10,7 +18,12 @@
 		}
 		{bone "body"
 			{parameters "ID=body;"}
-			{Position 10.3151	0.0057523	3.2115}
+			{Matrix34	; xrefit 2026-12-10: was Position 10.3151 0.0057523 3.2115
+				-1	0	0
+				0	-1	0
+				0	0	1
+				-16.2464	0.00574829	3.2115
+			}
 			{VolumeView "body.ply"}
 			{bone "gun"
 				{parameters "ID=gun;"}
@@ -71,9 +84,9 @@
 					}
 					{bone "stam"
 						{parameters "ID=body;"}
-						{Matrix34
-							0.997126	0.0757616	0
-							-0.0757616	0.997126	0
+						{Matrix34	; xrefit 2026-12-10: was Matrix34 0.997126 0.0757616 0 -0.0757616 0.997126 0 0 0 1 0 0 0
+							0.746266	-0.665648	0
+							0.665648	0.746266	0
 							0	0	1
 							0	0	0
 						}
@@ -88,32 +101,32 @@
 {Volume "body"
 	{Box 16.0415 4.98311 13.1291}
 	{Bone "body"}
-	{Matrix34
-		-1	0	0
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 -1 0 0 0 0 1 0 1 0 0.0356808 0.0696053 -1.02675
+		1	0	0
 		0	0	1
-		0	1	0
-		0.0356808	0.0696053	-1.02675
+		0	-1	0
+		-26.597181	-0.06960931	-1.02675
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living type4_200mm.mdl volume "gun" replaces the wreck volume of that name
 {Volume "gun"
 	{Cylinder 3.06919 41.4908}
 	{Bone "gun"}
-	{Matrix34
-		0	0	1
-		-0.0186168	0.999827	0
-		-0.999827	-0.0186168	0
-		-14.1876	4.2237	0.019421
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0 0 1 -0.0186168 0.999827 0 -0.999827 -0.0186168 0 -14.1876 4.2237 0.019421
+		0	0	-1
+		-0.88320017	0.46899689	0
+		0.46899689	0.88320017	0
+		-19.980485	0.6670298	-0.01941699
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living type4_200mm.mdl volume "wheell" replaces the wreck volume of that name
 {Volume "wheell"
 	{Cylinder 6.71019 3.22878}
 	{Bone "wheell"}
-	{Matrix34
-		-0.996194	0.0871556	0
-		-0.0871556	-0.996194	0
-		0	0	0.999999
-		-0.0182602	-0.0477466	0.145545
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 -0.996194 0.0871556 0 -0.0871556 -0.996194 0 0 0 0.999999 -0.0182602 -0.0477466 0.145545
+		0.541129202	-0.8409386	0
+		-0.8409386	-0.541129202	0
+		0	0	-0.999999
+		0.1930684	-0.17532742	30.02383
 	}
 }

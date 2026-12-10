@@ -1,6 +1,14 @@
 ;Exported by: dementor
 ;Date:        Mon Apr 21 17:13:55 2008
 ;File:        D:\ASL7000\-Model-\QF6\QF_6_6_xx.max
+; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
+;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
+;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
+; Was: bone frames that no longer match the live model /entity/-vehicle/cannon/qf6/qf6.mdl, so the game drew these
+;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
+; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
+;   other bones and the volumes keep their place. Each changed matrix says what it was.
+;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
 {Skeleton
 	{bone "basis"
 		{Orientation
@@ -20,27 +28,27 @@
 			{bone revolute "turret"
 				{parameters "ID=turret;"}
 				{animation
-					{sequence "break" {file "turret_b.anm"}}
+					{sequence "break" {file "turret_b_fit_m1_57mm_xx.anm"}}	; 2026-12-10 xrefit: own re-keyed copy (keys follow the refitted bone frames); was "turret_b.anm"
 				}
-				{Matrix34
-					0.999885	0.0151344	-0.00131903
-					-0.0151344	0.984808	-0.172987
-					-0.00131907	0.172987	0.984923
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 0.999885 0.0151344 -0.00131903 -0.0151344 0.984808 -0.172987 -0.00131907 0.172987 0.984923 0.0432925 0.182825 -0.217317
+					1	0	0
+					0	1	0
+					0	0	1
 					0.0432925	0.182825	-0.217317
 				}
-				{VolumeView "turret.ply"}
+				{VolumeView "turret_fit_m1_57mm_turret.ply"}
 				{bone revolute "gun_rot"
 					{parameters "ID=gun;"}
 					{animation
-						{sequence "break" {file "gun_b.anm"} {speed 0.8}}
+						{sequence "break" {file "gun_b_fit_m1_57mm_xx.anm"} {speed 0.8}}	; 2026-12-10 xrefit: own re-keyed copy (keys follow the refitted bone frames); was "gun_b.anm"
 					}
-					{Matrix34
-						0.338194	0.00582711	0.941059
-						-0.940035	-0.0449428	0.338104
-						0.0442639	-0.998973	-0.00972164
+					{Matrix34	; xrefit 2026-12-10: was Matrix34 0.338194 0.00582711 0.941059 -0.940035 -0.0449428 0.338104 0.0442639 -0.998973 -0.00972164 0.972896 0.156866 7.93874
+						0.0871564	0	0.996195
+						-0.996195	0	0.0871564
+						0	-1	0
 						0.972896	0.156866	7.93874
 					}
-					{VolumeView "gun_rot.ply"}
+					{VolumeView "gun_rot_fit_m1_57mm_gun_rot.ply"}
 					{bone "gun"
 						{parameters "ID=gun;"}
 						{Matrix34
@@ -106,22 +114,22 @@
 {Volume "gun_rot"
 	{Polyhedron "gun_rot.vol"}
 	{Bone "gun_rot"}
-	{Matrix34
-		0	0	-1
-		0	1	0
-		1	0	0
-		-17.2374	-48.6494	29.6734
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0 0 -1 0 1 0 1 0 0 -17.2374 -48.6494 29.6734
+		-0.16773115	0.044942654	-0.9848084
+		0.25881905	0.96592578	-7.019616e-007
+		0.95125117	-0.25488782	-0.17364792
+		-24.160012	-43.93171	30.8302469
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living qf6.mdl volume "gun" replaces the wreck volume of that name
 {Volume "gun"
 	{Cylinder 1.52956 50.0648}
 	{Bone "gun"}
-	{Matrix34
-		0	0	-1
-		0	-1	0
-		-1	0	0
-		3.11219	-7.93503	-0.0925981
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0 0 -1 0 -1 0 -1 0 0 3.11219 -7.93503 -0.0925981
+		0.044942654	0.16773115	-0.9848084
+		-0.25488782	-0.95125117	-0.17364792
+		-0.96592578	0.25881905	7.019616e-007
+		3.12291657	-5.1240563	-1.7040224
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living qf6.mdl volume "standl" replaces the wreck volume of that name
@@ -140,7 +148,12 @@
 {Volume "turret"
 	{Box 6.0 9.0 8.0}
 	{Bone "turret"}
-	{Position -2.0	0.0	6.0}
+	{Matrix34	; xrefit 2026-12-10: was Position -2.0 0.0 6.0
+		0.999885	0.0151344	-0.00131903
+		-0.0151344	0.984808	-0.172987
+		-0.00131907	0.172987	0.984923
+		-2.0076844	1.0076532	5.912176
+	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living qf6.mdl volume "wheell" replaces the wreck volume of that name
 {Volume "wheell"
@@ -168,11 +181,11 @@
 {Volume "shield1"
 	{Polyhedron "turret_live.vol"}
 	{Bone "turret"}
-	{Matrix34
-		0	1	0
-		-0.996195	0	0.0871557
-		0.0871557	0	0.996195
-		-1.57693	-0.0123613	-9.20087
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0 1 0 -0.996195 0 0.0871557 0.0871557 0 0.996195 -1.57693 -0.0123613 -9.20087
+		-0.0151344	0.984808	-0.172987
+		-0.9961954	-1.05321e-008	0.08715566
+		0.08583163	0.17364783	0.9810604
+		-1.564425	-1.6276703	-9.05793
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living qf6.mdl volume "shield2" added

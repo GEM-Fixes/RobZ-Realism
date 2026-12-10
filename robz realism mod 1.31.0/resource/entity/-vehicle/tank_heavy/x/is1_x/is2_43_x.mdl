@@ -1,6 +1,14 @@
 ;Exported by: visa
 ;Date:        Wed Jun 04 12:50:28 2014
 ;File:        D:\max\is-1\brake\is1_brake1.max
+; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
+;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
+;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
+; Was: bone frames that no longer match the live model /entity/-vehicle/tank_heavy/is1/is122.mdl, so the game drew these
+;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
+; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
+;   other bones and the volumes keep their place. Each changed matrix says what it was.
+;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
 {Skeleton
 	{bone "basis"
 		{Orientation
@@ -23,7 +31,12 @@
 				{Position 12.4016	0.0984252	22.4179}
 				{VolumeView "turret.ply"}
 				{bone  "back_mgun"
-					{Position 0	0	20.2888}
+					{Matrix34	; xrefit 2026-12-10: was Position 0 0 20.2888
+						-1	0	0
+						0	0	1
+						0	1	0
+						-24.9865	10.2783	-2.66198
+					}
 				}
 				{bone revolute "gun_rot"
 					{parameters "ID=gun;"}
@@ -50,33 +63,33 @@
 				}
 				{bone "cover3"
 					{parameters "ID=turret;"}
-					{Matrix34
-						-0.612375	0	-0.790567
+					{Matrix34	; xrefit 2026-12-10: was Matrix34 -0.612375 0 -0.790567 0 1 0 0.790567 0 -0.612375 -0.608217 -7.80146 4.98214
+						1	0	0
 						0	1	0
-						0.790567	0	-0.612375
+						0	0	1
 						-0.608217	-7.80146	4.98214
 					}
-					{VolumeView "cover3.ply"}
+					{VolumeView "cover3_fit_is122_guard_cover3.ply"}
 				}
 				{bone "cover1"
 					{parameters "ID=turret;"}
-					{Matrix34
-						-0.173648	0	-0.984808
+					{Matrix34	; xrefit 2026-12-10: was Matrix34 -0.173648 0 -0.984808 0 1 0 0.984808 0 -0.173648 -6.01646 6.93957 10.1329
+						1	0	0
 						0	1	0
-						0.984808	0	-0.173648
+						0	0	1
 						-6.01646	6.93957	10.1329
 					}
-					{VolumeView "cover1.ply"}
+					{VolumeView "cover1_fit_is122_guard_cover1.ply"}
 				}
 				{bone "cover2"
 					{parameters "ID=turret;"}
-					{Matrix34
-						-0.173648	0	0.984808
+					{Matrix34	; xrefit 2026-12-10: was Matrix34 -0.173648 0 0.984808 0 1 0 -0.984808 0 -0.173648 -14.7649 6.94736 10.1329
+						1	0	0
 						0	1	0
-						-0.984808	0	-0.173648
+						0	0	1
 						-14.7649	6.94736	10.1329
 					}
-					{VolumeView "cover2.ply"}
+					{VolumeView "cover2_fit_is122_guard_cover2.ply"}
 				}
 			}
 			{bone "engine"
@@ -273,13 +286,18 @@
 		{bone "wheelsr"
 			{parameters "ID=trackright;"}
 			{animation
-				{sequence "break" {file "trackr_b.anm"}}
+				{sequence "break" {file "trackr_b_fit_is122_guard_x.anm"}}	; 2026-12-10 xrefit: own re-keyed copy (keys follow the refitted bone frames); was "trackr_b.anm"
 			}
 			{Position 5.89041	-19.1336	7.7587}
 			{bone "trackr"
 				{parameters "CommonMesh;ID=trackright;"}
-				{Position 0.461975	-4.98182	3.34144}
-				{VolumeView "trackr.ply"}
+				{Matrix34	; xrefit 2026-12-10: was Position 0.461975 -4.98182 3.34144
+					1	0	0
+					0	1	0
+					0	0	1
+					-5.70433	-4.98182	3.34144
+				}
+				{VolumeView "trackr_fit_is122_guard_trackr.ply"}
 			}
 			{bone revolute "wheelr3"
 				{parameters "ID=body;"}

@@ -1,6 +1,14 @@
 ;Exported by: Mauzer
 ;Date:        Tue May 11 18:19:11 2010
 ;File:        E:\Autodesk\Low poly\freelance\DMS\105mm M2A1 L22.5\105mm M2A1_xx.max
+; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
+;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
+;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
+; Was: bone frames that no longer match the live model /entity/-vehicle/cannon/m2a1l/105mm_m2a1.mdl, so the game drew these
+;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
+; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
+;   other bones and the volumes keep their place. Each changed matrix says what it was.
+;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
 {Skeleton
 	{bone "basis"
 		{Orientation
@@ -21,22 +29,22 @@
 				{parameters "ID=turret;"}
 				{limits -24 24}
 				{speed 0.005}
-				{Matrix34
-					0.998477	-0.0516755	0.0193137
-					-0.0507758	-0.997719	-0.0444799
-					-0.0215682	-0.0434315	0.998824
-					-0.0820701	0.00579368	2.54207
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 0.998477 -0.0516755 0.0193137 -0.0507758 -0.997719 -0.0444799 -0.0215682 -0.0434315 0.998824 -0.0820701 0.00579368 2.54207
+					1	0	0
+					0	-1	0
+					0	0	1
+					-0.0039928	0.00579367	2.54207
 				}
 				{VolumeView "turret.ply"}
 				{bone revolute "gun_rot"
 					{parameters "ID=gun;"}
 					{limits -3 50}
 					{speed 0.006}
-					{Matrix34
-						0.983598	0.0637153	-0.168746
-						0.159215	0.132969	0.978248
-						0.0847674	-0.98907	0.120643
-						-10.8961	-1.11197	6.28864
+					{Matrix34	; xrefit 2026-12-10: was Matrix34 0.983598 0.0637153 -0.168746 0.159215 0.132969 0.978248 0.0847674 -0.98907 0.120643 -10.8961 -1.11197 6.28864
+						1	0	0
+						0	0	1
+						0	-1	0
+						-7.04833	0.0702669	6.3401
 					}
 					{VolumeView "gun_rot.ply"}
 					{bone "gun"
@@ -54,7 +62,12 @@
 						{animation
 							{sequence "break" {file "gun_b.anm"} {speed 0.6}}
 						}
-						{Position -11.1087	-3.22371	-0.0465508}
+						{Matrix34	; xrefit 2026-12-10: was Position -11.1087 -3.22371 -0.0465508
+							0.9825043	-0.15238469	-0.10706899
+							0.13112186	0.9742582	-0.18338
+							0.13225707	0.16613203	0.97719383
+							-15.3316274	-1.6755027	3.2047089
+						}
 						{VolumeView "part5.ply"}
 					}
 				}
@@ -72,7 +85,12 @@
 					{animation
 						{sequence "break" {file "turret_b.anm"} {speed 0.9}}
 					}
-					{Position 8.46898	7.99624	7.99689}
+					{Matrix34	; xrefit 2026-12-10: was Position 8.46898 7.99624 7.99689
+						0.998477	0.0516755	0.0193137
+						-0.0507758	0.997719	-0.0444799
+						-0.0215682	0.0434315	0.998824
+						7.7995104	8.7629563	7.795381
+					}
 					{VolumeView "part4.ply"}
 				}
 			}
@@ -124,22 +142,22 @@
 {Volume "gun2"
 	{Box 55.9294 6.1441 2.96854}
 	{Bone "gun_rot"}
-	{Matrix34
-		1	0	0
-		0	0	-1
-		0	1	0
-		7.85487	0.0799086	0.0356352
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 1 0 0 0 0 -1 0 1 0 7.85487 0.0799086 0.0356352
+		0.9825043	-0.15238469	-0.10706899
+		-0.13225707	-0.16613203	-0.97719383
+		0.13112186	0.9742582	-0.18338
+		3.7442086	-1.3330293	0.6487927
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living 105mm_m2a1.mdl volume "gun" replaces the wreck volume of that name
 {Volume "gun"
 	{Cylinder 1.90141 53.6337}
 	{Bone "gun_rot"}
-	{Matrix34
-		0	0	-1
-		0	1	0
-		1	0	0
-		22.4368	3.73534	0.0631828
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0 0 -1 0 1 0 1 0 0 22.4368 3.73534 0.0631828
+		-0.13225707	-0.16613203	-0.97719383
+		0.13112186	0.9742582	-0.18338
+		0.9825043	-0.15238469	-0.10706899
+		18.553968	0.01081827	-1.55589348
 	}
 }
 {Volume "part1"
@@ -196,17 +214,22 @@
 {Volume "turret"
 	{Box 10.0 12.0 12.0}
 	{Bone "turret"}
-	{Position -2.0	0.0	5.0}
+	{Matrix34	; xrefit 2026-12-10: was Position -2.0 0.0 5.0
+		0.998477	0.0516755	0.0193137
+		-0.0507758	0.997719	-0.0444799
+		-0.0215682	0.0434315	0.998824
+		-2.1828723	0.11380649	4.9554926
+	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living 105mm_m2a1.mdl volume "shield" added; .vol turret.vol copied as turret_live.vol
 {Volume "shield"
 	{Polyhedron "turret_live.vol"}
 	{Bone "turret"}
-	{Matrix34
-		0	1	0
-		0	0	1
-		1	0	0
-		7.02657	0.0566034	7.17096
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0 1 0 0 0 1 1 0 0 7.02657 0.0566034 7.17096
+		-0.0507758	0.997719	-0.0444799
+		-0.0215682	0.0434315	0.998824
+		0.998477	0.0516755	0.0193137
+		6.7802525	0.73102134	7.295718
 	}
 }
 ; 2026-12-04 owner: "check that all entities have the correct obstacle sizes (the ones used only for pathfinding)" and "Make sure they dont block entities from walking up to them in direct control though"

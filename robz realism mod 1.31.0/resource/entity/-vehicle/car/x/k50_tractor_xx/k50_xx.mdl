@@ -1,6 +1,14 @@
 ;Exported by: Normand
 ;Date:        Wed Jan 27 15:35:33 2021
 ;File:        C:\Users\Normand\hanomag_k50.max
+; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
+;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
+;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
+; Was: bone frames that no longer match the live model /entity/-vehicle/car/k50_tractor/k50.mdl, so the game drew these
+;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
+; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
+;   other bones and the volumes keep their place. Each changed matrix says what it was.
+;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
 {Skeleton
 	{bone "basis"
 		{parameters "WheelRadius=0.5;"}
@@ -11,21 +19,21 @@
 		}
 		{bone "body"
 			{parameters "ID=body;"}
-			{Matrix34
-				0.999259	0	-0.0384893
+			{Matrix34	; xrefit 2026-12-10: was Matrix34 0.999259 0 -0.0384893 0 1 0 0.0384893 0 0.999259 6.3335 0.0695893 23.7513
+				1	0	0
 				0	1	0
-				0.0384893	0	0.999259
-				6.3335	0.0695893	23.7513
+				0	0	1
+				6.3335	0.0695891	27.5432
 			}
 			{VolumeView "body.ply"}
 			{bone "engine"
 				{Position 15.9833	-0.06959	-7.0922}
 				{bone "engine_cover"
 					{parameters "ID=body;"}
-					{Matrix34
-						0.999286	0.0377785	0
-						-0.0377658	0.99895	0.0259377
-						0.000979889	-0.0259192	0.999664
+					{Matrix34	; xrefit 2026-12-10: was Matrix34 0.999286 0.0377785 0 -0.0377658 0.99895 0.0259377 0.000979889 -0.0259192 0.999664 17.5867 0.0564961 3.71325
+						1	0	0
+						0	1	0
+						0	0	1
 						17.5867	0.0564961	3.71325
 					}
 					{VolumeView "engine_cover.ply"}
@@ -96,13 +104,23 @@
 {Volume "body"
 	{Box 61.5467 22.7755 10}
 	{Bone "body"}
-	{Position -5.0464	-0.370485	-10.9531}
+	{Matrix34	; xrefit 2026-12-10: was Position -5.0464 -0.370485 -10.9531
+		0.999259	0	-0.0384893
+		0	1	0
+		0.0384893	0	0.999259
+		-5.4642378	-0.3704848	-14.542651
+	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living k50.mdl volume "engine" replaces the wreck volume of that name
 {Volume "engine"
 	{Box 43.1706 22.2092 22.4587}
 	{Bone "engine"}
-	{Position -3.23136	-0.0677425	4.49057}
+	{Matrix34	; xrefit 2026-12-10: was Position -3.23136 -0.0677425 4.49057
+		0.999259	0	-0.0384893
+		0	1	0
+		0.0384893	0	0.999259
+		-3.340944	-0.0677423	0.20978456
+	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living k50.mdl volume "trackleft" replaces the wreck volume of that name
 {Volume "trackleft"

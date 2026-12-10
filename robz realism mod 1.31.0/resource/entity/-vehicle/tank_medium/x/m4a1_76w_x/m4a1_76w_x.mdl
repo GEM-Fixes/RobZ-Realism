@@ -1,6 +1,14 @@
 ;Exported by: Normand
 ;Date:        Sat Dec 27 19:33:05 2014
 ;File:        C:\Users\Normand\m4a1_76_x.max
+; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
+;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
+;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
+; Was: bone frames that no longer match the live model /entity/-vehicle/tank_medium/m4a1_76w/m4a1_76w.mdl, so the game drew these
+;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
+; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
+;   other bones and the volumes keep their place. Each changed matrix says what it was.
+;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
 {Skeleton
 	{bone "basis"
 		{Orientation
@@ -288,19 +296,19 @@
 				{bone revolute "mgun2"
 					{parameters "ID=body;"}
 					{limits -15 15}
-					{Matrix34
+					{Matrix34	; xrefit 2026-12-10: was Matrix34 1 0 0 0 0 1 0 -1 0 0.000137329 0.00929546 0.0127392
 						1	0	0
-						0	0	1
-						0	-1	0
-						0.000137329	0.00929546	0.0127392
+						0	0.99999979	0.00068173368
+						0	-0.0006814547	0.99999978
+						-18.56538	17.192257	17.11505
 					}
 					{VolumeView "mgun2.ply"}
 					{bone "foresight5"
-						{Matrix34
+						{Matrix34	; xrefit 2026-12-10: was Matrix34 1 0 0 0 0 -1 0 1 0 15.7483 -0.0116997 0.0183773
 							1	0	0
-							0	0	-1
 							0	1	0
-							15.7483	-0.0116997	0.0183773
+							0	0	1
+							13.1114	0.00200081	-0.00494385
 						}
 					}
 				}
@@ -400,14 +408,19 @@
 					}
 					{bone revolute "mgun1"
 						{limits -15 15}
-						{Matrix34
+						{Matrix34	; xrefit 2026-12-10: was Matrix34 1 0 0 0 0.0050458 -0.999987 0 0.999987 0.00504465 2.15508 0.675228 -7.38313
 							1	0	0
-							0	0.0050458	-0.999987
-							0	0.999987	0.00504465
-							2.15508	0.675228	-7.38313
+							0	0.9999902	0.004363203
+							0	-0.0043640739	0.99999019
+							20.7205973	-16.501902	9.725042
 						}
 						{bone "foresight4"
-							{Position 13.1114	0.00200081	-0.00494385}
+							{Matrix34	; xrefit 2026-12-10: was Position 13.1114 0.00200081 -0.00494385
+								1	0	0
+								0	0	-1
+								0	1	0
+								15.7483	-0.0116997	0.0183773
+							}
 						}
 					}
 				}

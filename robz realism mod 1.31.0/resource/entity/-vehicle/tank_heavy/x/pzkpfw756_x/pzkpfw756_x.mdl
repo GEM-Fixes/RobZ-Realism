@@ -1,6 +1,14 @@
 ;Exported by: IROKEZ
 ;Date:        Sun Apr 06 15:41:02 2014
 ;File:        F:\My Job\DMS\Models\kv1\KV-1_1942_x.max
+; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
+;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
+;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
+; Was: bone frames that no longer match the live model /entity/-vehicle/tank_heavy/pzkpfw756/pzkpfw756.mdl, so the game drew these
+;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
+; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
+;   other bones and the volumes keep their place. Each changed matrix says what it was.
+;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
 {Skeleton
 	{bone "basis"
 		{Orientation
@@ -86,7 +94,12 @@
 				}
 				{bone "cupol"
 					{parameters "ID=turret;"}
-					{Position 3.94451	-8.20388	18.3291}
+					{Matrix34	; xrefit 2026-12-10: was Position 3.94451 -8.20388 18.3291
+						1	0	0
+						0	1	0
+						0	0	1
+						3.94451	-8.20388	18.0291
+					}
 					{VolumeView "cupol.ply"}
 					{bone "cover2_pz"
 						{parameters "ID=turret;"}
@@ -343,11 +356,11 @@
 			}
 			{bone "trackl"
 				{parameters "CommonMesh;ID=trackleft;"}
-				{Matrix34
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 -1 0 0 0 -1 0 0 0 1 -4.03305 -1.34165 26.195
 					-1	0	0
 					0	-1	0
 					0	0	1
-					-4.03305	-1.34165	26.195
+					-3.73537	-0.654363	26.2008
 				}
 				{VolumeView "trackl.ply"}
 			}
@@ -426,11 +439,11 @@
 			}
 			{bone "trackr"
 				{parameters "CommonMesh;ID=trackright;"}
-				{Matrix34
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 -1 0 0 0 -1 0 0 0 1 -4.03514 -1.34206 26.2685
 					-1	0	0
 					0	-1	0
-					0	0	1
-					-4.03514	-1.34206	26.2685
+					0	0	-1
+					-3.68099	-0.643738	26.2008
 				}
 				{VolumeView "trackr.ply"}
 			}

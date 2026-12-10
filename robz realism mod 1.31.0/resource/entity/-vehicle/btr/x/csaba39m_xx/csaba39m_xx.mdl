@@ -1,6 +1,14 @@
 ;Exported by: trax
 ;Date:        Fri Feb 08 17:05:51 2013
 ;File:        C:\Users\trax\Documents\3dsmax\scenes\Hungarian Tanks\Csaba_39M\csaba39m_xx.max
+; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
+;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
+;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
+; Was: bone frames that no longer match the live model /entity/-vehicle/btr/csaba39m/csaba39m.mdl, so the game drew these
+;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
+; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
+;   other bones and the volumes keep their place. Each changed matrix says what it was.
+;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
 {Skeleton
 	{bone "basis"
 		{Orientation
@@ -11,31 +19,61 @@
 
 		{bone "body"
 			{parameters "ID=Body;"}
-			{Position -0.268581	3.51276	14.3959}
+			{Matrix34	; xrefit 2026-12-10: was Position -0.268581 3.51276 14.3959
+				1	0	0
+				0	1	0
+				0	0	1
+				-0.151065	-0.000421524	21.9019
+			}
 			{VolumeView "body.ply"}
 			{bone revolute "turret"
 				{parameters "ID=turret;"}
-				{Position 6.82711	0.622845	17.4389}
+				{Matrix34	; xrefit 2026-12-10: was Position 6.82711 0.622845 17.4389
+					1	0	0
+					0	1	0
+					0	0	1
+					3.98153	0.0268473	18.7051
+				}
 				{VolumeView "turret.ply"}
 				{bone "part4"
 					{parameters "ID=part4;"}
-					{Position -19.8623	-11.2149	4.47434}
+					{Matrix34	; xrefit 2026-12-10: was Position -19.8623 -11.2149 4.47434
+						1	0	0
+						0	1	0
+						0	0	1
+						-17.134236	-7.105721	-4.29786
+					}
 					{VolumeView "part4.ply"}
 				}
 			}
 			{bone "part2"
 				{parameters "ID=part2;"}
-				{Position -18.2595	2.10254	14.6798}
+				{Matrix34	; xrefit 2026-12-10: was Position -18.2595 2.10254 14.6798
+					1	0	0
+					0	1	0
+					0	0	1
+					-18.377016	5.6157215	7.1738
+				}
 				{VolumeView "part2.ply"}
 			}
 			{bone "part3"
 				{parameters "ID=part3;"}
-				{Position 25.04	-2.09463	11.0495}
+				{Matrix34	; xrefit 2026-12-10: was Position 25.04 -2.09463 11.0495
+					1	0	0
+					0	1	0
+					0	0	1
+					24.922484	1.41855152	3.5435
+				}
 				{VolumeView "part3.ply"}
 			}
 			{bone "part1"
 				{parameters "ID=part1;"}
-				{Position -27.6644	12.1884	-10.0086}
+				{Matrix34	; xrefit 2026-12-10: was Position -27.6644 12.1884 -10.0086
+					1	0	0
+					0	1	0
+					0	0	1
+					-27.781916	15.701582	-17.5146
+				}
 				{VolumeView "part1.ply"}
 			}
 		}
@@ -44,7 +82,12 @@
 {Volume "body"
 	{Polyhedron "body.vol"}
 	{Bone "body"}
-	{Position 0.221781	-3.51756	0.381525}
+	{Matrix34	; xrefit 2026-12-10: was Position 0.221781 -3.51756 0.381525
+		1	0	0
+		0	1	0
+		0	0	1
+		0.104265	-0.004378476	-7.124475
+	}
 }
 {Volume "part1"
 	{Cylinder 5.03003 3.23666}
@@ -89,5 +132,10 @@
 {Volume "turret"
 	{Polyhedron "turret.vol"}
 	{Bone "turret"}
-	{Position -9.01018	-2.50208	2.84466}
+	{Matrix34	; xrefit 2026-12-10: was Position -9.01018 -2.50208 2.84466
+		1	0	0
+		0	1	0
+		0	0	1
+		-6.282116	1.6070992	-5.92754
+	}
 }

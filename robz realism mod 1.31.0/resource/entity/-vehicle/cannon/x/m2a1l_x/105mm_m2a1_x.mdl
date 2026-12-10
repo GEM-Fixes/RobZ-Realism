@@ -1,6 +1,14 @@
 ;Exported by: Mauzer
 ;Date:        Tue May 11 18:17:39 2010
 ;File:        E:\Autodesk\Low poly\freelance\DMS\105mm M2A1 L22.5\105mm M2A1_x.max
+; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
+;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
+;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
+; Was: bone frames that no longer match the live model /entity/-vehicle/cannon/m2a1l/105mm_m2a1.mdl, so the game drew these
+;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
+; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
+;   other bones and the volumes keep their place. Each changed matrix says what it was.
+;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
 {Skeleton
 	{bone "basis"
 		{Orientation
@@ -92,9 +100,9 @@
 				{VolumeView "pivot_front.ply"}
 				{bone revolute "wheelr"
 					{parameters "ID=wheelright;Support=1;Radius=0.48;"}
-					{Matrix34
-						0.731354	0	0.681998
-						0.681998	0	-0.731354
+					{Matrix34	; xrefit 2026-12-10: was Matrix34 0.731354 0 0.681998 0.681998 0 -0.731354 0 -1 0 1.68794 19.1455 0.0526323
+						1	0	0
+						0	0	-1
 						0	-1	0
 						1.68794	19.1455	0.0526323
 					}

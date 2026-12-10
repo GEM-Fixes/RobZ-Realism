@@ -9992,6 +9992,27 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   shoulders), pierce or no pierce against the sheet; whether shells meet the interior boxes;
                   the single-player difficulty factors.
 
+            N-599 T    2026-12-10 wreck and damaged-part meshes re-based (CHANGES 2026-12-10; 6131 x/xx files). Check in
+                  game, each on component damage (track, turret, gun, engine, body) and on death: IS-1, Pz I B,
+                  Jagdtiger, Jagdpanther, Nashorn, Pak 40, one Sherman, one halftrack, one base-game tank of plan B
+                  (Black Prince or Centurion). Parts stay in place; break and death animations look as before.
+                  Scratch: E:/arsenal-tmp/wave24/xfix (xrefit.records.md, xrefit2.records.md, xfind.report.md).
+
+            N-600 T    2026-12-10 wreck fit: 7 volumes got a mirrored matrix in the re-base (list:
+                  xfix/refit/volmir.txt). Check that shots and blast still hit those wreck volumes; else
+                  rebuild them without the mirror.
+
+            N-601 T    2026-12-10 wreck fit: x models with a bone name used twice (m4a1_x, m4a1_eng_x, m4a2_x, m4_x
+                  visor1; m4a2_76_x mgun2). Bones were paired by first name as the engine does. Check the M4A2 76
+                  bow machine gun on component damage: its mesh sits on the second bone named mgun2.
+
+            N-602 OPEN 2026-12-10 wrecks not fitted: 30_browning_m1919a4_xx (15 units off; the def gets its model
+                  through a shared include), kblitz_xx (84 units) and pzkpfw38t_aufk_xx (21 units), both unsure:
+                  may be a different pose on purpose. Look at each in game before changing.
+
+            N-603 NOTE 2026-12-10 Churchill Mk IX wreck gun (churchill_mk_vii_x gun_b.anm): 1.2 units (6 cm) off after
+                  the fit, was 9.9 on the wreck swap. The animation format cannot hold the exact key. Left.
+
 2026-11-30  OPEN. 76 mm lane on the blast test range, in the game since 14:50. Owner 14:47: "test test has
             no 76mm weapons was it deployed correctly?" Answer: the gun and shell files were in; the lane
             (the unit) was still being built. Built by build/lane76.js (job, checked by Claude: braces,

@@ -1,6 +1,14 @@
 ;Exported by: garry
 ;Date:        Thu Mar 16 18:20:56 2006
 ;File:        D:\-Projects-\-3DWork-\Model\Авто-мото\Opel\Blitz3_6\Blitz3_6_xx.max
+; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
+;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
+;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
+; Was: bone frames that no longer match the live model /entity/-vehicle/car/blitz3_6/blitz3_6.mdl, so the game drew these
+;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
+; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
+;   other bones and the volumes keep their place. Each changed matrix says what it was.
+;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
 {Skeleton
 	{bone "basis"
 		{Orientation
@@ -33,10 +41,10 @@
 				{VolumeView "cabin.ply"}
 				{bone "doorl"
 					{parameters "ID=cabine;"}
-					{Matrix34
-						0.89397	-0.444955	0.0532156
-						0.444168	0.895553	0.0264477
-						-0.0594254	0	0.998233
+					{Matrix34	; xrefit 2026-12-10: was Matrix34 0.89397 -0.444955 0.0532156 0.444168 0.895553 0.0264477 -0.0594254 0 0.998233 13.0936 15.8228 12.317
+						0.999805	-0.00253248	-0.0195929
+						0.00253202	0.999997	-4.71979e-005
+						0.0195929	0	0.999808
 						13.0936	15.8228	12.317
 					}
 					{VolumeView "doorl.ply"}
@@ -95,10 +103,10 @@
 				}
 				{bone revolute "wheelr1"
 					{parameters "ID=wheelright1;"}
-					{Matrix34
-						-0.992665	-0.120896	0
-						0.0134307	-0.110278	0.99381
-						-0.120148	0.986521	0.111093
+					{Matrix34	; xrefit 2026-12-10: was Matrix34 -0.992665 -0.120896 0 0.0134307 -0.110278 0.99381 -0.120148 0.986521 0.111093 -0.0924292 -1.54732 -1.47392
+						-1	0	0
+						0	0	1
+						0	1	0
 						-0.0924292	-1.54732	-1.47392
 					}
 					{VolumeView "wheelr1.ply"}
@@ -253,11 +261,11 @@
 {Volume "wheelright1"
 	{Cylinder 10.485 4.32863}
 	{Bone "wheelr1"}
-	{Matrix34
-		-0.694612	-0.719385	0
-		0.719383	-0.694613	0
-		0	0	1
-		0	0	-2.44877
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 -0.694612 -0.719385 0 0.719383 -0.694613 0 0 0 1 0 0 -2.44877
+		-0.67985518	-0.714932	0.163308151
+		0.72343546	-0.69031335	-0.010369995
+		0.120148	0.111093	0.986521
+		-0.29421482	-0.2720412	-2.41576303
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living blitz3_6.mdl volume "wheelright2" replaces the wreck volume of that name

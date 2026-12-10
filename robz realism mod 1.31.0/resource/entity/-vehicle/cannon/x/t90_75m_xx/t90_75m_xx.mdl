@@ -1,6 +1,14 @@
 ;Exported by: ubrashaev
 ;Date:        Fri Oct 10 18:04:42 2008
 ;File:        D:\-Projects1_5-\-work-\3d\-Model-\japan\exporter_Type 90_75m_xx.max
+; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
+;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
+;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
+; Was: bone frames that no longer match the live model /entity/-vehicle/cannon/t90_75m/t90_75m.mdl, so the game drew these
+;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
+; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
+;   other bones and the volumes keep their place. Each changed matrix says what it was.
+;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
 {Skeleton
 	{bone revolute "basis"
 		{Orientation
@@ -36,20 +44,20 @@
 				{VolumeView "turret.ply"}
 				{bone revolute "gun_rot"
 					{parameters "ID=gun;"}
-					{Matrix34
+					{Matrix34	; xrefit 2026-12-10: was Matrix34 1 0 0 0 1 0 0 0 1 0.45155 0.0784806 -2.47884
 						1	0	0
-						0	1	0
 						0	0	1
+						0	-1	0
 						0.45155	0.0784806	-2.47884
 					}
 					{VolumeView "gun_rot.ply"}
 					{bone "gun"
 						{parameters "ID=gun;"}
-						{Matrix34
+						{Matrix34	; xrefit 2026-12-10: was Matrix34 1 0 0 0 1 0 0 0 1 20.4663 0.193932 0.781137
 							1	0	0
+							0	0	-1
 							0	1	0
-							0	0	1
-							20.4663	0.193932	0.781137
+							20.4663	0.781142	-0.193896
 						}
 						{VolumeView "gun.ply"}
 					}
@@ -78,11 +86,11 @@
 {Volume "gun_rot"
 	{Box 13.9501 8.13191 9.07073}
 	{Bone "gun_rot"}
-	{Matrix34
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0.999999 0 0 0 0 1 0 -1 0 -4.20706 -0.0749888 0.931537
 		0.999999	0	0
+		0	1	0
 		0	0	1
-		0	-1	0
-		-4.20706	-0.0749888	0.931537
+		-4.20706	0.931537	0.0749888
 	}
 }
 ; 2026-12-03 wreck job 5 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): original wreck volume "gun" back (the living copy of wreck job 4 differed: matrix); figure in the wreck def

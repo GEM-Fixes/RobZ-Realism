@@ -1,0 +1,138 @@
+;Exported by: dementor
+;Date:        Fri Nov 07 10:14:24 2008
+;File:        D:\ASL7000\-Model-\-Cannon\japmin\exporter_t4_200_1x.max
+; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
+;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
+;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
+; Was: bone frames that no longer match the live model /entity/-vehicle/cannon/type4_200mm/type4_200mm.mdl, so the game drew these
+;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
+; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
+;   other bones and the volumes keep their place. Each changed matrix says what it was.
+;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
+{Skeleton
+	{bone revolute "basis"
+		{Orientation
+			1	0	0
+			0	-1	0
+			0	0	1
+		}
+		{bone "body"
+			{parameters "ID=body;"}
+			{Matrix34	; xrefit 2026-12-10: was Position 10.3151 0.0057523 3.2115
+				-1	0	0
+				0	-1	0
+				0	0	1
+				-16.2464	0.00574829	3.2115
+			}
+			{VolumeView "body.ply"}
+			{bone "gun"
+				{parameters "ID=gun;"}
+				{animation
+					{sequence "repair" {file "gun_r.anm"}}
+				}
+				{Matrix34
+					0.852195	0	-0.523224
+					0.523224	0	0.852195
+					0	-1	0
+					-0.00128841	0	1.58331
+				}
+				{VolumeView "gun.ply"}
+				{bone "mount"
+					{Matrix34
+						0.850613	0.525792	0
+						-0.525792	0.850613	0
+						0	0	1
+						-21.9149	0.871983	-0.934641
+					}
+					{VolumeView "mount.ply"}
+					{bone "stand"
+						{Matrix34
+							1	0	0
+							0	0	-1
+							0	1	0
+							0.0659356	-4.15366	0.952624
+						}
+						{VolumeView "stand.ply"}
+						{bone revolute "standr"
+							{Matrix34
+								0	0	-1
+								0	-1	0
+								-1	0	0
+								0.0247788	2.00124	0.0284891
+							}
+							{VolumeView "standr.ply"}
+						}
+						{bone revolute "standl"
+							{Matrix34
+								0	-2.73743e-005	-1
+								-0.00588071	-0.999983	2.73743e-005
+								-0.999983	0.00588071	0
+								0.0247784	-1.98054	-0.00064373
+							}
+							{VolumeView "standl.ply"}
+						}
+					}
+				}
+				{bone "gun_rot"
+					{Matrix34
+						-0.999972	-0.00748831	0
+						-0.00748831	0.999972	0
+						0	0	-1
+						-12.8564	-4.73213	13.3485
+					}
+					{VolumeView "gun_rot.ply"}
+					{bone revolute "wheell"
+						{parameters "ID=wheelleft;Radius=0.4;"}
+						{Matrix34
+							-1	0	0
+							0	-1	0
+							0	0	1
+							-0.0224285	0.00191593	-1.73619
+						}
+						{VolumeView "wheell.ply"}
+					}
+					{bone revolute "wheelr"
+						{parameters "ID=wheelright;Radius=0.4;"}
+						{Matrix34	; xrefit 2026-12-10: was Matrix34 0.984808 0.173647 0 -0.173647 0.984808 0 0 0 1 -0.0224352 0.00191975 28.2797
+							0.939692	-0.342021	0
+							0.342021	0.939692	0
+							0	0	1
+							-0.0224345	0.00191975	28.2797
+						}
+						{VolumeView "wheelr.ply"}
+					}
+					{bone "stam"
+						{parameters "ID=body;"}
+						{Matrix34
+							0.746266	-0.665648	0
+							0.665648	0.746266	0
+							0	0	1
+							0	0	0
+						}
+						{VolumeView "stam.ply"}
+					}
+				}
+			}
+		}
+	}
+}
+{Volume "wheell"
+	{Cylinder 6.71019 3.22878}
+	{Bone "wheell"}
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 -0.996194 0.0871556 0 -0.0871556 -0.996194 0 0 0 0.999999 -0.01826 -0.0477466 0.145545
+		0.541129202	-0.8409386	0
+		-0.8409386	-0.541129202	0
+		0	0	-0.999999
+		0.19306831	-0.17532724	30.02383
+	}
+}
+{Volume "wheelr"
+	{Cylinder 6.71019 3.22878}
+	{Bone "wheelr"}
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0.965927 -0.258816 0 0.258816 0.965927 0 0 0 1 0.0262906 0.0438381 -0.0394042
+		-0.7961136	0.6051483	0
+		0.6051483	0.7961136	0
+		0	0	-1
+		-0.24139533	0.09872267	-29.823
+	}
+}

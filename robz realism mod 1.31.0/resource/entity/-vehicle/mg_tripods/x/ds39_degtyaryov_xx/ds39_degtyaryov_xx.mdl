@@ -1,6 +1,14 @@
 ;Exported by: skr
 ;Date:        Mon Feb 11 02:43:27 2013
 ;File:        E:\Documents\3dsmax\scenes\DS-39 Degtyaryov\DS-39 Degtyaryov_xx.max
+; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
+;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
+;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
+; Was: bone frames that no longer match the live model /entity/-vehicle/mg_tripods/ds39_degtyaryov/ds39_degtyaryov.mdl, so the game drew these
+;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
+; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
+;   other bones and the volumes keep their place. Each changed matrix says what it was.
+;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
 {Skeleton
 	{bone "basis"
 		{Orientation
@@ -10,11 +18,11 @@
 		}
 		{bone "body"
 			{parameters "ID=body;"}
-			{Matrix34
-				0.991456	0	0.130443
+			{Matrix34	; xrefit 2026-12-10: was Matrix34 0.991456 0 0.130443 0 1 0 -0.130443 0 0.991456 0.177095 -0.0246211 1.20162
+				1	0	0
 				0	1	0
-				-0.130443	0	0.991456
-				0.177095	-0.0246211	1.20162
+				0	0	1
+				0.000805356	-0.0246211	9.90407
 			}
 			{VolumeView "body.ply"}
 		}
@@ -67,33 +75,33 @@
 	{able {obstacle 0}}	; 2026-12-04 owner: "check that all entities have the correct obstacle sizes (the ones used only for pathfinding)" and "Make sure they dont block entities from walking up to them in direct control though" - flat wreck, men step over it: obstacle off (before: on, wreck obstacle box 1.25 x 1.73 at 0.29,0.31 axis 70)
 	{Cylinder 0.619433 12.0551}
 	{Bone "body"}
-	{Matrix34
-		-0.372924	0	-0.927861
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 -0.372924 0 -0.927861 0 1 0 0.927861 0 -0.372924 -6.28513 -0.142087 1.80755
+		-0.24870476	0	-0.9685787
 		0	1	0
-		0.927861	0	-0.372924
-		-6.28513	-0.142087	1.80755
+		0.9685787	0	-0.24870476
+		-6.29092245	-0.142087	-7.730195
 	}
 }
 {Volume "body2"
 	{able {obstacle 0}}	; 2026-12-04 owner: "check that all entities have the correct obstacle sizes (the ones used only for pathfinding)" and "Make sure they dont block entities from walking up to them in direct control though" - flat wreck, men step over it: obstacle off (before: on, wreck obstacle box 1.25 x 1.73 at 0.29,0.31 axis 70)
 	{Cylinder 0.619433 12.0551}
 	{Bone "body"}
-	{Matrix34
-		0.290295	0.135444	0.947303
-		0.415017	0.87417	-0.252166
-		-0.862258	0.466349	0.197556
-		5.66504	-3.24866	-1.37126
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0.290295 0.135444 0.947303 0.415017 0.87417 -0.252166 -0.862258 0.466349 0.197556 5.66504 -3.24866 -1.37126
+		0.164245674	0.135444	0.9770762
+		0.4443644	0.87417	-0.19587543
+		-0.88066066	0.466349	0.08339256
+		5.971799	-3.24866	-9.3230291
 	}
 }
 {Volume "body3"
 	{able {obstacle 0}}	; 2026-12-04 owner: "check that all entities have the correct obstacle sizes (the ones used only for pathfinding)" and "Make sure they dont block entities from walking up to them in direct control though" - flat wreck, men step over it: obstacle off (before: on, wreck obstacle box 1.25 x 1.73 at 0.29,0.31 axis 70)
 	{Cylinder 0.619433 12.0551}
 	{Bone "body"}
-	{Matrix34
-		0.414647	-0.456041	0.78746
-		-0.339526	0.725333	0.598844
-		-0.844268	-0.515673	0.14592
-		5.97236	3.42247	-1.61405
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0.414647 -0.456041 0.78746 -0.339526 0.725333 0.598844 -0.844268 -0.515673 0.14592 5.97236 3.42247 -1.61405
+		0.3083856	-0.456041	0.83481974
+		-0.4147401	0.725333	0.5494387
+		-0.8560888	-0.515673	0.03454441
+		6.308163	3.42247	-9.523657
 	}
 }
 {Volume "body"

@@ -1,0 +1,105 @@
+;Exported by: ubrashaev
+;Date:        Fri Dec 09 15:49:24 2005
+;File:        D:\-Projects1_5-\-work-\3d\-Model-\-Пушки\155-GPF\155mmGPF_x.max
+; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
+;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
+;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
+; Was: bone frames that no longer match the live model /entity/-vehicle/cannon/155gpf/155gpf.mdl, so the game drew these
+;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
+; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
+;   other bones and the volumes keep their place. Each changed matrix says what it was.
+;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
+{Skeleton
+	{bone "basis"
+		{Orientation
+			1	0	0
+			0	-1	0
+			0	0	1
+		}
+		{bone "body"
+			{parameters "ID=body;"}
+			{animation
+				{sequence "break" {file "body_b.anm"} {speed 0.5}}
+			}
+			{Position -16.9232	-0.173028	16.9441}
+			{VolumeView "body.ply"}
+			{bone "wheell"
+				{parameters "ID=wheelleft;Support=1;Radius=0.6;"}
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 1 0 0 0 0.193887 -0.981024 0 0.981024 0.193887 16.5023 26.6574 -4.79996
+					1	0	0
+					0	0	-1
+					0	1	0
+					16.5023	26.6574	-4.79996
+				}
+				{VolumeView "wheell.ply"}
+			}
+			{bone "wheelr"
+				{parameters "ID=wheelright;Support=1;Radius=0.6;"}
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 1 0 0 0 -0.160565 -0.987025 0 0.987025 -0.160565 16.5023 -26.6574 -4.79997
+					1	0	0
+					0	0	-1
+					0	1	0
+					16.5023	-26.6574	-4.79997
+				}
+				{VolumeView "wheelr.ply"}
+			}
+			{bone "standl"
+				{Matrix34
+					-0.939693	0.34202	0
+					0	0	1
+					0.34202	0.939693	0
+					13.6477	15.5144	-8.43854
+				}
+				{VolumeView "standl.ply"}
+			}
+			{bone "standr"
+				{Matrix34
+					-0.939693	-0.34202	0
+					0	0	1
+					-0.34202	0.939693	0
+					13.6477	-14.5427	-8.43855
+				}
+				{VolumeView "standr.ply"}
+			}
+			{bone "turret"
+				{parameters "ID=turret;"}
+				{animation
+					{sequence "break" {file "turret_b.anm"} {speed 0.5}}
+				}
+				{Position 10.6472	0	0}
+				{bone "gun_rot"
+					{parameters "ID=gun;"}
+					{Matrix34	; xrefit 2026-12-10: was Matrix34 0.946049 0 0.324024 0.324024 0 -0.946049 0 1 0 -0.337703 0.0656967 4.56958
+						1	0	0
+						0	0	1
+						0	-1	0
+						-0.337703	0.0656967	4.56958
+					}
+					{VolumeView "gun_rot.ply"}
+					{bone "gun"
+						{parameters "ID=gun;"}
+						{Matrix34	; xrefit 2026-12-10: was Matrix34 1 0 0 0 -1 0 0 0 -1 11.2694 -8.70442 -0.993939
+							1	0	0
+							0	1	0
+							0	0	1
+							11.2694	8.70442	0.993937
+						}
+						{VolumeView "gun.ply"}
+					}
+				}
+			}
+		}
+		{bone "pivot_back"
+			{Position -80.1905	-0.176489	3.86713}
+		}
+		{bone "pivot_front"
+			{Position 0.436929	-0.176489	3.86713}
+		}
+		{bone "support1"
+			{Position -112.489	54.6726	0.0994248}
+		}
+		{bone "support2"
+			{Position -111.547	-53.7332	0.0994248}
+		}
+	}
+}

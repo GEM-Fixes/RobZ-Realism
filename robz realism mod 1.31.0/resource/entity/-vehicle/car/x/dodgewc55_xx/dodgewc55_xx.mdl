@@ -1,6 +1,14 @@
 ;Exported by: garry
 ;Date:        Fri Mar 14 15:47:07 2008
 ;File:        D:\-Projects-\-3DWork-\Model\Авто-мото\Dodge WC51\WC 55\DodgeWC55_xx.max
+; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
+;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
+;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
+; Was: bone frames that no longer match the live model /entity/-vehicle/car/dodgewc55/dodgewc55.mdl, so the game drew these
+;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
+; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
+;   other bones and the volumes keep their place. Each changed matrix says what it was.
+;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
 {Skeleton
 	{bone "basis"
 		{Orientation
@@ -14,10 +22,10 @@
 			{VolumeView "body.ply"}
 			{bone revolute "steerrudder"
 				{parameters "WheelRadius=0.2;"}
-				{Matrix34
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 0.642788 0 0.766044 0 1 0 -0.766044 0 0.642788 9.89842 6.75918 0.435654
 					0.642788	0	0.766044
-					0	1	0
-					-0.766044	0	0.642788
+					0	-1	0
+					0.766044	0	-0.642788
 					9.89842	6.75918	0.435654
 				}
 				{VolumeView "steerrudder.ply"}
@@ -42,10 +50,10 @@
 					{VolumeView "turret.ply"}
 					{bone revolute "gun_rot"
 						{parameters "ID=gun;"}
-						{Matrix34
-							0.984808	-0.0449436	-0.167731
-							0.173648	0.254887	0.951251
-							0	-0.965926	0.258819
+						{Matrix34	; xrefit 2026-12-10: was Matrix34 0.984808 -0.0449436 -0.167731 0.173648 0.254887 0.951251 0 -0.965926 0.258819 1.79712 0 -0.186399
+							1	0	0
+							0	0	1
+							0	-1	0
 							1.79712	0	-0.186399
 						}
 						{VolumeView "gun_rot.ply"}
@@ -243,11 +251,11 @@
 {Volume "gun"
 	{Cylinder 0.996956 33.8888}
 	{Bone "gun"}
-	{Matrix34
-		0	-1	0
-		0	0	-1
-		1	0	0
-		-16.2918	0.0041251	0.00123397
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0 -1 0 0 0 -1 1 0 0 -16.2918 0.0041251 0.00123397
+		0	-0.965926	-0.258819
+		0.173648	0.254887	-0.951251
+		0.984808	-0.0449436	0.167731
+		-16.684412	-0.4353721	-1.14801389
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living dodgewc55.mdl volume "turret" added

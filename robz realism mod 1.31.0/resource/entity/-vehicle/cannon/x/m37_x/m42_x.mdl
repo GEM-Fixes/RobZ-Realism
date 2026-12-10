@@ -1,6 +1,14 @@
 ;Exported by: garry
 ;Date:        Sun Aug 06 19:10:51 2006
 ;File:        D:\-Projects-\-3DWork-\Model\Пушки\M-42\M-42_x.max
+; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
+;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
+;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
+; Was: bone frames that no longer match the live model /entity/-vehicle/cannon/m37/m42.mdl, so the game drew these
+;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
+; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
+;   other bones and the volumes keep their place. Each changed matrix says what it was.
+;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
 {Skeleton
 	{bone revolute "basis"
 		{Orientation
@@ -10,13 +18,13 @@
 		}
 		{bone "body"
 			{parameters "ID=body;"}
-			{Matrix34
-				0.997637	0	-0.068699
+			{Matrix34	; xrefit 2026-12-10: was Matrix34 0.997637 0 -0.068699 0 1 0 0.068699 0 0.997637 2.42418 0 3.78468
+				1	0	0
 				0	1	0
-				0.068699	0	0.997637
-				2.42418	0	3.78468
+				0	0	1
+				2.42418	0	5.65979
 			}
-			{VolumeView "body.ply"}
+			{VolumeView "body_fit_m42_guard_body.ply"}
 			{bone revolute "wheell"
 				{parameters "ID=wheelleft;Radius=0.4;"}
 				{Matrix34
@@ -25,7 +33,7 @@
 					0	1	0
 					0.135333	13.6599	2.31603
 				}
-				{VolumeView "wheell.ply"}
+				{VolumeView "wheell_fit_m42_guard_wheell.ply"}
 			}
 			{bone revolute "wheelr"
 				{parameters "ID=wheelright;Radius=0.4;"}
@@ -35,28 +43,28 @@
 					0	1	0
 					0.135333	-13.617	2.31603
 				}
-				{VolumeView "wheelr.ply"}
+				{VolumeView "wheelr_fit_m42_guard_wheelr.ply"}
 			}
 			{bone "standl"
 				{parameters "ID=standL;"}
 				{Position -0.691089	7.47167	2.34392}
-				{VolumeView "standl.ply"}
+				{VolumeView "standl_fit_m42_guard_standl.ply"}
 			}
 			{bone "standr"
 				{parameters "ID=standR;"}
 				{Position -0.653931	-7.47371	2.34392}
-				{VolumeView "standr.ply"}
+				{VolumeView "standr_fit_m42_guard_standr.ply"}
 			}
 			{bone "turret"
 				{parameters "CommonMesh;ID=turret;"}
 				{animation
-					{sequence "break" {file "turret_b.anm"} {speed 0.8}}
+					{sequence "break" {file "turret_b_fit_m42_guard_x.anm"} {speed 0.8}}	; 2026-12-10 xrefit: own re-keyed copy (keys follow the refitted bone frames); was "turret_b.anm"
 				}
-				{VolumeView "turret.ply"}
+				{VolumeView "turret_fit_m42_guard_turret.ply"}
 				{bone revolute "gun_rot"
 					{parameters "ID=gun;"}
 					{animation
-						{sequence "break" {file "gun_b.anm"}}
+						{sequence "break" {file "gun_b_fit_m42_guard_x.anm"}}	; 2026-12-10 xrefit: own re-keyed copy (keys follow the refitted bone frames); was "gun_b.anm"
 					}
 					{Matrix34
 						1	0	0
@@ -64,7 +72,7 @@
 						0	1	0
 						-1.09469	-3.39344	5.73922
 					}
-					{VolumeView "gun_rot.ply"}
+					{VolumeView "gun_rot_fit_m42_guard_gun_rot.ply"}
 					{bone "gun"
 						{parameters "ID=gun;"}
 						{Matrix34
@@ -79,7 +87,7 @@
 			}
 			{bone "pivot_front"
 				{Position 2.29978	-0.0755701	0.422795}
-				{VolumeView "pivot_front.ply"}
+				{VolumeView "pivot_front_fit_m42_guard_pivot_front.ply"}
 			}
 		}
 	}
@@ -87,20 +95,20 @@
 {Volume "wheelleft"
 	{Cylinder 6.12528 3.22803}
 	{Bone "wheell"}
-	{Matrix34
-		-1	0	0
-		0	-1	0
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 -1 0 0 0 -1 0 0 0 1 0.152063 -0.0482455 0.314913
+		-0.997637	-0.068699	0
+		0.068699	-0.997637	0
 		0	0	1
-		0.152063	-0.0482455	0.314913
+		0.31380725	1.8521951	0.314913
 	}
 }
 {Volume "wheelright"
 	{Cylinder 6.20919 3.22803}
 	{Bone "wheelr"}
-	{Matrix34
-		-1	0	0
-		0	-1	0
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 -1 0 0 0 -1 0 0 0 1 0.152064 -0.0482445 -0.0368972
+		-0.997637	-0.068699	0
+		0.068699	-0.997637	0
 		0	0	1
-		0.152064	-0.0482445	-0.0368972
+		0.31380817	1.8521962	-0.0368972
 	}
 }

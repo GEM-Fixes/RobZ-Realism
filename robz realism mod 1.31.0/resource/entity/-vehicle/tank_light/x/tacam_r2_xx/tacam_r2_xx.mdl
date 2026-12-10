@@ -1,6 +1,14 @@
 ;Exported by: Normand
 ;Date:        Tue Jul 21 21:47:41 2020
 ;File:        C:\Users\Normand\tacam_r2_xx.max
+; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
+;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
+;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
+; Was: bone frames that no longer match the live model /entity/-vehicle/tank_light/tacam_r2/tacam_r2.mdl, so the game drew these
+;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
+; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
+;   other bones and the volumes keep their place. Each changed matrix says what it was.
+;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
 {Skeleton
 	{bone revolute "basis"
 		{parameters "WheelRadius=0.4;"}
@@ -13,11 +21,11 @@
 	
 		{bone "body"
 			{parameters "ID=body;"}
-			{Matrix34
-				0.998974	0	-0.045286
+			{Matrix34	; xrefit 2026-12-10: was Matrix34 0.998974 0 -0.045286 0 1 0 0.045286 0 0.998974 0.0634327 -0.0459724 14.2435
+				1	0	0
 				0	1	0
-				0.045286	0	0.998974
-				0.0634327	-0.0459724	14.2435
+				0	0	1
+				0.0634327	-0.0459724	16.8253
 			}
 			{VolumeView "body.ply"}
 			{bone revolute "mgun1_turret"
@@ -483,48 +491,78 @@
 {Volume "body1"
 	{Polyhedron "body1.vol"}
 	{Bone "body"}
-	{Position -0.765701	0.0669117	-10.21}
+	{Matrix34	; xrefit 2026-12-10: was Position -0.765701 0.0669117 -10.21
+		0.998974	0	-0.045286
+		0	1	0
+		0.045286	0	0.998974
+		-1.2272855	0.0669117	-12.746649
+	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living tacam_r2.mdl volume "body2" replaces the wreck volume of that name
 {Volume "body2"
 	{Polyhedron "body2.vol"}
 	{Bone "body"}
-	{Position -0.765701	0.0669117	-10.21}
+	{Matrix34	; xrefit 2026-12-10: was Position -0.765701 0.0669117 -10.21
+		0.998974	0	-0.045286
+		0	1	0
+		0.045286	0	0.998974
+		-1.2272855	0.0669117	-12.746649
+	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living tacam_r2.mdl volume "body3" replaces the wreck volume of that name
 {Volume "body3"
 	{Polyhedron "body3.vol"}
 	{Bone "body"}
-	{Position -0.765701	0.0669117	-10.21}
+	{Matrix34	; xrefit 2026-12-10: was Position -0.765701 0.0669117 -10.21
+		0.998974	0	-0.045286
+		0	1	0
+		0.045286	0	0.998974
+		-1.2272855	0.0669117	-12.746649
+	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living tacam_r2.mdl volume "body" replaces the wreck volume of that name
 {Volume "body"
 	{Polyhedron "body.vol"}
 	{Bone "body"}
-	{Position 10.1263	0.0880585	3.82758}
+	{Matrix34	; xrefit 2026-12-10: was Position 10.1263 0.0880585 3.82758
+		0.998974	0	-0.045286
+		0	1	0
+		0.045286	0	0.998974
+		10.2892462	0.0880585	0.7832733
+	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living tacam_r2.mdl volume "engine" replaces the wreck volume of that name
 {Volume "engine"
 	{Polyhedron "engine.vol"}
 	{Bone "engine"}
-	{Position -5.26878	-0.174749	-0.203634}
+	{Matrix34	; xrefit 2026-12-10: was Position -5.26878 -0.174749 -0.203634
+		0.998974	0	-0.045286
+		0	1	0
+		0.045286	0	0.998974
+		-5.070672	-0.174749	-1.67751331
+	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living tacam_r2.mdl volume "gun" replaces the wreck volume of that name
 {Volume "gun"
 	{Cylinder 2.06347 50}
 	{Bone "gun"}
-	{Matrix34
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0 1 0 0 0 1 1 0 0 40.8281 -0.067833 0.112502
 		0	1	0
-		0	0	1
-		1	0	0
-		40.8281	-0.067833	0.112502
+		0.045286	0	0.998974
+		0.998974	0	-0.045286
+		41.70553	-0.067833	-4.796238
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living tacam_r2.mdl volume "hull" replaces the wreck volume of that name
 {Volume "hull"
 	{Polyhedron "hull.vol"}
 	{Bone "body"}
-	{Position 9.17049	0.201559	10.7892}
+	{Matrix34	; xrefit 2026-12-10: was Position 9.17049 0.201559 10.7892
+		0.998974	0	-0.045286
+		0	1	0
+		0.045286	0	0.998974
+		9.649681	0.201559	7.7810355
+	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living tacam_r2.mdl volume "trackleft" replaces the wreck volume of that name
 {Volume "trackleft"

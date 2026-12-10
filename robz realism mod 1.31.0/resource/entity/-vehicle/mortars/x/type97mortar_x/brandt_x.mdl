@@ -1,6 +1,14 @@
 ;Exported by: Sergey
 ;Date:        Sun Jan 05 01:28:41 2014
 ;File:        D:\Documents\3dsmax\scenes\81mm Brandt mle 27-31\81mm Brandt_x.max
+; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
+;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
+;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
+; Was: bone frames that no longer match the live model /entity/-vehicle/mortars/type97mortar/brandt.mdl, so the game drew these
+;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
+; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
+;   other bones and the volumes keep their place. Each changed matrix says what it was.
+;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
 {Skeleton
 	{bone "basis"
 		{Orientation
@@ -10,22 +18,22 @@
 		}
 		{bone "body"
 			{parameters "ID=body;"}
-			{Matrix34
-				0.999971	0	0.00763001
+			{Matrix34	; xrefit 2026-12-10: was Matrix34 0.999971 0 0.00763001 0 1 0 -0.00763001 0 0.999971 0.243349 0 -0.0855873
+				0.988085	0	-0.153911
 				0	1	0
-				-0.00763001	0	0.999971
-				0.243349	0	-0.0855873
+				0.153911	0	0.988085
+				0.238139	0	0.597169
 			}
 			{VolumeView "body.ply"}
 			{bone revolute "turret"
 				{parameters "ID=body;"}
 				{limits -20 20}
 				{speed 0.01}
-				{Matrix34
-					0.971625	0	-0.236525
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 0.971625 0 -0.236525 0 1 0 0.236525 0 0.971625 -0.339604 0.00114248 0.634812
+					0.988085	0	0.153911
 					0	1	0
-					0.236525	0	0.971625
-					-0.339604	0.00114248	0.634812
+					-0.153911	0	0.988085
+					-0.339603	0.00114248	0.634812
 				}
 				{VolumeView "turret.ply"}
 				{bone "gun"
@@ -39,13 +47,18 @@
 					{VolumeView "gun.ply"}
 					{bone "homut"
 						{parameters "ID=gun;"}
-						{Position 0	0	9.98836}
+						{Matrix34	; xrefit 2026-12-10: was Position 0 0 9.98836
+							1	0	-5.551115e-017
+							0	1	0
+							5.551115e-017	0	1
+							6.661338e-016	0	13.7197
+						}
 						{VolumeView "homut.ply"}
 						{bone revolute "povorot"
 							{parameters "ID=body;"}
-							{Matrix34
-								0.998054	0	0.0623604
-								-0.0623604	0	0.998054
+							{Matrix34	; xrefit 2026-12-10: was Matrix34 0.998054 0 0.0623604 -0.0623604 0 0.998054 0 -1 0 1.73634 0.604348 2.9271
+								0.643152	0	-0.765738
+								0.765738	0	0.643152
 								0	-1	0
 								1.73634	0.604348	2.9271
 							}
@@ -61,21 +74,21 @@
 								{VolumeView "stan.ply"}
 								{bone revolute "noga_l"
 									{parameters "ID=body;"}
-									{Matrix34
-										0.58887	0.808228	0
-										-0.808228	0.58887	0
-										0	0	1
-										0.145477	0.00358635	0.381427
+									{Matrix34	; xrefit 2026-12-10: was Matrix34 0.58887 0.808228 0 -0.808228 0.58887 0 0 0 1 0.145477 0.00358635 0.381427
+										0.4490881	0.808228	0.38090373
+										-0.6163764	0.58887	-0.52279291
+										-0.6468384	0	0.7626269
+										4.751168	0.00358635	4.372311
 									}
 									{VolumeView "noga_l.ply"}
 								}
 								{bone revolute "noga_r"
 									{parameters "ID=body;"}
-									{Matrix34
-										0.57747	-0.816412	0
-										0.816412	0.57747	0
-										0	0	1
-										0.155422	0	0
+									{Matrix34	; xrefit 2026-12-10: was Matrix34 0.57747 -0.816412 0 0.816412 0.57747 0 0 0 1 0.155422 0 0
+										0.44039416	-0.816412	0.37352977
+										0.6226178	0.57747	0.52808664
+										-0.6468384	0	0.7626269
+										5.005474	0	4.0878576
 									}
 									{VolumeView "noga_r.ply"}
 								}

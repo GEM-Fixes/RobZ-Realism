@@ -1,0 +1,44 @@
+;Exported by: ubrashaev
+;Date:        Mon Jan 30 10:04:26 2006
+;File:        D:\-Projects1_5-\-work-\3d\-INVENTORY-\mg_tower\mg34_tower_new_x.max
+; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
+;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
+;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
+; Was: bone frames that no longer match the live model /entity/-vehicle/cannon/mg34_tower/mg34_tower.mdl, so the game drew these
+;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
+; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
+;   other bones and the volumes keep their place. Each changed matrix says what it was.
+;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
+{Skeleton
+	{bone "basis"
+		{Orientation
+			1	0	0
+			0	-1	0
+			0	0	1
+		}
+		{bone "stan"
+			{Matrix34	; xrefit 2026-12-10: was Matrix34 0.996195 0 0.0871557 0.0298088 0.939693 -0.340719 -0.0818997 0.34202 0.936117 -0.11234 2.82319 7.05846
+				1	0	0
+				0	1	0
+				0	0	1
+				-0.11234	1.7784	9.83065
+			}
+			{VolumeView "stan.ply"}
+			{bone "turret"
+				{Position -0.253028	-1.77841	12.4667}
+				{bone "gun_rot"
+					{Matrix34
+						1	0	0
+						0	0	1
+						0	-1	0
+						-0.0188922	-0.00703054	-0.105975
+					}
+					{VolumeView "gun_rot.ply"}
+					{bone "mgun"
+						{Position -1.94091	2.36691	-0.0192645}
+					}
+				}
+			}
+		}
+	}
+}

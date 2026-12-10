@@ -1,6 +1,14 @@
 ;Exported by: ubrashaev
 ;Date:        Mon Jan 30 10:32:09 2006
 ;File:        D:\-Projects1_5-\-work-\3d\-INVENTORY-\mg_tower\mg34_tower_new_xx.max
+; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
+;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
+;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
+; Was: bone frames that no longer match the live model /entity/-vehicle/cannon/mg34_tower/mg34_tower.mdl, so the game drew these
+;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
+; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
+;   other bones and the volumes keep their place. Each changed matrix says what it was.
+;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
 {Skeleton
 	{bone "basis"
 		{Orientation
@@ -9,19 +17,29 @@
 			0	0	1
 		}
 		{bone "stan"
-			{Matrix34
-				0.996195	0	0.0871557
-				0.0298088	0.939693	-0.340719
-				-0.0818997	0.34202	0.936117
-				-0.11234	2.82319	7.05846
+			{Matrix34	; xrefit 2026-12-10: was Matrix34 0.996195 0 0.0871557 0.0298088 0.939693 -0.340719 -0.0818997 0.34202 0.936117 -0.11234 2.82319 7.05846
+				1	0	0
+				0	1	0
+				0	0	1
+				-0.11234	1.7784	9.83065
 			}
 			{VolumeView "stan.ply"}
 			{bone "part1"
-				{Position -3.31184	6.71104	4.554}
+				{Matrix34	; xrefit 2026-12-10: was Position -3.31184 6.71104 4.554
+					0.996195	0	0.0871557
+					0.0298088	0.939693	-0.340719
+					-0.0818997	0.34202	0.936117
+					-3.4721616	8.9086664	-1.08433775
+				}
 				{VolumeView "part1.ply"}
 			}
 			{bone "part2"
-				{Position -3.34446	-7.3057	2.30664}
+				{Matrix34	; xrefit 2026-12-10: was Position -3.34446 -7.3057 2.30664
+					0.996195	0	0.0871557
+					0.0298088	0.939693	-0.340719
+					-0.0818997	0.34202	0.936117
+					-3.7384216	-5.0314081	1.58479696
+				}
 				{VolumeView "part2.ply"}
 			}
 		}
@@ -50,49 +68,54 @@
 {Volume "stan"
 	{Box 2.15878 1.15289 23.6685}
 	{Bone "stan"}
-	{Matrix34
-		0.939693	-0.116978	0.321394
-		0.116978	0.992945	0.0193824
-		-0.321394	0.0193825	0.946747
-		7.07446	-1.82937	1.14194
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0.939693 -0.116978 0.321394 0.116978 0.992945 0.0193824 -0.321394 0.0193825 0.946747 7.07446 -1.82937 1.14194
+		0.9063084	-2.31874e-007	0.42261862
+		0.144543985	0.9396926	-0.30997573
+		-0.39713162	0.34202	0.85165066
+		6.8994858	-0.28368986	-0.46331992
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living mg34_tower.mdl volume "body1" added
 {Volume "body1"
 	{Box 2.41519 1.89297 26.0}
 	{Bone "stan"}
-	{Matrix34
-		0.939693	0	0.34202
-		0	1	0
-		-0.34202	0	0.939693
-		8.0	-1.8	0.4715
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0.939693 0 0.34202 0 1 0 -0.34202 0 0.939693 8.0 -1.8 0.4715
+		0.90810613	0.11697768	0.40207034
+		0.0298088	0.939693	-0.340719
+		-0.4176792	0.3213938	0.8498536
+		7.8772885	-0.48539497	-1.02027103
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living mg34_tower.mdl volume "body2" added
 {Volume "body2"
 	{Box 1.78724 1.89297 24.0}
 	{Bone "stan"}
-	{Matrix34
-		0.996195	-0.0151344	-0.0858317
-		0	0.984808	-0.173648
-		0.0871557	0.172987	0.98106
-		-4.4	-8.0	0.0
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0.996195 -0.0151344 -0.0858317 0 0.984808 -0.173648 0.0871557 0.172987 0.98106 -4.4 -8.0 0.0
+		0.9989829	-0.043577848	0.011632137
+		0.043577664	0.8660261	-0.49809764
+		0.011632088	0.49809681	0.8670431
+		-4.6217284	-6.472754	-0.4299231
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living mg34_tower.mdl volume "body3" added
 {Volume "body3"
 	{Box 1.73416 1.89297 24.0}
 	{Bone "stan"}
-	{Matrix34
-		0.996195	0.0151344	-0.0858317
-		0	0.984808	0.173648
-		0.0871558	-0.172987	0.98106
-		-4.4	4.6	0.0
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0.996195 0.0151344 -0.0858317 0 0.984808 0.173648 0.0871558 -0.172987 0.98106 -4.4 4.6 0.0
+		0.9998852	-0.0151344683	0.0013189814
+		0.015134226	0.98480827	-0.17298795
+		0.0013191176	0.172987468	0.984923
+		-4.2461375	5.3673778	-4.7229825
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living mg34_tower.mdl volume "body" added
 {Volume "body"
 	{Box 16.0 3.0 2.0}
 	{Bone "stan"}
-	{Position -0.430804	-1.8	13.53254}
+	{Matrix34	; xrefit 2026-12-10: was Position -0.430804 -1.8 13.53254
+		0.996195	0	0.0871557
+		0.0298088	0.939693	-0.340719
+		-0.0818997	0.34202	0.936117
+		-1.5911316	3.981742	10.471598
+	}
 }

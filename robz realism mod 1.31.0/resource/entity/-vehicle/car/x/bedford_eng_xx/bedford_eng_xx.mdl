@@ -1,6 +1,14 @@
 ;Exported by: sasha
 ;Date:        Fri Jul 25 16:54:39 2008
 ;File:        D:\-Projects-\-3DWork-\-Vehicles-\engineers\Bredford_tech_xx.max
+; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
+;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
+;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
+; Was: bone frames that no longer match the live model /entity/-vehicle/car/bedford_eng/bedford_eng.mdl, so the game drew these
+;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
+; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
+;   other bones and the volumes keep their place. Each changed matrix says what it was.
+;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
 {Skeleton
 	{bone "basis"
 		{Orientation
@@ -10,11 +18,11 @@
 		}
 		{bone "body"
 			{parameters "ID=Body;"}
-			{Matrix34
+			{Matrix34	; xrefit 2026-12-10: was Matrix34 -1 0 0 0 0 1 0 1 0 -1.93907 0 25.7126
 				-1	0	0
 				0	0	1
 				0	1	0
-				-1.93907	0	25.7126
+				-1.97471	0	25.7126
 			}
 			{VolumeView "body.ply"}
 			{bone "cabine"
@@ -30,10 +38,10 @@
 					{VolumeView "engine.ply"}
 				}
 				{bone "doorr"
-					{Matrix34
-						0.422618	0	-0.906308
+					{Matrix34	; xrefit 2026-12-10: was Matrix34 0.422618 0 -0.906308 0 1 0 0.906308 0 0.422618 2.16687 -5.07898 -14.4924
+						1	0	0
 						0	1	0
-						0.906308	0	0.422618
+						0	0	1
 						2.16687	-5.07898	-14.4924
 					}
 					{VolumeView "doorr.ply"}
@@ -48,19 +56,39 @@
 				}
 				{VolumeView "bodyback.ply"}
 				{bone "part1"
-					{Position -58.2127	0.00152547	3.31805}
+					{Matrix34	; xrefit 2026-12-10: was Position -58.2127 0.00152547 3.31805
+						1	0	0
+						0	1	0
+						0	0	1
+						-58.17706	0.00152547	3.31805
+					}
 					{VolumeView "part1.ply"}
 				}
 				{bone "part3"
-					{Position -22.6001	20.1347	3.91582}
+					{Matrix34	; xrefit 2026-12-10: was Position -22.6001 20.1347 3.91582
+						1	0	0
+						0	1	0
+						0	0	1
+						-22.56446	20.1347	3.91582
+					}
 					{VolumeView "part3.ply"}
 				}
 				{bone "part6"
-					{Position -2.22165	0.184106	4.44358}
+					{Matrix34	; xrefit 2026-12-10: was Position -2.22165 0.184106 4.44358
+						1	0	0
+						0	1	0
+						0	0	1
+						-2.18601	0.184106	4.44358
+					}
 					{VolumeView "part6.ply"}
 				}
 				{bone "part2"
-					{Position -36.1767	-13.2496	-2.52289}
+					{Matrix34	; xrefit 2026-12-10: was Position -36.1767 -13.2496 -2.52289
+						1	0	0
+						0	1	0
+						0	0	1
+						-36.14106	-13.2496	-2.52289
+					}
 					{VolumeView "part2.ply"}
 				}
 			}
@@ -139,34 +167,44 @@
 {Volume "body"
 	{Box 114.958 18.5536 8.18599}
 	{Bone "body"}
-	{Matrix34
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 -1 0 0 0 0 1 0 1 0 -0.262815 -10.7982 0
 		-1	0	0
 		0	0	1
 		0	1	0
-		-0.262815	-10.7982	0
+		-0.298455	-10.7982	0
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living bedford_eng.mdl volume "bodyback" replaces the wreck volume of that name
 {Volume "bodyback"
 	{Box 71.2353 41.4142 14.9544}
 	{Bone "bodyback"}
-	{Position -22.8371	0	3.89057}
+	{Matrix34	; xrefit 2026-12-10: was Position -22.8371 0 3.89057
+		1	0	0
+		0	1	0
+		0	0	1
+		-22.80146	0	3.89057
+	}
 }
 {Volume "cabine"
 	{Box 17.6949 28.99 29.3745}
 	{Bone "cabine"}
-	{Matrix34
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 -1 0 0 0 0 1 0 1 0 11.3028 0.337654 0
 		-1	0	0
 		0	0	1
 		0	1	0
-		11.3028	0.337654	0
+		11.26716	0.337654	0
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living bedford_eng.mdl volume "engine" replaces the wreck volume of that name
 {Volume "engine"
 	{Box 12.0 12.0 18.0}
 	{Bone "engine"}
-	{Position 0.0	-7.0	0.0}
+	{Matrix34	; xrefit 2026-12-10: was Position 0.0 -7.0 0.0
+		1	0	0
+		0	1	0
+		0	0	1
+		-0.03564	-7	0
+	}
 }
 {Volume "part1"
 	{Box 41.8697 0.62985 14.0991}
@@ -234,38 +272,43 @@
 {Volume "body1"
 	{Cylinder 9.35594 4.83242}
 	{Bone "body"}
-	{Matrix34
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0 0 1 0 -1 0 1 0 0 -17.5002 0.469764 -5.44992
 		0	0	1
 		0	-1	0
 		1	0	0
-		-17.5002	0.469764	-5.44992
+		-17.53584	0.469764	-5.44992
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living bedford_eng.mdl volume "bodyback1" added
 {Volume "bodyback1"
 	{Box 37.2547 41.4142 23.3289}
 	{Bone "bodyback"}
-	{Position -5.35707	0	22.6468}
+	{Matrix34	; xrefit 2026-12-10: was Position -5.35707 0 22.6468
+		1	0	0
+		0	1	0
+		0	0	1
+		-5.32143	0	22.6468
+	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living bedford_eng.mdl volume "cabin" added
 {Volume "cabin"
 	{Box 17.6949 28.99 29.3745}
 	{Bone "cabine"}
-	{Matrix34
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 -1 0 0 0 0 1 0 1 0 11.3028 0.337654 0
 		-1	0	0
 		0	0	1
 		0	1	0
-		11.3028	0.337654	0
+		11.26716	0.337654	0
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living bedford_eng.mdl volume "cabin1" added
 {Volume "cabin1"
 	{Box 19.6609 27.5405 15.1368}
 	{Bone "engine"}
-	{Matrix34
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 -0.984808 -0.173648 0 0 0 1 -0.173648 0.984808 0 2.67542 -6.72368 0
 		-0.984808	-0.173648	0
 		0	0	1
 		-0.173648	0.984808	0
-		2.67542	-6.72368	0
+		2.63978	-6.72368	0
 	}
 }

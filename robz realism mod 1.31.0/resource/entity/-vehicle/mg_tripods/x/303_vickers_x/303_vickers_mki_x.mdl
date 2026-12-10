@@ -1,6 +1,14 @@
 ;Exported by: skr
 ;Date:        Sat Apr 06 23:17:48 2013
 ;File:        E:\Documents\3dsmax\scenes\MK1 VICKERS\Станок Vickers Mk IV_x.max
+; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
+;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
+;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
+; Was: bone frames that no longer match the live model /entity/-vehicle/mg_tripods/303_vickers/303_vickers_mki.mdl, so the game drew these
+;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
+; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
+;   other bones and the volumes keep their place. Each changed matrix says what it was.
+;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
 {Skeleton
 	{bone "basis"
 		{Orientation
@@ -10,11 +18,11 @@
 		}
 		{bone "body"
 			{parameters "CommonMesh;ID=body;"}
-			{Matrix34
+			{Matrix34	; xrefit 2026-12-10: was Matrix34 1 0 0 0 0.992013 -0.126137 0 0.126137 0.992013 -0.0632399 -0.182947 5.99454
 				1	0	0
-				0	0.992013	-0.126137
-				0	0.126137	0.992013
-				-0.0632399	-0.182947	5.99454
+				0	1	0
+				0	0	1
+				-0.0632399	-0.182947	8.70533
 			}
 			{VolumeView "body.ply"}
 			{bone revolute "turret"
@@ -26,9 +34,9 @@
 					{parameters "ID=mgun;"}
 					{limits -5 10}
 					{speed 0.05}
-					{Matrix34
-						-0.978991	0	-0.203906
-						-0.203906	0	0.978991
+					{Matrix34	; xrefit 2026-12-10: was Matrix34 -0.978991 0 -0.203906 -0.203906 0 0.978991 0 1 0 0.108939 -0.0286793 3.00056
+						-1	0	0
+						0	0	1
 						0	1	0
 						0.108939	-0.0286793	3.00056
 					}
@@ -77,11 +85,11 @@
 							{VolumeView "ammo_belt.ply"}
 						}
 						{bone revolute "pricel"
-							{Matrix34
-								-0.0146964	-0.999892	0
-								-0.999892	0.0146965	0
+							{Matrix34	; xrefit 2026-12-10: was Matrix34 -0.0146964 -0.999892 0 -0.999892 0.0146965 0 0 0 -1 0.677664 2.23201 0.00108439
+								0	-1	0
+								-1	0	0
 								0	0	-1
-								0.677664	2.23201	0.00108439
+								0.677664	2.23201	0.00108433
 							}
 							{VolumeView "pricel.ply"}
 						}
@@ -128,19 +136,19 @@
 			}
 			{bone revolute "stan2"
 				{parameters "ID=body;"}
-				{Matrix34
-					-0.726417	0.566601	-0.388949
-					-0.319321	0.222882	0.921063
-					-0.608565	-0.793276	-0.0190224
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 -0.726417 0.566601 -0.388949 -0.319321 0.222882 0.921063 -0.608565 -0.793276 -0.0190224 1.22284 -1.13942 -1.04002
+					-0.782395	0.610031	-0.125382
+					-0.102579	0.0723464	0.99209
+					-0.614277	-0.789068	-0.00597284
 					1.22284	-1.13942	-1.04002
 				}
 				{VolumeView "stan2.ply"}
 			}
 			{bone revolute "stan1"
 				{parameters "ID=body;"}
-				{Matrix34
-					0.958236	0	0.285978
-					-0.285978	0	0.958236
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 0.958236 0 0.285978 -0.285978 0 0.958236 0 -1 0 -1.30653 -0.0596664 -1.10674
+					0.869882	0	0.49326
+					-0.49326	0	0.869882
 					0	-1	0
 					-1.30653	-0.0596664	-1.10674
 				}
@@ -148,10 +156,10 @@
 			}
 			{bone revolute "stan3"
 				{parameters "ID=body;"}
-				{Matrix34
-					-0.626039	-0.500914	-0.597628
-					-0.489698	-0.343884	0.801211
-					-0.606853	0.794247	-0.0300115
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 -0.626039 -0.500914 -0.597628 -0.489698 -0.343884 0.801211 -0.606853 0.794247 -0.0300115 1.21503 1.57236 -1.14484
+					-0.779869	-0.607605	-0.150401
+					-0.123145	-0.0866513	0.988598
+					-0.61371	0.789498	-0.0072469
 					1.21503	1.57236	-1.14484
 				}
 				{VolumeView "stan3.ply"}

@@ -1,0 +1,196 @@
+;Exported by: ubrashaev
+;Date:        Wed Sep 21 15:30:42 2005
+;File:        D:\-Projects1_5-\-work-\3d\-Model-\-Пушки\nebelwerfer42\nebel42_x.max
+; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
+;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
+;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
+; Was: bone frames that no longer match the live model /entity/-vehicle/cannon/nebelwerfer42/nebelwerfer42.mdl, so the game drew these
+;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
+; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
+;   other bones and the volumes keep their place. Each changed matrix says what it was.
+;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
+{Skeleton
+	{bone "basis"
+		{Orientation
+			1	0	0
+			0	-1	0
+			0	0	1
+		}
+		{bone "body"
+			{Matrix34	; xrefit 2026-12-10: was Position 1.28542 0.201504 8.90051
+				1	0	0
+				0	1	0
+				0	0	1
+				1.55063	0.201504	8.90051
+			}
+			{LODView
+				{VolumeView "body.ply"}
+				{VolumeView "body_lod1.ply"}
+			}
+			{bone "turret"
+				{Matrix34
+					0.984808	0	0.173649
+					-0.173649	0	0.984808
+					0	-1	0
+					-6.97864	0.22771	2.7142
+				}
+				{LODView
+					{VolumeView "turret.ply"}
+					{VolumeView "turret_lod1.ply"}
+				}
+				{bone "gun"
+					{LODView
+						{VolumeView "gun.ply"}
+						{VolumeView "gun_lod1.ply"}
+					}
+					{bone "shooter05"
+						{Matrix34
+							-1	0	0
+							0	-1	0
+							0	0	1
+							11.1509	13.5377	7.85472
+						}
+						{bone "rocket05"
+							{Matrix34
+								0	1	0
+								-1	0	0
+								0	0	1
+								0	0	0
+							}
+							{VolumeView "rocket05.ply"}
+						}
+					}
+					{bone "shooter00"
+						{Matrix34
+							-1	0	0
+							0	-1	0
+							0	0	1
+							11.1509	13.5377	0.31251
+						}
+						{bone "rocket00"
+							{Orientation
+								0	1	0
+								-1	0	0
+								0	0	1
+							}
+							{VolumeView "rocket00.ply"}
+						}
+					}
+					{bone "shooter01"
+						{Matrix34
+							-1	0	0
+							0	-1	0
+							0	0	1
+							11.1509	13.5377	-7.60863
+						}
+						{bone "rocket01"
+							{Orientation
+								0	1	0
+								-1	0	0
+								0	0	1
+							}
+							{VolumeView "rocket01.ply"}
+						}
+					}
+					{bone "shooter02"
+						{Matrix34
+							-1	0	0
+							0	-1	0
+							0	0	1
+							11.0304	3.98432	-7.62567
+						}
+						{bone "rocket02"
+							{Matrix34
+								0	1	0
+								-1	0	0
+								0	0	1
+								0	0	0
+							}
+							{VolumeView "rocket02.ply"}
+						}
+					}
+					{bone "shooter03"
+						{Matrix34
+							-1	0	0
+							0	-1	0
+							0	0	1
+							11.0304	3.98432	0.25178
+						}
+						{bone "rocket03"
+							{Matrix34
+								0	1	0
+								-1	0	0
+								0	0	1
+								0	0	0
+							}
+							{VolumeView "rocket03.ply"}
+						}
+					}
+					{bone "shooter04"
+						{Matrix34
+							-1	0	0
+							0	-1	0
+							0	0	1
+							11.0304	3.98432	7.85472
+						}
+						{bone "rocket04"
+							{Matrix34
+								0	1	0
+								-1	0	0
+								0	0	1
+								0	0	0
+							}
+							{VolumeView "rocket04.ply"}
+						}
+					}
+				}
+			}
+			{bone "wheelr"
+				{parameters "ID=wheelright;"}
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 1 0 0 0 0 1 0 -1 0 0 -16.5154 0
+					1	0	0
+					0	0	-1
+					0	1	0
+					1.7e-006	-16.515338	-4e-006
+				}
+				{LODView
+					{VolumeView "wheelr.ply"}
+					{VolumeView "wheelr_lod1.ply"}
+				}
+			}
+			{bone "wheell"
+				{parameters "ID=wheelleft;"}
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 -1 0 0 0 0 1 0 1 0 0 16.7289 0
+					1	0	0
+					0	0	-1
+					0	1	0
+					-1.67e-005	16.728962	-2e-006
+				}
+				{LODView
+					{VolumeView "wheell.ply"}
+					{VolumeView "wheell_lod1.ply"}
+				}
+			}
+		}
+	}
+}
+{Volume "wheelleft"
+	{Cylinder 5.95907 3.9}
+	{Bone "wheell"}
+	{Matrix34	; xrefit 2026-12-10: was Position 0.698707 -0.23002 -0.968012
+		-1	0	0
+		0	-1	0
+		0	0	1
+		-0.9639003	0.230018	-0.968074
+	}
+}
+{Volume "wheelright"
+	{Cylinder 4.93429 3.9}
+	{Bone "wheelr"}
+	{Matrix34	; xrefit 2026-12-10: was Position -0.372412 0 -0.645237
+		1	0	0
+		0	-1	0
+		0	0	-1
+		-0.6376237	-4e-006	0.645175
+	}
+}

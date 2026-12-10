@@ -1,6 +1,14 @@
 ;Exported by: kenny
 ;Date:        Thu Nov 06 17:12:18 2008
 ;File:        D:\-Project-\-3D-\vehicle\jap\Ha-To\exporter_Ho-Ha_3mgun_xx.max
+; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
+;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
+;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
+; Was: bone frames that no longer match the live model /entity/-vehicle/btr/ho-ha3mgun/ho-ha3mgun.mdl, so the game drew these
+;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
+; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
+;   other bones and the volumes keep their place. Each changed matrix says what it was.
+;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
 {Skeleton
 	{bone "basis"
 		{parameters "SteerMax=30;WheelRadius=0.50;"}
@@ -11,11 +19,11 @@
 		}
 		{bone "body"
 			{parameters "ID=body;"}
-			{Matrix34
-				0.997827	-0.014637	-0.0642396
-				0.00616534	0.991476	-0.130143
-				0.065597	0.129464	0.989412
-				-5.13242	0.252349	13.8533
+			{Matrix34	; xrefit 2026-12-10: was Matrix34 0.997827 -0.014637 -0.0642396 0.00616534 0.991476 -0.130143 0.065597 0.129464 0.989412 -5.13242 0.252349 13.8533
+				1	0	0
+				0	1	0
+				0	0	1
+				-5.13242	0.252349	13.3827
 			}
 			{VolumeView "body.ply"}
 			{bone "fender"
@@ -25,20 +33,20 @@
 			}
 			{bone "engine"
 				{parameters "ID=engine;"}
-				{Matrix34
-					0.988073	0.123895	-0.0914488
-					-0.131865	0.987446	-0.0869632
-					0.0795264	0.0979848	0.992005
-					49.5939	0.0857503	12.8623
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 0.988073 0.123895 -0.0914488 -0.131865 0.987446 -0.0869632 0.0795264 0.0979848 0.992005 49.5939 0.0857503 12.8623
+					1	0	0
+					0	1	0
+					0	0	1
+					49.5939	0.0857503	12.6043
 				}
 				{VolumeView "engine.ply"}
 				{bone "exhaust"
 					{parameters "ID=engine;"}
-					{Matrix34
-						0.999409	0.0336456	0.00709099
-						-0.0336029	0.999417	-0.00605567
-						-0.0072906	0.00581372	0.999957
-						3.24865	-12.8693	-1.68031
+					{Matrix34	; xrefit 2026-12-10: was Matrix34 0.999409 0.0336456 0.00709099 -0.0336029 0.999417 -0.00605567 -0.0072906 0.00581372 0.999957 3.24865 -12.8693 -1.68031
+						1	0	0
+						0	1	0
+						0	0	1
+						3.35001	-12.8829	-1.66532
 					}
 					{VolumeView "exhaust.ply"}
 				}
@@ -60,38 +68,38 @@
 			}
 			{bone "door3"
 				{parameters "ID=body;"}
-				{Matrix34
-					-0.0944382	-0.994207	0.0513295
-					0.967499	-0.0795079	0.240049
-					-0.234578	0.072331	0.969403
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 -0.0944382 -0.994207 0.0513295 0.967499 -0.0795079 0.240049 -0.234578 0.072331 0.969403 -62.3742 11.1753 11.766
+					0.999999	-0.00144577	0
+					0.00144577	0.999999	0
+					0	0	1
 					-62.3742	11.1753	11.766
 				}
 				{VolumeView "door3.ply"}
 			}
 			{bone "part3"
-				{Matrix34
-					0.990085	-0.0566212	-0.128554
-					0.0368438	0.987799	-0.151313
-					0.135553	0.145076	0.980091
-					-62.3742	-10.4526	11.766
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 0.990085 -0.0566212 -0.128554 0.0368438 0.987799 -0.151313 0.135553 0.145076 0.980091 -62.3742 -10.4526 11.766
+					0.9791517	-0.08727355	-0.18342668
+					0.032928176	0.95925013	-0.28063285
+					0.200443916	0.2687418	0.9421253
+					-61.5312904	-7.9272574	17.479248
 				}
 				{VolumeView "part3.ply"}
 			}
 			{bone "part1"
-				{Matrix34
-					0.533739	-0.841958	0.078925
-					0.843636	0.523707	-0.118364
-					0.0583236	0.129759	0.989829
-					14.4282	18.665	11.7031
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 0.533739 -0.841958 0.078925 0.843636 0.523707 -0.118364 0.0583236 0.129759 0.989829 14.4282 18.665 11.7031
+					0.5325655	-0.8323755	0.1533771
+					0.8372673	0.49157074	-0.2394624
+					0.123926684	0.2559465	0.9587148
+					15.279612	19.8098441	8.693807
 				}
 				{VolumeView "part1.ply"}
 			}
 			{bone "part2"
-				{Matrix34
-					0.963746	0.150885	0.220062
-					-0.171571	0.982077	0.0780246
-					-0.204346	-0.112952	0.97236
-					14.4282	-18.4668	11.575
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 0.963746 0.150885 0.220062 -0.171571 0.982077 0.0780246 -0.204346 -0.112952 0.97236 14.4282 -18.4668 11.575
+					0.97701744	0.16398261	0.136184699
+					-0.16002516	0.9863184	-0.039590319
+					-0.14081444	0.01688743	0.98989167
+					15.0422787	-17.0220288	13.399507
 				}
 				{VolumeView "part2.ply"}
 			}
@@ -215,11 +223,11 @@
 					}
 					{bone "trackl"
 						{parameters "CommonMesh;ID=trackleft;"}
-						{Matrix34
-							1	0	0
+						{Matrix34	; xrefit 2026-12-10: was Matrix34 1 0 0 0 -1 0 0 0 1 6.34219 -1.5871 1.04466
+							-1	0	0
 							0	-1	0
-							0	0	1
-							6.34219	-1.5871	1.04466
+							0	0	-1
+							6.34219	-1.5871	1.74615
 						}
 						{VolumeView "trackl.ply"}
 					}
@@ -274,11 +282,11 @@
 					}
 					{bone "trackr"
 						{parameters "CommonMesh;ID=trackright;"}
-						{Matrix34
+						{Matrix34	; xrefit 2026-12-10: was Matrix34 1 0 0 0 -1 0 0 0 1 6.34219 -1.5871 -1.26288
 							1	0	0
 							0	-1	0
 							0	0	1
-							6.34219	-1.5871	-1.26288
+							6.34219	-1.5871	-1.13073
 						}
 						{VolumeView "trackr.ply"}
 					}
@@ -338,11 +346,11 @@
 					}
 					{bone revolute "wheell1"
 						{parameters "ID=wheelleft1;WheelRadius=1.2;"}
-						{Matrix34
+						{Matrix34	; xrefit 2026-12-10: was Matrix34 -1 0 0 0 0.288508 -0.957477 0 -0.957477 -0.288508 0.372444 -1.81544 2.08809
 							-1	0	0
-							0	0.288508	-0.957477
-							0	-0.957477	-0.288508
-							0.372444	-1.81544	2.08809
+							0	0	-1
+							0	-1	0
+							-0.159344	-1.81544	0.0845671
 						}
 						{VolumeView "wheell1.ply"}
 					}
@@ -356,10 +364,10 @@
 					}
 					{bone revolute "wheelr1"
 						{parameters "ID=wheelright1;WheelRadius=1.2;"}
-						{Matrix34
-							-0.983256	0.182232	0
-							-0.0537696	-0.290121	-0.955478
-							-0.174119	-0.939479	0.295062
+						{Matrix34	; xrefit 2026-12-10: was Matrix34 -0.983256 0.182232 0 -0.0537696 -0.290121 -0.955478 -0.174119 -0.939479 0.295062 -0.159336 1.25096 0.084568
+							-1	0	0
+							0	0	-1
+							0	-1	0
 							-0.159336	1.25096	0.084568
 						}
 						{VolumeView "wheelr1.ply"}
@@ -373,53 +381,78 @@
 {Volume "body1"
 	{Polyhedron "body1_live.vol"}
 	{Bone "body"}
-	{Position 0.0	0.15	0.0}
+	{Matrix34	; xrefit 2026-12-10: was Position 0.0 0.15 0.0
+		0.997827	-0.014637	-0.0642396
+		0.00616534	0.991476	-0.130143
+		0.065597	0.129464	0.989412
+		0.000924801	0.1487214	0.45107855
+	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living ho-ha3mgun.mdl volume "body2" replaces the wreck volume of that name; .vol body2.vol copied as body2_live.vol
 {Volume "body2"
 	{Polyhedron "body2_live.vol"}
 	{Bone "body"}
-	{Position 0.0	0.15	0.0}
+	{Matrix34	; xrefit 2026-12-10: was Position 0.0 0.15 0.0
+		0.997827	-0.014637	-0.0642396
+		0.00616534	0.991476	-0.130143
+		0.065597	0.129464	0.989412
+		0.000924801	0.1487214	0.45107855
+	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living ho-ha3mgun.mdl volume "body" replaces the wreck volume of that name; .vol body.vol copied as body_live.vol
 {Volume "body"
 	{Polyhedron "body_live.vol"}
 	{Bone "body"}
-	{Position 0.0	0.15	0.0}
+	{Matrix34	; xrefit 2026-12-10: was Position 0.0 0.15 0.0
+		0.997827	-0.014637	-0.0642396
+		0.00616534	0.991476	-0.130143
+		0.065597	0.129464	0.989412
+		0.000924801	0.1487214	0.45107855
+	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living ho-ha3mgun.mdl volume "door3" replaces the wreck volume of that name
 {Volume "door3"
 	{Box 0.505676 11.1249 18.9739}
 	{Bone "door3"}
-	{Matrix34
-		0.999999	0.00144586	0
-		-0.00144586	0.999999	0
-		0	0	1
-		-0.0263367	-5.36413	0.0821953
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0.999999 0.00144586 0 -0.00144586 0.999999 0 0 0 1 -0.0263367 -5.36413 0.0821953
+		-0.0941638	-0.9779304	0.18651009
+		0.9808786	-0.059082	0.18543354
+		-0.1703223	0.200404712	0.96479478
+		-4.2994392	2.7091285	1.9767897
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living ho-ha3mgun.mdl volume "engine" replaces the wreck volume of that name
 {Volume "engine"
 	{Box 18.0 11.0 16.0}
 	{Bone "engine"}
-	{Position -6.0	0.0	-3.4}
+	{Matrix34	; xrefit 2026-12-10: was Position -6.0 0.0 -3.4
+		0.980691	0.096537167	-0.17007802
+		-0.13119504	0.9697005	-0.20608066
+		0.14503025	0.22441448	0.96364087
+		-5.6407595	-0.4036643	-4.860549
+	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living ho-ha3mgun.mdl volume "fuel" replaces the wreck volume of that name
 {Volume "fuel"
 	{Box 14.3113 3.27607 13.2767}
 	{Bone "body"}
-	{Matrix34
-		1	0	0
-		0	0	1
-		0	-1	0
-		5.86222	-6.98314	-0.901536
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 1 0 0 0 0 1 0 -1 0 5.86222 -6.98314 -0.901536
+		0.997827	-0.014637	-0.0642396
+		0.065597	0.129464	0.989412
+		-0.00616534	-0.991476	0.130143
+		5.74729	-7.12613749	0.110829584
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living ho-ha3mgun.mdl volume "inventory" replaces the wreck volume of that name
 {Volume "inventory"
 	{Box 40.0 8.0 5.0}
 	{Bone "body"}
-	{Position -21.0	12.0	4.6}
+	{Matrix34	; xrefit 2026-12-10: was Position -21.0 12.0 4.6
+		0.997827	-0.014637	-0.0642396
+		0.00616534	0.991476	-0.130143
+		0.065597	0.129464	0.989412
+		-20.578637	12.800623	4.809211
+	}
 }
 {Volume "part1"
 	{Polyhedron "part1.vol"}
@@ -467,39 +500,54 @@
 {Volume "wheelleft1"
 	{Cylinder 10.7404 4.85814}
 	{Bone "wheell1"}
-	{Matrix34
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 -1 0 0 0 1 0 0 0 -1 -0.0181631 -0.0278041 3.48288
 		-1	0	0
-		0	1	0
-		0	0	-1
-		-0.0181631	-0.0278041	3.48288
+		0	0.957477	-0.288508
+		0	-0.288508	-0.957477
+		-0.5499511	-1.025306	3.3427992
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living ho-ha3mgun.mdl volume "wheelright1" replaces the wreck volume of that name
 {Volume "wheelright1"
 	{Cylinder 10.7404 4.85814}
 	{Bone "wheelr1"}
-	{Matrix34
-		-1	0	0
-		0	1	0
-		0	0	-1
-		-0.0181584	-0.0278065	-3.87337
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 -1 0 0 0 1 0 0 0 -1 -0.0181584 -0.0278065 -3.87337
+		-0.983256	0	0.182232
+		0.0537696	0.955478	0.290121
+		-0.174119	0.295062	-0.939479
+		-0.6937768	1.1163158	-3.643708
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living ho-ha3mgun.mdl volume "body3" added
 {Volume "body3"
 	{Polyhedron "body3.vol"}
 	{Bone "body"}
-	{Position 0.0	0.15	0.0}
+	{Matrix34	; xrefit 2026-12-10: was Position 0.0 0.15 0.0
+		0.997827	-0.014637	-0.0642396
+		0.00616534	0.991476	-0.130143
+		0.065597	0.129464	0.989412
+		0.000924801	0.1487214	0.45107855
+	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living ho-ha3mgun.mdl volume "body4" added
 {Volume "body4"
 	{Polyhedron "body4.vol"}
 	{Bone "body"}
-	{Position 0.0	0.15	0.0}
+	{Matrix34	; xrefit 2026-12-10: was Position 0.0 0.15 0.0
+		0.997827	-0.014637	-0.0642396
+		0.00616534	0.991476	-0.130143
+		0.065597	0.129464	0.989412
+		0.000924801	0.1487214	0.45107855
+	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living ho-ha3mgun.mdl volume "body5" added
 {Volume "body5"
 	{Polyhedron "body5.vol"}
 	{Bone "body"}
-	{Position 0.0	0.15	0.0}
+	{Matrix34	; xrefit 2026-12-10: was Position 0.0 0.15 0.0
+		0.997827	-0.014637	-0.0642396
+		0.00616534	0.991476	-0.130143
+		0.065597	0.129464	0.989412
+		0.000924801	0.1487214	0.45107855
+	}
 }

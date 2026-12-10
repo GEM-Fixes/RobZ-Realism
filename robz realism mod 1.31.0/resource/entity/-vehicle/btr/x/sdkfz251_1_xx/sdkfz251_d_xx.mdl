@@ -1,6 +1,14 @@
 ;Exported by: Артем
 ;Date:        Fri Jan 10 15:15:02 2014
 ;File:        D:\Autodesk\Low poly\freelance\DMS\Vehicles\sdkfz 251\export\Sd.kfz 251 ausf D_xx.max
+; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
+;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
+;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
+; Was: bone frames that no longer match the live model /entity/-vehicle/btr/sdkfz251_1/sdkfz251_d.mdl, so the game drew these
+;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
+; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
+;   other bones and the volumes keep their place. Each changed matrix says what it was.
+;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
 {Skeleton
 	{bone "basis"
 		{Orientation
@@ -172,17 +180,22 @@
 		}
 		{bone "body"
 			{parameters "ID=body;"}
-			{Matrix34
-				0.999048	-0.00114142	-0.0435985
-				-0.000380541	0.999391	-0.0348842
-				0.0436118	0.0348676	0.99844
-				-1.043	0.0189285	13.4838
+			{Matrix34	; xrefit 2026-12-10: was Matrix34 0.999048 -0.00114142 -0.0435985 -0.000380541 0.999391 -0.0348842 0.0436118 0.0348676 0.99844 -1.043 0.0189285 13.4838
+				1	0	0
+				0	1	0
+				0	0	1
+				-1.043	0.0189285	13.9326
 			}
 			{VolumeView "body.ply"}
 			{bone revolute "part4"
 				{limits -40 40}
 				{speed 0.03}
-				{Position 5.32793	-0.00322857	22.2298}
+				{Matrix34	; xrefit 2026-12-10: was Position 5.32793 -0.00322857 22.2298
+					0.999048	-0.00114142	-0.0435985
+					-0.000380541	0.999391	-0.0348842
+					0.0436118	0.0348676	0.99844
+					6.2923406	0.7657918	21.514144
+				}
 				{VolumeView "part4.ply"}
 			}
 			{bone revolute "steer_b"
@@ -203,11 +216,11 @@
 			}
 			{bone revolute "part1"
 				{parameters "ID=trackleft;Radius=0.41;"}
-				{Matrix34
-					1	0	0
-					0	0	-1
-					0	1	0
-					23.7862	16.0256	-4.63153
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 1 0 0 0 0 -1 0 1 0 23.7862 16.0256 -4.63153
+					0.999048	-0.00114142	-0.0435985
+					-0.0436118	-0.0348676	-0.99844
+					-0.000380541	0.999391	-0.0348842
+					23.555468	15.8272	-6.6691877
 				}
 				{VolumeView "part1.ply"}
 			}
@@ -247,20 +260,20 @@
 				{VolumeView "engine.ply"}
 			}
 			{bone "doorright"
-				{Matrix34
-					0.794047	0.414679	0.444445
-					-0.486328	-0.00523585	0.873761
-					0.364657	-0.909953	0.197513
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 0.794047 0.414679 0.444445 -0.486328 -0.00523585 0.873761 0.364657 -0.909953 0.197513 -55.406 -10.1392 15.5367
+					0.00253849	-0.999986	-0.0045794
+					-0.486329	-0.0052359	0.87376
+					-0.873772	0	-0.486335
 					-55.406	-10.1392	15.5367
 				}
 				{VolumeView "doorright.ply"}
 			}
 			{bone "part2"
-				{Matrix34
-					-0.789747	0.430514	-0.436987
-					-0.486328	-0.0052358	0.87376
-					0.373878	0.902569	0.213506
-					-55.406	10.1236	15.5367
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 -0.789747 0.430514 -0.436987 -0.486328 -0.0052358 0.87376 0.373878 0.902569 0.213506 -55.406 10.1236 15.5367
+					-0.80821678	0.41591656	-0.41689165
+					-0.44775678	0.025788407	0.89378275
+					0.38248998	0.90903703	0.165387013
+					-54.679522	10.722404	17.126128
 				}
 				{VolumeView "part2.ply"}
 			}
@@ -271,45 +284,85 @@
 {Volume "body1"
 	{Polyhedron "body1_live.vol"}
 	{Bone "body"}
-	{Position 0.0	0.0	0.0}
+	{Matrix34	; xrefit 2026-12-10: was Position 0.0 0.0 0.0
+		0.999048	-0.00114142	-0.0435985
+		-0.000380541	0.999391	-0.0348842
+		0.0436118	0.0348676	0.99844
+		0	0	-0.4488
+	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz251_d.mdl volume "body2" replaces the wreck volume of that name; .vol body2.vol copied as body2_live.vol
 {Volume "body2"
 	{Polyhedron "body2_live.vol"}
 	{Bone "body"}
-	{Position 0.0	0.0	0.0}
+	{Matrix34	; xrefit 2026-12-10: was Position 0.0 0.0 0.0
+		0.999048	-0.00114142	-0.0435985
+		-0.000380541	0.999391	-0.0348842
+		0.0436118	0.0348676	0.99844
+		0	0	-0.4488
+	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz251_d.mdl volume "body3" replaces the wreck volume of that name; .vol body3.vol copied as body3_live.vol
 {Volume "body3"
 	{Polyhedron "body3_live.vol"}
 	{Bone "body"}
-	{Position 0.0	0.0	0.0}
+	{Matrix34	; xrefit 2026-12-10: was Position 0.0 0.0 0.0
+		0.999048	-0.00114142	-0.0435985
+		-0.000380541	0.999391	-0.0348842
+		0.0436118	0.0348676	0.99844
+		0	0	-0.4488
+	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz251_d.mdl volume "body4" replaces the wreck volume of that name; .vol body4.vol copied as body4_live.vol
 {Volume "body4"
 	{Polyhedron "body4_live.vol"}
 	{Bone "body"}
-	{Position 0.0	0.0	0.0}
+	{Matrix34	; xrefit 2026-12-10: was Position 0.0 0.0 0.0
+		0.999048	-0.00114142	-0.0435985
+		-0.000380541	0.999391	-0.0348842
+		0.0436118	0.0348676	0.99844
+		0	0	-0.4488
+	}
 }
 {Volume "body5"
 	{Polyhedron "body5.vol"}
 	{Bone "body"}
-	{Position -8.15002	0.00924686	1.67551}
+	{Matrix34	; xrefit 2026-12-10: was Position -8.15002 0.00924686 1.67551
+		0.999048	-0.00114142	-0.0435985
+		-0.000380541	0.999391	-0.0348842
+		0.0436118	0.0348676	0.99844
+		-8.069193	0.07696484	1.5791023
+	}
 }
 {Volume "body6"
 	{Polyhedron "body6.vol"}
 	{Bone "body"}
-	{Position -8.21603	0.00922781	7.37423}
+	{Matrix34	; xrefit 2026-12-10: was Position -8.21603 0.00922781 7.37423
+		0.999048	-0.00114142	-0.0435985
+		-0.000380541	0.999391	-0.0348842
+		0.0436118	0.0348676	0.99844
+		-7.8866084	0.275721833	7.271811
+	}
 }
 {Volume "engine1"
 	{Polyhedron "engine1.vol"}
 	{Bone "engine"}
-	{Position -1.32974	0.00366133	5.17516}
+	{Matrix34	; xrefit 2026-12-10: was Position -1.32974 0.00366133 5.17516
+		0.999048	-0.00114142	-0.0435985
+		-0.000380541	0.999391	-0.0348842
+		0.0436118	0.0348676	0.99844
+		-0.9164772	0.32081105	3.1909574
+	}
 }
 {Volume "engine2"
 	{Polyhedron "engine2.vol"}
 	{Bone "engine"}
-	{Position 6.66731	0.00366086	-5.39481}
+	{Matrix34	; xrefit 2026-12-10: was Position 6.66731 0.00366086 -5.39481
+		0.999048	-0.00114142	-0.0435985
+		-0.000380541	0.999391	-0.0348842
+		0.0436118	0.0348676	0.99844
+		6.6119842	-0.0568669	-7.7111828
+	}
 }
 {Volume "part1"
 	{Cylinder 6.13616 4.34074}
@@ -404,11 +457,21 @@
 {Volume "body"
 	{Box 58.0 21.0 6.4}
 	{Bone "body"}
-	{Position -10.5	0.0	-4.0}
+	{Matrix34	; xrefit 2026-12-10: was Position -10.5 0.0 -4.0
+		0.999048	-0.00114142	-0.0435985
+		-0.000380541	0.999391	-0.0348842
+		0.0436118	0.0348676	0.99844
+		-10.6644512	-0.12748549	-3.9847758
+	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living sdkfz251_d.mdl volume "engine" added
 {Volume "engine"
 	{Box 26.0 16.0 12.0}
 	{Bone "engine"}
-	{Position -1.0	0.0	-1.0}
+	{Matrix34	; xrefit 2026-12-10: was Position -1.0 0.0 -1.0
+		0.999048	-0.00114142	-0.0435985
+		-0.000380541	0.999391	-0.0348842
+		0.0436118	0.0348676	0.99844
+		-0.85635956	0.10146257	-2.988818
+	}
 }

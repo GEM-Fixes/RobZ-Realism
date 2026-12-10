@@ -1,6 +1,14 @@
 ;Exported by: sasha
 ;Date:        Wed Aug 13 10:55:51 2008
 ;File:        D:\-Projects-\-3DWork-\-Vehicles-\SteyrRSO\SteyrRSO_type01_xx.max
+; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
+;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
+;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
+; Was: bone frames that no longer match the live model /entity/-vehicle/btr/steyr_rso/steyr_rso.mdl, so the game drew these
+;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
+; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
+;   other bones and the volumes keep their place. Each changed matrix says what it was.
+;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
 {Skeleton
 	{bone "basis"
 		{parameters "Wheelradius=0.66;"}
@@ -11,11 +19,11 @@
 		}
 		{bone "body"
 			{parameters "ID=body;"}
-			{Matrix34
+			{Matrix34	; xrefit 2026-12-10: was Matrix34 0 -1 0 1 0 0.000988096 -0.000988096 0 1 0 0 9.75529
 				0	-1	0
-				1	0	0.000988096
-				-0.000988096	0	1
-				0	0	9.75529
+				1	0	0
+				0	0	1
+				0	0	14.5901
 			}
 			{VolumeView "body.ply"}
 			{bone "bodyback"
@@ -28,7 +36,12 @@
 				}
 				{VolumeView "bodyback.ply"}
 				{bone "part4"
-					{Position -24.6186	-0.000190807	6.15303}
+					{Matrix34	; xrefit 2026-12-10: was Position -24.6186 -0.000190807 6.15303
+						1	0	0.000988096
+						0	1	0
+						-0.000988096	0	1
+						-24.63118	-0.0002037221	1.2778251
+					}
 					{VolumeView "part4.ply"}
 				}
 			}
@@ -42,20 +55,20 @@
 				}
 				{VolumeView "cabin.ply"}
 				{bone "part5"
-					{Matrix34
-						0.848236	-0.525687	-0.064411
-						0.524869	0.85064	-0.0303899
-						0.0707662	-0.00802951	0.997461
-						10.7292	15.9613	-1.22694
+					{Matrix34	; xrefit 2026-12-10: was Matrix34 0.848236 -0.525687 -0.064411 0.524869 0.85064 -0.0303899 0.0707662 -0.00802951 0.997461 10.7292 15.9613 -1.22694
+						0.8482996	-0.525687	-0.06357286
+						0.524899	0.85064	-0.02987128
+						0.06978061	-0.00802951	0.99753092
+						10.710635	15.961326	-6.0280026
 					}
 					{VolumeView "part5.ply"}
 				}
 				{bone "part6"
-					{Matrix34
-						0.959904	0.27891	-0.0281567
-						-0.27888	0.960313	0.0050747
-						0.0284546	0.00298112	0.999591
-						10.7292	-15.9528	-1.22694
+					{Matrix34	; xrefit 2026-12-10: was Matrix34 0.959904 0.27891 -0.0281567 -0.27888 0.960313 0.0050747 0.0284546 0.00298112 0.999591 10.7292 -15.9528 -1.22694
+						0.959931822	0.27891	-0.027208223
+						-0.278885	0.960313	0.0047991398
+						0.027466908	0.00298112	0.9996191
+						10.710635	-15.952774	-6.0280026
 					}
 					{VolumeView "part6.ply"}
 				}
@@ -64,17 +77,22 @@
 					{Position 16.7235	0.00250991	-6.72779}
 					{VolumeView "engine.ply"}
 					{bone "part3"
-						{Matrix34
-							0.387167	0	0.92201
+						{Matrix34	; xrefit 2026-12-10: was Matrix34 0.387167 0 0.92201 0 1 0 -0.92201 0 0.387167 -2.25079 0 6.3231
+							0.38625597	0	0.92239256
 							0	1	0
-							-0.92201	0	0.387167
-							-2.25079	0	6.3231
+							-0.92239256	0	0.38625597
+							-2.2701677	2.51455e-005	1.5257264
 						}
 						{VolumeView "part3.ply"}
 					}
 				}
 				{bone "part1"
-					{Position -0.487526	0.0539415	9.94847}
+					{Matrix34	; xrefit 2026-12-10: was Position -0.487526 0.0539415 9.94847
+						1	0	0.000988096
+						0	1	0
+						-0.000988096	0	1
+						-0.5171336	0.053967466	5.1363242
+					}
 					{VolumeView "part1.ply"}
 				}
 			}
@@ -119,7 +137,12 @@
 				{VolumeView "wheelr06.ply"}
 			}
 			{bone "part2"
-				{Position -5.28443	-42.3499	2.17767}
+				{Matrix34	; xrefit 2026-12-10: was Position -5.28443 -42.3499 2.17767
+					1	0	0
+					0	1	0.000988096
+					0	-0.000988096	1
+					-5.28443	-42.35205	-2.6989858
+				}
 				{VolumeView "part2.ply"}
 			}
 		}
@@ -129,43 +152,43 @@
 			{VolumeView "wheelsl.ply"}
 			{bone revolute "wheell02"
 				{parameters "ID=trackleft;"}
-				{Matrix34
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 0 0 -1 -0.995375 -0.0960664 0 -0.0960664 0.995375 0 20.2585 3.51353 -2.89324
 					0	0	-1
-					-0.995375	-0.0960664	0
-					-0.0960664	0.995375	0
+					-1	0	0
+					0	1	0
 					20.2585	3.51353	-2.89324
 				}
-				{VolumeView "wheell02.ply"}
+				{VolumeView "wheell02_fit_steyr_rso_wheell02.ply"}
 			}
 			{bone revolute "wheell03"
 				{parameters "ID=trackleft;"}
-				{Matrix34
-					0	-0.104409	-0.994534
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 0 -0.104409 -0.994534 -1 0 0 0 0.994534 -0.104409 6.5931 3.51353 -2.89325
+					0	0	-1
 					-1	0	0
-					0	0.994534	-0.104409
+					0	1	0
 					6.5931	3.51353	-2.89325
 				}
-				{VolumeView "wheell02.ply"}
+				{VolumeView "wheell02_fit_steyr_rso_wheell03.ply"}
 			}
 			{bone revolute "wheell04"
 				{parameters "ID=trackleft;"}
-				{Matrix34
-					0	0.0925759	-0.995706
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 0 0.0925759 -0.995706 -1 0 0 0 0.995706 0.0925759 -6.79834 3.51353 -2.89325
+					0	0	-1
 					-1	0	0
-					0	0.995706	0.0925759
+					0	1	0
 					-6.79834	3.51353	-2.89325
 				}
-				{VolumeView "wheell02.ply"}
+				{VolumeView "wheell02_fit_steyr_rso_wheell04.ply"}
 			}
 			{bone revolute "wheell05"
 				{parameters "ID=trackleft;"}
-				{Matrix34
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 0 0 -1 -0.992668 -0.12087 0 -0.12087 0.992668 0 -20.632 3.51353 -2.89324
 					0	0	-1
-					-0.992668	-0.12087	0
-					-0.12087	0.992668	0
+					-1	0	0
+					0	1	0
 					-20.632	3.51353	-2.89324
 				}
-				{VolumeView "wheell02.ply"}
+				{VolumeView "wheell02_fit_steyr_rso_wheell05.ply"}
 			}
 		}
 		{bone "wheelsr"
@@ -174,43 +197,43 @@
 			{VolumeView "wheelsr.ply"}
 			{bone revolute "wheelr02"
 				{parameters "ID=trackright;"}
-				{Matrix34
-					0	0.0695598	-0.997578
-					-0.99483	0.10131	0.00706435
-					0.101556	0.99242	0.0692001
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 0 0.0695598 -0.997578 -0.99483 0.10131 0.00706435 0.101556 0.99242 0.0692001 20.2585 -3.51353 -2.89323
+					0	0	-1
+					-1	0	0
+					0	1	0
 					20.2585	-3.51353	-2.89323
 				}
-				{VolumeView "wheelr02.ply"}
+				{VolumeView "wheelr02_fit_steyr_rso_wheelr02.ply"}
 			}
 			{bone revolute "wheelr03"
 				{parameters "ID=trackright;"}
-				{Matrix34
-					-0.00819049	0.103431	-0.994603
-					-0.996879	-0.0789405	0
-					-0.0785144	0.991499	0.103755
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 -0.00819049 0.103431 -0.994603 -0.996879 -0.0789405 0 -0.0785144 0.991499 0.103755 6.61671 -3.51353 -2.89323
+					0	0	-1
+					-1	0	0
+					0	1	0
 					6.61671	-3.51353	-2.89323
 				}
-				{VolumeView "wheelr02.ply"}
+				{VolumeView "wheelr02_fit_steyr_rso_wheelr03.ply"}
 			}
 			{bone revolute "wheelr04"
 				{parameters "ID=trackright;"}
-				{Matrix34
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 0 0 -1 -0.995453 0.0952517 0 0.0952517 0.995453 0 -6.79022 -3.51353 -2.89324
 					0	0	-1
-					-0.995453	0.0952517	0
-					0.0952517	0.995453	0
+					-1	0	0
+					0	1	0
 					-6.79022	-3.51353	-2.89324
 				}
-				{VolumeView "wheelr02.ply"}
+				{VolumeView "wheelr02_fit_steyr_rso_wheelr04.ply"}
 			}
 			{bone revolute "wheelr05"
 				{parameters "ID=trackright;"}
-				{Matrix34
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 0 0 -1 -0.977578 -0.210573 0 -0.210573 0.977578 0 -20.6279 -3.51353 -2.89323
 					0	0	-1
-					-0.977578	-0.210573	0
-					-0.210573	0.977578	0
+					-1	0	0
+					0	1	0
 					-20.6279	-3.51353	-2.89323
 				}
-				{VolumeView "wheelr02.ply"}
+				{VolumeView "wheelr02_fit_steyr_rso_wheelr05.ply"}
 			}
 		}
 	}
@@ -218,61 +241,61 @@
 {Volume "body1"
 	{Box 17.1126 8.86089 82.6047}
 	{Bone "body"}
-	{Matrix34
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 -1 0 0 0 0 1 0 1 0 0 -0.169155 0.942423
 		-1	0	0
-		0	0	1
-		0	1	0
-		0	-0.169155	0.942423
+		0	-0.000988096	1
+		0	1	0.000988096
+		0	-0.1700862	-3.892554
 	}
 }
 {Volume "body2"
 	{Box 29.0452 12.1553 6.58149}
 	{Bone "engine"}
-	{Matrix34
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0 1 0 0 0 1 1 0 0 -0.824136 0 -1.4443
 		0	1	0
-		0	0	1
-		1	0	0
-		-0.824136	0	-1.4443
+		-0.000988096	0	1
+		1	0	0.000988096
+		-0.83583872	2.51455e-005	-6.240264
 	}
 }
 {Volume "body3"
 	{Box 32.7348 22.5391 26.2604}
 	{Bone "cabin"}
-	{Matrix34
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0 1 0 0 0 1 1 0 0 -0.842821 0 -4.78412
 		0	1	0
-		0	0	1
-		1	0	0
-		-0.842821	0	-4.78412
+		-0.000988096	0	1
+		1	0	0.000988096
+		-0.85787136	2.59655e-005	-9.596617
 	}
 }
 {Volume "body4"
 	{Box 39.7548 2.16512 51.3142}
 	{Bone "bodyback"}
-	{Matrix34
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0 1 0 0 0 1 1 0 0 1.37826 0 0.690785
 		0	1	0
-		0	0	1
-		1	0	0
-		1.37826	0	0.690785
+		-0.000988096	0	1
+		1	0	0.000988096
+		1.37107835	-1.29151e-005	-4.1587325
 	}
 }
 {Volume "body5"
 	{Box 2.38529 10.9988 41.2403}
 	{Bone "bodyback"}
-	{Matrix34
-		1	0	0
-		0	0	1
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 1 0 0 0 0 1 0 -1 0 26.5529 0.776679 6.3171
+		1	0	0.000988096
+		-0.000988096	0	1
 		0	-1	0
-		26.5529	0.776679	6.3171
+		26.54016	0.7766661	1.4924574
 	}
 }
 {Volume "body6"
 	{Box 2.38529 10.9988 51.3142}
 	{Bone "bodyback"}
-	{Matrix34
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0 1 0 0 0 1 1 0 0 1.38385 19.9435 6.33954
 		0	1	0
-		0	0	1
-		1	0	0
-		1.38385	19.9435	6.33954
+		-0.000988096	0	1
+		1	0	0.000988096
+		1.3710868	19.943487	1.490028
 	}
 }
 {Volume "part1"
@@ -351,43 +374,43 @@
 {Volume "body"
 	{Box 17.1126 8.86089 82.6047}
 	{Bone "body"}
-	{Matrix34
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 -1 0 0 0 0 1 0 1 0 0 -0.169159 0.942424
 		-1	0	0
-		0	0	1
-		0	1	0
-		0	-0.169159	0.942424
+		0	-0.000988096	1
+		0	1	0.000988096
+		0	-0.1700902	-3.892553
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living steyr_rso.mdl volume "bodyback" added
 {Volume "bodyback"
 	{Box 39.7548 11.3954 51.3142}
 	{Bone "bodyback"}
-	{Matrix34
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0 1 0 0 0 1 1 0 0 1.38349 0 5.97821
 		0	1	0
-		0	0	1
-		1	0	0
-		1.38349	0	5.97821
+		-0.000988096	0	1
+		1	0	0.000988096
+		1.3710839	-1.29151e-005	1.1286976
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living steyr_rso.mdl volume "cabin" added
 {Volume "cabin"
 	{Polyhedron "cabin.vol"}
 	{Bone "cabin"}
-	{Matrix34
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0 1 0 0 0 1 1 0 0 0 0 0
 		0	1	0
-		0	0	1
-		1	0	0
-		0	0	0
+		-0.000988096	0	1
+		1	0	0.000988096
+		-0.019777532	2.59655e-005	-4.811664
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living steyr_rso.mdl volume "engine" added
 {Volume "engine"
 	{Polyhedron "engine.vol"}
 	{Bone "engine"}
-	{Matrix34
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0 1 0 0 0 1 1 0 0 -0.0620346 0 0
 		0	1	0
-		0	0	1
-		1	0	0
-		-0.0620346	0	0
+		-0.000988096	0	1
+		1	0	0.000988096
+		-0.07516443	2.51455e-005	-4.795211
 	}
 }

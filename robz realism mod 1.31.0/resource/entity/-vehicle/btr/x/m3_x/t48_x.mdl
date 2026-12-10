@@ -1,6 +1,14 @@
 ;Exported by: Артем
 ;Date:        Sat Feb 15 18:09:04 2014
 ;File:        D:\Autodesk\Low poly\freelance\DMS\Vehicles\M3 half track\export\M3A1.max
+; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
+;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
+;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
+; Was: bone frames that no longer match the live model /entity/-vehicle/btr/m3/t48.mdl, so the game drew these
+;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
+; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
+;   other bones and the volumes keep their place. Each changed matrix says what it was.
+;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
 {Skeleton
 	{bone "basis"
 		{parameters "SteerMax=25;"}
@@ -299,8 +307,13 @@
 				{VolumeView "detail2.ply"}
 			}
 			{bone "detail4"
-				{Position 14.7279	-16.63	0.5811}
-				{VolumeView "detail4.ply"}
+				{Matrix34	; xrefit 2026-12-10: was Position 14.7279 -16.63 0.5811
+					-0.0109668	0.000554058	-0.99994
+					0	1	0.000554089
+					0.99994	0	-0.0109668
+					-58.9029	-12.6885	5.37039
+				}
+				{VolumeView "detail4_fit_np_t48_en_detail4.ply"}
 			}
 			{bone revolute "wheell8"
 				{parameters "ID=trackleft;Radius=0.46;"}
@@ -412,11 +425,11 @@
 				{Position 5.3093	-10.4717	-2.85044}
 			}
 			{bone "link2"
-				{Matrix34
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 -0.999974 0 -0.00727641 -0.00727641 0 0.999974 0 1 0 -57.897 0.0150223 0.143608
 					-0.999974	0	-0.00727641
 					-0.00727641	0	0.999974
 					0	1	0
-					-57.897	0.0150223	0.143608
+					-72.897	0.0150223	0.143608
 				}
 			}
 		}

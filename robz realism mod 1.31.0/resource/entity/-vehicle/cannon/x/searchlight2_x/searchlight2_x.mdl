@@ -1,0 +1,52 @@
+;Exported by: sk
+;Date:        Sat Jun 17 12:41:50 2006
+;File:        D:\-Projects1_5-\-3DWork-\Entourage\Light_tower\Fonari.max
+; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
+;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
+;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
+; Was: bone frames that no longer match the live model /entity/-vehicle/cannon/searchlight2/searchlight2.mdl, so the game drew these
+;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
+; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
+;   other bones and the volumes keep their place. Each changed matrix says what it was.
+;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
+{Skeleton
+	{bone "basis"
+		{Orientation
+			1	0	0
+			0	-1	0
+			0	0	1
+		}
+		{bone "body"
+			{Matrix34	; xrefit 2026-12-10: was Position -0.0384827 -0.084074 3.59581
+				1	0	0
+				0	1	0
+				0	0	1
+				0	0	0
+			}
+			{VolumeView "body.ply"}
+			{bone revolute "turret"
+				{speed 0.02}
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 0.999803 -0.00947318 -0.0174268 0.00965576 0.999899 0.0104233 0.0173263 -0.0105896 0.999794 -0.023468 -0.0639658 12.9663
+					1	0	0
+					0	1	0
+					0	0	1
+					-0.406227	-0.025448	16.9371
+				}
+				{VolumeView "turret.ply"}
+				{bone revolute "gun"
+					{parameters "ID=gun;"}
+					{animation
+						{sequence "break" {file "gun_b.anm"} {speed 1}}
+					}
+					{Matrix34	; xrefit 2026-12-10: was Matrix34 -0.999393 -0.000363604 -0.0348465 -0.00036294 -0.999783 0.0208414 -0.0348465 0.0208414 0.999175 -1.84869 0.354204 4.98996
+						-1	0	0
+						0	0	1
+						0	1	0
+						-1.62222	-0.00951126	4.92748
+					}
+					{VolumeView "gun.ply"}
+				}
+			}
+		}
+	}
+}

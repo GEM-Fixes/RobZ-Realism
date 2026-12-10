@@ -1,6 +1,14 @@
 ;Exported by: skr
 ;Date:        Tue Sep 10 11:20:55 2013
 ;File:        D:\Documents\3dsmax\scenes\2 cm FLAK 38 flakvierling\flakvierling_xx.max
+; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
+;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
+;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
+; Was: bone frames that no longer match the live model /entity/-vehicle/cannon/2cm_flakvierling38/2cm_flakvierling38.mdl, so the game drew these
+;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
+; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
+;   other bones and the volumes keep their place. Each changed matrix says what it was.
+;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
 {Skeleton
 	{bone "basis"
 		{Orientation
@@ -10,18 +18,18 @@
 		}
 		{bone "body"
 			{parameters "ID=body;"}
-			{Matrix34
-				0.997614	0	0.069038
+			{Matrix34	; xrefit 2026-12-10: was Matrix34 0.997614 0 0.069038 0 1 0 -0.069038 0 0.997614 42.8452 0 -0.833728
+				1	0	0
 				0	1	0
-				-0.069038	0	0.997614
-				42.8452	0	-0.833728
+				0	0	1
+				42.8452	0	0
 			}
-			{VolumeView "body.ply"}
+			{VolumeView "body_fit_2cm_flakvierling38_body.ply"}
 			{bone revolute "turret"
 				{parameters "ID=turret;"}
 				{speed 0.01}
 				{Position -0.122097	0.176792	4.46872}
-				{VolumeView "turret.ply"}
+				{VolumeView "turret_fit_2cm_flakvierling38_turret.ply"}
 				{bone revolute "gun_rot"
 					{parameters "ID=gun;"}
 					{limits -25 35}
@@ -32,7 +40,7 @@
 						0	-1	0
 						-1.29379	4.29538	15.5196
 					}
-					{VolumeView "gun_rot.ply"}
+					{VolumeView "gun_rot_fit_2cm_flakvierling38_gun_rot.ply"}
 					{bone "gun1"
 						{parameters "ID=gun;"}
 						{Matrix34
@@ -41,17 +49,17 @@
 							0.940501	0.339791	0
 							-8.25384	-0.801722	10.7626
 						}
-						{VolumeView "gun1.ply"}
+						{VolumeView "gun1_fit_2cm_flakvierling38_gun1.ply"}
 					}
 					{bone "gun2"
 						{parameters "ID=gun;"}
-						{Matrix34
+						{Matrix34	; xrefit 2026-12-10: was Matrix34 0 0 -1 -0.220439 0.975401 0 0.975401 0.220439 0 -6.85908 -4.96413 10.7626
 							0	0	-1
-							-0.220439	0.975401	0
-							0.975401	0.220439	0
+							-0.339791	0.940501	0
+							0.940501	0.339791	0
 							-6.85908	-4.96413	10.7626
 						}
-						{VolumeView "gun2.ply"}
+						{VolumeView "gun2_fit_2cm_flakvierling38_gun2.ply"}
 					}
 					{bone "gun3"
 						{parameters "ID=gun;"}
@@ -61,7 +69,7 @@
 							0.940501	0.339791	0
 							-8.25384	-0.801723	-2.19398
 						}
-						{VolumeView "gun3.ply"}
+						{VolumeView "gun3_fit_2cm_flakvierling38_gun3.ply"}
 					}
 				}
 				{bone revolute "podnozhka"
@@ -71,13 +79,13 @@
 						-1	0	0
 						-13.1367	9.72318	2.00114
 					}
-					{VolumeView "podnozhka.ply"}
+					{VolumeView "podnozhka_fit_2cm_flakvierling38_podnozhka.ply"}
 					{bone revolute "seat"
-						{Matrix34
-							0	0	1
-							0	1	0
+						{Matrix34	; xrefit 2026-12-10: was Matrix34 0 0 1 0 1 0 -1 0 0 -4.37511 1.50178 -6.0004
+							0	-0.069038	0.997614
+							0	0.997614	0.069038
 							-1	0	0
-							-4.37511	1.50178	-6.0004
+							-4.37511	0.14792645	-5.4673725
 						}
 						{VolumeView "seat.ply"}
 					}
@@ -89,38 +97,38 @@
 						-1	0	0
 						-13.1367	-9.65592	2.00114
 					}
-					{VolumeView "podnozhka01.ply"}
+					{VolumeView "podnozhka01_fit_2cm_flakvierling38_podnozhka01.ply"}
 				}
 				{bone revolute "shield2"
 					{parameters "ID=shield1;"}
-					{Matrix34
-						-0.0766699	0.906329	-0.41556
-						0.899288	0.242851	0.363736
-						-0.430584	0.34582	0.83367
+					{Matrix34	; xrefit 2026-12-10: was Matrix34 -0.0766699 0.906329 -0.41556 0.899288 0.242851 0.363736 -0.430584 0.34582 0.83367 11.055 5.35004 7.00832
+						-0.258819	0.965926	0
+						0.965926	0.258819	0
+						0	0	1
 						11.055	5.35004	7.00832
 					}
-					{VolumeView "shield2.ply"}
+					{VolumeView "shield2_fit_2cm_flakvierling38_shield2.ply"}
 				}
 			}
 		}
 		{bone "lafet"
-			{Matrix34
-				0.994957	0	0.100305
+			{Matrix34	; xrefit 2026-12-10: was Matrix34 0.994957 0 0.100305 0 1 0 -0.100305 0 0.994957 -23.433 -0.624989 -0.114161
+				0.973742	0	0.227654
 				0	1	0
-				-0.100305	0	0.994957
-				-23.433	-0.624989	-0.114161
+				-0.227654	0	0.973742
+				-23.433	-0.624989	9.60028
 			}
 			{VolumeView "lafet.ply"}
 		}
 		{bone revolute "shield1"
 			{parameters "ID=shield1;"}
-			{Matrix34
-				-0.0443464	-0.965926	-0.254992
-				0.165504	-0.258819	0.951641
-				-0.985212	0	0.171342
-				113.64	-5.41988	4.1991
+			{Matrix34	; xrefit 2026-12-10: was Matrix34 -0.0443464 -0.965926 -0.254992 0.165504 -0.258819 0.951641 -0.985212 0 0.171342 113.64 -5.41988 4.1991
+				-0.258819	-0.965926	0
+				0.965926	-0.258819	0
+				0	0	1
+				53.778103	-5.419878	11.47704
 			}
-			{VolumeView "shield1.ply"}
+			{VolumeView "shield1_fit_2cm_flakvierling38_shield1.ply"}
 		}
 	}
 }
@@ -128,117 +136,142 @@
 {Volume "body1"
 	{Box 32.1394 22.4035 3.16287}
 	{Bone "body"}
-	{Position -2.59681	0.04258	3.446}
+	{Matrix34	; xrefit 2026-12-10: was Position -2.59681 0.04258 3.446
+		0.997614	0	0.069038
+		0	1	0
+		-0.069038	0	0.997614
+		-2.82851896	0.04258	2.4247713
+	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living 2cm_flakvierling38.mdl volume "body2" replaces the wreck volume of that name
 {Volume "body2"
 	{Box 18.9573 7.86727 5.15638}
 	{Bone "body"}
-	{Position -28.1983	-0.104218	2.63452}
+	{Matrix34	; xrefit 2026-12-10: was Position -28.1983 -0.104218 2.63452
+		0.997614	0	0.069038
+		0	1	0
+		-0.069038	0	0.997614
+		-28.3129	-0.104218	-0.1522482
+	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living 2cm_flakvierling38.mdl volume "body3" replaces the wreck volume of that name
 {Volume "body3"
 	{Box 9.91957 9.4504 5.1193}
 	{Bone "body"}
-	{Position 9.2387	-16.0255	2.52578}
+	{Matrix34	; xrefit 2026-12-10: was Position 9.2387 -16.0255 2.52578
+		0.997614	0	0.069038
+		0	1	0
+		-0.069038	0	0.997614
+		9.042282	-16.0255	2.3238469
+	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living 2cm_flakvierling38.mdl volume "body4" replaces the wreck volume of that name
 {Volume "body4"
 	{Box 9.91957 9.4504 5.1193}
 	{Bone "body"}
-	{Position 9.2387	16.1227	2.52578}
+	{Matrix34	; xrefit 2026-12-10: was Position 9.2387 16.1227 2.52578
+		0.997614	0	0.069038
+		0	1	0
+		-0.069038	0	0.997614
+		9.042282	16.1227	2.3238469
+	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living 2cm_flakvierling38.mdl volume "gun_rot1" replaces the wreck volume of that name
 {Volume "gun_rot1"
 	{Cylinder 6.8923 0.97718}
 	{Bone "gun_rot"}
-	{Matrix34
-		0.941683	0.336501	0
-		-0.336501	0.941683	0
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0.941683 0.336501 0 -0.336501 0.941683 0 0 0 1 0.0376206 0.0666695 8.9271
+		0.9162048	0.40071002	0
+		-0.40071002	0.9162048	0
 		0	0	1
-		0.0376206	0.0666695	8.9271
+		-1.3436472	-0.91006246	8.9271
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living 2cm_flakvierling38.mdl volume "gun_rot2" replaces the wreck volume of that name
 {Volume "gun_rot2"
 	{Cylinder 6.8923 0.97718}
 	{Bone "gun_rot"}
-	{Matrix34
-		0.941683	0.336501	0
-		-0.336501	0.941683	0
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0.941683 0.336501 0 -0.336501 0.941683 0 0 0 1 0.0376206 0.0666695 -0.319457
+		0.9162048	0.40071002	0
+		-0.40071002	0.9162048	0
 		0	0	1
-		0.0376206	0.0666695	-0.319457
+		-1.3436472	-0.91006246	-0.319457
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living 2cm_flakvierling38.mdl volume "lafet" replaces the wreck volume of that name
 {Volume "lafet"
 	{Box 47.3046 48.5175 8.89488}
 	{Bone "lafet"}
-	{Position -2.70954	-0.272339	2.76738}
+	{Matrix34	; xrefit 2026-12-10: was Position -2.70954 -0.272339 2.76738
+		0.99166643	0	-0.12883477
+		0	1	0
+		0.12883477	0	0.99166643
+		-4.541957	-0.272339	-6.36596
+	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living 2cm_flakvierling38.mdl volume "shield1" replaces the wreck volume of that name
 {Volume "shield1"
 	{Box 0.702292 17.0576 17.266}
 	{Bone "shield1"}
-	{Matrix34
-		0	1	0
-		0	0	1
-		1	0	0
-		8.03926	-0.027535	3.19735
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0 1 0 0 0 1 1 0 0 8.03926 -0.027535 3.19735
+		0.20716436	0.22685182	0.951641
+		0.2549915	-0.951641589	0.171342
+		0.94449043	0.2071646	-0.254992
+		-7.0907926	56.438618	-8.80625
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living 2cm_flakvierling38.mdl volume "shield8" replaces the wreck volume of that name
 {Volume "shield8"
 	{Box 0.717627 15.1196 14.4347}
 	{Bone "shield1"}
-	{Matrix34
-		0	0.914508	0.404568
-		0	-0.404568	0.914508
-		1	0	0
-		9.60938	-3.03728	18.3414
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0 0.914508 0.404568 0 -0.404568 0.914508 1 0 0 9.60938 -3.03728 18.3414
+		0.292614865	-0.17754593	0.9396028
+		0.1493797	-0.9620608	-0.22830987
+		0.94449043	0.2071646	-0.254992
+		-2.36973704	41.66942	-9.476003
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living 2cm_flakvierling38.mdl volume "shield9" replaces the wreck volume of that name
 {Volume "shield9"
 	{Box 0.717627 15.1196 14.4347}
 	{Bone "shield2"}
-	{Matrix34
-		0.00885217	0.914465	0.404568
-		-0.0039161	-0.404549	0.914508
-		-0.999953	0.00967973	0
-		9.58618	-3.11639	18.3414
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0.00885217 0.914465 0.404568 -0.0039161 -0.404549 0.914508 -0.999953 0.00967973 0 9.58618 -3.11639 18.3414
+		0.20212354	0.6752713	0.7093331
+		0.413706	-0.71535955	0.5631234
+		-0.8876897	-0.17963556	0.42395531
+		17.134	-8.7935555	9.253448
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living 2cm_flakvierling38.mdl volume "shield" replaces the wreck volume of that name
 {Volume "shield"
 	{Box 0.702292 17.0576 17.266}
 	{Bone "shield2"}
-	{Matrix34
-		0.00967978	0.999953	0
-		0	0	1
-		-0.999953	0.00967978	0
-		8.23444	-0.0934022	3.19736
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0.00967978 0.999953 0 0 0 1 -0.999953 0.00967978 0 8.23444 -0.0934022 3.19736
+		0.01747144	0.9069525	0.42086903
+		0.4601101	-0.3810088	0.8019542
+		-0.8876897	-0.17963551	0.42395533
+		8.992815	-0.5418976	-1.039207
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living 2cm_flakvierling38.mdl volume "turret1" replaces the wreck volume of that name
 {Volume "turret1"
 	{Box 13.4369 24.1102 10.0062}
 	{Bone "turret"}
-	{Matrix34
-		1	0	0
-		0	0	1
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 1 0 0 0 0 1 0 -1 0 -1.305 0.340492 11.3367
+		0.997614	0	0.069038
+		-0.069038	0	0.997614
 		0	-1	0
-		-1.305	0.340492	11.3367
+		-2.3927695	0.340492	10.366736
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living 2cm_flakvierling38.mdl volume "turret2" replaces the wreck volume of that name
 {Volume "turret2"
 	{Box 8.10028 14.2946 9.72034}
 	{Bone "turret"}
-	{Matrix34
-		1	0	0
-		0	0	1
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 1 0 0 0 0 1 0 -1 0 9.35693 0.278599 7.57249
+		0.997614	0	0.069038
+		-0.069038	0	0.997614
 		0	-1	0
-		9.35693	0.278599	7.57249
+		8.5035946	0.278599	7.347586
 	}
 }

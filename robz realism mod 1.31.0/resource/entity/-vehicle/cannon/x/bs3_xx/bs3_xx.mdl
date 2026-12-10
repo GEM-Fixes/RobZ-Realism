@@ -1,6 +1,14 @@
 ;Exported by: Mauzer
 ;Date:        Tue Sep 20 15:41:03 2011
 ;File:        E:\Autodesk\Low poly\freelance\DMS\Cannon\BS-3\BS-3_xx.max
+; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
+;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
+;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
+; Was: bone frames that no longer match the live model /entity/-vehicle/cannon/bs3/bs3.mdl, so the game drew these
+;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
+; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
+;   other bones and the volumes keep their place. Each changed matrix says what it was.
+;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
 {Skeleton
 	{bone "basis"
 		{Orientation
@@ -22,10 +30,10 @@
 				}
 				{limits -29 29}
 				{speed 0.005}
-				{Matrix34
-					0.999749	-0.0186447	-0.0124294
-					0.0181995	0.999221	-0.0350129
-					0.0130725	0.0347779	0.99931
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 0.999749 -0.0186447 -0.0124294 0.0181995 0.999221 -0.0350129 0.0130725 0.0347779 0.99931 1.71048 -0.000244141 -3.10273
+					1	0	0
+					0	1	0
+					0	0	1
 					1.71048	-0.000244141	-3.10273
 				}
 				{VolumeView "turret.ply"}
@@ -36,20 +44,20 @@
 					}
 					{limits -5 45}
 					{speed 0.006}
-					{Matrix34
-						0.995696	-0.0429933	-0.0820996
-						0.0870114	0.128726	0.987856
-						-0.0319028	-0.990748	0.131913
-						-6.22942	-0.0094793	11.9025
+					{Matrix34	; xrefit 2026-12-10: was Matrix34 0.995696 -0.0429933 -0.0820996 0.0870114 0.128726 0.987856 -0.0319028 -0.990748 0.131913 -6.22942 -0.0094793 11.9025
+						1	0	0
+						0	0	1
+						0	-1	0
+						-4.6842	-0.00947952	11.9025
 					}
 					{VolumeView "gun_rot.ply"}
 					{bone "part6"
 						{parameters "ID=gun;"}
-						{Matrix34
-							1	0	0
-							0	0	-1
-							0	1	0
-							25.5403	1.68501	0.00350833
+						{Matrix34	; xrefit 2026-12-10: was Matrix34 1 0 0 0 0 -1 0 1 0 25.5403 1.68501 0.00350833
+							0.99359038	-0.09291354	0.06437951
+							0.04820148	-0.16690747	-0.9847937
+							0.102246057	0.9815858	-0.16135898
+							24.160479	-0.64892496	0.84573834
 						}
 						{VolumeView "part6.ply"}
 					}
@@ -58,11 +66,11 @@
 						{animation
 							{sequence "break" {file "gun_b.anm"} {speed 0.6}}
 						}
-						{Matrix34
-							0.999994	0.00179005	-0.00288886
-							-0.00175373	0.99992	0.0125225
-							0.00291106	-0.0125173	0.999918
-							-0.0144496	-0.0360107	0.16103
+						{Matrix34	; xrefit 2026-12-10: was Matrix34 0.999994 0.00179005 -0.00288886 -0.00175373 0.99992 0.0125225 0.00291106 -0.0125173 0.999918 -0.0144496 -0.0360107 0.16103
+							0.9939067	-0.0916380622	0.061245355
+							0.09989178	0.9837603	-0.14912689
+							-0.046584969	0.15433651	0.9869202
+							-1.41403432	0.062419207	-0.3666355
 						}
 						{VolumeView "part7.ply"}
 					}
@@ -80,20 +88,20 @@
 					{animation
 						{sequence "break" {file "turret_b.anm"} {speed 0.9}}
 					}
-					{Matrix34
-						0.999996	0.0020585	0.00193357
-						-0.00208282	0.999918	0.0126601
-						-0.00190735	-0.0126641	0.999918
-						-9.67844	10.5378	11.478
+					{Matrix34	; xrefit 2026-12-10: was Matrix34 0.999996 0.0020585 0.00193357 -0.00208282 0.999918 0.0126601 -0.00190735 -0.0126641 0.999918 -9.67844 10.5378 11.478
+						0.9998077	-0.016520483	-0.010569189
+						0.01628121	0.9996182	-0.022332776
+						0.0109340765	0.022156376	0.9996952
+						-9.334182	11.109223	11.221418
 					}
 					{VolumeView "part1.ply"}
 				}
 				{bone "part2"
-					{Matrix34
-						1	0	0
-						0	-1	0
-						0	0	1
-						-2.87727	-18.3838	17.2309
+					{Matrix34	; xrefit 2026-12-10: was Matrix34 1 0 0 0 -1 0 0 0 1 -2.87727 -18.3838 17.2309
+						0.999749	-0.0186447	-0.0124294
+						-0.0181995	-0.999221	0.0350129
+						0.0130725	0.0347779	0.99931
+						-2.9858728	-17.71658	17.898444
 					}
 					{VolumeView "part2.ply"}
 				}
@@ -143,11 +151,11 @@
 {Volume "gun2"
 	{Box 8.28992 5.30092 51.7948}
 	{Bone "gun_rot"}
-	{Matrix34
-		0	0	-1
-		0	1	0
-		1	0	0
-		5.21888	-3.41657	-0.021801
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0 0 -1 0 1 0 1 0 0 5.21888 -3.41657 -0.021801
+		0.04820148	-0.16690747	-0.9847937
+		0.102246057	0.9815858	-0.16135898
+		0.99359038	-0.09291354	0.06437951
+		3.4489155	-3.7726528	0.3357165
 	}
 }
 {Volume "part1"
@@ -224,33 +232,33 @@
 {Volume "turret"
 	{Box 9.0 16.0 11.0}
 	{Bone "turret"}
-	{Matrix34
-		0.881819	0	0.471588
-		-0.47159	0	0.881818
-		0	-1	0
-		-1.0	0.0	11.0
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0.881819 0 0.471588 -0.47159 0 0.881818 0 -1 0 -1.0 0.0 11.0
+		0.8877625	-4.0410404e-005	0.4603021
+		-0.45994407	0.03946043	0.88707113
+		-0.0181995	-0.999221	0.0350129
+		-0.8559515	0.4012016	11.004839
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living bs3.mdl volume "gun" added
 {Volume "gun"
 	{Cylinder 2.28043 113.055}
 	{Bone "gun_rot"}
-	{Matrix34
-		0	0	-1
-		0	1	0
-		1	0	0
-		44.8853	1.685	0.00350428
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0 0 -1 0 1 0 1 0 0 44.8853 1.685 0.00350428
+		0.04820148	-0.16690747	-0.9847937
+		0.102246057	0.9815858	-0.16135898
+		0.99359038	-0.09291354	0.06437951
+		43.381484	-2.4463478	2.0911576
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living bs3.mdl volume "shield" added; .vol turret.vol copied as turret_live.vol
 {Volume "shield"
 	{Polyhedron "turret_live.vol"}
 	{Bone "turret"}
-	{Matrix34
-		0	1	0
-		-0.529919	0	0.848048
-		0.848048	0	0.529919
-		6.20882	0.0148329	13.8418
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0 1 0 -0.529919 0 0.848048 0.848048 0 0.529919 6.20882 0.0148329 13.8418
+		0.0181995	0.999221	-0.0350129
+		-0.5186999	0.03937351	0.85404942
+		0.8547625	0.00261786944	0.51901263
+		6.3884785	0.3804485	13.754558
 	}
 }
 ; 2026-12-04 owner: "check that all entities have the correct obstacle sizes (the ones used only for pathfinding)" and "Make sure they dont block entities from walking up to them in direct control though"

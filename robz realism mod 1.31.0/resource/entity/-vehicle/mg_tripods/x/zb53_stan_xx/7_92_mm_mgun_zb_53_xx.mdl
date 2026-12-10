@@ -1,6 +1,14 @@
 ;Exported by: Sergey
 ;Date:        Wed Sep 05 13:47:34 2012
 ;File:        D:\Documents\3dsmax\scenes\ZB-53\zb-309_xx.max
+; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
+;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
+;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
+; Was: bone frames that no longer match the live model /entity/-vehicle/mg_tripods/zb53_stan/7_92_mm_mgun_zb_53.mdl, so the game drew these
+;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
+; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
+;   other bones and the volumes keep their place. Each changed matrix says what it was.
+;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
 {Skeleton
 	{bone "basis"
 		{Orientation
@@ -10,22 +18,27 @@
 		}
 		{bone "stan"
 			{parameters "ID=stan;"}
-			{Position 6.16451	0.496323	0.903148}
+			{Matrix34	; xrefit 2026-12-10: was Position 6.16451 0.496323 0.903148
+				1	0	0
+				0	1	0
+				0	0	1
+				6.16451	0.496323	7.98424
+			}
 			{VolumeView "stan.ply"}
 			{bone "support1"
-				{Matrix34
-					0.0189914	-0.00412087	-0.999811
-					-0.977074	0.212012	-0.0194333
-					0.212052	0.977259	0
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 0.0189914 -0.00412087 -0.999811 -0.977074 0.212012 -0.0194333 0.212052 0.977259 0 0.334994 -0.49941 -0.533055
+					0.793361	0	0.608752
+					0.608752	0	-0.793361
+					0	1	0
 					0.334994	-0.49941	-0.533055
 				}
 				{VolumeView "support1.ply"}
 			}
 			{bone "support3"
-				{Matrix34
-					0.0245836	-0.0262731	0.999352
-					0.682796	-0.729722	-0.035981
-					0.730195	0.683239	0
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 0.0245836 -0.0262731 0.999352 0.682796 -0.729722 -0.035981 0.730195 0.683239 0 -7.6989 2.6534 -0.850412
+					0.736831	-0.268185	-0.62061
+					-0.583183	0.212261	-0.784119
+					0.34202	0.939693	0
 					-7.6989	2.6534	-0.850412
 				}
 				{VolumeView "support3.ply"}
@@ -47,5 +60,10 @@
 	{able {obstacle 0}}	; 2026-12-04 owner: "check that all entities have the correct obstacle sizes (the ones used only for pathfinding)" and "Make sure they dont block entities from walking up to them in direct control though" - flat wreck, men step over it: obstacle off (before: on, wreck obstacle box 0.62 x 0.48 at 0.07,0.00 axis 0)
 	{Box 12.3206 9.62546 1.25131}
 	{Bone "stan"}
-	{Position -4.75696	-0.560309	0.158305}
+	{Matrix34	; xrefit 2026-12-10: was Position -4.75696 -0.560309 0.158305
+		1	0	0
+		0	1	0
+		0	0	1
+		-4.75696	-0.560309	-6.922787
+	}
 }

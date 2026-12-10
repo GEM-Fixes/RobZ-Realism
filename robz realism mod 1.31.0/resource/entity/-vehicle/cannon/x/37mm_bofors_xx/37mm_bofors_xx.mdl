@@ -1,6 +1,14 @@
 ;Exported by: Kislov_A
 ;Date:        Fri Dec 05 15:32:37 2008
 ;File:        E:\Black\DESIGN~1\EXPORT~1\A2FD~1\models\37-BOF~1\001_37~3\37-BOF~1.MAX
+; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
+;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
+;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
+; Was: bone frames that no longer match the live model /entity/-vehicle/cannon/37mm_bofors/37mm_bofors.mdl, so the game drew these
+;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
+; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
+;   other bones and the volumes keep their place. Each changed matrix says what it was.
+;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
 {Skeleton
 	{bone revolute "basis"
 		{Orientation
@@ -14,10 +22,10 @@
 			{VolumeView "body.ply"}
 			{bone "turret"
 				{parameters "id=turret;"}
-				{Matrix34
-					0.951251	-0.167731	0.258819
-					0.173648	0.984808	0
-					-0.254887	0.0449434	0.965926
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 0.951251 -0.167731 0.258819 0.173648 0.984808 0 -0.254887 0.0449434 0.965926 -0.587221 0.853107 1.03998
+					1	0	0
+					0	1	0
+					0	0	1
 					-0.587221	0.853107	1.03998
 				}
 				{VolumeView "turret.ply"}
@@ -127,11 +135,11 @@
 {Volume "turret"
 	{Polyhedron "turret_live.vol"}
 	{Bone "turret"}
-	{Matrix34
-		1	0	0
-		0	0	1
-		0	-1	0
-		6.53423	7.07624	3.09289
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 1 0 0 0 0 1 0 -1 0 6.53423 7.07624 3.09289
+		0.951251	-0.167731	0.258819
+		-0.254887	0.0449434	0.965926
+		-0.173648	-0.984808	0
+		6.6561303	6.0117498	4.6786857
 	}
 }
 ; 2026-12-04 owner: "check that all entities have the correct obstacle sizes (the ones used only for pathfinding)" and "Make sure they dont block entities from walking up to them in direct control though"

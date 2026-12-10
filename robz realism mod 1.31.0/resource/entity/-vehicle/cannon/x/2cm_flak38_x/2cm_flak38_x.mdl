@@ -1,6 +1,14 @@
 ;Exported by: skr
 ;Date:        Sun Sep 08 16:57:31 2013
 ;File:        D:\Documents\3dsmax\scenes\2cm Flak 38\Flak38_x.max
+; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
+;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
+;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
+; Was: bone frames that no longer match the live model /entity/-vehicle/cannon/2cm_flak38/2cm_flak38.mdl, so the game drew these
+;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
+; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
+;   other bones and the volumes keep their place. Each changed matrix says what it was.
+;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
 {Skeleton
 	{bone "basis"
 		{Orientation
@@ -10,13 +18,13 @@
 		}
 		{bone "body"
 			{parameters "ID=body;"}
-			{Matrix34
+			{Matrix34	; xrefit 2026-12-10: was Matrix34 0 1 0 -1 0 0 0 0 1 -8.93501 -0.0737228 -0.0659838
 				0	1	0
 				-1	0	0
 				0	0	1
-				-8.93501	-0.0737228	-0.0659838
+				26.181	-0.0737228	-0.0659838
 			}
-			{VolumeView "body.ply"}
+			{VolumeView "body_fit_2cm_flak38_body.ply"}
 			{bone revolute "turret"
 				{parameters "ID=turret;"}
 				{limits -180 180}
@@ -27,46 +35,46 @@
 					0	0	1
 					0	-3.44526	3.87333
 				}
-				{VolumeView "turret.ply"}
+				{VolumeView "turret_fit_2cm_flak38_turret.ply"}
 				{bone revolute "gun_rot"
 					{parameters "ID=gun;"}
 					{limits -10 60}
 					{speed 0.03}
-					{Matrix34
-						0.955054	0	-0.296432
-						-0.296432	0	-0.955054
+					{Matrix34	; xrefit 2026-12-10: was Matrix34 0.955054 0 -0.296432 -0.296432 0 -0.955054 0 1 0 6.44113 0 10.2502
+						1	0	0
+						0	0	-1
 						0	1	0
 						6.44113	0	10.2502
 					}
-					{VolumeView "gun_rot.ply"}
+					{VolumeView "gun_rot_fit_2cm_flak38_gun_rot.ply"}
 					{bone "gun"
 						{parameters "ID=gun;"}
 						{Position 0	0	0}
-						{VolumeView "gun.ply"}
+						{VolumeView "gun_fit_2cm_flak38_gun.ply"}
 						{bone "magazine1_00"
 							{Position -0.159526	0	-0.357265}
-							{VolumeView "magazine1_00.ply"}
+							{VolumeView "magazine1_00_fit_2cm_flak38_magazine1_00.ply"}
 						}
 						{bone "barrel"
 							{parameters "ID=gun;"}
 							{Position 0	0	0}
-							{VolumeView "barrel.ply"}
+							{VolumeView "barrel_fit_2cm_flak38_barrel.ply"}
 						}
 					}
 					{bone "shield3"
 						{parameters "ID=turret;"}
-						{VolumeView "shield3.ply"}
+						{VolumeView "shield3_fit_2cm_flak38_shield3.ply"}
 					}
 				}
 				{bone "shield2"
 					{parameters "ID=shield;"}
-					{Matrix34
+					{Matrix34	; xrefit 2026-12-10: was Matrix34 0 1 0 0.322962 0 0.946412 0.946412 0 -0.322962 -0.252692 -8.98763 14.8287
 						0	1	0
-						0.322962	0	0.946412
-						0.946412	0	-0.322962
-						-0.252692	-8.98763	14.8287
+						0	0	1
+						1	0	0
+						0	0	0
 					}
-					{VolumeView "shield2.ply"}
+					{VolumeView "shield2_fit_2cm_flak38_shield2.ply"}
 				}
 				{bone "shield"
 					{parameters "ID=shield;"}
@@ -75,7 +83,7 @@
 						0	0	1
 						1	0	0
 					}
-					{VolumeView "shield.ply"}
+					{VolumeView "shield_fit_2cm_flak38_shield.ply"}
 					{bone "regiment_ger_01"
 						{Matrix34
 							1	0	0
@@ -83,7 +91,7 @@
 							0	0.973575	0.228367
 							11.8218	14.7984	11.0687
 						}
-						{VolumeView "regiment_ger_01.ply"}
+						{VolumeView "regiment_ger_01_fit_2cm_flak38_regiment_ger_01.ply"}
 					}
 				}
 				{bone "magazine2_00"
@@ -93,16 +101,16 @@
 						1	0	0
 						-1.81669	5.7281	8.48177
 					}
-					{VolumeView "magazine2_00.ply"}
+					{VolumeView "magazine2_00_fit_2cm_flak38_magazine2_00.ply"}
 				}
 			}
 		}
 		{bone "lafet"
-			{Matrix34
+			{Matrix34	; xrefit 2026-12-10: was Matrix34 0.923234 0 0.384237 0 1 0 -0.384237 0 0.923234 -51.2502 -0.95228 8.27141
 				0.923234	0	0.384237
 				0	1	0
 				-0.384237	0	0.923234
-				-51.2502	-0.95228	8.27141
+				-16.1342	-0.95228	8.27141
 			}
 			{VolumeView "lafet.ply"}
 			{bone "pivot_front"

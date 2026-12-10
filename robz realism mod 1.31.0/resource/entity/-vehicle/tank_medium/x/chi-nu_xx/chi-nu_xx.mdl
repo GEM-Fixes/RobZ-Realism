@@ -1,6 +1,14 @@
 ;Exported by: dementor
 ;Date:        Fri Oct 17 16:04:34 2008
 ;File:        D:\ASL7000\-Model-\Chi Nu\chi nu_xx.max
+; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
+;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
+;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
+; Was: bone frames that no longer match the live model /entity/-vehicle/tank_medium/chi-nu/chi-nu.mdl, so the game drew these
+;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
+; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
+;   other bones and the volumes keep their place. Each changed matrix says what it was.
+;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
 {Skeleton
 	{bone "basis"
 		{Orientation
@@ -13,11 +21,11 @@
 			{animation
 				{sequence "break" {file "body_b.anm"}}
 			}
-			{Matrix34
-				0.995371	0.0776587	-0.0566283
-				-0.081292	0.994571	-0.064961
-				0.0512761	0.0692636	0.99628
-				-7.26055	-0.630668	16.143
+			{Matrix34	; xrefit 2026-12-10: was Matrix34 0.995371 0.0776587 -0.0566283 -0.081292 0.994571 -0.064961 0.0512761 0.0692636 0.99628 -7.26055 -0.630668 16.143
+				1	0	0
+				0	1	0
+				0	0	1
+				-7.26055	-0.630668	20.4573
 			}
 			{VolumeView "body.ply"}
 			{bone revolute "turret"
@@ -25,11 +33,11 @@
 				{animation
 					{sequence "break" {file "turret_b.anm"}}
 				}
-				{Matrix34
-					0.766045	-0.642788	0
-					0.642788	0.766044	0
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 0.766045 -0.642788 0 0.642788 0.766044 0 0 0 1 -0.563758 -0.486056 11.8837
+					1	0	0
+					0	1	0
 					0	0	1
-					-0.563758	-0.486056	11.8837
+					4.54572	-0.486056	11.8837
 				}
 				{VolumeView "turret.ply"}
 				{bone revolute "gun_rot"
@@ -37,11 +45,11 @@
 					{animation
 						{sequence "break" {file "gun_b.anm"} {speed 0.9}}
 					}
-					{Matrix34
-						0.95248	-0.17978	-0.245888
-						0.248077	-0.0105668	0.968683
-						-0.176748	-0.98365	0.0345346
-						14.773	0.486055	6.56949
+					{Matrix34	; xrefit 2026-12-10: was Matrix34 0.95248 -0.17978 -0.245888 0.248077 -0.0105668 0.968683 -0.176748 -0.98365 0.0345346 14.773 0.486055 6.56949
+						1	0	0
+						0	0	1
+						0	-1	0
+						14.773	0.486053	6.56948
 					}
 					{VolumeView "gun_rot.ply"}
 					{bone "gun"
@@ -60,11 +68,11 @@
 				}
 				{bone "cover2"
 					{parameters "ID=turret;"}
-					{Matrix34
-						-0.936376	0	0.351
+					{Matrix34	; xrefit 2026-12-10: was Matrix34 -0.936376 0 0.351 0 1 0 -0.351 0 -0.936376 -7.86921 -7.49688 19.4359
+						1	0	0
 						0	1	0
-						-0.351	0	-0.936376
-						-7.86921	-7.49688	19.4359
+						0	0	1
+						-7.86921	-7.49687	19.4359
 					}
 					{VolumeView "cover2.ply"}
 				}
@@ -75,6 +83,12 @@
 			}
 			{bone revolute "mgun1"
 				{parameters "ID=mgun1;"}
+				{Matrix34	; xrefit 2026-12-10: was no placement (identity)
+					0	0	-1
+					0	1	0
+					1	0	0
+					32.5301	7.85109	7.64402
+				}
 				{VolumeView "mgun1.ply"}
 			}
 			{bone revolute "wheell1"
@@ -272,41 +286,66 @@
 {Volume "body1"
 	{Polyhedron "body1_live.vol"}
 	{Bone "body"}
-	{Position 0.0	0.0	0.0}
+	{Matrix34	; xrefit 2026-12-10: was Position 0.0 0.0 0.0
+		0.995371	0.0776587	-0.0566283
+		-0.081292	0.994571	-0.064961
+		0.0512761	0.0692636	0.99628
+		0	0	-4.3143
+	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living chi-nu.mdl volume "body2" replaces the wreck volume of that name
 {Volume "body2"
 	{Polyhedron "body2.vol"}
 	{Bone "body"}
-	{Position 0.0	0.0	0.0}
+	{Matrix34	; xrefit 2026-12-10: was Position 0.0 0.0 0.0
+		0.995371	0.0776587	-0.0566283
+		-0.081292	0.994571	-0.064961
+		0.0512761	0.0692636	0.99628
+		0	0	-4.3143
+	}
 }
 {Volume "crew"
 	{Box 11.4391 13.4686 25.2767}
 	{Bone "body"}
-	{Position 1.47958	0.545881	12.1603}
+	{Matrix34	; xrefit 2026-12-10: was Position 1.47958 0.545881 12.1603
+		0.995371	0.0776587	-0.0566283
+		-0.081292	0.994571	-0.064961
+		0.0512761	0.0692636	0.99628
+		2.051888	1.5000858	7.6815166
+	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living chi-nu.mdl volume "engine" replaces the wreck volume of that name
 {Volume "engine"
 	{Box 36.0 26.0 18.0}
 	{Bone "engine"}
-	{Position -30.0	0.0	1.0}
+	{Matrix34	; xrefit 2026-12-10: was Position -30.0 0.0 1.0
+		0.995371	0.0776587	-0.0566283
+		-0.081292	0.994571	-0.064961
+		0.0512761	0.0692636	0.99628
+		-29.809854	-2.2604974	-1.619171
+	}
 }
 ; 2026-12-03 wreck job 5 (owner: "121.2 keep the old gun volumes and adjust their thickness then"): original wreck volume "gun" back (the living copy of wreck job 4 differed: size, matrix); figure in the wreck def
 {Volume "gun"
 	{Cylinder 1.98822 45.8093}
 	{Bone "gun"}
-	{Matrix34
-		0	1	0
-		0	0	1
-		1	0	0
-		45.8743	-0.059792	19.3247
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0 1 0 0 0 1 1 0 0 45.8743 -0.059792 19.3247
+		0.7103316	0.6936583	-0.11944732
+		0.2456889	-0.08532078	0.9655872
+		0.6595973	-0.71523283	-0.23102943
+		30.429353	-26.529256	8.781423
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living chi-nu.mdl volume "inventory" replaces the wreck volume of that name
 {Volume "inventory"
 	{Box 10.0 6.0 12.0}
 	{Bone "body"}
-	{Position 6.0	-10.0	-3.0}
+	{Matrix34	; xrefit 2026-12-10: was Position 6.0 -10.0 -3.0
+		0.995371	0.0776587	-0.0566283
+		-0.081292	0.994571	-0.064961
+		0.0512761	0.0692636	0.99628
+		6.6313177	-9.687549	-6.9933
+	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living chi-nu.mdl volume "trackleft" replaces the wreck volume of that name
 {Volume "trackleft"
@@ -324,19 +363,34 @@
 {Volume "turret"
 	{Polyhedron "turret_live.vol"}
 	{Bone "turret"}
-	{Position 0.0	0.3	0.0}
+	{Matrix34	; xrefit 2026-12-10: was Position 0.0 0.3 0.0
+		0.8147525	-0.57980825	-0.0016236748
+		0.57753929	0.8118032	-0.08616298
+		0.0512761	0.0692636	0.99628
+		-4.2847443	1.0255069	-4.320857
+	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living chi-nu.mdl volume "body3" added
 {Volume "body3"
 	{Polyhedron "body3.vol"}
 	{Bone "body"}
-	{Position 0.0	0.0	0.0}
+	{Matrix34	; xrefit 2026-12-10: was Position 0.0 0.0 0.0
+		0.995371	0.0776587	-0.0566283
+		-0.081292	0.994571	-0.064961
+		0.0512761	0.0692636	0.99628
+		0	0	-4.3143
+	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living chi-nu.mdl volume "mantlet" added
 {Volume "mantlet"
 	{Polyhedron "mantlet.vol"}
 	{Bone "turret"}
-	{Position 0.0	0.3	0.0}
+	{Matrix34	; xrefit 2026-12-10: was Position 0.0 0.3 0.0
+		0.8147525	-0.57980825	-0.0016236748
+		0.57753929	0.8118032	-0.08616298
+		0.0512761	0.0692636	0.99628
+		-4.2847443	1.0255069	-4.320857
+	}
 }
 ; 2026-12-04 owner: "check that all entities have the correct obstacle sizes (the ones used only for pathfinding)" and "Make sure they dont block entities from walking up to them in direct control though"
 ; wreck obstacle set to the wreck footprint box 6.02 x 3.01 m, turns with the wreck; before: auto fit box 5.67 x 3.56 at -0.32,0.47 axis 0 (hull footprint 6.02 x 3.01 m (fill 0.79))

@@ -2,6 +2,14 @@
 ;Model created by: <your name here>
 ;PLY Geometry by: <insert modeler name>
 ;VOL Geometry by: <insert modeler name>
+; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
+;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
+;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
+; Was: bone frames that no longer match the live model /entity/-vehicle/btr/lancia1zm/lancia1zm.mdl, so the game drew these
+;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
+; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
+;   other bones and the volumes keep their place. Each changed matrix says what it was.
+;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
 {Skeleton
     {bone "Basis"
         {Orientation
@@ -91,7 +99,12 @@
             {bone revolute "turret"
                 {parameters "ID=turret;"}
                 {speed 0.0090}
-                {Position -18.6700 0.1400 18.2300}
+                {Matrix34	; xrefit 2026-12-10: was Position -18.6700 0.1400 18.2300
+                	1	0	0
+                	0	1	0
+                	0	0	1
+                	-18.5903	1.041	24.63
+                }
                 {VolumeView "turret.ply"}
                 {bone revolute "mgun1"
                     {parameters "ID=mgun1;"}
@@ -103,7 +116,7 @@
                         0.0000 1.0000 -0.0052
                         11.0400 -11.2323 23.0191
                     }
-                    {VolumeView "fiat_mg.ply"}
+                    {VolumeView "fiat_mg_fit_lancia1zm_mgun1.ply"}
                 }
                 {bone revolute "mgun2"
                     {parameters "ID=mgun2;"}
@@ -115,18 +128,18 @@
                         0.0000 1.0000 -0.0003
                         11.0400 9.8980 23.0493
                     }
-                    {VolumeView "fiat_mg.ply"}
+                    {VolumeView "fiat_mg_fit_lancia1zm_mgun2.ply"}
                 }
             }
             {bone socket "mgun3"
                 {parameters "ID=body;"}
                 {limits 20}
 	{terminator}
-                {Matrix34
-                    0 	-1 	0
-                    0 	0 	1
-                    -1 	0 	0
-                    -56.6902 0 26.8
+                {Matrix34	; xrefit 2026-12-10: was Matrix34 0 -1 0 0 0 1 -1 0 0 -56.6902 0 26.8
+                	0	-1	0
+                	0	0	1
+                	-1	0	0
+                	-56.6105	0.901	33.2
                 }
                 {VolumeView "fiat_mg1.ply"}
             }
@@ -168,7 +181,12 @@
 {Volume "turret"
     {Cylinder 17.50000 10.00000}
     {Bone "turret"}
-    {Position -0.1000 0.0000 24.3000}
+    {Matrix34	; xrefit 2026-12-10: was Position -0.1000 0.0000 24.3000
+    	1	0	0
+    	0	1	0
+    	0	0	1
+    	-0.1797	-0.901	17.9
+    }
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living lancia1zm.mdl volume "wheelleft1" replaces the wreck volume of that name
 {Volume "wheelleft1"

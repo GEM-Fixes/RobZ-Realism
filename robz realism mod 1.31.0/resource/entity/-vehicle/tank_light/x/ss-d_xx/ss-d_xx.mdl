@@ -1,6 +1,14 @@
 ;Exported by: Micha
 ;Date:        Tue Jul 15 14:44:55 2008
 ;File:        \\192.168.0.150\meshes\soldiers_meshes\japan\ss-d\exporter_ss_d_xx.max
+; 2026-12-10 xrefit (job xrefit, wave24). Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the
+;   model in ways, without updating the x files, to where it breaks the mesh. Only update the x and xx files of these
+;   models to fix them". Owner 2026-12-10: "This likely applies to all the other models that had issues and possibly more".
+; Was: bone frames that no longer match the live model /entity/-vehicle/tank_light/ss-d/ss-d.mdl, so the game drew these
+;   meshes off (set_skeleton sync takes the live bone frames; component damage draws the x mesh on the live bone).
+; Now: bones with a live namesake have the live frames, their meshes are re-based into them (same place as built);
+;   other bones and the volumes keep their place. Each changed matrix says what it was.
+;   Old file kept outside the mod: E:/RobZ Realism/backups/xrefit-2026-12-09/.
 {Skeleton
 	{bone "basis"
 		{Orientation
@@ -10,10 +18,10 @@
 		}
 		{bone "body"
 			{parameters "ID=body;"}
-			{Matrix34
-				0.995589	-0.0417988	-0.083998
-				0.0400871	0.998955	-0.0219624
-				0.0848283	0.0184983	0.996224
+			{Matrix34	; xrefit 2026-12-10: was Matrix34 0.995589 -0.0417988 -0.083998 0.0400871 0.998955 -0.0219624 0.0848283 0.0184983 0.996224 0.0526775 -0.420313 20.4107
+				1	0	0
+				0	1	0
+				0	0	1
 				0.0526775	-0.420313	20.4107
 			}
 			{VolumeView "body.ply"}
@@ -49,10 +57,10 @@
 			}
 			{bone revolute "fork"
 				{parameters "ID=fork;"}
-				{Matrix34
-					-0.791907	-0.063732	-0.607307
-					0.604532	0.0585236	-0.794428
-					0.0861724	-0.99625	-0.00781739
+				{Matrix34	; xrefit 2026-12-10: was Matrix34 -0.791907 -0.063732 -0.607307 0.604532 0.0585236 -0.794428 0.0861724 -0.99625 -0.00781739 39.9967 0.576721 -1.56805
+					-0.939693	0	-0.34202
+					0.34202	0	-0.939693
+					0	-1	0
 					39.9967	0.576721	-1.56805
 				}
 				{VolumeView "fork.ply"}
@@ -600,100 +608,110 @@
 {Volume "body1"
 	{Polyhedron "body1_live.vol"}
 	{Bone "body"}
-	{Matrix34
-		-1	0	0
-		0	-1	0
-		0	0	1
-		0.073096	0.00864294	-0.287029
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 -1 0 0 0 -1 0 0 0 1 0.073096 0.00864294 -0.287029
+		-0.995589	0.0417988	0.083998
+		-0.0400871	-0.998955	0.0219624
+		0.0848283	0.0184983	0.996224
+		0.048771862	0.0002690345	-0.29227492
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living ss-d.mdl volume "body2" replaces the wreck volume of that name; .vol body2.vol copied as body2_live.vol
 {Volume "body2"
 	{Polyhedron "body2_live.vol"}
 	{Bone "body"}
-	{Matrix34
-		-1	0	0
-		0	-1	0
-		0	0	1
-		0.0730963	0.00864294	-0.287029
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 -1 0 0 0 -1 0 0 0 1 0.0730963 0.00864294 -0.287029
+		-0.995589	0.0417988	0.083998
+		-0.0400871	-0.998955	0.0219624
+		0.0848283	0.0184983	0.996224
+		0.04877216	0.00026902195	-0.29227494
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living ss-d.mdl volume "body3" replaces the wreck volume of that name; .vol body3.vol copied as body3_live.vol
 {Volume "body3"
 	{Polyhedron "body3_live.vol"}
 	{Bone "body"}
-	{Matrix34
-		-1	0	0
-		0	-1	0
-		0	0	1
-		0.073096	0.0086427	-0.287029
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 -1 0 0 0 -1 0 0 0 1 0.073096 0.0086427 -0.287029
+		-0.995589	0.0417988	0.083998
+		-0.0400871	-0.998955	0.0219624
+		0.0848283	0.0184983	0.996224
+		0.04877185	0.00026879474	-0.29227491
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living ss-d.mdl volume "body4" replaces the wreck volume of that name; .vol body4.vol copied as body4_live.vol
 {Volume "body4"
 	{Polyhedron "body4_live.vol"}
 	{Bone "body"}
-	{Matrix34
-		-1	0	0
-		0	-1	0
-		0	0	1
-		0.073096	0.00864294	-0.287029
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 -1 0 0 0 -1 0 0 0 1 0.073096 0.00864294 -0.287029
+		-0.995589	0.0417988	0.083998
+		-0.0400871	-0.998955	0.0219624
+		0.0848283	0.0184983	0.996224
+		0.048771862	0.0002690345	-0.29227492
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living ss-d.mdl volume "body5" replaces the wreck volume of that name; .vol engine.vol copied as engine_live.vol
 {Volume "body5"
 	{Polyhedron "engine_live.vol"}
 	{Bone "body"}
-	{Matrix34
-		-1	0	0
-		0	-1	0
-		0	0	1
-		-40.8581	0.555676	-2.50375
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 -1 0 0 0 -1 0 0 0 1 -40.8581 0.555676 -2.50375
+		-0.995589	0.0417988	0.083998
+		-0.0400871	-0.998955	0.0219624
+		0.0848283	0.0184983	0.996224
+		-40.86799	2.2165998	0.92549887
 	}
 }
 {Volume "body6"
 	{Cylinder 2.17371 3.22413}
 	{Bone "body"}
-	{Matrix34
-		0	1	0
-		0	0	1
-		1	0	0
-		36.3899	1.12302	8.67425
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0 1 0 0 0 1 1 0 0 36.3899 1.12302 8.67425
+		0.0400871	0.998955	-0.0219624
+		0.0848283	0.0184983	0.996224
+		0.995589	-0.0417988	-0.083998
+		37.010225	-0.23874883	5.560153
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living ss-d.mdl volume "body" replaces the wreck volume of that name; .vol body.vol copied as body_live.vol
 {Volume "body"
 	{Polyhedron "body_live.vol"}
 	{Bone "body"}
-	{Matrix34
-		-1	0	0
-		0	-1	0
-		0	0	1
-		0.0730963	0.00864294	-0.287029
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 -1 0 0 0 -1 0 0 0 1 0.0730963 0.00864294 -0.287029
+		-0.995589	0.0417988	0.083998
+		-0.0400871	-0.998955	0.0219624
+		0.0848283	0.0184983	0.996224
+		0.04877216	0.00026902195	-0.29227494
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living ss-d.mdl volume "engine" replaces the wreck volume of that name
 {Volume "engine"
 	{Box 34.0 18.0 14.0}
 	{Bone "body"}
-	{Position -22.0	0.0	-3.0}
+	{Matrix34	; xrefit 2026-12-10: was Position -22.0 0.0 -3.0
+		0.995589	-0.0417988	-0.083998
+		0.0400871	0.998955	-0.0219624
+		0.0848283	0.0184983	0.996224
+		-22.157443	0.8640787	-1.140716
+	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living ss-d.mdl volume "fork2" replaces the wreck volume of that name
 {Volume "fork2"
 	{Box 2.22881 14.1533 2.04307}
 	{Bone "fork"}
-	{Matrix34
-		0	0	-1
-		0	1	0
-		1	0	0
-		0.0630296	6.36622	-8.96002
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0 0 -1 0 1 0 1 0 0 0.0630296 6.36622 -8.96002
+		0.044811097	-0.009016169	-0.9989554
+		-0.21595576	0.9762276	-0.018498163
+		0.9753746	0.216557838	0.041798785
+		0.50858928	9.213186	-7.3643665
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living ss-d.mdl volume "fork3" replaces the wreck volume of that name
 {Volume "fork3"
 	{Box 2.25904 14.2196 2.34753}
 	{Bone "fork"}
-	{Position 0.0310554	6.45455	9.00238}
+	{Matrix34	; xrefit 2026-12-10: was Position 0.0310554 6.45455 9.00238
+		0.9753746	0.216557838	0.041798785
+		-0.21595576	0.9762276	-0.018498163
+		-0.044811097	0.009016169	0.9989554
+		-0.34658776	9.454444	10.5763
+	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living ss-d.mdl volume "trackleft" replaces the wreck volume of that name
 {Volume "trackleft"
@@ -721,21 +739,21 @@
 {Volume "fork1"
 	{Box 13.248 7.79267 23.3268}
 	{Bone "fork"}
-	{Matrix34
-		0.939693	-0.34202	0
-		0.34202	0.939693	0
-		0	0	1
-		-7.59609	19.7058	-11.0361
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0.939693 -0.34202 0 0.34202 0.939693 0 0 0 1 -7.59609 19.7058 -11.0361
+		0.99041385	-0.130391474	0.04560477
+		0.1306655	0.99142134	-0.0030865741
+		-0.044811097	0.009016169	0.9989554
+		-9.749649	20.55829	-10.0051775
 	}
 }
 ; 2026-12-03 wreck job 4 (owner: "Copy them"): living ss-d.mdl volume "fork" added
 {Volume "fork"
 	{Box 13.248 7.92251 23.9374}
 	{Bone "fork"}
-	{Matrix34
-		0.939693	-0.34202	0
-		0.34202	0.939693	0
-		0	0	1
-		-7.62957	19.6838	11.5736
+	{Matrix34	; xrefit 2026-12-10: was Matrix34 0.939693 -0.34202 0 0.34202 0.939693 0 0 0 1 -7.62957 19.6838 11.5736
+		0.99041385	-0.130391474	0.04560477
+		0.1306655	0.99142134	-0.0030865741
+		-0.044811097	0.009016169	0.9989554
+		-10.790719	20.733417	12.579913
 	}
 }
