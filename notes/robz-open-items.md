@@ -10106,7 +10106,8 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   Not a data fault. Guns with no table at all (152mm_ml20, 155mm_gpf, 155mm_m114 and others):
                   E:/arsenal-tmp/wave25/penfix/records.md.
 
-            N-623 OPEN 2026-12-10 105mm_stuh42_vet HEAT: range 200, table ends at 190 (same fault as the 43.M veteran).
+            N-623 DONE 2026-12-10 (owner: "Yes, fix it"; own heat table to 200 m in the veteran file; card text
+                  rewritten; in the game copy) 105mm_stuh42_vet HEAT: range 200, table ends at 190 (same fault as the 43.M veteran).
                   Found by the scan, not on the owner list, not changed.
 
             N-624 T    2026-12-10 penetration tail fix (BALANCE 0zzzzzzzW): fire a PaK 44 at a plate at 255 to 260 m.

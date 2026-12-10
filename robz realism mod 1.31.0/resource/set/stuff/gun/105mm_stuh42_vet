@@ -1,6 +1,10 @@
 {from "105mm_stuh42"		; "stuh42"
 	{rechargeTime 13.6}
 	{range 200 200}
+	; 2026-12-10 owner: "The drop to 0 at the guns max is likely a bug", "Yes, fix it": the HEAT table of 105mm_stuh42 ends at its range 190; this veteran copy has range 200, so the table gets max 200 here: 115 mm up to 200 m, 0 from 205 m; was 0 from 195 m
+	{parameters "heat"
+		("damage_heat" damage(115) max(200))
+	}
 	("accuracy_grazinghowitzer_high_200m")
 }
 

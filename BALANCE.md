@@ -214,6 +214,8 @@ E:/arsenal-tmp/wave25/penfix/records.md). Not run in the game [T] (N-622 to N-62
 | 75 mm 43.M veteran                | AP          |     210 |      0 |   98.3 | veteran range 210, table kept |
 |                                   | APCR        |     210 |      0 |  111.3 | the plain gun range 200       |
 | 20 mm Solothurn                   | AP          |     170 |      0 |     24 | table cut to 0 at 165         |
+| 105 mm StuH 42 veteran            | HEAT        |     200 |      0 |    115 | veteran range 200, table kept |
+|                                   |             |         |        |        | the plain gun range 190       |
 
 - 0 now starts 5 m past the gun range (265, 215, 175 m), as on the guns that were right. Every shorter range
   keeps its old value. No range, speed or gravity changed.

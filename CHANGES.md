@@ -37,8 +37,9 @@ sturmkampfgruppe then".
   the penetration table now reaches the gun range and is 0 only past it. Values: BALANCE topic 0zzzzzzzW.
 - Sturmkampfgruppe hero card of 1944: halftracks first, each launcher after its halftrack, so the launchers
   arrive hooked on. Same men and vehicles.
-- Five more guns on the list were not the same fault and are not changed (N-622). One more gun with the fault
-  was found and not changed (N-623).
+- Five more guns on the list were not the same fault and are not changed (N-622). One more gun with the fault,
+  the 105 mm StuH 42 veteran (HEAT), was found by the scan and fixed after the owner said "Yes, fix it": 115 mm
+  up to 200 m. A scan of all 549 gun and round pairs now finds none with 0 at its own range.
 - 4 files under resource/set. In the game copy since the entry above. Not seen in the game [T].
 
 ## Buy card descriptions: generated for infantry, vehicles and group cards (2026-12-10)
