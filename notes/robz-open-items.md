@@ -10071,6 +10071,30 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
             N-616 OPEN 2026-12-10 card descriptions for all cards (owner 2026-12-10): plan in
                   notes/robz-card-description-plan.md section 12. Infantry (593 texts) being written; the short
                   formats for vehicles (12.2) and for sequence and group cards (12.3) wait for the owner yes.
+                  Later the same day: owner said yes with changes; 1312 cards written (CHANGES 2026-12-10).
+
+            N-617 OPEN 2026-12-10 card descriptions: 15 cards not written, old text kept: the tool reads their content
+                  as broken (a ")" directly after a member count, as the sequence macros in units/_macros.inc
+                  write it). Being checked against the engine reader. List:
+                  E:/arsenal-tmp/wave25/carddesc/veh/left.md.
+
+            N-618 OPEN 2026-12-10 morser18(ger) and morser18(ger_ss) share the key info/squad/morser18 but would get
+                  different texts; neither was changed. Needs one key per card or one agreed text.
+
+            N-619 OPEN 2026-12-10 34 guns have a penetration table that reaches 0 mm before the longest range of the
+                  gun (PaK 44: 0 at 255 m, range 260 m), so their cards show no penetration; 2 guns have no
+                  longest range set (Goliath). Owner to say if the tables should reach the range. Also in
+                  left.md: 5 rounds no weapon on the vehicle loads, 13 items with no name text.
+
+            N-620 OPEN 2026-12-10 card descriptions, year copies: 27 vehicle and group cards and the infantry cards in
+                  inf/left.md hold different content per year file under one text key; the newest year is
+                  shown in every year. Needs a card split (owner 2026-11-29: "card split").
+
+            N-621 T    2026-12-10 card descriptions in the game: open the info window of one card of each kind (rifle
+                  squad, single buy, hero, tank, towed gun, truck, group card): line breaks, nothing cut off,
+                  no raw keys. Rules the tool inferred and nobody confirmed: class words, armour words (light
+                  under 20 mm hull front, medium under 60, heavy from 60, no slope counted), who counts as a
+                  rider, towing from tags. Penetration is the engine formula as read in code, not measured.
 
 2026-11-30  OPEN. 76 mm lane on the blast test range, in the game since 14:50. Owner 14:47: "test test has
             no 76mm weapons was it deployed correctly?" Answer: the gun and shell files were in; the lane

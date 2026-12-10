@@ -2,10 +2,13 @@
 ; mod part, buy-list order (units read order); above each key: [new|changed] card, cost, contents, tags, units file:line, notes
 ; -- group d16 --
 ; [new] card "csaba40m" cost 220 lvl 1 | soldiers axm_hun_tankman x3, axm_hun_tankcommander | tags 44 | units/axis_minor/vehicles.set:56
-{"csaba40m" "The 40M Csaba is a Hungarian armoured scout car with an 8 mm turret machine gun and 9 mm armour plating. Its crew can dismount a second 8 mm MG to scout on foot."}
+; carddesc v1 987eb6ec 2026-12-10
+{"csaba40m" "Armoured vehicle, light armour | Crew 4\n MGs: coaxial 34/40M Gebauer\n Does: tows guns"}
 ; -- group d17 --
 ; [new] card "csaba39m" cost 280 lvl 1 | soldiers axm_hun_tankman x3, axm_hun_tankcommander | tags 44 | units/axis_minor/vehicles.set:57
-{"csaba39m" "The 39M Csaba is a Hungarian armoured scout car with a 20 mm cannon and an 8 mm machine gun in the turret and 9 mm armour plating. Its crew can dismount a second 8 mm MG to scout on foot."}
+; carddesc v1 f436b005 2026-12-10
+{"csaba39m" "Armoured vehicle, light armour | Crew 4\n Gun: 20mm Solothurn | range 170 m\n Rounds: AP 116, HE 80\n MGs: coaxial 34/40M Gebauer optic\n Does: tows guns"}
 ; -- group d22 --
 ; [new] card "nimrod" cost 320 lvl 1 | soldiers axm_hun_tankman x4, axm_hun_tankcommander | tags 44 medium | units/axis_minor/vehicles.set:63
-{"nimrod" "The 40M Nimrod is a Hungarian anti-aircraft tank based on the Swedish L-62 Anti II. Ineffective against the T-34, it is best used against aircraft and lightly armored vehicles."}
+; carddesc v1 f406fce2 2026-12-10
+{"nimrod" "AA tank, light armour | Crew 5\n Gun: 40mm Bofors 36m | range 170 m | pen 47 mm at 170 m (AP)\n Rounds: AP 316, HE 320\n Notes: open top"}

@@ -2,13 +2,17 @@
 ; mod part, buy-list order (units read order); above each key: [new|changed] card, cost, contents, tags, units file:line, notes
 ; -- group c12 --
 ; [new] card "lefh18_ger2" cost 400 lvl 1 | soldiers vehicle_supporter x2 | vehicles lefh18_ger2 | tags all 44 45 artillery | units/ger2/vehicles_all.set:54 | {info lefh18_ger2}
-{"lefh18_ger2" "The le. FH 18 is the Wehrmacht's standard field howitzer, firing a 15kg projectile nearly 11 kilometres at about 5 rounds per minute."}
+; carddesc v1 7f04fadc 2026-12-10
+{"lefh18_ger2" "Gun | Crew 2\n Gun: 105mm L31 | range 350 m\n Rounds: HEAT 3, HE 8, Smoke 4\n Notes: needs a tow"}
 ; -- group c14 --
 ; [new] card "wespe_ger2" cost 750 lvl 1 | soldiers tankman x3, tankman2 | tags all 44 45 artillery | units/ger2/vehicles_all.set:60
-{"wespe_ger2" "The Wespe is a reliable self-propelled artillery unit mounting the 105 mm leFH 18 howitzer on a Panzer II chassis. It serves alongside the heavier Hummel in armored artillery battalions."}
+; carddesc v1 87910ad0 2026-12-10
+{"wespe_ger2" "Self-propelled gun, medium armour | Crew 4\n Gun: 105mm L31 | range 350 m\n Rounds: HEAT 4, HE 25, Smoke 7\n Notes: open top, no turret"}
 ; -- group c15 --
 ; [new] card "sdkfz138_1" cost 850 lvl 1 | soldiers tankman x3, tankman2 | tags all 44 45 artillery heavyart | units/ger2/vehicles_all.set:61
-{"sdkfz138_1" "The SdKfz 138/1 Grille is a self-propelled artillery vehicle carrying a 15 cm sIG 33 infantry gun on the Czech Panzer 38(t) chassis."}
+; carddesc v1 f9a6051e 2026-12-10
+{"sdkfz138_1" "Self-propelled gun, light armour | Crew 4\n Gun: 150mm siG33 L/11 | range 280 m\n Rounds: HEAT 3, HE 4, Smoke 4\n Notes: open top, no turret"}
 ; -- group c16 --
 ; [new] card "sdkfz251_1_stuka" cost 1500 lvl 1 | soldiers vehicle_supporter x2 | tags all 44 45 artillery heavyart | units/ger2/vehicles_all.set:62
-{"sdkfz251_1_stuka" "The SdKfz 251/1 Stuka zu Fuss is a Hanomag armored half-track with six side-mounted frames for launching 280mm or 320mm Wurfkoerper rockets."}
+; carddesc v1 1d0becd0 2026-12-10
+{"sdkfz251_1_stuka" "Rocket carrier, light armour | Crew 2\n Gun: 280/320mm Wurfrahmen 40 rockets | range 250 m\n Rounds: HE 12, Incendiary 12\n MGs: roof MG 34\n Does: tows guns\n Notes: open top"}

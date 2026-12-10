@@ -2,10 +2,13 @@
 ; mod part, buy-list order (units read order); above each key: [new|changed] card, cost, contents, tags, units file:line, notes
 ; -- group f1 --
 ; [new] card "hetzer_ger2" cost 750 lvl 1 | soldiers tankman x3, tankman2 | tags all 44 45 medium | units/ger2/vehicles_all.set:98
-{"hetzer_ger2" "The Hetzer is a cheap, mobile tank destroyer with a 75mm PaK 39 on a Czech Lt38 chassis. Its low, sloped front resists shells, but its sides are weak and it carries little ammo."}
+; carddesc v1 385742d6 2026-12-10
+{"hetzer_ger2" "Self-propelled gun, heavy armour | Crew 4\n Gun: 75mm PaK 39 | range 210 m | pen 111 mm at 210 m (APCR)\n Rounds: AP 18, APCR 4, HEAT 5, HE 13\n MGs: roof MG 42\n Notes: no turret"}
 ; -- group f4 --
 ; [new] card "nashorn_ger2" cost 1450 lvl 1 | soldiers tankman x3, tankman2 | tags all 44 45 heavy | units/ger2/vehicles_all.set:101
-{"nashorn_ger2" "The Nashorn is a mobile tank destroyer whose 88mm gun is merciless against tanks. Its frontal armor is adequate, but the open fighting compartment and near-vertical sides expose the crew."}
+; carddesc v1 fcd6898f 2026-12-10
+{"nashorn_ger2" "Self-propelled gun, medium armour | Crew 4\n Gun: 88mm PaK 43 | range 250 m | pen 213 mm at 250 m (APCR)\n Rounds: AP 20, APCR 4, HE 15\n Notes: open top, no turret"}
 ; -- group f6 --
 ; [new] card "elefant_ger2" cost 2100 lvl 1 | soldiers tankman x3, tankman2 | tags all 44 45 sheavy | units/ger2/vehicles_all.set:105
-{"elefant_ger2" "The Elefant is a tank destroyer with an 88mm gun that outranges most tanks and up to 200mm of armor, impervious from the front. Its heavy weight makes it slow."}
+; carddesc v1 8dac8506 2026-12-10
+{"elefant_ger2" "Self-propelled gun, heavy armour | Crew 4 | Riders 3\n Gun: 88mm PaK 43 | range 250 m | pen 176 mm at 250 m (AP)\n Rounds: AP 29, HEAT 5, HE 20\n MGs: hull MG 34 (optic)\n Notes: no turret"}

@@ -2,28 +2,36 @@
 ; mod part, buy-list order (units read order); above each key: [new|changed] card, cost, contents, tags, units file:line, notes
 ; -- group c6 --
 ; [new] card "sgrw_34_ger" cost 320 lvl 1 | soldiers vehicle_supporter x2 | vehicles sgrw_34 | tags all 39 40 41 42 43 44 45 mortar | units/ger/vehicles_44.set:64 | {info sgrw_34}; also under ger_ss/v22, ger_ss/v2, axis_minor/v2, ger/v2; cards sgrw_34_ger, sgrw_34_ss(ger_ss), sgrw_34; copy of sgrw_34 (with crew)
-{"sgrw_34" "The sGrW 34 is an 81mm mortar of firing tube, support plate and two-legged mount that fires 3.5kg HE rounds on an indirect trajectory."}
+; carddesc v1 e9144e90 2026-12-10
+{"sgrw_34" "Medium mortar | Crew 2\n Gun: 81mm GrW 34 | range 255 m\n Rounds: HE 6, Smoke 6\n Notes: needs a tow"}
 ; -- group c7 --
 ; [new] card "sgrw_42_ger" cost 670 lvl 1 | soldiers vehicle_supporter x2 | vehicles sgrw_42 | tags all 42 43 44 45 mortar | units/ger/vehicles_44.set:65 | {info sgrw_42}; also under ger_ss/v22, ger_ss/v2, axis_minor/v2, ger/v2; cards sgrw_42_ger, sgrw_42_ss(ger_ss), sgrw_42; copy of sgrw_42 (with crew)
-{"sgrw_42" "The 120mm sGrW 42 is a copy of the Soviet PM 38 mortar, itself a copy of the French 120mm Brandt mortar. Use it to rain down fire on your opponents."}
+; carddesc v1 eaee0324 2026-12-10
+{"sgrw_42" "Heavy mortar | Crew 2\n Gun: 120mm sGrW 42 | range 300 m\n Rounds: HE 6, Smoke 6\n Notes: needs a tow"}
 ; -- group d3 --
 ; [new] card "np_sdkfz250_7" cost 430 lvl 1 | soldiers vehicle_supporter x4 | tags 44 mortar 45 43 42 41 | units/ger/vehicles_44.set:67 | also under ger_ss/v22; cards np_sdkfz250_7, np_sdkfz250_7_ss(ger_ss)
-{"np_sdkfz250_7" "The SdKfz 250/7 is a light armoured halftrack carrying an 81mm GrW 34 mortar."}
+; carddesc v1 b524111f 2026-12-10
+{"np_sdkfz250_7" "Self-propelled mortar, light armour | Crew 4\n Gun: 81mm GrW 34 | range 255 m\n Rounds: HE 41\n Does: tows guns\n Notes: open top"}
 ; -- group cc12 --
 ; [new] card "grille" cost 1040 lvl 1 | soldiers tankman x4, tankman2 | tags artillery 44 45 43 | units/ger/vehicles_44.set:77
-{"grille" "The Grille is a self-propelled artillery vehicle carrying a 150mm sIG 33 infantry gun on the Czech Panzer 38(t) chassis."}
+; carddesc v1 2fa6ddf9 2026-12-10
+{"grille" "Self-propelled artillery, light armour | Crew 5\n Gun: 150mm siG33 L/11 | range 280 m\n Rounds: HEAT 3, HE 4, Smoke 4\n Notes: open top, no turret"}
 ; -- group cc5 --
 ; [new] card "nebelwerfer41" cost 450 lvl 1 | soldiers vehicle_supporter x2 | tags artillery rocket 44 45 43 42 41 | units/ger/vehicles_44.set:80 | also under ger_ss/v22; cards nebelwerfer41, nebelwerfer41_ss(ger_ss)
-{"nebelwerfer41" "The 150mm Nebelwerfer 41 is a German multiple rocket launcher for saturating fire. Its heavy launch smoke means it must relocate quickly to escape counter-artillery."}
+; carddesc v1 93c3a514 2026-12-10
+{"nebelwerfer41" "Rocket artillery | Crew 2\n Gun: 150mm Nebelwerfer 41 rockets | range 310 m\n Rounds: HE 12, Smoke 12\n Notes: needs a tow"}
 ; -- group cc6 --
 ; [changed] card "nebelwerfer42" cost 1300 lvl 1 | soldiers vehicle_supporter x2 | tags artillery heavyart rocket 44 45 43 42 | units/ger/vehicles_44.set:83 | also under ger_ss/v22; cards nebelwerfer42, nebelwerfer42_ss(ger_ss) | 2026-11-29 owner: the 28/32 cm Nebelwerfer 41 (was the vanilla text of a 300mm launcher of June 1944); key name historical
-{"nebelwerfer42" "The 28/32 cm Nebelwerfer 41 is a German six-frame rocket launcher on a wheeled carriage, firing 28 cm HE or 32 cm incendiary rockets. It wrecks positions and infantry, but is short-ranged and its launch smoke gives it away."}
+; carddesc v1 c06e0d56 2026-12-10
+{"nebelwerfer42" "Rocket artillery | Crew 2\n Gun: 28/32 cm Nebelwerfer 41 rockets | range 230 m\n Rounds: HE 12, Incendiary 12\n Notes: needs a tow"}
 ; -- group cc7 --
 ; [new] card "np_sdkfz251_1w" cost 1500 lvl 1 | soldiers vehicle_supporter x3 | tags artillery heavyart rocket 44 45 43 42 41 | units/ger/vehicles_44.set:86 | also under ger_ss/v22; cards np_sdkfz251_1w, np_sdkfz251_1w_ss(ger_ss)
-{"np_sdkfz251_1w" "The SdKfz 251 Stuka zu Fuss is a half-track with a Wurfrahmen 40 rocket launch frame. It is more mobile and better protected than the towed Nebelwerfer."}
+; carddesc v1 1599524d 2026-12-10
+{"np_sdkfz251_1w" "Rocket artillery, light armour | Crew 3\n Gun: 280/320mm Wurfrahmen 40 | range 250 m\n Rounds: HE 12, Incendiary 12\n MGs: main MG 34\n Does: tows guns\n Notes: open top"}
 ; -- group cc1 --
 ; [new] card "flak18a" cost 600 lvl 1 | soldiers vehicle_supporter x2 | tags artillery 45 43 42 41 | units/vehicles_x.set:200 | also under ger_ss/v22; cards flak18a, flak18a_ss(ger_ss)
-{"flak18a" "The 88mm FlaK 18 is an all-round anti-aircraft gun whose high muzzle velocity and large calibre also make it an excellent long-range anti-tank gun. It has APCBC and HE ammo."}
+; carddesc v1 a4eced77 2026-12-10
+{"flak18a" "Gun | Crew 2\n Gun: 88mm FlaK 18 | range 230 m | pen 115 mm at 230 m (AP)\n Rounds: AP 5, HE 6\n Notes: needs a tow"}
 ; -- group cc4 --
 ; [new] card "morser18(ger)" cost 1150 lvl 1 | soldiers vehicle_supporter x2 | vehicles morser18 | tags artillery heavyart heavy 45 43 42 41 | units/ger/vehicles_45.set:68 | {info morser18}; also under ger_ss/v22; cards morser18(ger), morser18(ger_ss); copy of morser18 (with crew)
 {"morser18" "The 210mm Morser 18 is a German heavy howitzer with a dual-recoil system. If, and it is a big if, its shell hits the target, nothing in the path of its shockwave survives."}

@@ -2,44 +2,60 @@
 ; mod part, buy-list order (units read order); above each key: [new|changed] card, cost, contents, tags, units file:line, notes
 ; -- group rus_guard --
 ; [new] card "recons(rus_guard)" cost 71 lvl 1 | soldiers guard_recon_sl, guard_recon_smg2, guard_recon_smg x3, guard_recon_rifle | tags infantry all inf_only 43 44 45 | units/rus_guard/squads_43-45.set:4
-{"recons(rus_guard)" "Recon squad of 6 skill-3 men with PPSh-41 and PPS-43 SMGs and a Mosin Nagant, each with only 3 magazines. Good for reconnaissance, low-risk combat and getting men on the ground fast."}
+; carddesc v1 57dc969d 2026-12-10
+{"recons(rus_guard)" "Men 6 | Skill 3 (leader 4)\n Rifles: Mosin-Nagant 1891/30\n SMGs: PPS-43 x2, PPSh-41 x3\n Grenades: F1 grenade x6, Incendiary Mixture ~2\n Tools: Small shovel x6 | Builds: shovel scrape"}
 ; -- group squad_2 --
 ; [new] card "sapper_squad(rus_guard)" cost 154 lvl 1 | soldiers guard_sapper_sl, guard_sapper_smg, guard_sapper_smg2, guard_sapper_rifle1, guard_sapper_rifle2, guard_sapper_rifle3, guard_sapper_rifle4, guard_sapper_rifle5 | tags infantry all inf_only 43 44 45 | units/rus_guard/squads_43-45.set:6
-{"sapper_squad(rus_guard)" "Sapper squad of 8 skill-5 men with rifles and SMGs, carrying AP and AT mines, satchel charges, a hedgehog and a mine detector. Good for entrenching and denying ground with obstacles or mines."}
+; carddesc v1 1f7b91a4 2026-12-10
+{"sapper_squad(rus_guard)" "Men 8 | Skill 5 (leader 6), start rank 3\n Rifles: Mosin-Nagant 1891/30 [Veteran] x5\n SMGs: PPS-43 x2, PPSh-41 | AT: AT mine x16\n Grenades: F1 grenade x16, Satchel charge x8 | Smoke: 2\n Mines: AP mine x42, Mine Detector\n Tools: Shovel and bags x8, Small shovel x8, Trench shovel x4, Hedgehog\n Builds: foxhole (shallow, deep, big), long trench, breastwork, hedgehog (AT, big AT), shovel scrape"}
 ; -- group rus_guard --
 ; [new] card "specialinf_smg(rus_guard)" cost 143 lvl 1 | soldiers guard_sl, guard_smg x6, guard_smg2 x3 | tags infantry all inf_only 43 44 45 | units/rus_guard/squads_43-45.set:10
-{"specialinf_smg(rus_guard)" "SMG squad of 10 skill-5 men with PPSh-41 and PPS-43 SMGs, F1, smoke, incendiary and RPG AT grenades. Built for close quarters combat."}
+; carddesc v1 a7312573 2026-12-10
+{"specialinf_smg(rus_guard)" "Men 10 | Skill 5 (leader 6), start rank 3\n SMGs: PPSh-41 x7, PPS-43 x3\n AT: RPG-43 AT grenade ~3, RPG-40 AT grenade ~3\n Grenades: F1 grenade x20, Incendiary Mixture ~3\n Smoke: 11 | Tools: Small shovel x10\n Builds: shovel scrape"}
 ; [new] card "specialinf_rifle(rus_guard)" cost 183 lvl 1 | soldiers guard_sl, guard_smg2, guard_sa x2, guard_mg, guard_mg_asst, guard_rifle x5 | tags infantry all inf_only 44 45 | units/rus_guard/squads_43-45.set:12
-{"specialinf_rifle(rus_guard)" "Rifle squad of 11 skill-5 men with Mosin Nagant and SVT-40 rifles, 2 SMGs and a DP-27 LMG. Built for engaging targets at medium range."}
+; carddesc v1 13c33eb2 2026-12-10
+{"specialinf_rifle(rus_guard)" "Men 11 | Skill 5 (leader 6, 1 man 4), start rank 3\n Rifles: SVT-40 x2, Mosin-Nagant 1891/30 [Veteran] x6\n SMGs: PPSh-41, PPS-43 | MGs: DP-27\n AT: RPG-43 AT grenade ~2, RPG-40 AT grenade ~2\n Grenades: F1 grenade x20, Incendiary Mixture ~2\n Smoke: 3 | Tools: Small shovel x11, Shovel and bags\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
 ; [new] card "specialinf(rus_guard)" cost 185 lvl 1 | soldiers guard_sl, guard_smg, guard_smg2 x2, guard_sa x3, guard_mg, guard_mg_asst, guard_rifle x2 | tags infantry all inf_only 44 45 | units/rus_guard/squads_43-45.set:14
-{"specialinf(rus_guard)" "Rifle assault squad of 11 skill-5 men with SVT-40 and Mosin Nagant rifles, 4 SMGs and a DP-27 LMG. It engages at medium range and assaults with its SMG group."}
+; carddesc v1 11524c10 2026-12-10
+{"specialinf(rus_guard)" "Men 11 | Skill 5 (leader 6, 1 man 4), start rank 3\n Rifles: SVT-40 x3, Mosin-Nagant 1891/30 [Veteran] x3\n SMGs: PPSh-41 x2, PPS-43 x2 | MGs: DP-27\n AT: RPG-43 AT grenade ~2, RPG-40 AT grenade ~2\n Grenades: F1 grenade x20, Incendiary Mixture ~2\n Smoke: 5 | Tools: Small shovel x11, Shovel and bags\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
 ; -- group rus_guard1 --
 ; [new] card "guards_shock_assault(rus_guard)" cost 223 lvl 1 | soldiers guards_shock_sl_smg, guards_shock_smg2 x4, guards_shock_smg3 x5, guards_shock_flame | tags infantry all inf_only 42 43 44 45 | units/rus_guard/squads_43-45.set:18
-{"guards_shock_assault(rus_guard)" "Shock SMG squad of 11 skill-6 men with PPSh-41 and PPS-43 SMGs, an M2 Flamethrower and RPG-40 AT grenades. Built for assaulting enemy positions at close range."}
+; carddesc v1 5cb1a1c0 2026-12-10
+{"guards_shock_assault(rus_guard)" "Men 11 | Skill 6 (leader 7), start rank 3\n SMGs: PPS-43 x6, PPSh-41 x4 | Flame: M2 Flamethrower\n AT: RPG-40 AT grenade x9\n Grenades: F1 grenade x20, Incendiary Mixture ~3\n Smoke: 11 | Tools: Small shovel x11\n Builds: shovel scrape"}
 ; [new] card "guards_shock(rus_guard)" cost 224 lvl 1 | soldiers guards_shock_sl, guards_shock_smg3 x2, guards_shock_sa x2, guards_shock_rifle x2, guards_shock_mg x2, guards_shock_mg_asst x2 | tags infantry all inf_only 42 43 44 45 | units/rus_guard/squads_43-45.set:20
-{"guards_shock(rus_guard)" "Shock rifle squad of 11 skill-6 men with Mosin Nagant and SVT-40 rifles, 2 PPS-43 SMGs and 2 DP-27 LMGs. Built for assaulting enemy positions at medium range."}
+; carddesc v1 7193b0d0 2026-12-10
+{"guards_shock(rus_guard)" "Men 11 | Skill 6 (leader 7, 2 men 5), start rank 3\n Rifles: SVT-40 x3, Mosin-Nagant 1891/30 [Veteran] x4\n SMGs: PPS-43 x2 | MGs: DP-27 x2\n AT: RPG-40 AT grenade x6\n Grenades: F1 grenade x22, Incendiary Mixture ~2\n Smoke: 8 | Tools: Small shovel x11\n Builds: shovel scrape"}
 ; -- group rus_guard2 --
 ; [new] card "elite_guards_smg(rus_guard)" cost 165 lvl 1 | soldiers guard_elite_guard_sl, guard_elite_guard_smg x4, guard_elite_guard_smg2 x5 | tags infantry all inf_only 43 44 45 | units/rus_guard/squads_43-45.set:24
-{"elite_guards_smg(rus_guard)" "Elite Guards SMG squad of 10 skill-6 men with PPS-43 and PPSh-41 SMGs and RPG-43 AT grenades. Built for close range combat."}
+; carddesc v1 5f2986e4 2026-12-10
+{"elite_guards_smg(rus_guard)" "Men 10 | Skill 6 (leader 7), start rank 5\n SMGs: PPSh-41 x5, PPS-43 x5 | AT: RPG-43 AT grenade ~9\n Grenades: F1 grenade x20, Incendiary Mixture ~3\n Smoke: 11 | Tools: Small shovel x10\n Builds: shovel scrape"}
 ; -- group rus_guard3 --
 ; [new] card "elite_guards(rus_guard)" cost 220 lvl 1 | soldiers guard_elite_guard_sl, guard_elite_guard_smg2 x3, guard_elite_guard_sa x2, guard_elite_guard_mg, guard_elite_guard_mg_asst, guard_elite_guard_rifle x3 | tags infantry all inf_only 44 45 | units/rus_guard/squads_43-45.set:26
-{"elite_guards(rus_guard)" "Elite Guards rifle squad of 11 skill-6 men with Mosin Nagant and SVT-40 rifles, 4 SMGs and a machine gunner. Built for engaging targets at medium range."}
+; carddesc v1 e56f1edc 2026-12-10
+{"elite_guards(rus_guard)" "Men 11 | Skill 6 (leader 7, 1 man 5), start rank 5\n Rifles: SVT-40 x2, Mosin-Nagant 1891/30 [Veteran] x4\n SMGs: PPSh-41, PPS-43 x3 | MGs: DT-29\n AT: RPG-43 AT grenade ~5\n Grenades: F1 grenade x20, Incendiary Mixture ~2\n Smoke: 5 | Tools: Small shovel x11, Shovel and bags\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
 ; -- group rus_guard2 --
 ; [new] card "elite_guards_shock_assault(rus_guard)" cost 186 lvl 1 | soldiers guard_elite_guards_shock_sl_smg, guard_elite_guards_shock_smg2 x4, guard_elite_guards_shock_smg3 x5, guard_elite_guards_shock_flame | tags infantry all inf_only 42 43 44 45 | units/rus_guard/squads_43-45.set:30
-{"elite_guards_shock_assault(rus_guard)" "Elite Guards shock SMG squad of 11 skill-7 men with PPS-43 and PPSh-41 SMGs and an M2 Flamethrower, for close range assaults with maximum accuracy. It has a 5 minute timer between spawns."}
+; carddesc v1 0c6e04c9 2026-12-10
+{"elite_guards_shock_assault(rus_guard)" "Men 11 | Skill 7 (leader 8), start rank 5\n SMGs: PPS-43 x6, PPSh-41 x4 | Flame: M2 Flamethrower\n AT: RPG-43 AT grenade x9\n Grenades: F1 grenade x20, Incendiary Mixture ~3\n Smoke: 11 | Tools: Small shovel x11\n Builds: shovel scrape"}
 ; -- group rus_guard3 --
 ; [new] card "elite_guards_shock(rus_guard)" cost 259 lvl 1 | soldiers guard_elite_guards_shock_sl, guard_elite_guards_shock_smg3 x2, guard_elite_guards_shock_sa x2, guard_elite_guards_shock_rifle x2, guard_elite_guards_shock_mg, guard_elite_guards_shock_mg_asst, guard_elite_guards_shock_mg2, guard_elite_guards_shock_mg2_asst | tags infantry all inf_only 42 43 44 45 | units/rus_guard/squads_43-...
-{"elite_guards_shock(rus_guard)" "Elite Guards shock rifle squad of 11 skill-7 men with Mosin Nagant and SVT-40 rifles, 2 PPS-43 SMGs, a DP-27 and an MG-34. Built for medium range assaults with maximum accuracy."}
+; carddesc v1 a7a74f95 2026-12-10
+{"elite_guards_shock(rus_guard)" "Men 11 | Skill 7 (leader 8, 2 men 6), start rank 5\n Rifles: SVT-40 x3, Mosin-Nagant 1891/30 [Veteran] x4\n SMGs: PPS-43 x2 | MGs: DT-29, MG 34\n AT: RPG-43 AT grenade x6\n Grenades: F1 grenade x22, Incendiary Mixture ~2\n Smoke: 8 | Tools: Small shovel x11\n Builds: shovel scrape"}
 ; -- group squad_7 --
 ; [new] card "ap_miners(rus_guard)" cost 100 lvl 20 | soldiers guard_ap_miner x4 | tags infantry all inf_only engineers mines 39 40 41 42 43 44 45 | units/rus_guard/squads_43-45.set:36
-{"ap_miners(rus_guard)" "AP miner team of 4 skill-4 men with PPSh-41 SMGs that lays anti-personnel mines and barbed wire. It carries 100 AP mines and unlimited barbed wire."}
+; carddesc v1 f54c310e 2026-12-10
+{"ap_miners(rus_guard)" "Men 4 | Skill 2\n SMGs: PPSh-41 x4 | Mines: AP mine x100\n Tools: Barbed wire x4, Small shovel x4\n Builds: barbed wire, shovel scrape"}
 ; -- group squad_8 --
 ; [new] card "at_miners(rus_guard)" cost 150 lvl 25 | soldiers guard_at_miner x4 | tags infantry all inf_only engineers mines 39 40 41 42 43 44 45 | units/rus_guard/squads_43-45.set:38
-{"at_miners(rus_guard)" "AT miner team of 4 skill-4 men with PPSh-41 SMGs that lays anti-tank mines and hedgehog traps. It carries 32 AT mines and unlimited hedgehog traps."}
+; carddesc v1 9a5abb17 2026-12-10
+{"at_miners(rus_guard)" "Men 4 | Skill 2\n SMGs: PPSh-41 x4 | AT: AT mine x32\n Tools: Hedgehog x4, Small shovel x4\n Builds: hedgehog (AT, big AT), shovel scrape"}
 ; -- group soldier_3 --
 ; [new] card "vehic_supporter(rus_guard)" cost 35 lvl 1 | soldiers vehicle_supporter_single x2 | tags infantry all inf_only 43 44 45 | units/rus_guard/squads_43-45.set:44
-{"vehic_supporter(rus_guard)" "Support crew of 2 skill-4 men with Mosin Nagant rifles for taking control of crewed weapons or driving vehicles."}
+; carddesc v1 5928322b 2026-12-10
+{"vehic_supporter(rus_guard)" "Men 2 | Skill 4, start rank 3\n Rifles: Mosin-Nagant 1891/30 [Veteran] x2\n Tools: Small shovel x2 | Builds: shovel scrape"}
 ; [new] card "tankmans(rus_guard)" cost 90 lvl 1 | soldiers rus_guard_tankman2_single, rus_guard_tankman_single x4 | tags infantry all inf_only tankmans 39 40 41 42 43 44 45 | units/rus_guard/squads_43-45.set:46
-{"tankmans(rus_guard)" "Tank crew of 5 skill-5 men with a PPS-43 and Nagant M1895 revolvers, for re-crewing armored vehicles."}
+; carddesc v1 61730665 2026-12-10
+{"tankmans(rus_guard)" "Men 5 | Skill 4\n SMGs: PPS-43 | Grenades: F1 grenade\n Tools: Small shovel x5 | Builds: shovel scrape"}
 ; [new] card "elite_tankmans(rus_guard)" cost 100 lvl 1 | soldiers rus_guard_vet_tankman2_single | tags infantry all inf_only tankmans 39 40 41 42 43 44 45 | units/rus_guard/squads_43-45.set:48
-{"elite_tankmans(rus_guard)" "Veteran Guards tank commander, a single skill-6 crewman with a PPS-43 who increases the accuracy of armored vehicle weapons."}
+; carddesc v1 db110505 2026-12-10
+{"elite_tankmans(rus_guard)" "Men 1 | Skill 5\n SMGs: PPS-43 | Grenades: F1 grenade x2\n Tools: Small shovel | Builds: shovel scrape"}

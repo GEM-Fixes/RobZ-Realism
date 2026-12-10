@@ -2,24 +2,31 @@
 ; mod part, buy-list order (units read order); above each key: [new|changed] card, cost, contents, tags, units file:line, notes
 ; -- button squad1, group squad_5 --
 ; [new] card "elites_drop(jap)" cost 304 lvl 1 | soldiers jap_teishin_type2rifle x4, jap_teishin_type2rifle_apminer x3, jap_teishin_mg x2, jap_teishin_type100_44_apminer x4, teishin_type97_atr, teishin_type97_atr_asst | vehicles airborne_spawner | tags infantry all inf_only 44 45 only-one | units/jap/squads_44-45.set:38
-{"elites_drop(jap)" "A paradroppable squad of 15 elite Teishin marine paratroopers."}
+; carddesc v1 c324e593 2026-12-10
+{"elites_drop(jap)" "Brings: Dropzone, 15 men\n Drop-zone\n Men 15 | Skill 7 (1 man 6)\n Weapons: Type 2 TERA x7, Type 100-44 SMG x4, Type 99 LMG x2\n AT: Type 97 Automatic Cannon, Type 3 AT grenade x16"}
 ; -- button v2, group c7 --
 ; [new] card "t90_75m_towed" cost 340 lvl 1 | soldiers vehicle_supporter x4 | vehicles ho-ha3mgun, t90_75m | tags all canonn heavycan 42 43 44 45 | units/jap/vehicles_all.set:34
-{"t90_75m_towed" "75mm Type 90 field gun package - towed with transport. Site carefully and protect while deploying."}
+; carddesc v1 34c46add 2026-12-10
+{"t90_75m_towed" "Brings: 75mm Type 90 towed by Ho-Ha\n Ho-Ha: Armoured vehicle, light armour, crew 2 | MGs: main Type 99 LMG, left Type 99 LMG, right Type 99 LMG | tows guns, resupplies ammunition nearby | open top\n 75mm Type 90: Heavy AT gun, crew 2 | 75mm Type 90, range 200 m, pen 78 mm at 200 m (AP) | AP 5, HE 5 | needs a tow"}
 ; -- button v2, group c8 --
 ; [new] card "t4_75mm_towed" cost 700 lvl 1 | soldiers vehicle_supporter x4 | vehicles ss-ki, type4_75mm | tags all cannon heavycan 44 45 | units/jap/vehicles_all.set:36
-{"t4_75mm_towed" "75mm Type 4 gun package - towed AA/AT piece with mover. Strong long-range fire; static once emplaced."}
+; carddesc v1 ab0ad266 2026-12-10
+{"t4_75mm_towed" "Brings: 75mm Type 4 towed by SS-Ki\n SS-Ki: Flame prime mover, medium armour, crew 2, riders 4 | MGs: hull Type 97 MG, right Type 97 MG | Flamer: Tank Flamethrower x3 | tows heavy guns\n 75mm Type 4: AA gun, crew 2 | 75mm Type 5, range 230 m, pen 84 mm at 230 m (AP) | AP 5, HE 5 | needs a tow"}
 ; -- button v22, group c14 --
 ; [new] card "type4_200mm_towed" cost 670 lvl 1 | soldiers vehicle_supporter x4 | vehicles ho-ha3mgun, type4_200mm | tags all cannon mortar artillery heavycan 43 44 45 | units/jap/vehicles_all.set:47
-{"type4_200mm_towed" "200mm Type 4 rocket package - towed launcher with transport. Set up under concealment; relocate after firing."}
+; carddesc v1 a1efce41 2026-12-10
+{"type4_200mm_towed" "Brings: 200mm Type 4 towed by Ho-Ha\n Ho-Ha: Armoured vehicle, light armour, crew 2 | MGs: main Type 99 LMG, left Type 99 LMG, right Type 99 LMG | tows guns, resupplies ammunition nearby | open top\n 200mm Type 4: Rocket artillery, crew 2 | 200mm Type 4 rocket, range 255 m | HE 2 | needs a tow"}
 ; -- button v22, group c9 --
 ; [new] card "t91_105mm_towed" cost 520 lvl 1 | soldiers vehicle_supporter x4 | vehicles ho-ha3mgun, t91_105m | tags all artillery 42 43 44 45 | units/jap/vehicles_all.set:50
-{"t91_105mm_towed" "105mm Type 91 howitzer package - towed with transport. Emplace with overlapping fields and cover."}
+; carddesc v1 f99e0077 2026-12-10
+{"t91_105mm_towed" "Brings: 105mm Type 91 towed by Ho-Ha\n Ho-Ha: Armoured vehicle, light armour, crew 2 | MGs: main Type 99 LMG, left Type 99 LMG, right Type 99 LMG | tows guns, resupplies ammunition nearby | open top\n 105mm Type 91: Medium field howitzer, crew 2 | 105mm Type 91, range 360 m | HEAT 4, HE 8 | needs a tow"}
 ; -- button v22, group c10 --
 ; [new] card "type_89_towed" cost 880 lvl 1 | soldiers vehicle_supporter x4 | vehicles ss-ki, type_89 | tags all artillery heavyart 42 43 44 45 | units/jap/vehicles_all.set:54
-{"type_89_towed" "155mm Type 89 howitzer package - very heavy siege fire with transport. Site carefully; long setup time."}
+; carddesc v1 82463124 2026-12-10
+{"type_89_towed" "Brings: 150mm Type 89 towed by SS-Ki\n SS-Ki: Flame prime mover, medium armour, crew 2, riders 4 | MGs: hull Type 97 MG, right Type 97 MG | Flamer: Tank Flamethrower x3 | tows heavy guns\n 150mm Type 89: Gun, crew 2 | 150mm Type 89, range 670 m | HE 6 | needs a tow"}
 ; -- button v3, group d2 --
 ; [new] card "ha-go_seq(jap)" cost 160 lvl 1 | soldiers tankman x2, tankman2 | vehicles ha-go | tags all light 42 43 44 45 | units/jap/vehicles_all.set:63 | copy of ha-go (with crew)
-{"ha-go_seq(jap)" "Ha-Go light tank - fast scout and infantry support. Strong vs soft targets; avoid direct fights with mediums."}
+; carddesc v1 1a817f9e 2026-12-10
+{"ha-go_seq(jap)" "Brings: Ha-Go\n Flame tank, light armour | Crew 3 | Riders 2\n Gun: 37mm Type 38 | range 170 m | pen 17 mm at 170 m (AP)\n Rounds: AP 68, HE 50\n MGs: hull Type 97 MG, rear Type 97 MG"}
 ; [new] card "ha-go_seqx2(jap)" cost 240 lvl 1 | soldiers tankman x4, tankman2 x2 | vehicles ha-go x2 | tags all light 42 43 44 45 | units/jap/vehicles_all.set:64
 {"ha-go_seqx2(jap)" "Two Ha-Go light tanks with crews, fast scouts and infantry support. Strong against soft targets; avoid direct fights with mediums."}

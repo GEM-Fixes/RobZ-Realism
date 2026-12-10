@@ -2,4 +2,5 @@
 ; mod part, buy-list order (units read order); above each key: [new|changed] card, cost, contents, tags, units file:line, notes
 ; -- button hero, group h3 --
 ; [new] card "lend_lease_apc_hero(rus_guard)" cost 1 lvl 1 | soldiers vehicle_supporter x2, tankman | vehicles universal_carrier_ptrs | tags all hero 44 45 | units/rus_guard/vehicles_43-45.set:103 | copy of universal_carrier_ptrs (with crew)
-{"lend_lease_apc_hero(rus_guard)" "Universal Carrier APC supplied by the Commonwealth, armed with a PTRS in place of the Bren."}
+; carddesc v1 a71691b5 2026-12-10
+{"lend_lease_apc_hero(rus_guard)" "Brings: Universal Carrier W/ PTRS AT\n Troop carrier, light armour | Crew 2 | Riders 2\n Does: tows guns\n Notes: open top"}

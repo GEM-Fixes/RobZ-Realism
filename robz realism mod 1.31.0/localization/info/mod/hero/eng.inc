@@ -2,28 +2,36 @@
 ; mod part, buy-list order (units read order); above each key: [new|changed] card, cost, contents, tags, units file:line, notes
 ; -- button hero, group h1 --
 ; [new] card "royal_engineers_hero(eng)" cost 1 lvl 1 | soldiers eng_saper2 x6 | vehicles dodge | tags all hero 41 42 43 44 45 | units/eng/vehicles_43-44.set:131
-{"royal_engineers_hero(eng)" "6 Canadian Royal Engineers with a Dodge, carrying the tools to build hedgehogs, barbed wire, sandbags and mines. Ideal for entrenching a valuable position against enemy attacks."}
+; carddesc v1 e1bbf567 2026-12-10
+{"royal_engineers_hero(eng)" "Brings: Dodge WC-56, 6 men\n Car, unarmoured | Riders 4\n Does: tows guns\n Men 6 | Skill 3\n Weapons: Sten Mk.II x6 | AT: AT mine x18, Dynamite x6"}
 ; -- button hero, group h10 --
 ; [new] card "9th_division_squad_hero(eng)" cost 2 lvl 1 | soldiers eng_anzac_sl, eng_anzac_mg x2, eng_anzac_mg_assist x2, eng_anzac_smg x2, eng_anzac_rifle, eng_anzac_at_rifle, eng_anzac_rifle_grenadier, eng_anzac_smg_thompson x2 | tags all hero 44 45 | units/eng/vehicles_43-44.set:133
-{"9th_division_squad_hero(eng)" "12-man Australian squad from a highly decorated frontline division, with 2 MG teams, 4 SMGs including 2 Thompsons, an AT rifle, a rifle grenadier and a rifleman."}
+; carddesc v1 f02dbaff 2026-12-10
+{"9th_division_squad_hero(eng)" "Men 12 | Skill 4 (leader 5, 2 men 3)\n Rifles: Lee-Enfield No.1 Mk.III* x5\n SMGs: Thompson M1A1 w/ 50-round drum x3, Owen Gun x2\n MGs: Bren x2\n Mortars: Lee-Enfield No.1 Mk.III* w/ Grenade Cup Discharger\n AT: Boys .55 Mk.I, AT grenade N73 x14, AT mine x8\n Grenades: Mills bomb No.36 x32, Rifle grenade ~6\n Smoke: 18 | Tools: Small shovel x12, Shovel and bags x6\n Builds: foxhole (shallow, deep), breastwork, shovel scrape"}
 ; -- button hero, group h2 --
 ; [new] card "universal_carrier_wasp_hero(eng)" cost 2 lvl 1 | soldiers vehicle_supporter x2, eng_saper1 | vehicles wasp | tags all hero 41 42 43 44 45 flamethrower | units/eng/vehicles_43-44.set:135
-{"universal_carrier_wasp_hero(eng)" "Universal Carrier with a Ronson flamethrower and a crew of 3. Ideal for burning out enemy troops massed in one place."}
+; carddesc v1 e36ff406 2026-12-10
+{"universal_carrier_wasp_hero(eng)" "Brings: Universal Carrier 'Wasp'\n Armoured vehicle, light armour | Crew 2\n Flamer: Flamethrower\n Does: tows guns\n Notes: open top"}
 ; -- button hero, group h23 --
 ; [new] card "cromwell_mk_vi_hero(eng)" cost 4 lvl 1 | soldiers tankman x3, vet_tankman2 | vehicles cromwell_mk_vi | tags all hero 44 45 | units/eng/vehicles_43-44.set:154 | copy of cromwell_mk_vi (with crew)
-{"cromwell_mk_vi_hero(eng)" "The Cromwell Mk. VI carries a 95mm howitzer that lobs HE at targets from a safe distance. It keeps the Cromwell's speed and destroys large emplacements and massed infantry."}
+; carddesc v1 22e5e85f 2026-12-10
+{"cromwell_mk_vi_hero(eng)" "Brings: Cruiser Mk.VIII Cromwell VI CS\n Medium self-propelled gun, heavy armour | Crew 4 | Riders 4\n Gun: 95mm OQF | range 190 m | pen 110 mm at 190 m (HEAT)\n Rounds: HEAT 6, HE 27, Smoke 27\n MGs: coaxial B.E.S.A. (optic), hull B.E.S.A.\n Notes: side skirts"}
 ; -- button hero, group h7 --
 ; [new] card "churchill_avre_hero(eng)" cost 4 lvl 1 | soldiers tankman x3, vet_tankman2 | vehicles churchill_avre | tags all hero 44 45 | units/eng/vehicles_43-44.set:156 | copy of churchill_avre (with crew)
-{"churchill_avre_hero(eng)" "The Churchill AVRE is a Churchill Mk. VII with a short-range 290mm petard mortar that shreds cover and damages armor. Well armored but slow to reload; keep it out of the line of fire."}
+; carddesc v1 c9c29967 2026-12-10
+{"churchill_avre_hero(eng)" "Brings: Churchill AVRE\n Super heavy self-propelled gun, heavy armour | Crew 4 | Riders 4\n Gun: 290mm Spigot mortar | range 80 m | pen 400 mm at 80 m (AP)\n Rounds: AP 31\n MGs: coaxial B.E.S.A. (optic), hull B.E.S.A.\n Notes: side skirts"}
 ; -- button hero, group h4 --
 ; [new] card "churchill_crocodile_hero(eng)" cost 5 lvl 1 | soldiers tankman x3, vet_tankman2 | vehicles churchill_crocodile | tags all hero 44 45 flamethrower | units/eng/vehicles_43-44.set:160 | copy of churchill_crocodile (with crew)
-{"churchill_crocodile_hero(eng)" "The Churchill Crocodile is a well-armored Churchill Mk. VII with a 75mm gun and a flamethrower in place of the hull MG, for close-quarter and urban fights. Beware hidden AT weapons."}
+; carddesc v1 1538601c 2026-12-10
+{"churchill_crocodile_hero(eng)" "Brings: Churchill Crocodile\n Flame tank, heavy armour | Crew 4 | Riders 4\n Gun: 75mm QF Mk.V | range 190 m | pen 69 mm at 190 m (AP)\n Rounds: AP 30, HE 54\n MGs: coaxial B.E.S.A. (optic)\n Flamer: Tank Flamethrower\n Notes: side skirts"}
 ; -- button hero, group h6 --
 ; [new] card "royal_artillery_hero(eng)" cost 3 lvl 1 | soldiers vehicle_supporter x4 | vehicles m3_eng, pdr25_vet | tags all hero artillery 40 41 42 43 44 45 | units/eng/vehicles_43-44.set:164
-{"royal_artillery_hero(eng)" "Royal Artillery 25pdr medium field howitzer with an M3 and 4 crew. Tears up infantry given clear firing lines and visible targets; keep it out of the line of fire."}
+; carddesc v1 c36d6a5b 2026-12-10
+{"royal_artillery_hero(eng)" "Brings: 2 x QF 25-pdr [Veteran]\n Each: gun | Crew 2\n Gun: 88mm OQF Mk. II | range 410 m\n Rounds: AP 6, HE 12\n Notes: needs a tow"}
 ; -- button hero, group h9 --
 ; [new] card "veteran_m4a4_firefly_hero(eng)" cost 9 lvl 1 | soldiers vet_tankman x4, vet_tankman2 | vehicles m4a4_firefly_tulip | tags all hero 44 45 | units/eng/vehicles_43-44.set:166 | copy of m4a4_firefly_tulip (with crew)
-{"veteran_m4a4_firefly_hero(eng)" "The M4A4 Firefly is a modified US Sherman tank with a 17-pounder gun that can take on all but the heaviest of axis armor."}
+; carddesc v1 4e1f6569 2026-12-10
+{"veteran_m4a4_firefly_hero(eng)" "Brings: Sherman VC Firefly Tulip [Veteran]\n Tank, medium armour | Crew 5 | Riders 4\n Gun: 76mm Mk.IV | range 240 m | pen 199 mm at 240 m (APCR)\n Rounds: AP 45, APCR 4, HE 32\n MGs: coaxial .30 cal M1919 (optic)\n Rockets: 93mm Tulip rockets | HE 6\n Notes: side skirts"}
 ; -- button hero, group h5 --
 ; [new] card "m4a4_tulip_hero(eng)" cost 3.0 | units/eng/vehicles_43-44.set:140 | card commented out
 {"m4a4_tulip_hero(eng)" "The M4A4 Tulip has rails on each side of the turret for two 3 inch rockets with 60 pound warheads. It can deal devastating damage and heavy casualties."}

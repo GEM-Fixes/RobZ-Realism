@@ -11,6 +11,28 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Buy card descriptions: generated for infantry, vehicles and group cards (2026-12-10)
+
+Owner 2026-12-10: "do that for all infantry and single buys including hero cards overwriting old ones from
+before"; "a good simple description for vehicles and sequence buys that a user would find useful"; "Should have
+max range, max pen, and what the mgs are in each slot"; "Max pen at max of its gun range. Then do it".
+- The info text of 1312 buy cards is now built from the mod data by the card description tool and replaces the
+  old text (no history sentences kept; old texts are in git history). 73 localization files; new keys in
+  localization/info/mod/carddesc/squad.inc and entity.inc; each generated key has a marker line above it.
+- Infantry, single buys and hero cards of men only (462 cards): men and skill, weapons by type, anti-tank
+  weapons, grenades, smoke, tools, what they can build.
+- Single vehicles and guns (462 cards): class with an armour word, crew, riders; gun with its longest range and
+  the highest penetration of any carried round at that range; rounds by type; the MG in every slot; what it
+  does (tow, supply); notes.
+- Group cards (388 cards): a "Brings:" line, equal vehicles once under "Each:", one line per different
+  vehicle, the men in one or two lines.
+- Not written, old text kept: 15 cards whose content the tool could not read (the sequence x2 cards among
+  them) and the two morser18 cards that share one text key (N-617, N-618).
+- 36 cards show a range but no penetration: on 34 the penetration table ends before the longest range of the
+  gun (N-619).
+- Game copy: the 73 text files copied in (stripped as in the deploy). Not seen in the game yet [T].
+- Format and rules: notes/robz-card-description-plan.md section 12.
+
 ## Map previews: 20 more maps reframed (2026-12-10)
 
 Owner 2026-12-10: "Do the other maps that have ths ame fault as well".

@@ -2,4 +2,5 @@
 ; mod part, buy-list order (units read order); above each key: [new|changed] card, cost, contents, tags, units file:line, notes
 ; -- group e2 --
 ; [new] card "pz3_ger2" cost 290 lvl 1 | soldiers tankman x3, tankman2 | tags all 44 medium | units/ger2/vehicles_all.set:84
-{"pz3_ger2" "The PzKpfw III, with improved armor and a long-barrelled 50mm gun, can destroy armored cars and light tanks. Against the T-34 it is largely obsolete."}
+; carddesc v1 5c885a9d 2026-12-10
+{"pz3_ger2" "Tank, medium armour | Crew 4 | Riders 4\n Gun: 50mm KwK 39 | range 190 m | pen 61 mm at 190 m (APCR)\n Rounds: AP 39, APCR 4, HE 40\n MGs: coaxial MG 34 (optic), hull MG 34 (optic)"}

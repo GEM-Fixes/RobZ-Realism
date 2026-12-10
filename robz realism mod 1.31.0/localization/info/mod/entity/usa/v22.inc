@@ -2,25 +2,32 @@
 ; mod part, buy-list order (units read order); above each key: [new|changed] card, cost, contents, tags, units file:line, notes
 ; -- group c14 --
 ; [new] card "60mm_brandt_usa" cost 220 lvl 1 | soldiers vehicle_supporter | tags all 42 43 44 45 mortar | units/usa/vehicles_43-45.set:49 | also under usa/v2
-{"60mm_brandt_usa" "This 60mm mortar has a very short range, but it is easy to keep concealed."}
+; carddesc v1 a1b4f171 2026-12-10
+{"60mm_brandt_usa" "Light mortar | Crew 1\n Gun: M2 60mm mortar | range 245 m\n Rounds: HE 6, Smoke 6\n Notes: needs a tow"}
 ; -- group c3 --
 ; [new] card "81mm_brandt_usa" cost 385 lvl 1 | soldiers vehicle_supporter x2 | tags all 42 43 44 45 mortar | units/usa/vehicles_43-45.set:50 | also under usa/v2
-{"81mm_brandt_usa" "The M1 is an American 81mm mortar based on the French Brandt mortar."}
+; carddesc v1 53caf734 2026-12-10
+{"81mm_brandt_usa" "Medium mortar | Crew 2\n Gun: M1 81mm mortar | range 265 m\n Rounds: HE 6, Smoke 12\n Notes: needs a tow"}
 ; -- group c18 --
 ; [new] card "4_2_inch_mortar_m_2" cost 600 lvl 1 | soldiers vehicle_supporter x2 | tags all 43 44 45 mortar | units/usa/vehicles_43-45.set:51
-{"4_2_inch_mortar_m_2" "The Ordnance ML 4.2-inch is a British rifled 4.2-inch (110 mm) mortar, in service since 1941. Use it when you really want the enemy to cease fire."}
+; carddesc v1 06aec3c6 2026-12-10
+{"4_2_inch_mortar_m_2" "Mortar | Crew 2\n Gun: 4.2-inch M2 | range 280 m\n Rounds: HE 6, Smoke 12\n Notes: needs a tow"}
 ; -- group c12 --
 ; [new] card "m4halftrack" cost 535 lvl 1 | soldiers vehicle_supporter x5 | tags all 42 43 44 45 mortar | units/usa/vehicles_43-45.set:53
-{"m4halftrack" "The M4 81mm MMC is an M2-based carrier with the 81mm M1 mortar, meant to be fired dismounted but able to fire to the rear from inside in an emergency."}
+; carddesc v1 e3ff3bde 2026-12-10
+{"m4halftrack" "Self-propelled mortar, light armour | Crew 5\n Gun: M1 81mm mortar | range 265 m\n Rounds: HE 80, Smoke 12\n MGs: main .30 cal M1919\n Does: tows guns\n Notes: open top"}
 ; -- group c13 --
 ; [new] card "np_t19" cost 720 lvl 1 | soldiers tankman x5, tankman2 | tags all 42 43 44 45 artillery | units/usa/vehicles_43-45.set:57
-{"np_t19" "The T19 105 mm HMC is an M3-based howitzer motor carriage with the M2A1 105 mm howitzer and 8 rounds."}
+; carddesc v1 3ca61219 2026-12-10
+{"np_t19" "Armoured vehicle, light armour | Crew 5\n Gun: 105mm M2A1 | range 380 m | pen 115 mm at 380 m (HEAT)\n Rounds: HEAT 2, HE 4, Smoke 2\n MGs: main .50 cal M2HB\n Does: tows guns\n Notes: open top"}
 ; -- group c14 --
 ; [changed] card "m7" cost 920 lvl 1 | soldiers tankman x3, tankman2 | tags all 42 43 44 45 artillery | units/usa/vehicles_43-45.set:58
-{"m7" "The Priest is a 105mm self-propelled howitzer for infantry support on an M3 medium tank chassis, with a large-calibre AA machine gun. Thick armor protects it, but the open turret exposes the crew."}
+; carddesc v1 5e0eb983 2026-12-10
+{"m7" "Medium self-propelled howitzer, medium armour | Crew 4\n Gun: 105mm M2A1 | range 380 m | pen 115 mm at 380 m (HEAT)\n Rounds: HEAT 4, HE 12, Smoke 6\n MGs: roof .50 cal M2HB\n Notes: open top, no turret"}
 ; -- group c88 --
 ; [new] card "m2a1l_vet" cost 765 lvl 1 | soldiers vehicle_supporter x2 | tags all 42 43 44 45 artillery | units/usa/vehicles_43-45.set:66
-{"m2a1l_vet" "The M2A1 is the standard US 105mm field howitzer, firing 20kg high-explosive shells 11 kilometres and more."}
+; carddesc v1 6dc92d07 2026-12-10
+{"m2a1l_vet" "Medium field howitzer | Crew 2\n Gun: 105mm M2A1 | range 380 m | pen 115 mm at 380 m (HEAT)\n Rounds: HEAT 4, HE 8, Smoke 8\n Notes: needs a tow"}
 ; -- group c11 --
 ; [new] card "m115(usa)" cost 990 lvl 1 | soldiers vehicle_supporter x2 | vehicles m115 | tags all 42 artillery heavyart | units/usa/vehicles_42.set:44 | {info m115}; copy of m115 (with crew)
 {"m115" "The M115 203 mm howitzer, also known as the M115 8 inch howitzer was a towed howitzer developed and used by the United States Army."}

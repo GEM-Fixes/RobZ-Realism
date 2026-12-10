@@ -2,4 +2,5 @@
 ; mod part, buy-list order (units read order); above each key: [new|changed] card, cost, contents, tags, units file:line, notes
 ; -- group d4 --
 ; [changed] card "chi-ha57" cost 200 lvl 1 | soldiers tankman x4, tankman2 | tags all light 42 43 44 45 | units/jap/vehicles_all.set:68
-{"chi-ha57" "The early Type 97 Chi-Ha has a short-barrelled 57mm gun, good against soft targets but ineffective against armor. It serves in infantry support, leaving tanks to the later 47mm Chi-Ha."}
+; carddesc v1 7535b45d 2026-12-10
+{"chi-ha57" "Tank, medium armour | Crew 5 | Riders 4\n Gun: 57mm Type 97 | range 180 m | pen 55 mm at 180 m (HEAT)\n Rounds: AP 25, HEAT 15, HE 60\n MGs: hull Type 97 MG, rear Type 97 MG"}
