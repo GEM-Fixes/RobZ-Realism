@@ -10022,6 +10022,20 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   cannot hold a scale. Either the break key is 1.2 units off (now) or the gun at rest 0.45 off.
                   A fix needs the living model changed (no scale on the bone); not an x file, not done.
 
+            N-606 OPEN 2026-12-10 map previews hidden by an old picture of another type (png > jpg > bmp > tga > dds).
+                  Fixed by overwrite on the 5 maps the owner named. 34 more maps: the large preview only (list
+                  with the winning file: E:/arsenal-tmp/wave24/mapprev/A/records.md section 5). Owner to say:
+                  delete the old pictures on all 39 (clean), or overwrite the 34 as well. Tool gap: the batch
+                  raised the note PRV_STRONGER_FILE and wrote the dds anyway.
+
+            N-607 OPEN 2026-12-10 map previews framed on the whole ground mesh: 5 redrawn (owner list). Same fault,
+                  clearly: 3v3_bir_hacheim (worst), 4v4_bulge, 6v6_bulge, 6v6_bulge_remix, _remix2, _remix3,
+                  3x3_gsm_homefront; 25 more with some ground past the view (mapprev/B/scan.tsv). Not redrawn.
+                  3v3_alexandria has no map.net and could not be read.
+
+            N-608 T    2026-12-10 map previews of the 10 maps (CHANGES 2026-12-10): look at each in the lobby map
+                  list and on the map card: new picture shows, play area fills the frame, flags in place.
+
 2026-11-30  OPEN. 76 mm lane on the blast test range, in the game since 14:50. Owner 14:47: "test test has
             no 76mm weapons was it deployed correctly?" Answer: the gun and shell files were in; the lane
             (the unit) was still being built. Built by build/lane76.js (job, checked by Claude: braces,

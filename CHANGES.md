@@ -11,6 +11,25 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Map previews: five not showing, five framed badly (2026-12-10)
+
+Owner 2026-12-10: "missing new preview: sidi, tramway, medenine, suburb remixed, kaliniana"; "map preview cut
+poorly by polygons outside bounds; cull those polygons and regenerate: bastgone2, shattered town, utah, utah r,
+shattered"; "make sure the cut polys have a good offeset and arent cut as long as they are within view; not
+fogged out".
+- Not showing: the game takes the last existing type of .dds .tga .bmp .jpg .png for a preview
+  (gem/bitmap/eBitmapLoading.cpp:97-131), so an old jpg beside the new dds wins. On 2v2_sidi_el-barrani,
+  3v3_tramway, 5v5_medenine, 5v5_Suburb_remixed and 6v6_Kalinina preview.jpg and preview_small.jpg now hold the
+  new recon picture (taken from the new dds, JPEG quality 92). Nothing deleted. 34 more maps have an old large
+  preview of another type that still wins (list: N-606); not changed.
+- Framed badly: the picture frame was the whole ground mesh, far strips included. The picture tool now frames
+  the area a player can see: pather box plus the fog distance (500 units), the camera box, plus a margin of 500
+  units; whole polygons only, none sliced (tools repo, mapviz previews version 2, option --area world for the
+  old frame). preview.dds and preview_small.dds redrawn for 4v4_bastogne2, 4v4_shattered, 5v5_shattered,
+  4v4_utah and 4v4_utah_remix. Seven more maps have the same fault clearly (N-607); not changed.
+- Old files: backups/mapprev-2026-12-10. Merged into the game copy (map.pak, 20 entries). Not seen in the
+  game lobby yet [T].
+
 ## Wreck and damaged-part meshes: fitted to the live models (2026-12-10)
 
 Owner 2026-12-09: "Many of the tank files brought over from godny mod changed the model in ways, without
