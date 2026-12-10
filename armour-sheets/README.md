@@ -1,9 +1,8 @@
 # Armour sheets
 
 Pictures of how the mod's armour values sit on each tank model: every armour volume drawn on the 3D model, with
-the plate thickness the game reads for each face. The older folders were made while the armour splits were
-built (2026-11-29 and 2026-11-30); `current/` was drawn 2026-12-09. They are a reference only: no game file reads
-them.
+the plate thickness the game reads for each face. `current/` was drawn 2026-12-09. The sheets are a reference
+only: no game file reads them.
 
 Nothing here was checked in the game. The pictures show what the files say, not what a shot does.
 
@@ -12,12 +11,13 @@ Nothing here was checked in the game. The pictures show what the files say, not 
 | Folder          | Pictures | What it holds                                                                       |
 |-----------------|---------:|-------------------------------------------------------------------------------------|
 | `current/`      |      682 | Every vehicle def of the mod, drawn 2026-12-09 (see below). Start here.             |
-| `shown/`        |       59 | Every sheet that was sent to the owner, under the name it was sent with.            |
-| `first-30/`     |       26 | The first sheet batches (allied, last, light, pz3, pz4), as drawn at that time.     |
-| `sheet-fixes/`  |       15 | Redraws after the sheet fixes: IS-1 / IS-122 boxes, Hetzer tracks, Aufklaerer.      |
-| `splits/`       |       64 | Before and after pictures of each armour split job (is, pz3, mix, follow).          |
 
-Many pictures in `shown/` are the same file as one in the other folders.
+## Zip copies
+
+The same sheets as two zip files, for sending: `armour-sheets-current-1-tanks.zip` (tank_heavy, tank_medium,
+tank_light: 301 files) and `armour-sheets-current-2-other.zip` (all other kinds, INDEX.md and this README: 383
+files). Two files because one zip would pass the 100 MB file limit of the git host. Made 2026-12-09; make them
+again after any redraw.
 
 ## The `current/` folder
 
@@ -36,42 +36,9 @@ paks under it.
 - Two sheets carry a red PROBLEMS list: car/np_sdkfz251_10 and car/np_sdkfz251_1w name two (extension) files
   (properties/damage_components.ext and damage_components_vol.ext) that are in neither the mod nor the game.
 
-The older folders below are historical and partly wrong. Two faults of the tool at that time:
+## Older sheets
 
-- interior boxes are missing: volumes the model gets from the entity (the (mod "mp") damage boxes) and other
-  volumes inside the hull were not drawn;
-- some mesh faces are painted with the wrong side: a face read its own SIDE byte instead of the side of the first
-  face of its plane group, as the engine does (seen on the IS-2 nose and the M3 Grant hull).
-
-## Names in `shown/`
-
-| Name starts with | Meaning                                                                             |
-|------------------|-------------------------------------------------------------------------------------|
-| (unit name)      | Sheet of the unit as it stood when the sheet was drawn.                             |
-| `waiting-`       | Unit whose split was held at that time; this is the state BEFORE its split.         |
-| `fixed-`         | Redraw after a sheet fix (`-v2` is the later of two).                               |
-| `split-`         | Unit AFTER its armour split.                                                        |
-
-## Names in `splits/`
-
-`splits/<job>/before/` and `splits/<job>/after/` hold the same units before and after that job.
-In `splits/follow/`, `before46` and `after46` are the IS-2 family before and after the nose value change
-(owner "46.1 a": 117.4 -> 94.7).
-
-| Job      | Units                                                                                      |
-|----------|--------------------------------------------------------------------------------------------|
-| `is`     | IS-1, IS-1 guard, IS-122, IS-122 guard, ISU-152, ISU-152 guard                             |
-| `pz3`    | Panzer III J, Panzer III L, Panzer III M flamethrower                                      |
-| `mix`    | Jagdpanzer IV L/48 (and SS), Hungarian Tiger (and veteran), Pz 38(t) Aufklaerer            |
-| `follow` | ISU-122 and ISU-152 family, Panzer III M (and SS), IS-2 family                             |
-
-## Which pictures match the mod now
-
-- Use `current/`. The notes below are about the older folders only.
-
-- Match the files as of 2026-11-30: `splits/*/after/`, `splits/follow/after46/`, `sheet-fixes/`, and the
-  `split-` and `fixed-` pictures in `shown/`.
-- Older state: `first-30/`, every `before` folder, and the `waiting-` pictures. Units that changed after their
-  first sheet was drawn were not all redrawn; the open items file in `notes/` lists that as still to do.
-
-Details of the values: `BALANCE.md` topics 0zt, 0zzg and 0zzh.
+The folders shown, first-30, sheet-fixes and splits (164 pictures of 2026-11-29 and 2026-11-30) were removed on
+2026-12-09 (owner: "Delete the old ones that you regenerated as fixes"). They were partly wrong: interior boxes
+were missing and some mesh faces were painted with the wrong side. They remain in the git history up to commit
+25371ffb7.
