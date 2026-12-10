@@ -806,6 +806,10 @@ The examples of 12.2 and 12.3 then read:
 
 The numbers are read from the gun and round files at build time; none is typed by hand.
 
+Owner 2026-12-10, later: "Max pen at max of its gun range. Then do it". So the penetration shown is the highest
+of any round at the longest range of the gun (not at close range), written as "pen <n> mm at <range> m (round)".
+Steps B and C are ordered; texts go into the mod without a preview round.
+
 ### 12.4 What the tool needs for B and C
 
 - a short mode for vehicle and group texts (today's vehicle text is the long list);
