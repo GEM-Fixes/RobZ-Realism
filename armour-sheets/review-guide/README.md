@@ -1,0 +1,36 @@
+# Armour sheet review guide
+
+For a person who checks the pictures in `armour-sheets/current/` by eye, to find armour values in the mod
+that are wrong. Written 2026-12-10. You need to know WW2 vehicles; you do not need to know the tool or the
+game engine.
+
+## Read in this order
+
+| File                                 | What it gives you                                              | Lines |
+|--------------------------------------|----------------------------------------------------------------|-------|
+| `1-how-to-review.md`                 | How to read a sheet, the fast first pass, the slow second pass,|   199 |
+|                                      | using INDEX.md, time needed, splitting the work                |       |
+| `2-tanks-and-self-propelled-guns.md` | 14 fault patterns for tanks, a 15-tick list, rough book figures|   205 |
+| `3-other-vehicles-and-guns.md`       | Cars, armoured cars, halftracks, guns, mounts, mortars,        |   230 |
+|                                      | aircraft, boats: what is right, what is a fault, tick lists    |       |
+| `4-false-alarms-and-reporting.md`    | What looks wrong but is right, what a sheet cannot show,       |   199 |
+|                                      | how to write a finding down, which sources count               |       |
+| `findings-template.md`               | Empty table to copy, one copy per reviewer and day             |    30 |
+| `first-finds.md`                     | Sheets the guide writers thought looked wrong; not confirmed   |       |
+
+## The short version
+
+1. Work one folder at a time. Put variants of the same hull side by side.
+2. First pass, about 10 seconds a sheet: left equals right, front is the thickest, roof and floor are thin,
+   no thick plate on a soft part, no red PROBLEMS list, nothing missing.
+3. Second pass, only for sheets you flagged: compare the numbers with a book figure.
+4. Compare numbers, never colours. Colours rank the plates inside one sheet only.
+5. Write each finding as one line in your copy of the template. If unsure, write it as a question.
+
+## Known gaps
+
+- Each sheet says the full numbers are in a `.json` file next to the picture. Those files are not in
+  `current/`. Faces hidden in all six views, and names cut short with `..`, cannot be read from the picture.
+  Ask the maintainer for a re-run with `--json` for the sheets you need.
+- The sheets were checked against the engine source, not yet against shots in the game.
+- Values are for multiplayer. Each sheet prints the single-player factors.
