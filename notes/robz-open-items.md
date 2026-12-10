@@ -10152,6 +10152,24 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
             N-635 T    2026-12-10 HE tests: repeat one track row, one far-burst engine row and one side-hit row in
                   the game; Tiger track rows for 105 and 150 mm (current) did not run; bullets against
                   highlights_mto not tested.
+            N-636 T    2026-12-10 old rams resized (76) and crash rule on the ram box: game checks 1 to 5 in
+                  notes/robz-crash-ram-review.md section 6; one T-34 and one Sd.Kfz. 251 pushing a crewless
+                  gun; game.log free of volume warnings.
+            N-637 OPEN 2026-12-10 crash rule, owner call: an armoured car or truck that pushes with its ram box
+                  in a part band gets its body broken (same as a hull touch). Keep, or something lighter.
+                  A wheeled pusher loses no wheel in the wheel step (a hull touch does nothing there).
+            N-638 OPEN 2026-12-10 crash rule, reported by the review, not verified: tanks built from
+                  tank_unarmed.ext components_tank have track parts without the tag "track", so a direct
+                  track touch breaks nothing. Older code, not changed. A plate touch more than 2 s after a
+                  ram roll can add a second track.
+            N-639 OPEN 2026-12-10 resized rams: the 76 replaced shapes no longer add weight (density 0); handling
+                  not measured. 17 of the 76 are wrong only because the meshes are wider or longer than the
+                  hit volumes (pz1, mk4, m149, ab41, sdkfz8 and others). Height cap 2 m: the box is lower
+                  than the old shape, which covered the turret. 76 old ram.vol files are now unused (delete
+                  needs the owner).
+            N-640 OPEN 2026-12-10 blast fix plan written (notes/robz-blast-fix-plan.md, plan only). Owner call:
+                  the target table of HE hits in its section 4. Step 1 (highlights_mto stops taking blast)
+                  can go ahead without it.
 
 2026-11-30  OPEN. 76 mm lane on the blast test range, in the game since 14:50. Owner 14:47: "test test has
             no 76mm weapons was it deployed correctly?" Answer: the gun and shell files were in; the lane

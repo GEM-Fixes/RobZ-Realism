@@ -11,6 +11,30 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Old ram volumes sized, crash rule reads the ram box (2026-12-10)
+
+Owner 2026-12-10: "make sure all the eisiting ram volumes are the correct size. Make sure the collision
+script is equipped to handle this."
+- All 169 older ram volumes were measured against their model: 93 are fine and were left alone, 76 were
+  wrong and now carry the same rule box as the 167 new ones (0.4 m longer at each end, 0.05 m wider each
+  side, ground to just above the hull roof, 1 to 2 m high, density 0).
+- What was wrong (a model can have more than one): too tall 35 (the stock shape covered the turret), too
+  wide 29 (up to 0.44 m each side), shorter than the model 27, narrower 17, far too long 7, sunk into the
+  ground 4, on the wrong bone 2 (M24 on the turret, StuG III on body1).
+- Largest groups: T-34 family (15 models, was 7.32 x 3.83 x 2.56 m, now about 6.8 x 3.05 x 1.7 m), Pz IV
+  family, IS-2 and ISU, KV-1, Sd.Kfz. 251 family (12, was too short), Sd.Kfz. 250, 234, 7 and 8.
+- The T-26 ram carried another vehicle's placement: tilted 21.6 degrees and 1.2 m under the ground.
+- The old ram.vol files stay in place, unused. Six of the 76 models are loaded by no unit (harmless).
+- Crash rule (set/interaction_entity/robz_crash.inc): a contact on the pushing vehicle's own ram box now
+  counts as a hull contact. Touched-part steps break the body, the wheel-or-track step breaks one track
+  (left or right at random), the crush step wrecks; once per 3 s. Before, nothing broke on the pusher.
+  The pushed side, plate contacts and vehicles without a ram are unchanged.
+- New alerts: robz_crash_ram_crush, robz_crash_gun_ram (notes/robz-script-alerts.md).
+- Review note: notes/robz-crash-ram-review.md. Plan for the blast issues: notes/robz-blast-fix-plan.md
+  (plan only, nothing changed for it).
+- Tool: tools/ramvol audit and --existing. Check: 237 current, 0 drift. Backup of the script:
+  backups/crashram-2026-12-10. Not seen in the game [T] (N-636 to N-640).
+
 ## Ram volumes on 167 vehicles that had none (2026-12-10)
 
 Owner 2026-12-10: "batch add basic ram volumes to all models. They should be a bit bigger than the model. use

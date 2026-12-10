@@ -1295,3 +1295,24 @@ build E:/arsenal-tmp/wave23/popfix1.records.md. Nothing has run in the game [T].
 |                             | bail line asked)                           | with an end line or tagged destroyed: no |
 |                             |                                            | popup (the delayed bail after a same-hit |
 |                             |                                            | knock-out, path h)                       |
+
+## Ram contacts in the crash rule, crashram (main mod, set/interaction_entity/robz_crash.inc, 2026-12-10)
+
+Owner 2026-12-10: "Make sure the collision script is equipped to handle this." (this = ram volumes). Review:
+notes/robz-crash-ram-review.md. Nothing has run in the game [T]; neither should print in a normal match.
+
+| alert                       | where                                      | means                                    |
+|-----------------------------|--------------------------------------------|------------------------------------------|
+| robz_crash_ram_crush        | robz_crash.inc define robz_crash_hit,      | the crush step (other drove into this    |
+|                             | crush step, line 211 (cost none: inside    | vehicle above the crush speed) met this  |
+|                             | the rare crush branch)                     | vehicle on its own ram box; a ram is     |
+|                             |                                            | live only on the pushing side, so this   |
+|                             |                                            | is unexpected; wrecked as a body touch   |
+| robz_crash_gun_ram          | robz_crash.inc define robz_crash_gun_hit,  | a gun touched with its own ram box; gun  |
+|                             | first test, line 595 (one test per gun     | colliders have no canPush, so a gun ram  |
+|                             | contact past the grace and wreck guards)   | is never live; the gun tables have no    |
+|                             |                                            | ram rule, nothing more is done           |
+
+Checked and not alerted: a ram step on a vehicle with no body part (robz_crash_ram_part) or no trackleft /
+trackright part (robz_crash_ram_track) does nothing; telling "no part" from "part already broken" needs two or
+three part tests per contact, over the cost rule. Wheeled vehicles have no track part by design.

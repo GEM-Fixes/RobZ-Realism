@@ -677,10 +677,12 @@
 	{Bone "turret"}
 	{Position 0.0	0.0	0.0}
 }
+; ramvol v1 2026-12-10 owner: "make sure all the eisiting ram volumes are the correct size." was ram.vol 8.02 x 3.83 x 2.32 m, now box 7.64 x 3.22 x 1.61 m: too wide
 {Volume "ram"
-	{Polyhedron "ram.vol"}
+	{Box 152.75 64.39 32.12}
 	{Bone "body"}
-	{Position 4.8115	0	-16.2142}
+	{Position 0 0 -4.682}
+	{Density 0}
 }
 {Volume "trackleft"
 	{Polyhedron "trackleft.vol"}

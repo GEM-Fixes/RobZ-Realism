@@ -713,10 +713,12 @@
 	{Bone "turret"}
 	{Position 0	0	0}
 }
+; ramvol v1 2026-12-10 owner: "make sure all the eisiting ram volumes are the correct size." was ram.vol 8.28 x 3.35 x 2.20 m, now box 7.89 x 3.08 x 1.77 m: sunk
 {Volume "ram"
-	{Polyhedron "ram.vol"}
+	{Box 157.78 61.55 35.36}
 	{Bone "body"}
-	{Position 0	-2.61668	0}
+	{Position -0.114 0 -4.407}
+	{Density 0}
 }
 {Volume "trackleft"
 	{Box 137.653 10.0191 22.9349}

@@ -622,10 +622,12 @@
 	{Bone "body"}
 	{Position -50.1159	0.0	16.0597}
 }
+; ramvol v1 2026-12-10 owner: "make sure all the eisiting ram volumes are the correct size." was ram.vol 7.82 x 2.26 x 2.18 m, now box 7.68 x 2.53 x 1.93 m: narrower than the model
 {Volume "ram"
-	{Polyhedron "ram.vol"}
+	{Box 153.55 50.65 38.67}
 	{Bone "body"}
-	{Position 5.80116	-0.150021	-5.08401}
+	{Position -0.663 -0.019 5.221}
+	{Density 0}
 }
 {Volume "sticky"
 	{Box 63.0581 3.0 40.0}

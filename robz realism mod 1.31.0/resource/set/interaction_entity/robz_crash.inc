@@ -32,6 +32,12 @@
 ;   A new vehicle or gun carries the tag robz_crash_grace for 10 s (vehicle.inc block vehicle, and
 ;   robz_gun_spawn below for guns): no crash damage then. A wreck (tag destroyed) takes no crash rule.
 ;   Real weapon hits, blasts and the killzone lines in cannon.inc are not touched here: contact only.
+;   2026-12-10 owner: "Make sure the collision script is equipped to handle this."
+;   (ram volumes, job crashram). A ram box (volume "ram") is live only on the vehicle that pushes the other (it
+;   moves, colliders.set canPush or canPushBroken, eGameEntityPhysics.cpp:565-578), and that vehicle gets volume
+;   "ram" as its touched volume. The ram has no part and is not body, so the touched-part steps did nothing to the
+;   pushing vehicle. Now a ram contact counts as a hull contact: robz_crash_ram_part (body) and
+;   robz_crash_ram_track (one track), once per 3 s. Review: E:/RobZ Realism/notes/robz-crash-ram-review.md
 ;
 ; GUN CLASSES (one props word on each gun def, real travelling weight, table crash2/gun_weights.tsv)
 ;   robz_gun_g0 under 150 kg | g1 150 to 600 kg | g2 0.6 to 2 t | g3 2 to 8 t | g4 over 8 t
@@ -68,6 +74,8 @@
 ;   robz_gun_two_classes               a gun def carries two robz_gun class words (robz_gun_spawn)
 ;   robz_gun_unclassed                 a gun touched something with no class word (cannon.inc, once per gun)
 ;   robz_crash_old_heavy_contact       the retired moto event test_heavy_contact was called (moto.inc)
+;   robz_crash_ram_crush               a crush speed reached a vehicle on its own ram box: wrecked as a body touch
+;   robz_crash_gun_ram                 a gun made a contact with its own ram box: the gun tables have no ram rule
 ; ============================================================================================================
 
 
@@ -146,6 +154,36 @@
 ; VEHICLES
 ; ------------------------------------------------------------------------------------------------------------
 
+; 2026-12-10 owner: "Make sure the collision script is equipped to handle this." (ram volumes, job crashram):
+;   robz_crash_ram_part and robz_crash_ram_track stand in for the touched part when the touched volume is the ram
+;   box of this vehicle. The engine gives the ram no part (no Component in any RobZ ram) and it is not body, so
+;   {component break} and {if component ...} did nothing (E:/arsenal-tmp/wave26/ram/recon.md). A ram contact
+;   counts as a hull contact: the body for a touched-part step, one track (left or right at random) for a wheel or
+;   track step. A wheeled vehicle has no track part, so a wheel step on a ram does nothing, as a body touch does.
+;   Once per 3 s per vehicle (tag robz_crash_ram_hit): the many contact events of one crash count once.
+;   Was: nothing broke on the pushing vehicle when its ram was the touched volume.
+(define "robz_crash_ram_part"
+	{if volume "ram"
+		{if not tagged "robz_crash_ram_hit"
+			{tags add "robz_crash_ram_hit"}
+			{delay 3 {tags remove "robz_crash_ram_hit"}}
+			{components "body" break}
+		}
+	}
+)
+
+(define "robz_crash_ram_track"
+	{if not tagged "robz_crash_ram_hit"
+		{tags add "robz_crash_ram_hit"}
+		{delay 3 {tags remove "robz_crash_ram_hit"}}
+		{if rand 0.5
+			{components "trackleft" break}
+			else
+			{components "trackright" break}
+		}
+	}
+)
+
 ; robz_crash_hit: one row of a vehicle table, run on the struck vehicle. First damage step that matches wins.
 ;   args 0 crush  - striker above this km/h toward this vehicle: touched part destroyed, body touch wrecks
 ;        1 wreck  - closing above this km/h: the vehicle is wrecked (robz_crash_wreck)
@@ -170,13 +208,19 @@
 		{if volume "body"
 			("robz_crash_wreck" args %8)
 		}
+		{if volume "ram"	; 2026-12-10 owner: "Make sure the collision script is equipped to handle this." the own ram box counts as the body (crashram). Was: nothing
+			{con "ROBZ-ALERT robz_crash_ram_crush: a crush speed reached this vehicle on its own ram box, wrecked as a body touch, robz_crash.inc robz_crash_hit"}
+			("robz_crash_wreck" args %8)
+		}
 		else min_speed %1
 		("robz_crash_wreck" args %8)
 		else effector_velocity %2
 		{component break}
 		{components "wheel" break}
+		("robz_crash_ram_part")	; 2026-12-10 owner: "Make sure the collision script is equipped to handle this." on the own ram box the body breaks (crashram). Was: wheels only
 		else min_speed %3
 		{component break}
+		("robz_crash_ram_part")	; 2026-12-10 owner: "Make sure the collision script is equipped to handle this." on the own ram box the body breaks (crashram). Was: nothing
 		else min_speed %4
 		{if not tagged "robz_crash_rolled"
 			{tags add "robz_crash_rolled"}
@@ -186,6 +230,8 @@
 					{component break}
 					else component "track"
 					{component break}
+					else volume "ram"	; 2026-12-10 owner: "Make sure the collision script is equipped to handle this." on the own ram box one track (crashram). Was: nothing
+					("robz_crash_ram_track")
 				}
 			}
 		}
@@ -546,6 +592,9 @@
 ;        3 wheel - closing above this km/h: a touched wheel breaks
 ;   999 = never. e.g. ("robz_crash_gun_hit" args 5 999 999 999)
 (define "robz_crash_gun_hit"
+	{if volume "ram"	; 2026-12-10 owner: "Make sure the collision script is equipped to handle this." guns have no live ram (colliders.set: no canPush), said only (crashram)
+		{con "ROBZ-ALERT robz_crash_gun_ram: a gun made a contact with its own ram box, the gun tables have no ram rule, robz_crash.inc robz_crash_gun_hit"}
+	}
 	{if effector_velocity %0
 		("robz_crash_wreck" args 0)
 		else effector_velocity %1

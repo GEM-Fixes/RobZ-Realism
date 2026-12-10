@@ -562,10 +562,12 @@
 	{Bone "turret"}
 	{Position 0	0	0.0}
 }
+; ramvol v1 2026-12-10 owner: "make sure all the eisiting ram volumes are the correct size." was ram.vol 6.12 x 2.72 x 2.32 m, now box 6.08 x 2.52 x 1.77 m: too tall
 {Volume "ram"
-	{Polyhedron "ram.vol"}
+	{Box 121.55 50.38 35.46}
 	{Bone "body"}
-	{Position 4.8115	0	-13.426}
+	{Position 0.27 0 -3.16}
+	{Density 0}
 }
 {Volume "shieldl1"
 	{Polyhedron "shieldl1.vol"}

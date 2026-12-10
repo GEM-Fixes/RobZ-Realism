@@ -473,10 +473,12 @@
 	{Bone "gun_rot"}
 	{Position 0.0	0.0	-1.0}
 }
+; ramvol v1 2026-12-10 owner: "make sure all the eisiting ram volumes are the correct size." was ram.vol 5.07 x 2.79 x 1.58 m, now box 5.79 x 2.90 x 1.72 m: wrong bone / not on body, shorter than the model
 {Volume "ram"
-	{Polyhedron "ram.vol"}
-	{Bone "turret"}
-	{Position -5.44418	-0.365115	-30.997}
+	{Box 115.75 58.09 34.5}
+	{Bone "body"}
+	{Position 0.271 0 -1.248}
+	{Density 0}
 }
 {Volume "trackleft"
 	{Polyhedron "trackleft.vol"}

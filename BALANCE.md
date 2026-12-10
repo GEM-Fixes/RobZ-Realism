@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzY. 76 old ram volumes resized; pushing vehicle takes crash damage on its ram box (2026-12-10)
 0zzzzzzzX. Ram volumes on 167 vehicles: contact 0.4 m earlier at front and rear (2026-12-10)
 0zzzzzzzW. Penetration held up to the gun range on three guns; Sturmkampfgruppe launchers towed (2026-12-10)
 0zzzzzzzV. Drive train hit caps top speed; rifle rounds off the damage count; one cook-off per tank (2026-12-06)
@@ -201,6 +202,38 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzY. 76 old ram volumes resized; pushing vehicle takes crash damage on its ram box
+
+Owner 2026-12-10: "make sure all the eisiting ram volumes are the correct size. Make sure the collision
+script is equipped to handle this." Audit records: E:/arsenal-tmp/wave26/ram/audit/ (audit.md,
+wrong-list.txt). Not run in the game [T] (N-636 to N-640).
+
+| value                              | before                          | now                                  |
+|------------------------------------|---------------------------------|--------------------------------------|
+| old ram volumes checked            | never                           | 169: 93 fine, 76 replaced            |
+| T-34 family ram (15 models)        | 7.32 x 3.83 x 2.56 m            | 6.76-6.81 x 3.05 x 1.62-1.73 m       |
+| Pz IV G / H / J, StuG IV ram       | 6.97 x 3.83 x 2.54 m            | 6.65 x 2.91-2.95 x 1.73-2.00 m       |
+| IS-2 ram                           | 8.02 x 3.83 x 2.32 m            | 7.64 x 3.22 x 1.61 m                 |
+| KV-1 ram                           | 8.34 x 3.83 x 2.59 m            | 7.55 x 3.37 x 1.67 m                 |
+| Elefant ram                        | 9.01 x 4.07 x 2.08 m            | 7.91 x 3.54 x 2.00 m                 |
+| Sd.Kfz. 251 family ram (12 models) | 5.81 x 2.09 x 1.76 m            | 6.69 x 2.30 x 1.85 m                 |
+| Sd.Kfz. 250 ram                    | 4.91 m long                     | 5.99 m long                          |
+| density of the 76 replaced rams    | default (carried weight)        | 0                                    |
+| pusher, ram touch, track step      | nothing                         | one track breaks (random side)       |
+| pusher, ram touch, part steps      | nothing                         | body breaks                          |
+| pusher, ram touch, crush speed     | nothing                         | wrecked, as a body touch             |
+| ram touch counted                  | every tick of the contact       | once per 3 s per vehicle             |
+
+- No speed band, weight class or chance of the crash rule changed. A tank pushing a truck, a gun of 0.6 t or
+  more, or a tank above its speed band now loses a track as designed; it never did while its ram was the
+  touching volume. An armoured car or truck pushing a gun or a broken vehicle in a part band now stops with
+  a broken body.
+- Effect of the resize: the widest old shapes (3.83 m on a 3 m tank) no longer catch things beside the
+  tank; the short ones (Sd.Kfz. 250 and 251) now reach ahead of the hull.
+- Weight: the 76 replaced rams no longer add weight. How much the old shapes added, and whether handling
+  shifts, was not measured [T].
+- All sizes: wrong-list.txt in the audit folder.
 
 ## 0zzzzzzzX. Ram volumes on 167 vehicles: contact 0.4 m earlier at front and rear
 
