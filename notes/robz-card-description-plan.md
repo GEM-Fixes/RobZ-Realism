@@ -780,6 +780,32 @@ Example, sturmkampfgruppe_hero:
     Men: 2 squads of 8, skill 4 | flamethrower and 2 MG 42 each
     AT: Panzerfaust 60, Panzerschreck, AT mines | can build trenches and hedgehogs
 
+### 12.3a Owner change to 12.2 and 12.3 (2026-12-10)
+
+Owner 2026-12-10: "Should have max range, max pen, and what the mgs are in each slot". Read as a yes to the
+short formats with these three additions (reading is Claude's):
+- the gun line ends with the longest range of the gun in metres and the highest penetration in mm with the
+  round that gives it (the best round at its closest range band), also on single vehicles whose panel shows
+  penetration;
+- the MG line names the weapon in every slot: "MGs: hull MG 34, coaxial MG 34, roof MG 42";
+- on group cards the same on each vehicle line.
+
+The examples of 12.2 and 12.3 then read:
+
+    Medium tank | Crew 5 | Riders 4
+    Gun: 75 mm KwK 40 L/48 | range <max> m | pen <max> mm (APCR)
+    Rounds: AP 39, APCR 2, HEAT 5, HE 40
+    MGs: hull MG 34, coaxial MG 34, roof MG 42
+    Notes: side skirts
+
+    Brings: 2 x T-34-85 1944
+    Each: medium tank, heavy front armour | Crew 4 | Riders 4
+    Gun: 85 mm | range <max> m | pen <max> mm (APCR)
+    Rounds: AP 14, APCR 5, HE 36
+    MGs: hull DT-29, coaxial DT-29
+
+The numbers are read from the gun and round files at build time; none is typed by hand.
+
 ### 12.4 What the tool needs for B and C
 
 - a short mode for vehicle and group texts (today's vehicle text is the long list);
