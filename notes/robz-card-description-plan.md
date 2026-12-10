@@ -687,3 +687,110 @@ C4 "raw levels, remember you are using final level post vet"
 C5 "yes"         The 240-character rule is lifted for generated keys; flavour keys keep it.
 C6 "yes"         Chance items as "37%" (one carrier) and "~N" (several).
 C7 "yes"         English only for now.
+
+## 12. Plan for all cards (2026-12-10)
+
+Owner 2026-12-10: "You had generated squad descriptions for some infantry, do that for all infantry and single
+buys including hero cards overwriting old ones from before. Plan out a good simple description for vehicles and
+sequence buys that a user would find useful. Create a plan for all". This replaces the 2026-11-29 decision that
+no card text goes into the mod. Counts are from a preview run on the data of 2026-12-10: 1329 cards read,
+1504 texts (593 infantry, 477 single vehicle or gun, 434 group cards of which 59 are sequence cards).
+
+### 12.1 Steps
+
+| Step | What                                                         | Cards | State on 2026-12-10            |
+|------|--------------------------------------------------------------|-------|--------------------------------|
+| A    | Infantry: squads, teams, single buys, hero cards of men only |   593 | being written (layout of 4.1)  |
+| B    | Single vehicles and guns: short text of 12.2                 |   477 | format proposed, owner to say  |
+| C    | Sequence and group cards: short text of 12.3                 |   434 | format proposed, owner to say  |
+| D    | Game copy: merge the changed text files into the paks        |       | after each of A, B, C          |
+| E    | Look in the game: line breaks, length, one card of each kind |       | open [T]                       |
+| F    | Year copies that differ (175 cards): split the card or agree |       | open, owner to say             |
+|      | on one text                                                  |       |                                |
+
+Step A rules: the generated lines replace the old text (owner: "overwriting old ones"); the old texts stay in git
+history. A text over 11 window lines loses its Builds line first, then its Tools line. A card whose content
+cannot be read keeps its old text and is listed.
+
+### 12.2 Single vehicle or gun (proposed)
+
+The window of a single vehicle already shows armour, penetration and reload in its own panel, so the text does
+not repeat them. The text of today's preview lists every box item and crew percentage; that is too much. Proposed:
+at most 5 lines, each one a thing the buyer wants to know before paying.
+
+| Line | Content                                             | Shown when                           |
+|------|-----------------------------------------------------|--------------------------------------|
+| 1    | Class and role, crew, seats for riders              | always                               |
+| 2    | Main gun and rounds by type                         | it has a gun                         |
+| 3    | Machine guns (count and where), other weapons       | it has any                           |
+| 4    | Does: tows guns, carries supply, repairs, builds    | trucks, tractors, supply, engineers  |
+| 5    | Notes: side skirts, smoke launchers, open top, slow | any applies                          |
+|      | turret, no turret, amphibious, unarmoured           |                                      |
+
+Left out on purpose: box items (fuel can, dynamite), crew gunnery percent, machine gun round totals, crew side
+arms, history text. Classes come from the tags and the front armour (light under 20 mm, medium under 60, heavy
+from 60), roles from the gun and the tags.
+
+Example, Panzer IV H:
+
+    Medium tank | Crew 5 | Riders 4
+    Gun: 75 mm KwK 40 L/48 | AP 39, APCR 2, HEAT 5, HE 40
+    MGs: hull, coaxial, roof
+    Notes: side skirts
+
+Example, PaK 38:
+
+    Medium anti-tank gun | Crew 2 | needs a tow
+    Rounds: AP 5, APCR 5, HEAT 5, HE 5
+    Notes: gun shield; crew can dig the gun in
+
+Example, supply truck:
+
+    Supply truck, unarmoured | Crew 1 | Riders 8
+    Does: carries ammunition and fuel, tows light guns
+
+### 12.3 Sequence and group cards (proposed)
+
+These cards bring more than one thing and their window has no panel, so the text must say what arrives. Proposed:
+a first line that says what the card brings, then one short line per different thing, at most 8 lines.
+
+| Card type                         | Line 1                               | Then                                   |
+|-----------------------------------|--------------------------------------|----------------------------------------|
+| Sequence of the same vehicle      | Brings: 2 x T-34-85 1944             | the lines of 12.2 once, headed "Each:",|
+|                                   |                                      | plus one armour word (panel is missing)|
+| Sequence of different vehicles    | Brings: Tiger, Panzer IV H           | one line each: class, gun, armour word |
+| Vehicle with its men (motorised,  | Brings: SdKfz 251/1 with 8 men       | vehicle line; men line: count, skill,  |
+| mechanised, tank riders)          |                                      | main weapons; anti-tank weapons        |
+| Towed gun with tractor            | Brings: PaK 40 towed by a truck      | gun line and rounds; tractor line      |
+| Battery                           | Brings: 2 x Nebelwerfer 41           | "Each:" crew and rounds                |
+| Drop or hero group with vehicles  | Brings: the list, counted            | one line per different thing           |
+
+Example, t34_3_seqx2:
+
+    Brings: 2 x T-34-85 1944
+    Each: medium tank, heavy front armour | Crew 4 | Riders 4
+    Gun: 85 mm | AP 14, APCR 5, HE 36
+    MGs: hull, coaxial
+
+Example, sturmkampfgruppe_hero:
+
+    Brings: 2 x SdKfz 251/1, 2 x 150 mm Nebelwerfer 41, 16 assault engineers
+    SdKfz 251/1: halftrack, light armour, MG 42, carries 8
+    Nebelwerfer 41: rocket launcher, crew 2 | HE 12, smoke 12 each
+    Men: 2 squads of 8, skill 4 | flamethrower and 2 MG 42 each
+    AT: Panzerfaust 60, Panzerschreck, AT mines | can build trenches and hedgehogs
+
+### 12.4 What the tool needs for B and C
+
+- a short mode for vehicle and group texts (today's vehicle text is the long list);
+- a class and role word per vehicle (tags, armour band, gun), with a glossary entry each;
+- machine gun places in words, "Does" and "Notes" readers (tow, supply, repair, skirts, smoke, open top);
+- a group reader that counts equal things and writes "Each:"; a men line that names squads in one line;
+- its own test with seeded defects; a preview of 40 cards to the owner before anything is written.
+
+### 12.5 Open points
+
+- 12.2 and 12.3 need the owner's yes or changes before B and C are built.
+- Year copies (step F): 175 cards hold different men per year file under one text key; one text is written (the
+  newest file's) until the cards are split.
+- Nothing of this has been seen in the game [T].

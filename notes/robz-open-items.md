@@ -10068,6 +10068,10 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   until asked for in small letters; the map itself is whole). The map read step has a fixed
                   120 s limit that ran out twice with little free memory. Both are tool gaps, not mod faults.
 
+            N-616 OPEN 2026-12-10 card descriptions for all cards (owner 2026-12-10): plan in
+                  notes/robz-card-description-plan.md section 12. Infantry (593 texts) being written; the short
+                  formats for vehicles (12.2) and for sequence and group cards (12.3) wait for the owner yes.
+
 2026-11-30  OPEN. 76 mm lane on the blast test range, in the game since 14:50. Owner 14:47: "test test has
             no 76mm weapons was it deployed correctly?" Answer: the gun and shell files were in; the lane
             (the unit) was still being built. Built by build/lane76.js (job, checked by Claude: braces,
