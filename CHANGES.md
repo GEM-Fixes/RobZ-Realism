@@ -11,6 +11,22 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Map pictures: old previews and minimaps deleted, minimaps up to date (2026-12-10)
+
+Owner 2026-12-10: "yes delete them. Also make sure all the minimap previews are up to date then as well".
+- Deleted 82 old pictures in 42 map folders that hid a new dds: 39 preview and 5 preview_small (the five
+  stopgap jpg pairs of the entry below included), 38 minimap (52 jpg, 28 png, 2 tga). Copies:
+  backups/mapprev-2026-12-10; all are in git history too.
+- The minimap is picked by the same rule as the preview (game/control/eGC_MiniMap.cpp:676-687 asks for
+  "minimap" with no type), so 38 maps were showing their old minimap.
+- Minimaps redrawn with the settings of the first batch (N-168): 14 whose map file changed after that
+  batch, 17 frontline maps and the test map that only had a 2025 minimap, 5 new (2v2_the_hill_138,
+  3v3_dead_hils, 5v5_factory, 3v3_durst, 4v4_flankenmaneuver). 36 files.
+- File check, loose tree and game copy: on 207 maps all 577 new pictures are now the one the game picks.
+- build/deploy/pakpatch.js can now take entries out of a pak (--remove <list>).
+- Game copy: map.pak 31 replaced, 5 added, 82 removed. Not seen in the game lobby yet [T].
+- Left: frontline maps have no new preview pictures (N-610); a misnamed file on 3v3_durst (N-611).
+
 ## Map previews: five not showing, five framed badly (2026-12-10)
 
 Owner 2026-12-10: "missing new preview: sidi, tramway, medenine, suburb remixed, kaliniana"; "map preview cut

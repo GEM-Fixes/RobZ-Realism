@@ -10022,7 +10022,8 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   cannot hold a scale. Either the break key is 1.2 units off (now) or the gun at rest 0.45 off.
                   A fix needs the living model changed (no scale on the bone); not an x file, not done.
 
-            N-606 OPEN 2026-12-10 map previews hidden by an old picture of another type (png > jpg > bmp > tga > dds).
+            N-606 DONE 2026-12-10 (owner: "yes delete them"; see N-609) map previews hidden by an old picture of
+                  another type (png > jpg > bmp > tga > dds).
                   Fixed by overwrite on the 5 maps the owner named. 34 more maps: the large preview only (list
                   with the winning file: E:/arsenal-tmp/wave24/mapprev/A/records.md section 5). Owner to say:
                   delete the old pictures on all 39 (clean), or overwrite the 34 as well. Tool gap: the batch
@@ -10035,6 +10036,23 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
 
             N-608 T    2026-12-10 map previews of the 10 maps (CHANGES 2026-12-10): look at each in the lobby map
                   list and on the map card: new picture shows, play area fills the frame, flags in place.
+
+            N-609 T    2026-12-10 82 old map pictures deleted (39 preview, 5 preview_small, 38 minimap), 36 minimaps
+                  redrawn (CHANGES 2026-12-10). To see in the game: lobby preview and in-match minimap on a few
+                  of the maps, one frontline map included (for example 3v3_dogma), and 3v3_durst and
+                  4v4_flankenmaneuver, which had no minimap the game could find. Lists and proof:
+                  E:/arsenal-tmp/wave24/mapprev/C/records.md.
+
+            N-610 OPEN 2026-12-10 frontline maps (multi/a_frontlines, 21 maps) were not in the recon preview batch:
+                  their previews are the 2025 pictures (19 preview, 10 preview_small; three maps jpg or png
+                  only). Minimaps are new. Not made: nobody asked for new previews there.
+
+            N-611 OPEN 2026-12-10 multi/a_frontlines/3v3_durst/minimap.dds.dds: misnamed file the game never loads;
+                  a new minimap.dds now sits beside it. Delete needs the owner word.
+
+            N-612 NOTE 2026-12-10 map picture rule for later batches: when a tool writes preview.dds, preview_small.dds
+                  or minimap.dds, any tga, bmp, jpg or png of the same name in the folder wins over it and must
+                  go in the same step. Tool gap: mapviz only raises the note PRV_STRONGER_FILE.
 
 2026-11-30  OPEN. 76 mm lane on the blast test range, in the game since 14:50. Owner 14:47: "test test has
             no 76mm weapons was it deployed correctly?" Answer: the gun and shell files were in; the lane
