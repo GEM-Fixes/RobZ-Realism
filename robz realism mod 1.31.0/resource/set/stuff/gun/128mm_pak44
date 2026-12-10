@@ -10,7 +10,7 @@
 	("speed_all" speed(930) apcr(930) fg(750) heat(750))
 	("caliber_maximum")
 	{projectileDamage 269}
-	("damage_215" at20(269) at100(253) at170(237) at215(222) at250(208) max(250))
+	("damage_215" at20(269) at100(253) at170(237) at215(222) at250(208) max(260))	; 2026-12-10 owner: "The drop to 0 at the guns max is likely a bug", "Fix all of those guns listed": max 250 -> 260 = the gun range 260 (line 8); the 215-250 m line runs on to 260 m (204 mm there), 0 from 265 m; was max(250): 208 mm at 250 m, 0 from 255 m
 	{parameters "fg"
 		{range 250 250}
 	}

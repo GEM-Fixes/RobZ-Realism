@@ -1761,7 +1761,8 @@
 ;   e.g. ("v229" c(540) c1(nebelwerfer41_2) c2(sdkfz251_1_late) n1(vehicle_supporter:2) n2(ger_pzgren_pio_sl) n3(ger_pzgren_pio1) n4(ger_pzgren_pio2) n5(ger_pzgren_pio3) n6(ger_pzgren_pio_flamer) n7(ger_pzgren_pio_mg:2) n8(ger_pzgren_pio_mg_asst) n9(ger_pzgren_pio_at) t(all hero artillery rocket 44) s(ger) g(h4) b(hero))
 (define "v229"
 	("generic_h" c(%c) t(%t %s) g(%g) b(%b))
-	{content "%c1 ( mp/%s/%n1) %c1 ( mp/%s/%n1) %c2 ( mp/%s/%n2 mp/%s/%n3 mp/%s/%n4 mp/%s/%n5 mp/%s/%n6 mp/%s/%n7 mp/%s/%n8 mp/%s/%n9) %c2 ( mp/%s/%n2 mp/%s/%n3 mp/%s/%n4 mp/%s/%n5 mp/%s/%n6 mp/%s/%n7 mp/%s/%n8 mp/%s/%n9)"} ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was %9 twice, a typo for %n9 - left mp/ger/%9 in the v229 card
+	; 2026-12-10 owner: "Any vehicle that spawns with a cannon is hooked up no?", "Rearrange the sturmkampfgruppe then": each %c2 (SdKfz 251) first with its pioneers, then one %c1 (Nebelwerfer) with its 2 men, each ")" a token of its own, so the engine closes each group, keeps the halftrack as tractor and hooks the launcher to it (mp_player.cpp:185-196, as the towed cards of unit_howitzer_tractor); only caller: sturmkampfgruppe_hero(ger) in ger/vehicles_44.set; same men, vehicles and counts; was {content "%c1 ( mp/%s/%n1) %c1 ( mp/%s/%n1) %c2 ( mp/%s/%n2 mp/%s/%n3 mp/%s/%n4 mp/%s/%n5 mp/%s/%n6 mp/%s/%n7 mp/%s/%n8 mp/%s/%n9) %c2 ( mp/%s/%n2 mp/%s/%n3 mp/%s/%n4 mp/%s/%n5 mp/%s/%n6 mp/%s/%n7 mp/%s/%n8 mp/%s/%n9)"} (no group ever closed, nothing hooked)
+	{content "%c2 ( mp/%s/%n2 mp/%s/%n3 mp/%s/%n4 mp/%s/%n5 mp/%s/%n6 mp/%s/%n7 mp/%s/%n8 mp/%s/%n9 ) %c1 ( mp/%s/%n1 ) %c2 ( mp/%s/%n2 mp/%s/%n3 mp/%s/%n4 mp/%s/%n5 mp/%s/%n6 mp/%s/%n7 mp/%s/%n8 mp/%s/%n9 ) %c1 ( mp/%s/%n1 )"} ; 2026-11-29 cardfix, owner: "Just fix the mod data reader ..." - was %9 twice, a typo for %n9 - left mp/ger/%9 in the v229 card
 )
 
 ; 2 different vehicle x 2 - 6 infantry types

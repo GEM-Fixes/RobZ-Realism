@@ -10096,6 +10096,23 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   under 20 mm hull front, medium under 60, heavy from 60, no slope counted), who counts as a
                   rider, towing from tags. Penetration is the engine formula as read in code, not measured.
 
+            N-622 OPEN 2026-12-10 card descriptions show no penetration on leFH 18, Wespe, Grille, sIG 33, M12, M-30 and
+                  25-pounder veteran cards: the tool read the indirect-fire weapon (no penetration table); the
+                  vehicles mount a second direct-fire weapon that has one. Tool to show the direct-fire figures.
+                  Not a data fault. Guns with no table at all (152mm_ml20, 155mm_gpf, 155mm_m114 and others):
+                  E:/arsenal-tmp/wave25/penfix/records.md.
+
+            N-623 OPEN 2026-12-10 105mm_stuh42_vet HEAT: range 200, table ends at 190 (same fault as the 43.M veteran).
+                  Found by the scan, not on the owner list, not changed.
+
+            N-624 T    2026-12-10 penetration tail fix (BALANCE 0zzzzzzzW): fire a PaK 44 at a plate at 255 to 260 m.
+                  The Solothurn 24 mm at 170 m is a straight-line run-on of the last table segment.
+
+            N-625 T    2026-12-10 Sturmkampfgruppe 1944: buy the card; both launchers should arrive hooked to the
+                  halftracks (needs them within 12 m at spawn, not checked). The card now arrives as 4 squads
+                  (9, 2, 9, 2), before one of 25; see how that plays. Other cards with a ")" glued to a name
+                  never close their group either (15 cards, N-617); they spawn the right things in one squad.
+
 2026-11-30  OPEN. 76 mm lane on the blast test range, in the game since 14:50. Owner 14:47: "test test has
             no 76mm weapons was it deployed correctly?" Answer: the gun and shell files were in; the lane
             (the unit) was still being built. Built by build/lane76.js (job, checked by Claude: braces,

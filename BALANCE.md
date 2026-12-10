@@ -14,6 +14,7 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 - Nothing here was tested in the game. See "Not yet loaded in the game".
 
 ## Topics (newest first)
+0zzzzzzzW. Penetration held up to the gun range on three guns; Sturmkampfgruppe launchers towed (2026-12-10)
 0zzzzzzzV. Drive train hit caps top speed; rifle rounds off the damage count; one cook-off per tank (2026-12-06)
 0zzzzzzzU. No balance change: editor sweep crash fixes in 5 entities (skins, mines, bunker gun nest) (2026-12-06)
 0zzzzzzzT. No balance change: load crash fixes in 50 defs (line order, nested volume, missing bone) (2026-12-06)
@@ -199,6 +200,31 @@ This file lists every change to RobZ Realism 1.31.0 that affects balance or game
 6. Bug fixes in cards, vehicles and props (2026-11-18)
 7. Data fixes made with the localization work (2026-11-18)
 8. SDK auto fixes (2026-11-17)
+
+## 0zzzzzzzW. Penetration held up to the gun range on three guns; Sturmkampfgruppe launchers towed
+
+Owner 2026-12-10: "The drop to 0 at the guns max is likely a bug. Like the pak 44 it's pen should drop to 0
+after", "Fix all of those guns listed" and "Rearrange the sturmkampfgruppe then". Job penfix (records:
+E:/arsenal-tmp/wave25/penfix/records.md). Not run in the game [T] (N-622 to N-625).
+
+| gun                               | round       | range m | old mm | new mm | cause                         |
+|-----------------------------------|-------------|---------|--------|--------|-------------------------------|
+| 128 mm PaK 44 (also veteran copy  | APCBC, APC  |     260 |      0 |    204 | table ended at 250 (the HE    |
+| and 128mm_kwk44)                  |             |         |        |        | range), gun range is 260      |
+| 75 mm 43.M veteran                | AP          |     210 |      0 |   98.3 | veteran range 210, table kept |
+|                                   | APCR        |     210 |      0 |  111.3 | the plain gun range 200       |
+| 20 mm Solothurn                   | AP          |     170 |      0 |     24 | table cut to 0 at 165         |
+
+- 0 now starts 5 m past the gun range (265, 215, 175 m), as on the guns that were right. Every shorter range
+  keeps its old value. No range, speed or gravity changed.
+- Sturmkampfgruppe hero card, 1944 (macro v229, only this card uses it): order is now halftrack with its 9
+  pioneers, then its Nebelwerfer 41 with 2 men, twice; each bracket stands on its own. Same men, vehicles and
+  price. By the engine reading rules each launcher is now hooked to its halftrack and the card arrives as four
+  squads (9, 2, 9, 2) in place of one of 25. The 1941 to 1943 and 1945 cards of that name are one launcher
+  with 2 men and were not changed.
+- Not changed, not the same fault: 105 mm leFH 18 (105mm_l31), 150 mm sIG 33, 155 mm M12 (and veteran),
+  122 mm M-30, 25-pounder veteran. Those are the indirect-fire weapons of the vehicles; they carry no
+  penetration table at all. The same vehicles mount a second direct-fire weapon that has the table.
 
 ## 0zzzzzzzV. Drive train hit caps top speed; rifle rounds off the damage count; one cook-off per tank
 

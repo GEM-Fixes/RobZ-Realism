@@ -11,6 +11,18 @@ Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothin
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
 
+## Penetration at the gun range on three guns; Sturmkampfgruppe launchers towed (2026-12-10)
+
+Owner 2026-12-10: "The drop to 0 at the guns max is likely a bug", "Fix all of those guns listed", "Rearrange the
+sturmkampfgruppe then".
+- 128 mm PaK 44 (Jagdtiger, PaK 44), 75 mm 43.M veteran (Turan III veteran) and 20 mm Solothurn (Csaba, Toldi):
+  the penetration table now reaches the gun range and is 0 only past it. Values: BALANCE topic 0zzzzzzzW.
+- Sturmkampfgruppe hero card of 1944: halftracks first, each launcher after its halftrack, so the launchers
+  arrive hooked on. Same men and vehicles.
+- Five more guns on the list were not the same fault and are not changed (N-622). One more gun with the fault
+  was found and not changed (N-623).
+- 4 files under resource/set. Not in the game copy yet, not seen in the game [T].
+
 ## Buy card descriptions: generated for infantry, vehicles and group cards (2026-12-10)
 
 Owner 2026-12-10: "do that for all infantry and single buys including hero cards overwriting old ones from
