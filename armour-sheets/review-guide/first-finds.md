@@ -48,6 +48,31 @@ Severity: big = likely wrong by a lot, small = likely wrong by a little, questio
 |                                      | not match                                                      |          |
 | car/blitz3_6                         | shield switched off in the model                               | question |
 
+## Shape and placement (part 6 patterns)
+
+| Sheet                                | What was seen                                                  | Sure     |
+|--------------------------------------|----------------------------------------------------------------|----------|
+| cannon/type41_mountaingun            | both wheels on one side; wheelright sits on the left           | high     |
+| cannon/karlthor                      | inventory box floats about 0.4 m above the rear deck, can be   | high     |
+|                                      | seen and hit from outside                                      |          |
+| airborne/ju-52                       | engine named in the def but not in the model                   | high     |
+| cannon/flak38                        | the four guns and the shields point to the rear; shield_left   | high     |
+|                                      | sits on the right (whether it matters in game: medium)         |          |
+| cannon/flak38_wheeled                | shield_left and shield_right swapped                           | medium   |
+| btr/np_m15a1                         | gun points to the rear; turret is one crude box over the rear  | medium   |
+| btr/sdkfz301wanze                    | launcher box over the left track; gun_breech seen from outside;| medium   |
+|                                      | gun_breech, turret_drive, transmission share one box           |          |
+| cannon/pz_turret                     | side plates point-mirrored instead of mirrored                 | medium   |
+| cannon/2cm_flakvierling38            | no barrel volumes at all                                       | medium   |
+| marine/lcvp                          | no floor under the troop well; stern is one block              | medium   |
+| btr/ha-to                            | turret box mid-hull away from the mortar; breech sticks out    | low      |
+|                                      | behind the rear plate                                          |          |
+| btr/m3a1scout                        | 2 shields on one side, 1 on the other                          | question |
+| cannon/vickers                       | wheel names swapped (name only)                                | low      |
+| btr/ba11                             | part name typo wheellleft3 (flagged by a scan, sheet not read) | question |
+| btr/np_sdkfz251_17, cannon/          | turret off centre (flagged by a scan, sheets not read)         | question |
+| 37mm_flak_36, cannon/np_m5cannon     |                                                                |          |
+
 ## About the sheet set itself
 
 - INDEX.md header says "no sheet: 0", but its last section lists 1090 defs with no sheet (wrecks, crates,

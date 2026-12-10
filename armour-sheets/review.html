@@ -1,0 +1,759 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Armour sheet review</title>
+<!--
+  review.html: review the RobZ Realism armour sheets by eye, tick the checks, write feedback, save one
+  file and send it back. Works offline from the folder (file://). No server, no network, no analytics.
+  Data: review-data/sheets.js (list of pictures, made by review-data/build-sheets.js) and
+        review-data/checks.js (tick lists, glossary; edit by hand). See review-data/README.md.
+-->
+<style>
+:root {
+  --bg: #f6f6f3; --panel: #ffffff; --line: #d9d9d2; --text: #1f2328; --muted: #61666d;
+  --accent: #2f5f8f; --accent-soft: #e3ecf5; --ok: #2e7d4f; --ok-soft: #e2f2e8;
+  --bad: #b3362b; --bad-soft: #f8e3e0; --unsure: #9a6a00; --unsure-soft: #fbf0d6;
+  --viewer: #e9e9e4; --focus: #f0b429;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17191c; --panel: #202327; --line: #363a40; --text: #e6e6e3; --muted: #9aa0a6;
+    --accent: #7fb0e0; --accent-soft: #24344a; --ok: #6cc08e; --ok-soft: #1d3527;
+    --bad: #ef8a7f; --bad-soft: #3d2320; --unsure: #e2b75a; --unsure-soft: #3a3020;
+    --viewer: #111315; --focus: #f0b429;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; }
+body { background: var(--bg); color: var(--text); font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+button:hover { border-color: var(--accent); }
+button.primary { background: var(--accent); color: var(--panel); border-color: var(--accent); }
+input[type=text], input[type=search], textarea, select { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; }
+textarea { width: 100%; resize: vertical; min-height: 60px; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.muted { color: var(--muted); }
+.small { font-size: 12px; }
+
+header.top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 12px; border-bottom: 1px solid var(--line); background: var(--panel); }
+header.top h1 { font-size: 16px; margin: 0 8px 0 0; }
+header.top .spacer { flex: 1; }
+#banner { padding: 6px 12px; background: var(--unsure-soft); color: var(--text); border-bottom: 1px solid var(--line); display: none; }
+#banner.show { display: block; }
+.privacy { padding: 4px 12px; font-size: 12px; color: var(--muted); border-bottom: 1px solid var(--line); }
+
+main { display: grid; grid-template-columns: 250px minmax(0, 1fr) 380px; height: calc(100vh - 84px); min-height: 420px; }
+section.pane { overflow: auto; border-right: 1px solid var(--line); }
+#left { background: var(--panel); display: flex; flex-direction: column; overflow: hidden; }
+#left .tools { padding: 8px; border-bottom: 1px solid var(--line); display: grid; gap: 6px; }
+#left .tools input { width: 100%; }
+#progress { font-size: 13px; }
+#progressbar { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
+#progressbar div { height: 100%; background: var(--ok); width: 0; }
+#list { overflow: auto; flex: 1; padding: 4px 0; }
+#list details > summary { padding: 4px 8px; font-weight: 600; cursor: pointer; position: sticky; top: 0; background: var(--panel); }
+#list ul { list-style: none; margin: 0; padding: 0; }
+#list li { padding: 2px 8px 2px 22px; cursor: pointer; display: flex; gap: 6px; align-items: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#list li:hover { background: var(--accent-soft); }
+#list li.current { background: var(--accent-soft); font-weight: 600; }
+.mark { display: inline-block; width: 10px; height: 10px; border-radius: 50%; border: 1px solid var(--muted); flex: none; }
+.mark.progress { background: linear-gradient(90deg, var(--accent) 50%, transparent 50%); border-color: var(--accent); }
+.mark.done { background: var(--ok); border-color: var(--ok); }
+.mark.findings { background: var(--bad); border-color: var(--bad); border-radius: 2px; }
+.legend { display: flex; gap: 10px; flex-wrap: wrap; font-size: 11px; color: var(--muted); }
+.legend span { display: inline-flex; gap: 4px; align-items: center; }
+
+#middle { display: flex; flex-direction: column; overflow: hidden; background: var(--viewer); }
+#sheethead { padding: 6px 10px; background: var(--panel); border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
+#sheethead .name { font-weight: 600; font-size: 15px; }
+#sheethead .notes { flex-basis: 100%; font-size: 12px; color: var(--muted); }
+#viewtools { display: flex; gap: 4px; flex-wrap: wrap; padding: 4px 10px; background: var(--panel); border-bottom: 1px solid var(--line); align-items: center; }
+#viewers { flex: 1; display: flex; min-height: 0; }
+.viewer { flex: 1; position: relative; overflow: hidden; cursor: grab; touch-action: none; min-width: 0; }
+.viewer + .viewer { border-left: 2px solid var(--line); }
+.viewer.dragging { cursor: grabbing; }
+.viewer img { position: absolute; left: 0; top: 0; transform-origin: 0 0; user-select: none; -webkit-user-drag: none; max-width: none; }
+.viewer .cap { position: absolute; left: 6px; top: 6px; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 1px 6px; font-size: 12px; z-index: 2; max-width: calc(100% - 12px); }
+.viewer .cap select { max-width: 220px; font-size: 12px; padding: 1px 2px; }
+.viewer .missing { position: absolute; inset: 40px 12px auto 12px; background: var(--bad-soft); border: 1px solid var(--bad); border-radius: 6px; padding: 10px; cursor: auto; }
+
+#right { background: var(--panel); padding: 10px 12px 40px; }
+#right h2 { font-size: 15px; margin: 12px 0 6px; }
+#right h2:first-child { margin-top: 0; }
+.kindrow { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-bottom: 6px; }
+.check { border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; margin-bottom: 6px; }
+.check.focus { border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus); }
+.check.s-ok { border-left: 4px solid var(--ok); }
+.check.s-problem { border-left: 4px solid var(--bad); }
+.check.s-unsure { border-left: 4px solid var(--unsure); }
+.check .q { display: flex; gap: 6px; align-items: flex-start; }
+.check .q span { flex: 1; }
+.check .q .num { flex: none; color: var(--muted); font-size: 12px; min-width: 2.2em; }
+.check .helpbtn { padding: 0 7px; border-radius: 50%; font-size: 12px; flex: none; }
+.check .help { font-size: 12px; color: var(--muted); margin: 4px 0 0; }
+.states { display: flex; gap: 4px; margin-top: 4px; }
+.states button { flex: 1; padding: 2px 4px; font-size: 13px; }
+.states button.on[data-s=ok] { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); font-weight: 600; }
+.states button.on[data-s=problem] { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); font-weight: 600; }
+.states button.on[data-s=unsure] { background: var(--unsure-soft); border-color: var(--unsure); color: var(--unsure); font-weight: 600; }
+.note { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 6px; }
+.note label { font-size: 11px; color: var(--muted); display: grid; gap: 1px; }
+.note label.wide { grid-column: 1 / -1; }
+.note input, .note select { width: 100%; }
+.choices { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; margin: 6px 0; }
+.choices label { display: inline-flex; gap: 3px; align-items: center; }
+fieldset { border: 1px solid var(--line); border-radius: 6px; margin: 10px 0; padding: 6px 8px 8px; }
+legend { padding: 0 4px; font-weight: 600; }
+.rowbtns { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0; }
+
+details.explain { border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; margin-bottom: 10px; background: var(--bg); }
+details.explain summary { cursor: pointer; font-weight: 600; }
+details.explain ol { padding-left: 20px; margin: 6px 0; }
+details.explain dl { margin: 6px 0; font-size: 12px; }
+details.explain dt { font-weight: 600; margin-top: 4px; }
+details.explain dd { margin: 0 0 0 10px; color: var(--muted); }
+kbd { border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; font-size: 11px; }
+
+#start { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: none; align-items: flex-start; justify-content: center; padding: 40px 16px; z-index: 10; overflow: auto; }
+#start.show { display: flex; }
+#start .box { background: var(--panel); border-radius: 8px; padding: 16px 20px; max-width: 560px; width: 100%; border: 1px solid var(--line); }
+#start h2 { margin-top: 0; }
+#start .folders { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px; margin: 8px 0; }
+#start input[type=text] { width: 100%; }
+#toast { position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); background: var(--text); color: var(--panel); padding: 6px 14px; border-radius: 6px; opacity: 0; transition: opacity .3s; pointer-events: none; z-index: 20; }
+#toast.show { opacity: .95; }
+
+@media (max-width: 1100px) {
+  main { grid-template-columns: 220px minmax(0, 1fr) 330px; }
+}
+@media (max-width: 860px) {
+  main { display: block; height: auto; }
+  section.pane { border-right: 0; border-bottom: 1px solid var(--line); }
+  #left { max-height: 45vh; }
+  #middle { height: 70vh; }
+  #viewers { flex-direction: column; }
+  .viewer + .viewer { border-left: 0; border-top: 2px solid var(--line); }
+  #right { padding-bottom: 20px; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Armour sheet review</h1>
+  <span id="who" class="muted small"></span>
+  <span class="spacer"></span>
+  <button id="btnSaveJson" class="primary" title="Download one file with all your answers. Send that file back.">Save file to send back</button>
+  <button id="btnSaveMd" title="Download the same answers as a readable text table">Save as text</button>
+  <button id="btnLoad" title="Continue from a saved file, or merge one in">Load a saved file</button>
+  <input id="fileInput" type="file" accept=".json,application/json" hidden>
+  <button id="btnSetup" title="Your name and the folders you take">Name and folders</button>
+  <button id="btnClear" title="Delete all answers in this browser">Clear everything</button>
+</header>
+<div id="banner"></div>
+<div class="privacy">Nothing is sent anywhere by this page. Your answers stay in this browser until you press "Save file to send back"; then you send that file yourself. <span id="savedState"></span></div>
+
+<main>
+  <section class="pane" id="left">
+    <div class="tools">
+      <input id="search" type="search" placeholder="Search sheets (name, family, unit)" aria-label="Search sheets">
+      <div id="progress"></div>
+      <div id="progressbar"><div></div></div>
+      <button id="btnNext" title="Shortcut: n">Next not done</button>
+      <div class="legend"><span><i class="mark"></i>not started</span><span><i class="mark progress"></i>in progress</span><span><i class="mark done"></i>done</span><span><i class="mark findings"></i>has findings</span></div>
+    </div>
+    <div id="list" role="listbox" aria-label="Sheets"></div>
+  </section>
+
+  <section class="pane" id="middle">
+    <div id="sheethead"></div>
+    <div id="viewtools">
+      <button data-z="in" title="Zoom in (or mouse wheel)">+</button>
+      <button data-z="out" title="Zoom out">-</button>
+      <button data-z="fit" title="Fit the picture to the width">Fit width</button>
+      <button data-z="one" title="Actual pixels">100 %</button>
+      <span class="spacer" style="flex:1"></span>
+      <button id="btnCompare" title="Show a second sheet beside this one, for variant checks">Compare</button>
+      <span class="muted small">Drag to move, wheel to zoom</span>
+    </div>
+    <div id="viewers"></div>
+  </section>
+
+  <section class="pane" id="right"></section>
+</main>
+
+<div id="start" role="dialog" aria-modal="true" aria-labelledby="startTitle">
+  <div class="box">
+    <h2 id="startTitle">Before you start</h2>
+    <p>You look at each armour sheet, answer the checks (OK, Problem or Not sure) and write what you see. Your work is kept in this browser as you go. When you finish, or at the end of a day, press <b>Save file to send back</b> and send that file to the maintainer.</p>
+    <p class="small muted">Nothing is sent anywhere by this page. The only personal detail it keeps is the name below, and only if you type one.</p>
+    <label>Your name or handle (optional)<br><input type="text" id="startName" maxlength="60" autocomplete="off"></label>
+    <p style="margin-bottom:2px"><b>Folders you take</b> <span class="small muted">(the guide says: whole folders, never split a family)</span></p>
+    <div class="rowbtns"><button id="startAll" type="button">All</button><button id="startNone" type="button">None</button></div>
+    <div class="folders" id="startFolders"></div>
+    <div class="rowbtns"><button id="startGo" class="primary" type="button">Start</button></div>
+  </div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="review-data/sheets.js"></script>
+<script src="review-data/checks.js"></script>
+<script>
+(function () {
+'use strict';
+var PAGE_VERSION = '1.0 (2026-12-10)';
+var STORE_KEY = 'armour-review-v1';
+var SHEETS = window.REVIEW_SHEETS || [];
+var CHECKS = window.REVIEW_CHECKS || { kinds: {}, kindOrder: [], glossary: {}, readSheet: [] };
+var VIEWS = ['FRONT', 'LEFT SIDE', 'TOP', 'REAR', 'RIGHT SIDE', 'BOTTOM', 'legend or tables', 'more than one'];
+var NOTE_FIELDS = [['part', 'Which part (volume name)'], ['view', 'Which view'], ['seen', 'What you see (mm)'], ['expected', 'What you expected (mm or ?)'], ['source', 'Source (book, page)']];
+
+// ---------- small helpers ----------
+function $(id) { return document.getElementById(id); }
+function h(tag, attrs, kids) {
+  var el = document.createElement(tag);
+  if (attrs) for (var k in attrs) {
+    if (k === 'text') el.textContent = attrs[k];
+    else if (k === 'class') el.className = attrs[k];
+    else if (k.slice(0, 2) === 'on') el.addEventListener(k.slice(2), attrs[k]);
+    else if (attrs[k] !== false && attrs[k] != null) el.setAttribute(k, attrs[k] === true ? '' : attrs[k]);
+  }
+  (kids || []).forEach(function (c) { if (c != null) el.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+  return el;
+}
+function today() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+var toastTimer;
+function toast(msg) { var t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2500); }
+
+// ---------- state ----------
+function emptyState() { return { v: 1, reviewer: '', folders: null, started: false, current: null, general: '', sheets: {} }; }
+var state = emptyState();
+var storeOk = false;
+try {
+  var probe = '__armour_review_probe__';
+  window.localStorage.setItem(probe, '1'); window.localStorage.removeItem(probe); storeOk = true;
+} catch (e) { storeOk = false; }
+function loadStore() {
+  if (!storeOk) return;
+  try {
+    var raw = window.localStorage.getItem(STORE_KEY);
+    if (raw) { var s = JSON.parse(raw); if (s && s.v === 1 && s.sheets) state = Object.assign(emptyState(), s); }
+  } catch (e) { /* bad data: start fresh, keep page working */ }
+}
+var saveTimer = null;
+function save(now) {
+  clearTimeout(saveTimer);
+  var doit = function () {
+    if (!storeOk) return;
+    try { window.localStorage.setItem(STORE_KEY, JSON.stringify(state)); $('savedState').textContent = 'Kept in this browser at ' + new Date().toLocaleTimeString() + '.'; }
+    catch (e) { storeOk = false; showBanner(); }
+  };
+  if (now) doit(); else saveTimer = setTimeout(doit, 250);
+}
+function showBanner() {
+  var b = $('banner');
+  if (!storeOk) {
+    b.textContent = 'This browser does not let the page keep your answers. Your progress will be lost when you close or reload the page. Press "Save file to send back" often; you can load that file again later.';
+    b.classList.add('show');
+  } else b.classList.remove('show');
+}
+
+// ---------- sheet helpers ----------
+var byPath = {};
+SHEETS.forEach(function (s) { byPath[s.path] = s; });
+var FOLDERS = [];
+SHEETS.forEach(function (s) { if (FOLDERS.indexOf(s.folder) < 0) FOLDERS.push(s.folder); });
+function takenFolders() { return state.folders && state.folders.length ? state.folders : FOLDERS; }
+function visibleSheets() { var f = takenFolders(); return SHEETS.filter(function (s) { return f.indexOf(s.folder) >= 0; }); }
+function rec(path, create) {
+  var r = state.sheets[path];
+  if (!r && create) { r = state.sheets[path] = { kind: null, answers: {}, feedback: '', sure: '', severity: '' }; }
+  return r;
+}
+function kindOf(sheet) { var r = rec(sheet.path); return (r && r.kind && CHECKS.kinds[r.kind]) ? r.kind : sheet.kind; }
+function checksFor(sheet) {
+  var k = CHECKS.kinds[kindOf(sheet)], sh = CHECKS.kinds.shape;
+  return (k ? k.checks : []).concat(sh ? sh.checks : []);
+}
+function sheetStatus(sheet) {
+  var r = rec(sheet.path);
+  if (!r) return 'none';
+  var list = checksFor(sheet), answered = 0, findings = false;
+  list.forEach(function (c) { var a = r.answers[c.id]; if (a && a.s) { answered++; if (a.s !== 'ok') findings = true; } });
+  if (findings) return 'findings';
+  if (list.length && answered === list.length) return 'done';
+  if (answered || r.feedback || r.sure || r.severity) return 'progress';
+  return 'none';
+}
+function isComplete(sheet) {
+  var r = rec(sheet.path); if (!r) return false;
+  var list = checksFor(sheet);
+  return list.length > 0 && list.every(function (c) { return r.answers[c.id] && r.answers[c.id].s; });
+}
+function counts() {
+  var vis = visibleSheets(), c = { total: vis.length, done: 0, inProgress: 0, notStarted: 0, withFindings: 0, problems: 0, notSure: 0 };
+  vis.forEach(function (s) {
+    var st = sheetStatus(s), r = rec(s.path);
+    if (isComplete(s)) c.done++; else if (st === 'none') c.notStarted++; else c.inProgress++;
+    if (st === 'findings') c.withFindings++;
+    if (r) for (var id in r.answers) { if (r.answers[id].s === 'problem') c.problems++; if (r.answers[id].s === 'unsure') c.notSure++; }
+  });
+  return c;
+}
+
+// ---------- left list ----------
+var listItems = {};
+function buildList() {
+  var list = $('list'); list.innerHTML = ''; listItems = {};
+  var q = $('search').value.trim().toLowerCase();
+  var f = takenFolders();
+  f.forEach(function (folder) {
+    var items = SHEETS.filter(function (s) {
+      return s.folder === folder && (!q || (s.name + ' ' + s.family + ' ' + s.unit).toLowerCase().indexOf(q) >= 0);
+    });
+    if (!items.length) return;
+    var ul = h('ul');
+    items.forEach(function (s) {
+      var li = h('li', { role: 'option', title: s.path + (s.family ? '  (family ' + s.family + ')' : ''), onclick: function () { select(s.path); } },
+        [h('i', { class: 'mark' }), h('span', { text: s.name })]);
+      listItems[s.path] = li; ul.appendChild(li);
+    });
+    var det = h('details', { open: true }, [h('summary', { text: folder + ' (' + items.length + ')' }), ul]);
+    list.appendChild(det);
+  });
+  if (!list.children.length) list.appendChild(h('p', { class: 'muted small', style: 'padding:8px', text: 'No sheet matches.' }));
+  refreshMarks();
+}
+function refreshMark(path) {
+  var li = listItems[path]; if (!li) return;
+  var st = sheetStatus(byPath[path]);
+  li.firstChild.className = 'mark' + (st === 'none' ? '' : ' ' + st);
+  li.classList.toggle('current', path === state.current);
+}
+function refreshMarks() { for (var p in listItems) refreshMark(p); refreshProgress(); }
+function refreshProgress() {
+  var c = counts();
+  $('progress').textContent = 'Done ' + c.done + ' / ' + c.total + ' sheets. With findings: ' + c.withFindings + '.';
+  $('progressbar').firstChild.style.width = (c.total ? 100 * c.done / c.total : 0) + '%';
+  $('who').textContent = state.reviewer ? 'Reviewer: ' + state.reviewer : 'Reviewer: (no name)';
+}
+
+// ---------- viewers ----------
+function makeViewer(sheet, isCompare) {
+  var el = h('div', { class: 'viewer', tabindex: '-1' });
+  var v = { el: el, img: null, s: 1, x: 0, y: 0, sheet: sheet };
+  var cap = h('div', { class: 'cap' });
+  el.appendChild(cap);
+  if (isCompare) {
+    var sel = h('select', { 'aria-label': 'Sheet to compare', onchange: function () { compareWith = sel.value; renderViewers(); } });
+    compareOptions(byPath[state.current]).forEach(function (g) {
+      var og = h('optgroup', { label: g.label });
+      g.items.forEach(function (s) { og.appendChild(h('option', { value: s.path, text: s.folder + '/' + s.name, selected: s.path === sheet.path })); });
+      if (g.items.length) sel.appendChild(og);
+    });
+    cap.appendChild(h('span', { text: 'Compare: ' })); cap.appendChild(sel);
+  } else cap.textContent = sheet.folder + '/' + sheet.name;
+  var img = h('img', { alt: 'Armour sheet ' + sheet.name, draggable: 'false' });
+  img.onload = function () { fit(v); };
+  img.onerror = function () {
+    img.remove();
+    el.appendChild(h('div', { class: 'missing' }, [
+      h('b', { text: 'Picture not found: ' }), h('code', { text: sheet.path }),
+      h('p', { class: 'small', text: 'The file is missing next to review.html, or the folder was moved. You can still answer the checks; write "picture missing" in the feedback.' })]));
+  };
+  img.src = sheet.path;
+  v.img = img; el.appendChild(img);
+  el.addEventListener('wheel', function (e) { e.preventDefault(); var r = el.getBoundingClientRect(); zoom(v, e.deltaY < 0 ? 1.15 : 1 / 1.15, e.clientX - r.left, e.clientY - r.top); }, { passive: false });
+  var drag = null;
+  el.addEventListener('pointerdown', function (e) { if (e.target.closest('.cap,.missing')) return; drag = { x: e.clientX, y: e.clientY }; el.setPointerCapture(e.pointerId); el.classList.add('dragging'); activeViewer = v; });
+  el.addEventListener('pointermove', function (e) { if (!drag) return; v.x += e.clientX - drag.x; v.y += e.clientY - drag.y; drag = { x: e.clientX, y: e.clientY }; apply(v); });
+  function end() { drag = null; el.classList.remove('dragging'); }
+  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+  return v;
+}
+function apply(v) { if (v.img) v.img.style.transform = 'translate(' + v.x + 'px,' + v.y + 'px) scale(' + v.s + ')'; }
+function fit(v) { if (!v.img || !v.img.naturalWidth) return; v.s = Math.max(0.02, v.el.clientWidth / v.img.naturalWidth); v.x = 0; v.y = 30; apply(v); }
+function zoom(v, f, cx, cy) {
+  if (cx == null) { cx = v.el.clientWidth / 2; cy = v.el.clientHeight / 2; }
+  var ns = Math.min(8, Math.max(0.02, v.s * f)); f = ns / v.s;
+  v.x = cx - (cx - v.x) * f; v.y = cy - (cy - v.y) * f; v.s = ns; apply(v);
+}
+var viewers = [], activeViewer = null, compareOn = false, compareWith = null;
+function compareOptions(sheet) {
+  var fam = SHEETS.filter(function (s) { return s.family === sheet.family && s.path !== sheet.path; });
+  var fold = SHEETS.filter(function (s) { return s.folder === sheet.folder && s.family !== sheet.family; });
+  return [{ label: 'Same family (' + sheet.family + ')', items: fam }, { label: 'Same folder (' + sheet.folder + ')', items: fold }];
+}
+function renderViewers() {
+  var box = $('viewers'); box.innerHTML = ''; viewers = [];
+  var sheet = byPath[state.current]; if (!sheet) return;
+  viewers.push(makeViewer(sheet, false));
+  if (compareOn) {
+    var opts = compareOptions(sheet), first = (opts[0].items[0] || opts[1].items[0]);
+    if (!compareWith || !byPath[compareWith] || compareWith === sheet.path) compareWith = first ? first.path : null;
+    if (compareWith) viewers.push(makeViewer(byPath[compareWith], true));
+  }
+  viewers.forEach(function (v) { box.appendChild(v.el); });
+  activeViewer = viewers[0];
+}
+document.querySelectorAll('#viewtools [data-z]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var z = b.getAttribute('data-z');
+    viewers.forEach(function (v) {
+      if (z === 'in') zoom(v, 1.25); else if (z === 'out') zoom(v, 0.8);
+      else if (z === 'fit') fit(v); else { v.s = 1; v.x = 0; v.y = 0; apply(v); }
+    });
+  });
+});
+$('btnCompare').addEventListener('click', function () {
+  compareOn = !compareOn; $('btnCompare').classList.toggle('primary', compareOn);
+  renderViewers();
+  if (compareOn && viewers.length < 2) toast('No other sheet in this folder or family to compare with.');
+});
+window.addEventListener('resize', function () { viewers.forEach(fit); });
+
+// ---------- right panel ----------
+var checkEls = [], focusIdx = -1;
+function setFocus(i) {
+  if (!checkEls.length) return;
+  focusIdx = Math.max(0, Math.min(checkEls.length - 1, i));
+  checkEls.forEach(function (c, j) { c.el.classList.toggle('focus', j === focusIdx); });
+  checkEls[focusIdx].el.scrollIntoView({ block: 'nearest' });
+}
+function setAnswer(sheet, c, s, ui) {
+  var r = rec(sheet.path, true), a = r.answers[c.id] || (r.answers[c.id] = { s: '', note: {} });
+  a.s = (a.s === s) ? '' : s;
+  if (!a.s && !hasNote(a)) delete r.answers[c.id];
+  paintCheck(ui, a);
+  refreshMark(sheet.path); refreshProgress(); save();
+}
+function hasNote(a) { if (!a || !a.note) return false; for (var k in a.note) if (a.note[k]) return true; return false; }
+function paintCheck(ui, a) {
+  var s = a ? a.s : '';
+  ui.el.className = 'check' + (s ? ' s-' + s : '') + (checkEls.indexOf(ui) === focusIdx ? ' focus' : '');
+  ui.btns.forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-s') === s); b.setAttribute('aria-pressed', b.getAttribute('data-s') === s ? 'true' : 'false'); });
+  ui.note.hidden = !(s === 'problem' || s === 'unsure' || hasNote(a));
+}
+function renderRight() {
+  var right = $('right'); right.innerHTML = ''; checkEls = []; focusIdx = -1;
+  var sheet = byPath[state.current];
+  right.appendChild(explainPanel());
+  if (!sheet) { right.appendChild(h('p', { text: 'Pick a sheet on the left.' })); return; }
+  var r = rec(sheet.path);
+  var kind = kindOf(sheet);
+
+  right.appendChild(h('h2', { text: 'Checks for ' + sheet.name }));
+  var kindSel = h('select', { 'aria-label': 'Checklist for this sheet', onchange: function () {
+    var rr = rec(sheet.path, true); rr.kind = kindSel.value === sheet.kind ? null : kindSel.value; save(); renderRight(); refreshMark(sheet.path); refreshProgress();
+  } });
+  (CHECKS.kindOrder || Object.keys(CHECKS.kinds)).forEach(function (k) {
+    if (CHECKS.kinds[k]) kindSel.appendChild(h('option', { value: k, text: CHECKS.kinds[k].label + (k === sheet.kind ? ' (guess)' : ''), selected: k === kind }));
+  });
+  right.appendChild(h('div', { class: 'kindrow' }, [h('span', { class: 'small muted', text: 'Checklist:' }), kindSel]));
+  right.appendChild(h('p', { class: 'small muted', text:'Keys: j / k or arrows move, 1 OK, 2 Problem, 3 Not sure, ? help, n next sheet. Click a chosen answer again to clear it.' }));
+
+  var groups = [[CHECKS.kinds[kind], kind], [CHECKS.kinds.shape, 'shape']];
+  var num = 0;
+  groups.forEach(function (g) {
+    if (!g[0]) return;
+    right.appendChild(h('h2', { text: g[0].label }));
+    g[0].checks.forEach(function (c) {
+      num++;
+      var a = r && r.answers[c.id];
+      var helpEl = h('div', { class: 'help', hidden: true }, [c.help, h('br'), h('i', { text: 'From: ' + c.src })]);
+      var ui = { el: null, btns: [], note: null, c: c };
+      var btns = [['ok', 'OK'], ['problem', 'Problem'], ['unsure', 'Not sure']].map(function (p, i) {
+        var b = h('button', { type: 'button', 'data-s': p[0], title: 'Key ' + (i + 1), onclick: function () { setFocus(checkEls.indexOf(ui)); setAnswer(sheet, c, p[0], ui); if (p[0] !== 'ok') { var first = ui.note.querySelector('input'); if (first && (rec(sheet.path) || {}).answers && rec(sheet.path).answers[c.id] && rec(sheet.path).answers[c.id].s) first.focus(); } } }, [p[1]]);
+        ui.btns.push(b); return b;
+      });
+      var note = h('div', { class: 'note' });
+      NOTE_FIELDS.forEach(function (f) {
+        var val = (a && a.note && a.note[f[0]]) || '';
+        var input;
+        if (f[0] === 'view') {
+          input = h('select', {}, [h('option', { value: '', text: '-' })].concat(VIEWS.map(function (vw) { return h('option', { value: vw, text: vw, selected: vw === val }); })));
+        } else input = h('input', { type: 'text', value: val, maxlength: '300' });
+        input.addEventListener(f[0] === 'view' ? 'change' : 'input', function () {
+          var rr = rec(sheet.path, true), aa = rr.answers[c.id] || (rr.answers[c.id] = { s: '', note: {} });
+          aa.note = aa.note || {}; aa.note[f[0]] = input.value; save();
+        });
+        note.appendChild(h('label', { class: (f[0] === 'part' || f[0] === 'view') ? '' : 'wide' }, [f[1], input]));
+      });
+      var el = h('div', { class: 'check', 'data-id': c.id, onclick: function (e) { if (!e.target.closest('input,select,button')) setFocus(checkEls.indexOf(ui)); } }, [
+        h('div', { class: 'q' }, [h('span', { class: 'num', text: num + '.' }), h('span', { text: c.q }),
+          h('button', { type: 'button', class: 'helpbtn', title: 'What this means', 'aria-label': 'Help for check ' + num, onclick: function () { helpEl.hidden = !helpEl.hidden; } }, ['?'])]),
+        helpEl, h('div', { class: 'states' }, btns), note]);
+      ui.el = el; ui.note = note; ui.help = helpEl;
+      checkEls.push(ui); paintCheck(ui, a);
+      right.appendChild(el);
+    });
+  });
+  right.appendChild(h('div', { class: 'rowbtns' }, [
+    h('button', { type: 'button', title: 'Set every check you have not answered to OK', onclick: function () {
+      var rr = rec(sheet.path, true);
+      checkEls.forEach(function (ui) { if (!(rr.answers[ui.c.id] && rr.answers[ui.c.id].s)) { rr.answers[ui.c.id] = rr.answers[ui.c.id] || { s: '', note: {} }; rr.answers[ui.c.id].s = 'ok'; paintCheck(ui, rr.answers[ui.c.id]); } });
+      refreshMark(sheet.path); refreshProgress(); save();
+    } }, ['Rest OK']),
+    h('button', { type: 'button', class: 'primary', onclick: nextNotDone, title: 'Shortcut: n' }, ['Next not done'])]));
+
+  // sheet feedback
+  var fb = h('textarea', { rows: '4', placeholder: 'Anything else about this sheet: what you saw, which view, why it looks wrong.', 'aria-label': 'Feedback for this sheet' });
+  fb.value = (r && r.feedback) || '';
+  fb.addEventListener('input', function () { rec(sheet.path, true).feedback = fb.value; refreshMark(sheet.path); refreshProgress(); save(); });
+  var fs = h('fieldset', {}, [h('legend', { text: 'Feedback for this sheet' }), fb,
+    radios('How sure', 'sure', [['high', 'high'], ['medium', 'medium'], ['low', 'low']], sheet),
+    radios('Severity', 'severity', [['big', 'big'], ['small', 'small'], ['question', 'question']], sheet),
+    h('p', { class: 'small muted', text: 'Sure: high = source clear, same model; medium = close variant; low. Severity: big = off by about a quarter or more, thick plate on a soft part, 0 mm where real armour was, missing part; small = less than that; question = not sure, or the sheet cannot show it.' })]);
+  right.appendChild(fs);
+
+  var gen = h('textarea', { rows: '3', placeholder: 'About the guide or this page: what was unclear, what would help.', 'aria-label': 'General feedback' });
+  gen.value = state.general || '';
+  gen.addEventListener('input', function () { state.general = gen.value; save(); });
+  right.appendChild(h('fieldset', {}, [h('legend', { text: 'General feedback (guide or page)' }), gen]));
+}
+function radios(title, field, opts, sheet) {
+  var r = rec(sheet.path), cur = (r && r[field]) || '';
+  var wrap = h('div', { class: 'choices', role: 'radiogroup', 'aria-label': title }, [h('span', { class: 'small muted', text: title + ':' })]);
+  opts.concat([['', 'not set']]).forEach(function (o) {
+    var inp = h('input', { type: 'radio', name: field, value: o[0], checked: o[0] === cur });
+    inp.addEventListener('change', function () { rec(sheet.path, true)[field] = o[0]; refreshMark(sheet.path); refreshProgress(); save(); });
+    wrap.appendChild(h('label', {}, [inp, o[1]]));
+  });
+  return wrap;
+}
+var explainOpen = false;
+function explainPanel() {
+  var ol = h('ol'); (CHECKS.readSheet || []).forEach(function (l) { ol.appendChild(h('li', { text: l })); });
+  var dl = h('dl'); var g = CHECKS.glossary || {};
+  Object.keys(g).forEach(function (k) { dl.appendChild(h('dt', { text: k })); dl.appendChild(h('dd', { text: g[k] })); });
+  var d = h('details', { class: 'explain', open: explainOpen }, [h('summary', { text: 'What am I looking at?' }),
+    h('p', { class: 'small', text: 'How to read a sheet:' }), ol, h('p', { class: 'small', text: 'Part names:' }), dl,
+    h('p', { class: 'small muted', text: 'Full guide: the review-guide folder next to this page.' })]);
+  d.addEventListener('toggle', function () { explainOpen = d.open; });
+  return d;
+}
+
+// ---------- sheet head ----------
+function renderHead() {
+  var sheet = byPath[state.current], head = $('sheethead'); head.innerHTML = '';
+  if (!sheet) { head.appendChild(h('span', { class: 'muted', text: 'No sheet chosen.' })); return; }
+  head.appendChild(h('span', { class: 'name', text: sheet.name }));
+  head.appendChild(h('span', { class: 'small muted', text: sheet.folder + (sheet.family ? ' | family ' + sheet.family : '') + (sheet.volumes ? ' | ' + sheet.volumes + ' volumes' : '') }));
+  if (sheet.def) head.appendChild(h('span', { class: 'small muted', text: sheet.def }));
+  head.appendChild(h('span', { class: 'notes', text: 'INDEX notes: ' + (sheet.notes || 'none') }));
+}
+
+// ---------- navigation ----------
+function select(path) {
+  if (!byPath[path]) return;
+  state.current = path; save();
+  if (compareWith === path) compareWith = null;
+  if (compareWith && byPath[compareWith].family !== byPath[path].family && byPath[compareWith].folder !== byPath[path].folder) compareWith = null;
+  renderHead(); renderViewers(); renderRight(); refreshMarks();
+  $('right').scrollTop = 0;
+  var li = listItems[path]; if (li) li.scrollIntoView({ block: 'nearest' });
+}
+function nextNotDone() {
+  var vis = visibleSheets(); if (!vis.length) return;
+  var start = Math.max(0, vis.findIndex(function (s) { return s.path === state.current; }));
+  for (var i = 1; i <= vis.length; i++) {
+    var s = vis[(start + i) % vis.length];
+    if (!isComplete(s)) { select(s.path); return; }
+  }
+  toast('Every sheet in your folders is done.');
+}
+$('btnNext').addEventListener('click', nextNotDone);
+$('search').addEventListener('input', buildList);
+
+document.addEventListener('keydown', function (e) {
+  var t = e.target;
+  if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT')) { if (e.key === 'Escape') t.blur(); return; }
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if ($('start').classList.contains('show')) return;
+  var sheet = byPath[state.current];
+  if (e.key === 'j' || e.key === 'ArrowDown') { setFocus(focusIdx + 1); e.preventDefault(); }
+  else if (e.key === 'k' || e.key === 'ArrowUp') { setFocus(focusIdx < 0 ? 0 : focusIdx - 1); e.preventDefault(); }
+  else if ((e.key === '1' || e.key === '2' || e.key === '3') && sheet && checkEls.length) {
+    if (focusIdx < 0) setFocus(0);
+    var ui = checkEls[focusIdx], s = ['ok', 'problem', 'unsure'][+e.key - 1];
+    setAnswer(sheet, ui.c, s, ui);
+    if (s === 'ok' && focusIdx < checkEls.length - 1) setFocus(focusIdx + 1);
+    e.preventDefault();
+  }
+  else if (e.key === '?' && focusIdx >= 0) { var hh = checkEls[focusIdx].help; hh.hidden = !hh.hidden; }
+  else if (e.key === 'n') { nextNotDone(); e.preventDefault(); }
+  else if (e.key === '+' || e.key === '=') { viewers.forEach(function (v) { zoom(v, 1.25); }); }
+  else if (e.key === '-') { viewers.forEach(function (v) { zoom(v, 0.8); }); }
+});
+
+// ---------- start screen ----------
+function openStart() {
+  $('startName').value = state.reviewer || '';
+  var box = $('startFolders'); box.innerHTML = '';
+  var taken = takenFolders();
+  FOLDERS.forEach(function (f) {
+    var n = SHEETS.filter(function (s) { return s.folder === f; }).length;
+    box.appendChild(h('label', {}, [h('input', { type: 'checkbox', value: f, checked: taken.indexOf(f) >= 0 }), ' ' + f + ' (' + n + ')']));
+  });
+  $('start').classList.add('show'); $('startName').focus();
+}
+$('startAll').addEventListener('click', function () { $('startFolders').querySelectorAll('input').forEach(function (i) { i.checked = true; }); });
+$('startNone').addEventListener('click', function () { $('startFolders').querySelectorAll('input').forEach(function (i) { i.checked = false; }); });
+$('startGo').addEventListener('click', function () {
+  var f = []; $('startFolders').querySelectorAll('input:checked').forEach(function (i) { f.push(i.value); });
+  if (!f.length) { toast('Pick at least one folder.'); return; }
+  state.reviewer = $('startName').value.trim().slice(0, 60);
+  state.folders = f.length === FOLDERS.length ? null : f; state.started = true;
+  $('start').classList.remove('show'); save(true);
+  buildList();
+  if (!state.current || takenFolders().indexOf((byPath[state.current] || {}).folder) < 0) { var v = visibleSheets(); if (v.length) select(v[0].path); }
+  else select(state.current);
+});
+$('btnSetup').addEventListener('click', openStart);
+
+// ---------- export ----------
+function exportObject() {
+  var c = counts(), out = {
+    format: 'armour-sheet-review', formatVersion: 1, pageVersion: PAGE_VERSION, checksVersion: CHECKS.version || '',
+    reviewer: state.reviewer || '', date: today(), savedAt: new Date().toISOString(),
+    folders: takenFolders(), counts: c, general: state.general || '', sheets: {}
+  };
+  SHEETS.forEach(function (s) {
+    var r = rec(s.path); if (!r) return;
+    var st = sheetStatus(s); if (st === 'none' && !r.kind) return;
+    var answers = {};
+    checksFor(s).forEach(function (ch) {
+      var a = r.answers[ch.id]; if (!a || (!a.s && !hasNote(a))) return;
+      answers[ch.id] = { state: a.s ? { ok: 'OK', problem: 'Problem', unsure: 'Not sure' }[a.s] : '', question: ch.q, note: a.note || {} };
+    });
+    out.sheets[s.path] = { name: s.name, folder: s.folder, kind: kindOf(s), kindChanged: !!r.kind, state: isComplete(s) ? (st === 'findings' ? 'done, has findings' : 'done') : (st === 'none' ? 'not started' : (st === 'findings' ? 'in progress, has findings' : 'in progress')),
+      answers: answers, feedback: r.feedback || '', sure: r.sure || '', severity: r.severity || '' };
+  });
+  return out;
+}
+function fileBase() {
+  var n = (state.reviewer || 'anon').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'anon';
+  return 'armour-review-' + n + '-' + today();
+}
+function download(name, text, type) {
+  try {
+    var blob = new Blob([text], { type: type });
+    var url = URL.createObjectURL(blob);
+    var a = h('a', { href: url, download: name, style: 'display:none' });
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1000);
+    toast('Saved ' + name + ' to your downloads. Send that file back.');
+  } catch (e) { alert('Could not save the file: ' + e.message); }
+}
+function checkById(id) {
+  for (var k in CHECKS.kinds) { var l = CHECKS.kinds[k].checks; for (var i = 0; i < l.length; i++) if (l[i].id === id) return l[i]; }
+  return null;
+}
+function cell(v) { return String(v == null || v === '' ? '-' : v).replace(/\r?\n/g, ' ').replace(/\|/g, '/'); }
+function toMarkdown(o) {
+  var L = [];
+  L.push('# Armour sheet findings', '');
+  L.push('Reviewer: ' + (o.reviewer || '(no name)'));
+  L.push('Date: ' + o.date);
+  L.push('Sheets checked: ' + o.counts.done + ' of ' + o.counts.total + ' done (folders: ' + o.folders.join(', ') + ')');
+  L.push('Page: review.html ' + o.pageVersion + ', checks ' + o.checksVersion, '');
+  L.push('Counts: done ' + o.counts.done + ', in progress ' + o.counts.inProgress + ', not started ' + o.counts.notStarted +
+    ', with findings ' + o.counts.withFindings + ', Problem answers ' + o.counts.problems + ', Not sure answers ' + o.counts.notSure + '.', '');
+  L.push('## Findings', '', 'One line per check answered Problem or Not sure. Sure and Severity are the sheet\'s choices; a Not sure answer is always a question.', '');
+  L.push('| Sheet | Volume | Face | Seen | Expected | Source | Sure | Severity | Note |');
+  L.push('|-------|--------|------|------|----------|--------|------|----------|------|');
+  var paths = Object.keys(o.sheets), rows = 0;
+  paths.forEach(function (p) {
+    var s = o.sheets[p], sheetRel = p.replace(/^current\//, '');
+    Object.keys(s.answers).forEach(function (id) {
+      var a = s.answers[id]; if (a.state !== 'Problem' && a.state !== 'Not sure') return;
+      var n = a.note || {};
+      // Shape findings start the note with "shape S#" (guide part 6, section 7).
+      var pat = /^sh/.test(id) ? (String((checkById(id) || {}).src || '').match(/\bS\d+\b/) || [''])[0] : '';
+      var noteText = (pat ? 'shape ' + pat + ', ' : '') + id + ' ' + a.question;
+      L.push('| ' + [sheetRel, n.part, n.view, n.seen, n.expected, n.source, s.sure, a.state === 'Not sure' ? 'question' : (s.severity || ''), noteText].map(cell).join(' | ') + ' |');
+      rows++;
+    });
+  });
+  if (!rows) L.push('| - | - | - | - | - | - | - | - | no Problem or Not sure answers |');
+  L.push('', '## Sheet feedback', '');
+  var fb = 0;
+  paths.forEach(function (p) {
+    var s = o.sheets[p]; if (!s.feedback) return;
+    L.push('- ' + p.replace(/^current\//, '') + ' (sure: ' + (s.sure || '-') + ', severity: ' + (s.severity || '-') + '): ' + s.feedback.replace(/\r?\n/g, ' ')); fb++;
+  });
+  if (!fb) L.push('(none)');
+  L.push('', '## Sheets and state', '');
+  paths.forEach(function (p) { var s = o.sheets[p]; L.push('- ' + p.replace(/^current\//, '') + ': ' + s.state + (s.kindChanged ? ' (checklist changed to ' + s.kind + ')' : '')); });
+  if (!paths.length) L.push('(none)');
+  L.push('', '## General feedback about the guide or the page', '', o.general ? o.general : '(none)', '');
+  return L.join('\n');
+}
+$('btnSaveJson').addEventListener('click', function () { download(fileBase() + '.json', JSON.stringify(exportObject(), null, 2), 'application/json'); });
+$('btnSaveMd').addEventListener('click', function () { download(fileBase() + '.md', toMarkdown(exportObject()), 'text/markdown'); });
+
+// ---------- import ----------
+// Reads a file made by "Save file to send back" into the page. Sheets in the file replace the same
+// sheets here; other sheets are kept. Exposed for tests as window.ArmourReview.importObject.
+function importObject(o, mode) {
+  if (!o || o.format !== 'armour-sheet-review' || !o.sheets) throw new Error('This is not a file saved by this page.');
+  if (mode === 'replace') state = Object.assign(emptyState(), { started: true });
+  if (o.reviewer && !state.reviewer) state.reviewer = o.reviewer;
+  if (o.general && (state.general || '').indexOf(o.general) < 0) state.general = state.general ? state.general + '\n\n' + o.general : o.general;
+  var map = { 'OK': 'ok', 'Problem': 'problem', 'Not sure': 'unsure' }, n = 0;
+  Object.keys(o.sheets).forEach(function (p) {
+    if (!byPath[p]) return;
+    var s = o.sheets[p], r = { kind: s.kindChanged && CHECKS.kinds[s.kind] ? s.kind : null, answers: {}, feedback: s.feedback || '', sure: s.sure || '', severity: s.severity || '' };
+    Object.keys(s.answers || {}).forEach(function (id) { var a = s.answers[id]; r.answers[id] = { s: map[a.state] || '', note: a.note || {} }; });
+    state.sheets[p] = r; n++;
+  });
+  return n;
+}
+$('btnLoad').addEventListener('click', function () { $('fileInput').value = ''; $('fileInput').click(); });
+$('fileInput').addEventListener('change', function () {
+  var f = $('fileInput').files[0]; if (!f) return;
+  var rd = new FileReader();
+  rd.onload = function () {
+    try {
+      var o = JSON.parse(rd.result);
+      var any = Object.keys(state.sheets).length > 0;
+      var mode = 'merge';
+      if (any && !confirm('Merge this file into your current answers?\n\nOK = merge: sheets in the file replace the same sheets here, all other sheets are kept.\nCancel = stop, change nothing.')) return;
+      var n = importObject(o, mode);
+      save(true); buildList();
+      if (!state.current) { var v = visibleSheets(); if (v.length) state.current = v[0].path; }
+      select(state.current);
+      toast('Loaded ' + n + ' sheets from ' + f.name + '.');
+    } catch (e) { alert('Could not load that file: ' + e.message); }
+  };
+  rd.onerror = function () { alert('Could not read that file.'); };
+  rd.readAsText(f);
+});
+$('btnClear').addEventListener('click', function () {
+  if (!confirm('Delete every answer and note in this browser? This cannot be undone.\nSave a file first if you want to keep them.')) return;
+  state = emptyState(); state.started = true;
+  try { if (storeOk) window.localStorage.removeItem(STORE_KEY); } catch (e) { /* ignore */ }
+  save(true); buildList(); var v = visibleSheets(); if (v.length) select(v[0].path);
+  toast('Cleared.');
+});
+
+// ---------- boot ----------
+window.ArmourReview = { getState: function () { return state; }, exportObject: exportObject, toMarkdown: toMarkdown, importObject: importObject, PAGE_VERSION: PAGE_VERSION };
+loadStore(); showBanner();
+window.addEventListener('pagehide', function () { save(true); });
+window.addEventListener('beforeunload', function () { save(true); });
+document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') save(true); });
+if (!SHEETS.length) {
+  $('right').appendChild(h('p', { text: 'The sheet list did not load (review-data/sheets.js). Keep review.html next to its review-data and current folders.' }));
+}
+buildList();
+var first = (state.current && byPath[state.current]) ? state.current : (visibleSheets()[0] || {}).path;
+if (first) select(first); else { renderHead(); renderRight(); }
+if (!state.started) openStart();
+})();
+</script>
+</body>
+</html>

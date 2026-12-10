@@ -15,6 +15,10 @@ game engine.
 |                                      | aircraft, boats: what is right, what is a fault, tick lists    |       |
 | `4-false-alarms-and-reporting.md`    | What looks wrong but is right, what a sheet cannot show,       |   199 |
 |                                      | how to write a finding down, which sources count               |       |
+| `5-components-explained.md`          | What each named part on a sheet is, what happens in the game   |   259 |
+|                                      | when it is pierced, where it should sit on the vehicle         |       |
+| `6-model-shape-errors.md`            | Faults in shape and place, not numbers: parts misplaced, turned|   229 |
+|                                      | or mirrored, gaps, overlaps, missing or left-over parts        |       |
 | `findings-template.md`               | Empty table to copy, one copy per reviewer and day             |    30 |
 | `first-finds.md`                     | Sheets the guide writers thought looked wrong; not confirmed   |       |
 
@@ -23,9 +27,16 @@ game engine.
 1. Work one folder at a time. Put variants of the same hull side by side.
 2. First pass, about 10 seconds a sheet: left equals right, front is the thickest, roof and floor are thin,
    no thick plate on a soft part, no red PROBLEMS list, nothing missing.
-3. Second pass, only for sheets you flagged: compare the numbers with a book figure.
-4. Compare numbers, never colours. Colours rank the plates inside one sheet only.
-5. Write each finding as one line in your copy of the template. If unsure, write it as a question.
+3. Shape pass, about 20 seconds a sheet, ignoring the numbers: every part sits where the real one does,
+   faces the right way, has a sane size, left mirrors right, no hole a shot could pass through, nothing
+   floating, nothing left over from another vehicle, inside boxes stay inside (part 6).
+4. Second pass, only for sheets you flagged: compare the numbers with a book figure.
+5. Compare numbers, never colours. Colours rank the plates inside one sheet only.
+6. Write each finding as one line in your copy of the template. If unsure, write it as a question.
+
+If a part name means nothing to you, look it up in part 5 before judging it.
+
+The same checks can be done on screen: open `review.html` one folder up (see `review-data/README.md`).
 
 ## Known gaps
 
