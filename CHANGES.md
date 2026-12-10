@@ -1,4 +1,4 @@
-Last updated: 2026-12-07
+Last updated: 2026-12-09
 
 This file is a short summary of all work on RobZ Realism 1.31.0 since the import of the original mod; it is kept up to date with every change to the mod.
 
@@ -10,6 +10,21 @@ Every balance and gameplay value is listed in BALANCE.md. Nothing has been teste
 Wave 23 (2026-12-03 evening to 2026-12-04 morning) follows, newest first. Nothing built since the 2026-11-30 pack
 has run in the game. Reasons and owner answers: notes/robz-open-items.md (N-89 to N-161). Not in these entries
 yet: the map picture batch, still running.
+
+## Armour sheets: tool checked against the engine, all 682 vehicles redrawn (2026-12-09, reference only)
+
+Owner 2026-12-09: "Double check the tool. Then have the tool regenerate for all vehicles". No game file changed.
+- Three reviews of the armour view tool against the engine source (values, geometry and sides, coverage).
+  Plate values matched the engine on 11 hand-checked units. Two faults in the old sheets: the five interior
+  boxes of the multiplayer damage system were missing on every tank, and some mesh faces were painted with the
+  wrong side (IS-2 hull shoulders showed top 0.1 mm, the engine reads right 94.7 mm; M3 Grant floor).
+- Tool fixed (tools repo, job armfix); also: parse and model problems now show on the sheet, one shared file
+  source per run (12 s -> about 1 s per sheet).
+- New folder armour-sheets/current: 682 sheets (every vehicle def of the mod that is not a wreck, crate or
+  spawner), INDEX.md with the list and the defs left out. Values are for multiplayer; each sheet gives the
+  single-player difficulty factors. Older folders stay, marked historical and partly wrong in the README.
+- Data find: np_sdkfz251_10 and np_sdkfz251_1w models name two extension files that exist nowhere (N-597).
+- Still a reading of the files and the engine source: no sheet was compared with shots in the game [T] (N-598).
 
 ## Ammunition crates: no crash when a blast destroys one (2026-12-07)
 

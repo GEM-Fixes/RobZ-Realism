@@ -9981,6 +9981,17 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   Other swaps that still run at once: car.inc:1159 (_x), safety_fire.inc:642, fortify.inc:161;
                   not changed, no crash reported there.
 
+            N-597 OPEN 2026-12-09 car/np_sdkfz251_10 and car/np_sdkfz251_1w: the models name {extension}
+                  properties/damage_components.ext and damage_components_vol.ext (sdkfz251_10.mdl:18, :737;
+                  sdkfz251_1w.mdl:17, :897); neither file is in the mod or the game. Found by the armour sheet
+                  run (job armfix). Not changed. What the game does with the missing files: not checked.
+
+            N-598 T    2026-12-09 armour sheets (armour-sheets/current, 682 units) are drawn from the files and the
+                  engine source only. Owed in game: shots straight on at each face of 5-6 units with different
+                  set-ups (own thickness, class value, mantlet plate, split hull, mesh hull such as IS-2
+                  shoulders), pierce or no pierce against the sheet; whether shells meet the interior boxes;
+                  the single-player difficulty factors.
+
 2026-11-30  OPEN. 76 mm lane on the blast test range, in the game since 14:50. Owner 14:47: "test test has
             no 76mm weapons was it deployed correctly?" Answer: the gun and shell files were in; the lane
             (the unit) was still being built. Built by build/lane76.js (job, checked by Claude: braces,
