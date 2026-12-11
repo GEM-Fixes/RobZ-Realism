@@ -10651,6 +10651,9 @@ H-08  Second records merge done 2026-11-29 (BALANCE.md 4632 lines, CHANGES.md 44
                   cometa34 live mdl has a stray "}" near line 747 (parse error in the tool; check the game log).
             N-787 OPEN 2026-12-11 barrel fix is in the loose tree only: entity.pak in the game copy still has the old
                   .anm / .ply (repack with the packer --package when the owner is not playing).
+            N-788 TEST 2026-12-11 owner: "deploy only files changed and merge". The 213 changed wreck model files
+                  (commit c7dfd75f8) merged into the game entity.pak by build/deploy/pakpatch.js; read back equal,
+                  61110 entries. Old pak: build/deploy/backup/pakpatch-2026-12-11-23-57-20/. Not seen in game.
 
 2026-11-30  OPEN. 76 mm lane on the blast test range, in the game since 14:50. Owner 14:47: "test test has
             no 76mm weapons was it deployed correctly?" Answer: the gun and shell files were in; the lane
